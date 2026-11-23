@@ -20,6 +20,7 @@ import {
   SITE_TAGLINE,
   SITE_URL,
   absoluteUrl,
+  siteVerification,
 } from "@/lib/seo";
 
 const inter = Inter({
@@ -55,13 +56,16 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "Limio",
-    "LMS",
     "học trực tuyến",
     "khoá học online",
+    "học HSK online",
+    "học tiếng Trung",
+    "học lập trình",
+    "khoa học dữ liệu",
     "nền tảng học tập",
     "e-learning",
+    "LMS",
     "phản hồi cá nhân hoá",
-    "gamification học tập",
   ],
   // KHÔNG đặt `alternates.canonical` ở đây: metadata layout được mọi trang con
   // kế thừa, nên mỗi trang không tự khai canonical sẽ tự nhận mình là trang chủ.
@@ -87,6 +91,7 @@ export const metadata: Metadata = {
   // `pageMetadata`; trang riêng tư dùng `NOINDEX` ở layout khu vực.
   // Số điện thoại trong nội dung bài học không nên bị Safari tự biến thành link.
   formatDetection: { telephone: false, address: false, email: false },
+  verification: siteVerification(),
   icons: {
     // SVG favicon — Next.js automatically prepends basePath so the <link>
     // tag will reference /limio/favicon.svg when basePath=/limio.

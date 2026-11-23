@@ -21,8 +21,8 @@ export const SITE_TAGLINE = "Learn in Flow";
 export const SITE_LOCALE = "vi_VN";
 
 export const SITE_DESCRIPTION =
-  "Limio là LMS thế hệ mới: skill graph, BKT learner model, AI tutor và " +
-  "gamification. Học theo cách của bạn — fresh, focused, your own pace.";
+  "Học trực tuyến cùng Limio: khoá HSK tiếng Trung, lập trình, khoa học dữ liệu " +
+  "và nhiều chủ đề khác, có phản hồi cá nhân hoá theo năng lực của bạn.";
 
 const RAW_SITE_URL = (
   process.env.SITE_URL ||
@@ -52,6 +52,12 @@ export const SITE_URL = BASE_PATH && !RAW_SITE_URL.endsWith(BASE_PATH)
  * ô vuông.
  */
 export const DEFAULT_OG_IMAGE = "/og-default.png";
+
+/**
+ * Logo PNG vuông cho JSON-LD + manifest. Google không nhận SVG làm logo của
+ * Organization (yêu cầu raster, tối thiểu 112×112) nên không dùng `favicon.svg`.
+ */
+export const LOGO_PNG = "/logo-512.png";
 
 /** Đường dẫn nội bộ (`/catalog/abc`) → URL tuyệt đối để crawler dùng được. */
 export function absoluteUrl(path = "/"): string {
@@ -93,6 +99,8 @@ type PageMetaInput = {
   image?: string | null;
   type?: "website" | "article";
   noIndex?: boolean;
+  /** Mặc định `vi_VN`; khoá học tiếng Anh truyền `en_US` để OG/Zalo/Facebook đúng ngôn ngữ. */
+  locale?: string;
   publishedTime?: Date | string | null;
   modifiedTime?: Date | string | null;
 };
@@ -105,12 +113,20 @@ export function pageMetadata({
   image,
   type = "website",
   noIndex = false,
+  locale = SITE_LOCALE,
   publishedTime,
   modifiedTime,
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const desc = truncateForMeta(description);
-  const images = [{ url: absoluteUrl(image || DEFAULT_OG_IMAGE), alt: title }];
+  // Ảnh mặc định có kích thước đã biết → khai width/height để Facebook/Zalo dựng
+  // thẻ lớn ngay ở lần crawl đầu (không có thì có khi chỉ hiện thumbnail nhỏ).
+  // Ảnh bìa riêng của khoá có kích thước tuỳ ý nên không khai bừa.
+  const images = [
+    image
+      ? { url: absoluteUrl(image), alt: title }
+      : { url: absoluteUrl(DEFAULT_OG_IMAGE), width: 1200, height: 630, alt: title },
+  ];
 
   return {
     title,
@@ -141,7 +157,7 @@ export function pageMetadata({
       title,
       description: desc,
       siteName: SITE_NAME,
-      locale: SITE_LOCALE,
+      locale,
       images,
       ...(type === "article" && publishedTime
         ? { publishedTime: new Date(publishedTime).toISOString() }
@@ -173,7 +189,7 @@ export function organizationJsonLd() {
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl("/favicon.svg"),
+    logo: absoluteUrl(LOGO_PNG),
     description: SITE_DESCRIPTION,
   };
 }
@@ -213,6 +229,40 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
   };
 }
 
+/**
+ * Mã ngôn ngữ BCP-47 cho `inLanguage`. Khoá không khai ngôn ngữ (hoặc khai
+ * `vi`) là tiếng Việt; khoá ngôn ngữ đích (HSK = `zh`, tiếng Anh = `en`) khai
+ * đúng ngôn ngữ đó để Google xếp đúng thị trường — trước đây mọi thứ ngoài
+ * `en` bị gán `vi-VN`, kể cả khoá tiếng Trung.
+ */
+function schemaLanguage(language?: string | null): string {
+  switch ((language ?? "").toLowerCase()) {
+    case "":
+    case "vi":
+      return "vi-VN";
+    case "zh":
+      return "zh-CN";
+    default:
+      return language!.toLowerCase();
+  }
+}
+
+/**
+ * Mã xác minh sở hữu site cho Google Search Console / Bing Webmaster. Đọc từ env
+ * ở runtime (không `NEXT_PUBLIC_`) nên đổi trong `.env.prod` là có hiệu lực sau
+ * khi khởi động lại, không cần build lại. Mỗi domain (limio.vn, limio.hust.edu.vn)
+ * là một "property" riêng nên mã đặt riêng ở `.env.prod` từng máy.
+ */
+export function siteVerification(): Metadata["verification"] | undefined {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return undefined;
+  return {
+    ...(google ? { google } : {}),
+    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+  };
+}
+
 const SCHEMA_LEVEL: Record<string, string> = {
   beginner: "Beginner",
   intermediate: "Intermediate",
@@ -236,6 +286,13 @@ export function courseJsonLd(course: {
 }) {
   const url = absoluteUrl(`/catalog/${course.slug}`);
   const isPaid = course.paymentEnabled === true && (course.priceCents ?? 0) > 0;
+  // VND không có đơn vị phụ: `priceCents` lưu thẳng số đồng (xem formatPrice).
+  const currency = isPaid ? (course.currency ?? "USD") : "VND";
+  const price = isPaid
+    ? currency === "VND"
+      ? String(course.priceCents)
+      : (course.priceCents! / 100).toFixed(2)
+    : "0";
 
   return {
     "@context": "https://schema.org",
@@ -244,7 +301,7 @@ export function courseJsonLd(course: {
     name: course.title,
     description: truncateForMeta(course.description, 500),
     url,
-    inLanguage: course.language === "en" ? "en" : "vi-VN",
+    inLanguage: schemaLanguage(course.language),
     ...(course.coverUrl ? { image: absoluteUrl(course.coverUrl) } : {}),
     ...(course.category ? { about: course.category } : {}),
     ...(course.level && SCHEMA_LEVEL[course.level]
@@ -264,8 +321,8 @@ export function courseJsonLd(course: {
     offers: {
       "@type": "Offer",
       category: isPaid ? "Paid" : "Free",
-      price: isPaid ? (course.priceCents! / 100).toFixed(2) : "0",
-      priceCurrency: isPaid ? (course.currency ?? "USD") : "VND",
+      price,
+      priceCurrency: currency,
       availability: "https://schema.org/InStock",
       url,
     },
