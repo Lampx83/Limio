@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getFooterSettings } from "@/lib/site-settings";
+import { AI_NOTICE, HSK_DISCLAIMER } from "@/lib/legal";
 
 /**
  * Hàng link ở footer tồn tại vì SEO, không phải vì điều hướng: header chỉ có
@@ -12,6 +13,9 @@ const FOOTER_LINKS = [
   { href: "/catalog", label: "Khoá học" },
   { href: "/register", label: "Đăng ký" },
   { href: "/signin", label: "Đăng nhập" },
+  { href: "/dieu-khoan", label: "Điều khoản" },
+  { href: "/bao-mat", label: "Bảo mật" },
+  { href: "/hoan-tien", label: "Hoàn tiền" },
 ];
 
 export default async function Footer() {
@@ -32,6 +36,7 @@ export default async function Footer() {
           </Link>
         ))}
       </nav>
+      <p className="mx-auto mt-4 max-w-3xl px-4 text-center text-xs text-faint">{AI_NOTICE} {HSK_DISCLAIMER}</p>
       {text.trim() && <p className="mx-auto mt-4 max-w-3xl px-4 text-center">{text}</p>}
     </footer>
   );
