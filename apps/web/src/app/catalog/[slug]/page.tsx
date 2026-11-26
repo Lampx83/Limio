@@ -463,10 +463,8 @@ export default async function CourseDetailPage({
                               title={t("catalog.detail.lockedLesson")}
                               className="inline-flex items-center gap-2 text-sm text-muted hover:text-default"
                             >
-                              {/* Ổ khoá trong chip tròn màu hổ phách để nhìn ra ngay bài nào đang khoá. */}
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-warning-100 text-warning-700 ring-1 ring-warning-200" data-testid="lesson-lock">
-                                <Lock className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
-                              </span>
+                              {/* Ổ khoá to, nét đậm, màu hổ phách (không khung) để nhìn ra ngay bài nào đang khoá. */}
+                              <Lock className="h-[18px] w-[18px] shrink-0 text-warning-600" strokeWidth={2.5} aria-hidden data-testid="lesson-lock" />
                               {l.title}
                             </a>
                           )}
