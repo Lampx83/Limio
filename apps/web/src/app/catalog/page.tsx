@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Home } from "lucide-react";
+import { BookOpen, Home } from "lucide-react";
 import { listPublishedCourses, listCatalogSectionsForDisplay } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
@@ -12,6 +12,7 @@ import { EmptyState } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import CatalogSpaces from "@/components/space/CatalogSpaces";
 import { getCatalogSpaces, getSpaceCourseSlugs, listCatalogSpaceOptions } from "@/lib/space/catalogSpaces";
+import { orderBySlugs } from "@/lib/space/catalogSpaceConfig";
 import { courseLanguageLabel, courseLevelLabel } from "@/lib/courseLabels";
 import { getT, getUiLang } from "@/lib/i18n/server";
 import type { UiLang } from "@/lib/i18n/core";
@@ -78,7 +79,7 @@ export default async function CatalogPage({
   const session = await auth();
   const isInstructor = (session?.user?.roles ?? []).includes("instructor");
 
-  const [{ items }, categories, paymentEnabled, sections, catalogSpaces] = await Promise.all([
+  const [{ items: found }, categories, paymentEnabled, sections, catalogSpaces] = await Promise.all([
     listPublishedCourses({
       category: searchParams.category,
       level: searchParams.level,
@@ -94,6 +95,9 @@ export default async function CatalogPage({
     hasFilter ? Promise.resolve([]) : listCatalogSectionsForDisplay(),
     hasFilter ? Promise.resolve([]) : getCatalogSpaces(),
   ]);
+
+  // Lọc theo space: xếp theo thứ tự khoá trong space (Quyển 1→5), không theo ngày xuất bản như danh sách thường.
+  const items = spaceSlugs ? orderBySlugs(found, spaceSlugs) : found;
 
   // Học viên đã ghi danh bấm vào khoá của mình từ Catalog thì phải rơi đúng
   // trang mà menu "Khoá học của tôi" đã đưa họ tới (/learn/[slug]), thay vì
@@ -364,6 +368,7 @@ interface CourseCardData {
   level: string;
   category: string | null;
   language: string;
+  coverUrl?: string | null;
   personalizationEnabled: boolean;
   priceCents: number | null;
   originalPriceCents?: number | null;
@@ -401,33 +406,44 @@ function CourseGrid({
             className="card-hover group block h-full"
             prefetch={false}
           >
-            {/* cover-style header */}
-            <div className="relative -m-5 mb-4 h-24 overflow-hidden rounded-t-xl bg-brand-gradient">
-              <div
-                className="absolute inset-0 bg-hero-grid opacity-30"
-                style={{ backgroundSize: "16px 16px" }}
-                aria-hidden
-              />
-              <div className="absolute right-3 top-3 flex gap-1.5">
-                {c.language && (
-                  <span className="rounded-md bg-white/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-sm backdrop-blur">
-                    {c.language}
-                  </span>
-                )}
-              </div>
-              <div className="absolute bottom-3 left-4 right-4 flex flex-wrap gap-1.5">
+            {/* Đầu thẻ: ảnh bìa của khoá; chưa có bìa thì dùng mẫu bìa chung (nền thương hiệu + biểu tượng sách). */}
+            <div
+              className="relative -m-5 mb-4 h-44 overflow-hidden rounded-t-xl bg-brand-gradient"
+              data-testid={c.coverUrl ? "course-cover" : "course-cover-default"}
+            >
+              {c.coverUrl ? (
+                <>
+                  {/* Nền mờ cùng ảnh để bìa dọc (sách) hay ngang đều nằm gọn, không bị cắt. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.coverUrl} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-80 blur-xl" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.coverUrl} alt="" loading="lazy" className="relative mx-auto block h-full max-w-full object-contain py-3 drop-shadow-lg" />
+                </>
+              ) : (
+                <>
+                  <div className="absolute inset-0 bg-hero-grid opacity-30" style={{ backgroundSize: "16px 16px" }} aria-hidden />
+                  <BookOpen className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 text-white/60" aria-hidden />
+                </>
+              )}
+              {c.language && (
+                <span className="absolute right-3 top-3 rounded-md bg-white/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-700 shadow-sm backdrop-blur">
+                  {c.language}
+                </span>
+              )}
+            </div>
+
+            {(c.level || c.category) && (
+              <div className="mb-2 flex flex-wrap gap-1.5">
                 {c.level && (
-                  <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-brand-700 shadow">
+                  <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
                     {courseLevelLabel(c.level, lang)}
                   </span>
                 )}
                 {c.category && (
-                  <span className="rounded-md bg-white/30 px-2 py-0.5 text-[10px] font-semibold text-white shadow-sm backdrop-blur">
-                    {c.category}
-                  </span>
+                  <span className="rounded-md bg-neutral-100 px-2 py-0.5 text-[10px] font-semibold text-muted">{c.category}</span>
                 )}
               </div>
-            </div>
+            )}
 
             <h3 className="text-base font-semibold leading-snug transition-colors group-hover:text-brand-600">
               {c.title}
