@@ -123,6 +123,8 @@ export const viCatalog = {
 
   // ── Danh mục /catalog ──
   "catalog.list.title": "Khám phá khoá học",
+  "catalog.list.anySpace": "Mọi không gian",
+  "catalog.list.spaceAria": "Không gian học liệu",
   "catalog.spaces.title": "Không gian học liệu",
   "catalog.spaces.sub": "Các trang riêng gom khoá học theo trường hoặc dự án.",
   "catalog.spaces.viewAll": "Xem tất cả",

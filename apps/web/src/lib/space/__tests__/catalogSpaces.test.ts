@@ -28,7 +28,7 @@ vi.mock("../hskBundles", () => ({
   ]]])),
 }));
 
-import { getCatalogSpaces, pickSpacePreviews } from "../catalogSpaces";
+import { getCatalogSpaces, getSpaceCourseSlugs, listCatalogSpaceOptions, pickSpacePreviews } from "../catalogSpaces";
 
 describe("getCatalogSpaces", () => {
   it("liệt kê mọi space bật, xếp theo tên, đếm khoá đang xuất bản và dùng URL của space", async () => {
@@ -63,6 +63,23 @@ describe("getCatalogSpaces — admin chọn space", () => {
     setting.value = "{khong phai json";
     expect((await getCatalogSpaces()).map((s) => s.name)).toEqual(["Alpha", "Zeta"]);
     setting.value = null;
+  });
+});
+
+describe("bộ lọc space ở /catalog", () => {
+  it("tuỳ chọn = các space đang hiện ở mục Không gian học liệu (tự động: theo tên; chọn tay: theo thứ tự admin)", async () => {
+    setting.value = null;
+    expect((await listCatalogSpaceOptions()).map((o) => o.slug)).toEqual(["hsk", "zeta"]);
+    setting.value = JSON.stringify(["zeta"]);
+    expect(await listCatalogSpaceOptions()).toEqual([{ slug: "zeta", name: "Zeta" }]);
+    setting.value = "[]";
+    expect(await listCatalogSpaceOptions()).toEqual([]);
+    setting.value = null;
+  });
+  it("khoá của space = khoá khai trong space; space kiểu Limio thêm các quyển; space lạ → rỗng", async () => {
+    expect((await getSpaceCourseSlugs("zeta")).sort()).toEqual(["a", "b", "c", "x"]);
+    expect((await getSpaceCourseSlugs("hsk")).sort()).toEqual(["c", "hsk-2-quyen-1", "hsk-2-quyen-2", "zz"]);
+    expect(await getSpaceCourseSlugs("khong-co")).toEqual([]);
   });
 });
 

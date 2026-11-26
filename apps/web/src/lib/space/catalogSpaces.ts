@@ -148,3 +148,34 @@ export async function listCatalogSpaceChoices(): Promise<Array<{ slug: string; n
     return [];
   }
 }
+
+/**
+ * Space để chọn trong bộ lọc của /catalog: đúng các space đang hiện ở mục "Không gian học liệu" (admin chọn tay thì theo lựa chọn đó,
+ * tự động thì mọi space đang bật, xếp theo tên). Không đụng bảng khoá nên nhẹ, gọi được ở mọi lần mở trang.
+ */
+export async function listCatalogSpaceOptions(): Promise<Array<{ slug: string; name: string }>> {
+  try {
+    const [all, raw] = await Promise.all([listSpaces(), getSiteSetting(CATALOG_SPACES_KEY).catch(() => null)]);
+    const selection = parseCatalogSpacesSetting(raw);
+    const shown = selection === null ? [...all].sort((a, b) => a.name.localeCompare(b.name, "vi")) : applyCatalogSpaceSelection(all, selection);
+    return shown.map((s) => ({ slug: s.slug, name: s.name }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Slug mọi khoá thuộc một space (để lọc ở /catalog): khoá khai trong space; space kiểu Limio thì thêm các quyển `hsk-<cấp>-quyen-<k>` (khoá đang bán
+ * thuộc cấp của space dù không khai riêng). Chưa lọc theo trạng thái: truy vấn danh mục tự chỉ lấy khoá đã xuất bản. Space không có → mảng rỗng.
+ */
+export async function getSpaceCourseSlugs(spaceSlug: string): Promise<string[]> {
+  try {
+    const space = (await listSpaces()).find((s) => s.slug === spaceSlug);
+    if (!space) return [];
+    const slugs = new Set(space.courses.map((c) => c.slug));
+    if (space.limioBrand) for (const books of (await getHskBooksByLevel()).values()) for (const b of books) slugs.add(b.slug);
+    return [...slugs];
+  } catch {
+    return [];
+  }
+}

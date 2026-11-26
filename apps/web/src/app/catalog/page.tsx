@@ -11,7 +11,7 @@ import { getPaymentEnabled } from "@/lib/site-settings";
 import { EmptyState } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import CatalogSpaces from "@/components/space/CatalogSpaces";
-import { getCatalogSpaces } from "@/lib/space/catalogSpaces";
+import { getCatalogSpaces, getSpaceCourseSlugs, listCatalogSpaceOptions } from "@/lib/space/catalogSpaces";
 import { courseLanguageLabel, courseLevelLabel } from "@/lib/courseLabels";
 import { getT, getUiLang } from "@/lib/i18n/server";
 import type { UiLang } from "@/lib/i18n/core";
@@ -23,13 +23,13 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { category?: string; level?: string; language?: string; q?: string };
+  searchParams: { category?: string; level?: string; language?: string; q?: string; space?: string };
 }): Promise<Metadata> {
   const t = await getT();
   // Thứ tự cố định (không theo thứ tự user gõ) để `?q=a&level=b` và
   // `?level=b&q=a` ra cùng một canonical.
   const qs = new URLSearchParams();
-  for (const k of ["q", "category", "level", "language"] as const) {
+  for (const k of ["q", "category", "level", "language", "space"] as const) {
     if (searchParams[k]) qs.set(k, searchParams[k]!);
   }
   const filtered = qs.toString().length > 0;
@@ -64,12 +64,16 @@ async function getDistinctCategories(): Promise<string[]> {
 export default async function CatalogPage({
   searchParams,
 }: {
-  searchParams: { category?: string; level?: string; language?: string; q?: string };
+  searchParams: { category?: string; level?: string; language?: string; q?: string; space?: string };
 }) {
   const t = await getT();
   const lang = await getUiLang();
+  // Lọc theo space: chỉ nhận space đang có trong danh sách chọn (slug lạ bị bỏ qua như không lọc).
+  const spaceOptions = await listCatalogSpaceOptions();
+  const activeSpace = spaceOptions.find((o) => o.slug === searchParams.space) ?? null;
+  const spaceSlugs = activeSpace ? await getSpaceCourseSlugs(activeSpace.slug) : undefined;
   const hasFilter =
-    !!(searchParams.q || searchParams.level || searchParams.language || searchParams.category);
+    !!(searchParams.q || searchParams.level || searchParams.language || searchParams.category || activeSpace);
 
   const session = await auth();
   const isInstructor = (session?.user?.roles ?? []).includes("instructor");
@@ -80,6 +84,8 @@ export default async function CatalogPage({
       level: searchParams.level,
       language: searchParams.language,
       q: searchParams.q,
+      // Lọc theo space truyền thẳng danh sách khoá vào truy vấn (không lọc sau trên 20 khoá đầu).
+      ...(spaceSlugs ? { slugs: spaceSlugs, limit: 50 } : {}),
     }),
     getDistinctCategories(),
     getPaymentEnabled(),
@@ -115,7 +121,7 @@ export default async function CatalogPage({
   const activeChips: Array<{ label: string; clearHref: string }> = [];
   const baseParams = (omit: keyof typeof searchParams) => {
     const p = new URLSearchParams();
-    for (const k of ["q", "level", "language", "category"] as const) {
+    for (const k of ["q", "level", "language", "category", "space"] as const) {
       if (k !== omit && searchParams[k]) p.set(k, searchParams[k]!);
     }
     const qs = p.toString();
@@ -128,6 +134,7 @@ export default async function CatalogPage({
     activeChips.push({ label: courseLanguageLabel(searchParams.language, lang), clearHref: baseParams("language") });
   if (searchParams.category)
     activeChips.push({ label: searchParams.category, clearHref: baseParams("category") });
+  if (activeSpace) activeChips.push({ label: activeSpace.name, clearHref: baseParams("space") });
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6 pb-24 lg:pb-12">
@@ -231,6 +238,21 @@ export default async function CatalogPage({
             <option value="vi">{courseLanguageLabel("vi", lang)}</option>
             <option value="en">{courseLanguageLabel("en", lang)}</option>
           </select>
+          {spaceOptions.length > 0 && (
+            <select
+              name="space"
+              defaultValue={activeSpace?.slug ?? ""}
+              className="select max-w-[200px]"
+              aria-label={t("catalog.list.spaceAria")}
+            >
+              <option value="">{t("catalog.list.anySpace")}</option>
+              {spaceOptions.map((o) => (
+                <option key={o.slug} value={o.slug}>
+                  {o.name}
+                </option>
+              ))}
+            </select>
+          )}
           {categories.length > 0 && (
             <select
               name="category"
