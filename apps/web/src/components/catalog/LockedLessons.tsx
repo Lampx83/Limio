@@ -30,8 +30,12 @@ export interface LockedLessonsConfig {
     /** Có `{title}` thay bằng tên bài đã bấm. */
     body: string;
     trial: string;
-    invite: string;
+    /** Khoá chỉ vào bằng link mời: tiêu đề và lời nhắn riêng (không mời "đăng ký"). `{title}` thay bằng tên bài. */
+    inviteTitle: string;
+    inviteBody: string;
     close: string;
+    /** Dòng nhỏ dưới nút khi khoá miễn phí. */
+    freeHint: string;
   };
 }
 
@@ -86,6 +90,8 @@ export function LockedLessonsProvider({ config, children }: { config: LockedLess
   }
 
   const c = config;
+  // Khoá miễn phí: thanh toán tắt, hoặc không có gói và không có giá.
+  const isFree = !c.paymentEnabled || (c.accessPlans.length === 0 && (c.priceCents ?? 0) <= 0);
   const dialog =
     open === null ? null : (
       <div
@@ -117,14 +123,12 @@ export function LockedLessonsProvider({ config, children }: { config: LockedLess
             </button>
           </div>
           <h3 id="locked-lesson-title" className="mt-3 text-xl font-extrabold text-slate-900">
-            {c.labels.title}
+            {c.inviteOnly ? c.labels.inviteTitle : c.labels.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.labels.body.replace("{title}", open)}</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">{(c.inviteOnly ? c.labels.inviteBody : c.labels.body).replace("{title}", open)}</p>
 
-          <div className="mt-5">
-            {c.inviteOnly ? (
-              <p className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">{c.labels.invite}</p>
-            ) : (
+          {!c.inviteOnly && (
+            <div className="mt-5">
               <EnrollButton
                 courseId={c.courseId}
                 slug={c.slug}
@@ -137,9 +141,11 @@ export function LockedLessonsProvider({ config, children }: { config: LockedLess
                 paymentProviders={c.paymentProviders}
                 noGateway={c.noGateway}
                 transferInstructions={c.transferInstructions}
+                freeStyle="solid"
               />
-            )}
-          </div>
+              {isFree && <p className="mt-2 text-center text-xs text-slate-500">{c.labels.freeHint}</p>}
+            </div>
+          )}
 
           {c.trialLessons.length > 0 && (
             <div className="mt-5 border-t border-slate-200 pt-4">

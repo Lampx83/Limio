@@ -434,8 +434,10 @@ export default async function CourseDetailPage({
                   title: t("catalog.lock.title"),
                   body: t("catalog.lock.body"),
                   trial: t("catalog.lock.trial"),
-                  invite: t("catalog.lock.invite"),
+                  inviteTitle: t("catalog.lock.inviteTitle"),
+                  inviteBody: t("catalog.lock.inviteBody"),
                   close: t("catalog.lock.close"),
+                  freeHint: t("catalog.lock.freeHint"),
                 },
               }}
             >

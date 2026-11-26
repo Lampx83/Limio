@@ -15,7 +15,7 @@ const config: LockedLessonsConfig = {
   noGateway: false,
   transferInstructions: null,
   trialLessons: [{ id: "l2", title: "Bài khoá 1" }],
-  labels: { title: "Đăng ký để học tiếp", body: "Bài «{title}» ...", trial: "Hoặc học thử", invite: "Cần link mời", close: "Đóng" },
+  labels: { title: "Đăng ký để học tiếp", body: "Bài «{title}» ...", trial: "Hoặc học thử", inviteTitle: "Vào bằng link mời", inviteBody: "Cần link mời", close: "Đóng", freeHint: "Khoá miễn phí." },
 };
 
 describe("LockedLessonLink", () => {

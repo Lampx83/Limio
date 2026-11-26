@@ -72,6 +72,7 @@ export default function EnrollButton({
   freeLabel,
   checkoutMode = false,
   hidePrice = false,
+  freeStyle = "onDark",
 }: {
   courseId: string;
   slug: string;
@@ -97,6 +98,8 @@ export default function EnrollButton({
   checkoutMode?: boolean;
   /** Chế độ gọn không vẽ khối giá (nơi gọi đã hiện giá, vd thanh dưới cùng trên điện thoại). */
   hidePrice?: boolean;
+  /** Kiểu nút đăng ký miễn phí: "onDark" (mặc định, nền trắng cho banner màu) hoặc "solid" (xanh đặc, cho nền sáng như popup). */
+  freeStyle?: "onDark" | "solid";
 }) {
   const t = useT();
   const lang = useUiLang();
@@ -413,7 +416,11 @@ export default function EnrollButton({
     <button
       onClick={() => void onEnrollFree()}
       disabled={submitting}
-      className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand-700 shadow-sm transition-all hover:scale-[1.02] hover:shadow-lg disabled:opacity-50 disabled:hover:scale-100"
+      className={
+        freeStyle === "solid"
+          ? "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:opacity-50"
+          : "inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand-700 shadow-sm transition-all hover:scale-[1.02] hover:shadow-lg disabled:opacity-50 disabled:hover:scale-100"
+      }
     >
       {submitting ? t("catalog.enroll.enrolling") : (freeLabel ?? t("catalog.enroll.free"))}
     </button>
