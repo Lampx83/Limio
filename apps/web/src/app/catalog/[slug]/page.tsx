@@ -9,6 +9,7 @@ import { getLeaderboard } from "@feedbackme/core-gamification";
 import { auth } from "@/lib/auth";
 import EnrollButton, { type AccessPlanOption } from "@/components/EnrollButton";
 import EnrollNudgeAction from "@/components/EnrollNudgeAction";
+import { LockedLessonLink, LockedLessonsProvider } from "@/components/catalog/LockedLessons";
 import SafeHtml from "@/components/SafeHtml";
 import CourseLeaderboardCard from "@/components/CourseLeaderboardCard";
 import { htmlToPlainText, plainToRichHtml } from "@/lib/richText";
@@ -415,6 +416,29 @@ export default async function CourseDetailPage({
               {t("catalog.detail.noContent")}
             </div>
           ) : (
+            <LockedLessonsProvider
+              config={{
+                courseId: course.id,
+                slug: params.slug,
+                inviteOnly: course.enrollMode === "invite_only",
+                priceCents: course.priceCents,
+                originalPriceCents: course.originalPriceCents,
+                currency: course.currency,
+                paymentEnabled,
+                accessPlans,
+                paymentProviders,
+                noGateway,
+                transferInstructions,
+                trialLessons: course.modules.flatMap((mm) => mm.lessons.filter((ll) => ll.previewable).map((ll) => ({ id: ll.id, title: ll.title }))),
+                labels: {
+                  title: t("catalog.lock.title"),
+                  body: t("catalog.lock.body"),
+                  trial: t("catalog.lock.trial"),
+                  invite: t("catalog.lock.invite"),
+                  close: t("catalog.lock.close"),
+                },
+              }}
+            >
             <ol className="mt-4 space-y-4">
               {course.modules.map((m, mi) => {
                 const prefix = modulePrefix(m.title, mi);
@@ -458,15 +482,15 @@ export default async function CourseDetailPage({
                             /* Không để tên bài trơ ra như chữ chết: bấm vào là
                                cuộn xuống ô đăng ký, kèm ổ khoá để biết vì sao
                                nó không mở ra bài. */
-                            <a
-                              href="#dang-ky"
-                              title={t("catalog.detail.lockedLesson")}
+                            <LockedLessonLink
+                              title={l.title}
+                              tooltip={t("catalog.detail.lockedLesson")}
                               className="inline-flex items-center gap-2 text-sm text-muted hover:text-default"
                             >
                               {/* Ổ khoá to, nét đậm, màu hổ phách (không khung) để nhìn ra ngay bài nào đang khoá. */}
                               <Lock className="h-[18px] w-[18px] shrink-0 text-warning-600" strokeWidth={2.5} aria-hidden data-testid="lesson-lock" />
                               {l.title}
-                            </a>
+                            </LockedLessonLink>
                           )}
                           {/* Nút "Học thử" nổi bật (bấm vào là mở bài). Khoá mở công khai thì không cần: chip ở banner đã nói một lần. */}
                           {isTrial && (
@@ -522,6 +546,7 @@ export default async function CourseDetailPage({
                 );
               })}
             </ol>
+            </LockedLessonsProvider>
           )}
         </section>
 

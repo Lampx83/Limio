@@ -39,6 +39,11 @@ export const enCatalog: PartialDict<typeof viCatalog> = {
   "catalog.detail.enrollToStart": "Enroll in this course to start learning today.",
   "catalog.detail.noContent": "No content yet.",
   "catalog.detail.lessonCount": "{n} lessons",
+  "catalog.lock.title": "Enroll to keep learning",
+  "catalog.lock.body": "The lesson “{title}” is part of the full course. Enroll to open it and everything that follows.",
+  "catalog.lock.trial": "Or try for free",
+  "catalog.lock.invite": "This course is open by class invite link only. Ask your instructor for the link.",
+  "catalog.lock.close": "Close",
   "catalog.detail.lockedLesson": "Enroll in the course to open this lesson",
   "catalog.detail.preview": "Try it free",
 

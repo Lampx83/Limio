@@ -38,6 +38,11 @@ export const viCatalog = {
   "catalog.detail.enrollToStart": "Hãy đăng ký khoá học để bắt đầu nội dung học tập ngay hôm nay.",
   "catalog.detail.noContent": "Chưa có nội dung.",
   "catalog.detail.lessonCount": "{n} bài",
+  "catalog.lock.title": "Đăng ký để học tiếp",
+  "catalog.lock.body": "Bài «{title}» thuộc nội dung đầy đủ của khoá. Đăng ký khoá học để xem bài này và các nội dung tiếp theo.",
+  "catalog.lock.trial": "Hoặc học thử miễn phí",
+  "catalog.lock.invite": "Khoá này chỉ vào bằng link mời của lớp. Hãy nhờ giảng viên gửi link mời để xem nội dung.",
+  "catalog.lock.close": "Đóng",
   "catalog.detail.lockedLesson": "Đăng ký khoá học để mở bài này",
   "catalog.detail.preview": "Học thử",
 
