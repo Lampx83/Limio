@@ -11,7 +11,7 @@ Play Store unless the wrapper itself changes.
 ```bash
 cd apps/mobile
 pnpm install
-CAPACITOR_SERVER_URL=https://your-prod-url.vercel.app npx cap add ios
+CAPACITOR_SERVER_URL=https://<production-web-url> npx cap add ios
 npx cap add android
 npx cap sync
 npx cap open ios       # opens Xcode

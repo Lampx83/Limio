@@ -27,7 +27,7 @@ Build theo phase, **không build hết module cùng lúc**. Phase 0 (LMS chạy 
 | Payment | Stripe + VNPay/Momo | Global + VN |
 | File storage | S3-compatible (R2 hoặc S3) | Submission, avatar, certificate |
 | Monitoring | Sentry + PostHog | Error + product analytics |
-| Hosting | Vercel (web) + Railway/Fly.io (DB) | |
+| Hosting | Docker trên server 224 (web + DB) | Xem mục 7 |
 
 ## 3. Repository structure (đích — pnpm workspaces)
 
@@ -234,7 +234,7 @@ Reverse proxy ngoài compose (Caddy/Nginx/Traefik) đứng trước `web` để 
 |---|---|
 | `Dockerfile` | Multi-stage: `deps → builder → migrator | runner`. Runner dùng Next.js standalone, non-root user (uid 1001), HEALTHCHECK qua curl. |
 | `docker-compose.prod.yml` | Stack production. Image tag = `${IMAGE_TAG:-latest}` (CI override = git SHA). |
-| `docker/cron/*` | Sidecar thay 2 cron Vercel cũ (`streak-grace-check` daily, `tournament-tick` mỗi 5 phút). |
+| `docker/cron/*` | Sidecar chạy các cron job (vd. `streak-grace-check` hằng ngày, `tournament-tick` mỗi 5 phút). |
 | `.env.prod.example` | Template biến môi trường production. **Không commit** `.env.prod`. |
 | `.github/workflows/ci.yml` | Lint/typecheck/test/build trên `ubuntu-latest` (cloud, free) + verify Docker image build. |
 | `.github/workflows/deploy.yml` | Chạy trên `[self-hosted, Linux]`. Build → migrate → roll out → wait healthy → prune. |

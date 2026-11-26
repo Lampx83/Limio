@@ -5,7 +5,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
  *
  * Two modes:
  *   - Live mode (recommended for MVP): `server.url` points to the production
- *     Vercel deployment. No native build needed when content updates.
+ *     web deployment. No native build needed when content updates.
  *   - Bundled mode: comment out `server.url`; `pnpm run build && next export`
  *     into `webDir`, then `npx cap sync` to ship offline-capable static bundle.
  *

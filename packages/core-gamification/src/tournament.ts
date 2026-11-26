@@ -799,7 +799,7 @@ export async function endTournament(
 }
 
 /**
- * Cron tick — run every 5 min via Vercel cron.
+ * Cron tick — run every 5 min by the docker cron sidecar (docker/cron/crontab).
  *  - Auto-flip status from `published` → `active` when startsAt has passed
  *  - Auto-flip `active` → `ended` when endsAt has passed; runs distributePrizes
  */
