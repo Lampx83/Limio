@@ -42,7 +42,7 @@ export const viCatalog = {
   "catalog.lock.body": "Bài «{title}» thuộc nội dung đầy đủ của khoá. Đăng ký khoá học để xem bài này và các nội dung tiếp theo.",
   "catalog.lock.trial": "Hoặc học thử miễn phí",
   "catalog.lock.inviteTitle": "Khoá này vào bằng link mời",
-  "catalog.lock.inviteBody": "Bài «{title}» thuộc khoá chỉ mở cho học viên có link mời của giảng viên. Nếu bạn đã nhận được link, hãy mở link đó để vào lớp. Chưa có link thì nhờ giảng viên gửi cho bạn.",
+  "catalog.lock.inviteBody": "Bài «{title}» thuộc khoá chỉ mở cho học viên có link mời của giáo viên. Nếu bạn đã nhận được link, hãy mở link đó để vào lớp. Chưa có link thì liên hệ giáo viên gửi cho bạn.",
   "catalog.lock.freeHint": "Khoá miễn phí, đăng ký chỉ mất vài giây.",
   "catalog.lock.close": "Đóng",
   "catalog.detail.lockedLesson": "Đăng ký khoá học để mở bài này",
