@@ -179,18 +179,6 @@ export default async function CatalogPage({
         </div>
       </div>
 
-      {/* Dẫn sang trang chủ của từng space (ẩn khi đang lọc/tìm kiếm để kết quả không bị đẩy xuống) */}
-      {!hasFilter && (
-        <CatalogSpaces
-          spaces={catalogSpaces}
-          title={t("catalog.spaces.title")}
-          sub={t("catalog.spaces.sub")}
-          openLabel={(n) => t("catalog.spaces.open", { n })}
-          viewAllLabel={t("catalog.spaces.viewAll")}
-          freeLabel={t("catalog.free")}
-        />
-      )}
-
       {/* Filters — collapsible on mobile via <details>, inline on lg+ */}
       <details
         className="group mt-8 rounded-2xl border border-token bg-[rgb(var(--surface))] shadow-card lg:open"
@@ -284,6 +272,18 @@ export default async function CatalogPage({
             </Link>
           ))}
         </div>
+      )}
+
+      {/* Dẫn sang trang chủ của từng space (ẩn khi đang lọc/tìm kiếm để kết quả không bị đẩy xuống) */}
+      {!hasFilter && (
+        <CatalogSpaces
+          spaces={catalogSpaces}
+          title={t("catalog.spaces.title")}
+          sub={t("catalog.spaces.sub")}
+          openLabel={(n) => t("catalog.spaces.open", { n })}
+          viewAllLabel={t("catalog.spaces.viewAll")}
+          freeLabel={t("catalog.free")}
+        />
       )}
 
       {/* Results */}
