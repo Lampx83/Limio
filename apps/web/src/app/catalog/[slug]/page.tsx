@@ -19,7 +19,7 @@ import { DiscountBadge, PriceBlock, PriceStrike } from "@/components/PriceTag";
 import { getPaymentEnabled, getSiteSetting } from "@/lib/site-settings";
 import { getConfiguredPaymentProviders } from "@/lib/paymentProviders";
 import { LessonVideoBadge, StickyMobileCTA } from "@/components/ui";
-import { Lock } from "lucide-react";
+import { Lock, Play } from "lucide-react";
 import { getSpaceForCourseSlug, spaceHomePath } from "@/lib/space/resolve";
 import { getT, getUiLang } from "@/lib/i18n/server";
 import { summarizeLessonVideos } from "@/lib/lessonVideo";
@@ -430,10 +430,13 @@ export default async function CourseDetailPage({
                   </span>
                 </header>
                 <ol className="mt-3 space-y-2">
-                  {m.lessons.map((l, li) => (
+                  {m.lessons.map((l, li) => {
+                    // Bài học thử miễn phí (người chưa ghi danh, khoá không mở công khai): làm nổi bật cả dòng để người xem thấy ngay chỗ vào thử.
+                    const isTrial = l.previewable && !publiclyReadable && !enrolled;
+                    return (
                     <li
                       key={l.id}
-                      className="flex items-start gap-3 rounded-lg px-2 py-1.5"
+                      className={`flex items-start gap-3 rounded-lg px-2 py-1.5 ${isTrial ? "bg-brand-soft ring-1 ring-brand-200" : ""}`}
                     >
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-700 tabular-nums">
                         {li + 1}
@@ -464,12 +467,17 @@ export default async function CourseDetailPage({
                               {l.title}
                             </a>
                           )}
-                          {/* A per-lesson "Preview" pill would be noise on a course
-                              where every lesson is open — the hero chip says it once. */}
-                          {l.previewable && !publiclyReadable && !enrolled && (
-                            <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                          {/* Nút "Học thử" nổi bật (bấm vào là mở bài). Khoá mở công khai thì không cần: chip ở banner đã nói một lần. */}
+                          {isTrial && (
+                            <Link
+                              href={`/learn/${params.slug}/lessons/${l.id}`}
+                              prefetch={false}
+                              className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white shadow-sm transition-colors hover:bg-brand-700"
+                              data-testid="lesson-trial"
+                            >
+                              <Play className="h-3 w-3 fill-current" aria-hidden />
                               {t("catalog.detail.preview")}
-                            </span>
+                            </Link>
                           )}
                           {(() => {
                             // Surface which lessons carry a lecture video, and how
@@ -506,7 +514,8 @@ export default async function CourseDetailPage({
                         )}
                       </div>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ol>
                 </li>
                 );

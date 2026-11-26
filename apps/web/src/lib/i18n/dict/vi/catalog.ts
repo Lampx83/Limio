@@ -39,7 +39,7 @@ export const viCatalog = {
   "catalog.detail.noContent": "Chưa có nội dung.",
   "catalog.detail.lessonCount": "{n} bài",
   "catalog.detail.lockedLesson": "Đăng ký khoá học để mở bài này",
-  "catalog.detail.preview": "Preview",
+  "catalog.detail.preview": "Học thử",
 
   // ── Thẻ bảng xếp hạng ──
   "catalog.lb.title": "Bảng xếp hạng",
