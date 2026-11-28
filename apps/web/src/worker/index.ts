@@ -11,6 +11,7 @@
 import * as Sentry from "@sentry/node";
 import { Worker, type Job } from "bullmq";
 import { getBullmqConnection, QUEUE_NAMES } from "../lib/queue";
+import { registerPlanTokenAllowance } from "../lib/planTokenAllowance";
 import {
   processRealtimePublishJob,
   type RealtimePublishJobData,
@@ -62,6 +63,8 @@ function reportJobFailure(queue: string, job: Job | undefined, err: Error) {
     },
   });
 }
+
+registerPlanTokenAllowance();
 
 const concurrency = Number(process.env.WORKER_CONCURRENCY ?? "50");
 

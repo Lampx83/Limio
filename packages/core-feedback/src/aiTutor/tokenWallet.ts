@@ -63,11 +63,31 @@ async function readNumericSetting(
   return fallback;
 }
 
-/** Hạn mức tháng của một người, theo vai trò cao nhất họ có. */
+type PlanTokenAllowanceResolver = (userId: string) => Promise<number | null>;
+
+// apps/web đăng ký lúc khởi động: core-feedback không được import core-lms
+// (CLAUDE.md §4.3), nên trần theo gói đi vào qua hàm này.
+let planResolver: PlanTokenAllowanceResolver | null = null;
+
+export function setPlanTokenAllowanceResolver(
+  fn: PlanTokenAllowanceResolver | null,
+): void {
+  planResolver = fn;
+}
+
+/** Hạn mức tháng của một người: theo gói (nếu có), không thì theo vai trò cao nhất họ có. */
 export async function resolveMonthlyAllowance(
   userId: string,
   db: PrismaClient = prisma,
 ): Promise<number> {
+  if (planResolver) {
+    try {
+      const fromPlan = await planResolver(userId);
+      if (fromPlan !== null) return fromPlan;
+    } catch {
+      // Lỗi tầng gói không được chặn người dùng: rơi về SiteSetting.
+    }
+  }
   // Đọc role thẳng qua Prisma chứ không gọi core-lms — hai module business
   // không được import nhau (CLAUDE.md §4.3), bảng chung là đường hợp lệ.
   const privileged = await db.userRole.findFirst({
