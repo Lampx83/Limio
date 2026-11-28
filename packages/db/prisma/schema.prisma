@@ -207,6 +207,7 @@ model User {
   // A6 — Certification
   certificates              Certificate[]
   examPracticeSessions      ExamPracticeSession[]
+  examSessionsCreated       ExamSession[]          @relation("ExamSessionCreator")
   writingFeedbacksReceived  WritingFeedback[]      @relation("WritingFeedbackOwner")
   writingFeedbacksReviewed  WritingFeedback[]      @relation("WritingFeedbackReviewer")
   submissionTranscripts     SubmissionTranscript[]
@@ -3321,6 +3322,9 @@ model ClassroomPoll {
   createdById String?
   createdBy   User?   @relation("PollCreator", fields: [createdById], references: [id], onDelete: SetNull)
 
+  /// Số lượt gửi tối đa của gói lúc tạo (chụp hạn mức gói lúc tạo; null = trần cứng cũ).
+  maxResponses Int?
+
   createdAt DateTime  @default(now())
   // Thùng rác của Hoạt động nhanh: GV xoá thì chỉ đặt mốc này (ẩn khỏi lịch sử, học viên
   // không vào được nữa); cron dọn vĩnh viễn sau 30 ngày. Xem core-lms teaching-tools/quick-activity-trash.ts.
@@ -3364,6 +3368,9 @@ model WordCloud {
 
   createdById String?
   createdBy   User?   @relation("WordCloudCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  /// Số lượt gửi tối đa của gói lúc tạo (chụp hạn mức gói lúc tạo; null = trần cứng cũ).
+  maxResponses Int?
 
   submissions WordCloudSubmission[]
 
@@ -3419,6 +3426,9 @@ model InteractiveBoard {
   // từ nơi khác. Mặc định TẮT (cho phép dán như hành vi cũ). Chỉ áp dụng phía học viên
   // (/join/[code]) — GV luôn dán được bình thường ở view của mình.
   blockPaste Boolean @default(false)
+
+  /// Số ghi chú tối đa của gói lúc tạo (chụp hạn mức gói lúc tạo; null = trần cứng cũ).
+  maxNotes Int?
 
   // Chế độ Whiteboard (Limio-Live): học viên vẽ 1 hình riêng rồi đăng lên bảng như 1 note ảnh,
   // thay vì gõ chữ. Cờ nằm ở board (không chỉ ở link tham gia) để học viên vào bằng cách nhập
@@ -3696,6 +3706,9 @@ model GameSession {
   // bằng thiết bị riêng + tự bấm, nhưng gộp điểm theo đội (trung bình cộng,
   // xem GameParticipant.teamId + lib/gameshow/bus.ts getTeamStandings).
   teamModeEnabled Boolean @default(false)
+
+  /// Số người chơi tối đa của gói lúc tạo (chụp hạn mức gói lúc tạo; null = trần cứng cũ).
+  maxParticipants Int?
 
   // Bộ màu giao diện chọn lúc tạo phiên (xem lib/gameshow/themes.ts). Chỉ là
   // key — CSS nằm ở globals.css; key lạ được client coi như mặc định.
@@ -5281,9 +5294,12 @@ model ExamSession {
   // NULL = không giới hạn. Thí sinh đã có trong danh sách nhập và người vào lại
   // không bị tính vào chặn. Thay Exam.openMaxAttempts (cộng dồn theo cả đề).
   maxCandidates       Int?
+  /// Người tạo ca; chụp hạn mức gói lúc tạo (null = ca cũ, không rõ chủ).
+  createdById         String?
   createdAt           DateTime              @default(now())
   updatedAt           DateTime              @updatedAt
 
+  createdBy  User?           @relation("ExamSessionCreator", fields: [createdById], references: [id], onDelete: SetNull)
   exam       Exam            @relation(fields: [examId], references: [id], onDelete: Cascade)
   round      ExamRound?      @relation(fields: [roundId], references: [id], onDelete: Restrict)
   cohort     CourseSection?  @relation(fields: [cohortId], references: [id], onDelete: Cascade)
@@ -5298,6 +5314,7 @@ model ExamSession {
   @@index([examId, opensAt])
   @@index([roundId, opensAt])
   @@index([cohortId])
+  @@index([createdById])
   @@map("ExamSchedule")
 }
 
