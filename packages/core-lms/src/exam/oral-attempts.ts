@@ -9,7 +9,7 @@ import { isSessionOpen } from "./session-window";
 import { assertLegacyOralEnabled, isLegacyOralDisabled } from "./legacy-oral-switch";
 import { pickOralTopicForAttempt } from "./oral-topics";
 import { ExamError } from "./types";
-import { assertUsageQuota, clampSessionCap, getPlanLimit } from "../plans/quota";
+import { assertUsageQuota } from "../plans/quota";
 import { resolveCourseOwner } from "../storage/ledger";
 
 /**
@@ -258,7 +258,8 @@ export async function openOralExamSession(
   });
 
   if (!existing) {
-    const planCap = await getPlanLimit(actorUserId, "exam.session.max_candidates", db);
+    // Không chụp maxCandidates theo gói: đường vấn đáp không kiểm số thí sinh
+    // (giới hạn của vấn đáp là lượt/tháng ở assertOralMonthlyQuota).
     for (let i = 0; i < 5; i++) {
       const joinCode = generateOralJoinCode();
       try {
@@ -272,7 +273,6 @@ export async function openOralExamSession(
             closesAt: null,
             scale: "simple",
             createdById: actorUserId,
-            maxCandidates: clampSessionCap(undefined, planCap),
             oralJoinCode: joinCode,
             durationOverrideMin: opts.durationOverrideMin ?? null,
           },
