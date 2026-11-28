@@ -10,6 +10,7 @@ import { motifSvgBody } from "@/lib/limioLiveMotifArt";
 import { brandCssVars, brandEffectiveThemeId } from "@/lib/limioLiveBrand";
 import { useLiveBrand } from "../liveBrandContext";
 import { isDarkTheme, layoutThemeClass, slideBgFor } from "../slideThemes";
+import { planLimitMessage } from "@/lib/planLimit";
 
 // Chọn hoa văn trang trí (limioLiveMotifs): cho cả bài trong bảng Giao diện, và riêng một slide trong khung sửa.
 // Slide Chữ và hình còn có ảnh riêng của giảng viên (tải từ máy, kéo thả, dán Ctrl+V, dán địa chỉ; mockup
@@ -158,6 +159,7 @@ const SLOT_IMAGE_MAX = 10 * 1024 * 1024;
 
 /** Lời báo lỗi theo mã của route slot-image: nói rõ phải làm gì. */
 function slotImageError(code: string, name?: string): string {
+  if (code.startsWith("Thầy/cô")) return code; // câu hạn mức của gói (planLimitMessage)
   switch (code) {
     case "too_large":
       return "Ảnh quá giới hạn 10 MB. Thầy/cô thu nhỏ ảnh rồi tải lại.";
@@ -193,7 +195,7 @@ function OwnImageTiles({ onImage }: { onImage: (c: SlotImageChange) => void }) {
         ...(typeof body === "string" ? { headers: { "content-type": "application/json" }, body } : { body }),
       });
       const j = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-      if (!res.ok || !j.url) throw new Error(j.error ?? "upload_failed");
+      if (!res.ok || !j.url) throw new Error(planLimitMessage(j) ?? j.error ?? "upload_failed");
       // Ảnh mới thay ảnh cũ: bỏ mô tả, cách đặt, nguồn của ảnh trước.
       onImage({ imageUrl: j.url, imageAlt: undefined, imageFit: undefined, imageCredit: undefined, imageSourceUrl: sourceUrl });
       setUrl("");

@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { prisma } from "@feedbackme/db";
 import { requireFeature } from "@/lib/session";
@@ -55,6 +56,8 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     );
   }
 
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const buf = Buffer.from(await file.arrayBuffer());
 
   // Ảnh: kiểm + thu nhỏ + thumbnail. PDF: lưu nguyên.

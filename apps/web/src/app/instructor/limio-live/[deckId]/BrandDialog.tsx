@@ -16,6 +16,7 @@ import type { DeckOrgBrand } from "@/lib/limioLiveBrandServer";
 import BrandEditor from "./BrandEditor";
 import BrandTemplateGallery from "./BrandTemplateGallery";
 import { useBrandDraft } from "./useBrandDraft";
+import { planLimitMessage } from "@/lib/planLimit";
 
 type Mode = "org" | "custom" | "none";
 
@@ -91,7 +92,8 @@ export default function BrandDialog({
       const res = await fetch(apiUrl("/api/instructor/limio-live/brand-logo"), { method: "POST", body: fd });
       const j = (await res.json().catch(() => null)) as { url?: string; error?: string } | null;
       if (!res.ok || !j?.url) {
-        toast.error(res.status === 415 ? "Chỉ nhận ảnh PNG, JPG hoặc WebP" : res.status === 413 ? "Logo quá lớn (tối đa 5 MB)" : "Tải logo thất bại");
+        const limitMsg = planLimitMessage(j);
+        toast.error(limitMsg ?? (res.status === 415 ? "Chỉ nhận ảnh PNG, JPG hoặc WebP" : res.status === 413 ? "Logo quá lớn (tối đa 5 MB)" : "Tải logo thất bại"));
         return;
       }
       update({ logoUrl: j.url });

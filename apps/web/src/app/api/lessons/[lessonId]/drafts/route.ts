@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { NextResponse } from "next/server";
 import { AiGenerationError, AiTutorError, LESSON_OUTLINE_MIN_CHARS, generateLessonOutline } from "@feedbackme/core-feedback";
 import {
@@ -126,6 +127,8 @@ export async function POST(req: Request, { params }: { params: { lessonId: strin
     const buf = Buffer.from(await file.arrayBuffer());
     if (kind.kind === "docx") {
       try {
+        const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+        if (quotaBlock) return quotaBlock;
         const converted = await convertDocxToHtml(buf, userId);
         warnings.push(...converted.warnings);
         return await keepFormatResponse(userId, params.lessonId, converted.html, file.name, "docx", warnings);

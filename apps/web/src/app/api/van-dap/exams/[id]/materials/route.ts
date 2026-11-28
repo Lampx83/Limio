@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
@@ -49,6 +50,8 @@ export function POST(req: Request, { params }: { params: { id: string } }) {
     const rawTitle = form.get("title");
     const title = (typeof rawTitle === "string" && rawTitle.trim() ? rawTitle : file.name).trim().slice(0, VAN_DAP_LIMITS.titleMax);
 
+    const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+    if (quotaBlock) return quotaBlock;
     const buf = Buffer.from(await file.arrayBuffer());
     const text = await extractMaterialText(buf, file.type);
     if (text === null) throw new VanDapError("material_unreadable");

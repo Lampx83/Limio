@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ImagePlus, Trash2 } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
 import { toast } from "@/lib/toast";
+import { planLimitMessage } from "@/lib/planLimit";
 
 /**
  * Ảnh bìa / banner của khoá (docs/tieu-chi/trang-khoa-hoc-banner-sach.md, AC3). Tải lên và gỡ có hiệu lực NGAY (không đợi
@@ -32,7 +33,7 @@ export default function CourseCoverUpload({ courseId, initialUrl }: { courseId: 
       form.set("file", file);
       const res = await fetch(apiUrl(`/api/instructor/courses/${courseId}/cover`), { method: "POST", body: form });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) return void toast.error("Tải ảnh thất bại", { description: data.message ?? data.error ?? "Vui lòng thử lại." });
+      if (!res.ok) return void toast.error("Tải ảnh thất bại", { description: planLimitMessage(data) ?? data.message ?? data.error ?? "Vui lòng thử lại." });
       setUrl(data.coverUrl as string);
       toast.success("Đã cập nhật ảnh bìa");
       router.refresh();

@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { NextResponse } from "next/server";
 import {
   H5pError,
@@ -32,6 +33,8 @@ export async function POST(req: Request) {
   if (!(file instanceof File)) {
     return NextResponse.json({ error: "validation_failed", details: "no_file" }, { status: 400 });
   }
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const buf = Buffer.from(await file.arrayBuffer());
   try {
     const pkg = await uploadH5pPackage(userId, buf, file.name);

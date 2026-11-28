@@ -16,6 +16,7 @@ import {
 import { apiUrl } from "@/lib/apiUrl";
 import { toast } from "@/lib/toast";
 import { RESOURCE_TYPE_LABELS, type ResourceType } from "./ResourceContent";
+import { planLimitMessage } from "@/lib/planLimit";
 
 const RichTextEditor = dynamic(() => import("@/components/RichTextEditor"), { ssr: false });
 
@@ -91,7 +92,7 @@ async function uploadResourceFile(file: File, kind: string): Promise<{ url: stri
   const res = await fetch(apiUrl("/api/instructor/limio-live/resource-upload"), { method: "POST", body: form });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.error ?? "upload_failed");
+    throw new Error(planLimitMessage(err) ?? err.error ?? "upload_failed");
   }
   return res.json();
 }
@@ -122,8 +123,9 @@ export function ResourceAuthorForm({
         onChange({ ...payload, url: uploaded.url });
       }
       toast.success("Đã tải file lên");
-    } catch {
-      toast.error("Tải file thất bại — kiểm tra định dạng/kích thước");
+    } catch (e) {
+      const limitMsg = e instanceof Error && e.message.startsWith("Thầy/cô") ? e.message : null;
+      toast.error(limitMsg ?? "Tải file thất bại — kiểm tra định dạng/kích thước");
     } finally {
       setUploading(false);
     }

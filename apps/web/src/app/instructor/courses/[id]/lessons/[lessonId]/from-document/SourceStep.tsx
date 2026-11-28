@@ -5,6 +5,7 @@ import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { LESSON_MAX_WORDS, type LessonTemplateKey } from "@feedbackme/shared-types";
 import { apiUrl } from "@/lib/apiUrl";
 import TemplatePicker from "./TemplatePicker";
+import { planLimitMessage } from "@/lib/planLimit";
 
 const ERRORS: Record<string, string> = {
   file_too_large: "Tệp lớn hơn 10 MB. Hãy chia nhỏ tài liệu hoặc dán phần cần dùng.",
@@ -66,7 +67,7 @@ export default function SourceStep({
       const res = await fetch(apiUrl(`/api/lessons/${lessonId}/drafts`), { method: "POST", body: fd });
       if (!res.ok || !res.body) {
         const d = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(d.error ?? `http_${res.status}`);
+        throw new Error(planLimitMessage(d) ?? d.error ?? `http_${res.status}`);
       }
       // Tệp Word/Markdown vào thẳng bài (không qua AI): trả một JSON thay vì luồng tiến độ.
       if (res.headers.get("content-type")?.includes("application/json")) {
@@ -101,7 +102,7 @@ export default function SourceStep({
       throw new Error("generate_failed");
     } catch (e) {
       const code = e instanceof Error ? e.message : String(e);
-      setError(ERRORS[code] ?? "AI chưa lập được dàn ý. Vui lòng thử lại sau ít phút.");
+      setError(ERRORS[code] ?? (code.startsWith("Thầy/cô") ? code : "AI chưa lập được dàn ý. Vui lòng thử lại sau ít phút."));
       setStage(-1);
     }
   }

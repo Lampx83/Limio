@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { LIMITS, errorText } from "./types";
 import type { PanelProps } from "./VanDapEditor";
+import { planLimitMessage } from "@/lib/planLimit";
 
 function size(n: number | null): string {
   if (!n) return "";
@@ -42,7 +43,7 @@ export default function MaterialsPanel({
       const out = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
         // AC1.2: nói rõ ngay, không im lặng.
-        setWarn(errorText(out.error));
+        setWarn(planLimitMessage(out) ?? errorText(out.error));
         return;
       }
       choose(null);

@@ -178,7 +178,7 @@ function AudioChip({ id, url, onChange, label }: { id: string; url: string; onCh
     const r = await uploadLessonAudio(file);
     setBusy(false);
     if (r.ok) onChange(r.url);
-    else setErr(lmsErrorMessage(r.error, r.status));
+    else setErr(r.message ?? lmsErrorMessage(r.error, r.status));
   }
 
   const picker = (text: string, icon: boolean) => (

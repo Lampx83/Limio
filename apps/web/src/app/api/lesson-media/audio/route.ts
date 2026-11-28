@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isInstructor } from "@feedbackme/core-lms";
@@ -45,6 +46,8 @@ export async function POST(req: Request) {
   const now = new Date();
   const filename = `${userId}-${now.getTime()}-${randomBytes(8).toString("hex")}.${check.ext}`;
   const key = lessonAudioKey(now, filename);
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const buf = Buffer.from(await file.arrayBuffer());
   await storageFor(key).put(key.key, buf, file.type);
 

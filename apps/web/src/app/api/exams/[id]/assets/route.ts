@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
@@ -86,6 +87,8 @@ export async function POST(
   const now = new Date();
   const filename = `${examId}-${now.getTime()}-${randomBytes(8).toString("hex")}.${ext}`;
   const key = examAssetKey(now, filename);
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const buf = Buffer.from(await file.arrayBuffer());
   const storage = storageFor(key);
   await storage.put(key.key, buf, file.type);

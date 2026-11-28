@@ -14,6 +14,7 @@ import { apiUrl } from "@/lib/apiUrl";
 import SkillPicker from "./SkillPicker";
 import { renderDoc, type TiptapDoc } from "@/components/exam/PassageView";
 import { PASSAGE_TABLE_MAX_COLS, PASSAGE_TABLE_MAX_ROWS, findUnsupported, htmlToPassageDocChecked, passageDocToHtml, unsupportedLabels } from "@/lib/passageDoc";
+import { planLimitMessage } from "@/lib/planLimit";
 
 // Trình soạn Tiptap chỉ chạy ở trình duyệt (cần DOM).
 const PassageRichEditor = dynamic(() => import("@/components/exam/PassageRichEditor"), {
@@ -159,7 +160,7 @@ export default function PassageEditor({ mode, examId, passageId, initial, onClos
       const res = await fetch(apiUrl(`/api/exams/${examId}/assets`), { method: "POST", body: form });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data?.url) {
-        window.alert(`Upload lỗi: ${data?.error ?? res.status}`);
+        window.alert(planLimitMessage(data) ?? `Upload lỗi: ${data?.error ?? res.status}`);
         return null;
       }
       return { url: data.url as string, alt: trimmed };
@@ -217,7 +218,7 @@ export default function PassageEditor({ mode, examId, passageId, initial, onClos
         const res = await fetch(apiUrl(`/api/exams/${examId}/assets`), { method: "POST", body: form });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          setDialogError(`Tải lên lỗi: ${data?.error ?? res.status}`);
+          setDialogError(planLimitMessage(data) ?? `Tải lên lỗi: ${data?.error ?? res.status}`);
           return;
         }
         const name = examAssetFilenameFromUrl(data.url);
@@ -232,7 +233,7 @@ export default function PassageEditor({ mode, examId, passageId, initial, onClos
           const res = await fetch(apiUrl("/api/lesson-media/videos"), { method: "POST", body: form });
           const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
           if (!res.ok || !data.url) {
-            setDialogError(videoUploadErrorMessage(data.error, res.status));
+            setDialogError(planLimitMessage(data) ?? videoUploadErrorMessage(data.error, res.status));
             return;
           }
           src = data.url;

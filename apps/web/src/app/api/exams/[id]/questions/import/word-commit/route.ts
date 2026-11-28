@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { NextResponse } from "next/server";
 import { commitWordImport, parseWordUpload, readWordUpload } from "@/lib/examWordImport";
 
@@ -11,6 +12,8 @@ export const runtime = "nodejs";
 export async function POST(req: Request, { params }: { params: { id: string } }) {
   const up = await readWordUpload(req, params.id);
   if (up instanceof NextResponse) return up;
+  const quotaBlock = await assertStorageQuotaResponse(up.userId, up.buf.length);
+  if (quotaBlock) return quotaBlock;
   const parsed = await parseWordUpload(up.buf);
   if (!parsed) return NextResponse.json({ error: "invalid_docx" }, { status: 422 });
   if (parsed.rows.length === 0) return NextResponse.json({ error: "no_questions_found" }, { status: 422 });

@@ -24,6 +24,7 @@ import {
 } from "./boardNoteStyle";
 import NoteAttachment from "./NoteAttachment";
 import { LimeSliceIcon, WatermelonSliceIcon } from "@/components/BrandIcons";
+import { planLimitMessage } from "@/lib/planLimit";
 
 interface BoardNote {
   id: string;
@@ -427,6 +428,8 @@ export default function InteractiveBoard({ onExit, drawing = false }: Interactiv
     );
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
+      const limitMsg = planLimitMessage(err);
+      if (limitMsg) throw new Error(limitMsg);
       if (err.error === "file_too_large") {
         throw new Error(`File quá lớn — tối đa ${Math.round(BOARD_ATTACHMENT_MAX_BYTES / (1024 * 1024))}MB`);
       }

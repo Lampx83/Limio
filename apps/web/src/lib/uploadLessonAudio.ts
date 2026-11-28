@@ -1,9 +1,10 @@
 import { apiUrl } from "@/lib/apiUrl";
 import { AUDIO_MAX_BYTES } from "@/lib/lessonAudio";
+import { planLimitMessage } from "@/lib/planLimit";
 
 export type UploadAudioResult =
   | { ok: true; url: string; originalName: string }
-  | { ok: false; error: string; status?: number };
+  | { ok: false; error: string; status?: number; message?: string };
 
 /**
  * LANG G2 — upload audio cho từng dòng từ vựng / từng lượt hội thoại. Trả kết quả
@@ -26,7 +27,8 @@ export async function uploadLessonAudio(
   }
   if (!res.ok) {
     const d = (await res.json().catch(() => ({}))) as { error?: string };
-    return { ok: false, error: d.error ?? "upload_failed", status: res.status };
+    const message = planLimitMessage(d) ?? undefined;
+    return { ok: false, error: d.error ?? "upload_failed", status: res.status, ...(message ? { message } : {}) };
   }
   const data = (await res.json().catch(() => ({}))) as { url?: string };
   if (!data.url) return { ok: false, error: "upload_failed", status: res.status };

@@ -56,3 +56,15 @@ export function describePlanLimit(details: PlanLimitDetails): string {
   }
   return base;
 }
+
+/**
+ * Câu cho giảng viên khi API trả `plan_limit_reached` (HTTP 409 từ `mapKnownError` hoặc
+ * `assertStorageQuotaResponse`); `null` khi body không phải lỗi hạn mức. Dùng ở các
+ * nơi tải tệp lên để hiện đúng câu thay cho mã lỗi chung.
+ */
+export function planLimitMessage(body: unknown): string | null {
+  if (!body || typeof body !== "object") return null;
+  const b = body as { error?: unknown; details?: unknown };
+  if (b.error !== "plan_limit_reached" || !b.details || typeof b.details !== "object") return null;
+  return describePlanLimit(b.details as PlanLimitDetails);
+}

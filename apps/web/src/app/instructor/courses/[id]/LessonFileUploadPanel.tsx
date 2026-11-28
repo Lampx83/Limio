@@ -4,6 +4,7 @@ import { useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { formatBytes } from "@/lib/formatBytes";
 import { lmsErrorMessage } from "@/lib/lmsErrors";
+import { planLimitMessage } from "@/lib/planLimit";
 import {
   LESSON_FILE_MAX_BYTES,
   LESSON_FILE_UPLOAD_ACCEPT,
@@ -63,6 +64,11 @@ export default function LessonFileUploadPanel({
       const d = ct.includes("application/json")
         ? ((await res.json().catch(() => ({}))) as { error?: string })
         : {};
+      const limitMsg = planLimitMessage(d);
+      if (limitMsg) {
+        setError(limitMsg);
+        return;
+      }
       // 413 không kèm JSON = reverse proxy chặn trước khi tới Next.js.
       if (res.status === 413 && d.error !== "file_too_large") {
         setError(

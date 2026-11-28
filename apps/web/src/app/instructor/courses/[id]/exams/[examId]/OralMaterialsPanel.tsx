@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
 import EmptyState from "@/components/ui/EmptyState";
+import { planLimitMessage } from "@/lib/planLimit";
 
 type MaterialType = "document" | "topic_list" | "rubric";
 
@@ -360,7 +361,7 @@ function UploadForm({
     setBusy(false);
     if (!res.ok) {
       const code = typeof data?.error === "string" ? data.error : "";
-      setErr(FRIENDLY_ERROR[code] ?? code ?? "Tải lên thất bại.");
+      setErr(planLimitMessage(data) ?? FRIENDLY_ERROR[code] ?? code ?? "Tải lên thất bại.");
       return;
     }
     onDone();

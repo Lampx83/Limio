@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { AUDIO_DIALOG_HINT, AUDIO_LIMIT, checkAudioFile } from "@/lib/mediaLimits";
+import { planLimitMessage } from "@/lib/planLimit";
 
 /** Nhãn mô tả (alt) gửi kèm tệp: route tải lên bắt buộc có, và đây là chỗ giảng viên nhận ra tệp trong kho. */
 export const SAMPLE_AUDIO_ALT = "Audio bài mẫu";
@@ -57,7 +58,7 @@ export default function EssayAudioField({
       const res = await fetch(apiUrl(`/api/exams/${examId}/assets`), { method: "POST", body: form });
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
-        setError(uploadErrorMessage(data.error, res.status));
+        setError(planLimitMessage(data) ?? uploadErrorMessage(data.error, res.status));
         return;
       }
       onChange(data.url);

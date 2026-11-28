@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { requireUserId } from "@/lib/session";
@@ -60,6 +61,8 @@ export async function POST(req: Request) {
   const suffix = randomBytes(8).toString("hex");
   const filename = `${userId}-${now.getTime()}-${suffix}.html`;
   const key = lessonHtmlKey(now, filename);
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const buf = Buffer.from(await file.arrayBuffer());
   await storageFor(key).put(key.key, buf, "text/html");
 

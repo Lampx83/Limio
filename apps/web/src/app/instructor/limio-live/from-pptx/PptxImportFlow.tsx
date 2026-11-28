@@ -13,6 +13,7 @@ import type { PptxDeck } from "@/lib/pptxImport";
 import { appendBack, estimateRestructureTokens, importSourceText, toImportedSlide, type ImportReport } from "@/lib/limioLivePptx";
 import { takeHandedOffPptx } from "@/lib/limioLiveCreateSource";
 import CompareView from "./CompareView";
+import { planLimitMessage } from "@/lib/planLimit";
 
 const MAX_MB = 50;
 
@@ -166,7 +167,7 @@ export default function PptxImportFlow() {
         const res = await fetch(apiUrl("/api/instructor/limio-live/import-pptx"), { method: "POST", body: fd });
         if (!res.ok || !res.body) {
           const j = (await res.json().catch(() => null)) as { error?: string } | null;
-          return setError(ERROR_TEXT[j?.error ?? ""] ?? ERROR_TEXT.import_failed!);
+          return setError(planLimitMessage(j) ?? ERROR_TEXT[j?.error ?? ""] ?? ERROR_TEXT.import_failed!);
         }
         let got: Ev | null = null;
         let failed: string | null = null;

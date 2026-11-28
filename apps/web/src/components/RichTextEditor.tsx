@@ -16,6 +16,7 @@ import { lessonStyleVars } from "@/lib/lessonLook";
 import { LESSON_FONT_VARIABLES } from "./lesson/lessonFonts";
 import LessonLookMenu from "./lesson/LessonLookMenu";
 import "./lesson/lessonLook.css";
+import { planLimitMessage } from "@/lib/planLimit";
 
 interface Props {
   value: string;
@@ -76,7 +77,7 @@ async function uploadImageFile(file: File): Promise<string> {
   });
   if (!res.ok) {
     const d = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new Error(d.error ?? `upload_failed_${res.status}`);
+    throw new Error(planLimitMessage(d) ?? d.error ?? `upload_failed_${res.status}`);
   }
   const data = (await res.json()) as { url: string };
   return data.url;
