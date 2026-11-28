@@ -1,4 +1,6 @@
 import { prisma } from "@feedbackme/db";
+import { activityCap } from "@/lib/planLimit";
+import { MAX_PARTICIPANTS_PER_SESSION } from "@/lib/gameshow/constants";
 
 export const runtime = "nodejs";
 
@@ -12,6 +14,7 @@ export async function GET(_req: Request, { params }: { params: { code: string } 
       title: true,
       teamModeEnabled: true,
       theme: true,
+      maxParticipants: true,
       _count: { select: { participants: true, questions: true } },
       teams: {
         orderBy: { createdAt: "asc" },
@@ -32,6 +35,7 @@ export async function GET(_req: Request, { params }: { params: { code: string } 
     quizTitle: gameSession.title,
     questionCount: gameSession._count.questions,
     participantCount: gameSession._count.participants,
+    maxParticipants: activityCap(gameSession.maxParticipants, MAX_PARTICIPANTS_PER_SESSION),
     teamModeEnabled: gameSession.teamModeEnabled,
     theme: gameSession.theme,
     teams: gameSession.teams.map((t) => ({

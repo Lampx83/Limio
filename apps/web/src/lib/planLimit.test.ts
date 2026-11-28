@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLAN_LIMIT_LEARNER_TEXT, activityCap, snapshotActivityLimit, ACTIVITY_HARD_CAP, describePlanLimit } from "./planLimit";
+import { gameshowFullText, PLAN_LIMIT_LEARNER_TEXT, activityCap, snapshotActivityLimit, ACTIVITY_HARD_CAP, describePlanLimit } from "./planLimit";
 
 const base = { allowed: false, planKey: "free" } as const;
 
@@ -42,6 +42,17 @@ describe("PLAN_LIMIT_LEARNER_TEXT", () => {
       "Buổi vấn đáp tạm thời chưa nhận thêm lượt. Em hãy báo giảng viên.",
     );
     for (const t of Object.values(PLAN_LIMIT_LEARNER_TEXT)) expect(t).not.toMatch(/gói|Free|Pro|giá/i);
+  });
+});
+
+describe("gameshowFullText", () => {
+  it("thay {n} bằng sức chứa", () => {
+    expect(gameshowFullText(40)).toBe("Phòng đã đầy (tối đa 40 người).");
+  });
+  it("phòng chụp 40: người thứ 41 bị từ chối", () => {
+    expect(41 >= activityCap(40, 300)).toBe(true);
+    expect(40 >= activityCap(40, 300)).toBe(true);
+    expect(39 >= activityCap(40, 300)).toBe(false);
   });
 });
 

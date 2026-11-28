@@ -24,6 +24,11 @@ export function snapshotActivityLimit(planLimit: number | null, hardCap: number)
   return planLimit == null ? null : Math.min(planLimit, hardCap);
 }
 
+/** Câu "phòng đã đầy" cho học viên, thay {n} bằng sức chứa. */
+export function gameshowFullText(cap: number): string {
+  return PLAN_LIMIT_LEARNER_TEXT.gameshow.replace("{n}", String(cap));
+}
+
 /** Câu cho giảng viên khi chạm hạn mức. */
 export function describePlanLimit(details: PlanLimitDetails): string {
   const used = NF.format(details.used);
