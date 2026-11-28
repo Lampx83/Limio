@@ -115,7 +115,10 @@ export async function POST(req: Request, { params }: { params: { code: string } 
   const poster = await auth();
   const isOwner = !!poster?.user?.id && poster.user.id === board.ownerId;
   if (!isOwner) {
-    const count = await prisma.boardNote.count({ where: { boardId: board.id } });
+    // Ghi chú của chính chủ bảng (authorId = ownerId) không tính vào hạn mức; ghi chú cũ authorId null vẫn tính.
+    const count = await prisma.boardNote.count({
+      where: { boardId: board.id, OR: [{ authorId: null }, { authorId: { not: board.ownerId } }] },
+    });
     if (count >= activityCap(board.maxNotes, ACTIVITY_HARD_CAP.board)) {
       return Response.json({ error: "board_full" }, { status: 403 });
     }
@@ -129,6 +132,7 @@ export async function POST(req: Request, { params }: { params: { code: string } 
   const note = await prisma.boardNote.create({
     data: {
       boardId: board.id,
+      authorId: poster?.user?.id ?? null,
       authorName: parsed.authorName.trim(),
       content: parsed.content.trim(),
       color,
