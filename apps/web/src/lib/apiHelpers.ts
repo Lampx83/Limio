@@ -22,6 +22,7 @@ import {
   MisconceptionError,
   NoteError,
   OrderRefundError,
+  PlanLimitError,
   PortfolioError,
   QuizError,
   SectionDeadlineError,
@@ -35,6 +36,9 @@ import { MeetingNoteDraftError } from "@feedbackme/core-feedback";
  * Returns null if not a known error — caller should rethrow.
  */
 export function mapKnownError(err: unknown): NextResponse | null {
+  if (err instanceof PlanLimitError) {
+    return NextResponse.json({ error: err.code, details: err.details }, { status: 409 });
+  }
   if (err instanceof CourseAuthzError) {
     const status = err.code === "not_found" ? 404 : 403;
     return NextResponse.json({ error: err.code }, { status });
