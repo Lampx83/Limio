@@ -1,22 +1,25 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { prisma } from "@feedbackme/db";
 import {
-  DEFAULT_MONTHLY_TOKENS_LEARNER,
-  MONTHLY_TOKENS_LEARNER_KEY,
   resolveMonthlyAllowance,
   setPlanTokenAllowanceResolver,
 } from "../aiTutor/tokenWallet";
 
+// Không ghi/xoá SiteSetting dùng chung: các file test khác chạy song song đọc cùng khoá.
 async function makeUser(slug: string) {
   return prisma.user.create({
     data: { email: `pta-${slug}@e.com`, passwordHash: "x", displayName: slug },
   });
 }
 
+async function baseline(userId: string) {
+  setPlanTokenAllowanceResolver(null);
+  return resolveMonthlyAllowance(userId);
+}
+
 describe("resolveMonthlyAllowance theo gói", () => {
-  afterEach(async () => {
+  afterEach(() => {
     setPlanTokenAllowanceResolver(null);
-    await prisma.siteSetting.deleteMany({ where: { key: MONTHLY_TOKENS_LEARNER_KEY } });
   });
 
   it("resolver trả số ⇒ dùng số đó", async () => {
@@ -25,29 +28,27 @@ describe("resolveMonthlyAllowance theo gói", () => {
     expect(await resolveMonthlyAllowance(u.id)).toBe(300000);
   });
 
-  it("resolver trả null ⇒ SiteSetting", async () => {
+  it("resolver trả null ⇒ như khi không có resolver", async () => {
     const u = await makeUser("null");
-    await prisma.siteSetting.upsert({
-      where: { key: MONTHLY_TOKENS_LEARNER_KEY },
-      create: { key: MONTHLY_TOKENS_LEARNER_KEY, value: "4321" },
-      update: { value: "4321" },
-    });
+    const base = await baseline(u.id);
     setPlanTokenAllowanceResolver(async () => null);
-    expect(await resolveMonthlyAllowance(u.id)).toBe(4321);
+    expect(await resolveMonthlyAllowance(u.id)).toBe(base);
   });
 
-  it("resolver ném ⇒ SiteSetting", async () => {
+  it("resolver ném ⇒ như khi không có resolver", async () => {
     const u = await makeUser("throw");
+    const base = await baseline(u.id);
     setPlanTokenAllowanceResolver(async () => {
       throw new Error("boom");
     });
-    expect(await resolveMonthlyAllowance(u.id)).toBe(DEFAULT_MONTHLY_TOKENS_LEARNER);
+    expect(await resolveMonthlyAllowance(u.id)).toBe(base);
   });
 
   it("gỡ resolver bằng null", async () => {
     const u = await makeUser("unset");
-    setPlanTokenAllowanceResolver(async () => 300000);
+    const base = await baseline(u.id);
+    setPlanTokenAllowanceResolver(async () => base + 12345);
     setPlanTokenAllowanceResolver(null);
-    expect(await resolveMonthlyAllowance(u.id)).toBe(DEFAULT_MONTHLY_TOKENS_LEARNER);
+    expect(await resolveMonthlyAllowance(u.id)).toBe(base);
   });
 });
