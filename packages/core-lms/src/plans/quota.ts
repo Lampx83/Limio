@@ -374,10 +374,11 @@ async function evaluate(subject: QuotaSubject, key: UsageMetric, opts: QuotaOpti
     const orgSubs = subs.filter((s) => s.scope === "organization");
 
     const individual = await individualLimit(userId, key, individualSubs, now, db);
-    sources = [{ src: individual, used: await countUsed(key, { userId }, now, db) }];
+    const individualUsed = await countUsed(key, { userId }, now, db);
+    sources = [{ src: individual, used: individualUsed }];
     // Cá nhân được ưu tiên: còn chỗ thì quyết định luôn, khỏi đếm cả tổ chức
     // (đếm tổ chức là truy vấn nặng nhất của mỗi lần kiểm).
-    const individualFits = fits(individual.limit, sources[0].used, increment);
+    const individualFits = fits(individual.limit, individualUsed, increment);
     if (!individualFits && user.organizationId) {
       const org = await organizationLimit(user.organizationId, key, orgSubs, db);
       if (org) {
