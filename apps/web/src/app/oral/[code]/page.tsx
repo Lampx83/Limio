@@ -1,7 +1,8 @@
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { ExamError, joinOralSessionByCode, resolveOralJoinCode } from "@feedbackme/core-lms";
+import { ExamError, joinOralSessionByCode, PlanLimitError, resolveOralJoinCode } from "@feedbackme/core-lms";
+import { PLAN_LIMIT_LEARNER_TEXT } from "@/lib/planLimit";
 import { auth } from "@/lib/auth";
 import { detectInAppBrowser } from "@/lib/inAppBrowser";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
@@ -67,6 +68,17 @@ export default async function OralJoinByCodePage({
     const r = await joinOralSessionByCode(session.user.id, code, { retake });
     redirect(`/learn/${courseSlug}/exams/${r.examId}/oral/${r.attemptId}`);
   } catch (e) {
+    if (e instanceof PlanLimitError) {
+      return (
+        <main className="mx-auto max-w-md px-4 py-16 text-center">
+          <h1 className="mb-2 text-xl font-semibold">Không vào được buổi vấn đáp</h1>
+          <p className="text-sm text-faint">{PLAN_LIMIT_LEARNER_TEXT.oral}</p>
+          <a href="/" className="mt-6 inline-block text-sm font-medium text-lime-700 hover:text-lime-800 hover:underline dark:text-lime-400 dark:hover:text-lime-300">
+            ← Trang chủ
+          </a>
+        </main>
+      );
+    }
     if (e instanceof ExamError) {
       if (e.code === "attempt_already_submitted" || e.code === "attempt_limit_reached") {
         const existing = await prisma.examAttempt.findFirst({

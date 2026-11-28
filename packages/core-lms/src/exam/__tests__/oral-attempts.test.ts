@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { prisma } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { createCourse } from "../../courses/courses";
@@ -19,6 +19,8 @@ import {
   startOralExamAttempt,
 } from "../";
 import { openForEnrolled } from "../../test/openForEnrolled";
+import { PlanLimitError, vnMonthRange } from "../../plans/quota";
+import { seedFlagsAndPlans } from "../../plans/__tests__/planFixtures";
 
 const BASE = "http://localhost:3000";
 
@@ -622,5 +624,90 @@ describe("deleteOralAttempt (A6.5 rewrite)", () => {
     await expect(
       deleteOralAttempt(s.ownerId, "00000000-0000-0000-0000-000000000000"),
     ).rejects.toMatchObject({ code: "attempt_not_found" });
+  });
+});
+
+describe("hạn mức lượt vấn đáp theo tháng (gói tài khoản)", () => {
+  const oldEnv = process.env.PLANS_ENABLED;
+  beforeEach(async () => {
+    process.env.PLANS_ENABLED = "1";
+    await seedFlagsAndPlans();
+  });
+  afterEach(() => {
+    if (oldEnv === undefined) delete process.env.PLANS_ENABLED;
+    else process.env.PLANS_ENABLED = oldEnv;
+  });
+
+  /** Dùng hết hạn mức Free (2) bằng lượt của hai học viên khác trên đề khác của chính giảng viên. */
+  async function exhaust(ownerId: string, tag: string) {
+    const other = await prisma.exam.create({
+      data: {
+        title: "x",
+        durationMin: 10,
+        openAt: new Date(),
+        closeAt: new Date(Date.now() + 1e9),
+        kind: "oral",
+        createdById: ownerId,
+      },
+    });
+    const at = new Date(vnMonthRange(new Date()).start.getTime() + 3600_000);
+    for (let i = 0; i < 2; i++) {
+      const u = await prisma.user.create({
+        data: { id: `q-${tag}-${i}`, email: `q-${tag}-${i}@e.com`, displayName: "sv" },
+      });
+      await prisma.examAttempt.create({
+        data: { examId: other.id, userId: u.id, durationSec: 600, startedAt: at },
+      });
+    }
+  }
+
+  it("giảng viên Free hết lượt ⇒ lượt mới bị chặn, lượt đang làm nối lại được", async () => {
+    const s = await publishedOralExamSetup("plan1");
+    const started = await startOralExamAttempt(s.learnerId, s.examId);
+    await exhaust(s.ownerId, "plan1");
+    const resumed = await startOralExamAttempt(s.learnerId, s.examId);
+    expect(resumed.resumed).toBe(true);
+    expect(resumed.attemptId).toBe(started.attemptId);
+
+    const l2 = await registerUser(
+      { email: "oa-l2-plan1@e.com", password: "password1234", displayName: "L2" },
+      BASE,
+    );
+    await enrollInCourse(l2.userId, s.courseId);
+    await expect(startOralExamAttempt(l2.userId, s.examId)).rejects.toBeInstanceOf(PlanLimitError);
+  });
+
+  it("openOralExamSession và joinOralSessionByCode ném khi hết lượt", async () => {
+    const s = await publishedOralExamSetup("plan2");
+    const { joinCode } = await openOralExamSession(s.ownerId, s.examId);
+    await exhaust(s.ownerId, "plan2");
+    await expect(openOralExamSession(s.ownerId, s.examId)).rejects.toBeInstanceOf(PlanLimitError);
+    const stranger = await registerUser(
+      { email: "oa-st-plan2@e.com", password: "password1234", displayName: "U" },
+      BASE,
+    );
+    await expect(joinOralSessionByCode(stranger.userId, joinCode)).rejects.toBeInstanceOf(PlanLimitError);
+    expect(await prisma.examAttempt.count({ where: { userId: stranger.userId } })).toBe(0);
+  });
+
+  it("dùng thử luôn được; tắt tầng gói thì được", async () => {
+    const s = await publishedOralExamSetup("plan3");
+    await exhaust(s.ownerId, "plan3");
+    const trial = await prisma.plan.findUniqueOrThrow({ where: { key: "trial_individual" } });
+    await prisma.subscription.create({
+      data: {
+        planId: trial.id,
+        userId: s.ownerId,
+        source: "trial",
+        startsAt: new Date(Date.now() - 3600_000),
+        endsAt: new Date("2099-01-01T00:00:00Z"),
+      },
+    });
+    await expect(startOralExamAttempt(s.learnerId, s.examId)).resolves.toMatchObject({ resumed: false });
+
+    const s2 = await publishedOralExamSetup("plan4");
+    await exhaust(s2.ownerId, "plan4");
+    delete process.env.PLANS_ENABLED;
+    await expect(startOralExamAttempt(s2.learnerId, s2.examId)).resolves.toMatchObject({ resumed: false });
   });
 });
