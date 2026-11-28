@@ -15,8 +15,9 @@
  * ⇒ không giới hạn theo gói, không đếm, không phát sự kiện. Tháng tính theo
  * giờ Việt Nam (UTC+7, không có giờ mùa hè).
  *
- * Sự kiện `plan.limit.reached` (tối đa một lần mỗi người, mỗi khoá, mỗi ngày
- * giờ VN): `enforced = true` khi bị từ chối; `enforced = false` khi người dùng
+ * `checkUsageQuota` chỉ đọc (để hiện thông báo); `assertUsageQuota` là lời kiểm
+ * lúc thao tác và là nơi duy nhất ghi sự kiện `plan.limit.reached` (tối đa một
+ * lần mỗi người, mỗi khoá, mỗi ngày giờ VN): `enforced = true` khi bị từ chối; `enforced = false` khi người dùng
  * thử được phép nhưng đã vượt mức của gói tham chiếu (để admin chào gói). Ghi
  * sự kiện lỗi thì nuốt và log, không làm hỏng lời gọi.
  */
@@ -291,7 +292,80 @@ const fits = (limit: number | null, used: number, increment: number) =>
   limit === null || used + increment <= limit;
 
 // ---------------------------------------------------------------------------
-// Sự kiện
+// Đánh giá (chỉ đọc)
+// ---------------------------------------------------------------------------
+
+type Evaluation = {
+  result: QuotaResult;
+  /** Nguồn quyết định kết quả; null khi không giới hạn theo gói. */
+  chosen: { src: SourceLimit; used: number } | null;
+  /** Chủ thể sự kiện (giảng viên chủ chi phí hoặc người thao tác). */
+  actorUserId: string | undefined;
+  increment: number;
+  now: Date;
+  db: PrismaClient;
+};
+
+function decide(
+  sources: { src: SourceLimit; used: number }[],
+  increment: number,
+): { result: QuotaResult; chosen: { src: SourceLimit; used: number } } {
+  // Ưu tiên cá nhân: `sources` đã xếp cá nhân trước.
+  const ok = sources.find((s) => fits(s.src.limit, s.used, increment));
+  if (ok) return { result: toResult(ok.src, ok.used, true), chosen: ok };
+  // Không nguồn nào cho phép: trả nguồn có hạn mức lớn hơn (hoà thì cá nhân).
+  const shown = sources.reduce((a, b) => ((b.src.limit ?? 0) > (a.src.limit ?? 0) ? b : a));
+  return { result: toResult(shown.src, shown.used, false), chosen: shown };
+}
+
+async function evaluate(subject: QuotaSubject, key: UsageMetric, opts: QuotaOptions): Promise<Evaluation> {
+  const increment = opts.increment ?? 1;
+  const now = opts.now ?? new Date();
+  const db = opts.db ?? prisma;
+  const unlimited = (): Evaluation => ({
+    result: { ...UNLIMITED },
+    chosen: null,
+    actorUserId: subject.userId,
+    increment,
+    now,
+    db,
+  });
+  if (!plansEnabled()) return unlimited();
+
+  let sources: { src: SourceLimit; used: number }[];
+  if (key === "org.max_instructors") {
+    const organizationId = subject.organizationId;
+    if (!organizationId) return unlimited();
+    const subs = (await activeFor(null, organizationId, now, db)).filter((s) => s.scope === "organization");
+    const org = await organizationLimit(organizationId, key, subs, db);
+    if (!org) return unlimited();
+    sources = [{ src: org, used: await countUsed(key, { organizationId }, now, db) }];
+  } else {
+    const userId = subject.userId;
+    if (!userId) return unlimited();
+    if ((await getPlanSubjectKind(userId, db)) !== "teaching") return unlimited();
+    const user = await db.user.findUnique({ where: { id: userId }, select: { organizationId: true } });
+    if (!user) return unlimited();
+
+    const subs = await activeFor(userId, user.organizationId, now, db);
+    const individualSubs = subs.filter((s) => s.scope === "individual");
+    const orgSubs = subs.filter((s) => s.scope === "organization");
+
+    const individual = await individualLimit(userId, key, individualSubs, now, db);
+    sources = [{ src: individual, used: await countUsed(key, { userId }, now, db) }];
+    if (user.organizationId) {
+      const org = await organizationLimit(user.organizationId, key, orgSubs, db);
+      if (org) {
+        sources.push({ src: org, used: await countUsed(key, { organizationId: user.organizationId }, now, db) });
+      }
+    }
+  }
+  const { result, chosen } = decide(sources, increment);
+  return { result, chosen, actorUserId: subject.userId, increment, now, db };
+}
+
+// ---------------------------------------------------------------------------
+// Sự kiện (chỉ ở assertUsageQuota)
 // ---------------------------------------------------------------------------
 
 async function recordLimitReached(
@@ -316,124 +390,85 @@ async function recordLimitReached(
 }
 
 /** Người dùng thử được phép nhưng đã vượt mức của gói tham chiếu ⇒ ghi lại. */
-async function recordTrialOverReference(
-  actorUserId: string | undefined,
-  key: UsageMetric,
-  src: SourceLimit,
-  used: number,
-  increment: number,
-  now: Date,
-  db: PrismaClient,
-): Promise<void> {
-  if (!actorUserId || !src.referencePlanKey) return;
+async function recordTrialOverReference(key: UsageMetric, ev: Evaluation): Promise<void> {
+  const chosen = ev.chosen;
+  if (!ev.actorUserId || !chosen?.src.referencePlanKey) return;
   try {
-    const ref = await db.plan.findUnique({
-      where: { key: src.referencePlanKey },
+    const ref = await ev.db.plan.findUnique({
+      where: { key: chosen.src.referencePlanKey },
       select: { entitlements: true },
     });
     const refLimit = ref ? asEntitlements(ref.entitlements)[key] : undefined;
-    if (typeof refLimit !== "number" || used + increment <= refLimit) return;
+    if (typeof refLimit !== "number" || chosen.used + ev.increment <= refLimit) return;
     await recordLimitReached(
-      actorUserId,
+      ev.actorUserId,
       key,
-      { metric: key, limit: refLimit, used, planKey: src.planKey, source: src.source, enforced: false },
-      now,
-      db,
+      {
+        metric: key,
+        limit: refLimit,
+        used: chosen.used,
+        planKey: chosen.src.planKey,
+        source: chosen.src.source,
+        enforced: false,
+      },
+      ev.now,
+      ev.db,
     );
   } catch (e) {
     console.error("[plans/quota] không so được với gói tham chiếu", e);
   }
 }
 
-async function decide(
-  actorUserId: string | undefined,
-  key: UsageMetric,
-  sources: { src: SourceLimit; used: number }[],
-  increment: number,
-  now: Date,
-  db: PrismaClient,
-): Promise<QuotaResult> {
-  // Ưu tiên cá nhân: `sources` đã xếp cá nhân trước.
-  const ok = sources.find((s) => fits(s.src.limit, s.used, increment));
-  if (ok) {
-    await recordTrialOverReference(actorUserId, key, ok.src, ok.used, increment, now, db);
-    return toResult(ok.src, ok.used, true);
-  }
-  // Không nguồn nào cho phép: trả nguồn có hạn mức lớn hơn (hoà thì cá nhân).
-  const shown = sources.reduce((a, b) => ((b.src.limit ?? 0) > (a.src.limit ?? 0) ? b : a));
-  await recordLimitReached(
-    actorUserId,
-    key,
-    {
-      metric: key,
-      limit: shown.src.limit ?? 0,
-      used: shown.used,
-      planKey: shown.src.planKey,
-      source: shown.src.source,
-      enforced: true,
-    },
-    now,
-    db,
-  );
-  return toResult(shown.src, shown.used, false);
-}
-
 /**
- * Kiểm một hạn mức theo lượng dùng.
+ * Kiểm một hạn mức theo lượng dùng — **chỉ đọc**, không ghi sự kiện. Dùng để
+ * hiện thông báo trên trang giảng viên; lúc thực sự thao tác thì gọi
+ * `assertUsageQuota`.
  * - `ai_oral.monthly_attempts`, `storage.mb`: chủ thể là `userId` (giảng viên
  *   chủ chi phí); hai nguồn cá nhân và tổ chức.
  * - `org.max_instructors`: chủ thể là `organizationId`, chỉ nguồn tổ chức;
- *   `userId` (nếu có) là người thao tác, dùng làm chủ thể sự kiện.
+ *   `userId` (nếu có) là người thao tác, dùng làm chủ thể sự kiện ở
+ *   `assertUsageQuota`.
  */
 export async function checkUsageQuota(
   subject: QuotaSubject,
   key: UsageMetric,
   opts: QuotaOptions = {},
 ): Promise<QuotaResult> {
-  const increment = opts.increment ?? 1;
-  const now = opts.now ?? new Date();
-  const db = opts.db ?? prisma;
-  if (!plansEnabled()) return { ...UNLIMITED };
-
-  if (key === "org.max_instructors") {
-    const organizationId = subject.organizationId;
-    if (!organizationId) return { ...UNLIMITED };
-    const subs = (await activeFor(null, organizationId, now, db)).filter((s) => s.scope === "organization");
-    const org = await organizationLimit(organizationId, key, subs, db);
-    if (!org) return { ...UNLIMITED };
-    const used = await countUsed(key, { organizationId }, now, db);
-    return decide(subject.userId, key, [{ src: org, used }], increment, now, db);
-  }
-
-  const userId = subject.userId;
-  if (!userId) return { ...UNLIMITED };
-  if ((await getPlanSubjectKind(userId, db)) !== "teaching") return { ...UNLIMITED };
-  const user = await db.user.findUnique({ where: { id: userId }, select: { organizationId: true } });
-  if (!user) return { ...UNLIMITED };
-
-  const subs = await activeFor(userId, user.organizationId, now, db);
-  const individualSubs = subs.filter((s) => s.scope === "individual");
-  const orgSubs = subs.filter((s) => s.scope === "organization");
-
-  const sources: { src: SourceLimit; used: number }[] = [];
-  const individual = await individualLimit(userId, key, individualSubs, now, db);
-  sources.push({ src: individual, used: await countUsed(key, { userId }, now, db) });
-  if (user.organizationId) {
-    const org = await organizationLimit(user.organizationId, key, orgSubs, db);
-    if (org) {
-      sources.push({ src: org, used: await countUsed(key, { organizationId: user.organizationId }, now, db) });
-    }
-  }
-  return decide(userId, key, sources, increment, now, db);
+  return (await evaluate(subject, key, opts)).result;
 }
 
-/** Như `checkUsageQuota`, nhưng ném `PlanLimitError` khi không được phép. */
+/**
+ * Kiểm đúng lúc thao tác (mở phiên vấn đáp, học viên bắt đầu lượt, tải tệp,
+ * thêm giảng viên vào tổ chức). Không được phép ⇒ ghi `plan.limit.reached`
+ * (`enforced = true`) rồi ném `PlanLimitError`; được phép từ gói dùng thử mà
+ * vượt mức gói tham chiếu ⇒ ghi `enforced = false`.
+ */
 export async function assertUsageQuota(
   subject: QuotaSubject,
   key: UsageMetric,
   opts: QuotaOptions = {},
 ): Promise<QuotaResult> {
-  const result = await checkUsageQuota(subject, key, opts);
-  if (!result.allowed) throw new PlanLimitError({ ...result, key });
+  const ev = await evaluate(subject, key, opts);
+  const { result, chosen } = ev;
+  if (!result.allowed) {
+    if (chosen) {
+      await recordLimitReached(
+        ev.actorUserId,
+        key,
+        {
+          metric: key,
+          limit: chosen.src.limit ?? 0,
+          used: chosen.used,
+          planKey: chosen.src.planKey,
+          source: chosen.src.source,
+          enforced: true,
+        },
+        ev.now,
+        ev.db,
+      );
+    }
+    throw new PlanLimitError({ ...result, key });
+  }
+  await recordTrialOverReference(key, ev);
   return result;
 }
