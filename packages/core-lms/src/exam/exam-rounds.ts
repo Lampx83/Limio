@@ -848,7 +848,8 @@ async function updateExamSessionImpl(
   // (ca tạo lúc gói lớn, hoặc gói vừa bị hạ).
   let savedCap: number | null | undefined;
   let capClampedTo: number | undefined;
-  if (d.maxCandidates !== undefined) {
+  // Gửi lại đúng giá trị đang lưu (kể cả null) = không đổi: không kẹp, không báo.
+  if (d.maxCandidates !== undefined && d.maxCandidates !== s.maxCandidates) {
     // Hạn mức theo người tạo ca; ca cũ chưa có người tạo thì theo người sửa.
     const planCap = await getPlanLimit(s.createdById ?? actorUserId, "exam.session.max_candidates", db);
     savedCap = clampSessionCap(d.maxCandidates, planCap, s.maxCandidates);

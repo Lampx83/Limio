@@ -105,6 +105,16 @@ describe("ca thi chụp số thí sinh tối đa theo gói", () => {
     expect((await prisma.examSession.findUniqueOrThrow({ where: { id } })).maxCandidates).toBe(250);
   });
 
+  it("sửa tên ca không giới hạn (null) ⇒ vẫn null, không báo kẹp", async () => {
+    const { teacher, examId } = await setup();
+    delete process.env.PLANS_ENABLED;
+    const { id } = await createFormalSession(teacher, { examId, accessMode: "open_code" });
+    process.env.PLANS_ENABLED = "1";
+    const r = await updateExamSession(teacher, id, { title: "đổi tên", maxCandidates: null });
+    expect(r).toEqual({});
+    expect((await prisma.examSession.findUniqueOrThrow({ where: { id } })).maxCandidates).toBeNull();
+  });
+
   it("tắt tầng gói ⇒ giữ nguyên số nhập", async () => {
     const { teacher, examId } = await setup();
     delete process.env.PLANS_ENABLED;

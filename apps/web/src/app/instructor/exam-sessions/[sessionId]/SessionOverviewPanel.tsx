@@ -291,6 +291,9 @@ function EditForm({
     setErr(null);
     if (new Date(opensAt) >= new Date(closesAt))
       return setErr("Mở từ phải trước Đóng lúc.");
+    const newCap = maxCandidates.trim() ? Number.parseInt(maxCandidates, 10) : null;
+    // Chỉ gửi số thí sinh tối đa khi người dùng đổi nó (tránh chụp trần gói khi chỉ đổi tên/giờ).
+    const capChanged = newCap !== (detail.maxCandidates ?? null);
     setBusy(true);
     try {
       const r = await fetch(`/api/exam-sessions/${detail.id}`, {
@@ -305,12 +308,8 @@ function EditForm({
           durationOverrideMin: duration.trim()
             ? Number.parseInt(duration, 10)
             : null,
-          ...(detail.examAccessMode === "open_code"
-            ? {
-                maxCandidates: maxCandidates.trim()
-                  ? Number.parseInt(maxCandidates, 10)
-                  : null,
-              }
+          ...(detail.examAccessMode === "open_code" && capChanged
+            ? { maxCandidates: newCap }
             : {}),
         }),
       });
