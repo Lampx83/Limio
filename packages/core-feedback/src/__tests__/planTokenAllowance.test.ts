@@ -44,6 +44,15 @@ describe("resolveMonthlyAllowance theo gói", () => {
     expect(await resolveMonthlyAllowance(u.id)).toBe(base);
   });
 
+  it("resolver đặt từ bản module khác (lớp webpack khác) vẫn được đọc", async () => {
+    // instrumentation.ts và route handler là hai bản của module này; chúng chỉ
+    // chung nhau globalThis. Mô phỏng bản kia bằng cách ghi thẳng vào khoá Symbol.for.
+    const u = await makeUser("global");
+    const key = Symbol.for("feedbackme.planTokenAllowanceResolver");
+    (globalThis as Record<symbol, unknown>)[key] = async () => 424242;
+    expect(await resolveMonthlyAllowance(u.id)).toBe(424242);
+  });
+
   it("gỡ resolver bằng null", async () => {
     const u = await makeUser("unset");
     const base = await baseline(u.id);

@@ -67,12 +67,25 @@ type PlanTokenAllowanceResolver = (userId: string) => Promise<number | null>;
 
 // apps/web đăng ký lúc khởi động: core-feedback không được import core-lms
 // (CLAUDE.md §4.3), nên trần theo gói đi vào qua hàm này.
-let planResolver: PlanTokenAllowanceResolver | null = null;
+//
+// Giữ trên globalThis chứ không ở biến module: Next đóng gói instrumentation.ts
+// và route handler thành hai lớp webpack riêng, mỗi lớp có một bản module này,
+// nên biến module được đặt ở instrumentation không bao giờ tới route. Cả hai
+// lớp chạy trong cùng một tiến trình Node, nên dùng chung một globalThis.
+const PLAN_RESOLVER_KEY = Symbol.for("feedbackme.planTokenAllowanceResolver");
+
+type ResolverHolder = {
+  [PLAN_RESOLVER_KEY]?: PlanTokenAllowanceResolver | null;
+};
+
+function readPlanResolver(): PlanTokenAllowanceResolver | null {
+  return (globalThis as ResolverHolder)[PLAN_RESOLVER_KEY] ?? null;
+}
 
 export function setPlanTokenAllowanceResolver(
   fn: PlanTokenAllowanceResolver | null,
 ): void {
-  planResolver = fn;
+  (globalThis as ResolverHolder)[PLAN_RESOLVER_KEY] = fn;
 }
 
 /** Hạn mức tháng của một người: theo gói (nếu có), không thì theo vai trò cao nhất họ có. */
@@ -80,6 +93,7 @@ export async function resolveMonthlyAllowance(
   userId: string,
   db: PrismaClient = prisma,
 ): Promise<number> {
+  const planResolver = readPlanResolver();
   if (planResolver) {
     try {
       const fromPlan = await planResolver(userId);
