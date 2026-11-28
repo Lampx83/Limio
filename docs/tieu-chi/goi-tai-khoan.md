@@ -114,7 +114,7 @@ Kèm theo để số đếm đúng:
 ### 5.6. Mua gói
 
 - `POST /api/orders/checkout` nhận thêm `{ planPriceId, provider: "sepay_pg" }`. Đơn khoá giá lúc tạo như đơn khoá học.
-- `settleGatewayPayment` có nhánh đơn gói: trong cùng giao dịch, gia hạn `Subscription` cùng gói của người mua (`endsAt = max(now, endsAt hiện tại) + kỳ`) hoặc tạo mới nếu chưa có. Mua gói cao hơn khi đang có gói thấp hơn: tạo dòng mới bắt đầu ngay; dòng cũ giữ nguyên tới hạn (gộp MAX nên không thiệt quyền); không hoàn tiền phần còn lại.
+- `settleGatewayPayment` có nhánh đơn gói: trong cùng giao dịch, gia hạn `Subscription` cùng gói của người mua (`endsAt = max(now, endsAt hiện tại) + kỳ`) hoặc tạo mới nếu chưa có. Mua gói cao hơn khi đang có gói thấp hơn: tạo dòng mới bắt đầu ngay; dòng cũ giữ nguyên tới hạn (gộp MAX nên không thiệt quyền); không hoàn tiền phần còn lại. **Đang dùng thử mà mua** (chốt 29/11/2026): gói mua bắt đầu khi dùng thử hết (`startsAt = endsAt` của thuê bao dùng thử còn hiệu lực xa nhất, cá nhân hoặc của tổ chức), vì dùng thử đã rộng hơn mọi gói bán; trang mua nói rõ ngày bắt đầu.
 - Chỉ IPN cấp quyền; trang quay về chỉ chuyển hướng (đúng khuôn VNPay/SePay hiện có).
 
 ### 5.7. Sự kiện
@@ -187,6 +187,7 @@ Giá (`PlanPrice`): Pro 99.000đ/tháng hoặc 990.000đ/năm; Pro+ 2.900.000đ/
 - Given IPN gửi lặp lại, Then không gia hạn hai lần.
 - Given đang có Pro còn 20 ngày, When mua thêm Pro tháng, Then `endsAt` lùi thêm một tháng tính từ ngày hết hạn cũ.
 - Given trang quay về được mở mà IPN chưa đến, Then gói chưa đổi.
+- Given giảng viên đang dùng thử đến 01/03/2027 mua Pro tháng, Then `Subscription` Pro có `startsAt = 01/03/2027 00:00` giờ VN và `endsAt` một tháng sau đó; trang mua ghi ngày bắt đầu đó trước khi thanh toán.
 
 **AC7 — Quản trị**
 - Given admin gán `org_truong` cho tổ chức từ 01/09/2027 đến 31/08/2028, Then có `AuditLog` và sự kiện; giảng viên của tổ chức thấy gói mới từ ngày bắt đầu.
