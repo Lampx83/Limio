@@ -31,6 +31,7 @@ export { grantTrialSubscriptions, type TrialGrantResult } from "./trial";
 export {
   vnMonthRange,
   getPlanLimit,
+  clampSessionCap,
   checkUsageQuota,
   assertUsageQuota,
   PlanLimitError,

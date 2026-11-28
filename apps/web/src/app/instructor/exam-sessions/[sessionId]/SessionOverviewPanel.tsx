@@ -41,13 +41,17 @@ export default function SessionOverviewPanel({
   detail,
   canEdit,
   availableExams,
+  planMaxCandidates = null,
 }: {
   detail: SessionDetail;
   canEdit: boolean;
   availableExams: { id: string; title: string }[];
+  /** Trần thí sinh mỗi ca theo gói của người xem; null = không giới hạn theo gói. */
+  planMaxCandidates?: number | null;
 }) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);
+  const [capClamped, setCapClamped] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -112,11 +116,18 @@ export default function SessionOverviewPanel({
             </button>
           )}
         </div>
+        {capClamped !== null && (
+          <div className="banner-warning mt-3" role="status">
+            {planCapSentence(capClamped)}
+          </div>
+        )}
         {editing ? (
           <EditForm
             detail={detail}
             availableExams={availableExams}
-            onDone={() => {
+            planMaxCandidates={planMaxCandidates}
+            onDone={(clampedTo) => {
+              setCapClamped(clampedTo ?? null);
               setEditing(false);
               router.refresh();
             }}
@@ -242,15 +253,21 @@ function toLocalInput(iso: string): string {
   return new Date(d.getTime() - tz).toISOString().slice(0, 16);
 }
 
+function planCapSentence(n: number): string {
+  return `Gói của thầy/cô cho tối đa ${n.toLocaleString("vi-VN")} thí sinh mỗi ca.`;
+}
+
 function EditForm({
   detail,
   availableExams,
+  planMaxCandidates,
   onDone,
   onCancel,
 }: {
   detail: SessionDetail;
   availableExams: { id: string; title: string }[];
-  onDone: () => void;
+  planMaxCandidates: number | null;
+  onDone: (capClampedTo?: number) => void;
   onCancel: () => void;
 }) {
   const [examId, setExamId] = useState(detail.examId);
@@ -302,7 +319,8 @@ function EditForm({
         setErr(j?.error ?? `HTTP ${r.status}`);
         return;
       }
-      onDone();
+      const j = (await r.json().catch(() => null)) as { capClampedTo?: number } | null;
+      onDone(typeof j?.capClampedTo === "number" ? j.capClampedTo : undefined);
     } finally {
       setBusy(false);
     }
@@ -411,6 +429,9 @@ function EditForm({
             placeholder="Để trống = không giới hạn"
             className="mt-1 w-full rounded border border-default px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
           />
+          {planMaxCandidates !== null && (
+            <span className="text-meta mt-1 block">{planCapSentence(planMaxCandidates)}</span>
+          )}
           <span className="mt-1 block text-[11px] text-faint">
             Tính trong riêng ca này. Thí sinh đã có trong danh sách nhập và người vào
             lại không bị tính vào giới hạn.

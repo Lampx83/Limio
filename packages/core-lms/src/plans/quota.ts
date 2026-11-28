@@ -120,6 +120,26 @@ export async function getPlanLimit(
   return typeof value === "number" ? Math.min(value, ceiling) : ceiling;
 }
 
+/**
+ * Số thí sinh tối đa của ca để ghi vào dòng ca (chụp theo gói lúc tạo).
+ * - Tạo mới (`current` bỏ trống): không có trần gói ⇒ `input ?? null`;
+ *   có trần ⇒ `min(input ?? trần, trần)`.
+ * - Sửa (`current` được truyền, kể cả null): chỉ áp khi `input` được gửi; trần
+ *   là `max(trần gói, current)` để ca đã chụp số lớn không bị giảm khi sửa
+ *   trường khác hay khi gói bị hạ; không gửi `input` ⇒ giữ `current`.
+ */
+export function clampSessionCap(
+  input: number | null | undefined,
+  planLimit: number | null,
+  current?: number | null,
+): number | null {
+  const editing = current !== undefined;
+  if (editing && input === undefined) return current ?? null;
+  if (planLimit == null) return input ?? null;
+  const ceiling = editing ? Math.max(planLimit, current ?? 0) : planLimit;
+  return Math.min(input ?? ceiling, ceiling);
+}
+
 // ---------------------------------------------------------------------------
 // Đếm số đã dùng (luôn từ bảng thật)
 // ---------------------------------------------------------------------------

@@ -15,6 +15,7 @@ import { assertCanEditExam } from "../courses/authz";
 import { ExamError } from "./types";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { changedFields, courseIdOf, emitOrganizeEvent } from "./organize-events";
+import { clampSessionCap, getPlanLimit } from "../plans/quota";
 
 // ============================================================================
 // Room access code (cho thí sinh tự nhập khi join exam open_code)
@@ -506,12 +507,19 @@ export async function ensureDefaultSession(
   // Buổi đơn: không có đợt. Đợt chỉ dành cho kỳ thi chính thức (xem schema).
   const exam = await db.exam.findUniqueOrThrow({
     where: { id: examId },
-    select: { openAt: true, closeAt: true },
+    select: { openAt: true, closeAt: true, createdById: true },
   });
+  // Không có người thao tác ở đây (gọi từ nhiều đường): người tạo ca mặc định
+  // là người tạo đề, nên gói của họ quyết định số thí sinh tối đa.
+  const planCap = exam.createdById
+    ? await getPlanLimit(exam.createdById, "exam.session.max_candidates", db)
+    : null;
   const created = await db.examSession.create({
     data: {
       examId,
       roundId: null,
+      createdById: exam.createdById ?? null,
+      maxCandidates: clampSessionCap(undefined, planCap),
       code: "CA-DEFAULT",
       title: "Ca mặc định",
       opensAt: exam.openAt,

@@ -9,6 +9,7 @@ import { isSessionOpen } from "./session-window";
 import { assertLegacyOralEnabled, isLegacyOralDisabled } from "./legacy-oral-switch";
 import { pickOralTopicForAttempt } from "./oral-topics";
 import { ExamError } from "./types";
+import { clampSessionCap, getPlanLimit } from "../plans/quota";
 
 // Alphabet không có ký tự dễ nhầm (0/O, 1/I/l) — cùng tiêu chí với code-access.ts
 // nhưng viết riêng, không import từ đó: mã tham gia vấn đáp là một khái niệm
@@ -241,6 +242,7 @@ export async function openOralExamSession(
   });
 
   if (!existing) {
+    const planCap = await getPlanLimit(actorUserId, "exam.session.max_candidates", db);
     for (let i = 0; i < 5; i++) {
       const joinCode = generateOralJoinCode();
       try {
@@ -253,6 +255,8 @@ export async function openOralExamSession(
             opensAt: new Date(),
             closesAt: null,
             scale: "simple",
+            createdById: actorUserId,
+            maxCandidates: clampSessionCap(undefined, planCap),
             oralJoinCode: joinCode,
             durationOverrideMin: opts.durationOverrideMin ?? null,
           },

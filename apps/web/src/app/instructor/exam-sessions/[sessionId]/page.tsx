@@ -6,6 +6,7 @@ import {
   ExamError,
   canEditSession,
   getExamSession,
+  getPlanLimit,
   listExamRoomsForSession,
   liveCountsByRoom,
 } from "@feedbackme/core-lms";
@@ -79,6 +80,7 @@ export default async function ExamSessionDetailPage({
 
   // Ca có thể thuộc một đợt (kỳ thi cũ) hoặc đứng một mình (tạo thẳng từ đề).
   // Quyền theo đợt nếu có, ngược lại theo đề chứa ca.
+  const planMaxCandidates = await getPlanLimit(userId, "exam.session.max_candidates");
   const canEdit = await canEditSession(userId, {
     roundId: detail.roundId,
     examId: detail.examId,
@@ -269,6 +271,7 @@ export default async function ExamSessionDetailPage({
             }}
             canEdit={canEdit}
             availableExams={availableExams}
+            planMaxCandidates={planMaxCandidates}
           />
         )}
         {activeTab === "rooms" && (

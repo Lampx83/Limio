@@ -35,8 +35,8 @@ export async function PATCH(
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);
   try {
-    await updateExamSession(userId, params.id, body);
-    return NextResponse.json({ ok: true });
+    const result = await updateExamSession(userId, params.id, body);
+    return NextResponse.json({ ok: true, ...(result?.capClampedTo !== undefined ? { capClampedTo: result.capClampedTo } : {}) });
   } catch (e) {
     const mapped = mapKnownError(e);
     if (mapped) return mapped;
