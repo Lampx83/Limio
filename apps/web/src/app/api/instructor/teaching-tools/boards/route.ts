@@ -2,6 +2,8 @@ import { z } from "zod";
 import { prisma } from "@feedbackme/db";
 import { listLiveRuntimeRefIds } from "@feedbackme/core-lms";
 import { requireFeature } from "@/lib/session";
+import { snapshotActivityResponses } from "@/lib/planSnapshot";
+import { ACTIVITY_HARD_CAP } from "@/lib/planLimit";
 import { generateUniqueBoardCode, normalizeBoardColumns } from "@/lib/board";
 
 export const runtime = "nodejs";
@@ -44,6 +46,7 @@ export async function POST(req: Request) {
         blockPaste: blockPaste ?? false,
         drawingMode: drawingMode ?? false,
         ownerId: userId,
+        maxNotes: await snapshotActivityResponses(userId, ACTIVITY_HARD_CAP.board),
       },
       select: {
         id: true,

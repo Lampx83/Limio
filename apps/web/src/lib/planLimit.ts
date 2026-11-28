@@ -16,6 +16,14 @@ export function activityCap(stored: number | null, hardCap: number): number {
   return stored == null ? hardCap : Math.min(stored, hardCap);
 }
 
+/** Trần cứng theo loại hoạt động (giữ làm trần trên của giá trị chụp). */
+export const ACTIVITY_HARD_CAP = { poll: 500, wordCloud: 500, board: 2000 } as const;
+
+/** Giá trị ghi vào cột chụp lúc tạo: null khi tầng gói tắt/không áp, ngược lại min(gói, trần cứng). */
+export function snapshotActivityLimit(planLimit: number | null, hardCap: number): number | null {
+  return planLimit == null ? null : Math.min(planLimit, hardCap);
+}
+
 /** Câu cho giảng viên khi chạm hạn mức. */
 export function describePlanLimit(details: PlanLimitDetails): string {
   const used = NF.format(details.used);

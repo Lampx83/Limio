@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLAN_LIMIT_LEARNER_TEXT, activityCap, describePlanLimit } from "./planLimit";
+import { PLAN_LIMIT_LEARNER_TEXT, activityCap, snapshotActivityLimit, ACTIVITY_HARD_CAP, describePlanLimit } from "./planLimit";
 
 const base = { allowed: false, planKey: "free" } as const;
 
@@ -50,5 +50,18 @@ describe("activityCap", () => {
     expect(activityCap(null, 500)).toBe(500);
     expect(activityCap(100, 500)).toBe(100);
     expect(activityCap(900, 500)).toBe(500);
+  });
+});
+
+describe("snapshotActivityLimit", () => {
+  it("tầng gói tắt (null) ⇒ không chụp, vẫn dùng trần cứng khi gửi", () => {
+    expect(snapshotActivityLimit(null, ACTIVITY_HARD_CAP.poll)).toBeNull();
+    expect(activityCap(snapshotActivityLimit(null, 500), 500)).toBe(500);
+    expect(activityCap(snapshotActivityLimit(null, 2000), 2000)).toBe(2000);
+  });
+  it("kẹp theo trần cứng", () => {
+    expect(snapshotActivityLimit(100, 500)).toBe(100);
+    expect(snapshotActivityLimit(900, 500)).toBe(500);
+    expect(snapshotActivityLimit(5000, ACTIVITY_HARD_CAP.board)).toBe(2000);
   });
 });

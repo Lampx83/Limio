@@ -17,6 +17,7 @@ import {
 } from "@/app/instructor/classroom/boardNoteStyle";
 import NoteAttachment from "@/app/instructor/classroom/NoteAttachment";
 import DrawingComposer from "./DrawingComposer";
+import { PLAN_LIMIT_LEARNER_TEXT } from "@/lib/planLimit";
 
 interface BoardNote {
   id: string;
@@ -407,7 +408,7 @@ export default function JoinBoardPage() {
       if (res.status === 403) {
         const err = (await res.json()).error;
         if (err === "board_closed") setInfo("Board đã đóng.");
-        else if (err === "board_full") setInfo("Board đã đầy.");
+        else if (err === "board_full") setInfo(PLAN_LIMIT_LEARNER_TEXT.activity);
         else setInfo("Không gửi được note.");
         return;
       }
