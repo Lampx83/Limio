@@ -47,6 +47,10 @@ export function describePlanLimit(details: PlanLimitDetails): string {
     default:
       base = `Thầy/cô đã dùng ${used}/${limit} theo hạn mức của gói.`;
   }
+  if (details.key === "org.max_instructors") {
+    // Người đọc là quản trị tổ chức (hoặc admin nền tảng): hướng tới Limio, không phải "quản trị viên".
+    return `${base} Liên hệ Limio để nâng gói của tổ chức.`;
+  }
   if (details.source === "organization") {
     const who = details.organizationName ? ` của ${details.organizationName}` : "";
     return `${base} Thầy/cô liên hệ quản trị viên${who} để nâng hạn mức.`;

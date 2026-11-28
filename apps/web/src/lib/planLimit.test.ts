@@ -30,7 +30,7 @@ describe("describePlanLimit", () => {
   it("số giáo viên của tổ chức", () => {
     expect(
       describePlanLimit({ ...base, key: "org.max_instructors", limit: 30, used: 30, source: "organization" }),
-    ).toContain("Tổ chức đã có 30/30 giáo viên theo gói.");
+    ).toBe("Tổ chức đã có 30/30 giáo viên theo gói. Liên hệ Limio để nâng gói của tổ chức.");
   });
 });
 

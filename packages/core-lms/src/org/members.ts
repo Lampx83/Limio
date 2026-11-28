@@ -10,6 +10,7 @@ import { isAdmin, isOrgAdminOf } from "../auth/roles";
 import { logAudit } from "../auth/audit";
 import { emitEvent } from "../learning/events";
 import { findOrInviteUserByEmail } from "../auth/invite";
+import { assertCanAttachUser } from "../plans/instructorLimit";
 
 export class OrgMemberError extends Error {
   constructor(
@@ -152,6 +153,7 @@ export async function addOrgMember(
     if (existing.organizationId) {
       throw new OrgMemberError("belongs_to_other_org");
     }
+    await assertCanAttachUser(actorUserId, existing.id, organizationId, db);
     await db.user.update({
       where: { id: existing.id },
       data: { organizationId },
@@ -267,6 +269,7 @@ export async function assignUserOrganization(
 
   const from = user.organizationId;
   if (from === organizationId) return { from, to: organizationId };
+  if (organizationId) await assertCanAttachUser(actorUserId, targetUserId, organizationId, db);
 
   await db.user.update({
     where: { id: targetUserId },

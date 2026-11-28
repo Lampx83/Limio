@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { assignUserOrganization, OrgMemberError } from "@feedbackme/core-lms";
 import { requireAdmin } from "@/lib/session";
+import { mapKnownError } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 
@@ -32,6 +33,8 @@ export async function PUT(
         e.code === "forbidden" ? 403 : e.code === "org_not_found" || e.code === "user_not_found" ? 404 : 400;
       return NextResponse.json({ error: e.code }, { status });
     }
+    const mapped = mapKnownError(e);
+    if (mapped) return mapped;
     throw e;
   }
 }

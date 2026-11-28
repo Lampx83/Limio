@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { formatDate } from "@/lib/datetime";
+import { planLimitMessage } from "@/lib/planLimit";
 import SuggestBox, { Highlight } from "@/components/ui/SuggestBox";
 import MemberImport from "./MemberImport";
 
@@ -39,7 +40,9 @@ const ERROR_MESSAGES: Record<string, string> = {
   not_member: "User này không thuộc trường này",
 };
 
-function errorMessage(code: unknown): string {
+function errorMessage(code: unknown, body?: unknown): string {
+  const planLimit = planLimitMessage(body);
+  if (planLimit) return planLimit;
   if (typeof code === "string" && ERROR_MESSAGES[code]) return ERROR_MESSAGES[code];
   return `Lỗi: ${code ?? "unknown"}`;
 }
@@ -97,7 +100,7 @@ export default function OrgMembersClient({
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(errorMessage(body.error));
+        setError(errorMessage(body.error, body));
         return;
       }
       setOk(
@@ -127,7 +130,7 @@ export default function OrgMembersClient({
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        setError(errorMessage(body.error));
+        setError(errorMessage(body.error, body));
         return;
       }
       setReloadKey((k) => k + 1);
@@ -146,7 +149,7 @@ export default function OrgMembersClient({
       );
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        setError(errorMessage(body.error));
+        setError(errorMessage(body.error, body));
         return;
       }
       setReloadKey((k) => k + 1);

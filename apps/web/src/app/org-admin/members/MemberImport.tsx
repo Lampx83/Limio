@@ -50,6 +50,11 @@ function errorMessage(code: unknown): string {
   return `Lỗi: ${code ?? "unknown"}`;
 }
 
+function reasonText(reason?: string): string {
+  if (reason === "plan_limit_reached") return "tổ chức đã đủ số giáo viên của gói";
+  return reason ?? "";
+}
+
 export default function MemberImport({
   organizationId,
   onImported,
@@ -314,7 +319,7 @@ export default function MemberImport({
             <ul className="mt-2 space-y-0.5 text-xs text-danger">
               {failedRows.map((r) => (
                 <li key={r.line}>
-                  Dòng {r.line} ({r.email}): {r.reason}
+                  Dòng {r.line} ({r.email}): {reasonText(r.reason)}
                 </li>
               ))}
             </ul>
