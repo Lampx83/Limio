@@ -9,6 +9,8 @@ const put = vi.fn().mockResolvedValue(undefined);
 vi.mock("@/lib/session", () => ({ requireUserId }));
 vi.mock("@feedbackme/core-lms", () => ({ isInstructor }));
 vi.mock("@/lib/storage", () => ({ storageFor: () => ({ put }) }));
+// Hạn mức dung lượng theo gói có test riêng (lib/storageQuota.test.ts); ở đây luôn cho phép.
+vi.mock("@/lib/storageQuota", () => ({ assertStorageQuotaResponse: async () => null }));
 
 const UID = "11111111-2222-4333-8444-555555555555";
 
