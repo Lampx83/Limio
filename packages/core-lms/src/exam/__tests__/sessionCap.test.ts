@@ -82,6 +82,29 @@ describe("ca thi chụp số thí sinh tối đa theo gói", () => {
     expect(after.maxCandidates).toBe(planCap + 500);
   });
 
+  it("ca do giảng viên Pro tạo, người sửa Free ⇒ kẹp theo gói của người tạo", async () => {
+    const { teacher, examId } = await setup();
+    const pro = await prisma.plan.findUniqueOrThrow({ where: { key: "pro" } });
+    await prisma.subscription.create({
+      data: {
+        planId: pro.id,
+        userId: teacher,
+        source: "admin",
+        startsAt: new Date(Date.now() - 3600_000),
+        endsAt: new Date("2099-01-01T00:00:00.000Z"),
+      },
+    });
+    const { id } = await createFormalSession(teacher, { examId, accessMode: "open_code", maxCandidates: 300 });
+    const free = await makeTeacher("capfree");
+    await prisma.examSession.update({ where: { id }, data: { createdById: teacher } });
+    // Người sửa Free là đồng giảng viên của khoá.
+    const ex = await prisma.exam.findUniqueOrThrow({ where: { id: examId }, select: { courseId: true } });
+    await prisma.courseInstructor.create({ data: { courseId: ex.courseId!, userId: free, role: "co-instructor" } });
+    const r = await updateExamSession(free, id, { maxCandidates: 250 });
+    expect(r).toEqual({});
+    expect((await prisma.examSession.findUniqueOrThrow({ where: { id } })).maxCandidates).toBe(250);
+  });
+
   it("tắt tầng gói ⇒ giữ nguyên số nhập", async () => {
     const { teacher, examId } = await setup();
     delete process.env.PLANS_ENABLED;

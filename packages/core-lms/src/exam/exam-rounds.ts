@@ -833,7 +833,7 @@ async function updateExamSessionImpl(
 ): Promise<{ capClampedTo?: number }> {
   const s = await db.examSession.findUnique({
     where: { id: sessionId },
-    select: { roundId: true, examId: true, maxCandidates: true },
+    select: { roundId: true, examId: true, maxCandidates: true, createdById: true },
   });
   if (!s) throw new ExamError("schedule_not_found");
   await assertCanEditSession(actorUserId, s, db);
@@ -849,7 +849,8 @@ async function updateExamSessionImpl(
   let savedCap: number | null | undefined;
   let capClampedTo: number | undefined;
   if (d.maxCandidates !== undefined) {
-    const planCap = await getPlanLimit(actorUserId, "exam.session.max_candidates", db);
+    // Hạn mức theo người tạo ca; ca cũ chưa có người tạo thì theo người sửa.
+    const planCap = await getPlanLimit(s.createdById ?? actorUserId, "exam.session.max_candidates", db);
     savedCap = clampSessionCap(d.maxCandidates, planCap, s.maxCandidates);
     if (savedCap !== null && (d.maxCandidates === null || savedCap < d.maxCandidates))
       capClampedTo = savedCap;
