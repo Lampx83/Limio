@@ -126,9 +126,10 @@ export async function POST(req: Request, { params }: { params: { lessonId: strin
     sourceKind = kind.kind;
     const buf = Buffer.from(await file.arrayBuffer());
     if (kind.kind === "docx") {
+      // Ngoài try: lỗi DB khi kiểm hạn mức không được báo nhầm là convert_failed.
+      const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+      if (quotaBlock) return quotaBlock;
       try {
-        const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
-        if (quotaBlock) return quotaBlock;
         const converted = await convertDocxToHtml(buf, userId);
         warnings.push(...converted.warnings);
         return await keepFormatResponse(userId, params.lessonId, converted.html, file.name, "docx", warnings);
