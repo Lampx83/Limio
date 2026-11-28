@@ -16,7 +16,9 @@ export async function GET(req: Request) {
   if (!expected || req.headers.get("authorization") !== `Bearer ${expected}`) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
-  const result = await attributeStoredFiles({ limit: 5000 });
+  // Dừng bắt đầu dòng mới sau ~40 s: curl ở sidecar cron (docker/cron/run.sh)
+  // chờ tối đa 55 s. Dòng chưa xét đi trước ở lượt sau.
+  const result = await attributeStoredFiles({ limit: 5000, budgetMs: 40_000 });
   console.log("[storage-attribution]", JSON.stringify(result));
   return NextResponse.json({ ok: true, ...result });
 }
