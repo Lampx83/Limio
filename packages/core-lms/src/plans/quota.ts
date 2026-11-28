@@ -176,23 +176,25 @@ async function countOralAttempts(owner: Owner, now: Date, db: PrismaClient): Pro
 }
 
 async function sumStorageMb(owner: Owner, db: PrismaClient): Promise<number> {
-  let billed: string | { in: string[] };
+  let bytes: bigint;
   if ("userId" in owner) {
-    billed = owner.userId;
-  } else {
-    // StoredFile không có quan hệ tới User nên nạp danh sách thành viên.
-    const members = await db.user.findMany({
-      where: { organizationId: owner.organizationId },
-      select: { id: true },
+    const agg = await db.storedFile.aggregate({
+      where: { billedUserId: owner.userId, deletedAt: null, kind: { notIn: LEARNER_FILE_KINDS } },
+      _sum: { sizeBytes: true },
     });
-    if (members.length === 0) return 0;
-    billed = { in: members.map((m) => m.id) };
+    bytes = agg._sum.sizeBytes ?? 0n;
+  } else {
+    // StoredFile không có quan hệ Prisma tới User (cố ý, xem schema) nên nối
+    // bằng SQL thay vì nạp danh sách thành viên vào một mệnh đề IN.
+    const rows = await db.$queryRaw<Array<{ bytes: bigint }>>`
+      SELECT COALESCE(SUM(f."sizeBytes"), 0)::bigint AS "bytes"
+      FROM "StoredFile" f
+      JOIN "User" u ON u.id = f."billedUserId"
+      WHERE u."organizationId" = ${owner.organizationId}
+        AND f."deletedAt" IS NULL
+        AND f.kind <> ALL(${LEARNER_FILE_KINDS}::text[])`;
+    bytes = BigInt(rows[0]?.bytes ?? 0);
   }
-  const agg = await db.storedFile.aggregate({
-    where: { billedUserId: billed, deletedAt: null, kind: { notIn: LEARNER_FILE_KINDS } },
-    _sum: { sizeBytes: true },
-  });
-  const bytes = agg._sum.sizeBytes ?? 0n;
   // Làm tròn lên MB.
   return Number((bytes + BYTES_PER_MB - 1n) / BYTES_PER_MB);
 }
@@ -373,7 +375,10 @@ async function evaluate(subject: QuotaSubject, key: UsageMetric, opts: QuotaOpti
 
     const individual = await individualLimit(userId, key, individualSubs, now, db);
     sources = [{ src: individual, used: await countUsed(key, { userId }, now, db) }];
-    if (user.organizationId) {
+    // Cá nhân được ưu tiên: còn chỗ thì quyết định luôn, khỏi đếm cả tổ chức
+    // (đếm tổ chức là truy vấn nặng nhất của mỗi lần kiểm).
+    const individualFits = fits(individual.limit, sources[0].used, increment);
+    if (!individualFits && user.organizationId) {
       const org = await organizationLimit(user.organizationId, key, orgSubs, db);
       if (org) {
         sources.push({ src: org, used: await countUsed(key, { organizationId: user.organizationId }, now, db) });

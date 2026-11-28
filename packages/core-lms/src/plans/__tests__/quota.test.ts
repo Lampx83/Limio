@@ -337,6 +337,39 @@ describe("checkUsageQuota — storage.mb", () => {
   });
 });
 
+describe("checkUsageQuota — nguồn tổ chức chỉ đếm khi cá nhân không đủ", () => {
+  it("cá nhân còn chỗ ⇒ nguồn cá nhân, không chạy truy vấn đếm tổ chức", async () => {
+    const org = await makeOrg("khoa");
+    const teacher = await makeTeacher();
+    await joinOrg(teacher, org.id);
+    await subscribe("org_khoa", { organizationId: org.id });
+    await addFile(teacher, "lesson_video", 10n);
+
+    // Đếm dung lượng tổ chức đi qua $queryRaw (nối StoredFile–User); cá nhân thì không.
+    let rawCalls = 0;
+    const spy = new Proxy(prisma, {
+      get(target, prop, receiver) {
+        if (prop === "$queryRaw") {
+          return (...args: unknown[]) => {
+            rawCalls += 1;
+            return (target.$queryRaw as (...a: unknown[]) => unknown)(...args);
+          };
+        }
+        return Reflect.get(target, prop, receiver);
+      },
+    }) as typeof prisma;
+
+    const r = await checkUsageQuota({ userId: teacher }, "storage.mb", { increment: 1, db: spy });
+    expect(r).toMatchObject({ allowed: true, used: 10, limit: 2048, source: "individual", planKey: "free" });
+    expect(rawCalls).toBe(0);
+
+    // Cá nhân không đủ ⇒ mới đếm tổ chức.
+    const r2 = await checkUsageQuota({ userId: teacher }, "storage.mb", { increment: 4096, db: spy });
+    expect(r2).toMatchObject({ allowed: true, source: "organization", used: 10 });
+    expect(rawCalls).toBe(1);
+  });
+});
+
 describe("checkUsageQuota — org.max_instructors", () => {
   it("org_khoa (30) đã có 30 giảng viên ⇒ từ chối thêm", async () => {
     const org = await makeOrg("khoa");
