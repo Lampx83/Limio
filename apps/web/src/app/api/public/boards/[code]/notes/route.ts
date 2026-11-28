@@ -111,13 +111,18 @@ export async function POST(req: Request, { params }: { params: { code: string } 
   }
 
   // Trần note/board: số chụp theo gói lúc tạo, kẹp theo trần cứng 2000 (tránh DB phình).
-  // Chủ bảng đăng không bị tính vào hạn mức (chủ bảng đăng qua cùng route công khai).
+  // Chỉ khi bảng có số chụp theo gói (maxNotes != null) thì ghi chú của chủ bảng
+  // mới không tính (chủ bảng đăng qua cùng route công khai). Bảng không chụp
+  // (tầng gói tắt, bảng cũ) giữ y như trước: đếm mọi ghi chú so với 2000.
   const poster = await auth();
   const isOwner = !!poster?.user?.id && poster.user.id === board.ownerId;
-  if (!isOwner) {
-    // Ghi chú của chính chủ bảng (authorId = ownerId) không tính vào hạn mức; ghi chú cũ authorId null vẫn tính.
+  const planCapped = board.maxNotes != null;
+  if (!(planCapped && isOwner)) {
     const count = await prisma.boardNote.count({
-      where: { boardId: board.id, OR: [{ authorId: null }, { authorId: { not: board.ownerId } }] },
+      where: planCapped
+        ? // Ghi chú cũ authorId null vẫn tính.
+          { boardId: board.id, OR: [{ authorId: null }, { authorId: { not: board.ownerId } }] }
+        : { boardId: board.id },
     });
     if (count >= activityCap(board.maxNotes, ACTIVITY_HARD_CAP.board)) {
       return Response.json({ error: "board_full" }, { status: 403 });
@@ -132,7 +137,9 @@ export async function POST(req: Request, { params }: { params: { code: string } 
   const note = await prisma.boardNote.create({
     data: {
       boardId: board.id,
-      authorId: poster?.user?.id ?? null,
+      // Chỉ gắn tài khoản khi người đăng là chủ bảng (để loại khỏi hạn mức);
+      // không nối tài khoản học viên vào ghi chú trên bảng công khai.
+      authorId: isOwner ? board.ownerId : null,
       authorName: parsed.authorName.trim(),
       content: parsed.content.trim(),
       color,
