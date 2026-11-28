@@ -284,3 +284,67 @@ export async function listSubscriptions(
   });
   return rows.map(({ plan, ...s }) => ({ ...s, planKey: plan.key, planName: plan.name }));
 }
+
+export type TrialOverage = {
+  userId: string;
+  displayName: string;
+  email: string;
+  key: string;
+  used: number;
+  referenceLimit: number;
+  lastAt: Date;
+};
+
+/**
+ * Người dùng thử đã vượt mức của gói tham chiếu (sự kiện `plan.limit.reached` với
+ * `enforced = false`) trong `sinceDays` ngày gần nhất, gộp theo (người, hạn mức):
+ * `used` lớn nhất, `lastAt` là lần gần nhất. Chỉ đọc; dùng cho trang admin để chào gói lớn.
+ */
+export async function listTrialOverages(
+  opts: { sinceDays?: number } = {},
+  db: PrismaClient = prisma,
+): Promise<TrialOverage[]> {
+  const since = new Date(Date.now() - (opts.sinceDays ?? 30) * 86400_000);
+  const events = await db.learningEvent.findMany({
+    where: {
+      eventType: LearningEventType.PlanLimitReached,
+      occurredAt: { gte: since },
+      userId: { not: null },
+      payload: { path: ["enforced"], equals: false },
+    },
+    select: { userId: true, payload: true, occurredAt: true },
+    orderBy: { occurredAt: "desc" },
+  });
+  const grouped = new Map<string, Omit<TrialOverage, "displayName" | "email">>();
+  for (const e of events) {
+    const p = e.payload as { metric?: unknown; limit?: unknown; used?: unknown } | null;
+    if (!e.userId || typeof p?.metric !== "string") continue;
+    const used = typeof p.used === "number" ? p.used : 0;
+    const gk = `${e.userId}\u0000${p.metric}`;
+    const cur = grouped.get(gk);
+    if (!cur) {
+      grouped.set(gk, {
+        userId: e.userId,
+        key: p.metric,
+        used,
+        referenceLimit: typeof p.limit === "number" ? p.limit : 0,
+        lastAt: e.occurredAt, // events đã sắp mới nhất trước
+      });
+    } else if (used > cur.used) {
+      cur.used = used;
+    }
+  }
+  if (grouped.size === 0) return [];
+  const users = await db.user.findMany({
+    where: { id: { in: [...new Set([...grouped.values()].map((g) => g.userId))] } },
+    select: { id: true, displayName: true, email: true },
+  });
+  const byId = new Map(users.map((u) => [u.id, u]));
+  return [...grouped.values()]
+    .map((g) => ({
+      ...g,
+      displayName: byId.get(g.userId)?.displayName ?? "",
+      email: byId.get(g.userId)?.email ?? "",
+    }))
+    .sort((a, b) => b.lastAt.getTime() - a.lastAt.getTime());
+}

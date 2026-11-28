@@ -23,6 +23,8 @@ export {
   cancelSubscription,
   listPlansForAdmin,
   listSubscriptions,
+  listTrialOverages,
+  type TrialOverage,
   type PlanPatch,
   type AssignSubscriptionInput,
 } from "./admin";
