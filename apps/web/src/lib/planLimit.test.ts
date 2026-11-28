@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gameshowFullText, PLAN_LIMIT_LEARNER_TEXT, activityCap, snapshotActivityLimit, ACTIVITY_HARD_CAP, describePlanLimit } from "./planLimit";
+import { gameshowFullText, PLAN_LIMIT_LEARNER_TEXT, activityCap, snapshotActivityLimit, ACTIVITY_HARD_CAP, describePlanLimit, examSessionCapHint } from "./planLimit";
 
 const base = { allowed: false, planKey: "free" } as const;
 
@@ -74,5 +74,12 @@ describe("snapshotActivityLimit", () => {
     expect(snapshotActivityLimit(100, 500)).toBe(100);
     expect(snapshotActivityLimit(900, 500)).toBe(500);
     expect(snapshotActivityLimit(5000, ACTIVITY_HARD_CAP.board)).toBe(2000);
+  });
+});
+
+describe("examSessionCapHint", () => {
+  it("định dạng vi-VN, xưng thầy/cô", () => {
+    expect(examSessionCapHint(50)).toBe("Gói của thầy/cô cho tối đa 50 thí sinh mỗi ca.");
+    expect(examSessionCapHint(1000)).toBe("Gói của thầy/cô cho tối đa 1.000 thí sinh mỗi ca.");
   });
 });

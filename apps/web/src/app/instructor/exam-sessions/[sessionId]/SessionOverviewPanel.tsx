@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import { formatDateTime } from "@/lib/datetime";
+import { examSessionCapHint } from "@/lib/planLimit";
 
 type SessionStatus = "draft" | "open" | "closed" | "archived";
 
@@ -32,7 +33,7 @@ interface SessionDetail {
   /** Null khi ca chạy chế độ thủ công. */
   closesAt: string | null;
   durationOverrideMin: number | null;
-  /** Số thí sinh tối đa của ca (ca mã chung). Null = không giới hạn. */
+  /** Số thí sinh tối đa của ca (mọi chế độ vào thi). Null = không giới hạn. */
   maxCandidates: number | null;
   ipAllowlist: string[];
 }
@@ -46,7 +47,7 @@ export default function SessionOverviewPanel({
   detail: SessionDetail;
   canEdit: boolean;
   availableExams: { id: string; title: string }[];
-  /** Trần thí sinh mỗi ca theo gói của người xem; null = không giới hạn theo gói. */
+  /** Trần thí sinh mỗi ca theo gói của người tạo ca; null = không giới hạn theo gói. */
   planMaxCandidates?: number | null;
 }) {
   const router = useRouter();
@@ -118,7 +119,7 @@ export default function SessionOverviewPanel({
         </div>
         {capClamped !== null && (
           <div className="banner-warning mt-3" role="status">
-            {planCapSentence(capClamped)}
+            {examSessionCapHint(capClamped)}
           </div>
         )}
         {editing ? (
@@ -151,14 +152,22 @@ export default function SessionOverviewPanel({
                 ? `${detail.durationOverrideMin} phút`
                 : "(Theo đề thi)"}
             </Field>
-            {detail.examAccessMode === "open_code" && (
+            {detail.examAccessMode === "open_code" ? (
               <Field label="Số thí sinh tối đa">
                 {detail.maxCandidates ? (
-                  `${detail.maxCandidates} thí sinh`
+                  `${detail.maxCandidates.toLocaleString("vi-VN")} thí sinh`
                 ) : (
                   <span className="text-faint">(Không giới hạn)</span>
                 )}
               </Field>
+            ) : (
+              // Ca mã riêng/sảnh cũng bị chặn theo số đã chụp (claimByAccount),
+              // nên phải hiện dù không sửa được ở đây.
+              detail.maxCandidates != null && (
+                <Field label="Số thí sinh tối đa">
+                  {`${detail.maxCandidates.toLocaleString("vi-VN")} (theo gói)`}
+                </Field>
+              )
             )}
             <Field label="Mở từ">{formatDate(detail.opensAt)}</Field>
             <Field label="Đóng lúc">
@@ -251,10 +260,6 @@ function toLocalInput(iso: string): string {
   const d = new Date(iso);
   const tz = d.getTimezoneOffset() * 60_000;
   return new Date(d.getTime() - tz).toISOString().slice(0, 16);
-}
-
-function planCapSentence(n: number): string {
-  return `Gói của thầy/cô cho tối đa ${n.toLocaleString("vi-VN")} thí sinh mỗi ca.`;
 }
 
 function EditForm({
@@ -429,7 +434,7 @@ function EditForm({
             className="mt-1 w-full rounded border border-default px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
           />
           {planMaxCandidates !== null && (
-            <span className="text-meta mt-1 block">{planCapSentence(planMaxCandidates)}</span>
+            <span className="text-meta mt-1 block">{examSessionCapHint(planMaxCandidates)}</span>
           )}
           <span className="mt-1 block text-[11px] text-faint">
             Tính trong riêng ca này. Thí sinh đã có trong danh sách nhập và người vào

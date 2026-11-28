@@ -24,6 +24,11 @@ export function snapshotActivityLimit(planLimit: number | null, hardCap: number)
   return planLimit == null ? null : Math.min(planLimit, hardCap);
 }
 
+/** Câu cho giảng viên về trần thí sinh mỗi ca theo gói (dưới ô số thí sinh, form tạo ca). */
+export function examSessionCapHint(n: number): string {
+  return `Gói của thầy/cô cho tối đa ${NF.format(n)} thí sinh mỗi ca.`;
+}
+
 /** Câu "phòng đã đầy" cho học viên, thay {n} bằng sức chứa. */
 export function gameshowFullText(cap: number): string {
   return PLAN_LIMIT_LEARNER_TEXT.gameshow.replace("{n}", String(cap));
