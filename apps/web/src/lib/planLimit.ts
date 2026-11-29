@@ -34,6 +34,9 @@ export function gameshowFullText(cap: number): string {
   return PLAN_LIMIT_LEARNER_TEXT.gameshow.replace("{n}", String(cap));
 }
 
+/** Câu cuối của thông báo hạn mức khi người dùng tự nâng cấp được (nguồn cá nhân). Component hiển thị tách câu này ra để thay bằng nút. */
+export const PLAN_UPGRADE_HINT = "Thầy/cô có thể nâng cấp gói ở trang Gói tài khoản.";
+
 /** Câu cho giảng viên khi chạm hạn mức. */
 export function describePlanLimit(details: PlanLimitDetails): string {
   const used = NF.format(details.used);
@@ -61,7 +64,7 @@ export function describePlanLimit(details: PlanLimitDetails): string {
     return `${base} Thầy/cô liên hệ quản trị viên${who} để nâng hạn mức.`;
   }
   if (details.source === "individual") {
-    return `${base} Thầy/cô có thể nâng cấp gói ở trang Gói tài khoản.`;
+    return `${base} ${PLAN_UPGRADE_HINT}`;
   }
   return base;
 }
@@ -76,4 +79,23 @@ export function planLimitMessage(body: unknown): string | null {
   const b = body as { error?: unknown; details?: unknown };
   if (b.error !== "plan_limit_reached" || !b.details || typeof b.details !== "object") return null;
   return describePlanLimit(b.details as PlanLimitDetails);
+}
+
+/**
+ * Như `planLimitMessage` nhưng kèm đích nâng cấp: `upgradeHref` chỉ có khi hạn mức của GÓI CÁ NHÂN
+ * (nguồn tổ chức thì giảng viên không tự nâng được). `null` khi body không phải lỗi hạn mức.
+ */
+export function planLimitAction(body: unknown): { message: string; upgradeHref?: "/me/goi" } | null {
+  const message = planLimitMessage(body);
+  if (message == null) return null;
+  const source = ((body as { details: PlanLimitDetails }).details).source;
+  return source === "individual" ? { message, upgradeHref: "/me/goi" } : { message };
+}
+
+/** Lỗi ném ra từ luồng tải lên khi chạm hạn mức; `message` là câu cho giảng viên (có thể kết thúc bằng PLAN_UPGRADE_HINT). */
+export class PlanLimitError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PlanLimitError";
+  }
 }

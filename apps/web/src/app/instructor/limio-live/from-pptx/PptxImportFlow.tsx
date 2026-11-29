@@ -14,6 +14,7 @@ import { appendBack, estimateRestructureTokens, importSourceText, toImportedSlid
 import { takeHandedOffPptx } from "@/lib/limioLiveCreateSource";
 import CompareView from "./CompareView";
 import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 const MAX_MB = 50;
 
@@ -438,7 +439,7 @@ export default function PptxImportFlow() {
 
           {error && (
             <p role="alert" className="banner-danger text-sm font-medium">
-              {error}
+              <PlanErrorText text={error} />
             </p>
           )}
           <div className="flex justify-end">
@@ -486,7 +487,7 @@ export default function PptxImportFlow() {
           </div>
           {error && (
             <p role="alert" className="banner-danger text-sm font-medium">
-              {error}
+              <PlanErrorText text={error} />
             </p>
           )}
           <div className="flex flex-wrap items-center justify-end gap-3">
@@ -537,7 +538,7 @@ export default function PptxImportFlow() {
           )}
           {error && (
             <p role="alert" className="banner-danger text-sm font-medium">
-              {error}
+              <PlanErrorText text={error} />
             </p>
           )}
           {current.warnings.length > 0 && (

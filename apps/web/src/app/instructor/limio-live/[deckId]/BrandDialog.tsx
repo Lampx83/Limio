@@ -17,6 +17,7 @@ import BrandEditor from "./BrandEditor";
 import BrandTemplateGallery from "./BrandTemplateGallery";
 import { useBrandDraft } from "./useBrandDraft";
 import { planLimitMessage } from "@/lib/planLimit";
+import { toastPlanLimit } from "@/lib/planLimitToast";
 
 type Mode = "org" | "custom" | "none";
 
@@ -93,7 +94,8 @@ export default function BrandDialog({
       const j = (await res.json().catch(() => null)) as { url?: string; error?: string } | null;
       if (!res.ok || !j?.url) {
         const limitMsg = planLimitMessage(j);
-        toast.error(limitMsg ?? (res.status === 415 ? "Chỉ nhận ảnh PNG, JPG hoặc WebP" : res.status === 413 ? "Logo quá lớn (tối đa 5 MB)" : "Tải logo thất bại"));
+        if (limitMsg) return void toastPlanLimit(limitMsg);
+        toast.error((res.status === 415 ? "Chỉ nhận ảnh PNG, JPG hoặc WebP" : res.status === 413 ? "Logo quá lớn (tối đa 5 MB)" : "Tải logo thất bại"));
         return;
       }
       update({ logoUrl: j.url });

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NOINDEX } from "@/lib/seo";
 import { unstable_cache } from "next/cache";
 import { redirect } from "next/navigation";
-import { isAnyOrgAdmin, isCenterTeacher, isFeatureEnabled, isInstructor, isResearcher, userIsAnyProctor } from "@feedbackme/core-lms";
+import { isAnyOrgAdmin, isCenterTeacher, isFeatureEnabled, isInstructor, isResearcher, plansEnabled, userIsAnyProctor } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import InstructorLeftMenu from "@/components/InstructorLeftMenu";
@@ -128,6 +128,7 @@ export default async function InstructorLayout({
             isResearcher={hasResearcherRole}
             centerEnabled={centerEnabled}
             vanDapEnabled={vanDapEnabled}
+            plansEnabled={plansEnabled()}
           />
           <div className="min-w-0 flex-1">
             <InstructorContentFrame>{children}</InstructorContentFrame>

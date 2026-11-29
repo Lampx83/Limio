@@ -7,6 +7,7 @@ import { Check, Copy } from "lucide-react";
 import { apiUrl, shareUrl } from "@/lib/apiUrl";
 import { copyText } from "@/lib/clipboard";
 import { describePlanLimit } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 import QrZoom from "@/components/ui/QrZoom";
 
 const QRCode = dynamic(
@@ -216,7 +217,7 @@ export default function OralSessionControl({
 
       {error && (
         <div className="max-w-md rounded border border-red-300 bg-red-50 p-3 text-xs text-red-800">
-          <p className="font-medium">Không thực hiện được: {error}</p>
+          <p className="font-medium">Không thực hiện được: <PlanErrorText text={error} /></p>
           {details && details.length > 0 && (
             <ul className="mt-1 list-inside list-disc">
               {details.map((d, i) => (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 import {
   ArrowDown,
   ArrowUp,
@@ -217,7 +218,7 @@ function AudioChip({ id, url, onChange, label }: { id: string; url: string; onCh
       ) : (
         picker("Thêm audio", false)
       )}
-      {err && <p className="text-xs text-danger-600">{err}</p>}
+      {err && <p className="text-xs text-danger-600"><PlanErrorText text={err} /></p>}
     </div>
   );
 }

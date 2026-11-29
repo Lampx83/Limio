@@ -91,6 +91,7 @@ import { ResourceTypePicker, ResourceAuthorForm } from "../ResourceEditor";
 import WordCloudView, { WordCloudViewPicker } from "@/components/WordCloudView";
 import { normalizeWordCloudView, WORD_CLOUD_SAMPLE, WORD_CLOUD_VIEW_HINT } from "@/lib/wordCloudView";
 import { planLimitMessage } from "@/lib/planLimit";
+import { toastPlanLimit } from "@/lib/planLimitToast";
 
 type SlideType = "content" | "quiz" | "poll" | "word_cloud" | "collaborate_board" | "whiteboard";
 
@@ -613,7 +614,7 @@ export default function LiveDeckEditor({ deckId, initialDeck }: { deckId: string
         if (!uploadRes.ok) {
           const limitMsg = planLimitMessage(await uploadRes.json().catch(() => null));
           if (limitMsg) {
-            toast.error(limitMsg);
+            toastPlanLimit(limitMsg);
             return;
           }
           throw new Error("upload_failed");

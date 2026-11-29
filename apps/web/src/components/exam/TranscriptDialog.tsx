@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 import { Upload } from "lucide-react";
 import { createPortal } from "react-dom";
 import { AUDIO_DIALOG_HINT, VIDEO_DIALOG_HINT, formatBytes } from "@/lib/mediaLimits";
@@ -178,7 +179,7 @@ export default function TranscriptDialog({
         </label>
         {error && (
           <p role="alert" className="text-sm text-red-700">
-            {error}
+            <PlanErrorText text={error} />
           </p>
         )}
         <div className="flex justify-end gap-2">

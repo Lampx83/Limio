@@ -17,6 +17,7 @@ import { LESSON_FONT_VARIABLES } from "./lesson/lessonFonts";
 import LessonLookMenu from "./lesson/LessonLookMenu";
 import "./lesson/lessonLook.css";
 import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 interface Props {
   value: string;
@@ -280,7 +281,7 @@ export default function RichTextEditor({
       </div>
       {uploadError && (
         <p className="border-t border-token px-3 py-1.5 text-xs text-danger-600">
-          Lỗi upload ảnh: {uploadError}
+          Lỗi upload ảnh: <PlanErrorText text={uploadError} />
         </p>
       )}
     </div>

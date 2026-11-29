@@ -27,6 +27,7 @@ import { LimeSliceIcon } from "@/components/BrandIcons";
 import { plainToRichHtml } from "@/lib/richText";
 import { DEFAULT_LESSON_LOOK, type LessonLook } from "@feedbackme/shared-types";
 import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 const PdfViewer = dynamic(() => import("@/components/PdfViewer"), {
   ssr: false,
@@ -1157,7 +1158,7 @@ export default function AddContentItemForm({
           </>
         )}
         {error && !(["pdf", "html_block"].includes(type) || (type === "richtext" && richtextMode === "ai")) && (
-          <span className="text-xs text-danger-600">{error}</span>
+          <span className="text-xs text-danger-600"><PlanErrorText text={error} /></span>
         )}
       </div>
     </form>
@@ -1934,7 +1935,7 @@ function PdfUploadPanel({
       </p>
       {error && (
         <p role="alert" className="mt-2 rounded-md bg-danger-50 px-2.5 py-1.5 text-xs font-medium text-danger-700">
-          {error}
+          <PlanErrorText text={error} />
         </p>
       )}
     </div>
@@ -2062,7 +2063,7 @@ function DocxImportPanel({
       </p>
       {error && (
         <p role="alert" className="mt-2 rounded-md bg-danger-50 px-2.5 py-1.5 text-xs font-medium text-danger-700">
-          {error}
+          <PlanErrorText text={error} />
         </p>
       )}
     </div>
@@ -2149,7 +2150,7 @@ function HtmlUploadPanel({
       </p>
       {error && (
         <p role="alert" className="mt-2 rounded-md bg-danger-50 px-2.5 py-1.5 text-xs font-medium text-danger-700">
-          {error}
+          <PlanErrorText text={error} />
         </p>
       )}
     </div>

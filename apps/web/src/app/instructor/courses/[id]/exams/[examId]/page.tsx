@@ -322,6 +322,12 @@ export default async function EditExamPage({
                 className="mb-4"
               />
             )}
+            {oralQuota && oralQuota.allowed && oralQuota.limit != null && oralQuota.used >= 0.8 * oralQuota.limit && (
+              <p className="banner-info mb-4 text-sm" role="status">
+                Thầy/cô đã dùng {new Intl.NumberFormat("vi-VN").format(oralQuota.used)}/
+                {new Intl.NumberFormat("vi-VN").format(oralQuota.limit)} lượt vấn đáp AI của gói tháng này.
+              </p>
+            )}
             <OralSessionControl
               examId={exam.id}
               examStatus={exam.status}

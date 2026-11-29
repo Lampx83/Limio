@@ -25,6 +25,7 @@ import {
 import NoteAttachment from "./NoteAttachment";
 import { LimeSliceIcon, WatermelonSliceIcon } from "@/components/BrandIcons";
 import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 interface BoardNote {
   id: string;
@@ -943,7 +944,7 @@ export default function InteractiveBoard({ onExit, drawing = false }: Interactiv
                     {editSubmitting ? "Đang lưu..." : "Lưu thay đổi"}
                   </button>
                 </div>
-                {editInfo && <p className="text-sm text-gray-800 font-medium">{editInfo}</p>}
+                {editInfo && <p className="text-sm text-gray-800 font-medium"><PlanErrorText text={editInfo} /></p>}
               </div>
             </div>
           </div>
@@ -1082,7 +1083,7 @@ export default function InteractiveBoard({ onExit, drawing = false }: Interactiv
                     {posting ? "Đang gửi..." : "📌 Dán note"}
                   </button>
                 </div>
-                {postInfo && <p className="text-sm text-gray-800 font-medium">{postInfo}</p>}
+                {postInfo && <p className="text-sm text-gray-800 font-medium"><PlanErrorText text={postInfo} /></p>}
               </div>
             </div>
           </div>

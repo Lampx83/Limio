@@ -15,6 +15,7 @@ import {
 import { apiUrl } from "@/lib/apiUrl";
 import EmptyState from "@/components/ui/EmptyState";
 import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 type MaterialType = "document" | "topic_list" | "rubric";
 
@@ -160,7 +161,7 @@ export default function OralMaterialsPanel({
 
       {err && (
         <div className="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
-          {err}
+          <PlanErrorText text={err} />
         </div>
       )}
 
