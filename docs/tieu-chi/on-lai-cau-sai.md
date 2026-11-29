@@ -71,6 +71,9 @@ Trang `/me/on-tap` hiện: tổng số đến hạn, từng câu một với ô 
 **AC12 — Riêng tư.**
 Trạng thái nằm trong bản xuất dữ liệu cá nhân (`exportProfile`) và bị xoá cùng người dùng (cascade). Không có route nào trả trạng thái của người khác.
 
+**AC13 — Chung lịch với ôn từ vựng.**
+Trang "Lịch ôn tập" của khoá ngoại ngữ (`/language/lich-on-tap`) hiện câu làm sai cạnh thẻ từ vựng: khối "Hôm nay" có số câu đến hạn của khoá đó và nút "Ôn câu làm sai" (mở `/me/on-tap?course=<slug>`, chỉ câu của khoá); biểu đồ 7 ngày cộng thẻ và câu thành một số mỗi ngày, thanh có hai màu (xanh = thẻ, cam = câu) và chú thích hai màu khi có câu. Câu quá hạn tính vào hôm nay. Trang `/me/on-tap?course=<slug>` có liên kết ngược về lịch 7 ngày nếu khoá là khoá ngoại ngữ.
+
 ## Số đo (sau khi chạy thật)
 
 - Tỉ lệ học viên có câu đến hạn mở trang ôn trong 3 ngày.

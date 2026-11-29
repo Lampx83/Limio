@@ -6,6 +6,7 @@ import {
   QUESTION_REVIEW_SESSION_LIMIT,
   QuestionReviewError,
   getQuestionReviewDueCount,
+  getQuestionReviewSchedule,
   getQuestionReviewQueue,
   recordQuestionReview,
   syncQuestionReviewQueue,
@@ -262,5 +263,39 @@ describe("recordQuestionReview — lịch và event (AC6, AC8, AC9)", () => {
     await expect(
       recordQuestionReview(f.userId, { questionId: other.questions[0]!, correct: true, reviewId: randomUUID() }, NOW),
     ).rejects.toMatchObject({ code: "not_in_queue" });
+  });
+});
+
+describe("getQuestionReviewSchedule — lịch 7 ngày của một khoá, chung biểu đồ với flashcard", () => {
+  it("quá hạn tính vào hôm nay, xếp đúng ngày, ngoài khoảng thì bỏ, chỉ đếm khoá được hỏi", async () => {
+    const f = await fx([{}, {}, {}, {}]);
+    // Hạn: câu 0 quá hạn (sai 4 ngày trước → hạn 3 ngày trước), câu 1 hôm nay, câu 2 ngày mai, câu 3 sau 9 ngày.
+    await attempt(f, new Date(NOW.getTime() - 4 * DAY), [false, null, null, null]);
+    await attempt(f, new Date(NOW.getTime() - 1 * DAY), [null, false, null, null]);
+    await attempt(f, new Date(NOW.getTime() - 60 * 1000), [null, null, false, null]);
+    await syncQuestionReviewQueue(f.userId, NOW);
+    await prisma.questionReviewState.create({
+      data: { userId: f.userId, courseId: f.courseId, questionId: f.questions[3]!, dueAt: new Date(TODAY0.getTime() + 9 * DAY), introducedAt: NOW },
+    });
+    const other = await fx([{}], { userId: f.userId });
+    await attempt(other, new Date(NOW.getTime() - 2 * DAY), [false]);
+
+    const days = await getQuestionReviewSchedule(f.userId, f.courseId, 7, NOW);
+    expect(days).toHaveLength(7);
+    expect(days[0]!.dayStart.getTime()).toBe(TODAY0.getTime());
+    expect(days.map((d) => d.count)).toEqual([2, 1, 0, 0, 0, 0, 0]);
+    const otherDays = await getQuestionReviewSchedule(f.userId, other.courseId, 7, NOW);
+    expect(otherDays.reduce((n, d) => n + d.count, 0)).toBe(1);
+  });
+
+  it("khoá không ghi danh → toàn số 0; hàng đợi theo khoá chỉ trả câu của khoá đó", async () => {
+    const f = await fx([{}]);
+    await attempt(f, new Date(NOW.getTime() - 2 * DAY), [false]);
+    const stranger = await fx([{}], { enroll: false });
+    const none = await getQuestionReviewSchedule(f.userId, stranger.courseId, 7, NOW);
+    expect(none.every((d) => d.count === 0)).toBe(true);
+    const q = await getQuestionReviewQueue(f.userId, { now: NOW, courseId: stranger.courseId });
+    expect(q.items).toEqual([]);
+    expect((await getQuestionReviewQueue(f.userId, { now: NOW, courseId: f.courseId })).items).toHaveLength(1);
   });
 });

@@ -146,9 +146,10 @@ export async function syncQuestionReviewQueue(
   return res.count;
 }
 
-/** Điều kiện chung của "câu đến hạn còn ôn được". */
-async function dueWhere(userId: string, now: Date, db: PrismaClient) {
-  const courseIds = await enrolledCourseIds(userId, db);
+/** Điều kiện chung của "câu đến hạn còn ôn được". `courseId` thu hẹp về một khoá (vẫn phải là khoá đang ghi danh). */
+async function dueWhere(userId: string, now: Date, db: PrismaClient, courseId?: string) {
+  const enrolled = await enrolledCourseIds(userId, db);
+  const courseIds = courseId ? enrolled.filter((id) => id === courseId) : enrolled;
   return {
     userId,
     courseId: { in: courseIds },
@@ -166,16 +167,50 @@ export async function getQuestionReviewDueCount(
   return db.questionReviewState.count({ where: await dueWhere(userId, now, db) });
 }
 
+export interface QuestionReviewScheduleDay {
+  /** 00:00 giờ Việt Nam của ngày đó. */
+  dayStart: Date;
+  count: number;
+}
+
+/**
+ * Lịch ôn câu làm sai của MỘT khoá trong `days` ngày tới (giờ VN), cùng khuôn với `getFlashcardSchedule` để trang "Lịch ôn tập"
+ * vẽ chung một biểu đồ: câu quá hạn tính vào hôm nay, câu đến hạn xa hơn khoảng lịch thì không có trong danh sách. Nạp câu mới sai
+ * trước khi đếm. Khoá học viên không ghi danh → toàn số 0.
+ */
+export async function getQuestionReviewSchedule(
+  userId: string,
+  courseId: string,
+  days = 7,
+  now: Date = new Date(),
+  db: PrismaClient = prisma,
+): Promise<QuestionReviewScheduleDay[]> {
+  const n = Math.max(1, Math.min(31, Math.floor(days)));
+  const today = vnDayStart(now).getTime();
+  const out: QuestionReviewScheduleDay[] = Array.from({ length: n }, (_, i) => ({ dayStart: new Date(today + i * DAY_MS), count: 0 }));
+  await syncQuestionReviewQueue(userId, now, db);
+  const where = await dueWhere(userId, now, db, courseId);
+  const rows = await db.questionReviewState.findMany({
+    where: { ...where, dueAt: { lt: new Date(today + n * DAY_MS) } },
+    select: { dueAt: true },
+  });
+  for (const r of rows) {
+    const idx = Math.floor((vnDayStart(r.dueAt).getTime() - today) / DAY_MS);
+    out[idx < 0 ? 0 : idx]!.count += 1;
+  }
+  return out;
+}
+
 /** Nạp rồi lấy phiên ôn: câu đến hạn theo hạn tăng dần, tối đa `limit` (mặc định 20). */
 export async function getQuestionReviewQueue(
   userId: string,
-  opts: { now?: Date; limit?: number } = {},
+  opts: { now?: Date; limit?: number; courseId?: string } = {},
   db: PrismaClient = prisma,
 ): Promise<QuestionReviewQueue> {
   const now = opts.now ?? new Date();
   const limit = Math.max(1, Math.min(100, Math.floor(opts.limit ?? QUESTION_REVIEW_SESSION_LIMIT)));
   await syncQuestionReviewQueue(userId, now, db);
-  const where = await dueWhere(userId, now, db);
+  const where = await dueWhere(userId, now, db, opts.courseId);
   const [dueCount, rows] = await Promise.all([
     db.questionReviewState.count({ where }),
     db.questionReviewState.findMany({

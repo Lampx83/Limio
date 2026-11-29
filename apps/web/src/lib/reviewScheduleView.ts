@@ -15,17 +15,30 @@ export function scheduleDayLabel(dayStart: Date | string, index: number): string
 
 export interface ScheduleDay {
   dayStart: string;
+  /** Số thẻ từ vựng đến hạn. */
   count: number;
+  /** Số câu làm sai đến hạn (ôn lại câu sai); thiếu = 0. */
+  questions?: number;
 }
 
-/** Tổng thẻ trong cả khoảng lịch. */
+/** Thẻ + câu đến hạn của một ngày. */
+export function dayTotal(d: ScheduleDay): number {
+  return d.count + (d.questions ?? 0);
+}
+
+/** Tổng thẻ và câu trong cả khoảng lịch. */
 export function scheduleTotal(days: ScheduleDay[]): number {
-  return days.reduce((n, d) => n + d.count, 0);
+  return days.reduce((n, d) => n + dayTotal(d), 0);
 }
 
-/** Số thẻ lớn nhất một ngày (để vẽ thanh tỉ lệ); tối thiểu 1 để không chia cho 0. */
+/** Tổng câu làm sai trong cả khoảng lịch (để biết có cần chú thích hai màu hay không). */
+export function scheduleQuestionTotal(days: ScheduleDay[]): number {
+  return days.reduce((n, d) => n + (d.questions ?? 0), 0);
+}
+
+/** Số lớn nhất một ngày (thẻ + câu, để vẽ thanh tỉ lệ); tối thiểu 1 để không chia cho 0. */
 export function scheduleMax(days: ScheduleDay[]): number {
-  return Math.max(1, ...days.map((d) => d.count));
+  return Math.max(1, ...days.map(dayTotal));
 }
 
 export interface PracticeReviewRow {
@@ -38,9 +51,9 @@ export function practiceWrongTotal(rows: PracticeReviewRow[]): number {
   return rows.reduce((n, r) => n + r.wrong, 0);
 }
 
-/** Không còn việc nào đến hạn ở cả ba khối → trang hiện "Hôm nay bạn đã ôn xong". */
-export function nothingToReview(o: { dueToday: number; practiceWrong: number; hasSuggestion: boolean }): boolean {
-  return o.dueToday === 0 && o.practiceWrong === 0 && !o.hasSuggestion;
+/** Không còn việc nào đến hạn ở các khối → trang hiện "Hôm nay bạn đã ôn xong". */
+export function nothingToReview(o: { dueToday: number; practiceWrong: number; hasSuggestion: boolean; questionsDue?: number }): boolean {
+  return o.dueToday === 0 && (o.questionsDue ?? 0) === 0 && o.practiceWrong === 0 && !o.hasSuggestion;
 }
 
 export const SUGGESTION_TEXT: Record<"review" | "practice" | "start", string> = {
