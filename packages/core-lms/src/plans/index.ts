@@ -29,6 +29,8 @@ export {
   type AssignSubscriptionInput,
 } from "./admin";
 export { grantTrialSubscriptions, type TrialGrantResult } from "./trial";
+export { addVnMonths, coverageEnd } from "./coverage";
+export { applyPlanPurchase, planPurchaseStart } from "./purchase";
 // `vnDayKey` của quota.ts là bản của courses/classScheduleCalc, đã xuất ở gốc package.
 export {
   vnMonthRange,

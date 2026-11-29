@@ -2,6 +2,7 @@ import { prisma, type PaymentProvider, type PrismaClient } from "@feedbackme/db"
 import { extendEnrollmentAccess } from "./courseAccess";
 import { grantBundleAccess } from "./bundleAccess";
 import { sendOrderConfirmationEmail } from "./purchaseEmail";
+import { applyPlanPurchase } from "../plans/purchase";
 
 /**
  * Cấp quyền học khi cổng thanh toán nội địa (VNPay…) báo kết quả server-to-server (docs/tieu-chi/thanh-toan-vnpay.md,
@@ -71,6 +72,13 @@ async function settleInTransaction(input: GatewayPaymentResult, db: PrismaClient
     // Đơn COMBO: ghi danh mọi khoá của combo trong cùng giao dịch (docs/tieu-chi/combo-khoa-hoc.md, AC5).
     if (order.bundleId) {
       await grantBundleAccess(order.userId, order.bundleId, tx as typeof prisma);
+      return { result: "paid", orderId: order.id };
+    }
+    // Đơn mua GÓI TÀI KHOẢN (docs/tieu-chi/goi-tai-khoan.md §5.6): cấp/gia hạn thuê bao trong cùng giao dịch.
+    // Phải đứng trước dòng `!order.courseId` dưới đây, không thì đơn đã lật `paid` mà không cấp gì
+    // và cổng không gửi lại IPN nữa.
+    if (order.planPriceId) {
+      await applyPlanPurchase({ id: order.id, userId: order.userId, planPriceId: order.planPriceId }, tx);
       return { result: "paid", orderId: order.id };
     }
     if (!order.courseId) return { result: "order_not_found" };

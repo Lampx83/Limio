@@ -233,21 +233,52 @@ const EXPORT_SELECT = {
         select: { source: true, startsAt: true, endsAt: true, cancelledAt: true, plan: { select: { key: true } } },
         orderBy: { startsAt: "asc" },
       },
+      // Đơn mua gói tài khoản của chính người này (mốc 3): số tiền đã khoá lúc tạo đơn, không mã giao dịch cổng.
+      orders: {
+        where: { planPriceId: { not: null } },
+        select: {
+          id: true,
+          status: true,
+          amountCents: true,
+          createdAt: true,
+          paidAt: true,
+          planPrice: { select: { period: true, plan: { select: { key: true } } } },
+        },
+        orderBy: { createdAt: "asc" },
+      },
 } satisfies Prisma.UserSelect;
 
 type ExportedProfileRaw = Prisma.UserGetPayload<{ select: typeof EXPORT_SELECT }>;
-export type ExportedProfile = Omit<ExportedProfileRaw, "subscriptions"> & {
+export type ExportedProfile = Omit<ExportedProfileRaw, "subscriptions" | "orders"> & {
   subscriptions: { planKey: string; source: string; startsAt: Date; endsAt: Date; cancelledAt: Date | null }[];
+  planOrders: {
+    id: string;
+    planKey: string | null;
+    period: string | null;
+    amountVnd: number;
+    status: string;
+    createdAt: Date;
+    paidAt: Date | null;
+  }[];
 };
 
 /** Foundational GDPR export — all data tied to the user, in JSON. Never includes passwordHash. */
 export async function exportProfile(userId: string, db: DbClient = prisma): Promise<ExportedProfile> {
-  const { subscriptions, ...rest } = await db.user.findUniqueOrThrow({
+  const { subscriptions, orders, ...rest } = await db.user.findUniqueOrThrow({
     where: { id: userId },
     select: EXPORT_SELECT,
   });
   return {
     ...rest,
     subscriptions: subscriptions.map(({ plan, ...s }) => ({ planKey: plan.key, ...s })),
+    planOrders: orders.map((o) => ({
+      id: o.id,
+      planKey: o.planPrice?.plan.key ?? null,
+      period: o.planPrice?.period ?? null,
+      amountVnd: o.amountCents,
+      status: o.status,
+      createdAt: o.createdAt,
+      paidAt: o.paidAt,
+    })),
   };
 }
