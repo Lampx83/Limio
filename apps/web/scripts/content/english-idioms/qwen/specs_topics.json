@@ -1,0 +1,2189 @@
+[
+ {
+  "key": "t0",
+  "topic": "Hand",
+  "vi": "Thành ngữ với từ tay",
+  "items": [
+   {
+    "idiom": "lend a hand",
+    "meaning": "to help someone",
+    "onTheme": true
+   },
+   {
+    "idiom": "keep one's hand in",
+    "meaning": "to continue practicing something to maintain one's skill",
+    "onTheme": true
+   },
+   {
+    "idiom": "have one's hands full",
+    "meaning": "to be very busy or occupied",
+    "onTheme": true
+   },
+   {
+    "idiom": "hand in hand",
+    "meaning": "two things that occur together or are closely connected",
+    "onTheme": true
+   }
+  ]
+ },
+ {
+  "key": "t1",
+  "topic": "Eye",
+  "vi": "Thành ngữ với con mắt",
+  "items": [
+   {
+    "idiom": "have eyes in the back of one's head",
+    "meaning": "to be able to notice everything happening around you",
+    "onTheme": true
+   },
+   {
+    "idiom": "see eye to eye",
+    "meaning": "to agree completely with someone",
+    "onTheme": true
+   },
+   {
+    "idiom": "catch someone's eye",
+    "meaning": "to attract someone's attention",
+    "onTheme": true
+   },
+   {
+    "idiom": "in someone's eyes",
+    "meaning": "according to someone's opinion or judgment",
+    "onTheme": true
+   }
+  ]
+ },
+ {
+  "key": "t2",
+  "topic": "Head",
+  "vi": "Thành ngữ với cái đầu",
+  "items": [
+   {
+    "idiom": "keep one's head above water",
+    "meaning": "to manage to survive or cope with difficulties, especially financial ones",
+    "onTheme": true
+   },
+   {
+    "idiom": "head over heels",
+    "meaning": "completely and deeply in love",
+    "onTheme": true
+   },
+   {
+    "idiom": "turn over a new leaf",
+    "meaning": "to start behaving in a better way after having behaved badly",
+    "onTheme": false
+   },
+   {
+    "idiom": "stick one's neck out",
+    "meaning": "to take a risk or do something that might cause trouble or criticism",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t3",
+  "topic": "Foot",
+  "vi": "Thành ngữ với bàn chân",
+  "items": [
+   {
+    "idiom": "put one's foot down",
+    "meaning": "to state one's position firmly and refuse to change it",
+    "onTheme": true
+   },
+   {
+    "idiom": "get off on the wrong foot",
+    "meaning": "to start a relationship or activity in a bad or unsuccessful way",
+    "onTheme": true
+   },
+   {
+    "idiom": "stand on one's own two feet",
+    "meaning": "to be independent and able to look after oneself",
+    "onTheme": false
+   },
+   {
+    "idiom": "keep one's feet on the ground",
+    "meaning": "to remain practical and realistic, not becoming too excited or arrogant",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t6",
+  "topic": "Arm",
+  "vi": "Thành ngữ với cánh tay",
+  "items": [
+   {
+    "idiom": "arm in arm",
+    "meaning": "walking while holding each other's arms, showing closeness or friendship",
+    "onTheme": true
+   },
+   {
+    "idiom": "cross one's arms",
+    "meaning": "to fold one's arms across one's chest, often indicating defensiveness, impatience, or coldness",
+    "onTheme": true
+   },
+   {
+    "idiom": "pull someone's leg",
+    "meaning": "to joke with someone or tease them in a playful way",
+    "onTheme": false
+   },
+   {
+    "idiom": "keep one's eyes peeled",
+    "meaning": "to watch carefully or be very alert for something",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t8",
+  "topic": "Back",
+  "vi": "Thành ngữ với cái lưng",
+  "items": [
+   {
+    "idiom": "back and forth",
+    "meaning": "moving repeatedly in one direction and then the other",
+    "onTheme": true
+   },
+   {
+    "idiom": "have someone's back",
+    "meaning": "to be ready to support or protect someone",
+    "onTheme": true
+   },
+   {
+    "idiom": "turn the tables",
+    "meaning": "to reverse a situation so that one gains an advantage over an opponent.",
+    "onTheme": false
+   },
+   {
+    "idiom": "take someone's word for it",
+    "meaning": "to believe what someone says without needing proof.",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t10",
+  "topic": "House",
+  "vi": "Thành ngữ về ngôi nhà",
+  "items": [
+   {
+    "idiom": "put one's house in order",
+    "meaning": "to organize one's affairs or life properly",
+    "onTheme": true
+   },
+   {
+    "idiom": "house of cards",
+    "meaning": "a situation or plan that is likely to collapse suddenly",
+    "onTheme": true
+   },
+   {
+    "idiom": "make oneself at home",
+    "meaning": "to feel comfortable and relaxed in someone else's house",
+    "onTheme": false
+   },
+   {
+    "idiom": "clean up one's act",
+    "meaning": "to improve one's behavior or habits",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t15",
+  "topic": "Kitchen",
+  "vi": "Thành ngữ trong nhà bếp",
+  "items": [
+   {
+    "idiom": "burn one's toast",
+    "meaning": "to ruin something or make a mistake, often due to carelessness or distraction",
+    "onTheme": false
+   },
+   {
+    "idiom": "cook the books",
+    "meaning": "to falsify financial records in order to deceive",
+    "onTheme": false
+   },
+   {
+    "idiom": "spend money like water",
+    "meaning": "to spend money very quickly and wastefully",
+    "onTheme": false
+   },
+   {
+    "idiom": "stir the pot",
+    "meaning": "to say or do things that cause trouble, anger, or controversy",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t18",
+  "topic": "Bed",
+  "vi": "Thành ngữ về cái giường",
+  "items": [
+   {
+    "idiom": "make one's bed",
+    "meaning": "to arrange the sheets and blankets on a bed; metaphorically, to create a situation for which one must accept the consequences",
+    "onTheme": true
+   },
+   {
+    "idiom": "sleep like a baby",
+    "meaning": "to sleep very soundly and peacefully",
+    "onTheme": false
+   },
+   {
+    "idiom": "sleep like a top",
+    "meaning": "to sleep very well and deeply",
+    "onTheme": false
+   },
+   {
+    "idiom": "sleep with the fishes",
+    "meaning": "to be killed and disposed of, often by being thrown into water (mafia slang)",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t24",
+  "topic": "Stone",
+  "vi": "Thành ngữ về hòn đá",
+  "items": [
+   {
+    "idiom": "stone the crows",
+    "meaning": "an expression of great surprise or amazement (common in UK/Australia)",
+    "onTheme": true
+   },
+   {
+    "idiom": "hit the nail on the head",
+    "meaning": "to describe exactly what is causing a situation or problem; to be exactly right",
+    "onTheme": false
+   },
+   {
+    "idiom": "cold as ice",
+    "meaning": "very unfriendly, unemotional, or lacking warmth",
+    "onTheme": false
+   },
+   {
+    "idiom": "hard as nails",
+    "meaning": "very tough, unemotional, or determined",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t28",
+  "topic": "Paper",
+  "vi": "Thành ngữ về tờ giấy",
+  "items": [
+   {
+    "idiom": "paper over the cracks",
+    "meaning": "to try to hide or fix problems temporarily without solving the underlying issues",
+    "onTheme": true
+   },
+   {
+    "idiom": "read between the lines",
+    "meaning": "to understand the hidden or implied meaning of something that is written or said",
+    "onTheme": false
+   },
+   {
+    "idiom": "on the back burner",
+    "meaning": "to delay dealing with a task or problem until a later time",
+    "onTheme": false
+   },
+   {
+    "idiom": "cut and dried",
+    "meaning": "completely decided, settled, or obvious with no room for doubt",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t30",
+  "topic": "School",
+  "vi": "Thành ngữ về trường học",
+  "items": [
+   {
+    "idiom": "school of hard knocks",
+    "meaning": "education gained through difficult life experiences rather than formal instruction",
+    "onTheme": true
+   },
+   {
+    "idiom": "school of thought",
+    "meaning": "a group of people with similar ideas or beliefs, often used in academic or professional contexts",
+    "onTheme": true
+   },
+   {
+    "idiom": "hit the books",
+    "meaning": "to study hard or read intensively",
+    "onTheme": false
+   },
+   {
+    "idiom": "grade on a curve",
+    "meaning": "to adjust grades based on the performance of the whole class rather than fixed standards",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t31",
+  "topic": "Law",
+  "vi": "Thành ngữ về pháp luật",
+  "items": [
+   {
+    "idiom": "law of the jungle",
+    "meaning": "a situation where the strong dominate the weak and there are no rules",
+    "onTheme": true
+   },
+   {
+    "idiom": "law and order",
+    "meaning": "the state of a society where laws are obeyed and peace is maintained",
+    "onTheme": true
+   },
+   {
+    "idiom": "letter of the law",
+    "meaning": "the strict, literal meaning of a law, often ignoring its spirit or intent",
+    "onTheme": true
+   },
+   {
+    "idiom": "law of the land",
+    "meaning": "the official laws and rules that apply to everyone in a specific country",
+    "onTheme": true
+   }
+  ]
+ },
+ {
+  "key": "t32",
+  "topic": "War",
+  "vi": "Thành ngữ về chiến tranh",
+  "items": [
+   {
+    "idiom": "go to war",
+    "meaning": "to start a conflict or argument with someone",
+    "onTheme": true
+   },
+   {
+    "idiom": "take up arms",
+    "meaning": "to start fighting or to join a military force",
+    "onTheme": false
+   },
+   {
+    "idiom": "fight tooth and nail",
+    "meaning": "to fight very hard and use every possible method to win",
+    "onTheme": false
+   },
+   {
+    "idiom": "lose one's nerve",
+    "meaning": "to become too afraid to continue with a difficult or dangerous task",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t33",
+  "topic": "Card",
+  "vi": "Thành ngữ về lá bài",
+  "items": [
+   {
+    "idiom": "play one's cards right",
+    "meaning": "to act in a way that will produce the best possible results",
+    "onTheme": true
+   },
+   {
+    "idiom": "play one's cards close to one's chest",
+    "meaning": "to keep one's plans or intentions secret",
+    "onTheme": true
+   },
+   {
+    "idiom": "hold all the cards",
+    "meaning": "to have complete control or power over a situation",
+    "onTheme": true
+   },
+   {
+    "idiom": "read someone like an open book",
+    "meaning": "to understand someone's thoughts or feelings very easily",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t36",
+  "topic": "Rain and Storms",
+  "vi": "Thành ngữ về Mưa và Bão",
+  "items": [
+   {
+    "idiom": "rain on one's parade",
+    "meaning": "to spoil someone's plans or plans for a happy event",
+    "onTheme": true
+   },
+   {
+    "idiom": "weather the storm",
+    "meaning": "to survive a difficult situation or period of trouble",
+    "onTheme": true
+   },
+   {
+    "idiom": "bring down the house",
+    "meaning": "to receive an enthusiastic and loud response from an audience",
+    "onTheme": false
+   },
+   {
+    "idiom": "sweep under the rug",
+    "meaning": "to hide a problem or mistake so that it is not discussed or dealt with",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t43",
+  "topic": "Sun and Heat",
+  "vi": "Thành ngữ về Mặt Trời và Nóng",
+  "items": [
+   {
+    "idiom": "burn the midnight oil",
+    "meaning": "to work late into the night",
+    "onTheme": false
+   },
+   {
+    "idiom": "hot under the collar",
+    "meaning": "to become angry or upset",
+    "onTheme": false
+   },
+   {
+    "idiom": "keep one's cool",
+    "meaning": "to remain calm in a difficult situation",
+    "onTheme": false
+   },
+   {
+    "idiom": "hot on the trail",
+    "meaning": "to be following a lead or clue closely",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t45",
+  "topic": "Morning and Dawn",
+  "vi": "Thành ngữ về Sáng và Bình Minh",
+  "items": [
+   {
+    "idiom": "break of dawn",
+    "meaning": "the very beginning of the morning when the sun first appears",
+    "onTheme": true
+   },
+   {
+    "idiom": "rise with the sun",
+    "meaning": "to wake up and start the day very early",
+    "onTheme": false
+   },
+   {
+    "idiom": "the early bird catches the worm",
+    "meaning": "success comes to those who prepare and act early",
+    "onTheme": false
+   },
+   {
+    "idiom": "see the light of day",
+    "meaning": "to be revealed, published, or made public for the first time",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t47",
+  "topic": "Smoke and Ashes",
+  "vi": "Thành ngữ về Khói và Tro",
+  "items": [
+   {
+    "idiom": "rise from the ashes",
+    "meaning": "to recover or start again after a failure, defeat, or destruction",
+    "onTheme": true
+   },
+   {
+    "idiom": "smoke and mirrors",
+    "meaning": "a situation involving deception, tricks, or illusions used to confuse people",
+    "onTheme": true
+   },
+   {
+    "idiom": "burn to a crisp",
+    "meaning": "to be completely ruined or destroyed, often used metaphorically for a plan or reputation",
+    "onTheme": false
+   },
+   {
+    "idiom": "turn to dust",
+    "meaning": "to cease to exist or be forgotten over time",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t48",
+  "topic": "Rocks and Mountains",
+  "vi": "Thành ngữ về Đá và Núi",
+  "items": [
+   {
+    "idiom": "on the rocks",
+    "meaning": "failing or in a state of serious trouble, often used for relationships or businesses",
+    "onTheme": true
+   },
+   {
+    "idiom": "rock someone's world",
+    "meaning": "to have a very strong or surprising effect on someone",
+    "onTheme": true
+   },
+   {
+    "idiom": "over the hill",
+    "meaning": "past the age of 40 or 50; considered too old for certain activities",
+    "onTheme": false
+   },
+   {
+    "idiom": "a stone's throw",
+    "meaning": "a very short distance away",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t53",
+  "topic": "Trees and Leaves",
+  "vi": "Thành ngữ về Cây và Lá",
+  "items": [
+   {
+    "idiom": "take one's leave",
+    "meaning": "to say goodbye or depart from a place",
+    "onTheme": true
+   },
+   {
+    "idiom": "bark up the wrong tree",
+    "meaning": "to pursue a mistaken or misguided course of action",
+    "onTheme": true
+   },
+   {
+    "idiom": "fall from grace",
+    "meaning": "to lose one's good reputation or status",
+    "onTheme": false
+   },
+   {
+    "idiom": "out of the woods",
+    "meaning": "out of danger or a difficult situation",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t55",
+  "topic": "Roots and Stems",
+  "vi": "Thành ngữ về Rễ và Thân",
+  "items": [
+   {
+    "idiom": "root and branch",
+    "meaning": "completely and thoroughly, especially regarding reform or change",
+    "onTheme": true
+   },
+   {
+    "idiom": "stem the tide",
+    "meaning": "to stop or slow down the progress of something powerful or overwhelming",
+    "onTheme": true
+   },
+   {
+    "idiom": "put down roots",
+    "meaning": "to settle in a place and become part of the community",
+    "onTheme": true
+   },
+   {
+    "idiom": "cut to the quick",
+    "meaning": "to hurt someone's feelings very deeply",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t56",
+  "topic": "Fruits and Seeds",
+  "vi": "Thành ngữ về Trái Cây và Hạt",
+  "items": [
+   {
+    "idiom": "go to seed",
+    "meaning": "to become disheveled, neglected, or less successful than before.",
+    "onTheme": true
+   },
+   {
+    "idiom": "nutty as a fruitcake",
+    "meaning": "to be crazy or foolish in an amusing way.",
+    "onTheme": true
+   },
+   {
+    "idiom": "sow one's wild oats",
+    "meaning": "to behave in an irresponsible or wild way, typically in youth",
+    "onTheme": false
+   },
+   {
+    "idiom": "go back to the drawing board",
+    "meaning": "to start again from the beginning because the previous attempt failed",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t57",
+  "topic": "Grass and Fields",
+  "vi": "Thành ngữ về Cỏ và Ruộng",
+  "items": [
+   {
+    "idiom": "grass is always greener on the other side",
+    "meaning": "the belief that other people's lives or situations are always better than one's own",
+    "onTheme": true
+   },
+   {
+    "idiom": "green with envy",
+    "meaning": "extremely jealous",
+    "onTheme": false
+   },
+   {
+    "idiom": "sow the wind and reap the whirlwind",
+    "meaning": "to suffer severe consequences for one's own bad actions",
+    "onTheme": false
+   },
+   {
+    "idiom": "in the thick of it",
+    "meaning": "deeply involved in a difficult or exciting situation",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t58",
+  "topic": "Forest and Woods",
+  "vi": "Thành ngữ về Rừng và Cây",
+  "items": [
+   {
+    "idiom": "see the wood for the trees",
+    "meaning": "to understand the general situation or main point without being distracted by small details",
+    "onTheme": true
+   },
+   {
+    "idiom": "up to no good",
+    "meaning": "doing something wrong, dishonest, or mischievous",
+    "onTheme": false
+   },
+   {
+    "idiom": "thick as thieves",
+    "meaning": "to be very close friends, often in a secretive way",
+    "onTheme": false
+   },
+   {
+    "idiom": "cut down to size",
+    "meaning": "to reduce someone's importance or arrogance",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t60",
+  "topic": "Bees and Wasps",
+  "vi": "Thành ngữ về Ong và Vạc",
+  "items": [
+   {
+    "idiom": "sting like a bee",
+    "meaning": "to cause sudden, sharp pain or emotional hurt",
+    "onTheme": true
+   },
+   {
+    "idiom": "have a bee in one's bonnet",
+    "meaning": "to be obsessed or very excited about a particular idea or subject",
+    "onTheme": true
+   },
+   {
+    "idiom": "busy as a bee",
+    "meaning": "very active and working hard",
+    "onTheme": true
+   },
+   {
+    "idiom": "get your back up",
+    "meaning": "to become angry, defensive, or hostile",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t63",
+  "topic": "Dogs and Cats",
+  "vi": "Thành ngữ về Chó và Mèo",
+  "items": [
+   {
+    "idiom": "curiosity killed the cat",
+    "meaning": "used to warn someone that asking too many questions or being too inquisitive can lead to trouble",
+    "onTheme": true
+   },
+   {
+    "idiom": "like a dog with two tails",
+    "meaning": "extremely happy or pleased about something",
+    "onTheme": true
+   },
+   {
+    "idiom": "like a cat on a hot tin roof",
+    "meaning": "To be extremely restless, nervous, or uncomfortable.",
+    "onTheme": true
+   },
+   {
+    "idiom": "dog in the manger",
+    "meaning": "A person who prevents others from enjoying something even though they cannot use it themselves.",
+    "onTheme": true
+   }
+  ]
+ },
+ {
+  "key": "t64",
+  "topic": "Horses and Riding",
+  "vi": "Thành ngữ về Ngựa và Cưỡi",
+  "items": [
+   {
+    "idiom": "hold one's horses",
+    "meaning": "to wait or be patient",
+    "onTheme": true
+   },
+   {
+    "idiom": "hold the reins",
+    "meaning": "to be in control of a situation",
+    "onTheme": false
+   },
+   {
+    "idiom": "ride the wave",
+    "meaning": "to take advantage of a current situation or trend",
+    "onTheme": false
+   },
+   {
+    "idiom": "jump the gun",
+    "meaning": "to act too soon or before the proper time",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t70",
+  "topic": "Knives and Blades",
+  "vi": "Thành ngữ về Dao và Lưỡi",
+  "items": [
+   {
+    "idiom": "blade of grass",
+    "meaning": "used in the phrase 'cut like a razor' or similar to describe something very sharp or cutting",
+    "onTheme": true
+   },
+   {
+    "idiom": "cut one's losses",
+    "meaning": "to stop doing something that is failing in order to avoid further loss",
+    "onTheme": false
+   },
+   {
+    "idiom": "draw a line in the sand",
+    "meaning": "to set a firm limit or boundary that should not be crossed",
+    "onTheme": false
+   },
+   {
+    "idiom": "lay down the law",
+    "meaning": "to state rules or orders very firmly and strictly",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t73",
+  "topic": "Wheels and Cars",
+  "vi": "Thành ngữ về Bánh Xe và Xe",
+  "items": [
+   {
+    "idiom": "drive a hard bargain",
+    "meaning": "to negotiate very strictly or aggressively to get the best deal",
+    "onTheme": false
+   },
+   {
+    "idiom": "run out of gas",
+    "meaning": "to lose energy, motivation, or resources",
+    "onTheme": false
+   },
+   {
+    "idiom": "get back on the horse",
+    "meaning": "to try again after a failure or setback",
+    "onTheme": false
+   },
+   {
+    "idiom": "steer clear of",
+    "meaning": "to avoid someone or something",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t74",
+  "topic": "Roads and Highways",
+  "vi": "Thành ngữ về Đường và Cao Tốc",
+  "items": [
+   {
+    "idiom": "go down the road",
+    "meaning": "to follow a particular course of action or line of thought",
+    "onTheme": true
+   },
+   {
+    "idiom": "take the high road",
+    "meaning": "to behave in a morally superior or generous way",
+    "onTheme": true
+   },
+   {
+    "idiom": "off the beaten track",
+    "meaning": "in a remote or less popular place; not following the usual path",
+    "onTheme": false
+   },
+   {
+    "idiom": "on the wrong track",
+    "meaning": "making a mistake or following an incorrect course of action",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t77",
+  "topic": "Seasons and Weather",
+  "vi": "Khí hậu và Các mùa trong năm",
+  "items": [
+   {
+    "idiom": "when it rains, it pours",
+    "meaning": "when one bad thing happens, many other bad things happen at the same time",
+    "onTheme": false
+   },
+   {
+    "idiom": "blow hot and cold",
+    "meaning": "to change one's mind or opinion frequently",
+    "onTheme": false
+   },
+   {
+    "idiom": "wait for the other shoe to drop",
+    "meaning": "to expect something bad to happen after a period of uncertainty",
+    "onTheme": false
+   },
+   {
+    "idiom": "take a rain check",
+    "meaning": "to politely decline an invitation now but accept it later",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t78",
+  "topic": "Senses and Sensation",
+  "vi": "Năm giác quan và Cảm giác",
+  "items": [
+   {
+    "idiom": "turn a blind eye",
+    "meaning": "to pretend not to notice something, usually something wrong or illegal.",
+    "onTheme": false
+   },
+   {
+    "idiom": "keep an ear to the ground",
+    "meaning": "to listen carefully to news or gossip in order to learn about what is happening.",
+    "onTheme": false
+   },
+   {
+    "idiom": "turn a deaf ear",
+    "meaning": "to refuse to listen to someone or something.",
+    "onTheme": false
+   },
+   {
+    "idiom": "keep one's eyes on the prize",
+    "meaning": "to remain focused on the goal or objective despite distractions.",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t79",
+  "topic": "Music and Instruments",
+  "vi": "Âm nhạc và Nhạc cụ",
+  "items": [
+   {
+    "idiom": "play by ear",
+    "meaning": "to do something without a plan, deciding what to do as you go along",
+    "onTheme": false
+   },
+   {
+    "idiom": "play the fool",
+    "meaning": "to act in a silly or foolish way",
+    "onTheme": false
+   },
+   {
+    "idiom": "sound the alarm",
+    "meaning": "to warn people of danger or a problem",
+    "onTheme": false
+   },
+   {
+    "idiom": "take up the slack",
+    "meaning": "to do more work than usual to help others or compensate for a lack of effort",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t80",
+  "topic": "Sleep and Dreams",
+  "vi": "Giấc ngủ và Những giấc mơ",
+  "items": [
+   {
+    "idiom": "sleep with one eye open",
+    "meaning": "to be very careful and alert while sleeping or resting",
+    "onTheme": true
+   },
+   {
+    "idiom": "hit the sack",
+    "meaning": "to go to bed or go to sleep",
+    "onTheme": false
+   },
+   {
+    "idiom": "catch someone napping",
+    "meaning": "to surprise someone who is not paying attention or is unprepared",
+    "onTheme": false
+   },
+   {
+    "idiom": "catch some Zs",
+    "meaning": "to get some sleep",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t82",
+  "topic": "Crime and Punishment",
+  "vi": "Tội ác và Hình phạt",
+  "items": [
+   {
+    "idiom": "pay the price",
+    "meaning": "to suffer a punishment or negative consequence for an action",
+    "onTheme": false
+   },
+   {
+    "idiom": "get off lightly",
+    "meaning": "to receive a punishment that is less severe than expected",
+    "onTheme": false
+   },
+   {
+    "idiom": "in hot water",
+    "meaning": "in trouble or facing serious difficulties",
+    "onTheme": false
+   },
+   {
+    "idiom": "cross the line",
+    "meaning": "to do something that is unacceptable or violates boundaries",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t83",
+  "topic": "Medicine and Health",
+  "vi": "Y học và Sức khỏe",
+  "items": [
+   {
+    "idiom": "take one's medicine",
+    "meaning": "to accept an unpleasant situation or punishment without complaining",
+    "onTheme": true
+   },
+   {
+    "idiom": "run a fever",
+    "meaning": "to have a body temperature higher than normal due to illness",
+    "onTheme": false
+   },
+   {
+    "idiom": "on the mend",
+    "meaning": "recovering from an illness or injury.",
+    "onTheme": false
+   },
+   {
+    "idiom": "put one's money where one's mouth is",
+    "meaning": "to take action to support one's words or opinions",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t84",
+  "topic": "Religion and Faith",
+  "vi": "Tôn giáo và Niềm tin",
+  "items": [
+   {
+    "idiom": "keep the faith",
+    "meaning": "to continue believing in something or someone despite difficulties or lack of immediate results",
+    "onTheme": true
+   },
+   {
+    "idiom": "walk the walk",
+    "meaning": "to do what one says one will do; to act in accordance with one's words or beliefs",
+    "onTheme": false
+   },
+   {
+    "idiom": "serve two masters",
+    "meaning": "to try to be loyal to two different people or causes at the same time, which is often impossible",
+    "onTheme": false
+   },
+   {
+    "idiom": "turn the other cheek",
+    "meaning": "to respond to an insult or attack without retaliation, a key Christian teaching",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t89",
+  "topic": "Farming and Harvest",
+  "vi": "Nông nghiệp và Mùa màng",
+  "items": [
+   {
+    "idiom": "reap what one sows",
+    "meaning": "to receive the consequences of one's actions, whether good or bad",
+    "onTheme": false
+   },
+   {
+    "idiom": "make hay while the sun shines",
+    "meaning": "to take advantage of favorable conditions while they last",
+    "onTheme": false
+   },
+   {
+    "idiom": "put one's hand to the plough",
+    "meaning": "to begin a difficult task with determination and not look back",
+    "onTheme": false
+   },
+   {
+    "idiom": "plough a lonely furrow",
+    "meaning": "to pursue one's own course of action independently, often without others' support",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t90",
+  "topic": "Fishing and Hunting",
+  "vi": "Câu cá và Săn bắn",
+  "items": [
+   {
+    "idiom": "bite the bullet",
+    "meaning": "to force oneself to do something difficult or unpleasant",
+    "onTheme": false
+   },
+   {
+    "idiom": "like a cat on hot bricks",
+    "meaning": "very restless, nervous, or uncomfortable",
+    "onTheme": false
+   },
+   {
+    "idiom": "hold your horses",
+    "meaning": "to wait or be patient before doing something",
+    "onTheme": false
+   },
+   {
+    "idiom": "like a bear with a sore head",
+    "meaning": "in a very bad temper or irritable",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t92",
+  "topic": "Mining and Excavation",
+  "vi": "Khai khoáng và Đào bới",
+  "items": [
+   {
+    "idiom": "dig one's heels in",
+    "meaning": "to refuse to change one's opinion or course of action",
+    "onTheme": false
+   },
+   {
+    "idiom": "strike it rich",
+    "meaning": "to become suddenly wealthy or successful",
+    "onTheme": false
+   },
+   {
+    "idiom": "strike it lucky",
+    "meaning": "to have good fortune or success unexpectedly",
+    "onTheme": false
+   },
+   {
+    "idiom": "strike while the iron is hot",
+    "meaning": "to take advantage of an opportunity immediately while it exists",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t93",
+  "topic": "Construction and Building",
+  "vi": "Xây dựng và Công trình",
+  "items": [
+   {
+    "idiom": "brick and mortar",
+    "meaning": "physical buildings or businesses, as opposed to online or virtual ones",
+    "onTheme": false
+   },
+   {
+    "idiom": "top of the line",
+    "meaning": "the highest quality or most advanced level",
+    "onTheme": false
+   },
+   {
+    "idiom": "frame of mind",
+    "meaning": "a person's mental or emotional state at a particular time",
+    "onTheme": false
+   },
+   {
+    "idiom": "brick by brick",
+    "meaning": "gradually and carefully, building something step by step",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t94",
+  "topic": "Clothing and Fabrics",
+  "vi": "Quần áo và Chất liệu vải",
+  "items": [
+   {
+    "idiom": "dress to kill",
+    "meaning": "to dress in a very attractive or impressive way",
+    "onTheme": false
+   },
+   {
+    "idiom": "in one's birthday suit",
+    "meaning": "to be naked",
+    "onTheme": false
+   },
+   {
+    "idiom": "thread the needle",
+    "meaning": "to find a way through a difficult situation with great care",
+    "onTheme": false
+   },
+   {
+    "idiom": "button one's lip",
+    "meaning": "to stop talking or keep quiet",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t96",
+  "topic": "Beauty and Grooming",
+  "vi": "Vẻ đẹp và Chăm sóc",
+  "items": [
+   {
+    "idiom": "beauty is in the eye of the beholder",
+    "meaning": "The perception of beauty is subjective and varies from person to person.",
+    "onTheme": true
+   },
+   {
+    "idiom": "look one's best",
+    "meaning": "To appear as attractive or healthy as possible.",
+    "onTheme": false
+   },
+   {
+    "idiom": "keep one's hair on",
+    "meaning": "To remain calm and not get angry or upset.",
+    "onTheme": false
+   },
+   {
+    "idiom": "be all ears",
+    "meaning": "To be very attentive and eager to listen to someone.",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t99",
+  "topic": "Power and Authority",
+  "vi": "Quyền lực và Thẩm quyền",
+  "items": [
+   {
+    "idiom": "pull the strings",
+    "meaning": "to control someone or something secretly or behind the scenes",
+    "onTheme": false
+   },
+   {
+    "idiom": "rule with an iron fist",
+    "meaning": "to govern or control someone very strictly and harshly",
+    "onTheme": false
+   },
+   {
+    "idiom": "have the upper hand",
+    "meaning": "to have a position of advantage or authority over someone",
+    "onTheme": false
+   },
+   {
+    "idiom": "run the show",
+    "meaning": "to be the person in charge of an event or organization",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t103",
+  "topic": "Danger and Survival",
+  "vi": "Nguy hiểm và Sinh tồn",
+  "items": [
+   {
+    "idiom": "fight for one's life",
+    "meaning": "to struggle desperately to stay alive or survive a dangerous situation",
+    "onTheme": false
+   },
+   {
+    "idiom": "play it safe",
+    "meaning": "to avoid risks in order to prevent danger or failure",
+    "onTheme": false
+   },
+   {
+    "idiom": "walk on eggshells",
+    "meaning": "to be extremely careful about what one says or does to avoid causing trouble or danger",
+    "onTheme": false
+   },
+   {
+    "idiom": "fight the good fight",
+    "meaning": "to struggle bravely and persistently against danger or adversity",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t104",
+  "topic": "Peace and War",
+  "vi": "Hòa bình và Chiến tranh",
+  "items": [
+   {
+    "idiom": "peace of mind",
+    "meaning": "a state of mental calm and freedom from worry",
+    "onTheme": true
+   },
+   {
+    "idiom": "war of words",
+    "meaning": "a heated argument or exchange of insults without physical violence",
+    "onTheme": true
+   },
+   {
+    "idiom": "keep the peace",
+    "meaning": "to maintain order and prevent violence or fighting",
+    "onTheme": true
+   },
+   {
+    "idiom": "war of attrition",
+    "meaning": "a prolonged conflict intended to wear down the opponent through continuous losses",
+    "onTheme": true
+   }
+  ]
+ },
+ {
+  "key": "t106",
+  "topic": "Cowardice and Fear",
+  "vi": "Hèn nhát và Sợ hãi",
+  "items": [
+   {
+    "idiom": "run for cover",
+    "meaning": "To quickly move to a safe place because of danger or fear.",
+    "onTheme": false
+   },
+   {
+    "idiom": "scared to death",
+    "meaning": "Extremely frightened.",
+    "onTheme": false
+   },
+   {
+    "idiom": "take to one's heels",
+    "meaning": "To run away quickly, usually out of fear.",
+    "onTheme": false
+   },
+   {
+    "idiom": "scared out of one's wits",
+    "meaning": "extremely frightened",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t107",
+  "topic": "Anger and Rage",
+  "vi": "Tức giận và Dở hơi",
+  "items": [
+   {
+    "idiom": "fly into a rage",
+    "meaning": "to suddenly become very angry",
+    "onTheme": true
+   },
+   {
+    "idiom": "fly off the handle",
+    "meaning": "to suddenly become very angry",
+    "onTheme": false
+   },
+   {
+    "idiom": "lose one's temper",
+    "meaning": "to suddenly become very angry",
+    "onTheme": false
+   },
+   {
+    "idiom": "chew someone out",
+    "meaning": "to scold or speak angrily to someone",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t109",
+  "topic": "Joy and Celebration",
+  "vi": "Vui mừng và Ăn mừng",
+  "items": [
+   {
+    "idiom": "jump for joy",
+    "meaning": "to jump because of extreme happiness or excitement",
+    "onTheme": true
+   },
+   {
+    "idiom": "make one's day",
+    "meaning": "to make someone's day very happy or special",
+    "onTheme": false
+   },
+   {
+    "idiom": "have a ball",
+    "meaning": "to have a very enjoyable time at a party or event",
+    "onTheme": false
+   },
+   {
+    "idiom": "live it up",
+    "meaning": "to enjoy life to the fullest, often with celebration",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t110",
+  "topic": "Love and Romance",
+  "vi": "Tình yêu và Mối tình",
+  "items": [
+   {
+    "idiom": "fall in love",
+    "meaning": "to begin to love someone romantically",
+    "onTheme": true
+   },
+   {
+    "idiom": "love at first sight",
+    "meaning": "to fall in love with someone immediately upon seeing them",
+    "onTheme": true
+   },
+   {
+    "idiom": "love is blind",
+    "meaning": "the idea that people in love do not see the faults of their partner",
+    "onTheme": true
+   },
+   {
+    "idiom": "sweep someone off their feet",
+    "meaning": "to impress someone greatly and make them fall in love with you",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t112",
+  "topic": "Betrayal and Deceit",
+  "vi": "Bịp bợm và Phản bội",
+  "items": [
+   {
+    "idiom": "play fast and loose",
+    "meaning": "to behave in a dishonest or unreliable way, often disregarding rules or facts",
+    "onTheme": false
+   },
+   {
+    "idiom": "lie through one's teeth",
+    "meaning": "to tell a blatant and obvious lie with no shame",
+    "onTheme": false
+   },
+   {
+    "idiom": "throw someone under the bus",
+    "meaning": "to betray someone by blaming them for a mistake or problem to save oneself",
+    "onTheme": false
+   },
+   {
+    "idiom": "stab someone in the back",
+    "meaning": "to betray someone, especially someone you know well or who has helped you",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t113",
+  "topic": "Patience and Endurance",
+  "vi": "Kiên nhẫn và Chịu đựng",
+  "items": [
+   {
+    "idiom": "pull one's weight",
+    "meaning": "to do one's fair share of work or effort in a group",
+    "onTheme": false
+   },
+   {
+    "idiom": "stand the test of time",
+    "meaning": "to remain popular, effective, or valid for a very long period",
+    "onTheme": false
+   },
+   {
+    "idiom": "stick it out",
+    "meaning": "to continue doing something difficult until it is finished",
+    "onTheme": false
+   },
+   {
+    "idiom": "keep one's nose to the grindstone",
+    "meaning": "to work hard and steadily without stopping",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t114",
+  "topic": "Haste and Rush",
+  "vi": "Cẩu thả và Bộp chộp",
+  "items": [
+   {
+    "idiom": "haste makes waste",
+    "meaning": "if you do something too quickly, you are likely to make mistakes",
+    "onTheme": true
+   },
+   {
+    "idiom": "rush to judgment",
+    "meaning": "to form an opinion or make a decision too quickly without enough information",
+    "onTheme": true
+   },
+   {
+    "idiom": "in a hurry",
+    "meaning": "urgently or quickly",
+    "onTheme": false
+   },
+   {
+    "idiom": "hurry up and wait",
+    "meaning": "to be forced to wait after being told to hurry",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t119",
+  "topic": "Language and Dialect",
+  "vi": "Ngôn ngữ và Phương ngữ",
+  "items": [
+   {
+    "idiom": "learn one's lesson",
+    "meaning": "to understand what one has done wrong and not repeat it",
+    "onTheme": false
+   },
+   {
+    "idiom": "speak out of turn",
+    "meaning": "to say something inappropriate or at the wrong time",
+    "onTheme": false
+   },
+   {
+    "idiom": "speak for oneself",
+    "meaning": "to express one's own opinions without relying on others",
+    "onTheme": false
+   },
+   {
+    "idiom": "speak with a forked tongue",
+    "meaning": "to speak in a way that is deceptive or insincere",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t134",
+  "topic": "Musical Notes",
+  "vi": "Nốt Nhạc và Giai Điệu",
+  "items": [
+   {
+    "idiom": "sing someone's praises",
+    "meaning": "to speak very highly of someone",
+    "onTheme": false
+   },
+   {
+    "idiom": "read the room",
+    "meaning": "to understand the feelings and opinions of the people in a situation",
+    "onTheme": false
+   },
+   {
+    "idiom": "miss a beat",
+    "meaning": "to be momentarily surprised, shocked, or to stop thinking for a moment",
+    "onTheme": false
+   },
+   {
+    "idiom": "change one's tune",
+    "meaning": "to change one's opinion, attitude, or way of speaking, often to be more agreeable",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t135",
+  "topic": "Theater Props",
+  "vi": "Đạo Cụ Sân Khấu",
+  "items": [
+   {
+    "idiom": "turn the page",
+    "meaning": "to move on from a difficult past event or chapter in life",
+    "onTheme": false
+   },
+   {
+    "idiom": "pull one's punches",
+    "meaning": "to act less aggressively or critically than one could",
+    "onTheme": false
+   },
+   {
+    "idiom": "keep one's fingers crossed",
+    "meaning": "to hope for a favorable outcome",
+    "onTheme": false
+   },
+   {
+    "idiom": "show one's hand",
+    "meaning": "to reveal one's plans, intentions, or true feelings",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t136",
+  "topic": "Art Supplies",
+  "vi": "Vật Liệu Vẽ Tranh",
+  "items": [
+   {
+    "idiom": "draw a blank",
+    "meaning": "to fail to remember something or get no response",
+    "onTheme": false
+   },
+   {
+    "idiom": "color outside the lines",
+    "meaning": "to act in a way that is unconventional or breaks the rules",
+    "onTheme": false
+   },
+   {
+    "idiom": "in the red",
+    "meaning": "owing money; having debts that exceed income",
+    "onTheme": false
+   },
+   {
+    "idiom": "in the black",
+    "meaning": "making a profit; having a positive financial balance",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t137",
+  "topic": "Cinema Terms",
+  "vi": "Thuật Ngữ Điện Ảnh",
+  "items": [
+   {
+    "idiom": "behind the scenes",
+    "meaning": "in private or away from public view; working in the background",
+    "onTheme": false
+   },
+   {
+    "idiom": "under the spotlight",
+    "meaning": "to be closely watched or examined by the public or press",
+    "onTheme": false
+   },
+   {
+    "idiom": "roll out the red carpet",
+    "meaning": "to give someone a very special and welcoming treatment",
+    "onTheme": false
+   },
+   {
+    "idiom": "pull the plug",
+    "meaning": "to stop something or end a project",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t141",
+  "topic": "Gaming Consoles",
+  "vi": "Máy Chơi Trò Chơi",
+  "items": [
+   {
+    "idiom": "start from scratch",
+    "meaning": "To begin something from the very beginning with no previous work or progress.",
+    "onTheme": false
+   },
+   {
+    "idiom": "play by the rules",
+    "meaning": "To act in accordance with established laws, regulations, or social norms.",
+    "onTheme": false
+   },
+   {
+    "idiom": "save the day",
+    "meaning": "To resolve a difficult situation successfully, often by taking decisive action.",
+    "onTheme": false
+   },
+   {
+    "idiom": "hit the pause button",
+    "meaning": "to stop an activity or situation temporarily",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t142",
+  "topic": "Board Games",
+  "vi": "Trò Chơi Trên Bàn",
+  "items": [
+   {
+    "idiom": "roll the dice",
+    "meaning": "to take a risk or gamble on something with an uncertain outcome",
+    "onTheme": false
+   },
+   {
+    "idiom": "move the goalposts",
+    "meaning": "to change the rules or criteria of a situation to one's advantage",
+    "onTheme": false
+   },
+   {
+    "idiom": "stack the deck",
+    "meaning": "to arrange a situation so that a particular outcome is guaranteed, often unfairly",
+    "onTheme": false
+   },
+   {
+    "idiom": "play the field",
+    "meaning": "to date or socialize with multiple people rather than committing to one",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t145",
+  "topic": "Aviation Terms",
+  "vi": "Thuật Ngữ Hàng Không",
+  "items": [
+   {
+    "idiom": "fly by the seat of one's pants",
+    "meaning": "to do something without a plan or preparation, relying on instinct",
+    "onTheme": false
+   },
+   {
+    "idiom": "get one's bearings",
+    "meaning": "to find out where one is or to understand a situation",
+    "onTheme": false
+   },
+   {
+    "idiom": "go down in flames",
+    "meaning": "to fail completely and dramatically",
+    "onTheme": false
+   },
+   {
+    "idiom": "get off the ground",
+    "meaning": "to start a project or business successfully",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t147",
+  "topic": "Carpentry Terms",
+  "vi": "Thuật Ngữ Thợ Mộc",
+  "items": [
+   {
+    "idiom": "measure twice, cut once",
+    "meaning": "to plan carefully before taking action to avoid mistakes",
+    "onTheme": false
+   },
+   {
+    "idiom": "lay the groundwork",
+    "meaning": "to prepare the foundation for something to happen later",
+    "onTheme": false
+   },
+   {
+    "idiom": "plan of action",
+    "meaning": "a detailed method or strategy for achieving a goal",
+    "onTheme": false
+   },
+   {
+    "idiom": "square peg in a round hole",
+    "meaning": "a person who does not fit in with a particular group or situation",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t151",
+  "topic": "Pantry Items",
+  "vi": "Thực Phẩm Trong Hòm",
+  "items": [
+   {
+    "idiom": "bread and butter",
+    "meaning": "one's main source of income or livelihood",
+    "onTheme": false
+   },
+   {
+    "idiom": "sugar and spice",
+    "meaning": "the pleasant, gentle, or sweet qualities of a person or thing",
+    "onTheme": false
+   },
+   {
+    "idiom": "save for a rainy day",
+    "meaning": "To save money or resources for a future time of need or difficulty.",
+    "onTheme": false
+   },
+   {
+    "idiom": "butter someone up",
+    "meaning": "To try to gain someone's favor by being excessively flattering or kind.",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t153",
+  "topic": "Cheese And Dairy",
+  "vi": "Phô Mai và Sữa",
+  "items": [
+   {
+    "idiom": "cut the cheese",
+    "meaning": "to pass gas (fart)",
+    "onTheme": true
+   },
+   {
+    "idiom": "make a fool of oneself",
+    "meaning": "to behave in a way that makes one look silly or ridiculous",
+    "onTheme": false
+   },
+   {
+    "idiom": "let someone off the hook",
+    "meaning": "to not punish someone or let them avoid a difficult situation",
+    "onTheme": false
+   },
+   {
+    "idiom": "get the short end of the stick",
+    "meaning": "to receive the worse part of a deal or situation",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t156",
+  "topic": "Meat And Butcher",
+  "vi": "Thịt và Thợ Giết Móng",
+  "items": [
+   {
+    "idiom": "meat and potatoes",
+    "meaning": "the most important or essential part of something",
+    "onTheme": true
+   },
+   {
+    "idiom": "make a killing",
+    "meaning": "to make a very large amount of money",
+    "onTheme": false
+   },
+   {
+    "idiom": "sell like hotcakes",
+    "meaning": "to sell very quickly or in large quantities",
+    "onTheme": false
+   },
+   {
+    "idiom": "get away with murder",
+    "meaning": "to do something wrong without being punished or criticized",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t157",
+  "topic": "Seafood And Fish",
+  "vi": "Hải Sản và Cá",
+  "items": [
+   {
+    "idiom": "fish for compliments",
+    "meaning": "to try to get someone to praise you by saying or doing something that invites praise",
+    "onTheme": true
+   },
+   {
+    "idiom": "have other fish to fry",
+    "meaning": "to be busy with more important things than the current topic",
+    "onTheme": true
+   },
+   {
+    "idiom": "make a splash",
+    "meaning": "to attract a lot of attention or achieve notable success",
+    "onTheme": false
+   },
+   {
+    "idiom": "put all your eggs in one basket",
+    "meaning": "to risk everything on a single venture or plan",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t158",
+  "topic": "Beverages And Drinks",
+  "vi": "Đồ Uống và Thức Uống",
+  "items": [
+   {
+    "idiom": "pour oil on troubled waters",
+    "meaning": "to try to calm a difficult situation or reduce tension",
+    "onTheme": false
+   },
+   {
+    "idiom": "cool your jets",
+    "meaning": "to calm down or stop being so excited or angry",
+    "onTheme": false
+   },
+   {
+    "idiom": "in the soup",
+    "meaning": "to be in a difficult or troublesome situation",
+    "onTheme": false
+   },
+   {
+    "idiom": "spit and vinegar",
+    "meaning": "energy, spirit, and liveliness",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t159",
+  "topic": "Tea And Coffee",
+  "vi": "Trà và Cà Phê",
+  "items": [
+   {
+    "idiom": "spill the tea",
+    "meaning": "to reveal gossip or secret information",
+    "onTheme": true
+   },
+   {
+    "idiom": "not my cup of tea",
+    "meaning": "something one does not like or is not interested in",
+    "onTheme": true
+   },
+   {
+    "idiom": "cup of joe",
+    "meaning": "a cup of coffee",
+    "onTheme": false
+   },
+   {
+    "idiom": "add fuel to the fire",
+    "meaning": "to make a bad situation worse (often metaphorically linked to brewing heat)",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t164",
+  "topic": "Houses And Homes",
+  "vi": "Thành ngữ về ngôi nhà và nhà cửa",
+  "items": [
+   {
+    "idiom": "keep the home fires burning",
+    "meaning": "to maintain hope and support for family members who are away, especially during war or travel",
+    "onTheme": true
+   },
+   {
+    "idiom": "home sweet home",
+    "meaning": "an expression used to say that one's own home is a very pleasant place to be",
+    "onTheme": true
+   },
+   {
+    "idiom": "home is where the heart is",
+    "meaning": "one's true home is where their loved ones are, regardless of location",
+    "onTheme": true
+   },
+   {
+    "idiom": "turn one's back on",
+    "meaning": "to reject, ignore, or abandon someone or something",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t166",
+  "topic": "Farming And Livestock",
+  "vi": "Thành ngữ về nông trại và gia súc",
+  "items": [
+   {
+    "idiom": "like a duck takes to water",
+    "meaning": "To adapt to a new situation or skill with ease and natural ability",
+    "onTheme": false
+   },
+   {
+    "idiom": "reap the benefits",
+    "meaning": "To enjoy the positive results of one's hard work or efforts",
+    "onTheme": false
+   },
+   {
+    "idiom": "put the cart before the horse",
+    "meaning": "to do something in the wrong order or put less important things before more important ones",
+    "onTheme": false
+   },
+   {
+    "idiom": "hold the fort",
+    "meaning": "to remain in charge of a place or situation while others are away",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t174",
+  "topic": "War And Weapons",
+  "vi": "Thành ngữ về chiến tranh và vũ khí",
+  "items": [
+   {
+    "idiom": "get someone's back",
+    "meaning": "to support or protect someone",
+    "onTheme": false
+   },
+   {
+    "idiom": "shoot one's mouth off",
+    "meaning": "to speak too much or say things that are inappropriate or secret",
+    "onTheme": false
+   },
+   {
+    "idiom": "drop the ball",
+    "meaning": "to make a mistake or fail to do something one should have done",
+    "onTheme": false
+   },
+   {
+    "idiom": "take a bullet",
+    "meaning": "to accept criticism or blame for someone else",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t175",
+  "topic": "Games And Play",
+  "vi": "Thành ngữ về trò chơi và giải trí",
+  "items": [
+   {
+    "idiom": "play hard to get",
+    "meaning": "to pretend to be uninterested in someone to make them want you more",
+    "onTheme": true
+   },
+   {
+    "idiom": "play the odds",
+    "meaning": "to make a decision based on the most likely outcome or probability",
+    "onTheme": true
+   },
+   {
+    "idiom": "play the long game",
+    "meaning": "to plan for a distant future result rather than seeking immediate gain",
+    "onTheme": true
+   },
+   {
+    "idiom": "play into someone's hands",
+    "meaning": "to act in a way that helps someone else achieve their goal",
+    "onTheme": true
+   }
+  ]
+ },
+ {
+  "key": "t180",
+  "topic": "Size And Shape",
+  "vi": "Thành ngữ về kích thước và hình dạng",
+  "items": [
+   {
+    "idiom": "go to great lengths",
+    "meaning": "to make a very great effort to achieve something",
+    "onTheme": false
+   },
+   {
+    "idiom": "cut a wide swath",
+    "meaning": "to attract a lot of attention or have a significant impact",
+    "onTheme": false
+   },
+   {
+    "idiom": "have a chip on one's shoulder",
+    "meaning": "to be easily annoyed or resentful about something",
+    "onTheme": false
+   },
+   {
+    "idiom": "stretch one's legs",
+    "meaning": "to walk around after sitting for a long time to relieve stiffness",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t183",
+  "topic": "Risk And Danger",
+  "vi": "Thành ngữ về rủi ro và hiểm họa",
+  "items": [
+   {
+    "idiom": "run a risk",
+    "meaning": "to do something that could cause danger or failure",
+    "onTheme": true
+   },
+   {
+    "idiom": "take a risk",
+    "meaning": "to do something dangerous or uncertain in order to achieve a goal",
+    "onTheme": true
+   },
+   {
+    "idiom": "risk one's neck",
+    "meaning": "to put oneself in a situation of extreme danger",
+    "onTheme": true
+   },
+   {
+    "idiom": "in harm's way",
+    "meaning": "in a place or situation where there is a risk of injury or death",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t184",
+  "topic": "Trouble And Chaos",
+  "vi": "Thành ngữ về rắc rối và hỗn loạn",
+  "items": [
+   {
+    "idiom": "at a loose end",
+    "meaning": "having nothing to do or feeling bored and restless due to lack of activity",
+    "onTheme": false
+   },
+   {
+    "idiom": "in a mess",
+    "meaning": "in a state of great disorder or confusion",
+    "onTheme": false
+   },
+   {
+    "idiom": "in a state",
+    "meaning": "feeling very worried, upset, or confused",
+    "onTheme": false
+   },
+   {
+    "idiom": "in a tizzy",
+    "meaning": "in a state of great excitement, confusion, or worry",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t188",
+  "topic": "Honesty And Trust",
+  "vi": "Thành ngữ về sự trung thực và tin tưởng",
+  "items": [
+   {
+    "idiom": "tell the truth",
+    "meaning": "to state facts as they are, without lying",
+    "onTheme": true
+   },
+   {
+    "idiom": "keep one's word",
+    "meaning": "to do what one has promised to do",
+    "onTheme": false
+   },
+   {
+    "idiom": "tell it like it is",
+    "meaning": "to speak the truth directly and without sugarcoating",
+    "onTheme": false
+   },
+   {
+    "idiom": "have one's heart in the right place",
+    "meaning": "to be a kind and honest person, even if one makes mistakes",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t189",
+  "topic": "Patience And Waiting",
+  "vi": "Thành ngữ về sự kiên nhẫn và chờ đợi",
+  "items": [
+   {
+    "idiom": "patience is a virtue",
+    "meaning": "being patient is considered a good quality",
+    "onTheme": true
+   },
+   {
+    "idiom": "bide one's time",
+    "meaning": "to wait patiently for the right opportunity to act",
+    "onTheme": false
+   },
+   {
+    "idiom": "wait and see",
+    "meaning": "to delay making a decision or taking action until more information is available or the situation becomes clearer",
+    "onTheme": false
+   },
+   {
+    "idiom": "wait with bated breath",
+    "meaning": "to wait in a state of great anxiety or excitement for something to happen",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t191",
+  "topic": "Speaking And Silence",
+  "vi": "Thành ngữ về giao tiếp và sự im lặng",
+  "items": [
+   {
+    "idiom": "break the silence",
+    "meaning": "to be the first person to speak after a period of quiet or inactivity",
+    "onTheme": true
+   },
+   {
+    "idiom": "speak for itself",
+    "meaning": "to be so obvious or clear that no explanation or words are needed",
+    "onTheme": false
+   },
+   {
+    "idiom": "let bygones be bygones",
+    "meaning": "to forgive past arguments or mistakes and not speak about them again",
+    "onTheme": false
+   },
+   {
+    "idiom": "say the word",
+    "meaning": "to give a signal or permission to start something, often implying a choice to speak or act",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t193",
+  "topic": "Banking And Finance",
+  "vi": "Thành ngữ về ngân hàng và tài chính",
+  "items": [
+   {
+    "idiom": "pay through the nose",
+    "meaning": "to pay much more than something is worth",
+    "onTheme": false
+   },
+   {
+    "idiom": "break the bank",
+    "meaning": "to cost too much money or to ruin a bank financially",
+    "onTheme": false
+   },
+   {
+    "idiom": "count one's chickens before they hatch",
+    "meaning": "to plan for something to happen before it is certain to happen",
+    "onTheme": false
+   },
+   {
+    "idiom": "get one's money's worth",
+    "meaning": "to receive good value for the amount of money spent",
+    "onTheme": false
+   }
+  ]
+ },
+ {
+  "key": "t196",
+  "topic": "Home And Family Life",
+  "vi": "Thành ngữ về cuộc sống gia đình và nhà cửa",
+  "items": [
+   {
+    "idiom": "blood is thicker than water",
+    "meaning": "family ties are stronger and more important than friendships",
+    "onTheme": false
+   },
+   {
+    "idiom": "the apple doesn't fall far from the tree",
+    "meaning": "children are often similar to their parents in character or behavior",
+    "onTheme": false
+   },
+   {
+    "idiom": "like father, like son",
+    "meaning": "a son is very similar to his father, often in character or habits",
+    "onTheme": false
+   },
+   {
+    "idiom": "like mother, like daughter",
+    "meaning": "a daughter is very similar to her mother, often in character or habits",
+    "onTheme": false
+   }
+  ]
+ }
+]

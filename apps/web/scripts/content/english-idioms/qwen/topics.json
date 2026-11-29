@@ -1,0 +1,790 @@
+[
+ {
+  "topic": "Hand",
+  "vi": "Thành ngữ với từ tay"
+ },
+ {
+  "topic": "Eye",
+  "vi": "Thành ngữ với con mắt"
+ },
+ {
+  "topic": "Head",
+  "vi": "Thành ngữ với cái đầu"
+ },
+ {
+  "topic": "Foot",
+  "vi": "Thành ngữ với bàn chân"
+ },
+ {
+  "topic": "Mouth",
+  "vi": "Thành ngữ với cái miệng"
+ },
+ {
+  "topic": "Nose",
+  "vi": "Thành ngữ với cái mũi"
+ },
+ {
+  "topic": "Arm",
+  "vi": "Thành ngữ với cánh tay"
+ },
+ {
+  "topic": "Leg",
+  "vi": "Thành ngữ với cái chân"
+ },
+ {
+  "topic": "Back",
+  "vi": "Thành ngữ với cái lưng"
+ },
+ {
+  "topic": "Brain",
+  "vi": "Thành ngữ với bộ não"
+ },
+ {
+  "topic": "House",
+  "vi": "Thành ngữ về ngôi nhà"
+ },
+ {
+  "topic": "Door",
+  "vi": "Thành ngữ về cánh cửa"
+ },
+ {
+  "topic": "Window",
+  "vi": "Thành ngữ về khung cửa sổ"
+ },
+ {
+  "topic": "Roof",
+  "vi": "Thành ngữ về mái nhà"
+ },
+ {
+  "topic": "Wall",
+  "vi": "Thành ngữ về bức tường"
+ },
+ {
+  "topic": "Kitchen",
+  "vi": "Thành ngữ trong nhà bếp"
+ },
+ {
+  "topic": "Table",
+  "vi": "Thành ngữ về cái bàn"
+ },
+ {
+  "topic": "Chair",
+  "vi": "Thành ngữ về cái ghế"
+ },
+ {
+  "topic": "Bed",
+  "vi": "Thành ngữ về cái giường"
+ },
+ {
+  "topic": "Mirror",
+  "vi": "Thành ngữ về tấm gương"
+ },
+ {
+  "topic": "Light",
+  "vi": "Thành ngữ về ánh sáng"
+ },
+ {
+  "topic": "Dark",
+  "vi": "Thành ngữ về bóng tối"
+ },
+ {
+  "topic": "Fire",
+  "vi": "Thành ngữ về ngọn lửa"
+ },
+ {
+  "topic": "Water",
+  "vi": "Thành ngữ về dòng nước"
+ },
+ {
+  "topic": "Stone",
+  "vi": "Thành ngữ về hòn đá"
+ },
+ {
+  "topic": "Iron",
+  "vi": "Thành ngữ về kim loại sắt"
+ },
+ {
+  "topic": "Gold",
+  "vi": "Thành ngữ về kim loại vàng"
+ },
+ {
+  "topic": "Glass",
+  "vi": "Thành ngữ về thủy tinh"
+ },
+ {
+  "topic": "Paper",
+  "vi": "Thành ngữ về tờ giấy"
+ },
+ {
+  "topic": "Pen",
+  "vi": "Thành ngữ về cây bút"
+ },
+ {
+  "topic": "School",
+  "vi": "Thành ngữ về trường học"
+ },
+ {
+  "topic": "Law",
+  "vi": "Thành ngữ về pháp luật"
+ },
+ {
+  "topic": "War",
+  "vi": "Thành ngữ về chiến tranh"
+ },
+ {
+  "topic": "Card",
+  "vi": "Thành ngữ về lá bài"
+ },
+ {
+  "topic": "Stage",
+  "vi": "Thành ngữ về sân khấu"
+ },
+ {
+  "topic": "Art",
+  "vi": "Thành ngữ về nghệ thuật"
+ },
+ {
+  "topic": "Rain and Storms",
+  "vi": "Thành ngữ về Mưa và Bão"
+ },
+ {
+  "topic": "Clouds and Sky",
+  "vi": "Thành ngữ về Mây và Bầu Trời"
+ },
+ {
+  "topic": "Sand and Beaches",
+  "vi": "Thành ngữ về Cát và Bãi Biển"
+ },
+ {
+  "topic": "Ice and Snow",
+  "vi": "Thành ngữ về Băng và Tuyết"
+ },
+ {
+  "topic": "Dust and Dirt",
+  "vi": "Thành ngữ về Bụi và Bẩn"
+ },
+ {
+  "topic": "Wind and Air",
+  "vi": "Thành ngữ về Gió và Không Khí"
+ },
+ {
+  "topic": "Moon and Stars",
+  "vi": "Thành ngữ về Mặt Trăng và Sao"
+ },
+ {
+  "topic": "Sun and Heat",
+  "vi": "Thành ngữ về Mặt Trời và Nóng"
+ },
+ {
+  "topic": "Night and Darkness",
+  "vi": "Thành ngữ về Đêm và Bóng Tối"
+ },
+ {
+  "topic": "Morning and Dawn",
+  "vi": "Thành ngữ về Sáng và Bình Minh"
+ },
+ {
+  "topic": "Fire and Flames",
+  "vi": "Thành ngữ về Lửa và Ngọn Lửa"
+ },
+ {
+  "topic": "Smoke and Ashes",
+  "vi": "Thành ngữ về Khói và Tro"
+ },
+ {
+  "topic": "Rocks and Mountains",
+  "vi": "Thành ngữ về Đá và Núi"
+ },
+ {
+  "topic": "Caves and Caverns",
+  "vi": "Thành ngữ về Hang và Hầm"
+ },
+ {
+  "topic": "Rivers and Streams",
+  "vi": "Thành ngữ về Sông và Suối"
+ },
+ {
+  "topic": "Oceans and Seas",
+  "vi": "Thành ngữ về Đại Dương và Biển"
+ },
+ {
+  "topic": "Waves and Tides",
+  "vi": "Thành ngữ về Sóng và Thủy Triều"
+ },
+ {
+  "topic": "Trees and Leaves",
+  "vi": "Thành ngữ về Cây và Lá"
+ },
+ {
+  "topic": "Flowers and Blooms",
+  "vi": "Thành ngữ về Hoa và Nở"
+ },
+ {
+  "topic": "Roots and Stems",
+  "vi": "Thành ngữ về Rễ và Thân"
+ },
+ {
+  "topic": "Fruits and Seeds",
+  "vi": "Thành ngữ về Trái Cây và Hạt"
+ },
+ {
+  "topic": "Grass and Fields",
+  "vi": "Thành ngữ về Cỏ và Ruộng"
+ },
+ {
+  "topic": "Forest and Woods",
+  "vi": "Thành ngữ về Rừng và Cây"
+ },
+ {
+  "topic": "Garden and Plants",
+  "vi": "Thành ngữ về Vườn và Cây"
+ },
+ {
+  "topic": "Bees and Wasps",
+  "vi": "Thành ngữ về Ong và Vạc"
+ },
+ {
+  "topic": "Spiders and Webs",
+  "vi": "Thành ngữ về Nhện và Mạng"
+ },
+ {
+  "topic": "Snakes and Reptiles",
+  "vi": "Thành ngữ về Rắn và Bò Sát"
+ },
+ {
+  "topic": "Dogs and Cats",
+  "vi": "Thành ngữ về Chó và Mèo"
+ },
+ {
+  "topic": "Horses and Riding",
+  "vi": "Thành ngữ về Ngựa và Cưỡi"
+ },
+ {
+  "topic": "Cows and Cattle",
+  "vi": "Thành ngữ về Bò và Gia Súc"
+ },
+ {
+  "topic": "Pigs and Hogs",
+  "vi": "Thành ngữ về Lợn và Heo"
+ },
+ {
+  "topic": "Sheep and Sheepdogs",
+  "vi": "Thành ngữ về Cừu và Chó"
+ },
+ {
+  "topic": "Farms and Barns",
+  "vi": "Thành ngữ về Trang Trại và Kho"
+ },
+ {
+  "topic": "Tools and Hammers",
+  "vi": "Thành ngữ về Công Cụ và Búa"
+ },
+ {
+  "topic": "Knives and Blades",
+  "vi": "Thành ngữ về Dao và Lưỡi"
+ },
+ {
+  "topic": "Saws and Cuts",
+  "vi": "Thành ngữ về Cưa và Chặt"
+ },
+ {
+  "topic": "Nails and Screws",
+  "vi": "Thành ngữ về Đinh và Vít"
+ },
+ {
+  "topic": "Wheels and Cars",
+  "vi": "Thành ngữ về Bánh Xe và Xe"
+ },
+ {
+  "topic": "Roads and Highways",
+  "vi": "Thành ngữ về Đường và Cao Tốc"
+ },
+ {
+  "topic": "Bridges and Arches",
+  "vi": "Thành ngữ về Cầu và Vòm"
+ },
+ {
+  "topic": "Tunnels and Passages",
+  "vi": "Thành ngữ về Hầm và Lối"
+ },
+ {
+  "topic": "Seasons and Weather",
+  "vi": "Khí hậu và Các mùa trong năm"
+ },
+ {
+  "topic": "Senses and Sensation",
+  "vi": "Năm giác quan và Cảm giác"
+ },
+ {
+  "topic": "Music and Instruments",
+  "vi": "Âm nhạc và Nhạc cụ"
+ },
+ {
+  "topic": "Sleep and Dreams",
+  "vi": "Giấc ngủ và Những giấc mơ"
+ },
+ {
+  "topic": "Education and Exams",
+  "vi": "Giáo dục và Kỳ thi"
+ },
+ {
+  "topic": "Crime and Punishment",
+  "vi": "Tội ác và Hình phạt"
+ },
+ {
+  "topic": "Medicine and Health",
+  "vi": "Y học và Sức khỏe"
+ },
+ {
+  "topic": "Religion and Faith",
+  "vi": "Tôn giáo và Niềm tin"
+ },
+ {
+  "topic": "Politics and Government",
+  "vi": "Chính trị và Chính phủ"
+ },
+ {
+  "topic": "Science and Technology",
+  "vi": "Khoa học và Công nghệ"
+ },
+ {
+  "topic": "Space and Astronomy",
+  "vi": "Không gian và Thiên văn học"
+ },
+ {
+  "topic": "Architecture and Design",
+  "vi": "Kiến trúc và Thiết kế"
+ },
+ {
+  "topic": "Farming and Harvest",
+  "vi": "Nông nghiệp và Mùa màng"
+ },
+ {
+  "topic": "Fishing and Hunting",
+  "vi": "Câu cá và Săn bắn"
+ },
+ {
+  "topic": "Gardening and Landscaping",
+  "vi": "Làm vườn và Cảnh quan"
+ },
+ {
+  "topic": "Mining and Excavation",
+  "vi": "Khai khoáng và Đào bới"
+ },
+ {
+  "topic": "Construction and Building",
+  "vi": "Xây dựng và Công trình"
+ },
+ {
+  "topic": "Clothing and Fabrics",
+  "vi": "Quần áo và Chất liệu vải"
+ },
+ {
+  "topic": "Jewelry and Accessories",
+  "vi": "Đồ trang sức và Phụ kiện"
+ },
+ {
+  "topic": "Beauty and Grooming",
+  "vi": "Vẻ đẹp và Chăm sóc"
+ },
+ {
+  "topic": "Hygiene and Cleanliness",
+  "vi": "Vệ sinh và Sạch sẽ"
+ },
+ {
+  "topic": "Poverty and Wealth",
+  "vi": "Nghèo khó và Giàu có"
+ },
+ {
+  "topic": "Power and Authority",
+  "vi": "Quyền lực và Thẩm quyền"
+ },
+ {
+  "topic": "Reputation and Honor",
+  "vi": "Danh tiếng và Vinh dự"
+ },
+ {
+  "topic": "Secrets and Espionage",
+  "vi": "Bí mật và Do thám"
+ },
+ {
+  "topic": "Adventure and Exploration",
+  "vi": "Khám phá và Phiêu lưu"
+ },
+ {
+  "topic": "Danger and Survival",
+  "vi": "Nguy hiểm và Sinh tồn"
+ },
+ {
+  "topic": "Peace and War",
+  "vi": "Hòa bình và Chiến tranh"
+ },
+ {
+  "topic": "Courage and Bravery",
+  "vi": "Can đảm và Dũng cảm"
+ },
+ {
+  "topic": "Cowardice and Fear",
+  "vi": "Hèn nhát và Sợ hãi"
+ },
+ {
+  "topic": "Anger and Rage",
+  "vi": "Tức giận và Dở hơi"
+ },
+ {
+  "topic": "Sadness and Grief",
+  "vi": "Buồn bã và Đau khổ"
+ },
+ {
+  "topic": "Joy and Celebration",
+  "vi": "Vui mừng và Ăn mừng"
+ },
+ {
+  "topic": "Love and Romance",
+  "vi": "Tình yêu và Mối tình"
+ },
+ {
+  "topic": "Friendship and Loyalty",
+  "vi": "Tình bạn và Lòng trung thành"
+ },
+ {
+  "topic": "Betrayal and Deceit",
+  "vi": "Bịp bợm và Phản bội"
+ },
+ {
+  "topic": "Patience and Endurance",
+  "vi": "Kiên nhẫn và Chịu đựng"
+ },
+ {
+  "topic": "Haste and Rush",
+  "vi": "Cẩu thả và Bộp chộp"
+ },
+ {
+  "topic": "Order and Chaos",
+  "vi": "Trật tự và Hỗn loạn"
+ },
+ {
+  "topic": "Logic and Reason",
+  "vi": "Lý trí và Lý lẽ"
+ },
+ {
+  "topic": "Imagination and Creativity",
+  "vi": "Tưởng tượng và Sáng tạo"
+ },
+ {
+  "topic": "Tradition and Culture",
+  "vi": "Truyền thống và Văn hóa"
+ },
+ {
+  "topic": "Language and Dialect",
+  "vi": "Ngôn ngữ và Phương ngữ"
+ },
+ {
+  "topic": "Household Appliances",
+  "vi": "Đồ Gia Dụng Trong Nhà"
+ },
+ {
+  "topic": "Clothing Accessories",
+  "vi": "Phụ Kiện Mặc"
+ },
+ {
+  "topic": "School Subjects",
+  "vi": "Các Môn Học"
+ },
+ {
+  "topic": "Office Supplies",
+  "vi": "Văn Phòng Phẩm"
+ },
+ {
+  "topic": "Garden Tools",
+  "vi": "Dụng Cụ Làm Vườn"
+ },
+ {
+  "topic": "Bathroom Items",
+  "vi": "Đồ Dùng Nhà Tắm"
+ },
+ {
+  "topic": "Bedroom Decor",
+  "vi": "Trang Trí Phòng Ngủ"
+ },
+ {
+  "topic": "Dining Utensils",
+  "vi": "Dụng Cụ Ăn Uống"
+ },
+ {
+  "topic": "Laundry And Cleaning",
+  "vi": "Giặt Giũ và Vệ Sinh"
+ },
+ {
+  "topic": "Pet Care",
+  "vi": "Chăm Sóc Thú Cưng"
+ },
+ {
+  "topic": "Gym And Fitness",
+  "vi": "Phòng Gym và Thể Thao"
+ },
+ {
+  "topic": "Medicine Cabinets",
+  "vi": "Tủ Thuốc Gia Đình"
+ },
+ {
+  "topic": "Garden Plants",
+  "vi": "Cây Trồng Trong Vườn"
+ },
+ {
+  "topic": "Bicycle Parts",
+  "vi": "Các Bộ Phận Xe Đạp"
+ },
+ {
+  "topic": "Musical Notes",
+  "vi": "Nốt Nhạc và Giai Điệu"
+ },
+ {
+  "topic": "Theater Props",
+  "vi": "Đạo Cụ Sân Khấu"
+ },
+ {
+  "topic": "Art Supplies",
+  "vi": "Vật Liệu Vẽ Tranh"
+ },
+ {
+  "topic": "Cinema Terms",
+  "vi": "Thuật Ngữ Điện Ảnh"
+ },
+ {
+  "topic": "Radio And TV",
+  "vi": "Đài Phát Thanh và Truyền Hình"
+ },
+ {
+  "topic": "Computer Hardware",
+  "vi": "Phần Cứng Máy Tính"
+ },
+ {
+  "topic": "Software And Apps",
+  "vi": "Phần Mềm và Ứng Dụng"
+ },
+ {
+  "topic": "Gaming Consoles",
+  "vi": "Máy Chơi Trò Chơi"
+ },
+ {
+  "topic": "Board Games",
+  "vi": "Trò Chơi Trên Bàn"
+ },
+ {
+  "topic": "Sports Equipment",
+  "vi": "Thiết Bị Thể Thao"
+ },
+ {
+  "topic": "Maritime Gear",
+  "vi": "Thiết Bị Hàng Hải"
+ },
+ {
+  "topic": "Aviation Terms",
+  "vi": "Thuật Ngữ Hàng Không"
+ },
+ {
+  "topic": "Construction Materials",
+  "vi": "Vật Liệu Xây Dựng"
+ },
+ {
+  "topic": "Carpentry Terms",
+  "vi": "Thuật Ngữ Thợ Mộc"
+ },
+ {
+  "topic": "Plumbing And Pipes",
+  "vi": "Ống Nước và Ống Dẫn"
+ },
+ {
+  "topic": "Electrical Wiring",
+  "vi": "Dây Điện và Tụ Điện"
+ },
+ {
+  "topic": "Kitchen Appliances",
+  "vi": "Thiết Bị Nhà Bếp"
+ },
+ {
+  "topic": "Pantry Items",
+  "vi": "Thực Phẩm Trong Hòm"
+ },
+ {
+  "topic": "Spices And Herbs",
+  "vi": "Gia Vị và Thảo Dược"
+ },
+ {
+  "topic": "Cheese And Dairy",
+  "vi": "Phô Mai và Sữa"
+ },
+ {
+  "topic": "Bakery And Bread",
+  "vi": "Bánh Mì và Cửa Hàng Bánh"
+ },
+ {
+  "topic": "Sweet Treats",
+  "vi": "Đồ Ngọt và Món Ngọt"
+ },
+ {
+  "topic": "Meat And Butcher",
+  "vi": "Thịt và Thợ Giết Móng"
+ },
+ {
+  "topic": "Seafood And Fish",
+  "vi": "Hải Sản và Cá"
+ },
+ {
+  "topic": "Beverages And Drinks",
+  "vi": "Đồ Uống và Thức Uống"
+ },
+ {
+  "topic": "Tea And Coffee",
+  "vi": "Trà và Cà Phê"
+ },
+ {
+  "topic": "Alcohol And Wine",
+  "vi": "Rượu và Rượu Vang"
+ },
+ {
+  "topic": "Cocktails And Mixers",
+  "vi": "Đồ Pha Chế và Nước Ngọt"
+ },
+ {
+  "topic": "Breakfast Foods",
+  "vi": "Đồ Ăn Sáng"
+ },
+ {
+  "topic": "Lunch And Dinner",
+  "vi": "Bữa Trưa và Tối"
+ },
+ {
+  "topic": "Houses And Homes",
+  "vi": "Thành ngữ về ngôi nhà và nhà cửa"
+ },
+ {
+  "topic": "Gardening And Plants",
+  "vi": "Thành ngữ về làm vườn và cây cối"
+ },
+ {
+  "topic": "Farming And Livestock",
+  "vi": "Thành ngữ về nông trại và gia súc"
+ },
+ {
+  "topic": "Tools And Hardware",
+  "vi": "Thành ngữ về dụng cụ và đồ sửa chữa"
+ },
+ {
+  "topic": "Buildings And Places",
+  "vi": "Thành ngữ về các tòa nhà và địa điểm"
+ },
+ {
+  "topic": "City And Streets",
+  "vi": "Thành ngữ về cuộc sống đô thị"
+ },
+ {
+  "topic": "Roads And Directions",
+  "vi": "Thành ngữ về đường sá và chỉ dẫn"
+ },
+ {
+  "topic": "Metals And Materials",
+  "vi": "Thành ngữ về kim loại và vật liệu"
+ },
+ {
+  "topic": "School And Education",
+  "vi": "Thành ngữ về trường học và giáo dục"
+ },
+ {
+  "topic": "Law And Justice",
+  "vi": "Thành ngữ về pháp luật và công lý"
+ },
+ {
+  "topic": "War And Weapons",
+  "vi": "Thành ngữ về chiến tranh và vũ khí"
+ },
+ {
+  "topic": "Games And Play",
+  "vi": "Thành ngữ về trò chơi và giải trí"
+ },
+ {
+  "topic": "Theatre And Performance",
+  "vi": "Thành ngữ về sân khấu và biểu diễn"
+ },
+ {
+  "topic": "Art And Creativity",
+  "vi": "Thành ngữ về nghệ thuật và sáng tạo"
+ },
+ {
+  "topic": "Cooking Methods",
+  "vi": "Thành ngữ về các phương pháp nấu ăn"
+ },
+ {
+  "topic": "Light And Darkness",
+  "vi": "Thành ngữ về ánh sáng và bóng tối"
+ },
+ {
+  "topic": "Size And Shape",
+  "vi": "Thành ngữ về kích thước và hình dạng"
+ },
+ {
+  "topic": "Speed And Motion",
+  "vi": "Thành ngữ về tốc độ và chuyển động"
+ },
+ {
+  "topic": "Luck And Fortune",
+  "vi": "Thành ngữ về may mắn và vận số"
+ },
+ {
+  "topic": "Risk And Danger",
+  "vi": "Thành ngữ về rủi ro và hiểm họa"
+ },
+ {
+  "topic": "Trouble And Chaos",
+  "vi": "Thành ngữ về rắc rối và hỗn loạn"
+ },
+ {
+  "topic": "Anger And Frustration",
+  "vi": "Thành ngữ về sự tức giận và thất vọng"
+ },
+ {
+  "topic": "Fear And Anxiety",
+  "vi": "Thành ngữ về nỗi sợ hãi và lo âu"
+ },
+ {
+  "topic": "Love And Relationships",
+  "vi": "Thành ngữ về tình yêu và các mối quan hệ"
+ },
+ {
+  "topic": "Honesty And Trust",
+  "vi": "Thành ngữ về sự trung thực và tin tưởng"
+ },
+ {
+  "topic": "Patience And Waiting",
+  "vi": "Thành ngữ về sự kiên nhẫn và chờ đợi"
+ },
+ {
+  "topic": "Effort And Struggle",
+  "vi": "Thành ngữ về nỗ lực và cố gắng"
+ },
+ {
+  "topic": "Speaking And Silence",
+  "vi": "Thành ngữ về giao tiếp và sự im lặng"
+ },
+ {
+  "topic": "Business And Commerce",
+  "vi": "Thành ngữ về kinh doanh và thương mại"
+ },
+ {
+  "topic": "Banking And Finance",
+  "vi": "Thành ngữ về ngân hàng và tài chính"
+ },
+ {
+  "topic": "Fashion And Style",
+  "vi": "Thành ngữ về thời trang và phong cách"
+ },
+ {
+  "topic": "Travel And Tourism",
+  "vi": "Thành ngữ về du lịch và khám phá"
+ },
+ {
+  "topic": "Home And Family Life",
+  "vi": "Thành ngữ về cuộc sống gia đình và nhà cửa"
+ }
+]
