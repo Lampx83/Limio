@@ -2855,8 +2855,15 @@ model AiTokenOrder {
   // Chốt tại thời điểm đặt: đổi giá gói không được làm thay đổi đơn đang chờ.
   tokens      Int
   priceVnd    Int
-  // Mã người mua ghi vào nội dung chuyển khoản để admin đối soát.
+  // Mã người mua ghi vào nội dung chuyển khoản để admin đối soát. Với đơn qua
+  // cổng SePay, đây cũng là mã hoá đơn gửi cổng (LM + 6 ký tự; đơn Order dùng
+  // LM + 10 nên hai bảng không trùng mã). docs/tieu-chi/mua-token-ai-sepay.md
   code        String             @unique
+  // "bank_transfer" (chuyển khoản, admin đối soát) | "sepay_pg" (cổng SePay,
+  // IPN tự cộng token).
+  provider    String             @default("bank_transfer")
+  // Mã giao dịch phía cổng, IPN ghi lúc lật đơn sang paid.
+  gatewayTxnRef String?
   status      AiTokenOrderStatus @default(pending)
   note        String?
   // Admin đã xác nhận nhận được tiền.
