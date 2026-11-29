@@ -346,8 +346,8 @@ export default function InstructorLeftMenu(props: {
   centerEnabled?: boolean;
   /** Cờ `van_dap.access`: có thấy mục Limio Vấn đáp (đang thử nghiệm) không. */
   vanDapEnabled?: boolean;
-  /** Tầng gói tài khoản đang bật: có thấy mục "Gói tài khoản" không. */
-  plansEnabled?: boolean;
+  /** Thấy mục "Gói tài khoản" không: tầng gói đang bật VÀ người này là người giảng dạy (trang /me/goi mở được). */
+  plansMenu?: boolean;
   /** Giảng viên trung tâm: chỉ dạy, không soạn — menu rút gọn còn Lịch dạy, Điều phối lịch, Giáo trình. */
   teachingOnly?: boolean;
 }) {
@@ -364,7 +364,7 @@ function InstructorLeftMenuInner({
   isResearcher = false,
   centerEnabled = false,
   vanDapEnabled = false,
-  plansEnabled = false,
+  plansMenu = false,
   teachingOnly = false,
 }: {
   isInstructor?: boolean;
@@ -372,7 +372,7 @@ function InstructorLeftMenuInner({
   isResearcher?: boolean;
   centerEnabled?: boolean;
   vanDapEnabled?: boolean;
-  plansEnabled?: boolean;
+  plansMenu?: boolean;
   teachingOnly?: boolean;
 }) {
   const modules = MODULES.map((m) => ({
@@ -381,7 +381,7 @@ function InstructorLeftMenuInner({
       // Giảng viên trung tâm chỉ dạy: bỏ mọi thứ để soạn (khoá, giáo trình, slide, đề thi, đấu trường, phân tích).
       if (teachingOnly) return !!it.href && TEACHING_ONLY_HREFS.has(it.href);
       if (it.vanDapOnly && !vanDapEnabled) return false;
-      if (it.plansOnly && !plansEnabled) return false;
+      if (it.plansOnly && !plansMenu) return false;
       return (!it.researcherOnly || isResearcher) && (centerEnabled || !it.href || !CENTER_INSTRUCTOR_HREFS.has(it.href));
     }),
   })).filter((m) => !teachingOnly || m.items.length > 0);

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { NOINDEX } from "@/lib/seo";
 import { unstable_cache } from "next/cache";
 import { redirect } from "next/navigation";
-import { isAnyOrgAdmin, isCenterTeacher, isFeatureEnabled, isInstructor, isResearcher, plansEnabled, userIsAnyProctor } from "@feedbackme/core-lms";
+import { isAnyOrgAdmin, isCenterTeacher, isFeatureEnabled, isInstructor, isResearcher, userIsAnyProctor } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import InstructorLeftMenu from "@/components/InstructorLeftMenu";
@@ -15,6 +15,7 @@ import { AssistantProvider } from "@/components/assistant/AssistantProvider";
 import AssistantLauncher from "@/components/assistant/AssistantLauncher";
 import { getInstructorCenterAccess } from "@/lib/centerAccess";
 import { isTeachingOnly } from "@/lib/roleWorkspace";
+import { getPlansMenu } from "@/lib/plansMenu";
 
 // Khu vực cần đăng nhập → không bao giờ index. `middleware.ts` đã gắn
 // `X-Robots-Tag` cho cùng nhóm route; thẻ meta này là lớp thứ hai, phòng khi
@@ -116,6 +117,7 @@ export default async function InstructorLayout({
   const recentCourseTitle = hasInstructorRole ? await getRecentCourseTitle(session.user.id) : null;
   const centerEnabled = hasInstructorRole || hasCenterTeacherRole ? await getInstructorCenterAccess(session.user.id) : false;
   const vanDapEnabled = hasInstructorRole ? await isVanDapEnabled(session.user.id) : false;
+  const plansMenu = await getPlansMenu(session.user.id);
 
   return (
     <ActiveNavSectionProvider>
@@ -129,10 +131,10 @@ export default async function InstructorLayout({
             isResearcher={hasResearcherRole}
             centerEnabled={centerEnabled}
             vanDapEnabled={vanDapEnabled}
-            plansEnabled={plansEnabled()}
+            plansMenu={plansMenu}
           />
           <div className="min-w-0 flex-1">
-            {plansEnabled() ? <PlanExpiryBanner userId={session.user.id} /> : null}
+            {plansMenu ? <PlanExpiryBanner userId={session.user.id} /> : null}
             <InstructorContentFrame>{children}</InstructorContentFrame>
           </div>
         </div>

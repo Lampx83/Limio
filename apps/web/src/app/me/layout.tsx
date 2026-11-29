@@ -4,13 +4,14 @@ import InstructorLeftMenu from "@/components/InstructorLeftMenu";
 import AdminSidebar from "@/app/admin/_components/AdminSidebar";
 import { getStudentMenuContext } from "@/lib/studentMenuContext";
 import { getActiveRole, isTeachingOnly } from "@/lib/active-role";
-import { isResearcher, plansEnabled } from "@feedbackme/core-lms";
+import { isResearcher } from "@feedbackme/core-lms";
 import { unstable_cache } from "next/cache";
 import { prisma } from "@feedbackme/db";
 import { AssistantProvider } from "@/components/assistant/AssistantProvider";
 import AssistantLauncher from "@/components/assistant/AssistantLauncher";
 import PlanExpiryBanner from "@/components/PlanExpiryBanner";
 import { getInstructorCenterAccess } from "@/lib/centerAccess";
+import { getPlansMenu } from "@/lib/plansMenu";
 
 // Khoá giảng viên chỉnh gần nhất, cho câu gợi ý của Lily (giống instructor/layout.tsx).
 const getRecentCourseTitle = unstable_cache(
@@ -51,12 +52,13 @@ export default async function MeLayout({
 
   const userId = session?.user?.id;
   const centerEnabled = activeRole === "instructor" && userId ? await getInstructorCenterAccess(userId) : false;
+  const plansMenu = activeRole === "instructor" && userId ? await getPlansMenu(userId) : false;
 
   const leftMenu =
     activeRole === "admin" ? (
       <AdminSidebar />
     ) : activeRole === "instructor" ? (
-      <InstructorLeftMenu isResearcher={hasResearcherRole} centerEnabled={centerEnabled} teachingOnly={isTeachingOnly(roles)} plansEnabled={plansEnabled()} />
+      <InstructorLeftMenu isResearcher={hasResearcherRole} centerEnabled={centerEnabled} teachingOnly={isTeachingOnly(roles)} plansMenu={plansMenu} />
     ) : (
       <StudentLeftMenu
         badges={menu?.badges}
@@ -70,7 +72,7 @@ export default async function MeLayout({
     <div className="flex w-full">
       {leftMenu}
       <div className="min-w-0 flex-1">
-        {activeRole === "instructor" && userId && plansEnabled() ? <PlanExpiryBanner userId={userId} /> : null}
+        {plansMenu && userId ? <PlanExpiryBanner userId={userId} /> : null}
         {children}
       </div>
     </div>

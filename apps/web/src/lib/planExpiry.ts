@@ -17,3 +17,16 @@ export function shouldShowExpiryBanner(end: Date | null, now: Date): boolean {
   const d = daysLeftVn(end, now);
   return d >= 1 && d <= EXPIRY_BANNER_DAYS;
 }
+
+/**
+ * Gói "đứng tên" để hiện (cùng luật `getEffectivePlan` của core-lms): `sortOrder` cao nhất,
+ * hoà thì `endsAt` xa hơn. Nhận danh sách đã nạp để thanh báo khỏi truy vấn lại.
+ */
+export function pickDisplayPlan<T extends { sortOrder: number; endsAt: Date }>(subs: T[]): T | null {
+  if (subs.length === 0) return null;
+  return subs.reduce((best, s) =>
+    s.sortOrder > best.sortOrder || (s.sortOrder === best.sortOrder && s.endsAt.getTime() > best.endsAt.getTime())
+      ? s
+      : best,
+  );
+}

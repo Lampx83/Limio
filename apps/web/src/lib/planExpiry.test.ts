@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { daysLeftVn, shouldShowExpiryBanner } from "./planExpiry";
+import { daysLeftVn, pickDisplayPlan, shouldShowExpiryBanner } from "./planExpiry";
 
 const now = new Date("2026-11-29T03:00:00Z");
 const plus = (ms: number) => new Date(now.getTime() + ms);
@@ -32,5 +32,16 @@ describe("shouldShowExpiryBanner", () => {
   it("còn vài giờ ⇒ hiện; đã hết ⇒ không", () => {
     expect(shouldShowExpiryBanner(plus(3 * H), now)).toBe(true);
     expect(shouldShowExpiryBanner(plus(-H), now)).toBe(false);
+  });
+});
+
+describe("pickDisplayPlan", () => {
+  it("sortOrder cao nhất, hoà thì hết muộn hơn; rỗng ⇒ null", () => {
+    expect(pickDisplayPlan([])).toBeNull();
+    const a = { name: "Pro", sortOrder: 2, endsAt: plus(5 * D) };
+    const b = { name: "Pro+", sortOrder: 3, endsAt: plus(2 * D) };
+    const c = { name: "Pro+", sortOrder: 3, endsAt: plus(9 * D) };
+    expect(pickDisplayPlan([a, b])).toBe(b);
+    expect(pickDisplayPlan([a, b, c])).toBe(c);
   });
 });
