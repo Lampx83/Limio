@@ -1,5 +1,6 @@
 import { AiGenerationError, AiTutorError, generateTeacherAssistantReply, getTokenBudget } from "@feedbackme/core-feedback";
 import { LearningEventType, type AssistantQuestionAskedPayload } from "@feedbackme/shared-types";
+import { plansEnabled } from "@feedbackme/core-lms";
 import { requireInstructor } from "@/lib/session";
 import { readJson } from "@/lib/apiHelpers";
 import { getOpenaiClient } from "@/lib/openaiClient";
@@ -7,6 +8,7 @@ import { cleanEventBase, cleanSource } from "@/lib/assistantLog";
 import { emitAssistantEvent } from "@/lib/assistantLogEmit";
 import {
   ASSISTANT_DESTINATIONS,
+  hiddenAssistantIds,
   CHAT_MESSAGE_MAX,
   courseDestinations,
   describeSituation,
@@ -80,19 +82,27 @@ export async function POST(req: Request) {
   const ctx = await loadAssistantContext(userId);
   const courseDests = courseDestinations(ctx.courses);
   // Chỉ mang theo vài mục hướng dẫn liên quan tới câu hỏi (và các câu trước của giảng viên), không gửi cả kho mỗi lượt.
+  // Máy chủ tắt tầng gói: Lily không thấy trang và mục hướng dẫn "Gói tài khoản".
+  const hidden = hiddenAssistantIds(plansEnabled());
   const guides = selectGuides(
     message,
     history.filter((t) => t.role === "user").map((t) => t.text),
+    undefined,
+    hidden,
   );
   try {
     const raw = await generateTeacherAssistantReply(
       userId,
       {
         situation: describeSituation(ctx),
-        destinations: [...ASSISTANT_DESTINATIONS, ...courseDests].map(({ id, label, description }) => ({ id, label, description })),
+        destinations: [...ASSISTANT_DESTINATIONS.filter((d) => !hidden.has(d.id)), ...courseDests].map(({ id, label, description }) => ({
+          id,
+          label,
+          description,
+        })),
         guides: guides.map(({ title, body, destinationIds, useCases }) => ({ title, body, destinationIds, useCases })),
         // Chưa có mục hướng dẫn nào khớp (chào hỏi, chưa có ý tưởng): đưa vài tình huống dùng tính năng, xoay theo ngày và lượt.
-        ideaSeeds: guides.length === 0 ? pickIdeaSeeds(Math.floor(Date.now() / 86_400_000) + history.length) : undefined,
+        ideaSeeds: guides.length === 0 ? pickIdeaSeeds(Math.floor(Date.now() / 86_400_000) + history.length, undefined, hidden) : undefined,
         limits: ASSISTANT_LIMITS,
         history,
         message,
@@ -106,7 +116,8 @@ export async function POST(req: Request) {
       await record("declined_off_topic", { guideTitles: guides.map((g) => g.title) });
       return json({ result: declineReply("off_topic"), remainingTurns }, 200);
     }
-    const result = normalizeAssistantReply(raw, courseDests);
+    const normalized = normalizeAssistantReply(raw, courseDests);
+    const result = { ...normalized, actions: normalized.actions.filter((a) => !hidden.has(a.id)) };
     // Lớp phòng thủ cuối: câu trả lời nhắc tên công nghệ/hạ tầng mà giảng viên chưa hề nhắc thì bỏ.
     const said = [message, ...history.filter((t) => t.role === "user").map((t) => t.text)];
     const guideTitles = guides.map((g) => g.title);

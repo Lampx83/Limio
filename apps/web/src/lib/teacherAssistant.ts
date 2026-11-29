@@ -78,6 +78,17 @@ export const ASSISTANT_DESTINATIONS: readonly AssistantDestination[] = [
   { id: "tournaments", label: "Đấu trường", description: "Tổ chức cuộc thi nhiều vòng có xếp hạng để tạo động lực học.", href: "/instructor/tournaments", icon: "tournament" },
 ];
 
+/**
+ * Mã điểm đến và mục hướng dẫn chỉ có khi tầng gói bật (`plansEnabled()`); máy chủ tắt gói (máy chủ trường)
+ * thì Lily không thấy chúng, nên không chỉ tới trang /me/goi đang 404.
+ */
+export const PLANS_ONLY_ASSISTANT_IDS: ReadonlySet<string> = new Set(["plans"]);
+
+/** Mã Lily không được thấy trên máy chủ này (dùng cho cả điểm đến lẫn mục hướng dẫn). */
+export function hiddenAssistantIds(plansOn: boolean): ReadonlySet<string> {
+  return plansOn ? new Set() : PLANS_ONLY_ASSISTANT_IDS;
+}
+
 const BY_ID = new Map(ASSISTANT_DESTINATIONS.map((d) => [d.id, d] as const));
 export const destinationById = (id: string) => BY_ID.get(id);
 

@@ -502,10 +502,10 @@ export const GUIDES: readonly GuideEntry[] = [
     title: "Gói tài khoản: xem gói, hạn mức, mua và gia hạn",
     keywords: ["gói", "gói tài khoản", "nâng cấp", "nâng cấp gói", "hạn mức", "dung lượng", "lượt vấn đáp", "gia hạn", "dùng thử", "hết hạn", "mua gói", "thanh toán", "gói pro"],
     destinationIds: ["plans"],
-    body: `Trang "Gói tài khoản" nằm trong menu "Phân tích và Báo cáo" (chỉ hiện khi Limio đã bật tầng gói). Trang có ba phần: "Gói đang dùng" (tên gói, gói cá nhân hay do tổ chức cung cấp, ngày hết hạn; chưa có gói thì là "Miễn phí"), "Mức đã dùng tháng này" (đã dùng trên hạn mức của "Vấn đáp AI" theo lượt và "Dung lượng" theo MB) và "So sánh các gói" (mỗi gói một thẻ, gói đang dùng ghi "Đang dùng"; hạn mức từng gói xem ngay trên thẻ vì Limio có thể điều chỉnh). Muốn mua, thầy/cô bấm nút ở thẻ gói, ghi kèm giá, theo kỳ 1 tháng hoặc 1 năm; đã có gói đó thì nút là gia hạn. Bấm xong trang chuyển sang cổng thanh toán SePay; trả xong quay lại trang, gói mới hiện sau vài giây (chưa thấy thì tải lại trang). Nếu trang ghi "Thanh toán trực tuyến chưa mở", thầy/cô liên hệ Limio. Đang dùng thử thì gói mua bây giờ bắt đầu khi hết dùng thử, nên không mất ngày dùng thử; gia hạn thì cộng thêm một kỳ vào ngày hết hạn cũ. Khi chạm hạn mức, thông báo cho biết đã dùng bao nhiêu; gói cá nhân có nút "Nâng cấp gói" dẫn tới trang này, gói do tổ chức cung cấp thì thầy/cô liên hệ quản trị viên của tổ chức. Gói sắp hết hạn (14 ngày cuối) thì đầu trang có thanh báo kèm liên kết "Xem gói", và Limio gửi email nhắc trước 14 ngày và 3 ngày. Limio chưa tự động gia hạn: mỗi kỳ thầy/cô tự bấm gia hạn.`,
+    body: `Trang "Gói tài khoản" ở menu "Phân tích và Báo cáo" (chỉ hiện khi Limio đã bật tầng gói). Ba phần: "Gói đang dùng" (tên gói, gói cá nhân hay của tổ chức, dòng "Dùng đến hết ngày ..."; chưa có gói thì là "Miễn phí"), "Mức đã dùng tháng này" ("Vấn đáp AI" theo lượt, "Dung lượng" theo MB) và "So sánh các gói" (mỗi gói một thẻ ghi hạn mức và giá; gói đang dùng ghi "Đang dùng", chưa có gói thì thẻ Miễn phí ghi "Đang dùng"; gói đang dùng đã cao hơn thì thẻ ghi "Gói hiện tại của thầy/cô đã rộng hơn gói này." nhưng vẫn mua được). Nút ở thẻ theo kỳ 1 tháng hoặc 1 năm, ghi kèm giá. Chỉ gói thầy/cô tự mua mới có nút gia hạn; gói dùng thử hay gói tổ chức cung cấp thì nút vẫn là mua. Bấm nút sang cổng SePay; trả xong quay lại, gói mới hiện sau vài giây (chưa thấy thì tải lại trang). Trang ghi "Thanh toán trực tuyến chưa mở" thì không có nút mua, thầy/cô liên hệ Limio. Đang dùng thử thì gói mua bắt đầu khi hết dùng thử; gia hạn cộng thêm một kỳ sau ngày hết hạn hiện tại, không mất ngày còn lại. Chạm hạn mức thì gói cá nhân có nút "Nâng cấp gói", gói tổ chức thì liên hệ quản trị viên của tổ chức. Trong 30 ngày cuối, đầu trang có thanh báo kèm "Xem gói"; email nhắc gửi trước 14 ngày và 3 ngày. Limio chưa tự động gia hạn.`,
     useCases: [
       `Thầy/cô đang gần hết lượt vấn đáp AI trong tháng và muốn biết đã dùng bao nhiêu, rồi quyết định có nâng cấp gói hay không.`,
-      `Thầy/cô nhận email nhắc gói sắp hết hạn và muốn gia hạn thêm một năm trước khi hết, mà vẫn giữ nguyên ngày hết hạn cũ để không mất thời gian còn lại.`,
+      `Thầy/cô đã tự mua gói Pro, nhận email nhắc gói sắp hết hạn và bấm nút gia hạn 1 năm ở thẻ Pro trước khi hết; một năm mới được cộng tiếp sau ngày hết hạn hiện tại nên những ngày còn lại không bị mất.`,
       `Thầy/cô đang dùng thử và muốn mua gói Pro sớm; trang sẽ cho biết gói mua bây giờ chỉ bắt đầu tính khi hết dùng thử.`,
     ],
   },
@@ -534,10 +534,16 @@ export const MAX_GUIDES_PER_TURN = 3;
  * cộng nửa điểm cho từ khoá xuất hiện ở các câu trước của giảng viên (giữ mạch hội thoại: "vậy bước tiếp theo?").
  * Không khớp mục nào thì trả mảng rỗng (câu chào, trò chuyện) — prompt không phải mang hướng dẫn.
  */
-export function selectGuides(message: string, previousUserMessages: readonly string[] = [], max = MAX_GUIDES_PER_TURN): GuideEntry[] {
+export function selectGuides(
+  message: string,
+  previousUserMessages: readonly string[] = [],
+  max = MAX_GUIDES_PER_TURN,
+  /** Mã mục không dạy trên máy chủ này (vd "plans" khi tầng gói tắt). */
+  exclude: ReadonlySet<string> = new Set(),
+): GuideEntry[] {
   const now = normalize(message);
   const before = normalize(previousUserMessages.slice(-2).join(" "));
-  const scored = GUIDES.map((g) => {
+  const scored = GUIDES.filter((g) => !exclude.has(g.id)).map((g) => {
     let score = 0;
     for (const k of g.keywords) {
       const key = normalize(k);
@@ -558,12 +564,13 @@ export function selectGuides(message: string, previousUserMessages: readonly str
  * (vd ngày trong năm + độ dài hội thoại). Dùng khi chưa có mục hướng dẫn nào khớp (giảng viên chưa có ý tưởng): mỗi
  * ngày, mỗi lượt thấy một nhóm gợi ý khác nhau thay vì lần nào cũng cùng ba tính năng quen thuộc.
  */
-export function pickIdeaSeeds(seed: number, n = 5): string[] {
-  const total = GUIDES.length;
+export function pickIdeaSeeds(seed: number, n = 5, exclude: ReadonlySet<string> = new Set()): string[] {
+  const pool = GUIDES.filter((g) => !exclude.has(g.id));
+  const total = pool.length;
   const start = ((Math.floor(seed) % total) + total) % total;
   const out: string[] = [];
   for (let i = 0; i < Math.min(n, total); i++) {
-    const g = GUIDES[(start + i * 3) % total]!; // bước 3 để các mục liền kề (cùng chủ đề) không vào cùng lượt
+    const g = pool[(start + i * 3) % total]!; // bước 3 để các mục liền kề (cùng chủ đề) không vào cùng lượt
     const u = g.useCases[(Math.floor(seed / total) + i) % g.useCases.length]!;
     out.push(`${g.title}: ${u}`);
   }
