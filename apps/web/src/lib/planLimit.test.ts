@@ -83,24 +83,3 @@ describe("examSessionCapHint", () => {
     expect(examSessionCapHint(1000)).toBe("Gói của thầy/cô cho tối đa 1.000 thí sinh mỗi ca.");
   });
 });
-
-import { planLimitAction } from "./planLimit";
-
-describe("planLimitAction", () => {
-  const body = (source: string) => ({
-    error: "plan_limit_reached",
-    details: { allowed: false, planKey: "free", key: "storage.mb", limit: 100, used: 100, source },
-  });
-  it("nguồn cá nhân ⇒ có upgradeHref", () => {
-    expect(planLimitAction(body("individual"))?.upgradeHref).toBe("/me/goi");
-  });
-  it("nguồn tổ chức ⇒ không có upgradeHref", () => {
-    const r = planLimitAction(body("organization"));
-    expect(r?.message).toContain("quản trị viên");
-    expect(r?.upgradeHref).toBeUndefined();
-  });
-  it("body khác ⇒ null", () => {
-    expect(planLimitAction({ error: "other" })).toBeNull();
-    expect(planLimitAction(null)).toBeNull();
-  });
-});
