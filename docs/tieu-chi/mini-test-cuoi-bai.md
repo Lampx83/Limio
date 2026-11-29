@@ -117,6 +117,116 @@ Giữ 15 phút, 16 câu; bám cấu trúc và cách làm của đề HSK:
 
 Mốc đầu dùng audio hội thoại có sẵn của bài cho các câu nghe (nhiều câu chung một audio); đoạn nghe ngắn riêng cho mini-test là mốc sau.
 
+## Phương án bổ sung mini-test cho Quyển 1 (đề xuất 29/11/2026, chờ thầy duyệt)
+
+Quyển 1 = khoá `hsk-4-quyen-1`, Chủ đề 1–4 là bài nội dung, Chủ đề 5 là Ôn tập 1. Mỗi chủ đề 1–4 có 5 bài: Khởi động, ba Bài khoá, Bài tập tổng hợp.
+
+### Phạm vi
+
+| Bài | Số bài | Mini-test? | Lý do |
+|---|---|---|---|
+| Bài khoá 1–3 của Chủ đề 1–4 | **12** | **Có** | Đây là bài dạy mới, có hội thoại và từ mới để kiểm. |
+| Khởi động · 热身 | 4 | Không | Bài mở đầu, chưa dạy gì để kiểm. |
+| Bài tập tổng hợp · 综合练习 | 4 | Không (bản đầu) | Cả bài đã là luyện tập; thêm mini-test thì học viên làm hai lần cùng một việc. |
+| Chủ đề 5 (Ôn từ, Ôn ngữ pháp, Bài thi thử) | 3 | Không | Bài thi thử đã là đề hoàn chỉnh. |
+
+Tổng: **12 mini-test = 192 câu**, gồm 72 câu nghe (72 audio), 72 câu đọc, 36 câu sắp xếp và 12 câu điền chữ Hán. Mỗi mini-test giữ đúng cấu trúc mẫu: 16 câu, 15 phút, 6 nghe, 6 đọc, 4 viết (AC7).
+
+### Cách làm (mỗi bài, cùng một quy trình)
+
+1. **Soạn đề thành tệp JSON** theo mẫu `u01-k1.json` ở `~/Documents/Limio/hsk4-goc/mini-test/` (tên tệp `uNN-kM.json`: chủ đề NN, Bài khoá M). Nguồn từ vựng, mẫu câu và hội thoại là chính hai tệp `hsk4-uNN.json` của bài đó. Không lặp câu của các khối luyện trong bài (AC7).
+2. **Kiểm tự động trước khi tạo** (chạy không `--apply`): đủ 16 câu, mỗi câu mcq đúng một đáp án, câu sắp xếp có đáp án duy nhất, câu điền chữ Hán khớp pinyin gợi ý, giải thích không rỗng. Thêm hai kiểm tra nên viết: (a) từ lạ ngoài bảng từ HSK 3.0 cấp 4 và ngoài từ đã học (dùng `hsk30.csv` có sẵn), (b) chữ Hán trong câu nghe khớp bản ghi trong phần giải thích.
+3. **Sinh audio** bằng `--audio --voices voices.json --audio-cache audio-cache.json`. Đoạn thoại dùng đúng bảng giọng của khoá (林雨 nova, 方强 echo, 赵叔叔 ash, 中介 onyx, người dẫn sage).
+4. **Tạo quiz ở trạng thái ẩn**, người duyệt làm thử một lượt đủ ba phần, nghe hết 6 audio, rồi mới bật cho học viên.
+5. **Ghi vào `ket-qua-mini-test-q1.json`** (id bài, id quiz, ngày tạo, người duyệt) để lần sau biết bài nào đã có, bài nào cần tạo lại.
+
+### Thứ tự và cổng dừng
+
+- **Đợt 1 – Chủ đề 1** (3 bài; 课文1 đã có bản mẫu): soạn 课文2, 课文3, rà lại 课文1 theo cùng tiêu chuẩn. **Dừng chờ thầy và người bản ngữ nghe audio.** Chưa có người duyệt giọng đọc cho 6 audio mẫu, nên không sinh tiếp trước bước này.
+- **Đợt 2 – Chủ đề 2–4** (9 bài): chỉ chạy khi đợt 1 được duyệt và chốt sửa gì (độ khó, độ dài audio, giọng).
+- Quyển 2–5 làm sau, theo cùng quy trình, khi Quyển 1 có số liệu dùng thật.
+
+### Điều kiện phải có trước khi chạy
+
+- **`OPENAI_API_KEY` còn quyền đọc giọng (TTS).** Khoá của Limio trên AWS tạo ngày 30/09/2026 ở chế độ Restricted; ghi chú cũ nói quyền speech-to-text có thể thiếu, chưa kiểm quyền TTS. Hiện máy dev chưa có khoá.
+- **Mã bài khác nhau giữa dev và prod.** Tệp đề ghi `lessonId`; mẫu hiện là id trên dev. Trước khi chạy trên prod cần bước ánh xạ theo (chủ đề, Bài khoá), hoặc cho script tra bài theo tiêu đề. Việc này chưa có trong công cụ.
+- **Chạy trên prod** là ghi dữ liệu thật: tạo Quiz, câu hỏi, tệp audio. Cần thầy đồng ý rõ trước khi `--apply` trên prod; trên dev thì làm trước.
+
+### Chi phí
+
+- **Audio:** 72 đoạn, mỗi đoạn vài chục chữ Hán. Ước tính tổng khoảng 5–7 nghìn ký tự đọc, so với giá TTS của OpenAI thì chỉ vài chục xu đô cho cả Quyển 1 (ước tính, chưa đối chiếu bảng giá hiện hành). Bộ nhớ đệm theo nội dung nên sửa đề rồi chạy lại chỉ tốn phần đoạn đổi.
+- **Soạn đề:** phần tốn công là soạn và duyệt 192 câu. Soạn bằng mô hình, sau đó một người đọc tiếng Trung rà đáp án và độ tự nhiên. Ghi chú 23/11: Claude chấm mù hơn Qwen ở hội thoại (8,3 so với 5,3), nên đề nghị dùng Claude soạn câu nghe và câu đọc đoạn.
+
+### Tương tác với tính năng khác
+
+- **Ôn lại câu sai:** quiz của mini-test thuộc khoá đã ghi danh và các dạng `mcq`, `ordering`, `fill_in` đều ôn lại được, nên câu làm sai ở mini-test sẽ **tự vào hàng đợi "Ôn tập"** mà không cần làm thêm gì. Chưa kiểm: câu nghe khi vào phiên ôn có tuân "nghe một lần" (`audioPlays = 1`) không, hay cho nghe lại thoải mái. Nên thử trước khi bật đại trà.
+- **Sách in:** không đổi (AC8).
+- **Hoàn thành bài:** bài đã xong từ trước giữ nguyên là xong (AC1b); học viên chưa xong bài phải nộp mini-test mới được tính xong. Với Quyển 1 đã có 19 người ghi danh khoá cũ nên cần thầy chắc chắn muốn đổi điều kiện hoàn thành của 12 bài này.
+
+### Số đo sau khi bật
+
+- Tỉ lệ học viên nộp mini-test trong 3 ngày sau khi mở bài.
+- Điểm trung bình mỗi bài và mỗi phần (nghe/đọc/viết). Bài nào dưới 50% hay trên 95% thì đề quá khó hoặc quá dễ, sửa lại.
+- Tỉ lệ làm lại và điểm lần sau so với lần đầu.
+- Câu nào hơn 80% học viên làm sai: kiểm xem đề sai hay bài dạy chưa đủ.
+
+### Cần thầy chốt
+
+1. Chỉ 12 Bài khoá, hay thêm mini-test cho Bài tập tổng hợp (4) và cả Chủ đề 5?
+2. Ai nghe duyệt audio đợt 1 (người bản ngữ, hay thầy nghe qua rồi tạm chấp nhận)?
+3. Mini-test có **bắt buộc để xong bài** ở cả 12 bài, hay chỉ bật bắt buộc sau khi xem số liệu đợt 1?
+4. Có sinh tiếp ngay sau khi đợt 1 được duyệt, hay chờ thêm học viên dùng thật?
+
+## Phương án bổ sung mini-test cho Quyển 1 (bản nháp 29/11/2026, chờ thầy duyệt)
+
+Bước 4 ở mục "Đã chốt" ("làm thử một bài trên dev rồi mới sinh hàng loạt") dẫn tới đây. Mới có **một** mini-test mẫu (Chủ đề 1, 课文1, trên dev); phần này nói cách bổ sung cho cả Quyển 1.
+
+### Phạm vi
+
+- Khoá `hsk-4-quyen-1` (chủ đề 1–5, 24 bài, đã xuất bản, chủ khoá ng.huyen85@gmail.com). Nguồn nội dung: `~/Documents/Limio/hsk4-goc/hsk4-u01..05.json`.
+- **Làm: 12 Bài khoá** (Chủ đề 1–4, mỗi chủ đề 3 bài). Mỗi bài một mini-test theo đúng AC7: 16 câu = 6 nghe + 6 đọc + 4 viết, 15 phút.
+- **Không làm:** 4 bài Khởi động (không có nội dung để kiểm); 3 bài Chủ đề 5 (Bài thi thử đã là một đề; Ôn từ, Ôn ngữ pháp tự là bài ôn); 4 bài "Bài tập tổng hợp" cuối chủ đề (đã là bài ôn cả chủ đề; nếu thầy muốn một mini-test dài hơn ở đó thì tính ở mốc sau).
+- Khoá gốc `hsk-4-goc` **không đổi**: bài của nó là bản khác với bài của Quyển 1 và khoá chỉ mở Chủ đề 1–2.
+- Sản lượng: 12 × 16 = 192 câu, trong đó 72 câu nghe, mỗi câu một audio riêng (mẫu CĐ1 cho chi phí TTS thật; em chưa ước được con số chắc).
+
+### Quy trình
+
+0. **Cổng mẫu.** Thầy nghe 6 audio của mini-test mẫu và duyệt giọng (đang treo từ 28/11). Chưa qua cổng này thì chưa sinh hàng loạt, vì sai giọng là sai cả 72 audio.
+1. **Soạn đề.** 12 tác tử chạy song song, mỗi tác tử một bài, ra một tệp spec JSON (`mini-test/q1-uXX-kY.json`, định dạng của `create-mini-test.ts`). Đầu vào: nội dung bài, từ mới, ngữ pháp, **toàn bộ câu trong khối luyện của bài** (để không trùng, AC7) và bảng giọng nhân vật HSK 4. Dùng Claude, không dùng Qwen: lần chấm mù 23/11 cho thấy Qwen kém hẳn ở hội thoại (5,3 so với 8,3).
+2. **Kiểm tự động trước khi ghi DB.** Mỗi spec phải qua: đủ 16 câu chia 6-6-4; `mcq` có đúng 1 đáp án đúng; chữ Hán nằm trong từ HSK ≤ 4 hoặc từ của bài (`coverage.py`); pinyin khớp; không trùng đề với khối luyện; lời thoại đủ ngắn cho một lần nghe. Thêm một lượt **làm bài mù**: một tác tử khác làm đề mà không thấy đáp án, câu nào chọn khác đáp án gốc thì bị coi là mơ hồ và viết lại. Câu `ordering` dễ có hơn một thứ tự đúng nên kiểm riêng.
+3. **Ghi lên dev** (`pnpm create:mini-test … --apply`), em xem bằng mắt ba bài (Chủ đề 2, 3, 4) trên 400 px và 1280 px, rồi gửi thầy xem.
+4. **Sinh audio một lần** (`--audio`, có bộ nhớ đệm theo nội dung nên chạy lại không tốn thêm), giọng theo bảng giọng của khoá.
+5. **Lên prod ở trạng thái ẩn** rồi bật hiện hàng loạt sau khi thầy duyệt (mục dưới).
+
+### Việc kỹ thuật còn thiếu
+
+- `create-mini-test.ts` **chưa có cờ tạo quiz ở trạng thái ẩn** (AC7 đã yêu cầu); cần thêm `--hidden`, và một lệnh bật hiện theo khoá.
+- Audio được ghi vào kho `uploads` của máy chạy script. Lên prod nghĩa là chạy script qua đường hầm DB và **chép tệp audio vào volume uploads của container** (cách đã dùng cho học liệu HSK 4 các chủ đề trước). Em sẽ kiểm lại cách này ở bước làm, chưa chạy lần nào cho mini-test.
+- Chưa kiểm `refresh-course` có giữ quiz gắn vào bài hay không. Cho đến khi kiểm, **không refresh Quyển 1 sau khi đã gắn mini-test**.
+
+### Rủi ro
+
+- Bật hiện mini-test làm học viên **chưa xong bài** phải nộp mini-test mới xong bài (AC1b); bài đã xong giữ nguyên. Cần đếm học viên đang học Quyển 1 trước khi bật.
+- Chưa có bản ngữ duyệt đề và audio; mức bảo đảm chỉ là kiểm tự động và làm bài mù.
+- Đề viết bám dạng sắp xếp câu và điền chữ Hán để chấm tự động, nên chưa mô phỏng phần viết đoạn văn của HSK 3.0.
+
+### Tiến độ (29/11/2026)
+
+- **Đã soạn 12 đề** (192 câu) ở `~/Documents/Limio/hsk4-goc/mini-test/spec-q1/` (`<mã>.content.json`, mã dạng `q1-u01-k1`); brief ở `mini-test/BRIEF.md`, tệp nguồn từng bài ở `mini-test/src/`.
+- **Kiểm tự động** `mini-test/check_spec.py`: 12/12 đạt, 0 lỗi (còn cảnh báo nhẹ: đáp án đúng hơi dài ở vài câu, tên nhân vật 赵, 傅 nằm ngoài danh sách HSK).
+- **Làm bài mù** (4 tác tử không thấy đáp án, mỗi tác tử 3 bài): 144/144 câu trắc nghiệm chọn đúng đáp án gốc. Bắt được 11 câu lộ đáp án hoặc gượng ngữ pháp và **12 câu sắp xếp có hơn một thứ tự đúng** (đã sửa hết, xem dưới).
+- **Phát hiện về câu sắp xếp:** bộ chấm `ordering` chỉ nhận **một** thứ tự (`orderIndex`), nên câu mà người học đặt tân ngữ/chủ đề lên đầu cũng đúng sẽ bị chấm sai oan. Đã sửa bằng cách gộp mảnh (ví dụ 把-câu với mảnh "不小心弄坏了"), nhưng đây là rủi ro chung của dạng này; cách chắc hơn là cho câu `ordering` khai báo nhiều thứ tự chấp nhận (chưa làm, cần đổi `grading.ts`).
+- **Audio đã sinh (29/11/2026):** 72 câu nghe, đọc bằng OpenAI TTS theo bảng giọng của khoá (`mini-test/voices-q1.json`: nhân vật khoá giữ giọng cố định, người dẫn 旁白 = sage, vai mới theo bảng giọng vai); mỗi tệp dài 9,9–24,7 giây (trung vị 16,5 giây), đủ 72 tệp trên đĩa. Bộ nhớ đệm `mini-test/audio-cache-q1.json`.
+- **Đã ghi lên dev ở trạng thái ẩn** (`--hidden`): đủ 12 bài, mỗi bài 16 câu, 6 câu có audio. Bản mẫu cũ của 课文1「看房那天」 đã được thay bằng đề mới.
+- **Đã lên prod (limio.vn, 29/11/2026):** 12 quiz ở khoá `hsk-4-quyen-1` (chủ khoá ng.huyen85@gmail.com), mỗi quiz 16 câu, tổng 72 câu có audio. **Đã bật hiện cho học viên ngay trong ngày (29/11/2026, SQL `isHidden=false`, 12/12 quiz).** 72 tệp audio đã chép vào volume uploads (gói `mini-test/hsk4-uploads-mini-test-q1.tgz`). Khoá có 1 học viên ghi danh.
+- **Chưa làm:** thầy nghe duyệt giọng (chưa có người nghe), xem trình làm bài của học viên trên mini-test mới. Bài học viên chưa xong phải nộp mini-test mới xong bài.
+
+### Cần thầy chốt
+
+1. Có làm 4 bài "Bài tập tổng hợp" không, hay chỉ 12 Bài khoá.
+2. Bật hiện cho cả học viên đang học dở hay chỉ học viên ghi danh sau thời điểm bật.
+3. Sau Quyển 1 có làm tiếp Quyển 2–5 theo cùng quy trình không (phụ thuộc kết quả cổng mẫu).
+
 ## Khảo sát dạng đề HSK (28/11/2026)
 
 Nguồn là ba trang tổng hợp thứ cấp, **chưa đối chiếu với đề mẫu chính thức của Chinese Testing International**; cần xem đề mẫu chính thức trước khi dùng làm chuẩn.

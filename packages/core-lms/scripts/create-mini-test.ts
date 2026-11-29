@@ -2,7 +2,8 @@
  * Tạo mini-test cuối bài (Quiz gắn vào bài) từ một tệp JSON, bằng đúng `createQuiz`/`createQuestion` của hệ thống
  * (câu hỏi tự mang chủ đề của bài). Xem docs/tieu-chi/mini-test-cuoi-bai.md.
  *
- *   pnpm create:mini-test -- --owner gv@example.com --spec mini-test.json [--apply] [--replace]
+ *   pnpm create:mini-test -- --owner gv@example.com --spec mini-test.json [--apply] [--replace] [--hidden]
+ *   `--hidden`: tạo quiz ở trạng thái ẩn (chờ duyệt, bật hiện sau bằng nút mắt ở trang soạn quiz hoặc SQL).
  *
  * Tệp JSON: { lessonId, title, description?, timeLimitSec, questions: [{ type, prompt, explanation?, options?, extra?, audioFrom?, listen? }] }
  *   - `audioFrom`: tiền tố tên khối hội thoại của bài ("课文1A"); script gắn `extra.audioUrl` = audio cả đoạn của khối đó.
@@ -141,7 +142,9 @@ async function main() {
     requireConfidence: false,
   });
   for (const q of questions) await createQuestion(owner.id, quizId, q);
-  console.log(`Đã tạo quiz ${quizId}`);
+  // `createQuiz` không ghi cờ ẩn; đặt sau khi tạo để mini-test chờ duyệt không lọt tới học viên (và không chặn hoàn thành bài).
+  if (process.argv.includes("--hidden")) await prisma.quiz.update({ where: { id: quizId }, data: { isHidden: true } });
+  console.log(`Đã tạo quiz ${quizId}${process.argv.includes("--hidden") ? " (đang ẩn)" : ""}`);
 }
 
 main()
