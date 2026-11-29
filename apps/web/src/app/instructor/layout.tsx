@@ -1,3 +1,4 @@
+import PlanExpiryBanner from "@/components/PlanExpiryBanner";
 import type { Metadata } from "next";
 import { NOINDEX } from "@/lib/seo";
 import { unstable_cache } from "next/cache";
@@ -131,6 +132,7 @@ export default async function InstructorLayout({
             plansEnabled={plansEnabled()}
           />
           <div className="min-w-0 flex-1">
+            {plansEnabled() ? <PlanExpiryBanner userId={session.user.id} /> : null}
             <InstructorContentFrame>{children}</InstructorContentFrame>
           </div>
         </div>

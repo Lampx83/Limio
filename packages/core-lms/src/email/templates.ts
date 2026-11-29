@@ -39,6 +39,7 @@ export type TemplateKey =
   | "course.access_expiring"
   | "order.confirmation"
   | "plan.purchase_confirmation"
+  | "plan.expiring"
   | "course.activated"
   | "exam.grade_published"
   | "exam.deadline_reminder"
@@ -238,6 +239,14 @@ const FALLBACKS: Record<string, { subject: string; bodyHtml: string; bodyText: s
 <div class="linkbox">{{actionUrl}}</div>
 <p class="small">Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.</p>`,
     bodyText: `Limio đã nhận được thanh toán và mở gói {{planName}} cho tài khoản của thầy/cô.\n\nGói: {{planName}}\nThời hạn: {{periodLabel}}\nSố tiền: {{amount}}\nBắt đầu: {{startsAt}}\nHết hạn: {{endsAt}}\n\nXem gói của tôi: {{actionUrl}}\n\nHãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.`,
+  },
+  "plan.expiring": {
+    subject: "Gói {{planName}} của thầy/cô còn {{daysLeft}} ngày",
+    bodyHtml: `<h1>Gói {{planName}} sắp hết hạn</h1>
+<p>Gói <strong>{{planName}}</strong> trên Limio còn <strong>{{daysLeft}} ngày</strong> và hết hạn vào {{endsAt}}.</p>
+<p>{{renewText}}</p>
+<p class="small">Hết hạn, tài khoản trở về gói Free; nội dung đã tạo vẫn được giữ nguyên.</p>`,
+    bodyText: `Gói {{planName}} trên Limio còn {{daysLeft}} ngày và hết hạn vào {{endsAt}}.\n\n{{renewText}}\n\nHết hạn, tài khoản trở về gói Free; nội dung đã tạo vẫn được giữ nguyên.`,
   },
   "course.activated": {
     subject: "Đã kích hoạt: {{itemTitle}}",

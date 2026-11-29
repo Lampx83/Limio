@@ -528,6 +528,30 @@ Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cầ
     ],
   },
   {
+    key: "plan.expiring",
+    name: "Nhắc gói tài khoản sắp hết hạn",
+    description: "Gửi 14 và 3 ngày trước khi gói tài khoản hết hạn (gói cá nhân gửi chủ gói, gói tổ chức gửi quản trị tổ chức).",
+    category: "course",
+    subject: "Gói {{planName}} của thầy/cô còn {{daysLeft}} ngày",
+    bodyHtml: [
+      h.title("Gói {{planName}} sắp hết hạn"),
+      h.p("Gói <strong>{{planName}}</strong> trên Limio còn <strong>{{daysLeft}} ngày</strong> và hết hạn vào {{endsAt}}."),
+      h.p("{{renewText}}"),
+      h.small("Hết hạn, tài khoản trở về gói Free; nội dung đã tạo vẫn được giữ nguyên."),
+    ].join("\n"),
+    bodyText: `Gói {{planName}} trên Limio còn {{daysLeft}} ngày và hết hạn vào {{endsAt}}.
+
+{{renewText}}
+
+Hết hạn, tài khoản trở về gói Free; nội dung đã tạo vẫn được giữ nguyên.`,
+    variables: [
+      { name: "planName", label: "Tên gói", example: "Pro", required: true },
+      { name: "daysLeft", label: "Số ngày còn lại", example: "14", required: true },
+      { name: "endsAt", label: "Ngày hết hạn", example: "13/12/2026", required: true },
+      { name: "renewText", label: "Câu hướng dẫn gia hạn", example: "Thầy/cô gia hạn tại: https://limio.vn/me/goi", required: true },
+    ],
+  },
+  {
     key: "course.activated",
     name: "Đã kích hoạt bằng mã",
     description: "Gửi khi người học đổi mã kích hoạt thành công (khoá hoặc combo). Không in lại mã, không có số tiền.",

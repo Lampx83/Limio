@@ -254,6 +254,8 @@ export const LearningEventType = {
   BadgeEarned: "badge.earned",
   QuestCompleted: "quest.completed",
   StreakExtended: "streak.extended",
+  // Email nhắc gói sắp hết hạn (mốc 14 và 3 ngày); payload chỉ id, khoá gói, mốc.
+  PlanSubscriptionReminderSent: "plan.subscription.reminder_sent",
   StreakBroken: "streak.broken",
   StreakFreezeUsed: "streak.freeze.used",
   LeaderboardUpdated: "leaderboard.updated",
@@ -414,6 +416,12 @@ export interface PlanLimitReachedPayload {
   planKey: string;
   source: "individual" | "organization";
   enforced: boolean;
+export interface PlanSubscriptionReminderSentPayload {
+  subscriptionId: string;
+  planKey: string;
+  daysBefore: 14 | 3;
+}
+
 }
 
 /** Payload shapes for Phase 0 events. Extend per phase. */

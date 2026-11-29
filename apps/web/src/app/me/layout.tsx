@@ -9,6 +9,7 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@feedbackme/db";
 import { AssistantProvider } from "@/components/assistant/AssistantProvider";
 import AssistantLauncher from "@/components/assistant/AssistantLauncher";
+import PlanExpiryBanner from "@/components/PlanExpiryBanner";
 import { getInstructorCenterAccess } from "@/lib/centerAccess";
 
 // Khoá giảng viên chỉnh gần nhất, cho câu gợi ý của Lily (giống instructor/layout.tsx).
@@ -68,7 +69,10 @@ export default async function MeLayout({
   const body = (
     <div className="flex w-full">
       {leftMenu}
-      <div className="min-w-0 flex-1">{children}</div>
+      <div className="min-w-0 flex-1">
+        {activeRole === "instructor" && userId && plansEnabled() ? <PlanExpiryBanner userId={userId} /> : null}
+        {children}
+      </div>
     </div>
   );
 

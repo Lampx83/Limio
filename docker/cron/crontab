@@ -28,3 +28,5 @@
 15 3 * * *  /usr/local/bin/run.sh quick-activity-trash-purge
 # Gán lại tệp đã tải lên cho chủ khoá / người tạo đề để dung lượng của gói tính đúng người. Chạy sau job dọn thùng rác (3h15).
 45 3 * * *  /usr/local/bin/run.sh storage-attribution
+# Nhắc gói tài khoản sắp hết hạn qua email (14 và 3 ngày trước), chạy sau job nhắc hạn khoá học.
+20 0 * * *  /usr/local/bin/run.sh plan-expiry-reminder
