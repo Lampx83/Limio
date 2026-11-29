@@ -342,6 +342,37 @@ export async function creditPurchasedTokens(
 }
 
 /**
+ * Như creditPurchasedTokens nhưng chạy TRONG một transaction tương tác của người gọi (IPN cổng thanh toán lật đơn và
+ * cộng token cùng một giao dịch — docs/tieu-chi/mua-token-ai-sepay.md, AC2). Người gọi phải `ensureMonthlyGrant` trước
+ * (hàm đó tự mở transaction riêng nên không chạy được bên trong `tx`).
+ *
+ * Trong transaction Postgres, unique violation làm hỏng cả giao dịch nên không nuốt lỗi được như bản ngoài: đọc sổ
+ * trước để bỏ qua đơn đã cộng (vd admin đã xác nhận tay); còn cuộc đua thật thì unique vẫn chặn và lỗi P2002 nổi lên
+ * cho người gọi xử lý sau khi giao dịch đã cuộn lại.
+ */
+export async function creditPurchasedTokensInTx(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  tokens: number,
+  orderId: string,
+): Promise<boolean> {
+  if (tokens <= 0) return false;
+  const existing = await tx.aiTokenLedger.findFirst({
+    where: { userId, kind: "purchase", refType: "order", refId: orderId },
+    select: { id: true },
+  });
+  if (existing) return false;
+  await tx.aiTokenLedger.create({
+    data: { userId, kind: "purchase", amount: tokens, refType: "order", refId: orderId },
+  });
+  await tx.aiTokenBalance.update({
+    where: { userId },
+    data: { purchased: { increment: tokens } },
+  });
+  return true;
+}
+
+/**
  * Admin cộng/trừ token thủ công. Dùng cho hai việc: van xả khi một người học
  * cạn hạn mức đúng lúc cần (giảng viên báo lên), và sửa sai sót đối soát.
  *

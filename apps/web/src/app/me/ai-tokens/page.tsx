@@ -11,17 +11,22 @@ import {
 } from "@feedbackme/core-feedback";
 import { auth } from "@/lib/auth";
 import { getAiTokensPageLocked, getSiteSetting } from "@/lib/site-settings";
+import { getSepayPgConfig } from "@/lib/sepayPg";
 import BuyTokensClient from "./BuyTokensClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function AiTokensPage() {
+export default async function AiTokensPage({
+  searchParams,
+}: {
+  searchParams?: { paid?: string; cancelled?: string };
+}) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?next=/me/ai-tokens");
   if (await getAiTokensPageLocked()) notFound();
 
-  const [budget, allowance, packages, orders, bankName, accountNumber, accountName] =
+  const [budget, allowance, packages, orders, bankName, accountNumber, accountName, gatewayCfg] =
     await Promise.all([
       getTokenBudget(userId),
       resolveMonthlyAllowance(userId),
@@ -30,7 +35,11 @@ export default async function AiTokensPage() {
       getSiteSetting("ai.bank.name"),
       getSiteSetting("ai.bank.account_number"),
       getSiteSetting("ai.bank.account_name"),
+      // Cổng SePay đã cấu hình ⇒ đường chính (docs/tieu-chi/mua-token-ai-sepay.md).
+      getSepayPgConfig(),
     ]);
+  // Quay về từ cổng (AC3): chỉ là lời báo, token do IPN cộng.
+  const notice = searchParams?.paid === "1" ? "paid" : searchParams?.cancelled === "1" ? "cancelled" : null;
 
   // Đã dùng = hạn mức tháng - còn lại. Hạn mức có thể đổi giữa tháng (admin
   // sửa SiteSetting) nên chặn ở [0, 100] thay vì tin tưởng phép trừ tuyệt đối.
@@ -113,12 +122,15 @@ export default async function AiTokensPage() {
           id: o.id,
           code: o.code,
           status: o.status,
+          provider: o.provider,
           tokens: o.tokens,
           priceVnd: o.priceVnd,
           packageName: o.package.name,
           createdAt: o.createdAt.toISOString(),
         }))}
         bank={{ bankName, accountNumber, accountName }}
+        gateway={gatewayCfg !== null}
+        notice={notice}
         assumedEssayWords={ASSUMED_ESSAY_WORDS}
       />
     </main>

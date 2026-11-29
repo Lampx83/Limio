@@ -32,7 +32,9 @@ export default async function AdminAiTokensPage({
       <h1 className="text-h1">Token AI — đối soát</h1>
       <p className="mt-1 text-meta">
         Người học đặt đơn rồi chuyển khoản kèm mã. Đối chiếu sao kê, thấy đúng
-        số tiền và đúng mã thì xác nhận — token được cộng ngay.
+        số tiền và đúng mã thì xác nhận — token được cộng ngay. Đơn qua SePay
+        tự cộng khi tiền về; đơn SePay còn chờ mà tiền đã về thì xác nhận tay
+        như đơn chuyển khoản.
       </p>
 
       <AiTokensPageLockCard initialLocked={pageLocked} />
@@ -43,6 +45,7 @@ export default async function AdminAiTokensPage({
           id: o.id,
           code: o.code,
           status: o.status,
+          provider: o.provider,
           tokens: o.tokens,
           priceVnd: o.priceVnd,
           packageName: o.package.name,

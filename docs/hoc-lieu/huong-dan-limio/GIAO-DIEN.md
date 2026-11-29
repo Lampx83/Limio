@@ -580,8 +580,10 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
   trang xác minh `/verify/{số chứng nhận}`. Không có cài đặt phía giảng viên.
 - **Token AI** (`/me/ai-tokens`, tiêu đề trang "Lượt hỏi AI"): "Còn lại tháng này" (so với hạn mức, thanh phần
   trăm đã dùng), "Đã mua thêm" (không mất khi sang tháng), "Ước tính còn dùng được" (lượt hỏi AI), "Các gói",
-  "Xác nhận đặt mua" → "Đã tạo đơn" (thanh toán chuyển khoản kèm mã đơn), "Lịch sử đơn". Chỉ có khi quản trị
-  viên mở trang — đừng hứa với mọi giảng viên.
+  "Xác nhận đặt mua" → "Đã tạo đơn" (thanh toán chuyển khoản kèm mã đơn), "Lịch sử đơn" (ghi hình thức
+  "Chuyển khoản" hoặc "SePay"). Khi Limio đã bật cổng SePay, mỗi gói có nút "Thanh toán qua SePay (QR, thẻ)"
+  thay cho "Đặt mua": trả xong ở trang SePay là quay về, token tự cộng sau vài giây, không cần chờ quản trị
+  viên đối soát. Chỉ có khi quản trị viên mở trang — đừng hứa với mọi giảng viên.
 - **Cài đặt tài khoản** (`/me/settings`, "Cài đặt"): "Hướng dẫn sử dụng" với nút "Xem lại hướng dẫn", "Hồ sơ
   công khai" (Ảnh đại diện, tên hiển thị, email), công tắc "Ẩn khỏi bảng xếp hạng", "Quyền riêng tư", "Mật
   khẩu" (tối thiểu 8 ký tự).
