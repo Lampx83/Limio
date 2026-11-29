@@ -8,7 +8,8 @@ vi.mock("../../email/templates", async (orig) => ({
   sendTemplatedEmail,
 }));
 
-import { sendPlanExpiryReminders } from "../reminders";
+import { reminderCopy, sendPlanExpiryReminders } from "../reminders";
+import { lastCoveredDayVn, vnIsoDay } from "../coverage";
 import { makeOrg, makeTeacher, seedFlagsAndPlans } from "./planFixtures";
 
 const DAY = 24 * 3600_000;
@@ -25,10 +26,16 @@ afterEach(() => {
   else process.env.PLANS_ENABLED = oldEnv;
 });
 
-async function makeSub(planKey: string, where: { userId?: string; organizationId?: string }, startsAt: Date, endsAt: Date) {
+async function makeSub(
+  planKey: string,
+  where: { userId?: string; organizationId?: string },
+  startsAt: Date,
+  endsAt: Date,
+  source: "purchase" | "trial" = "purchase",
+) {
   const plan = await prisma.plan.findUniqueOrThrow({ where: { key: planKey } });
   return prisma.subscription.create({
-    data: { planId: plan.id, userId: where.userId ?? null, organizationId: where.organizationId ?? null, source: "purchase", startsAt, endsAt },
+    data: { planId: plan.id, userId: where.userId ?? null, organizationId: where.organizationId ?? null, source, startsAt, endsAt },
   });
 }
 
@@ -48,7 +55,47 @@ describe("sendPlanExpiryReminders", () => {
     expect(planMails()).toHaveLength(1);
     const ev = await reminderEvents(sub.id);
     expect(ev).toHaveLength(1);
-    expect(ev[0]!.eventKey).toBe(`plan.subscription.reminder:${sub.id}:14`);
+    expect(ev[0]!.eventKey).toBe(`plan.subscription.reminder:${sub.id}:${vnIsoDay(sub.endsAt)}:14`);
+    const v = planMails()[0]![0].variables;
+    expect(v.endsAt).toBe(lastCoveredDayVn(sub.endsAt));
+    expect(v.actionUrl).toMatch(/\/me\/goi$/);
+    expect(v.orgName).toBe("");
+    expect(v.headline).toBe("Gói Pro của thầy/cô còn 10 ngày");
+    expect(v.renewText).toContain("cộng tiếp sau ngày hết hạn hiện tại");
+  });
+
+  it("đã nhắc, gia hạn cùng dòng, tới 14 ngày trước ngày hết mới ⇒ nhắc lại", async () => {
+    const t = await makeTeacher();
+    const now = new Date();
+    const sub = await makeSub("pro", { userId: t }, new Date(now.getTime() - 20 * DAY), new Date(now.getTime() + 10 * DAY));
+    expect((await sendPlanExpiryReminders(prisma, now)).sent).toBe(1);
+    // Gia hạn (applyPlanPurchase kéo dài cùng dòng): ngày hết lùi 30 ngày.
+    const newEnd = new Date(sub.endsAt.getTime() + 30 * DAY);
+    await prisma.subscription.update({ where: { id: sub.id }, data: { endsAt: newEnd } });
+    expect((await sendPlanExpiryReminders(prisma, now)).sent).toBe(0);
+    const later = new Date(newEnd.getTime() - 13 * DAY);
+    expect((await sendPlanExpiryReminders(prisma, later)).sent).toBe(1);
+    expect(planMails()).toHaveLength(2);
+    const keys = (await reminderEvents(sub.id)).map((e) => e.eventKey).sort();
+    expect(keys).toEqual(
+      [
+        `plan.subscription.reminder:${sub.id}:${vnIsoDay(sub.endsAt)}:14`,
+        `plan.subscription.reminder:${sub.id}:${vnIsoDay(newEnd)}:14`,
+      ].sort(),
+    );
+  });
+
+  it("dùng thử ⇒ không nói gia hạn, tiêu đề nói thời gian dùng thử", async () => {
+    const t = await makeTeacher();
+    const now = new Date();
+    await makeSub("pro", { userId: t }, new Date(now.getTime() - 20 * DAY), new Date(now.getTime() + 10 * DAY), "trial");
+    await sendPlanExpiryReminders(prisma, now);
+    const v = planMails()[0]![0].variables;
+    expect(v.headline).toBe("Thời gian dùng thử Limio của thầy/cô còn 10 ngày");
+    expect(v.renewText).toBe(
+      "Thầy/cô có thể chọn gói tại trang Gói tài khoản; gói mua bây giờ sẽ bắt đầu ngay khi hết dùng thử.",
+    );
+    expect(String(v.renewText)).not.toContain("gia hạn");
   });
 
   it("còn 3 ngày ⇒ email mốc 3", async () => {
@@ -57,7 +104,7 @@ describe("sendPlanExpiryReminders", () => {
     const sub = await makeSub("pro", { userId: t }, new Date(now.getTime() - 20 * DAY), new Date(now.getTime() + 2 * DAY));
     await sendPlanExpiryReminders(prisma, now);
     expect(planMails()).toHaveLength(1);
-    expect((await reminderEvents(sub.id))[0]!.eventKey).toBe(`plan.subscription.reminder:${sub.id}:3`);
+    expect((await reminderEvents(sub.id))[0]!.eventKey).toBe(`plan.subscription.reminder:${sub.id}:${vnIsoDay(sub.endsAt)}:3`);
   });
 
   it("đã mua gói nối tiếp ⇒ không nhắc dòng cũ", async () => {
@@ -78,7 +125,11 @@ describe("sendPlanExpiryReminders", () => {
     const sub = await makeSub("pro", { organizationId: org.id }, new Date(now.getTime() - 20 * DAY), new Date(now.getTime() + 8 * DAY));
     expect((await sendPlanExpiryReminders(prisma, now)).sent).toBe(2);
     expect(planMails()).toHaveLength(2);
-    expect(planMails()[0]![0].variables.renewText).toContain("liên hệ Limio");
+    const v = planMails()[0]![0].variables;
+    expect(v.renewText).toBe(`Thầy/cô liên hệ Limio để gia hạn gói của tổ chức ${org.name}.`);
+    expect(v.orgName).toBe(org.name);
+    expect(v.actionUrl).toBe("");
+    expect(v.headline).toBe(`Gói Pro của tổ chức ${org.name} còn 8 ngày`);
     expect(await reminderEvents(sub.id)).toHaveLength(1);
   });
 
@@ -95,5 +146,39 @@ describe("sendPlanExpiryReminders", () => {
     delete process.env.PLANS_ENABLED;
     expect(await sendPlanExpiryReminders(prisma, new Date())).toEqual({ sent: 0, skipped: true });
     expect(planMails()).toHaveLength(0);
+  });
+});
+
+describe("mẫu plan.expiring (fallback)", () => {
+  it("gói cá nhân có nút tới trang gói; gói tổ chức không có nút, có tên tổ chức", async () => {
+    const { renderTemplate } = await vi.importActual<typeof import("../../email/templates")>("../../email/templates");
+    const own = await renderTemplate({
+      key: "plan.expiring",
+      variables: { headline: "Gói Pro của thầy/cô còn 14 ngày", planName: "Pro", orgName: "", daysLeft: 14, endsAt: "12/12/2026", renewText: "x", actionUrl: "https://limio.vn/me/goi" },
+    });
+    expect(own.subject).toBe("Gói Pro của thầy/cô còn 14 ngày");
+    expect(own.html).toMatch(/<a [^>]*href="https:\/\/limio.vn\/me\/goi"/);
+    expect(own.text).toContain("đến hết ngày 12/12/2026");
+    expect(own.text).toContain("gói Miễn phí");
+    expect(own.text).not.toContain("Free");
+    const org = await renderTemplate({
+      key: "plan.expiring",
+      variables: { headline: "h", planName: "Pro", orgName: "Trường A", daysLeft: 3, endsAt: "12/12/2026", renewText: "y", actionUrl: "" },
+    });
+    expect(org.html).toContain("Trường A");
+    expect(org.html).not.toContain("/me/goi");
+    expect(org.text).not.toContain("Mở trang Gói tài khoản");
+  });
+});
+
+describe("reminderCopy", () => {
+  it("gói cá nhân do admin gán ⇒ không hứa gia hạn", () => {
+    const c = reminderCopy({ planName: "Pro", daysLeft: 3, isTrial: false, isPurchase: false, orgName: null });
+    expect(c.renewText).not.toContain("gia hạn");
+  });
+  it("dùng thử của tổ chức ⇒ liên hệ Limio, không gia hạn", () => {
+    const c = reminderCopy({ planName: "Pro", daysLeft: 3, isTrial: true, isPurchase: false, orgName: "Trường A" });
+    expect(c.headline).toBe("Thời gian dùng thử Limio của tổ chức Trường A còn 3 ngày");
+    expect(c.renewText).toBe("Thầy/cô liên hệ Limio để chọn gói cho tổ chức Trường A.");
   });
 });

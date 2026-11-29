@@ -1,5 +1,6 @@
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { sendTemplatedEmail } from "../email/templates";
+import { lastCoveredDayVn } from "../plans/coverage";
 
 /**
  * Email sau khi người mua có quyền học (docs/tieu-chi/email-xac-nhan-don-hang.md):
@@ -64,9 +65,11 @@ export async function sendOrderConfirmationEmail(orderId: string, baseUrl: strin
       const sub = await db.subscription.findFirst({
         where: { userId: order.userId, planId: order.planPrice.plan.id, source: "purchase", cancelledAt: null },
         orderBy: { endsAt: "desc" },
-        select: { startsAt: true, endsAt: true },
+        select: { startsAt: true, endsAt: true, orderId: true },
       });
       if (!sub) return;
+      // Dòng này do đơn khác tạo ⇒ đơn này gia hạn nó: chỉ nói gia hạn đến ngày nào, không nói ngày bắt đầu.
+      const extended = sub.orderId !== order.id;
       await sendTemplatedEmail({
         key: "plan.purchase_confirmation",
         to: order.user.email,
@@ -74,8 +77,9 @@ export async function sendOrderConfirmationEmail(orderId: string, baseUrl: strin
           planName: order.planPrice.plan.name,
           periodLabel: order.planPrice.period === "year" ? "1 năm" : "1 tháng",
           amount: formatOrderAmount(order.amountCents, order.currency),
-          startsAt: dateTimeVn(sub.startsAt),
-          endsAt: dateTimeVn(sub.endsAt),
+          startsAt: extended ? "" : dateTimeVn(sub.startsAt),
+          endsAt: `hết ngày ${lastCoveredDayVn(sub.endsAt)}`,
+          extendedUntil: extended ? `hết ngày ${lastCoveredDayVn(sub.endsAt)}` : "",
           actionUrl: url(baseUrl, "/me/goi"),
         },
       });

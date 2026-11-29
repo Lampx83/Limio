@@ -232,21 +232,24 @@ const FALLBACKS: Record<string, { subject: string; bodyHtml: string; bodyText: s
   <tr><td>Gói</td><td>{{planName}}</td></tr>
   <tr><td>Thời hạn</td><td>{{periodLabel}}</td></tr>
   <tr><td>Số tiền</td><td>{{amount}}</td></tr>
-  <tr><td>Bắt đầu</td><td>{{startsAt}}</td></tr>
-  <tr><td>Hết hạn</td><td>{{endsAt}}</td></tr>
-</table>
+{{#if extendedUntil}}  <tr><td>Gia hạn đến</td><td>{{extendedUntil}}</td></tr>
+{{else}}  <tr><td>Bắt đầu</td><td>{{startsAt}}</td></tr>
+  <tr><td>Dùng đến</td><td>{{endsAt}}</td></tr>
+{{/if}}</table>
 <a class="button" href="{{actionUrl}}">Xem gói của tôi</a>
 <div class="linkbox">{{actionUrl}}</div>
 <p class="small">Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.</p>`,
-    bodyText: `Limio đã nhận được thanh toán và mở gói {{planName}} cho tài khoản của thầy/cô.\n\nGói: {{planName}}\nThời hạn: {{periodLabel}}\nSố tiền: {{amount}}\nBắt đầu: {{startsAt}}\nHết hạn: {{endsAt}}\n\nXem gói của tôi: {{actionUrl}}\n\nHãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.`,
+    bodyText: `Limio đã nhận được thanh toán và mở gói {{planName}} cho tài khoản của thầy/cô.\n\nGói: {{planName}}\nThời hạn: {{periodLabel}}\nSố tiền: {{amount}}\n{{#if extendedUntil}}Gia hạn đến: {{extendedUntil}}{{else}}Bắt đầu: {{startsAt}}\nDùng đến: {{endsAt}}{{/if}}\n\nXem gói của tôi: {{actionUrl}}\n\nHãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.`,
   },
   "plan.expiring": {
-    subject: "Gói {{planName}} của thầy/cô còn {{daysLeft}} ngày",
-    bodyHtml: `<h1>Gói {{planName}} sắp hết hạn</h1>
-<p>Gói <strong>{{planName}}</strong> trên Limio còn <strong>{{daysLeft}} ngày</strong> và hết hạn vào {{endsAt}}.</p>
+    subject: "{{#if headline}}{{headline}}{{else}}Gói tài khoản Limio sắp hết hạn{{/if}}",
+    bodyHtml: `<h1>{{#if headline}}{{headline}}{{else}}Gói tài khoản Limio sắp hết hạn{{/if}}</h1>
+<p>Gói <strong>{{planName}}</strong>{{#if orgName}} của tổ chức <strong>{{orgName}}</strong>{{/if}} trên Limio còn <strong>{{daysLeft}} ngày</strong>, dùng được đến hết ngày {{endsAt}}.</p>
 <p>{{renewText}}</p>
-<p class="small">Hết hạn, tài khoản trở về gói Free; nội dung đã tạo vẫn được giữ nguyên.</p>`,
-    bodyText: `Gói {{planName}} trên Limio còn {{daysLeft}} ngày và hết hạn vào {{endsAt}}.\n\n{{renewText}}\n\nHết hạn, tài khoản trở về gói Free; nội dung đã tạo vẫn được giữ nguyên.`,
+{{#if actionUrl}}<a class="button" href="{{actionUrl}}">Mở trang Gói tài khoản</a>
+<div class="linkbox">{{actionUrl}}</div>{{/if}}
+<p class="small">Hết hạn, tài khoản trở về gói Miễn phí; nội dung đã tạo vẫn được giữ nguyên.</p>`,
+    bodyText: `Gói {{planName}}{{#if orgName}} của tổ chức {{orgName}}{{/if}} trên Limio còn {{daysLeft}} ngày, dùng được đến hết ngày {{endsAt}}.\n\n{{renewText}}\n{{#if actionUrl}}\nMở trang Gói tài khoản: {{actionUrl}}\n{{/if}}\nHết hạn, tài khoản trở về gói Miễn phí; nội dung đã tạo vẫn được giữ nguyên.`,
   },
   "course.activated": {
     subject: "Đã kích hoạt: {{itemTitle}}",

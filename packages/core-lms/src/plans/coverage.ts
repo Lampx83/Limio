@@ -55,3 +55,22 @@ export function coverageEnd(subs: { startsAt: Date; endsAt: Date }[], now: Date)
   }
   return new Date(end);
 }
+
+/** Ngày giờ VN dạng `YYYY-MM-DD` của một mốc (dùng làm khoá, không để hiện). */
+export function vnIsoDay(d: Date): string {
+  return new Date(d.getTime() + VN_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/**
+ * Ngày cuối còn dùng được của một gói, dạng `dd/mm/yyyy` giờ VN. `endsAt` là mốc loại trừ
+ * (gói hết lúc 00:00 ngày 01/03 thì ngày dùng cuối là 28/02), nên lấy `endsAt − 1 ms`.
+ * Hiện kèm "đến hết ngày …".
+ */
+export function lastCoveredDayVn(endsAt: Date): string {
+  return new Intl.DateTimeFormat("vi-VN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "Asia/Ho_Chi_Minh",
+  }).format(new Date(endsAt.getTime() - 1));
+}

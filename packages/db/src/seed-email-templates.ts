@@ -496,13 +496,14 @@ Hãy giữ email này làm biên nhận. Cần hỗ trợ, bạn chỉ cần tr�
     bodyHtml: [
       h.title("Cảm ơn thầy/cô đã nâng cấp gói!"),
       h.p("Limio đã nhận được thanh toán và mở gói <strong>{{planName}}</strong> cho tài khoản của thầy/cô."),
-      h.facts([
-        ["Gói", "{{planName}}"],
-        ["Thời hạn", "{{periodLabel}}"],
-        ["Số tiền", "{{amount}}"],
-        ["Bắt đầu", "{{startsAt}}"],
-        ["Hết hạn", "{{endsAt}}"],
-      ]),
+      `<table class="facts">
+  <tr><td>Gói</td><td>{{planName}}</td></tr>
+  <tr><td>Thời hạn</td><td>{{periodLabel}}</td></tr>
+  <tr><td>Số tiền</td><td>{{amount}}</td></tr>
+{{#if extendedUntil}}  <tr><td>Gia hạn đến</td><td>{{extendedUntil}}</td></tr>
+{{else}}  <tr><td>Bắt đầu</td><td>{{startsAt}}</td></tr>
+  <tr><td>Dùng đến</td><td>{{endsAt}}</td></tr>
+{{/if}}</table>`,
       h.button("actionUrl", "Xem gói của tôi"),
       h.linkFallback("actionUrl"),
       h.small("Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này."),
@@ -512,8 +513,8 @@ Hãy giữ email này làm biên nhận. Cần hỗ trợ, bạn chỉ cần tr�
 Gói: {{planName}}
 Thời hạn: {{periodLabel}}
 Số tiền: {{amount}}
-Bắt đầu: {{startsAt}}
-Hết hạn: {{endsAt}}
+{{#if extendedUntil}}Gia hạn đến: {{extendedUntil}}{{else}}Bắt đầu: {{startsAt}}
+Dùng đến: {{endsAt}}{{/if}}
 
 Xem gói của tôi: {{actionUrl}}
 
@@ -522,33 +523,44 @@ Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cầ
       { name: "planName", label: "Tên gói", example: "Pro", required: true },
       { name: "periodLabel", label: "Thời hạn đã mua", example: "1 năm", required: true },
       { name: "amount", label: "Số tiền", example: "990.000 ₫", required: true },
-      { name: "startsAt", label: "Ngày bắt đầu", example: "29/11/2026 10:00", required: true },
-      { name: "endsAt", label: "Ngày hết hạn", example: "29/11/2027 10:00", required: true },
+      { name: "startsAt", label: "Ngày bắt đầu (trống khi gia hạn)", example: "10:00 29/11/2026", required: false },
+      { name: "endsAt", label: "Ngày dùng cuối", example: "hết ngày 29/11/2027", required: true },
+      { name: "extendedUntil", label: "Gia hạn đến (chỉ có khi gia hạn)", example: "hết ngày 29/12/2027", required: false },
       { name: "actionUrl", label: "Link trang gói", example: "https://limio.vn/me/goi", required: true },
     ],
   },
   {
     key: "plan.expiring",
     name: "Nhắc gói tài khoản sắp hết hạn",
-    description: "Gửi 14 và 3 ngày trước khi gói tài khoản hết hạn (gói cá nhân gửi chủ gói, gói tổ chức gửi quản trị tổ chức).",
+    description:
+      "Gửi 14 và 3 ngày trước khi gói tài khoản hết hạn (gói cá nhân gửi chủ gói, gói tổ chức gửi quản trị tổ chức). Gói tổ chức để trống actionUrl nên không có nút mua.",
     category: "course",
-    subject: "Gói {{planName}} của thầy/cô còn {{daysLeft}} ngày",
+    subject: "{{#if headline}}{{headline}}{{else}}Gói tài khoản Limio sắp hết hạn{{/if}}",
     bodyHtml: [
-      h.title("Gói {{planName}} sắp hết hạn"),
-      h.p("Gói <strong>{{planName}}</strong> trên Limio còn <strong>{{daysLeft}} ngày</strong> và hết hạn vào {{endsAt}}."),
+      h.title("{{#if headline}}{{headline}}{{else}}Gói tài khoản Limio sắp hết hạn{{/if}}"),
+      h.p(
+        "Gói <strong>{{planName}}</strong>{{#if orgName}} của tổ chức <strong>{{orgName}}</strong>{{/if}} trên Limio còn <strong>{{daysLeft}} ngày</strong>, dùng được đến hết ngày {{endsAt}}.",
+      ),
       h.p("{{renewText}}"),
-      h.small("Hết hạn, tài khoản trở về gói Free; nội dung đã tạo vẫn được giữ nguyên."),
+      `{{#if actionUrl}}${h.button("actionUrl", "Mở trang Gói tài khoản")}`,
+      `${h.linkFallback("actionUrl")}{{/if}}`,
+      h.small("Hết hạn, tài khoản trở về gói Miễn phí; nội dung đã tạo vẫn được giữ nguyên."),
     ].join("\n"),
-    bodyText: `Gói {{planName}} trên Limio còn {{daysLeft}} ngày và hết hạn vào {{endsAt}}.
+    bodyText: `Gói {{planName}}{{#if orgName}} của tổ chức {{orgName}}{{/if}} trên Limio còn {{daysLeft}} ngày, dùng được đến hết ngày {{endsAt}}.
 
 {{renewText}}
-
-Hết hạn, tài khoản trở về gói Free; nội dung đã tạo vẫn được giữ nguyên.`,
+{{#if actionUrl}}
+Mở trang Gói tài khoản: {{actionUrl}}
+{{/if}}
+Hết hạn, tài khoản trở về gói Miễn phí; nội dung đã tạo vẫn được giữ nguyên.`,
     variables: [
+      { name: "headline", label: "Tiêu đề (tên gói hoặc dùng thử, số ngày)", example: "Gói Pro của thầy/cô còn 14 ngày", required: true },
       { name: "planName", label: "Tên gói", example: "Pro", required: true },
+      { name: "orgName", label: "Tên tổ chức (trống với gói cá nhân)", example: "Trường THPT A", required: false },
       { name: "daysLeft", label: "Số ngày còn lại", example: "14", required: true },
-      { name: "endsAt", label: "Ngày hết hạn", example: "13/12/2026", required: true },
-      { name: "renewText", label: "Câu hướng dẫn gia hạn", example: "Thầy/cô gia hạn tại: https://limio.vn/me/goi", required: true },
+      { name: "endsAt", label: "Ngày dùng cuối", example: "12/12/2026", required: true },
+      { name: "renewText", label: "Câu hướng dẫn gia hạn", example: "Thầy/cô có thể gia hạn tại trang Gói tài khoản; thời gian gia hạn được cộng tiếp sau ngày hết hạn hiện tại.", required: true },
+      { name: "actionUrl", label: "Link trang gói (trống với gói tổ chức)", example: "https://limio.vn/me/goi", required: false },
     ],
   },
   {

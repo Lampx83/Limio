@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addVnMonths, coverageEnd } from "../coverage";
+import { addVnMonths, coverageEnd, lastCoveredDayVn, vnIsoDay } from "../coverage";
 
 const at = (iso: string) => new Date(iso);
 
@@ -50,5 +50,19 @@ describe("coverageEnd", () => {
     expect(coverageEnd([{ startsAt: mar1, endsAt: apr1 }], now)).toBeNull();
     // endsAt là mốc mở: hết đúng lúc `now` thì không phủ.
     expect(coverageEnd([{ startsAt: jan1, endsAt: now }], now)).toBeNull();
+  });
+});
+
+describe("ngày hiện cho người dùng", () => {
+  it("hết lúc 00:00 giờ VN ⇒ ngày dùng cuối là hôm trước", () => {
+    // 01/03/2027 00:00 giờ VN = 28/02/2027 17:00Z
+    const end = new Date("2027-02-28T17:00:00Z");
+    expect(lastCoveredDayVn(end)).toBe("28/02/2027");
+    expect(vnIsoDay(end)).toBe("2027-03-01");
+  });
+  it("hết giữa ngày ⇒ chính ngày đó", () => {
+    const end = new Date("2026-12-29T03:00:00Z"); // 10:00 29/12 giờ VN
+    expect(lastCoveredDayVn(end)).toBe("29/12/2026");
+    expect(vnIsoDay(end)).toBe("2026-12-29");
   });
 });
