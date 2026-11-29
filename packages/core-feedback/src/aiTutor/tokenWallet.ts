@@ -307,7 +307,8 @@ export async function chargeTokens(
  * Trả về false nếu đơn này đã được cộng rồi — unique (userId, kind, refType,
  * refId) là thứ chặn, chứ không phải một lần đọc trước đó: hai admin bấm xác
  * nhận cùng lúc thì chỉ một dòng vào được sổ, cái còn lại nhận unique violation
- * và trả về false. Kiểm bằng cách đọc trước rồi ghi sau sẽ để lọt cả hai.
+ * và trả về false. Lần đọc trước trong creditPurchasedTokensInTx chỉ để đi
+ * nhanh; một mình nó sẽ để lọt cả hai, nên chốt chặn vẫn là unique.
  */
 export async function creditPurchasedTokens(
   userId: string,
@@ -319,22 +320,9 @@ export async function creditPurchasedTokens(
   // Đảm bảo có hàng ví để increment — người chưa từng gọi AI thì chưa có.
   await ensureMonthlyGrant(userId, db);
   try {
-    await db.$transaction([
-      db.aiTokenLedger.create({
-        data: {
-          userId,
-          kind: "purchase",
-          amount: tokens,
-          refType: "order",
-          refId: orderId,
-        },
-      }),
-      db.aiTokenBalance.update({
-        where: { userId },
-        data: { purchased: { increment: tokens } },
-      }),
-    ]);
-    return true;
+    return await db.$transaction((tx) =>
+      creditPurchasedTokensInTx(tx, userId, tokens, orderId),
+    );
   } catch (e) {
     if (isUniqueViolation(e)) return false;
     throw e;

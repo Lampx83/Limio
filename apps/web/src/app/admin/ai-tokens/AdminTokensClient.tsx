@@ -26,6 +26,8 @@ const PROVIDER_LABEL: Record<string, string> = {
 };
 const TABS = [
   { key: "pending", label: "Chờ xác nhận" },
+  // Đơn SePay bỏ dở hoặc chờ IPN; xác nhận tay khi tiền đã về mà IPN lỗi.
+  { key: "gateway_pending", label: "SePay chưa thanh toán" },
   { key: "paid", label: "Đã cộng" },
   { key: "cancelled", label: "Đã huỷ" },
   { key: "all", label: "Tất cả" },

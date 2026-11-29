@@ -40,6 +40,11 @@ const CODE_LENGTH = 6;
 // thống, nhưng mỗi cái là một dòng admin phải nhìn khi đối soát.
 export const MAX_PENDING_ORDERS = 3;
 
+// Đơn cổng bỏ dở: không chặn người mua (mỗi lần bấm là một mã hoá đơn mới, cổng
+// đòi mã duy nhất), nhưng chỉ giữ tối đa 10 đơn chờ mỗi người; đơn cũ hơn bị huỷ.
+// Huỷ là an toàn: tiền về cho đơn đã huỷ thì IPN vẫn cộng.
+export const MAX_PENDING_GATEWAY_ORDERS = 10;
+
 function randomCode(): string {
   let out = "LM";
   const bytes = new Uint8Array(CODE_LENGTH);
@@ -93,7 +98,7 @@ export async function createTokenOrder(
   // mà người ta đã cầm đi chuyển khoản.
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
-      return await db.aiTokenOrder.create({
+      const order = await db.aiTokenOrder.create({
         data: {
           userId,
           packageId: pkg.id,
@@ -104,6 +109,8 @@ export async function createTokenOrder(
         },
         include: { package: { select: { name: true } } },
       });
+      if (provider === "sepay_pg") await trimPendingGatewayOrders(userId, db);
+      return order;
     } catch (e) {
       // Trùng mã: cực hiếm (32^6), nhưng bốc lại rẻ hơn là để đơn hỏng.
       if (
@@ -116,6 +123,20 @@ export async function createTokenOrder(
     }
   }
   throw new TokenOrderError("order_not_found", "code_collision");
+}
+
+async function trimPendingGatewayOrders(userId: string, db: PrismaClient) {
+  const stale = await db.aiTokenOrder.findMany({
+    where: { userId, provider: "sepay_pg", status: "pending" },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    skip: MAX_PENDING_GATEWAY_ORDERS,
+    select: { id: true },
+  });
+  if (stale.length === 0) return;
+  await db.aiTokenOrder.updateMany({
+    where: { id: { in: stale.map((o) => o.id) }, status: "pending" },
+    data: { status: "cancelled", note: "Tự huỷ: quá nhiều đơn SePay chưa thanh toán" },
+  });
 }
 
 /**
@@ -142,9 +163,10 @@ export async function confirmTokenOrder(
     db,
   );
   // Cập nhật đơn SAU khi cộng: nếu cộng hỏng giữa chừng, đơn còn `pending` để
-  // admin thấy và bấm lại — an toàn vì lần cộng thứ hai không nhân đôi.
-  await db.aiTokenOrder.update({
-    where: { id: order.id },
+  // admin thấy và bấm lại — an toàn vì lần cộng thứ hai không nhân đôi. Đơn đã
+  // `paid` (IPN cổng, hay admin khác) giữ nguyên dấu xác nhận ban đầu.
+  await db.aiTokenOrder.updateMany({
+    where: { id: order.id, status: { not: "paid" } },
     data: {
       status: "paid",
       confirmedBy: adminUserId,
@@ -245,12 +267,21 @@ export async function cancelTokenOrder(
   });
 }
 
+/**
+ * Tab "Chờ xác nhận" mặc định chỉ có đơn chuyển khoản: đơn SePay còn chờ phần lớn
+ * là đơn bỏ dở, không phải việc của admin (xem riêng bằng `provider: "sepay_pg"`).
+ */
 export async function listOrdersForAdmin(
   status: "pending" | "paid" | "cancelled" | "all",
   db: PrismaClient = prisma,
+  opts: { provider?: TokenOrderProvider | "all" } = {},
 ) {
+  const provider = opts.provider ?? (status === "pending" ? "bank_transfer" : "all");
   return db.aiTokenOrder.findMany({
-    where: status === "all" ? {} : { status },
+    where: {
+      ...(status === "all" ? {} : { status }),
+      ...(provider === "all" ? {} : { provider }),
+    },
     orderBy: { createdAt: "desc" },
     take: 100,
     include: {

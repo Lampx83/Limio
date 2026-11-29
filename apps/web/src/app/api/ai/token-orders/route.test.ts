@@ -81,11 +81,14 @@ describe("POST /api/ai/token-orders — provider sepay_pg", () => {
     expect((await POST(post({ packageId: "pk1", provider: "sepay_pg" }))).status).toBe(401);
   });
 
-  it("trang token đang khoá → 404, không tạo đơn", async () => {
+  it("trang token đang khoá → 404 cho cả cổng lẫn chuyển khoản, không tạo đơn", async () => {
     h.getAiTokensPageLocked.mockResolvedValue(true);
-    const { POST } = await import("./route");
+    const { POST, GET } = await import("./route");
     expect((await POST(post({ packageId: "pk1", provider: "sepay_pg" }))).status).toBe(404);
+    expect((await POST(post({ packageId: "pk1" }))).status).toBe(404);
+    expect((await GET()).status).toBe(404);
     expect(h.createSepayPgTokenPayment).not.toHaveBeenCalled();
+    expect(h.createTokenOrder).not.toHaveBeenCalled();
   });
 
   it("cổng chưa cấu hình → 503", async () => {

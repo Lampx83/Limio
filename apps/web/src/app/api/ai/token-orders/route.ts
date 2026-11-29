@@ -27,11 +27,15 @@ async function bankInfo() {
   return { bankName, accountNumber, accountName };
 }
 
+/** Trang token đang khoá thì mọi đường mua đều như không tồn tại (cùng luật với trang /me/ai-tokens). */
+const notFound = () => NextResponse.json({ error: "not_found" }, { status: 404 });
+
 export async function GET() {
   const userId = await requireUserId();
   if (!userId) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
+  if (await getAiTokensPageLocked()) return notFound();
   return NextResponse.json({
     orders: await listUserOrders(userId),
     bank: await bankInfo(),
@@ -45,6 +49,7 @@ export async function POST(req: Request) {
   if (!userId) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
+  if (await getAiTokensPageLocked()) return notFound();
   const body = (await readJson(req)) as { packageId?: string; provider?: string } | null;
   if (!body?.packageId) {
     return NextResponse.json({ error: "validation_failed" }, { status: 400 });
@@ -69,9 +74,6 @@ export async function POST(req: Request) {
  * SePay. Token chỉ do IPN cộng.
  */
 async function checkoutViaGateway(userId: string, packageId: string) {
-  if (await getAiTokensPageLocked()) {
-    return NextResponse.json({ error: "not_found" }, { status: 404 });
-  }
   try {
     const checkout = await createSepayPgTokenPayment({ userId, packageId, origin: SITE_URL });
     return NextResponse.json({ checkout });
