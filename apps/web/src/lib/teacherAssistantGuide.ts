@@ -497,11 +497,23 @@ export const GUIDES: readonly GuideEntry[] = [
       `Một bạn đọc báo đã chuyển khoản nhầm hai lần; thầy/cô hoàn một khoản ở ngân hàng rồi vào "Đơn hàng và hoàn tiền", tìm theo mã đơn bạn ấy gửi và xác nhận hoàn để đóng quyền học của đơn thừa.`,
     ],
   },
+  {
+    id: "plans",
+    title: "Gói tài khoản: xem gói, hạn mức, mua và gia hạn",
+    keywords: ["gói", "gói tài khoản", "nâng cấp", "nâng cấp gói", "hạn mức", "dung lượng", "lượt vấn đáp", "gia hạn", "dùng thử", "hết hạn", "mua gói", "thanh toán", "gói pro"],
+    destinationIds: ["plans"],
+    body: `Trang "Gói tài khoản" nằm trong menu "Phân tích và Báo cáo" (chỉ hiện khi Limio đã bật tầng gói). Trang có ba phần: "Gói đang dùng" (tên gói, gói cá nhân hay do tổ chức cung cấp, ngày hết hạn; chưa có gói thì là "Miễn phí"), "Mức đã dùng tháng này" (đã dùng trên hạn mức của "Vấn đáp AI" theo lượt và "Dung lượng" theo MB) và "So sánh các gói" (mỗi gói một thẻ, gói đang dùng ghi "Đang dùng"; hạn mức từng gói xem ngay trên thẻ vì Limio có thể điều chỉnh). Muốn mua, thầy/cô bấm nút ở thẻ gói, ghi kèm giá, theo kỳ 1 tháng hoặc 1 năm; đã có gói đó thì nút là gia hạn. Bấm xong trang chuyển sang cổng thanh toán SePay; trả xong quay lại trang, gói mới hiện sau vài giây (chưa thấy thì tải lại trang). Nếu trang ghi "Thanh toán trực tuyến chưa mở", thầy/cô liên hệ Limio. Đang dùng thử thì gói mua bây giờ bắt đầu khi hết dùng thử, nên không mất ngày dùng thử; gia hạn thì cộng thêm một kỳ vào ngày hết hạn cũ. Khi chạm hạn mức, thông báo cho biết đã dùng bao nhiêu; gói cá nhân có nút "Nâng cấp gói" dẫn tới trang này, gói do tổ chức cung cấp thì thầy/cô liên hệ quản trị viên của tổ chức. Gói sắp hết hạn (14 ngày cuối) thì đầu trang có thanh báo kèm liên kết "Xem gói", và Limio gửi email nhắc trước 14 ngày và 3 ngày. Limio chưa tự động gia hạn: mỗi kỳ thầy/cô tự bấm gia hạn.`,
+    useCases: [
+      `Thầy/cô đang gần hết lượt vấn đáp AI trong tháng và muốn biết đã dùng bao nhiêu, rồi quyết định có nâng cấp gói hay không.`,
+      `Thầy/cô nhận email nhắc gói sắp hết hạn và muốn gia hạn thêm một năm trước khi hết, mà vẫn giữ nguyên ngày hết hạn cũ để không mất thời gian còn lại.`,
+      `Thầy/cô đang dùng thử và muốn mua gói Pro sớm; trang sẽ cho biết gói mua bây giờ chỉ bắt đầu tính khi hết dùng thử.`,
+    ],
+  },
 ];
 
 /** Những điều Limio CHƯA có, để trợ lý không hứa nhầm. Luôn đưa vào prompt (ngắn). */
 export const ASSISTANT_LIMITS =
-  "Limio chưa có: gửi thông báo cho cả lớp; chuyển bài tập sang bài học khác (tạo lại ở bài đúng rồi xoá bài cũ); đính kèm tệp làm rubric (chỉ dán chữ); kéo thả để đổi thứ tự chương (đổi bằng ô Order); bảng tiêu chí chấm nhiều cột và hàng cho bài tập, đề thi hay vấn đáp (rubric ở đó chỉ là một ô văn bản tự do, nhưng AI có đọc nó khi gợi ý điểm; riêng nhiệm vụ Đấu trường chấm chéo có bảng tiêu chí); cài đặt XP hoặc huy hiệu cho giảng viên (chỉ có điểm XP trong Đấu trường); Thư viện mẫu, Template và Soạn kịch bản của Limio-Live (đang phát triển); chức năng đợt thi (chỉ có ca thi và phòng thi); giáo viên check-in; trung tâm tự đóng gói giáo án của mình thành giáo trình dùng lại (giáo trình dựng sẵn do quản trị Limio phát hành); giảng viên trung tâm đề nghị nghỉ hoặc đổi buổi, hay ghi chú riêng vào giáo án; báo cáo sau buổi dạy theo từng học viên; AI chấm ảnh, video hoặc PDF scan.";
+  "Limio chưa có: gửi thông báo cho cả lớp; chuyển bài tập sang bài học khác (tạo lại ở bài đúng rồi xoá bài cũ); đính kèm tệp làm rubric (chỉ dán chữ); kéo thả để đổi thứ tự chương (đổi bằng ô Order); bảng tiêu chí chấm nhiều cột và hàng cho bài tập, đề thi hay vấn đáp (rubric ở đó chỉ là một ô văn bản tự do, nhưng AI có đọc nó khi gợi ý điểm; riêng nhiệm vụ Đấu trường chấm chéo có bảng tiêu chí); cài đặt XP hoặc huy hiệu cho giảng viên (chỉ có điểm XP trong Đấu trường); Thư viện mẫu, Template và Soạn kịch bản của Limio-Live (đang phát triển); chức năng đợt thi (chỉ có ca thi và phòng thi); giáo viên check-in; trung tâm tự đóng gói giáo án của mình thành giáo trình dùng lại (giáo trình dựng sẵn do quản trị Limio phát hành); giảng viên trung tâm đề nghị nghỉ hoặc đổi buổi, hay ghi chú riêng vào giáo án; báo cáo sau buổi dạy theo từng học viên; AI chấm ảnh, video hoặc PDF scan; tự động gia hạn gói định kỳ (mỗi kỳ thầy/cô bấm gia hạn); hoàn tiền phần còn lại của gói cũ khi đổi gói; mua gói của tổ chức ở trang Gói tài khoản (gói tổ chức do Limio cấp, liên hệ Limio hoặc quản trị viên của tổ chức).";
 
 // ── Chọn mục liên quan ───────────────────────────────────────────────────────
 

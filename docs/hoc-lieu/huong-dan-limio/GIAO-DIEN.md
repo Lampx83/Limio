@@ -73,6 +73,7 @@ trường" (ẩn khi đang ở trang thi), chuông thông báo và nút tên tà
 6. **Đấu trường** → Đấu trường của tôi
 7. **Phân tích và Báo cáo**: Nắm kiến thức (và "Token AI" khi quản trị viên đã mở trang — mặc định bị
    khoá, trang trả 404 khi khoá)
+   Cùng nhóm còn mục **"Gói tài khoản"** (`/me/goi`), chỉ hiện khi Limio đã bật tầng gói (xem mục 19).
    *Không nhắc:* "Analytics và Báo cáo" chỉ dành cho nhà nghiên cứu.
 
 Menu người dùng: Tổng quan của tôi, Cài đặt tài khoản, Quản trị trường (OrgAdmin) (chỉ admin trường),
@@ -898,6 +899,16 @@ hạng (giao diện dùng "nhiệm vụ", không dùng "mission"). Đây là nơ
 - **Ai mở được:** giảng viên chủ khoá hoặc đồng giảng viên (chỉ các khoá có bán), quản trị trường và người được cấp quyền xem báo cáo của trường (mọi khoá gắn với trường). Chỉ quản trị viên nền tảng gắn được khoá vào trường, ở trang "Quản lý khoá học" của khu quản trị; giảng viên không tự gắn được. Lối vào: menu tài khoản "Báo cáo nhà xuất bản", và mục cùng tên ở thanh trái của trang quản trị trường.
 - **Cấp quyền xem:** quản trị trường vào "Thành viên trường", phần "Người xem báo cáo", nhập email rồi bấm "Cấp quyền xem báo cáo"; nút "Thu quyền" để thu lại. Người được cấp không sửa được khoá, không xem được danh sách học viên.
 - **Quản trị nhà xuất bản (tổ chức loại nhà xuất bản):** thanh trái trang quản trị có nhóm "Nhà xuất bản" với ba mục: **"Báo cáo nhà xuất bản"** (cùng báo cáo trên, chỉ các khoá của nhà xuất bản), **"Mã kích hoạt"** (chọn khoá rồi dùng đúng khối mã theo lô như giảng viên: "Tạo lô", xuất CSV, thu hồi) và **"Đơn hàng và hoàn tiền"**. Quản trị nhà xuất bản làm được các việc này cho mọi khoá của nhà mình mà không cần nhờ giảng viên chủ khoá, nhưng **không sửa được nội dung khoá** và **không thấy tên hay email người mua**. Trang đơn hàng chỉ hiện mã đơn, số tiền, cổng thanh toán, ngày trả; ô "Tìm theo mã đơn" tìm theo mã người mua đọc ra. Hệ thống **không chuyển tiền**: thầy/cô hoàn tiền cho người mua ở cổng thanh toán hoặc ngân hàng trước, rồi bấm "Hoàn tiền" ở dòng đơn và "Xác nhận đã hoàn" để đơn đổi sang "Đã hoàn" và quyền học của người mua đóng lại (nếu họ còn đơn hoặc mã kích hoạt khác cho khoá đó thì quyền vẫn giữ). Đơn Stripe hoàn trên Stripe thì tự cập nhật. Mỗi lần xác nhận đều được ghi nhật ký. Trường thường và trung tâm không có nhóm này.
+
+## 19. Gói tài khoản (mới 2026-11-29, `/me/goi`)
+
+- **Lối vào:** menu "Phân tích và Báo cáo" → "Gói tài khoản" (chỉ hiện khi Limio đã bật tầng gói). Cũng mở được từ nút **"Nâng cấp gói"** trong thông báo chạm hạn mức và từ liên kết **"Xem gói"** ở thanh báo sắp hết hạn.
+- **Trang "Gói tài khoản"** gồm ba phần: **"Gói đang dùng"** (tên gói, "Gói cá nhân" hoặc "Gói do ... cung cấp", ngày "Hết hạn: ...", và dòng "Gói ... bắt đầu từ ..." nếu đã mua nối tiếp; chưa có gói thì hiện "Miễn phí"); **"Mức đã dùng tháng này"** (thanh đã dùng/hạn mức của "Vấn đáp AI" theo lượt và "Dung lượng" theo MB, kèm liên kết "Xem ở trang Token AI"; gói tổ chức dùng quỹ chung nên có chú thích "(quỹ chung của ...)"); **"So sánh các gói"** (mỗi gói một thẻ: Miễn phí, Pro, Pro+; thẻ gói đang dùng ghi "Đang dùng"; các hàng hạn mức lấy theo cấu hình hiện hành của Limio nên có thể đổi).
+- **Mua và gia hạn:** mỗi thẻ có nút theo kỳ, ghi kèm giá, dạng **"Mua 1 tháng · ..."**, **"Mua 1 năm · ..."**; gói đang có thì nút đổi thành **"Gia hạn 1 tháng · ..."**, **"Gia hạn 1 năm · ..."**. Bấm nút để sang cổng thanh toán SePay, trả xong quay về trang kèm thông báo "Limio đã nhận thanh toán" (gói mới hiện sau vài giây, chưa thấy thì tải lại trang); huỷ giữa chừng thì hiện "Thanh toán chưa hoàn tất" và thử lại được. Khi cổng thanh toán chưa mở, trang ghi "Thanh toán trực tuyến chưa mở. Thầy/cô liên hệ Limio để nâng cấp." và không có nút mua.
+- **Dùng thử:** tài khoản đang trong thời gian dùng thử thấy dòng "Gói mua bây giờ sẽ bắt đầu khi hết dùng thử (ngày ...)": mua trong lúc dùng thử không mất ngày dùng thử, gói trả tiền bắt đầu tính từ ngày hết dùng thử. Gia hạn thì cộng thêm một tháng hoặc một năm vào ngày hết hạn cũ.
+- **Chạm hạn mức:** thông báo ghi đã dùng bao nhiêu trên hạn mức (lượt vấn đáp AI tháng này, dung lượng MB, hoặc hạn mức khác của gói). Gói cá nhân thì có nút **"Nâng cấp gói"**; gói do tổ chức cung cấp thì thông báo dặn liên hệ quản trị viên của tổ chức, không có nút.
+- **Sắp hết hạn:** trong 14 ngày cuối của gói (tính cả gói cá nhân lẫn gói tổ chức, miễn không còn gói nào nối tiếp), đầu trang hiện thanh vàng "Gói ... của thầy/cô còn n ngày." kèm liên kết **"Xem gói"**; Limio cũng gửi email nhắc vào mốc 14 ngày và 3 ngày trước ngày hết hạn.
+- **Chưa có:** tự động gia hạn định kỳ (mỗi kỳ thầy/cô bấm gia hạn); hoàn tiền phần còn lại khi đổi gói; mua gói của tổ chức ở trang này (gói tổ chức do Limio cấp, liên hệ Limio hoặc quản trị viên của tổ chức).
 
 ## Không được viết (chưa có hoặc chưa tới tay giảng viên)
 

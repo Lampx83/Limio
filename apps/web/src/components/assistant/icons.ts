@@ -3,6 +3,7 @@ import {
   Brush,
   CalendarCheck,
   Cloud,
+  Crown,
   FileText,
   FlaskConical,
   Gamepad2,
@@ -48,4 +49,5 @@ export const ASSISTANT_ICONS: Record<AssistantIcon, LucideIcon> = {
   tournament: Trophy,
   insight: Brain,
   learners: UserX,
+  plan: Crown,
 };
