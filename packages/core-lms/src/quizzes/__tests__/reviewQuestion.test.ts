@@ -20,7 +20,7 @@ async function fx(opts: { type?: "mcq" | "numerical" | "essay"; enroll?: boolean
   const q = await prisma.quizQuestion.create({
     data: {
       quizId: quiz.id, type, prompt: "Câu hỏi", explanation: "Vì sao đúng", orderIndex: 0,
-      extra: type === "numerical" ? { expected: 42, tolerance: 0.5, audioUrl: "/api/lesson-media/audio/x.mp3" } : null,
+      extra: type === "numerical" ? { expected: 42, tolerance: 0.5, audioUrl: "/api/lesson-media/audio/x.mp3" } : undefined,
     },
   });
   const a = await prisma.questionOption.create({ data: { questionId: q.id, label: "A", isCorrect: true, orderIndex: 0 } });
