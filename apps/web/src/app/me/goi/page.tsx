@@ -15,6 +15,7 @@ import { getSepayPgConfig } from "@/lib/sepayPg";
 import { formatDate } from "@/lib/datetime";
 import {
   buildComparisonRows,
+  lastDayText,
   meterPercent,
   meterText,
   sourceText,
@@ -32,7 +33,7 @@ export default async function GoiPage({
 }) {
   const session = await auth();
   const userId = session?.user?.id;
-  if (!userId) redirect("/signin?next=/me/goi");
+  if (!userId) redirect("/signin?callbackUrl=/me/goi");
   if (!plansEnabled()) notFound();
   if ((await getPlanSubjectKind(userId)) !== "teaching") notFound();
 
@@ -77,6 +78,7 @@ export default async function GoiPage({
   const rows = buildComparisonRows({
     plans,
     currentPlanKey: effective?.planKey ?? null,
+    currentPaidSortOrder: effective && !isTrial ? effective.sortOrder : null,
     purchasedPlanKeys,
     gatewayConfigured: gateway !== null,
   });
@@ -105,7 +107,7 @@ export default async function GoiPage({
           <>
             <p className="text-h2 mt-1">{effective.planName}</p>
             <p className="text-meta mt-1">{sourceText(effective.scope, orgName)}</p>
-            {endsAt && <p className="text-meta">Hết hạn: {formatDate(endsAt)}</p>}
+            {endsAt && <p className="text-meta">Dùng đến hết ngày {lastDayText(endsAt)}</p>}
           </>
         ) : (
           <p className="text-h2 mt-1">Miễn phí</p>
@@ -128,7 +130,7 @@ export default async function GoiPage({
               {q.source === "organization" && (
                 <p className="text-caption">(quỹ chung của {q.organizationName ?? orgName ?? "tổ chức"})</p>
               )}
-              <div className="mt-1 h-2 w-full overflow-hidden rounded bg-gray-200">
+              <div className="mt-1 h-2 w-full overflow-hidden rounded bg-gray-200 dark:bg-gray-700">
                 <div className="h-full bg-brand-600" style={{ width: `${meterPercent(q.used, q.limit)}%` }} />
               </div>
             </div>
@@ -144,7 +146,7 @@ export default async function GoiPage({
 
       <section className="mt-6">
         <h2 className="text-h3">So sánh các gói</h2>
-        {isTrial && <p className="text-meta mt-1">{trialNote(formatDate(TRIAL_ENDS_AT))}</p>}
+        {isTrial && <p className="text-meta mt-1">{trialNote(lastDayText(TRIAL_ENDS_AT))}</p>}
         {gateway === null && (
           <p className="text-meta mt-1">Thanh toán trực tuyến chưa mở. Thầy/cô liên hệ Limio để nâng cấp.</p>
         )}
@@ -153,6 +155,16 @@ export default async function GoiPage({
             <div key={r.key} className="card flex flex-col">
               <h3 className="text-h4">{r.name}</h3>
               {r.currentLabel && <p className="text-meta font-medium">{r.currentLabel}</p>}
+              {r.priceLines.length > 0 && r.buttons.length === 0 && (
+                <div className="mt-1">
+                  {r.priceLines.map((line) => (
+                    <p key={line} className="text-body font-medium">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              )}
+              {r.widerNote && <p className="text-meta mt-1">{r.widerNote}</p>}
               <dl className="mt-3 flex-1 space-y-2">
                 {r.limits.map((l) => (
                   <div key={l.key}>

@@ -1,9 +1,21 @@
 import { LIMIT_LABELS } from "@/lib/planAdminUi";
 import { formatPrice } from "@/lib/formatPrice";
+import { formatDate } from "@/lib/datetime";
 
 /** Hàm thuần dựng dữ liệu trang /me/goi (docs/tieu-chi/goi-tai-khoan.md). */
 
 export type PlanPeriodKey = "month" | "year";
+
+/** Khoá gói mặc định khi giảng viên không có thuê bao hiệu lực nào. */
+export const FREE_PLAN_KEY = "free";
+
+/**
+ * Ngày dùng cuối của gói (dd/mm/yyyy giờ VN). `endsAt` là mốc loại trừ: hết lúc 00:00 ngày 01/03
+ * thì ngày dùng cuối là 28/02, nên lấy `endsAt − 1 ms`. Hiện kèm "đến hết ngày …".
+ */
+export function lastDayText(endsAt: Date): string {
+  return formatDate(new Date(endsAt.getTime() - 1));
+}
 
 export interface PagePlan {
   key: string;
@@ -43,8 +55,14 @@ export interface ComparisonRow {
   /** "Đang dùng" khi là gói đứng tên, ngược lại null (chữ thường, không phải nhãn bo tròn). */
   currentLabel: string | null;
   limits: ComparisonLimit[];
+  /** Giá luôn hiện (kể cả khi cổng thanh toán chưa mở); nút mua chỉ có khi cổng đã cấu hình. */
+  priceLines: string[];
+  /** Gói đang dùng (không phải dùng thử) xếp trên gói này: một dòng nhắc, vẫn cho mua. */
+  widerNote: string | null;
   buttons: ComparisonButton[];
 }
+
+export const WIDER_PLAN_NOTE = "Gói hiện tại của thầy/cô đã rộng hơn gói này.";
 
 export function periodText(period: PlanPeriodKey): string {
   return period === "year" ? "1 năm" : "1 tháng";
@@ -57,17 +75,23 @@ export function formatLimitValue(v: unknown): string {
 
 export function buildComparisonRows(input: {
   plans: PagePlan[];
+  /** Gói đứng tên; `null` (không thuê bao hiệu lực) ⇒ gói Miễn phí là gói đang dùng. */
   currentPlanKey: string | null;
+  /** `sortOrder` của gói đứng tên, chỉ truyền khi gói đó KHÔNG phải dùng thử (để nhắc "đã rộng hơn"). */
+  currentPaidSortOrder?: number | null;
   /** Khoá các gói mà người dùng đã mua (nguồn purchase) và còn hiệu lực hoặc sắp bắt đầu. */
   purchasedPlanKeys: ReadonlySet<string>;
   gatewayConfigured: boolean;
 }): ComparisonRow[] {
-  const { plans, currentPlanKey, purchasedPlanKeys, gatewayConfigured } = input;
+  const { plans, purchasedPlanKeys, gatewayConfigured } = input;
+  const currentKey = input.currentPlanKey ?? FREE_PLAN_KEY;
+  const paidOrder = input.currentPaidSortOrder ?? null;
   return [...plans]
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((p) => {
       const renew = purchasedPlanKeys.has(p.key);
-      const isCurrent = p.key === currentPlanKey;
+      const isCurrent = p.key === currentKey;
+      const prices = [...p.prices].sort((a, b) => (a.period === b.period ? 0 : a.period === "month" ? -1 : 1));
       return {
         key: p.key,
         name: p.name,
@@ -78,10 +102,16 @@ export function buildComparisonRows(input: {
           label: LIMIT_LABELS[k] ?? k,
           value: formatLimitValue(p.entitlements[k]),
         })),
+        priceLines:
+          prices.length > 0
+            ? prices.map((pr) => `${formatPrice(pr.amountVnd, "VND")} / ${periodText(pr.period)}`)
+            : p.key === FREE_PLAN_KEY
+              ? ["Miễn phí"]
+              : [],
+        widerNote:
+          !isCurrent && prices.length > 0 && paidOrder !== null && paidOrder > p.sortOrder ? WIDER_PLAN_NOTE : null,
         buttons: gatewayConfigured
-          ? [...p.prices]
-              .sort((a, b) => (a.period === b.period ? 0 : a.period === "month" ? -1 : 1))
-              .map((pr) => ({
+          ? prices.map((pr) => ({
                 priceId: pr.id,
                 period: pr.period,
                 label: `${renew ? "Gia hạn" : "Mua"} ${periodText(pr.period)}`,
@@ -92,8 +122,9 @@ export function buildComparisonRows(input: {
     });
 }
 
-export function trialNote(dateText: string): string {
-  return `Gói mua bây giờ sẽ bắt đầu khi hết dùng thử (${dateText}).`;
+/** `lastDay`: ngày dùng thử cuối (`lastDayText`). */
+export function trialNote(lastDay: string): string {
+  return `Gói mua bây giờ sẽ bắt đầu khi hết dùng thử (dùng thử đến hết ngày ${lastDay}).`;
 }
 
 export function sourceText(source: "individual" | "organization", orgName?: string | null): string {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildComparisonRows, meterPercent, meterText, sourceText, trialNote, type PagePlan } from "./planPage";
+import { WIDER_PLAN_NOTE, buildComparisonRows, lastDayText, meterPercent, meterText, sourceText, trialNote, type PagePlan } from "./planPage";
 
 const plans: PagePlan[] = [
   { key: "pro", name: "Pro", sortOrder: 2, entitlements: { "storage.mb": 5000, "ai_oral.monthly_attempts": 100 }, prices: [
@@ -30,15 +30,45 @@ describe("buildComparisonRows", () => {
     const rows = buildComparisonRows({ plans, currentPlanKey: "pro", purchasedPlanKeys: new Set(["pro"]), gatewayConfigured: true });
     expect(rows[1]!.buttons.map((b) => b.label)).toEqual(["Gia hạn 1 tháng", "Gia hạn 1 năm"]);
   });
-  it("cổng chưa cấu hình thì không có nút", () => {
+  it("cổng chưa cấu hình thì không có nút nhưng vẫn có giá", () => {
     const rows = buildComparisonRows({ plans, currentPlanKey: null, purchasedPlanKeys: new Set(), gatewayConfigured: false });
     expect(rows.every((r) => r.buttons.length === 0)).toBe(true);
+    expect(rows[0]!.priceLines).toEqual(["Miễn phí"]);
+    expect(rows[1]!.priceLines).toHaveLength(2);
+    expect(rows[1]!.priceLines[0]).toContain("120.000");
+    expect(rows[1]!.priceLines[0]).toContain("/ 1 tháng");
+    expect(rows[1]!.priceLines[1]).toContain("/ 1 năm");
+  });
+  it("không có thuê bao nào ⇒ gói Miễn phí là Đang dùng", () => {
+    const rows = buildComparisonRows({ plans, currentPlanKey: null, purchasedPlanKeys: new Set(), gatewayConfigured: true });
+    expect(rows[0]!.currentLabel).toBe("Đang dùng");
+    expect(rows[1]!.currentLabel).toBeNull();
+  });
+  it("gói đang dùng (không phải dùng thử) xếp trên ⇒ nhắc đã rộng hơn, vẫn có nút mua", () => {
+    const rows = buildComparisonRows({
+      plans,
+      currentPlanKey: "org-contract",
+      currentPaidSortOrder: 9,
+      purchasedPlanKeys: new Set(),
+      gatewayConfigured: true,
+    });
+    expect(rows[1]!.widerNote).toBe(WIDER_PLAN_NOTE);
+    expect(rows[1]!.buttons).toHaveLength(2);
+    // Gói không bán (Miễn phí) không cần câu nhắc.
+    expect(rows[0]!.widerNote).toBeNull();
+    // Đang dùng thử (không truyền sortOrder) ⇒ không nhắc.
+    const trial = buildComparisonRows({ plans, currentPlanKey: "pro", purchasedPlanKeys: new Set(), gatewayConfigured: true });
+    expect(trial.every((r) => r.widerNote === null)).toBe(true);
   });
 });
 
 describe("văn bản", () => {
   it("câu dùng thử có ngày", () => {
-    expect(trialNote("31/12/2026")).toBe("Gói mua bây giờ sẽ bắt đầu khi hết dùng thử (31/12/2026).");
+    expect(trialNote("28/02/2027")).toBe("Gói mua bây giờ sẽ bắt đầu khi hết dùng thử (dùng thử đến hết ngày 28/02/2027).");
+  });
+  it("ngày dùng cuối: hết lúc 00:00 giờ VN ⇒ hôm trước", () => {
+    expect(lastDayText(new Date("2027-02-28T17:00:00Z"))).toBe("28/02/2027");
+    expect(lastDayText(new Date("2026-12-29T03:00:00Z"))).toBe("29/12/2026");
   });
   it("nguồn gói", () => {
     expect(sourceText("individual")).toBe("Gói cá nhân");
