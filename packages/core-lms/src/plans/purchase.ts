@@ -39,6 +39,9 @@ export async function applyPlanPurchase(
   tx: DbClient,
   now: Date = new Date(),
 ): Promise<{ subscriptionId: string; kind: "started" | "extended"; startsAt: Date; endsAt: Date }> {
+  // Hai đơn KHÁC nhau của cùng người về cùng lúc: chốt lật đơn không chặn được (mỗi đơn một dòng),
+  // nên khoá theo người trong giao dịch để đơn sau thấy dòng đơn trước đã tạo/gia hạn. Khoá tự nhả khi giao dịch xong.
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${order.userId}::text))`;
   const price = await tx.planPrice.findUniqueOrThrow({
     where: { id: order.planPriceId },
     include: { plan: { select: { id: true, key: true } } },

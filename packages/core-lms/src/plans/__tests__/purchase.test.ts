@@ -3,6 +3,7 @@ import { prisma } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { settleGatewayPayment } from "../../learning/orderPayment";
 import { addVnMonths } from "../coverage";
+import { applyPlanPurchase } from "../purchase";
 import { TRIAL_ENDS_AT } from "../config";
 import { makeOrg, makeTeacher, seedFlagsAndPlans } from "./planFixtures";
 
@@ -125,6 +126,42 @@ describe("IPN đơn mua gói (settleGatewayPayment + applyPlanPurchase)", () => 
     expect(ev).toHaveLength(1);
     expect(ev[0]!.payload).toMatchObject({ subscriptionId: existing.id, endsAt: addVnMonths(oldEnds, 1).toISOString() });
     expect(await prisma.auditLog.count({ where: { action: "plan.subscription.extended", targetUserId: teacher } })).toBe(1);
+  });
+
+  it("hai đơn khác nhau của cùng người về cùng lúc ⇒ một dòng, endsAt = +2 tháng", async () => {
+    const teacher = await makeTeacher();
+    const a = await planOrder(teacher, "pro", "month");
+    const b = await planOrder(teacher, "pro", "month");
+    const before = Date.now();
+    const results = await Promise.all([a.ipn(), b.ipn()]);
+    expect(results.map((r) => r.result)).toEqual(["paid", "paid"]);
+    const subs = await purchasesOf(teacher);
+    expect(subs).toHaveLength(1);
+    const s = subs[0]!;
+    expect(s.startsAt.getTime()).toBeGreaterThanOrEqual(before - 1000);
+    expect(s.endsAt.getTime()).toBe(addVnMonths(addVnMonths(s.startsAt, 1), 1).getTime());
+  });
+
+  it("hai giao dịch cấp gói cho cùng người chạy song song ⇒ đơn sau chờ đơn trước, không thành hai dòng", async () => {
+    const teacher = await makeTeacher();
+    const a = await planOrder(teacher, "pro", "month");
+    const b = await planOrder(teacher, "pro", "month");
+    // Rào: cả hai giao dịch đã mở rồi mới cùng gọi applyPlanPurchase, để các truy vấn đọc đan xen thật.
+    let arrived = 0;
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const run = (order: { id: string; userId: string; planPriceId: string | null }) =>
+      prisma.$transaction(async (tx) => {
+        await tx.$executeRaw`SELECT 1`;
+        if (++arrived === 2) release();
+        await gate;
+        return applyPlanPurchase({ id: order.id, userId: order.userId, planPriceId: order.planPriceId! }, tx);
+      });
+    const out = await Promise.all([run(a.order), run(b.order)]);
+    expect(out.map((o) => o.kind).sort()).toEqual(["extended", "started"]);
+    const subs = await purchasesOf(teacher);
+    expect(subs).toHaveLength(1);
+    expect(subs[0]!.endsAt.getTime()).toBe(addVnMonths(addVnMonths(subs[0]!.startsAt, 1), 1).getTime());
   });
 
   it("thuê bao Pro đã huỷ hoặc của gói khác thì không gia hạn mà tạo dòng mới", async () => {
