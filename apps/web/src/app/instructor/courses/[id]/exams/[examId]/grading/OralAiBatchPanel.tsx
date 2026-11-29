@@ -50,6 +50,7 @@ const PROBLEM_TEXT: Record<string, string> = {
 
 const EXCLUDED_TEXT: Record<string, string> = {
   has_suggestion: "đã có đề xuất",
+  already_graded: "đã chốt điểm (không chạy lại; muốn chấm lại thì mở lượt đó, bấm \"Sửa điểm\" rồi \"Chấm bằng AI\")",
   no_student_answer: "chưa có câu trả lời của sinh viên",
 };
 
@@ -129,6 +130,7 @@ export default function OralAiBatchPanel({ examId }: { examId: string }) {
         return;
       }
       setConfirming(false);
+      setIncludeFresh(false);
       await load(includeExisting);
     } catch {
       setError("Mất kết nối tới máy chủ. Kiểm tra mạng rồi thử lại.");
@@ -149,9 +151,12 @@ export default function OralAiBatchPanel({ examId }: { examId: string }) {
 
   if (!loaded) return null;
   const hasPending = (plan?.pending ?? 0) > 0;
+  // Lượt đã có đề xuất (chưa chốt): chỉ chạy lại khi thầy/cô chủ động, vd sau khi sửa rubric. Kế hoạch lúc chưa tích
+  // "chạy lại" cho biết có bao nhiêu lượt như vậy.
+  const rerunnable = !includeExisting ? (plan?.excluded?.has_suggestion ?? 0) : 0;
   const finished = batch && batch.status !== "running" ? batch : null;
   // Không có gì để chạy, không có lô nào đang chạy hay vừa xong: ẩn hẳn.
-  if (!running && !hasPending && !finished && !confirming) return null;
+  if (!running && !hasPending && rerunnable === 0 && !finished && !confirming) return null;
 
   const processed = batch ? batch.done + batch.failed + batch.skipped : 0;
   const pct = batch && batch.total > 0 ? Math.round((processed / batch.total) * 100) : 0;
@@ -168,6 +173,18 @@ export default function OralAiBatchPanel({ examId }: { examId: string }) {
         {!running && hasPending && !confirming && (
           <button type="button" className="btn-primary btn-sm" onClick={() => setConfirming(true)}>
             Gợi ý điểm bằng AI cho {plan!.pending} lượt chưa chấm
+          </button>
+        )}
+        {!running && rerunnable > 0 && !confirming && (
+          <button
+            type="button"
+            className={hasPending ? "btn-secondary btn-sm" : "btn-primary btn-sm"}
+            onClick={() => {
+              setIncludeFresh(true);
+              setConfirming(true);
+            }}
+          >
+            Chấm lại {rerunnable} lượt đã có đề xuất (sau khi sửa rubric)
           </button>
         )}
       </div>
@@ -211,7 +228,12 @@ export default function OralAiBatchPanel({ examId }: { examId: string }) {
             <button type="button" className="btn-primary btn-sm" disabled={busy || plan.runnable === 0} onClick={start}>
               {busy ? "Đang bắt đầu…" : `Bắt đầu (${plan.runnable} lượt)`}
             </button>
-            <button type="button" className="btn-secondary btn-sm" disabled={busy} onClick={() => setConfirming(false)}>
+            <button type="button" className="btn-secondary btn-sm" disabled={busy}
+              onClick={() => {
+                setConfirming(false);
+                setIncludeFresh(false);
+              }}
+            >
               Huỷ
             </button>
           </div>

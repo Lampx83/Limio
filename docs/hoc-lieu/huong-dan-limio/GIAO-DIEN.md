@@ -719,7 +719,9 @@ Cần quyền `ai_oral.access`. Menu → "Phòng vấn đáp" (`/instructor/oral
    "Lưu điểm mới"; điểm luôn do giảng viên duyệt; có "Xuất điểm (Excel)" (có cột "Mã sinh viên" do sinh viên tự khai ở
    Cài đặt, trống nếu chưa khai). Cả đề: dưới khung rubric có khung **"✨ Gợi ý điểm vấn đáp bằng AI cho cả đề"**, nút
    **"Gợi ý điểm bằng AI cho n lượt chưa chấm"** mở hộp xác nhận (số lượt, ước lượng token, số dư ví, ô tích "Chạy lại cả
-   lượt đã có đề xuất (tốn thêm token)", "Bắt đầu (n lượt)", "Huỷ"); chạy nền, có thanh tiến độ và "Dừng". AI chỉ lưu
+   lượt đã có đề xuất (tốn thêm token)", "Bắt đầu (n lượt)", "Huỷ"); chạy nền, có thanh tiến độ và "Dừng". Khi mọi lượt đã có đề xuất mà
+   vừa sửa rubric, khung vẫn hiện nút **"Chấm lại n lượt đã có đề xuất (sau khi sửa rubric)"** (tự tích ô "Chạy lại cả lượt đã có
+   đề xuất"); lượt đã chốt điểm không bị chạy lại ở đây, muốn chấm lại phải mở lượt, "Sửa điểm" rồi "Chấm bằng AI". AI chỉ lưu
    đề xuất, không chốt điểm. Danh sách lượt có ô tích "Chỉ lượt có đề xuất AI" và nút **"Chốt theo đề xuất AI cho n lượt"**
    (có hỏi xác nhận; ghi điểm thật và nhận xét tóm tắt của AI làm ghi chú sinh viên sẽ đọc). Xuất nội dung phiên: tick ô từng lượt hoặc
    "Chọn tất cả" rồi bấm "Xuất Word" (một người), "Xuất n file Word (.zip)" (nhiều người), không tick ai thì nút là
