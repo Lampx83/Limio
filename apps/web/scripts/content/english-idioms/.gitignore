@@ -1,0 +1,15 @@
+# sinh lại được hoặc là tệp tạm/ảnh-âm thanh-video lớn (media nằm trên kho lưu trữ, không đưa vào git)
+manifest*.json
+media/out/
+media/attach-*/
+media/stale/
+media/state.json
+media/vstate.json
+media/*.log
+qwen/*.log
+qwen/lessons_*.json
+qwen/*.bak
+qwen/retry_*
+qwen/missing.txt
+__pycache__/
+*.pyc
