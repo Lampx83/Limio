@@ -202,7 +202,7 @@ Giá (`PlanPrice`): Pro 99.000đ/tháng hoặc 990.000đ/năm; Pro+ 2.900.000đ/
 
 1. **Mốc 1 — xong 26/11/2026, xem `docs/superpowers/plans/2026-11-26-goi-tai-khoan-moc-1.md`.** Dữ liệu, hàm tra quyền theo gói, seed gói, migration dùng thử, `/admin/plans` và gán gói. Lên prod được ngay vì mọi người đang dùng thử nên chưa ai bị chặn, trừ tài khoản mới.
 2. **Mốc 2 — xong 28/11/2026, chưa lên prod; xem `docs/superpowers/plans/2026-11-28-goi-tai-khoan-moc-2.md`.** Các điểm kiểm hạn mức (5.3) và `<PlanLimitNotice>`; đối chiếu dung lượng trên prod trước khi bật `storage.mb`. **Lên prod cùng mốc 3** (chốt 28/11/2026): `PLANS_ENABLED` đã bật trên limio.vn, nên mốc 2 lên một mình sẽ chặn giáo viên Free mà chưa có trang mua.
-3. `/me/goi`, mua qua SePay, email nhắc, thanh báo hết hạn.
+3. **Mốc 3 — xong 29/11/2026, chưa lên prod; xem `docs/superpowers/plans/2026-11-29-goi-tai-khoan-moc-3.md`.** `/me/goi`, mua qua SePay, email nhắc, thanh báo hết hạn, Lily hướng dẫn trang Gói tài khoản. Lên prod cùng mốc 2.
 4. Trang OrgAdmin, báo cáo học viên hoạt động, cập nhật Lily.
 
 ## 9. Để người dựng tự quyết
