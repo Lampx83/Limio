@@ -104,6 +104,22 @@ const EXPORT_SELECT = {
         },
         orderBy: { introducedAt: "asc" },
       },
+      // Ôn lại câu làm sai — lịch ôn (lần ôn, độ dễ, hạn kế tiếp) của chính người dùng; không mang câu trả lời.
+      questionReviewStates: {
+        select: {
+          questionId: true,
+          easeFactor: true,
+          intervalDays: true,
+          repetitions: true,
+          lapses: true,
+          dueAt: true,
+          introducedAt: true,
+          lastReviewedAt: true,
+          lastCorrect: true,
+          course: { select: { slug: true } },
+        },
+        orderBy: { introducedAt: "asc" },
+      },
       // LANG G6 — góp ý bài viết do AI sinh cho chính người dùng (kèm trích đoạn bài viết của họ): dữ liệu
       // học tập riêng tư gửi tới nhà cung cấp AI, nên phải nằm trong bản xuất.
       writingFeedbacksReceived: {

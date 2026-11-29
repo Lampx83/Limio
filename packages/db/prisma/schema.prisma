@@ -78,6 +78,7 @@ model User {
   streakRecords                  StreakRecord[]
   skillStates                    LearnerSkillState[]
   flashcardStates                FlashcardState[]
+  questionReviewStates           QuestionReviewState[]
   misconceptionFlags             MisconceptionFlag[]
   feedbackDeliveries             FeedbackDelivery[]
   assignmentSubmissions          AssignmentSubmission[]    @relation("Submitter")
@@ -568,6 +569,7 @@ model Course {
   librarySaves          CourseSave[]
   accessCodeBatches     CourseAccessCodeBatch[]
   flashcardStates       FlashcardState[]
+  questionReviewStates  QuestionReviewState[]
   cohortExamClasses     CohortExamClass[]
   examRounds            ExamRound[]
   accessCodes           CourseAccessCode[]
@@ -843,6 +845,40 @@ enum ContentType {
   // Khối "Đề thi": gắn một đề thi thử đã có của CHÍNH khoá vào bài học. Payload { examId (null sau khi nhân bản khoá), title? }.
   // Học viên thấy thẻ Thi thử / Luyện đề như ở trang khoá; xem docs/tieu-chi/bai-hoc-gan-de-thi.md.
   exam_ref
+}
+
+/// Ôn lại câu làm sai theo lịch cách quãng (xem docs/tieu-chi/on-lai-cau-sai.md). MỘT hàng cho MỘT học viên × MỘT câu
+/// của Quiz. Hàng được nạp lười từ AnswerResponse (lần làm gần nhất là sai) và dùng đúng thuật toán của flashcard
+/// (`scheduleReview`): chấm tự động nên sai = `again`, đúng = `good`. Là trạng thái dẫn xuất, dựng lại được từ event
+/// `review.question.answered`; không dính LearnerSkillState (ôn lại là tự luyện, không phải bằng chứng kỹ năng mới).
+model QuestionReviewState {
+  id             String    @id @default(uuid())
+  userId         String
+  courseId       String
+  questionId     String
+  easeFactor     Float     @default(2.5)
+  intervalDays   Int       @default(0)
+  repetitions    Int       @default(0)
+  lapses         Int       @default(0)
+  /// Đầu ngày (giờ VN) mà câu đến hạn.
+  dueAt          DateTime
+  /// Lúc câu vào hàng đợi (ngày nộp bài làm sai).
+  introducedAt   DateTime
+  /// Null cho tới lượt ôn đầu tiên: hàng mới nạp chưa từng được ôn.
+  lastReviewedAt DateTime?
+  lastCorrect    Boolean?
+  /// Lượt ôn gần nhất đã áp, để gửi lại cùng lượt không tính hai lần.
+  lastReviewId   String?
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  question QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  /// Chỉ mục nóng: "câu nào của tôi đến hạn".
+  @@index([userId, dueAt])
+  @@index([userId, courseId, dueAt])
+  @@index([questionId])
 }
 
 /// LANG G4 — lịch ôn flashcard của MỘT học viên cho MỘT dòng từ vựng. Chỉ có dòng
@@ -1284,6 +1320,7 @@ model QuizQuestion {
   options   QuestionOption[]
   responses AnswerResponse[]
   skillTags QuestionSkillTag[]
+  reviewStates QuestionReviewState[]
 
   @@index([quizId, orderIndex])
 }

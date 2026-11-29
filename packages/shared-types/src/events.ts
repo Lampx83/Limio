@@ -31,6 +31,9 @@ export const LearningEventType = {
   // LANG G4 — một lượt ôn flashcard. Payload: itemId, contentItemId, rating, mode,
   // intervalDays, reviewId. Idempotent qua eventKey `flashcard.reviewed:<userId>:<reviewId>`.
   FlashcardReviewed: "flashcard.reviewed",
+  // Ôn lại câu làm sai (docs/tieu-chi/on-lai-cau-sai.md). Payload: questionId, quizId, correct, intervalDays, reviewId —
+  // KHÔNG mang câu trả lời. Idempotent qua eventKey `review.question.answered:<userId>:<reviewId>`.
+  ReviewQuestionAnswered: "review.question.answered",
   /** In-video quiz cuepoint passed (formative — not a full QuizAttempt). */
   VideoCuepointPassed: "video.cuepoint.passed",
   QuizStarted: "quiz.started",

@@ -7,3 +7,4 @@ export * from "./misconceptions";
 export * from "./inline";
 export * from "./cuepoint";
 export * from "./scoring";
+export * from "./reviewQuestion";
