@@ -1,5 +1,5 @@
 import { Prisma, prisma } from "@feedbackme/db";
-import { generatePaymentCode } from "@feedbackme/core-lms";
+import { generatePaymentCode, getPlanSubjectKind, plansEnabled } from "@feedbackme/core-lms";
 import { buildSepayPgCheckout, getSepayPgConfig, type SepayPgField } from "@/lib/sepayPg";
 
 export type SepayPgPaymentErrorCode =
@@ -10,7 +10,15 @@ export type SepayPgPaymentErrorCode =
   | "currency_not_supported"
   | "bundle_not_found"
   | "bundle_not_purchasable"
+  | "plans_disabled"
+  | "plan_not_purchasable"
+  | "plan_price_not_found"
   | "validation_failed";
+
+/** Bỏ dấu tiếng Việt để mô tả giao dịch hợp lệ với cổng. */
+function stripDiacritics(t: string): string {
+  return t.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+}
 
 export class SepayPgPaymentError extends Error {
   constructor(public readonly code: SepayPgPaymentErrorCode) {
@@ -23,6 +31,8 @@ export interface CreateSepayPgPaymentInput {
   courseId?: string;
   accessPlanId?: string;
   bundleId?: string;
+  /** Mua gói tài khoản (cùng với userId); không đi kèm courseId/bundleId. */
+  planPriceId?: string;
   /** Gốc địa chỉ site (https://limio.vn) để dựng địa chỉ quay về. */
   origin: string;
 }
@@ -37,12 +47,27 @@ export async function createSepayPgPayment(
   const cfg = await getSepayPgConfig();
   if (!cfg) throw new SepayPgPaymentError("sepay_pg_not_configured");
 
-  let target: { courseId: string | null; bundleId: string | null; accessPlanId: string | null };
+  let target: { courseId: string | null; bundleId: string | null; accessPlanId: string | null; planPriceId?: string };
   let amountCents: number;
   let currency: string;
   let label: string;
 
-  if (input.bundleId) {
+  if (input.planPriceId) {
+    if (!plansEnabled()) throw new SepayPgPaymentError("plans_disabled");
+    if ((await getPlanSubjectKind(input.userId)) !== "teaching") throw new SepayPgPaymentError("plan_not_purchasable");
+    const price = await prisma.planPrice.findUnique({
+      where: { id: input.planPriceId },
+      select: { id: true, period: true, amountVnd: true, active: true, plan: { select: { name: true, scope: true, isPublic: true, active: true } } },
+    });
+    if (!price || !price.active || !price.plan.active || !price.plan.isPublic || price.plan.scope !== "individual") {
+      throw new SepayPgPaymentError("plan_price_not_found");
+    }
+    // Không bao giờ đặt bundleId cùng planPriceId: nơi cấp quyền xét bundleId trước.
+    target = { courseId: null, bundleId: null, accessPlanId: null, planPriceId: price.id };
+    amountCents = price.amountVnd;
+    currency = "VND";
+    label = `goi ${stripDiacritics(price.plan.name)} ${price.period === "year" ? "nam" : "thang"}`;
+  } else if (input.bundleId) {
     const bundle = await prisma.courseBundle.findUnique({
       where: { id: input.bundleId },
       select: { id: true, slug: true, status: true, priceCents: true, currency: true, items: { select: { course: { select: { status: true } } } } },
@@ -90,6 +115,7 @@ export async function createSepayPgPayment(
           courseId: target.courseId,
           bundleId: target.bundleId,
           accessPlanId: target.accessPlanId,
+          planPriceId: target.planPriceId ?? null,
           amountCents,
           currency: "VND",
           provider: "sepay_pg",

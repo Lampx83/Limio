@@ -18,10 +18,11 @@ export async function GET(req: Request) {
 
   const order = await prisma.order.findFirst({
     where: { id: orderId, provider: "sepay_pg" },
-    select: { course: { select: { slug: true } }, bundle: { select: { slug: true } } },
+    select: { planPriceId: true, course: { select: { slug: true } }, bundle: { select: { slug: true } } },
   });
   if (!order) return to("/");
 
+  if (order.planPriceId) return to(status === "success" ? "/me/goi?paid=1" : "/me/goi?cancelled=1");
   if (order.bundle) {
     return status === "success" ? to("/me?paid=1") : to(`/combo/${encodeURIComponent(order.bundle.slug)}?cancelled=1`);
   }

@@ -488,6 +488,46 @@ Hãy giữ email này làm biên nhận. Cần hỗ trợ, bạn chỉ cần tr�
     ],
   },
   {
+    key: "plan.purchase_confirmation",
+    name: "Xác nhận mua gói tài khoản",
+    description: "Gửi một lần khi thanh toán gói tài khoản thành công và gói đã được cấp hoặc gia hạn: cảm ơn + biên nhận.",
+    category: "course",
+    subject: "Limio đã nhận thanh toán gói {{planName}}",
+    bodyHtml: [
+      h.title("Cảm ơn thầy/cô đã nâng cấp gói!"),
+      h.p("Limio đã nhận được thanh toán và mở gói <strong>{{planName}}</strong> cho tài khoản của thầy/cô."),
+      h.facts([
+        ["Gói", "{{planName}}"],
+        ["Thời hạn", "{{periodLabel}}"],
+        ["Số tiền", "{{amount}}"],
+        ["Bắt đầu", "{{startsAt}}"],
+        ["Hết hạn", "{{endsAt}}"],
+      ]),
+      h.button("actionUrl", "Xem gói của tôi"),
+      h.linkFallback("actionUrl"),
+      h.small("Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này."),
+    ].join("\n"),
+    bodyText: `Limio đã nhận được thanh toán và mở gói {{planName}} cho tài khoản của thầy/cô.
+
+Gói: {{planName}}
+Thời hạn: {{periodLabel}}
+Số tiền: {{amount}}
+Bắt đầu: {{startsAt}}
+Hết hạn: {{endsAt}}
+
+Xem gói của tôi: {{actionUrl}}
+
+Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.`,
+    variables: [
+      { name: "planName", label: "Tên gói", example: "Pro", required: true },
+      { name: "periodLabel", label: "Thời hạn đã mua", example: "1 năm", required: true },
+      { name: "amount", label: "Số tiền", example: "990.000 ₫", required: true },
+      { name: "startsAt", label: "Ngày bắt đầu", example: "29/11/2026 10:00", required: true },
+      { name: "endsAt", label: "Ngày hết hạn", example: "29/11/2027 10:00", required: true },
+      { name: "actionUrl", label: "Link trang gói", example: "https://limio.vn/me/goi", required: true },
+    ],
+  },
+  {
     key: "course.activated",
     name: "Đã kích hoạt bằng mã",
     description: "Gửi khi người học đổi mã kích hoạt thành công (khoá hoặc combo). Không in lại mã, không có số tiền.",
