@@ -67,6 +67,7 @@ export * from "./oral-materials";
 export * from "./oral-topics";
 export * from "./oral-material-extract";
 export * from "./oral-attempts";
+export * from "./oral-token-budget";
 export * from "./legacy-oral-switch";
 export * from "./oral-evaluation";
 export * from "./oralAiGradeBatch";

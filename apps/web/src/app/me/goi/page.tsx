@@ -141,6 +141,7 @@ export default async function GoiPage({
           <Link href="/me/ai-tokens" className="underline">
             Xem ở trang Token AI
           </Link>
+          . Mỗi lượt vấn đáp AI của học viên trừ token vào ví của thầy/cô (người tạo đề); hết token thì học viên chưa bắt đầu được lượt mới.
         </p>
       </section>
 

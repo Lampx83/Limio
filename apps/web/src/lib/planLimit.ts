@@ -11,6 +11,10 @@ export const PLAN_LIMIT_LEARNER_TEXT: Record<"activity" | "gameshow" | "oral", s
   oral: "Buổi vấn đáp tạm thời chưa nhận thêm lượt. Em hãy báo giảng viên.",
 };
 
+/** Ví token AI của chủ đề vấn đáp đã hết (`oral_owner_no_tokens`), câu cho giảng viên. */
+export const ORAL_OWNER_NO_TOKENS_TEACHER_TEXT =
+  "Ví token AI của người tạo đề đã hết, nên học viên chưa bắt đầu được lượt vấn đáp mới. Lượt đang làm vẫn chạy tới hết. Thầy/cô mua thêm token ở trang \"Token AI\" (/me/ai-tokens).";
+
 /** Giá trị đã chụp = min(giá trị gói, trần cứng); chưa chụp (null) ⇒ trần cứng. */
 export function activityCap(stored: number | null, hardCap: number): number {
   return stored == null ? hardCap : Math.min(stored, hardCap);

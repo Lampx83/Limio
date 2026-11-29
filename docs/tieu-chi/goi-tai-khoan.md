@@ -88,7 +88,11 @@ Một hàm dùng chung `checkQuota(userId, metric)` trả `{ allowed, limit, use
 
 Kèm theo để số đếm đúng:
 - **Dung lượng:** chạy `pnpm backfill:stored-files` trên prod và đối chiếu (sổ ghi 1,15 GB trong khi thư mục uploads khoảng 9 GB) **trước khi** bật chặn dung lượng; thêm cron chạy `attributeStoredFiles` hằng đêm để bài nộp và tệp đồng giảng viên tính về chủ khoá.
-- **Vấn đáp:** lượt vấn đáp hiện trừ token vào ví **học viên** (`examinerChat.ts`, `recordAiUsage(studentUserId)`). Lần này không đổi đường trừ token (lượt vấn đáp đã có hạn mức riêng ở trên), nhưng ghi lại thành lỗi riêng cần sửa.
+- **Vấn đáp trừ ví token của giảng viên** (chốt 29/11/2026). Trước đây mỗi lượt học viên trò chuyện với giám khảo AI trừ token vào ví của **học viên**. Từ nay token của lượt đó (trò chuyện và embedding) trừ vào ví của **chủ chi phí** của đề, tức `Exam.createdById`, rỗng thì chủ khoá, cùng cách xác định với hạn mức lượt. Ví học viên không còn bị vấn đáp trừ.
+  - **Kiểm lúc bắt đầu, không kiểm giữa lượt.** Ở ba chỗ đang kiểm hạn mức lượt (`openOralExamSession`, `startOralExamAttempt`, `joinOralSessionByCode`), chủ chi phí còn phải có ngân sách token (`assertHasTokenBudget`, tức còn ít nhất một lượt dự trữ). Hết ⇒ `ExamError("oral_owner_no_tokens")`. Lượt đang làm hay nối lại không đi qua bước này, nên chạy tới hết kể cả khi ví về 0 (ví không âm, phần vượt của lượt cuối bỏ qua như mọi chỗ trừ token khác).
+  - core-lms không được gọi core-feedback, nên bước kiểm ví vào core-lms bằng một hàm apps/web đăng ký lúc khởi động (cùng khuôn `setPlanTokenAllowanceResolver`). Chưa đăng ký (script, test) ⇒ bỏ qua.
+  - **Gói dùng thử không đếm lượt.** Hạn mức lượt của gói dùng thử là trần kỹ thuật như mọi hạn mức khác, nên thực tế chỉ ví token của giảng viên giới hạn số lượt. Hết token thì giảng viên mua thêm ở `/me/ai-tokens`. Các gói khác giữ cả số lượt tháng lẫn ví.
+  - Chấm bằng AI và "Thử vấn đáp" vẫn trừ ví người bấm như cũ. Giọng nói (chuyển giọng thành chữ, đọc câu hỏi) hiện không trừ ví nào; lần này không đổi.
 
 ### 5.4. Dùng thử và hết hạn
 
@@ -169,6 +173,10 @@ Giá (`PlanPrice`): Pro 99.000đ/tháng hoặc 990.000đ/năm; Pro+ 2.900.000đ/
 **AC3 — Chặn lúc tạo, không cắt giữa chừng**
 - Given giảng viên Free đã dùng 2 lượt vấn đáp trong tháng, When học viên bấm bắt đầu lượt mới, Then bị từ chối với câu dành cho học viên; giảng viên thấy `<PlanLimitNotice>` ở trang đề.
 - Given một lượt vấn đáp đã bắt đầu, When quỹ hết giữa lượt, Then lượt đó chạy tới hết và được lưu.
+- Given học viên trả lời một lượt vấn đáp AI, Then token của lượt đó trừ vào ví của người tạo đề (không có thì chủ khoá), ví học viên không đổi.
+- Given giảng viên đang dùng thử còn token, When học viên bắt đầu lượt vấn đáp thứ 500 trong tháng, Then vẫn được.
+- Given ví token của giảng viên chủ đề đã hết, When học viên bắt đầu lượt mới hoặc giảng viên mở buổi, Then bị từ chối với mã `oral_owner_no_tokens`; học viên thấy câu nhờ liên hệ giảng viên, giảng viên thấy câu chỉ tới `/me/ai-tokens`.
+- Given lượt vấn đáp đang làm, When ví giảng viên về 0, Then lượt đó vẫn chạy tới hết.
 - Given giảng viên Free tạo ca thi và nhập 200 thí sinh tối đa, Then ca được lưu với `maxCandidates = 50` và giao diện nói rõ lý do.
 - Given ca thi tạo khi còn Pro (300), When gói hạ về Free giữa chừng, Then ca vẫn nhận tới 300.
 - Given hoạt động Free đã nhận 100 phiếu, When học viên thứ 101 gửi, Then bị từ chối với câu rõ nghĩa; 100 phiếu cũ còn nguyên.

@@ -421,6 +421,24 @@ export interface RunOralExamTurnResult {
 }
 
 /**
+ * Chủ chi phí của đề vấn đáp: người tạo đề, rỗng thì chủ khoá (cùng luật với hạn mức lượt ở
+ * core-lms `assertOralMonthlyQuota`). Đọc thẳng bảng chung vì core-feedback không gọi core-lms.
+ */
+export async function resolveOralCostOwner(
+  exam: { createdById: string | null; courseId: string | null },
+  db: PrismaClient = prisma,
+): Promise<string | null> {
+  if (exam.createdById) return exam.createdById;
+  if (!exam.courseId) return null;
+  const owner = await db.courseInstructor.findFirst({
+    where: { courseId: exam.courseId, role: "owner" },
+    orderBy: { createdAt: "asc" },
+    select: { userId: true },
+  });
+  return owner?.userId ?? null;
+}
+
+/**
  * Chạy 1 lượt vấn đáp: lưu câu trả lời của SV (nếu có), tìm đoạn tài liệu
  * liên quan, hỏi tiếp (hoặc kết thúc nếu đã hết giờ/đủ câu), lưu câu hỏi mới.
  *
@@ -439,6 +457,7 @@ export async function runOralExamTurn(
           id: true,
           kind: true,
           courseId: true,
+          createdById: true,
           title: true,
           language: true,
           examinerInstructions: true,
@@ -482,7 +501,11 @@ export async function runOralExamTurn(
     }
   }
 
-  await assertWithinCaps(input.studentUserId, db, "oral_exam");
+  // Token của lượt trừ vào ví chủ chi phí của đề, không vào ví học viên (goi-tai-khoan.md §5.3).
+  // Ví chỉ được kiểm lúc BẮT ĐẦU lượt (core-lms oral-attempts.ts); ở đây scope "oral_exam"
+  // chỉ áp trần hệ thống, nên lượt đang làm chạy tới hết kể cả khi ví chủ đề về 0.
+  const payerUserId = (await resolveOralCostOwner(attempt.exam, db)) ?? input.studentUserId;
+  await assertWithinCaps(payerUserId, db, "oral_exam");
 
   const trimmedAnswer = input.studentMessage?.trim() ?? null;
   if (trimmedAnswer) {
@@ -569,10 +592,10 @@ export async function runOralExamTurn(
   });
 
   if (embedTokens > 0) {
-    await recordAiUsage(input.studentUserId, DEFAULT_EMBEDDING_MODEL, embedTokens, 0, db);
+    await recordAiUsage(payerUserId, DEFAULT_EMBEDDING_MODEL, embedTokens, 0, db);
   }
   await recordAiUsage(
-    input.studentUserId,
+    payerUserId,
     input.model ?? DEFAULT_EXAMINER_MODEL,
     chatResult.inputTokens,
     chatResult.outputTokens,

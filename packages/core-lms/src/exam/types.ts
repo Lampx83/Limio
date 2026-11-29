@@ -87,6 +87,8 @@ export class ExamError extends Error {
       | "exam_not_oral"
       // Vấn đáp AI bản cũ đã tắt (xem legacy-oral-switch.ts): không bắt đầu thêm gì mới.
       | "legacy_oral_disabled"
+      // Ví token AI của chủ chi phí đề vấn đáp đã hết (oral-token-budget.ts): không bắt đầu lượt mới.
+      | "oral_owner_no_tokens"
       | "exam_not_written"
       | "material_not_found"
       | "unsupported_material_type"

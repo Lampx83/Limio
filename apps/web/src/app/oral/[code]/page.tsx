@@ -116,6 +116,8 @@ function describeError(code: string): string {
       return "Bạn đã dùng hết số lượt vấn đáp cho phép.";
     case "legacy_oral_disabled":
       return "Vấn đáp AI bản này đã ngừng nhận lượt mới. Vui lòng liên hệ giảng viên.";
+    case "oral_owner_no_tokens":
+      return PLAN_LIMIT_LEARNER_TEXT.oral;
     default:
       return `Lỗi: ${code}`;
   }

@@ -14,6 +14,8 @@ import OralMaterialsPanel from "./OralMaterialsPanel";
 import ExamTabs, { parseExamTab } from "./ExamTabs";
 import CreatedBanner from "./CreatedBanner";
 import PlanLimitNotice from "@/components/ui/PlanLimitNotice";
+import { ORAL_OWNER_NO_TOKENS_TEACHER_TEXT } from "@/lib/planLimit";
+import { oralOwnerHasTokenBudget } from "@/lib/oralOwnerTokenBudget";
 
 export const dynamic = "force-dynamic";
 
@@ -100,6 +102,7 @@ export default async function EditExamPage({
 
   // Hạn mức lượt vấn đáp AI tháng này của chủ chi phí (chỉ đọc, không ghi sự kiện).
   let oralQuota: Awaited<ReturnType<typeof checkUsageQuota>> | null = null;
+  let oralOwnerOutOfTokens = false;
   if (exam.kind === "oral") {
     const costOwner =
       exam.createdById ??
@@ -114,6 +117,8 @@ export default async function EditExamPage({
         : null);
     if (costOwner) {
       oralQuota = await checkUsageQuota({ userId: costOwner }, "ai_oral.monthly_attempts", { increment: 1 });
+      // Token của lượt vấn đáp trừ vào ví chủ chi phí; hết ví thì học viên không bắt đầu được lượt mới.
+      oralOwnerOutOfTokens = !(await oralOwnerHasTokenBudget(costOwner));
     }
   }
 
@@ -321,6 +326,11 @@ export default async function EditExamPage({
                 details={{ ...oralQuota, key: "ai_oral.monthly_attempts" }}
                 className="mb-4"
               />
+            )}
+            {oralOwnerOutOfTokens && (
+              <p className="banner-warning mb-4 text-sm" role="status">
+                {ORAL_OWNER_NO_TOKENS_TEACHER_TEXT}
+              </p>
             )}
             {oralQuota && oralQuota.allowed && oralQuota.limit != null && oralQuota.used >= 0.8 * oralQuota.limit && (
               <p className="banner-info mb-4 text-sm" role="status">

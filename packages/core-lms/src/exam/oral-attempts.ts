@@ -11,9 +11,11 @@ import { pickOralTopicForAttempt } from "./oral-topics";
 import { ExamError } from "./types";
 import { assertUsageQuota } from "../plans/quota";
 import { resolveCourseOwner } from "../storage/ledger";
+import { assertOralOwnerTokenBudget } from "./oral-token-budget";
 
 /**
- * Hạn mức lượt vấn đáp AI theo tháng: chủ chi phí là người tạo đề, không thì chủ khoá.
+ * Hạn mức lượt vấn đáp AI theo tháng và ví token của chủ chi phí (người tạo đề, không thì
+ * chủ khoá; token của lượt trừ vào ví người này ở core-feedback `runOralExamTurn`).
  * Chỉ gọi ở chỗ tạo lượt MỚI hoặc mở buổi — lượt đang làm/nối lại không đi qua đây.
  */
 async function assertOralMonthlyQuota(
@@ -23,6 +25,7 @@ async function assertOralMonthlyQuota(
   const owner = exam.createdById ?? (exam.courseId ? await resolveCourseOwner(exam.courseId, db) : null);
   if (!owner) return;
   await assertUsageQuota({ userId: owner }, "ai_oral.monthly_attempts", { increment: 1, db });
+  await assertOralOwnerTokenBudget(owner);
 }
 
 // Alphabet không có ký tự dễ nhầm (0/O, 1/I/l) — cùng tiêu chí với code-access.ts

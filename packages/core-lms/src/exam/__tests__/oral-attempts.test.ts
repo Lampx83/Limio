@@ -16,6 +16,7 @@ import {
   openOralExamSession,
   publishExam,
   resolveOralJoinCode,
+  setOralOwnerTokenBudgetCheck,
   startOralExamAttempt,
 } from "../";
 import { openForEnrolled } from "../../test/openForEnrolled";
@@ -709,5 +710,64 @@ describe("hạn mức lượt vấn đáp theo tháng (gói tài khoản)", () =
     await exhaust(s2.ownerId, "plan4");
     delete process.env.PLANS_ENABLED;
     await expect(startOralExamAttempt(s2.learnerId, s2.examId)).resolves.toMatchObject({ resumed: false });
+  });
+});
+
+describe("ví token của chủ chi phí (goi-tai-khoan.md §5.3)", () => {
+  const checked: string[] = [];
+  let ownerHasTokens = true;
+
+  beforeEach(() => {
+    checked.length = 0;
+    ownerHasTokens = true;
+    setOralOwnerTokenBudgetCheck(async (userId) => {
+      checked.push(userId);
+      return ownerHasTokens;
+    });
+  });
+  afterEach(() => {
+    setOralOwnerTokenBudgetCheck(null);
+  });
+
+  it("ví chủ đề hết ⇒ lượt mới bị chặn với oral_owner_no_tokens; lượt đang làm nối lại được", async () => {
+    const s = await publishedOralExamSetup("tok1");
+    checked.length = 0; // bước mở buổi trong phần dựng cũng đã kiểm
+    const started = await startOralExamAttempt(s.learnerId, s.examId);
+    expect(checked).toEqual([s.ownerId]);
+
+    ownerHasTokens = false;
+    const resumed = await startOralExamAttempt(s.learnerId, s.examId);
+    expect(resumed.attemptId).toBe(started.attemptId);
+
+    const l2 = await registerUser(
+      { email: "oa-l2-tok1@e.com", password: "password1234", displayName: "L2" },
+      BASE,
+    );
+    await enrollInCourse(l2.userId, s.courseId);
+    await expect(startOralExamAttempt(l2.userId, s.examId)).rejects.toMatchObject({
+      code: "oral_owner_no_tokens",
+    });
+    expect(await prisma.examAttempt.count({ where: { userId: l2.userId } })).toBe(0);
+  });
+
+  it("mở buổi và vào bằng mã cũng kiểm ví chủ đề", async () => {
+    const s = await publishedOralExamSetup("tok2");
+    const { joinCode } = await openOralExamSession(s.ownerId, s.examId);
+    ownerHasTokens = false;
+    await expect(openOralExamSession(s.ownerId, s.examId)).rejects.toMatchObject({ code: "oral_owner_no_tokens" });
+    const stranger = await registerUser(
+      { email: "oa-st-tok2@e.com", password: "password1234", displayName: "U" },
+      BASE,
+    );
+    await expect(joinOralSessionByCode(stranger.userId, joinCode)).rejects.toMatchObject({
+      code: "oral_owner_no_tokens",
+    });
+    expect(await prisma.examAttempt.count({ where: { userId: stranger.userId } })).toBe(0);
+  });
+
+  it("chưa đăng ký hàm kiểm ⇒ không chặn", async () => {
+    setOralOwnerTokenBudgetCheck(null);
+    const s = await publishedOralExamSetup("tok3");
+    await expect(startOralExamAttempt(s.learnerId, s.examId)).resolves.toMatchObject({ resumed: false });
   });
 });

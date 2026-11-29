@@ -105,11 +105,13 @@ describe("runOralExamTurn (A6.3)", () => {
     expect(turns).toHaveLength(1);
     expect(turns[0]!.role).toBe("examiner");
 
+    // Token của lượt trừ vào ví người tạo đề, không vào ví học viên (goi-tai-khoan.md §5.3).
     const usage = await prisma.aiUsageLog.findFirst({
-      where: { userId: s.learnerId, model: DEFAULT_MODEL },
+      where: { userId: s.ownerId, model: DEFAULT_MODEL },
     });
     expect(usage?.tokensInput).toBe(10);
     expect(usage?.tokensOutput).toBe(20);
+    expect(await prisma.aiUsageLog.count({ where: { userId: s.learnerId } })).toBe(0);
 
     const ev = await prisma.learningEvent.findFirst({
       where: { eventType: LearningEventType.ExamOralAttemptTurnRecorded, userId: s.learnerId },
@@ -440,5 +442,27 @@ describe("runOralExamTurn (A6.3)", () => {
       computeEmbed: fakeEmbed(),
     });
     expect(r.questionsAsked).toBe(1);
+  });
+
+  it("ví người tạo đề cạn giữa lượt ⇒ lượt vẫn chạy tiếp", async () => {
+    const s = await setup("t11");
+    await chargeTokens(s.ownerId, 1_000_000_000, null);
+    const { compute } = scriptedChat(["Câu hỏi mở đầu.", "Câu hỏi tiếp."]);
+    const r1 = await runOralExamTurn({
+      attemptId: s.attemptId,
+      studentUserId: s.learnerId,
+      studentMessage: null,
+      computeChat: compute,
+      computeEmbed: fakeEmbed(),
+    });
+    expect(r1.questionsAsked).toBe(1);
+    const r2 = await runOralExamTurn({
+      attemptId: s.attemptId,
+      studentUserId: s.learnerId,
+      studentMessage: "Em trả lời.",
+      computeChat: compute,
+      computeEmbed: fakeEmbed(),
+    });
+    expect(r2.questionsAsked).toBe(2);
   });
 });

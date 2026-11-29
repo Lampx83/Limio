@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { Check, Copy } from "lucide-react";
 import { apiUrl, shareUrl } from "@/lib/apiUrl";
 import { copyText } from "@/lib/clipboard";
-import { describePlanLimit } from "@/lib/planLimit";
+import { describePlanLimit, ORAL_OWNER_NO_TOKENS_TEACHER_TEXT } from "@/lib/planLimit";
 import PlanErrorText from "@/components/ui/PlanErrorText";
 import QrZoom from "@/components/ui/QrZoom";
 
@@ -77,6 +77,8 @@ export default function OralSessionControl({
       setError(
         data?.error === "legacy_oral_disabled"
           ? "Vấn đáp AI bản này đã ngừng mở buổi mới. Đóng buổi và xem kết quả cũ vẫn được."
+          : data?.error === "oral_owner_no_tokens"
+            ? ORAL_OWNER_NO_TOKENS_TEACHER_TEXT
           : data?.error === "plan_limit_reached" && data?.details
             ? describePlanLimit(data.details)
             : typeof data?.error === "string"

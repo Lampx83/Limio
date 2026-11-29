@@ -10,6 +10,8 @@ export async function register() {
     await import("../sentry.server.config");
     const { registerPlanTokenAllowance } = await import("./lib/planTokenAllowance");
     registerPlanTokenAllowance();
+    const { registerOralOwnerTokenBudget } = await import("./lib/oralOwnerTokenBudget");
+    registerOralOwnerTokenBudget();
   }
   if (process.env.NEXT_RUNTIME === "edge") {
     await import("../sentry.edge.config");
