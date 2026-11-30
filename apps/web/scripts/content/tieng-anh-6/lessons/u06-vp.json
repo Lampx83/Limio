@@ -1,0 +1,292 @@
+{
+ "unit": 6,
+ "kind": "vp",
+ "data": {
+  "intro": "Chào bạn! Trong bài học này, chúng ta sẽ cùng Sam và Mia tìm hiểu về những hoạt động thú vị trong dịp Tết và học cách đưa ra lời khuyên cho các bạn nhỏ. Chúng ta cũng sẽ luyện phát âm hai âm /s/ và /ʃ/ rất quan trọng trong tiếng Anh.",
+  "examples": [
+   {
+    "w": "behave",
+    "ex": [
+     "Children should behave well during the family gathering.",
+     "Các bé nên cư xử tốt trong buổi sum họp gia đình."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "celebrate",
+    "ex": [
+     "We celebrate Tet with many special activities.",
+     "Chúng ta kỷ niệm Tết với nhiều hoạt động đặc biệt."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "cheer",
+    "ex": [
+     "Everyone cheers for the team at the game.",
+     "Mọi người cổ vũ cho đội trong trò chơi."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "decorate",
+    "ex": [
+     "We decorate the house with peach flowers.",
+     "Chúng ta trang hoàng ngôi nhà với hoa đào."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "family gathering",
+    "ex": [
+     "I love the happy family gathering at my grandma's house.",
+     "Tôi yêu buổi sum họp gia đình vui vẻ ở nhà bà tôi."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "firework",
+    "ex": [
+     "We watch the firework in the sky at midnight.",
+     "Chúng ta xem pháo hoa trên bầu trời lúc nửa đêm."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "fun",
+    "ex": [
+     "Playing games is so much fun.",
+     "Chơi trò chơi rất vui vẻ."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "luck",
+    "ex": [
+     "I hope you have good luck in the new year.",
+     "Tôi hy vọng bạn có điều may mắn trong năm mới."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "lucky money",
+    "ex": [
+     "Grandparents give lucky money to children.",
+     "Ông bà cho tiền lì xì các cháu."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "mochi rice cake",
+    "ex": [
+     "Mochi rice cake is a traditional food.",
+     "Bánh gạo mochi là món ăn truyền thống."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "relative",
+    "ex": [
+     "We visit many relatives during Tet.",
+     "Chúng ta thăm nhiều họ hàng trong dịp Tết."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "strike",
+    "ex": [
+     "The bell strikes at midnight.",
+     "Chiếc chuông điểm lúc nửa đêm."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "temple",
+    "ex": [
+     "We go to the temple to visit.",
+     "Chúng ta đi thăm ngôi đền."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "throw",
+    "ex": [
+     "Do not throw old things away.",
+     "Đừng vứt bỏ những thứ cũ."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "welcome",
+    "ex": [
+     "We welcome our friends to our home.",
+     "Chúng ta chào đón bạn bè đến nhà chúng tôi."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "wish",
+    "ex": [
+     "I wish for a happy new year.",
+     "Tôi ước cho một năm mới hạnh phúc."
+    ],
+    "tip": ""
+   }
+  ],
+  "pron": {
+   "explain": "Âm /s/ được tạo ra khi lưỡi đặt gần răng cửa trên và hơi thoát ra, giống như tiếng 'x' trong 'xong'. Âm /ʃ/ (như 'sh') cũng dùng lưỡi gần răng nhưng môi tròn và đẩy ra phía trước, giống như tiếng 'x' trong 'xì' nhưng nhẹ hơn. Hãy thử nói 'sun' (môi dẹt) và 'shy' (môi tròn) để cảm nhận sự khác biệt.",
+   "a": [
+    "sun",
+    "sing",
+    "celebrate",
+    "cheer",
+    "firework",
+    "house"
+   ],
+   "b": [
+    "shy",
+    "wish",
+    "fish",
+    "wash",
+    "shine",
+    "shop"
+   ],
+   "tips": [
+    "Khi phát âm /s/, môi bạn không tròn.",
+    "Khi phát âm /ʃ/, môi bạn phải tròn lại như đang huýt sáo.",
+    "Âm /s/ nghe sắc và rõ hơn âm /ʃ/."
+   ],
+   "twister": [
+    "Sam wishes to shine with shy smiles.",
+    "Sam ước muốn tỏa sáng với những nụ cười e thẹn."
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What should children do during Tet?",
+    "options": [
+     "behave well",
+     "throw things",
+     "make noise",
+     "run about"
+    ],
+    "answer": 0,
+    "why": "Đoạn hội thoại khuyên trẻ em nên cư xử tốt (behave well) trong dịp lễ."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word has the sound /ʃ/?",
+    "options": [
+     "cheer",
+     "wish",
+     "strike",
+     "firework"
+    ],
+    "answer": 1,
+    "why": "Từ 'wish' chứa âm /ʃ/ (âm 'sh'), các từ còn lại chứa âm /s/ hoặc âm khác."
+   },
+   {
+    "type": "mcq",
+    "q": "We ______ the house with flowers.",
+    "options": [
+     "celebrate",
+     "decorate",
+     "throw",
+     "strike"
+    ],
+    "answer": 1,
+    "why": "Chúng ta 'trang hoàng' (decorate) ngôi nhà bằng hoa, các từ khác không hợp ngữ cảnh."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "options": [
+     "Children shouldn't behave well.",
+     "Children should not throw things.",
+     "Children should throw things.",
+     "Children shouldn't clean."
+    ],
+    "answer": 1,
+    "why": "Câu 'Children should not throw things' (Trẻ em không nên ném đồ) là lời khuyên đúng, các câu còn lại sai logic."
+   },
+   {
+    "type": "mcq",
+    "q": "What sound is in the word 'sun'?",
+    "options": [
+     "/ʃ/",
+     "/s/",
+     "/z/",
+     "/sh/"
+    ],
+    "answer": 1,
+    "why": "Từ 'sun' bắt đầu bằng âm /s/."
+   },
+   {
+    "type": "tf",
+    "q": "We use 'any' in positive sentences like 'I have any lucky money.'",
+    "answer": false,
+    "why": "Chúng ta dùng 'some' trong câu khẳng định, còn 'any' dùng trong câu phủ định hoặc nghi vấn."
+   },
+   {
+    "type": "tf",
+    "q": "The bell strikes at midnight on New Year's Eve.",
+    "answer": true,
+    "why": "Đây là thông tin đúng theo ngữ cảnh Tết và từ 'strike' nghĩa là điểm (chuông)."
+   },
+   {
+    "type": "tf",
+    "q": "You should visit relatives during Tet.",
+    "answer": true,
+    "why": "Đây là một hoạt động truyền thống và lời khuyên đúng trong dịp Tết."
+   },
+   {
+    "type": "fill",
+    "q": "You ______ not throw old things away.",
+    "answers": [
+     "should"
+    ],
+    "why": "Cấu trúc 'should not' dùng để đưa ra lời khuyên không nên làm gì đó."
+   },
+   {
+    "type": "fill",
+    "q": "We have ______ lucky money in red envelopes.",
+    "answers": [
+     "some"
+    ],
+    "why": "Câu khẳng định về số lượng không xác định dùng 'some'."
+   },
+   {
+    "type": "fill",
+    "q": "Do you have ______ fireworks?",
+    "answers": [
+     "any"
+    ],
+    "why": "Câu hỏi (interrogative) dùng 'any' để hỏi về số lượng."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "behave",
+      "cư xử"
+     ],
+     [
+      "decorate",
+      "trang hoàng"
+     ],
+     [
+      "lucky money",
+      "tiền lì xì"
+     ],
+     [
+      "strike",
+      "điểm (chuông)"
+     ]
+    ],
+    "why": "Các cặp từ này là nghĩa chính xác của từ vựng trong bài học."
+   }
+  ]
+ },
+ "unresolved": []
+}

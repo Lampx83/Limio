@@ -1,0 +1,104 @@
+{
+ "unit": 4,
+ "kind": "lb",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta sẽ cùng ôn lại những gì đã học về khu phố của mình và làm một dự án nhỏ thú vị. Bạn hãy cùng Ben và Lucy khám phá những nơi tuyệt vời và so sánh chúng nhé!",
+  "recap": [
+   "Vocabulary: Nhớ các từ chỉ địa điểm như art gallery, railway station, square, và các tính từ như busy, narrow, faraway.",
+   "Pronunciation: Phân biệt âm /ɪ/ (ngắn, như 'big') và /iː/ (dài, như 'see') trong các từ như 'busy' và 'street'.",
+   "Grammar: Sử dụng tính từ so sánh hơn (tính từ ngắn thêm -er than; tính từ dài dùng more ... than) để so sánh các địa điểm.",
+   "Directions: Biết cách chỉ đường đơn giản với các từ: cross the road, turn left/right, go straight, và finally.",
+   "Describing: Sử dụng 'There is/There are' để mô tả nơi chốn và 'like + V-ing' để nói về sở thích.",
+   "Vocabulary: Ôn lại các từ chỉ sự so sánh như 'less traffic', 'more exciting', và các từ chỉ vị trí như 'in front of', 'next to'."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which word has the long /iː/ sound?",
+    "options": [
+     "busy",
+     "city",
+     "street",
+     "sit"
+    ],
+    "answer": 2,
+    "why": "Từ 'street' chứa âm /iː/ dài, trong khi 'busy', 'city', và 'sit' chứa âm /ɪ/ ngắn."
+   },
+   {
+    "type": "mcq",
+    "q": "Complete the sentence: 'The art gallery is _____ than the cinema.'",
+    "options": [
+     "more quiet",
+     "quieter",
+     "quietest",
+     "quiet"
+    ],
+    "answer": 1,
+    "why": "Tính từ 'quiet' là tính từ ngắn, nên khi so sánh hơn ta thêm '-er' thành 'quieter'."
+   },
+   {
+    "type": "mcq",
+    "q": "What does 'cross' mean in the sentence 'Please cross the road'?",
+    "options": [
+     "đi bộ qua",
+     "đi bộ chậm",
+     "đi bộ nhanh",
+     "đi bộ quanh"
+    ],
+    "answer": 0,
+    "why": "'Cross' có nghĩa là đi ngang qua hoặc băng qua một con đường hoặc cây cầu."
+   },
+   {
+    "type": "tf",
+    "q": "We use 'dislike' to say we like something very much.",
+    "answer": false,
+    "why": "Sai, 'dislike' có nghĩa là không thích hoặc ghét, trái ngược với 'like'."
+   },
+   {
+    "type": "tf",
+    "q": "We use 'more exciting than' to compare two places.",
+    "answer": true,
+    "why": "Đúng, 'exciting' là tính từ dài nên ta dùng 'more ... than' để so sánh hơn."
+   },
+   {
+    "type": "fill",
+    "q": "There _____ a sandy beach near my house.",
+    "answers": [
+     "is"
+    ],
+    "why": "Chủ ngữ 'a sandy beach' là số ít, nên ta dùng 'there is'."
+   },
+   {
+    "type": "fill",
+    "q": "Ben _____ the busy street because it is too noisy.",
+    "answers": [
+     "dislikes"
+    ],
+    "why": "Chủ ngữ 'Ben' là số ít (anh ấy), nên động từ 'dislike' chia thành 'dislikes'."
+   },
+   {
+    "type": "fill",
+    "q": "Go straight and _____ the road carefully.",
+    "answers": [
+     "cross"
+    ],
+    "why": "Câu này là mệnh lệnh, cần động từ 'cross' (băng qua) để chỉ hành động đi qua đường."
+   }
+  ],
+  "project": {
+   "title": "Dự án: Bản đồ khu phố mơ ước",
+   "task": "Bạn hãy vẽ một bản đồ đơn giản về khu phố mơ ước của mình và viết một đoạn văn ngắn giới thiệu nó. Trong bản đồ, bạn cần có ít nhất ba địa điểm (ví dụ: công viên, thư viện, quán cà phê) và so sánh chúng với khu phố hiện tại của bạn. Hãy sử dụng các từ chỉ đường và tính từ so sánh hơn.",
+   "steps": [
+    "Vẽ một bản đồ nhỏ trên giấy, bao gồm các địa điểm như park, art gallery, và railway station.",
+    "Viết 3-5 câu giới thiệu về khu phố của bạn, sử dụng 'There is' và 'There are'.",
+    "So sánh khu phố của bạn với nơi khác bằng cách dùng tính từ so sánh hơn (ví dụ: 'quieter than', 'more exciting than').",
+    "Thêm hướng dẫn đường đi đơn giản từ ga tàu hoả đến công viên (ví dụ: 'Go straight, then turn left')."
+   ],
+   "model": "My neighbourhood is very beautiful. There is a big park and a modern art gallery. The park is quieter than the busy city centre. You can go straight from the railway station and turn left to see the beach. I love this place!"
+  }
+ },
+ "unresolved": [
+  "quiz needs at least 9 items"
+ ],
+ "note": "quiz ít hơn mức tối thiểu 1 câu sau khi loại câu bị bộ giải/giáo viên Qwen đánh dấu"
+}

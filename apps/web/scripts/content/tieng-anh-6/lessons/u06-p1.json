@@ -1,0 +1,279 @@
+{
+ "unit": 6,
+ "kind": "p1",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại từ vựng về Tết và luyện cách dùng 'should/shouldn't' để đưa ra lời khuyên, cũng như phân biệt âm /s/ và /ʃ/. Hãy đọc kỹ hướng dẫn và hoàn thành các bài tập dưới đây.",
+  "box": [
+   "decorate",
+   "behave",
+   "lucky",
+   "celebrate",
+   "firework",
+   "cheer",
+   "gathering",
+   "relative",
+   "temple",
+   "strike"
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Điền từ còn thiếu (đã cho chữ cái đầu)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "We ______ the house with flowers and lights before Tet. (trang hoàng)",
+      "hint": "d _ _ _ _ _ _ _ _",
+      "answers": [
+       "decorate"
+      ],
+      "why": "Từ 'decorate' có nghĩa là trang hoàng, phù hợp với ngữ cảnh trang trí nhà cửa.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Children ______ well during the holiday so their parents are happy. (cư xử)",
+      "hint": "b _ _ _ _ _ _",
+      "answers": [
+       "behave"
+      ],
+      "why": "Động từ 'behave' có nghĩa là cư xử, thường đi với trạng từ 'well'.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Grandparents give children red envelopes with ______ money. (tiền may mắn)",
+      "hint": "l _ _ _ _ _",
+      "answers": [
+       "lucky"
+      ],
+      "why": "Từ 'lucky' có nghĩa là may mắn, dùng trong cụm 'lucky money' (tiền lì xì).",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "We ______ the New Year with a big family dinner. (tổ chức lễ)",
+      "hint": "c _ _ _ _ _ _ _ _ _",
+      "answers": [
+       "celebrate"
+      ],
+      "why": "Động từ 'celebrate' có nghĩa là tổ chức lễ hoặc kỷ niệm một dịp đặc biệt.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "We watch beautiful ______ in the sky at midnight. (pháo hoa)",
+      "hint": "f _ _ _ _ _ _ _ _",
+      "answers": [
+       "firework"
+      ],
+      "why": "Từ 'firework' có nghĩa là pháo hoa, thường được ngắm vào đêm giao thừa.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Ghép định nghĩa với từ vựng",
+    "items": [
+     {
+      "type": "match",
+      "pairs": [
+       [
+        "To act in a good way",
+        "behave"
+       ],
+       [
+        "Money for good luck",
+        "lucky money"
+       ],
+       [
+        "To make a place look nice with things",
+        "decorate"
+       ],
+       [
+        "To have a family gathering",
+        "celebrate"
+       ],
+       [
+        "Bright lights and sounds in the sky",
+        "firework"
+       ]
+      ],
+      "why": "Bài tập này giúp bạn nhớ nghĩa của các từ vựng về Tết đã học.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Chọn từ đúng nhất trong ngữ cảnh",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "You should ______ before you enter the room.",
+      "options": [
+       "knock",
+       "throw",
+       "strike",
+       "cheer"
+      ],
+      "answer": 0,
+      "why": "Chúng ta 'knock' (gõ cửa) trước khi vào phòng, không phải ném hay đánh.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "We ______ the house with red things for Tet.",
+      "options": [
+       "decorate",
+       "clean",
+       "wash",
+       "buy"
+      ],
+      "answer": 0,
+      "why": "Chúng ta 'decorate' (trang hoàng) nhà cửa bằng đồ đỏ.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Children ______ run about the house loudly.",
+      "options": [
+       "shouldn't",
+       "should",
+       "can",
+       "must"
+      ],
+      "answer": 0,
+      "why": "Trẻ em không nên chạy ồn ào trong nhà, vì vậy dùng 'shouldn't'.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "My family ______ the New Year together.",
+      "options": [
+       "celebrate",
+       "decorate",
+       "behave",
+       "throw"
+      ],
+      "answer": 0,
+      "why": "Gia đình 'celebrate' (tổ chức lễ) Tết cùng nhau.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Look at the sky! The ______ are very beautiful.",
+      "options": [
+       "fireworks",
+       "flowers",
+       "coins",
+       "clothes"
+      ],
+      "answer": 0,
+      "why": "Pháo hoa ('fireworks') được bắn lên trời, không phải hoa hay tiền xu.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Điền từ vào chỗ trống (dùng từ trong khung)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "We need to ______ the house before the visitors arrive.",
+      "hint": "d _ _ _ _ _ _ _ _",
+      "answers": [
+       "decorate"
+      ],
+      "why": "Chúng ta cần trang hoàng nhà cửa trước khi khách đến.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "You should ______ well when you visit your relatives.",
+      "hint": "b _ _ _ _ _ _",
+      "answers": [
+       "behave"
+      ],
+      "why": "Bạn nên cư xử tốt khi đến thăm họ hàng.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "I want to get some ______ money from my grandparents.",
+      "hint": "l _ _ _ _ _",
+      "answers": [
+       "lucky"
+      ],
+      "why": "Tôi muốn nhận tiền may mắn từ ông bà.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "We ______ Tet with many traditional activities.",
+      "hint": "c _ _ _ _ _ _ _ _ _",
+      "answers": [
+       "celebrate"
+      ],
+      "why": "Chúng ta tổ chức Tết với nhiều hoạt động truyền thống.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "We watch the ______ at midnight on New Year's Eve.",
+      "hint": "f _ _ _ _ _ _ _ _",
+      "answers": [
+       "firework"
+      ],
+      "why": "Chúng ta xem pháo hoa vào lúc nửa đêm.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Phân biệt âm /s/ và /ʃ/",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Which word has the sound /ʃ/?",
+      "options": [
+       "shy",
+       "sun",
+       "sing",
+       "clean"
+      ],
+      "answer": 0,
+      "why": "Từ 'shy' có âm /ʃ/, còn 'sun', 'sing', 'clean' có âm /s/.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which word has the sound /s/?",
+      "options": [
+       "fish",
+       "wish",
+       "shout",
+       "sun"
+      ],
+      "answer": 3,
+      "why": "Từ 'sun' có âm /s/, còn 'fish', 'wish', 'shout' có âm /ʃ/.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Find the word with a different sound:",
+      "options": [
+       "celebrate",
+       "cheer",
+       "shy",
+       "clean"
+      ],
+      "answer": 2,
+      "why": "Từ 'shy' có âm /ʃ/, còn 'celebrate', 'cheer', 'clean' có âm /s/.",
+      "level": 3
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "vá từng mảnh bằng Qwen"
+}

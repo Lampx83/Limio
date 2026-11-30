@@ -1,0 +1,177 @@
+{
+ "unit": 3,
+ "kind": "cm",
+ "data": {
+  "intro": "Bài học hôm nay giúp em và bạn của mình nói về ngoại hình và tính cách của bạn bè, đồng thời kể về những hoạt động đang diễn ra tại trại hè. Em hãy cùng Mai và Nam tham gia cuộc trò chuyện vui vẻ nhé!",
+  "patterns": [
+   {
+    "en": "What does he/she look like?",
+    "vi": "Anh ấy/Cô ấy trông như thế nào?",
+    "use": "Dùng để hỏi về ngoại hình (tóc, mắt, khuôn mặt, chiều cao)."
+   },
+   {
+    "en": "He/She has long black hair and bright brown eyes.",
+    "vi": "Anh ấy/Cô ấy có mái tóc đen dài và đôi mắt nâu sáng.",
+    "use": "Dùng để trả lời câu hỏi về ngoại hình, dùng 'has' cho số ít."
+   },
+   {
+    "en": "What is he/she like?",
+    "vi": "Anh ấy/Cô ấy tính tình như thế nào?",
+    "use": "Dùng để hỏi về tính cách (thân thiện, hài hước, chăm chỉ...)."
+   },
+   {
+    "en": "He/She is kind and very helpful.",
+    "vi": "Anh ấy/Cô ấy rất tốt bụng và hay giúp đỡ người khác.",
+    "use": "Dùng để mô tả tính cách, dùng 'is' cho số ít."
+   },
+   {
+    "en": "He/She is ____ing now.",
+    "vi": "Anh ấy/Cô ấy đang ____.",
+    "use": "Dùng thì hiện tại tiếp diễn để nói về hành động đang xảy ra lúc nói."
+   },
+   {
+    "en": "They are playing football at the moment.",
+    "vi": "Bọn họ đang chơi bóng đá lúc này.",
+    "use": "Dùng cho nhiều người (they) với động từ thêm 'ing'."
+   },
+   {
+    "en": "This is my best friend, Mai.",
+    "vi": "Đây là bạn thân của tôi, Mai.",
+    "use": "Dùng để giới thiệu người khác."
+   },
+   {
+    "en": "Nice to meet you.",
+    "vi": "Rất vui được gặp bạn.",
+    "use": "Lời chào khi gặp bạn mới hoặc khi giới thiệu."
+   }
+  ],
+  "model": [
+   {
+    "who": "Mai",
+    "en": "Hello, Nam! This is my new friend, Linh. She is at the summer camp with us.",
+    "vi": "Xin chào, Nam! Đây là bạn mới của mình, Linh. Bạn ấy đang ở trại hè với chúng mình."
+   },
+   {
+    "who": "Nam",
+    "en": "Nice to meet you, Linh. What does she look like?",
+    "vi": "Rất vui được gặp bạn, Linh. Bạn ấy trông như thế nào?"
+   },
+   {
+    "who": "Mai",
+    "en": "She has long curly hair and a round face. She is very slim.",
+    "vi": "Bạn ấy có mái tóc đen dài xoăn và khuôn mặt tròn. Bạn ấy rất mảnh mai."
+   },
+   {
+    "who": "Nam",
+    "en": "She looks friendly. What is she like?",
+    "vi": "Bạn ấy trông rất thân thiện. Tính tình bạn ấy như thế nào?"
+   },
+   {
+    "who": "Mai",
+    "en": "She is clever and creative. She likes drawing pictures.",
+    "vi": "Bạn ấy thông minh và sáng tạo. Bạn ấy thích vẽ tranh."
+   },
+   {
+    "who": "Nam",
+    "en": "Look! She is playing badminton now. She is very active.",
+    "vi": "Nhìn kìa! Bạn ấy đang chơi cầu lông lúc này. Bạn ấy rất năng động."
+   },
+   {
+    "who": "Linh",
+    "en": "Yes, I am having fun at the camp. This is my favourite activity.",
+    "vi": "Đúng vậy, mình đang rất vui ở trại hè. Đây là hoạt động yêu thích của mình."
+   },
+   {
+    "who": "Mai",
+    "en": "We are going to the library later. We are learning English together.",
+    "vi": "Chúng mình sẽ đến thư viện sau. Chúng mình đang học tiếng Anh cùng nhau."
+   }
+  ],
+  "tasks": [
+   {
+    "prompt": "Hãy giới thiệu một người bạn thân của em cho bạn cùng lớp, nói về ngoại hình và tính cách của bạn ấy.",
+    "answer": "This is my best friend, Tuan. He has short black hair and big eyes. He is kind and funny. He is playing football now."
+   },
+   {
+    "prompt": "Hãy mô tả những gì bạn đang làm tại trại hè lúc này bằng thì hiện tại tiếp diễn.",
+    "answer": "I am sitting on the grass. I am eating a sandwich. My friends are playing basketball near the field."
+   },
+   {
+    "prompt": "Hãy hỏi bạn của mình về ngoại hình và tính cách của một người nổi tiếng mà bạn cùng lớp biết.",
+    "answer": "What does she look like? She has blonde hair and a small nose. What is she like? She is very confident and caring."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Mai says: 'She has long curly hair.' What is Mai describing?",
+    "options": [
+     "Her personality",
+     "Her appearance",
+     "Her favourite sport",
+     "Her school"
+    ],
+    "answer": 1,
+    "why": "Câu nói về tóc (hair) là mô tả ngoại hình (appearance), không phải tính cách hay sở thích."
+   },
+   {
+    "type": "fill",
+    "q": "Linh _______ playing badminton at the moment.",
+    "answers": [
+     "is"
+    ],
+    "why": "Chủ ngữ 'Linh' là số ít (she), nên động từ to be phải là 'is' để tạo thì hiện tại tiếp diễn."
+   },
+   {
+    "type": "tf",
+    "q": "Câu 'He is a careful boy' nói về tính cách của bạn ấy.",
+    "answer": true,
+    "why": "Từ 'careful' (cẩn thận) là một tính từ chỉ tính cách (personality)."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct to ask about personality?",
+    "options": [
+     "What does he look like?",
+     "What is he like?",
+     "What is he looking like?",
+     "What does he like?"
+    ],
+    "answer": 1,
+    "why": "'What is he like?' dùng để hỏi về tính cách, còn 'What does he look like?' hỏi về ngoại hình."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "active",
+      "năng động"
+     ],
+     [
+      "shy",
+      "nhút nhát"
+     ],
+     [
+      "slim",
+      "mảnh mai"
+     ],
+     [
+      "clever",
+      "thông minh"
+     ]
+    ],
+    "why": "Các từ vựng này đều là tính từ chỉ tính cách hoặc ngoại hình trong bài học Unit 3."
+   },
+   {
+    "type": "fill",
+    "q": "They _______ learning English together in the library.",
+    "answers": [
+     "are"
+    ],
+    "why": "Chủ ngữ 'They' là số nhiều, nên động từ to be phải là 'are' trong thì hiện tại tiếp diễn."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "vá từng mảnh bằng Qwen"
+}

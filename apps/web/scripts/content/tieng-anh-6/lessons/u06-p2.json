@@ -1,0 +1,307 @@
+{
+ "unit": 6,
+ "kind": "p2",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại cách dùng 'should/shouldn't' để đưa ra lời khuyên cho trẻ em trong ngày Tết và cách dùng 'some/any' để nói về số lượng. Hãy đọc kỹ hướng dẫn và làm bài nhé!",
+  "tips": [
+   "Dùng 'should' để khuyên làm điều tốt.",
+   "Dùng 'shouldn't' để khuyên không làm điều xấu.",
+   "Dùng 'some' cho câu khẳng định.",
+   "Dùng 'any' cho câu phủ định và câu hỏi.",
+   "Nhớ chia động từ sau 'should' ở dạng nguyên thể."
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Chọn câu trả lời đúng nhất",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Children ____ play with fireworks near the house.",
+      "options": [
+       "should",
+       "shouldn't",
+       "can",
+       "must"
+      ],
+      "answer": 1,
+      "why": "Chúng ta dùng 'shouldn't' để khuyên không làm điều nguy hiểm như chơi pháo hoa gần nhà.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Linh says, 'We ____ visit our relatives during Tet.'",
+      "options": [
+       "should",
+       "shouldn't",
+       "don't",
+       "aren't"
+      ],
+      "answer": 0,
+      "why": "Đây là lời khuyên tốt, nên dùng 'should' + động từ nguyên thể.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "There is ____ milk in the fridge for the breakfast.",
+      "options": [
+       "any",
+       "some",
+       "no",
+       "many"
+      ],
+      "answer": 1,
+      "why": "Câu khẳng định, 'milk' là danh từ không đếm được, nên dùng 'some'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Do we have ____ red envelopes for the children?",
+      "options": [
+       "some",
+       "any",
+       "much",
+       "a"
+      ],
+      "answer": 1,
+      "why": "Đây là câu hỏi, nên dùng 'any' với danh từ đếm được hoặc không đếm được.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Long ____ break things in the house during the holiday.",
+      "options": [
+       "should",
+       "shouldn't",
+       "can",
+       "is"
+      ],
+      "answer": 1,
+      "why": "Hành động 'break things' là không tốt, nên dùng 'shouldn't' để khuyên ngăn.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Chia động từ trong ngoặc",
+    "items": [
+     {
+      "type": "fill",
+      "q": "You should ____ (decorate) the house with peach flowers.",
+      "hint": "v (decorate)",
+      "answers": [
+       "decorate"
+      ],
+      "why": "Sau 'should' luôn dùng động từ nguyên thể không có 'to'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Children shouldn't ____ (throw) coins into the river.",
+      "hint": "v (throw)",
+      "answers": [
+       "throw"
+      ],
+      "why": "Sau 'shouldn't' luôn dùng động từ nguyên thể không có 'to'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "We have ____ (some) lucky money in the envelope.",
+      "hint": "s o m e",
+      "answers": [
+       "some"
+      ],
+      "why": "Câu khẳng định, dùng 'some' để chỉ số lượng tiền lì xì.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "There aren't ____ (any) sweets left on the table.",
+      "hint": "a n y",
+      "answers": [
+       "any"
+      ],
+      "why": "Câu phủ định với 'aren't', dùng 'any' để chỉ không có kẹo.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "You should ____ (be) careful when you strike the bell.",
+      "hint": "b e",
+      "answers": [
+       "be"
+      ],
+      "why": "Sau 'should' dùng động từ 'be' ở dạng nguyên thể.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Biến đổi câu theo yêu cầu",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make it negative: You should eat lots of sweets.",
+      "answers": [
+       "You shouldn't eat lots of sweets.",
+       "You should not eat lots of sweets."
+      ],
+      "why": "Thêm 'not' sau 'should' để tạo thành câu phủ định, viết tắt là 'shouldn't'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it a question: They have some lucky money.",
+      "answers": [
+       "Do they have any lucky money?"
+      ],
+      "why": "Câu hỏi với 'have' (sở hữu) dùng trợ động từ 'Do' đứng đầu câu, đổi 'some' thành 'any'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it negative: We should visit the temple.",
+      "answers": [
+       "We shouldn't visit the temple.",
+       "We should not visit the temple."
+      ],
+      "why": "Thêm 'not' sau 'should' để khuyên không làm điều đó.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it a question: There is some paper on the desk.",
+      "answers": [
+       "Is there any paper on the desk?"
+      ],
+      "why": "Câu hỏi 'There is' đảo 'Is' lên đầu và đổi 'some' thành 'any'.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Chọn từ đúng để hoàn thành câu",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "You ____ buy new clothes for the New Year.",
+      "options": [
+       "should",
+       "shouldn't",
+       "can't",
+       "don't"
+      ],
+      "answer": 0,
+      "why": "Mua quần áo mới là lời khuyên tốt cho ngày Tết, dùng 'should'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "There isn't ____ water in the bowl.",
+      "options": [
+       "some",
+       "any",
+       "many",
+       "much"
+      ],
+      "answer": 1,
+      "why": "Câu phủ định với 'isn't', dùng 'any' cho danh từ không đếm được.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "We have ____ rice cakes for the family gathering.",
+      "options": [
+       "any",
+       "some",
+       "no",
+       "much"
+      ],
+      "answer": 1,
+      "why": "Câu khẳng định, dùng 'some' để chỉ có một số bánh gạo.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "You ____ be loud in the temple.",
+      "options": [
+       "should",
+       "shouldn't",
+       "can",
+       "must"
+      ],
+      "answer": 1,
+      "why": "Không nên ồn ào ở chùa, dùng 'shouldn't' để khuyên.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Are there ____ red envelopes for us?",
+      "options": [
+       "some",
+       "any",
+       "a",
+       "one"
+      ],
+      "answer": 1,
+      "why": "Câu hỏi, dùng 'any' với danh từ đếm được số nhiều.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Sắp xếp các từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "Children",
+       "should",
+       "not",
+       "throw",
+       "fireworks",
+       "at",
+       "people"
+      ],
+      "why": "Quy tắc cấu trúc lời khuyên phủ định: Chủ ngữ + should + not + động từ nguyên mẫu + tân ngữ.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "You",
+       "should",
+       "decorate",
+       "the",
+       "house",
+       "for",
+       "Tet"
+      ],
+      "why": "Quy tắc cấu trúc lời khuyên khẳng định: Chủ ngữ + should + động từ nguyên mẫu + tân ngữ.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "Are",
+       "there",
+       "any",
+       "red",
+       "envelopes",
+       "in",
+       "the",
+       "cupboard"
+      ],
+      "why": "Quy tắc câu hỏi Yes/No với 'There are': Are + there + any + danh từ số nhiều + giới từ chỉ nơi chốn.",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}

@@ -1,0 +1,246 @@
+{
+ "unit": 2,
+ "kind": "p1",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại từ vựng về các loại nhà, phòng và đồ đạc trong nhà, đồng thời luyện tập cách sử dụng giới từ chỉ vị trí và sở hữu cách. Hãy cùng Emma và Tuấn khám phá ngôi nhà của họ nhé!",
+  "box": [
+   "cupboard",
+   "wardrobe",
+   "chest of drawers",
+   "kitchen",
+   "hall",
+   "between",
+   "next to",
+   "in front of",
+   "flat",
+   "furniture"
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Điền từ còn thiếu (đã cho chữ cái đầu)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "I keep my clothes in a big ____ (Tủ đựng quần áo).",
+      "hint": "w _ _ _ _ _ _ _",
+      "answers": [
+       "wardrobe"
+      ],
+      "why": "Từ 'wardrobe' nghĩa là tủ đựng quần áo, bắt đầu bằng chữ 'w' và có 8 chữ cái.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "We cook food in the ____ (Bếp nấu).",
+      "hint": "k _ _ _ _ _ _",
+      "answers": [
+       "kitchen"
+      ],
+      "why": "Từ 'kitchen' nghĩa là nhà bếp, bắt đầu bằng chữ 'k' và có 7 chữ cái.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "The sofa is ____ (ở giữa) the two chairs.",
+      "hint": "b _ _ _ _ _ _",
+      "answers": [
+       "between"
+      ],
+      "why": "Giới từ 'between' có nghĩa là ở giữa hai vật, bắt đầu bằng chữ 'b' và có 7 chữ cái.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "We live in a small ____ (Căn hộ).",
+      "hint": "f _ _ _ _",
+      "answers": [
+       "flat"
+      ],
+      "why": "Từ 'flat' nghĩa là căn hộ, bắt đầu bằng chữ 'f' và có 5 chữ cái.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Ghép định nghĩa với từ vựng",
+    "items": [
+     {
+      "type": "match",
+      "pairs": [
+       [
+        "The entrance room of a house",
+        "hall"
+       ],
+       [
+        "All the things like tables and chairs in a house",
+        "furniture"
+       ],
+       [
+        "A place where you cook food",
+        "kitchen"
+       ],
+       [
+        "Beside something",
+        "next to"
+       ],
+       [
+        "A place for storing plates",
+        "cupboard"
+       ]
+      ],
+      "why": "Ghép đúng định nghĩa tiếng Anh với từ vựng tiếng Anh tương ứng trong bài học: 'hall' là sảnh vào, 'furniture' là đồ đạc, 'kitchen' là nhà bếp, 'next to' là bên cạnh, 'cupboard' là tủ đựng.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Chọn từ thích hợp nhất",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Where do you put the plates? In the ____.",
+      "options": [
+       "bedroom",
+       "cupboard",
+       "garden",
+       "pool"
+      ],
+      "answer": 1,
+      "why": "Chúng ta cất đĩa vào 'cupboard' (tủ đựng bát đĩa), không phải phòng ngủ, vườn hay hồ bơi.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "The cat is sleeping ____ the table.",
+      "options": [
+       "between",
+       "next to",
+       "in",
+       "on"
+      ],
+      "answer": 1,
+      "why": "Câu này cần giới từ chỉ vị trí. 'next to' (bên cạnh) là hợp lý nhất cho một con mèo ngủ gần bàn.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "I live in a ____ with my family in the city.",
+      "options": [
+       "country house",
+       "flat",
+       "garden",
+       "pool"
+      ],
+      "answer": 1,
+      "why": "Ở thành phố, người ta thường sống trong 'flat' (căn hộ), không phải nhà quê hay vườn.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Look at the ____! It is very heavy.",
+      "options": [
+       "furniture",
+       "pencil",
+       "cap",
+       "pen"
+      ],
+      "answer": 0,
+      "why": "Chỉ có 'furniture' (đồ đạc) mới thường nặng và là danh từ không đếm được phù hợp ngữ cảnh này.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "The lamp is ____ the desk.",
+      "options": [
+       "under",
+       "in front of",
+       "on",
+       "between"
+      ],
+      "answer": 2,
+      "why": "Đèn thường được đặt 'on' (trên) bàn học.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Điền từ vào chỗ trống (dùng từ trong khung)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Emma's new house is a ____.",
+      "hint": "Từ trong khung: flat",
+      "answers": [
+       "flat"
+      ],
+      "why": "Câu nói về loại nhà, từ 'flat' (căn hộ) phù hợp với ngữ cảnh sống ở thành phố.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "The ____ is between the door and the window.",
+      "hint": "Từ trong khung: hall",
+      "answers": [
+       "hall"
+      ],
+      "why": "Sảnh (hall) thường nằm ở vị trí giữa cửa ra vào và cửa sổ hoặc các phòng khác.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "There is a big ____ in the bedroom for my clothes.",
+      "hint": "Từ trong khung: wardrobe",
+      "answers": [
+       "wardrobe"
+      ],
+      "why": "Tủ quần áo (wardrobe) là đồ đạc cần thiết trong phòng ngủ.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "We need more ____ for the living room.",
+      "hint": "Từ trong khung: furniture",
+      "answers": [
+       "furniture"
+      ],
+      "why": "Chúng ta cần thêm 'furniture' (đồ đạc) cho phòng khách.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Luyện phát âm âm cuối /s/ và /z/",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Which word has the /z/ sound at the end?",
+      "options": [
+       "beds",
+       "cups",
+       "books",
+       "chairs"
+      ],
+      "answer": 3,
+      "why": "'chairs' kết thúc bằng âm hữu thanh nên phát âm là /z/. 'beds', 'cups', 'books' kết thúc bằng âm vô thanh nên là /s/.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which word is different? (Chọn từ có âm cuối khác)",
+      "options": [
+       "tables",
+       "chairs",
+       "doors",
+       "cups"
+      ],
+      "answer": 3,
+      "why": "'cups' có âm cuối /s/ (sau âm vô thanh 'p'), trong khi 'tables', 'chairs', 'doors' có âm cuối /z/.",
+      "level": 3
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ 3 câu có từ ghép sai/ngoài sách | ít hơn mức tối thiểu 1–2 câu sau khi loại câu lỗi"
+}

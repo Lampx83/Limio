@@ -1,0 +1,222 @@
+{
+ "unit": 3,
+ "kind": "gr",
+ "data": {
+  "intro": "Thì hiện tại tiếp diễn giúp bạn kể về những gì đang diễn ra ngay tại thời điểm nói, rất hữu ích khi mô tả hoạt động tại trại hè hoặc trong lớp học. Hãy cùng Sam và Mia học cách dùng 'am/is/are + V-ing' để nói về các hành động đang xảy ra.",
+  "rules": [
+   {
+    "title": "Cấu trúc cơ bản của thì hiện tại tiếp diễn",
+    "explain": "Chúng ta dùng thì này để nói về hành động đang xảy ra ngay lúc nói. Cấu trúc là: Chủ ngữ + động từ to be (am/is/are) + động từ thêm -ing. 'Am' đi với 'I', 'is' đi với 'He/She/It', và 'are' đi với 'We/You/They'.",
+    "examples": [
+     [
+      "Sam is playing football now.",
+      "Sam đang chơi bóng đá bây giờ."
+     ],
+     [
+      "Mia is drawing a picture.",
+      "Mia đang vẽ một bức tranh."
+     ],
+     [
+      "They are having a picnic in the garden.",
+      "Họ đang có một bữa picnic trong vườn."
+     ]
+    ]
+   },
+   {
+    "title": "Dạng phủ định: đang KHÔNG làm gì",
+    "explain": "Để nói ai đó đang không làm gì, ta thêm 'not' vào sau động từ to be. 'Am not' dùng với 'I', 'is not' (viết tắt là isn't) dùng với 'He/She/It', và 'are not' (viết tắt là aren't) dùng với 'We/You/They'.",
+    "examples": [
+     [
+      "Sam isn't sleeping at the moment.",
+      "Sam đang không ngủ lúc này."
+     ],
+     [
+      "Mia is not doing her homework.",
+      "Mia đang không làm bài tập về nhà."
+     ],
+     [
+      "The kids are not playing badminton.",
+      "Đám trẻ con đang không chơi cầu lông."
+     ]
+    ]
+   },
+   {
+    "title": "Dạng câu hỏi: Có đang... không?",
+    "explain": "Để hỏi ai đó có đang làm gì không, ta đảo động từ to be lên trước chủ ngữ. Câu trả lời ngắn thường là 'Yes, S + am/is/are' hoặc 'No, S + am/is/are not'.",
+    "examples": [
+     [
+      "Is Sam listening to music?",
+      "Sam đang nghe nhạc phải không?"
+     ],
+     [
+      "Are Mia and her friends sharing food?",
+      "Mia và bạn bè cô ấy đang chia sẻ thức ăn phải không?"
+     ],
+     [
+      "Is it raining now?",
+      "Trời đang mưa phải không?"
+     ]
+    ]
+   },
+   {
+    "title": "Quy tắc thêm đuôi -ing cho động từ",
+    "explain": "Hầu hết động từ chỉ cần thêm -ing. Nếu động từ kết thúc bằng 'e' câm, ta bỏ 'e' rồi thêm -ing. Nếu động từ là một âm tiết, kết thúc bằng phụ âm-nguyên âm-phụ âm, ta nhân đôi phụ âm cuối rồi thêm -ing.",
+    "examples": [
+     [
+      "play -> playing",
+      "chơi -> đang chơi"
+     ],
+     [
+      "make -> making",
+      "làm -> đang làm"
+     ],
+     [
+      "run -> running",
+      "chạy -> đang chạy"
+     ]
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Sam play football now.",
+    "right": "Sam is playing football now.",
+    "why": "Thiếu động từ to be 'is' và thiếu đuôi -ing cho động từ 'play' vì hành động đang xảy ra."
+   },
+   {
+    "wrong": "Mia is not draw a picture.",
+    "right": "Mia is not drawing a picture.",
+    "why": "Sau 'is not', động từ phải ở dạng V-ing, không dùng nguyên thể."
+   },
+   {
+    "wrong": "Are they play football?",
+    "right": "Are they playing football?",
+    "why": "Sau động từ to be 'are' trong câu hỏi hiện tại tiếp diễn, động từ chính phải ở dạng V-ing."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Look! Sam _____ a comic book in the library.",
+    "options": [
+     "read",
+     "is reading",
+     "reads",
+     "are reading"
+    ],
+    "answer": 1,
+    "why": "Hành động đang xảy ra ngay lúc nhìn thấy, nên dùng thì hiện tại tiếp diễn với 'is' + 'reading'."
+   },
+   {
+    "type": "mcq",
+    "q": "Mia and her friends _____ at the summer camp right now.",
+    "options": [
+     "is playing",
+     "are playing",
+     "play",
+     "playing"
+    ],
+    "answer": 1,
+    "why": "Chủ ngữ 'Mia and her friends' là số nhiều (They), nên dùng 'are' + 'playing'."
+   },
+   {
+    "type": "tf",
+    "q": "The sentence 'She is not cooking dinner' is in the present continuous tense.",
+    "answer": true,
+    "why": "Câu này có cấu trúc 'is not' + 'cooking' (V-ing), đúng với thì hiện tại tiếp diễn dạng phủ định."
+   },
+   {
+    "type": "fill",
+    "q": "Listen! The bird _____ in the tree.",
+    "answers": [
+     "singing"
+    ],
+    "why": "Hành động đang diễn ra ('Listen!'), chủ ngữ 'The bird' là số ít nên cần 'is singing'. Từ cần điền là 'singing'."
+   },
+   {
+    "type": "mcq",
+    "q": "_____ your brother helping you with your homework?",
+    "options": [
+     "Do",
+     "Is",
+     "Are",
+     "Does"
+    ],
+    "answer": 1,
+    "why": "Câu hỏi hiện tại tiếp diễn với chủ ngữ số ít 'your brother' cần động từ to be 'Is' đứng đầu câu."
+   },
+   {
+    "type": "fill",
+    "q": "They _____ not watching the football match.",
+    "answers": [
+     "are"
+    ],
+    "why": "Chủ ngữ 'They' đi với 'are'. Câu phủ định là 'are not'."
+   },
+   {
+    "type": "mcq",
+    "q": "What _____ Sam doing at the moment?",
+    "options": [
+     "is",
+     "are",
+     "do",
+     "does"
+    ],
+    "answer": 0,
+    "why": "Chủ ngữ 'Sam' là số ít (He), nên câu hỏi cần dùng 'is'."
+   },
+   {
+    "type": "fill",
+    "q": "Mia _____ (draw) a picture of her best friend.",
+    "answers": [
+     "drawing"
+    ],
+    "why": "Hành động đang diễn ra, chủ ngữ 'Mia' (She) cần 'is' + 'drawing'. Từ cần điền là 'drawing'."
+   },
+   {
+    "type": "mcq",
+    "q": "The students _____ playing badminton in the school garden.",
+    "options": [
+     "is",
+     "are",
+     "am",
+     "be"
+    ],
+    "answer": 1,
+    "why": "Chủ ngữ 'The students' là số nhiều, nên dùng 'are'."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "Sam is running.",
+      "Sam đang chạy."
+     ],
+     [
+      "Mia is not sleeping.",
+      "Mia đang không ngủ."
+     ],
+     [
+      "Are they playing?",
+      "Họ đang chơi phải không?"
+     ],
+     [
+      "We are studying.",
+      "Chúng tôi đang học."
+     ]
+    ],
+    "why": "Khớp các câu tiếng Anh ở thì hiện tại tiếp diễn với nghĩa tiếng Việt tương ứng."
+   },
+   {
+    "type": "fill",
+    "q": "Look! The cat _____ on the sofa.",
+    "answers": [
+     "sitting"
+    ],
+    "why": "Hành động đang xảy ra ('Look!'), chủ ngữ 'The cat' là số ít, cần 'is sitting'. Từ cần điền là 'sitting'."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "vá câu mistakes, bỏ 1 câu quiz"
+}

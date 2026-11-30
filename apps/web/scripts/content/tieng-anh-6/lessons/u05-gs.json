@@ -1,0 +1,162 @@
+{
+ "unit": 5,
+ "kind": "gs",
+ "data": {
+  "intro": "Khoa và Lan đang lên kế hoạch cho chuyến đi đến một kỳ quan thiên nhiên tuyệt đẹp. Họ thảo luận về những gì cần mang theo và những quy tắc cần tuân thủ.",
+  "dialogue": [
+   {
+    "who": "Khoa",
+    "en": "Let's go to the amazing waterfall this weekend!",
+    "vi": "Chúng ta hãy đi đến thác nước tuyệt vời này vào cuối tuần này nhé!"
+   },
+   {
+    "who": "Lan",
+    "en": "That sounds great! What must we bring?",
+    "vi": "Nghe tuyệt vời đấy! Chúng ta phải mang theo những gì?"
+   },
+   {
+    "who": "Khoa",
+    "en": "You must take a backpack and suncream.",
+    "vi": "Bạn phải mang theo một chiếc ba lô và kem chống nắng."
+   },
+   {
+    "who": "Lan",
+    "en": "Can we visit the desert or the island?",
+    "vi": "Chúng ta có thể đi thăm sa mạc hoặc hòn đảo không?"
+   },
+   {
+    "who": "Khoa",
+    "en": "No, this place is not a desert. It is an island with a big waterfall.",
+    "vi": "Không, nơi này không phải là sa mạc. Đó là một hòn đảo có một thác nước lớn."
+   },
+   {
+    "who": "Lan",
+    "en": "I will take a compass to find the way.",
+    "vi": "Mình sẽ mang theo một chiếc la bàn để tìm đường."
+   },
+   {
+    "who": "Khoa",
+    "en": "Remember, you must not litter here.",
+    "vi": "Nhớ nhé, bạn không được vứt rác bừa bãi ở đây."
+   },
+   {
+    "who": "Lan",
+    "en": "Okay, I will follow the rules.",
+    "vi": "Được rồi, mình sẽ tuân theo các quy tắc."
+   }
+  ],
+  "key": [
+   {
+    "w": "backpack",
+    "ex": [
+     "I put my books in my backpack.",
+     "Tôi bỏ sách vào trong ba lô của tôi."
+    ]
+   },
+   {
+    "w": "waterfall",
+    "ex": [
+     "The waterfall is very big and beautiful.",
+     "Thác nước rất lớn và đẹp."
+    ]
+   },
+   {
+    "w": "island",
+    "ex": [
+     "They live on a small island.",
+     "Họ sống trên một hòn đảo nhỏ."
+    ]
+   },
+   {
+    "w": "desert",
+    "ex": [
+     "The desert is hot and dry.",
+     "Sa mạc rất nóng và khô."
+    ]
+   },
+   {
+    "w": "litter",
+    "ex": [
+     "You must not litter in the park.",
+     "Bạn không được vứt rác bừa bãi trong công viên."
+    ]
+   },
+   {
+    "w": "amazing",
+    "ex": [
+     "The place is amazing.",
+     "Nơi này thật tuyệt vời."
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What must Lan bring for the trip?",
+    "options": [
+     "a sandwich",
+     "a backpack",
+     "a bicycle",
+     "a computer"
+    ],
+    "answer": 1,
+    "why": "Trong hội thoại, Khoa nói: 'You must take a backpack' (Bạn phải mang theo một chiếc ba lô)."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the place like?",
+    "options": [
+     "It is a desert.",
+     "It is a town.",
+     "It is an island.",
+     "It is a flat."
+    ],
+    "answer": 2,
+    "why": "Khoa nói: 'It is an island' (Đó là một hòn đảo), không phải sa mạc."
+   },
+   {
+    "type": "tf",
+    "q": "Khoa says they can visit a desert.",
+    "answer": false,
+    "why": "Khoa nói 'No, this place is not a desert' (Không, nơi này không phải là sa mạc)."
+   },
+   {
+    "type": "tf",
+    "q": "Lan says she will follow the rules.",
+    "answer": true,
+    "why": "Lan trả lời: 'Okay, I will follow the rules' (Được rồi, mình sẽ tuân theo các quy tắc)."
+   },
+   {
+    "type": "fill",
+    "q": "You must not ____ in the park.",
+    "answers": [
+     "litter"
+    ],
+    "why": "Hội thoại nhắc nhở: 'you must not litter here' (bạn không được vứt rác bừa bãi ở đây)."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "backpack",
+      "ba lô"
+     ],
+     [
+      "waterfall",
+      "thác nước"
+     ],
+     [
+      "desert",
+      "sa mạc"
+     ],
+     [
+      "litter",
+      "vứt rác bừa bãi"
+     ]
+    ],
+    "why": "Các từ vựng này xuất hiện trong bài hội thoại và là từ khóa của bài học."
+   }
+  ]
+ },
+ "unresolved": []
+}

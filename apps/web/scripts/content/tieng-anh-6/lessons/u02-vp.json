@@ -1,0 +1,314 @@
+{
+ "unit": 2,
+ "kind": "vp",
+ "data": {
+  "intro": "Chào bạn! Trong bài học này, chúng ta sẽ cùng Khoa và Lan khám phá ngôi nhà của họ, học cách mô tả vị trí đồ đạc và luyện phát âm đuôi -s. Hãy cùng bắt đầu nhé!",
+  "examples": [
+   {
+    "w": "between",
+    "ex": [
+     "The cat is between the two chairs.",
+     "Con mèo ở giữa hai chiếc ghế."
+    ],
+    "tip": "Giữa hai vật thể."
+   },
+   {
+    "w": "chest of drawers",
+    "ex": [
+     "There is a chest of drawers in my bedroom.",
+     "Có một tủ ngăn kéo trong phòng ngủ của tôi."
+    ],
+    "tip": "Tủ có nhiều ngăn để quần áo."
+   },
+   {
+    "w": "cooker",
+    "ex": [
+     "My mum cooks food on the cooker.",
+     "Mẹ tôi nấu ăn trên bếp nấu."
+    ],
+    "tip": "Bếp dùng để nấu chín thức ăn."
+   },
+   {
+    "w": "country house",
+    "ex": [
+     "We visit my grandparents in a country house.",
+     "Chúng tôi thăm ông bà ở một nhà ở vùng quê."
+    ],
+    "tip": "Nhà ở ngoài thành phố, có nhiều cây xanh."
+   },
+   {
+    "w": "crazy",
+    "ex": [
+     "That is a crazy house with a round door.",
+     "Đó là một ngôi nhà kỳ lạ có cửa hình tròn."
+    ],
+    "tip": "Kỳ lạ, khác thường, đôi khi vui nhộn."
+   },
+   {
+    "w": "cupboard",
+    "ex": [
+     "Put the plates in the cupboard.",
+     "Hãy đặt những cái đĩa vào tủ đựng bát đĩa."
+    ],
+    "tip": "Tủ để đồ dùng nhà bếp hoặc quần áo."
+   },
+   {
+    "w": "department store",
+    "ex": [
+     "We buy new furniture at the department store.",
+     "Chúng tôi mua đồ đạc mới ở cửa hàng bách hóa."
+    ],
+    "tip": "Cửa hàng lớn bán nhiều loại hàng hóa."
+   },
+   {
+    "w": "dishwasher",
+    "ex": [
+     "The dishwasher cleans the dirty plates.",
+     "Máy rửa bát rửa sạch những cái đĩa bẩn."
+    ],
+    "tip": "Máy tự động rửa bát đĩa."
+   },
+   {
+    "w": "flat",
+    "ex": [
+     "We live in a small flat in the city.",
+     "Chúng tôi sống trong một căn hộ nhỏ ở thành phố."
+    ],
+    "tip": "Căn hộ chung cư."
+   },
+   {
+    "w": "furniture",
+    "ex": [
+     "This room has too much furniture.",
+     "Phòng này có quá nhiều đồ đạc."
+    ],
+    "tip": "Đồ đạc trong nhà (ghế, bàn, tủ...). Không đếm được."
+   },
+   {
+    "w": "hall",
+    "ex": [
+     "The big hall is near the front door.",
+     "Sảnh lớn ở gần cửa trước."
+    ],
+    "tip": "Phòng lớn ở lối vào nhà."
+   },
+   {
+    "w": "in front of",
+    "ex": [
+     "The sofa is in front of the television.",
+     "Chiếc sofa ở phía trước tivi."
+    ],
+    "tip": "Ở phía trước mặt ai đó hoặc vật gì."
+   },
+   {
+    "w": "next to",
+    "ex": [
+     "My bed is next to the desk.",
+     "Giường của tôi ở bên cạnh bàn học."
+    ],
+    "tip": "Cạnh, ngay bên cạnh."
+   },
+   {
+    "w": "shelf",
+    "ex": [
+     "There are many books on the shelf.",
+     "Có nhiều sách trên kệ."
+    ],
+    "tip": "Kệ gỗ để sách hoặc đồ vật."
+   },
+   {
+    "w": "sink",
+    "ex": [
+     "Wash your hands in the sink.",
+     "Rửa tay trong bồn rửa bát."
+    ],
+    "tip": "Bồn rửa bát trong nhà bếp hoặc nhà tắm."
+   },
+   {
+    "w": "strange",
+    "ex": [
+     "The shape of the house is very strange.",
+     "Hình dạng của ngôi nhà rất kỳ lạ."
+    ],
+    "tip": "Kỳ lạ, không bình thường."
+   },
+   {
+    "w": "town house",
+    "ex": [
+     "They live in a town house near the park.",
+     "Họ sống trong một nhà phố gần công viên."
+    ],
+    "tip": "Nhà phố trong thành phố."
+   },
+   {
+    "w": "wardrobe",
+    "ex": [
+     "My clothes are in the wardrobe.",
+     "Quần áo của tôi ở trong tủ đựng quần áo."
+    ],
+    "tip": "Tủ lớn để treo quần áo."
+   }
+  ],
+  "pron": {
+   "explain": "Âm cuối -s được phát âm là /s/ khi đứng sau các âm vô thanh (như p, t, k, f, th) và /z/ khi đứng sau các âm hữu thanh (như b, d, g, m, n) và nguyên âm. Ví dụ: books phát âm là /s/, còn chairs phát âm là /z/. Hãy nghe kỹ âm thanh cuối cùng của từ.",
+   "a": [
+    "books",
+    "cups",
+    "cats",
+    "pens",
+    "shelfs",
+    "clocks"
+   ],
+   "b": [
+    "beds",
+    "chairs",
+    "doors",
+    "tables",
+    "walls",
+    "rooms"
+   ],
+   "tips": [
+    "Nếu từ kết thúc bằng âm gió (như s, sh, ch, x), hãy thêm /iz/.",
+    "Nếu từ kết thúc bằng âm vô thanh, thêm /s/.",
+    "Nếu từ kết thúc bằng âm hữu thanh, thêm /z/."
+   ],
+   "twister": [
+    "The black cats sit on the blue chairs.",
+    "Những con mèo đen ngồi trên những chiếc ghế xanh."
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Where do you put your clothes in a bedroom?",
+    "options": [
+     "shelf",
+     "wardrobe",
+     "sink",
+     "cooker"
+    ],
+    "answer": 1,
+    "why": "Wardrobe là tủ đựng quần áo, phù hợp với ngữ cảnh phòng ngủ."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word means 'a house in the city'?",
+    "options": [
+     "country house",
+     "flat",
+     "town house",
+     "hotel"
+    ],
+    "answer": 2,
+    "why": "Town house có nghĩa là nhà phố, nằm trong thành phố."
+   },
+   {
+    "type": "mcq",
+    "q": "Choose the correct preposition: The dog is ____ the table.",
+    "options": [
+     "in front of",
+     "between",
+     "under",
+     "next to"
+    ],
+    "answer": 2,
+    "why": "Under có nghĩa là 'dưới', phù hợp với vị trí của con chó."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word is pronounced with /s/ at the end?",
+    "options": [
+     "beds",
+     "chairs",
+     "cats",
+     "rooms"
+    ],
+    "answer": 2,
+    "why": "Cats kết thúc bằng âm vô thanh /t/ nên đuôi -s phát âm là /s/."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word is pronounced with /z/ at the end?",
+    "options": [
+     "books",
+     "cups",
+     "walls",
+     "pens"
+    ],
+    "answer": 2,
+    "why": "Walls kết thúc bằng âm hữu thanh /l/ nên đuôi -s phát âm là /z/."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the opposite of 'strange' in this context?",
+    "options": [
+     "crazy",
+     "nice",
+     "big",
+     "small"
+    ],
+    "answer": 1,
+    "why": "Strange nghĩa là kỳ lạ, nên từ trái nghĩa là nice (tốt, bình thường) trong các lựa chọn này."
+   },
+   {
+    "type": "mcq",
+    "q": "Which room has a sink and a shower?",
+    "options": [
+     "kitchen",
+     "bedroom",
+     "bathroom",
+     "hall"
+    ],
+    "answer": 2,
+    "why": "Bathroom là phòng tắm, nơi có bồn rửa và vòi sen."
+   },
+   {
+    "type": "fill",
+    "q": "The cat is sitting ____ the sofa.",
+    "answers": [
+     "on"
+    ],
+    "why": "Trên bề mặt đồ vật dùng giới từ 'on'."
+   },
+   {
+    "type": "fill",
+    "q": "My parents live in a big ____.",
+    "answers": [
+     "house"
+    ],
+    "why": "House là ngôi nhà, phù hợp với ngữ cảnh gia đình sống."
+   },
+   {
+    "type": "fill",
+    "q": "There are three ____ in the kitchen.",
+    "answers": [
+     "chairs"
+    ],
+    "why": "Chairs là ghế, số nhiều phù hợp với số 'three' và âm /z/."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "furniture",
+      "đồ đạc trong nhà"
+     ],
+     [
+      "dishwasher",
+      "máy rửa bát"
+     ],
+     [
+      "next to",
+      "bên cạnh"
+     ],
+     [
+      "between",
+      "ở giữa"
+     ]
+    ],
+    "why": "Các cặp từ vựng và nghĩa tiếng Việt tương ứng chính xác."
+   }
+  ]
+ },
+ "unresolved": []
+}

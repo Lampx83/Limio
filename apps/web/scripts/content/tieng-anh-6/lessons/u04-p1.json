@@ -1,0 +1,278 @@
+{
+ "unit": 4,
+ "kind": "p1",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại từ vựng về các địa điểm trong khu phố và cách so sánh chúng. Bạn sẽ luyện tập viết đúng chính tả, hiểu nghĩa từ, chọn từ phù hợp và phân biệt cách phát âm.",
+  "box": [
+   "busy",
+   "narrow",
+   "cross",
+   "square",
+   "suburb",
+   "famous",
+   "dislike",
+   "finally",
+   "workshop",
+   "outdoor"
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Điền từ còn thiếu (đã cho chữ cái đầu)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "The street is very ____ (nhộn nhịp, đông đúc).",
+      "hint": "b _ _ _ _",
+      "answers": [
+       "busy"
+      ],
+      "why": "Từ 'busy' có nghĩa là nhộn nhịp, đông đúc, phù hợp với định nghĩa và bắt đầu bằng chữ 'b'.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "The road is very ____ (hẹp, chật chội).",
+      "hint": "n _ _ _ _ _",
+      "answers": [
+       "narrow"
+      ],
+      "why": "Từ 'narrow' có nghĩa là hẹp, phù hợp với định nghĩa và bắt đầu bằng chữ 'n'.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Please ____ (đi ngang qua) the road carefully.",
+      "hint": "c _ _ _",
+      "answers": [
+       "cross"
+      ],
+      "why": "Động từ 'cross' có nghĩa là đi ngang qua, phù hợp với định nghĩa và bắt đầu bằng chữ 'c'.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "There is a big ____ (quảng trường) in the town.",
+      "hint": "s _ _ _ _ _",
+      "answers": [
+       "square"
+      ],
+      "why": "Từ 'square' có nghĩa là quảng trường, phù hợp với định nghĩa và bắt đầu bằng chữ 's'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "They live in a quiet ____ (khu vực ngoại ô).",
+      "hint": "s _ _ _ _ _ _",
+      "answers": [
+       "suburb"
+      ],
+      "why": "Từ 'suburb' có nghĩa là khu vực ngoại ô, phù hợp với định nghĩa và bắt đầu bằng chữ 's'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Ghép từ với định nghĩa",
+    "items": [
+     {
+      "type": "match",
+      "pairs": [
+       [
+        "famous",
+        "nổi tiếng"
+       ],
+       [
+        "dislike",
+        "không thích"
+       ],
+       [
+        "finally",
+        "cuối cùng"
+       ],
+       [
+        "workshop",
+        "phân xưởng"
+       ],
+       [
+        "outdoor",
+        "ngoài trời"
+       ]
+      ],
+      "why": "Ghép đúng từ tiếng Anh với nghĩa tiếng Việt tương ứng dựa trên định nghĩa đã cho.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Chọn từ tốt nhất trong ngữ cảnh",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "The street is very ____ because there are many cars and people.",
+      "options": [
+       "narrow",
+       "busy",
+       "quiet",
+       "faraway"
+      ],
+      "answer": 1,
+      "why": "Từ 'busy' (nhộn nhịp) mô tả nơi có nhiều người và xe cộ, phù hợp với ngữ cảnh.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "The road is too ____ for two cars to pass at the same time.",
+      "options": [
+       "wide",
+       "busy",
+       "narrow",
+       "clean"
+      ],
+      "answer": 2,
+      "why": "Từ 'narrow' (hẹp) giải thích tại sao hai xe không thể đi qua cùng lúc.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "You must ____ the road to get to the other side.",
+      "options": [
+       "turn",
+       "cross",
+       "stop",
+       "wait"
+      ],
+      "answer": 1,
+      "why": "Động từ 'cross' có nghĩa là đi ngang qua, phù hợp với hành động qua đường.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "We sit in the big ____ in the middle of the town.",
+      "options": [
+       "street",
+       "square",
+       "house",
+       "shop"
+      ],
+      "answer": 1,
+      "why": "Từ 'square' (quảng trường) là nơi công cộng lớn ở trung tâm thị trấn.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "My grandmother lives in a ____ near the city.",
+      "options": [
+       "centre",
+       "suburb",
+       "factory",
+       "station"
+      ],
+      "answer": 1,
+      "why": "Từ 'suburb' (khu ngoại ô) là nơi sống yên tĩnh gần thành phố.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Điền từ vào chỗ trống (dùng từ trong hộp)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "The traffic is very ____ in the morning.",
+      "hint": "dùng từ trong hộp",
+      "answers": [
+       "busy"
+      ],
+      "why": "Câu này nói về tình trạng giao thông đông đúc, từ 'busy' trong hộp là phù hợp.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "The old street is very ____ and hard to walk.",
+      "hint": "dùng từ trong hộp",
+      "answers": [
+       "narrow"
+      ],
+      "why": "Câu này mô tả con đường nhỏ hẹp, từ 'narrow' trong hộp là phù hợp.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Please ____ the street when you go to school.",
+      "hint": "dùng từ trong hộp",
+      "answers": [
+       "cross"
+      ],
+      "why": "Câu này yêu cầu hành động đi ngang qua đường, từ 'cross' trong hộp là phù hợp.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "There is a big ____ in the town centre.",
+      "hint": "dùng từ trong hộp",
+      "answers": [
+       "square"
+      ],
+      "why": "Câu này nói về quảng trường ở trung tâm thị trấn, từ 'square' trong hộp là phù hợp.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "They want to move to a quiet ____ to live.",
+      "hint": "dùng từ trong hộp",
+      "answers": [
+       "suburb"
+      ],
+      "why": "Câu này nói về nơi sống yên tĩnh ở ngoại ô, từ 'suburb' trong hộp là phù hợp.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Luyện phát âm /ɪ/ và /iː/",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Which word has the sound /iː/ (dài)?",
+      "options": [
+       "busy",
+       "street",
+       "narrow",
+       "cross"
+      ],
+      "answer": 1,
+      "why": "Từ 'street' có chứa âm /iː/ dài, trong khi các từ còn lại có âm /ɪ/ ngắn hoặc khác.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which word has the sound /ɪ/ (ngắn)?",
+      "options": [
+       "square",
+       "suburb",
+       "busy",
+       "narrow"
+      ],
+      "answer": 2,
+      "why": "Từ 'busy' có chứa âm /ɪ/ ngắn, trong khi các từ còn lại có âm khác.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which word is different? (Chọn từ có âm khác biệt)",
+      "options": [
+       "see",
+       "green",
+       "busy",
+       "street"
+      ],
+      "answer": 2,
+      "why": "Từ 'busy' có âm /ɪ/ ngắn, còn 'see', 'green', 'street' đều có âm /iː/ dài.",
+      "level": 3
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": []
+}

@@ -139,6 +139,8 @@ const QuestionSpec = z.object({
   answers: z.array(z.string().min(1)).optional(),
   /** ordering — thứ tự đúng, viết đúng thứ tự */
   sequence: z.array(z.string().min(1)).optional(),
+  /** ordering — các thứ tự đúng khác được chấp nhận (mỗi thứ tự là một mảng nhãn) */
+  altSequences: z.array(z.array(z.string().min(1))).optional(),
   /** matching — từng cặp trái/phải */
   pairs: z.array(z.object({ left: z.string().min(1), right: z.string().min(1) })).optional(),
   /**
@@ -510,8 +512,14 @@ export function expandQuestion(
     explanation: q.explanation,
     points: q.points,
     orderIndex,
-    ...(q.key || q.workOnPaper
-      ? { extra: { ...(q.key ? { manifestKey: q.key } : {}), ...(q.workOnPaper ? { workOnPaper: true } : {}) } }
+    ...(q.key || q.workOnPaper || q.altSequences?.length
+      ? {
+          extra: {
+            ...(q.key ? { manifestKey: q.key } : {}),
+            ...(q.workOnPaper ? { workOnPaper: true } : {}),
+            ...(q.altSequences?.length ? { altSequences: q.altSequences } : {}),
+          },
+        }
       : {}),
   };
 

@@ -1,0 +1,169 @@
+{
+ "unit": 5,
+ "kind": "cm",
+ "data": {
+  "intro": "Bài học hôm nay, bạn và Chi sẽ cùng khám phá những kỳ quan thiên nhiên tuyệt vời của Việt Nam và học cách chuẩn bị cho một chuyến đi an toàn. Chúng ta cũng sẽ nói về những quy định phải làm và không được làm khi đến thăm các địa điểm du lịch.",
+  "patterns": [
+   {
+    "en": "There is a beautiful waterfall in the national park.",
+    "vi": "Có một thác nước tuyệt đẹp trong công viên quốc gia.",
+    "use": "Dùng để giới thiệu sự tồn tại của một địa điểm tự nhiên."
+   },
+   {
+    "en": "You must bring your backpack and suncream.",
+    "vi": "Bạn phải mang theo ba lô và kem chống nắng.",
+    "use": "Dùng 'must' để nói về những việc bắt buộc phải làm khi đi du lịch."
+   },
+   {
+    "en": "You mustn't litter in the forest.",
+    "vi": "Bạn không được vứt rác bừa bãi trong rừng.",
+    "use": "Dùng 'mustn't' để nói về những việc bị cấm làm."
+   },
+   {
+    "en": "How many travel items do you need?",
+    "vi": "Bạn cần bao nhiêu vật dụng du lịch?",
+    "use": "Hỏi về số lượng các vật dụng đếm được."
+   },
+   {
+    "en": "How much water do you need?",
+    "vi": "Bạn cần bao nhiêu nước?",
+    "use": "Hỏi về số lượng các vật dụng không đếm được."
+   },
+   {
+    "en": "Let's go hiking to the mountain range.",
+    "vi": "Hãy cùng đi bộ đường dài đến dãy núi.",
+    "use": "Đưa ra lời mời hoặc đề xuất hoạt động."
+   },
+   {
+    "en": "First, put on your coat. Then, check your compass.",
+    "vi": "Đầu tiên, hãy mặc áo khoác. Sau đó, kiểm tra la bàn của bạn.",
+    "use": "Mô tả các bước thực hiện theo trình tự."
+   },
+   {
+    "en": "This is an amazing natural wonder.",
+    "vi": "Đây là một kỳ quan thiên nhiên tuyệt vời.",
+    "use": "Giới thiệu hoặc mô tả một địa điểm nổi bật."
+   }
+  ],
+  "model": [
+   {
+    "who": "Hung",
+    "en": "Hello, Chi! There are many amazing natural wonders in Viet Nam.",
+    "vi": "Xin chào, Chi! Có rất nhiều kỳ quan thiên nhiên tuyệt vời ở Việt Nam."
+   },
+   {
+    "who": "Chi",
+    "en": "Yes, I love them. What is your favourite place?",
+    "vi": "Ừ, mình yêu thích chúng. Nơi yêu thích của bạn là gì?"
+   },
+   {
+    "who": "Hung",
+    "en": "I like Ha Long Bay. There is a large island and a beautiful landscape.",
+    "vi": "Mình thích Vịnh Hạ Long. Có một hòn đảo lớn và một phong cảnh tuyệt đẹp."
+   },
+   {
+    "who": "Chi",
+    "en": "That sounds exciting! What must we bring for the trip?",
+    "vi": "Nghe thật thú vị! Chúng ta phải mang gì cho chuyến đi?"
+   },
+   {
+    "who": "Hung",
+    "en": "You must bring a backpack, a compass, and suncream.",
+    "vi": "Bạn phải mang theo ba lô, la bàn và kem chống nắng."
+   },
+   {
+    "who": "Chi",
+    "en": "Do we need a lot of water?",
+    "vi": "Chúng ta có cần nhiều nước không?"
+   },
+   {
+    "who": "Hung",
+    "en": "Yes, you need a lot of water. Also, you mustn't litter in the area.",
+    "vi": "Ừ, bạn cần nhiều nước. Ngoài ra, bạn không được vứt rác bừa bãi ở khu vực đó."
+   },
+   {
+    "who": "Chi",
+    "en": "Let's go hiking to the mountain range this weekend!",
+    "vi": "Hãy cùng đi bộ đường dài đến dãy núi vào cuối tuần này!"
+   }
+  ],
+  "tasks": [
+   {
+    "prompt": "Hãy nói với bạn về một kỳ quan thiên nhiên mà bạn muốn đến. Bạn cần mang theo những gì và bạn không được làm gì ở đó?",
+    "answer": "I want to visit a waterfall. I must bring a backpack and a camera. I mustn't litter in the forest."
+   },
+   {
+    "prompt": "Hãy đưa ra lời mời cho bạn bè cùng đi cắm trại và liệt kê các bước chuẩn bị.",
+    "answer": "Let's go camping. First, pack your sleeping bag. Then, bring food and water. Finally, check your compass."
+   },
+   {
+    "prompt": "Hãy hỏi bạn về số lượng vật dụng cần thiết cho một chuyến đi dài.",
+    "answer": "How many travel items do you need? Do you need a lot of suncream? I think we need a lot of clothes."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct for a rule at a national park?",
+    "options": [
+     "You must litter in the forest.",
+     "You mustn't pick flowers.",
+     "You can make noise everywhere.",
+     "You must bring a lot of sugar."
+    ],
+    "answer": 1,
+    "why": "Quy định ở công viên quốc gia là không được hái hoa để bảo vệ thiên nhiên. Câu 'make noise everywhere' sai vì gây ồn ào không phù hợp với nơi du lịch."
+   },
+   {
+    "type": "fill",
+    "q": "There ____ a beautiful waterfall in the national park.",
+    "answers": [
+     "is"
+    ],
+    "why": "Chủ ngữ 'a beautiful waterfall' là số ít nên động từ to be phải là 'is'."
+   },
+   {
+    "type": "tf",
+    "q": "You must bring a compass when you go hiking.",
+    "answer": true,
+    "why": "La bàn là vật dụng cần thiết để định hướng khi đi bộ đường dài, nên câu đúng."
+   },
+   {
+    "type": "mcq",
+    "q": "How ____ water do you need for the trip?",
+    "options": [
+     "many",
+     "much",
+     "a",
+     "any"
+    ],
+    "answer": 1,
+    "why": "Nước là danh từ không đếm được, nên ta dùng 'much' để hỏi số lượng."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "natural wonder",
+      "kỳ quan thiên nhiên"
+     ],
+     [
+      "litter",
+      "vứt rác bừa bãi"
+     ],
+     [
+      "mountain range",
+      "dãy núi"
+     ],
+     [
+      "suncream",
+      "kem chống nắng"
+     ]
+    ],
+    "why": "Đoán nghĩa các từ vựng mới trong bài: natural wonder (kỳ quan thiên nhiên), litter (vứt rác), mountain range (dãy núi), suncream (kem chống nắng)."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "ít hơn mức tối thiểu 1–2 câu sau khi loại câu lỗi"
+}

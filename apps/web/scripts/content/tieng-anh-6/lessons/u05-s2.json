@@ -1,0 +1,122 @@
+{
+ "unit": 5,
+ "kind": "s2",
+ "data": {
+  "intro": "Trong bài học này, bạn sẽ nghe Nga và Duc nói về Vịnh Hạ Long và những quy tắc khi đi du lịch. Sau đó, bạn sẽ viết một đoạn văn ngắn về một kỳ quan thiên nhiên bạn yêu thích.",
+  "script": [
+   {
+    "who": "Nga",
+    "en": "Hi, Duc. This is Ha Long Bay. It is a natural wonder.",
+    "vi": "Chào Duc. Đây là Vịnh Hạ Long. Đó là một kỳ quan thiên nhiên."
+   },
+   {
+    "who": "Duc",
+    "en": "Wow! The landscape is amazing. There are many islands.",
+    "vi": "Wow! Phong cảnh thật tuyệt vời. Có rất nhiều đảo."
+   },
+   {
+    "who": "Nga",
+    "en": "Yes. We must not litter here. We must keep it clean.",
+    "vi": "Đúng vậy. Chúng mình không được vứt rác ở đây. Chúng mình phải giữ nó sạch sẽ."
+   },
+   {
+    "who": "Duc",
+    "en": "I have a backpack and a compass. I am on the boat tour.",
+    "vi": "Tớ có một cái ba lô và một cái la bàn. Tớ đang trên chuyến tham quan bằng thuyền."
+   },
+   {
+    "who": "Nga",
+    "en": "Good. You must ask before you take photos of the rocks.",
+    "vi": "Tốt. Bạn phải hỏi trước khi chụp ảnh các tảng đá."
+   },
+   {
+    "who": "Duc",
+    "en": "I remember the rules. Let's go hiking now.",
+    "vi": "Tớ nhớ các quy tắc rồi. Hãy đi bộ đường dài ngay bây giờ."
+   },
+   {
+    "who": "Nga",
+    "en": "Wait! Suncream is necessary. Put it on your face.",
+    "vi": "Chờ đã! Kem chống nắng là cần thiết. Thoa nó lên mặt bạn."
+   },
+   {
+    "who": "Duc",
+    "en": "Okay. I am careful. There are many tourists here.",
+    "vi": "Được rồi. Tớ rất cẩn thận. Có rất nhiều khách du lịch ở đây."
+   }
+  ],
+  "listen_tips": [
+   "Nghe kỹ các từ chỉ hành động bắt buộc như 'must' và 'mustn't'.",
+   "Chú ý đến các danh từ đếm được và không đếm được đi sau 'many' hoặc 'much'.",
+   "Lắng nghe các từ vựng về đồ vật du lịch như 'backpack' và 'compass'."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What is Ha Long Bay?",
+    "options": [
+     "A man-made wonder",
+     "A natural wonder",
+     "A desert",
+     "A city"
+    ],
+    "answer": 1,
+    "why": "Trong đoạn hội thoại, Nga nói rõ ràng: 'It is a natural wonder' (Đó là một kỳ quan thiên nhiên)."
+   },
+   {
+    "type": "mcq",
+    "q": "What must visitors NOT do in Ha Long Bay?",
+    "options": [
+     "Take photos",
+     "Go hiking",
+     "Litter",
+     "Join a boat tour"
+    ],
+    "answer": 2,
+    "why": "Nga nói: 'We must not litter here' (Chúng mình không được vứt rác ở đây)."
+   },
+   {
+    "type": "mcq",
+    "q": "What does Duc have with him?",
+    "options": [
+     "A boat",
+     "A compass",
+     "A desert",
+     "A waterfall"
+    ],
+    "answer": 1,
+    "why": "Duc nói: 'I have a backpack and a compass' (Tớ có một cái ba lô và một cái la bàn)."
+   },
+   {
+    "type": "tf",
+    "q": "Duc thinks the landscape is boring.",
+    "answer": false,
+    "why": "Duc nói 'The landscape is amazing' (Phong cảnh thật tuyệt vời), không phải là nhàm chán."
+   },
+   {
+    "type": "fill",
+    "q": "We must not ____ here. We must keep it clean.",
+    "answers": [
+     "litter"
+    ],
+    "why": "Đoạn hội thoại có câu 'We must not litter here' (Chúng mình không được vứt rác ở đây)."
+   }
+  ],
+  "writing": {
+   "task": "Viết một đoạn văn ngắn (60-90 từ) giới thiệu về một kỳ quan thiên nhiên mà bạn muốn đến. Hãy nói tên kỳ quan, nó ở đâu, và những quy tắc bạn phải làm hoặc không được làm khi đến đó.",
+   "outline": [
+    "Câu 1: Giới thiệu tên kỳ quan và nơi nó ở.",
+    "Câu 2: Miêu tả phong cảnh (đẹp, lớn, có núi hay nước...)",
+    "Câu 3: Liệt kê các quy tắc bắt buộc (must/mustn't) khi đến đó.",
+    "Câu 4: Kết luận cảm nghĩ của bạn về nơi này."
+   ],
+   "model": "My favourite natural wonder is Phong Nha-Ke Bang. It is in Quang Binh. The landscape is amazing. There are many caves and rivers. When I visit, I must not pick flowers. I must not make noise in the caves. I must follow the rules. It is a wonderful place for tourists.",
+   "checklist": [
+    "Bạn đã dùng đúng từ 'natural wonder' và 'landscape' chưa?",
+    "Bạn đã dùng 'must' và 'mustn't' để nói về quy tắc chưa?",
+    "Bạn đã viết đúng số lượng từ (60-90 từ) chưa?"
+   ]
+  }
+ },
+ "unresolved": []
+}

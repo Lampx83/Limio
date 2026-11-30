@@ -275,6 +275,43 @@ export default async function ResultPage({
         </div>
       </section>
 
+      {/* Khen / động viên và luyện lại */}
+      {result.items.length > 0 && (
+        correctCount === result.items.length ? (
+          <div className="mt-6 flex items-center gap-4 rounded-2xl border border-success-100 bg-success-50 p-5">
+            <span className="text-4xl" aria-hidden>🎉</span>
+            <div>
+              <p className="font-semibold text-success-700">{t("practice.result.allRightTitle")}</p>
+              <p className="text-sm text-success-700/80">{t("practice.result.allRightBody")}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-6 rounded-2xl border border-danger-100 bg-danger-50 p-5">
+            <div className="flex items-start gap-4">
+              <span className="text-4xl" aria-hidden>😢</span>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-danger-700">
+                  {t("practice.result.someWrongTitle", {
+                    n: result.items.length - correctCount,
+                    list: result.items
+                      .map((it, idx) => (it.isCorrect ? null : t("practice.result.someWrongItem", { n: idx + 1 })))
+                      .filter(Boolean)
+                      .join(", "),
+                  })}
+                </p>
+                <p className="mt-1 text-sm text-danger-700/80">{t("practice.result.someWrongBody")}</p>
+                <Link
+                  href={`/learn/${params.slug}/quizzes/${result.attempt.quizId}`}
+                  className="btn-primary mt-3 inline-block"
+                >
+                  {t("practice.result.retry")}
+                </Link>
+              </div>
+            </div>
+          </div>
+        )
+      )}
+
       {/* Misconceptions resolved */}
       {resolvedMcs.length > 0 && (
         <div className="mt-6 rounded-2xl border border-success-100 bg-success-50 p-5">
@@ -387,6 +424,7 @@ export default async function ResultPage({
                     {t("practice.result.q", { n: i + 1 })}
                     <span className="ml-1.5 font-normal opacity-90">{t("practice.result.qPoints", { p: item.points })}</span>
                   </span>
+                  <span className="text-sm font-medium">{t(isCorrect ? "practice.result.praiseQ" : "practice.result.sadQ")}</span>
                 </div>
                 {item.confidence !== null && (
                   <span className="flex items-center gap-1.5 text-xs opacity-80">

@@ -1,0 +1,218 @@
+{
+ "unit": 3,
+ "kind": "p3",
+ "data": {
+  "intro": "Bài học này giúp bạn Linh và Long luyện tập đọc và viết về ngoại hình, tính cách của bạn bè cũng như các hoạt động đang diễn ra tại trại hè. Các em sẽ ôn lại thì hiện tại tiếp diễn, từ vựng về cơ thể và tính cách, cùng cách mô tả người khác.",
+  "passage": {
+   "title": "A Day at Summer Camp",
+   "text": [
+    "Hello! My name is Linh. Today is a sunny day at the summer camp. I am sitting in front of the hall with my best friend, Long. Long is a clever and hard-working boy. He has long black hair and bright brown eyes. He is wearing a blue T-shirt and he is playing football with other kids now.",
+    "Long is also very kind and caring. He helps his classmates easily. Look! He is sharing a biscuit with a new friend. The new friend is shy and friendly. She has curly blonde hair and a round face. We are learning English together and having lots of fun. I love my friend Long because he is always helpful."
+   ]
+  },
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Đúng hay Sai (True or False)",
+    "items": [
+     {
+      "type": "tf",
+      "q": "Linh is sitting next to the swimming pool.",
+      "answer": false,
+      "why": "Trong bài đọc, Linh đang ngồi 'in front of the hall' (phía trước sảnh), không phải bên cạnh bể bơi.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "Long is wearing a blue T-shirt.",
+      "answer": true,
+      "why": "Đoạn văn thứ hai có câu: 'He is wearing a blue T-shirt'.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "The new friend has long black hair.",
+      "answer": false,
+      "why": "Bạn mới có 'curly blonde hair' (tóc vàng xoăn), không phải tóc đen dài.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "Long is playing football with other kids now.",
+      "answer": true,
+      "why": "Đoạn văn thứ nhất nói: 'he is playing football with other kids now'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Trả lời câu hỏi",
+    "items": [
+     {
+      "type": "short",
+      "q": "What is Long doing now?",
+      "answers": [
+       "He is playing football with other kids now.",
+       "He is playing football now."
+      ],
+      "why": "Dựa vào câu 'he is playing football with other kids now' trong bài đọc.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What does the new friend look like?",
+      "answers": [
+       "She has curly blonde hair and a round face."
+      ],
+      "why": "Bài đọc mô tả bạn mới: 'She has curly blonde hair and a round face'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "Is Long a clever boy?",
+      "answers": [
+       "Yes, he is a clever boy.",
+       "Yes, he is."
+      ],
+      "why": "Bài đọc nói: 'Long is a clever and hard-working boy'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What is Linh doing at the moment?",
+      "answers": [
+       "She is sitting in front of the hall.",
+       "She is sitting in front of the hall with her best friend."
+      ],
+      "why": "Câu đầu tiên của bài đọc nói: 'I am sitting in front of the hall'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Viết lại câu cho nghĩa tương đương",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make a negative sentence: Long is playing football.",
+      "answers": [
+       "Long is not playing football.",
+       "Long isn't playing football."
+      ],
+      "why": "Thể phủ định của thì hiện tại tiếp diễn dùng 'is not' hoặc 'isn't'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Rewrite as a question: She has curly blonde hair.",
+      "answers": [
+       "Does she have curly blonde hair?"
+      ],
+      "why": "Câu hỏi với 'have/has' ở hiện tại đơn dùng trợ động từ 'Does' và động từ nguyên mẫu 'have'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Rewrite as a question: They are learning English.",
+      "answers": [
+       "Are they learning English?"
+      ],
+      "why": "Câu hỏi cho thì hiện tại tiếp diễn đảo 'are' lên đầu câu.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Hoàn thành hội thoại (thì hiện tại tiếp diễn)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Linh: What ____ (be) you doing at the moment?",
+      "hint": "a _ _",
+      "answers": [
+       "are"
+      ],
+      "why": "Chủ ngữ 'you' đi với 'are' trong thì hiện tại tiếp diễn.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Long: I ____ (be) sitting in front of the hall.",
+      "hint": "a _ _",
+      "answers": [
+       "am"
+      ],
+      "why": "Chủ ngữ 'I' đi với 'am' trong thì hiện tại tiếp diễn.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Linh: What ____ (does) your new friend look like?",
+      "hint": "d _ _ _",
+      "answers": [
+       "does"
+      ],
+      "why": "Câu hỏi 'What does... look like?' dùng 'does' cho chủ ngữ số ít 'your new friend'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Long: She ____ (have) curly blonde hair.",
+      "hint": "h _ _",
+      "answers": [
+       "has"
+      ],
+      "why": "Chủ ngữ 'She' (số ít) đi với 'has' trong thì hiện tại đơn để mô tả ngoại hình.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Sắp xếp các từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "What",
+       "does",
+       "your",
+       "friend",
+       "look",
+       "like"
+      ],
+      "why": "Hỏi về ngoại hình sử dụng cấu trúc 'What does + S + look like?', từ 'like' luôn đứng cuối câu trong mẫu câu này.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "Why",
+       "are",
+       "they",
+       "playing",
+       "football"
+      ],
+      "why": "Câu hỏi 'Wh-' với thì hiện tại tiếp diễn có cấu trúc 'Why + are + S + V-ing?', động từ 'playing' đi ngay sau chủ ngữ.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "What",
+       "does",
+       "Lan",
+       "like",
+       "doing"
+      ],
+      "why": "Cấu trúc câu hỏi Wh- với động từ khuyết thiếu 'does' ở thì hiện tại đơn: Wh-word + does + chủ ngữ + động từ chính (like) + V-ing.",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | câu sắp xếp có altSequences do Qwen liệt kê"
+}

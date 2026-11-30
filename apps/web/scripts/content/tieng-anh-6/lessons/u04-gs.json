@@ -1,0 +1,162 @@
+{
+ "unit": 4,
+ "kind": "gs",
+ "data": {
+  "intro": "Hôm nay, Phong sẽ dẫn Thu đi tham quan khu phố mới của bạn ấy và so sánh nó với khu phố cũ. Hai bạn sẽ nói về các địa điểm nổi tiếng và cảm nhận về sự nhộn nhịp của nơi này.",
+  "dialogue": [
+   {
+    "who": "Phong",
+    "en": "Hi Thu! Welcome to my neighbourhood. Let's go to the famous cathedral first.",
+    "vi": "Chào Thu! Chào mừng đến khu phố của tớ. Hãy đi đến nhà thờ lớn nổi tiếng trước tiên nhé."
+   },
+   {
+    "who": "Thu",
+    "en": "Wow, it looks beautiful. Is it near the railway station?",
+    "vi": "Wow, nó trông đẹp quá. Nó có gần ga tàu hoả không cậu?"
+   },
+   {
+    "who": "Phong",
+    "en": "Yes, it is. But the street is very narrow here.",
+    "vi": "Đúng vậy, nhưng con đường ở đây rất hẹp đấy."
+   },
+   {
+    "who": "Thu",
+    "en": "I see. Is this place busy like the old one?",
+    "vi": "Mình hiểu rồi. Nơi này có nhộn nhịp như nơi cũ không cậu?"
+   },
+   {
+    "who": "Phong",
+    "en": "No, it is quieter. We live in the suburb, so there is less traffic.",
+    "vi": "Không, nó yên tĩnh hơn. Chúng mình sống ở ngoại ô nên ít xe cộ hơn."
+   },
+   {
+    "who": "Thu",
+    "en": "That sounds great. I like this place more.",
+    "vi": "Nghe tuyệt đấy. Tớ thích nơi này hơn."
+   },
+   {
+    "who": "Phong",
+    "en": "The old town was very busy and crowded.",
+    "vi": "Thành phố cũ rất nhộn nhịp và đông đúc."
+   },
+   {
+    "who": "Thu",
+    "en": "Yes, the new one is better for me.",
+    "vi": "Đúng vậy, nơi mới tốt hơn cho tớ."
+   }
+  ],
+  "key": [
+   {
+    "w": "cathedral",
+    "ex": [
+     "We visit the famous cathedral on Sunday.",
+     "Chúng tôi đến thăm nhà thờ lớn nổi tiếng vào Chủ nhật."
+    ]
+   },
+   {
+    "w": "railway station",
+    "ex": [
+     "The train leaves from the railway station at 8 a.m.",
+     "Tàu rời ga tàu hoả lúc 8 giờ sáng."
+    ]
+   },
+   {
+    "w": "narrow",
+    "ex": [
+     "This street is narrow and quiet.",
+     "Con đường này hẹp và yên tĩnh."
+    ]
+   },
+   {
+    "w": "busy",
+    "ex": [
+     "The market is very busy in the morning.",
+     "Chợ rất nhộn nhịp vào buổi sáng."
+    ]
+   },
+   {
+    "w": "suburb",
+    "ex": [
+     "They live in a quiet suburb of the city.",
+     "Họ sống ở một vùng ngoại ô yên tĩnh của thành phố."
+    ]
+   },
+   {
+    "w": "famous",
+    "ex": [
+     "This is a famous art gallery in our town.",
+     "Đây là một phòng trưng bày nghệ thuật nổi tiếng trong thị trấn của chúng tôi."
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Where do Phong and Thu go first in the dialogue?",
+    "options": [
+     "the railway station",
+     "the famous cathedral",
+     "the narrow street",
+     "the busy market"
+    ],
+    "answer": 1,
+    "why": "Trong đoạn hội thoại, Phong nói: Hãy đi đến nhà thờ lớn nổi tiếng trước tiên."
+   },
+   {
+    "type": "mcq",
+    "q": "What does Phong say about the street near the cathedral?",
+    "options": [
+     "It is very wide.",
+     "It is very busy.",
+     "It is very narrow.",
+     "It is very long."
+    ],
+    "answer": 2,
+    "why": "Phong trả lời Thu: Nhưng con đường ở đây rất hẹp."
+   },
+   {
+    "type": "tf",
+    "q": "Thu says she likes the old neighbourhood more than the new one.",
+    "answer": false,
+    "why": "Thu nói Tớ thích nơi này hơn, nghĩa là cô ấy thích khu phố mới hơn khu cũ."
+   },
+   {
+    "type": "tf",
+    "q": "Phong and Thu live in the centre of the city.",
+    "answer": false,
+    "why": "Phong nói: Chúng mình sống ở ngoại ô, không phải ở trung tâm thành phố."
+   },
+   {
+    "type": "fill",
+    "q": "The street is very ____ and quiet.",
+    "answers": [
+     "narrow"
+    ],
+    "why": "Dựa vào đoạn hội thoại con đường ở đây rất hẹp, từ narrow (hẹp) phù hợp để mô tả con đường."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "famous",
+      "nổi tiếng"
+     ],
+     [
+      "suburb",
+      "ngoại ô"
+     ],
+     [
+      "railway station",
+      "ga tàu hoả"
+     ],
+     [
+      "cathedral",
+      "nhà thờ lớn"
+     ]
+    ],
+    "why": "Các cặp từ này được dịch đúng theo từ vựng và nội dung đoạn hội thoại trong bài học."
+   }
+  ]
+ },
+ "unresolved": []
+}

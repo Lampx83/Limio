@@ -1,0 +1,184 @@
+{
+ "unit": 4,
+ "kind": "cm",
+ "data": {
+  "intro": "Bài học hôm nay, Tom và Anna sẽ nói về khu phố của mình và so sánh nó với nơi khác. Các em hãy cùng lắng nghe cách họ đưa ra lời khuyên và chỉ đường nhé!",
+  "patterns": [
+   {
+    "en": "Where shall we go first?",
+    "vi": "Chúng ta nên đi đâu trước tiên?",
+    "use": "Đề xuất địa điểm đầu tiên khi đi tham quan."
+   },
+   {
+    "en": "Let's go to the art gallery.",
+    "vi": "Hãy đến phòng trưng bày tác phẩm nghệ thuật.",
+    "use": "Đưa ra đề xuất đi đến một địa điểm cụ thể."
+   },
+   {
+    "en": "This place is more exciting than that one.",
+    "vi": "Nơi này thú vị hơn nơi kia.",
+    "use": "So sánh hai địa điểm bằng tính từ dài."
+   },
+   {
+    "en": "Turn left at the second turning.",
+    "vi": "Rẽ trái ở chỗ rẽ thứ hai.",
+    "use": "Chỉ đường cụ thể."
+   },
+   {
+    "en": "Go straight and cross the road.",
+    "vi": "Đi thẳng và băng qua con đường.",
+    "use": "Hướng dẫn đi bộ an toàn."
+   },
+   {
+    "en": "The railway station is faraway.",
+    "vi": "Ga tàu hoả ở rất xa.",
+    "use": "Miêu tả khoảng cách của một địa điểm."
+   },
+   {
+    "en": "I like the outdoor activities.",
+    "vi": "Tớ thích các hoạt động ngoài trời.",
+    "use": "Thể hiện sở thích về một nơi."
+   },
+   {
+    "en": "Finally, we arrive at the square.",
+    "vi": "Cuối cùng, chúng ta đến quảng trường.",
+    "use": "Kết thúc một chuỗi các bước di chuyển."
+   }
+  ],
+  "model": [
+   {
+    "who": "Tom",
+    "en": "Where shall we go first, Anna? My neighbourhood is very busy.",
+    "vi": "Chúng ta nên đi đâu trước tiên, Anna? Khu phố của tớ rất nhộn nhịp."
+   },
+   {
+    "who": "Anna",
+    "en": "Let's go to the art gallery. It is more exciting than the park.",
+    "vi": "Hãy đến phòng trưng bày tác phẩm nghệ thuật. Nó thú vị hơn công viên."
+   },
+   {
+    "who": "Tom",
+    "en": "Good idea! Go straight and turn right at the first turning.",
+    "vi": "Ý hay đấy! Đi thẳng và rẽ phải ở chỗ rẽ đầu tiên."
+   },
+   {
+    "who": "Anna",
+    "en": "Is the gallery near the cathedral?",
+    "vi": "Phòng trưng bày có gần nhà thờ lớn không?"
+   },
+   {
+    "who": "Tom",
+    "en": "Yes, it is next to the cathedral. But the cathedral is quieter.",
+    "vi": "Đúng vậy, nó nằm cạnh nhà thờ lớn. Nhưng nhà thờ lớn yên tĩnh hơn."
+   },
+   {
+    "who": "Anna",
+    "en": "I dislike the narrow streets here. The street in my town is wide.",
+    "vi": "Tớ không thích những con đường hẹp ở đây. Con đường ở thị trấn của tớ rộng."
+   },
+   {
+    "who": "Tom",
+    "en": "Cross the road and go along this street. Finally, we arrive at the gallery.",
+    "vi": "Băng qua con đường và đi dọc theo con đường này. Cuối cùng, chúng ta đến phòng trưng bày."
+   },
+   {
+    "who": "Anna",
+    "en": "Wow! This place is fantastic. I love the outdoor activities.",
+    "vi": "Wow! Nơi này tuyệt vời. Tớ yêu thích các hoạt động ngoài trời."
+   }
+  ],
+  "tasks": [
+   {
+    "prompt": "Hãy nói với bạn về nơi bạn muốn đi đầu tiên và lý do (dùng 'Let's go to...' và 'It is more... than...').",
+    "answer": "Let's go to the beach first. It is more beautiful than the park. The weather is fine and the beach is sandy."
+   },
+   {
+    "prompt": "Hãy chỉ đường cho bạn đến trường học từ ga tàu hoả (dùng 'Go straight', 'Turn left/right', 'Finally').",
+    "answer": "Go straight from the railway station. Turn left at the second turning. Finally, you will see the school on your right."
+   },
+   {
+    "prompt": "Hãy so sánh khu phố của bạn với khu ngoại ô (dùng 'busy', 'quiet', 'narrow', 'wide').",
+    "answer": "My neighbourhood is busy and crowded. The suburbs are quiet and peaceful. The streets in my town are narrow, but the streets in the suburbs are wide."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Anna thích điều gì về phòng trưng bày tác phẩm nghệ thuật trong đoạn hội thoại?",
+    "options": [
+     "Nó rất hẹp",
+     "Nó rất xa",
+     "Nó thú vị hơn công viên",
+     "Nó rất ồn ào"
+    ],
+    "answer": 2,
+    "why": "Anna nói: 'It is more exciting than the park' (Nó thú vị hơn công viên)."
+   },
+   {
+    "type": "mcq",
+    "q": "Từ nào dùng để chỉ 'chỗ rẽ' trong câu 'Turn left at the second ____'?",
+    "options": [
+     "turning",
+     "crossing",
+     "street",
+     "place"
+    ],
+    "answer": 0,
+    "why": "Từ 'turning' có nghĩa là chỗ rẽ (chỗ đường rẽ ra)."
+   },
+   {
+    "type": "tf",
+    "q": "Tom thích những con đường hẹp (narrow streets).",
+    "answer": false,
+    "why": "Đoạn hội thoại chỉ nói Anna không thích những con đường hẹp. Tom không bày tỏ ý kiến thích những con đường này trong bài."
+   },
+   {
+    "type": "fill",
+    "q": "Go straight and cross the ____.",
+    "answers": [
+     "road"
+    ],
+    "why": "Câu chỉ đường thường là 'cross the road' (băng qua con đường)."
+   },
+   {
+    "type": "fill",
+    "q": "The railway station is ____.",
+    "answers": [
+     "faraway"
+    ],
+    "why": "Từ 'faraway' có nghĩa là xa xôi, phù hợp với định nghĩa trong từ vựng Unit 4."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "busy",
+      "nhộn nhịp"
+     ],
+     [
+      "narrow",
+      "hẹp"
+     ],
+     [
+      "faraway",
+      "xa xôi"
+     ],
+     [
+      "sandy",
+      "có cát"
+     ],
+     [
+      "cross",
+      "đi ngang qua"
+     ],
+     [
+      "turning",
+      "chỗ rẽ"
+     ]
+    ],
+    "why": "Các từ này đều là từ vựng chính của Unit 4, cần nhớ nghĩa chính xác để chỉ đường và miêu tả."
+   }
+  ]
+ },
+ "unresolved": []
+}

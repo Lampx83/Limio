@@ -1,0 +1,110 @@
+{
+ "unit": 2,
+ "kind": "lb",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta cùng Nga và Duc ôn lại bài học về ngôi nhà, các phòng và đồ đạc trong nhà. Chúng ta sẽ làm một dự án nhỏ để vẽ và mô tả ngôi nhà mơ ước của mình.",
+  "recap": [
+   "Từ vựng: Các loại nhà (flat, town house, country house), các phòng (kitchen, bedroom, bathroom) và đồ nội thất (wardrobe, chest of drawers, cupboard).",
+   "Phát âm: Âm cuối /s/ (sau âm vô thanh như books) và /z/ (sau âm hữu thanh như chairs, doors).",
+   "Ngữ pháp: Thì hiện tại đơn (Present Simple) với 'to be', 'have/has' và 'can/can't'.",
+   "Ngữ pháp: Sở hữu cách (possessive case) như 'Mai's room' hoặc 'my parents' house'.",
+   "Ngữ pháp: Giới từ chỉ vị trí (in, on, under, behind, in front of, next to, between) để mô tả nơi đồ vật đặt ở đâu.",
+   "Kỹ năng: Đặt câu hỏi 'Wh-' (Where, How many, Which) và trả lời về ngôi nhà của gia đình."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which sentence uses the correct preposition to describe the position of the cat?",
+    "options": [
+     "The cat is next to the sofa.",
+     "The cat is between the sofa.",
+     "The cat is on the sofa.",
+     "The cat is in the sofa."
+    ],
+    "answer": 0,
+    "why": "Chúng ta dùng 'next to' (bên cạnh) để nói con mèo đứng cạnh ghế sofa. Các đáp án khác sai về ngữ pháp hoặc nghĩa."
+   },
+   {
+    "type": "mcq",
+    "q": "Choose the correct possessive form for 'the house of my parents'.",
+    "options": [
+     "my parents house",
+     "my parents' house",
+     "my parent's house",
+     "my parentses' house"
+    ],
+    "answer": 1,
+    "why": "Vì 'parents' là số nhiều, chúng ta chỉ cần thêm dấu nháy đơn (') sau chữ 's' để tạo sở hữu cách: parents' house."
+   },
+   {
+    "type": "tf",
+    "q": "The word 'cupboards' is pronounced with the /s/ sound at the end.",
+    "answer": false,
+    "why": "Sai. Từ 'cupboard' kết thúc bằng âm hữu thanh /d/, nên khi thêm 's' thành 'cupboards', âm cuối phát âm là /z/, không phải /s/."
+   },
+   {
+    "type": "fill",
+    "q": "There ____ a big kitchen in my new flat.",
+    "answers": [
+     "is"
+    ],
+    "why": "Chủ ngữ 'a big kitchen' là số ít, nên ta dùng động từ 'is' trong cấu trúc 'There is'."
+   },
+   {
+    "type": "fill",
+    "q": "My brother ____ his books on the shelf.",
+    "answers": [
+     "keeps"
+    ],
+    "why": "Chủ ngữ 'My brother' là số ít (he), nên động từ 'keep' phải thêm 's' thành 'keeps' trong thì hiện tại đơn."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word is a type of house?",
+    "options": [
+     "kitchen",
+     "wardrobe",
+     "country house",
+     "sink"
+    ],
+    "answer": 2,
+    "why": "'Country house' là một loại nhà (nhà quê). Các từ còn lại là tên phòng hoặc đồ đạc."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "options": [
+     "There are a sofa in the living room.",
+     "There is a sofa in the living room.",
+     "There is sofas in the living room.",
+     "There are sofa in the living room."
+    ],
+    "answer": 1,
+    "why": "'A sofa' là số ít, nên ta dùng 'There is'. 'Sofas' là số nhiều thì dùng 'There are'."
+   },
+   {
+    "type": "fill",
+    "q": "The lamp is ____ the table.",
+    "answers": [
+     "on"
+    ],
+    "why": "Đèn thường được đặt trên mặt bàn, nên ta dùng giới từ 'on'."
+   }
+  ],
+  "project": {
+   "title": "Vẽ và mô tả ngôi nhà mơ ước",
+   "task": "Hãy vẽ một bức tranh về ngôi nhà mơ ước của bạn. Ngôi nhà có thể là một căn hộ (flat), nhà phố (town house) hay nhà quê (country house). Sau đó, viết 3-5 câu tiếng Anh để mô tả các phòng và vị trí của đồ đạc trong nhà.",
+   "steps": [
+    "Bước 1: Vẽ một ngôi nhà có ít nhất 3 phòng (ví dụ: bedroom, kitchen, living room).",
+    "Bước 2: Vẽ các đồ nội thất (furniture) như giường, bàn, tủ, ghế và đặt chúng vào đúng vị trí.",
+    "Bước 3: Viết 3-5 câu tiếng Anh mô tả ngôi nhà, sử dụng giới từ chỉ vị trí (next to, under, between...) và sở hữu cách.",
+    "Bước 4: Kiểm tra lại chính tả và cách phát âm các từ mới."
+   ],
+   "model": "This is my dream house. It is a big country house. In the kitchen, there is a large table and a dishwasher next to the sink. My bed is under the window, and my books are on the shelf between the lamps."
+  }
+ },
+ "unresolved": [
+  "quiz needs at least 9 items"
+ ],
+ "note": "quiz ít hơn mức tối thiểu 1 câu sau khi loại câu bị bộ giải/giáo viên Qwen đánh dấu"
+}

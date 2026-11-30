@@ -1,0 +1,226 @@
+{
+ "unit": 6,
+ "kind": "p3",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại từ vựng về Tết và các hoạt động trong ngày lễ. Bạn sẽ đọc đoạn văn ngắn về Sam và Mia, sau đó làm các bài tập về lời khuyên (should/shouldn't) và lượng từ (some/any).",
+  "passage": {
+   "title": "Sam and Mia's New Year",
+   "text": [
+    "Sam and Mia are happy. They celebrate Tet with their family. Today, they decorate the house with flowers and paper. The house is beautiful. They visit their relatives and give lucky money to children.",
+    "Sam says, 'You should behave well.' Mia says, 'Children must not throw things.' They watch fireworks at night. It is fun. They have a lot of fun and good luck."
+   ]
+  },
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Đúng hay Sai?",
+    "items": [
+     {
+      "type": "tf",
+      "q": "Sam and Mia celebrate Tet with their friends.",
+      "answer": false,
+      "why": "Đoạn văn nói họ tổ chức Tết với gia đình (family), không phải bạn bè.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "They decorate the house with flowers.",
+      "answer": true,
+      "why": "Đoạn văn xác nhận họ trang hoàng nhà bằng hoa.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "Sam says children should behave well.",
+      "answer": true,
+      "why": "Sam nói 'You should behave well' (Bạn nên cư xử tốt).",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "They watch fireworks at night.",
+      "answer": true,
+      "why": "Câu cuối đoạn văn nói họ xem pháo hoa vào ban đêm.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Trả lời câu hỏi",
+    "items": [
+     {
+      "type": "short",
+      "q": "Who celebrates Tet with Sam and Mia?",
+      "answers": [
+       "They celebrate Tet with their family.",
+       "Sam and Mia celebrate Tet with their family."
+      ],
+      "why": "Đoạn văn nói họ tổ chức với gia đình (family).",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What do they do at night?",
+      "answers": [
+       "They watch fireworks at night.",
+       "They watch fireworks."
+      ],
+      "why": "Đoạn văn nói họ xem pháo hoa vào ban đêm.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What does Sam say children should do?",
+      "answers": [
+       "Children should behave well.",
+       "They should behave well."
+      ],
+      "why": "Sam nói 'You should behave well' (Bạn nên cư xử tốt).",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "Is the house beautiful?",
+      "answers": [
+       "Yes, the house is beautiful.",
+       "Yes, it is beautiful."
+      ],
+      "why": "Đoạn văn nói 'The house is beautiful'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Viết lại câu cho nghĩa tương đương",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make it negative: Children should throw things.",
+      "answers": [
+       "Children should not throw things.",
+       "Children shouldn't throw things."
+      ],
+      "why": "Dùng 'should not' hoặc 'shouldn't' để tạo câu phủ định cho lời khuyên.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it negative: They watch fireworks.",
+      "answers": [
+       "They do not watch fireworks.",
+       "They don't watch fireworks."
+      ],
+      "why": "Thì hiện tại đơn, câu phủ định dùng 'do not' hoặc 'don't'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it a question: They visit relatives.",
+      "answers": [
+       "Do they visit relatives?",
+       "Do they visit their relatives?"
+      ],
+      "why": "Câu hỏi thì hiện tại đơn dùng trợ động từ 'Do'.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Điền từ còn thiếu",
+    "items": [
+     {
+      "type": "fill",
+      "q": "You ____ (should) eat lots of sweets.",
+      "hint": "s _ _ _ _ _",
+      "answers": [
+       "should"
+      ],
+      "why": "Dùng 'should' để đưa ra lời khuyên tích cực.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Children ____ not run about the house.",
+      "hint": "s _ _ _ _ _",
+      "answers": [
+       "should"
+      ],
+      "why": "Dùng 'should' kết hợp với 'not' đã có sẵn để tạo thành cấu trúc phủ định 'should not'.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Do they have ____ (any) lucky money?",
+      "hint": "a _ _",
+      "answers": [
+       "any"
+      ],
+      "why": "Trong câu hỏi, dùng 'any' cho danh từ không đếm được.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "They have ____ (some) fun at the gathering.",
+      "hint": "s _ _ _",
+      "answers": [
+       "some"
+      ],
+      "why": "Trong câu khẳng định, dùng 'some' cho danh từ không đếm được.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Sắp xếp các từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "Children",
+       "should",
+       "behave",
+       "well",
+       "at",
+       "the",
+       "temple"
+      ],
+      "why": "Mệnh đề lời khuyên với 'should' theo cấu trúc: Chủ ngữ + should + động từ nguyên mẫu + bổ ngữ.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "Mom",
+       "shouldn't",
+       "throw",
+       "old",
+       "things",
+       "away"
+      ],
+      "why": "Mệnh đề phủ định lời khuyên với 'shouldn't' theo cấu trúc: Chủ ngữ + shouldn't + động từ nguyên mẫu + cụm động từ.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "Is",
+       "there",
+       "any",
+       "lucky",
+       "money",
+       "in",
+       "the",
+       "envelope"
+      ],
+      "why": "Cấu trúc 'Is there any...?' dùng để hỏi về sự tồn tại của danh từ không đếm được trong câu nghi vấn.",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}

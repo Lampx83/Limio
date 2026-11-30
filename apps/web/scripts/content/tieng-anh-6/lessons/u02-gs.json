@@ -1,0 +1,165 @@
+{
+ "unit": 2,
+ "kind": "gs",
+ "data": {
+  "intro": "Trong bài học này, bạn sẽ nghe bạn Hùng chia sẻ về ngôi nhà mới của gia đình mình. Hãy cùng xem Hùng nói gì về các phòng và đồ đạc trong nhà nhé.",
+  "dialogue": [
+   {
+    "who": "Chi",
+    "en": "Hi Hung! I heard you moved to a new flat. Is it big?",
+    "vi": "Chào Hùng! Tớ nghe nói cậu chuyển đến một căn hộ mới. Nó có lớn không?"
+   },
+   {
+    "who": "Hung",
+    "en": "Yes, it is a large flat. It is very different from our old house.",
+    "vi": "Có, đó là một căn hộ lớn. Nó rất khác so với ngôi nhà cũ của chúng tớ."
+   },
+   {
+    "who": "Chi",
+    "en": "What is your favourite room in the flat?",
+    "vi": "Phòng nào là phòng yêu thích của cậu trong căn hộ?"
+   },
+   {
+    "who": "Hung",
+    "en": "I like the kitchen best. There is a new cooker next to the sink.",
+    "vi": "Tớ thích nhà bếp nhất. Có một cái bếp nấu mới bên cạnh bồn rửa bát."
+   },
+   {
+    "who": "Chi",
+    "en": "That sounds great! Where is the wardrobe in your bedroom?",
+    "vi": "Nghe tuyệt đấy! Tủ quần áo ở đâu trong phòng ngủ của cậu?"
+   },
+   {
+    "who": "Hung",
+    "en": "It is in the middle of the room, next to the bed.",
+    "vi": "Nó ở giữa phòng, bên cạnh cái giường."
+   },
+   {
+    "who": "Chi",
+    "en": "Is there a lot of furniture in your bedroom?",
+    "vi": "Có nhiều đồ đạc trong phòng ngủ của cậu không?"
+   },
+   {
+    "who": "Hung",
+    "en": "Yes, there is. The desk is in front of the window.",
+    "vi": "Có chứ. Cái bàn học ở phía trước cửa sổ."
+   },
+   {
+    "who": "Chi",
+    "en": "Your flat looks very nice. I want to visit it.",
+    "vi": "Căn hộ của cậu trông rất đẹp. Tớ muốn đến thăm nó."
+   },
+   {
+    "who": "Hung",
+    "en": "Come this weekend! I will show you all the things.",
+    "vi": "Hãy đến vào cuối tuần này! Tớ sẽ chỉ cho cậu tất cả mọi thứ."
+   }
+  ],
+  "key": [
+   {
+    "w": "cooker",
+    "ex": [
+     "There is a new cooker in the kitchen.",
+     "Có một cái bếp nấu mới trong nhà bếp."
+    ]
+   },
+   {
+    "w": "wardrobe",
+    "ex": [
+     "My clothes are in the wardrobe.",
+     "Quần áo của tôi ở trong tủ quần áo."
+    ]
+   },
+   {
+    "w": "flat",
+    "ex": [
+     "We live in a small flat in the city.",
+     "Chúng tôi sống trong một căn hộ nhỏ ở thành phố."
+    ]
+   },
+   {
+    "w": "furniture",
+    "ex": [
+     "There is a lot of furniture in the living room.",
+     "Có rất nhiều đồ đạc trong phòng khách."
+    ]
+   },
+   {
+    "w": "next to",
+    "ex": [
+     "The lamp is next to the bed.",
+     "Đèn ở bên cạnh cái giường."
+    ]
+   },
+   {
+    "w": "in front of",
+    "ex": [
+     "The cat is in front of the computer.",
+     "Con mèo ở phía trước máy tính."
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Where is the cooker in Hung's kitchen?",
+    "options": [
+     "Next to the window",
+     "Next to the sink",
+     "Under the table",
+     "Behind the door"
+    ],
+    "answer": 1,
+    "why": "Trong đoạn hội thoại, Hùng nói: 'There is a new cooker next to the sink'."
+   },
+   {
+    "type": "mcq",
+    "q": "What is in the middle of Hung's bedroom?",
+    "options": [
+     "The desk",
+     "The window",
+     "The wardrobe",
+     "The bed"
+    ],
+    "answer": 2,
+    "why": "Hùng nói rõ ràng: 'It [wardrobe] is in the middle of the room'."
+   },
+   {
+    "type": "tf",
+    "q": "Hung says his new flat is very small and strange.",
+    "answer": false,
+    "why": "Hùng nói căn hộ của anh ấy 'very different' và 'large', không phải 'small' hay 'strange'."
+   },
+   {
+    "type": "tf",
+    "q": "The desk is in front of the window.",
+    "answer": true,
+    "why": "Đây là thông tin chính xác được Hùng nói trong đoạn hội thoại."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "cooker",
+      "bếp nấu"
+     ],
+     [
+      "wardrobe",
+      "tủ quần áo"
+     ],
+     [
+      "flat",
+      "căn hộ"
+     ],
+     [
+      "furniture",
+      "đồ đạc trong nhà"
+     ]
+    ],
+    "why": "Các từ này đều là từ vựng chính trong bài học và được sử dụng trong đoạn hội thoại."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "ít hơn mức tối thiểu 1–2 câu sau khi loại câu lỗi"
+}

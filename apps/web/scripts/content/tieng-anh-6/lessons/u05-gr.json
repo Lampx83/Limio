@@ -1,0 +1,214 @@
+{
+ "unit": 5,
+ "kind": "gr",
+ "data": {
+  "intro": "Bài học này giúp bạn biết cách sử dụng 'must' và 'mustn't' để nói về những quy định khi đi tham quan các kỳ quan thiên nhiên. Bạn cũng sẽ học cách phân biệt danh từ đếm được và không đếm được để nói về số lượng đồ vật cần mang theo.",
+  "rules": [
+   {
+    "title": "Must và Mustn't (Quy định)",
+    "explain": "Chúng ta dùng 'must' để nói về những việc bắt buộc phải làm (phải) và 'mustn't' để nói về những việc bị cấm (không được). Cấu trúc: must/mustn't + động từ nguyên thể (không có 'to'). Chúng ta thường dùng các từ này khi nói về quy tắc tại các điểm du lịch hoặc kỳ quan thiên nhiên.",
+    "examples": [
+     [
+      "You must follow the rules.",
+      "Bạn phải tuân theo các quy tắc."
+     ],
+     [
+      "You mustn't litter in the national park.",
+      "Bạn không được vứt rác bừa bãi trong công viên quốc gia."
+     ],
+     [
+      "We must take photos, but we mustn't make noise.",
+      "Chúng ta phải chụp ảnh, nhưng chúng ta không được làm ồn."
+     ]
+    ]
+   },
+   {
+    "title": "Danh từ đếm được và không đếm được",
+    "explain": "Danh từ đếm được (countable nouns) là những vật có thể đếm được (một hòn đá, hai chiếc ba lô). Danh từ không đếm được (uncountable nouns) là những chất hoặc khái niệm không thể đếm riêng lẻ (nước, rác, tiền).",
+    "examples": [
+     [
+      "There is a lot of water in the river.",
+      "Có rất nhiều nước trong sông."
+     ],
+     [
+      "There are many mountains in Ha Giang.",
+      "Có rất nhiều ngọn núi ở Hà Giang."
+     ],
+     [
+      "There is some litter on the beach.",
+      "Có một ít rác trên bãi biển."
+     ]
+    ]
+   },
+   {
+    "title": "Much, Many và A lot of",
+    "explain": "Chúng ta dùng 'many' với danh từ đếm được số nhiều. Chúng ta dùng 'much' với danh từ không đếm được. 'A lot of' có thể dùng cho cả hai loại danh từ. Trong câu hỏi và câu phủ định, 'much' và 'many' phổ biến hơn.",
+    "examples": [
+     [
+      "How much suncream do you need?",
+      "Bạn cần bao nhiêu kem chống nắng?"
+     ],
+     [
+      "There are not many tourists today.",
+      "Hôm nay không có nhiều khách du lịch."
+     ],
+     [
+      "We need a lot of water for the trip.",
+      "Chúng ta cần rất nhiều nước cho chuyến đi."
+     ]
+    ]
+   },
+   {
+    "title": "Dạng phủ định và câu hỏi",
+    "explain": "Để tạo câu hỏi với 'must', chúng ta đảo 'must' lên trước chủ ngữ. Để tạo câu phủ định, chúng ta thêm 'not' sau 'must' (must not = mustn't). Với 'much/many', chúng ta dùng 'do/does' để tạo câu hỏi và câu phủ định.",
+    "examples": [
+     [
+      "Must we bring a compass?",
+      "Chúng ta có phải mang la bàn không?"
+     ],
+     [
+      "You mustn't pick flowers.",
+      "Bạn không được hái hoa."
+     ],
+     [
+      "How many backpacks do you have?",
+      "Bạn có bao nhiêu chiếc ba lô?"
+     ]
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "You mustn't to litter.",
+    "right": "You mustn't litter.",
+    "why": "Sau 'must' và 'mustn't', động từ luôn ở dạng nguyên thể, không thêm 'to'."
+   },
+   {
+    "wrong": "There are much rocks here.",
+    "right": "There are many rocks here.",
+    "why": "'Rocks' là danh từ đếm được số nhiều, nên dùng 'many' chứ không dùng 'much'."
+   },
+   {
+    "wrong": "Do you must bring a map?",
+    "right": "Must you bring a map?",
+    "why": "Để tạo câu hỏi với 'must', chúng ta đảo 'must' lên trước chủ ngữ, không dùng trợ động từ 'do'."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "You are at Ha Long Bay. What is the rule?",
+    "options": [
+     "You must swim in the water.",
+     "You mustn't litter on the beach.",
+     "You mustn't take photos.",
+     "You must eat fish."
+    ],
+    "answer": 1,
+    "why": "'Mustn't' dùng để nói về điều cấm, và 'litter' (vứt rác) là hành động bị cấm ở bãi biển."
+   },
+   {
+    "type": "fill",
+    "q": "How ____ mountains are there in this mountain range?",
+    "answers": [
+     "many"
+    ],
+    "why": "'Mountains' là danh từ đếm được số nhiều, nên dùng 'many' trong câu hỏi."
+   },
+   {
+    "type": "fill",
+    "q": "You ____ wear a hat when you go hiking in the sun.",
+    "answers": [
+     "must"
+    ],
+    "why": "Đây là một lời khuyên hoặc quy định bắt buộc để bảo vệ sức khỏe, nên dùng 'must'."
+   },
+   {
+    "type": "fill",
+    "q": "There is ____ litter on the floor of the cave.",
+    "answers": [
+     "some"
+    ],
+    "why": "'Litter' là danh từ không đếm được. 'Some' dùng cho danh từ không đếm được trong câu khẳng định."
+   },
+   {
+    "type": "mcq",
+    "q": "Complete the question: ____ we bring a sleeping bag?",
+    "options": [
+     "Do",
+     "Are",
+     "Must",
+     "Have"
+    ],
+    "answer": 2,
+    "why": "Câu hỏi về quy định bắt buộc sử dụng trợ động từ 'Must' đứng đầu câu."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word is uncountable?",
+    "options": [
+     "Backpack",
+     "Rock",
+     "Water",
+     "Boat"
+    ],
+    "answer": 2,
+    "why": "'Water' (nước) là chất lỏng, không thể đếm từng giọt riêng lẻ nên là danh từ không đếm được."
+   },
+   {
+    "type": "tf",
+    "q": "In the sentence 'You mustn't pick flowers', 'pick' is the verb.",
+    "answer": true,
+    "why": "Sau 'mustn't', động từ 'pick' ở dạng nguyên thể và là động từ chính của câu."
+   },
+   {
+    "type": "fill",
+    "q": "There isn't ____ water left in the bottle.",
+    "answers": [
+     "much"
+    ],
+    "why": "'Water' là không đếm được. Trong câu phủ định, chúng ta dùng 'much' để nói về số lượng lớn."
+   },
+   {
+    "type": "fill",
+    "q": "We need a lot of ____ for the trip.",
+    "answers": [
+     "water"
+    ],
+    "why": "'Water' là danh từ không đếm được và phù hợp với ngữ cảnh chuẩn bị cho chuyến đi."
+   },
+   {
+    "type": "fill",
+    "q": "How ____ backpacks do you have?",
+    "answers": [
+     "many"
+    ],
+    "why": "'Backpacks' là danh từ đếm được số nhiều, nên dùng 'many' trong câu hỏi."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "You mustn't litter.",
+      "Bạn không được vứt rác bừa bãi."
+     ],
+     [
+      "How many mountains?",
+      "Có bao nhiêu ngọn núi?"
+     ],
+     [
+      "There is much sand.",
+      "Có nhiều cát."
+     ],
+     [
+      "Must we bring a map?",
+      "Chúng ta có phải mang bản đồ không?"
+     ]
+    ],
+    "why": "Bài tập này giúp bạn khớp các câu sử dụng 'must/mustn't', 'many/much' và cấu trúc câu hỏi với nghĩa tiếng Việt tương ứng."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ 1 câu quiz có từ ngoài sách | bỏ 1 câu quiz có từ ngoài sách"
+}
