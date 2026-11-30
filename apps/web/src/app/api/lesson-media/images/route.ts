@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { requireUserId } from "@/lib/session";
 import { storageFor } from "@/lib/storage";
 import { lessonImageKey } from "@/lib/storage-keys";
+import { IMAGE_EXT, sniffUploadedImage } from "@/lib/imageSniff";
 
 export const runtime = "nodejs";
 
@@ -41,20 +42,35 @@ export async function POST(req: Request) {
       { status: 413 },
     );
   }
-  const ext = ALLOWED_MIME[file.type];
-  if (!ext) {
+  if (!ALLOWED_MIME[file.type]) {
     return NextResponse.json(
       { error: "unsupported_media_type", details: { allowed: Object.keys(ALLOWED_MIME) } },
       { status: 415 },
     );
   }
 
+  // Lời khai của client chỉ là cửa lọc rẻ tiền: `file.type` do trình duyệt suy
+  // ra từ đuôi tên file. Đuôi file lưu trữ và content-type phải lấy từ byte
+  // thật, nếu không route phục vụ sẽ gắn content-type lệch với nội dung và
+  // trình duyệt hiện ảnh vỡ (xem `imageSniff.ts`).
+  const buf = Buffer.from(await file.arrayBuffer());
+  const mime = sniffUploadedImage(buf, { allowSvg: true });
+  if (!mime) {
+    return NextResponse.json(
+      {
+        error: "unsupported_media_type",
+        details: { allowed: Object.keys(ALLOWED_MIME), reason: "content_not_image" },
+      },
+      { status: 415 },
+    );
+  }
+  const ext = IMAGE_EXT[mime];
+
   const now = new Date();
   const suffix = randomBytes(8).toString("hex");
   const filename = `${userId}-${now.getTime()}-${suffix}.${ext}`;
   const key = lessonImageKey(now, filename);
-  const buf = Buffer.from(await file.arrayBuffer());
-  await storageFor(key).put(key.key, buf, file.type);
+  await storageFor(key).put(key.key, buf, mime);
 
   return NextResponse.json(
     {

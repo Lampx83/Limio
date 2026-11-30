@@ -10,17 +10,12 @@ import {
 } from "@/lib/site-settings";
 import { storageFor } from "@/lib/storage";
 import { platformSignatureKey } from "@/lib/storage-keys";
+import { IMAGE_EXT, sniffImageMime } from "@/lib/imageSniff";
 
 export const runtime = "nodejs";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
-const MIME_TO_EXT: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/gif": "gif",
-};
 
 /** Best-effort delete of the previous signature file — xem deletePreviousLogo ở /api/orgs/[id]/logo. */
 async function deletePrevious(prevUrl: string | null): Promise<void> {
@@ -60,11 +55,24 @@ export async function POST(req: Request) {
     );
   }
 
-  const ext = MIME_TO_EXT[file.type] ?? "bin";
+  // `file.type` do trình duyệt khai theo đuôi tên file, không theo nội dung.
+  // Đuôi file lưu trữ và content-type phải lấy từ byte thật, nếu không route
+  // phục vụ sẽ gắn content-type lệch với nội dung (xem `imageSniff.ts`).
+  const buf = Buffer.from(await file.arrayBuffer());
+  const mime = sniffImageMime(buf);
+  if (!mime) {
+    return NextResponse.json(
+      {
+        error: "unsupported_media_type",
+        details: { allowed: Array.from(ALLOWED_MIME), reason: "content_not_image" },
+      },
+      { status: 415 },
+    );
+  }
+  const ext = IMAGE_EXT[mime];
   const filename = `signature-${randomBytes(6).toString("hex")}.${ext}`;
   const key = platformSignatureKey(filename);
-  const buf = Buffer.from(await file.arrayBuffer());
-  await storageFor(key).put(key.key, buf, file.type);
+  await storageFor(key).put(key.key, buf, mime);
   const url = `/api/branding-signature/${filename}`;
 
   const before = await getSiteSetting(LIMIO_SIGNATURE_URL_KEY);
