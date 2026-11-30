@@ -1,0 +1,182 @@
+{
+ "unit": 1,
+ "kind": "cm",
+ "data": {
+  "intro": "Bài học hôm nay giúp bạn và bạn cùng lớp nói về ngôi trường mơ ước của mình. Bạn sẽ học cách sử dụng thì hiện tại đơn và các từ vựng liên quan đến trường học để chia sẻ sở thích và kế hoạch.",
+  "patterns": [
+   {
+    "en": "I want to go to an international school.",
+    "vi": "Mình muốn vào học ở một trường quốc tế.",
+    "use": "Dùng để nói về nguyện vọng hoặc kế hoạch cho tương lai gần."
+   },
+   {
+    "en": "My favourite subject is art.",
+    "vi": "Môn học yêu thích của mình là môn Mỹ thuật.",
+    "use": "Dùng để giới thiệu môn học bạn thích nhất."
+   },
+   {
+    "en": "I always wear a smart uniform.",
+    "vi": "Mình luôn mặc đồng phục gọn gàng.",
+    "use": "Dùng để nói về thói quen hàng ngày với trang phục."
+   },
+   {
+    "en": "Does your school have a swimming pool?",
+    "vi": "Trường của cậu có bể bơi không?",
+    "use": "Câu hỏi Yes/No dùng để hỏi về cơ sở vật chất của trường."
+   },
+   {
+    "en": "We often do exercise in the morning.",
+    "vi": "Chúng mình thường tập thể dục vào buổi sáng.",
+    "use": "Dùng để nói về hoạt động thường xuyên với trạng từ tần suất."
+   },
+   {
+    "en": "Can you help me with my homework?",
+    "vi": "Cậu có thể giúp mình làm bài tập về nhà không?",
+    "use": "Câu hỏi nhờ giúp đỡ lịch sự."
+   },
+   {
+    "en": "This is my new classmate, Lucy.",
+    "vi": "Đây là bạn cùng lớp mới của mình, Lucy.",
+    "use": "Dùng để giới thiệu người mới gặp cho người khác."
+   },
+   {
+    "en": "What kind of school do you like?",
+    "vi": "Cậu thích loại trường nào?",
+    "use": "Câu hỏi Wh- để hỏi về sở thích về trường học."
+   }
+  ],
+  "model": [
+   {
+    "who": "Ben",
+    "en": "Hello, Lucy. Nice to meet you. I am Ben.",
+    "vi": "Xin chào, Lucy. Rất vui được gặp cậu. Mình là Ben."
+   },
+   {
+    "who": "Lucy",
+    "en": "Nice to meet you too, Ben. Do you like your new school?",
+    "vi": "Rất vui được gặp cậu nữa, Ben. Cậu có thích ngôi trường mới của mình không?"
+   },
+   {
+    "who": "Ben",
+    "en": "Yes, I do. I always wear a smart uniform here.",
+    "vi": "Có, mình thích. Mình luôn mặc đồng phục gọn gàng ở đây."
+   },
+   {
+    "who": "Lucy",
+    "en": "That is great. What is your favourite subject?",
+    "vi": "Tuyệt vời. Môn học yêu thích của cậu là gì?"
+   },
+   {
+    "who": "Ben",
+    "en": "My favourite subject is art. I can paint pictures.",
+    "vi": "Môn học yêu thích của mình là Mỹ thuật. Mình có thể vẽ tranh."
+   },
+   {
+    "who": "Lucy",
+    "en": "Cool! Does your school have a swimming pool?",
+    "vi": "Ngầu quá! Trường của cậu có bể bơi không?"
+   },
+   {
+    "who": "Ben",
+    "en": "No, it doesn't have one. But I want to go to a boarding school with a swimming pool.",
+    "vi": "Không, trường mình không có bể bơi. Nhưng mình muốn vào học ở một trường nội trú có bể bơi."
+   },
+   {
+    "who": "Lucy",
+    "en": "I want to go to an international school. We can share things there.",
+    "vi": "Mình muốn vào học ở một trường quốc tế. Chúng mình có thể chia sẻ những thứ ở đó."
+   }
+  ],
+  "tasks": [
+   {
+    "prompt": "Hãy giới thiệu bản thân và nói về môn học yêu thích của bạn với bạn cùng lớp.",
+    "answer": "Hello, I am Hoa. My favourite subject is science. I always study hard."
+   },
+   {
+    "prompt": "Hỏi bạn của mình xem trường của bạn ấy có thư viện không và bạn ấy thường làm gì ở đó.",
+    "answer": "Does your school have a library? What do you usually do there?"
+   },
+   {
+    "prompt": "Nói về loại trường bạn muốn học trong tương lai.",
+    "answer": "I want to go to an international school. I can meet people from different countries there."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which word means 'gọn gàng, bảnh bao' (về trang phục)?",
+    "options": [
+     "heavy",
+     "smart",
+     "hungry",
+     "large"
+    ],
+    "answer": 1,
+    "why": "Từ 'smart' trong ngữ cảnh trường học có nghĩa là gọn gàng, bảnh bao (đồng phục, quần áo), không phải là 'thông minh'."
+   },
+   {
+    "type": "mcq",
+    "q": "Chọn từ đúng để hoàn thành câu: 'My ______ is art.'",
+    "options": [
+     "lunch",
+     "subject",
+     "class",
+     "game"
+    ],
+    "answer": 1,
+    "why": "Art (Mỹ thuật) là một môn học, nên từ cần điền là 'subject'."
+   },
+   {
+    "type": "fill",
+    "q": "I always wear a smart ____ at school.",
+    "answers": [
+     "uniform"
+    ],
+    "why": "Cụm từ 'smart uniform' (đồng phục gọn gàng) là cách nói phổ biến khi nói về trang phục đi học."
+   },
+   {
+    "type": "fill",
+    "q": "She can ____ pictures in the art class.",
+    "answers": [
+     "paint"
+    ],
+    "why": "Sau 'can' là động từ nguyên mẫu. 'Paint' (vẽ tranh) phù hợp với hoạt động trong lớp Mỹ thuật."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "boarding school",
+      "trường nội trú"
+     ],
+     [
+      "swimming pool",
+      "bể bơi"
+     ],
+     [
+      "international school",
+      "trường quốc tế"
+     ],
+     [
+      "favourite subject",
+      "môn học yêu thích"
+     ]
+    ],
+    "why": "Các từ vựng này đều là các cụm từ chính được sử dụng trong hội thoại và mẫu câu của bài học về loại trường và sở thích."
+   },
+   {
+    "type": "mcq",
+    "q": "Chọn câu đúng để hỏi về sở thích môn học:",
+    "options": [
+     "What is your favourite subject?",
+     "Where is your favourite subject?",
+     "Who is your favourite subject?",
+     "When is your favourite subject?"
+    ],
+    "answer": 0,
+    "why": "Để hỏi về cái gì (môn học), ta dùng từ để hỏi 'What'."
+   }
+  ]
+ },
+ "unresolved": []
+}

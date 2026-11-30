@@ -1,0 +1,123 @@
+{
+ "unit": 6,
+ "kind": "s2",
+ "data": {
+  "intro": "Trong bài học này, bạn sẽ nghe Sam và Mia nói về những việc nên và không nên làm trong dịp Tết. Sau đó, bạn sẽ viết một email ngắn để đưa ra lời khuyên cho bạn bè.",
+  "script": [
+   {
+    "who": "Sam",
+    "en": "Hi Mia! Are you ready for Tet? We decorate the house and buy new clothes.",
+    "vi": "Chào Mia! Bạn đã sẵn sàng cho Tết chưa? Chúng ta trang hoàng nhà cửa và mua quần áo mới."
+   },
+   {
+    "who": "Mia",
+    "en": "Yes! We should visit relatives and give lucky money. It is a family gathering.",
+    "vi": "Có rồi! Chúng ta nên thăm họ hàng và tặng tiền lì xì. Đó là buổi sum họp gia đình."
+   },
+   {
+    "who": "Sam",
+    "en": "Children must not break things or make loud noise. We should behave well.",
+    "vi": "Trẻ em không được làm hỏng đồ đạc hoặc tạo tiếng ồn lớn. Chúng ta nên cư xử tốt."
+   },
+   {
+    "who": "Mia",
+    "en": "True! We can watch fireworks and eat mochi rice cake. It is very fun.",
+    "vi": "Đúng vậy! Chúng ta có thể xem pháo hoa và ăn bánh gạo mochi. Rất vui vẻ."
+   },
+   {
+    "who": "Sam",
+    "en": "I hope we get lucky money. Do you have any sweets?",
+    "vi": "Mình hy vọng chúng ta nhận được tiền lì xì. Cậu có kẹo nào không?"
+   },
+   {
+    "who": "Mia",
+    "en": "Yes, I have some sweets. Let's share them with family and friends.",
+    "vi": "Có, mình có một ít kẹo. Hãy chia sẻ chúng với gia đình và bạn bè."
+   },
+   {
+    "who": "Sam",
+    "en": "Happy New Year! I wish you good luck and success in your studies.",
+    "vi": "Chúc mừng năm mới! Mình chúc bạn may mắn và thành công trong việc học."
+   },
+   {
+    "who": "Mia",
+    "en": "Let's go to the temple and ring the bell for good luck.",
+    "vi": "Hãy đến chùa và đánh chuông để cầu may mắn."
+   }
+  ],
+  "listen_tips": [
+   "Chú ý các từ 'should' và 'must not' để biết lời khuyên.",
+   "Lắng nghe các từ chỉ số lượng như 'some' và 'any'.",
+   "Nhớ các hoạt động cụ thể như 'decorate', 'eat', 'watch'."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What should children do during Tet?",
+    "options": [
+     "Break things",
+     "Behave well",
+     "Make noise",
+     "Throw coins"
+    ],
+    "answer": 1,
+    "why": "Trong bài nghe, Sam nói: 'We should behave well' (Chúng ta nên cư xử tốt). 'Should' có nghĩa là 'nên'."
+   },
+   {
+    "type": "mcq",
+    "q": "What food do they eat?",
+    "options": [
+     "Cheese",
+     "Mochi rice cake",
+     "Ice cream",
+     "Bread"
+    ],
+    "answer": 1,
+    "why": "Mia nói: 'We can watch fireworks and eat mochi rice cake' (Chúng ta có thể xem pháo hoa và ăn bánh gạo mochi)."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word does Mia use to describe the sweets she has?",
+    "options": [
+     "Any",
+     "Some",
+     "No",
+     "Much"
+    ],
+    "answer": 1,
+    "why": "Mia nói: 'I have some sweets' (Mình có một ít kẹo). Trong câu khẳng định, chúng ta dùng 'some'."
+   },
+   {
+    "type": "tf",
+    "q": "Sam says they should break things to celebrate.",
+    "answer": false,
+    "why": "Sam nói trẻ em 'must not break things' (không được làm hỏng đồ), nên câu này sai."
+   },
+   {
+    "type": "fill",
+    "q": "We should _____ relatives during Tet.",
+    "answers": [
+     "visit"
+    ],
+    "why": "Mia nói: 'We should visit relatives' (Chúng ta nên thăm họ hàng)."
+   }
+  ],
+  "writing": {
+   "task": "Viết một email ngắn cho bạn của bạn (Ben) nói về những việc bạn nên và không nên làm trong kỳ nghỉ Tết.",
+   "outline": [
+    "Chào Ben và hỏi thăm cậu.",
+    "Nói về những việc nên làm (ví dụ: trang hoàng nhà, thăm họ hàng).",
+    "Nói về những việc không nên làm (ví dụ: làm ồn, ném đồ).",
+    "Chúc cậu một năm mới vui vẻ."
+   ],
+   "model": "Hi Ben,\n\nHow are you? Tet is coming. We should decorate the house and visit relatives. We can eat mochi rice cake and watch fireworks. It is very fun.\n\nChildren must not make noise or break things. We should behave well. Do you have any sweets?\n\nI wish you good luck. Happy New Year!\n\nBest,\nSam",
+   "checklist": [
+    "Bạn có dùng 'should' và 'must not' đúng không?",
+    "Bạn có dùng 'some' và 'any' đúng không?",
+    "Bạn có viết đúng chính tả các từ như 'decorate' và 'relatives' không?",
+    "Email của bạn có đủ 4 phần (chào, nội dung, lời khuyên, kết) không?"
+   ]
+  }
+ },
+ "unresolved": []
+}

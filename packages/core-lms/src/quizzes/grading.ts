@@ -70,8 +70,23 @@ export function gradeAnswer(
         .sort((a, b) => a.orderIndex - b.orderIndex)
         .map((o) => o.id);
       if (userOrder.length !== canonical.length) return { isCorrect: false };
-      const isCorrect = userOrder.every((id, i) => id === canonical[i]);
-      return { isCorrect };
+      if (userOrder.every((id, i) => id === canonical[i])) return { isCorrect: true };
+      // Câu có hơn một thứ tự đúng (vd. "art and music" / "music and art"):
+      // `extra.altSequences` liệt kê thêm các thứ tự chấp nhận, viết bằng nhãn.
+      const alts = (question.extra as { altSequences?: unknown } | null)?.altSequences;
+      if (Array.isArray(alts)) {
+        const labelOf = new Map(question.options.map((o) => [o.id, o.label]));
+        const userLabels = userOrder.map((id) => labelOf.get(id));
+        if (userLabels.some((l) => l === undefined)) return { isCorrect: false };
+        const ok = alts.some(
+          (a) =>
+            Array.isArray(a) &&
+            a.length === userLabels.length &&
+            a.every((l, i) => typeof l === "string" && l === userLabels[i]),
+        );
+        return { isCorrect: ok };
+      }
+      return { isCorrect: false };
     }
 
     case "matching": {

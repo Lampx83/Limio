@@ -1,0 +1,128 @@
+{
+ "unit": 6,
+ "kind": "s1",
+ "data": {
+  "intro": "Bài học hôm nay, bạn Linh và bạn Long sẽ chia sẻ về những phong tục đón Tết và lời khuyên cho trẻ em. Hãy cùng đọc và thực hành nhé!",
+  "passage": {
+   "title": "Linh and Long's Tet Advice",
+   "text": [
+    "Linh and Long are talking about the Tet holiday. 'We should decorate the house with peach flowers,' says Linh. 'We must also clean the furniture before New Year's Eve.'",
+    "Long says, 'Children should behave well. We shouldn't throw things or make loud noise. It is bad luck to break things.'",
+    "They agree that we should visit relatives and give lucky money. 'Let's celebrate together and wish for good luck!' they say happily."
+   ]
+  },
+  "gist": "Bạn Linh và bạn Long nói về cách trang trí nhà cửa, những việc nên làm và không nên làm trong dịp Tết. Họ khuyên trẻ em nên cư xử tốt, không ném đồ và chúc nhau may mắn.",
+  "words": [
+   {
+    "w": "decorate",
+    "vi": "trang hoàng"
+   },
+   {
+    "w": "behave",
+    "vi": "cư xử"
+   },
+   {
+    "w": "lucky money",
+    "vi": "tiền lì xì"
+   },
+   {
+    "w": "relatives",
+    "vi": "họ hàng"
+   },
+   {
+    "w": "celebrate",
+    "vi": "tổ chức lễ"
+   },
+   {
+    "w": "noise",
+    "vi": "tiếng ồn"
+   }
+  ],
+  "speak": {
+   "task": "Hãy nói với bạn về hai việc bạn nên làm và hai việc bạn không nên làm vào dịp Tết.",
+   "useful": [
+    "I should...",
+    "We shouldn't...",
+    "It is good to...",
+    "Let's..."
+   ],
+   "model": "I should visit my grandparents. I should also give lucky money to my cousins. We shouldn't throw old things away. Let's celebrate Tet happily."
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What should children do before New Year's Eve?",
+    "options": [
+     "Break things",
+     "Clean the furniture",
+     "Make loud noise",
+     "Throw things"
+    ],
+    "answer": 1,
+    "why": "Trong bài đọc, Linh nói: 'We must also clean the furniture before New Year's Eve.'"
+   },
+   {
+    "type": "mcq",
+    "q": "What does Long say is bad luck?",
+    "options": [
+     "Decorating the house",
+     "Giving lucky money",
+     "Breaking things",
+     "Visiting relatives"
+    ],
+    "answer": 2,
+    "why": "Long nói: 'It is bad luck to break things.'"
+   },
+   {
+    "type": "tf",
+    "q": "Linh and Long say we should make loud noise.",
+    "answer": false,
+    "why": "Bài đọc nói rằng trẻ em không nên làm ồn (We shouldn't make loud noise)."
+   },
+   {
+    "type": "fill",
+    "q": "Children should ____ well during Tet.",
+    "answers": [
+     "behave"
+    ],
+    "why": "Câu văn trong bài là 'Children should behave well'."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "decorate",
+      "trang hoàng"
+     ],
+     [
+      "relatives",
+      "họ hàng"
+     ],
+     [
+      "behave",
+      "cư xử"
+     ],
+     [
+      "noise",
+      "tiếng ồn"
+     ]
+    ],
+    "why": "Các từ này được định nghĩa trong phần từ vựng và ngữ cảnh bài đọc."
+   },
+   {
+    "type": "mcq",
+    "q": "What do Linh and Long want to do together?",
+    "options": [
+     "Break things",
+     "Make noise",
+     "Celebrate together",
+     "Throw things"
+    ],
+    "answer": 2,
+    "why": "Cuối bài đọc, họ nói: 'Let's celebrate together'."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "đổi 1 câu hỏi"
+}

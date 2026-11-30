@@ -1,0 +1,317 @@
+{
+ "unit": 4,
+ "kind": "vp",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta sẽ cùng Kim và Bao khám phá khu phố của họ, học cách mô tả các địa điểm và so sánh chúng với nhau. Chúng ta cũng sẽ luyện phát âm hai âm /ɪ/ và /ɪ/ rất quan trọng trong tiếng Anh.",
+  "examples": [
+   {
+    "w": "art gallery",
+    "ex": [
+     "Kim loves the art gallery in the town centre.",
+     "Kim rất thích phòng trưng bày tác phẩm nghệ thuật ở trung tâm thị trấn."
+    ],
+    "tip": "art gallery là nơi trưng bày tranh, tượng."
+   },
+   {
+    "w": "busy",
+    "ex": [
+     "The street is very busy at 5 p.m.",
+     "Con đường rất nhộn nhịp lúc 5 giờ chiều."
+    ],
+    "tip": "busy nghĩa là đông đúc, náo nhiệt."
+   },
+   {
+    "w": "cathedral",
+    "ex": [
+     "The big cathedral is near the square.",
+     "Nhà thờ lớn nằm gần quảng trường."
+    ],
+    "tip": "cathedral là nhà thờ lớn."
+   },
+   {
+    "w": "cross",
+    "ex": [
+     "Please cross the road carefully.",
+     "Hãy băng qua con đường cẩn thận."
+    ],
+    "tip": "cross là động từ đi ngang qua."
+   },
+   {
+    "w": "dislike",
+    "ex": [
+     "Bao dislikes the noisy cafe.",
+     "Bao không thích quán cà phê ồn ào."
+    ],
+    "tip": "dislike = not like (không thích)."
+   },
+   {
+    "w": "famous",
+    "ex": [
+     "This is a famous park.",
+     "Đây là một công viên nổi tiếng."
+    ],
+    "tip": "famous nghĩa là nổi tiếng."
+   },
+   {
+    "w": "faraway",
+    "ex": [
+     "The village is faraway from the city.",
+     "Làng ở xa xôi so với thành phố."
+    ],
+    "tip": "faraway nghĩa là ở rất xa."
+   },
+   {
+    "w": "finally",
+    "ex": [
+     "Finally, we arrive at the station.",
+     "Cuối cùng, chúng tôi đến ga tàu."
+    ],
+    "tip": "Từ 'finally' dùng ở cuối một chuỗi hành động."
+   },
+   {
+    "w": "narrow",
+    "ex": [
+     "The street is narrow and old.",
+     "Con đường hẹp và cũ."
+    ],
+    "tip": "narrow đối lập với wide (rộng)."
+   },
+   {
+    "w": "outdoor",
+    "ex": [
+     "We like outdoor activities in the park.",
+     "Chúng tôi thích các hoạt động ngoài trời trong công viên."
+    ],
+    "tip": "outdoor nghĩa là ở ngoài trời."
+   },
+   {
+    "w": "railway station",
+    "ex": [
+     "The railway station is next to the bank.",
+     "Ga tàu hoả nằm cạnh ngân hàng."
+    ],
+    "tip": "railway station = ga tàu hoả."
+   },
+   {
+    "w": "sandy",
+    "ex": [
+     "The beach is sandy and clean.",
+     "Bãi biển có cát và sạch."
+    ],
+    "tip": "sandy nghĩa là có cát."
+   },
+   {
+    "w": "square",
+    "ex": [
+     "There is a big square in the centre.",
+     "Có một quảng trường lớn ở trung tâm."
+    ],
+    "tip": "square là quảng trường."
+   },
+   {
+    "w": "suburb",
+    "ex": [
+     "They live in a quiet suburb.",
+     "Họ sống ở một khu vực ngoại ô yên tĩnh."
+    ],
+    "tip": "suburb là khu ngoại ô."
+   },
+   {
+    "w": "turning",
+    "ex": [
+     "Take the second turning on the left.",
+     "Hãy rẽ ở chỗ rẽ thứ hai bên trái."
+    ],
+    "tip": "turning là chỗ ngoặt, chỗ rẽ."
+   },
+   {
+    "w": "workshop",
+    "ex": [
+     "The workshop is in the factory.",
+     "Phân xưởng nằm trong nhà máy."
+    ],
+    "tip": "workshop là nơi sản xuất hoặc sửa chữa."
+   }
+  ],
+  "pron": {
+   "explain": "Âm /ɪ/ là âm ngắn, miệng hơi mở và lưỡi ở vị trí thấp, như trong từ 'big' hay 'sit'. Âm /iː/ là âm dài, miệng mở rộng hơn và lưỡi đẩy lên cao, như trong từ 'see' hay 'green'. Khi nói, hãy chú ý độ dài của âm: /iː/ kéo dài hơn nhiều so với /ɪ/.",
+   "a": [
+    "big",
+    "sit",
+    "busy",
+    "city",
+    "live",
+    "friend"
+   ],
+   "b": [
+    "see",
+    "green",
+    "street",
+    "neighbourhood",
+    "famous",
+    "quiet"
+   ],
+   "tips": [
+    "Nhấn mạnh độ dài khi đọc /iː/.",
+    "Đừng kéo dài /ɪ/ quá lâu.",
+    "So sánh 'big' và 'beach' để nghe sự khác biệt."
+   ],
+   "twister": [
+    "The busy city street is narrow and quiet.",
+    "Con đường thành phố nhộn nhịp thì hẹp và yên tĩnh."
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which word means 'not like'?",
+    "options": [
+     "like",
+     "dislike",
+     "famous",
+     "busy"
+    ],
+    "answer": 1,
+    "why": "Dislike có nghĩa là 'không thích', trong khi like là 'thích'."
+   },
+   {
+    "type": "mcq",
+    "q": "What is a place where you can see art?",
+    "options": [
+     "railway station",
+     "art gallery",
+     "workshop",
+     "suburb"
+    ],
+    "answer": 1,
+    "why": "Art gallery là phòng trưng bày tác phẩm nghệ thuật."
+   },
+   {
+    "type": "mcq",
+    "q": "Choose the correct comparative form: 'The street is ____ than the road.'",
+    "options": [
+     "narrower",
+     "more narrow",
+     "narrow",
+     "narrowest"
+    ],
+    "answer": 0,
+    "why": "Tính từ ngắn 'narrow' thêm '-er' để so sánh hơn."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word has the long /iː/ sound?",
+    "options": [
+     "sit",
+     "big",
+     "street",
+     "city"
+    ],
+    "answer": 2,
+    "why": "'Street' chứa âm /iː/ dài, các từ còn lại chứa /ɪ/."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word means 'a place where a road turns off'?",
+    "options": [
+     "turning",
+     "crossing",
+     "station",
+     "square"
+    ],
+    "answer": 0,
+    "why": "Turning nghĩa là chỗ ngoặt hoặc chỗ rẽ."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word describes a beach with sand?",
+    "options": [
+     "sandy",
+     "busy",
+     "famous",
+     "narrow"
+    ],
+    "answer": 0,
+    "why": "Sandy nghĩa là có cát hoặc phủ cát."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sound is in the word 'busy'?",
+    "options": [
+     "/iː/",
+     "/ɪ/",
+     "/e/",
+     "/æ/"
+    ],
+    "answer": 1,
+    "why": "Từ 'busy' chứa âm /ɪ/ ngắn."
+   },
+   {
+    "type": "tf",
+    "q": "The word 'cross' means to go across a road.",
+    "answer": true,
+    "why": "Đúng, 'cross' là động từ nghĩa là đi ngang qua."
+   },
+   {
+    "type": "tf",
+    "q": "The word 'famous' is a noun.",
+    "answer": false,
+    "why": "Sai, 'famous' là tính từ (adj), nghĩa là nổi tiếng."
+   },
+   {
+    "type": "tf",
+    "q": "In the word 'suburb', the sound is /ɪ/.",
+    "answer": false,
+    "why": "Sai, âm trong 'suburb' là /ɜː/ hoặc /ə/, không phải /ɪ/."
+   },
+   {
+    "type": "fill",
+    "q": "The street is very ____ at 5 p.m.",
+    "answers": [
+     "busy"
+    ],
+    "why": "'Busy' (nhộn nhịp) là tính từ phù hợp để mô tả đường phố đông người."
+   },
+   {
+    "type": "fill",
+    "q": "Please ____ the road carefully.",
+    "answers": [
+     "cross"
+    ],
+    "why": "'Cross' là động từ nghĩa là băng qua, phù hợp với ngữ cảnh."
+   },
+   {
+    "type": "fill",
+    "q": "This is a ____ place to live in.",
+    "answers": [
+     "famous"
+    ],
+    "why": "'Famous' (nổi tiếng) là tính từ mô tả địa điểm, phù hợp với ngữ cảnh."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "art gallery",
+      "phòng trưng bày tác phẩm nghệ thuật"
+     ],
+     [
+      "railway station",
+      "ga tàu hoả"
+     ],
+     [
+      "suburb",
+      "khu vực ngoại ô"
+     ],
+     [
+      "turning",
+      "chỗ ngoặt, chỗ rẽ"
+     ]
+    ],
+    "why": "Các cặp từ và nghĩa tiếng Việt đã được ghép đúng theo từ vựng bài học."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "vá tip"
+}

@@ -1,0 +1,315 @@
+{
+ "unit": 3,
+ "kind": "p2",
+ "data": {
+  "intro": "Bài tập này giúp bạn luyện tập thì hiện tại tiếp diễn (Present Continuous) để mô tả những gì Minh và Hoa đang làm tại trại hè. Bạn cũng sẽ ôn lại cách dùng động từ 'to be' kết hợp với V-ing và phân biệt các từ vựng về ngoại hình và tính cách.",
+  "tips": [
+   "Nhớ dùng am/is/are trước V-ing.",
+   "Thêm -ing vào động từ chính.",
+   "Dùng 'is' cho người số ít.",
+   "Dùng 'are' cho người số nhiều.",
+   "Thêm -ing cho động từ tận cùng e."
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Chọn đáp án đúng (Thì hiện tại tiếp diễn)",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Look! Minh ______ a comic book under the tree.",
+      "options": [
+       "read",
+       "is reading",
+       "reads",
+       "reading"
+      ],
+      "answer": 1,
+      "why": "Câu có từ 'Look!' nên dùng thì hiện tại tiếp diễn: Minh (số ít) + is + reading.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "We ______ football in the field at the moment.",
+      "options": [
+       "play",
+       "plays",
+       "are playing",
+       "is playing"
+      ],
+      "answer": 2,
+      "why": "Chủ ngữ 'We' (số nhiều) nên dùng 'are' + V-ing: are playing.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "What ______ Hoa doing now? She is drawing a picture.",
+      "options": [
+       "do",
+       "does",
+       "is",
+       "are"
+      ],
+      "answer": 2,
+      "why": "Hỏi về hành động đang xảy ra của Hoa (số ít), dùng trợ động từ 'is'.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "The kids ______ to the library to study.",
+      "options": [
+       "are not running",
+       "is not running",
+       "not running",
+       "are run"
+      ],
+      "answer": 0,
+      "why": "Câu phủ định của 'The kids' (số nhiều) là 'are not' + V-ing: are not running.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "______ you listening to music in the living room?",
+      "options": [
+       "Do",
+       "Does",
+       "Is",
+       "Are"
+      ],
+      "answer": 3,
+      "why": "Hỏi về 'you' đang làm gì, dùng trợ động từ 'Are'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Chia động từ trong ngoặc (Hiện tại tiếp diễn)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "My friend is ______ (share) his biscuit with me.",
+      "hint": "sh _ _ _ _ _ _",
+      "answers": [
+       "sharing"
+      ],
+      "why": "Sau 'is' cần V-ing. Động từ 'share' bỏ 'e' thêm 'ing' thành 'sharing'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Look! The boys ______ (run) to the swimming pool.",
+      "hint": "r _ _ _ _ _",
+      "answers": [
+       "running"
+      ],
+      "why": "Động từ 'run' lặp lại 'n' thêm 'ing' thành 'running'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Minh ______ (write) an email to his classmate now.",
+      "hint": "w _ _ _ _ _ _ _",
+      "answers": [
+       "writing"
+      ],
+      "why": "Động từ 'write' bỏ 'e' thêm 'ing' thành 'writing'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "They ______ (play) the piano in the music room.",
+      "hint": "p _ _ _ _ _ _ _",
+      "answers": [
+       "playing"
+      ],
+      "why": "Động từ 'play' thêm 'ing' thành 'playing'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "I ______ (sit) next to the sink in the kitchen.",
+      "hint": "s _ _ _ _ _",
+      "answers": [
+       "sitting"
+      ],
+      "why": "Động từ 'sit' lặp lại 't' thêm 'ing' thành 'sitting'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Biến đổi câu (Phủ định hoặc Câu hỏi)",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make it negative: She is reading a magazine.",
+      "answers": [
+       "She is not reading a magazine.",
+       "She isn't reading a magazine."
+      ],
+      "why": "Thêm 'not' sau động từ 'to be' để tạo câu phủ định.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make a question: They are playing football.",
+      "answers": [
+       "Are they playing football?",
+       "Are they playing football now?"
+      ],
+      "why": "Đưa động từ 'to be' lên đầu câu để tạo câu hỏi Yes/No.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it negative: We are having lunch.",
+      "answers": [
+       "We are not having lunch.",
+       "We aren't having lunch."
+      ],
+      "why": "Thêm 'not' sau 'are' để phủ định hành động đang diễn ra.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make a question: He is wearing a blue shirt.",
+      "answers": [
+       "Is he wearing a blue shirt?",
+       "Is he wearing a blue shirt now?"
+      ],
+      "why": "Đảo 'Is' lên trước chủ ngữ 'He' để hỏi.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Chọn từ đúng (Trạng từ và Giới từ)",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "They are playing ______ the field.",
+      "options": [
+       "in",
+       "on",
+       "at",
+       "to"
+      ],
+      "answer": 0,
+      "why": "Dùng giới từ 'in' khi nói về hoạt động diễn ra bên trong một khu vực rộng như 'field'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Look! The dog is sleeping ______ the chair.",
+      "options": [
+       "under",
+       "in",
+       "on",
+       "at"
+      ],
+      "answer": 0,
+      "why": "Hành động ngủ 'dưới' ghế dùng giới từ 'under'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "We are sitting ______ the table.",
+      "options": [
+       "next to",
+       "in",
+       "under",
+       "between"
+      ],
+      "answer": 0,
+      "why": "Ngồi 'cạnh' bàn dùng cụm từ 'next to'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Minh is standing ______ the door.",
+      "options": [
+       "in front of",
+       "behind",
+       "next to",
+       "on"
+      ],
+      "answer": 0,
+      "why": "Đứng 'phía trước' cửa dùng cụm từ 'in front of'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "The books are ______ the shelf.",
+      "options": [
+       "on",
+       "in",
+       "under",
+       "between"
+      ],
+      "answer": 0,
+      "why": "Sách đặt 'trên' giá sách dùng giới từ 'on'.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Sắp xếp các từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "My",
+       "friend",
+       "is",
+       "drawing",
+       "a",
+       "picture",
+       "now"
+      ],
+      "why": "Thì hiện tại tiếp diễn mô tả hành động đang xảy ra: Chủ ngữ + am/is/are + V-ing + tân ngữ + trạng từ thời gian 'now'.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "They",
+       "are",
+       "playing",
+       "football",
+       "at",
+       "camp"
+      ],
+      "why": "Diễn tả hoạt động đang diễn ra tại sự kiện cụ thể: Chủ ngữ số nhiều + are + V-ing + hoạt động + giới từ địa điểm.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "He",
+       "is",
+       "helping",
+       "a",
+       "classmate",
+       "now"
+      ],
+      "why": "Hành động đang diễn ra: Chủ ngữ số ít + is + V-ing + tân ngữ + trạng từ 'now' để nhấn mạnh thời điểm.",
+      "level": 3,
+      "alts": [
+       [
+        "He",
+        "is",
+        "now",
+        "helping",
+        "a",
+        "classmate"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}

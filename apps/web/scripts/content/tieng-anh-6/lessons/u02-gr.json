@@ -1,0 +1,252 @@
+{
+ "unit": 2,
+ "kind": "gr",
+ "data": {
+  "intro": "Bài học này giúp bạn biết cách nói ai là chủ sở hữu của đồ vật trong nhà và mô tả chính xác vị trí của chúng. Đây là kiến thức nền tảng để bạn giới thiệu ngôi nhà và các phòng của mình.",
+  "rules": [
+   {
+    "title": "Thì hiện tại đơn (Present Simple) với 'to be'",
+    "explain": "Chúng ta dùng 'to be' (am/is/are) để giới thiệu, mô tả tính chất hoặc trạng thái của một người, vật, hoặc ngôi nhà. 'Am' dùng cho 'I', 'is' dùng cho 'He/She/It' (Nga, Duc, flat, kitchen), 'are' dùng cho 'You/We/They' (parents, rooms, furniture).",
+    "examples": [
+     [
+      "This is Nga's flat.",
+      "Đây là căn hộ của Nga."
+     ],
+     [
+      "The kitchen is big and nice.",
+      "Nhà bếp thì to và đẹp."
+     ],
+     [
+      "They are my parents' house.",
+      "Chúng là nhà của bố mẹ tôi."
+     ]
+    ]
+   },
+   {
+    "title": "Thì hiện tại đơn với 'have/has'",
+    "explain": "Chúng ta dùng 'have' hoặc 'has' để nói về việc sở hữu đồ đạc trong nhà. 'Has' dùng cho ngôi thứ ba số ít (He/She/It), còn 'have' dùng cho các ngôi còn lại (I/You/We/They).",
+    "examples": [
+     [
+      "Duc has a new computer in his bedroom.",
+      "Duc có một chiếc máy tính mới trong phòng ngủ của bạn ấy."
+     ],
+     [
+      "Nga has a small garden.",
+      "Nga có một khu vườn nhỏ."
+     ],
+     [
+      "We have a lot of furniture.",
+      "Chúng tôi có rất nhiều đồ đạc."
+     ],
+     [
+      "They have a strange house.",
+      "Họ có một ngôi nhà kỳ lạ."
+     ]
+    ]
+   },
+   {
+    "title": "Dạng sở hữu cách (Possessive Case)",
+    "explain": "Để nói ai sở hữu cái gì, ta thêm 's' vào sau tên người hoặc danh từ số ít (Nga's room, dad's flat). Nếu danh từ đã có 's' ở cuối (số nhiều), ta chỉ thêm dấu nháy đơn (') sau 's' (parents' house, grandparents' flat).",
+    "examples": [
+     [
+      "This is my sister's desk.",
+      "Đây là bàn học của chị gái tôi."
+     ],
+     [
+      "The cupboard is in my aunt's kitchen.",
+      "Tủ đựng bát đĩa ở trong nhà bếp của cô tôi."
+     ],
+     [
+      "These are my grandparents' chairs.",
+      "Đây là những chiếc ghế của ông bà tôi."
+     ],
+     [
+      "Is this your brother's wardrobe?",
+      "Cái tủ quần áo này có phải của anh trai bạn không?"
+     ]
+    ]
+   },
+   {
+    "title": "Giới từ chỉ vị trí (Prepositions of Place)",
+    "explain": "Dùng các từ như 'in', 'on', 'under', 'behind', 'in front of', 'next to', 'between' để nói đồ vật nằm ở đâu so với vật khác. 'Between' dùng khi có hai vật bao quanh.",
+    "examples": [
+     [
+      "The lamp is on the table.",
+      "Đèn ở trên bàn."
+     ],
+     [
+      "The cat is under the bed.",
+      "Con mèo ở dưới giường."
+     ],
+     [
+      "The sink is next to the cooker.",
+      "Bồn rửa bát ở bên cạnh bếp nấu."
+     ],
+     [
+      "The picture is between the two clocks.",
+      "Bức tranh ở giữa hai chiếc đồng hồ."
+     ],
+     [
+      "The sofa is in front of the window.",
+      "Sofa ở phía trước cửa sổ."
+     ],
+     [
+      "The bag is behind the door.",
+      "Cái túi ở phía sau cửa."
+     ]
+    ]
+   },
+   {
+    "title": "Âm cuối /s/ và /z/ (Pronunciation)",
+    "explain": "Khi thêm 's' vào cuối từ để tạo số nhiều, cách phát âm phụ thuộc vào âm cuối của từ gốc. Nếu từ kết thúc bằng âm vô thanh (như p, t, k, f), 's' đọc là /s/. Nếu từ kết thúc bằng âm hữu thanh hoặc nguyên âm, 's' đọc là /z/.",
+    "examples": [
+     [
+      "books /s/ - sách",
+      "books /s/"
+     ],
+     [
+      "chairs /z/ - ghế",
+      "chairs /z/"
+     ],
+     [
+      "cups /s/ - cốc",
+      "cups /s/"
+     ],
+     [
+      "beds /z/ - giường",
+      "beds /z/"
+     ],
+     [
+      "drawers /z/ - ngăn kéo",
+      "drawers /z/"
+     ],
+     [
+      "doors /z/ - cửa",
+      "doors /z/"
+     ]
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Nga has a big house and she have a small kitchen.",
+    "right": "Nga has a big house and she has a small kitchen.",
+    "why": "Chủ ngữ 'she' là ngôi thứ ba số ít nên phải dùng 'has', không dùng 'have'."
+   },
+   {
+    "wrong": "The sofa is between the window.",
+    "right": "The sofa is next to the window.",
+    "why": "Từ 'between' (ở giữa) luôn đi kèm với hai vật. Nếu chỉ có một vật thì dùng 'next to' (bên cạnh)."
+   },
+   {
+    "wrong": "This is my parents's room.",
+    "right": "This is my parents' room.",
+    "why": "Từ 'parents' đã có 's' ở cuối (số nhiều), nên khi tạo sở hữu cách chỉ cần thêm dấu nháy đơn (') sau 's', không thêm 's' nữa."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "options": [
+     "Duc have a new computer.",
+     "Duc has a new computer.",
+     "Duc are a new computer.",
+     "Duc is a new computer."
+    ],
+    "answer": 1,
+    "why": "Chủ ngữ 'Duc' (He) là ngôi thứ ba số ít nên động từ phải là 'has'."
+   },
+   {
+    "type": "mcq",
+    "q": "Choose the correct preposition: The lamp is ____ the table.",
+    "options": [
+     "under",
+     "on",
+     "between",
+     "behind"
+    ],
+    "answer": 1,
+    "why": "Đèn thường được đặt 'trên' (on) bàn."
+   },
+   {
+    "type": "mcq",
+    "q": "This is ____ flat.",
+    "options": [
+     "Nga",
+     "Nga's",
+     "Ngas",
+     "Nga's'"
+    ],
+    "answer": 1,
+    "why": "Để chỉ sở hữu của một người tên Nga, ta thêm 's' vào sau tên."
+   },
+   {
+    "type": "tf",
+    "q": "The sentence 'The chairs are in the kitchen' is grammatically correct.",
+    "answer": true,
+    "why": "Chủ ngữ 'chairs' là số nhiều nên dùng 'are', và giới từ 'in' đúng với ngữ cảnh trong nhà bếp."
+   },
+   {
+    "type": "fill",
+    "q": "The sofa is ____ the window.",
+    "answers": [
+     "next"
+    ],
+    "why": "Câu này cần một giới từ chỉ vị trí. 'next' (trong cụm next to) là phù hợp nhất trong ngữ cảnh nội thất."
+   },
+   {
+    "type": "fill",
+    "q": "She ____ a beautiful bedroom.",
+    "answers": [
+     "has"
+    ],
+    "why": "Chủ ngữ 'She' là ngôi thứ ba số ít, nên động từ 'have' chuyển thành 'has'."
+   },
+   {
+    "type": "fill",
+    "q": "The box is ____ the bed.",
+    "answers": [
+     "under"
+    ],
+    "why": "Cần một giới từ chỉ vị trí. 'under' (dưới) là phù hợp để mô tả hộp nằm dưới giường."
+   },
+   {
+    "type": "mcq",
+    "q": "How do we say 'nhà của ông bà'?",
+    "options": [
+     "grandparents's house",
+     "grandparents house",
+     "grandparents' house",
+     "grandparent's house"
+    ],
+    "answer": 2,
+    "why": "Grandparents là số nhiều đã có 's', nên sở hữu cách chỉ cần thêm dấu nháy đơn (') sau 's'."
+   },
+   {
+    "type": "fill",
+    "q": "The picture is ____ the two clocks.",
+    "answers": [
+     "between"
+    ],
+    "why": "Từ 'between' được dùng khi có hai vật (two clocks) bao quanh vật ở giữa."
+   },
+   {
+    "type": "tf",
+    "q": "The word 'furniture' is plural (nhiều đồ).",
+    "answer": false,
+    "why": "'Furniture' là danh từ không đếm được, không có dạng số nhiều (không thêm 's')."
+   },
+   {
+    "type": "fill",
+    "q": "The sink is ____ the cooker.",
+    "answers": [
+     "next"
+    ],
+    "why": "Cần giới từ chỉ vị trí. 'next' (trong cụm next to) mô tả vị trí của bồn rửa so với bếp nấu."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ 1 câu quiz có từ ngoài sách"
+}

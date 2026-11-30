@@ -132,6 +132,21 @@ describe("gradeAnswer", () => {
     expect(gradeAnswer(q, ["a", "b"]).isCorrect).toBe(false); // missing one
   });
 
+  it("ordering: extra.altSequences chấp nhận thêm thứ tự đúng khác (so theo nhãn)", () => {
+    const opt = (id: string, label: string, orderIndex: number) => ({
+      id, label, isCorrect: false, orderIndex, misconceptionId: null, questionId: "q", misconception: null, extra: null,
+    });
+    const q = {
+      id: "q", type: "ordering" as const, quizId: "x", prompt: "p", explanation: null, learningObjective: null,
+      points: 1, orderIndex: 0,
+      extra: { altSequences: [["Thu", "likes", "music", "and", "art"]] },
+      options: [opt("a", "Thu", 0), opt("b", "likes", 1), opt("c", "art", 2), opt("d", "and", 3), opt("e", "music", 4)],
+    };
+    expect(gradeAnswer(q, ["a", "b", "c", "d", "e"]).isCorrect).toBe(true); // thứ tự gốc
+    expect(gradeAnswer(q, ["a", "b", "e", "d", "c"]).isCorrect).toBe(true); // thứ tự thay thế
+    expect(gradeAnswer(q, ["a", "b", "d", "c", "e"]).isCorrect).toBe(false); // sai
+  });
+
   it("matching: pairs identified via extra.pairKey + extra.side", () => {
     const make = (id: string, side: "left" | "right", pairKey: string) => ({
       id,

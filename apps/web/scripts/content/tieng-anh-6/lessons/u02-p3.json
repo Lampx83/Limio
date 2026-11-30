@@ -1,0 +1,223 @@
+{
+ "unit": 2,
+ "kind": "p3",
+ "data": {
+  "intro": "Bài học này giúp bạn luyện tập đọc hiểu về ngôi nhà của Khoa và Lan, đồng thời thực hành viết câu sử dụng giới từ chỉ vị trí và sở hữu cách. Bạn sẽ đọc đoạn văn ngắn và làm các bài tập điền từ, sắp xếp câu để nắm vững cách mô tả đồ đạc trong nhà.",
+  "passage": {
+   "title": "Khoa's Strange House",
+   "text": [
+    "Khoa lives in a strange house in the country. It is a big country house with a large garden. His parents love this house very much. In the living room, there is a big sofa next to the window. A small cat sleeps under the sofa.",
+    "The kitchen is in front of the hall. There is a new dishwasher and a cooker in the kitchen. On the wall, there is a beautiful picture. In the bedroom, a chest of drawers is between the bed and the wardrobe. It is a crazy but nice home."
+   ]
+  },
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Đúng hay Sai?",
+    "items": [
+     {
+      "type": "tf",
+      "q": "Khoa lives in a flat in the town.",
+      "answer": false,
+      "why": "Đoạn văn nói Khoa sống ở 'a big country house in the country', không phải là căn hộ (flat) ở thị trấn.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "There is a big sofa next to the window in the living room.",
+      "answer": true,
+      "why": "Câu này đúng với thông tin trong đoạn 1: 'In the living room, there is a big sofa next to the window.'.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "The kitchen is behind the hall.",
+      "answer": false,
+      "why": "Đoạn văn nói nhà bếp ở 'in front of the hall' (phía trước sảnh), không phải phía sau (behind).",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "A chest of drawers is between the bed and the wardrobe.",
+      "answer": true,
+      "why": "Thông tin này đúng ở đoạn 2: 'a chest of drawers is between the bed and the wardrobe.'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Trả lời câu hỏi",
+    "items": [
+     {
+      "type": "short",
+      "q": "Where does Khoa live?",
+      "answers": [
+       "Khoa lives in a country house.",
+       "He lives in a big country house."
+      ],
+      "why": "Đoạn văn trả lời rõ: 'Khoa lives in a strange house in the country.'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What is in front of the hall?",
+      "answers": [
+       "The kitchen is in front of the hall.",
+       "A kitchen is in front of the hall."
+      ],
+      "why": "Đoạn văn nói: 'The kitchen is in front of the hall.'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "Is there a dishwasher in the kitchen?",
+      "answers": [
+       "Yes, there is a dishwasher in the kitchen.",
+       "Yes, there is."
+      ],
+      "why": "Đoạn văn xác nhận: 'There is a new dishwasher and a cooker in the kitchen.'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What is between the bed and the wardrobe?",
+      "answers": [
+       "A chest of drawers is between the bed and the wardrobe.",
+       "There is a chest of drawers between the bed and the wardrobe."
+      ],
+      "why": "Đoạn văn nói: 'a chest of drawers is between the bed and the wardrobe.'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Viết lại câu cùng nghĩa",
+    "items": [
+     {
+      "type": "short",
+      "q": "The sofa is next to the window. (Viết lại câu bắt đầu bằng 'The window...')",
+      "answers": [
+       "The window is next to the sofa.",
+       "The window is beside the sofa."
+      ],
+      "why": "Câu gốc nói sofa ở bên cạnh cửa sổ, nên cửa sổ cũng ở bên cạnh sofa. Từ 'beside' có nghĩa giống 'next to'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "The chest of drawers is between the bed and the wardrobe. (Viết lại câu bắt đầu bằng 'The bed...')",
+      "answers": [
+       "The bed is next to the chest of drawers.",
+       "The bed is beside the chest of drawers."
+      ],
+      "why": "Nếu tủ nằm giữa giường và tủ quần áo, thì giường nằm cạnh tủ.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "There is a cat under the sofa. (Viết lại câu bắt đầu bằng 'The cat...')",
+      "answers": [
+       "The cat is under the sofa."
+      ],
+      "why": "Cấu trúc 'There is + N + under' có thể đổi thành 'N + is + under'.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Sắp xếp từ thành câu",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "The",
+       "kitchen",
+       "is",
+       "in",
+       "front",
+       "of",
+       "the",
+       "hall"
+      ],
+      "why": "Câu đúng là 'The kitchen is in front of the hall' theo trật tự chủ ngữ - động từ - giới từ chỉ vị trí.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "Where",
+       "does",
+       "your",
+       "uncle",
+       "live"
+      ],
+      "why": "Cấu trúc câu hỏi Wh- ở thì hiện tại đơn với chủ ngữ số ít (uncle): Wh-word + does + S + V-inf + O. 'Where' đứng đầu, theo sau là trợ động từ 'does', chủ ngữ 'your uncle', và động từ chính 'live'.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "The",
+       "book",
+       "is",
+       "on",
+       "the",
+       "desk"
+      ],
+      "why": "Cấu trúc câu khẳng định với to be: Chủ ngữ + is/are + giới từ chỉ vị trí + tân ngữ.",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Hoàn thành đoạn hội thoại",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Lan: Where (live) ____ your parents? (điền dạng đúng của động từ)",
+      "hint": "l _ v _",
+      "answers": [
+       "live"
+      ],
+      "why": "Chủ ngữ 'your parents' là số nhiều, nên động từ 'live' không chia.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Khoa: They (live) ____ in a country house. (điền dạng đúng của động từ)",
+      "hint": "l _ v _",
+      "answers": [
+       "live"
+      ],
+      "why": "Chủ ngữ 'They' là số nhiều, nên động từ 'live' giữ nguyên.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Lan: Is there a (kitchen) ____ in your house? (điền dạng đúng của danh từ)",
+      "hint": "k _ _ _ _ _ _",
+      "answers": [
+       "kitchen"
+      ],
+      "why": "Câu hỏi 'Is there' đi với danh từ số ít 'kitchen'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Khoa: Yes, there is. The cooker is (next to) ____ the sink. (điền giới từ)",
+      "hint": "n _ _ _ _ _",
+      "answers": [
+       "next"
+      ],
+      "why": "Cụm từ chỉ vị trí là 'next to', từ còn thiếu là 'next'.",
+      "level": 2
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}

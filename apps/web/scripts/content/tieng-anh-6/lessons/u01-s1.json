@@ -1,0 +1,121 @@
+{
+ "unit": 1,
+ "kind": "s1",
+ "data": {
+  "intro": "Chào bạn! Bài học hôm nay mời bạn cùng Tom và Anna khám phá ngôi trường mới của họ. Chúng ta sẽ đọc về các hoạt động và môn học yêu thích, sau đó nói về trường học mà bạn mơ ước.",
+  "passage": {
+   "title": "My New School",
+   "text": [
+    "Tom and Anna are new students at an international school. They look smart in their school uniform. The school is large and has a swimming pool.",
+    "Tom usually plays football on the playground. He often goes to the computer room. Anna sometimes goes to the library to read books. She likes the art club because she can paint pictures.",
+    "They have many subjects like maths, science, and history. Tom never forgets his calculator. Anna always helps her classmate with homework. They are very happy at their new school."
+   ]
+  },
+  "gist": "Tom và Anna là học sinh mới tại một trường quốc tế lớn. Họ tham gia các hoạt động như đá bóng, vẽ tranh và đọc sách. Cả hai đều yêu thích các môn học và giúp đỡ nhau trong bài tập.",
+  "words": [
+   {
+    "w": "smart",
+    "vi": "gọn gàng, bảnh bao"
+   },
+   {
+    "w": "swimming pool",
+    "vi": "bể bơi"
+   },
+   {
+    "w": "calculator",
+    "vi": "máy tính bỏ túi"
+   },
+   {
+    "w": "classmate",
+    "vi": "bạn cùng lớp"
+   },
+   {
+    "w": "usually",
+    "vi": "thường xuyên"
+   },
+   {
+    "w": "art",
+    "vi": "môn mỹ thuật"
+   }
+  ],
+  "speak": {
+   "task": "Hãy nói về một hoạt động bạn thường làm ở trường và một môn học bạn thích.",
+   "useful": [
+    "I usually...",
+    "I like art...",
+    "I play football with...",
+    "I go to the..."
+   ],
+   "model": "I usually play football with my classmate. I like art because I can paint. I go to the library to read books."
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What does Tom usually do on the playground?",
+    "options": [
+     "He reads books.",
+     "He paints pictures.",
+     "He plays football.",
+     "He swims."
+    ],
+    "answer": 2,
+    "why": "Đoạn văn nói rõ: 'Tom usually plays football on the playground.'"
+   },
+   {
+    "type": "mcq",
+    "q": "Which club does Anna like?",
+    "options": [
+     "The art club",
+     "The football club",
+     "The music club",
+     "The computer room"
+    ],
+    "answer": 0,
+    "why": "Đoạn văn viết: 'She likes the art club because she can paint pictures.'"
+   },
+   {
+    "type": "tf",
+    "q": "Tom and Anna are students at a boarding school.",
+    "answer": false,
+    "why": "Đoạn văn nói họ học ở một 'international school' (trường quốc tế), không phải trường nội trú (boarding school)."
+   },
+   {
+    "type": "tf",
+    "q": "Anna sometimes goes to the library to read books.",
+    "answer": true,
+    "why": "Đoạn văn khẳng định: 'Anna sometimes goes to the library to read books.'"
+   },
+   {
+    "type": "fill",
+    "q": "Tom never forgets his ____.",
+    "answers": [
+     "calculator"
+    ],
+    "why": "Câu văn trong bài đọc là: 'Tom never forgets his calculator.'"
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "smart",
+      "gọn gàng, bảnh bao"
+     ],
+     [
+      "classmate",
+      "bạn cùng lớp"
+     ],
+     [
+      "library",
+      "thư viện"
+     ],
+     [
+      "usually",
+      "thường xuyên"
+     ]
+    ],
+    "why": "Khớp nghĩa các từ vựng đã học trong bài đọc với tiếng Việt."
+   }
+  ]
+ },
+ "unresolved": []
+}

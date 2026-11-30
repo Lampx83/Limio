@@ -1,0 +1,163 @@
+{
+ "unit": 1,
+ "kind": "gs",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta sẽ cùng Tom và Anna trải nghiệm ngày đầu tiên tại một ngôi trường mới. Hãy xem họ gặp gỡ bạn bè và khám phá các hoạt động thú vị như thế nào nhé.",
+  "dialogue": [
+   {
+    "who": "Tom",
+    "en": "Hello! I am Tom. This is my first day at the boarding school.",
+    "vi": "Xin chào! Mình là Tom. Đây là ngày đầu tiên của mình tại trường nội trú."
+   },
+   {
+    "who": "Anna",
+    "en": "Hi Tom! I am Anna. Nice to meet you. You look smart in your uniform.",
+    "vi": "Chào Tom! Mình là Anna. Rất vui được gặp bạn. Trông bạn thật gọn gàng trong đồng phục."
+   },
+   {
+    "who": "Tom",
+    "en": "Thank you! I have a new calculator and a compass for maths class.",
+    "vi": "Cảm ơn bạn! Mình có một máy tính bỏ túi mới và một com-pa cho tiết toán."
+   },
+   {
+    "who": "Anna",
+    "en": "That is great! We can share our school things. Who is your classmate?",
+    "vi": "Tuyệt vời! Chúng ta có thể chia sẻ đồ dùng học tập. Bạn cùng lớp của bạn là ai?"
+   },
+   {
+    "who": "Tom",
+    "en": "My classmate is Ben. He is near the library.",
+    "vi": "Bạn cùng lớp của mình là Ben. Bạn ấy ở gần thư viện."
+   },
+   {
+    "who": "Anna",
+    "en": "Do you like the swimming pool here? I often swim there.",
+    "vi": "Bạn có thích bể bơi ở đây không? Mình thường bơi ở đó."
+   },
+   {
+    "who": "Tom",
+    "en": "Yes, I like it. I usually go there after lunch.",
+    "vi": "Có, mình thích nó. Mình thường đến đó sau bữa trưa."
+   },
+   {
+    "who": "Anna",
+    "en": "Let us go to the playground now. We can play football with our friends.",
+    "vi": "Hãy đi sân chơi ngay bây giờ. Chúng ta có thể chơi bóng đá với bạn bè."
+   }
+  ],
+  "key": [
+   {
+    "w": "boarding school",
+    "ex": [
+     "Tom lives in the boarding school.",
+     "Tom sống trong trường nội trú."
+    ]
+   },
+   {
+    "w": "calculator",
+    "ex": [
+     "I need a calculator for maths.",
+     "Tôi cần một máy tính bỏ túi cho môn toán."
+    ]
+   },
+   {
+    "w": "classmate",
+    "ex": [
+     "Anna is my new classmate.",
+     "Anna là bạn cùng lớp mới của tôi."
+    ]
+   },
+   {
+    "w": "swimming pool",
+    "ex": [
+     "We swim in the swimming pool.",
+     "Chúng tôi bơi trong bể bơi."
+    ]
+   },
+   {
+    "w": "smart",
+    "ex": [
+     "You look smart in your uniform.",
+     "Bạn trông rất gọn gàng trong đồng phục của mình."
+    ]
+   },
+   {
+    "w": "share",
+    "ex": [
+     "We can share our books.",
+     "Chúng ta có thể chia sẻ sách của mình."
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What does 'smart' mean in this lesson?",
+    "options": [
+     "Very clever",
+     "Neat and tidy",
+     "Very big",
+     "Very old"
+    ],
+    "answer": 1,
+    "why": "Trong bài học này, 'smart' có nghĩa là gọn gàng, bảnh bao (về trang phục), không phải thông minh."
+   },
+   {
+    "type": "mcq",
+    "q": "Who is Tom's classmate?",
+    "options": [
+     "Lan",
+     "Ben",
+     "Nam",
+     "Hoa"
+    ],
+    "answer": 1,
+    "why": "Tom nói: 'My classmate is Ben.' nên bạn cùng lớp của Tom là Ben."
+   },
+   {
+    "type": "tf",
+    "q": "Anna says she usually goes to the swimming pool after lunch.",
+    "answer": false,
+    "why": "Trong hội thoại, Anna nói 'I often swim there', còn Tom là người nói 'I usually go there after lunch'. Anna không nói mình thường đến đó sau bữa trưa."
+   },
+   {
+    "type": "tf",
+    "q": "Tom and Anna can share their school things.",
+    "answer": true,
+    "why": "Anna nói: 'We can share our school things', điều này có nghĩa là họ có thể chia sẻ đồ dùng học tập."
+   },
+   {
+    "type": "fill",
+    "q": "I need a ____ for maths class.",
+    "answers": [
+     "calculator",
+     "compass"
+    ],
+    "why": "Tom nói 'I have a new calculator and a compass for maths class', nên cả hai từ đều đúng để điền vào chỗ trống."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "boarding school",
+      "trường nội trú"
+     ],
+     [
+      "calculator",
+      "máy tính bỏ túi"
+     ],
+     [
+      "classmate",
+      "bạn cùng lớp"
+     ],
+     [
+      "swimming pool",
+      "bể bơi"
+     ]
+    ],
+    "why": "Các cặp từ này đúng với nghĩa tiếng Việt được học trong bài."
+   }
+  ]
+ },
+ "unresolved": []
+}

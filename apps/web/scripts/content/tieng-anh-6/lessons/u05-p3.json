@@ -1,0 +1,220 @@
+{
+ "unit": 5,
+ "kind": "p3",
+ "data": {
+  "intro": "Bài học này giúp bạn luyện đọc hiểu về các kỳ quan thiên nhiên và kỹ năng viết câu dựa trên quy tắc phải làm và không được làm khi đi du lịch. Bạn sẽ thực hành với Nga và Đức trong chuyến đi khám phá.",
+  "passage": {
+   "title": "Nga and Duc's Trip to the Mountains",
+   "text": [
+    "Nga and Duc are at a mountain range. It is a natural wonder. They see many islands and a beautiful landscape. The water is very clear. They bring a backpack, a compass, and suncream. They must follow the rules.",
+    "Duc says, 'We must not litter here.' Nga says, 'We must not pick flowers.' They are on a boat. They can take photos. They enjoy the amazing scenery. It is a wonderful day for them."
+   ]
+  },
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Đúng hay Sai?",
+    "items": [
+     {
+      "type": "tf",
+      "q": "The place is a man-made wonder.",
+      "answer": false,
+      "why": "Đoạn văn nói đây là 'natural wonder' (kỳ quan thiên nhiên), không phải 'man-made'.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "Nga and Duc bring a backpack and a compass.",
+      "answer": true,
+      "why": "Đoạn văn liệt kê họ mang 'backpack' và 'compass'.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "They must pick flowers in the park.",
+      "answer": false,
+      "why": "Nga nói 'We must not pick flowers', nghĩa là họ không được hái hoa.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "They are on a boat.",
+      "answer": true,
+      "why": "Đoạn văn viết 'They are on a boat'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Trả lời câu hỏi",
+    "items": [
+     {
+      "type": "short",
+      "q": "What is the place?",
+      "answers": [
+       "It is a natural wonder.",
+       "The place is a natural wonder."
+      ],
+      "why": "Câu trả lời dựa trên câu 'It is a natural wonder' trong đoạn văn.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What must they not do?",
+      "answers": [
+       "They must not litter.",
+       "They must not pick flowers."
+      ],
+      "why": "Đoạn văn nhắc đến hai việc họ không được làm: 'must not litter' và 'must not pick flowers'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What do they bring?",
+      "answers": [
+       "They bring a backpack, a compass, and suncream.",
+       "They bring a backpack and a compass."
+      ],
+      "why": "Câu trả lời liệt kê các vật dụng được nhắc đến trong câu 'They bring a backpack, a compass, and suncream'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "What can they do on the boat?",
+      "answers": [
+       "They can take photos.",
+       "They can take photos on the boat."
+      ],
+      "why": "Đoạn văn nói 'They can take photos'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Viết lại câu (dùng so sánh)",
+    "items": [
+     {
+      "type": "short",
+      "q": "The mountain is tall. The hill is short. (Make the second sentence with 'shorter')",
+      "answers": [
+       "The hill is shorter than the mountain."
+      ],
+      "why": "Sử dụng cấu trúc so sánh hơn 'shorter than' để so sánh độ cao của ngọn đồi và ngọn núi.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "The boat is big. The canoe is small. (Make the second sentence with 'smaller')",
+      "answers": [
+       "The canoe is smaller than the boat."
+      ],
+      "why": "Sử dụng cấu trúc so sánh hơn 'smaller than' để so sánh kích thước của thuyền và thuyền nhỏ.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "The rock is heavy. The stone is light. (Make the second sentence with 'lighter')",
+      "answers": [
+       "The stone is lighter than the rock."
+      ],
+      "why": "Sử dụng cấu trúc so sánh hơn 'lighter than' để so sánh trọng lượng của hòn đá và tảng đá.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Hoàn thành hội thoại (chia động từ)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Duc: We ____ (must) follow the rules.",
+      "hint": "must",
+      "answers": [
+       "must"
+      ],
+      "why": "Động từ khuyết thiếu 'must' không chia, luôn ở dạng nguyên thể để chỉ quy định bắt buộc.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Nga: We ____ (must not) pick flowers.",
+      "hint": "must",
+      "answers": [
+       "must"
+      ],
+      "why": "Để nói về điều cấm kỵ, ta dùng 'must not' + động từ nguyên thể. Trong bài tập này, từ cần điền là 'must' để hoàn thành cấu trúc 'must not' (đã có 'not' trong câu).",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Duc: They ____ (can) take photos.",
+      "hint": "can",
+      "answers": [
+       "can"
+      ],
+      "why": "Động từ khuyết thiếu 'can' không chia, dùng để chỉ khả năng hoặc sự cho phép.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Nga: We ____ (bring) a backpack.",
+      "hint": "bring",
+      "answers": [
+       "bring"
+      ],
+      "why": "Câu ở thì hiện tại đơn, chủ ngữ 'We' nên động từ 'bring' không chia.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Sắp xếp các từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "You",
+       "must",
+       "not",
+       "litter",
+       "the",
+       "mountain"
+      ],
+      "why": "Câu phủ định với mustn't: chủ ngữ + must not + động từ nguyên mẫu + tân ngữ.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "There",
+       "are",
+       "many",
+       "tourists",
+       "on",
+       "the",
+       "island"
+      ],
+      "why": "Cấu trúc There are + danh từ đếm được số nhiều + giới từ chỉ nơi chốn.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "Do",
+       "you",
+       "have",
+       "any",
+       "suncream"
+      ],
+      "why": "Câu hỏi Yes/No ở hiện tại đơn với have/any cho danh từ không đếm được.",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "vá why | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}

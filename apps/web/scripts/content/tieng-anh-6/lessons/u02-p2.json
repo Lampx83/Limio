@@ -1,0 +1,266 @@
+{
+ "unit": 2,
+ "kind": "p2",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại cách dùng sở hữu cách (possessive case) và giới từ chỉ vị trí (prepositions of place) trong Unit 2. Bạn hãy đọc kỹ các quy tắc và làm bài để củng cố kiến thức về nhà cửa và đồ đạc.",
+  "tips": [
+   "Thêm 's' vào sau tên người (Mai's).",
+   "Thêm dấu ' sau tên số nhiều (parents').",
+   "Dùng 'between' cho hai vật ở giữa.",
+   "Dùng 'next to' khi hai vật cạnh nhau.",
+   "Động từ thêm 's' với ngôi thứ 3 số ít."
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Chọn đáp án đúng nhất",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "This is ______ bedroom. It is very big.",
+      "options": [
+       "A. Hung",
+       "B. Hung's",
+       "C. Hungs'",
+       "D. Hungs"
+      ],
+      "answer": 1,
+      "why": "Dùng sở hữu cách 's' sau tên người số ít (Hung's).",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "The sofa is ______ the coffee table and the TV.",
+      "options": [
+       "A. next to",
+       "B. in front of",
+       "C. between",
+       "D. under"
+      ],
+      "answer": 2,
+      "why": "Từ 'between' dùng khi có hai vật ở hai bên.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "My parents ______ a new flat in the city.",
+      "options": [
+       "A. has",
+       "B. have",
+       "C. is",
+       "D. are"
+      ],
+      "answer": 1,
+      "why": "Chủ ngữ 'My parents' là số nhiều nên dùng động từ 'have'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "There ______ a strange picture on the wall.",
+      "options": [
+       "A. is",
+       "B. are",
+       "C. am",
+       "D. be"
+      ],
+      "answer": 0,
+      "why": "Chủ ngữ 'a strange picture' là số ít nên dùng 'There is'.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Where ______ your brother live?",
+      "options": [
+       "A. do",
+       "B. does",
+       "C. is",
+       "D. are"
+      ],
+      "answer": 1,
+      "why": "Chủ ngữ 'your brother' là ngôi thứ 3 số ít nên dùng trợ động từ 'does'.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Chia động từ hoặc điền từ còn thiếu",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Chi (live) ______ in a town house with her family.",
+      "hint": "l _ _ _ _ _",
+      "answers": [
+       "lives"
+      ],
+      "why": "Chủ ngữ 'Chi' là ngôi thứ 3 số ít nên thêm 's' vào động từ (lives).",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "There (be) ______ three chairs in the kitchen.",
+      "hint": "a _ _",
+      "answers": [
+       "are"
+      ],
+      "why": "Chủ ngữ 'three chairs' là số nhiều nên dùng 'are'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "The ______ is very big.",
+      "hint": "c _ _ _ _ _ _ _ (tủ đựng bát đĩa)",
+      "answers": [
+       "cupboard"
+      ],
+      "why": "Dùng danh từ 'cupboard' (tủ đựng bát đĩa) phù hợp với ngữ cảnh.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "My aunt does not ______ the strange house.",
+      "hint": "l _ _ _",
+      "answers": [
+       "like"
+      ],
+      "why": "Sau 'does not' dùng động từ nguyên thể (like).",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "The dog is ______ the bed.",
+      "hint": "b _ _ _ _ _",
+      "answers": [
+       "behind"
+      ],
+      "why": "Giới từ 'behind' (ở phía sau) phù hợp với vị trí của con chó so với giường.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Viết lại câu theo yêu cầu",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make it negative: Hung has a new computer.",
+      "answers": [
+       "Hung does not have a new computer.",
+       "Hung doesn't have a new computer."
+      ],
+      "why": "Câu phủ định ngôi thứ 3 số ít dùng 'does not' hoặc 'doesn't' + động từ nguyên thể.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make a question: This is my sister's room.",
+      "answers": [
+       "Whose room is this?"
+      ],
+      "why": "Dùng từ để hỏi 'Whose' để hỏi về sở hữu của phòng.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it positive: There aren't any books on the table.",
+      "answers": [
+       "There are some books on the table.",
+       "There are books on the table."
+      ],
+      "why": "Chuyển câu phủ định số nhiều 'aren't' sang khẳng định dùng 'are' và 'some' hoặc không dùng từ chỉ số lượng.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Rewrite using 'Chi's': The bed is Chi's.",
+      "answers": [
+       "It is Chi's bed.",
+       "This is Chi's bed."
+      ],
+      "why": "Biến 'belongs to Chi' thành sở hữu cách 'Chi's' trước danh từ.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Chọn giới từ chỉ vị trí phù hợp",
+    "items": [
+     {
+      "type": "fill",
+      "q": "The picture is ______ the wall.",
+      "hint": "o _ _",
+      "answers": [
+       "on"
+      ],
+      "why": "Đồ vật treo trên bề mặt tường dùng giới từ 'on'.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "The ball is ______ the bed.",
+      "hint": "u _ _ _ _",
+      "answers": [
+       "under"
+      ],
+      "why": "Đồ vật nằm ở phía dưới giường dùng giới từ 'under'.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "The sink is ______ the window.",
+      "hint": "u _ _ _ _",
+      "answers": [
+       "under"
+      ],
+      "why": "Bồn rửa bát thường nằm ở phía dưới cửa sổ.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Sắp xếp các từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "Where",
+       "does",
+       "Mai",
+       "live"
+      ],
+      "why": "Câu hỏi Wh- với động từ thường ở hiện tại đơn: Từ hỏi (Where) + trợ động từ (does) + chủ ngữ (Mai) + động từ chính (live).",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "My",
+       "brother",
+       "plays",
+       "games"
+      ],
+      "why": "Câu khẳng định hiện tại đơn với chủ ngữ số ít: Chủ ngữ (My brother) + động từ chia ở số ít (plays) + tân ngữ (games).",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "My",
+       "parents",
+       "live",
+       "next",
+       "to",
+       "the",
+       "shop"
+      ],
+      "why": "Cấu trúc S + V + Prep + O. Cụm từ 'next to' (bên cạnh) đứng trước tân ngữ chỉ địa điểm.",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ câu sắp xếp có hơn một thứ tự đúng | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}
