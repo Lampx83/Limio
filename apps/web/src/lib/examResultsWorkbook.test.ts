@@ -4,6 +4,7 @@ import type { ExamResultRow, SessionRosterRow } from "@feedbackme/core-lms";
 import {
   answerCell,
   buildExamResultsWorkbook,
+  buildOralScoresWorkbook,
   buildSessionRosterWorkbook,
   contentDisposition,
   examResultsFilename,
@@ -322,5 +323,78 @@ describe("answerCell", () => {
     expect(answerCell({ autoScore: 2, manualScore: null, needsGrading: false }, 2)).toBe("Đúng");
     expect(answerCell({ autoScore: 0, manualScore: null, needsGrading: false }, 2)).toBe("Sai");
     expect(answerCell({ autoScore: 0, manualScore: 1, needsGrading: false }, 2)).toBe("1/2");
+  });
+});
+
+describe("buildOralScoresWorkbook", () => {
+  const base = {
+    displayName: "Nguyễn Văn A",
+    mssv: "01234567",
+    email: "a@example.com",
+    attemptNo: 1,
+    counted: true,
+    graded: true,
+    score: 85,
+    aiScore: 80,
+    reviewLabel: "Đã sửa (khác AI)",
+    submittedAt: new Date("2026-08-27T04:10:00.000Z"),
+    gradedAt: new Date("2026-08-28T04:10:00.000Z"),
+    aiSummary: "Nắm vững kiến thức.",
+    instructorNotes: "Tốt.",
+  };
+
+  it("cùng khuôn với bảng điểm đề thi: hai sheet, khối tiêu đề, hàng tiêu đề ở hàng 5, STT, MSSV chữ, thang 10", async () => {
+    const buf = await buildOralScoresWorkbook({
+      examTitle: "Vấn đáp dược",
+      exportedAt,
+      showAttempts: false,
+      totalPoints: 100,
+      rows: [base, { ...base, displayName: "Trần B", mssv: null, graded: false, score: null, aiScore: 70, reviewLabel: "Chờ duyệt", gradedAt: null }],
+    });
+    const wb = await readBack(buf);
+    expect(wb.worksheets.map((w) => w.name)).toEqual(["Tổng hợp", "Nhận xét"]);
+    const ws = wb.getWorksheet("Tổng hợp")!;
+    expect(ws.getCell("A1").value).toBe("Bảng điểm vấn đáp: Vấn đáp dược");
+    expect(String(ws.getCell("A3").value)).toContain("2 lượt · 1 đã chấm · 1 chờ chấm");
+    expect(ws.getRow(5).values).toEqual([
+      undefined, "STT", "Họ tên", "MSSV", "Email", "Trạng thái", "Điểm", "Điểm thang 10", "Điểm AI đề xuất", "Trạng thái duyệt", "Nộp lúc", "Chấm lúc",
+    ]);
+    const r1 = ws.getRow(6);
+    expect(r1.getCell(1).value).toBe(1);
+    expect(r1.getCell(3).value).toBe("01234567");
+    expect(r1.getCell(5).value).toBe("Đã chấm");
+    expect(r1.getCell(6).value).toBe(85);
+    expect(r1.getCell(7).value).toBe(8.5);
+    expect(r1.getCell(7).numFmt).toBe("0.0");
+    // Lượt chưa chốt: để trống điểm và điểm thang 10, KHÔNG lấy điểm AI thay vào.
+    const r2 = ws.getRow(7);
+    expect(r2.getCell(5).value).toBe("Chờ chấm");
+    expect(r2.getCell(6).value ?? "").toBe("");
+    expect(r2.getCell(7).value ?? "").toBe("");
+    expect(r2.getCell(8).value).toBe(70);
+    expect(ws.views[0]).toMatchObject({ state: "frozen", ySplit: 5, xSplit: 2 });
+  });
+
+  it("thi nhiều lượt thì thêm cột Lượt và Tính điểm", async () => {
+    const buf = await buildOralScoresWorkbook({
+      examTitle: "X",
+      exportedAt,
+      showAttempts: true,
+      totalPoints: 100,
+      rows: [base],
+    });
+    const ws = (await readBack(buf)).getWorksheet("Tổng hợp")!;
+    expect(ws.getRow(5).getCell(5).value).toBe("Lượt");
+    expect(ws.getRow(5).getCell(6).value).toBe("Tính điểm");
+    expect(ws.getRow(6).getCell(6).value).toBe("✓ (cao nhất)");
+    expect(ws.getRow(5).getCell(7).value).toBe("Trạng thái");
+  });
+
+  it("sheet Nhận xét cùng thứ tự người, có nhận xét AI và của giảng viên", async () => {
+    const buf = await buildOralScoresWorkbook({ examTitle: "X", exportedAt, showAttempts: false, totalPoints: 100, rows: [base] });
+    const ws = (await readBack(buf)).getWorksheet("Nhận xét")!;
+    expect(ws.getRow(1).values).toEqual([undefined, "STT", "Họ tên", "Điểm", "Điểm AI đề xuất", "Nhận xét AI", "Nhận xét của giảng viên"]);
+    expect(ws.getRow(2).getCell(5).value).toBe("Nắm vững kiến thức.");
+    expect(ws.getRow(2).getCell(6).value).toBe("Tốt.");
   });
 });
