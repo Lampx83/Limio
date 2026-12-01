@@ -48,6 +48,9 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
       startedAt: true,
       submittedAt: true,
       status: true,
+      session: { select: { title: true, code: true } },
+      // Cùng cách đếm với bảng điểm đề thi (results.ts): chỉ sự kiện rời tab.
+      _count: { select: { incidents: { where: { type: "tab_blur" } } } },
       user: { select: { displayName: true, email: true, studentCode: true } },
       oralEvaluation: {
         select: {
@@ -82,11 +85,25 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
   const hasMulti = Array.from(byUser.values()).some((l) => l.length > 1);
 
   // Khuôn file giống "Bảng điểm" của đề thi (xem buildOralScoresWorkbook). Điểm là điểm giảng viên đã chốt; điểm AI chỉ là đề xuất.
+  // Lớp học của sinh viên trong khoá: để phân biệt các lớp cùng thi chung một mã. Lớp mặc định (ẩn) thì để trống.
+  const userIds = Array.from(new Set(attempts.flatMap((a) => (a.userId ? [a.userId] : []))));
+  const enrollments =
+    exam.courseId && userIds.length > 0
+      ? await prisma.enrollment.findMany({
+          where: { courseId: exam.courseId, userId: { in: userIds } },
+          select: { userId: true, section: { select: { name: true, isDefault: true } } },
+        })
+      : [];
+  const classOf = new Map(enrollments.map((e) => [e.userId, e.section.isDefault ? null : e.section.name]));
+
   const rows: OralScoresRow[] = attempts.map((a) => ({
     displayName: a.user?.displayName ?? "",
     // Do chính sinh viên tự khai ở Cài đặt (không xác thực) — để trống khi chưa khai.
     mssv: a.user?.studentCode ?? null,
     email: a.user?.email ?? null,
+    sessionTitle: a.session?.title ?? a.session?.code ?? null,
+    className: (a.userId ? classOf.get(a.userId) : null) ?? null,
+    tabSwitchCount: a._count.incidents,
     attemptNo: attemptNo.get(a) ?? 1,
     counted: counted.has(a),
     graded: a.status === "graded",

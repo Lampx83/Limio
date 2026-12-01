@@ -331,6 +331,9 @@ describe("buildOralScoresWorkbook", () => {
     displayName: "Nguyễn Văn A",
     mssv: "01234567",
     email: "a@example.com",
+    sessionTitle: "Ca sáng" as string | null,
+    className: "Lớp K17A" as string | null,
+    tabSwitchCount: 2,
     attemptNo: 1,
     counted: true,
     graded: true,
@@ -357,21 +360,24 @@ describe("buildOralScoresWorkbook", () => {
     expect(ws.getCell("A1").value).toBe("Bảng điểm vấn đáp: Vấn đáp dược");
     expect(String(ws.getCell("A3").value)).toContain("2 lượt · 1 đã chấm · 1 chờ chấm");
     expect(ws.getRow(5).values).toEqual([
-      undefined, "STT", "Họ tên", "MSSV", "Email", "Trạng thái", "Điểm", "Điểm thang 10", "Điểm AI đề xuất", "Trạng thái duyệt", "Nộp lúc", "Chấm lúc",
+      undefined, "STT", "Họ tên", "MSSV", "Email", "Lớp học", "Ca thi", "Trạng thái", "Điểm", "Điểm thang 10", "Điểm AI đề xuất", "Trạng thái duyệt", "Nộp lúc", "Chấm lúc", "Số lần chuyển tab",
     ]);
     const r1 = ws.getRow(6);
     expect(r1.getCell(1).value).toBe(1);
     expect(r1.getCell(3).value).toBe("01234567");
-    expect(r1.getCell(5).value).toBe("Đã chấm");
-    expect(r1.getCell(6).value).toBe(85);
-    expect(r1.getCell(7).value).toBe(8.5);
-    expect(r1.getCell(7).numFmt).toBe("0.0");
+    expect(r1.getCell(5).value).toBe("Lớp K17A");
+    expect(r1.getCell(6).value).toBe("Ca sáng");
+    expect(r1.getCell(7).value).toBe("Đã chấm");
+    expect(r1.getCell(8).value).toBe(85);
+    expect(r1.getCell(9).value).toBe(8.5);
+    expect(r1.getCell(9).numFmt).toBe("0.0");
+    expect(r1.getCell(14).value).toBe(2);
     // Lượt chưa chốt: để trống điểm và điểm thang 10, KHÔNG lấy điểm AI thay vào.
     const r2 = ws.getRow(7);
-    expect(r2.getCell(5).value).toBe("Chờ chấm");
-    expect(r2.getCell(6).value ?? "").toBe("");
-    expect(r2.getCell(7).value ?? "").toBe("");
-    expect(r2.getCell(8).value).toBe(70);
+    expect(r2.getCell(7).value).toBe("Chờ chấm");
+    expect(r2.getCell(8).value ?? "").toBe("");
+    expect(r2.getCell(9).value ?? "").toBe("");
+    expect(r2.getCell(10).value).toBe(70);
     expect(ws.views[0]).toMatchObject({ state: "frozen", ySplit: 5, xSplit: 2 });
   });
 
@@ -384,10 +390,10 @@ describe("buildOralScoresWorkbook", () => {
       rows: [base],
     });
     const ws = (await readBack(buf)).getWorksheet("Tổng hợp")!;
-    expect(ws.getRow(5).getCell(5).value).toBe("Lượt");
-    expect(ws.getRow(5).getCell(6).value).toBe("Tính điểm");
-    expect(ws.getRow(6).getCell(6).value).toBe("✓ (cao nhất)");
-    expect(ws.getRow(5).getCell(7).value).toBe("Trạng thái");
+    expect(ws.getRow(5).getCell(7).value).toBe("Lượt");
+    expect(ws.getRow(5).getCell(8).value).toBe("Tính điểm");
+    expect(ws.getRow(6).getCell(8).value).toBe("✓ (cao nhất)");
+    expect(ws.getRow(5).getCell(9).value).toBe("Trạng thái");
   });
 
   it("sheet Nhận xét cùng thứ tự người, có nhận xét AI và của giảng viên", async () => {

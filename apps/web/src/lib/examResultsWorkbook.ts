@@ -344,6 +344,12 @@ export interface OralScoresRow {
   /** Mã sinh viên do chính sinh viên khai (không xác thực); trống khi chưa khai. */
   mssv: string | null;
   email: string | null;
+  /** Ca thi / lịch thi của lượt (tên, rơi về mã); trống khi lượt không gắn ca. */
+  sessionTitle: string | null;
+  /** Lớp học của sinh viên trong khoá (để phân biệt các lớp thi chung một mã); trống khi không có lớp riêng. */
+  className: string | null;
+  /** Số lần rời tab trong lúc thi (sự kiện tab_blur), đếm như file đề thi. */
+  tabSwitchCount: number;
   /** Số thứ tự lượt của sinh viên này (chỉ có nghĩa khi đề có người thi nhiều lượt). */
   attemptNo: number;
   /** Lượt được tính điểm của sinh viên (điểm cao nhất). */
@@ -380,15 +386,15 @@ export function buildOralScoresWorkbook(input: OralScoresWorkbookInput): Promise
   wb.created = input.exportedAt;
 
   const ws = wb.addWorksheet("Tổng hợp");
-  const cols = ["STT", "Họ tên", "MSSV", "Email"];
-  const widths = [6, 28, 14, 30];
+  const cols = ["STT", "Họ tên", "MSSV", "Email", "Lớp học", "Ca thi"];
+  const widths = [6, 28, 14, 30, 20, 24];
   if (input.showAttempts) {
     cols.push("Lượt", "Tính điểm");
     widths.push(9, 14);
   }
   const statusCol = cols.length + 1;
-  cols.push("Trạng thái", "Điểm", "Điểm thang 10", "Điểm AI đề xuất", "Trạng thái duyệt", "Nộp lúc", "Chấm lúc");
-  widths.push(14, 9, 12, 14, 20, 18, 18);
+  cols.push("Trạng thái", "Điểm", "Điểm thang 10", "Điểm AI đề xuất", "Trạng thái duyệt", "Nộp lúc", "Chấm lúc", "Số lần chuyển tab");
+  widths.push(14, 9, 12, 14, 20, 18, 18, 12);
 
   const graded = input.rows.filter((r) => r.graded).length;
   ws.getCell("A1").value = `Bảng điểm vấn đáp: ${input.examTitle}`;
@@ -416,6 +422,8 @@ export function buildOralScoresWorkbook(input: OralScoresWorkbookInput): Promise
       r.displayName,
       r.mssv ?? "",
       r.email ?? "",
+      r.className ?? "",
+      r.sessionTitle ?? "",
       ...(input.showAttempts ? [r.attemptNo, r.counted ? "✓ (cao nhất)" : ""] : []),
       label,
       r.score ?? "",
@@ -424,6 +432,7 @@ export function buildOralScoresWorkbook(input: OralScoresWorkbookInput): Promise
       r.reviewLabel,
       r.submittedAt ? formatDateTime(r.submittedAt) : "",
       r.gradedAt ? formatDateTime(r.gradedAt) : "",
+      r.tabSwitchCount,
     ]);
     // MSSV giữ dạng chữ: Excel không được tự bỏ số 0 đầu.
     excelRow.getCell(3).numFmt = "@";
