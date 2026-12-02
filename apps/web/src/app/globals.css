@@ -3397,6 +3397,14 @@ textarea.fc-input {
   border-bottom: 2px double #8a2a1c;
 }
 
+/* Thi trên điện thoại: khi ô trả lời đang được gõ, bàn phím chiếm nửa màn hình. Dải câu dính trên cùng
+   (sticky) lúc đó che hết chỗ còn lại, nên ẩn nó đi; chạm ra ngoài ô là bàn phím đóng và dải hiện lại. */
+@media (max-width: 1023px) {
+  main:has(textarea:focus, input[type="text"]:focus) .exam-palette-strip {
+    display: none;
+  }
+}
+
 /* Ô gõ ngay tại chỗ trống của câu tự luận trong phiếu bài tập (components/exam/ExamQuestion InlineBlankPrompt). */
 .exam-inline-blank {
   margin: 0 0.2rem;

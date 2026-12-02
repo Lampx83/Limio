@@ -1089,7 +1089,10 @@ export default function ExamPlayer(props: Props) {
             Không rời khỏi trang thi. Mọi lần rời trang đều được ghi lại.
           </p>
         )}
-        <QuestionPalette items={paletteItems} onJump={jumpToQuestion} />
+        {/* Màn hẹp: ẩn khi đang gõ (bàn phím che nửa màn hình), xem exam-palette-strip ở globals.css. */}
+        <div className="exam-palette-strip">
+          <QuestionPalette items={paletteItems} onJump={jumpToQuestion} />
+        </div>
       </div>
 
       {error && (
