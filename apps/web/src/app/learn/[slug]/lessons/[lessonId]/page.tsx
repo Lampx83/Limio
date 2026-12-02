@@ -160,6 +160,9 @@ export async function generateMetadata({
 // treat as "no filter at all".
 const NO_USER = "__anonymous__";
 
+/** Module đã lưu trữ có tên bắt đầu bằng tiền tố này; bài trong đó chuyển hướng sang bản mới. */
+const LEGACY_MODULE_PREFIX = "[Cũ — lưu trữ]";
+
 export default async function LessonPage({
   params,
   searchParams,
@@ -240,6 +243,18 @@ export default async function LessonPage({
       },
     },
   });
+  // Bài của module đã lưu trữ (bản luyện tập cũ): chuyển sang bản mới cùng loại, không để link chết.
+  if (lesson && lesson.module.title.startsWith(LEGACY_MODULE_PREFIX)) {
+    const base = lesson.title.replace(/\s*—\s*Lượt.*$/, "").trim();
+    const next = await prisma.lesson.findFirst({
+      where: {
+        title: { startsWith: `${base} — Lượt 1` },
+        module: { courseId: lesson.module.courseId, NOT: { title: { startsWith: LEGACY_MODULE_PREFIX } } },
+      },
+      select: { id: true },
+    });
+    redirect(next ? `/learn/${lesson.module.course.slug}/lessons/${next.id}` : `/learn/${lesson.module.course.slug}`);
+  }
   if (!lesson || lesson.module.course.slug !== params.slug) notFound();
   if (lesson.isHidden) notFound();
 
