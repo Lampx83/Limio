@@ -27,7 +27,6 @@ import {
   SITE_TITLE,
   SITE_URL,
   absoluteUrl,
-  siteVerification,
 } from "@/lib/seo";
 
 const inter = Inter({
@@ -117,7 +116,6 @@ export const metadata: Metadata = {
   // `pageMetadata`; trang riêng tư dùng `NOINDEX` ở layout khu vực.
   // Số điện thoại trong nội dung bài học không nên bị Safari tự biến thành link.
   formatDetection: { telephone: false, address: false, email: false },
-  verification: siteVerification(),
   icons: {
     // SVG favicon — Next.js automatically prepends basePath so the <link>
     // tag will reference /limio/favicon.svg when basePath=/limio.
