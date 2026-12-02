@@ -239,6 +239,11 @@ export const LearningEventType = {
   // payload chỉ id và số đếm, KHÔNG mang lời hội thoại, điểm hay nhận xét; không tính là hoạt động học.
   GradingOralBatchStarted: "grading.oral_batch.started",
   GradingOralBatchCompleted: "grading.oral_batch.completed",
+
+  // Chấm câu tự luận trong đề thi bằng AI hàng loạt (docs/tieu-chi/cham-tu-luan-bang-ai-hang-loat.md): cùng quy tắc —
+  // payload chỉ id và số đếm, KHÔNG mang bài làm, điểm hay lý do; không tính là hoạt động học.
+  GradingExamBatchStarted: "grading.exam_batch.started",
+  GradingExamBatchCompleted: "grading.exam_batch.completed",
   /** B9.2 — learner opened a lesson the feedback routed them to (uptake). */
   FeedbackRemediationClicked: "feedback.remediation.clicked",
   AdaptivePathUpdated: "adaptive.path.updated",
@@ -745,6 +750,24 @@ export interface GradingOralBatchStartedPayload {
   total: number;
 }
 export interface GradingOralBatchCompletedPayload {
+  examId: string;
+  batchId: string;
+  total: number;
+  done: number;
+  failed: number;
+  skipped: number;
+  tokensUsed: number;
+  status: "completed" | "stopped" | "halted";
+  haltReason?: string;
+}
+
+/** Sự kiện `grading.exam_batch.*`: chỉ id và số đếm. */
+export interface GradingExamBatchStartedPayload {
+  examId: string;
+  batchId: string;
+  total: number;
+}
+export interface GradingExamBatchCompletedPayload {
   examId: string;
   batchId: string;
   total: number;

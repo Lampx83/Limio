@@ -358,7 +358,19 @@ hiện "Đạt / Chưa đạt" và "Điểm %" cũ — đừng lặp lại.
   mới chỉnh riêng được). Học viên thấy "Nộp lần cuối bởi …"; nộp lại đưa cả nhóm về chưa chấm, có hộp xác
   nhận.
 - **Tự luận trong đề thi** chấm ở trang "Chấm bài" của đề thi (cột điểm tự luận) với nút **"Gợi ý chấm"**;
-  "↻ Chấm lại tất cả" nằm cùng trang và chỉ tính lại câu trắc nghiệm (giữ điểm tự luận đã chấm tay). Trang
+  "↻ Chấm lại tất cả" nằm cùng trang và chỉ tính lại câu trắc nghiệm (giữ điểm tự luận đã chấm tay).
+  Người SỬA được đề còn có: khối **"Rubric chấm tự luận"** (đầu trang; "Nhập / sửa rubric" → ô văn bản tự do cho từng
+  "Câu tự luận n", tối đa 5.000 ký tự, "Lưu rubric"; sửa được cả khi đã có bài nộp, không đổi điểm đã chấm; đề lưu
+  trữ thì không sửa) và khung **"✨ Gợi ý điểm tự luận bằng AI cho cả đề"** với nút **"Gợi ý điểm bằng AI cho n bài tự
+  luận chưa chấm"** (hộp xác nhận: ô "Chạy cho" chọn một câu hoặc "Tất cả câu tự luận", số bài, ước lượng token, số dư
+  ví, cảnh báo câu chưa có rubric, ô tích "Chạy lại cả bài đã có đề xuất (tốn thêm token)", "Bắt đầu (n bài)", "Huỷ");
+  chạy nền, có thanh tiến độ và "Dừng". Đề xuất được lưu: thẻ bài hiện "AI đề xuất x/y điểm" và điền sẵn điểm/phản hồi
+  (chưa phải điểm). Sửa rubric xong, đề xuất cũ hiện "chấm theo rubric cũ" và khung có nút **"Chấm lại n bài (sau khi
+  sửa rubric)"**; mọi bài đã có đề xuất thì khung vẫn hiện (nút "Chấm lại n bài đã có đề xuất"). Chốt nhanh: "Chọn tất cả
+  n bài" (hoặc tích "Chọn để chốt theo đề xuất AI" ở từng thẻ) rồi **"Chốt theo đề xuất AI cho n bài"** (có hỏi xác nhận; ghi
+  điểm thật và nhận xét của AI làm phản hồi học viên sẽ thấy; bỏ qua bài đã chốt, chưa có đề xuất hoặc đề xuất theo rubric
+  cũ). Bộ lọc phía trên danh sách chờ chấm: "Tất cả câu" / "Câu tự luận n" / "Chỉ bài có đề xuất AI". Bài bỏ trống không
+  gọi AI; bài đã chốt không bị chạy lại. Trang
   "Chấm tự luận" (`/instructor/grade-essays`) là hàng chờ chấm tự luận của quiz và đề thi, **không có** "Gợi ý
   chấm". Trong chấm bài thi, "Gợi ý chấm" không hứa đọc tệp.
 

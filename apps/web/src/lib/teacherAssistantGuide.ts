@@ -207,6 +207,17 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "tu-luan-de-thi-ai",
+    title: "Rubric và AI gợi ý điểm câu tự luận trong đề thi",
+    keywords: ["chấm tự luận đề thi", "rubric tự luận", "ai chấm tự luận", "gợi ý điểm tự luận", "chấm tự luận hàng loạt", "chấm lại sau khi sửa rubric", "chốt theo đề xuất ai", "chấm bài thi viết", "tiêu chí chấm tự luận"],
+    destinationIds: ["exam_history", "exams"],
+    body: `Mở trang "Chấm bài" của đề thi có câu tự luận (từ Lịch sử thi bấm "Chấm bài · n", hoặc từ trang đề). Đầu trang có khối "Rubric chấm tự luận": bấm "Nhập / sửa rubric", gõ tiêu chí cho từng câu (một ô văn bản tự do, tối đa 5.000 ký tự) rồi bấm "Lưu rubric"; sửa được cả khi đã có bài nộp và không đổi điểm đã chấm. Ngay dưới có khung "✨ Gợi ý điểm tự luận bằng AI cho cả đề": bấm "Gợi ý điểm bằng AI cho n bài tự luận chưa chấm", hộp xác nhận cho biết số bài, ước lượng token, số dư ví của thầy/cô và có ô chọn một câu hoặc tất cả; bấm "Bắt đầu". Lô chạy nền nên đóng trang vẫn chạy, có thanh tiến độ và nút "Dừng". AI chỉ lưu đề xuất, chưa có điểm nào được ghi và học viên không thấy đề xuất; thẻ từng bài hiện "AI đề xuất" và điền sẵn điểm để thầy/cô xem lại rồi bấm "Chấm điểm". Bài bỏ trống không gọi AI. Sửa rubric xong, đề xuất cũ được đánh dấu chấm theo rubric cũ và khung có nút "Chấm lại n bài (sau khi sửa rubric)". Muốn chốt nhanh: bấm "Chọn tất cả n bài" (hoặc tích từng bài) rồi "Chốt theo đề xuất AI cho n bài"; lúc này điểm và nhận xét của AI đến tay học viên nên có hỏi xác nhận. Bài đã chốt không bị chạy lại ở đây; muốn chấm lại thì "Sửa điểm" rồi "Gợi ý chấm". Bộ lọc "Chỉ bài có đề xuất AI" và theo từng câu nằm trên danh sách chờ chấm. Chỉ người sửa được đề dùng khối này.`,
+    useCases: [
+      `Đề thi giữa kỳ có hai câu tự luận cho bốn mươi sinh viên, thầy/cô nhập rubric từng câu rồi cho AI gợi ý điểm cả đề một lần, sau đó xem lại và chốt những bài đồng ý với đề xuất.`,
+      `Chấm thử xong thấy rubric còn mơ hồ, thầy/cô sửa rubric rồi bấm "Chấm lại n bài (sau khi sửa rubric)" để AI chấm lại theo tiêu chí mới.`,
+    ],
+  },
+  {
     id: "phieu-khao-sat",
     title: "Phiếu khảo sát trước và sau (không chấm điểm)",
     keywords: ["khảo sát", "phiếu khảo sát", "bảng hỏi", "pre post", "trước sau", "lần đo", "thang likert", "thang trượt", "thực nghiệm", "nghiên cứu", "xuất câu trả lời", "mã câu"],

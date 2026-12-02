@@ -71,4 +71,5 @@ export * from "./oral-token-budget";
 export * from "./legacy-oral-switch";
 export * from "./oral-evaluation";
 export * from "./oralAiGradeBatch";
+export * from "./essayAiGradeBatch";
 export * from "./survey";

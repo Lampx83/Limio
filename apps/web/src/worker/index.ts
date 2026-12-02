@@ -33,6 +33,11 @@ import {
   type OralAiGradeBatchJobResult,
 } from "../lib/queue/oralAiGradeBatchJob";
 import {
+  processExamAiGradeBatchJob,
+  type ExamAiGradeBatchJobData,
+  type ExamAiGradeBatchJobResult,
+} from "../lib/queue/examAiGradeBatchJob";
+import {
   processAutoGradeJob,
   type AutoGradeJobData,
   type AutoGradeJobResult,
@@ -164,6 +169,23 @@ oralAiGradeBatchWorker.on("failed", (job, err) => {
   reportJobFailure(QUEUE_NAMES.oralAiGradeBatch, job, err);
 });
 workers.push(oralAiGradeBatchWorker);
+
+// Chấm câu tự luận trong đề thi bằng AI hàng loạt: mỗi job là một lô chạy tuần tự.
+const examAiGradeBatchWorker = new Worker<ExamAiGradeBatchJobData, ExamAiGradeBatchJobResult>(
+  QUEUE_NAMES.examAiGradeBatch,
+  processExamAiGradeBatchJob,
+  {
+    connection: getBullmqConnection(),
+    concurrency: Number(process.env.AI_GRADE_BATCH_CONCURRENCY ?? "2"),
+    lockDuration: 5 * 60 * 1000,
+  },
+);
+examAiGradeBatchWorker.on("ready", () => console.log(`[worker:${QUEUE_NAMES.examAiGradeBatch}] ready`));
+examAiGradeBatchWorker.on("failed", (job, err) => {
+  console.error(`[worker:${QUEUE_NAMES.examAiGradeBatch}] job ${job?.id} failed:`, err.message);
+  reportJobFailure(QUEUE_NAMES.examAiGradeBatch, job, err);
+});
+workers.push(examAiGradeBatchWorker);
 
 async function shutdown(signal: string) {
   console.log(`[worker] received ${signal}, shutting down...`);
