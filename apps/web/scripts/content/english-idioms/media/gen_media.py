@@ -126,7 +126,7 @@ if __name__ == "__main__":
     lo = int(a[a.index("--from") + 1]) if "--from" in a else 51
     hi = int(a[a.index("--to") + 1]) if "--to" in a else 250
     do_a, do_i = "--image-only" not in a, "--audio-only" not in a
-    MAXQ = 12  # số ảnh chờ cùng lúc trên Vidgen (không dồn hàng đợi GPU)
+    MAXQ = int(os.environ.get("MAXQ", "100"))  # số ảnh chờ cùng lúc trên Vidgen (thư viện tối đa 300, dùng chung)
     items = list(want_items(src, lo, hi))
     print("tổng", len(items), "thành ngữ", flush=True)
     for n, ix, it in items:
@@ -149,6 +149,7 @@ if __name__ == "__main__":
                 submit_image(slug, it)
             except Exception as e:
                 print("ảnh lỗi", slug, type(e).__name__, str(e)[:80], flush=True)
+            time.sleep(float(os.environ.get("PACE", "0")))  # nghỉ giữa các lần gửi để khỏi bị Vidgen giới hạn tốc độ (429)
         if ix == 4:
             done_i = sum(1 for s in state.values() if s.get("image")); done_a = sum(1 for s in state.values() if s.get("audio"))
             print(f"bài {n}: ảnh {done_i} · audio {done_a}", flush=True)

@@ -392,8 +392,7 @@ def build():
         sys.exit(1)
     partial = len(by_n) < 50
     ns = sorted(by_n)
-    modules = [dict(title="Bắt đầu · Cách tự học", description="Đọc bài này trước khi vào chặng 1.",
-                    lessons=[intro_lesson()])]
+    modules = []
     for c in range(1, 11):
         group = [by_n[n] for n in range((c - 1) * 5 + 1, c * 5 + 1) if n in by_n]
         if not group:
@@ -401,13 +400,14 @@ def build():
         lessons = [topic_lesson(les) for les in group]
         if len(group) == 5:
             lessons.append(review_lesson(c, group, by_n))
+        if c == 1:
+            lessons.insert(0, intro_lesson())  # bài mở đầu nằm đầu chặng 1, không có module riêng
+        if c == 10 and not partial:
+            lessons.append(final_exam(by_n))  # bài kiểm tra nằm cuối chặng 10, không có module riêng
         modules.append(dict(
             title=f"Chặng {c} · {CHANG[c-1]}",
             description=f"Bài {group[0]['n']}–{group[-1]['n']} · 20 thành ngữ.",
             lessons=lessons))
-    if not partial:
-        modules.append(dict(title="Kiểm tra làm chủ · bài 1–50", description="Bài thi tổng hợp của 10 chặng đầu.",
-                            lessons=[final_exam(by_n)]))
     return dict(
         course=dict(title="English Idioms — Làm chủ thành ngữ tiếng Anh", slug="english-idioms",
                     description=COURSE_DESC, language="en", level="intermediate",
