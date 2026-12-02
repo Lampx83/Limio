@@ -432,7 +432,10 @@ function AnswerCard({
           {!suggestion.stale && <EssayApplyCheckbox answerId={item.id} />}
         </div>
       )}
+      {/* key theo đề xuất: GradeForm giữ điểm/phản hồi trong state, nên khi lô AI chạy xong và trang tự làm mới thì
+          phải dựng lại form để điền sẵn đề xuất mới (không thì ô điểm vẫn 0 dù thẻ đã hiện "AI đề xuất"). */}
       <GradeForm
+        key={`${item.id}:${suggestion && item.manualScore === null ? `${suggestion.updatedAt.getTime()}:${suggestion.stale ? "stale" : "fresh"}` : "none"}`}
         answerId={item.id}
         maxScore={item.question.points}
         initialScore={item.manualScore}
