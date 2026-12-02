@@ -88,9 +88,7 @@ def build(lessons_path, lo=51, hi=250):
         modules.append(dict(title=f"Chặng {c} · {names}", description=f"Bài {group[0]['n']}–{group[-1]['n']} · {4*len(group)} thành ngữ.", lessons=lessons))
         exam_group += group
         if len(exam_group) == 50:
-            modules.append(dict(title=f"Kiểm tra làm chủ · bài {exam_group[0]['n']}–{exam_group[-1]['n']}",
-                                description="Bài thi tổng hợp của 10 chặng vừa học.",
-                                lessons=[block_exam(exam_group, exam_group[0]["n"])]))
+            modules[-1]["lessons"].append(block_exam(exam_group, exam_group[0]["n"]))  # cuối chặng cuối của block, không module riêng
             exam_group = []
     return dict(modules=modules), len(part2)
 

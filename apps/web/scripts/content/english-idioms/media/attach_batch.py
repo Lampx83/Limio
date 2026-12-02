@@ -18,13 +18,16 @@ for n in range(lo, hi + 1):
     les = nums.get(str(n), {}).get("lesson")
     if not les: continue
     slugs = [f"l{n:03d}-{i}" for i in range(1, 5)]
-    if not all(state.get(s, {}).get("image") and state.get(s, {}).get("audio") for s in slugs): continue
+    if not all(state.get(s, {}).get("image") for s in slugs): continue  # chỉ cần đủ 4 ảnh; audio gắn kèm nếu đã có
     d = os.path.join(HERE, f"attach-{env}", f"l{n:03d}"); os.makedirs(d, exist_ok=True)
     plan = []
     for i, (s, it) in enumerate(zip(slugs, les["idioms"]), 1):
         shutil.copyfile(os.path.join(HERE, "out", f"{s}.webp"), os.path.join(d, f"{s}.webp"))
-        shutil.copyfile(os.path.join(HERE, "out", f"{s}.mp4"), os.path.join(d, f"{s}-a.mp4"))
-        plan.append({"n": i, "image": f"{s}.webp", "alt": f"Minh hoạ: {it['i']}", "audio": f"{s}-a.mp4"})
+        p = {"n": i, "image": f"{s}.webp", "alt": f"Minh hoạ: {it['i']}"}
+        if state.get(s, {}).get("audio"):
+            shutil.copyfile(os.path.join(HERE, "out", f"{s}.mp4"), os.path.join(d, f"{s}-a.mp4"))
+            p["audio"] = f"{s}-a.mp4"
+        plan.append(p)
     json.dump(plan, open(os.path.join(d, "plan.json"), "w"), ensure_ascii=False)
     cmd = ["pnpm", "exec", "tsx", "scripts/attach-idiom-media.ts", "--course", "english-idioms", "--lesson", f"Bài {n} ·", "--dir", d, "--plan", os.path.join(d, "plan.json")]
     vf = os.path.join(HERE, "out", f"v{n:03d}.mp4")
