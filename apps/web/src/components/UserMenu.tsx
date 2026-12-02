@@ -2,19 +2,24 @@
 
 import Link from "next/link";
 import { signOut } from "next-auth/react";
+import type { OrgKind } from "@feedbackme/core-lms";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { useEffect, useRef, useState } from "react";
 import FeedbackMenuItem from "./FeedbackMenuItem";
 import RoleSwitcher from "./RoleSwitcher";
 import { useEffectiveRole } from "./useEffectiveRole";
+import { useT } from "@/lib/i18n/client";
 
-const ROLE_BADGES: Record<string, { label: string; className: string }> = {
-  learner:    { label: "Học viên",   className: "bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300" },
-  instructor: { label: "Giảng viên", className: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" },
-  admin:      { label: "Quản trị",   className: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300" },
-  mentor:     { label: "Mentor",     className: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" },
+const ROLE_BADGES: Record<string, { label: "role.learner" | "role.instructor" | "role.admin" | "role.mentor"; className: string }> = {
+  learner:    { label: "role.learner",   className: "bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300" },
+  instructor: { label: "role.instructor", className: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" },
+  admin:      { label: "role.admin",   className: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300" },
+  mentor:     { label: "role.mentor",     className: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" },
 };
+
+const ADMIN_BADGE_CLASS =
+  "inline-flex items-center rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300";
 
 export default function UserMenu({
   name,
@@ -24,6 +29,9 @@ export default function UserMenu({
   activeRole: cookieRole,
   isResearcher = false,
   isOrgAdmin = false,
+  isPlatformAdmin = false,
+  adminKinds = [],
+  hasReports = false,
 }: {
   name: string;
   email: string;
@@ -34,7 +42,14 @@ export default function UserMenu({
   isResearcher?: boolean;
   /** True nếu user là OrgAdmin của ≥1 trường (hoặc Platform Admin) — xem isAnyOrgAdmin. */
   isOrgAdmin?: boolean;
+  /** Admin nền tảng: nhãn "Admin nền tảng" thay cho nhãn các loại tổ chức. */
+  isPlatformAdmin?: boolean;
+  /** Loại các tổ chức người này được gán quản trị: mỗi loại một nhãn ("Admin trung tâm", "Admin trường", "Admin NXB"). */
+  adminKinds?: OrgKind[];
+  /** True nếu user mở được trang Báo cáo nhà xuất bản — xem hasAnyReportAccess. */
+  hasReports?: boolean;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const activeRole = useEffectiveRole(cookieRole, roles);
@@ -85,14 +100,14 @@ export default function UserMenu({
   );
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" data-user-menu>
       <button
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-2 rounded-full border border-token bg-[rgb(var(--surface))] py-1 pl-1 pr-3 text-sm transition-shadow hover:shadow-card"
-        aria-label="Tài khoản"
+        aria-label={t("header.account")}
       >
         {smallAvatar}
-        <span className="hidden font-medium sm:inline">{name}</span>
+        <span className="hidden font-medium sm:inline short:hidden">{name}</span>
         <span className="text-faint" aria-hidden>▾</span>
       </button>
 
@@ -104,12 +119,21 @@ export default function UserMenu({
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold leading-tight">{name}</p>
               <p className="truncate text-xs text-muted">{email}</p>
-              {(activeBadge || isResearcher) && (
+              {(activeBadge || isResearcher || isPlatformAdmin || adminKinds.length > 0) && (
                 <div className="mt-1.5 flex flex-wrap gap-1">
-                  {activeBadge && (
+                  {activeBadge && !(isPlatformAdmin && activeRole === "admin") && (
                     <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${activeBadge.className}`}>
-                      {activeBadge.label}
+                      {t(activeBadge.label)}
                     </span>
+                  )}
+                  {isPlatformAdmin ? (
+                    <span className={ADMIN_BADGE_CLASS}>{t("userMenu.adminBadge.platform")}</span>
+                  ) : (
+                    adminKinds.map((k) => (
+                      <span key={k} className={ADMIN_BADGE_CLASS}>
+                        {t(`userMenu.adminBadge.${k}`)}
+                      </span>
+                    ))
                   )}
                   {isResearcher && (
                     <span className="inline-flex items-center rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-700 dark:bg-violet-950/40 dark:text-violet-300">
@@ -123,12 +147,17 @@ export default function UserMenu({
 
           {/* Account links */}
           <div className="py-1">
-            <Item href="/me/dashboard" onClick={close}>Tổng quan của tôi</Item>
-            <Item href="/me/settings" onClick={close}>Cài đặt tài khoản</Item>
+            <Item href="/me/dashboard" onClick={close}>{t("userMenu.dashboard")}</Item>
+            <Item href="/me/settings" onClick={close}>{t("userMenu.settings")}</Item>
             <FeedbackMenuItem onClick={close} />
             {isOrgAdmin && (
-              <Item href="/org-admin/settings" onClick={close}>
-                Quản trị trường (OrgAdmin)
+              <Item href="/org-admin" onClick={close}>
+                {t("userMenu.orgAdmin")}
+              </Item>
+            )}
+            {hasReports && (
+              <Item href="/bao-cao" onClick={close}>
+                {t("userMenu.publisherReport")}
               </Item>
             )}
           </div>
@@ -145,7 +174,7 @@ export default function UserMenu({
             onClick={() => signOut({ callbackUrl: `${BASE}/` })}
             className="block w-full border-t border-token px-4 py-2.5 text-left text-sm font-medium text-danger-600 transition-colors hover:bg-danger-50 dark:hover:bg-danger-950/30"
           >
-            Đăng xuất
+            {t("userMenu.signOut")}
           </button>
         </div>
       )}

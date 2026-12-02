@@ -1,4 +1,5 @@
 import type { ExamQuestionType } from "@feedbackme/db";
+import { resolvePublicId } from "./public-tokens";
 
 /**
  * Pure per-type grader. Given a question's config + the learner's answer
@@ -58,8 +59,16 @@ function matches(
   mode: "exact" | "case_insensitive",
 ): boolean {
   if (mode === "exact") return accepted.includes(candidate);
-  const lower = candidate.toLowerCase().trim();
-  return accepted.some((a) => a.toLowerCase().trim() === lower);
+  const lower = foldAnswer(candidate);
+  return accepted.some((a) => foldAnswer(a) === lower);
+}
+
+/**
+ * So khớp không phân biệt hoa thường: bỏ khoảng trắng đầu/cuối, gộp khoảng trắng liên tiếp và coi dấu nháy cong (’ ‘) như
+ * dấu nháy thẳng ('). Bài tiếng Anh hay có "I'm"/"I’m" và máy học viên gõ kiểu nào cũng được: bắt đúng kiểu dấu nháy là phạt oan.
+ */
+export function foldAnswer(s: string): string {
+  return s.toLowerCase().replace(/[\u2018\u2019\u02bc`]/g, "'").replace(/\s+/g, " ").trim();
 }
 
 function gradeGapFill(config: unknown, answer: unknown, points: number): GradeResult {
@@ -94,10 +103,13 @@ function gradeOrdering(config: unknown, answer: unknown, points: number): GradeR
   const userOrder = (
     (answer as { order?: unknown } | null)?.order ?? []
   ) as unknown[];
+  // Trình duyệt gửi MÃ CÔNG KHAI (xem public-tokens.ts); mã gốc của dữ liệu cũ vẫn được nhận.
   const ids = Array.isArray(userOrder)
-    ? userOrder.filter((x): x is string => typeof x === "string")
+    ? userOrder.map((x) => resolvePublicId(canonical, x)).filter((x): x is string => x !== null)
     : [];
-  if (ids.length !== canonical.length) return { autoScore: 0, needsGrading: false };
+  if (!Array.isArray(userOrder) || ids.length !== userOrder.length || ids.length !== canonical.length) {
+    return { autoScore: 0, needsGrading: false };
+  }
   const isCorrect = ids.every((id, i) => id === canonical[i]);
   return { autoScore: isCorrect ? points : 0, needsGrading: false };
 }
@@ -110,8 +122,10 @@ function gradeOrdering(config: unknown, answer: unknown, points: number): GradeR
 function gradeMatching(config: unknown, answer: unknown, points: number): GradeResult {
   const pairs = (config as { pairs: Array<{ id: string }> }).pairs;
   const matched = (answer as { matched?: Record<string, unknown> } | null)?.matched ?? {};
+  const pairIds = pairs.map((p) => p.id);
   for (const p of pairs) {
-    if (matched[p.id] !== p.id) return { autoScore: 0, needsGrading: false };
+    // Vế phải gửi lên là mã công khai (hoặc mã cặp gốc của dữ liệu cũ).
+    if (resolvePublicId(pairIds, matched[p.id]) !== p.id) return { autoScore: 0, needsGrading: false };
   }
   return { autoScore: points, needsGrading: false };
 }
@@ -142,8 +156,9 @@ function gradeDragDropFill(config: unknown, answer: unknown, points: number): Gr
     if (typeof t.blankIndex === "number") expected.set(t.blankIndex, t.id);
   }
   if (expected.size === 0) return { autoScore: 0, needsGrading: false };
+  const tokenIds = tokens.map((t) => t.id);
   for (const [idx, tokenId] of expected) {
-    if (placed[String(idx)] !== tokenId) return { autoScore: 0, needsGrading: false };
+    if (resolvePublicId(tokenIds, placed[String(idx)]) !== tokenId) return { autoScore: 0, needsGrading: false };
   }
   return { autoScore: points, needsGrading: false };
 }
@@ -172,6 +187,10 @@ export function gradeExamAnswer(
       return gradeNumerical(config, answerJson, points);
     case "drag_drop_fill":
       return gradeDragDropFill(config, answerJson, points);
+    case "slider":
+      // Thang trượt chỉ có ở đề Khảo sát — không bao giờ chấm (submission.ts bỏ qua
+      // chấm với đề Khảo sát); trả 0 để các đường chấm lại không treo ở "chờ chấm".
+      return { autoScore: 0, needsGrading: false };
     case "essay":
     case "short_answer":
       // SHORT auto-grade with fuzzy + accept-list lands in P1. Treat as manual

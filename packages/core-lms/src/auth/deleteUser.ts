@@ -1,4 +1,4 @@
-import { prisma } from "@feedbackme/db";
+import { Prisma, prisma } from "@feedbackme/db";
 import { logAudit } from "./audit";
 import type { DbClient } from "./tokens";
 
@@ -76,10 +76,10 @@ export async function deleteUser(
   actorUserId: string,
   targetUserId: string,
   db: typeof prisma = prisma,
-): Promise<void> {
+): Promise<{ removedFiles: string[] }> {
   if (actorUserId === targetUserId) throw new DeleteUserError("cannot_delete_self");
 
-  await db.$transaction(async (tx) => {
+  return db.$transaction(async (tx) => {
     const user = await tx.user.findUnique({
       where: { id: targetUserId },
       select: { id: true, email: true, displayName: true },
@@ -97,9 +97,66 @@ export async function deleteUser(
     await tx.courseInstructor.deleteMany({ where: { userId: targetUserId } });
     // Ghi chú cá nhân — nội dung riêng tư, không có giá trị thống kê.
     await tx.note.deleteMany({ where: { userId: targetUserId } });
+    // LANG G6 — góp ý bài viết do AI chứa trích đoạn bài viết riêng của học viên (đã gửi tới nhà cung cấp
+    // AI): nội dung riêng tư, không có giá trị thống kê sau khi ẩn danh, nên xoá hẳn như ghi chú.
+    await tx.writingFeedback.deleteMany({ where: { userId: targetUserId } });
+    // Chấm bài tập bằng AI hàng loạt — gợi ý điểm/nhận xét AI soạn về bài nộp của người này (học viên) và các lô do
+    // người này bấm chạy (giảng viên). Bài nộp được giữ ẩn danh nên gợi ý đi kèm phải xoá hẳn.
+    await tx.assignmentAiGradeSuggestion.deleteMany({ where: { submission: { userId: targetUserId } } });
+    await tx.assignmentAiGradeBatch.deleteMany({ where: { startedById: targetUserId } });
+    // Chấm vấn đáp bằng AI hàng loạt — các lô do người này bấm chạy (đề xuất nằm ở OralExamEvaluation, đã theo lượt thi).
+    await tx.oralAiGradeBatch.deleteMany({ where: { startedById: targetUserId } });
+    // Chấm câu tự luận trong đề thi bằng AI hàng loạt — đề xuất điểm/lý do AI soạn về bài làm của người này (sinh viên)
+    // và các lô do người này bấm chạy (giảng viên). Bài làm được giữ ẩn danh nên đề xuất đi kèm phải xoá hẳn.
+    await tx.examAnswerAiSuggestion.deleteMany({ where: { answer: { attempt: { userId: targetUserId } } } });
+    await tx.examAiGradeBatch.deleteMany({ where: { startedById: targetUserId } });
+    // LANG G7 — bài nói: file ghi âm là lời nói riêng của học viên. Bản chữ + góp ý xoá hẳn; liên kết file
+    // trên bài nộp được gỡ và TÊN FILE trả về cho tầng gọi (kho file thuộc apps/web) để xoá khỏi kho.
+    await tx.speakingFeedback.deleteMany({ where: { userId: targetUserId } });
+    await tx.submissionTranscript.deleteMany({ where: { userId: targetUserId } });
+    const audioSubs = await tx.assignmentSubmission.findMany({
+      where: { userId: targetUserId, attachmentUrl: { not: null }, assignment: { responseFormat: "audio" } },
+      select: { id: true, attachmentUrl: true },
+    });
+    const removedFiles: string[] = [];
+    for (const s of audioSubs) {
+      const m = /\/api\/assignment-media\/([A-Za-z0-9._-]+)$/.exec(s.attachmentUrl ?? "");
+      // Bài nộp nhóm: các thành viên khác trỏ cùng một tệp — chỉ gỡ liên kết của
+      // người bị xoá, KHÔNG xoá tệp khỏi kho khi người khác còn dùng.
+      const sharedWithOthers =
+        (await tx.assignmentSubmission.count({
+          where: { attachmentUrl: s.attachmentUrl, userId: { not: targetUserId } },
+        })) > 0;
+      if (m && !sharedWithOthers) removedFiles.push(m[1]!);
+      await tx.assignmentSubmission.update({ where: { id: s.id }, data: { attachmentUrl: null } });
+    }
+    // Bài luyện nhúng — câu mở trả lời bằng giọng nói: file ghi âm là lời nói riêng của học viên, góp ý AI chứa trích đoạn bài
+    // làm. Gỡ liên kết + góp ý và trả KHOÁ file (khác tên file bài nộp ở trên: dạng `practice-answers/<sessionId>/<tên>`, ở kho
+    // private) cho tầng gọi xoá khỏi kho. Chữ trả lời của buổi luyện vẫn giữ ở dạng ẩn danh như các bài làm khác.
+    const voiceAnswers = await tx.examPracticeAnswer.findMany({
+      where: { session: { userId: targetUserId }, OR: [{ audioKey: { not: null } }, { aiFeedback: { not: Prisma.DbNull } }] },
+      select: { id: true, audioKey: true },
+    });
+    for (const a of voiceAnswers) {
+      if (a.audioKey) removedFiles.push(a.audioKey);
+      await tx.examPracticeAnswer.update({
+        where: { id: a.id },
+        data: { audioKey: null, audioMeta: Prisma.DbNull, aiFeedback: Prisma.DbNull, aiFeedbackHash: null, aiFeedbackAt: null },
+      });
+    }
+    // CENTER C4/C6 — mục tiêu học tập, nhận xét sau buổi (kể cả nháp) và tình trạng gửi email: nội dung chữ riêng tư về
+    // học viên, không có giá trị thống kê sau khi ẩn danh nên xoá hẳn. Ghi chú của giáo viên trong điểm danh (C2) cũng
+    // vậy; trạng thái có mặt/vắng được giữ lại ở dạng ẩn danh cho thống kê chuyên cần.
+    await tx.learnerGoal.deleteMany({ where: { userId: targetUserId } });
+    await tx.meetingStudentNote.deleteMany({ where: { userId: targetUserId } });
+    await tx.meetingSummaryDelivery.deleteMany({ where: { userId: targetUserId } });
+    await tx.studentAttendance.updateMany({ where: { userId: targetUserId, note: { not: null } }, data: { note: null } });
     // A8 — e-portfolio là trang trưng bày gắn danh tính; ẩn danh hoá mà giữ
     // lại thì /p/<slug> vẫn sống. Item cascade theo Portfolio.
     await tx.portfolio.deleteMany({ where: { userId: targetUserId } });
+    // Gói tài khoản — thuê bao cá nhân gắn danh tính; xoá user ở đây chỉ ẩn danh hoá nên cascade FK không chạy.
+    // Thuê bao của tổ chức (userId rỗng) không bị đụng.
+    await tx.subscription.deleteMany({ where: { userId: targetUserId } });
 
     await tx.user.update({
       where: { id: targetUserId },
@@ -119,9 +176,10 @@ export async function deleteUser(
         action: "user.deleted",
         actorUserId,
         targetUserId,
-        payload: { mode: "anonymized" },
+        payload: { mode: "anonymized", removedAudioFiles: removedFiles.length },
       },
       tx,
     );
+    return { removedFiles };
   });
 }

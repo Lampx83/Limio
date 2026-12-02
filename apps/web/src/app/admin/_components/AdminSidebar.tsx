@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useSidebarNav } from "@/components/useSidebarNav";
+import { ADMIN_SECTIONS, pathInSection, pathInTab, type AdminSectionId } from "./adminNav";
 import {
   Users,
-  Network,
-  Plug,
   Wrench,
   Mail,
   Settings,
@@ -15,18 +14,18 @@ import {
   Menu,
   X,
   ShieldCheck,
-  Coins,
-  LayoutGrid,
   GraduationCap,
   UserCheck,
   Building2,
   type LucideIcon,
-  HardDrive,
+  Package,
 } from "lucide-react";
 
 type Item = {
   label: string;
   href?: string;
+  /** Mục đại diện cho cả một khu nhiều trang (xem adminNav.ts): bấm vào mở tab đầu, sáng khi đang ở bất kỳ tab nào. */
+  section?: AdminSectionId;
   icon: LucideIcon;
   note?: string;
 };
@@ -47,38 +46,26 @@ const PINK_FG = "text-pink-600 dark:text-pink-300";
 const GROUPS: Group[] = [
   {
     id: "users",
-    label: "Người dùng & Skill",
+    label: "Người dùng",
     iconBg: PINK_BG,
     iconFg: PINK_FG,
     items: [
       { label: "Người dùng", href: "/admin/users", icon: Users },
-      { label: "Tổ chức (OrgAdmin)", href: "/admin/orgs", icon: Building2 },
-      { label: "Đơn giáo viên", href: "/admin/instructor-applications", icon: UserCheck },
-      { label: "Hoạt động giảng viên", href: "/admin/instructor-activity", icon: History },
-      { label: "Skill taxonomy", href: "/admin/skills", icon: Network },
+      { label: "Tổ chức", href: "/admin/orgs", icon: Building2 },
+      // Đơn đăng ký + hoạt động của giảng viên
+      { label: "Giảng viên", section: "instructors", icon: UserCheck },
     ],
   },
   {
     id: "catalog",
-    label: "Catalog",
+    label: "Khoá học & bán hàng",
     iconBg: PINK_BG,
     iconFg: PINK_FG,
     items: [
-      { label: "Section catalog", href: "/admin/catalog-sections", icon: LayoutGrid },
-      { label: "Khoá học", href: "/admin/courses", icon: GraduationCap },
-    ],
-  },
-  {
-    id: "integrations",
-    label: "Tích hợp",
-    iconBg: PINK_BG,
-    iconFg: PINK_FG,
-    items: [
-      { label: "Integrations", href: "/admin/integrations", icon: Plug },
-      { label: "LTI tools", href: "/admin/lti-tools", icon: Wrench },
-      { label: "Email templates", href: "/admin/emails", icon: Mail },
-      { label: "Token AI", href: "/admin/ai-tokens", icon: Coins },
-      { label: "Dung lượng", href: "/admin/storage", icon: HardDrive },
+      // Khoá học, nhóm danh mục, skill, tiến độ học liệu
+      { label: "Khoá học", section: "content", icon: GraduationCap },
+      // Gói tài khoản, token AI, dung lượng
+      { label: "Gói & hạn mức", section: "commerce", icon: Package },
     ],
   },
   {
@@ -87,7 +74,9 @@ const GROUPS: Group[] = [
     iconBg: PINK_BG,
     iconFg: PINK_FG,
     items: [
-      { label: "Cài đặt", href: "/admin/settings", icon: Settings },
+      { label: "Cài đặt & tích hợp", href: "/admin/settings", icon: Settings },
+      { label: "Email templates", href: "/admin/emails", icon: Mail },
+      { label: "LTI tools", href: "/admin/lti-tools", icon: Wrench },
       { label: "Changelog", href: "/admin/changelog", icon: History },
     ],
   },
@@ -95,36 +84,21 @@ const GROUPS: Group[] = [
 
 const LS_KEY = "fbm-admin-menu-collapsed";
 
-export default function AdminSidebar() {
-  const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+export default function AdminSidebar({ badges = {} }: { badges?: Partial<Record<AdminSectionId, number>> }) {
+  const { pathname, collapsed, toggle, pendingHref, linkProps } = useSidebarNav(LS_KEY);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(LS_KEY);
-      if (raw) setCollapsed(JSON.parse(raw));
-    } catch {}
-  }, []);
+  // Mục vừa bấm coi như đang active ngay, không đợi URL đổi.
+  const current = pendingHref ?? pathname;
+  const closeDrawer = () => setMobileOpen(false);
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
-  const toggle = (id: string) => {
-    setCollapsed((prev) => {
-      const next = { ...prev, [id]: !prev[id] };
-      try {
-        localStorage.setItem(LS_KEY, JSON.stringify(next));
-      } catch {}
-      return next;
-    });
-  };
-
   const isActive = (href?: string) => {
     if (!href) return false;
-    if (href === "/admin/dashboard") return pathname === href;
-    return pathname === href || pathname.startsWith(href + "/");
+    if (href === "/admin/dashboard") return current === href;
+    return pathInTab(current, href);
   };
 
   const nav = (
@@ -133,6 +107,7 @@ export default function AdminSidebar() {
       <div className="mb-3 px-4">
         <Link
           href="/admin/dashboard"
+          {...linkProps("/admin/dashboard", closeDrawer)}
           aria-current={isActive("/admin/dashboard") ? "page" : undefined}
           className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition-colors ${
             isActive("/admin/dashboard")
@@ -174,8 +149,10 @@ export default function AdminSidebar() {
             </button>
             {!isCollapsed && (
               <ul className="mt-1 space-y-0.5">
-                {g.items.map((it) => {
-                  const active = isActive(it.href);
+                {g.items.map((raw) => {
+                  const it = raw.section ? { ...raw, href: ADMIN_SECTIONS[raw.section].tabs[0]!.href } : raw;
+                  const active = raw.section ? pathInSection(current, raw.section) : isActive(it.href);
+                  const badge = raw.section ? badges[raw.section] : undefined;
                   const Icon = it.icon;
                   const baseRow =
                     "group/item relative flex items-center gap-2.5 rounded-full pl-1.5 pr-3 py-1 text-sm transition-colors";
@@ -207,12 +184,13 @@ export default function AdminSidebar() {
                     <li key={it.label}>
                       <Link
                         href={it.href}
+                        {...linkProps(it.href, closeDrawer)}
+                        aria-current={active ? "page" : undefined}
                         className={`${baseRow} ${
                           active
                             ? "bg-pink-50 font-semibold text-pink-700 shadow-sm dark:bg-pink-950/40 dark:text-pink-200"
                             : "text-[rgb(var(--text-muted))] hover:bg-[rgb(var(--surface-muted))] hover:text-[rgb(var(--text))]"
                         }`}
-                        prefetch={false}
                       >
                         {active && (
                           <span className="absolute inset-y-1 left-0 w-1 rounded-r-full bg-pink-500" />
@@ -225,6 +203,14 @@ export default function AdminSidebar() {
                           />
                         </span>
                         <span className="flex-1 truncate">{it.label}</span>
+                        {badge ? (
+                          <span
+                            className="shrink-0 rounded-full bg-warning-100 px-1.5 text-xs font-semibold tabular-nums text-warning-700"
+                            title={`${badge} đơn chờ duyệt`}
+                          >
+                            {badge}
+                          </span>
+                        ) : null}
                       </Link>
                     </li>
                   );

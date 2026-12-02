@@ -80,7 +80,24 @@ export const INTEGRATION_KEYS = [
   "openai",
   "stripe.secret",
   "vnpay.secret",
+  // VNPay cần thêm mã website (vnp_TmnCode) và địa chỉ thanh toán (trống = sandbox) —
+  // docs/tieu-chi/thanh-toan-vnpay.md. Hai giá trị này không phải bí mật nhưng lưu chung cơ chế cho gọn.
+  "vnpay.tmn_code",
+  "vnpay.payment_url",
   "momo.secret",
+  // SePay — chuyển khoản ngân hàng tự động đối soát (docs/tieu-chi/thanh-toan-sepay.md): khoá webhook (API Key khai ở
+  // SePay), tài khoản nhận tiền và thông tin để dựng ảnh VietQR. Chỉ khoá API là bí mật thật; cùng cơ chế lưu cho gọn.
+  "sepay.api_key",
+  "sepay.account_number",
+  "sepay.bank",
+  "sepay.account_holder",
+  "sepay.qr_base_url",
+  // Cổng thanh toán SePay (docs/tieu-chi/thanh-toan-sepay-pg.md): Merchant ID + Secret Key do SePay cấp (lấy ở my.sepay.vn;
+  // Secret Key chỉ hiện một lần), khoá IPN tự đặt khi cấu hình IPN, và môi trường (sandbox | production; trống = sandbox).
+  "sepaypg.merchant_id",
+  "sepaypg.secret_key",
+  "sepaypg.ipn_secret",
+  "sepaypg.env",
   // A6.6 — Vấn đáp bằng giọng nói. Vbee cần 2 secret (App-Id + Token, lấy ở
   // studio.vbee.vn/apps), khác OpenAI chỉ 1 key — theo đúng quy ước
   // "provider.secretName" đã dùng cho stripe/vnpay/momo ở trên.
@@ -96,6 +113,15 @@ export const INTEGRATION_KEYS = [
   "neutts.base_url",
   "neutts.api_key",
   "neutts.voice",
+  // Giọng NEU quyết định ngôn ngữ đọc: đề tiếng Trung/Anh dùng giọng riêng, không dùng giọng Việt ở trên.
+  "neutts.voice_zh",
+  "neutts.voice_en",
+  // Dịch vụ phân tích tiếng nói nội bộ (services/speech-analysis): chuyển chữ + mốc thời gian + đoạn có tiếng cho phần nói bằng mic.
+  // Có base_url thì mọi đường nói bằng mic dùng nó trước, lỗi thì rơi về Whisper qua OpenAI; không có thì dùng Whisper như trước.
+  "speech_analysis.base_url",
+  "speech_analysis.api_key",
+  // Limio-Live: tìm trang trên internet khi soạn bài giảng từ mô tả chủ đề (apps/web/src/lib/webSearch.ts).
+  "websearch.tavily",
 ] as const;
 export type IntegrationKey = (typeof INTEGRATION_KEYS)[number];
 
@@ -170,6 +196,10 @@ function envFallbackName(key: string): string | null {
       return "STRIPE_SECRET";
     case "vnpay.secret":
       return "VNPAY_SECRET";
+    case "vnpay.tmn_code":
+      return "VNPAY_TMN_CODE";
+    case "vnpay.payment_url":
+      return "VNPAY_PAYMENT_URL";
     case "momo.secret":
       return "MOMO_SECRET";
     case "neutts.base_url":
@@ -178,6 +208,16 @@ function envFallbackName(key: string): string | null {
       return "NEUTTS_API_KEY";
     case "neutts.voice":
       return "NEUTTS_VOICE";
+    case "neutts.voice_zh":
+      return "NEUTTS_VOICE_ZH";
+    case "neutts.voice_en":
+      return "NEUTTS_VOICE_EN";
+    case "speech_analysis.base_url":
+      return "SPEECH_ANALYSIS_BASE_URL";
+    case "speech_analysis.api_key":
+      return "SPEECH_ANALYSIS_API_KEY";
+    case "websearch.tavily":
+      return "TAVILY_API_KEY";
     default:
       return null;
   }

@@ -1,7 +1,9 @@
+import { afterOwnedPracticeChanged } from "../courses/practiceBlock";
 import { z } from "zod";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { assertCanEditExam } from "../courses/authz";
 import { ExamError } from "./types";
+import { canPruneAssets, pruneDeletedPassageAssets, pruneRemovedPassageAssets } from "./passageAssets";
 
 const audioPolicy = z.enum(["free_replay", "limited_replay", "once_only"]);
 const revealMode = z.enum(["all_at_once", "sequential"]);
@@ -25,6 +27,8 @@ export const CreatePassageInput = z
     maxAudioPlays: z.number().int().min(1).max(10).optional(),
     revealMode: revealMode.optional(),
     skillIds: z.array(z.string().uuid()).max(20).optional(),
+    // Đề Khảo sát: phần này dùng ở lần đo nào (null = cả hai lần).
+    surveyPhase: z.enum(["pre", "post"]).nullable().optional(),
   })
   .refine(
     (d) =>
@@ -44,6 +48,7 @@ export const UpdatePassageInput = z
     maxAudioPlays: z.number().int().min(1).max(10).nullable().optional(),
     revealMode: revealMode.optional(),
     skillIds: z.array(z.string().uuid()).max(20).optional(),
+    surveyPhase: z.enum(["pre", "post"]).nullable().optional(),
   });
 
 async function assertExamDraft(examId: string, db: PrismaClient) {
@@ -59,7 +64,7 @@ async function assertExamDraft(examId: string, db: PrismaClient) {
 async function loadPassageWithCourse(passageId: string, db: PrismaClient) {
   const p = await db.examPassage.findUnique({
     where: { id: passageId },
-    select: { id: true, examId: true, exam: { select: { courseId: true, createdById: true, status: true } } },
+    select: { id: true, examId: true, contentJson: true, exam: { select: { courseId: true, createdById: true, status: true, ownerContentItemId: true } } },
   });
   if (!p) throw new ExamError("passage_not_found");
   return p;
@@ -93,6 +98,7 @@ export async function createPassage(
         maxAudioPlays:
           d.audioPolicy === "limited_replay" ? (d.maxAudioPlays ?? null) : null,
         revealMode: d.revealMode ?? "all_at_once",
+        surveyPhase: d.surveyPhase ?? null,
       },
       select: { id: true },
     });
@@ -105,6 +111,7 @@ export async function createPassage(
     return p;
   });
 
+  await afterOwnedPracticeChanged(actorUserId, examId, db);
   return { passageId: passage.id };
 }
 
@@ -113,7 +120,7 @@ export async function updatePassage(
   passageId: string,
   rawInput: unknown,
   db: PrismaClient = prisma,
-): Promise<void> {
+): Promise<{ removedFiles: string[] }> {
   const p = await loadPassageWithCourse(passageId, db);
   if (p.exam.status === "archived") throw new ExamError("exam_not_draft");
   await assertCanEditExam(actorUserId, p.exam, db);
@@ -142,6 +149,7 @@ export async function updatePassage(
     if (d.audioPolicy !== undefined) data.audioPolicy = d.audioPolicy;
     if (d.maxAudioPlays !== undefined) data.maxAudioPlays = d.maxAudioPlays;
     if (d.revealMode !== undefined) data.revealMode = d.revealMode;
+    if (d.surveyPhase !== undefined) data.surveyPhase = d.surveyPhase;
     // Clear maxAudioPlays when policy is not limited.
     if (d.audioPolicy && d.audioPolicy !== "limited_replay") {
       data.maxAudioPlays = null;
@@ -159,17 +167,28 @@ export async function updatePassage(
       }
     }
   });
+  await afterOwnedPracticeChanged(actorUserId, p.examId, db);
+  // Ảnh/audio vừa gỡ khỏi đoạn: dọn khỏi đề (và trả tên tệp để lớp gọi xoá khỏi kho). Đề thường đã xuất bản thì giữ lại
+  // (có thể đang có người làm); đề nháp và đề ẩn của Bài luyện thì dọn.
+  const removedFiles =
+    d.contentJson !== undefined && canPruneAssets(p.exam)
+      ? await pruneRemovedPassageAssets(p.examId, passageId, p.contentJson, d.contentJson, db)
+      : [];
+  return { removedFiles };
 }
 
 export async function deletePassage(
   actorUserId: string,
   passageId: string,
   db: PrismaClient = prisma,
-): Promise<void> {
+): Promise<{ removedFiles: string[] }> {
   const p = await loadPassageWithCourse(passageId, db);
   if (p.exam.status === "archived") throw new ExamError("exam_not_draft");
   await assertCanEditExam(actorUserId, p.exam, db);
   await db.examPassage.delete({ where: { id: passageId } });
+  await afterOwnedPracticeChanged(actorUserId, p.examId, db);
+  const removedFiles = canPruneAssets(p.exam) ? await pruneDeletedPassageAssets(p.examId, passageId, p.contentJson, db) : [];
+  return { removedFiles };
 }
 
 /** A7.2.4 — Reorder passages within an exam. Same 2-pass technique as modules. */
@@ -207,4 +226,5 @@ export async function reorderPassages(
       });
     }
   });
+  await afterOwnedPracticeChanged(actorUserId, examId, db);
 }

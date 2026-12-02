@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { prisma } from "@feedbackme/db";
+import { activityCap } from "@/lib/planLimit";
 import { auth } from "@/lib/auth";
 import { rateLimit } from "@/lib/realtime/rateLimit";
 import { seedParticipant } from "@/lib/gameshow/bus";
@@ -41,6 +42,7 @@ export async function POST(req: Request, { params }: { params: { code: string } 
       id: true,
       status: true,
       teamModeEnabled: true,
+      maxParticipants: true,
       _count: { select: { participants: true } },
     },
   });
@@ -48,7 +50,7 @@ export async function POST(req: Request, { params }: { params: { code: string } 
   if (gameSession.status !== "lobby") {
     return Response.json({ error: "session_already_started" }, { status: 409 });
   }
-  if (gameSession._count.participants >= MAX_PARTICIPANTS_PER_SESSION) {
+  if (gameSession._count.participants >= activityCap(gameSession.maxParticipants, MAX_PARTICIPANTS_PER_SESSION)) {
     return Response.json({ error: "room_full" }, { status: 409 });
   }
 

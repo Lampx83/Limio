@@ -1,8 +1,10 @@
 "use client";
 
+import { getClientId } from "@/lib/clientId";
 import { useState, useEffect } from "react";
 import { toast } from "@/lib/toast";
 import { apiUrl } from "@/lib/apiUrl";
+import { PLAN_LIMIT_LEARNER_TEXT } from "@/lib/planLimit";
 
 interface Poll {
   id: string;
@@ -61,12 +63,12 @@ export default function QuickPollVote({ pollId }: { pollId: string }) {
       const res = await fetch(apiUrl(`/api/classroom/quick-poll/${pollId}/vote`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ choice: selectedChoice.toString() }),
+        body: JSON.stringify({ choice: selectedChoice.toString(), clientId: getClientId() }),
       });
 
       if (!res.ok) {
         const error = await res.json();
-        toast.error(error.error || "Lỗi bình chọn");
+        toast.error(error.error === "activity_full" ? PLAN_LIMIT_LEARNER_TEXT.activity : error.error || "Lỗi bình chọn");
         return;
       }
 

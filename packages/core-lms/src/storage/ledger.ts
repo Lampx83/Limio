@@ -18,12 +18,16 @@ export type StoredFileKind =
   | "org_branding"
   | "platform_branding"
   | "lesson_video"
+  | "lesson_audio"
   | "lesson_image"
   | "lesson_pdf"
   | "lesson_html"
+  | "lesson_file"
   | "lesson_transcript"
+  | "lesson_narration"
   | "exam_asset"
   | "submission"
+  | "practice_answer"
   | "proctor_snapshot"
   | "oral_material"
   | "whiteboard_page"
@@ -43,12 +47,16 @@ const KIND_PREFIXES: ReadonlyArray<readonly [string, StoredFileKind]> = [
   ["org-signatures/", "org_branding"],
   ["branding/", "platform_branding"],
   ["lesson-media/videos/", "lesson_video"],
+  ["lesson-media/audio/", "lesson_audio"],
   ["lesson-media/images/", "lesson_image"],
   ["lesson-media/pdfs/", "lesson_pdf"],
   ["lesson-media/html/", "lesson_html"],
+  ["lesson-media/files/", "lesson_file"],
   ["lesson-media/transcripts/", "lesson_transcript"],
+  ["lesson-narration/", "lesson_narration"],
   ["exam-assets/", "exam_asset"],
   ["submissions/", "submission"],
+  ["practice-answers/", "practice_answer"],
   ["proctor-snapshots/", "proctor_snapshot"],
   ["oral-exam-materials/", "oral_material"],
   ["whiteboard-pages/", "whiteboard_page"],
@@ -76,8 +84,12 @@ export function classifyStorageKey(layer: string, key: string): StoredFileKind {
 }
 
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-// Tên file các route upload đặt: `<userId>-<unixMs>-<hex>.<ext>`.
-const FILENAME_UPLOADER = new RegExp(`^(${UUID})-\\d{10,}-[A-Za-z0-9]+\\.[A-Za-z0-9]+$`, "i");
+// Tên file các route upload đặt: `<userId>-<unixMs>-<hex>.<ext>`. Ảnh đã xử lý (apps/web imageVariants.ts) có thêm
+// kích thước `-<rộng>x<cao>` sau mã người dùng, và hai bản nhỏ đổi đuôi thành `.w480.webp` / `.w960.webp`.
+const FILENAME_UPLOADER = new RegExp(
+  `^(${UUID})(?:-\\d+x\\d+)?-\\d{10,}-[A-Za-z0-9]+(?:\\.w(?:480|960)\\.webp|\\.[A-Za-z0-9]+)$`,
+  "i",
+);
 const AVATAR_DIR = new RegExp(`^avatars/(${UUID})/`, "i");
 
 /** Người bấm upload, suy từ key. null = không suy được (không đoán bừa). */

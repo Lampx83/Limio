@@ -1,0 +1,122 @@
+{
+ "unit": 4,
+ "kind": "s2",
+ "data": {
+  "intro": "Bài học hôm nay, Kim và Bảo sẽ cùng nhau đi tham quan khu phố và so sánh những địa điểm khác nhau. Sau khi nghe đoạn hội thoại, các bạn hãy viết một đoạn văn ngắn miêu tả nơi mình sống.",
+  "script": [
+   {
+    "who": "Kim",
+    "en": "Hi Bao! Let's go to the city centre first.",
+    "vi": "Chào Bảo! Chúng ta hãy đi trung tâm thành phố trước tiên."
+   },
+   {
+    "who": "Bao",
+    "en": "Okay. The square is busy and crowded. It is more exciting than the park.",
+    "vi": "Được rồi. Quảng trường rất nhộn nhịp và đông đúc. Nó thú vị hơn công viên."
+   },
+   {
+    "who": "Kim",
+    "en": "Look! The cathedral is beautiful. It is older than the museum.",
+    "vi": "Nhìn kìa! Nhà thờ lớn thật đẹp. Nó cũ hơn bảo tàng."
+   },
+   {
+    "who": "Bao",
+    "en": "Yes. But the art gallery is quieter. I like it more.",
+    "vi": "Đúng vậy. Nhưng phòng trưng bày tác phẩm nghệ thuật lại yên tĩnh hơn. Tớ thích nó hơn."
+   },
+   {
+    "who": "Kim",
+    "en": "Now, we cross the road. The railway station is faraway.",
+    "vi": "Bây giờ, chúng ta băng qua đường. Ga tàu hoả ở rất xa."
+   },
+   {
+    "who": "Bao",
+    "en": "Let's take the second turning on the right. The suburbs are peaceful.",
+    "vi": "Chúng ta hãy rẽ chỗ thứ hai bên phải. Khu ngoại ô thật thanh bình."
+   },
+   {
+    "who": "Kim",
+    "en": "Finally, we arrive at the sandy beach. It is fantastic!",
+    "vi": "Cuối cùng, chúng ta đến bãi biển có cát. Nó thật tuyệt vời!"
+   },
+   {
+    "who": "Bao",
+    "en": "I love this neighbourhood. It has less traffic than the city.",
+    "vi": "Tớ yêu khu phố này. Nó có ít xe cộ hơn thành phố."
+   }
+  ],
+  "listen_tips": [
+   "Nghe kỹ các tính từ so sánh hơn như 'busier', 'quieter', 'more exciting' để biết ý kiến của nhân vật.",
+   "Chú ý các từ chỉ thứ tự như 'first', 'second', 'finally' để hiểu trình tự di chuyển.",
+   "Phân biệt âm /ɪ/ (ngắn) trong 'busy' và âm /iː/ (dài) trong 'street' hoặc 'see'."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Where do Kim and Bao go first?",
+    "options": [
+     "The railway station",
+     "The city centre",
+     "The sandy beach",
+     "The suburbs"
+    ],
+    "answer": 1,
+    "why": "Trong đoạn hội thoại, Kim nói chúng ta hãy đi trung tâm thành phố trước tiên."
+   },
+   {
+    "type": "mcq",
+    "q": "Which place is more exciting than the park?",
+    "options": [
+     "The square",
+     "The art gallery",
+     "The beach",
+     "The station"
+    ],
+    "answer": 0,
+    "why": "Kim nói quảng trường nhộn nhịp và đông đúc, nó thú vị hơn công viên."
+   },
+   {
+    "type": "mcq",
+    "q": "What does Bao say about the art gallery?",
+    "options": [
+     "It is noisy",
+     "It is old",
+     "It is quiet",
+     "It is faraway"
+    ],
+    "answer": 2,
+    "why": "Bảo nói phòng trưng bày tác phẩm nghệ thuật lại yên tĩnh hơn."
+   },
+   {
+    "type": "tf",
+    "q": "The railway station is near the city centre.",
+    "answer": false,
+    "why": "Kim nói ga tàu hoả ở rất xa, không phải gần."
+   },
+   {
+    "type": "fill",
+    "q": "We take the second turning on the ____.",
+    "answers": [
+     "right"
+    ],
+    "why": "Trong đoạn hội thoại, Bảo nói hãy rẽ chỗ thứ hai bên phải."
+   }
+  ],
+  "writing": {
+   "task": "Viết một đoạn văn ngắn (60-90 từ) về khu phố của bạn. Hãy miêu tả các địa điểm, so sánh chúng (dùng so sánh hơn) và nói xem bạn thích hay không thích nơi nào.",
+   "outline": [
+    "Câu 1: Giới thiệu nơi bạn sống (thành phố, ngoại ô, hay nông thôn).",
+    "Câu 2: Miêu tả 2-3 địa điểm nổi bật (ví dụ: công viên, cửa hàng, trường học).",
+    "Câu 3: So sánh các địa điểm với nhau (dùng 'more ... than', '-er than').",
+    "Câu 4: Nói về cảm xúc của bạn (thích hay không thích) và lý do."
+   ],
+   "model": "My neighbourhood is in the suburbs of Hanoi. It is very peaceful. There is a big park and a small market. The park is quieter than the market. The market is more crowded than the park. I like the park because it is clean. I dislike the market because it is noisy. My neighbourhood has less traffic than the city. I have a great time here.",
+   "checklist": [
+    "Tôi đã dùng ít nhất hai tính từ so sánh hơn (ví dụ: bigger, quieter).",
+    "Tôi đã sử dụng đúng các từ vựng về địa điểm trong khu phố.",
+    "Các câu văn ngắn gọn, đúng thì hiện tại đơn."
+   ]
+  }
+ },
+ "unresolved": []
+}

@@ -6,8 +6,10 @@
  *     avatars/{userId}/{hex}.{ext}
  *     lesson-media/images/{yyyy}/{mm}/{filename}
  *     lesson-media/videos/{yyyy}/{mm}/{filename}
+ *     lesson-media/audio/{yyyy}/{mm}/{filename}
  *     lesson-media/pdfs/{yyyy}/{mm}/{filename}
  *     lesson-media/html/{yyyy}/{mm}/{filename}
+ *     lesson-media/files/{yyyy}/{mm}/{filename}
  *     exam-assets/{yyyy}/{mm}/{filename}
  *     board-attachments/{yyyy}/{mm}/{filename}
  *   private/                                         # auth-gated
@@ -63,6 +65,18 @@ export function orgLogoKeyFromFilename(filename: string): StorageKey | null {
   return orgLogoKey(m[1]!, filename);
 }
 
+/** Ảnh bìa / banner của khoá — mỗi khoá một thư mục, cùng dạng với orgLogoKey. */
+export function courseCoverKey(courseId: string, filename: string): StorageKey {
+  return { layer: "public", key: `course-covers/${courseId}/${filename}` };
+}
+
+/** Suy thư mục từ tên tệp ảnh bìa bắt đầu bằng `<courseId>-`. */
+export function courseCoverKeyFromFilename(filename: string): StorageKey | null {
+  const m = /^([A-Za-z0-9_-]+)-[A-Za-z0-9]+\.[A-Za-z0-9]+$/.exec(filename);
+  if (!m) return null;
+  return courseCoverKey(m[1]!, filename);
+}
+
 /** Org signature image — per-org subdir, same shape as orgLogoKey. */
 export function orgSignatureKey(organizationId: string, filename: string): StorageKey {
   return { layer: "public", key: `org-signatures/${organizationId}/${filename}` };
@@ -83,13 +97,16 @@ export function platformSignatureKey(filename: string): StorageKey {
 type DateShardedKind =
   | "lesson-media/images"
   | "lesson-media/videos"
+  | "lesson-media/audio"
   | "lesson-media/pdfs"
   | "lesson-media/html"
+  | "lesson-media/files"
   | "lesson-media/transcripts"
   | "exam-assets"
   | "submissions"
   | "proctor-snapshots"
   | "oral-exam-materials"
+  | "van-dap-materials"
   | "whiteboard-pages"
   | "board-attachments"
   | "limio-live-slides"
@@ -111,15 +128,48 @@ export function lessonImageKey(date: Date, filename: string): StorageKey {
 export function lessonVideoKey(date: Date, filename: string): StorageKey {
   return dateSharded("public", "lesson-media/videos", date, filename);
 }
+export function lessonAudioKey(date: Date, filename: string): StorageKey {
+  return dateSharded("public", "lesson-media/audio", date, filename);
+}
 export function lessonPdfKey(date: Date, filename: string): StorageKey {
   return dateSharded("public", "lesson-media/pdfs", date, filename);
 }
 export function lessonHtmlKey(date: Date, filename: string): StorageKey {
   return dateSharded("public", "lesson-media/html", date, filename);
 }
+/** Tài nguyên "File đính kèm" của bài học — học viên tải về (≤10 MB). */
+export function lessonFileKey(date: Date, filename: string): StorageKey {
+  return dateSharded("public", "lesson-media/files", date, filename);
+}
 /** A2.7 — Interactive transcript: GV upload file .vtt/.srt cho video YouTube. */
 export function lessonTranscriptKey(date: Date, filename: string): StorageKey {
   return dateSharded("public", "lesson-media/transcripts", date, filename);
+}
+/**
+ * Giọng đọc của lời giảng / podcast (docs/tieu-chi/nghe-giang-podcast.md). Lớp `private`: không có đường dẫn công khai, chỉ
+ * phục vụ qua tuyến kiểm quyền theo bài (`/api/lessons/[lessonId]/narration/[kind]`).
+ */
+export function lessonNarrationKey(lessonId: string, filename: string): StorageKey {
+  return { layer: "private", key: `lesson-narration/${lessonId}/${filename}` };
+}
+/** Bộ nhớ đệm từng đoạn WAV khi tạo giọng: lỗi giữa chừng thì làm lại chỉ đọc phần còn thiếu; xoá sau khi tạo xong. */
+export function narrationChunkKey(narrationId: string, hash: string): StorageKey {
+  return { layer: "tmp", key: `narration-cache/${narrationId}/${hash}.wav` };
+}
+
+/**
+ * Video giảng viên nói của một bài (docs/tieu-chi/trinh-chieu-giang-vien.md, AC7), cùng thư mục với giọng của bài. Lớp `private`:
+ * phục vụ qua `/api/lessons/[lessonId]/narration/video`, không có đường dẫn công khai.
+ */
+export function lessonLecturerVideoKey(lessonId: string, filename: string): StorageKey {
+  return { layer: "private", key: `lesson-narration/${lessonId}/${filename}` };
+}
+/**
+ * Bản đọc thử một giọng. Nằm ở private (không phải tmp) vì tmp bị dọn sau 24 giờ, mà bản thử chỉ có ý nghĩa khi
+ * giữ lâu. `hash` gắn với câu mẫu nên đổi câu mẫu thì tự tạo lại, không phục vụ bản cũ.
+ */
+export function voiceSampleKey(mode: string, voice: string, hash: string): StorageKey {
+  return { layer: "private", key: `tts-voice-samples/${mode}/${voice}-${hash}.wav` };
 }
 export function examAssetKey(date: Date, filename: string): StorageKey {
   return dateSharded("public", "exam-assets", date, filename);
@@ -161,6 +211,23 @@ export function oralExamMaterialKey(date: Date, filename: string): StorageKey {
 }
 
 /**
+ * Bản ghi âm câu mở của Bài luyện nhúng (docs/tieu-chi/bai-luyen-tra-loi-bang-giong-noi-va-bai-mau.md, AC1). Lớp `private`:
+ * lời nói riêng của học viên, chỉ chủ buổi luyện nghe lại qua route có kiểm quyền. Khoá lưu trong DB
+ * (`ExamPracticeAnswer.audioKey`) chính là chuỗi `key` này.
+ */
+export function practiceAnswerKey(sessionId: string, filename: string): StorageKey {
+  return { layer: "private", key: `practice-answers/${sessionId}/${filename}` };
+}
+
+const PRACTICE_ANSWER_KEY = /^practice-answers\/[A-Za-z0-9_-]+\/[A-Za-z0-9._-]+$/;
+
+/** Khoá `practice-answers/<sessionId>/<tên>` đã lưu trong DB → khoá kho. Sai dạng (hoặc có `..`) → null, không đoán. */
+export function practiceAnswerKeyFromAudioKey(audioKey: string): StorageKey | null {
+  if (!PRACTICE_ANSWER_KEY.test(audioKey) || audioKey.includes("..")) return null;
+  return { layer: "private", key: audioKey };
+}
+
+/**
  * Recover the sharded key from a filename that embeds `<…>-<unixMs>-<hex>.<ext>`.
  * Used by serving routes which only receive the leaf filename in the URL.
  * Returns null if the filename doesn't carry a parseable timestamp.
@@ -183,11 +250,17 @@ export function lessonImageKeyFromFilename(filename: string): StorageKey | null 
 export function lessonVideoKeyFromFilename(filename: string): StorageKey | null {
   return dateShardedFromFilename("public", "lesson-media/videos", filename);
 }
+export function lessonAudioKeyFromFilename(filename: string): StorageKey | null {
+  return dateShardedFromFilename("public", "lesson-media/audio", filename);
+}
 export function lessonPdfKeyFromFilename(filename: string): StorageKey | null {
   return dateShardedFromFilename("public", "lesson-media/pdfs", filename);
 }
 export function lessonHtmlKeyFromFilename(filename: string): StorageKey | null {
   return dateShardedFromFilename("public", "lesson-media/html", filename);
+}
+export function lessonFileKeyFromFilename(filename: string): StorageKey | null {
+  return dateShardedFromFilename("public", "lesson-media/files", filename);
 }
 export function lessonTranscriptKeyFromFilename(filename: string): StorageKey | null {
   return dateShardedFromFilename("public", "lesson-media/transcripts", filename);
@@ -212,6 +285,13 @@ export function submissionKeyFromFilename(filename: string): StorageKey | null {
 }
 export function proctorSnapshotKeyFromFilename(filename: string): StorageKey | null {
   return dateShardedFromFilename("private", "proctor-snapshots", filename);
+}
+/** Limio Vấn đáp: tài liệu nguồn để sinh dàn. `private`, chỉ người soạn đề đọc. */
+export function vanDapMaterialKey(date: Date, filename: string): StorageKey {
+  return dateSharded("private", "van-dap-materials", date, filename);
+}
+export function vanDapMaterialKeyFromFilename(filename: string): StorageKey | null {
+  return dateShardedFromFilename("private", "van-dap-materials", filename);
 }
 export function oralExamMaterialKeyFromFilename(filename: string): StorageKey | null {
   return dateShardedFromFilename("private", "oral-exam-materials", filename);

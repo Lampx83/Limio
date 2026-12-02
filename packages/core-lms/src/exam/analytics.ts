@@ -54,6 +54,10 @@ export async function computeExamAnalytics(
   /** Số quan sát chốt vào lịch sử thử nghiệm (chỉ câu có nguồn từ ngân hàng). */
   trialsWritten: number;
 }> {
+  // Phiếu Khảo sát không có điểm — độ khó/độ phân biệt câu vô nghĩa (docs/tieu-chi/de-thi-khao-sat.md AC8).
+  const examPurpose = await db.exam.findUnique({ where: { id: examId }, select: { purpose: true } });
+  if (examPurpose?.purpose === "survey") return { questionsScanned: 0, statsWritten: 0, trialsWritten: 0 };
+
   // Load all submitted/graded attempts + their answers + question metadata.
   const attempts = await db.examAttempt.findMany({
     where: {
@@ -165,9 +169,8 @@ async function recordItemTrialStats(
   });
   if (fromBank.length === 0) return 0;
 
-  // Đợt thi của đề này. Một đề về lý thuyết chạy qua nhiều ca thuộc nhiều đợt;
-  // lấy đợt của ca đầu tiên là đủ cho hiện tại vì ensureDefaultRound() gom mọi
-  // ca của một đề vào cùng một đợt.
+  // Đợt của ca đầu tiên của đề, để ghi kèm lượt thử nghiệm. Ca buổi đơn không có
+  // đợt → null (cột này vốn cho phép null, không có FK).
   const session = await db.examSession.findFirst({
     where: { examId },
     select: { roundId: true },
@@ -371,8 +374,12 @@ export async function computeAllAnalytics(
   durationMs: number;
 }> {
   const t0 = Date.now();
+  // owned-practice-ok: chỉ đề có lượt thi (attempts); đề có chủ (Bài luyện) chỉ có phiên luyện, không có lượt thi.
   const exams = await db.exam.findMany({
-    where: { attempts: { some: { status: { in: ["submitted", "auto_submitted", "graded"] } } } },
+    where: {
+      attempts: { some: { status: { in: ["submitted", "auto_submitted", "graded"] } } },
+      purpose: { not: "survey" },
+    },
     select: { id: true },
   });
   let questionsWritten = 0;

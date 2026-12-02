@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEventHandler } from "react";
+import { renderMath } from "@/lib/mathRender";
 
 /**
  * Render instructor-authored HTML (richtext content) after sanitizing
@@ -14,9 +15,23 @@ import { useEffect, useState } from "react";
 export default function SafeHtml({
   html,
   className,
+  style,
+  attrs,
+  transform,
+  onClick,
 }: {
   html: string;
+  /** Uỷ quyền bấm cho nút nằm trong HTML đã dựng (vd. "Bước tiếp" của lời giải từng bước). */
+  onClick?: MouseEventHandler<HTMLDivElement>;
   className?: string;
+  style?: CSSProperties;
+  /** Thuộc tính data-* gắn lên khung (vd. data-palette của bài học). */
+  attrs?: Record<`data-${string}`, string>;
+  /**
+   * Biến đổi HTML SAU khi đã làm sạch (vd. dựng <details> cho bố cục Hỏi và
+   * đáp). Chỉ được thêm cấu trúc lành tính, không đưa thêm dữ liệu ngoài vào.
+   */
+  transform?: (sanitizedHtml: string) => string;
 }) {
   const [clean, setClean] = useState("");
 
@@ -31,16 +46,24 @@ export default function SafeHtml({
         ADD_ATTR: ["target", "rel", "style"],
         ADD_TAGS: ["mark"],
       });
-      setClean(sanitized);
+      // Dựng công thức trước, rồi mới tới transform (bố cục), để transform thấy HTML cuối cùng.
+      return renderMath(sanitized).then((withMath) => {
+        if (active) setClean(transform ? transform(withMath) : withMath);
+      });
     });
     return () => {
       active = false;
     };
+    // transform là hàm thuần ở cấp module — không cần theo dõi.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [html]);
 
   return (
     <div
       className={className}
+      style={style}
+      onClick={onClick}
+      {...attrs}
       // sanitized by DOMPurify in the effect above
       dangerouslySetInnerHTML={{ __html: clean }}
     />

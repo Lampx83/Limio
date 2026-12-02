@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Nunito } from "next/font/google";
+import { Be_Vietnam_Pro, Inter, Nunito } from "next/font/google";
 import "./globals.css";
+import "katex/dist/katex.min.css";
 import AppHeader from "@/components/AppHeader";
 import ImpersonationBanner from "@/components/ImpersonationBanner";
 import Toaster from "@/components/Toaster";
@@ -12,12 +13,18 @@ import FeedbackHub from "@/components/FeedbackHub";
 import { AiTokensPageProvider } from "@/components/AiTokensPageContext";
 import { getAiTokensPageLocked } from "@/lib/site-settings";
 import { getEnv } from "@/lib/env";
+import { headers } from "next/headers";
+import { getUiLang } from "@/lib/i18n/server";
+import { I18nProvider } from "@/lib/i18n/client";
+import SpaceFooter from "@/components/SpaceFooter";
+import { getSpaceForPath, toBrand } from "@/lib/space/resolve";
+import { themeCssFor } from "@/lib/space/theme";
 import {
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_LOCALE,
   SITE_NAME,
-  SITE_TAGLINE,
+  SITE_TITLE,
   SITE_URL,
   absoluteUrl,
   siteVerification,
@@ -38,6 +45,17 @@ const nunito = Nunito({
   variable: "--font-script",
 });
 
+// Font của slide Limio-Live (không chân, thiết kế riêng cho dấu tiếng Việt). preload: false để
+// các trang khác không phải tải; trình duyệt chỉ nạp file font khi một slide dùng đến. Tiêu đề slide cũng dùng font này ở
+// mọi giao diện: Lexend (từng dùng cho tiêu đề nền tối) vẽ sai Đ, đ, ạ, ộ ở độ đậm 800.
+const slideBody = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-bvp",
+  preload: false,
+});
+
 // Root layout chứa Footer (gọi getSiteSettings → Prisma). Force-dynamic để
 // tránh Next thử SSG mọi page và đập vào DB trong lúc build.
 export const dynamic = "force-dynamic";
@@ -48,12 +66,20 @@ export const metadata: Metadata = {
   // không render được thumbnail khi ai đó chia sẻ link khoá học.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    default: SITE_TITLE,
     // Trang con chỉ cần khai tên riêng; hậu tố thương hiệu tự gắn vào.
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  // Mã xác minh Search Console (thẻ HTML) — đọc lúc chạy, đặt trong `.env.prod`
+  // của từng máy vì mỗi domain là một property riêng. Không đặt thì không xuất thẻ.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
   keywords: [
     "Limio",
     "học trực tuyến",
@@ -75,13 +101,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: SITE_LOCALE,
     url: absoluteUrl("/"),
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [{ url: absoluteUrl(DEFAULT_OG_IMAGE), width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [absoluteUrl(DEFAULT_OG_IMAGE)],
   },
@@ -121,9 +147,15 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const aiTokensPageUnlocked = !(await getAiTokensPageLocked().catch(() => true));
+  // SPACE: trang thuộc space của trường/dự án (middleware gắn x-space-path) ⇒ đổi màu, logo, chân trang theo space.
+  const spacePath = headers().get("x-space-path");
+  const space = spacePath ? await getSpaceForPath(spacePath) : null;
+  const spaceBrand = space ? toBrand(space) : null;
+  // I18N: ngôn ngữ giao diện (cookie chọn tay > course.language của khoá đang xem > vi).
+  const uiLang = await getUiLang();
 
   return (
-    <html lang="vi" className={`${inter.variable} ${nunito.variable}`} suppressHydrationWarning>
+    <html lang={uiLang} className={`${inter.variable} ${nunito.variable} ${slideBody.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: NO_FLASH_SCRIPT }} />
       </head>
@@ -134,19 +166,20 @@ export default async function RootLayout({
             getEnv().NEXT_PUBLIC_GA_MEASUREMENT_ID_ALL,
           ]}
         />
+        {space && <style>{themeCssFor(space)}</style>}
         <Providers>
+          <I18nProvider lang={uiLang}>
           <AiTokensPageProvider unlocked={aiTokensPageUnlocked}>
           <ImpersonationBanner />
-          <div data-print-hide className="sticky top-0 z-30">
-            <AppHeader />
+          <div data-print-hide data-app-chrome className="sticky top-0 z-30">
+            <AppHeader space={spaceBrand} />
           </div>
-          <div className="flex flex-1 flex-col">{children}</div>
-          <FooterGate>
-            <Footer />
-          </FooterGate>
+          <div data-app-content className="flex flex-1 flex-col">{children}</div>
+          <FooterGate>{spaceBrand ? <SpaceFooter space={spaceBrand} /> : <Footer />}</FooterGate>
           <Toaster />
           <FeedbackHub />
           </AiTokensPageProvider>
+          </I18nProvider>
         </Providers>
       </body>
     </html>

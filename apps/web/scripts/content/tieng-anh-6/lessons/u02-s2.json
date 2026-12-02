@@ -1,0 +1,133 @@
+{
+ "unit": 2,
+ "kind": "s2",
+ "data": {
+  "intro": "Bài học hôm nay, bạn sẽ cùng Khoa và Lan nghe một cuộc trò chuyện về ngôi nhà mới của bạn Lan và học cách miêu tả vị trí của đồ đạc trong nhà. Sau đó, bạn sẽ viết một email ngắn giới thiệu ngôi nhà của mình cho bạn mới.",
+  "script": [
+   {
+    "who": "Khoa",
+    "en": "Hi Lan! How is your new flat?",
+    "vi": "Chào Lan! Căn hộ mới của cậu thế nào rồi?"
+   },
+   {
+    "who": "Lan",
+    "en": "It is great. My family lives in a town house now, but we stay in a flat for the weekend.",
+    "vi": "Nó rất tuyệt. Gia đình tớ sống trong một nhà phố, nhưng chúng tớ ở lại căn hộ vào cuối tuần này."
+   },
+   {
+    "who": "Khoa",
+    "en": "Which room do you like best?",
+    "vi": "Phòng nào cậu thích nhất?"
+   },
+   {
+    "who": "Lan",
+    "en": "I like the kitchen. There is a big table and a cooker. The sink is next to the window.",
+    "vi": "Tớ thích nhà bếp. Có một chiếc bàn lớn và một cái bếp nấu. Bồn rửa bát ở bên cạnh cửa sổ."
+   },
+   {
+    "who": "Khoa",
+    "en": "Where is your bedroom?",
+    "vi": "Phòng ngủ của cậu ở đâu?"
+   },
+   {
+    "who": "Lan",
+    "en": "It is between the hall and the bathroom. My bed is under the picture on the wall.",
+    "vi": "Nó ở giữa sảnh và phòng tắm. Giường của tớ ở dưới bức tranh trên tường."
+   },
+   {
+    "who": "Khoa",
+    "en": "That sounds strange and crazy! I love your furniture.",
+    "vi": "Nghe kỳ lạ và điên rồ quá! Tớ yêu đồ đạc của cậu."
+   },
+   {
+    "who": "Lan",
+    "en": "Thanks! The wardrobe is next to the door. Let's visit my house next month.",
+    "vi": "Cảm ơn! Tủ quần áo ở bên cạnh cửa. Chúng ta hãy đến thăm nhà tớ vào tháng sau nhé."
+   }
+  ],
+  "listen_tips": [
+   "Nghe kỹ các từ chỉ vị trí như 'next to', 'between', 'under' để xác định nơi đặt đồ vật.",
+   "Chú ý sự khác biệt giữa 'town house' (nhà phố) và 'flat' (căn hộ) trong câu chuyện.",
+   "Lắng nghe các tính từ 'strange' và 'crazy' để hiểu cảm xúc của nhân vật về ngôi nhà."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Where is the sink in Lan's kitchen?",
+    "options": [
+     "In front of the door",
+     "Next to the window",
+     "Under the table",
+     "Between the clocks"
+    ],
+    "answer": 1,
+    "why": "Trong đoạn hội thoại, Lan nói rõ: 'The sink is next to the window' (Bồn rửa bát ở bên cạnh cửa sổ)."
+   },
+   {
+    "type": "mcq",
+    "q": "What type of house does Lan's family live in?",
+    "options": [
+     "A country house",
+     "A flat",
+     "A town house",
+     "A hotel"
+    ],
+    "answer": 2,
+    "why": "Lan nói: 'My family lives in a town house now' (Gia đình tớ đang sống trong một nhà phố)."
+   },
+   {
+    "type": "tf",
+    "q": "Lan's bedroom is next to the kitchen.",
+    "answer": false,
+    "why": "Sai. Lan nói phòng ngủ của cô ấy 'between the hall and the bathroom' (ở giữa sảnh và phòng tắm), không phải cạnh nhà bếp."
+   },
+   {
+    "type": "fill",
+    "q": "The bed is ____ the picture on the wall.",
+    "answers": [
+     "under"
+    ],
+    "why": "Đúng vì Lan nói: 'My bed is under the picture' (Giường của tớ ở dưới bức tranh)."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "strange",
+      "kỳ lạ"
+     ],
+     [
+      "crazy",
+      "điên rồ"
+     ],
+     [
+      "wardrobe",
+      "tủ đựng quần áo"
+     ],
+     [
+      "cooker",
+      "bếp nấu"
+     ]
+    ],
+    "why": "Các từ này xuất hiện trong bài nghe và có nghĩa tương ứng như trên."
+   }
+  ],
+  "writing": {
+   "task": "Viết một email ngắn (60-90 từ) cho một người bạn mới (pen friend) để giới thiệu ngôi nhà của bạn. Hãy dùng các từ: 'flat' hoặc 'house', tên các phòng, và giới từ chỉ vị trí (in, on, under, next to, between) để miêu tả nơi bạn để đồ đạc yêu thích.",
+   "outline": [
+    "Chào hỏi và giới thiệu tên mình.",
+    "Nói về loại nhà mình đang sống (flat hay house).",
+    "Miêu tả một phòng bạn thích và vị trí của một món đồ trong phòng đó (dùng giới từ).",
+    "Kết thúc email với lời chào và hy vọng được gặp bạn."
+   ],
+   "model": "Hi Ben,\n\nMy name is Mai. I live in a flat with my parents and my sister. My favourite room is the kitchen. There is a big table and a dishwasher. The fridge is next to the window. My bed is in the bedroom. It is under the lamp. I love my house. Let's visit each other next month.\n\nSee you soon,\nMai",
+   "checklist": [
+    "Đã dùng đúng từ vựng về nhà và đồ đạc (flat, kitchen, fridge, etc.)?",
+    "Đã dùng ít nhất hai giới từ chỉ vị trí (next to, under, in, etc.)?",
+    "Câu văn có đúng thì hiện tại đơn và không dùng từ mới không?",
+    "Đoạn văn có đủ 4 phần: chào hỏi, giới thiệu nhà, miêu tả, kết thúc?"
+   ]
+  }
+ },
+ "unresolved": []
+}

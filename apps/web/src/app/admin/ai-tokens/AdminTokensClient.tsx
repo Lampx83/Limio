@@ -9,6 +9,8 @@ interface Row {
   id: string;
   code: string;
   status: string;
+  /** "bank_transfer" | "sepay_pg" (docs/tieu-chi/mua-token-ai-sepay.md, AC4). */
+  provider: string;
   tokens: number;
   priceVnd: number;
   packageName: string;
@@ -18,8 +20,14 @@ interface Row {
 }
 
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")}đ`;
+const PROVIDER_LABEL: Record<string, string> = {
+  bank_transfer: "Chuyển khoản",
+  sepay_pg: "SePay",
+};
 const TABS = [
   { key: "pending", label: "Chờ xác nhận" },
+  // Đơn SePay bỏ dở hoặc chờ IPN; xác nhận tay khi tiền đã về mà IPN lỗi.
+  { key: "gateway_pending", label: "SePay chưa thanh toán" },
   { key: "paid", label: "Đã cộng" },
   { key: "cancelled", label: "Đã huỷ" },
   { key: "all", label: "Tất cả" },
@@ -129,6 +137,7 @@ export default function AdminTokensClient({
                 <th className="px-3 py-2">Mã</th>
                 <th className="px-3 py-2">Người mua</th>
                 <th className="px-3 py-2">Gói</th>
+                <th className="px-3 py-2">Hình thức</th>
                 <th className="px-3 py-2 text-right">Số tiền</th>
                 <th className="px-3 py-2 text-right">Token</th>
                 <th className="px-3 py-2" />
@@ -143,6 +152,7 @@ export default function AdminTokensClient({
                     <p className="text-caption">{o.email}</p>
                   </td>
                   <td className="px-3 py-2">{o.packageName}</td>
+                  <td className="px-3 py-2">{PROVIDER_LABEL[o.provider] ?? o.provider}</td>
                   <td className="px-3 py-2 text-right font-semibold">
                     {vnd(o.priceVnd)}
                   </td>

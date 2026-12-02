@@ -6,6 +6,8 @@ import dynamic from "next/dynamic";
 import { Check, Copy } from "lucide-react";
 import { apiUrl, shareUrl } from "@/lib/apiUrl";
 import { copyText } from "@/lib/clipboard";
+import { describePlanLimit, ORAL_OWNER_NO_TOKENS_TEACHER_TEXT } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 import QrZoom from "@/components/ui/QrZoom";
 
 const QRCode = dynamic(
@@ -72,7 +74,17 @@ export default function OralSessionControl({
     const data = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok) {
-      setError(typeof data?.error === "string" ? data.error : "Không thực hiện được.");
+      setError(
+        data?.error === "legacy_oral_disabled"
+          ? "Vấn đáp AI bản này đã ngừng mở buổi mới. Đóng buổi và xem kết quả cũ vẫn được."
+          : data?.error === "oral_owner_no_tokens"
+            ? ORAL_OWNER_NO_TOKENS_TEACHER_TEXT
+          : data?.error === "plan_limit_reached" && data?.details
+            ? describePlanLimit(data.details)
+            : typeof data?.error === "string"
+            ? data.error
+            : "Không thực hiện được.",
+      );
       if (Array.isArray(data?.details?.errors)) setDetails(data.details.errors);
       return;
     }
@@ -159,6 +171,10 @@ export default function OralSessionControl({
             </button>
           )}
         </div>
+        <p className="mt-1 text-caption text-faint">
+          Chỉ áp dụng cho các lượt bắt đầu sau khi lưu; lần mở sau vẫn nhớ số này. Nếu phần mô tả
+          đề có ghi số phút, nhớ cho khớp.
+        </p>
         {!sessionOpen && attemptCount > 0 && (
           <p className="mt-1 text-caption text-faint">
             Mở lại nếu còn học viên chưa thi kịp — mã tham gia cũ vẫn dùng lại
@@ -189,7 +205,7 @@ export default function OralSessionControl({
             </button>
           </div>
           <div className="flex flex-col items-center gap-1">
-            <QrZoom url={joinUrl!} title="Quét mã để vào phiên vấn đáp">
+            <QrZoom url={joinUrl!} title="Quét mã để vào phiên vấn đáp" code={joinCode ?? undefined} copyable>
               <div className="rounded-lg border border-default bg-white p-1.5">
                 <QRCode value={joinUrl!} size={96} level="M" />
               </div>
@@ -203,7 +219,7 @@ export default function OralSessionControl({
 
       {error && (
         <div className="max-w-md rounded border border-red-300 bg-red-50 p-3 text-xs text-red-800">
-          <p className="font-medium">Không thực hiện được: {error}</p>
+          <p className="font-medium">Không thực hiện được: <PlanErrorText text={error} /></p>
           {details && details.length > 0 && (
             <ul className="mt-1 list-inside list-disc">
               {details.map((d, i) => (

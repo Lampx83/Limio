@@ -1,12 +1,24 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { assertCanEditExam, CourseAuthzError, getRoomScope } from "@feedbackme/core-lms";
+import {
+  assertCanEditExam,
+  CourseAuthzError,
+  getRoomScope,
+  listExamAiSuggestions,
+  rubricOfConfig,
+  type ExamAiSuggestionView,
+} from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import GradeForm from "./GradeForm";
-import DeleteOralAttemptButton from "@/components/exam/DeleteOralAttemptButton";
+import EssayRubric, { essayRubricOf } from "./EssayRubric";
+import OralAttemptsList from "./OralAttemptsList";
 import OralRubricEditor from "./OralRubricEditor";
+import OralAiBatchPanel from "./OralAiBatchPanel";
 import RegradeAllButton from "./RegradeAllButton";
+import EssayRubricPanel from "./EssayRubricPanel";
+import EssayAiBatchPanel from "./EssayAiBatchPanel";
+import EssayApplyCheckbox from "./EssayApplyCheckbox";
 import SafeHtml from "@/components/SafeHtml";
 import { plainToRichHtml } from "@/lib/richText";
 import { formatDateTime } from "@/lib/datetime";
@@ -17,8 +29,10 @@ export const dynamic = "force-dynamic";
 
 export default async function GradingInboxPage({
   params,
+  searchParams,
 }: {
   params: { id: string; examId: string };
+  searchParams?: { cau?: string; deXuat?: string };
 }) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -89,14 +103,6 @@ export default async function GradingInboxPage({
             >
               Xuất điểm (Excel)
             </a>
-            {attempts.length > 0 && (
-              <a
-                href={apiUrl(`/api/exams/${exam.id}/oral-export/pdf-batch`)}
-                className="rounded border border-default px-3 py-1.5 text-xs font-medium hover:bg-slate-50"
-              >
-                Xuất tất cả PDF (.zip)
-              </a>
-            )}
           </div>
         </div>
 
@@ -104,50 +110,26 @@ export default async function GradingInboxPage({
           <OralRubricEditor examId={exam.id} initialRubric={exam.oralRubricText ?? ""} />
         </div>
 
+        {attempts.length > 0 && <OralAiBatchPanel examId={exam.id} />}
+
         {attempts.length === 0 ? (
           <p className="mt-6 rounded border border-dashed border-default px-4 py-6 text-center text-sm text-faint">
             Chưa có lượt vấn đáp nào kết thúc.
           </p>
         ) : (
-          <ul className="mt-6 space-y-2">
-            {attempts.map((a) => {
-              const ev = a.oralEvaluation;
-              const graded = a.status === "graded";
-              const studentLabel = a.user?.displayName ?? a.user?.email ?? "Sinh viên";
-              return (
-                <li
-                  key={a.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-default bg-white p-4 hover:border-brand-400"
-                >
-                  <Link
-                    href={`/instructor/courses/${courseSegment}/exams/${exam.id}/grading/${a.id}`}
-                    className="min-w-0 flex-1"
-                  >
-                    <p className="text-sm font-medium">{studentLabel}</p>
-                    <p className="text-caption text-faint">
-                      {a.user?.email}
-                      {a.submittedAt && ` · Nộp ${formatDateTime(a.submittedAt)}`}
-                    </p>
-                  </Link>
-                  <div className="flex items-center gap-2">
-                    {ev?.aiSuggestedScore !== null && ev?.aiSuggestedScore !== undefined && !graded && (
-                      <span className="text-caption text-faint">
-                        AI gợi ý: {ev.aiSuggestedScore}
-                      </span>
-                    )}
-                    {graded ? (
-                      <StatusBadge tone="success">
-                        Đã chấm — {ev?.instructorScore}/100
-                      </StatusBadge>
-                    ) : (
-                      <StatusBadge tone="warning">Chờ chấm</StatusBadge>
-                    )}
-                    <DeleteOralAttemptButton attemptId={a.id} studentLabel={studentLabel} />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <OralAttemptsList
+            examId={exam.id}
+            gradingPath={`/instructor/courses/${courseSegment}/exams/${exam.id}/grading`}
+            attempts={attempts.map((a) => ({
+              id: a.id,
+              studentLabel: a.user?.displayName ?? a.user?.email ?? "Sinh viên",
+              email: a.user?.email ?? null,
+              submittedAtLabel: a.submittedAt ? formatDateTime(a.submittedAt) : null,
+              graded: a.status === "graded",
+              aiSuggestedScore: a.oralEvaluation?.aiSuggestedScore ?? null,
+              instructorScore: a.oralEvaluation?.instructorScore ?? null,
+            }))}
+          />
         )}
       </main>
     );
@@ -173,8 +155,28 @@ export default async function GradingInboxPage({
     candidateIdFilter = { in: cands.map((c) => c.id) };
   }
 
+  // Rubric + chấm AI hàng loạt chỉ cho người SỬA được đề (người chấm theo phòng, trợ giảng chỉ chấm tay).
+  let canEdit = false;
+  try {
+    await assertCanEditExam(session.user.id, exam);
+    canEdit = true;
+  } catch (e) {
+    if (!(e instanceof CourseAuthzError)) throw e;
+  }
+  const essayQuestions = canEdit
+    ? await prisma.examQuestion.findMany({
+        where: { examId: exam.id, type: "essay" },
+        orderBy: { orderInExam: "asc" },
+        select: { id: true, prompt: true, points: true, config: true },
+      })
+    : [];
+  const questionLabel = new Map(essayQuestions.map((q, i) => [q.id, `Câu tự luận ${i + 1}`]));
+  const filterQuestionId =
+    searchParams?.cau && essayQuestions.some((q) => q.id === searchParams.cau) ? searchParams.cau : null;
+  const onlyWithSuggestion = canEdit && searchParams?.deXuat === "1";
+
   // Pending (essay/short awaiting manual grade).
-  const pending = await prisma.examAnswer.findMany({
+  const pendingAll = await prisma.examAnswer.findMany({
     where: {
       needsGrading: true,
       attempt: {
@@ -182,10 +184,26 @@ export default async function GradingInboxPage({
         ...(candidateIdFilter ? { candidateId: candidateIdFilter } : {}),
       },
       question: { type: { in: ["essay", "short_answer"] } },
+      ...(filterQuestionId ? { questionId: filterQuestionId } : {}),
     },
     orderBy: [{ attempt: { submittedAt: "asc" } }, { updatedAt: "asc" }],
     select: pendingShape,
   });
+  // Đề xuất AI đã lưu (chấm hàng loạt hoặc nút "Gợi ý chấm" lần trước).
+  const suggestions: Map<string, ExamAiSuggestionView> = canEdit
+    ? await listExamAiSuggestions(
+        session.user.id,
+        exam.id,
+        pendingAll.map((a) => a.id),
+      )
+    : new Map();
+  const pending = onlyWithSuggestion ? pendingAll.filter((a) => suggestions.has(a.id)) : pendingAll;
+  const readyAnswerIds = pending
+    .filter((a) => {
+      const sg = suggestions.get(a.id);
+      return !!sg && !sg.stale;
+    })
+    .map((a) => a.id);
 
   // Graded — essay/short with a manualScore. Lets the instructor regrade.
   const graded = await prisma.examAnswer.findMany({
@@ -223,10 +241,37 @@ export default async function GradingInboxPage({
         <RegradeAllButton examId={exam.id} />
       </div>
 
+      {canEdit && essayQuestions.length > 0 && (
+        <>
+          <EssayRubricPanel
+            questions={essayQuestions.map((q) => ({
+              id: q.id,
+              label: questionLabel.get(q.id) ?? "Câu tự luận",
+              promptExcerpt: excerpt(q.prompt),
+              points: q.points,
+              rubric: rubricOfConfig(q.config),
+            }))}
+          />
+          <EssayAiBatchPanel
+            examId={exam.id}
+            questions={essayQuestions.map((q) => ({ id: q.id, label: questionLabel.get(q.id) ?? "Câu tự luận" }))}
+            readyAnswerIds={readyAnswerIds}
+          />
+        </>
+      )}
+
       <section className="mt-6">
         <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-faint">
           Chờ chấm ({pending.length})
         </h2>
+        {canEdit && essayQuestions.length > 0 && (
+          <PendingFilters
+            basePath={`/instructor/courses/${courseSegment}/exams/${exam.id}/grading`}
+            questions={essayQuestions.map((q) => ({ id: q.id, label: questionLabel.get(q.id) ?? "Câu tự luận" }))}
+            questionId={filterQuestionId}
+            onlyWithSuggestion={onlyWithSuggestion}
+          />
+        )}
         {pending.length === 0 ? (
           <p className="rounded border border-dashed border-default px-4 py-6 text-center text-sm text-faint">
             Không có bài nào đang chờ chấm.
@@ -235,7 +280,7 @@ export default async function GradingInboxPage({
           <ul className="space-y-3">
             {pending.map((a) => (
               <li key={a.id}>
-                <AnswerCard item={a} initialEditing />
+                <AnswerCard item={a} initialEditing suggestion={suggestions.get(a.id) ?? null} />
               </li>
             ))}
           </ul>
@@ -287,7 +332,7 @@ const pendingShape = {
     },
   },
   question: {
-    select: { type: true, prompt: true, points: true },
+    select: { type: true, prompt: true, points: true, config: true },
   },
 } as const;
 
@@ -306,7 +351,7 @@ type AnswerItem = {
     user: { id: string; displayName: string; email: string } | null;
     candidate: { displayName: string; metadata: unknown } | null;
   };
-  question: { type: string; prompt: string; points: number };
+  question: { type: string; prompt: string; points: number; config: unknown };
 };
 
 /** Pull a string field out of the candidate's free-form metadata JSON. */
@@ -322,14 +367,17 @@ function metaStr(metadata: unknown, key: string): string {
 function AnswerCard({
   item,
   initialEditing,
+  suggestion,
 }: {
   item: AnswerItem;
   initialEditing?: boolean;
+  suggestion?: ExamAiSuggestionView | null;
 }) {
   const text =
     typeof item.answerJson === "object" && item.answerJson !== null && "text" in item.answerJson
       ? String((item.answerJson as { text: unknown }).text ?? "")
       : "";
+  const rubric = essayRubricOf(item.question.type, item.question.config);
   const meta = item.attempt.candidate?.metadata;
   const name =
     item.attempt.user?.displayName ??
@@ -369,18 +417,82 @@ function AnswerCard({
         html={plainToRichHtml(item.question.prompt)}
         className="prose prose-sm mb-3 max-w-none rounded bg-slate-50 px-3 py-2 dark:prose-invert"
       />
+      <EssayRubric rubric={rubric} />
       <p className="mb-1 text-sm font-medium">Bài làm:</p>
       <p className="mb-3 whitespace-pre-wrap rounded border border-default px-3 py-2 text-sm">
         {text || <em className="text-faint">(học viên không trả lời)</em>}
       </p>
+      {suggestion && item.manualScore === null && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded border border-violet-200 bg-violet-50 px-3 py-2 text-xs text-violet-900">
+          <span>
+            AI đề xuất <b>{suggestion.suggestedScore}</b>/{item.question.points} điểm
+            {suggestion.stale && " · chấm theo rubric cũ (rubric đã sửa — nên chấm lại)"}
+            {!suggestion.hadRubric && !suggestion.stale && " · chấm khi chưa có rubric"}
+          </span>
+          {!suggestion.stale && <EssayApplyCheckbox answerId={item.id} />}
+        </div>
+      )}
+      {/* key theo đề xuất: GradeForm giữ điểm/phản hồi trong state, nên khi lô AI chạy xong và trang tự làm mới thì
+          phải dựng lại form để điền sẵn đề xuất mới (không thì ô điểm vẫn 0 dù thẻ đã hiện "AI đề xuất"). */}
       <GradeForm
+        key={`${item.id}:${suggestion && item.manualScore === null ? `${suggestion.updatedAt.getTime()}:${suggestion.stale ? "stale" : "fresh"}` : "none"}`}
         answerId={item.id}
         maxScore={item.question.points}
         initialScore={item.manualScore}
         initialComment={item.comment ?? ""}
         defaultOpen={initialEditing && item.manualScore === null}
         graded={item.manualScore !== null}
+        aiSuggestion={
+          suggestion && item.manualScore === null
+            ? { score: suggestion.suggestedScore, reasoning: suggestion.reasoning, stale: suggestion.stale }
+            : null
+        }
       />
     </div>
+  );
+}
+
+/** Đoạn đầu của đề bài (bỏ thẻ HTML) để nhận ra câu nào trong khối rubric. */
+function excerpt(prompt: string, max = 140): string {
+  const t = prompt.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return t.length > max ? `${t.slice(0, max)}…` : t;
+}
+
+/** Bộ lọc danh sách chờ chấm: theo câu và "chỉ bài có đề xuất AI". Là liên kết thường (lọc ở máy chủ). */
+function PendingFilters({
+  basePath,
+  questions,
+  questionId,
+  onlyWithSuggestion,
+}: {
+  basePath: string;
+  questions: { id: string; label: string }[];
+  questionId: string | null;
+  onlyWithSuggestion: boolean;
+}) {
+  const href = (cau: string | null, deXuat: boolean) => {
+    const qs = new URLSearchParams();
+    if (cau) qs.set("cau", cau);
+    if (deXuat) qs.set("deXuat", "1");
+    const q = qs.toString();
+    return q ? `${basePath}?${q}` : basePath;
+  };
+  const chip = (active: boolean) =>
+    `rounded-full border px-3 py-1 text-xs ${active ? "border-violet-500 bg-violet-50 font-medium text-violet-900" : "border-default hover:bg-slate-50"}`;
+  return (
+    <nav className="mb-3 flex flex-wrap items-center gap-2" aria-label="Lọc bài chờ chấm">
+      <Link href={href(null, onlyWithSuggestion)} className={chip(!questionId)}>
+        Tất cả câu
+      </Link>
+      {questions.map((q) => (
+        <Link key={q.id} href={href(q.id, onlyWithSuggestion)} className={chip(questionId === q.id)}>
+          {q.label}
+        </Link>
+      ))}
+      <span className="mx-1 text-faint">|</span>
+      <Link href={href(questionId, !onlyWithSuggestion)} className={chip(onlyWithSuggestion)}>
+        Chỉ bài có đề xuất AI
+      </Link>
+    </nav>
   );
 }

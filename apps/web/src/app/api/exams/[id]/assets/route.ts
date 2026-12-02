@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
@@ -8,6 +9,7 @@ import {
   ExamError,
   IMAGE_MAX_BYTES,
   IMAGE_MIME_TYPES,
+  listAudioTranscriptFlags,
 } from "@feedbackme/core-lms";
 import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
@@ -85,6 +87,8 @@ export async function POST(
   const now = new Date();
   const filename = `${examId}-${now.getTime()}-${randomBytes(8).toString("hex")}.${ext}`;
   const key = examAssetKey(now, filename);
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const buf = Buffer.from(await file.arrayBuffer());
   const storage = storageFor(key);
   await storage.put(key.key, buf, file.type);
@@ -113,6 +117,21 @@ export async function POST(
     );
   } catch (e) {
     await storage.delete(key.key).catch(() => undefined);
+    if (e instanceof ExamError) {
+      const mapped = mapKnownError(e);
+      if (mapped) return mapped;
+    }
+    throw e;
+  }
+}
+
+/** Các audio của đề đã có transcript (tên tệp → có/không), cho nhãn "Có transcript" trên thẻ audio trong trình soạn. */
+export async function GET(_req: Request, { params }: { params: { id: string } }) {
+  const userId = await requireUserId();
+  if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  try {
+    return NextResponse.json({ transcripts: await listAudioTranscriptFlags(userId, params.id) });
+  } catch (e) {
     if (e instanceof ExamError) {
       const mapped = mapKnownError(e);
       if (mapped) return mapped;

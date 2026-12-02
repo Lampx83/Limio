@@ -5,6 +5,7 @@ import {
   InstructorApplicationError,
 } from "@feedbackme/core-lms";
 import { requireAdmin } from "@/lib/session";
+import { mapKnownError } from "@/lib/apiHelpers";
 
 // Duyệt / từ chối một đơn xin làm giáo viên. Chỉ admin nền tảng.
 export async function POST(req: Request, { params }: { params: { id: string } }) {
@@ -36,6 +37,8 @@ export async function POST(req: Request, { params }: { params: { id: string } })
         e.code === "not_found" ? 404 : e.code === "already_reviewed" ? 409 : 400;
       return NextResponse.json({ error: e.code }, { status });
     }
+    const mapped = mapKnownError(e);
+    if (mapped) return mapped;
     throw e;
   }
 }

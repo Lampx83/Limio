@@ -1,0 +1,330 @@
+{
+ "unit": 4,
+ "kind": "p2",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại cách dùng tính từ so sánh hơn và các từ chỉ địa điểm trong khu phố. Bạn sẽ thực hành viết câu so sánh, sắp xếp từ và trả lời câu hỏi về nơi chốn.",
+  "tips": [
+   "Tính từ ngắn thêm -er + than",
+   "Tính từ dài dùng more ... than",
+   "Từ chỉ nơi chốn: next to, between, in front of",
+   "Câu mệnh lệnh: go straight, turn left",
+   "Từ chỉ tần suất: usually, often, never"
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Chọn từ đúng để hoàn thành câu",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "The park is ______ than the library.",
+      "options": [
+       "quiet",
+       "quieter",
+       "more quiet",
+       "quietest"
+      ],
+      "answer": 1,
+      "why": "Tính từ 'quiet' có 2 âm tiết, ta thêm -er để tạo so sánh hơn.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "My house is ______ than your house.",
+      "options": [
+       "big",
+       "bigger",
+       "more big",
+       "biggest"
+      ],
+      "answer": 1,
+      "why": "Tính từ 'big' là tính từ ngắn, ta nhân đôi chữ 'g' rồi thêm -er.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "The beach is ______ than the city.",
+      "options": [
+       "beautiful",
+       "beautifuler",
+       "more beautiful",
+       "beautifuller"
+      ],
+      "answer": 2,
+      "why": "Tính từ 'beautiful' có 3 âm tiết, ta dùng 'more' trước tính từ.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "This road is ______ than that road.",
+      "options": [
+       "narrow",
+       "narrower",
+       "more narrow",
+       "narrowest"
+      ],
+      "answer": 1,
+      "why": "Tính từ 'narrow' là tính từ ngắn, ta thêm -er để so sánh.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "The supermarket is ______ than the shop.",
+      "options": [
+       "expensive",
+       "expensiver",
+       "more expensive",
+       "expensiveer"
+      ],
+      "answer": 2,
+      "why": "Tính từ 'expensive' có 3 âm tiết, ta dùng cấu trúc 'more + tính từ'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Chia động từ hoặc điền từ đúng",
+    "items": [
+     {
+      "type": "fill",
+      "q": "The gym is (busy) ______ than the park.",
+      "hint": "b _ _ _ _ _ _",
+      "answers": [
+       "busier"
+      ],
+      "why": "'Busy' là tính từ ngắn kết thúc bằng y, ta đổi y thành i rồi thêm -er.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "The street is (wide) ______ than the road.",
+      "hint": "w _ _ _ _ _ _",
+      "answers": [
+       "wider"
+      ],
+      "why": "'Wide' là tính từ ngắn, ta thêm -r để tạo so sánh hơn.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "The cafe is (good) ______ than the restaurant.",
+      "hint": "b _ _ _ _ _",
+      "answers": [
+       "better"
+      ],
+      "why": "'Good' là tính từ bất quy tắc, so sánh hơn là 'better'.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "The town is (bad) ______ than the village.",
+      "hint": "w _ _ _ _ _",
+      "answers": [
+       "worse"
+      ],
+      "why": "'Bad' là tính từ bất quy tắc, so sánh hơn là 'worse'.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Viết lại câu theo yêu cầu",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make it negative: The library is near the school.",
+      "answers": [
+       "The library is not near the school.",
+       "The library isn't near the school."
+      ],
+      "why": "Thêm 'not' sau động từ 'to be' để tạo câu phủ định.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "Make it a question: The park is busy.",
+      "answers": [
+       "Is the park busy?"
+      ],
+      "why": "Đảo động từ 'to be' lên đầu câu để tạo câu hỏi Yes/No.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "Make it comparative: The square is big.",
+      "answers": [
+       "The square is bigger than the park.",
+       "The square is bigger than the street."
+      ],
+      "why": "Thêm 'than' và biến tính từ 'big' thành 'bigger' để so sánh.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it possessive: This is Phong's book.",
+      "answers": [
+       "This is Phong's book."
+      ],
+      "why": "Thêm 's' vào sau tên riêng để chỉ sự sở hữu.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Sắp xếp từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "The",
+       "cathedral",
+       "is",
+       "taller",
+       "than",
+       "the",
+       "pagoda"
+      ],
+      "why": "Sắp xếp theo cấu trúc: Chủ ngữ + to be + tính từ so sánh hơn + than + đối tượng.",
+      "level": 2,
+      "alts": [
+       [
+        "The",
+        "pagoda",
+        "is",
+        "taller",
+        "than",
+        "the",
+        "cathedral"
+       ]
+      ]
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "The",
+       "busy",
+       "street",
+       "is",
+       "narrower",
+       "than",
+       "the",
+       "road"
+      ],
+      "why": "Cấu trúc so sánh hơn cho tính từ ngắn (narrow): thêm đuôi -er rồi thêm 'than'.",
+      "level": 3,
+      "alts": [
+       [
+        "The",
+        "road",
+        "is",
+        "narrower",
+        "than",
+        "the",
+        "busy",
+        "street"
+       ]
+      ]
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "This",
+       "square",
+       "is",
+       "more",
+       "crowded",
+       "than",
+       "that",
+       "one"
+      ],
+      "why": "Cấu trúc so sánh hơn cho tính từ dài (crowded): dùng 'more' đứng trước tính từ rồi thêm 'than'.",
+      "level": 3,
+      "alts": [
+       [
+        "That",
+        "one",
+        "is",
+        "more",
+        "crowded",
+        "than",
+        "this",
+        "square"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Chọn từ chỉ nơi chốn hoặc trạng từ đúng",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "The bank is ______ the post office and the shop.",
+      "options": [
+       "next to",
+       "between",
+       "in front of",
+       "behind"
+      ],
+      "answer": 1,
+      "why": "Dùng 'between' khi có hai đối tượng ở hai bên (A và B).",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "______ you usually go to the park?",
+      "options": [
+       "Do",
+       "Does",
+       "Is",
+       "Are"
+      ],
+      "answer": 0,
+      "why": "Chủ ngữ 'you' đi với trợ động từ 'Do' trong câu hỏi.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "The railway station is ______ the town centre.",
+      "options": [
+       "in",
+       "on",
+       "under",
+       "between"
+      ],
+      "answer": 0,
+      "why": "Dùng 'in' để chỉ vị trí nằm bên trong một khu vực lớn như 'town centre'.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "______ the road carefully.",
+      "options": [
+       "Cross",
+       "Turn",
+       "Go",
+       "Walk"
+      ],
+      "answer": 0,
+      "why": "Động từ 'cross' có nghĩa là đi ngang qua một con đường.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "The street is ______ and crowded.",
+      "options": [
+       "quiet",
+       "peaceful",
+       "busy",
+       "narrow"
+      ],
+      "answer": 2,
+      "why": "'Busy' (nhộn nhịp) phù hợp với 'crowded' (đông đúc) để tả đường phố.",
+      "level": 2
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ câu sắp xếp có hơn một thứ tự đúng | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}

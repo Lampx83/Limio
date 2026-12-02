@@ -2,11 +2,12 @@ import { prisma, type PrismaClient } from "@feedbackme/db";
 import type { RevealPolicy } from "./reveal-policy";
 import { assertCanEditExam } from "../courses/authz";
 import { generateOpenCode } from "./code-access";
-import { ensureDefaultRound, ensureDefaultRoomForSession } from "./exam-rooms";
+import { ensureDefaultRoomForSession } from "./exam-rooms";
 import { isSessionOpen } from "./session-window";
 import { ExamError } from "./types";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { courseIdOf, emitOrganizeEvent } from "./organize-events";
+import { clampSessionCap, getPlanLimit } from "../plans/quota";
 
 /**
  * "Mở buổi thi" — gộp mọi thứ cần để một bài kiểm tra sẵn sàng cho học sinh vào
@@ -45,6 +46,11 @@ async function shareExamLinkImpl(
      * Bỏ trống = theo gói đề.
      */
     purpose?: "assessment" | "field_test";
+    /**
+     * Đề Khảo sát: ca này là lần đo trước hay sau (quyết định phần nào hiện).
+     * Bỏ trống/null = không phân lần. Bị bỏ qua với đề không phải Khảo sát.
+     */
+    surveyPhase?: "pre" | "post" | null;
   } = {},
   db: PrismaClient = prisma,
 ): Promise<{
@@ -94,6 +100,15 @@ async function shareExamLinkImpl(
       message: "Giờ mở phải trước giờ đóng.",
     });
   }
+  // Đề Khảo sát (docs/tieu-chi/de-thi-khao-sat.md): ca luôn mang mục đích của đề và
+  // không bao giờ hiện đáp án/điểm; đề thường không có lần đo.
+  const isSurvey = exam.purpose === "survey";
+  if (isSurvey) {
+    opts = { ...opts, purpose: undefined, revealAnswers: "never" };
+  } else {
+    opts = { ...opts, surveyPhase: null };
+  }
+  const surveyPhase = isSurvey ? (opts.surveyPhase ?? null) : null;
   if (exam._count.questions === 0) {
     throw new ExamError("validation_failed", {
       reason: "no_questions",
@@ -125,6 +140,7 @@ async function shareExamLinkImpl(
       timingMode: true,
       status: true,
       purpose: true,
+      surveyPhase: true,
     },
     // Mới nhất trước: nếu có nhiều ca còn mở thì ca vừa tạo mới là ca giáo
     // viên đang nói tới.
@@ -140,7 +156,9 @@ async function shareExamLinkImpl(
         // Cùng lý do: buổi đang mở kiểu thi thật thì không được lặng lẽ biến
         // thành đợt thử nghiệm chỉ vì lần này bấm Mở từ trang thử nghiệm.
         // Khác mục đích ⇒ đó là buổi khác, mở buổi mới.
-        (s.purpose ?? exam.purpose) === (opts.purpose ?? exam.purpose),
+        (s.purpose ?? exam.purpose) === (opts.purpose ?? exam.purpose) &&
+        // Khảo sát: lần trước và lần sau là hai ca khác nhau (mỗi ca một lượt/người).
+        (s.surveyPhase ?? null) === surveyPhase,
     ) ?? null;
 
   const published = exam.status !== "published";
@@ -167,6 +185,7 @@ async function shareExamLinkImpl(
         durationOverrideMin: opts.durationMin ?? null,
         revealAnswers: opts.revealAnswers ?? null,
         purpose: opts.purpose ?? null,
+        surveyPhase,
       },
     });
     return {
@@ -178,8 +197,10 @@ async function shareExamLinkImpl(
     };
   }
 
-  const roundId = await ensureDefaultRound(examId, db);
+  // Link thi nhanh là BUỔI ĐƠN: không thuộc đợt nào, kể cả khi đề đang nằm trong
+  // một kỳ thi chính thức — nên không bao giờ bị nhét vào đợt của giáo viên.
   const manual = wantManual;
+  const planCap = await getPlanLimit(actorUserId, "exam.session.max_candidates", db);
 
   // 31^6 ≈ 887 triệu tổ hợp nên đụng mã gần như không xảy ra, nhưng vẫn thử lại.
   for (let i = 0; i < 5; i++) {
@@ -188,7 +209,6 @@ async function shareExamLinkImpl(
       const s = await db.examSession.create({
         data: {
           examId,
-          roundId,
           accessMode: "open_code",
           openCode: code,
           timingMode: manual ? "manual" : "scheduled",
@@ -201,8 +221,11 @@ async function shareExamLinkImpl(
           // hỗ trợ). Exam.durationMin chỉ còn là giá trị mặc định.
           durationOverrideMin: opts.durationMin ?? null,
           scale: opts.scale ?? "simple",
+          createdById: actorUserId,
+          maxCandidates: clampSessionCap(undefined, planCap),
           revealAnswers: opts.revealAnswers ?? null,
           purpose: opts.purpose ?? null,
+          surveyPhase,
         },
         select: { id: true },
       });

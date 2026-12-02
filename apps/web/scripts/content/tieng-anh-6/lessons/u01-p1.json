@@ -1,0 +1,279 @@
+{
+ "unit": 1,
+ "kind": "p1",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại từ vựng về trường học và các hoạt động trong Unit 1, đồng thời luyện tập phát âm /ɑː/ và /ʌ/ cũng như thì hiện tại đơn.",
+  "box": [
+   "smart",
+   "compass",
+   "calculator",
+   "art",
+   "classmate",
+   "share",
+   "interview",
+   "knock",
+   "boarding",
+   "international"
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Điền từ còn thiếu (đã cho chữ cái đầu)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "I ____ my pencils with my classmate. (dùng chung)",
+      "hint": "s _ _ _ _",
+      "answers": [
+       "share"
+      ],
+      "why": "'Share' nghĩa là dùng chung, chia sẻ.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "We use a ____ to do maths. (máy tính bỏ túi)",
+      "hint": "c _ _ _ _ _ _ _ _ _",
+      "answers": [
+       "calculator"
+      ],
+      "why": "'Calculator' là máy tính bỏ túi, dùng để làm toán.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "Ben sits next to me in class. He is my ____. (bạn cùng lớp)",
+      "hint": "c _ _ _ _ _ _ _ _",
+      "answers": [
+       "classmate"
+      ],
+      "why": "'Classmate' nghĩa là bạn cùng lớp.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "We use a ____ to draw circles. (dụng cụ vẽ hình tròn)",
+      "hint": "c _ _ _ _ _ _",
+      "answers": [
+       "compass"
+      ],
+      "why": "'Compass' là cái com-pa, dụng cụ dùng để vẽ hình tròn.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "I like painting, so my favourite subject is ____. (môn mỹ thuật)",
+      "hint": "a _ _",
+      "answers": [
+       "art"
+      ],
+      "why": "'Art' là môn mỹ thuật; từ có 3 chữ cái và bắt đầu bằng a.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Ghép từ với định nghĩa",
+    "items": [
+     {
+      "type": "match",
+      "pairs": [
+       [
+        "to give some of your things to a friend",
+        "share"
+       ],
+       [
+        "to hit a door with your hand",
+        "knock"
+       ],
+       [
+        "a school where students live and study",
+        "boarding school"
+       ],
+       [
+        "a talk where you ask a person questions",
+        "interview"
+       ],
+       [
+        "a school with students from many countries",
+        "international school"
+       ]
+      ],
+      "why": "Đọc kỹ từng định nghĩa rồi nối với từ hoặc cụm từ có nghĩa tương ứng.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Chọn từ đúng nhất",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Lucy and Ben ____ their pencils with each other.",
+      "options": [
+       "play",
+       "share",
+       "do",
+       "have"
+      ],
+      "answer": 1,
+      "why": "Chúng ta dùng động từ 'share' (chia sẻ) khi nói về việc dùng chung đồ vật.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Do you ____ your homework in the evening?",
+      "options": [
+       "do",
+       "make",
+       "play",
+       "go"
+      ],
+      "answer": 0,
+      "why": "Cụm từ cố định là 'do homework' (làm bài tập về nhà).",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "We ____ football on the playground at weekends.",
+      "options": [
+       "do",
+       "play",
+       "make",
+       "go"
+      ],
+      "answer": 1,
+      "why": "Chúng ta dùng 'play' cho các môn thể thao như football.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "I ____ English every morning.",
+      "options": [
+       "play",
+       "do",
+       "study",
+       "make"
+      ],
+      "answer": 2,
+      "why": "Chúng ta dùng 'study' (học/nghiên cứu) khi nói về việc học một môn học.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "We ____ lunch at 11 a.m.",
+      "options": [
+       "play",
+       "do",
+       "have",
+       "go"
+      ],
+      "answer": 2,
+      "why": "Chúng ta dùng 'have lunch' (ăn trưa).",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Điền từ vào chỗ trống",
+    "items": [
+     {
+      "type": "fill",
+      "q": "My brother lives and studies at a ____ school.",
+      "hint": "b _ _ _ _ _ _ _",
+      "answers": [
+       "boarding"
+      ],
+      "why": "'Boarding school' là trường nội trú, nơi học sinh vừa ở vừa học.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "This is an ____ school with students from many countries.",
+      "hint": "i _ _ _ _ _ _ _ _ _ _ _",
+      "answers": [
+       "international"
+      ],
+      "why": "'International school' là trường quốc tế, nơi có học sinh từ nhiều nước.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Please ____ the door before you enter the classroom.",
+      "hint": "k _ _ _",
+      "answers": [
+       "knock"
+      ],
+      "why": "'Knock' có nghĩa là gõ cửa.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "A reporter has an ____ with Lucy: she asks Lucy many questions. (cuộc phỏng vấn)",
+      "hint": "i _ _ _ _ _ _ _",
+      "answers": [
+       "interview"
+      ],
+      "why": "'Interview' là cuộc phỏng vấn, trong đó một người hỏi người kia nhiều câu hỏi.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "Tom wears a clean, neat uniform. He looks very ____ at school.",
+      "hint": "s _ _ _ _",
+      "answers": [
+       "smart"
+      ],
+      "why": "'Smart' nghĩa là bảnh bao, gọn gàng.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Phát âm /ɑː/ và /ʌ/",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Which word has the /ɑː/ sound?",
+      "options": [
+       "lunch",
+       "smart",
+       "study",
+       "subject"
+      ],
+      "answer": 1,
+      "why": "Từ 'smart' có nguyên âm /ɑː/, các từ còn lại có /ʌ/.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which word has the /ʌ/ sound?",
+      "options": [
+       "art",
+       "class",
+       "lunch",
+       "smart"
+      ],
+      "answer": 2,
+      "why": "Từ 'lunch' có nguyên âm /ʌ/, các từ còn lại có /ɑː/.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which word does NOT have the /ʌ/ sound?",
+      "options": [
+       "lunch",
+       "study",
+       "art",
+       "subject"
+      ],
+      "answer": 2,
+      "why": "'Art' có âm /ɑː/, còn 'lunch', 'study', 'subject' đều có âm /ʌ/.",
+      "level": 3
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "Qwen soạn; Claude vá tay bài tập 1, 2 và vài câu (từ ngoài danh sách, định nghĩa lạ)."
+}

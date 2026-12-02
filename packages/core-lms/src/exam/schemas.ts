@@ -15,6 +15,16 @@ import { z } from "zod";
  */
 const explanationField = {
   explanation: z.string().trim().max(2_000).optional(),
+  /**
+   * Chú giải ĐỀ câu hỏi cho học viên ngoại ngữ: phiên âm (hiện sẵn dưới đề) và bản dịch (ẩn, bấm mới hiện). Là nội dung đề chứ không phải đáp án
+   * nên được gửi cho học viên (xem `toPublicQuestionConfig`). Dùng chung mọi loại câu vì nằm trong `explanationField`.
+   */
+  promptAid: z
+    .object({
+      reading: z.string().trim().min(1).max(1_200).optional(),
+      translation: z.string().trim().min(1).max(1_200).optional(),
+    })
+    .optional(),
 };
 
 const optionSchema = z.object({
@@ -70,8 +80,57 @@ export const ShortAnswerConfig = z.object({
 });
 
 export const EssayConfig = z.object({
+  /** Tiêu chí đánh giá: giảng viên viết điều AI cần xét khi góp ý câu trả lời. */
   rubric: z.string().max(5_000).optional(),
   minWords: z.number().int().positive().max(10_000).optional(),
+  /** Bài mẫu (Sample answer) là `explanation`; audio của bài mẫu là đường dẫn tệp trong kho đề (`/api/exam-assets/<tên>`). */
+  explanationAudio: z.string().max(500).regex(/^\/api\/exam-assets\/[A-Za-z0-9._-]+$/).optional(),
+  /** Bài luyện nhúng: cho học viên trả lời bằng giọng nói (mặc định bật). */
+  voiceAnswer: z.boolean().optional(),
+  /** Bài luyện nhúng: AI góp ý câu trả lời ngay khi học viên kiểm tra (mặc định bật). */
+  aiFeedback: z.boolean().optional(),
+  /**
+   * Hội thoại đóng vai (khoá ngoại ngữ tự học): câu mở này hiện thành hội thoại hai vai A/B; học viên chọn một vai, nghe vai kia bằng audio mẫu của
+   * từng lượt và ghi âm lượt của mình. `audio` là đường dẫn tệp trong kho đề. Kịch bản không phải đáp án nên được gửi cho học viên.
+   */
+  roleplay: z
+    .object({
+      roles: z.object({ A: z.string().max(60).optional(), B: z.string().max(60).optional() }).optional(),
+      turns: z
+        .array(
+          z.object({
+            speaker: z.enum(["A", "B"]),
+            text: z.string().min(1).max(600),
+            audio: z.string().max(500).regex(/^\/api\/exam-assets\/[A-Za-z0-9._-]+$/).optional(),
+          }),
+        )
+        .min(2)
+        .max(40),
+    })
+    .optional(),
+  /**
+   * "Thử nói tự do" với bạn ảo (chatbot đóng vai, gõ hoặc nói): tình huống, vai, lời mở đầu của bạn ảo (hiện sẵn), cụm mục tiêu gợi ý cho học viên
+   * và số lượt tối đa. Không dùng cùng `roleplay` trong một câu. Tất cả là nội dung đề, được gửi cho học viên.
+   */
+  freechat: z
+    .object({
+      scenario: z.string().min(1).max(600),
+      partnerRole: z.string().max(60).optional(),
+      learnerRole: z.string().max(60).optional(),
+      opening: z.string().min(1).max(300),
+      targets: z.array(z.string().min(1).max(120)).max(10).optional(),
+      maxTurns: z.number().int().min(4).max(12).optional(),
+      scaffold: z
+        .object({
+          ideas: z.array(z.string().min(1).max(120)).max(4).optional(),
+          frames: z.array(z.object({ en: z.string().min(1).max(120), vi: z.string().max(120).optional() })).max(8).optional(),
+          phrases: z.array(z.object({ en: z.string().min(1).max(40), vi: z.string().max(60).optional() })).max(12).optional(),
+          vocab: z.array(z.object({ en: z.string().min(1).max(40), vi: z.string().max(60).optional() })).max(12).optional(),
+          model: z.object({ text: z.string().min(1).max(700), audio: z.string().max(300).optional() }).optional(),
+        })
+        .optional(),
+    })
+    .optional(),
   ...explanationField,
 });
 
@@ -159,8 +218,94 @@ export const DragDropFillConfig = z
     message: "phải có ít nhất 1 chỗ trống thật (blankIndex khác null) — không chỉ toàn mồi nhử",
   });
 
-/** Discriminated by ExamQuestion.type. */
-export function configSchemaForType(type: string): z.ZodTypeAny {
+// ---------------------------------------------------------------------------
+// Đề Khảo sát (docs/tieu-chi/de-thi-khao-sat.md) — câu KHÔNG có đáp án đúng.
+// Cùng tên loại câu với đề thường (mcq/multi/short_answer/essay) để dùng lại
+// trình làm bài, nhưng cấu hình riêng: không isCorrect, không acceptedAnswers,
+// không rubric. `code` là "Mã câu" (tiêu đề cột khi xuất), không hiện cho học viên.
+// ---------------------------------------------------------------------------
+
+const surveyCodeField = {
+  code: z
+    .string()
+    .trim()
+    .max(20)
+    .regex(/^[\p{L}\p{N}_.-]*$/u, "Mã câu chỉ gồm chữ, số và _ . -")
+    .optional()
+    .transform((v) => (v ? v : undefined)),
+};
+
+const surveyOptionSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().trim().min(1).max(2_000),
+});
+
+const uniqueOptionIds = (c: { options: Array<{ id: string }> }) =>
+  new Set(c.options.map((o) => o.id)).size === c.options.length;
+
+export const SurveyChoiceConfig = z
+  .object({ options: z.array(surveyOptionSchema).min(2).max(10), ...surveyCodeField })
+  .refine(uniqueOptionIds, { message: "option ids must be unique" });
+
+export const SurveyTextConfig = z.object({ ...surveyCodeField });
+
+/** Thang trượt: giá trị trong [min, max], cách min một bội số của step. */
+export const SliderConfig = z
+  .object({
+    min: z.number().int().min(-1_000).max(1_000),
+    max: z.number().int().min(-1_000).max(1_000),
+    step: z.number().int().positive().max(1_000),
+    minLabel: z.string().trim().max(60).optional(),
+    maxLabel: z.string().trim().max(60).optional(),
+    ...surveyCodeField,
+  })
+  .refine((c) => c.max > c.min, { message: "max phải lớn hơn min", path: ["max"] })
+  .refine((c) => (c.max - c.min) % c.step === 0, {
+    message: "khoảng (max - min) phải chia hết cho bước",
+    path: ["step"],
+  });
+
+/** Loại câu dùng được trong đề Khảo sát. */
+export const SURVEY_QUESTION_TYPES = ["mcq", "multi", "short_answer", "essay", "slider"] as const;
+
+export function isSurveyQuestionType(type: string): boolean {
+  return (SURVEY_QUESTION_TYPES as readonly string[]).includes(type);
+}
+
+/** Mã câu của một câu khảo sát (hoặc undefined). */
+export function surveyQuestionCode(config: unknown): string | undefined {
+  const code = (config as { code?: unknown } | null)?.code;
+  return typeof code === "string" && code.trim() ? code.trim() : undefined;
+}
+
+/** Câu trả lời thang trượt có hợp lệ với cấu hình không. */
+export function isValidSliderValue(config: unknown, value: unknown): value is number {
+  const c = config as { min?: number; max?: number; step?: number } | null;
+  if (!c || typeof value !== "number" || !Number.isFinite(value)) return false;
+  const { min = 0, max = 0, step = 1 } = c;
+  return value >= min && value <= max && (value - min) % step === 0;
+}
+
+/**
+ * Discriminated by ExamQuestion.type. `opts.survey` = câu thuộc đề Khảo sát:
+ * chỉ nhận các loại trong SURVEY_QUESTION_TYPES, với cấu hình không có đáp án.
+ * Thang trượt chỉ có ở đề Khảo sát.
+ */
+export function configSchemaForType(type: string, opts: { survey?: boolean } = {}): z.ZodTypeAny {
+  if (opts.survey) {
+    switch (type) {
+      case "mcq":
+      case "multi":
+        return SurveyChoiceConfig;
+      case "short_answer":
+      case "essay":
+        return SurveyTextConfig;
+      case "slider":
+        return SliderConfig;
+      default:
+        return z.never();
+    }
+  }
   switch (type) {
     case "mcq":
       return McqConfig;

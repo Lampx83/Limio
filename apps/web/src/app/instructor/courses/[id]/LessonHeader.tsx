@@ -9,6 +9,7 @@ import { apiUrl } from "@/lib/apiUrl";
 import { plainToRichHtml } from "@/lib/richText";
 import SafeHtml from "@/components/SafeHtml";
 import LessonMetaBar from "./LessonMetaBar";
+import type { LanguageSkill } from "@feedbackme/shared-types";
 
 const RichTextEditor = dynamic(() => import("@/components/RichTextEditor"), {
   ssr: false,
@@ -42,6 +43,8 @@ export default function LessonHeader({
   modules,
   courseSlug,
   hideUntaggedWarning = false,
+  languageMode = false,
+  languageSkill = null,
   titleAside,
 }: {
   lessonId: string;
@@ -60,6 +63,8 @@ export default function LessonHeader({
   modules?: ModuleRef[];
   courseSlug?: string;
   hideUntaggedWarning?: boolean;
+  languageMode?: boolean;
+  languageSkill?: LanguageSkill | null;
   /** Góc phải hàng tiêu đề (ở trang sửa bài: công tắc Sửa/Xem trước). */
   titleAside?: React.ReactNode;
 }) {
@@ -224,6 +229,8 @@ export default function LessonHeader({
           siblingLessonIds={siblingLessonIds}
           modules={modules}
           hideUntaggedWarning={hideUntaggedWarning}
+          languageMode={languageMode}
+          languageSkill={languageSkill}
         />
         {description && (
           <SafeHtml
@@ -275,11 +282,11 @@ export default function LessonHeader({
         <div className="ml-auto flex items-center gap-1 rounded-lg p-0.5 opacity-70 transition-opacity group-hover:opacity-100 focus-within:opacity-100 max-lg:opacity-100">
           {courseSlug && (
             <Link
-              href={`/learn/${courseSlug}/lessons/${lessonId}?gv=1`}
+              href={languageMode ? `/learn/${courseSlug}/lessons/${lessonId}/day` : `/learn/${courseSlug}/lessons/${lessonId}?gv=1`}
               target="_blank"
               rel="noopener"
               className="flex h-7 w-7 items-center justify-center rounded-md text-faint transition-colors hover:bg-brand-soft hover:text-brand-600"
-              title="Mở chế độ giảng dạy trong tab mới"
+              title={languageMode ? "Chiếu lớp (Slide) trong tab mới" : "Mở chế độ giảng dạy trong tab mới"}
               aria-label="Trình chiếu"
             >
               <Presentation className="h-3.5 w-3.5" />

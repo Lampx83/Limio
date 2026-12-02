@@ -53,7 +53,7 @@ interface InitialValues {
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   showResultsAfterSubmit: boolean;
-  purpose: "assessment" | "field_test";
+  purpose: "assessment" | "field_test" | "survey";
   // A6.1/A6.6 — Bất biến sau khi tạo (đổi kind = tạo Exam mới), nên chỉ hiện
   // ô chọn ở mode="create". Optional vì initial của mode="edit" (page.tsx cũ
   // trước khi có oral) có thể chưa truyền.
@@ -127,7 +127,10 @@ export default function ExamMetaForm({
     const body: Record<string, unknown> = {
       title: v.title,
       description: v.description || undefined,
-      durationMin: v.durationMin,
+      // Đề vấn đáp không còn ô giờ: số phút do GV chọn lúc "Mở buổi vấn đáp".
+      // Lúc tạo vẫn phải gửi một giá trị (API bắt buộc) — đó là số điền sẵn cho
+      // lần mở đầu tiên; lúc sửa thì không gửi để khỏi ghi đè số đã có.
+      ...(v.kind === "oral" && mode === "edit" ? {} : { durationMin: v.durationMin }),
       openAt: new Date(v.openAt).toISOString(),
       closeAt: new Date(v.closeAt).toISOString(),
       attemptPolicy: v.attemptPolicy,
@@ -290,10 +293,9 @@ export default function ExamMetaForm({
       {/* Thời lượng thật thuộc buổi thi, không thuộc gói đề: cùng một gói chạy
           15 phút ở lớp này và 30 phút ở lớp kia là chuyện bình thường, nên con
           số được chọn lúc mở buổi (Tổ chức thi → Link thi nhanh; với vấn đáp là
-          nút "Mở buổi vấn đáp"). Exam.durationMin chỉ là giá trị điền sẵn — nên
-          đề viết không hỏi ở đây; đề vấn đáp thì HIỆN nó ngay bên dưới, vì nút
-          "Mở buổi vấn đáp" lấy đúng số này làm mặc định và trước đây nó nằm ẩn
-          với giá trị 60 do form tạo mới điền ngầm. */}
+          nút "Mở buổi vấn đáp", xem OralSessionControl). Exam.durationMin chỉ là
+          giá trị điền sẵn cho lần mở đầu — nên cả đề viết lẫn đề vấn đáp đều
+          không hỏi ở đây. */}
       {v.kind === "oral" && (
         <label className="flex items-start gap-2.5 text-sm">
           <input
@@ -344,28 +346,6 @@ export default function ExamMetaForm({
               </span>
             </span>
           </label>
-        </div>
-      )}
-
-      {v.kind === "oral" && (
-        <div>
-          <label className="block text-sm font-medium" htmlFor="durationMin">
-            Thời lượng mặc định mỗi lượt (phút)
-          </label>
-          <input
-            id="durationMin"
-            type="number"
-            min={1}
-            max={24 * 60}
-            value={v.durationMin}
-            disabled={isLocked("durationMin")}
-            onChange={(e) => setV({ ...v, durationMin: Number(e.target.value) })}
-            className="mt-1 w-full rounded border border-default px-3 py-2 text-sm disabled:bg-slate-50 sm:w-40"
-          />
-          <p className="mt-1 text-caption text-faint">
-            Đây là số phút điền sẵn khi bạn bấm &quot;Mở buổi vấn đáp&quot; — mỗi buổi vẫn đổi
-            được lại lúc mở. Nếu phần mô tả bên dưới có ghi số phút, nhớ cho khớp.
-          </p>
         </div>
       )}
 
@@ -434,9 +414,24 @@ export default function ExamMetaForm({
                 options={[
                   { value: "assessment", label: "Đề thi thật — đo học sinh" },
                   { value: "field_test", label: "Đề thử nghiệm — đo câu hỏi" },
+                  ...(v.kind === "oral" ? [] : [{ value: "survey", label: "Khảo sát (không chấm điểm)" }]),
                 ]}
                 onChange={(s) => {
                   const purpose = s as InitialValues["purpose"];
+                  if (purpose === "survey") {
+                    // Đề Khảo sát: thứ tự lựa chọn là thang đo, không chấm, không giám sát
+                    // (máy chủ cũng ép các giá trị này — xem SURVEY_FIXED_SETTINGS).
+                    setV({
+                      ...v,
+                      purpose,
+                      showResultsAfterSubmit: false,
+                      shuffleQuestions: false,
+                      shuffleOptions: false,
+                      proctoringLevel: "none",
+                      gradingMode: "auto",
+                    });
+                    return;
+                  }
                   // Chuyển sang đề thử nghiệm thì tắt luôn hiện đáp án: để bật là
                   // đốt câu hỏi, lớp sau không thử nghiệm sạch được nữa. GV vẫn bật
                   // lại được ngay bên dưới nếu cố ý.
@@ -457,7 +452,14 @@ export default function ExamMetaForm({
               )}
             </div>
 
-            {v.kind === "oral" ? (
+            {v.purpose === "survey" && (
+              <p className="banner-info px-3 py-2 text-caption">
+                Phiếu khảo sát: câu hỏi không có đáp án đúng, không chấm và không hiện điểm cho
+                sinh viên. Sinh viên làm phiếu bằng mã QR từ mục &ldquo;Link thi nhanh&rdquo;; xuất câu
+                trả lời ở tab Kết quả bằng nút &ldquo;Xuất câu trả lời (Excel)&rdquo;.
+              </p>
+            )}
+            {v.purpose === "survey" ? null : v.kind === "oral" ? (
               // Vấn đáp AI: không có ExamQuestion nên trộn câu hỏi/đáp án vô
               // nghĩa; chấm điểm luôn là AI gợi ý + GV duyệt tay (xem tab
               // Chấm điểm), không theo gradingMode; giám thị luôn bắt buộc

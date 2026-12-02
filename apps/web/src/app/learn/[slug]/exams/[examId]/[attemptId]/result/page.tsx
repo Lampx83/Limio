@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getExamAttemptResult, getExamAttemptReview } from "@feedbackme/core-lms";
+import { getExamAttemptResult, getExamAttemptReview, getMockAttemptResult } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import AnswerReview from "@/components/exam/AnswerReview";
+import MockSectionResults from "@/components/exam/MockSectionResults";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,9 @@ export default async function ExamResultPage({
       ).catch(() => null)
     : null;
 
+  // LANG G5d — đề thi thử: kết quả theo phần (null nếu đề thường).
+  const sectionResult = await getMockAttemptResult(session.user.id, params.attemptId).catch(() => null);
+
   const pending = result.status !== "graded";
   const pct = result.scorePct ?? null;
 
@@ -49,14 +53,27 @@ export default async function ExamResultPage({
             {pct !== null ? `${pct.toFixed(1)}%` : "—"}
           </div>
           <div className="mt-2 text-sm text-faint">
-            {result.score} / {totalPoints(result)} điểm
+            {result.score} / {result.totalPoints} điểm
           </div>
+          {result.weightsNote && (
+            <div className="mt-1 text-xs text-faint">Điểm % tính theo trọng số: {result.weightsNote}</div>
+          )}
         </div>
       )}
 
+      {sectionResult && <MockSectionResults result={sectionResult} />}
+
       {review && <AnswerReview questions={review.questions} />}
 
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        {sectionResult && (
+          <Link
+            href={`/learn/${params.slug}/exams/${params.examId}?retake=1`}
+            className="rounded bg-blue-600 px-4 py-1.5 text-sm font-medium text-white"
+          >
+            Thi lại
+          </Link>
+        )}
         <Link
           href={`/learn/${params.slug}`}
           className="text-sm text-blue-600 underline"
@@ -81,14 +98,4 @@ function translateStatus(s: string): string {
     default:
       return s;
   }
-}
-
-function totalPoints(result: {
-  score: number | null;
-  scorePct: number | null;
-}): string {
-  if (result.score === null || result.scorePct === null || result.scorePct === 0) {
-    return "—";
-  }
-  return Math.round((result.score / result.scorePct) * 100).toString();
 }

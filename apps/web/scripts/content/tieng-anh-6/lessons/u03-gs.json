@@ -1,0 +1,162 @@
+{
+ "unit": 3,
+ "kind": "gs",
+ "data": {
+  "intro": "Bài học này giới thiệu hai bạn Minh và Hoa đang nói về một người bạn cùng lớp. Các em sẽ học cách mô tả ngoại hình, tính cách và những gì bạn ấy đang làm ngay lúc này.",
+  "dialogue": [
+   {
+    "who": "Minh",
+    "en": "Look at that boy over there. He is very slim.",
+    "vi": "Nhìn cậu bé kia kìa. Bạn ấy rất mảnh mai."
+   },
+   {
+    "who": "Hoa",
+    "en": "Yes, he has a friendly face. But he looks shy today.",
+    "vi": "Đúng vậy, bạn ấy có một khuôn mặt thân thiện. Nhưng hôm nay bạn ấy trông có vẻ nhút nhát."
+   },
+   {
+    "who": "Minh",
+    "en": "I know him. He is funny and creative in art class.",
+    "vi": "Tớ biết bạn ấy. Bạn ấy hài hước và sáng tạo trong giờ học vẽ."
+   },
+   {
+    "who": "Hoa",
+    "en": "He is also confident when he talks about his ideas.",
+    "vi": "Bạn ấy cũng tự tin khi nói về những ý tưởng của mình."
+   },
+   {
+    "who": "Minh",
+    "en": "Look, he is resting his head on his shoulder now.",
+    "vi": "Nhìn kìa, bạn ấy đang tựa đầu lên vai."
+   },
+   {
+    "who": "Hoa",
+    "en": "He is sitting quietly. He is not playing with us.",
+    "vi": "Bạn ấy đang ngồi yên. Bạn ấy không chơi với chúng ta đâu."
+   },
+   {
+    "who": "Minh",
+    "en": "Let's say hello. Nice to meet you, new friend.",
+    "vi": "Hãy chào bạn ấy đi. Rất vui được gặp bạn mới."
+   },
+   {
+    "who": "Hoa",
+    "en": "He smiles now. He is happy to see us.",
+    "vi": "Bạn ấy đang mỉm cười. Bạn ấy rất vui khi thấy chúng ta."
+   }
+  ],
+  "key": [
+   {
+    "w": "shy",
+    "ex": [
+     "The boy looks shy today.",
+     "Cậu bé trông có vẻ nhút nhát hôm nay."
+    ]
+   },
+   {
+    "w": "funny",
+    "ex": [
+     "He is funny in class.",
+     "Bạn ấy hài hước trong lớp."
+    ]
+   },
+   {
+    "w": "creative",
+    "ex": [
+     "He is creative with his drawings.",
+     "Bạn ấy sáng tạo với những bức vẽ của mình."
+    ]
+   },
+   {
+    "w": "slim",
+    "ex": [
+     "My friend is very slim.",
+     "Bạn của tôi rất mảnh mai."
+    ]
+   },
+   {
+    "w": "shoulder",
+    "ex": [
+     "He rests his head on his shoulder.",
+     "Bạn ấy tựa đầu lên vai."
+    ]
+   },
+   {
+    "w": "confident",
+    "ex": [
+     "He is confident when he speaks.",
+     "Bạn ấy tự tin khi nói chuyện."
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What does Minh say about the boy's body shape?",
+    "options": [
+     "He is slim.",
+     "He is tall.",
+     "He is big.",
+     "He is round."
+    ],
+    "answer": 0,
+    "why": "Trong hội thoại, Minh nói 'He is very slim' (Bạn ấy rất mảnh mai)."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word describes the boy's personality in art class?",
+    "options": [
+     "creative",
+     "active",
+     "careful",
+     "kind"
+    ],
+    "answer": 0,
+    "why": "Minh nói 'He is funny and creative in art class' (Bạn ấy hài hước và sáng tạo trong giờ học vẽ)."
+   },
+   {
+    "type": "tf",
+    "q": "The boy is playing football with Minh and Hoa.",
+    "answer": false,
+    "why": "Hoa nói 'He is not playing with us' (Bạn ấy không chơi với chúng ta). Bài không nói bạn ấy đang chơi bóng đá."
+   },
+   {
+    "type": "tf",
+    "q": "The boy looks shy today.",
+    "answer": true,
+    "why": "Hoa nói 'But he looks shy today' (Nhưng hôm nay bạn ấy trông có vẻ nhút nhát)."
+   },
+   {
+    "type": "fill",
+    "q": "He is resting his head on his ____ now.",
+    "answers": [
+     "shoulder"
+    ],
+    "why": "Câu trong hội thoại là 'He is resting his head on his shoulder now' (Bạn ấy đang tựa đầu lên vai)."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "slim",
+      "mảnh mai"
+     ],
+     [
+      "shy",
+      "nhút nhát"
+     ],
+     [
+      "creative",
+      "sáng tạo"
+     ],
+     [
+      "funny",
+      "hài hước"
+     ]
+    ],
+    "why": "Các từ vựng này được định nghĩa trong bài học như sau: slim=mảnh mai, shy=nhút nhát, creative=sáng tạo, funny=hài hước."
+   }
+  ]
+ },
+ "unresolved": []
+}

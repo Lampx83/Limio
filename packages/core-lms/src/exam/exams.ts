@@ -4,8 +4,9 @@ import { LearningEventType } from "@feedbackme/shared-types";
 import { assertCanEditCourse, assertCanEditExam, CourseAuthzError } from "../courses/authz";
 import { isInstructor } from "../auth/roles";
 import { emitEvent } from "../learning/events";
-import { ensureDefaultSession } from "./exam-rooms";
 import { ExamError } from "./types";
+import { assertLegacyOralEnabled } from "./legacy-oral-switch";
+import { validateMockExamForPublish } from "./mock-sections";
 import { importPreviewToExam } from "./blueprint";
 import { WizardConfigShape, type WizardConfigT, assembleWizardPool } from "./wizard";
 
@@ -26,6 +27,8 @@ export const CreateExamInput = z
     // migration riêng. Bỏ trống thì điền khung rất rộng.
     openAt: z.coerce.date().optional(),
     closeAt: z.coerce.date().optional(),
+    // LANG G5 — đề thi thử: giờ riêng từng phần, làm lần lượt, không quay lại.
+    mockMode: z.boolean().optional(),
     attemptPolicy: examAttemptPolicy.optional(),
     // Số lượt tối đa mỗi người khi attemptPolicy=multi (chỉ vấn đáp AI).
     maxAttempts: MAX_ATTEMPTS.optional(),
@@ -34,7 +37,7 @@ export const CreateExamInput = z
     shuffleQuestions: z.boolean().optional(),
     shuffleOptions: z.boolean().optional(),
     showResultsAfterSubmit: z.boolean().optional(),
-    purpose: z.enum(["assessment", "field_test"]).optional(),
+    purpose: z.enum(["assessment", "field_test", "survey"]).optional(),
     // A6.1 — Vấn đáp AI. Bất biến sau khi tạo — đổi kind = tạo Exam mới.
     kind: z.enum(["written", "oral"]).optional(),
     // A6.6 — chỉ có ý nghĩa khi kind=oral.
@@ -66,6 +69,11 @@ export const UpdateExamInput = z
     durationMin: z.number().int().positive().max(24 * 60).optional(),
     openAt: z.coerce.date().optional(),
     closeAt: z.coerce.date().optional(),
+    mockMode: z.boolean().optional(),
+    // LANG G5c — công tắc "Cho thi thử": tắt thì học viên không bắt đầu được lượt MỚI.
+    allowMock: z.boolean().optional(),
+    // LANG G5e — công tắc "Cho luyện đề".
+    allowPractice: z.boolean().optional(),
     attemptPolicy: examAttemptPolicy.optional(),
     maxAttempts: MAX_ATTEMPTS.optional(),
     gradingMode: examGradingMode.optional(),
@@ -73,7 +81,7 @@ export const UpdateExamInput = z
     shuffleQuestions: z.boolean().optional(),
     shuffleOptions: z.boolean().optional(),
     showResultsAfterSubmit: z.boolean().optional(),
-    purpose: z.enum(["assessment", "field_test"]).optional(),
+    purpose: z.enum(["assessment", "field_test", "survey"]).optional(),
     // A6.6 — chỉ có ý nghĩa khi kind=oral. Đổi được cho tới khi có lượt thi (xem `allowed` bên dưới:
     // đổi cách trả lời/ngôn ngữ giữa chừng sẽ làm các lượt thi không cùng điều kiện).
     answerMode: z.enum(["text", "voice"]).optional(),
@@ -117,9 +125,16 @@ export async function createExam(
     throw new ExamError("validation_failed", parsed.error.flatten());
   }
   const d = parsed.data;
+  if (d.kind === "oral") await assertLegacyOralEnabled(db);
   // Nhiều lượt chỉ có cho vấn đáp AI — thi viết (chấm tự động, xáo đề, mã thi…) vẫn 1 lượt.
   if (d.attemptPolicy === "multi" && d.kind !== "oral") {
     throw new ExamError("validation_failed", "attemptPolicy=multi chỉ áp dụng cho đề vấn đáp");
+  }
+  if (d.mockMode && d.kind === "oral") {
+    throw new ExamError("validation_failed", "mockMode chỉ áp dụng cho đề viết");
+  }
+  if (d.purpose === "survey" && d.kind === "oral") {
+    throw new ExamError("validation_failed", "survey_written_only");
   }
   const exam = await db.exam.create({
     data: {
@@ -131,6 +146,7 @@ export async function createExam(
       // Khung rộng khi không truyền: cột còn NOT NULL nhưng giá trị đã vô nghĩa.
       openAt: d.openAt ?? new Date(),
       closeAt: d.closeAt ?? new Date(Date.now() + 365 * 24 * 60 * 60_000),
+      mockMode: d.mockMode ?? false,
       attemptPolicy: d.attemptPolicy ?? "single",
       ...(d.maxAttempts !== undefined ? { maxAttempts: d.maxAttempts } : {}),
       gradingMode: d.gradingMode ?? "hybrid",
@@ -142,6 +158,8 @@ export async function createExam(
       showResultsAfterSubmit:
         d.showResultsAfterSubmit ?? (d.purpose === "field_test" ? false : true),
       purpose: d.purpose ?? "assessment",
+      // Đề Khảo sát ghi đè các ô trên: thứ tự câu và lựa chọn là một phần của thang đo.
+      ...(d.purpose === "survey" ? SURVEY_FIXED_SETTINGS : {}),
       kind: d.kind ?? "written",
       answerMode: d.answerMode ?? "text",
       language: d.language ?? "vi",
@@ -277,6 +295,19 @@ export async function createExamFromWizard(
   return { examId: exam.id, fallbackUsed };
 }
 
+/**
+ * Đề Khảo sát (docs/tieu-chi/de-thi-khao-sat.md): không xáo (thứ tự lựa chọn 1–5 là
+ * thang đo), không hiện kết quả, không giám sát toàn màn hình, không chấm tay.
+ */
+const SURVEY_FIXED_SETTINGS = {
+  shuffleQuestions: false,
+  shuffleOptions: false,
+  showResultsAfterSubmit: false,
+  proctoringLevel: "none",
+  gradingMode: "auto",
+  mockMode: false,
+} as const;
+
 async function loadExam(examId: string, db: PrismaClient) {
   const exam = await db.exam.findUnique({
     where: { id: examId },
@@ -286,6 +317,7 @@ async function loadExam(examId: string, db: PrismaClient) {
       createdById: true,
       status: true,
       kind: true,
+      purpose: true,
     },
   });
   if (!exam) throw new ExamError("exam_not_found");
@@ -310,8 +342,22 @@ export async function updateExam(
   );
   if (Object.keys(data).length === 0) return;
 
+  // Đổi sang hoặc ra khỏi Khảo sát khi đã có lượt làm: câu trả lời cũ thành vô nghĩa
+  // (đáp án/điểm) — chặn ở mọi trạng thái đề, không chỉ khi đã xuất bản.
+  const nextPurpose = (data.purpose as string | undefined) ?? exam.purpose;
+  if (nextPurpose !== exam.purpose && (nextPurpose === "survey" || exam.purpose === "survey")) {
+    if (exam.kind === "oral") throw new ExamError("validation_failed", "survey_written_only");
+    const attempts = await db.examAttempt.count({ where: { examId } });
+    if (attempts > 0) throw new ExamError("exam_has_attempts", { fields: ["purpose"] });
+  }
+  if (nextPurpose === "survey") Object.assign(data, SURVEY_FIXED_SETTINGS);
+
   if (exam.kind !== "oral" && data.attemptPolicy === "multi") {
     throw new ExamError("validation_failed", "attemptPolicy=multi chỉ áp dụng cho đề vấn đáp");
+  }
+
+  if (exam.kind === "oral" && data.mockMode === true) {
+    throw new ExamError("validation_failed", "mockMode chỉ áp dụng cho đề viết");
   }
 
   // answerMode/language chỉ thuộc đề vấn đáp — đề viết không có khái niệm này.
@@ -332,7 +378,7 @@ export async function updateExam(
       // Only title/description/closeAt allowed once attempts exist.
       // oralRubricText cũng được: chỉ ảnh hưởng cách CHẤM sau thi, không ảnh
       // hưởng câu hỏi SV nhận lúc thi nên không cần khoá theo tính công bằng.
-      const allowed = new Set(["title", "description", "closeAt", "oralRubricText"]);
+      const allowed = new Set(["title", "description", "closeAt", "oralRubricText", "allowMock", "allowPractice"]);
       const rejected = Object.keys(data).filter((k) => !allowed.has(k));
       if (rejected.length > 0) {
         throw new ExamError("exam_has_attempts", { fields: rejected });
@@ -456,21 +502,33 @@ export async function publishExam(
     if (totalPoints <= 0) errors.push("total points must be > 0");
   }
 
+  // LANG G5a — đề thi thử: giờ từng phần là thứ quyết định thời lượng, nên bắt
+  // đủ trước khi publish và chuẩn hoá Exam.durationMin = tổng giờ các phần.
+  let mockTotalMin: number | null = null;
+  if (full.kind !== "oral") {
+    const mock = await validateMockExamForPublish(examId, db);
+    errors.push(...mock.errors);
+    mockTotalMin = mock.totalMinutes;
+  }
+
   if (errors.length > 0) {
     throw new ExamError("exam_not_publishable", { errors });
   }
 
   await db.exam.update({
     where: { id: examId },
-    data: { status: ExamStatus.published, publishedAt: new Date() },
+    data: {
+      status: ExamStatus.published,
+      publishedAt: new Date(),
+      ...(mockTotalMin !== null ? { durationMin: mockTotalMin } : {}),
+    },
   });
 
-  // Ca thi là tầng DUY NHẤT quyết định giờ mở/đóng, nên đề publish mà không có
-  // ca nào thì không ai vào được. Dựng sẵn một ca mặc định lấy khung giờ của
-  // đề làm giá trị khởi tạo — giáo viên không phải học khái niệm "ca thi", còn
-  // khung giờ của đề trở thành hạt giống cho ca đầu tiên thay vì một cổng chặn
-  // sống song song.
-  await ensureDefaultSession(examId, db);
+  // Publish chỉ làm đề SẴN SÀNG, không tự mở thi. Trước đây bước này dựng ngầm
+  // một "Đợt thi tự động" + "Ca mặc định" — nguồn của hàng chục đợt rác lẫn vào
+  // trang Đợt thi và tab Kỳ thi chính thức. Muốn cho thi thì giáo viên vào Tổ
+  // chức thi chọn hình thức (link nhanh / thử nghiệm / kỳ thi chính thức). Đề
+  // luyện thi (mockMode) không cần ca — xem assertEligibleForExam.
 
   await emitEvent(
     actorUserId,
@@ -541,7 +599,7 @@ export async function listExamsForCourse(
 ) {
   await assertCanEditCourse(actorUserId, courseId, db);
   return db.exam.findMany({
-    where: { courseId },
+    where: { ownerContentItemId: null, courseId },
     orderBy: { createdAt: "desc" },
     select: {
       id: true,

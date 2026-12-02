@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { grantRole, getRolesForUser, RoleError } from "@feedbackme/core-lms";
 import { requireAdmin } from "@/lib/session";
+import { mapKnownError } from "@/lib/apiHelpers";
 
 export async function GET(
   _req: Request,
@@ -36,6 +37,8 @@ export async function POST(
       const status = e.code === "validation_failed" ? 400 : 404;
       return NextResponse.json({ error: e.code }, { status });
     }
+    const mapped = mapKnownError(e);
+    if (mapped) return mapped;
     throw e;
   }
 }

@@ -14,6 +14,7 @@ export class LearningError extends Error {
     public readonly code:
       | "lesson_not_found"
       | "not_enrolled"
+      | "content_not_found"
       | "validation_failed",
     public readonly details?: unknown,
   ) {
@@ -97,6 +98,7 @@ export interface CompleteResult {
 export type LessonCompleteReason =
   | "marked_complete"
   | "watched_threshold"
+  | "listened_threshold" // bài slide tương tác — đã nghe đủ lời giảng
   | "all_activities_completed" // every quiz passed + every assignment submitted
   | "scrolled_to_end" // text/embed-only lesson — learner reached the bottom
   | "skipped"; // B4 — learner accepted the "you can skip this" suggestion

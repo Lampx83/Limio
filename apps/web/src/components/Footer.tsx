@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { getFooterSettings } from "@/lib/site-settings";
+import { getFooterSettings, getRegisterEnabled } from "@/lib/site-settings";
+import { getT } from "@/lib/i18n/server";
+import type { MessageKey } from "@/lib/i18n/dict";
 import { AI_NOTICE, HSK_DISCLAIMER } from "@/lib/legal";
 
 /**
@@ -8,18 +10,24 @@ import { AI_NOTICE, HSK_DISCLAIMER } from "@/lib/legal";
  * crawler đọc xong không có đường nào đi tiếp sang khoá khác. Vài link cố định
  * trên mọi trang cho Googlebot (và người đọc) lối quay lại catalog.
  */
-const FOOTER_LINKS = [
-  { href: "/", label: "Trang chủ" },
-  { href: "/catalog", label: "Khoá học" },
-  { href: "/register", label: "Đăng ký" },
-  { href: "/signin", label: "Đăng nhập" },
-  { href: "/dieu-khoan", label: "Điều khoản" },
-  { href: "/bao-mat", label: "Bảo mật" },
-  { href: "/hoan-tien", label: "Hoàn tiền" },
+const FOOTER_LINKS: { href: string; label?: MessageKey; text?: string; needsRegister?: boolean }[] = [
+  { href: "/", label: "footer.home" },
+  { href: "/catalog", label: "footer.courses" },
+  { href: "/gioi-thieu", label: "footer.about" },
+  { href: "/xp-guide", label: "footer.xp" },
+  { href: "/register", label: "header.register", needsRegister: true },
+  { href: "/signin", label: "header.signIn" },
+  { href: "/dieu-khoan", text: "Điều khoản" },
+  { href: "/bao-mat", text: "Bảo mật" },
+  { href: "/hoan-tien", text: "Hoàn tiền" },
 ];
 
 export default async function Footer() {
-  const { text, enabled } = await getFooterSettings();
+  const t = await getT();
+  const [{ text, enabled }, registerEnabled] = await Promise.all([
+    getFooterSettings(),
+    getRegisterEnabled(),
+  ]);
   // Công tắc ở /admin/settings tắt cả footer (nhãn "Đã tắt footer"), không chỉ
   // dòng credit — tôn trọng nguyên vẹn, kể cả khi mất mấy link nội bộ.
   if (!enabled) return null;
@@ -27,12 +35,14 @@ export default async function Footer() {
   return (
     <footer className="mt-auto border-t border-token py-6 text-sm text-muted">
       <nav
-        aria-label="Liên kết chân trang"
+        aria-label={t("footer.nav")}
         className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4"
       >
-        {FOOTER_LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className="link">
-            {l.label}
+        {FOOTER_LINKS.filter((l) => registerEnabled || !l.needsRegister).map((l) => (
+          // `/gioi-thieu` là file tĩnh (rewrite), không phải route của Next —
+          // prefetch RSC sẽ trượt và gây request thừa trên mọi trang.
+          <Link key={l.href} href={l.href} className="link" prefetch={false}>
+            {l.text ?? (l.label ? t(l.label) : "")}
           </Link>
         ))}
       </nav>

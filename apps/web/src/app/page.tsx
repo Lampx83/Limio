@@ -1,9 +1,10 @@
 import { redirect } from "next/navigation";
-import { RoleName } from "@feedbackme/shared-types";
 import { auth } from "@/lib/auth";
+import { landingPathForRoles } from "@/lib/landing";
 import JsonLd from "@/components/JsonLd";
 import LandingPage from "@/components/LandingPage";
 import { getRegisterEnabled } from "@/lib/site-settings";
+import { getSpaceBySlug } from "@/lib/space/resolve";
 import { absoluteUrl, organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -23,26 +24,19 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  // Logged-in users → role-appropriate dashboard. Default ưu tiên Instructor
-  // (đa số task hằng ngày là dạy học), Admin chỉ là landing khi user thuần
-  // admin — admin kiêm instructor sẽ vào /instructor/dashboard và tự nav sang
-  // /admin/dashboard khi cần. Learner > Instructor > Admin fallback chain.
+  // Logged-in users → role-appropriate dashboard (xem landingPathForRoles).
   const session = await auth();
-  if (session?.user?.id) {
-    const roles = session.user.roles ?? [];
-    if (roles.includes(RoleName.Instructor)) redirect("/instructor/dashboard");
-    if (roles.includes(RoleName.Admin)) redirect("/admin/dashboard");
-    redirect("/me/dashboard");
-  }
+  if (session?.user?.id) redirect(landingPathForRoles(session.user.roles ?? []));
 
   const registerEnabled = await getRegisterEnabled();
+  const showM4aLink = (await getSpaceBySlug("micro4asia")) !== null;
 
   return (
     <>
       {/* Danh tính tổ chức + website cho Google: gắn logo/tên thương hiệu vào
           knowledge panel và mở ô sitelinks search trỏ thẳng vào catalog. */}
       <JsonLd data={[organizationJsonLd(), webSiteJsonLd()]} />
-      <LandingPage registerEnabled={registerEnabled} />
+      <LandingPage registerEnabled={registerEnabled} showM4aLink={showM4aLink} />
     </>
   );
 }

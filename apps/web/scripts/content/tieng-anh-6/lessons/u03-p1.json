@@ -1,0 +1,278 @@
+{
+ "unit": 3,
+ "kind": "p1",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại từ vựng về ngoại hình và tính cách của bạn bè, đồng thời luyện tập thì hiện tại tiếp diễn để mô tả những gì mọi người đang làm tại trại hè.",
+  "box": [
+   "active",
+   "caring",
+   "clever",
+   "funny",
+   "shy",
+   "slim",
+   "cheek",
+   "confident",
+   "creative",
+   "careful"
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Điền từ còn thiếu (đã cho chữ cái đầu)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "She is very ____ (thông minh) and learns quickly.",
+      "hint": "c _ _ _ _ _",
+      "answers": [
+       "clever"
+      ],
+      "why": "Từ 'clever' nghĩa là thông minh, phù hợp với việc học nhanh.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "He is very ____ (hài hước) and makes everyone laugh.",
+      "hint": "f _ _ _ _ _",
+      "answers": [
+       "funny"
+      ],
+      "why": "Từ 'funny' nghĩa là hài hước, phù hợp với việc làm mọi người cười.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "She is very ____ (nhút nhát) and does not talk to new people.",
+      "hint": "s _ _ _",
+      "answers": [
+       "shy"
+      ],
+      "why": "Từ 'shy' nghĩa là nhút nhát, phù hợp với việc không nói chuyện với người lạ.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "He is very ____ (năng động) and loves sports.",
+      "hint": "a _ _ _ _ _",
+      "answers": [
+       "active"
+      ],
+      "why": "Từ 'active' nghĩa là năng động, phù hợp với việc yêu thích thể thao.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "She is very ____ (sáng tạo) and draws beautiful pictures.",
+      "hint": "c _ _ _ _ _ _ _",
+      "answers": [
+       "creative"
+      ],
+      "why": "Từ 'creative' nghĩa là sáng tạo, phù hợp với việc vẽ tranh đẹp.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Ghép từ với định nghĩa",
+    "items": [
+     {
+      "type": "match",
+      "pairs": [
+       [
+        "slim",
+        "mảnh mai, thanh mảnh"
+       ],
+       [
+        "caring",
+        "biết quan tâm, chu đáo"
+       ],
+       [
+        "confident",
+        "tự tin"
+       ],
+       [
+        "cheek",
+        "má"
+       ],
+       [
+        "careful",
+        "cẩn thận"
+       ]
+      ],
+      "why": "Ghép các từ vựng về tính cách và bộ phận cơ thể với nghĩa tiếng Việt chính xác.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Chọn từ ngữ đúng nhất",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Mai is very _____. She always helps her friends with their homework.",
+      "options": [
+       "shy",
+       "caring",
+       "funny",
+       "slim"
+      ],
+      "answer": 1,
+      "why": "Từ 'caring' (biết quan tâm) phù hợp với hành động giúp bạn bè làm bài tập.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Look! Nam is standing ____ my shoulder.",
+      "options": [
+       "in",
+       "on",
+       "at",
+       "of"
+      ],
+      "answer": 1,
+      "why": "Cụm từ 'on my shoulder' (trên vai tôi) là cách diễn đạt đúng về vị trí.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "She has a round face and big ____.",
+      "options": [
+       "shoulders",
+       "cheeks",
+       "arms",
+       "legs"
+      ],
+      "answer": 1,
+      "why": "Từ 'cheeks' (má) phù hợp với việc mô tả khuôn mặt tròn.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Linh is very _____. She is not afraid to speak in front of the class.",
+      "options": [
+       "shy",
+       "clever",
+       "confident",
+       "active"
+      ],
+      "answer": 2,
+      "why": "Từ 'confident' (tự tin) phù hợp với việc không sợ nói trước lớp.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "He is very _____. He is careful with his things.",
+      "options": [
+       "careful",
+       "funny",
+       "shy",
+       "slim"
+      ],
+      "answer": 0,
+      "why": "Từ 'careful' (cẩn thận) phù hợp với việc cẩn trọng với đồ đạc của mình.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Điền từ vào chỗ trống từ khung từ vựng",
+    "items": [
+     {
+      "type": "fill",
+      "q": "My friend is very _____. She always shares her food with me.",
+      "hint": "c _ _ _ _ _",
+      "answers": [
+       "caring"
+      ],
+      "why": "Từ 'caring' (biết quan tâm) phù hợp với việc chia sẻ đồ ăn.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "He is very tall and _____. He looks like a basketball player.",
+      "hint": "s _ _ _",
+      "answers": [
+       "slim"
+      ],
+      "why": "Từ 'slim' (mảnh mai) thường dùng để mô tả người cao và gầy.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "She is very _____. She has many new ideas for the art activity.",
+      "hint": "c _ _ _ _ _ _ _",
+      "answers": [
+       "creative"
+      ],
+      "why": "Từ 'creative' (sáng tạo) phù hợp với việc có nhiều ý tưởng mới.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "Look at her face! She has a red ____ because she is shy.",
+      "hint": "c _ _ _",
+      "answers": [
+       "cheek"
+      ],
+      "why": "Từ 'cheek' (má) là bộ phận cơ thể có thể đỏ lên khi xấu hổ.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "He is very _____. He is not afraid to try new things.",
+      "hint": "c _ _ _ _ _ _ _ _",
+      "answers": [
+       "confident"
+      ],
+      "why": "Từ 'confident' (tự tin) phù hợp với việc không sợ thử việc mới.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Luyện phát âm /b/ và /p/",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Which word has the sound /b/?",
+      "options": [
+       "play",
+       "big",
+       "camp",
+       "school"
+      ],
+      "answer": 1,
+      "why": "Từ 'big' chứa âm /b/, còn các từ khác chứa âm /p/ hoặc không có.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Which word has the sound /p/?",
+      "options": [
+       "boy",
+       "club",
+       "pen",
+       "bag"
+      ],
+      "answer": 2,
+      "why": "Từ 'pen' chứa âm /p/, còn các từ khác chứa âm /b/.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Which word is different? (Chứa âm khác)",
+      "options": [
+       "play",
+       "pen",
+       "pig",
+       "boy"
+      ],
+      "answer": 3,
+      "why": "Từ 'boy' chứa âm /b/, còn các từ 'play', 'pen', 'pig' đều chứa âm /p/.",
+      "level": 1
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": []
+}

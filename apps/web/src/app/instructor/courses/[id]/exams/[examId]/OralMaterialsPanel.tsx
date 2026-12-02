@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
 import EmptyState from "@/components/ui/EmptyState";
+import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 type MaterialType = "document" | "topic_list" | "rubric";
 
@@ -49,11 +51,13 @@ function formatSize(bytes: number | null): string {
 }
 
 const FRIENDLY_ERROR: Record<string, string> = {
+  legacy_oral_disabled: "Vấn đáp AI bản này đã ngừng, không thêm hay sửa tài liệu được nữa. Kết quả cũ vẫn xem được.",
   no_file: "Chưa chọn file.",
   title_required: "Cần nhập tiêu đề.",
   invalid_type: "Loại tài liệu không hợp lệ.",
   unsupported_media_type: "Định dạng file không hỗ trợ — chỉ nhận PDF, .docx, .txt, .md.",
   file_too_large: "File quá lớn — tối đa 20MB.",
+  text_too_long: "Nội dung tài liệu quá dài — tối đa 15.000 ký tự (khoảng 5 trang A4). Hãy tách thành nhiều tài liệu nhỏ hơn rồi tải lên lần lượt.",
   openai_not_configured: "Máy chủ chưa cấu hình khoá OpenAI nên chưa nhúng được tài liệu.",
   global_token_cap: "Hôm nay hệ thống đã hết hạn mức token AI — thử nhúng lại vào ngày mai.",
   openai_error: "OpenAI báo lỗi khi nhúng tài liệu — thử lại sau ít phút.",
@@ -157,7 +161,7 @@ export default function OralMaterialsPanel({
 
       {err && (
         <div className="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
-          {err}
+          <PlanErrorText text={err} />
         </div>
       )}
 
@@ -358,7 +362,7 @@ function UploadForm({
     setBusy(false);
     if (!res.ok) {
       const code = typeof data?.error === "string" ? data.error : "";
-      setErr(FRIENDLY_ERROR[code] ?? code ?? "Tải lên thất bại.");
+      setErr(planLimitMessage(data) ?? FRIENDLY_ERROR[code] ?? code ?? "Tải lên thất bại.");
       return;
     }
     onDone();

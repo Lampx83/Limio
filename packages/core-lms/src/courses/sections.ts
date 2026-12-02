@@ -11,7 +11,8 @@
 import { z } from "zod";
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { generateSectionInviteCode } from "../exam/code-access";
-import { assertCanEditCourse, assertCanGradeCourse } from "./authz";
+import { assertCanEditCourse } from "./authz";
+import { assertCanRunSections, isOrgAdminOfCourse } from "./teachingScope";
 import { CourseError } from "./courses";
 import { logAudit } from "../auth/audit";
 import { isResearcher } from "../auth/roles";
@@ -19,11 +20,15 @@ import { getCourseProgress } from "../learning/progress";
 
 export const CreateCourseSectionInput = z.object({
   name: z.string().min(1).max(200).trim(),
+  // Kỳ học: nhãn tự gõ, rỗng = không có.
+  termLabel: z.string().trim().max(100).nullable().optional(),
+  // Ghi chú của lớp (cột description).
   description: z.string().max(2000).optional(),
 });
 
 export const UpdateCourseSectionInput = z.object({
   name: z.string().min(1).max(200).trim().optional(),
+  termLabel: z.string().trim().max(100).nullable().optional(),
   description: z.string().max(2000).optional().nullable(),
   // B10 — điều kiện feedback của lớp (xem docs/B10-per-section-feedback-variant-AC.md).
   feedbackVariant: z.enum(["personalized", "minimal"]).optional(),
@@ -46,6 +51,9 @@ async function createUniqueInviteCode(db: PrismaClient): Promise<string> {
 export interface CourseSectionItem {
   id: string;
   name: string;
+  /** Kỳ học (nhãn tự gõ); null = không có. */
+  termLabel: string | null;
+  /** Ghi chú của lớp. */
   description: string | null;
   inviteCode: string | null;
   isDefault: boolean;
@@ -61,7 +69,7 @@ export async function createCourseSection(
   rawInput: unknown,
   db: PrismaClient = prisma,
 ): Promise<CourseSectionItem> {
-  await assertCanGradeCourse(actorUserId, courseId, db);
+  await assertCanRunSections(actorUserId, courseId, db);
   const parsed = CreateCourseSectionInput.safeParse(rawInput);
   if (!parsed.success) throw new CourseError("validation_failed", parsed.error.flatten());
 
@@ -71,7 +79,8 @@ export async function createCourseSection(
       data: {
         courseId,
         name: parsed.data.name,
-        description: parsed.data.description ?? null,
+        termLabel: parsed.data.termLabel?.trim() || null,
+        description: parsed.data.description?.trim() || null,
         inviteCode,
         isDefault: false,
       },
@@ -79,6 +88,7 @@ export async function createCourseSection(
     return {
       id: section.id,
       name: section.name,
+      termLabel: section.termLabel,
       description: section.description,
       inviteCode: section.inviteCode,
       isDefault: section.isDefault,
@@ -107,7 +117,7 @@ export async function countUnassignedLearners(
   courseId: string,
   db: PrismaClient = prisma,
 ): Promise<number> {
-  await assertCanGradeCourse(actorUserId, courseId, db);
+  await assertCanRunSections(actorUserId, courseId, db);
   const def = await db.courseSection.findFirst({
     where: { courseId, isDefault: true },
     select: { id: true },
@@ -124,7 +134,7 @@ export async function listCourseSections(
   courseId: string,
   db: PrismaClient = prisma,
 ): Promise<CourseSectionItem[]> {
-  await assertCanGradeCourse(actorUserId, courseId, db);
+  await assertCanRunSections(actorUserId, courseId, db);
   const rows = await db.courseSection.findMany({
     where: { courseId, isDefault: false },
     orderBy: { createdAt: "asc" },
@@ -133,6 +143,7 @@ export async function listCourseSections(
   return rows.map((r) => ({
     id: r.id,
     name: r.name,
+    termLabel: r.termLabel,
     description: r.description,
     inviteCode: r.inviteCode,
     isDefault: r.isDefault,
@@ -157,7 +168,7 @@ async function assertCanManageSection(
     select: { id: true, courseId: true, isDefault: true, feedbackVariant: true },
   });
   if (!section) throw new CourseError("section_not_found");
-  await assertCanGradeCourse(actorUserId, section.courseId, db);
+  await assertCanRunSections(actorUserId, section.courseId, db);
   return section;
 }
 
@@ -174,10 +185,12 @@ export async function updateCourseSection(
 
   const data: {
     name?: string;
+    termLabel?: string | null;
     description?: string | null;
     feedbackVariant?: "personalized" | "minimal";
   } = {};
   if (parsed.data.name !== undefined) data.name = parsed.data.name;
+  if (parsed.data.termLabel !== undefined) data.termLabel = parsed.data.termLabel?.trim() || null;
   if (parsed.data.description !== undefined) data.description = parsed.data.description;
   if (parsed.data.feedbackVariant !== undefined) {
     data.feedbackVariant = parsed.data.feedbackVariant;
@@ -368,7 +381,8 @@ export async function transferEnrollmentSection(
     select: { id: true, courseId: true, sectionId: true },
   });
   if (!enrollment) throw new CourseError("not_found");
-  await assertCanEditCourse(actorUserId, enrollment.courseId, db);
+  // Chuyển học viên giữa các lớp: người sửa khoá như trước, thêm quản trị trường (xếp lớp là việc của họ).
+  if (!(await isOrgAdminOfCourse(actorUserId, enrollment.courseId, db))) await assertCanEditCourse(actorUserId, enrollment.courseId, db);
 
   if (targetSectionId === enrollment.sectionId) return;
 

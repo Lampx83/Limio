@@ -4,6 +4,8 @@ import { prisma, LiveSession } from "@feedbackme/db";
 import { goToSlide, ensureClassroomSession, recordSlideRuntimeRef } from "@feedbackme/core-lms";
 import { generateUniqueBoardCode, normalizeBoardColumns } from "@/lib/board";
 import { describeRuntime, type Runtime } from "@/lib/limioLiveRuntime";
+import { snapshotActivityResponses } from "@/lib/planSnapshot";
+import { ACTIVITY_HARD_CAP } from "@/lib/planLimit";
 import { generateUniqueWhiteboardCode } from "@/lib/whiteboard";
 
 /**
@@ -55,6 +57,7 @@ export async function POST(
           options: (config.options ?? []).map((o: { text: string }) => o.text),
           isAnonymous: true,
           createdById: userId,
+          maxResponses: await snapshotActivityResponses(userId, ACTIVITY_HARD_CAP.poll),
         },
       });
       refId = poll.id;
@@ -66,6 +69,7 @@ export async function POST(
           sessionId: classroomSessionId,
           prompt: config.prompt ?? "",
           createdById: userId,
+          maxResponses: await snapshotActivityResponses(userId, ACTIVITY_HARD_CAP.wordCloud),
         },
       });
       refId = wordCloud.id;
@@ -95,6 +99,7 @@ export async function POST(
           columns,
           blockPaste: !!config.blockPaste,
           drawingMode: config.mode === "drawing",
+          maxNotes: await snapshotActivityResponses(userId, ACTIVITY_HARD_CAP.board),
         },
       });
       refId = board.id;

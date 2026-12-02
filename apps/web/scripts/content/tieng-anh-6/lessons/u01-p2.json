@@ -1,0 +1,295 @@
+{
+ "unit": 1,
+ "kind": "p2",
+ "data": {
+  "intro": "Bài tập này giúp bạn luyện tập thì hiện tại đơn, cách chia động từ với chủ ngữ số ít (he/she/it) và vị trí của trạng từ chỉ tần suất. Hãy chú ý thêm 's' hoặc 'es' vào động từ và đặt trạng từ đúng chỗ.",
+  "tips": [
+   "Thêm 's' hoặc 'es' vào động từ khi chủ ngữ là he/she/it.",
+   "Đặt trạng từ tần suất (always, often...) trước động từ thường.",
+   "Dùng 'doesn't' để tạo câu phủ định cho he/she/it."
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Chọn đáp án đúng nhất",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Tom ____ to school by bus every day.",
+      "options": [
+       "go",
+       "goes",
+       "going",
+       "to go"
+      ],
+      "answer": 1,
+      "why": "Chủ ngữ 'Tom' là số ít (he), nên động từ 'go' phải thêm 'es' thành 'goes'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Anna ____ like art class. She says it is not fun.",
+      "options": [
+       "do",
+       "does",
+       "don't",
+       "doesn't"
+      ],
+      "answer": 3,
+      "why": "Chủ ngữ Anna là ngôi thứ ba số ít và câu mang nghĩa phủ định, nên dùng 'doesn't'.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "____ your classmate play football at the weekend?",
+      "options": [
+       "Do",
+       "Does",
+       "Is",
+       "Are"
+      ],
+      "answer": 1,
+      "why": "Chủ ngữ 'your classmate' là số ít (he/she), nên dùng trợ động từ 'Does' để hỏi.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "We ____ have lunch at school on Sundays.",
+      "options": [
+       "do not",
+       "does not",
+       "not",
+       "are not"
+      ],
+      "answer": 0,
+      "why": "Chủ ngữ 'We' đi với 'do not' để tạo câu phủ định ở thì hiện tại đơn.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "My brother ____ his homework in the evening.",
+      "options": [
+       "do",
+       "does",
+       "doing",
+       "did"
+      ],
+      "answer": 1,
+      "why": "Chủ ngữ 'My brother' là số ít (he), nên động từ 'do' phải chia thành 'does'.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Chia động từ trong ngoặc",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Linh ____ (study) English every morning.",
+      "hint": "study",
+      "answers": [
+       "studies"
+      ],
+      "why": "Chủ ngữ 'Linh' là số ít (she), động từ 'study' kết thúc bằng 'y' nên đổi thành 'studies'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "My mother ____ (watch) TV in the evening.",
+      "hint": "watch",
+      "answers": [
+       "watches"
+      ],
+      "why": "Động từ tận cùng bằng -ch thêm -es khi chủ ngữ là ngôi thứ ba số ít: watches.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Mr Binh ____ (teach) Maths at our school.",
+      "hint": "teach",
+      "answers": [
+       "teaches"
+      ],
+      "why": "Chủ ngữ 'Mr Binh' là số ít (he), động từ 'teach' kết thúc bằng 'ch' nên thêm 'es' thành 'teaches'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "____ (do) you have a new school bag?",
+      "hint": "do hoặc does",
+      "answers": [
+       "do"
+      ],
+      "why": "Chủ ngữ 'you' đi với 'Do' trong câu hỏi ở thì hiện tại đơn.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "The girls ____ (play) football after school.",
+      "hint": "play",
+      "answers": [
+       "play"
+      ],
+      "why": "Chủ ngữ 'The girls' là số nhiều (they), nên động từ giữ nguyên dạng 'play'.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Biến đổi câu",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make it negative: She plays football on Sundays.",
+      "answers": [
+       "She does not play football on Sundays.",
+       "She doesn't play football on Sundays."
+      ],
+      "why": "Câu phủ định ở ngôi thứ ba số ít dùng does not + động từ nguyên mẫu (không thêm s).",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it a question: They go to the library.",
+      "answers": [
+       "Do they go to the library?"
+      ],
+      "why": "Đặt 'Do' lên đầu câu và giữ nguyên động từ 'go' vì chủ ngữ là 'They'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it negative: He helps his friend with homework.",
+      "answers": [
+       "He does not help his friend with homework.",
+       "He doesn't help his friend with homework."
+      ],
+      "why": "Chủ ngữ 'He' là số ít, dùng 'doesnt' và động từ trở về nguyên mẫu 'help'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it a question: You play the piano.",
+      "answers": [
+       "Do you play the piano?"
+      ],
+      "why": "Chủ ngữ 'You' đi với 'Do' để tạo câu hỏi.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Chọn câu đúng ngữ pháp",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Which sentence is correct?",
+      "options": [
+       "She always is late.",
+       "She is always late.",
+       "Always she is late.",
+       "She is late always."
+      ],
+      "answer": 1,
+      "why": "Trạng từ tần suất đứng sau động từ 'be' và trước động từ thường: She is always late.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which sentence is correct?",
+      "options": [
+       "He plays often football.",
+       "He often plays football.",
+       "He plays football often the.",
+       "Often plays he football."
+      ],
+      "answer": 1,
+      "why": "Trạng từ tần suất đứng trước động từ thường: He often plays football.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which sentence is correct?",
+      "options": [
+       "Does she like art?",
+       "Do she like art?",
+       "Does she likes art?",
+       "She does like art?"
+      ],
+      "answer": 0,
+      "why": "Câu hỏi với she dùng Does + động từ nguyên mẫu: Does she like art?",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which sentence is correct?",
+      "options": [
+       "They don't have a calculator.",
+       "They doesn't have a calculator.",
+       "They not have a calculator.",
+       "They don't has a calculator."
+      ],
+      "answer": 0,
+      "why": "Chủ ngữ They dùng don't + động từ nguyên mẫu: They don't have a calculator.",
+      "level": 3
+     },
+     {
+      "type": "fill",
+      "q": "Nam and I ____ (be) classmates.",
+      "hint": "be",
+      "answers": [
+       "are"
+      ],
+      "why": "Chủ ngữ 'Nam and I' là số nhiều nên dùng 'are'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Sắp xếp các từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "Does",
+       "she",
+       "like",
+       "art",
+       "class"
+      ],
+      "why": "Câu nghi vấn hiện tại đơn: Trợ động từ (Does) + chủ ngữ (she) + động từ nguyên thể (like) + tân ngữ (art class).",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "They",
+       "never",
+       "wear",
+       "smart",
+       "uniforms"
+      ],
+      "why": "Câu phủ định hiện tại đơn với trạng từ tần suất: Chủ ngữ (They) + trạng từ (never) + động từ (wear) + tính từ (smart) + danh từ (uniforms).",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "He",
+       "can",
+       "draw",
+       "a",
+       "picture"
+      ],
+      "why": "Câu khẳng định với khiếm động từ can: Chủ ngữ (He) + can + động từ nguyên thể (draw) + mạo từ (a) + danh từ (picture).",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "Qwen soạn; Claude vá tay nhiều câu (đáp án mơ hồ, từ ngoài danh sách, bài tập 5). | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}

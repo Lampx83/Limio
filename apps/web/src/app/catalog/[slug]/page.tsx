@@ -1,26 +1,84 @@
+import type { Metadata } from "next";
+import { CourseHeroCover } from "@/components/course/CourseHeroBook";
+import { taughtByNames } from "@/lib/taughtBy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { getCourseDetail, CourseError, isUserEnrolled } from "@feedbackme/core-lms";
+import { getCourseDetail, CourseError, isUserEnrolled, minutesOf } from "@feedbackme/core-lms";
 import { getLeaderboard } from "@feedbackme/core-gamification";
 import { auth } from "@/lib/auth";
 import EnrollButton, { type AccessPlanOption } from "@/components/EnrollButton";
 import EnrollNudgeAction from "@/components/EnrollNudgeAction";
 import SafeHtml from "@/components/SafeHtml";
 import CourseLeaderboardCard from "@/components/CourseLeaderboardCard";
-import { plainToRichHtml } from "@/lib/richText";
+import { htmlToPlainText, plainToRichHtml } from "@/lib/richText";
+import JsonLd from "@/components/JsonLd";
+import { SITE_NAME, breadcrumbJsonLd, courseJsonLd, pageMetadata } from "@/lib/seo";
 import { isFree, formatPrice } from "@/lib/formatPrice";
-import { getPaymentEnabled } from "@/lib/site-settings";
-import { StickyMobileCTA } from "@/components/ui";
+import { DiscountBadge, PriceBlock, PriceStrike } from "@/components/PriceTag";
+import { getPaymentEnabled, getSiteSetting } from "@/lib/site-settings";
+import { getConfiguredPaymentProviders } from "@/lib/paymentProviders";
+import { LessonVideoBadge, StickyMobileCTA } from "@/components/ui";
 import { Lock } from "lucide-react";
+import { getSpaceForCourseSlug, spaceHomePath } from "@/lib/space/resolve";
+import { getT, getUiLang } from "@/lib/i18n/server";
+import { summarizeLessonVideos } from "@/lib/lessonVideo";
+import { courseLanguageLabel, courseLevelLabel, modulePrefix } from "@/lib/courseLabels";
 
 export const dynamic = "force-dynamic";
 
-const LEVEL_LABEL: Record<string, string> = {
-  beginner: "Cơ bản",
-  intermediate: "Trung cấp",
-  advanced: "Nâng cao",
-};
+/**
+ * Đây là trang đích cho truy vấn kiểu "khoá học <chủ đề>" nên phải tự khai
+ * title/description/canonical — không thì nó thừa hưởng title chung của site và
+ * mọi khoá học trông giống hệt nhau trên SERP và khi dán link vào Zalo/Facebook.
+ *
+ * Chỉ khoá đã publish mới được index: bản nháp chỉ chủ khoá xem được, còn với
+ * khách `getCourseDetail` trả 404 — query nhẹ ở đây không include modules vì
+ * `generateMetadata` chạy thêm một lần nữa ngoài page.
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const course = await prisma.course.findUnique({
+    where: { slug: params.slug },
+    select: {
+      title: true,
+      description: true,
+      category: true,
+      language: true,
+      coverUrl: true,
+      status: true,
+      publishedAt: true,
+      updatedAt: true,
+    },
+  });
+  const t = await getT();
+  if (!course) return { title: t("catalog.detail.notFound"), robots: { index: false } };
+
+  const space = await getSpaceForCourseSlug(params.slug);
+  const base = pageMetadata({
+    title: course.title,
+    description:
+      htmlToPlainText(course.description ?? "") ||
+      (course.category
+        ? t("catalog.detail.metaDescriptionCat", { title: course.title, category: course.category, site: SITE_NAME })
+        : t("catalog.detail.metaDescription", { title: course.title, site: SITE_NAME })),
+    path: `/catalog/${params.slug}`,
+    // Khoá thuộc một space: link gửi đi mang nhận diện của space (ảnh /<space>/og) thay vì ảnh Limio mặc định.
+    image: space ? `${spaceHomePath(space)}/og` : course.coverUrl,
+    type: "website",
+    locale: course.language === "en" ? "en_US" : undefined,
+    noIndex: course.status !== "published",
+  });
+  if (!space) return base;
+  return {
+    ...base,
+    title: { absolute: `${course.title} | ${space.name} · ${space.titleSuffix}` },
+    openGraph: { ...base.openGraph, siteName: `${space.name} × ${space.titleSuffix}` },
+  };
+}
 
 export default async function CourseDetailPage({
   params,
@@ -29,9 +87,15 @@ export default async function CourseDetailPage({
   params: { slug: string };
   searchParams?: { paywall?: string; locked?: string; cancelled?: string };
 }) {
+  const t = await getT();
+  const lang = await getUiLang();
   const showPaywall = searchParams?.paywall === "1";
   const showCancelled = searchParams?.cancelled === "1";
-  const [session, paymentEnabled] = await Promise.all([auth(), getPaymentEnabled()]);
+  const [session, paymentEnabled, space] = await Promise.all([
+    auth(),
+    getPaymentEnabled(),
+    getSpaceForCourseSlug(params.slug),
+  ]);
   let course;
   try {
     course = await getCourseDetail(params.slug, session?.user?.id ?? null);
@@ -44,16 +108,15 @@ export default async function CourseDetailPage({
   // but only once published.
   const publiclyReadable = course.publicAccess && course.status === "published";
 
-  // "Giảng dạy bởi" names the lead instructor(s), not everyone with edit rights —
-  // co-instructors and TAs keep their access without appearing on the hero.
-  const leadInstructors = course.instructors.filter((i) => i.role === "owner");
+  // "Giảng dạy bởi": trường Tác giả của khoá nếu có, không thì giảng viên chính — xem taughtByNames.
+  const taughtBy = taughtByNames(course);
 
   const totalLessons = course.modules.reduce((s, m) => s + m.lessons.length, 0);
 
   // Enrollment check + weekly/all-time leaderboard đều chỉ cần course.id/session,
   // không phụ thuộc nhau — chạy song song thay vì nối đuôi để rút ngắn thời gian
   // loading.tsx hiển thị khi chuyển trang từ catalog.
-  const [enrolled, weeklyLeaderboard, allTimeLeaderboard, accessPlans] = await Promise.all([
+  const [enrolled, weeklyLeaderboard, allTimeLeaderboard, accessPlans, paymentProviders] = await Promise.all([
     session?.user?.id ? isUserEnrolled(session.user.id, course.id) : Promise.resolve(false),
     getLeaderboard({
       scope: "course",
@@ -76,16 +139,26 @@ export default async function CourseDetailPage({
           select: { id: true, label: true, durationMonths: true, priceCents: true, currency: true },
         })
       : Promise.resolve([] as AccessPlanOption[]),
+    // Chỉ hỏi cổng nào đã cấu hình khi trang thật sự có nút thanh toán (bật thanh toán toàn hệ thống).
+    paymentEnabled ? getConfiguredPaymentProviders().catch(() => []) : Promise.resolve([]),
   ]);
 
   const cheapestPlan = accessPlans[0];
+  // Thanh toán đã bật nhưng chưa cổng nào cấu hình (chưa có pháp nhân để đăng ký VNPay…): bán bằng chuyển khoản + mã
+  // kích hoạt, nên không hiện nút thanh toán lỗi mà hiện hướng dẫn do admin đặt (payment.transfer_instructions).
+  const noGateway = paymentEnabled && paymentProviders.length === 0;
+  const transferInstructions = noGateway ? await getSiteSetting("payment.transfer_instructions") : null;
   const priceLabel = !paymentEnabled
-    ? "Miễn phí"
+    ? t("catalog.free")
     : cheapestPlan
-      ? `Từ ${formatPrice(cheapestPlan.priceCents, cheapestPlan.currency)}`
+      ? t("catalog.from", { price: formatPrice(cheapestPlan.priceCents, cheapestPlan.currency) })
       : !isFree(course.priceCents)
         ? formatPrice(course.priceCents!, course.currency)
-        : "Miễn phí";
+        : t("catalog.free");
+
+  // Giá bán hiệu lực (gói rẻ nhất, hoặc giá phẳng) — để so với giá gốc khi hiện khuyến mãi.
+  const saleCents = cheapestPlan?.priceCents ?? (isFree(course.priceCents) ? null : course.priceCents);
+  const saleCurrency = cheapestPlan?.currency ?? course.currency;
 
   // Banner "chưa đăng ký" trong section Nội dung khóa học đã có đủ message +
   // action (Đăng ký ngay / liên hệ giáo viên) — sidebar không lặp lại nút nữa.
@@ -93,18 +166,53 @@ export default async function CourseDetailPage({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6 pb-28 lg:pb-10">
-      <Link href="/catalog" className="link inline-flex items-center gap-1 text-sm">
-        ← Catalog
-      </Link>
+      {/* Bản nháp (chủ khoá xem trước) không khai schema: không có gì để lên SERP. */}
+      {course.status === "published" && (
+        <JsonLd
+          data={[
+            breadcrumbJsonLd([
+              { name: t("catalog.home"), path: "/" },
+              { name: t("catalog.courses"), path: "/catalog" },
+              { name: course.title, path: `/catalog/${params.slug}` },
+            ]),
+            courseJsonLd({
+              slug: params.slug,
+              title: course.title,
+              description:
+                htmlToPlainText(course.description ?? "") ||
+                t("catalog.detail.metaDescription", { title: course.title, site: SITE_NAME }),
+              language: course.language,
+              level: course.level,
+              category: course.category,
+              coverUrl: course.coverUrl,
+              priceCents: cheapestPlan?.priceCents ?? course.priceCents,
+              currency: cheapestPlan?.currency ?? course.currency,
+              publishedAt: course.publishedAt,
+              paymentEnabled,
+              instructors: taughtBy,
+              modules: course.modules.map((m) => m.title),
+            }),
+          ]}
+        />
+      )}
+      {space ? (
+        <Link href={`${spaceHomePath(space)}#courses`} className="link inline-flex items-center gap-1 text-sm">
+          ← {space.name}
+        </Link>
+      ) : (
+        <Link href="/catalog" className="link inline-flex items-center gap-1 text-sm">
+          ← {t("catalog.backToCatalog")}
+        </Link>
+      )}
 
       {/* Paywall notice */}
       {showPaywall && (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-danger-200 bg-danger-50 px-5 py-4">
           <span className="text-xl"></span>
           <div className="flex-1">
-            <p className="text-sm font-semibold text-danger-700">Nội dung có phí</p>
+            <p className="text-sm font-semibold text-danger-700">{t("catalog.detail.paywallTitle")}</p>
             <p className="text-xs text-danger-600">
-              Bài học này yêu cầu đăng ký khoá học. Mua khoá để truy cập toàn bộ nội dung.
+              {t("catalog.detail.paywallBody")}
             </p>
           </div>
         </div>
@@ -114,8 +222,8 @@ export default async function CourseDetailPage({
       {showCancelled && (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-token bg-base-50 px-5 py-4">
           <div className="flex-1">
-            <p className="text-sm font-semibold">Thanh toán đã huỷ</p>
-            <p className="text-xs text-muted">Bạn có thể chọn lại gói và thử thanh toán bất cứ lúc nào.</p>
+            <p className="text-sm font-semibold">{t("catalog.detail.cancelledTitle")}</p>
+            <p className="text-xs text-muted">{t("catalog.detail.cancelledBody")}</p>
           </div>
         </div>
       )}
@@ -123,11 +231,13 @@ export default async function CourseDetailPage({
       {/* Hero */}
       <header className="relative mt-4 overflow-hidden rounded-2xl bg-brand-gradient p-8 text-white shadow-card-hover sm:p-10">
         <div className="absolute inset-0 bg-hero-grid opacity-20" style={{ backgroundSize: "20px 20px" }} aria-hidden />
-        <div className="relative">
+        {/* Ảnh bìa cột phải như banner trang học (chỉ từ lg); khoá không có bìa thì cột chữ chiếm cả bề ngang như cũ. */}
+        <div className="relative flex items-start gap-8">
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             {course.level && (
               <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
-                {LEVEL_LABEL[course.level] ?? course.level}
+                {courseLevelLabel(course.level, lang)}
               </span>
             )}
             {course.category && (
@@ -135,62 +245,65 @@ export default async function CourseDetailPage({
                 {course.category}
               </span>
             )}
-            <span className="inline-flex items-center rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wide backdrop-blur">
-              {course.language}
-            </span>
+            {course.language !== "vi" && (
+              <span className="inline-flex items-center rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium backdrop-blur">
+                {courseLanguageLabel(course.language, lang)}
+              </span>
+            )}
             {course.status !== "published" && (
               <span className="inline-flex items-center rounded-full bg-accent-400/90 px-2.5 py-0.5 text-xs font-semibold text-accent-900">
                 {course.status}
               </span>
             )}
-            {course.personalizationEnabled ? (
+            {/* Học viên chỉ cần biết khi khoá CÓ phản hồi cá nhân hoá; nhãn
+                "khoá thường" không giúp họ quyết định gì. */}
+            {course.personalizationEnabled && (
               <span
                 className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-brand-700"
-                title="Course có AI feedback theo skill: BKT, diagnostic, adaptive path, skill badge"
+                title={t("catalog.personalizationHint")}
               >
-                🤖 AI Feedback
-              </span>
-            ) : (
-              <span
-                className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium backdrop-blur"
-                title="LMS truyền thống — không AI feedback"
-              >
-                📚 Standard LMS
+                🤖 {t("catalog.personalization")}
               </span>
             )}
             {publiclyReadable && (
               <span
                 className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-brand-700"
-                title="Đọc được nội dung bài học mà không cần đăng nhập. Đăng ký để lưu tiến độ, làm bài và nhận phản hồi."
+                title={t("catalog.detail.publicHint")}
               >
-                🌐 Công khai
+                🌐 {t("catalog.detail.public")}
               </span>
             )}
           </div>
           <h1 className="mt-4 h-display text-3xl font-bold leading-tight sm:text-5xl">
             {course.title}
           </h1>
-          {leadInstructors.length > 0 && (
+          {taughtBy.length > 0 && (
             <p className="mt-3 text-sm text-white/85">
-              <span className="opacity-70">Giảng dạy bởi</span>{" "}
+              <span className="opacity-70">{t("catalog.detail.taughtBy")}</span>{" "}
               <span className="font-medium">
-                {leadInstructors.map((i) => i.user.displayName).join(", ")}
+                {taughtBy.join(", ")}
               </span>
             </p>
           )}
 
           {/* Stats — price + enroll moved to sticky sidebar below */}
           <div className="mt-6 flex flex-wrap gap-3">
-            <HeroStat label="Modules" value={course.modules.length} />
-            <HeroStat label="Bài học" value={totalLessons} />
+            <HeroStat label={t("catalog.detail.statModules")} value={course.modules.length} />
+            <HeroStat label={t("catalog.detail.statLessons")} value={totalLessons} />
             {paymentEnabled && (
               <div className="rounded-xl bg-white/15 px-4 py-2 backdrop-blur">
-                <div className="text-xs uppercase tracking-wide opacity-70">Học phí</div>
-                <div className="text-lg font-bold tabular-nums">{priceLabel}</div>
+                <div className="text-xs uppercase tracking-wide opacity-70">{t("catalog.detail.tuition")}</div>
+                <div className="flex flex-wrap items-baseline gap-x-2 text-lg font-bold tabular-nums">
+                  <PriceStrike originalCents={course.originalPriceCents} saleCents={saleCents} currency={saleCurrency} className="text-sm" />
+                  {priceLabel}
+                  <DiscountBadge originalCents={course.originalPriceCents} saleCents={saleCents} />
+                </div>
               </div>
             )}
           </div>
 
+        </div>
+        <CourseHeroCover url={course.coverUrl} />
         </div>
       </header>
 
@@ -199,7 +312,7 @@ export default async function CourseDetailPage({
         <section className="card mt-6">
           <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-faint">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden />
-            Về khóa học
+            {t("catalog.detail.about")}
           </div>
           <SafeHtml
             html={plainToRichHtml(course.description)}
@@ -211,24 +324,30 @@ export default async function CourseDetailPage({
       {/* Sticky mobile CTA — desktop dùng sidebar */}
       {course.status === "published" && (
         <StickyMobileCTA
+          label={t("reader.mainActions")}
           primary={paymentEnabled ? priceLabel : course.title}
           secondary={
             enrolled
-              ? "Bạn đã đăng ký"
-              : `${course.modules.length} modules · ${totalLessons} bài`
+              ? t("catalog.detail.alreadyEnrolled")
+              : t("catalog.detail.moduleLessonCount", { modules: course.modules.length, lessons: totalLessons })
           }
           action={
             course.enrollMode === "invite_only" && !enrolled ? (
-              <span className="text-sm text-muted">Cần link mời của lớp</span>
+              <span className="text-sm text-muted">{t("catalog.detail.inviteNeeded")}</span>
             ) : (
               <EnrollButton
                 courseId={course.id}
                 slug={params.slug}
                 alreadyEnrolled={enrolled}
                 priceCents={course.priceCents}
+                originalPriceCents={course.originalPriceCents}
                 currency={course.currency}
                 paymentEnabled={paymentEnabled}
                 accessPlans={accessPlans}
+                paymentProviders={paymentProviders}
+                noGateway={noGateway}
+                transferInstructions={transferInstructions}
+                hidePrice
               />
             )
           }
@@ -239,9 +358,9 @@ export default async function CourseDetailPage({
         {/* Curriculum — main column */}
         <section className="lg:col-span-2">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-xl font-semibold">Nội dung khóa học</h2>
+            <h2 className="text-xl font-semibold">{t("catalog.detail.curriculum")}</h2>
             <span className="text-xs text-faint">
-              {course.modules.length} modules · {totalLessons} bài
+              {t("catalog.detail.moduleLessonCount", { modules: course.modules.length, lessons: totalLessons })}
             </span>
           </div>
 
@@ -254,18 +373,17 @@ export default async function CourseDetailPage({
               <Lock className="h-5 w-5 shrink-0" aria-hidden />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold">
-                  Bạn chưa đăng ký khoá học này
+                  {t("catalog.detail.notEnrolledTitle")}
                 </p>
                 {course.enrollMode === "invite_only" ? (
                   // invite_only không có nút đăng ký tự phục vụ nào để bấm —
                   // nói luôn cần gì ở đây thay vì mời bấm vào ngõ cụt.
                   <p className="text-xs">
-                    Hãy liên hệ giáo viên để lấy link vào khoá học.
+                    {t("catalog.detail.contactTeacher")}
                   </p>
                 ) : (
                   <p className="text-xs">
-                    Hãy đăng ký khoá học để bắt đầu nội dung học tập ngay hôm
-                    nay.
+                    {t("catalog.detail.enrollToStart")}
                   </p>
                 )}
               </div>
@@ -280,9 +398,13 @@ export default async function CourseDetailPage({
                   courseId={course.id}
                   slug={params.slug}
                   priceCents={course.priceCents}
+                  originalPriceCents={course.originalPriceCents}
                   currency={course.currency}
                   paymentEnabled={paymentEnabled}
                   accessPlans={accessPlans}
+                  paymentProviders={paymentProviders}
+                  noGateway={noGateway}
+                  transferInstructions={transferInstructions}
                 />
               )}
             </div>
@@ -290,19 +412,21 @@ export default async function CourseDetailPage({
 
           {course.modules.length === 0 ? (
             <div className="mt-4 rounded-2xl border border-dashed border-token p-10 text-center text-sm text-muted">
-              Chưa có nội dung.
+              {t("catalog.detail.noContent")}
             </div>
           ) : (
             <ol className="mt-4 space-y-4">
-              {course.modules.map((m) => (
+              {course.modules.map((m, mi) => {
+                const prefix = modulePrefix(m.title, mi);
+                return (
                 <li key={m.id} id={`module-${m.id}`} className="card">
                 <header className="flex items-baseline justify-between gap-3 border-b border-token pb-3">
                   <h3 className="text-base font-semibold">
-                    <span className="mr-2 text-faint">Module</span>
+                    {prefix && <span className="mr-2 text-faint">{prefix}</span>}
                     {m.title}
                   </h3>
                   <span className="text-xs text-faint">
-                    {m.lessons.length} bài
+                    {t("catalog.detail.lessonCount", { n: m.lessons.length })}
                   </span>
                 </header>
                 <ol className="mt-3 space-y-2">
@@ -333,7 +457,7 @@ export default async function CourseDetailPage({
                                nó không mở ra bài. */
                             <a
                               href="#dang-ky"
-                              title="Đăng ký khoá học để mở bài này"
+                              title={t("catalog.detail.lockedLesson")}
                               className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-default"
                             >
                               <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -344,22 +468,24 @@ export default async function CourseDetailPage({
                               where every lesson is open — the hero chip says it once. */}
                           {l.previewable && !publiclyReadable && !enrolled && (
                             <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand-700">
-                              Preview
+                              {t("catalog.detail.preview")}
                             </span>
                           )}
                           {(() => {
                             // Surface which lessons carry a lecture video, and how
                             // long it runs — otherwise the list gives no hint that
                             // some entries are 45 minutes of video and others a read.
-                            const v = l.contentItems.find((c) => c.type === "video");
+                            // getCourseDetail already returns only visible video items.
+                            const v = summarizeLessonVideos(
+                              l.contentItems.map((c) => ({ lessonId: l.id, payload: c.payload })),
+                            ).get(l.id);
                             if (!v) return null;
-                            const secs = (v.payload as { durationSec?: number } | null)
-                              ?.durationSec;
-                            const mins = secs ? Math.round(secs / 60) : null;
+                            const mins = minutesOf(v.durationSec);
                             return (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand-700">
-                                ▶ Video{mins ? ` · ${mins} phút` : ""}
-                              </span>
+                              <LessonVideoBadge
+                                label={t("learn.video.has")}
+                                duration={mins ? t("learn.minutes", { n: mins }) : null}
+                              />
                             );
                           })()}
                         </div>
@@ -367,13 +493,13 @@ export default async function CourseDetailPage({
                           <div className="mt-1 flex flex-wrap gap-1">
                             {/* Learners see the skill's human name; the code is
                                 an internal identifier and reads as noise here. */}
-                            {l.skillTags.map((t) => (
+                            {l.skillTags.map((tag) => (
                               <span
-                                key={t.skill.code}
-                                title={t.skill.code}
+                                key={tag.skill.code}
+                                title={tag.skill.code}
                                 className="inline-flex rounded-full bg-[rgb(var(--surface-muted))] px-2 py-0.5 text-[11px] text-faint"
                               >
-                                {t.skill.name}
+                                {tag.skill.name}
                               </span>
                             ))}
                           </div>
@@ -383,7 +509,8 @@ export default async function CourseDetailPage({
                   ))}
                 </ol>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           )}
         </section>
@@ -391,11 +518,6 @@ export default async function CourseDetailPage({
         {/* Sidebar TOC */}
         <aside className="lg:col-span-1">
           <div className="sticky top-20 space-y-4">
-            <CourseLeaderboardCard
-              courseId={course.id}
-              weekly={weeklyLeaderboard}
-              allTime={allTimeLeaderboard}
-            />
             {course.status === "published" &&
               // Banner "chưa đăng ký"/"liên hệ giáo viên" ở section Nội dung
               // khóa học đã đủ message + action rồi — không lặp lại nút ở
@@ -410,11 +532,9 @@ export default async function CourseDetailPage({
                   {paymentEnabled && accessPlans.length === 0 && !isFree(course.priceCents) && (
                     <div className="mb-3">
                       <div className="text-xs uppercase tracking-wide text-faint">
-                        Học phí
+                        {t("catalog.detail.tuition")}
                       </div>
-                      <div className="text-2xl font-bold tabular-nums">
-                        {formatPrice(course.priceCents!, course.currency)}
-                      </div>
+                      <PriceBlock align="left" originalCents={course.originalPriceCents} saleCents={course.priceCents!} currency={course.currency} />
                     </div>
                   )}
                   {!showEnrollNudge && (
@@ -423,13 +543,23 @@ export default async function CourseDetailPage({
                       slug={params.slug}
                       alreadyEnrolled={enrolled}
                       priceCents={course.priceCents}
+                originalPriceCents={course.originalPriceCents}
                       currency={course.currency}
                       paymentEnabled={paymentEnabled}
                       accessPlans={accessPlans}
+                      paymentProviders={paymentProviders}
+                      noGateway={noGateway}
+                      transferInstructions={transferInstructions}
                     />
                   )}
                 </div>
               )}
+            {/* Bảng xếp hạng đứng SAU thẻ đăng ký: học viên chưa ghi danh phải thấy nút vào học trước, không phải cuộn qua bảng. */}
+            <CourseLeaderboardCard
+              courseId={course.id}
+              weekly={weeklyLeaderboard}
+              allTime={allTimeLeaderboard}
+            />
           </div>
         </aside>
       </div>

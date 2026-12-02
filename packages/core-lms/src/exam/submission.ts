@@ -2,8 +2,10 @@ import { prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { emitEvent } from "../learning/events";
 import { gradeExamAnswer, type GradeResult } from "./grading";
+import { withReviewTokens } from "./public-config";
 import { assertSubjectOwnsAttempt, type ExamSubject } from "./subject";
 import { ExamError } from "./types";
+import { describeWeights, loadScoringPlan, scorePctFor } from "./weighted-score";
 import {
   canRevealAnswers,
   REVEAL_SESSION_SELECT,
@@ -32,12 +34,55 @@ async function loadAttemptForGrading(attemptId: string, db: PrismaClient) {
           courseId: true,
           showResultsAfterSubmit: true,
           kind: true,
+          purpose: true,
         },
       },
     },
   });
   if (!attempt) throw new ExamError("attempt_not_found");
   return attempt;
+}
+
+/**
+ * Đề Khảo sát (docs/tieu-chi/de-thi-khao-sat.md): nộp là xong, KHÔNG chấm. Câu trả lời
+ * giữ nguyên, không đặt điểm, không bao giờ "chờ chấm"; lượt không có score/scorePct;
+ * không phát exam.graded. Payload sự kiện không mang câu trả lời.
+ */
+async function finalizeSurveySubmission(
+  attempt: Awaited<ReturnType<typeof loadAttemptForGrading>>,
+  reason: "manual" | "timer_expired" | "force_submitted",
+  db: PrismaClient,
+): Promise<ExamSubmitResult> {
+  const nextStatus = reason === "timer_expired" ? "auto_submitted" : "submitted";
+  await db.examAnswer.updateMany({
+    where: { attemptId: attempt.id },
+    data: { autoScore: null, needsGrading: false },
+  });
+  await db.examAttempt.update({
+    where: { id: attempt.id },
+    data: { status: nextStatus, submittedAt: new Date(), gradedAt: null, score: null, scorePct: null },
+  });
+  const eventType =
+    reason === "manual" ? LearningEventType.ExamSubmitted : LearningEventType.ExamAutoSubmitted;
+  await emitEvent(
+    attempt.userId,
+    eventType,
+    {
+      examId: attempt.examId,
+      attemptId: attempt.id,
+      autoScore: 0,
+      fullyGraded: false,
+      survey: true,
+      ...(reason === "timer_expired" ? { reason: "timer_expired" as const } : {}),
+    },
+    {
+      courseId: attempt.exam.courseId,
+      candidateId: attempt.candidateId ?? undefined,
+      eventKey: `${eventType}:${attempt.id}`,
+    },
+    db,
+  );
+  return { autoScore: 0, fullyGraded: false, status: nextStatus };
 }
 
 async function loadQuestionsWithAnswers(
@@ -77,9 +122,11 @@ async function applyAutoGrading(
   attemptId: string,
   questions: QuestionWithAnswer[],
   db: PrismaClient,
-): Promise<{ autoScore: number; allGraded: boolean }> {
+): Promise<{ autoScore: number; allGraded: boolean; scoreOf: Map<string, number> }> {
   let autoScore = 0;
   let allGraded = true;
+  // Điểm hiệu lực từng câu — để tính điểm % theo trọng số của Phần (weighted-score.ts).
+  const scoreOf = new Map<string, number>();
   await (db as typeof prisma).$transaction(async (tx) => {
     for (const q of questions) {
       let result: GradeResult;
@@ -117,10 +164,13 @@ async function applyAutoGrading(
 
       const effective = result.autoScore ?? q.answer?.manualScore ?? null;
       if (effective === null) allGraded = false;
-      else autoScore += effective;
+      else {
+        autoScore += effective;
+        scoreOf.set(q.id, effective);
+      }
     }
   });
-  return { autoScore, allGraded };
+  return { autoScore, allGraded, scoreOf };
 }
 
 export interface ExamSubmitResult {
@@ -150,10 +200,10 @@ export async function finalizeSubmission(
       status: attempt.status as ExamSubmitResult["status"],
     };
   }
+  if (attempt.exam.purpose === "survey") return finalizeSurveySubmission(attempt, reason, db);
   const questions = await loadQuestionsWithAnswers(attempt.examId, attemptId, db);
-  const totalPoints = questions.reduce((s, q) => s + q.points, 0);
 
-  const { autoScore, allGraded } = await applyAutoGrading(attemptId, questions, db);
+  const { autoScore, allGraded, scoreOf } = await applyAutoGrading(attemptId, questions, db);
 
   const now = new Date();
   const nextStatus = allGraded
@@ -161,7 +211,7 @@ export async function finalizeSubmission(
     : reason === "timer_expired"
       ? "auto_submitted"
       : "submitted";
-  const scorePct = totalPoints > 0 ? (autoScore / totalPoints) * 100 : 0;
+  const scorePct = scorePctFor(await loadScoringPlan(attempt.examId, db), scoreOf, autoScore);
 
   await db.examAttempt.update({
     where: { id: attemptId },
@@ -243,15 +293,17 @@ export async function regradeExamAttempts(
 ): Promise<RegradeExamResult> {
   const exam = await db.exam.findUnique({
     where: { id: examId },
-    select: { id: true, courseId: true },
+    select: { id: true, courseId: true, purpose: true },
   });
   if (!exam) throw new ExamError("exam_not_found");
+  // Đề Khảo sát không chấm nên không có gì để chấm lại.
+  if (exam.purpose === "survey") return { attemptsProcessed: 0, attemptsChanged: 0, answersChanged: 0 };
 
   const questions = await db.examQuestion.findMany({
     where: { examId },
     select: { id: true, type: true, config: true, points: true },
   });
-  const totalPoints = questions.reduce((s, q) => s + q.points, 0);
+  const plan = await loadScoringPlan(examId, db);
 
   const attempts = await db.examAttempt.findMany({
     where: {
@@ -287,6 +339,7 @@ export async function regradeExamAttempts(
     let autoAnswersChanged = 0;
     let scoreSum = 0;
     let allGraded = true;
+    const scoreOf = new Map<string, number>();
 
     await (db as typeof prisma).$transaction(async (tx) => {
       for (const q of questions) {
@@ -344,15 +397,19 @@ export async function regradeExamAttempts(
             autoAnswersChanged++;
           }
           scoreSum += newAuto;
+          scoreOf.set(q.id, newAuto);
         } else {
           // Tự luận: giữ nguyên điểm chấm tay.
           const eff = a?.manualScore ?? null;
           if (eff === null) allGraded = false;
-          else scoreSum += eff;
+          else {
+            scoreSum += eff;
+            scoreOf.set(q.id, eff);
+          }
         }
       }
 
-      const scorePct = totalPoints > 0 ? (scoreSum / totalPoints) * 100 : 0;
+      const scorePct = scorePctFor(plan, scoreOf, scoreSum);
       const nextStatus = allGraded
         ? "graded"
         : attempt.status === "auto_submitted"
@@ -485,12 +542,15 @@ export async function applyAutoGradingForAttempt(
   if (attempt.status === "in_progress") {
     throw new ExamError("attempt_not_submitted");
   }
+  // Phiếu Khảo sát nằm ở "đã nộp" vĩnh viễn — không bao giờ chấm (kể cả từ cron gỡ kẹt).
+  if (attempt.exam.purpose === "survey") {
+    return { autoScore: 0, fullyGraded: false, status: attempt.status as ExamSubmitResult["status"] };
+  }
   const questions = await loadQuestionsWithAnswers(attempt.examId, attemptId, db);
-  const totalPoints = questions.reduce((s, q) => s + q.points, 0);
-  const { autoScore, allGraded } = await applyAutoGrading(attemptId, questions, db);
+  const { autoScore, allGraded, scoreOf } = await applyAutoGrading(attemptId, questions, db);
 
   const now = new Date();
-  const scorePct = totalPoints > 0 ? (autoScore / totalPoints) * 100 : 0;
+  const scorePct = scorePctFor(await loadScoringPlan(attempt.examId, db), scoreOf, autoScore);
 
   await db.examAttempt.update({
     where: { id: attemptId },
@@ -605,6 +665,14 @@ export async function gradeStuckSubmittedAttempts(
       status: { in: ["submitted", "auto_submitted"] },
       score: null,
       submittedAt: { lt: cutoff, not: null },
+      // Hai loại luôn ở "đã nộp" + score = null mà KHÔNG kẹt, nên phải loại khỏi
+      // truy vấn (không thì chúng chiếm hết `take` mỗi lượt và bài kẹt thật không
+      // bao giờ tới lượt):
+      // - Phiếu Khảo sát: không bao giờ chấm.
+      // - Vấn đáp AI (kind=oral): chờ GV chốt điểm ở tab Chấm bài
+      //   (submitOralEvaluation); applyAutoGradingForAttempt ném exam_not_written,
+      //   nên trước khi loại ra, mỗi lượt cron ghi lại đúng 100 dòng lỗi (26/11/2026).
+      exam: { purpose: { not: "survey" }, kind: { not: "oral" } },
     },
     select: { id: true },
     take: batchSize,
@@ -712,6 +780,9 @@ export async function getExamAttemptResult(
     throw new ExamError("validation_failed", "attempt_in_progress");
   }
   const isFinal = attempt.status === "graded";
+  // Điểm % có thể mang trọng số theo Phần nên KHÔNG suy tổng điểm ngược từ
+  // score ÷ scorePct (sai khi có trọng số) — trả thẳng từ đề.
+  const plan = await loadScoringPlan(attempt.examId, db);
   return {
     attemptId,
     examId: attempt.examId,
@@ -719,6 +790,8 @@ export async function getExamAttemptResult(
     status: attempt.status,
     score: isFinal ? attempt.score : null,
     scorePct: isFinal ? attempt.scorePct : null,
+    totalPoints: plan.totalPoints,
+    weightsNote: describeWeights(plan),
     showDetails:
       isFinal && canRevealAnswers(attempt.session, attempt.exam, new Date()),
     answers: attempt.answers.map((a) => ({
@@ -818,7 +891,7 @@ export async function getExamAttemptReview(
         type: q.type,
         prompt: q.prompt,
         points: q.points,
-        config: q.config,
+        config: withReviewTokens(q.type, q.config),
         // explanation may be stored inside config.explanation for some question types
         explanation: (q.config as Record<string, unknown>).explanation as string | undefined ?? null,
         answer: ans

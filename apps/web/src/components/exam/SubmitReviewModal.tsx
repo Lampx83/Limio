@@ -14,6 +14,10 @@ interface Props {
   onCancel: () => void;
   onConfirm: () => void;
   onJump: (questionId: string) => void;
+  /** Đề thi thử nộp từng phần: đổi chữ và nói rõ không quay lại được. */
+  section?: { title: string; isLast: boolean };
+  /** Phiếu Khảo sát: không nói "bài", không nhắc điểm (docs/tieu-chi/de-thi-khao-sat.md AC6). */
+  survey?: boolean;
 }
 
 /**
@@ -28,6 +32,8 @@ export default function SubmitReviewModal({
   onCancel,
   onConfirm,
   onJump,
+  section,
+  survey = false,
 }: Props) {
   if (!open) return null;
   const unanswered = items.filter((i) => !i.answered);
@@ -43,11 +49,22 @@ export default function SubmitReviewModal({
       <div className="max-h-[85vh] w-full max-w-lg overflow-hidden rounded-lg bg-white shadow-xl">
         <div className="border-b border-default px-5 py-3">
           <h2 id="submit-review-title" className="text-base font-semibold">
-            Xem lại trước khi nộp bài
+            {section && !section.isLast
+              ? `Nộp ${section.title}?`
+              : survey
+                ? "Xem lại trước khi nộp phiếu"
+                : "Xem lại trước khi nộp bài"}
           </h2>
         </div>
 
         <div className="px-5 py-4 text-sm">
+          {section && (
+            <div className="mb-3 rounded border border-red-300 bg-red-50 p-3 font-medium text-red-800">
+              {section.isLast
+                ? "Đây là phần cuối: nộp phần này là nộp cả bài."
+                : "Sau khi nộp phần này bạn KHÔNG quay lại được. Thời gian còn lại của phần không được cộng sang phần sau."}
+            </div>
+          )}
           <p className="mb-3">
             Bạn đã trả lời{" "}
             <span className="font-semibold text-emerald-700">{answered}</span>
@@ -57,7 +74,7 @@ export default function SubmitReviewModal({
 
           {unanswered.length === 0 ? (
             <div className="rounded border border-emerald-300 bg-emerald-50 p-3 text-emerald-800">
-              ✓ Bạn đã trả lời tất cả các câu. Sẵn sàng nộp bài.
+              ✓ Bạn đã trả lời tất cả các câu. Sẵn sàng nộp {survey ? "phiếu" : "bài"}.
             </div>
           ) : (
             <div>
@@ -87,8 +104,9 @@ export default function SubmitReviewModal({
                 ))}
               </ul>
               <p className="mt-3 text-xs text-faint">
-                Các câu chưa trả lời sẽ bị tính 0 điểm. Bạn vẫn có thể nộp bài
-                nếu đã chắc chắn.
+                {survey
+                  ? `Bạn còn ${unanswered.length} câu chưa trả lời. Vẫn nộp phiếu?`
+                  : "Các câu chưa trả lời sẽ bị tính 0 điểm. Bạn vẫn có thể nộp bài nếu đã chắc chắn."}
               </p>
             </div>
           )}
@@ -116,8 +134,16 @@ export default function SubmitReviewModal({
             {submitting
               ? "Đang nộp…"
               : unanswered.length > 0
-                ? "Vẫn nộp bài"
-                : "Nộp bài"}
+                ? section && !section.isLast
+                  ? "Vẫn nộp phần này"
+                  : survey
+                    ? "Vẫn nộp phiếu"
+                    : "Vẫn nộp bài"
+                : section && !section.isLast
+                  ? "Nộp phần này"
+                  : survey
+                    ? "Nộp phiếu"
+                    : "Nộp bài"}
           </button>
         </div>
       </div>

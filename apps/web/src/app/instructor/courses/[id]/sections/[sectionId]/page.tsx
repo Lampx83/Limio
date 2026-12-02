@@ -1,15 +1,38 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getSectionRoster, CourseAuthzError, CourseError } from "@feedbackme/core-lms";
+import {
+  getSectionRoster,
+  getClassSchedule,
+  getCoursePlan,
+  getTeachingScope,
+  canGradeCourse,
+  assertCanViewSection,
+  getSectionAttendanceSummary,
+  getSectionGoal,
+  listCourseInstructors,
+  CourseAuthzError,
+  CourseError,
+} from "@feedbackme/core-lms";
+import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import SectionRosterClient from "./SectionRosterClient";
+import SectionScheduleClient from "./SectionScheduleClient";
+import SectionAttendanceSummary from "./SectionAttendanceSummary";
+import PackUpdateBanner from "./PackUpdateBanner";
+import SectionGoalsCard from "./SectionGoalsCard";
+import SectionTabs from "./SectionTabs";
+import { resolveSectionTab } from "@/lib/sectionTabs";
+import { loadLearnerGoalProgress } from "@/lib/goalProgress";
+import { getCourseCenterAccess } from "@/lib/centerAccess";
 
 export const dynamic = "force-dynamic";
 
 export default async function SectionRosterPage({
   params,
+  searchParams,
 }: {
   params: { id: string; sectionId: string };
+  searchParams: { tab?: string };
 }) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -33,23 +56,95 @@ export default async function SectionRosterPage({
 
   if (roster.section.courseId !== params.id) notFound();
 
+  // Người chỉ dạy (giảng viên trung tâm) chỉ vào lớp được xếp cho mình, và ở đây chỉ để xem.
+  const scope = await getTeachingScope(userId, params.id);
+  const canManage = scope === "manage";
+  // Quản trị trường xếp lớp mà không có tên trong khoá: không vào được trang khoá nên quay về trang "Lớp và giáo viên" của họ.
+  const backHref = !canManage ? "/instructor/lich-day" : (await canGradeCourse(userId, params.id)) ? `/instructor/courses/${params.id}?tab=sections` : `/org-admin/lop-hoc?khoa=${params.id}`;
+  if (!canManage) {
+    const sectionRow = await prisma.courseSection.findUnique({ where: { id: params.sectionId }, select: { instructorId: true } });
+    try {
+      await assertCanViewSection(userId, { id: params.sectionId, courseId: params.id, instructorId: sectionRow?.instructorId ?? null });
+    } catch (e) {
+      if (e instanceof CourseAuthzError) redirect("/instructor/dashboard");
+      throw e;
+    }
+  }
+
+  // Tính năng trung tâm (lịch dạy, chuyên cần, giáo trình) chỉ hiện khi khoá thuộc tổ chức loại trung tâm (hoặc đã có lịch); không thì trang lớp
+  // chỉ còn danh sách học viên như trước và không tốn thêm truy vấn.
+  const centerEnabled = await getCourseCenterAccess(params.id);
+  // Hai tab khi dùng tính năng trung tâm: "Lịch dạy" (đặt lịch, các buổi) và "Học viên" (chuyên cần, mục tiêu, danh sách).
+  // Mỗi tab chỉ tải dữ liệu của chính nó. Không dùng trung tâm: chỉ có danh sách học viên như trước.
+  const tab = resolveSectionTab(searchParams.tab, centerEnabled);
+  const showSchedule = centerEnabled && tab === "lich-day";
+  const showStudents = tab === "hoc-vien";
+  const [schedule, instructors, coursePlan] = showSchedule
+    ? await Promise.all([getClassSchedule(userId, params.sectionId), listCourseInstructors(params.id), getCoursePlan(userId, params.id)])
+    : [null, [], null];
+  // CENTER J — cây chương và bài của khoá để chọn bài đưa vào kế hoạch từng buổi (chỉ người quản khoá soạn kế hoạch).
+  const courseTree =
+    showSchedule && canManage
+      ? (
+          await prisma.module.findMany({
+            where: { courseId: params.id },
+            orderBy: { orderIndex: "asc" },
+            select: { id: true, title: true, isHidden: true, lessons: { orderBy: { orderIndex: "asc" }, select: { id: true, title: true, isHidden: true } } },
+          })
+        ).map((m) => ({ id: m.id, title: m.title, lessons: m.lessons.map((l) => ({ id: l.id, title: l.title, hidden: l.isHidden || m.isHidden })) }))
+      : [];
+  const [attendance, sectionGoal, goalRows] =
+    centerEnabled && showStudents
+      ? await Promise.all([
+          getSectionAttendanceSummary(userId, params.sectionId),
+          getSectionGoal(userId, params.sectionId),
+          loadLearnerGoalProgress(userId, params.sectionId),
+        ])
+      : [null, null, []];
+  const teachers = instructors.map((i) => ({ id: i.userId, name: i.displayName }));
+  const autoSendSummary = showSchedule
+    ? ((await prisma.courseSection.findUnique({ where: { id: params.sectionId }, select: { autoSendSummary: true } }))?.autoSendSummary ?? true)
+    : true;
+
   return (
     <main>
       <Link
-        href={`/instructor/courses/${params.id}?tab=sections`}
+        href={backHref}
         className="text-sm font-medium text-lime-700 hover:text-lime-800 hover:underline dark:text-lime-400 dark:hover:text-lime-300"
       >
-        ← {roster.section.courseTitle}
+        ← {canManage ? roster.section.courseTitle : "Lịch dạy"}
       </Link>
       <h1 className="mt-3 text-2xl font-bold">{roster.section.name}</h1>
       {roster.section.description && (
         <p className="mt-1 text-sm text-faint">{roster.section.description}</p>
       )}
-      <SectionRosterClient
-        courseId={params.id}
-        sectionId={params.sectionId}
-        initial={roster}
-      />
+      {centerEnabled && <SectionTabs courseId={params.id} sectionId={params.sectionId} active={tab} />}
+      {canManage && coursePlan?.pack?.hasUpdate && (
+        <PackUpdateBanner
+          courseId={params.id}
+          packTitle={coursePlan.pack.title}
+          copiedVersion={coursePlan.pack.copiedVersion}
+          currentVersion={coursePlan.pack.currentVersion}
+        />
+      )}
+      {schedule && <SectionScheduleClient courseId={params.id} sectionId={params.sectionId} initial={schedule} teachers={teachers} canManage={canManage} viewerId={userId} autoSendSummary={autoSendSummary} courseTree={courseTree} />}
+      {attendance && <SectionAttendanceSummary summary={attendance} />}
+      {centerEnabled && showStudents && (
+        <SectionGoalsCard
+          sectionId={params.sectionId}
+          courseId={params.id}
+          canManage={canManage}
+          sectionGoal={sectionGoal}
+          rows={JSON.parse(JSON.stringify(goalRows))}
+        />
+      )}
+      {showStudents && (
+        <SectionRosterClient
+          courseId={params.id}
+          sectionId={params.sectionId}
+          initial={roster}
+        />
+      )}
     </main>
   );
 }

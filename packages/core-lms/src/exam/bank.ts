@@ -22,6 +22,7 @@ import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { assertCanEditCourse, assertCanEditExam, canEditCourse } from "../courses/authz";
 import { ExamError } from "./types";
 import { configSchemaForType } from "./schemas";
+import { bankQuestionIdsInExam } from "./bankQuestionsInExam";
 
 const BankVisibility = z.enum(["private", "course", "org"]);
 const QuestionType = z.enum([
@@ -608,6 +609,30 @@ export async function listTopicsInBank(
 }
 
 /**
+ * Số câu ĐÃ PUBLISH theo từng chủ đề của 1 ngân hàng (chỉ câu published mới được
+ * rút ngẫu nhiên vào đề). Chủ đề chưa có câu published thì không có khoá.
+ * Cùng quyền xem với listTopicsInBank.
+ */
+export async function countPublishedByTopic(
+  actorUserId: string,
+  bankId: string,
+  db: PrismaClient = prisma,
+): Promise<Record<string, number>> {
+  const visibleIds = await visibleBankIds(actorUserId, db);
+  if (!visibleIds.includes(bankId)) return {};
+  const rows = await db.$queryRaw<Array<{ topic: string; n: bigint }>>`
+    SELECT config->>'topic' AS topic, COUNT(*) AS n
+    FROM "BankQuestion"
+    WHERE "bankId" = ${bankId}
+      AND status = 'published'
+      AND config ? 'topic'
+      AND config->>'topic' <> ''
+    GROUP BY 1
+  `;
+  return Object.fromEntries(rows.map((r) => [r.topic, Number(r.n)]));
+}
+
+/**
  * Hard-delete a single BankQuestion. Cascade aware (giống deleteBank):
  *   - BankQuestionVersion / BankQuestionSkillTag / BankQuestionStats cascade
  *     khi xoá row chính.
@@ -698,6 +723,8 @@ export interface SearchFilters {
    * Postgres JSON path filter để match.
    */
   topics?: string[];
+  /** Loại các câu này khỏi kết quả (vd câu đã có trong đề đang soạn). */
+  excludeIds?: string[];
   limit?: number;
   cursor?: string;
 }
@@ -825,6 +852,9 @@ export async function searchQuestions(
     // q và topics đều là điều kiện OR bên trong; ghép bằng AND, KHÔNG để chung
     // một khoá `OR` (spread sau sẽ ghi đè spread trước, mất bộ lọc từ khoá).
     AND: textAndTopicClauses(filters),
+    ...(filters.excludeIds && filters.excludeIds.length > 0
+      ? { id: { notIn: filters.excludeIds } }
+      : {}),
   };
 
   // Đếm song song findMany để UI hiển thị "X câu khớp" + chọn "Tất cả X".
@@ -921,7 +951,9 @@ export async function searchQuestions(
     lastSampledAt: r.lastSampledAt?.toISOString() ?? null,
     examRoundCodes: [
       ...new Set(
-        r.copiedTo.flatMap((c) => c.examQuestion.exam.schedules.map((s) => s.round.code)),
+        r.copiedTo.flatMap((c) =>
+          c.examQuestion.exam.schedules.map((s) => s.round?.code ?? null),
+        ).filter((code): code is string => code !== null),
       ),
     ].sort(),
   }));
@@ -1132,6 +1164,8 @@ export async function copyBankQuestionToExam(
     select: { id: true, courseId: true, createdById: true, status: true, purpose: true },
   });
   if (!exam) throw new ExamError("exam_not_found");
+  // Câu ngân hàng luôn có đáp án đúng — không chép vào đề Khảo sát.
+  if (exam.purpose === "survey") throw new ExamError("validation_failed", "survey_import_unsupported");
 
   // Câu chưa kết nạp vào kho CHỈ được chở bởi đề thử nghiệm — đó chính là lý do
   // đề thử nghiệm tồn tại. Đề thi thật vẫn chỉ nhận câu đã published, giữ
@@ -1160,6 +1194,10 @@ export async function copyBankQuestionToExam(
     const attempts = await db.examAttempt.count({ where: { examId } });
     if (attempts > 0) throw new ExamError("exam_has_attempts");
   }
+
+  // Một câu ngân hàng chỉ vào một đề một lần: thêm lần hai là trùng câu.
+  if ((await bankQuestionIdsInExam(examId, db)).includes(bankQuestionId))
+    throw new ExamError("bank_question_already_in_exam");
 
   // Resolve orderInExam: append to end if not specified.
   const next =

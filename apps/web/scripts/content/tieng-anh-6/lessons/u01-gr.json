@@ -1,0 +1,227 @@
+{
+ "unit": 1,
+ "kind": "gr",
+ "data": {
+  "intro": "Thì hiện tại đơn giúp bạn nói về thói quen, sự thật và lịch trình hàng ngày tại ngôi trường mới của mình. Hôm nay, Kim và Bao sẽ chia sẻ về những gì họ thường làm ở trường và cách sử dụng đúng động từ với 'he' và 'she'.",
+  "rules": [
+   {
+    "title": "Thì hiện tại đơn với chủ ngữ I, You, We, They",
+    "explain": "Chúng ta dùng thì hiện tại đơn để nói về thói quen hoặc sự thật. Với các chủ ngữ I, You, We, They, động từ giữ nguyên dạng gốc (không thêm 's' hay 'es').",
+    "examples": [
+     [
+      "I go to school by bus.",
+      "Tôi đi học bằng xe buýt."
+     ],
+     [
+      "We study English every day.",
+      "Chúng tôi học tiếng Anh mỗi ngày."
+     ],
+     [
+      "They have a new classroom.",
+      "Họ có một lớp học mới."
+     ]
+    ]
+   },
+   {
+    "title": "Thì hiện tại đơn với chủ ngữ He, She, It (dạng khẳng định)",
+    "explain": "Khi chủ ngữ là He (anh ấy), She (cô ấy), hoặc It (nó), chúng ta phải thêm 's' hoặc 'es' vào cuối động từ. Đây là lỗi phổ biến nhất khi học tiếng Anh.",
+    "examples": [
+     [
+      "Kim looks smart in her uniform.",
+      "Kim trông bảnh bao trong bộ đồng phục của cô ấy."
+     ],
+     [
+      "Bao plays football at the playground.",
+      "Bao chơi bóng đá ở sân trường."
+     ],
+     [
+      "She has a new calculator.",
+      "Cô ấy có một chiếc máy tính bỏ túi mới."
+     ]
+    ]
+   },
+   {
+    "title": "Trạng từ chỉ tần suất (Adverbs of frequency)",
+    "explain": "Các từ như 'always' (luôn luôn), 'usually' (thường xuyên), 'often' (thường), 'sometimes' (đôi khi) và 'never' (không bao giờ) giúp nói về mức độ thường xuyên của một hành động. Chúng thường đứng trước động từ thường.",
+    "examples": [
+     [
+      "I always do my homework.",
+      "Tôi luôn làm bài tập về nhà."
+     ],
+     [
+      "He usually goes to the library.",
+      "Anh ấy thường đi thư viện."
+     ],
+     [
+      "They sometimes play in the garden.",
+      "Họ đôi khi chơi trong vườn."
+     ]
+    ]
+   },
+   {
+    "title": "Dạng phủ định và nghi vấn",
+    "explain": "Để tạo câu phủ định hoặc câu hỏi, chúng ta dùng trợ động từ 'do' hoặc 'does'. Với He/She/It, dùng 'does' (hoặc 'doesn't'). Với các chủ ngữ khác, dùng 'do' (hoặc 'don't'). Động từ chính quay lại dạng gốc.",
+    "examples": [
+     [
+      "She doesn't like art.",
+      "Cô ấy không thích môn mỹ thuật."
+     ],
+     [
+      "Do you have a sharpener?",
+      "Bạn có cục tẩy không?"
+     ],
+     [
+      "Does Bao live near the school?",
+      "Bao có sống gần trường không?"
+     ]
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "She plays footballs every weekend.",
+    "right": "She plays football every weekend.",
+    "why": "Không thêm 's' vào danh từ 'football' khi nói chung về môn thể thao này; chỉ thêm 's' vào động từ 'play' vì chủ ngữ là 'She'."
+   },
+   {
+    "wrong": "They doesn't have a new bag.",
+    "right": "They don't have a new bag.",
+    "why": "Với chủ ngữ 'They', chúng ta dùng 'don't' chứ không dùng 'doesn't'. 'Doesn't' chỉ dùng cho He/She/It."
+   },
+   {
+    "wrong": "Kim always go to the library.",
+    "right": "Kim always goes to the library.",
+    "why": "Chủ ngữ 'Kim' (She) cần động từ thêm 's'. Động từ 'go' trở thành 'goes'."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Choose the correct sentence.",
+    "options": [
+     "He go to school by bus.",
+     "He goes to school by bus.",
+     "He going to school by bus.",
+     "He go to school by buses."
+    ],
+    "answer": 1,
+    "why": "Chủ ngữ là 'He' (số ít), nên động từ 'go' phải thêm 'es' thành 'goes'."
+   },
+   {
+    "type": "mcq",
+    "q": "Complete the sentence: We ____ art on Mondays.",
+    "options": [
+     "has",
+     "have",
+     "having",
+     "haves"
+    ],
+    "answer": 1,
+    "why": "Chủ ngữ 'We' (số nhiều) đi với động từ nguyên mẫu 'have'. 'Has' chỉ dùng cho He/She/It."
+   },
+   {
+    "type": "tf",
+    "q": "In the sentence 'She never plays football', the word 'never' is an adverb of frequency.",
+    "answer": true,
+    "why": "'Never' là một trạng từ chỉ tần suất, có nghĩa là 'không bao giờ'."
+   },
+   {
+    "type": "fill",
+    "q": "Bao ____ his homework every day.",
+    "answers": [
+     "does"
+    ],
+    "why": "Chủ ngữ 'Bao' (He) cần động từ thêm 's'. Động từ 'do' trở thành 'does'."
+   },
+   {
+    "type": "mcq",
+    "q": "Which question is correct?",
+    "options": [
+     "Do she like music?",
+     "Does she like music?",
+     "Do she likes music?",
+     "Does she likes music?"
+    ],
+    "answer": 1,
+    "why": "Với chủ ngữ 'She', câu hỏi dùng 'Does'. Khi có 'Does', động từ chính quay về dạng gốc 'like' (không thêm 's')."
+   },
+   {
+    "type": "fill",
+    "q": "They ____ a new school bag.",
+    "answers": [
+     "have"
+    ],
+    "why": "Chủ ngữ 'They' (số nhiều) đi với động từ 'have' ở dạng nguyên mẫu."
+   },
+   {
+    "type": "mcq",
+    "q": "Choose the negative sentence.",
+    "options": [
+     "She not like art.",
+     "She doesn't like art.",
+     "She don't like art.",
+     "She no like art."
+    ],
+    "answer": 1,
+    "why": "Để tạo câu phủ định cho He/She/It, chúng ta dùng 'doesn't' + động từ nguyên mẫu."
+   },
+   {
+    "type": "tf",
+    "q": "The word 'usually' comes before the verb in a positive sentence.",
+    "answer": true,
+    "why": "Trạng từ chỉ tần suất như 'usually' thường đứng trước động từ chính (ví dụ: 'usually go')."
+   },
+   {
+    "type": "fill",
+    "q": "Kim ____ her uniform every morning.",
+    "answers": [
+     "wears"
+    ],
+    "why": "Chủ ngữ 'Kim' (She) cần động từ thêm 's'. 'Wear' trở thành 'wears'."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the correct question for 'They play football'?",
+    "options": [
+     "Does they play football?",
+     "Do they plays football?",
+     "Do they play football?",
+     "Do they playing football?"
+    ],
+    "answer": 2,
+    "why": "Chủ ngữ 'They' dùng 'Do'. Động từ chính 'play' giữ nguyên dạng."
+   },
+   {
+    "type": "fill",
+    "q": "He ____ never late for class.",
+    "answers": [
+     "is"
+    ],
+    "why": "Câu này dùng động từ to be 'is' vì 'late' là tính từ. 'He' đi với 'is'."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "She always wears a smart uniform.",
+      "Cô ấy luôn mặc bộ đồng phục bảnh bao."
+     ],
+     [
+      "Do they have a new compass?",
+      "Họ có một chiếc com-pa mới không?"
+     ],
+     [
+      "He doesn't like history.",
+      "Anh ấy không thích môn lịch sử."
+     ],
+     [
+      "We often study in the library.",
+      "Chúng tôi thường học trong thư viện."
+     ]
+    ],
+    "why": "Bài tập này giúp bạn kiểm tra khả năng dịch và hiểu nghĩa của các câu sử dụng thì hiện tại đơn và trạng từ tần suất."
+   }
+  ]
+ },
+ "unresolved": []
+}

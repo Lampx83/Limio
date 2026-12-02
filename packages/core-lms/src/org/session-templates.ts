@@ -11,6 +11,7 @@ import { z } from "zod";
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { isOrgAdminOf } from "../auth/roles";
 import { ExamError } from "../exam/types";
+import { clampSessionCap, getPlanLimit } from "../plans/quota";
 
 const TIME_REGEX = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -164,6 +165,8 @@ export async function instantiateSessionsFromTemplates(
   dates: string[], // YYYY-MM-DD format
   timezone: string,
   db: PrismaClient,
+  /** Người tạo các ca: ghi `createdById` và chụp số thí sinh tối đa theo gói của họ. */
+  actorUserId?: string,
 ): Promise<{ created: number }> {
   if (templateIds.length === 0 || dates.length === 0)
     return { created: 0 };
@@ -173,6 +176,9 @@ export async function instantiateSessionsFromTemplates(
   });
   if (templates.length === 0) return { created: 0 };
 
+  const planCap = actorUserId
+    ? await getPlanLimit(actorUserId, "exam.session.max_candidates", db)
+    : null;
   const multiDay = dates.length > 1;
   let created = 0;
   let nextOrder = 0;
@@ -189,6 +195,8 @@ export async function instantiateSessionsFromTemplates(
           data: {
             roundId,
             examId, // service caller resolves default exam for the course
+            createdById: actorUserId ?? null,
+            maxCandidates: clampSessionCap(undefined, planCap),
             code,
             title,
             opensAt,

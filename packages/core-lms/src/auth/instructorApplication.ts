@@ -2,6 +2,7 @@ import { z } from "zod";
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { RoleName } from "@feedbackme/shared-types";
 import { grantRole } from "./roles";
+import { PlanLimitError } from "../plans/quota";
 import { logAudit } from "./audit";
 import { sendTemplatedEmail } from "../email/templates";
 
@@ -127,7 +128,19 @@ export async function approveInstructorApplication(
     include: { user: { select: { id: true, email: true, displayName: true } } },
   });
 
-  await grantRole(adminId, { targetUserId: app.userId, roleName: RoleName.Instructor }, db);
+  try {
+    await grantRole(adminId, { targetUserId: app.userId, roleName: RoleName.Instructor }, db);
+  } catch (e) {
+    // Tổ chức của người nộp đơn đã đủ số giáo viên của gói: trả đơn về chờ duyệt
+    // để admin duyệt lại sau khi nâng gói, không để đơn "đã duyệt" mà chưa có vai.
+    if (e instanceof PlanLimitError) {
+      await db.instructorApplication.update({
+        where: { id: applicationId },
+        data: { status: "pending", reviewedByUserId: null, reviewedAt: null },
+      });
+    }
+    throw e;
+  }
   await logAudit(
     {
       action: "instructor_application.approved",

@@ -439,6 +439,167 @@ Quyền truy cập khoá {{courseTitle}} của bạn sẽ hết hạn vào {{exp
     ],
   },
 
+  {
+    key: "order.confirmation",
+    name: "Xác nhận đơn hàng (đã thanh toán)",
+    description: "Gửi một lần ngay khi thanh toán thành công (VNPay, SePay…) và quyền học đã mở: cảm ơn + biên nhận.",
+    category: "course",
+    subject: "Limio xác nhận đơn hàng {{orderCode}}",
+    bodyHtml: [
+      h.title("Cảm ơn bạn đã mua khoá học!"),
+      hello("learnerName"),
+      h.p("Limio đã nhận được thanh toán của bạn và mở quyền học ngay. Cảm ơn bạn đã tin tưởng Limio."),
+      h.facts([
+        ["Mã đơn hàng", "{{orderCode}}"],
+        ["Nội dung", "{{itemTitle}}"],
+        ["Số tiền", "{{amountText}}"],
+        ["Hình thức", "{{methodLabel}}"],
+        ["Thời điểm", "{{paidAtText}}"],
+        ["Hạn sử dụng", "{{accessText}}"],
+      ]),
+      h.button("actionUrl", "{{actionLabel}}"),
+      h.linkFallback("actionUrl"),
+      h.small("Hãy giữ email này làm biên nhận. Cần hỗ trợ về đơn hàng, bạn chỉ cần trả lời thư này và nêu mã đơn hàng."),
+    ].join("\n"),
+    bodyText: `Xin chào {{learnerName}},
+
+Limio đã nhận được thanh toán của bạn và mở quyền học ngay. Cảm ơn bạn!
+
+Mã đơn hàng: {{orderCode}}
+Nội dung: {{itemTitle}}
+Số tiền: {{amountText}}
+Hình thức: {{methodLabel}}
+Thời điểm: {{paidAtText}}
+Hạn sử dụng: {{accessText}}
+
+{{actionLabel}}: {{actionUrl}}
+
+Hãy giữ email này làm biên nhận. Cần hỗ trợ, bạn chỉ cần trả lời thư này và nêu mã đơn hàng.`,
+    variables: [
+      V.learnerName,
+      { name: "orderCode", label: "Mã đơn hàng", example: "LMK3F9X2QW7A", required: true },
+      { name: "itemTitle", label: "Nội dung đã mua", example: "Limio HSK4 (3.0) - Quyển 1", required: true },
+      { name: "amountText", label: "Số tiền", example: "199.000 ₫", required: true },
+      { name: "methodLabel", label: "Hình thức thanh toán", example: "SePay (QR, thẻ)", required: true },
+      { name: "paidAtText", label: "Thời điểm thanh toán", example: "25/11/2026 16:01", required: true },
+      { name: "accessText", label: "Hạn sử dụng", example: "25/11/2027", required: true },
+      { name: "actionUrl", label: "Link vào học", example: "https://limio.vn/learn/hsk-4-quyen-1", required: true },
+      { name: "actionLabel", label: "Chữ trên nút", example: "Vào học", required: true },
+    ],
+  },
+  {
+    key: "plan.purchase_confirmation",
+    name: "Xác nhận mua gói tài khoản",
+    description: "Gửi một lần khi thanh toán gói tài khoản thành công và gói đã được cấp hoặc gia hạn: cảm ơn + biên nhận.",
+    category: "course",
+    subject: "Limio đã nhận thanh toán gói {{planName}}",
+    bodyHtml: [
+      h.title("Cảm ơn thầy/cô đã nâng cấp gói!"),
+      h.p("Limio đã nhận được thanh toán và mở gói <strong>{{planName}}</strong> cho tài khoản của thầy/cô."),
+      `<table class="facts">
+  <tr><td>Gói</td><td>{{planName}}</td></tr>
+  <tr><td>Thời hạn</td><td>{{periodLabel}}</td></tr>
+  <tr><td>Số tiền</td><td>{{amount}}</td></tr>
+{{#if extendedUntil}}  <tr><td>Gia hạn đến</td><td>{{extendedUntil}}</td></tr>
+{{else}}  <tr><td>Bắt đầu</td><td>{{startsAt}}</td></tr>
+  <tr><td>Dùng đến</td><td>{{endsAt}}</td></tr>
+{{/if}}</table>`,
+      h.button("actionUrl", "Xem gói của tôi"),
+      h.linkFallback("actionUrl"),
+      h.small("Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này."),
+    ].join("\n"),
+    bodyText: `Limio đã nhận được thanh toán và mở gói {{planName}} cho tài khoản của thầy/cô.
+
+Gói: {{planName}}
+Thời hạn: {{periodLabel}}
+Số tiền: {{amount}}
+{{#if extendedUntil}}Gia hạn đến: {{extendedUntil}}{{else}}Bắt đầu: {{startsAt}}
+Dùng đến: {{endsAt}}{{/if}}
+
+Xem gói của tôi: {{actionUrl}}
+
+Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.`,
+    variables: [
+      { name: "planName", label: "Tên gói", example: "Pro", required: true },
+      { name: "periodLabel", label: "Thời hạn đã mua", example: "1 năm", required: true },
+      { name: "amount", label: "Số tiền", example: "990.000 ₫", required: true },
+      { name: "startsAt", label: "Ngày bắt đầu (trống khi gia hạn)", example: "10:00 29/11/2026", required: false },
+      { name: "endsAt", label: "Ngày dùng cuối", example: "hết ngày 29/11/2027", required: true },
+      { name: "extendedUntil", label: "Gia hạn đến (chỉ có khi gia hạn)", example: "hết ngày 29/12/2027", required: false },
+      { name: "actionUrl", label: "Link trang gói", example: "https://limio.vn/me/goi", required: true },
+    ],
+  },
+  {
+    key: "plan.expiring",
+    name: "Nhắc gói tài khoản sắp hết hạn",
+    description:
+      "Gửi 14 và 3 ngày trước khi gói tài khoản hết hạn (gói cá nhân gửi chủ gói, gói tổ chức gửi quản trị tổ chức). Gói tổ chức để trống actionUrl nên không có nút mua.",
+    category: "course",
+    subject: "{{#if headline}}{{headline}}{{else}}Gói tài khoản Limio sắp hết hạn{{/if}}",
+    bodyHtml: [
+      h.title("{{#if headline}}{{headline}}{{else}}Gói tài khoản Limio sắp hết hạn{{/if}}"),
+      h.p(
+        "Gói <strong>{{planName}}</strong>{{#if orgName}} của tổ chức <strong>{{orgName}}</strong>{{/if}} trên Limio còn <strong>{{daysLeft}} ngày</strong>, dùng được đến hết ngày {{endsAt}}.",
+      ),
+      h.p("{{renewText}}"),
+      `{{#if actionUrl}}${h.button("actionUrl", "Mở trang Gói tài khoản")}`,
+      `${h.linkFallback("actionUrl")}{{/if}}`,
+      h.small("Hết hạn, tài khoản trở về gói Miễn phí; nội dung đã tạo vẫn được giữ nguyên."),
+    ].join("\n"),
+    bodyText: `Gói {{planName}}{{#if orgName}} của tổ chức {{orgName}}{{/if}} trên Limio còn {{daysLeft}} ngày, dùng được đến hết ngày {{endsAt}}.
+
+{{renewText}}
+{{#if actionUrl}}
+Mở trang Gói tài khoản: {{actionUrl}}
+{{/if}}
+Hết hạn, tài khoản trở về gói Miễn phí; nội dung đã tạo vẫn được giữ nguyên.`,
+    variables: [
+      { name: "headline", label: "Tiêu đề (tên gói hoặc dùng thử, số ngày)", example: "Gói Pro của thầy/cô còn 14 ngày", required: true },
+      { name: "planName", label: "Tên gói", example: "Pro", required: true },
+      { name: "orgName", label: "Tên tổ chức (trống với gói cá nhân)", example: "Trường THPT A", required: false },
+      { name: "daysLeft", label: "Số ngày còn lại", example: "14", required: true },
+      { name: "endsAt", label: "Ngày dùng cuối", example: "12/12/2026", required: true },
+      { name: "renewText", label: "Câu hướng dẫn gia hạn", example: "Thầy/cô có thể gia hạn tại trang Gói tài khoản; thời gian gia hạn được cộng tiếp sau ngày hết hạn hiện tại.", required: true },
+      { name: "actionUrl", label: "Link trang gói (trống với gói tổ chức)", example: "https://limio.vn/me/goi", required: false },
+    ],
+  },
+  {
+    key: "course.activated",
+    name: "Đã kích hoạt bằng mã",
+    description: "Gửi khi người học đổi mã kích hoạt thành công (khoá hoặc combo). Không in lại mã, không có số tiền.",
+    category: "course",
+    subject: "Đã kích hoạt: {{itemTitle}}",
+    bodyHtml: [
+      h.title("Kích hoạt thành công!"),
+      hello("learnerName"),
+      h.p("Mã kích hoạt của bạn đã được áp dụng. Quyền học đã sẵn sàng."),
+      h.facts([
+        ["Nội dung", "{{itemTitle}}"],
+        ["Hạn sử dụng", "{{accessText}}"],
+      ]),
+      h.button("actionUrl", "{{actionLabel}}"),
+      h.linkFallback("actionUrl"),
+      h.small("Vì lý do an toàn, email này không in lại mã kích hoạt."),
+    ].join("\n"),
+    bodyText: `Xin chào {{learnerName}},
+
+Mã kích hoạt của bạn đã được áp dụng. Quyền học đã sẵn sàng.
+
+Nội dung: {{itemTitle}}
+Hạn sử dụng: {{accessText}}
+
+{{actionLabel}}: {{actionUrl}}
+
+Vì lý do an toàn, email này không in lại mã kích hoạt.`,
+    variables: [
+      V.learnerName,
+      { name: "itemTitle", label: "Nội dung đã kích hoạt", example: "Limio HSK4 (3.0) - Trọn bộ 5 quyển (5 khoá)", required: true },
+      { name: "accessText", label: "Hạn sử dụng", example: "25/11/2027", required: true },
+      { name: "actionUrl", label: "Link vào học", example: "https://limio.vn/me", required: true },
+      { name: "actionLabel", label: "Chữ trên nút", example: "Vào học", required: true },
+    ],
+  },
+
   // ============ GAMIFICATION ============
   {
     key: "gamification.level_up",
@@ -498,6 +659,91 @@ Xem tại: {{badgesUrl}}`,
   },
 
   // ============ NOTIFICATION ============
+  // ============ CENTER (lớp học có lịch) ============
+  {
+    key: "class.meeting_summary",
+    name: "Tổng kết buổi học (cả lớp)",
+    description: "Gửi cả lớp sau khi giáo viên kết thúc buổi: học gì, từ vựng, bài tập về nhà, buổi sau. Người vắng nhận thêm dòng bài cần học bù.",
+    category: "class",
+    subject: "Tổng kết buổi học: {{meetingLabel}} — {{courseTitle}}",
+    bodyHtml: [
+      hello("learnerName"),
+      h.p("Tổng kết buổi <strong>{{meetingLabel}}</strong> ({{meetingDate}}), lớp {{sectionName}}."),
+      "{{{makeupHtml}}}",
+      "{{#if learnedHtml}}<p><strong>Hôm nay học</strong></p>{{{learnedHtml}}}{{/if}}",
+      "{{#if vocabHtml}}<p><strong>Từ vựng cần ôn</strong></p>{{{vocabHtml}}}{{/if}}",
+      "{{#if homeworkHtml}}<p><strong>Bài tập về nhà</strong></p>{{{homeworkHtml}}}{{/if}}",
+      h.p("{{nextText}}"),
+      h.button("appUrl", "Xem lại trong Limio"),
+      h.small(`<a href="{{unsubscribeUrl}}">Không nhận email này nữa</a> (vẫn xem được trong ứng dụng).`),
+    ].join("\n"),
+    bodyText: `Chào {{learnerName}},
+
+Tổng kết buổi {{meetingLabel}} ({{meetingDate}}), lớp {{sectionName}}.
+{{makeupText}}
+{{#if learnedText}}
+Hôm nay học:
+{{learnedText}}
+{{/if}}{{#if vocabText}}
+Từ vựng cần ôn:
+{{vocabText}}
+{{/if}}{{#if homeworkText}}
+Bài tập về nhà:
+{{homeworkText}}
+{{/if}}
+{{nextText}}
+
+Xem lại: {{appUrl}}
+Không nhận email này nữa: {{unsubscribeUrl}}`,
+    variables: [
+      V.learnerName,
+      V.courseTitle,
+      { name: "sectionName", label: "Tên lớp", example: "HSK1 tối T3 T5", required: true },
+      { name: "meetingLabel", label: "Tên buổi", example: "Buổi 3: Các con số", required: true },
+      { name: "meetingDate", label: "Giờ buổi học", example: "Thứ Ba 03/11/2026 18:30", required: true },
+      { name: "learnedHtml", label: "Danh sách bài đã học (HTML)", example: "<ul><li>Từ vựng — Các con số</li></ul>" },
+      { name: "vocabHtml", label: "Từ vựng cần ôn (HTML)", example: "<ul><li>你好 (nǐ hǎo) — xin chào</li></ul>" },
+      { name: "homeworkHtml", label: "Bài tập về nhà (HTML)", example: "<ul><li>Viết 5 câu — hạn Chủ Nhật 08/11</li></ul>" },
+      { name: "nextText", label: "Buổi tiếp theo", example: "Buổi tiếp theo: Thứ Ba 10/11/2026 18:30, phòng B2.", required: true },
+      { name: "makeupHtml", label: "Dòng bài cần học bù (HTML, chỉ người vắng)", example: "" },
+      { name: "appUrl", label: "Link vào Lịch học", example: "https://limio.vn/me/lich-hoc", required: true },
+      { name: "unsubscribeUrl", label: "Link huỷ nhận email", example: "https://limio.vn/api/class-email/unsubscribe?token=abc", required: true },
+    ],
+  },
+  {
+    key: "class.student_note",
+    name: "Nhận xét sau buổi học (cá nhân)",
+    description: "Gửi riêng từng học viên sau khi giáo viên duyệt nhận xét. Bản nháp chưa duyệt không bao giờ được gửi.",
+    category: "class",
+    subject: "{{correctionLabel}}Nhận xét buổi học: {{meetingLabel}} — {{courseTitle}}",
+    bodyHtml: [
+      hello("learnerName"),
+      h.p("Nhận xét của thầy/cô sau buổi <strong>{{meetingLabel}}</strong> ({{meetingDate}}), lớp {{sectionName}}:"),
+      "{{{noteHtml}}}",
+      h.button("appUrl", "Xem lại trong Limio"),
+      h.small(`<a href="{{unsubscribeUrl}}">Không nhận email này nữa</a> (vẫn xem được trong ứng dụng).`),
+    ].join("\n"),
+    bodyText: `Chào {{learnerName}},
+
+Nhận xét của thầy/cô sau buổi {{meetingLabel}} ({{meetingDate}}), lớp {{sectionName}}:
+
+{{noteText}}
+
+Xem lại: {{appUrl}}
+Không nhận email này nữa: {{unsubscribeUrl}}`,
+    variables: [
+      V.learnerName,
+      V.courseTitle,
+      { name: "sectionName", label: "Tên lớp", example: "HSK1 tối T3 T5", required: true },
+      { name: "meetingLabel", label: "Tên buổi", example: "Buổi 3: Các con số", required: true },
+      { name: "meetingDate", label: "Giờ buổi học", example: "Thứ Ba 03/11/2026 18:30", required: true },
+      { name: "noteHtml", label: "Nội dung nhận xét (HTML)", example: "<p>Em làm tốt phần so sánh.</p>", required: true },
+      { name: "noteText", label: "Nội dung nhận xét (chữ)", example: "Em làm tốt phần so sánh.", required: true },
+      { name: "correctionLabel", label: "Nhãn đính chính (để trống nếu không phải đính chính)", example: "Đính chính: " },
+      { name: "appUrl", label: "Link vào Lịch học", example: "https://limio.vn/me/lich-hoc", required: true },
+      { name: "unsubscribeUrl", label: "Link huỷ nhận email", example: "https://limio.vn/api/class-email/unsubscribe?token=abc", required: true },
+    ],
+  },
   {
     key: "notification.weekly_digest",
     name: "Tóm tắt tuần",

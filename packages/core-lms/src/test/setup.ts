@@ -7,6 +7,7 @@ async function cleanDb() {
   // AuthProvider → LearningEvent → Quiz attempt chain → Course chain → User → Role.
   await prisma.$transaction([
     prisma.auditLog.deleteMany(),
+    prisma.siteSetting.deleteMany(),
     // Sổ ghi dung lượng: không có FK nên không tự dọn theo User/Course.
     prisma.storedFile.deleteMany(),
     prisma.verificationToken.deleteMany(),
@@ -50,7 +51,12 @@ async function cleanDb() {
     // CatalogSectionCourse cascades from either side, but a section with 0
     // courses has no Course FK to cascade from — must clear it explicitly.
     prisma.catalogSection.deleteMany(),
+    prisma.bankTransaction.deleteMany(), // nhật ký giao dịch ngân hàng (không có khoá ngoại nên không bị xoá theo đơn)
+    prisma.courseBundle.deleteMany(), // combo (không bị xoá theo khoá: chỉ các dòng khoá-trong-combo đi theo)
+    prisma.subscription.deleteMany(), // gói tài khoản: trước đơn/người dùng/tổ chức
     prisma.course.deleteMany(),
+    prisma.planPrice.deleteMany(),
+    prisma.plan.deleteMany(),
     prisma.skillPrerequisite.deleteMany(),
     prisma.skill.deleteMany(),
     prisma.misconception.deleteMany(),

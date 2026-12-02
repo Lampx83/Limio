@@ -28,6 +28,9 @@ model User {
   passwordHash                String?
   displayName                 String
   avatarUrl                   String?
+  // Mã số sinh viên do chính người dùng tự khai ở Cài đặt (không xác thực, không unique:
+  // chỉ để giáo viên đối chiếu). Nullable — phần lớn tài khoản không phải sinh viên.
+  studentCode                 String?
   // PR2.17 — Multi-tenancy: user thuộc về 1 Organization. Nullable trong
   // backfill phase; sẽ siết NOT NULL ở migration tiếp theo.
   organizationId              String?
@@ -66,21 +69,31 @@ model User {
   lessonEngagements              LessonEngagement[]
   verificationTokens             VerificationToken[]
   notes                          Note[]
+  lessonAnnotations              LessonAnnotation[]
+  lessonDrafts                   LessonDraft[]
+  lessonAnnotationReplies        LessonAnnotationReply[]
   courseProgress                 UserCourseProgress[]
   xpTransactions                 XpTransaction[]
   userBadges                     UserBadge[]
   streakRecords                  StreakRecord[]
   skillStates                    LearnerSkillState[]
+  flashcardStates                FlashcardState[]
+  questionReviewStates           QuestionReviewState[]
   misconceptionFlags             MisconceptionFlag[]
   feedbackDeliveries             FeedbackDelivery[]
   assignmentSubmissions          AssignmentSubmission[]    @relation("Submitter")
   gradedSubmissions              AssignmentSubmission[]    @relation("Grader")
+  aiGradeBatches                 AssignmentAiGradeBatch[]
+  oralAiGradeBatches             OralAiGradeBatch[]
   forumThreads                   ForumThread[]
   forumPosts                     ForumPost[]
   questProgress                  UserQuestProgress[]
   tournamentRegistrations        TournamentRegistration[]
   tournamentCreated              Tournament[]              @relation("TournamentCreator")
   tournamentTeamsCaptained       TournamentTeam[]          @relation("TeamCaptain")
+  courseTeamsCaptained           CourseTeam[]              @relation("CourseTeamCaptain")
+  courseTeamMemberships          CourseTeamMember[]
+  teamSubmissionsSubmitted       AssignmentSubmission[]    @relation("TeamSubmitter")
   hackathonVotes                 HackathonVote[]           @relation("HackathonVoter")
   tournamentJudgeOf              TournamentJudge[]         @relation("TournamentJudge")
   missionSubmissions             MissionSubmission[]
@@ -96,8 +109,10 @@ model User {
   aiTokenLedger                  AiTokenLedger[]
   aiTokenBalance                 AiTokenBalance?
   createdAccessCodes             CourseAccessCode[]        @relation("CourseAccessCodeCreator")
+  createdAccessCodeBatches       CourseAccessCodeBatch[]   @relation("CourseAccessCodeBatchCreator")
   redeemedAccessCodes            CourseAccessCode[]        @relation("CourseAccessCodeRedeemer")
   orders                         Order[]
+  subscriptions                  Subscription[]
   auditEntriesAsActor            AuditLog[]                @relation("AuditActor")
   auditEntriesAsTarget           AuditLog[]                @relation("AuditTarget")
   instructorApplications         InstructorApplication[]   @relation("InstructorApplicant")
@@ -116,6 +131,18 @@ model User {
   examMessagesSent          ExamMessage[]            @relation("ExamMessageSender")
   // A7.7.5 — Instructors mark proctor snapshots they've reviewed.
   proctorSnapshotsReviewed  AttemptProctorSnapshot[] @relation("ProctorSnapshotReviewer")
+  // CENTER C1 — buổi / khung giờ mà người này là giáo viên dự kiến.
+  classMeetingsPlanned      ClassMeeting[]           @relation("ClassMeetingPlannedTeacher")
+  classScheduleSlots        ClassScheduleSlot[]      @relation("ClassSlotPlannedTeacher")
+  // CENTER C2 — điểm danh của chính học viên, và các dòng điểm danh người này đã ghi.
+  studentAttendances        StudentAttendance[]      @relation("StudentAttendanceUser")
+  attendanceMarked          StudentAttendance[]      @relation("StudentAttendanceMarker")
+  meetingSummaryDeliveries  MeetingSummaryDelivery[] @relation("MeetingSummaryUser")
+  meetingNotes              MeetingStudentNote[]     @relation("MeetingNoteStudent")
+  learnerGoals              LearnerGoal[]            @relation("LearnerGoalOwner")
+  teacherCheckIns           TeacherCheckIn[]         @relation("TeacherCheckInTeacher")
+  /// CENTER C4 — tắt email tổng kết/nhận xét sau buổi học (vẫn đọc được trong app).
+  classEmailOptOut          Boolean                  @default(false)
   // P0 phòng thi — rooms this user is assigned to as proctor / grader.
   examRoomsAsProctor        ExamRoom[]               @relation("ExamRoomProctor")
   examRoomsAsGrader         ExamRoomGrader[]         @relation("ExamRoomGrader")
@@ -136,6 +163,7 @@ model User {
   // PR2.17 — Multi-tenancy
   organization Organization?       @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   orgAdminOf   OrganizationAdmin[]
+  orgReportViewerOf OrganizationReportViewer[]
 
   // Classroom tools
   classroomRandomPicks               ClassroomRandomPick[]
@@ -148,11 +176,13 @@ model User {
   ownedWhiteboards                   Whiteboard[]                       @relation("WhiteboardOwner")
   groupMemberships                   GroupMembership[]
   timerTemplates                     TimerTemplate[]
+  vanDapExams                        VanDapExam[]                       @relation("VanDapExamCreator")
   teachingActivityPlans              TeachingActivityPlan[]
   teachingActivityPlanCollaborations TeachingActivityPlanCollaborator[]
   teachingActivityPlanSaves          TeachingActivityPlanSave[]
   teachingActivityPlanLikes          TeachingActivityPlanLike[]
   liveDecks                          LiveDeck[]
+  liveDeckCollaborations             LiveDeckCollaborator[]
   liveDeckGroups                     LiveDeckGroup[]
   liveSessionsHosted                 LiveSession[]
 
@@ -176,9 +206,25 @@ model User {
   portfolio Portfolio?
 
   // A6 — Certification
-  certificates Certificate[]
+  certificates              Certificate[]
+  examPracticeSessions      ExamPracticeSession[]
+  examAiGradeBatches             ExamAiGradeBatch[]
+  examSessionsCreated       ExamSession[]          @relation("ExamSessionCreator")
+  writingFeedbacksReceived  WritingFeedback[]      @relation("WritingFeedbackOwner")
+  writingFeedbacksReviewed  WritingFeedback[]      @relation("WritingFeedbackReviewer")
+  submissionTranscripts     SubmissionTranscript[]
+  speakingFeedbacksReceived SpeakingFeedback[]     @relation("SpeakingFeedbackOwner")
+  speakingFeedbacksReviewed SpeakingFeedback[]     @relation("SpeakingFeedbackReviewer")
+
+  // Growth attribution — điểm chạm đầu tiên (utm/click-id/referrer) lúc đăng ký.
+  acquisitionTouch AcquisitionTouch?
+
+  // LANG đợt 2 — giáo trình học viên đã lưu ở Thư viện giáo trình (riêng tư, xoá theo tài khoản).
+  courseSaves CourseSave[]
 
   @@index([createdAt])
+  // Luồng growth events phân trang theo mốc xác minh email (xem AcquisitionTouch).
+  @@index([emailVerifiedAt])
 }
 
 model AuthProvider {
@@ -383,6 +429,14 @@ model UserFeatureOverride {
 // A2 — Course Management
 // =====================================================================
 
+/// Bốn mức hiển thị giảng viên ảo (AC3): ép, hiện (tắt được), tự bật, không hiện.
+enum VirtualLecturerMode {
+  BAT_BUOC
+  HIEN
+  TU_BAT
+  AN
+}
+
 enum CourseStatus {
   draft
   review
@@ -405,10 +459,17 @@ model Course {
   // PR2.17 — Multi-tenancy: course thuộc về 1 Organization. Nullable trong
   // backfill phase, sẽ siết NOT NULL sau.
   organizationId         String?
+  // CENTER C3 — khoá này là BẢN SAO của một giáo trình dựng sẵn; ghi phiên bản gói lúc sao chép
+  // để biết khi gói có bản mới. Gói bị xoá thì bản sao vẫn sống (sourcePackId về null).
+  sourcePackId           String?
+  sourcePackVersion      Int?
   slug                   String       @unique
   title                  String
   description            String       @db.Text
   language               String       @default("vi")
+  // A6 — % bài học phải hoàn thành để được cấp chứng nhận (mặc định 100 = học hết). Khoá MICRO4ASIA đặt 90.
+  // Khác "hoàn thành khoá" (course.completed, luôn là 100%): đây chỉ là điều kiện nhận chứng nhận.
+  certificateMinCompletionPct Int       @default(100)
   level                  String       @default("beginner") // beginner | intermediate | advanced
   category               String?
   coverUrl               String?
@@ -424,7 +485,28 @@ model Course {
   /// B16 — mở tự do hay chỉ vào bằng link mời lớp. Mặc định `open` để mọi khoá
   /// đang có giữ nguyên hành vi sau khi migrate.
   enrollMode             EnrollMode   @default(open)
+  /// Học liệu có bản quyền (docs/tieu-chi/hoc-lieu-nha-xuat-ban-P0.md, AC1). Bật thì file tải lên mà bài
+  /// của khoá tham chiếu chỉ phục vụ người có quyền vào khoá (ProtectedMediaFile), thay vì "ai có link
+  /// đều tải được". Mặc định tắt: khoá đang có và mọi URL đã nhúng giữ nguyên hành vi.
+  protectedMedia         Boolean      @default(false)
+  /// LANG đợt 2 (docs/tieu-chi/limio-language-hoc-vien-dot-2.md) — Thư viện giáo trình. Chỉ có tác dụng khi khoá
+  /// `published` và `enrollMode = open`. Mặc định tắt: khoá đang có không tự xuất hiện ở thư viện.
+  inLibrary              Boolean      @default(false)
+  /// Màu nhấn của bộ sách ("r,g,b", vd "229,0,92"): trang học viên của khoá dùng màu này cho khối luyện tập để khớp với thân bài. Trống = màu Limio.
+  themeColor             String?
+  publisher              String?
+  authors                String?
+  edition                String?
+  /// Mức hoặc khoảng CEFR: "A2", "B1-B2" (kiểm ở core-lms/language/library.ts).
+  levelBand              String?
+  /// Kỹ năng trọng tâm: reading|listening|speaking|writing|grammar|vocabulary. Không dùng enum LanguageSkill
+  /// vì ngữ pháp và từ vựng không phải một trong bốn kỹ năng.
+  focusTags              String[]     @default([])
   personalizationEnabled Boolean      @default(false)
+  /// LANG G3 — chế độ ngoại ngữ: bật trang "Hồ sơ 4 kỹ năng" và ô chọn kỹ năng ở
+  /// form sửa bài. Bất biến (ép ở core-lms/courses.ts): languageMode ⇒
+  /// personalizationEnabled, vì nhãn kỹ năng chỉ đi vào Skill khi cá nhân hoá bật.
+  languageMode           Boolean      @default(false)
   // Public access: when true, anyone — including logged-out visitors — may read the
   // course's lessons (content + video) without enrolling, in the same read-only
   // preview mode a non-enrolled learner gets. Account-only features (progress,
@@ -432,15 +514,45 @@ model Course {
   // Only takes effect while `status = published`; a draft course is never public.
   // Default false — existing courses keep login-gated behaviour.
   publicAccess           Boolean      @default(false)
+  /// Khoá mẫu: admin đánh dấu để giảng viên chưa có khoá nào bấm vào xem một khoá
+  /// "dựng xong trông thế nào". Chỉ có tác dụng khi khoá đang published + publicAccess
+  /// (giảng viên mới không ghi danh nên cần đọc công khai mới xem được) — điều kiện
+  /// này được ép ở setCourseSample và lọc lại ở listSampleCourses.
+  isSample               Boolean      @default(false)
+  /// Mức giảng viên ảo RIÊNG của khoá; null = theo mặc định hệ thống (docs/tieu-chi/giang-vien-ao.md, AC1).
+  virtualLecturerMode    VirtualLecturerMode?
+  /// Khoá mẫu cho HỌC VIÊN (khác isSample — mẫu cho giảng viên): thẻ "Thử học ngay" trên trang Bắt đầu của
+  /// Người giảng ảo RIÊNG của khoá (mã trong VIRTUAL_LECTURERS, không phải khoá ngoại); null = theo mặc định
+  /// hệ thống (docs/tieu-chi/giang-vien-ao-theo-khoa.md).
+  virtualLecturerCode    String?
+  /// học viên chưa có khoá nào (docs/hoc-vien/trang-dau-hoc-vien-AC.md, AC3). null = không phải mẫu; có giá
+  /// trị = lúc admin bật, trang Bắt đầu lấy khoá bật gần nhất. Chỉ bật được khi khoá published + tự ghi danh
+  /// + miễn phí (setCourseLearnerSample), vì "Học thử" ghi danh thật để học viên làm được bài kiểm tra.
+  learnerSampleAt        DateTime?
   // Pricing — null = free; positive = paid (cents of `currency`).
   priceCents             Int?
   currency               String       @default("USD")
+  /// Giá GỐC để hiển thị gạch ngang cạnh giá bán (khuyến mãi). Chỉ để hiển thị: số tiền thu vẫn là giá của gói truy cập
+  /// (hoặc priceCents). Cùng đơn vị với priceCents (VND = đồng). null = không có giá gốc / không khuyến mãi.
+  /// "% giảm" không lưu mà tính từ giá gốc và giá bán (apps/web/src/lib/formatPrice.ts: discountPercent).
+  originalPriceCents     Int?
+  /// Nộp bài theo nhóm — số người tối đa mỗi nhóm (null = không giới hạn).
+  teamMaxSize            Int?
+  /// Nộp bài theo nhóm — khi khác null, sinh viên không tự tạo/vào/rời nhóm
+  /// được nữa; chỉ giảng viên chuyển người. Xem docs/group-submission-AC.md.
+  teamsLockedAt          DateTime?
   createdAt              DateTime     @default(now())
   updatedAt              DateTime     @updatedAt
 
   modules               Module[]
+  teams                 CourseTeam[]
   enrollments           Enrollment[]
   instructors           CourseInstructor[]
+  // CENTER C3 — khoá này là nơi soạn của một gói (tối đa một), và gói mà khoá này được sao ra.
+  packAuthored          CoursePack?            @relation("PackSource")
+  fromPack              CoursePack?            @relation("CourseFromPack", fields: [sourcePackId], references: [id], onDelete: SetNull)
+  // CENTER K — phân phối chương trình: bài theo buổi cho mọi lớp của khoá.
+  sessionPlan           CourseSession[]
   liveDeckGroups        LiveDeckGroup[]
   userRoles             UserRole[]
   userProgress          UserCourseProgress[]
@@ -449,9 +561,16 @@ model Course {
   tournaments           Tournament[]
   orders                Order[]
   timerTemplates        TimerTemplate[]
+  bundleItems           CourseBundleItem[]
   exams                 Exam[]
   questionBanks         QuestionBank[]
+  vanDapExams           VanDapExam[]
   sections              CourseSection[]
+  protectedMediaFiles   ProtectedMediaFile[]
+  librarySaves          CourseSave[]
+  accessCodeBatches     CourseAccessCodeBatch[]
+  flashcardStates       FlashcardState[]
+  questionReviewStates  QuestionReviewState[]
   cohortExamClasses     CohortExamClass[]
   examRounds            ExamRound[]
   accessCodes           CourseAccessCode[]
@@ -462,6 +581,7 @@ model Course {
 
   @@index([status, publishedAt])
   @@index([category, level])
+  @@index([inLibrary, status])
 }
 
 enum CatalogSectionType {
@@ -519,6 +639,9 @@ model Module {
   courseId   String
   title      String
   orderIndex Int
+  /// CENTER C3 — chương này là giáo án của buổi học số mấy (1..N); null = không gắn buổi nào.
+  /// Buổi học `seq` của lớp trong khoá tra chương có `sessionNo = seq` để biết hôm nay dạy gì.
+  sessionNo  Int?
   // Instructor-controlled visibility (false = hidden from all learners)
   isHidden   Boolean  @default(false)
   /// B14 — khoá KHÁC ẩn. Ẩn thì học viên không biết là có; khoá thì thấy tên
@@ -531,28 +654,32 @@ model Module {
   lessons Lesson[]
 
   @@unique([courseId, orderIndex])
+  @@index([courseId, sessionNo])
   @@index([courseId])
 }
 
 model Lesson {
-  id                     String   @id @default(uuid())
+  id                     String         @id @default(uuid())
   moduleId               String
   title                  String
   description            String?
   orderIndex             Int
   // A3 acceptance: lesson hoàn thành khi xem ≥80% video, hoặc click mark complete.
   // completionThreshold = % of video duration. NULL for non-video.
-  completionThresholdPct Int?     @default(80)
+  completionThresholdPct Int?           @default(80)
   durationSec            Int?
   // True = visible to non-enrolled users as a free preview sample
-  previewable            Boolean  @default(false)
+  previewable            Boolean        @default(false)
   // Instructor-controlled visibility (false = hidden from all learners)
-  isHidden               Boolean  @default(false)
+  isHidden               Boolean        @default(false)
   /// B14 — xem giải thích ở Module.isLocked. Bài nằm trong module đã khoá thì
   /// coi như khoá theo, không cần bật cờ này.
-  isLocked               Boolean  @default(false)
-  createdAt              DateTime @default(now())
-  updatedAt              DateTime @updatedAt
+  isLocked               Boolean        @default(false)
+  /// LANG G3 — kỹ năng chính của bài (nghe/nói/đọc/viết); null = không gán. Nguồn
+  /// do giảng viên đặt; autoTags sao sang Skill tự sinh của bài.
+  languageSkill          LanguageSkill?
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
 
   module            Module                @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   contentItems      ContentItem[]
@@ -565,11 +692,123 @@ model Lesson {
   forumThreads      ForumThread[]
   aiConversations   AiConversation[]
   notes             Note[]
+  annotations       LessonAnnotation[]
   skillTags         ContentSkillMapping[] @relation("LessonSkill")
   classroomSessions ClassroomSession[]
+  drafts            LessonDraft[]
+  narrations        LessonNarration[]
+  // Bài giảng slide gắn với bài học (docs/tieu-chi/nghe-giang-slide.md, AC1): một bài học một bài giảng, một bài giảng một
+  // bài học. Bài giảng phải thuộc chủ khoá. Xoá bài giảng chỉ làm bài học về cách nghe theo bài viết.
+  liveDeckId        String?               @unique
+  liveDeck          LiveDeck?             @relation("LessonLiveDeck", fields: [liveDeckId], references: [id], onDelete: SetNull)
+  classMeetings     ClassMeetingLesson[]  @relation("LessonClassMeetings")
+  courseSessions    CourseSessionLesson[] @relation("LessonCourseSessions")
 
   @@unique([moduleId, orderIndex])
   @@index([moduleId])
+}
+
+/// Lời giảng ("Nghe giảng") hoặc kịch bản podcast của một bài, cùng tệp âm thanh đã tạo từ nó
+/// (docs/tieu-chi/nghe-giang-podcast.md). Giọng tạo MỘT lần rồi mọi học viên nghe chung tệp.
+model LessonNarration {
+  id            String    @id @default(uuid())
+  lessonId      String
+  /// "lecture" (một giảng viên ảo, bám theo mục của bài) | "podcast" (hai người dẫn, theo lượt thoại).
+  kind          String
+  /// lecture: [{ anchor, text }]; podcast: { title, durationMin, hosts: { A, B }, turns: [{ speaker, text }] }.
+  script        Json
+  /// Băm của `script`. Khác `generatedHash` = giọng đã cũ, học viên không thấy nút nghe cho tới khi tạo lại.
+  scriptHash    String
+  /// "script" (mới có chữ) | "generating" | "ready" | "failed".
+  status        String    @default("script")
+  /// 0–100 khi đang tạo giọng.
+  progress      Int       @default(0)
+  error         String?   @db.Text
+  /// Khoá lưu tệp trong lớp `private` (chỉ phục vụ qua tuyến kiểm quyền theo bài, không có đường dẫn công khai).
+  audioKey      String?
+  contentType   String?
+  sizeBytes     Int?
+  durationSec   Float?
+  /// Mốc thời gian từng đoạn: lecture [{ anchor, startSec, endSec }]; podcast [{ index, startSec, endSec }].
+  segments      Json?
+  /// Giọng đã dùng: { lecturer } hoặc { A, B }.
+  voices        Json?
+  generatedHash String?
+  generatedAt   DateTime?
+  /// Video giảng viên nói (Ditto, lip-sync), tắt tiếng, dài bằng tệp giọng; chỉ có ở lời giảng. Dựng offline rồi nạp bằng
+  /// `apps/web/scripts/lecturer-video.ts` (docs/tieu-chi/trinh-chieu-giang-vien.md, AC7). Khoá lớp `private`: bản 512 px, bản 256 px.
+  videoKey         String?
+  videoSmKey       String?
+  videoSizeBytes   Int?
+  videoSmSizeBytes Int?
+  /// `generatedHash` của giọng lúc dựng video. Khác `generatedHash` hiện tại = giọng đã tạo lại, video cũ không còn dùng.
+  videoForHash     String?
+  /// Mã giảng viên ảo mà video thể hiện (vd `tien-dat`); chỉ phát khi học viên đang học với đúng giảng viên đó.
+  videoLecturer    String?
+  videoBuiltAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, kind])
+  @@index([status])
+}
+
+/// Bài học tạo từ tài liệu bằng AI — BẢN NHÁP: tài liệu đã tách đoạn + dàn ý giảng viên
+/// đang sửa. Không phải nội dung bài: học viên không thấy gì cho tới khi giảng viên chốt
+/// dàn ý, AI viết bài và giảng viên bấm "Áp dụng" (khi đó mới ghi ContentItem/Lesson).
+/// Hình dạng các cột Json: SourcePara[] / LessonOutline / LessonLook trong
+/// packages/shared-types/src/lessonOutline.ts và lessonLook.ts.
+model LessonDraft {
+  id                   String    @id @default(uuid())
+  /// Bài học nơi giảng viên bấm "Văn bản — AI hỗ trợ"; bài thứ nhất của dàn ý ghi vào đây.
+  lessonId             String
+  userId               String
+  sourceName           String
+  /// docx | pdf | txt | md | paste
+  sourceKind           String
+  sourceParas          Json
+  outline              Json
+  look                 Json?
+  /// keep = giữ nguyên lời tài liệu · edit = biên tập cho mạch lạc
+  writing              String    @default("keep")
+  addObjectivesSummary Boolean   @default(true)
+  /// Sửa dàn ý sau khi chốt thì xoá mốc này — phải chốt lại mới được tạo bài.
+  confirmedAt          DateTime?
+  /// Bài AI đã viết từ dàn ý đã chốt (LessonDraftResult) — chờ giảng viên xem và Áp dụng.
+  /// Sửa dàn ý thì xoá, vì bài không còn khớp dàn ý.
+  result               Json?
+  /// "Làm lại từ dàn ý": khối Văn bản sẽ được THAY khi Áp dụng (thay vì thêm khối mới).
+  targetContentItemId  String?
+  /// outline | applied | discarded
+  status               String    @default("outline")
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId, status])
+  @@index([userId])
+}
+
+/// LANG G3 — bốn kỹ năng ngôn ngữ. Khớp LANGUAGE_SKILLS trong
+/// packages/shared-types/src/languageSkills.ts (đổi một bên phải đổi cả hai).
+enum LanguageSkill {
+  listening
+  speaking
+  reading
+  writing
+}
+
+/// LANG G4 — mức tự đánh giá sau khi lật thẻ. Khớp FLASHCARD_RATINGS trong
+/// packages/shared-types/src/flashcards.ts.
+enum FlashcardRating {
+  again
+  hard
+  good
+  easy
 }
 
 enum ContentType {
@@ -592,6 +831,91 @@ enum ContentType {
   // allow-same-origin — script trong file không được đọc cookie/session của
   // Limio). Khác "embed" (chỉ nhận URL ngoài) và "file" (chỉ tải xuống).
   html_block
+  // LANG G1 — bài nghe: file audio tự upload (mp3/m4a/ogg/webm) hoặc link https,
+  // có trình phát tốc độ/lặp và lời thoại tuỳ chọn. Khác "video" ở chỗ không có
+  // cuepoint và không có khung hình.
+  audio
+  // LANG G2 — bảng từ vựng (term/reading/meaning + ví dụ + audio từng dòng) và
+  // hội thoại (các lượt có người nói, phiên âm, bản dịch, audio từng lượt).
+  // Payload JSON; mỗi dòng/lượt có `id` ổn định do server gán.
+  vocab_list
+  dialogue
+  // LANG đợt 3b — "Bài luyện": nhúng bài luyện đề (đoạn văn + câu hỏi, kiểm tra từng câu) của một đề thi thử cùng khoá
+  // vào bài học. Payload { examId, title? }. Dùng bộ máy ExamPracticeSession; xem docs/tieu-chi/limio-language-hoc-vien-dot-3.md.
+  exam_practice
+  // Khối "Đề thi": gắn một đề thi thử đã có của CHÍNH khoá vào bài học. Payload { examId (null sau khi nhân bản khoá), title? }.
+  // Học viên thấy thẻ Thi thử / Luyện đề như ở trang khoá; xem docs/tieu-chi/bai-hoc-gan-de-thi.md.
+  exam_ref
+}
+
+/// Ôn lại câu làm sai theo lịch cách quãng (xem docs/tieu-chi/on-lai-cau-sai.md). MỘT hàng cho MỘT học viên × MỘT câu
+/// của Quiz. Hàng được nạp lười từ AnswerResponse (lần làm gần nhất là sai) và dùng đúng thuật toán của flashcard
+/// (`scheduleReview`): chấm tự động nên sai = `again`, đúng = `good`. Là trạng thái dẫn xuất, dựng lại được từ event
+/// `review.question.answered`; không dính LearnerSkillState (ôn lại là tự luyện, không phải bằng chứng kỹ năng mới).
+model QuestionReviewState {
+  id             String    @id @default(uuid())
+  userId         String
+  courseId       String
+  questionId     String
+  easeFactor     Float     @default(2.5)
+  intervalDays   Int       @default(0)
+  repetitions    Int       @default(0)
+  lapses         Int       @default(0)
+  /// Đầu ngày (giờ VN) mà câu đến hạn.
+  dueAt          DateTime
+  /// Lúc câu vào hàng đợi (ngày nộp bài làm sai).
+  introducedAt   DateTime
+  /// Null cho tới lượt ôn đầu tiên: hàng mới nạp chưa từng được ôn.
+  lastReviewedAt DateTime?
+  lastCorrect    Boolean?
+  /// Lượt ôn gần nhất đã áp, để gửi lại cùng lượt không tính hai lần.
+  lastReviewId   String?
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  question QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  /// Chỉ mục nóng: "câu nào của tôi đến hạn".
+  @@index([userId, dueAt])
+  @@index([userId, courseId, dueAt])
+  @@index([questionId])
+}
+
+/// LANG G4 — lịch ôn flashcard của MỘT học viên cho MỘT dòng từ vựng. Chỉ có dòng
+/// sau lần ôn đầu tiên: thẻ chưa ôn không có hàng nào (= "Mới"), nên bảng không
+/// phình theo cỡ bộ từ vựng. Đây là trạng thái dẫn xuất, dựng lại được từ event
+/// `flashcard.reviewed`; không dính vào LearnerSkillState (flashcard là tự đánh giá
+/// việc ghi nhớ, không phải bằng chứng khách quan về kỹ năng).
+model FlashcardState {
+  id             String          @id @default(uuid())
+  userId         String
+  courseId       String
+  contentItemId  String
+  /// `id` ổn định của dòng trong payload của khối vocab_list (G2). Không có FK vì
+  /// dòng nằm trong JSON; dòng bị xoá khỏi payload để lại hàng mồ côi, bị bỏ qua.
+  itemId         String
+  easeFactor     Float           @default(2.5)
+  intervalDays   Int             @default(0)
+  repetitions    Int             @default(0)
+  lapses         Int             @default(0)
+  /// Đầu ngày (giờ VN) mà thẻ đến hạn.
+  dueAt          DateTime
+  /// Lần ôn đầu tiên — để đếm trần thẻ mới mỗi ngày.
+  introducedAt   DateTime
+  lastReviewedAt DateTime
+  lastRating     FlashcardRating
+  /// Lượt ôn gần nhất đã áp, để gửi lại cùng lượt (mất mạng, bấm đúp) không tính hai lần.
+  lastReviewId   String?
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course      Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  contentItem ContentItem @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemId])
+  /// Chỉ mục nóng: "thẻ nào của tôi trong khoá này đến hạn".
+  @@index([userId, courseId, dueAt])
+  @@index([contentItemId])
 }
 
 model ContentItem {
@@ -608,11 +932,33 @@ model ContentItem {
   isHidden   Boolean     @default(false)
   createdAt  DateTime    @default(now())
 
-  lesson         Lesson          @relation(fields: [lessonId], references: [id], onDelete: Cascade)
-  notes          Note[]
-  lessonActivity LessonActivity?
+  lesson          Lesson               @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  notes           Note[]
+  annotations     LessonAnnotation[]
+  flashcardStates FlashcardState[]
+  lessonActivity  LessonActivity?
+  versions        ContentItemVersion[]
+  /// LANG — khối "Bài luyện" sở hữu một bản đề ẩn chứa đoạn văn và câu hỏi của nó (Exam.ownerContentItemId).
+  ownedExam       Exam?                @relation("ContentItemOwnedExam")
 
   @@index([lessonId])
+}
+
+/// Phiên bản của một khối Văn bản (richtext) để hoàn tác — chụp TRẠNG THÁI CŨ trước mỗi lần
+/// payload bị ghi đè. source: generated (AI tạo, luôn giữ) | before_edit (sửa tay, gộp trong 5
+/// phút) | before_ai | before_restore | before_convert | before_regenerate. Giữ tối đa 30 bản
+/// ngoài "generated" (core-lms courses/contentVersions.ts).
+model ContentItemVersion {
+  id            String   @id @default(uuid())
+  contentItemId String
+  source        String
+  payload       Json
+  createdById   String?
+  createdAt     DateTime @default(now())
+
+  contentItem ContentItem @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+
+  @@index([contentItemId, createdAt])
 }
 
 // Unified ordering layer for lesson-attached activities (ContentItem + Quiz +
@@ -661,6 +1007,12 @@ model LessonEngagement {
   /// Vị trí phát gần nhất (giây) tại nhịp gần nhất — "điểm dừng" để biết bỏ
   /// dở ở đâu, khác với mốc cao nhất từng đạt.
   lastVideoPositionSec Int?
+  /// Thời gian dừng theo từng trang của các PDF trong bài, cộng dồn mọi lượt:
+  /// { [contentItemId]: { totalPages, lastPage, dwellSec: { "<trang>": giây } } }.
+  /// Chỉ đếm lúc tab hiện và khung PDF nằm trong màn hình. Null = chưa từng đo
+  /// (bài không có PDF, hoặc dòng có trước tính năng) — KHÔNG có nghĩa là
+  /// "không xem". Xem docs/tieu-chi/doc-pdf-theo-trang.md.
+  pdfPages             Json?
 
   firstSeenAt DateTime @default(now())
   lastSeenAt  DateTime @updatedAt
@@ -742,6 +1094,8 @@ model Enrollment {
   @@index([sectionId])
   // Cron reaper (enrollment-access-expiry-check) quét theo cặp này mỗi ngày.
   @@index([status, accessExpiresAt])
+  // Growth events: phân trang "ghi danh đầu tiên" theo thời gian.
+  @@index([enrolledAt])
 }
 
 // A3 — Note attached to a lesson, optionally to a content item, optionally
@@ -765,6 +1119,59 @@ model Note {
 }
 
 // =====================================================================
+// A3 — Annotation theo vùng chọn. Học viên/giảng viên bôi đen một cụm chữ
+// trong bài rồi ghi chú. Khác `Note` (gắn cả bài, riêng tư tuyệt đối): có
+// toạ độ trong văn bản, và tác giả có thể PUBLISH để cả khoá cùng thấy + reply.
+//
+// Neo vị trí theo kiểu "text quote" (Hypothesis/W3C Web Annotation): lưu đoạn
+// trích + chữ liền trước/sau + offset trong khối nội dung. Offset để dựng lại
+// nhanh; quote/prefix/suffix để tìm lại khi giảng viên sửa bài làm offset lệch.
+// Không tìm lại được thì annotation thành "mồ côi" (vẫn còn dữ liệu, không vẽ).
+// =====================================================================
+enum AnnotationVisibility {
+  private
+  published
+}
+
+model LessonAnnotation {
+  id            String               @id @default(uuid())
+  userId        String
+  lessonId      String
+  contentItemId String
+  quote         String               @db.Text
+  prefix        String               @default("")
+  suffix        String               @default("")
+  startOffset   Int
+  endOffset     Int
+  body          String               @db.Text
+  visibility    AnnotationVisibility @default(private)
+  publishedAt   DateTime?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  user        User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson                  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  contentItem ContentItem             @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+  replies     LessonAnnotationReply[]
+
+  @@index([lessonId, visibility])
+  @@index([userId, lessonId])
+}
+
+model LessonAnnotationReply {
+  id           String   @id @default(uuid())
+  annotationId String
+  userId       String
+  body         String   @db.Text
+  createdAt    DateTime @default(now())
+
+  annotation LessonAnnotation @relation(fields: [annotationId], references: [id], onDelete: Cascade)
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([annotationId, createdAt])
+}
+
+// =====================================================================
 // A6 — Certification. Cấp 1 lần khi học viên hoàn thành 100% một khoá học
 // (idempotent theo (userId, courseId)). Tên học viên + tên khoá được snapshot
 // tại thời điểm cấp — đổi displayName/course title sau đó không sửa lại
@@ -772,44 +1179,46 @@ model Note {
 // =====================================================================
 
 model Certificate {
-  id                  String   @id @default(uuid())
-  userId              String
-  courseId            String
+  id                     String   @id @default(uuid())
+  userId                 String
+  courseId               String
   // Mã tra cứu công khai ở /verify/[certNumber] — random, không suy ra được
   // từ userId/courseId (tránh dò mã theo kiểu liệt kê).
-  certNumber          String   @unique
-  userNameSnapshot    String
-  courseTitleSnapshot String
+  certNumber             String   @unique
+  userNameSnapshot       String
+  courseTitleSnapshot    String
   // "Limio" cho khoá không thuộc Organization nào, "Limio × <tên trường>" khi
   // khoá thuộc 1 Organization (multi-tenant, PR2.17) — snapshot lúc cấp, đổi
   // tên trường sau đó không sửa lại chứng nhận đã cấp.
-  issuerName          String
+  issuerName             String
   // Logo của Organization tại thời điểm cấp (Organization.brandingLogoUrl),
   // null nếu trường không có logo hoặc khoá không thuộc Organization nào.
   // Snapshot cùng lý do với issuerName: trường đổi logo sau đó không được
   // làm đổi ảnh trên chứng nhận đã cấp.
-  issuerLogoUrl       String?
+  issuerLogoUrl          String?
   // Tên riêng của Organization (KHÔNG có tiền tố "Limio × ") — null khi khoá
   // không thuộc Organization nào. Tách riêng khỏi issuerName (chuỗi ghép sẵn
   // dùng cho dòng "Cấp bởi ...") vì header 2 logo trái/phải cần tên trường
   // đứng một mình, không dựng lại bằng cách cắt chuỗi issuerName.
-  issuerOrgName       String?
+  issuerOrgName          String?
   // Ảnh chữ ký — snapshot cùng lý do với issuerLogoUrl (đổi chữ ký sau đó
   // không sửa lại chứng nhận đã cấp). platformSignatureUrl là chữ ký Limio
   // dùng chung (SiteSetting), null nếu lúc cấp Limio chưa cấu hình; ngược lại
   // issuerSignatureUrl là chữ ký riêng của Organization, null nếu khoá không
   // thuộc Organization nào hoặc trường chưa upload.
-  platformSignatureUrl String?
-  issuerSignatureUrl    String?
+  platformSignatureUrl   String?
+  issuerSignatureUrl     String?
   // Tên + chức danh người ký, snapshot cùng lý do — in dưới ảnh chữ ký.
   platformSignatureName  String?
   platformSignatureTitle String?
   issuerSignatureName    String?
   issuerSignatureTitle   String?
-  issuedAt            DateTime @default(now())
+  issuedAt               DateTime @default(now())
 
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  portfolioCourses PortfolioCourse[]
 
   @@unique([userId, courseId])
   @@index([courseId])
@@ -879,10 +1288,10 @@ model Quiz {
   createdAt           DateTime          @default(now())
   updatedAt           DateTime          @updatedAt
 
-  lesson            Lesson?            @relation(fields: [lessonId], references: [id])
+  lesson            Lesson?               @relation(fields: [lessonId], references: [id])
   questions         QuizQuestion[]
   attempts          QuizAttempt[]
-  tournamentMission TournamentMission? @relation(fields: [tournamentMissionId], references: [id], onDelete: SetNull)
+  tournamentMission TournamentMission?    @relation(fields: [tournamentMissionId], references: [id], onDelete: SetNull)
   lessonActivity    LessonActivity?
   gameSessions      GameSession[]
   sectionSchedules  QuizSectionSchedule[]
@@ -912,6 +1321,7 @@ model QuizQuestion {
   options   QuestionOption[]
   responses AnswerResponse[]
   skillTags QuestionSkillTag[]
+  reviewStates QuestionReviewState[]
 
   @@index([quizId, orderIndex])
 }
@@ -1016,11 +1426,15 @@ model Misconception {
 // =====================================================================
 
 model Skill {
-  id          String   @id @default(uuid())
-  code        String   @unique // e.g. "linear_regression.basics"
-  name        String
-  description String?  @db.Text
-  createdAt   DateTime @default(now())
+  id            String         @id @default(uuid())
+  code          String         @unique // e.g. "linear_regression.basics"
+  name          String
+  description   String?        @db.Text
+  /// LANG G3 — bản sao của Lesson.languageSkill cho Skill tự sinh (`lesson.<id>`).
+  /// Hồ sơ 4 kỹ năng gộp LearnerSkillState theo cột này (một join, không đi vòng
+  /// qua bài), và đề thi dùng chung Skill nên vào cùng chiều mà không cần gì thêm.
+  languageSkill LanguageSkill?
+  createdAt     DateTime       @default(now())
 
   prerequisites     SkillPrerequisite[]    @relation("SkillToPrerequisite")
   dependents        SkillPrerequisite[]    @relation("PrerequisiteToSkill")
@@ -1445,6 +1859,9 @@ model Assignment {
   requireSelfRating Boolean                 @default(false)
   requireReflection Boolean                 @default(false)
   countsTowardGrade Boolean                 @default(true)
+  /// individual = mỗi học viên một bài; team = một người nộp cho cả nhóm
+  /// (CourseTeam), bài được chép thành một dòng cho từng thành viên.
+  submissionMode    SubmissionMode          @default(individual)
 
   // GV tự gõ, dùng làm ngữ cảnh khi bấm "Gợi ý điểm bằng AI" trên từng bài
   // nộp — không bắt buộc, AI vẫn chấm được nếu để trống (chỉ kém căn cứ hơn).
@@ -1461,6 +1878,8 @@ model Assignment {
   sectionDues       AssignmentSectionDue[]
 
   @@index([lessonId])
+  aiGradeSuggestions AssignmentAiGradeSuggestion[]
+  aiGradeBatches     AssignmentAiGradeBatch[]
   @@index([tournamentMissionId])
   // `/me/dashboard` filters Assignment by dueAt >= now (or null) and orders by
   // dueAt asc to surface upcoming work. Without this index Postgres falls back
@@ -1532,16 +1951,228 @@ model AssignmentSubmission {
   reflection String? @db.Text
   aiFeedback Json?
 
-  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  user       User       @relation("Submitter", fields: [userId], references: [id], onDelete: Cascade)
-  grader     User?      @relation("Grader", fields: [graderId], references: [id])
+  // Nộp theo nhóm (Assignment.submissionMode = team). Mỗi thành viên lúc nộp
+  // có một dòng cùng body/attachmentUrl/teamId. teamScore = điểm GV chấm cho
+  // cả nhóm; score = điểm thực của người này (= teamScore trừ khi
+  // scoreOverridden — GV chỉnh riêng, chấm lại nhóm không ghi đè).
+  teamId            String?
+  submittedById     String?
+  // Mốc chung của một lần nộp nhóm — mọi dòng chép ra từ cùng một lần bấm nộp
+  // mang cùng giá trị. Chấm nhóm chỉ áp cho lần nộp mới nhất; dòng của người
+  // đã rời nhóm giữ mốc cũ nên không bị chấm đè.
+  teamSubmittedAt   DateTime?
+  contributionNote  String?   @db.Text
+  teamScore         Int?
+  scoreOverridden   Boolean   @default(false)
+  scoreOverrideNote String?
+
+  assignment        Assignment             @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  user              User                   @relation("Submitter", fields: [userId], references: [id], onDelete: Cascade)
+  team              CourseTeam?            @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  submittedBy       User?                  @relation("TeamSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  grader            User?                  @relation("Grader", fields: [graderId], references: [id])
   // A8 — bài này đang được ghim vào e-portfolio của học viên.
-  portfolioItems PortfolioItem[]
+  portfolioItems    PortfolioItem[]
+  writingFeedbacks  WritingFeedback[]
+  transcripts       SubmissionTranscript[]
+  speakingFeedbacks SpeakingFeedback[]
 
   // Idempotent — one row per (assignment, user). Re-submission updates this row.
+  // Gợi ý điểm của AI (chấm hàng loạt) — chưa phải điểm chốt, học viên không thấy.
+  aiGradeSuggestion AssignmentAiGradeSuggestion?
   @@unique([assignmentId, userId])
   @@index([userId, submittedAt])
   @@index([assignmentId, status])
+  @@index([assignmentId, teamId])
+}
+
+/// Gợi ý điểm của AI cho một bài nộp (chấm hàng loạt, docs/tieu-chi/cham-bai-tap-bang-ai-hang-loat.md).
+/// KHÔNG phải điểm chốt: `AssignmentSubmission.score/status` giữ nguyên cho tới khi giảng viên bấm chấm.
+/// Học viên không đọc được bảng này. Nộp nhóm: một dòng cho bài đại diện của nhóm (lần nộp mới nhất).
+model AssignmentAiGradeSuggestion {
+  id           String   @id @default(uuid())
+  submissionId String   @unique
+  assignmentId String
+  score        Int
+  feedback     String   @db.Text
+  rationale    String   @db.Text
+  /// [{ name, maxPoints, points }] — chỉ tên tiêu chí và điểm, không chép lại bằng chứng.
+  criteria     Json?
+  hadRubric    Boolean  @default(false)
+  /// Tên các phần đính kèm AI đã đọc.
+  readSources  Json?
+  /// { what, why } khi có tệp AI không đọc được.
+  unread       Json?
+  /// { sentChars, totalChars } khi bài dài hơn ngân sách AI.
+  truncated    Json?
+  tokensUsed   Int?
+  /// `AssignmentSubmission.updatedAt` lúc gợi ý; bài sửa sau mốc này thì gợi ý đã cũ.
+  basedOnSubmissionUpdatedAt DateTime
+  batchId      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  submission AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  assignment Assignment           @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@index([assignmentId])
+}
+
+enum AiGradeBatchStatus {
+  running
+  completed
+  stopped
+  halted
+}
+
+/// Một lượt "Gợi ý điểm bằng AI cho các bài chưa chấm". Tối đa một lượt `running` mỗi bài tập
+/// (chỉ mục duy nhất từng phần trong migration — Prisma không diễn đạt được).
+model AssignmentAiGradeBatch {
+  id            String             @id @default(uuid())
+  assignmentId  String
+  startedById   String
+  status        AiGradeBatchStatus @default(running)
+  /// Danh sách bài nộp sẽ chạy, theo thứ tự (mảng id).
+  queue         Json
+  total         Int
+  done          Int                @default(0)
+  failed        Int                @default(0)
+  skipped       Int                @default(0)
+  tokensUsed    Int                @default(0)
+  stopRequested Boolean            @default(false)
+  /// "no_token_budget" | "global_token_cap" | … khi lô dừng vì ví/trần hệ thống.
+  haltReason    String?
+  /// [{ submissionId, code }] — bài lỗi hoặc chưa gợi ý được, kèm mã lý do.
+  problems      Json?
+  startedAt     DateTime           @default(now())
+  finishedAt    DateTime?
+
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  startedBy  User       @relation(fields: [startedById], references: [id], onDelete: Cascade)
+
+  @@index([assignmentId, status])
+}
+
+/// Một lượt "Gợi ý điểm bằng AI cho các lượt vấn đáp chưa chấm" (docs/tieu-chi/cham-van-dap-bang-ai-hang-loat.md).
+/// Đề xuất của AI nằm ở `OralExamEvaluation` (aiSuggested*), không có bảng gợi ý riêng. Tối đa một lô `running`
+/// mỗi đề (chỉ mục duy nhất từng phần trong migration — Prisma không diễn đạt được).
+model OralAiGradeBatch {
+  id            String             @id @default(uuid())
+  examId        String
+  startedById   String
+  status        AiGradeBatchStatus @default(running)
+  /// Danh sách lượt thi (ExamAttempt.id) sẽ chạy, theo thứ tự nộp.
+  queue         Json
+  total         Int
+  done          Int                @default(0)
+  failed        Int                @default(0)
+  skipped       Int                @default(0)
+  tokensUsed    Int                @default(0)
+  stopRequested Boolean            @default(false)
+  /// "no_token_budget" | "global_token_cap" | … khi lô dừng vì ví/trần hệ thống.
+  haltReason    String?
+  /// [{ attemptId, code }] — lượt lỗi hoặc chưa gợi ý được, kèm mã lý do.
+  problems      Json?
+  startedAt     DateTime           @default(now())
+  finishedAt    DateTime?
+
+  exam      Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  startedBy User @relation(fields: [startedById], references: [id], onDelete: Cascade)
+
+  @@index([examId, status])
+}
+
+/// Chấm câu tự luận trong đề thi bằng AI hàng loạt (docs/tieu-chi/cham-tu-luan-bang-ai-hang-loat.md). Cùng khuôn
+/// OralAiGradeBatch: tiến độ nằm ở DB (cursor = done + failed + skipped), tối đa một lô `running` mỗi đề.
+model ExamAiGradeBatch {
+  id            String             @id @default(uuid())
+  examId        String
+  /// Chỉ chạy một câu (null = mọi câu tự luận).
+  questionId    String?
+  startedById   String
+  status        AiGradeBatchStatus @default(running)
+  /// Danh sách bài làm (ExamAnswer.id) sẽ chạy, theo thứ tự nộp.
+  queue         Json
+  total         Int
+  done          Int                @default(0)
+  failed        Int                @default(0)
+  skipped       Int                @default(0)
+  tokensUsed    Int                @default(0)
+  stopRequested Boolean            @default(false)
+  /// "no_token_budget" | "global_token_cap" | … khi lô dừng vì ví/trần hệ thống.
+  haltReason    String?
+  /// [{ answerId, code }] — bài lỗi hoặc chưa gợi ý được, kèm mã lý do.
+  problems      Json?
+  startedAt     DateTime           @default(now())
+  finishedAt    DateTime?
+
+  exam      Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  startedBy User @relation(fields: [startedById], references: [id], onDelete: Cascade)
+
+  @@index([examId, status])
+}
+
+/// Đề xuất điểm của AI cho MỘT bài làm tự luận/trả lời ngắn. Không bao giờ là điểm: `ExamAnswer.manualScore` chỉ đổi
+/// qua gradeManualExamAnswer. Nằm bảng riêng để không thêm cột vào ExamAnswer (bảng nóng lúc đang thi).
+model ExamAnswerAiSuggestion {
+  id             String   @id @default(uuid())
+  answerId       String   @unique
+  questionId     String
+  suggestedScore Float
+  reasoning      String   @db.Text
+  /// Băm rubric lúc AI chấm; khác băm rubric hiện tại thì đề xuất đã cũ.
+  rubricHash     String
+  hadRubric      Boolean  @default(false)
+  tokensUsed     Int?
+  batchId        String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  answer ExamAnswer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+}
+
+enum SubmissionMode {
+  individual
+  team
+}
+
+/// Nhóm cố định của một khoá học, do học viên tự lập (trưởng nhóm tạo, gửi mã
+/// cho thành viên — cùng mẫu TournamentTeam). Mỗi khoá một bộ nhóm, mỗi học
+/// viên tối đa một nhóm trong một khoá. Xem docs/group-submission-AC.md.
+model CourseTeam {
+  id        String   @id @default(uuid())
+  courseId  String
+  name      String
+  // SetNull: trưởng nhóm bị xoá hẳn thì nhóm vẫn còn (bài nộp còn trỏ vào).
+  captainId String?
+  joinCode  String   @unique
+  createdAt DateTime @default(now())
+
+  course      Course                 @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  captain     User?                  @relation("CourseTeamCaptain", fields: [captainId], references: [id], onDelete: SetNull)
+  members     CourseTeamMember[]
+  submissions AssignmentSubmission[]
+
+  @@unique([courseId, name])
+  @@index([courseId])
+}
+
+model CourseTeamMember {
+  id       String   @id @default(uuid())
+  teamId   String
+  // Lặp lại courseId của nhóm để ép "mỗi học viên một nhóm trong một khoá"
+  // bằng unique index thay vì kiểm tra ở tầng ứng dụng.
+  courseId String
+  userId   String
+  joinedAt DateTime @default(now())
+
+  team CourseTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, userId])
+  @@index([teamId, joinedAt])
 }
 
 // =====================================================================
@@ -1808,7 +2439,10 @@ model TournamentMission {
 
   // Submission window — required when verifyMode is set; null means
   // "completion derived from behavior" (COURSE_LINKED).
-  submissionDeadline DateTime?
+  submissionDeadline  DateTime?
+  // Cho nộp sau submissionDeadline (bài nộp lúc đó đánh dấu MissionSubmission.isLate).
+  // Vẫn bị chặn khi giải đã kết thúc. Mặc định tắt: quá hạn là đóng như cũ.
+  allowLateSubmission Boolean   @default(false)
 
   // CUSTOM/EXTERNAL content payload.
   // Shape varies by missionType:
@@ -1880,6 +2514,8 @@ model MissionSubmission {
   // 0..1; set after verify.
   finalScore  Float?
   verifiedAt  DateTime?
+  // Lần nộp gần nhất diễn ra sau hạn (chỉ có khi mission cho nộp muộn). Nộp lại đúng hạn thì về false.
+  isLate      Boolean                 @default(false)
 
   mission           TournamentMission         @relation(fields: [missionId], references: [id], onDelete: Cascade)
   user              User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -2177,6 +2813,15 @@ model IntegrationCredential {
   createdAt      DateTime @default(now())
 }
 
+// Nhãn vùng miền ("bac" | "nam") do admin tự dán cho giọng đọc NEU TTS sau khi nghe thử.
+// NEU chỉ trả tên giọng + ngôn ngữ nên nhãn nằm ở đây. Không có hàng = chưa phân loại.
+model NarrationVoiceLabel {
+  voice       String   @id
+  region      String
+  updatedById String
+  updatedAt   DateTime @updatedAt
+}
+
 // =====================================================================
 // AI Tutor — Phase 4. Per-lesson conversations + cost tracking.
 // =====================================================================
@@ -2186,7 +2831,7 @@ model AiConversation {
   userId    String
   lessonId  String
   title     String? // First user message snippet, set after first turn.
-  model     String   @default("gpt-4o-mini")
+  model     String   @default("qwen3.5-35b-a3b-int4")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -2299,8 +2944,15 @@ model AiTokenOrder {
   // Chốt tại thời điểm đặt: đổi giá gói không được làm thay đổi đơn đang chờ.
   tokens      Int
   priceVnd    Int
-  // Mã người mua ghi vào nội dung chuyển khoản để admin đối soát.
+  // Mã người mua ghi vào nội dung chuyển khoản để admin đối soát. Với đơn qua
+  // cổng SePay, đây cũng là mã hoá đơn gửi cổng (LM + 6 ký tự; đơn Order dùng
+  // LM + 10 nên hai bảng không trùng mã). docs/tieu-chi/mua-token-ai-sepay.md
   code        String             @unique
+  // "bank_transfer" (chuyển khoản, admin đối soát) | "sepay_pg" (cổng SePay,
+  // IPN tự cộng token).
+  provider    String             @default("bank_transfer")
+  // Mã giao dịch phía cổng, IPN ghi lúc lật đơn sang paid.
+  gatewayTxnRef String?
   status      AiTokenOrderStatus @default(pending)
   note        String?
   // Admin đã xác nhận nhận được tiền.
@@ -2381,16 +3033,25 @@ enum PaymentProvider {
   stripe
   vnpay
   momo
+  /// Chuyển khoản ngân hàng tự động đối soát qua SePay (docs/tieu-chi/thanh-toan-sepay.md).
+  sepay
+  /// Cổng thanh toán SePay (Merchant ID + Secret Key + IPN; VietQR, QR NAPAS, thẻ): docs/tieu-chi/thanh-toan-sepay-pg.md.
+  sepay_pg
 }
 
 model Order {
   id           String          @id @default(uuid())
   userId       String
-  courseId     String
+  /// null khi là đơn COMBO (có bundleId). Đơn mua lẻ luôn có courseId.
+  courseId     String?
+  /// Đơn mua trọn combo (docs/tieu-chi/combo-khoa-hoc.md): khi paid, ghi danh mọi khoá của combo. null = đơn mua lẻ.
+  bundleId     String?
   // Gói đã chọn lúc checkout (thời hạn truy cập). null = mua theo giá phẳng
   // Course.priceCents cũ (vĩnh viễn) — đường trước khi có CourseAccessPlan,
   // giữ nguyên để không phải migrate Order lịch sử.
   accessPlanId String?
+  /// Giá gói tài khoản đã chọn lúc checkout (docs/tieu-chi/goi-tai-khoan.md). null = đơn khoá học/combo.
+  planPriceId  String?
   // Locked at order time so price changes don't affect pending orders.
   amountCents  Int
   currency     String          @default("USD")
@@ -2398,18 +3059,113 @@ model Order {
   status       OrderStatus     @default(pending)
   // Provider-specific reference (Stripe Checkout Session id, VNPay txn ref, ...)
   providerRef  String?         @unique
+  // AC4 — Stripe PaymentIntent của đơn, ghi lúc nhận checkout.session.completed. Sự kiện hoàn tiền
+  // (charge.refunded) chỉ mang payment_intent chứ không mang session, nên đây là khoá để tìm đơn.
+  // Đơn trước AC4 không có giá trị này: hoàn tiền của chúng không khớp được và để admin xử lý tay.
+  paymentIntentRef String?     @unique
+  // AC4 — số tiền đã hoàn (đơn vị nhỏ nhất của currency, cộng dồn theo Stripe). Hoàn một phần: đơn vẫn
+  // `paid` và quyền học giữ nguyên, cột này là dấu để người vận hành thấy. null = chưa hoàn đồng nào.
+  refundedCents    Int?
+  // Mã giao dịch phía cổng nội địa (VNPay `vnp_TransactionNo`...), ghi lúc IPN báo thành công, để đối soát và để
+  // làm hoàn tiền sau này. Không unique: các cổng khác nhau có thể trùng dải số. Stripe dùng paymentIntentRef.
+  gatewayTxnRef    String?
   paidAt       DateTime?
   refundedAt   DateTime?
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
   user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  course     Course            @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course     Course?           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  bundle     CourseBundle?     @relation(fields: [bundleId], references: [id], onDelete: SetNull)
   accessPlan CourseAccessPlan? @relation(fields: [accessPlanId], references: [id], onDelete: SetNull)
+  planPrice  PlanPrice?        @relation(fields: [planPriceId], references: [id], onDelete: SetNull)
+  subscription Subscription?
 
   @@index([userId, createdAt])
   @@index([courseId, status])
   @@index([status, createdAt])
+  // Growth events: phân trang order.paid / order.refunded theo thời gian.
+  @@index([bundleId, status])
+  @@index([paidAt])
+  @@index([refundedAt])
+}
+
+// =====================================================================
+// Gói tài khoản (docs/tieu-chi/goi-tai-khoan.md): Plan = bộ quyền, PlanPrice = giá theo chu kỳ,
+// Subscription = quyền đang có của một người dùng HOẶC một tổ chức.
+// =====================================================================
+
+enum PlanScope {
+  individual
+  organization
+}
+
+enum PlanPeriod {
+  month
+  year
+}
+
+enum SubscriptionSource {
+  trial
+  purchase
+  contract
+  admin
+}
+
+model Plan {
+  id               String         @id @default(uuid())
+  key              String         @unique
+  name             String
+  scope            PlanScope
+  /// featureKey → giá trị; chỉ khoá sellable (kiểm ở core-lms/src/plans/entitlements.ts)
+  entitlements     Json           @default("{}")
+  /// Gói dùng thử: gói dùng để so "vượt mức" (pro / org_khoa). null với gói thường.
+  referencePlanKey String?
+  isPublic         Boolean        @default(false)
+  sortOrder        Int            @default(0)
+  active           Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  prices           PlanPrice[]
+  subscriptions    Subscription[]
+}
+
+model PlanPrice {
+  id        String     @id @default(uuid())
+  planId    String
+  period    PlanPeriod
+  amountVnd Int
+  active    Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  plan      Plan       @relation(fields: [planId], references: [id], onDelete: Cascade)
+  orders    Order[]
+
+  @@unique([planId, period])
+}
+
+model Subscription {
+  id             String             @id @default(uuid())
+  planId         String
+  /// Đúng một trong userId / organizationId (CHECK trong migration SQL).
+  userId         String?
+  organizationId String?
+  source         SubscriptionSource
+  startsAt       DateTime
+  endsAt         DateTime
+  orderId        String?            @unique
+  grantedById    String?
+  note           String?
+  cancelledAt    DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  plan           Plan               @relation(fields: [planId], references: [id], onDelete: Restrict)
+  user           User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization?      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  order          Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([userId, endsAt])
+  @@index([organizationId, endsAt])
 }
 
 // =====================================================================
@@ -2440,6 +3196,104 @@ model CourseAccessPlan {
 
 // =====================================================================
 // Mã kích hoạt khoá học có phí (thay cho luồng "liên hệ giảng viên" đã bỏ).
+/// Kết quả khớp của một giao dịch ngân hàng với đơn hàng.
+enum BankTransactionStatus {
+  matched
+  unmatched
+  amount_mismatch
+  duplicate_payment
+  ignored
+}
+
+/// Nhật ký giao dịch ngân hàng nhận từ SePay (docs/tieu-chi/thanh-toan-sepay.md, AC3/AC5): chống trùng theo id giao
+/// dịch phía SePay và để admin đối soát tay các giao dịch không tự khớp. KHÔNG lưu tên người chuyển và không lưu nguyên
+/// thân webhook.
+model BankTransaction {
+  id             String                @id @default(uuid())
+  provider       String
+  externalId     String
+  amount         Int
+  content        String
+  gateway        String?
+  accountNumber  String?
+  referenceCode  String?
+  transactedAt   DateTime?
+  status         BankTransactionStatus
+  orderId        String?
+  /// Phần chuyển thừa so với đơn (đồng); null = không thừa.
+  overpaidAmount Int?
+  receivedAt     DateTime              @default(now())
+
+  @@unique([provider, externalId])
+  @@index([status, receivedAt])
+}
+
+// =====================================================================
+// Combo khoá học (docs/tieu-chi/combo-khoa-hoc.md): bán trọn bộ nhiều khoá (vd 5 quyển HSK 4) bằng một lần
+// thanh toán. Mỗi combo một giá và một thời hạn; khi đơn paid, mọi khoá của combo được ghi danh/gia hạn cùng
+// thời hạn. Chỉ admin platform tạo/sửa/xuất bản (đụng giá bán thật, như CourseAccessPlan).
+// =====================================================================
+
+model CourseBundle {
+  id                 String       @id @default(uuid())
+  slug               String       @unique
+  title              String
+  /// HTML đã làm sạch khi hiển thị (cùng kiểu Course.description).
+  description        String       @default("")
+  coverUrl           String?
+  /// Đợt đầu chỉ VND (priceCents = đồng, như AccessPlan VND).
+  currency           String       @default("VND")
+  priceCents         Int
+  /// Giá GỐC hiển thị gạch ngang; % giảm tính từ hai giá, không lưu. null = không khuyến mãi.
+  originalPriceCents Int?
+  /// null = vĩnh viễn; số dương = số tháng truy cập kể từ lúc mua (cộng dồn nếu còn hạn).
+  durationMonths     Int?
+  /// Chỉ dùng draft và published.
+  status             CourseStatus @default(draft)
+  publishedAt        DateTime?
+  createdBy          String
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  items  CourseBundleItem[]
+  orders Order[]
+  codes  BundleAccessCode[]
+
+  @@index([status])
+}
+
+model CourseBundleItem {
+  id         String @id @default(uuid())
+  bundleId   String
+  courseId   String
+  orderIndex Int    @default(0)
+
+  bundle CourseBundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  course Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([bundleId, courseId])
+  @@index([courseId])
+}
+
+/// Mã kích hoạt COMBO: một mã mở mọi khoá của combo trong thời hạn của combo (docs/tieu-chi/combo-khoa-hoc.md, AC8).
+/// Học viên trả tiền ngoài hệ thống (chuyển khoản), admin gửi mã. Cùng định dạng mã và cùng endpoint đổi mã với
+/// CourseAccessCode; mã tự nó cấp quyền nên dài 12 ký tự và không bao giờ nằm trong AuditLog.
+model BundleAccessCode {
+  id               String                 @id @default(uuid())
+  bundleId         String
+  code             String                 @unique
+  status           CourseAccessCodeStatus @default(unused)
+  redeemedByUserId String?
+  redeemedAt       DateTime?
+  createdBy        String
+  note             String?
+  createdAt        DateTime               @default(now())
+
+  bundle CourseBundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+
+  @@index([bundleId, status])
+}
+
 //
 // Học viên trả tiền cho giảng viên ngoài hệ thống (chuyển khoản, tiền mặt —
 // hệ thống không biết và không cần biết cách nào); giảng viên sinh một mã,
@@ -2470,13 +3324,41 @@ model CourseAccessCode {
   redeemedAt         DateTime?
   note               String?
   createdAt          DateTime               @default(now())
+  /// Lô (đợt in) mà mã thuộc về. null = mã sinh nhanh / mã có từ trước khi có lô.
+  batchId            String?
 
-  course     Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  creator    User   @relation("CourseAccessCodeCreator", fields: [createdBy], references: [id])
-  redeemedBy User?  @relation("CourseAccessCodeRedeemer", fields: [redeemedByUserId], references: [id])
+  course     Course                  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  creator    User                    @relation("CourseAccessCodeCreator", fields: [createdBy], references: [id])
+  redeemedBy User?                   @relation("CourseAccessCodeRedeemer", fields: [redeemedByUserId], references: [id])
+  batch      CourseAccessCodeBatch?  @relation(fields: [batchId], references: [id], onDelete: SetNull)
 
   @@index([courseId, status])
   @@index([redeemedByUserId])
+  @@index([batchId, status])
+}
+
+/// AC2 (docs/tieu-chi/hoc-lieu-nha-xuat-ban-P0.md) — một lô mã kích hoạt, vd một đợt in sách. Chỉ để gom, đếm,
+/// xuất file và thu hồi cả lô; giá chốt và trạng thái nằm ở từng CourseAccessCode.
+model CourseAccessCodeBatch {
+  id        String   @id @default(uuid())
+  courseId  String
+  label     String
+  note      String?
+  /// Số mã đã sinh cho lô (chốt lúc tạo; thu hồi không làm đổi).
+  count     Int
+  /// AC3 — thời hạn truy cập (tháng) mà mỗi mã trong lô cấp, tính từ lúc kích hoạt. null = vĩnh viễn,
+  /// đúng hành vi của mọi mã trước AC3. Đặt lúc tạo lô, không có đường sửa.
+  accessDurationMonths Int?
+  /// AC3 — hạn kích hoạt: sau mốc này mã không đổi được nữa (cuối ngày theo giờ Việt Nam). null = không hạn.
+  activateBefore       DateTime?
+  createdBy String
+  createdAt DateTime @default(now())
+
+  course  Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  creator User               @relation("CourseAccessCodeBatchCreator", fields: [createdBy], references: [id])
+  codes   CourseAccessCode[]
+
+  @@index([courseId, createdAt])
 }
 
 // =====================================================================
@@ -2536,12 +3418,19 @@ model ClassroomPoll {
   createdById String?
   createdBy   User?   @relation("PollCreator", fields: [createdById], references: [id], onDelete: SetNull)
 
-  createdAt DateTime @default(now())
+  /// Số lượt gửi tối đa của gói lúc tạo (chụp hạn mức gói lúc tạo; null = trần cứng cũ).
+  maxResponses Int?
+
+  createdAt DateTime  @default(now())
+  // Thùng rác của Hoạt động nhanh: GV xoá thì chỉ đặt mốc này (ẩn khỏi lịch sử, học viên
+  // không vào được nữa); cron dọn vĩnh viễn sau 30 ngày. Xem core-lms teaching-tools/quick-activity-trash.ts.
+  deletedAt DateTime?
 
   votes ClassroomPollVote[]
 
   @@index([sessionId, createdAt])
   @@index([createdById, createdAt])
+  @@index([deletedAt])
 }
 
 model ClassroomPollVote {
@@ -2554,8 +3443,13 @@ model ClassroomPollVote {
 
   choice String // index of selected option (0, 1, 2, ...)
 
+  // Định danh thiết bị (localStorage) — mỗi thiết bị một phiếu mỗi poll; bỏ lại thì đổi lựa chọn.
+  // Null ở phiếu cũ và ở client cũ chưa gửi clientId (NULL không vi phạm ràng buộc duy nhất).
+  clientId String?
+
   createdAt DateTime @default(now())
 
+  @@unique([pollId, clientId])
   @@index([pollId])
   @@index([userId])
 }
@@ -2571,12 +3465,19 @@ model WordCloud {
   createdById String?
   createdBy   User?   @relation("WordCloudCreator", fields: [createdById], references: [id], onDelete: SetNull)
 
+  /// Số lượt gửi tối đa của gói lúc tạo (chụp hạn mức gói lúc tạo; null = trần cứng cũ).
+  maxResponses Int?
+
   submissions WordCloudSubmission[]
 
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
+  // Thùng rác của Hoạt động nhanh: GV xoá thì chỉ đặt mốc này (ẩn khỏi lịch sử, học viên
+  // không vào được nữa); cron dọn vĩnh viễn sau 30 ngày. Xem core-lms teaching-tools/quick-activity-trash.ts.
+  deletedAt DateTime?
 
   @@index([sessionId])
   @@index([createdById, createdAt])
+  @@index([deletedAt])
 }
 
 model WordCloudSubmission {
@@ -2622,6 +3523,9 @@ model InteractiveBoard {
   // (/join/[code]) — GV luôn dán được bình thường ở view của mình.
   blockPaste Boolean @default(false)
 
+  /// Số ghi chú tối đa của gói lúc tạo (chụp hạn mức gói lúc tạo; null = trần cứng cũ).
+  maxNotes Int?
+
   // Chế độ Whiteboard (Limio-Live): học viên vẽ 1 hình riêng rồi đăng lên bảng như 1 note ảnh,
   // thay vì gõ chữ. Cờ nằm ở board (không chỉ ở link tham gia) để học viên vào bằng cách nhập
   // mã 6 ký tự cũng thấy đúng khung vẽ.
@@ -2631,10 +3535,14 @@ model InteractiveBoard {
 
   createdAt DateTime  @default(now())
   closedAt  DateTime?
+  // Thùng rác của Hoạt động nhanh: GV xoá thì chỉ đặt mốc này (ẩn khỏi lịch sử, học viên
+  // không vào được nữa); cron dọn vĩnh viễn sau 30 ngày. Xem core-lms teaching-tools/quick-activity-trash.ts.
+  deletedAt DateTime?
 
   @@index([ownerId, createdAt])
   @@index([sessionId])
   @@index([status, createdAt])
+  @@index([deletedAt])
 }
 
 model BoardNote {
@@ -2696,10 +3604,14 @@ model Whiteboard {
 
   createdAt DateTime  @default(now())
   closedAt  DateTime?
+  // Thùng rác của Hoạt động nhanh: GV xoá thì chỉ đặt mốc này (ẩn khỏi lịch sử, học viên
+  // không vào được nữa); cron dọn vĩnh viễn sau 30 ngày. Xem core-lms teaching-tools/quick-activity-trash.ts.
+  deletedAt DateTime?
 
   @@index([ownerId, createdAt])
   @@index([sessionId])
   @@index([status, createdAt])
+  @@index([deletedAt])
 }
 
 // Quick Grouping
@@ -2891,6 +3803,9 @@ model GameSession {
   // xem GameParticipant.teamId + lib/gameshow/bus.ts getTeamStandings).
   teamModeEnabled Boolean @default(false)
 
+  /// Số người chơi tối đa của gói lúc tạo (chụp hạn mức gói lúc tạo; null = trần cứng cũ).
+  maxParticipants Int?
+
   // Bộ màu giao diện chọn lúc tạo phiên (xem lib/gameshow/themes.ts). Chỉ là
   // key — CSS nằm ở globals.css; key lạ được client coi như mặc định.
   theme String @default("aurora")
@@ -3072,9 +3987,20 @@ model GameAnswer {
 ///   field_test — đo câu hỏi. KHÔNG hiện đáp án (hiện là đốt câu hỏi: lớp sau
 ///                không thử nghiệm sạch được nữa), điểm không nên tính cho học
 ///                sinh vì đề chưa kiểm định, và được phép chở câu nháp.
+///   survey     — phiếu khảo sát (docs/tieu-chi/de-thi-khao-sat.md). Câu không có
+///                đáp án đúng, không bao giờ chấm hay hiện điểm, không vào sổ điểm;
+///                xuất câu trả lời thô ra Excel.
 enum ExamPurpose {
   assessment
   field_test
+  survey
+}
+
+/// Lần đo của phiếu khảo sát trước/sau. Trên ExamPassage (phần của phiếu): NULL = dùng
+/// ở cả hai lần. Trên ExamSession (ca): NULL = không phân lần, hiện mọi phần.
+enum SurveyPhase {
+  pre
+  post
 }
 
 enum ExamStatus {
@@ -3144,6 +4070,8 @@ enum ExamQuestionType {
   ordering
   numerical
   drag_drop_fill
+  // Thang trượt — chỉ dùng trong đề Khảo sát (giá trị trong [min, max] theo bước).
+  slider
 }
 
 enum ExamAssetType {
@@ -3178,6 +4106,9 @@ model Exam {
   // mã/link mời). Khi null, createdById là chủ sở hữu duy nhất (xem CHECK
   // constraint exam_courseid_or_createdby_check ở migration).
   courseId               String?
+  /// LANG — khác null = đây là NỘI DUNG của một khối "Bài luyện" trong bài học (không phải đề thi): giảng viên soạn ở editor
+  /// riêng, không thấy nó ở mục Đề thi. Xoá khối thì xoá đề này theo. Xem docs/tieu-chi/limio-language-bai-luyen-editor.md.
+  ownerContentItemId     String?             @unique
   title                  String
   // A6.6 (UI) — với kind=oral, đây CŨNG là nội dung hiện ở panel bên phải
   // phòng vấn đáp (richtext, cho phép chèn ảnh) — gộp làm 1 với mô tả chung,
@@ -3187,6 +4118,13 @@ model Exam {
   durationMin            Int
   openAt                 DateTime
   closeAt                DateTime
+  // LANG G5 — đề thi thử (HSK/IELTS/TOEIC...): bật giờ riêng từng phần, làm lần
+  // lượt không quay lại. false = đề thi thật, mọi hành vi giữ nguyên.
+  mockMode               Boolean             @default(false)
+  // LANG G5c — giảng viên tắt = học viên không tự bắt đầu thi thử mới được (lượt đang làm dở vẫn tiếp tục).
+  allowMock              Boolean             @default(true)
+  // LANG G5e — công tắc "Cho luyện đề": tắt thì học viên không bắt đầu được buổi luyện mới.
+  allowPractice          Boolean             @default(true)
   attemptPolicy          ExamAttemptPolicy   @default(single)
   // Số lượt tối đa mỗi người khi attemptPolicy=multi (chỉ đề vấn đáp AI). Bỏ qua khi single.
   maxAttempts            Int                 @default(3)
@@ -3250,25 +4188,29 @@ model Exam {
   createdAt              DateTime            @default(now())
   updatedAt              DateTime            @updatedAt
 
-  course        Course?            @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  createdBy     User?              @relation("ExamCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  wizardConfig  ExamWizardConfig?
-  blueprint     ExamBlueprint?
-  passages      ExamPassage[]
-  questions     ExamQuestion[]
-  attempts      ExamAttempt[]
-  assets        ExamAsset[]
-  messages      ExamMessage[]
-  candidates    ExamCandidate[]
-  schedules     ExamSession[]
-  sections      ExamSection[]
-  rooms         ExamRoom[]
-  oralMaterials OralExamMaterial[]
-  oralTopics    OralExamTopic[]
+  course           Course?               @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  ownerContentItem ContentItem? @relation("ContentItemOwnedExam", fields: [ownerContentItemId], references: [id], onDelete: Cascade)
+  createdBy        User?                 @relation("ExamCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  wizardConfig     ExamWizardConfig?
+  blueprint        ExamBlueprint?
+  passages         ExamPassage[]
+  questions        ExamQuestion[]
+  attempts         ExamAttempt[]
+  assets           ExamAsset[]
+  messages         ExamMessage[]
+  candidates       ExamCandidate[]
+  schedules        ExamSession[]
+  sections         ExamSection[]
+  rooms            ExamRoom[]
+  oralMaterials    OralExamMaterial[]
+  oralTopics       OralExamTopic[]
+  practiceSessions ExamPracticeSession[]
+  oralAiGradeBatches OralAiGradeBatch[]
 
   @@index([courseId, status])
   @@index([status, openAt, closeAt])
   @@index([createdById])
+  examAiGradeBatches ExamAiGradeBatch[]
 }
 
 enum ExamKind {
@@ -3340,17 +4282,20 @@ model OralExamMaterial {
 }
 
 // A6.2 — mảnh nhỏ cắt ra từ OralExamMaterial.extractedText, kèm vector ngữ
-// nghĩa (OpenAI text-embedding-3-small, 1536 chiều) để "giảng viên ảo" (A6.3)
+// nghĩa (Qwen3-Embedding cắt còn 1536 chiều; model cụ thể ghi ở `embeddingModel`) để "giảng viên ảo" (A6.3)
 // tìm đúng đoạn liên quan thay vì phải đọc nguyên tài liệu mỗi lượt hỏi.
 // `embedding` là Unsupported vì Prisma Client chưa có kiểu vector native —
 // đọc/ghi qua raw SQL (packages/core-feedback/src/oralExam/).
 model OralExamMaterialChunk {
-  id         String                       @id @default(uuid())
-  materialId String
-  chunkIndex Int
-  chunkText  String                       @db.Text
-  embedding  Unsupported("vector(1536)")?
-  createdAt  DateTime                     @default(now())
+  id             String                       @id @default(uuid())
+  materialId     String
+  chunkIndex     Int
+  chunkText      String                       @db.Text
+  embedding      Unsupported("vector(1536)")?
+  // Model đã sinh `embedding`. Vector của hai model không so sánh được, nên tìm kiếm chỉ xét chunk cùng
+  // model với model hiện hành; NULL = chưa có vector (lưu khi chưa cấu hình embeddings).
+  embeddingModel String?
+  createdAt      DateTime                     @default(now())
 
   material OralExamMaterial @relation(fields: [materialId], references: [id], onDelete: Cascade)
 
@@ -3508,6 +4453,8 @@ model ExamPassage {
   // Only when audioPolicy = limited_replay. Range 1-10 (app-validated).
   maxAudioPlays Int?
   revealMode    ExamPassageRevealMode  @default(all_at_once)
+  // Đề Khảo sát: đoạn văn là một "phần" của phiếu, nội dung là lời dẫn. NULL = cả hai lần đo.
+  surveyPhase   SurveyPhase?
   createdAt     DateTime               @default(now())
   updatedAt     DateTime               @updatedAt
 
@@ -3578,13 +4525,14 @@ model ExamQuestion {
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
 
-  exam        Exam                   @relation(fields: [examId], references: [id], onDelete: Cascade)
-  passage     ExamPassage?           @relation(fields: [passageId], references: [id], onDelete: Cascade)
-  answers     ExamAnswer[]
-  skillTags   ExamQuestionSkillTag[]
-  fromBank    ExamQuestionFromBank?
-  sectionItem ExamSectionItem?
-  stats       ExamQuestionStats?
+  exam            Exam                   @relation(fields: [examId], references: [id], onDelete: Cascade)
+  passage         ExamPassage?           @relation(fields: [passageId], references: [id], onDelete: Cascade)
+  answers         ExamAnswer[]
+  skillTags       ExamQuestionSkillTag[]
+  fromBank        ExamQuestionFromBank?
+  sectionItem     ExamSectionItem?
+  stats           ExamQuestionStats?
+  practiceAnswers ExamPracticeAnswer[]
 
   @@index([examId, orderInExam])
   @@index([passageId, orderInPassage])
@@ -3664,6 +4612,8 @@ model ExamAttempt {
   // cả lớp hỏi chung theo tài liệu). SetNull: xoá chủ đề không được kéo bài làm đi theo.
   oralTopicId      String?
   oralTopic        OralExamTopic?           @relation(fields: [oralTopicId], references: [id], onDelete: SetNull)
+  sectionStates    ExamAttemptSection[]
+  audioPlays       ExamAudioPlay[]
 
   // P0 single attempt per user per exam. Implemented as partial unique index
   // in raw SQL because Prisma doesn't model partial unique. See migration.
@@ -3706,6 +4656,7 @@ model ExamAnswer {
   @@unique([attemptId, questionId])
   @@index([attemptId, needsGrading])
   @@index([questionId])
+  aiSuggestion ExamAnswerAiSuggestion?
 }
 
 // Append-only regrade audit trail (A7.6.3).
@@ -3958,25 +4909,375 @@ model CourseSection {
   // FeedbackDelivery.generationContext lúc sinh, nên chuyển lớp giữa kỳ không
   // viết lại lịch sử.
   feedbackVariant FeedbackVariant @default(personalized)
+  // CENTER C4 — tự gửi tổng kết chung cho cả lớp khi giáo viên kết thúc buổi. Mặc định bật.
+  autoSendSummary Boolean         @default(true)
+  goal            SectionGoal?    @relation("SectionGoalOwner")
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
 
-  course      Course            @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  instructor  User?             @relation("CohortInstructor", fields: [instructorId], references: [id], onDelete: SetNull)
-  members     CohortMember[]
-  schedules   ExamSession[]
-  candidates  ExamCandidate[]
-  examClasses CohortExamClass[]
-  enrollments Enrollment[]
+  course         Course                 @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  instructor     User?                  @relation("CohortInstructor", fields: [instructorId], references: [id], onDelete: SetNull)
+  members        CohortMember[]
+  schedules      ExamSession[]
+  candidates     ExamCandidate[]
+  examClasses    CohortExamClass[]
+  enrollments    Enrollment[]
   // Hạn nộp / lịch quiz riêng của lớp này (ghi đè hạn chung của bài).
   assignmentDues AssignmentSectionDue[]
   quizSchedules  QuizSectionSchedule[]
+
+  // CENTER C1 — lịch dạy của lớp (một kế hoạch) và các buổi cụ thể sinh ra từ đó.
+  classSchedule ClassSchedule?
+  classMeetings ClassMeeting[]
+
+  // Kỳ học của lớp — nhãn tự gõ (vd "HK1 2026-27"), chỉ để hiển thị/sắp xếp; không liên kết với AcademicTerm.
+  termLabel String?
 
   @@unique([courseId, name])
   @@unique([courseId, code])
   @@index([courseId])
   @@index([instructorId])
   @@map("Cohort")
+}
+
+// CENTER C1 — Lịch dạy của một lớp (docs/CENTER-schedule-attendance-AC.md).
+//
+// Một lớp có tối đa MỘT kế hoạch: ngày bắt đầu + tổng số buổi + các khung giờ lặp hằng tuần
+// (ClassScheduleSlot). Từ kế hoạch này hệ thống sinh ra các ClassMeeting. Kế hoạch là nguồn để
+// sinh buổi; buổi mới là thứ được điểm danh, huỷ, dạy bù — nên đổi kế hoạch không bao giờ đụng
+// buổi đã dạy.
+model ClassSchedule {
+  id            String   @id @default(uuid())
+  sectionId     String   @unique
+  // Ngày (lịch Việt Nam) của buổi sớm nhất có thể rơi vào. Chỉ là ngày, không có giờ.
+  startDate     DateTime @db.Date
+  // Tổng số buổi học (không tính buổi đã huỷ) mà kế hoạch muốn có.
+  totalMeetings Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  section CourseSection       @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  slots   ClassScheduleSlot[]
+
+  @@map("ClassSchedule")
+}
+
+// Một dòng lặp hằng tuần: "Thứ 3 · 18:30 · 120 phút · phòng B2 · thầy A".
+model ClassScheduleSlot {
+  id               String  @id @default(uuid())
+  scheduleId       String
+  // ISO: 1 = thứ hai … 7 = chủ nhật.
+  weekday          Int
+  // "HH:mm" theo giờ Việt Nam.
+  startTime        String
+  durationMin      Int
+  room             String?
+  plannedTeacherId String?
+
+  schedule       ClassSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  plannedTeacher User?         @relation("ClassSlotPlannedTeacher", fields: [plannedTeacherId], references: [id], onDelete: SetNull)
+
+  @@index([scheduleId])
+  @@map("ClassScheduleSlot")
+}
+
+enum ClassMeetingStatus {
+  // Dự kiến — chưa dạy.
+  planned
+  // Đã dạy (đặt khi giáo viên kết thúc buổi — CENTER C4).
+  held
+  // Đã huỷ; không tính vào số thứ tự buổi.
+  cancelled
+}
+
+// Một buổi học cụ thể. `seq` là số thứ tự buổi trong giáo án: chỉ buổi KHÔNG huỷ mới có,
+// đánh theo thời gian từ 1. Huỷ một buổi thì các buổi sau tự lùi số, buổi dạy bù chen vào đúng
+// vị trí theo thời gian — giáo án luôn đi theo thứ tự dạy thật.
+// CENTER C5 — giáo viên bắt đầu buổi, để đối chiếu lịch dạy (xếp dạy bù khi thiếu), KHÔNG phải chấm công. Một dòng cho mỗi
+// buổi: người bấm đầu tiên thắng, bấm lại không ghi đè. Độ lệch (đúng giờ, trễ, kết thúc sớm, dạy thay) tính khi đọc nên
+// đổi quy tắc không phải sửa dữ liệu. `method`: self (giáo viên tự bấm), admin (quản trị sửa sau, kèm lý do); room_qr để sau.
+model TeacherCheckIn {
+  id           String    @id @default(uuid())
+  meetingId    String    @unique
+  /// Người thực sự dạy (có thể khác giáo viên dự kiến: dạy thay).
+  teacherId    String
+  checkedInAt  DateTime
+  checkedOutAt DateTime?
+  method       String    @default("self")
+  editedById   String?
+  editReason   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  meeting ClassMeeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  teacher User         @relation("TeacherCheckInTeacher", fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@index([teacherId, checkedInAt])
+}
+
+// CENTER J — bài (lesson) nằm trong kế hoạch giảng dạy của một buổi, có thứ tự. Gắn theo BUỔI chứ không theo số buổi,
+// nên huỷ hay thêm buổi không làm lệch. Xoá bài khỏi khoá thì dòng này tự biến theo.
+/// CENTER K — Phân phối chương trình (docs/CENTER-schedule-attendance-AC.md, mục K): buổi số N của MỌI lớp trong khoá
+/// học các bài của dòng N. Khoá có ít nhất một dòng thì chỉ dùng bảng này (không rơi về chương `sessionNo`); kế hoạch
+/// riêng của một buổi (ClassMeetingLesson) vẫn thắng.
+model CourseSession {
+  id        String   @id @default(uuid())
+  courseId  String
+  sessionNo Int
+  topic     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  course  Course                @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons CourseSessionLesson[]
+
+  @@unique([courseId, sessionNo])
+  @@map("CourseSession")
+}
+
+model CourseSessionLesson {
+  sessionId  String
+  lessonId   String
+  orderIndex Int
+
+  session CourseSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  lesson  Lesson        @relation("LessonCourseSessions", fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([sessionId, lessonId])
+  @@index([lessonId])
+}
+
+model ClassMeetingLesson {
+  meetingId  String
+  lessonId   String
+  orderIndex Int
+  addedById  String?
+  createdAt  DateTime @default(now())
+
+  meeting ClassMeeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  lesson  Lesson       @relation("LessonClassMeetings", fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([meetingId, lessonId])
+  @@index([lessonId])
+}
+
+model ClassMeeting {
+  id               String             @id @default(uuid())
+  sectionId        String
+  seq              Int?
+  startsAt         DateTime
+  endsAt           DateTime
+  room             String?
+  plannedTeacherId String?
+  status           ClassMeetingStatus @default(planned)
+  cancelReason     String?
+  // Buổi dạy bù cho buổi nào (chỉ để tra cứu; không ảnh hưởng số thứ tự).
+  makeupOfId       String?
+  // true = tạo tay (dạy bù) hoặc đã sửa lẻ: áp lại kế hoạch không được sinh lại hay xoá buổi này.
+  locked           Boolean            @default(false)
+  // CENTER C4 — kết thúc buổi: status = held, ghi ai đóng và khi nào; `summary` là bản chụp tổng kết
+  // lúc đóng (email và trong app dùng chung một nội dung).
+  closedAt         DateTime?
+  closedById       String?
+  summary          Json?
+  // CENTER J — kế hoạch giảng dạy của buổi. false = theo giáo trình (chương sessionNo = seq); true = dùng danh sách
+  // riêng ở `planLessons` (kể cả rỗng) cho tới khi giáo viên "Đặt lại theo giáo trình". `planTopic` là chủ đề buổi.
+  planCustomized   Boolean            @default(false)
+  planTopic        String?
+  // CENTER C5 — giáo viên bắt đầu buổi (đối chiếu lịch). Tối đa một dòng cho mỗi buổi.
+  checkIn          TeacherCheckIn?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  section           CourseSection            @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  plannedTeacher    User?                    @relation("ClassMeetingPlannedTeacher", fields: [plannedTeacherId], references: [id], onDelete: SetNull)
+  makeupOf          ClassMeeting?            @relation("ClassMeetingMakeup", fields: [makeupOfId], references: [id], onDelete: SetNull)
+  makeups           ClassMeeting[]           @relation("ClassMeetingMakeup")
+  attendance        StudentAttendance[]
+  planLessons       ClassMeetingLesson[]
+  summaryDeliveries MeetingSummaryDelivery[]
+  notes             MeetingStudentNote[]
+
+  @@index([sectionId, startsAt])
+  @@index([plannedTeacherId, startsAt])
+  @@map("ClassMeeting")
+}
+
+enum GoalFramework {
+  HSK
+  IELTS
+  TOEIC
+  CEFR
+  custom
+}
+
+enum GoalStatus {
+  active
+  achieved
+  archived
+}
+
+// CENTER C6 — mục tiêu học tập của một học viên (HSK 3 trước 30/06/2027, 4 giờ/tuần...). Dữ liệu nhạy cảm:
+// chỉ chính học viên và giáo viên của lớp xem; có trong bản xuất dữ liệu cá nhân và bị xoá hẳn khi xoá tài khoản.
+// Mọi thay đổi đi kèm event goal.* (lịch sử), không ghi đè âm thầm.
+model LearnerGoal {
+  id           String        @id @default(uuid())
+  userId       String
+  // null = mục tiêu chung, không gắn khoá. Mỗi học viên có tối đa một mục tiêu `active` cho mỗi khoá (và một chung).
+  courseId     String?
+  framework    GoalFramework
+  targetLevel  String
+  // Ngày (giờ VN) — chỉ lưu phần ngày.
+  targetDate   DateTime      @db.Date
+  hoursPerWeek Float?
+  status       GoalStatus    @default(active)
+  // Người đặt: chính học viên hoặc giáo viên đặt hộ.
+  setById      String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  user User @relation("LearnerGoalOwner", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([courseId])
+}
+
+// CENTER C6.4 — mục tiêu của lớp (kết quả cuối khoá), giáo viên đặt một lần. Học viên thấy làm gợi ý và có thể
+// chép thành mục tiêu riêng; đặt lại mục tiêu lớp không đổi mục tiêu riêng.
+model SectionGoal {
+  sectionId    String        @id
+  framework    GoalFramework
+  targetLevel  String
+  targetDate   DateTime?     @db.Date
+  hoursPerWeek Float?
+  setById      String
+  updatedAt    DateTime      @updatedAt
+
+  section CourseSection @relation("SectionGoalOwner", fields: [sectionId], references: [id], onDelete: Cascade)
+}
+
+enum MeetingMailStatus {
+  sent
+  failed
+  skipped_optout
+  skipped_no_email
+}
+
+// CENTER C4 — mỗi (buổi, học viên) nhiều nhất một email tổng kết; chỗ này là khoá idempotent.
+model MeetingSummaryDelivery {
+  meetingId String
+  userId    String
+  status    MeetingMailStatus
+  error     String?
+  attempts  Int               @default(1)
+  sentAt    DateTime?
+  updatedAt DateTime          @updatedAt
+
+  meeting ClassMeeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  user    User         @relation("MeetingSummaryUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([meetingId, userId])
+  @@index([userId])
+}
+
+enum MeetingNoteStatus {
+  draft
+  approved
+  sent
+}
+
+// CENTER C4 — nhận xét cá nhân sau buổi. Bản nháp do AI hoặc mẫu soạn, giáo viên duyệt rồi mới gửi;
+// bản đã gửi không sửa (muốn đính chính thì tạo bản mới, correctionOfId trỏ về bản cũ).
+model MeetingStudentNote {
+  id                 String            @id @default(uuid())
+  meetingId          String
+  userId             String
+  status             MeetingNoteStatus @default(draft)
+  body               String            @db.Text
+  // Ghi chú nhanh của giáo viên, đã đưa vào lời nhắc và được giữ nguyên ý trong body.
+  teacherHint        String?           @db.Text
+  // rule_template | llm | manual (giáo viên tự viết hoặc sửa tay hoàn toàn).
+  source             String
+  // Dữ kiện thật dùng để soạn (không mang nhận xét của học viên khác); phục vụ kiểm tra lại.
+  facts              Json?
+  correctionOfId     String?
+  draftedById        String?
+  draftedAt          DateTime          @default(now())
+  approvedAt         DateTime?
+  approvedById       String?
+  sentAt             DateTime?
+  sendAttempts       Int               @default(0)
+  sendError          String?
+  // FeedbackDelivery sinh ra khi gửi (mang toạ độ SSMMD).
+  feedbackDeliveryId String?           @unique
+  updatedAt          DateTime          @updatedAt
+
+  meeting ClassMeeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  user    User         @relation("MeetingNoteStudent", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([meetingId, userId])
+  @@index([userId, sentAt])
+}
+
+// CENTER C3 — Giáo trình dựng sẵn. Một gói là một khoá do quản trị soạn, mỗi chương = giáo án của một
+// buổi học (Module.sessionNo). Trung tâm "dùng giáo trình" = sao chép cả khoá về tài khoản mình
+// (duplicate, độc lập hoàn toàn); sửa bản sao không đụng gói gốc, và gói ra bản mới không làm đổi
+// bản sao đang dạy — chỉ báo "có bản mới" và cho cập nhật các buổi chưa dạy.
+model CoursePack {
+  id           String    @id @default(uuid())
+  // Khoá nguồn (nơi soạn); mỗi khoá chỉ làm nguồn cho một gói.
+  courseId     String    @unique
+  slug         String    @unique
+  title        String
+  summary      String    @db.Text
+  language     String
+  // Trình độ đầu ra, hiển thị cho giảng viên chọn (vd "HSK 1").
+  outcomeLevel String?
+  // Tăng khi quản trị bấm phát hành bản mới; bản sao ghi lại số này lúc sao chép.
+  version      Int       @default(1)
+  isPublished  Boolean   @default(false)
+  publishedAt  DateTime?
+  createdById  String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  course Course   @relation("PackSource", fields: [courseId], references: [id], onDelete: Cascade)
+  copies Course[] @relation("CourseFromPack")
+
+  @@index([isPublished, language])
+  @@map("CoursePack")
+}
+
+enum AttendanceStatus {
+  present
+  late
+  absent
+  // Vắng có phép: không tính vào mẫu số của tỉ lệ chuyên cần.
+  excused
+}
+
+// CENTER C2 — Điểm danh học viên theo buổi. Bảng là trạng thái HIỆN TẠI (sửa được trong cửa sổ
+// cho phép); lịch sử sửa nằm ở LearningEvent `attendance.student.marked` (có trạng thái cũ).
+// Không có dòng = chưa đánh dấu (khác với vắng).
+model StudentAttendance {
+  id         String           @id @default(uuid())
+  meetingId  String
+  userId     String
+  status     AttendanceStatus
+  // Ghi chú của giáo viên, học viên không thấy trên giao diện (vẫn có trong bản xuất dữ liệu cá nhân).
+  note       String?
+  markedById String?
+  markedAt   DateTime         @default(now())
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  meeting  ClassMeeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  user     User         @relation("StudentAttendanceUser", fields: [userId], references: [id], onDelete: Cascade)
+  markedBy User?        @relation("StudentAttendanceMarker", fields: [markedById], references: [id], onDelete: SetNull)
+
+  @@unique([meetingId, userId])
+  @@index([userId, markedAt])
+  @@map("StudentAttendance")
 }
 
 // PR2.15 — Mỗi cohort có 2-4 "mã lớp thi" (exam class) ứng với 1 phòng vật
@@ -4018,10 +5319,12 @@ model CohortMember {
 model ExamSession {
   id                  String                @id @default(uuid())
   examId              String
-  // A5.3 PR1c.5 — ca thi thuộc về 1 đợt thi. Required. createExamSession()
-  // tự ensure round mặc định cho legacy exam-scoped callers.
-  roundId             String
-  // A5.3 PR1a additive — mã ca thi nội bộ (vd "CA-1-SANG-14-05"). Unique trong round.
+  // Đợt thi chứa ca — CHỈ kỳ thi chính thức có đợt (Đợt › Ca › Phòng). Link
+  // thi nhanh, thử nghiệm câu hỏi và vấn đáp là BUỔI ĐƠN: không có đợt, null.
+  // Trước đây mọi ca bắt buộc có đợt nên hệ thống tự dựng "Đợt thi tự động"
+  // làm thùng chứa — xem bước 2 của kế hoạch đợt/ca.
+  roundId             String?
+  // A5.3 PR1a additive — mã ca thi nội bộ (vd "CA-1-SANG-14-05"). Không unique.
   // KHÔNG phải mã access cho SV — xem `openCode` bên dưới.
   code                String?
   // A5.3 PR1a additive — tên hiển thị (vd "Ca 1 — Sáng 14/5").
@@ -4079,23 +5382,37 @@ model ExamSession {
   // chứa câu hỏi chưa kết nạp vào ngân hàng không. Đó là tính chất của nội
   // dung, nên nó vẫn chặn chiều ngược lại (đề thử nghiệm không đem thi thật).
   purpose             ExamPurpose?
+  // Đề Khảo sát: ca này là lần đo trước hay sau; quyết định phần nào của phiếu được hiện.
+  // NULL = không phân lần.
+  surveyPhase         SurveyPhase?
   // A5.8.6.5 Q2 — IP/CIDR allowlist to bypass open-mode rate-limit (labs).
   // Empty array = no allowlist; non-empty = only these IPs/CIDRs pass.
   ipAllowlist         String[]              @default([])
+  // Số thí sinh tối đa của RIÊNG ca này (chỉ áp cho ca mã chung, người vào mới).
+  // NULL = không giới hạn. Thí sinh đã có trong danh sách nhập và người vào lại
+  // không bị tính vào chặn. Thay Exam.openMaxAttempts (cộng dồn theo cả đề).
+  maxCandidates       Int?
+  /// Người tạo ca; chụp hạn mức gói lúc tạo (null = ca cũ, không rõ chủ).
+  createdById         String?
   createdAt           DateTime              @default(now())
   updatedAt           DateTime              @updatedAt
 
+  createdBy  User?           @relation("ExamSessionCreator", fields: [createdById], references: [id], onDelete: SetNull)
   exam       Exam            @relation(fields: [examId], references: [id], onDelete: Cascade)
-  round      ExamRound       @relation(fields: [roundId], references: [id], onDelete: Restrict)
+  round      ExamRound?      @relation(fields: [roundId], references: [id], onDelete: Restrict)
   cohort     CourseSection?  @relation(fields: [cohortId], references: [id], onDelete: Cascade)
   rooms      ExamRoom[]
   candidates ExamCandidate[]
   attempts   ExamAttempt[]
 
-  @@unique([roundId, openCode])
+  // Mã vào thi phải duy nhất TOÀN HỆ THỐNG: người nhập mã không biết ca nào,
+  // nên hai ca trùng mã là thí sinh vào nhầm ca. NULL (ca không dùng mã chung)
+  // không xung đột — Postgres coi mỗi NULL là khác nhau.
+  @@unique([openCode])
   @@index([examId, opensAt])
   @@index([roundId, opensAt])
   @@index([cohortId])
+  @@index([createdById])
   @@map("ExamSchedule")
 }
 
@@ -4240,11 +5557,23 @@ model ExamSection {
   poolFilter              Json?
   // resolutionMode=per_publish only: snapshot of question IDs picked once.
   materializedQuestionIds Json?
+  // LANG G5a — chỉ dùng khi Exam.mockMode: số phút của riêng phần này (1–240).
+  durationMin             Int?
+  // LANG G5a/G5d — kỹ năng của phần, để gom kết quả theo kỹ năng.
+  languageSkill           LanguageSkill?
+  // LANG G5d — bảng quy đổi điểm thô của phần → nhãn ước lượng, do giảng viên nhập:
+  // [{ from, to, label }] không chồng nhau. Hệ thống không mang sẵn số liệu chính thức.
+  scoreBands              Json?
+  // Trọng số (%) của phần trong điểm chính thức của bài. Chỉ áp khi MỌI phần
+  // của đề đều có trọng số, tổng = 100 và không câu nào nằm ngoài phần — thiếu
+  // một điều kiện thì điểm tính theo tỉ lệ điểm như cũ (xem weighted-score.ts).
+  weight                  Float?
   createdAt               DateTime                  @default(now())
   updatedAt               DateTime                  @updatedAt
 
-  exam  Exam              @relation(fields: [examId], references: [id], onDelete: Cascade)
-  items ExamSectionItem[]
+  exam            Exam                 @relation(fields: [examId], references: [id], onDelete: Cascade)
+  items           ExamSectionItem[]
+  attemptSections ExamAttemptSection[]
 
   @@unique([examId, orderIndex])
   @@index([examId])
@@ -4542,42 +5871,74 @@ model SystemRelease {
 // OrganizationAdmin bridge: 1 user có thể là OrgAdmin của nhiều org (rare
 // in practice, nhưng giữ flexibility).
 // =====================================================================
+/// Loại tổ chức. Mỗi tổ chức đúng một loại: trường thường, trung tâm (lịch lớp, điểm danh), nhà xuất bản (học liệu, mã kích hoạt, báo cáo gộp).
+enum OrganizationKind {
+  school
+  center
+  publisher
+}
+
 model Organization {
-  id              String   @id @default(uuid())
+  id                         String   @id @default(uuid())
   // Mã trường ngắn (vd "BKHN"), unique, dùng làm slug.
-  code            String   @unique
-  name            String
-  locale          String   @default("vi")
-  timezone        String   @default("Asia/Ho_Chi_Minh")
-  brandingLogoUrl String?
+  code                       String   @unique
+  name                       String
+  locale                     String   @default("vi")
+  timezone                   String   @default("Asia/Ho_Chi_Minh")
+  brandingLogoUrl            String?
+  // Cài đặt thương hiệu của trường cho slide Limio-Live (màu, nền, vị trí/cỡ/chỗ hiện logo): JSON chuẩn hoá bởi
+  // apps/web/src/lib/limioLiveBrand.ts (OrgBrandSettings). Logo lấy từ brandingLogoUrl. Mọi giảng viên của trường
+  // dùng bộ này cho bài giảng chưa có thương hiệu riêng.
+  slideBrand                 Json?
   // Ảnh chữ ký người đại diện trường — hiện trên chứng nhận hoàn thành khoá
   // học, cạnh chữ ký Limio (xem SiteSetting key branding.limio_signature_url).
-  signatureImageUrl String?
+  signatureImageUrl          String?
   // Tên + chức danh in dưới ảnh chữ ký (vd "Nguyễn Văn A" / "Hiệu trưởng") —
   // null nếu chưa cấu hình, khi đó chỉ hiện ảnh (nếu có) không kèm chữ.
-  signatureName   String?
-  signatureTitle  String?
+  signatureName              String?
+  signatureTitle             String?
   // Import hàng loạt (Platform Admin hoặc OrgAdmin) có gửi email mời đặt mật
   // khẩu cho tài khoản mới tạo không. Mặc định TẮT: import 500 dòng không
   // được phát 500 email ngoài ý muốn; bật chủ động khi muốn.
-  inviteEmailOnImport Boolean @default(false)
+  inviteEmailOnImport        Boolean  @default(false)
   // Gửi email mời đặt mật khẩu cho tài khoản MỚI được tạo khi thêm bằng email
   // làm đồng giảng viên (khoá) / GV lớp / GV đợt thi, hoặc giám thị phòng thi.
   // Mặc định BẬT (giữ hành vi cũ); trường không muốn phát mail thì tắt.
-  inviteEmailOnInstructorAdd Boolean @default(true)
-  inviteEmailOnProctorAdd    Boolean @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  inviteEmailOnInstructorAdd Boolean  @default(true)
+  inviteEmailOnProctorAdd    Boolean  @default(true)
+  // Dải mạng được phép VÀO THI các đề thuộc trường này: mỗi phần tử là một IP đơn
+  // hoặc CIDR (IPv4/IPv6). Rỗng = không giới hạn. Chỉ áp ở bước vào thi (mã
+  // chung, mã cá nhân, phòng chờ, bắt đầu lượt làm); mọi tính năng khác không bị chặn.
+  examAllowedIps             String[] @default([])
+  // CENTER: bật các tính năng trung tâm (lịch dạy, giáo trình dựng sẵn, điểm danh, chuyên cần) cho thành viên của
+  // trường. Chỉ ẩn/hiện ở giao diện; dữ liệu và API không đổi. BẢN SAO của `kind = center`: chỉ setOrganizationKind được ghi,
+  // để các nơi đọc cũ vẫn chạy; đọc mới nên dùng `kind`.
+  centerEnabled              Boolean  @default(false)
+  // SPACE: trang giới thiệu riêng của trường/dự án tại /s/<spaceSlug> kèm nhận diện thương hiệu (màu, logo, chữ, danh
+  // sách khoá). Khi bật, mọi trang của các khoá trong danh sách (catalog, học, thi) đổi theo thương hiệu đó. `space`
+  // là JSON chuẩn hoá bởi apps/web/src/lib/space/settings.ts; null = dùng mặc định theo tên trường. OrgAdmin sửa được.
+  spaceEnabled               Boolean  @default(false)
+  spaceSlug                  String?  @unique
+  space                      Json?
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
 
-  users            User[]
-  courses          Course[]
-  admins           OrganizationAdmin[]
-  sessionTemplates ExamSessionTemplate[]
-  emailTemplates   EmailTemplate[]
-  emailBatches     EmailDispatchBatch[]
-  academicTerms    AcademicTerm[]
+  // Loại tổ chức, mỗi tổ chức đúng MỘT loại (chốt 2026-11-27): quyết định menu quản trị và phạm vi dữ liệu admin của tổ chức
+  // được thấy (trung tâm thấy tên học viên; nhà xuất bản chỉ thấy số liệu gộp). CHỈ Platform Admin đổi (setOrganizationKind).
+  kind                       OrganizationKind @default(school)
+  users               User[]
+  courses             Course[]
+  admins              OrganizationAdmin[]
+  reportViewers       OrganizationReportViewer[]
+  sessionTemplates    ExamSessionTemplate[]
+  emailTemplates      EmailTemplate[]
+  emailBatches        EmailDispatchBatch[]
+  academicTerms       AcademicTerm[]
+  /// CENTER C5 — ngưỡng (phút) để coi là "đúng giờ" hay "trễ"/"kết thúc sớm" khi đối chiếu lịch dạy.
+  checkinThresholdMin Int                   @default(15)
 
   @@index([code])
+  subscriptions Subscription[]
 }
 
 // Kỳ học của trường — OrgAdmin/Platform Admin cấu hình, để lịch của mọi tài
@@ -4600,6 +5961,22 @@ model AcademicTerm {
 }
 
 model OrganizationAdmin {
+  organizationId  String
+  userId          String
+  grantedAt       DateTime @default(now())
+  grantedByUserId String?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([organizationId, userId])
+  @@index([userId])
+}
+
+/// Quyền "Xem báo cáo" của một tổ chức (docs/tieu-chi/bao-cao-nha-xuat-ban.md, AC1): chỉ xem số liệu
+/// tổng hợp ẩn danh của các khoá thuộc tổ chức. KHÔNG kéo theo quyền sửa khoá, chấm bài, xem học viên
+/// hay quản trị tổ chức. OrgAdmin/Platform Admin cấp và thu (core-lms/src/reports/viewers.ts).
+model OrganizationReportViewer {
   organizationId  String
   userId          String
   grantedAt       DateTime @default(now())
@@ -4823,14 +6200,61 @@ enum LiveSlideType {
 }
 
 model LiveDeck {
-  id        String   @id @default(uuid())
-  userId    String
-  title     String
+  id            String  @id @default(uuid())
+  userId        String
+  title         String
   // Giao diện slide cho cả bài giảng — id trong limio-live/slideThemes.ts.
-  theme     String   @default("white")
+  theme         String  @default("white")
+  // Thương hiệu của bài giảng (logo + màu): { logoUrl?, logoPos, logoSize, logoShow, color? }, chuẩn hoá bởi
+  // apps/web/src/lib/limioLiveBrand.ts. Null = chưa đặt (slide hiển thị đúng theo giao diện).
+  brand         Json?
+  // true = bài giảng này KHÔNG dùng thương hiệu nào (kể cả của trường). false + brand null = dùng của trường.
+  brandOff      Boolean @default(false)
+  // Mẫu thương hiệu giảng viên chọn cho bài này khi dùng thương hiệu của trường (mã trong limioLiveBrand.brandTemplates);
+  // null = mẫu mặc định của trường.
+  brandTemplate String?
+  // Hoa văn trang trí của cả bài (mã trong apps/web/src/lib/limioLiveMotifs.ts): null = tự động (suy từ mã bài),
+  // "none" = không dùng, hoặc một hoa văn chủ đạo. Slide có thể chọn riêng qua config.motif.
+  motif         String?
   // Nhóm chứa bài giảng (tuỳ chọn, tối đa 1 nhóm). Xoá nhóm thì bài giảng chỉ
   // mất nhóm, không mất bài.
-  groupId   String?
+  groupId       String?
+
+  // Bài giảng sinh từ tài liệu (AI): dàn ý là bước giữa "tài liệu gốc" và "slide cuối".
+  // Cả bốn cột null với bài giảng soạn tay. outlineConfirmedAt = giảng viên đã xem và
+  // xác nhận dàn ý — chỉ khi đó mới được sinh slide.
+  outline            Json?
+  outlineMinutes     Int?
+  outlineConfirmedAt DateTime?
+  // Văn bản trích từ tài liệu gốc (giữ lại để sinh lại một phần); chỉ chủ bài giảng đọc được.
+  sourceName         String?
+  sourceText         String?   @db.Text
+  // Nguồn của bài AI soạn: "document" (tài liệu tải lên/dán), "topic" (mô tả chủ đề, AI dùng kiến thức chung),
+  // "topic_web" (mô tả chủ đề kèm trang tìm trên internet). Null = bài cũ hoặc soạn tay; bài cũ có dàn ý coi như "document".
+  sourceKind         String?
+  // Mức "topic_web": các trang đã đọc [{ n, title, url }] theo đúng số [n] trong sourceText. Mảng rỗng = có bật tìm
+  // nguồn nhưng không tìm được trang nào (bài rơi về "topic"); null = không tìm nguồn.
+  sourceRefs         Json?
+  // Bài nhập từ file trình chiếu (.pptx): { format: "pptx", fileName, slides: [...] } — chữ, ghi chú giảng, hình đã lưu,
+  // bảng, biểu đồ của từng slide gốc (apps/web/src/lib/limioLivePptx.ts). Tạo slide dựng từ cột này, không đọc lại file.
+  // Null = bài không nhập từ file trình chiếu.
+  importSource       Json?
+  // Ngôn ngữ nội dung slide ("vi", "en", "zh"... — DECK_LANGUAGES ở shared-types): AI viết và chữ hệ thống trên slide theo
+  // ngôn ngữ này. Ghi lúc tạo bài (nhận từ nguồn), giảng viên đổi ở menu Giao diện. Null = chưa xác định (bài cũ, hoặc nguồn
+  // quá ngắn): lần đầu cần dùng sẽ nhận từ chữ của slide rồi ghi lại (docs/tieu-chi/ngon-ngu-slide.md).
+  language           String?
+  // Khung hình của các ô hình trong slide Chữ và hình ("round", "circle", "arch", "hex", "blob", "leaf", "offset" —
+  // IMAGE_FRAMES ở apps/web/src/lib/limioLiveImageStyle.ts). Null = tự động theo hoa văn chủ đạo của bài.
+  imageFrame         String?
+  // Yêu cầu của giảng viên đi cùng tài liệu (mô tả trong ô "Tạo bài giảng"): người học, trọng tâm, cách dạy. AI làm theo
+  // khi soạn dàn ý, tạo slide, bổ sung tương tác; kiến thức vẫn chỉ lấy từ tài liệu. Null = không có
+  // (docs/tieu-chi/tao-bai-giang-mot-o.md, M9).
+  sourceIntent       String?   @db.Text
+
+  // Link xem chỉ đọc /bai-giang/<shareCode>: ai có link cũng xem được, không cần đăng nhập. Null = không chia sẻ.
+  // Tạo link mới = thay mã (link cũ chết ngay). Bản sao bài giảng không mang theo mã này.
+  shareCode String? @unique
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -4838,9 +6262,27 @@ model LiveDeck {
   group    LiveDeckGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
   slides   LiveSlide[]
   sessions LiveSession[]
+  lesson   Lesson?        @relation("LessonLiveDeck")
+  // Đồng giảng viên của bài giảng (docs/tieu-chi/dong-giang-vien-bai-giang.md): cùng soạn và cùng chiếu; chủ bài (userId) vẫn là người duy nhất xoá, chia sẻ, đổi nhóm, thêm/gỡ người.
+  collaborators LiveDeckCollaborator[]
 
   @@index([userId])
   @@index([groupId])
+}
+
+/// Đồng giảng viên của một bài giảng Limio-Live. Một người chỉ xuất hiện một lần trong một bài; chủ bài không nằm trong bảng này.
+model LiveDeckCollaborator {
+  deckId    String
+  userId    String
+  /// Người đã thêm (chủ bài). Chỉ để truy vết, không ràng buộc khoá ngoại để xoá tài khoản không vướng.
+  addedById String
+  createdAt DateTime @default(now())
+
+  deck LiveDeck @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([deckId, userId])
+  @@index([userId])
 }
 
 enum LiveDeckGroupKind {
@@ -4889,9 +6331,44 @@ model LiveSlide {
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
-  deck LiveDeck @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  deck     LiveDeck           @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  versions LiveSlideVersion[]
+  codes    LiveSlideCode[]
 
   @@index([deckId, orderIndex])
+}
+
+// Mã tham gia của MỘT slide tương tác trong MỘT phiên tương tác (LiveSession): mỗi slide có QR riêng,
+// slide không tương tác thì không có. Mã cố định suốt phiên (qua nhiều lần mở/đóng cửa sổ chiếu) và chỉ đổi
+// khi giảng viên bắt đầu phiên mới. Học viên quét mã là gắn với đúng slide này, không tự theo giảng viên sang slide khác.
+model LiveSlideCode {
+  code      String   @id
+  sessionId String
+  slideId   String
+  createdAt DateTime @default(now())
+
+  session LiveSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  slide   LiveSlide   @relation(fields: [slideId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, slideId])
+  @@index([slideId])
+}
+
+// Phiên bản cũ của một slide để hoàn tác. Chụp lại TRẠNG THÁI TRƯỚC khi bị ghi đè (sửa tay, nhận
+// đề xuất AI, cập nhật theo dàn ý, khôi phục), cộng thêm bản "generated" lúc AI sinh slide — bản
+// này luôn được giữ, không bị dọn. Xem core-lms/live/slideVersions.ts.
+model LiveSlideVersion {
+  id        String        @id @default(uuid())
+  slideId   String
+  // generated | before_edit | before_ai | before_sync | before_restore
+  source    String
+  type      LiveSlideType
+  config    Json
+  createdAt DateTime      @default(now())
+
+  slide LiveSlide @relation(fields: [slideId], references: [id], onDelete: Cascade)
+
+  @@index([slideId, createdAt])
 }
 
 // Một lượt trình chiếu (Present) của 1 LiveDeck. GV bấm "Trình chiếu" sẽ
@@ -4934,9 +6411,15 @@ model LiveSession {
   startedAt DateTime  @default(now())
   endedAt   DateTime?
 
+  // Giảng viên thoát màn chiếu nhưng giữ phiên (kết quả + mã) cho lần chiếu sau: học viên không trả lời được
+  // trong lúc tạm dừng. Mở lại màn chiếu thì xoá cờ này. Chỉ phiên tương tác kết thúc (endedAt) khi giảng viên
+  // chọn "Lưu phiên và reset mã mới" hoặc "Xoá kết quả phiên này và tạo phiên tương tác mới".
+  pausedAt DateTime?
+
   deck             LiveDeck          @relation(fields: [deckId], references: [id], onDelete: Cascade)
   user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   classroomSession ClassroomSession? @relation(fields: [classroomSessionId], references: [id], onDelete: SetNull)
+  slideCodes       LiveSlideCode[]
 
   @@index([deckId, userId, endedAt])
   @@index([userId])
@@ -4975,11 +6458,30 @@ model Portfolio {
   // false = trang /p/<slug> trả 404 cho mọi người.
   isPublic  Boolean  @default(false)
   headline  String?
+  // Đoạn giới thiệu ngắn (≤ PORTFOLIO_ABOUT_MAX ký tự), học viên tự viết.
+  about     String?  @db.Text
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items PortfolioItem[]
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items   PortfolioItem[]
+  courses PortfolioCourse[]
+}
+
+// Khoá học học viên chọn khoe trên trang công khai. Trỏ vào Certificate chứ
+// không phải Course: chỉ khoá đã hoàn thành (đã có chứng nhận) mới khoe được,
+// và link xác thực /verify/<certNumber> đi kèm sẵn.
+model PortfolioCourse {
+  id            String   @id @default(uuid())
+  portfolioId   String
+  certificateId String
+  createdAt     DateTime @default(now())
+
+  portfolio   Portfolio   @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  certificate Certificate @relation(fields: [certificateId], references: [id], onDelete: Cascade)
+
+  @@unique([portfolioId, certificateId])
+  @@index([certificateId])
 }
 
 model PortfolioItem {
@@ -5013,35 +6515,422 @@ model PortfolioItem {
 // =====================================================================
 
 model StoredFile {
-  id           String    @id @default(uuid())
+  id             String    @id @default(uuid())
   // "public" | "private" | "tmp" — khớp StorageLayer ở apps/web/src/lib/storage-keys.ts
-  layer        String
+  layer          String
   // Key tương đối theo layer, đúng như truyền vào adapter.put.
-  key          String
+  key            String
   // BigInt: video có thể vượt 2 GB khi lên S3/R2.
-  sizeBytes    BigInt
-  contentType  String?
+  sizeBytes      BigInt
+  contentType    String?
   // Phân loại suy từ key (avatar, lesson_video, submission…) — để báo cáo.
-  kind         String
+  kind           String
   // Người bấm upload, suy từ tên file (`<userId>-<ms>-<hex>.ext`) hoặc thư mục
   // avatar. null = không suy được.
   uploaderUserId String?
   // Dung lượng này tính cho ai: chủ khoá nếu tìm được tham chiếu, không thì
   // rơi về người upload. null = chưa gán được (báo cáo hiện riêng).
-  billedUserId String?
-  courseId     String?
+  billedUserId   String?
+  courseId       String?
   // Vì sao gán như vậy: "reference:content_item" | "reference:submission" |
   // "reference:exam_asset" | "uploader" | ... — để kiểm tra lại được.
-  attribution  String?
-  attributedAt DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  deletedAt    DateTime?
+  attribution    String?
+  attributedAt   DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
 
   @@unique([layer, key])
   // Tổng dung lượng của một người: WHERE billedUserId AND deletedAt IS NULL.
   @@index([billedUserId, deletedAt])
   @@index([uploaderUserId])
   @@index([kind, deletedAt])
+  @@index([courseId])
+}
+
+// LANG G5a — chỉ ghi khi học viên nộp sớm một phần hoặc giảng viên gia hạn.
+// Phần đang chạy được SUY RA từ startedAt + giờ các phần (resolveSectionTimeline),
+// nên không có hàng nào để "quên cập nhật" khi hết giờ phần.
+model ExamAttemptSection {
+  id        String    @id @default(uuid())
+  attemptId String
+  sectionId String
+  // Học viên bấm "Nộp phần này" lúc nào (null = chưa nộp sớm).
+  endedAt   DateTime?
+  // Giây giảng viên gia hạn riêng cho phần này.
+  extraSec  Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  attempt ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  section ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, sectionId])
+  @@index([sectionId])
+}
+
+// LANG G5b — mỗi dòng là MỘT lượt phát audio đã được máy chủ cấp trong đề thi thử
+// (chỉ ghi khi chính sách là limited_replay/once_only). Đếm số dòng = số lượt đã
+// dùng; playId do máy khách sinh nên gửi lại vì mất mạng không tính hai lần.
+model ExamAudioPlay {
+  id        String   @id @default(uuid())
+  attemptId String
+  passageId String
+  // Nguồn của audio trong tài liệu bài đọc (một bài có thể có nhiều audio, mỗi
+  // audio có hạn mức riêng).
+  audioKey  String
+  playId    String
+  createdAt DateTime @default(now())
+
+  attempt ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, playId])
+  @@index([attemptId, passageId, audioKey])
+}
+
+// LANG G5e — LUYỆN ĐỀ theo kỹ năng. Cố ý là bảng RIÊNG, không dùng ExamAttempt: lượt luyện không có
+// giờ ép buộc, không có cron tự nộp, không vào bảng điểm/giám sát/thống kê của giảng viên, nên
+// không đụng chỉ mục "mỗi người một lượt dở" và mọi chỗ đếm ExamAttempt.
+enum ExamPracticeStatus {
+  in_progress
+  completed
+  abandoned
+}
+
+model ExamPracticeSession {
+  id           String             @id @default(uuid())
+  examId       String
+  userId       String
+  status       ExamPracticeStatus @default(in_progress)
+  // { sectionIds, questionIds (đã chốt lúc bắt đầu, theo thứ tự), filter, retryOfSessionId? }
+  scope        Json
+  // Học viên bật "Kiểm tra từng câu" (xem đúng/sai ngay sau khi trả lời).
+  checkEnabled Boolean            @default(true)
+  // Chỉ để HIỂN THỊ đồng hồ (không ép).
+  timed        Boolean            @default(false)
+  startedAt    DateTime           @default(now())
+  completedAt  DateTime?
+
+  exam    Exam                 @relation(fields: [examId], references: [id], onDelete: Cascade)
+  user    User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers ExamPracticeAnswer[]
+
+  @@index([userId, examId, status])
+}
+
+model ExamPracticeAnswer {
+  id         String    @id @default(uuid())
+  sessionId  String
+  questionId String
+  answerJson Json
+  // null = chưa chấm hoặc câu chấm tay (tự luận) không có đúng/sai tự động.
+  isCorrect  Boolean?
+  score      Float?
+  checkedAt  DateTime?
+  // Câu mở (essay) trong Bài luyện nhúng: góp ý của AI (đẩy thẳng cho học viên, không qua giảng viên duyệt), băm bản trả lời + bài mẫu +
+  // tiêu chí để không gọi lại AI khi nội dung không đổi, và bản ghi âm CUỐI CÙNG khi học viên trả lời bằng giọng nói (file ở lớp private).
+  aiFeedback     Json?
+  aiFeedbackHash String?
+  aiFeedbackAt   DateTime?
+  audioKey       String?
+  // { durationSec, mimeType, sizeBytes, metrics (số liệu nhịp nói do Whisper đo) }
+  audioMeta      Json?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  session  ExamPracticeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question ExamQuestion        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, questionId])
+  @@index([questionId])
+}
+
+// LANG G6 — góp ý bài viết ngoại ngữ do AI sinh. Học viên bấm, trừ ví token của học viên; bản sinh ra là
+// NHÁP (học viên thấy kèm nhãn "chưa duyệt") cho tới khi giảng viên duyệt. Mỗi bản mang toạ độ SSMMD
+// riêng (§4.8), ghi lúc sinh.
+enum WritingFeedbackStatus {
+  draft
+  approved
+  rejected
+}
+
+model WritingFeedback {
+  id                String                @id @default(uuid())
+  submissionId      String
+  userId            String
+  // Khoá của bài nộp — để tổng hợp lỗi lặp lại theo khoá không cần join ngược lên lesson.
+  courseId          String
+  status            WritingFeedbackStatus @default(draft)
+  // Hash nội dung bài nộp lúc phân tích: cùng nội dung thì trả bản cũ, không gọi AI/trừ token lại.
+  submissionHash    String
+  // { summary, criteria[{key,level,comment}], errors[{id,category,quote,correction,explanation}], nextSteps[] }
+  body              Json
+  model             String
+  tokensIn          Int
+  tokensOut         Int
+  // ── Toạ độ SSMMD (B9) — bắt buộc, thiếu là lỗi (không lưu).
+  level             FeedbackLevel
+  levels            Json
+  elaboration       FeedbackElaboration
+  sourceKind        FeedbackSourceKind
+  generationContext Json
+  generatedAt       DateTime              @default(now())
+  reviewedById      String?
+  reviewedAt        DateTime?
+  reviewerNote      String?               @db.Text
+
+  submission AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  user       User                 @relation("WritingFeedbackOwner", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer   User?                @relation("WritingFeedbackReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([submissionId, generatedAt])
+  @@index([userId, courseId, status])
+}
+
+// LANG G7 — bản chữ do máy (Whisper) nghe được từ file ghi âm của một bài nộp. DỮ LIỆU DẪN XUẤT: một bản cho
+// mỗi (bài nộp, file ghi âm); nộp lại bằng file khác thì có bản mới. Chứa lời nói riêng của học viên nên bị xoá
+// cùng yêu cầu xoá tài khoản và nằm trong bản xuất dữ liệu cá nhân.
+model SubmissionTranscript {
+  id           String   @id @default(uuid())
+  submissionId String
+  userId       String
+  courseId     String
+  audioUrl     String
+  // Hash của bản chữ chuẩn hoá — cùng nội dung thì trả góp ý cũ, không gọi AI/trừ token lại.
+  textHash     String
+  language     String?
+  text         String   @db.Text
+  // { pauses: number[], longPauses: number, wordsPerMin: number, ... } — số liệu nhịp nói đo từ mốc thời gian.
+  metrics      Json
+  durationSec  Float
+  model        String
+  createdAt    DateTime @default(now())
+
+  submission AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  user       User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  feedbacks  SpeakingFeedback[]
+
+  @@unique([submissionId, audioUrl])
+  @@index([userId, courseId])
+}
+
+// LANG G7 — góp ý bài nói do AI sinh từ bản chữ + số liệu nhịp nói. Cùng vòng đời duyệt với WritingFeedback
+// (nháp "chưa duyệt" → giảng viên duyệt/từ chối) và cùng toạ độ SSMMD (§4.8). KHÔNG chấm phát âm.
+model SpeakingFeedback {
+  id                String                @id @default(uuid())
+  submissionId      String
+  transcriptId      String
+  userId            String
+  courseId          String
+  status            WritingFeedbackStatus @default(draft)
+  transcriptHash    String
+  // { summary, criteria[{key,level,comment}], errors[{id,category,quote,correction,explanation}], nextSteps[] }
+  body              Json
+  model             String
+  tokensIn          Int
+  tokensOut         Int
+  level             FeedbackLevel
+  levels            Json
+  elaboration       FeedbackElaboration
+  sourceKind        FeedbackSourceKind
+  generationContext Json
+  generatedAt       DateTime              @default(now())
+  reviewedById      String?
+  reviewedAt        DateTime?
+  reviewerNote      String?               @db.Text
+
+  submission AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  transcript SubmissionTranscript @relation(fields: [transcriptId], references: [id], onDelete: Cascade)
+  user       User                 @relation("SpeakingFeedbackOwner", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer   User?                @relation("SpeakingFeedbackReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([submissionId, generatedAt])
+  @@index([userId, courseId, status])
+}
+
+// =====================================================================
+// Growth attribution — "lần chạm đầu tiên" của mỗi user (first touch).
+//
+// Ghi lúc đăng ký từ cookie first-party `limio_attr` (middleware đặt khi khách
+// đến từ utm_* / click-id / referrer ngoài). Một dòng / user, xoá user ⇒ xoá
+// dòng. KHÔNG lưu giá trị click id (chỉ loại), không lưu query string, không
+// lưu IP / user agent. Đọc bởi GET /api/internal/growth/events (SIM) — id đã
+// được HMAC ẩn danh trước khi rời hệ thống. Xem docs/growth-events.md.
+// =====================================================================
+
+model AcquisitionTouch {
+  userId       String   @id
+  utmSource    String?
+  utmMedium    String?
+  utmCampaign  String?
+  utmContent   String?
+  utmTerm      String?
+  // "fbclid" | "gclid" | "ttclid" — chỉ loại, không bao giờ lưu giá trị.
+  clickIdKind  String?
+  // Đường dẫn trang đích: không query string, đã che đoạn giống mã/token.
+  landingPath  String?
+  // Chỉ host của Referer ngoài site.
+  referrerHost String?
+  // Lúc cookie được tạo (không phải lúc đăng ký).
+  firstSeenAt  DateTime
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// AC1 học liệu bản quyền — file học liệu nào thuộc khoá nào. URL trong DB chỉ mang tên file nên route
+/// phục vụ cần bảng tra này để biết file có phải của khoá bản quyền không. Một file có thể được nhiều khoá
+/// tham chiếu: được bảo vệ nếu bất kỳ khoá nào trong đó bật cờ. Ghi bởi core-lms/courses/protectedMedia.ts
+/// (lúc bật cờ, lúc lưu nội dung bài, lúc dựng trang bài); dòng của khoá tắt cờ bị xoá.
+model ProtectedMediaFile {
+  filename  String
+  courseId  String
+  createdAt DateTime @default(now())
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([filename, courseId])
+  @@index([courseId])
+}
+
+// =====================================================================
+// Limio Vấn đáp — làm lại vấn đáp AI, chạy SONG SONG bản cũ (docs/tieu-chi/limio-van-dap.md).
+// Không đụng Exam/OralExam*: bảng, route, trang và sự kiện `vandap.*` riêng.
+// Mỗi đầu vào chỉ có MỘT vai trò: tài liệu → nguồn sinh dàn; dàn (VanDapItem) → hỏi gì, thứ tự nào;
+// kịch bản (VanDapScenario) → hỏi trong bối cảnh nào; ghi chú giọng điệu → hỏi thế nào; rubric → chấm thế nào.
+// =====================================================================
+
+enum VanDapExamStatus {
+  draft
+  published
+  archived
+}
+
+enum VanDapLevel {
+  basic
+  intermediate
+  advanced
+}
+
+enum VanDapSessionStatus {
+  open
+  closed
+}
+
+model VanDapExam {
+  id                 String           @id @default(uuid())
+  title              String
+  // Null = đề độc lập, createdById là chủ duy nhất (cùng quy ước Exam.courseId).
+  courseId           String?
+  createdById        String
+  status             VanDapExamStatus @default(draft)
+  language           OralExamLanguage @default(vi)
+  durationMin        Int              @default(15)
+  // Hỏi THẾ NÀO — tối đa 500 ký tự (kiểm ở core-lms). Sửa được cả khi đã xuất bản.
+  toneNote           String?          @db.Text
+  // Chấm THẾ NÀO — không ảnh hưởng câu hỏi. Sửa được cả khi đã xuất bản.
+  rubricText         String?          @db.Text
+  // Prompt của đề vấn đáp cũ, chỉ để đối chiếu (khung chỉ đọc). KHÔNG BAO GIỜ đưa vào prompt của AI.
+  legacyPrompt       String?          @db.Text
+  // Không có khoá ngoại: đề cũ bị xoá thì bản sao vẫn sống.
+  importedFromExamId String?
+  publishedAt        DateTime?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  course    Course?          @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  createdBy User             @relation("VanDapExamCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  materials VanDapMaterial[]
+  items     VanDapItem[]
+  scenarios VanDapScenario[]
+  sessions  VanDapSession[]
+
+  @@index([createdById, createdAt])
+  @@index([courseId])
+}
+
+// Tài liệu = NGUỒN để sinh dàn, chỉ dùng lúc soạn đề. Lúc thi AI không tự tìm trong tài liệu.
+// Chỉ giữ phần chữ đã trích; đề sao chép từ bản cũ không có tệp đứng sau.
+model VanDapMaterial {
+  id            String   @id @default(uuid())
+  examId        String
+  title         String
+  mimeType      String?
+  sizeBytes     Int?
+  s3Key         String?
+  extractedText String   @db.Text
+  orderIndex    Int
+  uploadedById  String
+  uploadedAt    DateTime @default(now())
+
+  exam VanDapExam @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([examId, orderIndex])
+}
+
+// "Ý cần hỏi" — HỎI GÌ, THỨ TỰ NÀO. orderIndex = thứ tự ưu tiên khi hỏi (hết giờ vẫn phủ được ý quan trọng).
+// expectedAnswer và sourceExcerpt KHÔNG BAO GIỜ có trong phản hồi dành cho học viên.
+model VanDapItem {
+  id             String      @id @default(uuid())
+  examId         String
+  orderIndex     Int
+  core           String      @db.Text
+  sourceExcerpt  String      @default("") @db.Text
+  level          VanDapLevel @default(intermediate)
+  expectedAnswer String      @default("") @db.Text
+  maxFollowUps   Int         @default(2)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  exam VanDapExam @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([examId, orderIndex])
+}
+
+// Kịch bản = HỎI TRONG BỐI CẢNH NÀO. Dùng chung một dàn; không có dàn riêng.
+model VanDapScenario {
+  id           String   @id @default(uuid())
+  examId       String
+  orderIndex   Int
+  title        String
+  // Bối cảnh cho AI (có thể chứa dữ kiện chỉ AI biết) — không gửi cho học viên.
+  aiContext    String   @db.Text
+  // Thẻ "Tình huống của bạn" — phần học viên ĐƯỢC đọc.
+  studentBrief String?  @db.Text
+  createdAt    DateTime @default(now())
+
+  exam VanDapExam @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([examId, orderIndex])
+}
+
+// Buổi vấn đáp đang mở cho học viên vào bằng mã 6 ký tự (mở buổi: Mốc 2).
+model VanDapSession {
+  id         String              @id @default(uuid())
+  examId     String
+  title      String?
+  joinCode   String              @unique
+  status     VanDapSessionStatus @default(open)
+  openedById String
+  openedAt   DateTime            @default(now())
+  closedAt   DateTime?
+
+  exam VanDapExam @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([examId, status])
+}
+
+// LANG đợt 2 — "Lưu" một giáo trình ở Thư viện giáo trình. Riêng tư: chỉ chính học viên thấy. Khoá chính
+// (userId, courseId) nên lưu hai lần không tạo hàng thứ hai.
+model CourseSave {
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([userId, courseId])
+  @@index([userId, createdAt])
   @@index([courseId])
 }

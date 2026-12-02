@@ -2,6 +2,16 @@ export class ExamError extends Error {
   constructor(
     public readonly code:
       | "validation_failed"
+      | "section_not_active"
+      | "audio_plays_exhausted"
+      | "mock_disabled"
+      | "practice_disabled"
+      | "practice_scope_empty"
+      | "practice_session_not_found"
+      | "practice_session_closed"
+      | "practice_check_disabled"
+      | "practice_not_answered"
+      | "not_mock_exam"
       | "exam_not_found"
       | "exam_not_draft"
       | "exam_has_attempts"
@@ -54,6 +64,7 @@ export class ExamError extends Error {
       | "bank_question_not_found"
       | "bank_question_in_use"
       | "bank_question_not_publishable"
+      | "bank_question_already_in_exam"
       | "bank_question_already_archived"
       | "cohort_not_found"
       | "cohort_required"
@@ -64,6 +75,8 @@ export class ExamError extends Error {
       | "section_pool_empty"
       | "section_pool_underfilled"
       | "round_not_found"
+      | "round_has_attempts"
+      | "title_mismatch"
       | "round_code_taken"
       | "round_invalid_window"
       | "round_requires_at_least_one_course"
@@ -72,6 +85,10 @@ export class ExamError extends Error {
       | "forbidden"
       // A6.1 — Vấn đáp AI
       | "exam_not_oral"
+      // Vấn đáp AI bản cũ đã tắt (xem legacy-oral-switch.ts): không bắt đầu thêm gì mới.
+      | "legacy_oral_disabled"
+      // Ví token AI của chủ chi phí đề vấn đáp đã hết (oral-token-budget.ts): không bắt đầu lượt mới.
+      | "oral_owner_no_tokens"
       | "exam_not_written"
       | "material_not_found"
       | "unsupported_material_type"

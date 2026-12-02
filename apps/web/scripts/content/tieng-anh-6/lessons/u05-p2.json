@@ -1,0 +1,266 @@
+{
+ "unit": 5,
+ "kind": "p2",
+ "data": {
+  "intro": "Bài tập này giúp bạn luyện tập thì Hiện tại đơn, danh từ đếm được/không đếm được, và cách dùng must/mustn't khi nói về các quy tắc khi đi du lịch đến các kỳ quan thiên nhiên. Bạn hãy đọc kỹ hướng dẫn và hoàn thành các bài tập.",
+  "tips": [
+   "Must dùng cho quy định bắt buộc, mustn't cho điều cấm.",
+   "Danh từ không đếm được dùng 'much', danh từ đếm được dùng 'many'.",
+   "Dùng 'is/are' cho hiện tại tiếp diễn hoặc 'have/has' cho ngoại hình."
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Chọn câu trả lời đúng nhất",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "We ____ take a backpack when we go hiking.",
+      "options": [
+       "must",
+       "mustn't",
+       "can't",
+       "don't"
+      ],
+      "answer": 0,
+      "why": "Câu này nói về quy định cần thiết khi đi bộ đường dài, nên dùng 'must' (phải).",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "There ____ many beautiful islands in Vietnam.",
+      "options": [
+       "is",
+       "are",
+       "am",
+       "be"
+      ],
+      "answer": 1,
+      "why": "'Islands' là danh từ đếm được số nhiều, nên dùng 'are' sau 'there'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "Lan ____ a compass in her bag.",
+      "options": [
+       "have",
+       "has",
+       "is",
+       "are"
+      ],
+      "answer": 1,
+      "why": "Chủ ngữ 'Lan' là số ít (cô ấy), nên động từ 'have' chia thành 'has'.",
+      "level": 1
+     },
+     {
+      "type": "mcq",
+      "q": "You ____ litter in the national park.",
+      "options": [
+       "must",
+       "mustn't",
+       "can",
+       "should"
+      ],
+      "answer": 1,
+      "why": "'Litter' là hành vi vứt rác bừa bãi, điều này bị cấm nên dùng 'mustn't'.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "How ____ water do you need for the trip?",
+      "options": [
+       "many",
+       "much",
+       "a lot",
+       "some"
+      ],
+      "answer": 1,
+      "why": "'Water' là danh từ không đếm được, nên dùng 'how much' để hỏi số lượng.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Chia động từ trong ngoặc",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Khoa ____ (bring) his suncream and a hat.",
+      "hint": "br _ _ _ _",
+      "answers": [
+       "brings"
+      ],
+      "why": "Chủ ngữ 'Khoa' là số ít, nên động từ 'bring' thêm 's' thành 'brings'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Is there ____ (some) milk in your bottle?",
+      "hint": "a _ _",
+      "answers": [
+       "any"
+      ],
+      "why": "Trong câu hỏi, ta dùng 'any' thay vì 'some' cho danh từ không đếm được.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "We ____ (visit) the mountain range every summer.",
+      "hint": "v _ _ _ _",
+      "answers": [
+       "visit"
+      ],
+      "why": "Chủ ngữ 'We' là số nhiều, động từ 'visit' ở dạng nguyên thể.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "She ____ (be) very careful when she climbs the rock.",
+      "hint": "i _",
+      "answers": [
+       "is"
+      ],
+      "why": "Chủ ngữ 'She' là số ít, nên động từ 'to be' chia thành 'is'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Viết lại câu theo yêu cầu",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make it negative: You must take photos.",
+      "answers": [
+       "You must not take photos.",
+       "You mustn't take photos."
+      ],
+      "why": "Phủ định của 'must' là 'must not' hoặc 'mustn't' để chỉ sự cấm đoán.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it a question: There are many tourists here.",
+      "answers": [
+       "Are there many tourists here?"
+      ],
+      "why": "Đảo động từ 'are' lên đầu câu để tạo câu hỏi với 'there are'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it possessive: The backpack is Lan's.",
+      "answers": [
+       "This is Lan's backpack.",
+       "It is Lan's backpack."
+      ],
+      "why": "Thêm 's' vào tên riêng 'Lan' để chỉ sự sở hữu (Lan's).",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it comparative: This rock is small. That rock is big.",
+      "answers": [
+       "That rock is bigger than this rock.",
+       "That rock is larger than this rock."
+      ],
+      "why": "So sánh hơn của 'small/big' là 'bigger/larger' + 'than'.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Sắp xếp từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "What",
+       "does",
+       "he",
+       "look",
+       "like"
+      ],
+      "why": "Cấu trúc hỏi về ngoại hình: What + does + s + look like?",
+      "level": 1,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "What",
+       "does",
+       "Lan",
+       "like",
+       "doing"
+      ],
+      "why": "Câu hỏi Wh- với 'What' dùng cho câu hỏi về sở thích. Cấu trúc: What + does (trợ động từ) + chủ ngữ (Lan) + like + V-ing (doing)?",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "What",
+       "must",
+       "we",
+       "do",
+       "in",
+       "the",
+       "park"
+      ],
+      "why": "Câu hỏi Wh- với động từ khuyết thiếu 'must'. 'Must' luôn đứng ngay sau từ để hỏi 'What' và trước chủ ngữ 'we'. Động từ chính 'do' đứng sau chủ ngữ. Cụm giới từ 'in the park' chỉ địa điểm cố định ở cuối câu.",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Điền từ thích hợp (must / mustn't / much / many)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "You ____ listen to the tour guide carefully.",
+      "hint": "m _ _ _",
+      "answers": [
+       "must"
+      ],
+      "why": "Câu này nói về quy tắc cần làm, nên dùng 'must'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "There are ____ tourists at the beach today.",
+      "hint": "m _ _ _ _",
+      "answers": [
+       "many"
+      ],
+      "why": "'Tourists' là danh từ đếm được số nhiều, dùng 'many'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "How ____ water is in the river?",
+      "hint": "m _ _ _",
+      "answers": [
+       "much"
+      ],
+      "why": "'Water' là danh từ không đếm được, dùng 'much'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "We ____ bring a map for the trip.",
+      "hint": "m _ _ _",
+      "answers": [
+       "must"
+      ],
+      "why": "Câu này diễn tả sự cần thiết, dùng 'must'.",
+      "level": 2
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | câu sắp xếp có altSequences do Qwen liệt kê"
+}

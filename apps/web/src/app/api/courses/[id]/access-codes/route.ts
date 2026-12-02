@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   ACCESS_CODE_BATCH_MAX,
-  assertCanEditCourse,
+  assertCanManageCourseSales,
   generateAccessCodes,
   listAccessCodes,
 } from "@feedbackme/core-lms";
@@ -12,17 +12,19 @@ export const runtime = "nodejs";
 
 // GET /api/courses/[id]/access-codes — danh sách mã của khoá (giảng viên).
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: { id: string } },
 ) {
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
-    await assertCanEditCourse(userId, params.id);
+    await assertCanManageCourseSales(userId, params.id);
   } catch (e) {
     return mapKnownError(e) ?? (() => { throw e; })();
   }
-  const codes = await listAccessCodes(params.id);
+  // ?ungrouped=1: chỉ mã lẻ không thuộc lô nào (các lô xem qua /access-code-batches).
+  const ungroupedOnly = new URL(req.url).searchParams.get("ungrouped") === "1";
+  const codes = await listAccessCodes(params.id, undefined, { ungroupedOnly });
   return NextResponse.json({ codes });
 }
 
@@ -34,7 +36,7 @@ export async function POST(
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
-    await assertCanEditCourse(userId, params.id);
+    await assertCanManageCourseSales(userId, params.id);
   } catch (e) {
     return mapKnownError(e) ?? (() => { throw e; })();
   }

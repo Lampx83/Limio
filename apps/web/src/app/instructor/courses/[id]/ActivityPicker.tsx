@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
 import {
   Blocks,
   ClipboardList,
@@ -8,6 +9,10 @@ import {
   FileText,
   FileType,
   Globe,
+  BookA,
+  ClipboardCheck,
+  Headphones,
+  MessagesSquare,
   LayoutTemplate,
   Link2,
   ListChecks,
@@ -36,7 +41,12 @@ type ContentSubtype =
   | "h5p"
   | "lti"
   | "teacher_note"
-  | "html_block";
+  | "html_block"
+  | "audio"
+  | "vocab_list"
+  | "dialogue"
+  | "exam_practice"
+  | "exam_ref";
 
 type Tile = {
   /** Unique key */
@@ -74,9 +84,9 @@ const TILES: Tile[] = [
     icon: FileText,
     color: "bg-blue-100 text-blue-700",
     name: "Văn bản — AI hỗ trợ",
-    description: "Copy-paste văn bản thô — AI định dạng đẹp giúp bạn",
+    description: "Tải Word, PDF hoặc dán văn bản — AI lập dàn ý, bạn chốt rồi AI viết bài",
     badge: "AI supported",
-    keywords: "text richtext ai dinh dang format van ban tho paste",
+    keywords: "text richtext ai dinh dang format van ban tho paste tai lieu word pdf dan y",
     pick: { kind: "content", subtype: "richtext", richtextMode: "ai" },
   },
   {
@@ -120,6 +130,56 @@ const TILES: Tile[] = [
     pick: { kind: "content", subtype: "video" },
   },
   {
+    key: "audio",
+    group: "resource",
+    icon: Headphones,
+    color: "bg-sky-100 text-sky-700",
+    name: "Audio (bài nghe)",
+    description: "Upload mp3/m4a hoặc dán link, có tốc độ, lặp lại và lời thoại",
+    keywords: "audio nghe listening mp3 m4a hội thoại ngoại ngữ",
+    pick: { kind: "content", subtype: "audio" },
+  },
+  {
+    key: "vocab_list",
+    group: "resource",
+    icon: BookA,
+    color: "bg-yellow-100 text-yellow-800",
+    name: "Từ vựng (bảng từ)",
+    description: "Bảng từ · phiên âm · nghĩa · ví dụ, có audio từng từ và che nghĩa tự kiểm tra",
+    keywords: "từ vựng vocabulary vocab flashcard hán tự pinyin ngoại ngữ",
+    pick: { kind: "content", subtype: "vocab_list" },
+  },
+  {
+    key: "dialogue",
+    group: "resource",
+    icon: MessagesSquare,
+    color: "bg-green-100 text-green-700",
+    name: "Hội thoại",
+    description: "Các lượt thoại có người nói, phiên âm, bản dịch và audio từng câu",
+    keywords: "hội thoại dialogue conversation nghe nói ngoại ngữ",
+    pick: { kind: "content", subtype: "dialogue" },
+  },
+  {
+    key: "exam_practice",
+    group: "resource",
+    icon: ClipboardCheck,
+    color: "bg-stone-200 text-stone-800",
+    name: "Bài luyện",
+    description: "Đoạn văn hoặc bài nghe kèm câu hỏi, học viên kiểm tra từng câu ngay trong bài",
+    keywords: "bài luyện luyện đề câu hỏi đoạn văn đọc hiểu nghe ngoại ngữ thi thử exam practice",
+    pick: { kind: "content", subtype: "exam_practice" },
+  },
+  {
+    key: "exam_ref",
+    group: "resource",
+    icon: ClipboardList,
+    color: "bg-lime-100 text-lime-800",
+    name: "Đề thi",
+    description: "Gắn một đề thi thử đã có của khoá vào bài",
+    keywords: "đề thi thi thử luyện đề kiểm tra exam mock gắn đề cuối unit",
+    pick: { kind: "content", subtype: "exam_ref" },
+  },
+  {
     key: "pdf",
     group: "resource",
     icon: FileType,
@@ -135,8 +195,8 @@ const TILES: Tile[] = [
     icon: Paperclip,
     color: "bg-slate-100 text-slate-700",
     name: "File đính kèm",
-    description: "Tài liệu để học viên download",
-    keywords: "file download attachment",
+    description: "Tải file lên (tối đa 10 MB) hoặc dán link để học viên tải về",
+    keywords: "file download attachment upload tải về",
     pick: { kind: "content", subtype: "file" },
   },
   {
@@ -237,6 +297,17 @@ export default function ActivityPicker({
   showResearch?: boolean;
 }) {
   const [pickedTile, setPickedTile] = useState<Tile | null>(null);
+  const router = useRouter();
+  const params = useParams<{ id: string }>();
+  // "Văn bản — AI hỗ trợ" mở màn riêng (tài liệu → dàn ý → bài học) thay vì form trong hộp thoại.
+  const pick = (t: Tile) => {
+    if (t.key === "richtext_ai" && params?.id) {
+      onClose();
+      router.push(`/instructor/courses/${params.id}/lessons/${lessonId}/from-document`);
+      return;
+    }
+    setPickedTile(t);
+  };
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
 
@@ -352,10 +423,10 @@ export default function ActivityPicker({
             )}
 
             {resources.length > 0 && (
-              <Group label="Tài nguyên" tiles={resources} onPick={setPickedTile} />
+              <Group label="Tài nguyên" tiles={resources} onPick={pick} />
             )}
             {activities.length > 0 && (
-              <Group label="Hoạt động" tiles={activities} onPick={setPickedTile} />
+              <Group label="Hoạt động" tiles={activities} onPick={pick} />
             )}
           </div>
         ) : (

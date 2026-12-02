@@ -1,12 +1,27 @@
 "use client";
 
+import { Fragment } from "react";
 import dynamic from "next/dynamic";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ExternalLink, Globe } from "lucide-react";
+import { Download, ExternalLink, Globe } from "lucide-react";
 import { parseVideoUrl, isNativeVideoUrl } from "@/lib/videoUrl";
 import { isSyncableTranscriptUrl } from "@/lib/transcript";
+import { captionTrackFor, type CaptionTrack } from "@/lib/captions";
+import { formatBytes } from "@/lib/formatBytes";
+import { useT } from "@/lib/i18n/client";
+import { deckIdOfUrl } from "@/lib/narration/deckCover";
+import DeckCover, { type DeckCoverInfo } from "./narration/DeckCover";
 import SafeHtml from "./SafeHtml";
+import LessonRichText from "./lesson/LessonRichText";
+import HskVocabView from "./lesson/HskVocabView";
+import HskSectionHead from "./lesson/HskSectionHead";
+import HskVocabSwitch from "./lesson/HskVocabSwitch";
+import { planHskSections, type HskKind } from "@/lib/hskLesson";
+import { readGrammarData } from "@/lib/hskGrammar";
+import AudioLessonPlayer from "./AudioLessonPlayer";
+import VocabListView, { type VocabViewItem } from "./VocabListView";
+import DialogueView, { type DialogueViewSpeaker, type DialogueViewTurn } from "./DialogueView";
 
 const ScormPlayer = dynamic(() => import("./ScormPlayer"), { ssr: false });
 const LtiLaunch = dynamic(() => import("./LtiLaunch"), { ssr: false });
@@ -49,14 +64,28 @@ interface VideoPayload {
   title?: string;
   caption?: string;
   transcriptUrl?: string;
+  /** BCP-47 của phụ đề `.vtt` (mặc định "en"). */
+  captionLang?: string;
+  /** Nhãn trong menu CC (mặc định theo captionLang, vd "English"). */
+  captionLabel?: string;
   durationSec?: number;
   cuepoints?: Array<{ atSec: number; quizId: string }>;
+}
+interface AudioPayload {
+  url: string;
+  title?: string;
+  caption?: string;
+  transcript?: string;
+  showTranscript?: boolean;
+  durationSec?: number;
 }
 interface MarkdownPayload {
   body: string;
 }
 interface RichTextPayload {
   html: string;
+  /** Bảng màu + kiểu chữ (chỉ richtext) — đọc lại qua readLessonLook. */
+  look?: unknown;
 }
 interface FilePayload {
   url: string;
@@ -88,10 +117,37 @@ export default function LessonContent({
   courseId,
   lessonId,
   interactive = true,
+  deckCover,
+  blocks,
+  numberTranscripts = false,
+  hsk = false,
+  hskLang = "vi",
+  hskStartNo = 0,
+  hskAuthored = false,
 }: {
   items: ContentItem[];
+  /**
+   * Cả bài là bài tác giả soạn (tính trên TOÀN BÀI, không chỉ trên `items`). Phần đuôi sau khối luyện cuối được dựng riêng nên có thể không còn khối nào mang
+   * nhãn mục tiêu/tổng kết; thiếu cờ này thì đuôi bị coi là bài sách và ký hiệu pinyin {{汉字^pīnyīn}} hiện thô.
+   */
+  hskAuthored?: boolean;
+  /** Ngôn ngữ của khoá cho tiêu đề mục và nhãn của giao diện HSK ("vi" mặc định). */
+  hskLang?: "vi" | "en";
+  /** Giao diện bài HSK (xem lib/hskLesson.ts): mục đánh số, khối không khung, thẻ từ mới có flashcard. */
+  hsk?: boolean;
+  /** Số mục đã dùng trước khối này (phần đặt sau "Luyện tập" đánh số tiếp). */
+  hskStartNo?: number;
   courseId?: string;
   lessonId?: string;
+  /**
+   * Khối cần dữ liệu riêng của người xem ("Bài luyện" exam_practice và "Đề thi" exam_ref) do trang bài dựng sẵn rồi truyền
+   * vào theo id khối. Khối loại này không có phần tử tương ứng thì không hiện gì (trang in, xem thử, người chưa ghi danh).
+   */
+  blocks?: Record<string, React.ReactNode>;
+  /** LANG 3c — đánh số ①②… các đoạn lời thoại của khối Audio (chỉ khung bài học Language). */
+  numberTranscripts?: boolean;
+  /** Bài có màn hình bìa: khung slide này hiện thành bìa thay vì khung nhúng thường. */
+  deckCover?: DeckCoverInfo | null;
   /**
    * False for logged-out visitors on a public course. Content types whose player
    * needs an authenticated session (SCORM, H5P, LTI) render a sign-in prompt
@@ -100,23 +156,71 @@ export default function LessonContent({
    */
   interactive?: boolean;
 }) {
+  const plan = hsk ? planHskSections(items, hskStartNo, hskAuthored) : null;
   return (
-    <div className="space-y-6">
-      {items.map((item) => (
-        // data-item-id: mốc neo ổn định giữa cửa sổ điều khiển và màn chiếu.
-        // Không đánh theo thứ tự được — cửa sổ điều khiển có thêm các khối ghi
-        // chú giảng viên xen giữa, nên khối thứ 3 ở hai bên là hai thứ khác nhau.
-        <div key={item.id} data-item-id={item.id}>
-          <ContentBlock
-            type={item.type}
-            payload={item.payload}
-            itemId={item.id}
-            courseId={courseId}
-            lessonId={lessonId}
-            interactive={interactive}
-          />
+    // Khung bài học Language (kiểu sách): các khối liền nhau hơn (câu yêu cầu và phiếu của nó là một cụm), không cách nhau cả một khoảng trắng.
+    <div className={numberTranscripts ? "space-y-4" : "space-y-6"}>
+      {items.map((item, idx) =>
+        (item.type === "exam_practice" || item.type === "exam_ref") && !blocks?.[item.id] ? null : (
+        <Fragment key={item.id}>
+        {plan?.headAt.get(idx) && <HskSectionHead no={plan.headAt.get(idx)!.no} section={plan.headAt.get(idx)!.section} lang={hskLang} />}
+        {/* data-item-id: mốc neo ổn định giữa cửa sổ điều khiển và màn chiếu.
+            Không đánh theo thứ tự được — cửa sổ điều khiển có thêm các khối ghi
+            chú giảng viên xen giữa, nên khối thứ 3 ở hai bên là hai thứ khác nhau. */}
+        <div data-item-id={item.id} className={plan?.segs.has(idx) ? "hsk-aitem" : undefined}>
+          {item.type === "exam_practice" || item.type === "exam_ref" ? (
+            blocks?.[item.id]
+          ) : plan?.segs.has(idx) ? (
+            // Bài HSK tác giả soạn: mỗi khối chữ tách theo tiêu đề mục (lib/hskAuthored.ts) để mục có số 01, 02… chung một dãy với phần còn lại của bài.
+            plan.segs.get(idx)!.map((seg, si) => (
+              <Fragment key={si}>
+                {seg.head && <HskSectionHead no={seg.head.no} section={seg.head.section} lang={hskLang} />}
+                {seg.sub && (
+                  <p className="hsk-sub" data-t={seg.sub.tag}>
+                    {seg.sub.tag && <span className="hsk-sub-tag">{seg.sub.tag}</span>}
+                    {seg.sub.text}
+                  </p>
+                )}
+                {seg.html.trim() &&
+                  (() => {
+                    const body = (
+                      <div className={seg.card ? `hsk-card hsk-card-${seg.card}` : undefined}>
+                        <ContentBlock
+                          type={item.type}
+                          payload={{ ...(item.payload as object), html: seg.html }}
+                          itemId={item.id}
+                          courseId={courseId}
+                          lessonId={lessonId}
+                          interactive={interactive}
+                          deckCover={deckCover}
+                          numberTranscripts={numberTranscripts}
+                          hskKind={plan.kinds[idx]}
+                          hskLang={hskLang}
+                        />
+                      </div>
+                    );
+                    return body;
+                  })()}
+              </Fragment>
+            ))
+          ) : (
+            <ContentBlock
+              type={item.type}
+              payload={item.payload}
+              itemId={item.id}
+              courseId={courseId}
+              lessonId={lessonId}
+              interactive={interactive}
+              deckCover={deckCover}
+              numberTranscripts={numberTranscripts}
+              hskKind={plan?.kinds[idx]}
+              hskLang={hskLang}
+            />
+          )}
         </div>
-      ))}
+        </Fragment>
+        ),
+      )}
     </div>
   );
 }
@@ -159,17 +263,18 @@ function TeacherNote({ html }: { html: string }) {
 
 /** Placeholder for players that cannot work without a session. */
 function SignInRequired({ label }: { label: string }) {
+  const t = useT();
   return (
     <div className="rounded-2xl border border-token bg-[rgb(var(--surface-muted))] p-6 text-center">
       <p className="text-sm font-semibold">{label}</p>
       <p className="mt-1 text-xs text-muted">
-        Nội dung này cần tài khoản để ghi nhận kết quả học tập.
+        {t("learn.content.signInNeeded")}
       </p>
       <a
         href="/signin"
         className="mt-3 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
       >
-        Đăng nhập để dùng
+        {t("learn.content.signInToUse")}
       </a>
     </div>
   );
@@ -182,14 +287,24 @@ function ContentBlock({
   courseId,
   lessonId,
   interactive,
+  deckCover,
+  numberTranscripts,
+  hskKind,
+  hskLang,
 }: {
   type: string;
+  hskLang?: "vi" | "en";
   payload: unknown;
   itemId: string;
   courseId?: string;
   lessonId?: string;
   interactive: boolean;
+  deckCover?: DeckCoverInfo | null;
+  numberTranscripts?: boolean;
+  /** Loại khối trong bài HSK (có giao diện HSK); undefined = giao diện thường. */
+  hskKind?: HskKind;
 }) {
+  const t = useT();
   switch (type) {
     case "video": {
       const p = payload as VideoPayload;
@@ -209,10 +324,13 @@ function ContentBlock({
       const parsedForTranscript = !isNativeVideo ? parseVideoUrl(p.url) : null;
       const showInteractiveTranscript =
         parsedForTranscript?.kind === "youtube" && isSyncableTranscriptUrl(p.transcriptUrl);
+      // Video tải lên + transcript `.vtt` cùng-origin → phụ đề `<track>` bật/tắt bằng nút CC (mặc định tắt).
+      const caption = captionTrackFor(p);
       return (
         <div>
           {isNativeVideo && hasCuepoints && lessonId ? (
             <VideoWithCuepoints
+              caption={caption}
               url={p.url}
               cuepoints={p.cuepoints!}
               contentItemId={itemId}
@@ -222,7 +340,7 @@ function ContentBlock({
             <YouTubeWithTranscript url={p.url} transcriptUrl={p.transcriptUrl!} />
           ) : (
             <>
-              <VideoEmbed url={p.url} />
+              <VideoEmbed url={p.url} caption={caption} />
               {hasCuepoints && !isNativeVideo && (
                 <p className="mt-1 text-[11px] text-accent-700">
                   Lesson này có {p.cuepoints!.length} cuepoint quiz, nhưng player của
@@ -242,12 +360,62 @@ function ContentBlock({
               )}
             </figcaption>
           )}
-          {p.transcriptUrl && !showInteractiveTranscript && (
+          {p.transcriptUrl && !showInteractiveTranscript && !caption && (
             <a href={p.transcriptUrl} className="link mt-2 inline-block text-sm">
               Xem transcript
             </a>
           )}
         </div>
+      );
+    }
+    case "audio": {
+      const p = payload as AudioPayload;
+      return (
+        <AudioLessonPlayer
+          url={p.url}
+          title={p.title}
+          caption={p.caption}
+          transcript={p.transcript}
+          showTranscript={p.showTranscript}
+          numberParagraphs={numberTranscripts}
+        />
+      );
+    }
+    case "vocab_list": {
+      const p = (payload ?? {}) as {
+        title?: string;
+        readingLabel?: string;
+        audioUrl?: string;
+        items?: VocabViewItem[];
+      };
+      const items = Array.isArray(p.items) ? p.items : [];
+      if (items.length === 0) return null;
+      // Giao diện bài HSK: tab Từ vựng mở sẵn ở thẻ lật (pinyin, nghĩa, ví dụ), kiểu của mục Từ mới bài HSK.
+      if (hskKind) return <HskVocabView title={p.title} items={items} lang={hskLang} trackUrl={typeof p.audioUrl === "string" ? p.audioUrl : undefined} />;
+      return <VocabListView title={p.title} readingLabel={p.readingLabel} items={items} />;
+    }
+    case "dialogue": {
+      const p = (payload ?? {}) as {
+        title?: string;
+        caption?: string;
+        readingLabel?: string;
+        audioUrl?: string;
+        turns?: DialogueViewTurn[];
+        speakers?: DialogueViewSpeaker[];
+      };
+      const turns = Array.isArray(p.turns) ? p.turns : [];
+      if (turns.length === 0) return null;
+      return (
+        <DialogueView
+          title={p.title}
+          caption={p.caption}
+          readingLabel={p.readingLabel}
+          audioUrl={p.audioUrl}
+          turns={turns}
+          speakers={Array.isArray(p.speakers) ? p.speakers : undefined}
+          hsk={hskKind === "dialogue"}
+          hskLang={hskLang}
+        />
       );
     }
     case "markdown": {
@@ -277,12 +445,11 @@ function ContentBlock({
     }
     case "richtext": {
       const p = payload as RichTextPayload;
-      return (
-        <SafeHtml
-          html={p.html}
-          className="prose prose-sm max-w-none rounded-xl border border-token bg-[rgb(var(--surface))] p-4 dark:prose-invert"
-        />
-      );
+      if (hskKind && !p.look) {
+        const node = <LessonRichText html={p.html} hskKind={hskKind} hskGrammar={hskKind === "grammar" ? readGrammarData((p as { hskGrammar?: unknown }).hskGrammar) : undefined} />;
+        return hskKind === "vocab" ? <HskVocabSwitch html={p.html} lang={hskLang}>{node}</HskVocabSwitch> : node;
+      }
+      return <LessonRichText html={p.html} look={p.look} />;
     }
     /**
      * Ghi chú giảng viên. Chỉ tới được đây khi trang đã xác nhận người xem có
@@ -314,15 +481,24 @@ function ContentBlock({
       return (
         <a
           href={p.url}
-          download
+          // File tự upload có tên ngẫu nhiên trên server — `download` đặt lại
+          // tên gốc khi lưu (chỉ có tác dụng với URL cùng origin).
+          download={p.filename}
           className="inline-flex items-center gap-2 rounded-xl border border-token bg-[rgb(var(--surface))] px-4 py-2.5 text-sm font-medium transition-all hover:border-brand-200 hover:bg-brand-soft hover:text-brand-700"
         >
-          {p.filename}
+          <Download className="h-4 w-4 shrink-0" aria-hidden />
+          <span className="break-all">{p.filename}</span>
+          {typeof p.sizeBytes === "number" && (
+            <span className="shrink-0 text-xs font-normal text-muted">
+              · {formatBytes(p.sizeBytes)}
+            </span>
+          )}
         </a>
       );
     }
     case "embed": {
       const p = payload as EmbedPayload;
+      if (deckCover && deckIdOfUrl(p.url) === deckCover.deckId) return <DeckCover url={p.url} info={deckCover} />;
       return (
         <iframe
           src={p.url}
@@ -334,7 +510,7 @@ function ContentBlock({
     }
     case "scorm": {
       const p = payload as ScormPayload;
-      if (!interactive) return <SignInRequired label={p.title ?? "Nội dung SCORM"} />;
+      if (!interactive) return <SignInRequired label={p.title ?? t("learn.content.scorm")} />;
       return (
         <div>
           {p.title && (
@@ -354,7 +530,7 @@ function ContentBlock({
     }
     case "lti": {
       const p = payload as LtiPayloadType;
-      if (!interactive) return <SignInRequired label={p.title ?? "Công cụ LTI"} />;
+      if (!interactive) return <SignInRequired label={p.title ?? t("learn.content.lti")} />;
       return (
         <LtiLaunch
           toolId={p.toolId}
@@ -367,7 +543,7 @@ function ContentBlock({
     }
     case "h5p": {
       const p = payload as H5pPayloadType;
-      if (!interactive) return <SignInRequired label={p.title ?? "Nội dung H5P"} />;
+      if (!interactive) return <SignInRequired label={p.title ?? t("learn.content.h5p")} />;
       return (
         <H5pPlayer
           packageId={p.packageId}
@@ -379,7 +555,12 @@ function ContentBlock({
     }
     case "pdf": {
       const p = payload as PdfPayload;
-      return <PdfViewer url={p.url} title={p.title} />;
+      return <PdfViewer
+          url={p.url}
+          title={p.title}
+          contentItemId={interactive ? itemId : undefined}
+          lessonId={interactive ? lessonId : undefined}
+        />;
     }
     case "html_block": {
       const p = payload as HtmlBlockPayload;
@@ -408,7 +589,7 @@ function ContentBlock({
               className="group/link inline-flex items-center gap-1.5 text-base font-semibold text-[rgb(var(--text))] hover:text-brand-700"
             >
               <span className="underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover/link:decoration-brand-400">
-                {p.title || "Mở tài nguyên HTML"}
+                {p.title || t("learn.content.openHtml")}
               </span>
               <ExternalLink className="h-4 w-4 shrink-0 text-faint transition-colors group-hover/link:text-brand-600" aria-hidden />
             </a>
@@ -444,7 +625,7 @@ function ContentBlock({
 // so existing imports don't break.
 export { isNativeVideoUrl };
 
-function VideoEmbed({ url }: { url: string }) {
+function VideoEmbed({ url, caption }: { url: string; caption?: CaptionTrack | null }) {
   const v = parseVideoUrl(url);
 
   // Recognized provider — render iframe embed.
@@ -474,6 +655,10 @@ function VideoEmbed({ url }: { url: string }) {
       controls
       className="aspect-video w-full rounded-xl bg-black shadow-card"
       preload="metadata"
-    />
+    >
+      {caption && (
+        <track kind="subtitles" src={caption.src} srcLang={caption.srcLang} label={caption.label} />
+      )}
+    </video>
   );
 }

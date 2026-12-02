@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { prisma } from "@feedbackme/db";
 import { assertCanEditCourse, CourseAuthzError } from "@feedbackme/core-lms";
-import { requireUserId } from "@/lib/session";
+import { requireFeature, requireUserId } from "@/lib/session";
+import { snapshotGameshowParticipants } from "@/lib/planSnapshot";
 import { generateUniqueGameCode } from "@/lib/gameshow/code";
-import { ELIGIBLE_QUESTION_TYPES } from "@/lib/gameshow/constants";
+import { ELIGIBLE_QUESTION_TYPES, MAX_PARTICIPANTS_PER_SESSION } from "@/lib/gameshow/constants";
 import { snapshotQuestionsFromQuiz, snapshotQuestionsFromSet } from "@/lib/gameshow/sessionQuestions";
 import { GAME_THEME_KEYS, DEFAULT_GAME_THEME, type GameThemeKey } from "@/lib/gameshow/themes";
 import { TEAM_COUNT_MAX, TEAM_COUNT_MIN, createTeamsForSession } from "@/lib/gameshow/teams";
@@ -24,6 +25,9 @@ const BodySchema = z
 export async function POST(req: Request) {
   const userId = await requireUserId();
   if (!userId) return Response.json({ error: "unauthorized" }, { status: 401 });
+  if (!(await requireFeature("teaching_tools.access"))) {
+    return Response.json({ error: "forbidden" }, { status: 403 });
+  }
 
   const body = await req.json().catch(() => null);
   const parsed = BodySchema.safeParse(body);
@@ -88,6 +92,7 @@ async function createFromQuiz(userId: string, quizId: string,
       status: "lobby",
       teamModeEnabled: !!teamCount,
       theme,
+      maxParticipants: await snapshotGameshowParticipants(userId, MAX_PARTICIPANTS_PER_SESSION),
     },
   });
   const questionCount = await snapshotQuestionsFromQuiz(prisma, gameSession.id, quiz.id);
@@ -125,6 +130,7 @@ async function createFromQuestionSet(userId: string, questionSetId: string,
       status: "lobby",
       teamModeEnabled: !!teamCount,
       theme,
+      maxParticipants: await snapshotGameshowParticipants(userId, MAX_PARTICIPANTS_PER_SESSION),
     },
   });
   const questionCount = await snapshotQuestionsFromSet(prisma, gameSession.id, set.id);

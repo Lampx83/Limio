@@ -10,6 +10,16 @@
 
 name: feedbackme
 
+# Giới hạn log mỗi container: json-file mặc định không xoay vòng, log lớn dần
+# tới khi đầy đĩa — đĩa này dùng chung với uploads (~9 GB) và backup. 20m × 5
+# file = tối đa ~100 MB/container (nén file cũ). `docker compose logs` vẫn đọc được.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+    compress: "true"
+
 x-web-env: &web-env
   NODE_ENV: production
   # Web đi qua PgBouncer (transaction mode) — pgbouncer=true tắt prepared statement của Prisma.
@@ -42,6 +52,13 @@ x-web-env: &web-env
   MICROSOFT_TENANT_ID: ${MICROSOFT_TENANT_ID:-}
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
   STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+  # Khoá ký webhook (whsec_...) của endpoint /api/webhooks/stripe. Thiếu ⇒ webhook trả 503 và đơn đã trả tiền
+  # KHÔNG được ghi danh (xem docs/van-hanh/cong-thanh-toan.md).
+  STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+  # Video giảng viên nói (trình chiếu, docs/tieu-chi/trinh-chieu-giang-vien.md AC7). Trống = bật (có video thì dùng); 0/off = tắt cho mọi bài.
+  NARRATION_LECTURER_VIDEO: ${NARRATION_LECTURER_VIDEO:-}
+  # Space dựng sẵn MICRO4ASIA (/micro4asia): chỉ bật trên máy có dữ liệu đó (limio.vn). Trống = tắt, /micro4asia là 404.
+  SPACE_BUILTIN_MICRO4ASIA: ${SPACE_BUILTIN_MICRO4ASIA:-}
   SENTRY_DSN: ${SENTRY_DSN:-}
   # Đọc bằng getEnv() ở server runtime (root layout), KHÔNG cần build-arg —
   # khác NEXT_PUBLIC_BASE_PATH ở dưới, đổi ID không cần rebuild image, chỉ
@@ -60,6 +77,14 @@ x-web-env: &web-env
   # Hạn mức hiển thị ở admin/emails (mặc định gói free Resend: 100/ngày, 3000/tháng; 0 = ẩn).
   EMAIL_DAILY_LIMIT: ${EMAIL_DAILY_LIMIT:-}
   EMAIL_MONTHLY_LIMIT: ${EMAIL_MONTHLY_LIMIT:-}
+  # Chat LLM tự host (vLLM) — xem .env.prod.example. Thiếu LLM_BASE_URL ⇒ chat báo chưa cấu hình.
+  LLM_BASE_URL: ${LLM_BASE_URL:-}
+  LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-}
+  LLM_SECKEY: ${LLM_SECKEY:-}
+  # Embeddings tự host (Ollama) — xem .env.prod.example. Thiếu EMBED_BASE_URL ⇒ AI chọn đoạn theo từ khoá.
+  EMBED_BASE_URL: ${EMBED_BASE_URL:-}
+  EMBED_MODEL: ${EMBED_MODEL:-}
+  EMBED_SECKEY: ${EMBED_SECKEY:-}
   # Lớp chịu tải OpenAI (apps/web/src/lib/openaiClient.ts). Bỏ trống → dùng mặc định
   # trong code (20 request đồng thời MỖI replica, 4 lần thử lại, chờ hàng đợi 20s).
   # Prod chạy 3 replica nên trần thật = 3 × OPENAI_MAX_CONCURRENCY.
@@ -68,6 +93,8 @@ x-web-env: &web-env
   OPENAI_QUEUE_TIMEOUT_MS: ${OPENAI_QUEUE_TIMEOUT_MS:-}
   # Sổ ghi dung lượng file. "off" = tắt khẩn cấp (mặc định bật).
   STORAGE_LEDGER: ${STORAGE_LEDGER:-}
+  # Gói tài khoản: chỉ bật ở limio.vn (224); máy chủ riêng của trường để trống.
+  PLANS_ENABLED: ${PLANS_ENABLED:-}
   # Dọn file mồ côi (cron chủ nhật 3h30). Để trống = CHỈ BÁO CÁO vào log; đặt "apply"
   # (đúng từng chữ) mới xoá thật. Xem docs trong route storage-orphan-sweep.
   STORAGE_ORPHAN_SWEEP: ${STORAGE_ORPHAN_SWEEP:-}
@@ -84,14 +111,33 @@ x-web-env: &web-env
   S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
   S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
   S3_PUBLIC_BASE_URL: ${S3_PUBLIC_BASE_URL:-}
+  # Bản sao ở NAS thứ hai: kho chính lỗi thì đọc từ đây (xem ReplicaReadAdapter). Bỏ trống = không dùng.
+  S3_REPLICA_BUCKET: ${S3_REPLICA_BUCKET:-}
+  S3_REPLICA_ENDPOINT: ${S3_REPLICA_ENDPOINT:-}
+  S3_REPLICA_REGION: ${S3_REPLICA_REGION:-}
+  S3_REPLICA_ACCESS_KEY_ID: ${S3_REPLICA_ACCESS_KEY_ID:-}
+  S3_REPLICA_SECRET_ACCESS_KEY: ${S3_REPLICA_SECRET_ACCESS_KEY:-}
+  # Growth attribution (docs/growth-events.md). Mặc định TẮT: để trống cả 3 biến thì
+  # không có cookie `limio_attr`, không ghi AcquisitionTouch, và
+  # /api/internal/growth/events trả 404. Compose không tự truyền biến vào container
+  # trừ khi khai ở đây.
+  GROWTH_ATTRIBUTION_ENABLED: ${GROWTH_ATTRIBUTION_ENABLED:-}
+  GROWTH_EVENTS_SECRET: ${GROWTH_EVENTS_SECRET:-}
+  GROWTH_ANON_SECRET: ${GROWTH_ANON_SECRET:-}
 
 services:
   postgres:
-    # A6.2 — pgvector/pgvector:pg15 = ảnh chính thức của postgres:15 gốc +
-    # extension "vector" cài sẵn. Tương thích ngược 100% với volume hiện có —
-    # chỉ thêm binary, không đổi format dữ liệu. Xem docker-compose.yml.
-    image: pgvector/pgvector:pg15
+    # A6.2 — pgvector = postgres:15 + extension "vector" cài sẵn.
+    # Ghim cả bản pgvector lẫn hệ điều hành. Tag trôi `pg15` là Debian bookworm
+    # (glibc 2.36) trong khi postgres:15 cũ là trixie (glibc 2.41): đổi image
+    # đã làm lệch collation, phải REINDEX cả DB (docs/van-hanh/collation-postgres-2026-10.md).
+    # Đổi codename OS (bookworm/trixie) ở đây = bảo trì có chủ đích, bắt buộc REINDEX.
+    image: pgvector/pgvector:0.8.7-pg15-bookworm
     restart: unless-stopped
+    labels:
+      # Watchtower không được tự kéo image mới và khởi động lại DB prod.
+      com.centurylinklabs.watchtower.enable: "false"
+    logging: *default-logging
     environment:
       POSTGRES_USER: feedbackme
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
@@ -107,6 +153,7 @@ services:
   redis:
     image: redis:7-alpine
     restart: unless-stopped
+    logging: *default-logging
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis-data:/data
@@ -122,6 +169,7 @@ services:
   pgbouncer:
     image: edoburu/pgbouncer:v1.23.1-p2
     restart: unless-stopped
+    logging: *default-logging
     environment:
       DB_USER: feedbackme
       DB_PASSWORD: ${POSTGRES_PASSWORD}
@@ -174,6 +222,7 @@ services:
       postgres:
         condition: service_healthy
     restart: "no"
+    logging: *default-logging
 
   web:
     build:
@@ -184,8 +233,12 @@ services:
         # Empty basePath for root domain serving (e.g., fit.neu.edu.vn/)
         # Set to "/limio" only if serving at sub-path (e.g., domain.com/limio/)
         NEXT_PUBLIC_BASE_PATH: "${NEXT_PUBLIC_BASE_PATH}"
+        # Cùng DSN với server (SENTRY_DSN) cho Sentry phía trình duyệt. Inline
+        # lúc build → đổi DSN phải rebuild image (deploy.yml luôn rebuild).
+        NEXT_PUBLIC_SENTRY_DSN: "${SENTRY_DSN:-}"
     image: feedbackme/web:${IMAGE_TAG:-latest}
     restart: unless-stopped
+    logging: *default-logging
     environment: *web-env
     # Tintin: ports bị bỏ — web replicas không expose ra host. Caddy LB
     # (web-proxy service) đứng trước và bind host:${WEB_PORT}. Scale qua
@@ -209,6 +262,7 @@ services:
   web-proxy:
     image: caddy:2-alpine
     restart: unless-stopped
+    logging: *default-logging
     ports:
       - "${WEB_PORT:-8004}:80"
     volumes:
@@ -230,6 +284,7 @@ services:
       target: worker
     image: feedbackme/worker:${IMAGE_TAG:-latest}
     restart: unless-stopped
+    logging: *default-logging
     environment:
       <<: *web-env
       WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-50}
@@ -243,16 +298,29 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
+    # Worker không mở cổng HTTP; sống được khi nói chuyện được với Redis.
+    healthcheck:
+      test: ["CMD", "node", "scripts/worker-healthcheck.cjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
 
   cron:
     build:
       context: ./docker/cron
     image: feedbackme/cron:${IMAGE_TAG:-latest}
     restart: unless-stopped
+    logging: *default-logging
     environment:
       WEB_URL: http://web:3000
       CRON_SECRET: ${CRON_SECRET}
       TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      # Cảnh báo khi job cron lỗi (docker/cron/alert.sh). Trống = chỉ ghi log.
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      ALERT_HOST_LABEL: ${ALERT_HOST_LABEL:-}
+      # Chỉ để gắn nhãn máy (limio.vn / limio.hust.edu.vn) khi ALERT_HOST_LABEL trống.
+      NEXTAUTH_URL: ${NEXTAUTH_URL}
     depends_on:
       web:
         condition: service_started

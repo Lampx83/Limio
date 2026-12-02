@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { Gamepad2 } from "lucide-react";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
-import { ELIGIBLE_QUESTION_TYPES } from "@/lib/gameshow/constants";
+import { snapshotGameshowParticipants } from "@/lib/planSnapshot";
+import { ELIGIBLE_QUESTION_TYPES, MAX_PARTICIPANTS_PER_SESSION } from "@/lib/gameshow/constants";
 import NewGameshowClient from "./NewGameshowClient";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +43,7 @@ export default async function NewGameshowPage() {
       select: { id: true, title: true, _count: { select: { items: true } } },
     }),
   ]);
+  const maxParticipants = await snapshotGameshowParticipants(userId, MAX_PARTICIPANTS_PER_SESSION);
   const courseTitleById = new Map(courses.map((c) => [c.id, c.title]));
 
   const eligible = quizzes
@@ -74,7 +76,7 @@ export default async function NewGameshowPage() {
           </p>
         </div>
       </div>
-      <NewGameshowClient quizzes={eligible} questionSets={eligibleSets} />
+      <NewGameshowClient quizzes={eligible} questionSets={eligibleSets} maxParticipants={maxParticipants} />
     </main>
   );
 }

@@ -1,0 +1,1858 @@
+/*
+ * Giao diện bài học HSK: xanh chanh Limio (--brand) là màu chính, hồng (pink-500, màu chữ "io" ở logo) làm điểm nhấn.
+ * Chỉ có tác dụng trong .lesson-hsk (khoá nằm trong danh sách `lesson_decor.hsk_slugs`, xem lib/hskLesson.ts).
+ * Mọi màu lấy từ biến hệ thống nên tự theo chế độ tối; màu chính tự theo --brand của khoá (khoá đặt màu bộ sách thì ra màu đó).
+ */
+.lesson-hsk {
+  --hk-pink: 236 72 153;
+  --hk-pink-deep: 190 24 93;
+  --hk-soft: color-mix(in srgb, rgb(var(--brand)) 11%, rgb(var(--surface)));
+  --hk-soft2: color-mix(in srgb, rgb(var(--brand)) 20%, rgb(var(--surface)));
+  --hk-line: color-mix(in srgb, rgb(var(--brand)) 32%, rgb(var(--border)));
+  --hk-deep: color-mix(in srgb, rgb(var(--brand)) 72%, #000);
+  --hk-pink-soft: color-mix(in srgb, rgb(var(--hk-pink)) 9%, rgb(var(--surface)));
+  --hk-pink-line: color-mix(in srgb, rgb(var(--hk-pink)) 38%, rgb(var(--border)));
+  --hk-han: "LXGW WenKai", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+}
+.dark .lesson-hsk {
+  --hk-pink-deep: 244 114 182;
+  --hk-deep: color-mix(in srgb, rgb(var(--brand)) 75%, #fff);
+}
+
+/* ---------- Đầu bài ---------- */
+.lesson-hsk .hsk-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--hk-line);
+  border-radius: 1.5rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: linear-gradient(135deg, var(--hk-soft2) 0%, var(--hk-soft) 55%, var(--hk-pink-soft) 100%);
+  box-shadow: none;
+}
+.lesson-hsk .hsk-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 92% 18%, rgb(var(--hk-pink) / 0.14) 0 70px, transparent 71px),
+    radial-gradient(circle at 100% 60%, rgb(var(--brand) / 0.1) 0 120px, transparent 121px);
+}
+.lesson-hsk .hsk-hero::after {
+  content: attr(data-wm);
+  position: absolute;
+  right: 1.1rem;
+  bottom: -2.1rem;
+  font: 400 190px/1 var(--hk-han);
+  color: rgb(var(--hk-pink) / 0.09);
+  pointer-events: none;
+}
+.lesson-hsk .hsk-hero-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+.lesson-hsk .hsk-seal {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 1rem;
+  color: #fff;
+  background: rgb(var(--brand));
+  box-shadow: 0 6px 0 var(--hk-deep), 0 12px 24px rgb(var(--brand) / 0.28);
+  transform: rotate(-4deg);
+  font-family: var(--hk-han);
+  line-height: 1.1;
+}
+.lesson-hsk .hsk-seal b {
+  font-weight: 400;
+  font-size: 1.85rem;
+}
+.lesson-hsk .hsk-seal[data-long="true"] b {
+  font-size: 1.15rem;
+}
+.lesson-hsk .hsk-seal i {
+  font-style: normal;
+  font-size: 1.6rem;
+  margin-top: 0.1rem;
+}
+.lesson-hsk .hsk-kicker {
+  margin: 0 0 0.15rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.lesson-hsk .hsk-title-sub {
+  margin-left: 0.6rem;
+  font: 400 0.75em var(--hk-han);
+  color: rgb(var(--hk-pink-deep));
+  white-space: nowrap;
+}
+.lesson-hsk .hsk-desc {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-hz {
+  font-family: var(--hk-han);
+  font-size: 1.12em;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-hero-tools {
+  position: relative;
+  margin-top: 0.9rem;
+}
+@media (max-width: 640px) {
+  .lesson-hsk .hsk-hero {
+    padding: 1.15rem 1.1rem 1rem;
+  }
+  .lesson-hsk .hsk-seal {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+  .lesson-hsk .hsk-seal b {
+    font-size: 1.45rem;
+  }
+  .lesson-hsk .hsk-seal i {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Tiêu đề mục 01–04 ---------- */
+.lesson-hsk .hsk-sh {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 2.25rem 0 0.9rem;
+}
+.lesson-hsk .hsk-sn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgb(var(--brand));
+}
+.lesson-hsk .hsk-sn[data-tone="pink"] {
+  background: rgb(var(--hk-pink));
+}
+.lesson-hsk .hsk-sh h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.lesson-hsk .hsk-sh .zh {
+  margin-right: 0.5rem;
+  font: 400 1.375rem var(--hk-han);
+}
+
+/* ---------- Khối văn bản không khung (khối tiêu đề, từ mới, ngữ pháp) ---------- */
+.lesson-hsk .hsk-plain {
+  border-color: transparent;
+  background: transparent;
+  padding: 0;
+}
+.lesson-hsk .hsk-grammar {
+  border: 1px solid var(--hk-line);
+  border-radius: 1.4rem;
+  background: var(--hk-soft);
+  padding: 1.25rem 1.4rem;
+}
+.lesson-hsk .hsk-grammar h2 {
+  display: none; /* tên mục đã có ở tiêu đề mục 03 */
+}
+
+/* ---------- Từ mới: lưới thẻ + thanh audio ---------- */
+/* Khung viền bọc ngoài là khung nhập sẵn từ sách (style viết cứng trong HTML): bỏ, vì mục đã có tiêu đề riêng. */
+.lesson-hsk .hsk-vocab > div[style*="border"] {
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.lesson-hsk .hsk-vocab audio {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0 0 0.9rem;
+  border-radius: 999px;
+  accent-color: rgb(var(--brand));
+}
+.lesson-hsk .hsk-words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* Thẻ không hẹp hơn 14,5 rem (232 px): nhãn từ loại ở giữa và dấu "Chủ động" ở góc phải cùng nằm vừa một hàng (hẹp hơn thì chồng lên nhau). */
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 0.75rem;
+}
+.lesson-hsk .hsk-wc {
+  margin: 0;
+  padding: 0.75rem 0.9rem 0.9rem;
+  border: 1px solid rgb(var(--border));
+  border-top: 3px solid var(--hk-pink-line);
+  border-radius: 1rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-wc[data-term] {
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lesson-hsk .hsk-wc[data-term]:hover,
+.lesson-hsk .hsk-wc[data-term]:focus-visible {
+  border-color: var(--hk-pink-line);
+  box-shadow: 0 2px 10px rgb(var(--hk-pink) / 0.15);
+  outline: none;
+}
+.lesson-hsk .hsk-pos {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgb(var(--hk-pink-deep));
+  background: var(--hk-pink-soft);
+}
+.lesson-hsk .hsk-wc {
+  position: relative;
+}
+.lesson-hsk .hsk-wc[data-term]:has(.hsk-wc-body:focus-visible) {
+  border-color: var(--hk-pink-line);
+  box-shadow: 0 2px 10px rgb(var(--hk-pink) / 0.15);
+}
+.lesson-hsk .hsk-wc-body {
+  outline: none;
+  /* Chữ Hán (kèm pinyin) và nghĩa căn giữa thẻ. */
+  text-align: center;
+}
+/* Thẻ của khối vocab_list (bài tác giả): nhãn từ loại bên trái, dấu nhỏ "Chủ động/Nhận biết" bên phải; nút nghe ở góc dưới. */
+.lesson-hsk .hsk-wc-top {
+  position: relative;
+  min-height: 1.5rem;
+  display: flex;
+  align-items: center;
+  /* Nhãn từ loại ở giữa thẻ (cùng trục với chữ); dấu "Chủ động/Nhận biết" nằm sát góc phải. */
+  justify-content: center;
+  gap: 0.5rem;
+}
+.lesson-hsk .hsk-wc-tag {
+  position: absolute;
+  right: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-wc-tag-on {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--hk-deep);
+  background: var(--hk-soft2);
+}
+.lesson-hsk .hsk-wc-audio {
+  position: absolute;
+  /* Giữa đáy thẻ, cùng trục với chữ căn giữa. */
+  left: 50%;
+  bottom: 0.6rem;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 50%;
+  background: rgb(var(--surface));
+}
+/* Chừa chỗ dưới nghĩa cho nút nghe ở giữa đáy thẻ (không đè lên chữ). */
+.lesson-hsk .hsk-wc:has(.hsk-wc-audio) {
+  padding-bottom: 3rem;
+}
+.lesson-hsk .hsk-wc[data-playing="true"] {
+  border-color: var(--hk-line);
+  background: var(--hk-soft);
+}
+/* Hộp "Cách viết" của từ trong bài tác giả: pinyin + nghĩa phía trên, ví dụ phía dưới. */
+.lesson-hsk .hsk-wd-head {
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+.lesson-hsk .hsk-wd-py {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-wd-mean {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+.lesson-hsk .hsk-wd-mean .hsk-pos {
+  margin-right: 0.4rem;
+  vertical-align: 0.1em;
+}
+.lesson-hsk .hsk-wd-ex {
+  margin-top: 0.9rem;
+}
+.lesson-hsk .hsk-wd-ex-l {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-wd-ex .hsk-vex {
+  margin-top: 0;
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-wc-han {
+  margin: 0.45rem 0 0.3rem;
+  font: 400 2.1rem/1.3 var(--hk-han);
+}
+.lesson-hsk .hsk-wc-han .rb-line {
+  font-size: 2.1rem;
+}
+/* Pinyin trên thẻ từ: chữ nghiêng và nhỏ hơn mặc định (0,6 lần chữ Hán), để chữ Hán là chính; không nhỏ hơn 12 px cho dễ đọc. */
+.lesson-hsk .hsk-wc ruby.ruby-han > rt,
+.lesson-hsk .hsk-wc .vocab-reading {
+  font-style: italic;
+}
+.lesson-hsk .hsk-wc ruby.ruby-han > rt {
+  font-size: max(0.4em, 0.75rem);
+}
+.lesson-hsk .hsk-wc-mean {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ---------- Hội thoại ---------- */
+.lesson-hsk .hsk-player {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.9rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 999px;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-player-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(var(--brand));
+  box-shadow: 0 3px 0 var(--hk-deep);
+  cursor: pointer;
+}
+.lesson-hsk .hsk-player-track {
+  flex: 1;
+  height: 0.375rem;
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, rgb(var(--brand)) 14%, rgb(var(--border)));
+  overflow: hidden;
+}
+.lesson-hsk .hsk-player-track i {
+  display: block;
+  height: 100%;
+  border-radius: 0.2rem;
+  background: rgb(var(--brand));
+  transition: width 0.25s;
+}
+.lesson-hsk .hsk-player-time {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-dlg-loa {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.lesson-hsk li:hover > div .hsk-dlg-loa,
+.lesson-hsk .hsk-dlg-loa[aria-pressed="true"],
+.lesson-hsk .hsk-dlg-loa:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .lesson-hsk .hsk-dlg-loa {
+    opacity: 1;
+  }
+}
+
+/* ---------- Luyện tập: lưới thẻ hoạt động ---------- */
+.lesson-hsk .hsk-tablist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+.lesson-hsk .hsk-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.9rem 0.85rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 1rem;
+  background: rgb(var(--surface));
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+}
+.lesson-hsk .hsk-tab:hover {
+  border-color: var(--hk-pink-line);
+}
+.lesson-hsk .hsk-tab[aria-selected="true"] {
+  border-color: var(--hk-pink-line);
+  background: var(--hk-pink-soft);
+  box-shadow: inset 0 -3px 0 rgb(var(--hk-pink));
+}
+.lesson-hsk .hsk-tab-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.8rem;
+  color: rgb(var(--hk-pink-deep));
+  background: var(--hk-pink-soft);
+}
+.lesson-hsk .hsk-tab[aria-selected="true"] .hsk-tab-ic {
+  color: #fff;
+  background: rgb(var(--hk-pink));
+}
+.lesson-hsk .hsk-tab-t {
+  display: block;
+  /* Tên hoạt động trộn chữ Hán và tiếng Việt ("课文1: Nói"): KHÔNG đặt font chữ Hán ở đây, để tiếng Việt dùng font Inter của trang;
+     chữ Hán tự rơi sang LXGW theo bộ font của .lesson-han. */
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.lesson-hsk .hsk-tab small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-tab-bar {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.4rem;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, rgb(var(--hk-pink)) 14%, rgb(var(--border)));
+}
+.lesson-hsk .hsk-tab-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: rgb(var(--hk-pink));
+}
+
+/* ---------- Hoạt động trên lớp: nhãn hoạt động + thẻ tình huống ---------- */
+.lesson-hsk .hsk-act-tag {
+  margin: 0 0 0.6rem;
+}
+.lesson-hsk .hsk-act-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid var(--hk-pink-line);
+  border-radius: 999px;
+  background: var(--hk-pink-soft);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-act-pill .hz {
+  font: 400 1.125rem var(--hk-han);
+}
+.lesson-hsk .hsk-scn {
+  margin: 0.75rem 0;
+  padding: 1rem 1.15rem 1.05rem;
+  border: 1px solid rgb(var(--border));
+  border-left: 5px solid rgb(var(--hk-pink));
+  border-radius: 1rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-scn-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.5rem;
+}
+.lesson-hsk .hsk-scn-title .hz {
+  font: 400 1.3rem/1.3 var(--hk-han);
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-scn-title .vi {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-scn-han {
+  margin: 0 0 0.4rem;
+  font: 400 1.25rem/2 var(--hk-han);
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-scn-vi {
+  margin: 0;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 0.25rem;
+  border-radius: 50%;
+  /* Khai từng thuộc tính (không dùng font viết tắt): chữ cái vai dùng font hệ thống cỡ nhỏ, không thừa hưởng font chữ Hán cỡ lớn của câu. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: rgb(var(--brand));
+  vertical-align: 0.15em;
+}
+.lesson-hsk .hsk-role[data-r="B"] {
+  background: rgb(var(--hk-pink));
+}
+
+/* ---------- Hội thoại: khung, dải nhắc, hàng thoại ---------- */
+.lesson-hsk .hsk-intro-brief {
+  margin: 0 0 0.9rem;
+}
+.lesson-hsk .hsk-scene {
+  margin: 0 0 0.6rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-brief {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.6rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.9rem;
+  background: var(--hk-soft2);
+  color: var(--hk-deep);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.lesson-hsk .hsk-brief::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 14v-2a9 9 0 0 1 18 0v2'/><path d='M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 14v-2a9 9 0 0 1 18 0v2'/><path d='M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z'/></svg>") center / contain no-repeat;
+}
+.lesson-hsk .hsk-brief span {
+  font-size: 1.1em !important;
+}
+.lesson-hsk .hsk-dlg {
+  padding: 0.4rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 1.25rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-dlg > ul {
+  border: 0;
+}
+.lesson-hsk .hsk-dlg ul > li.hsk-turn {
+  padding: 1rem 0.75rem;
+  border-radius: 0.9rem;
+}
+.lesson-hsk .hsk-dlg ul > li.hsk-turn + li.hsk-turn {
+  border-top: 1px dashed rgb(var(--border));
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.lesson-hsk .hsk-dlg ul > li.hsk-turn:hover {
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-dlg ul > li.hsk-turn[data-playing="true"] {
+  background: var(--hk-soft2);
+  box-shadow: none;
+}
+/* Một màu cho mọi người nói (trước đây hồng/xanh theo thứ tự nên cùng một nhân vật đổi màu giữa hội thoại A và B): người nói nhận ra bằng
+   avatar khuôn mặt + tên. Không có ảnh thì vòng tròn chữ cái đầu, nền nhạt cùng tông. */
+.lesson-hsk .hsk-av {
+  width: 2.9rem;
+  height: 2.9rem;
+  color: var(--hk-deep);
+  font: 400 1.35rem var(--hk-han);
+  background: var(--hk-soft2);
+  border: 2px solid var(--hk-line);
+}
+@media (max-width: 640px) {
+  .lesson-hsk .hsk-av {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+.lesson-hsk .hsk-av img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lesson-hsk .hsk-name {
+  margin: 0 0 0.1rem;
+  font-size: 0.84rem;
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-han {
+  color: var(--hk-deep);
+}
+
+/* ---------- Ngữ pháp: cụm khoá, giải thích, ví dụ ---------- */
+.lesson-hsk .hsk-gp + .hsk-gp {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--hk-line);
+}
+.lesson-hsk .hsk-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.85rem;
+}
+.lesson-hsk .hsk-pill {
+  padding: 0.3rem 1rem 0.35rem;
+  border: 2px solid rgb(var(--hk-pink));
+  border-radius: 0.9rem;
+  background: rgb(var(--surface));
+  font: 400 1.6rem/1.3 var(--hk-han);
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-eq {
+  font-weight: 700;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-gp-title {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.lesson-hsk .hsk-gx {
+  margin: 0 0 0.5rem;
+}
+.lesson-hsk .hsk-exs {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.lesson-hsk .hsk-ex {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.9rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-ex .n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-top: 0.2rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgb(var(--brand));
+}
+.lesson-hsk .hsk-ex .han {
+  font: 400 1.3rem/1.5 var(--hk-han);
+}
+.lesson-hsk .hsk-try {
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--hk-line);
+  color: var(--hk-deep);
+  font-weight: 500;
+}
+
+/* ---------- Ngữ pháp: khối Nghĩa / Cách dùng, ví dụ có pinyin và dịch, lưu ý ---------- */
+.lesson-hsk .hsk-pill {
+  line-height: 1.25;
+}
+.lesson-hsk .hsk-pill-py,
+.lesson-hsk .hsk-py {
+  display: block;
+  font: 400 0.85rem/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-gexp {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.2rem 0 0.9rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, rgb(var(--surface)) 78%, transparent);
+}
+.lesson-hsk .hsk-gr {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.lesson-hsk .hsk-gr b {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-gr p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+.lesson-hsk .hsk-gr .hz {
+  font-family: var(--hk-han);
+  font-size: 1.12em;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-exb {
+  min-width: 0;
+}
+.lesson-hsk .hsk-exb .han {
+  margin: 0;
+  font: 400 1.3rem/1.5 var(--hk-han);
+}
+.lesson-hsk .hsk-exb .han.ruby-line {
+  line-height: 1.3;
+}
+.lesson-hsk .hsk-exb .vi2 {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-gnote {
+  margin: 0.85rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.8rem;
+  background: rgb(var(--surface));
+  font-size: 0.9rem;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-gnote b {
+  margin-right: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-gnote .hz {
+  font-family: var(--hk-han);
+  color: rgb(var(--hk-pink-deep));
+}
+@media (max-width: 640px) {
+  .lesson-hsk .hsk-gr {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* ---------- Phiếu bài tập (Nghe, điền chỗ trống, tự luận): chữ Hán to và có màu, số câu, viên thuốc lựa chọn ---------- */
+.lesson-hsk [data-testid="lesson-practice"] .han-text {
+  font-size: 1.6rem;
+  line-height: 1.35;
+  color: var(--hk-deep);
+}
+.lesson-hsk [data-testid="lesson-practice"] .han-text ruby.ruby-han > rt {
+  font-size: 0.8125rem;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .practice-sheet .ps-row {
+  grid-template-columns: 1.75rem minmax(0, 1fr) 1.25rem;
+  column-gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0;
+}
+.lesson-hsk .practice-sheet .ps-n {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  background: var(--hk-soft2);
+  color: var(--hk-deep);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.lesson-hsk .practice-sheet .ps-alt {
+  min-height: 2.5rem;
+  padding: 0 1.05rem;
+  border: 1.5px solid var(--hk-line);
+  background: rgb(var(--surface));
+  font: 400 1.3rem/2.3rem var(--hk-han);
+  transition: border-color 0.15s, background 0.15s;
+}
+.lesson-hsk .practice-sheet .ps-alt:hover {
+  border-color: var(--hk-pink-line);
+  background: var(--hk-pink-soft);
+}
+.lesson-hsk .practice-sheet .ps-alt[aria-pressed="true"] {
+  border-color: rgb(var(--hk-pink));
+  background: var(--hk-pink-soft);
+  color: rgb(var(--hk-pink-deep));
+  font-weight: 400;
+}
+.lesson-hsk .practice-sheet .rp-link,
+.lesson-hsk [data-testid="lesson-practice"] .rp-link {
+  color: rgb(var(--hk-pink-deep));
+}
+
+/* ---------- Bài Khởi động: mục tiêu và hoạt động theo cặp ---------- */
+.lesson-hsk .hsk-goals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.lesson-hsk .hsk-goal {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgb(var(--border));
+  border-left: 4px solid rgb(var(--brand));
+  border-radius: 1rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-goal .ck {
+  flex: none;
+  position: relative;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-top: 0.15rem;
+  border-radius: 50%;
+  background: rgb(var(--brand));
+}
+.lesson-hsk .hsk-goal .ck::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.3rem;
+  width: 0.35rem;
+  height: 0.7rem;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(40deg);
+}
+.lesson-hsk .hsk-goal .han {
+  margin: 0;
+  font: 400 1.3rem/1.5 var(--hk-han);
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-goal .vi2 {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-pair-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0 0 0.8rem;
+}
+.lesson-hsk .hsk-pair-lead .hz {
+  font: 400 1.35rem/1.5 var(--hk-han);
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-pair-lead .vi {
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-pair .hsk-exs {
+  margin-top: 0;
+}
+.lesson-hsk .hsk-pair .hsk-ex {
+  border: 1px solid rgb(var(--border));
+  border-left: 4px solid rgb(var(--hk-pink));
+}
+.lesson-hsk .hsk-pair .hsk-ex .n {
+  background: rgb(var(--hk-pink));
+}
+.lesson-hsk .hsk-pair .hsk-exb .han {
+  font: 400 1.25rem/1.55 var(--hk-han);
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-lead-sep {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--hk-line);
+}
+
+/* Các bước của tình huống (mỗi vế là việc của một vai): nền và màu chữ theo vai, A xanh, B hồng */
+.lesson-hsk .hsk-steps {
+  list-style: none;
+  margin: 0.25rem 0 0.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.lesson-hsk .hsk-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0.65rem 0.95rem;
+  border-left: 4px solid rgb(var(--brand));
+  border-radius: 0.9rem;
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-step[data-r="B"] {
+  border-left-color: rgb(var(--hk-pink));
+  background: var(--hk-pink-soft);
+}
+.lesson-hsk .hsk-role-lg {
+  flex: none;
+  width: 1.95rem;
+  height: 1.95rem;
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+}
+.lesson-hsk .hsk-step-body {
+  min-width: 0;
+}
+.lesson-hsk .hsk-step-han {
+  margin: 0;
+  font: 400 1.25rem/1.9 var(--hk-han);
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-step[data-r="B"] .hsk-step-han {
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-step-vi {
+  margin: 0.05rem 0 0;
+  font-size: 0.95rem;
+  color: rgb(var(--text-muted));
+}
+
+/* ---------- Bài HSK tác giả soạn (khoá bản gốc Limio): thân bài dựng lại từ Markdown, xem lib/hskAuthored*.ts ---------- */
+.lesson-hsk .hsk-aitem > * + *:not(.hsk-sh):not(.hsk-sub) {
+  margin-top: 1rem;
+}
+.lesson-hsk .hsk-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.6rem 0 0.7rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-sub-tag {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgb(var(--brand));
+  color: #fff;
+  font: 700 0.85rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.lesson-hsk .hsk-sub[data-t="B"] .hsk-sub-tag {
+  background: rgb(var(--hk-pink));
+}
+.lesson-hsk .hsk-sub[data-t="B"] {
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-ab {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: rgb(var(--text));
+}
+.lesson-hsk .hsk-ab p {
+  margin: 0.6rem 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.lesson-hsk .hsk-ab > :first-child {
+  margin-top: 0;
+}
+.lesson-hsk .hsk-ab > :last-child {
+  margin-bottom: 0;
+}
+.lesson-hsk .hsk-ab em {
+  font-style: italic;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-ab .hz {
+  font-family: var(--hk-han);
+  font-size: 1.12em;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-ab ul:not(.hsk-note-ul),
+.lesson-hsk .hsk-ab ol:not(.hsk-exs):not(.hsk-note-ul) {
+  margin: 0.6rem 0;
+  padding-left: 1.4rem;
+}
+.lesson-hsk .hsk-ab li {
+  margin: 0.25rem 0;
+}
+.lesson-hsk .hsk-ab li::marker {
+  color: rgb(var(--brand));
+}
+.lesson-hsk .hsk-h3 {
+  margin: 1.3rem 0 0.5rem;
+  padding-left: 0.7rem;
+  border-left: 4px solid rgb(var(--hk-pink));
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.lesson-hsk .hsk-h3 .hz {
+  font-size: 1.12em;
+}
+
+/* Mục tiêu bài học / Tổng kết: thẻ nhẹ */
+.lesson-hsk .hsk-note {
+  margin: 0;
+  padding: 1rem 1.25rem 1.1rem;
+  border: 1px solid var(--hk-line);
+  border-radius: 1.1rem;
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-note-sum {
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-note-t {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-note-sum .hsk-note-t {
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-note-ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.lesson-hsk .hsk-note-ul > li {
+  position: relative;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+.lesson-hsk .hsk-note-ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.72em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: rgb(var(--brand));
+}
+.lesson-hsk .hsk-note-sum .hsk-note-ul > li::before {
+  background: rgb(var(--hk-pink));
+}
+.lesson-hsk .hsk-note p {
+  margin: 0 0 0.5rem;
+}
+
+/* Hình minh hoạ */
+.lesson-hsk .hsk-fig {
+  margin: 1rem 0;
+}
+.lesson-hsk .hsk-fig img {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--hk-line);
+  border-radius: 1.1rem;
+}
+.lesson-hsk .hsk-fig figcaption {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgb(var(--text-muted));
+}
+
+/* Bảng */
+.lesson-hsk .hsk-tw {
+  margin: 0.8rem 0;
+  overflow-x: auto;
+  border: 1px solid rgb(var(--border));
+  border-radius: 1rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-ab table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.lesson-hsk .hsk-ab th {
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hk-deep);
+  background: var(--hk-soft);
+  border-bottom: 1px solid var(--hk-line);
+}
+.lesson-hsk .hsk-ab td {
+  padding: 0.6rem 0.85rem;
+  vertical-align: top;
+  line-height: 1.6;
+  border-bottom: 1px solid rgb(var(--border));
+}
+.lesson-hsk .hsk-ab tbody tr:last-child td {
+  border-bottom: 0;
+}
+.lesson-hsk .hsk-ab td:first-child .hz {
+  font-size: 1.3em;
+  color: var(--hk-deep);
+}
+
+/* Hộp ghi chú: Ghi nhớ (xanh), Bẫy thường gặp (hồng), Mẹo thực hành (nhẹ) */
+.lesson-hsk .hsk-aside {
+  margin: 0.9rem 0;
+  padding: 0.75rem 1rem 0.85rem;
+  border: 1px solid rgb(var(--border));
+  border-left: 4px solid var(--hk-line);
+  border-radius: 0.9rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-aside[data-tone="note"] {
+  border-left-color: rgb(var(--brand));
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-aside[data-tone="warn"] {
+  border-left-color: rgb(var(--hk-pink));
+  background: var(--hk-pink-soft);
+}
+.lesson-hsk .hsk-aside-t {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-aside[data-tone="warn"] .hsk-aside-t {
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-aside-b {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.lesson-hsk .hsk-aside-b p {
+  margin: 0.3rem 0;
+}
+
+/* Điểm ngữ pháp: thẻ xanh nhạt, tiêu đề viền hồng, khung Cấu trúc/Cách dùng, ví dụ có pinyin */
+.lesson-hsk .hsk-ap {
+  margin: 0;
+  padding: 1.15rem 1.3rem 1.2rem;
+  border: 1px solid var(--hk-line);
+  border-radius: 1.4rem;
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-ap-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 0.9rem;
+  padding: 0.5rem 1rem 0.5rem 0.6rem;
+  border: 2px solid rgb(var(--hk-pink));
+  border-radius: 1rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-ap-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: rgb(var(--hk-pink));
+  color: #fff;
+  font: 700 0.9rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.lesson-hsk .hsk-ap-t {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.lesson-hsk .hsk-ap-t .hz {
+  font-size: 1.2em;
+}
+.lesson-hsk .hsk-ap .hsk-gexp {
+  margin: 0 0 0.9rem;
+}
+.lesson-hsk .hsk-ap .hsk-gr p {
+  font-size: 1rem;
+}
+.lesson-hsk .hsk-ap .hsk-tw,
+.lesson-hsk .hsk-ap .hsk-aside {
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-ap .hsk-aside[data-tone="note"] {
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-ap .hsk-aside[data-tone="warn"] {
+  background: var(--hk-pink-soft);
+}
+.lesson-hsk .hsk-ap > .hsk-exs {
+  margin: 0.4rem 0 0.9rem;
+}
+
+/* Mục Văn hoá: thẻ mềm màu hồng nhạt */
+.lesson-hsk .hsk-card-culture {
+  padding: 1.15rem 1.3rem 1.25rem;
+  border: 1px solid var(--hk-pink-line);
+  border-radius: 1.4rem;
+  background: var(--hk-pink-soft);
+}
+.lesson-hsk .hsk-card-culture .hsk-h3 {
+  margin-top: 0.2rem;
+}
+.lesson-hsk .hsk-card-culture .hsk-aside,
+.lesson-hsk .hsk-card-culture .hsk-tw {
+  background: rgb(var(--surface));
+}
+@media (max-width: 640px) {
+  .lesson-hsk .hsk-ap,
+  .lesson-hsk .hsk-card-culture {
+    padding: 1rem 1rem 1.05rem;
+    border-radius: 1.2rem;
+  }
+  .lesson-hsk .hsk-ap-t {
+    font-size: 1.05rem;
+  }
+  .lesson-hsk .hsk-ab {
+    font-size: 1.03rem;
+  }
+}
+
+/* ---------- Tab Từ vựng: thẻ lật (mặt trước chữ Hán, mặt sau pinyin · nghĩa · ví dụ) và danh sách ---------- */
+.lesson-hsk .hsk-fc-inner {
+  display: grid;
+  cursor: pointer;
+  border-radius: 1.5rem;
+}
+.lesson-hsk .hsk-fc-face {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 19rem;
+  padding: 1.75rem 1.5rem 2.4rem;
+  border-radius: 1.5rem;
+  text-align: center;
+}
+.lesson-hsk .hsk-fc-front {
+  border: 1px solid var(--hk-line);
+  border-top: 5px solid rgb(var(--hk-pink));
+  background: rgb(var(--surface));
+  box-shadow: 0 10px 24px -14px rgb(var(--brand) / 0.35);
+}
+.lesson-hsk .hsk-fc-back {
+  border: 1px solid var(--hk-line);
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-fc-term {
+  display: block;
+  font: 400 3.4rem/1.55 var(--hk-han);
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-fc-term .hsk-py,
+.lesson-hsk .hsk-fc-term + .hsk-py {
+  font-size: 1.05rem;
+}
+.lesson-hsk .hsk-fc-hint {
+  position: absolute;
+  bottom: 0.75rem;
+  font-size: 0.8125rem;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-fc-b-term {
+  font: 400 2.1rem/1.2 var(--hk-han);
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-fc-b-py {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .hsk-fc-mean {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.lesson-hsk .hsk-fc-mean .hsk-pos,
+.lesson-hsk .hsk-vi-mean .hsk-pos {
+  margin-right: 0.5rem;
+  vertical-align: 0.1em;
+}
+.lesson-hsk .hsk-fc-note,
+.lesson-hsk .hsk-vi-note {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-vtag {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgb(var(--text-muted));
+  background: color-mix(in srgb, rgb(var(--text-muted)) 14%, rgb(var(--surface)));
+}
+.lesson-hsk .hsk-vtag-on {
+  color: var(--hk-deep);
+  background: var(--hk-soft2);
+}
+.lesson-hsk .hsk-vex {
+  width: 100%;
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.9rem 0.65rem;
+  border-left: 4px solid rgb(var(--hk-pink));
+  border-radius: 0.8rem;
+  background: rgb(var(--surface));
+  text-align: left;
+}
+.lesson-hsk .hsk-vex-han {
+  margin: 0;
+  font: 400 1.25rem/1.5 var(--hk-han);
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-vex-han .ruby-line {
+  line-height: 1.4;
+}
+.lesson-hsk .hsk-vex-vi {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hsk-fc-bar {
+  flex: 1;
+  height: 0.375rem;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, rgb(var(--hk-pink)) 14%, rgb(var(--border)));
+}
+.lesson-hsk .hsk-fc-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: rgb(var(--hk-pink));
+  transition: width 0.25s;
+}
+
+.lesson-hsk .hsk-vl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.lesson-hsk .hsk-vi {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid rgb(var(--border));
+  border-top: 3px solid var(--hk-pink-line);
+  border-radius: 1rem;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-vi[data-playing="true"] {
+  border-color: var(--hk-line);
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-vi-term {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.lesson-hsk .hsk-vi-han {
+  margin: 0;
+  font: 400 2rem/1.5 var(--hk-han);
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-vi-audio {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-top: 0.7rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 50%;
+  background: rgb(var(--surface));
+}
+.lesson-hsk .hsk-vi-mean {
+  margin: 0.25rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.lesson-hsk .hsk-vi-note {
+  margin: 0.3rem 0 0;
+}
+.lesson-hsk .hsk-vi .hsk-vex {
+  margin-top: 0.55rem;
+  background: var(--hk-soft);
+}
+@media (max-width: 640px) {
+  .lesson-hsk .hsk-vi {
+    grid-template-columns: 1fr;
+  }
+  .lesson-hsk .hsk-fc-face {
+    min-height: 18rem;
+    padding: 1.4rem 1rem 2.4rem;
+  }
+  .lesson-hsk .hsk-fc-term {
+    font-size: 3rem;
+  }
+}
+
+/* ---------- Pinyin dưới chữ Hán nhúng trong lời giảng (token {{汉字^pīnyīn}} của bài tác giả, xem lib/hskAuthoredDom.ts) ---------- */
+.lesson-hsk .hz-rb {
+  line-height: 1.25;
+}
+.lesson-hsk .hz-rb-nw {
+  white-space: nowrap;
+}
+.lesson-hsk .hz-rb ruby.ruby-han {
+  /* chữ Hán thẳng hàng với chữ Việt cùng dòng (đáy hộp ruby không kéo cả dòng lên); pinyin treo bên dưới */
+  vertical-align: baseline;
+  margin-block: 0 0.2em;
+  padding: 0 0.06em;
+  line-height: 1.2;
+}
+.lesson-hsk .hz-rb ruby.ruby-han > rt {
+  margin-top: 0.12em;
+  font-size: max(0.52em, 10.5px);
+  line-height: 1.1;
+  font-weight: 400;
+  font-style: normal;
+  color: rgb(var(--text-muted));
+}
+.lesson-hsk .hz-rb-fb {
+  font-size: 0.7em;
+  font-weight: 400;
+  color: rgb(var(--text-muted));
+}
+/* Dòng có ruby cần chừa chỗ cho pinyin để dòng dưới không chạm. */
+.lesson-hsk .hsk-ab li:has(.hz-rb),
+.lesson-hsk .hsk-ab p:has(.hz-rb),
+.lesson-hsk .hsk-ab td:has(.hz-rb) {
+  line-height: 2.05;
+}
+/* Tiêu đề điểm ngữ pháp / tiêu đề nhỏ: ô số tròn căn giữa theo cả khối (chữ + pinyin), không lệch theo dòng đầu. */
+.lesson-hsk .hsk-ap-t .hz-rb,
+.lesson-hsk .hsk-h3 .hz-rb {
+  line-height: 1.3;
+}
+.lesson-hsk .hsk-ap-t:has(.hz-rb),
+.lesson-hsk .hsk-h3:has(.hz-rb) {
+  line-height: 1.9;
+}
+
+/* Tên nhóm bài (Bài 1 · 搬进新家 — Dọn về nhà mới): thanh riêng phủ ngang đầu khối bài, màu thương hiệu, chữ trắng. */
+.lesson-hsk .hsk-hero:has(.hsk-unitbar) {
+  padding-top: 0;
+}
+.lesson-hsk .hsk-unitbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin: 0 -1.5rem 1.25rem;
+  padding: 0.7rem 1.5rem;
+  background: rgb(var(--brand));
+  color: #fff;
+}
+.lesson-hsk .hsk-kicker-no {
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.22);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.lesson-hsk .hsk-kicker-zh {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.lesson-hsk .hsk-kicker-vi {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+@media (max-width: 640px) {
+  .lesson-hsk .hsk-unitbar {
+    margin: 0 -1.1rem 1rem;
+    padding: 0.6rem 1.1rem;
+  }
+  .lesson-hsk .hsk-kicker-zh {
+    font-size: 1.25rem;
+  }
+  .lesson-hsk .hsk-kicker-vi {
+    font-size: 1.1rem;
+  }
+}
+
+/* Mục tiêu / Tổng kết đóng mở được: nhãn là nút, mũi tên xoay khi mở. */
+.lesson-hsk details.hsk-note > summary.hsk-note-sum-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.lesson-hsk details.hsk-note > summary.hsk-note-sum-btn::-webkit-details-marker {
+  display: none;
+}
+.lesson-hsk details.hsk-note > summary.hsk-note-sum-btn::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -0.2rem;
+  transition: transform 0.15s ease;
+}
+.lesson-hsk details.hsk-note[open] > summary.hsk-note-sum-btn {
+  margin-bottom: 0.45rem;
+}
+.lesson-hsk details.hsk-note[open] > summary.hsk-note-sum-btn::after {
+  transform: rotate(-135deg);
+  margin-top: 0.15rem;
+}
+.lesson-hsk details.hsk-note > summary.hsk-note-sum-btn:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Audio tổng hợp cả bảng từ mới ở đầu mục Từ mới. */
+.lesson-hsk .hsk-vv-track {
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.9rem 0.8rem;
+  border: 1px solid var(--hk-line);
+  border-radius: 1rem;
+  background: var(--hk-soft);
+}
+.lesson-hsk .hsk-vv-track-t {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hk-deep);
+}
+.lesson-hsk .hsk-vv-track-audio {
+  display: block;
+  width: 100%;
+}
+
+/* Nút nghe câu ví dụ cạnh câu. */
+.lesson-hsk .hsk-vex-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  border: 1px solid var(--hk-line);
+  border-radius: 999px;
+  background: rgb(var(--surface));
+  color: var(--hk-deep);
+  cursor: pointer;
+}
+.lesson-hsk .hsk-vex-play:hover,
+.lesson-hsk .hsk-vex-play-on {
+  background: var(--hk-soft);
+}
+
+/* Thẻ từ đang được đọc trong audio tổng hợp: viền và nền nổi lên. */
+.lesson-hsk .hsk-wc[data-now="true"] {
+  border-color: rgb(var(--brand));
+  background: var(--hk-soft);
+  box-shadow: 0 0 0 3px rgb(var(--brand) / 0.28);
+  transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+
+/* Từ mới được tô màu riêng trong câu ví dụ đi kèm. */
+.lesson-hsk .rp-key {
+  color: rgb(var(--hk-pink-deep));
+  font-weight: 700;
+}
+
+/* Thẻ nhân vật (bài Khởi động): chân dung lớn trong thẻ riêng, lưới 3 cột. */
+.lesson-hsk .char-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0.6rem 0 1rem;
+}
+.lesson-hsk .char-card {
+  position: relative;
+  padding: 1.25rem 1rem 1.15rem;
+  text-align: center;
+  border: 1px solid var(--hk-line);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, var(--hk-soft) 0%, rgb(var(--surface)) 62%);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.05);
+}
+.lesson-hsk #lesson-content .char-card .char-photo {
+  display: block;
+  width: 9.5rem;
+  height: 9.5rem;
+  max-width: none;
+  margin: 0 auto 0.85rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: 50% 8%;
+  border: 4px solid rgb(var(--surface));
+  box-shadow: 0 0 0 3px rgb(var(--brand) / 0.55), 0 10px 22px rgb(0 0 0 / 0.12);
+  background: rgb(var(--surface));
+}
+.lesson-hsk .char-card .char-name {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--hk-deep);
+}
+.lesson-hsk .char-card .char-han {
+  margin: 0.2rem 0 0.55rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: rgb(var(--hk-pink-deep));
+}
+.lesson-hsk .char-card .char-role {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgb(var(--text-muted, 100 100 100));
+}
+@media (max-width: 760px) {
+  .lesson-hsk .char-cards {
+    grid-template-columns: 1fr;
+  }
+  .lesson-hsk #lesson-content .char-card .char-photo {
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
+/* ---------- Đầu bài vuông vức: khối đầu bài, con dấu và khung Mục tiêu / Tổng kết không bo góc ---------- */
+.lesson-hsk .hsk-hero,
+.lesson-hsk .hsk-note {
+  border: 0;
+  border-radius: 0;
+}
+/* Đổ màu cùng một tông xanh Limio, đậm dần từ trên xuống: thanh tên nhóm bài (đậm nhất) → đầu bài → khung Mục tiêu / Tổng kết (nhạt nhất). Không viền. */
+.lesson-hsk .hsk-hero {
+  background: linear-gradient(135deg, color-mix(in srgb, rgb(var(--brand)) 20%, rgb(var(--surface))) 0%, color-mix(in srgb, rgb(var(--brand)) 9%, rgb(var(--surface))) 100%);
+}
+.lesson-hsk .hsk-hero::before {
+  background: radial-gradient(circle at 100% 60%, rgb(var(--brand) / 0.1) 0 120px, transparent 121px);
+}
+.lesson-hsk .hsk-hero::after {
+  color: rgb(var(--brand) / 0.09);
+}
+.lesson-hsk .hsk-note,
+.lesson-hsk .hsk-note-sum {
+  background: color-mix(in srgb, rgb(var(--brand)) 6%, rgb(var(--surface)));
+}
+.lesson-hsk .hsk-seal {
+  border-radius: 0;
+  transform: none;
+  box-shadow: 5px 5px 0 var(--hk-deep);
+}
+
+/* ---------- Thẻ đồng bộ: mọi thẻ của bài HSK vuông góc, không đường viền, đổ nền cùng tông xanh Limio ---------- */
+.lesson-hsk {
+  --hk-card: color-mix(in srgb, rgb(var(--brand)) 6%, rgb(var(--surface)));
+}
+.lesson-hsk :is(.hsk-sn, .hsk-grammar, .hsk-wc, .hsk-pos, .hsk-tab, .hsk-tab-ic, .hsk-scn, .hsk-brief, .hsk-dlg, .hsk-dlg ul > li.hsk-turn, .hsk-pill, .hsk-ex, .hsk-gexp, .hsk-gnote, .hsk-goal, .hsk-step, .hsk-fig img, .hsk-tw, .hsk-aside, .hsk-ap, .hsk-ap-head, .hsk-card-culture, .hsk-fc-inner, .hsk-fc-face, .hsk-vex, .hsk-vi, .hsk-vv-track, .char-card) {
+  border-radius: 0;
+}
+/* Đường viền mảnh thành trong suốt (giữ nguyên kích thước; trạng thái chọn/rê chuột vẫn đổi màu viền như cũ). */
+.lesson-hsk :is(.hsk-grammar, .hsk-wc, .hsk-tab, .hsk-scn, .hsk-dlg, .hsk-tw, .hsk-aside, .hsk-ap, .hsk-vi, .hsk-vv-track, .char-card, .hsk-card-culture, .hsk-goal) {
+  border-color: transparent;
+}
+/* Vạch nhấn giữ lại: thẻ từ (trên), mục tiêu (trái). */
+.lesson-hsk .hsk-wc {
+  border-top-color: var(--hk-pink-line);
+}
+.lesson-hsk .hsk-goal {
+  border-left-color: rgb(var(--brand));
+}
+.lesson-hsk :is(.hsk-wc, .hsk-tab, .hsk-scn, .hsk-dlg, .hsk-tw, .hsk-aside, .hsk-vi, .hsk-goal, .hsk-ex, .hsk-gnote) {
+  background: var(--hk-card);
+}
+/* Thẻ nằm trong khung xanh nhạt (ngữ pháp, ghi chú) thì nền trắng để vẫn tách khỏi khung. */
+.lesson-hsk :is(.hsk-grammar, .hsk-ap) :is(.hsk-ex, .hsk-gnote, .hsk-gexp, .hsk-step, .hsk-aside, .hsk-tw) {
+  background: rgb(var(--surface));
+}
+
+/* ---------- Khung Mục tiêu / Tổng kết có điểm nhấn: vạch dày bên trái, nhãn đặc màu, ý đánh số trong ô vuông ---------- */
+.lesson-hsk .hsk-note {
+  border-left: 6px solid rgb(var(--brand));
+  padding-left: 1.4rem;
+}
+.lesson-hsk .hsk-note-sum {
+  border-left-color: rgb(var(--hk-pink));
+}
+.lesson-hsk .hsk-note-t {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.28rem 0.75rem;
+  background: rgb(var(--brand));
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+.lesson-hsk .hsk-note-sum .hsk-note-t {
+  background: rgb(var(--hk-pink));
+  color: #fff;
+}
+.lesson-hsk .hsk-note-ul {
+  counter-reset: hn;
+  gap: 0.75rem;
+}
+.lesson-hsk .hsk-note-ul > li {
+  counter-increment: hn;
+  padding-left: 2.4rem;
+}
+.lesson-hsk .hsk-note-ul > li::before,
+.lesson-hsk .hsk-note-sum .hsk-note-ul > li::before {
+  content: counter(hn);
+  left: 0;
+  top: 0.28rem;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 0;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.lesson-hsk .hsk-note-ul > li::before {
+  background: rgb(var(--brand));
+}
+.lesson-hsk .hsk-note-sum .hsk-note-ul > li::before {
+  background: rgb(var(--hk-pink));
+}
+
+/* ---------- Hội thoại: bản dịch căn thẳng hàng với lời thoại, có vạch bên trái ---------- */
+/* Cột avatar đủ rộng cho avatar 2,9 rem (trước đây cột 2,25 rem làm avatar tràn vào khe) để lời thoại và bản dịch thẳng hàng giữa các lượt. */
+.lesson-hsk .hsk-dlg ul > li.hsk-turn {
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 0.9rem;
+}
+@media (min-width: 768px) {
+  .lesson-hsk .hsk-dlg ul > li.hsk-turn {
+    grid-template-columns: 3rem minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+}
+/* Bản dịch: vạch xanh nhạt bên trái, chữ nhỏ hơn lời thoại nhưng đậm hơn xám cũ; dòng đầu ngang dòng đầu của lời thoại (bỏ qua dòng tên người nói). */
+.lesson-hsk .hsk-dlg .hsk-dlg-tr {
+  align-self: start;
+  margin-top: 0.15rem;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 3px solid var(--hk-line);
+  color: rgb(var(--text) / 0.78);
+  font-size: 0.98rem;
+  line-height: 1.9;
+}
+@media (min-width: 768px) {
+  .lesson-hsk .hsk-dlg .hsk-dlg-tr {
+    margin-top: 1.55rem;
+  }
+}
+
+/* Bản dịch ẩn (tuỳ chọn Aa): hội thoại còn hai cột, lời thoại dùng hết bề ngang thay vì chừa cột trống bên phải. */
+@media (min-width: 768px) {
+  [data-rd-translation="off"] .lesson-hsk .hsk-dlg ul > li.hsk-turn,
+  [data-rd-translation="tap"] .lesson-hsk .hsk-dlg ul > li.hsk-turn:not(:has([data-rd-shown])) {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+}

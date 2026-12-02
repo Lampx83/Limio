@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { prisma } from "@feedbackme/db";
+import { getQuestionReviewDueCount } from "@feedbackme/core-feedback";
 
 export type MenuBadge = { count: number; tone?: "warn" | "danger" };
 
@@ -11,21 +12,20 @@ export type MenuBadge = { count: number; tone?: "warn" | "danger" };
 const _getStudentMenuBadgesCached = unstable_cache(
   async (userId: string) => {
     const now = new Date();
-    const [pending, overdue] = await Promise.all([
+    const [pending, overdue, questionsDue] = await Promise.all([
       prisma.missionReviewAssignment.count({
         where: { reviewerId: userId, completedAt: null },
       }),
       prisma.missionReviewAssignment.count({
         where: { reviewerId: userId, completedAt: null, dueAt: { lt: now } },
       }),
+      // Ôn lại câu làm sai: số câu đến hạn hôm nay. Chỉ đếm (không nạp thêm) nên rẻ; lỗi thì coi như 0, menu không được hỏng.
+      getQuestionReviewDueCount(userId, now).catch(() => 0),
     ]);
-    if (pending === 0) return {} as Record<string, MenuBadge>;
-    return {
-      "/me/reviews": {
-        count: pending,
-        tone: overdue > 0 ? "danger" : "warn",
-      },
-    } as Record<string, MenuBadge>;
+    const out: Record<string, MenuBadge> = {};
+    if (pending > 0) out["/me/reviews"] = { count: pending, tone: overdue > 0 ? "danger" : "warn" };
+    if (questionsDue > 0) out["/me/on-tap"] = { count: questionsDue, tone: "warn" };
+    return out;
   },
   ["student-menu-badges"],
   { revalidate: 20, tags: ["student-menu-badges"] },

@@ -26,13 +26,17 @@ import { createContentItem, updateContentItem } from "../src/courses/contents";
 import { createLesson, updateLesson } from "../src/courses/lessons";
 import { createQuiz, updateQuiz } from "../src/quizzes/quizzes";
 import { createQuestion, updateQuestion } from "../src/quizzes/questions";
+import { saveNarrationScript } from "../src/narration/db";
+import { scriptHash } from "../src/narration/script";
 
 import {
   MAX_TOC_ITEMS,
   Manifest,
   countSections,
   expandQuestion,
+  lessonContentItems,
   renderLessonBlocks,
+  upsertFeedbackTemplate,
   resolveManifest,
 } from "./import-course";
 
@@ -192,6 +196,38 @@ async function main() {
   }
 
   // ── Bài chưa có trên hệ thống ───────────────────────────────────────────────
+  /** Tạo quiz của bài từ manifest, kèm lỗi tư duy và mẫu phản hồi mà quiz cần. Chỉ thêm, không đụng quiz khác. */
+  const createLessonQuiz = async (lessonId: string): Promise<void> => {
+    if (!spec.quiz) return;
+    const mcIds = new Map<string, string>();
+    for (const m of manifest.misconceptions ?? []) {
+      const row = await prisma.misconception.upsert({
+        where: { code: m.code },
+        update: { name: m.name, description: m.description },
+        create: { code: m.code, name: m.name, description: m.description },
+        select: { id: true },
+      });
+      mcIds.set(m.code, row.id);
+    }
+    for (const t of manifest.feedbackTemplates ?? []) {
+      if (t.misconception && mcIds.has(t.misconception)) await upsertFeedbackTemplate(mcIds.get(t.misconception)!, t.body, t.priority ?? 100);
+    }
+    const { quizId } = await createQuiz(
+      owner.id,
+      { courseId: course.id, lessonId },
+      {
+        title: spec.quiz.title,
+        passThresholdPct: spec.quiz.passThresholdPct,
+        requireConfidence: spec.quiz.requireConfidence,
+        timeLimitSec: spec.quiz.timeLimitSec,
+        maxAttempts: spec.quiz.maxAttempts,
+      },
+    );
+    for (const [qi, q] of spec.quiz.questions.entries()) {
+      await createQuestion(owner.id, quizId, expandQuestion(q, qi, mcIds));
+    }
+  };
+
   // Tạo mới phải xin phép bằng cờ --create: gõ nhầm tên bài mà script lặng lẽ
   // tạo thêm một bài trùng nội dung thì còn tệ hơn là báo lỗi.
   if (lessons.length === 0) {
@@ -213,10 +249,11 @@ async function main() {
       return;
     }
     const orderIndex = Math.max(-1, ...mod.lessons.map((l) => l.orderIndex)) + 1;
-    const blocks = renderLessonBlocks(spec);
+    // Cả khối nhúng (bài slide `/decks/<id>`) lẫn thẻ ghi nhớ, đúng như lúc nhập khoá; trước đây chỉ có khối chữ nên bài slide ra rỗng.
+    const items = lessonContentItems(spec);
     console.log(
       `  + BÀI MỚI trong "${mod.title}" (vị trí ${orderIndex + 1}): ${spec.title}\n` +
-        `    ${blocks.length} khối nội dung · ${spec.quiz?.questions.length ?? 0} câu hỏi`,
+        `    ${items.length} khối nội dung · ${spec.quiz?.questions.length ?? 0} câu hỏi · lời giảng ${spec.lecture?.length ?? 0} đoạn`,
     );
     if (dryRun) {
       console.log("\n[dry-run] Không ghi gì.");
@@ -227,39 +264,11 @@ async function main() {
       description: spec.description,
       orderIndex,
     });
-    for (const [ci, html] of blocks.entries()) {
-      await createContentItem(owner.id, lessonId, {
-        type: "richtext",
-        orderIndex: ci,
-        payload: { html },
-      });
+    for (const [ci, item] of items.entries()) {
+      await createContentItem(owner.id, lessonId, { ...item, orderIndex: ci });
     }
-    if (spec.quiz) {
-      const mcIds = new Map<string, string>();
-      for (const m of manifest.misconceptions ?? []) {
-        const row = await prisma.misconception.upsert({
-          where: { code: m.code },
-          update: { name: m.name, description: m.description },
-          create: { code: m.code, name: m.name, description: m.description },
-          select: { id: true },
-        });
-        mcIds.set(m.code, row.id);
-      }
-      const { quizId } = await createQuiz(
-        owner.id,
-        { courseId: course.id, lessonId },
-        {
-          title: spec.quiz.title,
-          passThresholdPct: spec.quiz.passThresholdPct,
-          requireConfidence: spec.quiz.requireConfidence,
-          timeLimitSec: spec.quiz.timeLimitSec,
-          maxAttempts: spec.quiz.maxAttempts,
-        },
-      );
-      for (const [qi, q] of spec.quiz.questions.entries()) {
-        await createQuestion(owner.id, quizId, expandQuestion(q, qi, mcIds));
-      }
-    }
+    await createLessonQuiz(lessonId);
+    if (spec.lecture) await saveNarrationScript(lessonId, "lecture", spec.lecture);
     console.log(`\n✔ Đã tạo bài "${spec.title}" (${lessonId}).`);
     return;
   }
@@ -433,6 +442,16 @@ async function main() {
       const hasKey = Boolean(
         (existing.extra as { manifestKey?: string } | null)?.manifestKey,
       );
+      // Đánh dấu nháp ra giấy không đổi đề hay đáp án, nên ghi được cả khi quiz đã có lượt làm.
+      const existingExtra = (existing.extra as Record<string, unknown> | null) ?? {};
+      const wantPaper = q.workOnPaper === true;
+      if (wantPaper !== (existingExtra.workOnPaper === true)) {
+        const { workOnPaper: _old, ...restExtra } = existingExtra;
+        console.log(`  ~ ${wantPaper ? "bật" : "tắt"} nháp ra giấy: ${q.prompt.slice(0, 60)}…`);
+        plan.push(async () => {
+          await updateQuestion(owner.id, existing.id, { extra: { ...restExtra, ...(wantPaper ? { workOnPaper: true } : {}) } });
+        });
+      }
       const same =
         (!q.key || hasKey) &&
         questionShape(payload) ===
@@ -457,7 +476,7 @@ async function main() {
           explanation: q.explanation ?? null,
           points: q.points,
           options: (payload.options as unknown[]) ?? undefined,
-          ...(q.key ? { extra: { manifestKey: q.key } } : {}),
+          ...(payload.extra ? { extra: payload.extra as Record<string, unknown> } : {}),
         });
       });
     }
@@ -469,13 +488,27 @@ async function main() {
       }
     }
   } else if (spec.quiz && !quiz) {
-    console.log("  ! manifest có quiz nhưng bài trên hệ thống chưa có — script này không tạo quiz mới");
+    console.log(`  + tạo quiz mới: ${spec.quiz.title} (${spec.quiz.questions.length} câu)`);
+    plan.push(() => createLessonQuiz(lesson.id));
   }
 
   if (plan.length === 0) {
     console.log("\nKhông có gì phải đổi.");
     return;
   }
+  // Lời giảng đổi thì giọng cũ thành "đã cũ": học viên không nghe được bài này cho tới khi tạo giọng lại.
+  if (spec.lecture) {
+    const lecture = spec.lecture;
+    const current = await prisma.lessonNarration.findUnique({
+      where: { lessonId_kind: { lessonId: lesson.id, kind: "lecture" } },
+      select: { scriptHash: true },
+    });
+    if (current?.scriptHash !== scriptHash(lecture)) {
+      console.log(`  ~ lời giảng đổi (${lecture.length} đoạn): phải tạo giọng lại ngay sau khi ghi, trong lúc đó học viên không nghe được bài này`);
+      plan.push(() => saveNarrationScript(lesson.id, "lecture", lecture));
+    }
+  }
+
   if (dryRun) {
     console.log(`\n[dry-run] ${plan.length} thay đổi. Không ghi gì.`);
     return;

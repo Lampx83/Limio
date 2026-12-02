@@ -7,6 +7,7 @@ import {
   canEditCourse,
   canGradeCourse,
   canModerateLiveExam,
+  getPersonalizationReadiness,
   isResearcher,
   isCourseOwner,
 } from "@feedbackme/core-lms";
@@ -14,6 +15,7 @@ import { ArrowLeft, Eye, Presentation } from "lucide-react";
 import { auth } from "@/lib/auth";
 import CourseMetaForm from "./CourseMetaForm";
 import AccessCodesPanel from "./AccessCodesPanel";
+import ProtectedMediaPanel from "./ProtectedMediaPanel";
 import LessonSection from "./LessonSection";
 import ModuleSection from "./ModuleSection";
 import ModuleOverviewList from "./ModuleOverviewList";
@@ -33,6 +35,7 @@ import GamificationTab from "./GamificationTab";
 import InstructorsSection from "./InstructorsSection";
 import SectionsClient from "./SectionsClient";
 import ExportButtons from "./ExportButtons";
+import ActivityLogButton from "./ActivityLogButton";
 import CourseGradeOverview from "../../assignments/CourseGradeOverview";
 
 export const dynamic = "force-dynamic";
@@ -128,6 +131,11 @@ export default async function InstructorCourseEditPage({
     isResearcher(userId),
   ]);
   if (!canAccess) redirect("/instructor/courses");
+  // AC1 tự học cá nhân hoá — bảng "Sẵn sàng" và cờ khoá bán cho cảnh báo lúc Publish. Chỉ người sửa được khoá.
+  const readiness = canEdit ? await getPersonalizationReadiness(userId, course.id) : null;
+  const protectedMediaFiles = course.protectedMedia
+    ? await prisma.protectedMediaFile.count({ where: { courseId: course.id } })
+    : 0;
   // Học viên / Lớp học / Grade / Phân tích chỉ có nghĩa khi khoá đã mở cho
   // người học: khoá nháp chưa có ai ghi danh, chưa có bài nộp hay dữ liệu học
   // tập. Khoá đã lưu trữ (từng publish) vẫn giữ để còn tra lại danh sách và điểm.
@@ -271,6 +279,8 @@ export default async function InstructorCourseEditPage({
             <PublishControls
               courseId={course.id}
               status={course.status}
+              personalizationEnabled={course.personalizationEnabled}
+              forSale={readiness?.forSale ?? false}
             />
           </div>
         </div>
@@ -287,14 +297,14 @@ export default async function InstructorCourseEditPage({
                 còn nguyên. */}
             {presentLessonId && (
               <Link
-                href={`/learn/${course.slug}/lessons/${presentLessonId}?gv=1`}
+                href={course.languageMode ? `/learn/${course.slug}/lessons/${presentLessonId}/day` : `/learn/${course.slug}/lessons/${presentLessonId}?gv=1`}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-soft px-3 py-1 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-100"
                 title="Sử dụng để trình chiếu học liệu này trực tiếp tại lớp"
               >
                 <Presentation className="h-4 w-4" aria-hidden />
-                Chế độ đứng lớp
+                {course.languageMode ? "Chiếu lớp" : "Chế độ đứng lớp"}
               </Link>
             )}
         </div>
@@ -312,7 +322,7 @@ export default async function InstructorCourseEditPage({
       {/* TAB: Tổng quan */}
       {tab === "overview" && (
         <div className="mt-5 space-y-6">
-          {course.personalizationEnabled && untaggedLessonIds.length > 0 && (
+          {canResearch && course.personalizationEnabled && untaggedLessonIds.length > 0 && (
             <div className="banner-warning">
               <span className="text-xl shrink-0" aria-hidden>⚠️</span>
               <div className="flex-1">
@@ -342,6 +352,7 @@ export default async function InstructorCourseEditPage({
           <section>
             <CourseMetaForm
               courseId={course.id}
+              showResearch={canResearch}
               initial={{
                 title: course.title,
                 description: course.description,
@@ -349,10 +360,16 @@ export default async function InstructorCourseEditPage({
                 language: course.language,
                 category: course.category ?? "",
                 priceCents: course.priceCents,
+                originalPriceCents: course.originalPriceCents,
                 currency: course.currency ?? "VND",
                 personalizationEnabled: course.personalizationEnabled,
+                languageMode: course.languageMode,
                 publicAccess: course.publicAccess,
                 enrollMode: course.enrollMode,
+                publisher: course.publisher ?? "",
+                authors: course.authors ?? "",
+                edition: course.edition ?? "",
+                coverUrl: course.coverUrl,
               }}
             />
           </section>
@@ -371,11 +388,23 @@ export default async function InstructorCourseEditPage({
               </section>
             )}
 
+          {isOwner && (
+            <section>
+              <ProtectedMediaPanel
+                courseId={course.id}
+                initialEnabled={course.protectedMedia}
+                initialFiles={protectedMediaFiles}
+              />
+            </section>
+          )}
+
           <section>
             <h2 className="text-base font-semibold">Giảng viên</h2>
             <p className="mb-3 mt-0.5 text-xs text-muted">
-              Đồng giảng viên có toàn quyền sửa nội dung như chủ khóa; chỉ chủ
-              khóa mới thêm/gỡ được.
+              Đồng giảng viên có toàn quyền sửa nội dung như chủ khóa; GV không
+              chỉnh sửa và trợ giảng chỉ dạy. Chỉ chủ khóa mới thêm/gỡ được ở trang này
+              (quản trị tổ chức cũng có quyền ở máy chủ). Gỡ ai cũng có bước chuyển lớp
+              và buổi sắp tới cho người khác.
             </p>
             <InstructorsSection courseId={course.id} isOwner={isOwner} />
           </section>
@@ -446,6 +475,7 @@ export default async function InstructorCourseEditPage({
                       title: m.title,
                     }))}
                     hideUntaggedWarning={!course.personalizationEnabled}
+                    languageMode={course.languageMode}
                     showResearch={canResearch}
                     titleAside={
                       <PreviewAsLearnerButton
@@ -544,6 +574,7 @@ export default async function InstructorCourseEditPage({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {canEdit && <ExportButtons courseId={course.id} kinds={["enrollments"]} />}
+              {canEdit && <ActivityLogButton courseId={course.id} />}
             </div>
           </div>
 
@@ -554,11 +585,21 @@ export default async function InstructorCourseEditPage({
       {/* TAB: Lớp học (invite link) */}
       {tab === "sections" && (
         <div className="mt-8 space-y-6">
-          <div>
-            <h2 className="text-xl font-semibold">Lớp học</h2>
-            <p className="mt-1 text-sm text-muted">
-              Cùng 1 khoá học có thể có nhiều lớp — mỗi lớp có link mời riêng để học viên tự đăng ký.
-            </p>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-semibold">Lớp học</h2>
+              <p className="mt-1 text-sm text-muted">
+                Cùng 1 khoá học có thể có nhiều lớp — mỗi lớp có link mời riêng để học viên tự đăng ký.
+              </p>
+            </div>
+            {canEdit && (
+              <Link
+                href={`/instructor/courses/${course.id}/teams`}
+                className="btn-secondary btn-sm"
+              >
+                Nhóm làm bài tập
+              </Link>
+            )}
           </div>
           <SectionsClient courseId={course.id} showResearch={canResearch} />
         </div>

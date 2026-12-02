@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { canViewExamRound } from "@feedbackme/core-lms";
+import { canViewSession } from "@feedbackme/core-lms";
 import { formatDateTime } from "@/lib/datetime";
+import { apiUrl } from "@/lib/apiUrl";
 import { auth } from "@/lib/auth";
 import ResultsPanel from "../../courses/[id]/exams/[examId]/ResultsPanel";
 
@@ -20,8 +21,10 @@ export const dynamic = "force-dynamic";
  */
 export default async function ExamRunPage({
   params,
+  searchParams,
 }: {
   params: { sessionId: string };
+  searchParams: { slice?: string };
 }) {
   const session = await auth();
   if (!session?.user?.id)
@@ -40,6 +43,7 @@ export default async function ExamRunPage({
           courseId: true,
           durationMin: true,
           kind: true,
+          purpose: true,
           course: { select: { instructors: { where: { userId: session.user.id }, select: { userId: true } } } },
         },
       },
@@ -49,6 +53,7 @@ export default async function ExamRunPage({
       timingMode: true,
       status: true,
       durationOverrideMin: true,
+      surveyPhase: true,
     },
   });
   if (!run) notFound();
@@ -56,7 +61,12 @@ export default async function ExamRunPage({
   // có thể không phải giảng viên của khoá — trước đây họ nhận 404 dù vừa bấm từ
   // chính trang quản lý đợt).
   const isCourseInstructor = (run.exam.course?.instructors.length ?? 0) > 0;
-  if (!isCourseInstructor && !(await canViewExamRound(session.user.id, run.roundId))) notFound();
+  // Buổi đơn (không đợt) quyền theo khoá của đề; ca trong đợt quyền theo đợt.
+  if (
+    !isCourseInstructor &&
+    !(await canViewSession(session.user.id, { roundId: run.roundId, examId: run.exam.id }))
+  )
+    notFound();
 
   // A6.5 — ResultsPanel bên dưới giả định ExamQuestion/ExamAnswer (câu nào
   // lớp sai nhiều, %điểm theo câu...) — vấn đáp AI không có gì trong số đó
@@ -67,10 +77,25 @@ export default async function ExamRunPage({
 
   const durationMin = run.durationOverrideMin ?? run.exam.durationMin;
 
+  // Phiếu Khảo sát: không có điểm để tổng hợp — chỉ đếm lượt và cho xuất câu trả lời
+  // (docs/tieu-chi/de-thi-khao-sat.md AC7).
+  const survey = run.exam.purpose === "survey";
+  const surveyCounts = survey
+    ? await prisma.examAttempt.groupBy({
+        by: ["status"],
+        where: { sessionId: run.id },
+        _count: { _all: true },
+      })
+    : [];
+  const submittedCount = surveyCounts
+    .filter((c) => c.status !== "in_progress")
+    .reduce((n, c) => n + c._count._all, 0);
+  const inProgressCount = surveyCounts.find((c) => c.status === "in_progress")?._count._all ?? 0;
+
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 lg:px-6">
       {/* Quay về đúng nơi đã đi từ đó: kỳ thi chính thức thì về trang quản lý đợt. */}
-      {run.scale === "formal" ? (
+      {run.scale === "formal" && run.roundId ? (
         <Link
           href={`/instructor/exam-rounds/${run.roundId}?tab=results`}
           className="text-sm text-faint hover:underline"
@@ -110,13 +135,52 @@ export default async function ExamRunPage({
         .
       </p>
 
+      {survey ? (
+        <section className="mt-6 rounded border border-default bg-white p-5">
+          <h2 className="text-h4">
+            Phiếu khảo sát
+            {run.surveyPhase === "pre" ? " — lần trước" : run.surveyPhase === "post" ? " — lần sau" : ""}
+          </h2>
+          <p className="mt-1 text-body">
+            <b>{submittedCount}</b> sinh viên đã nộp phiếu · <b>{inProgressCount}</b> đang làm.
+          </p>
+          <p className="mt-1 text-caption text-faint">
+            Phiếu không chấm điểm. Tải câu trả lời ra Excel để phân tích: mỗi lượt nộp một dòng, mỗi câu một cột theo
+            mã câu, kèm sheet “Từ điển câu hỏi”.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              href={apiUrl(`/api/exams/${run.exam.id}/survey-export?sessionId=${run.id}`)}
+              download
+              className="btn-primary"
+            >
+              Xuất câu trả lời (Excel)
+            </a>
+            <a
+              href={apiUrl(`/api/exams/${run.exam.id}/survey-export`)}
+              download
+              className="btn-secondary"
+            >
+              Xuất mọi lần đo của phiếu
+            </a>
+          </div>
+        </section>
+      ) : (
       <div className="mt-6">
         <ResultsPanel
           examId={run.exam.id}
           courseId={run.exam.courseId ?? "none"}
           lockedSessionId={run.id}
+          initialSlice={
+            searchParams.slice === "grading"
+              ? "grading"
+              : searchParams.slice === "items"
+                ? "items"
+                : "students"
+          }
         />
       </div>
+      )}
     </main>
   );
 }

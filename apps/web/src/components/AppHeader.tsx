@@ -1,17 +1,24 @@
+import TournamentCta from "./TournamentCta";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import { auth } from "@/lib/auth";
 import { prisma } from "@feedbackme/db";
-import { isAnyOrgAdmin } from "@feedbackme/core-lms";
+import { hasAnyReportAccess, isAnyOrgAdmin } from "@feedbackme/core-lms";
 import { getRegisterEnabled } from "@/lib/site-settings";
 import UserMenu from "./UserMenu";
+import { getOwnAdminKindsCached } from "@/lib/orgAdminOrgs";
 import StudentMenuTrigger from "./StudentMenuTrigger";
 import NotificationBell from "./NotificationBell";
-import ScanExamQrButton from "./ScanExamQrButton";
+import HeaderCalendar from "./HeaderCalendar";
 import { getUnreadCount, getLastSeenIso, type Role } from "@/lib/notifications";
 import { getActiveRole, switchableRoles } from "@/lib/active-role";
 import { LimeSliceIcon } from "./BrandIcons";
+import type { SpaceBrand } from "@/lib/space/types";
 import HeaderTagline from "./HeaderTagline";
+import { isLearnerRole } from "@/lib/learnerRole";
+import { getT } from "@/lib/i18n/server";
+import LangSwitch from "./LangSwitch";
+import { headers } from "next/headers";
 
 // Header render trên MỌI trang — cache isAnyOrgAdmin 60s/userId để không query
 // OrganizationAdmin mỗi request, cùng cách admin/layout.tsx cache isAdmin.
@@ -21,13 +28,25 @@ const getIsAnyOrgAdminCached = unstable_cache(
   { revalidate: 60, tags: ["user-roles"] },
 );
 
-export default async function AppHeader() {
+// Lối vào "Báo cáo nhà xuất bản" (docs/tieu-chi/bao-cao-nha-xuat-ban.md) — cùng cách cache như trên.
+const getHasReportsCached = unstable_cache(
+  async (userId: string) => hasAnyReportAccess(userId),
+  ["header-has-publisher-reports"],
+  { revalidate: 60, tags: ["user-roles"] },
+);
+
+export default async function AppHeader({ space = null }: { space?: SpaceBrand | null } = {}) {
   const session = await auth();
+  const t = await getT();
   const user = session?.user;
+  // Trang chủ/giới thiệu của space có công tắc ngôn ngữ riêng (?lang=) — không chồng thêm công tắc giao diện lên đó.
+  const showLangSwitch = !/^\/(?:s\/|micro4asia(?:\/|$))/.test(headers().get("x-space-path") ?? "");
   const roles = switchableRoles(user?.roles ?? []);
   const activeRole = getActiveRole(roles);
   // Chỉ cần cho nhánh guest bên dưới — bỏ qua query khi đã đăng nhập.
   const registerEnabled = user ? true : await getRegisterEnabled();
+  // /language/* có menu học viên cho người đã đăng nhập bằng vai học viên (khách chỉ thấy trang giới thiệu).
+  const languagePages = !!user?.id && isLearnerRole(activeRole);
 
   // Fetch avatar separately — JWT session doesn't refresh after upload, so
   // reading from DB on each request keeps the header always fresh. Cheap
@@ -60,35 +79,49 @@ export default async function AppHeader() {
 
   return (
     <header className="border-b border-token bg-[rgb(var(--surface)/0.85)] backdrop-blur supports-[backdrop-filter]:bg-[rgb(var(--surface)/0.7)]">
-      <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6">
+      <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 short:py-1">
         <div className="flex items-center gap-2 shrink-0">
-        <StudentMenuTrigger variant="header" />
+        <StudentMenuTrigger variant="header" languagePages={languagePages} />
+        {space ? (
+          // Trang thuộc một space (trường/dự án): logo của space thay logo Limio, bấm về trang chủ space.
+          <Link
+            href={space.homeHref}
+            aria-label={space.name}
+            className="flex shrink-0 items-center gap-3 rounded bg-white px-2 py-1"
+          >
+            {space.logoUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={space.logoUrl} alt={space.logoAlt} className="h-8 w-auto max-w-[200px] sm:h-10 sm:max-w-none" />
+            )}
+            {space.logoUrl && space.partnerLogoUrl && <span className="h-8 w-px bg-[#B2B2B2] sm:h-10" aria-hidden />}
+            {space.partnerLogoUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={space.partnerLogoUrl} alt={space.partnerLogoAlt} className="h-9 w-auto sm:h-11" />
+            )}
+            {!space.logoUrl && !space.partnerLogoUrl && (
+              <span className="text-xl font-bold tracking-tight">{space.name}</span>
+            )}
+          </Link>
+        ) : (
         <Link href="/" className="group flex items-baseline gap-2 shrink-0">
-          <LimeSliceIcon className="h-11 w-11 shrink-0 self-center transition-transform group-hover:scale-105 group-hover:rotate-12" />
-          <span className="text-3xl font-bold tracking-tight">
+          <LimeSliceIcon className="h-11 w-11 shrink-0 self-center short:h-8 short:w-8 transition-transform group-hover:scale-105 group-hover:rotate-12" />
+          <span className="text-3xl font-bold tracking-tight short:text-2xl">
             Lim<span className="text-pink-500">io</span>
           </span>
           <HeaderTagline activeRole={activeRole} roles={roles} guest={!user} />
         </Link>
+        )}
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Tournament CTA — always visible in header. Instructor đang active
-              role đó thì đưa về khu quản lý tournament của họ thay vì trang
-              tham gia dành cho học viên. */}
-          <Link
-            href={activeRole === "instructor" ? "/instructor/tournaments" : "/tournaments"}
-            className="relative hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm shadow-amber-300/50 transition-all hover:from-amber-500 hover:to-orange-600 hover:shadow-md hover:shadow-amber-300/60 hover:-translate-y-px dark:shadow-amber-900/40"
-          >
-            {/* Live pulse dot */}
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-            </span>
-            🏆 Đấu trường
-          </Link>
+          {/* Nút Đấu trường: ẩn khi đang thi (xem TournamentCta). */}
+          <TournamentCta activeRole={activeRole} />
+          {showLangSwitch && <LangSwitch />}
 
-          {user && activeRole === "learner" && <ScanExamQrButton />}
+          {/* Nút quét QR của học viên đang ẩn (ScanQrButton); bật lại bằng cách render nó ở đây. */}
+          {user && activeRole === "instructor" && <HeaderCalendar />}
+          {/* Nút góp ý do widget Feedback Hub tự vẽ (ẩn tới khi widget sẵn sàng; ẩn ở trang thi theo cấu hình hub). */}
+          {user && <span data-feedbackhub-launcher hidden />}
           {user && (
             <NotificationBell
               initialUnread={notiUnread}
@@ -105,15 +138,18 @@ export default async function AppHeader() {
               activeRole={activeRole}
               isResearcher={(user.roles ?? []).includes("researcher")}
               isOrgAdmin={user.id ? await getIsAnyOrgAdminCached(user.id).catch(() => false) : false}
+              isPlatformAdmin={(user.roles ?? []).includes("admin")}
+              adminKinds={user.id ? await getOwnAdminKindsCached(user.id).catch(() => []) : []}
+              hasReports={user.id ? await getHasReportsCached(user.id).catch(() => false) : false}
             />
           ) : (
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <Link href="/signin" className={registerEnabled ? "btn-ghost btn-sm" : "btn-primary btn-sm"}>
-                Đăng nhập
+              <Link href="/signin" className="btn-primary btn-sm">
+                {t("header.signIn")}
               </Link>
               {registerEnabled && (
-                <Link href="/register" className="btn-primary btn-sm">
-                  Đăng ký
+                <Link href="/register" className="btn-ghost btn-sm">
+                  {t("header.register")}
                 </Link>
               )}
             </div>

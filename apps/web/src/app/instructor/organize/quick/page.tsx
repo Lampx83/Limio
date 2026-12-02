@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { getPlanLimit } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
-import { listExamRuns } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import OrganizeLayout from "../OrganizeLayout";
 import QuickExamForm from "../../exams/quick/QuickExamForm";
@@ -25,38 +25,38 @@ export default async function OrganizeQuickPage({
     orderBy: { updatedAt: "desc" },
   });
 
-  const [papers, runs] = await Promise.all([
-    prisma.exam.findMany({
-      where: {
-        courseId: { in: courses.map((c) => c.id) },
-        status: { not: "archived" },
-        purpose: "assessment",
-        // Vấn đáp AI không phát mã/QR — luồng "mở buổi" riêng nằm ngay trên
-        // trang quản lý đề (xem OralSessionControl), không qua đây nữa.
-        kind: "written",
-        questions: { some: {} },
-      },
-      select: {
-        id: true,
-        title: true,
-        courseId: true,
-        _count: { select: { questions: true } },
-      },
-      orderBy: { updatedAt: "desc" },
-      take: 100,
-    }),
-    listExamRuns(userId, { purpose: "assessment", scale: "simple" }),
-  ]);
+  const papers = await prisma.exam.findMany({
+    where: { ownerContentItemId: null,
+      courseId: { in: courses.map((c) => c.id) },
+      status: { not: "archived" },
+      // Đề Khảo sát cũng mở bằng QR ở đây (docs/tieu-chi/de-thi-khao-sat.md AC5).
+      purpose: { in: ["assessment", "survey"] },
+      // Vấn đáp AI không phát mã/QR — luồng "mở buổi" riêng nằm ngay trên
+      // trang quản lý đề (xem OralSessionControl), không qua đây nữa.
+      kind: "written",
+      questions: { some: {} },
+    },
+    select: {
+      id: true,
+      title: true,
+      courseId: true,
+      purpose: true,
+      passages: { where: { surveyPhase: { not: null } }, select: { id: true }, take: 1 },
+      _count: { select: { questions: true } },
+    },
+    orderBy: { updatedAt: "desc" },
+    take: 100,
+  });
 
   const courseTitleById = new Map(courses.map((c) => [c.id, c.title]));
+  // Ca tạo ở đây chụp trần theo gói của chính người tạo (người đang xem).
+  const planMaxCandidates = await getPlanLimit(userId, "exam.session.max_candidates");
 
   return (
     <OrganizeLayout
       title="Link thi nhanh"
       blurb="Khảo sát, điểm danh, kiểm tra nhanh trên lớp. Chọn đề thi, đặt thời lượng, bấm Mở."
-      runs={runs}
-      historyTitle="Các buổi đã mở"
-      emptyHint="Chưa mở buổi thi nào. Tạo ở phần trên."
+      historyType="quick"
     >
       {courses.length === 0 ? (
         <p className="text-sm">
@@ -68,6 +68,7 @@ export default async function OrganizeQuickPage({
         </p>
       ) : (
         <QuickExamForm
+          planMaxCandidates={planMaxCandidates}
           // Đi từ một đề sang (?examId=): chọn sẵn đề đó nếu nó có trong danh sách.
           initialPaperId={searchParams.examId}
           purpose="assessment"
@@ -79,6 +80,8 @@ export default async function OrganizeQuickPage({
             courseId: p.courseId!,
             courseTitle: courseTitleById.get(p.courseId!) ?? "",
             questionCount: p._count.questions,
+            survey: p.purpose === "survey",
+            hasPhases: p.purpose === "survey" && p.passages.length > 0,
           }))}
         />
       )}

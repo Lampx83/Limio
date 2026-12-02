@@ -1,0 +1,171 @@
+{
+ "unit": 3,
+ "kind": "lb",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta cùng ôn lại bài về những người bạn của mình qua câu chuyện của Sam và Mia tại trại hè. Chúng ta sẽ thực hành thì hiện tại tiếp diễn và phân biệt âm /b/ và /p/ nhé.",
+  "recap": [
+   "Từ vựng: Mô tả ngoại hình (slim, curly hair, big eyes) và tính cách (kind, funny, hard-working).",
+   "Phát âm: Phân biệt âm /b/ (hữu thanh, dây thanh rung) như 'boy' và /p/ (vô thanh, không rung) như 'play'.",
+   "Ngữ pháp: Thì hiện tại tiếp diễn (am/is/are + V-ing) để tả hành động đang xảy ra.",
+   "Cấu trúc: 'What does he/she look like?' (hỏi ngoại hình) và 'What is he/she like?' (hỏi tính cách).",
+   "Từ vựng: Các từ chỉ bộ phận cơ thể (cheek, shoulder, nose) và hoạt động trại hè (swim, play football).",
+   "Ngữ pháp: Sử dụng 'have/has' để mô tả đặc điểm cố định (She has long hair)."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Look at the picture. Sam is ____ in the swimming pool right now.",
+    "options": [
+     "swim",
+     "swims",
+     "swimming",
+     "run"
+    ],
+    "answer": 2,
+    "why": "Câu đang tả hành động xảy ra lúc nói (thì hiện tại tiếp diễn), nên cần chia động từ thêm -ing."
+   },
+   {
+    "type": "mcq",
+    "q": "Mia is very ____ because she always helps her friends.",
+    "options": [
+     "slim",
+     "caring",
+     "shy",
+     "clever"
+    ],
+    "answer": 1,
+    "why": "Từ 'caring' (chu đáo) phù hợp nhất với hành động giúp đỡ bạn bè."
+   },
+   {
+    "type": "tf",
+    "q": "The sentence 'She is run in the field' is correct grammar.",
+    "answer": false,
+    "why": "Câu này sai vì sau 'is' trong thì hiện tại tiếp diễn phải dùng động từ thêm -ing (running), không dùng dạng nguyên thể (run)."
+   },
+   {
+    "type": "fill",
+    "q": "What ____ your best friend look like?",
+    "answers": [
+     "does"
+    ],
+    "why": "Chủ ngữ là 'your best friend' (ngôi thứ 3 số ít), nên câu hỏi dùng trợ động từ 'does'."
+   },
+   {
+    "type": "fill",
+    "q": "Sam has ____ nose and bright brown eyes.",
+    "answers": [
+     "a"
+    ],
+    "why": "Dùng mạo từ 'a' trước danh từ số ít đếm được 'nose' bắt đầu bằng phụ âm."
+   },
+   {
+    "type": "mcq",
+    "q": "Look! Mia ____ a funny picture for the camp.",
+    "options": [
+     "draw",
+     "draws",
+     "is drawing",
+     "read"
+    ],
+    "answer": 2,
+    "why": "Hành động đang diễn ra ngay lúc nói nên dùng thì hiện tại tiếp diễn 'is drawing'."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word describes a person who is always helpful and loving?",
+    "options": [
+     "slim",
+     "shy",
+     "caring",
+     "clever"
+    ],
+    "answer": 2,
+    "why": "Từ 'caring' (chu đáo, biết quan tâm) mô tả người hay giúp đỡ và giàu tình thương."
+   },
+   {
+    "type": "fill",
+    "q": "They ____ playing football at the moment.",
+    "answers": [
+     "are"
+    ],
+    "why": "Chủ ngữ 'They' (số nhiều) đi với 'are' trong thì hiện tại tiếp diễn."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sound is in the word 'big'?",
+    "options": [
+     "/p/",
+     "/b/",
+     "/t/",
+     "/k/"
+    ],
+    "answer": 1,
+    "why": "Từ 'big' bắt đầu bằng âm /b/ (hữu thanh, dây thanh rung), khác với /p/."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "active",
+      "hăng hái, năng động"
+     ],
+     [
+      "slim",
+      "mảnh mai, thanh mảnh"
+     ],
+     [
+      "funny",
+      "hài hước, buồn cười"
+     ],
+     [
+      "kind",
+      "tốt bụng"
+     ],
+     [
+      "/b/",
+      "âm hữu thanh, dây thanh rung"
+     ],
+     [
+      "/p/",
+      "âm vô thanh, không rung"
+     ]
+    ],
+    "why": "Bài tập này giúp bạn ôn lại từ vựng về tính cách và ngoại hình, cũng như cách phát âm /b/ và /p/."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "What does he look like?",
+      "Hỏi về ngoại hình"
+     ],
+     [
+      "What is he like?",
+      "Hỏi về tính cách"
+     ],
+     [
+      "She is swimming.",
+      "Cô ấy đang bơi."
+     ],
+     [
+      "They are playing.",
+      "Họ đang chơi."
+     ]
+    ],
+    "why": "Bài tập này giúp bạn ôn lại cách dùng cấu trúc câu hỏi và thì hiện tại tiếp diễn."
+   }
+  ],
+  "project": {
+   "title": "Hồ sơ người bạn mới của tôi",
+   "task": "Hãy tưởng tượng bạn đang gặp một người bạn mới tại trại hè. Hãy tạo một tấm thiệp nhỏ giới thiệu về người bạn này bằng tiếng Anh. Bạn cần mô tả ngoại hình, tính cách và những gì bạn ấy đang làm lúc này.",
+   "steps": [
+    "Bước 1: Vẽ chân dung người bạn mới của bạn và tô màu cho tóc, mắt.",
+    "Bước 2: Viết 3 câu mô tả ngoại hình (dùng 'has' và từ vựng như 'slim', 'curly hair').",
+    "Bước 3: Viết 3 câu mô tả tính cách và hành động đang diễn ra (dùng 'is' + V-ing và tính từ như 'kind', 'active').",
+    "Bước 4: Trang trí tấm thiệp và trình bày trước lớp."
+   ],
+   "model": "This is my new friend, Linh. She has long black hair and a round face. She is very kind and creative. Right now, she is drawing a picture."
+  }
+ },
+ "unresolved": []
+}

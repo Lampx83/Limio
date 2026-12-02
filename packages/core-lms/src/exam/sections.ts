@@ -19,6 +19,8 @@ import { z } from "zod";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { assertCanEditExam } from "../courses/authz";
 import { ExamError } from "./types";
+import { ScoreBandsInput } from "./section-results";
+import { examHasSectionWeights } from "./weighted-score";
 
 // ============================================================================
 // Pool filter schema + sampler
@@ -71,6 +73,14 @@ export const PoolFilter = z.object({
    * and `cognitiveLevel` are ignored. Total must equal `count`.
    */
   buckets: z.array(PoolBucket).optional(),
+  /**
+   * Bù phần thiếu giữa các bucket: bucket nào không đủ câu thì phần thiếu được
+   * lấy thêm từ các bucket còn câu dư (chia đều, lần lượt từng câu), để đề vẫn
+   * đủ `count` khi ngân hàng còn đủ. Chỉ nên bật khi các bucket là phép chia đều
+   * tự động (màn "Chọn nhanh"); ma trận đề / wizard có hạn mức từng ô là yêu cầu
+   * cố định nên để tắt (thiếu ô nào báo ô đó).
+   */
+  spillShortfall: z.boolean().optional(),
   /** Question type filter. */
   type: z.array(z.string()).optional(),
   /** Per-item point override (else inherit from question). */
@@ -127,12 +137,23 @@ export async function pickPoolQuestions(
    * throw `section_pool_empty` / `section_pool_underfilled` để học viên không
    * nhận đề thiếu câu.
    */
-  opts: { tolerant?: boolean } = {},
+  opts: {
+    tolerant?: boolean;
+    /**
+     * Câu ngân hàng đã có trong đề — loại khỏi vòng bốc để thêm nhiều lần không
+     * ra trùng. Chỉ đường soạn đề (xem trước / chốt) truyền; lúc học viên làm
+     * bài không truyền, nên không loại gì.
+     */
+    excludeIds?: readonly string[];
+  } = {},
 ): Promise<string[]> {
   const tolerant = opts.tolerant ?? false;
   const baseWhere: Prisma.BankQuestionWhereInput = {
     bankId: { in: filter.bankIds },
     status: "published",
+    ...(opts.excludeIds && opts.excludeIds.length > 0
+      ? { id: { notIn: [...opts.excludeIds] } }
+      : {}),
     ...(filter.type && filter.type.length > 0
       ? { type: { in: filter.type as never } }
       : {}),
@@ -146,6 +167,9 @@ export async function pickPoolQuestions(
   // gets section_pool_underfilled at the end if total fell below count.
   if (filter.buckets && filter.buckets.length > 0) {
     const picked: string[] = [];
+    // Câu còn dư của từng bucket sau khi đã lấy đủ hạn mức (đã xáo theo seed),
+    // dùng cho bước bù khi `spillShortfall`.
+    const spare: string[][] = [];
     for (const [i, bucket] of filter.buckets.entries()) {
       const where: Prisma.BankQuestionWhereInput = {
         ...baseWhere,
@@ -163,6 +187,26 @@ export async function pickPoolQuestions(
       );
       const shuffled = shuffle(ids.map((q) => q.id), rng);
       picked.push(...shuffled.slice(0, bucket.count));
+      spare.push(shuffled.slice(bucket.count));
+    }
+    if (filter.spillShortfall && picked.length < filter.count) {
+      // Bù lần lượt từng câu theo vòng tròn qua các bucket còn dư, nên phần thiếu
+      // chia đều chứ không dồn hết vào bucket đứng đầu. Bỏ qua câu đã được chọn
+      // (bucket có thể chồng nhau nếu không khoanh theo chủ đề).
+      const taken = new Set(picked);
+      let progressed = true;
+      while (picked.length < filter.count && progressed) {
+        progressed = false;
+        for (const pool of spare) {
+          if (picked.length >= filter.count) break;
+          let next = pool.shift();
+          while (next !== undefined && taken.has(next)) next = pool.shift();
+          if (next === undefined) continue;
+          taken.add(next);
+          picked.push(next);
+          progressed = true;
+        }
+      }
     }
     if (tolerant) return picked;
     if (picked.length === 0) throw new ExamError("section_pool_empty");
@@ -249,6 +293,11 @@ export const CreateSectionInput = z.object({
   selectionMode: SelectionMode.optional(),
   resolutionMode: ResolutionMode.optional(),
   poolFilter: PoolFilter.optional(),
+  // LANG G5a — chỉ có nghĩa khi đề là thi thử. null = bỏ giờ / bỏ nhãn.
+  durationMin: z.number().int().min(1).max(240).nullable().optional(),
+  languageSkill: z.enum(["listening", "speaking", "reading", "writing"]).nullable().optional(),
+  // LANG G5d — bảng quy đổi điểm thô → nhãn ước lượng; null/[] = bỏ bảng.
+  scoreBands: ScoreBandsInput.nullable().optional(),
 });
 
 async function assertExamEditable(
@@ -265,6 +314,18 @@ async function assertExamEditable(
   return exam;
 }
 
+/**
+ * Đề đã đặt trọng số thì không thêm/xoá Phần: tổng trọng số sẽ lệch âm thầm và
+ * điểm các bài sau không cùng cách tính với bài trước. Bỏ trọng số rồi sửa.
+ */
+async function assertNoSectionWeights(examId: string, db: PrismaClient): Promise<void> {
+  if (await examHasSectionWeights(examId, db))
+    throw new ExamError("validation_failed", {
+      reason: "section_weights_set",
+      message: "Đề đang có trọng số theo phần. Bỏ trọng số trước khi thêm hoặc xoá phần.",
+    });
+}
+
 export async function createSection(
   actorUserId: string,
   examId: string,
@@ -272,6 +333,7 @@ export async function createSection(
   db: PrismaClient = prisma,
 ): Promise<{ id: string }> {
   await assertExamEditable(actorUserId, examId, db);
+  await assertNoSectionWeights(examId, db);
   const parsed = CreateSectionInput.safeParse(rawInput);
   if (!parsed.success)
     throw new ExamError("validation_failed", parsed.error.flatten());
@@ -291,6 +353,8 @@ export async function createSection(
       selectionMode: d.selectionMode ?? "fixed",
       resolutionMode: d.resolutionMode ?? "per_attempt",
       poolFilter: (d.poolFilter ?? undefined) as Prisma.InputJsonValue | undefined,
+      durationMin: d.durationMin ?? null,
+      languageSkill: d.languageSkill ?? null,
     },
     select: { id: true },
   });
@@ -305,6 +369,12 @@ export interface SectionListItem {
   resolutionMode: "per_attempt" | "per_publish";
   poolFilter: PoolFilterT | null;
   itemCount: number;
+  /** LANG G5a — chỉ có nghĩa khi đề là thi thử. */
+  durationMin: number | null;
+  languageSkill: "listening" | "speaking" | "reading" | "writing" | null;
+  scoreBands: { from: number; to: number; label: string }[] | null;
+  /** Trọng số (%) trong điểm của bài; null = chưa đặt. */
+  weight: number | null;
 }
 
 export async function listSections(
@@ -323,6 +393,10 @@ export async function listSections(
       selectionMode: true,
       resolutionMode: true,
       poolFilter: true,
+      durationMin: true,
+      languageSkill: true,
+      scoreBands: true,
+      weight: true,
       _count: { select: { items: true } },
     },
   });
@@ -334,6 +408,10 @@ export async function listSections(
     resolutionMode: r.resolutionMode,
     poolFilter: (r.poolFilter ?? null) as PoolFilterT | null,
     itemCount: r._count.items,
+    durationMin: r.durationMin,
+    languageSkill: r.languageSkill,
+    scoreBands: Array.isArray(r.scoreBands) ? (r.scoreBands as unknown as { from: number; to: number; label: string }[]) : null,
+    weight: r.weight,
   }));
 }
 
@@ -345,7 +423,7 @@ export async function updateSection(
 ): Promise<void> {
   const s = await db.examSection.findUnique({
     where: { id: sectionId },
-    select: { id: true, exam: { select: { courseId: true, createdById: true } } },
+    select: { id: true, examId: true, exam: { select: { courseId: true, createdById: true } } },
   });
   if (!s) throw new ExamError("section_not_found");
   await assertCanEditExam(actorUserId, s.exam, db);
@@ -359,7 +437,18 @@ export async function updateSection(
   if (d.resolutionMode !== undefined) data.resolutionMode = d.resolutionMode;
   if (d.poolFilter !== undefined)
     data.poolFilter = d.poolFilter as Prisma.InputJsonValue;
+  if (d.durationMin !== undefined) data.durationMin = d.durationMin;
+  if (d.languageSkill !== undefined) data.languageSkill = d.languageSkill;
+  if (d.scoreBands !== undefined) {
+    data.scoreBands = d.scoreBands && d.scoreBands.length > 0 ? (d.scoreBands as Prisma.InputJsonValue) : Prisma.JsonNull;
+  }
   if (Object.keys(data).length === 0) return;
+  // Giờ phần đã có người thi thì không đổi được: đổi giữa chừng làm các lượt
+  // thi không cùng điều kiện (cùng nguyên tắc với durationMin của đề).
+  if ("durationMin" in data) {
+    const used = await db.examAttempt.count({ where: { examId: s.examId } });
+    if (used > 0) throw new ExamError("exam_has_attempts", { fields: ["durationMin"] });
+  }
   await db.examSection.update({ where: { id: sectionId }, data });
 }
 
@@ -370,10 +459,11 @@ export async function deleteSection(
 ): Promise<void> {
   const s = await db.examSection.findUnique({
     where: { id: sectionId },
-    select: { id: true, orderIndex: true, exam: { select: { courseId: true, createdById: true } } },
+    select: { id: true, examId: true, orderIndex: true, exam: { select: { courseId: true, createdById: true } } },
   });
   if (!s) throw new ExamError("section_not_found");
   await assertCanEditExam(actorUserId, s.exam, db);
+  await assertNoSectionWeights(s.examId, db);
   if (s.orderIndex === 0) {
     // Default "Main" section. Allow but warn — UI should confirm.
   }

@@ -37,11 +37,17 @@ export type TemplateKey =
   | "instructor.application_approved"
   | "instructor.application_rejected"
   | "course.access_expiring"
+  | "order.confirmation"
+  | "plan.purchase_confirmation"
+  | "plan.expiring"
+  | "course.activated"
   | "exam.grade_published"
   | "exam.deadline_reminder"
   | "gamification.level_up"
   | "gamification.badge_earned"
-  | "notification.weekly_digest";
+  | "notification.weekly_digest"
+  | "class.meeting_summary"
+  | "class.student_note";
 
 export type RenderedTemplate = {
   subject: string;
@@ -64,11 +70,14 @@ export type SendTemplatedEmailInput = {
 Handlebars.registerHelper("helperMissing", () => "");
 const compileCache = new Map<string, HandlebarsTemplateDelegate>();
 
-function compile(source: string): HandlebarsTemplateDelegate {
-  let fn = compileCache.get(source);
+const compilePlainCache = new Map<string, HandlebarsTemplateDelegate>();
+
+function compile(source: string, noEscape = false): HandlebarsTemplateDelegate {
+  const cache = noEscape ? compilePlainCache : compileCache;
+  let fn = cache.get(source);
   if (!fn) {
-    fn = Handlebars.compile(source, { noEscape: false });
-    compileCache.set(source, fn);
+    fn = Handlebars.compile(source, { noEscape });
+    cache.set(source, fn);
   }
   return fn;
 }
@@ -89,6 +98,24 @@ export function renderField(template: string, vars: Record<string, string>): str
   } catch {
     return template;
   }
+}
+
+/**
+ * Render cho phần KHÔNG phải HTML (bản text, subject). Không escape: nếu escape
+ * thì `?token=abc` thành `?token&#x3D;abc` — link trong bản text hỏng, subject
+ * hiện "&amp;" nguyên văn. Biến chèn vào HTML vẫn đi qua renderField (có escape).
+ * Subject bỏ xuống dòng để biến người dùng không chèn được header.
+ */
+export function renderPlain(template: string, vars: Record<string, string>): string {
+  try {
+    return compile(template, true)(vars);
+  } catch {
+    return template;
+  }
+}
+
+function renderSubject(template: string, vars: Record<string, string>): string {
+  return renderPlain(template, vars).replace(/[\r\n]+/g, " ").trim();
 }
 
 // ---------------------------------------------------------------------------
@@ -179,6 +206,65 @@ const FALLBACKS: Record<string, { subject: string; bodyHtml: string; bodyText: s
     bodyHtml: `<p>Xin chào {{learnerName}},</p><p>Quyền truy cập khóa <strong>{{courseTitle}}</strong> của bạn sẽ hết hạn vào <strong>{{expiresAtDate}}</strong>. Gia hạn sớm để không bị gián đoạn việc học.</p>`,
     bodyText: `Xin chào {{learnerName}},\n\nQuyền truy cập khóa {{courseTitle}} của bạn sẽ hết hạn vào {{expiresAtDate}}. Gia hạn sớm để không bị gián đoạn việc học.`,
   },
+  "order.confirmation": {
+    subject: "Limio xác nhận đơn hàng {{orderCode}}",
+    bodyHtml: `<h1>Cảm ơn bạn đã mua khoá học!</h1>
+<p>Xin chào <strong>{{learnerName}}</strong>,</p>
+<p>Limio đã nhận được thanh toán của bạn và mở quyền học ngay. Cảm ơn bạn đã tin tưởng Limio.</p>
+<table class="facts">
+  <tr><td>Mã đơn hàng</td><td>{{orderCode}}</td></tr>
+  <tr><td>Nội dung</td><td>{{itemTitle}}</td></tr>
+  <tr><td>Số tiền</td><td>{{amountText}}</td></tr>
+  <tr><td>Hình thức</td><td>{{methodLabel}}</td></tr>
+  <tr><td>Thời điểm</td><td>{{paidAtText}}</td></tr>
+  <tr><td>Hạn sử dụng</td><td>{{accessText}}</td></tr>
+</table>
+<a class="button" href="{{actionUrl}}">{{actionLabel}}</a>
+<div class="linkbox">{{actionUrl}}</div>
+<p class="small">Hãy giữ email này làm biên nhận. Cần hỗ trợ về đơn hàng, bạn chỉ cần trả lời thư này và nêu mã đơn hàng.</p>`,
+    bodyText: `Xin chào {{learnerName}},\n\nLimio đã nhận được thanh toán của bạn và mở quyền học ngay. Cảm ơn bạn!\n\nMã đơn hàng: {{orderCode}}\nNội dung: {{itemTitle}}\nSố tiền: {{amountText}}\nHình thức: {{methodLabel}}\nThời điểm: {{paidAtText}}\nHạn sử dụng: {{accessText}}\n\n{{actionLabel}}: {{actionUrl}}\n\nHãy giữ email này làm biên nhận. Cần hỗ trợ, bạn chỉ cần trả lời thư này và nêu mã đơn hàng.`,
+  },
+  "plan.purchase_confirmation": {
+    subject: "Limio đã nhận thanh toán gói {{planName}}",
+    bodyHtml: `<h1>Cảm ơn thầy/cô đã nâng cấp gói!</h1>
+<p>Limio đã nhận được thanh toán và mở gói <strong>{{planName}}</strong> cho tài khoản của thầy/cô.</p>
+<table class="facts">
+  <tr><td>Gói</td><td>{{planName}}</td></tr>
+  <tr><td>Thời hạn</td><td>{{periodLabel}}</td></tr>
+  <tr><td>Số tiền</td><td>{{amount}}</td></tr>
+{{#if extendedUntil}}  <tr><td>Gia hạn đến</td><td>{{extendedUntil}}</td></tr>
+{{else}}  <tr><td>Bắt đầu</td><td>{{startsAt}}</td></tr>
+  <tr><td>Dùng đến</td><td>{{endsAt}}</td></tr>
+{{/if}}</table>
+<a class="button" href="{{actionUrl}}">Xem gói của tôi</a>
+<div class="linkbox">{{actionUrl}}</div>
+<p class="small">Hãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.</p>`,
+    bodyText: `Limio đã nhận được thanh toán và mở gói {{planName}} cho tài khoản của thầy/cô.\n\nGói: {{planName}}\nThời hạn: {{periodLabel}}\nSố tiền: {{amount}}\n{{#if extendedUntil}}Gia hạn đến: {{extendedUntil}}{{else}}Bắt đầu: {{startsAt}}\nDùng đến: {{endsAt}}{{/if}}\n\nXem gói của tôi: {{actionUrl}}\n\nHãy giữ email này làm biên nhận. Cần hỗ trợ, thầy/cô chỉ cần trả lời thư này.`,
+  },
+  "plan.expiring": {
+    subject: "{{#if headline}}{{headline}}{{else}}Gói tài khoản Limio sắp hết hạn{{/if}}",
+    bodyHtml: `<h1>{{#if headline}}{{headline}}{{else}}Gói tài khoản Limio sắp hết hạn{{/if}}</h1>
+<p>Gói <strong>{{planName}}</strong>{{#if orgName}} của tổ chức <strong>{{orgName}}</strong>{{/if}} trên Limio còn <strong>{{daysLeft}} ngày</strong>, dùng được đến hết ngày {{endsAt}}.</p>
+<p>{{renewText}}</p>
+{{#if actionUrl}}<a class="button" href="{{actionUrl}}">Mở trang Gói tài khoản</a>
+<div class="linkbox">{{actionUrl}}</div>{{/if}}
+<p class="small">Hết hạn, tài khoản trở về gói Miễn phí; nội dung đã tạo vẫn được giữ nguyên.</p>`,
+    bodyText: `Gói {{planName}}{{#if orgName}} của tổ chức {{orgName}}{{/if}} trên Limio còn {{daysLeft}} ngày, dùng được đến hết ngày {{endsAt}}.\n\n{{renewText}}\n{{#if actionUrl}}\nMở trang Gói tài khoản: {{actionUrl}}\n{{/if}}\nHết hạn, tài khoản trở về gói Miễn phí; nội dung đã tạo vẫn được giữ nguyên.`,
+  },
+  "course.activated": {
+    subject: "Đã kích hoạt: {{itemTitle}}",
+    bodyHtml: `<h1>Kích hoạt thành công!</h1>
+<p>Xin chào <strong>{{learnerName}}</strong>,</p>
+<p>Mã kích hoạt của bạn đã được áp dụng. Quyền học đã sẵn sàng.</p>
+<table class="facts">
+  <tr><td>Nội dung</td><td>{{itemTitle}}</td></tr>
+  <tr><td>Hạn sử dụng</td><td>{{accessText}}</td></tr>
+</table>
+<a class="button" href="{{actionUrl}}">{{actionLabel}}</a>
+<div class="linkbox">{{actionUrl}}</div>
+<p class="small">Vì lý do an toàn, email này không in lại mã kích hoạt.</p>`,
+    bodyText: `Xin chào {{learnerName}},\n\nMã kích hoạt của bạn đã được áp dụng. Quyền học đã sẵn sàng.\n\nNội dung: {{itemTitle}}\nHạn sử dụng: {{accessText}}\n\n{{actionLabel}}: {{actionUrl}}\n\nVì lý do an toàn, email này không in lại mã kích hoạt.`,
+  },
   "course.welcome": {
     subject: "Chào mừng bạn đến với {{courseTitle}}!",
     bodyHtml: `<p>Xin chào {{learnerName}},</p><p>Chào mừng bạn đến với khoá học <strong>{{courseTitle}}</strong> trên Limio.vn!</p><p>Bắt đầu học: <a href="{{courseUrl}}">{{courseUrl}}</a></p>`,
@@ -214,6 +300,16 @@ const FALLBACKS: Record<string, { subject: string; bodyHtml: string; bodyText: s
     bodyHtml: `<p>Xin chào {{learnerName}},</p><p>Bạn vừa nhận được huy hiệu <strong>{{badgeName}}</strong>!</p><p>{{badgeDescription}}</p><p>Xem huy hiệu: <a href="{{badgesUrl}}">{{badgesUrl}}</a></p>`,
     bodyText: `Xin chào {{learnerName}},\n\nBạn vừa nhận huy hiệu: {{badgeName}}\n{{badgeDescription}}\n\nXem tại: {{badgesUrl}}`,
   },
+  "class.meeting_summary": {
+    subject: "Tổng kết buổi học: {{meetingLabel}} — {{courseTitle}}",
+    bodyHtml: `<p>Chào {{learnerName}},</p><p>Tổng kết buổi <strong>{{meetingLabel}}</strong> ({{meetingDate}}), lớp {{sectionName}}.</p>{{{makeupHtml}}}{{#if learnedHtml}}<p><strong>Hôm nay học</strong></p>{{{learnedHtml}}}{{/if}}{{#if vocabHtml}}<p><strong>Từ vựng cần ôn</strong></p>{{{vocabHtml}}}{{/if}}{{#if homeworkHtml}}<p><strong>Bài tập về nhà</strong></p>{{{homeworkHtml}}}{{/if}}<p>{{nextText}}</p><p><a href="{{appUrl}}">Xem lại trong Limio</a></p><p><small><a href="{{unsubscribeUrl}}">Không nhận email này nữa</a> (vẫn xem được trong ứng dụng)</small></p>`,
+    bodyText: `Chào {{learnerName}},\n\nTổng kết buổi {{meetingLabel}} ({{meetingDate}}), lớp {{sectionName}}.\n{{makeupText}}\n{{#if learnedText}}\nHôm nay học:\n{{learnedText}}\n{{/if}}{{#if vocabText}}\nTừ vựng cần ôn:\n{{vocabText}}\n{{/if}}{{#if homeworkText}}\nBài tập về nhà:\n{{homeworkText}}\n{{/if}}\n{{nextText}}\n\nXem lại: {{appUrl}}\nKhông nhận email này nữa: {{unsubscribeUrl}}`,
+  },
+  "class.student_note": {
+    subject: "{{correctionLabel}}Nhận xét buổi học: {{meetingLabel}} — {{courseTitle}}",
+    bodyHtml: `<p>Chào {{learnerName}},</p><p>Nhận xét của thầy/cô sau buổi <strong>{{meetingLabel}}</strong> ({{meetingDate}}), lớp {{sectionName}}:</p>{{{noteHtml}}}<p><a href="{{appUrl}}">Xem lại trong Limio</a></p><p><small><a href="{{unsubscribeUrl}}">Không nhận email này nữa</a> (vẫn xem được trong ứng dụng)</small></p>`,
+    bodyText: `Chào {{learnerName}},\n\nNhận xét của thầy/cô sau buổi {{meetingLabel}} ({{meetingDate}}), lớp {{sectionName}}:\n\n{{noteText}}\n\nXem lại: {{appUrl}}\nKhông nhận email này nữa: {{unsubscribeUrl}}`,
+  },
   "notification.weekly_digest": {
     subject: "Tóm tắt tuần qua trên Limio.vn",
     bodyHtml: `<p>Xin chào {{learnerName}},</p><p>Tuần này bạn đã hoàn thành <strong>{{lessonsCompleted}}</strong> bài học, làm <strong>{{quizzesTaken}}</strong> quiz, kiếm <strong>{{xpEarned}} XP</strong> và duy trì streak <strong>{{streakDays}} ngày</strong>.</p><p><a href="{{dashboardUrl}}">Vào học ngay</a></p>`,
@@ -235,8 +331,8 @@ export async function renderTemplate(input: {
 
   if (loaded) {
     const inner = renderField(loaded.bodyHtml, vars);
-    const text = loaded.bodyText ? renderField(loaded.bodyText, vars) : stripHtml(inner);
-    const subject = renderField(loaded.subject, vars);
+    const text = loaded.bodyText ? renderPlain(loaded.bodyText, vars) : stripHtml(inner);
+    const subject = renderSubject(loaded.subject, vars);
     return { subject, html: frame(inner, subject, text), text, source: loaded.source };
   }
 
@@ -246,8 +342,8 @@ export async function renderTemplate(input: {
       `No template found for key=${input.key} (no DB row + no hard-coded fallback)`,
     );
   }
-  const subject = renderField(fb.subject, vars);
-  const text = renderField(fb.bodyText, vars);
+  const subject = renderSubject(fb.subject, vars);
+  const text = renderPlain(fb.bodyText, vars);
   return {
     subject,
     html: frame(renderField(fb.bodyHtml, vars), subject, text),

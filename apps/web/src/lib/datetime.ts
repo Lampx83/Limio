@@ -18,7 +18,7 @@ export const APP_LOCALE = "vi-VN";
 
 type DateInput = Date | string | number;
 
-function resolveTimeZone(): string {
+export function resolveTimeZone(): string {
   // Single switch point: return a per-user tz here to go multi-timezone later.
   return APP_TIMEZONE;
 }
@@ -75,6 +75,16 @@ export function formatVN(v: DateInput, opts: Intl.DateTimeFormatOptions): string
     ...opts,
     timeZone: resolveTimeZone(),
   }).format(toDate(v));
+}
+
+/** Giờ trong ngày (0–23) theo múi giờ ứng dụng — không phụ thuộc múi giờ của máy chủ/trình duyệt. */
+export function hourVN(v: DateInput = new Date()): number {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    hourCycle: "h23",
+    timeZone: resolveTimeZone(),
+  }).formatToParts(toDate(v));
+  return Number(parts.find((p) => p.type === "hour")?.value ?? 0) % 24;
 }
 
 const RELATIVE_UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [

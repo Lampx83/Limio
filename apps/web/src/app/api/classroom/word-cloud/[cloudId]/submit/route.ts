@@ -3,6 +3,7 @@ import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import { publish } from "@/lib/realtime/publisher";
 import { rateLimit } from "@/lib/realtime/rateLimit";
+import { ACTIVITY_HARD_CAP, activityCap } from "@/lib/planLimit";
 
 export const runtime = "nodejs";
 
@@ -59,8 +60,8 @@ export async function POST(
     const { text } = body;
 
     const wordCloud = await prisma.wordCloud.findUnique({
-      where: { id: params.cloudId },
-      select: { id: true },
+      where: { id: params.cloudId, deletedAt: null },
+      select: { id: true, maxResponses: true },
     });
 
     if (!wordCloud) {
@@ -71,11 +72,8 @@ export async function POST(
       where: { cloudId: params.cloudId },
     });
 
-    if (submissionCount >= 500) {
-      return Response.json(
-        { error: "Word cloud has reached maximum submissions (500)" },
-        { status: 400 }
-      );
+    if (submissionCount >= activityCap(wordCloud.maxResponses, ACTIVITY_HARD_CAP.wordCloud)) {
+      return Response.json({ error: "activity_full" }, { status: 400 });
     }
 
     const submission = await prisma.wordCloudSubmission.create({

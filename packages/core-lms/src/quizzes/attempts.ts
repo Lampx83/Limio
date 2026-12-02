@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
@@ -18,7 +19,7 @@ import { effectiveQuizSchedule } from "../courses/sectionDeadlines";
  * isn't given away" — instructor's UI still grades against the canonical
  * orderIndex sequence (stored option.orderIndex doesn't change).
  */
-function seededShuffleOrdering<T>(arr: readonly T[], seed: string): T[] {
+export function seededShuffleOrdering<T>(arr: readonly T[], seed: string): T[] {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) {
     h ^= seed.charCodeAt(i);
@@ -69,6 +70,8 @@ export const SubmitAnswerInput = z.object({
     z.string(),
     z.number(),
     z.array(MatchPair),
+    // drag_drop_fill: { tokens: { [blankIndex]: optionId | null } } — xem DragDropFillRenderer ở QuizPlayer và grading.ts.
+    z.object({ tokens: z.record(z.string(), z.string().nullable()) }),
   ]),
   confidence: z.number().int().min(1).max(5).optional(),
   /**
@@ -249,8 +252,31 @@ export async function submitAnswer(
 
   const prior = await db.answerResponse.findUnique({
     where: { attemptId_questionId: { attemptId, questionId: parsed.data.questionId } },
-    select: { revisionCount: true },
+    select: { revisionCount: true, response: true, confidence: true, latencyMs: true },
   });
+
+  // Gửi lại đúng đáp án đã có (cùng nội dung, cùng độ tự tin) không phải một lần sửa.
+  //
+  // Máy khách lưu ngay khi người học chọn, rồi lúc nộp bài gửi lại một lượt để chốt
+  // thời gian riêng của từng câu (`latencyMs`). Nếu lượt gửi lại đó cũng bị tính là
+  // một lần sửa thì cột "Số lần sửa đáp án" của dữ liệu nghiên cứu sai trên MỌI câu,
+  // và mỗi câu có thêm một sự kiện trả lời không ứng với việc nào người học làm.
+  // Nên: giữ nguyên đáp án, thời điểm trả lời, số lần sửa; không phát sự kiện; chỉ
+  // cập nhật thời gian riêng của câu, và chỉ khi số mới lớn hơn (nó cộng dồn nên
+  // không bao giờ giảm — số nhỏ hơn là gói tin đến muộn).
+  if (
+    prior &&
+    isDeepStrictEqual(prior.response, parsed.data.response) &&
+    (prior.confidence ?? null) === (parsed.data.confidence ?? null)
+  ) {
+    if (latencyMs !== null && (prior.latencyMs === null || latencyMs > prior.latencyMs)) {
+      await db.answerResponse.update({
+        where: { attemptId_questionId: { attemptId, questionId: parsed.data.questionId } },
+        data: { latencyMs },
+      });
+    }
+    return;
+  }
 
   // Grade now (so isCorrect is stored), but final score computed at submit-time.
   const fullQuestion = await db.quizQuestion.findUniqueOrThrow({
@@ -543,7 +569,7 @@ export async function getAttemptForLearner(
  *
  * Chỉ gọi sau khi bài đã nộp — cả hai hàm dưới đây đều chặn trạng thái khác.
  */
-function optionsForReview(
+export function optionsForReview(
   options: { id: string; label: string; isCorrect: boolean; orderIndex: number; extra: unknown }[],
 ) {
   return [...options]
@@ -562,7 +588,7 @@ function optionsForReview(
  * tolerance để nói "đáp án đúng là 42 (±0.5)". Bỏ `acceptedRegexes` — mẫu
  * regex là công cụ chấm, in ra chỉ làm người học rối.
  */
-function questionMetaForReview(extra: unknown) {
+export function questionMetaForReview(extra: unknown) {
   const meta = (extra ?? {}) as Record<string, unknown>;
   const expected = typeof meta.expected === "number" ? meta.expected : null;
   const tolerance = typeof meta.tolerance === "number" ? meta.tolerance : null;

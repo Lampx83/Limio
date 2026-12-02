@@ -5,8 +5,14 @@ import { assertCanEditCourse, CourseAuthzError } from "./authz";
 import { CourseError } from "./courses";
 import { validateContentPayload, type ContentTypeKey } from "./contentSchemas";
 import { attachLessonActivity } from "./lessonActivity";
+import { recordContentVersion } from "./contentVersions";
+import { registerLessonMedia } from "./protectedMedia";
+import { createOwnedPracticeExam, syncOwnedPracticeTitle } from "./practiceBlock";
+import { assertExamRefTarget } from "./examRef";
+import { LearningEventType } from "@feedbackme/shared-types";
+import { emitEvent } from "../learning/events";
 
-const TypeEnum = z.enum(["video", "markdown", "richtext", "embed", "file", "external_link", "pdf", "scorm", "lti", "h5p", "html_block"]);
+const TypeEnum = z.enum(["video", "markdown", "richtext", "embed", "file", "external_link", "pdf", "scorm", "lti", "h5p", "html_block", "audio", "vocab_list", "dialogue", "exam_practice", "exam_ref", "teacher_note"]);
 
 export const CreateContentInput = z.object({
   type: TypeEnum,
@@ -19,6 +25,12 @@ export const UpdateContentInput = z.object({
   payload: z.unknown().optional(),
   orderIndex: z.number().int().nonnegative().optional(),
   isHidden: z.boolean().optional(),
+  /**
+   * Khối Văn bản: lý do ghi đè, để đặt nhãn cho phiên bản cũ được chụp lại
+   * (mặc định before_edit). Trình soạn gửi before_ai khi lần lưu này có dùng
+   * "Nhờ AI", before_convert khi chuyển bài AI kiểu cũ sang dạng mới.
+   */
+  versionSource: z.enum(["before_edit", "before_ai", "before_convert"]).optional(),
 });
 
 async function getCourseIdForLesson(lessonId: string, db: DbClient): Promise<string> {
@@ -72,6 +84,13 @@ export async function createContentItem(
     );
   }
 
+  // Khối "Đề thi": đề phải là đề thi thử còn dùng được của CHÍNH khoá này (không nhận null ở đây — null chỉ có sau khi nhân bản khoá).
+  if (parsed.data.type === "exam_ref") {
+    const examId = (validatedPayload as { examId: string | null }).examId;
+    if (!examId) throw new CourseError("validation_failed", "exam_ref_invalid");
+    await assertExamRefTarget(courseId, examId, db);
+  }
+
   // Wrap entity create + LessonActivity attach in one transaction so a failure
   // attaching to the ordering layer rolls back the entity create.
   const itemId = await (db as typeof prisma).$transaction(async (tx) => {
@@ -84,8 +103,18 @@ export async function createContentItem(
       },
     });
     await attachLessonActivity(tx, lessonId, "content", item.id);
+    // Bài luyện: tạo luôn bản đề ẩn chứa nội dung, CÙNG giao dịch (không để khối lẻ không có đề).
+    if (parsed.data.type === "exam_practice") {
+      await createOwnedPracticeExam(tx, {
+        contentItemId: item.id,
+        courseId,
+        actorUserId,
+        title: (validatedPayload as { title?: string }).title,
+      });
+    }
     return item.id;
   });
+  await registerLessonMedia(lessonId, db);
   return { contentItemId: itemId };
 }
 
@@ -113,11 +142,36 @@ export async function updateContentItem(
       );
     }
   }
+  if (effectiveType === "exam_ref" && parsed.data.payload !== undefined) {
+    const examId = (data.payload as { examId: string | null }).examId;
+    if (!examId) throw new CourseError("validation_failed", "exam_ref_invalid");
+    await assertExamRefTarget(ctx.courseId, examId, db);
+  }
   if (parsed.data.type !== undefined) data.type = parsed.data.type;
   if (parsed.data.orderIndex !== undefined) data.orderIndex = parsed.data.orderIndex;
   if (parsed.data.isHidden !== undefined) data.isHidden = parsed.data.isHidden;
   if (Object.keys(data).length === 0) return;
+  // S3 — khối Văn bản: chụp nội dung cũ trước khi ghi đè để hoàn tác được.
+  if (data.payload !== undefined && ctx.type === "richtext" && effectiveType === "richtext") {
+    const before = await db.contentItem.findUnique({ where: { id: contentId }, select: { payload: true } });
+    if (before) {
+      await recordContentVersion(db, { id: contentId, payload: before.payload }, parsed.data.versionSource ?? "before_edit", actorUserId);
+    }
+  }
   await db.contentItem.update({ where: { id: contentId }, data });
+  if (data.payload !== undefined && effectiveType === "exam_practice") {
+    await syncOwnedPracticeTitle(contentId, (data.payload as { title?: string }).title, db);
+  }
+  if (data.payload !== undefined) await registerLessonMedia(ctx.lessonId, db);
+  if (parsed.data.versionSource === "before_convert") {
+    await emitEvent(
+      actorUserId,
+      LearningEventType.LessonContentConverted,
+      { contentItemId: contentId, via: "editor" },
+      { courseId: ctx.courseId },
+      db,
+    );
+  }
 }
 
 /**

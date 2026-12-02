@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bot } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
+import { aiSuggestErrorText } from "@/lib/aiErrorText";
 
 interface Props {
   answerId: string;
@@ -14,6 +15,12 @@ interface Props {
   defaultOpen?: boolean;
   /** True when the answer already has a manualScore (regrade flow). */
   graded: boolean;
+  /**
+   * Đề xuất AI đã lưu cho bài này (chấm hàng loạt hoặc nút "Gợi ý chấm" lần trước). Chưa phải điểm: chỉ điền sẵn ô
+   * điểm/phản hồi của bài chờ chấm để giảng viên xem lại rồi mới bấm lưu. `stale` = chấm theo rubric đã được sửa
+   * sau đó nên không điền sẵn.
+   */
+  aiSuggestion?: { score: number; reasoning: string; stale: boolean } | null;
 }
 
 export default function GradeForm({
@@ -23,20 +30,24 @@ export default function GradeForm({
   initialComment,
   defaultOpen,
   graded,
+  aiSuggestion,
 }: Props) {
+  const prefill = !graded && aiSuggestion && !aiSuggestion.stale ? aiSuggestion : null;
   const router = useRouter();
   const [open, setOpen] = useState(defaultOpen ?? false);
-  const [score, setScore] = useState<number>(initialScore ?? 0);
-  const [comment, setComment] = useState(initialComment);
+  const [score, setScore] = useState<number>(initialScore ?? prefill?.score ?? 0);
+  const [comment, setComment] = useState(initialComment || prefill?.reasoning || "");
   const [reason, setReason] = useState("");
   const [saving, setSaving] = useState(false);
   const [suggesting, setSuggesting] = useState(false);
-  const [suggestion, setSuggestion] = useState<string | null>(null);
+  const [suggestion, setSuggestion] = useState<string | null>(aiSuggestion?.reasoning ?? null);
+  const [staleSuggestion, setStaleSuggestion] = useState(!!aiSuggestion?.stale);
   const [error, setError] = useState<string | null>(null);
 
   async function suggest() {
     setSuggesting(true);
     setSuggestion(null);
+    setStaleSuggestion(false);
     setError(null);
     const res = await fetch(apiUrl(`/api/exam-answers/${answerId}/suggest-grade`), {
       method: "POST",
@@ -45,11 +56,7 @@ export default function GradeForm({
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const code = typeof data?.error === "string" ? data.error : "llm_failed";
-      setError(
-        code === "openai_not_configured"
-          ? "Chưa cấu hình OpenAI. Vào Admin → Tích hợp để thêm khóa."
-          : `Gợi ý lỗi: ${code}`,
-      );
+      setError(aiSuggestErrorText(code) ?? `Gợi ý lỗi: ${code}`);
       return;
     }
     if (typeof data.suggestedScore === "number") {
@@ -141,7 +148,11 @@ export default function GradeForm({
       </div>
       {suggestion && (
         <div className="rounded border border-violet-300 bg-violet-50 p-2 text-xs text-violet-900">
-          <p className="mb-1 font-medium">AI gợi ý — kiểm tra trước khi lưu:</p>
+          <p className="mb-1 font-medium">
+            {staleSuggestion
+              ? "AI gợi ý theo rubric cũ — rubric đã được sửa, nên bấm \"Gợi ý chấm\" để lấy gợi ý mới:"
+              : "AI gợi ý — kiểm tra trước khi lưu:"}
+          </p>
           <p className="whitespace-pre-wrap">{suggestion}</p>
         </div>
       )}

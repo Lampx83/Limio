@@ -1,0 +1,123 @@
+{
+ "unit": 1,
+ "kind": "lb",
+ "data": {
+  "intro": "Chào bạn! Bài học hôm nay là phần ôn tập Unit 1 với chủ đề 'Trường mới của tôi'. Chúng ta sẽ cùng Kim và Bao trò chuyện về những hoạt động ở trường, đồ dùng học tập và những quy tắc mới để chuẩn bị cho năm học mới.",
+  "recap": [
+   "Từ vựng chủ đề: Các môn học (art, maths, science), đồ dùng học tập (compass, calculator, ruler), và các hoạt động (play football, study English).",
+   "Phát âm: Phân biệt âm /ɑː/ (như trong 'art', 'smart') và âm /ʌ/ (như trong 'lunch', 'study', 'subject').",
+   "Ngữ pháp: Thì hiện tại đơn (Present Simple) với động từ thường và to be.",
+   "Ngữ pháp: Cách dùng các trạng từ chỉ tần suất (always, usually, often, sometimes, never) đứng trước động từ chính.",
+   "Kỹ năng: Cách giới thiệu bạn mới, hỏi về sở thích và mô tả ngôi trường của mình.",
+   "Lưu ý: 'Smart' nghĩa là ăn mặc gọn gàng, sạch sẽ; 'compass' là dụng cụ vẽ hình trong giờ Toán."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which word has the /ɑː/ sound like in 'art'?",
+    "options": [
+     "lunch",
+     "smart",
+     "study",
+     "compass"
+    ],
+    "answer": 1,
+    "why": "Từ 'smart' chứa âm /ɑː/, giống như trong từ 'art'. Các từ còn lại chứa âm /ʌ/."
+   },
+   {
+    "type": "mcq",
+    "q": "Complete the sentence: Kim ____ her school uniform every day.",
+    "options": [
+     "wear",
+     "wears",
+     "wearing",
+     "have"
+    ],
+    "answer": 1,
+    "why": "Chủ ngữ là 'Kim' (she), nên động từ thêm 's' thành 'wears' trong thì hiện tại đơn."
+   },
+   {
+    "type": "fill",
+    "q": "Bao always ____ his homework in the afternoon.",
+    "answers": [
+     "does"
+    ],
+    "why": "Cụm từ cố định là 'do homework'. Với chủ ngữ 'Bao' (he), động từ chia là 'does'."
+   },
+   {
+    "type": "mcq",
+    "q": "Where do you usually have lunch?",
+    "options": [
+     "In the classroom",
+     "At school",
+     "On the bus",
+     "In the garden"
+    ],
+    "answer": 1,
+    "why": "Trong bối cảnh trường học, nơi thường xuyên nhất để ăn trưa là 'At school' (ở trường)."
+   },
+   {
+    "type": "fill",
+    "q": "I have a new ____ for my maths class.",
+    "answers": [
+     "compass"
+    ],
+    "why": "Từ 'compass' là dụng cụ vẽ hình dùng trong giờ Toán, phù hợp với ngữ cảnh."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "options": [
+     "She never go to the library.",
+     "She never goes to the library.",
+     "She never going to the library.",
+     "She never goed to the library."
+    ],
+    "answer": 1,
+    "why": "Câu đúng là 'She never goes...' vì chủ ngữ 'She' đi với động từ thêm 's' trong thì hiện tại đơn. Các câu khác sai ngữ pháp."
+   },
+   {
+    "type": "fill",
+    "q": "My friend is very ____ in his uniform.",
+    "answers": [
+     "smart"
+    ],
+    "why": "Từ 'smart' ở đây mô tả sự gọn gàng, bảnh bao trong trang phục."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the opposite of 'always'?",
+    "options": [
+     "often",
+     "sometimes",
+     "never",
+     "usually"
+    ],
+    "answer": 2,
+    "why": "Opposite (trái nghĩa) của 'always' (luôn luôn) là 'never' (không bao giờ)."
+   },
+   {
+    "type": "fill",
+    "q": "We ____ football in the playground on Mondays.",
+    "answers": [
+     "play"
+    ],
+    "why": "Cụm từ 'play football' là chơi bóng đá. Chủ ngữ 'We' đi với động từ nguyên mẫu 'play'."
+   }
+  ],
+  "project": {
+   "title": "Hồ sơ trường học của tôi (My School Profile)",
+   "task": "Hãy vẽ một bức tranh nhỏ về ngôi trường mơ ước của bạn và viết một đoạn văn ngắn giới thiệu về nó. Bạn sẽ mô tả các phòng học, các môn học yêu thích và những hoạt động bạn thường làm ở trường. Hãy sử dụng các từ vựng và cấu trúc câu đã học trong bài này.",
+   "steps": [
+    "Bước 1: Vẽ ngôi trường của bạn trên một tờ giấy, bao gồm các phòng như thư viện, bể bơi hoặc phòng máy tính.",
+    "Bước 2: Viết 3-5 câu tiếng Anh giới thiệu về trường, sử dụng thì hiện tại đơn và các trạng từ tần suất (always, usually, sometimes).",
+    "Bước 3: Liệt kê 3 môn học yêu thích và giải thích lý do tại sao bạn thích chúng.",
+    "Bước 4: Viết 2 câu về bạn bè và giáo viên của bạn, sử dụng từ 'classmate' và 'teacher'.",
+    "Bước 5: Trình bày bức tranh và đoạn văn trước lớp hoặc với bạn bè."
+   ],
+   "model": "My school is very large and beautiful. I usually have art and music lessons on Mondays. My favourite subject is science because it is interesting. I always play football with my classmate in the playground. We look smart in our school uniform."
+  }
+ },
+ "unresolved": [],
+ "note": "bỏ 1 câu quiz có từ ngoài sách"
+}

@@ -11,6 +11,8 @@ import { LearningEventType } from "@feedbackme/shared-types";
 import { emitEvent } from "../learning/events";
 import { assertEligibleForExam } from "./cohorts";
 import { materializeRandomSections } from "./sections";
+import { assertQuestionInActiveSection, getSectionFlow, mockExamTotalSec } from "./mock-sections";
+import { listAudioPlayUsage } from "./audio-plays";
 import {
   assertSubjectOwnsAttempt,
   emitArgsForSubject,
@@ -51,6 +53,13 @@ interface ShuffleSnapshot {
   optionOrderByQuestion: Record<string, string[]>;
 }
 
+function isTrueFalseChoice(options: Array<{ label?: string }>): boolean {
+  if (options.length !== 2) return false;
+  const labels = options.map((o) => (o.label ?? "").trim().toLowerCase()).sort();
+  const [first, second] = labels;
+  return (first === "sai" && second === "đúng") || (first === "false" && second === "true");
+}
+
 export async function buildShuffleSnapshot(
   examId: string,
   attemptId: string,
@@ -77,24 +86,34 @@ export async function buildShuffleSnapshot(
   }
   const questionOrderByPassage: Record<string, string[]> = {};
   for (const [key, list] of Object.entries(byPassage)) {
-    const sorted = list
-      .slice()
-      .sort((a, b) =>
-        key === "standalone"
-          ? 0
-          : (a.orderInPassage ?? 0) - (b.orderInPassage ?? 0),
-      );
-    const ids = sorted.map((q) => q.id);
-    questionOrderByPassage[key] = shuffleQuestions
-      ? seededShuffle(ids, `${attemptId}:passage:${key}`)
-      : ids;
+    // Questions inside a passage ALWAYS keep their pedagogical order
+    // (sorted by orderInPassage). Shuffle is only applied to standalone
+    // questions — passage questions are clustered with a reading and their
+    // order usually follows the reading itself, so randomising them would
+    // confuse learners. Passages themselves can still be reordered by the
+    // instructor via orderIndex; we don't shuffle passage order here.
+    if (key === "standalone") {
+      // Tự luận luôn ở cuối: thí sinh làm hết phần trắc nghiệm rồi mới viết bài.
+      const shuffled = list.filter((q) => q.type !== "essay").map((q) => q.id);
+      const essays = list.filter((q) => q.type === "essay").map((q) => q.id);
+      questionOrderByPassage[key] = shuffleQuestions
+        ? [...seededShuffle(shuffled, `${attemptId}:passage:standalone`), ...essays]
+        : list.map((q) => q.id);
+    } else {
+      const sorted = list
+        .slice()
+        .sort((a, b) => (a.orderInPassage ?? 0) - (b.orderInPassage ?? 0));
+      questionOrderByPassage[key] = sorted.map((q) => q.id);
+    }
   }
 
   const optionOrderByQuestion: Record<string, string[]> = {};
   if (shuffleOptions) {
     for (const q of questions) {
       if (q.type !== "mcq" && q.type !== "multi") continue;
-      const cfg = q.config as { options?: Array<{ id: string }> };
+      const cfg = q.config as { options?: Array<{ id: string; label?: string }> };
+      // Đổi chỗ hai nút Đúng/Sai giữa các ý chỉ làm thí sinh bấm nhầm, không chống được nhìn bài.
+      if (isTrueFalseChoice(cfg.options ?? [])) continue;
       const ids = (cfg.options ?? []).map((o) => o.id);
       optionOrderByQuestion[q.id] = seededShuffle(ids, `${attemptId}:opt:${q.id}`);
     }
@@ -114,8 +133,11 @@ async function loadExamForRuntime(examId: string, db: PrismaClient) {
       closeAt: true,
       durationMin: true,
       attemptPolicy: true,
+      mockMode: true,
+      allowMock: true,
       shuffleQuestions: true,
       shuffleOptions: true,
+      purpose: true,
     },
   });
   if (!exam) throw new ExamError("exam_not_found");
@@ -134,6 +156,13 @@ export async function startExamAttempt(
   userId: string,
   examId: string,
   db: PrismaClient = prisma,
+  opts: {
+    /**
+     * LANG G5c — chỉ có tác dụng với đề thi thử: bắt đầu lượt MỚI sau khi đã nộp lượt trước.
+     * Mở lại link/F5 không có cờ này nên không tự đốt lượt; đề thường không bao giờ làm lại.
+     */
+    retake?: boolean;
+  } = {},
 ): Promise<{
   attemptId: string;
   sessionToken: string;
@@ -141,12 +170,20 @@ export async function startExamAttempt(
   durationSec: number;
 }> {
   const exam = await loadExamForRuntime(examId, db);
+  // Phiếu Khảo sát chỉ làm qua mã QR theo lần đo (claimByAccount) — đường trang khoá
+  // học không biết lần đo và không tách lượt trước/sau (docs/tieu-chi/de-thi-khao-sat.md AC5).
+  if (exam.purpose === "survey") {
+    throw new ExamError("exam_not_open", { reason: "survey_qr_only" });
+  }
 
   // A5.8: composite unique was replaced with partial unique index in raw SQL;
   // Prisma can't model partial unique, so we use findFirst here. Still hits the
   // index because the where matches (examId, userId).
+  // Đề thi thử làm được nhiều lượt: ưu tiên lượt ĐANG LÀM DỞ (chỉ mục duy nhất cho phép
+  // tối đa một lượt dở mỗi người), không thì lượt gần nhất.
   const existing = await db.examAttempt.findFirst({
     where: { examId, userId },
+    orderBy: [{ status: "asc" }, { startedAt: "desc" }],
     select: {
       id: true,
       status: true,
@@ -178,18 +215,24 @@ export async function startExamAttempt(
         durationSec: existing.durationSec,
       };
     }
-    if (exam.attemptPolicy === "single") {
+    // LANG G5c — thi thử: lượt mới chỉ khi có chủ ý (retake); còn lại báo "đã nộp" để
+    // chuyển sang kết quả. Mọi đề khác giữ nguyên một lượt.
+    if (!(exam.mockMode && opts.retake)) {
       throw new ExamError("attempt_already_submitted");
     }
-    // multi attempts not implemented in P0; treat same as single for safety.
-    throw new ExamError("attempt_already_submitted");
   }
+  // Công tắc "Cho thi thử" tắt: không mở lượt MỚI (lượt đang làm dở ở trên vẫn tiếp tục được).
+  if (exam.mockMode && !exam.allowMock) throw new ExamError("mock_disabled");
 
   // A5.2 — eligibility (status, schedule window, cohort, enrollment, duration)
   // all live in assertEligibleForExam now. Legacy exam.openAt/closeAt is the
   // fallback when no ExamSchedule rows exist. Chỉ cần khi BẮT ĐẦU bài mới.
   const eligibility = await assertEligibleForExam(userId, examId, db);
-  const durationSec = eligibility.durationSec;
+  // LANG G5a — đề thi thử: thời lượng là tổng giờ các phần (vẫn bị cắt theo
+  // cửa sổ ca nếu ca đóng sớm hơn).
+  const mockTotalSec = await mockExamTotalSec(examId, db);
+  const durationSec =
+    mockTotalSec === null ? eligibility.durationSec : Math.min(eligibility.durationSec, mockTotalSec);
   const attemptId = randomUUID();
   const sessionToken = randomUUID();
   const baseSnapshot = await buildShuffleSnapshot(
@@ -278,7 +321,11 @@ export async function getAttemptRuntime(
   });
   if (!attempt) throw new ExamError("attempt_not_found");
   assertSubjectOwnsAttempt(subject, attempt);
+  const sectionFlow = await getSectionFlow(subject, attemptId, db);
+  const audioPlays = await listAudioPlayUsage(attemptId, db);
   return {
+    sectionFlow,
+    audioPlays,
     attemptId: attempt.id,
     examId: attempt.examId,
     status: attempt.status as ExamAttemptStatus,
@@ -371,6 +418,8 @@ export async function saveAnswer(
   if (!question || question.examId !== attempt.examId) {
     throw new ExamError("question_not_in_exam");
   }
+  // LANG G5a — đề thi thử chỉ nhận đáp án của phần đang chạy (kiểm ở máy chủ).
+  await assertQuestionInActiveSection(attemptId, questionId, db);
 
   const newHash = hashAnswer(parsed.data.answerJson);
   const elapsedMs = Date.now() - attempt.startedAt.getTime();

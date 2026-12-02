@@ -1,10 +1,12 @@
 import { redirect } from "next/navigation";
-import { prisma } from "@feedbackme/db";
-import { isAnyOrgAdmin, listAcademicTerms } from "@feedbackme/core-lms";
+import { ORG_KIND_LABEL, isAnyOrgAdmin, listAcademicTerms } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
+import { activeAdminships } from "@/lib/activeOrg";
 import EmptyState from "@/components/ui/EmptyState";
 import OrgSettingsClient from "./OrgSettingsClient";
 import AcademicTermsManager from "./AcademicTermsManager";
+import ExamNetworkSettings from "./ExamNetworkSettings";
+import OrgBrandSettings from "./OrgBrandSettings";
 import { toDayKey } from "@/lib/datetime";
 
 export const dynamic = "force-dynamic";
@@ -22,25 +24,20 @@ export default async function OrgSettingsPage() {
     );
   }
 
-  // Find the org this user is OrgAdmin of. If multiple, pick the first.
-  const adminships = await prisma.organizationAdmin.findMany({
-    where: { userId },
-    select: {
-      organizationId: true,
-      organization: {
-        select: {
-          name: true,
-          code: true,
-          brandingLogoUrl: true,
-          signatureImageUrl: true,
-          signatureName: true,
-          signatureTitle: true,
-          inviteEmailOnImport: true,
-          inviteEmailOnInstructorAdd: true,
-          inviteEmailOnProctorAdd: true,
-        },
-      },
-    },
+  // Tổ chức đang chọn của khu quản trị.
+  const adminships = await activeAdminships(userId, {
+    name: true,
+    code: true,
+    brandingLogoUrl: true,
+    slideBrand: true,
+    signatureImageUrl: true,
+    signatureName: true,
+    signatureTitle: true,
+    inviteEmailOnImport: true,
+    inviteEmailOnInstructorAdd: true,
+    inviteEmailOnProctorAdd: true,
+    examAllowedIps: true,
+    kind: true,
   });
   if (adminships.length === 0) {
     return (
@@ -78,6 +75,26 @@ export default async function OrgSettingsPage() {
           inviteEmailOnProctorAdd: primary.organization.inviteEmailOnProctorAdd,
         }}
       />
+
+      <p className="mt-6 text-sm text-muted">
+        Loại tổ chức: <strong>{ORG_KIND_LABEL[primary.organization.kind]}</strong>. Loại do quản trị nền tảng đặt; cần đổi thì liên hệ họ.
+      </p>
+
+      <div className="mt-6">
+        <OrgBrandSettings
+          organizationId={primary.organizationId}
+          orgName={primary.organization.name}
+          logoUrl={primary.organization.brandingLogoUrl}
+          initialSettings={primary.organization.slideBrand}
+        />
+      </div>
+
+      <div className="mt-6">
+        <ExamNetworkSettings
+          organizationId={primary.organizationId}
+          initialRules={primary.organization.examAllowedIps}
+        />
+      </div>
 
       <div className="mt-6">
         <AcademicTermsManager

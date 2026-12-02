@@ -63,11 +63,45 @@ async function readNumericSetting(
   return fallback;
 }
 
-/** Hạn mức tháng của một người, theo vai trò cao nhất họ có. */
+type PlanTokenAllowanceResolver = (userId: string) => Promise<number | null>;
+
+// apps/web đăng ký lúc khởi động: core-feedback không được import core-lms
+// (CLAUDE.md §4.3), nên trần theo gói đi vào qua hàm này.
+//
+// Giữ trên globalThis chứ không ở biến module: Next đóng gói instrumentation.ts
+// và route handler thành hai lớp webpack riêng, mỗi lớp có một bản module này,
+// nên biến module được đặt ở instrumentation không bao giờ tới route. Cả hai
+// lớp chạy trong cùng một tiến trình Node, nên dùng chung một globalThis.
+const PLAN_RESOLVER_KEY = Symbol.for("feedbackme.planTokenAllowanceResolver");
+
+type ResolverHolder = {
+  [PLAN_RESOLVER_KEY]?: PlanTokenAllowanceResolver | null;
+};
+
+function readPlanResolver(): PlanTokenAllowanceResolver | null {
+  return (globalThis as ResolverHolder)[PLAN_RESOLVER_KEY] ?? null;
+}
+
+export function setPlanTokenAllowanceResolver(
+  fn: PlanTokenAllowanceResolver | null,
+): void {
+  (globalThis as ResolverHolder)[PLAN_RESOLVER_KEY] = fn;
+}
+
+/** Hạn mức tháng của một người: theo gói (nếu có), không thì theo vai trò cao nhất họ có. */
 export async function resolveMonthlyAllowance(
   userId: string,
   db: PrismaClient = prisma,
 ): Promise<number> {
+  const planResolver = readPlanResolver();
+  if (planResolver) {
+    try {
+      const fromPlan = await planResolver(userId);
+      if (fromPlan !== null) return fromPlan;
+    } catch {
+      // Lỗi tầng gói không được chặn người dùng: rơi về SiteSetting.
+    }
+  }
   // Đọc role thẳng qua Prisma chứ không gọi core-lms — hai module business
   // không được import nhau (CLAUDE.md §4.3), bảng chung là đường hợp lệ.
   const privileged = await db.userRole.findFirst({
@@ -273,7 +307,8 @@ export async function chargeTokens(
  * Trả về false nếu đơn này đã được cộng rồi — unique (userId, kind, refType,
  * refId) là thứ chặn, chứ không phải một lần đọc trước đó: hai admin bấm xác
  * nhận cùng lúc thì chỉ một dòng vào được sổ, cái còn lại nhận unique violation
- * và trả về false. Kiểm bằng cách đọc trước rồi ghi sau sẽ để lọt cả hai.
+ * và trả về false. Lần đọc trước trong creditPurchasedTokensInTx chỉ để đi
+ * nhanh; một mình nó sẽ để lọt cả hai, nên chốt chặn vẫn là unique.
  */
 export async function creditPurchasedTokens(
   userId: string,
@@ -285,26 +320,44 @@ export async function creditPurchasedTokens(
   // Đảm bảo có hàng ví để increment — người chưa từng gọi AI thì chưa có.
   await ensureMonthlyGrant(userId, db);
   try {
-    await db.$transaction([
-      db.aiTokenLedger.create({
-        data: {
-          userId,
-          kind: "purchase",
-          amount: tokens,
-          refType: "order",
-          refId: orderId,
-        },
-      }),
-      db.aiTokenBalance.update({
-        where: { userId },
-        data: { purchased: { increment: tokens } },
-      }),
-    ]);
-    return true;
+    return await db.$transaction((tx) =>
+      creditPurchasedTokensInTx(tx, userId, tokens, orderId),
+    );
   } catch (e) {
     if (isUniqueViolation(e)) return false;
     throw e;
   }
+}
+
+/**
+ * Như creditPurchasedTokens nhưng chạy TRONG một transaction tương tác của người gọi (IPN cổng thanh toán lật đơn và
+ * cộng token cùng một giao dịch — docs/tieu-chi/mua-token-ai-sepay.md, AC2). Người gọi phải `ensureMonthlyGrant` trước
+ * (hàm đó tự mở transaction riêng nên không chạy được bên trong `tx`).
+ *
+ * Trong transaction Postgres, unique violation làm hỏng cả giao dịch nên không nuốt lỗi được như bản ngoài: đọc sổ
+ * trước để bỏ qua đơn đã cộng (vd admin đã xác nhận tay); còn cuộc đua thật thì unique vẫn chặn và lỗi P2002 nổi lên
+ * cho người gọi xử lý sau khi giao dịch đã cuộn lại.
+ */
+export async function creditPurchasedTokensInTx(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  tokens: number,
+  orderId: string,
+): Promise<boolean> {
+  if (tokens <= 0) return false;
+  const existing = await tx.aiTokenLedger.findFirst({
+    where: { userId, kind: "purchase", refType: "order", refId: orderId },
+    select: { id: true },
+  });
+  if (existing) return false;
+  await tx.aiTokenLedger.create({
+    data: { userId, kind: "purchase", amount: tokens, refType: "order", refId: orderId },
+  });
+  await tx.aiTokenBalance.update({
+    where: { userId },
+    data: { purchased: { increment: tokens } },
+  });
+  return true;
 }
 
 /**

@@ -46,6 +46,16 @@ describe("classifyStorageKey / uploaderFromStorageKey (thuần, không cần DB)
     // Khớp UUID chặt: chuỗi giống-mà-không-phải-UUID không được nhận.
     expect(uploaderFromStorageKey("x/not-a-uuid-1790000000000-ab.mp4")).toBeNull();
   });
+
+  it("ảnh đã xử lý (có kích thước trong tên) và hai bản nhỏ của nó cũng tính cho người tải lên", () => {
+    const dir = "limio-live-resources/2026/10";
+    expect(uploaderFromStorageKey(`${dir}/${uid}-1600x1000-1790000000000-ab12cd.jpg`)).toBe(uid);
+    expect(uploaderFromStorageKey(`${dir}/${uid}-1600x1000-1790000000000-ab12cd.w480.webp`)).toBe(uid);
+    expect(uploaderFromStorageKey(`${dir}/${uid}-1790000000000-ab12cd.w960.webp`)).toBe(uid);
+    // Hậu tố lạ hay cỡ không có thật thì vẫn không nhận.
+    expect(uploaderFromStorageKey(`${dir}/${uid}-1790000000000-ab12cd.w123.webp`)).toBeNull();
+    expect(uploaderFromStorageKey(`${dir}/${uid}-big-1790000000000-ab12cd.jpg`)).toBeNull();
+  });
 });
 
 describe("sổ ghi dung lượng (cần DB)", () => {
@@ -143,6 +153,44 @@ describe("sổ ghi dung lượng (cần DB)", () => {
     expect(r1.unreferenced).toBeGreaterThanOrEqual(1);
     expect(r2.attributed).toBe(0);
     expect(await getUserStorageUsageBytes(u.userId)).toBe(700);
+  });
+
+  it("dòng vô chủ được đóng dấu đã xét, lượt sau tới dòng mới hơn (không đói)", async () => {
+    const u = await user("Starve");
+    const older = `lesson-media/images/2026/09/${u.userId}-1790000000010-aa01.png`;
+    const newer = `lesson-media/images/2026/09/${u.userId}-1790000000011-aa02.png`;
+    await recordStoredFile({ layer: "public", key: older, sizeBytes: 100 });
+    await recordStoredFile({ layer: "public", key: newer, sizeBytes: 100 });
+    const get = (key: string) =>
+      prisma.storedFile.findUniqueOrThrow({ where: { layer_key: { layer: "public", key } } });
+    const b0 = await get(newer);
+
+    const r1 = await attributeStoredFiles({ limit: 1 });
+    expect(r1).toMatchObject({ scanned: 1, processed: 1, unreferenced: 1, remaining: 0, timedOut: false });
+    const a1 = await get(older);
+    // Vô chủ: giữ nguyên cách gán tạm, chỉ đóng dấu lần xét.
+    expect(a1.attribution).toBe("uploader");
+    expect(a1.billedUserId).toBe(u.userId);
+    expect(a1.attributedAt!.getTime()).toBeGreaterThanOrEqual(b0.attributedAt!.getTime());
+    expect((await get(newer)).attributedAt?.getTime()).toBe(b0.attributedAt?.getTime());
+
+    // Trước đây lượt 2 lại lấy đúng dòng cũ (createdAt asc); giờ tới dòng mới hơn.
+    await attributeStoredFiles({ limit: 1 });
+    expect((await get(older)).attributedAt?.getTime()).toBe(a1.attributedAt?.getTime());
+    expect((await get(newer)).attributedAt!.getTime()).toBeGreaterThan(b0.attributedAt!.getTime());
+  });
+
+  it("hết thời gian thì không bắt đầu dòng mới, trả số còn lại", async () => {
+    const u = await user("Budget");
+    await recordStoredFile({ layer: "public", key: `lesson-media/images/2026/09/${u.userId}-1790000000012-bb01.png`, sizeBytes: 1 });
+    await recordStoredFile({ layer: "public", key: `lesson-media/images/2026/09/${u.userId}-1790000000013-bb02.png`, sizeBytes: 1 });
+    let t = 0;
+    // Mỗi lần đọc đồng hồ tiến 10 ms; ngân sách 15 ms ⇒ chỉ kịp bắt đầu 1 dòng.
+    const r = await attributeStoredFiles({ budgetMs: 15, now: () => (t += 10) });
+    expect(r.scanned).toBe(2);
+    expect(r.processed).toBe(1);
+    expect(r.remaining).toBe(1);
+    expect(r.timedOut).toBe(true);
   });
 
   it("báo cáo: tổng theo loại và top người dùng, không tính file đã xoá", async () => {

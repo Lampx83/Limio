@@ -8,18 +8,18 @@ type NavItem = { href: string; label: string };
 
 const NAV: Record<string, NavItem[]> = {
   guest: [
-    { href: "/catalog", label: "Catalog" },
+    { href: "/catalog", label: "Danh mục khoá học" },
   ],
   learner: [
-    { href: "/catalog", label: "Catalog" },
-    { href: "/me/enrollments", label: "Khóa của tôi" },
+    { href: "/catalog", label: "Danh mục khoá học" },
+    { href: "/me/enrollments", label: "Khoá của tôi" },
     { href: "/tournaments", label: "🏆 Đấu trường thi đấu" },
     { href: "/me/skills", label: "Skill" },
     { href: "/me/badges", label: "Huy hiệu" },
     { href: "/me/dashboard", label: "Tổng quan" },
   ],
   instructor: [
-    { href: "/catalog", label: "Catalog" },
+    { href: "/catalog", label: "Danh mục khoá học" },
     { href: "/instructor/courses", label: "Khoá học" },
     { href: "/instructor/assignments", label: "Bài tập" },
     { href: "/instructor/tournaments", label: "🏆 Đấu trường thi đấu" },
@@ -28,8 +28,7 @@ const NAV: Record<string, NavItem[]> = {
   admin: [
     { href: "/admin/dashboard", label: "Dashboard" },
     { href: "/admin/users", label: "Người dùng" },
-    { href: "/admin/settings", label: "Cài đặt" },
-    { href: "/admin/integrations", label: "Tích hợp" },
+    { href: "/admin/settings", label: "Cài đặt & tích hợp" },
   ],
 };
 

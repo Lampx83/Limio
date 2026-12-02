@@ -1,0 +1,129 @@
+{
+ "unit": 3,
+ "kind": "s2",
+ "data": {
+  "intro": "Bài học hôm nay giúp các em nghe cuộc trò chuyện về bạn bè và viết một trang nhật ký ngắn về người bạn thân nhất. Chúng ta sẽ luyện nghe từ vựng về ngoại hình và tính cách, đồng thời thực hành thì hiện tại tiếp diễn.",
+  "script": [
+   {
+    "who": "Linh",
+    "en": "Hi Long! What are you doing at the moment?",
+    "vi": "Chào Long! Bạn đang làm gì lúc này vậy?"
+   },
+   {
+    "who": "Long",
+    "en": "I am drawing a picture of my best friend. She is very creative and kind.",
+    "vi": "Mình đang vẽ một bức tranh về người bạn thân nhất. Bạn ấy rất sáng tạo và tốt bụng."
+   },
+   {
+    "who": "Linh",
+    "en": "That is nice. What does she look like?",
+    "vi": "Thật tuyệt. Bạn ấy trông như thế nào?"
+   },
+   {
+    "who": "Long",
+    "en": "She has long black hair and bright brown eyes. She is slim and friendly.",
+    "vi": "Bạn ấy có mái tóc đen dài và đôi mắt nâu sáng. Bạn ấy mảnh mai và thân thiện."
+   },
+   {
+    "who": "Linh",
+    "en": "Is she active?",
+    "vi": "Bạn ấy có năng động không?"
+   },
+   {
+    "who": "Long",
+    "en": "Yes, she is always active. She loves to play football and swim.",
+    "vi": "Có, bạn ấy luôn năng động. Bạn ấy thích đá bóng và bơi lội."
+   },
+   {
+    "who": "Linh",
+    "en": "I am writing a diary entry about my best friend now.",
+    "vi": "Mình đang viết một trang nhật ký về người bạn thân nhất của mình lúc này."
+   },
+   {
+    "who": "Long",
+    "en": "Great! We can share our diaries after the lesson.",
+    "vi": "Tuyệt vời! Chúng ta có thể chia sẻ nhật ký sau giờ học."
+   },
+   {
+    "who": "Linh",
+    "en": "Okay, let's do it together.",
+    "vi": "Được rồi, hãy làm cùng nhau nhé."
+   }
+  ],
+  "listen_tips": [
+   "Lắng nghe kỹ các động từ thêm '-ing' để biết hành động đang xảy ra lúc nói.",
+   "Tìm các từ vựng chỉ ngoại hình như 'long hair', 'slim', 'bright eyes' để mô tả người bạn.",
+   "Chú ý các tính từ chỉ tính cách như 'creative', 'kind', 'active' khi Long nói về bạn gái."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What is Long doing at the moment?",
+    "options": [
+     "Playing football",
+     "Drawing a picture",
+     "Writing a letter",
+     "Swimming in the pool"
+    ],
+    "answer": 1,
+    "why": "Trong kịch bản, Long nói 'I am drawing a picture of my best friend', nghĩa là bạn ấy đang vẽ tranh."
+   },
+   {
+    "type": "mcq",
+    "q": "How does Long describe his best friend's personality?",
+    "options": [
+     "She is shy and careful",
+     "She is creative and kind",
+     "She is funny and loving",
+     "She is clever and active"
+    ],
+    "answer": 1,
+    "why": "Long nói rõ ràng: 'She is very creative and kind', đây là hai tính từ chỉ tính cách của bạn ấy."
+   },
+   {
+    "type": "mcq",
+    "q": "What is Linh doing at the moment?",
+    "options": [
+     "Writing a diary entry",
+     "Reading a comic book",
+     "Playing badminton",
+     "Cooking lunch"
+    ],
+    "answer": 0,
+    "why": "Linh nói: 'I am writing a diary entry about my best friend now', nghĩa là bạn ấy đang viết nhật ký."
+   },
+   {
+    "type": "tf",
+    "q": "Long's best friend has short blonde hair.",
+    "answer": false,
+    "why": "Sai. Trong bài, Long nói bạn ấy có 'long black hair' (tóc đen dài), không phải tóc vàng ngắn."
+   },
+   {
+    "type": "fill",
+    "q": "She is always ____ and she loves to play football.",
+    "answers": [
+     "active"
+    ],
+    "why": "Đúng. Câu trong bài là 'She is always active', từ 'active' (năng động) phù hợp với ngữ cảnh và ý nghĩa của câu."
+   }
+  ],
+  "writing": {
+   "task": "Viết một trang nhật ký (diary entry) về người bạn thân nhất của bạn. Hãy mô tả bạn ấy trông như thế nào và tính cách ra sao. Sử dụng thì hiện tại tiếp diễn để kể về việc bạn ấy đang làm lúc này.",
+   "outline": [
+    "Chào bạn và viết ngày tháng trong nhật ký.",
+    "Mô tả ngoại hình của bạn thân (tóc, mắt, khuôn mặt, vóc dáng).",
+    "Nói về tính cách của bạn (thông minh, tốt bụng, vui tính...).",
+    "Kể về hoạt động bạn ấy đang làm lúc này (đang vẽ, đang chơi thể thao...).",
+    "Viết lý do bạn thích bạn ấy và kết thúc trang nhật ký."
+   ],
+   "model": "Dear Diary,\nToday I want to write about my best friend, Mai. She has long curly hair and big bright eyes. She is slim and very kind. Mai is also creative and funny. At the moment, she is sitting in the garden and drawing a picture of a cat. She loves to help me with my homework. I am happy to have a good friend. See you tomorrow!",
+   "checklist": [
+    "Đã sử dụng thì hiện tại tiếp diễn (am/is/are + V-ing) để mô tả hành động đang diễn ra?",
+    "Đã dùng đúng từ vựng về ngoại hình (hair, eyes, face) và tính cách (kind, creative, funny)?",
+    "Đã viết đủ 4-5 câu và kiểm tra lại chính tả?",
+    "Đã sử dụng đúng các từ nối và dấu câu?"
+   ]
+  }
+ },
+ "unresolved": []
+}

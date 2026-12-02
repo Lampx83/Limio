@@ -1,0 +1,172 @@
+{
+ "unit": 2,
+ "kind": "cm",
+ "data": {
+  "intro": "Bài học hôm nay giúp bạn mô tả ngôi nhà và vị trí của các đồ đạc trong phòng. Hãy cùng Emma và Tuấn trò chuyện về ngôi nhà của họ nhé!",
+  "patterns": [
+   {
+    "en": "This is my [room name].",
+    "vi": "Đây là phòng [tên phòng] của tôi.",
+    "use": "Dùng để giới thiệu một căn phòng cụ thể."
+   },
+   {
+    "en": "There is a [furniture] in the [room].",
+    "vi": "Có một [đồ đạc] ở trong [phòng].",
+    "use": "Dùng để nói về sự tồn tại của một vật đơn số trong phòng."
+   },
+   {
+    "en": "There are [number] [furniture] in the [room].",
+    "vi": "Có [số lượng] [đồ đạc] ở trong [phòng].",
+    "use": "Dùng để nói về sự tồn tại của nhiều vật trong phòng."
+   },
+   {
+    "en": "The [thing] is [preposition] the [thing].",
+    "vi": "[Vật] ở [giới từ] [vật].",
+    "use": "Dùng để mô tả vị trí chính xác của đồ vật."
+   },
+   {
+    "en": "Where is the [thing]?",
+    "vi": "[Vật] ở đâu?",
+    "use": "Dùng để hỏi vị trí của một vật."
+   },
+   {
+    "en": "Is the [thing] [preposition] the [thing]?",
+    "vi": "[Vật] có ở [giới từ] [vật] không?",
+    "use": "Dùng để hỏi xác nhận vị trí của một vật."
+   },
+   {
+    "en": "Which room do you like best?",
+    "vi": "Bạn thích phòng nào nhất?",
+    "use": "Dùng để hỏi về sở thích của người khác về các phòng trong nhà."
+   },
+   {
+    "en": "My [family] house is [adjective].",
+    "vi": "Nhà của [gia đình] tôi là [tính từ].",
+    "use": "Dùng để mô tả ngôi nhà của người thân."
+   }
+  ],
+  "model": [
+   {
+    "who": "Emma",
+    "en": "Hi Tuan! This is my flat. It is small but nice.",
+    "vi": "Chào Tuấn! Đây là căn hộ của mình. Nó nhỏ nhưng rất đẹp."
+   },
+   {
+    "who": "Tuan",
+    "en": "Wow! There is a big sofa in the living room.",
+    "vi": "Wow! Có một chiếc ghế sofa lớn ở phòng khách."
+   },
+   {
+    "who": "Emma",
+    "en": "Yes, and there is a television next to the sofa.",
+    "vi": "Đúng vậy, và có một chiếc tivi ở cạnh chiếc ghế sofa."
+   },
+   {
+    "who": "Tuan",
+    "en": "It is next to the hall. There is a cooker and a sink in the kitchen.",
+    "vi": "Nó ở cạnh sảnh. Có một bếp nấu và một bồn rửa bát trong phòng bếp."
+   },
+   {
+    "who": "Emma",
+    "en": "No, it is not strange. The bed is under the window.",
+    "vi": "Không, nó không kỳ lạ. Chiếc giường ở dưới cửa sổ."
+   },
+   {
+    "who": "Tuan",
+    "en": "I like the living room best because I can listen to music there.",
+    "vi": "Mình thích phòng khách nhất vì mình có thể nghe nhạc ở đó."
+   }
+  ],
+  "tasks": [
+   {
+    "prompt": "Hãy giới thiệu một phòng trong nhà của bạn hoặc nhà bạn bè cho bạn cùng học. Nói tên phòng và có gì ở đó.",
+    "answer": "This is my bedroom. There is a big bed and a desk in the room. The computer is on the desk."
+   },
+   {
+    "prompt": "Hỏi bạn của bạn về vị trí của một đồ vật cụ thể trong phòng ngủ của họ.",
+    "answer": "Where is your cat? Is it under the bed or behind the chair?"
+   },
+   {
+    "prompt": "Mô tả ngôi nhà của bạn bè bạn (nhà phố hay nhà quê) và một phòng bạn thích.",
+    "answer": "My cousin's house is a country house. It is big. I like the garden best. There are many flowers in the garden."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Chọn câu trả lời đúng để hoàn thành: 'There ____ a cupboard in the kitchen.'",
+    "options": [
+     "is",
+     "are",
+     "am",
+     "be"
+    ],
+    "answer": 0,
+    "why": "Chủ ngữ 'a cupboard' là số ít, nên dùng động từ 'is'."
+   },
+   {
+    "type": "mcq",
+    "q": "Chọn giới từ phù hợp: 'The lamp is ____ the table.'",
+    "options": [
+     "in",
+     "on",
+     "under",
+     "between"
+    ],
+    "answer": 1,
+    "why": "Đèn thường được đặt trên mặt bàn."
+   },
+   {
+    "type": "mcq",
+    "q": "Câu nào hỏi về vị trí của đồ vật?",
+    "options": [
+     "Which room do you like best?",
+     "Where is the sink?",
+     "Is the house big?",
+     "How many chairs are there?"
+    ],
+    "answer": 1,
+    "why": "Câu 'Where is the sink?' hỏi trực tiếp về vị trí của bồn rửa bát."
+   },
+   {
+    "type": "fill",
+    "q": "The book is ____ the chair.",
+    "answers": [
+     "under",
+     "on",
+     "behind"
+    ],
+    "why": "Các từ 'under' (dưới), 'on' (trên), và 'behind' (sau) đều là giới từ chỉ vị trí hợp lý để mô tả vị trí của cuốn sách so với chiếc ghế."
+   },
+   {
+    "type": "tf",
+    "q": "Trong câu 'There are three beds in the room', từ 'beds' phát âm đuôi là /s/.",
+    "answer": false,
+    "why": "Từ 'beds' có âm cuối hữu thanh /z/ vì từ gốc 'bed' kết thúc bằng âm hữu thanh /d/."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "cupboard",
+      "tủ đựng bát đĩa, quần áo"
+     ],
+     [
+      "sink",
+      "bồn rửa bát"
+     ],
+     [
+      "wardrobe",
+      "tủ đựng quần áo"
+     ],
+     [
+      "cooker",
+      "bếp nấu"
+     ]
+    ],
+    "why": "Khớp các từ vựng chỉ đồ đạc trong nhà với nghĩa tiếng Việt tương ứng."
+   }
+  ]
+ },
+ "unresolved": []
+}

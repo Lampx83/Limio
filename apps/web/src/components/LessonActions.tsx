@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
+import { useT } from "@/lib/i18n/client";
 
 interface Note {
   id: string;
@@ -136,10 +137,14 @@ export default function LessonActions({
 export function LessonNotes({
   lessonId,
   hideHeading = false,
+  onCount,
 }: {
   lessonId: string;
   hideHeading?: boolean;
+  /** Báo số ghi chú mỗi khi danh sách đổi (panel phải hiện "Ghi chú · n"). */
+  onCount?: (n: number) => void;
 }) {
+  const t = useT();
   const [notes, setNotes] = useState<Note[]>([]);
   const [body, setBody] = useState("");
   const [timestamp, setTimestamp] = useState<string>("");
@@ -150,6 +155,7 @@ export function LessonNotes({
     if (res.ok) {
       const data = await res.json();
       setNotes(data.items);
+      onCount?.((data.items as unknown[]).length);
     }
   }
 
@@ -184,48 +190,50 @@ export function LessonNotes({
   return (
     <section>
       {!hideHeading && (
-        <h2 className="text-xl font-semibold">Ghi chú của tôi</h2>
+        <h2 className="text-xl font-semibold">{t("ai.notes.heading")}</h2>
       )}
       <form
         onSubmit={onSubmit}
-        className="mt-4 space-y-3 rounded-xl border border-token bg-[rgb(var(--surface-muted))] p-3"
+        className={`space-y-2 rounded-xl border border-token bg-[rgb(var(--surface-muted))] p-2.5 ${hideHeading ? "" : "mt-4"}`}
       >
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          rows={3}
-          placeholder="Viết ghi chú... (insight, câu hỏi, link tham khảo)"
+          rows={2}
+          placeholder={t("ai.notes.placeholder")}
           className="textarea"
         />
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <input
             type="number"
             min={0}
             value={timestamp}
             onChange={(e) => setTimestamp(e.target.value)}
-            placeholder="Timestamp (s)"
-            className="input w-32 text-sm"
+            placeholder={t("ai.notes.secPlaceholder")}
+            title={t("ai.notes.secTitle")}
+            aria-label={t("ai.notes.secAria")}
+            className="input w-20 text-sm"
           />
           <button
             type="submit"
             disabled={submitting || !body.trim()}
-            className="btn-primary btn-sm"
+            className="btn-primary btn-sm ml-auto"
           >
-            Lưu ghi chú
+            {t("ai.notes.save")}
           </button>
         </div>
       </form>
 
       {notes.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-token p-6 text-center text-sm text-faint">
-          Chưa có ghi chú nào.
+        <div className="mt-3 rounded-xl border border-dashed border-token px-3 py-3 text-center text-sm text-faint">
+          {t("ai.notes.empty")}
         </div>
       ) : (
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-3 space-y-1.5">
           {notes.map((n) => (
             <li
               key={n.id}
-              className="flex items-start justify-between gap-3 rounded-xl border border-token bg-[rgb(var(--surface))] p-3"
+              className="flex items-start justify-between gap-3 rounded-xl border border-token bg-[rgb(var(--surface))] p-2.5"
             >
               <div className="min-w-0 flex-1">
                 {n.timestampSec !== null && (
@@ -239,7 +247,7 @@ export function LessonNotes({
                 onClick={() => onDelete(n.id)}
                 className="text-xs font-medium text-danger-600 hover:underline"
               >
-                Xóa
+                {t("ai.notes.delete")}
               </button>
             </li>
           ))}

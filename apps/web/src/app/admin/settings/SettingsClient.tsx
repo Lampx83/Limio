@@ -3,47 +3,10 @@
 import { useRef, useState, useTransition } from "react";
 import { toast } from "@/lib/toast";
 import { apiUrl } from "@/lib/apiUrl";
+import ToggleRow from "@/components/ui/ToggleRow";
 
 const MAX_SIGNATURE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_SIGNATURE_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-
-function ToggleRow({
-  label,
-  description,
-  checked,
-  onChange,
-  disabled,
-}: {
-  label: string;
-  description: string;
-  checked: boolean;
-  onChange: (val: boolean) => void;
-  disabled: boolean;
-}) {
-  return (
-    <div className="flex items-start justify-between gap-4 py-4">
-      <div className="flex-1">
-        <p className="text-sm font-semibold">{label}</p>
-        <p className="mt-0.5 text-xs text-muted">{description}</p>
-      </div>
-      <button
-        role="switch"
-        aria-checked={checked}
-        disabled={disabled}
-        onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
-          checked ? "bg-brand-600" : "bg-[rgb(var(--surface-muted))]"
-        }`}
-      >
-        <span
-          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition-transform ${
-            checked ? "translate-x-5" : "translate-x-0"
-          }`}
-        />
-      </button>
-    </div>
-  );
-}
 
 interface BankSettings {
   bankName: string;
@@ -51,7 +14,11 @@ interface BankSettings {
   accountName: string;
 }
 
+/** `general`: đăng ký, chữ ký, footer. `payment`: bật/tắt thanh toán và tài khoản nhận tiền mua token. Trang cài đặt dựng hai bản, mỗi tab một bản. */
+export type SettingsPart = "general" | "payment";
+
 export default function SettingsClient({
+  part,
   initialPaymentEnabled,
   initialRegisterEnabled,
   initialFooterText,
@@ -61,6 +28,7 @@ export default function SettingsClient({
   initialSignatureName,
   initialSignatureTitle,
 }: {
+  part: SettingsPart;
   initialPaymentEnabled: boolean;
   initialRegisterEnabled: boolean;
   initialFooterText: string;
@@ -254,22 +222,23 @@ export default function SettingsClient({
   return (
     <div className="space-y-6">
       {/* Đăng ký tài khoản trên trang chủ */}
+      {part === "general" && (
       <section className="card">
         <header className="border-b border-token pb-4">
           <h2 className="text-base font-semibold">Đăng ký tài khoản</h2>
           <p className="mt-1 text-xs text-muted">
-            Nút/mục mời tạo tài khoản mới ở trang chủ. Không chặn truy cập trực tiếp trang{" "}
-            <code>/register</code> — chỉ ẩn lời mời trên trang chủ.
+            Nút/mục mời tạo tài khoản mới ở trang chủ, header, footer và trang đăng nhập. Không chặn truy cập trực tiếp trang{" "}
+            <code>/register</code> — chỉ ẩn lời mời.
           </p>
         </header>
 
         <div className="divide-y divide-token">
           <ToggleRow
-            label="Hiện mục đăng ký tài khoản ở trang chủ"
+            label="Hiện mục đăng ký tài khoản"
             description={
               registerEnabled
-                ? "Đang bật — trang chủ hiện các nút mời tạo tài khoản học viên/giáo viên."
-                : "Đang tắt — trang chủ ẩn các nút đăng ký, chỉ còn lối vào khám phá khoá học."
+                ? "Đang bật — các nút mời tạo tài khoản học viên/giáo viên."
+                : "Đang tắt — các nút đăng ký bị ẩn khắp nơi, chỉ còn lối vào khám phá khoá học."
             }
             checked={registerEnabled}
             onChange={toggleRegister}
@@ -277,8 +246,10 @@ export default function SettingsClient({
           />
         </div>
       </section>
+      )}
 
       {/* Payment section */}
+      {part === "payment" && (
       <section className="card">
         <header className="border-b border-token pb-4">
           <h2 className="text-base font-semibold">Thanh toán & Định giá</h2>
@@ -304,13 +275,16 @@ export default function SettingsClient({
 
         {paymentEnabled && (
           <div className="mt-4 rounded-xl border border-warning-200 bg-warning-50 px-4 py-3 text-xs text-warning-800">
-            <strong>Gateway chưa tích hợp.</strong> Khoá học có phí sẽ hiện nút "Mua khoá học"
-            nhưng thanh toán thực tế chưa hoạt động. Cần cấu hình Stripe/VNPay trước khi thu tiền thật.
+            <strong>Cổng thanh toán:</strong> khoá có phí cần ít nhất một cổng đã cấu hình đủ khoá (Stripe,
+            VNPay hoặc SePay, ở mục &ldquo;Cổng thanh toán&rdquo; bên dưới) hoặc dùng mã kích hoạt cho người
+            trả tiền ngoài hệ thống. Xem docs/van-hanh/cong-thanh-toan.md.
           </div>
         )}
       </section>
+      )}
 
       {/* Chữ ký đại diện Limio — A6, hiện trên chứng nhận hoàn thành khoá học */}
+      {part === "general" && (
       <section className="card">
         <header className="border-b border-token pb-4">
           <h2 className="text-base font-semibold">Chữ ký Limio</h2>
@@ -408,8 +382,10 @@ export default function SettingsClient({
           </button>
         </div>
       </section>
+      )}
 
       {/* Tài khoản nhận tiền mua token AI */}
+      {part === "payment" && (
       <section className="card">
         <header className="border-b border-token pb-4">
           <h2 className="text-base font-semibold">
@@ -499,8 +475,10 @@ export default function SettingsClient({
           </div>
         </div>
       </section>
+      )}
 
       {/* Footer section */}
+      {part === "general" && (
       <section className="card">
         <header className="border-b border-token pb-4">
           <h2 className="text-base font-semibold">Footer trang công khai</h2>
@@ -559,6 +537,7 @@ export default function SettingsClient({
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

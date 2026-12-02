@@ -4,9 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { apiUrl } from "@/lib/apiUrl";
+import { discountPercent } from "@/lib/formatPrice";
 import { plainToRichHtml } from "@/lib/richText";
 import SafeHtml from "@/components/SafeHtml";
 import { toast } from "@/lib/toast";
+import { lmsErrorMessage } from "@/lib/lmsErrors";
+import CourseCoverUpload from "./CourseCoverUpload";
 import { BarChart3, Languages, Tag, Wallet, PencilLine, Sparkles, BookOpen, type LucideIcon } from "lucide-react";
 
 const RichTextEditor = dynamic(() => import("@/components/RichTextEditor"), {
@@ -20,10 +23,18 @@ interface Initial {
   language: string;
   category: string;
   priceCents: number | null;
+  /** Giá gốc hiển thị gạch ngang (khuyến mãi). */
+  originalPriceCents?: number | null;
   currency: string;
   personalizationEnabled: boolean;
+  languageMode: boolean;
   publicAccess: boolean;
   enrollMode: "open" | "invite_only";
+  /** Thông tin sách (nếu có) và ảnh bìa — docs/tieu-chi/trang-khoa-hoc-banner-sach.md. */
+  publisher: string;
+  authors: string;
+  edition: string;
+  coverUrl: string | null;
 }
 
 const FACT_TONE: Record<string, { chip: string; icon: string }> = {
@@ -56,9 +67,12 @@ const FACT_TONE: Record<string, { chip: string; icon: string }> = {
 export default function CourseMetaForm({
   courseId,
   initial,
+  showResearch = false,
 }: {
   courseId: string;
   initial: Initial;
+  /** Cờ Cá nhân hoá học tập là công cụ nghiên cứu: chỉ Researcher thấy. */
+  showResearch?: boolean;
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -73,12 +87,21 @@ export default function CourseMetaForm({
       ? String(initial.priceCents)
       : "",
   );
+  const [originalPriceCents, setOriginalPriceCents] = useState<string>(
+    initial.originalPriceCents !== null && initial.originalPriceCents !== undefined
+      ? String(initial.originalPriceCents)
+      : "",
+  );
   const [currency, setCurrency] = useState(initial.currency || "VND");
   const [personalizationEnabled, setPersonalizationEnabled] = useState(
     initial.personalizationEnabled,
   );
+  const [languageMode, setLanguageMode] = useState(initial.languageMode);
   const [publicAccess, setPublicAccess] = useState(initial.publicAccess);
   const [enrollMode, setEnrollMode] = useState(initial.enrollMode);
+  const [publisher, setPublisher] = useState(initial.publisher);
+  const [authors, setAuthors] = useState(initial.authors);
+  const [edition, setEdition] = useState(initial.edition);
   const [busy, setBusy] = useState(false);
 
   const LEVEL_LABEL: Record<string, string> = {
@@ -99,7 +122,9 @@ export default function CourseMetaForm({
       [Languages, "Ngôn ngữ", initial.language === "vi" ? "Tiếng Việt" : "English", "sky"],
       ...(initial.category ? ([[Tag, "Category", initial.category, "violet"]] as Array<[LucideIcon, string, string, string]>) : []),
       [Wallet, "Giá", priceDisplay, "lime"],
-      initial.personalizationEnabled
+      initial.languageMode
+        ? [Languages, "Chế độ", "Ngoại ngữ (4 kỹ năng)", "pink"]
+        : initial.personalizationEnabled
         ? [Sparkles, "Chế độ", "AI Feedback", "pink"]
         : [BookOpen, "Chế độ", "LMS thường", "slate"],
     ];
@@ -171,6 +196,7 @@ export default function CourseMetaForm({
     e.preventDefault();
     setBusy(true);
     const parsedPrice = priceCents.trim() === "" ? null : parseInt(priceCents, 10);
+    const parsedOriginal = originalPriceCents.trim() === "" ? null : parseInt(originalPriceCents, 10);
     const res = await fetch(apiUrl(`/api/instructor/courses/${courseId}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -181,10 +207,16 @@ export default function CourseMetaForm({
         language,
         category: category.trim() || null,
         priceCents: parsedPrice,
+        originalPriceCents: parsedOriginal,
         currency,
         personalizationEnabled,
+        languageMode,
         publicAccess,
         enrollMode,
+        // Rỗng = xoá (máy chủ chuẩn hoá thành null).
+        publisher,
+        authors,
+        edition,
       }),
     });
     setBusy(false);
@@ -196,7 +228,10 @@ export default function CourseMetaForm({
     } else {
       const data = await res.json().catch(() => ({}));
       toast.error("Lưu thất bại", {
-        description: data.error ?? "Vui lòng thử lại.",
+        description:
+          data.error === "language_mode_requires_personalization"
+            ? lmsErrorMessage(data.error, res.status)
+            : (data.error ?? "Vui lòng thử lại."),
       });
     }
   }
@@ -260,22 +295,78 @@ export default function CourseMetaForm({
           />
         </div>
       </div>
+      <fieldset className="space-y-3 rounded-xl border border-token p-4">
+        <legend className="px-1 text-sm font-semibold">Thông tin sách (nếu có)</legend>
+        <p className="text-xs text-muted">
+          Khoá dạy theo một giáo trình thì điền để hiện dưới tên khoá ở banner, thư viện giáo trình và trang danh mục. Bỏ trống nếu không dùng.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label className="label" htmlFor="cm-publisher">Nhà xuất bản</label>
+            <input id="cm-publisher" value={publisher} onChange={(e) => setPublisher(e.target.value)} maxLength={120} className="input mt-1.5" placeholder="National Geographic Learning" />
+          </div>
+          <div>
+            <label className="label" htmlFor="cm-authors">Tác giả</label>
+            <input id="cm-authors" value={authors} onChange={(e) => setAuthors(e.target.value)} maxLength={120} className="input mt-1.5" placeholder="Neil J Anderson" />
+          </div>
+          <div>
+            <label className="label" htmlFor="cm-edition">Lần xuất bản</label>
+            <input id="cm-edition" value={edition} onChange={(e) => setEdition(e.target.value)} maxLength={120} className="input mt-1.5" placeholder="Third Edition" />
+          </div>
+        </div>
+        <div>
+          <span className="label">Ảnh bìa / banner</span>
+          <div className="mt-1.5">
+            <CourseCoverUpload courseId={courseId} initialUrl={initial.coverUrl} />
+          </div>
+        </div>
+      </fieldset>
+      {showResearch && (
+        <div className="rounded-xl border border-token bg-[rgb(var(--surface-muted))] p-4">
+          <label className="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={personalizationEnabled}
+              disabled={languageMode}
+              onChange={(e) => setPersonalizationEnabled(e.target.checked)}
+              className="mt-1 h-4 w-4 shrink-0"
+            />
+            <div className="min-w-0">
+              <span className="font-medium">Cá nhân hoá học tập</span>
+              {languageMode && (
+                <span className="mt-0.5 block text-xs text-muted">
+                  Đang bị khoá vì Chế độ ngoại ngữ đang bật — tắt Chế độ ngoại ngữ trước nếu muốn tắt mục này.
+                </span>
+              )}
+              <p className="mt-1 text-xs text-muted">
+                Bật: hệ thống tự coi mỗi bài học là một chủ đề để theo dõi mức
+                thành thạo của từng học viên, rồi gợi ý ôn tập và lộ trình riêng —
+                bạn không cần gắn chủ đề thủ công. Các bài học hiện có cũng được
+                tự gắn chủ đề.
+                Tắt: khoá học chạy như LMS thông thường.
+              </p>
+            </div>
+          </label>
+        </div>
+      )}
       <div className="rounded-xl border border-token bg-[rgb(var(--surface-muted))] p-4">
-        <label className="flex items-start gap-3 cursor-pointer">
+        <label className={`flex items-start gap-3 ${personalizationEnabled ? "cursor-pointer" : "opacity-60"}`}>
           <input
             type="checkbox"
-            checked={personalizationEnabled}
-            onChange={(e) => setPersonalizationEnabled(e.target.checked)}
+            checked={languageMode}
+            disabled={!personalizationEnabled}
+            onChange={(e) => setLanguageMode(e.target.checked)}
             className="mt-1 h-4 w-4 shrink-0"
           />
           <div className="min-w-0">
-            <span className="font-medium">Cá nhân hoá học tập</span>
+            <span className="font-medium">Chế độ ngoại ngữ</span>
             <p className="mt-1 text-xs text-muted">
-              Bật: hệ thống tự coi mỗi bài học là một chủ đề để theo dõi mức
-              thành thạo của từng học viên, rồi gợi ý ôn tập và lộ trình riêng —
-              bạn không cần gắn chủ đề thủ công. Các bài học hiện có cũng được
-              tự gắn chủ đề.
-              Tắt: khoá học chạy như LMS thông thường.
+              Bật: học viên có trang Hồ sơ 4 kỹ năng (nghe, nói, đọc, viết), và form sửa bài có ô chọn kỹ năng của bài.
+              Học viên chỉ thấy nhãn mức độ, không thấy phần trăm.
+              {!personalizationEnabled &&
+                (showResearch
+                  ? " Cần bật Cá nhân hoá học tập trước."
+                  : " Khoá này chưa bật cá nhân hoá nên chưa dùng được; liên hệ quản trị để được bật.")}
             </p>
           </div>
         </label>
@@ -325,8 +416,29 @@ export default function CourseMetaForm({
                   </select>
                 </span>
               )}
+              {enrollMode === "open" && priceCents.trim() !== "" && (
+                <span className="mt-2 flex items-center gap-2">
+                  <input
+                    type="number"
+                    min={0}
+                    step={1000}
+                    value={originalPriceCents}
+                    onChange={(e) => setOriginalPriceCents(e.target.value)}
+                    placeholder="Giá gốc (gạch ngang), để trống = không khuyến mãi"
+                    className="input flex-1"
+                    aria-label="Giá gốc"
+                  />
+                  {(() => {
+                    const pct = discountPercent(parseInt(originalPriceCents, 10), parseInt(priceCents, 10));
+                    return pct === null ? null : (
+                      <span className="whitespace-nowrap text-xs font-bold text-red-600">Giảm {pct}%</span>
+                    );
+                  })()}
+                </span>
+              )}
               {enrollMode === "open" && (
                 <span className="mt-1 block text-xs text-faint">
+                  Ô trên là giá bán (khuyến mãi); ô giá gốc chỉ để hiện gạch ngang và tính % giảm, không đổi số tiền thu.{" "}
                   {currency === "VND"
                     ? "Nhập số nguyên (đồng). Ví dụ: 299000."
                     : "Nhập số cents. Ví dụ: 999 = $9.99."}{" "}
@@ -348,6 +460,7 @@ export default function CourseMetaForm({
                   );
                   if (!ok) return;
                   setPriceCents("");
+                  setOriginalPriceCents("");
                 }
                 setEnrollMode("invite_only");
               }}

@@ -1,15 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { toast } from "@/lib/toast";
+import { AI_GRADE_CHAR_BUDGET_TEXT, AI_GRADE_PAGE_LIMIT, estimatePages } from "@feedbackme/shared-types";
+
+type Unread = { what: string; why: string };
 
 function describeAiGradeError(status: number, code: string | undefined): string {
   if (code === "unauthorized") return "Phiên đăng nhập đã hết hạn — tải lại trang.";
   if (code === "forbidden") return "Bạn không có quyền chấm bài này.";
   if (code === "submission_not_found") return "Không tìm thấy bài nộp (có thể đã bị xoá).";
   if (code === "empty_submission") return "Bài nộp đang trống — không có gì để AI đọc.";
+  if (code === "attachment_unreadable") return "AI không đọc được bài này.";
   if (code === "openai_not_configured") return "Chưa cấu hình AI cho hệ thống — báo admin.";
   if (code === "global_token_cap" || code === "daily_token_cap")
     return "Hệ thống đang vượt hạn mức dùng AI hôm nay — thử lại sau.";
@@ -19,51 +23,112 @@ function describeAiGradeError(status: number, code: string | undefined): string 
   return "Gợi ý điểm thất bại. Thử lại sau.";
 }
 
+/** Gợi ý AI đã lưu từ lần chấm hàng loạt (chưa phải điểm chốt). */
+export type SavedAiSuggestion = {
+  score: number;
+  feedback: string;
+  rationale: string;
+  criteria: { name: string; maxPoints: number; points: number }[] | null;
+  hadRubric: boolean;
+  unread: Unread | null;
+  truncated: { sentChars: number; totalChars: number } | null;
+  /** `stale` = học viên đã nộp lại sau khi AI đọc — không điền sẵn. */
+  state: "fresh" | "stale";
+};
+
 export default function GradeForm({
   submissionId,
   maxScore,
   initialScore,
   initialFeedback,
   isGraded,
+  attachmentUrl = null,
+  aiSuggestion = null,
+  onDirtyChange,
+  onSavedNext,
 }: {
   submissionId: string;
   maxScore: number;
   initialScore: number | null;
   initialFeedback: string | null;
   isGraded: boolean;
+  /** Có tệp/link đính kèm → nói trước cho GV biết AI đọc được tới đâu. */
+  attachmentUrl?: string | null;
+  /** Gợi ý AI đã lưu sẵn (chấm hàng loạt). Bài chưa chấm + gợi ý còn mới thì điền sẵn vào ô điểm/nhận xét. */
+  aiSuggestion?: SavedAiSuggestion | null;
+  /** Báo khi điểm/nhận xét đang khác bản đã lưu — để modal hỏi trước khi chuyển bài. */
+  onDirtyChange?: (dirty: boolean) => void;
+  /** Có bài kế tiếp → hiện nút "Chấm & bài tiếp"; gọi sau khi lưu thành công. */
+  onSavedNext?: (() => void) | null;
 }) {
   const router = useRouter();
-  const [score, setScore] = useState(
-    initialScore !== null ? String(initialScore) : "",
-  );
-  const [feedback, setFeedback] = useState(initialFeedback ?? "");
+  // Điền sẵn từ gợi ý AI chỉ khi bài CHƯA chấm và gợi ý còn mới. Mốc "chưa lưu" tính theo phần điền sẵn: điền sẵn rồi
+  // để nguyên thì chuyển bài không bị hỏi "chưa lưu" (vẫn chưa ghi gì vào DB — chỉ "Chấm điểm" mới ghi).
+  const seed = !isGraded && aiSuggestion?.state === "fresh" ? aiSuggestion : null;
+  const baseScore = initialScore ?? seed?.score ?? null;
+  const baseFeedback = initialFeedback ?? seed?.feedback ?? "";
+  const [score, setScore] = useState(baseScore !== null ? String(baseScore) : "");
+  const [feedback, setFeedback] = useState(baseFeedback);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const scoreDirty =
+      score.trim() === ""
+        ? baseScore !== null
+        : Number(score) !== baseScore;
+    const feedbackDirty = feedback.trim() !== baseFeedback.trim();
+    onDirtyChange?.(scoreDirty || feedbackDirty);
+  }, [score, feedback, baseScore, baseFeedback, onDirtyChange]);
+  useEffect(() => () => onDirtyChange?.(false), [onDirtyChange]);
   const [scoreError, setScoreError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiNote, setAiNote] = useState<string | null>(null);
+  const [aiUnread, setAiUnread] = useState<Unread | null>(null);
+  const [aiTruncated, setAiTruncated] = useState<{ sentChars: number; totalChars: number } | null>(null);
 
   async function suggestWithAi() {
     setAiBusy(true);
     setAiError(null);
     setAiNote(null);
+    setAiUnread(null);
+    setAiTruncated(null);
     try {
       const res = await fetch(apiUrl(`/api/submissions/${submissionId}/suggest-grade`), {
         method: "POST",
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setAiError(describeAiGradeError(res.status, (d as { error?: string }).error));
+        const err = d as { error?: string; details?: Unread };
+        setAiError(describeAiGradeError(res.status, err.error));
+        if (err.error === "attachment_unreadable" && err.details) setAiUnread(err.details);
         return;
       }
-      const suggestion = d as { score: number; feedback: string; rationale: string; hadRubric: boolean };
+      const suggestion = d as {
+        score: number;
+        feedback: string;
+        rationale: string;
+        hadRubric: boolean;
+        criteria?: { name: string; maxPoints: number; points: number }[];
+        read?: string[];
+        unread?: Unread | null;
+        truncated?: { sentChars: number; totalChars: number };
+      };
       setScore(String(suggestion.score));
       setFeedback(suggestion.feedback);
       setScoreError(null);
+      setAiUnread(suggestion.unread ?? null);
+      setAiTruncated(suggestion.truncated ?? null);
       setAiNote(
+        (suggestion.read?.length ? `AI đã đọc: ${suggestion.read.join(", ")}. ` : "") +
         (suggestion.hadRubric ? "" : "⚠ Chưa có rubric — hãy nhập ở ô Rubric chấm điểm phía trên để AI chấm sát hơn. ") +
-          `AI: ${suggestion.rationale}`,
+          `AI: ${suggestion.rationale}` +
+          (suggestion.criteria?.length
+            ? ` — Theo tiêu chí: ${suggestion.criteria
+                .map((c) => `${c.name} ${c.points}/${c.maxPoints}`)
+                .join("; ")}.`
+            : ""),
       );
     } catch {
       setAiError("Mất kết nối tới máy chủ. Kiểm tra mạng rồi thử lại.");
@@ -81,12 +146,12 @@ export default function GradeForm({
     return null;
   }
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  /** Lưu điểm + nhận xét. Trả true khi server đã lưu. */
+  async function save(): Promise<boolean> {
     const err = validateScore(score);
     if (err) {
       setScoreError(err);
-      return;
+      return false;
     }
     setBusy(true);
     setServerError(null);
@@ -102,12 +167,25 @@ export default function GradeForm({
     if (res.ok) {
       toast.success(isGraded ? "Đã cập nhật điểm" : "Đã chấm xong");
       router.refresh();
-    } else {
-      const d = await res.json().catch(() => ({}));
-      const msg = d.error ?? "Không lưu được điểm";
-      setServerError(msg);
-      toast.error(msg);
+      return true;
     }
+    const d = await res.json().catch(() => ({}));
+    const msg = d.error ?? "Không lưu được điểm";
+    setServerError(msg);
+    toast.error(msg);
+    return false;
+  }
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    await save();
+  }
+
+  // Lưu xong mới chuyển; lưu lỗi thì ở lại để GV thấy lỗi và không mất nội dung.
+  async function saveAndNext() {
+    if (!onSavedNext || !(await save())) return;
+    onDirtyChange?.(false); // đã lưu: chuyển bài không cần hỏi "chưa lưu"
+    onSavedNext();
   }
 
   const scoreInputId = `grade-score-${submissionId}`;
@@ -115,6 +193,47 @@ export default function GradeForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-3" noValidate>
+      {aiSuggestion && !isGraded && (
+        <div className="rounded-lg border border-violet-200 bg-violet-50 p-3 text-xs text-violet-900">
+          <p className="font-medium">
+            ✨ Gợi ý của AI (chưa chốt): {aiSuggestion.score}/{maxScore}
+            {aiSuggestion.state === "stale" && " — bài đã được nộp lại sau khi AI đọc, không điền sẵn"}
+          </p>
+          {aiSuggestion.state === "fresh" && (
+            <p className="mt-1">Điểm và nhận xét bên dưới được điền sẵn từ gợi ý này. Bạn xem lại và bấm &ldquo;Chấm điểm&rdquo; thì mới lưu.</p>
+          )}
+          <p className="mt-1">AI: {aiSuggestion.rationale}</p>
+          {aiSuggestion.criteria && aiSuggestion.criteria.length > 0 && (
+            <p className="mt-1">
+              Theo tiêu chí: {aiSuggestion.criteria.map((c) => `${c.name} ${c.points}/${c.maxPoints}`).join("; ")}.
+            </p>
+          )}
+          {!aiSuggestion.hadRubric && <p className="mt-1">⚠ Chưa có rubric nên AI chấm kém căn cứ hơn.</p>}
+          {aiSuggestion.unread && (
+            <p className="mt-1">
+              ⚠ AI chưa đọc {aiSuggestion.unread.what} học viên nộp kèm. {aiSuggestion.unread.why}
+            </p>
+          )}
+          {aiSuggestion.truncated && (
+            <p className="mt-1">
+              ⚠ Bài dài khoảng {estimatePages(aiSuggestion.truncated.totalChars)} trang — AI chỉ chấm phần đầu.
+            </p>
+          )}
+          {aiSuggestion.state === "stale" && (
+            <button
+              type="button"
+              className="mt-2 rounded border border-violet-300 bg-white px-2 py-1 text-xs font-medium hover:bg-violet-100"
+              onClick={() => {
+                setScore(String(aiSuggestion.score));
+                setFeedback(aiSuggestion.feedback);
+                setScoreError(null);
+              }}
+            >
+              Vẫn dùng gợi ý cũ
+            </button>
+          )}
+        </div>
+      )}
       <div>
         <button
           type="button"
@@ -127,10 +246,32 @@ export default function GradeForm({
         <p className="mt-1.5 text-[11px] text-faint">
           AI đọc đề bài, rubric (nếu có) và bài nộp rồi điền tạm điểm + nhận xét —
           bạn xem lại trước khi bấm &ldquo;Chấm điểm&rdquo;, AI không tự lưu gì cả.
+          {attachmentUrl && (
+            <>
+              {" "}
+              Tệp đính kèm: AI đọc được chữ trong PDF/Word, Google Docs/Trang tính/Trang trình bày đã mở quyền
+              xem, và nghe bài nói (chưa có bản chữ thì chuyển ngay, tính vào ví AI của bạn). AI không chấm ảnh
+              và video — phần đó bạn tự xem.
+            </>
+          )}{" "}
+          AI sẽ chấm tối đa được {AI_GRADE_CHAR_BUDGET_TEXT} ký tự (khoảng {AI_GRADE_PAGE_LIMIT} trang) mỗi bài;
+          muốn AI chấm đủ, hãy yêu cầu sinh viên nộp không quá {AI_GRADE_PAGE_LIMIT} trang.
         </p>
         {aiError && (
           <p role="alert" className="banner-danger mt-1.5 text-sm">
             {aiError}
+          </p>
+        )}
+        {aiTruncated && (
+          <p role="status" className="banner-warning mt-1.5 text-xs">
+            ⚠ Bài dài khoảng {estimatePages(aiTruncated.totalChars)} trang — AI sẽ chấm tối đa được{" "}
+            {AI_GRADE_CHAR_BUDGET_TEXT} ký tự (khoảng {AI_GRADE_PAGE_LIMIT} trang) nên điểm gợi ý chưa tính phần
+            sau. Muốn AI chấm đủ, hãy yêu cầu sinh viên nộp không quá {AI_GRADE_PAGE_LIMIT} trang.
+          </p>
+        )}
+        {aiUnread && (
+          <p role="status" className="banner-warning mt-1.5 text-xs">
+            ⚠ AI chưa đọc {aiUnread.what} học viên nộp kèm. {aiUnread.why}
           </p>
         )}
         {aiNote && <p className="mt-1.5 text-xs text-muted">{aiNote}</p>}
@@ -191,6 +332,16 @@ export default function GradeForm({
         >
           {busy ? "Đang lưu..." : isGraded ? "Cập nhật điểm" : "✓ Chấm điểm"}
         </button>
+        {onSavedNext && (
+          <button
+            type="button"
+            onClick={saveAndNext}
+            disabled={busy || !!scoreError}
+            className="btn-secondary btn-sm"
+          >
+            {isGraded ? "Cập nhật & bài tiếp →" : "Chấm & bài tiếp →"}
+          </button>
+        )}
         {serverError && (
           <span className="text-xs text-danger-600" role="alert">
             {serverError}

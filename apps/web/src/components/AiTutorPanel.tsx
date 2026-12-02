@@ -1,11 +1,15 @@
 "use client";
 
-import { Bot } from "lucide-react";
+import { Bot, Check, Copy, Maximize2, Minimize2, Quote, SendHorizontal, Sparkles, X } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { FabTip } from "./lesson/TeacherBar";
 
 import { useEffect, useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { useAiTokensPageUnlocked } from "./AiTokensPageContext";
+import { useT, useUiLang } from "@/lib/i18n/client";
+import type { MessageKey } from "@/lib/i18n/dict";
 
 interface Message {
   id: string;
@@ -14,26 +18,68 @@ interface Message {
   createdAt: string | Date;
 }
 
-export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
+const SUGGESTIONS: MessageKey[] = ["ai.suggest.summary", "ai.suggest.simplify", "ai.suggest.quiz"];
+
+/**
+ * Tách phần trích dẫn đứng đầu tin nhắn ("> đoạn bôi đen") khỏi câu hỏi. Server
+ * lưu trích đoạn chung với tin nhắn để lịch sử hội thoại còn nguyên ngữ cảnh,
+ * nên giao diện phải tự tách ra khi vẽ.
+ */
+function splitQuote(content: string): { quote: string | null; text: string } {
+  const lines = content.split("\n");
+  const q: string[] = [];
+  while (lines.length && lines[0]?.startsWith("> ")) q.push(lines.shift()!.slice(2));
+  if (!q.length) return { quote: null, text: content };
+  return { quote: q.join("\n"), text: lines.join("\n").replace(/^\n+/, "") };
+}
+
+export default function AiTutorPanel({
+  lessonId,
+  docked = false,
+  active = false,
+  ask = null,
+  onRequestOpen,
+}: {
+  lessonId: string;
+  /**
+   * Chế độ gắn cố định trong panel phải của khung bài học (docs/tieu-chi/limio-language-bai-hoc-3-cot.md): không có nút nổi,
+   * không có cửa sổ nổi; hiển thị khi `active` (panel mở và đang ở tab AI), vẫn giữ hội thoại khi chuyển tab.
+   */
+  docked?: boolean;
+  active?: boolean;
+  /** Đoạn bôi đen ("Hỏi AI") do panel chuyển xuống; `nonce` đổi mỗi lần để cùng một đoạn vẫn kích hoạt lại. */
+  ask?: { quote: string; nonce: number } | null;
+  /** Chế độ gắn cố định: yêu cầu panel mở (vd. liên kết `?hoi=`). */
+  onRequestOpen?: () => void;
+}) {
+  const t = useT();
+  const uiLang = useUiLang();
   const tokensUnlocked = useAiTokensPageUnlocked();
-  const [open, setOpen] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  const open = docked ? active : openState;
+  const setOpen = (v: boolean) => {
+    if (docked) {
+      if (v) onRequestOpen?.();
+    } else {
+      setOpenState(v);
+    }
+  };
+  const [expanded, setExpanded] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
+  // Đoạn bôi đen trong bài đang đính kèm câu hỏi kế tiếp ("Hỏi AI").
+  const [quote, setQuote] = useState<string | null>(null);
   const [streaming, setStreaming] = useState(false);
   const [streamBuffer, setStreamBuffer] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [usage, setUsage] = useState<{
-    tokensInput: number;
-    tokensOutput: number;
-    costUsd: number;
-  } | null>(null);
   const [budget, setBudget] = useState<{
     estimatedTurns: number;
     total: number;
     purchased: number;
   } | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   // Nạp số dư khi mở panel và sau mỗi lượt. Chính lời gọi này cũng là lúc hạn
   // mức tháng được cấp, nên mở panel đầu tháng là đã thấy quota mới.
@@ -55,6 +101,29 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
     window.history.replaceState({}, "", url.toString());
   }, []);
 
+  // "Hỏi AI" từ vùng bôi đen trong bài (LessonAnnotations). Cùng nguyên tắc như
+  // trên: mở khung, đính trích đoạn, để người học tự gõ câu hỏi rồi mới gửi.
+  useEffect(() => {
+    if (docked) return; // chế độ gắn cố định: panel phải lắng nghe sự kiện và chuyển xuống qua `ask`
+    const onAsk = (e: Event) => {
+      const q = (e as CustomEvent<{ quote?: string }>).detail?.quote?.trim();
+      if (!q) return;
+      setQuote(q);
+      setOpen(true);
+      setTimeout(() => inputRef.current?.focus(), 80);
+    };
+    window.addEventListener("limio:ask-ai", onAsk);
+    return () => window.removeEventListener("limio:ask-ai", onAsk);
+  }, [docked]);
+
+  // Chế độ gắn cố định: nhận đoạn bôi đen từ panel, đính vào câu hỏi kế tiếp (không tự gửi).
+  useEffect(() => {
+    if (!docked || !ask) return;
+    setQuote(ask.quote);
+    setTimeout(() => inputRef.current?.focus(), 80);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [docked, ask?.nonce]);
+
   useEffect(() => {
     if (!open) return;
     void refreshBudget();
@@ -71,7 +140,9 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
       }
       const d = await r.json();
       setConversationId(d.conversation.id);
-      setMessages(d.conversation.messages ?? []);
+      setMessages(
+        ((d.conversation.messages ?? []) as Message[]).filter((m) => m.role !== "system"),
+      );
     })();
   }, [open, conversationId, lessonId]);
 
@@ -81,9 +152,18 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
     }
   }, [messages, streamBuffer]);
 
-  async function send() {
-    const text = input.trim();
+  // Ô nhập tự cao theo nội dung, tối đa ~6 dòng.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 144)}px`;
+  }, [input, open]);
+
+  async function send(override?: string) {
+    const text = (override ?? input).trim();
     if (!text || streaming) return;
+    const attached = quote;
     setError(null);
     setStreaming(true);
     setStreamBuffer("");
@@ -91,18 +171,28 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
     const userMsg: Message = {
       id: `u-${Date.now()}`,
       role: "user",
-      content: text,
+      // Cùng định dạng server lưu, để tin nhắn không đổi hình khi tải lại.
+      content: attached
+        ? `${attached.split("\n").map((l) => `> ${l}`).join("\n")}\n\n${text}`
+        : text,
       createdAt: new Date().toISOString(),
     };
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
+    setQuote(null);
 
     let acc = "";
     try {
       const res = await fetch(apiUrl("/api/ai/tutor"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lessonId, message: text, conversationId }),
+        body: JSON.stringify({
+          lessonId,
+          message: text,
+          conversationId,
+          locale: uiLang,
+          ...(attached ? { quote: attached } : {}),
+        }),
       });
       if (!res.ok || !res.body) {
         const d = await res.json().catch(() => ({}));
@@ -139,12 +229,6 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
           } else if (event === "delta") {
             acc += data;
             setStreamBuffer(acc);
-          } else if (event === "done") {
-            try {
-              setUsage(JSON.parse(data));
-            } catch {
-              /* ignore */
-            }
           } else if (event === "error") {
             try {
               const parsed = JSON.parse(data);
@@ -176,57 +260,54 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
   }
 
   if (!open) {
+    if (docked) return null;
     return (
       <button
         onClick={() => setOpen(true)}
-        aria-label="Mở AI Tutor"
-        title="AI Tutor — hỏi lại phần chưa hiểu trong bài"
+        aria-label={t("ai.open.aria")}
+        title={t("ai.open.title")}
         /*
           Nút tròn 44px, xếp thành cột nút nổi bên phải cùng nút ghi chú và nút
           giảng viên: ba nút cùng cỡ, cùng lề phải, cách đều nhau. Trước đây đây
           là một viên thuốc có chữ, to hơn hẳn hai nút kia và lệch lề — nhìn như
           ba thứ không liên quan xếp cạnh nhau.
         */
-        className="group fixed bottom-20 right-4 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-brand-gradient text-white shadow-brand-glow transition-transform hover:scale-105"
+        className="narration-lift group fixed bottom-20 right-4 z-30 flex h-11 w-11 short:bottom-[3.25rem] short:right-3 short:h-9 short:w-9 items-center justify-center rounded-full bg-brand-gradient text-white shadow-brand-glow transition-transform hover:scale-105"
       >
         <Bot size={20} />
-              <FabTip>Trợ giảng AI</FabTip>
+        <FabTip>{t("ai.open.tip")}</FabTip>
       </button>
     );
   }
 
-  return (
-    <div className="fixed bottom-6 right-6 z-30 flex h-[70vh] w-[400px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-token bg-[rgb(var(--surface))] shadow-card-hover animate-fade-in-up">
-      <header className="flex items-center justify-between gap-2 bg-brand-gradient px-4 py-3 text-white">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-sm backdrop-blur">
-                      </span>
-          <div>
-            <p className="text-sm font-semibold leading-tight">AI Tutor</p>
-            <p className="text-xs opacity-80">
-              {budget
-                ? `Còn khoảng ${budget.estimatedTurns} lượt hỏi tháng này`
-                : "Hỏi gì cũng được"}
-            </p>
-          </div>
-        </div>
-        <button
-          onClick={() => setOpen(false)}
-          className="flex h-7 w-7 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/20 hover:text-white"
-          aria-label="Đóng"
-        >
-          ✕
-        </button>
-      </header>
+  const empty = messages.length === 0 && !streaming;
 
-      <div
+  const logEl = (
+    <div
         ref={scrollRef}
-        className="flex-1 space-y-3 overflow-y-auto bg-[rgb(var(--surface-muted))/0.4] px-3 py-3 text-sm"
+        role="log"
+        aria-live="polite"
+        className="flex-1 space-y-5 overflow-y-auto bg-[rgb(var(--surface-muted))/0.45] px-4 py-5"
       >
-        {messages.length === 0 && !streaming && (
-          <div className="rounded-xl border border-dashed border-token bg-[rgb(var(--surface))] p-3 text-xs text-muted">
-            Hỏi tôi bất cứ điều gì về bài học. Tôi sẽ gợi ý từng bước, không
-            đưa thẳng đáp án bài tập.
+        {empty && (
+          <div className="mx-auto max-w-sm pt-4 text-center">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-brand-glow">
+              <Sparkles size={22} />
+            </span>
+            <h3 className="mt-3 text-base font-semibold">{t("ai.empty.title")}</h3>
+            <p className="mt-1 text-sm text-muted">{t("ai.empty.body")}</p>
+            <div className="mt-4 flex flex-col gap-2">
+              {SUGGESTIONS.map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => void send(t(k))}
+                  className="rounded-xl border border-token bg-[rgb(var(--surface))] px-3.5 py-2.5 text-left text-sm transition-colors hover:border-brand-500 hover:bg-[rgb(var(--surface-muted))]"
+                >
+                  {t(k)}
+                </button>
+              ))}
+            </div>
           </div>
         )}
         {messages.map((m) => (
@@ -236,83 +317,197 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
           <MessageBubble role="assistant" content={streamBuffer} streaming />
         )}
         {streaming && !streamBuffer && (
-          <div className="flex items-center gap-1.5 text-xs italic text-faint">
-            <span className="inline-flex gap-0.5">
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-500" style={{ animationDelay: "0ms" }} />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-500" style={{ animationDelay: "150ms" }} />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-500" style={{ animationDelay: "300ms" }} />
-            </span>
-            AI đang nghĩ...
+          <div className="flex items-end gap-2.5">
+            <AssistantAvatar />
+            <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-token bg-[rgb(var(--surface))] px-4 py-3 shadow-sm">
+              {[0, 150, 300].map((d) => (
+                <span
+                  key={d}
+                  className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-500"
+                  style={{ animationDelay: `${d}ms` }}
+                />
+              ))}
+            </div>
           </div>
         )}
         {error && (
-          <div className="rounded-lg border border-danger-100 bg-danger-50 p-3 text-xs text-danger-700">
-            <p className="font-semibold">Lỗi: {error}</p>
-            {error === "openai_not_configured" && (
-              <p className="mt-1">Admin chưa cấu hình OpenAI key ở /admin/integrations.</p>
-            )}
-            {error === "openai_busy" && (
-              <p className="mt-1">Hệ thống AI đang quá tải, đợi vài giây rồi hỏi lại nhé.</p>
-            )}
-            {error === "rate_limited" && (
-              <p className="mt-1">Bạn đã hỏi quá nhiều trong 1 giờ, đợi chút nhé.</p>
-            )}
-            {error === "no_token_budget" && (
-              <p className="mt-1">
-                Bạn đã dùng hết lượt hỏi của tháng này. Hạn mức được cấp lại vào
-                đầu tháng sau.
-                {tokensUnlocked && (
-                  <>
-                    {" "}
-                    <a href={apiUrl("/me/ai-tokens")} className="link underline">
-                      Mua thêm lượt
-                    </a>{" "}
-                    nếu cần dùng ngay.
-                  </>
-                )}
-              </p>
-            )}
-            {error === "global_token_cap" && (
-              <p className="mt-1">
-                Cả hệ thống đã chạm trần AI hôm nay. Đây là hạn mức chung, không
-                phải lỗi của bạn — báo giảng viên hoặc thử lại ngày mai.
-              </p>
-            )}
+          <div className="rounded-xl border border-danger-100 bg-danger-50 p-3 text-sm text-danger-700">
+            <ErrorMessage code={error} tokensUnlocked={tokensUnlocked} />
           </div>
         )}
       </div>
+  );
 
+  const footerEl = (
       <footer className="border-t border-token bg-[rgb(var(--surface))] p-3">
-        <div className="flex gap-2">
+        {quote && (
+          <div className="mb-2 flex items-start gap-2 rounded-xl border border-token bg-[rgb(var(--surface-muted))] px-3 py-2">
+            <Quote size={14} className="mt-0.5 shrink-0 text-brand-600" />
+            <p className="line-clamp-2 min-w-0 flex-1 text-xs italic text-muted">{quote}</p>
+            <button
+              type="button"
+              onClick={() => setQuote(null)}
+              aria-label={t("ai.quote.remove")}
+              className="shrink-0 rounded p-0.5 text-faint hover:text-[rgb(var(--text))]"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
+        <div className="flex items-end gap-2 rounded-2xl border border-token bg-[rgb(var(--surface))] p-1.5 pl-3 transition-shadow focus-within:border-brand-500 focus-within:shadow-[0_0_0_3px_rgb(var(--brand)/0.15)]">
           <textarea
+            ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 void send();
               }
             }}
             disabled={streaming}
-            rows={2}
-            placeholder="Hỏi AI tutor... (Enter = gửi · Shift+Enter = xuống dòng)"
-            className="textarea flex-1 resize-none text-sm"
+            rows={1}
+            placeholder={quote ? t("ai.placeholder.quote") : t("ai.placeholder.default")}
+            className="max-h-36 min-h-[36px] flex-1 resize-none bg-transparent py-2 text-sm outline-none placeholder:text-[rgb(var(--text-faint))] disabled:opacity-60"
           />
           <button
-            onClick={send}
+            type="button"
+            onClick={() => void send()}
             disabled={streaming || !input.trim()}
-            className="btn-sm self-stretch inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 font-semibold text-white transition-colors hover:bg-brand-700 disabled:opacity-50"
+            aria-label={t("ai.send")}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white transition-colors hover:bg-brand-700 disabled:opacity-40"
           >
-            ↗
+            <SendHorizontal size={17} />
           </button>
         </div>
-        {usage && (
-          <p className="mt-1.5 text-[10px] text-faint">
-            ↳ {usage.tokensInput} in / {usage.tokensOutput} out · ${usage.costUsd.toFixed(5)}
-          </p>
-        )}
+        <p className="mt-1.5 px-1 text-[11px] text-faint">
+          {t("ai.hint")}
+        </p>
       </footer>
+  );
+
+  if (docked) {
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        {/* Không hiện số lượt còn lại ở đây: hết hạn mức thì lời nhắn khi gửi (no_token_budget) đã báo. */}
+        {logEl}
+        {footerEl}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-label={t("ai.dialog")}
+      /*
+        Dưới sm: tờ trượt gần toàn màn hình (chừa mép trên để còn thấy mình đang
+        ở bài nào). Từ sm: cửa sổ nổi góc dưới phải, có chế độ mở rộng để đọc
+        câu trả lời dài mà không phải cuộn trong một khung 400px.
+      */
+      className={`fixed inset-x-0 bottom-0 top-10 z-40 flex flex-col overflow-hidden rounded-t-2xl border border-token bg-[rgb(var(--surface))] shadow-card-hover animate-fade-in-up sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:rounded-2xl ${
+        expanded
+          ? "sm:h-[calc(100vh-3rem)] sm:w-[min(760px,calc(100vw-3rem))]"
+          : "sm:h-[min(78vh,720px)] sm:w-[460px]"
+      }`}
+    >
+      <header className="flex items-center gap-3 border-b border-token bg-[rgb(var(--surface))] px-4 py-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-sm">
+          <Sparkles size={18} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] font-semibold leading-tight">{t("ai.dialog")}</p>
+          <p className="truncate text-xs text-muted">
+            {budget ? t("ai.budget", { n: budget.estimatedTurns }) : t("ai.subtitle")}
+          </p>
+        </div>
+        <button
+          onClick={() => setExpanded((v) => !v)}
+          className="hidden h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-[rgb(var(--surface-muted))] hover:text-[rgb(var(--text))] sm:flex"
+          aria-label={expanded ? t("ai.collapse") : t("ai.expand")}
+          title={expanded ? t("ai.collapse") : t("ai.expand")}
+        >
+          {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+        </button>
+        <button
+          onClick={() => setOpen(false)}
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-[rgb(var(--surface-muted))] hover:text-[rgb(var(--text))]"
+          aria-label={t("ai.close")}
+        >
+          <X size={18} />
+        </button>
+      </header>
+
+      {logEl}
+      {footerEl}
     </div>
+  );
+}
+
+function ErrorMessage({ code, tokensUnlocked }: { code: string; tokensUnlocked: boolean }) {
+  const t = useT();
+  switch (code) {
+    case "openai_not_configured":
+      return <p>{t("ai.err.notConfigured")}</p>;
+    case "openai_busy":
+      return <p>{t("ai.err.busy")}</p>;
+    case "rate_limited":
+      return <p>{t("ai.err.rateLimited")}</p>;
+    case "no_token_budget":
+      return (
+        <p>
+          {t("ai.err.noBudget")}
+          {tokensUnlocked && (
+            <>
+              {" "}
+              <a href={apiUrl("/me/ai-tokens")} className="link underline">
+                {t("ai.err.buyLink")}
+              </a>{" "}
+              {t("ai.err.buySuffix")}
+            </>
+          )}
+        </p>
+      );
+    case "global_token_cap":
+      return <p>{t("ai.err.globalCap")}</p>;
+    case "not_enrolled":
+      return <p>{t("ai.err.notEnrolled")}</p>;
+    default:
+      return (
+        <p>
+          {t("ai.err.default")} <span className="text-xs opacity-70">({code})</span>
+        </p>
+      );
+  }
+}
+
+function AssistantAvatar() {
+  return (
+    <span className="mb-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-gradient text-white">
+      <Sparkles size={14} />
+    </span>
+  );
+}
+
+function CopyButton({ text }: { text: string }) {
+  const t = useT();
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-label={t("ai.copy.aria")}
+      title={t("ai.copy.label")}
+      onClick={() => {
+        void navigator.clipboard?.writeText(text).then(() => {
+          setDone(true);
+          setTimeout(() => setDone(false), 1500);
+        });
+      }}
+      className="mt-1 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-faint opacity-0 transition-opacity hover:text-[rgb(var(--text))] focus-visible:opacity-100 group-hover/msg:opacity-100"
+    >
+      {done ? <Check size={12} /> : <Copy size={12} />}
+      {done ? t("ai.copy.done") : t("ai.copy.label")}
+    </button>
   );
 }
 
@@ -325,18 +520,34 @@ function MessageBubble({
   content: string;
   streaming?: boolean;
 }) {
-  const isUser = role === "user";
+  if (role === "user") {
+    const { quote, text } = splitQuote(content);
+    return (
+      <div className="flex justify-end">
+        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-gradient px-3.5 py-2.5 text-sm text-white shadow-sm">
+          {quote && (
+            <p className="mb-2 line-clamp-4 whitespace-pre-wrap border-l-2 border-white/60 pl-2.5 text-xs italic opacity-90">
+              {quote}
+            </p>
+          )}
+          <p className="whitespace-pre-wrap leading-relaxed">{text}</p>
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className={isUser ? "flex justify-end" : "flex justify-start"}>
-      <div
-        className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm shadow-sm ${
-          isUser
-            ? "bg-brand-gradient text-white"
-            : "bg-[rgb(var(--surface))] border border-token text-[rgb(var(--text))]"
-        }`}
-      >
-        <p className="whitespace-pre-wrap leading-relaxed">{content}</p>
-        {streaming && <span className="ml-1 animate-pulse text-brand-500">▌</span>}
+    <div className="group/msg flex items-end gap-2.5">
+      <AssistantAvatar />
+      <div className="min-w-0 max-w-[88%]">
+        <div className="rounded-2xl rounded-bl-md border border-token bg-[rgb(var(--surface))] px-4 py-3 text-sm shadow-sm">
+          {/* Mô hình được dặn trả lời bằng markdown (list, code block). react-markdown
+              không render HTML thô theo mặc định nên an toàn với nội dung do model sinh. */}
+          <div className="prose prose-sm max-w-none leading-relaxed prose-p:my-2 prose-pre:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 first:prose-p:mt-0 last:prose-p:mb-0">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+          </div>
+          {streaming && <span className="animate-pulse text-brand-500">▌</span>}
+        </div>
+        {!streaming && <CopyButton text={content} />}
       </div>
     </div>
   );

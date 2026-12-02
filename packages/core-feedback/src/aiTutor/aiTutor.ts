@@ -2,19 +2,20 @@ import OpenAI from "openai";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { AiTutorError } from "./errors";
+import { getChatModel } from "./llm";
 import { assertHasTokenBudget, chargeTokens } from "./tokenWallet";
 
 export { AiTutorError } from "./errors";
 
 // Caps — override per env if needed.
 export const MAX_TURNS_PER_HOUR = Number(process.env.AI_TURNS_PER_HOUR ?? "10");
-// Trần toàn hệ thống. Hai cap trên bảo vệ người dùng khỏi chính họ; cap này
-// bảo vệ hoá đơn. Cap-theo-người nhân với số người là một con số không có
-// chặn trên, mà số người thì chỉ có tăng — mở AI tutor cho 5.000 sinh viên là
-// mở trần 250 triệu token/ngày mà không ai cố tình làm gì sai cả.
+// Trần toàn hệ thống: mặc định KHÔNG có trần. Mức cũ 5 triệu token/ngày đã chặn
+// giữa chừng 24 lượt thi vấn đáp (2026-11-02): một đợt thi tự nó đã dùng hết con
+// số đó, mà LLM tự host thì không tính tiền theo token. Muốn đặt trần thì đặt
+// SiteSetting hoặc env; 0 vẫn là công tắc khẩn tắt mọi lời gọi AI.
 export const GLOBAL_TOKENS_PER_DAY_KEY = "ai.tokens_per_day_global";
 export const DEFAULT_GLOBAL_TOKENS_PER_DAY = Number(
-  process.env.AI_TOKENS_PER_DAY_GLOBAL ?? "5000000",
+  process.env.AI_TOKENS_PER_DAY_GLOBAL ?? Number.POSITIVE_INFINITY,
 );
 
 /**
@@ -66,8 +67,7 @@ export type AiCapScope = "tutor" | "generator" | "oral_exam";
 /**
  * Trần ngày toàn hệ thống. Ưu tiên SiteSetting (đổi được lúc đang chạy, không
  * cần restart) rồi mới tới env. Giá trị 0 là công tắc khẩn: tắt sạch mọi lời
- * gọi AI. Giá trị rác thì bỏ qua và quay về mặc định — một ký tự gõ nhầm
- * trong ô cấu hình không được phép âm thầm biến thành "không giới hạn".
+ * gọi AI. Giá trị rác thì bỏ qua và quay về mặc định.
  */
 async function resolveGlobalTokenCap(db: PrismaClient): Promise<number> {
   const row = await db.siteSetting.findUnique({
@@ -80,20 +80,21 @@ async function resolveGlobalTokenCap(db: PrismaClient): Promise<number> {
   return DEFAULT_GLOBAL_TOKENS_PER_DAY;
 }
 
-// Default model. gpt-4o-mini = cheap + fast. Override per-conversation if needed.
-export const DEFAULT_MODEL = "gpt-4o-mini";
+// Default chat model — LLM tự host qua vLLM (xem llm.ts). Giá không có trong bảng
+// dưới ⇒ cost = 0 (tự host: tốn hạ tầng chứ không tính theo token); token vẫn
+// được đếm cho cap.
+export const DEFAULT_MODEL = getChatModel();
+
+/** Số ký tự tối đa của đoạn bôi đen gửi kèm câu hỏi. */
+export const MAX_QUOTE_CHARS = 800;
 
 // Rough pricing per 1K tokens for cost log (USD). Update when models change.
 // Source: openai.com/api/pricing — values as of 2026-05.
 const PRICE_PER_1K_INPUT: Record<string, number> = {
-  "gpt-4o-mini": 0.00015,
-  "gpt-4o": 0.0025,
-  // A6.2 — embeddings không có output token, giá tính hết vào input.
-  "text-embedding-3-small": 0.00002,
+  // LANG G7 — Whisper tính theo phút (0,006 USD); 1 phút = 6.000 token ví nên ≈ 0,001 USD / 1K token ví.
+  "whisper-1": 0.001,
 };
 const PRICE_PER_1K_OUTPUT: Record<string, number> = {
-  "gpt-4o-mini": 0.0006,
-  "gpt-4o": 0.01,
 };
 
 function dayKeyUtc(now: Date = new Date()): string {
@@ -172,10 +173,14 @@ export async function assertWithinCaps(
   }
 }
 
-interface LessonContext {
+export interface LessonContext {
   lessonId: string;
   lessonTitle: string;
   courseTitle: string;
+  /** `Course.language` (mã như "en", "vi"). Chỉ là gợi ý dự phòng — ngôn ngữ trả lời theo tin nhắn của người học. */
+  courseLanguage?: string | null;
+  /** Ngôn ngữ giao diện của người học ("vi" | "en"); dự phòng sau `courseLanguage`. */
+  uiLocale?: string | null;
   /** Concatenated markdown content + content item descriptions. Truncated to ~6KB. */
   contextText: string;
   /** Skills tagged on the lesson with current learner mastery. */
@@ -191,11 +196,12 @@ export async function buildLessonContext(
   userId: string,
   lessonId: string,
   db: PrismaClient = prisma,
+  uiLocale?: string | null,
 ): Promise<LessonContext> {
   const lesson = await db.lesson.findUnique({
     where: { id: lessonId },
     include: {
-      module: { include: { course: { select: { title: true } } } },
+      module: { include: { course: { select: { title: true, language: true } } } },
       contentItems: {
         orderBy: { orderIndex: "asc" },
         select: { type: true, payload: true },
@@ -248,9 +254,50 @@ export async function buildLessonContext(
     lessonId,
     lessonTitle: lesson.title,
     courseTitle: lesson.module.course.title,
+    courseLanguage: lesson.module.course.language,
+    uiLocale: uiLocale ?? null,
     contextText,
     skillStates,
   };
+}
+
+/** Tên tiếng Anh của ngôn ngữ — prompt viết bằng tiếng Anh để chính chỉ dẫn không kéo model sang tiếng Việt. */
+const TUTOR_LANGUAGE_NAMES: Record<string, string> = {
+  vi: "Vietnamese",
+  en: "English",
+  zh: "Chinese",
+  ja: "Japanese",
+  ko: "Korean",
+  fr: "French",
+  de: "German",
+};
+
+function languageNameOf(code: string | null | undefined): string | null {
+  const base = (code ?? "").trim().toLowerCase().split(/[-_]/)[0] ?? "";
+  return TUTOR_LANGUAGE_NAMES[base] ?? null;
+}
+
+/**
+ * Ngôn ngữ dự phòng khi tin nhắn quá ngắn/mơ hồ để đoán: ngôn ngữ của khoá học
+ * (`Course.language`), rồi mới tới ngôn ngữ giao diện, rồi tiếng Việt (mặc định
+ * của nền tảng). Mã lạ không có trong bảng tên thì bị bỏ qua, không đoán.
+ */
+export function resolveTutorFallbackLanguage(
+  courseLanguage: string | null | undefined,
+  uiLocale: string | null | undefined,
+): string {
+  return languageNameOf(courseLanguage) ?? languageNameOf(uiLocale) ?? "Vietnamese";
+}
+
+/**
+ * Chỉ dẫn ngôn ngữ trả lời. Có mặt ở ĐẦU và CUỐI system prompt: chỉ dẫn cuối
+ * thắng khi phần giữa (nội dung bài học, tên skill) viết bằng tiếng khác — chính
+ * là lỗi gốc: nội dung/skill bằng tiếng Việt kéo câu trả lời sang tiếng Việt dù
+ * học viên hỏi bằng tiếng Anh.
+ */
+export function tutorLanguageRule(ctx: Pick<LessonContext, "courseLanguage" | "uiLocale">): string {
+  const fallback = resolveTutorFallbackLanguage(ctx.courseLanguage, ctx.uiLocale);
+  return `LANGUAGE RULE (highest priority): Always answer in the language of the user's LAST message — English question → English answer, Vietnamese → Vietnamese, any other language → that language. Decide it from the user's own words, NOT from the language of the lesson content, the course title, the skill names, or earlier assistant replies. Everything you write — explanations, Socratic questions, quiz/practice questions and their option labels, headings, hints, closing lines — must be in that same language; never mix in another language, except quoted lesson terms. Only if the last message is too short or ambiguous to tell its language (e.g. a single word, a number, an emoji), answer in ${fallback} (the course's language, otherwise the interface language).`;
 }
 
 export function buildSystemPrompt(ctx: LessonContext): string {
@@ -262,29 +309,34 @@ export function buildSystemPrompt(ctx: LessonContext): string {
     .filter((s) => s.masteryProbability >= 0.8)
     .map((s) => s.skillName)
     .join(", ");
+  const languageRule = tutorLanguageRule(ctx);
 
-  return `Bạn là AI tutor cho FeedBackMe — nền tảng học cá nhân hóa.
+  return `${languageRule}
 
-Khóa học: "${ctx.courseTitle}"
-Bài học hiện tại: "${ctx.lessonTitle}"
+You are the AI tutor of FeedBackMe, a personalised learning platform.
 
-Nội dung bài học (để bạn tham khảo):
+Course: "${ctx.courseTitle}"
+Current lesson: "${ctx.lessonTitle}"
+
+Lesson content (for your reference; it may be in a different language from the user's message):
 """
-${ctx.contextText || "(không có nội dung text)"}
+${ctx.contextText || "(no text content)"}
 """
 
-Tình trạng học của user trên các skill liên quan:
-${weak ? `- Đang yếu: ${weak}` : "- Không có skill yếu rõ rệt."}
-${strong ? `- Đã thành thạo: ${strong}` : ""}
+The learner's status on the skills related to this lesson:
+${weak ? `- Weak: ${weak}` : "- No clearly weak skills."}
+${strong ? `- Mastered: ${strong}` : ""}
 
-Nguyên tắc giảng dạy:
-1. Phương pháp Socratic — hỏi ngược, gợi ý từng bước, KHÔNG đưa thẳng đáp án bài tập / quiz.
-2. Trả lời tiếng Việt nếu user dùng tiếng Việt; tiếng Anh nếu user dùng tiếng Anh.
-3. Tham chiếu nội dung bài học khi giải thích — đừng nói chung chung.
-4. Nếu user hỏi ngoài phạm vi bài học, lịch sự hướng họ về phía bài học.
-5. Tôn trọng skill yếu của user — bắt đầu từ kiến thức nền, không dùng từ chuyên môn cao cấp với họ.
+Teaching principles:
+1. Socratic method: ask guiding questions and give hints step by step; do NOT hand over the answers to exercises or quizzes.
+2. Refer to the lesson content when explaining; do not stay generic.
+3. If the user asks about something outside the lesson, politely steer them back to the lesson.
+4. Respect the learner's weak skills: start from foundations and avoid advanced jargon with them.
+5. When asked to summarise, simplify or quiz, do it on the lesson content above. Weak-skill remarks and quiz questions follow the language rule too.
 
-Trả lời ngắn gọn, dùng markdown khi cần (list, code block).`;
+Keep answers short; use markdown when helpful (lists, code blocks).
+
+${languageRule}`;
 }
 
 interface ChatTurnInput {
@@ -292,6 +344,15 @@ interface ChatTurnInput {
   userId: string;
   /** The user's new message content. */
   userMessage: string;
+  /**
+   * Đoạn học viên bôi đen trong bài rồi chọn "Hỏi AI". Được lưu chung vào tin
+   * nhắn dưới dạng trích dẫn (blockquote) chứ không chỉ nhét vào system prompt:
+   * lịch sử hội thoại là thứ gửi lại cho model ở các lượt sau, nên câu hỏi
+   * "ý này nghĩa là gì?" vẫn còn nguyên nó đang hỏi về chỗ nào.
+   */
+  quote?: string;
+  /** Ngôn ngữ giao diện của người học ("vi" | "en") — dự phòng cuối cho ngôn ngữ trả lời. */
+  uiLocale?: string;
   /** OpenAI client — caller injects so we can swap providers / mock in tests. */
   openai: OpenAI;
   model?: string;
@@ -331,16 +392,25 @@ export async function runChatTurn(
     throw new AiTutorError("validation_failed", "wrong_user");
   }
 
-  const ctx = await buildLessonContext(input.userId, conv.lessonId, db);
+  // Trích đoạn chỉ là ngữ cảnh — cắt để một cú dán cả trang không ăn hết ví token.
+  const quote = (input.quote ?? "").trim().slice(0, MAX_QUOTE_CHARS);
+  const rawText = input.userMessage.trim();
+  const userText = quote
+    ? `${quote.split("\n").map((l) => `> ${l}`).join("\n")}\n\n${rawText}`
+    : rawText;
+
+  const ctx = await buildLessonContext(input.userId, conv.lessonId, db, input.uiLocale);
   const system = buildSystemPrompt(ctx);
-  const model = input.model ?? conv.model ?? DEFAULT_MODEL;
+  // KHÔNG dùng conv.model: đó là model lúc tạo hội thoại (các hội thoại cũ ghi
+  // "gpt-4o-mini"), gửi tên đó sang LLM tự host sẽ lỗi "model không tồn tại".
+  const model = input.model ?? DEFAULT_MODEL;
 
   // Persist the user message first so a crash mid-stream isn't lost.
   const userMsg = await db.aiMessage.create({
     data: {
       conversationId: conv.id,
       role: "user",
-      content: input.userMessage.trim(),
+      content: userText,
     },
   });
 
@@ -354,7 +424,7 @@ export async function runChatTurn(
   const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [
     { role: "system", content: system },
     ...recent,
-    { role: "user", content: input.userMessage.trim() },
+    { role: "user", content: userText },
   ];
 
   let assistantContent = "";
@@ -419,26 +489,11 @@ export async function runChatTurn(
     });
   }
 
-  // Aggregate daily usage.
-  const dayKey = dayKeyUtc();
-  await db.aiUsageLog.upsert({
-    where: { userId_dayKey_model: { userId: input.userId, dayKey, model } },
-    create: {
-      userId: input.userId,
-      dayKey,
-      model,
-      tokensInput: inputTokens,
-      tokensOutput: outputTokens,
-      costUsd,
-      turns: 1,
-    },
-    update: {
-      tokensInput: { increment: inputTokens },
-      tokensOutput: { increment: outputTokens },
-      costUsd: { increment: costUsd },
-      turns: { increment: 1 },
-    },
-  });
+  // Sổ ngày + trừ ví token. Phải đi qua recordAiUsage như mọi đường AI khác: trước
+  // đây chỗ này tự upsert AiUsageLog mà không trừ ví, nên lượt hỏi tutor — đường
+  // dùng nhiều nhất — không bao giờ làm "còn N lượt" giảm, và hạn mức tháng chỉ
+  // cạn vì các tính năng khác.
+  await recordAiUsage(input.userId, model, inputTokens, outputTokens, db);
 
   // B15 — ghi vào dòng hành vi. Trợ giảng AI trước đây là kênh duy nhất không
   // phát event, nên khi dựng lại "em này làm gì trong buổi học" thì mọi lượt

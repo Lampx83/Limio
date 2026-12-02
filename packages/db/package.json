@@ -6,7 +6,8 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./feature-flag-catalog": "./src/feature-flag-catalog.ts"
   },
   "scripts": {
     "prisma:generate": "prisma generate",
@@ -25,6 +26,7 @@
     "seed:demo-english-center": "node --env-file=.env --import tsx src/seed-demo-english-center.ts",
     "seed:limio-live-demo": "node --env-file=.env --import tsx src/seed-limio-live-demo.ts",
     "seed:feature-flags": "node --env-file=.env --import tsx src/seed-feature-flags.ts",
+    "seed:plans": "node --env-file=.env --import tsx src/seed-plans.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },

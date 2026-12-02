@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import { isFree } from "@/lib/formatPrice";
-import EnrollButton, { type AccessPlanOption } from "./EnrollButton";
+import { useT } from "@/lib/i18n/client";
+import EnrollButton, { type AccessPlanOption, type PaymentProviderChoice } from "./EnrollButton";
 
 /**
  * Nút hành động cho banner "Bạn chưa đăng ký khoá học này" trên trang catalog.
@@ -21,18 +22,26 @@ export default function EnrollNudgeAction({
   courseId,
   slug,
   priceCents,
+  originalPriceCents,
   currency,
   paymentEnabled,
   accessPlans = [],
+  paymentProviders = [],
+  noGateway = false,
+  transferInstructions,
 }: {
   courseId: string;
   slug: string;
   priceCents?: number | null;
+  originalPriceCents?: number | null;
   currency?: string;
   paymentEnabled?: boolean;
   accessPlans?: AccessPlanOption[];
+  paymentProviders?: PaymentProviderChoice[];
+  noGateway?: boolean;
+  transferInstructions?: string | null;
 }) {
-  const [revealed, setRevealed] = useState(false);
+  const t = useT();
   const free = !paymentEnabled || (accessPlans.length === 0 && isFree(priceCents));
 
   // Khoá miễn phí: button gọn, nằm cùng dòng với câu nhắc.
@@ -43,39 +52,18 @@ export default function EnrollNudgeAction({
         slug={slug}
         alreadyEnrolled={false}
         priceCents={priceCents}
+        originalPriceCents={originalPriceCents}
         currency={currency}
         paymentEnabled={paymentEnabled}
-        freeLabel="Đăng ký ngay"
+        freeLabel={t("catalog.enroll.now")}
       />
     );
   }
 
-  // Khoá có phí, đã bấm mở: EnrollButton bản trả phí là cả một khối (giá +
-  // input mã + nút) — cho nó xuống hẳn dòng riêng, rộng hết cỡ, thay vì ép
-  // vào phần còn lại của dòng banner.
-  if (revealed) {
-    return (
-      <div className="mt-1 w-full sm:w-80">
-        <EnrollButton
-          courseId={courseId}
-          slug={slug}
-          alreadyEnrolled={false}
-          priceCents={priceCents}
-          currency={currency}
-          paymentEnabled={paymentEnabled}
-          accessPlans={accessPlans}
-        />
-      </div>
-    );
-  }
-
+  // Khoá có phí: dẫn sang trang thanh toán riêng (docs/tieu-chi/trang-thanh-toan.md), không mở khối thanh toán tại banner.
   return (
-    <button
-      type="button"
-      onClick={() => setRevealed(true)}
-      className="btn-primary btn-sm shrink-0"
-    >
-      Đăng ký ngay
-    </button>
+    <Link href={`/checkout/${slug}`} prefetch={false} className="btn-primary btn-sm shrink-0">
+      {t("catalog.enroll.now")}
+    </Link>
   );
 }

@@ -40,6 +40,10 @@ ENV SKIP_ENV_VALIDATION=1
 # Override at build time: docker compose build --build-arg NEXT_PUBLIC_BASE_PATH=/limio
 ARG NEXT_PUBLIC_BASE_PATH=""
 ENV NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH}
+# DSN cho Sentry phía trình duyệt (src/instrumentation-client.ts) — inline lúc
+# build. compose truyền từ SENTRY_DSN; rỗng = client không gửi lỗi.
+ARG NEXT_PUBLIC_SENTRY_DSN=""
+ENV NEXT_PUBLIC_SENTRY_DSN=${NEXT_PUBLIC_SENTRY_DSN}
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/apps/web/node_modules ./apps/web/node_modules
 COPY --from=deps /app/packages/db/node_modules ./packages/db/node_modules
@@ -63,8 +67,12 @@ RUN set -eux; \
 # The id is stable so every deploy shares the same cache volume.
 # On ephemeral GitHub-hosted CI runners the mount exists but starts empty —
 # the build is a cold build, same as before.
+#
+# Trần heap Node: mặc định ~2 GB không đủ nữa — `next build` của Limio dùng đỉnh ~3,4 GB RSS và
+# chết "JavaScript heap out of memory" trên runner AWS (2026-10-19, deploy PR #94). Đo trên máy
+# dev: heap 2048 MB → OOM, 6144 MB → xong. 3072 MB là mức có dư mà không đòi nhiều RAM hơn thực dùng.
 RUN --mount=type=cache,id=nextjs-build-cache,target=/app/apps/web/.next/cache \
-    pnpm --filter @feedbackme/web build
+    NODE_OPTIONS=--max-old-space-size=3072 pnpm --filter @feedbackme/web build
 
 # ---------- prisma-engine (extracts native binary for the runner) ----------
 # Next.js standalone file tracing skips native .node binaries.  We locate the
@@ -116,7 +124,7 @@ WORKDIR /app/packages/db
 # ngoài 9 loại có mẫu dự phòng trong code sẽ không gửi được. Seed chỉ ghi đè mẫu
 # chưa từng được admin sửa (updatedByUserId = null).
 # Seed failures are non-fatal: migrations have already succeeded, web can boot.
-CMD ["sh", "-c", "pnpm exec prisma migrate deploy && (pnpm exec tsx src/seed-mission-templates.ts || echo 'WARN: mission-templates seed failed (non-fatal)') && (pnpm exec tsx src/seed-feature-flags.ts || echo 'WARN: feature-flags seed failed (non-fatal)') && (pnpm exec tsx src/seed-email-templates.ts || echo 'WARN: email-templates seed failed (non-fatal)')"]
+CMD ["sh", "-c", "pnpm exec prisma migrate deploy && (pnpm exec tsx src/seed-mission-templates.ts || echo 'WARN: mission-templates seed failed (non-fatal)') && (pnpm exec tsx src/seed-feature-flags.ts || echo 'WARN: feature-flags seed failed (non-fatal)') && (pnpm exec tsx src/seed-plans.ts || echo 'WARN: plans seed failed (non-fatal)') && (pnpm exec tsx src/seed-email-templates.ts || echo 'WARN: email-templates seed failed (non-fatal)')"]
 
 # ---------- runner (Next.js standalone) ----------
 FROM node:${NODE_VERSION} AS runner
@@ -156,14 +164,17 @@ VOLUME ["/app/apps/web/uploads"]
 USER nextjs
 EXPOSE 3000
 
+# /api/health kiểm Postgres (SELECT 1) + Redis (PING), trả 200/503 — khác GET /
+# cũ chỉ render landing nên DB/Redis chết vẫn báo healthy.
 # NEXT_PUBLIC_BASE_PATH is "" or "/limio" — include it so the healthcheck
-# hits an actual route.  With basePath=/limio, GET / returns 404; only
+# hits an actual route.  With basePath=/limio, /api/health returns 404; only
 # /limio/... routes exist.  Shell form (no brackets) expands the env var.
 # start-period=30s: Next.js standalone starts in <1 s; 30 s gives generous
 # headroom for Prisma's first lazy connection without eating into the retry
 # budget.  Previously 60 s — halved to cut ~30 s from every deploy.
+# --max-time 4 < --timeout 5: mỗi check trong route tự cắt ở 2 s.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-  CMD curl -fsS "http://127.0.0.1:3000${NEXT_PUBLIC_BASE_PATH}/" >/dev/null || exit 1
+  CMD curl -fsS --max-time 4 "http://127.0.0.1:3000${NEXT_PUBLIC_BASE_PATH}/api/health" >/dev/null || exit 1
 
 CMD ["node", "apps/web/server.js"]
 
@@ -187,7 +198,7 @@ COPY --from=deps /app/packages/shared-types/node_modules ./packages/shared-types
 # Source files. Copy nguyên repo cho gọn — image vẫn nhỏ vì không có .next build.
 # Nếu sau này muốn tối ưu, chỉ copy: apps/web/{src,tsconfig.json,package.json},
 # packages/{db,shared-types,...} cần để workspace symlink resolve được.
-COPY package.json pnpm-workspace.yaml ./
+COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY apps/web ./apps/web
 COPY packages ./packages
 
@@ -208,6 +219,6 @@ RUN addgroup --system --gid 1001 nodejs && \
 USER worker
 
 WORKDIR /app/apps/web
-# Healthcheck: worker không expose HTTP. Dùng node script kiểm Redis ping nếu cần,
-# hoặc dựa vào compose restart policy. Giữ tối giản cho Phase 1.3.
+# Healthcheck: worker không expose HTTP → healthcheck nằm ở docker-compose.prod.yml
+# (node + ioredis ping Redis, xem scripts/worker-healthcheck.cjs).
 CMD ["pnpm", "exec", "tsx", "src/worker/index.ts"]

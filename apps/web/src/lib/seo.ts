@@ -20,9 +20,19 @@ export const SITE_NAME = "Limio";
 export const SITE_TAGLINE = "Learn in Flow";
 export const SITE_LOCALE = "vi_VN";
 
+/**
+ * Title mặc định (trang chủ + mọi trang không tự khai). "Learn in Flow" là
+ * tagline thương hiệu nhưng không ai gõ nó vào Google; người Việt tìm "nền tảng
+ * học trực tuyến", "dạy học trực tuyến" — nên từ khoá nằm ở title, tagline ở header.
+ * Nói cả "dạy" lẫn "học" vì Limio phục vụ cả giảng viên; "cá nhân hoá bằng AI"
+ * là điểm khác biệt. ≤ 60 ký tự để không bị cắt trên SERP.
+ */
+export const SITE_TITLE = `${SITE_NAME} – Nền tảng dạy và học trực tuyến cá nhân hoá bằng AI`;
+
+/** ≤ 160 ký tự (Google cắt phần dư); cùng thông điệp hai phía với ảnh chia sẻ `og-default-v2.png`. */
 export const SITE_DESCRIPTION =
-  "Học trực tuyến cùng Limio: khoá HSK tiếng Trung, lập trình, khoa học dữ liệu " +
-  "và nhiều chủ đề khác, có phản hồi cá nhân hoá theo năng lực của bạn.";
+  "Nền tảng dạy và học trực tuyến có AI: giảng viên soạn slide tương tác, chấm bài với gợi ý của AI; " +
+  "học viên nhận phản hồi cá nhân hoá, biết cần ôn gì tiếp.";
 
 const RAW_SITE_URL = (
   process.env.SITE_URL ||
@@ -51,7 +61,7 @@ export const SITE_URL = BASE_PATH && !RAW_SITE_URL.endsWith(BASE_PATH)
  * vì font mặc định của `ImageResponse` chỉ có Latin — tiếng Việt có dấu sẽ ra
  * ô vuông.
  */
-export const DEFAULT_OG_IMAGE = "/og-default.png";
+export const DEFAULT_OG_IMAGE = "/og-default-v2.png";
 
 /**
  * Logo PNG vuông cho JSON-LD + manifest. Google không nhận SVG làm logo của
@@ -119,14 +129,7 @@ export function pageMetadata({
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const desc = truncateForMeta(description);
-  // Ảnh mặc định có kích thước đã biết → khai width/height để Facebook/Zalo dựng
-  // thẻ lớn ngay ở lần crawl đầu (không có thì có khi chỉ hiện thumbnail nhỏ).
-  // Ảnh bìa riêng của khoá có kích thước tuỳ ý nên không khai bừa.
-  const images = [
-    image
-      ? { url: absoluteUrl(image), alt: title }
-      : { url: absoluteUrl(DEFAULT_OG_IMAGE), width: 1200, height: 630, alt: title },
-  ];
+  const images = [{ url: absoluteUrl(image || DEFAULT_OG_IMAGE), alt: title }];
 
   return {
     title,
@@ -229,40 +232,6 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
   };
 }
 
-/**
- * Mã ngôn ngữ BCP-47 cho `inLanguage`. Khoá không khai ngôn ngữ (hoặc khai
- * `vi`) là tiếng Việt; khoá ngôn ngữ đích (HSK = `zh`, tiếng Anh = `en`) khai
- * đúng ngôn ngữ đó để Google xếp đúng thị trường — trước đây mọi thứ ngoài
- * `en` bị gán `vi-VN`, kể cả khoá tiếng Trung.
- */
-function schemaLanguage(language?: string | null): string {
-  switch ((language ?? "").toLowerCase()) {
-    case "":
-    case "vi":
-      return "vi-VN";
-    case "zh":
-      return "zh-CN";
-    default:
-      return language!.toLowerCase();
-  }
-}
-
-/**
- * Mã xác minh sở hữu site cho Google Search Console / Bing Webmaster. Đọc từ env
- * ở runtime (không `NEXT_PUBLIC_`) nên đổi trong `.env.prod` là có hiệu lực sau
- * khi khởi động lại, không cần build lại. Mỗi domain (limio.vn, limio.hust.edu.vn)
- * là một "property" riêng nên mã đặt riêng ở `.env.prod` từng máy.
- */
-export function siteVerification(): Metadata["verification"] | undefined {
-  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
-  const bing = process.env.BING_SITE_VERIFICATION?.trim();
-  if (!google && !bing) return undefined;
-  return {
-    ...(google ? { google } : {}),
-    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
-  };
-}
-
 const SCHEMA_LEVEL: Record<string, string> = {
   beginner: "Beginner",
   intermediate: "Intermediate",
@@ -283,6 +252,8 @@ export function courseJsonLd(course: {
   /** Khi admin tắt thanh toán toàn hệ thống, mọi khoá được khai là miễn phí. */
   paymentEnabled?: boolean;
   instructors?: string[];
+  /** Tên các module theo thứ tự — hiện thành `syllabusSections` để Google thấy cấu trúc khoá. */
+  modules?: string[];
 }) {
   const url = absoluteUrl(`/catalog/${course.slug}`);
   const isPaid = course.paymentEnabled === true && (course.priceCents ?? 0) > 0;
@@ -301,7 +272,7 @@ export function courseJsonLd(course: {
     name: course.title,
     description: truncateForMeta(course.description, 500),
     url,
-    inLanguage: schemaLanguage(course.language),
+    inLanguage: course.language === "en" ? "en" : "vi-VN",
     ...(course.coverUrl ? { image: absoluteUrl(course.coverUrl) } : {}),
     ...(course.category ? { about: course.category } : {}),
     ...(course.level && SCHEMA_LEVEL[course.level]
@@ -315,6 +286,15 @@ export function courseJsonLd(course: {
       name: SITE_NAME,
       url: SITE_URL,
     },
+    ...(course.modules?.length
+      ? {
+          syllabusSections: course.modules.map((name, i) => ({
+            "@type": "Syllabus",
+            name,
+            position: i + 1,
+          })),
+        }
+      : {}),
     ...(course.instructors?.length
       ? { instructor: course.instructors.map((name) => ({ "@type": "Person", name })) }
       : {}),

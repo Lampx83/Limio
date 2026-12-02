@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { prisma } from "@feedbackme/db";
+import { snapshotActivityResponses } from "@/lib/planSnapshot";
+import { ACTIVITY_HARD_CAP } from "@/lib/planLimit";
 import { requireFeature } from "@/lib/session";
 
 export async function POST(req: Request) {
@@ -13,7 +15,7 @@ export async function POST(req: Request) {
     const { lessonId, prompt } = z
       .object({
         lessonId: z.string().uuid().optional(),
-        prompt: z.string().min(1).max(200),
+        prompt: z.string().min(1).max(1000),
       })
       .parse(body);
 
@@ -78,6 +80,7 @@ export async function POST(req: Request) {
         sessionId,
         prompt,
         createdById: userId,
+        maxResponses: await snapshotActivityResponses(userId, ACTIVITY_HARD_CAP.wordCloud),
       },
     });
 

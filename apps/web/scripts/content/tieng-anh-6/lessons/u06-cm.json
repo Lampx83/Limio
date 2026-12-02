@@ -1,0 +1,180 @@
+{
+ "unit": 6,
+ "kind": "cm",
+ "data": {
+  "intro": "Bài học này giúp các em học cách đưa ra lời khuyên cho trẻ em trong dịp Tết. Chúng ta sẽ học cách nói về những việc nên và không nên làm để có một kỳ nghỉ vui vẻ và an toàn.",
+  "patterns": [
+   {
+    "en": "You should behave well during the family gathering.",
+    "vi": "Con nên cư xử tốt trong buổi sum họp gia đình.",
+    "use": "Dùng để đưa ra lời khuyên cho ai đó nên làm gì."
+   },
+   {
+    "en": "Children shouldn't throw fireworks in the house.",
+    "vi": "Trẻ em không nên ném pháo hoa trong nhà.",
+    "use": "Dùng để nói về những việc không nên làm vì nguy hiểm hoặc không đúng mực."
+   },
+   {
+    "en": "Should we visit relatives on New Year's Day?",
+    "vi": "Chúng ta có nên thăm họ hàng vào ngày Tết không?",
+    "use": "Dùng để hỏi ý kiến hoặc đưa ra lời đề nghị."
+   },
+   {
+    "en": "There is some lucky money in the red envelopes.",
+    "vi": "Có một chút tiền lì xì trong những phong bao màu đỏ.",
+    "use": "Dùng để nói về sự hiện diện của danh từ không đếm được với lượng không xác định."
+   },
+   {
+    "en": "We shouldn't make a lot of noise at the temple.",
+    "vi": "Chúng ta không nên tạo ra nhiều tiếng ồn ở ngôi đền.",
+    "use": "Dùng để khuyên không làm gì đó ở nơi công cộng."
+   },
+   {
+    "en": "You should help with housework before the celebration.",
+    "vi": "Con nên giúp việc nhà trước buổi lễ kỷ niệm.",
+    "use": "Dùng để đưa ra lời khuyên về việc chuẩn bị."
+   },
+   {
+    "en": "Are there any sweets on the table?",
+    "vi": "Có bánh kẹo nào trên bàn không?",
+    "use": "Dùng để hỏi về sự hiện diện của danh từ đếm được số nhiều."
+   },
+   {
+    "en": "Let's decorate the house with peach flowers.",
+    "vi": "Hãy trang hoàng ngôi nhà với hoa đào.",
+    "use": "Dùng để đưa ra lời đề nghị làm một việc gì đó cùng nhau."
+   }
+  ],
+  "model": [
+   {
+    "who": "Minh",
+    "en": "Hello Hoa. The Tet holiday is coming. What should we do?",
+    "vi": "Xin chào Hoa. Dịp Tết đang đến gần. Chúng ta nên làm gì?"
+   },
+   {
+    "who": "Hoa",
+    "en": "We should decorate the house with peach flowers. It is beautiful.",
+    "vi": "Chúng ta nên trang hoàng ngôi nhà với hoa đào. Nó rất đẹp."
+   },
+   {
+    "who": "Minh",
+    "en": "Yes. We should also clean the furniture and help with housework.",
+    "vi": "Đúng vậy. Chúng ta cũng nên lau dọn đồ đạc và giúp việc nhà."
+   },
+   {
+    "who": "Hoa",
+    "en": "What about the children? Should they play loud music?",
+    "vi": "Còn trẻ em thì sao? Chúng có nên chơi nhạc lớn không?"
+   },
+   {
+    "who": "Minh",
+    "en": "No, children shouldn't make a lot of noise. They should behave well.",
+    "vi": "Không, trẻ em không nên tạo ra nhiều tiếng ồn. Chúng nên cư xử tốt."
+   },
+   {
+    "who": "Hoa",
+    "en": "I agree. There is some lucky money for them. They shouldn't throw the envelopes.",
+    "vi": "Mình đồng ý. Có một chút tiền lì xì cho chúng. Chúng không nên ném phong bao."
+   },
+   {
+    "who": "Minh",
+    "en": "Let's visit the temple and ring the bell. It is a special custom.",
+    "vi": "Hãy đến ngôi đền và đánh chuông. Đó là một phong tục đặc biệt."
+   },
+   {
+    "who": "Hoa",
+    "en": "Great idea! We will have fun and wish for good luck.",
+    "vi": "Ý hay quá! Chúng ta sẽ vui vẻ và ước điều may mắn."
+   }
+  ],
+  "tasks": [
+   {
+    "prompt": "Hãy nói với bạn của bạn về hai việc bạn nên làm và hai việc bạn không nên làm trong dịp Tết.",
+    "answer": "You should visit relatives and eat special food. You shouldn't break things or run about the house."
+   },
+   {
+    "prompt": "Hãy đưa ra lời khuyên cho một em bé nhỏ đang muốn chơi pháo hoa.",
+    "answer": "Children shouldn't throw fireworks in the house. They should play with their parents in the room."
+   },
+   {
+    "prompt": "Hãy hỏi bạn của bạn xem có bánh kẹo nào trên bàn ăn không và đưa ra lời đề nghị cùng nhau trang hoàng nhà.",
+    "answer": "Are there any sweets on the table? Let's decorate the house together."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What should children do at the family gathering?",
+    "options": [
+     "They should make a lot of noise.",
+     "They should behave well.",
+     "They should throw fireworks.",
+     "They should run about the house."
+    ],
+    "answer": 1,
+    "why": "Theo bài học, trẻ em nên cư xử tốt (behave well) chứ không nên gây ồn ào hay chạy nhảy."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct for giving advice?",
+    "options": [
+     "You mustn't visit relatives.",
+     "You should visit relatives.",
+     "You can visit relatives.",
+     "You will visit relatives."
+    ],
+    "answer": 1,
+    "why": "Cấu trúc 'should' được dùng để đưa ra lời khuyên, trong khi các từ khác không phù hợp ngữ cảnh lời khuyên trong bài."
+   },
+   {
+    "type": "fill",
+    "q": "There is ____ lucky money in the red envelopes.",
+    "answers": [
+     "some"
+    ],
+    "why": "Trong câu khẳng định, chúng ta dùng 'some' để nói về số lượng không xác định của danh từ không đếm được (money)."
+   },
+   {
+    "type": "tf",
+    "q": "Children should throw fireworks in the house.",
+    "answer": false,
+    "why": "Sai. Trẻ em không nên ném pháo hoa trong nhà vì rất nguy hiểm."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "decorate",
+      "trang hoàng"
+     ],
+     [
+      "behave",
+      "cư xử"
+     ],
+     [
+      "celebrate",
+      "kỷ niệm, tổ chức lễ"
+     ],
+     [
+      "cheer",
+      "cổ vũ, chúc mừng"
+     ]
+    ],
+    "why": "Các từ vựng này thuộc chủ đề Tết và được sử dụng trong bài học để nói về các hoạt động và lời khuyên."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the correct question to ask about sweets on the table?",
+    "options": [
+     "Is there any sweets on the table?",
+     "Are there any sweets on the table?",
+     "Do there any sweets on the table?",
+     "There are any sweets on the table?"
+    ],
+    "answer": 1,
+    "why": "Danh từ 'sweets' là số nhiều nên động từ to be phải là 'are', và câu hỏi dùng 'any'."
+   }
+  ]
+ },
+ "unresolved": []
+}

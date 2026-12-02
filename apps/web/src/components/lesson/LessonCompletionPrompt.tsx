@@ -1,9 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Video, ListChecks, ScrollText } from "lucide-react";
+import { Check, Headphones, Video, ListChecks, ScrollText } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
+import { heardPercent } from "@/lib/narration/deckCover";
+import { getNarrationState, subscribeNarration } from "@/lib/narration/store";
+import { useT } from "@/lib/i18n/client";
 
 /**
  * Top-of-lesson "what's left to complete" panel. Owns the auto-complete
@@ -25,27 +28,43 @@ interface AutoCompleteConfig {
   pendingActivityCount: number;
   totalActivityCount: number;
   requireScrollToEnd: boolean;
+  /** Bài có Bài luyện: phải bấm Kiểm tra mọi câu của các khối luyện (docs/tieu-chi/hoan-thanh-bai-theo-bai-luyen.md). Tuỳ chọn để trang cũ vẫn chạy. */
+  requirePractice?: boolean;
+  practiceTotal?: number;
+  practiceChecked?: number;
+  /** Bài có màn hình bìa: phải nghe đủ lời giảng (docs/tieu-chi/bai-slide-man-hinh-bia.md, AC4). */
+  requireListen: boolean;
+  listenThresholdPct: number;
 }
+
+const heardPctSnapshot = (): number => heardPercent(getNarrationState().heard);
 
 export default function LessonCompletionPrompt({
   lessonId,
   courseSlug,
   initiallyCompleted,
   autoComplete,
+  inline = false,
 }: {
   lessonId: string;
   courseSlug: string;
   initiallyCompleted: boolean;
   autoComplete: AutoCompleteConfig;
+  /** Khung bài học: thanh tiến độ và dải chip "Để hoàn thành bài" cùng một hàng (từ sm) thay vì hai hàng, để thẻ tiêu đề thấp hơn. */
+  inline?: boolean;
 }) {
   const router = useRouter();
+  const t = useT();
   const [completed, setCompleted] = useState(initiallyCompleted);
   // Video tracker: highest watched ratio across any video on the page.
   const [videoRatio, setVideoRatio] = useState(0);
   const [videoMet, setVideoMet] = useState(false);
   const activitiesMet =
     !autoComplete.requireAllActivities || autoComplete.pendingActivityCount === 0;
+  const practiceMet = !autoComplete.requirePractice || (autoComplete.practiceChecked ?? 0) >= (autoComplete.practiceTotal ?? 0);
   const [scrollMet, setScrollMet] = useState(false);
+  const heardPct = useSyncExternalStore(subscribeNarration, heardPctSnapshot, () => 0);
+  const listenMet = !autoComplete.requireListen || heardPct >= autoComplete.listenThresholdPct;
   // Prevent double-fire within one page load. /complete is idempotent server-
   // side via eventKey dedup, but no need for noisy network either.
   const firedRef = useRef(false);
@@ -55,7 +74,7 @@ export default function LessonCompletionPrompt({
 
   const fireComplete = useCallback(
     async (
-      reason: "watched_threshold" | "all_activities_completed" | "scrolled_to_end",
+      reason: "watched_threshold" | "listened_threshold" | "all_activities_completed" | "scrolled_to_end",
     ) => {
       if (completed || firedRef.current) return;
       firedRef.current = true;
@@ -72,11 +91,20 @@ export default function LessonCompletionPrompt({
           // Give the success state ~1s of stage time before reloading so the
           // learner registers what happened.
           setTimeout(() => {
-            if (data?.courseCompleted) {
-              window.location.href = `/learn/${courseSlug}`;
-            } else {
-              router.refresh();
-            }
+            const leave = () => {
+              if (data?.courseCompleted) {
+                window.location.href = `/learn/${courseSlug}`;
+              } else {
+                router.refresh();
+              }
+            };
+            // Đủ ngưỡng nghe khi học viên vẫn đang học toàn màn hình: đợi họ thoát, đừng cắt ngang bài giảng.
+            if (!getNarrationState().stage) return leave();
+            const off = subscribeNarration(() => {
+              if (getNarrationState().stage) return;
+              off();
+              leave();
+            });
           }, 1000);
         } else {
           firedRef.current = false;
@@ -143,15 +171,17 @@ export default function LessonCompletionPrompt({
     const videoOK = !autoComplete.requireVideoWatch || videoMet;
     const activitiesOK = !autoComplete.requireAllActivities || activitiesMet;
     const scrollOK = !autoComplete.requireScrollToEnd || scrollMet;
-    if (!(videoOK && activitiesOK && scrollOK)) return;
-    const reason: "watched_threshold" | "all_activities_completed" | "scrolled_to_end" =
-      autoComplete.requireScrollToEnd &&
-      !autoComplete.requireVideoWatch &&
-      !autoComplete.requireAllActivities
-        ? "scrolled_to_end"
-        : autoComplete.requireVideoWatch
-          ? "watched_threshold"
-          : "all_activities_completed";
+    if (!(videoOK && activitiesOK && scrollOK && practiceMet && listenMet)) return;
+    const reason: "watched_threshold" | "listened_threshold" | "all_activities_completed" | "scrolled_to_end" =
+      autoComplete.requireListen
+        ? "listened_threshold"
+        : autoComplete.requireScrollToEnd &&
+            !autoComplete.requireVideoWatch &&
+            !autoComplete.requireAllActivities
+          ? "scrolled_to_end"
+          : autoComplete.requireVideoWatch
+            ? "watched_threshold"
+            : "all_activities_completed";
     void fireComplete(reason);
   }, [
     activitiesMet,
@@ -160,6 +190,9 @@ export default function LessonCompletionPrompt({
     autoComplete.requireVideoWatch,
     completed,
     fireComplete,
+    listenMet,
+    practiceMet,
+    autoComplete.requireListen,
     scrollMet,
     videoMet,
   ]);
@@ -186,6 +219,14 @@ export default function LessonCompletionPrompt({
   if (autoComplete.requireScrollToEnd) {
     progressFractions.push(scrollMet ? 1 : 0);
   }
+  if (autoComplete.requirePractice) {
+    const total = autoComplete.practiceTotal ?? 0;
+    progressFractions.push(total > 0 ? Math.min(1, (autoComplete.practiceChecked ?? 0) / total) : 1);
+  }
+  if (autoComplete.requireListen) {
+    // Cùng cách tính với video: so với ngưỡng yêu cầu.
+    progressFractions.push(autoComplete.listenThresholdPct > 0 ? Math.min(1, heardPct / autoComplete.listenThresholdPct) : 1);
+  }
   const lessonProgressPct = completed
     ? 100
     : progressFractions.length > 0
@@ -195,14 +236,14 @@ export default function LessonCompletionPrompt({
       : 0;
 
   const progressBar = (
-    <div className="mb-4">
-      <p className="mb-1.5 text-sm text-muted">
-        <span className="tabular-nums">{lessonProgressPct}%</span> hoàn thành bài học
+    <div className={`flex items-center gap-3 ${inline ? "" : "mb-2"}`}>
+      <p className="shrink-0 text-sm text-muted">
+        <span className="tabular-nums">{lessonProgressPct}%</span> {t("learn.completion.percentDone")}
       </p>
       <div
-        className="h-1.5 overflow-hidden rounded-full bg-[rgb(var(--surface-muted))]"
+        className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[rgb(var(--surface-muted))]"
         role="progressbar"
-        aria-label="Tiến độ bài học"
+        aria-label={t("learn.completion.progressAria")}
         aria-valuenow={lessonProgressPct}
         aria-valuemin={0}
         aria-valuemax={100}
@@ -234,9 +275,18 @@ export default function LessonCompletionPrompt({
     rows.push({
       key: "video",
       icon: <Video size={13} />,
-      label: "Video",
+      label: t("learn.completion.video"),
       detail: videoMet ? undefined : `${pct}%/${autoComplete.videoThresholdPct}%`,
       done: videoMet,
+    });
+  }
+  if (autoComplete.requireListen) {
+    rows.push({
+      key: "listen",
+      icon: <Headphones size={13} />,
+      label: t("learn.completion.listen"),
+      detail: listenMet ? undefined : `${heardPct}%/${autoComplete.listenThresholdPct}%`,
+      done: listenMet,
     });
   }
   if (autoComplete.requireAllActivities) {
@@ -244,18 +294,27 @@ export default function LessonCompletionPrompt({
     rows.push({
       key: "activities",
       icon: <ListChecks size={13} />,
-      label: "Hoạt động",
+      label: t("learn.completion.activities"),
       detail: activitiesMet
         ? undefined
         : `${done}/${autoComplete.totalActivityCount}`,
       done: activitiesMet,
     });
   }
+  if (autoComplete.requirePractice) {
+    rows.push({
+      key: "practice",
+      icon: <ListChecks size={13} />,
+      label: t("learn.completion.practice"),
+      detail: practiceMet ? undefined : `${autoComplete.practiceChecked ?? 0}/${autoComplete.practiceTotal ?? 0}`,
+      done: practiceMet,
+    });
+  }
   if (autoComplete.requireScrollToEnd) {
     rows.push({
       key: "scroll",
       icon: <ScrollText size={13} />,
-      label: "Đọc hết bài",
+      label: t("learn.completion.readAll"),
       done: scrollMet,
     });
   }
@@ -276,10 +335,10 @@ export default function LessonCompletionPrompt({
             </span>
             <div>
               <p className="text-sm font-semibold text-success-800">
-                Hoàn thành bài học!
+                {t("learn.completion.done")}
               </p>
               <p className="text-xs text-success-700">
-                Đang lưu tiến độ và tải lại trang…
+                {t("learn.completion.saving")}
               </p>
             </div>
           </div>
@@ -295,12 +354,10 @@ export default function LessonCompletionPrompt({
   // biến nhất), và lặp lại thông tin mỗi hoạt động đã tự hiển thị ngay tại
   // chỗ nó nằm trong bài. Luôn hiện đủ, không thu gọn/mở rộng — 1-3 chip một
   // dòng không cần che bớt.
-  return (
-    <>
-      {progressBar}
-      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-token bg-[rgb(var(--surface-muted))] px-3 py-2 text-sm">
+  const chips = (
+      <div className="flex flex-wrap items-center gap-2 text-sm">
       <span className="shrink-0 text-xs font-medium text-[rgb(var(--text-muted))]">
-        {allDone ? "Đang lưu…" : "Để hoàn thành bài:"}
+        {allDone ? t("learn.completion.savingShort") : t("learn.completion.toComplete")}
       </span>
       {rows.map((r) => (
         <span
@@ -317,6 +374,19 @@ export default function LessonCompletionPrompt({
         </span>
       ))}
       </div>
+  );
+
+  if (inline)
+    return (
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="min-w-[14rem] flex-1">{progressBar}</div>
+        {chips}
+      </div>
+    );
+  return (
+    <>
+      {progressBar}
+      {chips}
     </>
   );
 }

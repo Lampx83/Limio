@@ -13,19 +13,36 @@
  */
 
 import { useEffect, useRef, useState } from "react";
+import ExamRefPicker from "./ExamRefPicker";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { toast } from "@/lib/toast";
 import { apiUrl } from "@/lib/apiUrl";
 import AiFormatPanel from "@/components/AiFormatPanel";
 import SafeHtml from "@/components/SafeHtml";
-import { formatHtml } from "@/lib/formatHtml";
 import { EXTENSIONS } from "@/components/RichTextEditor";
+import { readLessonLook, type LessonLook } from "@feedbackme/shared-types";
 import { probeEditorLoss } from "@/components/richtext/lossProbe";
+import VersionHistory from "@/components/lesson/VersionHistory";
+import LessonRichText from "@/components/lesson/LessonRichText";
+import { convertLegacyAiHtml, type ConvertResult } from "@/lib/legacyLessonConvert";
 
 const PdfViewer = dynamic(() => import("@/components/PdfViewer"), {
   ssr: false,
 });
+
+import { DialogueEditor, VocabListEditor } from "./LangBlockEditors";
+import LessonFileUploadPanel from "./LessonFileUploadPanel";
+import {
+  dialogueEditorFromPayload,
+  dialoguePayloadFromEditor,
+  validateDialogueEditor,
+  validateVocabEditor,
+  vocabEditorFromPayload,
+  vocabPayloadFromEditor,
+  type DialogueEditorValue,
+  type VocabEditorValue,
+} from "@/lib/langBlockEditor";
 
 const RichTextEditor = dynamic(() => import("@/components/RichTextEditor"), {
   ssr: false,
@@ -42,7 +59,12 @@ type ContentType =
   | "scorm"
   | "lti"
   | "h5p"
-  | "html_block";
+  | "html_block"
+  | "audio"
+  | "vocab_list"
+  | "dialogue"
+  | "exam_practice"
+  | "exam_ref";
 
 interface Props {
   item: {
@@ -65,29 +87,100 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
   // Common scalar fields, pre-filled from the existing payload.
   const [body, setBody] = useState<string>(String(initial.body ?? ""));
   const [html, setHtml] = useState<string>(String(initial.html ?? ""));
+  // Bảng màu + kiểu chữ của bài văn bản. null = bài cũ chưa chọn (hiện như trước).
+  const [look, setLook] = useState<LessonLook | null>(() => readLessonLook(initial.look));
   const [url, setUrl] = useState<string>(String(initial.url ?? ""));
   const [filename, setFilename] = useState<string>(String(initial.filename ?? ""));
+  // Cỡ + kiểu của file đính kèm: giữ của bản cũ nếu không đổi file; upload mới
+  // thì thay; gõ tay URL khác thì bỏ.
+  const [fileMeta, setFileMeta] = useState<{ sizeBytes: number; mimeType: string } | null>(() =>
+    typeof initial.sizeBytes === "number" && typeof initial.mimeType === "string"
+      ? { sizeBytes: initial.sizeBytes, mimeType: initial.mimeType }
+      : null,
+  );
   const [linkTitle, setLinkTitle] = useState<string>(String(initial.title ?? ""));
+  const [examRefId, setExamRefId] = useState<string | null>((initial.examId as string | null | undefined) ?? null);
   const [htmlBlockBody, setHtmlBlockBody] = useState<string>(
     String(initial.body ?? ""),
   );
+  const [audioTranscript, setAudioTranscript] = useState<string>(String(initial.transcript ?? ""));
+  const [audioShowTranscript, setAudioShowTranscript] = useState<boolean>(initial.showTranscript !== false);
+  const [vocabValue, setVocabValue] = useState<VocabEditorValue>(() => vocabEditorFromPayload(item.payload));
+  const [dialogueValue, setDialogueValue] = useState<DialogueEditorValue>(() => dialogueEditorFromPayload(item.payload));
 
   // Nội dung richtext đã qua AI format (heading màu, callout, bảng có style
   // riêng...) không có schema tương ứng trong RichTextEditor — mở thẳng bằng
   // WYSIWYG sẽ mất định dạng ngay lần sửa đầu, và trước đây hiện cảnh báo đỏ
   // dọa người dùng. Giờ dò 1 lần lúc mount: nếu phức tạp, ưu tiên hiện PREVIEW
-  // đẹp + hướng dẫn thân thiện, chỉ khi bấm "Sửa mã HTML" mới lộ ra textarea.
+  // đẹp + hướng dẫn thân thiện; không lộ mã HTML ra cho người dùng.
   // null = chưa dò xong (chỉ dò được ở trình duyệt).
   const [aiSaved, setAiSaved] = useState(false);
   const [richtextComplex, setRichtextComplex] = useState<boolean | null>(null);
-  const [rawHtmlEditing, setRawHtmlEditing] = useState(false);
   const initialHtmlRef = useRef(String(initial.html ?? ""));
+  // Bài AI kiểu cũ (bị khoá): thử chuyển sang dạng khối mới ngay khi mở (S5).
+  const [converted, setConverted] = useState<ConvertResult | null>(null);
+  const [converting, setConverting] = useState(false);
+  // Lần lưu này có dùng "Nhờ AI" → phiên bản cũ mang nhãn "Trước khi nhờ AI sửa" (S3).
+  const aiEditedRef = useRef(false);
+  // Đổi khoá để dựng lại trình soạn sau khi khôi phục/chuyển (trình soạn chỉ dò nội dung lúc mở).
+  const [editorKey, setEditorKey] = useState(0);
 
   useEffect(() => {
     if (type !== "richtext") return;
-    setRichtextComplex(!!probeEditorLoss(initialHtmlRef.current, EXTENSIONS));
+    const complex = !!probeEditorLoss(initialHtmlRef.current, EXTENSIONS);
+    setRichtextComplex(complex);
+    if (complex) setConverted(convertLegacyAiHtml(initialHtmlRef.current));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [type]);
+
+  /** Chuyển bài AI kiểu cũ sang dạng mới: lưu ngay, bản cũ vào lịch sử (before_convert). */
+  async function applyConversion() {
+    if (!converted?.ok) return;
+    setConverting(true);
+    try {
+      const res = await fetch(apiUrl(`/api/contents/${item.id}`), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ payload: { html: converted.html, look: converted.look }, versionSource: "before_convert" }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setHtml(converted.html);
+      setLook(converted.look);
+      setRichtextComplex(false);
+      setEditorKey((k) => k + 1);
+      toast.success("Đã chuyển sang dạng mới — giờ sửa tay được.");
+      router.refresh();
+    } catch {
+      toast.error("Chưa chuyển được. Vui lòng thử lại.");
+    } finally {
+      setConverting(false);
+    }
+  }
+
+  /** Sau khi khôi phục một phiên bản: nạp lại nội dung và dựng lại trình soạn. */
+  function onRestored(p: { html?: string; look?: unknown }) {
+    const h = String(p.html ?? "");
+    setHtml(h);
+    setLook(readLessonLook(p.look));
+    const complex = !!probeEditorLoss(h, EXTENSIONS);
+    setRichtextComplex(complex);
+    setConverted(complex ? convertLegacyAiHtml(h) : null);
+    setAiSaved(false);
+    setEditorKey((k) => k + 1);
+    toast.success("Đã khôi phục phiên bản.");
+    router.refresh();
+  }
+
+  async function redraft() {
+    if (!window.confirm("Mở màn Dàn ý dựng từ chính bài này để sắp xếp lại và cho AI viết lại? Bài hiện tại vẫn giữ nguyên cho tới khi bạn Áp dụng, và được lưu trong Lịch sử.")) return;
+    const res = await fetch(apiUrl(`/api/contents/${item.id}/redraft`), { method: "POST" });
+    const d = (await res.json().catch(() => ({}))) as { courseId?: string; lessonId?: string; error?: string };
+    if (!res.ok || !d.courseId) {
+      toast.error(d.error === "empty_content" ? "Bài đang trống, chưa có gì để lập dàn ý." : "Chưa mở được dàn ý. Vui lòng thử lại.");
+      return;
+    }
+    router.push(`/instructor/courses/${d.courseId}/lessons/${d.lessonId}/from-document`);
+  }
 
   /**
    * "Áp dụng và lưu" trong AiFormatPanel gọi thẳng đây — PATCH ngay với HTML
@@ -108,6 +201,8 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
     // Bản đã format là bản duy nhất hiển thị; đồng bộ state để nút "Lưu" chung
     // không ghi đè lại bằng bản gốc, ẩn ô nhập bản gốc.
     setHtml(formattedHtml);
+    // Bản AI định dạng kiểu cũ tự mang màu riêng — không áp bảng màu lên nữa.
+    setLook(null);
     setAiSaved(true);
     router.refresh();
   }
@@ -128,14 +223,15 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
           setBusy(false);
           return;
         }
-        payload = { html };
+        // PATCH thay cả payload: phải gửi lại bảng màu, không thì mất.
+        payload = look ? { html, look } : { html };
         break;
       case "video":
       case "embed":
         payload = { url };
         break;
       case "file":
-        payload = { url, filename };
+        payload = { url, filename, ...(fileMeta ?? {}) };
         break;
       case "external_link":
       case "pdf":
@@ -147,6 +243,48 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
           title: linkTitle.trim() || undefined,
           body: htmlBlockBody.trim() || undefined,
         };
+        break;
+      case "vocab_list": {
+        const problems = validateVocabEditor(vocabValue);
+        if (problems.length) {
+          setError(problems.join(" "));
+          setBusy(false);
+          return;
+        }
+        payload = vocabPayloadFromEditor(vocabValue);
+        break;
+      }
+      case "dialogue": {
+        const problems = validateDialogueEditor(dialogueValue);
+        if (problems.length) {
+          setError(problems.join(" "));
+          setBusy(false);
+          return;
+        }
+        payload = dialoguePayloadFromEditor(dialogueValue);
+        break;
+      }
+      case "audio":
+        // Giữ nguyên các trường form này không sửa (caption, durationSec) —
+        // PATCH thay cả payload nên bỏ sót là mất.
+        payload = {
+          ...initial,
+          url: url.trim(),
+          title: linkTitle.trim() || undefined,
+          transcript: audioTranscript.trim() || undefined,
+          showTranscript: audioShowTranscript ? undefined : false,
+        };
+        break;
+      case "exam_practice":
+        payload = { title: linkTitle.trim() || undefined };
+        break;
+      case "exam_ref":
+        if (!examRefId) {
+          setError("Chọn một đề thi để gắn vào bài.");
+          setBusy(false);
+          return;
+        }
+        payload = { examId: examRefId, title: linkTitle.trim() || undefined };
         break;
       case "scorm":
         payload = {
@@ -177,7 +315,9 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
       res = await fetch(apiUrl(`/api/contents/${item.id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ payload }),
+        body: JSON.stringify(
+          type === "richtext" && aiEditedRef.current ? { payload, versionSource: "before_ai" } : { payload },
+        ),
       });
     } catch (networkErr) {
       setBusy(false);
@@ -223,81 +363,63 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
       )}
 
       {type === "richtext" && richtextComplex === false && (
-        <div className="space-y-3">
-          <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-faint">
-              Nội dung
-            </label>
-            {aiSaved ? (
-              <div className="rounded-lg border border-token bg-[rgb(var(--surface))] p-3">
-                <SafeHtml html={html} className="prose prose-sm max-w-none dark:prose-invert" />
-              </div>
-            ) : (
-              <RichTextEditor value={html} onChange={setHtml} />
-            )}
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="mr-auto text-xs font-semibold uppercase tracking-wide text-faint">Nội dung</span>
+            <VersionHistory contentItemId={item.id} onRestored={onRestored} />
+            <button type="button" onClick={redraft} className="btn-ghost btn-sm">
+              Làm lại từ dàn ý
+            </button>
           </div>
-          <AiFormatPanel
-            lessonId={lessonId}
-            html={html}
-            onSaved={saveRichtextViaAi}
-            onClose={onClose}
-          />
+          {aiSaved ? (
+            <div className="rounded-lg border border-token bg-[rgb(var(--surface))] p-3">
+              <SafeHtml html={html} className="prose prose-sm max-w-none dark:prose-invert" />
+            </div>
+          ) : (
+            <RichTextEditor
+              key={editorKey}
+              value={html}
+              onChange={setHtml}
+              lessonTools
+              look={look}
+              onLookChange={setLook}
+              aiLessonId={lessonId}
+              onAiApplied={() => {
+                aiEditedRef.current = true;
+              }}
+            />
+          )}
         </div>
       )}
 
-      {type === "richtext" && richtextComplex === true && !rawHtmlEditing && (
+      {type === "richtext" && richtextComplex === true && converted?.ok && (
         <div className="space-y-3">
+          <div className="banner-info flex flex-wrap items-center gap-3 text-sm">
+            <span className="flex-1">
+              Bài này được AI định dạng theo kiểu cũ nên chưa sửa tay được. Chuyển sang dạng mới để sửa thoải mái —
+              chữ và ảnh giữ nguyên, bản cũ được lưu trong Lịch sử.
+            </span>
+            <button type="button" onClick={applyConversion} disabled={converting} className="btn-primary btn-sm">
+              {converting ? "Đang chuyển…" : "Chuyển sang dạng mới"}
+            </button>
+          </div>
+          <p className="text-meta font-semibold">Bản sau khi chuyển</p>
+          <LessonRichText html={converted.html} look={converted.look} />
+        </div>
+      )}
+
+      {type === "richtext" && richtextComplex === true && !converted?.ok && (
+        <div className="space-y-3">
+          <div className="flex justify-end">
+            <VersionHistory contentItemId={item.id} onRestored={onRestored} />
+          </div>
           <div className="rounded-lg border border-token bg-[rgb(var(--surface))] p-3">
             <SafeHtml html={html} className="prose prose-sm max-w-none dark:prose-invert" />
           </div>
           <p className="banner-info text-sm">
-            Nội dung này đã được AI format sang mã HTML. Muốn sửa nội dung, bấm
-            &ldquo;Sửa mã HTML&rdquo;. Nếu bạn không rành sửa HTML, copy đoạn mã
-            đó sang Gemini/ChatGPT/Claude, mô tả điều bạn muốn sửa để AI sửa
-            giúp, rồi dán kết quả lại đây.
+            Nội dung này có định dạng riêng mà trình soạn thảo chưa biểu diễn được, nên chưa sửa trực tiếp được.
+            Muốn thay đổi, dùng &ldquo;Định dạng bằng AI&rdquo; bên dưới.
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              // Mã do AI sinh thường dồn một dòng — dàn lại cho dễ đọc/sửa.
-              setHtml((h) => formatHtml(h));
-              setRawHtmlEditing(true);
-            }}
-            className="btn-secondary btn-sm"
-          >
-            Sửa mã HTML
-          </button>
-        </div>
-      )}
-
-      {type === "richtext" && richtextComplex === true && rawHtmlEditing && (
-        <div className="space-y-3">
-          <div>
-            <div className="mb-1 flex items-center justify-between">
-              <label className="text-xs font-semibold uppercase tracking-wide text-faint">
-                Mã HTML
-              </label>
-              <button
-                type="button"
-                onClick={() => setRawHtmlEditing(false)}
-                className="link text-xs"
-              >
-                ← Xem trước
-              </button>
-            </div>
-            {aiSaved ? (
-              <div className="rounded-lg border border-token bg-[rgb(var(--surface))] p-3">
-                <SafeHtml html={html} className="prose prose-sm max-w-none dark:prose-invert" />
-              </div>
-            ) : (
-              <textarea
-                value={html}
-                onChange={(e) => setHtml(e.target.value)}
-                rows={12}
-                className="textarea font-mono text-xs"
-              />
-            )}
-          </div>
           <AiFormatPanel
             lessonId={lessonId}
             html={html}
@@ -312,14 +434,30 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
         type === "file" ||
         type === "external_link" ||
         type === "pdf") && (
-        <input
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          required
-          type="url"
-          placeholder="URL"
-          className="input"
-        />
+        <div className="space-y-2">
+          <input
+            value={url}
+            onChange={(e) => {
+              setUrl(e.target.value);
+              setFileMeta(null);
+            }}
+            required
+            // video / file / pdf có thể là đường dẫn cùng origin (/api/lesson-media/...)
+            // của file đã upload — type="url" từ chối dạng đó, như ở AddContentItemForm.
+            type={type === "embed" || type === "external_link" ? "url" : "text"}
+            placeholder="URL"
+            className="input"
+          />
+          {type === "file" && (
+            <LessonFileUploadPanel
+              onUploaded={(f) => {
+                setUrl(f.url);
+                setFileMeta({ sizeBytes: f.sizeBytes, mimeType: f.mime });
+                setFilename(f.originalName.slice(0, 200));
+              }}
+            />
+          )}
+        </div>
       )}
 
       {type === "file" && (
@@ -374,6 +512,87 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
             className="input"
           />
         </>
+      )}
+
+      {type === "vocab_list" && <VocabListEditor value={vocabValue} onChange={setVocabValue} />}
+      {type === "dialogue" && <DialogueEditor value={dialogueValue} onChange={setDialogueValue} />}
+      {type === "exam_ref" && (
+        <div className="space-y-2">
+          <ExamRefPicker lessonId={lessonId} value={examRefId} onChange={setExamRefId} />
+          <input
+            value={linkTitle}
+            onChange={(e) => setLinkTitle(e.target.value)}
+            maxLength={200}
+            placeholder="Tiêu đề khối (không bắt buộc — mặc định là tên đề)"
+            className="input"
+            aria-label="Tiêu đề khối"
+          />
+        </div>
+      )}
+      {type === "exam_practice" && (
+        <input
+          value={linkTitle}
+          onChange={(e) => setLinkTitle(e.target.value)}
+          maxLength={200}
+          placeholder="Tiêu đề bài luyện (không bắt buộc)"
+          className="input"
+          aria-label="Tiêu đề bài luyện"
+        />
+      )}
+
+      {type === "audio" && (
+        <div className="space-y-2">
+          <input
+            value={linkTitle}
+            onChange={(e) => setLinkTitle(e.target.value)}
+            maxLength={200}
+            placeholder="Tiêu đề bài nghe"
+            className="input"
+          />
+          <input
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            required
+            type="text"
+            placeholder="URL audio"
+            className="input"
+          />
+          {url.trim() && (
+            // eslint-disable-next-line jsx-a11y/media-has-caption -- bản nghe thử cho giảng viên
+            <audio src={url.trim()} controls preload="metadata" className="w-full" />
+          )}
+          <div>
+            <label
+              htmlFor="audio-transcript-edit"
+              className="mb-1 block text-xs font-semibold uppercase tracking-wide text-faint"
+            >
+              Lời thoại <span className="font-normal normal-case">(không bắt buộc)</span>
+            </label>
+            <textarea
+              id="audio-transcript-edit"
+              value={audioTranscript}
+              onChange={(e) => setAudioTranscript(e.target.value)}
+              maxLength={20000}
+              rows={5}
+              placeholder="Chép lại nội dung audio. Mỗi người nói một dòng, ví dụ: A：你好！"
+              className="input"
+            />
+          </div>
+          <label className="flex items-start gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={audioShowTranscript}
+              onChange={(e) => setAudioShowTranscript(e.target.checked)}
+              className="mt-0.5"
+            />
+            <span>
+              Cho học viên xem lời thoại
+              <span className="block text-xs text-muted">
+                Bỏ chọn với bài nghe hiểu: lời thoại sẽ không được gửi tới học viên.
+              </span>
+            </span>
+          </label>
+        </div>
       )}
 
       {type === "pdf" && url.trim() && (

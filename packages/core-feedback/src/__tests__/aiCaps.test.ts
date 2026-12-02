@@ -3,6 +3,7 @@ import { prisma } from "@feedbackme/db";
 import { RoleName } from "@feedbackme/shared-types";
 import {
   AiTutorError,
+  DEFAULT_MODEL,
   GLOBAL_TOKENS_PER_DAY_KEY,
   MAX_TURNS_PER_HOUR,
   assertWithinCaps,
@@ -17,7 +18,7 @@ import {
   vnMonthKey,
 } from "../aiTutor/tokenWallet";
 
-const MODEL = "gpt-4o-mini";
+const MODEL = DEFAULT_MODEL;
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -106,11 +107,19 @@ describe("assertWithinCaps — trần toàn hệ thống", () => {
     expect(await codeOf(assertWithinCaps(u.id))).toBe("global_token_cap");
   });
 
-  it("giá trị rác thì quay về mặc định, không biến thành không giới hạn", async () => {
+  it("giá trị rác thì bỏ qua và quay về mặc định", async () => {
     const u = await makeUser("garbage");
     await setGlobalCap("năm triệu");
 
     expect(await codeOf(assertWithinCaps(u.id))).toBeNull();
+  });
+
+  it("mặc định không có trần: một đợt thi lớn không chặn người khác", async () => {
+    const heavy = await makeUser("no-cap-heavy");
+    const fresh = await makeUser("no-cap-fresh");
+    await spend(heavy.id, 6_000_000);
+
+    expect(await codeOf(assertWithinCaps(fresh.id))).toBeNull();
   });
 });
 

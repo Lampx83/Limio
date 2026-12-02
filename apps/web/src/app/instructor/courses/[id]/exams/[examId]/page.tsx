@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { assertCanEditExam, CourseAuthzError, getOralSessionInfo } from "@feedbackme/core-lms";
+import { assertCanEditExam, checkUsageQuota, CourseAuthzError, getOralSessionInfo } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import ExamMetaForm from "../ExamMetaForm";
 import PublishBar from "./PublishBar";
@@ -9,9 +9,13 @@ import OralSessionControl from "./OralSessionControl";
 import DeleteOralExamButton from "@/components/exam/DeleteOralExamButton";
 import ContentManager from "./ContentManager";
 import SectionsPanel from "./SectionsPanel";
+import MockExamPanel from "./MockExamPanel";
 import OralMaterialsPanel from "./OralMaterialsPanel";
 import ExamTabs, { parseExamTab } from "./ExamTabs";
 import CreatedBanner from "./CreatedBanner";
+import PlanLimitNotice from "@/components/ui/PlanLimitNotice";
+import { ORAL_OWNER_NO_TOKENS_TEACHER_TEXT } from "@/lib/planLimit";
+import { oralOwnerHasTokenBudget } from "@/lib/oralOwnerTokenBudget";
 
 export const dynamic = "force-dynamic";
 
@@ -96,6 +100,28 @@ export default async function EditExamPage({
       ? await getOralSessionInfo(exam.id)
       : { open: false, joinCode: null, durationOverrideMin: null };
 
+  // Hạn mức lượt vấn đáp AI tháng này của chủ chi phí (chỉ đọc, không ghi sự kiện).
+  let oralQuota: Awaited<ReturnType<typeof checkUsageQuota>> | null = null;
+  let oralOwnerOutOfTokens = false;
+  if (exam.kind === "oral") {
+    const costOwner =
+      exam.createdById ??
+      (exam.courseId
+        ? (
+            await prisma.courseInstructor.findFirst({
+              where: { courseId: exam.courseId, role: "owner" },
+              orderBy: { createdAt: "asc" },
+              select: { userId: true },
+            })
+          )?.userId
+        : null);
+    if (costOwner) {
+      oralQuota = await checkUsageQuota({ userId: costOwner }, "ai_oral.monthly_attempts", { increment: 1 });
+      // Token của lượt vấn đáp trừ vào ví chủ chi phí; hết ví thì học viên không bắt đầu được lượt mới.
+      oralOwnerOutOfTokens = !(await oralOwnerHasTokenBudget(costOwner));
+    }
+  }
+
   const hasContent =
     exam.kind === "oral"
       ? exam._count.oralMaterials > 0
@@ -168,10 +194,10 @@ export default async function EditExamPage({
               <>{exam._count.oralMaterials} tài liệu</>
             ) : (
               <>
-                {exam._count.passages} đoạn · {exam._count.questions} câu hỏi
+                {exam._count.passages} {exam.purpose === "survey" ? "phần" : "đoạn"} · {exam._count.questions} câu hỏi
               </>
             )}{" "}
-            · {attemptCount} lượt thi
+            · {attemptCount} {exam.purpose === "survey" ? "phiếu đã làm" : "lượt thi"}
           </p>
         </div>
 
@@ -183,6 +209,16 @@ export default async function EditExamPage({
               prefetch={false}
             >
               Thử vấn đáp
+            </Link>
+          )}
+          {exam.kind === "written" && (
+            // Bản thử không tạo lượt thi — xem thi-thu/page.tsx.
+            <Link
+              href={`/instructor/courses/${courseSegment}/exams/${exam.id}/thi-thu`}
+              className="btn btn-secondary btn-sm"
+              prefetch={false}
+            >
+              Thi thử
             </Link>
           )}
           {exam.kind === "oral" && isPublished && (
@@ -202,12 +238,7 @@ export default async function EditExamPage({
             </Link>
           )}
           {exam.kind === "written" && (
-            <PublishBar
-              examId={exam.id}
-              status={exam.status}
-              openAt={exam.openAt.toISOString()}
-              closeAt={exam.closeAt.toISOString()}
-            />
+            <PublishBar examId={exam.id} status={exam.status} mock={exam.mockMode} />
           )}
           {exam.kind === "oral" && (
             <DeleteOralExamButton
@@ -290,6 +321,23 @@ export default async function EditExamPage({
               Mở buổi để học viên đã ghi danh tự vào thi, và phát mã tham gia
               cho học viên khác (lớp mời ngoài, chưa ghi danh).
             </p>
+            {oralQuota && !oralQuota.allowed && (
+              <PlanLimitNotice
+                details={{ ...oralQuota, key: "ai_oral.monthly_attempts" }}
+                className="mb-4"
+              />
+            )}
+            {oralOwnerOutOfTokens && (
+              <p className="banner-warning mb-4 text-sm" role="status">
+                {ORAL_OWNER_NO_TOKENS_TEACHER_TEXT}
+              </p>
+            )}
+            {oralQuota && oralQuota.allowed && oralQuota.limit != null && oralQuota.used >= 0.8 * oralQuota.limit && (
+              <p className="banner-info mb-4 text-sm" role="status">
+                Thầy/cô đã dùng {new Intl.NumberFormat("vi-VN").format(oralQuota.used)}/
+                {new Intl.NumberFormat("vi-VN").format(oralQuota.limit)} lượt vấn đáp AI của gói tháng này.
+              </p>
+            )}
             <OralSessionControl
               examId={exam.id}
               examStatus={exam.status}
@@ -313,12 +361,30 @@ export default async function EditExamPage({
 
       {activeTab === "content" && (
         <>
+          {exam.kind !== "oral" && exam.purpose !== "survey" && (
+            <MockExamPanel
+              examId={exam.id}
+              initialMockMode={exam.mockMode}
+              initialAllowMock={exam.allowMock}
+              initialAllowPractice={exam.allowPractice}
+              locked={exam.status !== "draft" || hasAttempts}
+              lockedReason={
+                exam.status !== "draft"
+                  ? "Đề đã xuất bản nên không đổi chế độ hay giờ phần được."
+                  : undefined
+              }
+            />
+          )}
           <section className="mt-6 rounded border border-default bg-white p-5">
-            <h2 className="mb-1 text-base font-semibold">Nội dung bài thi</h2>
+            <h2 className="mb-1 text-base font-semibold">
+              {exam.purpose === "survey" ? "Nội dung phiếu khảo sát" : "Nội dung bài thi"}
+            </h2>
             <p className="mb-4 text-sm text-faint">
               {exam.status === "archived"
                 ? "Bài thi đã lưu trữ — nội dung khoá, không sửa được."
-                : "Thêm câu hỏi từ ngân hàng, hoặc tự soạn. Gắn skill là tuỳ chọn (cần nếu muốn cá nhân hoá phản hồi)."}
+                : exam.purpose === "survey"
+                  ? "Chia phiếu thành các phần, mỗi phần có lời dẫn và lần đo dùng phần đó. Câu hỏi không có đáp án đúng; đặt mã câu để làm tiêu đề cột khi xuất Excel."
+                  : "Thêm câu hỏi từ ngân hàng, hoặc tự soạn. Gắn skill là tuỳ chọn (cần nếu muốn cá nhân hoá phản hồi)."}
             </p>
             {isPublished && hasAttempts && (
               <div className="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
@@ -339,6 +405,7 @@ export default async function EditExamPage({
                 maxAudioPlays: p.maxAudioPlays,
                 revealMode: p.revealMode,
                 orderIndex: p.orderIndex,
+                surveyPhase: p.surveyPhase,
                 skills: p.skillTags.map((t) => ({
                   id: t.skill.id,
                   code: t.skill.code,
@@ -362,10 +429,12 @@ export default async function EditExamPage({
                   name: t.skill.name,
                 })),
               }))}
+              survey={exam.purpose === "survey"}
             />
           </section>
 
-          <SectionsPanel examId={exam.id} />
+          {/* Phiếu Khảo sát không chia "phần chấm điểm" (trọng số, bảng quy đổi) — phần của phiếu là đoạn văn. */}
+          {exam.purpose !== "survey" && <SectionsPanel examId={exam.id} />}
         </>
       )}
     </main>

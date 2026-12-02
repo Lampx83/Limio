@@ -11,14 +11,17 @@
 
 import { z } from "zod";
 import { prisma, type PrismaClient } from "@feedbackme/db";
-import { assertCanEditCourse, assertCanEditExam } from "../courses/authz";
+import { assertCanEditExam } from "../courses/authz";
+import { assertCanEditCourseOrOrgAdmin } from "../courses/teachingScope";
+import { ensureTeachRoleForAssignment } from "../courses/instructors";
 import { isUserEnrolled } from "../learning/enroll";
-import { ensureDefaultRound, ensureDefaultRoomForSession } from "./exam-rooms";
+import { ensureDefaultRoomForSession } from "./exam-rooms";
 import type { RevealPolicy } from "./reveal-policy";
 import { capDurationToWindow, isSessionOpen, sessionOpenState } from "./session-window";
 import { ExamError } from "./types";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { courseIdOf, emitOrganizeEvent } from "./organize-events";
+import { clampSessionCap, getPlanLimit } from "../plans/quota";
 
 // ============================================================================
 // Cohort CRUD
@@ -40,7 +43,7 @@ export async function createCohort(
   rawInput: unknown,
   db: PrismaClient = prisma,
 ): Promise<{ id: string }> {
-  await assertCanEditCourse(actorUserId, courseId, db);
+  await assertCanEditCourseOrOrgAdmin(actorUserId, courseId, db);
   const parsed = CreateCohortInput.safeParse(rawInput);
   if (!parsed.success)
     throw new ExamError("validation_failed", parsed.error.flatten());
@@ -55,6 +58,8 @@ export async function createCohort(
       },
       select: { id: true },
     });
+    // Phân giảng đi kèm quyền dạy (xem ensureTeachRoleForAssignment).
+    if (parsed.data.instructorId) await ensureTeachRoleForAssignment(actorUserId, courseId, parsed.data.instructorId, db);
     return c;
   } catch (e) {
     if ((e as { code?: string }).code === "P2002") {
@@ -102,7 +107,7 @@ export async function listCohorts(
   options: { roundId?: string } = {},
   db: PrismaClient = prisma,
 ): Promise<CohortListItem[]> {
-  await assertCanEditCourse(actorUserId, courseId, db);
+  await assertCanEditCourseOrOrgAdmin(actorUserId, courseId, db);
   const rows = await db.courseSection.findMany({
     where: { courseId },
     orderBy: { name: "asc" },
@@ -253,7 +258,7 @@ async function assertCanEditCohort(
     select: { id: true, courseId: true },
   });
   if (!c) throw new ExamError("cohort_not_found");
-  await assertCanEditCourse(actorUserId, c.courseId, db);
+  await assertCanEditCourseOrOrgAdmin(actorUserId, c.courseId, db);
   return c;
 }
 
@@ -268,7 +273,7 @@ export async function updateCohort(
   },
   db: PrismaClient = prisma,
 ): Promise<void> {
-  await assertCanEditCohort(actorUserId, cohortId, db);
+  const cohort = await assertCanEditCohort(actorUserId, cohortId, db);
   const data: {
     name?: string;
     code?: string | null;
@@ -288,6 +293,8 @@ export async function updateCohort(
   if (Object.keys(data).length === 0) return;
   try {
     await db.courseSection.update({ where: { id: cohortId }, data });
+    // Phân giảng đi kèm quyền dạy (xem ensureTeachRoleForAssignment).
+    if (data.instructorId) await ensureTeachRoleForAssignment(actorUserId, cohort.courseId, data.instructorId, db);
   } catch (e) {
     if ((e as { code?: string }).code === "P2002")
       throw new ExamError("cohort_name_taken");
@@ -477,18 +484,22 @@ async function createExamSessionImpl(
       throw new ExamError("cohort_not_found");
   }
 
-  // A5.3 PR1c.5 — ExamSession.roundId is NOT NULL. Legacy callers don't pass
-  // roundId yet (UI still on schedules panel), so ensure the exam has a
-  // default round and attach to it. cohortId column kept temporarily for UI
-  // backward-compat; dropped when SchedulesPanel is replaced by the new IA.
-  const roundId = await ensureDefaultRound(examId, db);
+  // Đường cũ theo đề (cohort): buổi đơn, không có đợt. cohortId giữ tạm cho
+  // tương thích UI cũ; sẽ bỏ khi SchedulesPanel được thay.
   // Ca thủ công mở NGAY khi tạo — đó là toàn bộ lý do nó tồn tại. status=open
   // là nguồn sự thật; opensAt chỉ để hiển thị và sắp xếp danh sách.
   const isManual = d.timingMode === "manual";
   const s = await db.examSession.create({
     data: {
       examId,
-      roundId,
+      // Buổi đơn → simple. Scale mặc định của cột là formal (ca trong đợt), nên
+      // phải ghi tường minh, nếu không ca này lọt vào tab Kỳ thi chính thức.
+      scale: "simple",
+      createdById: actorUserId,
+      maxCandidates: clampSessionCap(
+        undefined,
+        await getPlanLimit(actorUserId, "exam.session.max_candidates", db),
+      ),
       cohortId: d.cohortId ?? null,
       timingMode: d.timingMode,
       status: isManual ? "open" : "draft",
@@ -657,7 +668,8 @@ async function deleteExamSessionImpl(
       OR: [{ sessionId }, { candidate: { sessionId } }],
     },
   });
-  if (attempts > 0) throw new ExamError("session_has_attempts");
+  // Kèm số bài làm để popup ở giao diện nói được "đã có N bài làm".
+  if (attempts > 0) throw new ExamError("session_has_attempts", { count: attempts });
   await db.examSession.delete({ where: { id: sessionId } });
 }
 
@@ -703,6 +715,7 @@ export async function assertEligibleForExam(
       openAt: true,
       closeAt: true,
       durationMin: true,
+      mockMode: true,
       schedules: {
         select: {
           id: true,
@@ -735,13 +748,21 @@ export async function assertEligibleForExam(
   const enrolled = await isUserEnrolled(userId, exam.courseId, db);
   if (!enrolled) throw new ExamError("not_enrolled");
 
+  // Đề luyện thi không phải lần thi có tổ chức: học viên ghi danh khoá là làm
+  // được, bất cứ lúc nào, không cần ca. Ca (nếu còn sót từ trước) bị bỏ qua để
+  // luyện thi không âm thầm đóng theo khung giờ cũ. Thời lượng thật là tổng giờ
+  // các phần — startExamAttempt cắt theo mockExamTotalSec.
+  if (exam.mockMode) {
+    return { durationSec: exam.durationMin * 60, scheduleId: null };
+  }
+
   // Đề KHÔNG có ca thi thì không thi được — dứt khoát thay vì âm thầm rơi về
   // khung giờ của đề. Khung đó là tầng thời gian thứ ba mà giao diện vẫn hiện
   // như thể có tác dụng, trong khi nó chỉ sống khi đề chưa có ca nào; kết quả
   // là giáo viên sửa nó rồi tưởng đã đổi được gì đó.
   //
-  // Đường mở buổi thi hiện tại luôn dựng sẵn một ca, nên trạng
-  // thái này chỉ còn là đề chưa phát bao giờ.
+  // Publish không tự mở thi nữa, nên đây là trạng thái bình thường của đề đã
+  // sẵn sàng mà giáo viên chưa tổ chức.
   if (exam.schedules.length === 0) {
     throw new ExamError("exam_not_open", {
       reason: "no_session",

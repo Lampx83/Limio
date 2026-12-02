@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState, type ComponentType } from "react";
+import { Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { useActiveNavSectionOverride } from "@/lib/activeNavSection";
 import PanelToggle from "@/components/ui/PanelToggle";
 import Tooltip from "@/components/ui/Tooltip";
 import { WordCloudIcon } from "@/components/icons/WordCloudIcon";
 import {
-  LayoutDashboard,
+  Sparkles,
+  House,
   GraduationCap,
   BookOpen,
   Eye,
@@ -23,6 +24,8 @@ import {
   X,
   Loader2,
   CalendarCheck,
+  CalendarDays,
+  GanttChart,
   Library,
   Coins,
   Presentation,
@@ -30,6 +33,7 @@ import {
   Crown,
   Bot,
   Clock,
+  History,
   PenTool,
   Brush,
   Gamepad2,
@@ -41,8 +45,13 @@ import {
   type LucideProps,
 } from "lucide-react";
 import { useAiTokensPageUnlocked, AI_TOKENS_HREF } from "./AiTokensPageContext";
+import { CENTER_INSTRUCTOR_HREFS, TEACHING_ONLY_HREFS } from "@/lib/centerAccess.constants";
 
 export const INSTRUCTOR_MENU_TOGGLE_EVENT = "fbm:instructor-menu:toggle";
+// HelpTour (components/HelpTour.tsx) dùng để tự mở cột item của 1 module mà
+// không điều hướng khỏi trang hiện tại — payload CustomEvent<{ moduleId }>,
+// "home" = thu cột lại.
+export const INSTRUCTOR_MENU_PREVIEW_EVENT = "fbm:instructor-menu:preview-module";
 
 /** Điểm "A+" khoanh tròn bằng nét bút — icon module Kiểm tra đánh giá (lucide không có sẵn hình này). */
 const GradeAPlus = createLucideIcon("GradeAPlus", [
@@ -60,7 +69,7 @@ const GradeAPlus = createLucideIcon("GradeAPlus", [
   ],
 ]);
 
-/** Icon Word Cloud của bài giảng tương tác — bọc lại để nhận className (màu) như icon lucide. */
+/** Icon Word Cloud của slide tương tác — bọc lại để nhận className (màu) như icon lucide. */
 function WordCloudMenuIcon({ size = 14, className, strokeWidth }: LucideProps) {
   return (
     <span className={`inline-flex ${className ?? ""}`}>
@@ -78,6 +87,10 @@ type Item = {
   section?: string;
   /** Chỉ Researcher thấy — khu vực nghiên cứu, giảng viên thường không cần. */
   researcherOnly?: boolean;
+  /** Chỉ người có cờ `van_dap.access` thấy — Limio Vấn đáp đang thử nghiệm, chạy song song bản cũ. */
+  vanDapOnly?: boolean;
+  /** Chỉ hiện khi tầng gói tài khoản đang bật (`PLANS_ENABLED`). */
+  plansOnly?: boolean;
 };
 
 type ModuleColors = {
@@ -132,7 +145,7 @@ const MODULES: ModuleDef[] = [
     iconSize: 27,
     tourId: "help-tour-rail-lms",
     colors: {
-      rail: "bg-gradient-to-br from-lime-500 to-pink-500",
+      rail: "bg-lime-600",
       itemActiveBg: "bg-lime-50 dark:bg-lime-950/40",
       itemActiveText: "text-lime-700 dark:text-lime-200",
       itemIconBg: "bg-lime-100 dark:bg-lime-950/40",
@@ -143,6 +156,10 @@ const MODULES: ModuleDef[] = [
       "/instructor/courses",
       "/catalog",
       "/instructor/assignments",
+      "/instructor/lich-day",
+      "/instructor/dieu-phoi",
+      "/instructor/doi-chieu",
+      "/instructor/giao-trinh",
       "/instructor/skill-tagging",
       "/instructor/forum",
       "/instructor/enrollments",
@@ -152,6 +169,9 @@ const MODULES: ModuleDef[] = [
     items: [
       { label: "Khoá học của tôi", href: "/instructor/courses", icon: BookOpen },
       { label: "Assignment", href: "/instructor/assignments", icon: ClipboardList },
+      { label: "Lịch dạy", href: "/instructor/lich-day", icon: CalendarDays },
+      { label: "Điều phối lịch", href: "/instructor/dieu-phoi", icon: GanttChart },
+      { label: "Giáo trình", href: "/instructor/giao-trinh", icon: Library },
       { label: "Forum Q&A", href: "/instructor/forum", icon: MessageSquare },
     ],
   },
@@ -167,7 +187,7 @@ const MODULES: ModuleDef[] = [
     premium: true,
     tourId: "help-tour-rail-limio-live",
     colors: {
-      rail: "bg-gradient-to-br from-lime-500 to-pink-500",
+      rail: "bg-lime-600",
       itemActiveBg: "bg-lime-50 dark:bg-lime-950/40",
       itemActiveText: "text-lime-700 dark:text-lime-200",
       itemIconBg: "bg-lime-100 dark:bg-lime-950/40",
@@ -176,8 +196,8 @@ const MODULES: ModuleDef[] = [
     },
     matchPrefixes: ["/instructor/limio-live", "/instructor/teaching-tools", "/instructor/gameshow"],
     items: [
-      { label: "Bài giảng của tôi", href: "/instructor/limio-live", icon: Presentation, section: "Bài giảng tương tác" },
-      { label: "Thư viện mẫu", icon: FolderOpen, note: "Chợ chia sẻ mẫu bài giảng — đang phát triển (P2)", section: "Bài giảng tương tác" },
+      { label: "Slide của tôi", href: "/instructor/limio-live", icon: Presentation, section: "Slide tương tác" },
+      { label: "Thư viện mẫu", icon: FolderOpen, note: "Chợ chia sẻ mẫu slide — đang phát triển (P2)", section: "Slide tương tác" },
       // Mỗi công cụ 1 dòng menu (mở thẳng qua ?tool=...), gom theo mục đích, ≤5 mục/nhóm.
       { label: "Vote", href: "/instructor/teaching-tools?tool=poll", icon: BarChart3, section: "Hoạt động nhanh" },
       { label: "Word Cloud", href: "/instructor/teaching-tools?tool=wordcloud", icon: WordCloudMenuIcon, section: "Hoạt động nhanh" },
@@ -205,15 +225,18 @@ const MODULES: ModuleDef[] = [
     premium: true,
     tourId: "help-tour-rail-oral",
     colors: {
-      rail: "bg-gradient-to-br from-lime-500 to-pink-500",
+      rail: "bg-lime-600",
       itemActiveBg: "bg-lime-50 dark:bg-lime-950/40",
       itemActiveText: "text-lime-700 dark:text-lime-200",
       itemIconBg: "bg-lime-100 dark:bg-lime-950/40",
       itemIconFg: "text-lime-600 dark:text-lime-300",
       headerText: "text-lime-700 dark:text-lime-400",
     },
-    matchPrefixes: ["/instructor/oral-exams"],
-    items: [{ label: "Phòng vấn đáp", href: "/instructor/oral-exams", icon: Bot }],
+    matchPrefixes: ["/instructor/oral-exams", "/instructor/van-dap"],
+    items: [
+      { label: "Phòng vấn đáp", href: "/instructor/oral-exams", icon: Bot },
+      { label: "Limio Vấn đáp", href: "/instructor/van-dap", icon: Sparkles, vanDapOnly: true },
+    ],
   },
   {
     id: "exam",
@@ -222,7 +245,7 @@ const MODULES: ModuleDef[] = [
     iconSize: 28,
     tourId: "help-tour-rail-exam",
     colors: {
-      rail: "bg-gradient-to-br from-lime-500 to-pink-500",
+      rail: "bg-lime-600",
       itemActiveBg: "bg-lime-50 dark:bg-lime-950/40",
       itemActiveText: "text-lime-700 dark:text-lime-200",
       itemIconBg: "bg-lime-100 dark:bg-lime-950/40",
@@ -241,6 +264,7 @@ const MODULES: ModuleDef[] = [
       "/instructor/exam-rounds",
       "/instructor/exam-runs",
       "/instructor/exam-sessions",
+      "/instructor/exam-history",
     ],
     items: [
       // Thứ tự bám theo trình tự làm việc thật: soạn câu → gom thành gói đề →
@@ -249,6 +273,7 @@ const MODULES: ModuleDef[] = [
       { label: "Ngân hàng câu hỏi", href: "/instructor/question-banks", icon: Library },
       { label: "Thiết kế đề thi", href: "/instructor/exams", icon: FlaskConical },
       { label: "Tổ chức thi", href: "/instructor/organize", icon: CalendarCheck },
+      { label: "Lịch sử thi", href: "/instructor/exam-history", icon: History },
     ],
   },
   {
@@ -257,7 +282,7 @@ const MODULES: ModuleDef[] = [
     icon: Trophy,
     tourId: "help-tour-rail-tournament",
     colors: {
-      rail: "bg-gradient-to-br from-lime-500 to-pink-500",
+      rail: "bg-lime-600",
       itemActiveBg: "bg-lime-50 dark:bg-lime-950/40",
       itemActiveText: "text-lime-700 dark:text-lime-200",
       itemIconBg: "bg-lime-100 dark:bg-lime-950/40",
@@ -273,18 +298,19 @@ const MODULES: ModuleDef[] = [
     icon: BarChart3,
     tourId: "help-tour-rail-analytics",
     colors: {
-      rail: "bg-gradient-to-br from-lime-500 to-pink-500",
+      rail: "bg-lime-600",
       itemActiveBg: "bg-lime-50 dark:bg-lime-950/40",
       itemActiveText: "text-lime-700 dark:text-lime-200",
       itemIconBg: "bg-lime-100 dark:bg-lime-950/40",
       itemIconFg: "text-lime-600 dark:text-lime-300",
       headerText: "text-lime-700 dark:text-lime-400",
     },
-    matchPrefixes: ["/instructor/analytics", "/instructor/learner-insights", "/me/ai-tokens"],
+    matchPrefixes: ["/instructor/analytics", "/instructor/learner-insights", "/me/ai-tokens", "/me/goi"],
     items: [
       { label: "Analytics và Báo cáo", href: "/instructor/analytics", icon: BarChart3, researcherOnly: true },
       { label: "Nắm kiến thức", href: "/instructor/learner-insights", icon: Brain },
       { label: "Token AI", href: "/me/ai-tokens", icon: Coins },
+      { label: "Gói tài khoản", href: "/me/goi", icon: Crown, plansOnly: true },
     ],
   },
 ];
@@ -316,6 +342,14 @@ export default function InstructorLeftMenu(props: {
   isInstructor?: boolean;
   isProctor?: boolean;
   isResearcher?: boolean;
+  /** Tính năng trung tâm (Lịch dạy, Giáo trình) có được bật cho tài khoản này không. */
+  centerEnabled?: boolean;
+  /** Cờ `van_dap.access`: có thấy mục Limio Vấn đáp (đang thử nghiệm) không. */
+  vanDapEnabled?: boolean;
+  /** Thấy mục "Gói tài khoản" không: tầng gói đang bật VÀ người này là người giảng dạy (trang /me/goi mở được). */
+  plansMenu?: boolean;
+  /** Giảng viên trung tâm: chỉ dạy, không soạn — menu rút gọn còn Lịch dạy, Điều phối lịch, Giáo trình. */
+  teachingOnly?: boolean;
 }) {
   return (
     <Suspense fallback={null}>
@@ -328,15 +362,33 @@ function InstructorLeftMenuInner({
   isInstructor = true,
   isProctor = false,
   isResearcher = false,
+  centerEnabled = false,
+  vanDapEnabled = false,
+  plansMenu = false,
+  teachingOnly = false,
 }: {
   isInstructor?: boolean;
   isProctor?: boolean;
   isResearcher?: boolean;
+  centerEnabled?: boolean;
+  vanDapEnabled?: boolean;
+  plansMenu?: boolean;
+  teachingOnly?: boolean;
 }) {
   const modules = MODULES.map((m) => ({
     ...m,
-    items: m.items.filter((it) => !it.researcherOnly || isResearcher),
-  }));
+    items: m.items.filter((it) => {
+      // Giảng viên trung tâm chỉ dạy: bỏ mọi thứ để soạn (khoá, giáo trình, slide, đề thi, đấu trường, phân tích).
+      if (teachingOnly) return !!it.href && TEACHING_ONLY_HREFS.has(it.href);
+      if (it.vanDapOnly && !vanDapEnabled) return false;
+      if (it.plansOnly && !plansMenu) return false;
+      return (!it.researcherOnly || isResearcher) && (centerEnabled || !it.href || !CENTER_INSTRUCTOR_HREFS.has(it.href));
+    }),
+  })).filter((m) => !teachingOnly || m.items.length > 0);
+  // Giảng viên trung tâm được xếp coi thi thì có thêm lối vào phòng thi của mình (giám thị thuần tuý đã có menu riêng bên dưới).
+  if (teachingOnly && isProctor && modules[0]) {
+    modules[0] = { ...modules[0], items: [...modules[0].items, PROCTOR_ITEM] };
+  }
   const tokensUnlocked = useAiTokensPageUnlocked();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -364,12 +416,26 @@ function InstructorLeftMenuInner({
     return () => window.removeEventListener(INSTRUCTOR_MENU_TOGGLE_EVENT, handler);
   }, []);
 
+  // HelpTour tự mở cột item của 1 module (không điều hướng) để người dùng
+  // thấy tính năng con bên trong module đang được giới thiệu.
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const moduleId = (e as CustomEvent<{ moduleId: string }>).detail?.moduleId;
+      if (!moduleId) return;
+      setPendingModuleId(moduleId === "home" ? null : moduleId);
+    };
+    window.addEventListener(INSTRUCTOR_MENU_PREVIEW_EVENT, handler);
+    return () => window.removeEventListener(INSTRUCTOR_MENU_PREVIEW_EVENT, handler);
+  }, []);
+
   // Cột tên mục của module gấp/mở được (rail icon luôn hiện). Trang soạn
   // Limio-Live cần bề ngang nhất nên mặc định gấp và nhớ lựa chọn riêng.
   const isLiveEditor =
     /^\/instructor\/limio-live\/[^/]+(?:\?|$)/.test(pathname) && !/^\/instructor\/limio-live\/[^/]+\/present/.test(pathname);
   const collapseKey = isLiveEditor ? "nav.sidebar.collapsed.editor" : "nav.sidebar.collapsed";
   const [sidebarCollapsed, setSidebarCollapsed] = useState(isLiveEditor);
+  // Nội dung cột tên mục của module vừa rời: giữ lại để cột thu gọn êm khi về Trang chủ thay vì biến mất ngay.
+  const lastPanel = useRef<{ id: string; node: ReactNode } | null>(null);
   useEffect(() => {
     try {
       const v = localStorage.getItem(collapseKey);
@@ -428,7 +494,7 @@ function InstructorLeftMenuInner({
             </aside>
           </div>
         )}
-        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-token bg-[rgb(var(--surface))] p-3 lg:block">
+        <aside className="sticky top-[4.6rem] hidden h-[calc(100vh-4.6rem)] w-64 shrink-0 overflow-y-auto border-r border-token bg-[rgb(var(--surface))] p-3 lg:block">
           <ItemList items={PROCTOR_ONLY_ITEMS} isActive={isActive} colors={NEUTRAL_COLORS} pendingHref={pendingHref} onNavigate={setPendingHref} />
         </aside>
       </>
@@ -450,7 +516,9 @@ function InstructorLeftMenuInner({
   // Trang trình chiếu Limio-Live — chiếu lên máy chiếu, sidebar chỉ tổ nội
   // dung. Cùng cơ chế "ẩn + nút floating để mở lại" như course editor.
   const isPresentMode = /^\/instructor\/limio-live\/[^/]+\/present(?:\/|\?|$)/.test(pathname);
-  const isImmersive = isCourseEditor || isPresentMode;
+  // Màn "Tạo bài từ tài liệu" — hai cột dàn ý | xem trước cần cả bề ngang.
+  const isLessonStudio = /^\/instructor\/courses\/[^/]+\/lessons\/[^/]+\/from-document(?:\/|\?|$)/.test(pathname);
+  const isImmersive = isCourseEditor || isPresentMode || isLessonStudio;
 
   const rail = (
     <ModuleRail modules={modules} activeModuleId={activeModuleId} onSelect={setPendingModuleId} onHover={(href) => router.prefetch(href)} />
@@ -475,37 +543,50 @@ function InstructorLeftMenuInner({
   );
   const sidebarContent = activeModule ? (
     <div className="w-56 shrink-0 overflow-y-auto border-r border-token bg-[rgb(var(--surface))] py-5 pl-5 pr-3">
-      {/* Module chia section (vd Limio-Live): chừa thêm khoảng trắng giữa tên
-          module và nhãn section đầu tiên để hai tầng tiêu đề không dính nhau. */}
-      <div
-        className={`flex flex-wrap items-center gap-x-2 gap-y-1 px-1 ${
-          activeModule.items.some((it) => it.section) ? "mb-8" : "mb-4"
-        }`}
-      >
-        <p className={`text-[19px] font-extrabold leading-tight tracking-tight ${activeModule.colors.headerText}`}>
-          {activeModule.label}
-        </p>
-        {activeModule.premium && (
-          <span className="flex items-center gap-0.5 rounded-full bg-gradient-to-r from-amber-200 to-amber-300 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-900 dark:from-amber-700 dark:to-amber-600 dark:text-amber-50">
-            <Crown size={9} strokeWidth={2.5} />
-            Premium
-          </span>
-        )}
-        {activeModule.premium && (
-          <span
-            className="rounded-full bg-brand-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-brand-800"
-            title="Tài khoản miễn phí được dùng thử tính năng này"
-          >
-            Trial
-          </span>
-        )}
-        {activeModule.tagline && (
-          <p className="basis-full text-[14px] font-medium leading-tight text-muted">{activeModule.tagline}</p>
-        )}
+      {/* HelpTour highlight theo đúng chiều cao NỘI DUNG thật (header + danh
+          sách item), không phải div cha ở trên — div cha bị flexbox
+          (align-items: stretch mặc định của <aside>) kéo cao bằng cả sidebar
+          dù chỉ có vài item, nên spotlight sẽ sáng lan xuống cả khoảng trắng
+          trống nếu đo trên div cha. */}
+      <div data-tour="help-tour-instructor-panel">
+        {/* Module chia section (vd Limio-Live): chừa thêm khoảng trắng giữa tên
+            module và nhãn section đầu tiên để hai tầng tiêu đề không dính nhau. */}
+        <div
+          className={`flex flex-wrap items-center gap-x-2 gap-y-1 px-1 ${
+            activeModule.items.some((it) => it.section) ? "mb-8" : "mb-4"
+          }`}
+        >
+          <p className={`text-[19px] font-extrabold leading-tight tracking-tight ${activeModule.colors.headerText}`}>
+            {activeModule.label}
+          </p>
+          {activeModule.premium && (
+            <span className="flex items-center gap-0.5 rounded-full bg-gradient-to-r from-amber-200 to-amber-300 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-900 dark:from-amber-700 dark:to-amber-600 dark:text-amber-50">
+              <Crown size={9} strokeWidth={2.5} />
+              Premium
+            </span>
+          )}
+          {activeModule.premium && (
+            <span
+              className="rounded-full bg-brand-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-brand-800"
+              title="Tài khoản miễn phí được dùng thử tính năng này"
+            >
+              Trial
+            </span>
+          )}
+          {activeModule.tagline && (
+            <p className="basis-full text-[14px] font-medium leading-tight text-muted">{activeModule.tagline}</p>
+          )}
+        </div>
+        <ItemList items={activeModule.items} isActive={isActive} colors={activeModule.colors} pendingHref={pendingHref} onNavigate={setPendingHref} />
       </div>
-      <ItemList items={activeModule.items} isActive={isActive} colors={activeModule.colors} pendingHref={pendingHref} onNavigate={setPendingHref} />
     </div>
   ) : null;
+
+  if (activeModule && sidebarContent) lastPanel.current = { id: activeModuleId, node: sidebarContent };
+  const desktopPanel = activeModule && sidebarContent ? { id: activeModuleId, node: sidebarContent } : lastPanel.current;
+  // Cột có mặt (rộng) khi đang ở một module và chưa thu gọn; ở Trang chủ nó co về 0 bằng chuyển động bề ngang, nên nội dung
+  // không bị bật sang ngang một lần khi chuyển giữa Trang chủ và module.
+  const panelOpen = !!activeModule && !sidebarCollapsed;
 
   return (
     <>
@@ -542,19 +623,24 @@ function InstructorLeftMenuInner({
           64px; cột module chỉ hiện khi KHÔNG ở "home" (trang chủ không cần
           sub-nav riêng, nhường chỗ cho nội dung). */}
       {!isImmersive && (
-        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] shrink-0 lg:flex">
+        <aside className="sticky top-[4.6rem] hidden h-[calc(100vh-4.6rem)] shrink-0 lg:flex">
           {railDesktop}
           {/* Cột tên mục thu/mở bằng chuyển động bề ngang (không gỡ khỏi DOM → mượt). */}
-          {activeModule && (
-            <div
-              className={`shrink-0 overflow-hidden transition-[width,opacity,visibility] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-                sidebarCollapsed ? "invisible w-0 opacity-0" : "w-56 opacity-100"
-              }`}
-              aria-hidden={sidebarCollapsed}
-            >
-              <div key={activeModuleId} className="flex h-full w-56 animate-nav-swap-in">{sidebarContent}</div>
-            </div>
-          )}
+          {/* Có nền đặc (màu nền trang): nền chuyển sắc của trang chủ phủ hết cửa sổ nên nếu cột trong suốt sẽ bị nhuộm xanh.
+              Luôn có mặt trong DOM (co về 0 ở Trang chủ): nhờ vậy lần đầu mở một module cũng chạy chuyển động bề ngang
+              từ 0 chứ không xuất hiện sẵn ở bề rộng đầy đủ rồi đẩy nội dung sang ngang một phát. */}
+          <div
+            className={`shrink-0 overflow-hidden bg-[rgb(var(--bg))] transition-[width,opacity,visibility] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
+              panelOpen ? "w-56 opacity-100" : "invisible w-0 opacity-0"
+            }`}
+            aria-hidden={!panelOpen}
+          >
+            {desktopPanel && (
+              <div key={desktopPanel.id} className="flex h-full w-56 animate-nav-swap-in">
+                {desktopPanel.node}
+              </div>
+            )}
+          </div>
         </aside>
       )}
     </>
@@ -562,7 +648,7 @@ function InstructorLeftMenuInner({
 }
 
 const NEUTRAL_COLORS: ModuleColors = {
-  rail: "bg-gradient-to-br from-lime-500 to-pink-500",
+  rail: "bg-lime-600",
   itemActiveBg: "bg-lime-50 dark:bg-lime-950/40",
   itemActiveText: "text-lime-700 dark:text-lime-200",
   itemIconBg: "bg-lime-100 dark:bg-lime-950/40",
@@ -591,12 +677,12 @@ function ModuleRail({
       <RailButton
         href="/instructor/dashboard"
         label="Trang chủ"
-        icon={LayoutDashboard}
+        icon={House}
         iconSize={28}
         hero
         isActive={activeModuleId === "home"}
         railClass="bg-gradient-to-br from-lime-500 to-pink-500"
-        description="Tổng quan việc cần xử lý"
+        description="Tìm kiếm nhanh, hỏi Lily và khoá học gần đây"
         onSelect={() => onSelect("home")}
         onHover={onHover}
         tourId="help-tour-rail-home"
