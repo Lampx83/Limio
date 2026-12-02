@@ -81,13 +81,16 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Limio",
-    "LMS",
     "học trực tuyến",
     "khoá học online",
+    "học HSK online",
+    "học tiếng Trung",
+    "học lập trình",
+    "khoa học dữ liệu",
     "nền tảng học tập",
     "e-learning",
+    "LMS",
     "phản hồi cá nhân hoá",
-    "gamification học tập",
   ],
   // KHÔNG đặt `alternates.canonical` ở đây: metadata layout được mọi trang con
   // kế thừa, nên mỗi trang không tự khai canonical sẽ tự nhận mình là trang chủ.
