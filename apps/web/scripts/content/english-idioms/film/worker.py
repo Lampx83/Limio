@@ -17,6 +17,7 @@ from options import OPTIONS, REAL, NEG, NEG_TOON
 from films import FILMS
 from series_cast import BY_KEY, KEEP_ONLY
 from lessons import LESSON_FILMS, FRAMES, split
+from sets import SETS, LOOK as SET_LOOK, NEG as SET_NEG
 
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
@@ -85,6 +86,7 @@ def path_of(key):
     if key.startswith("bai"):                                      # Video nhà Rosie theo bài (lessons.py)
         return os.path.join(OUT, "clips", key + ".mp4") if split(key)[1][0] == "c" else os.path.join(OUT, "khung-bai", key + ".png")
     if key.startswith("nv_"): return os.path.join(OUT, "bo-nhan-vat", key[3:] + ".png")
+    if key.startswith("set_"): return os.path.join(OUT, "tranh-nen", key[4:] + ".png")
     if key.startswith("ss_"): return os.path.join(OUT, "so-phong-cach", key[3:] + ".png")
     if key.startswith("opt"):
         if key[6] == "c": return os.path.join(OUT, "clips", key + ".mp4")   # opt01-c1
@@ -132,6 +134,9 @@ def lesson_body(key, seed):
 def body_for(key, shots):
     seed = RETAKE.get(key, 11)
     if key.startswith("bai"): return lesson_body(key, seed)
+    if key.startswith("set_"):                                    # tranh nền khuôn video (sets.py); hạt giống nằm trong khoá
+        name, n = key[4:].rsplit("-", 1)
+        return {"kind": "image", "size": "16:9", "seed": int(n), "quality": "high", "negative_prompt": SET_NEG, "prompt": f"{SET_LOOK}. {SETS[name]}"}
     if key.startswith("ss_"):                                     # cùng một cảnh ông và Rosie vẽ theo từng phong cách thầy rút gọn (11, 13, 17)
         look, gpa, kid = SAME[key[3:]]
         return {"kind": "image", "size": "16:9", "seed": seed, "quality": "high", "negative_prompt": NEG_TOON,

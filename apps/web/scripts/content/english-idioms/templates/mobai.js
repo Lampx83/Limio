@@ -21,6 +21,7 @@ const media = (parent, css, it, pending) => {
   const im = el(box, "left:0;top:0;width:100%;height:100%", "", "img");
   const src = (u) => (it.frames ? DIR + it.frames + String(Math.min(it.n, Math.floor(Math.max(0, u) * it.fps) + 1)).padStart(4, "0") + ".jpg" : DIR + it.image);
   im.src = im.dataset.src = src(0);
+  if (it.focus) im.style.objectPosition = it.focus;               // ô hẹp cắt ngang khung phim: giữ đúng nhân vật
   return { box, im, at(u) { const s = src(u); if (im.dataset.src !== s) { im.dataset.src = s; im.src = s; pending.push(im.decode()); } } };
 };
 
