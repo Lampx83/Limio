@@ -9,6 +9,10 @@ import type { MouseEvent } from "react";
  *     <ol type="A" data-match-choices="1"><li data-key="c">người nằm ườn</li>…</ol>
  *   </div>
  *
+ * Ở trang học: cụm xếp một cột bên trái, nghĩa một cột bên phải, mỗi cặp đã chọn là một đường nối ở khoảng giữa.
+ * Hàng của hai cột cao bằng nhau nên đầu đường tính theo số thứ tự hàng (hệ toạ độ 100 mỗi hàng), không phải đo
+ * trên màn hình: đổi cỡ cửa sổ hay cỡ chữ vẫn khớp.
+ *
  * Cặp đúng là hai dòng cùng `data-key`. HTML đã lưu vẫn là hai danh sách chữ, nên in ra, xuất, trình soạn và người
  * không chạy được script đều đọc được. Nút bấm chỉ dựng ở đây, trên HTML đã làm sạch, ở trình duyệt.
  */
@@ -28,6 +32,10 @@ export const VI_MATCH_LABELS: MatchLabels = {
   score: "Đúng {n}/{total}. Bấm cặp sai để nối lại.",
   all: "Đúng cả {total}!",
 };
+
+const SVG = "http://www.w3.org/2000/svg";
+const ROW = 100;
+const rowMiddle = (index: number) => String((index + 0.5) * ROW);
 
 const fill = (tpl: string, values: Record<string, number>) => tpl.replace(/\{(\w+)\}/g, (m, k: string) => String(values[k] ?? m));
 const rows = (box: Element, list: "items" | "choices") => Array.from(box.querySelectorAll(`:scope > [data-match-${list}] > li`));
@@ -57,6 +65,16 @@ export function buildMatch(html: string, labels: MatchLabels = VI_MATCH_LABELS):
     };
     items.forEach((li, i) => button(li, "item", String(i + 1), i));
     choices.forEach((li, i) => button(li, "choice", String.fromCharCode(65 + i), i));
+    const [left, right] = (["items", "choices"] as const).map((list) => box.querySelector(`:scope > [data-match-${list}]`)!);
+    const board = doc.createElement("div");
+    board.className = "lk-match-board";
+    const lines = doc.createElementNS(SVG, "svg");
+    lines.setAttribute("class", "lk-match-lines");
+    lines.setAttribute("viewBox", `0 0 ${ROW} ${items.length * ROW}`);
+    lines.setAttribute("preserveAspectRatio", "none");
+    lines.setAttribute("aria-hidden", "true");
+    left!.before(board);
+    board.append(left!, lines, right!);
     const ctl = doc.createElement("div");
     ctl.className = "lk-match-ctl";
     ctl.innerHTML = `<button type="button" data-match-check="1" disabled></button><button type="button" data-match-reset="1"></button><span class="lk-match-status" aria-live="polite"></span>`;
@@ -120,7 +138,7 @@ export function handleMatchClick(e: MouseEvent<HTMLElement>) {
       : fill(box.getAttribute("data-score") ?? VI_MATCH_LABELS.score, { n: right, total: items.length }));
   }
 
-  // Nhãn nối hai chiều: nghĩa mang tên cụm, cụm mang chữ cái của nghĩa; cùng một màu.
+  // Nhãn nối hai chiều (chỉ trình đọc màn hình thấy): nghĩa mang tên cụm, cụm mang chữ cái của nghĩa; cùng một màu.
   items.forEach((b) => {
     const picked = choiceOf(b.getAttribute("data-key")!);
     b.querySelector(".lk-match-tag")!.textContent = picked?.getAttribute("data-mark") ?? "";
@@ -132,5 +150,16 @@ export function handleMatchClick(e: MouseEvent<HTMLElement>) {
     if (owner) c.setAttribute("data-color", owner.getAttribute("data-color")!);
     else c.removeAttribute("data-color");
   });
+  box.querySelector("svg.lk-match-lines")?.replaceChildren(
+    ...items.flatMap((b, i) => {
+      const picked = choiceOf(b.getAttribute("data-key")!);
+      if (!picked) return [];
+      const line = box.ownerDocument.createElementNS(SVG, "line");
+      const result = b.getAttribute("data-result");
+      const attrs = { x1: "0", y1: rowMiddle(i), x2: String(ROW), y2: rowMiddle(choices.indexOf(picked)), "data-key": b.getAttribute("data-key")!, "data-color": b.getAttribute("data-color")!, ...(result ? { "data-result": result } : {}) };
+      Object.entries(attrs).forEach(([name, value]) => line.setAttribute(name, value));
+      return [line];
+    }),
+  );
   check.disabled = items.some((b) => !choiceOf(b.getAttribute("data-key")!));
 }

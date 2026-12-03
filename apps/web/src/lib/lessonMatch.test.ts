@@ -66,6 +66,41 @@ describe("nối từ tương tác", () => {
     expect(m.choices()[2]!.getAttribute("data-picked")).toBe("a");
   });
 
+  it("hai cột đối diện: cụm bên trái, nghĩa bên phải, giữa là lớp vẽ đường nối", () => {
+    const m = mount();
+    const board = m.root.querySelector(".lk-match-board")!;
+    expect([...board.children].map((c) => c.getAttribute("data-match-items") ? "items" : c.getAttribute("data-match-choices") ? "choices" : c.getAttribute("class"))).toEqual(["items", "lk-match-lines", "choices"]);
+    const svg = board.querySelector("svg.lk-match-lines")!;
+    expect(svg.getAttribute("viewBox")).toBe("0 0 100 300");
+    expect(svg.getAttribute("aria-hidden")).toBe("true");
+    expect(svg.querySelectorAll("line")).toHaveLength(0);
+  });
+
+  const lines = (root: Element) => [...root.querySelectorAll("svg.lk-match-lines line")].map((l) => ["data-key", "y1", "y2", "data-color", "data-result"].map((a) => l.getAttribute(a)));
+
+  it("mỗi cặp đã chọn là một đường từ hàng của cụm sang hàng của nghĩa, cùng màu với cụm", () => {
+    const m = mount();
+    m.choices()[1]!.click(); // hàng 0 → hàng 1
+    m.choices()[0]!.click(); // hàng 1 → hàng 0
+    expect(lines(m.root)).toEqual([["a", "50", "150", "1", null], ["b", "150", "50", "2", null]]);
+    expect(m.root.querySelector("svg.lk-match-lines line")!.namespaceURI).toBe("http://www.w3.org/2000/svg");
+  });
+
+  it("đường nối đổi theo khi chọn lại, mang kết quả sau kiểm tra, mất khi làm lại", () => {
+    const m = mount();
+    m.choices()[0]!.click();
+    m.choices()[0]!.click(); // cụm thứ hai giành nghĩa A
+    expect(lines(m.root)).toEqual([["b", "150", "50", "2", null]]);
+    m.items()[0]!.click();
+    m.choices()[1]!.click(); // đúng
+    m.items()[2]!.click();
+    m.choices()[2]!.click(); // sai
+    m.check().click();
+    expect(lines(m.root).map((l) => [l[0], l[4]])).toEqual([["a", "ok"], ["b", "no"], ["c", "no"]]);
+    m.root.querySelector<HTMLButtonElement>("button[data-match-reset]")!.click();
+    expect(lines(m.root)).toEqual([]);
+  });
+
   it("nối hết rồi kiểm tra: đánh dấu đúng, sai và đếm; không lộ đáp án của cặp sai", () => {
     const m = mount();
     m.choices()[1]!.click(); // smart cookie → người lanh lợi (đúng)
