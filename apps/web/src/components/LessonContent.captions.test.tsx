@@ -58,3 +58,17 @@ describe("LessonContent — phụ đề cho video tải lên", () => {
     expect(html).not.toContain("<track");
   });
 });
+
+describe("LessonContent — ảnh bìa video", () => {
+  const POSTER = "/api/lesson-media/images/u-1790000000000-abcdef0123456789.jpg";
+
+  it("video tải lên có posterUrl → <video poster>, để khung chưa phát không trống", () => {
+    const html = renderToStaticMarkup(<LessonContent items={[video({ url: NATIVE, posterUrl: POSTER })]} />);
+    expect(html).toContain(`poster="${POSTER}"`);
+  });
+
+  it("không có posterUrl → không có thuộc tính poster", () => {
+    const html = renderToStaticMarkup(<LessonContent items={[video({ url: NATIVE })]} />);
+    expect(html).not.toContain("poster=");
+  });
+});

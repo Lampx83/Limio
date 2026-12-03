@@ -35,3 +35,12 @@ describe("video payload — phụ đề (captionLang / captionLabel)", () => {
     expect(() => validateContentPayload("video", { ...base, captionLabel: "x".repeat(61) })).toThrow();
   });
 });
+
+describe("video payload — ảnh bìa (posterUrl)", () => {
+  const url = "/api/lesson-media/videos/u-1790000000000-abcdef0123456789.mp4";
+  const posterUrl = "/api/lesson-media/images/u-1790000000000-abcdef0123456789.jpg";
+
+  it("nhận posterUrl và giữ lại khi lưu", () => {
+    expect(validateContentPayload("video", { url, posterUrl })).toEqual({ url, posterUrl });
+  });
+});

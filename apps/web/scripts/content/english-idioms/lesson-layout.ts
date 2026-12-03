@@ -12,6 +12,7 @@
  *    (giữ đường dẫn trong data-picture). Chạy lại thì thay video đang có.
  * 5. --idiom-pictures <thư mục> --watch-prefix bai001: <khoá>.jpg (mô tả trong alt.json) là hình của dàn nhân vật, thay tranh vẽ ở từng mục; tranh vẽ chuyển
  *    sang data-picture và vẫn dùng ở bài tập.
+ * 6. --poster <tệp.jpg>: ảnh bìa của video đầu bài (kèm --video, hoặc đứng một mình để gắn cho video đang có).
  * Chạy lại được: chỉ thay video (khi đã chọn khuôn khác; bỏ --video thì giữ video cũ); phần chữ và bài tập đã đúng thì bỏ qua.
  * Nội dung trước khi sửa được chép ra <backup>/<bài>-<giờ>.json.
  */
@@ -90,10 +91,15 @@ async function main() {
   }
 
   // 1. video mở bài
+  const posterFile = arg("poster");
+  const cover = posterFile ? { posterUrl: await upload(posterFile, "image", "image/jpeg") } : {};
   if (video) {
-    const payload = { url: await upload(video, "video", "video/mp4"), title, transcriptUrl: await upload(vtt!, "transcript", "text/vtt"), captionLang: "en", durationSec: Math.round(seconds) };
+    const payload = { ...cover, url: await upload(video, "video", "video/mp4"), title, transcriptUrl: await upload(vtt!, "transcript", "text/vtt"), captionLang: "en", durationSec: Math.round(seconds) };
     console.log(`  video: ${(videos[0]!.payload as { url: string }).url}\n      → ${payload.url}`);
     if (!dryRun) await updateContentItem(owner.userId, videos[0]!.id, { payload });
+  } else if (posterFile) {
+    console.log(`  ảnh bìa video: ${cover.posterUrl}`);
+    if (!dryRun) await updateContentItem(owner.userId, videos[0]!.id, { payload: { ...(videos[0]!.payload as object), ...cover } });
   } else console.log("  video: giữ nguyên");
 
   // 2. chữ trong bài

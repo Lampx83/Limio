@@ -61,6 +61,7 @@ interface H5pPayloadType {
 
 interface VideoPayload {
   url: string;
+  posterUrl?: string;
   title?: string;
   caption?: string;
   transcriptUrl?: string;
@@ -331,6 +332,7 @@ function ContentBlock({
           {isNativeVideo && hasCuepoints && lessonId ? (
             <VideoWithCuepoints
               caption={caption}
+              poster={p.posterUrl}
               url={p.url}
               cuepoints={p.cuepoints!}
               contentItemId={itemId}
@@ -340,7 +342,7 @@ function ContentBlock({
             <YouTubeWithTranscript url={p.url} transcriptUrl={p.transcriptUrl!} />
           ) : (
             <>
-              <VideoEmbed url={p.url} caption={caption} />
+              <VideoEmbed url={p.url} caption={caption} poster={p.posterUrl} />
               {hasCuepoints && !isNativeVideo && (
                 <p className="mt-1 text-[11px] text-accent-700">
                   Lesson này có {p.cuepoints!.length} cuepoint quiz, nhưng player của
@@ -625,7 +627,7 @@ function ContentBlock({
 // so existing imports don't break.
 export { isNativeVideoUrl };
 
-function VideoEmbed({ url, caption }: { url: string; caption?: CaptionTrack | null }) {
+function VideoEmbed({ url, caption, poster }: { url: string; caption?: CaptionTrack | null; poster?: string }) {
   const v = parseVideoUrl(url);
 
   // Recognized provider — render iframe embed.
@@ -652,6 +654,7 @@ function VideoEmbed({ url, caption }: { url: string; caption?: CaptionTrack | nu
   return (
     <video
       src={url}
+      poster={poster}
       controls
       className="aspect-video w-full rounded-xl bg-black shadow-card"
       preload="metadata"
