@@ -6,6 +6,7 @@
 Mỗi mục là một việc `idiom-film` (thấy và kéo thả được ở trang Hàng đợi). Tiến trình này vừa tạo việc vừa làm thợ: xin việc theo thứ tự
 Vidgen giao, đưa vào dịch vụ vidgen-genai trên 232 (nó giữ GPU.lock và chờ đúng chế độ ComfyUI), báo nhịp tim, tải kết quả về.
 Làm lại một mục: RETAKE="A1:12,f-C2:13" (hạt giống mới).
+Chạy ngay trên 232 (không phụ thuộc máy phát triển): GENAI_LOCAL=1 FILM_OUT=~/idiom-film/out, chép film/ và media/vidgen.py sang.
 """
 import base64, json, os, signal, subprocess, sys, time, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -14,12 +15,22 @@ from vidgen import call
 from samples import CAST, STYLE, IDIOMS
 from options import OPTIONS, REAL, NEG, NEG_TOON
 from films import FILMS
+from series_cast import BY_KEY, KEEP_ONLY
+from lessons import LESSON_FILMS, FRAMES, split
 
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 st = json.load(open(ST)) if os.path.exists(ST) else {}
 RETAKE = dict((a, int(b)) for a, b in (x.split(":") for x in os.environ.get("RETAKE", "").split(",") if x))
 KIND, WORKER = "idiom-film", "limio-idiom-film"
+SAME = {
+    "11": ("stylised caricature 3d animation with exaggerated tall thin proportions, long expressive noses, painterly warm light",
+           "a very tall thin old grandfather with a huge curly grey moustache, a flat brown tweed cap and a forest green jumper", "his tiny granddaughter with a curly dark blonde bob, a green headband, a red and white striped top and brown corduroy dungarees"),
+    "13": ("very simple rounded preschool 2d animation, flat pastel colours, thick soft outlines, everything round",
+           "a very round plump old grandfather fox with cream cheeks, round spectacles, a flat brown tweed cap and a forest green jumper, with tiny short legs", "his tiny round granddaughter fox with a green headband, a red and white striped top and brown dungarees"),
+    "17": ("hand knitted wool puppet theatre, visible stitches, flat wooden button eyes, stitched yarn mouths, real miniature set with soft felt grass",
+           "a hand knitted grandfather puppet with a grey yarn beard, a flat patchwork tweed cap and a forest green knitted jumper", "a small knitted granddaughter puppet with curly caramel yarn hair, a green headband, a red and white striped top and brown felt dungarees"),
+}
 HOLD_MAX = 900                    # giây một việc được đứng chờ máy sinh đổi chế độ khi đang giữ lượt GPU; quá thì trả lượt cho người khác
 
 
@@ -48,8 +59,9 @@ def prompt_for(s):
 
 
 def genai(req):
-    r = subprocess.run(["ssh", "-o", "ConnectTimeout=20", "232", "docker exec -i vidgen-genai python3 -m vidgen.genai.stdio"],
-                       input=json.dumps(req) + "\n", capture_output=True, text=True, timeout=600)
+    cmd = "docker exec -i vidgen-genai python3 -m vidgen.genai.stdio"
+    via = cmd.split() if os.environ.get("GENAI_LOCAL") else ["ssh", "-o", "ConnectTimeout=20", "232", cmd]
+    r = subprocess.run(via, input=json.dumps(req) + "\n", capture_output=True, text=True, timeout=600)
     lines = r.stdout.strip().splitlines()
     if not lines: raise RuntimeError("ssh 232: " + r.stderr.strip()[-200:])
     res = json.loads(lines[-1])
@@ -70,6 +82,10 @@ def b64(path):
 
 
 def path_of(key):
+    if key.startswith("bai"):                                      # Video nhà Rosie theo bài (lessons.py)
+        return os.path.join(OUT, "clips", key + ".mp4") if split(key)[1][0] == "c" else os.path.join(OUT, "khung-bai", key + ".png")
+    if key.startswith("nv_"): return os.path.join(OUT, "bo-nhan-vat", key[3:] + ".png")
+    if key.startswith("ss_"): return os.path.join(OUT, "so-phong-cach", key[3:] + ".png")
     if key.startswith("opt"):
         if key[6] == "c": return os.path.join(OUT, "clips", key + ".mp4")   # opt01-c1
         return os.path.join(OUT, "phuong-an", key + ".png")                 # opt01-den | -F | -T | -P
@@ -80,23 +96,69 @@ def path_of(key):
 
 def needs(key):
     """Khung phải có trước thì mới sinh được mục này (khung sửa dựa trên khung trước, clip dựa trên khung đầu cảnh)."""
+    if key.startswith("bai"):
+        film, part = split(key)
+        if part[0] == "c": return f"{film}-{FRAMES[int(part[1:]) - 1]}"
+        ref = LESSON_FILMS[film]["shots"][FRAMES.index(part)]["ref"]
+        return f"{film}-{ref}" if ref else None
     if not key.startswith("opt") or key[6:] == "den": return None
     n, part = int(key[3:5]), key[6:]
     if part[0] == "c" and part[1:].isdigit(): return f"opt{n:02d}-{FILMS[n][int(part[1:]) - 1]['frame']}"
     return f"opt{n:02d}-{next(c for c in FILMS[n] if c['frame'] == part)['ref']}"
 
 
+def lesson_body(key, seed):
+    film, part = split(key); o = OPTIONS[20]
+    shots = LESSON_FILMS[film]["shots"]
+    if part[0] == "c":
+        i = int(part[1:]) - 1; c = shots[i]
+        p = (f"Animated feature film shot, {o['style_en']}, smooth expressive animation. "
+             f'The shot opens quietly, about three seconds with nobody speaking: {c["before"]}. '
+             f'Only after that pause comes the voice of {c["voice"]}. The line spoken aloud once, word for word: "{c["en"]}" Clear dialogue, lips in sync, natural acting. '
+             f'After the line nobody speaks again, and for the last two or three seconds {c["after"]}.')
+        return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
+    c = shots[FRAMES.index(part)]
+    refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
+    refs = refs[:3]
+    keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" +
+            (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
+    body = {"kind": "ref", "size": "16:9", "seed": seed, "image": b64(refs[0]),
+            "prompt": f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}."}
+    if refs[1:]: body["images"] = [b64(r) for r in refs[1:]]
+    if os.environ.get("LESSON_QUALITY") == "high": body.update(quality="high", negative_prompt=NEG_TOON)   # "high" mất ~11 phút một khung
+    return body
+
+
 def body_for(key, shots):
     seed = RETAKE.get(key, 11)
+    if key.startswith("bai"): return lesson_body(key, seed)
+    if key.startswith("ss_"):                                     # cùng một cảnh ông và Rosie vẽ theo từng phong cách thầy rút gọn (11, 13, 17)
+        look, gpa, kid = SAME[key[3:]]
+        return {"kind": "image", "size": "16:9", "seed": seed, "quality": "high", "negative_prompt": NEG_TOON,
+                "prompt": f"Animation still, widescreen, {look}. In a sunny English cottage garden {gpa} stands soaking wet while one small grey rain cloud pours only on him; {kid} stands completely dry beside him and looks up in surprise."}
+    if key.startswith("nv_"):                                     # chân dung dàn nhân vật của cả bộ phim, phong cách phương án 21
+        c = BY_KEY[key]; o = OPTIONS[20]
+        style = f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}."
+        shot = "Character portrait, one character alone, centred, shown from head to knees, friendly characteristic pose, facing the camera, plain soft warm studio backdrop, clear sky indoors, no cloud, no rain"
+        if c["ref"]:
+            return {"kind": "edit", "size": "16:9", "seed": seed, "quality": "high", "negative_prompt": NEG_TOON, "image": b64(path_of(c["ref"])), "prompt": KEEP_ONLY[c["id"]]}
+        body = {"kind": "image", "size": "16:9", "seed": seed, "prompt": f"{style} {shot}: {c['look']}."}
+        if o.get("quality"): body.update(quality=o["quality"], negative_prompt=NEG_TOON)
+        return body
     if key.startswith("opt"):
         n, part = int(key[3:5]), key[6:]; o = OPTIONS[n - 1]; real = o["kind"] == "real"
         if part[0] == "c" and part[1:].isdigit():
             c = FILMS[n][int(part[1:]) - 1]
             p = (f"Cinematic live-action film shot, real people with real skin texture. {o.get('look', '')} " if real
                  else f"Animated feature film shot, {o['style_en']}, smooth expressive animation. ")
-            p += c["action"]
-            p += f' Voice of {c["voice"]}. The line spoken aloud, word for word: "{c["en"]}" Clear dialogue, lips in sync, natural acting.' if c["en"] else ". Rich natural sound."
-            return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(f"opt{n:02d}-{c['frame']}")), "prompt": p}
+            if c["en"]:   # nhịp: im lặng dựng bối cảnh → một câu thoại → khoảng phản ứng (thầy, 03/12/2026)
+                p += (f'The shot opens quietly, about three seconds with nobody speaking: {c.get("before") or c["action"]}. '
+                      f'Only after that pause comes the voice of {c["voice"]}. The line spoken aloud once, word for word: "{c["en"]}" Clear dialogue, lips in sync, natural acting. '
+                      f'After the line nobody speaks again, and for the last two or three seconds {c.get("after") or "the characters react silently as the scene keeps moving"}.')
+            else:
+                p += c["action"] + ". Rich natural sound."
+            sec = max(c["sec"], 8) if c["en"] else c["sec"]
+            return {"kind": "clip", "size": "16:9", "seconds": sec, "seed": seed, "image": b64(path_of(f"opt{n:02d}-{c['frame']}")), "prompt": p}
         if part == "den":
             text, ref = o["img_den"], None
         else:
@@ -138,6 +200,7 @@ def run(job, key, shots):
     if g["state"] == "loi": raise RuntimeError(g.get("error") or "lỗi sinh")
     data = base64.b64decode(genai({"op": "file", "id": g["id"]})["b64"])
     p = path_of(key)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p + ".part", "wb").write(data); os.replace(p + ".part", p)
     return p, time.time() - t0
 
@@ -186,8 +249,8 @@ def serve(stage, todo, shots):
         if not j:
             print("chưa có việc:", c.get("reason"), flush=True); time.sleep(45); continue
         key = (j.get("params") or {}).get("key")
-        if not key:
-            call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": "thiếu params.key", "retry": False}); continue
+        if not key or " " in key:
+            call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": "thiếu hoặc sai params.key", "retry": False}); continue
         if stage == "keys" and key not in todo:                      # chỉ làm đúng danh sách: video chờ thầy duyệt khung, khung khác chờ ảnh bài học xong
             call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "đang tạm nhường GPU cho ảnh bài học"}); time.sleep(60); continue
         dep = needs(key)

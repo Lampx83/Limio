@@ -31,7 +31,11 @@ def replace_code(scene, lesson):
     return {**base, "type": "features", "title": scene.get("title") or "Câu ví dụ", "items": [str(x) for x in items][:5]}
 
 
-def fix(scenes, lesson):
+# Video «classic» (video dài, bài số chia hết cho 6) không nhận cảnh `cta`: cảnh kết là `outro`.
+OUTRO = {"type": "outro", "title": "Đến lượt bạn", "subtitle": "Làm bài luyện tập ngay trong bài học", "narration": CTA["narration"], "emoji": "zap"}
+
+
+def fix(scenes, lesson, classic=False):
     out = []
     for s in scenes:
         if s.get("type") in ("cta", "outro"): continue
@@ -39,4 +43,4 @@ def fix(scenes, lesson):
         for k in ("url", "broll", "bg", "bg_dim", "overlays"): s.pop(k, None)     # hình nền cũ thuộc video cũ, video mới tự gắn lại
         s["narration"] = clean_narration(s.get("narration"))
         out.append(s)
-    return out + [dict(CTA)]
+    return out + [dict(OUTRO if classic else CTA)]

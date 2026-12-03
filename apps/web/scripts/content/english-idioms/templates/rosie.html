@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; }
+  body { font-family: "Be Vietnam Pro", "Noto Sans", sans-serif; }
+  #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+  #stage div, #stage img { position: absolute; }
+  #stage img { display: block; object-fit: cover; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>document.write(`<script src="${new URLSearchParams(location.search).get("d")}/timeline.js"><\/script>`);</script>
+<script>const T = { c3: F.c3, c2: F.c2, c1: F.c1, reveal: F.reveal };</script>
+<script src="templates.js"></script>
+<script src="rosie.js"></script>
+<script>
+  const pending = [];
+  const frame = buildRosie(document.getElementById("stage"), pending);
+  // Trả lời hứa để bên chụp đợi khung phim giải mã xong rồi mới chụp.
+  window.renderAt = (t) => { frame(t); return Promise.all(pending.splice(0)).then(() => true); };
+  window.ready = document.fonts.ready.then(() => window.renderAt(0));
+</script>
+</body>
+</html>

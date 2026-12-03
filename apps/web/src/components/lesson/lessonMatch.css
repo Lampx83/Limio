@@ -1,0 +1,60 @@
+/* Nối từ tương tác trong bài văn bản (data-match) — xem lib/lessonMatch.ts. Không phụ thuộc bảng màu bài học
+   (bài không chọn bảng màu vẫn dùng được); !important để thắng kiểu danh sách nội tuyến của bài nhập sẵn. */
+.lk-match { margin: 0.8rem 0 1rem; display: grid; gap: 0.75rem; }
+.lk-match > ol { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid; gap: 0.5rem; }
+.lk-match > ol > li { margin: 0 !important; padding: 0 !important; }
+.lk-match > ol > li::marker { content: ""; }
+.lk-match > [data-match-items] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+
+.lk-match button[data-match-item],
+.lk-match button[data-match-choice] {
+  --pair: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid rgb(100 116 139 / 0.3);
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.lk-match button[data-color="1"] { --pair: #2563eb; }
+.lk-match button[data-color="2"] { --pair: #c026d3; }
+.lk-match button[data-color="3"] { --pair: #ea580c; }
+.lk-match button[data-color="4"] { --pair: #0d9488; }
+.lk-match button[data-match-item]:hover,
+.lk-match button[data-match-choice]:hover { border-color: rgb(100 116 139 / 0.65); }
+.lk-match button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.lk-match button[data-match-item][aria-pressed="true"] { border-color: var(--pair); background: color-mix(in srgb, var(--pair) 14%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pair) 25%, transparent); }
+.lk-match button[data-match-item][data-done],
+.lk-match button[data-match-choice][data-picked] { border-color: var(--pair); background: color-mix(in srgb, var(--pair) 9%, transparent); }
+
+.lk-match .lk-match-mark { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.95rem; background: rgb(100 116 139 / 0.16); }
+.lk-match button[data-match-item] .lk-match-mark { background: var(--pair); color: #fff; }
+.lk-match button[data-match-choice][data-picked] .lk-match-mark { background: var(--pair); color: #fff; }
+.lk-match .lk-match-text { flex: 1 1 auto; min-width: 0; }
+.lk-match .lk-match-tag:empty { display: none; }
+.lk-match .lk-match-tag { flex: none; max-width: 45%; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--pair); color: #fff; font-size: 0.85rem; font-weight: 700; text-align: center; }
+
+.lk-match button[data-result="ok"] { --pair: #15803d; border-color: #15803d !important; }
+.lk-match button[data-result="no"] { --pair: #b91c1c; border-color: #b91c1c !important; border-style: dashed !important; }
+.lk-match button[data-result] .lk-match-mark { background: var(--pair) !important; color: #fff !important; font-size: 0; }
+.lk-match button[data-result="ok"] .lk-match-mark::after { content: "✓"; font-size: 1rem; }
+.lk-match button[data-result="no"] .lk-match-mark::after { content: "✗"; font-size: 1rem; }
+
+.lk-match-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.lk-match-ctl button { border: 1.5px solid #2563eb; border-radius: 999px; padding: 0.45rem 1.2rem; font: inherit; font-size: 1rem; font-weight: 700; background: transparent; color: #2563eb; cursor: pointer; }
+.lk-match-ctl button[data-match-check] { background: #2563eb; color: #fff; }
+.lk-match-ctl button:disabled { opacity: 0.4; cursor: default; }
+.lk-match-status { flex: 1 1 14rem; font-size: 0.95rem; opacity: 0.85; }
+.dark .lk-match-ctl button[data-match-reset] { color: #93c5fd; border-color: #93c5fd; }
+
+@media print { .lk-match-ctl, .lk-match .lk-match-tag { display: none; } }
