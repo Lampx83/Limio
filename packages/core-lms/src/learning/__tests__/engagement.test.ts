@@ -5,6 +5,7 @@ import {
   PDF_PAGE_VIEWED_MIN_SEC,
   getCourseEngagement,
   mergePdfPages,
+  mergeVideoKeyPcts,
   mergeVideoRanges,
   recordLessonEngagement,
   summarizePdfPages,
@@ -572,5 +573,39 @@ describe("summarizePdfPages", () => {
   it("null hoặc rỗng -> mảng rỗng", () => {
     expect(summarizePdfPages(null)).toEqual([]);
     expect(summarizePdfPages({})).toEqual([]);
+  });
+});
+
+// Video nằm trong bài văn bản, đánh dấu data-watch-key: mốc xem ghi riêng từng video để đòi xem đủ (không chỉ một).
+describe("mergeVideoKeyPcts", () => {
+  it("giữ mốc cao nhất của từng video, thêm video mới", () => {
+    expect(mergeVideoKeyPcts({ a: 90, b: 10 }, { a: 40, b: 55, c: 5 })).toEqual({ a: 90, b: 55, c: 5 });
+  });
+
+  it("chưa có gì thì null, không tạo bản ghi rỗng", () => {
+    expect(mergeVideoKeyPcts(null, {})).toBeNull();
+  });
+
+  it("không vượt trần số khoá của một bài", () => {
+    const many = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`k${i}`, 1]));
+    expect(Object.keys(mergeVideoKeyPcts(null, many)!)).toHaveLength(40);
+  });
+});
+
+describe("recordLessonEngagement — mốc xem từng video", () => {
+  const row = (s: Setup) => prisma.lessonEngagement.findUniqueOrThrow({ where: { userId_lessonId: { userId: s.learnerId, lessonId: s.lessonId } } });
+
+  it("lưu và gộp theo mốc cao nhất qua nhiều nhịp", async () => {
+    const s = await setup("vkeys");
+    await recordLessonEngagement(s.learnerId, s.lessonId, beat({ videoKeys: { "bai001a": 90 } }));
+    await recordLessonEngagement(s.learnerId, s.lessonId, beat({ videoKeys: { "bai001a": 20, "bai001b": 35 } }));
+    await recordLessonEngagement(s.learnerId, s.lessonId, beat());
+    expect((await row(s)).videoKeyPcts).toEqual({ "bai001a": 90, "bai001b": 35 });
+  });
+
+  it("khoá sai dạng hoặc mốc ngoài 0–100 bị từ chối", async () => {
+    const s = await setup("vkeys-bad");
+    await expect(recordLessonEngagement(s.learnerId, s.lessonId, beat({ videoKeys: { "<b>": 10 } }))).rejects.toThrow(LearningError);
+    await expect(recordLessonEngagement(s.learnerId, s.lessonId, beat({ videoKeys: { a: 101 } }))).rejects.toThrow(LearningError);
   });
 });

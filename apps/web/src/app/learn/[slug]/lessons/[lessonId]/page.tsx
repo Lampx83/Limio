@@ -84,6 +84,7 @@ import LessonTasksTab, {
 } from "@/components/lesson/LessonTasksTab";
 import LessonViewBeacon from "@/components/lesson/LessonViewBeacon";
 import LessonCompletionPrompt from "@/components/lesson/LessonCompletionPrompt";
+import { requiredWatchKeys } from "@/lib/watchKeys";
 import LessonEngagementTracker from "@/components/lesson/LessonEngagementTracker";
 import ScrollEnds from "@/components/ScrollEnds";
 import LessonNotesDrawer from "@/components/lesson/LessonNotesDrawer";
@@ -776,23 +777,32 @@ export default async function LessonPage({
       .length +
     visibleAssignments.filter((a) => a.submissions.length === 0).length;
   const totalActivityCount = visibleQuizzes.length + visibleAssignments.length;
+  // Video đặt trong bài văn bản và đánh dấu data-watch-key (vd 4 video thành ngữ): phải xem đủ từng cái, video đầu bài không tính.
+  const watchKeys = requiredWatchKeys(
+    lesson.contentItems
+      .filter((c) => c.type === "richtext" && !c.isHidden)
+      .map((c) => (c.payload as { html?: string } | null)?.html ?? ""),
+  );
+  const needsVideo = hasNativeVideo || watchKeys.length > 0;
   // Phần video đã xem ở các lượt trước (LessonEngagementTracker ghi): không đọc lại thì mở lại bài là báo 0% dù đã xem hết.
   const watched =
-    hasNativeVideo && enrollment && !completedEvent
+    needsVideo && enrollment && !completedEvent
       ? await prisma.lessonEngagement.findUnique({
           where: { userId_lessonId: { userId, lessonId: lesson.id } },
-          select: { maxVideoPct: true },
+          select: { maxVideoPct: true, videoKeyPcts: true },
         })
       : null;
+  const keyPcts = (watched?.videoKeyPcts as Record<string, number> | null) ?? {};
   const baseAutoComplete = {
-    requireVideoWatch: hasNativeVideo,
+    requireVideoWatch: needsVideo,
+    requiredVideoKeys: watchKeys.length > 0 ? watchKeys.map((key) => ({ key, initialPct: keyPcts[key] ?? 0 })) : undefined,
     videoThresholdPct: lesson.completionThresholdPct ?? 80,
     initialVideoPct: watched?.maxVideoPct ?? 0,
     requireAllActivities: hasAnyActivity,
     pendingActivityCount,
     totalActivityCount,
     // Scroll fallback only when there's no other engagement signal to verify.
-    requireScrollToEnd: !hasNativeVideo && !hasAnyActivity && !deckCover,
+    requireScrollToEnd: !needsVideo && !hasAnyActivity && !deckCover,
     requireListen: !!deckCover,
     listenThresholdPct,
   };

@@ -125,3 +125,53 @@ describe("LessonCompletionPrompt — video đã xem từ lượt trước", () =
     expect(host.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow")).toBe("25");
   });
 });
+
+describe("LessonCompletionPrompt — phải xem đủ từng video trong bài", () => {
+  const required = (initial: [number, number] = [0, 0]) => ({
+    ...base,
+    requireVideoWatch: true,
+    requiredVideoKeys: [{ key: "a", initialPct: initial[0] }, { key: "b", initialPct: initial[1] }],
+  });
+  const videos: HTMLVideoElement[] = [];
+  const addVideo = (key?: string) => {
+    const v = document.createElement("video");
+    if (key) v.setAttribute("data-watch-key", key);
+    Object.defineProperty(v, "duration", { value: 100, configurable: true });
+    document.body.appendChild(v);
+    videos.push(v);
+    return v;
+  };
+  const watch = async (v: HTMLVideoElement, sec: number) => {
+    await act(async () => {
+      Object.defineProperty(v, "currentTime", { value: sec, configurable: true });
+      v.dispatchEvent(new Event("timeupdate"));
+      await Promise.resolve();
+    });
+  };
+  afterEach(() => videos.splice(0).forEach((v) => v.remove()));
+
+  it("xem hết video mở đầu (không đánh dấu) không tính; xem một trong hai chưa đủ, chip hiện 1/2", async () => {
+    await render(required());
+    const intro = addVideo();
+    const a = addVideo("a"); // thêm SAU khi dựng: bài văn bản dựng video muộn
+    await watch(intro, 100);
+    expect(text()).toContain("0/2");
+    await watch(a, 90);
+    expect(text()).toContain("1/2");
+    expect(completeCalls).toHaveLength(0);
+  });
+
+  it("xem đủ cả hai thì gọi /complete", async () => {
+    await render(required());
+    await watch(addVideo("a"), 85);
+    await watch(addVideo("b"), 80);
+    expect(completeCalls).toHaveLength(1);
+  });
+
+  it("video đã xem từ lượt trước được tính", async () => {
+    await render(required([95, 40]));
+    expect(text()).toContain("1/2");
+    await watch(addVideo("b"), 82);
+    expect(completeCalls).toHaveLength(1);
+  });
+});

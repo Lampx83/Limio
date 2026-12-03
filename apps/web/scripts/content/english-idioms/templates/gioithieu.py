@@ -1,9 +1,10 @@
-"""Video giới thiệu bài của khoá English Idioms (10 phương án ở gioithieu.js): số bài, chủ đề, 4 thành ngữ đánh số, việc sẽ làm.
+"""Video giới thiệu bài của khoá English Idioms (10 phương án ở gioithieu.js): chủ đề, 4 thành ngữ đánh số, việc sẽ làm.
+Không ghi số bài trên hình hay trong lời đọc: video còn được đăng nơi khác (thầy, 03/12/2026).
 
   python3 render.py gioithieu <thư mục bài, vd. assets/gt/l001> <thư mục ra> [--ids 1,2] [--stills 1,9,30]
 
-Thư mục bài có gioithieu.json: {"lesson", "topic", "vi", "intro": {"audio", "en"}, "outro": {"audio", "en"},
-"items": [{"idiom", "image", "avatar", "q", "qvi", "qaudio", "audio", "clip"?}, …]}. Khi có Video nhà Rosie thì thêm "clip"
+Thư mục bài có gioithieu.json: {"topic", "vi", "intro": {"audio", "en"}, "outro": {"audio", "en"},
+"items": [{"idiom", "image", "avatar", "q", "qvi", "qaudio", "audio", "focus"?, "clip"?}, …]}. Khi có Video nhà Rosie thì thêm "clip"
 (cảnh 1) để hình tĩnh được thay bằng cảnh chạy. Ra: <ra>/gioithieu-<bài>-NN.mp4 và gioithieu-<bài>.vtt.
 """
 import argparse, hashlib, json, os, subprocess

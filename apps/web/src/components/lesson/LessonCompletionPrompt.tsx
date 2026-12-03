@@ -26,6 +26,8 @@ interface AutoCompleteConfig {
   videoThresholdPct: number;
   /** Tỉ lệ video cao nhất máy chủ đã ghi ở các lượt trước (LessonEngagement.maxVideoPct, 0–100): rời bài rồi quay lại không phải xem lại. */
   initialVideoPct?: number;
+  /** Video trong bài văn bản phải xem ĐỦ TỪNG cái (data-watch-key, lib/watchKeys.ts), kèm mốc đã ghi ở lượt trước. Có danh sách này thì video khác không tính. */
+  requiredVideoKeys?: Array<{ key: string; initialPct: number }>;
   requireAllActivities: boolean;
   pendingActivityCount: number;
   totalActivityCount: number;
@@ -61,7 +63,10 @@ export default function LessonCompletionPrompt({
   // Video tracker: highest watched ratio across any video on the page, lượt này hoặc các lượt trước.
   const [liveVideoRatio, setLiveVideoRatio] = useState(0);
   const videoRatio = Math.max(liveVideoRatio, Math.min(1, (autoComplete.initialVideoPct ?? 0) / 100));
-  const videoMet = videoRatio >= autoComplete.videoThresholdPct / 100;
+  const [liveKeyRatios, setLiveKeyRatios] = useState<Record<string, number>>({});
+  const requiredRatios = (autoComplete.requiredVideoKeys ?? []).map(({ key, initialPct }) => Math.max(liveKeyRatios[key] ?? 0, Math.min(1, initialPct / 100)));
+  const requiredSeen = requiredRatios.filter((r) => r >= autoComplete.videoThresholdPct / 100).length;
+  const videoMet = requiredRatios.length > 0 ? requiredSeen === requiredRatios.length : videoRatio >= autoComplete.videoThresholdPct / 100;
   const activitiesMet =
     !autoComplete.requireAllActivities || autoComplete.pendingActivityCount === 0;
   const practiceMet = !autoComplete.requirePractice || (autoComplete.practiceChecked ?? 0) >= (autoComplete.practiceTotal ?? 0);
@@ -123,8 +128,24 @@ export default function LessonCompletionPrompt({
   // to cross threshold wins (typical lesson has one main video, multi-video
   // lessons treat any single one as "engaged enough"). Best-effort: simple
   // currentTime/duration ratio — proper segment tracking is a follow-up.
+  const needsEach = (autoComplete.requiredVideoKeys?.length ?? 0) > 0;
+
+  // Phải xem đủ từng video: nghe ở document (capture) vì video trong bài văn bản dựng sau khi khung này đã gắn.
   useEffect(() => {
-    if (!autoComplete.requireVideoWatch || completed) return;
+    if (!needsEach || completed) return;
+    const onTime = (e: Event) => {
+      const v = e.target as HTMLVideoElement;
+      const key = v.getAttribute?.("data-watch-key");
+      if (!key || !v.duration || !Number.isFinite(v.duration)) return;
+      const ratio = Math.min(1, v.currentTime / v.duration);
+      setLiveKeyRatios((prev) => (ratio > (prev[key] ?? 0) ? { ...prev, [key]: ratio } : prev));
+    };
+    document.addEventListener("timeupdate", onTime, { capture: true });
+    return () => document.removeEventListener("timeupdate", onTime, { capture: true });
+  }, [needsEach, completed]);
+
+  useEffect(() => {
+    if (!autoComplete.requireVideoWatch || needsEach || completed) return;
     const videos = Array.from(document.querySelectorAll("video"));
     if (videos.length === 0) return;
     const ratios = new Map<HTMLVideoElement, number>();
@@ -140,7 +161,7 @@ export default function LessonCompletionPrompt({
     return () => {
       for (const v of videos) v.removeEventListener("timeupdate", onTime);
     };
-  }, [autoComplete.requireVideoWatch, completed]);
+  }, [autoComplete.requireVideoWatch, needsEach, completed]);
 
   // Scroll-to-end via the sentinel rendered by the lesson page.
   useEffect(() => {
@@ -208,7 +229,8 @@ export default function LessonCompletionPrompt({
   const progressFractions: number[] = [];
   if (autoComplete.requireVideoWatch) {
     const targetRatio = autoComplete.videoThresholdPct / 100;
-    progressFractions.push(targetRatio > 0 ? Math.min(1, videoRatio / targetRatio) : 1);
+    const part = (r: number) => (targetRatio > 0 ? Math.min(1, r / targetRatio) : 1);
+    progressFractions.push(needsEach ? requiredRatios.reduce((sum, r) => sum + part(r), 0) / requiredRatios.length : part(videoRatio));
   }
   if (autoComplete.requireAllActivities) {
     const total = autoComplete.totalActivityCount;
@@ -275,7 +297,7 @@ export default function LessonCompletionPrompt({
       key: "video",
       icon: <Video size={13} />,
       label: t("learn.completion.video"),
-      detail: videoMet ? undefined : `${pct}%/${autoComplete.videoThresholdPct}%`,
+      detail: videoMet ? undefined : needsEach ? `${requiredSeen}/${requiredRatios.length}` : `${pct}%/${autoComplete.videoThresholdPct}%`,
       done: videoMet,
     });
   }
