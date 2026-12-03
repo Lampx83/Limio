@@ -24,6 +24,8 @@ import { useT } from "@/lib/i18n/client";
 interface AutoCompleteConfig {
   requireVideoWatch: boolean;
   videoThresholdPct: number;
+  /** Tỉ lệ video cao nhất máy chủ đã ghi ở các lượt trước (LessonEngagement.maxVideoPct, 0–100): rời bài rồi quay lại không phải xem lại. */
+  initialVideoPct?: number;
   requireAllActivities: boolean;
   pendingActivityCount: number;
   totalActivityCount: number;
@@ -56,9 +58,10 @@ export default function LessonCompletionPrompt({
   const router = useRouter();
   const t = useT();
   const [completed, setCompleted] = useState(initiallyCompleted);
-  // Video tracker: highest watched ratio across any video on the page.
-  const [videoRatio, setVideoRatio] = useState(0);
-  const [videoMet, setVideoMet] = useState(false);
+  // Video tracker: highest watched ratio across any video on the page, lượt này hoặc các lượt trước.
+  const [liveVideoRatio, setLiveVideoRatio] = useState(0);
+  const videoRatio = Math.max(liveVideoRatio, Math.min(1, (autoComplete.initialVideoPct ?? 0) / 100));
+  const videoMet = videoRatio >= autoComplete.videoThresholdPct / 100;
   const activitiesMet =
     !autoComplete.requireAllActivities || autoComplete.pendingActivityCount === 0;
   const practiceMet = !autoComplete.requirePractice || (autoComplete.practiceChecked ?? 0) >= (autoComplete.practiceTotal ?? 0);
@@ -131,17 +134,13 @@ export default function LessonCompletionPrompt({
       const prev = ratios.get(v) ?? 0;
       const ratio = Math.min(1, v.currentTime / v.duration);
       if (ratio > prev) ratios.set(v, ratio);
-      const max = Math.max(...ratios.values(), 0);
-      setVideoRatio(max);
-      if (max >= autoComplete.videoThresholdPct / 100) {
-        setVideoMet(true);
-      }
+      setLiveVideoRatio(Math.max(...ratios.values(), 0));
     };
     for (const v of videos) v.addEventListener("timeupdate", onTime);
     return () => {
       for (const v of videos) v.removeEventListener("timeupdate", onTime);
     };
-  }, [autoComplete.requireVideoWatch, autoComplete.videoThresholdPct, completed]);
+  }, [autoComplete.requireVideoWatch, completed]);
 
   // Scroll-to-end via the sentinel rendered by the lesson page.
   useEffect(() => {
