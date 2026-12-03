@@ -80,6 +80,12 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["mobai"]:                      # video mở bài (mobai.py)
         import mobai
         sys.exit(mobai.main(sys.argv[2:], tones))
+    if sys.argv[1:2] == ["gioithieu"]:                  # video giới thiệu bài (gioithieu.py)
+        import gioithieu
+        sys.exit(gioithieu.main(sys.argv[2:], tones))
+    if sys.argv[1:2] == ["rosie"]:                      # Video nhà Rosie theo bài (rosie.py)
+        import rosie
+        sys.exit(rosie.main(sys.argv[2:], tones))
     a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("--ids", default="1,2,3,4,5,6,7,8,9,10"); a.add_argument("--stills"); a.add_argument("--fps", type=int); a.add_argument("--film", action="store_true")
     o = a.parse_args(); os.makedirs(o.out, exist_ok=True)
     fps = o.fps or (phim.FPS if o.film else 30)

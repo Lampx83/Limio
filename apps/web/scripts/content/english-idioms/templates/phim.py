@@ -35,46 +35,50 @@ def sound_window(p, d):
     return (s0, s1) if s1 - s0 >= 0.8 else (0.0, d)
 
 
-def wav_len(name):
-    with wave.open(os.path.join(HERE, "assets", name)) as w:
+def wav_len(path):
+    with wave.open(path) as w:
         return w.getnframes() / w.getframerate()
 
 
-def prepare():
+def prepare(folder=FILM, short=False, speech=SPEECH, extra=None):
+    """short: bản Video nhà Rosie (rosie.py): bỏ câu ví dụ, khép bằng thẻ thành ngữ + nghĩa; tiếng tên thành ngữ ở <folder>/idiom.wav."""
+    voices = folder if short else os.path.join(HERE, "assets")
+    rel = os.path.relpath(folder, HERE)
     scenes = []
     for n in (1, 2, 3, 4):
-        p = os.path.join(FILM, f"canh-{n}.mp4")
+        p = os.path.join(folder, f"canh-{n}.mp4")
         tag = hashlib.md5(open(p, "rb").read()).hexdigest()[:8]
-        frames = os.path.join(FILM, f"khung-{n}-{tag}")             # thư mục theo mã tệp: đổi clip thì tách chỗ mới
+        frames = os.path.join(folder, f"khung-{n}-{tag}")             # thư mục theo mã tệp: đổi clip thì tách chỗ mới
         if not os.path.isdir(frames):
             os.makedirs(frames)
             # cắt như film/assemble.py để bỏ phụ đề LTX tự chèn dính vào hình
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-vf", f"scale=1920:-2:flags=lanczos,crop=1920:804:0:40,fps={FPS}", "-q:v", "3", os.path.join(frames, "%04d.jpg")], check=True)
         d = duration(p)
-        s0, s1 = SPEECH.get(n) or sound_window(p, d)
-        scenes.append({"clip": p, "dir": f"assets/film/{os.path.basename(frames)}/", "frames": len(os.listdir(frames)), "d": d, "s0": s0, "s1": s1,
+        s0, s1 = speech.get(n) or sound_window(p, d)
+        scenes.append({"clip": p, "dir": f"{rel}/{os.path.basename(frames)}/", "frames": len(os.listdir(frames)), "d": d, "s0": s0, "s1": s1,
                        "len": BEFORE + (s1 - s0) + AFTER, "before": BEFORE})
     F = {"fps": FPS, "scenes": scenes}
     scenes[0]["at"] = 0.0
     F["idiom"] = scenes[0]["len"] + 0.35
-    F["c3"] = F["idiom"] + wav_len("idiom.wav") + 0.3
+    F["c3"] = F["idiom"] + wav_len(os.path.join(voices, "idiom.wav")) + 0.3
     F["c2"], F["c1"], F["reveal"] = F["c3"] + 1, F["c3"] + 2, F["c3"] + 3
     at = F["reveal"]
     for s in scenes[1:]:
         s["at"] = at; at += s["len"]
     F["example"] = at
-    F["say"] = at + 0.6
-    F["end"] = round((F["say"] + wav_len("ex.wav") + 1.8) * FPS) / FPS
-    with open(os.path.join(FILM, "timeline.js"), "w") as f:
-        f.write("window.F = " + json.dumps(F) + ";\n")
+    F["say"] = at + (0.5 if short else 0.6)
+    last = os.path.join(voices, "idiom.wav" if short else "ex.wav")
+    F["end"] = round((F["say"] + wav_len(last) + (1.7 if short else 1.8)) * FPS) / FPS
+    with open(os.path.join(folder, "timeline.js"), "w") as f:
+        f.write("".join(f"window.{k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in {"F": F, **(extra or {})}.items()))
     for n, s in enumerate(scenes, 1):
         print(f"cảnh {n}: lời {s['s0']:.2f}–{s['s1']:.2f}/{s['d']:.2f}s, vào lúc {s['at']:.2f}s, dài {s['len']:.2f}s", flush=True)
     print(f"đếm ngược {F['c3']:.2f}, mở nghĩa {F['reveal']:.2f}, câu ví dụ {F['say']:.2f}, hết {F['end']:.2f}s", flush=True)
     return F
 
 
-def soundtrack(out, F, tick, ting):
-    mix = os.path.join(out, "tieng-phim.m4a")
+def soundtrack(out, F, tick, ting, folder=None, name="phim"):
+    mix = os.path.join(out, f"tieng-{name}.m4a")
     inp, filt = [], []
 
     def add(path, at, chain=""):
@@ -87,10 +91,11 @@ def soundtrack(out, F, tick, ting):
         add(s["clip"], s["at"] + max(0.0, BEFORE - s["s0"]),
             f"{SYNC},atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.12,afade=t=out:st={b - a - 0.25:.3f}:d=0.25,")
     voice = "loudnorm=I=-16:TP=-1.5,"
-    add(os.path.join(HERE, "assets", "idiom.wav"), F["idiom"], voice)
+    idiom = os.path.join(folder or os.path.join(HERE, "assets"), "idiom.wav")
+    add(idiom, F["idiom"], voice)
     for m in ("c3", "c2", "c1"): add(tick, F[m])
     add(ting, F["reveal"])
-    add(os.path.join(HERE, "assets", "ex.wav"), F["say"], voice)
+    add(idiom if folder else os.path.join(HERE, "assets", "ex.wav"), F["say"], voice)
     n = len(filt)
     filt.append(f"anullsrc=r=48000:cl=stereo:d={F['end']}[z]")
     filt.append("[z]" + "".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n + 1}:duration=first:normalize=0,alimiter=limit=0.9:level=false[a]")
