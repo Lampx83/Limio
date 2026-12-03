@@ -31,6 +31,7 @@ const P = 'style="margin:.7rem 0;font-size:1.25rem;line-height:1.8"';
 const LIST = 'style="margin:.7rem 0;padding-left:1.6rem;font-size:1.25rem;line-height:1.8"';
 const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 const GUESS = "Đoán nhanh:", REWATCH = "Xem lại video mở bài", MATCH = 'data-match="1"';
+const WATCH_FIRST = "Xem video mở bài ở đầu trang: bốn hình, bốn cụm từ, chưa có lời giải.";
 
 function must(value: string, re: RegExp, to: string, what: string): string {
   if (!re.test(value)) throw new Error(`không tìm thấy ${what}`);
@@ -103,7 +104,6 @@ async function main() {
       `<ol ${kind === "choices" ? 'type="A" ' : ""}data-match-${kind}="1" ${LIST.replace("padding-left", `list-style:${kind === "choices" ? "upper-alpha" : "decimal"};padding-left`)}>${ks.map((k) => `<li data-key="m${k + 1}">${text(k)}</li>`).join("")}</ol>`;
     // Khối nối từ bấm được (lib/lessonMatch.ts); không chạy script thì vẫn là hai danh sách 1–4 và A–D.
     const guess =
-      `<p ${P}>Bài này lấy đồ ăn để nói về con người. Xem video mở bài ở đầu trang: bốn hình, bốn cụm từ, chưa có lời giải.</p>` +
       `<p ${P}><strong>${GUESS}</strong> nối mỗi cụm với một nghĩa rồi bấm Kiểm tra.</p>` +
       `<div ${MATCH}>${list("items", [0, 1, 2, 3], (k) => `<strong>${idioms[k]!.name}</strong>`)}${list("choices", order, (k) => idioms[k]!.meaning)}</div>` +
       `<p ${P}>Chưa cần đúng — đoán sai rồi mới thấy đáp án thường nhớ lâu hơn là đọc thẳng.</p>`;
@@ -112,11 +112,8 @@ async function main() {
     const end = main_.indexOf('<h2 id="muc-bon-thanh-ngu"');
     if (start < 5 || end < start) throw new Error("không thấy mục «Đoán trước»");
     let next = main_.slice(0, start) + guess + main_.slice(end);
-    const rewatch = `<p ${P}><strong>${REWATCH}</strong> ở đầu trang: mỗi khi một hình hiện lên, tự nói nghĩa và một câu có cụm đó, rồi so với bảng trên và với lần đoán lúc đầu.</p>`;
-    next = next.includes(REWATCH)
-      ? next.replace("so với bảng trên và với lựa chọn bạn đã ghi lúc đầu", "so với bảng trên và với lần đoán lúc đầu")
-      : must(next, /<h2 id="muc-noi-thu-viet-thu"/, `${rewatch}<h2 id="muc-noi-thu-viet-thu"`, "mục «Nói thử, viết thử»");
-    console.log("  chữ: đoán nhanh nối từ bấm được, xem lại video mở bài");
+    next = next.replace("so với bảng trên và với lựa chọn bạn đã ghi lúc đầu", "so với bảng trên và với lần đoán lúc đầu");
+    console.log("  chữ: đoán nhanh nối từ bấm được");
     current = next;
     const goal = /Phân biệt câu dùng đúng và dùng sai từng thành ngữ\./;
     if (goal.test(html(head.id))) {
@@ -124,6 +121,17 @@ async function main() {
       if (!dryRun) await updateContentItem(owner.userId, head.id, { payload: { ...(head.payload as object), html: html(head.id).replace(goal, "Nhìn tranh và gọi đúng thành ngữ.") } });
     }
   } else console.log("  chữ: đã đổi từ trước");
+
+  // Chỉ mời xem video mở bài khi đầu bài đã là video giới thiệu 4 thành ngữ (đang đưa lên, hoặc đưa lên từ trước).
+  if (video && !current.includes(WATCH_FIRST)) {
+    current = must(current, /<p [^>]*><strong>Đoán nhanh:<\/strong>/, `<p ${P}>${WATCH_FIRST}</p><p ${P}><strong>${GUESS}</strong>`, "dòng «Đoán nhanh»");
+    console.log("  chữ: mời xem video mở bài");
+  }
+  if (video && !current.includes(REWATCH)) {
+    const rewatch = `<p ${P}><strong>${REWATCH}</strong> ở đầu trang: mỗi khi một hình hiện lên, tự nói nghĩa và một câu có cụm đó, rồi so với bảng trên và với lần đoán lúc đầu.</p>`;
+    current = must(current, /<h2 id="muc-noi-thu-viet-thu"/, `${rewatch}<h2 id="muc-noi-thu-viet-thu"`, "mục «Nói thử, viết thử»");
+    console.log("  chữ: mời xem lại video mở bài");
+  }
 
   // 2a. Hình của dàn nhân vật thay tranh ở từng mục (chưa có video thì dùng hình này)
   const pictures = arg("idiom-pictures");
