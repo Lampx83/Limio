@@ -1,26 +1,30 @@
-// Nội dung mẫu chung cho 10 phương án: bài 3, thành ngữ «a wolf in sheep's clothing» (ảnh và nghĩa lấy từ khoá).
+// Nội dung mẫu chung cho 10 phương án: bài 6, thành ngữ «under the weather» (nghĩa và ví dụ lấy từ khoá).
+// Hình là khung của phim nhân vật (phong cách 21) để video bài học khớp với phim: lit = nghĩa đen, fig = nghĩa bóng.
 const D = {
   course: "English Idioms",
-  lesson: 3,
-  topic: "Animals",
-  topicVi: "Động vật: tính cách con người",
-  idiom: "a wolf in sheep's clothing",
-  literalVi: "Một con sói mặc bộ lông cừu",
-  vi: "Kẻ giả hiền",
-  viLong: "sói đội lốt cừu: trông hiền mà nguy hiểm",
-  en: "someone who seems friendly or harmless but is actually dangerous",
-  ex: "The charming salesman turned out to be a wolf in sheep's clothing.",
-  exKey: "a wolf in sheep's clothing",
-  exVi: "Người bán hàng duyên dáng hoá ra là sói đội lốt cừu.",
-  img: "assets/l003-3.webp",
+  lesson: 6,
+  topic: "Weather (1)",
+  idiom: "under the weather",
+  literalVi: "Đứng ngay dưới trời mưa",
+  vi: "Thấy hơi ốm",
+  viLong: "ở «dưới thời tiết»: trong người hơi mệt, không khoẻ",
+  en: "slightly ill or not feeling well",
+  ex: "I'm feeling a bit under the weather, so I'll stay home.",
+  exKey: "under the weather",
+  exVi: "Tôi thấy hơi mệt trong người nên sẽ ở nhà.",
+  lit: "assets/cast-den.jpg", // ông Arthur đứng dưới đám mây mưa
+  fig: "assets/cast-F.jpg", // ông ốm trên ghế, Rosie mang cốc nóng
+  fun: "assets/cast-T.jpg", // lều chăn có mặt trời giấy
+  rosie: "assets/nv-rosie.jpg",
+  claire: "assets/nv-claire.jpg",
   // đáp án đúng đứng ở vị trí C
-  options: ["Người hay bắt chước người khác", "Người hăng hái quá mức", "Kẻ trông hiền mà nguy hiểm", "Người hay vật đỉnh nhất"],
+  options: ["Bối rối, đầu óc mù mịt", "Sung sướng như trên mây", "Hơi ốm, trong người không khoẻ", "Mơ mộng viển vông"],
   answer: 2,
   others: [
-    { i: "copycat", vi: "kẻ bắt chước", img: "assets/l003-1.webp" },
-    { i: "eager beaver", vi: "người hăng hái", img: "assets/l003-2.webp" },
-    { i: "a wolf in sheep's clothing", vi: "kẻ giả hiền", img: "assets/l003-3.webp" },
-    { i: "the bee's knees", vi: "đỉnh nhất", img: "assets/l003-4.webp" },
+    { i: "in a fog", vi: "lơ mơ" },
+    { i: "on cloud nine", vi: "sung sướng" },
+    { i: "under the weather", vi: "hơi ốm" },
+    { i: "head in the clouds", vi: "mơ mộng" },
   ],
 };
 

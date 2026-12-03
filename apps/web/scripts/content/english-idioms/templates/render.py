@@ -56,7 +56,8 @@ def render(job):
         else:
             path = os.path.join(out, f"mau-{n:02d}.mp4")
             ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-", "-i", audio,
-                                   "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart", path], stdin=subprocess.PIPE)
+                                   # không dùng -shortest: tiếng chép thẳng chạy trước hàng đợi của x264 nên ffmpeg cắt mất ~2,6 s hình cuối
+                                   "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy", "-t", str(END), "-movflags", "+faststart", path], stdin=subprocess.PIPE)
             for k in range(int(END * fps)):
                 page.evaluate("t => window.renderAt(t)", k / fps)
                 ff.stdin.write(page.screenshot(type="jpeg", quality=92))
