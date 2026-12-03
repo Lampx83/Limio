@@ -213,7 +213,16 @@ Repo này thường có **nhiều phiên Claude Code chạy đồng thời** (nh
 
 ## 7. Deployment (production — server 224)
 
-Production chạy **hoàn toàn bằng Docker** trên một server nội bộ (gọi tắt **server 224**). CI/CD qua GitHub Actions với **self-hosted runner cài ngay trên server 224** — runner build và `docker compose up` tại chỗ, không cần SSH/registry trung gian.
+Production chạy **hoàn toàn bằng Docker** trên **2 máy chủ độc lập**, build từ cùng một codebase:
+
+| Đích (matrix `deploy.yml`) | Domain | Runner | Ghi chú |
+|---|---|---|---|
+| `server-224` | `limio.vn` | `[self-hosted, Linux]` | Đích chính, bắt buộc |
+| `aws` (= **server HUST**) | `limio.hust.edu.vn` | `[limio-aws]` (đăng ký `--no-default-labels`) | `optional: true` — hỏng không chặn `create-release` của 224 |
+
+Mỗi push `main` deploy song song lên cả hai (hàng đợi concurrency riêng mỗi máy). Hai máy **DB, uploads, `.env.prod` hoàn toàn riêng** — không đồng bộ dữ liệu. Khác biệt cấu hình nằm ở `.env.prod` từng máy: `NEXTAUTH_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (riêng mỗi domain; `_ALL` dùng chung — là `NEXT_PUBLIC_*` nên đổi phải rebuild), và `SSO_DEFAULT_ORG_CODE`/`SSO_DEFAULT_ORG_EMAIL_DOMAINS` chỉ đặt trên server HUST. Feature riêng cho một trường phải bật qua env, **không** hard-code theo domain.
+
+CI/CD qua GitHub Actions với **self-hosted runner cài ngay trên từng máy** — runner build và `docker compose up` tại chỗ, không cần SSH/registry trung gian. Phần còn lại của §7 mô tả server 224; server HUST dùng cùng compose/workflow.
 
 ### 7.1. Topology
 
