@@ -24,10 +24,16 @@ def tone(path, dur, parts, decay):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(bytes(frames))
 
 
-def soundtrack(out):
-    tick, ting, mix = (os.path.join(out, n) for n in ("tick.wav", "ting.wav", "tieng.m4a"))
+def tones(out):
+    tick, ting = (os.path.join(out, n) for n in ("tick.wav", "ting.wav"))
     tone(tick, 0.14, [(987.8, 0.3), (1975.5, 0.1)], 45)
     tone(ting, 0.9, [(1318.5, 0.18), (1975.5, 0.1), (2637, 0.04)], 5.5)
+    return tick, ting
+
+
+def soundtrack(out):
+    tick, ting = tones(out)
+    mix = os.path.join(out, "tieng.m4a")
     clips = [(os.path.join(HERE, "assets", "idiom.wav"), IDIOM_AT, True), *[(tick, m, False) for m in MARKS], (ting, REVEAL, False),
              (os.path.join(HERE, "assets", "ex.wav"), SAY_AT, True)]
     inp, f = [], []
@@ -71,6 +77,9 @@ def render(job):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["mobai"]:                      # video mở bài (mobai.py)
+        import mobai
+        sys.exit(mobai.main(sys.argv[2:], tones))
     a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("--ids", default="1,2,3,4,5,6,7,8,9,10"); a.add_argument("--stills"); a.add_argument("--fps", type=int); a.add_argument("--film", action="store_true")
     o = a.parse_args(); os.makedirs(o.out, exist_ok=True)
     fps = o.fps or (phim.FPS if o.film else 30)

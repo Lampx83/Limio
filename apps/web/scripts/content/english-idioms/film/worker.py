@@ -6,6 +6,7 @@
 Mỗi mục là một việc `idiom-film` (thấy và kéo thả được ở trang Hàng đợi). Tiến trình này vừa tạo việc vừa làm thợ: xin việc theo thứ tự
 Vidgen giao, đưa vào dịch vụ vidgen-genai trên 232 (nó giữ GPU.lock và chờ đúng chế độ ComfyUI), báo nhịp tim, tải kết quả về.
 Làm lại một mục: RETAKE="A1:12,f-C2:13" (hạt giống mới).
+Chạy ngay trên 232 (không phụ thuộc máy phát triển): GENAI_LOCAL=1 FILM_OUT=~/idiom-film/out, chép film/ và media/vidgen.py sang.
 """
 import base64, json, os, signal, subprocess, sys, time, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,8 +58,9 @@ def prompt_for(s):
 
 
 def genai(req):
-    r = subprocess.run(["ssh", "-o", "ConnectTimeout=20", "232", "docker exec -i vidgen-genai python3 -m vidgen.genai.stdio"],
-                       input=json.dumps(req) + "\n", capture_output=True, text=True, timeout=600)
+    cmd = "docker exec -i vidgen-genai python3 -m vidgen.genai.stdio"
+    via = cmd.split() if os.environ.get("GENAI_LOCAL") else ["ssh", "-o", "ConnectTimeout=20", "232", cmd]
+    r = subprocess.run(via, input=json.dumps(req) + "\n", capture_output=True, text=True, timeout=600)
     lines = r.stdout.strip().splitlines()
     if not lines: raise RuntimeError("ssh 232: " + r.stderr.strip()[-200:])
     res = json.loads(lines[-1])

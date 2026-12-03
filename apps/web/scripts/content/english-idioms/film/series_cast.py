@@ -1,4 +1,4 @@
-"""Dàn nhân vật cố định của bộ phim minh hoạ English Idioms (8 người + 1 chú chó), một phong cách xuyên suốt là phương án 21
+"""Dàn nhân vật cố định của bộ phim minh hoạ English Idioms (10 người, 1 chú chó, 1 cô mèo), một phong cách xuyên suốt là phương án 21
 (3D điện ảnh gia đình). Người Anh, không nhân vật châu Á; tự thiết kế, tránh giống nhân vật của hãng phim.
 Vai ngoài dàn (bác sĩ, cảnh sát, thẩm phán, phóng viên, huấn luyện viên, đám đông…) là khách mời, sinh riêng cho từng tập.
 
@@ -29,6 +29,15 @@ SERIES = [
          voice="a smooth boastful British man in his fifties"),
     dict(id="biscuit", name="Biscuit", age="", role="Chó của ông, cho các câu về loài vật", ref=None,
          look="a small scruffy wire-haired mongrel dog with sandy beige fur, one dark brown floppy ear and one upright ear, a plain red collar, sitting on four legs, tongue out", voice=""),
+    # thêm 03/12/2026: thầy thấy dàn nhiều người lớn quá, cần thêm 2 trẻ em và 1 con vật
+    dict(id="oscar", name="Oscar", age="9", role="Bạn hàng xóm của Rosie, tò mò, hay bày trò", ref=None,
+         look="a short sturdy nine-year-old British boy with warm brown skin, short tight black curls, round tortoiseshell glasses, a wide gap-toothed grin, a sky-blue hooded sweatshirt, olive shorts and orange sneakers",
+         voice="a lively nine-year-old British boy, quick excited voice"),
+    dict(id="ivy", name="Ivy", age="11", role="Chị họ của Rosie, mọt sách, thích giải thích", ref=None,
+         look="a slim eleven-year-old British girl with straight auburn-red hair in two short braids, freckles across her nose, a navy cardigan with yellow buttons over a white collared shirt and a green plaid skirt, hugging a thick book",
+         voice="a clever eleven-year-old British girl, precise confident voice"),
+    dict(id="marmalade", name="Marmalade", age="", role="Cô mèo của Claire, kiêu kỳ, cho các câu về mèo", ref=None,
+         look="a plump fluffy ginger tabby cat with a white chest and white paws, half-closed green eyes with a proud lazy expression, a dark teal collar with a tiny brass bell, sitting upright with its tail curled round its paws", voice=""),
 ]
 BY_KEY = {"nv_" + c["id"]: c for c in SERIES}
 # Đề cho chân dung lấy từ khung phim: sửa ảnh (giữ nguyên mặt, dáng) thay vì dựng theo ảnh mẫu (bản đầu của ông ra dáng búp bê, lệch với phim).
