@@ -84,7 +84,7 @@ function usageRow(doc: Document, n: Element): HTMLElement | null {
   let src: Element | null = null;
   if (n.tagName === "ASIDE") {
     const body = n.children[1];
-    if (/^Ghi nhớ$/i.test(labelOf(n)) && body && body.firstElementChild?.tagName === "STRONG" && /^Cấu trúc$/i.test((body.firstElementChild.textContent ?? "").trim())) src = body;
+    if (/^(?:📌\s*)?Ghi nhớ$/iu.test(labelOf(n)) && body && body.firstElementChild?.tagName === "STRONG" && /^Cấu trúc$/i.test((body.firstElementChild.textContent ?? "").trim())) src = body;
   } else if (n.tagName === "P" && n.firstElementChild?.tagName === "STRONG" && /^Cách dùng\.?$/i.test((n.firstElementChild.textContent ?? "").trim())) src = n;
   if (!src) return null;
   const strong = src.firstElementChild!;
