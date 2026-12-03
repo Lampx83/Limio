@@ -73,6 +73,7 @@ interface Beat {
   sessionEnd: boolean;
   videoRanges?: Array<[number, number]>;
   videoPositionSec?: number;
+  videoKeys?: Record<string, number>;
   pdf?: PdfBeat[];
 }
 
@@ -84,6 +85,8 @@ export default function LessonEngagementTracker({ lessonId }: { lessonId: string
   const lastTickRef = useRef<number | null>(null);
   const scrollPctRef = useRef(0);
   const videoPctRef = useRef(0);
+  // Mốc cao nhất của từng video trong bài văn bản có data-watch-key (bài đòi xem đủ).
+  const videoKeysRef = useRef<Record<string, number>>({});
   const sentSecRef = useRef(0);
   const firstBeatRef = useRef(true);
   // Đã chốt sổ một lượt và đang chờ xem người học có quay lại không.
@@ -104,6 +107,7 @@ export default function LessonEngagementTracker({ lessonId }: { lessonId: string
     activeMsRef.current = 0;
     scrollPctRef.current = 0;
     videoPctRef.current = 0;
+    videoKeysRef.current = {};
     sentSecRef.current = 0;
     firstBeatRef.current = true;
     closedRef.current = false;
@@ -227,6 +231,9 @@ export default function LessonEngagementTracker({ lessonId }: { lessonId: string
       if (lastPositionRef.current !== null) {
         payload.videoPositionSec = lastPositionRef.current;
       }
+      if (Object.keys(videoKeysRef.current).length > 0) {
+        payload.videoKeys = videoKeysRef.current;
+      }
       const pdf = drainPdf();
       if (pdf) payload.pdf = pdf;
       sentSecRef.current += activeSecDelta;
@@ -276,6 +283,8 @@ export default function LessonEngagementTracker({ lessonId }: { lessonId: string
       if (v.duration && Number.isFinite(v.duration)) {
         const pct = Math.round(Math.min(1, current / v.duration) * 100);
         if (pct > videoPctRef.current) videoPctRef.current = pct;
+        const key = v.getAttribute("data-watch-key");
+        if (key && pct > (videoKeysRef.current[key] ?? 0)) videoKeysRef.current[key] = pct;
       }
 
       const open = openRangeRef.current;

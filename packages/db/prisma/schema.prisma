@@ -1007,6 +1007,10 @@ model LessonEngagement {
   /// Vị trí phát gần nhất (giây) tại nhịp gần nhất — "điểm dừng" để biết bỏ
   /// dở ở đâu, khác với mốc cao nhất từng đạt.
   lastVideoPositionSec Int?
+  /// Mốc xem cao nhất (0-100) của TỪNG video trong bài văn bản có đánh dấu
+  /// data-watch-key: { "<khoá>": pct }. Bài đòi xem đủ các video đó mới hoàn
+  /// thành. Null = chưa đo.
+  videoKeyPcts         Json?
   /// Thời gian dừng theo từng trang của các PDF trong bài, cộng dồn mọi lượt:
   /// { [contentItemId]: { totalPages, lastPage, dwellSec: { "<trang>": giây } } }.
   /// Chỉ đếm lúc tab hiện và khung PDF nằm trong màn hình. Null = chưa từng đo
