@@ -1,4 +1,5 @@
-"""Cảnh quay của 10 phim mẫu «under the weather». Mỗi phim 4 cảnh: c1 nghĩa đen, c2 nghĩa bóng (nói thành ngữ), c3 và c4 cú lật.
+"""Cảnh quay của 10 phim mẫu «under the weather». Mỗi phim 4 cảnh: c1 nghĩa đen, c2 nghĩa bóng, c3 và c4 cú lật.
+Phim 21 (thầy, 03/12/2026): sau thẻ đếm ngược, cảnh 2 nói NGHĨA bằng lời thường (không nhắc thành ngữ) để người xem tự đối chiếu; cảnh 3, 4 mới dùng lại thành ngữ.
 Mỗi cảnh có khung đầu riêng: `ref` = khung dùng làm ảnh mẫu để giữ nhân vật (None = vẽ mới). Một người nói mỗi cảnh, không nhắc bàn tay, không xin chữ.
 """
 BEN = "a young man with a relaxed British voice"
@@ -128,10 +129,22 @@ CLARA = "a sweet young British woman, light melodic voice"
 _o21, _o24 = _OPS[20], _OPS[23]
 FILMS[21] = [
     den("rain keeps pouring from the tiny cloud onto the grandfather, water streaming off the peak of his flat cap, he takes one step aside and the cloud follows him, the little girl tilts her head", GRANDPA, "Now why is it only raining on me?", "Sao mưa chỉ rơi xuống mỗi mình ông thế này?"),
-    C("F", "den", _o21["img_bong"], "the grandfather sniffs, gives a small sneeze, then smiles weakly at the little girl as she brings the mug closer", GRANDPA, "I'm a bit under the weather today, Rosie.", "Hôm nay ông thấy hơi mệt trong người, Rosie ạ."),
+    C("F", "den", _o21["img_bong"], "the grandfather sniffs, gives a small sneeze, then smiles weakly at the little girl as she brings the mug closer", GRANDPA, "I'm not feeling very well today, Rosie.", "Hôm nay ông thấy trong người không được khoẻ, Rosie ạ."),
     C("T", "F", "the room is now a big blanket fort: colourful patchwork quilts draped high overhead and hanging down on both sides of the grandfather's armchair, a large glowing yellow paper sun hanging inside the fort between them, warm golden light on their faces, the grandfather wide-eyed with delight and the little curly-haired girl standing proudly beside him", "the paper sun lights up and warm golden light fills the blanket tent, the grandfather's eyes grow wide with delight, the girl beams", ROSIE, "Then I'll make you some nicer weather!", "Vậy cháu sẽ làm cho ông một bầu trời đẹp hơn!"),
     C("P", "T", "inside the warm blanket tent the grandfather and the little girl sit close together, the tiny grey cloud now floating above the girl's head, one drop on her pink nose", "the tiny cloud drifts over the girl and she gives a big sneeze, the grandfather chuckles and pulls the blanket around her", GRANDPA, "Oh dear. Now you're under the weather too!", "Ôi, giờ đến lượt cháu bị mệt rồi!"),
 ]
+# Nhịp cảnh (thầy, 03/12/2026): vài giây im lặng cho người xem hiểu bối cảnh, câu thoại, rồi còn một khoảng phản ứng. Mỗi cảnh ~7,5 s.
+_BEATS21 = [
+    ("rain pours from the tiny cloud onto the grandfather only, water streaming off the peak of his flat cap, he takes one slow step aside, the cloud follows him, he looks up at it, puzzled",
+     "he holds his arms out, shrugs and looks down at the little girl, who tilts her head and smiles while the rain keeps falling on him alone"),
+    ("the grandfather sits wrapped in the knitted blanket, sniffs and gives one small sneeze while the little girl walks closer with the steaming mug",
+     "he takes the warm mug, sighs and smiles weakly at her, and she looks at him with concern, then starts to think"),
+    ("the little girl thinks for a moment, her face brightens, and the big paper sun inside the blanket tent lights up, filling it with warm golden light",
+     "the grandfather's eyes grow wide with delight, he laughs quietly and the girl beams proudly"),
+    ("the grandfather and the girl sit happily in the warm tent, the tiny grey cloud drifts over and stops above the girl's head, a raindrop lands on her nose and she gives a big sneeze",
+     "the grandfather chuckles and pulls the blanket around her, they snuggle together and smile while the tiny cloud floats above them"),
+]
+for _c, (_b, _a) in zip(FILMS[21], _BEATS21): _c.update(before=_b, after=_a, sec=8)
 FILMS[24] = [
     den("the young baker woman sings and twirls in the sunny meadow while the little cloud pours only on her, the ducklings shake water off their fluffy feathers", CLARA, "Such a lovely day! Except right here.", "Trời đẹp quá! Trừ đúng chỗ này."),
     C("F", "den", _o24["img_bong"], "the young woman sighs softly and sneezes, the ducklings tilt their heads and the hedgehog twitches its nose with concern", CLARA, "I'm under the weather, my little friends.", "Các bạn nhỏ ơi, mình thấy trong người không khoẻ."),

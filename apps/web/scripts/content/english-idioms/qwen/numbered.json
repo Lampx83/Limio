@@ -14257,29 +14257,29 @@
    "n": 156,
    "topic": "Idioms With Animals",
    "vi": "Thành ngữ về động vật và ý nghĩa",
-   "hook": "Bốn thành ngữ thú vị về cừu và chó: kẻ giả dạng, sự suy tàn, cuộc cãi vã và việc tìm kiếm.",
+   "hook": "Bốn thành ngữ thú vị về cừu và chó: vẻ ngoài đánh lừa, sự suy tàn, cuộc cãi vã và việc tìm kiếm.",
    "idioms": [
     {
      "i": "sheep in wolf's clothing",
-     "m": "a person or thing that appears harmless but is actually dangerous",
-     "v": "kẻ giả dạng cừu",
-     "r": "trung tính · cụm danh từ",
+     "m": "someone who looks or acts tough or frightening but is actually gentle and harmless",
+     "v": "người trông dữ nhưng thật ra hiền",
+     "r": "thân mật · hiếm gặp · cụm danh từ",
      "e": [
       [
-       "The new employee is a sheep in wolf's clothing; he steals office supplies.",
-       "Nhân viên mới là kẻ giả dạng cừu; anh ta ăn cắp đồ văn phòng."
+       "Our new coach looks terrifying, but he's a sheep in wolf's clothing — he cries at sad films.",
+       "Huấn luyện viên mới trông đáng sợ, nhưng thật ra rất hiền — thầy ấy xem phim buồn còn khóc."
       ],
       [
-       "Be careful of that smooth talker; he might be a sheep in wolf's clothing.",
-       "Cẩn thận với kẻ nói chuyện mượt mà đó; anh ta có thể là kẻ giả dạng cừu."
+       "Don't be scared of that big biker with all the tattoos; he's a sheep in wolf's clothing.",
+       "Đừng sợ anh chàng mô tô to con đầy hình xăm kia; anh ấy trông dữ vậy thôi chứ hiền lắm."
       ]
      ],
-     "t": "Cách nhớ: Nghịch lại của \"wolf in sheep's clothing\" (sói mặc áo cừu), cùng ý nghĩa là kẻ nguy hiểm giả vờ vô hại.",
-     "c": "A gentle-looking stranger offers help but actually plans to rob the house.",
+     "t": "Cách nhớ: Đây là cách nói đảo ngược cho vui của \"a wolf in sheep's clothing\" (sói đội lốt cừu). Đảo vai thì đảo nghĩa: ngoài là sói, trong là cừu. Cụm này ít gặp và không trang trọng, nên dùng khi người nghe đã biết cụm gốc.",
+     "c": "The huge doorman frowns at everyone and speaks in a deep growl, but on his break he is gently feeding a lost kitten.",
      "k": [
       "The thief was a sheep in wolf's clothing, pretending to be a helpful neighbor.",
-      true,
-      "Đúng: kẻ nguy hiểm giả vờ vô hại."
+      false,
+      "Sai: kẻ nguy hiểm giả làm người tử tế là a wolf in sheep's clothing. Sheep in wolf's clothing thì ngược lại: trông dữ mà hiền."
      ],
      "g": [
       "a ____ in wolf's clothing",
@@ -14380,12 +14380,12 @@
     }
    ],
    "speak": [
-    "Bạn đã bao giờ thấy một người \"sheep in wolf's clothing\" chưa? Kể ngắn gọn.",
-    "I met a guy who was a sheep in wolf's clothing; he promised to help but stole my money."
+    "Bạn có biết ai trông rất dữ nhưng thật ra lại hiền không? Kể ngắn gọn và dùng \"sheep in wolf's clothing\".",
+    "My uncle looks scary with his big beard, but he's a sheep in wolf's clothing: he spends every Sunday growing flowers."
    ],
    "sum": [
-    "go to the dogs chỉ sự suy tàn, không phải đi chơi với chó.",
-    "fight like cat and dog mô tả cuộc cãi vã dữ dội, không phải đánh nhau thực sự."
+    "sheep in wolf's clothing là trông dữ mà hiền, ngược với a wolf in sheep's clothing là trông hiền mà nguy hiểm.",
+    "go to the dogs chỉ sự suy tàn, còn fight like cat and dog chỉ cãi nhau dữ dội; cả hai không nói về chó thật."
    ]
   },
   "key": "g24"
