@@ -1313,15 +1313,16 @@ function objectivesBox(items: string[], lead: string = T().objectivesLead): stri
  *   > [!ghi-nho] **Quy tắc nhớ nhanh**
  *   > UX quyết định chuyện gì xảy ra…
  *
- * Bốn loại đủ cho một bài giảng: điều phải nhớ, ví dụ, bẫy thường gặp, mẹo làm.
+ * Năm loại: điều phải nhớ, ví dụ, bẫy thường gặp, mẹo làm, lưu ý. Mọi nhãn đều có biểu tượng đứng trước.
  * Màu ở đây mang NGHĨA nên cố định theo loại, không đổi theo màu của mục —
  * người học nhìn màu là biết đang đọc loại thông tin nào.
  */
 const CALLOUTS: Record<string, { label: string; hue: string }> = {
-  "ghi-nho": { label: "Ghi nhớ", hue: "59,130,246" },
-  "vi-du": { label: "Ví dụ", hue: "13,148,136" },
-  "canh-bao": { label: "Bẫy thường gặp", hue: "217,150,40" },
-  "meo": { label: "Mẹo thực hành", hue: "139,92,246" },
+  "ghi-nho": { label: "📌 Ghi nhớ", hue: "59,130,246" },
+  "vi-du": { label: "💬 Ví dụ", hue: "13,148,136" },
+  "canh-bao": { label: "🚧 Bẫy thường gặp", hue: "217,150,40" },
+  "meo": { label: "💡 Mẹo thực hành", hue: "139,92,246" },
+  "luu-y": { label: "⚠️ Lưu ý", hue: "220,90,60" },
 };
 
 /**

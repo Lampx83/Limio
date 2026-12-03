@@ -85,6 +85,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Trang giới thiệu hệ thống (file tĩnh trong public/gioi-thieu).
     { url: absoluteUrl("/gioi-thieu"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/xp-guide"), changeFrequency: "monthly", priority: 0.4 },
+    { url: absoluteUrl("/dieu-khoan"), changeFrequency: "yearly", priority: 0.2 },
+    { url: absoluteUrl("/bao-mat"), changeFrequency: "yearly", priority: 0.2 },
+    { url: absoluteUrl("/hoan-tien"), changeFrequency: "yearly", priority: 0.2 },
   ];
 
   const courseRoutes: MetadataRoute.Sitemap = courses.map((c) => ({

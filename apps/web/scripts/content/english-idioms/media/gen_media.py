@@ -22,7 +22,14 @@ from vidgen import call
 
 
 def save():
-    json.dump(state, open(STATE_F, "w"), ensure_ascii=False, indent=1)
+    tmp = STATE_F + ".tmp"  # ghi nguyên tử: attach_batch đọc state.json trong lúc tệp này đang chạy
+    with open(tmp, "w") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, STATE_F)
+
+
+SCENES_F = os.path.join(HERE, "scenes.json")  # mô tả cảnh viết sẵn (prefill_scenes.py) để máy không có Qwen vẫn chạy được
+SCENES = json.load(open(SCENES_F)) if os.path.exists(SCENES_F) else {}
 
 
 STYLE = ("loose brown ink linework and very pale flat watercolor washes on cream paper, "
@@ -35,6 +42,8 @@ BUSY = ("queued", "running", "processing", "pending")
 
 
 def scene_prompt(idiom, meaning, retry_note=""):
+    if os.environ.get("NO_QWEN"):  # không có Qwen: đề cảnh đơn giản dựng từ nghĩa, không chép nguyên thành ngữ
+        return f"A friendly simple scene of one cheerful person acting out this idea with gestures and one prop: {meaning}"
     q = f"""Write ONE image prompt (English, 25-45 words) for an illustration of the idiom "{idiom}" (meaning: {meaning}).
 Show a single simple, funny, easy-to-read scene: either the literal image of the idiom, or one clear figure acting out its meaning.
 One main subject (an object, animal or person) plus at most two small props; friendly expression; clean uncluttered composition.
@@ -81,14 +90,16 @@ def submit_image(slug, it):
         return
     note = ""
     for attempt in range(3):
-        scene = s.get("scene") or scene_prompt(it["i"], it["m"], note)
+        scene = s.get("scene") or (None if note else SCENES.get(slug)) or scene_prompt(it["i"], it["m"], note)
         s["scene"] = scene
         try:
             r = call("POST", "/images", {"prompt": f"{scene}, {STYLE}", "ratio": "16:9", "count": 1, "quality": "max", "negative_prompt": NEG})
             s["image_id"] = r["ids"][0]; s.pop("image_err", None); save(); return
         except urllib.error.HTTPError as e:
             body = e.read().decode()[:200]
-            s["image_err"] = f"{e.code} {body}"; s.pop("scene"); note = f"\nThe previous prompt was rejected ({body}). Avoid anything resembling text, lettering or captions."
+            s["image_err"] = f"{e.code} {body}"
+            if e.code in (400, 422):  # đề bị từ chối: viết đề khác; lỗi khác (429, 5xx) giữ nguyên đề
+                s.pop("scene"); note = f"\nThe previous prompt was rejected ({body}). Avoid anything resembling text, lettering or captions."
             save()
             if e.code not in (400, 422):
                 time.sleep(20)
@@ -129,6 +140,7 @@ if __name__ == "__main__":
     MAXQ = int(os.environ.get("MAXQ", "100"))  # số ảnh chờ cùng lúc trên Vidgen (thư viện tối đa 300, dùng chung)
     items = list(want_items(src, lo, hi))
     print("tổng", len(items), "thành ngữ", flush=True)
+    sent = 0
     for n, ix, it in items:
         slug = f"l{n:03d}-{ix}"
         if do_a:
@@ -136,15 +148,14 @@ if __name__ == "__main__":
                 do_audio(slug, it)
             except Exception as e:
                 print("audio lỗi", slug, type(e).__name__, str(e)[:80], flush=True)
-        if do_i:
-            while True:
+        cur = state.get(slug, {})
+        if do_i and not (cur.get("image") or cur.get("image_id")):  # đã gửi/đã xong thì bỏ qua ngay, không nghỉ PACE
+            sent += 1
+            if sent % 8 == 1:  # thu ảnh thưa (mỗi 8 lần gửi); lỗi thu ảnh (429…) chỉ bỏ qua, không chặn việc gửi
                 try:
-                    left = collect_images()
+                    collect_images()
                 except Exception as e:
-                    print("thu ảnh lỗi", str(e)[:80], flush=True); left = MAXQ; time.sleep(30)
-                if left < MAXQ:
-                    break
-                time.sleep(20)
+                    print("thu ảnh lỗi (bỏ qua, lát nữa thử lại)", str(e)[:80], flush=True); time.sleep(20)
             try:
                 submit_image(slug, it)
             except Exception as e:
@@ -153,6 +164,11 @@ if __name__ == "__main__":
         if ix == 4:
             done_i = sum(1 for s in state.values() if s.get("image")); done_a = sum(1 for s in state.values() if s.get("audio"))
             print(f"bài {n}: ảnh {done_i} · audio {done_a}", flush=True)
-    while do_i and collect_images():
-        time.sleep(20)
+    while do_i:
+        try:
+            if not collect_images():
+                break
+        except Exception as e:
+            print("thu ảnh cuối lỗi, thử lại", str(e)[:80], flush=True)
+        time.sleep(30)
     print("XONG", sum(1 for s in state.values() if s.get("image")), "ảnh,", sum(1 for s in state.values() if s.get("audio")), "audio")

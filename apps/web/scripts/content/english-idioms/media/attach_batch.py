@@ -9,10 +9,10 @@ Video bài N: out/v<NNN>.mp4 (nếu có và --with-video). Tiêu đề bài kh�
 import json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 a = sys.argv
-env = a[a.index("--env") + 1]; lo = int(a[a.index("--from") + 1]) if "--from" in a else 51; hi = int(a[a.index("--to") + 1]) if "--to" in a else 245
+env = a[a.index("--env") + 1]; lo = int(a[a.index("--from") + 1]) if "--from" in a else 1; hi = int(a[a.index("--to") + 1]) if "--to" in a else 249
 withv = "--with-video" in a; dry = "--dry-run" in a
 state = json.load(open(os.path.join(HERE, "state.json"))); vs = json.load(open(os.path.join(HERE, "vstate.json")))
-nums = json.load(open(os.path.join(HERE, "..", "qwen", "numbered.json")))
+nums = json.load(open(os.path.join(HERE, "combined.json")))  # 1–50 (bài gốc) + 51–249 (Qwen)
 done = []
 for n in range(lo, hi + 1):
     les = nums.get(str(n), {}).get("lesson")
