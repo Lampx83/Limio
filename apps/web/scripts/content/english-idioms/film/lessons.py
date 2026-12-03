@@ -9,6 +9,8 @@ ROSIE = "a cheerful little British girl, bright clear voice"
 CLAIRE = "a brisk friendly British woman in her thirties"
 BEN = "a hearty good-natured British man around forty"
 LEO = "an eager young British man, quick slightly nervous voice"
+NINA = "a careful slightly anxious British woman"
+HARPER = "a calm authoritative older British woman"
 FRAMES = ("den", "F", "T", "P")
 
 
@@ -76,6 +78,67 @@ LESSON_FILMS = {
         S(["ben", "biscuit"], "T", "the same living room: the ginger-bearded man stands by the door in a tracksuit and running shoes, looking back at the sofa where the small scruffy dog lies on its back with the remote between its paws",
           "the man ties his tracksuit, opens the door and looks back at the sofa", BEN, "Oh no. Now the dog is a couch potato!", "Trời ơi, giờ đến lượt con chó nằm ườn!",
           "the dog rolls over lazily on the sofa and the man laughs"),
+    ]),
+    # ——— Bài 2 · Numbers
+    "bai002a": dict(idiom="fifth wheel", literal="Bánh xe thứ năm", vi="Người thừa", en="an extra person who feels left out", hl="fifth wheel",
+        shots=[
+        S(["rosie", "joe", "clover"], None, "in a sunny muddy farmyard, the small stocky chestnut pony is harnessed to a little wooden cart that rolls on four wheels, and one extra spare wooden wheel with a sad little face sits all alone inside the back of the cart; the little girl and the big farmer in the straw hat stand beside it, puzzled",
+          "the sad spare wheel sighs and rolls a little from side to side while the girl and the farmer stare", ROSIE, "Farmer Joe, why does your cart have a fifth wheel?", "Bác Joe ơi, sao xe của bác có tới cái bánh thứ năm?",
+          "the farmer lifts his straw hat and scratches his bald head"),
+        S(["claire", "ben", "leo"], None, "at a small round table in a cosy cafe, the woman with the chestnut ponytail and the ginger-bearded man chat and laugh closely together, while the tall lanky young man sits at the edge of the table, ignored, stirring his drink",
+          "the couple laugh together and turn towards each other while the young man tries to join in and gives up", LEO, "They don't really need me here. I'm just extra.", "Họ đâu cần tôi ở đây. Tôi thừa ra mà.",
+          "the young man slumps a little and sips his drink"),
+        S([], "F", "the same cosy cafe: the tall lanky young man leans towards the viewer with a sheepish half smile and a shrug, the couple behind him still deep in their own conversation",
+          "the young man looks back at the couple, then turns and shrugs", LEO, "I feel like a fifth wheel tonight.", "Tối nay tôi thấy mình như người thừa.",
+          "he sighs and checks his watch"),
+        S(["leo", "ben", "biscuit"], None, "in a cosy living room in the evening, the ginger-bearded man and the small scruffy dog are cuddled up happily on the sofa, the tall lanky young man stands beside the sofa holding a bowl of popcorn with nowhere left to sit",
+          "the dog stretches out and takes the last free place on the sofa as the young man comes in with popcorn", LEO, "Great. Even the dog fits in. I'm the fifth wheel!", "Tuyệt. Đến con chó còn có chỗ. Tôi mới là người thừa!",
+          "the young man sits down on the floor with his popcorn and the dog wags its tail"),
+    ]),
+    "bai002b": dict(idiom="one over the eight", literal="Một người ở trên số tám", vi="Quá chén", en="slightly drunk", hl="one over the eight",
+        shots=[
+        S(["rosie", "pike"], None, "in a village hall decorated for a party, the thin man in the checked waistcoat and bow tie sits wobbling on top of a huge shiny golden sculpture shaped like the number eight, the little girl stands below looking up, puzzled",
+          "the man wobbles on top of the golden eight and waves his arms to keep his balance while the girl watches", ROSIE, "Why is Mr. Pike sitting on top of an eight?", "Sao ông Pike lại ngồi trên đầu số tám?",
+          "the man slides a little and grabs on tightly"),
+        S(["claire", "pike"], None, "at an adults' wedding party in the evening, fairy lights, the thin man in the checked waistcoat stands with rosy cheeks, bow tie crooked, singing loudly and swaying with a glass of punch, the woman with the chestnut ponytail watches with raised eyebrows",
+          "the man sways and sings with his eyes closed while the woman steadies a chair beside him", CLAIRE, "I think he's had a little too much to drink.", "Chắc ông ấy uống hơi nhiều rồi.",
+          "the man hiccups politely and keeps humming"),
+        S(["claire", "ben"], "F", "the same wedding party: the woman with the chestnut ponytail whispers to the ginger-bearded man beside her, behind them the man in the checked waistcoat dances alone with a chair",
+          "the woman leans to the ginger-bearded man and nods towards the dancing neighbour", CLAIRE, "Mr. Pike is definitely one over the eight.", "Ông Pike rõ là quá chén rồi.",
+          "the ginger-bearded man tries not to laugh"),
+        S(["ben", "pike"], "F", "outside the village hall at night: the ginger-bearded man kindly helps the rosy-cheeked man in the checked waistcoat into the back of a black London-style taxi",
+          "the ginger-bearded man opens the taxi door and guides the wobbly neighbour towards it", BEN, "He's one over the eight. Let's send him home safely.", "Ông ấy quá chén rồi. Đưa ông ấy về cho an toàn.",
+          "the neighbour waves cheerfully from the taxi window as it starts to move"),
+    ]),
+    "bai002c": dict(idiom="5 o'clock shadow", literal="Cái bóng lúc năm giờ", vi="Râu lún phún cuối ngày", en="stubble that shows on a man's face late in the day", hl="five o'clock shadow",
+        shots=[
+        S(["rosie", "ben"], None, "in a cosy hallway lit by low golden evening sun, the ginger man stands and his huge dark shadow on the wall behind him has the round shape of a big alarm clock with two bells and two hands, the little girl points at the shadow, amazed",
+          "the clock-shaped shadow ticks its hands round on the wall while the girl points and the man looks over his shoulder", ROSIE, "Daddy, why is your shadow shaped like a clock?", "Bố ơi, sao bóng của bố lại hình cái đồng hồ?",
+          "the man turns and jumps a little at his own shadow"),
+        S(["ben", "claire"], None, "in a small bright bathroom in the early evening, the man leans to the mirror stroking a chin covered in short dark ginger stubble, the woman with the chestnut ponytail looks in from the doorway",
+          "the man rubs his rough chin in front of the mirror and frowns", CLAIRE, "You shaved this morning and the hair is back already.", "Sáng anh cạo rồi mà râu đã mọc lại.",
+          "he pulls a surprised face at the mirror"),
+        S([], "F", "the same bathroom: the woman with the chestnut ponytail playfully taps the man's rough stubbly chin with one finger, both smiling",
+          "the woman steps closer and looks at his chin", CLAIRE, "That's quite a five o'clock shadow, Ben.", "Râu cuối ngày của anh ghê thật đấy.",
+          "he laughs and rubs his chin"),
+        S(["alfie", "rosie"], None, "in the family kitchen, the tiny boy in the green dinosaur onesie grins proudly with a smudge of chocolate all over his chin like a little beard, the little girl laughs beside him",
+          "the tiny boy dabs more chocolate on his chin and lifts it proudly", ROSIE, "Look, Alfie has a five o'clock shadow too!", "Nhìn kìa, Alfie cũng có râu cuối ngày!",
+          "the tiny boy giggles and licks his fingers"),
+    ]),
+    "bai002d": dict(idiom="at sixes and sevens", literal="Giữa những số sáu và số bảy", vi="Rối tung", en="in a state of confusion or disorder", hl="at sixes and sevens",
+        shots=[
+        S(["nina"], None, "in a bright office, several big soft toy-like shapes of the numbers six and seven with little legs run wild across the desks scattering papers, the petite woman with glasses and a blonde bun stands in the middle holding her calculator, bewildered",
+          "the little number shapes scamper over the desks and throw papers in the air while the woman turns round and round", NINA, "Why are sixes and sevens running around my office?", "Sao số sáu số bảy chạy khắp phòng tôi thế này?",
+          "a number seven hops onto her desk and she steps back"),
+        S(["nina", "marcus", "leo"], None, "in the same bright office with no number shapes, papers all over the floor, ringing telephones, the relaxed bearded man and the tall lanky young man bump into each other with armfuls of files, the petite woman with glasses holds her head",
+          "the two men bump into each other and files fly everywhere as phones ring", NINA, "Everything is a mess and nobody knows what to do.", "Mọi thứ rối tung, chẳng ai biết phải làm gì.",
+          "she sinks into her chair among the papers"),
+        S(["harper"], "F", "the same messy office: the tall older woman with a silver bun and burgundy suit stands at the doorway surveying the chaos with one raised eyebrow",
+          "the older woman walks in and stops as a sheet of paper floats past her", HARPER, "Why is this office at sixes and sevens?", "Sao cái văn phòng này rối tung lên thế?",
+          "everyone freezes and looks at her"),
+        S(["ben", "alfie", "biscuit"], None, "in the family kitchen covered in white flour, pots on the floor, the tiny boy in the dinosaur onesie sits happily with a pot on his head, the dog has floury paws, the ginger-bearded man stands in the doorway with his mouth open",
+          "the tiny boy bangs a pot with a spoon and flour puffs into the air as the man comes in", BEN, "Ten minutes alone, and the kitchen is at sixes and sevens!", "Mới mười phút mà bếp đã rối tung!",
+          "the dog sneezes out a cloud of flour"),
     ]),
 }
 
