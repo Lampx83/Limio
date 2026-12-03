@@ -5,7 +5,7 @@ Chạy trên 232:
   python3 anh4.py bai001 l001anh [--only bai001a,bai001b]
   cd ~/idiom-templates && sh run.sh rosie assets/rosie/l001anh out-rosie-anh [--only …]
 """
-import argparse, json, os, subprocess, sys, time, wave
+import argparse, hashlib, json, os, subprocess, sys, time, wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
@@ -62,8 +62,10 @@ def main():
             continue
         speech = {}
         for i, (part, shot) in enumerate(zip(FRAMES, LESSON_FILMS[key]["shots"]), 1):
-            voice = os.path.join(folder, f"loi-{i}.wav")
-            say(voice, shot["en"], VOICES[shot["voice"]])
+            speaker = VOICES[shot["voice"]]
+            tag = hashlib.md5(f"{speaker}|{shot['en']}".encode()).hexdigest()[:8]          # đổi lời hay đổi giọng thì đọc lại
+            voice = os.path.join(folder, f"loi-{i}-{tag}.wav")
+            say(voice, shot["en"], speaker)
             speech[str(i)] = scene(os.path.join(OUT, "khung-bai", f"{key}-{part}.png"), voice, os.path.join(folder, f"canh-{i}.mp4"))
         film["speech"] = speech
         json.dump(speech, open(old, "w"))
