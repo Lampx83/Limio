@@ -101,8 +101,9 @@ def needs(key):
     if key.startswith("bai"):
         film, part = split(key)
         if part[0] == "c": return f"{film}-{FRAMES[int(part[1:]) - 1]}"
-        ref = LESSON_FILMS[film]["shots"][FRAMES.index(part)]["ref"]
-        return f"{film}-{ref}" if ref else None
+        shot = LESSON_FILMS[film]["shots"][FRAMES.index(part)]
+        deps = ([f"{film}-{shot['ref']}"] if shot["ref"] else []) + ["nv_" + w for w in shot["who"]]    # cả chân dung nhân vật phải có
+        return next((d for d in deps if not os.path.exists(path_of(d))), None)
     if not key.startswith("opt") or key[6:] == "den": return None
     n, part = int(key[3:5]), key[6:]
     if part[0] == "c" and part[1:].isdigit(): return f"opt{n:02d}-{FILMS[n][int(part[1:]) - 1]['frame']}"
@@ -116,8 +117,9 @@ def lesson_body(key, seed):
         i = int(part[1:]) - 1; c = shots[i]
         p = (f"Animated feature film shot, {o['style_en']}, smooth expressive animation. "
              f'The shot opens quietly, about three seconds with nobody speaking: {c["before"]}. '
-             f'Only after that pause comes the voice of {c["voice"]}. The line spoken aloud once, word for word: "{c["en"]}" Clear dialogue, lips in sync, natural acting. '
-             f'After the line nobody speaks again, and for the last two or three seconds {c["after"]}.')
+             # lời thoại không để trong ngoặc kép: có ngoặc kép thì LTX vẽ luôn câu đó (sai chính tả) vào hình
+             f'Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} Clear dialogue, lips in sync, natural acting. '
+             f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. The picture stays pure clean film footage from the first frame to the last.')
         return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     c = shots[FRAMES.index(part)]
     refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
