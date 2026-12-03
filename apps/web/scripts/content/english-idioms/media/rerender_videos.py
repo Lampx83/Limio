@@ -44,7 +44,7 @@ def approve(key, s):
     base = new
     if old.get(key, {}).get("file"):                      # giữ nguyên lời của bản đã có, chỉ sửa chỗ lỗi
         base = call("GET", f"/videos/{old[key]['id']}/script")
-    call("PUT", f"/videos/{s['id']}/script", {"title": base.get("title") or new.get("title"), "scenes": fix(base["scenes"], les)})
+    call("PUT", f"/videos/{s['id']}/script", {"title": base.get("title") or new.get("title"), "scenes": fix(base["scenes"], les, classic=plan_for(n)["look"] == "classic")})
     call("POST", f"/videos/{s['id']}/render", {})
     s["step"] = "render"; save(); print("duyệt", key, flush=True)
 
@@ -76,7 +76,9 @@ def step():
             elif st in ("failed", "error", "canceled"): s.update(step="error", err=v.get("error")); save(); print("lỗi", key, v.get("error"), flush=True)
             else: busy += 1
         except Exception as e:
-            s["tries"] = s.get("tries", 0) + 1; print("bước lỗi", key, err_text(e), flush=True)
+            msg = err_text(e)
+            if "đang chờ hoặc đang làm" in msg: busy += 1; continue          # Vidgen đủ 4 việc: đợi có chỗ, không tính là lỗi
+            s["tries"] = s.get("tries", 0) + 1; print("bước lỗi", key, msg, flush=True)
             if s["tries"] >= 8: s.update(step="error", err="bước lỗi nhiều lần")
             save(); busy += 1
     return busy
