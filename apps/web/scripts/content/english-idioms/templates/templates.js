@@ -126,7 +126,7 @@ const TEMPLATES = [
     } },
 
   // 3 ─────────────────────────────────────────────────────────────────────
-  { id: 3, name: "Cào thẻ", mechanic: "Tấm thẻ cào phủ hình nghĩa đen; đếm ngược; đồng xu cào đi lớp phủ để lộ hình nghĩa thật.",
+  { id: 3, name: "Cào thẻ", mechanic: "Tấm thẻ cào phủ hình nghĩa đen; đếm ngược; lớp phủ bị cào đi để lộ hình nghĩa thật.",
     build(s) {
       s.style.background = "radial-gradient(ellipse at 50% 40%, #93283A 0%, #6A1826 100%)";
       el(s, "left:30px;top:22px;width:1220px;height:676px;border-radius:26px;background:#FFF4DC;box-shadow:0 26px 40px rgba(0,0,0,.35)");
@@ -138,10 +138,9 @@ const TEMPLATES = [
       const cv = el(win, "position:absolute;left:0;top:0;width:1128px;height:476px", "", "canvas");
       cv.width = 1692; cv.height = 714;
       const g = cv.getContext("2d");
-      const path = [[-60, 60], [1180, 40], [-40, 190], [1170, 180], [-40, 320], [1170, 310], [-40, 440], [1180, 440]];
+      const path = [[-70, 190], [170, -60], [40, 530], [400, -60], [270, 540], [640, -60], [510, 540], [880, -60], [750, 540], [1120, -60], [990, 540], [1230, 60], [1180, 540]];
       const lens = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1]));
       const total = lens.reduce((a, b) => a + b, 0);
-      const coin = el(s, "width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF0B8,#E9B949 55%,#A9781F);border:5px solid #8A5E14;box-shadow:0 12px 18px rgba(0,0,0,.4);text-align:center;font:800 52px/92px 'Noto Sans Display';color:#7A5210", "★");
       const idiom = el(s, "left:80px;top:564px;white-space:nowrap;font:900 60px/76px 'Noto Sans Display';color:#3B1F12", D.idiom);
       const ask = el(s, "left:82px;top:644px;font-size:28px;color:#7B5A3A", D.literalVi + "?");
       const guess = el(s, "left:82px;top:644px;font-size:28px;font-weight:800;color:#C2412D", "Đoán nghĩa trước khi xem tiếp");
@@ -154,16 +153,18 @@ const TEMPLATES = [
         const p = io(seg(t, T.reveal, T.reveal + 1.9));
         g.setTransform(1.5, 0, 0, 1.5, 0, 0); g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, 1128, 476);
         if (source.naturalWidth) { const k = Math.max(1128 / source.naturalWidth, 476 / source.naturalHeight), w = source.naturalWidth * k, h = source.naturalHeight * k; g.drawImage(source, (1128 - w) / 2, (476 - h) * 0.15, w, h); }
-        let left = p * total, tip = path[0];
+        let left = p * total;
         if (p > 0) {
-          g.globalCompositeOperation = "destination-out"; g.lineWidth = 150; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(...path[0]);
-          for (let i = 0; i < lens.length && left > 0; i++) { const q = Math.min(1, left / lens[i]); tip = [lerp(path[i][0], path[i + 1][0], q), lerp(path[i][1], path[i + 1][1], q)]; g.lineTo(...tip); left -= lens[i]; }
-          g.stroke();
+          g.globalCompositeOperation = "destination-out"; g.lineCap = "round"; g.lineJoin = "round";
+          // một vệt chính và hai vệt mảnh lệch bên để mép xơ như cào tay
+          for (const [dx, dy, w] of [[0, 0, 124], [66, 38, 26], [-72, -30, 18]]) {
+            g.lineWidth = w; g.beginPath(); g.moveTo(path[0][0] + dx, path[0][1] + dy);
+            let rest = left;
+            for (let i = 0; i < lens.length && rest > 0; i++) { const q = Math.min(1, rest / lens[i]); g.lineTo(lerp(path[i][0], path[i + 1][0], q) + dx, lerp(path[i][1], path[i + 1][1], q) + dy); rest -= lens[i]; }
+            g.stroke();
+          }
         }
         cv.style.opacity = 1 - fade(t, T.reveal + 1.8, 0.3);
-        const k = count(t), moving = t >= T.reveal && t < T.reveal + 1.9;
-        const cx = moving ? 76 + clamp(tip[0], 20, 1108) : 1100, cy = moving ? 50 + clamp(tip[1], 20, 456) : 440;
-        set(coin, { opacity: t >= T.guess && t < T.reveal + 2.0 ? 1 : 0, left: cx - 52 + "px", top: cy - 52 + "px", transform: `scale(${moving ? 1 : pop(t, T.guess)}) rotate(${k ? Math.sin(t * 22) * 16 : moving ? t * 320 : 0}deg)` });
         set(idiom, { opacity: Math.min(fade(t, T.idiom), 1 - fade(t, T.reveal + 1.0, 0.2)) });
         set(ask, { opacity: between(t, 1.8, T.guess) }); set(guess, { opacity: between(t, T.guess, T.reveal) });
         const m = Math.min(fade(t, T.reveal + 1.2), 1 - fade(t, T.example - 0.2, 0.2));
@@ -180,16 +181,16 @@ const TEMPLATES = [
       s.style.background = "#14213D";
       const right = el(s, "left:0;top:0;width:1280px;height:720px;background:#14213D");
       const hidden = el(right, "left:760px;top:170px;width:400px;text-align:center;color:#FCA311;font:900 280px/320px 'Noto Sans Display'", "?");
-      const mean = el(right, "left:600px;top:36px;width:640px;height:590px");
-      const fp = img(mean, D.fig, "left:0;top:24px;width:640px;height:340px;border:8px solid #FCA311;object-position:50% 25%");
-      const m1 = el(mean, "left:0;top:382px;width:640px;font:800 50px/1.3 'Be Vietnam Pro';color:#fff", D.vi);
-      const m2 = el(mean, "left:0;top:450px;width:640px;font-size:25px;line-height:1.4;color:#C9D6F2", D.en);
-      const exb = el(mean, "left:0;top:500px;width:640px;border-top:3px solid #FCA311;padding-top:10px");
+      const mean = el(right, "left:578px;top:36px;width:670px;height:590px");
+      const fp = img(mean, D.fig, "left:0;top:24px;width:670px;height:360px;border:8px solid #FCA311;object-position:50% 25%");
+      const m1 = el(mean, "left:0;top:396px;width:670px;font:800 50px/1.3 'Be Vietnam Pro';color:#fff", D.vi);
+      const m2 = el(mean, "left:0;top:462px;width:670px;font-size:25px;line-height:1.4;color:#C9D6F2", D.en);
+      const exb = el(mean, "left:0;top:508px;width:670px;border-top:3px solid #FCA311;padding-top:10px");
       exb.innerHTML = `<div class="flow"><p style="font-size:21px;font-weight:600;color:#fff;line-height:1.4">${mark('<span style="color:#FCA311;text-decoration:underline">', "</span>")}</p><p style="font-size:17px;color:#9FB0D6;margin-top:4px">${D.exVi}</p></div>`;
       const left = el(s, "left:0;top:0;height:720px;overflow:hidden;background:#FFC93C");
-      const pic = el(left, "left:46px;top:60px;width:548px;height:400px;border:10px solid #14213D;overflow:hidden");
-      const im = img(pic, D.lit, "left:-90px;top:0;width:682px;height:380px");
-      const lit = el(left, "left:56px;top:492px;width:540px;font-size:36px;font-weight:800;line-height:1.3;color:#14213D", D.literalVi);
+      const pic = el(left, "left:46px;top:60px;width:470px;height:360px;border:8px solid #14213D;overflow:hidden");
+      const im = img(pic, D.lit, "left:-106px;top:0;width:617px;height:344px");
+      const lit = el(left, "left:56px;top:446px;width:540px;font-size:36px;font-weight:800;line-height:1.3;color:#14213D", D.literalVi);
       const bar = el(s, "top:0;width:12px;height:720px;background:#fff");
       const name = el(s, "left:0;top:630px;width:1280px;height:90px;background:#fff;text-align:center;font:800 46px/90px 'Be Vietnam Pro';color:#14213D", D.idiom);
       const guess = el(s, "left:420px;top:556px;width:440px;height:62px;border-radius:31px;background:#fff;text-align:center;font:700 25px/62px 'Be Vietnam Pro';color:#14213D", "Đoán nghĩa trước khi xem tiếp");
@@ -200,8 +201,8 @@ const TEMPLATES = [
         const split = lerp(lerp(1280, 640, io(seg(t, 2.4, 3.4))), 540, open);
         left.style.width = split + "px"; bar.style.left = split - 6 + "px";
         set(im, { transform: `scale(${1 + 0.07 * seg(t, 0, T.reveal)})` });
-        set(pic, { left: lerp(366, 46, io(seg(t, 2.4, 3.4))) - 0 + "px", transform: `scale(${lerp(0.9, 1, intro)}) translateX(${-open * 50}px)`, transformOrigin: "left center" });
-        set(lit, { opacity: fade(t, 1.0), transform: `translateX(${-open * 28}px)`, width: lerp(540, 470, open) + "px" });
+        set(pic, { left: lerp(405, 46, io(seg(t, 2.4, 3.4))) + "px", transform: `scale(${lerp(0.9, 1, intro)}) translateX(${-open * 14}px)`, transformOrigin: "left center" });
+        set(lit, { opacity: fade(t, 1.0), left: lerp(405, 46, io(seg(t, 2.4, 3.4))) + "px", transform: `translateX(${-open * 14}px)`, width: lerp(540, 470, open) + "px" });
         set(hidden, { opacity: between(t, 2.8, T.reveal + 0.2), transform: `scale(${1 + 0.04 * Math.sin(t * 5)})` });
         set(m1, { opacity: fade(t, T.reveal + 0.6), transform: `translateX(${(1 - fade(t, T.reveal + 0.6)) * 60}px)` });
         set(m2, { opacity: fade(t, T.reveal + 1.3) });
@@ -272,7 +273,7 @@ const TEMPLATES = [
       const picture = (p, src, caption) => { img(p, src, "left:30px;top:30px;width:510px;height:470px;border-radius:8px;object-position:52% 40%"); box(p, "left:20px;top:510px;width:530px;height:90px;text-align:center", P("font:italic 600 29px/1.3 'Spectral';color:#4A3222", caption)); };
       const base = page(0); picture(base, D.lit, D.literalVi + "…");
       const last = page(1);
-      D.others.forEach((o, i) => el(last, `left:60px;top:${126 + i * 92}px;width:460px;height:72px;border-bottom:2px solid #E4D9BE;font:italic 600 36px/72px 'Spectral';color:${i < 3 ? "#2F5D50" : "#9C3B2E"}`, `${i < 3 ? "✓" : "→"}&nbsp;&nbsp;${o.i}`));
+      box(last, "left:40px;top:150px;width:490px;height:300px;text-align:center", P("font:800 italic 60px/1.25 'Spectral';color:#2B1B10", D.idiom) + P("width:130px;height:4px;background:#C99A4B;margin:26px auto", "") + P("font:800 46px/1.3 'Spectral';color:#2F5D50", D.vi));
       const f2 = page(1);
       box(f2, "left:40px;top:50px;width:490px;height:250px;text-align:center", P("font:800 58px/1.25 'Spectral';color:#2F5D50", D.vi) + P("font:italic 400 29px/1.45 'Spectral';color:#4A3222;margin-top:18px", D.en));
       el(f2, "left:220px;top:316px;width:130px;height:4px;background:#C99A4B");
@@ -301,12 +302,13 @@ const TEMPLATES = [
     } },
 
   // 7 ─────────────────────────────────────────────────────────────────────
-  { id: 7, name: "Áp phích điện ảnh", mechanic: "Ảnh tràn khung, máy quay đẩy chậm; đếm ngược kiểu đầu cuộn phim; nghĩa hiện như tên phim, cuối hé thành ngữ kế tiếp.",
+  { id: 7, name: "Áp phích điện ảnh", mechanic: "Ảnh tràn khung, máy quay đẩy chậm; đếm ngược kiểu đầu cuộn phim; nghĩa hiện như tên phim, cuối khép lại bằng cảnh trời nắng.",
     build(s) {
       s.style.background = "#000";
       const view = el(s, "left:0;top:0;width:1280px;height:720px;overflow:hidden");
       const im = el(view, "left:0;top:0;width:1280px;height:720px");
       const poster = swap(im, D.lit, D.fig, "left:0;top:0;width:1280px;height:720px");
+      const ending = img(im, D.fun, "left:0;top:0;width:1280px;height:720px;opacity:0");
       const dim = el(view, "left:0;top:0;width:1280px;height:720px;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.85))");
       const dark = el(view, "left:0;top:0;width:1280px;height:720px;background:#0A0A0A");
       const top = el(s, "left:0;top:0;width:1280px;height:76px;background:#000"), bot = el(s, "left:0;top:644px;width:1280px;height:76px;background:#000");
@@ -321,9 +323,6 @@ const TEMPLATES = [
       const title = el(s, "left:0;top:372px;width:1280px;text-align:center;font:900 124px/1.1 'Noto Serif Display';color:#F2C14E;text-shadow:0 6px 30px rgba(0,0,0,.9)", D.vi);
       const tag = el(s, "left:190px;top:540px;width:900px;text-align:center;font:italic 36px/1.45 'Noto Serif Display';color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.95)", D.en);
       const cc = box(s, "left:100px;top:490px;width:1080px;height:150px;text-align:center", P("font-size:36px;font-weight:700;color:#fff;line-height:1.35;text-shadow:0 2px 10px #000", mark('<span style="color:#F2C14E">', "</span>")) + P("font-size:25px;color:#E6E6E6;margin-top:8px;text-shadow:0 2px 10px #000", D.exVi));
-      const nx = el(s, "left:0;top:76px;width:1280px;height:568px;background:#000");
-      el(nx, "left:0;top:206px;width:1280px;text-align:center;font-size:32px;color:#bbb", "Hồi sau");
-      el(nx, "left:0;top:262px;width:1280px;text-align:center;font:900 82px 'Noto Sans Display';color:#fff", D.others[3].i);
       return (t) => {
         const z = t < T.reveal ? 1.02 + 0.09 * seg(t, 0, T.guess) : 1.16 - 0.12 * seg(t, T.reveal, T.close);
         set(im, { transform: `scale(${z})`, opacity: fade(t, 0, 0.8) }); poster(t >= T.reveal ? 1 : 0);
@@ -338,8 +337,7 @@ const TEMPLATES = [
         set(title, { opacity: t >= T.reveal ? 1 : 0, transform: `translateY(${-lift * 24}px) scale(${lerp(1.5, 1, out(seg(t, T.reveal, T.reveal + 0.35))) * lerp(1, 0.68, lift)})` });
         set(tag, { opacity: between(t, T.reveal + 0.8, T.example) });
         set(cc, { opacity: fade(t, T.example + 0.2) });
-        set(nx, { opacity: fade(t, T.close + 0.5, 0.5) });
-        if (t > T.close + 0.5) { title.style.opacity = cc.style.opacity = 1 - fade(t, T.close + 0.5, 0.3); }
+        ending.style.opacity = fade(t, T.close, 0.7);
       };
     } },
 
