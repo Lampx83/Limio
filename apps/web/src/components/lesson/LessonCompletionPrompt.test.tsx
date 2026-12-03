@@ -107,3 +107,21 @@ describe("LessonCompletionPrompt — Bài luyện", () => {
     document.getElementById("lesson-end-sentinel")?.remove();
   });
 });
+
+/** Lỗi 03/12/2026: xem hết video, rời bài rồi quay lại thì bảng báo 0% dù máy chủ đã lưu 100% (LessonEngagement.maxVideoPct). */
+describe("LessonCompletionPrompt — video đã xem từ lượt trước", () => {
+  const video = { ...base, requireVideoWatch: true, requireAllActivities: true, totalActivityCount: 1 };
+
+  it("máy chủ đã ghi 100% và hoạt động đã xong: mở lại bài là hoàn thành, không bắt xem lại video", async () => {
+    await render({ ...video, initialVideoPct: 100 });
+    expect(completeCalls).toHaveLength(1);
+    expect(completeCalls[0]!.body).toEqual({ reason: "watched_threshold" });
+  });
+
+  it("đã xem 40% (ngưỡng 80%) và còn hoạt động: chip hiện 40%/80%, thanh tiến độ 25%, chưa gọi /complete", async () => {
+    await render({ ...video, initialVideoPct: 40, pendingActivityCount: 1 });
+    expect(completeCalls).toHaveLength(0);
+    expect(text()).toContain("40%/80%");
+    expect(host.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow")).toBe("25");
+  });
+});

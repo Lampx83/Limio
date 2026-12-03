@@ -581,6 +581,13 @@ export default async function ResultPage({
         </nav>
       </aside>
       </div>
+
+      {/* Xem hết các câu thì đường về khoá học ở ngay dưới tay, không phải cuộn ngược lên đầu trang. */}
+      <div className="mt-8 flex justify-center">
+        <Link href={`/learn/${params.slug}`} className="btn-primary inline-block w-full text-center sm:w-auto" data-testid="back-to-course-bottom">
+          {t("practice.result.back")}
+        </Link>
+      </div>
     </main>
   );
 }

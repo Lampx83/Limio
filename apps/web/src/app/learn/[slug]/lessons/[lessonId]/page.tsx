@@ -776,9 +776,18 @@ export default async function LessonPage({
       .length +
     visibleAssignments.filter((a) => a.submissions.length === 0).length;
   const totalActivityCount = visibleQuizzes.length + visibleAssignments.length;
+  // Phần video đã xem ở các lượt trước (LessonEngagementTracker ghi): không đọc lại thì mở lại bài là báo 0% dù đã xem hết.
+  const watched =
+    hasNativeVideo && enrollment && !completedEvent
+      ? await prisma.lessonEngagement.findUnique({
+          where: { userId_lessonId: { userId, lessonId: lesson.id } },
+          select: { maxVideoPct: true },
+        })
+      : null;
   const baseAutoComplete = {
     requireVideoWatch: hasNativeVideo,
     videoThresholdPct: lesson.completionThresholdPct ?? 80,
+    initialVideoPct: watched?.maxVideoPct ?? 0,
     requireAllActivities: hasAnyActivity,
     pendingActivityCount,
     totalActivityCount,
