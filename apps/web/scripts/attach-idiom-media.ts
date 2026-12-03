@@ -2,7 +2,7 @@
  * Gắn ảnh minh hoạ + audio phát âm (+ video giải thích) vào MỘT bài của khoá English Idioms.
  *
  *   tsx --env-file=.env scripts/attach-idiom-media.ts --course english-idioms --lesson "Bài 1 ·" \
- *       --dir <thư mục media> --plan plan.json [--video clip.mp4 --video-title "..."] [--dry-run]
+ *       --dir <thư mục media> --plan plan.json [--video clip.mp4 --video-title "..." [--video-vtt clip.vtt] [--replace-video]] [--dry-run]
  *
  * plan.json: [{ "n": 1, "image": "smart-cookie.webp", "alt": "...", "audio": "01.mp4", "caption": "..." }]
  *   - n: số thứ tự thành ngữ trong bài (khớp tiêu đề mục `<h3 id="muc-N-…">N. …</h3>`).
@@ -11,15 +11,18 @@
  *
  * Idempotent: bảng tên→URL lưu ở <dir>/media-map.json (không tải lại tệp đã có); khối đã chứa URL thì bỏ qua;
  * video đã có (bài có sẵn khối video) thì không thêm. Video luôn được đặt ĐẦU bài.
+ * `--video-vtt`: phụ đề WebVTT (nút CC trong trình phát). `--replace-video`: bài đã có video do công cụ này gắn (tiêu đề «Video: …»)
+ * thì đổi sang tệp mới; tệp cũ vẫn nằm trong kho để hoàn tác.
  * Chỉ đọc khối richtext (prod có loại nội dung mới hơn client): xem memory prod-script-gotchas.
  */
 import { randomBytes } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { prisma } from "@feedbackme/db";
 import { createContentItem, updateContentItem } from "@feedbackme/core-lms";
 import { storageFor } from "../src/lib/storage";
-import { lessonImageKey, lessonVideoKey } from "../src/lib/storage-keys";
+import { lessonImageKey, lessonTranscriptKey, lessonVideoKey } from "../src/lib/storage-keys";
 
 type Op = { n: number; image?: string; alt?: string; caption?: string; audio?: string };
 
@@ -51,6 +54,8 @@ async function main() {
   const planFile = arg("plan");
   const dryRun = process.argv.includes("--dry-run");
   const videoFile = arg("video");
+  const vttFile = arg("video-vtt");
+  const replaceVideo = process.argv.includes("--replace-video");
   if (!slug || !lessonPrefix || !dir || !planFile) {
     console.error("usage: attach-idiom-media.ts --course <slug> --lesson <tiền tố> --dir <dir> --plan plan.json [--video f.mp4] [--dry-run]");
     process.exit(1);
@@ -67,15 +72,15 @@ async function main() {
 
   const mapFile = join(dir, "media-map.json");
   const map: Record<string, string> = existsSync(mapFile) ? JSON.parse(readFileSync(mapFile, "utf8")) : {};
-  async function upload(file: string, kind: "image" | "video", mime: string): Promise<string> {
+  async function upload(file: string, kind: "image" | "video" | "transcript", mime: string): Promise<string> {
     if (map[file]) return map[file]!;
     if (dryRun) return `/dry-run/${file}`;
-    const buf = readFileSync(join(dir, file));
+    const buf = readFileSync(join(dir!, file));
     const now = new Date();
     const filename = `${owner!.userId}-${now.getTime()}-${randomBytes(8).toString("hex")}${extname(file).toLowerCase()}`;
-    const key = kind === "image" ? lessonImageKey(now, filename) : lessonVideoKey(now, filename);
+    const key = { image: lessonImageKey, video: lessonVideoKey, transcript: lessonTranscriptKey }[kind](now, filename);
     await storageFor(key).put(key.key, buf, mime);
-    const url = `/api/lesson-media/${kind === "image" ? "images" : "videos"}/${filename}`;
+    const url = `/api/lesson-media/${kind}s/${filename}`;
     map[file] = url;
     writeFileSync(mapFile, JSON.stringify(map, null, 2));
     console.log(`  đã tải ${file} → ${url}`);
@@ -90,16 +95,21 @@ async function main() {
       const m = new RegExp(`<h3[^>]*id="muc-${op.n}-[^"]*"[^>]*>.*?</h3>`, "s").exec(html);
       if (!m) continue;
       let add = "";
+      let at = m.index + m[0].length;
       if (op.image) {
         const u = await upload(op.image, "image", "image/webp");
         if (!html.includes(u)) add += figure(u, op.alt ?? "", op.caption);
+        else {
+          // ảnh đã gắn từ lượt trước: phần còn thiếu (audio) đặt ngay dưới ảnh, như khi gắn cùng lúc
+          const end = html.indexOf("</figure>", html.indexOf(u));
+          if (end >= 0) at = end + "</figure>".length;
+        }
       }
       if (op.audio) {
         const u = await upload(op.audio, "video", "video/mp4");
         if (!html.includes(u)) add += player(u);
       }
       if (add) {
-        const at = m.index + m[0].length;
         html = html.slice(0, at) + add + html.slice(at);
         edits.set(ci.id, html);
         console.log(`  + mục ${op.n}: ${[op.image && "ảnh", op.audio && "audio"].filter(Boolean).join(" + ")}`);
@@ -118,22 +128,33 @@ async function main() {
   }
 
   if (videoFile) {
-    const existing = await prisma.contentItem.findFirst({ where: { lessonId: lesson.id, type: "video" }, select: { id: true } });
-    if (existing) console.log("= bài đã có video, không thêm");
-    else if (dryRun) console.log("(dry-run) sẽ thêm video đầu bài");
+    // chọn riêng cột cần: prod có loại nội dung mới hơn client
+    const existing = await prisma.contentItem.findFirst({ where: { lessonId: lesson.id, type: "video" }, select: { id: true, payload: true } });
+    const old = (existing?.payload ?? {}) as { title?: string; url?: string };
+    if (existing && !(replaceVideo && old.title?.startsWith("Video:"))) console.log("= bài đã có video, không thêm");
+    else if (dryRun) console.log(existing ? "(dry-run) sẽ thay video" : "(dry-run) sẽ thêm video đầu bài");
     else {
       const url = await upload(videoFile, "video", "video/mp4");
-      const { contentItemId } = await createContentItem(
-        owner.userId,
-        lesson.id,
-        { type: "video", payload: { url, title: arg("video-title") ?? "Video giải thích" }, orderIndex: 999 },
-        prisma,
-      );
-      await prisma.$transaction([
-        prisma.$executeRaw`UPDATE "ContentItem" SET "orderIndex" = "orderIndex" + 1 WHERE "lessonId" = ${lesson.id} AND id <> ${contentItemId}`,
-        prisma.$executeRaw`UPDATE "ContentItem" SET "orderIndex" = 0 WHERE id = ${contentItemId}`,
-      ]);
-      console.log(`✔ thêm video đầu bài (${contentItemId})`);
+      const sec = Math.round(Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", join(dir, videoFile)], { encoding: "utf8" })));
+      const extra = {
+        ...(sec > 0 ? { durationSec: sec } : {}),
+        ...(vttFile ? { transcriptUrl: await upload(vttFile, "transcript", "text/plain; charset=utf-8"), captionLang: "vi", captionLabel: "Tiếng Việt" } : {}),
+      };
+      const payload = { ...old, url, title: arg("video-title") ?? old.title ?? "Video giải thích", ...extra };
+      if (existing) {
+        if (old.url === url) console.log("= video mới đã gắn");
+        else {
+          await updateContentItem(owner.userId, existing.id, { payload }, prisma);
+          console.log(`↻ thay video (${existing.id}); bản cũ: ${old.url}`);
+        }
+      } else {
+        const { contentItemId } = await createContentItem(owner.userId, lesson.id, { type: "video", payload, orderIndex: 999 }, prisma);
+        await prisma.$transaction([
+          prisma.$executeRaw`UPDATE "ContentItem" SET "orderIndex" = "orderIndex" + 1 WHERE "lessonId" = ${lesson.id} AND id <> ${contentItemId}`,
+          prisma.$executeRaw`UPDATE "ContentItem" SET "orderIndex" = 0 WHERE id = ${contentItemId}`,
+        ]);
+        console.log(`✔ thêm video đầu bài (${contentItemId})`);
+      }
     }
   }
   console.log(dryRun ? "\nDry run — chưa ghi gì." : "\nXong.");
