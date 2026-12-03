@@ -10,6 +10,8 @@
  * 4. --idiom-videos <thư mục> --watch-prefix bai001: Video nhà Rosie thay tranh ở từng mục thành ngữ. Thư mục có <khoá>.mp4, .vtt, .jpg (ảnh bìa)
  *    với khoá bai001a…d theo thứ tự mục. Video đánh dấu data-watch-key nên phải xem đủ cả bốn mới hoàn thành bài; tranh cũ vẫn dùng ở bài tập
  *    (giữ đường dẫn trong data-picture). Chạy lại thì thay video đang có.
+ * 5. --idiom-pictures <thư mục> --watch-prefix bai001: <khoá>.jpg (mô tả trong alt.json) là hình của dàn nhân vật, thay tranh vẽ ở từng mục; tranh vẽ chuyển
+ *    sang data-picture và vẫn dùng ở bài tập.
  * Chạy lại được: chỉ thay video (khi đã chọn khuôn khác; bỏ --video thì giữ video cũ); phần chữ và bài tập đã đúng thì bỏ qua.
  * Nội dung trước khi sửa được chép ra <backup>/<bài>-<giờ>.json.
  */
@@ -65,7 +67,7 @@ async function main() {
   const rows = [...review.matchAll(/<tr><td[^>]*><strong>(.*?)<\/strong><\/td><td[^>]*>(.*?)<\/td><\/tr>/g)];
   const idioms = sections.slice(0, 4).map((s) => {
     const name = unescape(/<h3[^>]*>\d\.\s*(.*?)<\/h3>/.exec(s)?.[1] ?? "");
-    const image = /(?:<img src|data-picture)="([^"]+)"/.exec(s)?.[1];
+    const image = (/data-picture="([^"]+)"/.exec(s) ?? /<img src="([^"]+)"/.exec(s))?.[1]; // data-picture giữ tranh vẽ khi mục đã đổi hình/video
     const meaning = unescape(rows.find((r) => unescape(r[1]!) === name)?.[2] ?? "");
     if (!name || !image || !meaning) throw new Error(`thiếu tên/tranh/nghĩa: "${name}"`);
     return { name, image, meaning };
@@ -122,6 +124,24 @@ async function main() {
       if (!dryRun) await updateContentItem(owner.userId, head.id, { payload: { ...(head.payload as object), html: html(head.id).replace(goal, "Nhìn tranh và gọi đúng thành ngữ.") } });
     }
   } else console.log("  chữ: đã đổi từ trước");
+
+  // 2a. Hình của dàn nhân vật thay tranh ở từng mục (chưa có video thì dùng hình này)
+  const pictures = arg("idiom-pictures");
+  if (pictures) {
+    if (!arg("watch-prefix")) throw new Error("--idiom-pictures cần --watch-prefix");
+    const alts = JSON.parse(readFileSync(join(pictures, "alt.json"), "utf8")) as Record<string, string>;
+    const parts = current.split(/(?=<h3 id="muc-\d-)/);
+    for (let k = 0; k < 4; k++) {
+      const key = `${arg("watch-prefix")}${"abcd"[k]}`;
+      const alt = alts[key]?.replace(/"/g, "&quot;");
+      if (!alt) throw new Error(`alt.json thiếu ${key}`);
+      const url = await upload(join(pictures, `${key}.jpg`), "image", "image/jpeg");
+      const img = `<img src="${url}" data-picture="${idioms[k]!.image}" alt="${alt}"`;
+      parts[k + 1] = must(parts[k + 1]!, /<img src="[^"]+"(?: data-picture="[^"]+")? alt="[^"]*"/, img, `tranh của mục ${k + 1}`);
+      console.log(`  hình mục ${k + 1} (${idioms[k]!.name}): ${url}`);
+    }
+    current = parts.join("");
+  }
 
   // 2b. Video nhà Rosie thay tranh ở từng mục
   const folder = arg("idiom-videos"), watchPrefix = arg("watch-prefix");

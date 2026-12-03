@@ -1,4 +1,4 @@
-"""Dàn nhân vật cố định của bộ phim minh hoạ English Idioms (10 người, 1 chú chó, 1 cô mèo), một phong cách xuyên suốt là phương án 21
+"""Dàn nhân vật cố định của bộ phim minh hoạ English Idioms (24 người, 4 con vật), một phong cách xuyên suốt là phương án 21
 (3D điện ảnh gia đình). Người Anh, không nhân vật châu Á; tự thiết kế, tránh giống nhân vật của hãng phim.
 Vai ngoài dàn (bác sĩ, cảnh sát, thẩm phán, phóng viên, huấn luyện viên, đám đông…) là khách mời, sinh riêng cho từng tập.
 
@@ -38,6 +38,54 @@ SERIES = [
          voice="a clever eleven-year-old British girl, precise confident voice"),
     dict(id="marmalade", name="Marmalade", age="", role="Cô mèo của Claire, kiêu kỳ, cho các câu về mèo", ref=None,
          look="a plump fluffy ginger tabby cat with a white chest and white paws, half-closed green eyes with a proud lazy expression, a dark teal collar with a tiny brass bell, sitting upright with its tail curled round its paws", voice=""),
+    # thêm đêm 04/12/2026: hàng nghìn thành ngữ thì 12 người chưa đủ → 24: thêm trẻ em, thiếu niên, bà, trường học, khu phố, nông trại, thú nuôi
+    dict(id="june", name="Grandma June", age="69", role="Bà của Rosie, làm vườn, hay nói tục ngữ", ref=None,
+         look="a small round British grandmother of sixty-nine with fluffy white hair in a loose bun held by a wooden pin, rosy cheeks, half-moon reading glasses on a beaded chain, a lavender knitted shawl over a floral apron dress and green gardening gloves in one pocket",
+         voice="a soft cheerful elderly British woman"),
+    dict(id="alfie", name="Alfie", age="4", role="Em trai Rosie, bắt chước mọi thứ", ref=None,
+         look="a tiny chubby four-year-old British boy with a mop of ginger curls, big blue eyes, a green dinosaur hooded onesie with soft felt spikes, one sock falling down, holding a wooden spoon",
+         voice="a very small British boy, high sweet voice, simple words"),
+    dict(id="tilly", name="Tilly", age="8", role="Bạn cùng lớp của Rosie, mê bóng đá, hiếu thắng", ref=None,
+         look="a wiry eight-year-old British girl with a high white-blonde ponytail, a plaster on one knee, a scarlet and white striped football shirt, navy shorts, long red socks and muddy boots, a football under one arm",
+         voice="a bold energetic eight-year-old British girl"),
+    dict(id="jasper", name="Jasper", age="15", role="Anh họ tuổi teen, lười, hay nói mỉa", ref=None,
+         look="a lanky fifteen-year-old British boy with a long dark fringe covering one eye, pale skin, an oversized charcoal hoodie, black skinny jeans, big white trainers, a skateboard held by his side, bored half smile",
+         voice="a dry bored British teenage boy"),
+    dict(id="dalton", name="Mr. Dalton", age="47", role="Thầy giáo của Rosie, hiền, hay đãng trí", ref=None,
+         look="a tall soft-shouldered Black British man of forty-seven with a neat greying beard, round wire glasses pushed up on his head, a brown corduroy jacket with leather elbow patches, a mustard knitted tie and chalk dust on his sleeve",
+         voice="a gentle deep-voiced British teacher"),
+    dict(id="dani", name="Coach Dani", age="31", role="Huấn luyện viên, cho các câu về thể thao", ref=None,
+         look="a strong athletic British woman of thirty-one with a dark brown undercut and short ponytail, olive skin, a bright turquoise tracksuit jacket, a silver whistle on a black cord and a stopwatch",
+         voice="a loud encouraging British woman, clipped sporty voice"),
+    dict(id="amara", name="Dr. Amara", age="44", role="Bác sĩ của khu phố, cho các câu về sức khỏe", ref=None,
+         look="an elegant Black British woman of forty-four with short natural silver-streaked curls, red framed glasses, a white doctor's coat over an emerald blouse, a stethoscope around her neck, warm patient smile",
+         voice="a calm kind British woman doctor"),
+    dict(id="grace", name="Officer Grace", age="35", role="Cảnh sát khu phố, cho các câu về luật lệ, bắt quả tang", ref=None,
+         look="a sturdy British policewoman of thirty-five with freckled fair skin, a thick strawberry-blonde braid, a dark navy British police uniform with a yellow high-visibility vest and a black police hat",
+         voice="a firm friendly British policewoman"),
+    dict(id="joe", name="Farmer Joe", age="61", role="Chủ nông trại, cho các câu về đồng áng, thời tiết, con vật", ref=None,
+         look="a big sunburnt British farmer of sixty-one with a bald head, bushy white sideburns, huge hands, a faded red checked shirt, brown braces, dark green wellington boots and a straw hat",
+         voice="a slow rumbling rural British man"),
+    dict(id="pennington", name="Mrs. Pennington", age="63", role="Bà hàng xóm mê buôn chuyện", ref=None,
+         look="a tall thin British woman of sixty-three with a towering purple-rinsed hairdo, pointed turquoise glasses, long earrings, a pink tweed suit with a large flower brooch, leaning forward as if sharing a secret",
+         voice="a shrill gossipy older British woman"),
+    dict(id="pepper", name="Pepper", age="", role="Con vẹt của bà, nhại lại thành ngữ", ref=None,
+         look="a lively African grey parrot with soft grey feathers, a bright red tail, pale yellow eyes and a black curved beak, perched upright on a wooden stand, head tilted cheekily", voice="a squawky comic parrot voice"),
+    dict(id="clover", name="Clover", age="", role="Ngựa lùn của nông trại, cho các câu về ngựa", ref=None,
+         look="a small stocky chestnut pony with a shaggy cream mane falling over its eyes, a white blaze down its nose, short legs and a worn leather halter, standing side on and looking at the camera", voice=""),
+    # văn phòng, báo chí, chợ: đây là các bối cảnh gặp nhiều nhất khi rà 996 thành ngữ (đồng nghiệp 185, người bán 59, báo chí, chính quyền 59)
+    dict(id="nina", name="Nina", age="29", role="Đồng nghiệp của Claire, làm kế toán, hay lo xa", ref=None,
+         look="a petite British woman of twenty-nine with a neat dark-blonde bun, a pencil tucked behind her ear, large clear-framed round glasses, a mint green blouse under a soft grey cardigan, holding a desk calculator, a worried little smile",
+         voice="a careful slightly anxious British woman"),
+    dict(id="marcus", name="Marcus", age="36", role="Đồng nghiệp ở công ty, lo máy móc, thong thả", ref=None,
+         look="a relaxed Black British man of thirty-six with a shaved head and a short full beard, an olive knitted polo shirt, rust chinos, a plain lanyard and a large plain red coffee mug in his hand, easy half smile",
+         voice="a laid-back low-voiced British man"),
+    dict(id="penny", name="Penny", age="33", role="Phóng viên địa phương, hỏi dồn", ref=None,
+         look="a quick British reporter woman of thirty-three with a sharp auburn bob, bright green eyes, a long beige trench coat over a black turtleneck, a hand microphone in one hand and a small notepad in the other",
+         voice="a rapid eager British woman reporter"),
+    dict(id="hobbs", name="Mr. Hobbs", age="58", role="Chủ sạp rau quả ở chợ, hay mặc cả", ref=None,
+         look="a short round British greengrocer of fifty-eight with thinning grey hair, a huge grey walrus moustache, ruddy cheeks, a green and white striped apron over a rolled-up cream shirt, holding a wooden crate of vegetables",
+         voice="a booming cheerful British market trader"),
 ]
 BY_KEY = {"nv_" + c["id"]: c for c in SERIES}
 # Đề cho chân dung lấy từ khung phim: sửa ảnh (giữ nguyên mặt, dáng) thay vì dựng theo ảnh mẫu (bản đầu của ông ra dáng búp bê, lệch với phim).
