@@ -11,6 +11,10 @@ BEN = "a hearty good-natured British man around forty"
 LEO = "an eager young British man, quick slightly nervous voice"
 NINA = "a careful slightly anxious British woman"
 HARPER = "a calm authoritative older British woman"
+JUNE = "a sweet elderly British grandmother, soft warm voice"
+IVY = "a confident British girl of eleven, crisp clear voice"
+DALTON = "a gentle British man in his forties, soft deep voice"
+GRACE = "a firm friendly British policewoman, steady voice"
 FRAMES = ("den", "F", "T", "P")
 
 
@@ -139,6 +143,66 @@ LESSON_FILMS = {
         S(["ben", "alfie", "biscuit"], None, "in the family kitchen covered in white flour, pots on the floor, the tiny boy in the dinosaur onesie sits happily with a pot on his head, the dog has floury paws, the ginger-bearded man stands in the doorway with his mouth open",
           "the tiny boy bangs a pot with a spoon and flour puffs into the air as the man comes in", BEN, "Ten minutes alone, and the kitchen is at sixes and sevens!", "Mới mười phút mà bếp đã rối tung!",
           "the dog sneezes out a cloud of flour"),
+    ]),
+    "bai003a": dict(idiom="copycat", literal="Con mèo sao chép", vi="Người hay bắt chước", en="someone who copies what others do, say, or wear", hl="copycat",
+        shots=[
+        S(["rosie", "june", "marmalade"], None, "in a sunny English cottage garden full of flowers, the small round grandmother tips a green watering can over the roses, and right beside her the plump ginger cat stands upright on its hind legs in exactly the same pose, tipping its own tiny green watering can; the little girl watches, delighted",
+          "the grandmother tilts her watering can and the cat tilts its tiny can in exactly the same way", ROSIE, "Grandma, why is the cat doing everything you do?", "Bà ơi, sao con mèo cứ làm y hệt bà thế?",
+          "the grandmother puts one hand on her hip and the cat does the same"),
+        S(["rosie", "tilly"], None, "at two wooden school desks side by side in a bright classroom, the little girl draws a big red flower, and the girl with the high white-blonde ponytail leans over, peeking, drawing exactly the same red flower on her own paper",
+          "the girl with the ponytail peeks sideways and copies each line onto her own paper", ROSIE, "She does exactly the same things that I do.", "Bạn ấy làm y hệt những gì cháu làm.",
+          "the girl with the ponytail quickly looks away and hides her paper"),
+        S([], "F", "the same classroom: the little girl holds up the two identical flower drawings side by side and gives the girl with the ponytail a teasing look, who grins sheepishly",
+          "the little girl lifts both drawings and compares them", ROSIE, "Tilly, you are such a copycat!", "Tilly, cậu đúng là đồ bắt chước!",
+          "both girls burst out giggling"),
+        S(["ben", "alfie"], None, "in a cosy living room, the ginger-bearded man sits in an armchair with his legs crossed reading a newspaper, and on a tiny stool beside him the tiny boy in the green dinosaur onesie sits with his little legs crossed in the same way, holding a picture book upside down",
+          "the man turns a page and crosses his legs the other way, and the tiny boy does the same", BEN, "Oh look, I have got a little copycat!", "Ồ nhìn này, bố có một anh bạn bắt chước tí hon!",
+          "the tiny boy copies the man's smile and they both nod"),
+    ]),
+    "bai003b": dict(idiom="eager beaver", literal="Con hải ly hăng hái", vi="Người siêng năng, hăng hái quá mức", en="a person who works with great enthusiasm, sometimes more than necessary", hl="eager beaver",
+        shots=[
+        S(["leo"], None, "in a bright office, a cheerful brown beaver wearing a small tie sits at the desk, stamping papers at great speed and building a tall neat tower out of finished folders; the tall lanky young man stands beside the desk with his bag still on his shoulder, amazed",
+          "the beaver stamps paper after paper and slaps another folder on top of the tall tower", LEO, "Why is there a beaver doing all my work?", "Sao lại có con hải ly làm hết việc của tôi thế này?",
+          "the beaver salutes him with its flat tail and grabs another pile"),
+        S(["harper", "leo"], None, "in the same kind of bright office very early in the morning with a pink sunrise in the window, the tall older woman with a silver bun walks in holding a coffee cup, and the tall lanky young man is already at his desk surrounded by neat finished piles, smiling brightly",
+          "the older woman stops in surprise while the young man happily finishes one more page", HARPER, "He starts early and works harder than anyone.", "Cậu ấy đến sớm và làm chăm hơn bất cứ ai.",
+          "the young man proudly holds up the finished stack"),
+        S([], "F", "the same early morning office: the tall older woman stands beside the desk and smiles at the tall lanky young man, who looks up eagerly with a pencil already in his hand",
+          "the older woman sets down her cup and looks at the finished piles", HARPER, "You are a real eager beaver, Leo.", "Cậu đúng là người hăng hái đấy, Leo.",
+          "the young man beams and immediately asks for more folders with an open hand"),
+        S(["dalton", "tilly", "rosie"], None, "in a bright classroom, the girl with the high white-blonde ponytail has jumped half out of her seat with her hand stretched as high as she can, the little girl sits calmly beside her, and the tall teacher with the greying beard stands at the front with his mouth just opening",
+          "the girl with the ponytail shoots her hand up and bounces on her toes before the teacher can finish", DALTON, "I have not asked yet, you eager beaver!", "Thầy đã hỏi đâu, cô bé hăng hái!",
+          "the girl slowly lowers her hand and the class smiles"),
+    ]),
+    "bai003c": dict(idiom="a wolf in sheep's clothing", literal="Sói đội lốt cừu", vi="Kẻ giả hiền", en="someone who seems friendly or harmless but is actually dangerous", hl="wolf in sheep's clothing",
+        shots=[
+        S(["rosie", "joe"], None, "in a green sunny meadow with a few woolly sheep, one comical grey wolf stands among them wearing a fluffy white sheep costume with a hood and a zip, its grey snout and bushy grey tail clearly sticking out; the little girl and the big farmer in the straw hat peer at it over a wooden fence",
+          "the wolf in the fluffy costume tries to chew grass like the sheep and its grey tail swishes out", ROSIE, "Farmer Joe, is that a wolf in a sheep's coat?", "Bác Joe ơi, có phải con sói đang mặc áo cừu không?",
+          "the wolf gives an innocent smile and pulls its hood straight"),
+        S(["june", "grace"], None, "at the open front door of a cottage, a smiling travelling salesman with slick hair, a thin moustache and a pale yellow suit offers the small round grandmother a shiny bottle with one hand while hiding a big empty money sack behind his back; the policewoman watches from the garden gate",
+          "the salesman bows and smiles sweetly while the sack behind his back sways", GRACE, "He seems very kind, but he wants to cheat her.", "Ông ta có vẻ tử tế, nhưng đang định lừa bà ấy.",
+          "the policewoman narrows her eyes and opens the garden gate"),
+        S([], "F", "the same cottage doorway: the policewoman now stands between the grandmother and the salesman in the pale yellow suit, pointing at the empty sack, and the salesman looks caught and nervous",
+          "the policewoman steps in and points at the sack behind the salesman", GRACE, "Careful! He is a wolf in sheep's clothing.", "Cẩn thận! Hắn là sói đội lốt cừu đấy.",
+          "the salesman drops the sack and gives a weak smile"),
+        S(["claire", "marmalade"], None, "in a cosy living room, the plump ginger cat sits looking very sweet and innocent beside a round glass fish bowl with one orange fish, one paw creeping towards the water, and the woman with the chestnut ponytail stands behind with folded arms",
+          "the cat purrs with closed eyes while its paw slowly creeps towards the fish bowl", CLAIRE, "That sweet cat is a wolf in sheep's clothing.", "Cô mèo ngoan hiền kia là sói đội lốt cừu đấy.",
+          "the cat quickly pulls back its paw and looks innocent"),
+    ]),
+    "bai003d": dict(idiom="the bee's knees", literal="Đầu gối của con ong", vi="Đỉnh nhất, tuyệt vời nhất", en="an outstanding person or thing; the very best", hl="the bee's knees",
+        shots=[
+        S(["rosie", "june"], None, "in a sunny flower garden, one big friendly cartoon bumblebee as large as a puppy stands on a garden table and proudly shows off its two round knees, which wear sparkling golden knee pads; the little girl and the small round grandmother lean close to look",
+          "the bee strikes a proud pose and bends one sparkling knee, then the other", ROSIE, "Grandma, why is that bee showing off its knees?", "Bà ơi, sao con ong kia cứ khoe đầu gối thế?",
+          "the bee takes a little bow and the grandmother claps"),
+        S(["rosie", "june"], None, "at a wooden table in a warm cottage kitchen, the little girl takes a big bite of a tall strawberry cream cake, her eyes wide with joy, and the small round grandmother in her apron watches hopefully",
+          "the little girl lifts a forkful of the strawberry cake and tastes it", ROSIE, "This is the best cake I have ever eaten!", "Đây là chiếc bánh ngon nhất cháu từng ăn!",
+          "the grandmother blushes with pride"),
+        S([], "F", "the same warm kitchen: the little girl, with a dab of cream on her nose, hugs the small round grandmother beside the strawberry cake",
+          "the little girl jumps down from her chair and hugs her grandmother", ROSIE, "Grandma, your cake is the bee's knees!", "Bà ơi, bánh của bà là số một!",
+          "the grandmother laughs and wipes the cream off the girl's nose"),
+        S(["jasper", "ivy"], None, "in a hallway, the lanky teenage boy with the long dark fringe admires himself in a tall mirror, wearing sunglasses and holding a tiny plastic trophy high, while the girl with two auburn braids watches from the doorway, unimpressed",
+          "the teenage boy poses with the tiny trophy and winks at himself in the mirror", IVY, "Jasper thinks he is the bee's knees today.", "Hôm nay anh Jasper tưởng mình là số một đấy.",
+          "the boy nearly drops the trophy and the girl rolls her eyes"),
     ]),
 }
 
