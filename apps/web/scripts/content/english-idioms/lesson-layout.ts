@@ -5,9 +5,9 @@
  *       --video-title "Video mở bài: 4 thành ngữ về món ăn" --seconds 27 --backup <thư mục> [--dry-run]
  *
  * 1. Video đầu bài → video mở bài (4 thành ngữ, không giải nghĩa). Tệp cũ vẫn nằm trong kho.
- * 2. Mục «Đoán trước»: thêm đoán nhanh (nối 4 thành ngữ với 4 nghĩa, không chấm). Mục «Ôn nhanh»: mời xem lại video mở bài.
+ * 2. Mục «Đoán trước»: đoán nhanh nối 4 thành ngữ với 4 nghĩa, bấm được (data-match), không tính điểm. Mục «Ôn nhanh»: mời xem lại video mở bài.
  * 3. Bài luyện tập mới: 4 câu đúng/sai đổi thành 4 câu nhìn tranh. Bài cũ chỉ ẨN (giữ lượt làm), không xoá.
- * Chạy lại được: chỉ thay video (khi đã chọn khuôn khác); phần chữ và bài tập đã có thì bỏ qua.
+ * Chạy lại được: chỉ thay video (khi đã chọn khuôn khác; bỏ --video thì giữ video cũ); phần chữ và bài tập đã đúng thì bỏ qua.
  * Nội dung trước khi sửa được chép ra <backup>/<bài>-<giờ>.json.
  */
 import { randomBytes } from "node:crypto";
@@ -25,7 +25,7 @@ function arg(name: string): string | undefined {
 const P = 'style="margin:.7rem 0;font-size:1.25rem;line-height:1.8"';
 const LIST = 'style="margin:.7rem 0;padding-left:1.6rem;font-size:1.25rem;line-height:1.8"';
 const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-const GUESS = "Đoán nhanh:", REWATCH = "Xem lại video mở bài";
+const GUESS = "Đoán nhanh:", REWATCH = "Xem lại video mở bài", MATCH = 'data-match="1"';
 
 function must(value: string, re: RegExp, to: string, what: string): string {
   if (!re.test(value)) throw new Error(`không tìm thấy ${what}`);
@@ -36,7 +36,7 @@ async function main() {
   const prefix = arg("lesson"), video = arg("video"), vtt = arg("vtt"), title = arg("video-title"), backupDir = arg("backup");
   const seconds = Number(arg("seconds"));
   const dryRun = process.argv.includes("--dry-run");
-  if (!prefix || !video || !vtt || !title || !backupDir || !seconds) throw new Error("thiếu tham số, xem đầu tệp");
+  if (!prefix || !backupDir || (video && (!vtt || !title || !seconds))) throw new Error("thiếu tham số, xem đầu tệp");
 
   const lesson = await prisma.lesson.findFirstOrThrow({
     where: { title: { startsWith: prefix }, module: { course: { slug: "english-idioms" } } },
@@ -84,31 +84,38 @@ async function main() {
   }
 
   // 1. video mở bài
-  const payload = { url: await upload(video, "video", "video/mp4"), title, transcriptUrl: await upload(vtt, "transcript", "text/vtt"), captionLang: "en", durationSec: Math.round(seconds) };
-  console.log(`  video: ${(videos[0]!.payload as { url: string }).url}\n      → ${payload.url}`);
-  if (!dryRun) await updateContentItem(owner.userId, videos[0]!.id, { payload });
+  if (video) {
+    const payload = { url: await upload(video, "video", "video/mp4"), title, transcriptUrl: await upload(vtt!, "transcript", "text/vtt"), captionLang: "en", durationSec: Math.round(seconds) };
+    console.log(`  video: ${(videos[0]!.payload as { url: string }).url}\n      → ${payload.url}`);
+    if (!dryRun) await updateContentItem(owner.userId, videos[0]!.id, { payload });
+  } else console.log("  video: giữ nguyên");
 
   // 2. chữ trong bài
-  if (!main_.includes(GUESS)) {
+  if (!main_.includes(MATCH)) {
     const order = [1, 3, 0, 2]; // nghĩa A, B, C, D lấy của thành ngữ thứ mấy — không chữ nào trùng chỗ
+    const list = (kind: "items" | "choices", ks: number[], text: (k: number) => string) =>
+      `<ol ${kind === "choices" ? 'type="A" ' : ""}data-match-${kind}="1" ${LIST.replace("padding-left", `list-style:${kind === "choices" ? "upper-alpha" : "decimal"};padding-left`)}>${ks.map((k) => `<li data-key="m${k + 1}">${text(k)}</li>`).join("")}</ol>`;
+    // Khối nối từ bấm được (lib/lessonMatch.ts); không chạy script thì vẫn là hai danh sách 1–4 và A–D.
     const guess =
       `<p ${P}>Bài này lấy đồ ăn để nói về con người. Xem video mở bài ở đầu trang: bốn hình, bốn cụm từ, chưa có lời giải.</p>` +
-      `<p ${P}><strong>${GUESS}</strong> nối mỗi cụm (1–4) với một nghĩa (A–D). Ghi lựa chọn của bạn ra giấy trước khi đọc tiếp.</p>` +
-      `<ol ${LIST.replace("padding-left", "list-style:decimal;padding-left")}>${idioms.map((i) => `<li><strong>${i.name}</strong></li>`).join("")}</ol>` +
-      `<ol type="A" ${LIST.replace("padding-left", "list-style:upper-alpha;padding-left")}>${order.map((k) => `<li>${idioms[k]!.meaning}</li>`).join("")}</ol>` +
+      `<p ${P}><strong>${GUESS}</strong> nối mỗi cụm với một nghĩa rồi bấm Kiểm tra.</p>` +
+      `<div ${MATCH}>${list("items", [0, 1, 2, 3], (k) => `<strong>${idioms[k]!.name}</strong>`)}${list("choices", order, (k) => idioms[k]!.meaning)}</div>` +
       `<p ${P}>Chưa cần đúng — đoán sai rồi mới thấy đáp án thường nhớ lâu hơn là đọc thẳng.</p>`;
     // thay phần giữa tiêu đề «Đoán trước» và tiêu đề «Bốn thành ngữ»
     const start = main_.indexOf("</h2>", main_.indexOf('id="muc-doan-truoc-1-phut"')) + 5;
     const end = main_.indexOf('<h2 id="muc-bon-thanh-ngu"');
     if (start < 5 || end < start) throw new Error("không thấy mục «Đoán trước»");
     let next = main_.slice(0, start) + guess + main_.slice(end);
-    const rewatch = `<p ${P}><strong>${REWATCH}</strong> ở đầu trang: mỗi khi một hình hiện lên, tự nói nghĩa và một câu có cụm đó, rồi so với bảng trên và với lựa chọn bạn đã ghi lúc đầu.</p>`;
-    next = must(next, /<h2 id="muc-noi-thu-viet-thu"/, `${rewatch}<h2 id="muc-noi-thu-viet-thu"`, "mục «Nói thử, viết thử»");
-    const intro = must(html(head.id), /Phân biệt câu dùng đúng và dùng sai từng thành ngữ\./, "Nhìn tranh và gọi đúng thành ngữ.", "mục tiêu thứ ba");
-    console.log("  chữ: thêm đoán nhanh, xem lại video mở bài, sửa mục tiêu thứ ba");
-    if (!dryRun) {
-      await updateContentItem(owner.userId, body.id, { payload: { ...(body.payload as object), html: next } });
-      await updateContentItem(owner.userId, head.id, { payload: { ...(head.payload as object), html: intro } });
+    const rewatch = `<p ${P}><strong>${REWATCH}</strong> ở đầu trang: mỗi khi một hình hiện lên, tự nói nghĩa và một câu có cụm đó, rồi so với bảng trên và với lần đoán lúc đầu.</p>`;
+    next = next.includes(REWATCH)
+      ? next.replace("so với bảng trên và với lựa chọn bạn đã ghi lúc đầu", "so với bảng trên và với lần đoán lúc đầu")
+      : must(next, /<h2 id="muc-noi-thu-viet-thu"/, `${rewatch}<h2 id="muc-noi-thu-viet-thu"`, "mục «Nói thử, viết thử»");
+    console.log("  chữ: đoán nhanh nối từ bấm được, xem lại video mở bài");
+    if (!dryRun) await updateContentItem(owner.userId, body.id, { payload: { ...(body.payload as object), html: next } });
+    const goal = /Phân biệt câu dùng đúng và dùng sai từng thành ngữ\./;
+    if (goal.test(html(head.id))) {
+      console.log("  chữ: sửa mục tiêu thứ ba");
+      if (!dryRun) await updateContentItem(owner.userId, head.id, { payload: { ...(head.payload as object), html: html(head.id).replace(goal, "Nhìn tranh và gọi đúng thành ngữ.") } });
     }
   } else console.log("  chữ: đã đổi từ trước");
 
