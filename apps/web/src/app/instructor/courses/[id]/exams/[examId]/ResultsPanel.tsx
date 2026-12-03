@@ -1,5 +1,6 @@
 "use client";
 
+import { formatScore } from "@/lib/formatScore";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BarChart2, ChevronDown, Download, PenLine, Search, Users } from "lucide-react";
@@ -435,7 +436,7 @@ function ScoreText({ r, totalPoints }: { r: ExamResultRow; totalPoints: number }
   if (r.score == null) return <span className="text-faint">—</span>;
   return (
     <div className="font-medium tabular-nums">
-      {r.score}/{totalPoints}
+      {formatScore(r.score)}/{formatScore(totalPoints)}
       {r.scorePct != null && (
         <span className="ml-1.5 font-normal text-faint">{formatPct(r.scorePct)}</span>
       )}
@@ -488,7 +489,7 @@ function EssayCell({
   return (
     <>
       <div className="font-medium tabular-nums">
-        {b.essayScore}/{b.essayMax}
+        {formatScore(b.essayScore)}/{formatScore(b.essayMax)}
         <span className="ml-1 text-[11px] font-normal text-faint">điểm</span>
       </div>
       <Link href={base} className="text-xs font-medium text-blue-600 hover:underline">

@@ -1,4 +1,5 @@
 import { prisma, type PrismaClient } from "@feedbackme/db";
+import { cleanScore, cleanScoreOrNull } from "./score-round";
 import { assertCanEditExam } from "../courses/authz";
 import { ExamError } from "./types";
 import { describeWeights, loadScoringPlan } from "./weighted-score";
@@ -156,12 +157,12 @@ export async function listExamResults(
   if (!exam) throw new ExamError("exam_not_found");
   await assertCanEditExam(actorUserId, exam, db);
 
-  const totalPoints = exam.questions.reduce((s, q) => s + q.points, 0);
+  const totalPoints = cleanScore(exam.questions.reduce((s, q) => s + q.points, 0));
   const isManual = (type: string) => type === "essay" || type === "short_answer";
   const manualQs = exam.questions.filter((q) => isManual(q.type));
   const objectiveQs = exam.questions.filter((q) => !isManual(q.type));
   const questionById = new Map(exam.questions.map((q) => [q.id, q]));
-  const essayMax = manualQs.reduce((s, q) => s + q.points, 0);
+  const essayMax = cleanScore(manualQs.reduce((s, q) => s + q.points, 0));
 
   const rooms = await db.examRoom.findMany({
     where: { session: { examId } },
@@ -242,7 +243,7 @@ export async function listExamResults(
       null,
     tabSwitchCount: a._count.incidents,
     status: attemptResultStatus(a.status),
-    score: a.score,
+    score: cleanScoreOrNull(a.score),
     scorePct: a.scorePct,
     submittedAt: a.submittedAt?.toISOString() ?? null,
     // Cột trên bài làm là nguồn chính; rơi về đường thí sinh cho bài làm cũ.
@@ -274,12 +275,12 @@ export async function listExamResults(
             essayPending: a.answers.filter(
               (x) => x.needsGrading && isManual(questionById.get(x.questionId)?.type ?? ""),
             ).length,
-            essayScore: a.answers.reduce(
-              (sum, x) =>
-                isManual(questionById.get(x.questionId)?.type ?? "")
-                  ? sum + (x.manualScore ?? 0)
-                  : sum,
-              0,
+            essayScore: cleanScore(
+              a.answers.reduce(
+                (sum, x) =>
+                  isManual(questionById.get(x.questionId)?.type ?? "") ? sum + (x.manualScore ?? 0) : sum,
+                0,
+              ),
             ),
             essayMax,
             firstPendingQuestionId:

@@ -9,6 +9,7 @@ import {
   createExam,
   createExamQuestion,
   gradeManualExamAnswer,
+  listExamResults,
   listPendingExamGrades,
   publishExam,
   saveAnswer,
@@ -291,5 +292,26 @@ describe("regrade (A7.6.3)", () => {
     });
     expect(regrade).not.toBeNull();
     expect((regrade!.payload as { newScore: number }).newScore).toBe(9);
+  });
+});
+
+describe("tổng điểm không mang đuôi số lẻ của phép cộng dấu phẩy động", () => {
+  it("chấm tay: 0,7 + 0,1 lưu thành 0,8 chứ không phải 0,7999999999999999", async () => {
+    const a = await setupWithEssay("float-write");
+    await prisma.examAnswer.updateMany({
+      where: { attemptId: a.attemptId, questionId: a.mcqQuestionId },
+      data: { autoScore: 0.7 },
+    });
+    await gradeManualExamAnswer(a.ownerId, a.essayAnswerId, { manualScore: 0.1 });
+    const attempt = await prisma.examAttempt.findUniqueOrThrow({ where: { id: a.attemptId } });
+    expect(attempt.score).toBe(0.8);
+  });
+
+  it("bảng kết quả: bài cũ đã lưu đuôi số lẻ vẫn hiện gọn", async () => {
+    const a = await setupWithEssay("float-read");
+    await gradeManualExamAnswer(a.ownerId, a.essayAnswerId, { manualScore: 1.1 });
+    await prisma.examAttempt.update({ where: { id: a.attemptId }, data: { score: 6.800000000000001 } });
+    const results = await listExamResults(a.ownerId, a.examId);
+    expect(results.rows.find((r) => r.attemptId === a.attemptId)?.score).toBe(6.8);
   });
 });

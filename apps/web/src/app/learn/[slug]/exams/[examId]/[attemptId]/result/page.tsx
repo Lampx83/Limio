@@ -1,3 +1,4 @@
+import { formatScore } from "@/lib/formatScore";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getExamAttemptResult, getExamAttemptReview, getMockAttemptResult } from "@feedbackme/core-lms";
@@ -53,7 +54,7 @@ export default async function ExamResultPage({
             {pct !== null ? `${pct.toFixed(1)}%` : "—"}
           </div>
           <div className="mt-2 text-sm text-faint">
-            {result.score} / {result.totalPoints} điểm
+            {result.score === null ? "—" : formatScore(result.score)} / {formatScore(result.totalPoints)} điểm
           </div>
           {result.weightsNote && (
             <div className="mt-1 text-xs text-faint">Điểm % tính theo trọng số: {result.weightsNote}</div>

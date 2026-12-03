@@ -1,4 +1,5 @@
 import { prisma, type PrismaClient } from "@feedbackme/db";
+import { cleanScore, cleanScoreOrNull } from "./score-round";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { emitEvent } from "../learning/events";
 import { gradeExamAnswer, type GradeResult } from "./grading";
@@ -170,7 +171,7 @@ async function applyAutoGrading(
       }
     }
   });
-  return { autoScore, allGraded, scoreOf };
+  return { autoScore: cleanScore(autoScore), allGraded, scoreOf };
 }
 
 export interface ExamSubmitResult {
@@ -409,6 +410,7 @@ export async function regradeExamAttempts(
         }
       }
 
+      scoreSum = cleanScore(scoreSum);
       const scorePct = scorePctFor(plan, scoreOf, scoreSum);
       const nextStatus = allGraded
         ? "graded"
@@ -428,7 +430,7 @@ export async function regradeExamAttempts(
     });
 
     answersChanged += autoAnswersChanged;
-    if (autoAnswersChanged > 0 || attempt.score !== scoreSum) {
+    if (autoAnswersChanged > 0 || cleanScoreOrNull(attempt.score) !== scoreSum) {
       attemptsChanged++;
       await emitEvent(
         attempt.userId,
@@ -788,7 +790,7 @@ export async function getExamAttemptResult(
     examId: attempt.examId,
     examTitle: attempt.exam.title,
     status: attempt.status,
-    score: isFinal ? attempt.score : null,
+    score: isFinal ? cleanScoreOrNull(attempt.score) : null,
     scorePct: isFinal ? attempt.scorePct : null,
     totalPoints: plan.totalPoints,
     weightsNote: describeWeights(plan),
@@ -897,7 +899,7 @@ export async function getExamAttemptReview(
         answer: ans
           ? {
               answerJson: ans.answerJson,
-              score: awarded,
+              score: cleanScoreOrNull(awarded),
               needsGrading: ans.needsGrading,
               comment: ans.comment,
             }
