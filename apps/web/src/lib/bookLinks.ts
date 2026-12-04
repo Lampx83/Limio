@@ -15,7 +15,7 @@ const LINKS: Record<string, string> = {
   ei1b: `${LESSON1}#muc-2-the-apple-of-one-s-eye`,
   ei1c: `${LESSON1}#muc-3-big-cheese`,
   ei1d: `${LESSON1}#muc-4-couch-potato`,
-  ei1q: `${LESSON1}?tab=tasks`,
+  ei1q: `${LESSON1}?tab=tasks#bai-tap`,
 };
 
 export const BOOK_CODES = Object.keys(LINKS);

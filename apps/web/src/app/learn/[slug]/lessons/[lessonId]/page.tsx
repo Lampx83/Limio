@@ -65,6 +65,7 @@ import { dialogueTracksOf } from "@/lib/dialogueTracks";
 import { practicePurposeOf } from "@/lib/practicePurpose";
 import StatementTab from "@/components/lesson/StatementTab";
 import LessonRichText from "@/components/lesson/LessonRichText";
+import LessonHashJump from "@/components/lesson/LessonHashJump";
 import TheoryCard from "@/components/lesson/TheoryCard";
 import { arrangeTabs, dropExerciseBanner, dropRepeatedBannerTitle, exerciseLabels, markLabelBold, mergeTabsByLabel, splitLessonSections } from "@/lib/lessonSections";
 import { splitEmbedByExercise, splitEmbedByPassage } from "@/lib/practiceExerciseSplit";
@@ -1389,6 +1390,8 @@ export default async function LessonPage({
         vào là làm hỏng chính con số ta định dùng.
       */}
       {enrollment && !stageMode && !previewMode && <LessonEngagementTracker lessonId={lesson.id} />}
+
+      {!stageMode && <LessonHashJump key={lesson.id} />}
 
       {/* Bài học là trang dài nhất hệ thống có. Xếp tiếp vào cột nút nổi bên
           phải; ẩn khi đang chiếu, vì lúc đó cả lớp nhìn vào màn hình. */}
