@@ -3,7 +3,7 @@
 
   python3 build_part2.py --out manifest-part2.json [--lessons qwen/lessons_qwen.json] [--from 51 --to 250]
 
-Chặng 11+ (5 bài + 1 bài Ôn tập), cứ 50 bài (10 chặng) có một bài Kiểm tra làm chủ riêng.
+Phần 11+ (5 bài + 1 bài Ôn tập), cứ 50 bài (10 phần) có một bài Kiểm tra làm chủ riêng.
 Bài Ôn tập vẫn lấy câu từ các bài trước (kể cả phần 1) để ôn cách quãng.
 """
 import json, os, random, sys
@@ -50,7 +50,7 @@ def block_exam(lessons, no):
         f"{len(qs)} câu rải đều các bài {a}–{b}: {len(lessons)} câu chọn nghĩa của thành ngữ (mỗi bài một câu), "
         f"{len(lessons)//5} câu đúng/sai về cách dùng và {len(lessons)//5} câu điền phần còn thiếu của thành ngữ.",
         "## Mức làm chủ",
-        "| Điểm | Nhận xét |\n| --- | --- |\n| 90% trở lên | Làm chủ: nhận ra, nhớ nguyên dạng và dùng đúng. |\n| 80–89% | Vững: ôn lại những bài có câu sai rồi làm lại. |\n| Dưới 80% | Quay lại bài Ôn tập của chặng yếu nhất, làm lại, rồi thi lần nữa. |",
+        "| Điểm | Nhận xét |\n| --- | --- |\n| 90% trở lên | Làm chủ: nhận ra, nhớ nguyên dạng và dùng đúng. |\n| 80–89% | Vững: ôn lại những bài có câu sai rồi làm lại. |\n| Dưới 80% | Quay lại bài Ôn tập của phần yếu nhất, làm lại, rồi thi lần nữa. |",
     ])
     return dict(
         title=f"Kiểm tra làm chủ · bài {a}–{b}",
@@ -80,15 +80,15 @@ def build(lessons_path, lo=51, hi=250):
         group = [part2[n] for n in range(start, start + 5) if n in part2]
         if not group:
             continue
-        c = (start - 1) // 5 + 1  # số chặng toàn khoá
+        c = (start - 1) // 5 + 1  # số phần toàn khoá
         lessons = [B.topic_lesson(les) for les in group]
         if len(group) == 5:
             lessons.append(B.review_lesson(c, group, by_n))
         names = ", ".join(l["topic"] for l in group)
-        modules.append(dict(title=f"Chặng {c} · {names}", description=f"Bài {group[0]['n']}–{group[-1]['n']} · {4*len(group)} thành ngữ.", lessons=lessons))
+        modules.append(dict(title=f"{names}", description=f"Bài {group[0]['n']}–{group[-1]['n']} · {4*len(group)} thành ngữ.", lessons=lessons))
         exam_group += group
         if len(exam_group) == 50:
-            modules[-1]["lessons"].append(block_exam(exam_group, exam_group[0]["n"]))  # cuối chặng cuối của block, không module riêng
+            modules[-1]["lessons"].append(block_exam(exam_group, exam_group[0]["n"]))  # cuối phần cuối của block, không module riêng
             exam_group = []
     return dict(modules=modules), len(part2)
 

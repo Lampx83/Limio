@@ -1,0 +1,41 @@
+"""Chạy: python3 -m unittest test_loi (trong thư mục film). Số liệu mốc giờ lấy từ clip Bài 1 do Whisper nghe được (04/12/2026)."""
+import unittest
+
+from loi import window
+
+
+def words(*items):
+    return [(w, a, b) for w, a, b in items]
+
+
+class WindowTest(unittest.TestCase):
+    def test_stray_word_after_the_line_is_muted_and_excluded(self):
+        heard = words(("Look!", 1.34, 1.94), ("Biscuit", 2.58, 3.18), ("is", 3.18, 3.30), ("a", 3.30, 3.42),
+                      ("smart", 3.42, 3.72), ("cookie", 3.72, 4.02), ("too!", 4.02, 4.42), ("Clear!", 4.70, 5.24))
+        w = window(heard, "Look! Biscuit is a smart cookie too!")
+        self.assertEqual((w.start, w.end), (1.34, 4.42))
+        self.assertEqual(w.mute, [(4.58, 5.49)])
+        self.assertTrue(w.ok)
+
+    def test_mute_never_reaches_back_into_the_line(self):
+        heard = words(("big", 3.04, 3.34), ("cheese", 3.34, 3.76), ("now!", 3.76, 4.10), ("Clear!", 4.14, 4.50))
+        w = window(heard, "big cheese now!")
+        self.assertEqual(w.mute[0][0], 4.13)
+
+    def test_spelling_variants_still_match(self):
+        heard = words(("Miss", 2.34, 2.6), ("Harper", 2.6, 3.0), ("is", 3.0, 3.1), ("here.", 5.0, 5.48))
+        w = window(heard, "Ms. Harper is here.")
+        self.assertEqual((w.start, w.end, w.mute, w.ok), (2.34, 5.48, [], True))
+
+    def test_when_the_last_word_is_not_heard_nothing_is_muted(self):
+        heard = words(("What", 1.0, 1.3), ("a", 1.3, 1.4), ("smart", 1.4, 1.8), ("rookie", 1.8, 2.4))
+        w = window(heard, "What a smart cookie")
+        self.assertEqual((w.start, w.end, w.mute, w.ok), (1.0, 2.4, [], False))
+
+    def test_silent_clip_is_reported(self):
+        w = window([], "Hello there")
+        self.assertFalse(w.ok)
+
+
+if __name__ == "__main__":
+    unittest.main()

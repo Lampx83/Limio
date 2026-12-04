@@ -1,5 +1,6 @@
-"""Video nhà Rosie bản «4 ảnh»: dùng khi clip LTX chưa vẽ xong. Mỗi cảnh là khung đầu của cảnh đó (khung-bai/<mã>-den|F|T|P.png), phóng rất chậm,
-kèm lời thoại đọc bằng giọng Vidgen; sau đó dựng bằng đúng khuôn rosie như bản phim. Khi đủ clip thì dựng bản phim và thay bằng lesson-layout.ts.
+"""Video nhà Rosie bản «4 ảnh»: dùng khi clip LTX chưa vẽ xong. Mỗi cảnh là khung đầu của cảnh đó (khung-bai/<mã>-den|F|T|P.png),
+zoom chậm, không rung (zoom.py), kèm lời thoại đọc bằng giọng Vidgen; sau đó dựng bằng đúng khuôn rosie như bản phim.
+Khi đủ clip thì dựng bản phim (loi.py) và thay bằng lesson-layout.ts.
 
 Chạy trên 232:
   python3 anh4.py bai001 l001anh [--only bai001a,bai001b]
@@ -16,7 +17,7 @@ from vidgen import call
 OUT = os.environ.get("FILM_OUT", os.path.expanduser("~/idiom-film/out"))
 TEMPLATES = os.environ.get("TEMPLATES", os.path.expanduser("~/idiom-templates"))
 VOICES = {lessons.ROSIE: "af_bella", lessons.GRANDPA: "bm_george", lessons.CLAIRE: "bf_emma", lessons.LEO: "am_michael", lessons.BEN: "am_adam"}
-LEAD, TAIL, FPS = 0.4, 1.2, 24
+LEAD, TAIL = 2.0, 1.0          # đúng nhịp phim.py, hình zoom suốt cảnh, không đứng khung chờ
 
 
 def say(path, text, voice):
@@ -35,12 +36,11 @@ def seconds(path):
     with wave.open(path) as w: return w.getnframes() / w.getframerate()
 
 
-def scene(image, voice, out):
-    length = LEAD + seconds(voice) + TAIL
-    n = int(round(length * FPS))
-    zoom = f"scale=2784:-2:flags=lanczos,zoompan=z='1+0.08*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1920x1038:fps={FPS},format=yuv420p"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", image, "-i", voice, "-filter_complex", f"[0:v]{zoom}[v];[1:a]aresample=48000,adelay={int(LEAD * 1000)}:all=1,apad[a]",
-                    "-map", "[v]", "-map", "[a]", "-t", f"{n / FPS:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "160k", out], check=True)
+def scene(image, voice, out, direction):
+    home = os.path.expanduser("~")
+    mounts = [x for d in ("idiom-film", "idiom-templates") for x in ("-v", f"{home}/{d}:{home}/{d}")]
+    subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", *mounts, "--entrypoint", "python3",
+                    "vidgen-lesson:2", os.path.join(HERE, "zoom.py"), image, voice, out, str(LEAD), str(TAIL), direction], check=True)
     return [LEAD, round(LEAD + seconds(voice), 3)]
 
 
@@ -66,7 +66,7 @@ def main():
             tag = hashlib.md5(f"{speaker}|{shot['en']}".encode()).hexdigest()[:8]          # đổi lời hay đổi giọng thì đọc lại
             voice = os.path.join(folder, f"loi-{i}-{tag}.wav")
             say(voice, shot["en"], speaker)
-            speech[str(i)] = scene(os.path.join(OUT, "khung-bai", f"{key}-{part}.png"), voice, os.path.join(folder, f"canh-{i}.mp4"))
+            speech[str(i)] = scene(os.path.join(OUT, "khung-bai", f"{key}-{part}.png"), voice, os.path.join(folder, f"canh-{i}.mp4"), "in" if i % 2 else "out")
         film["speech"] = speech
         json.dump(speech, open(old, "w"))
     json.dump(data, open(path, "w"), ensure_ascii=False, indent=1)

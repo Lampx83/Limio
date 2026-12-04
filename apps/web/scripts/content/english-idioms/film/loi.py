@@ -1,0 +1,81 @@
+"""Nghe lại lời thoại của clip LTX trước khi dựng Video nhà Rosie: lấy đúng mốc câu thoại (thay cho cách dò theo độ to),
+làm câm những chữ máy nói thêm sau câu (04/12/2026: 5/16 clip bài 1 đọc luôn chữ «Clear» trong câu lệnh vẽ), chép clip
+sang thư mục dựng và viết phim.json.
+
+Chạy trên 232, trong ảnh vidgen-lesson:2 (có faster_whisper và ffmpeg):
+  docker run --rm --network none --user $(id -u):$(id -g) -e HOME=/tmp -e HF_HUB_OFFLINE=1 \
+    -v ~/idiom-film:/film -v ~/idiom-templates:/templates -v ~/vidgen-render/voiceclone/hf:/hf:ro \
+    --entrypoint python3 vidgen-lesson:2 /film/code/film/loi.py bai001 rosie/l001 mobai/l001
+rồi dựng: cd ~/idiom-templates && sh run.sh rosie assets/rosie/l001 out-rosie
+"""
+import argparse, collections, difflib, json, os, re, shutil, subprocess, sys
+
+Window = collections.namedtuple("Window", "start end mute ok heard")
+SAME = {"ms": "miss", "mrs": "missus", "mr": "mister", "um": "um", "uh": "um", "okay": "ok"}
+
+
+def norm(word):
+    w = re.sub(r"[^a-z0-9']", "", word.lower())
+    return SAME.get(w, w)
+
+
+def window(words, line):
+    """words: [(chữ, đầu, cuối)] máy nghe được; line: câu trong kịch bản. Chỉ làm câm khi nghe đúng được chữ cuối câu."""
+    text = " ".join(w[0] for w in words)
+    if not words: return Window(0.0, 0.0, [], False, text)
+    script = [x for x in (norm(t) for t in line.split()) if x]
+    heard = [norm(w[0]) for w in words]
+    hits = [(b.a + k, b.b + k) for b in difflib.SequenceMatcher(a=script, b=heard, autojunk=False).get_matching_blocks() for k in range(b.size)]
+    tail = next((h for s, h in hits if s == len(script) - 1), None)
+    if tail is None: return Window(words[0][1], words[-1][2], [], False, text)
+    end = words[tail][2]
+    mute = []
+    if words[tail + 1:]:
+        first, last = words[tail + 1], words[-1]
+        start = first[1] - 0.12 if first[1] - end >= 0.15 else min(end + 0.03, first[1])   # chừa đuôi chữ cuối câu
+        mute = [(round(start, 2), round(last[2] + 0.25, 2))]
+    return Window(words[0][1], end, mute, len(hits) >= 0.8 * len(script), text)
+
+
+def main():
+    a = argparse.ArgumentParser(); a.add_argument("lesson"); a.add_argument("folder"); a.add_argument("names"); a.add_argument("--only")
+    o = a.parse_args()
+    here = os.path.dirname(os.path.abspath(__file__))
+    templates = os.environ.get("TEMPLATES", "/templates"); clips = os.path.join(os.environ.get("FILM_OUT", "/film/out"), "clips")
+    sys.path[:0] = [here, templates]
+    from lessons import LESSON_FILMS
+    import rosie
+    from faster_whisper import WhisperModel
+    rel = os.path.join("assets", o.folder)
+    path = os.path.join(templates, rel, "phim.json")
+    old = {f["key"]: f.get("speech") for f in json.load(open(path))["films"]} if os.path.exists(path) else {}
+    rosie.plan(o.lesson, rel, os.path.join("assets", o.names))
+    data = json.load(open(path))
+    wanted = o.only.split(",") if o.only else [f["key"] for f in data["films"]]
+    model = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=12, download_root="/hf/whisper", local_files_only=True)
+    doubts = []
+    for film in data["films"]:
+        key = film["key"]
+        if key not in wanted:
+            if old.get(key): film["speech"] = old[key]
+            continue
+        film["speech"] = {}
+        for i, shot in enumerate(LESSON_FILMS[key]["shots"], 1):
+            source = os.path.join(clips, f"{key}-c{i}.mp4"); target = os.path.join(templates, rel, key, f"canh-{i}.mp4")
+            segments, _ = model.transcribe(source, language="en", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+            w = window([(x.word.strip(), float(x.start), float(x.end)) for s in segments for x in s.words], shot["en"])
+            if w.mute:
+                chain = ",".join(f"volume=0:enable='between(t,{x},{y})'" for x, y in w.mute)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", source, "-c:v", "copy", "-af", chain, "-c:a", "aac", "-b:a", "192k", target + ".part.mp4"], check=True)
+                os.replace(target + ".part.mp4", target)
+            else:
+                shutil.copyfile(source, target)
+            if w.end > w.start: film["speech"][str(i)] = [round(w.start, 2), round(w.end, 2)]
+            if not w.ok: doubts.append(f"{key}-c{i}")
+            print(f"{key}-c{i} {'' if w.ok else 'CẦN NGHE LẠI '}{w.start:.2f}-{w.end:.2f} câm {w.mute} | {w.heard}", flush=True)
+    json.dump(data, open(path, "w"), ensure_ascii=False, indent=1)
+    print("XONG", ",".join(wanted), "| cần nghe lại:", ", ".join(doubts) or "không")
+
+
+if __name__ == "__main__":
+    main()

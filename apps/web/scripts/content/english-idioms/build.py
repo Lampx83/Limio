@@ -215,7 +215,7 @@ def topic_lesson(les):
 
 
 def review_lesson(c, group, by_n):
-    """c = số chặng (1..10); group = list các bài của chặng."""
+    """c = số phần (1..10); group = list các bài của phần."""
     rng = random.Random(7000 + c)
     flat = [(les, it) for les in group for it in les["idioms"]]
     qs = []
@@ -248,23 +248,23 @@ def review_lesson(c, group, by_n):
             rows.append(f"| {les['n']} · {les['topic']} | **{it['i']}** | {it['v']} |")
     body = "\n\n".join([
         "## Cách ôn bài này",
-        "Làm quiz **trước**, mở bảng tra sau. Quiz trộn thành ngữ của chặng này"
-        + (" với thành ngữ của các chặng trước (ôn cách quãng)" if c > 1 else "")
+        "Làm quiz **trước**, mở bảng tra sau. Quiz trộn thành ngữ của phần này"
+        + (" với thành ngữ của các phần trước (ôn cách quãng)" if c > 1 else "")
         + ", và có chấm độ tự tin — hãy chọn thật: đoán mò đúng khác với biết chắc.",
         "> [!meo] **Gặp câu sai thì sao?**\n> Mở lại bài có thành ngữ đó, đọc to phần Ví dụ, rồi tự đặt một câu của riêng bạn. Làm lại quiz sau một ngày.",
-        "## Bảng tra nhanh 20 thành ngữ của chặng",
+        "## Bảng tra nhanh 20 thành ngữ của phần",
         "\n".join(rows),
     ])
     return dict(
-        title=f"Ôn tập chặng {c}",
-        description=f"Ôn lại 20 thành ngữ của chặng {c}" + (" và xen kẽ thành ngữ các chặng trước." if c > 1 else "."),
+        title=f"Ôn tập {c}",
+        description=f"Ôn lại 20 thành ngữ của phần {c}" + (" và xen kẽ thành ngữ các phần trước." if c > 1 else "."),
         durationMin=25,
         objectives=[
-            f"Nhớ lại nghĩa của 20 thành ngữ ở chặng {c} mà không cần xem bài.",
+            f"Nhớ lại nghĩa của 20 thành ngữ ở phần {c} mà không cần xem bài.",
             "Phân biệt các thành ngữ dễ nhầm giữa các chủ đề khác nhau.",
-        ] + (["Giữ lại thành ngữ của các chặng trước nhờ ôn cách quãng."] if c > 1 else []),
+        ] + (["Giữ lại thành ngữ của các phần trước nhờ ôn cách quãng."] if c > 1 else []),
         body=body,
-        quiz=dict(title=f"Ôn tập chặng {c}", passThresholdPct=80, requireConfidence=True, questions=qs),
+        quiz=dict(title=f"Ôn tập {c}", passThresholdPct=80, requireConfidence=True, questions=qs),
     )
 
 
@@ -288,16 +288,16 @@ def final_exam(by_n):
         qs.append(q_gap(f"f-g{c+1:02d}", les["idioms"][rng.randrange(4)]))
     body = "\n\n".join([
         "## Bài kiểm tra này đo gì",
-        "70 câu rải đều 10 chặng: 50 câu chọn nghĩa của thành ngữ (mỗi bài một câu), 10 câu đúng/sai về cách dùng và 10 câu điền phần còn thiếu của thành ngữ.",
+        "70 câu rải đều 10 phần: 50 câu chọn nghĩa của thành ngữ (mỗi bài một câu), 10 câu đúng/sai về cách dùng và 10 câu điền phần còn thiếu của thành ngữ.",
         "## Mức làm chủ",
-        "| Điểm | Nhận xét |\n| --- | --- |\n| 90% trở lên | Làm chủ: nhận ra, nhớ nguyên dạng và dùng đúng. |\n| 80–89% | Vững: ôn lại những bài có câu sai rồi làm lại. |\n| Dưới 80% | Quay lại bài Ôn tập của chặng yếu nhất, làm lại, rồi thi lần nữa. |",
+        "| Điểm | Nhận xét |\n| --- | --- |\n| 90% trở lên | Làm chủ: nhận ra, nhớ nguyên dạng và dùng đúng. |\n| 80–89% | Vững: ôn lại những bài có câu sai rồi làm lại. |\n| Dưới 80% | Quay lại bài Ôn tập của phần yếu nhất, làm lại, rồi thi lần nữa. |",
         "> [!meo] **Làm lại bao nhiêu lần cũng được**\n> Câu hỏi được chọn cố định; điều quan trọng là xem lại phần giải thích ở mỗi câu sai, không phải điểm lần đầu.",
     ])
     return dict(
         title="Kiểm tra làm chủ · bài 1–50",
         description="Bài kiểm tra 70 câu trải đều bài 1–50.",
         durationMin=40,
-        objectives=["Chứng tỏ bạn nhớ nghĩa và nguyên dạng các thành ngữ đã học ở mọi chặng."],
+        objectives=["Chứng tỏ bạn nhớ nghĩa và nguyên dạng các thành ngữ đã học ở mọi phần."],
         body=body,
         quiz=dict(title="Kiểm tra làm chủ", passThresholdPct=80, requireConfidence=True, questions=qs),
     )
@@ -335,10 +335,10 @@ Thành ngữ (idiom) là cụm từ mà nghĩa thật **không suy ra được t
 | Phần | Nội dung |
 | --- | --- |
 | Bài mở đầu | Bài này |
-| Chặng | Mỗi chặng 5 bài chủ đề (20 thành ngữ) và 1 bài Ôn tập chặng |
-| Kiểm tra làm chủ | Cứ 10 chặng (50 bài) có một bài kiểm tra tổng hợp |
+| Phần | Mỗi phần 5 bài chủ đề (20 thành ngữ) và 1 bài Ôn tập |
+| Kiểm tra làm chủ | Cứ 10 phần (50 bài) có một bài kiểm tra tổng hợp |
 
-Nhịp gợi ý: **một bài mỗi ngày** thì mỗi khối 10 chặng xong trong khoảng hai tháng; **ba bài mỗi tuần** thì khoảng bốn tháng. Khoá có thể được bổ sung thêm bài mới theo thời gian. Bài Ôn tập chặng trộn cả thành ngữ của các chặng trước để ôn cách quãng, nên đừng bỏ qua. Mức đạt của bài ôn tập và bài kiểm tra là 80%.
+Nhịp gợi ý: **một bài mỗi ngày** thì mỗi khối 10 phần xong trong khoảng hai tháng; **ba bài mỗi tuần** thì khoảng bốn tháng. Khoá có thể được bổ sung thêm bài mới theo thời gian. Bài Ôn tập trộn cả thành ngữ của các phần trước để ôn cách quãng, nên đừng bỏ qua. Mức đạt của bài ôn tập và bài kiểm tra là 80%.
 
 ## Dùng thành ngữ cho đúng
 - **Đừng nhồi.** Một đoạn văn dùng một hai thành ngữ đúng chỗ tự nhiên hơn nhiều so với năm sáu cái.
@@ -356,11 +356,8 @@ def intro_lesson():
         title="Bài mở đầu · Cách tự học thành ngữ",
         description="Khoá này dành cho ai, thành ngữ là gì, cách học một bài trong 20 phút và lộ trình.",
         durationMin=10,
-        objectives=[
-            "Nói được thế nào là làm chủ một thành ngữ (bốn mức).",
-            "Biết quy trình học một bài trong 20 phút và lịch ôn lại.",
-            "Biết các lỗi thường gặp khi dùng thành ngữ.",
-        ],
+        # Bài mở đầu không có khung mục tiêu, cũng không có dải "n phút · n phần" (thầy, 04/12/2026).
+        hideMeta=True,
         body=INTRO_BODY,
         summary=[
             "Học theo thứ tự: đoán trước, đọc, nói thử/viết thử, luyện tập, rồi ôn lại sau một ngày và một tuần.",
@@ -370,10 +367,10 @@ def intro_lesson():
 
 
 COURSE_DESC = (
-    "Khoá tự học thành ngữ tiếng Anh thông dụng, chia theo chủ đề (mỗi chủ đề 4 thành ngữ) và gom thành các chặng. "
+    "Khoá tự học thành ngữ tiếng Anh thông dụng, chia theo chủ đề (mỗi chủ đề 4 thành ngữ) và gom thành các phần. "
     "Mỗi bài chủ đề cho bạn nghĩa tiếng Việt, ví dụ có dịch, mẹo nhớ hoặc cảnh báo lỗi hay gặp, rồi 13 câu luyện tập "
     "(nối nghĩa, chọn theo tình huống, đúng/sai về cách dùng, điền phần còn thiếu) có đáp án và giải thích ngay. "
-    "Cuối mỗi chặng có bài Ôn tập trộn cả thành ngữ các chặng trước để ôn cách quãng, và cứ 50 bài có một bài Kiểm tra làm chủ. "
+    "Cuối mỗi phần có bài Ôn tập trộn cả thành ngữ các phần trước để ôn cách quãng, và cứ 50 bài có một bài Kiểm tra làm chủ. "
     "Dành cho người đã có nền tiếng Anh cơ bản, muốn nghe hiểu và dùng được thành ngữ tự nhiên mà không cần giáo viên đi kèm."
 )
 
@@ -401,11 +398,11 @@ def build():
         if len(group) == 5:
             lessons.append(review_lesson(c, group, by_n))
         if c == 1:
-            lessons.insert(0, intro_lesson())  # bài mở đầu nằm đầu chặng 1, không có module riêng
+            lessons.insert(0, intro_lesson())  # bài mở đầu nằm đầu phần 1, không có module riêng
         if c == 10 and not partial:
-            lessons.append(final_exam(by_n))  # bài kiểm tra nằm cuối chặng 10, không có module riêng
+            lessons.append(final_exam(by_n))  # bài kiểm tra nằm cuối phần 10, không có module riêng
         modules.append(dict(
-            title=f"Chặng {c} · {CHANG[c-1]}",
+            title=f"{CHANG[c-1]}",
             description=f"Bài {group[0]['n']}–{group[-1]['n']} · 20 thành ngữ.",
             lessons=lessons))
     return dict(
