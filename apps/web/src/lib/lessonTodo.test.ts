@@ -39,6 +39,54 @@ describe("nhảy tới việc chưa xong của bài", () => {
     expect(todoTarget("scroll", document, [])?.id).toBe("lesson-end-sentinel");
   });
 
+  describe("ảnh tải muộn làm trang dài ra khi đang cuộn", () => {
+    let top = 0;
+    const setup = () => {
+      vi.useFakeTimers();
+      page(`<div data-lesson-practice id="luyen"></div>`);
+      const el = document.getElementById("luyen")!;
+      const scroll = vi.fn();
+      el.scrollIntoView = scroll;
+      top = 4000;
+      el.getBoundingClientRect = () => ({ top }) as DOMRect;
+      jumpToTodo("practice", document, []);
+      return scroll;
+    };
+    afterEach(() => { vi.runOnlyPendingTimers(); vi.useRealTimers(); });
+
+    it("chỗ cần tới bị đẩy xuống thì cuộn lại cho tới nơi", () => {
+      const scroll = setup();
+      top = 6800;
+      vi.advanceTimersByTime(300);
+      expect(scroll).toHaveBeenCalledTimes(2);
+      expect(scroll).toHaveBeenLastCalledWith({ behavior: "smooth", block: "start" });
+      vi.advanceTimersByTime(5000);
+      expect(scroll).toHaveBeenCalledTimes(2);
+    });
+
+    it("trang không đổi thì chỉ cuộn một lần", () => {
+      const scroll = setup();
+      vi.advanceTimersByTime(5000);
+      expect(scroll).toHaveBeenCalledOnce();
+    });
+
+    it("người học tự cuộn thì thôi, không kéo lại", () => {
+      const scroll = setup();
+      window.dispatchEvent(new Event("wheel"));
+      top = 6800;
+      vi.advanceTimersByTime(5000);
+      expect(scroll).toHaveBeenCalledOnce();
+    });
+
+    it("bấm việc khác thì bỏ việc đang đuổi theo", () => {
+      const scroll = setup();
+      jumpToTodo("practice", document, []);
+      top = 6800;
+      vi.advanceTimersByTime(300);
+      expect(scroll).toHaveBeenCalledTimes(3);
+    });
+  });
+
   it("cuộn tới chỗ cần làm; không có chỗ thì báo không", () => {
     page(`<video id="v"></video>`);
     const scroll = vi.fn();
