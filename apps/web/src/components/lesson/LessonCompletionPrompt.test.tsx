@@ -216,3 +216,46 @@ describe("LessonCompletionPrompt — thanh tiến độ ở đáy bài", () => {
     expect(host.querySelector('[role="progressbar"]')).not.toBeNull();
   });
 });
+
+describe("LessonCompletionPrompt — bài đã hoàn thành mà sau đó có bài mới", () => {
+  const mountDone = async (pending: number, inline = true) => {
+    await act(async () => {
+      root.render(<LessonCompletionPrompt lessonId="l1" courseSlug="c" initiallyCompleted inline={inline} autoComplete={{ ...base, requireAllActivities: true, totalActivityCount: 1, pendingActivityCount: pending }} />);
+    });
+  };
+  const withSlot = () => {
+    const slot = document.createElement("div");
+    slot.id = "lesson-progress-slot";
+    const tab = document.createElement("button");
+    tab.setAttribute("data-lesson-tab", "tasks");
+    tab.scrollIntoView = vi.fn();
+    document.body.append(tab, slot);
+    return { slot, tab, remove: () => { slot.remove(); tab.remove(); } };
+  };
+
+  it("vẫn giữ 100% nhưng báo còn bài chưa làm, bấm thì tới chỗ làm; không gọi /complete lần nữa", async () => {
+    const { slot, tab, remove } = withSlot();
+    await mountDone(1);
+    expect(slot.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow")).toBe("100");
+    const todo = slot.querySelector<HTMLButtonElement>('button[data-todo="activities"]')!;
+    expect(todo.textContent).toContain("Còn bài chưa làm");
+    expect(todo.textContent).toContain("1");
+    expect(todo.title).not.toContain("Để hoàn thành bài");
+    await act(async () => { todo.click(); });
+    expect(tab.scrollIntoView).toHaveBeenCalled();
+    expect(completeCalls).toHaveLength(0);
+    remove();
+  });
+
+  it("đã làm hết thì chỉ còn thanh tiến độ", async () => {
+    const { slot, remove } = withSlot();
+    await mountDone(0);
+    expect(slot.querySelector("button")).toBeNull();
+    remove();
+  });
+
+  it("bài ngoài khung cũng được báo", async () => {
+    await mountDone(1, false);
+    expect(host.querySelector('button[data-todo="activities"]')).not.toBeNull();
+  });
+});

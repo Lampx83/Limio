@@ -188,6 +188,13 @@ async function main() {
   else {
     const old = live.find((q) => q.questions.filter((x) => x.type === "true_false").length === 4);
     if (!old) throw new Error("không thấy bài luyện tập có 4 câu đúng/sai");
+    // Thay bằng bài mới thì lượt đã nộp nằm lại ở bài cũ bị ẩn, học viên thấy «chưa làm». Đã có người nộp thì để nguyên.
+    const taken = await prisma.quizAttempt.count({ where: { quizId: old.id, status: "submitted" } });
+    if (taken > 0 && !process.argv.includes("--thay-ca-bai-da-co-nguoi-lam")) {
+      console.log(`  bài tập: GIỮ NGUYÊN bài cũ ${old.id}, đã có ${taken} lượt nộp`);
+      await prisma.$disconnect();
+      return;
+    }
     const tf = old.questions.filter((x) => x.type === "true_false");
     const rest = old.questions.filter((x) => x.type !== "true_false");
     const misconception = rest.flatMap((x) => (x.type === "mcq" ? x.options : [])).find((o) => o.misconceptionId)?.misconceptionId ?? null;
