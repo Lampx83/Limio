@@ -1,6 +1,7 @@
 """Video nhà Rosie theo bài: 4 cảnh LTX của mỗi thành ngữ ghép vào khuôn rosie.js; dáng khuôn xoay vòng theo bài.
 
   python3 rosie.py plan bai001 assets/rosie/l001 assets/mobai/l001        # máy phát triển: viết phim.json, chép tiếng tên thành ngữ
+  python3 rosie.py plan bai001 assets/rosie/l001en assets/mobai/l001 en   # bản tiếng Anh 100%
   python3 render.py rosie assets/rosie/l001 <ra> [--only bai001a] [--stills 1,9,12]      # server (Playwright + ffmpeg)
 
 Mỗi phim một thư mục <bài>/<mã> chứa canh-1.mp4 … canh-4.mp4 (clip LTX) và idiom.wav. Khi dò lời theo độ to bị lệch, thêm
@@ -14,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKINS = ("poster", "flip", "notebook", "comic")
 
 
-def plan(prefix, folder, names):
+def plan(prefix, folder, names, lang="vi"):
     sys.path.insert(0, os.path.join(HERE, "..", "film"))
     from lessons import LESSON_FILMS
     lesson = int(prefix[3:])
@@ -23,9 +24,13 @@ def plan(prefix, folder, names):
         f = LESSON_FILMS[key]
         os.makedirs(os.path.join(HERE, folder, key), exist_ok=True)
         shutil.copy(os.path.join(HERE, names, f"{k + 1}.wav"), os.path.join(HERE, folder, key, "idiom.wav"))
-        films.append({"key": key, "skin": SKINS[(lesson - 1 + k) % len(SKINS)],
-                      "D": {"idiom": f["idiom"], "vi": f["vi"], "en": f["en"], "hl": f["hl"], "literalVi": f["literal"]},
-                      "LINES": [{"en": s["en"], "vi": s["vi"]} for s in f["shots"]]})
+        if lang == "en":
+            if "sense_en" not in f: sys.exit(f"{key} chưa có chữ tiếng Anh (sense_en, ask_en) trong film/lessons.py")
+            data = {"idiom": f["idiom"], "vi": f["sense_en"], "en": f["en"], "hl": f["hl"], "literalVi": f["ask_en"], "guess": "Guess the meaning before you go on"}
+        else:
+            data = {"idiom": f["idiom"], "vi": f["vi"], "en": f["en"], "hl": f["hl"], "literalVi": f["literal"]}
+        films.append({"key": key, "skin": SKINS[(lesson - 1 + k) % len(SKINS)], "D": data,
+                      "LINES": [{"en": s["en"], "vi": "" if lang == "en" else s["vi"]} for s in f["shots"]]})
     with open(os.path.join(HERE, folder, "phim.json"), "w") as out:
         json.dump({"films": films}, out, ensure_ascii=False, indent=1)
     print("đã viết", len(films), "phim:", ", ".join(f"{x['key']} ({x['skin']})" for x in films))
@@ -97,4 +102,4 @@ def main(argv, make_tones):
 
 if __name__ == "__main__":
     if sys.argv[1:2] != ["plan"]: sys.exit("dựng video: python3 render.py rosie …; đây chỉ có lệnh plan")
-    plan(*sys.argv[2:5])
+    plan(*sys.argv[2:6])

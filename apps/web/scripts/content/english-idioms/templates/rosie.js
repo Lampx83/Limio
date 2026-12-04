@@ -88,9 +88,9 @@ function buildRosie(s, pending) {
 
   const foot = `left:0;top:${k.foot[0]}px;width:1280px;height:${k.foot[1]}px;text-align:center;align-items:center`;
   const line = (inner) => (k.bubble ? `<div style="position:static;display:inline-block;background:#fff;border:5px solid #141414;border-radius:34px;padding:2px 34px 5px">${inner}</div>` : inner);
-  const caps = LINES.map((l) => box(s, foot, line(P2(`${k.en};line-height:1.35`, colour(l.en, k.hl)) + P2(`${k.vi};line-height:1.35`, l.vi))));
+  const caps = LINES.map((l) => box(s, foot, line(P2(`${k.en};line-height:1.35`, colour(l.en, k.hl)) + (l.vi ? P2(`${k.vi};line-height:1.35`, l.vi) : ""))));
   const literal = box(s, foot, line(P2(k.ask, D.literalVi + "?")));
-  const guess = box(s, foot, line(P2(k.guess, "Đoán nghĩa trước khi xem tiếp")));
+  const guess = box(s, foot, line(P2(k.guess, D.guess || "Đoán nghĩa trước khi xem tiếp")));
 
   const mid = y + h / 2;
   const big = box(s, `left:0;top:${mid - 100}px;width:1280px;height:200px;text-align:center`, P2("font:900 100px/1.3 'Noto Serif Display';color:#fff;text-shadow:0 6px 30px #000,0 0 12px #000", D.idiom));
