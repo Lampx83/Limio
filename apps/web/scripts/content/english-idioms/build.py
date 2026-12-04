@@ -321,6 +321,8 @@ Bạn đã đọc và nghe được tiếng Anh cơ bản, nhưng vẫn "đứng
 > [!ghi-nho] **"Làm chủ" nghĩa là gì?**
 > Với mỗi thành ngữ, bạn đạt đủ bốn mức: (1) nhận ra khi nghe hoặc đọc; (2) giải thích được bằng tiếng Việt; (3) nhớ đúng nguyên dạng; (4) dùng đúng trong câu của chính mình. Các bài luyện tập kiểm tra cả bốn mức này.
 
+__NHA_ROSIE__
+
 ## Thành ngữ là gì, và vì sao khó
 Thành ngữ (idiom) là cụm từ mà nghĩa thật **không suy ra được từ nghĩa của từng chữ**. Khó vì ba lẽ: nghĩa bóng, dạng cố định (không thêm bớt tuỳ ý), và sắc thái hoặc vùng miền.
 
@@ -361,6 +363,14 @@ Nhịp gợi ý: **một bài mỗi ngày** thì mỗi khối 10 phần xong tro
 > [!luu-y] **Về nguồn nội dung**
 > Danh mục và thứ tự chủ đề của bài 1–50 lấy theo chương trình *Topic Conversation for Idioms* của QQEnglish (chương trình đó thiết kế cho giáo viên dạy kèm 1-1). Các bài từ 51 trở đi do Limio chọn thêm theo chủ đề và đối chiếu với từ điển mở Wiktionary. Toàn bộ giải thích, ví dụ, mẹo nhớ và câu hỏi trong khoá này do Limio soạn lại cho người tự học; một số cụm được ghi lại theo dạng chuẩn hoặc bổ sung chú thích vùng miền.
 """
+
+
+# Mục giới thiệu dàn nhân vật (nha-rosie.json). Nhập mới thì là danh sách chữ; bản có chân dung do them-nha-rosie.ts đặt vào sau khi nhập.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "nha-rosie.json"), encoding="utf-8") as _f:
+    NHA_ROSIE = json.load(_f)
+INTRO_BODY = INTRO_BODY.replace("__NHA_ROSIE__", "\n".join(
+    [f"## {NHA_ROSIE['tieu_de']}", *NHA_ROSIE["doan"], ""]
+    + [f"- **{c['ten']}** ({c['tuoi']}): {c['vai']}" for c in NHA_ROSIE["nhan_vat"]]))
 
 
 def intro_lesson():
