@@ -96,6 +96,11 @@ def path_of(key):
     return os.path.join(OUT, "clips", key + ".mp4")
 
 
+def media_of(key):
+    """Loại tệp việc này sẽ sinh ra; khai cho Vidgen (trường `media` của /jobs) để trang Hàng đợi xếp đúng tab Ảnh hay Video."""
+    return "video" if path_of(key).endswith(".mp4") else "image"
+
+
 def needs(key):
     """Khung phải có trước thì mới sinh được mục này (khung sửa dựa trên khung trước, clip dựa trên khung đầu cảnh)."""
     if key.startswith("bai"):
@@ -233,7 +238,7 @@ def main():
     new = [k for k in todo if not st.get(k, {}).get("job")]
     if new:
         r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms phim mẫu · {k}", "group": "idiom-film-mau", "group_label": "English Idioms: phim mẫu",
-                                              "params": {"key": k}, "est_seconds": 200 if (k[:1].isupper() or "-c" in k) else 80, "gpu_plan": "share",
+                                              "media": media_of(k), "params": {"key": k}, "est_seconds": 200 if (k[:1].isupper() or "-c" in k) else 80, "gpu_plan": "share",
                                               "dedupe_key": f"idiom-film:v5:{k}:{RETAKE.get(k, 11)}"} for k in new]})
         got = r.get("jobs") or [r.get("job") or r]
         for k, j in zip(new, got):
