@@ -39,15 +39,15 @@ describe("dàn trang sách", () => {
     }
   });
 
-  it("trang tranh phim: khung trên chỉ chiếu đoạn nghĩa đen, khung dưới chiếu tiếp từ chỗ mở nghĩa", () => {
-    for (const film of ["bai001a", "bai001b", "bai001c", "bai001d"]) {
-      const top = new RegExp(`class="still top" data-video="${film}" data-to="([\\d.]+)"`).exec(html);
-      const bottom = new RegExp(`class="still bottom" data-video="${film}" data-from="([\\d.]+)"`).exec(html);
-      expect(top && bottom, film).toBeTruthy();
-      expect(bottom![1]).toBe(top![1]);
-      expect(+top![1]!).toBeGreaterThan(9);
-      expect(+top![1]!).toBeLessThan(16);
+  it("mỗi thành ngữ chỉ một ô phim trên trang tranh: khung trên chiếu cả phim, hình nghĩa chỉ là tranh", () => {
+    const skins = [...readFileSync(join(__dirname, "../templates/rosie.js"), "utf8").matchAll(/^    view: \[([\d, ]+)\]/gm)].map((m) => m[1]!.split(",").map(Number).join(" "));
+    expect(skins).toHaveLength(4);
+    for (const [n, film] of ["bai001a", "bai001b", "bai001c", "bai001d"].entries()) {
+      // vùng hình trong khung phim (bỏ hai dải đen trên dưới) lấy đúng theo khuôn phim
+      expect(html).toContain(`<figure class="still top" data-video="${film}" data-view="${skins[n]}">`);
+      expect(html).toMatch(/<figure class="still bottom"><img/);
     }
+    expect(html).not.toMatch(/data-(from|to)=/);
   });
 
   it("chữ «Links on page …» trỏ đúng trang nguồn", () => {

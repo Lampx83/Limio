@@ -92,10 +92,33 @@ button:disabled { cursor: default; opacity: 0.35; }
 .book.small .hot .badge { padding: 7px; }
 .book.small .hot .badge b { display: none; }
 
-/* khung phim chạy ngay trên trang */
-.screen { position: absolute; z-index: 5; background: #000; border-radius: 8px; box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.6); touch-action: manipulation; }
-.screen video { display: block; width: 100%; height: 100%; border-radius: 8px; background: #000; }
-.screen .shut { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, 0.62); color: #fff; font: 400 20px/1 var(--utility); }
+/* phim lọt trong khung tranh của trang: không hộp đen, không bóng, để bức tranh như tự chuyển động */
+.screen { position: absolute; z-index: 5; overflow: hidden; container-type: inline-size; touch-action: manipulation; }
+.screen video { position: absolute; max-width: none; object-fit: fill; opacity: 0; transition: opacity 0.35s ease; }
+.screen.lit video { opacity: 1; }
+.screen .tap { position: absolute; inset: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.screen .tap:focus-visible { outline-offset: -3px; }
+.screen .knob { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(7, 39, 36, 0.82); box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px rgba(7, 39, 36, 0.45); transition: opacity 0.25s, transform 0.25s; }
+.screen .knob svg { width: 26px; height: 26px; fill: var(--gold); }
+.screen[data-state="playing"] .knob { opacity: 0; transform: scale(0.85); }
+.screen .cue { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 1.5em 5% 0.85em; text-align: center; font: 400 clamp(12px, 4cqw, 34px)/1.3 var(--text); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); background: linear-gradient(transparent, rgba(12, 8, 2, 0.72)); pointer-events: none; }
+.screen .seek { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 12px; margin: 0; appearance: none; -webkit-appearance: none; background: linear-gradient(var(--gold), var(--gold)) left bottom / var(--done, 0%) 3px no-repeat, linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)) left bottom / 100% 3px no-repeat; cursor: pointer; }
+.screen .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); opacity: 0; }
+.screen .seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--gold); opacity: 0; }
+.screen .seek:is(:hover, :focus-visible)::-webkit-slider-thumb { opacity: 1; }
+.screen .shut { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0, 0, 0, 0.5); color: #fff; font: 400 19px/1 var(--utility); }
+
+/* phim xem to giữa màn hình */
+.sheet.cinema { background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(10, 58, 53, 0.9), rgba(2, 12, 11, 0.97)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cinema .panel { width: min(1180px, 100%, calc((100dvh - 180px) * 1.7778)); overflow: visible; gap: 18px; }
+.cinema .panel header { flex-direction: column; gap: 4px; text-align: center; }
+.cinema .panel h2 { display: flex; align-items: center; gap: 16px; font-size: 34px; color: var(--cream); }
+.cinema .panel h2::before, .cinema .panel h2::after { content: ""; width: 54px; height: 7px; background: linear-gradient(var(--gold), var(--gold)) center / 100% 1px no-repeat, radial-gradient(closest-side, var(--gold) 60%, transparent 70%) center / 7px 7px no-repeat; opacity: 0.85; }
+.cinema #sheet-close { position: fixed; top: max(12px, env(safe-area-inset-top, 0px)); right: 14px; border-color: rgba(231, 169, 51, 0.55); }
+.marquee { padding: 10px; border: 1px solid #c9a45c; border-radius: 6px; background: linear-gradient(#fbf6ea, #ecdfbf); box-shadow: inset 0 0 0 4px #fbf6ea, inset 0 0 0 5px rgba(166, 124, 46, 0.7), 0 34px 70px -18px rgba(0, 0, 0, 0.75); }
+.marquee video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 4px solid transparent; }
+@media (max-width: 600px) { .cinema .panel h2 { font-size: 24px; gap: 10px; } .cinema .panel h2::before, .cinema .panel h2::after { width: 28px; } .marquee { padding: 5px; } .marquee video { border-width: 2px; } }
+@media (max-height: 520px) { .cinema .panel { width: min(100%, calc((100dvh - 92px) * 1.7778)); gap: 8px; } .cinema .panel h2 { font-size: 20px; } .marquee { padding: 5px; } .marquee video { border-width: 2px; } }
 
 .hint { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font: italic 14px var(--text); color: var(--muted); pointer-events: none; transition: opacity 0.4s; }
 .hint.gone { opacity: 0; }
@@ -218,7 +241,8 @@ button:disabled { cursor: default; opacity: 0.35; }
 .reading .sources dd span { display: block; font: 13px/1.4 var(--utility); color: #5d6674; word-break: break-all; }
 /* chỗ bấm: phim, quiz, sang trang */
 .reading [hidden] { display: none; }
-.reading .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 10px 0 4px; }
+.reading .screen { position: relative; width: 100%; margin: 0; border-radius: 8px; }
+.reading .screen .cue { font-size: clamp(13px, 4.4cqw, 20px); }
 .reading :is([data-video], [data-quiz]) { cursor: pointer; }
 .reading .qr { margin: 1.4em 0; padding: 14px; border-radius: 12px; background: rgba(15, 94, 87, 0.08); text-align: center; }
 .reading .qr-text { display: flex; flex-direction: column; font-size: 16px; }
@@ -227,7 +251,7 @@ button:disabled { cursor: default; opacity: 0.35; }
 .reading .go.onward { margin-top: 30px; background: none; border: 1.5px solid var(--teal); color: var(--teal); }
 
 /* điện thoại hiện trang kiểu máy tính (flip-core farOut): phóng nút và chữ; luật màn hẹp phải nhắc lại vì media query không bắt được */
-.far :is(.bar, .reading, .sheet, .hot .badge, .hint, .invite, .screen .shut, .screen video), .far > .foot { zoom: var(--far); }
+.far :is(.bar, .reading, .sheet, .hot .badge, .hint, .invite, .screen .shut, .screen .knob), .far > .foot { zoom: var(--far); }
 .far .tool span { display: none; }
 .far .tool.primary span { display: inline; }
 .far .tool.optional, .far #zoom { display: none; }
@@ -238,5 +262,5 @@ button:disabled { cursor: default; opacity: 0.35; }
 .far .card .match { column-gap: 34px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .zoomer, .edges, .hot .badge, .hint { transition: none; }
+  .zoomer, .edges, .hot .badge, .hint, .screen video, .screen .knob { transition: none; }
 }

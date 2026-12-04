@@ -2,7 +2,7 @@
 
     python3 assemble.py <thư mục dựng đã in> <thư mục video> <thư mục ra (mới)>
 
-Thư mục video: intro.mp4, bai001a…d.mp4 và ảnh bìa cùng tên .jpg. Ra index.html (nội dung trang, để đăng làm artifact),
+Thư mục video: intro.mp4, bai001a…d.mp4, ảnh bìa cùng tên .jpg và phụ đề bai001a…d.vtt (bản .khung.vtt của rosie.py). Ra index.html (nội dung trang, để đăng làm artifact),
 xem.html (bọc sẵn doctype để mở trực tiếp), pages/, art/, videos/, posters/. Mọi đường dẫn tương đối, không gọi máy chủ nào
 ngoài phông Google.
 """
@@ -16,11 +16,21 @@ HERE = Path(__file__).resolve().parent / "reader"
 FILMS = ["intro", "bai001a", "bai001b", "bai001c", "bai001d"]
 
 
+def cues(path):
+    """Phụ đề VTT thành [[đầu, cuối, chữ]] (giây); không có tệp thì rỗng."""
+    if not path.is_file():
+        return []
+    seconds = lambda stamp: round(sum(float(v) * k for v, k in zip(reversed(stamp.split(":")), (1, 60, 3600))), 3)
+    found = re.findall(r"([\d:.]+) --> ([\d:.]+)[^\n]*\n(.+?)(?:\n\n|\Z)", path.read_text(), re.S)
+    return [[seconds(a), seconds(b), " ".join(text.split())] for a, b, text in found]
+
+
 def main(build, films, out):
     build, films, out = Path(build), Path(films), Path(out)
     book = json.loads((build / "book.json").read_text())
     quiz = json.loads((build / "quiz.json").read_text())
     missing = [str(films / f"{f}{ext}") for f in FILMS for ext in (".mp4", ".jpg") if not (films / f"{f}{ext}").is_file()]
+    missing += [str(films / f"{f}.vtt") for f in FILMS[1:] if not cues(films / f"{f}.vtt")]
     if missing:
         sys.exit(f"thiếu: {missing}")
     for name in ("pages", "art", "videos", "posters"):
@@ -40,7 +50,7 @@ def main(build, films, out):
     for f in FILMS:
         shutil.copy(films / f"{f}.mp4", out / "videos")
         shutil.copy(films / f"{f}.jpg", out / "posters")
-    data = {"aspect": book["width"] / book["height"], "pages": book["pages"], **quiz}
+    data = {"aspect": book["width"] / book["height"], "pages": book["pages"], "captions": {f: cues(films / f"{f}.vtt") for f in FILMS[1:]}, **quiz}
     read = lambda name: (HERE / name).read_text()
     html = read("reader.html")
     for slot, text in (("/*CSS*/", read("reader.css")), ("/*DATA*/", "window.BOOK = " + json.dumps(data).replace("</", "<\\/") + ";"),
