@@ -7,6 +7,7 @@ xem.html (bọc sẵn doctype để mở trực tiếp), pages/, art/, videos/, 
 ngoài phông Google.
 """
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -28,6 +29,14 @@ def main(build, films, out):
         shutil.copy(build / "pages" / f"{page['n']:02d}.jpg", out / "pages")
     for n in range(1, 5):
         shutil.copy(build / "assets" / f"{n}.webp", out / "art")
+    # bản đọc chữ lớn: ảnh nào được nhắc thì chép theo, đổi đường dẫn sang art/
+    reading = json.loads((build / "read.json").read_text())
+    assert len(reading) == len(book["pages"]), "read.json không khớp số trang"
+    for page in book["pages"]:
+        text = reading[page["n"] - 1]
+        for name in re.findall(r'src="assets/([^"]+)"', text):
+            shutil.copy(build / "assets" / name, out / "art")
+        page["read"] = text.replace('src="assets/', 'src="art/')
     for f in FILMS:
         shutil.copy(films / f"{f}.mp4", out / "videos")
         shutil.copy(films / f"{f}.jpg", out / "posters")

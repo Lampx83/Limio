@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { bookLinkTarget } from "../../../../src/lib/bookLinks";
 import { readBook } from "./content";
-import { markIdiom, renderBook } from "./layout";
+import { markIdiom, readingPages, renderBook } from "./layout";
 
 const book = readBook(JSON.parse(readFileSync(join(__dirname, "source/en.json"), "utf8")));
 const qr = (code: string) => `<svg data-code="${code}"></svg>`;
@@ -104,5 +104,45 @@ describe("dàn trang sách", () => {
 
   it("không dùng dấu chấm giữa để nối thông tin", () => {
     expect(html).not.toContain(" · ");
+  });
+});
+
+describe("bản đọc chữ lớn cho điện thoại", () => {
+  const reading = readingPages(book, qr);
+  const all = reading.join("\n");
+
+  it("mỗi trang in có một bản đọc cùng số thứ tự", () => {
+    expect(reading).toHaveLength(36);
+    expect(reading[12]).toContain("Guess first");
+    expect(reading.filter((page) => !page.trim())).toEqual([]);
+  });
+
+  it("bỏ đồ trang trí chỉ có nghĩa trên giấy: hoa văn SVG, mã QR, địa chỉ để gõ tay, đầu trang, số trang", () => {
+    expect(all).not.toMatch(/<svg|qr-code|qr-url|class="runhead"|class="folio"|class="ruled"/);
+  });
+
+  it("giữ nội dung và chỗ bấm: phim, quiz, ảnh, dấu câu cong", () => {
+    for (const film of ["intro", "bai001a", "bai001b", "bai001c", "bai001d"]) expect(all).toContain(`data-video="${film}"`);
+    expect(all).toContain('data-quiz="1"');
+    expect(all).toContain('src="assets/ink-1.webp"');
+    expect(all).toContain("Rosie’s family");
+  });
+
+  it("kiểu dáng của khung sách lật (thanh đáy, bảng nối của quiz…) không ăn lan vào chữ đọc trùng tên lớp", () => {
+    const used = new Set([...all.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1]!.split(/\s+/)));
+    const css = readFileSync(join(__dirname, "reader/reader.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const leaking = [...css.matchAll(/([^{}@]+)\{/g)]
+      .flatMap((m) => m[1]!.split(/,(?![^(]*\))/))
+      .map((selector) => selector.trim())
+      .filter((selector) => {
+        const first = /^(?:\.[\w-]+)+/.exec(selector)?.[0];
+        return first !== undefined && first.slice(1).split(".").every((name) => used.has(name));
+      });
+    expect(leaking).toEqual([]);
+  });
+
+  it("đáp án (in lộn ngược trên giấy) thì trên điện thoại giấu sau một nút mở", () => {
+    expect(reading.filter((page) => page.includes('<details class="answers"><summary>Show the answers</summary>'))).toHaveLength(1);
+    expect(all).not.toContain('<div class="answers">');
   });
 });

@@ -390,8 +390,8 @@ function backCover(qr: Qr): Page {
   };
 }
 
-export function renderBook(book: Book, qr: Qr, has: Has = () => false): string {
-  const pages: Page[] = [
+function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
+  return [
     cover(book, has),
     frontisPage(has),
     titlePage(),
@@ -413,6 +413,25 @@ export function renderBook(book: Book, qr: Qr, has: Has = () => false): string {
     colophonPage(),
     backCover(qr),
   ];
+}
+
+/**
+ * Bản đọc chữ lớn của từng trang (sách lật trên điện thoại): cùng nội dung, bỏ những thứ chỉ có nghĩa trên giấy
+ * (hoa văn, mã QR, địa chỉ để gõ tay, dòng kẻ viết). Chỗ có data-video / data-quiz giữ nguyên để sách lật gắn nút.
+ */
+export function readingPages(book: Book, qr: Qr, has: Has = () => false): string[] {
+  return pagesOf(book, qr, has).map((page) => {
+    const content = `${page.art ?? ""}${page.body ?? ""}`
+      .replace(/<svg[\s\S]*?<\/svg>/g, "")
+      .replace(/<div class="qr-code"><\/div>|<span class="qr-url">[^<]*<\/span>|<div class="ruled">(?:<i><\/i>)*<\/div>/g, "")
+      .replace(/<div class="answers">([\s\S]*?)<\/div>/, '<details class="answers"><summary>Show the answers</summary>$1</details>');
+    const accent = page.accent ? ` style="--accent:${page.accent}"` : "";
+    return typesetHtml(`<article class="${page.cls ?? ""}"${accent}>${content}</article>`);
+  });
+}
+
+export function renderBook(book: Book, qr: Qr, has: Has = () => false): string {
+  const pages = pagesOf(book, qr, has);
   const sections = pages.map((page, i) => {
     const n = i + 1;
     const side = n % 2 ? "right" : "left";

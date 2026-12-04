@@ -21,6 +21,7 @@
 
   let single = false, list = core.spreads(total, false), index = 0;
   let pageW = 0, pageH = 0;
+  let reading = store.get("idioms-read") === "on", shown = 0; // đọc chữ lớn; trang đang bày ở chế độ đó
   let turn = null; // { from, to, t, strips[], rigid, frame }
 
   /* ───── tải trước ảnh trang ───── */
@@ -38,20 +39,28 @@
   function layout() {
     const page = pageW ? currentPage() : initialPage();
     finishNow();
-    const { width, height } = stage.getBoundingClientRect();
-    single = width < 640 || width < height * 1.05;
+    const { width, height, top: stageTop } = stage.getBoundingClientRect();
+    const phone = width < 640;
+    leaveZoom();
+    single = reading || phone || width < height * 1.05;
     list = core.spreads(total, single);
     index = core.spreadOf(list, page);
     const columns = single ? 1 : 2;
-    const margin = single ? 18 : Math.max(36, width * 0.05);
-    pageH = Math.floor(Math.min(height - 34, (width - margin * 2) / columns / BOOK.aspect));
+    const margin = single ? (phone ? 7 : 18) : Math.max(36, width * 0.05);
+    pageH = Math.floor(Math.min(height - (phone ? 12 : 34), (width - margin * 2) / columns / BOOK.aspect));
     pageW = Math.floor(pageH * BOOK.aspect);
-    Object.assign(book.style, { width: `${pageW * columns}px`, height: `${pageH}px`, left: `${(width - pageW * columns) / 2}px`, top: `${Math.max(4, (height - pageH - 20) / 2)}px`, perspective: `${pageW * 4.4}px` });
+    const bookTop = Math.max(4, (height - pageH - 20) / 2);
+    const depth = core.perspective(pageW, pageH, stageTop + bookTop - 4);
+    Object.assign(book.style, { width: `${pageW * columns}px`, height: `${pageH}px`, left: `${(width - pageW * columns) / 2}px`, top: `${bookTop}px`, perspective: `${depth}px` });
     book.style.perspectiveOrigin = `${single ? 0 : pageW}px 50%`;
     book.classList.toggle("small", pageW < 300);
     for (const side of ["left", "right"]) sides[side].style.width = `${pageW}px`;
     sides.left.style.left = "0px";
     sides.right.style.left = `${single ? 0 : pageW}px`;
+    // lời mời đọc chữ lớn nằm ở khoảng trống dưới trang, chỉ hiện khi có chỗ
+    const below = bookTop + pageH + 20;
+    $("invite").style.top = `${below}px`;
+    $("invite").hidden = reading || !phone || below + 46 > height;
     $("slider").max = String(list.length - 1);
     rest();
   }
@@ -75,7 +84,8 @@
   }
 
   function stacks(spread) {
-    const thick = (pages) => (pages <= 0 ? 0 : Math.min(15, 2 + pages * 0.55));
+    const most = single && window.innerWidth < 640 ? 5 : 15;
+    const thick = (pages) => (pages <= 0 ? 0 : Math.min(most, 2 + pages * 0.55));
     const before = spread.left ?? (spread.right ?? 1) - 1;
     const after = total - (spread.right ?? spread.left ?? total);
     const left = single || spread.left === null ? 0 : thick(before - 1);
@@ -101,6 +111,7 @@
     const page = currentPage();
     preloadAround(page);
     store.set("idioms-page", String(page));
+    if (reading) renderReading(page);
     try { history.replaceState(null, "", page === 1 ? location.pathname + location.search : `#page-${page}`); } catch { /* khung xem không cho đổi địa chỉ */ }
   }
 
@@ -224,6 +235,7 @@
     if (to === index) return;
     leaveZoom();
     $("hint").classList.add("gone");
+    if (reading) { index = to; rest(); return; }
     const forward = to > index;
     turn = lift(Math.min(index, to), Math.max(index, to));
     pose(forward ? 0 : 1);
@@ -234,12 +246,12 @@
   /* ───── kéo tay, bấm, phím ───── */
   let press = null, dragged = false;
   stage.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 || zoomed) return;
+    if (event.button !== 0 || !event.isPrimary || zoomed) return;
     dragged = false;
     press = { x: event.clientX, y: event.clientY, id: event.pointerId, forward: null, last: [], onBook: book.contains(event.target) };
   });
   stage.addEventListener("pointermove", (event) => {
-    if (zoomed) return pan(event);
+    if (zoomed) return void (event.pointerType === "mouse" && pan(event));
     if (!press || event.pointerId !== press.id) return;
     const dx = event.clientX - press.x;
     if (press.forward === null) {
@@ -345,26 +357,141 @@
     } catch { /* máy không cho phát tiếng */ }
   }
 
-  /* ───── phóng to, toàn màn hình ───── */
-  let zoomed = false;
-  function pan(event) {
-    const box = stage.getBoundingClientRect();
-    zoomer.style.transformOrigin = `${((event.clientX - box.left) / box.width) * 100}% ${((event.clientY - box.top) / box.height) * 100}%`;
+  /* ───── phóng to (chụm hai ngón, nút kính lúp), toàn màn hình ───── */
+  let zoomed = false, view = { s: 1, x: 0, y: 0 };
+  const frame = () => stage.getBoundingClientRect();
+  const at = (event) => { const box = frame(); return { x: event.clientX - box.left, y: event.clientY - box.top }; };
+  function applyView(next, glide) {
+    view = next;
+    zoomed = view.s > 1.001;
+    stage.classList.toggle("zoomed", zoomed);
+    $("zoom").setAttribute("aria-pressed", String(zoomed));
+    $("unzoom").hidden = !zoomed;
+    zoomer.style.transition = glide ? "" : "none";
+    zoomer.style.transform = zoomed ? `translate(${view.x}px, ${view.y}px) scale(${view.s})` : "";
   }
   function setZoom(on) {
-    zoomed = on;
-    stage.classList.toggle("zoomed", on);
-    $("zoom").setAttribute("aria-pressed", String(on));
-    zoomer.style.transform = on ? `scale(${single ? 2.4 : 2})` : "";
-    if (!on) zoomer.style.transformOrigin = "";
+    const { width, height } = frame();
+    const flat = { s: 1, x: 0, y: 0 };
+    applyView(on ? core.zoomAt(flat, single ? 2.4 : 2, width / 2, height / 2, width, height) : flat, true);
   }
   function leaveZoom() { if (zoomed) setZoom(false); }
+  /** Chuột: đưa con trỏ tới đâu thì xem chỗ đó. */
+  function pan(event) {
+    const { width, height } = frame();
+    const point = at(event);
+    applyView({ s: view.s, x: core.clamp(point.x, 0, width) * (1 - view.s), y: core.clamp(point.y, 0, height) * (1 - view.s) }, true);
+  }
   $("zoom").addEventListener("click", () => { finishNow(); setZoom(!zoomed); });
+  $("unzoom").addEventListener("click", () => setZoom(false));
+
+  /* ngón tay: hai ngón chụm để phóng, một ngón kéo khi đang phóng */
+  const fingers = new Map();
+  let gesture = null;
+  function grip() {
+    const [a, b = a] = [...fingers.values()];
+    gesture = a ? { view, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y), two: fingers.size > 1 } : null;
+  }
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
+    if (event.isPrimary) { fingers.clear(); dragged = false; }
+    fingers.set(event.pointerId, at(event));
+    if (fingers.size === 2 && press) { // ngón thứ hai chạm xuống: bỏ tờ đang kéo dở
+      if (turn && press.forward !== null) land(press.forward ? 0 : 1);
+      press = null;
+    }
+    if (fingers.size > 1 || zoomed) grip();
+  });
+  stage.addEventListener("pointermove", (event) => {
+    if (!fingers.has(event.pointerId)) return;
+    fingers.set(event.pointerId, at(event));
+    if (!gesture) return;
+    const [a, b = a] = [...fingers.values()];
+    const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+    if (gesture.two || Math.hypot(x - gesture.x, y - gesture.y) > 6) dragged = true;
+    const scale = gesture.two && gesture.d ? (gesture.view.s * Math.hypot(a.x - b.x, a.y - b.y)) / gesture.d : gesture.view.s;
+    const { width, height } = frame();
+    applyView(core.zoomAt(gesture.view, scale, gesture.x, gesture.y, width, height, x - gesture.x, y - gesture.y), false);
+  });
+  function lifted(event) {
+    if (!fingers.delete(event.pointerId)) return;
+    gesture = null;
+    if (fingers.size && zoomed) grip();
+  }
+  stage.addEventListener("pointerup", lifted);
+  stage.addEventListener("pointercancel", lifted);
+
   let zoomPress = null;
-  stage.addEventListener("pointerdown", (event) => { zoomPress = zoomed ? { x: event.clientX, y: event.clientY } : null; if (zoomed && event.pointerType !== "mouse") pan(event); });
+  stage.addEventListener("pointerdown", (event) => { zoomPress = zoomed ? { x: event.clientX, y: event.clientY } : null; });
   stage.addEventListener("pointerup", (event) => {
-    if (zoomPress && !event.target.closest(".hot") && Math.hypot(event.clientX - zoomPress.x, event.clientY - zoomPress.y) < 6 && event.pointerType === "mouse") setZoom(false);
+    if (zoomPress && !event.target.closest(".hot, .invite") && Math.hypot(event.clientX - zoomPress.x, event.clientY - zoomPress.y) < 6 && event.pointerType === "mouse") setZoom(false);
     zoomPress = null;
+  });
+
+  /* ───── đọc chữ lớn: cùng nội dung của trang, dàn lại cho màn hẹp ───── */
+  const page$ = $("reading");
+  const action = (text, icon = "") => {
+    const node = el("button", { className: "go" });
+    node.innerHTML = icon;
+    node.append(text);
+    return node;
+  };
+  function renderReading(n) {
+    if (n === shown) return;
+    shown = n;
+    page$.innerHTML = BOOK.pages[n - 1].read ?? "";
+    const article = page$.querySelector("article") ?? page$.appendChild(el("article"));
+    const last = new Map(); // mỗi phim một nút, đặt ở chỗ cuối cùng nhắc tới nó
+    for (const node of article.querySelectorAll("[data-video], [data-quiz]")) {
+      node.addEventListener("click", () => (node.dataset.video ? openFilm(node.dataset.video) : openQuiz()));
+      last.set(node.dataset.video ?? "quiz", node);
+    }
+    for (const node of last.values()) node.append(action(node.dataset.video ? "Play film" : "Start quiz", PLAY));
+    for (const item of article.querySelectorAll(".contents li")) {
+      const target = Number(item.querySelector("b")?.textContent);
+      const link = el("button", {});
+      link.append(...item.childNodes);
+      link.addEventListener("click", () => go(core.spreadOf(list, target)));
+      item.append(link);
+    }
+    const match = article.querySelector(".match");
+    if (match) {
+      const start = action("Match them on screen");
+      start.addEventListener("click", openQuiz);
+      match.after(start);
+    }
+    if (n < total) {
+      const onward = action("Next page");
+      onward.classList.add("onward");
+      onward.addEventListener("click", () => go(index + 1));
+      article.append(onward);
+    }
+    page$.scrollTop = 0;
+  }
+  function setReading(on) {
+    finishNow();
+    leaveZoom();
+    reading = on;
+    shown = 0;
+    store.set("idioms-read", on ? "on" : "off");
+    dress();
+    layout();
+  }
+  function dress() {
+    $("read-open").setAttribute("aria-pressed", String(reading));
+    page$.hidden = !reading;
+    stage.style.visibility = reading ? "hidden" : "";
+    if (!reading) page$.replaceChildren();
+  }
+  $("read-open").addEventListener("click", () => setReading(!reading));
+  $("invite").addEventListener("click", () => setReading(true));
+  let touch = null;
+  page$.addEventListener("pointerdown", (event) => { touch = event.pointerType === "mouse" || !event.isPrimary ? null : { x: event.clientX, y: event.clientY }; });
+  page$.addEventListener("pointerup", (event) => {
+    if (!touch) return;
+    const way = core.swipe(event.clientX - touch.x, event.clientY - touch.y);
+    touch = null;
+    if (way) go(index + way);
   });
   if (!document.documentElement.requestFullscreen) $("full").hidden = true;
   $("full").addEventListener("click", () => {
@@ -556,6 +683,8 @@
   window.addEventListener("hashchange", () => { const m = /^#page-(\d+)$/.exec(location.hash); if (m) go(core.spreadOf(list, +m[1])); });
   let resizing = 0;
   new ResizeObserver(() => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(layout); }).observe(stage);
+  if (window.matchMedia("(pointer: coarse)").matches) $("hint").textContent = "Swipe to turn the page. Pinch to zoom.";
+  dress();
   layout();
   if (index > 0) $("hint").classList.add("gone");
 })();

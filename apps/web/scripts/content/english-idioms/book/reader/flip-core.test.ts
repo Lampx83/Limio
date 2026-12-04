@@ -38,6 +38,16 @@ describe("toán lật trang của sách lật", () => {
     }
   });
 
+  it("tờ đang lật nhô về phía người xem: độ sâu 3D chọn sao cho phần cao thêm vừa khoảng trống phía trên", () => {
+    // mép ngoài gần mắt nhất khi tờ giấy dựng đứng (z = bề ngang trang): mỗi đầu cao thêm bấy nhiêu
+    const rise = (w: number, h: number, p: number) => (h / 2) * (p / (p - w) - 1);
+    for (const [w, h, room] of [[682, 841, 61], [976, 1204, 61], [354, 437, 140], [409, 505, 40]] as const) {
+      const p: number = core.perspective(w, h, room);
+      expect(rise(w, h, p)).toBeLessThanOrEqual(room + 0.5);
+      expect(p, "không bao giờ gắt quá: trang giấy không phóng to đột ngột").toBeGreaterThanOrEqual(w * 8);
+    }
+  });
+
   it("bìa cứng không cong", () => {
     expect(core.angles(0.5, 1, 0)).toEqual([90]);
   });
@@ -63,5 +73,28 @@ describe("toán lật trang của sách lật", () => {
     expect(core.sameWord(" Cookie. ", "cookie")).toBe(true);
     expect(core.sameWord("cookies", "cookie")).toBe(false);
     expect(core.sameWord("", "eye")).toBe(false);
+  });
+
+  it("chụm hai ngón: điểm nằm giữa hai ngón đứng yên khi phóng", () => {
+    const view = core.zoomAt({ s: 1, x: 0, y: 0 }, 2, 100, 450, 400, 600);
+    expect(view.s).toBe(2);
+    expect((100 - view.x) / view.s).toBeCloseTo(100);
+    expect((450 - view.y) / view.s).toBeCloseTo(450);
+    const more = core.zoomAt(view, 3, 200, 300, 400, 600);
+    expect((200 - more.x) / more.s).toBeCloseTo((200 - view.x) / view.s);
+  });
+
+  it("phóng to không kéo trang ra khỏi khung; thu nhỏ hết cỡ thì về như cũ; phóng có trần", () => {
+    const pulled = core.zoomAt({ s: 2, x: -200, y: -300 }, 2, 0, 0, 400, 600, 9999, -9999);
+    expect(pulled).toEqual({ s: 2, x: 0, y: -600 });
+    expect(core.zoomAt({ s: 2, x: -200, y: -300 }, 0.6, 10, 10, 400, 600)).toEqual({ s: 1, x: 0, y: 0 });
+    expect(core.zoomAt({ s: 1, x: 0, y: 0 }, 40, 200, 300, 400, 600).s).toBe(3.2);
+  });
+
+  it("vuốt ngang để sang trang khi đọc chữ lớn; cuộn dọc không bị nhầm là vuốt", () => {
+    expect(core.swipe(-120, 20)).toBe(1);
+    expect(core.swipe(90, -10)).toBe(-1);
+    expect(core.swipe(-30, 0)).toBe(0);
+    expect(core.swipe(-90, 140)).toBe(0);
   });
 });

@@ -6,6 +6,7 @@
   <header class="bar">
     <h1>English Idioms</h1>
     <button class="tool primary" id="quiz-open"><span>Quiz</span></button>
+    <button class="tool" id="read-open" aria-pressed="false" aria-label="Large text"><b class="aa" aria-hidden="true">Aa</b><span>Large text</span></button>
     <button class="tool" id="contents-open" aria-label="All pages"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Pages</span></button>
     <button class="tool" id="sound" aria-pressed="true" aria-label="Page sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.500a4 4 0 0 1 0 5M19.500 7a7.500 7.500 0 0 1 0 10"/></svg><span>Sound</span></button>
     <button class="tool" id="zoom" aria-pressed="false" aria-label="Magnify"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.600-4.600M8 11h6M11 8v6"/></svg><span>Zoom</span></button>
@@ -24,7 +25,10 @@
       </div>
     </div>
     <p class="hint" id="hint">Drag a page corner, click, or use the arrow keys</p>
+    <button class="invite" id="invite" hidden><b class="aa" aria-hidden="true">Aa</b> Read this page in large text</button>
+    <button class="invite unzoom" id="unzoom" hidden>Fit page</button>
   </main>
+  <div class="reading" id="reading" hidden></div>
 
   <footer class="foot">
     <button class="tool" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
