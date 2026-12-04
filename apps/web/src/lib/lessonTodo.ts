@@ -19,21 +19,23 @@ export function todoTarget(key: TodoKey, doc: Document, videoKeys: string[]): HT
 
 let stopFollowing: (() => void) | null = null;
 
+/** Người học tự cuộn, chạm hay gõ phím: thôi tự cuộn hộ. */
+const TAKEOVER = ["wheel", "touchstart", "mousedown", "keydown"];
+
 /**
  * Ảnh trong bài tải muộn (lazy, không khai kích thước) làm trang dài ra giữa lúc cuộn, nên cuộn một lần thì dừng
  * giữa chừng. Dõi chỗ đích vài giây, nó xê dịch thì cuộn lại; người học chạm vào trang thì thôi.
  */
-function follow(target: HTMLElement, scroll: () => void) {
+function follow(target: HTMLElement, scroll: () => void, seconds = 4) {
   stopFollowing?.();
   const win = target.ownerDocument.defaultView;
   if (!win) return;
   const where = () => target.getBoundingClientRect().top + win.scrollY;
-  const events = ["wheel", "touchstart", "mousedown", "keydown"];
   let last = where();
   let ticks = 0;
   const stop = () => {
     win.clearInterval(timer);
-    events.forEach((e) => win.removeEventListener(e, stop));
+    TAKEOVER.forEach((e) => win.removeEventListener(e, stop));
     stopFollowing = null;
   };
   const timer = win.setInterval(() => {
@@ -42,9 +44,9 @@ function follow(target: HTMLElement, scroll: () => void) {
       last = now;
       scroll();
     }
-    if (++ticks >= 16) stop();
+    if (++ticks >= seconds * 4) stop();
   }, 250);
-  events.forEach((e) => win.addEventListener(e, stop, { passive: true }));
+  TAKEOVER.forEach((e) => win.addEventListener(e, stop, { passive: true }));
   stopFollowing = stop;
 }
 
@@ -59,4 +61,40 @@ export function jumpToTodo(key: TodoKey, doc: Document, videoKeys: string[]): bo
   // Nháy viền một lần để mắt bắt được chỗ vừa tới.
   if (key !== "scroll") target.animate?.([{ outline: "3px solid #65a30d", outlineOffset: "4px" }, { outline: "3px solid transparent", outlineOffset: "4px" }], { duration: 1800 });
   return true;
+}
+
+/**
+ * Mở link bài có «#mục» (mã QR trong sách in): nội dung bài dựng ở trình duyệt SAU khi trang tải xong nên neo sẵn
+ * có của trình duyệt trượt mất. Chờ mục hiện ra (tối đa 10 giây) rồi cuộn tới. Trả về hàm huỷ.
+ */
+export function jumpToHash(win: Window): () => void {
+  let id = win.location.hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // neo mã hoá hỏng: tìm theo nguyên văn
+  }
+  if (!id) return () => {};
+  let ticks = 0;
+  const stopWaiting = () => {
+    win.clearInterval(timer);
+    TAKEOVER.forEach((e) => win.removeEventListener(e, stopWaiting));
+  };
+  const timer = win.setInterval(() => {
+    const target = win.document.getElementById(id);
+    if (!target) {
+      if (++ticks >= 100) stopWaiting();
+      return;
+    }
+    stopWaiting();
+    const scroll = () => target.scrollIntoView?.({ block: "start" });
+    scroll();
+    // Vừa mở trang, phần phía trên mục còn đang dựng: dõi lâu hơn.
+    follow(target, scroll, 10);
+  }, 100);
+  TAKEOVER.forEach((e) => win.addEventListener(e, stopWaiting, { passive: true }));
+  return () => {
+    stopWaiting();
+    stopFollowing?.();
+  };
 }

@@ -19,8 +19,8 @@ describe("đường ngắn in trong sách (mã QR)", () => {
     expect(bookLinkTarget("ei1d")).toBe(`${LESSON}#muc-4-couch-potato`);
   });
 
-  it("mã quiz mở thẳng tab bài tập", () => {
-    expect(bookLinkTarget("ei1q")).toBe(`${LESSON}?tab=tasks`);
+  it("mã quiz mở tab bài tập và đưa tới đúng chỗ làm", () => {
+    expect(bookLinkTarget("ei1q")).toBe(`${LESSON}?tab=tasks#bai-tap`);
   });
 
   it("máy quét viết hoa vẫn nhận", () => {
@@ -40,7 +40,7 @@ describe("đường ngắn in trong sách (mã QR)", () => {
   it("chuyển hướng tạm thời bằng đường tương đối (sau proxy, host nội bộ không lộ ra)", async () => {
     const res = await visit("ei1q");
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe(`${LESSON}?tab=tasks`);
+    expect(res.headers.get("location")).toBe(`${LESSON}?tab=tasks#bai-tap`);
     expect(res.headers.get("x-robots-tag")).toContain("noindex");
   });
 
@@ -51,7 +51,7 @@ describe("đường ngắn in trong sách (mã QR)", () => {
 
   it("chưa đăng nhập thì qua trang đăng nhập mà vẫn nhớ đúng tab và mục", async () => {
     session.userId = null;
-    for (const [code, target] of [["ei1q", `${LESSON}?tab=tasks`], ["ei1c", `${LESSON}#muc-3-big-cheese`]]) {
+    for (const [code, target] of [["ei1q", `${LESSON}?tab=tasks#bai-tap`], ["ei1c", `${LESSON}#muc-3-big-cheese`]]) {
       const location = (await visit(code!)).headers.get("location")!;
       expect(location.startsWith("/signin?callbackUrl=")).toBe(true);
       expect(new URL(location, "http://x").searchParams.get("callbackUrl")).toBe(target);
