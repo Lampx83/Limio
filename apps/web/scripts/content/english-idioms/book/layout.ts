@@ -94,6 +94,13 @@ function frame(gutter: "left" | "right" | "none") {
   return `<svg class="frame" viewBox="0 0 ${W} ${H}" aria-hidden="true">${rect(0, 0.45)}${rect(i, 0.18)}${at(l + i, t + i, 1, 1)}${at(r - i, t + i, -1, 1)}${at(l + i, b - i, 1, -1)}${at(r - i, b - i, -1, -1)}</svg>`;
 }
 
+/** Bốn hoa thị mạ vàng ở bốn góc khung tranh phim. */
+const rosette = `<circle r="9.5" class="disc"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path class="petal" transform="rotate(${a})" d="M0-2.200C2.400-3.800 2.200-6.800 0-8.200-2.200-6.800-2.400-3.800 0-2.200Z"/>`).join("")}<circle r="1.800" class="heart"/>`;
+const CORNERS = `<svg class="corners" width="100%" height="100%" aria-hidden="true">${[["0", "0"], ["100%", "0"], ["0", "100%"], ["100%", "100%"]].map(([x, y]) => `<svg x="${x}" y="${y}" overflow="visible">${rosette}</svg>`).join("")}</svg>`;
+/** Đầu dòng ví dụ: hoạ tiết của thành ngữ. */
+const bullet = (motif: keyof typeof MOTIFS) => `<svg class="bullet" viewBox="-13 -13 26 26" aria-hidden="true">${MOTIFS[motif]}</svg>`;
+const NUMERALS = ["I", "II", "III", "IV"];
+
 /** Trang tranh: một bức vẽ đóng khung, có lề giấy và lời tranh. */
 const plate = (art: string, caption: string, motif: Motif) =>
   `<figure class="plate"><div><img src="assets/art-${art}.webp" alt=""></div><figcaption>${caption}</figcaption>${fleuron(motif)}</figure>`;
@@ -287,9 +294,9 @@ function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
       frame: false,
       title: esc(idiom.name),
       accent,
-      art: `${wallpaper(`wall${n}`, 1.35)}<figure class="still top" data-video="${film}" data-view="${VIEWS[n]}"><img src="assets/${literal}.jpg" alt=""><figcaption>What it sounds like</figcaption></figure>
-        <div class="headword"><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p>${fleuron(motif)}</div>
-        <figure class="still bottom"><img src="assets/${meaning}.jpg" alt=""><figcaption>What it means</figcaption></figure>`,
+      art: `${wallpaper(`wall${n}`, 1.35)}<figure class="still top" data-video="${film}" data-view="${VIEWS[n]}"><img src="assets/${literal}.jpg" alt="">${CORNERS}<figcaption>What it sounds like</figcaption></figure>
+        <div class="headword"><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p>${fleuron(motif)}</div>
+        <figure class="still bottom"><img src="assets/${meaning}.jpg" alt="">${CORNERS}<figcaption>What it means</figcaption></figure>`,
     },
     {
       cls: "idiom-text",
@@ -297,7 +304,7 @@ function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
       accent,
       body: `${headpiece(`ink-${n + 1}.webp`)}
         <p class="register">${esc(joined(idiom.register))}</p>
-        <ul class="examples">${idiom.examples.map((e) => `<li>${markIdiom(e, idiom.name)}</li>`).join("")}</ul>
+        <ul class="examples">${idiom.examples.map((e) => `<li>${bullet(motif)}${markIdiom(e, idiom.name)}</li>`).join("")}</ul>
         ${box(idiom.tip.label, idiom.tip.html)}
         <div class="own"><p>Your own sentence with it</p><div></div></div>
         ${qrBlock(qr, FILM_CODES[n]!, "Watch the film", "Hear it, then say it with Rosie’s family.", `data-video="${film}"`, "foot")}`,

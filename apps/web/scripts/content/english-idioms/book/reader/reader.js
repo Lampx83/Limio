@@ -8,7 +8,8 @@
   const edges = { left: $("edges-left"), right: $("edges-right") };
   const total = BOOK.pages.length;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const src = (n) => `pages/${String(n).padStart(2, "0")}.jpg`;
+  const asset = (path) => (BOOK.v ? `${path}?v=${BOOK.v}` : path);
+  const src = (n) => asset(`pages/${String(n).padStart(2, "0")}.jpg`);
   const el = (tag, props = {}, ...children) => {
     const node = Object.assign(document.createElement(tag), props);
     node.append(...children);
@@ -142,7 +143,7 @@
    * thành phụ đề. Chạm vào hình để dừng hay chạy tiếp.
    */
   function makeScreen(id, view, aspect) {
-    const video = el("video", { src: `videos/${id}.mp4`, autoplay: true, playsInline: true });
+    const video = el("video", { src: asset(`videos/${id}.mp4`), autoplay: true, playsInline: true });
     video.setAttribute("aria-label", filmName(id));
     const box = core.cover(view, aspect);
     for (const side of ["width", "height", "left", "top"]) video.style[side] = `${box[side]}%`;
@@ -224,7 +225,7 @@
 
   /* ───── phim xem to giữa màn hình (nút Play film cạnh mã QR) ───── */
   function openFilm(id) {
-    const video = el("video", { src: `videos/${id}.mp4`, poster: `posters/${id}.jpg`, controls: true, autoplay: true, playsInline: true });
+    const video = el("video", { src: asset(`videos/${id}.mp4`), poster: asset(`posters/${id}.jpg`), controls: true, autoplay: true, playsInline: true });
     video.setAttribute("aria-label", filmName(id));
     openSheet(filmName(id), el("div", { className: "marquee" }, video));
     $("sheet").classList.add("cinema");
@@ -662,7 +663,7 @@
   function openQuiz() {
     const quiz = BOOK.quiz;
     const steps = [matchStep, ...quiz.situations.map((s) => (n) => choiceStep("Which idiom fits best?", s.answer, n, el("p", { textContent: s.text })))];
-    steps.push(...quiz.pictures.map((p) => (n) => choiceStep("Name the picture", p.answer, n, el("img", { src: `art/${p.answer + 1}.webp`, alt: "Picture clue" }))));
+    steps.push(...quiz.pictures.map((p) => (n) => choiceStep("Name the picture", p.answer, n, el("img", { src: asset(`art/${p.answer + 1}.webp`), alt: "Picture clue" }))));
     steps.push(...quiz.fills.map((f) => (n) => fillStep(f, n)));
     let at = 0, score = 0;
     const show = () => {

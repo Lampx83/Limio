@@ -50,6 +50,15 @@ describe("dàn trang sách", () => {
     expect(html).not.toMatch(/data-(from|to)=/);
   });
 
+  it("chế bản trang trí: trang tranh mang số chương La Mã và khung có hoa thị góc, ví dụ đầu dòng bằng hoạ tiết của thành ngữ", () => {
+    for (const [n, numeral] of ["I", "II", "III", "IV"].entries()) {
+      const first = pageWith(`data-video="bai001${"abcd"[n]}"`);
+      expect(sections[first - 1]).toContain(`<p class="numeral">${numeral}</p>`);
+      expect(sections[first - 1]!.match(/<svg class="corners"/g)).toHaveLength(2);
+      expect(sections[first]).toMatch(/<ul class="examples"><li><svg class="bullet"/);
+    }
+  });
+
   it("chữ «Links on page …» trỏ đúng trang nguồn", () => {
     const sources = pageWith(`data-title="Where the stories come from"`);
     const refs = [...html.matchAll(/Links on page (\d+)/g)].map((m) => +m[1]!);

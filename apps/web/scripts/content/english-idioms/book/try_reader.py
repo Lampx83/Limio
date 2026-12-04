@@ -93,7 +93,7 @@ with sync_playwright() as p:
     page.locator("#left .hot").click()
     page.wait_for_timeout(3200)
     state = film()
-    check(bool(state) and state["w"] > 0 and state["src"] == "videos/bai001a.mp4" and 1 < state["t"] < 6 and not state["controls"] and page.is_hidden("#sheet"), f"bấm tranh thì phim chạy ngay trong trang ({state})")
+    check(bool(state) and state["w"] > 0 and state["src"].startswith("videos/bai001a.mp4?v=") and 1 < state["t"] < 6 and not state["controls"] and page.is_hidden("#sheet"), f"bấm tranh thì phim chạy ngay trong trang ({state})")
     check(bool(state) and near(state["box"], art("left")), f"khung phim trùng khít bức tranh ({state and state['box']} / {art('left')})")
     box, video = state["box"], state["video"]
     check(video[1] < box[1] - 10 and video[3] > box[3] + 10, "dải chữ trên dưới của phim nằm ngoài khung tranh")

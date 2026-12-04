@@ -6,6 +6,7 @@ Thư mục video: intro.mp4, bai001a…d.mp4, ảnh bìa cùng tên .jpg và ph�
 xem.html (bọc sẵn doctype để mở trực tiếp), pages/, art/, videos/, posters/. Mọi đường dẫn tương đối, không gọi máy chủ nào
 ngoài phông Google.
 """
+import hashlib
 import json
 import re
 import shutil
@@ -23,6 +24,15 @@ def cues(path):
     seconds = lambda stamp: round(sum(float(v) * k for v, k in zip(reversed(stamp.split(":")), (1, 60, 3600))), 3)
     found = re.findall(r"([\d:.]+) --> ([\d:.]+)[^\n]*\n(.+?)(?:\n\n|\Z)", path.read_text(), re.S)
     return [[seconds(a), seconds(b), " ".join(text.split())] for a, b, text in found]
+
+
+def edition(out):
+    """Mã của bản dựng, đổi khi bất kỳ trang, tranh hay phim nào đổi."""
+    digest = hashlib.sha256()
+    for path in sorted(p for name in ("pages", "art", "videos", "posters") for p in (out / name).iterdir()):
+        digest.update(f"{path.parent.name}/{path.name}\0".encode())
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()[:10]
 
 
 def main(build, films, out):
@@ -50,15 +60,26 @@ def main(build, films, out):
     for f in FILMS:
         shutil.copy(films / f"{f}.mp4", out / "videos")
         shutil.copy(films / f"{f}.jpg", out / "posters")
-    data = {"aspect": book["width"] / book["height"], "pages": book["pages"], "captions": {f: cues(films / f"{f}.vtt") for f in FILMS[1:]}, **quiz}
+    captions = {f: cues(films / f"{f}.vtt") for f in FILMS[1:]}
+
+    def data(v):
+        stamped = lambda text: re.sub(r'src="(art/[^"]+)"', rf'src="\1?v={v}"', text) if v else text
+        pages = [{**page, "read": stamped(page["read"])} for page in book["pages"]]
+        return {"v": v, "aspect": book["width"] / book["height"], "pages": pages, "captions": captions, **quiz}
+
     read = lambda name: (HERE / name).read_text()
-    html = read("reader.html")
-    for slot, text in (("/*CSS*/", read("reader.css")), ("/*DATA*/", "window.BOOK = " + json.dumps(data).replace("</", "<\\/") + ";"),
-                       ("/*CORE*/", read("flip-core.js")), ("/*JS*/", read("reader.js"))):
-        assert slot in html, slot
-        html = html.replace(slot, text)
-    (out / "index.html").write_text(html)
-    (out / "xem.html").write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">' + html + "</body></html>")
+
+    def render(v):
+        html = read("reader.html")
+        for slot, text in (("/*CSS*/", read("reader.css")), ("/*DATA*/", "window.BOOK = " + json.dumps(data(v)).replace("</", "<\\/") + ";"),
+                           ("/*CORE*/", read("flip-core.js")), ("/*JS*/", read("reader.js"))):
+            assert slot in html, slot
+            html = html.replace(slot, text)
+        return html
+
+    # bản artifact có phiên bản riêng; bản đăng trên Limio gắn mã vào địa chỉ để trình duyệt không giữ trang cũ
+    (out / "index.html").write_text(render(""))
+    (out / "xem.html").write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">' + render(edition(out)) + "</body></html>")
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"đã ráp {out} ({size / 1e6:.1f} MB)")
 
