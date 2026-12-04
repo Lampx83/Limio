@@ -240,14 +240,17 @@ describe("recordPathShown / recordPathClick", () => {
         where: { userId: f.userId, eventType: LearningEventType.AdaptivePathUpdated },
       }),
     ).toBe(5); // + "luyện thêm: Bài 1"; "học tiếp: Bài 2" trùng khoá nên không ghi lại
-    expect(rows[0]!.payload).toMatchObject({
-      action: "shown",
-      suggestionType: "review",
-      targetLessonId: f.lessonIds[0],
-      surface: "course_home",
-      label: "needs_review",
-      position: 0,
-    });
+    // truy vấn không sắp thứ tự: hàng cần tìm có thể nằm bất kỳ đâu
+    expect(rows.map((r) => r.payload)).toContainEqual(
+      expect.objectContaining({
+        action: "shown",
+        suggestionType: "review",
+        targetLessonId: f.lessonIds[0],
+        surface: "course_home",
+        label: "needs_review",
+        position: 0,
+      }),
+    );
   });
 
   it("AC-2.14: bấm vào bước đã hiện thì ghi 'clicked'", async () => {
