@@ -160,6 +160,16 @@ def tip_block(t):
     return f"> [!meo] **Cách nhớ:**\n> {t.replace('Cách nhớ:', '').strip()}"
 
 
+# Chuyện nguồn gốc đã đọc nguồn (nguon-goc.json); thành ngữ chưa tra thì không có hộp, không đoán.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "nguon-goc.json"), encoding="utf-8") as _f:
+    ORIGINS = json.load(_f)
+
+
+def origin_block(o):
+    src = "; ".join(f"[{name}]({url})" for name, url in o["nguon"])
+    return "\n".join([f"> [!luu-y] **Nguồn gốc: {o['nhan']}**"] + [f"> {p}" for p in o["doan"]] + [f"> Nguồn: {src}"])
+
+
 def lesson_body(les):
     its = les["idioms"]
     out = []
@@ -175,6 +185,8 @@ def lesson_body(les):
         ex = "\n".join(f"- {en} — *{vi}*" for en, vi in it["e"])
         out.append("**Ví dụ**\n" + ex)
         out.append(tip_block(it["t"]))
+        if it["i"] in ORIGINS:
+            out.append(origin_block(ORIGINS[it["i"]]))
     out.append("## Ôn nhanh")
     rows = ["| Thành ngữ | Nghĩa tiếng Việt |", "| --- | --- |"]
     rows += [f"| **{it['i']}** | {it['v']} |" for it in its]
