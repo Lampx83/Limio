@@ -267,7 +267,7 @@ export default function LessonCompletionPrompt({
 
   const unmetVideoKeys = (autoComplete.requiredVideoKeys ?? []).filter((_, i) => requiredRatios[i]! < autoComplete.videoThresholdPct / 100).map((v) => v.key);
   /** Nội dung ở thanh đáy: một con số, một thanh, rồi mỗi việc chưa xong là một nút nhảy tới chỗ làm. Màn hẹp chỉ hiện việc đầu tiên. */
-  const docked = (pending: Array<{ key: string; icon: React.ReactNode; label: string; detail?: string }>, note?: string) => (
+  const docked = (pending: Array<{ key: string; icon: React.ReactNode; label: string; detail?: string; title?: string }>, note?: string) => (
     <div className="flex min-w-0 flex-col gap-1" data-testid="lesson-progress-dock">
       <div className="flex items-center gap-2">
         <p className="shrink-0 text-xs text-muted">
@@ -286,7 +286,7 @@ export default function LessonCompletionPrompt({
               type="button"
               data-todo={r.key}
               onClick={() => jumpToTodo(r.key as TodoKey, document, unmetVideoKeys)}
-              title={`${t("learn.completion.toComplete")} ${r.label}`}
+              title={r.title ?? `${t("learn.completion.toComplete")} ${r.label}`}
               className={`max-w-full items-center gap-1 rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-800 hover:bg-brand-200 ${i === 0 ? "inline-flex" : "hidden sm:inline-flex"}`}
             >
               {r.icon}
@@ -323,11 +323,15 @@ export default function LessonCompletionPrompt({
     </div>
   );
 
-  // Đã hoàn thành từ trước khi vào trang này — chỉ còn thanh tiến độ (đứng
-  // yên ở 100%), bỏ dải chip "để hoàn thành" vì không còn gì phải làm nữa.
+  // Đã hoàn thành từ trước khi vào trang này — thanh đứng yên ở 100% (hoàn thành không bị rút lại), bỏ dải chip
+  // "để hoàn thành". Riêng bài tập chưa nộp (quiz thêm hay thay sau ngày hoàn thành) thì phải báo, kẻo 100% mà
+  // trong bài vẫn ghi "chưa làm".
   if (completed && !justCompleted) {
-    const inSlot = intoSlot(docked([]));
-    return inSlot === undefined ? progressBar : inSlot;
+    const left = autoComplete.requireAllActivities ? autoComplete.pendingActivityCount : 0;
+    const label = t("learn.completion.notTakenYet");
+    const node = docked(left > 0 ? [{ key: "activities", icon: <ListChecks size={13} />, label, detail: String(left), title: label }] : []);
+    const inSlot = intoSlot(node);
+    return inSlot === undefined ? (left > 0 ? node : progressBar) : inSlot;
   }
 
   // Build the checklist rows. Each row has: icon, label (with live progress
