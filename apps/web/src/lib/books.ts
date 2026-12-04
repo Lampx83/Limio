@@ -21,6 +21,11 @@ export function findBook(slug: string): { courseSlug: string } | null {
 }
 
 /** Tệp trong sách: `index.html` hoặc `<thư mục>/<tên>.<đuôi>`; đường dẫn lạ → null. */
+/** Sách lật của một khoá (để trang khoá treo đường dẫn); khoá không có sách → null. */
+export function bookForCourse(courseSlug: string): string | null {
+  return Object.keys(BOOKS).find((book) => BOOKS[book]!.courseSlug === courseSlug) ?? null;
+}
+
 export function bookFileType(rel: string): string | null {
   const m = /^(?:[a-z]+\/)?[A-Za-z0-9_-]+\.([a-z0-9]+)$/.exec(rel);
   return m ? (BOOK_TYPES[m[1]!] ?? null) : null;

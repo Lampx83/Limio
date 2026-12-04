@@ -49,7 +49,7 @@ import { courseMetaLine, modulePrefix } from "@/lib/courseLabels";
 import MockExamCard from "@/components/exam/MockExamCard";
 import PaymentProcessingNotice from "@/components/PaymentProcessingNotice";
 import LearningPathList from "@/components/LearningPathList";
-import { CourseBookLine, CourseHeroCover } from "@/components/course/CourseHeroBook";
+import { CourseBookLine, CourseFlipbookLink, CourseHeroCover } from "@/components/course/CourseHeroBook";
 import CourseTeamPanel, { type CourseTeamState } from "@/components/course/CourseTeamPanel";
 
 export const dynamic = "force-dynamic";
@@ -333,6 +333,7 @@ export default async function LearnCoursePage({
                 {continueButtonText(enrollment.lastLessonId ? "continue" : "start", continueTitle, lang)}
               </Link>
             )}
+            <CourseFlipbookLink courseSlug={params.slug} label={t("course.readBook")} />
             {canViewCertificate && (
               <Link
                 href={`/learn/${params.slug}/certificate`}
