@@ -39,6 +39,17 @@ describe("dàn trang sách", () => {
     }
   });
 
+  it("trang tranh phim: khung trên chỉ chiếu đoạn nghĩa đen, khung dưới chiếu tiếp từ chỗ mở nghĩa", () => {
+    for (const film of ["bai001a", "bai001b", "bai001c", "bai001d"]) {
+      const top = new RegExp(`class="still top" data-video="${film}" data-to="([\\d.]+)"`).exec(html);
+      const bottom = new RegExp(`class="still bottom" data-video="${film}" data-from="([\\d.]+)"`).exec(html);
+      expect(top && bottom, film).toBeTruthy();
+      expect(bottom![1]).toBe(top![1]);
+      expect(+top![1]!).toBeGreaterThan(9);
+      expect(+top![1]!).toBeLessThan(16);
+    }
+  });
+
   it("chữ «Links on page …» trỏ đúng trang nguồn", () => {
     const sources = pageWith(`data-title="Where the stories come from"`);
     const refs = [...html.matchAll(/Links on page (\d+)/g)].map((m) => +m[1]!);

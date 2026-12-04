@@ -43,6 +43,27 @@
     return { s, x: place(fx, view.x, dx, width), y: place(fy, view.y, dy, height) };
   };
 
+  /**
+   * Khung phim chạy ngay trên trang (tỉ lệ theo bề ngang, cao của trang): rộng gần hết trang, đúng tỉ lệ phim,
+   * tâm trùng chỗ vừa bấm, đẩy vào trong nếu chạm mép.
+   */
+  function screen(spot, pageAspect, filmAspect) {
+    const w = clamp(Math.max(spot.w, 0.86), 0, 1);
+    const h = (w * pageAspect) / filmAspect;
+    return { x: clamp(spot.x + spot.w / 2 - w / 2, 0, 1 - w), y: clamp(spot.y + spot.h / 2 - h / 2, 0, 1 - h), w, h };
+  }
+
+  /**
+   * Điện thoại bật "trang web cho máy tính" bỏ qua thẻ viewport: trang dàn rộng ~980 rồi thu nhỏ, nút và chữ bé tí.
+   * Trả về số lần cần phóng lại (1 = trang đang đúng cỡ). iOS luôn báo cỡ màn hình theo chiều dọc.
+   */
+  function farOut(view, screen, coarse) {
+    const across = view.w > view.h ? Math.max(screen.w, screen.h) : Math.min(screen.w, screen.h);
+    if (!coarse || !across) return 1;
+    const times = view.w / across;
+    return times > 1.4 ? Math.min(times, 2.8) : 1;
+  }
+
   /** Vuốt khi đọc chữ lớn: 1 sang trang sau, -1 về trang trước, 0 là cuộn dọc hay chạm. */
   const swipe = (dx, dy) => (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 ? 0 : dx < 0 ? 1 : -1);
 
@@ -66,5 +87,5 @@
   const plain = (s) => s.toLowerCase().replace(/[^a-z']/g, "");
   const sameWord = (typed, answer) => plain(typed) !== "" && plain(typed) === plain(answer);
 
-  globalThis.FlipCore = { clamp, spreads, spreadOf, angles, perspective, zoomAt, swipe, dragProgress, settle, label, sameWord };
+  globalThis.FlipCore = { clamp, spreads, spreadOf, angles, perspective, zoomAt, screen, farOut, swipe, dragProgress, settle, label, sameWord };
 })();

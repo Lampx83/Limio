@@ -92,6 +92,11 @@ button:disabled { cursor: default; opacity: 0.35; }
 .book.small .hot .badge { padding: 7px; }
 .book.small .hot .badge b { display: none; }
 
+/* khung phim chạy ngay trên trang */
+.screen { position: absolute; z-index: 5; background: #000; border-radius: 8px; box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.6); touch-action: manipulation; }
+.screen video { display: block; width: 100%; height: 100%; border-radius: 8px; background: #000; }
+.screen .shut { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, 0.62); color: #fff; font: 400 20px/1 var(--utility); }
+
 .hint { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font: italic 14px var(--text); color: var(--muted); pointer-events: none; transition: opacity 0.4s; }
 .hint.gone { opacity: 0; }
 
@@ -105,7 +110,6 @@ button:disabled { cursor: default; opacity: 0.35; }
 .panel { position: relative; width: min(920px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
 .panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .panel h2 { margin: 0; font: 400 26px/1.15 var(--display); min-width: 0; }
-.panel video { width: 100%; max-height: 72vh; background: #000; border-radius: 10px; }
 
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
 .thumbs .pair { display: grid; grid-template-columns: 1fr 1fr; align-content: start; border-radius: 6px; padding: 5px; }
@@ -213,12 +217,25 @@ button:disabled { cursor: default; opacity: 0.35; }
 .reading .sources dd { margin: 0 0 6px; font-size: 15px; }
 .reading .sources dd span { display: block; font: 13px/1.4 var(--utility); color: #5d6674; word-break: break-all; }
 /* chỗ bấm: phim, quiz, sang trang */
+.reading [hidden] { display: none; }
+.reading .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 10px 0 4px; }
 .reading :is([data-video], [data-quiz]) { cursor: pointer; }
 .reading .qr { margin: 1.4em 0; padding: 14px; border-radius: 12px; background: rgba(15, 94, 87, 0.08); text-align: center; }
 .reading .qr-text { display: flex; flex-direction: column; font-size: 16px; }
 .reading .go { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px auto 0; padding: 11px 22px; border-radius: 99px; background: var(--teal); color: #fff; font: 700 16px var(--utility); }
 .reading .go svg { width: 17px; height: 17px; fill: var(--gold); }
 .reading .go.onward { margin-top: 30px; background: none; border: 1.5px solid var(--teal); color: var(--teal); }
+
+/* điện thoại hiện trang kiểu máy tính (flip-core farOut): phóng nút và chữ; luật màn hẹp phải nhắc lại vì media query không bắt được */
+.far :is(.bar, .reading, .sheet, .hot .badge, .hint, .invite, .screen .shut, .screen video), .far > .foot { zoom: var(--far); }
+.far .tool span { display: none; }
+.far .tool.primary span { display: inline; }
+.far .tool.optional, .far #zoom { display: none; }
+.far .bar { gap: 6px; }
+.far .bar h1 { font-size: 17px; }
+.far > .foot { gap: 8px; }
+.far .where { min-width: 92px; font-size: 12.5px; }
+.far .card .match { column-gap: 34px; }
 
 @media (prefers-reduced-motion: reduce) {
   .zoomer, .edges, .hot .badge, .hint { transition: none; }

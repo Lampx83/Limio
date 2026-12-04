@@ -18,6 +18,8 @@ const STILLS: [string, string][] = [
 ];
 const FILMS = ["bai001a", "bai001b", "bai001c", "bai001d"];
 const FILM_CODES = ["ei1a", "ei1b", "ei1c", "ei1d"];
+/** Giây phim mở nghĩa (F.reveal trong timeline.js của templates/rosie.py): trước đó là cảnh nghĩa đen và đếm ngược đoán. */
+const REVEAL = [12.67, 13.63, 11.67, 11.79];
 const FACES = ["rosie", "arthur", "claire", "ben", "leo", "harper", "pike", "biscuit"];
 /**
  * Mỗi thành ngữ một màu chương và một trang đứng trước câu chuyện. Có tranh vẽ riêng thì là trang tranh (minh hoạ tưởng
@@ -285,9 +287,9 @@ function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
       frame: false,
       title: esc(idiom.name),
       accent,
-      art: `${wallpaper(`wall${n}`, 1.35)}<figure class="still top" data-video="${film}"><img src="assets/${literal}.jpg" alt=""><figcaption>What it sounds like</figcaption></figure>
+      art: `${wallpaper(`wall${n}`, 1.35)}<figure class="still top" data-video="${film}" data-to="${REVEAL[n]}"><img src="assets/${literal}.jpg" alt=""><figcaption>What it sounds like</figcaption></figure>
         <div class="headword"><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p>${fleuron(motif)}</div>
-        <figure class="still bottom" data-video="${film}"><img src="assets/${meaning}.jpg" alt=""><figcaption>What it means</figcaption></figure>`,
+        <figure class="still bottom" data-video="${film}" data-from="${REVEAL[n]}"><img src="assets/${meaning}.jpg" alt=""><figcaption>What it means</figcaption></figure>`,
     },
     {
       cls: "idiom-text",

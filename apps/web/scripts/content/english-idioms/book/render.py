@@ -26,7 +26,7 @@ PROBE = """() => {
       over: body ? body.scrollHeight - body.clientHeight : 0,
       hot: [...page.querySelectorAll('[data-video],[data-quiz]')].map(el => {
         const r = el.getBoundingClientRect();
-        return { video: el.dataset.video || null, quiz: !!el.dataset.quiz, x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
+        return { video: el.dataset.video || null, quiz: !!el.dataset.quiz, from: +el.dataset.from || 0, to: +el.dataset.to || 0, x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
       }),
     };
   });
@@ -52,7 +52,7 @@ def main(folder):
             page.screenshot(path=str(base / "pages" / f"{s['n']:02d}.jpg"), type="jpeg", quality=86, full_page=True,
                             clip={"x": s["x"] + BLEED, "y": s["y"] + BLEED, "width": TRIM_W, "height": TRIM_H})
             out.append({"n": s["n"], "hot": [
-                {"video": h["video"], "quiz": h["quiz"],
+                {"video": h["video"], "quiz": h["quiz"], "from": h["from"], "to": h["to"],
                  "x": clamp((h["x"] - BLEED) / TRIM_W), "y": clamp((h["y"] - BLEED) / TRIM_H),
                  "w": clamp(min(h["w"], TRIM_W) / TRIM_W),
                  "h": clamp((min(h["y"] + h["h"], BLEED + TRIM_H) - max(h["y"], BLEED)) / TRIM_H)}

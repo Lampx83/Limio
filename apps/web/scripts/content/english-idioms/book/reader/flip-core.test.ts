@@ -97,4 +97,33 @@ describe("toán lật trang của sách lật", () => {
     expect(core.swipe(-30, 0)).toBe(0);
     expect(core.swipe(-90, 140)).toBe(0);
   });
+
+  it("phim chạy ngay trên trang: khung hình đúng tỉ lệ phim, phủ lên chỗ vừa bấm, không lọt ra ngoài trang", () => {
+    const aspect = 1440 / 1776;
+    const still = { x: 0.07, y: 0.05, w: 0.85, h: 0.31 };
+    const top = core.screen(still, aspect, 16 / 9);
+    const bottom = core.screen({ ...still, y: 0.64 }, aspect, 16 / 9);
+    const code = core.screen({ x: 0.17, y: 0.86, w: 0.66, h: 0.09 }, aspect, 16 / 9);
+    for (const box of [top, bottom, code]) {
+      expect((box.w * aspect) / box.h).toBeCloseTo(16 / 9);
+      expect(box.w).toBeGreaterThanOrEqual(0.85);
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.w).toBeLessThanOrEqual(1.0001);
+      expect(box.y + box.h).toBeLessThanOrEqual(1.0001);
+    }
+    expect(top.y + top.h / 2).toBeCloseTo(still.y + still.h / 2, 1);
+    expect(bottom.y).toBeGreaterThan(top.y + top.h);
+    expect(code.y + code.h).toBeCloseTo(1);
+  });
+
+  it("điện thoại bị hiện kiểu máy tính (trang rộng ~980 thu nhỏ lại): phóng nút và chữ về đúng cỡ", () => {
+    expect(core.farOut({ w: 980, h: 2100 }, { w: 412, h: 915 }, true)).toBeCloseTo(980 / 412);
+    expect(core.farOut({ w: 390, h: 780 }, { w: 390, h: 844 }, true), "điện thoại hiện đúng cỡ").toBe(1);
+    expect(core.farOut({ w: 844, h: 340 }, { w: 390, h: 844 }, true), "nằm ngang: iOS báo màn hình theo chiều dọc").toBe(1);
+    expect(core.farOut({ w: 1024, h: 1300 }, { w: 1024, h: 1366 }, true), "máy tính bảng").toBe(1);
+    expect(core.farOut({ w: 1440, h: 860 }, { w: 800, h: 600 }, false), "máy tính dùng chuột").toBe(1);
+    expect(core.farOut({ w: 980, h: 2100 }, { w: 0, h: 0 }, true), "không biết cỡ màn hình").toBe(1);
+    expect(core.farOut({ w: 2000, h: 4000 }, { w: 360, h: 800 }, true), "có trần").toBe(2.8);
+  });
 });

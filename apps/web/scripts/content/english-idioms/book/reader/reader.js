@@ -39,14 +39,19 @@
   function layout() {
     const page = pageW ? currentPage() : initialPage();
     finishNow();
+    // điện thoại hiện trang kiểu máy tính: phóng lại nút và chữ trước khi đo khung sách
+    const far = core.farOut({ w: window.innerWidth, h: window.innerHeight }, { w: window.screen.width, h: window.screen.height }, window.matchMedia("(pointer: coarse)").matches);
+    const app = document.querySelector(".app");
+    app.classList.toggle("far", far > 1);
+    app.style.setProperty("--far", far);
     const { width, height, top: stageTop } = stage.getBoundingClientRect();
-    const phone = width < 640;
+    const phone = width / far < 640;
     leaveZoom();
     single = reading || phone || width < height * 1.05;
     list = core.spreads(total, single);
     index = core.spreadOf(list, page);
     const columns = single ? 1 : 2;
-    const margin = single ? (phone ? 7 : 18) : Math.max(36, width * 0.05);
+    const margin = single ? (phone ? 7 * far : 18) : Math.max(36, width * 0.05);
     pageH = Math.floor(Math.min(height - (phone ? 12 : 34), (width - margin * 2) / columns / BOOK.aspect));
     pageW = Math.floor(pageH * BOOK.aspect);
     const bookTop = Math.max(4, (height - pageH - 20) / 2);
@@ -59,8 +64,8 @@
     sides.right.style.left = `${single ? 0 : pageW}px`;
     // lời mời đọc chữ lớn nằm ở khoảng trống dưới trang, chỉ hiện khi có chỗ
     const below = bookTop + pageH + 20;
-    $("invite").style.top = `${below}px`;
-    $("invite").hidden = reading || !phone || below + 46 > height;
+    $("invite").style.top = `${below / far}px`;
+    $("invite").hidden = reading || !phone || below + 46 * far > height;
     $("slider").max = String(list.length - 1);
     rest();
   }
@@ -84,7 +89,7 @@
   }
 
   function stacks(spread) {
-    const most = single && window.innerWidth < 640 ? 5 : 15;
+    const most = single && (window.innerWidth < 640 || document.querySelector(".app.far")) ? 5 : 15;
     const thick = (pages) => (pages <= 0 ? 0 : Math.min(most, 2 + pages * 0.55));
     const before = spread.left ?? (spread.right ?? 1) - 1;
     const after = total - (spread.right ?? spread.left ?? total);
@@ -112,6 +117,7 @@
     preloadAround(page);
     store.set("idioms-page", String(page));
     if (reading) renderReading(page);
+    else placeFilm();
     try { history.replaceState(null, "", page === 1 ? location.pathname + location.search : `#page-${page}`); } catch { /* khung xem không cho đổi địa chỉ */ }
   }
 
@@ -121,18 +127,86 @@
     if (id === "intro") return "Intro film: four idioms";
     return BOOK.idioms[["bai001a", "bai001b", "bai001c", "bai001d"].indexOf(id)]?.name ?? "Film";
   }
+  const playName = ({ from, to }) => (to ? "Play scene" : from ? "Play meaning" : "Play film");
+
+  /* ───── phim chạy ngay trên trang ───── */
+  let film = null; // { node, video, page?, spot?, restore? }
+  /** Một khung hình nhỏ có nút tắt. `to`: đoạn dừng lại ở đó một lần; bấm chạy tiếp thì xem hết. */
+  function makeScreen({ video: id, from = 0, to = 0 }) {
+    const video = el("video", { src: `videos/${id}.mp4${from ? `#t=${from}` : ""}`, controls: true, autoplay: true, playsInline: true });
+    if (!from) video.poster = `posters/${id}.jpg`;
+    video.setAttribute("aria-label", filmName(id));
+    let held = !to;
+    video.addEventListener("loadedmetadata", () => { if (from && video.currentTime < from - 0.5) video.currentTime = from; });
+    video.addEventListener("timeupdate", () => {
+      if (held || video.currentTime < to - 0.15) return;
+      held = true;
+      if (video.currentTime < to + 0.8) video.pause();
+    });
+    const shut = el("button", { className: "shut", textContent: "×", title: "Close film" });
+    shut.setAttribute("aria-label", "Close film");
+    shut.addEventListener("click", stopFilm);
+    const node = el("div", { className: "screen" }, video, shut);
+    // bấm, kéo trên khung phim là chuyện của phim, không lật trang
+    for (const kind of ["pointerdown", "pointermove", "pointerup", "click"]) node.addEventListener(kind, (event) => event.stopPropagation());
+    return { node, video };
+  }
+  function stopFilm() {
+    if (!film) return;
+    const { node, video, restore } = film;
+    film = null;
+    video.pause();
+    node.remove();
+    restore?.();
+  }
+  /** Đặt khung phim đúng chỗ trên trang đang mở; trang đó không còn trước mắt thì tắt. */
+  function placeFilm() {
+    if (!film?.spot) return;
+    const spread = list[index];
+    const side = spread.left === film.page ? "left" : spread.right === film.page ? "right" : null;
+    if (!side) return stopFilm();
+    const box = core.screen(film.spot, BOOK.aspect, 16 / 9);
+    Object.assign(film.node.style, { left: `${parseFloat(sides[side].style.left) + box.x * pageW}px`, top: `${box.y * pageH}px`, width: `${box.w * pageW}px`, height: `${box.h * pageH}px` });
+  }
+  function playOnPage(page, spot) {
+    finishNow();
+    stopFilm();
+    $("hint").classList.add("gone");
+    film = { ...makeScreen(spot), page, spot };
+    book.append(film.node);
+    placeFilm();
+    film.video.play()?.catch(() => {});
+  }
+  /** Ở chế độ đọc chữ lớn: phim thế chỗ bức hình, hoặc chen ngay trên nút bấm. */
+  function playInText(host) {
+    stopFilm();
+    const made = makeScreen({ video: host.dataset.video, from: Number(host.dataset.from ?? 0), to: Number(host.dataset.to ?? 0) });
+    made.node.classList.add("flow");
+    const picture = host.querySelector(":scope > img");
+    if (picture) {
+      picture.before(made.node);
+      picture.hidden = true;
+    } else {
+      const go = host.querySelector(":scope > .go");
+      if (go) go.before(made.node);
+      else host.append(made.node);
+    }
+    film = { ...made, restore: () => picture && (picture.hidden = false) };
+    film.video.play()?.catch(() => {});
+  }
+
   function hotspots(side, n) {
     for (const spot of BOOK.pages[n - 1].hot) {
-      const title = spot.quiz ? "Start the quiz" : `Play: ${filmName(spot.video)}`;
+      const title = spot.quiz ? "Start the quiz" : `${playName(spot)}: ${filmName(spot.video)}`;
       const button = el("button", { className: `hot${spot.h < 0.2 ? " row" : ""}`, title });
       button.setAttribute("aria-label", title);
       Object.assign(button.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
-      button.innerHTML = `<span class="badge">${PLAY}<b>${spot.quiz ? "Start quiz" : "Play film"}</b></span>`;
+      button.innerHTML = `<span class="badge">${PLAY}<b>${spot.quiz ? "Start quiz" : playName(spot)}</b></span>`;
       button.addEventListener("click", (event) => {
         event.stopPropagation();
         if (dragged) return;
         if (spot.quiz) openQuiz();
-        else openFilm(spot.video);
+        else playOnPage(n, spot);
       });
       sides[side].append(button);
     }
@@ -141,6 +215,7 @@
   /* ───── tờ giấy đang lật ───── */
   /** Dựng tờ nằm giữa hai thế mở a < b: mặt trước là trang phải của a, mặt sau là trang trái của b. */
   function lift(a, b) {
+    stopFilm();
     const from = list[a], to = list[b];
     const front = from.right;
     const back = single ? null : to.left;
@@ -301,12 +376,13 @@
       if (event.key === "Escape") closeSheet();
       return;
     }
-    if (event.target.tagName === "INPUT") return;
+    // đang đứng trong khung phim thì phím mũi tên là để tua, không lật trang
+    if (event.target.tagName === "INPUT" || (event.target.tagName === "VIDEO" && event.key !== "Escape")) return;
     const keys = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
     if (event.key in keys) go((turn ? (turn.target ? turn.b : turn.a) : index) + keys[event.key]);
     else if (event.key === "Home") go(0);
     else if (event.key === "End") go(list.length - 1);
-    else if (event.key === "Escape") leaveZoom();
+    else if (event.key === "Escape") { stopFilm(); leaveZoom(); }
     else return;
     event.preventDefault();
   });
@@ -439,14 +515,14 @@
   function renderReading(n) {
     if (n === shown) return;
     shown = n;
+    stopFilm();
     page$.innerHTML = BOOK.pages[n - 1].read ?? "";
     const article = page$.querySelector("article") ?? page$.appendChild(el("article"));
-    const last = new Map(); // mỗi phim một nút, đặt ở chỗ cuối cùng nhắc tới nó
     for (const node of article.querySelectorAll("[data-video], [data-quiz]")) {
-      node.addEventListener("click", () => (node.dataset.video ? openFilm(node.dataset.video) : openQuiz()));
-      last.set(node.dataset.video ?? "quiz", node);
+      const { video, from, to } = node.dataset;
+      node.addEventListener("click", () => (video ? playInText(node) : openQuiz()));
+      node.append(action(video ? playName({ from: Number(from ?? 0), to: Number(to ?? 0) }) : "Start quiz", PLAY));
     }
-    for (const node of last.values()) node.append(action(node.dataset.video ? "Play film" : "Start quiz", PLAY));
     for (const item of article.querySelectorAll(".contents li")) {
       const target = Number(item.querySelector("b")?.textContent);
       const link = el("button", {});
@@ -473,6 +549,7 @@
     leaveZoom();
     reading = on;
     shown = 0;
+    stopFilm();
     store.set("idioms-read", on ? "on" : "off");
     dress();
     layout();
@@ -503,6 +580,7 @@
   let opener = null;
   function openSheet(title, ...content) {
     finishNow();
+    stopFilm();
     leaveZoom();
     if ($("sheet").hidden) opener = document.activeElement;
     $("sheet-title").textContent = title;
@@ -511,19 +589,12 @@
     $("sheet-close").focus();
   }
   function closeSheet() {
-    $("sheet-body").querySelector("video")?.pause();
     $("sheet-body").replaceChildren();
     $("sheet").hidden = true;
     opener?.focus?.();
   }
   $("sheet-close").addEventListener("click", closeSheet);
   $("sheet").addEventListener("click", (event) => { if (event.target === $("sheet")) closeSheet(); });
-
-  function openFilm(id) {
-    const video = el("video", { src: `videos/${id}.mp4`, poster: `posters/${id}.jpg`, controls: true, autoplay: true, playsInline: true });
-    openSheet(filmName(id), video);
-    video.play()?.catch(() => {});
-  }
 
   $("contents-open").addEventListener("click", () => {
     const grid = el("div", { className: "thumbs" });
