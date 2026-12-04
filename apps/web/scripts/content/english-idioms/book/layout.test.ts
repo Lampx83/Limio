@@ -7,12 +7,60 @@ import { readBook } from "./content";
 import { markIdiom, renderBook } from "./layout";
 
 const book = readBook(JSON.parse(readFileSync(join(__dirname, "source/en.json"), "utf8")));
-const html = renderBook(book, (code) => `<svg data-code="${code}"></svg>`);
+const qr = (code: string) => `<svg data-code="${code}"></svg>`;
+const html = renderBook(book, qr);
+/** Bản khi đã có đủ tranh vẽ riêng (art.py) cho bìa, trang đầu và các trang chuyện. */
+const drawnHtml = renderBook(book, qr, () => true);
 
 describe("dàn trang sách", () => {
+  const sections = html.split('<section class="page ').slice(1);
+  const pageWith = (needle: string) => sections.findIndex((s) => s.includes(needle)) + 1;
+
   it("số trang chia hết cho 4 để đóng sách được", () => {
-    const pages = html.match(/<section class="page /g) ?? [];
-    expect(pages.length).toBe(24);
+    expect(sections.length).toBe(36);
+  });
+
+  it("mục lục chỉ đúng số trang", () => {
+    const contents = [...html.matchAll(/<li class="[^"]*"><span>([^<]+)<\/span><i><\/i><b>(\d+)<\/b><\/li>/g)].map((m) => [m[1]!, +m[2]!] as const);
+    expect(contents.length).toBeGreaterThanOrEqual(11);
+    for (const [title, page] of contents) {
+      const heading = title.replace(/^Lesson 1: /, "");
+      expect(sections[page - 1], `${title} → trang ${page}`).toContain(`data-title="${heading}"`);
+    }
+  });
+
+  it("mỗi thành ngữ có bốn trang liền nhau: tranh phim, cách dùng, tranh chuyện, chuyện", () => {
+    for (const [n, film] of ["bai001a", "bai001b", "bai001c", "bai001d"].entries()) {
+      const first = pageWith(`data-video="${film}"`);
+      expect(first % 2, "tranh phim nằm trang trái").toBe(0);
+      expect(sections[first]).toContain(`data-code="ei1${"abcd"[n]}"`);
+      expect(sections[first + 1]).toContain("story-plate");
+      expect(sections[first + 2]).toContain("The story behind it");
+    }
+  });
+
+  it("chữ «Links on page …» trỏ đúng trang nguồn", () => {
+    const sources = pageWith(`data-title="Where the stories come from"`);
+    const refs = [...html.matchAll(/Links on page (\d+)/g)].map((m) => +m[1]!);
+    expect(refs).toEqual([sources, sources, sources, sources]);
+  });
+
+  it("tranh vẽ riêng cho sách: trang nào dùng thì art.py có vẽ, art.py vẽ thì sách có dùng", () => {
+    const drawn = [...readFileSync(join(__dirname, "art.py"), "utf8").matchAll(/^    "(\w+)": \("\d+:\d+"/gm)].map((m) => m[1]!);
+    const used = [...drawnHtml.matchAll(/assets\/art-(\w+)\.webp/g)].map((m) => m[1]!);
+    expect(new Set(used)).toEqual(new Set(drawn));
+  });
+
+  it("chưa có tranh riêng thì trang chuyện là trang trích dẫn, câu trích đúng nguyên văn trong truyện", () => {
+    expect(html).not.toMatch(/art-(ensemble|frontis|newsboy|scribe|harbour|parade)\.webp/);
+    const quotes = [...html.matchAll(/<blockquote class="pull"><p>([^<]+)<\/p>/g)].map((m) => m[1]!);
+    expect(quotes.length).toBe(4);
+    for (const [n, quote] of quotes.entries()) expect(book.lesson.idioms[n]!.origin.paragraphs.join(" ")).toContain(quote);
+  });
+
+  it("có tranh riêng thì trang chuyện dùng tranh", () => {
+    expect(drawnHtml).not.toContain('class="pull"');
+    expect(drawnHtml).toContain("art-newsboy.webp");
   });
 
   it("mọi mã QR in trong sách đều có đích trên web", () => {
@@ -29,6 +77,29 @@ describe("dàn trang sách", () => {
     expect(markIdiom("Her youngest grandson is the apple of her eye.", "the apple of one's eye")).toContain("<mark>the apple of her eye</mark>");
     expect(markIdiom("Don't let the kids turn into couch potatoes.", "couch potato")).toContain("<mark>couch potatoes</mark>");
     expect(markIdiom("Smart cookie appears in 1939.", "smart cookie")).toContain("<mark>Smart cookie</mark>");
+  });
+
+  it("chữ nhìn thấy không còn nháy thẳng hay gạch dài hở hai bên", () => {
+    const text = html.replace(/<head>[\s\S]*?<\/head>/, "").replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "\n").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    expect(text.match(/[^\n]*['"][^\n]*/g) ?? []).toEqual([]);
+    expect(text).not.toContain(" — ");
+  });
+
+  it("mở sách: tranh đầu đối diện trang tên sách, sau đó là trang ghi chú xuất bản và mục lục", () => {
+    expect(sections[1]).toMatch(/^left frontis/);
+    expect(sections[2]).toMatch(/^right title-page/);
+    expect(sections[3]).toMatch(/^left imprint/);
+    expect(sections[3]).toContain("AI image and video tools");
+    expect(sections[4]).toMatch(/^right contents-page/);
+  });
+
+  it("đầu trang chạy: trang chẵn mang tên sách, trang lẻ mang tên phần; mục lục không có", () => {
+    for (const section of sections) {
+      const head = section.match(/<header class="runhead">([^<]*)<\/header>/)?.[1];
+      if (head && section.startsWith("left")) expect(head).toBe("English Idioms");
+      if (head && section.startsWith("right")) expect(head).not.toBe("English Idioms");
+    }
+    expect(sections[4]).not.toContain("runhead");
   });
 
   it("không dùng dấu chấm giữa để nối thông tin", () => {
