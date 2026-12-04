@@ -5,7 +5,7 @@
   python3 render.py rosie assets/rosie/l001 <ra> [--only bai001a] [--stills 1,9,12]      # server (Playwright + ffmpeg)
 
 Mỗi phim một thư mục <bài>/<mã> chứa canh-1.mp4 … canh-4.mp4 (clip LTX) và idiom.wav. Khi dò lời theo độ to bị lệch, thêm
-"speech": {"2": [đầu, cuối]} vào mục đó trong phim.json. Ra: <ra>/rosie-<mã>.mp4 và .vtt.
+"speech": {"2": [đầu, cuối]} vào mục đó trong phim.json. Ra: <ra>/rosie-<mã>.mp4, .vtt và .khung.vtt (chữ cho phim chiếu trong khung tranh sách lật).
 """
 import argparse, json, os, shutil, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -40,13 +40,23 @@ def stamp(t):
     return f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{t % 60:06.3f}"
 
 
+def spoken(film, F):
+    """Câu thoại của bốn cảnh: (đầu, cuối, chữ)."""
+    return [(s["at"] + s["before"], s["at"] + s["before"] + (s["s1"] - s["s0"]) + 0.6, line["en"]) for s, line in zip(F["scenes"], film["LINES"])]
+
+
+def frame_cues(film, F):
+    """Chữ nằm ở dải dưới phim, bị cắt mất khi phim chiếu lọt trong khung tranh của sách lật: câu hỏi nghĩa đen, câu thoại, lời mời đoán."""
+    D = film["D"]
+    return sorted(spoken(film, F) + [(0.4, F["scenes"][0]["before"] - 0.15, D["literalVi"] + "?"), (F["idiom"] + 0.3, F["reveal"], D.get("guess", "Đoán nghĩa trước khi xem tiếp"))])
+
+
 def captions(path, film, F):
-    cues = []
-    for n, (s, line) in enumerate(zip(F["scenes"], film["LINES"])):
-        a = s["at"] + s["before"]
-        cues.append((a, a + (s["s1"] - s["s0"]) + 0.6, line["en"]))
-        if n == 0: cues.append((F["idiom"], F["c3"], film["D"]["idiom"]))
-    cues.append((F["say"], F["end"], f"{film['D']['idiom']}: {film['D']['vi']}"))
+    cues = spoken(film, F) + [(F["idiom"], F["c3"], film["D"]["idiom"]), (F["say"], F["end"], f"{film['D']['idiom']}: {film['D']['vi']}")]
+    write_vtt(path, cues)
+
+
+def write_vtt(path, cues):
     with open(path, "w") as f:
         f.write("WEBVTT\n\n" + "".join(f"{stamp(a)} --> {stamp(b)}\n{t}\n\n" for a, b, t in sorted(cues)))
 
@@ -94,7 +104,9 @@ def main(argv, make_tones):
         print("==", film["key"], film["skin"], flush=True)
         F = phim.prepare(folder, short=True, speech=speech, extra={"D": film["D"], "LINES": film["LINES"], "SKIN": film["skin"]})
         audio = None if stills else phim.soundtrack(o.out, F, tick, ting, folder, film["key"])
-        if not stills: captions(os.path.join(o.out, f"rosie-{film['key']}.vtt"), film, F)
+        if not stills:
+            captions(os.path.join(o.out, f"rosie-{film['key']}.vtt"), film, F)
+            write_vtt(os.path.join(o.out, f"rosie-{film['key']}.khung.vtt"), frame_cues(film, F))
         jobs.append((film["key"], rel, o.out, stills, audio, F["end"]))
     with ProcessPoolExecutor(max_workers=min(4, len(jobs))) as pool:
         for key in pool.map(render, jobs): print("xong", key, flush=True)

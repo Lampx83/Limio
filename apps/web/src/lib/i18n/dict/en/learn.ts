@@ -135,6 +135,7 @@ export const enLearn: PartialDict<typeof viLearn> = {
   "learn.home.tilePoints": "Engagement points",
   "learn.home.xpGuide": "How points work",
   "learn.home.viewCertificate": "View certificate",
+  "course.readBook": "Read the book",
   "learn.home.yourPath": "Your learning path",
   "learn.home.yourPathHint": "Suggestions based on your results. You can still study any lesson you like.",
   "learn.home.content": "Course content",

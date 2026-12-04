@@ -38,5 +38,17 @@ class EnglishPlanTest(unittest.TestCase):
             plan("bai002", "en")
 
 
+class FrameCuesTest(unittest.TestCase):
+    def test_carries_the_on_screen_lines_that_a_picture_frame_crops_off(self):
+        film = {"D": {"idiom": "big cheese", "vi": "The boss", "literalVi": "A giant cheese", "guess": "Guess the meaning before you go on"},
+                "LINES": [{"en": f"line {n}"} for n in range(4)]}
+        F = {"scenes": [{"at": at, "before": 2.0, "s0": 1.0, "s1": 3.0} for at in (0.0, 10.0, 15.0, 20.0)],
+             "idiom": 5.35, "c3": 7.0, "reveal": 10.0, "say": 25.5, "end": 28.0}
+        cues = rosie.frame_cues(film, F)
+        self.assertEqual([c[2] for c in cues], ["A giant cheese?", "line 0", "Guess the meaning before you go on", "line 1", "line 2", "line 3"])
+        for got, want in zip(cues[0][:2] + cues[2][:2], (0.4, 1.85, 5.65, 10.0)):
+            self.assertAlmostEqual(got, want)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -44,16 +44,6 @@
   };
 
   /**
-   * Khung phim chạy ngay trên trang (tỉ lệ theo bề ngang, cao của trang): rộng gần hết trang, đúng tỉ lệ phim,
-   * tâm trùng chỗ vừa bấm, đẩy vào trong nếu chạm mép.
-   */
-  function screen(spot, pageAspect, filmAspect) {
-    const w = clamp(Math.max(spot.w, 0.86), 0, 1);
-    const h = (w * pageAspect) / filmAspect;
-    return { x: clamp(spot.x + spot.w / 2 - w / 2, 0, 1 - w), y: clamp(spot.y + spot.h / 2 - h / 2, 0, 1 - h), w, h };
-  }
-
-  /**
    * Điện thoại bật "trang web cho máy tính" bỏ qua thẻ viewport: trang dàn rộng ~980 rồi thu nhỏ, nút và chữ bé tí.
    * Trả về số lần cần phóng lại (1 = trang đang đúng cỡ). iOS luôn báo cỡ màn hình theo chiều dọc.
    */
@@ -87,5 +77,14 @@
   const plain = (s) => s.toLowerCase().replace(/[^a-z']/g, "");
   const sameWord = (typed, answer) => plain(typed) !== "" && plain(typed) === plain(answer);
 
-  globalThis.FlipCore = { clamp, spreads, spreadOf, angles, perspective, zoomAt, screen, farOut, swipe, dragProgress, settle, label, sameWord };
+  /** Phim 1280×720 lọt trong khung tranh: phóng sao cho vùng hình `view` phủ kín khung tỉ lệ `aspect`; số đo theo % khung. */
+  function cover([x, y, w, h], aspect) {
+    const wide = aspect > w / h;
+    const seen = wide ? { w, h: w / aspect } : { w: h * aspect, h };
+    const left = x + (w - seen.w) / 2, top = y + (h - seen.h) / 2;
+    return { width: (1280 / seen.w) * 100, height: (720 / seen.h) * 100, left: (-left / seen.w) * 100, top: (-top / seen.h) * 100 };
+  }
+  const cueAt = (cues, t) => cues?.find(([a, b]) => t >= a && t < b)?.[2] ?? "";
+
+  globalThis.FlipCore = { cover, cueAt, clamp, spreads, spreadOf, angles, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
 })();

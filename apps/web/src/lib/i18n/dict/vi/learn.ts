@@ -132,6 +132,7 @@ export const viLearn = {
   "learn.home.tilePoints": "Điểm tương tác",
   "learn.home.xpGuide": "Cách tính điểm",
   "learn.home.viewCertificate": "Xem chứng nhận",
+  "course.readBook": "Đọc sách",
   "learn.home.yourPath": "Lộ trình của bạn",
   "learn.home.yourPathHint": "Gợi ý dựa trên kết quả làm bài của bạn. Bạn vẫn có thể học bất kỳ bài nào.",
   "learn.home.content": "Nội dung khoá học",

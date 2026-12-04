@@ -82,3 +82,12 @@ describe("đọc sách lật trên Limio", () => {
     expect((await open("english-idioms/pages/99.jpg")).status).toBe(404);
   });
 });
+
+describe("sách của khoá", () => {
+  it("trang khoá hỏi được khoá nào có sách để treo đường dẫn", async () => {
+    const { bookForCourse } = await import("./books");
+    expect(bookForCourse("english-idioms")).toBe("english-idioms");
+    expect(bookForCourse("tieng-anh-6")).toBeNull();
+    expect(bookForCourse("toString")).toBeNull();
+  });
+});

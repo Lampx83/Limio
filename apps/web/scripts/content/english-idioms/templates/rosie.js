@@ -3,6 +3,11 @@
 const P2 = (css, html) => P(css, html);
 const colour = (text, c) => text.replace(new RegExp(D.hl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), (m) => `<span style="${c}">${m}</span>`);
 
+// Nhịp chuyển giữa ba cảnh sau (cảnh đầu đã có đoạn đoán và mở nghĩa): hình dịu xuống, tan sang cảnh mới dưới tên
+// thành ngữ cùng ba chấm đếm cảnh, rồi sáng lại. Nằm gọn trong quãng lặng trước câu thoại nên tiếng và phụ đề giữ nguyên.
+const soft = (t, a, b, d) => Math.min(io(seg(t, a, a + d)), 1 - io(seg(t, b - d, b)));
+const bridge = (t, at) => ({ dim: 0.62 * soft(t, at - 0.5, at + 1.35, 0.55), mark: soft(t, at - 0.25, at + 1.2, 0.45), mix: io(seg(t, at, at + 0.8)) });
+
 // Màn chiếu cảnh phim (như film.js): gọi trả về với t, nó đổi khung và gom lời hứa giải mã ảnh vào pending.
 const screen = (parent, css, pending) => {
   const wrap = el(parent, css + ";overflow:hidden;background:#000");
@@ -16,7 +21,7 @@ const screen = (parent, css, pending) => {
   };
   const frame = (t) => {
     let i = 0; for (let k = 1; k < 4; k++) if (t >= F.scenes[k].at) i = k;
-    const s = F.scenes[i], mixin = i >= 2 ? fade(t, s.at, 0.45) : 1;
+    const s = F.scenes[i], mixin = i >= 2 ? bridge(t, s.at).mix : 1;
     put(over, s, t - s.at); over.style.opacity = mixin;
     under.style.display = mixin < 1 ? "block" : "none";
     if (mixin < 1) put(under, F.scenes[i - 1], F.scenes[i - 1].len);
@@ -114,6 +119,13 @@ function buildRosie(s, pending) {
     };
   }
 
+  const rest = "display:inline-block;width:11px;height:11px;margin:0 7px;border-radius:99px;background:rgba(255,255,255,.45)";
+  const pause2 = box(s, `left:0;top:${mid - 95}px;width:1280px;height:190px;text-align:center;align-items:center`,
+    P2("font:600 60px/1.35 'Noto Serif Display';color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.7)", D.idiom) +
+    `<div style="position:static;width:150px;height:2px;margin:12px auto 18px;background:linear-gradient(90deg,transparent,#F2C14E,transparent)"></div>` +
+    `<div style="position:static;line-height:0">${`<i style="${rest}"></i>`.repeat(3)}</div>`);
+  const dots = [...pause2.querySelectorAll("i")];
+
   const flash = el(s, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fff`);
   const card = el(s, "left:0;top:0;width:1280px;height:720px");
   k.paint(card);
@@ -124,8 +136,13 @@ function buildRosie(s, pending) {
   return (t) => {
     const s1 = F.scenes[0], pause = t >= s1.len && t < F.reveal;
     const i = show(t);
+    const [turn, next] = [2, 3].map((n) => [bridge(t, F.scenes[n].at), n]).reduce((a, b) => (b[0].dim > a[0].dim ? b : a));
+    pause2.style.opacity = turn.mark;
+    pause2.style.display = turn.mark > 0 ? "flex" : "none";
+    pause2.style.transform = `translateY(${(1 - turn.mark) * 10}px)`;
+    dots.forEach((d, k) => Object.assign(d.style, k === next - 1 ? { width: "34px", background: "#F2C14E" } : { width: "11px", background: "rgba(255,255,255,.45)" }));
     const lead = F.scenes[1].at + F.scenes[1].before - 0.2;                 // nghĩa hiện to trước khi nhân vật nói
-    dim.style.opacity = Math.max(pause ? 0.6 * fade(t, s1.len, 0.4) : 0, 0.36 * between(t, F.reveal, lead, 0.3));
+    dim.style.opacity = Math.max(pause ? 0.6 * fade(t, s1.len, 0.4) : 0, 0.36 * between(t, F.reveal, lead, 0.3), turn.dim);
     name.style.opacity = pause ? 1 - fade(t, s1.len, 0.3) : fade(t, 0.2, 0.5);
     sense.style.display = t >= lead ? "block" : "none"; sense.style.opacity = fade(t, lead, 0.4);
     literal.style.opacity = between(t, 0.4, s1.before - 0.15, 0.3);

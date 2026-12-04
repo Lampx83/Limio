@@ -30,7 +30,9 @@ body { font-family: var(--text); color: var(--ink); font-size: 10.4pt; line-heig
 .frame .f, .fleuron .f { fill: var(--gold); stroke: none; }
 .runhead { position: absolute; top: 13.8mm; left: 32mm; right: 32mm; text-align: center; font: italic 400 8.4pt var(--text); letter-spacing: 0.04em; color: var(--soft); }
 .folio { position: absolute; bottom: 13.1mm; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 3mm; font: 400 10.5pt var(--display); color: var(--accent); }
-.folio::before, .folio::after { content: ""; width: 1.3mm; height: 1.3mm; background: var(--gold); transform: rotate(45deg); }
+/* số trang giữa hai nhành lá cong */
+.folio::before, .folio::after { content: ""; width: 12mm; height: 4.5mm; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 18'%3E%3Cpath d='M47 10C37 13 27 7 15 9C9 10 5 9 5 6.500C5 4.500 8 4.500 8 6' fill='none' stroke='%23b0853a' stroke-width='.9' stroke-linecap='round'/%3E%3Cg fill='%23b0853a'%3E%3Cellipse cx='38' cy='7.200' rx='4' ry='1.700' transform='rotate(38 38 7.200)'/%3E%3Cellipse cx='31' cy='13' rx='4' ry='1.700' transform='rotate(-34 31 13)'/%3E%3Cellipse cx='25' cy='5' rx='3.600' ry='1.600' transform='rotate(40 25 5)'/%3E%3Cellipse cx='18' cy='12.400' rx='3.400' ry='1.500' transform='rotate(-34 18 12.400)'/%3E%3Ccircle cx='13' cy='5' r='1.500'/%3E%3Ccircle cx='44' cy='14' r='1.200'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.folio::after { transform: scaleX(-1); }
 .fleuron { display: block; flex: none; width: 52mm; height: 9.4mm; margin: 0 auto; fill: none; stroke: var(--gold); stroke-width: 0.85; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--accent); line-height: 1.1; text-wrap: balance; }
@@ -209,16 +211,29 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 /* ---- bốn trang của một thành ngữ ---- */
 .wallpaper { stroke: var(--accent); opacity: 0.19; }
 .wallpaper .f { fill: var(--accent); stroke: none; }
-.still { position: absolute; height: 73mm; padding: 1.6mm; border: 0.45mm solid var(--gold); background: var(--paper); }
+/* khung tranh nhiều lớp như khung mạ vàng: chỉ vàng, dải màu chương, chỉ vàng, hoa thị bốn góc */
+.still { position: absolute; height: 73mm; padding: 1.6mm; border: 0.45mm solid var(--gold); background: var(--paper); box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.35mm var(--gold), 0 0 0 2.4mm color-mix(in srgb, var(--accent) 22%, var(--paper)), 0 0 0 2.75mm var(--gold), 0 1.4mm 4mm 2.4mm rgba(80, 52, 16, 0.18); }
+.corners { position: absolute; inset: -0.45mm; width: calc(100% + 0.9mm); height: calc(100% + 0.9mm); overflow: visible; pointer-events: none; }
+.corners .disc { fill: var(--paper); stroke: var(--gold); stroke-width: 1.3; }
+.corners .petal { fill: var(--gold); }
+.corners .heart { fill: var(--accent); }
 .left .still { left: 13mm; right: 16mm; }
 .right .still { left: 16mm; right: 13mm; }
 .still.top { top: 12mm; }
 .still.bottom { bottom: 12mm; }
 .still img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0.18mm solid var(--gold); }
-.still figcaption { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 0.4mm 5mm 0.9mm; background: var(--paper); border: 0.3mm solid var(--gold); border-radius: 99px; font: italic 400 9pt var(--text); color: var(--accent); }
-.still.top figcaption { bottom: -3.4mm; }
-.still.bottom figcaption { top: -3.4mm; }
+/* lời tranh trên dải ruy băng đuôi én */
+.still figcaption { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 0.7mm 7mm 1.2mm; background: var(--accent); box-shadow: inset 0 0.55mm 0 var(--accent), inset 0 0.8mm 0 var(--foil), inset 0 -0.55mm 0 var(--accent), inset 0 -0.8mm 0 var(--foil); font: italic 400 9.4pt var(--text); color: #fbf0d2; }
+.still figcaption::before, .still figcaption::after { content: ""; position: absolute; top: 1.7mm; width: 6.5mm; height: 100%; background: color-mix(in srgb, var(--accent) 68%, #000); z-index: -1; }
+.still figcaption::before { right: calc(100% - 1.6mm); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 36% 50%); }
+.still figcaption::after { left: calc(100% - 1.6mm); clip-path: polygon(0 0, 100% 0, 64% 50%, 100% 100%, 0 100%); }
+.still.top figcaption { bottom: -5mm; }
+.still.bottom figcaption { top: -5mm; }
 .headword { position: absolute; top: 91mm; height: 59mm; left: 16mm; right: 19mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2.6mm; }
+.headword .numeral { position: relative; width: 10.5mm; height: 10.5mm; flex: none; border-radius: 50%; border: 0.35mm solid var(--gold); box-shadow: 0 0 0 0.7mm var(--paper), 0 0 0 0.9mm var(--gold); background: var(--paper); font: 400 12pt/10mm var(--display); font-style: normal; color: var(--accent); max-width: none; }
+.headword .numeral::before, .headword .numeral::after { content: ""; position: absolute; top: 4.9mm; width: 20mm; height: 0.3mm; background: linear-gradient(90deg, transparent, var(--gold)); }
+.headword .numeral::before { right: calc(100% + 2.6mm); }
+.headword .numeral::after { left: calc(100% + 2.6mm); transform: scaleX(-1); }
 .headword h1 { font-size: 40pt; line-height: 1.02; }
 .headword h1.long { font-size: 30pt; }
 .headword p { font-style: italic; font-size: 11.5pt; line-height: 1.42; max-width: 128mm; }
@@ -228,7 +243,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .register { align-self: center; padding: 0.2mm 4mm 0.7mm; border: 0.25mm solid var(--accent); border-radius: 99px; font-style: italic; font-size: 8.6pt; color: var(--accent); }
 .examples { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2mm; font-size: 11.8pt; line-height: 1.42; }
 .examples li { position: relative; padding-left: 6.5mm; margin: 0; }
-.examples li::before { content: ""; position: absolute; left: 0.8mm; top: 2.4mm; width: 2mm; height: 2mm; background: var(--accent); transform: rotate(45deg); }
+.examples .bullet { position: absolute; left: -0.4mm; top: 0.7mm; width: 5mm; height: 5mm; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.examples .bullet .f { fill: var(--accent); stroke: none; }
 .idiom-text .box { font-size: 9pt; line-height: 1.42; }
 
 .story-text .body { top: 24mm; gap: 3mm; }
@@ -240,7 +256,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .story .fleuron { margin-bottom: 6mm; }
 .story p:not(.story-title) { text-indent: 1.5em; }
 .story .fleuron + p { text-indent: 0; }
-.story .fleuron + p::first-letter { -webkit-initial-letter: 3; initial-letter: 3; font-family: var(--display); color: var(--accent); margin-right: 2.2mm; padding-top: 0.2mm; }
+/* chữ đầu truyện trong ô màu chương viền chỉ vàng, như sách chép tay */
+.story .fleuron + p::first-letter { -webkit-initial-letter: 3; initial-letter: 3; font-family: var(--display); color: #fbf0d2; background: var(--accent); box-shadow: inset 0 0 0 0.6mm var(--accent), inset 0 0 0 0.9mm var(--foil), 0 0 0 0.3mm var(--gold); margin-right: 3mm; padding: 2mm 3.4mm 1.8mm; }
 .long-story .story { font-size: 10.7pt; line-height: 1.55; }
 .long-story .story h3 { font-size: 22pt; }
 .long-story .story .fleuron { margin-bottom: 4mm; }

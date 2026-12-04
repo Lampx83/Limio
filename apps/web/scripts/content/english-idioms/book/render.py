@@ -26,7 +26,9 @@ PROBE = """() => {
       over: body ? body.scrollHeight - body.clientHeight : 0,
       hot: [...page.querySelectorAll('[data-video],[data-quiz]')].map(el => {
         const r = el.getBoundingClientRect();
-        return { video: el.dataset.video || null, quiz: !!el.dataset.quiz, from: +el.dataset.from || 0, to: +el.dataset.to || 0, x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
+        const rect = (e) => { const q = e.getBoundingClientRect(); return { x: q.left - box.left, y: q.top - box.top, w: q.width, h: q.height }; };
+        const view = el.dataset.view ? el.dataset.view.split(' ').map(Number) : null;
+        return { video: el.dataset.video || null, quiz: !!el.dataset.quiz, view, art: view ? rect(el.querySelector(':scope > img')) : null, x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
       }),
     };
   });
@@ -36,6 +38,13 @@ PROBE = """() => {
 
 def clamp(v):
     return round(min(1.0, max(0.0, v)), 4)
+
+
+def fractions(r):
+    """Hình chữ nhật trên trang in thành tỉ lệ của trang đã xén."""
+    return {"x": clamp((r["x"] - BLEED) / TRIM_W), "y": clamp((r["y"] - BLEED) / TRIM_H),
+            "w": clamp(min(r["w"], TRIM_W) / TRIM_W),
+            "h": clamp((min(r["y"] + r["h"], BLEED + TRIM_H) - max(r["y"], BLEED)) / TRIM_H)}
 
 
 def main(folder):
@@ -52,10 +61,8 @@ def main(folder):
             page.screenshot(path=str(base / "pages" / f"{s['n']:02d}.jpg"), type="jpeg", quality=86, full_page=True,
                             clip={"x": s["x"] + BLEED, "y": s["y"] + BLEED, "width": TRIM_W, "height": TRIM_H})
             out.append({"n": s["n"], "hot": [
-                {"video": h["video"], "quiz": h["quiz"], "from": h["from"], "to": h["to"],
-                 "x": clamp((h["x"] - BLEED) / TRIM_W), "y": clamp((h["y"] - BLEED) / TRIM_H),
-                 "w": clamp(min(h["w"], TRIM_W) / TRIM_W),
-                 "h": clamp((min(h["y"] + h["h"], BLEED + TRIM_H) - max(h["y"], BLEED)) / TRIM_H)}
+                {"video": h["video"], "quiz": h["quiz"], **fractions(h),
+                 **({"view": h["view"], "art": fractions(h["art"])} if h["view"] else {})}
                 for h in s["hot"]]})
         page.pdf(path=str(base / "book.pdf"), prefer_css_page_size=True, print_background=True)
         browser.close()
