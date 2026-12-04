@@ -84,6 +84,7 @@ import LessonTasksTab, {
 } from "@/components/lesson/LessonTasksTab";
 import LessonViewBeacon from "@/components/lesson/LessonViewBeacon";
 import LessonCompletionPrompt from "@/components/lesson/LessonCompletionPrompt";
+import { ReaderPrefsMenu } from "@/components/language/ReaderPrefs";
 import { requiredWatchKeys } from "@/lib/watchKeys";
 import LessonEngagementTracker from "@/components/lesson/LessonEngagementTracker";
 import ScrollEnds from "@/components/ScrollEnds";
@@ -1335,13 +1336,16 @@ export default async function LessonPage({
             )}
           </div>
         )}
+        {/* Khung bài (thầy, 04/12/2026): "Aa" tuỳ chọn đọc ở đầu bài, tiến độ chuyển xuống thanh đáy. */}
+        {lessonFrame && <ReaderPrefsMenu showLabel className="ml-auto" />}
         {/* Thanh tiến độ + dải chip "để hoàn thành bài" gộp thành 1 số duy
             nhất từ video%/hoạt động done-total/đã cuộn hết — tự cập nhật
             theo dõi trực tiếp (video đang xem, đã cuộn tới đâu), nên phải
             là client component; xem LessonCompletionPrompt để biết công
             thức gộp. */}
         {!previewMode && (
-          <div className={lessonFrame ? "min-w-[14rem] flex-1" : "mt-3"}>
+          // Trong khung, LessonCompletionPrompt tự vẽ xuống thanh đáy nên lớp bọc không chiếm chỗ ở đầu bài.
+          <div className={lessonFrame ? "contents" : "mt-3"}>
             <LessonCompletionPrompt
               inline={!!lessonFrame}
               lessonId={lesson.id}

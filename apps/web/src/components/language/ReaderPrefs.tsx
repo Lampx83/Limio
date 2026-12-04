@@ -176,7 +176,7 @@ export function ReaderPrefsMenu({ className = "", showLabel = false }: { classNa
   // Giữ bảng thêm ~180 ms sau khi đóng để chạy hoạt ảnh thoát.
   const { mounted } = usePresence(open);
   const [seen, setSeen] = useState(true);
-  const [pos, setPos] = useState({ bottom: 0, left: 0 });
+  const [pos, setPos] = useState({ top: "auto", bottom: "0px", left: 0 });
   // Bài có bản dịch (đoạn `data-rd-tr`) thì bảng có nhóm "Bản dịch"; đo lúc mở bảng.
   const [hasTr, setHasTr] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -207,8 +207,11 @@ export function ReaderPrefsMenu({ className = "", showLabel = false }: { classNa
   const toggle = () => {
     if (!open) {
       const r = btn.current?.getBoundingClientRect();
-      // Nút nằm ở thanh đáy: bảng mở LÊN trên nút, căn giữa theo nút nhưng không tràn ra ngoài màn hình.
-      if (r) setPos({ bottom: window.innerHeight - r.top + 8, left: Math.min(Math.max(r.left + r.width / 2, 184), window.innerWidth - 184) });
+      // Nút ở nửa trên màn hình (đầu bài) thì bảng mở xuống dưới nút, nửa dưới thì mở lên; căn giữa theo nút nhưng không tràn ra ngoài.
+      if (r) {
+        const below = r.top < window.innerHeight / 2;
+        setPos({ top: below ? `${r.bottom + 8}px` : "auto", bottom: below ? "auto" : `${window.innerHeight - r.top + 8}px`, left: Math.min(Math.max(r.left + r.width / 2, 184), window.innerWidth - 184) });
+      }
       setSeen(true);
       setHasTr(!!document.querySelector("#lesson-content [data-rd-tr]"));
       try {
@@ -239,8 +242,8 @@ export function ReaderPrefsMenu({ className = "", showLabel = false }: { classNa
         role="dialog"
         aria-label={t("reader.prefs.title")}
         data-testid="reader-prefs"
-        style={{ ["--rd-bottom" as string]: `${pos.bottom}px`, ["--rd-left" as string]: `${pos.left}px` } as React.CSSProperties}
-        className={`${open ? "rd-sheet-in" : "rd-sheet-out"} fixed inset-x-0 bottom-0 z-[61] max-h-[85vh] overflow-y-auto border-t-4 border-brand-600 bg-[rgb(var(--surface))] p-4 pb-6 shadow-2xl sm:inset-x-auto sm:bottom-[var(--rd-bottom)] sm:left-[var(--rd-left)] sm:w-[22rem] sm:-translate-x-1/2 sm:pb-4 sm:shadow-xl`}
+        style={{ ["--rd-top" as string]: pos.top, ["--rd-bottom" as string]: pos.bottom, ["--rd-left" as string]: `${pos.left}px` } as React.CSSProperties}
+        className={`${open ? "rd-sheet-in" : "rd-sheet-out"} fixed inset-x-0 bottom-0 z-[61] max-h-[85vh] overflow-y-auto border-t-4 border-brand-600 bg-[rgb(var(--surface))] p-4 pb-6 shadow-2xl sm:inset-x-auto sm:top-[var(--rd-top)] sm:bottom-[var(--rd-bottom)] sm:left-[var(--rd-left)] sm:w-[22rem] sm:-translate-x-1/2 sm:pb-4 sm:shadow-xl`}
       >
         <div className="mb-3 flex items-center justify-between">
           <p className="text-sm font-bold uppercase tracking-wider text-brand-700">{t("reader.prefs.title")}</p>

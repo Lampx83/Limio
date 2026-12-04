@@ -118,7 +118,8 @@ def lesson_body(key, seed):
         p = (f"Animated feature film shot, {o['style_en']}, smooth expressive animation. "
              f'The shot opens quietly, about three seconds with nobody speaking: {c["before"]}. '
              # lời thoại không để trong ngoặc kép: có ngoặc kép thì LTX vẽ luôn câu đó (sai chính tả) vào hình
-             f'Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} Clear dialogue, lips in sync, natural acting. '
+             # không đặt lời dặn kiểu «Clear dialogue» ngay sau câu thoại: LTX đọc luôn chữ «Clear» (5/16 clip bài 1, 04/12)
+             f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
              f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. The picture stays pure clean film footage from the first frame to the last.')
         return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     c = shots[FRAMES.index(part)]

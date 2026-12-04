@@ -175,3 +175,44 @@ describe("LessonCompletionPrompt — phải xem đủ từng video trong bài", 
     expect(completeCalls).toHaveLength(1);
   });
 });
+
+describe("LessonCompletionPrompt — thanh tiến độ ở đáy bài", () => {
+  const videos = { ...base, requireVideoWatch: true, requiredVideoKeys: [{ key: "k-a", initialPct: 100 }, { key: "k-b", initialPct: 0 }] };
+  const mountInline = async () => {
+    await act(async () => {
+      root.render(<LessonCompletionPrompt lessonId="l1" courseSlug="c" initiallyCompleted={false} inline autoComplete={videos} />);
+    });
+  };
+
+  it("có ô ở thanh đáy thì tiến độ hiện ở đó, không nằm lại đầu bài", async () => {
+    const slot = document.createElement("div");
+    slot.id = "lesson-progress-slot";
+    document.body.appendChild(slot);
+    await mountInline();
+    expect(slot.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow")).toBe("50");
+    expect(host.querySelector('[role="progressbar"]')).toBeNull();
+    slot.remove();
+  });
+
+  it("bấm việc chưa xong thì cuộn tới video còn thiếu", async () => {
+    const slot = document.createElement("div");
+    slot.id = "lesson-progress-slot";
+    const video = document.createElement("video");
+    video.setAttribute("data-watch-key", "k-b");
+    const scroll = vi.fn();
+    video.scrollIntoView = scroll;
+    document.body.append(video, slot);
+    await mountInline();
+    const todo = slot.querySelector<HTMLButtonElement>('button[data-todo="video"]')!;
+    expect(todo.textContent).toContain("1/2");
+    await act(async () => { todo.click(); });
+    expect(scroll).toHaveBeenCalled();
+    slot.remove();
+    video.remove();
+  });
+
+  it("không có ô ở đáy (bài ngoài khung) thì vẫn hiện tại chỗ", async () => {
+    await mountInline();
+    expect(host.querySelector('[role="progressbar"]')).not.toBeNull();
+  });
+});
