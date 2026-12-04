@@ -569,7 +569,7 @@ export default function LessonPractice({
   if (result) {
     const rows = summaryRows(result.bySkill);
     return (
-      <section aria-labelledby="lp-summary" className="my-6 rounded-2xl border border-token bg-[rgb(var(--surface))] p-5">
+      <section aria-labelledby="lp-summary" className="my-6 rounded-2xl border border-token bg-[rgb(var(--surface))] p-5" data-lesson-practice>
         <h2 id="lp-summary" className="text-h3">
           Kết quả bài luyện
         </h2>
@@ -979,7 +979,7 @@ export default function LessonPractice({
         )));
 
   return (
-    <section aria-labelledby="lp-title" className="lp-large my-2" data-testid="lesson-practice" style={accentStyle(accent)}>
+    <section aria-labelledby="lp-title" className="lp-large my-2" data-testid="lesson-practice" data-lesson-practice style={accentStyle(accent)}>
       {!splitView && !sheet && (
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">

@@ -51,6 +51,7 @@ export default function LessonTabs({
               key={t.key}
               type="button"
               role="tab"
+              data-lesson-tab={t.key}
               aria-selected={isActive}
               onClick={() => setTab(t.key)}
               className={`relative flex shrink-0 items-center gap-2 px-4 py-3.5 text-base font-semibold transition-colors sm:text-lg ${

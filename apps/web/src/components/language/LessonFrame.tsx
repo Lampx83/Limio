@@ -198,7 +198,7 @@ export function LessonViewTabs({ slug, lessonId, view, vocabCount, preview, lang
 }
 
 /**
- * Thanh đáy cột nội dung (docs/tieu-chi/limio-language-ux-dieu-huong-bai.md): trái "Bài trước", giữa Aa và AI, phải "Tiếp". Nhãn hai dòng (việc, rồi tên đích);
+ * Thanh đáy cột nội dung (docs/tieu-chi/limio-language-ux-dieu-huong-bai.md): trái "Bài trước", giữa tiến độ bài và AI, phải "Tiếp". Nhãn hai dòng (việc, rồi tên đích);
  * sang unit/chủ đề khác thì ghi kèm tên chủ đề; bài cuối unit thì nút phải mang tên chủ đề kế. Bài đầu khoá không có nút trái; bài cuối khoá nút phải là
  * "Về khoá học". Theo thứ tự bài trong khoá, bỏ qua bài khoá. `nextQuiet`: bài còn Bài luyện chưa kiểm hết → "Tiếp" là nút viền (phụ).
  */
@@ -221,7 +221,7 @@ export function LessonNavBar({
   return (
     <nav
       aria-label={t("learn.nav.aria")}
-      className="sticky bottom-0 z-20 -mx-4 mt-8 flex items-center justify-between gap-2 border-t border-token bg-[rgb(var(--surface)/0.94)] px-4 py-2 backdrop-blur lg:mx-0 lg:rounded-t-xl"
+      className="sticky bottom-0 z-20 -mx-4 mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-token bg-[rgb(var(--surface)/0.94)] px-4 py-2 backdrop-blur [container-type:inline-size] lg:mx-0 lg:rounded-t-xl"
     >
       {prev ? (
         <Link
@@ -238,9 +238,10 @@ export function LessonNavBar({
       ) : (
         <span aria-hidden />
       )}
-      {/* Giữa thanh đáy: vùng ngón cái với tới được, luôn thấy khi cuộn (Aa: tuỳ chọn đọc; AI: trợ giảng, chỉ dưới lg). */}
-      <div className="flex shrink-0 items-center gap-1.5">
-        <ReaderPrefsMenu showLabel />
+      {/* Tiến độ bài và các việc chưa xong (LessonCompletionPrompt vẽ vào ô này), luôn thấy khi cuộn; AI: trợ giảng, chỉ dưới lg.
+          Thanh hẹp (đo theo chính thanh này, vì hai cột bên làm cột nội dung hẹp cả trên màn rộng) thì cụm này lên một hàng riêng; đủ rộng thì nằm giữa hai nút. */}
+      <div className="order-first flex min-w-0 basis-full items-center justify-center gap-1.5 [@container_(min-width:46rem)]:order-none [@container_(min-width:46rem)]:basis-0 [@container_(min-width:46rem)]:flex-1">
+        <div id="lesson-progress-slot" className="min-w-0 max-w-2xl flex-1" />
         <AiOpenButton />
       </div>
       {next ? (

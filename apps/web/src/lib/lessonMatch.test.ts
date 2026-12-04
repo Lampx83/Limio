@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { buildMatch, handleMatchClick } from "./lessonMatch";
 
 const li = (rows: [string, string][]) => rows.map(([k, text]) => `<li data-key="${k}">${text}</li>`).join("");
@@ -20,6 +20,8 @@ function mount(src = html) {
   const status = () => root.querySelector(".lk-match-status")!.textContent;
   return { root, items, choices, check, status };
 }
+
+beforeEach(() => localStorage.clear());
 
 describe("nối từ tương tác", () => {
   it("không có data-match thì HTML không đổi", () => {
@@ -73,30 +75,32 @@ describe("nối từ tương tác", () => {
     const svg = board.querySelector("svg.lk-match-lines")!;
     expect(svg.getAttribute("viewBox")).toBe("0 0 100 300");
     expect(svg.getAttribute("aria-hidden")).toBe("true");
-    expect(svg.querySelectorAll("line")).toHaveLength(0);
+    expect(svg.querySelectorAll("path")).toHaveLength(0);
   });
 
-  const lines = (root: Element) => [...root.querySelectorAll("svg.lk-match-lines line")].map((l) => ["data-key", "y1", "y2", "data-color", "data-result"].map((a) => l.getAttribute(a)));
+  const lines = (root: Element) => [...root.querySelectorAll("svg.lk-match-lines path")].map((l) => ["data-key", "d", "data-color", "data-result"].map((a) => l.getAttribute(a)));
+  /** Đường cong mềm: rời cụm và vào nghĩa đều theo phương ngang. */
+  const curve = (from: number, to: number) => `M0 ${from}C50 ${from} 50 ${to} 100 ${to}`;
 
-  it("mỗi cặp đã chọn là một đường từ hàng của cụm sang hàng của nghĩa, cùng màu với cụm", () => {
+  it("mỗi cặp đã chọn là một đường cong từ hàng của cụm sang hàng của nghĩa, cùng màu với cụm", () => {
     const m = mount();
     m.choices()[1]!.click(); // hàng 0 → hàng 1
     m.choices()[0]!.click(); // hàng 1 → hàng 0
-    expect(lines(m.root)).toEqual([["a", "50", "150", "1", null], ["b", "150", "50", "2", null]]);
-    expect(m.root.querySelector("svg.lk-match-lines line")!.namespaceURI).toBe("http://www.w3.org/2000/svg");
+    expect(lines(m.root)).toEqual([["a", curve(50, 150), "1", null], ["b", curve(150, 50), "2", null]]);
+    expect(m.root.querySelector("svg.lk-match-lines path")!.namespaceURI).toBe("http://www.w3.org/2000/svg");
   });
 
   it("đường nối đổi theo khi chọn lại, mang kết quả sau kiểm tra, mất khi làm lại", () => {
     const m = mount();
     m.choices()[0]!.click();
     m.choices()[0]!.click(); // cụm thứ hai giành nghĩa A
-    expect(lines(m.root)).toEqual([["b", "150", "50", "2", null]]);
+    expect(lines(m.root)).toEqual([["b", curve(150, 50), "2", null]]);
     m.items()[0]!.click();
     m.choices()[1]!.click(); // đúng
     m.items()[2]!.click();
     m.choices()[2]!.click(); // sai
     m.check().click();
-    expect(lines(m.root).map((l) => [l[0], l[4]])).toEqual([["a", "ok"], ["b", "no"], ["c", "no"]]);
+    expect(lines(m.root).map((l) => [l[0], l[3]])).toEqual([["a", "ok"], ["b", "no"], ["c", "no"]]);
     m.root.querySelector<HTMLButtonElement>("button[data-match-reset]")!.click();
     expect(lines(m.root)).toEqual([]);
   });
@@ -127,5 +131,59 @@ describe("nối từ tương tác", () => {
     expect(m.root.querySelector("[data-picked]")).toBeNull();
     expect(m.items()[0]!.getAttribute("aria-pressed")).toBe("true");
     expect(m.check().disabled).toBe(true);
+  });
+});
+
+describe("bài nối được nhớ qua lần tải lại trang", () => {
+  const picked = (m: ReturnType<typeof mount>) => m.choices().map((c) => c.getAttribute("data-picked"));
+  const paths = (m: ReturnType<typeof mount>) => m.root.querySelectorAll("svg.lk-match-lines path").length;
+
+  it("đang nối dở: dựng lại thì còn nguyên cặp, đường nối, và chọn sẵn cụm chưa nối", () => {
+    const before = mount();
+    before.choices()[1]!.click();
+    const after = mount();
+    expect(picked(after)).toEqual([null, "a", null]);
+    expect(paths(after)).toBe(1);
+    expect(after.items()[0]!.querySelector(".lk-match-tag")!.textContent).toBe("B");
+    expect(after.items()[1]!.getAttribute("aria-pressed")).toBe("true");
+    expect(after.check().disabled).toBe(true);
+  });
+
+  it("đã bấm kiểm tra: dựng lại thì còn kết quả và điểm", () => {
+    const before = mount();
+    before.choices()[1]!.click();
+    before.choices()[0]!.click();
+    before.choices()[2]!.click();
+    before.check().click();
+    const after = mount();
+    expect(after.items().map((b) => b.getAttribute("data-result"))).toEqual(["ok", "no", "no"]);
+    expect(after.status()).toContain("1/3");
+    expect(after.check().disabled).toBe(false);
+  });
+
+  it("bấm Làm lại thì không còn gì để nhớ", () => {
+    const before = mount();
+    before.choices()[1]!.click();
+    before.root.querySelector<HTMLButtonElement>("button[data-match-reset]")!.click();
+    expect(picked(mount())).toEqual([null, null, null]);
+    expect(localStorage.length).toBe(0);
+  });
+
+  it("bài nối khác (chữ khác, hay trang khác) không nhận bài làm của nhau", () => {
+    mount().choices()[1]!.click();
+    const other = source([["a", "x"], ["b", "y"], ["c", "z"]], [["c", "3"], ["a", "1"], ["b", "2"]]);
+    expect(picked(mount(other))).toEqual([null, null, null]);
+    history.pushState({}, "", "/learn/khoa/lessons/khac");
+    expect(picked(mount())).toEqual([null, null, null]);
+    history.pushState({}, "", "/");
+  });
+
+  it("dữ liệu lưu hỏng hay trỏ tới dòng không còn thì bỏ qua", () => {
+    mount().choices()[1]!.click();
+    const key = localStorage.key(0)!;
+    localStorage.setItem(key, "{hỏng");
+    expect(picked(mount())).toEqual([null, null, null]);
+    localStorage.setItem(key, JSON.stringify({ p: { a: "zz", zz: "a" }, c: 1 }));
+    expect(picked(mount())).toEqual([null, null, null]);
   });
 });
