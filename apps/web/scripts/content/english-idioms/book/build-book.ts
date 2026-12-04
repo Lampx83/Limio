@@ -6,7 +6,7 @@
  * Cả đường dựng:
  *   0. art.py <thư mục tranh> (server, qua hàng đợi Vidgen) rồi art_prep.py <thư mục tranh> <thư mục ảnh> <tranh khoá>.
  *      Tranh riêng chưa có thì tranh đầu trang lấy tranh mực của khoá, trang đầu và trang chuyện dàn kiểu khác.
- *   1. build-book.ts (tệp này)                      → book.html, quiz.json
+ *   1. build-book.ts (tệp này)                      → book.html, quiz.json, read.json (bản đọc chữ lớn)
  *   2. render.py <thư mục dựng>   (server có Playwright, image vidgen-render trên 232) → book.pdf, pages/, book.json
  *   3. check.py <thư mục dựng>    (cần opencv, pypdf) → giải mã thử mọi mã QR, ghi book-print.pdf có TrimBox/BleedBox
  *   4. assemble.py <thư mục dựng> <thư mục phim> <thư mục mới> → sách lật tĩnh (index.html + pages, videos…)
@@ -22,7 +22,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readBook } from "./content";
-import { renderBook } from "./layout";
+import { readingPages, renderBook } from "./layout";
 import { smartText } from "./typeset";
 
 function arg(name: string, fallback?: string): string {
@@ -42,7 +42,9 @@ mkdirSync(out, { recursive: true });
 cpSync(arg("assets"), join(out, "assets"), { recursive: true });
 cpSync(join(__dirname, "book.css"), join(out, "book.css"));
 cpSync(join(__dirname, "render.py"), join(out, "render.py"));
-writeFileSync(join(out, "book.html"), renderBook(book, qr, (art) => existsSync(join(out, "assets", `art-${art}.webp`))));
+const has = (art: string) => existsSync(join(out, "assets", `art-${art}.webp`));
+writeFileSync(join(out, "book.html"), renderBook(book, qr, has));
+writeFileSync(join(out, "read.json"), JSON.stringify(readingPages(book, qr, has)));
 writeFileSync(
   join(out, "quiz.json"),
   // chữ quiz của sách lật cùng một kiểu dấu câu với trang in; đáp án người học phải gõ thì giữ nguyên

@@ -10,6 +10,7 @@ Thư mục bài có gioithieu.json: {"topic", "vi", "intro": {"audio", "en"}, "o
 import argparse, hashlib, json, os, subprocess
 from concurrent.futures import ProcessPoolExecutor
 from mobai import wav_len, stamp
+from phim import voice_chain
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, END = 30, 6.5
@@ -52,14 +53,17 @@ def soundtrack(folder, B, out, tones):
         inp.extend(["-i", path])
         filt.append(f"[{i}:a]{chain}aresample=48000,aformat=channel_layouts=stereo,adelay={int(at * 1000)}:all=1[a{i}]")
 
-    voice = "loudnorm=I=-16:TP=-1.5,"
-    add(os.path.join(folder, B["intro"]["audio"]), B["intro"]["say"], voice)
+    def say(name, at):
+        path = os.path.join(folder, name)
+        add(path, at, voice_chain(path))
+
+    say(B["intro"]["audio"], B["intro"]["say"])
     for it in B["items"]:
         add(tick, it["at"])
-        add(os.path.join(folder, it["qaudio"]), it["qsay"], voice)
-        add(os.path.join(folder, it["audio"]), it["say"], voice)
+        say(it["qaudio"], it["qsay"])
+        say(it["audio"], it["say"])
     add(ting, B["card"])
-    add(os.path.join(folder, B["outro"]["audio"]), B["outro"]["say"], voice)
+    say(B["outro"]["audio"], B["outro"]["say"])
     n = len(filt)
     filt.append(f"anullsrc=r=48000:cl=stereo:d={B['end']}[z]")
     filt.append("[z]" + "".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n + 1}:duration=first:normalize=0,alimiter=limit=0.9:level=false[a]")

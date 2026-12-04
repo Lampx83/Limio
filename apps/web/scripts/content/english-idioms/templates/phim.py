@@ -35,6 +35,30 @@ def sound_window(p, d):
     return (s0, s1) if s1 - s0 >= 0.8 else (0.0, d)
 
 
+VOICE_DB = -18.0                               # độ to giọng nói trong các clip LTX sau loudnorm
+
+
+def speech_db(samples, step=800):
+    """Độ to (dB) của phần có tiếng: các khúc 50 ms (16 kHz) trong vòng 20 dB so với khúc to nhất, bỏ khoảng lặng."""
+    energy = [sum(v * v for v in c) / len(c) for c in (samples[i:i + step] for i in range(0, len(samples), step)) if c]
+    loudest = max(energy, default=0)
+    if not loudest: return float("-inf")
+    voiced = [v for v in energy if v > loudest / 100]
+    return 10 * math.log10(sum(voiced) / len(voiced) / 32768 ** 2)
+
+
+def voice_gain(samples, target=VOICE_DB):
+    level = speech_db(samples)
+    return 0.0 if level == float("-inf") else max(-20.0, min(24.0, target - level))
+
+
+def voice_chain(path):
+    """Chỉnh độ to cho một tiếng đọc ngắn. Không dùng loudnorm: với tiếng dưới 3 s nó đo sai, có tệp bị dìm tới -45 dB."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    # tiếng đọc là mono: chép nguyên sang hai kênh, để ffmpeg tự đổi thì mỗi kênh mất 3 dB
+    return f"pan=stereo|c0=c0|c1=c0,volume={voice_gain(array.array('h', raw)):.2f}dB,alimiter=limit=0.84:level=false,"
+
+
 def wav_len(path):
     with wave.open(path) as w:
         return w.getnframes() / w.getframerate()
@@ -90,12 +114,12 @@ def soundtrack(out, F, tick, ting, folder=None, name="phim"):
         a, b = max(0.0, s["s0"] - BEFORE), min(s["d"], s["s1"] + AFTER)
         add(s["clip"], s["at"] + max(0.0, BEFORE - s["s0"]),
             f"{SYNC},atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.12,afade=t=out:st={b - a - 0.25:.3f}:d=0.25,")
-    voice = "loudnorm=I=-16:TP=-1.5,"
     idiom = os.path.join(folder or os.path.join(HERE, "assets"), "idiom.wav")
-    add(idiom, F["idiom"], voice)
+    add(idiom, F["idiom"], voice_chain(idiom))
     for m in ("c3", "c2", "c1"): add(tick, F[m])
     add(ting, F["reveal"])
-    add(idiom if folder else os.path.join(HERE, "assets", "ex.wav"), F["say"], voice)
+    last = idiom if folder else os.path.join(HERE, "assets", "ex.wav")
+    add(last, F["say"], voice_chain(last))
     n = len(filt)
     filt.append(f"anullsrc=r=48000:cl=stereo:d={F['end']}[z]")
     filt.append("[z]" + "".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n + 1}:duration=first:normalize=0,alimiter=limit=0.9:level=false[a]")
