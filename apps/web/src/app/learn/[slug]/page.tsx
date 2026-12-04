@@ -51,6 +51,7 @@ import PaymentProcessingNotice from "@/components/PaymentProcessingNotice";
 import LearningPathList from "@/components/LearningPathList";
 import { CourseBookLine, CourseHeroCover } from "@/components/course/CourseHeroBook";
 import CourseTeamPanel, { type CourseTeamState } from "@/components/course/CourseTeamPanel";
+import LeaveCourseButton from "@/components/LeaveCourseButton";
 
 export const dynamic = "force-dynamic";
 
@@ -606,6 +607,11 @@ export default async function LearnCoursePage({
               })}
             </ul>
           </section>
+
+          {/* Rời khoá: đặt ở cuối cột phải, chỉ hiện khi đang ghi danh (active) */}
+          {enrollment.status === "active" && (
+            <LeaveCourseButton courseSlug={params.slug} />
+          )}
         </aside>
       </div>
 

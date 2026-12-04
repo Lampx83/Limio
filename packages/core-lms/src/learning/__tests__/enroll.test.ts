@@ -6,6 +6,7 @@ import {
   enrollInCourse,
   EnrollError,
   isUserEnrolled,
+  leaveCourse,
   listEnrollmentsForUser,
 } from "../enroll";
 import {
@@ -205,5 +206,54 @@ describe("enrollBySectionCode", () => {
     await expect(enrollBySectionCode(learnerId, section.inviteCode!)).rejects.toMatchObject({
       code: "course_not_enrollable",
     });
+  });
+});
+
+describe("leaveCourse", () => {
+  it("học viên rời khoá: enrollment chuyển sang dropped, mất quyền vào, giữ row và phát event", async () => {
+    const ownerId = await makeUser("o-leave1@e.com");
+    const courseId = await publishedCourse(ownerId, "leave1");
+    const learnerId = await makeUser("l-leave1@e.com");
+    const first = await enrollInCourse(learnerId, courseId);
+
+    await leaveCourse(learnerId, courseId);
+
+    const row = await prisma.enrollment.findUniqueOrThrow({ where: { id: first.enrollmentId } });
+    expect(row.status).toBe("dropped");
+    expect(await isUserEnrolled(learnerId, courseId)).toBe(false);
+
+    const events = await prisma.learningEvent.findMany({
+      where: { userId: learnerId, eventType: LearningEventType.EnrollmentStatusChanged },
+    });
+    expect(events).toHaveLength(1);
+    expect(events[0]?.payload).toMatchObject({ from: "active", to: "dropped" });
+  });
+
+  it("ghi danh lại sau khi rời: mở lại đúng row cũ, không tạo row mới", async () => {
+    const ownerId = await makeUser("o-leave2@e.com");
+    const courseId = await publishedCourse(ownerId, "leave2");
+    const learnerId = await makeUser("l-leave2@e.com");
+    const first = await enrollInCourse(learnerId, courseId);
+    await leaveCourse(learnerId, courseId);
+
+    const again = await enrollInCourse(learnerId, courseId);
+
+    expect(again.enrollmentId).toBe(first.enrollmentId);
+    expect(again.created).toBe(false);
+    expect(await isUserEnrolled(learnerId, courseId)).toBe(true);
+    const count = await prisma.enrollment.count({ where: { userId: learnerId, courseId } });
+    expect(count).toBe(1);
+  });
+
+  it("chưa ghi danh hoặc đã rời thì báo lỗi, không đổi gì", async () => {
+    const ownerId = await makeUser("o-leave3@e.com");
+    const courseId = await publishedCourse(ownerId, "leave3");
+    const learnerId = await makeUser("l-leave3@e.com");
+
+    await expect(leaveCourse(learnerId, courseId)).rejects.toMatchObject({ code: "not_enrolled" });
+
+    await enrollInCourse(learnerId, courseId);
+    await leaveCourse(learnerId, courseId);
+    await expect(leaveCourse(learnerId, courseId)).rejects.toMatchObject({ code: "not_active" });
   });
 });
