@@ -231,12 +231,18 @@ jobs:
           # Tintin — scale web tới WEB_REPLICAS (default 3) cho exam concurrency.
           # Caddy web-proxy LB round-robin giữa các replica; sticky session
           # không cần (NextAuth JWT + Redis-backed exam-live-bus).
-          WEB_REPLICAS="${WEB_REPLICAS:-3}"
-          docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d \
-            --remove-orphans \
-            --no-build \
-            --scale "web=${WEB_REPLICAS}" \
-            postgres redis pgbouncer web web-proxy worker cron
+          #
+          # Không "up" web chung một lệnh: compose dựng lại MỌI replica cùng lúc,
+          # trang đứt chừng nửa phút mỗi lần deploy. roll-web.sh bật bản mới, đợi
+          # khoẻ rồi mới gỡ bản cũ.
+          compose() { docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" "$@"; }
+          compose up -d --remove-orphans --no-build postgres redis pgbouncer
+          # web-proxy chỉ bị dựng lại khi cấu hình của nó đổi (đứt một, hai giây).
+          CADDYFILE_SHA=$(sha256sum docker/caddy/Caddyfile | cut -c1-12)
+          export CADDYFILE_SHA
+          compose up -d --no-deps --no-build web-proxy
+          WEB_REPLICAS="${WEB_REPLICAS:-3}" bash docker/deploy/roll-web.sh
+          compose up -d --no-deps --no-build worker cron
 
       - name: Wait for web replicas to become healthy
         if: steps.ci-gate.outputs.skip != 'true'

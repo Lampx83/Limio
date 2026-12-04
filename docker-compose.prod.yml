@@ -261,6 +261,9 @@ services:
   # (Caddy/Nginx trên server 224) trỏ vào port này thay vì web:3000.
   web-proxy:
     image: caddy:2-alpine
+    labels:
+      # deploy.yml đặt theo nội dung Caddyfile: tệp đổi thì compose dựng lại proxy
+      limio.caddyfile: "${CADDYFILE_SHA:-}"
     restart: unless-stopped
     logging: *default-logging
     ports:
