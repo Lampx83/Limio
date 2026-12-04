@@ -1,0 +1,31 @@
+/**
+ * Sách lật đăng trên Limio, đọc ở `/read/<sách>`. Sách là một thư mục tĩnh (dựng bởi
+ * scripts/content/english-idioms/book) nằm trong lớp lưu trữ riêng tư; đưa lên bằng scripts/upload-book.ts.
+ * Quyền đọc đi theo khoá học của sách.
+ */
+import type { StorageKey } from "./storage-keys";
+
+const BOOKS: Record<string, { courseSlug: string }> = {
+  "english-idioms": { courseSlug: "english-idioms" },
+};
+
+export const BOOK_TYPES: Record<string, string> = {
+  html: "text/html; charset=utf-8",
+  jpg: "image/jpeg",
+  webp: "image/webp",
+  mp4: "video/mp4",
+};
+
+export function findBook(slug: string): { courseSlug: string } | null {
+  return Object.prototype.hasOwnProperty.call(BOOKS, slug) ? BOOKS[slug]! : null;
+}
+
+/** Tệp trong sách: `index.html` hoặc `<thư mục>/<tên>.<đuôi>`; đường dẫn lạ → null. */
+export function bookFileType(rel: string): string | null {
+  const m = /^(?:[a-z]+\/)?[A-Za-z0-9_-]+\.([a-z0-9]+)$/.exec(rel);
+  return m ? (BOOK_TYPES[m[1]!] ?? null) : null;
+}
+
+export function bookFileKey(slug: string, rel: string): StorageKey {
+  return { layer: "private", key: `books/${slug}/${rel}` };
+}

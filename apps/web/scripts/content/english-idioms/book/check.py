@@ -17,7 +17,7 @@ BLEED_PT = 3 * 72 / 25.4
 
 
 def expected(html):
-    pages = re.findall(r'<section class="page .*?data-page="(\d+)">(.*?)</section>', html, re.S)
+    pages = re.findall(r'<section class="page [^>]*?data-page="(\d+)"[^>]*>(.*?)</section>', html, re.S)
     return {int(n): set(re.findall(r'class="qr-url">limio\.vn/q/([a-z0-9]+)<', body)) for n, body in pages}
 
 
