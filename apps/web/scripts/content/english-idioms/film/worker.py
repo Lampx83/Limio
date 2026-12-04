@@ -247,8 +247,12 @@ def main():
 
 
 def serve(stage, todo, shots):
-    while any(not st.get(k, {}).get("file") and not st.get(k, {}).get("err") for k in todo):
-        rotate(True)
+    while True:
+        pending = [k for k in todo if not st.get(k, {}).get("file") and not st.get(k, {}).get("err")]
+        if not pending: break
+        # Chỉ vào vòng xoay khi việc kế tiếp là clip. Vòng xoay khiến Vidgen ngừng cấp ảnh và máy sinh ở chế độ video, nên giữ nó
+        # trong lúc chờ khung hình thì khung đứng mãi (sáng 04/12: 20 phút không vẽ được ảnh nào).
+        rotate(path_of(pending[0]).endswith(".mp4"))
         try: c = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]})
         except OSError as e:                                     # mạng chập chờn (gồm HTTPError): đợi rồi xin lại, đừng chết
             print("xin việc lỗi, thử lại:", e, flush=True); time.sleep(60); continue

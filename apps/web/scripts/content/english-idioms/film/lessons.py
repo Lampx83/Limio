@@ -1,4 +1,5 @@
 """Video nhà Rosie theo bài: mỗi thành ngữ 4 cảnh (1 nghĩa đen · 2 nói nghĩa bằng lời thường · 3, 4 dùng thành ngữ).
+Lời cảnh 1 cũng phải là một câu trọn vẹn có dùng thành ngữ (theo nghĩa đen của hình).
 
 Khoá việc của worker.py: "bai001a-den" | "-F" | "-T" | "-P" (khung đầu cảnh 1–4), "bai001a-c1" … "-c4" (clip LTX).
 Khung đầu dựng theo chân dung dàn nhân vật (`who`, tối đa 3 ảnh tham chiếu) và khung trước (`ref`).
@@ -26,7 +27,7 @@ LESSON_FILMS = {
     "bai001a": dict(idiom="smart cookie", literal="Một chiếc bánh quy thông minh", vi="Người lanh lợi", en="a clever, quick-witted person", hl="smart cookie",
         shots=[
         S(["rosie", "arthur"], None, "at the wooden table of a cosy sunny English cottage kitchen, one single giant living cookie stands upright in the middle of the table, as tall as the little girl's head and shoulders: the chocolate chip cookie itself is the character, with two big eyes behind round glasses and a clever smile on its front and two little dough arms, and it presses a piece into a flat wooden jigsaw puzzle in front of it; the little girl on the left and the grandfather on the right lean in, astonished; there is only this one cookie character and no other small creatures",
-          "the cookie in glasses studies a puzzle piece and slots it into place while the little girl and the grandfather stare", ROSIE, "Grandpa, is that cookie doing my puzzle?", "Ông ơi, cái bánh quy đang xếp hình của cháu kìa?",
+          "the cookie in glasses studies a puzzle piece and slots it into place while the little girl and the grandfather stare", ROSIE, "Grandpa, look! A smart cookie is doing my puzzle!", "Ông ơi, nhìn kìa! Một chiếc bánh quy thông minh đang xếp hình của cháu!",
           "the cookie nods proudly and the grandfather scratches his head"),
         S(["rosie", "arthur"], None, "at the wooden table of a cosy sunny English cottage kitchen, two people only and no cookie character: the little girl on the left proudly holds up in one hand a small ordinary old brass alarm clock, no bigger than her fist, which she has just repaired, a tiny screwdriver in her other hand; the grandfather sits beside her at the table looking impressed",
           "the little girl tightens the last screw and the old brass clock suddenly starts ticking and ringing", GRANDPA, "You fixed it so fast, Rosie. You are really clever.", "Cháu sửa nhanh thật, Rosie. Cháu lanh lợi lắm.",
@@ -41,7 +42,7 @@ LESSON_FILMS = {
     "bai001b": dict(idiom="the apple of one's eye", literal="Quả táo trong con mắt", vi="Người được yêu quý nhất", en="someone you love above all others", hl="the apple of my eye",
         shots=[
         S(["arthur", "rosie"], None, "in a sunny English apple orchard, the grandfather holds one big shiny red apple right in front of one eye like a magnifying glass, the little girl looks up at him, puzzled",
-          "the grandfather slowly lifts the shiny red apple up to his eye and peers around it while the girl tilts her head", ROSIE, "Grandpa, why is there an apple on your eye?", "Ông ơi, sao ông lại để quả táo trước mắt?",
+          "the grandfather slowly lifts the shiny red apple up to his eye and peers around it while the girl tilts her head", GRANDPA, "Look, Rosie! This is the apple of my eye!", "Nhìn này, Rosie! Đây là quả táo trong mắt ông!",
           "the grandfather peeks out from behind the apple and chuckles"),
         S([], "den", "the same sunny orchard: the grandfather kneels and hugs the little girl warmly, she holds the red apple in both hands",
           "the grandfather kneels down, gives the girl the apple and opens his arms", GRANDPA, "I love you more than anything in the world.", "Ông yêu cháu hơn mọi thứ trên đời.",
@@ -49,29 +50,29 @@ LESSON_FILMS = {
         S(["pike"], "F", "the same sunny orchard by a wooden gate: the grandfather stands with a proud hand on the little girl's shoulder, talking to the thin neighbour in the checked waistcoat and bow tie who leans on the gate",
           "the neighbour leans on the gate and looks at the little girl with a raised eyebrow", GRANDPA, "This little one is the apple of my eye.", "Con bé này là cục cưng của tôi đấy.",
           "the neighbour smiles despite himself and the girl beams"),
-        S(["biscuit"], "F", "the same sunny orchard: the little girl hugs the small scruffy dog tightly on the grass, the grandfather beside them pretending to be hurt with one hand on his heart",
+        S(["biscuit"], "F", "the same sunny orchard, on the grass: exactly one little girl, one dog and one grandfather: the little girl hugs the small scruffy dog tightly with both arms, and beside them the same single grandfather, who has let go of the girl, sits back pretending to be hurt with one hand on his heart; no other man anywhere",
           "the dog jumps into the little girl's arms and licks her cheek while the grandfather watches", ROSIE, "And Biscuit is the apple of my eye!", "Còn Biscuit là cục cưng của cháu!",
           "the grandfather clutches his heart, then bursts out laughing"),
     ]),
     "bai001c": dict(idiom="big cheese", literal="Một miếng phô mai to", vi="Sếp lớn", en="an important or powerful person", hl="big cheese",
         shots=[
         S(["leo"], None, "in a bright elegant office, one huge wedge of yellow cheese with holes, as large as a person, wearing a small gold crown, sits in the big leather chair behind the director's desk; the tall lanky young man stands before the desk holding papers, utterly confused",
-          "the young man walks up to the desk with his papers and stops short when he sees the crowned cheese in the chair", LEO, "Um, who put a cheese in the boss's chair?", "Ơ, ai đặt miếng phô mai lên ghế sếp thế này?",
+          "the young man walks up to the desk with his papers and stops short when he sees the crowned cheese in the chair", LEO, "Um, why is there a big cheese in the boss's chair?", "Ơ, sao lại có miếng phô mai to ngồi trên ghế sếp thế này?",
           "he leans closer, blinks and looks around the empty office"),
         S(["harper", "claire", "leo"], None, "in a bright elegant office, the tall older woman with a silver bun and burgundy suit walks in confidently carrying a folder, the young man and the woman with a chestnut ponytail and mustard blazer stand up straight beside their desk",
           "the older woman walks in and the two others quickly stand up straight", CLAIRE, "She makes all the big decisions in this company.", "Cô ấy quyết định mọi việc lớn của công ty.",
           "the older woman nods to them and walks to the big desk"),
-        S([], "F", "the same office: the tall older woman signs a paper at the big desk in the background, while in the foreground the woman with the chestnut ponytail whispers behind her hand to the tall young man",
+        S([], "F", "the same office with the same three people and nobody else: the older woman with the silver bun and burgundy suit now sits in the big leather chair behind the desk, signing a paper; at the right side the woman in the mustard blazer leans towards the young man and whispers to him behind her hand; there are exactly three people in the picture",
           "the older woman signs a paper with a firm stroke while the woman in the blazer leans towards the young man", CLAIRE, "Ms. Harper is the big cheese around here.", "Cô Harper là sếp lớn ở đây đấy.",
           "the young man nods slowly, impressed"),
-        S(["leo", "harper"], "T", "the same office: the tall young man leans back in the big leather chair with a folded paper crown on his head and a wide grin, the tall older woman stands in the doorway behind him with one raised eyebrow",
+        S(["leo", "harper"], None, "in a bright elegant office with a city view, exactly two people: the tall lanky young man leans back in the big brown leather chair behind the director's desk with a folded white paper crown on his head and a wide grin; behind him in the open doorway stands the tall older woman with a silver bun and burgundy suit, one eyebrow raised; nobody else is in the room",
           "the young man spins slowly in the big chair and puts on the paper crown", LEO, "Look at me, I'm the big cheese now!", "Nhìn này, giờ tôi là sếp lớn!",
           "he notices the older woman in the doorway, freezes and slowly takes the paper crown off"),
     ]),
     "bai001d": dict(idiom="couch potato", literal="Củ khoai tây trên ghế sofa", vi="Người suốt ngày nằm ườn", en="someone who sits or lies around watching TV", hl="couch potato",
         shots=[
         S(["claire"], None, "in a cosy living room in the evening, one giant potato as large as a man, with a sleepy smiling face and tiny arms, lies stretched on the sofa holding a television remote beside a bowl of crisps; the woman with a chestnut ponytail stands looking at it with her hands on her hips",
-          "the sleepy giant potato presses the remote and munches a crisp while the woman walks in and stops", CLAIRE, "Why is there a giant potato on my sofa?", "Sao lại có củ khoai tây khổng lồ trên ghế sofa nhà mình?",
+          "the sleepy giant potato presses the remote and munches a crisp while the woman walks in and stops", CLAIRE, "Why is there a couch potato on my sofa?", "Sao trên ghế sofa nhà mình lại có củ khoai tây nằm ườn thế này?",
           "the potato yawns and the woman shakes her head"),
         S(["claire", "ben"], "den", "the same living room, no potato character: the broad ginger-bearded man lies sprawled on the same sofa holding the remote beside the bowl of crisps, television light on his face, the woman with the chestnut ponytail stands next to him",
           "the man lies motionless on the sofa, presses the remote and munches a crisp", CLAIRE, "You've been lying there watching TV all day.", "Anh nằm đó xem tivi cả ngày rồi đấy.",
@@ -79,7 +80,7 @@ LESSON_FILMS = {
         S([], "F", "the same living room: the woman with the chestnut ponytail pulls the ginger-bearded man up from the sofa by one hand while holding a pair of running shoes in the other",
           "the woman holds up a pair of running shoes and grabs the man's hand", CLAIRE, "Come on, don't be such a couch potato!", "Dậy đi, đừng nằm ườn mãi thế!",
           "the man groans and slowly gets to his feet"),
-        S(["ben", "biscuit"], "T", "the same living room: the ginger-bearded man stands by the door in a tracksuit and running shoes, looking back at the sofa where the small scruffy dog lies on its back with the remote between its paws",
+        S(["ben", "biscuit"], None, "in a cosy living room in the evening with a beige sofa, a fireplace, a floor lamp and a window showing the night sky: exactly one man in the room, the broad ginger-bearded man, standing by the open door in a tracksuit and running shoes and looking back; on the sofa there is no person, only the small scruffy dog lying on its back with the television remote between its paws",
           "the man ties his tracksuit, opens the door and looks back at the sofa", BEN, "Oh no. Now the dog is a couch potato!", "Trời ơi, giờ đến lượt con chó nằm ườn!",
           "the dog rolls over lazily on the sofa and the man laughs"),
     ]),
@@ -102,7 +103,7 @@ LESSON_FILMS = {
     "bai002b": dict(idiom="one over the eight", literal="Một người ở trên số tám", vi="Quá chén", en="slightly drunk", hl="one over the eight",
         shots=[
         S(["rosie", "pike"], None, "in a village hall decorated for a party, the thin man in the checked waistcoat and bow tie sits wobbling on top of a huge shiny golden sculpture shaped like the number eight, the little girl stands below looking up, puzzled",
-          "the man wobbles on top of the golden eight and waves his arms to keep his balance while the girl watches", ROSIE, "Why is Mr. Pike sitting on top of an eight?", "Sao ông Pike lại ngồi trên đầu số tám?",
+          "the man wobbles on top of the golden eight and waves his arms to keep his balance while the girl watches", ROSIE, "Look! Mr. Pike is one over the eight!", "Nhìn kìa! Ông Pike đang ngồi một mình trên đầu số tám!",
           "the man slides a little and grabs on tightly"),
         S(["claire", "pike"], None, "at an adults' wedding party in the evening, fairy lights, the thin man in the checked waistcoat stands with rosy cheeks, bow tie crooked, singing loudly and swaying with a glass of punch, the woman with the chestnut ponytail watches with raised eyebrows",
           "the man sways and sings with his eyes closed while the woman steadies a chair beside him", CLAIRE, "I think he's had a little too much to drink.", "Chắc ông ấy uống hơi nhiều rồi.",
@@ -117,7 +118,7 @@ LESSON_FILMS = {
     "bai002c": dict(idiom="5 o'clock shadow", literal="Cái bóng lúc năm giờ", vi="Râu lún phún cuối ngày", en="stubble that shows on a man's face late in the day", hl="five o'clock shadow",
         shots=[
         S(["rosie", "ben"], None, "in a cosy hallway lit by low golden evening sun, the ginger man stands and his huge dark shadow on the wall behind him has the round shape of a big alarm clock with two bells and two hands, the little girl points at the shadow, amazed",
-          "the clock-shaped shadow ticks its hands round on the wall while the girl points and the man looks over his shoulder", ROSIE, "Daddy, why is your shadow shaped like a clock?", "Bố ơi, sao bóng của bố lại hình cái đồng hồ?",
+          "the clock-shaped shadow ticks its hands round on the wall while the girl points and the man looks over his shoulder", ROSIE, "Daddy, you have a five o'clock shadow on the wall!", "Bố ơi, trên tường có cái bóng năm giờ của bố kìa!",
           "the man turns and jumps a little at his own shadow"),
         S(["ben", "claire"], None, "in a small bright bathroom in the early evening, the man leans to the mirror stroking a chin covered in short dark ginger stubble, the woman with the chestnut ponytail looks in from the doorway",
           "the man rubs his rough chin in front of the mirror and frowns", CLAIRE, "You shaved this morning and the hair is back already.", "Sáng anh cạo rồi mà râu đã mọc lại.",
@@ -132,7 +133,7 @@ LESSON_FILMS = {
     "bai002d": dict(idiom="at sixes and sevens", literal="Giữa những số sáu và số bảy", vi="Rối tung", en="in a state of confusion or disorder", hl="at sixes and sevens",
         shots=[
         S(["nina"], None, "in a bright office, several big soft toy-like shapes of the numbers six and seven with little legs run wild across the desks scattering papers, the petite woman with glasses and a blonde bun stands in the middle holding her calculator, bewildered",
-          "the little number shapes scamper over the desks and throw papers in the air while the woman turns round and round", NINA, "Why are sixes and sevens running around my office?", "Sao số sáu số bảy chạy khắp phòng tôi thế này?",
+          "the little number shapes scamper over the desks and throw papers in the air while the woman turns round and round", NINA, "Why is my office at sixes and sevens?", "Sao văn phòng tôi toàn số sáu số bảy chạy loạn thế này?",
           "a number seven hops onto her desk and she steps back"),
         S(["nina", "marcus", "leo"], None, "in the same bright office with no number shapes, papers all over the floor, ringing telephones, the relaxed bearded man and the tall lanky young man bump into each other with armfuls of files, the petite woman with glasses holds her head",
           "the two men bump into each other and files fly everywhere as phones ring", NINA, "Everything is a mess and nobody knows what to do.", "Mọi thứ rối tung, chẳng ai biết phải làm gì.",
@@ -147,7 +148,7 @@ LESSON_FILMS = {
     "bai003a": dict(idiom="copycat", literal="Con mèo sao chép", vi="Người hay bắt chước", en="someone who copies what others do, say, or wear", hl="copycat",
         shots=[
         S(["rosie", "june", "marmalade"], None, "in a sunny English cottage garden full of flowers, the small round grandmother tips a green watering can over the roses, and right beside her the plump ginger cat stands upright on its hind legs in exactly the same pose, tipping its own tiny green watering can; the little girl watches, delighted",
-          "the grandmother tilts her watering can and the cat tilts its tiny can in exactly the same way", ROSIE, "Grandma, why is the cat doing everything you do?", "Bà ơi, sao con mèo cứ làm y hệt bà thế?",
+          "the grandmother tilts her watering can and the cat tilts its tiny can in exactly the same way", ROSIE, "Grandma, look! Your cat is a copycat!", "Bà ơi, nhìn kìa! Con mèo của bà là mèo bắt chước!",
           "the grandmother puts one hand on her hip and the cat does the same"),
         S(["rosie", "tilly"], None, "at two wooden school desks side by side in a bright classroom, the little girl draws a big red flower, and the girl with the high white-blonde ponytail leans over, peeking, drawing exactly the same red flower on her own paper",
           "the girl with the ponytail peeks sideways and copies each line onto her own paper", ROSIE, "She does exactly the same things that I do.", "Bạn ấy làm y hệt những gì cháu làm.",
@@ -162,7 +163,7 @@ LESSON_FILMS = {
     "bai003b": dict(idiom="eager beaver", literal="Con hải ly hăng hái", vi="Người siêng năng, hăng hái quá mức", en="a person who works with great enthusiasm, sometimes more than necessary", hl="eager beaver",
         shots=[
         S(["leo"], None, "in a bright office, a cheerful brown beaver wearing a small tie sits at the desk, stamping papers at great speed and building a tall neat tower out of finished folders; the tall lanky young man stands beside the desk with his bag still on his shoulder, amazed",
-          "the beaver stamps paper after paper and slaps another folder on top of the tall tower", LEO, "Why is there a beaver doing all my work?", "Sao lại có con hải ly làm hết việc của tôi thế này?",
+          "the beaver stamps paper after paper and slaps another folder on top of the tall tower", LEO, "Why is there an eager beaver doing all my work?", "Sao lại có con hải ly hăm hở làm hết việc của tôi thế này?",
           "the beaver salutes him with its flat tail and grabs another pile"),
         S(["harper", "leo"], None, "in the same kind of bright office very early in the morning with a pink sunrise in the window, the tall older woman with a silver bun walks in holding a coffee cup, and the tall lanky young man is already at his desk surrounded by neat finished piles, smiling brightly",
           "the older woman stops in surprise while the young man happily finishes one more page", HARPER, "He starts early and works harder than anyone.", "Cậu ấy đến sớm và làm chăm hơn bất cứ ai.",
@@ -177,7 +178,7 @@ LESSON_FILMS = {
     "bai003c": dict(idiom="a wolf in sheep's clothing", literal="Sói đội lốt cừu", vi="Kẻ giả hiền", en="someone who seems friendly or harmless but is actually dangerous", hl="wolf in sheep's clothing",
         shots=[
         S(["rosie", "joe"], None, "in a green sunny meadow with a few woolly sheep, one comical grey wolf stands among them wearing a fluffy white sheep costume with a hood and a zip, its grey snout and bushy grey tail clearly sticking out; the little girl and the big farmer in the straw hat peer at it over a wooden fence",
-          "the wolf in the fluffy costume tries to chew grass like the sheep and its grey tail swishes out", ROSIE, "Farmer Joe, is that a wolf in a sheep's coat?", "Bác Joe ơi, có phải con sói đang mặc áo cừu không?",
+          "the wolf in the fluffy costume tries to chew grass like the sheep and its grey tail swishes out", ROSIE, "Farmer Joe, is that a wolf in sheep's clothing?", "Bác Joe ơi, có phải con sói đội lốt cừu không?",
           "the wolf gives an innocent smile and pulls its hood straight"),
         S(["june", "grace"], None, "at the open front door of a cottage, a smiling travelling salesman with slick hair, a thin moustache and a pale yellow suit offers the small round grandmother a shiny bottle with one hand while hiding a big empty money sack behind his back; the policewoman watches from the garden gate",
           "the salesman bows and smiles sweetly while the sack behind his back sways", GRACE, "He seems very kind, but he wants to cheat her.", "Ông ta có vẻ tử tế, nhưng đang định lừa bà ấy.",
@@ -192,7 +193,7 @@ LESSON_FILMS = {
     "bai003d": dict(idiom="the bee's knees", literal="Đầu gối của con ong", vi="Đỉnh nhất, tuyệt vời nhất", en="an outstanding person or thing; the very best", hl="the bee's knees",
         shots=[
         S(["rosie", "june"], None, "in a sunny flower garden, one big friendly cartoon bumblebee as large as a puppy stands on a garden table and proudly shows off its two round knees, which wear sparkling golden knee pads; the little girl and the small round grandmother lean close to look",
-          "the bee strikes a proud pose and bends one sparkling knee, then the other", ROSIE, "Grandma, why is that bee showing off its knees?", "Bà ơi, sao con ong kia cứ khoe đầu gối thế?",
+          "the bee strikes a proud pose and bends one sparkling knee, then the other", ROSIE, "Grandma, look at the bee's knees!", "Bà ơi, nhìn đầu gối của con ong kìa!",
           "the bee takes a little bow and the grandmother claps"),
         S(["rosie", "june"], None, "at a wooden table in a warm cottage kitchen, the little girl takes a big bite of a tall strawberry cream cake, her eyes wide with joy, and the small round grandmother in her apron watches hopefully",
           "the little girl lifts a forkful of the strawberry cake and tastes it", ROSIE, "This is the best cake I have ever eaten!", "Đây là chiếc bánh ngon nhất cháu từng ăn!",
