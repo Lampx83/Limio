@@ -9,7 +9,7 @@
  * 3. Bài luyện tập mới: 4 câu đúng/sai đổi thành 4 câu nhìn tranh. Bài cũ chỉ ẨN (giữ lượt làm), không xoá.
  * 4. --idiom-videos <thư mục> --watch-prefix bai001: Video nhà Rosie thay tranh ở từng mục thành ngữ. Thư mục có <khoá>.mp4, .vtt, .jpg (ảnh bìa)
  *    với khoá bai001a…d theo thứ tự mục. Video đánh dấu data-watch-key nên phải xem đủ cả bốn mới hoàn thành bài; tranh cũ vẫn dùng ở bài tập
- *    (giữ đường dẫn trong data-picture). Chạy lại thì thay video đang có.
+ *    (giữ đường dẫn trong data-picture). Mục chưa có tệp .mp4 thì giữ nguyên, chạy lại sau để gắn nốt; chạy lại thì thay video đang có.
  * 5. --idiom-pictures <thư mục> --watch-prefix bai001: <khoá>.jpg (mô tả trong alt.json) là hình của dàn nhân vật, thay tranh vẽ ở từng mục; tranh vẽ chuyển
  *    sang data-picture và vẫn dùng ở bài tập.
  * 6. --poster <tệp.jpg>: ảnh bìa của video đầu bài (kèm --video, hoặc đứng một mình để gắn cho video đang có).
@@ -17,7 +17,7 @@
  * Nội dung trước khi sửa được chép ra <backup>/<bài>-<giờ>.json.
  */
 import { randomBytes } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { prisma } from "@feedbackme/db";
 import { createQuestion, createQuiz, updateContentItem, updateQuiz } from "@feedbackme/core-lms";
@@ -165,6 +165,7 @@ async function main() {
     for (let k = 0; k < 4; k++) {
       const key = `${watchPrefix}${"abcd"[k]}`;
       const file = (ext: string) => join(folder, `${key}.${ext}`);
+      if (!existsSync(file("mp4"))) { console.log(`  video mục ${k + 1} (${idioms[k]!.name}): chưa có ${key}.mp4, giữ nguyên`); continue; }
       const url = await upload(file("mp4"), "video", "video/mp4");
       const track = await upload(file("vtt"), "transcript", "text/vtt");
       const poster = await upload(file("jpg"), "image", "image/jpeg");

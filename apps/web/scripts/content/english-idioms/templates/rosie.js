@@ -58,7 +58,7 @@ const SKINS = {
     ask: "font-size:29px;font-weight:700;color:#C2412D", guess: "font-size:33px;font-weight:800;color:#C2412D",
     card: "#F8FAFD", cardName: "font:900 104px/1.25 'Noto Serif Display';color:#1C2A4A", cardVi: "font:800 50px/1.5 'Be Vietnam Pro';color:#1C2A4A", cardEn: "font-size:30px;line-height:1.5;color:#55637F",
     paint(s) { s.style.background = "#F8FAFD"; s.style.backgroundImage = "linear-gradient(#D7E3F4 1px, transparent 1px), linear-gradient(90deg, #D7E3F4 1px, transparent 1px)"; s.style.backgroundSize = "32px 32px"; },
-    ring: ["#C2412D", "#F6D9D3", "#1C2A4A"],
+    ring: ["#C2412D", "#F6D9D3", "#fff"],
   },
   // Trang truyện tranh: khung viền mực đậm, hộp chữ vàng, bóng thoại trắng.
   comic: {
