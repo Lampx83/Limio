@@ -23,8 +23,10 @@ def S(who, ref, img, before, voice, en, vi, after):
     return dict(who=who, ref=ref, img=img, before=before, voice=voice, en=en, vi=vi, after=after, sec=8)
 
 
+# sense_en, ask_en: chữ trên hình của bản tiếng Anh 100% (nghĩa gọn; câu hỏi nghĩa đen, khuôn tự thêm dấu «?»).
 LESSON_FILMS = {
     "bai001a": dict(idiom="smart cookie", literal="Một chiếc bánh quy thông minh", vi="Người lanh lợi", en="a clever, quick-witted person", hl="smart cookie",
+        sense_en="A clever person", ask_en="A cookie that can think",
         shots=[
         S(["rosie", "arthur"], None, "at the wooden table of a cosy sunny English cottage kitchen, one single giant living cookie stands upright in the middle of the table, as tall as the little girl's head and shoulders: the chocolate chip cookie itself is the character, with two big eyes behind round glasses and a clever smile on its front and two little dough arms, and it presses a piece into a flat wooden jigsaw puzzle in front of it; the little girl on the left and the grandfather on the right lean in, astonished; there is only this one cookie character and no other small creatures",
           "the cookie in glasses studies a puzzle piece and slots it into place while the little girl and the grandfather stare", ROSIE, "Grandpa, look! A smart cookie is doing my puzzle!", "Ông ơi, nhìn kìa! Một chiếc bánh quy thông minh đang xếp hình của cháu!",
@@ -40,6 +42,7 @@ LESSON_FILMS = {
           "the dog wags its tail and both of them laugh"),
     ]),
     "bai001b": dict(idiom="the apple of one's eye", literal="Quả táo trong con mắt", vi="Người được yêu quý nhất", en="someone you love above all others", hl="the apple of my eye",
+        sense_en="Someone you adore", ask_en="An apple in someone's eye",
         shots=[
         S(["arthur", "rosie"], None, "in a sunny English apple orchard, the grandfather holds one big shiny red apple right in front of one eye like a magnifying glass, the little girl looks up at him, puzzled",
           "the grandfather slowly lifts the shiny red apple up to his eye and peers around it while the girl tilts her head", GRANDPA, "Look, Rosie! This is the apple of my eye!", "Nhìn này, Rosie! Đây là quả táo trong mắt ông!",
@@ -55,6 +58,7 @@ LESSON_FILMS = {
           "the grandfather clutches his heart, then bursts out laughing"),
     ]),
     "bai001c": dict(idiom="big cheese", literal="Một miếng phô mai to", vi="Sếp lớn", en="an important or powerful person", hl="big cheese",
+        sense_en="An important person", ask_en="A really big piece of cheese",
         shots=[
         S(["leo"], None, "in a bright elegant office, one huge wedge of yellow cheese with holes, as large as a person, wearing a small gold crown, sits in the big leather chair behind the director's desk; the tall lanky young man stands before the desk holding papers, utterly confused",
           "the young man walks up to the desk with his papers and stops short when he sees the crowned cheese in the chair", LEO, "Um, why is there a big cheese in the boss's chair?", "Ơ, sao lại có miếng phô mai to ngồi trên ghế sếp thế này?",
@@ -70,6 +74,7 @@ LESSON_FILMS = {
           "he notices the older woman in the doorway, freezes and slowly takes the paper crown off"),
     ]),
     "bai001d": dict(idiom="couch potato", literal="Củ khoai tây trên ghế sofa", vi="Người suốt ngày nằm ườn", en="someone who sits or lies around watching TV", hl="couch potato",
+        sense_en="A lazy TV watcher", ask_en="A potato on the sofa",
         shots=[
         S(["claire"], None, "in a cosy living room in the evening, one giant potato as large as a man, with a sleepy smiling face and tiny arms, lies stretched on the sofa holding a television remote beside a bowl of crisps; the woman with a chestnut ponytail stands looking at it with her hands on her hips",
           "the sleepy giant potato presses the remote and munches a crisp while the woman walks in and stops", CLAIRE, "Why is there a couch potato on my sofa?", "Sao trên ghế sofa nhà mình lại có củ khoai tây nằm ườn thế này?",

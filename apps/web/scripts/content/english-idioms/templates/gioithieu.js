@@ -1,8 +1,9 @@
-// 10 phương án VIDEO GIỚI THIỆU BÀI (mở đầu bài học). Cùng một mạch: mở bài (số bài, chủ đề, 4 thành ngữ) → từng thành ngữ
+// 10 phương án VIDEO GIỚI THIỆU BÀI (mở đầu bài học). Không ghi số bài: video còn đăng nơi khác. Cùng một mạch: mở (chủ đề, 4 thành ngữ) → từng thành ngữ
 // đánh số 1/4…4/4 (một tình huống lạ do nhân vật hỏi, rồi đọc tên, KHÔNG giải nghĩa) → khép: đủ bốn và ba việc sẽ làm trong bài.
 // Chạy sau mobai.js (dùng chung el, seg, back, media, nameLine…). F do gioithieu.py ghi: {lesson, topic, vi, items[], card, end}.
-const STEPS = ["Đoán nghĩa", "Xem 4 video", "Luyện tập"];
-const TITLE = `Bài ${F.lesson}`, COUNT = `${N} thành ngữ`;
+// Chữ cố định mặc định tiếng Việt; bản tiếng Anh 100% đặt "steps", "count" trong gioithieu.json và bỏ "qvi".
+const STEPS = F.steps || ["Đoán nghĩa", "Xem 4 video", "Luyện tập"];
+const COUNT = F.count || `${N} thành ngữ`;
 const abs = (parent, x, y, w, h, css = "", html = "") => el(parent, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}`, html);
 const flex = (parent, x, y, w, h, css = "", html = "") => abs(parent, x, y, w, h, `display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;${css}`, html);
 const line = (css, html) => `<p style="${css}">${html}</p>`;
@@ -18,7 +19,7 @@ const avatar = (parent, x, y, d, it, ring = CREAM) => {
 };
 const question = (parent, x, y, w, h, it, { bg = CREAM, ink = INK, sub = "#6B5A49", size = 32, radius = 28, align = "center", extra = "" } = {}) =>
   flex(parent, x, y, w, h, `background:${bg};border-radius:${radius}px;padding:0 26px;text-align:${align};box-shadow:0 12px 26px rgba(0,0,0,.25);${extra}`,
-    line(`font:800 ${size}px/1.32 ${SANS};color:${ink};text-wrap:balance`, it.q) + line(`font:500 ${Math.round(size * 0.66)}px/1.4 ${SANS};color:${sub};margin-top:6px;text-wrap:balance`, it.qvi));
+    line(`font:800 ${size}px/1.32 ${SANS};color:${ink};text-wrap:balance`, it.q) + (it.qvi ? line(`font:500 ${Math.round(size * 0.66)}px/1.4 ${SANS};color:${sub};margin-top:6px;text-wrap:balance`, it.qvi) : ""));
 const steps = (parent, y, { bg = CREAM, ink = INK, num = "#C2412D" } = {}) => {
   const row = abs(parent, 0, y, 1280, 66, "display:flex;justify-content:center;gap:22px");
   const chips = STEPS.map((s, i) => el(row, `position:static;display:flex;align-items:center;gap:12px;padding:0 28px 0 12px;height:62px;border-radius:31px;background:${bg};font:700 27px/1 ${SANS};color:${ink};box-shadow:0 8px 18px rgba(0,0,0,.22);white-space:nowrap`,
@@ -27,7 +28,7 @@ const steps = (parent, y, { bg = CREAM, ink = INK, num = "#C2412D" } = {}) => {
 };
 const titleBlock = (parent, x, y, w, h, { c1 = INK, c2 = INK, c3 = "#6B5A49", big = 132, align = "center" } = {}) =>
   flex(parent, x, y, w, h, `align-items:${align === "left" ? "flex-start" : "center"};text-align:${align}`,
-    line(`font:700 ${Math.round(big * 0.3)}px/1.3 ${SANS};color:${c3}`, `${TITLE}, ${COUNT}`) +
+    line(`font:700 ${Math.round(big * 0.3)}px/1.3 ${SANS};color:${c3}`, COUNT) +
     line(`font:900 ${big}px/1.12 ${SERIF};color:${c1};white-space:nowrap`, F.topic) +
     line(`font:700 ${Math.round(big * 0.29)}px/1.4 ${SANS};color:${c2};margin-top:8px;text-wrap:balance`, F.vi));
 const dots = (parent, y, { on = GOLD, off = "rgba(255,255,255,.25)", ink = INK, offInk = "#fff", d = 62, gap = 26, x = 640 } = {}) => {
@@ -56,6 +57,14 @@ const endScreen = (s, pending, bg, opt = {}, stepOpt = {}) => {
 };
 const push = (m, u, len, z = 0.07) => (m.im.style.transform = `scale(${1 + z * clamp(u / len)})`);
 
+// Hai khuôn dựng trên tranh nền 3D do GPU sinh (film/sets.py → templates/canh/<tên>.jpg, 1280×720). Ô phòng [x, y, rộng, cao] và ô cửa
+// [x, y, rộng, cao, bán kính vòm] đo trên đúng tranh đã chọn; đổi tranh thì đo lại.
+const ROOMS = [[290, 150, 340, 220], [650, 150, 340, 220], [290, 400, 340, 220], [650, 400, 340, 220]];
+const DOORS = [[120, 230, 200, 380, 100], [400, 230, 200, 380, 100], [680, 230, 200, 380, 100], [960, 230, 200, 380, 100]];
+const setArt = (parent, name) => { const im = el(parent, "left:0;top:0;width:1280px;height:720px", "", "img"); im.src = `canh/${name}.jpg`; return im; };
+const plaque = (parent, x, y, d, n) => abs(parent, x, y, d, d, `border-radius:50%;background:radial-gradient(circle at 36% 30%, #FFF2C4, #E7B657 55%, #9C6B22);border:3px solid #FFE7A8;text-align:center;font:900 ${Math.round(d * 0.52)}px/${d - 8}px ${SERIF};color:#4A2C0B;box-shadow:0 6px 14px rgba(0,0,0,.5), inset 0 0 8px rgba(120,70,10,.45)`, String(n));
+const ribbon = (parent, cx, y, text, size) => el(parent, `left:${cx}px;top:${y}px;padding:0 20px;height:${size * 1.85}px;border-radius:${size}px;background:linear-gradient(#FFF9EA,#F6E3B8);border:2px solid #D9A94E;font:800 ${size}px/${size * 1.75}px ${SERIF};color:${INK};white-space:nowrap;transform:translate(-50%,0);box-shadow:0 8px 16px rgba(0,0,0,.4);z-index:5`, text);
+
 const GT = [
   { id: 1, name: "Người dẫn chuyện",
     build(s, pending) {
@@ -66,7 +75,7 @@ const GT = [
         const m = media(c, "left:0;top:0;width:182px;height:99px", it, pending);
         return { c, q, m, it, k };
       });
-      const corner = flex(s, 874, 18, 366, 107, "align-items:flex-end;text-align:right", line(`font:900 36px/1.2 ${SERIF};color:#fff`, `${TITLE}: ${F.topic}`) + line(`font:600 21px/1.4 ${SANS};color:#B8E6DD`, F.vi));
+      const corner = flex(s, 874, 18, 366, 107, "align-items:flex-end;text-align:right", line(`font:900 36px/1.2 ${SERIF};color:#fff`, `${F.topic}`) + line(`font:600 21px/1.4 ${SANS};color:#B8E6DD`, F.vi));
       const parts = F.items.map((it, k) => {
         const g = abs(s, 0, 0, 1280, 720);
         const frame = abs(g, 40, 146, 836, 482, "border-radius:20px;overflow:hidden;border:8px solid #FFFAF0;box-shadow:0 22px 36px rgba(0,0,0,.35)");
@@ -100,52 +109,57 @@ const GT = [
     } },
 
   { id: 2, name: "Ngôi nhà bốn phòng",
-    build(s, pending) {
-      s.style.background = "linear-gradient(#8FD0F5 0%, #D8F0FF 72%, #8CC56B 72%, #6FAE55 100%)";
+    build(s, pending, after) {
+      s.style.background = "#1B1F3A";
       const world = abs(s, 0, 0, 1280, 720, "transform-origin:0 0");
-      const tb = flex(world, 0, 4, 1280, 110, "flex-direction:row;gap:26px;align-items:center", line(`font:900 66px/1.2 ${SERIF};color:#17324A;white-space:nowrap`, `${TITLE}: ${F.topic}`) + line(`font:700 30px/1.3 ${SANS};color:#C2412D;white-space:nowrap`, COUNT));
-      abs(world, 960, 138, 54, 90, "background:#8E4B35");
-      abs(world, 186, 102, 908, 134, "background:#C2553D;clip-path:polygon(50% 0,100% 100%,0 100%)");
-      abs(world, 206, 232, 868, 480, "background:#FBEBCB;box-shadow:0 18px 30px rgba(0,0,0,.25)");
-      flex(world, 440, 168, 400, 50, "", line(`font:700 24px/1.4 ${SANS};color:#fff;white-space:nowrap`, F.vi));
-      const spot = (k) => [226 + (k % 2) * 418, 248 + Math.floor(k / 2) * 230, 410, 218];
+      setArt(world, "nha");
       const rooms = F.items.map((it, k) => {
-        const [x, y, w, h] = spot(k);
-        const c = abs(world, x, y, w, h, "overflow:hidden;background:#2C3350;border:6px solid #7A4B2A;border-radius:6px");
-        const m = media(c, `left:0;top:0;width:${w - 12}px;height:${h - 12}px`, it, pending);
-        const num = abs(c, 0, 0, w - 12, h - 12, `text-align:center;font:900 96px/${h - 12}px ${SERIF};color:#F5D58A`, String(k + 1));
-        const tag = abs(c, 0, h - 52, w - 12, 40, `background:rgba(255,250,240,.95);text-align:center;font:800 24px/38px ${SERIF};color:${INK};white-space:nowrap`, it.idiom);
-        return { c, m, num, tag, it, k, x, y, w, h };
+        const [x, y, w, h] = ROOMS[k];
+        const glow = abs(world, x, y, w, h, "border-radius:6px;box-shadow:0 0 0 3px #F3CE7B, 0 0 26px 8px rgba(255,196,92,.85)");
+        const c = abs(world, x, y, w, h, "overflow:hidden;border-radius:5px");
+        const night = abs(c, 0, 0, w, h, "background:radial-gradient(ellipse at 50% 42%, rgba(60,48,92,.42), rgba(18,20,46,.86) 78%)");
+        const m = media(c, `left:0;top:0;width:${w}px;height:${h}px`, it, pending);
+        abs(c, 0, 0, w, h, "border-radius:5px;box-shadow:inset 0 0 22px 6px rgba(52,26,8,.55);pointer-events:none");
+        const plate = plaque(c, w / 2 - 34, h / 2 - 34, 68, k + 1);
+        const tag = ribbon(world, x + w / 2, y + h - 22, it.idiom, 23);
+        return { c, m, glow, night, plate, tag, it, k, x, y, w, h };
       });
+      const shade = abs(s, 0, 0, 1280, 190, "background:linear-gradient(rgba(14,16,38,.72), transparent)");
+      const head = flex(s, 0, 4, 1280, 100, "", line(`font:900 60px/1.15 ${SERIF};color:#FFF3D6;text-shadow:0 3px 14px rgba(0,0,0,.65)`, F.topic) + line(`font:600 23px/1.35 ${SANS};color:#FFE2A3;text-shadow:0 2px 8px rgba(0,0,0,.8)`, `${F.vi} · ${COUNT}`));
       const over = F.items.map((it, k) => {
         const g = abs(s, 0, 0, 1280, 720);
-        const av = avatar(g, 44, 552, 132, it);
-        const q = question(g, 200, 566, 1030, 122, it, { size: 33, radius: 34 });
-        const n = nameLine(band(g, 14, 92), `position:static;font:800 50px/1.35 ${SERIF};color:#fff;background:#17324A;border-radius:46px;padding:0 40px`, it);
-        const num = abs(g, 44, 34, 120, 54, `border-radius:27px;background:${GOLD};text-align:center;font:800 28px/54px ${SANS};color:${INK}`, `${k + 1}/${N}`);
+        const av = avatar(g, 40, 560, 128, it, "#F3CE7B");
+        const q = question(g, 190, 570, 1050, 112, it, { size: 31, radius: 26, bg: "rgba(255,248,232,.97)", extra: "border:3px solid #D9A94E" });
+        const n = nameLine(band(g, 16, 90), `position:static;font:900 50px/1.35 ${SERIF};color:#FFF3D6;background:linear-gradient(#2F5D4A,#1F4234);border:3px solid #E7C26B;border-radius:48px;padding:0 44px;box-shadow:0 12px 24px rgba(0,0,0,.4)`, it);
+        const num = abs(g, 40, 34, 112, 52, `border-radius:26px;background:linear-gradient(#FFE29A,#E9B04A);text-align:center;font:800 26px/52px ${SANS};color:${INK};box-shadow:0 8px 16px rgba(0,0,0,.35)`, `${k + 1}/${N}`);
         return { g, av, q, n, num, it, k };
       });
-      const st = steps(s, 12, {});
-      const cam = (k) => { if (k < 0) return [1, 0, 0]; const r = rooms[k], z = 2.5; return [z, 640 - (r.x + r.w / 2) * z, 326 - (r.y + r.h / 2) * z]; };
+      const st = steps(s, 640, { bg: "#FFF3D6", num: "#2F5D4A" });
+      const cam = (k) => { if (k < 0) return [1, 0, 0]; const r = rooms[k], z = (1280 / r.w) * 0.95; return [z, 640 - (r.x + r.w / 2) * z, 342 - (r.y + r.h / 2) * z]; };
+      const moves = [[0, -1], ...F.items.map((it, k) => [it.at, k]), [F.card, -1]];
       return (t) => {
-        const moves = [[0, -1], ...F.items.map((it, k) => [it.at, k]), [F.card, -1]];
         let i = 0; while (i + 1 < moves.length && t >= moves[i + 1][0]) i++;
-        const a = cam(moves[Math.max(0, i - 1)][1]), b = cam(moves[i][1]), p = io(seg(t, moves[i][0], moves[i][0] + 0.95));
-        world.style.transform = `translate(${lerp(a[1], b[1], p)}px, ${lerp(a[2], b[2], p)}px) scale(${lerp(a[0], b[0], p)})`;
-        tb.style.opacity = Math.min(seg(t, 0.2, 0.7), 1 - seg(t, F.card + 0.7, F.card + 1.1));
-        rooms.forEach(({ c, m, num, tag, it, k }) => {
-          const lit = out(seg(t, it.at + 0.5, it.at + 1.0));
-          vis(m.box, lit); num.style.opacity = 1 - lit; m.at(Math.max(0, t - it.at));
-          tag.style.opacity = t >= F.card ? out(seg(t, F.card + 0.4 + k * 0.15, F.card + 0.8 + k * 0.15)) : 0;
-          if (t < F0) c.style.transform = `scale(${back(seg(t, 0.8 + k * 0.28, 1.25 + k * 0.28))})`; else c.style.transform = "none";
+        const a = cam(moves[Math.max(0, i - 1)][1]), b = cam(moves[i][1]), p = io(seg(t, moves[i][0], moves[i][0] + 1.0));
+        const drift = t < F0 ? 1.08 - 0.08 * out(seg(t, 0, F0)) : 1;
+        const z = lerp(a[0], b[0], p) * drift;
+        world.style.transform = `translate(${lerp(a[1], b[1], p) - 640 * (drift - 1)}px, ${lerp(a[2], b[2], p) - 360 * (drift - 1)}px) scale(${z})`;
+        const titled = t < F0 + 0.5 || t >= F.card + 0.5;
+        const h = t < F0 + 0.5 ? Math.min(seg(t, 0.2, 0.9), 1 - seg(t, F0, F0 + 0.4)) : seg(t, F.card + 0.5, F.card + 1.0);
+        head.style.opacity = titled ? h : 0; shade.style.opacity = head.style.opacity;
+        rooms.forEach(({ c, m, glow, night, plate, tag, it, k }) => {
+          const lit = out(seg(t, it.at + 0.45, it.at + 1.05));
+          vis(m.box, lit); night.style.opacity = 1 - lit; plate.style.opacity = 1 - lit; m.at(Math.max(0, t - it.at));
+          const pop = back(seg(t, 0.7 + k * 0.3, 1.2 + k * 0.3)); if (t < F0) plate.style.transform = `scale(${pop})`; else plate.style.transform = "none";
+          const end = out(seg(t, F.card + 0.6 + k * 0.18, F.card + 1.0 + k * 0.18));
+          tag.style.opacity = t >= F.card ? end : 0; tag.style.transform = `translate(-50%, ${(1 - end) * 14}px)`;
+          glow.style.opacity = t >= F.card ? end : Math.min(seg(t, 0.9 + k * 0.3, 1.1 + k * 0.3), 1 - seg(t, 1.4 + k * 0.3, 1.9 + k * 0.3));
         });
         over.forEach(({ g, av, q, n, num, it, k }) => {
-          if (!show(g, t >= it.at + 0.4 && t < nextAt(k))) return;
-          g.style.opacity = span(t, it.at + 0.5, nextAt(k), 0.3);
+          if (!show(g, t >= it.at + 0.5 && t < nextAt(k))) return;
+          g.style.opacity = span(t, it.at + 0.6, nextAt(k), 0.3);
           const pa = back(seg(t, it.qsay - 0.3, it.qsay + 0.15)); av.style.transform = `scale(${pa})`; mv(q, { opacity: seg(t, it.qsay - 0.2, it.qsay + 0.05), transform: `translateX(${(1 - pa) * 40}px)` });
-          rise(n.e, t, it, -40); n.say(t); num.style.opacity = named(t, it);
+          rise(n.e, t, it, -40); n.say(t, GOLD, INK); num.style.opacity = named(t, it);
         });
-        world.style.marginTop = t >= F.card ? `${out(seg(t, F.card, F.card + 0.8)) * 6}px` : "0";
         st(t);
       };
     } },
@@ -199,7 +213,7 @@ const GT = [
     build(s, pending) {
       s.style.background = "#F6F0E4";
       const left = abs(s, 0, 0, 440, 720);
-      abs(left, 44, 34, 360, 76, `font:900 58px/76px ${SERIF};color:#B5331F`, TITLE);
+      abs(left, 44, 40, 360, 70, `font:900 44px/70px ${SERIF};color:#B5331F`, COUNT);
       abs(left, 44, 110, 370, 96, `font:900 72px/96px ${SERIF};color:${INK};white-space:nowrap`, F.topic);
       abs(left, 46, 208, 360, 40, `font:600 22px/40px ${SANS};color:#6B5A49;white-space:nowrap`, F.vi);
       abs(left, 44, 262, 360, 4, `background:${INK}`);
@@ -210,7 +224,6 @@ const GT = [
         const n = abs(r, 72, 0, 314, 76, `font:800 ${it.idiom.length > 18 ? 25 : 30}px/76px ${SERIF};color:${INK};white-space:nowrap`, it.idiom);
         return { r, hid, n, it, k };
       });
-      abs(left, 44, 650, 360, 40, `font:700 22px/40px ${SANS};color:#6B5A49`, `${COUNT} trong bài này`);
       const intro = abs(s, 452, 0, 828, 720);
       const mosaic = cards(intro, pending, [[0, 30, 396, 320], [410, 30, 396, 320], [0, 368, 396, 320], [410, 368, 396, 320]], { label: 0 });
       const pages = F.items.map((it, k) => {
@@ -325,7 +338,7 @@ const GT = [
   { id: 7, name: "Danh sách phát",
     build(s, pending) {
       s.style.background = "#10141C";
-      abs(s, 34, 18, 840, 62, `font:900 40px/62px ${SERIF};color:#fff;white-space:nowrap`, `${TITLE}: ${F.topic} <span style="font:600 23px ${SANS};color:#9DB0CC;margin-left:18px">${F.vi}</span>`);
+      abs(s, 34, 18, 840, 62, `font:900 40px/62px ${SERIF};color:#fff;white-space:nowrap`, `${F.topic} <span style="font:600 23px ${SANS};color:#9DB0CC;margin-left:18px">${F.vi}</span>`);
       abs(s, 906, 18, 340, 62, `font:700 25px/62px ${SANS};color:#FFD166`, `Danh sách ${COUNT}`);
       const player = abs(s, 34, 92, 848, 477, "border-radius:16px;overflow:hidden;background:#000");
       const shots = F.items.map((it) => media(player, "left:0;top:0;width:848px;height:477px", it, pending));
@@ -365,46 +378,56 @@ const GT = [
     } },
 
   { id: 8, name: "Bốn cánh cửa",
-    build(s, pending) {
-      s.style.background = "linear-gradient(#5B3F6E 0%, #7A5A86 78%, #4A2F25 78%, #6B4636 100%)";
-      const head = flex(s, 0, 8, 1280, 128, "", line(`font:900 56px/1.25 ${SERIF};color:#fff`, `${TITLE}: ${F.topic}`) + line(`font:600 25px/1.4 ${SANS};color:#F5D9A8`, `${F.vi}. Sau bốn cánh cửa là ${COUNT}.`));
-      const spot = (k) => [58 + k * 302, 154, 258, 438];
+    build(s, pending, after) {
+      s.style.background = "#142A33";
+      const world = abs(s, 0, 0, 1280, 720);
+      setArt(world, "cua");
       const doors = F.items.map((it, k) => {
-        const [x, y, w, h] = spot(k);
-        const room = abs(s, x, y, w, h, "overflow:hidden;background:#1d1420;border:10px solid #F2E3C2;border-bottom:none;border-radius:120px 120px 0 0");
+        const [x, y, w, h, r] = DOORS[k];
+        const spill = abs(world, x - 40, y + h - 14, w + 80, 70, "background:radial-gradient(ellipse at 50% 0, rgba(255,214,130,.85), transparent 70%)");
+        const room = abs(s, x, y, w, h, "overflow:hidden;background:#12090f");
         const m = media(room, "left:0;top:0;width:100%;height:100%", it, pending);
-        const door = abs(room, 0, 0, w - 20, h - 10, "background:linear-gradient(90deg,#8A4B2A,#A55E36 50%,#8A4B2A);border-radius:110px 110px 0 0;transform-origin:0 50%");
-        abs(door, 34, 70, 170, 150, "border:5px solid #6F3A1F;border-radius:80px 80px 6px 6px"); abs(door, 34, 244, 170, 150, "border:5px solid #6F3A1F;border-radius:6px");
-        abs(door, 196, 232, 24, 24, "border-radius:50%;background:#F2C14E");
-        flex(door, 0, 78, w - 20, 130, "", line(`font:900 96px/1 ${SERIF};color:#F2E3C2`, String(k + 1)));
-        const tag = abs(s, x - 14, 596, 286, 0, "");
-        const tl = flex(tag, 0, 0, 286, 54, `background:${CREAM};border-radius:12px`, line(`font:800 ${it.idiom.length > 15 ? 23 : 28}px/1.2 ${SERIF};color:${INK};white-space:nowrap`, it.idiom));
-        return { room, m, door, tl, it, k, x, y, w, h };
+        const inner = abs(room, 0, 0, w, h, "box-shadow:inset 0 0 34px 10px rgba(30,14,4,.6)"); mv(inner, { width: "100%", height: "100%" });
+        const leaf = abs(room, 0, 0, w, h, `background:url(canh/cua.jpg) -${x}px -${y}px / 1280px 720px;transform-origin:0 50%`);
+        const dim = abs(leaf, 0, 0, w, h, "background:#000");
+        const plate = plaque(leaf, w / 2 - 29, h * 0.27, 58, k + 1);
+        const tag = ribbon(s, x + w / 2, y + h + 6, it.idiom, 24);
+        return { room, m, inner, leaf, dim, plate, spill, tag, it, k, x, y, w, h, r };
       });
+      const shade = abs(s, 0, 0, 1280, 170, "background:linear-gradient(rgba(8,20,26,.75), transparent)");
+      const head = flex(s, 0, 4, 1280, 100, "", line(`font:900 56px/1.15 ${SERIF};color:#FFF3D6;text-shadow:0 3px 14px rgba(0,0,0,.65)`, F.topic) + line(`font:600 23px/1.35 ${SANS};color:#FFE2A3;text-shadow:0 2px 8px rgba(0,0,0,.8)`, `${F.vi} · ${COUNT}`));
       const over = F.items.map((it, k) => {
         const g = abs(s, 0, 0, 1280, 720, "z-index:30");
-        const av = avatar(g, 42, 540, 136, it);
-        const q = question(g, 200, 558, 1038, 118, it, { size: 32, radius: 32 });
-        const n = nameLine(band(g, 20, 96), `position:static;font:800 52px/1.35 ${SERIF};color:#fff;background:#5B3F6E;border-radius:48px;padding:0 42px`, it);
-        const num = abs(g, 40, 40, 120, 54, `border-radius:27px;background:${GOLD};text-align:center;font:800 28px/54px ${SANS};color:${INK}`, `${k + 1}/${N}`);
+        const av = avatar(g, 40, 560, 128, it, "#F3CE7B");
+        const q = question(g, 190, 570, 1050, 112, it, { size: 31, radius: 26, bg: "rgba(255,248,232,.97)", extra: "border:3px solid #D9A94E" });
+        const n = nameLine(band(g, 16, 90), `position:static;font:900 50px/1.35 ${SERIF};color:#FFF3D6;background:linear-gradient(#5A2F52,#3C1E38);border:3px solid #E7C26B;border-radius:48px;padding:0 44px;box-shadow:0 12px 24px rgba(0,0,0,.4)`, it);
+        const num = abs(g, 40, 34, 112, 52, `border-radius:26px;background:linear-gradient(#FFE29A,#E9B04A);text-align:center;font:800 26px/52px ${SANS};color:${INK};box-shadow:0 8px 16px rgba(0,0,0,.35)`, `${k + 1}/${N}`);
         return { g, av, q, n, num, it, k };
       });
-      const st = steps(s, 654, {});
+      const st = steps(s, 648, { bg: "#FFF3D6", num: "#5A2F52" });
       return (t) => {
-        head.style.opacity = seg(t, 0.2, 0.8);
-        doors.forEach(({ room, m, door, tl, it, k, x, y, w, h }) => {
-          const open = io(seg(t, it.at + 0.1, it.at + 0.75)), grow = io(seg(t, it.at + 0.6, it.at + 1.35)) * (1 - io(seg(t, nextAt(k) - 0.6, nextAt(k) + 0.05)));
-          mv(room, { left: lerp(x, -10, grow) + "px", top: lerp(y, -10, grow) + "px", width: lerp(w, 1300, grow) + "px", height: lerp(h, 740, grow) + "px", borderRadius: `${120 * (1 - grow)}px ${120 * (1 - grow)}px 0 0`, zIndex: grow > 0.01 ? 20 : 1,
-            transform: `translateY(${(1 - back(seg(t, 0.7 + k * 0.25, 1.3 + k * 0.25))) * 560}px)` });
-          mv(door, { transform: `perspective(1200px) rotateY(${-104 * open}deg)`, opacity: open > 0.96 ? 0 : 1 });
-          m.at(Math.max(0, t - it.at)); push(m, t - it.at, it.len, 0.06); m.im.style.objectPosition = "50% 50%";
-          tl.style.opacity = t >= nextAt(k) - 0.15 ? out(seg(t, nextAt(k) - 0.15, nextAt(k) + 0.25)) : 0;
+        const zoom = 1.1 - 0.1 * out(seg(t, 0, 2.2)); world.style.transformOrigin = "50% 55%"; world.style.transform = `scale(${t < F0 ? zoom : 1})`;
+        head.style.opacity = seg(t, 0.4, 1.1); shade.style.opacity = head.style.opacity;
+        doors.forEach(({ room, m, inner, leaf, dim, plate, spill, tag, it, k, x, y, w, h, r }) => {
+          const open = io(seg(t, it.at + 0.1, it.at + 0.85)), grow = io(seg(t, it.at + 0.7, it.at + 1.45)) * (1 - io(seg(t, nextAt(k) - 0.6, nextAt(k) + 0.05)));
+          const done = t >= nextAt(k) - 0.05;                       // mở rồi thì để mở: bốn phòng sáng dần cho tới màn khép
+          const ready = seg(t, 0.15, 0.7);
+          mv(room, { left: lerp(x, -10, grow) + "px", top: lerp(y, -10, grow) + "px", width: lerp(w, 1300, grow) + "px", height: lerp(h, 740, grow) + "px", borderRadius: `${r * (1 - grow)}px ${r * (1 - grow)}px ${4 * (1 - grow)}px ${4 * (1 - grow)}px`, zIndex: grow > 0.01 ? 20 : 1, opacity: ready, transform: t < F0 ? `scale(${zoom})` : "none", transformOrigin: `${640 - x}px ${396 - y}px` });
+          const o = done ? 1 : open;
+          mv(leaf, { transform: `perspective(1400px) rotateY(${-108 * o}deg)`, opacity: o > 0.97 ? 0 : 1 }); dim.style.opacity = 0.45 * o;
+          vis(m.box, o > 0 ? 1 : 0); inner.style.opacity = o > 0 ? 1 : 0;
+          m.at(Math.max(0, t - it.at)); push(m, t - it.at, it.len, 0.06);
+          spill.style.opacity = o * (1 - grow);
+          const pulse = Math.min(seg(t, 1.6 + k * 0.35, 1.8 + k * 0.35), 1 - seg(t, 1.9 + k * 0.35, 2.3 + k * 0.35));
+          plate.style.transform = `scale(${1 + 0.35 * pulse})`;
+          const named_ = out(seg(t, nextAt(k) - 0.1, nextAt(k) + 0.3));
+          tag.style.opacity = t >= nextAt(k) - 0.1 ? named_ : 0; tag.style.transform = `translate(-50%, ${(1 - named_) * 14}px)`;
         });
         over.forEach(({ g, av, q, n, num, it, k }) => {
-          if (!show(g, t >= it.at + 1.0 && t < nextAt(k) - 0.45)) return;
-          g.style.opacity = span(t, it.at + 1.0, nextAt(k) - 0.45, 0.28);
+          if (!show(g, t >= it.at + 1.1 && t < nextAt(k) - 0.45)) return;
+          g.style.opacity = span(t, it.at + 1.1, nextAt(k) - 0.45, 0.28);
           const pa = back(seg(t, it.qsay - 0.2, it.qsay + 0.25)); av.style.transform = `scale(${pa})`; mv(q, { opacity: seg(t, it.qsay - 0.15, it.qsay + 0.1), transform: `translateY(${(1 - pa) * 30}px)` });
-          rise(n.e, t, it, -40); n.say(t); num.style.opacity = named(t, it);
+          rise(n.e, t, it, -40); n.say(t, GOLD, INK); num.style.opacity = named(t, it);
         });
         st(t);
       };
@@ -413,7 +436,7 @@ const GT = [
   { id: 9, name: "Vòng xoay thẻ",
     build(s, pending) {
       s.style.background = "radial-gradient(ellipse at 50% 55%, #35407A 0%, #1B2149 62%, #0F1330 100%)";
-      const head = flex(s, 0, 6, 1280, 104, "", line(`font:900 46px/1.25 ${SERIF};color:#fff`, `${TITLE}: ${F.topic}`) + line(`font:600 22px/1.4 ${SANS};color:#B8C2F5`, F.vi));
+      const head = flex(s, 0, 6, 1280, 104, "", line(`font:900 46px/1.25 ${SERIF};color:#fff`, `${F.topic}`) + line(`font:600 22px/1.4 ${SANS};color:#B8C2F5`, F.vi));
       abs(s, 190, 520, 900, 150, "border-radius:50%;background:radial-gradient(ellipse, rgba(120,140,255,.35), transparent 68%)");
       const spinCards = F.items.map((it, k) => {
         const c = abs(s, 0, 0, 720, 408, "overflow:hidden;border-radius:20px;border:7px solid #FFFAF0;background:#222;box-shadow:0 30px 44px rgba(0,0,0,.45)");
@@ -456,7 +479,7 @@ const GT = [
     build(s, pending) {
       s.style.background = "#8A5A33";
       const bd = abs(s, 18, 18, 1244, 684, "background:radial-gradient(ellipse at 40% 30%, #35604A, #234536 75%);border-radius:10px;box-shadow:inset 0 0 40px rgba(0,0,0,.45)");
-      const title = abs(bd, 40, 20, 700, 92, `font:900 62px/92px ${SERIF};color:#F4F7EC;white-space:nowrap`, `${TITLE}: ${F.topic}`);
+      const title = abs(bd, 40, 20, 700, 92, `font:900 62px/92px ${SERIF};color:#F4F7EC;white-space:nowrap`, `${F.topic}`);
       const sub = abs(bd, 42, 110, 700, 40, `font:600 23px/40px ${SANS};color:#C9DEC9`, F.vi);
       const under = abs(bd, 42, 158, 0, 5, "background:#F4D35E;border-radius:3px");
       abs(bd, 42, 186, 360, 46, `font:700 28px/46px ${SANS};color:#F4D35E`, COUNT);

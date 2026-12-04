@@ -1,0 +1,561 @@
+/* Sách lật: tờ giấy đang lật được chia thành nhiều dải dọc nối nhau trong không gian 3D nên cong được như giấy thật. */
+(function () {
+  const BOOK = window.BOOK;
+  const core = window.FlipCore;
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage"), zoomer = $("zoomer"), book = $("book"), leafEl = $("leaf"), cast = $("cast");
+  const sides = { left: $("left"), right: $("right") };
+  const edges = { left: $("edges-left"), right: $("edges-right") };
+  const total = BOOK.pages.length;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const src = (n) => `pages/${String(n).padStart(2, "0")}.jpg`;
+  const el = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { /* xem riêng tư */ } },
+  };
+
+  let single = false, list = core.spreads(total, false), index = 0;
+  let pageW = 0, pageH = 0;
+  let turn = null; // { from, to, t, strips[], rigid, frame }
+
+  /* ───── tải trước ảnh trang ───── */
+  const cache = new Map();
+  function preload(n) {
+    if (n < 1 || n > total || cache.has(n)) return;
+    const image = new Image();
+    image.src = src(n);
+    cache.set(n, image);
+  }
+  const preloadAround = (page) => [0, 1, 2, 3, 4, -1, -2, -3].forEach((d) => preload(page + d));
+
+  /* ───── bố cục ───── */
+  const currentPage = () => { const s = list[index]; return s.right ?? s.left; };
+  function layout() {
+    const page = pageW ? currentPage() : initialPage();
+    finishNow();
+    const { width, height } = stage.getBoundingClientRect();
+    single = width < 640 || width < height * 1.05;
+    list = core.spreads(total, single);
+    index = core.spreadOf(list, page);
+    const columns = single ? 1 : 2;
+    const margin = single ? 18 : Math.max(36, width * 0.05);
+    pageH = Math.floor(Math.min(height - 34, (width - margin * 2) / columns / BOOK.aspect));
+    pageW = Math.floor(pageH * BOOK.aspect);
+    Object.assign(book.style, { width: `${pageW * columns}px`, height: `${pageH}px`, left: `${(width - pageW * columns) / 2}px`, top: `${Math.max(4, (height - pageH - 20) / 2)}px`, perspective: `${pageW * 4.4}px` });
+    book.style.perspectiveOrigin = `${single ? 0 : pageW}px 50%`;
+    book.classList.toggle("small", pageW < 300);
+    for (const side of ["left", "right"]) sides[side].style.width = `${pageW}px`;
+    sides.left.style.left = "0px";
+    sides.right.style.left = `${single ? 0 : pageW}px`;
+    $("slider").max = String(list.length - 1);
+    rest();
+  }
+
+  /** Bìa đang gập thì dời sách vào giữa. */
+  function offset(spread) {
+    if (single) return 0;
+    if (spread.left === null) return -pageW / 2;
+    if (spread.right === null) return pageW / 2;
+    return 0;
+  }
+
+  function paint(side, n) {
+    const node = sides[side];
+    node.hidden = n === null;
+    node.replaceChildren();
+    if (n === null) return;
+    preload(n);
+    node.style.backgroundImage = `url("${src(n)}")`;
+    node.setAttribute("aria-label", `Page ${n}`);
+  }
+
+  function stacks(spread) {
+    const thick = (pages) => (pages <= 0 ? 0 : Math.min(15, 2 + pages * 0.55));
+    const before = spread.left ?? (spread.right ?? 1) - 1;
+    const after = total - (spread.right ?? spread.left ?? total);
+    const left = single || spread.left === null ? 0 : thick(before - 1);
+    const right = spread.right === null ? 0 : thick(after);
+    Object.assign(edges.left.style, { width: `${left}px`, left: `${-left}px` });
+    Object.assign(edges.right.style, { width: `${right}px`, left: `${(single ? 1 : 2) * pageW}px` });
+  }
+
+  /** Trạng thái nằm yên: hai trang, vùng bấm, thanh dưới. */
+  function rest() {
+    const spread = list[index];
+    leafEl.hidden = true;
+    cast.style.opacity = "0";
+    paint("left", spread.left);
+    paint("right", spread.right);
+    for (const side of ["left", "right"]) if (spread[side] !== null) hotspots(side, spread[side]);
+    stacks(spread);
+    book.style.transform = `translateX(${offset(spread)}px)`;
+    $("slider").value = String(index);
+    $("where").textContent = core.label(spread, total);
+    $("prev").disabled = index === 0;
+    $("next").disabled = index === list.length - 1;
+    const page = currentPage();
+    preloadAround(page);
+    store.set("idioms-page", String(page));
+    try { history.replaceState(null, "", page === 1 ? location.pathname + location.search : `#page-${page}`); } catch { /* khung xem không cho đổi địa chỉ */ }
+  }
+
+  /* ───── vùng bấm trên trang ───── */
+  const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
+  function filmName(id) {
+    if (id === "intro") return "Intro film: four idioms";
+    return BOOK.idioms[["bai001a", "bai001b", "bai001c", "bai001d"].indexOf(id)]?.name ?? "Film";
+  }
+  function hotspots(side, n) {
+    for (const spot of BOOK.pages[n - 1].hot) {
+      const title = spot.quiz ? "Start the quiz" : `Play: ${filmName(spot.video)}`;
+      const button = el("button", { className: `hot${spot.h < 0.2 ? " row" : ""}`, title });
+      button.setAttribute("aria-label", title);
+      Object.assign(button.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
+      button.innerHTML = `<span class="badge">${PLAY}<b>${spot.quiz ? "Start quiz" : "Play film"}</b></span>`;
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (dragged) return;
+        if (spot.quiz) openQuiz();
+        else openFilm(spot.video);
+      });
+      sides[side].append(button);
+    }
+  }
+
+  /* ───── tờ giấy đang lật ───── */
+  /** Dựng tờ nằm giữa hai thế mở a < b: mặt trước là trang phải của a, mặt sau là trang trái của b. */
+  function lift(a, b) {
+    const from = list[a], to = list[b];
+    const front = from.right;
+    const back = single ? null : to.left;
+    const rigid = [front, back].some((n) => n === 1 || n === total);
+    const count = rigid || still.matches ? 1 : 14;
+    const width = pageW / count;
+    leafEl.replaceChildren();
+    Object.assign(leafEl.style, { left: `${single ? 0 : pageW}px`, width: `${pageW}px` });
+    const strips = [];
+    let parent = leafEl;
+    for (let i = 0; i < count; i++) {
+      const strip = el("div", { className: "strip" });
+      Object.assign(strip.style, { width: `${width}px`, left: `${i ? width : 0}px` });
+      const faceFront = el("div", { className: "face front" });
+      const faceBack = el("div", { className: "face back" });
+      Object.assign(faceFront.style, { backgroundImage: `url("${src(front)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-i * width}px 0` });
+      if (back !== null) Object.assign(faceBack.style, { backgroundImage: `url("${src(back)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-(pageW - (i + 1) * width)}px 0` });
+      strip.append(faceFront, faceBack);
+      parent.append(strip);
+      parent = strip;
+      strips.push(strip);
+    }
+    leafEl.hidden = false;
+    paint("left", single ? null : from.left);
+    paint("right", to.right);
+    return { a, b, strips, rigid, width, t: 0, frame: 0 };
+  }
+
+  function pose(t) {
+    turn.t = t;
+    const bend = turn.rigid || still.matches ? 0 : 86;
+    const angles = core.angles(t, turn.strips.length, bend);
+    const shade = (angle) => 0.42 * Math.pow(Math.sin((angle * Math.PI) / 180), 1.5);
+    let previous = 0, edge = 0;
+    turn.strips.forEach((strip, i) => {
+      const angle = angles[i];
+      strip.style.transform = `rotateY(${-(angle - previous)}deg)`;
+      const inner = i ? (angles[i - 1] + angle) / 2 : angle;
+      const outer = i < angles.length - 1 ? (angle + angles[i + 1]) / 2 : angle;
+      strip.style.setProperty("--a", shade(inner).toFixed(3));
+      strip.style.setProperty("--b", shade(outer).toFixed(3));
+      // vệt sáng chạy theo sống cong của tờ giấy
+      const gloss = turn.rigid ? 0 : 0.3 * Math.sin(Math.PI * t) * Math.max(0, 1 - Math.abs(i / turn.strips.length - 0.62) * 3.2);
+      strip.style.setProperty("--g", gloss.toFixed(3));
+      previous = angle;
+      edge += turn.width * Math.cos((angle * Math.PI) / 180);
+    });
+    // bóng đổ xuống trang bên dưới, rộng theo hình chiếu của tờ giấy
+    const spine = single ? 0 : pageW;
+    const lifted = Math.sin(Math.PI * t);
+    const reach = Math.min(pageW, Math.abs(edge) + pageW * 0.16 * lifted);
+    Object.assign(cast.style, {
+      opacity: String(single && edge < 0 ? 0 : lifted),
+      width: `${reach}px`,
+      left: `${edge >= 0 ? spine : spine - reach}px`,
+      background: `linear-gradient(to ${edge >= 0 ? "right" : "left"}, rgba(20,14,4,.34), rgba(20,14,4,.18) 70%, transparent)`,
+    });
+    book.style.transform = `translateX(${offset(list[turn.a]) * (1 - t) + offset(list[turn.b]) * t}px)`;
+  }
+
+  function animate(target, done) {
+    const start = turn.t;
+    const span = Math.abs(target - start);
+    const duration = still.matches ? 1 : Math.max(220, (turn.rigid ? 780 : 920) * span);
+    const began = performance.now();
+    const step = (now) => {
+      const p = core.clamp((now - began) / duration, 0, 1);
+      const eased = span > 0.95 ? 0.5 - Math.cos(Math.PI * p) / 2 : 1 - Math.pow(1 - p, 3);
+      pose(start + (target - start) * eased);
+      if (p < 1) turn.frame = requestAnimationFrame(step);
+      else done();
+    };
+    turn.target = target;
+    turn.frame = requestAnimationFrame(step);
+  }
+
+  function land(target) {
+    index = target ? turn.b : turn.a;
+    cancelAnimationFrame(turn.frame);
+    turn = null;
+    rest();
+  }
+
+  /** Đang lật dở mà có lệnh mới thì cho tờ cũ hạ xuống ngay. */
+  function finishNow() {
+    if (turn) land(turn.target ?? 0);
+  }
+
+  function go(destination) {
+    finishNow();
+    const to = core.clamp(destination, 0, list.length - 1);
+    if (to === index) return;
+    leaveZoom();
+    $("hint").classList.add("gone");
+    const forward = to > index;
+    turn = lift(Math.min(index, to), Math.max(index, to));
+    pose(forward ? 0 : 1);
+    rustle(turn.rigid);
+    animate(forward ? 1 : 0, () => land(forward ? 1 : 0));
+  }
+
+  /* ───── kéo tay, bấm, phím ───── */
+  let press = null, dragged = false;
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || zoomed) return;
+    dragged = false;
+    press = { x: event.clientX, y: event.clientY, id: event.pointerId, forward: null, last: [], onBook: book.contains(event.target) };
+  });
+  stage.addEventListener("pointermove", (event) => {
+    if (zoomed) return pan(event);
+    if (!press || event.pointerId !== press.id) return;
+    const dx = event.clientX - press.x;
+    if (press.forward === null) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - press.y)) return;
+      finishNow();
+      const forward = dx < 0;
+      if (forward ? index >= list.length - 1 : index <= 0) return void (press = null);
+      press.forward = forward;
+      dragged = true;
+      stage.setPointerCapture(event.pointerId);
+      $("hint").classList.add("gone");
+      turn = lift(forward ? index : index - 1, forward ? index + 1 : index);
+      press.rigid = turn.rigid;
+    }
+    if (!turn) return;
+    const progress = core.dragProgress(Math.max(0, press.forward ? -dx : dx), pageW);
+    press.last.push([performance.now(), progress]);
+    if (press.last.length > 4) press.last.shift();
+    pose(press.forward ? progress : 1 - progress);
+  });
+  function release(event) {
+    if (!press || event.pointerId !== press.id) return;
+    const { forward, last, onBook, x, rigid } = press;
+    press = null;
+    if (forward !== null && turn) {
+      const progress = forward ? turn.t : 1 - turn.t;
+      const [first, end] = [last[0], last[last.length - 1]];
+      const velocity = first && end && end[0] > first[0] && performance.now() - end[0] < 90 ? ((end[1] - first[1]) * 1.5 * pageW) / (end[0] - first[0]) : 0;
+      const done = core.settle(progress, velocity);
+      const target = forward ? done : 1 - done;
+      if (done) rustle(rigid);
+      animate(target, () => land(target));
+      return;
+    }
+    if (event.type !== "pointerup" || !onBook || event.target.closest(".hot") || Math.abs(event.clientX - x) > 6) return;
+    const box = book.getBoundingClientRect();
+    const spread = list[index];
+    const half = single ? box.left + pageW * 0.32 : box.left + box.width / 2;
+    const back = spread.left === null && !single ? false : spread.right === null && !single ? true : event.clientX < half;
+    go(index + (back ? -1 : 1));
+  }
+  stage.addEventListener("pointerup", release);
+  stage.addEventListener("pointercancel", release);
+
+  document.addEventListener("keydown", (event) => {
+    if (!$("sheet").hidden) {
+      if (event.key === "Escape") closeSheet();
+      return;
+    }
+    if (event.target.tagName === "INPUT") return;
+    const keys = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
+    if (event.key in keys) go((turn ? (turn.target ? turn.b : turn.a) : index) + keys[event.key]);
+    else if (event.key === "Home") go(0);
+    else if (event.key === "End") go(list.length - 1);
+    else if (event.key === "Escape") leaveZoom();
+    else return;
+    event.preventDefault();
+  });
+  $("prev").addEventListener("click", () => go((turn ? (turn.target ? turn.b : turn.a) : index) - 1));
+  $("next").addEventListener("click", () => go((turn ? (turn.target ? turn.b : turn.a) : index) + 1));
+  $("slider").addEventListener("input", (event) => { $("where").textContent = core.label(list[+event.target.value], total); });
+  $("slider").addEventListener("change", (event) => go(+event.target.value));
+
+  /* ───── tiếng giấy ───── */
+  let audio = null, soundOn = store.get("idioms-sound") !== "off";
+  $("sound").setAttribute("aria-pressed", String(soundOn));
+  $("sound").addEventListener("click", () => {
+    soundOn = !soundOn;
+    store.set("idioms-sound", soundOn ? "on" : "off");
+    $("sound").setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) rustle(false);
+  });
+  /** Tiếng sột soạt tự tổng hợp: nhiễu trắng qua bộ lọc trượt, bìa cứng thì thêm tiếng cộp trầm. */
+  function rustle(rigid) {
+    if (!soundOn) return;
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      const length = 0.5, rate = audio.sampleRate;
+      const buffer = audio.createBuffer(1, length * rate, rate);
+      const data = buffer.getChannelData(0);
+      let grain = 1;
+      for (let i = 0; i < data.length; i++) {
+        const p = i / data.length;
+        if (i % 180 === 0) grain = 0.45 + Math.random() * 0.55;
+        data[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.pow(p, 0.7)), 2) * grain;
+      }
+      const noise = new AudioBufferSourceNode(audio, { buffer });
+      const filter = new BiquadFilterNode(audio, { type: "bandpass", frequency: 2600, Q: 0.6 });
+      filter.frequency.exponentialRampToValueAtTime(900, audio.currentTime + length);
+      noise.connect(filter).connect(new GainNode(audio, { gain: rigid ? 0.09 : 0.16 })).connect(audio.destination);
+      noise.start();
+      if (rigid) {
+        const thud = new OscillatorNode(audio, { frequency: 92 });
+        const gain = new GainNode(audio, { gain: 0 });
+        const at = audio.currentTime + 0.62;
+        gain.gain.setValueAtTime(0.16, at);
+        gain.gain.exponentialRampToValueAtTime(0.001, at + 0.14);
+        thud.connect(gain).connect(audio.destination);
+        thud.start(at);
+        thud.stop(at + 0.16);
+      }
+    } catch { /* máy không cho phát tiếng */ }
+  }
+
+  /* ───── phóng to, toàn màn hình ───── */
+  let zoomed = false;
+  function pan(event) {
+    const box = stage.getBoundingClientRect();
+    zoomer.style.transformOrigin = `${((event.clientX - box.left) / box.width) * 100}% ${((event.clientY - box.top) / box.height) * 100}%`;
+  }
+  function setZoom(on) {
+    zoomed = on;
+    stage.classList.toggle("zoomed", on);
+    $("zoom").setAttribute("aria-pressed", String(on));
+    zoomer.style.transform = on ? `scale(${single ? 2.4 : 2})` : "";
+    if (!on) zoomer.style.transformOrigin = "";
+  }
+  function leaveZoom() { if (zoomed) setZoom(false); }
+  $("zoom").addEventListener("click", () => { finishNow(); setZoom(!zoomed); });
+  let zoomPress = null;
+  stage.addEventListener("pointerdown", (event) => { zoomPress = zoomed ? { x: event.clientX, y: event.clientY } : null; if (zoomed && event.pointerType !== "mouse") pan(event); });
+  stage.addEventListener("pointerup", (event) => {
+    if (zoomPress && !event.target.closest(".hot") && Math.hypot(event.clientX - zoomPress.x, event.clientY - zoomPress.y) < 6 && event.pointerType === "mouse") setZoom(false);
+    zoomPress = null;
+  });
+  if (!document.documentElement.requestFullscreen) $("full").hidden = true;
+  $("full").addEventListener("click", () => {
+    const request = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    Promise.resolve(request).catch(() => {});
+  });
+
+  /* ───── tấm phủ: phim, mục trang, quiz ───── */
+  let opener = null;
+  function openSheet(title, ...content) {
+    finishNow();
+    leaveZoom();
+    if ($("sheet").hidden) opener = document.activeElement;
+    $("sheet-title").textContent = title;
+    $("sheet-body").replaceChildren(...content);
+    $("sheet").hidden = false;
+    $("sheet-close").focus();
+  }
+  function closeSheet() {
+    $("sheet-body").querySelector("video")?.pause();
+    $("sheet-body").replaceChildren();
+    $("sheet").hidden = true;
+    opener?.focus?.();
+  }
+  $("sheet-close").addEventListener("click", closeSheet);
+  $("sheet").addEventListener("click", (event) => { if (event.target === $("sheet")) closeSheet(); });
+
+  function openFilm(id) {
+    const video = el("video", { src: `videos/${id}.mp4`, poster: `posters/${id}.jpg`, controls: true, autoplay: true, playsInline: true });
+    openSheet(filmName(id), video);
+    video.play()?.catch(() => {});
+  }
+
+  $("contents-open").addEventListener("click", () => {
+    const grid = el("div", { className: "thumbs" });
+    core.spreads(total, false).forEach((spread) => {
+      const button = el("button", { className: "pair" });
+      for (const n of [spread.left, spread.right]) button.append(n === null ? el("i") : el("img", { src: src(n), alt: "", loading: "lazy" }));
+      const name = core.label(spread, total).replace(` of ${total}`, "");
+      button.append(el("span", { textContent: name }));
+      const target = core.spreadOf(list, spread.right ?? spread.left);
+      if (target === index) button.setAttribute("aria-current", "true");
+      button.addEventListener("click", () => {
+        closeSheet();
+        go(core.spreadOf(list, single ? spread.left ?? spread.right : spread.right ?? spread.left));
+      });
+      grid.append(button);
+    });
+    openSheet("All pages", grid);
+  });
+
+  /* ───── quiz trong sách: chấm tại chỗ, không đụng tiến độ trên web ───── */
+  const idioms = BOOK.idioms;
+  const meaningOf = (i) => `${idioms[i].name}: ${idioms[i].meaning}`;
+  const button = (text, className = "tool") => el("button", { className, textContent: text });
+
+  function openQuiz() {
+    const quiz = BOOK.quiz;
+    const steps = [matchStep, ...quiz.situations.map((s) => (n) => choiceStep("Which idiom fits best?", s.answer, n, el("p", { textContent: s.text })))];
+    steps.push(...quiz.pictures.map((p) => (n) => choiceStep("Name the picture", p.answer, n, el("img", { src: `art/${p.answer + 1}.webp`, alt: "Picture clue" }))));
+    steps.push(...quiz.fills.map((f) => (n) => fillStep(f, n)));
+    let at = 0, score = 0;
+    const show = () => {
+      if (at === steps.length) {
+        const again = button("Try again", "tool primary");
+        again.addEventListener("click", openQuiz);
+        const card = el("div", { className: "card" },
+          el("h3", { textContent: score === steps.length ? "All correct" : "Your score" }),
+          el("p", { className: "score", textContent: `${score} / ${steps.length}` }),
+          el("p", { textContent: "Come back tomorrow and in a week, and try to recall each answer before you check it." }),
+          el("p", { className: "note", textContent: "This practice stays inside the book. To keep your results, scan the quiz code and take it on limio.vn." }),
+          el("div", { className: "actions" }, again));
+        return openSheet("Practice quiz", card);
+      }
+      openSheet("Practice quiz", steps[at](at + 1));
+    };
+    function shell(title, number, ...content) {
+      const verdict = el("p", { className: "verdict" });
+      verdict.setAttribute("aria-live", "polite");
+      const next = button(number === steps.length ? "See my score" : "Next question", "tool primary");
+      next.disabled = true;
+      next.addEventListener("click", () => { at++; show(); });
+      const actions = el("div", { className: "actions" }, next);
+      const card = el("div", { className: "card" }, el("p", { className: "step", textContent: `Question ${number} of ${steps.length}` }), el("h3", { textContent: title }), ...content, verdict, actions);
+      const answered = (right, explanation) => {
+        if (right) score++;
+        verdict.replaceChildren(el("b", { className: right ? "right" : "wrong", textContent: right ? "Correct. " : "Not quite. " }), explanation);
+        next.disabled = false;
+        next.focus();
+      };
+      return { card, actions, answered };
+    }
+    function choiceStep(title, answer, number, clue) {
+      const options = el("div", { className: "options" });
+      const { card, answered } = shell(title, number, clue, options);
+      idioms.forEach((idiom, i) => {
+        const option = button(idiom.name, "opt");
+        option.addEventListener("click", () => {
+          [...options.children].forEach((o) => (o.disabled = true));
+          options.children[answer].classList.add("right");
+          if (i !== answer) option.classList.add("wrong");
+          answered(i === answer, meaningOf(answer));
+        });
+        options.append(option);
+      });
+      return card;
+    }
+    function fillStep(fill, number) {
+      const input = el("input", { id: `fill-${number}`, autocomplete: "off", spellcheck: false });
+      input.setAttribute("aria-label", "Missing word");
+      const [before, after = ""] = fill.stem.split("____");
+      const line = el("p", { className: "fill" }, before.trim(), input, after.trim());
+      const { card, actions, answered } = shell("Complete the idiom with one word", number, line);
+      const check = button("Check");
+      const run = () => {
+        if (check.disabled || !input.value.trim()) return;
+        check.disabled = input.disabled = true;
+        const right = core.sameWord(input.value, fill.answer);
+        answered(right, `${fill.stem.replace("____", fill.answer)}`);
+      };
+      check.addEventListener("click", run);
+      input.addEventListener("keydown", (event) => { if (event.key === "Enter") run(); });
+      actions.prepend(check);
+      return card;
+    }
+    function matchStep(number) {
+      const wires = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const left = el("div", { className: "col" }), right = el("div", { className: "col" });
+      const board = el("div", { className: "match" }, left, right);
+      board.append(wires);
+      const pairs = new Map(); // thành ngữ → vị trí nghĩa
+      let picked = null, checked = false;
+      const { card, actions, answered } = shell("Match each phrase with its meaning", number, el("p", { className: "note", textContent: "Tap a phrase, then tap its meaning." }), board);
+      const check = button("Check");
+      check.disabled = true;
+      const draw = () => {
+        const base = board.getBoundingClientRect();
+        wires.replaceChildren();
+        for (const [i, j] of pairs) {
+          const a = left.children[i].getBoundingClientRect(), b = right.children[j].getBoundingClientRect();
+          const x1 = a.right - base.left, y1 = a.top + a.height / 2 - base.top, x2 = b.left - base.left, y2 = b.top + b.height / 2 - base.top;
+          const bow = (x2 - x1) * 0.55;
+          const path = document.createElementNS(wires.namespaceURI, "path");
+          path.setAttribute("d", `M${x1} ${y1}C${x1 + bow} ${y1} ${x2 - bow} ${y2} ${x2} ${y2}`);
+          if (checked) path.setAttribute("class", BOOK.guess[j].idiom === i ? "right" : "wrong");
+          wires.append(path);
+        }
+        [...left.children].forEach((o, i) => o.classList.toggle("picked", i === picked));
+        check.disabled = checked || pairs.size < idioms.length;
+      };
+      idioms.forEach((idiom, i) => {
+        const option = button(idiom.name, "opt");
+        option.addEventListener("click", () => { picked = i; draw(); });
+        left.append(option);
+      });
+      BOOK.guess.forEach((choice, j) => {
+        const option = button(choice.meaning, "opt");
+        option.addEventListener("click", () => {
+          if (picked === null) return;
+          for (const [i, other] of pairs) if (other === j) pairs.delete(i);
+          pairs.set(picked, j);
+          picked = [...idioms.keys()].find((i) => !pairs.has(i)) ?? null;
+          draw();
+        });
+        right.append(option);
+      });
+      check.addEventListener("click", () => {
+        checked = true;
+        picked = null;
+        draw();
+        [...left.children, ...right.children].forEach((o) => (o.disabled = true));
+        const hits = [...pairs].filter(([i, j]) => BOOK.guess[j].idiom === i).length;
+        answered(hits === idioms.length, `${hits} of ${idioms.length} pairs are right.`);
+      });
+      actions.prepend(check);
+      new ResizeObserver(draw).observe(board);
+      return card;
+    }
+    show();
+  }
+  $("quiz-open").addEventListener("click", openQuiz);
+
+  /* ───── khởi động ───── */
+  function initialPage() {
+    const fromHash = /^#page-(\d+)$/.exec(location.hash);
+    const page = fromHash ? +fromHash[1] : +(store.get("idioms-page") ?? 1);
+    return page >= 1 && page <= total ? page : 1;
+  }
+  window.addEventListener("hashchange", () => { const m = /^#page-(\d+)$/.exec(location.hash); if (m) go(core.spreadOf(list, +m[1])); });
+  let resizing = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(layout); }).observe(stage);
+  layout();
+  if (index > 0) $("hint").classList.add("gone");
+})();

@@ -1,0 +1,48 @@
+"""Ráp sách lật thành một thư mục tĩnh (chạy trên máy nào cũng được, chỉ chép tệp):
+
+    python3 assemble.py <thư mục dựng đã in> <thư mục video> <thư mục ra (mới)>
+
+Thư mục video: intro.mp4, bai001a…d.mp4 và ảnh bìa cùng tên .jpg. Ra index.html (nội dung trang, để đăng làm artifact),
+xem.html (bọc sẵn doctype để mở trực tiếp), pages/, art/, videos/, posters/. Mọi đường dẫn tương đối, không gọi máy chủ nào
+ngoài phông Google.
+"""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent / "reader"
+FILMS = ["intro", "bai001a", "bai001b", "bai001c", "bai001d"]
+
+
+def main(build, films, out):
+    build, films, out = Path(build), Path(films), Path(out)
+    book = json.loads((build / "book.json").read_text())
+    quiz = json.loads((build / "quiz.json").read_text())
+    missing = [str(films / f"{f}{ext}") for f in FILMS for ext in (".mp4", ".jpg") if not (films / f"{f}{ext}").is_file()]
+    if missing:
+        sys.exit(f"thiếu: {missing}")
+    for name in ("pages", "art", "videos", "posters"):
+        (out / name).mkdir(parents=True, exist_ok=True)
+    for page in book["pages"]:
+        shutil.copy(build / "pages" / f"{page['n']:02d}.jpg", out / "pages")
+    for n in range(1, 5):
+        shutil.copy(build / "assets" / f"{n}.webp", out / "art")
+    for f in FILMS:
+        shutil.copy(films / f"{f}.mp4", out / "videos")
+        shutil.copy(films / f"{f}.jpg", out / "posters")
+    data = {"aspect": book["width"] / book["height"], "pages": book["pages"], **quiz}
+    read = lambda name: (HERE / name).read_text()
+    html = read("reader.html")
+    for slot, text in (("/*CSS*/", read("reader.css")), ("/*DATA*/", "window.BOOK = " + json.dumps(data).replace("</", "<\\/") + ";"),
+                       ("/*CORE*/", read("flip-core.js")), ("/*JS*/", read("reader.js"))):
+        assert slot in html, slot
+        html = html.replace(slot, text)
+    (out / "index.html").write_text(html)
+    (out / "xem.html").write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">' + html + "</body></html>")
+    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
+    print(f"đã ráp {out} ({size / 1e6:.1f} MB)")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])
