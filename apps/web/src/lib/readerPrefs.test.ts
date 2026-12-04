@@ -10,16 +10,17 @@ describe("parseReaderPrefs", () => {
     expect(parseReaderPrefs("null")).toEqual(DEFAULT_READER_PREFS);
   });
   it("đọc lại đúng giá trị đã lưu", () => {
-    const p = { pinyin: "tap", translation: "show", size: "xl" } as const;
+    const p = { pinyin: "tap", translation: "show" } as const;
     expect(parseReaderPrefs(serializeReaderPrefs(p))).toEqual(p);
   });
   it("trường sai chỉ trường đó về mặc định", () => {
-    expect(parseReaderPrefs('{"pinyin":"off","size":"khổng lồ"}')).toEqual({ pinyin: "off", translation: "off", size: "m" });
-    expect(parseReaderPrefs('{"pinyin":"lạ","translation":"tap","size":"l"}')).toEqual({ pinyin: "show", translation: "tap", size: "l" });
+    expect(parseReaderPrefs('{"pinyin":"off","translation":"lạ"}')).toEqual({ pinyin: "off", translation: "off" });
+    expect(parseReaderPrefs('{"pinyin":"lạ","translation":"tap"}')).toEqual({ pinyin: "show", translation: "tap" });
   });
   it("mặc định bản dịch ẩn; dữ liệu cũ chưa có bản dịch cũng về ẩn", () => {
     expect(DEFAULT_READER_PREFS.translation).toBe("off");
-    expect(parseReaderPrefs('{"pinyin":"tap","size":"l"}')).toEqual({ pinyin: "tap", translation: "off", size: "l" });
+    // Cỡ chữ đã bỏ: giá trị còn lưu trong trình duyệt không được mang theo.
+    expect(parseReaderPrefs('{"pinyin":"tap","size":"l"}')).toEqual({ pinyin: "tap", translation: "off" });
   });
   it("khoá lưu theo slug khoá", () => {
     expect(readerPrefsKey("hsk-4-goc")).toBe("limio:reader:hsk-4-goc");
@@ -28,14 +29,14 @@ describe("parseReaderPrefs", () => {
 
 describe("defaultReaderPrefsFor", () => {
   it("khoá nhập môn (HSK 1) hiện sẵn bản dịch, khoá khác giữ mặc định chung", () => {
-    expect(defaultReaderPrefsFor("hsk-1-goc")).toEqual({ pinyin: "show", translation: "show", size: "m" });
+    expect(defaultReaderPrefsFor("hsk-1-goc")).toEqual({ pinyin: "show", translation: "show" });
     expect(defaultReaderPrefsFor("hsk-4-goc")).toEqual(DEFAULT_READER_PREFS);
     expect(defaultReaderPrefsFor(undefined)).toEqual(DEFAULT_READER_PREFS);
   });
   it("giá trị học viên đã lưu thắng mặc định của khoá; thiếu trường thì lấy mặc định của khoá", () => {
     const d = defaultReaderPrefsFor("hsk-1-goc");
-    expect(parseReaderPrefs('{"translation":"off","size":"l"}', d)).toEqual({ pinyin: "show", translation: "off", size: "l" });
-    expect(parseReaderPrefs('{"pinyin":"tap"}', d)).toEqual({ pinyin: "tap", translation: "show", size: "m" });
+    expect(parseReaderPrefs('{"translation":"off"}', d)).toEqual({ pinyin: "show", translation: "off" });
+    expect(parseReaderPrefs('{"pinyin":"tap"}', d)).toEqual({ pinyin: "tap", translation: "show" });
     expect(parseReaderPrefs(null, d)).toEqual(d);
     expect(parseReaderPrefs("hỏng", d)).toEqual(d);
   });

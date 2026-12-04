@@ -3821,13 +3821,6 @@ textarea.fc-input {
 :is([data-rd-pinyin="tap"], [data-rd-translation="tap"]) #lesson-content :is(p, li, td, .hsk-turn, .hsk-wc, .rp-turn) {
   cursor: pointer;
 }
-/* Cỡ chữ của nội dung bài (không đổi thanh điều hướng). */
-[data-rd-size="l"] #lesson-content {
-  zoom: 1.12;
-}
-[data-rd-size="xl"] #lesson-content {
-  zoom: 1.25;
-}
 /* Dưới lg thanh điều hướng đã có nút AI và các nút cuộn nổi che chữ: ẩn các nút nổi trong khung bài. */
 @media (max-width: 1023px) {
   [data-lesson-frame] .lesson-fab-panel,

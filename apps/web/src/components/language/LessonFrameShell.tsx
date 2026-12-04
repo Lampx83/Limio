@@ -178,7 +178,6 @@ export default function LessonFrameShell({
       ref={rootRef}
       data-rd-pinyin={reader.prefs.pinyin}
       data-rd-translation={reader.prefs.translation}
-      data-rd-size={reader.prefs.size}
       // Dấu hiệu cho CSS: trong khung, nút nổi "Về trang chủ học viên" (góc dưới trái) bị rail che/đè chữ nên ẩn từ `lg` (globals.css).
       data-lesson-frame=""
       // Khoá có màu bộ sách: biến --brand của khung (thanh bài, nút, đường kẻ) đổi theo; CSS `[data-lesson-accent]` (globals.css) đổi các lớp brand cố định.
