@@ -15,7 +15,7 @@ from vidgen import call
 
 OUT = os.environ.get("FILM_OUT", os.path.expanduser("~/idiom-film/out"))
 TEMPLATES = os.environ.get("TEMPLATES", os.path.expanduser("~/idiom-templates"))
-VOICES = {lessons.ROSIE: "af_bella", lessons.GRANDPA: "bm_george", lessons.CLAIRE: "bf_emma", lessons.LEO: "am_michael", lessons.BEN: "bm_lewis"}
+VOICES = {lessons.ROSIE: "af_bella", lessons.GRANDPA: "bm_george", lessons.CLAIRE: "bf_emma", lessons.LEO: "am_michael", lessons.BEN: "am_adam"}
 LEAD, TAIL, FPS = 0.4, 1.2, 24
 
 

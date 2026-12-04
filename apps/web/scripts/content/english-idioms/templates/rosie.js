@@ -117,6 +117,7 @@ function buildRosie(s, pending) {
   const flash = el(s, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fff`);
   const card = el(s, "left:0;top:0;width:1280px;height:720px");
   k.paint(card);
+  card.style.backgroundColor = k.card;                 // paint() của truyện tranh tô giấy kem cả thẻ khép làm chữ trắng mất hút (thẻ nền chuyển màu thì dòng này bị bỏ qua)
   const stack = box(card, "left:90px;top:0;width:1100px;height:720px;text-align:center;gap:14px",
     P2(k.cardName, D.idiom) + (k.marker ? `<p style="${k.cardVi}"><span style="background:${k.marker};padding:0 18px">${D.vi}</span></p>` : P2(k.cardVi, D.vi)) + P2(k.cardEn, D.en));
 
