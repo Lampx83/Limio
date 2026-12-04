@@ -11,6 +11,7 @@ export class EnrollError extends Error {
       | "payment_required"
       | "invalid_invite_code"
       | "not_enrolled"
+      | "not_active"
       | "invite_required",
   ) {
     super(code);
@@ -138,6 +139,23 @@ async function enrollUserInResolvedCourse(
   const existing = await db.enrollment.findUnique({
     where: { userId_courseId: { userId, courseId: course.id } },
   });
+  if (existing && existing.status === "dropped") {
+    // Học viên đã tự rời khoá (xem leaveCourse): ghi danh lại = mở lại đúng row cũ,
+    // giữ tiến độ, không tạo row mới (userId+courseId là unique).
+    await assertPaidOrSkipped(userId, course, db, opts);
+    await db.enrollment.update({
+      where: { id: existing.id },
+      data: { status: "active" },
+    });
+    await emitEvent(
+      userId,
+      LearningEventType.EnrollmentStatusChanged,
+      { enrollmentId: existing.id, courseId: course.id, from: "dropped", to: "active", changedBy: userId },
+      { courseId: course.id, eventKey: `enrollment.status_changed:${existing.id}:${Date.now()}` },
+      db,
+    );
+    return { enrollmentId: existing.id, courseVersion: existing.courseVersion, created: false };
+  }
   if (existing) {
     return {
       enrollmentId: existing.id,
@@ -146,9 +164,19 @@ async function enrollUserInResolvedCourse(
     };
   }
 
-  // Paid course gating: must have a paid Order to enroll. Webhook auto-enrolls
-  // on payment, so this branch fires only when self-enroll is attempted via UI.
-  // Skip when payment is globally disabled (admin toggle).
+  await assertPaidOrSkipped(userId, course, db, opts);
+  return createEnrollment(userId, course, sectionId, db, { baseUrl: opts?.baseUrl });
+}
+
+/** Cổng thanh toán: khoá có giá (hoặc có gói truy cập đang bán) phải có Order đã trả.
+ *  Webhook tự ghi danh khi trả tiền, nên nhánh này chỉ chạy khi học viên tự ghi danh qua UI.
+ *  Bỏ qua khi admin tắt thanh toán. */
+async function assertPaidOrSkipped(
+  userId: string,
+  course: Course,
+  db: PrismaClient,
+  opts?: Pick<EnrollOptions, "skipPaymentCheck">,
+): Promise<void> {
   // Khoá bán theo GÓI TRUY CẬP (CourseAccessPlan) thường không có priceCents phẳng; nếu chỉ nhìn priceCents thì
   // khoá chỉ-có-gói ghi danh miễn phí được qua API dù giao diện đã ẩn nút. Có gói đang bán cũng là khoá có phí.
   const hasActivePlan =
@@ -162,8 +190,34 @@ async function enrollUserInResolvedCourse(
       throw new EnrollError("payment_required");
     }
   }
+}
 
-  return createEnrollment(userId, course, sectionId, db, { baseUrl: opts?.baseUrl });
+/**
+ * Học viên tự rời khoá: đổi status "active" → "dropped" (không xoá row).
+ * Giữ nguyên tiến độ và lịch sử; isUserEnrolled() coi "dropped" là chưa ghi danh,
+ * nên học viên mất quyền vào bài học. Ghi danh lại sẽ mở lại đúng row này.
+ * Chỉ áp dụng cho enrollment đang "active" — "completed" giữ nguyên để không mất chứng chỉ.
+ */
+export async function leaveCourse(
+  userId: string,
+  courseId: string,
+  db: PrismaClient = prisma,
+): Promise<void> {
+  const e = await db.enrollment.findUnique({
+    where: { userId_courseId: { userId, courseId } },
+    select: { id: true, status: true },
+  });
+  if (!e) throw new EnrollError("not_enrolled");
+  if (e.status !== "active") throw new EnrollError("not_active");
+
+  await db.enrollment.update({ where: { id: e.id }, data: { status: "dropped" } });
+  await emitEvent(
+    userId,
+    LearningEventType.EnrollmentStatusChanged,
+    { enrollmentId: e.id, courseId, from: "active", to: "dropped", changedBy: userId },
+    { courseId, eventKey: `enrollment.status_changed:${e.id}:${Date.now()}` },
+    db,
+  );
 }
 
 /**

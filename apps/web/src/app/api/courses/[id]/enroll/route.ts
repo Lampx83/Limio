@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@feedbackme/db";
-import { enrollInCourse, EnrollError } from "@feedbackme/core-lms";
+import { enrollInCourse, leaveCourse, EnrollError } from "@feedbackme/core-lms";
 import { requireUserId } from "@/lib/session";
 import { getPaymentEnabled } from "@/lib/site-settings";
 
@@ -63,6 +63,32 @@ export async function POST(
       return NextResponse.json({ ok: true, created: false });
     }
     console.error("[enroll] unexpected error", err);
+    return NextResponse.json({ error: "server_error" }, { status: 500 });
+  }
+}
+
+/** Học viên tự rời khoá (gỡ ghi danh). Không xoá dữ liệu: chuyển enrollment sang "dropped". */
+export async function DELETE(
+  _req: Request,
+  { params }: { params: { id: string } },
+) {
+  const userId = await requireUserId();
+  if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
+  const course = await prisma.course.findFirst({
+    where: { OR: [{ slug: params.id }, { id: params.id }] },
+    select: { id: true },
+  });
+  if (!course) return NextResponse.json({ error: "not_found" }, { status: 404 });
+
+  try {
+    await leaveCourse(userId, course.id);
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    if (err instanceof EnrollError && (err.code === "not_enrolled" || err.code === "not_active")) {
+      return NextResponse.json({ error: err.code }, { status: 409 });
+    }
+    console.error("[leave-course] unexpected error", err);
     return NextResponse.json({ error: "server_error" }, { status: 500 });
   }
 }
