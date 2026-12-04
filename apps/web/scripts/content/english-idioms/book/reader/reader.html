@@ -1,0 +1,45 @@
+<title>English Idioms Flipbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>/*CSS*/</style>
+<div class="app">
+  <header class="bar">
+    <h1>English Idioms</h1>
+    <button class="tool primary" id="quiz-open"><span>Quiz</span></button>
+    <button class="tool" id="contents-open" aria-label="All pages"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Pages</span></button>
+    <button class="tool" id="sound" aria-pressed="true" aria-label="Page sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.500a4 4 0 0 1 0 5M19.500 7a7.500 7.500 0 0 1 0 10"/></svg><span>Sound</span></button>
+    <button class="tool" id="zoom" aria-pressed="false" aria-label="Magnify"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.600-4.600M8 11h6M11 8v6"/></svg><span>Zoom</span></button>
+    <button class="tool optional" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="zoomer" id="zoomer">
+      <div class="book" id="book" tabindex="0" role="group" aria-label="Book. Use the left and right arrow keys to turn pages.">
+        <div class="edges left" id="edges-left"></div>
+        <div class="edges right" id="edges-right"></div>
+        <div class="side left" id="left" role="img"></div>
+        <div class="side right" id="right" role="img"></div>
+        <div class="cast" id="cast"></div>
+        <div class="leaf" id="leaf" hidden></div>
+      </div>
+    </div>
+    <p class="hint" id="hint">Drag a page corner, click, or use the arrow keys</p>
+  </main>
+
+  <footer class="foot">
+    <button class="tool" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <input type="range" id="slider" min="0" value="0" aria-label="Go to page">
+    <span class="where" id="where" aria-live="polite"></span>
+    <button class="tool" id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </footer>
+
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="panel">
+      <header><h2 id="sheet-title"></h2><button class="tool" id="sheet-close">Close</button></header>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+</div>
+<script>/*DATA*/</script>
+<script>/*CORE*/</script>
+<script>/*JS*/</script>
