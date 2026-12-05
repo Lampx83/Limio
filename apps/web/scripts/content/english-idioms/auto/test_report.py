@@ -37,6 +37,12 @@ class ReportTest(unittest.TestCase):
         self.assertIn("Phim nhà Rosie: chưa đọc được", text)
         self.assertIn("Bản tiếng Anh: chưa đọc được", text)
 
+    def test_english_lesson_videos_and_pieces_needing_a_look(self):
+        subject, text = compose(dict(BASE, video_lessons=[3, 2], film_notes=["CẦN XEM · bai002d-den: chữ số: thấy [6, 8]"]))
+        self.assertIn("Video bài đã thay sang tiếng Anh (tự động): Bài 2, 3.", text)
+        self.assertIn("bai002d-den", text)
+        self.assertIn("CẦN XEM", subject)
+
     def test_finished_only_when_everything_is_done(self):
         done = dict(BASE, english=dict(BASE["english"], applied_left=0, waiting=[]), images={"done": 996, "total": 996}, videos_vi=0,
                     films={"done": 900, "queued": 0, "running": 0, "failed": 0}, films_complete=True)

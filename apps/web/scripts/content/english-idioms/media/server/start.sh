@@ -1,11 +1,11 @@
 #!/bin/bash
 # Khởi động (lại) các container sinh và gắn media khoá English Idioms trên server 224.
 #   start.sh                        tất cả
-#   start.sh gen|audio|video|attach|en|report một container
-# en: đăng bản tiếng Anh theo auto/memory.json. report: 6 giờ gửi chủ khoá thư tiến độ (địa chỉ ở $ROOT/report.env, dòng REPORT_TO=…).
+#   start.sh gen|audio|video|attach|en|report|video-en một container
+# en: đăng bản tiếng Anh theo auto/memory.json. video-en: thay video bài bằng bộ video tiếng Anh 232 gửi qua Vidgen (video/fetch.py). report: 6 giờ gửi chủ khoá thư tiến độ (địa chỉ ở $ROOT/report.env, dòng REPORT_TO=…).
 # attach-idiom-media.ts cạnh tệp này (chép từ apps/web/scripts/) được gắn đè vào container attach.
 # Biến DB/S3 lấy từ container web đang chạy, qua tệp tạm chmod 600 xoá ngay sau khi tạo container.
-# Gỡ sau khi xong: docker rm -f idiom-gen idiom-audio idiom-video idiom-attach idiom-en idiom-report
+# Gỡ sau khi xong: docker rm -f idiom-gen idiom-audio idiom-video idiom-attach idiom-en idiom-report idiom-video-en
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")" && pwd)
 WEBC=$(docker ps --filter name=feedbackme-web --format '{{.Names}}' | head -1)
@@ -49,6 +49,9 @@ with_env() {
 }
 if [ "$what" = all ] || [ "$what" = en ]; then
   with_env idiom-en home-en 'DATABASE_URL|S3_[A-Z_]+' en_loop.sh
+fi
+if [ "$what" = all ] || [ "$what" = video-en ]; then
+  with_env idiom-video-en home-gen 'DATABASE_URL|S3_[A-Z_]+' video_en_loop.sh
 fi
 if [ "$what" = all ] || [ "$what" = report ]; then
   with_env idiom-report home-gen 'DATABASE_URL|RESEND_API_KEY|EMAIL_FROM|NEXTAUTH_URL' report_loop.sh --env-file "$ROOT/report.env"

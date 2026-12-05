@@ -6,12 +6,15 @@
 Mỗi mục là một việc `idiom-film` (thấy và kéo thả được ở trang Hàng đợi). Tiến trình này vừa tạo việc vừa làm thợ: xin việc theo thứ tự
 Vidgen giao, đưa vào dịch vụ vidgen-genai trên 232 (nó giữ GPU.lock và chờ đúng chế độ ComfyUI), báo nhịp tim, tải kết quả về.
 Làm lại một mục: RETAKE="A1:12,f-C2:13" (hạt giống mới).
+Chế độ `keys` (dịch vụ trên 232) tự soát khung và clip bằng soat.py: không đạt thì cất bản cũ sang tên *.bo<hạt giống> rồi sinh lại,
+clip chỉ được sinh khi khung đầu cảnh đã đạt, và tiến trình không tự thoát khi hết việc.
 Chạy ngay trên 232 (không phụ thuộc máy phát triển): GENAI_LOCAL=1 FILM_OUT=~/idiom-film/out, chép film/ và media/vidgen.py sang.
 """
-import base64, json, os, signal, subprocess, sys, time, urllib.error
+import base64, hashlib, json, os, signal, subprocess, sys, time, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
+import soat
 from samples import CAST, STYLE, IDIOMS
 from options import OPTIONS, REAL, NEG, NEG_TOON
 from films import FILMS
@@ -21,7 +24,9 @@ from sets import SETS, LOOK as SET_LOOK, NEG as SET_NEG
 
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
-st = json.load(open(ST)) if os.path.exists(ST) else {}
+SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
+load = lambda path: json.load(open(path)) if os.path.exists(path) else {}
+st, seeds, verdicts = load(ST), load(SEEDS), load(SOAT)
 RETAKE = dict((a, int(b)) for a, b in (x.split(":") for x in os.environ.get("RETAKE", "").split(",") if x))
 KIND, WORKER = "idiom-film", "limio-idiom-film"
 SAME = {
@@ -42,9 +47,19 @@ def rotate(on):
     except Exception as e: print("không đổi được vòng xoay:", e, flush=True)
 
 
-def save():
-    with open(ST + ".tmp", "w") as f: json.dump(st, f, indent=1)
-    os.replace(ST + ".tmp", ST)
+def save(path=ST, data=None):
+    with open(path + ".tmp", "w") as f: json.dump(st if data is None else data, f, ensure_ascii=False, indent=1)
+    os.replace(path + ".tmp", path)
+
+
+def seed_of(key):
+    return RETAKE.get(key, seeds.get(key, soat.SEED))
+
+
+def md5(key):
+    path = path_of(key)
+    if not os.path.exists(path): return None
+    with open(path, "rb") as f: return hashlib.md5(f.read()).hexdigest()
 
 
 def prompt_for(s):
@@ -140,7 +155,7 @@ def lesson_body(key, seed):
 
 
 def body_for(key, shots):
-    seed = RETAKE.get(key, 11)
+    seed = seed_of(key)
     if key.startswith("bai"): return lesson_body(key, seed)
     if key.startswith("set_"):                                    # tranh nền khuôn video (sets.py); hạt giống nằm trong khoá
         name, n = key[4:].rsplit("-", 1)
@@ -218,6 +233,69 @@ def run(job, key, shots):
     return p, time.time() - t0
 
 
+def enqueue(keys):
+    """Xếp một việc cho mỗi mục chưa có tệp và chưa có việc."""
+    new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file")]
+    if not new: return
+    r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms phim mẫu · {k}", "group": "idiom-film-mau", "group_label": "English Idioms: phim mẫu",
+                                          "media": media_of(k), "params": {"key": k}, "est_seconds": 200 if (k[:1].isupper() or "-c" in k) else 80, "gpu_plan": "share",
+                                          "dedupe_key": dedupe(k)} for k in new]})
+    got = r.get("jobs") or [r.get("job") or r]
+    for k, j in zip(new, got):
+        st[k] = {**st.get(k, {}), "job": (j.get("job") or j)["id"]}
+    save(); print("đã xếp", len(new), "việc", flush=True)
+
+
+def dedupe(key):
+    return f"idiom-film:v5:{key}:{seed_of(key)}"
+
+
+def sweep(keys):
+    """Mục đã có tệp nhưng nay phải dùng hạt giống khác: cất bản cũ sang tên khác (không xoá) để xếp việc lại."""
+    for k in keys:
+        if not st.get(k, {}).get("file") or not soat.stale(k, st, seeds): continue
+        path = path_of(k)
+        if os.path.exists(path):
+            stem, ext = os.path.splitext(path)
+            os.replace(path, f"{stem}.bo{st[k].get('seed', soat.SEED)}{ext}")
+        st.pop(k); save()
+        print("sinh lại", k, "hạt giống", seed_of(k), flush=True)
+
+
+def unchecked(keys):
+    """Mục đã sinh mà chưa soát bản hiện tại: khung trước (theo thứ tự dựng), clip sau."""
+    def rank(k):
+        part = k.rsplit("-", 1)[1]
+        return len(FRAMES) if part[0] == "c" else FRAMES.index(part)
+    todo = [k for k in keys if soat.checkable(k) and st.get(k, {}).get("file") and not soat.stale(k, st, seeds)
+            and verdicts.get(k, {}).get("md5") != md5(k) and soat.gate(k, verdicts, md5) is None]
+    return sorted(todo, key=rank)
+
+
+def note(key, problems):
+    """Hết lượt vẽ lại: để một việc `idiom-note` trên trang Hàng đợi (không thợ nào nhận) và thư tiến độ đọc được."""
+    try:
+        call("POST", "/jobs", {"jobs": [{"kind": "idiom-note", "label": f"CẦN XEM · {key}: {'; '.join(problems)}"[:120], "group": "idiom-film-mau",
+                                          "group_label": "English Idioms: phim mẫu", "media": media_of(key), "params": {"key": key, "problems": problems},
+                                          "est_seconds": 1, "gpu_plan": "none", "dedupe_key": f"idiom-note:{key}:{seed_of(key)}"}]})
+    except OSError as e: print("không ghi được lời nhắc", key, e, flush=True)
+
+
+def verify(key):
+    problems = soat.inspect(key, path_of(key))
+    soat.record(verdicts, seeds, key, md5(key), problems, {k for k in st if st[k].get("file")})
+    save(SEEDS, seeds); save(SOAT, verdicts)
+    print("soát", key, "; ".join(problems) or "đạt", flush=True)
+    if verdicts[key].get("review"): note(key, problems)
+
+
+def blocked(key):
+    """Mục chưa làm được: thiếu tệp phải có trước, hoặc khung nguồn chưa soát đạt."""
+    dep = needs(key)
+    if dep and not os.path.exists(path_of(dep)): return dep
+    return soat.gate(key, verdicts, md5)
+
+
 def main():
     stage, names = sys.argv[1], sys.argv[2:] or list(IDIOMS)
     shots = {s["id"]: s for n in IDIOMS for s in IDIOMS[n]["shots"]}
@@ -232,64 +310,92 @@ def main():
         keys = first + [f"opt{n:02d}-{FILMS[n][i]['frame']}" for i in (1, 2, 3) for n in full]   # theo lớp: mọi khung mẫu có trước khung sửa
     elif stage == "film-clips": keys = [f"opt{n:02d}-c{i + 1}" for n in ([int(x) for x in names] if sys.argv[2:] else [m for m in FILMS if len(FILMS[m]) == 4]) for i in range(4)]
     else: keys = ids
-    todo = [k for k in keys if k in RETAKE or not st.get(k, {}).get("file")]
-    for k in todo:
-        if k in RETAKE: st.pop(k, None)
-    new = [k for k in todo if not st.get(k, {}).get("job")]
-    if new:
-        r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms phim mẫu · {k}", "group": "idiom-film-mau", "group_label": "English Idioms: phim mẫu",
-                                              "media": media_of(k), "params": {"key": k}, "est_seconds": 200 if (k[:1].isupper() or "-c" in k) else 80, "gpu_plan": "share",
-                                              "dedupe_key": f"idiom-film:v5:{k}:{RETAKE.get(k, 11)}"} for k in new]})
-        got = r.get("jobs") or [r.get("job") or r]
-        for k, j in zip(new, got):
-            st[k] = {"job": (j.get("job") or j)["id"]}
-        save(); print("đã xếp", len(new), "việc", flush=True)
+    for k in RETAKE:
+        if k in keys: st.pop(k, None)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
     try:
-        serve(stage, todo, shots)
+        if stage == "keys": serve_keys(keys, shots)
+        else:
+            todo = [k for k in keys if not st.get(k, {}).get("file")]
+            enqueue(todo)
+            while any(not st.get(k, {}).get("file") and not st.get(k, {}).get("err") for k in todo):
+                pending = [k for k in todo if not st.get(k, {}).get("file") and not st.get(k, {}).get("err")]
+                rotate(path_of(pending[0]).endswith(".mp4"))
+                if not take(todo, shots, False): time.sleep(45)
     finally:
         rotate(False)
     print("XONG", stage, sum(1 for k in keys if st.get(k, {}).get("file")), "/", len(keys))
 
 
-def serve(stage, todo, shots):
-    while True:
-        pending = [k for k in todo if not st.get(k, {}).get("file") and not st.get(k, {}).get("err")]
-        if not pending: break
-        # Chỉ vào vòng xoay khi việc kế tiếp là clip. Vòng xoay khiến Vidgen ngừng cấp ảnh và máy sinh ở chế độ video, nên giữ nó
-        # trong lúc chờ khung hình thì khung đứng mãi (sáng 04/12: 20 phút không vẽ được ảnh nào).
-        rotate(path_of(pending[0]).endswith(".mp4"))
-        try: c = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]})
-        except OSError as e:                                     # mạng chập chờn (gồm HTTPError): đợi rồi xin lại, đừng chết
-            print("xin việc lỗi, thử lại:", e, flush=True); time.sleep(60); continue
-        j = c.get("job")
-        if not j:
-            print("chưa có việc:", c.get("reason"), flush=True); time.sleep(45); continue
-        key = (j.get("params") or {}).get("key")
-        if not key or " " in key:
-            call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": "thiếu hoặc sai params.key", "retry": False}); continue
-        if stage == "keys" and key not in todo:                      # chỉ làm đúng danh sách: video chờ thầy duyệt khung, khung khác chờ ảnh bài học xong
-            call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "đang tạm nhường GPU cho ảnh bài học"}); time.sleep(60); continue
-        dep = needs(key)
-        if dep and not os.path.exists(path_of(dep)):
-            call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": f"chờ khung {dep}"}); print("chờ khung", dep, "cho", key, flush=True); time.sleep(60); continue
-        try:
-            p, dt = run(j["id"], key, shots)
-            st[key] = {"job": j["id"], "file": p}; save(); print("xong", key, f"{dt:.0f}s", flush=True)
-            for attempt in range(5):                             # tệp đã có; báo xong lỗi mạng thì thử lại, không sinh lại
-                try: call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}}); break
-                except OSError as e: print("báo xong lỗi:", e, flush=True); time.sleep(30)
+def serve_keys(keys, shots):
+    """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) dành cho lúc không có việc sinh."""
+    failed, sent = {}, None                                         # mục máy soát vừa không chạy được: thử lại sau 10 phút
+    def check(candidates):
+        key = next((k for k in candidates if time.time() - failed.get(k, 0) > 600), None)
+        if not key: return False
+        try: verify(key)
         except Exception as e:
-            msg = f"{type(e).__name__}: {e}"[:300]
-            print("lỗi", key, msg, flush=True)
-            if "Không gọi được ComfyUI" in msg or "ssh 232" in msg:      # máy sinh đang khởi động lại để đổi chế độ, không phải lỗi của việc
-                try: call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "chờ máy sinh sẵn sàng"})
-                except Exception as e2: print("trả việc không được", e2, flush=True)
-                time.sleep(45); continue
-            n = st.get(key, {}).get("tries", 0) + 1
-            try: call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": msg, "retry": n < 3})
-            except Exception as e2: print("báo lỗi không được", e2, flush=True)
-            st[key] = {"job": j["id"], "tries": n, **({"err": msg} if n >= 3 else {})}; save(); time.sleep(30)
+            failed[key] = time.time(); print("không soát được", key, f"{type(e).__name__}: {e}"[:300], flush=True)
+        return True
+    while True:
+        sweep(keys)
+        waiting = unchecked(keys)
+        if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó
+        try: enqueue(keys)
+        except OSError as e: print("xếp việc lỗi, thử lại:", e, flush=True); time.sleep(60); continue
+        pending = soat.order([k for k in keys if not st.get(k, {}).get("file") and not st.get(k, {}).get("err")], verdicts, md5)
+        runnable = [k for k in pending if not blocked(k)]
+        if not runnable:
+            rotate(False)
+            if not check(waiting): time.sleep(120)
+            continue
+        want = [dedupe(k) for k in pending]
+        if want != sent and len(want) > 1:                          # việc làm được lên đầu, kẻo Vidgen cứ giao mãi một việc đang chờ khung
+            try: call("POST", "/jobs/reorder", {"order": [st[k]["job"] for k in pending]}); sent = want
+            except OSError as e: print("không xếp lại được hàng:", e, flush=True)
+        rotate(path_of(runnable[0]).endswith(".mp4"))
+        if not take(keys, shots, True) and not check(waiting): time.sleep(45)
+
+
+def take(todo, shots, only):
+    """Xin một việc rồi làm; False là Vidgen chưa giao việc nào.
+
+    Chỉ vào vòng xoay GPU khi việc kế tiếp là clip. Vòng xoay khiến Vidgen ngừng cấp ảnh và máy sinh ở chế độ video, nên giữ nó
+    trong lúc chờ khung hình thì khung đứng mãi (sáng 04/12: 20 phút không vẽ được ảnh nào)."""
+    try: c = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]})
+    except OSError as e:                                             # mạng chập chờn (gồm HTTPError): đợi rồi xin lại, đừng chết
+        print("xin việc lỗi, thử lại:", e, flush=True); time.sleep(15); return False
+    j = c.get("job")
+    if not j:
+        print("chưa có việc:", c.get("reason"), flush=True); return False
+    key = (j.get("params") or {}).get("key")
+    if not key or " " in key:
+        call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": "thiếu hoặc sai params.key", "retry": False}); return True
+    if only and key not in todo:                                     # chỉ làm đúng danh sách: video chờ thầy duyệt khung, khung khác chờ ảnh bài học xong
+        call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "đang tạm nhường GPU cho ảnh bài học"}); time.sleep(60); return True
+    if only and not soat.stale(key, st, seeds):                      # việc thừa của một mục đã có tệp
+        call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": 0, "result": {"key": key}}); return True
+    dep = blocked(key)
+    if dep:
+        call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": f"chờ khung {dep}"}); print("chờ khung", dep, "cho", key, flush=True); time.sleep(60); return True
+    try:
+        p, dt = run(j["id"], key, shots)
+        st[key] = {"job": j["id"], "file": p, "seed": seed_of(key)}; save(); print("xong", key, f"{dt:.0f}s", flush=True)
+        for attempt in range(5):                                     # tệp đã có; báo xong lỗi mạng thì thử lại, không sinh lại
+            try: call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}}); break
+            except OSError as e: print("báo xong lỗi:", e, flush=True); time.sleep(30)
+    except Exception as e:
+        msg = f"{type(e).__name__}: {e}"[:300]
+        print("lỗi", key, msg, flush=True)
+        if "Không gọi được ComfyUI" in msg or "ssh 232" in msg:      # máy sinh đang khởi động lại để đổi chế độ, không phải lỗi của việc
+            try: call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "chờ máy sinh sẵn sàng"})
+            except Exception as e2: print("trả việc không được", e2, flush=True)
+            time.sleep(45); return True
+        n = st.get(key, {}).get("tries", 0) + 1
+        try: call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": msg, "retry": n < 3})
+        except Exception as e2: print("báo lỗi không được", e2, flush=True)
+        st[key] = {"job": j["id"], "tries": n, **({"err": msg} if n >= 3 else {})}; save(); time.sleep(30)
+    return True
 
 
 if __name__ == "__main__":

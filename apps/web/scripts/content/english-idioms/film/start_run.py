@@ -8,7 +8,7 @@ for j in call("GET", "/jobs?state=running&limit=20")["jobs"]:     # việc còn 
     if j.get("kind") == KIND:
         call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "khởi động lại hàng sinh"}); print("trả về hàng:", j["params"]["key"])
 todo = [k for k in keys if k in RETAKE or not st.get(k, {}).get("file")]
-dd = {k: f"idiom-film:v5:{k}:{RETAKE.get(k, 11)}" for k in todo}
+dd = {k: worker.dedupe(k) for k in todo}
 r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms phim mẫu · {k}", "group": "idiom-film-mau", "group_label": "English Idioms: phim mẫu",
                                      "media": media_of(k), "params": {"key": k}, "est_seconds": 200 if "-c" in k else 80, "gpu_plan": "share", "dedupe_key": dd[k]} for k in todo]})
 states = {k: j.get("state") for k, j in zip(todo, r["jobs"])}
