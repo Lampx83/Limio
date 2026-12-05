@@ -571,6 +571,13 @@ jobs:
 
             body += `\n---\n_Release được tạo tự động bởi deploy workflow._\n`;
 
+            // GitHub giới hạn body release ở 125000 ký tự. Khi khoảng commit kể từ
+            // tag trước quá dài, bước này fail sau khi tag đã được tạo.
+            const MAX_BODY = 120000;
+            if (body.length > MAX_BODY) {
+              body = body.slice(0, MAX_BODY) + `\n\n_…đã cắt bớt; xem đầy đủ trong so sánh commit._\n`;
+            }
+
             // ── Tạo tag ─────────────────────────────────────────────────────
             try {
               await github.rest.git.createRef({
