@@ -382,17 +382,8 @@ export default async function LearnCoursePage({
             <div className="flex items-baseline justify-between">
               <h2 className="text-xl font-semibold">{t("learn.home.content")}</h2>
               <span className="text-xs text-faint">
-                {
-                  course.modules
-                    .flatMap((m) => m.lessons)
-                    .filter((l) => !l.isHidden && completedSet.has(l.id)).length
-                }
-                /
-                {
-                  course.modules
-                    .flatMap((m) => m.lessons)
-                    .filter((l) => !l.isHidden).length
-                }{" "}
+                {/* Số của getCourseProgress: chỉ bài học viên thấy, bỏ cả bài nằm trong chương ẩn. */}
+                {progress.completedLessons}/{progress.totalLessons}{" "}
                 {t("learn.home.lessonsCompleted")}
               </span>
             </div>
