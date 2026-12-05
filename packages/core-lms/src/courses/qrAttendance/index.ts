@@ -3,6 +3,7 @@ export * from "./errors";
 export * from "./code";
 export * from "./questions";
 export * from "./sessions";
+export type { QrQuizSummary } from "./quizSource";
 export * from "./attempts";
 export { finalizeDueQr, type QrAttemptResult } from "./close";
 export * from "./monitor";

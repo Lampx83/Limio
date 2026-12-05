@@ -11,9 +11,31 @@ import { QR_ERROR_TEXT, qrRequest } from "@/lib/qrAttendance";
 const MAX_QUESTIONS = 20;
 const MAX_OPTIONS = 6;
 const DEFAULT_ADHOC_MIN = 150;
+const ADHOC_RANGE = { min: 15, max: 480 };
+const DURATION_RANGE = { min: 15, max: 900 };
+const INTAKE_RANGE = { min: 1, max: 30 };
+
+type NumberName = "adhocDurationMin" | "perStudent" | "durationSec" | "intakeMin" | "minCorrect";
+const NUMBER_LABELS: Record<NumberName, string> = {
+  adhocDurationMin: "Độ dài buổi (phút)",
+  perStudent: "Mỗi sinh viên làm (số câu)",
+  durationSec: "Thời gian làm bài (giây)",
+  intakeMin: "Thời gian nhận người vào (phút)",
+  minCorrect: "Số câu đúng tối thiểu",
+};
+type NumberCheck = { name: NumberName; value: string; min: number; max: number };
+
+/** Ô trống là "dùng mặc định"; có gõ thì phải là số nguyên trong khoảng. */
+function outOfRange({ value, min, max }: NumberCheck): boolean {
+  if (value === "") return false;
+  const n = Number(value);
+  return !Number.isInteger(n) || n < min || n > max;
+}
 const defaultDuration = (perStudent: number) => Math.min(900, Math.max(15, 30 * perStudent));
 
-type BankQuestion = { id: string; type: string; prompt: string };
+type ListedQuestion = { id: string; type: string; prompt: string };
+/** Câu đã tick; `quizId` có khi câu lấy từ quiz bài học, trống là từ ngân hàng. */
+type Picked = { id: string; quizId?: string };
 type QuickDraft = { key: number; kind: "single" | "multi"; prompt: string; options: Array<{ label: string; isCorrect: boolean }> };
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -37,10 +59,11 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
     meetings.find((m) => m.id === initialMeetingId)?.id ?? (meetings.length === 1 ? meetings[0]!.id : ""),
   );
   const [adhocMin, setAdhocMin] = useState(String(DEFAULT_ADHOC_MIN));
-  const [bankId, setBankId] = useState("");
+  const [source, setSource] = useState("");
   const [search, setSearch] = useState("");
-  const [bankQuestions, setBankQuestions] = useState<BankQuestion[]>([]);
-  const [picked, setPicked] = useState<string[]>([]);
+  const [listed, setListed] = useState<ListedQuestion[]>([]);
+  const [skipped, setSkipped] = useState(0);
+  const [picked, setPicked] = useState<Picked[]>([]);
   const [quick, setQuick] = useState<QuickDraft[]>([]);
   const [perStudent, setPerStudent] = useState("");
   const [durationSec, setDurationSec] = useState("");
@@ -48,6 +71,7 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
   const [minCorrect, setMinCorrect] = useState("0");
   const [requireRescan, setRequireRescan] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [badField, setBadField] = useState<NumberName | null>(null);
   const [busy, setBusy] = useState(false);
   const nextKey = useRef(1);
   const latestLoad = useRef(0);
@@ -55,14 +79,51 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
   const total = picked.length + quick.length;
   const per = Number(perStudent) || total;
 
-  async function loadBank(id: string, q: string) {
+  const [sourceKind, sourceId = ""] = source.split(":");
+  const quizId = sourceKind === "quiz" ? sourceId : undefined;
+  const needle = search.trim().toLowerCase();
+  // Ngân hàng lọc ở máy chủ; câu quiz đã tải đủ nên lọc ngay trên máy.
+  const shown = quizId ? listed.filter((q) => plain(q.prompt).toLowerCase().includes(needle)) : listed;
+  const isPicked = (id: string) => picked.some((p) => p.id === id);
+  const allShownPicked = shown.length > 0 && shown.every((q) => isPicked(q.id));
+  const exposed = prep.quizzes.filter((z) => !z.hidden && (z.id === quizId || picked.some((p) => p.quizId === z.id)));
+
+  async function loadSource(value: string, q: string) {
     const mine = ++latestLoad.current;
-    if (!id) return setBankQuestions([]);
+    const [kind, id = ""] = value.split(":");
+    if (!id) return;
+    if (kind === "quiz") {
+      const r = await qrRequest<{ questions: ListedQuestion[]; skipped: number }>(
+        `/api/qr-attendance/quiz-questions?${new URLSearchParams({ sectionId: section.id, quizId: id })}`,
+      );
+      if (mine !== latestLoad.current) return; // kết quả cũ về muộn
+      if (!r.ok) return setError(r.text);
+      setListed(r.data.questions);
+      return setSkipped(r.data.skipped);
+    }
     const query = new URLSearchParams({ sectionId: section.id, bankId: id, ...(q.trim() ? { q: q.trim() } : {}) });
-    const r = await qrRequest<BankQuestion[]>(`/api/qr-attendance/bank-questions?${query}`);
-    if (mine !== latestLoad.current) return; // kết quả cũ về muộn
-    if (r.ok) setBankQuestions(r.data);
+    const r = await qrRequest<ListedQuestion[]>(`/api/qr-attendance/bank-questions?${query}`);
+    if (mine !== latestLoad.current) return;
+    if (r.ok) setListed(r.data);
     else setError(r.text);
+  }
+
+  function changeSource(value: string) {
+    setSource(value);
+    setSearch("");
+    setListed([]);
+    setSkipped(0);
+    void loadSource(value, "");
+  }
+
+  const toggle = (id: string) => setPicked((all) => (all.some((p) => p.id === id) ? all.filter((p) => p.id !== id) : [...all, { id, quizId }]));
+
+  /** Tick mọi câu đang liệt kê cho tới khi đủ số tối đa; đã tick hết thì bỏ các câu đó. */
+  function toggleAll() {
+    if (allShownPicked) return setPicked((all) => all.filter((p) => !shown.some((q) => q.id === p.id)));
+    const room = Math.max(0, MAX_QUESTIONS - total);
+    const added = shown.filter((q) => !isPicked(q.id)).slice(0, room);
+    setPicked((all) => [...all, ...added.map((q) => ({ id: q.id, quizId }))]);
   }
 
   const editQuick = (key: number, change: (q: QuickDraft) => QuickDraft) => setQuick((all) => all.map((q) => (q.key === key ? change(q) : q)));
@@ -72,15 +133,37 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
     setQuick((all) => [...all, { key: nextKey.current++, kind: "single", prompt: "", options: [blank, blank] }]);
   }
 
+  /** Gõ lại vào ô đang bị báo sai thì thôi báo. */
+  const editNumber = (name: NumberName, set: (v: string) => void) => (v: string) => {
+    set(v);
+    if (badField !== name) return;
+    setBadField(null);
+    setError(null);
+  };
+
   async function open() {
     const problem = quick.map(quickProblem).find(Boolean);
     if (problem) return setError(problem);
+    const checks: NumberCheck[] = [
+      ...(choice.kind === "adhoc" ? [{ name: "adhocDurationMin" as const, value: adhocMin, ...ADHOC_RANGE }] : []),
+      { name: "perStudent", value: perStudent, min: 1, max: total },
+      { name: "durationSec", value: durationSec, ...DURATION_RANGE },
+      { name: "intakeMin", value: intakeMin, ...INTAKE_RANGE },
+      { name: "minCorrect", value: minCorrect, min: 0, max: per },
+    ];
+    const bad = checks.find(outOfRange);
+    setBadField(bad?.name ?? null);
+    if (bad) {
+      document.getElementsByName(bad.name)[0]?.focus();
+      return setError(`“${NUMBER_LABELS[bad.name]}” phải là số nguyên từ ${bad.min} đến ${bad.max}.`);
+    }
     setBusy(true);
     setError(null);
     const r = await qrRequest<{ sessionId: string }>("/api/qr-attendance/sessions", "POST", {
       sectionId: section.id,
       ...(choice.kind === "meetings" ? { meetingId } : { adhocDurationMin: Number(adhocMin) || DEFAULT_ADHOC_MIN }),
-      bankQuestionIds: picked,
+      bankQuestionIds: picked.filter((p) => !p.quizId).map((p) => p.id),
+      ...(picked.some((p) => p.quizId) ? { quizQuestionIds: picked.filter((p) => p.quizId).map((p) => p.id) } : {}),
       quickQuestions: quick.map((q) => ({ kind: q.kind, prompt: q.prompt.trim(), options: filled(q).map((o) => ({ label: o.label.trim(), isCorrect: o.isCorrect })) })),
       settings: {
         ...(perStudent ? { perStudent: Number(perStudent) } : {}),
@@ -120,10 +203,16 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
               <p className="text-sm">Chưa có buổi nào đang diễn ra: mở điểm danh sẽ tạo một buổi bắt đầu lúc này.</p>
             )}
             {initialMeetingId && <p className="banner-warning text-sm">Buổi thầy/cô vừa chọn không diễn ra lúc này, nên kết quả không ghi vào buổi đó.</p>}
-            <label className="block text-sm">
-              Độ dài buổi (phút)
-              <input type="number" name="adhocDurationMin" min={15} max={480} className="input mt-1 w-32" value={adhocMin} onChange={(e) => setAdhocMin(e.target.value)} />
-            </label>
+            <NumberField
+              name="adhocDurationMin"
+              hint={`Từ ${ADHOC_RANGE.min} đến ${ADHOC_RANGE.max} phút.`}
+              value={adhocMin}
+              placeholder={String(DEFAULT_ADHOC_MIN)}
+              {...ADHOC_RANGE}
+              narrow
+              invalid={badField === "adhocDurationMin"}
+              onChange={editNumber("adhocDurationMin", setAdhocMin)}
+            />
           </>
         )}
       </section>
@@ -133,60 +222,70 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
         <p className="text-meta">
           Đã chọn {total} câu (tối đa {MAX_QUESTIONS}). Chỉ dùng câu chấm tự động được.
         </p>
-        {prep.banks.length > 0 && (
+        {(prep.quizzes.length > 0 || prep.banks.length > 0) && (
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="block text-sm">
-              Ngân hàng câu hỏi
-              <select
-                name="bankId"
-                className="input mt-1 w-full"
-                value={bankId}
-                onChange={(e) => {
-                  setBankId(e.target.value);
-                  setBankQuestions([]);
-                  void loadBank(e.target.value, search);
-                }}
-              >
-                <option value="">Chọn ngân hàng…</option>
-                {prep.banks.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name} ({b.questionCount})
-                  </option>
-                ))}
+              Nguồn câu hỏi
+              <select name="source" className="input mt-1 w-full" value={source} onChange={(e) => changeSource(e.target.value)}>
+                <option value="">Chọn nguồn…</option>
+                {prep.quizzes.length > 0 && (
+                  <optgroup label="Quiz trong bài học">
+                    {prep.quizzes.map((z) => (
+                      <option key={z.id} value={`quiz:${z.id}`}>
+                        {z.lessonTitle} · {z.title} ({z.questionCount})
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                {prep.banks.length > 0 && (
+                  <optgroup label="Ngân hàng câu hỏi">
+                    {prep.banks.map((b) => (
+                      <option key={b.id} value={`bank:${b.id}`}>
+                        {b.name} ({b.questionCount})
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
             </label>
-            {bankId && (
+            {source && (
               <label className="block text-sm">
                 Tìm trong nội dung câu
                 <input
+                  name="search"
                   className="input mt-1 w-full"
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value);
-                    void loadBank(bankId, e.target.value);
+                    if (!quizId) void loadSource(source, e.target.value);
                   }}
                 />
               </label>
             )}
           </div>
         )}
-        {bankQuestions.length > 0 && (
-          <ul className="max-h-72 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2 dark:border-slate-700">
-            {bankQuestions.map((q) => (
-              <li key={q.id}>
-                <label className="flex items-start gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    className="mt-1"
-                    aria-label={`Chọn câu: ${plain(q.prompt)}`}
-                    checked={picked.includes(q.id)}
-                    onChange={() => setPicked((all) => (all.includes(q.id) ? all.filter((x) => x !== q.id) : [...all, q.id]))}
-                  />
-                  <span>{plain(q.prompt)}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
+        {exposed.length > 0 && (
+          <p className="banner-warning text-sm">
+            Quiz {exposed.map((z) => `“${z.title}”`).join(", ")} chưa ẩn: sinh viên có thể làm trước và xem đáp án. Muốn tránh, ẩn quiz trong bài học.
+          </p>
+        )}
+        {quizId && skipped > 0 && <p className="text-faint text-sm">Bỏ qua {skipped} câu không dùng được (tự luận, trả lời ngắn, câu nghe…).</p>}
+        {shown.length > 0 && (
+          <div className="space-y-2">
+            <button type="button" className="btn-secondary btn-sm" disabled={!allShownPicked && total >= MAX_QUESTIONS} onClick={toggleAll}>
+              {allShownPicked ? "Bỏ chọn" : "Chọn tất cả"}
+            </button>
+            <ul className="max-h-72 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2 dark:border-slate-700">
+              {shown.map((q) => (
+                <li key={q.id}>
+                  <label className="flex items-start gap-2 text-sm">
+                    <input type="checkbox" className="mt-1" aria-label={`Chọn câu: ${plain(q.prompt)}`} checked={isPicked(q.id)} onChange={() => toggle(q.id)} />
+                    <span>{plain(q.prompt)}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
 
         {quick.map((q, index) => (
@@ -261,10 +360,44 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
 
       <section className="card grid gap-3 p-4 sm:grid-cols-2">
         <h2 className="text-h4 sm:col-span-2">Cài đặt</h2>
-        <NumberField name="perStudent" label="Mỗi sinh viên làm (số câu)" value={perStudent} placeholder={total ? String(total) : "tất cả"} min={1} max={total || 1} onChange={setPerStudent} />
-        <NumberField name="durationSec" label="Thời gian làm bài (giây)" value={durationSec} placeholder={String(defaultDuration(per || 1))} min={15} max={900} onChange={setDurationSec} />
-        <NumberField name="intakeMin" label="Thời gian nhận người vào (phút)" value={intakeMin} placeholder="5" min={1} max={30} onChange={setIntakeMin} />
-        <NumberField name="minCorrect" label="Số câu đúng tối thiểu" hint="0: nộp kịp giờ là có mặt." value={minCorrect} placeholder="0" min={0} max={per} onChange={setMinCorrect} />
+        <NumberField
+          name="perStudent"
+          hint={total ? `Tối đa ${total} (số câu đã chọn). Để trống: làm tất cả.` : "Để trống: làm tất cả câu đã chọn."}
+          value={perStudent}
+          placeholder={total ? String(total) : "tất cả"}
+          min={1}
+          max={total || 1}
+          invalid={badField === "perStudent"}
+          onChange={editNumber("perStudent", setPerStudent)}
+        />
+        <NumberField
+          name="durationSec"
+          hint={`Từ ${DURATION_RANGE.min} đến ${DURATION_RANGE.max} giây. Để trống: 30 giây mỗi câu.`}
+          value={durationSec}
+          placeholder={String(defaultDuration(per || 1))}
+          {...DURATION_RANGE}
+          invalid={badField === "durationSec"}
+          onChange={editNumber("durationSec", setDurationSec)}
+        />
+        <NumberField
+          name="intakeMin"
+          hint={`Từ ${INTAKE_RANGE.min} đến ${INTAKE_RANGE.max} phút.`}
+          value={intakeMin}
+          placeholder="5"
+          {...INTAKE_RANGE}
+          invalid={badField === "intakeMin"}
+          onChange={editNumber("intakeMin", setIntakeMin)}
+        />
+        <NumberField
+          name="minCorrect"
+          hint="0: nộp kịp giờ là có mặt. Tối đa bằng số câu mỗi người làm."
+          value={minCorrect}
+          placeholder="0"
+          min={0}
+          max={per}
+          invalid={badField === "minCorrect"}
+          onChange={editNumber("minCorrect", setMinCorrect)}
+        />
         <label className="flex items-start gap-2 text-sm sm:col-span-2">
           <input type="checkbox" name="requireRescan" className="mt-1" checked={requireRescan} onChange={(e) => setRequireRescan(e.target.checked)} />
           <span>
@@ -288,28 +421,40 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
 
 function NumberField({
   name,
-  label,
   hint,
   value,
   placeholder,
   min,
   max,
+  narrow,
+  invalid,
   onChange,
 }: {
-  name: string;
-  label: string;
-  hint?: string;
+  name: NumberName;
+  hint: string;
   value: string;
   placeholder: string;
   min: number;
   max: number;
+  narrow?: boolean;
+  invalid: boolean;
   onChange: (v: string) => void;
 }) {
   return (
     <label className="block text-sm">
-      {label}
-      <input type="number" name={name} className="input mt-1 w-full" value={value} placeholder={placeholder} min={min} max={max} onChange={(e) => onChange(e.target.value)} />
-      {hint && <span className="mt-1 block text-faint">{hint}</span>}
+      {NUMBER_LABELS[name]}
+      <input
+        type="number"
+        name={name}
+        className={`input mt-1 block ${narrow ? "w-32" : "w-full"} ${invalid ? "!border-danger-600" : ""}`}
+        aria-invalid={invalid || undefined}
+        value={value}
+        placeholder={placeholder}
+        min={min}
+        max={max}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      <span className={`mt-1 block ${invalid ? "text-danger-600" : "text-faint"}`}>{hint}</span>
     </label>
   );
 }

@@ -238,6 +238,17 @@ Payload không mang chữ câu hỏi, câu trả lời hay mã máy. Cả hai ti
 - [ ] **Q19** Màn sinh viên dùng được một tay trên điện thoại; màn chiếu đọc được từ cuối lớp.
 - [ ] **Q20** `docs/hoc-lieu/huong-dan-limio/GIAO-DIEN.md` và hướng dẫn của Lily được cập nhật; test độ mới xanh.
 
+## 6b. Nguồn câu hỏi: quiz trong bài học (chủ dự án duyệt 06/12/2026)
+
+Form mở phiên có một ô "Nguồn câu hỏi" gồm quiz trong bài học và ngân hàng câu hỏi. Đề thi không phải nguồn (chủ dự án chốt chỉ làm quiz bài học). Câu được chụp vào phiên lúc mở, không đổi cơ sở dữ liệu.
+
+- [ ] **N1** Given khoá có quiz gắn bài học, when người mở được điểm danh cho lớp (giảng viên của khoá hoặc người quản lý khoá) mở form, then thấy các quiz đó theo thứ tự bài; không thấy quiz không gắn bài, quiz trong video, quiz nhiệm vụ Đấu trường, quiz của khoá khác.
+- [ ] **N2** Given chọn một quiz, then liệt kê các câu dùng được và số câu bỏ qua. Bỏ qua: tự luận, trả lời ngắn, câu có audio, sắp xếp có nhiều thứ tự đúng, câu không đổi được sang cấu hình chấm tự động.
+- [ ] **N3** Đổi dạng và chấm khớp cách chấm của quiz: trắc nghiệm (nhiều đáp án đúng thì thành nhiều lựa chọn), đúng/sai, điền từ, sắp xếp, ghép cặp, điền số, kéo thả. Sinh viên không nhận đáp án.
+- [ ] **N4** "Chọn tất cả" tick mọi câu đang liệt kê cho tới khi đủ 20; bấm lại thì bỏ các câu đó. Dùng cho cả quiz và ngân hàng.
+- [ ] **N5** Given đã chọn câu từ quiz chưa ẩn, then form cảnh báo sinh viên có thể làm trước và xem đáp án.
+- [ ] **N6** Given quiz đã ẩn, when học viên mở lượt mới bằng đường link, then bị từ chối. Người sửa được khoá vẫn xem thử; lượt đang làm dở vẫn tiếp tục; quiz trong video không bị ảnh hưởng.
+
 ## 7. Để người dựng quyết
 
 Đường dẫn trang và API; cách làm vé vào và cookie máy; cách chia tệp trong `core-lms`; dùng lại thành phần làm câu hỏi nào ở `apps/web`; cách cập nhật gần thời gian thực (hỏi định kỳ là đủ cho một lớp).

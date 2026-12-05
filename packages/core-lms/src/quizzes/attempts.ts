@@ -93,6 +93,8 @@ interface QuizForAttempt {
   opensAt: Date | null;
   timeLimitSec: number | null;
   requireConfidence: boolean;
+  isHidden: boolean;
+  cuepointOnly: boolean;
 }
 
 async function loadQuiz(quizId: string, db: PrismaClient): Promise<QuizForAttempt> {
@@ -106,6 +108,8 @@ async function loadQuiz(quizId: string, db: PrismaClient): Promise<QuizForAttemp
       opensAt: true,
       timeLimitSec: true,
       requireConfidence: true,
+      isHidden: true,
+      cuepointOnly: true,
     },
   });
   if (!q) throw new QuizError("quiz_not_found");
@@ -132,6 +136,11 @@ export async function startAttempt(
     where: { userId, quizId, status: "in_progress" },
   });
   if (existing) return { attemptId: existing.id, created: false };
+
+  // Quiz giảng viên đã ẩn: biết đường link cũng không mở được lượt mới (quiz trong video vốn ẩn khỏi danh sách nên không tính).
+  if (quiz.isHidden && !quiz.cuepointOnly && !(await canEditCourse(userId, quiz.courseId, db))) {
+    throw new QuizError("quiz_not_open");
+  }
 
   // Lịch của quiz theo LỚP của học viên: lớp có lịch riêng thì dùng lịch đó, không thì lịch chung.
   const schedule = await effectiveQuizSchedule(userId, quiz, db);

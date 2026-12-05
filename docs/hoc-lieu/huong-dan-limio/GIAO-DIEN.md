@@ -428,11 +428,16 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
 - **Mở phiên QR**: trang "Điểm danh QR" có khối **"Buổi học"** (lớp đang trong giờ một buổi, kể cả sớm 30 phút, thì dùng buổi đó; ngoài ra tự tạo
   một buổi bắt đầu lúc này, không cần đặt lịch, sửa được **"Độ dài buổi (phút)"**, buổi này tên **"Buổi điểm danh"** và không tính vào số buổi của lịch;
   lớp đã đặt lịch thì có dòng cảnh báo giờ này không trùng buổi nào, kèm **"Mở lịch dạy của lớp"** để thêm buổi dạy bù nếu muốn ghi vào đó;
-  đi từ trang của một buổi không diễn ra lúc này thì có dòng báo kết quả không ghi vào buổi đó). Khối **"Câu hỏi"** (1 đến 20 câu): chọn từ **"Ngân hàng câu hỏi"**
-  (chỉ các câu chấm tự động được, có ô "Tìm trong nội dung câu") hoặc **"+ Gõ câu hỏi nhanh"** ("Một đáp án đúng" / "Nhiều đáp án đúng",
+  đi từ trang của một buổi không diễn ra lúc này thì có dòng báo kết quả không ghi vào buổi đó). Khối **"Câu hỏi"** (1 đến 20 câu): ô **"Nguồn câu hỏi"** gồm quiz trong bài học
+  (ghi theo "tên bài · tên quiz (số câu)") và ngân hàng câu hỏi; chỉ các câu chấm tự động được (quiz bỏ qua tự luận, trả lời ngắn, câu nghe, sắp
+  xếp nhiều thứ tự đúng, và ghi "Bỏ qua n câu không dùng được"). Có ô "Tìm trong nội dung câu", nút **"Chọn tất cả"** (dừng ở 20 câu; đã tick
+  hết thì thành **"Bỏ chọn"**). Chọn quiz chưa ẩn thì có cảnh báo sinh viên làm trước được; quiz đã ẩn (nút **"Ẩn quiz"** ở đầu quiz) thì học
+  viên không mở được lượt mới kể cả có link. Đề thi không phải nguồn câu của điểm danh. Hoặc **"+ Gõ câu hỏi nhanh"** ("Một đáp án đúng" / "Nhiều đáp án đúng",
   "+ Thêm đáp án", "Bỏ câu"; câu gõ nhanh không vào ngân hàng). Khối **"Cài đặt"**: **"Mỗi sinh viên làm (số câu)"** (mặc định tất cả, ít hơn
   thì rút ngẫu nhiên), **"Thời gian làm bài (giây)"** (mặc định 30 giây mỗi câu, 15 giây đến 15 phút), **"Thời gian nhận người vào (phút)"**
-  (mặc định 5), **"Số câu đúng tối thiểu"** (mặc định 0: nộp kịp giờ là có mặt), **"Quét lại mã khi nộp"** (mặc định tắt). Bấm **"Mở điểm danh"**.
+  (mặc định 5, từ 1 đến 30), **"Số câu đúng tối thiểu"** (mặc định 0: nộp kịp giờ là có mặt), **"Quét lại mã khi nộp"** (mặc định tắt).
+  Dưới mỗi ô số có ghi khoảng cho phép ("Độ dài buổi (phút)" 15 đến 480); nhập ngoài khoảng thì ô đó viền đỏ và thông báo ghi đúng tên ô.
+  Bấm **"Mở điểm danh"**.
 - **Theo dõi phiên QR**: màn theo dõi có nút **"Màn chiếu"** (mở tab mới để chiếu: mã QR, số giây còn lại, "Đã có mặt x/y", "Đang làm", "Nên
   kiểm tra" chỉ là con số, không hiện tên), **"+2 phút"**, **"Kết thúc"** (hỏi lại, nút **"Kết thúc phiên"**). Bốn nhóm **"Đã có mặt"**,
   **"Đang làm"**, **"Chưa đạt / chưa nộp"**, **"Chưa quét"**, số câu đúng từng người, nhãn **"Nên kiểm tra"** ("Thử dùng chung máy",

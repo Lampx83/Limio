@@ -18,6 +18,7 @@ import { QrAttendanceError } from "./errors";
 import { computeQrFlags } from "./flags";
 import { qrPhase, type QrPhase } from "./phase";
 import { buildQuickQuestion, resolveQrSettings, type QrQuestion } from "./questions";
+import { listLessonQuizzes, loadLessonQuizQuestions, snapshotQuizQuestions, type QrQuizSummary } from "./quizSource";
 import { qrSectionLabel } from "./sectionLabel";
 
 export { qrPhase, qrSectionLabel, type QrPhase };
@@ -124,6 +125,18 @@ async function snapshotBankQuestions(actorUserId: string, courseId: string, ids:
   });
 }
 
+export async function listQrQuizQuestions(
+  actorUserId: string,
+  sectionId: string,
+  quizId: string,
+  db: PrismaClient = prisma,
+): Promise<{ questions: Array<{ id: string; type: string; prompt: string }>; skipped: number }> {
+  const section = await loadQrSection(sectionId, db);
+  await assertQrSection(actorUserId, section, db);
+  const { questions, skipped } = await loadLessonQuizQuestions(section.courseId, quizId, db);
+  return { questions: questions.map((q) => ({ id: q.id, type: q.type, prompt: q.prompt })), skipped };
+}
+
 // ── Chuẩn bị và mở ───────────────────────────────────────────────────────
 
 export interface QrPreparation {
@@ -133,6 +146,7 @@ export interface QrPreparation {
     | { kind: "adhoc"; scheduled: boolean };
   runningSessionId: string | null;
   banks: Array<{ id: string; name: string; questionCount: number }>;
+  quizzes: QrQuizSummary[];
 }
 
 async function findRunningSession(sectionId: string, db: DbClient, now: Date): Promise<string | null> {
@@ -182,6 +196,7 @@ export async function prepareQrSession(
         : choice,
     runningSessionId: await findRunningSession(sectionId, db, now),
     banks: banks.map((b) => ({ id: b.id, name: b.name, questionCount: b._count.questions })),
+    quizzes: await listLessonQuizzes(section.courseId, db),
   };
 }
 
@@ -190,6 +205,7 @@ const OpenInput = z.object({
   meetingId: z.string().min(1).optional(),
   adhocDurationMin: z.number().int().min(15).max(480).optional(),
   bankQuestionIds: z.array(z.string().min(1)).max(200).default([]),
+  quizQuestionIds: z.array(z.string().min(1)).max(200).default([]),
   quickQuestions: z.array(z.unknown()).max(QR_MAX_QUESTIONS).default([]),
   settings: z.unknown().optional(),
 });
@@ -208,6 +224,7 @@ export async function openQrSession(
 
   const questions = [
     ...(await snapshotBankQuestions(actorUserId, section.courseId, [...new Set(input.bankQuestionIds)], db)),
+    ...(await snapshotQuizQuestions(section.courseId, [...new Set(input.quizQuestionIds)], db)),
     ...input.quickQuestions.map(buildQuickQuestion),
   ];
   const settings = resolveQrSettings(input.settings ?? {}, questions.length);

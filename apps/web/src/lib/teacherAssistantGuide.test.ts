@@ -192,6 +192,12 @@ describe("lối vào điểm danh QR", () => {
     expect(body).toContain("bấm vào dòng lớp để mở rộng");
   });
 
+  it("Lily nói khoảng cho phép của ô thời gian và việc form báo đúng ô sai", () => {
+    const body = GUIDES.find((g) => g.id === "diem-danh-qr")!.body;
+    expect(body).toContain("15 đến 900 giây");
+    expect(body).toContain("báo đúng tên ô");
+  });
+
   it("Lily nói không cần đặt lịch: ngoài giờ thì tự tạo buổi điểm danh", () => {
     const body = GUIDES.find((g) => g.id === "diem-danh-qr")!.body;
     expect(body).toContain("không cần đặt lịch");
@@ -235,5 +241,12 @@ describe("tổng hợp điểm danh cả khoá", () => {
 
   it("hỏi bảng điểm danh cả khoá thì chọn đúng mục", () => {
     expect(selectGuides("xem bảng tổng hợp điểm danh cả khoá ở đâu").map((g) => g.id)).toContain("diem-danh-tong-hop");
+  });
+});
+
+describe("nguồn câu hỏi của điểm danh QR", () => {
+  it("dạy chọn quiz trong bài học, chọn tất cả và ẩn quiz trước", () => {
+    const g = GUIDES.find((x) => x.id === "diem-danh-qr")!;
+    for (const text of ['"Nguồn câu hỏi"', "quiz trong bài học", '"Chọn tất cả"', '"Ẩn quiz"']) expect(g.body).toContain(text);
   });
 });

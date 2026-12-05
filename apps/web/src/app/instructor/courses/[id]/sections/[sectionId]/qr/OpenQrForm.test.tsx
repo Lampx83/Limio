@@ -16,19 +16,30 @@ const prep = (over: Partial<QrPreparation> = {}): QrPreparation => ({
   choice: { kind: "adhoc", scheduled: false },
   runningSessionId: null,
   banks: [{ id: "b1", name: "Ngân hàng 1", questionCount: 2 }],
+  quizzes: [
+    { id: "z1", title: "Điểm danh 3", lessonTitle: "Bài 3", hidden: true, questionCount: 2 },
+    { id: "z2", title: "Ôn bài 4", lessonTitle: "Bài 4", hidden: false, questionCount: 25 },
+  ],
   ...over,
 });
 
+const quizReply = (url: string) => {
+  const many = url.includes("quizId=z2");
+  const prompts = many ? Array.from({ length: 25 }, (_, i) => `Ôn ${i + 1}`) : ["Thủ đô?", "Sông nào?"];
+  return { questions: prompts.map((prompt, i) => ({ id: `${many ? "y" : "z"}${i + 1}`, type: "mcq", prompt })), skipped: many ? 0 : 3 };
+};
 const fetchMock = vi.fn(async (url: string, init?: RequestInit) => ({
   ok: true,
   status: 200,
   json: async () =>
     init?.method === "POST"
       ? { sessionId: "s9", meetingId: "m9" }
-      : [
-          { id: "q1", type: "mcq", prompt: "Câu một" },
-          { id: "q2", type: "mcq", prompt: "Câu hai" },
-        ],
+      : url.includes("quiz-questions")
+        ? quizReply(url)
+        : [
+            { id: "q1", type: "mcq", prompt: "Câu một" },
+            { id: "q2", type: "mcq", prompt: "Câu hai" },
+          ],
 }));
 
 let host: HTMLDivElement;
@@ -107,7 +118,7 @@ describe("OpenQrForm", () => {
     expect(host.querySelector<HTMLInputElement>('input[value="m2"]')!.checked).toBe(true);
     expect(host.querySelector('input[name="adhocDurationMin"]')).toBeNull();
 
-    await type(host.querySelector('select[name="bankId"]')!, "b1");
+    await type(host.querySelector('select[name="source"]')!, "bank:b1");
     expect(fetchMock.mock.calls[0]![0]).toContain("/api/qr-attendance/bank-questions?sectionId=sec1&bankId=b1");
     await click(host.querySelector('input[aria-label="Chọn câu: Câu hai"]')!);
     await click(host.querySelector('input[name="requireRescan"]')!);
@@ -141,5 +152,117 @@ describe("OpenQrForm", () => {
   it("đi từ trang của một buổi không diễn ra lúc này: báo kết quả không ghi vào buổi đó", async () => {
     await render(prep({ choice: { kind: "adhoc", scheduled: true } }), "m-cu");
     expect(host.textContent).toContain("Buổi thầy/cô vừa chọn không diễn ra lúc này");
+  });
+});
+
+describe("giới hạn của các ô số", () => {
+  const field = (name: string) => host.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
+  async function withOneQuestion() {
+    await render(prep());
+    await click(button("+ Gõ câu hỏi nhanh"));
+    await type(host.querySelector('textarea[name="quickPrompt"]')!, "2 + 2 = ?");
+    const options = host.querySelectorAll('input[name="optionLabel"]');
+    await type(options[0]!, "4");
+    await type(options[1]!, "5");
+    await click(host.querySelector('input[aria-label="Đáp án đúng 1"]')!);
+  }
+
+  it("ghi khoảng cho phép dưới từng ô", async () => {
+    await withOneQuestion();
+    expect(host.textContent).toContain("Từ 15 đến 480 phút.");
+    expect(host.textContent).toContain("Tối đa 1 (số câu đã chọn). Để trống: làm tất cả.");
+    expect(host.textContent).toContain("Từ 15 đến 900 giây. Để trống: 30 giây mỗi câu.");
+    expect(host.textContent).toContain("Từ 1 đến 30 phút.");
+    expect(host.textContent).toContain("0: nộp kịp giờ là có mặt. Tối đa bằng số câu mỗi người làm.");
+  });
+
+  it("thời gian làm bài 5 giây: báo đúng tên ô, đánh dấu ô, không gửi; sửa lại thì mở được", async () => {
+    await withOneQuestion();
+    await type(field("durationSec"), "5");
+    await click(button("Mở điểm danh"));
+    expect(host.querySelector('[role="alert"]')!.textContent).toBe("“Thời gian làm bài (giây)” phải là số nguyên từ 15 đến 900.");
+    expect(field("durationSec").getAttribute("aria-invalid")).toBe("true");
+    expect(document.activeElement).toBe(field("durationSec"));
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await type(field("durationSec"), "20");
+    expect(host.querySelector('[role="alert"]')).toBeNull();
+    expect(field("durationSec").getAttribute("aria-invalid")).toBeNull();
+    await click(button("Mở điểm danh"));
+    expect(sentBody().settings).toMatchObject({ durationSec: 20 });
+  });
+
+  it.each([
+    ["adhocDurationMin", "5", "“Độ dài buổi (phút)” phải là số nguyên từ 15 đến 480."],
+    ["perStudent", "3", "“Mỗi sinh viên làm (số câu)” phải là số nguyên từ 1 đến 1."],
+    ["durationSec", "901", "“Thời gian làm bài (giây)” phải là số nguyên từ 15 đến 900."],
+    ["intakeMin", "0", "“Thời gian nhận người vào (phút)” phải là số nguyên từ 1 đến 30."],
+    ["minCorrect", "2", "“Số câu đúng tối thiểu” phải là số nguyên từ 0 đến 1."],
+    ["durationSec", "20.5", "“Thời gian làm bài (giây)” phải là số nguyên từ 15 đến 900."],
+  ])("ô %s nhập %s thì báo đúng ô đó", async (name, value, message) => {
+    await withOneQuestion();
+    await type(field(name), value);
+    await click(button("Mở điểm danh"));
+    expect(host.querySelector('[role="alert"]')!.textContent).toBe(message);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("nguồn câu hỏi: quiz trong bài học", () => {
+  const source = () => host.querySelector<HTMLSelectElement>('select[name="source"]')!;
+  const pick = (value: string) => type(source(), value);
+  const warning = () => [...host.querySelectorAll(".banner-warning")].map((e) => e.textContent).find((t) => t?.includes("chưa ẩn"));
+
+  it("một ô nguồn gồm quiz trong bài học và ngân hàng; chọn quiz ẩn thì không cảnh báo, có ghi số câu bỏ qua", async () => {
+    await render(prep());
+    expect([...source().querySelectorAll("optgroup")].map((g) => g.label)).toEqual(["Quiz trong bài học", "Ngân hàng câu hỏi"]);
+    expect([...source().options].map((o) => o.textContent)).toContain("Bài 3 · Điểm danh 3 (2)");
+    await pick("quiz:z1");
+    expect(fetchMock.mock.calls[0]![0]).toContain("/api/qr-attendance/quiz-questions?sectionId=sec1&quizId=z1");
+    expect(host.textContent).toContain("Bỏ qua 3 câu không dùng được");
+    expect(warning()).toBeUndefined();
+  });
+
+  it("Chọn tất cả rồi gửi đúng câu quiz; bấm lại thì bỏ chọn", async () => {
+    await render(prep());
+    await pick("quiz:z1");
+    await click(button("Chọn tất cả"));
+    expect(host.textContent).toContain("Đã chọn 2 câu");
+    await click(button("Bỏ chọn"));
+    expect(host.textContent).toContain("Đã chọn 0 câu");
+    await click(button("Chọn tất cả"));
+    await click(button("Mở điểm danh"));
+    expect(sentBody().quizQuestionIds).toEqual(["z1", "z2"]);
+    expect(sentBody().bankQuestionIds).toEqual([]);
+  });
+
+  it("Chọn tất cả dừng ở 20 câu, kể cả câu đã chọn từ ngân hàng", async () => {
+    await render(prep());
+    await pick("bank:b1");
+    await click(host.querySelector('input[aria-label="Chọn câu: Câu hai"]')!);
+    await pick("quiz:z2");
+    await click(button("Chọn tất cả"));
+    expect(host.textContent).toContain("Đã chọn 20 câu");
+    await click(button("Mở điểm danh"));
+    expect(sentBody().bankQuestionIds).toEqual(["q2"]);
+    expect(sentBody().quizQuestionIds).toHaveLength(19);
+  });
+
+  it("quiz chưa ẩn thì cảnh báo ngay, và vẫn cảnh báo khi đã chọn câu rồi chuyển nguồn", async () => {
+    await render(prep());
+    await pick("quiz:z2");
+    expect(warning()).toContain("Ôn bài 4");
+    await click(host.querySelector('input[aria-label="Chọn câu: Ôn 1"]')!);
+    await pick("bank:b1");
+    expect(warning()).toContain("Ôn bài 4");
+  });
+
+  it("tìm trong nội dung câu lọc câu quiz ngay trên máy", async () => {
+    await render(prep());
+    await pick("quiz:z1");
+    await type(host.querySelector('input[name="search"]')!, "sông");
+    expect(host.querySelector('input[aria-label="Chọn câu: Thủ đô?"]')).toBeNull();
+    expect(host.querySelector('input[aria-label="Chọn câu: Sông nào?"]')).not.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

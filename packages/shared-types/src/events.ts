@@ -1315,6 +1315,7 @@ export const QR_ERROR_CODES = [
   "meeting_not_found",
   "section_not_found",
   "bank_not_found",
+  "quiz_not_found",
   "meeting_not_now",
   "adhoc_not_allowed",
   "session_running",
