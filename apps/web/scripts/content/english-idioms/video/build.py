@@ -31,8 +31,8 @@ FACE = ('Find the head of the character in this picture, including all of the ha
 
 
 def lessons():
-    """Bài 1 đã duyệt tay và đang trên khoá; ráp tự động từ Bài 2."""
-    return sorted({int(k[3:6]) for k in LESSON_FILMS} - {1})
+    """Bài 1 đã duyệt tay và đang trên khoá; ráp tự động từ Bài 2. Mã từ 500 là đề cương 6 thành ngữ: khuôn ráp chưa làm cho 6 phim."""
+    return sorted({int(k[3:6]) for k in LESSON_FILMS if int(k[3:6]) < 500} - {1})
 
 
 def films_of(lesson):

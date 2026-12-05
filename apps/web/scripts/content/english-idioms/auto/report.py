@@ -3,6 +3,7 @@
   python3 report.py <thư mục auto> <thư mục media> <tệp ra .json>
 
 compose/finished là hàm thuần; collect chỉ đọc tệp trạng thái. Nguồn nào không đọc được thì ghi «chưa đọc được».
+Bài hoàn chỉnh lấy từ auto/bai-hoan-chinh.json; không có tệp là chưa bài nào. Đủ ảnh và tiếng chưa phải hoàn chỉnh.
 Việc còn lại làm tay (video, phim, sách) ghi ở auto/notes.txt; xong cả khoá thì tạo tệp auto/course-complete.
 """
 import json
@@ -15,21 +16,27 @@ TOTAL = 996
 LESSONS = 166
 LINK = "https://limio.vn/learn/english-idioms/lessons/"
 LINKED = 10  # số bài mới ghi kèm đường dẫn; còn lại chỉ ghi số bài
+DONE = "bai-hoan-chinh.json"  # [{n, id, title}]: chỉ ghi bài đã kiểm đủ hết; chưa khâu nào tự ghi tệp này
 
 
-def newly_full(s):
-    told = set(s.get("told") or [])
-    return [x for x in (s.get("attach") or {}).get("đủ", []) if x["n"] not in told]
+def newly_done(s):
+    told = set(s.get("told_done") or [])
+    return [x for x in s.get("done_lessons") or [] if x["n"] not in told]
 
 
-def full_lessons(s):
-    full = (s.get("attach") or {}).get("đủ")
-    if full is None:
-        return []
-    lines = [f"Bài hoàn chỉnh (đủ 6 ảnh và 6 audio): {len(full)}/{LESSONS}."]
-    new = newly_full(s)
+def lesson_lines(s):
+    """Bài hoàn chỉnh theo thầy (05/12/2026): đủ hết, gồm cả video nhà Rosie và sách lật. Đủ ảnh và tiếng chỉ là một phần."""
+    done = s.get("done_lessons", [])
+    if done is None:
+        lines = ["Bài hoàn chỉnh: chưa đọc được."]
+    else:
+        lines = [f"Bài hoàn chỉnh (đủ nội dung, ảnh, tiếng, video nhà Rosie, sách lật): {len(done)}/{LESSONS}."]
+    media = (s.get("attach") or {}).get("đủ")
+    if media is not None:
+        lines.append(f"Riêng phần ảnh và tiếng: {len(media)}/{LESSONS} bài đã đủ 6 ảnh và 6 tiếng.")
+    new = newly_done(s)
     if new:
-        lines += ["", f"Mới xong từ thư trước ({len(new)} bài):"]
+        lines += ["", f"Mới hoàn chỉnh từ thư trước ({len(new)} bài):"]
         lines += [f"{x['title']}\n{LINK}{x['id']}" for x in new[:LINKED]]
         if new[LINKED:]:
             lines.append("và thêm bài " + ", ".join(str(x["n"]) for x in new[LINKED:]))
@@ -49,7 +56,7 @@ def compose(s):
         if a["lỗi"]:
             alarm = True
             lines.append(f"{a['lỗi']} bài gắn bị lỗi ở lượt gần nhất (docker logs idiom-attach).")
-    lines += full_lessons(s)
+    lines += lesson_lines(s)
     g = s.get("generated")
     lines.append("Ảnh đã sinh: chưa đọc được." if g is None else f"Ảnh đã sinh (kể cả ảnh đang chờ gắn): {g}/{TOTAL}.")
     if s.get("disk_free_gb") is not None:
@@ -60,7 +67,7 @@ def compose(s):
         lines.append(f"Bộ gắn media đã {s['stale_hours']} giờ không chạy xong lượt nào.")
     if s.get("notes"):
         lines += ["", s["notes"].strip()]
-    new = newly_full(s)
+    new = newly_done(s)
     subject = f"[Limio] English Idioms: " + (f"thêm {len(new)} bài hoàn chỉnh, {s['now']}" if new else f"tiến độ {s['now']}")
     if finished(s):
         subject, lines = f"[Limio] English Idioms: đã hoàn thành ({s['now']})", lines + ["Khoá đã hoàn thành, thư báo dừng từ đây."]
@@ -104,7 +111,8 @@ def collect(auto, media):
         notes = ""
     done = attach is not None and attach["ảnh"] >= TOTAL and attach["audio"] >= TOTAL
     last = read(os.path.join(auto, "report-last.json")) or {}  # thư gửi được gần nhất: bài nào đã báo
-    return {"told": last.get("told", []), "now": time.strftime("%H:%M %d/%m", time.gmtime(now + 7 * 3600)), "swapped": None if state is None else "swap" in state, "attach": attach,
+    listed = os.path.join(auto, DONE)
+    return {"done_lessons": read(listed) if os.path.exists(listed) else [], "told_done": last.get("told_done", []), "now": time.strftime("%H:%M %d/%m", time.gmtime(now + 7 * 3600)), "swapped": None if state is None else "swap" in state, "attach": attach,
             "stale_hours": 0 if attach is None or done else int((now - attach["updated"]) // 3600), "generated": generated(media),
             "notes": notes, "complete": os.path.exists(os.path.join(auto, "course-complete")), "disk_free_gb": shutil.disk_usage(media).free // 10**9}
 
@@ -113,8 +121,8 @@ def main():
     auto, media, out = sys.argv[1:4]
     stats = collect(auto, media)
     subject, text = compose(stats)
-    told = sorted(set(stats["told"]) | {x["n"] for x in newly_full(stats)})
-    json.dump({"subject": subject, "text": text, "finished": finished(stats), "told": told}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
+    told = sorted(set(stats["told_done"]) | {x["n"] for x in newly_done(stats)})
+    json.dump({"subject": subject, "text": text, "finished": finished(stats), "told_done": told}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
     print(subject, text, sep="\n")
 
 

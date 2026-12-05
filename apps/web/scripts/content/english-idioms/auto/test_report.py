@@ -1,7 +1,10 @@
 """python3 -m unittest test_report"""
+import json
+import os
+import tempfile
 import unittest
 
-from report import compose, finished
+from report import collect, compose, finished
 
 BASE = {"now": "10:00 05/12", "swapped": True, "attach": {"ảnh": 700, "audio": 990, "lỗi": 0}, "generated": 640, "stale_hours": 0, "disk_free_gb": 69, "notes": "", "complete": False}
 
@@ -37,21 +40,45 @@ class ReportTest(unittest.TestCase):
         self.assertFalse(finished(dict(full, attach={"ảnh": 995, "audio": 996, "lỗi": 0})))
         self.assertFalse(finished(dict(full, attach=None)))
 
+    def test_lessons_with_only_pictures_and_sound_are_never_called_complete(self):
+        media = [{"n": n, "id": f"id{n}", "title": f"Lesson {n} · T{n}"} for n in range(1, 6)]
+        subject, text = compose(dict(BASE, attach={**BASE["attach"], "đủ": media}, done_lessons=[]))
+        self.assertIn("Bài hoàn chỉnh (đủ nội dung, ảnh, tiếng, video nhà Rosie, sách lật): 0/166.", text)
+        self.assertIn("Riêng phần ảnh và tiếng: 5/166 bài đã đủ 6 ảnh và 6 tiếng.", text)
+        self.assertNotIn("lessons/id", text)
+        self.assertNotIn("hoàn chỉnh", subject)
+
     def test_newly_completed_lessons_are_announced_once_with_links(self):
-        full = [{"n": n, "id": f"id{n}", "title": f"Lesson {n} · T{n}"} for n in range(1, 14)]
-        subject, text = compose(dict(BASE, attach={**BASE["attach"], "đủ": full}, told=[1]))
+        done = [{"n": n, "id": f"id{n}", "title": f"Lesson {n} · T{n}"} for n in range(1, 14)]
+        subject, text = compose(dict(BASE, done_lessons=done, told_done=[1]))
         self.assertIn("thêm 12 bài hoàn chỉnh", subject)
-        self.assertIn("13/166", text)
+        self.assertIn("sách lật): 13/166.", text)
         self.assertIn("Lesson 2 · T2\nhttps://limio.vn/learn/english-idioms/lessons/id2", text)
         self.assertNotIn("lessons/id1\n", text)
         self.assertNotIn("lessons/id13", text)
         self.assertIn("và thêm bài 12, 13", text)
-        subject, text = compose(dict(BASE, attach={**BASE["attach"], "đủ": full}, told=list(range(1, 14))))
+        subject, text = compose(dict(BASE, done_lessons=done, told_done=list(range(1, 14))))
         self.assertIn("tiến độ", subject)
         self.assertNotIn("Mới xong", text)
 
-    def test_an_old_summary_without_the_list_says_nothing_about_full_lessons(self):
-        self.assertNotIn("hoàn chỉnh", compose(BASE)[1])
+    def test_an_unreadable_list_of_complete_lessons_is_not_counted_as_zero(self):
+        _, text = compose(dict(BASE, done_lessons=None))
+        self.assertIn("Bài hoàn chỉnh: chưa đọc được.", text)
+
+    def test_the_list_of_complete_lessons_comes_from_its_own_file_and_what_was_mailed_before(self):
+        one = {"n": 1, "id": "a", "title": "Lesson 1 · A"}
+        with tempfile.TemporaryDirectory() as root:
+            auto, media = os.path.join(root, "auto"), os.path.join(root, "media")
+            os.makedirs(auto), os.makedirs(media)
+            put = lambda name, text: open(os.path.join(auto, name), "w", encoding="utf-8").write(text)
+            stats = collect(auto, media)
+            self.assertEqual((stats["done_lessons"], stats["told_done"]), ([], []))
+            put("bai-hoan-chinh.json", json.dumps([one]))
+            put("report-last.json", json.dumps({"told": [52], "told_done": [1]}))
+            stats = collect(auto, media)
+            self.assertEqual((stats["done_lessons"], stats["told_done"]), ([one], [1]))
+            put("bai-hoan-chinh.json", "[{")
+            self.assertIsNone(collect(auto, media)["done_lessons"])
 
 
 if __name__ == "__main__":
