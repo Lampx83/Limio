@@ -6,7 +6,6 @@ Tên bài không được trùng nhau và không được trùng tên chủ đ�
 """
 import json
 import os
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -20,12 +19,9 @@ if "QWEN_BASE" not in os.environ:
 from families import FAMILIES  # noqa: E402
 from pack import metrics, pack  # noqa: E402
 from qwenlib import ask_json  # noqa: E402
+from title_rules import overused, title_case, title_ok  # noqa: E402
 
 SEED = 20261205
-
-
-def plain(title):
-    return re.sub(r"[^a-z]+", " ", title.lower()).strip()
 
 
 def main():
@@ -34,31 +30,44 @@ def main():
     for i in items:
         i.update(labels[i["id"]])
     lessons = pack(items, seed=SEED)
-    banned = {plain(t) for t in json.loads((HERE / "banned_titles.json").read_text())}
+    banned = json.loads((HERE / "banned_titles.json").read_text())
     by = {i["id"]: i for i in items}
     path = HERE / "titles.json"
     titles = json.loads(path.read_text()) if path.exists() else {}
+    missing = []
     for n, lesson in enumerate(lessons, 1):
         key = ",".join(lesson["ids"])
-        used = banned | {plain(t) for t in titles.values()}
         if key in titles:
             continue
-        for _ in range(5):
-            prompt = ("Write one short English lesson title (3 to 6 words, plain and vivid, no colon, no quotes) for a lesson with these six idioms.\n"
+        refused = []
+        for attempt in range(12):
+            used = list(titles.values())
+            openings = {w for w in (t.split()[0] for t in used) if sum(t.split()[0] == w for t in used) >= 3}
+            avoid = overused(used)
+            prompt = ("Write a title (2 to 5 words) for a chapter of a story book for English learners. "
+                      "The chapter teaches the six idioms below. The title names one real-life moment or feeling where people would say them, "
+                      "in plain everyday English. Do not string together the pictures inside the idioms. "
+                      "Never use the words idiom, lesson, phrase, master, managing, navigating, fixing, guide or daily. "
+                      "No numbers, no commas, no colon, no quotes.\n"
                       f"Main situation: {FAMILIES[lesson['family']]}.\n"
                       + "\n".join(f'- {by[i]["i"]}: {by[i]["m"]}' for i in lesson["ids"])
-                      + "\nDo not use any of these titles: " + "; ".join(sorted(used)[-80:])
+                      + ("\nDo not start with: " + ", ".join(sorted(openings)) if openings else "")
+                      + ("\nWords already used too often, do not use them: " + ", ".join(avoid) if avoid else "")
+                      + ("\nAlready taken or refused: " + "; ".join(refused[-8:] + used[-40:]) if used or refused else "")
                       + '\nReply with JSON only: {"title": "..."}')
-            title = str(ask_json(prompt, temperature=0.8, max_tokens=4000).get("title", "")).strip().strip('."')
-            if 2 <= len(title.split()) <= 7 and plain(title) not in used:
+            title = str(ask_json(prompt, temperature=0.8 + attempt * 0.04, max_tokens=4000).get("title", "")).strip().strip('."')
+            if title_ok(title, used, banned, idioms=[by[i]["i"] for i in lesson["ids"]]):
                 titles[key] = title
                 break
+            refused.append(title)
         else:
-            titles[key] = f"{FAMILIES[lesson['family']].split(',')[0].capitalize()} {n}"
+            missing.append(n)
         path.write_text(json.dumps(titles, indent=1))
         if n % 20 == 0:
             print(f"{n}/{len(lessons)}", flush=True)
-    out = [{"n": n, "title": titles[",".join(l["ids"])], "family": l["family"],
+    if missing:
+        sys.exit(f"Traceback: còn bài chưa có tên đạt: {missing}")
+    out = [{"n": n, "title": title_case(titles[",".join(l["ids"])]), "family": l["family"],
             "idioms": [{k: by[i][k] for k in ("id", "i", "m", "qq", "level")} for i in l["ids"]]} for n, l in enumerate(lessons, 1)]
     report = metrics(lessons, items)
     (HERE / "syllabus.json").write_text(json.dumps({"seed": SEED, "metrics": report, "lessons": out}, ensure_ascii=False, indent=1))
