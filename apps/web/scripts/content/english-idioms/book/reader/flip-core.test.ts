@@ -73,6 +73,8 @@ describe("toán lật trang của sách lật", () => {
     expect(core.sameWord(" Cookie. ", "cookie")).toBe(true);
     expect(core.sameWord("cookies", "cookie")).toBe(false);
     expect(core.sameWord("", "eye")).toBe(false);
+    // bàn phím điện thoại gõ nháy cong
+    expect(core.sameWord("one’s", "one's")).toBe(true);
   });
 
   it("chụm hai ngón: điểm nằm giữa hai ngón đứng yên khi phóng", () => {

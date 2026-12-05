@@ -174,10 +174,9 @@
   /* ───── vùng bấm trên trang ───── */
   const OPEN = '<svg viewBox="0 0 24 24"><path d="M8 5h11v11h-2.600V9.400L6.800 19 5 17.200 14.600 7.600H8z"/></svg>';
   const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
-  function filmName(id) {
-    if (id === "intro") return "Intro film: four idioms";
-    return BOOK.idioms[["bai001a", "bai001b", "bai001c", "bai001d"].indexOf(id)]?.name ?? "Film";
-  }
+  const filmName = (id) => BOOK.films?.[id] ?? "Film";
+  /** Phim được đưa vào sách dần: tệp chưa có thì nói rõ, tải lại trang sau là thấy. */
+  const pending = () => el("p", { className: "pending", textContent: "This film is still being made. Please come back soon." });
   const AGAIN = '<svg viewBox="0 0 24 24"><path d="M12 5V1.800L6.800 6.500 12 11V8a5 5 0 1 1-5 5H4a8 8 0 1 0 8-8z"/></svg>';
 
   /* ───── phim lọt trong khung tranh ───── */
@@ -207,6 +206,7 @@
       seek.style.setProperty("--done", `${done * 100}%`);
     };
     const play = () => video.play()?.catch(() => dress("paused"));
+    video.addEventListener("error", () => { node.classList.add("lit"); tap.replaceWith(pending()); video.hidden = true; seek.hidden = true; });
     video.addEventListener("loadeddata", () => node.classList.add("lit"));
     video.addEventListener("playing", () => dress("playing"));
     video.addEventListener("pause", () => dress(video.ended ? "ended" : "paused"));
@@ -267,6 +267,7 @@
   function openFilm(id) {
     const video = el("video", { src: asset(`videos/${id}.mp4`), poster: asset(`posters/${id}.jpg`), controls: true, autoplay: true, playsInline: true });
     video.setAttribute("aria-label", filmName(id));
+    video.addEventListener("error", () => video.replaceWith(pending()));
     openSheet(filmName(id), el("div", { className: "marquee" }, video));
     $("sheet").classList.add("cinema");
     video.play()?.catch(() => {});
@@ -728,7 +729,7 @@
   function openQuiz() {
     const quiz = BOOK.quiz;
     const steps = [matchStep, ...quiz.situations.map((s) => (n) => choiceStep("Which idiom fits best?", s.answer, n, el("p", { textContent: s.text })))];
-    steps.push(...quiz.pictures.map((p) => (n) => choiceStep("Name the picture", p.answer, n, el("img", { src: asset(`art/${p.answer + 1}.webp`), alt: "Picture clue" }))));
+    steps.push(...quiz.judgements.map((j) => (n) => judgeStep(j, n)));
     steps.push(...quiz.fills.map((f) => (n) => fillStep(f, n)));
     let at = 0, score = 0;
     const show = () => {
@@ -739,7 +740,7 @@
           el("h3", { textContent: score === steps.length ? "All correct" : "Your score" }),
           el("p", { className: "score", textContent: `${score} / ${steps.length}` }),
           el("p", { textContent: "Come back tomorrow and in a week, and try to recall each answer before you check it." }),
-          el("p", { className: "note" }, "This practice stays inside the book. To keep your results, ", el("a", { href: "https://limio.vn/q/ei1q", target: "_blank", rel: "noopener", textContent: "take the quiz on limio.vn" }), "."),
+          el("p", { className: "note" }, "This practice stays inside the book. To keep your results, ", el("a", { href: BOOK.quizLink, target: "_blank", rel: "noopener", textContent: "take the quiz on limio.vn" }), "."),
           el("div", { className: "actions" }, again));
         return openSheet("Practice quiz", card);
       }
@@ -776,6 +777,22 @@
       });
       return card;
     }
+    function judgeStep(item, number) {
+      const options = el("div", { className: "options" });
+      const { card, answered } = shell("Is the idiom used correctly?", number, el("p", { textContent: item.text }), options);
+      const answer = item.correct ? 0 : 1;
+      ["Right", "Wrong"].forEach((label, i) => {
+        const option = button(label, "opt");
+        option.addEventListener("click", () => {
+          [...options.children].forEach((o) => (o.disabled = true));
+          options.children[answer].classList.add("right");
+          if (i !== answer) option.classList.add("wrong");
+          answered(i === answer, meaningOf(item.idiom));
+        });
+        options.append(option);
+      });
+      return card;
+    }
     function fillStep(fill, number) {
       const input = el("input", { id: `fill-${number}`, autocomplete: "off", spellcheck: false });
       input.setAttribute("aria-label", "Missing word");
@@ -786,7 +803,7 @@
       const run = () => {
         if (check.disabled || !input.value.trim()) return;
         check.disabled = input.disabled = true;
-        const right = core.sameWord(input.value, fill.answer);
+        const right = [fill.answer, ...(fill.accept ?? [])].some((word) => core.sameWord(input.value, word));
         answered(right, `${fill.stem.replace("____", fill.answer)}`);
       };
       check.addEventListener("click", run);

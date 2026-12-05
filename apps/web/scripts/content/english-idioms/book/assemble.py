@@ -2,7 +2,8 @@
 
     python3 assemble.py <thư mục dựng đã in> <thư mục video> <thư mục ra (mới)>
 
-Thư mục video: intro.mp4, bai001a…d.mp4 và ảnh bìa cùng tên .jpg (phụ đề đã in sẵn trong phim). Ra index.html (nội dung trang, để đăng làm artifact),
+Phim của sách khai ở quiz.json (films). Thư mục video chứa <mã>.mp4 và <mã>.jpg (phụ đề đã in sẵn trong phim); phim nào
+chưa có thì sách vẫn ráp, ảnh chờ lấy khung hình assets/phim-<mã>.jpg, sách lật báo phim đang làm. Ra index.html (nội dung trang, để đăng làm artifact),
 xem.html (bọc sẵn doctype để mở trực tiếp), pages/, art/, videos/, posters/. Mọi đường dẫn tương đối, không gọi máy chủ nào
 ngoài phông Google.
 """
@@ -14,7 +15,6 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent / "reader"
-FILMS = ["intro", "bai001a", "bai001b", "bai001c", "bai001d"]
 
 
 def edition(out):
@@ -30,15 +30,14 @@ def main(build, films, out):
     build, films, out = Path(build), Path(films), Path(out)
     book = json.loads((build / "book.json").read_text())
     quiz = json.loads((build / "quiz.json").read_text())
-    missing = [str(films / f"{f}{ext}") for f in FILMS for ext in (".mp4", ".jpg") if not (films / f"{f}{ext}").is_file()]
+    posters = {f: next((p for p in (films / f"{f}.jpg", build / "assets" / f"phim-{f}.jpg") if p.is_file()), None) for f in quiz["films"]}
+    missing = [f for f, poster in posters.items() if poster is None]
     if missing:
-        sys.exit(f"thiếu: {missing}")
+        sys.exit(f"thiếu ảnh chờ của phim: {missing}")
     for name in ("pages", "art", "videos", "posters"):
         (out / name).mkdir(parents=True, exist_ok=True)
     for page in book["pages"]:
         shutil.copy(build / "pages" / f"{page['n']:02d}.jpg", out / "pages")
-    for n in range(1, 5):
-        shutil.copy(build / "assets" / f"{n}.webp", out / "art")
     # bản đọc chữ lớn: ảnh nào được nhắc thì chép theo, đổi đường dẫn sang art/
     reading = json.loads((build / "read.json").read_text())
     assert len(reading) == len(book["pages"]), "read.json không khớp số trang"
@@ -47,9 +46,10 @@ def main(build, films, out):
         for name in re.findall(r'src="assets/([^"]+)"', text):
             shutil.copy(build / "assets" / name, out / "art")
         page["read"] = text.replace('src="assets/', 'src="art/')
-    for f in FILMS:
-        shutil.copy(films / f"{f}.mp4", out / "videos")
-        shutil.copy(films / f"{f}.jpg", out / "posters")
+    for f, poster in posters.items():
+        if (films / f"{f}.mp4").is_file():
+            shutil.copy(films / f"{f}.mp4", out / "videos")
+        shutil.copy(poster, out / "posters" / f"{f}.jpg")
 
     def data(v):
         stamped = lambda text: re.sub(r'src="(art/[^"]+)"', rf'src="\1?v={v}"', text) if v else text

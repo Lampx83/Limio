@@ -53,3 +53,15 @@ export function pictureIntoPlayer(html: string, n: number, url: string): { html:
 export function introVideo(x: { url: string; track: string; poster: string; seconds: number }, count = 4) {
   return { url: x.url, title: `Intro video: ${WORDS[count]} idioms`, posterUrl: x.poster, transcriptUrl: x.track, captionLang: "en", durationSec: Math.round(x.seconds) };
 }
+
+/** Bài nào đã có sách lật (/read/english-idioms). */
+const BOOK_LESSONS = new Set([501]);
+
+/** Tệp trong sách lật ứng với bộ video của bài: [đường dẫn trong sách, tệp trong thư mục tải về]. */
+export function bookFiles(spec: { lesson: number; intro: { mp4: string; jpg: string }; films: { key: string; mp4: string; jpg: string }[] }): [string, string][] {
+  if (!BOOK_LESSONS.has(spec.lesson)) return [];
+  return [{ key: `intro${spec.lesson}`, ...spec.intro }, ...spec.films].flatMap((f): [string, string][] => [
+    [`videos/${f.key}.mp4`, f.mp4],
+    [`posters/${f.key}.jpg`, f.jpg],
+  ]);
+}

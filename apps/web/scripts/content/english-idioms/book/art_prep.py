@@ -1,8 +1,9 @@
 """Chuẩn bị tranh cho sách: tranh thành webp, tranh đầu trang được kéo nền giấy về trắng và làm mờ mép.
 
     python3 art_prep.py <thư mục PNG của art.py> <thư mục ảnh của sách> [thư mục tranh mực của khoá]
+    python3 art_prep.py --ink <thư mục ảnh của sách>      chỉ làm ink-N.webp từ tranh của bài
 
-Tranh đầu trang (ngang) và bốn tranh mực của bài (1…4.webp → ink-N.webp) in kiểu nhân màu lên giấy kem của sách:
+Tranh đầu trang (ngang) và các tranh mực của bài (1…6.webp → ink-N.webp) in kiểu nhân màu lên giấy kem của sách:
 nền giấy trong tranh phải thành trắng thì mới không lộ hình chữ nhật. Tranh nguyên trang (dọc) và tranh bìa giữ nguyên.
 Tranh đầu trang chưa được vẽ riêng thì lấy tranh mực cùng phong cách của khoá (COURSE, mã l<bài>-<thành ngữ>).
 """
@@ -55,9 +56,18 @@ def main(src, assets, course=None):
     missing = sorted(set(COURSE) - set(drawn))
     if missing:
         sys.exit(f"thiếu tranh đầu trang: {missing}")
-    for n in range(1, 5):
-        paper_white(Image.open(assets / f"{n}.webp")).save(assets / f"ink-{n}.webp", quality=90, method=6)
+    ink(assets)
+
+
+def ink(assets):
+    assets = Path(assets)
+    for path in sorted(assets.glob("[1-9].webp")):
+        paper_white(Image.open(path)).save(assets / f"ink-{path.stem}.webp", quality=90, method=6)
+        print("ink", path.name)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    if sys.argv[1:2] == ["--ink"]:
+        ink(sys.argv[2])
+    else:
+        main(*sys.argv[1:4])
