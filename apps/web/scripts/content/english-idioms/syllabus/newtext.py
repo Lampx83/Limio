@@ -9,9 +9,12 @@ import json
 import os
 import subprocess
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+WORKERS = 8
 sys.path[:0] = [str(HERE), str(HERE.parent / "qwen")]
 if "QWEN_BASE" not in os.environ:
     ip = subprocess.run(["docker", "inspect", "vllm-qwen35", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}"],
@@ -72,30 +75,32 @@ def main():
     done = json.loads(path.read_text()) if path.exists() else {"idioms": {}, "lessons": {}, "modules": {}}
     failed = []
 
+    lock = threading.Lock()
+
     def save():
         path.write_text(json.dumps(done, ensure_ascii=False, indent=1))
 
-    for key in missing:
-        if key not in done["idioms"]:
-            item = pool[key]
-            got = ask(lambda why: idiom_prompt(item, why), lambda g: idiom_problems(item["i"], g))
+    def fill(kind, key, prompt_of, problems, label):
+        got = ask(prompt_of, problems)
+        with lock:
             if got:
-                done["idioms"][key] = got
+                done[kind][key] = got
                 save()
+                if kind == "lessons" and len(done[kind]) % 20 == 0:
+                    print(f"bài {len(done[kind])}/{len(lessons)}", flush=True)
             else:
-                failed.append(key)
-    print(f"cụm mới: {len(done['idioms'])}/{len(missing)}", flush=True)
-    for lesson in lessons:
-        n = str(lesson["n"])
-        if n not in done["lessons"]:
-            got = ask(lambda why: lesson_prompt(lesson, why), lesson_problems)
-            if got:
-                done["lessons"][n] = got
-                save()
-            else:
-                failed.append(f"bài {n}")
-        if lesson["n"] % 20 == 0:
-            print(f"bài {lesson['n']}/{len(lessons)}", flush=True)
+                failed.append(label)
+
+    with ThreadPoolExecutor(WORKERS) as pool_:
+        jobs = [pool_.submit(fill, "idioms", key, (lambda item: lambda why: idiom_prompt(item, why))(pool[key]),
+                             (lambda item: lambda g: idiom_problems(item["i"], g))(pool[key]), key)
+                for key in missing if key not in done["idioms"]]
+        jobs += [pool_.submit(fill, "lessons", str(lesson["n"]), (lambda it: lambda why: lesson_prompt(it, why))(lesson),
+                              lesson_problems, f"bài {lesson['n']}")
+                 for lesson in lessons if str(lesson["n"]) not in done["lessons"]]
+        for job in jobs:
+            job.result()
+    print(f"cụm mới: {len(done['idioms'])}/{len(missing)}, bài {len(done['lessons'])}/{len(lessons)}", flush=True)
     for c, group in enumerate(parts(lessons), 1):
         if str(c) in done["modules"]:
             continue
