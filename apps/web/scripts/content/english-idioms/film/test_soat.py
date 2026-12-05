@@ -1,4 +1,5 @@
 """Chạy: python3 -m unittest test_soat (trong thư mục film). Soát khung, clip và quyết định sinh lại; không gọi mạng."""
+import os
 import unittest
 
 import soat
@@ -39,6 +40,27 @@ class JudgeTest(unittest.TestCase):
     def test_every_frame_of_lessons_2_and_3_has_an_expected_cast(self):
         keys = {f"{film}-{part}" for film in LESSON_FILMS if film[:6] in ("bai002", "bai003") for part in FRAMES}
         self.assertEqual(keys - set(soat.EXPECT), set())
+
+
+class ClipTest(unittest.TestCase):
+    """05/12: LTX vẽ phụ đề sai chính tả ở dải đáy của nhiều clip, nhưng khuôn video cắt dải đó đi nên không được tính là hỏng."""
+
+    def test_captions_are_looked_for_only_in_the_part_of_the_clip_the_film_shows(self):
+        seen_crops = []
+        kept = soat._jpeg, soat.look, soat.listen
+        soat._jpeg = lambda path, at=None, crop=False: seen_crops.append(crop) or b""
+        soat.look = lambda jpeg: {"text": False}
+        soat.listen = lambda key: {"ok": True, "heard": ""}
+        try:
+            self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
+        finally:
+            soat._jpeg, soat.look, soat.listen = kept
+        self.assertEqual(seen_crops, [True, True, True])
+
+    def test_crop_is_the_one_the_film_template_uses(self):
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "phim.py")
+        if not os.path.exists(path): self.skipTest("khuôn nằm ở thư mục khác trên máy dựng")
+        with open(path, encoding="utf-8") as f: self.assertIn(soat.CROP.replace("scale=1920:-2,", ""), f.read())
 
 
 class VerdictTest(unittest.TestCase):

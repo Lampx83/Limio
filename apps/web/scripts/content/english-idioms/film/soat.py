@@ -10,6 +10,7 @@ import base64, json, os, subprocess, urllib.request
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
 
 
 def _e(people, animals=0, digits=None):
@@ -126,9 +127,10 @@ def ready(lesson, state, md5):
 
 
 # ---- gọi máy soát trên 232 ----
-def _jpeg(path, at=None):
+def _jpeg(path, at=None, crop=False):
     seek = ["-ss", str(at)] if at is not None else []
-    return subprocess.run(["ffmpeg", "-v", "error", *seek, "-i", path, "-vf", "scale=1024:-2", "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-"],
+    view = (CROP + "," if crop else "") + "scale=1024:-2"
+    return subprocess.run(["ffmpeg", "-v", "error", *seek, "-i", path, "-vf", view, "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-"],
                           capture_output=True, check=True, timeout=120).stdout
 
 
@@ -164,5 +166,5 @@ def inspect(key, path):
         return judge(EXPECT[key], seen) if key in EXPECT else (["có chữ vẽ vào hình"] if seen.get("text") else [])
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
-    if any(look(_jpeg(path, at)).get("text") for at in (2, 4.5, 7)): problems.append("có chữ vẽ vào hình")
+    if any(look(_jpeg(path, at, crop=True)).get("text") for at in (2, 4.5, 7)): problems.append("có chữ vẽ vào hình")
     return problems
