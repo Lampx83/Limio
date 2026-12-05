@@ -14,11 +14,12 @@ const FACES = ["rosie", "arthur", "claire", "ben", "leo", "harper", "pike", "bis
  * Mỗi thành ngữ một màu chương và một hoạ tiết. Có chuyện nguồn gốc thì trang đứng trước câu chuyện là trang trích dẫn,
  * câu trích chép nguyên văn từ chính câu chuyện.
  */
-type Chapter = { accent: string; motif: MotifName; quote?: string; cite?: string };
+/** `lookup`: trang từ điển đọc thêm (đã mở thử) cho thành ngữ chưa có chuyện nguồn gốc. */
+type Chapter = { accent: string; motif: MotifName; quote?: string; cite?: string; lookup?: { label: string; url: string } };
 const CHAPTERS: Record<string, Chapter> = {
-  "make an appearance": { accent: "#93292f", motif: "curtain" },
+  "make an appearance": { accent: "#93292f", motif: "curtain", lookup: { label: "Wiktionary: make an appearance", url: "https://en.wiktionary.org/wiki/make_an_appearance" } },
   "spread like wildfire": { accent: "#9c440e", motif: "flame", quote: "Whose words like wildfire burnt the shining glory", cite: "William Shakespeare, The Rape of Lucrece, as quoted by World Wide Words" },
-  "keep one's ears open": { accent: "#34436f", motif: "ear" },
+  "keep one's ears open": { accent: "#34436f", motif: "ear", lookup: { label: "Wiktionary: keep one’s ears open", url: "https://en.wiktionary.org/wiki/keep_one%27s_ears_open" } },
   "lend an ear": { accent: "#8e3a62", motif: "heart", quote: "Friends, Romans, Countrymen, lend me your ears", cite: "Mark Antony in Shakespeare’s Julius Caesar, as quoted by Wiktionary" },
   "beat around the bush": { accent: "#3f6b3a", motif: "bush", quote: "Some bete the bussh and some the byrdes take.", cite: "Generydes, a poem of about 1440, as quoted by The Phrase Finder" },
   "spill the tea": { accent: "#86640b", motif: "teacup", quote: "the exact origins of tea as gossip are murky", cite: "Dave Wilton, Wordorigins.org, 2026" },
@@ -196,7 +197,7 @@ function imprintPage(book: Book, sources: string): Page {
     folio: false,
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
       <div class="notes"><p><em>English Idioms: Learn them with Rosie’s family.</em><br>${lessonName(book)} edition, December 2026.<br>Published by Limio, limio.vn.</p>
-      <p>The films and drawings in this book were made with AI image and video tools and chosen by Limio. The sources for the stories are listed on pages ${sources}.</p>
+      <p>Where to read more about each idiom, and where the stories come from: on page ${sources}.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
   };
 }
@@ -207,7 +208,7 @@ function contentsPage(book: Book): Page {
     ...["Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well"].map((t) => entry(t)),
     entry(`${lessonName(book)}: ${book.topic}`, book.topic, "lesson"),
     ...book.lesson.idioms.map((i) => entry(i.name, i.name, "sub")),
-    ...["Quick review", "Practice", "Your sentences", "Come back after a day", "Heard in the wild", "Where the stories come from"].map((t) => entry(t)),
+    ...["Quick review", "Practice", "Your sentences", "Come back after a day", "Heard in the wild", "Where to read more"].map((t) => entry(t)),
   ];
   return {
     cls: "contents-page",
@@ -349,7 +350,7 @@ function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr): Page[] {
       head,
       accent,
       body: `<div class="story"><h3>The story behind it</h3><p class="story-title">${esc(origin.title.replace(/^Origin:\s*/i, "").replace(/^./, (c) => c.toUpperCase()))}</p>${fleuron(motif)}${origin.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
-        <p class="fine story-sources">Sources: ${origin.sources.map((s) => esc(s.label)).join("; ")}. Links on page ${pageOf(`src:${idiom.name}`)}.</p>
+        <p class="fine story-sources">Sources: ${origin.sources.map((s) => esc(s.label)).join("; ")}. Read more on page ${pageOf("sources")}.</p>
         ${fleuron(motif, "end-motif")}`,
     },
   ];
@@ -456,30 +457,29 @@ function heardPage(book: Book): Page {
 
 /** Nguồn trải trên hai trang đối nhau (thầy, 05/12): một trang không quá bốn mã, mỗi mã một khối riêng cách xa nhau,
  * để quét bằng điện thoại không nhầm sang mã bên cạnh. Trang phải đồng thời khép cuốn sách. */
+/** Một trang sáu mã, mỗi thành ngữ đúng một link (thầy 05/12 tối); trang đối diện khép sách. */
 function sourcePages(book: Book, qr: Qr): Page[] {
-  const told = book.lesson.idioms.filter((i) => i.origin);
-  const count = (list: Idiom[]) => list.reduce((sum, i) => sum + i.origin!.sources.length, 0);
-  let cut = 0;
-  while (cut < told.length && count(told.slice(0, cut + 1)) <= 4) cut++;
-  const [left, right] = [told.slice(0, cut), told.slice(cut)];
-  if (count(right) > 4) throw new Error("nguồn không vừa hai trang, mỗi trang bốn mã");
-  const source = (s: { label: string; url: string }) =>
-    `<a class="source" href="${esc(s.url)}" target="_blank" rel="noopener" data-link="${esc(s.url)}"><span class="qr-code">${qr(s.url)}<span class="qr-play">${OPEN_ICON}<b>Open</b></span></span><span class="source-text"><b>${esc(s.label)}</b><span>${esc(s.url)}</span></span></a>`;
-  const columns = (list: Idiom[]) => `<div class="sources">${list.map((i) => `<div><h3>${i.name}</h3>${i.origin!.sources.map(source).join("")}</div>`).join("")}</div>`;
-  const marks = (list: Idiom[]) => list.map((i) => `src:${i.name}`);
+  const linkFor = (idiom: Idiom) => {
+    const link = idiom.origin?.sources[0] ?? chapterOf(idiom.name).lookup;
+    if (!link) throw new Error(`«${idiom.name}» chưa có link đọc thêm`);
+    return link;
+  };
+  const cell = (idiom: Idiom) => {
+    const s = linkFor(idiom);
+    return `<div class="source-cell"><h3>${idiom.name}</h3><a class="source" href="${esc(s.url)}" target="_blank" rel="noopener" data-link="${esc(s.url)}"><span class="qr-code">${qr(s.url)}<span class="qr-play">${OPEN_ICON}<b>Open</b></span></span><span class="source-text"><b>${esc(s.label)}</b></span></a></div>`;
+  };
   return [
     {
       cls: "dense sources-page",
       head: lessonName(book),
-      title: "Where the stories come from",
-      marks: ["Where the stories come from", "sources-first", ...marks(left)],
-      body: `${headpiece("art-magnifier.webp", "low")}<h2>Where the stories come from</h2>${columns(left)}`,
+      title: "Where to read more",
+      marks: ["Where to read more", "sources"],
+      body: `<h2>Where to read more</h2>${fleuron("sprig")}<div class="sources">${book.lesson.idioms.map(cell).join("")}</div>`,
     },
     {
       cls: "dense sources-page sources-end",
       head: lessonName(book),
-      marks: ["sources-last", ...marks(right)],
-      body: `${columns(right)}<div class="the-end">${headpiece("art-slumber.webp")}<p class="end">The end of ${lessonName(book)}</p>
+      body: `<div class="the-end">${headpiece("art-slumber.webp")}<p class="end">The end of ${lessonName(book)}</p>
         <p>The whole course continues online at limio.vn.</p></div>`,
     },
   ];
@@ -501,7 +501,7 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
     cover(book),
     frontisPage(has),
     titlePage(book),
-    imprintPage(book, `${pageOf("sources-first")} and ${pageOf("sources-last")}`),
+    imprintPage(book, pageOf("sources")),
     contentsPage(book),
     guidePage(qr),
     whoPage(book),
