@@ -54,6 +54,15 @@ def idiom_problems(idiom, block):
     return out
 
 
+def tidy_lesson(text):
+    """Qwen hay viết hai ý tổng kết thành một đoạn: tách theo dấu hết câu, chỉ khi ra đúng hai câu."""
+    if isinstance(text, dict) and isinstance(text.get("summary"), str):
+        two = [s for s in re.split(r"(?<=[.!?])\s+", text["summary"].strip()) if s]
+        if len(two) == 2:
+            return {**text, "summary": two}
+    return text
+
+
 def lesson_problems(text):
     need = ("description", "summary", "speak", "sample")
     if any(not text.get(k) for k in need):

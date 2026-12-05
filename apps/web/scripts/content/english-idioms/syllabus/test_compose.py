@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from compose import compose, intro, new_block, reviewed, reword
+from compose import compose, intro, new_block, reviewed, reviewed_lessons, reword
 
 
 def block(i):
@@ -126,6 +126,36 @@ class ReviewedTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "moi-1"):
             reviewed({"moi-1": good}, {}, items, ["moi-1"])
         self.assertEqual(reviewed({"moi-1": good}, {"moi-1": {"gap": "tough ____"}}, items, ["moi-1"])["moi-1"]["gap"], "tough ____")
+
+
+class RewordDefinitionLineTest(unittest.TestCase):
+    def test_a_definition_line_worded_differently_from_the_quiz_meaning_is_still_replaced(self):
+        b = block(7)
+        b["html"] = '<p><strong>idiom 7</strong> — a fuller wording than the quiz uses.</p><p>keep me.</p>'
+        self.assertEqual(reword(b, "new sense.")["html"], '<p><strong>idiom 7</strong> — new sense.</p><p>keep me.</p>')
+        b["html"] = "<p>no definition line at all</p>"
+        with self.assertRaises(ValueError):
+            reword(b, "new sense")
+
+
+class OldPhrasingTest(unittest.TestCase):
+    def test_older_wordings_left_in_quiz_explanations_are_replaced_as_well(self):
+        b = block(3)
+        b["check"]["explanation"] = "Incorrect: it means an older wording, so no."
+        self.assertEqual(reword(b, "new sense", ["an older wording"])["check"]["explanation"], "Incorrect: it means new sense, so no.")
+
+
+class ReviewedLessonsTest(unittest.TestCase):
+    def test_hand_corrections_replace_whole_fields_and_a_lesson_still_breaking_a_rule_stops_the_run(self):
+        good = {"description": "These idioms help you talk about news that travels fast at school.", "summary": ["Rumours spread like wildfire in small towns.", "Some people prefer to beat around the bush."],
+                "speak": "Describe a time gossip spread fast in your life.", "sample": "The news spread like wildfire at school yesterday afternoon."}
+        fixed = reviewed_lessons({"1": good}, {"1": {"sample": "I heard it through the grapevine before the bell even rang."}})
+        self.assertEqual(fixed["1"]["sample"], "I heard it through the grapevine before the bell even rang.")
+        self.assertEqual(fixed["1"]["speak"], good["speak"])
+        with self.assertRaisesRegex(ValueError, "bài 1"):
+            reviewed_lessons({"1": good}, {"1": {"summary": ["one"]}})
+        with self.assertRaisesRegex(ValueError, "bài 2"):
+            reviewed_lessons({"1": good}, {"2": {"sample": "x"}})
 
 
 class IntroTest(unittest.TestCase):

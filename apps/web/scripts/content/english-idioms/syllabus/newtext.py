@@ -20,7 +20,7 @@ if "QWEN_BASE" not in os.environ:
     ip = subprocess.run(["docker", "inspect", "vllm-qwen35", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}"],
                         capture_output=True, text=True, check=True).stdout.split()[0]
     os.environ["QWEN_BASE"] = f"http://{ip}:8000/v1"
-from newtext_rules import idiom_problems, lesson_problems  # noqa: E402
+from newtext_rules import idiom_problems, lesson_problems, tidy_lesson  # noqa: E402
 from parts import parts  # noqa: E402
 from qwenlib import ask_json  # noqa: E402
 from title_rules import title_case, title_ok  # noqa: E402
@@ -46,17 +46,17 @@ def lesson_prompt(lesson, why):
             + "\n".join(f'- {i["i"]}: {i["m"]}' for i in lesson["idioms"])
             + f'\nLesson title: {lesson["title"]}\n'
             "Reply with JSON only: {\"description\": one sentence of 12-28 words saying what situations the six idioms help with (never say four), "
-            "\"summary\": [two sentences of 10-30 words each that connect or contrast some of these idioms], "
+            "\"summary\": a JSON array of two strings, [\"first sentence\", \"second sentence\"], each 10-30 words, that connect or contrast some of these idioms, "
             "\"speak\": a short speaking or writing task of 10-30 words that invites the learner to use two of these idioms about their own life, "
             "\"sample\": a natural answer of 15-45 words using those two idioms}"
             + (f"\nYour previous answer was rejected: {why}" if why else ""))
 
 
-def ask(prompt_of, problems, tries=8):
+def ask(prompt_of, problems, tries=8, tidy=lambda got: got):
     why = ""
     for attempt in range(tries):
         try:
-            got = ask_json(prompt_of(why), temperature=0.5 + attempt * 0.06, max_tokens=7000)
+            got = tidy(ask_json(prompt_of(why), temperature=0.5 + attempt * 0.06, max_tokens=7000))
         except RuntimeError as e:
             why = str(e)
             continue
@@ -81,7 +81,7 @@ def main():
         path.write_text(json.dumps(done, ensure_ascii=False, indent=1))
 
     def fill(kind, key, prompt_of, problems, label):
-        got = ask(prompt_of, problems)
+        got = ask(prompt_of, problems, tidy=tidy_lesson if kind == "lessons" else lambda g: g)
         with lock:
             if got:
                 done[kind][key] = got
@@ -105,11 +105,11 @@ def main():
         if str(c) in done["modules"]:
             continue
         used = list(done["modules"].values())
-        for attempt in range(12):
+        for attempt in range(24):
             got = ask_json("Name one part of a story book for English learners in 2 to 4 plain words, no commas, no numbers. "
                            "It contains these chapters: " + "; ".join(l["title"] for l in group)
                            + ("\nAlready used: " + "; ".join(used) if used else "") + '\nReply with JSON only: {"title": "..."}',
-                           temperature=0.7 + attempt * 0.05, max_tokens=4000)
+                           temperature=min(0.7 + attempt * 0.03, 1.2), max_tokens=4000)
             title = str(got.get("title", "")).strip().strip('."')
             if title_ok(title, used):
                 done["modules"][str(c)] = title_case(title)

@@ -1,7 +1,7 @@
 """Luật chữ mới cho đề cương 6 cụm: python3 -m unittest test_newtext_rules"""
 import unittest
 
-from newtext_rules import idiom_problems, lesson_problems
+from newtext_rules import idiom_problems, lesson_problems, tidy_lesson
 
 
 def good():
@@ -57,6 +57,17 @@ class LessonRulesTest(unittest.TestCase):
         self.assertTrue(lesson_problems({**ok, "summary": ["only one point here and nothing else"]}))
         self.assertTrue(lesson_problems({**ok, "speak": ""}))
         self.assertTrue(lesson_problems({**ok, "description": "Four idioms about news that travels fast around town."}))
+
+
+class TidyLessonTest(unittest.TestCase):
+    def test_a_summary_written_as_one_string_is_split_into_its_two_sentences(self):
+        got = tidy_lesson({"summary": "When someone is silent, ask if the cat got their tongue. If they shoot their mouth off, change the subject!", "speak": "x"})
+        self.assertEqual(got, {"summary": ["When someone is silent, ask if the cat got their tongue.", "If they shoot their mouth off, change the subject!"], "speak": "x"})
+
+    def test_anything_else_is_left_for_the_rules_to_reject(self):
+        for summary in ("Only one sentence here.", "One. Two. Three.", ["a", "b"], None):
+            self.assertEqual(tidy_lesson({"summary": summary}), {"summary": summary})
+        self.assertEqual(tidy_lesson("not an object"), "not an object")
 
 
 if __name__ == "__main__":

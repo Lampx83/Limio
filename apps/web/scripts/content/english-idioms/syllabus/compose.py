@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from newtext_rules import idiom_problems
+from newtext_rules import idiom_problems, lesson_problems
 from parts import parts
 
 HERE = Path(__file__).resolve().parent
@@ -38,18 +38,21 @@ def end_stop(text):
 
 
 # ── khối của một thành ngữ ────────────────────────────────────────────────────
-def reword(block, meaning):
+def reword(block, meaning, also=()):
     """Thay nghĩa cũ bằng nghĩa Limio viết lại ở mọi chỗ khối đang dùng."""
     old, new, out = block["meaning"], end_stop(meaning), copy.deepcopy(block)
     forms = {old, esc(old), html.escape(old), esc(old).replace("'", "&#39;"), end_stop(old)}
     found = [f for f in forms if f in out["html"]]
-    if not found:
-        raise ValueError(f"mục «{block['name']}» không hiện nghĩa cũ «{old}»")
     for form in sorted(found, key=len, reverse=True):
         out["html"] = out["html"].replace(form, esc(new))
+    if not found:  # vài mục viết dòng định nghĩa khác chữ trong câu hỏi: thay cả dòng «tên — …»
+        out["html"], lines = re.subn(r"(</strong> — )[^<]*(</p>)", lambda m: f"{m[1]}{esc(new)}.{m[2]}", out["html"], count=1)
+        if not lines:
+            raise ValueError(f"mục «{block['name']}» không hiện nghĩa cũ «{old}»")
     for key in ("situation", "check", "gap"):
         for field in ("prompt", "explanation"):
-            out[key][field] = out[key][field].replace(end_stop(old), new)
+            for wording in (end_stop(old), *also):
+                out[key][field] = out[key][field].replace(wording, new)
     out["meaning"] = new
     return out
 
@@ -286,6 +289,17 @@ def reviewed(idioms, fixes, pool, missing):
     return out
 
 
+def reviewed_lessons(lessons, fixes):
+    """Chữ cấp bài Qwen viết + chỗ sửa tay (lesson_fixes.json); bài nào còn phạm luật thì dừng."""
+    out = {k: dict(v) for k, v in lessons.items()}
+    for key, patch in fixes.items():
+        out.setdefault(key, {}).update(patch)
+    bad = [f"bài {k}: {'; '.join(p)}" for k, v in out.items() if (p := lesson_problems(v))]
+    if bad:
+        raise ValueError("chữ cấp bài chưa đạt:\n" + "\n".join(bad))
+    return out
+
+
 # ── bài mở đầu: sửa tại chỗ ───────────────────────────────────────────────────
 SOURCES = ("About the sources</strong> The list of idioms was compiled from several reference sources, including the programme <em>Topic Conversation for Idioms</em> "
            "by QQEnglish. The selection, grouping, order, explanations and questions are Limio's own; some phrases are given in their standard form or with a note on regional use.")
@@ -315,12 +329,14 @@ def build(dump, folder=HERE):
     load = lambda name: json.loads((folder / name).read_text())
     pool, syllabus, text, reworded = load("pool.json"), load("syllabus.json"), load("newtext.json"), load("new_meanings.json")
     blocks, missing = harvest(dump, pool)
+    also = load("old_phrasings.json")  # cách nói cũ còn nằm trong câu giải thích
     text["idioms"] = reviewed(text["idioms"], load("newtext_fixes.json"), pool, missing)
+    text["lessons"] = reviewed_lessons(text["lessons"], load("lesson_fixes.json"))
     for item in pool:
         if item["id"] in missing:
             blocks[item["id"]] = new_block(item["i"], item["m"], text["idioms"][item["id"]])
         elif item["id"] in reworded:
-            blocks[item["id"]] = reword(blocks[item["id"]], reworded[item["id"]])
+            blocks[item["id"]] = reword(blocks[item["id"]], reworded[item["id"]], also.get(item["id"], ()))
     out = compose(syllabus["lessons"], blocks, text)
     start = next(l for l in dump["lessons"] if not l["isHidden"] and l["title"].startswith("Start here"))
     items = [c for c in start["contentItems"] if c["type"] == "richtext" and not c["isHidden"] and "About the sources" in c["payload"]["html"]]
