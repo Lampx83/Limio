@@ -23,6 +23,7 @@ import {
 import {
   cardStage,
   normalizeTerm,
+  poolFor,
   previewIntervals,
   scheduleReview,
   vnDayStart,
@@ -54,12 +55,14 @@ export interface QueueCard {
   exampleMeaning?: string;
   note?: string;
   audioUrl?: string;
+  /** Câu tình huống: đọc rồi nhớ ra từ hay cụm hợp nhất. */
+  situation?: string;
   isNew: boolean;
   /** Khoảng ôn tới (ngày) ứng với từng nút, để nút hiển thị đúng kết quả sẽ áp. */
   intervals: Record<FlashcardRating, number>;
 }
 
-export type FlashcardQueueReason = "not_enrolled" | "empty_deck" | "no_audio_cards" | "all_done";
+export type FlashcardQueueReason = "not_enrolled" | "empty_deck" | "no_audio_cards" | "no_situation_cards" | "all_done";
 
 export interface FlashcardQueue {
   cards: QueueCard[];
@@ -67,6 +70,8 @@ export interface FlashcardQueue {
   dueCount: number;
   /** Số thẻ mới còn được ôn hôm nay theo trần ngày. */
   newCount: number;
+  /** Bộ thẻ có câu tình huống hay không: giao diện chỉ bày cách hỏi theo tình huống khi có. */
+  hasSituations?: boolean;
   reason?: FlashcardQueueReason;
 }
 
@@ -107,6 +112,7 @@ interface DeckItem {
   exampleMeaning?: string;
   note?: string;
   audioUrl?: string;
+  situation?: string;
   order: number;
 }
 
@@ -184,6 +190,7 @@ async function loadDeck(userId: string, courseId: string, now: Date, db: PrismaC
             exampleMeaning: str(it.exampleMeaning),
             note: str(it.note),
             audioUrl: str(it.audioUrl),
+            situation: str(it.situation),
             order: order++,
           });
         }
@@ -235,6 +242,7 @@ function toQueueCard(c: DeckItem, s: StateRow | undefined, now: Date): QueueCard
     ...(c.exampleMeaning ? { exampleMeaning: c.exampleMeaning } : {}),
     ...(c.note ? { note: c.note } : {}),
     ...(c.audioUrl ? { audioUrl: c.audioUrl } : {}),
+    ...(c.situation ? { situation: c.situation } : {}),
     isNew: !s,
     intervals: previewIntervals(s ?? null, now),
   };
@@ -251,9 +259,12 @@ export async function getFlashcardQueue(
   if (!deck.enrolled) return { cards: [], dueCount: 0, newCount: 0, reason: "not_enrolled" };
   if (deck.cards.length === 0) return { cards: [], dueCount: 0, newCount: 0, reason: "empty_deck" };
 
-  const audioOnly = opts.mode === "audio_to_term";
-  const pool = audioOnly ? deck.cards.filter((c) => !!c.audioUrl) : deck.cards;
-  if (pool.length === 0) return { cards: [], dueCount: 0, newCount: 0, reason: "no_audio_cards" };
+  const hasSituations = deck.cards.some((c) => !!c.situation);
+  const pool = poolFor(deck.cards, opts.mode);
+  if (pool.length === 0) {
+    const reason = opts.mode === "audio_to_term" ? "no_audio_cards" : "no_situation_cards";
+    return { cards: [], dueCount: 0, newCount: 0, hasSituations, reason };
+  }
 
   const endOfToday = vnDayStart(now).getTime() + DAY_MS;
   const due = pool
@@ -270,6 +281,7 @@ export async function getFlashcardQueue(
     cards,
     dueCount: due.length,
     newCount: fresh.length,
+    hasSituations,
     ...(cards.length === 0 ? { reason: "all_done" as const } : {}),
   };
 }

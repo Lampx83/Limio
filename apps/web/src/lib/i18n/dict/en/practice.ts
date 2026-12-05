@@ -60,6 +60,7 @@ export const enPractice: PartialDict<typeof viPractice> = {
   "practice.fc.interval.year": "1 yr",
   "practice.fc.listenTerm": "Listen to {term}",
   "practice.fc.listenWord": "Listen to the word",
+  "practice.fc.whichPhrase": "Which phrase fits this situation best?",
   "practice.fc.rating.again": "Forgot",
   "practice.fc.rating.easy": "Easy",
   "practice.fc.rating.good": "Good",

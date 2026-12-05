@@ -201,6 +201,8 @@ export const VocabItem = z.object({
   exampleReading: optText(1000),
   exampleMeaning: optText(1000),
   note: optText(500),
+  /** Câu tình huống cho cách ôn «tình huống → từ» (không chứa chính từ đó). */
+  situation: optText(500),
   audioUrl: AudioUrl.optional(),
   /** Audio đọc câu ví dụ (`example`), một giọng. */
   exampleAudioUrl: AudioUrl.optional(),

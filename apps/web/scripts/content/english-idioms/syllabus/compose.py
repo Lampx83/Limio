@@ -191,6 +191,12 @@ def guess_first(n, blocks):
             f"<p {P}>You don't need to be right — guessing wrong often helps you remember better than reading the answer directly.</p>")
 
 
+def situation_text(prompt):
+    """Câu tình huống trong câu hỏi, bỏ chữ «Situation:», lời hỏi cuối và cặp nháy bọc ngoài."""
+    text = re.sub(r"\s*(—\s*)?Which idiom[^?]*\?\s*$", "", re.sub(r"^Situation:\s*", "", html.unescape(prompt)), flags=re.I).strip()
+    return re.sub(r"^[\"'“‘]\s*|\s*[\"'”’]$", "", text)
+
+
 def flashcards(n, blocks, lesson_ids):
     """Bảng từ của bài: thẻ lật ngay trong bài và lịch ôn giãn cách của khoá (/learn/<khoá>/flashcards). Mã thẻ cố định theo mã thành ngữ để tiến độ ôn không mất khi nhập lại."""
     items = []
@@ -198,6 +204,8 @@ def flashcards(n, blocks, lesson_ids):
         item = {"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"limio:english-idioms:{key}")), "term": b["name"], "meaning": b["meaning"]}
         if example := first_example(b):
             item["example"] = example
+        if story := situation_text(b["situation"]["prompt"]):
+            item["situation"] = story
         if sound := re.search(r'<audio\b[^>]*\bsrc="([^"]+)"', b["html"]):
             item["audioUrl"] = html.unescape(sound[1])
         items.append(item)

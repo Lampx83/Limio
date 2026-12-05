@@ -1,3 +1,4 @@
+import type { FlashcardMode } from "@feedbackme/shared-types";
 /**
  * LANG G4 — lịch ôn cách quãng cho flashcard. Toàn bộ là hàm thuần: cùng đầu vào cho
  * cùng kết quả, không đọc đồng hồ (thời điểm luôn do người gọi truyền vào).
@@ -103,4 +104,11 @@ export function previewIntervals(s: SrsState | null, now: Date): Record<Flashcar
 export function cardStage(s: Pick<SrsState, "intervalDays"> | null): CardStage {
   if (!s) return "new";
   return s.intervalDays >= FLASHCARD_MATURE_AT_DAYS ? "mature" : "learning";
+}
+
+/** Thẻ dùng được ở một cách hỏi: nghe cần audio, tình huống cần câu tình huống. */
+export function poolFor<T extends { audioUrl?: string; situation?: string }>(cards: T[], mode: FlashcardMode): T[] {
+  if (mode === "audio_to_term") return cards.filter((c) => !!c.audioUrl);
+  if (mode === "situation_to_term") return cards.filter((c) => !!c.situation);
+  return cards;
 }

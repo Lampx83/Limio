@@ -15,16 +15,17 @@ export const FLASHCARD_RATING_LABEL: Record<FlashcardRating, string> = {
 };
 
 /**
- * Ba cách hỏi. Chỉ đổi cách trình bày; lịch ôn dùng chung một bộ cho mọi chế độ.
+ * Bốn cách hỏi (tình huống chỉ hiện khi bộ thẻ có câu tình huống). Chỉ đổi cách trình bày; lịch ôn dùng chung một bộ cho mọi chế độ.
  * Tên trung lập ngôn ngữ ("từ", không phải "Hán") để dùng được cho mọi ngoại ngữ.
  */
-export const FLASHCARD_MODES = ["term_to_meaning", "meaning_to_term", "audio_to_term"] as const;
+export const FLASHCARD_MODES = ["term_to_meaning", "meaning_to_term", "audio_to_term", "situation_to_term"] as const;
 export type FlashcardMode = (typeof FLASHCARD_MODES)[number];
 
 export const FLASHCARD_MODE_LABEL: Record<FlashcardMode, string> = {
   term_to_meaning: "Từ → nghĩa",
   meaning_to_term: "Nghĩa → từ",
   audio_to_term: "Nghe → từ",
+  situation_to_term: "Tình huống → từ",
 };
 
 /** Trần thẻ mới mỗi ngày (giờ Việt Nam) và số thẻ tối đa mỗi phiên. */

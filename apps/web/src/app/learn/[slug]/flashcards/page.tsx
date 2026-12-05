@@ -15,6 +15,7 @@ const EMPTY_KEY = {
   not_enrolled: "learn.flash.empty.not_enrolled",
   empty_deck: "learn.flash.empty.empty_deck",
   no_audio_cards: "learn.flash.empty.no_audio_cards",
+  no_situation_cards: "learn.flash.empty.no_situation_cards",
   all_done: "learn.flash.empty.all_done",
 } as const satisfies Record<FlashcardQueueReason, string>;
 
@@ -52,7 +53,7 @@ export default async function FlashcardsPage({
       <h1 className="text-h1 mt-3">{t("learn.flash.title")}</h1>
 
       <nav aria-label={t("learn.flash.modesAria")} className="mt-4 flex flex-wrap gap-2">
-        {FLASHCARD_MODES.map((m) => (
+        {FLASHCARD_MODES.filter((m) => m !== "situation_to_term" || queue.hasSituations || m === mode).map((m) => (
           <Link
             key={m}
             href={`/learn/${params.slug}/flashcards?mode=${m}`}
