@@ -2,6 +2,7 @@
  * Gắn ảnh minh hoạ + audio phát âm (+ video giải thích) vào MỘT bài của khoá English Idioms.
  *
  *   tsx --env-file=.env scripts/attach-idiom-media.ts --course english-idioms --lesson "Bài 1 ·" \
+ *       (hoặc --lesson-id <mã bài> thay cho --lesson, dùng khi khoá có hai bài trùng tiền tố tên)
  *       --dir <thư mục media> --plan plan.json [--video clip.mp4 --video-title "..." [--video-vtt clip.vtt] [--replace-video]] [--dry-run]
  *
  * plan.json: [{ "n": 1, "image": "smart-cookie.webp", "alt": "...", "audio": "01.mp4", "caption": "..." }]
@@ -51,13 +52,14 @@ const player = (url: string, fallback: string) =>
 async function main() {
   const slug = arg("course");
   const lessonPrefix = arg("lesson");
+  const lessonId = arg("lesson-id");
   const dir = arg("dir");
   const planFile = arg("plan");
   const dryRun = process.argv.includes("--dry-run");
   const videoFile = arg("video");
   const vttFile = arg("video-vtt");
   const replaceVideo = process.argv.includes("--replace-video");
-  if (!slug || !lessonPrefix || !dir || !planFile) {
+  if (!slug || !(lessonPrefix || lessonId) || !dir || !planFile) {
     console.error("usage: attach-idiom-media.ts --course <slug> --lesson <tiền tố> --dir <dir> --plan plan.json [--video f.mp4] [--dry-run]");
     process.exit(1);
   }
@@ -65,10 +67,10 @@ async function main() {
   const owner = await prisma.courseInstructor.findFirst({ where: { course: { slug }, role: "owner" }, select: { userId: true } });
   if (!owner) throw new Error(`khoá ${slug} chưa có chủ`);
   const lesson = await prisma.lesson.findFirst({
-    where: { OR: titlePrefixes(lessonPrefix).map((p) => ({ title: { startsWith: p } })), module: { course: { slug } } },
+    where: { ...(lessonId ? { id: lessonId } : { OR: titlePrefixes(lessonPrefix!).map((p) => ({ title: { startsWith: p } })) }), module: { course: { slug } } },
     select: { id: true, title: true, contentItems: { where: { type: "richtext" }, orderBy: { orderIndex: "asc" }, select: { id: true, payload: true } } },
   });
-  if (!lesson) throw new Error(`không có bài "${lessonPrefix}…" trong ${slug}`);
+  if (!lesson) throw new Error(`không có bài "${lessonId ?? `${lessonPrefix}…`}" trong ${slug}`);
   console.log(`${lesson.title}${dryRun ? " (dry-run)" : ""}`);
   const words = wordsFor(lesson.title);
 

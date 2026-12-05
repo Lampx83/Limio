@@ -24,9 +24,9 @@ import {
 
 /**
  * Vỏ phía máy khách của khung bài học 3 cột (docs/tieu-chi/limio-language-bai-hoc-3-cot.md): thanh bài bên trái, nội dung ở giữa,
- * panel phải có hai tab "AI trợ giảng" và "Ghi chú · n". Từ 1280 px panel gắn cố định cạnh nội dung (mở sẵn từ 1536 px, đóng sẵn
+ * panel phải có tab "AI trợ giảng", "Ghi chú · n" và, khoá nào có công cụ học (từ điển, thẻ lật), tab "Công cụ". Từ 1280 px panel gắn cố định cạnh nội dung (mở sẵn từ 1536 px, đóng sẵn
  * 1280–1535 px); dưới 1280 px panel là ngăn kéo che lên trang. Lựa chọn mở/đóng được nhớ riêng theo lớp chiều ngang.
- * Hội thoại AI và ghi chú KHÔNG mất khi chuyển tab hay đóng panel (hai tab luôn được dựng sau lần mở đầu tiên).
+ * Hội thoại AI và ghi chú KHÔNG mất khi chuyển tab hay đóng panel (các tab luôn được dựng sau lần mở đầu tiên).
  */
 export default function LessonFrameShell({
   lessonId,
@@ -43,6 +43,7 @@ export default function LessonFrameShell({
   unitPct = 0,
   mobileExtra,
   readerPinyin = false,
+  tools,
   children,
 }: {
   lessonId: string;
@@ -66,6 +67,8 @@ export default function LessonFrameShell({
   mobileExtra?: React.ReactNode;
   /** Khoá có pinyin: bảng "Aa" có nhóm Pinyin. */
   readerPinyin?: boolean;
+  /** Công cụ học của khoá (tab thứ ba của panel); không truyền thì không có tab. */
+  tools?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const t = useT();
@@ -79,7 +82,9 @@ export default function LessonFrameShell({
   // Lần dựng đầu (kể cả trên máy chủ) luôn đóng; chiều ngang thật chỉ biết sau khi mount.
   const [cls, setCls] = useState<PanelWidthClass>("narrow");
   const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState<PanelTab>("ai");
+  const [chosen, setTab] = useState<PanelTab>("ai");
+  // Lựa chọn nhớ từ khoá khác có thể là tab khoá này không có.
+  const tab: PanelTab = chosen === "tools" && !tools ? "ai" : chosen;
   const [everOpened, setEverOpened] = useState(false);
   const [notes, setNotes] = useState(notesCount);
   const [ask, setAsk] = useState<{ quote: string; nonce: number } | null>(null);
@@ -138,6 +143,10 @@ export default function LessonFrameShell({
     writePanelTabPref(storage(), t);
   };
 
+  const closeDrawer = useCallback(() => {
+    if (!panelIsDocked(clsRef.current ?? "narrow")) setOpen(false);
+  }, []);
+
   // "Hỏi AI" từ vùng bôi đen (LessonAnnotations): mở panel, sang tab AI, đính đoạn trích; không tự gửi.
   useEffect(() => {
     const onAsk = (e: Event) => {
@@ -162,17 +171,21 @@ export default function LessonFrameShell({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, docked, closePanel]);
 
+  const notesLabel = notes > 0 ? t("ai.panel.tabNotesN", { n: notes }) : t("ai.panel.tabNotes");
+  const panelTabs: Array<[PanelTab, string]> = [["ai", t("ai.panel.tabAi")], ["notes", notesLabel]];
+  if (tools) panelTabs.push(["tools", t("ai.panel.tabTools")]);
+
   const onTabKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
-      chooseTab(tab === "ai" ? "notes" : "ai");
+      const at = panelTabs.findIndex(([key]) => key === tab);
+      const step = e.key === "ArrowRight" ? 1 : panelTabs.length - 1;
+      chooseTab(panelTabs[(at + step) % panelTabs.length]![0]);
     }
   };
 
-  const notesLabel = notes > 0 ? t("ai.panel.tabNotesN", { n: notes }) : t("ai.panel.tabNotes");
-
   return (
-    <LessonFrameActionsProvider value={{ openPanel: () => openPanel() }}>
+    <LessonFrameActionsProvider value={{ openPanel: () => openPanel(), closeDrawer }}>
     <ReaderPrefsProvider value={{ prefs: reader.prefs, setPrefs: reader.setPrefs, pinyinAvailable: readerPinyin, defaults: reader.defaults }}>
     <div
       ref={rootRef}
@@ -286,14 +299,9 @@ export default function LessonFrameShell({
         // `hidden` (lớp) chứ không chỉ thuộc tính: lớp `flex` của Tailwind đè display:none của thuộc tính `hidden`, làm panel đóng vẫn hiện.
         className={`${open ? "flex" : "hidden"} fixed inset-y-0 right-0 z-50 w-full max-w-md flex-col border-l border-token bg-[rgb(var(--surface))] shadow-2xl xl:sticky xl:inset-auto xl:top-20 xl:z-auto xl:h-[calc(100vh-5rem)] xl:max-w-none xl:border-y-0 xl:border-r-0 xl:shadow-none`}
       >
-        <div className="flex items-center gap-1 border-b border-token px-3 pt-2">
-          <div role="tablist" aria-label={t("ai.panel.toolsLabel")} className="flex flex-1 gap-1" onKeyDown={onTabKey}>
-            {(
-              [
-                ["ai", t("ai.panel.tabAi")],
-                ["notes", notesLabel],
-              ] as Array<[PanelTab, string]>
-            ).map(([tabKey, label]) => (
+        <div className={`flex items-center gap-1 border-b border-token pt-2 ${tools ? "px-2" : "px-3"}`}>
+          <div role="tablist" aria-label={t("ai.panel.toolsLabel")} className="flex min-w-0 flex-1 gap-0.5" onKeyDown={onTabKey}>
+            {panelTabs.map(([tabKey, label]) => (
               <button
                 key={tabKey}
                 type="button"
@@ -303,7 +311,8 @@ export default function LessonFrameShell({
                 aria-controls={`lesson-panel-${tabKey}`}
                 tabIndex={tab === tabKey ? 0 : -1}
                 onClick={() => chooseTab(tabKey)}
-                className={`-mb-px border-b-2 px-3 py-2 text-sm ${
+                // Ba tab trong panel 20rem: chữ và lề hẹp hơn để không đè nút đóng.
+                className={`-mb-px whitespace-nowrap border-b-2 py-2 ${tools ? "px-1.5 text-[0.8125rem]" : "px-3 text-sm"} ${
                   tab === tabKey ? "border-brand-600 font-semibold text-brand-800" : "border-transparent text-muted hover:text-[rgb(var(--text))]"
                 }`}
               >
@@ -316,14 +325,14 @@ export default function LessonFrameShell({
             type="button"
             onClick={closePanel}
             aria-label={t("ai.panel.close")}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-[rgb(var(--surface-muted))]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted hover:bg-[rgb(var(--surface-muted))]"
           >
             <X size={16} aria-hidden />
           </button>
         </div>
 
         <div className="relative min-h-0 flex-1">
-          {/* Hai tab luôn dựng sau lần mở đầu để giữ hội thoại và ghi chú đang soạn khi chuyển tab; tab không chọn chỉ bị ẩn. */}
+          {/* Các tab luôn dựng sau lần mở đầu để giữ hội thoại, ghi chú đang soạn và ô tra từ khi chuyển tab; tab không chọn chỉ bị ẩn. */}
           {everOpened && (
             <>
               <div id="lesson-panel-ai" role="tabpanel" aria-labelledby="lesson-panel-tab-ai" hidden={tab !== "ai"} className="absolute inset-0">
@@ -332,6 +341,11 @@ export default function LessonFrameShell({
               <div id="lesson-panel-notes" role="tabpanel" aria-labelledby="lesson-panel-tab-notes" hidden={tab !== "notes"} className="absolute inset-0 overflow-y-auto px-3 pb-4 pt-2.5">
                 <LessonNotes lessonId={lessonId} hideHeading onCount={setNotes} />
               </div>
+              {tools && (
+                <div id="lesson-panel-tools" role="tabpanel" aria-labelledby="lesson-panel-tab-tools" hidden={tab !== "tools"} className="absolute inset-0 overflow-y-auto px-3 pb-4">
+                  {tools}
+                </div>
+              )}
             </>
           )}
         </div>

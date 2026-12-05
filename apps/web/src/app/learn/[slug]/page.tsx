@@ -51,6 +51,8 @@ import PaymentProcessingNotice from "@/components/PaymentProcessingNotice";
 import LearningPathList from "@/components/LearningPathList";
 import { CourseBookLine, CourseFlipbookLink, CourseHeroCover } from "@/components/course/CourseHeroBook";
 import CourseTeamPanel, { type CourseTeamState } from "@/components/course/CourseTeamPanel";
+import CourseTools from "@/components/course/CourseTools";
+import { hasDictionary } from "@/lib/courseFindData";
 import LeaveCourseButton from "@/components/LeaveCourseButton";
 
 export const dynamic = "force-dynamic";
@@ -145,6 +147,7 @@ export default async function LearnCoursePage({
     mockExams,
     teamAssignmentCount,
     lessonVideos,
+    dictionary,
   ] = await Promise.all([
     prisma.enrollment.findUniqueOrThrow({
       where: { userId_courseId: { userId: session.user.id, courseId: course.id } },
@@ -172,6 +175,8 @@ export default async function LearnCoursePage({
     }),
     // Bài nào có video — dấu nhỏ cạnh tên bài trong "Nội dung khoá học". Lỗi ở đây không được làm hỏng cả trang khoá.
     loadCourseLessonVideos(course.id).catch(() => new Map<string, LessonVideoInfo>()),
+    // Từ điển của khoá (khoá có từ vựng). Lỗi ở đây không được làm hỏng cả trang khoá.
+    hasDictionary(course.id).catch(() => false),
   ]);
   const myTeam: CourseTeamState | null =
     teamAssignmentCount > 0
@@ -349,6 +354,9 @@ export default async function LearnCoursePage({
         </div>
       </header>
 
+      {/* Công cụ học: dưới lg cột phải rơi xuống cuối trang nên khối này đứng trước nội dung; từ lg nằm trong cột phải. */}
+      <CourseTools courseId={course.id} slug={params.slug} dictionary={dictionary} review={reviewCard?.headline ?? null} className="mt-8 lg:hidden" />
+
       {/* Content grid */}
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="space-y-8">
@@ -460,8 +468,10 @@ export default async function LearnCoursePage({
               <p className="mt-1 text-sm font-medium text-brand-600">{t("learn.home.skillsProfile")}</p>
             </Link>
           )}
+          <CourseTools courseId={course.id} slug={params.slug} dictionary={dictionary} review={null} className="card hidden lg:block" />
           {reviewCard && (
-            <section className="rounded-2xl border border-success-100 bg-success-50 p-5">
+            // Dưới lg thẻ lật đã nằm trong khối công cụ ở đầu trang.
+            <section className="rounded-2xl border border-success-100 bg-success-50 p-5 max-lg:hidden">
               <h2 className="flex items-center gap-2 text-base font-semibold">
                 <RotateCcw className="h-5 w-5 text-success-700" aria-hidden />
                 {t("learn.home.reviewTitle")}

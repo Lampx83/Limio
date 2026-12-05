@@ -98,6 +98,8 @@ describe("panel phải theo chiều ngang", () => {
     expect(readPanelTabPref(storage)).toBe("ai");
     writePanelTabPref(storage, "notes");
     expect(readPanelTabPref(storage)).toBe("notes");
+    writePanelTabPref(storage, "tools");
+    expect(readPanelTabPref(storage)).toBe("tools");
   });
   it("lưu trữ bị chặn hoặc không có: không ném lỗi, coi như chưa chọn", () => {
     const blocked = { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } };
