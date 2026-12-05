@@ -10,9 +10,12 @@ import fetch
 NAMES = ["rosie-bai002a.mp4", "rosie-bai002b.mp4", "rosie-bai002c.mp4", "rosie-bai002d.mp4", "gioithieu-l002en-01.mp4"]
 
 
-def job(name, fp, built, data=b"video"):
+SIX = [f"rosie-bai501{x}.mp4" for x in "abcdef"] + ["gioithieu-l501en-01.mp4"]
+
+
+def job(name, fp, built, data=b"video", lesson=2):
     return {"id": f"{fp}-{name}", "file": {"name": name, "size": len(data)},
-            "result": {"lesson": 2, "fp": fp, "name": name, "built": built, "idiom": "x", "size": len(data), "sha256": hashlib.sha256(data).hexdigest(), "vtt": "WEBVTT\n"}}
+            "result": {"lesson": lesson, "fp": fp, "name": name, "built": built, "idiom": "x", "size": len(data), "sha256": hashlib.sha256(data).hexdigest(), "vtt": "WEBVTT\n"}}
 
 
 class ChooseTest(unittest.TestCase):
@@ -22,6 +25,11 @@ class ChooseTest(unittest.TestCase):
         self.assertEqual(list(chosen), [2])
         self.assertEqual(chosen[2]["fp"], "new")
         self.assertEqual(sorted(chosen[2]["jobs"]), sorted(NAMES))
+
+    def test_a_six_idiom_lesson_waits_for_all_seven_files(self):
+        self.assertEqual(fetch.choose([job(n, "f", 1, lesson=501) for n in SIX[:4] + SIX[6:]], {}), {})
+        chosen = fetch.choose([job(n, "f", 1, lesson=501) for n in SIX], {})
+        self.assertEqual(list(chosen[501]["jobs"]), SIX)
 
     def test_already_applied_build_is_skipped(self):
         jobs = [job(n, "new", 2) for n in NAMES]

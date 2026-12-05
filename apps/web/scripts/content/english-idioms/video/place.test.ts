@@ -1,7 +1,7 @@
 // Chạy: npx vitest run scripts/content/english-idioms/video/place.test.ts
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { introVideo, placeVideos, type Film } from "./place";
+import { introVideo, lessonNumber, pictureIntoPlayer, placeVideos, type Film } from "./place";
 
 const section = (n: number, idiom: string, inside: string) => `<h3 id="muc-${n}-x" style="a">${n}. ${idiom}</h3>${inside}<p style="b"><audio src="/a${n}"></audio></p>`;
 const figure = (n: number) => `<figure style="margin:1rem 0"><img src="/img/${n}.webp" alt="Illustration: ${n}" loading="lazy" style="c"></figure>`;
@@ -40,4 +40,36 @@ test("video mở bài thay trọn khối cũ, không mang theo phụ đề tiế
   assert.deepEqual(introVideo({ url: "/v", track: "/t", poster: "/p", seconds: 41.6 }), {
     url: "/v", title: "Intro video: four idioms", posterUrl: "/p", transcriptUrl: "/t", captionLang: "en", durationSec: 42,
   });
+});
+
+const six = ["a", "b", "c", "d", "e", "f"];
+const longer = `<p>head</p>${six.map((name, k) => section(k + 1, name, k === 4 ? "" : figure(k + 1))).join("")}<h2 id="muc-on-nhanh">Review</h2><img src="/img/other.webp">`;
+const sixFilms: Film[] = six.map((idiom, k) => ({ key: `bai501${idiom}`, idiom, url: `/v/${k}`, track: `/t/${k}`, poster: `/p/${k}` }));
+
+test("bài sáu thành ngữ nhận đủ sáu video; mục chưa có tranh thì chèn video ngay dưới tiêu đề, lấy ảnh bìa làm tranh", () => {
+  const out = placeVideos(longer, sixFilms, { allowBare: true });
+  assert.equal(out.match(/<video /g)?.length, 6);
+  assert.match(out, /5\. e<\/h3><figure style="margin:1rem 0"><video [^>]*data-watch-key="bai501e" data-picture="\/p\/4" src="\/v\/4"/);
+  assert.ok(out.endsWith('<img src="/img/other.webp">'));
+  assert.equal(placeVideos(out, sixFilms, { allowBare: true }), out, "chạy lại không thêm video thứ hai");
+});
+
+test("số video phải đúng bằng số mục", () => {
+  assert.throws(() => placeVideos(longer, sixFilms.slice(0, 4), { allowBare: true }), /đủ/);
+});
+
+test("tranh đến sau video thì thành tranh cho bài tập, không hiện thêm hình thứ hai", () => {
+  const out = placeVideos(longer, sixFilms, { allowBare: true });
+  const done = pictureIntoPlayer(out, 5, "/img/new.webp")!;
+  assert.match(done.html, /data-watch-key="bai501e" data-picture="\/img\/new\.webp"/);
+  assert.equal(done.html.match(/<img /g)?.length, out.match(/<img /g)?.length);
+  assert.match(done.html.slice(done.at), /^<p style="b"><audio src="\/a5">/);
+  assert.match(done.html, /data-watch-key="bai501d" data-picture="\/img\/4\.webp"/);
+  assert.equal(pictureIntoPlayer(longer, 5, "/img/new.webp"), null, "mục chưa có video thì gắn tranh như thường");
+});
+
+test("mã 501 là Lesson 1 của đề cương mới; video mở bài nói đúng số thành ngữ", () => {
+  assert.equal(lessonNumber(501), 1);
+  assert.equal(lessonNumber(2), 2);
+  assert.equal(introVideo({ url: "/v", track: "/t", poster: "/p", seconds: 60 }, 6).title, "Intro video: six idioms");
 });

@@ -49,7 +49,9 @@ const cards = (parent, pending, spots, { card = CREAM, ink = INK, label = 52, fo
   return { c, m };
 });
 const deal = (list, t) => list.forEach(({ c, m }, k) => { const a = F.card + 0.15 + k * 0.17, p = back(seg(t, a, a + 0.5)); c.style.transform = `scale(${0.65 + 0.35 * p})`; c.style.opacity = seg(t, a, a + 0.2); m.at(Math.max(0, t - F.card)); });
-const grid = [[170, 22, 460, 288], [650, 22, 460, 288], [170, 324, 460, 288], [650, 324, 460, 288]];
+const grid = N > 4 // sáu thành ngữ: ba cột, hai hàng
+  ? Array.from({ length: 6 }, (_, k) => [20 + (k % 3) * 420, k < 3 ? 22 : 324, 400, 288])
+  : [[170, 22, 460, 288], [650, 22, 460, 288], [170, 324, 460, 288], [650, 324, 460, 288]];
 const endScreen = (s, pending, bg, opt = {}, stepOpt = {}) => {
   const b = abs(s, 0, 0, 1280, 720, `background:${bg};z-index:60`);
   const list = cards(b, pending, grid, opt), st = steps(b, 634, stepOpt);
@@ -69,10 +71,12 @@ const GT = [
   { id: 1, name: "Người dẫn chuyện",
     build(s, pending) {
       s.style.background = "radial-gradient(ellipse at 50% 35%, #1B8A7E 0%, #0C5A53 70%, #083F3A 100%)";
+      // dải ô nhỏ trên cùng, chừa góc phải cho tên chủ đề: sáu thành ngữ thì ô hẹp lại
+      const [sw, sh, step, sy] = N > 4 ? [128, 76, 137, 33] : [190, 107, 206, 18];
       const slots = F.items.map((it, k) => {
-        const c = abs(s, 40 + k * 206, 18, 190, 107, "border-radius:12px;overflow:hidden;background:rgba(255,255,255,.14);border:4px solid rgba(255,255,255,.3)");
-        const q = abs(c, 0, 0, 182, 99, `text-align:center;font:900 46px/99px ${SERIF};color:#fff`, String(k + 1));
-        const m = media(c, "left:0;top:0;width:182px;height:99px", it, pending);
+        const c = abs(s, 40 + k * step, sy, sw, sh, "border-radius:12px;overflow:hidden;background:rgba(255,255,255,.14);border:4px solid rgba(255,255,255,.3)");
+        const q = abs(c, 0, 0, sw - 8, sh - 8, `text-align:center;font:900 ${N > 4 ? 32 : 46}px/${sh - 8}px ${SERIF};color:#fff`, String(k + 1));
+        const m = media(c, `left:0;top:0;width:${sw - 8}px;height:${sh - 8}px`, it, pending);
         return { c, q, m, it, k };
       });
       const corner = flex(s, 874, 18, 366, 107, "align-items:flex-end;text-align:right", line(`font:900 36px/1.2 ${SERIF};color:#fff`, `${F.topic}`) + line(`font:600 21px/1.4 ${SANS};color:#B8E6DD`, F.vi));

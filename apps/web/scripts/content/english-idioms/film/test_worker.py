@@ -84,6 +84,28 @@ class KeysModeTest(unittest.TestCase):
         self.assertIn("bai002d-den", notes[0]["label"])
         self.assertEqual(notes[0]["gpu_plan"], "none")
 
+    def test_leftover_jobs_of_an_old_list_are_moved_behind_the_current_list(self):
+        """05/12: đổi keys.txt, 58 việc phim cũ vẫn xếp trước; Vidgen giao việc cũ, thợ trả lại, rồi lại được giao đúng việc đó."""
+        queued = [{"id": "old2", "kind": "idiom-film", "rank": 331.5}, {"id": "old1", "kind": "idiom-film", "rank": 330.5},
+                  {"id": "tin", "kind": "idiom-note", "rank": 335.0},
+                  {"id": "new1", "kind": "idiom-film", "rank": 390.5}, {"id": "new2", "kind": "idiom-film", "rank": 391.5}]
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path, body))
+            return {"jobs": queued} if method == "GET" else {}
+        worker.call = call
+        worker.st.update({"bai501a-den": {"job": "new1"}, "bai501a-F": {"job": "new2"}})
+        worker.arrange(["bai501a-den", "bai501a-F"])
+        self.assertEqual(self.calls[-1], ("POST", "/jobs/reorder", {"order": ["new1", "new2", "old1", "old2"]}))
+
+    def test_nothing_is_reordered_when_a_single_job_is_all_there_is(self):
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path, body))
+            return {"jobs": [{"id": "new1", "kind": "idiom-film", "rank": 1}]} if method == "GET" else {}
+        worker.call = call
+        worker.st["bai501a-den"] = {"job": "new1"}
+        worker.arrange(["bai501a-den"])
+        self.assertEqual([m for m, _, _ in self.calls], ["GET"])
+
     def test_clip_is_blocked_until_its_frame_passed(self):
         self.made("bai002c-F")
         self.assertTrue(worker.blocked("bai002c-c2"))

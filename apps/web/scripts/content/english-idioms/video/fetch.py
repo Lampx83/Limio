@@ -2,7 +2,7 @@
 
   python3 fetch.py [--dry-run]
 
-Mỗi bài cần đủ 5 việc `idiom-publish` đã xong của cùng một bản ráp. Tệp tải về ở video/tai-ve/l00N-<bản ráp>/, đối chiếu
+Mỗi bài cần đủ mọi việc `idiom-publish` (mỗi phim một tệp và video mở bài) đã xong của cùng một bản ráp. Tệp tải về ở video/tai-ve/l00N-<bản ráp>/, đối chiếu
 sha256; bản đã gắn ghi ở video/applied.json; bản cũ của bài ghi ở video/backups/.
 """
 import hashlib, json, os, subprocess, sys, urllib.request
@@ -17,11 +17,12 @@ urlopen = urllib.request.urlopen
 
 
 def names_of(lesson):
-    return [f"rosie-bai{lesson:03d}{x}.mp4" for x in "abcd"] + [f"gioithieu-l{lesson:03d}en-01.mp4"]
+    films = "abcdef" if lesson >= 500 else "abcd"                      # mã 500+n: đề cương 6 thành ngữ
+    return [f"rosie-bai{lesson:03d}{x}.mp4" for x in films] + [f"gioithieu-l{lesson:03d}en-01.mp4"]
 
 
 def choose(jobs, applied):
-    """{bài: bản ráp mới nhất đã đủ năm tệp mà chưa gắn}."""
+    """{bài: bản ráp mới nhất đã đủ tệp mà chưa gắn}."""
     builds = {}
     for job in jobs:
         r = job.get("result") or {}
@@ -56,7 +57,7 @@ def download(job, folder):
 
 
 def prepare(lesson, build):
-    """Tải năm video, viết phụ đề, cắt ảnh bìa, viết films.json cho apply-video.ts."""
+    """Tải video của bài, viết phụ đề, cắt ảnh bìa, viết films.json cho apply-video.ts."""
     folder = os.path.join(HERE, "tai-ve", f"l{lesson:03d}-{build['fp']}")
     os.makedirs(folder, exist_ok=True)
     entries = []
