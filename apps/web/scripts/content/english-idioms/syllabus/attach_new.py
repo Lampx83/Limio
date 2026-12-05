@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -112,6 +113,9 @@ def main(dry):
                 counts["ảnh"] += "<img" in sections[k - 1] or f"{key}:image" in done
                 counts["audio"] += "<audio" in sections[k - 1] or f"{key}:audio" in done
     print(f"lượt này gắn {counts['gắn']} bài, lỗi {counts['lỗi']} · mục có ảnh {counts['ảnh']}/996, có audio {counts['audio']}/996", flush=True)
+    if not dry:
+        (HERE / "attach").mkdir(exist_ok=True)
+        (HERE / "attach" / "summary.json").write_text(json.dumps({**counts, "updated": int(time.time())}, ensure_ascii=False))
     return counts
 
 
