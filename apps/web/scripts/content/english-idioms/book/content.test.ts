@@ -5,61 +5,77 @@ import { readBook } from "./content";
 
 const source = JSON.parse(readFileSync(join(__dirname, "source/en.json"), "utf8"));
 const book = readBook(source);
+const NAMES = ["make an appearance", "spread like wildfire", "keep one's ears open", "lend an ear", "beat around the bush", "spill the tea"];
 
-describe("đọc nội dung khoá để dàn trang sách", () => {
-  it("bài 1 có bốn thành ngữ theo đúng thứ tự, đủ nghĩa, ví dụ, mẹo và nguồn gốc", () => {
-    expect(book.lesson.idioms.map((i) => i.name)).toEqual(["smart cookie", "the apple of one's eye", "big cheese", "couch potato"]);
+describe("đọc nội dung khoá để dàn trang sách (Bài 1 của đề cương 6 thành ngữ)", () => {
+  it("bài 1 có sáu thành ngữ theo đúng thứ tự, đủ nghĩa, sắc thái, ví dụ và mẹo", () => {
+    expect(book.number).toBe(1);
+    expect(book.topic).toBe("When Gossip Spreads Fast");
+    expect(book.lesson.idioms.map((i) => i.name)).toEqual(NAMES);
     const first = book.lesson.idioms[0]!;
-    expect(first.definition).toBe("a clever, quick-witted person.");
-    expect(first.register).toBe("informal · noun");
+    expect(first.definition).toBe("to show up or be present at an event.");
+    expect(first.register).toBe("neutral · verb phrase");
     expect(first.examples).toHaveLength(2);
-    expect(first.tip.label).toBe("Practice tip");
-    expect(first.tip.html).toContain("light bulb");
-    expect(first.origin.title).toBe("Origin: no one knows why");
-    expect(first.origin.paragraphs.length).toBeGreaterThanOrEqual(3);
-    expect(first.origin.paragraphs.join(" ")).not.toContain("Sources:");
-    expect(first.origin.sources).toEqual([{ label: "Wordnik, citing the OED", url: "https://blog.wordnik.com/happy-national-cookie-day-sink-your-teeth-into-six-cookie-idioms" }]);
-    for (const idiom of book.lesson.idioms) {
-      expect(idiom.examples.length).toBeGreaterThan(0);
-      expect(idiom.origin.sources.length).toBeGreaterThan(0);
+    expect(first.tip.label).toBe("Practice Tip");
+    expect(first.tip.html).toContain("show up");
+    for (const idiom of book.lesson.idioms) expect(idiom.examples.length).toBeGreaterThan(0);
+  });
+
+  it("hộp nguồn gốc có thì đủ chuyện và đường dẫn, không có thì thành ngữ đó không có trang chuyện", () => {
+    const told = book.lesson.idioms.filter((i) => i.origin);
+    expect(told.length).toBeGreaterThanOrEqual(3);
+    for (const { origin } of told) {
+      expect(origin!.title).toMatch(/^Origin: /);
+      expect(origin!.paragraphs.join(" ")).not.toContain("Sources:");
+      expect(origin!.sources.length).toBeGreaterThanOrEqual(1);
+      expect(origin!.sources.length).toBeLessThanOrEqual(2);
     }
+    const bare = JSON.parse(JSON.stringify(source));
+    for (const item of bare.lessons[1].items) item.payload.html = item.payload.html.replace(/<aside data-nguon-goc="1"[\s\S]*?<\/aside>/g, "");
+    expect(readBook(bare).lesson.idioms.map((i) => i.origin)).toEqual([null, null, null, null, null, null]);
   });
 
-  it("bài đoán trước giữ thứ tự xáo của các nghĩa và biết nghĩa nào đúng", () => {
-    expect(book.lesson.guess.choices.map((c) => c.idiom)).toEqual([1, 3, 0, 2]);
-    expect(book.lesson.guess.choices[2]!.meaning).toBe("a clever, quick-thinking person");
+  it("mục tiêu, đoán trước, bảng ôn và phần nói viết lấy từ bài", () => {
+    expect(book.lesson.objectives.items.length).toBeGreaterThanOrEqual(4);
+    expect(book.lesson.guess.choices.map((c) => c.idiom)).toEqual([3, 1, 0, 4, 2, 5]);
+    expect(book.lesson.guess.after).toContain("guessing wrong");
+    expect(book.lesson.review.head).toEqual(["Idiom", "Meaning"]);
+    expect(book.lesson.review.rows.map((r) => r[0])).toEqual(NAMES);
+    expect(book.lesson.sayIt.challenge.html).toContain("gossip");
+    expect(book.lesson.sayIt.sample).toContain("spread like wildfire");
+    expect(book.lesson.summary).toHaveLength(2);
   });
 
-  it("đáp án quiz lấy từ phần giải thích, câu tranh trỏ đúng thành ngữ", () => {
-    expect(book.quiz.situations).toHaveLength(4);
-    expect(book.quiz.situations[0]!.answer).toBe(0);
-    expect(book.quiz.situations[0]!.text).toMatch(/^Everyone assumed/);
-    expect(book.quiz.pictures.map((p) => p.answer)).toEqual([2, 3, 0, 1]);
-    expect(book.quiz.fills.map((f) => [f.stem, f.answer])).toEqual([
-      ["a smart ____", "cookie"],
-      ["the apple of one's ____", "eye"],
-      ["a big ____", "cheese"],
-      ["couch ____", "potato"],
-    ]);
+  it("quiz: tình huống, câu đúng sai, điền từ — đáp án lấy từ lựa chọn đúng", () => {
+    expect(book.quiz.situations.map((s) => s.answer)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(book.quiz.situations[0]!.text).toBe("A celebrity arrives at a charity event and waves to the crowd.");
+    for (const s of book.quiz.situations) expect(s.text).not.toMatch(/^Situation|Which idiom|^["“']|["”']$/);
+    expect(book.quiz.judgements.map((j) => [j.idiom, j.correct])).toEqual([[0, true], [1, false], [2, false], [3, false], [4, false], [5, true]]);
+    expect(book.quiz.judgements[0]!.text).toBe("The missing student made an appearance in the classroom just before the bell.");
+    expect(book.quiz.judgements[4]!.text).toBe("He beat around the bush and answered the question directly.");
+    expect(book.quiz.fills.map((f) => f.answer)).toEqual(["appearance", "wildfire", "one's", "ear", "bush", "tea"]);
+    expect(book.quiz.fills[2]!.stem).toBe("keep ____ ears open");
+    expect(book.quiz.fills[2]!.accept).toContain("your");
+    expect(book.quiz.count).toBe(19);
   });
 
   it("bài mở đầu có tám gương mặt và các bảng", () => {
     expect(book.intro.people.map((p) => p.name)).toEqual(["Rosie", "Grandpa Arthur", "Claire", "Ben", "Leo", "Ms. Harper", "Mr. Pike", "Biscuit"]);
-    expect(book.intro.people[0]).toMatchObject({ age: "Age 7", about: "A little girl who tends to take everything literally." });
+    expect(book.intro.people[0]).toMatchObject({ age: "Age 7" });
     expect(book.intro.examples.rows).toHaveLength(3);
     expect(book.intro.study.steps).toHaveLength(6);
     expect(book.intro.road.rows).toHaveLength(3);
     expect(book.intro.using.items).toHaveLength(4);
   });
 
-  it("không còn chỗ giữ chỗ hay đường dẫn video của web", () => {
+  it("không còn chỗ giữ chỗ hay đường dẫn tệp của web", () => {
     expect(JSON.stringify(book)).not.toMatch(/\{\{|\/api\/lesson-media/);
   });
 
   it("thiếu một phần thì báo lỗi chứ không in sách thiếu trang", () => {
     const broken = JSON.parse(JSON.stringify(source));
-    const item = broken.lessons[1].items.find((i: { id: string }) => i.id.startsWith("c9eee9ca"));
-    item.payload.html = item.payload.html.replace(/data-nguon-goc="1"/g, "");
-    expect(() => readBook(broken)).toThrow(/smart cookie/);
+    const item = broken.lessons[1].items.find((i: { payload: { html: string } }) => i.payload.html.includes('id="muc-1-'));
+    item.payload.html = item.payload.html.replace("<strong>make an appearance</strong> — ", "");
+    expect(() => readBook(broken)).toThrow(/make an appearance/);
   });
 });
