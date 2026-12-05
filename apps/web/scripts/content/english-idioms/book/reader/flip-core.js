@@ -77,5 +77,39 @@
   const plain = (s) => s.toLowerCase().replace(/’/g, "'").replace(/[^a-z']/g, "");
   const sameWord = (typed, answer) => plain(typed) !== "" && plain(typed) === plain(answer);
 
-  globalThis.FlipCore = { clamp, spreads, spreadOf, angles, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
+  /** Sách nhiều bài: bộ câu hỏi của bài chứa trang đang đọc (bài cuối cùng mở trước hoặc tại trang đó). */
+  const setFor = (sets, page) => {
+    const ordered = Object.entries(sets).sort((a, b) => a[1].from - b[1].from);
+    return (ordered.filter(([, set]) => set.from <= page).at(-1) ?? ordered[0])[0];
+  };
+
+  /** Ô viết nào trên trang là câu trả lời chấm được: «l601.q3» → bài 601, câu tình huống thứ ba. */
+  function gradable(key) {
+    const found = /^l(\d+)\.([qtf])(\d+)$/.exec(key);
+    return found ? { set: found[1], kind: found[2], i: found[3] - 1 } : null;
+  }
+  const OWNER = "(?:one's|someone's|my|your|his|her|its|our|their)";
+  /** Gõ tên thành ngữ: «one's», «someone's» thay bằng sở hữu nào cũng được. */
+  const sameIdiom = (typed, name) => new RegExp(`^${plain(name).replace(/someone's|one's/g, OWNER)}$`).test(plain(typed));
+  const YES = ["right", "true", "yes", "correct"], NO = ["wrong", "false", "no", "incorrect"];
+
+  /** Chấm chữ gõ ở một câu: `set` là bộ câu hỏi của bài, `item` là { kind, i }. */
+  function grade(set, item, typed) {
+    const { quiz, idioms } = set;
+    if (item.kind === "q") {
+      const s = quiz.situations[item.i], name = idioms[s.answer].name;
+      return { right: sameIdiom(typed, name), answer: name, prompt: s.text };
+    }
+    if (item.kind === "t") {
+      const j = quiz.judgements[item.i], said = plain(typed);
+      return { right: (j.correct ? YES : NO).includes(said), answer: j.correct ? "right" : "wrong", prompt: j.text };
+    }
+    const f = quiz.fills[item.i];
+    return { right: [f.answer, ...(f.accept ?? [])].some((word) => sameWord(typed, word)), answer: f.answer, prompt: f.stem };
+  }
+
+  /** Sổ câu sai: sai thì ghi một lần, làm đúng thì gạch đi. */
+  const tally = (list, id, right) => (right ? list.filter((x) => x !== id) : list.includes(id) ? list : [...list, id]);
+
+  globalThis.FlipCore = { gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
 })();

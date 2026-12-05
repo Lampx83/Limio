@@ -5,6 +5,11 @@ type Spread = { left: number | null; right: number | null };
 const core = (globalThis as unknown as { FlipCore: any }).FlipCore;
 
 describe("toán lật trang của sách lật", () => {
+  it("sách nhiều bài: nút Quiz ở thanh đáy mở bộ câu hỏi của bài đang đọc", () => {
+    const sets = { "601": { from: 14 }, "602": { from: 38 }, "603": { from: 60 } };
+    expect([1, 14, 33, 37, 38, 59, 60, 140].map((page) => core.setFor(sets, page))).toEqual(["601", "601", "601", "601", "602", "602", "603", "603"]);
+  });
+
   it("hai trang mở: bìa đứng một mình, rồi từng đôi chẵn–lẻ, bìa sau đứng một mình", () => {
     const spreads: Spread[] = core.spreads(24, false);
     expect(spreads).toHaveLength(13);
@@ -75,6 +80,42 @@ describe("toán lật trang của sách lật", () => {
     expect(core.sameWord("", "eye")).toBe(false);
     // bàn phím điện thoại gõ nháy cong
     expect(core.sameWord("one’s", "one's")).toBe(true);
+  });
+
+  it("làm bài ngay trên trang: ô nào là câu trả lời chấm được", () => {
+    expect(core.gradable("l601.q3")).toEqual({ set: "601", kind: "q", i: 2 });
+    expect(core.gradable("l605.f6")).toEqual({ set: "605", kind: "f", i: 5 });
+    expect(core.gradable("l601.r1")).toBeNull();
+    expect(core.gradable("l600.w12")).toBeNull();
+  });
+
+  it("chấm chữ gõ trên trang theo bộ câu hỏi của bài", () => {
+    const set = {
+      idioms: [{ name: "lose one's temper" }, { name: "a piece of cake" }],
+      quiz: {
+        situations: [{ text: "s1", answer: 0 }, { text: "s2", answer: 1 }],
+        judgements: [{ text: "j1", correct: false }],
+        fills: [{ stem: "a piece of ____", answer: "cake", accept: ["pie"] }],
+      },
+    };
+    const mark = (kind: string, i: number, typed: string) => core.grade(set, { kind, i }, typed).right;
+    expect(mark("q", 1, "A piece of cake.")).toBe(true);
+    expect(mark("q", 1, "lose his temper")).toBe(false);
+    expect(mark("q", 0, "lose his temper")).toBe(true);
+    expect(mark("q", 0, "lose one’s temper")).toBe(true);
+    expect(mark("t", 0, "Wrong")).toBe(true);
+    expect(mark("t", 0, "false")).toBe(true);
+    expect(mark("t", 0, "right")).toBe(false);
+    expect(mark("t", 0, "maybe")).toBe(false);
+    expect(mark("f", 0, "pie")).toBe(true);
+    expect(core.grade(set, { kind: "q", i: 0 }, "x")).toEqual({ right: false, answer: "lose one's temper", prompt: "s1" });
+    expect(core.grade(set, { kind: "t", i: 0 }, "x").answer).toBe("wrong");
+  });
+
+  it("sổ câu sai: sai thì ghi một lần, làm đúng thì gạch đi", () => {
+    expect(core.tally([], "601.q1", false)).toEqual(["601.q1"]);
+    expect(core.tally(["601.q1"], "601.q1", false)).toEqual(["601.q1"]);
+    expect(core.tally(["601.q1", "602.f2"], "601.q1", true)).toEqual(["602.f2"]);
   });
 
   it("chụm hai ngón: điểm nằm giữa hai ngón đứng yên khi phóng", () => {

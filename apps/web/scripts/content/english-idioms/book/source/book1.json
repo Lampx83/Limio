@@ -1,0 +1,2090 @@
+{
+ "volume": {
+  "number": 1,
+  "name": "Everyday Favourites"
+ },
+ "lessons": [
+  {
+   "id": "d64b85a8-f39b-467b-b869-b4a920b2f9b7",
+   "title": "Start here · How to learn idioms on your own",
+   "description": "Who this course is for, what an idiom is, how to study a lesson, and the road ahead.",
+   "items": [
+    {
+     "id": "ea79f562-9962-4997-865b-ada3cfaa4831",
+     "payload": {
+      "html": "<nav aria-label=\"Lesson contents\" style=\"border:1px solid rgba(127,127,127,0.32);border-radius:.6rem;padding:.9rem 1.1rem;margin:0 0 1.4rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .5rem\">In this lesson</div><ol style=\"margin:0;padding:0;list-style:none;font-size:1.25rem;line-height:1.6;column-width:19rem;column-gap:2rem\"><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.4rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:.95rem;font-weight:700;flex:none\">1</span><a href=\"#muc-khoa-hoc-nay-danh-cho-ai\" style=\"text-decoration:none\">Who this course is for</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.4rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:.95rem;font-weight:700;flex:none\">2</span><a href=\"#muc-lam-quen-voi-nha-rosie\" style=\"text-decoration:none\">Meet Rosie's family</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.4rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:.95rem;font-weight:700;flex:none\">3</span><a href=\"#muc-thanh-ngu-la-gi-va-vi-sao-kho\" style=\"text-decoration:none\">What an idiom is, and why it's hard</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.4rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:.95rem;font-weight:700;flex:none\">4</span><a href=\"#muc-cach-hoc-mot-bai-khoang-20-phut\" style=\"text-decoration:none\">How to study a lesson (about 30 minutes)</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.4rem;background:rgba(219,90,140,.16);color:rgb(214,67,124);font-size:.95rem;font-weight:700;flex:none\">5</span><a href=\"#muc-lo-trinh-va-lich-hoc\" style=\"text-decoration:none\">The road ahead</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.4rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:.95rem;font-weight:700;flex:none\">6</span><a href=\"#muc-dung-thanh-ngu-cho-dung\" style=\"text-decoration:none\">Using idioms well</a></li></ol></nav><h2 id=\"muc-khoa-hoc-nay-danh-cho-ai\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(59,130,246,.38);color:rgb(40,118,245)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><span>Who this course is for</span></h2><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">You can already read and follow basic English, yet you still freeze at sentences like <em>It's a piece of cake</em> or <em>Break a leg!</em>. This course helps you <strong>teach yourself a great many common idioms</strong>, six to a lesson, each lesson built around one kind of situation. You don't need a teacher beside you: every explanation and answer is inside the lesson.</p><aside style=\"border-left:4px solid rgba(59,130,246,.6);background:rgba(59,130,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(59,130,246);margin:0 0 .3rem\">📌 Remember</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>What does mastering an idiom mean?</strong> For every idiom you reach all four levels: (1) you recognise it when you hear or read it; (2) you can explain it in plain English; (3) you remember its exact form; (4) you use it correctly in sentences of your own. The practice exercises test all four.</div></aside><h2 id=\"muc-lam-quen-voi-nha-rosie\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(139,92,246,.38);color:rgb(138,91,246)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><span>Meet Rosie's family</span></h2><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">The course videos share one cast: little Rosie, her family and the people around them. The opening scene often acts out the literal meaning, such as a cookie doing a jigsaw puzzle for <em>a smart cookie</em>. That funny picture is the hook that helps you remember the real meaning. Eight faces you meet in the films:</p><div data-nha-rosie=\"1\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.8rem;margin:1rem 0 .4rem\"><figure style=\"margin:0;border:1px solid rgba(127,127,127,0.28);border-radius:.7rem;overflow:hidden\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796368342719-1b284690980b9158.jpg\" alt=\"Rosie\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0\"><figcaption style=\"margin:0;padding:.6rem .75rem .75rem;line-height:1.5\"><strong style=\"display:block;font-size:1.2rem\">Rosie</strong><span style=\"display:block;font-size:.95rem;color:rgba(127,127,127,0.95)\">Age 7</span><span style=\"display:block;font-size:1.05rem;margin-top:.3rem\">A little girl who tends to take everything literally.</span></figcaption></figure><figure style=\"margin:0;border:1px solid rgba(127,127,127,0.28);border-radius:.7rem;overflow:hidden\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796368344066-43666322d6991ceb.jpg\" alt=\"Grandpa Arthur\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0\"><figcaption style=\"margin:0;padding:.6rem .75rem .75rem;line-height:1.5\"><strong style=\"display:block;font-size:1.2rem\">Grandpa Arthur</strong><span style=\"display:block;font-size:.95rem;color:rgba(127,127,127,0.95)\">Age 72</span><span style=\"display:block;font-size:1.05rem;margin-top:.3rem\">Rosie's grandfather, who loves telling old stories.</span></figcaption></figure><figure style=\"margin:0;border:1px solid rgba(127,127,127,0.28);border-radius:.7rem;overflow:hidden\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796368344177-04dcc1f118433581.jpg\" alt=\"Claire\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0\"><figcaption style=\"margin:0;padding:.6rem .75rem .75rem;line-height:1.5\"><strong style=\"display:block;font-size:1.2rem\">Claire</strong><span style=\"display:block;font-size:.95rem;color:rgba(127,127,127,0.95)\">Age 38</span><span style=\"display:block;font-size:1.05rem;margin-top:.3rem\">Rosie's mum, a team leader at work.</span></figcaption></figure><figure style=\"margin:0;border:1px solid rgba(127,127,127,0.28);border-radius:.7rem;overflow:hidden\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796368344249-ca5bfb3d7e1f57e4.jpg\" alt=\"Ben\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0\"><figcaption style=\"margin:0;padding:.6rem .75rem .75rem;line-height:1.5\"><strong style=\"display:block;font-size:1.2rem\">Ben</strong><span style=\"display:block;font-size:.95rem;color:rgba(127,127,127,0.95)\">Age 40</span><span style=\"display:block;font-size:1.05rem;margin-top:.3rem\">Rosie's dad, who runs a bakery café.</span></figcaption></figure><figure style=\"margin:0;border:1px solid rgba(127,127,127,0.28);border-radius:.7rem;overflow:hidden\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796368344441-4e9f32db00baa5fc.jpg\" alt=\"Leo\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0\"><figcaption style=\"margin:0;padding:.6rem .75rem .75rem;line-height:1.5\"><strong style=\"display:block;font-size:1.2rem\">Leo</strong><span style=\"display:block;font-size:.95rem;color:rgba(127,127,127,0.95)\">Age 23</span><span style=\"display:block;font-size:1.05rem;margin-top:.3rem\">Rosie's uncle, new in his first office job.</span></figcaption></figure><figure style=\"margin:0;border:1px solid rgba(127,127,127,0.28);border-radius:.7rem;overflow:hidden\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796368344564-98ee66980a6e86b6.jpg\" alt=\"Ms. Harper\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0\"><figcaption style=\"margin:0;padding:.6rem .75rem .75rem;line-height:1.5\"><strong style=\"display:block;font-size:1.2rem\">Ms. Harper</strong><span style=\"display:block;font-size:.95rem;color:rgba(127,127,127,0.95)\">Age 56</span><span style=\"display:block;font-size:1.05rem;margin-top:.3rem\">The company director, strict but fair.</span></figcaption></figure><figure style=\"margin:0;border:1px solid rgba(127,127,127,0.28);border-radius:.7rem;overflow:hidden\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796368344720-075d90262921611c.jpg\" alt=\"Mr. Pike\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0\"><figcaption style=\"margin:0;padding:.6rem .75rem .75rem;line-height:1.5\"><strong style=\"display:block;font-size:1.2rem\">Mr. Pike</strong><span style=\"display:block;font-size:.95rem;color:rgba(127,127,127,0.95)\">Age 52</span><span style=\"display:block;font-size:1.05rem;margin-top:.3rem\">A show-off neighbour with a sly streak.</span></figcaption></figure><figure style=\"margin:0;border:1px solid rgba(127,127,127,0.28);border-radius:.7rem;overflow:hidden\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796368344791-b7fdf42940c5f3bb.jpg\" alt=\"Biscuit\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0\"><figcaption style=\"margin:0;padding:.6rem .75rem .75rem;line-height:1.5\"><strong style=\"display:block;font-size:1.2rem\">Biscuit</strong><span style=\"display:block;font-size:.95rem;color:rgba(127,127,127,0.95)\">Grandpa's dog</span><span style=\"display:block;font-size:1.05rem;margin-top:.3rem\">Small, scruffy and mad about treats.</span></figcaption></figure></div><h2 id=\"muc-thanh-ngu-la-gi-va-vi-sao-kho\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(13,148,136,.38);color:rgb(12,141,129)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><span>What an idiom is, and why it's hard</span></h2><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">An idiom is a phrase whose real meaning <strong>can't be worked out from its individual words</strong>. Idioms are hard for three reasons: the figurative meaning, the fixed form (you can't add or drop words at will), and tone or region.</p><div style=\"overflow-x:auto\"><table style=\"width:100%;border-collapse:collapse;margin:.7rem 0\"><thead><tr><th style=\"padding:.55rem .6rem;text-align:left;font-size:1rem;font-weight:600;background:rgba(13,148,136,.10);border-bottom:2px solid rgba(13,148,136,.35)\">Idiom</th><th style=\"padding:.55rem .6rem;text-align:left;font-size:1rem;font-weight:600;background:rgba(13,148,136,.10);border-bottom:2px solid rgba(13,148,136,.35)\">Word-for-word picture</th><th style=\"padding:.55rem .6rem;text-align:left;font-size:1rem;font-weight:600;background:rgba(13,148,136,.10);border-bottom:2px solid rgba(13,148,136,.35)\">Real meaning</th></tr></thead><tbody><tr><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">a piece of cake</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">a slice of cake</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">something very easy</td></tr><tr><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">break a leg</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">breaking your leg</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">“good luck” before a performance</td></tr><tr><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">spill the beans</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">knocking over the beans</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">letting a secret out</td></tr></tbody></table></div><aside style=\"border-left:4px solid rgba(217,150,40,.6);background:rgba(217,150,40,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(217,150,40);margin:0 0 .3rem\">🚧 Common trap</div><div style=\"font-size:1.25rem;line-height:1.8\">Translating word for word only gives you the literal meaning. When a phrase sounds absurd, think at once: this may be an idiom.</div></aside><h2 id=\"muc-cach-hoc-mot-bai-khoang-20-phut\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(217,150,40,.38);color:rgb(165,113,29)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><span>How to study a lesson (about 30 minutes)</span></h2><ol style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\"><strong>Guess first (1 minute):</strong> look at the six idioms and guess what they mean. Being wrong is fine.</li><li style=\"margin:.2rem 0\"><strong>Study each idiom (12 minutes):</strong> the meaning, examples, and a memory tip or common trap.</li><li style=\"margin:.2rem 0\"><strong>Quick review (1 minute):</strong> the table of idioms and meanings.</li><li style=\"margin:.2rem 0\"><strong>Say it, write it (3 minutes):</strong> make a sentence about yourself. Don't skip this step.</li><li style=\"margin:.2rem 0\"><strong>Practice (11 minutes):</strong> 19 questions with answers and explanations straight away.</li><li style=\"margin:.2rem 0\"><strong>Come back:</strong> the next day and a week later, reread the Quick review table or retake the quiz.</li></ol><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>The golden rule</strong> Try to recall the answer <strong>first</strong>, check it <strong>second</strong>. A failed attempt to remember still lasts longer than rereading.</div></aside><h2 id=\"muc-lo-trinh-va-lich-hoc\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(219,90,140,.38);color:rgb(214,67,124)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(219,90,140,.16);color:rgb(214,67,124);font-size:1.1rem;font-weight:700;flex:none\">5</span><span>The road ahead</span></h2><div style=\"overflow-x:auto\"><table style=\"width:100%;border-collapse:collapse;margin:.7rem 0\"><thead><tr><th style=\"padding:.55rem .6rem;text-align:left;font-size:1rem;font-weight:600;background:rgba(219,90,140,.10);border-bottom:2px solid rgba(219,90,140,.35)\">Part</th><th style=\"padding:.55rem .6rem;text-align:left;font-size:1rem;font-weight:600;background:rgba(219,90,140,.10);border-bottom:2px solid rgba(219,90,140,.35)\">What's in it</th></tr></thead><tbody><tr><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">Introduction</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">This lesson</td></tr><tr><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">Each book</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">5 lessons (30 idioms) and 1 review lesson</td></tr><tr><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">Mastery test</td><td style=\"padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,0.32);font-size:1.25rem;line-height:1.7;vertical-align:top\">One combined test after every 10 books (50 lessons)</td></tr></tbody></table></div><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">Suggested pace: at <strong>one lesson a day</strong>, each block of 10 books takes about two months; at <strong>three lessons a week</strong>, about four months. New lessons may be added over time. Review lessons mix in idioms from earlier books for spaced practice, so don't skip them. The pass mark for reviews and tests is 80%.</p><h2 id=\"muc-dung-thanh-ngu-cho-dung\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(59,130,246,.38);color:rgb(40,118,245)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">6</span><span>Using idioms well</span></h2><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\"><strong>Don't cram them in.</strong> One or two well-placed idioms in a paragraph sound far more natural than five or six.</li><li style=\"margin:.2rem 0\"><strong>Check the register label</strong> under each idiom: <em>informal</em>, <em>formal</em>, <em>British</em>, <em>American</em>, <em>old-fashioned</em>. In work emails or written exams, prefer neutral phrases.</li><li style=\"margin:.2rem 0\"><strong>Keep the form.</strong> Change only what may change (possessives, verb tense, plurals), as in the apple of <em>my</em> eye.</li><li style=\"margin:.2rem 0\"><strong>Take care with phrases that mention nationalities</strong>: learn to recognise them when reading, but think twice before using them.</li></ul><aside style=\"border-left:4px solid rgba(220,90,60,.6);background:rgba(220,90,60,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(220,90,60);margin:0 0 .3rem\">⚠️ Watch out</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>About the sources</strong> The list of idioms was compiled from several reference sources, including the programme <em>Topic Conversation for Idioms</em> by QQEnglish. The selection, grouping, order, explanations and questions are Limio's own; some phrases are given in their standard form or with a note on regional use.</div></aside>"
+     }
+    },
+    {
+     "id": "f7f06ebb-446a-4e10-8a56-66027536b594",
+     "payload": {
+      "html": "<section aria-label=\"Lesson summary\" style=\"border-left:4px solid rgba(34,139,110,.55);background:rgba(34,139,110,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:1.6rem 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Summary</div><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">Study in order: guess, read, say and write, practise, then come back after a day and after a week.</li><li style=\"margin:.3rem 0\">Recall first and check second; keep each idiom's form; watch the register labels.</li></ul></section>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a351768c-9840-45a0-ad89-1bee461da80b",
+   "title": "Lesson 1 · Working Hard and Taking It Easy",
+   "description": "These six idioms help you describe balancing hard work with relaxation in daily life situations.",
+   "items": [
+    {
+     "id": "7a11715b-5fab-42bf-89cb-5aeb8ae4dc6f",
+     "payload": {
+      "html": "<div style=\"display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem\"><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">30 minutes</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">4 parts</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">19 review questions</span></div><section aria-label=\"Lesson goals\" style=\"border-left:4px solid rgba(59,130,246,.55);background:rgba(59,130,246,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:0 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Lesson goals</div><p style=\"margin:0 0 .5rem;font-size:1.25rem;line-height:1.7\">After this lesson, you can:</p><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">Explain the meaning of the six idioms: practice makes perfect, lend a hand, couch potato, take it easy, a piece of cake, get a move on.</li><li style=\"margin:.3rem 0\">Identify which idiom fits a given situation.</li><li style=\"margin:.3rem 0\">Look at a picture and name the correct idiom.</li><li style=\"margin:.3rem 0\">Tell a correct use of an idiom from a wrong one.</li><li style=\"margin:.3rem 0\">Remember the exact form (without adding or removing words) when speaking and writing.</li></ul></section>"
+     }
+    },
+    {
+     "id": "30f2fdd3-5b38-48c0-8ce9-5fc44de75500",
+     "payload": {
+      "html": "<nav aria-label=\"Lesson contents\" style=\"border:1px solid rgba(127,127,127,0.32);border-radius:.6rem;padding:.9rem 1.1rem;margin:0 0 1.4rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .5rem\">In this lesson</div><ol style=\"margin:0;padding:0;list-style:none;font-size:1.25rem;line-height:1.6;column-width:19rem;column-gap:2rem\"><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><a href=\"#muc-doan-truoc-1-phut\" style=\"text-decoration:none\">Guess first (1 minute)</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><a href=\"#muc-bon-thanh-ngu\" style=\"text-decoration:none\">Six idioms</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><a href=\"#muc-on-nhanh\" style=\"text-decoration:none\">Quick review</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><a href=\"#muc-noi-thu-viet-thu\" style=\"text-decoration:none\">Try speaking, try writing</a></li></ol></nav><h2 id=\"muc-doan-truoc-1-phut\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(59,130,246,.38);color:rgb(40,118,245)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><span>Guess first (1 minute)</span></h2><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Quick guess:</strong> match each phrase with a meaning, then click Check.</p><div data-match=\"1\"><ol data-match-items=\"1\" style=\"margin:.7rem 0;list-style:decimal;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m1\"><strong>practice makes perfect</strong></li><li data-key=\"m2\"><strong>lend a hand</strong></li><li data-key=\"m3\"><strong>couch potato</strong></li><li data-key=\"m4\"><strong>take it easy</strong></li><li data-key=\"m5\"><strong>a piece of cake</strong></li><li data-key=\"m6\"><strong>get a move on</strong></li></ol><ol type=\"A\" data-match-choices=\"1\" style=\"margin:.7rem 0;list-style:upper-alpha;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m4\">to relax and avoid stress or worry</li><li data-key=\"m2\">to help someone</li><li data-key=\"m1\">repeated action leads to mastery</li><li data-key=\"m5\">something that is very easy to do</li><li data-key=\"m3\">someone who lazes around watching TV</li><li data-key=\"m6\">to start moving or doing something quickly</li></ol></div><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">You don't need to be right — guessing wrong often helps you remember better than reading the answer directly.</p><h2 id=\"muc-bon-thanh-ngu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(139,92,246,.38);color:rgb(138,91,246)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><span>Six idioms</span></h2><h3 id=\"muc-1-practice-makes-perfect\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">1. practice makes perfect</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446962753-e597a2facfc12c10.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>practice makes perfect</strong> — repeated action leads to mastery.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · proverb</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">Keep playing those scales; practice makes perfect.</li><li style=\"margin:.2rem 0\">She didn't win the first time, but practice makes perfect.</li><li style=\"margin:.2rem 0\">Keep running those laps; practice makes perfect.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\">Visualize a musician playing the same song daily until their fingers move without thinking, showing how repetition builds skill.</div></aside><h3 id=\"muc-2-lend-a-hand\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">2. lend a hand</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796219264699-c32cb70abafca01d.webp\" alt=\"Illustration: lend a hand\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796219265307-027d0f3fe2e8f7fb.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>lend a hand</strong> — to help someone.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">Could you lend a hand with these heavy boxes?</li><li style=\"margin:.2rem 0\">We need to lend a hand to the neighbors after the storm.</li><li style=\"margin:.2rem 0\">Please lend a hand with setting up the chairs.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> 'give a hand' = help. Often used in invitations for light assistance.</div></aside><h3 id=\"muc-3-couch-potato\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">3. couch potato</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796298392951-2c709280a254f157.webp\" alt=\"couch potato\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><figure style=\"margin:1rem 0\"><video controls playsinline preload=\"none\" poster=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796371035467-f7054cd73e058d24.jpg\" data-watch-key=\"bai001d\" data-picture=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1795944811529-913cffcc56050058.webp\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796385297711-12e059a01f86e6d1.mp4\" style=\"width:100%;max-width:52rem;aspect-ratio:16/9;background:#000;border-radius:.6rem;display:block;margin-inline:auto\"><track kind=\"captions\" src=\"/api/lesson-media/transcripts/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796371035938-860ed6cc0d9d59be.vtt\" srclang=\"en\" label=\"English\"></video></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1795944811673-be00f848a7a1251f.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser can't play audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>couch potato</strong> — a person who spends too much time sitting or lying down, usually watching TV.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · mildly critical · noun</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">I was a couch potato all weekend and watched an entire series.</li><li style=\"margin:.2rem 0\">Don't let the kids turn into couch potatoes — send them outside.</li><li style=\"margin:.2rem 0\">After hiking all day, I became a total couch potato.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>How to remember it:</strong> a potato that sits on the sofa and never moves. It often comes up with TV, video games and films.</div></aside><aside data-nguon-goc=\"1\" style=\"border-left:4px solid rgba(180,120,40,.65);background:rgba(180,120,40,.08);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(180,120,40);margin:0 0 .3rem\">📜 Origin: we even know who coined it</div><p style=\"font-size:1.25rem;line-height:1.8;margin:.35rem 0\">In the United States, TV addicts were once jokingly called boob tubers: the boob tube is the television, and a tuber is a vegetable like the potato.</p><p style=\"font-size:1.25rem;line-height:1.8;margin:.35rem 0\">In mid-1970s California, Tom Iacino played on that word: phoning to ask for a friend from the same circle, he called him the couch potato. Cartoonist Robert Armstrong drew a lounging potato as an emblem, started a club called The Couch Potatoes and registered the name as a trademark (the filing gives 15 July 1976 as the date of first use).</p><p style=\"font-size:1.25rem;line-height:1.8;margin:.35rem 0\">Late in 1979 the Los Angeles Times listed the Couch Potatoes among the groups in the Doo Dah Parade, a spoof parade in Pasadena.</p><p style=\"font-size:.95rem;margin:.5rem 0 0;color:rgba(127,127,127,0.95)\">Sources: <a href=\"https://csmonitor.com/1992/1006/06122.html\" target=\"_blank\" rel=\"noopener noreferrer\">The Christian Science Monitor, 1992</a>; <a href=\"https://wordhistories.net/2018/08/13/couchpotato-boobtuber/\" target=\"_blank\" rel=\"noopener noreferrer\">Word Histories</a></p></aside><h3 id=\"muc-4-take-it-easy\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">4. take it easy</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446961391-e42ecb7786ff6283.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>take it easy</strong> — to relax and avoid stress or worry.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">You've worked hard all week; just take it easy this weekend.</li><li style=\"margin:.2rem 0\">Take it easy, the project deadline is still a week away.</li><li style=\"margin:.2rem 0\">After the long flight, we decided to take it easy at the hotel.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> \"take it\" (hold it) \"easy\" (easily) = do things gently, without stress.</div></aside><h3 id=\"muc-5-a-piece-of-cake\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">5. a piece of cake</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796467321229-8c4c534851a9fc03.webp\" alt=\"a piece of cake\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796447057859-fa1e2b54457dc47d.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>a piece of cake</strong> — something that is very easy to do.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · noun phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">The exam was a piece of cake.</li><li style=\"margin:.2rem 0\">Don't worry; fixing it is a piece of cake.</li><li style=\"margin:.2rem 0\">Cooking this simple soup is a piece of cake.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>How to remember:</strong> eating a piece of cake is very easy. You can also say it was a cinch / a breeze. Use this when something is easier than people think.</div></aside><h3 id=\"muc-6-get-a-move-on\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">6. get a move on</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446839342-6359f8fdaa5a5d45.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>get a move on</strong> — to start moving or doing something quickly.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · imperative</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">We need to get a move on if we want to catch the train.</li><li style=\"margin:.2rem 0\">Get a move on, or we'll be late for the meeting!</li><li style=\"margin:.2rem 0\">We must get a move on to finish the garden before sunset.</li></ul><aside style=\"border-left:4px solid rgba(217,150,40,.6);background:rgba(217,150,40,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(217,150,40);margin:0 0 .3rem\">🚧 Common Trap</div><div style=\"font-size:1.25rem;line-height:1.8\">Do not use &quot;get a move on&quot; with the meaning &quot;walk&quot;. It means &quot;act quickly&quot; or &quot;hurry up&quot;.</div></aside><h2 id=\"muc-on-nhanh\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(13,148,136,.38);color:rgb(12,141,129)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><span>Quick review</span></h2>"
+     }
+    },
+    {
+     "id": "b90f0bc8-cce3-445c-9eb6-70868c761b05",
+     "payload": {
+      "html": "<h2 id=\"muc-noi-thu-viet-thu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(217,150,40,.38);color:rgb(165,113,29)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><span>Try speaking, try writing</span></h2><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>3-minute challenge:</strong> Describe a time you had to get a move on and how you took it easy afterwards using two idioms.</div></aside><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">Write or say your answer first, then compare it with the suggestion: <em>I had to get a move on to finish the project, but once done, I decided to take it easy and watch TV.</em></p>"
+     }
+    },
+    {
+     "id": "3ffe9b84-93e6-4b21-a102-1d8f746fa0a8",
+     "payload": {
+      "html": "<section aria-label=\"Lesson summary\" style=\"border-left:4px solid rgba(34,139,110,.55);background:rgba(34,139,110,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:1.6rem 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Summary</div><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">While practice makes perfect, remember to take it easy so you do not burn out.</li><li style=\"margin:.3rem 0\">Even if a task is a piece of cake, you must get a move on to finish it.</li></ul></section>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bea4ebb6-7207-410d-9e2b-ea025bf7c7a1",
+   "title": "Lesson 2 · When Learning Gets Tough",
+   "description": "These idioms help learners navigate challenges, express insights, and understand difficult situations when studying English.",
+   "items": [
+    {
+     "id": "7657b792-033f-42b0-976a-986ec1f8f5f0",
+     "payload": {
+      "html": "<div style=\"display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem\"><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">30 minutes</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">4 parts</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">19 review questions</span></div><section aria-label=\"Lesson goals\" style=\"border-left:4px solid rgba(59,130,246,.55);background:rgba(59,130,246,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:0 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Lesson goals</div><p style=\"margin:0 0 .5rem;font-size:1.25rem;line-height:1.7\">After this lesson, you can:</p><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">Explain the meaning of the six idioms: easier said than done, hit the nail on the head, get the picture, don't judge a book by its cover, miss the point, learn by heart.</li><li style=\"margin:.3rem 0\">Identify which idiom fits a given situation.</li><li style=\"margin:.3rem 0\">Tell a correct use of an idiom from a wrong one.</li><li style=\"margin:.3rem 0\">Remember the exact form (without adding or removing words) when speaking and writing.</li></ul></section>"
+     }
+    },
+    {
+     "id": "aa4c855b-1a1f-4fff-a87a-fb936cb18fdc",
+     "payload": {
+      "html": "<nav aria-label=\"Lesson contents\" style=\"border:1px solid rgba(127,127,127,0.32);border-radius:.6rem;padding:.9rem 1.1rem;margin:0 0 1.4rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .5rem\">In this lesson</div><ol style=\"margin:0;padding:0;list-style:none;font-size:1.25rem;line-height:1.6;column-width:19rem;column-gap:2rem\"><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><a href=\"#muc-doan-truoc-1-phut\" style=\"text-decoration:none\">Guess first (1 minute)</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><a href=\"#muc-bon-thanh-ngu\" style=\"text-decoration:none\">Six idioms</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><a href=\"#muc-on-nhanh\" style=\"text-decoration:none\">Quick review</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><a href=\"#muc-noi-thu-viet-thu\" style=\"text-decoration:none\">Try speaking, try writing</a></li></ol></nav><h2 id=\"muc-doan-truoc-1-phut\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(59,130,246,.38);color:rgb(40,118,245)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><span>Guess first (1 minute)</span></h2><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Quick guess:</strong> match each phrase with a meaning, then click Check.</p><div data-match=\"1\"><ol data-match-items=\"1\" style=\"margin:.7rem 0;list-style:decimal;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m1\"><strong>easier said than done</strong></li><li data-key=\"m2\"><strong>hit the nail on the head</strong></li><li data-key=\"m3\"><strong>get the picture</strong></li><li data-key=\"m4\"><strong>don't judge a book by its cover</strong></li><li data-key=\"m5\"><strong>miss the point</strong></li><li data-key=\"m6\"><strong>learn by heart</strong></li></ol><ol type=\"A\" data-match-choices=\"1\" style=\"margin:.7rem 0;list-style:upper-alpha;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m1\">simple to suggest but hard to actually carry out</li><li data-key=\"m4\">don't decide what someone or something is like based only on how it looks</li><li data-key=\"m6\">to memorize something completely so it can be recited from memory</li><li data-key=\"m2\">to describe exactly what is causing a situation or problem</li><li data-key=\"m3\">to understand the situation or meaning of something completely</li><li data-key=\"m5\">to fail to understand or address the main issue</li></ol></div><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">You don't need to be right — guessing wrong often helps you remember better than reading the answer directly.</p><h2 id=\"muc-bon-thanh-ngu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(139,92,246,.38);color:rgb(138,91,246)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><span>Six idioms</span></h2><h3 id=\"muc-1-easier-said-than-done\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">1. easier said than done</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446772043-488bfa81d49e6eae.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>easier said than done</strong> — simple to suggest but hard to actually carry out.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">Losing weight is easier said than done when you work full-time.</li><li style=\"margin:.2rem 0\">Getting the team to agree was easier said than done.</li><li style=\"margin:.2rem 0\">Cooking a feast in ten minutes is easier said than done.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\">Imagine a person holding a simple drawing of a task versus a person struggling to do it; the drawing is easy, the action is hard.</div></aside><h3 id=\"muc-2-hit-the-nail-on-the-head\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">2. hit the nail on the head</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796219287395-a58069d2b37c973b.webp\" alt=\"Illustration: hit the nail on the head\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796219287523-31574cb7a8cd2c69.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>hit the nail on the head</strong> — to describe exactly what is causing a situation or problem.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">You hit the nail on the head with your analysis of the problem.</li><li style=\"margin:.2rem 0\">She hit the nail on the head when she said the team needs more rest.</li><li style=\"margin:.2rem 0\">You hit the nail on the head about the missing key.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>How to remember:</strong> The nail only goes in if you hit it right on the head, just like speaking exactly to the point.</div></aside><h3 id=\"muc-3-get-the-picture\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">3. get the picture</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446772193-0290708c8f0de4e5.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>get the picture</strong> — to understand the situation or meaning of something completely.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">I explained the rules twice; now I hope you get the picture.</li><li style=\"margin:.2rem 0\">Once you see the full plan, you will get the picture.</li><li style=\"margin:.2rem 0\">After the teacher showed the diagram, I finally got the picture.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> 'picture' here is the overall image; when you see the whole picture, you understand.</div></aside><h3 id=\"muc-4-don-t-judge-a-book-by-its-cover\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">4. don't judge a book by its cover</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796406199054-6106ace004f203e2.webp\" alt=\"Illustration: don't judge a book by its cover\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796406199104-e8f1e3e8b9c1c316.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>don't judge a book by its cover</strong> — don't decide what someone or something is like based only on how it looks.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · proverb</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">The café looks old, but don't judge a book by its cover — the coffee is great.</li><li style=\"margin:.2rem 0\">He looks scary, but you can't judge a book by its cover.</li><li style=\"margin:.2rem 0\">The small shop looks messy, but do not judge a book by its cover.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> equivalent to the saying 'don't judge by appearances'. Can be shortened: you can't judge a book by its cover.</div></aside><h3 id=\"muc-5-miss-the-point\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">5. miss the point</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446770536-3a6f96f16b323512.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>miss the point</strong> — to fail to understand or address the main issue.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">You are missing the point; we need to solve the budget issue, not argue about the color.</li><li style=\"margin:.2rem 0\">I think he missed the point of the teacher's warning about safety.</li><li style=\"margin:.2rem 0\">You miss the point; the real problem is the lack of water.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> When you look at a single tree (detail) and forget the whole forest (big problem).</div></aside><h3 id=\"muc-6-learn-by-heart\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">6. learn by heart</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796262642312-308a159efd440d93.webp\" alt=\"Illustration: learn by heart\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796278355311-33dd3535caf4744d.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>learn by heart</strong> — to memorize something completely so it can be recited from memory.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">The students learned the poem by heart for the recitation contest.</li><li style=\"margin:.2rem 0\">I learned the lyrics by heart and sang them perfectly.</li><li style=\"margin:.2rem 0\">We learned the entire speech by heart for the school play.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> \"heart\" is the heart, the place where you store what you remember most deeply.</div></aside><h2 id=\"muc-on-nhanh\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(13,148,136,.38);color:rgb(12,141,129)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><span>Quick review</span></h2>"
+     }
+    },
+    {
+     "id": "cb686aa7-cda1-45f1-b8bf-1af5e32b7202",
+     "payload": {
+      "html": "<h2 id=\"muc-noi-thu-viet-thu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(217,150,40,.38);color:rgb(165,113,29)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><span>Try speaking, try writing</span></h2><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>3-minute challenge:</strong> Describe a difficult study task using 'easier said than done' and explain how you learned a rule by heart.</div></aside><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">Write or say your answer first, then compare it with the suggestion: <em>Learning this grammar was easier said than done, but I finally learned the rule by heart after practicing daily.</em></p>"
+     }
+    },
+    {
+     "id": "63fd8179-662d-4e73-be26-299a98626bc7",
+     "payload": {
+      "html": "<section aria-label=\"Lesson summary\" style=\"border-left:4px solid rgba(34,139,110,.55);background:rgba(34,139,110,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:1.6rem 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Summary</div><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">While some tasks are easier said than done, understanding the core issue helps you hit the nail on the head.</li><li style=\"margin:.3rem 0\">You must not judge a book by its cover, or you might miss the point of a complex lesson.</li></ul></section>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7007916c-15cc-4d05-899e-e61a508e7684",
+   "title": "Lesson 3 · When Love Feels New",
+   "description": "These idioms help describe new romantic feelings, social greetings, and personal boundaries in everyday conversations.",
+   "items": [
+    {
+     "id": "e28dbdfc-43ef-42bb-9891-b79e8f11cdd2",
+     "payload": {
+      "html": "<div style=\"display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem\"><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">30 minutes</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">4 parts</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">19 review questions</span></div><section aria-label=\"Lesson goals\" style=\"border-left:4px solid rgba(59,130,246,.55);background:rgba(59,130,246,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:0 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Lesson goals</div><p style=\"margin:0 0 .5rem;font-size:1.25rem;line-height:1.7\">After this lesson, you can:</p><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">Explain the meaning of the six idioms: love at first sight, break the ice, break someone's heart, long time no see, fall in love, none of someone's business.</li><li style=\"margin:.3rem 0\">Identify which idiom fits a given situation.</li><li style=\"margin:.3rem 0\">Tell a correct use of an idiom from a wrong one.</li><li style=\"margin:.3rem 0\">Remember the exact form (without adding or removing words) when speaking and writing.</li></ul></section>"
+     }
+    },
+    {
+     "id": "84829484-9e94-451e-9a3f-f1fc52654344",
+     "payload": {
+      "html": "<nav aria-label=\"Lesson contents\" style=\"border:1px solid rgba(127,127,127,0.32);border-radius:.6rem;padding:.9rem 1.1rem;margin:0 0 1.4rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .5rem\">In this lesson</div><ol style=\"margin:0;padding:0;list-style:none;font-size:1.25rem;line-height:1.6;column-width:19rem;column-gap:2rem\"><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><a href=\"#muc-doan-truoc-1-phut\" style=\"text-decoration:none\">Guess first (1 minute)</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><a href=\"#muc-bon-thanh-ngu\" style=\"text-decoration:none\">Six idioms</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><a href=\"#muc-on-nhanh\" style=\"text-decoration:none\">Quick review</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><a href=\"#muc-noi-thu-viet-thu\" style=\"text-decoration:none\">Try speaking, try writing</a></li></ol></nav><h2 id=\"muc-doan-truoc-1-phut\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(59,130,246,.38);color:rgb(40,118,245)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><span>Guess first (1 minute)</span></h2><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Quick guess:</strong> match each phrase with a meaning, then click Check.</p><div data-match=\"1\"><ol data-match-items=\"1\" style=\"margin:.7rem 0;list-style:decimal;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m1\"><strong>love at first sight</strong></li><li data-key=\"m2\"><strong>break the ice</strong></li><li data-key=\"m3\"><strong>break someone's heart</strong></li><li data-key=\"m4\"><strong>long time no see</strong></li><li data-key=\"m5\"><strong>fall in love</strong></li><li data-key=\"m6\"><strong>none of someone's business</strong></li></ol><ol type=\"A\" data-match-choices=\"1\" style=\"margin:.7rem 0;list-style:upper-alpha;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m5\">to begin to love someone romantically</li><li data-key=\"m1\">to fall in love with someone immediately upon seeing them</li><li data-key=\"m4\">a casual greeting used when meeting someone after a long period</li><li data-key=\"m3\">to cause someone great emotional pain, usually by ending a relationship</li><li data-key=\"m6\">not something that concerns that person</li><li data-key=\"m2\">to make people feel more relaxed in a social situation</li></ol></div><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">You don't need to be right — guessing wrong often helps you remember better than reading the answer directly.</p><h2 id=\"muc-bon-thanh-ngu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(139,92,246,.38);color:rgb(138,91,246)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><span>Six idioms</span></h2><h3 id=\"muc-1-love-at-first-sight\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">1. love at first sight</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796261320655-aed09b984a2b6bdb.webp\" alt=\"Illustration: love at first sight\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796274227448-6b8c51b35398b13d.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>love at first sight</strong> — to fall in love with someone immediately upon seeing them.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · noun phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">It was love at first sight when he saw her across the room.</li><li style=\"margin:.2rem 0\">Some people believe in love at first sight, while others disagree.</li><li style=\"margin:.2rem 0\">It was love at first sight when the couple met at the library.</li></ul><aside style=\"border-left:4px solid rgba(220,90,60,.6);background:rgba(220,90,60,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(220,90,60);margin:0 0 .3rem\">⚠️ Note</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Note:</strong> This phrase is often used as a noun (a case of love at first sight) or an adverb.</div></aside><h3 id=\"muc-2-break-the-ice\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">2. break the ice</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796435413272-9b6b95a89ebf8479.webp\" alt=\"Illustration: break the ice\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796435414661-66b41351cc9d1026.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>break the ice</strong> — to make people feel more relaxed in a social situation.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">A joke is a good way to break the ice.</li><li style=\"margin:.2rem 0\">She asked about his hometown to break the ice.</li><li style=\"margin:.2rem 0\">He offered coffee to break the ice at the new team meeting.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> Ice between two people melts, making it easier to talk. Used often in meetings or the first class of a course.</div></aside><h3 id=\"muc-3-break-someone-s-heart\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">3. break someone's heart</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446762474-f8e243b17d2c6395.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>break someone's heart</strong> — to cause someone great emotional pain, usually by ending a relationship.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">He broke her heart when he left without saying goodbye.</li><li style=\"margin:.2rem 0\">It broke his heart to see her cry.</li><li style=\"margin:.2rem 0\">The sudden loss of her favorite book broke her heart.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>How to remember:</strong> &quot;heart&quot; is the heart, &quot;break&quot; is to break. When a relationship ends painfully, we say &quot;break someone's heart&quot;.</div></aside><h3 id=\"muc-4-long-time-no-see\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">4. long time no see</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446834226-c486dc9abdbb9cbe.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>long time no see</strong> — a casual greeting used when meeting someone after a long period.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · greeting phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">Long time no see! How have you been since graduation?</li><li style=\"margin:.2rem 0\">It's been years; long time no see, old friend.</li><li style=\"margin:.2rem 0\">Long time no see! Let's grab a coffee together.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> Literally translated as \"long time no see\" but used as a natural greeting.</div></aside><h3 id=\"muc-5-fall-in-love\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">5. fall in love</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796261320325-1846dae909263580.webp\" alt=\"Illustration: fall in love\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796274226436-5f7ac6359bd5b5a9.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>fall in love</strong> — to begin to love someone romantically.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">They fell in love during their summer trip to Paris.</li><li style=\"margin:.2rem 0\">I knew I would fall in love with her the moment we met.</li><li style=\"margin:.2rem 0\">She fell in love with the new teacher on the first day.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> 'fall' means to drop, as if emotions are falling into a net of love.</div></aside><h3 id=\"muc-6-none-of-someone-s-business\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">6. none of someone's business</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796339808152-fbaa9f2c0a4da5a7.webp\" alt=\"Illustration: none of someone's business\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796339808194-565dd1707e081a43.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>none of someone's business</strong> — not something that concerns that person.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · fixed expression · can be impolite</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">How much I earn is none of your business.</li><li style=\"margin:.2rem 0\">It's none of her business who I date.</li><li style=\"margin:.2rem 0\">My salary is none of your business at the party.</li></ul><aside style=\"border-left:4px solid rgba(217,150,40,.6);background:rgba(217,150,40,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(217,150,40);margin:0 0 .3rem\">🚧 Common Trap</div><div style=\"font-size:1.25rem;line-height:1.8\">Quite direct; it can be rude if said to adults or superiors. A more polite way: I'd rather not say / I'd prefer to keep that private.</div></aside><h2 id=\"muc-on-nhanh\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(13,148,136,.38);color:rgb(12,141,129)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><span>Quick review</span></h2>"
+     }
+    },
+    {
+     "id": "67ba8955-e81e-4782-adf0-92e5d8d4a02d",
+     "payload": {
+      "html": "<h2 id=\"muc-noi-thu-viet-thu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(217,150,40,.38);color:rgb(165,113,29)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><span>Try speaking, try writing</span></h2><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>3-minute challenge:</strong> Describe a time you broke the ice with a stranger or felt love at first sight.</div></aside><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">Write or say your answer first, then compare it with the suggestion: <em>I broke the ice by asking about their book, and we fell in love instantly after that first conversation.</em></p>"
+     }
+    },
+    {
+     "id": "c2e10ba2-26dc-4d0b-8204-877f14c4b166",
+     "payload": {
+      "html": "<section aria-label=\"Lesson summary\" style=\"border-left:4px solid rgba(34,139,110,.55);background:rgba(34,139,110,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:1.6rem 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Summary</div><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">You might experience love at first sight, but breaking someone's heart happens if feelings fade quickly.</li><li style=\"margin:.3rem 0\">While long time no see greets old friends, none of your business protects your private romantic life.</li></ul></section>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7de400a1-faa0-4084-8f08-40364520c082",
+   "title": "Lesson 4 · How to Decide What to Do",
+   "description": "These idioms help you navigate uncertainty, manage expectations, and make clear decisions in daily life.",
+   "items": [
+    {
+     "id": "c7395c44-f8c4-4fe7-82d7-a1ae8ce6ebd8",
+     "payload": {
+      "html": "<div style=\"display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem\"><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">30 minutes</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">4 parts</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">19 review questions</span></div><section aria-label=\"Lesson goals\" style=\"border-left:4px solid rgba(59,130,246,.55);background:rgba(59,130,246,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:0 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Lesson goals</div><p style=\"margin:0 0 .5rem;font-size:1.25rem;line-height:1.7\">After this lesson, you can:</p><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">Explain the meaning of the six idioms: don't get your hopes up, wait and see, sleep on it, plan of action, go with the flow, make up one's mind.</li><li style=\"margin:.3rem 0\">Identify which idiom fits a given situation.</li><li style=\"margin:.3rem 0\">Tell a correct use of an idiom from a wrong one.</li><li style=\"margin:.3rem 0\">Remember the exact form (without adding or removing words) when speaking and writing.</li></ul></section>"
+     }
+    },
+    {
+     "id": "eb93e0f0-414e-40c8-b125-1502db2bd7a1",
+     "payload": {
+      "html": "<nav aria-label=\"Lesson contents\" style=\"border:1px solid rgba(127,127,127,0.32);border-radius:.6rem;padding:.9rem 1.1rem;margin:0 0 1.4rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .5rem\">In this lesson</div><ol style=\"margin:0;padding:0;list-style:none;font-size:1.25rem;line-height:1.6;column-width:19rem;column-gap:2rem\"><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><a href=\"#muc-doan-truoc-1-phut\" style=\"text-decoration:none\">Guess first (1 minute)</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><a href=\"#muc-bon-thanh-ngu\" style=\"text-decoration:none\">Six idioms</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><a href=\"#muc-on-nhanh\" style=\"text-decoration:none\">Quick review</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><a href=\"#muc-noi-thu-viet-thu\" style=\"text-decoration:none\">Try speaking, try writing</a></li></ol></nav><h2 id=\"muc-doan-truoc-1-phut\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(59,130,246,.38);color:rgb(40,118,245)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><span>Guess first (1 minute)</span></h2><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Quick guess:</strong> match each phrase with a meaning, then click Check.</p><div data-match=\"1\"><ol data-match-items=\"1\" style=\"margin:.7rem 0;list-style:decimal;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m1\"><strong>don't get your hopes up</strong></li><li data-key=\"m2\"><strong>wait and see</strong></li><li data-key=\"m3\"><strong>sleep on it</strong></li><li data-key=\"m4\"><strong>plan of action</strong></li><li data-key=\"m5\"><strong>go with the flow</strong></li><li data-key=\"m6\"><strong>make up one's mind</strong></li></ol><ol type=\"A\" data-match-choices=\"1\" style=\"margin:.7rem 0;list-style:upper-alpha;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m2\">to delay making a decision or taking action until more information is available or the situation becomes clearer</li><li data-key=\"m6\">to decide</li><li data-key=\"m1\">do not expect something good to happen; be realistic</li><li data-key=\"m3\">to wait until the next day before deciding something</li><li data-key=\"m5\">to do what others are doing or accept the situation without resistance</li><li data-key=\"m4\">a detailed method or strategy for achieving a goal</li></ol></div><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">You don't need to be right — guessing wrong often helps you remember better than reading the answer directly.</p><h2 id=\"muc-bon-thanh-ngu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(139,92,246,.38);color:rgb(138,91,246)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><span>Six idioms</span></h2><h3 id=\"muc-1-don-t-get-your-hopes-up\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">1. don't get your hopes up</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446863814-749da5abdda2e229.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>don't get your hopes up</strong> — do not expect something good to happen; be realistic.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · imperative</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">Don't get your hopes up; the interview might not go well.</li><li style=\"margin:.2rem 0\">I told him not to get his hopes up about the promotion.</li><li style=\"margin:.2rem 0\">Don't get your hopes up about the concert; tickets might sell out quickly.</li></ul><aside style=\"border-left:4px solid rgba(217,150,40,.6);background:rgba(217,150,40,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(217,150,40);margin:0 0 .3rem\">🚧 Common Trap</div><div style=\"font-size:1.25rem;line-height:1.8\"></div></aside><h3 id=\"muc-2-wait-and-see\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">2. wait and see</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796262628708-3dcf4f56512d3a49.webp\" alt=\"Illustration: wait and see\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796278342070-020f1e4a7ce69f10.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>wait and see</strong> — to delay making a decision or taking action until more information is available or the situation becomes clearer.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">I don't know if the plan will work, so I will just wait and see.</li><li style=\"margin:.2rem 0\">Let's wait and see what happens before we spend the money.</li><li style=\"margin:.2rem 0\">The weather might change, so let us wait and see.</li></ul><aside style=\"border-left:4px solid rgba(220,90,60,.6);background:rgba(220,90,60,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(220,90,60);margin:0 0 .3rem\">⚠️ Note</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Note:</strong> Use this when you do not want to commit immediately and want to observe more.</div></aside><h3 id=\"muc-3-sleep-on-it\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">3. sleep on it</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796463694828-500764b6effe1145.webp\" alt=\"sleep on it\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446863467-f0480a9816e3a3fa.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>sleep on it</strong> — to wait until the next day before deciding something.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">Let me sleep on it and I'll tell you tomorrow.</li><li style=\"margin:.2rem 0\">It's a big decision, so I'll sleep on it.</li><li style=\"margin:.2rem 0\">I will sleep on that offer before giving you an answer.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> sleep for a night so your mind is clearer the next day. Very common when you do not want to answer immediately.</div></aside><h3 id=\"muc-4-plan-of-action\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">4. plan of action</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796261339461-f2b099f340a921c6.webp\" alt=\"Illustration: plan of action\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796276277933-d0935e0b340d2e59.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>plan of action</strong> — a detailed method or strategy for achieving a goal.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · noun phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">The carpenter presented a clear plan of action to fix the broken floor.</li><li style=\"margin:.2rem 0\">Without a solid plan of action, we will never finish this project on time.</li><li style=\"margin:.2rem 0\">The coach created a clear plan of action to win the match.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>How to remember:</strong> 'plan' means a scheme, 'action' means doing something; combined, they form a specific step to reach a goal.</div></aside><h3 id=\"muc-5-go-with-the-flow\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">5. go with the flow</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796266630331-27737e6c6105e162.webp\" alt=\"Illustration: go with the flow\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796278378661-0e1171f5ea1b4d48.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>go with the flow</strong> — to do what others are doing or accept the situation without resistance.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">We don't have a plan, so let's just go with the flow.</li><li style=\"margin:.2rem 0\">He decided to go with the flow and join the team's decision.</li><li style=\"margin:.2rem 0\">Since the weather changed, we decided to go with the flow.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> Like a flowing stream, do not resist but let the current carry you along.</div></aside><h3 id=\"muc-6-make-up-one-s-mind\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">6. make up one's mind</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796447062137-a366cc5f67c3639c.webp\" alt=\"make up one's mind\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796447062231-8f603c3254a2fef0.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>make up one's mind</strong> — to decide.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">I can't make up my mind what to eat.</li><li style=\"margin:.2rem 0\">She made up her mind to study abroad.</li><li style=\"margin:.2rem 0\">She finally made up her mind to join the hiking club.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>How to remember:</strong> Set your mind in one direction. one's changes with the subject: make up my / your / her mind.</div></aside><h2 id=\"muc-on-nhanh\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(13,148,136,.38);color:rgb(12,141,129)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><span>Quick review</span></h2>"
+     }
+    },
+    {
+     "id": "b44d0f16-521f-4235-a7a4-5482b0daa9c7",
+     "payload": {
+      "html": "<h2 id=\"muc-noi-thu-viet-thu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(217,150,40,.38);color:rgb(165,113,29)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><span>Try speaking, try writing</span></h2><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>3-minute challenge:</strong> Describe a recent difficult decision you faced. Did you need to wait and see, or did you sleep on it?</div></aside><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">Write or say your answer first, then compare it with the suggestion: <em>I had to choose a new job, so I decided to sleep on it before making up my mind.</em></p>"
+     }
+    },
+    {
+     "id": "d5daf460-34f3-4da7-a442-681c1097f049",
+     "payload": {
+      "html": "<section aria-label=\"Lesson summary\" style=\"border-left:4px solid rgba(34,139,110,.55);background:rgba(34,139,110,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:1.6rem 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Summary</div><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">Sometimes you must sleep on it before you can finally make up your mind about a choice.</li><li style=\"margin:.3rem 0\">While others suggest you go with the flow, you might prefer to create a detailed plan of action.</li></ul></section>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "8f1ef221-9f38-4a64-9389-9729fe84dd2e",
+   "title": "Lesson 5 · When Worry Makes You Angry",
+   "description": "These idioms help you describe intense fear, jealousy, stress, and anger when facing daily frustrations.",
+   "items": [
+    {
+     "id": "54a69108-7ae9-47bb-8491-86cd87d4638c",
+     "payload": {
+      "html": "<div style=\"display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem\"><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">30 minutes</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">4 parts</span><span style=\"display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(127,127,127,0.32);font-size:1rem;color:rgba(127,127,127,0.95)\">19 review questions</span></div><section aria-label=\"Lesson goals\" style=\"border-left:4px solid rgba(59,130,246,.55);background:rgba(59,130,246,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:0 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Lesson goals</div><p style=\"margin:0 0 .5rem;font-size:1.25rem;line-height:1.7\">After this lesson, you can:</p><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">Explain the meaning of the six idioms: scared to death, green with envy, peace of mind, the last straw, don't cry over spilled milk, lose one's temper.</li><li style=\"margin:.3rem 0\">Identify which idiom fits a given situation.</li><li style=\"margin:.3rem 0\">Tell a correct use of an idiom from a wrong one.</li><li style=\"margin:.3rem 0\">Remember the exact form (without adding or removing words) when speaking and writing.</li></ul></section>"
+     }
+    },
+    {
+     "id": "1026a4b8-7302-4e71-9ff1-97c3d2146e7e",
+     "payload": {
+      "html": "<nav aria-label=\"Lesson contents\" style=\"border:1px solid rgba(127,127,127,0.32);border-radius:.6rem;padding:.9rem 1.1rem;margin:0 0 1.4rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .5rem\">In this lesson</div><ol style=\"margin:0;padding:0;list-style:none;font-size:1.25rem;line-height:1.6;column-width:19rem;column-gap:2rem\"><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><a href=\"#muc-doan-truoc-1-phut\" style=\"text-decoration:none\">Guess first (1 minute)</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><a href=\"#muc-bon-thanh-ngu\" style=\"text-decoration:none\">Six idioms</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><a href=\"#muc-on-nhanh\" style=\"text-decoration:none\">Quick review</a></li><li style=\"margin:.35rem 0;break-inside:avoid;display:flex;align-items:center;gap:.55rem\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><a href=\"#muc-noi-thu-viet-thu\" style=\"text-decoration:none\">Try speaking, try writing</a></li></ol></nav><h2 id=\"muc-doan-truoc-1-phut\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(59,130,246,.38);color:rgb(40,118,245)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(59,130,246,.16);color:rgb(40,118,245);font-size:1.1rem;font-weight:700;flex:none\">1</span><span>Guess first (1 minute)</span></h2><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Quick guess:</strong> match each phrase with a meaning, then click Check.</p><div data-match=\"1\"><ol data-match-items=\"1\" style=\"margin:.7rem 0;list-style:decimal;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m1\"><strong>scared to death</strong></li><li data-key=\"m2\"><strong>green with envy</strong></li><li data-key=\"m3\"><strong>peace of mind</strong></li><li data-key=\"m4\"><strong>the last straw</strong></li><li data-key=\"m5\"><strong>don't cry over spilled milk</strong></li><li data-key=\"m6\"><strong>lose one's temper</strong></li></ol><ol type=\"A\" data-match-choices=\"1\" style=\"margin:.7rem 0;list-style:upper-alpha;padding-left:1.6rem;font-size:1.25rem;line-height:1.8\"><li data-key=\"m1\">extremely frightened, as if the fright could kill you</li><li data-key=\"m4\">one more small problem that finally makes you lose your patience</li><li data-key=\"m6\">to become angry and lose self-control</li><li data-key=\"m5\">don't be upset about something bad that has already happened and cannot be changed</li><li data-key=\"m3\">a state of mental calm and freedom from worry</li><li data-key=\"m2\">extremely jealous</li></ol></div><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">You don't need to be right — guessing wrong often helps you remember better than reading the answer directly.</p><h2 id=\"muc-bon-thanh-ngu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(139,92,246,.38);color:rgb(138,91,246)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(139,92,246,.16);color:rgb(138,91,246);font-size:1.1rem;font-weight:700;flex:none\">2</span><span>Six idioms</span></h2><h3 id=\"muc-1-scared-to-death\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">1. scared to death</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796261315946-815ea65f2290229c.webp\" alt=\"Illustration: scared to death\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796274217096-fd8d2882e4254dec.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>scared to death</strong> — extremely frightened.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · adjective</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">I was scared to death when the lights went out suddenly.</li><li style=\"margin:.2rem 0\">She is scared to death of spiders.</li><li style=\"margin:.2rem 0\">He was scared to death of the dark spider in the corner.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> So scared it feels like your heart will stop (die).</div></aside><h3 id=\"muc-2-green-with-envy\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">2. green with envy</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796223015842-9b38f016fb849a57.webp\" alt=\"Illustration: green with envy\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796272122399-994fbaa3df09b0be.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>green with envy</strong> — extremely jealous.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>intimate · adjective · adjective phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">When she saw her friend driving a new car, she was green with envy.</li><li style=\"margin:.2rem 0\">He was green with envy when he heard about his colleague's promotion.</li><li style=\"margin:.2rem 0\">The team was green with envy when the rivals won the trophy.</li></ul><aside style=\"border-left:4px solid rgba(217,150,40,.6);background:rgba(217,150,40,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(217,150,40);margin:0 0 .3rem\">🚧 Common Trap</div><div style=\"font-size:1.25rem;line-height:1.8\"></div></aside><h3 id=\"muc-3-peace-of-mind\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">3. peace of mind</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796261314180-bd0d66ba2322905c.webp\" alt=\"Illustration: peace of mind\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796274212781-1efcc170bd193c36.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>peace of mind</strong> — a state of mental calm and freedom from worry.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · noun phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">After paying off all debts, she finally found peace of mind.</li><li style=\"margin:.2rem 0\">I need some quiet time to get my peace of mind back.</li><li style=\"margin:.2rem 0\">Sleeping well gives me a true peace of mind tonight.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> \"peace\" (calm) + \"mind\" (thoughts) = no worry, a stable mood.</div></aside><h3 id=\"muc-4-the-last-straw\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">4. the last straw</h3><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796446766486-53cb50f01b508afb.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser cannot play this audio.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>the last straw</strong> — one more small problem that finally makes you lose your patience.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>informal · noun phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">My car broke down, and then I missed the bus; that was the last straw.</li><li style=\"margin:.2rem 0\">He forgot our anniversary again, which was the last straw for me.</li><li style=\"margin:.2rem 0\">The loud noise was the last straw for the baby.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\">Imagine a camel carrying a heavy load. One more small stick added to the pile breaks its back, just like one small issue breaks your patience.</div></aside><h3 id=\"muc-5-don-t-cry-over-spilled-milk\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">5. don't cry over spilled milk</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796406198934-8ae799d95e4e33df.webp\" alt=\"Illustration: don't cry over spilled milk\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796406198998-a81700d3da94b77a.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>don't cry over spilled milk</strong> — don't be upset about something bad that has already happened and cannot be changed.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · proverb · imperative</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">The vase is broken — don't cry over spilled milk.</li><li style=\"margin:.2rem 0\">I failed once; there's no use crying over spilled milk.</li><li style=\"margin:.2rem 0\">We missed the bus, but we should not cry over spilled milk.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> crying over spilled milk won't bring it back. Often used to comfort, like direct advice.</div></aside><h3 id=\"muc-6-lose-one-s-temper\" style=\"font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);padding-left:.6rem;color:rgb(138,91,246)\">6. lose one's temper</h3><figure style=\"margin:1rem 0\"><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796261317534-84a12e24e1374b7f.webp\" alt=\"Illustration: lose one's temper\" loading=\"lazy\" style=\"max-width:100%;max-height:60vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto\"></figure><p style=\"margin:.6rem 0;text-align:center\"><audio controls preload=\"none\" src=\"/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796274220656-7df3b34b6fc41966.mp4\" style=\"width:100%;max-width:34rem;display:block;margin-inline:auto\">Your browser does not support audio playback.</audio></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>lose one's temper</strong> — to become angry and lose self-control.</p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Register:</strong> <em>neutral · verb phrase</em></p><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\"><strong>Examples</strong></p><ul style=\"margin:.7rem 0;padding-left:1.4rem;font-size:1.25rem;line-height:1.8\"><li style=\"margin:.2rem 0\">He lost his temper and shouted at the driver.</li><li style=\"margin:.2rem 0\">You shouldn't lose your temper even when you are frustrated.</li><li style=\"margin:.2rem 0\">He lost his temper and threw his hat on the floor.</li></ul><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice Tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>Memory tip:</strong> 'lose one's temper' — when you lose your temper, you can no longer keep your calm.</div></aside><h2 id=\"muc-on-nhanh\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(13,148,136,.38);color:rgb(12,141,129)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(13,148,136,.16);color:rgb(12,141,129);font-size:1.1rem;font-weight:700;flex:none\">3</span><span>Quick review</span></h2>"
+     }
+    },
+    {
+     "id": "a6a9aede-d279-4607-82a9-58b7fa95753b",
+     "payload": {
+      "html": "<h2 id=\"muc-noi-thu-viet-thu\" style=\"font-size:1.7rem;margin:2.4rem 0 .9rem;scroll-margin-top:5rem;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;border-bottom:2px solid rgba(217,150,40,.38);color:rgb(165,113,29)\"><span style=\"display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:.5rem;background:rgba(217,150,40,.16);color:rgb(165,113,29);font-size:1.1rem;font-weight:700;flex:none\">4</span><span>Try speaking, try writing</span></h2><aside style=\"border-left:4px solid rgba(139,92,246,.6);background:rgba(139,92,246,.07);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0\"><div style=\"font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(139,92,246);margin:0 0 .3rem\">💡 Practice tip</div><div style=\"font-size:1.25rem;line-height:1.8\"><strong>3-minute challenge:</strong> Describe a time you were scared to death or lost your temper, then explain how you handled it.</div></aside><p style=\"margin:.7rem 0;font-size:1.25rem;line-height:1.8\">Write or say your answer first, then compare it with the suggestion: <em>I was scared to death when my car broke down, but I decided not to cry over spilled milk.</em></p>"
+     }
+    },
+    {
+     "id": "c18671e3-135c-4e1b-b214-790ad22fd105",
+     "payload": {
+      "html": "<section aria-label=\"Lesson summary\" style=\"border-left:4px solid rgba(34,139,110,.55);background:rgba(34,139,110,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:1.6rem 0 1.3rem\"><div style=\"font-size:1rem;font-weight:600;color:rgba(127,127,127,0.95);letter-spacing:.04em;text-transform:uppercase;margin:0 0 .35rem\">Summary</div><ul style=\"margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7\"><li style=\"margin:.3rem 0\">When you feel green with envy, that worry can quickly turn into losing your temper over small issues.</li><li style=\"margin:.3rem 0\">Instead of letting the last straw make you angry, remember not to cry over spilled milk.</li></ul></section>"
+     }
+    }
+   ]
+  }
+ ],
+ "quizzes": [
+  {
+   "lesson": 1,
+   "title": "Practice · Lesson 1: Working Hard and Taking It Easy",
+   "questions": [
+    {
+     "key": "e001-match",
+     "type": "matching",
+     "prompt": "Match each idiom with its meaning.",
+     "explanation": "Review the Quick review table to check each pair.",
+     "options": [
+      {
+       "label": "practice makes perfect",
+       "isCorrect": false
+      },
+      {
+       "label": "lend a hand",
+       "isCorrect": false
+      },
+      {
+       "label": "couch potato",
+       "isCorrect": false
+      },
+      {
+       "label": "take it easy",
+       "isCorrect": false
+      },
+      {
+       "label": "a piece of cake",
+       "isCorrect": false
+      },
+      {
+       "label": "get a move on",
+       "isCorrect": false
+      },
+      {
+       "label": "to help someone",
+       "isCorrect": false
+      },
+      {
+       "label": "someone who lazes around watching TV",
+       "isCorrect": false
+      },
+      {
+       "label": "to relax and avoid stress or worry",
+       "isCorrect": false
+      },
+      {
+       "label": "something that is very easy to do",
+       "isCorrect": false
+      },
+      {
+       "label": "to start moving or doing something quickly",
+       "isCorrect": false
+      },
+      {
+       "label": "repeated action leads to mastery",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-s1",
+     "type": "mcq",
+     "prompt": "Situation: 'A young tennis player hits the ball against a wall for hours every morning, focusing on form rather than winning a match right now.' — Which idiom describes this best?",
+     "explanation": "Answer: “practice makes perfect” — repeated action leads to mastery.",
+     "options": [
+      {
+       "label": "couch potato",
+       "isCorrect": false
+      },
+      {
+       "label": "practice makes perfect",
+       "isCorrect": true
+      },
+      {
+       "label": "lend a hand",
+       "isCorrect": false
+      },
+      {
+       "label": "get a move on",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-s2",
+     "type": "mcq",
+     "prompt": "Situation: 'A neighbor is struggling to move a large sofa into a new apartment and asks for assistance.' — Which idiom describes this best?",
+     "explanation": "Answer: “lend a hand” — to help someone.",
+     "options": [
+      {
+       "label": "practice makes perfect",
+       "isCorrect": false
+      },
+      {
+       "label": "a piece of cake",
+       "isCorrect": false
+      },
+      {
+       "label": "lend a hand",
+       "isCorrect": true
+      },
+      {
+       "label": "couch potato",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-s3",
+     "type": "mcq",
+     "prompt": "Situation: “After work, Ben lies on the sofa with a bag of chips and doesn't move until bedtime.” — which idiom fits best?",
+     "explanation": "Answer: “couch potato” — a person who spends too much time sitting or lying down, usually watching TV.",
+     "options": [
+      {
+       "label": "a piece of cake",
+       "isCorrect": false
+      },
+      {
+       "label": "get a move on",
+       "isCorrect": false
+      },
+      {
+       "label": "practice makes perfect",
+       "isCorrect": false
+      },
+      {
+       "label": "couch potato",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-s4",
+     "type": "mcq",
+     "prompt": "Situation: \"A friend is panicking about a small mistake in a report, but the manager tells him to calm down and not worry.\" — which idiom describes this best?",
+     "explanation": "Answer: “take it easy” — to relax and avoid stress or worry.",
+     "options": [
+      {
+       "label": "take it easy",
+       "isCorrect": true
+      },
+      {
+       "label": "practice makes perfect",
+       "isCorrect": false
+      },
+      {
+       "label": "a piece of cake",
+       "isCorrect": false
+      },
+      {
+       "label": "get a move on",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-s5",
+     "type": "mcq",
+     "prompt": "Situation: 'A student looked at the paper, smiled, and finished it in ten minutes because every question was simple.' — Which idiom describes this best?",
+     "explanation": "Answer: “a piece of cake” — something that is very easy to do.",
+     "options": [
+      {
+       "label": "take it easy",
+       "isCorrect": false
+      },
+      {
+       "label": "a piece of cake",
+       "isCorrect": true
+      },
+      {
+       "label": "get a move on",
+       "isCorrect": false
+      },
+      {
+       "label": "couch potato",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-s6",
+     "type": "mcq",
+     "prompt": "Situation: “The coach tells the players to stop resting and start running drills immediately.” — which idiom describes this best?",
+     "explanation": "Answer: “get a move on” — to start moving or doing something quickly.",
+     "options": [
+      {
+       "label": "practice makes perfect",
+       "isCorrect": false
+      },
+      {
+       "label": "take it easy",
+       "isCorrect": false
+      },
+      {
+       "label": "get a move on",
+       "isCorrect": true
+      },
+      {
+       "label": "lend a hand",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-t1",
+     "type": "true_false",
+     "prompt": "Does the sentence 'Practice makes perfect, so there is no point in rehearsing your speech even once.' use the idiom 'practice makes perfect' correctly?",
+     "explanation": "No: The proverb encourages repeated practice. 'practice makes perfect' means: repeated action leads to mastery.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-t2",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'lend a hand' correctly?\n'He offered to lend a hand when I was moving house.'",
+     "explanation": "Correct: offering help. 'Lend a hand' means: to help, offer assistance.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-p3",
+     "type": "mcq",
+     "prompt": "<p>Look at the picture: which idiom fits it?</p><p><img src=\"/api/lesson-media/images/10a531c0-b1c1-4883-a65c-164e7c3e189c-1795944810777-531e72ba4712db12.webp\" alt=\"Picture clue\" style=\"max-width:100%;max-height:40vh;border-radius:.5rem\"></p>",
+     "explanation": "Answer: “the apple of one's eye” — a person or thing that someone loves and treasures above all others.",
+     "options": [
+      {
+       "label": "lend a hand",
+       "isCorrect": false
+      },
+      {
+       "label": "practice makes perfect",
+       "isCorrect": false
+      },
+      {
+       "label": "get a move on",
+       "isCorrect": false
+      },
+      {
+       "label": "couch potato",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-t4",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom \"take it easy\" correctly?\n\"He told his nervous friend to take it easy because the problem was minor.\"",
+     "explanation": "Correct: advising to relax and worry less. \"take it easy\" means: relax, don't worry too much.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-t5",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'a piece of cake' correctly?\n'The test was a piece of cake, so everybody found it very difficult.'",
+     "explanation": "Wrong: 'a piece of cake' means very easy, not difficult. 'a piece of cake' means: as easy as eating candy, very easy.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-t6",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom \"get a move on\" correctly?\n\"The teacher told the students to get a move on so they could finish the test.\"",
+     "explanation": "Correct: tell someone to act faster. \"get a move on\" means: hurry up, take action now.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e001-g1",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\npractice makes ____",
+     "explanation": "Full form: “practice makes perfect” — repeated action leads to mastery.",
+     "options": [
+      {
+       "label": "perfect",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-g2",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization):\nlend a ____",
+     "explanation": "Full form: “lend a hand” — to help someone.",
+     "options": [
+      {
+       "label": "hand",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-g3",
+     "type": "fill_in",
+     "prompt": "Complete the idiom (one word; capital letters don't matter):\ncouch ____",
+     "explanation": "Full form: “couch potato” — a person who spends too much time sitting or lying down, usually watching TV.",
+     "options": [
+      {
+       "label": "potato",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-g4",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization):\ntake it ____",
+     "explanation": "Full form: “take it easy” — to relax and avoid stress or worry.",
+     "options": [
+      {
+       "label": "easy",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-g5",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\na piece of ____",
+     "explanation": "Full form: “a piece of cake” — something that is very easy to do.",
+     "options": [
+      {
+       "label": "cake",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e001-g6",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization):\nget a ____ on",
+     "explanation": "Full form: “get a move on” — to start moving or doing something quickly.",
+     "options": [
+      {
+       "label": "move",
+       "isCorrect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 2,
+   "title": "Practice · Lesson 2: When Learning Gets Tough",
+   "questions": [
+    {
+     "key": "e002-match",
+     "type": "matching",
+     "prompt": "Match each idiom with its meaning.",
+     "explanation": "Review the Quick review table to check each pair.",
+     "options": [
+      {
+       "label": "easier said than done",
+       "isCorrect": false
+      },
+      {
+       "label": "hit the nail on the head",
+       "isCorrect": false
+      },
+      {
+       "label": "get the picture",
+       "isCorrect": false
+      },
+      {
+       "label": "don't judge a book by its cover",
+       "isCorrect": false
+      },
+      {
+       "label": "miss the point",
+       "isCorrect": false
+      },
+      {
+       "label": "learn by heart",
+       "isCorrect": false
+      },
+      {
+       "label": "to describe exactly what is causing a situation or problem",
+       "isCorrect": false
+      },
+      {
+       "label": "to understand the situation or meaning of something completely",
+       "isCorrect": false
+      },
+      {
+       "label": "don't decide what someone or something is like based only on how it looks",
+       "isCorrect": false
+      },
+      {
+       "label": "to fail to understand or address the main issue",
+       "isCorrect": false
+      },
+      {
+       "label": "to memorize something completely so it can be recited from memory",
+       "isCorrect": false
+      },
+      {
+       "label": "simple to suggest but hard to actually carry out",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-s1",
+     "type": "mcq",
+     "prompt": "Situation: 'A manager tells a new employee that fixing the broken machine will take only five minutes, but the employee spends the whole day trying to repair it.' — Which idiom describes this best?",
+     "explanation": "Answer: “easier said than done” — simple to suggest but hard to actually carry out.",
+     "options": [
+      {
+       "label": "hit the nail on the head",
+       "isCorrect": false
+      },
+      {
+       "label": "learn by heart",
+       "isCorrect": false
+      },
+      {
+       "label": "easier said than done",
+       "isCorrect": true
+      },
+      {
+       "label": "miss the point",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-s2",
+     "type": "mcq",
+     "prompt": "Situation: 'A manager explains that the project failed because the team was not given enough time to finish the work.' — which idiom fits best?",
+     "explanation": "Answer: “hit the nail on the head” — to describe exactly what is causing a situation or problem.",
+     "options": [
+      {
+       "label": "don't judge a book by its cover",
+       "isCorrect": false
+      },
+      {
+       "label": "get the picture",
+       "isCorrect": false
+      },
+      {
+       "label": "learn by heart",
+       "isCorrect": false
+      },
+      {
+       "label": "hit the nail on the head",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e002-s3",
+     "type": "mcq",
+     "prompt": "Situation: 'After the manager showed the budget report and explained the cuts, the team finally understood why the project was delayed.' — Which idiom describes this best?",
+     "explanation": "Answer: “get the picture” — to understand the situation or meaning of something completely.",
+     "options": [
+      {
+       "label": "get the picture",
+       "isCorrect": true
+      },
+      {
+       "label": "don't judge a book by its cover",
+       "isCorrect": false
+      },
+      {
+       "label": "learn by heart",
+       "isCorrect": false
+      },
+      {
+       "label": "miss the point",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-s4",
+     "type": "mcq",
+     "prompt": "Situation: 'The shabby little restaurant had no sign and a plain door, yet inside it served the best food the visitors had eaten all year.' — which idiom describes this best?",
+     "explanation": "Answer: “don't judge a book by its cover” — don't decide what someone or something is like based only on how it looks.",
+     "options": [
+      {
+       "label": "hit the nail on the head",
+       "isCorrect": false
+      },
+      {
+       "label": "don't judge a book by its cover",
+       "isCorrect": true
+      },
+      {
+       "label": "easier said than done",
+       "isCorrect": false
+      },
+      {
+       "label": "get the picture",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-s5",
+     "type": "mcq",
+     "prompt": "Situation: \"The manager explained that the goal was to save money, but the team kept arguing about which brand of pens to buy.\" — Which idiom describes this best?",
+     "explanation": "Answer: “miss the point” — to fail to understand or address the main issue.",
+     "options": [
+      {
+       "label": "hit the nail on the head",
+       "isCorrect": false
+      },
+      {
+       "label": "don't judge a book by its cover",
+       "isCorrect": false
+      },
+      {
+       "label": "miss the point",
+       "isCorrect": true
+      },
+      {
+       "label": "get the picture",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-s6",
+     "type": "mcq",
+     "prompt": "Situation: \"A student recites a long list of historical dates without looking at any notes.\" — which idiom describes this best?",
+     "explanation": "Answer: “learn by heart” — to memorize something completely so it can be recited from memory.",
+     "options": [
+      {
+       "label": "don't judge a book by its cover",
+       "isCorrect": false
+      },
+      {
+       "label": "get the picture",
+       "isCorrect": false
+      },
+      {
+       "label": "miss the point",
+       "isCorrect": false
+      },
+      {
+       "label": "learn by heart",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e002-t1",
+     "type": "true_false",
+     "prompt": "Does the sentence 'Saving enough money for a house is easier said than done.' use the idiom 'easier said than done' correctly?",
+     "explanation": "Yes: The sentence correctly describes a goal that sounds simple to propose but is actually difficult to achieve in reality. 'easier said than done' means: simple to suggest but hard to actually carry out.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-t2",
+     "type": "true_false",
+     "prompt": "Does the sentence 'His comment hit the nail on the head regarding the cause of the delay.' use the idiom 'hit the nail on the head' correctly?",
+     "explanation": "Yes: it points out the exact cause of the delay. 'hit the nail on the head' means: to say exactly what is correct.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-t3",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'get the picture' correctly?\n'She didn't get the picture, so she kept asking the same basic questions.'",
+     "explanation": "Correct: she did not understand the situation clearly, so she kept asking. 'get the picture' means: to understand the full situation and the meaning.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-t4",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'don't judge a book by its cover' correctly?\n'She said, \"Don't judge a book by its cover\" after he turned out to be very kind despite looking tough.'",
+     "explanation": "Correct: appearances do not reflect the person. 'don't judge a book by its cover' means: don't judge by appearances.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-t5",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom \"miss the point\" correctly?\n\"She missed the point by focusing on the small typo instead of the main argument in the essay.\"",
+     "explanation": "Correct: focusing on a small detail instead of the main issue. \"miss the point\" means: failing to understand the main idea.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e002-t6",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'learn by heart' correctly?\n'She learned the speech by heart before the presentation.'",
+     "explanation": "Incorrect: this sentence is used correctly; a wrong context sentence is needed. 'learn by heart' means: to memorize by rote.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e002-g1",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\neasier ____ than done",
+     "explanation": "Full form: “easier said than done” — simple to suggest but hard to actually carry out.",
+     "options": [
+      {
+       "label": "said",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e002-g2",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nhit the ____ on the head",
+     "explanation": "Full form: “hit the nail on the head” — to describe exactly what is causing a situation or problem.",
+     "options": [
+      {
+       "label": "nail",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e002-g3",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nget the ____",
+     "explanation": "Full form: “get the picture” — to understand the situation or meaning of something completely.",
+     "options": [
+      {
+       "label": "picture",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e002-g4",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\ndon't judge a book by its ____",
+     "explanation": "Full form: “don't judge a book by its cover” — don't decide what someone or something is like based only on how it looks.",
+     "options": [
+      {
+       "label": "cover",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e002-g5",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization):\nmiss the ____",
+     "explanation": "Full form: “miss the point” — to fail to understand or address the main issue.",
+     "options": [
+      {
+       "label": "point",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e002-g6",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization needed):\nlearn by ____",
+     "explanation": "Full form: “learn by heart” — to memorize something completely so it can be recited from memory.",
+     "options": [
+      {
+       "label": "heart",
+       "isCorrect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 3,
+   "title": "Practice · Lesson 3: When Love Feels New",
+   "questions": [
+    {
+     "key": "e003-match",
+     "type": "matching",
+     "prompt": "Match each idiom with its meaning.",
+     "explanation": "Review the Quick review table to check each pair.",
+     "options": [
+      {
+       "label": "love at first sight",
+       "isCorrect": false
+      },
+      {
+       "label": "break the ice",
+       "isCorrect": false
+      },
+      {
+       "label": "break someone's heart",
+       "isCorrect": false
+      },
+      {
+       "label": "long time no see",
+       "isCorrect": false
+      },
+      {
+       "label": "fall in love",
+       "isCorrect": false
+      },
+      {
+       "label": "none of someone's business",
+       "isCorrect": false
+      },
+      {
+       "label": "to make people feel more relaxed in a social situation",
+       "isCorrect": false
+      },
+      {
+       "label": "to cause someone great emotional pain, usually by ending a relationship",
+       "isCorrect": false
+      },
+      {
+       "label": "a casual greeting used when meeting someone after a long period",
+       "isCorrect": false
+      },
+      {
+       "label": "to begin to love someone romantically",
+       "isCorrect": false
+      },
+      {
+       "label": "not something that concerns that person",
+       "isCorrect": false
+      },
+      {
+       "label": "to fall in love with someone immediately upon seeing them",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-s1",
+     "type": "mcq",
+     "prompt": "Situation: 'Two strangers locked eyes at a crowded party and instantly felt a strong romantic pull.' — which idiom describes this best?",
+     "explanation": "Answer: “love at first sight” — to fall in love with someone immediately upon seeing them.",
+     "options": [
+      {
+       "label": "break someone's heart",
+       "isCorrect": false
+      },
+      {
+       "label": "none of someone's business",
+       "isCorrect": false
+      },
+      {
+       "label": "fall in love",
+       "isCorrect": false
+      },
+      {
+       "label": "love at first sight",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e003-s2",
+     "type": "mcq",
+     "prompt": "Situation: 'At the first class, nobody knew each other, so the teacher began with a funny game to help students relax and talk.' — Which idiom describes this best?",
+     "explanation": "Answer: “break the ice” — to make people feel more relaxed in a social situation.",
+     "options": [
+      {
+       "label": "break the ice",
+       "isCorrect": true
+      },
+      {
+       "label": "none of someone's business",
+       "isCorrect": false
+      },
+      {
+       "label": "fall in love",
+       "isCorrect": false
+      },
+      {
+       "label": "long time no see",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-s3",
+     "type": "mcq",
+     "prompt": "Situation: “A person ended their long-term relationship suddenly, leaving their partner devastated and crying.” — which idiom describes this best?",
+     "explanation": "Answer: “break someone's heart” — to cause someone great emotional pain, usually by ending a relationship.",
+     "options": [
+      {
+       "label": "none of someone's business",
+       "isCorrect": false
+      },
+      {
+       "label": "break someone's heart",
+       "isCorrect": true
+      },
+      {
+       "label": "love at first sight",
+       "isCorrect": false
+      },
+      {
+       "label": "long time no see",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-s4",
+     "type": "mcq",
+     "prompt": "Situation: \"Two friends bump into each other at a supermarket after not meeting for five years.\" — Which idiom describes this best?",
+     "explanation": "Answer: “long time no see” — a casual greeting used when meeting someone after a long period.",
+     "options": [
+      {
+       "label": "love at first sight",
+       "isCorrect": false
+      },
+      {
+       "label": "fall in love",
+       "isCorrect": false
+      },
+      {
+       "label": "long time no see",
+       "isCorrect": true
+      },
+      {
+       "label": "break the ice",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-s5",
+     "type": "mcq",
+     "prompt": "Situation: 'A man and a woman met at a coffee shop and realized they felt an instant deep connection.' — which idiom describes this best?",
+     "explanation": "Answer: “fall in love” — to begin to love someone romantically.",
+     "options": [
+      {
+       "label": "none of someone's business",
+       "isCorrect": false
+      },
+      {
+       "label": "break the ice",
+       "isCorrect": false
+      },
+      {
+       "label": "love at first sight",
+       "isCorrect": false
+      },
+      {
+       "label": "fall in love",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e003-s6",
+     "type": "mcq",
+     "prompt": "Situation: “A neighbour keeps asking how much rent I pay, but I think that question is private and not something she should know.” — which idiom describes this best?",
+     "explanation": "Answer: “none of someone's business” — not something that concerns that person.",
+     "options": [
+      {
+       "label": "none of someone's business",
+       "isCorrect": true
+      },
+      {
+       "label": "long time no see",
+       "isCorrect": false
+      },
+      {
+       "label": "fall in love",
+       "isCorrect": false
+      },
+      {
+       "label": "break the ice",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-t1",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'love at first sight' correctly?\n'He knew it was love at first sight the moment he saw her.'",
+     "explanation": "Correct: this sentence describes the feeling of love immediately upon meeting someone. 'love at first sight' means: to fall in love the first time you see someone.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-t2",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'break the ice' correctly?\n'The teacher played a game to break the ice at the start of the course.'",
+     "explanation": "Correct: it makes the class less awkward. 'break the ice' means: to relieve awkwardness and start a conversation.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-t3",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom “break someone's heart” correctly?\n“She broke his heart by cheating on him.”",
+     "explanation": "Correct: the act of betrayal causes great suffering. “break someone's heart” means: to break someone's heart.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-t4",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom \"long time no see\" correctly?\n\"She said \"long time no see\" to her neighbor who she saw yesterday.\"",
+     "explanation": "Incorrect: this phrase is for people meeting after a long time, not yesterday. \"long time no see\" means: it has been a long time since we met.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e003-t5",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'fall in love' correctly?\n'They fell in love after arguing for hours about politics.'",
+     "explanation": "Correct: this sentence describes starting to love someone deeply after a period of arguing. 'fall in love' means: to love someone deeply.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-t6",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom \"none of someone's business\" correctly?\n\"She asked to read my diary, and I answered, \"It's none of your business — please give it back.\"\"",
+     "explanation": "Correct: emphasizing privacy and not wanting others to interfere. \"none of someone's business\" means: not anyone's concern, do not interfere.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e003-g1",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nlove at first ____",
+     "explanation": "Full form: “love at first sight” — to fall in love with someone immediately upon seeing them.",
+     "options": [
+      {
+       "label": "sight",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e003-g2",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters needed):\nbreak the ____",
+     "explanation": "Full form: “break the ice” — to make people feel more relaxed in a social situation.",
+     "options": [
+      {
+       "label": "ice",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e003-g3",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization):\nbreak someone's ____",
+     "explanation": "Full form: “break someone's heart” — to cause someone great emotional pain, usually by ending a relationship.",
+     "options": [
+      {
+       "label": "heart",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e003-g4",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nlong ____ no see",
+     "explanation": "Full form: “long time no see” — a casual greeting used when meeting someone after a long period.",
+     "options": [
+      {
+       "label": "time",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e003-g5",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nfall ____ in love",
+     "explanation": "Full form: “fall in love” — to begin to love someone romantically.",
+     "options": [
+      {
+       "label": "deeply",
+       "isCorrect": true
+      },
+      {
+       "label": "hard",
+       "isCorrect": true
+      },
+      {
+       "label": "madly",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e003-g6",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letter):\nnone of someone's ____",
+     "explanation": "Full form: “none of someone's business” — not something that concerns that person.",
+     "options": [
+      {
+       "label": "business",
+       "isCorrect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 4,
+   "title": "Practice · Lesson 4: How to Decide What to Do",
+   "questions": [
+    {
+     "key": "e004-match",
+     "type": "matching",
+     "prompt": "Match each idiom with its meaning.",
+     "explanation": "Review the Quick review table to check each pair.",
+     "options": [
+      {
+       "label": "don't get your hopes up",
+       "isCorrect": false
+      },
+      {
+       "label": "wait and see",
+       "isCorrect": false
+      },
+      {
+       "label": "sleep on it",
+       "isCorrect": false
+      },
+      {
+       "label": "plan of action",
+       "isCorrect": false
+      },
+      {
+       "label": "go with the flow",
+       "isCorrect": false
+      },
+      {
+       "label": "make up one's mind",
+       "isCorrect": false
+      },
+      {
+       "label": "to delay making a decision or taking action until more information is available or the situation becomes clearer",
+       "isCorrect": false
+      },
+      {
+       "label": "to wait until the next day before deciding something",
+       "isCorrect": false
+      },
+      {
+       "label": "a detailed method or strategy for achieving a goal",
+       "isCorrect": false
+      },
+      {
+       "label": "to do what others are doing or accept the situation without resistance",
+       "isCorrect": false
+      },
+      {
+       "label": "to decide",
+       "isCorrect": false
+      },
+      {
+       "label": "do not expect something good to happen; be realistic",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e004-s1",
+     "type": "mcq",
+     "prompt": "Situation: 'A manager warned an employee that the budget cuts might mean no bonus this year.' — Which idiom describes this best?",
+     "explanation": "Answer: “don't get your hopes up” — do not expect something good to happen; be realistic.",
+     "options": [
+      {
+       "label": "don't get your hopes up",
+       "isCorrect": true
+      },
+      {
+       "label": "sleep on it",
+       "isCorrect": false
+      },
+      {
+       "label": "plan of action",
+       "isCorrect": false
+      },
+      {
+       "label": "wait and see",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e004-s2",
+     "type": "mcq",
+     "prompt": "Situation: A committee member refuses to vote on the new policy until the results of the pilot program are published. Which idiom describes this best?",
+     "explanation": "Answer: “wait and see” — to delay making a decision or taking action until more information is available or the situation becomes clearer.",
+     "options": [
+      {
+       "label": "go with the flow",
+       "isCorrect": false
+      },
+      {
+       "label": "wait and see",
+       "isCorrect": true
+      },
+      {
+       "label": "make up one's mind",
+       "isCorrect": false
+      },
+      {
+       "label": "don't get your hopes up",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e004-s3",
+     "type": "mcq",
+     "prompt": "Situation: 'A friend asks you to join an expensive trip, and you tell him that you will answer him after thinking overnight.' — which idiom describes this best?",
+     "explanation": "Answer: “sleep on it” — to wait until the next day before deciding something.",
+     "options": [
+      {
+       "label": "don't get your hopes up",
+       "isCorrect": false
+      },
+      {
+       "label": "make up one's mind",
+       "isCorrect": false
+      },
+      {
+       "label": "sleep on it",
+       "isCorrect": true
+      },
+      {
+       "label": "go with the flow",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e004-s4",
+     "type": "mcq",
+     "prompt": "Situation: 'A manager outlines the specific steps, deadlines, and resources needed to complete the renovation project.' — Which idiom describes this best?",
+     "explanation": "Answer: “plan of action” — a detailed method or strategy for achieving a goal.",
+     "options": [
+      {
+       "label": "go with the flow",
+       "isCorrect": false
+      },
+      {
+       "label": "sleep on it",
+       "isCorrect": false
+      },
+      {
+       "label": "don't get your hopes up",
+       "isCorrect": false
+      },
+      {
+       "label": "plan of action",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-s5",
+     "type": "mcq",
+     "prompt": "Situation: A group of friends is unsure where to eat, so they decide to follow the suggestion of the majority. Which idiom best describes this?",
+     "explanation": "Answer: “go with the flow” — to do what others are doing or accept the situation without resistance.",
+     "options": [
+      {
+       "label": "go with the flow",
+       "isCorrect": true
+      },
+      {
+       "label": "wait and see",
+       "isCorrect": false
+      },
+      {
+       "label": "sleep on it",
+       "isCorrect": false
+      },
+      {
+       "label": "make up one's mind",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e004-s6",
+     "type": "mcq",
+     "prompt": "Situation: “After weighing the choices for a week, Mai finally told her family which university she had chosen.” — which idiom describes this best?",
+     "explanation": "Answer: “make up one's mind” — to decide.",
+     "options": [
+      {
+       "label": "wait and see",
+       "isCorrect": false
+      },
+      {
+       "label": "make up one's mind",
+       "isCorrect": true
+      },
+      {
+       "label": "don't get your hopes up",
+       "isCorrect": false
+      },
+      {
+       "label": "go with the flow",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e004-t1",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'don't get your hopes up' correctly?\n'You should get your hopes up because the project is guaranteed to succeed.'",
+     "explanation": "Incorrect: this sentence advises high hope, which contradicts the meaning of warning against over-hoping. 'don't get your hopes up' means: don't expect too much.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-t2",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'wait and see' correctly? She decided to wait and see by immediately signing the contract without reading it.",
+     "explanation": "Incorrect: Signing the contract immediately is a hasty action, opposite to waiting to see what happens. 'Wait and see' means: wait and then see what happens.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-t3",
+     "type": "true_false",
+     "prompt": "Is the sentence using the idiom 'sleep on it' correct in meaning?\n'I'm not sure yet; let me sleep on it before I answer.'",
+     "explanation": "Correct: to wait overnight. 'sleep on it' means: to wait overnight to think more before deciding.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e004-t4",
+     "type": "true_false",
+     "prompt": "Is the following sentence used correctly with the idiom 'plan of action'?\n'The team has a vague idea but no plan of action to solve the structural issue.'",
+     "explanation": "Incorrect: this sentence says there is no specific plan, while 'plan of action' means having a detailed method. 'Plan of action' means: a plan of action, a specific method.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-t5",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom go with the flow correctly?\nShe went with the flow and refused to listen to anyone's opinion.",
+     "explanation": "Incorrect: refusing to listen contradicts going with the flow and accepting things. go with the flow means: go with the flow, follow what others do.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-t6",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom \"make up one's mind\" correctly?\n\"He couldn't make up his mind, so he decided quickly.\"",
+     "explanation": "Incorrect: \"couldn't make up his mind\" means unable to decide, which contradicts \"decided quickly\". \"make up one's mind\" means: to decide, to reach a decision.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-g1",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\ndon't get your ____ up",
+     "explanation": "Full form: “don't get your hopes up” — do not expect something good to happen; be realistic.",
+     "options": [
+      {
+       "label": "hopes",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-g2",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters needed): wait and ____",
+     "explanation": "Full form: “wait and see” — to delay making a decision or taking action until more information is available or the situation becomes clearer.",
+     "options": [
+      {
+       "label": "see",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-g3",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nsleep on ____",
+     "explanation": "Full form: “sleep on it” — to wait until the next day before deciding something.",
+     "options": [
+      {
+       "label": "it",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-g4",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization):\nplan of ____",
+     "explanation": "Full form: “plan of action” — a detailed method or strategy for achieving a goal.",
+     "options": [
+      {
+       "label": "action",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-g5",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\ngo with the ____",
+     "explanation": "Full form: “go with the flow” — to do what others are doing or accept the situation without resistance.",
+     "options": [
+      {
+       "label": "flow",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e004-g6",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization):\nmake up one's ____",
+     "explanation": "Full form: “make up one's mind” — to decide.",
+     "options": [
+      {
+       "label": "mind",
+       "isCorrect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lesson": 5,
+   "title": "Practice · Lesson 5: When Worry Makes You Angry",
+   "questions": [
+    {
+     "key": "e005-match",
+     "type": "matching",
+     "prompt": "Match each idiom with its meaning.",
+     "explanation": "Review the Quick review table to check each pair.",
+     "options": [
+      {
+       "label": "scared to death",
+       "isCorrect": false
+      },
+      {
+       "label": "green with envy",
+       "isCorrect": false
+      },
+      {
+       "label": "peace of mind",
+       "isCorrect": false
+      },
+      {
+       "label": "the last straw",
+       "isCorrect": false
+      },
+      {
+       "label": "don't cry over spilled milk",
+       "isCorrect": false
+      },
+      {
+       "label": "lose one's temper",
+       "isCorrect": false
+      },
+      {
+       "label": "extremely jealous",
+       "isCorrect": false
+      },
+      {
+       "label": "a state of mental calm and freedom from worry",
+       "isCorrect": false
+      },
+      {
+       "label": "one more small problem that finally makes you lose your patience",
+       "isCorrect": false
+      },
+      {
+       "label": "don't be upset about something bad that has already happened and cannot be changed",
+       "isCorrect": false
+      },
+      {
+       "label": "to become angry and lose self-control",
+       "isCorrect": false
+      },
+      {
+       "label": "extremely frightened, as if the fright could kill you",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e005-s1",
+     "type": "mcq",
+     "prompt": "Situation: \"A loud crash happened in the middle of the night, and the child woke up screaming in terror.\" Which idiom fits best?",
+     "explanation": "Answer: “scared to death” — extremely frightened.",
+     "options": [
+      {
+       "label": "lose one's temper",
+       "isCorrect": false
+      },
+      {
+       "label": "scared to death",
+       "isCorrect": true
+      },
+      {
+       "label": "the last straw",
+       "isCorrect": false
+      },
+      {
+       "label": "don't cry over spilled milk",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e005-s2",
+     "type": "mcq",
+     "prompt": "Situation: “A student watches another classmate receive a scholarship and feels a deep sense of jealousy and resentment.” — which idiom fits best?",
+     "explanation": "Answer: “green with envy” — extremely jealous.",
+     "options": [
+      {
+       "label": "the last straw",
+       "isCorrect": false
+      },
+      {
+       "label": "scared to death",
+       "isCorrect": false
+      },
+      {
+       "label": "green with envy",
+       "isCorrect": true
+      },
+      {
+       "label": "peace of mind",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e005-s3",
+     "type": "mcq",
+     "prompt": "Situation: \"A person stops checking their phone constantly and feels a sudden relief from anxiety after finishing a difficult project.\" — which idiom describes this best?",
+     "explanation": "Answer: “peace of mind” — a state of mental calm and freedom from worry.",
+     "options": [
+      {
+       "label": "green with envy",
+       "isCorrect": false
+      },
+      {
+       "label": "scared to death",
+       "isCorrect": false
+      },
+      {
+       "label": "don't cry over spilled milk",
+       "isCorrect": false
+      },
+      {
+       "label": "peace of mind",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-s4",
+     "type": "mcq",
+     "prompt": "Situation: 'A tired parent has already cleaned the messy kitchen, done the laundry, and prepared dinner, but now the child spills a whole glass of milk on the floor.' — Which idiom describes this best?",
+     "explanation": "Answer: “the last straw” — one more small problem that finally makes you lose your patience.",
+     "options": [
+      {
+       "label": "the last straw",
+       "isCorrect": true
+      },
+      {
+       "label": "scared to death",
+       "isCorrect": false
+      },
+      {
+       "label": "peace of mind",
+       "isCorrect": false
+      },
+      {
+       "label": "green with envy",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e005-s5",
+     "type": "mcq",
+     "prompt": "Situation: 'After the team lost the match because of one mistake, the coach told the players to stop blaming themselves and look ahead to the next game.' — which idiom describes this best?",
+     "explanation": "Answer: “don't cry over spilled milk” — don't be upset about something bad that has already happened and cannot be changed.",
+     "options": [
+      {
+       "label": "green with envy",
+       "isCorrect": false
+      },
+      {
+       "label": "don't cry over spilled milk",
+       "isCorrect": true
+      },
+      {
+       "label": "the last straw",
+       "isCorrect": false
+      },
+      {
+       "label": "peace of mind",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e005-s6",
+     "type": "mcq",
+     "prompt": "Situation: 'A teacher who usually speaks softly suddenly slammed a book on the desk and yelled at the noisy students.' — which idiom describes this best?",
+     "explanation": "Answer: “lose one's temper” — to become angry and lose self-control.",
+     "options": [
+      {
+       "label": "scared to death",
+       "isCorrect": false
+      },
+      {
+       "label": "green with envy",
+       "isCorrect": false
+      },
+      {
+       "label": "lose one's temper",
+       "isCorrect": true
+      },
+      {
+       "label": "don't cry over spilled milk",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e005-t1",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom \"scared to death\" correctly?\n\"He was scared to death when he saw a spider on his hand.\"",
+     "explanation": "Incorrect: The sentence uses the idiom correctly in context. \"scared to death\" means: extremely frightened.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-t2",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom “green with envy” correctly?\n“He was green with envy when he saw his brother win the lottery.”",
+     "explanation": "Correct: he was extremely jealous. “green with envy” means: extremely jealous.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e005-t3",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'peace of mind' correctly?\nHe lost his peace of mind because he was too worried about the upcoming exam.",
+     "explanation": "Correct: worry takes away inner calm. 'peace of mind' means: inner calm.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": true
+      },
+      {
+       "label": "False",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "key": "e005-t4",
+     "type": "true_false",
+     "prompt": "Does the sentence 'The kind note from her neighbour was the last straw, and she smiled happily all afternoon.' use the idiom 'the last straw' correctly?",
+     "explanation": "No: The last straw is a final annoyance that ends someone's patience, not a pleasant surprise. 'the last straw' means: one more small problem that finally makes you lose your patience.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-t5",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'don't cry over spilled milk' correctly?\n'Don't cry over spilled milk means that you should keep complaining about past mistakes.'",
+     "explanation": "Incorrect: this sentence advises not to dwell on the past, not to keep complaining. 'don't cry over spilled milk' means: don't dwell on the past.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-t6",
+     "type": "true_false",
+     "prompt": "Is the following sentence using the idiom 'lose one's temper' correctly?\n'He lost his temper and calmly explained the rules to the students.'",
+     "explanation": "Incorrect: 'calmly explained' contradicts 'losing one's temper'. 'lose one's temper' means: to lose one's cool, to get angry.",
+     "options": [
+      {
+       "label": "True",
+       "isCorrect": false
+      },
+      {
+       "label": "False",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-g1",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization needed):\nscared to ____",
+     "explanation": "Full form: 'scared to death' — extremely frightened.",
+     "options": [
+      {
+       "label": "death",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-g2",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\n____ with envy",
+     "explanation": "Full form: “green with envy” — extremely jealous.",
+     "options": [
+      {
+       "label": "green",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-g3",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\npeace of ____",
+     "explanation": "Full form: “peace of mind” — a state of mental calm and freedom from worry.",
+     "options": [
+      {
+       "label": "mind",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-g4",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nthe last ____",
+     "explanation": "Full form: “the last straw” — one more small problem that finally makes you lose your patience.",
+     "options": [
+      {
+       "label": "straw",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-g5",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\ndon't cry over spilled ____",
+     "explanation": "Full form: “don't cry over spilled milk” — don't be upset about something bad that has already happened and cannot be changed.",
+     "options": [
+      {
+       "label": "milk",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "key": "e005-g6",
+     "type": "fill_in",
+     "prompt": "Fill in the missing part of the idiom (one word, no capitalization):\nlose ____ temper",
+     "explanation": "Full form: “lose one's temper” — to become angry and lose self-control.",
+     "options": [
+      {
+       "label": "one",
+       "isCorrect": true
+      },
+      {
+       "label": "his",
+       "isCorrect": true
+      },
+      {
+       "label": "her",
+       "isCorrect": true
+      },
+      {
+       "label": "your",
+       "isCorrect": true
+      },
+      {
+       "label": "my",
+       "isCorrect": true
+      },
+      {
+       "label": "their",
+       "isCorrect": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

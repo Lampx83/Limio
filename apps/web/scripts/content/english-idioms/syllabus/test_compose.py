@@ -72,6 +72,13 @@ class ComposeTest(unittest.TestCase):
         choices = self.first["contents"][1].split('data-match-choices="1"')[1].split("</ol>")[0]
         self.assertNotEqual(re.findall(r'data-key="(m\d)"', choices), [f"m{k}" for k in range(1, 7)])
 
+    def test_question_text_never_keeps_html_codes_from_the_old_course(self):
+        self.blocks["l1-1"]["situation"]["prompt"] = "Situation: &quot;It rained.&quot; Which idiom fits best?"
+        self.blocks["l1-2"]["check"]["explanation"] = "Incorrect: &quot;x&quot; &amp; y."
+        qs = compose(self.lessons, self.blocks, self.text)["modules"][0]["lessons"][0]["quiz"]["questions"]
+        self.assertEqual(qs[1]["prompt"], 'Situation: "It rained." Which idiom fits best?')
+        self.assertIn('Incorrect: "x" & y.', [q["explanation"] for q in qs])
+
     def test_the_quiz_has_a_six_pair_match_and_three_questions_per_idiom_with_options_from_this_lesson(self):
         qs = self.first["quiz"]["questions"]
         self.assertEqual(len(qs), 19)

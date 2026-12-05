@@ -367,3 +367,27 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .back-qr .qr-code { width: 27mm; height: 27mm; border: 0; }
 .back-qr .qr-text strong { color: var(--cream); }
 .back-qr .qr-url { display: none; }
+
+/* ───── Book (năm bài): danh mục bằng tranh, bức tường tranh, lịch ôn, lót hoạ tiết ───── */
+.washed .wallpaper { stroke: var(--gold); opacity: 0.1; }
+.washed .wallpaper .f { fill: var(--gold); }
+.body > .corner { position: absolute; top: -7mm; right: -2mm; width: 25mm; height: 17mm; object-fit: contain; mix-blend-mode: multiply; }
+.body > .filler { flex: 1 1 0; min-height: 15mm; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.book-index .body { gap: 1.3mm; }
+.book-index h2 { margin-bottom: 0.5mm; }
+.book-index h3 { font-size: 9.6pt; margin-top: 0.6mm; }
+.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.2mm; }
+.pick { margin: 0; }
+.pick img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0.25mm solid var(--gold); }
+.pick figcaption { display: flex; flex-direction: column; margin-top: 0.7mm; text-align: center; font: 400 7pt/1.18 var(--text); }
+.pick figcaption b { font: 400 8.6pt var(--display); color: var(--teal); }
+.walls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8mm 4mm; }
+.wall { margin: 0; }
+.wall img { display: block; width: 100%; height: 22.5mm; object-fit: cover; border: 0.25mm solid var(--gold); background: var(--paper); }
+.wall figcaption { display: flex; align-items: flex-end; gap: 2mm; height: 7mm; }
+.wall figcaption b { min-width: 5mm; font: 400 10pt var(--display); color: var(--teal); }
+.wall figcaption u { display: block; flex: 1; height: 6.4mm; border-bottom: 0.25mm solid var(--rule); text-decoration: none; }
+.plan th, .plan td { text-align: center; vertical-align: middle; padding: 1mm; font-size: 8.8pt; }
+.plan td:first-child { text-align: left; white-space: nowrap; }
+.plan td + td { border-left: 0.18mm solid var(--rule); }
+.plan td u { display: block; height: 8mm; text-decoration: none; }

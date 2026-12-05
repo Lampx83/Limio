@@ -27,7 +27,7 @@ PROBE = """() => {
       n: +page.dataset.page, x: box.left + scrollX, y: box.top + scrollY,
       over: body ? body.scrollHeight - body.clientHeight : 0,
       hot: [...page.querySelectorAll('[data-video],[data-quiz],[data-link]')].filter(el => el.getBoundingClientRect().width > 0).map(el => {
-        return { video: el.dataset.video || null, quiz: !!el.dataset.quiz, link: el.dataset.link || null, tile: el.classList.contains('qr'), art: el.hasAttribute('data-onpage') ? rect(el.querySelector(':scope > img')) : null, ...rect(el) };
+        return { video: el.dataset.video || null, quiz: el.dataset.quiz ? (el.dataset.quiz === '1' ? true : el.dataset.quiz) : false, link: el.dataset.link || null, tile: el.classList.contains('qr'), art: el.hasAttribute('data-onpage') ? rect(el.querySelector(':scope > img')) : null, ...rect(el) };
       }),
       write: [...page.querySelectorAll('[data-write]')].map(el => {
         const r = rect(el), first = el.querySelector(':scope > i');

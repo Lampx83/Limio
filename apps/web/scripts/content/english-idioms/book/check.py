@@ -47,8 +47,9 @@ def decoded(path, boxes):
     for box in boxes:
         pad = box["w"] * w * 0.12
         crop = image[max(0, int(box["y"] * h - pad)):int((box["y"] + box["h"]) * h + pad), max(0, int(box["x"] * w - pad)):int((box["x"] + box["w"]) * w + pad)]
-        for scale in (1.0, 1.5, 2.0, 0.75):
-            text = cv2.QRCodeDetector().detectAndDecode(cv2.resize(crop, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC))[0]
+        # bộ giải mã gốc của OpenCV bỏ sót vài mã hợp lệ (đường dẫn dài), nên hỏng thì thử thêm bộ Aruco
+        for detector, scale in [(d, s) for d in (cv2.QRCodeDetector, cv2.QRCodeDetectorAruco) for s in (1.0, 1.5, 2.0, 0.75)]:
+            text = detector().detectAndDecode(cv2.resize(crop, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC))[0]
             if text:
                 found.add(text)
                 break
