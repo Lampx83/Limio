@@ -114,6 +114,8 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 .writing li { margin: 0; }
 .writing h3 { display: flex; align-items: baseline; gap: 2.6mm; text-align: left; font: italic 400 12pt var(--text); color: var(--teal); }
 .writing h3 b { min-width: 6mm; font: 400 11pt var(--display); font-style: normal; color: var(--accent); }
+.recall .writing h3, .heard .writing h3 { font-size: 10pt; line-height: 1.3; }
+.own-page.recall .headpiece.low, .own-page.heard .headpiece.low { height: 38mm; }
 
 /* ---- bìa ---- */
 .teal { background: radial-gradient(ellipse 90% 75% at 50% 45%, #14675f 0%, var(--teal) 45%, #093a36 100%); color: var(--cream); }
@@ -169,19 +171,15 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 .quote-word { position: absolute; bottom: 17.5mm; left: 0; right: 0; text-align: center; font: italic 400 10pt var(--text); color: var(--foil); }
 
 .contents-page .body { gap: 3mm; }
-.contents { list-style: none; padding: 0; margin-top: 4mm; font-size: 11.6pt; }
-.contents li { display: flex; align-items: baseline; gap: 2mm; margin: 0; padding: 1mm 0; }
+.contents { list-style: none; padding: 0; margin-top: 2mm; font-size: 11pt; }
+.contents li { display: flex; align-items: baseline; gap: 2mm; margin: 0; padding: 0.45mm 0; }
 .contents li i { flex: 1; border-bottom: 0.35mm dotted var(--gold); opacity: 0.55; }
 .contents li b { min-width: 6mm; text-align: right; font: 400 12.5pt var(--display); color: var(--teal); }
-.contents li.lesson { margin-top: 3mm; padding-top: 3.4mm; border-top: 0.3mm solid var(--gold); color: var(--teal); }
-.contents li.sub { padding-left: 7mm; font-style: italic; font-size: 11pt; }
+.contents li.lesson { margin-top: 2mm; padding-top: 2.4mm; border-top: 0.3mm solid var(--gold); color: var(--teal); }
+.contents li.sub { padding-left: 7mm; font-style: italic; font-size: 10.2pt; }
 .contents li.sub + li:not(.sub) { margin-top: 0.8mm; }
 .medallions { margin-top: auto; display: flex; justify-content: space-between; padding-inline: 2mm; }
-.medallions img { width: 31mm; height: 31mm; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 0.9mm var(--paper), 0 0 0 1.3mm var(--gold); }
-.medallions img:nth-child(1) { object-position: 55% 50%; }
-.medallions img:nth-child(2) { object-position: 66% 50%; }
-.medallions img:nth-child(3) { object-position: 68% 50%; }
-.medallions img:nth-child(4) { object-position: 62% 50%; }
+.medallions img { width: 20mm; height: 20mm; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 0.9mm var(--paper), 0 0 0 1.3mm var(--gold); }
 
 .guide .body { gap: 3mm; }
 .guide .body > .centred { font-size: 11.4pt; line-height: 1.55; padding-inline: 6mm; margin-top: 2mm; }
@@ -217,11 +215,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .opener-head { position: absolute; top: 23mm; left: 19mm; right: 19mm; text-align: center; }
 .opener-head p { font: italic 400 14pt var(--text); color: var(--foil); }
 .opener-head h1 { font-size: 30pt; margin-top: 2mm; }
-.opener-grid { position: absolute; top: 73mm; left: 27.25mm; display: grid; grid-template-columns: repeat(2, 67mm); gap: 8mm; }
-.opener-grid .arch { height: 62mm; background: #f3ead8; box-shadow: 0 0 0 1.1mm var(--deep), 0 0 0 1.5mm var(--foil); }
-.opener-grid .arch:nth-child(1) img { object-position: 55% 50%; }
-.opener-grid .arch:nth-child(2) img { object-position: 68% 50%; }
-.opener-grid .arch:nth-child(4) img { object-position: 66% 50%; }
+.opener-grid { position: absolute; top: 74mm; left: 23.25mm; display: grid; grid-template-columns: repeat(3, 46mm); gap: 7mm 6mm; }
+.opener-grid .arch { height: 52mm; background: #f3ead8; box-shadow: 0 0 0 1.1mm var(--deep), 0 0 0 1.5mm var(--foil); }
 .opener-facts { position: absolute; bottom: 18mm; left: 19mm; right: 19mm; display: flex; justify-content: center; gap: 8mm; }
 .opener-facts span { min-width: 32mm; text-align: center; padding-top: 2mm; border-top: 0.35mm solid var(--foil); font: italic 400 10pt var(--text); }
 
@@ -234,6 +229,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .match-row span b { font: 400 11pt var(--display); color: var(--teal); }
 .guess h3 { text-align: left; }
 .goals { font-size: 9pt; }
+.guess .match-row { min-height: 11.6mm; }
+.who .headpiece.low { height: 39mm; }
 
 /* ---- bốn trang của một thành ngữ ---- */
 .wallpaper { stroke: var(--accent); opacity: 0.19; }
@@ -299,7 +296,11 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .long-story .story .fleuron { margin-bottom: 4mm; }
 .long-story .body { gap: 2.4mm; top: 22mm; }
 .story-sources { text-align: center; }
+/* chuyện ngắn: đặt khối chữ vào giữa trang, hoạ tiết khép ở dưới */
+.story-text:not(.long-story) .story { margin-top: auto; font-size: 12pt; line-height: 1.6; }
 .body > .headpiece.end-piece { flex: 1 1 0; min-height: 0; height: auto; max-height: 68mm; margin-top: auto; }
+/* chuyện chưa có tranh cuối trang thì khép bằng hoạ tiết của thành ngữ */
+.body > .fleuron.end-motif { width: 78mm; height: 14mm; margin: auto auto 2mm; }
 
 /* ---- ôn tập và cuối sách ---- */
 .review-page .body { gap: 2.4mm; font-size: 9.8pt; }
@@ -314,10 +315,13 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .situations li + li { margin-top: 4.5mm; }
 .situations li::marker { color: var(--teal); font: 400 12pt var(--display); }
 
-.pictures { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 7mm; }
-.pictures li { position: relative; margin: 0; }
-.pictures img { display: block; width: 100%; height: 34mm; object-fit: cover; border: 0.35mm solid var(--gold); }
-.pictures b { position: absolute; top: 1.8mm; left: 1.8mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--teal); color: var(--cream); font: 400 9pt/5.8mm var(--display); text-align: center; }
+/* sáu tình huống một trang: khoảng giữa các câu hẹp lại, câu đúng sai có chỗ ghi riêng */
+.practice .situations li + li { margin-top: 2.4mm; }
+.practice .bank span { font-size: 8.8pt; }
+.judgements li p + p { margin-top: 0.6mm; }
+.practice .headpiece + h3 + .fills { margin-block: 5mm; row-gap: 11mm; font-size: 11.5pt; }
+.rw { text-align: right; font: italic 400 9pt var(--text); color: var(--soft); }
+.rw u { display: inline-block; width: 28mm; height: 5mm; vertical-align: -0.9mm; margin-left: 2mm; border-bottom: 0.25mm solid var(--ink); text-decoration: none; }
 .fills { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm 7mm; font-size: 10pt; }
 .fills li { margin: 0; }
 .fills b { font: 400 11pt var(--display); color: var(--teal); margin-right: 2mm; }

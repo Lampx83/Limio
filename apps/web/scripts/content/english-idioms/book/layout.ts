@@ -406,7 +406,7 @@ function fillsPage(book: Book, qr: Qr): Page {
   return {
     cls: "dense practice",
     head: lessonName(book),
-    body: `${headpiece("art-lantern.webp", "low")}<h3>Complete the idiom with one word</h3>
+    body: `${headpiece("art-lantern.webp")}<h3>Complete the idiom with one word</h3>
       <ol class="fills" start="${s + t + 1}">${quiz.fills.map((f, i) => `<li><b>${s + t + 1 + i}</b>${esc(f.stem).replace("____", `<u data-write="${keyOf(book, `f${i + 1}`)}"></u>`)}</li>`).join("")}</ol>
       <div class="answers"><p><b>Guess first (page ${pageOf("guess")}).</b> ${guess}.</p><p><b>Answers.</b> ${answers}.</p></div>
       ${qrBlock(qr, linkOf(book, "q"), "Take the quiz online", `${quiz.count} questions, with answers and explanations straight away.`, `data-quiz="1"`, "foot")}`,
@@ -426,7 +426,7 @@ function sentencePages(book: Book): Page[] {
       marks: ["Your sentences"],
       body: `${headpiece("art-inkwell.webp", "low")}<h2>Your sentences</h2><p class="lede">One true sentence about your own life for each idiom.</p>${list(0, half)}`,
     },
-    { cls: "own-page", head: lessonName(book), body: `<h2>Your sentences, continued</h2>${fleuron("sprig")}${list(half, book.lesson.idioms.length)}` },
+    { cls: "own-page", head: lessonName(book), body: `<h2>Your sentences, continued</h2>${fleuron("sprig")}${list(half, book.lesson.idioms.length)}${fleuron("sprig", "closing")}` },
   ];
 }
 
