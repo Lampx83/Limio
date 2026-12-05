@@ -9,12 +9,8 @@ import { typesetHtml } from "./typeset";
 
 export type Qr = (code: string) => string;
 
-/** Khung phim không chữ làm ảnh chờ của ô phim trên trang (cảnh nghĩa đen), đã chọn bằng mắt. */
-const STILLS = ["bai001a-lit-0096", "bai001b-lit-0096", "bai001c-lit-0096", "bai001d-lit-0048"];
 const FILMS = ["bai001a", "bai001b", "bai001c", "bai001d"];
 const FILM_CODES = ["ei1a", "ei1b", "ei1c", "ei1d"];
-/** Vùng hình trong khung 1280×720 của từng phim (SKINS.view trong templates/rosie.js): sách lật phóng đúng vùng này vào khung tranh. */
-const VIEWS = ["0 92 1280 536", "60 112 1160 486", "74 114 1132 474", "52 108 1176 492"];
 const FACES = ["rosie", "arthur", "claire", "ben", "leo", "harper", "pike", "biscuit"];
 /**
  * Mỗi thành ngữ một màu chương và một trang đứng trước câu chuyện. Có tranh vẽ riêng thì là trang tranh (minh hoạ tưởng
@@ -43,11 +39,12 @@ export function markIdiom(sentence: string, name: string): string {
 const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>`;
 const OPEN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-2.600V9.400L6.800 19 5 17.200 14.600 7.600H8z"/></svg>`;
 
-/** Một chỗ, hai bản (thầy, 05/12): bản in là mã QR; bản đọc online thay bằng nút vuông cùng cỡ để bấm ngay trên trang. */
+/** Một chỗ, hai bản (thầy, 05/12): bản in là mã QR; bản đọc online thay bằng nút vuông cùng cỡ để bấm ngay trên trang.
+ * Riêng ô mở đường dẫn (lớp `scan`) giữ mã QR cả ở bản online, nút Open nằm bên dưới. */
 function qrBlock(qr: Qr, code: string, title: string, line: string, hot: string, extra = "") {
   const [label, icon] = hot.startsWith("data-quiz") ? ["Quiz", PLAY_ICON] : hot ? ["Play", PLAY_ICON] : ["Open", OPEN_ICON];
   const target = hot || `data-link="https://limio.vn/q/${code}"`;
-  return `<div class="qr ${extra}" ${target}><div class="qr-code">${qr(code)}<span class="qr-play">${icon}<b>${label}</b></span></div><div class="qr-text"><strong>${title}</strong><span>${line}</span><span class="qr-url">limio.vn/q/${code}</span></div></div>`;
+  return `<div class="qr ${extra}${hot ? "" : " scan"}" ${target}><div class="qr-code">${qr(code)}<span class="qr-play">${icon}<b>${label}</b></span></div><div class="qr-text"><strong>${title}</strong><span>${line}</span><span class="qr-url">limio.vn/q/${code}</span></div></div>`;
 }
 
 function table(t: Table, cls = "") {
@@ -288,7 +285,6 @@ function guessPage({ lesson }: Book, qr: Qr): Page {
 }
 
 function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
-  const still = STILLS[n]!;
   const film = FILMS[n]!;
   const { accent, motif } = CHAPTERS[n]!;
   const head = idiom.name;
@@ -301,7 +297,7 @@ function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
       accent,
       // thầy 05/12: phần thiết kế ở trên, phim ở giữa trang, bỏ tranh nghĩa; bản in đặt mã QR của phim ngay dưới, bản điện tử bấm vào khung phim
       art: `${wallpaper(`wall${n}`, 1.35)}<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p></div>
-        <figure class="still mid" data-video="${film}" data-view="${VIEWS[n]}"><img src="assets/${still}.jpg" alt="">${CORNERS}<figcaption>Watch the story</figcaption></figure>
+        <figure class="still mid" data-video="${film}" data-onpage><img src="assets/phim-${film}.jpg" alt="">${CORNERS}<figcaption>Watch the story</figcaption></figure>
         <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, FILM_CODES[n]!, "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p></div>`,
     },
     {

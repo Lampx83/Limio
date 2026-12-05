@@ -7,31 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from assemble import FILMS, cues, main
-
-VTT = """WEBVTT
-
-00:00:02.000 --> 00:00:06.760
-Grandpa, look!
-
-00:01:07.510 --> 00:01:09.674
-smart cookie
-
-00:01:12.874 --> 00:01:16.458
-Guess the meaning before you go on
-"""
-
-
-class Cues(unittest.TestCase):
-    def test_reads_times_and_text(self):
-        with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / "a.vtt"
-            p.write_text(VTT)
-            self.assertEqual(cues(p), [[2.0, 6.76, "Grandpa, look!"], [67.51, 69.674, "smart cookie"], [72.874, 76.458, "Guess the meaning before you go on"]])
-
-    def test_missing_file_gives_none(self):
-        self.assertEqual(cues(Path("/khong/co.vtt")), [])
-
+from assemble import FILMS, main
 
 class Edition(unittest.TestCase):
     """Trang trên Limio cho trình duyệt lưu đệm ảnh một giờ: đăng bản mới thì địa chỉ ảnh, phim phải đổi theo."""
@@ -51,7 +27,6 @@ class Edition(unittest.TestCase):
         for film in FILMS:
             (films / f"{film}.mp4").write_bytes(b"phim")
             (films / f"{film}.jpg").write_bytes(b"bia")
-            (films / f"{film}.vtt").write_text(VTT)
         with contextlib.redirect_stdout(io.StringIO()):
             main(build, films, root / "out")
         return (root / "out" / "xem.html").read_text(), (root / "out" / "index.html").read_text()
@@ -67,6 +42,8 @@ class Edition(unittest.TestCase):
         # bản artifact có phiên bản riêng của nó, giữ đường dẫn trơn
         self.assertEqual(stamp(plain), "")
         self.assertNotIn("art/x.webp?v=", plain)
+        # chữ đã in sẵn trong khung phim 16:9, sách không chèn phụ đề đè lên nữa
+        self.assertNotIn('"captions"', plain)
 
 
 if __name__ == "__main__":

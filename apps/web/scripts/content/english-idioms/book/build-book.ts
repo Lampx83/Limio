@@ -13,7 +13,7 @@
  *   5. try_reader.py <sách lật> <thư mục ảnh chụp>  (server có Playwright) → bấm thử trên máy tính và điện thoại
  *
  * Thư mục ảnh: 1…4.webp (tranh mực), art-*.webp và ink-*.webp (art_prep.py), <tên>.jpg (chân dung),
- * bai001?-{lit,mean}-NNNN.jpg (khung phim không chữ).
+ * phim-bai001?.jpg (ảnh chờ 16:9 của phim: khung cảnh quay gốc không chữ, đủ trên dưới).
  * Ảnh và phim của bản mẫu giữ trên server 224: services/idiom-media/english-idioms/media/sach/.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

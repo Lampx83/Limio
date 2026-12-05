@@ -26,6 +26,20 @@ describe("dàn trang sách", () => {
     }
   });
 
+  it("ô mở đường dẫn (thầy 05/12): bản online vẫn giữ mã QR, nút Open nằm bên dưới", () => {
+    const cards = [...html.matchAll(/<div class="qr ([^"]*)" (data-[a-z]+)=/g)];
+    expect(cards.some((c) => c[2] === "data-link")).toBe(true);
+    for (const [, cls, kind] of cards) expect([kind, cls!.split(" ").includes("scan")]).toEqual([kind, kind === "data-link"]);
+    const css = readFileSync(join(__dirname, "book.css"), "utf8");
+    expect(css).toMatch(/\.online :is\(\.qr\.scan, \.source\) \.qr-code > svg \{ display: block;/);
+  });
+
+  it("nút phim chỉ ghi «Play» (thầy 05/12)", () => {
+    const reader = readFileSync(join(__dirname, "reader/reader.js"), "utf8");
+    expect(reader).toContain('spot.quiz ? "Start quiz" : "Play";');
+    expect(reader).toContain('action(video ? "Play" : "Start quiz", PLAY)');
+  });
+
   it("lời hướng dẫn quét mã chỉ dành cho bản in; bản online bảo bấm nút", () => {
     expect(html).toMatch(/<span class="for-print">Point your phone camera[^<]*<\/span><span class="for-screen">Tap a square button/);
     const reading = readingPages(book, qr).join("");
@@ -97,11 +111,9 @@ describe("dàn trang sách", () => {
   });
 
   it("trang phim (thầy 05/12): phần thiết kế ở trên, ô phim ở giữa, mã QR của phim ngay dưới (chỉ bản in); trang cách dùng không còn mã", () => {
-    const skins = [...readFileSync(join(__dirname, "../templates/rosie.js"), "utf8").matchAll(/^    view: \[([\d, ]+)\]/gm)].map((m) => m[1]!.split(",").map(Number).join(" "));
-    expect(skins).toHaveLength(4);
     for (const [n, film] of ["bai001a", "bai001b", "bai001c", "bai001d"].entries()) {
-      // vùng hình trong khung phim (bỏ hai dải đen trên dưới) lấy đúng theo khuôn phim
-      expect(html).toContain(`<figure class="still mid" data-video="${film}" data-view="${skins[n]}">`);
+      // ảnh chờ là khung hình đủ trên dưới của cảnh quay; bấm thì phim chạy ngay tại khung
+      expect(html).toContain(`<figure class="still mid" data-video="${film}" data-onpage><img src="assets/phim-${film}.jpg" alt="">`);
       const at = pageWith(`data-video="${film}"`) - 1;
       const page = sections[at]!;
       expect(page.match(/<figure/g)).toHaveLength(1);
@@ -116,6 +128,18 @@ describe("dàn trang sách", () => {
       expect(reading).toContain("Tap the picture");
     }
     expect(html).not.toMatch(/data-(from|to)=/);
+  });
+
+  it("nút Open dưới mã QR đọc được: chữ kem phải nằm trên nền xanh (thầy 05/12)", () => {
+    const css = readFileSync(join(__dirname, "book.css"), "utf8");
+    expect(css).toMatch(/^\.online :is\(\.qr\.scan, \.source\) \.qr-code \.qr-play \{[^}]*background: var\(--teal\);/m);
+  });
+
+  it("khung phim đúng tỷ lệ phim 16:9, ở trang sách lẫn bản đọc chữ lớn (thầy 05/12: khung thấp, cắt mất trên dưới)", () => {
+    const css = readFileSync(join(__dirname, "book.css"), "utf8");
+    expect(css).toMatch(/^\.still img \{[^}]*aspect-ratio: 16 \/ 9;/m);
+    expect(css).not.toMatch(/^\.still(\.mid)? \{[^}]*[ ;{]height:/m);
+    expect(readFileSync(join(__dirname, "reader/reader.css"), "utf8")).toMatch(/\.reading \.still img \{[^}]*aspect-ratio: 16 \/ 9;/);
   });
 
   it("chế bản trang trí: trang tranh mang số chương La Mã và khung có hoa thị góc, ví dụ đầu dòng bằng hoạ tiết của thành ngữ", () => {

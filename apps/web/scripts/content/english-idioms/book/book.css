@@ -85,6 +85,13 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 .online .qr-play svg { width: 10mm; height: 10mm; fill: var(--gold); }
 .online .qr.tall .qr-play { gap: 2mm; font-size: 15pt; }
 .online .qr.tall .qr-play svg { width: 20mm; height: 20mm; }
+/* ô mở đường dẫn (thầy 05/12): online vẫn có mã QR để quét bằng máy khác, nút Open nằm ngay dưới mã */
+.online :is(.qr.scan, .source) .qr-code { display: flex; flex-direction: column; height: auto; overflow: visible; background: #fff; }
+.online :is(.qr.scan, .source) .qr-code > svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.online :is(.qr.scan, .source) .qr-code .qr-play { flex-direction: row; gap: 1.2mm; height: auto; padding: 1.5mm 0; background: var(--teal); font-size: 8.4pt; }
+.online :is(.qr.scan, .source) .qr-code .qr-play svg { width: 3.4mm; height: 3.4mm; }
+.online .qr.scan.tall .qr-code .qr-play { gap: 2mm; padding: 2.6mm 0; font-size: 13pt; }
+.online .qr.scan.tall .qr-code .qr-play svg { width: 5.4mm; height: 5.4mm; }
 .qr-text { display: flex; flex-direction: column; gap: 0.4mm; font: 400 8.4pt/1.35 var(--utility); }
 .qr-text strong { font: 400 12.5pt var(--display); color: var(--accent); }
 .qr-url { color: var(--soft); font-weight: 600; }
@@ -228,15 +235,16 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .wallpaper { stroke: var(--accent); opacity: 0.19; }
 .wallpaper .f { fill: var(--accent); stroke: none; }
 /* khung tranh nhiều lớp như khung mạ vàng: chỉ vàng, dải màu chương, chỉ vàng, hoa thị bốn góc */
-.still { position: absolute; height: 73mm; padding: 1.6mm; border: 0.45mm solid var(--gold); background: var(--paper); box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.35mm var(--gold), 0 0 0 2.4mm color-mix(in srgb, var(--accent) 22%, var(--paper)), 0 0 0 2.75mm var(--gold), 0 1.4mm 4mm 2.4mm rgba(80, 52, 16, 0.18); }
+.still { position: absolute; padding: 1.6mm; border: 0.45mm solid var(--gold); background: var(--paper); box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.35mm var(--gold), 0 0 0 2.4mm color-mix(in srgb, var(--accent) 22%, var(--paper)), 0 0 0 2.75mm var(--gold), 0 1.4mm 4mm 2.4mm rgba(80, 52, 16, 0.18); }
 .corners { position: absolute; inset: -0.45mm; width: calc(100% + 0.9mm); height: calc(100% + 0.9mm); overflow: visible; pointer-events: none; }
 .corners .disc { fill: var(--paper); stroke: var(--gold); stroke-width: 1.3; }
 .corners .petal { fill: var(--gold); }
 .corners .heart { fill: var(--accent); }
 .left .still { left: 13mm; right: 16mm; }
 .right .still { left: 16mm; right: 13mm; }
-.still.mid { top: 85mm; }
-.still img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0.18mm solid var(--gold); }
+.still.mid { top: 82mm; }
+/* khung đúng tỷ lệ của phim (thầy 05/12), ảnh chờ lấy đủ trên dưới của cảnh quay */
+.still img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0.18mm solid var(--gold); }
 /* lời tranh trên dải ruy băng đuôi én */
 .still figcaption { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 0.7mm 7mm 1.2mm; background: var(--accent); box-shadow: inset 0 0.55mm 0 var(--accent), inset 0 0.8mm 0 var(--foil), inset 0 -0.55mm 0 var(--accent), inset 0 -0.8mm 0 var(--foil); font: italic 400 9.4pt var(--text); color: #fbf0d2; }
 .still figcaption::before, .still figcaption::after { content: ""; position: absolute; top: 1.7mm; width: 6.5mm; height: 100%; background: color-mix(in srgb, var(--accent) 68%, #000); z-index: -1; }
@@ -253,7 +261,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .crest h1 { font-size: 38pt; line-height: 1.02; }
 .crest h1.long { font-size: 28pt; }
 .crest > p:last-child { font-style: italic; font-size: 11.5pt; line-height: 1.4; max-width: 124mm; }
-.motto { position: absolute; top: 171mm; bottom: 17mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 5mm; }
+.motto { position: absolute; top: 183mm; bottom: 17mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 5mm; }
 .motto p { max-width: 128mm; padding: 4mm 6mm 4.4mm; background: var(--paper); border-block: 0.45mm solid var(--gold); font: 400 14.5pt/1.4 var(--display); color: var(--teal); }
 /* mã QR của phim nằm ngay dưới ô phim (chỉ bản in; bản điện tử bấm vào khung phim) */
 .film-qr .qr { gap: 5mm; padding: 3mm 7mm 3mm 3.5mm; background: var(--paper); border-block: 0.45mm solid var(--gold); text-align: left; }
@@ -318,6 +326,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .sources h3 { margin: 0; padding-top: 2mm; border-top: 0.18mm solid var(--rule); text-align: left; font: italic 400 11pt var(--text); color: var(--teal); }
 .source { display: flex; gap: 4mm; align-items: center; margin-top: 3mm; color: inherit; text-decoration: none; }
 .source .qr-code { display: block; width: 19mm; height: 19mm; }
+/* bản điện tử thêm nút Open dưới mã: thu mã lại để trang nguồn vẫn lọt trang */
+.online .source .qr-code { width: 17mm; }
 .source-text { display: flex; flex-direction: column; gap: 0.6mm; min-width: 0; font: 600 8.2pt/1.3 var(--utility); }
 .source-text > span { font-weight: 400; font-size: 6.6pt; color: var(--soft); overflow-wrap: anywhere; }
 .online .source-text b { color: var(--teal); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.8mm; }

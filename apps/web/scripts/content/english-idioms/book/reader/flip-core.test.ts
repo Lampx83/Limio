@@ -107,29 +107,4 @@ describe("toán lật trang của sách lật", () => {
     expect(core.farOut({ w: 980, h: 2100 }, { w: 0, h: 0 }, true), "không biết cỡ màn hình").toBe(1);
     expect(core.farOut({ w: 2000, h: 4000 }, { w: 360, h: 800 }, true), "có trần").toBe(2.8);
   });
-
-  it("phim lọt vào khung tranh: phóng sao cho vùng hình phủ kín khung, dải đen trên dưới nằm ngoài", () => {
-    const view = [0, 92, 1280, 536];
-    const exact = core.cover(view, 1280 / 536);
-    expect(exact.width).toBeCloseTo(100);
-    expect(exact.left).toBeCloseTo(0);
-    expect(exact.height).toBeCloseTo((720 / 536) * 100);
-    expect(exact.top).toBeCloseTo((-92 / 536) * 100);
-    const narrow = core.cover(view, 2); // khung hẹp hơn: cắt đều hai bên, không hở
-    expect(narrow.height).toBeCloseTo((720 / 536) * 100);
-    expect(narrow.width).toBeCloseTo((1280 / (536 * 2)) * 100);
-    expect(narrow.left).toBeCloseTo((-(1280 - 536 * 2) / 2 / (536 * 2)) * 100);
-    const wide = core.cover([60, 112, 1160, 486], 3);
-    expect(wide.width).toBeCloseTo((1280 / 1160) * 100);
-    expect(wide.left).toBeCloseTo((-60 / 1160) * 100);
-  });
-
-  it("phụ đề theo giây đang chiếu", () => {
-    const cues = [[2, 6.76, "Grandpa, look!"], [7.51, 9.67, "smart cookie"]];
-    expect(core.cueAt(cues, 1)).toBe("");
-    expect(core.cueAt(cues, 3)).toBe("Grandpa, look!");
-    expect(core.cueAt(cues, 7)).toBe("");
-    expect(core.cueAt(cues, 8)).toBe("smart cookie");
-    expect(core.cueAt(undefined, 8)).toBe("");
-  });
 });
