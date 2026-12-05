@@ -33,7 +33,7 @@ def sections_of(body):
 
 
 def is_full(body, idioms, done):
-    """Bài hoàn chỉnh: cả sáu mục đều đã có ảnh và tiếng (sẵn trong bài nhập hoặc đã gắn)."""
+    """Bài đủ ảnh và tiếng (chưa phải bài hoàn chỉnh): cả sáu mục đều đã có (sẵn trong bài nhập hoặc đã gắn)."""
     sections = sections_of(body)
     return len(idioms) == 6 and all(
         f"<{tag}" in sections.get(k, "") or f"{media_key(idiom['id'])}:{kind}" in done
