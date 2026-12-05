@@ -77,14 +77,5 @@
   const plain = (s) => s.toLowerCase().replace(/[^a-z']/g, "");
   const sameWord = (typed, answer) => plain(typed) !== "" && plain(typed) === plain(answer);
 
-  /** Phim 1280×720 lọt trong khung tranh: phóng sao cho vùng hình `view` phủ kín khung tỉ lệ `aspect`; số đo theo % khung. */
-  function cover([x, y, w, h], aspect) {
-    const wide = aspect > w / h;
-    const seen = wide ? { w, h: w / aspect } : { w: h * aspect, h };
-    const left = x + (w - seen.w) / 2, top = y + (h - seen.h) / 2;
-    return { width: (1280 / seen.w) * 100, height: (720 / seen.h) * 100, left: (-left / seen.w) * 100, top: (-top / seen.h) * 100 };
-  }
-  const cueAt = (cues, t) => cues?.find(([a, b]) => t >= a && t < b)?.[2] ?? "";
-
-  globalThis.FlipCore = { cover, cueAt, clamp, spreads, spreadOf, angles, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
+  globalThis.FlipCore = { clamp, spreads, spreadOf, angles, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
 })();

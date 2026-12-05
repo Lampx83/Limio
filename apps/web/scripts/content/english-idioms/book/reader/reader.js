@@ -188,28 +188,20 @@
     node.addEventListener("click", shut);
     return node;
   };
-  /**
-   * Bức tranh sống dậy: chỉ phần hình của phim, phóng vừa khung; câu thoại nằm ở dải dưới phim bị cắt nên chiếu lại
-   * thành phụ đề. Chạm vào hình để dừng hay chạy tiếp.
-   */
-  function makeScreen(id, view, aspect) {
+  /** Bức tranh sống dậy: phim chiếu đủ khung hình ngay tại chỗ bức tranh. Chạm vào hình để dừng hay chạy tiếp. */
+  function makeScreen(id) {
     const video = el("video", { src: asset(`videos/${id}.mp4`), autoplay: true, playsInline: true });
     video.setAttribute("aria-label", filmName(id));
-    const box = core.cover(view, aspect);
-    for (const side of ["width", "height", "left", "top"]) video.style[side] = `${box[side]}%`;
     const tap = el("button", { className: "tap" });
-    const line = el("p", { className: "cue", hidden: true });
     const seek = el("input", { className: "seek", type: "range", min: 0, max: 1000, value: 0 });
     seek.setAttribute("aria-label", "Move through the film");
-    const node = el("div", { className: "screen" }, video, line, tap, seek, closer(stopFilm));
+    const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm));
     const dress = (state) => {
       node.dataset.state = state;
       tap.innerHTML = `<span class="knob">${state === "ended" ? AGAIN : PLAY}</span>`;
       tap.setAttribute("aria-label", state === "playing" ? "Pause film" : state === "ended" ? "Watch again" : "Play film");
     };
     const follow = () => {
-      line.textContent = core.cueAt(BOOK.captions[id], video.currentTime);
-      line.hidden = !line.textContent;
       const done = video.duration ? video.currentTime / video.duration : 0;
       seek.value = String(Math.round(done * 1000));
       seek.style.setProperty("--done", `${done * 100}%`);
@@ -253,7 +245,7 @@
     finishNow();
     stopFilm();
     $("hint").classList.add("gone");
-    film = { ...makeScreen(spot.video, spot.view, (spot.art.w * BOOK.aspect) / spot.art.h), page, spot };
+    film = { ...makeScreen(spot.video), page, spot };
     book.append(film.node);
     placeFilm();
     film.play();
@@ -261,9 +253,7 @@
   /** Ở chế độ đọc chữ lớn: phim thế đúng chỗ bức tranh. */
   function playInText(host) {
     stopFilm();
-    const view = host.dataset.view.split(" ").map(Number);
-    const made = makeScreen(host.dataset.video, view, view[2] / view[3]);
-    made.node.style.aspectRatio = `${view[2]} / ${view[3]}`;
+    const made = makeScreen(host.dataset.video);
     const picture = host.querySelector(":scope > img");
     picture.before(made.node);
     picture.hidden = true;
@@ -285,8 +275,8 @@
   /** Ô vuông thay mã QR và đường dẫn nguồn đã vẽ sẵn trên ảnh trang: chỉ đặt vùng bấm. Khung phim thì thêm nút. */
   function hotspots(side, n) {
     for (const spot of BOOK.pages[n - 1].hot) {
-      const label = spot.link ? "Open the link" : spot.quiz ? "Start quiz" : "Play film";
-      const title = spot.link ? `Open ${spot.link}` : spot.quiz ? "Start the quiz" : `${label}: ${filmName(spot.video)}`;
+      const label = spot.link ? "Open the link" : spot.quiz ? "Start quiz" : "Play";
+      const title = spot.link ? `Open ${spot.link}` : spot.quiz ? "Start the quiz" : `Play film: ${filmName(spot.video)}`;
       const node = spot.link
         ? el("a", { className: "hot tile", href: spot.link, target: "_blank", rel: "noopener", draggable: false, title })
         : el("button", { className: `hot${spot.tile ? " tile" : ""}`, title });
@@ -298,7 +288,7 @@
         if (dragged) return event.preventDefault();
         if (spot.link) return;
         if (spot.quiz) openQuiz();
-        else if (spot.view) playOnPage(n, spot);
+        else if (spot.art) playOnPage(n, spot);
         else openFilm(spot.video);
       });
       sides[side].append(node);
@@ -618,9 +608,9 @@
     page$.innerHTML = BOOK.pages[n - 1].read ?? "";
     const article = page$.querySelector("article") ?? page$.appendChild(el("article"));
     for (const node of article.querySelectorAll("[data-video], [data-quiz]")) {
-      const { video, view } = node.dataset;
-      node.addEventListener("click", () => (view ? playInText(node) : video ? openFilm(video) : openQuiz()));
-      node.append(action(video ? "Play film" : "Start quiz", PLAY));
+      const { video, onpage } = node.dataset;
+      node.addEventListener("click", () => (onpage !== undefined ? playInText(node) : video ? openFilm(video) : openQuiz()));
+      node.append(action(video ? "Play" : "Start quiz", PLAY));
     }
     for (const node of article.querySelectorAll("[data-link]:not(a)")) {
       const link = el("a", { className: "go", href: node.dataset.link, target: "_blank", rel: "noopener" });

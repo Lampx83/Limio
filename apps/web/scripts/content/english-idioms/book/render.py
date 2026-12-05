@@ -27,8 +27,7 @@ PROBE = """() => {
       n: +page.dataset.page, x: box.left + scrollX, y: box.top + scrollY,
       over: body ? body.scrollHeight - body.clientHeight : 0,
       hot: [...page.querySelectorAll('[data-video],[data-quiz],[data-link]')].filter(el => el.getBoundingClientRect().width > 0).map(el => {
-        const view = el.dataset.view ? el.dataset.view.split(' ').map(Number) : null;
-        return { video: el.dataset.video || null, quiz: !!el.dataset.quiz, link: el.dataset.link || null, tile: el.classList.contains('qr'), view, art: view ? rect(el.querySelector(':scope > img')) : null, ...rect(el) };
+        return { video: el.dataset.video || null, quiz: !!el.dataset.quiz, link: el.dataset.link || null, tile: el.classList.contains('qr'), art: el.hasAttribute('data-onpage') ? rect(el.querySelector(':scope > img')) : null, ...rect(el) };
       }),
       write: [...page.querySelectorAll('[data-write]')].map(el => {
         const r = rect(el), first = el.querySelector(':scope > i');
@@ -69,8 +68,8 @@ def spot(h):
         out["link"] = h["link"]
     if h["tile"]:
         out["tile"] = True
-    if h["view"]:
-        out |= {"view": h["view"], "art": fractions(h["art"])}
+    if h["art"]:
+        out["art"] = fractions(h["art"])
     return out
 
 

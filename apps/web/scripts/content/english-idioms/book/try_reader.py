@@ -81,11 +81,11 @@ with sync_playwright() as p:
     page.wait_for_timeout(1100)
 
     film = lambda: page.evaluate("""() => { const n = document.querySelector('#book .screen'), v = n?.querySelector('video'); if (!v) return null;
-        const s = n.getBoundingClientRect(), r = v.getBoundingClientRect(), cue = n.querySelector('.cue');
+        const s = n.getBoundingClientRect(), r = v.getBoundingClientRect();
         return { src: v.getAttribute('src'), t: v.currentTime, long: v.duration, w: v.videoWidth, paused: v.paused, controls: v.controls, same: v.dataset.mark === '1',
-          state: n.dataset.state, cue: cue.hidden ? '' : cue.textContent, box: [s.left, s.top, s.right, s.bottom], video: [r.left, r.top, r.right, r.bottom] }; }""")
+          state: n.dataset.state, box: [s.left, s.top, s.right, s.bottom], video: [r.left, r.top, r.right, r.bottom] }; }""")
     art = lambda side: page.evaluate("""(side) => { const n = Number(document.getElementById(side).getAttribute('aria-label').split(' ')[1]);
-        const a = BOOK.pages[n - 1].hot.find(h => h.view).art, p = document.getElementById(side).getBoundingClientRect();
+        const a = BOOK.pages[n - 1].hot.find(h => h.art).art, p = document.getElementById(side).getBoundingClientRect();
         return [p.left + a.x * p.width, p.top + a.y * p.height, p.left + (a.x + a.w) * p.width, p.top + (a.y + a.h) * p.height]; }""", side)
     near = lambda a, b: all(abs(x - y) <= 2 for x, y in zip(a, b))
     seek = lambda t: page.evaluate("t => { document.querySelector('#book .screen video').currentTime = t; }", t)
@@ -96,8 +96,8 @@ with sync_playwright() as p:
     check(bool(state) and state["w"] > 0 and state["src"].startswith("videos/bai001a.mp4?v=") and 1 < state["t"] < 6 and not state["controls"] and page.is_hidden("#sheet"), f"bấm tranh thì phim chạy ngay trong trang ({state})")
     check(bool(state) and near(state["box"], art("left")), f"khung phim trùng khít bức tranh ({state and state['box']} / {art('left')})")
     box, video = state["box"], state["video"]
-    check(video[1] < box[1] - 10 and video[3] > box[3] + 10, "dải chữ trên dưới của phim nằm ngoài khung tranh")
-    check("Grandpa" in state["cue"], f"câu thoại hiện thành phụ đề ({state['cue']})")
+    shape = (box[2] - box[0]) / (box[3] - box[1])
+    check(abs(shape - 16 / 9) < 0.03 and near(video, box), f"khung đúng tỷ lệ phim 16:9, thấy đủ cả khung hình ({shape:.3f}, {video} / {box})")
     page.screenshot(path=str(shots / "7-phim.png"))
     middle = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
     page.mouse.click(*middle)
@@ -108,14 +108,12 @@ with sync_playwright() as p:
     page.mouse.click(*middle)
     page.wait_for_timeout(500)
     check(not film()["paused"], "chạm lần nữa thì chạy tiếp")
-    cues = page.evaluate("() => BOOK.captions.bai001a")
-    seek(cues[2][0] + 0.5)
+    seek(film()["long"] * 0.2)
     page.wait_for_timeout(900)
-    check("Guess the meaning" in film()["cue"], f"lúc đếm ngược có lời mời đoán ({film()['cue']})")
     page.screenshot(path=str(shots / "7c-phim-doan.png"))
     page.mouse.click(*middle)
-    for share, name in ((-1.6, "7d-chuyen-canh"), (-0.3, "7e-sang-canh")):
-        seek(cues[4][0] - 2.0 + (share + 1.9 if share < -1 else 2.2))
+    for share, name in ((0.55, "7d-giua-phim"), (0.8, "7e-gan-cuoi")):
+        seek(film()["long"] * share)
         page.wait_for_timeout(700)
         page.screenshot(path=str(shots / f"{name}.png"))
     seek(film()["long"] - 0.4)
@@ -375,25 +373,25 @@ with sync_playwright() as p:
     page.screenshot(path=str(shots / "37-doc-nguon.png"))
     jump(13)
     gap = page.evaluate("() => document.querySelector('#reading .qr .go').getBoundingClientRect().top - document.querySelector('#reading .qr-text').getBoundingClientRect().bottom")
-    check(gap >= 0, f"nút Play film nằm dưới lời mời xem phim ({gap:.0f})")
+    check(gap >= 0, f"nút Play nằm dưới lời mời xem phim ({gap:.0f})")
     page.locator("#reading .qr").scroll_into_view_if_needed()
     page.screenshot(path=str(shots / "23-doc-phim.png"))
     jump(32)
     page.screenshot(path=str(shots / "24-doc-tranh.png"))
     jump(13)
-    page.locator("#reading .qr .go", has_text="Play film").click()
+    page.locator("#reading .qr .go", has_text="Play").click()
     page.wait_for_timeout(900)
-    check(page.is_visible("#sheet.cinema video"), "đọc chữ lớn: nút Play film của phim mở đầu mở hộp phim")
+    check(page.is_visible("#sheet.cinema video"), "đọc chữ lớn: nút Play của phim mở đầu mở hộp phim")
     page.keyboard.press("Escape")
     jump(14)
-    check(page.locator("#reading .go", has_text="Play film").count() == 1, "đọc chữ lớn: trang tranh có một nút phim")
-    page.locator("#reading .go", has_text="Play film").click()
+    check(page.locator("#reading .go", has_text="Play").count() == 1, "đọc chữ lớn: trang tranh có một nút phim")
+    page.locator("#reading .go", has_text="Play").click()
     page.wait_for_timeout(2600)
     got = page.evaluate("""() => { const n = document.querySelector('#reading .screen'); if (!n) return null; const r = n.getBoundingClientRect();
         return { t: n.querySelector('video').currentTime, left: r.left, right: r.right, shape: r.width / r.height, hid: n.closest('figure').querySelector('img').getBoundingClientRect().height }; }""")
-    check(bool(got) and got["t"] > 0.5 and got["left"] >= 0 and got["right"] <= 390 and abs(got["shape"] - 1280 / 536) < 0.08 and got["hid"] == 0 and page.is_hidden("#sheet"), f"đọc chữ lớn: phim chạy đúng chỗ bức tranh ({got})")
+    check(bool(got) and got["t"] > 0.5 and got["left"] >= 0 and got["right"] <= 390 and abs(got["shape"] - 16 / 9) < 0.03 and got["hid"] == 0 and page.is_hidden("#sheet"), f"đọc chữ lớn: phim chạy đúng chỗ bức tranh ({got})")
     page.screenshot(path=str(shots / "25-doc-dang-chieu.png"))
-    check(page.locator("#reading figure.mid .go").is_hidden(), "đang chiếu trong tranh thì nút Play film của tranh ẩn đi")
+    check(page.locator("#reading figure.mid .go").is_hidden(), "đang chiếu trong tranh thì nút Play của tranh ẩn đi")
     page.locator("#reading .shut").click()
     page.wait_for_timeout(300)
     check(page.evaluate("() => !document.querySelector('video') && document.querySelector('#reading figure.mid img').getBoundingClientRect().height > 50"), "tắt phim thì hình trở lại")
