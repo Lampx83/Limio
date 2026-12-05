@@ -107,6 +107,11 @@ def defined(check, block):
     return {**check, "explanation": re.sub(circular, lambda m: m[1] + block["meaning"].rstrip("."), check["explanation"])}
 
 
+def plain(question):
+    """Câu hỏi lấy lại từ khoá cũ có chỗ lưu mã HTML trong chữ thường: web hiện nguyên «&quot;»."""
+    return {**question, **{k: html.unescape(question[k]) for k in ("prompt", "explanation") if question.get(k)}}
+
+
 def lesson_quiz(n, title, blocks, tag="n"):
     names = [b["name"] for b in blocks]
     rng = random.Random(n)
@@ -121,7 +126,8 @@ def lesson_quiz(n, title, blocks, tag="n"):
         check = defined(b["check"], b)
         questions.append(named(check, f"{tag}{n:03d}-p{j + 1}", j) if check["type"] == "mcq" else {**check, "key": f"{tag}{n:03d}-t{j + 1}"})
     questions += [{**b["gap"], "key": f"{tag}{n:03d}-g{j + 1}"} for j, b in enumerate(blocks)]
-    return {"title": f"Practice · Lesson {n}: {title}", "passThresholdPct": 70, "requireConfidence": False, "questions": questions}
+    return {"title": f"Practice · Lesson {n}: {title}", "passThresholdPct": 70, "requireConfidence": False,
+            "questions": [plain(q) for q in questions]}
 
 
 def first_example(block):
