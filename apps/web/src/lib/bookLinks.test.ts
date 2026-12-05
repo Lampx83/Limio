@@ -29,6 +29,18 @@ describe("đường ngắn in trong sách (mã QR)", () => {
     expect(bookLinkTarget("ei1q")).toBe(QUIZ);
   });
 
+  it("sách lật Bài 1 sáu thành ngữ: sau lần xếp bài dễ lên trước, mỗi mã trỏ tới đúng mục ở bài mới", () => {
+    const L7 = "fb4df631-bf2b-4164-90b5-c1f4a41f2a5a", L35 = "466dfb9d-0273-40bf-9e69-641b25b11f1c";
+    expect(bookLinkTarget("ei501a")).toBe(at(L35, "muc-6-make-an-appearance"));
+    expect(bookLinkTarget("ei501b")).toBe(at(L7, "muc-4-spread-like-wildfire"));
+    expect(bookLinkTarget("ei501c")).toBe(at("7f8a2062-b24f-4ef5-bcf2-c0245469fac8", "muc-6-keep-one-s-ears-open"));
+    expect(bookLinkTarget("ei501d")).toBe(at("84022ec4-2156-499a-910f-11c5ace6a9bc", "muc-1-lend-an-ear"));
+    expect(bookLinkTarget("ei501e")).toBe(at(L35, "muc-3-beat-around-the-bush"));
+    expect(bookLinkTarget("ei501f")).toBe(at(L35, "muc-5-spill-the-tea"));
+    expect(bookLinkTarget("ei501")).toBe(COURSE);
+    expect(bookLinkTarget("ei501q")).toBe(`${COURSE}/lessons/${L35}?tab=tasks#bai-tap`);
+  });
+
   it("máy quét viết hoa vẫn nhận", () => {
     expect(bookLinkTarget("EI1")).toBe(COURSE);
   });

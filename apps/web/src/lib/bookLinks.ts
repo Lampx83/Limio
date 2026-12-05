@@ -8,9 +8,17 @@ const at = (lesson: string, anchor: string) => `${COURSE}/lessons/${lesson}#${an
 
 export const BOOK_FALLBACK = "/catalog/english-idioms";
 
-// Sách Bài 1 của đề cương sáu thành ngữ (mã bài 501): mỗi thành ngữ một mục, phim nằm ở đầu mục.
-const L501 = "218916aa-92c8-405e-8f4c-aadc897a4d05";
-const L501_SECTIONS = ["make-an-appearance", "spread-like-wildfire", "keep-one-s-ears-open", "lend-an-ear", "beat-around-the-bush", "spill-the-tea"];
+// Sách lật Bài 1 của đề cương sáu thành ngữ (mã bài 501). Từ 06/12/2026 khoá xếp bài dễ lên trước nên sáu cụm đó nằm ở bốn bài.
+const L7 = "fb4df631-bf2b-4164-90b5-c1f4a41f2a5a";
+const L35 = "466dfb9d-0273-40bf-9e69-641b25b11f1c";
+const BOOK_501: [string, string][] = [
+  [L35, "muc-6-make-an-appearance"],
+  [L7, "muc-4-spread-like-wildfire"],
+  ["7f8a2062-b24f-4ef5-bcf2-c0245469fac8", "muc-6-keep-one-s-ears-open"],
+  ["84022ec4-2156-499a-910f-11c5ace6a9bc", "muc-1-lend-an-ear"],
+  [L35, "muc-3-beat-around-the-bush"],
+  [L35, "muc-5-spill-the-tea"],
+];
 
 // Sách mẫu in theo Bài 1 cũ (4 thành ngữ). Từ 05/12/2026 khoá dạy 6 thành ngữ một bài nên bốn cụm đó nằm ở bốn bài khác nhau.
 const LINKS: Record<string, string> = {
@@ -23,9 +31,10 @@ const LINKS: Record<string, string> = {
   ei1d: at("e4c6922a-17d2-472e-85fa-3349bf4d2d0b", "muc-5-couch-potato"),
   // Quiz của bài chứa «couch potato», bài đứng trước nhất trong bốn bài.
   ei1q: `${COURSE}/lessons/e4c6922a-17d2-472e-85fa-3349bf4d2d0b?tab=tasks#bai-tap`,
-  ei501: `${COURSE}/lessons/${L501}`,
-  ...Object.fromEntries(L501_SECTIONS.map((section, i) => [`ei501${"abcdef"[i]}`, at(L501, `muc-${i + 1}-${section}`)])),
-  ei501q: `${COURSE}/lessons/${L501}?tab=tasks#bai-tap`,
+  ei501: COURSE,
+  ...Object.fromEntries(BOOK_501.map(([lesson, anchor], i) => [`ei501${"abcdef"[i]}`, at(lesson, anchor)])),
+  // Quiz của bài giữ nhiều cụm của cuốn này nhất.
+  ei501q: `${COURSE}/lessons/${L35}?tab=tasks#bai-tap`,
 };
 
 export const BOOK_CODES = Object.keys(LINKS);
