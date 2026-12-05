@@ -1,0 +1,23 @@
+"""Nhóm tình huống do Limio đặt (không lấy tên chủ đề của chương trình tham khảo)."""
+FAMILIES = {
+    "praise": "praising someone's qualities or skill",
+    "difficult-people": "describing annoying, dishonest or difficult people",
+    "joy": "happiness, excitement, enthusiasm",
+    "upset": "worry, anger, sadness, embarrassment, fear",
+    "effort": "working hard, persistence, laziness",
+    "winning-losing": "success, failure, competition",
+    "money": "money, prices, spending, saving",
+    "work": "jobs, offices, business routines",
+    "talking": "speaking, listening, gossip, explaining",
+    "truth-secrets": "honesty, lying, hiding or revealing things",
+    "choices": "deciding, planning, hesitating",
+    "trouble": "problems, mistakes and solving them",
+    "timing": "time, speed, delay, frequency",
+    "understanding": "learning, knowing, thinking, confusion",
+    "relationships": "family, friendship, love",
+    "conflict": "arguing, criticising, making peace",
+    "risk": "danger, caution, luck",
+    "change": "change, beginnings and endings",
+    "health": "body, health, tiredness",
+    "power": "influence, control, leadership",
+}
