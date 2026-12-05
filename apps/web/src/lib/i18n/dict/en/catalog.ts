@@ -127,6 +127,8 @@ export const enCatalog: PartialDict<typeof viCatalog> = {
   "catalog.enrollErr.generic": "Enrollment failed. Please try again later.",
 
   "catalog.list.title": "Explore courses",
+  "catalog.list.anySpace": "Any space",
+  "catalog.list.spaceAria": "Learning space",
   "catalog.spaces.title": "Learning spaces",
   "catalog.spaces.sub": "Dedicated pages that group courses by school or project.",
   "catalog.spaces.viewAll": "View all",

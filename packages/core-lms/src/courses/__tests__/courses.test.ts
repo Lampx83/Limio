@@ -362,6 +362,25 @@ describe("catalog & detail", () => {
     expect(noMatch.items).toHaveLength(0);
   });
 
+  it("listPublishedCourses lọc theo danh sách slug (khoá của một space); không lọt khoá chưa xuất bản; danh sách rỗng → không khoá nào", async () => {
+    const ownerId = await makeUser("slugs-owner@example.com");
+    const mk = async (slug: string, publish: boolean) => {
+      const c = await createCourse(ownerId, { title: `Khoá ${slug}`, description: "x", slug, personalizationEnabled: false });
+      if (publish) await publishCourse(ownerId, c.courseId);
+      return c.courseId;
+    };
+    const a = await mk("slugs-a", true);
+    const b = await mk("slugs-b", true);
+    await mk("slugs-c", true);
+    await mk("slugs-draft", false);
+
+    const only = await listPublishedCourses({ slugs: ["slugs-a", "slugs-b", "slugs-draft", "khong-co"] });
+    expect(only.items.map((c) => c.id).sort()).toEqual([a, b].sort());
+    expect((await listPublishedCourses({ slugs: [] })).items).toHaveLength(0);
+    // Kết hợp với bộ lọc khác: giao của hai điều kiện.
+    expect((await listPublishedCourses({ slugs: ["slugs-a", "slugs-b"], q: "slugs-b" })).items.map((c) => c.id)).toEqual([b]);
+  });
+
   it("AC-A2.11: getCourseDetail returns 404 for unpublished if not editor", async () => {
     const ownerId = await makeUser("d1@example.com");
     const otherId = await makeUser("d2@example.com");
