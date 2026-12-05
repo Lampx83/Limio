@@ -3403,6 +3403,10 @@ textarea.fc-input {
   main:has(textarea:focus, input[type="text"]:focus) .exam-palette-strip {
     display: none;
   }
+  /* Khối đầu trang không dính nữa khi đang gõ: nó cuộn đi, ô trả lời có chỗ trên màn hình. */
+  main:has(textarea:focus, input[type="text"]:focus) .exam-sticky-strip {
+    position: static;
+  }
 }
 
 /* Ô gõ ngay tại chỗ trống của câu tự luận trong phiếu bài tập (components/exam/ExamQuestion InlineBlankPrompt). */

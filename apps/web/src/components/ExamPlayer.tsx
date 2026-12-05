@@ -1030,7 +1030,7 @@ export default function ExamPlayer(props: Props) {
         />
       )}
       {/* Sticky header strip — palette + timer + submit always visible. */}
-      <div className={`sticky ${props.mock ? "top-0" : "top-[74px]"} z-20 -mx-4 mb-4 border-b border-default bg-white/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-white/80`}>
+      <div className={`exam-sticky-strip sticky ${props.mock ? "top-0" : "top-[74px]"} z-20 -mx-4 mb-4 border-b border-default bg-white/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-white/80`}>
         {props.mock && (
           <MockHeader
             mock={props.mock}
