@@ -37,7 +37,9 @@ export default async function UnassignedAttendancePage({ params }: { params: { i
         </Link>
       </div>
       {meetings.length === 0 && <p className="mt-6 text-sm text-muted">Chưa có buổi điểm danh nào.</p>}
-      {meetings.length > 0 && <SectionAttendanceSummary summary={summary} />}
+      {meetings.length > 0 && (
+        <SectionAttendanceSummary summary={summary} overviewHref={`/instructor/courses/${params.id}/diem-danh?lop=${entry.sectionId}`} />
+      )}
       <AttendedMeetings courseId={params.id} sectionId={entry.sectionId} meetings={meetings} />
     </main>
   );

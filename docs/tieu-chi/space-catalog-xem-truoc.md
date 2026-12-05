@@ -30,3 +30,11 @@
 
 - Test: `lib/space/__tests__/catalogSpaceConfig.test.ts` (đọc/ghi/làm sạch/áp lựa chọn), `catalogSpaces.test.ts` (xem trước, chọn tay đúng thứ tự, mảng rỗng, dữ liệu hỏng).
 - Xem bằng mắt: thẻ space ở `/catalog` (điện thoại và máy tính), khối admin.
+
+## AC5 — Bộ lọc /catalog lọc theo space
+
+- Bộ lọc có ô chọn **"Mọi không gian"** + các space đang hiện ở mục Không gian học liệu (admin chọn tay thì đúng lựa chọn đó; tự động thì mọi space đang bật). Tham số `?space=<slug>`; slug không nằm trong danh sách bị bỏ qua như không lọc. Có chip "tên space ×" và tính vào số bộ lọc đang bật; kết hợp được với tìm kiếm, trình độ, ngôn ngữ, danh mục (giao các điều kiện).
+- **Khoá thuộc space** = khoá khai trong space; space kiểu Limio thêm các quyển `hsk-<cấp>-quyen-<k>` (đang bán, thuộc cấp của space). Chỉ khoá đã xuất bản hiện ra.
+- Lọc theo space truyền danh sách khoá vào truy vấn (`listPublishedCourses({ slugs })`) chứ không lọc sau trên trang đầu; giới hạn 50 khoá cho kết quả đã lọc theo space.
+- Đang lọc thì mục "Không gian học liệu" ẩn như mọi bộ lọc khác.
+- Ghi chú đã biết (ngoài phạm vi): truy vấn danh mục mặc định chỉ lấy tối đa 20 khoá khi lọc/tìm kiếm (máy chủ có 60 khoá đã xuất bản), nên kết quả tìm kiếm thường có thể thiếu; chưa có "xem thêm".

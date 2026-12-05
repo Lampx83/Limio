@@ -448,6 +448,20 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
 - **Chuyên cần ở lớp ngoài trung tâm**: lớp đã có dữ liệu điểm danh thì trang lớp hiện bảng **"Chuyên cần"** và danh sách **"Buổi đã điểm danh"**
   (mỗi buổi có "Điểm danh", "Xem phiên QR"); không hiện đặt lịch, giáo trình, mục tiêu, "Bắt đầu buổi" hay "Kết thúc buổi". Buổi tự tạo cũng
   không có hai khối này, kể cả ở khoá trung tâm.
+- **Tổng hợp điểm danh cả khoá** (mới, CENTER C2): trong khoá, tab "Lớp học", nút **"Tổng hợp điểm danh"**; hoặc ở bảng "Chuyên cần" của
+  trang lớp, liên kết **"Xem theo từng buổi"**. Trang **"Tổng hợp điểm danh"** có bốn số **"Sinh viên"**, **"Buổi"**, **"Chuyên cần"**,
+  **"Cần chú ý"**, ô **"Tìm theo tên, email..."** và, khi được xem nhiều lớp, ô chọn lớp có thêm **"Tất cả lớp"**. Chọn một lớp: mỗi sinh viên
+  một dòng, mỗi buổi một cột (buổi không gắn quiz: ô ghi **"Có mặt"**, **"Muộn"**, **"Vắng"** hoặc **"Có phép"**; – là **"Chưa điểm danh"**),
+  rồi các cột đếm **"Có mặt"**, **"Muộn"**, **"Vắng"**, **"Có phép"** và **"Chuyên cần"**. Buổi điểm danh bằng quiz: ô của người đã làm bài hiện **số câu đúng / số câu** (ví dụ 2/3) thay ký hiệu, màu
+  nền là trạng thái (viền trơn là chưa điểm danh); mở quiz hai lần thì lấy lượt đạt; đang làm dở chưa hiện; buổi không được xếp dạy không
+  hiện điểm. **Sửa tay một người:** bấm vào ô, hộp mang tên sinh viên hiện bốn nút **"Có mặt"**, **"Muộn"**, **"Vắng"**,
+  **"Có phép"** và **"Đóng"**; bấm một trạng thái là lưu ngay (không đưa ô về "chưa điểm danh" được; ghi chú đã có giữ nguyên). Buổi đã quá
+  7 ngày sau giờ học, buổi chưa đến giờ điểm danh, và với giảng viên chỉ dạy là buổi không được xếp, thì ô chỉ xem (rê chuột thấy lý do).
+  Bấm ngày ở đầu cột mở trang điểm danh của buổi (cột không được xếp dạy thì ngày không bấm được). "Tất cả lớp" có cột "Lớp" và số đếm, không có cột
+  buổi. Cột gồm buổi không huỷ đã bắt đầu hoặc đã được điểm danh, kể cả "Buổi điểm danh" tự tạo bởi điểm danh QR. Bấm "Sinh viên", "Vắng",
+  "Chuyên cần" để sắp xếp. Người quản khoá thấy mọi lớp, giảng viên chỉ dạy thấy lớp được xếp. **"Xuất Excel"** (cạnh thanh lọc, khi bảng có
+  sinh viên) tải tệp .xlsx của lớp đang chọn, đủ mọi sinh viên dù đang gõ ô tìm: STT, Sinh viên, MSSV, Email, mỗi buổi một cột, các cột đếm và
+  Chuyên cần; ô buổi ghi bằng chữ, buổi quiz ghi kèm điểm, ví dụ "Có mặt (2/3)". Chọn "Tất cả lớp" thì mỗi lớp một trang tính, có đủ cột buổi.
 - **Bật tính năng trung tâm** (mới, CENTER mục G): các mục **"Lịch dạy"** và **"Giáo trình"** trong menu LMS (và khối
   "Lịch dạy", bảng "Chuyên cần" (trừ lớp đã có dữ liệu điểm danh, xem "Điểm danh QR" ở trên), thông báo giáo trình có bản mới ở trang lớp) **chỉ hiện khi tính năng trung tâm được bật** cho
   tài khoản: giảng viên thuộc một tổ chức có **loại "Trung tâm"** (do Platform Admin đặt ở trang quản trị tổ chức; quản trị của

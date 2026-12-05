@@ -11,6 +11,7 @@ import { getLeaderboard } from "@feedbackme/core-gamification";
 import { auth } from "@/lib/auth";
 import EnrollButton, { type AccessPlanOption } from "@/components/EnrollButton";
 import EnrollNudgeAction from "@/components/EnrollNudgeAction";
+import { LockedLessonLink, LockedLessonsProvider } from "@/components/catalog/LockedLessons";
 import SafeHtml from "@/components/SafeHtml";
 import CourseLeaderboardCard from "@/components/CourseLeaderboardCard";
 import { htmlToPlainText, plainToRichHtml } from "@/lib/richText";
@@ -21,7 +22,7 @@ import { DiscountBadge, PriceBlock, PriceStrike } from "@/components/PriceTag";
 import { getPaymentEnabled, getSiteSetting } from "@/lib/site-settings";
 import { getConfiguredPaymentProviders } from "@/lib/paymentProviders";
 import { LessonVideoBadge, StickyMobileCTA } from "@/components/ui";
-import { Lock } from "lucide-react";
+import { Lock, Play } from "lucide-react";
 import { getSpaceForCourseSlug, spaceHomePath } from "@/lib/space/resolve";
 import { getT, getUiLang } from "@/lib/i18n/server";
 import { summarizeLessonVideos } from "@/lib/lessonVideo";
@@ -428,6 +429,31 @@ export default async function CourseDetailPage({
               {t("catalog.detail.noContent")}
             </div>
           ) : (
+            <LockedLessonsProvider
+              config={{
+                courseId: course.id,
+                slug: params.slug,
+                inviteOnly: course.enrollMode === "invite_only",
+                priceCents: course.priceCents,
+                originalPriceCents: course.originalPriceCents,
+                currency: course.currency,
+                paymentEnabled,
+                accessPlans,
+                paymentProviders,
+                noGateway,
+                transferInstructions,
+                trialLessons: course.modules.flatMap((mm) => mm.lessons.filter((ll) => ll.previewable).map((ll) => ({ id: ll.id, title: ll.title }))),
+                labels: {
+                  title: t("catalog.lock.title"),
+                  body: t("catalog.lock.body"),
+                  trial: t("catalog.lock.trial"),
+                  inviteTitle: t("catalog.lock.inviteTitle"),
+                  inviteBody: t("catalog.lock.inviteBody"),
+                  close: t("catalog.lock.close"),
+                  freeHint: t("catalog.lock.freeHint"),
+                },
+              }}
+            >
             <ol className="mt-4 space-y-4">
               {course.modules.map((m, mi) => {
                 const prefix = modulePrefix(m.title, mi);
@@ -443,10 +469,13 @@ export default async function CourseDetailPage({
                   </span>
                 </header>
                 <ol className="mt-3 space-y-2">
-                  {m.lessons.map((l, li) => (
+                  {m.lessons.map((l, li) => {
+                    // Bài học thử miễn phí (người chưa ghi danh, khoá không mở công khai): làm nổi bật cả dòng để người xem thấy ngay chỗ vào thử.
+                    const isTrial = l.previewable && !publiclyReadable && !enrolled;
+                    return (
                     <li
                       key={l.id}
-                      className="flex items-start gap-3 rounded-lg px-2 py-1.5"
+                      className={`flex items-start gap-3 rounded-lg px-2 py-1.5 ${isTrial ? "bg-brand-soft ring-1 ring-brand-200" : ""}`}
                     >
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-700 tabular-nums">
                         {li + 1}
@@ -468,21 +497,27 @@ export default async function CourseDetailPage({
                             /* Không để tên bài trơ ra như chữ chết: bấm vào là
                                cuộn xuống ô đăng ký, kèm ổ khoá để biết vì sao
                                nó không mở ra bài. */
-                            <a
-                              href="#dang-ky"
-                              title={t("catalog.detail.lockedLesson")}
-                              className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-default"
+                            <LockedLessonLink
+                              title={l.title}
+                              tooltip={t("catalog.detail.lockedLesson")}
+                              className="inline-flex items-center gap-2 text-sm text-muted hover:text-default"
                             >
-                              <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                              {/* Ổ khoá to, nét đậm, màu hổ phách (không khung) để nhìn ra ngay bài nào đang khoá. */}
+                              <Lock className="h-[18px] w-[18px] shrink-0 text-warning-600" strokeWidth={2.5} aria-hidden data-testid="lesson-lock" />
                               {l.title}
-                            </a>
+                            </LockedLessonLink>
                           )}
-                          {/* A per-lesson "Preview" pill would be noise on a course
-                              where every lesson is open — the hero chip says it once. */}
-                          {l.previewable && !publiclyReadable && !enrolled && (
-                            <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                          {/* Nút "Học thử" nổi bật (bấm vào là mở bài). Khoá mở công khai thì không cần: chip ở banner đã nói một lần. */}
+                          {isTrial && (
+                            <Link
+                              href={`/learn/${params.slug}/lessons/${l.id}`}
+                              prefetch={false}
+                              className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white shadow-sm transition-colors hover:bg-brand-700"
+                              data-testid="lesson-trial"
+                            >
+                              <Play className="h-3 w-3 fill-current" aria-hidden />
                               {t("catalog.detail.preview")}
-                            </span>
+                            </Link>
                           )}
                           {(() => {
                             // Surface which lessons carry a lecture video, and how
@@ -519,12 +554,14 @@ export default async function CourseDetailPage({
                         )}
                       </div>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ol>
                 </li>
                 );
               })}
             </ol>
+            </LockedLessonsProvider>
           )}
         </section>
 

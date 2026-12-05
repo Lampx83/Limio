@@ -575,6 +575,8 @@ const CatalogQuerySchema = z.object({
   level: z.enum(["beginner", "intermediate", "advanced"]).optional(),
   language: z.string().min(2).max(10).optional(),
   q: z.string().max(200).optional(),
+  /** Chỉ các khoá có slug trong danh sách (vd khoá của một space ở /catalog). Danh sách rỗng → không có khoá nào. */
+  slugs: z.array(z.string().min(1).max(120)).max(200).optional(),
   cursor: z.string().uuid().optional(),
   limit: z.number().int().min(1).max(50).default(20),
 });
@@ -594,6 +596,7 @@ export async function listPublishedCourses(
       ...(q.category ? { category: q.category } : {}),
       ...(q.level ? { level: q.level } : {}),
       ...(q.language ? { language: q.language } : {}),
+      ...(q.slugs ? { slug: { in: q.slugs } } : {}),
       ...(q.q
         ? {
             OR: [

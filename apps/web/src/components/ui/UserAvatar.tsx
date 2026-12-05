@@ -1,3 +1,5 @@
+import AvatarImage from "./AvatarImage";
+
 /**
  * Avatar người dùng: ảnh (nếu có) → fallback initial trên nền màu hash từ tên.
  * Đảm bảo có ARIA label + xử lý tên rỗng / không hợp lệ.
@@ -62,24 +64,15 @@ export default function UserAvatar({
   className = "",
   title,
 }: UserAvatarProps) {
-  const safeName = (name ?? "").toString();
+  // Cắt khoảng trắng trước khi xét: tên toàn dấu cách là tên RỖNG, nếu không
+  // aria-label sẽ là "   " — với trình đọc màn hình thì chẳng khác gì không có.
+  const safeName = (name ?? "").toString().trim();
   const initial = getInitial(safeName);
   const color = safeName ? hashColor(safeName) : "bg-gray-500";
   const sizeCls = SIZE_MAP[size];
   const label = title || safeName || "Người dùng";
 
-  if (imageUrl) {
-    return (
-      <img
-        src={imageUrl}
-        alt={label}
-        title={label}
-        className={`${sizeCls} shrink-0 rounded-full object-cover ${className}`}
-      />
-    );
-  }
-
-  return (
+  const initialBadge = (
     <div
       role="img"
       aria-label={label}
@@ -88,5 +81,17 @@ export default function UserAvatar({
     >
       {initial}
     </div>
+  );
+
+  // Ảnh hỏng (404, byte không giải mã được) rơi về chữ cái đầu thay vì icon
+  // ảnh rách — xem AvatarImage.
+  return (
+    <AvatarImage
+      src={imageUrl}
+      alt={label}
+      title={label}
+      className={`${sizeCls} shrink-0 rounded-full object-cover ${className}`}
+      fallback={initialBadge}
+    />
   );
 }

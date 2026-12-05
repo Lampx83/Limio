@@ -45,3 +45,12 @@ export function applyCatalogSpaceSelection<T extends { slug: string }>(all: T[],
   const bySlug = new Map(all.map((s) => [s.slug, s]));
   return selection.map((slug) => bySlug.get(slug)).filter((s): s is T => !!s);
 }
+
+/** Xếp kết quả theo đúng thứ tự slug của space (vd Quyển 1→5 thay vì mới nhất trước); khoá ngoài danh sách xuống cuối, giữ thứ tự cũ. */
+export function orderBySlugs<T extends { slug: string }>(items: T[], slugs: string[]): T[] {
+  const rank = new Map(slugs.map((s, i) => [s, i]));
+  return items
+    .map((it, i) => ({ it, i }))
+    .sort((a, b) => (rank.get(a.it.slug) ?? Infinity) - (rank.get(b.it.slug) ?? Infinity) || a.i - b.i)
+    .map((x) => x.it);
+}

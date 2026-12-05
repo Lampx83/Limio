@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Home } from "lucide-react";
+import { BookOpen, Home } from "lucide-react";
 import { listPublishedCourses, listCatalogSectionsForDisplay } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
@@ -11,7 +11,8 @@ import { getPaymentEnabled } from "@/lib/site-settings";
 import { EmptyState } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import CatalogSpaces from "@/components/space/CatalogSpaces";
-import { getCatalogSpaces } from "@/lib/space/catalogSpaces";
+import { getCatalogSpaces, getSpaceCourseSlugs, listCatalogSpaceOptions } from "@/lib/space/catalogSpaces";
+import { orderBySlugs } from "@/lib/space/catalogSpaceConfig";
 import { courseLanguageLabel, courseLevelLabel } from "@/lib/courseLabels";
 import { getT, getUiLang } from "@/lib/i18n/server";
 import type { UiLang } from "@/lib/i18n/core";
@@ -23,13 +24,13 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { category?: string; level?: string; language?: string; q?: string };
+  searchParams: { category?: string; level?: string; language?: string; q?: string; space?: string };
 }): Promise<Metadata> {
   const t = await getT();
   // Thứ tự cố định (không theo thứ tự user gõ) để `?q=a&level=b` và
   // `?level=b&q=a` ra cùng một canonical.
   const qs = new URLSearchParams();
-  for (const k of ["q", "category", "level", "language"] as const) {
+  for (const k of ["q", "category", "level", "language", "space"] as const) {
     if (searchParams[k]) qs.set(k, searchParams[k]!);
   }
   const filtered = qs.toString().length > 0;
@@ -64,22 +65,28 @@ async function getDistinctCategories(): Promise<string[]> {
 export default async function CatalogPage({
   searchParams,
 }: {
-  searchParams: { category?: string; level?: string; language?: string; q?: string };
+  searchParams: { category?: string; level?: string; language?: string; q?: string; space?: string };
 }) {
   const t = await getT();
   const lang = await getUiLang();
+  // Lọc theo space: chỉ nhận space đang có trong danh sách chọn (slug lạ bị bỏ qua như không lọc).
+  const spaceOptions = await listCatalogSpaceOptions();
+  const activeSpace = spaceOptions.find((o) => o.slug === searchParams.space) ?? null;
+  const spaceSlugs = activeSpace ? await getSpaceCourseSlugs(activeSpace.slug) : undefined;
   const hasFilter =
-    !!(searchParams.q || searchParams.level || searchParams.language || searchParams.category);
+    !!(searchParams.q || searchParams.level || searchParams.language || searchParams.category || activeSpace);
 
   const session = await auth();
   const isInstructor = (session?.user?.roles ?? []).includes("instructor");
 
-  const [{ items }, categories, paymentEnabled, sections, catalogSpaces] = await Promise.all([
+  const [{ items: found }, categories, paymentEnabled, sections, catalogSpaces] = await Promise.all([
     listPublishedCourses({
       category: searchParams.category,
       level: searchParams.level,
       language: searchParams.language,
       q: searchParams.q,
+      // Lọc theo space truyền thẳng danh sách khoá vào truy vấn (không lọc sau trên 20 khoá đầu).
+      ...(spaceSlugs ? { slugs: spaceSlugs, limit: 50 } : {}),
     }),
     getDistinctCategories(),
     getPaymentEnabled(),
@@ -88,6 +95,9 @@ export default async function CatalogPage({
     hasFilter ? Promise.resolve([]) : listCatalogSectionsForDisplay(),
     hasFilter ? Promise.resolve([]) : getCatalogSpaces(),
   ]);
+
+  // Lọc theo space: xếp theo thứ tự khoá trong space (Quyển 1→5), không theo ngày xuất bản như danh sách thường.
+  const items = spaceSlugs ? orderBySlugs(found, spaceSlugs) : found;
 
   // Học viên đã ghi danh bấm vào khoá của mình từ Catalog thì phải rơi đúng
   // trang mà menu "Khoá học của tôi" đã đưa họ tới (/learn/[slug]), thay vì
@@ -115,7 +125,7 @@ export default async function CatalogPage({
   const activeChips: Array<{ label: string; clearHref: string }> = [];
   const baseParams = (omit: keyof typeof searchParams) => {
     const p = new URLSearchParams();
-    for (const k of ["q", "level", "language", "category"] as const) {
+    for (const k of ["q", "level", "language", "category", "space"] as const) {
       if (k !== omit && searchParams[k]) p.set(k, searchParams[k]!);
     }
     const qs = p.toString();
@@ -128,6 +138,7 @@ export default async function CatalogPage({
     activeChips.push({ label: courseLanguageLabel(searchParams.language, lang), clearHref: baseParams("language") });
   if (searchParams.category)
     activeChips.push({ label: searchParams.category, clearHref: baseParams("category") });
+  if (activeSpace) activeChips.push({ label: activeSpace.name, clearHref: baseParams("space") });
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6 pb-24 lg:pb-12">
@@ -178,18 +189,6 @@ export default async function CatalogPage({
           </p>
         </div>
       </div>
-
-      {/* Dẫn sang trang chủ của từng space (ẩn khi đang lọc/tìm kiếm để kết quả không bị đẩy xuống) */}
-      {!hasFilter && (
-        <CatalogSpaces
-          spaces={catalogSpaces}
-          title={t("catalog.spaces.title")}
-          sub={t("catalog.spaces.sub")}
-          openLabel={(n) => t("catalog.spaces.open", { n })}
-          viewAllLabel={t("catalog.spaces.viewAll")}
-          freeLabel={t("catalog.free")}
-        />
-      )}
 
       {/* Filters — collapsible on mobile via <details>, inline on lg+ */}
       <details
@@ -243,6 +242,21 @@ export default async function CatalogPage({
             <option value="vi">{courseLanguageLabel("vi", lang)}</option>
             <option value="en">{courseLanguageLabel("en", lang)}</option>
           </select>
+          {spaceOptions.length > 0 && (
+            <select
+              name="space"
+              defaultValue={activeSpace?.slug ?? ""}
+              className="select max-w-[200px]"
+              aria-label={t("catalog.list.spaceAria")}
+            >
+              <option value="">{t("catalog.list.anySpace")}</option>
+              {spaceOptions.map((o) => (
+                <option key={o.slug} value={o.slug}>
+                  {o.name}
+                </option>
+              ))}
+            </select>
+          )}
           {categories.length > 0 && (
             <select
               name="category"
@@ -284,6 +298,18 @@ export default async function CatalogPage({
             </Link>
           ))}
         </div>
+      )}
+
+      {/* Dẫn sang trang chủ của từng space (ẩn khi đang lọc/tìm kiếm để kết quả không bị đẩy xuống) */}
+      {!hasFilter && (
+        <CatalogSpaces
+          spaces={catalogSpaces}
+          title={t("catalog.spaces.title")}
+          sub={t("catalog.spaces.sub")}
+          openLabel={(n) => t("catalog.spaces.open", { n })}
+          viewAllLabel={t("catalog.spaces.viewAll")}
+          freeLabel={t("catalog.free")}
+        />
       )}
 
       {/* Results */}
@@ -342,6 +368,7 @@ interface CourseCardData {
   level: string;
   category: string | null;
   language: string;
+  coverUrl?: string | null;
   personalizationEnabled: boolean;
   priceCents: number | null;
   originalPriceCents?: number | null;
@@ -379,33 +406,44 @@ function CourseGrid({
             className="card-hover group block h-full"
             prefetch={false}
           >
-            {/* cover-style header */}
-            <div className="relative -m-5 mb-4 h-24 overflow-hidden rounded-t-xl bg-brand-gradient">
-              <div
-                className="absolute inset-0 bg-hero-grid opacity-30"
-                style={{ backgroundSize: "16px 16px" }}
-                aria-hidden
-              />
-              <div className="absolute right-3 top-3 flex gap-1.5">
-                {c.language && (
-                  <span className="rounded-md bg-white/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-sm backdrop-blur">
-                    {c.language}
-                  </span>
-                )}
-              </div>
-              <div className="absolute bottom-3 left-4 right-4 flex flex-wrap gap-1.5">
+            {/* Đầu thẻ: ảnh bìa của khoá; chưa có bìa thì dùng mẫu bìa chung (nền thương hiệu + biểu tượng sách). */}
+            <div
+              className="relative -m-5 mb-4 h-44 overflow-hidden rounded-t-xl bg-brand-gradient"
+              data-testid={c.coverUrl ? "course-cover" : "course-cover-default"}
+            >
+              {c.coverUrl ? (
+                <>
+                  {/* Nền mờ cùng ảnh để bìa dọc (sách) hay ngang đều nằm gọn, không bị cắt. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.coverUrl} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-80 blur-xl" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.coverUrl} alt="" loading="lazy" className="relative mx-auto block h-full max-w-full object-contain py-3 drop-shadow-lg" />
+                </>
+              ) : (
+                <>
+                  <div className="absolute inset-0 bg-hero-grid opacity-30" style={{ backgroundSize: "16px 16px" }} aria-hidden />
+                  <BookOpen className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 text-white/60" aria-hidden />
+                </>
+              )}
+              {c.language && (
+                <span className="absolute right-3 top-3 rounded-md bg-white/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-700 shadow-sm backdrop-blur">
+                  {c.language}
+                </span>
+              )}
+            </div>
+
+            {(c.level || c.category) && (
+              <div className="mb-2 flex flex-wrap gap-1.5">
                 {c.level && (
-                  <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-brand-700 shadow">
+                  <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
                     {courseLevelLabel(c.level, lang)}
                   </span>
                 )}
                 {c.category && (
-                  <span className="rounded-md bg-white/30 px-2 py-0.5 text-[10px] font-semibold text-white shadow-sm backdrop-blur">
-                    {c.category}
-                  </span>
+                  <span className="rounded-md bg-neutral-100 px-2 py-0.5 text-[10px] font-semibold text-muted">{c.category}</span>
                 )}
               </div>
-            </div>
+            )}
 
             <h3 className="text-base font-semibold leading-snug transition-colors group-hover:text-brand-600">
               {c.title}

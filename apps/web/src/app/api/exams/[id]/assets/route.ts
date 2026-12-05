@@ -15,6 +15,7 @@ import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 import { storageFor } from "@/lib/storage";
 import { examAssetKey } from "@/lib/storage-keys";
+import { IMAGE_EXT, sniffImageMime } from "@/lib/imageSniff";
 
 export const runtime = "nodejs";
 
@@ -83,20 +84,35 @@ export async function POST(
   }
 
   const examId = params.id;
-  const ext = EXT_BY_MIME[file.type]!;
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
+
+  const buf = Buffer.from(await file.arrayBuffer());
+  // Ảnh: đuôi file và content-type lấy từ byte thật, vì `file.type` chỉ là lời
+  // khai của trình duyệt theo đuôi tên file (xem `imageSniff.ts`). Âm thanh vẫn
+  // theo lời khai — nhận dạng container audio là việc khác, chưa làm ở đây.
+  const sniffed = isImage ? sniffImageMime(buf) : null;
+  if (isImage && !sniffed) {
+    return NextResponse.json(
+      {
+        error: "unsupported_media_type",
+        details: { allowed: [...IMAGE_MIME_TYPES], reason: "content_not_image" },
+      },
+      { status: 415 },
+    );
+  }
+  const mime = sniffed ?? file.type;
+  const ext = sniffed ? IMAGE_EXT[sniffed] : EXT_BY_MIME[file.type]!;
   const now = new Date();
   const filename = `${examId}-${now.getTime()}-${randomBytes(8).toString("hex")}.${ext}`;
   const key = examAssetKey(now, filename);
-  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
-  if (quotaBlock) return quotaBlock;
-  const buf = Buffer.from(await file.arrayBuffer());
   const storage = storageFor(key);
-  await storage.put(key.key, buf, file.type);
+  await storage.put(key.key, buf, mime);
 
   try {
     const input = {
       s3Key: filename,
-      mimeType: file.type,
+      mimeType: mime,
       sizeBytes: file.size,
       altText: altText.trim(),
       ...(typeof transcript === "string" && transcript.trim().length > 0

@@ -4,6 +4,7 @@ import { prisma } from "@feedbackme/db";
 import { requireExamSubject } from "@/lib/session";
 import { storageFor } from "@/lib/storage";
 import { proctorSnapshotKey } from "@/lib/storage-keys";
+import { IMAGE_EXT, sniffImageMime } from "@/lib/imageSniff";
 
 export const runtime = "nodejs";
 
@@ -81,27 +82,34 @@ export async function POST(
       { error: "file_too_large", details: { maxBytes: MAX_BYTES } },
       { status: 413 },
     );
-  const ext = ALLOWED[file.type];
-  if (!ext)
+  // `file.type` do trình duyệt khai theo đuôi tên file, không theo nội dung.
+  // Đuôi file lưu trữ và content-type phải lấy từ byte thật, nếu không route
+  // phục vụ sẽ gắn content-type lệch với nội dung (xem `imageSniff.ts`).
+  const buf = Buffer.from(await file.arrayBuffer());
+  const mime = sniffImageMime(buf);
+  if (!mime)
     return NextResponse.json(
-      { error: "unsupported_media_type", details: { allowed: Object.keys(ALLOWED) } },
+      {
+        error: "unsupported_media_type",
+        details: { allowed: Object.keys(ALLOWED), reason: "content_not_image" },
+      },
       { status: 415 },
     );
+  const ext = IMAGE_EXT[mime];
   const kind = kindRaw === "on_event" ? "on_event" : "periodic";
 
   const now = new Date();
   const suffix = randomBytes(8).toString("hex");
   const filename = `${attempt.id}-${now.getTime()}-${suffix}.${ext}`;
   const key = proctorSnapshotKey(now, filename);
-  const buf = Buffer.from(await file.arrayBuffer());
-  await storageFor(key).put(key.key, buf, file.type);
+  await storageFor(key).put(key.key, buf, mime);
 
   const row = await prisma.attemptProctorSnapshot.create({
     data: {
       attemptId: attempt.id,
       kind,
       storageKey: key.key,
-      mimeType: file.type,
+      mimeType: mime,
       sizeBytes: file.size,
       capturedAt: now,
     },

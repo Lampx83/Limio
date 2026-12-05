@@ -38,8 +38,15 @@ export const viCatalog = {
   "catalog.detail.enrollToStart": "Hãy đăng ký khoá học để bắt đầu nội dung học tập ngay hôm nay.",
   "catalog.detail.noContent": "Chưa có nội dung.",
   "catalog.detail.lessonCount": "{n} bài",
+  "catalog.lock.title": "Đăng ký để học tiếp",
+  "catalog.lock.body": "Bài «{title}» thuộc nội dung đầy đủ của khoá. Đăng ký khoá học để xem bài này và các nội dung tiếp theo.",
+  "catalog.lock.trial": "Hoặc học thử miễn phí",
+  "catalog.lock.inviteTitle": "Khoá này vào bằng link mời",
+  "catalog.lock.inviteBody": "Bài «{title}» thuộc khoá chỉ mở cho học viên có link mời của giáo viên. Nếu bạn đã nhận được link, hãy mở link đó để vào lớp. Chưa có link thì liên hệ giáo viên gửi cho bạn.",
+  "catalog.lock.freeHint": "Khoá miễn phí, đăng ký chỉ mất vài giây.",
+  "catalog.lock.close": "Đóng",
   "catalog.detail.lockedLesson": "Đăng ký khoá học để mở bài này",
-  "catalog.detail.preview": "Preview",
+  "catalog.detail.preview": "Học thử",
 
   // ── Thẻ bảng xếp hạng ──
   "catalog.lb.title": "Bảng xếp hạng",
@@ -123,6 +130,8 @@ export const viCatalog = {
 
   // ── Danh mục /catalog ──
   "catalog.list.title": "Khám phá khoá học",
+  "catalog.list.anySpace": "Mọi không gian",
+  "catalog.list.spaceAria": "Không gian học liệu",
   "catalog.spaces.title": "Không gian học liệu",
   "catalog.spaces.sub": "Các trang riêng gom khoá học theo trường hoặc dự án.",
   "catalog.spaces.viewAll": "Xem tất cả",

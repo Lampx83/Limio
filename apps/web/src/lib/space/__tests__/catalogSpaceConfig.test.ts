@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_CATALOG_SPACES, applyCatalogSpaceSelection, normalizeSlugs, parseCatalogSpacesSetting, serializeCatalogSpacesSetting } from "../catalogSpaceConfig";
+import { MAX_CATALOG_SPACES, applyCatalogSpaceSelection, normalizeSlugs, orderBySlugs, parseCatalogSpacesSetting, serializeCatalogSpacesSetting } from "../catalogSpaceConfig";
 
 describe("parseCatalogSpacesSetting", () => {
   it("vắng / rỗng / hỏng / không phải mảng → null (tự động)", () => {
@@ -33,5 +33,13 @@ describe("applyCatalogSpaceSelection", () => {
     expect(applyCatalogSpaceSelection(all, null)).toBe(all);
     expect(applyCatalogSpaceSelection(all, ["c", "x", "a"]).map((s) => s.slug)).toEqual(["c", "a"]);
     expect(applyCatalogSpaceSelection(all, [])).toEqual([]);
+  });
+});
+
+describe("orderBySlugs", () => {
+  it("theo thứ tự slug của space; khoá ngoài danh sách xuống cuối và giữ thứ tự cũ", () => {
+    const items = ["q5", "x", "q1", "y", "q3"].map((slug) => ({ slug }));
+    expect(orderBySlugs(items, ["q1", "q3", "q5"]).map((c) => c.slug)).toEqual(["q1", "q3", "q5", "x", "y"]);
+    expect(orderBySlugs(items, []).map((c) => c.slug)).toEqual(["q5", "x", "q1", "y", "q3"]);
   });
 });

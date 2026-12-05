@@ -171,6 +171,9 @@ function windowOf(meeting: { startsAt: Date; endsAt: Date }, now: Date) {
   return { state, opensAt, closesAt };
 }
 
+export const attendanceWindowState = (meeting: { startsAt: Date; endsAt: Date }, now: Date): AttendanceWindowState =>
+  windowOf(meeting, now).state;
+
 /** Ném lỗi nếu buổi đã huỷ hoặc đang ngoài cửa sổ ghi điểm danh. */
 export function assertAttendanceWritable(meeting: { status: string; startsAt: Date; endsAt: Date }, now: Date) {
   if (meeting.status === "cancelled") throw new AttendanceError("meeting_cancelled");
@@ -368,6 +371,44 @@ export async function emitAttendanceMarked(
 
 // ── Tổng hợp theo lớp (giáo viên) ────────────────────────────────────────
 
+/** Buổi được đưa vào tổng hợp: không huỷ, và đã bắt đầu hoặc đã có người được điểm danh (mở trước giờ 30 phút). */
+export const countedMeetingsWhere = (now: Date) => ({
+  status: { not: "cancelled" as const },
+  OR: [{ startsAt: { lte: now } }, { attendance: { some: {} } }],
+});
+
+export type AttendanceStats = Pick<
+  LearnerAttendanceSummary,
+  "present" | "late" | "absent" | "excused" | "attendedRate" | "consecutiveAbsent" | "needsAttention"
+>;
+
+/** Số liệu chuyên cần của một người, từ trạng thái các buổi xếp cũ trước; null = chưa đánh dấu. */
+export function attendanceStats(statuses: ReadonlyArray<AttendanceStatusValue | null>): AttendanceStats {
+  const count = (s: AttendanceStatusValue) => statuses.filter((v) => v === s).length;
+  const present = count("present");
+  const late = count("late");
+  const absent = count("absent");
+  const excused = count("excused");
+  const denom = present + late + absent;
+  // Từ buổi gần nhất lùi về; buổi chưa đánh dấu bị bỏ qua, có mặt/muộn/có phép cắt chuỗi.
+  let consecutiveAbsent = 0;
+  for (let i = statuses.length - 1; i >= 0; i--) {
+    const s = statuses[i];
+    if (!s) continue;
+    if (s !== "absent") break;
+    consecutiveAbsent++;
+  }
+  return {
+    present,
+    late,
+    absent,
+    excused,
+    attendedRate: denom === 0 ? null : (present + late) / denom,
+    consecutiveAbsent,
+    needsAttention: consecutiveAbsent >= ATTENTION_CONSECUTIVE_ABSENT,
+  };
+}
+
 export async function getSectionAttendanceSummary(
   actorUserId: string,
   sectionId: string,
@@ -383,9 +424,9 @@ export async function getSectionAttendanceSummary(
 
   const [meetings, enrolled] = await Promise.all([
     db.classMeeting.findMany({
-      where: { sectionId, status: { not: "cancelled" }, startsAt: { lte: now } },
-      orderBy: { startsAt: "asc" },
-      select: { id: true },
+      where: { sectionId, ...countedMeetingsWhere(now) },
+      orderBy: [{ startsAt: "asc" }, { createdAt: "asc" }],
+      select: { id: true, startsAt: true },
     }),
     db.enrollment.findMany({
       where: { sectionId, status: { in: [...COUNTED_ENROLLMENT] } },
@@ -409,37 +450,17 @@ export async function getSectionAttendanceSummary(
 
   const learners = enrolled
     .map(({ user }): LearnerAttendanceSummary => {
-      const mine = byUser.get(user.id) ?? new Map<string, AttendanceStatusValue>();
-      const count = (s: AttendanceStatusValue) => [...mine.values()].filter((v) => v === s).length;
-      const present = count("present");
-      const late = count("late");
-      const absent = count("absent");
-      const excused = count("excused");
-      const denom = present + late + absent;
-      // Từ buổi gần nhất lùi về; buổi chưa đánh dấu bị bỏ qua, có mặt/muộn/có phép cắt chuỗi.
-      let consecutiveAbsent = 0;
-      for (let i = meetingIds.length - 1; i >= 0; i--) {
-        const s = mine.get(meetingIds[i]!);
-        if (!s) continue;
-        if (s !== "absent") break;
-        consecutiveAbsent++;
-      }
+      const mine = byUser.get(user.id);
       return {
         userId: user.id,
         displayName: user.displayName,
         email: user.email,
-        present,
-        late,
-        absent,
-        excused,
-        attendedRate: denom === 0 ? null : (present + late) / denom,
-        consecutiveAbsent,
-        needsAttention: consecutiveAbsent >= ATTENTION_CONSECUTIVE_ABSENT,
+        ...attendanceStats(meetingIds.map((id) => mine?.get(id) ?? null)),
       };
     })
     .sort((a, b) => a.displayName.localeCompare(b.displayName, "vi"));
 
-  return { meetingsHeld: meetings.length, learners };
+  return { meetingsHeld: meetings.filter((m) => m.startsAt <= now).length, learners };
 }
 
 // ── Học viên xem của chính mình ──────────────────────────────────────────
