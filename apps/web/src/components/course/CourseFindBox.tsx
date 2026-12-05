@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { canSearch, lessonHref, type Found as Hit } from "@/lib/courseFind";
+import { useCloseLessonDrawer } from "@/components/language/LessonFrameContext";
 import { useT } from "@/lib/i18n/client";
 
 type Answer = { query: string; results: Hit[] } | { query: string; failed: true };
@@ -13,6 +14,7 @@ type Answer = { query: string; results: Hit[] } | { query: string; failed: true 
 export default function CourseFindBox({ courseId, slug }: { courseId: string; slug: string }) {
   const t = useT();
   const router = useRouter();
+  const closeDrawer = useCloseLessonDrawer();
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<Answer | null>(null);
   const asked = query.trim();
@@ -45,7 +47,9 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
       className="mt-3"
       onSubmit={(e) => {
         e.preventDefault();
-        if (current?.query === asked && results[0]) router.push(href(results[0]));
+        if (current?.query !== asked || !results[0]) return;
+        closeDrawer();
+        router.push(href(results[0]));
       }}
     >
       <label className="relative block">
@@ -60,7 +64,7 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
           className="input w-full pl-9"
         />
       </label>
-      <Link href={`/learn/${slug}/dictionary`} className="link mt-2 inline-block text-sm">
+      <Link href={`/learn/${slug}/dictionary`} onClick={closeDrawer} className="link mt-2 inline-block text-sm">
         {t("learn.dict.open")}
       </Link>
       <div aria-live="polite">
@@ -72,7 +76,7 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
           <ul className="card mt-2 max-h-96 overflow-y-auto !p-1">
             {results.map((h) => (
               <li key={`${h.lessonId}#${h.anchor}#${h.text}`}>
-                <Link href={href(h)} className="block rounded-lg px-3 py-2 transition-colors hover:bg-brand-soft">
+                <Link href={href(h)} onClick={closeDrawer} className="block rounded-lg px-3 py-2 transition-colors hover:bg-brand-soft">
                   <span className="block text-sm font-semibold">
                     {h.text} {h.reading && <span className="font-normal text-muted">{h.reading}</span>}
                   </span>

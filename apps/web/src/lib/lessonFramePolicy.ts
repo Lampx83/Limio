@@ -1,5 +1,5 @@
 /**
- * Khung bài học 3 cột (bài trong unit/module · nội dung · panel AI trợ giảng + Ghi chú) cho mọi khoá — quy tắc thuần
+ * Khung bài học 3 cột (bài trong unit/module · nội dung · panel AI trợ giảng + Ghi chú + Công cụ) cho mọi khoá — quy tắc thuần
  * (docs/tieu-chi/limio-language-bai-hoc-3-cot.md). Tách khỏi component để kiểm thử được mà không cần vẽ giao diện.
  */
 
@@ -150,7 +150,7 @@ export function resolveLessonView(i: LessonViewInput): LessonViewDecision {
   return { ...m, learnerRole, frame, practiceAsPreview: frame && (m.previewMode || m.teacherFrame) };
 }
 
-export type PanelTab = "ai" | "notes";
+export type PanelTab = "ai" | "notes" | "tools";
 export type PanelWidthClass = "wide" | "mid" | "narrow";
 
 /** Từ 1536 px: gắn cố định, mở sẵn. 1280–1535 px: gắn cố định, đóng sẵn. Dưới 1280 px: ngăn kéo che lên trang. */
@@ -192,7 +192,8 @@ export function writePanelOpenPref(storage: StorageLike | null, cls: PanelWidthC
 
 export function readPanelTabPref(storage: StorageLike | null): PanelTab {
   try {
-    return storage?.getItem(`${PREF_PREFIX}tab`) === "notes" ? "notes" : "ai";
+    const v = storage?.getItem(`${PREF_PREFIX}tab`);
+    return v === "notes" || v === "tools" ? v : "ai";
   } catch {
     return "ai";
   }

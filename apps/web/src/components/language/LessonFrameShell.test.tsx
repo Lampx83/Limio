@@ -22,6 +22,7 @@ vi.mock("@/components/LessonActions", () => ({
 }));
 
 import LessonFrameShell from "./LessonFrameShell";
+import { useCloseLessonDrawer } from "./LessonFrameContext";
 
 let host: HTMLDivElement;
 let root: Root;
@@ -263,5 +264,65 @@ describe("LessonFrameShell — thanh trên dưới lg theo mục đang đọc", 
     expect(bar().querySelector('[data-testid="bar-section-label"]')).toBeNull();
     expect(bar().textContent).toContain("2/5");
     expect(bar().textContent).toContain("Bài khoá 1");
+  });
+});
+
+describe("LessonFrameShell — tab Công cụ (từ điển, thẻ lật) nằm cùng panel với AI", () => {
+  function Go() {
+    const close = useCloseLessonDrawer();
+    return (
+      <button type="button" data-testid="go" onClick={close}>
+        tới mục
+      </button>
+    );
+  }
+  const renderTools = async (tools: React.ReactNode = <Go />) => {
+    await act(async () => {
+      root.render(
+        <LessonFrameShell lessonId="l1" notesCount={0} rail={<p>RAIL</p>} railLabel="Bài" railSummary="s" crumbs={<p>CRUMBS</p>} nav={<p>NAV</p>} tools={tools}>
+          <main>NỘI DUNG</main>
+        </LessonFrameShell>,
+      );
+    });
+  };
+  const tabs = () => [...host.querySelectorAll('[role="tab"]')].map((t) => t.textContent);
+  const toolsTab = () => host.querySelector("#lesson-panel-tab-tools") as HTMLButtonElement;
+  const arrow = (key: string) => act(async () => void host.querySelector('[role="tablist"]')!.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true })));
+
+  it("khoá có công cụ: thêm tab thứ ba, mở ra thấy công cụ; tab được nhớ; mũi tên đi vòng cả ba tab", async () => {
+    setWidth(1600);
+    await renderTools();
+    expect(tabs()).toEqual(["AI trợ giảng", "Ghi chú", "Công cụ"]);
+    await click(toolsTab());
+    expect((host.querySelector("#lesson-panel-tools") as HTMLElement).hidden).toBe(false);
+    expect(host.querySelector('#lesson-panel-tools [data-testid="go"]')).not.toBeNull();
+    expect(aiProps.at(-1)!.active).toBe(false);
+    expect(window.localStorage.getItem("limio:lesson-panel:tab")).toBe("tools");
+    await arrow("ArrowRight");
+    expect(tab("ai").getAttribute("aria-selected")).toBe("true");
+    await arrow("ArrowLeft");
+    expect(toolsTab().getAttribute("aria-selected")).toBe("true");
+  });
+
+  it("khoá không có công cụ: chỉ hai tab, kể cả khi lần trước đang ở tab Công cụ", async () => {
+    setWidth(1600);
+    window.localStorage.setItem("limio:lesson-panel:tab", "tools");
+    await render();
+    expect(tabs()).toEqual(["AI trợ giảng", "Ghi chú"]);
+    expect(tab("ai").getAttribute("aria-selected")).toBe("true");
+    expect(aiProps.at(-1)!.active).toBe(true);
+  });
+
+  it("đi tới mục từ ngăn kéo thì ngăn kéo đóng lại; panel gắn cố định thì vẫn mở", async () => {
+    window.localStorage.setItem("limio:lesson-panel:tab", "tools");
+    setWidth(900);
+    await renderTools();
+    await click(openBtn()!);
+    await click(host.querySelector('[data-testid="go"]')!);
+    expect(isOpen()).toBe(false);
+    setWidth(1600);
+    await act(async () => void window.dispatchEvent(new Event("resize")));
+    await click(host.querySelector('[data-testid="go"]')!);
+    expect(isOpen()).toBe(true);
   });
 });

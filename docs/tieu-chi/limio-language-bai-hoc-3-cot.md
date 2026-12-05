@@ -40,6 +40,7 @@
 ## AC2 — Panel phải: hai tab
 
 - Hai tab **"AI trợ giảng"** và **"Ghi chú · n"** (n = số ghi chú của bài; không hiện số khi 0), nút đóng "×".
+- (Thầy chốt 05/12/2026) Khoá có công cụ học thêm tab thứ ba **"Công cụ"**: ô tra từ, từ điển khoá, thẻ lật từ vựng. Từ `lg`, trang khoá cũng đặt khối công cụ ở cột phải.
 - Đúng ngữ nghĩa trợ năng: `role="tablist"`, mũi tên chuyển tab, tab đang chọn có `aria-selected`, nút đóng có nhãn "Đóng panel".
 - Mở panel không làm mất hội thoại hay ghi chú đang soạn dở khi chuyển tab.
 

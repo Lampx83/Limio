@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import CourseFindBox from "./CourseFindBox";
+import { LessonFrameActionsProvider } from "@/components/language/LessonFrameContext";
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -82,5 +83,22 @@ describe("CourseFindBox", () => {
     vi.stubGlobal("fetch", answer([], false));
     await type("zzzz");
     expect(host.textContent).toContain("Chưa tìm được");
+  });
+
+  it("trong panel bài học: đi tới kết quả, bằng bấm hay Enter, thì báo khung đóng ngăn kéo", async () => {
+    vi.stubGlobal("fetch", answer([hit]));
+    const closeDrawer = vi.fn();
+    await act(async () =>
+      root.render(
+        <LessonFrameActionsProvider value={{ openPanel: () => {}, closeDrawer }}>
+          <CourseFindBox courseId="c1" slug="english-idioms" />
+        </LessonFrameActionsProvider>,
+      ),
+    );
+    await type("spill");
+    await act(async () => void host.querySelector("li a")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
+    expect(closeDrawer).toHaveBeenCalledTimes(1);
+    await act(async () => void host.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+    expect(closeDrawer).toHaveBeenCalledTimes(2);
   });
 });

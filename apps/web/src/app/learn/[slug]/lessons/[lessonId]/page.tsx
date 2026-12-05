@@ -30,6 +30,7 @@ import {
 } from "@feedbackme/core-lms";
 import {
   OUTLINE_MIN_SOURCE_CHARS,
+  getFlashcardStats,
   getSpeakingFeedbackForLearner,
   getWritingFeedbackForLearner,
   resolveFeedbackVariant,
@@ -42,6 +43,10 @@ import { getActiveRole } from "@/lib/active-role";
 import { getT, getUiLang } from "@/lib/i18n/server";
 import { isLearnerRole } from "@/lib/learnerRole";
 import { parseLessonView, splitLessonItems } from "@/lib/lessonFrameView";
+import CourseTools from "@/components/course/CourseTools";
+import { hasDictionary } from "@/lib/courseFindData";
+import { reviewCardView } from "@/lib/courseHomeView";
+import { reviewableToday } from "@/lib/flashcardSession";
 import { loadCourseLessonVideos, type LessonVideoInfo } from "@/lib/lessonVideo";
 import EnrollButton from "@/components/EnrollButton";
 import LessonFrameLayout, { LessonViewTabs } from "@/components/language/LessonFrame";
@@ -858,6 +863,14 @@ export default async function LessonPage({
     ? buildLessonFrame(progress, lesson.id, await loadLessonDurations(progress.modules.flatMap((m) => m.lessons.map((l) => l.id))))
     : null;
   const notesCount = lessonFrame && userId ? await prisma.note.count({ where: { lessonId: lesson.id, userId } }) : 0;
+  // Công cụ học ở panel phải: từ điển của khoá; thẻ lật chỉ cho người đã ghi danh. Lỗi ở đây không được làm hỏng trang bài.
+  const [dictionary, cardStats] = lessonFrame
+    ? await Promise.all([
+        hasDictionary(lesson.module.course.id).catch(() => false),
+        enrolled && userId ? getFlashcardStats(userId, lesson.module.course.id).catch(() => null) : null,
+      ])
+    : [false, null];
+  const cardReview = cardStats && cardStats.total > 0 ? reviewCardView({ reviewable: reviewableToday(cardStats) }, lang).headline : null;
   const frameHasExams = lessonFrame
     ? (await listMockExamsForLearner(userId, lesson.module.course.id).catch(() => [])).length > 0
     : false;
@@ -1584,6 +1597,7 @@ export default async function LessonPage({
       lang={lang}
       readerPinyin={courseHasPinyin(lesson.module.course.language)}
       nextQuiet={requirePractice && practiceCheck.checked < practiceCheck.total}
+      tools={dictionary || cardReview !== null ? <CourseTools courseId={lesson.module.course.id} slug={params.slug} dictionary={dictionary} review={cardReview} heading={false} /> : undefined}
     >
       {body}
     </LessonFrameLayout>

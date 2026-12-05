@@ -36,4 +36,23 @@ describe("CourseTools", () => {
     await mount(false, null);
     expect(host.innerHTML).toBe("");
   });
+
+  it("trong tab Công cụ thì không lặp tiêu đề; hai khối trên cùng trang không trùng id", async () => {
+    await act(async () =>
+      root.render(
+        <>
+          <CourseTools courseId="c1" slug="a" dictionary review={null} />
+          <CourseTools courseId="c1" slug="a" dictionary review={null} />
+          <div data-testid="bare">
+            <CourseTools courseId="c1" slug="a" dictionary review={null} heading={false} />
+          </div>
+        </>,
+      ),
+    );
+    const ids = [...host.querySelectorAll("h2")].map((h) => h.id);
+    expect(ids).toHaveLength(2);
+    expect(new Set(ids).size).toBe(2);
+    expect(host.querySelector('[data-testid="bare"] h2')).toBeNull();
+    expect(host.querySelector('[data-testid="bare"] input')).not.toBeNull();
+  });
 });

@@ -16,7 +16,7 @@ import type { LessonVideoInfo } from "@/lib/lessonVideo";
 import type { UiLang } from "@/lib/i18n/core";
 
 /**
- * Khung bài học 3 cột (Figma "Chi tiết bài học"): thanh bài trong unit/module · nội dung · panel AI trợ giảng + Ghi chú. Làm ở
+ * Khung bài học 3 cột (Figma "Chi tiết bài học"): thanh bài trong unit/module · nội dung · panel AI trợ giảng + Ghi chú + Công cụ. Làm ở
  * LANG đợt 3a, mở cho MỌI khoá (docs/tieu-chi/limio-language-bai-hoc-3-cot.md). Thuần trình bày: nhận dữ liệu đã tổng hợp,
  * không đọc DB. Bọc quanh trang bài hiện có; điều kiện dùng khung ở `lib/lessonFramePolicy.ts`.
  */
@@ -276,6 +276,7 @@ export default function LessonFrameLayout({
   lang,
   readerPinyin = false,
   nextQuiet = false,
+  tools,
   children,
 }: {
   slug: string;
@@ -304,6 +305,8 @@ export default function LessonFrameLayout({
   readerPinyin?: boolean;
   /** Bài còn Bài luyện chưa kiểm hết: nút "Tiếp" là nút viền (phụ) cho tới khi kiểm xong. */
   nextQuiet?: boolean;
+  /** Công cụ học của khoá (tab "Công cụ" ở panel phải); khoá không có công cụ thì không truyền. */
+  tools?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const t = tFor(lang);
@@ -317,6 +320,7 @@ export default function LessonFrameLayout({
       posLabel={curIdx >= 0 ? `${curIdx + 1}/${frame.items.length}` : undefined}
       unitPct={frame.unitTotal > 0 ? Math.round((frame.unitDone / frame.unitTotal) * 100) : 0}
       readerPinyin={readerPinyin}
+      tools={tools}
       mobileExtra={tocModules && tocModules.length > 0 ? <LessonTocDrawer slug={slug} currentLessonId={lessonId} modules={tocModules} trigger="inline" side="right" preview={preview} /> : undefined}
       lessonId={lessonId}
       notesCount={notesCount}
