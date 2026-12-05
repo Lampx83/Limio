@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "@/lib/toast";
 import { apiUrl } from "@/lib/apiUrl";
+import AvatarImage from "@/components/ui/AvatarImage";
 
 interface InitialSettings {
   email: string;
@@ -166,18 +167,16 @@ export default function SettingsForm({ initial }: { initial: InitialSettings }) 
           {/* Avatar uploader */}
           <div className="flex flex-col items-center gap-2">
             <div className="relative">
-              {avatarUrl ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={avatarUrl}
-                  alt="Ảnh đại diện"
-                  className="h-24 w-24 rounded-full border border-token object-cover shadow-card"
-                />
-              ) : (
-                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-brand-gradient text-2xl font-semibold text-white shadow-card">
-                  {initialsOf(displayName)}
-                </div>
-              )}
+              <AvatarImage
+                src={avatarUrl}
+                alt="Ảnh đại diện"
+                className="h-24 w-24 rounded-full border border-token object-cover shadow-card"
+                fallback={
+                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-brand-gradient text-2xl font-semibold text-white shadow-card">
+                    {initialsOf(displayName)}
+                  </div>
+                }
+              />
               {avatarUploading && (
                 <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 text-xs font-medium text-white">
                   Đang tải...

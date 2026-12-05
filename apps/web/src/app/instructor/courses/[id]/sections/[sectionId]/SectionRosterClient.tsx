@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { formatDate } from "@/lib/datetime";
+import AvatarImage from "@/components/ui/AvatarImage";
 
 type Status = "active" | "completed" | "dropped" | "refunded" | "expired";
 
@@ -139,18 +140,15 @@ export default function SectionRosterClient({
                 <tr key={e.enrollmentId} className="hover:bg-[rgb(var(--surface-muted))/0.3]">
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-3">
-                      {e.user.avatarUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={e.user.avatarUrl}
-                          alt=""
-                          className="h-8 w-8 rounded-full object-cover"
-                        />
-                      ) : (
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-700">
-                          {(e.user.displayName ?? e.user.email).slice(0, 1).toUpperCase()}
-                        </span>
-                      )}
+                      <AvatarImage
+                        src={e.user.avatarUrl}
+                        className="h-8 w-8 rounded-full object-cover"
+                        fallback={
+                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-700">
+                            {(e.user.displayName ?? e.user.email).slice(0, 1).toUpperCase()}
+                          </span>
+                        }
+                      />
                       <div className="min-w-0">
                         <p className="truncate font-medium">{e.user.displayName ?? "—"}</p>
                         <p className="truncate text-xs text-muted">{e.user.email}</p>

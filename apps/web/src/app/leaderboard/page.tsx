@@ -10,6 +10,7 @@ import {
 import { auth } from "@/lib/auth";
 import { BackButton } from "@/components/ui";
 import LeaderboardOptOutToggle from "./LeaderboardOptOutToggle";
+import AvatarImage from "@/components/ui/AvatarImage";
 
 export const dynamic = "force-dynamic";
 
@@ -245,22 +246,19 @@ function PodiumCard({ entry, position }: { entry: BoardEntry; position: 1 | 2 | 
             {style.crown}
           </div>
         )}
-        {entry.avatarUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={entry.avatarUrl}
-            alt=""
-            className={`h-16 w-16 rounded-full object-cover ring-4 ${style.ring} sm:h-20 sm:w-20 ${
-              entry.isYou ? "ring-offset-2 ring-offset-brand-50" : ""
-            }`}
-          />
-        ) : (
-          <div
-            className={`flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-brand-100 to-accent-100 text-2xl font-bold text-brand-700 ring-4 ${style.ring} sm:h-20 sm:w-20`}
-          >
-            {entry.displayName.charAt(0).toUpperCase()}
-          </div>
-        )}
+        <AvatarImage
+          src={entry.avatarUrl}
+          className={`h-16 w-16 rounded-full object-cover ring-4 ${style.ring} sm:h-20 sm:w-20 ${
+            entry.isYou ? "ring-offset-2 ring-offset-brand-50" : ""
+          }`}
+          fallback={
+            <div
+              className={`flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-brand-100 to-accent-100 text-2xl font-bold text-brand-700 ring-4 ${style.ring} sm:h-20 sm:w-20`}
+            >
+              {entry.displayName.charAt(0).toUpperCase()}
+            </div>
+          }
+        />
         <div
           className={`absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-xs font-bold ${style.badge}`}
         >
@@ -301,18 +299,15 @@ function Row({ entry }: { entry: BoardEntry }) {
       <span className="w-9 shrink-0 text-center font-mono text-sm font-semibold tabular-nums text-faint">
         {medal ?? `#${entry.rank}`}
       </span>
-      {entry.avatarUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={entry.avatarUrl}
-          alt=""
-          className="h-9 w-9 rounded-full border border-token object-cover"
-        />
-      ) : (
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-100 text-sm font-semibold text-accent-700">
-          {entry.displayName.charAt(0).toUpperCase()}
-        </div>
-      )}
+      <AvatarImage
+        src={entry.avatarUrl}
+        className="h-9 w-9 rounded-full border border-token object-cover"
+        fallback={
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-100 text-sm font-semibold text-accent-700">
+            {entry.displayName.charAt(0).toUpperCase()}
+          </div>
+        }
+      />
       <span className="flex-1 truncate text-sm font-medium">
         {entry.displayName}
         {entry.isYou && <span className="ml-2 chip-brand text-xs">Bạn</span>}

@@ -10,6 +10,7 @@ import FeedbackMenuItem from "./FeedbackMenuItem";
 import RoleSwitcher from "./RoleSwitcher";
 import { useEffectiveRole } from "./useEffectiveRole";
 import { useT } from "@/lib/i18n/client";
+import AvatarImage from "@/components/ui/AvatarImage";
 
 const ROLE_BADGES: Record<string, { label: "role.learner" | "role.instructor" | "role.admin" | "role.mentor"; className: string }> = {
   learner:    { label: "role.learner",   className: "bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300" },
@@ -73,30 +74,28 @@ export default function UserMenu({
   const close = () => setOpen(false);
   const activeBadge = activeRole ? ROLE_BADGES[activeRole] : undefined;
 
-  const smallAvatar = avatarUrl ? (
-    /* eslint-disable-next-line @next/next/no-img-element */
-    <img
+  const smallAvatar = (
+    <AvatarImage
       src={avatarUrl}
-      alt=""
       className="h-7 w-7 rounded-full object-cover shadow-sm"
+      fallback={
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-gradient text-xs font-semibold text-white shadow-sm">
+          {initials || "?"}
+        </span>
+      }
     />
-  ) : (
-    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-gradient text-xs font-semibold text-white shadow-sm">
-      {initials || "?"}
-    </span>
   );
 
-  const largeAvatar = avatarUrl ? (
-    /* eslint-disable-next-line @next/next/no-img-element */
-    <img
+  const largeAvatar = (
+    <AvatarImage
       src={avatarUrl}
-      alt=""
       className="h-9 w-9 shrink-0 rounded-full object-cover shadow-sm"
+      fallback={
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-sm font-semibold text-white shadow-sm">
+          {initials || "?"}
+        </span>
+      }
     />
-  ) : (
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-sm font-semibold text-white shadow-sm">
-      {initials || "?"}
-    </span>
   );
 
   return (
