@@ -109,7 +109,7 @@ LESSON_FILMS = {
     "bai002b": dict(idiom="one over the eight", literal="Một người ở trên số tám", vi="Quá chén", en="slightly drunk", hl="one over the eight",
         sense_en="A bit drunk", ask_en="One more than eight",
         shots=[
-        S(["rosie", "pike"], None, "in a village hall decorated for a party, the thin man in the checked waistcoat and bow tie sits wobbling on top of a huge shiny golden sculpture shaped like the number eight, the little girl stands below looking up, puzzled",
+        S(["rosie", "pike"], None, "in a village hall decorated for a party, one huge shiny golden foil balloon in the shape of the digit 8, two closed round loops stacked one on top of the other like two rings, stands upright facing the viewer with both loops completely visible; the thin man in the checked waistcoat and bow tie sits wobbling on the very top edge of the upper loop without covering either loop, the little girl stands beside it looking up, puzzled; there are no other numbers anywhere",
           "the man wobbles on top of the golden eight and waves his arms to keep his balance while the girl watches", ROSIE, "Look! Mr. Pike is one over the eight!", "Nhìn kìa! Ông Pike đang ngồi một mình trên đầu số tám!",
           "the man slides a little and grabs on tightly"),
         S(["claire", "pike"], None, "at an adults' wedding party in the evening, fairy lights, the thin man in the checked waistcoat stands with rosy cheeks, bow tie crooked, singing loudly and swaying with a glass of punch, the woman with the chestnut ponytail watches with raised eyebrows",
@@ -141,7 +141,7 @@ LESSON_FILMS = {
     "bai002d": dict(idiom="at sixes and sevens", literal="Giữa những số sáu và số bảy", vi="Rối tung", en="in a state of confusion or disorder", hl="at sixes and sevens",
         sense_en="In a muddle", ask_en="Stuck between sixes and sevens",
         shots=[
-        S(["nina"], None, "in a bright office, several big soft toy-like shapes of the numbers six and seven with little legs run wild across the desks scattering papers, the petite woman with glasses and a blonde bun stands in the middle holding her calculator, bewildered",
+        S(["nina"], None, "in a bright office, exactly two big soft toy numbers with little legs run wild across the desks scattering papers: a green one shaped like the digit 6 on the left and a blue one shaped like the digit 7 on the right; the petite woman with glasses and a blonde bun stands in the middle between them holding her calculator, bewildered; there are no other numbers anywhere",
           "the little number shapes scamper over the desks and throw papers in the air while the woman turns round and round", NINA, "Why is my office at sixes and sevens?", "Sao văn phòng tôi toàn số sáu số bảy chạy loạn thế này?",
           "a number seven hops onto her desk and she steps back"),
         S(["nina", "marcus", "leo"], None, "in the same bright office with no number shapes, papers all over the floor, ringing telephones, the relaxed bearded man and the tall lanky young man bump into each other with armfuls of files, the petite woman with glasses holds her head",
