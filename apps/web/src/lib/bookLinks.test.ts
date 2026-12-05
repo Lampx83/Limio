@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BOOK_CODES, bookLinkTarget } from "./bookLinks";
 import { GET } from "@/app/q/[code]/route";
 
-const LESSON = "/learn/english-idioms/lessons/15d99af4-1f5b-4268-a813-31cfb5a8d2a3";
+const COURSE = "/learn/english-idioms";
+const at = (id: string, anchor: string) => `/learn/english-idioms/lessons/${id}#${anchor}`;
+const CHEESE = at("10491245-172a-4af7-8e46-830a63eb4bbd", "muc-1-big-cheese");
 
 const session = vi.hoisted(() => ({ userId: null as string | null }));
 vi.mock("@/lib/auth", () => ({ auth: async () => (session.userId ? { user: { id: session.userId } } : null) }));
@@ -14,17 +16,20 @@ describe("đường ngắn in trong sách (mã QR)", () => {
     session.userId = "u1";
   });
 
-  it("video của từng thành ngữ dẫn tới đúng mục trong bài", () => {
-    expect(bookLinkTarget("ei1a")).toBe(`${LESSON}#muc-1-smart-cookie`);
-    expect(bookLinkTarget("ei1d")).toBe(`${LESSON}#muc-4-couch-potato`);
+  it("video của từng thành ngữ dẫn tới đúng mục, nay mỗi cụm ở một bài của đề cương 6 cụm", () => {
+    expect(bookLinkTarget("ei1a")).toBe(at("0ea37900-4e54-4609-acae-0719fdb81ace", "muc-2-smart-cookie"));
+    expect(bookLinkTarget("ei1b")).toBe(at("f825053f-1f9b-4550-bfe1-b80d2725c276", "muc-2-the-apple-of-one-s-eye"));
+    expect(bookLinkTarget("ei1c")).toBe(CHEESE);
+    expect(bookLinkTarget("ei1d")).toBe(at("e4c6922a-17d2-472e-85fa-3349bf4d2d0b", "muc-5-couch-potato"));
   });
 
-  it("mã quiz mở tab bài tập và đưa tới đúng chỗ làm", () => {
-    expect(bookLinkTarget("ei1q")).toBe(`${LESSON}?tab=tasks#bai-tap`);
+  it("bài 1 cũ đã tách ra: mã cả bài và mã quiz đưa về trang khoá, nơi có ô tìm thành ngữ", () => {
+    expect(bookLinkTarget("ei1")).toBe(COURSE);
+    expect(bookLinkTarget("ei1q")).toBe(COURSE);
   });
 
   it("máy quét viết hoa vẫn nhận", () => {
-    expect(bookLinkTarget("EI1")).toBe(LESSON);
+    expect(bookLinkTarget("EI1")).toBe(COURSE);
   });
 
   it("mã lạ thì không có đích", () => {
@@ -38,9 +43,9 @@ describe("đường ngắn in trong sách (mã QR)", () => {
   });
 
   it("chuyển hướng tạm thời bằng đường tương đối (sau proxy, host nội bộ không lộ ra)", async () => {
-    const res = await visit("ei1q");
+    const res = await visit("ei1c");
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe(`${LESSON}?tab=tasks#bai-tap`);
+    expect(res.headers.get("location")).toBe(CHEESE);
     expect(res.headers.get("x-robots-tag")).toContain("noindex");
   });
 
@@ -51,7 +56,7 @@ describe("đường ngắn in trong sách (mã QR)", () => {
 
   it("chưa đăng nhập thì qua trang đăng nhập mà vẫn nhớ đúng tab và mục", async () => {
     session.userId = null;
-    for (const [code, target] of [["ei1q", `${LESSON}?tab=tasks#bai-tap`], ["ei1c", `${LESSON}#muc-3-big-cheese`]]) {
+    for (const [code, target] of [["ei1q", COURSE], ["ei1c", CHEESE]]) {
       const location = (await visit(code!)).headers.get("location")!;
       expect(location.startsWith("/signin?callbackUrl=")).toBe(true);
       expect(new URL(location, "http://x").searchParams.get("callbackUrl")).toBe(target);
