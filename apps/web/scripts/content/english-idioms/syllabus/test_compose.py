@@ -104,6 +104,17 @@ class ComposeTest(unittest.TestCase):
         self.assertIn("idiom 60", review["contents"][1])
 
 
+class ExplanationTest(unittest.TestCase):
+    def test_an_explanation_never_defines_an_idiom_by_its_own_name(self):
+        lessons, blocks, text = course()
+        blocks["l1-1"]["check"]["explanation"] = "Incorrect: nothing spread. 'idiom 10' means: idiom 10."
+        blocks["l1-2"]["check"]["explanation"] = "Correct: yes. “idiom 11” means: idiom 11."
+        qs = compose(lessons, blocks, text)["modules"][0]["lessons"][0]["quiz"]["questions"]
+        got = {q["key"]: q["explanation"] for q in qs}
+        self.assertEqual(got["n001-t1"], "Incorrect: nothing spread. 'idiom 10' means: meaning 10.")
+        self.assertEqual(got["n001-t2"], "Correct: yes. “idiom 11” means: meaning 11.")
+
+
 class RewordTest(unittest.TestCase):
     def test_a_rewritten_meaning_replaces_the_old_one_everywhere(self):
         new = reword(block(7), "a fresh wording of it")

@@ -99,6 +99,13 @@ def matching(key, blocks):
             "pairs": [{"left": b["name"], "right": b["meaning"]} for b in blocks]}
 
 
+def defined(check, block):
+    """Lời giải thích cũ có chỗ viết «'X' means: X.» (lấy chính tên làm nghĩa): thay bằng nghĩa của mục."""
+    name = block["name"]
+    circular = rf"(['‘\"“]{re.escape(name)}['’\"”] means: ){re.escape(name)}(?=\.?\s*$)"
+    return {**check, "explanation": re.sub(circular, lambda m: m[1] + block["meaning"].rstrip("."), check["explanation"])}
+
+
 def lesson_quiz(n, title, blocks):
     names = [b["name"] for b in blocks]
     rng = random.Random(n)
@@ -110,7 +117,7 @@ def lesson_quiz(n, title, blocks):
     questions = [matching(f"n{n:03d}-match", blocks)]
     questions += [named(b["situation"], f"n{n:03d}-s{j + 1}", j) for j, b in enumerate(blocks)]
     for j, b in enumerate(blocks):
-        check = b["check"]
+        check = defined(b["check"], b)
         questions.append(named(check, f"n{n:03d}-p{j + 1}", j) if check["type"] == "mcq" else {**check, "key": f"n{n:03d}-t{j + 1}"})
     questions += [{**b["gap"], "key": f"n{n:03d}-g{j + 1}"} for j, b in enumerate(blocks)]
     return {"title": f"Practice · Lesson {n}: {title}", "passThresholdPct": 70, "requireConfidence": False, "questions": questions}
