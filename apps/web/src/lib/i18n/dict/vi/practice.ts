@@ -57,6 +57,7 @@ export const viPractice = {
   "practice.fc.interval.year": "1 năm",
   "practice.fc.listenTerm": "Nghe {term}",
   "practice.fc.listenWord": "Nghe từ",
+  "practice.fc.whichPhrase": "Cụm nào hợp nhất với tình huống này?",
   "practice.fc.rating.again": "Quên",
   "practice.fc.rating.easy": "Dễ",
   "practice.fc.rating.good": "Được",

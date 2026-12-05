@@ -18,7 +18,7 @@ import { useExclusiveAudio } from "./useExclusiveAudio";
  * Mọi chữ là text node — React tự thoát HTML.
  *
  * Mặt trước theo chế độ: Từ → nghĩa chỉ hiện từ; Nghĩa → từ chỉ hiện nghĩa; Nghe →
- * từ chỉ hiện nút nghe (không lộ cả từ lẫn nghĩa). Khoảng ôn trên mỗi nút lấy từ chính
+ * từ chỉ hiện nút nghe (không lộ cả từ lẫn nghĩa); Tình huống → từ chỉ hiện câu tình huống. Khoảng ôn trên mỗi nút lấy từ chính
  * thẻ (`card.intervals`), nên nút không bao giờ lệch kết quả thật.
  *
  * Thanh nút dính đáy màn hình dưới `lg` (ngón cái với tới được), về vị trí thường từ `lg`.
@@ -70,6 +70,12 @@ export default function FlashcardStage({
             {mode === "term_to_meaning" && <p className="text-3xl font-medium">{card.term}</p>}
             {mode === "meaning_to_term" && <p className="text-2xl">{card.meaning}</p>}
             {mode === "audio_to_term" && listen(t("practice.fc.listenWord"), true)}
+            {mode === "situation_to_term" && (
+              <>
+                <p className="text-xl">{card.situation}</p>
+                <p className="text-caption text-muted">{t("practice.fc.whichPhrase")}</p>
+              </>
+            )}
           </>
         ) : (
           <>

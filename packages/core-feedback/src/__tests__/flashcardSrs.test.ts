@@ -6,6 +6,7 @@ import {
   FLASHCARD_MAX_INTERVAL_DAYS,
   cardStage,
   normalizeTerm,
+  poolFor,
   previewIntervals,
   scheduleReview,
   vnDayStart,
@@ -176,5 +177,17 @@ describe("cardStage / normalizeTerm", () => {
     expect(normalizeTerm("  Hello ")).toBe(normalizeTerm("hello"));
     expect(normalizeTerm("café")).toBe(normalizeTerm("café"));
     expect(normalizeTerm("你好")).not.toBe(normalizeTerm("你们"));
+  });
+});
+
+describe("thẻ dùng được theo cách hỏi", () => {
+  const cards = [{ id: 1, audioUrl: "/a.mp3" }, { id: 2, situation: "Your friend is nervous before a test." }, { id: 3 }];
+  const ids = (mode: Parameters<typeof poolFor>[1]) => poolFor(cards, mode).map((c) => c.id);
+
+  it("nghe cần audio, tình huống cần câu tình huống, hai cách còn lại dùng mọi thẻ", () => {
+    expect(ids("audio_to_term")).toEqual([1]);
+    expect(ids("situation_to_term")).toEqual([2]);
+    expect(ids("term_to_meaning")).toEqual([1, 2, 3]);
+    expect(ids("meaning_to_term")).toEqual([1, 2, 3]);
   });
 });

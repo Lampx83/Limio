@@ -79,6 +79,15 @@ class ComposeTest(unittest.TestCase):
         self.assertEqual(qs[1]["prompt"], 'Situation: "It rained." Which idiom fits best?')
         self.assertIn('Incorrect: "x" & y.', [q["explanation"] for q in qs])
 
+    def test_each_flashcard_carries_its_situation_without_the_asking_words(self):
+        self.blocks["l1-1"]["situation"]["prompt"] = "Situation: “Your friend panics before a test.” — which idiom fits best?"
+        self.blocks["l1-2"]["situation"]["prompt"] = "Situation: 'He paid a lot.' — Which idiom describes this best?"
+        out = compose(self.lessons, self.blocks, self.text)["modules"][0]["lessons"][0]
+        cards = next(c for c in out["contents"] if isinstance(c, dict) and c["type"] == "vocab_list")["payload"]["items"]
+        by = {c["term"]: c.get("situation") for c in cards}
+        self.assertEqual(by[self.blocks["l1-1"]["name"]], "Your friend panics before a test.")
+        self.assertEqual(by[self.blocks["l1-2"]["name"]], "He paid a lot.")
+
     def test_the_quiz_has_a_six_pair_match_and_three_questions_per_idiom_with_options_from_this_lesson(self):
         qs = self.first["quiz"]["questions"]
         self.assertEqual(len(qs), 19)
