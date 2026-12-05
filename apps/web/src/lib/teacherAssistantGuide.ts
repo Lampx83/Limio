@@ -130,6 +130,28 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "diem-danh-qr",
+    title: "Điểm danh QR: mở phiên chiếu mã kèm quiz ngắn",
+    keywords: ["điểm danh qr", "mã qr", "quét mã", "quét qr", "điểm danh bằng quiz", "mở điểm danh", "đại học", "chưa chia lớp", "chưa xếp lớp"],
+    destinationIds: ["my_courses"],
+    body: `Thầy/cô mở phiên bằng nút "Điểm danh QR": cạnh tên lớp ở trang lớp (trong khoá, tab "Lớp học"), ở trang điểm danh của một buổi, hoặc trong thông báo học viên chưa được xếp lớp ở tab "Lớp học" (khoá chưa chia lớp thì nút này dùng cho cả khoá). Lớp đang trong giờ một buổi thì dùng buổi đó; lớp chưa đặt lịch thì Limio tự tạo một "Buổi điểm danh"; lớp đã đặt lịch mà ngoài giờ thì phải thêm buổi dạy bù trước. Chọn 1 đến 20 câu từ "Ngân hàng câu hỏi" (chỉ câu chấm tự động được) hoặc bấm "+ Gõ câu hỏi nhanh". Ở "Cài đặt" có "Mỗi sinh viên làm (số câu)", "Thời gian làm bài (giây)", "Thời gian nhận người vào (phút)", "Số câu đúng tối thiểu" (để 0 thì nộp kịp giờ là có mặt) và "Quét lại mã khi nộp". Bấm "Mở điểm danh", rồi "Màn chiếu" để chiếu mã QR đổi 20 giây một lần. Sinh viên quét bằng camera điện thoại, đăng nhập, bấm "Bắt đầu", trả lời và bấm "Nộp"; họ không thấy đáp án đúng. Bắt đầu làm muộn hơn 15 phút thì ghi đi muộn. Quiz này không tính vào bảng điểm.`,
+    useCases: [
+      `Đầu giờ ở giảng đường đông, thầy/cô chiếu mã QR kèm hai câu ôn bài trước, cả lớp điểm danh trong vài phút thay cho việc gọi tên.`,
+      `Khoá chưa chia lớp, học viên tự ghi danh: thầy/cô bấm Điểm danh QR ở tab Lớp học để điểm danh cho cả khoá mà không cần đặt lịch.`,
+    ],
+  },
+  {
+    id: "diem-danh-qr-theo-doi",
+    title: "Điểm danh QR: theo dõi, chống gian lận, ghi vắng và giới hạn",
+    keywords: ["điểm danh qr", "chống gian lận", "điểm danh hộ", "nên kiểm tra", "máy lạ", "dùng chung máy", "ghi vắng", "đến muộn", "màn chiếu", "gps"],
+    destinationIds: ["my_courses"],
+    body: `Màn theo dõi của phiên điểm danh QR chia bốn nhóm "Đã có mặt", "Đang làm", "Chưa đạt / chưa nộp", "Chưa quét" và gắn nhãn "Nên kiểm tra" ("Thử dùng chung máy", "Máy của người khác", "Máy lạ") để thầy/cô tự gọi kiểm tra, không tự phạt ai; "Màn chiếu" chỉ hiện con số, không hiện tên. Có "+2 phút" và "Kết thúc". Sau khi kết thúc, "Ghi vắng cho n người chưa điểm danh" hiện danh sách tên và chỉ ghi khi thầy/cô xác nhận; dòng đã có không bị đè, còn "Mở phiên mới" dành cho người đến muộn. Sửa kết quả ở "Trang điểm danh của buổi". Với nhóm chưa xếp lớp, "Xem điểm danh" mở trang chuyên cần của nhóm; lớp không thuộc trung tâm cũng hiện "Chuyên cần" và "Buổi đã điểm danh" ở trang lớp khi đã có dữ liệu. Chống gian lận: mã đổi 20 giây, phải đăng nhập và thuộc lớp, một trình duyệt chỉ điểm danh cho một người trong cả buổi. Giới hạn: không dùng định vị GPS; bạn trong lớp gửi link, ảnh mã hoặc gọi video cho người vắng thì người đó mở trong khoảng 25 giây vẫn điểm danh được, dùng điện thoại quen của mình thì không bị gắn nhãn nào (bật "Quét lại mã khi nộp" làm khó hơn); máy hỏng camera thì thầy/cô đánh dấu tay; nên đối chiếu số người có mặt với số người đếm được trong phòng.`,
+    useCases: [
+      `Thấy vài bạn bị gắn nhãn Nên kiểm tra, thầy/cô gọi tên đúng các bạn đó thay vì điểm danh lại cả lớp.`,
+      `Cuối phiên, thầy/cô xem danh sách người chưa quét, hỏi lại trong lớp rồi mới bấm ghi vắng để không ghi oan bạn quên mang điện thoại.`,
+    ],
+  },
+  {
     id: "nhan-xet-sau-buoi",
     title: "Kết thúc buổi, tổng kết gửi cả lớp và nhận xét từng học viên",
     keywords: ["kết thúc buổi", "tổng kết buổi", "nhận xét", "nhận xét học viên", "gửi email phụ huynh", "bài về nhà", "sau buổi học", "đính chính", "học bù"],
@@ -525,7 +547,7 @@ export const GUIDES: readonly GuideEntry[] = [
 
 /** Những điều Limio CHƯA có, để trợ lý không hứa nhầm. Luôn đưa vào prompt (ngắn). */
 export const ASSISTANT_LIMITS =
-  "Limio chưa có: gửi thông báo cho cả lớp; chuyển bài tập sang bài học khác (tạo lại ở bài đúng rồi xoá bài cũ); đính kèm tệp làm rubric (chỉ dán chữ); kéo thả để đổi thứ tự chương (đổi bằng ô Order); bảng tiêu chí chấm nhiều cột và hàng cho bài tập, đề thi hay vấn đáp (rubric ở đó chỉ là một ô văn bản tự do, nhưng AI có đọc nó khi gợi ý điểm; riêng nhiệm vụ Đấu trường chấm chéo có bảng tiêu chí); cài đặt XP hoặc huy hiệu cho giảng viên (chỉ có điểm XP trong Đấu trường); Thư viện mẫu, Template và Soạn kịch bản của Limio-Live (đang phát triển); chức năng đợt thi (chỉ có ca thi và phòng thi); giáo viên check-in; trung tâm tự đóng gói giáo án của mình thành giáo trình dùng lại (giáo trình dựng sẵn do quản trị Limio phát hành); giảng viên trung tâm đề nghị nghỉ hoặc đổi buổi, hay ghi chú riêng vào giáo án; báo cáo sau buổi dạy theo từng học viên; AI chấm ảnh, video hoặc PDF scan; tự động gia hạn gói định kỳ (mỗi kỳ thầy/cô bấm gia hạn); hoàn tiền phần còn lại của gói cũ khi đổi gói; mua gói của tổ chức ở trang Gói tài khoản (gói tổ chức do Limio cấp, liên hệ Limio hoặc quản trị viên của tổ chức).";
+  "Limio chưa có: điểm danh theo định vị GPS hoặc bằng mã số gõ tay (điểm danh QR cũng không chặn được việc bạn trong lớp gửi link, ảnh mã hoặc gọi video cho người vắng để họ điểm danh từ xa); gửi thông báo cho cả lớp; chuyển bài tập sang bài học khác (tạo lại ở bài đúng rồi xoá bài cũ); đính kèm tệp làm rubric (chỉ dán chữ); kéo thả để đổi thứ tự chương (đổi bằng ô Order); bảng tiêu chí chấm nhiều cột và hàng cho bài tập, đề thi hay vấn đáp (rubric ở đó chỉ là một ô văn bản tự do, nhưng AI có đọc nó khi gợi ý điểm; riêng nhiệm vụ Đấu trường chấm chéo có bảng tiêu chí); cài đặt XP hoặc huy hiệu cho giảng viên (chỉ có điểm XP trong Đấu trường); Thư viện mẫu, Template và Soạn kịch bản của Limio-Live (đang phát triển); chức năng đợt thi (chỉ có ca thi và phòng thi); giáo viên check-in; trung tâm tự đóng gói giáo án của mình thành giáo trình dùng lại (giáo trình dựng sẵn do quản trị Limio phát hành); giảng viên trung tâm đề nghị nghỉ hoặc đổi buổi, hay ghi chú riêng vào giáo án; báo cáo sau buổi dạy theo từng học viên; AI chấm ảnh, video hoặc PDF scan; tự động gia hạn gói định kỳ (mỗi kỳ thầy/cô bấm gia hạn); hoàn tiền phần còn lại của gói cũ khi đổi gói; mua gói của tổ chức ở trang Gói tài khoản (gói tổ chức do Limio cấp, liên hệ Limio hoặc quản trị viên của tổ chức).";
 
 // ── Chọn mục liên quan ───────────────────────────────────────────────────────
 

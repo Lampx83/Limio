@@ -53,7 +53,7 @@ async function buildSummary(meetingId: string, db: DbClient): Promise<MeetingSum
   const courseId = m.section.courseId;
 
   const nextMeeting = await db.classMeeting.findFirst({
-    where: { sectionId: m.sectionId, status: { not: "cancelled" }, startsAt: { gt: m.startsAt } },
+    where: { sectionId: m.sectionId, status: { not: "cancelled" }, adhoc: false, startsAt: { gt: m.startsAt } },
     orderBy: { startsAt: "asc" },
   });
   // Kế hoạch hiệu lực của buổi này và buổi sau: danh sách riêng nếu giáo viên đã tuỳ chỉnh (CENTER J), không thì chương

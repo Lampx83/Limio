@@ -20,6 +20,12 @@ const LABELS: Record<string, string> = {
   "ai.tutor.asked": "Hỏi trợ lý AI",
   "forum.posted": "Đăng bài diễn đàn",
   "enrollment.section_changed": "Đổi lớp",
+  // Điểm danh bằng mã QR.
+  "attendance.qr.opened": "Mở điểm danh QR",
+  "attendance.qr.ended": "Kết thúc điểm danh QR",
+  "attendance.qr.attempt_submitted": "Nộp bài điểm danh QR",
+  "attendance.qr.device_blocked": "Bị chặn vì dùng chung máy khi điểm danh",
+  "class.meeting.adhoc_added": "Tạo buổi điểm danh",
 };
 
 export function activityLogLabel(eventType: string): string {

@@ -82,7 +82,7 @@ export async function getSectionScheduleSummaries(
   const ids = sections.map((s) => s.id);
   const meetings = ids.length
     ? await db.classMeeting.findMany({
-        where: { sectionId: { in: ids }, status: { not: "cancelled" } },
+        where: { sectionId: { in: ids }, status: { not: "cancelled" }, adhoc: false },
         select: { sectionId: true, startsAt: true },
       })
     : [];

@@ -419,8 +419,37 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
   `name,email`. Danh sách lớp có cột Học viên / Trạng thái / Vào lớp / Tiến độ / Điểm quiz gần nhất /
   "Chuyển lớp". Khoá "Chỉ vào bằng link mời lớp" chỉ vào được bằng các link này. Trang đón: "Lời mời tham gia
   lớp học" → "Vào học". Từ tab này còn mở được trang "Nhóm làm bài tập" (mục 6).
+- **Điểm danh QR** (mới, CENTER C2-QR): giảng viên chiếu một mã QR đổi 20 giây một lần, sinh viên quét, làm một quiz ngắn rồi được ghi
+  có mặt. Dùng được cho mọi khoá, kể cả khoá không thuộc trung tâm và khoá chưa chia lớp. Lối vào: nút **"Điểm danh QR"** cạnh tên lớp ở
+  trang lớp; cùng nút đó ở trang điểm danh của một buổi (buổi đã có phiên thì thêm **"Xem phiên QR"**); ở tab "Lớp học", thông báo
+  **"n học viên chưa được xếp lớp"** (khoá chưa chia lớp thì ghi **"Khoá chưa chia lớp · n học viên"**) có nút **"Điểm danh QR"** và, khi đã
+  có dữ liệu, **"Xem điểm danh"** mở trang **"Điểm danh · Cả khoá"** / **"Điểm danh · Chưa xếp lớp"** (chỉ người quản khoá).
+- **Mở phiên QR**: trang "Điểm danh QR" có khối **"Buổi học"** (lớp đang trong giờ một buổi thì dùng buổi đó; lớp chưa đặt lịch thì tự tạo
+  một buổi bắt đầu lúc này, sửa được **"Độ dài buổi (phút)"**, buổi này tên **"Buổi điểm danh"** và không tính vào số buổi của lịch; lớp đã đặt
+  lịch mà ngoài giờ thì phải thêm buổi dạy bù, nút **"Mở lịch dạy của lớp"**). Khối **"Câu hỏi"** (1 đến 20 câu): chọn từ **"Ngân hàng câu hỏi"**
+  (chỉ các câu chấm tự động được, có ô "Tìm trong nội dung câu") hoặc **"+ Gõ câu hỏi nhanh"** ("Một đáp án đúng" / "Nhiều đáp án đúng",
+  "+ Thêm đáp án", "Bỏ câu"; câu gõ nhanh không vào ngân hàng). Khối **"Cài đặt"**: **"Mỗi sinh viên làm (số câu)"** (mặc định tất cả, ít hơn
+  thì rút ngẫu nhiên), **"Thời gian làm bài (giây)"** (mặc định 30 giây mỗi câu, 15 giây đến 15 phút), **"Thời gian nhận người vào (phút)"**
+  (mặc định 5), **"Số câu đúng tối thiểu"** (mặc định 0: nộp kịp giờ là có mặt), **"Quét lại mã khi nộp"** (mặc định tắt). Bấm **"Mở điểm danh"**.
+- **Theo dõi phiên QR**: màn theo dõi có nút **"Màn chiếu"** (mở tab mới để chiếu: mã QR, số giây còn lại, "Đã có mặt x/y", "Đang làm", "Nên
+  kiểm tra" chỉ là con số, không hiện tên), **"+2 phút"**, **"Kết thúc"** (hỏi lại, nút **"Kết thúc phiên"**). Bốn nhóm **"Đã có mặt"**,
+  **"Đang làm"**, **"Chưa đạt / chưa nộp"**, **"Chưa quét"**, số câu đúng từng người, nhãn **"Nên kiểm tra"** ("Thử dùng chung máy",
+  "Máy của người khác", "Máy lạ"; chỉ gợi ý, không tự phạt). Dòng giảng viên đã đánh dấu trước không bị ghi đè, màn theo dõi ghi
+  "đã quét QR, đang ghi là Vắng". Phiên kết thúc thì có **"Mở phiên mới"** (cho người đến muộn) và **"Ghi vắng cho n người chưa điểm danh"**
+  (hiện danh sách tên, bấm **"Ghi vắng"** mới ghi, không đè dòng đã có; người đó làm đạt ở phiên sau thì đổi thành có mặt hoặc muộn).
+  **"Trang điểm danh của buổi"** để sửa tay.
+- **Sinh viên điểm danh QR**: quét mã bằng camera điện thoại, đăng nhập nếu chưa (mã vào giữ được 3 phút), bấm **"Bắt đầu"**, làm câu hỏi, bấm
+  **"Nộp"** (phiên bật quét lại thì **"Quét mã để nộp"** rồi mới nộp). Kết quả "Đã ghi có mặt", "Đã ghi có mặt (muộn)" hoặc "Chưa đạt: đúng x/y
+  câu, báo giảng viên"; không hiện đáp án. Muộn khi bắt đầu làm sau hơn 15 phút kể từ giờ bắt đầu buổi (hoặc từ lúc mở phiên đầu tiên nếu mở trễ
+  hơn). Một trình duyệt chỉ điểm danh cho một người trong cả buổi.
+- **Giới hạn của điểm danh QR**: không dùng định vị GPS, không có mã số gõ tay (máy hỏng camera thì giảng viên đánh dấu tay). Bạn trong lớp
+  gửi link, ảnh mã hoặc gọi video cho người vắng: người đó mở trong khoảng 25 giây là vẫn điểm danh được, và dùng điện thoại quen của mình thì
+  không bị gắn nhãn nào (bật "Quét lại mã khi nộp" làm khó hơn); bạn biết mật khẩu người vắng và mở cửa sổ ẩn danh cũng vẫn lọt; đối chiếu số người có mặt với số người đếm được trong phòng là chốt chặn cuối. Quiz điểm danh không vào bảng điểm.
+- **Chuyên cần ở lớp ngoài trung tâm**: lớp đã có dữ liệu điểm danh thì trang lớp hiện bảng **"Chuyên cần"** và danh sách **"Buổi đã điểm danh"**
+  (mỗi buổi có "Điểm danh", "Xem phiên QR"); không hiện đặt lịch, giáo trình, mục tiêu, "Bắt đầu buổi" hay "Kết thúc buổi". Buổi tự tạo cũng
+  không có hai khối này, kể cả ở khoá trung tâm.
 - **Bật tính năng trung tâm** (mới, CENTER mục G): các mục **"Lịch dạy"** và **"Giáo trình"** trong menu LMS (và khối
-  "Lịch dạy", bảng "Chuyên cần", thông báo giáo trình có bản mới ở trang lớp) **chỉ hiện khi tính năng trung tâm được bật** cho
+  "Lịch dạy", bảng "Chuyên cần" (trừ lớp đã có dữ liệu điểm danh, xem "Điểm danh QR" ở trên), thông báo giáo trình có bản mới ở trang lớp) **chỉ hiện khi tính năng trung tâm được bật** cho
   tài khoản: giảng viên thuộc một tổ chức có **loại "Trung tâm"** (do Platform Admin đặt ở trang quản trị tổ chức; quản trị của
   tổ chức không tự đổi được), hoặc đang dạy một khoá của trung tâm, hoặc đang dạy khoá có lớp đã đặt lịch (không bị mất lối
   vào). Giảng viên của trường thường và của nhà xuất bản không có các mục này. Học viên thấy mục **"Lịch học"** khi đang học ở lớp có buổi. Tắt chỉ ẩn,

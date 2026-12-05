@@ -9,6 +9,7 @@ import { EmptyState, ShareCard, StatusBadge, type StatusTone } from "@/component
 import { CalendarDays, ChevronDown, FileSpreadsheet, Pencil, Plus, RefreshCw, RotateCcw, Search, Trash2, Users } from "lucide-react";
 import ImportStudentsButton from "./ImportStudentsButton";
 import SectionImportPanel from "./SectionImportPanel";
+import UnassignedAttendanceNotice, { type UnassignedAttendance } from "./UnassignedAttendanceNotice";
 
 type FeedbackVariant = "personalized" | "minimal";
 
@@ -109,6 +110,8 @@ export default function SectionsClient({
 }) {
   const [sections, setSections] = useState<Section[]>([]);
   const [unassigned, setUnassigned] = useState(0);
+  // Lối vào điểm danh QR của nhóm chưa xếp lớp; null = không có ai và chưa có dữ liệu (hoặc không phải người quản khoá).
+  const [unassignedAttendance, setUnassignedAttendance] = useState<UnassignedAttendance | null>(null);
   // Tóm tắt lịch từng lớp (CENTER); null = tính năng trung tâm chưa bật cho người này, thẻ lớp giữ như trước.
   const [schedules, setSchedules] = useState<Record<string, { hasSchedule: boolean; text: string }> | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -138,9 +141,11 @@ export default function SectionsClient({
       sections: Section[];
       unassigned?: number;
       schedules?: Record<string, { hasSchedule: boolean; text: string }> | null;
+      unassignedAttendance?: UnassignedAttendance | null;
     };
     setSections(j.sections);
     setUnassigned(j.unassigned ?? 0);
+    setUnassignedAttendance(j.unassignedAttendance ?? null);
     setSchedules(j.schedules ?? null);
   };
 
@@ -290,18 +295,7 @@ export default function SectionsClient({
         qua link giới thiệu khoá chứ không qua link lớp, và nếu không hiện ra ở
         đây thì họ lặng lẽ đứng ngoài mọi lớp suốt kỳ.
       */}
-      {unassigned > 0 && (
-        <div className="banner-info mb-4 block rounded-xl px-4 py-3 text-sm">
-          <p className="font-medium">
-            {unassigned} học viên chưa được xếp lớp
-          </p>
-          <p className="mt-0.5 text-xs">
-            Họ ghi danh bằng link giới thiệu khoá học thay vì link lớp. Mở một lớp
-            bất kỳ bên dưới rồi dùng nút chuyển lớp để xếp họ vào — hoặc gửi lại
-            link lớp cho họ tự chuyển.
-          </p>
-        </div>
-      )}
+      <UnassignedAttendanceNotice courseId={courseId} unassigned={unassigned} entry={unassignedAttendance} />
 
       {/* Thanh công cụ: tìm kiếm ở trái, tạo/nhập ở phải. */}
       <div className="flex flex-wrap items-center gap-2">

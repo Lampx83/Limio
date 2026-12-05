@@ -162,6 +162,7 @@ export async function getOrgBoard(
 
   const rows = await db.classMeeting.findMany({
     where: {
+      adhoc: false,
       startsAt: { lt: end },
       endsAt: { gt: start },
       section: { course: sc.where },
@@ -245,7 +246,7 @@ export async function getOrgClassTimeline(
     where: {
       isDefault: false,
       course: sc.where,
-      ...(sc.assignedOnly ? { OR: [{ instructorId: actorUserId }, { classMeetings: { some: { plannedTeacherId: actorUserId } } }] } : {}),
+      ...(sc.assignedOnly ? { OR: [{ instructorId: actorUserId }, { classMeetings: { some: { plannedTeacherId: actorUserId, adhoc: false } } }] } : {}),
     },
     select: {
       id: true,
@@ -253,7 +254,7 @@ export async function getOrgClassTimeline(
       courseId: true,
       course: { select: { title: true, levelBand: true, fromPack: { select: { outcomeLevel: true } } } },
       instructor: { select: { id: true, displayName: true } },
-      classMeetings: { select: { startsAt: true, endsAt: true, status: true }, orderBy: { startsAt: "asc" } },
+      classMeetings: { where: { adhoc: false }, select: { startsAt: true, endsAt: true, status: true }, orderBy: { startsAt: "asc" } },
     },
     orderBy: { name: "asc" },
   });

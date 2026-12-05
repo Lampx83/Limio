@@ -137,6 +137,12 @@ model User {
   // CENTER C2 — điểm danh của chính học viên, và các dòng điểm danh người này đã ghi.
   studentAttendances        StudentAttendance[]      @relation("StudentAttendanceUser")
   attendanceMarked          StudentAttendance[]      @relation("StudentAttendanceMarker")
+  // CENTER.C2-QR — điểm danh bằng mã QR.
+  qrSessionsOpened          QrAttendanceSession[]     @relation("QrAttendanceOpener")
+  qrAttempts                QrAttendanceAttempt[]     @relation("QrAttendanceAttemptUser")
+  qrDevices                 QrAttendanceDevice[]      @relation("QrAttendanceDeviceUser")
+  qrBlocks                  QrAttendanceDeviceBlock[] @relation("QrAttendanceBlocked")
+  qrBlocksAsOwner           QrAttendanceDeviceBlock[] @relation("QrAttendanceBlockOwner")
   meetingSummaryDeliveries  MeetingSummaryDelivery[] @relation("MeetingSummaryUser")
   meetingNotes              MeetingStudentNote[]     @relation("MeetingNoteStudent")
   learnerGoals              LearnerGoal[]            @relation("LearnerGoalOwner")
@@ -5088,6 +5094,8 @@ model ClassMeeting {
   // riêng ở `planLessons` (kể cả rỗng) cho tới khi giáo viên "Đặt lại theo giáo trình". `planTopic` là chủ đề buổi.
   planCustomized   Boolean            @default(false)
   planTopic        String?
+  // CENTER.C2-QR — buổi tự tạo cho điểm danh QR (lớp không đặt lịch): không có seq, không tính vào lịch, giáo trình, đối chiếu.
+  adhoc            Boolean            @default(false)
   // CENTER C5 — giáo viên bắt đầu buổi (đối chiếu lịch). Tối đa một dòng cho mỗi buổi.
   checkIn          TeacherCheckIn?
   createdAt        DateTime           @default(now())
@@ -5101,6 +5109,8 @@ model ClassMeeting {
   planLessons       ClassMeetingLesson[]
   summaryDeliveries MeetingSummaryDelivery[]
   notes             MeetingStudentNote[]
+  qrSessions        QrAttendanceSession[]
+  qrDevices         QrAttendanceDevice[]
 
   @@index([sectionId, startsAt])
   @@index([plannedTeacherId, startsAt])
@@ -5272,6 +5282,8 @@ model StudentAttendance {
   note       String?
   markedById String?
   markedAt   DateTime         @default(now())
+  // CENTER.C2-QR — cách ghi dòng này. Giáo viên đổi bằng tay thì về manual; chỉ dòng bulk_absent mới bị lượt QR đạt ghi đè.
+  method     AttendanceMethod @default(manual)
   createdAt  DateTime         @default(now())
   updatedAt  DateTime         @updatedAt
 
@@ -6937,4 +6949,95 @@ model CourseSave {
   @@id([userId, courseId])
   @@index([userId, createdAt])
   @@index([courseId])
+}
+
+// CENTER.C2-QR — Điểm danh bằng mã QR kèm quiz (docs/superpowers/specs/2026-12-03-diem-danh-qr-design.md).
+enum AttendanceMethod {
+  manual
+  qr
+  // Ghi bằng nút "Ghi vắng cho người chưa điểm danh"; lượt QR đạt sau đó được ghi đè.
+  bulk_absent
+}
+
+// Một phiên điểm danh của một buổi. Mỗi buổi tối đa một phiên chưa kết thúc: chỉ mục duy nhất từng phần nằm trong SQL thô của
+// migration (Prisma không khai báo được), DB dựng bằng `db push` thì thiếu.
+model QrAttendanceSession {
+  id             String    @id @default(uuid())
+  meetingId      String
+  openedById     String?
+  // Khoá ký mã quay vòng và vé vào; không bao giờ xuống trình duyệt.
+  secret         String
+  settings       Json
+  // Bản chụp câu hỏi (kèm đáp án) lúc mở phiên.
+  questions      Json
+  intakeClosesAt DateTime
+  endedAt        DateTime?
+  endedManually  Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+
+  meeting  ClassMeeting              @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  openedBy User?                     @relation("QrAttendanceOpener", fields: [openedById], references: [id], onDelete: SetNull)
+  attempts QrAttendanceAttempt[]
+  blocks   QrAttendanceDeviceBlock[]
+
+  @@index([meetingId, createdAt])
+}
+
+model QrAttendanceAttempt {
+  id            String    @id
+  sessionId     String
+  userId        String
+  // Bản băm mã máy (cookie lâu dài); không lưu mã gốc.
+  deviceHash    String
+  entrySlot     Int
+  questionIds   Json
+  answers       Json      @default("{}")
+  startedAt     DateTime
+  deadlineAt    DateTime
+  rescanAt      DateTime?
+  // null sau khi đã đóng = "Chưa nộp".
+  submittedAt   DateTime?
+  autoSubmitted Boolean   @default(false)
+  closedAt      DateTime?
+  correctCount  Int?
+  passed        Boolean?
+
+  session QrAttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user    User                @relation("QrAttendanceAttemptUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, userId])
+  @@index([userId, startedAt])
+  @@index([deviceHash])
+}
+
+// Một trình duyệt chỉ thuộc về một người trong cả buổi.
+model QrAttendanceDevice {
+  id         String   @id @default(uuid())
+  meetingId  String
+  deviceHash String
+  userId     String
+  createdAt  DateTime @default(now())
+
+  meeting ClassMeeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  user    User         @relation("QrAttendanceDeviceUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([meetingId, deviceHash])
+  @@index([userId])
+}
+
+// Lần bị chặn vì dùng chung máy.
+model QrAttendanceDeviceBlock {
+  id          String   @id @default(uuid())
+  sessionId   String
+  userId      String
+  ownerUserId String
+  deviceHash  String
+  createdAt   DateTime @default(now())
+
+  session QrAttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user    User                @relation("QrAttendanceBlocked", fields: [userId], references: [id], onDelete: Cascade)
+  owner   User                @relation("QrAttendanceBlockOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([userId])
 }

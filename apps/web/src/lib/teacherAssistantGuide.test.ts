@@ -170,3 +170,18 @@ describe("tầng gói tắt ⇒ Lily không thấy mục Gói tài khoản", () 
     }
   });
 });
+
+describe("giới hạn của điểm danh QR", () => {
+  it("Lily nói rõ link hoặc ảnh mã gửi cho người vắng vẫn dùng được và không bị gắn nhãn", () => {
+    const body = GUIDES.find((g) => g.id === "diem-danh-qr-theo-doi")!.body;
+    expect(body).toContain("gửi link, ảnh mã hoặc gọi video cho người vắng");
+    expect(body).toContain("khoảng 25 giây");
+    expect(body).toContain("không bị gắn nhãn nào");
+  });
+});
+
+describe("giới hạn của điểm danh QR trong danh sách Limio chưa có", () => {
+  it("nói cả link và ảnh mã gửi từ trong lớp ra ngoài", () => {
+    expect(ASSISTANT_LIMITS).toContain("gửi link, ảnh mã hoặc gọi video cho người vắng");
+  });
+});

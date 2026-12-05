@@ -30,3 +30,5 @@
 45 3 * * *  /usr/local/bin/run.sh storage-attribution
 # Nhắc gói tài khoản sắp hết hạn qua email (14 và 3 ngày trước), chạy sau job nhắc hạn khoá học.
 20 0 * * *  /usr/local/bin/run.sh plan-expiry-reminder
+# Điểm danh QR — chốt lượt quá giờ và đóng phiên hết việc.
+*    * * * *  /usr/local/bin/run.sh qr-attendance-tick

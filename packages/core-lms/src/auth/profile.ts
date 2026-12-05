@@ -229,11 +229,30 @@ const EXPORT_SELECT = {
       studentAttendances: {
         select: {
           status: true,
+          method: true,
           note: true,
           markedAt: true,
           meeting: { select: { startsAt: true, seq: true, section: { select: { name: true, course: { select: { slug: true, title: true } } } } } },
         },
         orderBy: { markedAt: "asc" },
+      },
+      // CENTER.C2-QR — lượt điểm danh bằng QR và lần bị chặn vì dùng chung máy; không mang mã máy hay tên người khác.
+      qrAttempts: {
+        select: {
+          startedAt: true,
+          submittedAt: true,
+          correctCount: true,
+          passed: true,
+          session: { select: { meeting: { select: { startsAt: true, seq: true, section: { select: { name: true, course: { select: { slug: true, title: true } } } } } } } },
+        },
+        orderBy: { startedAt: "asc" },
+      },
+      qrBlocks: {
+        select: {
+          createdAt: true,
+          session: { select: { meeting: { select: { startsAt: true, seq: true, section: { select: { name: true, course: { select: { slug: true, title: true } } } } } } } },
+        },
+        orderBy: { createdAt: "asc" },
       },
       // Nộp theo nhóm — nhóm đang tham gia trong từng khoá. Lịch sử vào/rời nằm
       // trong LearningEvent (course.team.*), đã có ở bản xuất hoạt động.
@@ -265,7 +284,10 @@ const EXPORT_SELECT = {
 } satisfies Prisma.UserSelect;
 
 type ExportedProfileRaw = Prisma.UserGetPayload<{ select: typeof EXPORT_SELECT }>;
-export type ExportedProfile = Omit<ExportedProfileRaw, "subscriptions" | "orders"> & {
+type QrMeetingRef = ExportedProfileRaw["qrAttempts"][number]["session"]["meeting"];
+export type ExportedProfile = Omit<ExportedProfileRaw, "subscriptions" | "orders" | "qrAttempts" | "qrBlocks"> & {
+  qrAttendanceAttempts: Array<Omit<ExportedProfileRaw["qrAttempts"][number], "session"> & { meeting: QrMeetingRef }>;
+  qrAttendanceDeviceBlocks: Array<{ createdAt: Date; meeting: QrMeetingRef }>;
   subscriptions: { planKey: string; source: string; startsAt: Date; endsAt: Date; cancelledAt: Date | null }[];
   planOrders: {
     id: string;
@@ -280,12 +302,14 @@ export type ExportedProfile = Omit<ExportedProfileRaw, "subscriptions" | "orders
 
 /** Foundational GDPR export — all data tied to the user, in JSON. Never includes passwordHash. */
 export async function exportProfile(userId: string, db: DbClient = prisma): Promise<ExportedProfile> {
-  const { subscriptions, orders, ...rest } = await db.user.findUniqueOrThrow({
+  const { subscriptions, orders, qrAttempts, qrBlocks, ...rest } = await db.user.findUniqueOrThrow({
     where: { id: userId },
     select: EXPORT_SELECT,
   });
   return {
     ...rest,
+    qrAttendanceAttempts: qrAttempts.map(({ session, ...a }) => ({ ...a, meeting: session.meeting })),
+    qrAttendanceDeviceBlocks: qrBlocks.map(({ session, ...b }) => ({ ...b, meeting: session.meeting })),
     subscriptions: subscriptions.map(({ plan, ...s }) => ({ planKey: plan.key, ...s })),
     planOrders: orders.map((o) => ({
       id: o.id,

@@ -24,6 +24,7 @@ import {
   OrderRefundError,
   PlanLimitError,
   PortfolioError,
+  QrAttendanceError,
   QuizError,
   SectionDeadlineError,
   SkillError,
@@ -72,6 +73,16 @@ export function mapKnownError(err: unknown): NextResponse | null {
           : err.code === "not_published" || err.code === "slug_taken" || err.code === "nothing_to_update"
             ? 409
             : 400;
+    return NextResponse.json(err.details ? { error: err.code, details: err.details } : { error: err.code }, { status });
+  }
+  if (err instanceof QrAttendanceError) {
+    const status = err.code.endsWith("_not_found")
+      ? 404
+      : err.code === "validation_failed"
+        ? 400
+        : err.code === "not_in_section" || err.code === "adhoc_not_allowed" || err.code === "attempt_other_device"
+          ? 403
+          : 409;
     return NextResponse.json(err.details ? { error: err.code, details: err.details } : { error: err.code }, { status });
   }
   if (err instanceof AttendanceError) {

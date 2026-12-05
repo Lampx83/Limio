@@ -335,6 +335,13 @@ export const LearningEventType = {
   // CENTER C2 — điểm danh học viên. Subject là HỌC VIÊN được điểm danh (để Feedback Engine và
   // Gamification đọc theo người); giáo viên thao tác nằm trong payload.
   AttendanceStudentMarked: "attendance.student.marked",
+  // CENTER.C2-QR — điểm danh bằng mã QR. opened/ended: subject là giảng viên mở phiên; attempt_submitted và device_blocked:
+  // subject là học viên. Payload chỉ id và số đếm, không mang chữ câu hỏi, câu trả lời hay mã máy.
+  AttendanceQrOpened: "attendance.qr.opened",
+  AttendanceQrEnded: "attendance.qr.ended",
+  AttendanceQrAttemptSubmitted: "attendance.qr.attempt_submitted",
+  AttendanceQrDeviceBlocked: "attendance.qr.device_blocked",
+  ClassMeetingAdhocAdded: "class.meeting.adhoc_added",
   // CENTER C3 — giáo trình dựng sẵn. Subject là giảng viên thao tác.
   CoursePackUsed: "course.pack.used",
   CoursePackUpdated: "course.pack.updated",
@@ -1295,6 +1302,77 @@ export interface AttendanceStudentMarkedPayload {
   previousStatus: AttendanceStatusValue | null;
   /** Giáo viên thao tác. */
   markedById: string;
+  method: AttendanceMethodValue;
+}
+
+// ── CENTER.C2-QR — điểm danh bằng mã QR ──────────────────────────────────
+
+export type AttendanceMethodValue = "manual" | "qr" | "bulk_absent";
+
+export const QR_ERROR_CODES = [
+  "validation_failed",
+  "session_not_found",
+  "meeting_not_found",
+  "section_not_found",
+  "bank_not_found",
+  "meeting_not_now",
+  "need_makeup_meeting",
+  "adhoc_not_allowed",
+  "session_running",
+  "session_closed",
+  "intake_closed",
+  "code_expired",
+  "ticket_expired",
+  "not_in_section",
+  "device_taken",
+  "already_present",
+  "attempt_not_found",
+  "attempt_closed",
+  "attempt_other_device",
+  "rescan_required",
+  "rescan_same_cycle",
+  "no_ended_session",
+] as const;
+
+export type QrErrorCode = (typeof QR_ERROR_CODES)[number];
+
+export interface AttendanceQrSessionRef {
+  sessionId: string;
+  meetingId: string;
+  sectionId: string;
+  courseId: string;
+}
+
+export interface AttendanceQrOpenedPayload extends AttendanceQrSessionRef {
+  questionCount: number;
+  perStudent: number;
+  durationSec: number;
+  intakeMin: number;
+  minCorrect: number;
+  requireRescan: boolean;
+}
+
+export interface AttendanceQrEndedPayload extends AttendanceQrSessionRef {
+  manual: boolean;
+  attempts: number;
+  passed: number;
+}
+
+export interface AttendanceQrAttemptSubmittedPayload extends AttendanceQrSessionRef {
+  attemptId: string;
+  correctCount: number;
+  total: number;
+  passed: boolean;
+  /** true = máy chủ tự chốt khi hết giờ. */
+  auto: boolean;
+}
+
+export type AttendanceQrDeviceBlockedPayload = AttendanceQrSessionRef;
+
+export interface ClassMeetingAdhocAddedPayload {
+  meetingId: string;
+  sectionId: string;
+  courseId: string;
 }
 
 // ── CENTER C4 — tổng kết buổi và nhận xét ────────────────────────────────

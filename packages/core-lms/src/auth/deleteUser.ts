@@ -151,6 +151,10 @@ export async function deleteUser(
     await tx.meetingStudentNote.deleteMany({ where: { userId: targetUserId } });
     await tx.meetingSummaryDelivery.deleteMany({ where: { userId: targetUserId } });
     await tx.studentAttendance.updateMany({ where: { userId: targetUserId, note: { not: null } }, data: { note: null } });
+    // CENTER.C2-QR — lượt làm (kèm câu trả lời), mã máy đã băm và lần bị chặn vì dùng chung máy gắn danh tính: xoá hẳn.
+    await tx.qrAttendanceAttempt.deleteMany({ where: { userId: targetUserId } });
+    await tx.qrAttendanceDevice.deleteMany({ where: { userId: targetUserId } });
+    await tx.qrAttendanceDeviceBlock.deleteMany({ where: { OR: [{ userId: targetUserId }, { ownerUserId: targetUserId }] } });
     // A8 — e-portfolio là trang trưng bày gắn danh tính; ẩn danh hoá mà giữ
     // lại thì /p/<slug> vẫn sống. Item cascade theo Portfolio.
     await tx.portfolio.deleteMany({ where: { userId: targetUserId } });

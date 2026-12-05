@@ -42,3 +42,4 @@ export * from "./centerOverview";
 export * from "./protectedMedia";
 export * from "./personalizationReadiness";
 export * from "./aiGradeBatch";
+export * from "./qrAttendance";

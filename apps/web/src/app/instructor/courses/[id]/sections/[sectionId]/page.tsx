@@ -10,6 +10,7 @@ import {
   getSectionAttendanceSummary,
   getSectionGoal,
   listCourseInstructors,
+  listSectionAttendedMeetings,
   CourseAuthzError,
   CourseError,
 } from "@feedbackme/core-lms";
@@ -18,12 +19,14 @@ import { auth } from "@/lib/auth";
 import SectionRosterClient from "./SectionRosterClient";
 import SectionScheduleClient from "./SectionScheduleClient";
 import SectionAttendanceSummary from "./SectionAttendanceSummary";
+import AttendedMeetings from "./AttendedMeetings";
 import PackUpdateBanner from "./PackUpdateBanner";
 import SectionGoalsCard from "./SectionGoalsCard";
 import SectionTabs from "./SectionTabs";
 import { resolveSectionTab } from "@/lib/sectionTabs";
 import { loadLearnerGoalProgress } from "@/lib/goalProgress";
 import { getCourseCenterAccess } from "@/lib/centerAccess";
+import { qrClassBlocks } from "@/lib/qrClassBlocks";
 
 export const dynamic = "force-dynamic";
 
@@ -93,14 +96,14 @@ export default async function SectionRosterPage({
           })
         ).map((m) => ({ id: m.id, title: m.title, lessons: m.lessons.map((l) => ({ id: l.id, title: l.title, hidden: l.isHidden || m.isHidden })) }))
       : [];
-  const [attendance, sectionGoal, goalRows] =
+  // Lớp ngoài trung tâm chỉ hiện chuyên cần và danh sách buổi khi đã có dữ liệu điểm danh.
+  const attendedMeetings = centerEnabled ? [] : await listSectionAttendedMeetings(userId, params.sectionId);
+  const blocks = qrClassBlocks({ centerEnabled, hasAttendanceData: attendedMeetings.length > 0, tab });
+  const attendance = blocks.summary ? await getSectionAttendanceSummary(userId, params.sectionId) : null;
+  const [sectionGoal, goalRows] =
     centerEnabled && showStudents
-      ? await Promise.all([
-          getSectionAttendanceSummary(userId, params.sectionId),
-          getSectionGoal(userId, params.sectionId),
-          loadLearnerGoalProgress(userId, params.sectionId),
-        ])
-      : [null, null, []];
+      ? await Promise.all([getSectionGoal(userId, params.sectionId), loadLearnerGoalProgress(userId, params.sectionId)])
+      : [null, []];
   const teachers = instructors.map((i) => ({ id: i.userId, name: i.displayName }));
   const autoSendSummary = showSchedule
     ? ((await prisma.courseSection.findUnique({ where: { id: params.sectionId }, select: { autoSendSummary: true } }))?.autoSendSummary ?? true)
@@ -114,7 +117,12 @@ export default async function SectionRosterPage({
       >
         ← {canManage ? roster.section.courseTitle : "Lịch dạy"}
       </Link>
-      <h1 className="mt-3 text-2xl font-bold">{roster.section.name}</h1>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">{roster.section.name}</h1>
+        <Link href={`/instructor/courses/${params.id}/sections/${params.sectionId}/qr`} className="btn-primary">
+          Điểm danh QR
+        </Link>
+      </div>
       {roster.section.description && (
         <p className="mt-1 text-sm text-faint">{roster.section.description}</p>
       )}
@@ -129,6 +137,7 @@ export default async function SectionRosterPage({
       )}
       {schedule && <SectionScheduleClient courseId={params.id} sectionId={params.sectionId} initial={schedule} teachers={teachers} canManage={canManage} viewerId={userId} autoSendSummary={autoSendSummary} courseTree={courseTree} />}
       {attendance && <SectionAttendanceSummary summary={attendance} />}
+      {blocks.meetingList && <AttendedMeetings courseId={params.id} sectionId={params.sectionId} meetings={attendedMeetings} />}
       {centerEnabled && showStudents && (
         <SectionGoalsCard
           sectionId={params.sectionId}
