@@ -53,6 +53,8 @@ class WordingTest(unittest.TestCase):
 
 class ShipTest(unittest.TestCase):
     def setUp(self):
+        self.addCleanup(setattr, build, "call", build.call)
+        self.addCleanup(setattr, build, "put", build.put)
         self.calls, self.puts, self.upload_error = [], [], None
         self.dir = tempfile.mkdtemp()
         self.files = {}

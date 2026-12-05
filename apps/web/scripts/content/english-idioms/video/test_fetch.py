@@ -34,6 +34,8 @@ class ChooseTest(unittest.TestCase):
 
 class DownloadTest(unittest.TestCase):
     def setUp(self):
+        self.addCleanup(setattr, fetch, "call", fetch.call)
+        self.addCleanup(setattr, fetch, "urlopen", fetch.urlopen)
         self.dir = tempfile.mkdtemp()
         self.opened = []
         fetch.call = lambda *a, **k: {"url": "http://nas/x"}

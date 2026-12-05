@@ -26,6 +26,8 @@ class KeysModeTest(unittest.TestCase):
     """Chạy cả bộ: soát mục đã sinh, mục không đạt được cất bản cũ và xếp việc mới với hạt giống mới."""
 
     def setUp(self):
+        self.addCleanup(setattr, worker.soat, "inspect", worker.soat.inspect)     # trả lại máy soát thật cho các tệp test khác
+        self.addCleanup(setattr, worker, "call", worker.call)
         self.calls = []
         def call(method, path, body=None, **kw):
             self.calls.append((method, path, body))
