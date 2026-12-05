@@ -130,9 +130,14 @@ describe("dàn trang sách", () => {
     expect(html).not.toMatch(/data-(from|to)=/);
   });
 
-  it("nút Open dưới mã QR đọc được: chữ kem phải nằm trên nền xanh (thầy 05/12)", () => {
+  it("nút Open dưới mã QR (thầy 05/12: rõ nhưng cần tinh tế hơn): viên viền vàng tách khỏi mã, chữ xanh trên nền sáng, bìa sau thì chữ kem trên nền xanh", () => {
     const css = readFileSync(join(__dirname, "book.css"), "utf8");
-    expect(css).toMatch(/^\.online :is\(\.qr\.scan, \.source\) \.qr-code \.qr-play \{[^}]*background: var\(--teal\);/m);
+    const pill = css.match(/^\.online :is\(\.qr\.scan, \.source\) \.qr-code \.qr-play \{([^}]*)\}/m)?.[1] ?? "";
+    expect(pill).toContain("border: 0.25mm solid var(--gold);");
+    expect(pill).toContain("border-radius: 10mm;");
+    expect(pill).toContain("background: #fffdf6;");
+    expect(pill).toContain("color: var(--teal);");
+    expect(css).toMatch(/^\.online \.teal \.qr\.scan \.qr-code \.qr-play \{[^}]*background: transparent;[^}]*color: var\(--cream\);/m);
   });
 
   it("khung phim đúng tỷ lệ phim 16:9, ở trang sách lẫn bản đọc chữ lớn (thầy 05/12: khung thấp, cắt mất trên dưới)", () => {
@@ -151,10 +156,32 @@ describe("dàn trang sách", () => {
     }
   });
 
-  it("chữ «Links on page …» trỏ đúng trang nguồn", () => {
-    const sources = pageWith(`data-title="Where the stories come from"`);
+  it("chữ «Links on page …» trỏ đúng trang có mã nguồn của thành ngữ đó", () => {
     const refs = [...html.matchAll(/Links on page (\d+)/g)].map((m) => +m[1]!);
-    expect(refs).toEqual([sources, sources, sources, sources]);
+    const actual = book.lesson.idioms.map((i) => pageWith(`href="${i.origin.sources[0]!.url.replace(/&/g, "&amp;")}"`));
+    expect(refs).toEqual(actual);
+    expect(html).toContain(`listed on pages ${actual[0]} and ${actual[3]}.`);
+  });
+
+  it("không trang nào quá 4 mã QR (thầy 05/12: trang nhiều mã, quét mã này lại nhầm ra mã bên cạnh)", () => {
+    const counts = sections.map((s) => s.match(/<(?:div|span) class="qr-code">/g)?.length ?? 0);
+    expect(counts.map((n, i) => [i + 1, n]).filter(([, n]) => n! > 4)).toEqual([]);
+  });
+
+  it("nguồn trải trên hai trang đối nhau: mỗi trang hai thành ngữ, mỗi mã một khối riêng, trang phải khép sách", () => {
+    const at = pageWith(`data-title="Where the stories come from"`);
+    expect(at % 2).toBe(0);
+    const [left, right] = [sections[at - 1]!, sections[at]!];
+    const links = (page: string) => [...page.matchAll(/<a class="source" href="/g)].length;
+    const per = book.lesson.idioms.map((i) => i.origin.sources.length);
+    expect([links(left), links(right)]).toEqual([per[0]! + per[1]!, per[2]! + per[3]!]);
+    expect(right).toContain("The end of the sample");
+    expect(right).toContain("art-slumber.webp");
+    expect(left).not.toContain("The end of the sample");
+    const css = readFileSync(join(__dirname, "book.css"), "utf8");
+    expect(css).toMatch(/^\.sources \{[^}]*column-gap: 16mm;/m);
+    expect(css).toMatch(/^\.source \{[^}]*flex-direction: column;/m);
+    expect(css).toMatch(/^\.source \+ \.source \{[^}]*margin-top: 13mm;/m);
   });
 
   it("tranh vẽ riêng cho sách: trang nào dùng thì art.py có vẽ, art.py vẽ thì sách có dùng", () => {
