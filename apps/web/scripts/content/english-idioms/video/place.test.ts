@@ -70,6 +70,8 @@ test("tranh đến sau video thì thành tranh cho bài tập, không hiện th�
 
 test("mã 501 là Lesson 1 của đề cương mới; video mở bài nói đúng số thành ngữ", () => {
   assert.equal(lessonNumber(501), 1);
+  assert.equal(lessonNumber(601), 1);
+  assert.equal(lessonNumber(766), 166);
   assert.equal(lessonNumber(2), 2);
   assert.equal(introVideo({ url: "/v", track: "/t", poster: "/p", seconds: 60 }, 6).title, "Intro video: six idioms");
 });

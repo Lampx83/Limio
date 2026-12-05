@@ -1,0 +1,4982 @@
+{
+ "l1-1": {
+  "common": 5.0,
+  "clear": 7.33,
+  "ease": 5.7
+ },
+ "l1-2": {
+  "common": 6.33,
+  "clear": 6.67,
+  "ease": 6.43
+ },
+ "l1-3": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l1-4": {
+  "common": 8.33,
+  "clear": 9.0,
+  "ease": 8.53
+ },
+ "l2-1": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l2-2": {
+  "common": 2.33,
+  "clear": 3.67,
+  "ease": 2.73
+ },
+ "l2-3": {
+  "common": 4.33,
+  "clear": 7.67,
+  "ease": 5.33
+ },
+ "l2-4": {
+  "common": 4.0,
+  "clear": 4.67,
+  "ease": 4.2
+ },
+ "l3-1": {
+  "common": 7.67,
+  "clear": 9.67,
+  "ease": 8.27
+ },
+ "l3-2": {
+  "common": 5.0,
+  "clear": 8.0,
+  "ease": 5.9
+ },
+ "l3-3": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l3-4": {
+  "common": 2.33,
+  "clear": 7.67,
+  "ease": 3.93
+ },
+ "l4-1": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l4-2": {
+  "common": 3.0,
+  "clear": 5.0,
+  "ease": 3.6
+ },
+ "l4-3": {
+  "common": 5.67,
+  "clear": 8.0,
+  "ease": 6.37
+ },
+ "l4-4": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l5-1": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l5-2": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l5-3": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l5-4": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l6-1": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l6-2": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l6-3": {
+  "common": 8.0,
+  "clear": 8.0,
+  "ease": 8.0
+ },
+ "l6-4": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l7-1": {
+  "common": 4.33,
+  "clear": 6.67,
+  "ease": 5.03
+ },
+ "l7-2": {
+  "common": 5.67,
+  "clear": 7.0,
+  "ease": 6.07
+ },
+ "l7-3": {
+  "common": 8.0,
+  "clear": 7.67,
+  "ease": 7.9
+ },
+ "l7-4": {
+  "common": 7.67,
+  "clear": 8.67,
+  "ease": 7.97
+ },
+ "l8-1": {
+  "common": 7.0,
+  "clear": 8.67,
+  "ease": 7.5
+ },
+ "l8-2": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l8-3": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l8-4": {
+  "common": 6.5,
+  "clear": 7.5,
+  "ease": 6.8
+ },
+ "l9-1": {
+  "common": 8.0,
+  "clear": 8.67,
+  "ease": 8.2
+ },
+ "l9-2": {
+  "common": 8.67,
+  "clear": 9.67,
+  "ease": 8.97
+ },
+ "l9-3": {
+  "common": 6.0,
+  "clear": 8.67,
+  "ease": 6.8
+ },
+ "l9-4": {
+  "common": 6.33,
+  "clear": 9.0,
+  "ease": 7.13
+ },
+ "l10-1": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l10-2": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l10-3": {
+  "common": 4.67,
+  "clear": 8.0,
+  "ease": 5.67
+ },
+ "l10-4": {
+  "common": 8.67,
+  "clear": 7.67,
+  "ease": 8.37
+ },
+ "l11-1": {
+  "common": 8.33,
+  "clear": 8.67,
+  "ease": 8.43
+ },
+ "l11-2": {
+  "common": 2.0,
+  "clear": 3.0,
+  "ease": 2.3
+ },
+ "l11-3": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l11-4": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l12-1": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l12-2": {
+  "common": 5.67,
+  "clear": 6.33,
+  "ease": 5.87
+ },
+ "l12-3": {
+  "common": 1.33,
+  "clear": 4.67,
+  "ease": 2.33
+ },
+ "l12-4": {
+  "common": 4.67,
+  "clear": 6.0,
+  "ease": 5.07
+ },
+ "l13-1": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l13-2": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l13-3": {
+  "common": 5.0,
+  "clear": 5.67,
+  "ease": 5.2
+ },
+ "l13-4": {
+  "common": 7.0,
+  "clear": 6.0,
+  "ease": 6.7
+ },
+ "l14-1": {
+  "common": 8.33,
+  "clear": 7.0,
+  "ease": 7.93
+ },
+ "l14-2": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l14-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l14-4": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l15-1": {
+  "common": 7.67,
+  "clear": 8.0,
+  "ease": 7.77
+ },
+ "l15-2": {
+  "common": 6.0,
+  "clear": 5.33,
+  "ease": 5.8
+ },
+ "l15-3": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l15-4": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l16-1": {
+  "common": 8.33,
+  "clear": 9.0,
+  "ease": 8.53
+ },
+ "l16-2": {
+  "common": 7.67,
+  "clear": 7.67,
+  "ease": 7.67
+ },
+ "l16-3": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l16-4": {
+  "common": 8.33,
+  "clear": 8.33,
+  "ease": 8.33
+ },
+ "l17-1": {
+  "common": 5.67,
+  "clear": 6.33,
+  "ease": 5.87
+ },
+ "l17-2": {
+  "common": 8.67,
+  "clear": 9.67,
+  "ease": 8.97
+ },
+ "l17-3": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l17-4": {
+  "common": 3.33,
+  "clear": 6.0,
+  "ease": 4.13
+ },
+ "l18-1": {
+  "common": 7.67,
+  "clear": 9.0,
+  "ease": 8.07
+ },
+ "l18-2": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l18-3": {
+  "common": 5.67,
+  "clear": 8.33,
+  "ease": 6.47
+ },
+ "l18-4": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l19-1": {
+  "common": 7.67,
+  "clear": 8.33,
+  "ease": 7.87
+ },
+ "l19-2": {
+  "common": 5.67,
+  "clear": 7.67,
+  "ease": 6.27
+ },
+ "l19-3": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l19-4": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l20-1": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l20-2": {
+  "common": 5.33,
+  "clear": 7.67,
+  "ease": 6.03
+ },
+ "l20-3": {
+  "common": 8.0,
+  "clear": 7.67,
+  "ease": 7.9
+ },
+ "l20-4": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l21-1": {
+  "common": 7.0,
+  "clear": 6.67,
+  "ease": 6.9
+ },
+ "l21-2": {
+  "common": 6.33,
+  "clear": 4.67,
+  "ease": 5.83
+ },
+ "l21-3": {
+  "common": 8.0,
+  "clear": 8.0,
+  "ease": 8.0
+ },
+ "l21-4": {
+  "common": 4.33,
+  "clear": 7.33,
+  "ease": 5.23
+ },
+ "l22-1": {
+  "common": 7.67,
+  "clear": 7.67,
+  "ease": 7.67
+ },
+ "l22-2": {
+  "common": 6.33,
+  "clear": 9.0,
+  "ease": 7.13
+ },
+ "l22-3": {
+  "common": 7.33,
+  "clear": 9.0,
+  "ease": 7.83
+ },
+ "l22-4": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l23-1": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l23-2": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l23-3": {
+  "common": 3.0,
+  "clear": 4.67,
+  "ease": 3.5
+ },
+ "l23-4": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l24-1": {
+  "common": 4.0,
+  "clear": 8.33,
+  "ease": 5.3
+ },
+ "l24-2": {
+  "common": 3.33,
+  "clear": 5.67,
+  "ease": 4.03
+ },
+ "l24-3": {
+  "common": 6.67,
+  "clear": 7.0,
+  "ease": 6.77
+ },
+ "l24-4": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l25-1": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l25-2": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l25-3": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l25-4": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l26-1": {
+  "common": 5.67,
+  "clear": 9.67,
+  "ease": 6.87
+ },
+ "l26-2": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l26-3": {
+  "common": 7.0,
+  "clear": 8.33,
+  "ease": 7.4
+ },
+ "l26-4": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l27-1": {
+  "common": 7.0,
+  "clear": 8.33,
+  "ease": 7.4
+ },
+ "l27-2": {
+  "common": 7.67,
+  "clear": 8.67,
+  "ease": 7.97
+ },
+ "l27-3": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l27-4": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l28-1": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l28-2": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l28-3": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l28-4": {
+  "common": 9.0,
+  "clear": 9.67,
+  "ease": 9.2
+ },
+ "l29-1": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l29-2": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l29-3": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l29-4": {
+  "common": 7.33,
+  "clear": 7.0,
+  "ease": 7.23
+ },
+ "l30-1": {
+  "common": 5.0,
+  "clear": 7.33,
+  "ease": 5.7
+ },
+ "l30-2": {
+  "common": 4.0,
+  "clear": 6.67,
+  "ease": 4.8
+ },
+ "l30-3": {
+  "common": 3.67,
+  "clear": 5.33,
+  "ease": 4.17
+ },
+ "l30-4": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l31-1": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l31-2": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l31-3": {
+  "common": 6.67,
+  "clear": 7.0,
+  "ease": 6.77
+ },
+ "l31-4": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l32-1": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l32-2": {
+  "common": 2.0,
+  "clear": 5.67,
+  "ease": 3.1
+ },
+ "l32-3": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l32-4": {
+  "common": 4.67,
+  "clear": 7.33,
+  "ease": 5.47
+ },
+ "l33-1": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l33-2": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l33-3": {
+  "common": 5.67,
+  "clear": 6.0,
+  "ease": 5.77
+ },
+ "l33-4": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l34-1": {
+  "common": 7.67,
+  "clear": 8.33,
+  "ease": 7.87
+ },
+ "l34-2": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l34-3": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l34-4": {
+  "common": 5.33,
+  "clear": 7.67,
+  "ease": 6.03
+ },
+ "l35-1": {
+  "common": 5.5,
+  "clear": 7.5,
+  "ease": 6.1
+ },
+ "l35-2": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l35-3": {
+  "common": 7.67,
+  "clear": 6.33,
+  "ease": 7.27
+ },
+ "l35-4": {
+  "common": 7.33,
+  "clear": 7.33,
+  "ease": 7.33
+ },
+ "l36-1": {
+  "common": 7.0,
+  "clear": 6.0,
+  "ease": 6.7
+ },
+ "l36-2": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l36-3": {
+  "common": 5.67,
+  "clear": 6.0,
+  "ease": 5.77
+ },
+ "l36-4": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l37-1": {
+  "common": 9.0,
+  "clear": 8.67,
+  "ease": 8.9
+ },
+ "l37-2": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l37-3": {
+  "common": 5.0,
+  "clear": 8.0,
+  "ease": 5.9
+ },
+ "l37-4": {
+  "common": 6.33,
+  "clear": 8.67,
+  "ease": 7.03
+ },
+ "l38-1": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l38-2": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l38-3": {
+  "common": 7.33,
+  "clear": 7.33,
+  "ease": 7.33
+ },
+ "l38-4": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l39-1": {
+  "common": 5.33,
+  "clear": 5.67,
+  "ease": 5.43
+ },
+ "l39-2": {
+  "common": 4.0,
+  "clear": 5.67,
+  "ease": 4.5
+ },
+ "l39-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l39-4": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l40-1": {
+  "common": 6.0,
+  "clear": 8.67,
+  "ease": 6.8
+ },
+ "l40-2": {
+  "common": 5.33,
+  "clear": 6.0,
+  "ease": 5.53
+ },
+ "l40-3": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l40-4": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l41-1": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l41-2": {
+  "common": 8.0,
+  "clear": 8.67,
+  "ease": 8.2
+ },
+ "l41-3": {
+  "common": 3.67,
+  "clear": 5.67,
+  "ease": 4.27
+ },
+ "l41-4": {
+  "common": 9.0,
+  "clear": 9.67,
+  "ease": 9.2
+ },
+ "l42-1": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l42-2": {
+  "common": 8.0,
+  "clear": 5.33,
+  "ease": 7.2
+ },
+ "l42-3": {
+  "common": 6.67,
+  "clear": 9.0,
+  "ease": 7.37
+ },
+ "l42-4": {
+  "common": 7.0,
+  "clear": 9.0,
+  "ease": 7.6
+ },
+ "l43-1": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l43-2": {
+  "common": 7.67,
+  "clear": 7.33,
+  "ease": 7.57
+ },
+ "l43-3": {
+  "common": 3.67,
+  "clear": 5.0,
+  "ease": 4.07
+ },
+ "l43-4": {
+  "common": 5.67,
+  "clear": 8.0,
+  "ease": 6.37
+ },
+ "l44-1": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l44-2": {
+  "common": 8.0,
+  "clear": 7.5,
+  "ease": 7.85
+ },
+ "l44-3": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l44-4": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l45-1": {
+  "common": 5.33,
+  "clear": 7.0,
+  "ease": 5.83
+ },
+ "l45-2": {
+  "common": 8.67,
+  "clear": 8.67,
+  "ease": 8.67
+ },
+ "l45-3": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l45-4": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l46-1": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l46-2": {
+  "common": 8.0,
+  "clear": 7.0,
+  "ease": 7.7
+ },
+ "l46-3": {
+  "common": 7.67,
+  "clear": 9.0,
+  "ease": 8.07
+ },
+ "l46-4": {
+  "common": 4.33,
+  "clear": 6.33,
+  "ease": 4.93
+ },
+ "l47-1": {
+  "common": 6.67,
+  "clear": 9.0,
+  "ease": 7.37
+ },
+ "l47-2": {
+  "common": 3.67,
+  "clear": 5.33,
+  "ease": 4.17
+ },
+ "l47-3": {
+  "common": 5.0,
+  "clear": 8.0,
+  "ease": 5.9
+ },
+ "l47-4": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l48-1": {
+  "common": 5.67,
+  "clear": 7.67,
+  "ease": 6.27
+ },
+ "l48-2": {
+  "common": 8.67,
+  "clear": 9.0,
+  "ease": 8.77
+ },
+ "l48-3": {
+  "common": 5.67,
+  "clear": 8.0,
+  "ease": 6.37
+ },
+ "l48-4": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l49-1": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l49-2": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l49-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l49-4": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l50-1": {
+  "common": 9.67,
+  "clear": 10.0,
+  "ease": 9.77
+ },
+ "l50-2": {
+  "common": 7.67,
+  "clear": 7.33,
+  "ease": 7.57
+ },
+ "l50-3": {
+  "common": 8.0,
+  "clear": 8.67,
+  "ease": 8.2
+ },
+ "l50-4": {
+  "common": 7.33,
+  "clear": 7.67,
+  "ease": 7.43
+ },
+ "l51-1": {
+  "common": 9.0,
+  "clear": 9.67,
+  "ease": 9.2
+ },
+ "l51-2": {
+  "common": 4.33,
+  "clear": 5.67,
+  "ease": 4.73
+ },
+ "l51-3": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l51-4": {
+  "common": 8.33,
+  "clear": 9.67,
+  "ease": 8.73
+ },
+ "l52-1": {
+  "common": 5.0,
+  "clear": 5.67,
+  "ease": 5.2
+ },
+ "l52-2": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l52-3": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l52-4": {
+  "common": 7.67,
+  "clear": 9.0,
+  "ease": 8.07
+ },
+ "l53-1": {
+  "common": 7.33,
+  "clear": 6.67,
+  "ease": 7.13
+ },
+ "l53-2": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l53-3": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l53-4": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l54-1": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l54-2": {
+  "common": 8.33,
+  "clear": 7.67,
+  "ease": 8.13
+ },
+ "l54-3": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l54-4": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l55-1": {
+  "common": 6.33,
+  "clear": 9.67,
+  "ease": 7.33
+ },
+ "l55-2": {
+  "common": 7.0,
+  "clear": 9.67,
+  "ease": 7.8
+ },
+ "l55-3": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l55-4": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l56-1": {
+  "common": 8.33,
+  "clear": 9.33,
+  "ease": 8.63
+ },
+ "l56-2": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l56-3": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l56-4": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l57-1": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l57-2": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l57-3": {
+  "common": 8.67,
+  "clear": 8.67,
+  "ease": 8.67
+ },
+ "l57-4": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l58-1": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l58-2": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l58-3": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l58-4": {
+  "common": 5.67,
+  "clear": 7.0,
+  "ease": 6.07
+ },
+ "l59-1": {
+  "common": 4.67,
+  "clear": 7.0,
+  "ease": 5.37
+ },
+ "l59-2": {
+  "common": 7.67,
+  "clear": 9.33,
+  "ease": 8.17
+ },
+ "l59-3": {
+  "common": 4.67,
+  "clear": 7.33,
+  "ease": 5.47
+ },
+ "l59-4": {
+  "common": 2.67,
+  "clear": 4.0,
+  "ease": 3.07
+ },
+ "l60-1": {
+  "common": 1.33,
+  "clear": 3.67,
+  "ease": 2.03
+ },
+ "l60-2": {
+  "common": 8.67,
+  "clear": 8.67,
+  "ease": 8.67
+ },
+ "l60-3": {
+  "common": 6.0,
+  "clear": 8.5,
+  "ease": 6.75
+ },
+ "l60-4": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l61-1": {
+  "common": 5.0,
+  "clear": 5.0,
+  "ease": 5.0
+ },
+ "l61-2": {
+  "common": 7.0,
+  "clear": 5.67,
+  "ease": 6.6
+ },
+ "l61-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l61-4": {
+  "common": 5.33,
+  "clear": 7.0,
+  "ease": 5.83
+ },
+ "l62-1": {
+  "common": 5.0,
+  "clear": 6.0,
+  "ease": 5.3
+ },
+ "l62-2": {
+  "common": 5.33,
+  "clear": 7.67,
+  "ease": 6.03
+ },
+ "l62-3": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l62-4": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l63-1": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l63-2": {
+  "common": 6.33,
+  "clear": 8.67,
+  "ease": 7.03
+ },
+ "l63-3": {
+  "common": 4.33,
+  "clear": 5.67,
+  "ease": 4.73
+ },
+ "l63-4": {
+  "common": 4.0,
+  "clear": 6.67,
+  "ease": 4.8
+ },
+ "l64-1": {
+  "common": 6.0,
+  "clear": 8.67,
+  "ease": 6.8
+ },
+ "l64-2": {
+  "common": 3.67,
+  "clear": 6.33,
+  "ease": 4.47
+ },
+ "l64-3": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l64-4": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l65-1": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l65-2": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l65-3": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l65-4": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l66-1": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l66-2": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l66-3": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l66-4": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l67-1": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l67-2": {
+  "common": 4.33,
+  "clear": 5.67,
+  "ease": 4.73
+ },
+ "l67-3": {
+  "common": 7.67,
+  "clear": 8.33,
+  "ease": 7.87
+ },
+ "l67-4": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l68-1": {
+  "common": 5.0,
+  "clear": 8.33,
+  "ease": 6.0
+ },
+ "l68-2": {
+  "common": 3.67,
+  "clear": 8.67,
+  "ease": 5.17
+ },
+ "l68-3": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l68-4": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l69-1": {
+  "common": 4.0,
+  "clear": 5.67,
+  "ease": 4.5
+ },
+ "l69-2": {
+  "common": 5.33,
+  "clear": 6.0,
+  "ease": 5.53
+ },
+ "l69-3": {
+  "common": 4.0,
+  "clear": 6.0,
+  "ease": 4.6
+ },
+ "l69-4": {
+  "common": 3.33,
+  "clear": 5.67,
+  "ease": 4.03
+ },
+ "l70-1": {
+  "common": 6.33,
+  "clear": 6.67,
+  "ease": 6.43
+ },
+ "l70-2": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l70-3": {
+  "common": 4.33,
+  "clear": 7.33,
+  "ease": 5.23
+ },
+ "l70-4": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l71-1": {
+  "common": 3.0,
+  "clear": 7.0,
+  "ease": 4.2
+ },
+ "l71-2": {
+  "common": 6.33,
+  "clear": 6.33,
+  "ease": 6.33
+ },
+ "l71-3": {
+  "common": 4.67,
+  "clear": 5.33,
+  "ease": 4.87
+ },
+ "l71-4": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l72-1": {
+  "common": 3.0,
+  "clear": 4.0,
+  "ease": 3.3
+ },
+ "l72-2": {
+  "common": 4.0,
+  "clear": 5.67,
+  "ease": 4.5
+ },
+ "l72-3": {
+  "common": 5.67,
+  "clear": 7.0,
+  "ease": 6.07
+ },
+ "l72-4": {
+  "common": 3.33,
+  "clear": 4.0,
+  "ease": 3.53
+ },
+ "l73-1": {
+  "common": 2.33,
+  "clear": 4.33,
+  "ease": 2.93
+ },
+ "l73-2": {
+  "common": 2.67,
+  "clear": 6.0,
+  "ease": 3.67
+ },
+ "l73-3": {
+  "common": 3.0,
+  "clear": 5.67,
+  "ease": 3.8
+ },
+ "l73-4": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l74-1": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l74-2": {
+  "common": 8.33,
+  "clear": 9.0,
+  "ease": 8.53
+ },
+ "l74-3": {
+  "common": 2.0,
+  "clear": 3.0,
+  "ease": 2.3
+ },
+ "l74-4": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l75-1": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l75-2": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l75-3": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l75-4": {
+  "common": 5.0,
+  "clear": 5.67,
+  "ease": 5.2
+ },
+ "l76-1": {
+  "common": 4.0,
+  "clear": 8.33,
+  "ease": 5.3
+ },
+ "l76-2": {
+  "common": 3.0,
+  "clear": 5.0,
+  "ease": 3.6
+ },
+ "l76-3": {
+  "common": 7.33,
+  "clear": 9.0,
+  "ease": 7.83
+ },
+ "l76-4": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l77-1": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l77-2": {
+  "common": 4.0,
+  "clear": 7.0,
+  "ease": 4.9
+ },
+ "l77-3": {
+  "common": 3.67,
+  "clear": 6.33,
+  "ease": 4.47
+ },
+ "l77-4": {
+  "common": 3.0,
+  "clear": 4.33,
+  "ease": 3.4
+ },
+ "l78-1": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l78-2": {
+  "common": 4.0,
+  "clear": 7.0,
+  "ease": 4.9
+ },
+ "l78-3": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l78-4": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l79-1": {
+  "common": 1.0,
+  "clear": 2.0,
+  "ease": 1.3
+ },
+ "l79-2": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l79-3": {
+  "common": 5.67,
+  "clear": 7.67,
+  "ease": 6.27
+ },
+ "l79-4": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l80-1": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l80-2": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l80-3": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l80-4": {
+  "common": 7.67,
+  "clear": 8.67,
+  "ease": 7.97
+ },
+ "l81-1": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l81-2": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l81-3": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l81-4": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l82-1": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l82-2": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l82-3": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l82-4": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l83-1": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l83-2": {
+  "common": 3.67,
+  "clear": 6.0,
+  "ease": 4.37
+ },
+ "l83-3": {
+  "common": 5.67,
+  "clear": 6.33,
+  "ease": 5.87
+ },
+ "l83-4": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l84-1": {
+  "common": 7.33,
+  "clear": 6.67,
+  "ease": 7.13
+ },
+ "l84-2": {
+  "common": 4.33,
+  "clear": 8.0,
+  "ease": 5.43
+ },
+ "l84-3": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l84-4": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l85-1": {
+  "common": 3.67,
+  "clear": 7.33,
+  "ease": 4.77
+ },
+ "l85-2": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l85-3": {
+  "common": 4.33,
+  "clear": 7.0,
+  "ease": 5.13
+ },
+ "l85-4": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l86-1": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l86-2": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l86-3": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l86-4": {
+  "common": 7.67,
+  "clear": 8.0,
+  "ease": 7.77
+ },
+ "l87-1": {
+  "common": 5.67,
+  "clear": 7.0,
+  "ease": 6.07
+ },
+ "l87-2": {
+  "common": 7.0,
+  "clear": 8.67,
+  "ease": 7.5
+ },
+ "l87-3": {
+  "common": 7.67,
+  "clear": 8.33,
+  "ease": 7.87
+ },
+ "l87-4": {
+  "common": 6.0,
+  "clear": 6.33,
+  "ease": 6.1
+ },
+ "l88-1": {
+  "common": 5.67,
+  "clear": 7.67,
+  "ease": 6.27
+ },
+ "l88-2": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l88-3": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l88-4": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l89-1": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l89-2": {
+  "common": 4.33,
+  "clear": 5.67,
+  "ease": 4.73
+ },
+ "l89-3": {
+  "common": 2.33,
+  "clear": 4.0,
+  "ease": 2.83
+ },
+ "l89-4": {
+  "common": 2.33,
+  "clear": 5.33,
+  "ease": 3.23
+ },
+ "l90-1": {
+  "common": 8.33,
+  "clear": 6.33,
+  "ease": 7.73
+ },
+ "l90-3": {
+  "common": 5.67,
+  "clear": 8.0,
+  "ease": 6.37
+ },
+ "l90-4": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l91-1": {
+  "common": 5.33,
+  "clear": 5.33,
+  "ease": 5.33
+ },
+ "l91-2": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l91-3": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l91-4": {
+  "common": 7.0,
+  "clear": 6.67,
+  "ease": 6.9
+ },
+ "l92-1": {
+  "common": 5.0,
+  "clear": 8.0,
+  "ease": 5.9
+ },
+ "l92-2": {
+  "common": 5.0,
+  "clear": 8.33,
+  "ease": 6.0
+ },
+ "l92-3": {
+  "common": 7.67,
+  "clear": 8.67,
+  "ease": 7.97
+ },
+ "l92-4": {
+  "common": 5.33,
+  "clear": 8.0,
+  "ease": 6.13
+ },
+ "l93-2": {
+  "common": 3.67,
+  "clear": 7.33,
+  "ease": 4.77
+ },
+ "l93-3": {
+  "common": 3.67,
+  "clear": 6.0,
+  "ease": 4.37
+ },
+ "l93-4": {
+  "common": 4.67,
+  "clear": 7.33,
+  "ease": 5.47
+ },
+ "l94-1": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l94-2": {
+  "common": 6.33,
+  "clear": 8.67,
+  "ease": 7.03
+ },
+ "l94-3": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l94-4": {
+  "common": 7.0,
+  "clear": 8.67,
+  "ease": 7.5
+ },
+ "l95-1": {
+  "common": 6.0,
+  "clear": 6.33,
+  "ease": 6.1
+ },
+ "l95-2": {
+  "common": 5.0,
+  "clear": 7.5,
+  "ease": 5.75
+ },
+ "l95-3": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l95-4": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l96-1": {
+  "common": 5.0,
+  "clear": 9.0,
+  "ease": 6.2
+ },
+ "l96-2": {
+  "common": 8.0,
+  "clear": 8.67,
+  "ease": 8.2
+ },
+ "l96-3": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l96-4": {
+  "common": 3.67,
+  "clear": 5.67,
+  "ease": 4.27
+ },
+ "l97-1": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l97-2": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l97-3": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l97-4": {
+  "common": 3.33,
+  "clear": 4.33,
+  "ease": 3.63
+ },
+ "l98-1": {
+  "common": 6.0,
+  "clear": 8.67,
+  "ease": 6.8
+ },
+ "l98-2": {
+  "common": 8.33,
+  "clear": 9.67,
+  "ease": 8.73
+ },
+ "l98-3": {
+  "common": 3.33,
+  "clear": 5.67,
+  "ease": 4.03
+ },
+ "l98-4": {
+  "common": 5.67,
+  "clear": 6.0,
+  "ease": 5.77
+ },
+ "l99-1": {
+  "common": 5.67,
+  "clear": 8.33,
+  "ease": 6.47
+ },
+ "l99-2": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l99-3": {
+  "common": 9.0,
+  "clear": 9.0,
+  "ease": 9.0
+ },
+ "l99-4": {
+  "common": 6.67,
+  "clear": 7.0,
+  "ease": 6.77
+ },
+ "l100-1": {
+  "common": 6.67,
+  "clear": 9.0,
+  "ease": 7.37
+ },
+ "l100-2": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l100-3": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l100-4": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l101-1": {
+  "common": 9.0,
+  "clear": 10.0,
+  "ease": 9.3
+ },
+ "l101-2": {
+  "common": 8.67,
+  "clear": 9.0,
+  "ease": 8.77
+ },
+ "l101-3": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l101-4": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l102-1": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l102-2": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l102-3": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l102-4": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l103-1": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l103-2": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l103-3": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l103-4": {
+  "common": 4.33,
+  "clear": 5.67,
+  "ease": 4.73
+ },
+ "l104-1": {
+  "common": 6.67,
+  "clear": 8.67,
+  "ease": 7.27
+ },
+ "l104-2": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l104-3": {
+  "common": 8.33,
+  "clear": 10.0,
+  "ease": 8.83
+ },
+ "l104-4": {
+  "common": 5.0,
+  "clear": 7.67,
+  "ease": 5.8
+ },
+ "l105-1": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l105-2": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l105-3": {
+  "common": 6.33,
+  "clear": 8.67,
+  "ease": 7.03
+ },
+ "l105-4": {
+  "common": 2.67,
+  "clear": 4.33,
+  "ease": 3.17
+ },
+ "l106-1": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l106-2": {
+  "common": 7.33,
+  "clear": 7.0,
+  "ease": 7.23
+ },
+ "l106-3": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l106-4": {
+  "common": 6.67,
+  "clear": 6.67,
+  "ease": 6.67
+ },
+ "l107-1": {
+  "common": 6.67,
+  "clear": 8.33,
+  "ease": 7.17
+ },
+ "l107-2": {
+  "common": 6.0,
+  "clear": 6.0,
+  "ease": 6.0
+ },
+ "l107-4": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l108-1": {
+  "common": 7.33,
+  "clear": 7.67,
+  "ease": 7.43
+ },
+ "l108-2": {
+  "common": 6.67,
+  "clear": 8.67,
+  "ease": 7.27
+ },
+ "l108-3": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l108-4": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l109-1": {
+  "common": 7.67,
+  "clear": 8.0,
+  "ease": 7.77
+ },
+ "l109-2": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l109-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l109-4": {
+  "common": 7.33,
+  "clear": 7.67,
+  "ease": 7.43
+ },
+ "l110-1": {
+  "common": 8.33,
+  "clear": 8.67,
+  "ease": 8.43
+ },
+ "l110-2": {
+  "common": 7.33,
+  "clear": 9.0,
+  "ease": 7.83
+ },
+ "l110-3": {
+  "common": 7.67,
+  "clear": 8.0,
+  "ease": 7.77
+ },
+ "l110-4": {
+  "common": 6.67,
+  "clear": 8.67,
+  "ease": 7.27
+ },
+ "l111-1": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l111-2": {
+  "common": 7.0,
+  "clear": 7.0,
+  "ease": 7.0
+ },
+ "l111-3": {
+  "common": 5.33,
+  "clear": 5.67,
+  "ease": 5.43
+ },
+ "l111-4": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l112-1": {
+  "common": 4.67,
+  "clear": 5.33,
+  "ease": 4.87
+ },
+ "l112-2": {
+  "common": 6.0,
+  "clear": 6.33,
+  "ease": 6.1
+ },
+ "l112-3": {
+  "common": 6.67,
+  "clear": 7.0,
+  "ease": 6.77
+ },
+ "l112-4": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l113-1": {
+  "common": 6.67,
+  "clear": 8.33,
+  "ease": 7.17
+ },
+ "l113-2": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l113-3": {
+  "common": 7.33,
+  "clear": 10.0,
+  "ease": 8.13
+ },
+ "l113-4": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l114-1": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l114-2": {
+  "common": 3.67,
+  "clear": 6.67,
+  "ease": 4.57
+ },
+ "l114-3": {
+  "common": 7.67,
+  "clear": 9.0,
+  "ease": 8.07
+ },
+ "l114-4": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l115-1": {
+  "common": 4.67,
+  "clear": 9.33,
+  "ease": 6.07
+ },
+ "l115-2": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l115-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l115-4": {
+  "common": 6.33,
+  "clear": 5.33,
+  "ease": 6.03
+ },
+ "l116-1": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l116-2": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l116-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l116-4": {
+  "common": 7.0,
+  "clear": 6.67,
+  "ease": 6.9
+ },
+ "l117-1": {
+  "common": 5.33,
+  "clear": 7.0,
+  "ease": 5.83
+ },
+ "l117-2": {
+  "common": 7.0,
+  "clear": 8.33,
+  "ease": 7.4
+ },
+ "l117-3": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l117-4": {
+  "common": 7.0,
+  "clear": 7.0,
+  "ease": 7.0
+ },
+ "l118-1": {
+  "common": 3.67,
+  "clear": 7.0,
+  "ease": 4.67
+ },
+ "l118-2": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l118-3": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l118-4": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l119-1": {
+  "common": 7.33,
+  "clear": 7.0,
+  "ease": 7.23
+ },
+ "l119-2": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l119-3": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l119-4": {
+  "common": 7.67,
+  "clear": 8.33,
+  "ease": 7.87
+ },
+ "l120-1": {
+  "common": 3.67,
+  "clear": 6.0,
+  "ease": 4.37
+ },
+ "l120-2": {
+  "common": 7.33,
+  "clear": 9.33,
+  "ease": 7.93
+ },
+ "l120-3": {
+  "common": 6.0,
+  "clear": 8.67,
+  "ease": 6.8
+ },
+ "l120-4": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l121-1": {
+  "common": 5.33,
+  "clear": 7.0,
+  "ease": 5.83
+ },
+ "l121-2": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l121-3": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l121-4": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l122-1": {
+  "common": 7.33,
+  "clear": 7.67,
+  "ease": 7.43
+ },
+ "l122-2": {
+  "common": 6.0,
+  "clear": 6.33,
+  "ease": 6.1
+ },
+ "l122-3": {
+  "common": 8.0,
+  "clear": 7.33,
+  "ease": 7.8
+ },
+ "l122-4": {
+  "common": 5.67,
+  "clear": 7.0,
+  "ease": 6.07
+ },
+ "l123-1": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l123-2": {
+  "common": 4.33,
+  "clear": 6.33,
+  "ease": 4.93
+ },
+ "l123-3": {
+  "common": 6.0,
+  "clear": 5.67,
+  "ease": 5.9
+ },
+ "l123-4": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l124-1": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l124-2": {
+  "common": 3.33,
+  "clear": 5.0,
+  "ease": 3.83
+ },
+ "l124-3": {
+  "common": 6.0,
+  "clear": 6.33,
+  "ease": 6.1
+ },
+ "l124-4": {
+  "common": 6.67,
+  "clear": 8.67,
+  "ease": 7.27
+ },
+ "l125-1": {
+  "common": 6.33,
+  "clear": 6.33,
+  "ease": 6.33
+ },
+ "l125-2": {
+  "common": 8.0,
+  "clear": 9.33,
+  "ease": 8.4
+ },
+ "l125-3": {
+  "common": 4.33,
+  "clear": 6.0,
+  "ease": 4.83
+ },
+ "l125-4": {
+  "common": 5.0,
+  "clear": 7.67,
+  "ease": 5.8
+ },
+ "l126-1": {
+  "common": 5.0,
+  "clear": 6.0,
+  "ease": 5.3
+ },
+ "l126-2": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l126-3": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l126-4": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l127-1": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l127-2": {
+  "common": 7.0,
+  "clear": 8.67,
+  "ease": 7.5
+ },
+ "l127-3": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l127-4": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l128-1": {
+  "common": 5.67,
+  "clear": 9.33,
+  "ease": 6.77
+ },
+ "l128-2": {
+  "common": 3.67,
+  "clear": 5.67,
+  "ease": 4.27
+ },
+ "l128-3": {
+  "common": 8.33,
+  "clear": 8.67,
+  "ease": 8.43
+ },
+ "l128-4": {
+  "common": 4.67,
+  "clear": 5.0,
+  "ease": 4.77
+ },
+ "l129-1": {
+  "common": 6.0,
+  "clear": 8.67,
+  "ease": 6.8
+ },
+ "l129-2": {
+  "common": 7.67,
+  "clear": 9.0,
+  "ease": 8.07
+ },
+ "l129-3": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l129-4": {
+  "common": 6.67,
+  "clear": 8.67,
+  "ease": 7.27
+ },
+ "l130-1": {
+  "common": 6.0,
+  "clear": 6.0,
+  "ease": 6.0
+ },
+ "l130-2": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l130-3": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l130-4": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l131-1": {
+  "common": 7.0,
+  "clear": 9.0,
+  "ease": 7.6
+ },
+ "l131-2": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l131-3": {
+  "common": 7.33,
+  "clear": 9.33,
+  "ease": 7.93
+ },
+ "l131-4": {
+  "common": 6.0,
+  "clear": 9.0,
+  "ease": 6.9
+ },
+ "l132-1": {
+  "common": 4.0,
+  "clear": 5.33,
+  "ease": 4.4
+ },
+ "l132-2": {
+  "common": 7.67,
+  "clear": 6.67,
+  "ease": 7.37
+ },
+ "l132-3": {
+  "common": 7.33,
+  "clear": 7.67,
+  "ease": 7.43
+ },
+ "l132-4": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l133-1": {
+  "common": 7.67,
+  "clear": 9.0,
+  "ease": 8.07
+ },
+ "l133-2": {
+  "common": 8.67,
+  "clear": 9.0,
+  "ease": 8.77
+ },
+ "l133-3": {
+  "common": 5.67,
+  "clear": 5.67,
+  "ease": 5.67
+ },
+ "l133-4": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l134-1": {
+  "common": 3.67,
+  "clear": 5.67,
+  "ease": 4.27
+ },
+ "l134-2": {
+  "common": 3.67,
+  "clear": 5.33,
+  "ease": 4.17
+ },
+ "l134-3": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l134-4": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l135-1": {
+  "common": 5.33,
+  "clear": 5.67,
+  "ease": 5.43
+ },
+ "l135-2": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l135-3": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l135-4": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l136-1": {
+  "common": 4.67,
+  "clear": 6.0,
+  "ease": 5.07
+ },
+ "l136-2": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l136-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l136-4": {
+  "common": 7.67,
+  "clear": 7.67,
+  "ease": 7.67
+ },
+ "l137-1": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l137-2": {
+  "common": 3.33,
+  "clear": 4.0,
+  "ease": 3.53
+ },
+ "l137-3": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l137-4": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l138-1": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l138-2": {
+  "common": 6.33,
+  "clear": 6.0,
+  "ease": 6.23
+ },
+ "l138-3": {
+  "common": 3.0,
+  "clear": 4.67,
+  "ease": 3.5
+ },
+ "l138-4": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l139-1": {
+  "common": 4.67,
+  "clear": 6.0,
+  "ease": 5.07
+ },
+ "l139-2": {
+  "common": 7.67,
+  "clear": 9.33,
+  "ease": 8.17
+ },
+ "l139-3": {
+  "common": 9.0,
+  "clear": 10.0,
+  "ease": 9.3
+ },
+ "l139-4": {
+  "common": 7.33,
+  "clear": 7.67,
+  "ease": 7.43
+ },
+ "l140-1": {
+  "common": 6.33,
+  "clear": 9.0,
+  "ease": 7.13
+ },
+ "l140-2": {
+  "common": 3.33,
+  "clear": 8.33,
+  "ease": 4.83
+ },
+ "l140-3": {
+  "common": 9.0,
+  "clear": 10.0,
+  "ease": 9.3
+ },
+ "l140-4": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l141-1": {
+  "common": 8.0,
+  "clear": 8.67,
+  "ease": 8.2
+ },
+ "l141-2": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l141-3": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l141-4": {
+  "common": 7.33,
+  "clear": 7.67,
+  "ease": 7.43
+ },
+ "l142-2": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l142-3": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l142-4": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l143-1": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l143-2": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l143-3": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l143-4": {
+  "common": 7.33,
+  "clear": 6.67,
+  "ease": 7.13
+ },
+ "l144-1": {
+  "common": 4.33,
+  "clear": 6.33,
+  "ease": 4.93
+ },
+ "l144-2": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l144-3": {
+  "common": 6.0,
+  "clear": 8.33,
+  "ease": 6.7
+ },
+ "l144-4": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l145-1": {
+  "common": 5.33,
+  "clear": 8.33,
+  "ease": 6.23
+ },
+ "l145-2": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l145-3": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l145-4": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l146-1": {
+  "common": 4.0,
+  "clear": 5.33,
+  "ease": 4.4
+ },
+ "l146-2": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l146-3": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l146-4": {
+  "common": 3.33,
+  "clear": 5.33,
+  "ease": 3.93
+ },
+ "l147-1": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l147-2": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l147-3": {
+  "common": 5.5,
+  "clear": 6.5,
+  "ease": 5.8
+ },
+ "l147-4": {
+  "common": 3.33,
+  "clear": 7.33,
+  "ease": 4.53
+ },
+ "l148-1": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l148-2": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l148-3": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l148-4": {
+  "common": 2.0,
+  "clear": 3.0,
+  "ease": 2.3
+ },
+ "l149-1": {
+  "common": 4.67,
+  "clear": 7.0,
+  "ease": 5.37
+ },
+ "l149-2": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l149-3": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l149-4": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l150-1": {
+  "common": 7.67,
+  "clear": 8.67,
+  "ease": 7.97
+ },
+ "l150-2": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l150-3": {
+  "common": 3.67,
+  "clear": 5.67,
+  "ease": 4.27
+ },
+ "l150-4": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l151-1": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l151-2": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l151-3": {
+  "common": 6.0,
+  "clear": 9.0,
+  "ease": 6.9
+ },
+ "l151-4": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l152-1": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l152-2": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l152-3": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l152-4": {
+  "common": 4.33,
+  "clear": 7.33,
+  "ease": 5.23
+ },
+ "l153-1": {
+  "common": 3.33,
+  "clear": 4.33,
+  "ease": 3.63
+ },
+ "l153-2": {
+  "common": 4.67,
+  "clear": 6.0,
+  "ease": 5.07
+ },
+ "l153-3": {
+  "common": 5.33,
+  "clear": 7.67,
+  "ease": 6.03
+ },
+ "l153-4": {
+  "common": 5.67,
+  "clear": 5.67,
+  "ease": 5.67
+ },
+ "l154-1": {
+  "common": 5.33,
+  "clear": 8.0,
+  "ease": 6.13
+ },
+ "l154-2": {
+  "common": 3.33,
+  "clear": 6.33,
+  "ease": 4.23
+ },
+ "l154-3": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l154-4": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l155-1": {
+  "common": 2.67,
+  "clear": 6.0,
+  "ease": 3.67
+ },
+ "l155-2": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l155-3": {
+  "common": 6.67,
+  "clear": 9.0,
+  "ease": 7.37
+ },
+ "l155-4": {
+  "common": 2.67,
+  "clear": 4.67,
+  "ease": 3.27
+ },
+ "l156-1": {
+  "common": 5.0,
+  "clear": 7.67,
+  "ease": 5.8
+ },
+ "l156-2": {
+  "common": 3.67,
+  "clear": 6.33,
+  "ease": 4.47
+ },
+ "l156-3": {
+  "common": 6.0,
+  "clear": 8.67,
+  "ease": 6.8
+ },
+ "l156-4": {
+  "common": 5.5,
+  "clear": 6.5,
+  "ease": 5.8
+ },
+ "l157-1": {
+  "common": 3.0,
+  "clear": 6.0,
+  "ease": 3.9
+ },
+ "l157-2": {
+  "common": 3.0,
+  "clear": 4.67,
+  "ease": 3.5
+ },
+ "l157-3": {
+  "common": 3.0,
+  "clear": 4.67,
+  "ease": 3.5
+ },
+ "l157-4": {
+  "common": 4.33,
+  "clear": 3.0,
+  "ease": 3.93
+ },
+ "l158-1": {
+  "common": 4.33,
+  "clear": 4.33,
+  "ease": 4.33
+ },
+ "l158-2": {
+  "common": 4.33,
+  "clear": 6.0,
+  "ease": 4.83
+ },
+ "l158-4": {
+  "common": 5.0,
+  "clear": 5.67,
+  "ease": 5.2
+ },
+ "l159-1": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l159-2": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l159-3": {
+  "common": 5.67,
+  "clear": 7.0,
+  "ease": 6.07
+ },
+ "l160-1": {
+  "common": 5.33,
+  "clear": 7.0,
+  "ease": 5.83
+ },
+ "l160-2": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l160-3": {
+  "common": 4.0,
+  "clear": 6.0,
+  "ease": 4.6
+ },
+ "l160-4": {
+  "common": 4.67,
+  "clear": 6.0,
+  "ease": 5.07
+ },
+ "l161-1": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l161-2": {
+  "common": 8.0,
+  "clear": 7.67,
+  "ease": 7.9
+ },
+ "l161-3": {
+  "common": 5.67,
+  "clear": 8.33,
+  "ease": 6.47
+ },
+ "l161-4": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l162-1": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l162-2": {
+  "common": 7.67,
+  "clear": 8.0,
+  "ease": 7.77
+ },
+ "l162-3": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l162-4": {
+  "common": 8.0,
+  "clear": 8.0,
+  "ease": 8.0
+ },
+ "l163-1": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l163-2": {
+  "common": 3.33,
+  "clear": 9.0,
+  "ease": 5.03
+ },
+ "l163-3": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l163-4": {
+  "common": 6.67,
+  "clear": 8.33,
+  "ease": 7.17
+ },
+ "l164-1": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l164-2": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l164-3": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l165-1": {
+  "common": 7.0,
+  "clear": 7.33,
+  "ease": 7.1
+ },
+ "l165-2": {
+  "common": 7.5,
+  "clear": 7.5,
+  "ease": 7.5
+ },
+ "l165-3": {
+  "common": 4.0,
+  "clear": 6.33,
+  "ease": 4.7
+ },
+ "l165-4": {
+  "common": 2.67,
+  "clear": 3.33,
+  "ease": 2.87
+ },
+ "l166-1": {
+  "common": 4.67,
+  "clear": 7.67,
+  "ease": 5.57
+ },
+ "l166-2": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l166-3": {
+  "common": 4.0,
+  "clear": 7.67,
+  "ease": 5.1
+ },
+ "l166-4": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l167-1": {
+  "common": 7.33,
+  "clear": 7.67,
+  "ease": 7.43
+ },
+ "l167-2": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l167-3": {
+  "common": 5.67,
+  "clear": 7.67,
+  "ease": 6.27
+ },
+ "l167-4": {
+  "common": 8.0,
+  "clear": 7.67,
+  "ease": 7.9
+ },
+ "l168-1": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l168-2": {
+  "common": 5.33,
+  "clear": 7.67,
+  "ease": 6.03
+ },
+ "l168-3": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l168-4": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l169-1": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l169-2": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l169-3": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l169-4": {
+  "common": 5.0,
+  "clear": 7.5,
+  "ease": 5.75
+ },
+ "l170-1": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l170-2": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l170-3": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l170-4": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l171-1": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l171-2": {
+  "common": 5.67,
+  "clear": 6.33,
+  "ease": 5.87
+ },
+ "l171-3": {
+  "common": 4.0,
+  "clear": 6.67,
+  "ease": 4.8
+ },
+ "l171-4": {
+  "common": 3.33,
+  "clear": 4.33,
+  "ease": 3.63
+ },
+ "l172-1": {
+  "common": 3.0,
+  "clear": 4.67,
+  "ease": 3.5
+ },
+ "l172-2": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l172-3": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l172-4": {
+  "common": 5.33,
+  "clear": 9.0,
+  "ease": 6.43
+ },
+ "l173-1": {
+  "common": 2.67,
+  "clear": 5.0,
+  "ease": 3.37
+ },
+ "l173-2": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l173-3": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l173-4": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l174-1": {
+  "common": 5.33,
+  "clear": 9.0,
+  "ease": 6.43
+ },
+ "l174-2": {
+  "common": 3.0,
+  "clear": 8.33,
+  "ease": 4.6
+ },
+ "l174-3": {
+  "common": 5.0,
+  "clear": 8.0,
+  "ease": 5.9
+ },
+ "l174-4": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l175-1": {
+  "common": 5.67,
+  "clear": 7.67,
+  "ease": 6.27
+ },
+ "l175-2": {
+  "common": 7.0,
+  "clear": 9.0,
+  "ease": 7.6
+ },
+ "l175-3": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l175-4": {
+  "common": 2.33,
+  "clear": 4.67,
+  "ease": 3.03
+ },
+ "l176-1": {
+  "common": 5.33,
+  "clear": 7.0,
+  "ease": 5.83
+ },
+ "l176-2": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l176-3": {
+  "common": 3.67,
+  "clear": 5.0,
+  "ease": 4.07
+ },
+ "l176-4": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l177-1": {
+  "common": 5.33,
+  "clear": 8.0,
+  "ease": 6.13
+ },
+ "l177-2": {
+  "common": 5.0,
+  "clear": 7.33,
+  "ease": 5.7
+ },
+ "l177-3": {
+  "common": 4.33,
+  "clear": 5.0,
+  "ease": 4.53
+ },
+ "l177-4": {
+  "common": 5.0,
+  "clear": 8.67,
+  "ease": 6.1
+ },
+ "l178-1": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l178-2": {
+  "common": 3.67,
+  "clear": 5.0,
+  "ease": 4.07
+ },
+ "l178-3": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l178-4": {
+  "common": 3.33,
+  "clear": 5.33,
+  "ease": 3.93
+ },
+ "l179-1": {
+  "common": 2.33,
+  "clear": 4.67,
+  "ease": 3.03
+ },
+ "l179-2": {
+  "common": 4.67,
+  "clear": 8.0,
+  "ease": 5.67
+ },
+ "l179-3": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l179-4": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l180-1": {
+  "common": 7.67,
+  "clear": 8.33,
+  "ease": 7.87
+ },
+ "l180-2": {
+  "common": 7.67,
+  "clear": 8.0,
+  "ease": 7.77
+ },
+ "l180-3": {
+  "common": 4.33,
+  "clear": 6.33,
+  "ease": 4.93
+ },
+ "l180-4": {
+  "common": 7.33,
+  "clear": 7.0,
+  "ease": 7.23
+ },
+ "l181-1": {
+  "common": 8.67,
+  "clear": 9.67,
+  "ease": 8.97
+ },
+ "l181-2": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l181-3": {
+  "common": 7.0,
+  "clear": 8.5,
+  "ease": 7.45
+ },
+ "l181-4": {
+  "common": 8.0,
+  "clear": 8.67,
+  "ease": 8.2
+ },
+ "l182-1": {
+  "common": 6.5,
+  "clear": 8.0,
+  "ease": 6.95
+ },
+ "l182-2": {
+  "common": 7.33,
+  "clear": 9.0,
+  "ease": 7.83
+ },
+ "l182-3": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l182-4": {
+  "common": 4.0,
+  "clear": 8.33,
+  "ease": 5.3
+ },
+ "l183-1": {
+  "common": 4.0,
+  "clear": 6.0,
+  "ease": 4.6
+ },
+ "l183-2": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l183-3": {
+  "common": 5.67,
+  "clear": 8.67,
+  "ease": 6.57
+ },
+ "l183-4": {
+  "common": 7.67,
+  "clear": 7.67,
+  "ease": 7.67
+ },
+ "l184-1": {
+  "common": 4.5,
+  "clear": 6.5,
+  "ease": 5.1
+ },
+ "l184-2": {
+  "common": 3.67,
+  "clear": 5.0,
+  "ease": 4.07
+ },
+ "l184-3": {
+  "common": 3.67,
+  "clear": 5.0,
+  "ease": 4.07
+ },
+ "l184-4": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l185-1": {
+  "common": 4.33,
+  "clear": 5.0,
+  "ease": 4.53
+ },
+ "l185-2": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l185-3": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l185-4": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l186-1": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l186-2": {
+  "common": 3.67,
+  "clear": 5.0,
+  "ease": 4.07
+ },
+ "l186-4": {
+  "common": 3.0,
+  "clear": 4.33,
+  "ease": 3.4
+ },
+ "l187-1": {
+  "common": 8.0,
+  "clear": 9.33,
+  "ease": 8.4
+ },
+ "l187-2": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l187-3": {
+  "common": 5.33,
+  "clear": 5.67,
+  "ease": 5.43
+ },
+ "l187-4": {
+  "common": 5.0,
+  "clear": 6.0,
+  "ease": 5.3
+ },
+ "l188-1": {
+  "common": 8.0,
+  "clear": 9.33,
+  "ease": 8.4
+ },
+ "l188-2": {
+  "common": 6.67,
+  "clear": 8.33,
+  "ease": 7.17
+ },
+ "l188-3": {
+  "common": 5.0,
+  "clear": 6.0,
+  "ease": 5.3
+ },
+ "l188-4": {
+  "common": 4.5,
+  "clear": 7.0,
+  "ease": 5.25
+ },
+ "l189-1": {
+  "common": 3.67,
+  "clear": 5.0,
+  "ease": 4.07
+ },
+ "l189-2": {
+  "common": 6.67,
+  "clear": 8.33,
+  "ease": 7.17
+ },
+ "l189-3": {
+  "common": 4.67,
+  "clear": 5.33,
+  "ease": 4.87
+ },
+ "l189-4": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l190-1": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l190-2": {
+  "common": 4.33,
+  "clear": 7.67,
+  "ease": 5.33
+ },
+ "l190-3": {
+  "common": 4.67,
+  "clear": 7.33,
+  "ease": 5.47
+ },
+ "l190-4": {
+  "common": 4.33,
+  "clear": 7.33,
+  "ease": 5.23
+ },
+ "l191-1": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l191-2": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l191-3": {
+  "common": 5.0,
+  "clear": 4.33,
+  "ease": 4.8
+ },
+ "l191-4": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l192-1": {
+  "common": 2.67,
+  "clear": 3.67,
+  "ease": 2.97
+ },
+ "l192-2": {
+  "common": 3.0,
+  "clear": 6.0,
+  "ease": 3.9
+ },
+ "l192-3": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l192-4": {
+  "common": 8.33,
+  "clear": 9.0,
+  "ease": 8.53
+ },
+ "l193-1": {
+  "common": 6.67,
+  "clear": 7.0,
+  "ease": 6.77
+ },
+ "l193-2": {
+  "common": 3.0,
+  "clear": 5.33,
+  "ease": 3.7
+ },
+ "l193-3": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l193-4": {
+  "common": 6.33,
+  "clear": 6.67,
+  "ease": 6.43
+ },
+ "l194-1": {
+  "common": 5.67,
+  "clear": 6.0,
+  "ease": 5.77
+ },
+ "l194-2": {
+  "common": 5.33,
+  "clear": 6.0,
+  "ease": 5.53
+ },
+ "l194-3": {
+  "common": 5.67,
+  "clear": 5.67,
+  "ease": 5.67
+ },
+ "l194-4": {
+  "common": 1.33,
+  "clear": 10.0,
+  "ease": 3.93
+ },
+ "l195-1": {
+  "common": 8.67,
+  "clear": 9.33,
+  "ease": 8.87
+ },
+ "l195-2": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l195-3": {
+  "common": 8.33,
+  "clear": 9.33,
+  "ease": 8.63
+ },
+ "l195-4": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l196-1": {
+  "common": 4.33,
+  "clear": 5.0,
+  "ease": 4.53
+ },
+ "l196-2": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l196-3": {
+  "common": 3.67,
+  "clear": 5.33,
+  "ease": 4.17
+ },
+ "l196-4": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l197-1": {
+  "common": 4.67,
+  "clear": 7.0,
+  "ease": 5.37
+ },
+ "l197-3": {
+  "common": 3.67,
+  "clear": 5.33,
+  "ease": 4.17
+ },
+ "l197-4": {
+  "common": 4.67,
+  "clear": 5.67,
+  "ease": 4.97
+ },
+ "l198-1": {
+  "common": 9.0,
+  "clear": 9.0,
+  "ease": 9.0
+ },
+ "l198-2": {
+  "common": 6.33,
+  "clear": 6.67,
+  "ease": 6.43
+ },
+ "l198-3": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l198-4": {
+  "common": 6.67,
+  "clear": 9.0,
+  "ease": 7.37
+ },
+ "l199-1": {
+  "common": 8.0,
+  "clear": 8.33,
+  "ease": 8.1
+ },
+ "l199-2": {
+  "common": 4.33,
+  "clear": 6.67,
+  "ease": 5.03
+ },
+ "l199-3": {
+  "common": 6.33,
+  "clear": 9.33,
+  "ease": 7.23
+ },
+ "l199-4": {
+  "common": 8.33,
+  "clear": 9.0,
+  "ease": 8.53
+ },
+ "l200-1": {
+  "common": 8.33,
+  "clear": 9.0,
+  "ease": 8.53
+ },
+ "l200-2": {
+  "common": 7.67,
+  "clear": 7.0,
+  "ease": 7.47
+ },
+ "l200-3": {
+  "common": 6.67,
+  "clear": 7.0,
+  "ease": 6.77
+ },
+ "l200-4": {
+  "common": 8.0,
+  "clear": 8.0,
+  "ease": 8.0
+ },
+ "l201-1": {
+  "common": 6.67,
+  "clear": 6.0,
+  "ease": 6.47
+ },
+ "l201-2": {
+  "common": 7.67,
+  "clear": 8.67,
+  "ease": 7.97
+ },
+ "l201-3": {
+  "common": 5.67,
+  "clear": 8.0,
+  "ease": 6.37
+ },
+ "l201-4": {
+  "common": 7.0,
+  "clear": 9.33,
+  "ease": 7.7
+ },
+ "l202-1": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l202-2": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l202-3": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l202-4": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l203-1": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l203-2": {
+  "common": 4.33,
+  "clear": 7.0,
+  "ease": 5.13
+ },
+ "l203-3": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l203-4": {
+  "common": 5.33,
+  "clear": 7.67,
+  "ease": 6.03
+ },
+ "l204-1": {
+  "common": 8.0,
+  "clear": 7.67,
+  "ease": 7.9
+ },
+ "l204-2": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l204-3": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l205-1": {
+  "common": 5.5,
+  "clear": 6.0,
+  "ease": 5.65
+ },
+ "l205-2": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l205-3": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l205-4": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l206-1": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l206-2": {
+  "common": 3.33,
+  "clear": 5.0,
+  "ease": 3.83
+ },
+ "l206-3": {
+  "common": 5.67,
+  "clear": 8.33,
+  "ease": 6.47
+ },
+ "l206-4": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l207-1": {
+  "common": 7.0,
+  "clear": 7.67,
+  "ease": 7.2
+ },
+ "l207-2": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l207-3": {
+  "common": 5.0,
+  "clear": 8.0,
+  "ease": 5.9
+ },
+ "l207-4": {
+  "common": 8.0,
+  "clear": 8.5,
+  "ease": 8.15
+ },
+ "l208-1": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l208-2": {
+  "common": 3.33,
+  "clear": 5.0,
+  "ease": 3.83
+ },
+ "l208-3": {
+  "common": 8.33,
+  "clear": 9.0,
+  "ease": 8.53
+ },
+ "l208-4": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l209-1": {
+  "common": 3.0,
+  "clear": 4.0,
+  "ease": 3.3
+ },
+ "l209-2": {
+  "common": 4.33,
+  "clear": 4.67,
+  "ease": 4.43
+ },
+ "l209-3": {
+  "common": 8.0,
+  "clear": 9.0,
+  "ease": 8.3
+ },
+ "l209-4": {
+  "common": 4.33,
+  "clear": 5.67,
+  "ease": 4.73
+ },
+ "l210-1": {
+  "common": 5.67,
+  "clear": 8.33,
+  "ease": 6.47
+ },
+ "l210-2": {
+  "common": 5.33,
+  "clear": 7.0,
+  "ease": 5.83
+ },
+ "l210-3": {
+  "common": 7.0,
+  "clear": 8.67,
+  "ease": 7.5
+ },
+ "l210-4": {
+  "common": 5.33,
+  "clear": 9.0,
+  "ease": 6.43
+ },
+ "l211-1": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l211-2": {
+  "common": 5.33,
+  "clear": 6.67,
+  "ease": 5.73
+ },
+ "l211-3": {
+  "common": 4.33,
+  "clear": 8.67,
+  "ease": 5.63
+ },
+ "l211-4": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l212-1": {
+  "common": 7.33,
+  "clear": 9.0,
+  "ease": 7.83
+ },
+ "l212-2": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l212-3": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l212-4": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l213-1": {
+  "common": 7.67,
+  "clear": 7.67,
+  "ease": 7.67
+ },
+ "l213-2": {
+  "common": 5.67,
+  "clear": 7.67,
+  "ease": 6.27
+ },
+ "l213-3": {
+  "common": 5.33,
+  "clear": 7.0,
+  "ease": 5.83
+ },
+ "l213-4": {
+  "common": 7.0,
+  "clear": 9.0,
+  "ease": 7.6
+ },
+ "l214-1": {
+  "common": 5.0,
+  "clear": 7.33,
+  "ease": 5.7
+ },
+ "l214-2": {
+  "common": 7.33,
+  "clear": 8.0,
+  "ease": 7.53
+ },
+ "l214-3": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l214-4": {
+  "common": 2.0,
+  "clear": 4.33,
+  "ease": 2.7
+ },
+ "l215-1": {
+  "common": 5.67,
+  "clear": 7.0,
+  "ease": 6.07
+ },
+ "l215-2": {
+  "common": 6.33,
+  "clear": 7.33,
+  "ease": 6.63
+ },
+ "l215-3": {
+  "common": 6.0,
+  "clear": 6.67,
+  "ease": 6.2
+ },
+ "l215-4": {
+  "common": 4.0,
+  "clear": 6.5,
+  "ease": 4.75
+ },
+ "l216-1": {
+  "common": 2.67,
+  "clear": 4.0,
+  "ease": 3.07
+ },
+ "l216-2": {
+  "common": 6.0,
+  "clear": 8.33,
+  "ease": 6.7
+ },
+ "l216-3": {
+  "common": 7.0,
+  "clear": 8.33,
+  "ease": 7.4
+ },
+ "l216-4": {
+  "common": 2.0,
+  "clear": 5.0,
+  "ease": 2.9
+ },
+ "l217-1": {
+  "common": 4.0,
+  "clear": 6.67,
+  "ease": 4.8
+ },
+ "l217-2": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l217-3": {
+  "common": 5.0,
+  "clear": 7.0,
+  "ease": 5.6
+ },
+ "l217-4": {
+  "common": 4.0,
+  "clear": 7.33,
+  "ease": 5.0
+ },
+ "l218-1": {
+  "common": 3.0,
+  "clear": 5.67,
+  "ease": 3.8
+ },
+ "l218-2": {
+  "common": 1.0,
+  "clear": 3.0,
+  "ease": 1.6
+ },
+ "l218-3": {
+  "common": 2.33,
+  "clear": 5.0,
+  "ease": 3.13
+ },
+ "l218-4": {
+  "common": 6.67,
+  "clear": 8.67,
+  "ease": 7.27
+ },
+ "l219-1": {
+  "common": 5.0,
+  "clear": 6.33,
+  "ease": 5.4
+ },
+ "l219-2": {
+  "common": 2.33,
+  "clear": 4.0,
+  "ease": 2.83
+ },
+ "l219-3": {
+  "common": 4.0,
+  "clear": 6.0,
+  "ease": 4.6
+ },
+ "l219-4": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l220-1": {
+  "common": 4.0,
+  "clear": 6.0,
+  "ease": 4.6
+ },
+ "l220-2": {
+  "common": 4.67,
+  "clear": 5.67,
+  "ease": 4.97
+ },
+ "l220-3": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l220-4": {
+  "common": 6.67,
+  "clear": 7.0,
+  "ease": 6.77
+ },
+ "l221-1": {
+  "common": 6.0,
+  "clear": 8.0,
+  "ease": 6.6
+ },
+ "l221-2": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l221-3": {
+  "common": 4.0,
+  "clear": 5.33,
+  "ease": 4.4
+ },
+ "l221-4": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l222-1": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l222-2": {
+  "common": 4.0,
+  "clear": 5.67,
+  "ease": 4.5
+ },
+ "l222-3": {
+  "common": 4.33,
+  "clear": 6.33,
+  "ease": 4.93
+ },
+ "l222-4": {
+  "common": 6.67,
+  "clear": 7.33,
+  "ease": 6.87
+ },
+ "l223-1": {
+  "common": 8.67,
+  "clear": 9.33,
+  "ease": 8.87
+ },
+ "l223-2": {
+  "common": 6.33,
+  "clear": 5.67,
+  "ease": 6.13
+ },
+ "l223-3": {
+  "common": 7.67,
+  "clear": 8.67,
+  "ease": 7.97
+ },
+ "l223-4": {
+  "common": 3.0,
+  "clear": 5.67,
+  "ease": 3.8
+ },
+ "l224-1": {
+  "common": 2.0,
+  "clear": 7.33,
+  "ease": 3.6
+ },
+ "l224-2": {
+  "common": 8.33,
+  "clear": 9.33,
+  "ease": 8.63
+ },
+ "l224-3": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l224-4": {
+  "common": 2.67,
+  "clear": 5.33,
+  "ease": 3.47
+ },
+ "l225-1": {
+  "common": 5.0,
+  "clear": 6.0,
+  "ease": 5.3
+ },
+ "l225-2": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l225-3": {
+  "common": 4.33,
+  "clear": 5.33,
+  "ease": 4.63
+ },
+ "l225-4": {
+  "common": 4.33,
+  "clear": 6.67,
+  "ease": 5.03
+ },
+ "l226-1": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l226-2": {
+  "common": 2.67,
+  "clear": 4.67,
+  "ease": 3.27
+ },
+ "l226-3": {
+  "common": 6.0,
+  "clear": 7.0,
+  "ease": 6.3
+ },
+ "l226-4": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l227-1": {
+  "common": 6.67,
+  "clear": 8.33,
+  "ease": 7.17
+ },
+ "l227-2": {
+  "common": 6.33,
+  "clear": 7.0,
+  "ease": 6.53
+ },
+ "l227-3": {
+  "common": 4.33,
+  "clear": 6.33,
+  "ease": 4.93
+ },
+ "l227-4": {
+  "common": 4.0,
+  "clear": 6.0,
+  "ease": 4.6
+ },
+ "l228-1": {
+  "common": 4.0,
+  "clear": 7.33,
+  "ease": 5.0
+ },
+ "l228-2": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "l228-3": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l228-4": {
+  "common": 7.67,
+  "clear": 9.0,
+  "ease": 8.07
+ },
+ "l229-1": {
+  "common": 3.33,
+  "clear": 8.0,
+  "ease": 4.73
+ },
+ "l229-2": {
+  "common": 5.33,
+  "clear": 7.67,
+  "ease": 6.03
+ },
+ "l229-3": {
+  "common": 4.0,
+  "clear": 7.67,
+  "ease": 5.1
+ },
+ "l229-4": {
+  "common": 6.67,
+  "clear": 8.33,
+  "ease": 7.17
+ },
+ "l230-1": {
+  "common": 6.0,
+  "clear": 7.67,
+  "ease": 6.5
+ },
+ "l230-2": {
+  "common": 6.67,
+  "clear": 7.67,
+  "ease": 6.97
+ },
+ "l230-3": {
+  "common": 2.67,
+  "clear": 5.33,
+  "ease": 3.47
+ },
+ "l230-4": {
+  "common": 5.0,
+  "clear": 9.0,
+  "ease": 6.2
+ },
+ "l231-1": {
+  "common": 4.0,
+  "clear": 7.67,
+  "ease": 5.1
+ },
+ "l231-2": {
+  "common": 4.33,
+  "clear": 6.33,
+  "ease": 4.93
+ },
+ "l231-3": {
+  "common": 4.0,
+  "clear": 5.33,
+  "ease": 4.4
+ },
+ "l231-4": {
+  "common": 2.33,
+  "clear": 4.33,
+  "ease": 2.93
+ },
+ "l232-1": {
+  "common": 4.33,
+  "clear": 6.67,
+  "ease": 5.03
+ },
+ "l232-2": {
+  "common": 2.33,
+  "clear": 4.0,
+  "ease": 2.83
+ },
+ "l232-3": {
+  "common": 6.67,
+  "clear": 8.0,
+  "ease": 7.07
+ },
+ "l232-4": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l233-1": {
+  "common": 3.67,
+  "clear": 5.0,
+  "ease": 4.07
+ },
+ "l233-2": {
+  "common": 4.0,
+  "clear": 5.67,
+  "ease": 4.5
+ },
+ "l233-3": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l233-4": {
+  "common": 5.0,
+  "clear": 5.67,
+  "ease": 5.2
+ },
+ "l234-1": {
+  "common": 9.0,
+  "clear": 9.67,
+  "ease": 9.2
+ },
+ "l234-2": {
+  "common": 4.33,
+  "clear": 5.0,
+  "ease": 4.53
+ },
+ "l234-3": {
+  "common": 4.33,
+  "clear": 5.67,
+  "ease": 4.73
+ },
+ "l234-4": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l235-1": {
+  "common": 3.67,
+  "clear": 6.33,
+  "ease": 4.47
+ },
+ "l235-2": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l235-3": {
+  "common": 5.67,
+  "clear": 6.33,
+  "ease": 5.87
+ },
+ "l235-4": {
+  "common": 3.0,
+  "clear": 4.0,
+  "ease": 3.3
+ },
+ "l236-1": {
+  "common": 4.67,
+  "clear": 5.67,
+  "ease": 4.97
+ },
+ "l236-2": {
+  "common": 4.5,
+  "clear": 6.0,
+  "ease": 4.95
+ },
+ "l236-3": {
+  "common": 5.33,
+  "clear": 7.33,
+  "ease": 5.93
+ },
+ "l236-4": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l237-1": {
+  "common": 5.67,
+  "clear": 7.67,
+  "ease": 6.27
+ },
+ "l237-2": {
+  "common": 2.67,
+  "clear": 4.67,
+  "ease": 3.27
+ },
+ "l237-3": {
+  "common": 2.0,
+  "clear": 5.33,
+  "ease": 3.0
+ },
+ "l237-4": {
+  "common": 4.0,
+  "clear": 4.67,
+  "ease": 4.2
+ },
+ "l238-1": {
+  "common": 4.67,
+  "clear": 8.0,
+  "ease": 5.67
+ },
+ "l238-2": {
+  "common": 3.33,
+  "clear": 4.67,
+  "ease": 3.73
+ },
+ "l238-3": {
+  "common": 2.67,
+  "clear": 6.33,
+  "ease": 3.77
+ },
+ "l238-4": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l239-1": {
+  "common": 3.67,
+  "clear": 5.67,
+  "ease": 4.27
+ },
+ "l239-2": {
+  "common": 6.33,
+  "clear": 8.33,
+  "ease": 6.93
+ },
+ "l239-3": {
+  "common": 4.67,
+  "clear": 6.0,
+  "ease": 5.07
+ },
+ "l239-4": {
+  "common": 6.0,
+  "clear": 7.33,
+  "ease": 6.4
+ },
+ "l240-1": {
+  "common": 4.0,
+  "clear": 6.67,
+  "ease": 4.8
+ },
+ "l240-2": {
+  "common": 2.0,
+  "clear": 4.67,
+  "ease": 2.8
+ },
+ "l240-3": {
+  "common": 7.33,
+  "clear": 8.33,
+  "ease": 7.63
+ },
+ "l240-4": {
+  "common": 5.0,
+  "clear": 7.33,
+  "ease": 5.7
+ },
+ "l241-1": {
+  "common": 4.0,
+  "clear": 4.67,
+  "ease": 4.2
+ },
+ "l241-2": {
+  "common": 8.33,
+  "clear": 8.33,
+  "ease": 8.33
+ },
+ "l241-3": {
+  "common": 5.33,
+  "clear": 7.67,
+  "ease": 6.03
+ },
+ "l241-4": {
+  "common": 6.5,
+  "clear": 8.5,
+  "ease": 7.1
+ },
+ "l242-1": {
+  "common": 2.67,
+  "clear": 5.0,
+  "ease": 3.37
+ },
+ "l242-2": {
+  "common": 5.0,
+  "clear": 7.33,
+  "ease": 5.7
+ },
+ "l242-3": {
+  "common": 4.67,
+  "clear": 7.0,
+  "ease": 5.37
+ },
+ "l242-4": {
+  "common": 4.67,
+  "clear": 6.67,
+  "ease": 5.27
+ },
+ "l243-1": {
+  "common": 4.67,
+  "clear": 8.67,
+  "ease": 5.87
+ },
+ "l243-2": {
+  "common": 5.0,
+  "clear": 7.67,
+  "ease": 5.8
+ },
+ "l243-3": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l243-4": {
+  "common": 8.67,
+  "clear": 9.0,
+  "ease": 8.77
+ },
+ "l244-1": {
+  "common": 8.67,
+  "clear": 9.67,
+  "ease": 8.97
+ },
+ "l244-2": {
+  "common": 6.33,
+  "clear": 8.0,
+  "ease": 6.83
+ },
+ "l244-3": {
+  "common": 3.33,
+  "clear": 8.33,
+  "ease": 4.83
+ },
+ "l244-4": {
+  "common": 5.67,
+  "clear": 8.33,
+  "ease": 6.47
+ },
+ "l245-1": {
+  "common": 3.67,
+  "clear": 6.0,
+  "ease": 4.37
+ },
+ "l245-2": {
+  "common": 4.0,
+  "clear": 5.67,
+  "ease": 4.5
+ },
+ "l245-3": {
+  "common": 7.67,
+  "clear": 9.33,
+  "ease": 8.17
+ },
+ "l245-4": {
+  "common": 3.0,
+  "clear": 5.67,
+  "ease": 3.8
+ },
+ "l246-1": {
+  "common": 2.33,
+  "clear": 6.67,
+  "ease": 3.63
+ },
+ "l246-2": {
+  "common": 2.33,
+  "clear": 6.0,
+  "ease": 3.43
+ },
+ "l246-3": {
+  "common": 1.33,
+  "clear": 4.33,
+  "ease": 2.23
+ },
+ "l246-4": {
+  "common": 6.0,
+  "clear": 8.33,
+  "ease": 6.7
+ },
+ "l247-1": {
+  "common": 4.67,
+  "clear": 6.33,
+  "ease": 5.17
+ },
+ "l247-2": {
+  "common": 7.0,
+  "clear": 8.0,
+  "ease": 7.3
+ },
+ "l247-3": {
+  "common": 5.0,
+  "clear": 6.67,
+  "ease": 5.5
+ },
+ "l247-4": {
+  "common": 2.0,
+  "clear": 4.33,
+  "ease": 2.7
+ },
+ "l248-1": {
+  "common": 5.0,
+  "clear": 7.5,
+  "ease": 5.75
+ },
+ "l248-2": {
+  "common": 5.67,
+  "clear": 7.33,
+  "ease": 6.17
+ },
+ "l248-3": {
+  "common": 7.33,
+  "clear": 8.67,
+  "ease": 7.73
+ },
+ "l248-4": {
+  "common": 4.0,
+  "clear": 5.67,
+  "ease": 4.5
+ },
+ "l249-1": {
+  "common": 5.67,
+  "clear": 6.67,
+  "ease": 5.97
+ },
+ "l249-2": {
+  "common": 5.33,
+  "clear": 6.33,
+  "ease": 5.63
+ },
+ "l249-3": {
+  "common": 8.33,
+  "clear": 10.0,
+  "ease": 8.83
+ },
+ "l249-4": {
+  "common": 2.33,
+  "clear": 5.0,
+  "ease": 3.13
+ },
+ "moi-1": {
+  "common": 5.0,
+  "clear": 6.0,
+  "ease": 5.3
+ },
+ "moi-2": {
+  "common": 7.0,
+  "clear": 8.33,
+  "ease": 7.4
+ },
+ "moi-3": {
+  "common": 8.0,
+  "clear": 6.67,
+  "ease": 7.6
+ },
+ "moi-4": {
+  "common": 8.33,
+  "clear": 7.67,
+  "ease": 8.13
+ },
+ "moi-5": {
+  "common": 8.0,
+  "clear": 7.33,
+  "ease": 7.8
+ },
+ "moi-6": {
+  "common": 8.0,
+  "clear": 7.0,
+  "ease": 7.7
+ },
+ "moi-7": {
+  "common": 6.33,
+  "clear": 7.67,
+  "ease": 6.73
+ },
+ "moi-8": {
+  "common": 9.0,
+  "clear": 10.0,
+  "ease": 9.3
+ },
+ "moi-9": {
+  "common": 6.0,
+  "clear": 6.33,
+  "ease": 6.1
+ },
+ "moi-10": {
+  "common": 7.0,
+  "clear": 7.0,
+  "ease": 7.0
+ }
+}

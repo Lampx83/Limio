@@ -71,5 +71,18 @@ class HarvestTest(unittest.TestCase):
         self.assertIn("l5-3", harvest(dump(), curly)[0])
 
 
+class PositionTest(unittest.TestCase):
+    def test_a_live_six_idiom_course_is_read_by_the_positions_of_the_current_syllabus(self):
+        d = dump()
+        for q in d["quizzes"][1]["questions"]:
+            q["extra"]["manifestKey"] = q["extra"]["manifestKey"].replace("l05-", "n005-")
+        ids = ["moi-1", "l9-2", "l40-4", "l7-1"]
+        items = [{"id": i, "i": n} for i, n in zip(ids, NAMES)]
+        blocks, missing = harvest(d, items, where={i: (5, k) for k, i in enumerate(ids, 1)})
+        self.assertEqual(missing, [])
+        self.assertEqual(blocks["moi-1"]["html"], "<p>section 1</p>")
+        self.assertEqual(blocks["l7-1"]["gap"]["key"], "n005-g4")
+
+
 if __name__ == "__main__":
     unittest.main()

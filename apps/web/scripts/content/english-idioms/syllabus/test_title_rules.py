@@ -1,7 +1,7 @@
 """Luật tên bài: python3 -m unittest test_title_rules"""
 import unittest
 
-from title_rules import title_case, title_ok
+from title_rules import apply_fixes, title_case, title_ok
 
 
 class TitleRulesTest(unittest.TestCase):
@@ -46,6 +46,21 @@ class TitleRulesTest(unittest.TestCase):
         self.assertEqual(title_case("Anger And Tears In Public"), "Anger and Tears in Public")
         self.assertEqual(title_case("Should we or shouldn't we"), "Should We or Shouldn't We")
         self.assertEqual(title_case("who to turn to"), "Who to Turn To")
+
+
+class FixesTest(unittest.TestCase):
+    LESSONS = [{"n": 1, "title": "Money Talks"}, {"n": 2, "title": "Gossip Teasing and Tolerance"}]
+
+    def test_hand_written_titles_replace_the_awkward_ones(self):
+        out = apply_fixes(self.LESSONS, {"2": "Gossip and Gentle Teasing"})
+        self.assertEqual([l["title"] for l in out], ["Money Talks", "Gossip and Gentle Teasing"])
+        self.assertEqual(self.LESSONS[1]["title"], "Gossip Teasing and Tolerance")
+
+    def test_a_fix_that_repeats_another_title_or_names_no_lesson_is_an_error(self):
+        with self.assertRaisesRegex(ValueError, "Money Talks"):
+            apply_fixes(self.LESSONS, {"2": "Money Talks"})
+        with self.assertRaisesRegex(ValueError, "9"):
+            apply_fixes(self.LESSONS, {"9": "Nowhere"})
 
 
 if __name__ == "__main__":

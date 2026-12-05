@@ -13,6 +13,7 @@ from vidgen import call
 
 WEB = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))        # apps/web
 APPLIED = os.path.join(HERE, "applied.json")
+REORDERED = 600   # khoá đã xếp lại bài dễ lên trước: phim mang số bài cũ (dưới 600) nay trỏ sang bài khác, không gắn nữa
 urlopen = urllib.request.urlopen
 
 
@@ -21,12 +22,12 @@ def names_of(lesson):
     return [f"rosie-bai{lesson:03d}{x}.mp4" for x in films] + [f"gioithieu-l{lesson:03d}en-01.mp4"]
 
 
-def choose(jobs, applied):
+def choose(jobs, applied, first=0):
     """{bài: bản ráp mới nhất đã đủ tệp mà chưa gắn}."""
     builds = {}
     for job in jobs:
         r = job.get("result") or {}
-        if job.get("file") and {"lesson", "fp", "name", "sha256"} <= set(r):
+        if job.get("file") and {"lesson", "fp", "name", "sha256"} <= set(r) and int(r["lesson"]) >= first:
             builds.setdefault((int(r["lesson"]), r["fp"]), {})[r["name"]] = job
     best = {}
     for (lesson, fp), found in builds.items():
@@ -86,7 +87,7 @@ def main():
         with open(APPLIED) as f: applied = json.load(f)
     jobs = call("GET", "/jobs?state=done&group=idiom-publish&limit=500").get("jobs", [])
     failed = 0
-    for lesson, build in choose(jobs, applied).items():
+    for lesson, build in choose(jobs, applied, first=REORDERED).items():
         try:
             folder = prepare(lesson, build)
             command = ["npx", "tsx", os.path.join(HERE, "apply-video.ts"), "--dir", folder, "--backup", os.path.join(HERE, "backups")]

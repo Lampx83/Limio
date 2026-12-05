@@ -331,17 +331,17 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 
 .fleuron.closing { margin: auto auto 0; }
 /* nguồn: mỗi mã một khối đứng giữa cột, quanh nó nhiều khoảng trắng (thầy, 05/12: mã sát nhau thì quét nhầm) */
-.sources { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16mm; }
-.sources h3 { margin: 0; padding-top: 3mm; border-top: 0.18mm solid var(--rule); text-align: center; font: italic 400 12.5pt var(--text); color: var(--teal); }
-.source { display: flex; flex-direction: column; align-items: center; gap: 3mm; margin-top: 5mm; text-align: center; color: inherit; text-decoration: none; }
-.source + .source { margin-top: 13mm; }
-.source .qr-code { display: block; width: 22mm; height: 22mm; }
-.online .source .qr-code { width: 20mm; }
+.sources { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22mm; row-gap: 7mm; align-content: start; }
+.source-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.sources h3 { align-self: stretch; margin: 0; padding-top: 2.2mm; border-top: 0.18mm solid var(--rule); text-align: center; font: italic 400 12pt var(--text); color: var(--teal); }
+.source { display: flex; flex-direction: column; align-items: center; gap: 2.2mm; margin-top: 3mm; text-align: center; color: inherit; text-decoration: none; }
+.source .qr-code { display: block; width: 21mm; height: 21mm; }
+.online .source .qr-code { width: 19mm; }
 .source-text { display: flex; flex-direction: column; gap: 0.6mm; align-items: center; min-width: 0; max-width: 100%; font: 600 8.4pt/1.3 var(--utility); }
 .source-text > span { font-weight: 400; font-size: 6.6pt; color: var(--soft); overflow-wrap: anywhere; }
 .online .source-text b { color: var(--teal); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.8mm; }
 .sources-page .body { gap: 3.2mm; }
-.the-end { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 2.6mm; text-align: center; }
+.the-end { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 2.6mm; text-align: center; }
 .the-end .headpiece { height: 50mm; }
 .the-end .end { font: 400 19pt var(--display); color: var(--teal); }
 .the-end p:last-child { font-style: italic; }

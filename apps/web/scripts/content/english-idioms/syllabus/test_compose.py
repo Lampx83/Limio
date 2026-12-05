@@ -1,14 +1,15 @@
 """Ghép đề cương 6 cụm thành chặng, bài và câu hỏi: python3 -m unittest test_compose"""
+import json
 import re
 import unittest
 
-from compose import compose, intro, new_block, reviewed, reviewed_lessons, reword
+from compose import books_intro, compose, intro, new_block, rebuild, reviewed, reviewed_lessons, reword
 
 
 def block(i):
     name = f"idiom {i}"
     return {"name": name, "meaning": f"meaning {i}",
-            "html": f'<figure><img src="/img/{i}.webp"></figure><p><strong>{name}</strong> — meaning {i}.</p><ul style="x"><li style="y">Example of {name}.</li><li>Two {i}.</li></ul>',
+            "html": f'<figure><img src="/img/{i}.webp"></figure><p><strong>{name}</strong> — meaning {i}.</p><p><strong>Example</strong></p><ul style="x"><li style="y">Example of {name}.</li><li>Two {i}.</li></ul>',
             "situation": {"key": "l01-s1", "type": "mcq", "prompt": f"Situation {i}", "explanation": f"Answer: “{name}” — meaning {i}.",
                           "options": [{"label": name, "isCorrect": True}, {"label": "old a", "isCorrect": False, "misconception": "confusable-idiom"}]},
             "check": {"key": "l01-t1", "type": "true_false", "prompt": f"Does it use {name}?", "explanation": "No.",
@@ -24,7 +25,7 @@ def course(n=11):
             blocks[i] = block(k * 10 + j)
         lessons.append({"n": k, "title": f"Title {k}", "idioms": [{"id": i, "i": blocks[i]["name"]} for i in ids]})
         text["lessons"][str(k)] = {"description": f"About {k}", "summary": ["first point", "second point"], "speak": "Say it.", "sample": "I say it."}
-    text["modules"] = {str(c): f"Part Name {c}" for c in range(1, n // 5 + 2)}
+    text["modules"] = {str(c): f"Name {c}" for c in range(1, n // 5 + 2)}
     return lessons, blocks, text
 
 
@@ -34,12 +35,14 @@ class ComposeTest(unittest.TestCase):
         self.out = compose(self.lessons, self.blocks, self.text)
         self.first = self.out["modules"][0]["lessons"][0]
 
-    def test_parts_of_five_lessons_each_with_a_review_and_the_last_takes_the_leftover(self):
+    def test_books_of_five_lessons_each_with_a_review_and_the_last_takes_the_leftover(self):
         titles = [[l["title"] for l in m["lessons"]] for m in self.out["modules"]]
         self.assertEqual(len(titles), 2)
-        self.assertEqual(titles[0], [f"Lesson {k} · Title {k}" for k in range(1, 6)] + ["Review 1"])
-        self.assertEqual(titles[1], [f"Lesson {k} · Title {k}" for k in range(6, 12)] + ["Review 2", "Mastery test · Lessons 1–11"])
-        self.assertEqual(self.out["modules"][0]["title"], "Part Name 1")
+        self.assertEqual(titles[0], [f"Lesson {k} · Title {k}" for k in range(1, 6)] + ["Book 1 review"])
+        self.assertEqual(titles[1], [f"Lesson {k} · Title {k}" for k in range(6, 12)] + ["Book 2 review", "Mastery test · Lessons 1–11"])
+        self.assertEqual(self.out["modules"][0]["title"], "Book 1: Name 1")
+        # «4 parts» trong mục tiêu bài là bốn phần của một bài, vẫn đúng; nhóm 5 bài thì phải gọi là book
+        self.assertNotRegex(json.dumps([self.out["modules"], self.out["course"]]), r"(?i)\b(earlier|every|weakest|this|each) parts?\b|\bPart \d")
         self.assertEqual(self.out["modules"][0]["description"], "Lessons 1–5 · 30 idioms.")
 
     def test_a_lesson_has_six_numbered_sections_guess_first_then_flashcards_and_speaking(self):
@@ -187,6 +190,89 @@ class IntroTest(unittest.TestCase):
     def test_the_introduction_is_updated_and_a_missing_passage_stops_the_run(self):
         with self.assertRaises(ValueError):
             intro("<p>nothing to change</p>")
+
+
+def live(lessons, blocks, text):
+    """Bản xuất giả của khoá đang chạy: dựng từ đề cương rồi đóng vai cơ sở dữ liệu."""
+    out = compose(lessons, blocks, text)
+    dump = {"misconceptions": [{"id": c, "code": c} for c in ("confusable-idiom", "idiom-misuse", "meaning-mixup")], "lessons": [], "quizzes": []}
+    for m, module in enumerate(out["modules"]):
+        for k, lesson in enumerate(module["lessons"]):
+            lid = f"L{m}.{k}"
+            items = [{"id": f"{lid}c{j}", "type": "richtext", "isHidden": False, "payload": {"html": h}} for j, h in enumerate(lesson["contents"]) if isinstance(h, str)]
+            dump["lessons"].append({"id": lid, "title": lesson["title"], "isHidden": False, "contentItems": items})
+            questions = []
+            for q in lesson["quiz"]["questions"]:
+                if q["type"] == "matching":
+                    options = [{"label": p[side], "isCorrect": False, "orderIndex": 2 * n + i, "extra": {"side": side, "pairKey": f"p{n}"}}
+                               for n, p in enumerate(q["pairs"]) for i, side in enumerate(("left", "right"))]
+                elif q["type"] == "fill_in":
+                    options = [{"label": a, "isCorrect": True, "orderIndex": n} for n, a in enumerate(q["answers"])]
+                else:
+                    options = [{"label": o["label"], "isCorrect": o["isCorrect"], "misconceptionId": o.get("misconception"), "orderIndex": n} for n, o in enumerate(q["options"])]
+                questions.append({"type": q["type"], "prompt": q["prompt"], "explanation": q["explanation"], "extra": {"manifestKey": q["key"]}, "options": options})
+            dump["quizzes"].append({"lessonId": lid, "isHidden": False, "questions": questions})
+    dump["lessons"].insert(0, {"id": "S", "title": "Start here · Welcome", "isHidden": False, "description": "Hello.",
+                               "contentItems": [{"id": "Sc", "type": "richtext", "isHidden": False, "payload": {"html": "<div><strong>About the sources</strong> x</div>" + BooksIntroTest.OLD}}]})
+    return dump
+
+
+class RebuildTest(unittest.TestCase):
+    def setUp(self):
+        self.lessons, self.blocks, self.text = course()
+        for lesson in self.lessons:
+            for i in lesson["idioms"]:
+                i["m"] = self.blocks[i["id"]]["meaning"]
+        self.dump = live(self.lessons, self.blocks, self.text)
+        ids = [i for l in self.lessons for i in l["idioms"]]
+        ids = ids[::-1]
+        self.new = [{"n": k + 1, "title": f"New {k + 1}", "idioms": ids[6 * k:6 * k + 6]} for k in range(11)]
+        self.pool = [{"id": i["id"], "i": i["i"], "m": i["m"]} for i in ids]
+        self.out = rebuild(self.dump, self.pool, self.lessons, self.new, self.text, tag="e")
+
+    def test_each_idiom_moves_with_its_pictures_into_the_new_lesson(self):
+        first = self.out["modules"][0]["lessons"][0]
+        self.assertEqual(first["title"], "Lesson 1 · New 1")
+        for idiom in self.new[0]["idioms"]:
+            self.assertIn(self.blocks[idiom["id"]]["html"].split("</figure>")[0], first["contents"][1])
+
+    def test_question_keys_are_new_so_the_import_cannot_be_mistaken_for_the_old_one(self):
+        keys = [q["key"] for m in self.out["modules"] for l in m["lessons"] for q in l["quiz"]["questions"]]
+        old = {q["extra"]["manifestKey"] for quiz in self.dump["quizzes"] for q in quiz["questions"]}
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertFalse(set(keys) & old)
+        self.assertEqual(keys[0], "e001-match")
+
+    def test_the_introduction_keeps_its_text_and_speaks_of_books(self):
+        self.assertEqual(self.out["intro"]["lessonId"], "S")
+        self.assertEqual(self.out["intro"]["html"], books_intro(self.out["intro"]["from"]))
+        self.assertEqual(self.out["intro"]["description"], "Hello.")
+
+    def test_each_idiom_gains_its_third_example_in_the_lesson(self):
+        third = {i["id"]: f"A third {i['i']} sentence." for i in self.pool}
+        out = rebuild(self.dump, self.pool, self.lessons, self.new, self.text, tag="e", third=third)
+        body = out["modules"][0]["lessons"][0]["contents"][1]
+        for idiom in self.new[0]["idioms"]:
+            self.assertIn(f"A third {idiom['i']} sentence.</li></ul>", body)
+
+    def test_an_idiom_that_cannot_be_found_in_the_live_course_stops_the_run(self):
+        with self.assertRaisesRegex(ValueError, "lạc"):
+            rebuild(self.dump, self.pool + [{"id": "lạc", "i": "x", "m": "y"}], self.lessons, self.new, self.text, tag="e")
+
+
+class BooksIntroTest(unittest.TestCase):
+    OLD = "<td>Each part</td><td>after every 10 parts (50 lessons)</td> each block of 10 parts takes; Review lessons mix in idioms from earlier parts for spaced practice"
+
+    def test_the_road_ahead_speaks_of_books_and_can_be_run_again(self):
+        new = books_intro(self.OLD)
+        self.assertNotRegex(new, r"\bparts?\b")
+        for phrase in ("Each book", "every 10 books", "block of 10 books", "earlier books"):
+            self.assertIn(phrase, new)
+        self.assertEqual(books_intro(new), new)
+
+    def test_an_introduction_that_lost_a_phrase_stops_the_rebuild(self):
+        with self.assertRaisesRegex(ValueError, "Each part"):
+            books_intro("<p>Something else.</p>")
 
 
 if __name__ == "__main__":

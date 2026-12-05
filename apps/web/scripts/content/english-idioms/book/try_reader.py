@@ -178,9 +178,9 @@ with sync_playwright() as p:
     to(42)
     links = page.evaluate("() => [...document.querySelectorAll('.side a.hot.tile')].map(a => [a.getAttribute('href'), a.target, a.getBoundingClientRect().width, a.getBoundingClientRect().height])")
     outside = [l for l in links if not l[0].startswith("https://limio.vn/")]
-    check(len(outside) == 7 and all(t == "_blank" and w > 60 and h > 30 for _, t, w, h in outside), f"trang nguồn: bảy đường dẫn bấm được, mở thẻ mới ({len(outside)})")
+    check(len(outside) == 6 and all(t == "_blank" and w > 60 and h > 30 for _, t, w, h in outside), f"trang nguồn: sáu đường dẫn bấm được, mở thẻ mới ({len(outside)})")
     sides = [page.locator(f"#{side} a.hot.tile").count() for side in ("left", "right")]
-    check(sides == [4, 3], f"nguồn chia hai trang đối nhau, không trang nào quá bốn mã ({sides})")
+    check(sides == [6, 0], f"sáu nguồn gọn một trang, trang đối diện khép sách ({sides})")
     page.screenshot(path=str(shots / "31-nguon.png"))
 
     to(39)
@@ -380,10 +380,10 @@ with sync_playwright() as p:
     check(page.locator("#reading textarea.pen").count() == 3 and page.locator("#reading textarea.pen").nth(2).input_value() == "Please lend an ear.", "đọc chữ lớn: ba ô gõ, cùng chữ với trang sách")
     page.screenshot(path=str(shots / "36-doc-go.png"))
     jump(42)
-    check(page.locator("#reading a.source").count() == 4, "đọc chữ lớn: bốn nguồn ở trang trái bấm được")
+    check(page.locator("#reading a.source").count() == 6, "đọc chữ lớn: sáu thành ngữ, mỗi cụm một link bấm được")
     page.screenshot(path=str(shots / "37-doc-nguon.png"))
     jump(43)
-    check(page.locator("#reading a.source").count() == 3, "đọc chữ lớn: ba nguồn ở trang phải bấm được")
+    check(page.locator("#reading a.source").count() == 0, "đọc chữ lớn: trang khép sách không có link nguồn")
     page.screenshot(path=str(shots / "37-doc-nguon-2.png"))
     jump(13)
     gap = page.evaluate("() => document.querySelector('#reading .qr .go').getBoundingClientRect().top - document.querySelector('#reading .qr-text').getBoundingClientRect().bottom")

@@ -15,6 +15,7 @@ from pathlib import Path
 
 from newtext_rules import idiom_problems, lesson_problems
 from parts import parts
+from third_rules import add_example
 
 HERE = Path(__file__).resolve().parent
 EXAM_EVERY = 50
@@ -106,7 +107,7 @@ def defined(check, block):
     return {**check, "explanation": re.sub(circular, lambda m: m[1] + block["meaning"].rstrip("."), check["explanation"])}
 
 
-def lesson_quiz(n, title, blocks):
+def lesson_quiz(n, title, blocks, tag="n"):
     names = [b["name"] for b in blocks]
     rng = random.Random(n)
 
@@ -114,12 +115,12 @@ def lesson_quiz(n, title, blocks):
         wrong = rng.sample([x for x in names if x != names[j]], 3)
         return {**question, "key": key, "options": choices(names[j], wrong, n + j, "confusable-idiom")}
 
-    questions = [matching(f"n{n:03d}-match", blocks)]
-    questions += [named(b["situation"], f"n{n:03d}-s{j + 1}", j) for j, b in enumerate(blocks)]
+    questions = [matching(f"{tag}{n:03d}-match", blocks)]
+    questions += [named(b["situation"], f"{tag}{n:03d}-s{j + 1}", j) for j, b in enumerate(blocks)]
     for j, b in enumerate(blocks):
         check = defined(b["check"], b)
-        questions.append(named(check, f"n{n:03d}-p{j + 1}", j) if check["type"] == "mcq" else {**check, "key": f"n{n:03d}-t{j + 1}"})
-    questions += [{**b["gap"], "key": f"n{n:03d}-g{j + 1}"} for j, b in enumerate(blocks)]
+        questions.append(named(check, f"{tag}{n:03d}-p{j + 1}", j) if check["type"] == "mcq" else {**check, "key": f"{tag}{n:03d}-t{j + 1}"})
+    questions += [{**b["gap"], "key": f"{tag}{n:03d}-g{j + 1}"} for j, b in enumerate(blocks)]
     return {"title": f"Practice · Lesson {n}: {title}", "passThresholdPct": 70, "requireConfidence": False, "questions": questions}
 
 
@@ -203,9 +204,9 @@ def summary(points):
             f'<div style="{SMALL_CAPS};margin:0 0 .35rem">Summary</div><ul style="margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7">{lis}</ul></section>')
 
 
-def topic_lesson(lesson, blocks, text):
+def topic_lesson(lesson, blocks, text, tag="n"):
     n = lesson["n"]
-    quiz = lesson_quiz(n, lesson["title"], blocks)
+    quiz = lesson_quiz(n, lesson["title"], blocks, tag)
     names = ", ".join(esc(b["name"]) for b in blocks)
     kinds = {b["check"]["type"] for b in blocks}
     aims = [f"Explain the meaning of the six idioms: {names}.", "Identify which idiom fits a given situation."]
@@ -229,71 +230,73 @@ def topic_lesson(lesson, blocks, text):
             "quiz": quiz}
 
 
-def review_lesson(c, group, earlier):
+def review_lesson(c, group, earlier, prefix=""):
     """group, earlier: danh sách (bài, [khối])."""
     rng = random.Random(7000 + c)
     flat = [b for _, blocks in group for b in blocks]
-    questions = [matching(f"r{c:02d}-match", rng.sample(flat, 6))]
+    questions = [matching(f"{prefix}r{c:02d}-match", rng.sample(flat, 6))]
     for lesson, blocks in group:
         for k in sorted(rng.sample(range(len(blocks)), 2)):
-            questions.append(meaning_question(f"r{c:02d}-b{lesson['n']:03d}{k + 1}", blocks[k], flat, len(questions), rng))
+            questions.append(meaning_question(f"{prefix}r{c:02d}-b{lesson['n']:03d}{k + 1}", blocks[k], flat, len(questions), rng))
     for lesson, blocks in sorted(rng.sample(earlier, min(6, len(earlier))), key=lambda x: x[0]["n"]):
-        questions.append(meaning_question(f"r{c:02d}-x{lesson['n']:03d}", rng.choice(blocks), flat, len(questions), rng))
-    questions += [{**rng.choice(blocks)["gap"], "key": f"r{c:02d}-g{lesson['n']:03d}"} for lesson, blocks in group]
+        questions.append(meaning_question(f"{prefix}r{c:02d}-x{lesson['n']:03d}", rng.choice(blocks), flat, len(questions), rng))
+    questions += [{**rng.choice(blocks)["gap"], "key": f"{prefix}r{c:02d}-g{lesson['n']:03d}"} for lesson, blocks in group]
     spaced = " and keep earlier idioms alive" if earlier else ""
     body = (heading("muc-cach-on-bai-nay", 1, BLUE, "How to review this lesson")
-            + f"<p {P}>Take the quiz <strong>first</strong>, then check the reference table. The quiz mixes idioms from this part"
-            + (" with idioms from earlier parts (spaced repetition)" if earlier else "")
+            + f"<p {P}>Take the quiz <strong>first</strong>, then check the reference table. The quiz mixes idioms from this book"
+            + (" with idioms from earlier books (spaced repetition)" if earlier else "")
             + " and asks how confident you are — answer honestly: guessing right is different from knowing for sure.</p>"
             + callout("tip", "<strong>What if you get one wrong?</strong> Reopen the lesson with that idiom, read the examples aloud, then make a sentence of your own. Retake the quiz a day later.")
-            + heading("muc-bang-tra-nhanh", 2, TEAL, f"Quick reference: the {len(flat)} idioms of Part {c}")
+            + heading("muc-bang-tra-nhanh", 2, TEAL, f"Quick reference: the {len(flat)} idioms of Book {c}")
             + table(["Lesson", "Idiom", "Meaning"], [[f"{lesson['n']} · {esc(lesson['title'])}", f"<strong>{esc(b['name'])}</strong>", esc(b["meaning"])]
                                                      for lesson, blocks in group for b in blocks]))
-    aims = [f"Recall the meanings of the {len(flat)} idioms in Part {c} without looking.", "Tell apart idioms that are easy to confuse."]
-    aims += ["Keep idioms from earlier parts through spaced repetition."] if earlier else []
-    return {"title": f"Review {c}", "description": f"Review the {len(flat)} idioms of Part {c}{spaced}.", "durationMin": 25,
+    aims = [f"Recall the meanings of the {len(flat)} idioms in Book {c} without looking.", "Tell apart idioms that are easy to confuse."]
+    aims += ["Keep idioms from earlier books through spaced repetition."] if earlier else []
+    return {"title": f"Book {c} review", "description": f"Review the {len(flat)} idioms of Book {c}{spaced}.", "durationMin": 25,
             "contents": [goals(["25 minutes", "2 parts", f"{len(questions)} review questions"], aims), body],
-            "quiz": {"title": f"Review {c}", "passThresholdPct": 80, "requireConfidence": True, "questions": questions}}
+            "quiz": {"title": f"Book {c} review", "passThresholdPct": 80, "requireConfidence": True, "questions": questions}}
 
 
-def mastery_test(scope):
+def mastery_test(scope, prefix=""):
     first, last = scope[0][0]["n"], scope[-1][0]["n"]
     rng = random.Random(9000 + last)
     flat = [b for _, blocks in scope for b in blocks]
-    questions = [meaning_question(f"f{last:03d}-m{lesson['n']:03d}", rng.choice(blocks), flat, k, rng) for k, (lesson, blocks) in enumerate(scope)]
+    questions = [meaning_question(f"{prefix}f{last:03d}-m{lesson['n']:03d}", rng.choice(blocks), flat, k, rng) for k, (lesson, blocks) in enumerate(scope)]
     judged = [(lesson, [b for b in blocks if b["check"]["type"] == "true_false"]) for lesson, blocks in scope]
     judged = [x for x in judged if x[1]]
-    questions += [{**rng.choice(blocks)["check"], "key": f"f{last:03d}-t{lesson['n']:03d}"} for lesson, blocks in rng.sample(judged, min(10, len(judged)))]
-    questions += [{**rng.choice(blocks)["gap"], "key": f"f{last:03d}-g{lesson['n']:03d}"} for lesson, blocks in rng.sample(scope, min(10, len(scope)))]
+    questions += [{**rng.choice(blocks)["check"], "key": f"{prefix}f{last:03d}-t{lesson['n']:03d}"} for lesson, blocks in rng.sample(judged, min(10, len(judged)))]
+    questions += [{**rng.choice(blocks)["gap"], "key": f"{prefix}f{last:03d}-g{lesson['n']:03d}"} for lesson, blocks in rng.sample(scope, min(10, len(scope)))]
     name = f"Mastery test · Lessons {first}–{last}"
     body = (heading("muc-bai-kiem-tra", 1, BLUE, "What this test measures")
             + f"<p {P}>{len(questions)} questions spread over lessons {first}–{last}: meanings in context, right or wrong use, and the missing part of an idiom.</p>"
             + table(["Score", "What it means"], [["90% or more", "Mastered: you recognise, recall and use these idioms."],
                                                  ["80–89%", "Solid: revisit the lessons you missed, then try again."],
-                                                 ["Below 80%", "Go back to the review lesson of your weakest part, then retake the test."]]))
+                                                 ["Below 80%", "Go back to the review lesson of your weakest book, then retake the test."]]))
     return {"title": name, "description": f"A {len(questions)}-question test covering lessons {first}–{last}.", "durationMin": 40,
-            "contents": [goals(["40 minutes", f"{len(questions)} review questions"], ["Show that you remember the meaning and exact form of the idioms from every part."]), body],
+            "contents": [goals(["40 minutes", f"{len(questions)} review questions"], ["Show that you remember the meaning and exact form of the idioms from every book."]), body],
             "quiz": {"title": name, "passThresholdPct": 80, "requireConfidence": True, "questions": questions}}
 
 
 COURSE_DESCRIPTION = ("<p>A self-study course on common English idioms. Every lesson brings together six idioms around one kind of situation, with the meaning, "
-                      "examples, a memory tip or common trap, and 19 practice questions with answers straight away. Each part ends with a mixed review that "
-                      "brings back earlier idioms, and every 50 lessons there is a mastery test. For learners with a basic English foundation who want to "
-                      "understand and use idioms naturally, without a teacher.</p>")
+                      "examples, a memory tip or common trap, and 19 practice questions with answers straight away. Lessons come in books of five; each book "
+                      "ends with a mixed review that brings back earlier idioms, and every 50 lessons there is a mastery test. For learners with a basic "
+                      "English foundation who want to understand and use idioms naturally, without a teacher. Lessons start with the most common and easiest idioms.</p>")
 
 
-def compose(lessons, blocks, text):
+def compose(lessons, blocks, text, tag="n"):
+    """`tag` đứng đầu mã câu hỏi; mỗi lần dựng lại khoá dùng một chữ mới để bản nhập không lẫn với bản cũ."""
+    prefix = "" if tag == "n" else tag
     modules, done, examined = [], [], 0
     for c, group in enumerate(parts(lessons), 1):
         pairs = [(lesson, [blocks[i["id"]] for i in lesson["idioms"]]) for lesson in group]
-        out = [topic_lesson(lesson, bs, text["lessons"][str(lesson["n"])]) for lesson, bs in pairs]
-        out.append(review_lesson(c, pairs, list(done)))
+        out = [topic_lesson(lesson, bs, text["lessons"][str(lesson["n"])], tag) for lesson, bs in pairs]
+        out.append(review_lesson(c, pairs, list(done), prefix))
         done += pairs
         last = group[-1]["n"]
         if last // EXAM_EVERY > examined // EXAM_EVERY or last == lessons[-1]["n"]:
-            out.append(mastery_test([x for x in done if x[0]["n"] > examined]))
+            out.append(mastery_test([x for x in done if x[0]["n"] > examined], prefix))
             examined = last
-        modules.append({"title": text["modules"][str(c)], "description": f"Lessons {group[0]['n']}–{last} · {6 * len(group)} idioms.", "lessons": out})
+        modules.append({"title": f"Book {c}: {text['modules'][str(c)]}", "description": f"Lessons {group[0]['n']}–{last} · {6 * len(group)} idioms.", "lessons": out})
     return {"course": {"description": COURSE_DESCRIPTION}, "modules": modules}
 
 
@@ -345,6 +348,19 @@ def intro(body):
     return body
 
 
+BOOK_WORDS = [("Each part", "Each book"), ("every 10 parts", "every 10 books"), ("block of 10 parts", "block of 10 books"), ("earlier parts", "earlier books")]
+
+
+def books_intro(body):
+    """Bài mở đầu đang chạy gọi nhóm 5 bài là «part»; đổi sang «book». Chạy lại được; mất đoạn thì dừng."""
+    for old, new in BOOK_WORDS:
+        if old in body:
+            body = body.replace(old, new)
+        elif new not in body:
+            raise ValueError(f"bài mở đầu không còn đoạn «{old}»")
+    return body
+
+
 def build(dump, folder=HERE):
     from harvest import harvest
     load = lambda name: json.loads((folder / name).read_text())
@@ -367,8 +383,37 @@ def build(dump, folder=HERE):
     return out
 
 
+def rebuild(dump, pool, current, lessons, text, tag, third=None):
+    """Dựng lại khoá đang chạy theo đề cương `lessons`: khối từng thành ngữ tách từ chính các bài đang hiện (đề cương
+    `current`), nên ảnh, âm thanh, phim, hộp nguồn gốc đi theo thành ngữ. Bài mở đầu chỉ đổi chữ «part» thành «book»."""
+    from harvest import harvest
+    where = {i["id"]: (l["n"], k) for l in current for k, i in enumerate(l["idioms"], 1)}
+    blocks, missing = harvest(dump, pool, where)
+    if missing:
+        raise ValueError(f"không thấy trên khoá đang chạy: {', '.join(missing)}")
+    if third is not None:
+        for key, block in blocks.items():
+            block["html"] = add_example(block["html"], third[key])
+    out = compose(lessons, blocks, text, tag)
+    start = next(l for l in dump["lessons"] if not l["isHidden"] and l["title"].startswith("Start here"))
+    item = next(c for c in start["contentItems"] if c["type"] == "richtext" and not c["isHidden"] and "About the sources" in c["payload"]["html"])
+    out["intro"] = {"lessonId": start["id"], "contentItemId": item["id"], "from": item["payload"]["html"], "html": books_intro(item["payload"]["html"]),
+                    "description": start["description"]}
+    out["noMedia"] = [k for k, b in blocks.items() if "<img" not in b["html"] or "<audio" not in b["html"]]
+    return out
+
+
 if __name__ == "__main__":
-    manifest = build(json.loads(Path(sys.argv[1]).read_text()))
+    if "--from" in sys.argv:  # compose.py <dump.json> manifest.json --from syllabus-đang-chạy.json --tag e
+        load = lambda name: json.loads((HERE / name).read_text())
+        text = load("newtext.json")
+        text["lessons"] = reviewed_lessons(text["lessons"], load("lesson_fixes.json"))
+        text["modules"] = load("module_names.json")  # tên 33 cuốn đã soát tay
+        current = json.loads(Path(sys.argv[sys.argv.index("--from") + 1]).read_text())["lessons"]
+        manifest = rebuild(json.loads(Path(sys.argv[1]).read_text()), load("pool.json"), current, load("syllabus.json")["lessons"], text,
+                           sys.argv[sys.argv.index("--tag") + 1], load("third.json"))
+    else:
+        manifest = build(json.loads(Path(sys.argv[1]).read_text()))
     Path(sys.argv[2]).write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     lessons = [l for m in manifest["modules"] for l in m["lessons"]]
     print(f"{len(manifest['modules'])} chặng · {len(lessons)} bài · {sum(len(l['quiz']['questions']) for l in lessons)} câu hỏi · {len(manifest['noMedia'])} cụm chưa có ảnh/âm → {sys.argv[2]}")

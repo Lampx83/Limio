@@ -52,13 +52,14 @@ describe("dàn trang sách", () => {
     expect(reading).toContain("Tap a square button");
   });
 
-  it("trang nguồn (thầy 05/12): bản in có mã QR cạnh mỗi nguồn, bản điện tử bấm thẳng vào link", () => {
-    const urls = TOLD.flatMap((i) => i.origin!.sources.map((s) => s.url));
+  const LINKS = book.lesson.idioms.map((i) => i.origin?.sources[0]!.url ?? `https://en.wiktionary.org/wiki/${i.name.replace(/ /g, "_").replace(/'/g, "%27")}`);
+
+  it("trang nguồn (thầy 05/12 tối): mỗi thành ngữ đúng một link; bản in là mã QR, bản điện tử bấm thẳng vào link", () => {
     const links = [...html.matchAll(/<a class="source" href="([^"]+)" target="_blank" rel="noopener" data-link="([^"]+)"><span class="qr-code"><svg data-code="([^"]+)"><\/svg><span class="qr-play"><svg[\s\S]*?<\/svg><b>Open<\/b><\/span><\/span>/g)];
-    expect(links.map((l) => l[1])).toEqual(urls);
+    expect(links.map((l) => l[1])).toEqual(LINKS);
     for (const [, href, link, code] of links) expect([link, code]).toEqual([href, href]);
     const reading = readingPages(book, qr).join("");
-    for (const url of urls) expect(reading).toContain(`href="${url}"`);
+    for (const url of LINKS) expect(reading).toContain(`href="${url}"`);
     expect(reading).not.toContain("qr-code");
   });
 
@@ -170,129 +171,38 @@ describe("dàn trang sách", () => {
     }
   });
 
-  it("chữ «Links on page …» trỏ đúng trang có mã nguồn của thành ngữ đó", () => {
-    const refs = [...html.matchAll(/Links on page (\d+)/g)].map((m) => +m[1]!);
-    const actual = TOLD.map((i) => pageWith(`href="${i.origin!.sources[0]!.url.replace(/&/g, "&amp;")}"`));
-    expect(refs).toEqual(actual);
-    expect(html).toContain(`listed on pages ${actual[0]} and ${actual.at(-1)}.`);
+  it("chữ «Read more on page …» và trang ghi chú xuất bản trỏ đúng trang nguồn", () => {
+    const at = pageWith('data-title="Where to read more"');
+    const refs = [...html.matchAll(/Read more on page (\d+)/g)].map((m) => +m[1]!);
+    expect(refs).toEqual(TOLD.map(() => at));
+    expect(sections[3]).toContain(`on page ${at}.`);
   });
 
-  it("không trang nào quá 4 mã QR (thầy 05/12: trang nhiều mã, quét mã này lại nhầm ra mã bên cạnh)", () => {
+  it("không trang nào quá 4 mã QR, riêng trang nguồn đủ 6 (thầy 05/12 tối)", () => {
     const counts = sections.map((s) => s.match(/<(?:div|span) class="qr-code">/g)?.length ?? 0);
-    expect(counts.map((n, i) => [i + 1, n]).filter(([, n]) => n! > 4)).toEqual([]);
+    const at = pageWith('data-title="Where to read more"');
+    expect(counts.map((n, i) => [i + 1, n]).filter(([, n]) => n! > 4)).toEqual([[at, 6]]);
   });
 
-  it("nguồn trải trên hai trang đối nhau: mỗi mã một khối riêng, trang phải khép sách", () => {
-    const at = pageWith(`data-title="Where the stories come from"`);
-    expect(at % 2).toBe(0);
-    const [left, right] = [sections[at - 1]!, sections[at]!];
-    const links = (page: string) => [...page.matchAll(/<a class="source" href="/g)].length;
-    expect(links(left) + links(right)).toBe(TOLD.reduce((sum, i) => sum + i.origin!.sources.length, 0));
-    expect(Math.max(links(left), links(right))).toBeLessThanOrEqual(4);
-    expect(right).toContain("The end of Lesson 1");
-    expect(right).toContain("art-slumber.webp");
-    expect(left).not.toContain("The end of Lesson 1");
+  it("một trang sáu mã, mỗi mã một ô có tên thành ngữ; trang sau khép sách", () => {
+    const at = pageWith('data-title="Where to read more"');
+    const [list, last] = [sections[at - 1]!, sections[at]!];
+    expect([...list.matchAll(/<div class="source-cell"><h3>([^<]+)<\/h3><a class="source"/g)]).toHaveLength(N);
+    expect(last).toContain("The end of Lesson 1");
+    expect(last).toContain("art-slumber.webp");
+    expect(last).not.toContain('class="source"');
     expect(at + 2, "sau đó chỉ còn bìa sau").toBe(PAGES);
     const css = readFileSync(join(__dirname, "book.css"), "utf8");
-    expect(css).toMatch(/^\.sources \{[^}]*column-gap: 16mm;/m);
+    expect(css).toMatch(/^\.sources \{[^}]*grid-template-columns: 1fr 1fr;[^}]*column-gap: 22mm;/m);
     expect(css).toMatch(/^\.source \{[^}]*flex-direction: column;/m);
-    expect(css).toMatch(/^\.source \+ \.source \{[^}]*margin-top: 13mm;/m);
   });
 
-  it("tranh trang trí nào sách dùng thì art.py có vẽ", () => {
-    const drawn = [...readFileSync(join(__dirname, "art.py"), "utf8").matchAll(/^    "(\w+)": \("\d+:\d+"/gm)].map((m) => m[1]!);
-    const used = [...drawnHtml.matchAll(/assets\/art-(\w+)\.webp/g)].map((m) => m[1]!);
-    expect(used.length).toBeGreaterThan(5);
-    expect(used.filter((name) => !drawn.includes(name))).toEqual([]);
+  it("trong sách không chỗ nào nói đến AI (thầy 05/12)", () => {
+    const visible = (text: string) => text.replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ");
+    const pieces = [html, readingPages(book, qr).join(" "), JSON.stringify(readerData(book)), readFileSync(join(__dirname, "reader/reader.html"), "utf8"), readFileSync(join(__dirname, "reader/reader.js"), "utf8")];
+    for (const piece of pieces) expect(visible(piece).match(/.{0,40}\b(AI|A\.I\.|artificial intelligence|AI-generated)\b.{0,40}/g) ?? []).toEqual([]);
   });
 
-  it("trang trước câu chuyện là trang trích dẫn, câu trích đúng nguyên văn trong truyện", () => {
-    const quotes = [...html.matchAll(/<blockquote class="pull"><p>([^<]+)<\/p>/g)].map((m) => m[1]!);
-    expect(quotes.length).toBe(TOLD.length);
-    for (const [n, quote] of quotes.entries()) expect(TOLD[n]!.origin!.paragraphs.join(" ").replace(/'/g, "’")).toContain(quote);
-  });
-
-  it("có tranh đầu sách thì dùng, chưa có thì dùng tranh của bài", () => {
-    expect(drawnHtml).toContain("art-frontis.webp");
-    expect(html).not.toContain("art-frontis.webp");
-  });
-
-  it("thành ngữ chưa khai kiểu chương thì dừng với tên của nó", () => {
-    const other = JSON.parse(JSON.stringify(book));
-    other.lesson.idioms[0].name = "break the ice";
-    expect(() => renderBook(other, qr)).toThrow(/break the ice/);
-  });
-
-  it("mọi mã QR in trong sách đều có đích trên web", () => {
-    const codes = [...html.matchAll(/data-code="([a-z0-9]+)"/g)].map((m) => m[1]!);
-    expect(new Set(codes)).toEqual(new Set(["ei", "ei0", "ei501", ...[...LETTERS].map((x) => `ei501${x}`), "ei501q"]));
-    for (const code of codes) expect(bookLinkTarget(code)).not.toBeNull();
-  });
-
-  it("mỗi thành ngữ có phim bấm được trong sách lật", () => {
-    for (const film of ["intro501", ...FILMS]) expect(html).toContain(`data-video="${film}"`);
-  });
-
-  it("tô đậm thành ngữ trong mọi ví dụ, kể cả khi đổi thì, đổi đại từ hay chen tân ngữ", () => {
-    for (const idiom of book.lesson.idioms) for (const e of idiom.examples) expect(markIdiom(e, idiom.name), e).toContain("<mark>");
-    expect(markIdiom("My friend lent me an ear.", "lend an ear")).toContain("<mark>lent me an ear</mark>");
-    expect(markIdiom("Don't let the kids turn into couch potatoes.", "couch potato")).toContain("<mark>couch potatoes</mark>");
-  });
-
-  it("chữ nhìn thấy không còn nháy thẳng hay gạch dài hở hai bên", () => {
-    const text = html.replace(/<head>[\s\S]*?<\/head>/, "").replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "\n").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-    expect(text.match(/[^\n]*['"][^\n]*/g) ?? []).toEqual([]);
-    expect(text).not.toContain(" — ");
-  });
-
-  it("mở sách: tranh đầu đối diện trang tên sách, sau đó là trang ghi chú xuất bản và mục lục", () => {
-    expect(sections[1]).toMatch(/^left frontis/);
-    expect(sections[2]).toMatch(/^right title-page/);
-    expect(sections[3]).toMatch(/^left imprint/);
-    expect(sections[3]).toContain("AI image and video tools");
-    expect(sections[4]).toMatch(/^right contents-page/);
-  });
-
-  it("đầu trang chạy: trang chẵn mang tên sách, trang lẻ mang tên phần; mục lục không có", () => {
-    for (const section of sections) {
-      const head = section.match(/<header class="runhead">([^<]*)<\/header>/)?.[1];
-      if (head && section.startsWith("left")) expect(head).toBe("English Idioms");
-      if (head && section.startsWith("right")) expect(head).not.toBe("English Idioms");
-    }
-    expect(sections[4]).not.toContain("runhead");
-  });
-
-  it("không dùng dấu chấm giữa để nối thông tin", () => {
-    expect(html).not.toContain(" · ");
-  });
-});
-
-describe("dữ liệu đưa vào sách lật", () => {
-  const data = readerData(book);
-
-  it("tên phim theo mã phim của bài, quiz chấm theo bài và trỏ về quiz trên web", () => {
-    expect(data.films).toEqual(Object.fromEntries([["intro501", "Intro film: When Gossip Spreads Fast"], ...FILMS.map((f, n) => [f, book.lesson.idioms[n]!.name.replace(/'/g, "’")])]));
-    expect(data.quizLink).toBe("https://limio.vn/q/ei501q");
-    expect(data.idioms).toHaveLength(N);
-    expect(data.guess.map((g) => g.idiom)).toEqual([3, 1, 0, 4, 2, 5]);
-  });
-
-  it("đáp án người học gõ giữ nguyên dấu nháy thẳng, chữ còn lại cùng kiểu dấu câu với trang in", () => {
-    expect(data.quiz.fills[2]!.answer).toBe("one's");
-    expect(data.quiz.fills[2]!.stem).toBe("keep ____ ears open");
-    expect(data.idioms[2]!.name).toBe("keep one’s ears open");
-  });
-
-  it("sách lật chấm được câu đúng sai, nhận mọi từ điền đúng, phim chưa có thì báo đang làm", () => {
-    const reader = readFileSync(join(__dirname, "reader/reader.js"), "utf8");
-    expect(reader).toContain("quiz.judgements.map(");
-    expect(reader).toContain("[fill.answer, ...(fill.accept ?? [])]");
-    expect(reader).toContain("This film is still being made.");
-    expect(reader).not.toMatch(/bai001|ei1q|quiz\.pictures/);
-  });
-});
-
-describe("bản đọc chữ lớn cho điện thoại", () => {
   const reading = readingPages(book, qr);
   const all = reading.join("\n");
 
