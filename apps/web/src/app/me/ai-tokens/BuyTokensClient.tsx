@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Clock, Copy, Landmark, ShoppingCart, X } from "lucide-react";
+import { Check, Clock, Copy, CreditCard, Landmark, ShoppingCart, X } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
+import { submitCheckoutForm } from "@/lib/submitCheckoutForm";
 import DateTime from "@/components/ui/DateTime";
 import EmptyState from "@/components/ui/EmptyState";
 import StatusBadge, { type StatusTone } from "@/components/ui/StatusBadge";
@@ -20,6 +21,8 @@ interface Order {
   id: string;
   code: string;
   status: string;
+  /** "bank_transfer" | "sepay_pg" (docs/tieu-chi/mua-token-ai-sepay.md). */
+  provider: string;
   tokens: number;
   priceVnd: number;
   packageName: string;
@@ -38,6 +41,15 @@ const STATUS_LABEL: Record<string, string> = {
   paid: "Đã cộng token",
   cancelled: "Đã huỷ",
 };
+const PROVIDER_LABEL: Record<string, string> = {
+  bank_transfer: "Chuyển khoản",
+  sepay_pg: "SePay",
+};
+// Đơn cổng còn chờ là đơn chưa trả xong (bỏ dở hoặc đang chờ IPN), không ai phải xác nhận.
+const statusLabel = (o: Order) =>
+  o.status === "pending" && o.provider === "sepay_pg"
+    ? "Chưa thanh toán"
+    : (STATUS_LABEL[o.status] ?? o.status);
 const STATUS_TONE: Record<string, StatusTone> = {
   pending: "warning",
   paid: "success",
@@ -48,11 +60,17 @@ export default function BuyTokensClient({
   packages,
   orders: initialOrders,
   bank,
+  gateway,
+  notice,
   assumedEssayWords,
 }: {
   packages: Pkg[];
   orders: Order[];
   bank: Bank;
+  /** Cổng SePay đã cấu hình: thanh toán qua cổng thay cho chuyển khoản. */
+  gateway: boolean;
+  /** Vừa quay về từ cổng thanh toán. */
+  notice: "paid" | "cancelled" | null;
   assumedEssayWords: number;
 }) {
   const router = useRouter();
@@ -63,9 +81,45 @@ export default function BuyTokensClient({
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [copiedOrderId, setCopiedOrderId] = useState<string | null>(null);
+  const [payingPkgId, setPayingPkgId] = useState<string | null>(null);
 
   const bankReady = Boolean(bank.bankName && bank.accountNumber);
-  const pending = orders.filter((o) => o.status === "pending");
+  // Chỉ đơn chuyển khoản cần người mua làm tiếp (chuyển tiền kèm mã).
+  const pending = orders.filter(
+    (o) => o.status === "pending" && o.provider !== "sepay_pg",
+  );
+
+  /** Thanh toán qua cổng SePay: tạo đơn rồi POST form đã ký sang SePay. Token do IPN cộng. */
+  async function payViaGateway(pkg: Pkg) {
+    setPayingPkgId(pkg.id);
+    setError(null);
+    try {
+      const r = await fetch(apiUrl("/api/ai/token-orders"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ packageId: pkg.id, provider: "sepay_pg" }),
+      });
+      const d = (await r.json().catch(() => null)) as {
+        checkout?: { url: string; fields: Array<[string, string]> };
+        error?: string;
+      } | null;
+      if (r.ok && d?.checkout) {
+        submitCheckoutForm(d.checkout.url, d.checkout.fields);
+        return;
+      }
+      setError(
+        d?.error === "sepay_pg_not_configured"
+          ? "Cổng thanh toán chưa được bật. Bạn vui lòng liên hệ Limio."
+          : d?.error === "package_not_found" || d?.error === "package_inactive"
+            ? "Gói này hiện không còn bán. Bạn tải lại trang để xem các gói đang mở."
+            : "Không tạo được thanh toán. Bạn vui lòng thử lại.",
+      );
+      setPayingPkgId(null);
+    } catch {
+      setError("Không tạo được thanh toán. Bạn vui lòng thử lại.");
+      setPayingPkgId(null);
+    }
+  }
 
   async function confirmBuy() {
     if (!confirmPkg) return;
@@ -90,6 +144,7 @@ export default function BuyTokensClient({
       id: d.order.id,
       code: d.order.code,
       status: d.order.status,
+      provider: d.order.provider ?? "bank_transfer",
       tokens: d.order.tokens,
       priceVnd: d.order.priceVnd,
       packageName: d.order.package?.name ?? confirmPkg.name,
@@ -115,6 +170,17 @@ export default function BuyTokensClient({
 
   return (
     <>
+      {notice === "paid" && (
+        <p className="banner-success mt-6 text-sm">
+          Limio đã nhận thanh toán. Token sẽ được cộng vào ví sau vài giây; nếu chưa thấy, bạn tải lại trang.
+        </p>
+      )}
+      {notice === "cancelled" && (
+        <p className="banner-info mt-6 text-sm">
+          Thanh toán chưa hoàn tất. Bạn có thể thử lại bất cứ lúc nào.
+        </p>
+      )}
+
       {pending.length > 0 && (
         <section className="mt-6 overflow-hidden rounded-xl border border-token">
           <div className="flex items-start gap-3 bg-[rgb(var(--surface-info))] px-5 py-4">
@@ -239,14 +305,28 @@ export default function BuyTokensClient({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setConfirmPkg(p)}
-                  className="btn-secondary mt-5 w-full gap-1.5"
-                >
-                  <ShoppingCart size={14} aria-hidden />
-                  Đặt mua
-                </button>
+                {gateway ? (
+                  <button
+                    type="button"
+                    onClick={() => void payViaGateway(p)}
+                    disabled={payingPkgId !== null}
+                    className="btn-primary mt-5 w-full gap-1.5 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <CreditCard size={14} aria-hidden />
+                    {payingPkgId === p.id
+                      ? "Đang chuyển tới SePay…"
+                      : "Thanh toán qua SePay (QR, thẻ)"}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmPkg(p)}
+                    className="btn-secondary mt-5 w-full gap-1.5"
+                  >
+                    <ShoppingCart size={14} aria-hidden />
+                    Đặt mua
+                  </button>
+                )}
               </li>
             );
           })}
@@ -266,9 +346,12 @@ export default function BuyTokensClient({
                 <span>{o.packageName}</span>
                 <span>{o.tokens.toLocaleString("vi-VN")} token</span>
                 <span>{vnd(o.priceVnd)}</span>
+                <span className="text-meta">
+                  {PROVIDER_LABEL[o.provider] ?? o.provider}
+                </span>
                 <DateTime value={o.createdAt} format="date" className="text-meta" />
                 <StatusBadge tone={STATUS_TONE[o.status] ?? "neutral"}>
-                  {STATUS_LABEL[o.status] ?? o.status}
+                  {statusLabel(o)}
                 </StatusBadge>
               </li>
             ))}

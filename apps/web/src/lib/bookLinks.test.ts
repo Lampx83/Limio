@@ -1,0 +1,71 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { BOOK_CODES, bookLinkTarget } from "./bookLinks";
+import { GET } from "@/app/q/[code]/route";
+
+const COURSE = "/learn/english-idioms";
+const at = (id: string, anchor: string) => `/learn/english-idioms/lessons/${id}#${anchor}`;
+const CHEESE = at("10491245-172a-4af7-8e46-830a63eb4bbd", "muc-1-big-cheese");
+const QUIZ = "/learn/english-idioms/lessons/e4c6922a-17d2-472e-85fa-3349bf4d2d0b?tab=tasks#bai-tap";
+
+const session = vi.hoisted(() => ({ userId: null as string | null }));
+vi.mock("@/lib/auth", () => ({ auth: async () => (session.userId ? { user: { id: session.userId } } : null) }));
+
+const visit = (code: string) => GET(new Request(`http://localhost:3000/q/${code}`), { params: { code } });
+
+describe("đường ngắn in trong sách (mã QR)", () => {
+  beforeEach(() => {
+    session.userId = "u1";
+  });
+
+  it("video của từng thành ngữ dẫn tới đúng mục, nay mỗi cụm ở một bài của đề cương 6 cụm", () => {
+    expect(bookLinkTarget("ei1a")).toBe(at("0ea37900-4e54-4609-acae-0719fdb81ace", "muc-2-smart-cookie"));
+    expect(bookLinkTarget("ei1b")).toBe(at("f825053f-1f9b-4550-bfe1-b80d2725c276", "muc-2-the-apple-of-one-s-eye"));
+    expect(bookLinkTarget("ei1c")).toBe(CHEESE);
+    expect(bookLinkTarget("ei1d")).toBe(at("e4c6922a-17d2-472e-85fa-3349bf4d2d0b", "muc-5-couch-potato"));
+  });
+
+  it("bài 1 cũ đã tách ra: mã cả bài đưa về trang khoá, mã quiz mở khu bài tập của một trong bốn bài mới", () => {
+    expect(bookLinkTarget("ei1")).toBe(COURSE);
+    expect(bookLinkTarget("ei1q")).toBe(QUIZ);
+  });
+
+  it("máy quét viết hoa vẫn nhận", () => {
+    expect(bookLinkTarget("EI1")).toBe(COURSE);
+  });
+
+  it("mã lạ thì không có đích", () => {
+    expect(bookLinkTarget("zzz")).toBeNull();
+    expect(bookLinkTarget("constructor")).toBeNull();
+  });
+
+  it("mọi mã đã in đều có đích trong khoá English Idioms", () => {
+    expect(BOOK_CODES.length).toBeGreaterThanOrEqual(8);
+    for (const code of BOOK_CODES) expect(bookLinkTarget(code)).toMatch(/english-idioms/);
+  });
+
+  it("chuyển hướng tạm thời bằng đường tương đối (sau proxy, host nội bộ không lộ ra)", async () => {
+    const res = await visit("ei1c");
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toBe(CHEESE);
+    expect(res.headers.get("x-robots-tag")).toContain("noindex");
+  });
+
+  it("mã lạ đưa về trang khoá học thay vì báo lỗi", async () => {
+    const res = await visit("zzz");
+    expect(res.headers.get("location")).toBe("/catalog/english-idioms");
+  });
+
+  it("chưa đăng nhập thì qua trang đăng nhập mà vẫn nhớ đúng tab và mục", async () => {
+    session.userId = null;
+    for (const [code, target] of [["ei1q", QUIZ], ["ei1c", CHEESE]]) {
+      const location = (await visit(code!)).headers.get("location")!;
+      expect(location.startsWith("/signin?callbackUrl=")).toBe(true);
+      expect(new URL(location, "http://x").searchParams.get("callbackUrl")).toBe(target);
+    }
+  });
+
+  it("trang giới thiệu khoá thì ai cũng xem được, không bắt đăng nhập", async () => {
+    session.userId = null;
+    expect((await visit("ei")).headers.get("location")).toBe("/catalog/english-idioms");
+  });
+});

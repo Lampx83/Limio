@@ -1,0 +1,101 @@
+"""In sách mẫu (chạy trên server có Playwright, ví dụ trong image vidgen-render):
+
+    python3 render.py <thư mục dựng bởi build-book.ts>
+
+Hai bản từ một tệp: bản in (còn mã QR) ra book.pdf, print-pages/NN.jpg và qr.json (chỗ từng mã, để check.py giải mã thử);
+bản đọc online (lớp .online: nút vuông thay mã) ra pages/NN.jpg cho sách lật và book.json (vùng bấm, chỗ gõ chữ theo tỉ lệ trang).
+Phông chưa tải được hay trang nào tràn chữ thì dừng với mã lỗi.
+"""
+import json
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+MM = 96 / 25.4
+BLEED, TRIM_W, TRIM_H = 3 * MM, 190.5 * MM, 235 * MM
+
+PROBE = """() => {
+  const missing = ['Libre Caslon Display','Libre Caslon Text','Source Sans 3']
+    .filter(f => ![...document.fonts].some(x => x.family.replace(/["']/g,'') === f && x.status === 'loaded'));
+  const broken = [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'));
+  const pages = [...document.querySelectorAll('.page')].map(page => {
+    const box = page.getBoundingClientRect();
+    const body = page.querySelector('.body');
+    const rect = (e) => { const q = e.getBoundingClientRect(); return { x: q.left - box.left, y: q.top - box.top, w: q.width, h: q.height }; };
+    return {
+      n: +page.dataset.page, x: box.left + scrollX, y: box.top + scrollY,
+      over: body ? body.scrollHeight - body.clientHeight : 0,
+      hot: [...page.querySelectorAll('[data-video],[data-quiz],[data-link]')].filter(el => el.getBoundingClientRect().width > 0).map(el => {
+        return { video: el.dataset.video || null, quiz: !!el.dataset.quiz, link: el.dataset.link || null, tile: el.classList.contains('qr'), art: el.hasAttribute('data-onpage') ? rect(el.querySelector(':scope > img')) : null, ...rect(el) };
+      }),
+      write: [...page.querySelectorAll('[data-write]')].map(el => {
+        const r = rect(el), first = el.querySelector(':scope > i');
+        // dòng kẻ: cao bằng một <i>; ô trống kẻ bằng nền: 8,45 mm một dòng; chỗ điền một từ: cả ô là một dòng
+        const pitch = first ? first.getBoundingClientRect().height : el.tagName === 'U' ? r.h : 8.45 * 96 / 25.4;
+        const lines = Math.max(1, Math.floor(r.h / pitch + 0.05));
+        return { key: el.dataset.write, lines, ...r, h: lines * pitch };
+      }),
+      codes: [...page.querySelectorAll('.qr-code')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
+    };
+  });
+  return { missing, broken, pages };
+}"""
+
+
+def clamp(v):
+    return round(min(1.0, max(0.0, v)), 4)
+
+
+def fractions(r):
+    """Hình chữ nhật trên trang in thành tỉ lệ của trang đã xén."""
+    return {"x": clamp((r["x"] - BLEED) / TRIM_W), "y": clamp((r["y"] - BLEED) / TRIM_H),
+            "w": clamp(min(r["w"], TRIM_W) / TRIM_W),
+            "h": clamp((min(r["y"] + r["h"], BLEED + TRIM_H) - max(r["y"], BLEED)) / TRIM_H)}
+
+
+def shoot(page, pages, folder):
+    folder.mkdir(exist_ok=True)
+    for s in pages:
+        page.screenshot(path=str(folder / f"{s['n']:02d}.jpg"), type="jpeg", quality=86, full_page=True,
+                        clip={"x": s["x"] + BLEED, "y": s["y"] + BLEED, "width": TRIM_W, "height": TRIM_H})
+
+
+def spot(h):
+    """Một vùng bấm trên ảnh trang của sách lật."""
+    out = {"video": h["video"], "quiz": h["quiz"], **fractions(h)}
+    if h["link"] and not h["video"] and not h["quiz"]:
+        out["link"] = h["link"]
+    if h["tile"]:
+        out["tile"] = True
+    if h["art"]:
+        out["art"] = fractions(h["art"])
+    return out
+
+
+def main(folder):
+    base = Path(folder).resolve()
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 760, "height": 940}, device_scale_factor=2)
+        page.goto((base / "book.html").as_uri(), wait_until="networkidle")
+        page.evaluate("async () => { await Promise.all([...document.fonts].map(f => f.load())); await document.fonts.ready; }")
+        printed = page.evaluate(PROBE)
+        shoot(page, printed["pages"], base / "print-pages")
+        page.pdf(path=str(base / "book.pdf"), prefer_css_page_size=True, print_background=True)
+        page.evaluate("() => document.documentElement.classList.add('online')")
+        online = page.evaluate(PROBE)
+        shoot(page, online["pages"], base / "pages")
+        browser.close()
+    out = [{"n": s["n"], "hot": [spot(h) for h in s["hot"]],
+            "write": [{"key": w["key"], "lines": w["lines"], **fractions(w)} for w in s["write"]]} for s in online["pages"]]
+    (base / "book.json").write_text(json.dumps({"width": 1440, "height": 1776, "pages": out}))
+    (base / "qr.json").write_text(json.dumps({s["n"]: [fractions(c) for c in s["codes"]] for s in printed["pages"] if s["codes"]}))
+    over = [(kind, s["n"], s["over"]) for kind, info in (("in", printed), ("online", online)) for s in info["pages"] if s["over"] > 1]
+    missing, broken = printed["missing"], printed["broken"]
+    print(f"{len(out)} trang; tràn chữ: {over or 'không'}; phông thiếu: {missing or 'không'}; ảnh hỏng: {broken or 'không'}")
+    sys.exit(1 if over or missing or broken else 0)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

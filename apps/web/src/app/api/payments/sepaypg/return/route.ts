@@ -12,16 +12,30 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const to = (path: string) => NextResponse.redirect(absoluteUrl(path));
-  const orderId = url.searchParams.get("order") ?? "";
   const status = url.searchParams.get("status");
+
+  // Đơn token AI (docs/tieu-chi/mua-token-ai-sepay.md, AC3): token chỉ do IPN cộng, ở đây chỉ chuyển về trang ví.
+  const tokenOrderId = url.searchParams.get("tokenOrder");
+  if (tokenOrderId !== null) {
+    if (!/^[0-9a-f-]{36}$/i.test(tokenOrderId)) return to("/");
+    const tokenOrder = await prisma.aiTokenOrder.findFirst({
+      where: { id: tokenOrderId, provider: "sepay_pg" },
+      select: { id: true },
+    });
+    if (!tokenOrder) return to("/");
+    return to(status === "success" ? "/me/ai-tokens?paid=1" : "/me/ai-tokens?cancelled=1");
+  }
+
+  const orderId = url.searchParams.get("order") ?? "";
   if (!/^[0-9a-f-]{36}$/i.test(orderId)) return to("/");
 
   const order = await prisma.order.findFirst({
     where: { id: orderId, provider: "sepay_pg" },
-    select: { course: { select: { slug: true } }, bundle: { select: { slug: true } } },
+    select: { planPriceId: true, course: { select: { slug: true } }, bundle: { select: { slug: true } } },
   });
   if (!order) return to("/");
 
+  if (order.planPriceId) return to(status === "success" ? "/me/goi?paid=1" : "/me/goi?cancelled=1");
   if (order.bundle) {
     return status === "success" ? to("/me?paid=1") : to(`/combo/${encodeURIComponent(order.bundle.slug)}?cancelled=1`);
   }

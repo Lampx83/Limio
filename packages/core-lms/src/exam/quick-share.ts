@@ -7,6 +7,7 @@ import { isSessionOpen } from "./session-window";
 import { ExamError } from "./types";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { courseIdOf, emitOrganizeEvent } from "./organize-events";
+import { clampSessionCap, getPlanLimit } from "../plans/quota";
 
 /**
  * "Mở buổi thi" — gộp mọi thứ cần để một bài kiểm tra sẵn sàng cho học sinh vào
@@ -199,6 +200,7 @@ async function shareExamLinkImpl(
   // Link thi nhanh là BUỔI ĐƠN: không thuộc đợt nào, kể cả khi đề đang nằm trong
   // một kỳ thi chính thức — nên không bao giờ bị nhét vào đợt của giáo viên.
   const manual = wantManual;
+  const planCap = await getPlanLimit(actorUserId, "exam.session.max_candidates", db);
 
   // 31^6 ≈ 887 triệu tổ hợp nên đụng mã gần như không xảy ra, nhưng vẫn thử lại.
   for (let i = 0; i < 5; i++) {
@@ -219,6 +221,8 @@ async function shareExamLinkImpl(
           // hỗ trợ). Exam.durationMin chỉ còn là giá trị mặc định.
           durationOverrideMin: opts.durationMin ?? null,
           scale: opts.scale ?? "simple",
+          createdById: actorUserId,
+          maxCandidates: clampSessionCap(undefined, planCap),
           revealAnswers: opts.revealAnswers ?? null,
           purpose: opts.purpose ?? null,
           surveyPhase,

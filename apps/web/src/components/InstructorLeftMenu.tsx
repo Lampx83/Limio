@@ -89,6 +89,8 @@ type Item = {
   researcherOnly?: boolean;
   /** Chỉ người có cờ `van_dap.access` thấy — Limio Vấn đáp đang thử nghiệm, chạy song song bản cũ. */
   vanDapOnly?: boolean;
+  /** Chỉ hiện khi tầng gói tài khoản đang bật (`PLANS_ENABLED`). */
+  plansOnly?: boolean;
 };
 
 type ModuleColors = {
@@ -303,11 +305,12 @@ const MODULES: ModuleDef[] = [
       itemIconFg: "text-lime-600 dark:text-lime-300",
       headerText: "text-lime-700 dark:text-lime-400",
     },
-    matchPrefixes: ["/instructor/analytics", "/instructor/learner-insights", "/me/ai-tokens"],
+    matchPrefixes: ["/instructor/analytics", "/instructor/learner-insights", "/me/ai-tokens", "/me/goi"],
     items: [
       { label: "Analytics và Báo cáo", href: "/instructor/analytics", icon: BarChart3, researcherOnly: true },
       { label: "Nắm kiến thức", href: "/instructor/learner-insights", icon: Brain },
       { label: "Token AI", href: "/me/ai-tokens", icon: Coins },
+      { label: "Gói tài khoản", href: "/me/goi", icon: Crown, plansOnly: true },
     ],
   },
 ];
@@ -343,6 +346,8 @@ export default function InstructorLeftMenu(props: {
   centerEnabled?: boolean;
   /** Cờ `van_dap.access`: có thấy mục Limio Vấn đáp (đang thử nghiệm) không. */
   vanDapEnabled?: boolean;
+  /** Thấy mục "Gói tài khoản" không: tầng gói đang bật VÀ người này là người giảng dạy (trang /me/goi mở được). */
+  plansMenu?: boolean;
   /** Giảng viên trung tâm: chỉ dạy, không soạn — menu rút gọn còn Lịch dạy, Điều phối lịch, Giáo trình. */
   teachingOnly?: boolean;
 }) {
@@ -359,6 +364,7 @@ function InstructorLeftMenuInner({
   isResearcher = false,
   centerEnabled = false,
   vanDapEnabled = false,
+  plansMenu = false,
   teachingOnly = false,
 }: {
   isInstructor?: boolean;
@@ -366,6 +372,7 @@ function InstructorLeftMenuInner({
   isResearcher?: boolean;
   centerEnabled?: boolean;
   vanDapEnabled?: boolean;
+  plansMenu?: boolean;
   teachingOnly?: boolean;
 }) {
   const modules = MODULES.map((m) => ({
@@ -374,6 +381,7 @@ function InstructorLeftMenuInner({
       // Giảng viên trung tâm chỉ dạy: bỏ mọi thứ để soạn (khoá, giáo trình, slide, đề thi, đấu trường, phân tích).
       if (teachingOnly) return !!it.href && TEACHING_ONLY_HREFS.has(it.href);
       if (it.vanDapOnly && !vanDapEnabled) return false;
+      if (it.plansOnly && !plansMenu) return false;
       return (!it.researcherOnly || isResearcher) && (centerEnabled || !it.href || !CENTER_INSTRUCTOR_HREFS.has(it.href));
     }),
   })).filter((m) => !teachingOnly || m.items.length > 0);

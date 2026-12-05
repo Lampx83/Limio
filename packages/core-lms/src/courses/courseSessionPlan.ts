@@ -123,6 +123,7 @@ async function freezeClosedMeetings(courseId: string, tx: DbClient): Promise<num
   const meetings = await tx.classMeeting.findMany({
     where: {
       section: { courseId },
+      adhoc: false,
       planCustomized: false,
       status: { not: "cancelled" },
       OR: [{ status: "held" }, { closedAt: { not: null } }],

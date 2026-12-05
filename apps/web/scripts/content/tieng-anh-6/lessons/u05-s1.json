@@ -1,0 +1,128 @@
+{
+ "unit": 5,
+ "kind": "s1",
+ "data": {
+  "intro": "Chào bạn! Trong bài học này, chúng ta sẽ cùng Khoa và Lan khám phá những kỳ quan thiên nhiên tuyệt vời của Việt Nam. Bạn hãy đọc đoạn văn và nói về những điều cần làm hoặc không được làm khi đi du lịch nhé.",
+  "passage": {
+   "title": "Khoa and Lan's Trip to Ha Long Bay",
+   "text": [
+    "Khoa and Lan are on a trip to Ha Long Bay. It is a famous natural wonder in Viet Nam. The landscape is amazing with many islands and mountains. They are on a boat now. The water is clear and the sand is soft.",
+    "They must bring some necessary things. They need a backpack, a compass, and suncream. They must not litter on the beach. It is good to keep the place clean. They also must not pick flowers or make noise.",
+    "Khoa says, 'Let's go hiking on the island!' Lan says, 'That is fine. But we must be careful. The rocks are tall and the slope is long.' They are happy to visit this beautiful place."
+   ]
+  },
+  "gist": "Khoa và Lan đang đi du lịch đến Vịnh Hạ Long, một kỳ quan thiên nhiên nổi tiếng. Họ mang theo ba lô và la bàn, đồng thời nhớ không được vứt rác hay làm ồn. Hai bạn rất vui vì phong cảnh tuyệt đẹp nhưng cũng phải cẩn thận khi leo núi.",
+  "words": [
+   {
+    "w": "natural wonder",
+    "vi": "kỳ quan thiên nhiên"
+   },
+   {
+    "w": "landscape",
+    "vi": "phong cảnh"
+   },
+   {
+    "w": "backpack",
+    "vi": "ba lô"
+   },
+   {
+    "w": "compass",
+    "vi": "la bàn"
+   },
+   {
+    "w": "litter",
+    "vi": "vứt rác bừa bãi"
+   },
+   {
+    "w": "suncream",
+    "vi": "kem chống nắng"
+   }
+  ],
+  "speak": {
+   "task": "Hãy nói về một địa điểm du lịch mà bạn muốn đến. Bạn sẽ mang theo những đồ vật gì và bạn không được làm gì ở đó?",
+   "useful": [
+    "I want to visit...",
+    "I must bring...",
+    "I must not...",
+    "It is good to..."
+   ],
+   "model": "I want to visit Cuc Phuong National Park. I must bring a backpack and a compass. I must not litter in the park. It is good to follow the rules."
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What is Ha Long Bay in the text?",
+    "options": [
+     "a man-made wonder",
+     "a famous natural wonder",
+     "a busy town",
+     "a strange desert"
+    ],
+    "answer": 1,
+    "why": "Đoạn văn nói rõ Ha Long Bay là một 'famous natural wonder' (kỳ quan thiên nhiên nổi tiếng)."
+   },
+   {
+    "type": "mcq",
+    "q": "What must tourists NOT do at the beach?",
+    "options": [
+     "take photos",
+     "litter",
+     "go hiking",
+     "bring a compass"
+    ],
+    "answer": 1,
+    "why": "Văn bản ghi rõ 'They must not litter on the beach' (Họ không được vứt rác trên bãi biển)."
+   },
+   {
+    "type": "mcq",
+    "q": "What are the rocks like in the text?",
+    "options": [
+     "short",
+     "tall",
+     "small",
+     "flat"
+    ],
+    "answer": 1,
+    "why": "Câu văn trong bài nói 'The rocks are tall' (Những tảng đá rất cao)."
+   },
+   {
+    "type": "tf",
+    "q": "Khoa and Lan are on a bus to the island.",
+    "answer": false,
+    "why": "Sai. Trong bài viết nói họ đang ở trên một con thuyền: 'They are on a boat now.'"
+   },
+   {
+    "type": "fill",
+    "q": "They need a backpack, a ____ and suncream.",
+    "answers": [
+     "compass"
+    ],
+    "why": "Câu văn trong bài là 'They need a backpack, a compass, and suncream'."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "natural wonder",
+      "kỳ quan thiên nhiên"
+     ],
+     [
+      "litter",
+      "vứt rác bừa bãi"
+     ],
+     [
+      "landscape",
+      "phong cảnh"
+     ],
+     [
+      "backpack",
+      "ba lô"
+     ]
+    ],
+    "why": "Các từ vựng này được định nghĩa chính xác trong phần từ vựng của bài học."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "đổi 2 cụm từ ngoài sách"
+}

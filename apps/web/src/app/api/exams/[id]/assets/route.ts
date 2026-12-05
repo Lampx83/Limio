@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
@@ -83,6 +84,9 @@ export async function POST(
   }
 
   const examId = params.id;
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
+
   const buf = Buffer.from(await file.arrayBuffer());
   // Ảnh: đuôi file và content-type lấy từ byte thật, vì `file.type` chỉ là lời
   // khai của trình duyệt theo đuôi tên file (xem `imageSniff.ts`). Âm thanh vẫn

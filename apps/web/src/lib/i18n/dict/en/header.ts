@@ -47,6 +47,7 @@ export const enHeader: PartialDict<typeof viHeader> = {
   "nav.myCourses": "My courses",
   "nav.schedule": "Schedule",
   "nav.goals": "Goals",
+  "nav.review": "Review",
   "nav.notes": "Notes",
   "nav.skills": "Skills",
   "nav.badges": "Badges",

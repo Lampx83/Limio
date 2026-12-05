@@ -1,5 +1,5 @@
 import { createReadStream, promises as fs } from "node:fs";
-import { Readable } from "node:stream";
+import { Readable, Transform } from "node:stream";
 import { NextResponse } from "next/server";
 import { localAbsPath, storageFor } from "./storage";
 import type { StorageKey } from "./storage-keys";
@@ -57,6 +57,42 @@ function readableToWeb(stream: Readable): ReadableStream<Uint8Array> {
   });
 }
 
+/** Luồng S3 không nhả được byte nào cho bên đọc quá hạn này thì đóng; trình duyệt tự xin lại đoạn còn thiếu bằng Range. */
+export const IDLE_STREAM_MS = 120_000;
+
+/**
+ * Bọc một luồng S3 để nó không giữ socket mãi khi không ai đọc: pool socket tới mỗi NAS có hạn (256 mỗi web), socket kẹt
+ * không tự trả về (sự cố 05/12/2026). Đóng nguồn KHÔNG kèm lỗi, để việc bên đọc bỏ ngang không bị tính là NAS hỏng.
+ */
+export function closeIfIdle(source: Readable, idleMs = IDLE_STREAM_MS): Readable {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const arm = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      source.destroy();
+      out.destroy(new Error("idle_stream"));
+    }, idleMs);
+  };
+  const out = new Transform({
+    transform(chunk, _encoding, done) {
+      arm();
+      done(null, chunk);
+    },
+  });
+  out.on("error", () => {});
+  out.once("close", () => {
+    clearTimeout(timer);
+    if (!source.readableEnded) source.destroy();
+  });
+  source.once("error", (e) => out.destroy(e));
+  source.once("close", () => {
+    if (!source.readableEnded) out.destroy();
+  });
+  arm();
+  source.pipe(out);
+  return out;
+}
+
 /**
  * Stream a local file with HTTP Range support. Used by lesson video + PDF
  * serving where seek/scrub matters. When `absPath` is null (file lives on S3),
@@ -101,8 +137,8 @@ export async function streamWithRange(
     }
     const clampedEnd = Math.min(end, total - 1);
     const chunkSize = clampedEnd - start + 1;
-    const stream = createReadStream(absPath, { start, end: clampedEnd });
-    return new NextResponse(readableToWeb(stream), {
+    const body = req.method === "HEAD" ? null : readableToWeb(createReadStream(absPath, { start, end: clampedEnd }));
+    return new NextResponse(body, {
       status: 206,
       headers: {
         "content-type": contentType,
@@ -114,8 +150,8 @@ export async function streamWithRange(
     });
   }
 
-  const stream = createReadStream(absPath);
-  return new NextResponse(readableToWeb(stream), {
+  const body = req.method === "HEAD" ? null : readableToWeb(createReadStream(absPath));
+  return new NextResponse(body, {
     headers: {
       "content-type": contentType,
       "content-length": String(total),
@@ -171,20 +207,27 @@ export async function streamStorageWithRange(
   // Chỉ cắt khi client chủ động xin Range (206 cho phép trả ít hơn đã xin). Không có header Range thì phải trả
   // đủ file với 200 — cắt cụt rồi vẫn báo 200 là làm hỏng file tải về.
   const capped = range ? Math.min(end ?? total - 1, start + MAX_RANGE_BYTES - 1) : (end ?? total - 1);
+  const respond = (body: ReadableStream<Uint8Array> | null, from: number, to: number, size: number) => {
+    const headers: Record<string, string> = {
+      "content-type": contentType,
+      "content-length": String(to - from + 1),
+      "accept-ranges": "bytes",
+      "cache-control": "public, max-age=604800, immutable",
+    };
+    if (range) headers["content-range"] = `bytes ${from}-${to}/${size}`;
+    return new NextResponse(body, { status: range ? 206 : 200, headers });
+  };
+  // Next tự phục vụ HEAD bằng handler GET rồi bỏ thân trả về mà không đọc: mở luồng S3 ở đây là mất hẳn một socket.
+  if (req.method === "HEAD") return respond(null, start, Math.min(capped, total - 1), total);
+
   const part = await adapter.getRange(key.key, start, capped);
   if (!part) return null;
+  // Client đã bỏ đi trong lúc chờ kho: sự kiện abort không bắn lại nữa, phải tự đóng.
+  if (req.signal?.aborted) {
+    part.body.destroy();
+    return new NextResponse(null, { status: 499 });
+  }
   // Client ngắt giữa chừng (đóng tab, tua) thì đóng luôn luồng S3, không để socket treo tới khi đọc hết đoạn.
   req.signal?.addEventListener("abort", () => part.body.destroy(), { once: true });
-
-  const headers: Record<string, string> = {
-    "content-type": contentType,
-    "content-length": String(part.end - part.start + 1),
-    "accept-ranges": "bytes",
-    "cache-control": "public, max-age=604800, immutable",
-  };
-  if (range) headers["content-range"] = `bytes ${part.start}-${part.end}/${part.total}`;
-  return new NextResponse(readableToWeb(part.body), {
-    status: range ? 206 : 200,
-    headers,
-  });
+  return respond(readableToWeb(closeIfIdle(part.body)), part.start, part.end, part.total);
 }

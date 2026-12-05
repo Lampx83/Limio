@@ -9,6 +9,24 @@ import { isSessionOpen } from "./session-window";
 import { assertLegacyOralEnabled, isLegacyOralDisabled } from "./legacy-oral-switch";
 import { pickOralTopicForAttempt } from "./oral-topics";
 import { ExamError } from "./types";
+import { assertUsageQuota } from "../plans/quota";
+import { resolveCourseOwner } from "../storage/ledger";
+import { assertOralOwnerTokenBudget } from "./oral-token-budget";
+
+/**
+ * Hạn mức lượt vấn đáp AI theo tháng và ví token của chủ chi phí (người tạo đề, không thì
+ * chủ khoá; token của lượt trừ vào ví người này ở core-feedback `runOralExamTurn`).
+ * Chỉ gọi ở chỗ tạo lượt MỚI hoặc mở buổi — lượt đang làm/nối lại không đi qua đây.
+ */
+async function assertOralMonthlyQuota(
+  exam: { courseId: string | null; createdById?: string | null },
+  db: PrismaClient,
+) {
+  const owner = exam.createdById ?? (exam.courseId ? await resolveCourseOwner(exam.courseId, db) : null);
+  if (!owner) return;
+  await assertUsageQuota({ userId: owner }, "ai_oral.monthly_attempts", { increment: 1, db });
+  await assertOralOwnerTokenBudget(owner);
+}
 
 // Alphabet không có ký tự dễ nhầm (0/O, 1/I/l) — cùng tiêu chí với code-access.ts
 // nhưng viết riêng, không import từ đó: mã tham gia vấn đáp là một khái niệm
@@ -120,7 +138,7 @@ export async function startOralExamAttempt(
 ): Promise<{ attemptId: string; durationSec: number; resumed: boolean }> {
   const exam = await db.exam.findUnique({
     where: { id: examId },
-    select: { id: true, courseId: true, kind: true, attemptPolicy: true, maxAttempts: true },
+    select: { id: true, courseId: true, createdById: true, kind: true, attemptPolicy: true, maxAttempts: true },
   });
   if (!exam) throw new ExamError("exam_not_found");
   if (exam.kind !== "oral") throw new ExamError("exam_not_oral");
@@ -141,6 +159,7 @@ export async function startOralExamAttempt(
   if (decision === "already_submitted") throw new ExamError("attempt_already_submitted");
   // Sau các nhánh "resume": lượt đang làm dở luôn được làm nốt, chỉ lượt MỚI mới bị chặn khi bản cũ đã tắt.
   await assertLegacyOralEnabled(db);
+  await assertOralMonthlyQuota(exam, db);
 
   const attemptId = randomUUID();
   const durationSec = eligibility.durationSec;
@@ -216,6 +235,7 @@ export async function openOralExamSession(
   await assertCanEditExam(actorUserId, exam, db);
   if (exam.kind !== "oral") throw new ExamError("exam_not_oral");
   await assertLegacyOralEnabled(db);
+  await assertOralMonthlyQuota(exam, db);
 
   const wasDraft = exam.status === "draft";
   if (wasDraft) {
@@ -241,6 +261,8 @@ export async function openOralExamSession(
   });
 
   if (!existing) {
+    // Không chụp maxCandidates theo gói: đường vấn đáp không kiểm số thí sinh
+    // (giới hạn của vấn đáp là lượt/tháng ở assertOralMonthlyQuota).
     for (let i = 0; i < 5; i++) {
       const joinCode = generateOralJoinCode();
       try {
@@ -253,6 +275,7 @@ export async function openOralExamSession(
             opensAt: new Date(),
             closesAt: null,
             scale: "simple",
+            createdById: actorUserId,
             oralJoinCode: joinCode,
             durationOverrideMin: opts.durationOverrideMin ?? null,
           },
@@ -416,7 +439,15 @@ export async function joinOralSessionByCode(
       timingMode: true,
       status: true,
       exam: {
-        select: { id: true, courseId: true, kind: true, durationMin: true, attemptPolicy: true, maxAttempts: true },
+        select: {
+          id: true,
+          courseId: true,
+          createdById: true,
+          kind: true,
+          durationMin: true,
+          attemptPolicy: true,
+          maxAttempts: true,
+        },
       },
     },
   });
@@ -442,6 +473,7 @@ export async function joinOralSessionByCode(
   if (decision === "limit_reached") throw new ExamError("attempt_limit_reached");
   if (decision === "already_submitted") throw new ExamError("attempt_already_submitted");
   await assertLegacyOralEnabled(db);
+  await assertOralMonthlyQuota(session.exam, db);
 
   const attemptId = randomUUID();
   const durationSec = (session.durationOverrideMin ?? session.exam.durationMin) * 60;

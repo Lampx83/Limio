@@ -64,6 +64,8 @@ interface ActiveCuepoint {
 interface Props {
   /** Source URL — same-origin path or absolute http(s). */
   url: string;
+  /** Ảnh bìa hiện trước khi phát. */
+  poster?: string;
   /** Cuepoints in any order; we sort & dedupe internally. */
   cuepoints: Cuepoint[];
   /** Owning ContentItem id — sent in the cuepoint event payload. */
@@ -76,6 +78,7 @@ interface Props {
 
 export default function VideoWithCuepoints({
   caption,
+  poster,
   url,
   cuepoints,
   contentItemId,
@@ -304,6 +307,7 @@ export default function VideoWithCuepoints({
       <video
         ref={videoRef}
         src={url}
+        poster={poster}
         controls
         // While the overlay is up, lock the native controls out completely so
         // the learner can't tap Play through the backdrop or hit Space-bar

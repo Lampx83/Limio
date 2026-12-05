@@ -252,6 +252,7 @@ export async function listMyCheckIns(
     where: {
       startsAt: { gte: start, lt: end },
       status: { not: "cancelled" },
+      adhoc: false,
       OR: [{ plannedTeacherId: actorUserId }, { plannedTeacherId: null, section: { instructorId: actorUserId } }, { checkIn: { teacherId: actorUserId } }],
     },
     orderBy: { startsAt: "asc" },
@@ -310,7 +311,7 @@ export async function getOrgReconciliation(
   }
   const org = await db.organization.findUnique({ where: { id: organizationId }, select: { checkinThresholdMin: true } });
   const meetings = await db.classMeeting.findMany({
-    where: { startsAt: { gte: bounds.start, lt: bounds.end }, status: { not: "cancelled" }, section: { course: { organizationId } } },
+    where: { startsAt: { gte: bounds.start, lt: bounds.end }, status: { not: "cancelled" }, adhoc: false, section: { course: { organizationId } } },
     orderBy: { startsAt: "asc" },
     include: MEETING_INCLUDE,
   });

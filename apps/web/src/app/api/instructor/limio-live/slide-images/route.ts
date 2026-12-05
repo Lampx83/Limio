@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { requireFeature } from "@/lib/session";
@@ -45,6 +46,9 @@ export async function POST(req: Request) {
   // `file.type` do trình duyệt khai theo đuôi tên file, không theo nội dung.
   // Đuôi file lưu trữ và content-type phải lấy từ byte thật, nếu không route
   // phục vụ sẽ gắn content-type lệch với nội dung (xem `imageSniff.ts`).
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
+
   const buf = Buffer.from(await file.arrayBuffer());
   const mime = sniffImageMime(buf);
   if (!mime) {

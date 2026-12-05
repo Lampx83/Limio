@@ -50,9 +50,11 @@ function Count({ n }: { n: number }) {
 export default function NewGameshowClient({
   quizzes,
   questionSets,
+  maxParticipants,
 }: {
   quizzes: QuizOption[];
   questionSets: QuestionSetOption[];
+  maxParticipants: number | null;
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<SourceTab>(questionSets.length > 0 ? "question-set" : "quiz");
@@ -155,6 +157,9 @@ export default function NewGameshowClient({
     <div className="mt-6 grid items-start gap-6 pb-20 lg:pb-0 lg:grid-cols-[minmax(0,1fr)_22rem]">
       {/* Cột trái: chọn nguồn câu hỏi */}
       <div className="min-w-0 space-y-4">
+        {maxParticipants != null && (
+          <p className="text-meta">Phòng tối đa {maxParticipants} người theo gói của thầy/cô.</p>
+        )}
         <div className="flex flex-wrap items-center gap-3">
           <div role="tablist" className="tool-segmented">
             <button role="tab" aria-selected={tab === "question-set"} aria-pressed={tab === "question-set"} onClick={() => setTab("question-set")}>

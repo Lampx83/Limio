@@ -1,0 +1,218 @@
+{
+ "unit": 1,
+ "kind": "p3",
+ "data": {
+  "intro": "Bài học này giúp bạn luyện đọc và viết các câu đơn giản về trường học mới của Phong và Thu. Bạn sẽ thực hành thì hiện tại đơn, trạng từ tần suất và từ vựng về đồ dùng học tập.",
+  "passage": {
+   "title": "My New School Friends",
+   "text": [
+    "This is Phong. He is in grade 6 at an international school. He wears a smart uniform every day. He always studies hard and helps his classmate, Thu. Thu is a new friend. She likes art and music very much. She usually plays football at the playground. They have lunch near the library. They are happy at their new school."
+   ]
+  },
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Đúng hay Sai (True/False)",
+    "items": [
+     {
+      "type": "tf",
+      "q": "Phong is in grade 5.",
+      "answer": false,
+      "why": "Trong bài đọc, câu 'He is in grade 6' cho thấy Phong học lớp 6, không phải lớp 5.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "Thu likes art and music.",
+      "answer": true,
+      "why": "Đoạn văn nói rõ: 'She likes art and music very much'.",
+      "level": 1
+     },
+     {
+      "type": "tf",
+      "q": "Phong and Thu have lunch in the classroom.",
+      "answer": false,
+      "why": "Bài đọc ghi họ ăn trưa 'near the library' (gần thư viện), không phải trong lớp học.",
+      "level": 2
+     },
+     {
+      "type": "tf",
+      "q": "Thu usually plays football at the playground.",
+      "answer": true,
+      "why": "Câu trong bài là 'She usually plays football at the playground'.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Trả lời câu hỏi (Answer the questions)",
+    "items": [
+     {
+      "type": "short",
+      "q": "What grade is Phong in?",
+      "answers": [
+       "He is in grade 6.",
+       "Phong is in grade 6."
+      ],
+      "why": "Bài đọc nói 'He is in grade 6'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "Does Thu like art?",
+      "answers": [
+       "Yes, she likes art.",
+       "Yes, she does."
+      ],
+      "why": "Câu hỏi Yes/No, bài đọc xác nhận 'She likes art'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "Where do they have lunch?",
+      "answers": [
+       "They have lunch near the library."
+      ],
+      "why": "Bài đọc ghi 'They have lunch near the library'.",
+      "level": 2
+     },
+     {
+      "type": "short",
+      "q": "Does Phong wear a smart uniform?",
+      "answers": [
+       "Yes, he does.",
+       "Yes, he wears a smart uniform every day."
+      ],
+      "why": "Bài đọc nói Phong mặc đồng phục gọn gàng mỗi ngày nên câu trả lời là Yes.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Viết lại câu (Rewrite the sentences)",
+    "items": [
+     {
+      "type": "short",
+      "q": "Make it negative: Thu likes music.",
+      "answers": [
+       "Thu does not like music.",
+       "Thu doesn't like music."
+      ],
+      "why": "Câu phủ định ở ngôi thứ ba số ít: does not + động từ nguyên mẫu.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it negative: Thu plays football.",
+      "answers": [
+       "Thu does not play football.",
+       "Thu doesn't play football."
+      ],
+      "why": "Chủ ngữ 'Thu' (she) ở thì hiện tại đơn, phủ định dùng 'does not' + động từ nguyên mẫu 'play'.",
+      "level": 3
+     },
+     {
+      "type": "short",
+      "q": "Make it a question: They are happy.",
+      "answers": [
+       "Are they happy?"
+      ],
+      "why": "Câu hỏi với động từ to be 'are' đảo lên đầu câu.",
+      "level": 3
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Hoàn thành hội thoại (Complete the dialogue)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Phong: Hi Thu! How often ____ you play football?",
+      "hint": "(do)",
+      "answers": [
+       "do"
+      ],
+      "why": "Câu hỏi thì hiện tại đơn với chủ ngữ 'you' dùng trợ động từ 'do'.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Thu: I usually ____ football at the playground.",
+      "hint": "(play)",
+      "answers": [
+       "play"
+      ],
+      "why": "Chủ ngữ 'I' đi với động từ nguyên mẫu: play.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Phong: ____ you like art?",
+      "hint": "(do)",
+      "answers": [
+       "do"
+      ],
+      "why": "Câu hỏi Yes/No với chủ ngữ 'you' ở đầu câu dùng 'Do' viết hoa.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Thu: Yes, I ____ art very much.",
+      "hint": "(like)",
+      "answers": [
+       "like"
+      ],
+      "why": "Câu khẳng định với chủ ngữ 'I' dùng động từ 'like'.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Sắp xếp các từ thành câu đúng",
+    "items": [
+     {
+      "type": "order",
+      "tokens": [
+       "Lan",
+       "likes",
+       "art",
+       "best"
+      ],
+      "why": "Câu khẳng định thì hiện tại đơn với chủ ngữ số ít (Lan) cần thêm 's' vào động từ (likes). Từ 'best' đứng cuối câu để nhấn mạnh sự yêu thích nhất.",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "She",
+       "never",
+       "plays",
+       "football",
+       "on",
+       "Mondays"
+      ],
+      "why": "Chủ ngữ (She) + trạng từ tần suất (never) + động từ chia theo ngôi số ít (plays) + tân ngữ (football) + cụm chỉ thời gian (on Mondays).",
+      "level": 3,
+      "alts": []
+     },
+     {
+      "type": "order",
+      "tokens": [
+       "Do",
+       "you",
+       "have",
+       "a",
+       "new",
+       "compass"
+      ],
+      "why": "Trợ động từ (Do) + chủ ngữ (you) + động từ chính (have) + tân ngữ (a new compass) để tạo câu hỏi Yes/No ở thì hiện tại đơn. Không có -s cho động từ sau 'Do you'.",
+      "level": 3,
+      "alts": []
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "Qwen soạn; Claude vá tay vài câu. | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | bù câu sắp xếp từ bằng Qwen | bỏ câu sắp xếp có hơn một thứ tự đúng | câu sắp xếp có altSequences do Qwen liệt kê"
+}

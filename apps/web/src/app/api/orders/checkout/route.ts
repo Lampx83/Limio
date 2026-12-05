@@ -17,22 +17,24 @@ export const runtime = "nodejs";
  * Combo (docs/tieu-chi/combo-khoa-hoc.md): { bundleId, provider: "vnpay" | "sepay" } — không có Stripe.
  * Cổng thanh toán SePay (docs/tieu-chi/thanh-toan-sepay-pg.md): { courseId, accessPlanId? | bundleId, provider: "sepay_pg" } →
  * { checkout: { orderId, url, fields } } (trình duyệt POST form tới url, giữ đúng thứ tự fields); quyền học chỉ do IPN cấp.
+ * Mua gói tài khoản (docs/tieu-chi/goi-tai-khoan.md): { planPriceId, provider: "sepay_pg" } → cùng dạng { checkout }; gói chỉ cấp ở IPN.
  * Chuyển khoản SePay (docs/tieu-chi/thanh-toan-sepay.md): { courseId, accessPlanId? | bundleId, provider: "sepay" } →
  * { sepay: <thông tin QR và nội dung chuyển khoản> }; quyền học chỉ do webhook cấp.
  */
 export async function POST(req: Request) {
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const body = (await readJson(req)) as { courseId?: string; bundleId?: string; accessPlanId?: string; provider?: string } | null;
+  const body = (await readJson(req)) as { courseId?: string; bundleId?: string; accessPlanId?: string; planPriceId?: string; provider?: string } | null;
 
   if (body?.provider === "sepay_pg") {
-    if (!body.courseId && !body.bundleId) return NextResponse.json({ error: "validation_failed" }, { status: 400 });
+    if (!body.courseId && !body.bundleId && !body.planPriceId) return NextResponse.json({ error: "validation_failed" }, { status: 400 });
     try {
       const r = await createSepayPgPayment({
         userId,
-        courseId: body.bundleId ? undefined : body.courseId,
+        planPriceId: body.planPriceId,
+        courseId: body.bundleId || body.planPriceId ? undefined : body.courseId,
         accessPlanId: body.accessPlanId,
-        bundleId: body.bundleId,
+        bundleId: body.planPriceId ? undefined : body.bundleId,
         origin: SITE_URL,
       });
       return NextResponse.json({ checkout: r });

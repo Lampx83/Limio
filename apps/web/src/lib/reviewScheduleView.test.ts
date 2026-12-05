@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nothingToReview, practiceWrongTotal, scheduleDayLabel, scheduleEnd, scheduleMax, scheduleTotal } from "./reviewScheduleView";
+import { dayTotal, scheduleQuestionTotal, nothingToReview, practiceWrongTotal, scheduleDayLabel, scheduleEnd, scheduleMax, scheduleTotal } from "./reviewScheduleView";
 
 const DAY = 24 * 60 * 60 * 1000;
 // 00:00 giờ VN ngày 03/10/2026 (thứ Bảy) = 2026-10-02T17:00:00Z.
@@ -39,5 +39,23 @@ describe("câu luyện nên làm lại và trạng thái xong", () => {
     for (const o of [{ dueToday: 1, practiceWrong: 0, hasSuggestion: false }, { dueToday: 0, practiceWrong: 1, hasSuggestion: false }, { dueToday: 0, practiceWrong: 0, hasSuggestion: true }]) {
       expect(nothingToReview(o)).toBe(false);
     }
+  });
+});
+
+describe("ôn câu làm sai trong lịch chung", () => {
+  const days = [
+    { dayStart: "2026-10-02T17:00:00.000Z", count: 2, questions: 3 },
+    { dayStart: "2026-10-03T17:00:00.000Z", count: 1 },
+  ];
+  it("cộng thẻ và câu; câu thiếu = 0", () => {
+    expect(dayTotal(days[0]!)).toBe(5);
+    expect(dayTotal(days[1]!)).toBe(1);
+    expect(scheduleTotal(days)).toBe(6);
+    expect(scheduleQuestionTotal(days)).toBe(3);
+    expect(scheduleMax(days)).toBe(5);
+  });
+  it("còn câu làm sai đến hạn thì chưa 'ôn xong'", () => {
+    expect(nothingToReview({ dueToday: 0, practiceWrong: 0, hasSuggestion: false, questionsDue: 2 })).toBe(false);
+    expect(nothingToReview({ dueToday: 0, practiceWrong: 0, hasSuggestion: false, questionsDue: 0 })).toBe(true);
   });
 });

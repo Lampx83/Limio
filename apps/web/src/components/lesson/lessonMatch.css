@@ -1,0 +1,97 @@
+/* Nối từ tương tác trong bài văn bản (data-match) — xem lib/lessonMatch.ts. Không phụ thuộc bảng màu bài học
+   (bài không chọn bảng màu vẫn dùng được); !important để thắng kiểu danh sách nội tuyến của bài nhập sẵn. */
+.lk-match { margin: 0.8rem 0 1rem; display: grid; gap: 0.75rem; }
+/* Cụm bên trái, nghĩa bên phải, đường nối ở giữa. Hàng hai cột cao bằng nhau (khoảng cách hàng nằm trong li) để
+   đầu đường rơi đúng giữa hàng. */
+.lk-match-board { display: grid; grid-template-columns: minmax(0, 2fr) clamp(6rem, 18%, 15rem) minmax(0, 3fr); }
+.lk-match-board > ol { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid; grid-auto-rows: 1fr; }
+.lk-match-board > ol > li { display: flex; margin: 0 !important; padding: 0.3rem 0 !important; }
+.lk-match-board > ol > li::marker { content: ""; }
+/* height 0 + min-height 100%: lớp vẽ cao theo hai cột, không tự đẩy khung cao theo tỉ lệ viewBox. */
+.lk-match-lines { display: block; width: 100%; height: 0; min-height: 100%; margin: 0 !important; overflow: visible; pointer-events: none; }
+.lk-match-lines path { fill: none; stroke: var(--pair, #64748b); stroke-width: 3px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lk-match-lines path[data-color="1"] { --pair: #2563eb; }
+.lk-match-lines path[data-color="2"] { --pair: #c026d3; }
+.lk-match-lines path[data-color="3"] { --pair: #ea580c; }
+.lk-match-lines path[data-color="4"] { --pair: #0d9488; }
+.lk-match-lines path[data-result="ok"] { --pair: #15803d; }
+.lk-match-lines path[data-result="no"] { --pair: #b91c1c; stroke-dasharray: 7 6; }
+
+.lk-match button[data-match-item],
+.lk-match button[data-match-choice] {
+  --pair: #64748b;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid rgb(100 116 139 / 0.3);
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+/* Chấm đầu dây: mép phải của cụm, mép trái của nghĩa; đặc khi đã nối. */
+.lk-match button[data-match-item]::after,
+.lk-match button[data-match-choice]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  box-sizing: border-box;
+  border: 2px solid var(--pair);
+  border-radius: 50%;
+  background: rgb(var(--surface, 255 255 255));
+  transform: translateY(-50%);
+}
+.lk-match button[data-match-item]::after { right: -0.45rem; }
+.lk-match button[data-match-choice]::before { left: -0.45rem; }
+.lk-match button[data-match-item][data-done]::after,
+.lk-match button[data-match-choice][data-picked]::before { background: var(--pair); }
+.lk-match button[data-color="1"] { --pair: #2563eb; }
+.lk-match button[data-color="2"] { --pair: #c026d3; }
+.lk-match button[data-color="3"] { --pair: #ea580c; }
+.lk-match button[data-color="4"] { --pair: #0d9488; }
+.lk-match button[data-match-item]:hover,
+.lk-match button[data-match-choice]:hover { border-color: rgb(100 116 139 / 0.65); }
+.lk-match button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.lk-match button[data-match-item][aria-pressed="true"] { border-color: var(--pair); background: color-mix(in srgb, var(--pair) 14%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pair) 25%, transparent); }
+.lk-match button[data-match-item][data-done],
+.lk-match button[data-match-choice][data-picked] { border-color: var(--pair); background: color-mix(in srgb, var(--pair) 9%, transparent); }
+
+.lk-match .lk-match-mark { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.95rem; background: rgb(100 116 139 / 0.16); }
+.lk-match button[data-match-item] .lk-match-mark { background: var(--pair); color: #fff; }
+.lk-match button[data-match-choice][data-picked] .lk-match-mark { background: var(--pair); color: #fff; }
+.lk-match .lk-match-text { flex: 1 1 auto; min-width: 0; }
+/* Cặp đã nối thể hiện bằng đường; chữ nhãn giữ lại cho trình đọc màn hình. */
+.lk-match .lk-match-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.lk-match button[data-result="ok"] { --pair: #15803d; border-color: #15803d !important; }
+.lk-match button[data-result="no"] { --pair: #b91c1c; border-color: #b91c1c !important; border-style: dashed !important; }
+.lk-match button[data-result] .lk-match-mark { background: var(--pair) !important; color: #fff !important; font-size: 0; }
+.lk-match button[data-result="ok"] .lk-match-mark::after { content: "✓"; font-size: 1rem; }
+.lk-match button[data-result="no"] .lk-match-mark::after { content: "✗"; font-size: 1rem; }
+
+.lk-match-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.lk-match-ctl button { border: 1.5px solid #2563eb; border-radius: 999px; padding: 0.45rem 1.2rem; font: inherit; font-size: 1rem; font-weight: 700; background: transparent; color: #2563eb; cursor: pointer; }
+.lk-match-ctl button[data-match-check] { background: #2563eb; color: #fff; }
+.lk-match-ctl button:disabled { opacity: 0.4; cursor: default; }
+.lk-match-status { flex: 1 1 14rem; font-size: 0.95rem; opacity: 0.85; }
+.dark .lk-match-ctl button[data-match-reset] { color: #93c5fd; border-color: #93c5fd; }
+
+@media (max-width: 640px) {
+  .lk-match-board { grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1.25fr); }
+  .lk-match button[data-match-item],
+  .lk-match button[data-match-choice] { gap: 0.45rem; padding: 0.4rem 0.5rem; font-size: 0.95rem; line-height: 1.35; }
+  .lk-match .lk-match-mark { width: 1.5rem; height: 1.5rem; font-size: 0.8rem; }
+}
+
+@media print { .lk-match-ctl, .lk-match-lines { display: none; } }

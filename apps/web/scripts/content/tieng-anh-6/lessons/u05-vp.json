@@ -1,0 +1,333 @@
+{
+ "unit": 5,
+ "kind": "vp",
+ "data": {
+  "intro": "Chào bạn! Trong bài học này, chúng ta sẽ cùng Nga và Duc khám phá những kỳ quan thiên nhiên tuyệt vời của Việt Nam. Chúng ta cũng sẽ học cách mang theo đồ du lịch cần thiết và nhớ những quy tắc quan trọng khi đi tham quan.",
+  "examples": [
+   {
+    "w": "amazing",
+    "ex": [
+     "Ha Long Bay is an amazing natural wonder.",
+     "Hạ Long Bay là một kỳ quan thiên nhiên tuyệt vời."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "backpack",
+    "ex": [
+     "Duc puts his map in his backpack.",
+     "Duc đặt bản đồ của mình vào trong ba lô."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "boat",
+    "ex": [
+     "We take a boat to see the islands.",
+     "Chúng tôi đi thuyền để xem các hòn đảo."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "compass",
+    "ex": [
+     "The compass shows us the north direction.",
+     "La bàn chỉ cho chúng ta hướng bắc."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "desert",
+    "ex": [
+     "There is no desert in Vietnam.",
+     "Không có sa mạc ở Việt Nam."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "island",
+    "ex": [
+     "Cat Ba is a beautiful island.",
+     "Cát Bà là một hòn đảo xinh đẹp."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "join in",
+    "ex": [
+     "Do you want to join in our hiking group?",
+     "Bạn có muốn tham gia nhóm đi bộ đường dài của chúng tôi không?"
+    ],
+    "tip": ""
+   },
+   {
+    "w": "landscape",
+    "ex": [
+     "The landscape of Phong Nha is very beautiful.",
+     "Phong cảnh của Phong Nha rất đẹp."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "litter",
+    "ex": [
+     "We must not litter in the national park.",
+     "Chúng ta không được vứt rác bừa bãi trong công viên quốc gia."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "man-made",
+    "ex": [
+     "The bridge is a man-made wonder.",
+     "Cây cầu là một kỳ quan nhân tạo."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "mount",
+    "ex": [
+     "Mount Fansipan is the highest mountain.",
+     "Đỉnh Fansipan là ngọn núi cao nhất."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "mountain range",
+    "ex": [
+     "The Hoang Lien Son is a long mountain range.",
+     "Hoàng Liên Sơn là một dãy núi dài."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "natural wonder",
+    "ex": [
+     "Vietnam has many natural wonders.",
+     "Việt Nam có nhiều kỳ quan thiên nhiên."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "plaster",
+    "ex": [
+     "You need a plaster if you hurt your foot.",
+     "Bạn cần một miếng băng gạc nếu làm đau chân."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "rock",
+    "ex": [
+     "There are big rocks near the waterfall.",
+     "Có những tảng đá lớn gần thác nước."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "show",
+    "ex": [
+     "The light show is very exciting.",
+     "Buổi trình diễn ánh sáng rất thú vị."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "suncream",
+    "ex": [
+     "Put on suncream before you go out.",
+     "Bôi kem chống nắng trước khi ra ngoài."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "waterfall",
+    "ex": [
+     "Ban Gioc is a famous waterfall.",
+     "Ban Giốc là một thác nước nổi tiếng."
+    ],
+    "tip": ""
+   }
+  ],
+  "pron": {
+   "explain": "Âm /t/ là âm vô thanh, bạn đặt đầu lưỡi sau răng trên và bật hơi mạnh ra, ví dụ như trong từ 'boat'. Âm /d/ là âm hữu thanh, bạn đặt lưỡi ở cùng vị trí nhưng rung dây thanh quản, ví dụ như trong từ 'desert'. Khi nghe, âm /t/ nghe ngắn và dứt khoát, còn âm /d/ nghe trầm và kéo dài hơn một chút.",
+   "a": [
+    "boat",
+    "plaster",
+    "island",
+    "waterfall",
+    "mount",
+    "rock"
+   ],
+   "b": [
+    "desert",
+    "wonder",
+    "compass",
+    "natural",
+    "landscape",
+    "backpack"
+   ],
+   "tips": [
+    "Đặt đầu lưỡi chạm vào răng trên khi phát âm /t/ và /d/.",
+    "Chạm tay vào cổ họng: /d/ sẽ rung, /t/ sẽ không rung.",
+    "Âm /t/ có nhiều hơi thoát ra hơn âm /d/."
+   ],
+   "twister": [
+    "The boat goes near the desert and the mountain range.",
+    "Con thuyền đi gần sa mạc và dãy núi."
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which word means 'kỳ quan thiên nhiên'?",
+    "options": [
+     "man-made wonder",
+     "natural wonder",
+     "mountain range",
+     "waterfall"
+    ],
+    "answer": 1,
+    "why": "Từ 'natural wonder' có nghĩa là kỳ quan thiên nhiên, đúng với định nghĩa trong bài."
+   },
+   {
+    "type": "mcq",
+    "q": "What do you do if you drop rubbish on the floor?",
+    "options": [
+     "litter",
+     "pack",
+     "show",
+     "join"
+    ],
+    "answer": 0,
+    "why": "'Litter' là động từ có nghĩa là vứt rác bừa bãi."
+   },
+   {
+    "type": "mcq",
+    "q": "Which item helps you find the north direction?",
+    "options": [
+     "suncream",
+     "plaster",
+     "compass",
+     "backpack"
+    ],
+    "answer": 2,
+    "why": "La bàn (compass) là dụng cụ dùng để chỉ hướng bắc."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word is a countable noun?",
+    "options": [
+     "suncream",
+     "water",
+     "backpack",
+     "sand"
+    ],
+    "answer": 2,
+    "why": "'Backpack' là danh từ đếm được, ta có thể nói 'one backpack', 'two backpacks'."
+   },
+   {
+    "type": "tf",
+    "q": "We must litter in the national park.",
+    "answer": false,
+    "why": "Chúng ta không được vứt rác bừa bãi (mustn't litter) ở công viên quốc gia."
+   },
+   {
+    "type": "tf",
+    "q": "Mount Fansipan is a mountain.",
+    "answer": true,
+    "why": "'Mount' có nghĩa là núi, nên Mount Fansipan là một ngọn núi."
+   },
+   {
+    "type": "tf",
+    "q": "There is a desert in Vietnam.",
+    "answer": false,
+    "why": "Việt Nam không có sa mạc (desert)."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "amazing",
+      "tuyệt vời"
+     ],
+     [
+      "backpack",
+      "ba lô"
+     ],
+     [
+      "compass",
+      "la bàn"
+     ],
+     [
+      "waterfall",
+      "thác nước"
+     ]
+    ],
+    "why": "Các từ vựng này đã được học trong bài và có nghĩa tương ứng như trên."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word has the sound /t/ at the end?",
+    "options": [
+     "desert",
+     "wonder",
+     "boat",
+     "island"
+    ],
+    "answer": 2,
+    "why": "Từ 'boat' kết thúc bằng âm /t/, các từ còn lại kết thúc bằng âm /d/."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word has the sound /d/ at the end?",
+    "options": [
+     "backpack",
+     "desert",
+     "plaster",
+     "mount"
+    ],
+    "answer": 1,
+    "why": "Từ 'desert' kết thúc bằng âm /d/ hữu thanh, các từ còn lại kết thúc bằng âm /t/ vô thanh."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word is different in pronunciation?",
+    "options": [
+     "waterfall",
+     "natural",
+     "landscape",
+     "suncream"
+    ],
+    "answer": 3,
+    "why": "Từ 'suncream' không chứa âm /t/ hoặc /d/ ở vị trí cuối từ như các từ khác trong nhóm này (waterfall, natural, landscape đều có âm /t/ hoặc /d/ ở cuối)."
+   },
+   {
+    "type": "fill",
+    "q": "You must not ____ in the park.",
+    "answers": [
+     "litter"
+    ],
+    "why": "Câu này nói về quy tắc, 'litter' là động từ nghĩa là vứt rác bừa bãi."
+   },
+   {
+    "type": "fill",
+    "q": "Duc puts his map in his ____.",
+    "answers": [
+     "backpack"
+    ],
+    "why": "'Backpack' là vật dụng để đựng đồ khi đi du lịch."
+   },
+   {
+    "type": "fill",
+    "q": "The ____ shows us the north.",
+    "answers": [
+     "compass"
+    ],
+    "why": "La bàn (compass) là dụng cụ chỉ hướng."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "vá từng mảnh bằng Qwen"
+}

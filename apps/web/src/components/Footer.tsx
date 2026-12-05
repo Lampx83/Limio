@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getFooterSettings, getRegisterEnabled } from "@/lib/site-settings";
 import { getT } from "@/lib/i18n/server";
 import type { MessageKey } from "@/lib/i18n/dict";
+import { AI_NOTICE, HSK_DISCLAIMER } from "@/lib/legal";
 
 /**
  * Hàng link ở footer tồn tại vì SEO, không phải vì điều hướng: header chỉ có
@@ -9,13 +10,16 @@ import type { MessageKey } from "@/lib/i18n/dict";
  * crawler đọc xong không có đường nào đi tiếp sang khoá khác. Vài link cố định
  * trên mọi trang cho Googlebot (và người đọc) lối quay lại catalog.
  */
-const FOOTER_LINKS: { href: string; label: MessageKey; needsRegister?: boolean }[] = [
+const FOOTER_LINKS: { href: string; label?: MessageKey; text?: string; needsRegister?: boolean }[] = [
   { href: "/", label: "footer.home" },
   { href: "/catalog", label: "footer.courses" },
   { href: "/gioi-thieu", label: "footer.about" },
   { href: "/xp-guide", label: "footer.xp" },
   { href: "/register", label: "header.register", needsRegister: true },
   { href: "/signin", label: "header.signIn" },
+  { href: "/dieu-khoan", text: "Điều khoản" },
+  { href: "/bao-mat", text: "Bảo mật" },
+  { href: "/hoan-tien", text: "Hoàn tiền" },
 ];
 
 export default async function Footer() {
@@ -38,10 +42,11 @@ export default async function Footer() {
           // `/gioi-thieu` là file tĩnh (rewrite), không phải route của Next —
           // prefetch RSC sẽ trượt và gây request thừa trên mọi trang.
           <Link key={l.href} href={l.href} className="link" prefetch={false}>
-            {t(l.label)}
+            {l.text ?? (l.label ? t(l.label) : "")}
           </Link>
         ))}
       </nav>
+      <p className="mx-auto mt-4 max-w-3xl px-4 text-center text-xs text-faint">{AI_NOTICE} {HSK_DISCLAIMER}</p>
       {text.trim() && <p className="mx-auto mt-4 max-w-3xl px-4 text-center">{text}</p>}
     </footer>
   );

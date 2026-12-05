@@ -1,3 +1,4 @@
+import { formatScore } from "@/lib/formatScore";
 import Link from "next/link";
 import { CheckCircle, Clock } from "lucide-react";
 import {
@@ -161,10 +162,10 @@ export default async function ExamSubmittedPage({
                 Điểm số
               </div>
               <div className="mt-1 text-3xl font-bold text-slate-900">
-                {result.score ?? 0}
+                {formatScore(result.score ?? 0)}
                 <span className="text-base font-normal text-faint">
                   {" "}
-                  / {result.totalPoints}
+                  / {formatScore(result.totalPoints)}
                 </span>
               </div>
             </div>

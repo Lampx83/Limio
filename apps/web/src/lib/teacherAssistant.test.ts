@@ -15,7 +15,7 @@ describe("danh mục điểm đến", () => {
   it("mã không trùng và đường dẫn nằm trong khu giảng viên", () => {
     const ids = ASSISTANT_DESTINATIONS.map((d) => d.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const d of ASSISTANT_DESTINATIONS) expect(d.href.startsWith("/instructor/")).toBe(true);
+    for (const d of ASSISTANT_DESTINATIONS) expect(d.href.startsWith("/instructor/") || d.href === "/me/goi").toBe(true);
   });
 });
 

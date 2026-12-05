@@ -1,0 +1,156 @@
+{
+ "unit": 1,
+ "kind": "s2",
+ "data": {
+  "intro": "Bài học hôm nay giúp các bạn nghe cuộc trò chuyện giữa Phong và Thu về ngôi trường mới của họ. Sau đó, các bạn sẽ viết một đoạn văn ngắn giới thiệu về trường của mình.",
+  "script": [
+   {
+    "who": "Phong",
+    "en": "Hi Thu! This is my new school. It is an international school.",
+    "vi": "Chào Thu! Đây là trường mới của mình. Đó là một trường quốc tế."
+   },
+   {
+    "who": "Thu",
+    "en": "Wow! It is very large. I love the swimming pool near the classroom.",
+    "vi": "Wow! Nó rất lớn. Tớ thích bể bơi gần lớp học."
+   },
+   {
+    "who": "Phong",
+    "en": "Yes, I often go there. My favourite subject is art. I like to paint pictures.",
+    "vi": "Ừ, mình thường đến đó. Môn học yêu thích của mình là mỹ thuật. Tớ thích vẽ tranh."
+   },
+   {
+    "who": "Thu",
+    "en": "I usually study English and maths. Do you have a calculator for maths?",
+    "vi": "Tớ thường học tiếng Anh và toán. Cậu có máy tính bỏ túi cho môn toán không?"
+   },
+   {
+    "who": "Phong",
+    "en": "Yes, I have one. I always look smart in my school uniform.",
+    "vi": "Có, mình có một cái. Mình luôn trông gọn gàng trong đồng phục trường."
+   },
+   {
+    "who": "Thu",
+    "en": "That is nice. My classmate Lan helps me with homework. We share things.",
+    "vi": "Tuyệt quá. Bạn cùng lớp Lan giúp mình làm bài tập về nhà. Chúng mình chia sẻ đồ đạc."
+   },
+   {
+    "who": "Phong",
+    "en": "Do you like the library? I read books there every day.",
+    "vi": "Cậu có thích thư viện không? Mình đọc sách ở đó mỗi ngày."
+   },
+   {
+    "who": "Thu",
+    "en": "Yes, I like it. I never go there on Mondays. I go to the art club.",
+    "vi": "Có, tớ thích nó. Tớ không bao giờ đến đó vào thứ Hai. Tớ đến câu lạc bộ mỹ thuật."
+   },
+   {
+    "who": "Phong",
+    "en": "Great! Let us meet at the break time. I have a secret for you.",
+    "vi": "Tuyệt vời! Hãy gặp nhau vào giờ ra chơi. Mình có một bí mật cho cậu."
+   },
+   {
+    "who": "Thu",
+    "en": "Okay! I remember. See you later, Phong!",
+    "vi": "Được rồi! Tớ nhớ rồi. Hẹn gặp lại sau, Phong!"
+   }
+  ],
+  "listen_tips": [
+   "Nghe kỹ các từ chỉ hoạt động như 'study', 'paint', 'read' để biết Phong và Thu làm gì.",
+   "Chú ý các trạng từ tần suất như 'often', 'usually', 'never' để biết thói quen của nhân vật.",
+   "Lắng nghe tên các môn học và địa điểm như 'swimming pool', 'library', 'art club'."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What is Phong's favourite subject?",
+    "options": [
+     "Maths",
+     "Art",
+     "English",
+     "History"
+    ],
+    "answer": 1,
+    "why": "Phong nói: 'My favourite subject is art.'"
+   },
+   {
+    "type": "mcq",
+    "q": "Where does Thu go on Mondays?",
+    "options": [
+     "The library",
+     "The swimming pool",
+     "The art club",
+     "The cinema"
+    ],
+    "answer": 2,
+    "why": "Thu nói: 'I never go there on Mondays. I go to the art club.'"
+   },
+   {
+    "type": "mcq",
+    "q": "How does Phong look in his uniform?",
+    "options": [
+     "Smart",
+     "Hungry",
+     "Late",
+     "Small"
+    ],
+    "answer": 0,
+    "why": "Phong nói: 'I always look smart in my school uniform.'"
+   },
+   {
+    "type": "tf",
+    "q": "Thu has a calculator for her maths lessons.",
+    "answer": false,
+    "why": "Thu hỏi Phong: 'Do you have a calculator for maths?', nghĩa là cô ấy không có."
+   },
+   {
+    "type": "fill",
+    "q": "Phong and Thu want to meet at the ____ time.",
+    "answers": [
+     "break"
+    ],
+    "why": "Phong nói: 'Let us meet at the break time.'"
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "swimming pool",
+      "bể bơi"
+     ],
+     [
+      "calculator",
+      "máy tính bỏ túi"
+     ],
+     [
+      "uniform",
+      "đồng phục"
+     ],
+     [
+      "classmate",
+      "bạn cùng lớp"
+     ]
+    ],
+    "why": "Các từ vựng này xuất hiện trong bài nghe và có nghĩa như trên."
+   }
+  ],
+  "writing": {
+   "task": "Viết một đoạn văn ngắn (60-90 từ) giới thiệu về ngôi trường mới của bạn. Hãy nói về tên trường, các môn học yêu thích, và một hoạt động bạn thường làm ở trường.",
+   "outline": [
+    "Câu 1: Giới thiệu tên trường của bạn (trường quốc tế, trường nội trú, v.v.).",
+    "Câu 2: Nói về các môn học bạn thích và tại sao.",
+    "Câu 3: Mô tả một hoạt động bạn thường làm ở trường (đọc sách, chơi bóng, vẽ tranh).",
+    "Câu 4: Nói về bạn bè và việc giúp đỡ nhau ở trường.",
+    "Câu 5: Kết luận cảm xúc của bạn về ngôi trường."
+   ],
+   "model": "This is my new school. It is a large international school. I love this school because it is interesting. My favourite subject is science. I often study science in the classroom. I also like the swimming pool. I sometimes go there with my friends. My classmate Nam helps me with my homework. We share our books. I always look smart in my uniform. I am happy in this school.",
+   "checklist": [
+    "Bạn có dùng thì hiện tại đơn đúng không (đặc biệt là thêm 's' cho he/she/it)?",
+    "Bạn có dùng đúng các trạng từ tần suất (always, usually, often, sometimes)?",
+    "Bạn có sử dụng đúng từ vựng về trường học và hoạt động không?",
+    "Đoạn văn có đủ 60-90 từ và các câu có mạch lạc không?"
+   ]
+  }
+ },
+ "unresolved": []
+}

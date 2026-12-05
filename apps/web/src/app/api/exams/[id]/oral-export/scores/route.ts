@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
-import * as XLSX from "xlsx";
 import { prisma } from "@feedbackme/db";
-import { assertCanEditExam, CourseAuthzError, slugify } from "@feedbackme/core-lms";
+import { assertCanEditExam, CourseAuthzError } from "@feedbackme/core-lms";
 import { requireUserId } from "@/lib/session";
-import { formatDateTime } from "@/lib/datetime";
+import {
+  buildOralScoresWorkbook,
+  contentDisposition,
+  examResultsFilename,
+  type OralScoresRow,
+} from "@/lib/examResultsWorkbook";
 
 export const runtime = "nodejs";
 
@@ -44,10 +48,14 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
       startedAt: true,
       submittedAt: true,
       status: true,
+      session: { select: { title: true, code: true } },
+      // Cùng cách đếm với bảng điểm đề thi (results.ts): chỉ sự kiện rời tab.
+      _count: { select: { incidents: { where: { type: "tab_blur" } } } },
       user: { select: { displayName: true, email: true, studentCode: true } },
       oralEvaluation: {
         select: {
           aiSuggestedScore: true,
+          aiSummary: true,
           instructorScore: true,
           instructorNotes: true,
           status: true,
@@ -76,47 +84,52 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
   }
   const hasMulti = Array.from(byUser.values()).some((l) => l.length > 1);
 
-  const rows = attempts.map((a) => ({
-    "Họ tên": a.user?.displayName ?? "",
+  // Khuôn file giống "Bảng điểm" của đề thi (xem buildOralScoresWorkbook). Điểm là điểm giảng viên đã chốt; điểm AI chỉ là đề xuất.
+  // Lớp học của sinh viên trong khoá: để phân biệt các lớp cùng thi chung một mã. Lớp mặc định (ẩn) thì để trống.
+  const userIds = Array.from(new Set(attempts.flatMap((a) => (a.userId ? [a.userId] : []))));
+  const enrollments =
+    exam.courseId && userIds.length > 0
+      ? await prisma.enrollment.findMany({
+          where: { courseId: exam.courseId, userId: { in: userIds } },
+          select: { userId: true, section: { select: { name: true, isDefault: true } } },
+        })
+      : [];
+  const classOf = new Map(enrollments.map((e) => [e.userId, e.section.isDefault ? null : e.section.name]));
+
+  const rows: OralScoresRow[] = attempts.map((a) => ({
+    displayName: a.user?.displayName ?? "",
     // Do chính sinh viên tự khai ở Cài đặt (không xác thực) — để trống khi chưa khai.
-    "Mã sinh viên": a.user?.studentCode ?? "",
-    "Email": a.user?.email ?? "",
-    ...(hasMulti
-      ? { "Lượt": attemptNo.get(a) ?? 1, "Tính điểm": counted.has(a) ? "✓ (cao nhất)" : "" }
-      : {}),
-    "Trạng thái": a.status === "graded" ? "Đã chấm" : "Chờ chấm",
-    "Điểm AI đề xuất": a.oralEvaluation?.aiSuggestedScore ?? "",
-    "Điểm GV chốt": a.oralEvaluation?.instructorScore ?? "",
-    "Trạng thái duyệt": STATUS_LABEL[a.oralEvaluation?.status ?? "pending_review"],
-    "Nhận xét GV": a.oralEvaluation?.instructorNotes ?? "",
-    "Ngày nộp": a.submittedAt ? formatDateTime(a.submittedAt) : "",
-    "Ngày chấm": a.oralEvaluation?.gradedAt ? formatDateTime(a.oralEvaluation.gradedAt) : "",
+    mssv: a.user?.studentCode ?? null,
+    email: a.user?.email ?? null,
+    sessionTitle: a.session?.title ?? a.session?.code ?? null,
+    className: (a.userId ? classOf.get(a.userId) : null) ?? null,
+    tabSwitchCount: a._count.incidents,
+    attemptNo: attemptNo.get(a) ?? 1,
+    counted: counted.has(a),
+    graded: a.status === "graded",
+    score: a.oralEvaluation?.instructorScore ?? null,
+    aiScore: a.oralEvaluation?.aiSuggestedScore ?? null,
+    reviewLabel: STATUS_LABEL[a.oralEvaluation?.status ?? "pending_review"] ?? "Chờ duyệt",
+    submittedAt: a.submittedAt,
+    gradedAt: a.oralEvaluation?.gradedAt ?? null,
+    // Đề xuất cũ bị cắt dở có thể còn là khối JSON thô: không đưa ra file.
+    aiSummary: a.oralEvaluation?.aiSummary && !a.oralEvaluation.aiSummary.trimStart().startsWith("{") ? a.oralEvaluation.aiSummary : "",
+    instructorNotes: a.oralEvaluation?.instructorNotes ?? "",
   }));
 
-  const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.json_to_sheet(rows);
-  ws["!cols"] = [
-    { wch: 24 },
-    { wch: 16 },
-    { wch: 28 },
-    ...(hasMulti ? [{ wch: 8 }, { wch: 14 }] : []),
-    { wch: 12 },
-    { wch: 16 },
-    { wch: 14 },
-    { wch: 18 },
-    { wch: 40 },
-    { wch: 18 },
-    { wch: 18 },
-  ];
-  XLSX.utils.book_append_sheet(wb, ws, "Điểm vấn đáp");
-
-  const buf = XLSX.write(wb, { type: "buffer", bookType: "xlsx" }) as Buffer;
-  const dateStr = new Date().toISOString().slice(0, 10);
-  const filename = `diem-van-dap_${slugify(exam.title) || "de-thi"}_${dateStr}.xlsx`;
+  const exportedAt = new Date();
+  const buf = await buildOralScoresWorkbook({
+    examTitle: exam.title,
+    exportedAt,
+    showAttempts: hasMulti,
+    totalPoints: 100,
+    rows,
+  });
+  const name = examResultsFilename("Bảng điểm vấn đáp", exam.title, exportedAt, "xlsx");
   return new NextResponse(new Uint8Array(buf), {
     headers: {
       "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "content-disposition": `attachment; filename="${filename}"`,
+      "content-disposition": contentDisposition(name),
       "content-length": String(buf.length),
     },
   });

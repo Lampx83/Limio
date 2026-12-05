@@ -1,18 +1,16 @@
 /**
- * Tuỳ chọn đọc của học viên cho khoá ngoại ngữ (docs/tieu-chi/limio-language-ux-p0.md, mục D): pinyin luôn hiện / chạm để xem / ẩn, và cỡ chữ.
+ * Tuỳ chọn đọc của học viên cho khoá ngoại ngữ (docs/tieu-chi/limio-language-ux-p0.md, mục D): pinyin luôn hiện / chạm để xem / ẩn, và bản dịch.
  * Nhớ theo khoá trong localStorage. Phần thuần để kiểm thử; giao diện ở `components/language/ReaderPrefs.tsx`.
  */
 export type PinyinMode = "show" | "tap" | "off";
-export type TextSize = "m" | "l" | "xl";
 
 export interface ReaderPrefs {
   pinyin: PinyinMode;
   /** Bản dịch (lời thoại…): cùng ba mức với pinyin, nhưng MẶC ĐỊNH ẨN (trừ khoá nhập môn, xem `defaultReaderPrefsFor`). */
   translation: PinyinMode;
-  size: TextSize;
 }
 
-export const DEFAULT_READER_PREFS: ReaderPrefs = { pinyin: "show", translation: "off", size: "m" };
+export const DEFAULT_READER_PREFS: ReaderPrefs = { pinyin: "show", translation: "off" };
 
 /**
  * Khoá nhập môn cho người chưa biết tiếng Trung: bản dịch hiện sẵn, học viên tự ẩn khi đã quen. Người mới đọc pinyin chưa thạo
@@ -24,7 +22,6 @@ export function defaultReaderPrefsFor(slug: string | undefined): ReaderPrefs {
   return slug && TRANSLATION_SHOWN_BY_DEFAULT_SLUGS.has(slug) ? { ...DEFAULT_READER_PREFS, translation: "show" } : DEFAULT_READER_PREFS;
 }
 export const PINYIN_MODES: readonly PinyinMode[] = ["show", "tap", "off"];
-export const TEXT_SIZES: readonly TextSize[] = ["m", "l", "xl"];
 
 export const readerPrefsKey = (slug: string) => `limio:reader:${slug}`;
 
@@ -36,7 +33,6 @@ export function parseReaderPrefs(raw: string | null | undefined, defaults: Reade
     return {
       pinyin: PINYIN_MODES.includes(v?.pinyin as PinyinMode) ? (v!.pinyin as PinyinMode) : defaults.pinyin,
       translation: PINYIN_MODES.includes(v?.translation as PinyinMode) ? (v!.translation as PinyinMode) : defaults.translation,
-      size: TEXT_SIZES.includes(v?.size as TextSize) ? (v!.size as TextSize) : defaults.size,
     };
   } catch {
     return defaults;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ASSISTANT_DESTINATIONS } from "./teacherAssistant";
+import { ASSISTANT_DESTINATIONS, hiddenAssistantIds } from "./teacherAssistant";
 import { ASSISTANT_LIMITS, GUIDES, MAX_GUIDES_PER_TURN, pickIdeaSeeds, selectGuides } from "./teacherAssistantGuide";
 
 describe("kho hướng dẫn", () => {
@@ -151,5 +151,37 @@ describe("tình huống dùng tính năng (ngữ cảnh áp dụng)", () => {
   it("pickIdeaSeeds: seed âm hoặc rất lớn vẫn không lỗi", () => {
     expect(pickIdeaSeeds(-7, 3)).toHaveLength(3);
     expect(pickIdeaSeeds(10 ** 9, 3)).toHaveLength(3);
+  });
+});
+
+describe("tầng gói tắt ⇒ Lily không thấy mục Gói tài khoản", () => {
+  it("hiddenAssistantIds chỉ ẩn khi tắt", () => {
+    expect(hiddenAssistantIds(true).size).toBe(0);
+    expect(hiddenAssistantIds(false).has("plans")).toBe(true);
+    expect(ASSISTANT_DESTINATIONS.some((d) => d.id === "plans")).toBe(true);
+  });
+  it("selectGuides và pickIdeaSeeds bỏ mục plans khi bị loại", () => {
+    const q = "nâng cấp gói tài khoản thế nào";
+    expect(selectGuides(q).some((g) => g.id === "plans")).toBe(true);
+    expect(selectGuides(q, [], undefined, hiddenAssistantIds(false)).some((g) => g.id === "plans")).toBe(false);
+    const title = GUIDES.find((g) => g.id === "plans")!.title;
+    for (let seed = 0; seed < GUIDES.length * 3; seed++) {
+      expect(pickIdeaSeeds(seed, 5, hiddenAssistantIds(false)).some((x) => x.startsWith(title))).toBe(false);
+    }
+  });
+});
+
+describe("giới hạn của điểm danh QR", () => {
+  it("Lily nói rõ link hoặc ảnh mã gửi cho người vắng vẫn dùng được và không bị gắn nhãn", () => {
+    const body = GUIDES.find((g) => g.id === "diem-danh-qr-theo-doi")!.body;
+    expect(body).toContain("gửi link, ảnh mã hoặc gọi video cho người vắng");
+    expect(body).toContain("khoảng 25 giây");
+    expect(body).toContain("không bị gắn nhãn nào");
+  });
+});
+
+describe("giới hạn của điểm danh QR trong danh sách Limio chưa có", () => {
+  it("nói cả link và ảnh mã gửi từ trong lớp ra ngoài", () => {
+    expect(ASSISTANT_LIMITS).toContain("gửi link, ảnh mã hoặc gọi video cho người vắng");
   });
 });

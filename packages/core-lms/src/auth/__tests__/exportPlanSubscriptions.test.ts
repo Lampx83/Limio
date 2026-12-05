@@ -42,6 +42,27 @@ describe("dữ liệu cá nhân — thuê bao gói", () => {
     expect(json).not.toContain("org_truong");
   });
 
+  it("exportProfile có planOrders (đơn mua gói) của chính người đó, không lộ email người khác", async () => {
+    const { learner, other } = await setup();
+    const pro = await prisma.plan.findUniqueOrThrow({ where: { key: "pro" } });
+    const year = await prisma.planPrice.create({ data: { planId: pro.id, period: "year", amountVnd: 990_000 } });
+    const paidAt = new Date();
+    const mine = await prisma.order.create({
+      data: { userId: learner, planPriceId: year.id, amountCents: 990_000, currency: "VND", provider: "sepay_pg", status: "paid", paidAt, providerRef: `EXP-${Date.now()}-a` },
+    });
+    await prisma.order.create({
+      data: { userId: other, planPriceId: year.id, amountCents: 990_000, currency: "VND", provider: "sepay_pg", status: "paid", paidAt, providerRef: `EXP-${Date.now()}-b` },
+    });
+    const otherEmail = (await prisma.user.findUniqueOrThrow({ where: { id: other } })).email;
+
+    const out = await exportProfile(learner);
+    expect(out.planOrders).toEqual([
+      { id: mine.id, planKey: "pro", period: "year", amountVnd: 990_000, status: "paid", createdAt: mine.createdAt, paidAt },
+    ]);
+    expect(JSON.stringify(out)).not.toContain(otherEmail);
+    expect("orders" in out).toBe(false);
+  });
+
   it("deleteUser xoá thuê bao cá nhân, giữ thuê bao của tổ chức và của người khác", async () => {
     const { admin, learner, other, org } = await setup();
     await deleteUser(admin, learner);

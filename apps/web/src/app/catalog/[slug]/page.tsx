@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { CourseHeroCover } from "@/components/course/CourseHeroBook";
+import { CourseFlipbookLink, CourseHeroCover } from "@/components/course/CourseHeroBook";
+import { bookForCourse } from "@/lib/books";
 import { taughtByNames } from "@/lib/taughtBy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { getCourseDetail, CourseError, isUserEnrolled, minutesOf } from "@feedbackme/core-lms";
+import { canAccessProtectedMedia, getCourseDetail, CourseError, isUserEnrolled, minutesOf } from "@feedbackme/core-lms";
+import { visibleOutline } from "@/lib/courseOutline";
 import { getLeaderboard } from "@feedbackme/core-gamification";
 import { auth } from "@/lib/auth";
 import EnrollButton, { type AccessPlanOption } from "@/components/EnrollButton";
@@ -96,13 +98,15 @@ export default async function CourseDetailPage({
     getPaymentEnabled(),
     getSpaceForCourseSlug(params.slug),
   ]);
-  let course;
+  let found;
   try {
-    course = await getCourseDetail(params.slug, session?.user?.id ?? null);
+    found = await getCourseDetail(params.slug, session?.user?.id ?? null);
   } catch (e) {
     if (e instanceof CourseError && e.code === "not_found") notFound();
     throw e;
   }
+  // Trang khoá là mặt công khai: chương và bài ẩn không liệt kê, không đếm.
+  const course = { ...found, modules: visibleOutline(found.modules) };
 
   // Mirrors the lesson page's gate: a public course opens every lesson to anyone,
   // but only once published.
@@ -142,6 +146,10 @@ export default async function CourseDetailPage({
     // Chỉ hỏi cổng nào đã cấu hình khi trang thật sự có nút thanh toán (bật thanh toán toàn hệ thống).
     paymentEnabled ? getConfiguredPaymentProviders().catch(() => []) : Promise.resolve([]),
   ]);
+
+  // Sách lật của khoá: chỉ treo nút cho người mà trang đọc sẽ cho vào (cùng phép kiểm quyền với /read).
+  const canReadBook =
+    bookForCourse(params.slug) !== null && !!session?.user?.id && (await canAccessProtectedMedia(session.user.id, [course.id]));
 
   const cheapestPlan = accessPlans[0];
   // Thanh toán đã bật nhưng chưa cổng nào cấu hình (chưa có pháp nhân để đăng ký VNPay…): bán bằng chuyển khoản + mã
@@ -302,6 +310,11 @@ export default async function CourseDetailPage({
             )}
           </div>
 
+          {canReadBook && (
+            <div className="mt-5">
+              <CourseFlipbookLink courseSlug={params.slug} label={t("course.readBook")} />
+            </div>
+          )}
         </div>
         <CourseHeroCover url={course.coverUrl} />
         </div>

@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { NextResponse } from "next/server";
 import { prisma } from "@feedbackme/db";
 import { requireFeature } from "@/lib/session";
@@ -50,6 +51,8 @@ export async function POST(req: Request) {
   if (!/\.pptx$/i.test(fileName)) return NextResponse.json({ error: "unsupported_file_type" }, { status: 415 });
   if (file.size > PPTX_MAX_BYTES) return NextResponse.json({ error: "file_too_large", details: { maxBytes: PPTX_MAX_BYTES } }, { status: 413 });
 
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   let parsed: Awaited<ReturnType<typeof parsePptx>>;
   try {
     parsed = await parsePptx(new Uint8Array(await file.arrayBuffer()));

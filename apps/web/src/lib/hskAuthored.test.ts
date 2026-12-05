@@ -83,6 +83,11 @@ describe("hskAuthoredHtml — dựng lại thân bài", () => {
     expect(doc.querySelector('.hsk-aside[data-tone="warn"] .hsk-aside-t')?.textContent).toBe("Bẫy thường gặp");
     expect(out).not.toMatch(/style=/);
   });
+  it("hộp Ghi nhớ có biểu tượng đứng trước nhãn vẫn gộp được khung Cấu trúc", () => {
+    const html = `<h3>1. ${hz("来得及")}</h3><aside><div>📌 Ghi nhớ</div><div><strong>Cấu trúc</strong> S + V</div></aside><p><strong>Cách dùng.</strong> Còn kịp.</p>`;
+    const doc = new DOMParser().parseFromString(`<body>${hskAuthoredHtml(html, "authored")}</body>`, "text/html");
+    expect([...doc.querySelectorAll(".hsk-gexp .hsk-gr b")].map((b) => b.textContent)).toEqual(["Cấu trúc", "Cách dùng"]);
+  });
   it("bảng có cột Pinyin khác ba cột thì gộp pinyin vào ô chữ Hán, bọc cuộn ngang", () => {
     const out = hskAuthoredHtml(`<table><thead><tr><th>Từ</th><th>Pinyin</th><th>Nghĩa</th></tr></thead><tbody><tr><td>${hz("租")}</td><td>zū</td><td>thuê</td></tr></tbody></table>`, "authored");
     const doc = new DOMParser().parseFromString(`<body>${out}</body>`, "text/html");

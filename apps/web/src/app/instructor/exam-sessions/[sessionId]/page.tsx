@@ -6,6 +6,7 @@ import {
   ExamError,
   canEditSession,
   getExamSession,
+  getPlanLimit,
   listExamRoomsForSession,
   liveCountsByRoom,
 } from "@feedbackme/core-lms";
@@ -79,6 +80,16 @@ export default async function ExamSessionDetailPage({
 
   // Ca có thể thuộc một đợt (kỳ thi cũ) hoặc đứng một mình (tạo thẳng từ đề).
   // Quyền theo đợt nếu có, ngược lại theo đề chứa ca.
+  // Trần theo gói là của NGƯỜI TẠO ca (cũng là người mà updateExamSession kẹp
+  // theo), không phải của người đang xem; ca cũ chưa có người tạo ⇒ người xem.
+  const sessionCreator = await prisma.examSession.findUnique({
+    where: { id: params.sessionId },
+    select: { createdById: true },
+  });
+  const planMaxCandidates = await getPlanLimit(
+    sessionCreator?.createdById ?? userId,
+    "exam.session.max_candidates",
+  );
   const canEdit = await canEditSession(userId, {
     roundId: detail.roundId,
     examId: detail.examId,
@@ -269,6 +280,7 @@ export default async function ExamSessionDetailPage({
             }}
             canEdit={canEdit}
             availableExams={availableExams}
+            planMaxCandidates={planMaxCandidates}
           />
         )}
         {activeTab === "rooms" && (

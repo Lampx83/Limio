@@ -8,6 +8,7 @@ import { RoleName } from "@feedbackme/shared-types";
 import { isAdmin, isOrgAdminOf } from "../auth/roles";
 import { logAudit } from "../auth/audit";
 import { OrgMemberError } from "./members";
+import { assertOrgCanAddInstructor, hasTeachingRole } from "../plans/instructorLimit";
 
 export async function setOrgMemberCenterTeacher(
   actorUserId: string,
@@ -38,6 +39,11 @@ export async function setOrgMemberCenterTeacher(
   });
   if (!!existing === enabled) return { centerTeacher: enabled };
 
+  // Kiểm trước giao dịch để sự kiện từ chối không bị cuốn theo khi giao dịch huỷ.
+  // Chỉ tăng số giáo viên khi người này chưa có vai `instructor`.
+  if (enabled && !(await hasTeachingRole(targetUserId, db))) {
+    await assertOrgCanAddInstructor(actorUserId, organizationId, db);
+  }
   await db.$transaction(async (tx) => {
     if (enabled) {
       await tx.userRole.create({ data: { userId: targetUserId, roleId: role.id, grantedBy: actorUserId } });

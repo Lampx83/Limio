@@ -31,6 +31,9 @@ export const LearningEventType = {
   // LANG G4 — một lượt ôn flashcard. Payload: itemId, contentItemId, rating, mode,
   // intervalDays, reviewId. Idempotent qua eventKey `flashcard.reviewed:<userId>:<reviewId>`.
   FlashcardReviewed: "flashcard.reviewed",
+  // Ôn lại câu làm sai (docs/tieu-chi/on-lai-cau-sai.md). Payload: questionId, quizId, correct, intervalDays, reviewId —
+  // KHÔNG mang câu trả lời. Idempotent qua eventKey `review.question.answered:<userId>:<reviewId>`.
+  ReviewQuestionAnswered: "review.question.answered",
   /** In-video quiz cuepoint passed (formative — not a full QuizAttempt). */
   VideoCuepointPassed: "video.cuepoint.passed",
   QuizStarted: "quiz.started",
@@ -236,6 +239,11 @@ export const LearningEventType = {
   // payload chỉ id và số đếm, KHÔNG mang lời hội thoại, điểm hay nhận xét; không tính là hoạt động học.
   GradingOralBatchStarted: "grading.oral_batch.started",
   GradingOralBatchCompleted: "grading.oral_batch.completed",
+
+  // Chấm câu tự luận trong đề thi bằng AI hàng loạt (docs/tieu-chi/cham-tu-luan-bang-ai-hang-loat.md): cùng quy tắc —
+  // payload chỉ id và số đếm, KHÔNG mang bài làm, điểm hay lý do; không tính là hoạt động học.
+  GradingExamBatchStarted: "grading.exam_batch.started",
+  GradingExamBatchCompleted: "grading.exam_batch.completed",
   /** B9.2 — learner opened a lesson the feedback routed them to (uptake). */
   FeedbackRemediationClicked: "feedback.remediation.clicked",
   AdaptivePathUpdated: "adaptive.path.updated",
@@ -247,6 +255,8 @@ export const LearningEventType = {
   PlanSubscriptionExtended: "plan.subscription.extended",
   PlanSubscriptionCancelled: "plan.subscription.cancelled",
   PlanLimitReached: "plan.limit.reached",
+  // Email nhắc gói sắp hết hạn (mốc 14 và 3 ngày); payload chỉ id, khoá gói, mốc.
+  PlanSubscriptionReminderSent: "plan.subscription.reminder_sent",
 
   // Gamification
   XpAwarded: "xp.awarded",
@@ -325,6 +335,13 @@ export const LearningEventType = {
   // CENTER C2 — điểm danh học viên. Subject là HỌC VIÊN được điểm danh (để Feedback Engine và
   // Gamification đọc theo người); giáo viên thao tác nằm trong payload.
   AttendanceStudentMarked: "attendance.student.marked",
+  // CENTER.C2-QR — điểm danh bằng mã QR. opened/ended: subject là giảng viên mở phiên; attempt_submitted và device_blocked:
+  // subject là học viên. Payload chỉ id và số đếm, không mang chữ câu hỏi, câu trả lời hay mã máy.
+  AttendanceQrOpened: "attendance.qr.opened",
+  AttendanceQrEnded: "attendance.qr.ended",
+  AttendanceQrAttemptSubmitted: "attendance.qr.attempt_submitted",
+  AttendanceQrDeviceBlocked: "attendance.qr.device_blocked",
+  ClassMeetingAdhocAdded: "class.meeting.adhoc_added",
   // CENTER C3 — giáo trình dựng sẵn. Subject là giảng viên thao tác.
   CoursePackUsed: "course.pack.used",
   CoursePackUpdated: "course.pack.updated",
@@ -405,6 +422,12 @@ export interface PlanSubscriptionPayload {
   source: string;
   startsAt: string;
   endsAt: string;
+}
+
+export interface PlanSubscriptionReminderSentPayload {
+  subscriptionId: string;
+  planKey: string;
+  daysBefore: 14 | 3;
 }
 
 export interface PlanLimitReachedPayload {
@@ -734,6 +757,24 @@ export interface GradingOralBatchStartedPayload {
   total: number;
 }
 export interface GradingOralBatchCompletedPayload {
+  examId: string;
+  batchId: string;
+  total: number;
+  done: number;
+  failed: number;
+  skipped: number;
+  tokensUsed: number;
+  status: "completed" | "stopped" | "halted";
+  haltReason?: string;
+}
+
+/** Sự kiện `grading.exam_batch.*`: chỉ id và số đếm. */
+export interface GradingExamBatchStartedPayload {
+  examId: string;
+  batchId: string;
+  total: number;
+}
+export interface GradingExamBatchCompletedPayload {
   examId: string;
   batchId: string;
   total: number;
@@ -1261,6 +1302,77 @@ export interface AttendanceStudentMarkedPayload {
   previousStatus: AttendanceStatusValue | null;
   /** Giáo viên thao tác. */
   markedById: string;
+  method: AttendanceMethodValue;
+}
+
+// ── CENTER.C2-QR — điểm danh bằng mã QR ──────────────────────────────────
+
+export type AttendanceMethodValue = "manual" | "qr" | "bulk_absent";
+
+export const QR_ERROR_CODES = [
+  "validation_failed",
+  "session_not_found",
+  "meeting_not_found",
+  "section_not_found",
+  "bank_not_found",
+  "meeting_not_now",
+  "need_makeup_meeting",
+  "adhoc_not_allowed",
+  "session_running",
+  "session_closed",
+  "intake_closed",
+  "code_expired",
+  "ticket_expired",
+  "not_in_section",
+  "device_taken",
+  "already_present",
+  "attempt_not_found",
+  "attempt_closed",
+  "attempt_other_device",
+  "rescan_required",
+  "rescan_same_cycle",
+  "no_ended_session",
+] as const;
+
+export type QrErrorCode = (typeof QR_ERROR_CODES)[number];
+
+export interface AttendanceQrSessionRef {
+  sessionId: string;
+  meetingId: string;
+  sectionId: string;
+  courseId: string;
+}
+
+export interface AttendanceQrOpenedPayload extends AttendanceQrSessionRef {
+  questionCount: number;
+  perStudent: number;
+  durationSec: number;
+  intakeMin: number;
+  minCorrect: number;
+  requireRescan: boolean;
+}
+
+export interface AttendanceQrEndedPayload extends AttendanceQrSessionRef {
+  manual: boolean;
+  attempts: number;
+  passed: number;
+}
+
+export interface AttendanceQrAttemptSubmittedPayload extends AttendanceQrSessionRef {
+  attemptId: string;
+  correctCount: number;
+  total: number;
+  passed: boolean;
+  /** true = máy chủ tự chốt khi hết giờ. */
+  auto: boolean;
+}
+
+export type AttendanceQrDeviceBlockedPayload = AttendanceQrSessionRef;
+
+export interface ClassMeetingAdhocAddedPayload {
+  meetingId: string;
+  sectionId: string;
+  courseId: string;
 }
 
 // ── CENTER C4 — tổng kết buổi và nhận xét ────────────────────────────────

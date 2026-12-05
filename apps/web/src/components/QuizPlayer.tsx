@@ -923,7 +923,7 @@ function MapLegend({ showConfidence }: { showConfidence: boolean }) {
   );
 }
 
-function QuestionInput({
+export function QuestionInput({
   question,
   answer,
   onChange,

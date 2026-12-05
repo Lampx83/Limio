@@ -23,6 +23,7 @@ import { ExamError } from "./types";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { changedFields, courseIdOf, emitOrganizeEvent } from "./organize-events";
 import { sessionOpenState, type SessionOpenState } from "./session-window";
+import { clampSessionCap, getPlanLimit } from "../plans/quota";
 
 // ============================================================================
 // Schemas
@@ -303,6 +304,7 @@ async function createExamRoundImpl(
           d.dates,
           courseRow.organization?.timezone ?? "Asia/Ho_Chi_Minh",
           db,
+          actorUserId,
         );
       }
     }
@@ -602,11 +604,14 @@ async function createExamSessionInRoundImpl(
       reason: "exam_course_not_in_round",
     });
 
+  const planCap = await getPlanLimit(actorUserId, "exam.session.max_candidates", db);
   try {
     const s = await db.examSession.create({
       data: {
         examId: d.examId,
         roundId,
+        createdById: actorUserId,
+        maxCandidates: clampSessionCap(undefined, planCap),
         code: d.code ?? null,
         title: d.title ?? null,
         opensAt: d.opensAt,
@@ -725,6 +730,7 @@ async function bulkCreateExamSessionsInRoundImpl(
   // (xem pickFreeOpenCode), không chỉ trong đợt này.
   const mode = parsed.data.accessMode ?? "authenticated";
 
+  const planCap = await getPlanLimit(actorUserId, "exam.session.max_candidates", db);
   const created: string[] = [];
   let nextNum = 1;
   for (let i = 0; i < count; i++) {
@@ -739,6 +745,8 @@ async function bulkCreateExamSessionsInRoundImpl(
       data: {
         examId,
         roundId,
+        createdById: actorUserId,
+        maxCandidates: clampSessionCap(undefined, planCap),
         title: `${prefix} ${nextNum}`,
         code: null,
         opensAt,
@@ -822,10 +830,10 @@ async function updateExamSessionImpl(
   sessionId: string,
   rawInput: unknown,
   db: PrismaClient = prisma,
-): Promise<void> {
+): Promise<{ capClampedTo?: number }> {
   const s = await db.examSession.findUnique({
     where: { id: sessionId },
-    select: { roundId: true, examId: true },
+    select: { roundId: true, examId: true, maxCandidates: true, createdById: true },
   });
   if (!s) throw new ExamError("schedule_not_found");
   await assertCanEditSession(actorUserId, s, db);
@@ -834,7 +842,20 @@ async function updateExamSessionImpl(
   if (!parsed.success)
     throw new ExamError("validation_failed", parsed.error.flatten());
   const d = parsed.data;
-  if (Object.keys(d).length === 0) return;
+  if (Object.keys(d).length === 0) return {};
+
+  // Số thí sinh tối đa: không vượt gói, nhưng cũng không làm giảm số đã chụp
+  // (ca tạo lúc gói lớn, hoặc gói vừa bị hạ).
+  let savedCap: number | null | undefined;
+  let capClampedTo: number | undefined;
+  // Gửi lại đúng giá trị đang lưu (kể cả null) = không đổi: không kẹp, không báo.
+  if (d.maxCandidates !== undefined && d.maxCandidates !== s.maxCandidates) {
+    // Hạn mức theo người tạo ca; ca cũ chưa có người tạo thì theo người sửa.
+    const planCap = await getPlanLimit(s.createdById ?? actorUserId, "exam.session.max_candidates", db);
+    savedCap = clampSessionCap(d.maxCandidates, planCap, s.maxCandidates);
+    if (savedCap !== null && (d.maxCandidates === null || savedCap < d.maxCandidates))
+      capClampedTo = savedCap;
+  }
 
   // If switching exam, validate the new exam's course matches the round's course.
   if (d.examId !== undefined) {
@@ -906,7 +927,7 @@ async function updateExamSessionImpl(
         ...(d.durationOverrideMin !== undefined
           ? { durationOverrideMin: d.durationOverrideMin }
           : {}),
-        ...(d.maxCandidates !== undefined ? { maxCandidates: d.maxCandidates } : {}),
+        ...(savedCap !== undefined ? { maxCandidates: savedCap } : {}),
         ...(d.status !== undefined ? { status: d.status } : {}),
         ...(d.accessMode !== undefined ? { accessMode: d.accessMode } : {}),
         ...openCodePatch,
@@ -919,6 +940,7 @@ async function updateExamSessionImpl(
       throw new ExamError("validation_failed", { reason: "code_taken" });
     throw e;
   }
+  return capClampedTo !== undefined ? { capClampedTo } : {};
 }
 
 /** Load full session detail. Authz: must be able to view the round. */
@@ -2203,7 +2225,11 @@ async function createFormalSessionImpl(
       opensAt,
       closesAt,
       durationOverrideMin: d.durationOverrideMin ?? null,
-      maxCandidates: d.maxCandidates ?? null,
+      createdById: actorUserId,
+      maxCandidates: clampSessionCap(
+        d.maxCandidates,
+        await getPlanLimit(actorUserId, "exam.session.max_candidates", db),
+      ),
       accessMode: d.accessMode,
       openCode,
       revealAnswers: d.revealAnswers ?? null,
@@ -2285,9 +2311,9 @@ export async function updateExamSession(
 ): ReturnType<typeof updateExamSessionImpl> {
   const [actorUserId, sessionId, rawInput] = args;
   const db = args[3] ?? prisma;
-  await updateExamSessionImpl(...args);
+  const result = await updateExamSessionImpl(...args);
   const fields = changedFields(rawInput);
-  if (fields.length === 0) return;
+  if (fields.length === 0) return result;
   const status = (rawInput as { status?: string }).status;
   await emitOrganizeEvent(
     actorUserId,
@@ -2296,6 +2322,7 @@ export async function updateExamSession(
     await courseIdOf({ sessionId }, db),
     db,
   );
+  return result;
 }
 
 export async function addCandidatesToRoom(

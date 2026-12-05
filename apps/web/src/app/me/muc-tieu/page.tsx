@@ -33,7 +33,7 @@ export default async function MucTieuPage() {
   const scheduled = new Set(
     (
       await prisma.classMeeting.findMany({
-        where: { sectionId: { in: enrollments.map((e) => e.sectionId) } },
+        where: { sectionId: { in: enrollments.map((e) => e.sectionId) }, adhoc: false },
         distinct: ["sectionId"],
         select: { sectionId: true },
       })

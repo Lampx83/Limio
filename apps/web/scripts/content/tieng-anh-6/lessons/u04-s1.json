@@ -1,0 +1,135 @@
+{
+ "unit": 4,
+ "kind": "s1",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta cùng Phong và Thu khám phá khu phố của họ. Bạn sẽ học cách mô tả nơi mình sống và so sánh các địa điểm khác nhau.",
+  "passage": {
+   "title": "My Lively Neighbourhood",
+   "text": [
+    "Hi, I am Phong. I live in a busy town near the city centre. My neighbourhood is very lively. There is a big square in the middle of the street. It is more exciting than the quiet suburbs.",
+    "Next to the square, there is an art gallery. It is famous and beautiful. I like it, but my friend Thu dislikes the noisy railway station. She thinks it is faraway and crowded.",
+    "Let's go to the park first! We can go along the road and cross the street. Then, take the second turning on the left. Finally, we arrive at the sandy beach. It is a great place for outdoor activities."
+   ]
+  },
+  "gist": "Phong sống ở một khu phố nhộn nhịp với quảng trường và phòng trưng bày nghệ thuật. Thu không thích ga tàu hỏa ồn ào nhưng cả hai đều vui khi đến bãi biển cát để chơi các hoạt động ngoài trời.",
+  "words": [
+   {
+    "w": "lively",
+    "vi": "nhộn nhịp, náo nhiệt"
+   },
+   {
+    "w": "dislike",
+    "vi": "không thích, ghét"
+   },
+   {
+    "w": "faraway",
+    "vi": "xa xôi"
+   },
+   {
+    "w": "cross",
+    "vi": "đi ngang qua, băng qua"
+   },
+   {
+    "w": "turning",
+    "vi": "chỗ ngoặt, chỗ rẽ"
+   },
+   {
+    "w": "outdoor",
+    "vi": "ngoài trời"
+   }
+  ],
+  "speak": {
+   "task": "Hãy nói với bạn của bạn về khu phố của bạn. Bạn thích và không thích gì? Hãy so sánh khu phố của bạn với một nơi khác.",
+   "useful": [
+    "Let's go to...",
+    "I like... but I dislike...",
+    "..., is more ... than ...",
+    "Go along the street and turn left"
+   ],
+   "model": "I live in a quiet village. I like the peaceful park, but I dislike the busy market. My village is more peaceful than the city. Let's go to the park first and then go to the river."
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What does Phong think about the square in his neighbourhood?",
+    "options": [
+     "It is quiet and boring.",
+     "It is more exciting than the suburbs.",
+     "It is faraway and dirty.",
+     "It is a railway station."
+    ],
+    "answer": 1,
+    "why": "Đoạn văn nói: 'It is more exciting than the quiet suburbs.'"
+   },
+   {
+    "type": "mcq",
+    "q": "Why does Thu dislike the railway station?",
+    "options": [
+     "It is too small.",
+     "It is faraway and crowded.",
+     "It is an art gallery.",
+     "It is next to the beach."
+    ],
+    "answer": 1,
+    "why": "Thu nghĩ ga tàu hỏa 'faraway and crowded' (xa xôi và đông đúc)."
+   },
+   {
+    "type": "mcq",
+    "q": "Where do Phong and Thu go finally?",
+    "options": [
+     "The art gallery",
+     "The sandy beach",
+     "The railway station",
+     "The square"
+    ],
+    "answer": 1,
+    "why": "Cuối cùng họ đến bãi biển cát: 'Finally, we arrive at the sandy beach.'"
+   },
+   {
+    "type": "tf",
+    "q": "Phong says his neighbourhood is very quiet.",
+    "answer": false,
+    "why": "Phong nói khu phố của mình 'very lively' (rất nhộn nhịp), không phải 'quiet' (yên tĩnh)."
+   },
+   {
+    "type": "fill",
+    "q": "We need to ____ the road to get to the park.",
+    "answers": [
+     "cross"
+    ],
+    "why": "Đoạn văn hướng dẫn: 'cross the street' (băng qua con đường)."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "lively",
+      "nhộn nhịp"
+     ],
+     [
+      "dislike",
+      "không thích"
+     ],
+     [
+      "faraway",
+      "xa xôi"
+     ],
+     [
+      "turning",
+      "chỗ rẽ"
+     ],
+     [
+      "outdoor",
+      "ngoài trời"
+     ],
+     [
+      "busy",
+      "náo nhiệt"
+     ]
+    ],
+    "why": "Các từ vựng này được dùng trong bài đọc để mô tả khu phố và cảm xúc của nhân vật."
+   }
+  ]
+ },
+ "unresolved": []
+}

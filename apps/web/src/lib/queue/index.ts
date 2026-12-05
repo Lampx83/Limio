@@ -17,6 +17,7 @@ const globalForQueue = globalThis as unknown as {
   classMailQueue: Queue | undefined;
   aiGradeBatchQueue: Queue | undefined;
   oralAiGradeBatchQueue: Queue | undefined;
+  examAiGradeBatchQueue: Queue | undefined;
 };
 
 export function getBullmqConnection(): Redis {
@@ -36,6 +37,7 @@ export const QUEUE_NAMES = {
   classMail: "class-mail",
   aiGradeBatch: "ai-grade-batch",
   oralAiGradeBatch: "oral-ai-grade-batch",
+  examAiGradeBatch: "exam-ai-grade-batch",
 } as const;
 
 export function getRealtimePublishQueue(): Queue {
@@ -123,5 +125,21 @@ export function getOralAiGradeBatchQueue(): Queue {
     },
   });
   globalForQueue.oralAiGradeBatchQueue = q;
+  return q;
+}
+
+/** Chấm câu tự luận trong đề thi bằng AI hàng loạt — cùng cấu hình retry với các lô khác (tiến độ nằm ở DB). */
+export function getExamAiGradeBatchQueue(): Queue {
+  if (globalForQueue.examAiGradeBatchQueue) return globalForQueue.examAiGradeBatchQueue;
+  const q = new Queue(QUEUE_NAMES.examAiGradeBatch, {
+    connection: getBullmqConnection(),
+    defaultJobOptions: {
+      removeOnComplete: { count: 500, age: 24 * 3600 },
+      removeOnFail: { count: 1000, age: 7 * 24 * 3600 },
+      attempts: 2,
+      backoff: { type: "exponential", delay: 10_000 },
+    },
+  });
+  globalForQueue.examAiGradeBatchQueue = q;
   return q;
 }

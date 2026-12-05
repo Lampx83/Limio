@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { LIMITS, errorText } from "./types";
 import type { PanelProps } from "./VanDapEditor";
+import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 function size(n: number | null): string {
   if (!n) return "";
@@ -42,7 +44,7 @@ export default function MaterialsPanel({
       const out = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
         // AC1.2: nói rõ ngay, không im lặng.
-        setWarn(errorText(out.error));
+        setWarn(planLimitMessage(out) ?? errorText(out.error));
         return;
       }
       choose(null);
@@ -117,7 +119,7 @@ export default function MaterialsPanel({
           )}
           {warn && (
             <p className="banner-danger text-sm" role="alert">
-              {warn}
+              <PlanErrorText text={warn} />
             </p>
           )}
           <button type="button" onClick={upload} disabled={!file || busy} className="btn btn-secondary btn-sm disabled:opacity-50">

@@ -43,7 +43,7 @@ describe("NextLessonLink — mức nhấn theo tiến độ bài luyện", () =>
 describe("AiOpenButton — nút AI ở thanh đáy", () => {
   it("trong khung bài: bấm gọi mở panel; chỉ hiện dưới lg", async () => {
     const openPanel = vi.fn();
-    await act(async () => root.render(<LessonFrameActionsProvider value={{ openPanel }}><AiOpenButton /></LessonFrameActionsProvider>));
+    await act(async () => root.render(<LessonFrameActionsProvider value={{ openPanel, closeDrawer: vi.fn() }}><AiOpenButton /></LessonFrameActionsProvider>));
     const b = host.querySelector<HTMLButtonElement>('[data-testid="bar-ai-button"]')!;
     expect(b.className).toContain("lg:hidden");
     await act(async () => void b.dispatchEvent(new MouseEvent("click", { bubbles: true })));

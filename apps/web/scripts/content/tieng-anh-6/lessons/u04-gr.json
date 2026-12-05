@@ -1,0 +1,219 @@
+{
+ "unit": 4,
+ "kind": "gr",
+ "data": {
+  "intro": "Bài học này giúp bạn so sánh các địa điểm trong khu phố của mình, ví dụ như quảng trường nào nhộn nhịp hơn hay bãi biển nào sạch hơn. Việc nắm vững cấu trúc so sánh hơn sẽ giúp bạn mô tả và đưa ra lựa chọn khi đi tham quan.",
+  "rules": [
+   {
+    "title": "Tính từ ngắn + -er than",
+    "explain": "Khi tính từ có một âm tiết, ta thêm đuôi '-er' vào sau tính từ và thêm 'than' để so sánh. Nếu tính từ tận cùng là một phụ âm được preceded by một nguyên âm ngắn (như 'big', 'hot'), ta gấp đôi phụ âm cuối trước khi thêm '-er'.",
+    "examples": [
+     [
+      "The park is bigger than the square.",
+      "Công viên lớn hơn quảng trường."
+     ],
+     [
+      "This street is narrower than that one.",
+      "Con đường này hẹp hơn con đường kia."
+     ],
+     [
+      "The beach is sandy and clean, but the other beach is cleaner.",
+      "Bãi biển này có cát và sạch, nhưng bãi biển kia sạch hơn."
+     ]
+    ]
+   },
+   {
+    "title": "Tính từ dài + more ... than",
+    "explain": "Khi tính từ có hai âm tiết trở lên (như 'busy', 'modern', 'famous'), ta đặt từ 'more' trước tính từ và thêm 'than' sau đó. Không thêm đuôi '-er' vào tính từ dài.",
+    "examples": [
+     [
+      "The art gallery is more famous than the workshop.",
+      "Phòng trưng bày nghệ thuật nổi tiếng hơn phân xưởng."
+     ],
+     [
+      "My neighbourhood is more modern than the old town.",
+      "Khu phố của tôi hiện đại hơn khu phố cổ."
+     ],
+     [
+      "The railway station is more crowded than the bus stop.",
+      "Ga tàu hoả đông đúc hơn điểm dừng xe buýt."
+     ]
+    ]
+   },
+   {
+    "title": "So sánh bất quy tắc: Good và Bad",
+    "explain": "Hai tính từ 'good' (tốt) và 'bad' (xấu) không tuân theo quy tắc thêm '-er' hay 'more'. Chúng biến đổi thành 'better' và 'worse' khi so sánh.",
+    "examples": [
+     [
+      "The weather here is better than in the countryside.",
+      "Thời tiết ở đây tốt hơn ở vùng nông thôn."
+     ],
+     [
+      "The traffic is worse than in the suburbs.",
+      "Giao thông ở đây tệ hơn ở vùng ngoại ô."
+     ],
+     [
+      "This cafe is better than that one.",
+      "Quán cà phê này tốt hơn quán kia."
+     ]
+    ]
+   },
+   {
+    "title": "Câu hỏi và câu phủ định với so sánh hơn",
+    "explain": "Để hỏi, ta dùng 'Which' hoặc 'Is/Are... more... than...'. Để phủ định, ta thêm 'not' trước 'more' hoặc thêm 'not' trước động từ to be. Câu hỏi 'Which' thường dùng để chọn giữa hai địa điểm.",
+    "examples": [
+     [
+      "Is the square more exciting than the cinema?",
+      "Quảng trường có hấp dẫn hơn rạp chiếu phim không?"
+     ],
+     [
+      "The gym is not more expensive than the library.",
+      "Phòng tập gym không đắt hơn thư viện."
+     ],
+     [
+      "Which place is quieter, the park or the street?",
+      "Địa điểm nào yên tĩnh hơn, công viên hay con đường?"
+     ]
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "The park is more big than the square.",
+    "right": "The park is bigger than the square.",
+    "why": "Tính từ 'big' có một âm tiết, nên phải thêm '-er' chứ không dùng 'more'."
+   },
+   {
+    "wrong": "The city is gooder than the village.",
+    "right": "The city is better than the village.",
+    "why": "'Good' là tính từ bất quy tắc, khi so sánh phải dùng 'better' chứ không thêm '-er'."
+   },
+   {
+    "wrong": "The street is more narrow than the road.",
+    "right": "The street is narrower than the road.",
+    "why": "'Narrow' có một âm tiết, nên phải thêm '-er' chứ không dùng 'more'."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct? (So sánh 'busy')",
+    "options": [
+     "The town is busier than the village.",
+     "The town is more busy than the village.",
+     "The town is busyer than the village.",
+     "The town is more busier than the village."
+    ],
+    "answer": 0,
+    "why": "Tính từ 'busy' có hai âm tiết, tận cùng là '-y', nên đổi 'y' thành 'i' rồi thêm '-er' -> 'busier'."
+   },
+   {
+    "type": "mcq",
+    "q": "Choose the correct word: 'The beach is ______ than the park.' (tính từ: clean)",
+    "options": [
+     "cleaner",
+     "more clean",
+     "cleaner than",
+     "cleanest"
+    ],
+    "answer": 0,
+    "why": "Câu đã có sẵn 'than', nên chỉ cần điền dạng so sánh hơn của 'clean' là 'cleaner'."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence uses 'more' correctly?",
+    "options": [
+     "The art gallery is more famous than the museum.",
+     "The art gallery is famouser than the museum.",
+     "The art gallery is more famouser than the museum.",
+     "The art gallery is most famous than the museum."
+    ],
+    "answer": 0,
+    "why": "'Famous' là tính từ dài (3 âm tiết), nên dùng 'more' trước tính từ."
+   },
+   {
+    "type": "tf",
+    "q": "Câu 'The library is quiet than the street.' là đúng.",
+    "answer": false,
+    "why": "Câu thiếu từ 'than' hoặc sai cấu trúc. Đúng phải là 'quieter than' hoặc 'more quiet than' (nếu coi quiet là tính từ dài, nhưng quiet thường dùng -er)."
+   },
+   {
+    "type": "tf",
+    "q": "Câu 'The railway station is more crowded than the bus stop.' là đúng.",
+    "answer": true,
+    "why": "'Crowded' có hai âm tiết, dùng 'more' + tính từ là đúng quy tắc."
+   },
+   {
+    "type": "fill",
+    "q": "The old town is ______ (old) than the new buildings.",
+    "answers": [
+     "older"
+    ],
+    "why": "'Old' là tính từ ngắn, so sánh hơn thêm '-er' thành 'older'."
+   },
+   {
+    "type": "fill",
+    "q": "This cafe is ______ (bad) than that one.",
+    "answers": [
+     "worse"
+    ],
+    "why": "'Bad' là tính từ bất quy tắc, so sánh hơn là 'worse'."
+   },
+   {
+    "type": "fill",
+    "q": "The square is ______ (wide) than the road.",
+    "answers": [
+     "wider"
+    ],
+    "why": "'Wide' là tính từ ngắn, so sánh hơn thêm '-er' thành 'wider'."
+   },
+   {
+    "type": "fill",
+    "q": "The suburbs are ______ (quiet) than the city centre.",
+    "answers": [
+     "quieter"
+    ],
+    "why": "'Quiet' là tính từ hai âm tiết, đổi 't' thành 'i' rồi thêm '-er' thành 'quieter'."
+   },
+   {
+    "type": "fill",
+    "q": "The park is ______ (good) for outdoor activities.",
+    "answers": [
+     "better"
+    ],
+    "why": "'Good' là tính từ bất quy tắc, so sánh hơn là 'better'."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "bigger",
+      "lớn hơn"
+     ],
+     [
+      "narrower",
+      "hẹp hơn"
+     ],
+     [
+      "more famous",
+      "nổi tiếng hơn"
+     ],
+     [
+      "worse",
+      "tệ hơn"
+     ],
+     [
+      "quieter",
+      "yên tĩnh hơn"
+     ],
+     [
+      "more modern",
+      "hiện đại hơn"
+     ]
+    ],
+    "why": "Khớp các từ so sánh hơn trong bài học với nghĩa tiếng Việt tương ứng."
+   }
+  ]
+ },
+ "unresolved": []
+}

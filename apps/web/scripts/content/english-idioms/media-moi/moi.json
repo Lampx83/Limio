@@ -1,0 +1,163 @@
+{
+ "901": {
+  "lesson": {
+   "n": 901,
+   "idioms": [
+    {
+     "i": "tough cookie",
+     "m": "a strong, determined person who does not give up easily",
+     "e": [
+      [
+       "She is a tough cookie who never backs down from a challenge.",
+       ""
+      ],
+      [
+       "Don't try to argue with him; he is a real tough cookie.",
+       ""
+      ]
+     ]
+    },
+    {
+     "i": "bad apple",
+     "m": "one dishonest or troublesome person in a group",
+     "e": [
+      [
+       "The manager fired the bad apple who was stealing from the register.",
+       ""
+      ],
+      [
+       "They found a bad apple in the team who was leaking secrets to rivals.",
+       ""
+      ]
+     ]
+    },
+    {
+     "i": "a blessing in disguise",
+     "m": "something that looks like bad luck at first but ends up helping you",
+     "e": [
+      [
+       "The rain ruined our picnic, but it was a blessing in disguise because the storm cleared the air for our evening hike.",
+       ""
+      ],
+      [
+       "Losing that job felt terrible at first, yet it turned out to be a blessing in disguise when I started my own business.",
+       ""
+      ]
+     ]
+    },
+    {
+     "i": "the last straw",
+     "m": "one more small problem that finally makes you lose your patience",
+     "e": [
+      [
+       "My car broke down, and then I missed the bus; that was the last straw.",
+       ""
+      ],
+      [
+       "He forgot our anniversary again, which was the last straw for me.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "902": {
+  "lesson": {
+   "n": 902,
+   "idioms": [
+    {
+     "i": "cut corners",
+     "m": "to save time or money by skipping what ought to be done properly",
+     "e": [
+      [
+       "The builder cut corners on the foundation, and now the house is sinking.",
+       ""
+      ],
+      [
+       "We can't cut corners on safety checks just to finish the project faster.",
+       ""
+      ]
+     ]
+    },
+    {
+     "i": "the elephant in the room",
+     "m": "an obvious problem that everyone notices but nobody wants to mention",
+     "e": [
+      [
+       "The company's huge debt is the elephant in the room at every board meeting.",
+       ""
+      ],
+      [
+       "Nobody mentions the cancelled wedding, but it is the elephant in the room.",
+       ""
+      ]
+     ]
+    },
+    {
+     "i": "a dime a dozen",
+     "m": "so common that it is worth very little",
+     "e": [
+      [
+       "In this city, cheap parking spots are a dime a dozen.",
+       ""
+      ],
+      [
+       "Good ideas are a dime a dozen, but execution is rare.",
+       ""
+      ]
+     ]
+    },
+    {
+     "i": "easier said than done",
+     "m": "simple to suggest but hard to actually carry out",
+     "e": [
+      [
+       "Losing weight is easier said than done when you work full-time.",
+       ""
+      ],
+      [
+       "Getting the team to agree was easier said than done.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "903": {
+  "lesson": {
+   "n": 903,
+   "idioms": [
+    {
+     "i": "a wild goose chase",
+     "m": "a long, tiring search that was never likely to find anything",
+     "e": [
+      [
+       "The detective realized the tip was a wild goose chase and wasted hours following it.",
+       ""
+      ],
+      [
+       "Stop looking for that old coin; it is just a wild goose chase.",
+       ""
+      ]
+     ]
+    },
+    {
+     "i": "a long shot",
+     "m": "an attempt or guess with only a small chance of success",
+     "e": [
+      [
+       "It was a long shot, but we won the lottery.",
+       ""
+      ],
+      [
+       "Applying for that job without experience is a long shot.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

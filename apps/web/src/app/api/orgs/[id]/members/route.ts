@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { listOrgMembers, addOrgMember, OrgMemberError } from "@feedbackme/core-lms";
 import { requireUserId } from "@/lib/session";
+import { mapKnownError } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 
@@ -73,6 +74,8 @@ export async function POST(
     if (e instanceof OrgMemberError) {
       return NextResponse.json({ error: e.code }, { status: errorStatus(e.code) });
     }
+    const mapped = mapKnownError(e);
+    if (mapped) return mapped;
     throw e;
   }
 }

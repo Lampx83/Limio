@@ -14,6 +14,7 @@
  * cái độc lập, xem reveal-policy.ts. Never leaks other candidates' data.
  */
 
+import { cleanScore, cleanScoreOrNull } from "./score-round";
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { ExamError } from "./types";
 import { effectiveAccessMode } from "./code-access";
@@ -188,14 +189,14 @@ export async function lookupCandidateResult(
     fullyGraded && canRevealScore(attempt.session, exam!, new Date());
   const showDetail =
     fullyGraded && canRevealAnswers(attempt.session, exam!, new Date());
-  const totalPoints = attempt.answers.reduce((s, a) => s + a.question.points, 0);
+  const totalPoints = cleanScore(attempt.answers.reduce((s, a) => s + a.question.points, 0));
   const details = showDetail
     ? attempt.answers.map((a) => {
         const awarded = a.manualScore ?? a.autoScore;
         return {
           prompt: a.question.prompt.slice(0, 200),
           points: a.question.points,
-          awarded,
+          awarded: cleanScoreOrNull(awarded),
           correct: awarded === null ? null : awarded >= a.question.points,
         };
       })
@@ -206,7 +207,7 @@ export async function lookupCandidateResult(
     candidateName: candidateName!,
     status: attempt.status as CandidateResult["status"],
     submittedAt: attempt.submittedAt?.toISOString() ?? null,
-    score: showScore ? attempt.score : null,
+    score: showScore ? cleanScoreOrNull(attempt.score) : null,
     scorePct: showScore ? attempt.scorePct : null,
     totalPoints,
     fullyGraded,
@@ -261,14 +262,14 @@ export async function getCandidateResultByAttemptId(
     fullyGraded && canRevealScore(attempt.session, attempt.exam, new Date());
   const showDetail =
     fullyGraded && canRevealAnswers(attempt.session, attempt.exam, new Date());
-  const totalPoints = attempt.answers.reduce((s, a) => s + a.question.points, 0);
+  const totalPoints = cleanScore(attempt.answers.reduce((s, a) => s + a.question.points, 0));
   const details = showDetail
     ? attempt.answers.map((a) => {
         const awarded = a.manualScore ?? a.autoScore;
         return {
           prompt: a.question.prompt.slice(0, 200),
           points: a.question.points,
-          awarded,
+          awarded: cleanScoreOrNull(awarded),
           correct: awarded === null ? null : awarded >= a.question.points,
         };
       })
@@ -280,7 +281,7 @@ export async function getCandidateResultByAttemptId(
       attempt.candidate?.displayName ?? attempt.candidateDisplayName ?? "Thí sinh",
     status: attempt.status as CandidateResult["status"],
     submittedAt: attempt.submittedAt?.toISOString() ?? null,
-    score: showScore ? attempt.score : null,
+    score: showScore ? cleanScoreOrNull(attempt.score) : null,
     scorePct: showScore ? attempt.scorePct : null,
     totalPoints,
     fullyGraded,

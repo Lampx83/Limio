@@ -1,0 +1,128 @@
+{
+ "unit": 3,
+ "kind": "s1",
+ "data": {
+  "intro": "Chào bạn! Hôm nay, chúng ta cùng đọc một đoạn văn ngắn về Minh và Hoa đang nói về bạn bè của họ và kế hoạch cho trại hè. Sau đó, chúng ta sẽ thực hành nói về ngoại hình và tính cách của những người bạn thân.",
+  "passage": {
+   "title": "My Best Friends at Summer Camp",
+   "text": [
+    "Hi, I am Minh. This is my best friend, Hoa. She is very clever and creative. She has long black hair and bright brown eyes. She is also kind and caring. At the moment, she is drawing a picture of a bear for our summer camp.",
+    "Hoa is active and sporty. She likes to play football and cycle to school. She is very hard-working. Her favourite subject is art. She always helps me with my homework.",
+    "We are going to a summer camp next week. It is a field trip for kids. We will play games, do arts and music, and learn life skills. Everyone is happy because we meet new people. It is going to be lots of fun."
+   ]
+  },
+  "gist": "Đoạn văn giới thiệu bạn thân của Minh là Hoa, mô tả ngoại hình và tính cách tốt đẹp của cô ấy. Hai bạn đang chuẩn bị cho một chuyến đi trại hè thú vị nơi họ sẽ chơi trò chơi và học kỹ năng mới.",
+  "words": [
+   {
+    "w": "clever",
+    "vi": "thông minh, lanh lợi"
+   },
+   {
+    "w": "creative",
+    "vi": "sáng tạo"
+   },
+   {
+    "w": "caring",
+    "vi": "biết quan tâm, chu đáo"
+   },
+   {
+    "w": "active",
+    "vi": "năng động, hăng hái"
+   },
+   {
+    "w": "hard-working",
+    "vi": "chăm chỉ"
+   },
+   {
+    "w": "camp",
+    "vi": "trại hè"
+   }
+  ],
+  "speak": {
+   "task": "Hãy giới thiệu về một người bạn của em. Em hãy nói về tên, ngoại hình (tóc, mắt) và tính cách của bạn ấy.",
+   "useful": [
+    "This is my friend...",
+    "She/He has...",
+    "She/He is...",
+    "She/He likes..."
+   ],
+   "model": "This is my friend Lan. She has long blonde hair and blue eyes. She is very kind and funny. She likes to draw pictures and play badminton."
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What is Hoa doing at the moment?",
+    "options": [
+     "She is playing football.",
+     "She is drawing a picture.",
+     "She is cycling to school.",
+     "She is sleeping."
+    ],
+    "answer": 1,
+    "why": "Trong đoạn văn, câu thứ nhất nói: 'At the moment, she is drawing a picture of a bear' (Lúc này, cô ấy đang vẽ một bức tranh về con gấu)."
+   },
+   {
+    "type": "mcq",
+    "q": "Which adjective describes Hoa's personality?",
+    "options": [
+     "shy",
+     "caring",
+     "strange",
+     "funny"
+    ],
+    "answer": 2,
+    "why": "Đoạn văn mô tả Hoa là 'kind and caring' (tốt bụng và biết quan tâm). Các từ khác không xuất hiện để mô tả tính cách của cô ấy."
+   },
+   {
+    "type": "mcq",
+    "q": "What will they do at the summer camp?",
+    "options": [
+     "They will watch TV.",
+     "They will do homework.",
+     "They will play games and do arts.",
+     "They will go to the supermarket."
+    ],
+    "answer": 2,
+    "why": "Đoạn văn cuối nói: 'We will play games, do arts and music' (Chúng ta sẽ chơi trò chơi, làm nghệ thuật và âm nhạc)."
+   },
+   {
+    "type": "tf",
+    "q": "Minh says that Hoa is shy and quiet.",
+    "answer": false,
+    "why": "Sai. Minh nói Hoa là 'active and sporty' (năng động và thể thao), không phải 'shy' (nhút nhát)."
+   },
+   {
+    "type": "fill",
+    "q": "She has long ____ hair and bright brown eyes.",
+    "answers": [
+     "black"
+    ],
+    "why": "Đoạn văn viết rõ: 'She has long black hair' (Cô ấy có mái tóc đen dài)."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "clever",
+      "thông minh"
+     ],
+     [
+      "caring",
+      "biết quan tâm"
+     ],
+     [
+      "active",
+      "năng động"
+     ],
+     [
+      "camp",
+      "trại hè"
+     ]
+    ],
+    "why": "Đây là các từ vựng chính trong bài đọc và cần được dịch đúng nghĩa để hiểu nội dung."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "vá từng mảnh bằng Qwen"
+}

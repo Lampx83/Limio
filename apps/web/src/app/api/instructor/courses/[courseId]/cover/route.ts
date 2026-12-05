@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { NextResponse } from "next/server";
 import { prisma } from "@feedbackme/db";
 import { updateCourse, CourseError } from "@feedbackme/core-lms";
@@ -56,6 +57,8 @@ export async function POST(req: Request, { params }: { params: { courseId: strin
   const before = await prisma.course.findUnique({ where: { id: params.courseId }, select: { coverUrl: true } });
   if (!before) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const filename = courseCoverFilename(params.courseId, file.type);
   const key = courseCoverKey(params.courseId, filename);
   await storageFor(key).put(key.key, Buffer.from(await file.arrayBuffer()), file.type);

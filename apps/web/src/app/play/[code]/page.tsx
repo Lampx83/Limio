@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
+import { gameshowFullText } from "@/lib/planLimit";
 import { MAX_PARTICIPANTS_PER_SESSION } from "@/lib/gameshow/constants";
 import { AVATARS, AVATAR_KEYS, randomAvatarKey } from "@/lib/gameshow/avatars";
 import { emojiForColorKey, teamColorClasses } from "@/lib/gameshow/teams";
@@ -22,6 +23,7 @@ type RoomInfo = {
   quizTitle: string;
   questionCount: number;
   participantCount: number;
+  maxParticipants?: number;
   teamModeEnabled: boolean;
   theme?: string;
   teams: TeamOption[];
@@ -104,6 +106,7 @@ export default function PlayGameshowPage() {
   const [avatarKey, setAvatarKey] = useState(randomAvatarKey());
   const [selectedTeamId, setSelectedTeamId] = useState("");
   const [joinErr, setJoinErr] = useState<string | null>(null);
+  const [roomCap, setRoomCap] = useState<number>(MAX_PARTICIPANTS_PER_SESSION);
   const [joining, setJoining] = useState(false);
 
   const [participants, setParticipants] = useState<LiveParticipant[]>([]);
@@ -194,10 +197,10 @@ export default function PlayGameshowPage() {
         setPhase("invalid");
         return;
       }
-      if (j.participantCount >= MAX_PARTICIPANTS_PER_SESSION) {
-        setInvalidReason(
-          `Phòng đã đầy (tối đa ${MAX_PARTICIPANTS_PER_SESSION} người) — không thể tham gia thêm.`,
-        );
+      const cap = j.maxParticipants ?? MAX_PARTICIPANTS_PER_SESSION;
+      setRoomCap(cap);
+      if (j.participantCount >= cap) {
+        setInvalidReason(`${gameshowFullText(cap)} Không thể tham gia thêm.`);
         setPhase("invalid");
         return;
       }
@@ -377,7 +380,7 @@ export default function PlayGameshowPage() {
           j?.error === "name_taken"
             ? "Tên này đã có người dùng trong phòng — chọn tên khác."
             : j?.error === "room_full"
-              ? `Phòng đã đầy (tối đa ${MAX_PARTICIPANTS_PER_SESSION} người) — không thể tham gia thêm.`
+              ? `${gameshowFullText(roomCap)} Không thể tham gia thêm.`
               : (j?.error ?? `HTTP ${r.status}`),
         );
         return;

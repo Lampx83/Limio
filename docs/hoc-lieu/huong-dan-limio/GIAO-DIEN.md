@@ -73,6 +73,7 @@ trường" (ẩn khi đang ở trang thi), chuông thông báo và nút tên tà
 6. **Đấu trường** → Đấu trường của tôi
 7. **Phân tích và Báo cáo**: Nắm kiến thức (và "Token AI" khi quản trị viên đã mở trang — mặc định bị
    khoá, trang trả 404 khi khoá)
+   Cùng nhóm còn mục **"Gói tài khoản"** (`/me/goi`), chỉ hiện khi Limio đã bật tầng gói (xem mục 19).
    *Không nhắc:* "Analytics và Báo cáo" chỉ dành cho nhà nghiên cứu.
 
 Menu người dùng: Tổng quan của tôi, Cài đặt tài khoản, Quản trị trường (OrgAdmin) (chỉ admin trường),
@@ -357,7 +358,19 @@ hiện "Đạt / Chưa đạt" và "Điểm %" cũ — đừng lặp lại.
   mới chỉnh riêng được). Học viên thấy "Nộp lần cuối bởi …"; nộp lại đưa cả nhóm về chưa chấm, có hộp xác
   nhận.
 - **Tự luận trong đề thi** chấm ở trang "Chấm bài" của đề thi (cột điểm tự luận) với nút **"Gợi ý chấm"**;
-  "↻ Chấm lại tất cả" nằm cùng trang và chỉ tính lại câu trắc nghiệm (giữ điểm tự luận đã chấm tay). Trang
+  "↻ Chấm lại tất cả" nằm cùng trang và chỉ tính lại câu trắc nghiệm (giữ điểm tự luận đã chấm tay).
+  Người SỬA được đề còn có: khối **"Rubric chấm tự luận"** (đầu trang; "Nhập / sửa rubric" → ô văn bản tự do cho từng
+  "Câu tự luận n", tối đa 5.000 ký tự, "Lưu rubric"; sửa được cả khi đã có bài nộp, không đổi điểm đã chấm; đề lưu
+  trữ thì không sửa) và khung **"✨ Gợi ý điểm tự luận bằng AI cho cả đề"** với nút **"Gợi ý điểm bằng AI cho n bài tự
+  luận chưa chấm"** (hộp xác nhận: ô "Chạy cho" chọn một câu hoặc "Tất cả câu tự luận", số bài, ước lượng token, số dư
+  ví, cảnh báo câu chưa có rubric, ô tích "Chạy lại cả bài đã có đề xuất (tốn thêm token)", "Bắt đầu (n bài)", "Huỷ");
+  chạy nền, có thanh tiến độ và "Dừng". Đề xuất được lưu: thẻ bài hiện "AI đề xuất x/y điểm" và điền sẵn điểm/phản hồi
+  (chưa phải điểm). Sửa rubric xong, đề xuất cũ hiện "chấm theo rubric cũ" và khung có nút **"Chấm lại n bài (sau khi
+  sửa rubric)"**; mọi bài đã có đề xuất thì khung vẫn hiện (nút "Chấm lại n bài đã có đề xuất"). Chốt nhanh: "Chọn tất cả
+  n bài" (hoặc tích "Chọn để chốt theo đề xuất AI" ở từng thẻ) rồi **"Chốt theo đề xuất AI cho n bài"** (có hỏi xác nhận; ghi
+  điểm thật và nhận xét của AI làm phản hồi học viên sẽ thấy; bỏ qua bài đã chốt, chưa có đề xuất hoặc đề xuất theo rubric
+  cũ). Bộ lọc phía trên danh sách chờ chấm: "Tất cả câu" / "Câu tự luận n" / "Chỉ bài có đề xuất AI". Bài bỏ trống không
+  gọi AI; bài đã chốt không bị chạy lại. Trang
   "Chấm tự luận" (`/instructor/grade-essays`) là hàng chờ chấm tự luận của quiz và đề thi, **không có** "Gợi ý
   chấm". Trong chấm bài thi, "Gợi ý chấm" không hứa đọc tệp.
 
@@ -406,8 +419,37 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
   `name,email`. Danh sách lớp có cột Học viên / Trạng thái / Vào lớp / Tiến độ / Điểm quiz gần nhất /
   "Chuyển lớp". Khoá "Chỉ vào bằng link mời lớp" chỉ vào được bằng các link này. Trang đón: "Lời mời tham gia
   lớp học" → "Vào học". Từ tab này còn mở được trang "Nhóm làm bài tập" (mục 6).
+- **Điểm danh QR** (mới, CENTER C2-QR): giảng viên chiếu một mã QR đổi 20 giây một lần, sinh viên quét, làm một quiz ngắn rồi được ghi
+  có mặt. Dùng được cho mọi khoá, kể cả khoá không thuộc trung tâm và khoá chưa chia lớp. Lối vào: nút **"Điểm danh QR"** cạnh tên lớp ở
+  trang lớp; cùng nút đó ở trang điểm danh của một buổi (buổi đã có phiên thì thêm **"Xem phiên QR"**); ở tab "Lớp học", thông báo
+  **"n học viên chưa được xếp lớp"** (khoá chưa chia lớp thì ghi **"Khoá chưa chia lớp · n học viên"**) có nút **"Điểm danh QR"** và, khi đã
+  có dữ liệu, **"Xem điểm danh"** mở trang **"Điểm danh · Cả khoá"** / **"Điểm danh · Chưa xếp lớp"** (chỉ người quản khoá).
+- **Mở phiên QR**: trang "Điểm danh QR" có khối **"Buổi học"** (lớp đang trong giờ một buổi thì dùng buổi đó; lớp chưa đặt lịch thì tự tạo
+  một buổi bắt đầu lúc này, sửa được **"Độ dài buổi (phút)"**, buổi này tên **"Buổi điểm danh"** và không tính vào số buổi của lịch; lớp đã đặt
+  lịch mà ngoài giờ thì phải thêm buổi dạy bù, nút **"Mở lịch dạy của lớp"**). Khối **"Câu hỏi"** (1 đến 20 câu): chọn từ **"Ngân hàng câu hỏi"**
+  (chỉ các câu chấm tự động được, có ô "Tìm trong nội dung câu") hoặc **"+ Gõ câu hỏi nhanh"** ("Một đáp án đúng" / "Nhiều đáp án đúng",
+  "+ Thêm đáp án", "Bỏ câu"; câu gõ nhanh không vào ngân hàng). Khối **"Cài đặt"**: **"Mỗi sinh viên làm (số câu)"** (mặc định tất cả, ít hơn
+  thì rút ngẫu nhiên), **"Thời gian làm bài (giây)"** (mặc định 30 giây mỗi câu, 15 giây đến 15 phút), **"Thời gian nhận người vào (phút)"**
+  (mặc định 5), **"Số câu đúng tối thiểu"** (mặc định 0: nộp kịp giờ là có mặt), **"Quét lại mã khi nộp"** (mặc định tắt). Bấm **"Mở điểm danh"**.
+- **Theo dõi phiên QR**: màn theo dõi có nút **"Màn chiếu"** (mở tab mới để chiếu: mã QR, số giây còn lại, "Đã có mặt x/y", "Đang làm", "Nên
+  kiểm tra" chỉ là con số, không hiện tên), **"+2 phút"**, **"Kết thúc"** (hỏi lại, nút **"Kết thúc phiên"**). Bốn nhóm **"Đã có mặt"**,
+  **"Đang làm"**, **"Chưa đạt / chưa nộp"**, **"Chưa quét"**, số câu đúng từng người, nhãn **"Nên kiểm tra"** ("Thử dùng chung máy",
+  "Máy của người khác", "Máy lạ"; chỉ gợi ý, không tự phạt). Dòng giảng viên đã đánh dấu trước không bị ghi đè, màn theo dõi ghi
+  "đã quét QR, đang ghi là Vắng". Phiên kết thúc thì có **"Mở phiên mới"** (cho người đến muộn) và **"Ghi vắng cho n người chưa điểm danh"**
+  (hiện danh sách tên, bấm **"Ghi vắng"** mới ghi, không đè dòng đã có; người đó làm đạt ở phiên sau thì đổi thành có mặt hoặc muộn).
+  **"Trang điểm danh của buổi"** để sửa tay.
+- **Sinh viên điểm danh QR**: quét mã bằng camera điện thoại, đăng nhập nếu chưa (mã vào giữ được 3 phút), bấm **"Bắt đầu"**, làm câu hỏi, bấm
+  **"Nộp"** (phiên bật quét lại thì **"Quét mã để nộp"** rồi mới nộp). Kết quả "Đã ghi có mặt", "Đã ghi có mặt (muộn)" hoặc "Chưa đạt: đúng x/y
+  câu, báo giảng viên"; không hiện đáp án. Muộn khi bắt đầu làm sau hơn 15 phút kể từ giờ bắt đầu buổi (hoặc từ lúc mở phiên đầu tiên nếu mở trễ
+  hơn). Một trình duyệt chỉ điểm danh cho một người trong cả buổi.
+- **Giới hạn của điểm danh QR**: không dùng định vị GPS, không có mã số gõ tay (máy hỏng camera thì giảng viên đánh dấu tay). Bạn trong lớp
+  gửi link, ảnh mã hoặc gọi video cho người vắng: người đó mở trong khoảng 25 giây là vẫn điểm danh được, và dùng điện thoại quen của mình thì
+  không bị gắn nhãn nào (bật "Quét lại mã khi nộp" làm khó hơn); bạn biết mật khẩu người vắng và mở cửa sổ ẩn danh cũng vẫn lọt; đối chiếu số người có mặt với số người đếm được trong phòng là chốt chặn cuối. Quiz điểm danh không vào bảng điểm.
+- **Chuyên cần ở lớp ngoài trung tâm**: lớp đã có dữ liệu điểm danh thì trang lớp hiện bảng **"Chuyên cần"** và danh sách **"Buổi đã điểm danh"**
+  (mỗi buổi có "Điểm danh", "Xem phiên QR"); không hiện đặt lịch, giáo trình, mục tiêu, "Bắt đầu buổi" hay "Kết thúc buổi". Buổi tự tạo cũng
+  không có hai khối này, kể cả ở khoá trung tâm.
 - **Bật tính năng trung tâm** (mới, CENTER mục G): các mục **"Lịch dạy"** và **"Giáo trình"** trong menu LMS (và khối
-  "Lịch dạy", bảng "Chuyên cần", thông báo giáo trình có bản mới ở trang lớp) **chỉ hiện khi tính năng trung tâm được bật** cho
+  "Lịch dạy", bảng "Chuyên cần" (trừ lớp đã có dữ liệu điểm danh, xem "Điểm danh QR" ở trên), thông báo giáo trình có bản mới ở trang lớp) **chỉ hiện khi tính năng trung tâm được bật** cho
   tài khoản: giảng viên thuộc một tổ chức có **loại "Trung tâm"** (do Platform Admin đặt ở trang quản trị tổ chức; quản trị của
   tổ chức không tự đổi được), hoặc đang dạy một khoá của trung tâm, hoặc đang dạy khoá có lớp đã đặt lịch (không bị mất lối
   vào). Giảng viên của trường thường và của nhà xuất bản không có các mục này. Học viên thấy mục **"Lịch học"** khi đang học ở lớp có buổi. Tắt chỉ ẩn,
@@ -579,8 +621,10 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
   trang xác minh `/verify/{số chứng nhận}`. Không có cài đặt phía giảng viên.
 - **Token AI** (`/me/ai-tokens`, tiêu đề trang "Lượt hỏi AI"): "Còn lại tháng này" (so với hạn mức, thanh phần
   trăm đã dùng), "Đã mua thêm" (không mất khi sang tháng), "Ước tính còn dùng được" (lượt hỏi AI), "Các gói",
-  "Xác nhận đặt mua" → "Đã tạo đơn" (thanh toán chuyển khoản kèm mã đơn), "Lịch sử đơn". Chỉ có khi quản trị
-  viên mở trang — đừng hứa với mọi giảng viên.
+  "Xác nhận đặt mua" → "Đã tạo đơn" (thanh toán chuyển khoản kèm mã đơn), "Lịch sử đơn" (ghi hình thức
+  "Chuyển khoản" hoặc "SePay"). Khi Limio đã bật cổng SePay, mỗi gói có nút "Thanh toán qua SePay (QR, thẻ)"
+  thay cho "Đặt mua": trả xong ở trang SePay là quay về, token tự cộng sau vài giây, không cần chờ quản trị
+  viên đối soát. Chỉ có khi quản trị viên mở trang — đừng hứa với mọi giảng viên.
 - **Cài đặt tài khoản** (`/me/settings`, "Cài đặt"): "Hướng dẫn sử dụng" với nút "Xem lại hướng dẫn", "Hồ sơ
   công khai" (Ảnh đại diện, tên hiển thị, email), công tắc "Ẩn khỏi bảng xếp hạng", "Quyền riêng tư", "Mật
   khẩu" (tối thiểu 8 ký tự).
@@ -716,7 +760,9 @@ Cần quyền `ai_oral.access`. Menu → "Phòng vấn đáp" (`/instructor/oral
    "Lưu điểm mới"; điểm luôn do giảng viên duyệt; có "Xuất điểm (Excel)" (có cột "Mã sinh viên" do sinh viên tự khai ở
    Cài đặt, trống nếu chưa khai). Cả đề: dưới khung rubric có khung **"✨ Gợi ý điểm vấn đáp bằng AI cho cả đề"**, nút
    **"Gợi ý điểm bằng AI cho n lượt chưa chấm"** mở hộp xác nhận (số lượt, ước lượng token, số dư ví, ô tích "Chạy lại cả
-   lượt đã có đề xuất (tốn thêm token)", "Bắt đầu (n lượt)", "Huỷ"); chạy nền, có thanh tiến độ và "Dừng". AI chỉ lưu
+   lượt đã có đề xuất (tốn thêm token)", "Bắt đầu (n lượt)", "Huỷ"); chạy nền, có thanh tiến độ và "Dừng". Khi mọi lượt đã có đề xuất mà
+   vừa sửa rubric, khung vẫn hiện nút **"Chấm lại n lượt đã có đề xuất (sau khi sửa rubric)"** (tự tích ô "Chạy lại cả lượt đã có
+   đề xuất"); lượt đã chốt điểm không bị chạy lại ở đây, muốn chấm lại phải mở lượt, "Sửa điểm" rồi "Chấm bằng AI". AI chỉ lưu
    đề xuất, không chốt điểm. Danh sách lượt có ô tích "Chỉ lượt có đề xuất AI" và nút **"Chốt theo đề xuất AI cho n lượt"**
    (có hỏi xác nhận; ghi điểm thật và nhận xét tóm tắt của AI làm ghi chú sinh viên sẽ đọc). Xuất nội dung phiên: tick ô từng lượt hoặc
    "Chọn tất cả" rồi bấm "Xuất Word" (một người), "Xuất n file Word (.zip)" (nhiều người), không tick ai thì nút là
@@ -898,6 +944,17 @@ hạng (giao diện dùng "nhiệm vụ", không dùng "mission"). Đây là nơ
 - **Ai mở được:** giảng viên chủ khoá hoặc đồng giảng viên (chỉ các khoá có bán), quản trị trường và người được cấp quyền xem báo cáo của trường (mọi khoá gắn với trường). Chỉ quản trị viên nền tảng gắn được khoá vào trường, ở trang "Quản lý khoá học" của khu quản trị; giảng viên không tự gắn được. Lối vào: menu tài khoản "Báo cáo nhà xuất bản", và mục cùng tên ở thanh trái của trang quản trị trường.
 - **Cấp quyền xem:** quản trị trường vào "Thành viên trường", phần "Người xem báo cáo", nhập email rồi bấm "Cấp quyền xem báo cáo"; nút "Thu quyền" để thu lại. Người được cấp không sửa được khoá, không xem được danh sách học viên.
 - **Quản trị nhà xuất bản (tổ chức loại nhà xuất bản):** thanh trái trang quản trị có nhóm "Nhà xuất bản" với ba mục: **"Báo cáo nhà xuất bản"** (cùng báo cáo trên, chỉ các khoá của nhà xuất bản), **"Mã kích hoạt"** (chọn khoá rồi dùng đúng khối mã theo lô như giảng viên: "Tạo lô", xuất CSV, thu hồi) và **"Đơn hàng và hoàn tiền"**. Quản trị nhà xuất bản làm được các việc này cho mọi khoá của nhà mình mà không cần nhờ giảng viên chủ khoá, nhưng **không sửa được nội dung khoá** và **không thấy tên hay email người mua**. Trang đơn hàng chỉ hiện mã đơn, số tiền, cổng thanh toán, ngày trả; ô "Tìm theo mã đơn" tìm theo mã người mua đọc ra. Hệ thống **không chuyển tiền**: thầy/cô hoàn tiền cho người mua ở cổng thanh toán hoặc ngân hàng trước, rồi bấm "Hoàn tiền" ở dòng đơn và "Xác nhận đã hoàn" để đơn đổi sang "Đã hoàn" và quyền học của người mua đóng lại (nếu họ còn đơn hoặc mã kích hoạt khác cho khoá đó thì quyền vẫn giữ). Đơn Stripe hoàn trên Stripe thì tự cập nhật. Mỗi lần xác nhận đều được ghi nhật ký. Trường thường và trung tâm không có nhóm này.
+
+## 19. Gói tài khoản (mới 2026-11-29, `/me/goi`)
+
+- **Lối vào:** menu "Phân tích và Báo cáo" → "Gói tài khoản" (chỉ hiện khi Limio đã bật tầng gói và tài khoản là người giảng dạy; giám thị thuần không có mục này). Cũng mở được từ nút **"Nâng cấp gói"** trong thông báo chạm hạn mức và từ liên kết **"Xem gói"** ở thanh báo sắp hết hạn.
+- **Trang "Gói tài khoản"** gồm ba phần: **"Gói đang dùng"** (tên gói, "Gói cá nhân" hoặc "Gói do ... cung cấp", dòng "Dùng đến hết ngày ..." (ngày cuối còn dùng được), và dòng "Gói ... bắt đầu từ ..." nếu đã mua nối tiếp; chưa có gói thì hiện "Miễn phí"); **"Mức đã dùng tháng này"** (thanh đã dùng/hạn mức của "Vấn đáp AI" theo lượt và "Dung lượng" theo MB, kèm liên kết "Xem ở trang Token AI"; gói tổ chức dùng quỹ chung nên có chú thích "(quỹ chung của ...)"); **"So sánh các gói"** (mỗi gói một thẻ: Miễn phí, Pro, Pro+; thẻ gói đang dùng ghi "Đang dùng", chưa có gói nào thì thẻ Miễn phí ghi "Đang dùng"; các hàng hạn mức lấy theo cấu hình hiện hành của Limio nên có thể đổi; gói đang dùng (không phải dùng thử) xếp trên một thẻ thì thẻ đó ghi "Gói hiện tại của thầy/cô đã rộng hơn gói này." nhưng vẫn mua được).
+- **Mua và gia hạn:** mỗi thẻ có nút theo kỳ, ghi kèm giá, dạng **"Mua 1 tháng · ..."**, **"Mua 1 năm · ..."**; chỉ gói thầy/cô **tự mua** (còn hạn hoặc sắp bắt đầu) thì nút đổi thành **"Gia hạn 1 tháng · ..."**, **"Gia hạn 1 năm · ..."**; gói đang dùng thử hoặc gói do tổ chức cung cấp vẫn là "Mua". Bấm nút để sang cổng thanh toán SePay, trả xong quay về trang kèm thông báo "Limio đã nhận thanh toán" (gói mới hiện sau vài giây, chưa thấy thì tải lại trang); huỷ giữa chừng thì hiện "Thanh toán chưa hoàn tất" và thử lại được. Khi cổng thanh toán chưa mở, trang ghi "Thanh toán trực tuyến chưa mở. Thầy/cô liên hệ Limio để nâng cấp."; thẻ vẫn ghi giá theo kỳ (dạng "... / 1 tháng") nhưng không có nút mua.
+- **Dùng thử:** tài khoản đang trong thời gian dùng thử thấy dòng "Gói mua bây giờ sẽ bắt đầu khi hết dùng thử (dùng thử đến hết ngày ...)": mua trong lúc dùng thử không mất ngày dùng thử, gói trả tiền bắt đầu tính từ ngày hết dùng thử. Gia hạn thì cộng thêm một tháng hoặc một năm tính từ sau ngày hết hạn hiện tại (không mất ngày còn lại); email xác nhận ghi "Gia hạn đến" ngày dùng cuối mới.
+- **Chạm hạn mức:** thông báo ghi đã dùng bao nhiêu trên hạn mức (lượt vấn đáp AI tháng này, dung lượng MB, hoặc hạn mức khác của gói). Gói cá nhân thì có nút **"Nâng cấp gói"**; gói do tổ chức cung cấp thì thông báo dặn liên hệ quản trị viên của tổ chức, không có nút.
+- **Vấn đáp AI và token** (từ 2026-11-29): mỗi lượt vấn đáp AI của học viên trừ token vào ví Token AI của người tạo đề (đề không ghi người tạo thì chủ khoá), không trừ ví học viên. Ví hết thì học viên chưa bắt đầu được lượt mới và chưa mở được buổi mới; lượt đang làm vẫn chạy tới hết. Ở tab "Tổ chức thi" của đề hiện thanh vàng "Ví token AI của người tạo đề đã hết, ..."; thầy/cô mua thêm ở trang Token AI. Đang dùng thử thì không giới hạn số lượt, chỉ giới hạn bởi token. Dòng dưới "Mức đã dùng tháng này" nhắc điều này.
+- **Sắp hết hạn:** trong 30 ngày cuối của gói (tính cả gói cá nhân lẫn gói tổ chức, miễn không còn gói nào nối tiếp), đầu trang hiện thanh vàng "Gói ... của thầy/cô còn n ngày." kèm liên kết **"Xem gói"**; Limio cũng gửi email nhắc vào mốc 14 ngày và 3 ngày trước ngày hết hạn (email ghi "đến hết ngày ..."; gói cá nhân có nút mở trang Gói tài khoản; gói tổ chức ghi tên tổ chức và dặn liên hệ Limio; đang dùng thử thì email nói về thời gian dùng thử, không nói gia hạn). Gia hạn xong thì đến gần ngày hết mới Limio nhắc lại.
+- **Chưa có:** tự động gia hạn định kỳ (mỗi kỳ thầy/cô bấm gia hạn); hoàn tiền phần còn lại khi đổi gói; mua gói của tổ chức ở trang này (gói tổ chức do Limio cấp, liên hệ Limio hoặc quản trị viên của tổ chức).
 
 ## Không được viết (chưa có hoặc chưa tới tay giảng viên)
 

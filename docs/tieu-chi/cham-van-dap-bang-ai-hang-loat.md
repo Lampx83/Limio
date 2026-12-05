@@ -68,7 +68,7 @@ Mục tiêu: một nút chạy AI cho mọi lượt đã kết thúc mà chưa c
 - `deleteUser` xoá lô do người đó bấm; đề xuất nằm trong `OralExamEvaluation` nên đã theo `deleteUser` và export hiện có (kiểm lại bằng test).
 
 ### AC8. Xuất Excel điểm vấn đáp
-- File `diem-van-dap_*.xlsx` có thêm cột **"Mã sinh viên"** ngay sau "Họ tên" (lấy `User.studentCode`; trống khi sinh viên chưa khai). *Đã làm ngày 28/11/2026.* Mã này do sinh viên tự khai ở Cài đặt, không xác thực.
+- File "Bảng điểm vấn đáp - <tên đề> - <ngày>.xlsx" **cùng khuôn với "Bảng điểm" của đề thi** (`buildOralScoresWorkbook` cạnh `buildExamResultsWorkbook`): khối tiêu đề, hàng tiêu đề cột tô xám ở hàng 5, cột STT, "MSSV" (chữ, giữ số 0 đầu) ngay sau "Họ tên", "Điểm thang 10", ô trạng thái tô màu, đóng băng khung, bộ lọc. Sheet "Tổng hợp" có Lớp học (lớp của sinh viên trong khoá, để phân biệt các lớp thi chung một mã), Ca thi, Điểm (do giảng viên chốt, **không** thay bằng điểm AI), Điểm AI đề xuất, Trạng thái duyệt, Nộp lúc (ngày giờ), Chấm lúc, Số lần chuyển tab (đếm sự kiện `tab_blur` như đề thi); thêm "Lượt" và "Tính điểm" khi có người thi nhiều lượt. Sheet "Nhận xét" (thay cho "Theo câu" vì vấn đáp không có câu cố định) cùng thứ tự người, có nhận xét AI và nhận xét của giảng viên. Mã sinh viên do sinh viên tự khai ở Cài đặt, không xác thực. *Làm lại theo khuôn đề thi ngày 01/12/2026.*
 
 ### AC9. Kiểm thử bắt buộc
 - Hàm thuần: chọn lượt (bỏ đã chốt, bỏ đã có đề xuất, bỏ lượt không có lời sinh viên), ước lượng token, số lượt vừa ví.

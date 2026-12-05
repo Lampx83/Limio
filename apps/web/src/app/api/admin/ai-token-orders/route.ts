@@ -19,5 +19,10 @@ export async function GET(req: Request) {
   )
     ? (raw as "pending" | "paid" | "cancelled" | "all")
     : "pending";
-  return NextResponse.json({ orders: await listOrdersForAdmin(status) });
+  // provider=bank_transfer|sepay_pg|all; mặc định của core: tab pending chỉ đơn chuyển khoản.
+  const rawProvider = new URL(req.url).searchParams.get("provider");
+  const provider = (["bank_transfer", "sepay_pg", "all"] as const).includes(rawProvider as "all")
+    ? (rawProvider as "bank_transfer" | "sepay_pg" | "all")
+    : undefined;
+  return NextResponse.json({ orders: await listOrdersForAdmin(status, undefined, { provider }) });
 }

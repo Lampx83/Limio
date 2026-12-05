@@ -88,7 +88,11 @@ Một hàm dùng chung `checkQuota(userId, metric)` trả `{ allowed, limit, use
 
 Kèm theo để số đếm đúng:
 - **Dung lượng:** chạy `pnpm backfill:stored-files` trên prod và đối chiếu (sổ ghi 1,15 GB trong khi thư mục uploads khoảng 9 GB) **trước khi** bật chặn dung lượng; thêm cron chạy `attributeStoredFiles` hằng đêm để bài nộp và tệp đồng giảng viên tính về chủ khoá.
-- **Vấn đáp:** lượt vấn đáp hiện trừ token vào ví **học viên** (`examinerChat.ts`, `recordAiUsage(studentUserId)`). Lần này không đổi đường trừ token (lượt vấn đáp đã có hạn mức riêng ở trên), nhưng ghi lại thành lỗi riêng cần sửa.
+- **Vấn đáp trừ ví token của giảng viên** (chốt 29/11/2026). Trước đây mỗi lượt học viên trò chuyện với giám khảo AI trừ token vào ví của **học viên**. Từ nay token của lượt đó (trò chuyện và embedding) trừ vào ví của **chủ chi phí** của đề, tức `Exam.createdById`, rỗng thì chủ khoá, cùng cách xác định với hạn mức lượt. Ví học viên không còn bị vấn đáp trừ.
+  - **Kiểm lúc bắt đầu, không kiểm giữa lượt.** Ở ba chỗ đang kiểm hạn mức lượt (`openOralExamSession`, `startOralExamAttempt`, `joinOralSessionByCode`), chủ chi phí còn phải có ngân sách token (`assertHasTokenBudget`, tức còn ít nhất một lượt dự trữ). Hết ⇒ `ExamError("oral_owner_no_tokens")`. Lượt đang làm hay nối lại không đi qua bước này, nên chạy tới hết kể cả khi ví về 0 (ví không âm, phần vượt của lượt cuối bỏ qua như mọi chỗ trừ token khác).
+  - core-lms không được gọi core-feedback, nên bước kiểm ví vào core-lms bằng một hàm apps/web đăng ký lúc khởi động (cùng khuôn `setPlanTokenAllowanceResolver`). Chưa đăng ký (script, test) ⇒ bỏ qua.
+  - **Gói dùng thử không đếm lượt.** Hạn mức lượt của gói dùng thử là trần kỹ thuật như mọi hạn mức khác, nên thực tế chỉ ví token của giảng viên giới hạn số lượt. Hết token thì giảng viên mua thêm ở `/me/ai-tokens`. Các gói khác giữ cả số lượt tháng lẫn ví.
+  - Chấm bằng AI và "Thử vấn đáp" vẫn trừ ví người bấm như cũ. Giọng nói (chuyển giọng thành chữ, đọc câu hỏi) hiện không trừ ví nào; lần này không đổi.
 
 ### 5.4. Dùng thử và hết hạn
 
@@ -114,7 +118,7 @@ Kèm theo để số đếm đúng:
 ### 5.6. Mua gói
 
 - `POST /api/orders/checkout` nhận thêm `{ planPriceId, provider: "sepay_pg" }`. Đơn khoá giá lúc tạo như đơn khoá học.
-- `settleGatewayPayment` có nhánh đơn gói: trong cùng giao dịch, gia hạn `Subscription` cùng gói của người mua (`endsAt = max(now, endsAt hiện tại) + kỳ`) hoặc tạo mới nếu chưa có. Mua gói cao hơn khi đang có gói thấp hơn: tạo dòng mới bắt đầu ngay; dòng cũ giữ nguyên tới hạn (gộp MAX nên không thiệt quyền); không hoàn tiền phần còn lại.
+- `settleGatewayPayment` có nhánh đơn gói: trong cùng giao dịch, gia hạn `Subscription` cùng gói của người mua (`endsAt = max(now, endsAt hiện tại) + kỳ`) hoặc tạo mới nếu chưa có. Mua gói cao hơn khi đang có gói thấp hơn: tạo dòng mới bắt đầu ngay; dòng cũ giữ nguyên tới hạn (gộp MAX nên không thiệt quyền); không hoàn tiền phần còn lại. **Đang dùng thử mà mua** (chốt 29/11/2026): gói mua bắt đầu khi dùng thử hết (`startsAt = endsAt` của thuê bao dùng thử còn hiệu lực xa nhất, cá nhân hoặc của tổ chức), vì dùng thử đã rộng hơn mọi gói bán; trang mua nói rõ ngày bắt đầu.
 - Chỉ IPN cấp quyền; trang quay về chỉ chuyển hướng (đúng khuôn VNPay/SePay hiện có).
 
 ### 5.7. Sự kiện
@@ -169,6 +173,10 @@ Giá (`PlanPrice`): Pro 99.000đ/tháng hoặc 990.000đ/năm; Pro+ 2.900.000đ/
 **AC3 — Chặn lúc tạo, không cắt giữa chừng**
 - Given giảng viên Free đã dùng 2 lượt vấn đáp trong tháng, When học viên bấm bắt đầu lượt mới, Then bị từ chối với câu dành cho học viên; giảng viên thấy `<PlanLimitNotice>` ở trang đề.
 - Given một lượt vấn đáp đã bắt đầu, When quỹ hết giữa lượt, Then lượt đó chạy tới hết và được lưu.
+- Given học viên trả lời một lượt vấn đáp AI, Then token của lượt đó trừ vào ví của người tạo đề (không có thì chủ khoá), ví học viên không đổi.
+- Given giảng viên đang dùng thử còn token, When học viên bắt đầu lượt vấn đáp thứ 500 trong tháng, Then vẫn được.
+- Given ví token của giảng viên chủ đề đã hết, When học viên bắt đầu lượt mới hoặc giảng viên mở buổi, Then bị từ chối với mã `oral_owner_no_tokens`; học viên thấy câu nhờ liên hệ giảng viên, giảng viên thấy câu chỉ tới `/me/ai-tokens`.
+- Given lượt vấn đáp đang làm, When ví giảng viên về 0, Then lượt đó vẫn chạy tới hết.
 - Given giảng viên Free tạo ca thi và nhập 200 thí sinh tối đa, Then ca được lưu với `maxCandidates = 50` và giao diện nói rõ lý do.
 - Given ca thi tạo khi còn Pro (300), When gói hạ về Free giữa chừng, Then ca vẫn nhận tới 300.
 - Given hoạt động Free đã nhận 100 phiếu, When học viên thứ 101 gửi, Then bị từ chối với câu rõ nghĩa; 100 phiếu cũ còn nguyên.
@@ -187,6 +195,7 @@ Giá (`PlanPrice`): Pro 99.000đ/tháng hoặc 990.000đ/năm; Pro+ 2.900.000đ/
 - Given IPN gửi lặp lại, Then không gia hạn hai lần.
 - Given đang có Pro còn 20 ngày, When mua thêm Pro tháng, Then `endsAt` lùi thêm một tháng tính từ ngày hết hạn cũ.
 - Given trang quay về được mở mà IPN chưa đến, Then gói chưa đổi.
+- Given giảng viên đang dùng thử đến 01/03/2027 mua Pro tháng, Then `Subscription` Pro có `startsAt = 01/03/2027 00:00` giờ VN và `endsAt` một tháng sau đó; trang mua ghi ngày bắt đầu đó trước khi thanh toán.
 
 **AC7 — Quản trị**
 - Given admin gán `org_truong` cho tổ chức từ 01/09/2027 đến 31/08/2028, Then có `AuditLog` và sự kiện; giảng viên của tổ chức thấy gói mới từ ngày bắt đầu.
@@ -200,8 +209,8 @@ Giá (`PlanPrice`): Pro 99.000đ/tháng hoặc 990.000đ/năm; Pro+ 2.900.000đ/
 ## 8. Thứ tự làm (đề xuất)
 
 1. **Mốc 1 — xong 26/11/2026, xem `docs/superpowers/plans/2026-11-26-goi-tai-khoan-moc-1.md`.** Dữ liệu, hàm tra quyền theo gói, seed gói, migration dùng thử, `/admin/plans` và gán gói. Lên prod được ngay vì mọi người đang dùng thử nên chưa ai bị chặn, trừ tài khoản mới.
-2. Các điểm kiểm hạn mức (5.3) và `<PlanLimitNotice>`; đối chiếu dung lượng trên prod trước khi bật `storage.mb`. **Lên prod cùng mốc 3** (chốt 28/11/2026): `PLANS_ENABLED` đã bật trên limio.vn, nên mốc 2 lên một mình sẽ chặn giáo viên Free mà chưa có trang mua.
-3. `/me/goi`, mua qua SePay, email nhắc, thanh báo hết hạn.
+2. **Mốc 2 — xong 28/11/2026, chưa lên prod; xem `docs/superpowers/plans/2026-11-28-goi-tai-khoan-moc-2.md`.** Các điểm kiểm hạn mức (5.3) và `<PlanLimitNotice>`; đối chiếu dung lượng trên prod trước khi bật `storage.mb`. **Lên prod cùng mốc 3** (chốt 28/11/2026): `PLANS_ENABLED` đã bật trên limio.vn, nên mốc 2 lên một mình sẽ chặn giáo viên Free mà chưa có trang mua.
+3. **Mốc 3 — xong 29/11/2026, chưa lên prod; xem `docs/superpowers/plans/2026-11-29-goi-tai-khoan-moc-3.md`.** `/me/goi`, mua qua SePay, email nhắc, thanh báo hết hạn, Lily hướng dẫn trang Gói tài khoản. Lên prod cùng mốc 2.
 4. Trang OrgAdmin, báo cáo học viên hoạt động, cập nhật Lily.
 
 ## 9. Để người dựng tự quyết

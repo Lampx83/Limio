@@ -115,12 +115,12 @@ export async function getOrgOverview(
     getOrgClassTimeline(actorUserId, organizationId, { from: addDays(today, -120), to: addDays(today, 120) }, now, db),
     getOrgReconciliation(actorUserId, organizationId, { from: winFrom, to: today }, now, db),
     db.studentAttendance.findMany({
-      where: { meeting: { status: "held", startsAt: { gte: longStart, lt: tomorrow }, section: { course: { organizationId } } } },
+      where: { meeting: { status: "held", adhoc: false, startsAt: { gte: longStart, lt: tomorrow }, section: { course: { organizationId } } } },
       select: { meetingId: true, userId: true, status: true, meeting: { select: { sectionId: true, startsAt: true } } },
       take: ATTENDANCE_ROW_CAP,
     }),
     db.classMeeting.findMany({
-      where: { status: "held", startsAt: { gte: winStart, lt: tomorrow }, section: { course: { organizationId } } },
+      where: { status: "held", adhoc: false, startsAt: { gte: winStart, lt: tomorrow }, section: { course: { organizationId } } },
       select: { id: true, sectionId: true },
     }),
     db.courseInstructor.findMany({
@@ -128,7 +128,7 @@ export async function getOrgOverview(
       select: { userId: true, user: { select: { displayName: true } } },
     }),
     db.classMeeting.findMany({
-      where: { startsAt: { gte: winStart, lt: weekAhead }, section: { course: { organizationId } } },
+      where: { adhoc: false, startsAt: { gte: winStart, lt: weekAhead }, section: { course: { organizationId } } },
       select: { plannedTeacherId: true, startsAt: true, endsAt: true, status: true, checkIn: { select: { teacherId: true } }, section: { select: { instructorId: true } } },
     }),
   ]);

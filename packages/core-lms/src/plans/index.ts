@@ -23,14 +23,20 @@ export {
   cancelSubscription,
   listPlansForAdmin,
   listSubscriptions,
+  listTrialOverages,
+  type TrialOverage,
   type PlanPatch,
   type AssignSubscriptionInput,
 } from "./admin";
 export { grantTrialSubscriptions, type TrialGrantResult } from "./trial";
+export { addVnMonths, coverageEnd, lastCoveredDayVn } from "./coverage";
+export { sendPlanExpiryReminders, type SendPlanExpiryRemindersResult } from "./reminders";
+export { applyPlanPurchase, planPurchaseStart } from "./purchase";
 // `vnDayKey` của quota.ts là bản của courses/classScheduleCalc, đã xuất ở gốc package.
 export {
   vnMonthRange,
   getPlanLimit,
+  clampSessionCap,
   checkUsageQuota,
   assertUsageQuota,
   PlanLimitError,

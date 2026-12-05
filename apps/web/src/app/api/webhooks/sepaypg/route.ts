@@ -2,6 +2,7 @@ import { SITE_URL } from "@/lib/seo";
 import { NextResponse } from "next/server";
 import { prisma } from "@feedbackme/db";
 import { settleGatewayPayment } from "@feedbackme/core-lms";
+import { findTokenGatewayOrder, settleTokenGatewayPayment } from "@feedbackme/core-feedback";
 import { fetchSepayPgOrder, getSepayPgConfig, parseSepayPgIpn, verifySepayPgIpnSecret } from "@/lib/sepayPg";
 import { allow, clientIp } from "@/lib/rate-limit";
 
@@ -18,6 +19,9 @@ export const dynamic = "force-dynamic";
  *    (Basic Auth Merchant ID : Secret Key) và chỉ cấp quyền khi SePay xác nhận đơn đã thu tiền đúng số tiền. Kẻ giả mạo
  *    không giả được câu trả lời của API, và chỉ mã hoá đơn của một đơn đang có mới tốn một lần gọi API.
  * Mọi kết quả "logic" (đơn lạ, số tiền lệch, đã xử lý) trả 200 để SePay không gửi lại vô ích; chỉ lỗi tạm thời mới 500.
+ *
+ * Mã hoá đơn không có ở `Order` thì là đơn token AI (`AiTokenOrder`, provider `sepay_pg`; docs/tieu-chi/mua-token-ai-sepay.md,
+ * AC2): cùng cách tin, cộng token ở core-feedback. Hai bảng không trùng mã (LM + 10 ký tự so với LM + 6).
  */
 export async function POST(req: Request) {
   const cfg = await getSepayPgConfig();
@@ -54,8 +58,10 @@ export async function POST(req: Request) {
         where: { provider: "sepay_pg", providerRef: ipn.invoiceNumber },
         select: { amountCents: true, status: true },
       });
-      if (!order) return NextResponse.json({ success: true, result: "order_not_found" });
-      if (order.status === "paid" || order.status === "refunded") return NextResponse.json({ success: true, result: "already_confirmed" });
+      const tokenOrder = order ? null : await findTokenGatewayOrder(ipn.invoiceNumber);
+      if (!order && !tokenOrder) return NextResponse.json({ success: true, result: "order_not_found" });
+      if (order && (order.status === "paid" || order.status === "refunded")) return NextResponse.json({ success: true, result: "already_confirmed" });
+      if (tokenOrder?.status === "paid") return NextResponse.json({ success: true, result: "already_confirmed" });
 
       const info = await fetchSepayPgOrder(cfg, ipn.invoiceNumber);
       if (!info || info.status !== "CAPTURED" || (info.invoiceNumber && info.invoiceNumber !== ipn.invoiceNumber)) {
@@ -65,6 +71,7 @@ export async function POST(req: Request) {
       // Tin số tiền SePay xác nhận qua API, không tin số tiền trong thân IPN.
       paidAmount = info.amount;
       transactionId = transactionId || ipn.invoiceNumber;
+      if (tokenOrder) return await settleToken(ipn.invoiceNumber, paidAmount, transactionId);
     }
 
     const outcome = await settleGatewayPayment({
@@ -74,8 +81,15 @@ export async function POST(req: Request) {
       success: true,
       gatewayTxnRef: transactionId || null,
     }, undefined, { baseUrl: SITE_URL });
+    // Thân đã tin bằng khoá: mã không phải của Order thì thử đơn token.
+    if (outcome.result === "order_not_found") return await settleToken(ipn.invoiceNumber, paidAmount, transactionId);
     return NextResponse.json({ success: true, result: outcome.result });
   } catch {
     return NextResponse.json({ success: false, error: "processing_failed" }, { status: 500 });
   }
+}
+
+async function settleToken(code: string, paidAmountVnd: number, transactionId: string) {
+  const outcome = await settleTokenGatewayPayment({ code, paidAmountVnd, gatewayTxnRef: transactionId || null });
+  return NextResponse.json({ success: true, result: outcome.result });
 }

@@ -30,6 +30,7 @@ import {
 } from "@feedbackme/core-lms";
 import {
   OUTLINE_MIN_SOURCE_CHARS,
+  getFlashcardStats,
   getSpeakingFeedbackForLearner,
   getWritingFeedbackForLearner,
   resolveFeedbackVariant,
@@ -42,6 +43,10 @@ import { getActiveRole } from "@/lib/active-role";
 import { getT, getUiLang } from "@/lib/i18n/server";
 import { isLearnerRole } from "@/lib/learnerRole";
 import { parseLessonView, splitLessonItems } from "@/lib/lessonFrameView";
+import CourseTools from "@/components/course/CourseTools";
+import { hasDictionary } from "@/lib/courseFindData";
+import { reviewCardView } from "@/lib/courseHomeView";
+import { reviewableToday } from "@/lib/flashcardSession";
 import { loadCourseLessonVideos, type LessonVideoInfo } from "@/lib/lessonVideo";
 import EnrollButton from "@/components/EnrollButton";
 import LessonFrameLayout, { LessonViewTabs } from "@/components/language/LessonFrame";
@@ -65,6 +70,7 @@ import { dialogueTracksOf } from "@/lib/dialogueTracks";
 import { practicePurposeOf } from "@/lib/practicePurpose";
 import StatementTab from "@/components/lesson/StatementTab";
 import LessonRichText from "@/components/lesson/LessonRichText";
+import LessonHashJump from "@/components/lesson/LessonHashJump";
 import TheoryCard from "@/components/lesson/TheoryCard";
 import { arrangeTabs, dropExerciseBanner, dropRepeatedBannerTitle, exerciseLabels, markLabelBold, mergeTabsByLabel, splitLessonSections } from "@/lib/lessonSections";
 import { splitEmbedByExercise, splitEmbedByPassage } from "@/lib/practiceExerciseSplit";
@@ -84,6 +90,8 @@ import LessonTasksTab, {
 } from "@/components/lesson/LessonTasksTab";
 import LessonViewBeacon from "@/components/lesson/LessonViewBeacon";
 import LessonCompletionPrompt from "@/components/lesson/LessonCompletionPrompt";
+import { ReaderPrefsMenu } from "@/components/language/ReaderPrefs";
+import { requiredWatchKeys } from "@/lib/watchKeys";
 import LessonEngagementTracker from "@/components/lesson/LessonEngagementTracker";
 import ScrollEnds from "@/components/ScrollEnds";
 import LessonNotesDrawer from "@/components/lesson/LessonNotesDrawer";
@@ -159,6 +167,9 @@ export async function generateMetadata({
 // the filter matches zero rows — as opposed to `undefined`, which Prisma would
 // treat as "no filter at all".
 const NO_USER = "__anonymous__";
+
+/** Module đã lưu trữ có tên bắt đầu bằng tiền tố này; bài trong đó chuyển hướng sang bản mới. */
+const LEGACY_MODULE_PREFIX = "[Cũ — lưu trữ]";
 
 export default async function LessonPage({
   params,
@@ -240,6 +251,18 @@ export default async function LessonPage({
       },
     },
   });
+  // Bài của module đã lưu trữ (bản luyện tập cũ): chuyển sang bản mới cùng loại, không để link chết.
+  if (lesson && lesson.module.title.startsWith(LEGACY_MODULE_PREFIX)) {
+    const base = lesson.title.replace(/\s*—\s*Lượt.*$/, "").trim();
+    const next = await prisma.lesson.findFirst({
+      where: {
+        title: { startsWith: `${base} — Lượt 1` },
+        module: { courseId: lesson.module.courseId, NOT: { title: { startsWith: LEGACY_MODULE_PREFIX } } },
+      },
+      select: { id: true },
+    });
+    redirect(next ? `/learn/${lesson.module.course.slug}/lessons/${next.id}` : `/learn/${lesson.module.course.slug}`);
+  }
   if (!lesson || lesson.module.course.slug !== params.slug) notFound();
   if (lesson.isHidden) notFound();
 
@@ -761,14 +784,32 @@ export default async function LessonPage({
       .length +
     visibleAssignments.filter((a) => a.submissions.length === 0).length;
   const totalActivityCount = visibleQuizzes.length + visibleAssignments.length;
+  // Video đặt trong bài văn bản và đánh dấu data-watch-key (vd 4 video thành ngữ): phải xem đủ từng cái, video đầu bài không tính.
+  const watchKeys = requiredWatchKeys(
+    lesson.contentItems
+      .filter((c) => c.type === "richtext" && !c.isHidden)
+      .map((c) => (c.payload as { html?: string } | null)?.html ?? ""),
+  );
+  const needsVideo = hasNativeVideo || watchKeys.length > 0;
+  // Phần video đã xem ở các lượt trước (LessonEngagementTracker ghi): không đọc lại thì mở lại bài là báo 0% dù đã xem hết.
+  const watched =
+    needsVideo && enrollment && !completedEvent
+      ? await prisma.lessonEngagement.findUnique({
+          where: { userId_lessonId: { userId, lessonId: lesson.id } },
+          select: { maxVideoPct: true, videoKeyPcts: true },
+        })
+      : null;
+  const keyPcts = (watched?.videoKeyPcts as Record<string, number> | null) ?? {};
   const baseAutoComplete = {
-    requireVideoWatch: hasNativeVideo,
+    requireVideoWatch: needsVideo,
+    requiredVideoKeys: watchKeys.length > 0 ? watchKeys.map((key) => ({ key, initialPct: keyPcts[key] ?? 0 })) : undefined,
     videoThresholdPct: lesson.completionThresholdPct ?? 80,
+    initialVideoPct: watched?.maxVideoPct ?? 0,
     requireAllActivities: hasAnyActivity,
     pendingActivityCount,
     totalActivityCount,
     // Scroll fallback only when there's no other engagement signal to verify.
-    requireScrollToEnd: !hasNativeVideo && !hasAnyActivity && !deckCover,
+    requireScrollToEnd: !needsVideo && !hasAnyActivity && !deckCover,
     requireListen: !!deckCover,
     listenThresholdPct,
   };
@@ -822,6 +863,14 @@ export default async function LessonPage({
     ? buildLessonFrame(progress, lesson.id, await loadLessonDurations(progress.modules.flatMap((m) => m.lessons.map((l) => l.id))))
     : null;
   const notesCount = lessonFrame && userId ? await prisma.note.count({ where: { lessonId: lesson.id, userId } }) : 0;
+  // Công cụ học ở panel phải: từ điển của khoá; thẻ lật chỉ cho người đã ghi danh. Lỗi ở đây không được làm hỏng trang bài.
+  const [dictionary, cardStats] = lessonFrame
+    ? await Promise.all([
+        hasDictionary(lesson.module.course.id).catch(() => false),
+        enrolled && userId ? getFlashcardStats(userId, lesson.module.course.id).catch(() => null) : null,
+      ])
+    : [false, null];
+  const cardReview = cardStats && cardStats.total > 0 ? reviewCardView({ reviewable: reviewableToday(cardStats) }, lang).headline : null;
   const frameHasExams = lessonFrame
     ? (await listMockExamsForLearner(userId, lesson.module.course.id).catch(() => [])).length > 0
     : false;
@@ -1301,13 +1350,16 @@ export default async function LessonPage({
             )}
           </div>
         )}
+        {/* Khung bài (thầy, 04/12/2026): "Aa" tuỳ chọn đọc ở đầu bài, tiến độ chuyển xuống thanh đáy. */}
+        {lessonFrame && <ReaderPrefsMenu showLabel className="ml-auto" />}
         {/* Thanh tiến độ + dải chip "để hoàn thành bài" gộp thành 1 số duy
             nhất từ video%/hoạt động done-total/đã cuộn hết — tự cập nhật
             theo dõi trực tiếp (video đang xem, đã cuộn tới đâu), nên phải
             là client component; xem LessonCompletionPrompt để biết công
             thức gộp. */}
         {!previewMode && (
-          <div className={lessonFrame ? "min-w-[14rem] flex-1" : "mt-3"}>
+          // Trong khung, LessonCompletionPrompt tự vẽ xuống thanh đáy nên lớp bọc không chiếm chỗ ở đầu bài.
+          <div className={lessonFrame ? "contents" : "mt-3"}>
             <LessonCompletionPrompt
               inline={!!lessonFrame}
               lessonId={lesson.id}
@@ -1351,6 +1403,8 @@ export default async function LessonPage({
         vào là làm hỏng chính con số ta định dùng.
       */}
       {enrollment && !stageMode && !previewMode && <LessonEngagementTracker lessonId={lesson.id} />}
+
+      {!stageMode && <LessonHashJump key={lesson.id} />}
 
       {/* Bài học là trang dài nhất hệ thống có. Xếp tiếp vào cột nút nổi bên
           phải; ẩn khi đang chiếu, vì lúc đó cả lớp nhìn vào màn hình. */}
@@ -1543,6 +1597,7 @@ export default async function LessonPage({
       lang={lang}
       readerPinyin={courseHasPinyin(lesson.module.course.language)}
       nextQuiet={requirePractice && practiceCheck.checked < practiceCheck.total}
+      tools={dictionary || cardReview !== null ? <CourseTools courseId={lesson.module.course.id} slug={params.slug} dictionary={dictionary} review={cardReview} heading={false} /> : undefined}
     >
       {body}
     </LessonFrameLayout>

@@ -37,6 +37,8 @@ export const VideoCuepoint = z.object({
 
 export const VideoPayload = z.object({
   url: UrlOrPath,
+  /** Ảnh bìa hiện trên khung phát trước khi bấm (video tải lên); không có thì khung để trống cho tới lúc phát. */
+  posterUrl: UrlOrPath.optional(),
   /**
    * Nhãn hiện dưới khung phát: tên video và nguồn.
    *

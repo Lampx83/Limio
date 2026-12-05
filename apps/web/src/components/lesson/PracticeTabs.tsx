@@ -234,7 +234,7 @@ export default function PracticeTabs({ tabs, hsk = false }: { tabs: PracticeTab[
   if (hsk) {
     // Giao diện bài HSK: lưới thẻ hoạt động (biểu tượng, tên, số câu, thanh tiến độ); thẻ đang mở màu hồng, nội dung mở ngay bên dưới.
     return (
-      <section ref={secRef} className="hsk-tabs" data-testid="practice-tabs" style={topStyle}>
+      <section ref={secRef} className="hsk-tabs" data-testid="practice-tabs" data-lesson-practice style={topStyle}>
         {stepBar}
         <Collapse open={listOpen}>
         <div role="tablist" aria-label={tr("practice.tabs.aria")} className="hsk-tablist">
@@ -302,7 +302,7 @@ export default function PracticeTabs({ tabs, hsk = false }: { tabs: PracticeTab[
   }
 
   return (
-    <section ref={secRef} className={hsk ? "hsk-tabs mt-5" : "mt-5"} data-testid="practice-tabs" style={topStyle}>
+    <section ref={secRef} className={hsk ? "hsk-tabs mt-5" : "mt-5"} data-testid="practice-tabs" data-lesson-practice style={topStyle}>
       {stepBar}
       <Collapse open={listOpen}>
       <div className="relative">

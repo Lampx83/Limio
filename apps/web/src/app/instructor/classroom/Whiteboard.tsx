@@ -13,6 +13,8 @@ import { apiUrl, shareUrl } from "@/lib/apiUrl";
 import { formatVN } from "@/lib/datetime";
 import WhiteboardCanvas from "./WhiteboardCanvas";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
+import { PlanLimitError, planLimitMessage } from "@/lib/planLimit";
+import { toastPlanLimit } from "@/lib/planLimitToast";
 
 interface WhiteboardMeta {
   id: string;
@@ -127,7 +129,12 @@ export default function Whiteboard({ onExit }: WhiteboardProps) {
       method: "POST",
       body: form,
     });
-    if (!res.ok) throw new Error("upload_failed");
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      const limitMsg = planLimitMessage(err);
+      if (limitMsg) throw new PlanLimitError(limitMsg);
+      throw new Error("upload_failed");
+    }
     const data = await res.json();
     return data.url as string;
   };
@@ -144,8 +151,9 @@ export default function Whiteboard({ onExit }: WhiteboardProps) {
         urls.push(url);
       }
       setUploadedPages((prev) => [...prev, ...urls]);
-    } catch {
-      toast.error("Lỗi upload ảnh — một số trang có thể chưa tải xong");
+    } catch (e) {
+      if (e instanceof PlanLimitError) toastPlanLimit(e.message);
+      else toast.error("Lỗi upload ảnh — một số trang có thể chưa tải xong");
     } finally {
       setIsUploading(false);
       setUploadProgress(null);

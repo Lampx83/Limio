@@ -30,7 +30,8 @@ export type AssistantIcon =
   | "oral"
   | "tournament"
   | "insight"
-  | "learners";
+  | "learners"
+  | "plan";
 
 export interface AssistantDestination {
   id: string;
@@ -73,8 +74,20 @@ export const ASSISTANT_DESTINATIONS: readonly AssistantDestination[] = [
   { id: "exam_history", label: "Lịch sử thi", description: "Xem lại các buổi và đợt thi đã tổ chức cùng kết quả.", href: "/instructor/exam-history", icon: "organize" },
   { id: "oral_exam_new", label: "Tạo đề vấn đáp mới", description: "Tạo đề cho phòng vấn đáp AI: tiêu đề, ngôn ngữ, tài liệu và thời gian.", href: "/instructor/oral-exams/new", icon: "oral" },
   { id: "oral_exams", label: "Vấn đáp AI", description: "Mở phòng vấn đáp để AI hỏi đáp trực tiếp với học viên.", href: "/instructor/oral-exams", icon: "oral" },
+  { id: "plans", label: "Gói tài khoản", description: "Xem gói đang dùng, mức đã dùng trong tháng, so sánh các gói, mua hoặc gia hạn gói.", href: "/me/goi", icon: "plan" },
   { id: "tournaments", label: "Đấu trường", description: "Tổ chức cuộc thi nhiều vòng có xếp hạng để tạo động lực học.", href: "/instructor/tournaments", icon: "tournament" },
 ];
+
+/**
+ * Mã điểm đến và mục hướng dẫn chỉ có khi tầng gói bật (`plansEnabled()`); máy chủ tắt gói (máy chủ trường)
+ * thì Lily không thấy chúng, nên không chỉ tới trang /me/goi đang 404.
+ */
+export const PLANS_ONLY_ASSISTANT_IDS: ReadonlySet<string> = new Set(["plans"]);
+
+/** Mã Lily không được thấy trên máy chủ này (dùng cho cả điểm đến lẫn mục hướng dẫn). */
+export function hiddenAssistantIds(plansOn: boolean): ReadonlySet<string> {
+  return plansOn ? new Set() : PLANS_ONLY_ASSISTANT_IDS;
+}
 
 const BY_ID = new Map(ASSISTANT_DESTINATIONS.map((d) => [d.id, d] as const));
 export const destinationById = (id: string) => BY_ID.get(id);

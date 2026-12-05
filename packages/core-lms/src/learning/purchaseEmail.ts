@@ -1,5 +1,6 @@
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { sendTemplatedEmail } from "../email/templates";
+import { lastCoveredDayVn } from "../plans/coverage";
 
 /**
  * Email sau khi người mua có quyền học (docs/tieu-chi/email-xac-nhan-don-hang.md):
@@ -53,10 +54,37 @@ export async function sendOrderConfirmationEmail(orderId: string, baseUrl: strin
       include: {
         user: { select: { email: true, displayName: true } },
         course: { select: { slug: true, title: true, organizationId: true } },
+        planPrice: { select: { period: true, plan: { select: { id: true, name: true } } } },
         bundle: { select: { slug: true, title: true, items: { select: { courseId: true, course: { select: { title: true } } } } } },
       },
     });
     if (!order || order.status !== "paid" || !order.user.email) return;
+
+    if (order.planPrice) {
+      // Đơn gia hạn không gắn Subscription.orderId (chỉ dòng mới có): lấy dòng mua của người mua cùng gói có hạn muộn nhất.
+      const sub = await db.subscription.findFirst({
+        where: { userId: order.userId, planId: order.planPrice.plan.id, source: "purchase", cancelledAt: null },
+        orderBy: { endsAt: "desc" },
+        select: { startsAt: true, endsAt: true, orderId: true },
+      });
+      if (!sub) return;
+      // Dòng này do đơn khác tạo ⇒ đơn này gia hạn nó: chỉ nói gia hạn đến ngày nào, không nói ngày bắt đầu.
+      const extended = sub.orderId !== order.id;
+      await sendTemplatedEmail({
+        key: "plan.purchase_confirmation",
+        to: order.user.email,
+        variables: {
+          planName: order.planPrice.plan.name,
+          periodLabel: order.planPrice.period === "year" ? "1 năm" : "1 tháng",
+          amount: formatOrderAmount(order.amountCents, order.currency),
+          startsAt: extended ? "" : dateTimeVn(sub.startsAt),
+          endsAt: `hết ngày ${lastCoveredDayVn(sub.endsAt)}`,
+          extendedUntil: extended ? `hết ngày ${lastCoveredDayVn(sub.endsAt)}` : "",
+          actionUrl: url(baseUrl, "/me/goi"),
+        },
+      });
+      return;
+    }
 
     const courseIds = order.bundle ? order.bundle.items.map((i) => i.courseId) : order.courseId ? [order.courseId] : [];
     const enrollments = courseIds.length

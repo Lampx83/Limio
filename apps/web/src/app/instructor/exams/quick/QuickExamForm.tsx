@@ -7,6 +7,7 @@ import { Check, Copy, QrCode } from "lucide-react";
 import dynamic from "next/dynamic";
 import { apiUrl, shareUrl } from "@/lib/apiUrl";
 import QrZoom from "@/components/ui/QrZoom";
+import { examSessionCapHint } from "@/lib/planLimit";
 
 const QRCode = dynamic(
   () => import("qrcode.react").then((mod) => mod.QRCodeSVG),
@@ -53,12 +54,15 @@ export default function QuickExamForm({
   courses,
   papers,
   initialPaperId,
+  planMaxCandidates = null,
 }: {
   purpose: "assessment" | "field_test";
   courses: Array<{ id: string; title: string }>;
   papers: Paper[];
   /** Chọn sẵn đề này (nếu có trong `papers`), thay vì đề đầu danh sách. */
   initialPaperId?: string;
+  /** Trần thí sinh mỗi ca theo gói của người mở; null = không giới hạn theo gói. */
+  planMaxCandidates?: number | null;
 }) {
   const [paperId, setPaperId] = useState(
     papers.find((p) => p.id === initialPaperId)?.id ?? papers[0]?.id ?? "",
@@ -406,6 +410,10 @@ export default function QuickExamForm({
           </div>
         )}
       </div>
+
+      {planMaxCandidates !== null && (
+        <p className="text-meta">{examSessionCapHint(planMaxCandidates)}</p>
+      )}
 
       {err && <div className="banner-danger px-3 py-2 text-sm">{err}</div>}
 

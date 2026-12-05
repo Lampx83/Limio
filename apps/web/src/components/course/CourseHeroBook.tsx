@@ -1,3 +1,6 @@
+import { BookOpen } from "lucide-react";
+import { withBasePath } from "@/lib/apiUrl";
+import { bookForCourse } from "@/lib/books";
 import { libraryByline } from "@/lib/libraryView";
 
 /**
@@ -21,5 +24,23 @@ export function CourseHeroCover({ url }: { url: string | null }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={url} alt="" className="h-52 w-auto max-w-[10rem] rounded-sm object-cover shadow-xl ring-1 ring-black/10" />
     </div>
+  );
+}
+
+/**
+ * Nút mở sách lật của khoá, đặt trên banner (nền đậm). Dùng thẻ `a` thường: `/read/<sách>` là tệp tĩnh do route trả về,
+ * không phải trang của router. Chỉ dựng cho người xem được khoá (nơi gọi tự kiểm quyền).
+ */
+export function CourseFlipbookLink({ courseSlug, label }: { courseSlug: string; label: string }) {
+  const book = bookForCourse(courseSlug);
+  if (!book) return null;
+  return (
+    <a
+      href={withBasePath(`/read/${book}`)}
+      className="inline-flex items-center gap-2 rounded-lg border-2 border-white/40 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/25"
+    >
+      <BookOpen className="h-4 w-4" aria-hidden />
+      {label}
+    </a>
   );
 }

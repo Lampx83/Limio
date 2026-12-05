@@ -13,6 +13,8 @@ import type { PptxDeck } from "@/lib/pptxImport";
 import { appendBack, estimateRestructureTokens, importSourceText, toImportedSlide, type ImportReport } from "@/lib/limioLivePptx";
 import { takeHandedOffPptx } from "@/lib/limioLiveCreateSource";
 import CompareView from "./CompareView";
+import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 const MAX_MB = 50;
 
@@ -166,7 +168,7 @@ export default function PptxImportFlow() {
         const res = await fetch(apiUrl("/api/instructor/limio-live/import-pptx"), { method: "POST", body: fd });
         if (!res.ok || !res.body) {
           const j = (await res.json().catch(() => null)) as { error?: string } | null;
-          return setError(ERROR_TEXT[j?.error ?? ""] ?? ERROR_TEXT.import_failed!);
+          return setError(planLimitMessage(j) ?? ERROR_TEXT[j?.error ?? ""] ?? ERROR_TEXT.import_failed!);
         }
         let got: Ev | null = null;
         let failed: string | null = null;
@@ -437,7 +439,7 @@ export default function PptxImportFlow() {
 
           {error && (
             <p role="alert" className="banner-danger text-sm font-medium">
-              {error}
+              <PlanErrorText text={error} />
             </p>
           )}
           <div className="flex justify-end">
@@ -485,7 +487,7 @@ export default function PptxImportFlow() {
           </div>
           {error && (
             <p role="alert" className="banner-danger text-sm font-medium">
-              {error}
+              <PlanErrorText text={error} />
             </p>
           )}
           <div className="flex flex-wrap items-center justify-end gap-3">
@@ -536,7 +538,7 @@ export default function PptxImportFlow() {
           )}
           {error && (
             <p role="alert" className="banner-danger text-sm font-medium">
-              {error}
+              <PlanErrorText text={error} />
             </p>
           )}
           {current.warnings.length > 0 && (

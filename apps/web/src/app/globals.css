@@ -3397,6 +3397,18 @@ textarea.fc-input {
   border-bottom: 2px double #8a2a1c;
 }
 
+/* Thi trên điện thoại: khi ô trả lời đang được gõ, bàn phím chiếm nửa màn hình. Dải câu dính trên cùng
+   (sticky) lúc đó che hết chỗ còn lại, nên ẩn nó đi; chạm ra ngoài ô là bàn phím đóng và dải hiện lại. */
+@media (max-width: 1023px) {
+  main:has(textarea:focus, input[type="text"]:focus) .exam-palette-strip {
+    display: none;
+  }
+  /* Khối đầu trang không dính nữa khi đang gõ: nó cuộn đi, ô trả lời có chỗ trên màn hình. */
+  main:has(textarea:focus, input[type="text"]:focus) .exam-sticky-strip {
+    position: static;
+  }
+}
+
 /* Ô gõ ngay tại chỗ trống của câu tự luận trong phiếu bài tập (components/exam/ExamQuestion InlineBlankPrompt). */
 .exam-inline-blank {
   margin: 0 0.2rem;
@@ -3812,13 +3824,6 @@ textarea.fc-input {
 }
 :is([data-rd-pinyin="tap"], [data-rd-translation="tap"]) #lesson-content :is(p, li, td, .hsk-turn, .hsk-wc, .rp-turn) {
   cursor: pointer;
-}
-/* Cỡ chữ của nội dung bài (không đổi thanh điều hướng). */
-[data-rd-size="l"] #lesson-content {
-  zoom: 1.12;
-}
-[data-rd-size="xl"] #lesson-content {
-  zoom: 1.25;
 }
 /* Dưới lg thanh điều hướng đã có nút AI và các nút cuộn nổi che chữ: ẩn các nút nổi trong khung bài. */
 @media (max-width: 1023px) {

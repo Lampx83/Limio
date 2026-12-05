@@ -19,7 +19,7 @@ import { effectiveQuizSchedule } from "../courses/sectionDeadlines";
  * isn't given away" — instructor's UI still grades against the canonical
  * orderIndex sequence (stored option.orderIndex doesn't change).
  */
-function seededShuffleOrdering<T>(arr: readonly T[], seed: string): T[] {
+export function seededShuffleOrdering<T>(arr: readonly T[], seed: string): T[] {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) {
     h ^= seed.charCodeAt(i);
@@ -569,7 +569,7 @@ export async function getAttemptForLearner(
  *
  * Chỉ gọi sau khi bài đã nộp — cả hai hàm dưới đây đều chặn trạng thái khác.
  */
-function optionsForReview(
+export function optionsForReview(
   options: { id: string; label: string; isCorrect: boolean; orderIndex: number; extra: unknown }[],
 ) {
   return [...options]
@@ -588,7 +588,7 @@ function optionsForReview(
  * tolerance để nói "đáp án đúng là 42 (±0.5)". Bỏ `acceptedRegexes` — mẫu
  * regex là công cụ chấm, in ra chỉ làm người học rối.
  */
-function questionMetaForReview(extra: unknown) {
+export function questionMetaForReview(extra: unknown) {
   const meta = (extra ?? {}) as Record<string, unknown>;
   const expected = typeof meta.expected === "number" ? meta.expected : null;
   const tolerance = typeof meta.tolerance === "number" ? meta.tolerance : null;

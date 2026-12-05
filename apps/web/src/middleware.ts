@@ -42,6 +42,8 @@ const PRIVATE_PREFIXES = [
   "/bai-giang",
   // Khung slide tương tác nhúng vào bài học, không phải trang để index.
   "/decks",
+  // Trang điểm danh QR của sinh viên, chỉ mở bằng mã đang chiếu.
+  "/diem-danh",
 ];
 
 /**

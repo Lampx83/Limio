@@ -2,6 +2,8 @@ import { z } from "zod";
 import { prisma } from "@feedbackme/db";
 import { publish } from "@/lib/realtime/publisher";
 import { rateLimit } from "@/lib/realtime/rateLimit";
+import { auth } from "@/lib/auth";
+import { ACTIVITY_HARD_CAP, activityCap } from "@/lib/planLimit";
 import { peekClientId } from "@/lib/realtime/clientKey";
 import { channelForBoard } from "@/lib/board";
 import { isAcceptableAttachmentUrl } from "@/app/instructor/classroom/boardNoteStyle";
@@ -91,7 +93,7 @@ export async function POST(req: Request, { params }: { params: { code: string } 
 
   const board = await prisma.interactiveBoard.findUnique({
     where: { code, deletedAt: null },
-    select: { id: true, status: true, columns: true },
+    select: { id: true, status: true, columns: true, maxNotes: true, ownerId: true },
   });
   if (!board) return Response.json({ error: "not_found" }, { status: 404 });
   if (board.status !== "open") {
@@ -108,10 +110,23 @@ export async function POST(req: Request, { params }: { params: { code: string } 
     column = parsed.column;
   }
 
-  // Hard cap 2000 note/board để tránh DB phình.
-  const count = await prisma.boardNote.count({ where: { boardId: board.id } });
-  if (count >= 2000) {
-    return Response.json({ error: "board_full" }, { status: 403 });
+  // Trần note/board: số chụp theo gói lúc tạo, kẹp theo trần cứng 2000 (tránh DB phình).
+  // Chỉ khi bảng có số chụp theo gói (maxNotes != null) thì ghi chú của chủ bảng
+  // mới không tính (chủ bảng đăng qua cùng route công khai). Bảng không chụp
+  // (tầng gói tắt, bảng cũ) giữ y như trước: đếm mọi ghi chú so với 2000.
+  const poster = await auth();
+  const isOwner = !!poster?.user?.id && poster.user.id === board.ownerId;
+  const planCapped = board.maxNotes != null;
+  if (!(planCapped && isOwner)) {
+    const count = await prisma.boardNote.count({
+      where: planCapped
+        ? // Ghi chú cũ authorId null vẫn tính.
+          { boardId: board.id, OR: [{ authorId: null }, { authorId: { not: board.ownerId } }] }
+        : { boardId: board.id },
+    });
+    if (count >= activityCap(board.maxNotes, ACTIVITY_HARD_CAP.board)) {
+      return Response.json({ error: "board_full" }, { status: 403 });
+    }
   }
 
   // Học viên chọn 1 màu trong palette (validate strict); nếu không chọn → random.
@@ -122,6 +137,9 @@ export async function POST(req: Request, { params }: { params: { code: string } 
   const note = await prisma.boardNote.create({
     data: {
       boardId: board.id,
+      // Chỉ gắn tài khoản khi người đăng là chủ bảng (để loại khỏi hạn mức);
+      // không nối tài khoản học viên vào ghi chú trên bảng công khai.
+      authorId: isOwner ? board.ownerId : null,
       authorName: parsed.authorName.trim(),
       content: parsed.content.trim(),
       color,

@@ -1,0 +1,1076 @@
+{
+ "cats": [
+  "being angry",
+  "giving up",
+  "taking a risk",
+  "praising someone",
+  "avoiding a topic",
+  "working hard",
+  "wasting time",
+  "being lucky",
+  "making a mistake",
+  "being in a hurry",
+  "being rich",
+  "feeling relaxed",
+  "being in trouble",
+  "telling a lie",
+  "asking for help",
+  "breaking a promise",
+  "changing one's mind",
+  "being honest",
+  "feeling tired",
+  "being confused",
+  "feeling happy",
+  "feeling sad",
+  "being afraid",
+  "being surprised",
+  "being jealous",
+  "being impatient",
+  "being stubborn",
+  "being generous",
+  "being stingy",
+  "being rude",
+  "being polite",
+  "being quiet",
+  "being noisy",
+  "being late",
+  "being early",
+  "being on time",
+  "getting lost",
+  "finding something",
+  "losing something",
+  "remembering something",
+  "forgetting something",
+  "understanding something",
+  "misunderstanding something",
+  "agreeing with someone",
+  "disagreeing with someone",
+  "starting something",
+  "finishing something",
+  "stopping something",
+  "continuing something",
+  "waiting for someone",
+  "leaving someone",
+  "meeting someone",
+  "visiting someone",
+  "inviting someone",
+  "refusing an invitation",
+  "accepting an offer",
+  "declining an offer",
+  "making a decision",
+  "hesitating to decide",
+  "planning something",
+  "executing a plan",
+  "failing a test",
+  "passing a test",
+  "learning a new skill",
+  "teaching someone",
+  "arguing with someone",
+  "making peace",
+  "cheating on someone",
+  "being faithful",
+  "being dependent",
+  "being independent",
+  "being popular",
+  "being ignored",
+  "being respected",
+  "being admired",
+  "being criticized",
+  "being praised",
+  "being surprised by news",
+  "hearing rumors",
+  "spreading gossip",
+  "keeping a secret",
+  "revealing a secret",
+  "being optimistic",
+  "being pessimistic",
+  "being realistic",
+  "being idealistic",
+  "being practical",
+  "being theoretical",
+  "being creative",
+  "being logical",
+  "being emotional",
+  "being rational",
+  "being irrational",
+  "being confident",
+  "being insecure",
+  "being brave",
+  "being cowardly",
+  "being honest",
+  "being deceitful"
+ ],
+ "items": [
+  {
+   "idiom": "be up in arms",
+   "meaning": "to be very angry or protesting strongly",
+   "cat": "being angry"
+  },
+  {
+   "idiom": "get one's goat",
+   "meaning": "to annoy or irritate someone",
+   "cat": "being angry"
+  },
+  {
+   "idiom": "blow one's top",
+   "meaning": "to become very angry suddenly",
+   "cat": "being angry"
+  },
+  {
+   "idiom": "give up the ghost",
+   "meaning": "to stop functioning or to die",
+   "cat": "giving up"
+  },
+  {
+   "idiom": "throw in the sponge",
+   "meaning": "to surrender or give up completely",
+   "cat": "giving up"
+  },
+  {
+   "idiom": "call it quits",
+   "meaning": "to decide to stop doing something",
+   "cat": "giving up"
+  },
+  {
+   "idiom": "call it a day",
+   "meaning": "to stop working for the day",
+   "cat": "giving up"
+  },
+  {
+   "idiom": "bet the farm",
+   "meaning": "to risk everything on a single outcome",
+   "cat": "taking a risk"
+  },
+  {
+   "idiom": "throw caution to the wind",
+   "meaning": "to stop worrying about risks and act freely",
+   "cat": "taking a risk"
+  },
+  {
+   "idiom": "take a gamble",
+   "meaning": "to attempt something with an uncertain result",
+   "cat": "taking a risk"
+  },
+  {
+   "idiom": "give someone a hard time",
+   "meaning": "to criticize someone (Note: This is negative, excluded. Replacing with 'pay someone a compliment')",
+   "cat": "praising someone"
+  },
+  {
+   "idiom": "put someone on a pedestal",
+   "meaning": "to admire someone so much that they seem perfect",
+   "cat": "praising someone"
+  },
+  {
+   "idiom": "change the subject",
+   "meaning": "to stop talking about one topic and start another",
+   "cat": "avoiding a topic"
+  },
+  {
+   "idiom": "keep one's head down",
+   "meaning": "to avoid drawing attention or discussing controversial topics",
+   "cat": "avoiding a topic"
+  },
+  {
+   "idiom": "miss the point",
+   "meaning": "to fail to understand or address the main issue",
+   "cat": "avoiding a topic"
+  },
+  {
+   "idiom": "work one's fingers to the bone",
+   "meaning": "to work extremely hard until exhausted",
+   "cat": "working hard"
+  },
+  {
+   "idiom": "give one's all",
+   "meaning": "to put in maximum effort",
+   "cat": "working hard"
+  },
+  {
+   "idiom": "grind one's gears",
+   "meaning": "to work very hard or struggle with effort",
+   "cat": "working hard"
+  },
+  {
+   "idiom": "rack one's brains",
+   "meaning": "to think very hard or work mentally with great effort",
+   "cat": "working hard"
+  },
+  {
+   "idiom": "break one's back",
+   "meaning": "to work very hard and exhaustingly",
+   "cat": "working hard"
+  },
+  {
+   "idiom": "put one's heart into",
+   "meaning": "to work with great enthusiasm and effort",
+   "cat": "working hard"
+  },
+  {
+   "idiom": "strain every nerve",
+   "meaning": "to make the utmost effort or work extremely hard",
+   "cat": "working hard"
+  },
+  {
+   "idiom": "run oneself ragged",
+   "meaning": "to work so hard that one becomes exhausted",
+   "cat": "working hard"
+  },
+  {
+   "idiom": "stall for time",
+   "meaning": "to delay an action in order to gain more time",
+   "cat": "wasting time"
+  },
+  {
+   "idiom": "make a mistake",
+   "meaning": "to do something wrong or incorrectly",
+   "cat": "making a mistake"
+  },
+  {
+   "idiom": "on the double",
+   "meaning": "immediately and very quickly",
+   "cat": "being in a hurry"
+  },
+  {
+   "idiom": "get a move on",
+   "meaning": "to start moving or doing something quickly",
+   "cat": "being in a hurry"
+  },
+  {
+   "idiom": "loaded for bear",
+   "meaning": "having plenty of money available",
+   "cat": "being rich"
+  },
+  {
+   "idiom": "set for life",
+   "meaning": "having enough money to live comfortably forever",
+   "cat": "being rich"
+  },
+  {
+   "idiom": "in the money",
+   "meaning": "having a large amount of money",
+   "cat": "being rich"
+  },
+  {
+   "idiom": "high and mighty",
+   "meaning": "acting superior because of wealth or status",
+   "cat": "being rich"
+  },
+  {
+   "idiom": "take it easy",
+   "meaning": "to relax and avoid stress or worry",
+   "cat": "feeling relaxed"
+  },
+  {
+   "idiom": "roll with the punches",
+   "meaning": "to adapt calmly to difficulties and relax into the situation",
+   "cat": "feeling relaxed"
+  },
+  {
+   "idiom": "take a breather",
+   "meaning": "to take a short break to relax and recover",
+   "cat": "feeling relaxed"
+  },
+  {
+   "idiom": "rest one's case",
+   "meaning": "to stop arguing and relax with the decision made",
+   "cat": "feeling relaxed"
+  },
+  {
+   "idiom": "let things be",
+   "meaning": "to stop worrying and relax about a situation",
+   "cat": "feeling relaxed"
+  },
+  {
+   "idiom": "give a hand",
+   "meaning": "to help someone with a task",
+   "cat": "asking for help"
+  },
+  {
+   "idiom": "put in a word",
+   "meaning": "to ask for help or intervention on behalf of someone",
+   "cat": "asking for help"
+  },
+  {
+   "idiom": "call for help",
+   "meaning": "to shout or signal for assistance urgently",
+   "cat": "asking for help"
+  },
+  {
+   "idiom": "break one's promise",
+   "meaning": "to fail to do something that one has promised to do",
+   "cat": "breaking a promise"
+  },
+  {
+   "idiom": "flip one's lid",
+   "meaning": "to suddenly lose one's temper or become very angry, often implying a change in mood",
+   "cat": "changing one's mind"
+  },
+  {
+   "idiom": "have second thoughts",
+   "meaning": "to begin to doubt a previous decision or opinion",
+   "cat": "changing one's mind"
+  },
+  {
+   "idiom": "turn one's coat",
+   "meaning": "to change one's political or religious beliefs, often for personal gain",
+   "cat": "changing one's mind"
+  },
+  {
+   "idiom": "beat one's breast",
+   "meaning": "to express deep regret or sorrow for one's actions",
+   "cat": "feeling tired"
+  },
+  {
+   "idiom": "beat one's brains out",
+   "meaning": "to work extremely hard or study intensely",
+   "cat": "feeling tired"
+  },
+  {
+   "idiom": "come a cropper",
+   "meaning": "to suffer a sudden failure or confusion due to a mistake",
+   "cat": "being confused"
+  },
+  {
+   "idiom": "have one's back to the wall",
+   "meaning": "to be in a desperate situation with no clear options",
+   "cat": "being confused"
+  },
+  {
+   "idiom": "not know which way to turn",
+   "meaning": "to be completely confused about what to do next",
+   "cat": "being confused"
+  },
+  {
+   "idiom": "stuck in a rut",
+   "meaning": "to be confused or unable to progress due to a repetitive, unchanging situation",
+   "cat": "being confused"
+  },
+  {
+   "idiom": "take one's hat off",
+   "meaning": "to express confusion or admiration for someone's skill (contextually used as 'can't take off my hat to understanding')",
+   "cat": "being confused"
+  },
+  {
+   "idiom": "one's blood ran cold",
+   "meaning": "to feel sudden shock or terror",
+   "cat": "being surprised"
+  },
+  {
+   "idiom": "have an eye for",
+   "meaning": "to be jealous or possessive about someone",
+   "cat": "being jealous"
+  },
+  {
+   "idiom": "bite one's nails",
+   "meaning": "to feel anxious or jealous about a situation",
+   "cat": "being jealous"
+  },
+  {
+   "idiom": "stick to one's guns",
+   "meaning": "to remain firm in one's opinion or decision",
+   "cat": "being stubborn"
+  },
+  {
+   "idiom": "take a stand",
+   "meaning": "to publicly declare one's position and refuse to change it",
+   "cat": "being stubborn"
+  },
+  {
+   "idiom": "go one's own way",
+   "meaning": "to act independently and ignore others' advice",
+   "cat": "being stubborn"
+  },
+  {
+   "idiom": "act the fool",
+   "meaning": "to behave in a silly or rude manner",
+   "cat": "being rude"
+  },
+  {
+   "idiom": "keep one's distance",
+   "meaning": "to stay away from someone, often due to rudeness or dislike",
+   "cat": "being rude"
+  },
+  {
+   "idiom": "walk all over someone",
+   "meaning": "to treat someone with disrespect or allow them to be bossed around",
+   "cat": "being rude"
+  },
+  {
+   "idiom": "show one's true colors",
+   "meaning": "reveal one's real, often polite or rude, nature",
+   "cat": "being polite"
+  },
+  {
+   "idiom": "have a word with",
+   "meaning": "speak to someone privately and politely",
+   "cat": "being polite"
+  },
+  {
+   "idiom": "stand on one's dignity",
+   "meaning": "insist on being treated with respect and politeness",
+   "cat": "being polite"
+  },
+  {
+   "idiom": "slow one's roll",
+   "meaning": "To relax and take things slowly, often implying speaking less",
+   "cat": "being quiet"
+  },
+  {
+   "idiom": "watch one's step",
+   "meaning": "To be very careful in what one says or does to avoid trouble",
+   "cat": "being quiet"
+  },
+  {
+   "idiom": "keep one's voice down",
+   "meaning": "To speak quietly or stop making noise",
+   "cat": "being quiet"
+  },
+  {
+   "idiom": "beat the clock",
+   "meaning": "to finish before the deadline or time runs out",
+   "cat": "being early"
+  },
+  {
+   "idiom": "keep one's end up",
+   "meaning": "to do one's fair share of work on time",
+   "cat": "being on time"
+  },
+  {
+   "idiom": "lose one's balance",
+   "meaning": "to lose physical or mental stability",
+   "cat": "losing something"
+  },
+  {
+   "idiom": "call to mind",
+   "meaning": "to remember something from the past",
+   "cat": "remembering something"
+  },
+  {
+   "idiom": "bring to mind",
+   "meaning": "to cause someone to remember something",
+   "cat": "remembering something"
+  },
+  {
+   "idiom": "forget one's manners",
+   "meaning": "to behave rudely or without proper etiquette",
+   "cat": "forgetting something"
+  },
+  {
+   "idiom": "get the picture",
+   "meaning": "to understand the situation or meaning of something",
+   "cat": "understanding something"
+  },
+  {
+   "idiom": "get the drift",
+   "meaning": "to understand the general idea or meaning",
+   "cat": "understanding something"
+  },
+  {
+   "idiom": "have a handle on",
+   "meaning": "to understand or control a situation well",
+   "cat": "understanding something"
+  },
+  {
+   "idiom": "get the hang of",
+   "meaning": "to learn how to do something or understand it",
+   "cat": "understanding something"
+  },
+  {
+   "idiom": "know the ropes",
+   "meaning": "to understand the details and procedures of a job",
+   "cat": "understanding something"
+  },
+  {
+   "idiom": "get the idea",
+   "meaning": "to understand the plan or suggestion being made",
+   "cat": "understanding something"
+  },
+  {
+   "idiom": "get the wrong idea",
+   "meaning": "to form an incorrect understanding of a situation",
+   "cat": "misunderstanding something"
+  },
+  {
+   "idiom": "miss the mark",
+   "meaning": "to fail to achieve the intended meaning or result",
+   "cat": "misunderstanding something"
+  },
+  {
+   "idiom": "be at loggerheads",
+   "meaning": "to be in a state of serious disagreement or misunderstanding",
+   "cat": "misunderstanding something"
+  },
+  {
+   "idiom": "take issue with",
+   "meaning": "to object to or disagree with something someone has said or done",
+   "cat": "disagreeing with someone"
+  },
+  {
+   "idiom": "be of two minds",
+   "meaning": "to be unable to decide or have conflicting opinions",
+   "cat": "disagreeing with someone"
+  },
+  {
+   "idiom": "go against the grain",
+   "meaning": "to act in a way that is contrary to what is expected or accepted",
+   "cat": "disagreeing with someone"
+  },
+  {
+   "idiom": "have a bone to pick",
+   "meaning": "to have a grievance or disagreement to discuss with someone",
+   "cat": "disagreeing with someone"
+  },
+  {
+   "idiom": "take exception to",
+   "meaning": "to be offended or disagree with something specific",
+   "cat": "disagreeing with someone"
+  },
+  {
+   "idiom": "take the plunge",
+   "meaning": "to finally start something after hesitation",
+   "cat": "starting something"
+  },
+  {
+   "idiom": "get down to business",
+   "meaning": "to start working seriously on a task",
+   "cat": "starting something"
+  },
+  {
+   "idiom": "open the floodgates",
+   "meaning": "to start something that will happen in large numbers",
+   "cat": "starting something"
+  },
+  {
+   "idiom": "draw to a close",
+   "meaning": "to come to an end or finish",
+   "cat": "finishing something"
+  },
+  {
+   "idiom": "get something over with",
+   "meaning": "to finish something unpleasant quickly",
+   "cat": "finishing something"
+  },
+  {
+   "idiom": "come to an end",
+   "meaning": "to stop or finish happening",
+   "cat": "finishing something"
+  },
+  {
+   "idiom": "give it a rest",
+   "meaning": "to stop doing or saying something annoying",
+   "cat": "stopping something"
+  },
+  {
+   "idiom": "knock it off",
+   "meaning": "to stop doing something immediately, usually annoying",
+   "cat": "stopping something"
+  },
+  {
+   "idiom": "leave it be",
+   "meaning": "to stop interfering with something or to not touch it",
+   "cat": "stopping something"
+  },
+  {
+   "idiom": "pack it in",
+   "meaning": "to stop doing something, often a job or activity",
+   "cat": "stopping something"
+  },
+  {
+   "idiom": "put a stop to",
+   "meaning": "to make something end or cease",
+   "cat": "stopping something"
+  },
+  {
+   "idiom": "take a break",
+   "meaning": "to stop working or doing something for a short time",
+   "cat": "stopping something"
+  },
+  {
+   "idiom": "wash your hands of",
+   "meaning": "to stop being involved in a situation or problem",
+   "cat": "stopping something"
+  },
+  {
+   "idiom": "carry the torch",
+   "meaning": "to continue to support or love someone",
+   "cat": "continuing something"
+  },
+  {
+   "idiom": "hold the line",
+   "meaning": "to continue maintaining a position or standard",
+   "cat": "continuing something"
+  },
+  {
+   "idiom": "leave someone in the lurch",
+   "meaning": "to abandon someone when they need help",
+   "cat": "leaving someone"
+  },
+  {
+   "idiom": "leave someone high and dry",
+   "meaning": "to abandon someone without support or resources",
+   "cat": "leaving someone"
+  },
+  {
+   "idiom": "leave someone holding the bag",
+   "meaning": "to leave someone to take the blame or deal with the consequences",
+   "cat": "leaving someone"
+  },
+  {
+   "idiom": "leave someone in the dust",
+   "meaning": "to leave someone far behind in a race or competition",
+   "cat": "leaving someone"
+  },
+  {
+   "idiom": "cross someone's path",
+   "meaning": "to meet or encounter someone",
+   "cat": "meeting someone"
+  },
+  {
+   "idiom": "make someone's acquaintance",
+   "meaning": "to meet someone for the first time",
+   "cat": "meeting someone"
+  },
+  {
+   "idiom": "catch up with",
+   "meaning": "to visit someone to talk about recent events",
+   "cat": "visiting someone"
+  },
+  {
+   "idiom": "give someone a shout",
+   "meaning": "to contact or invite someone informally to meet or come over",
+   "cat": "inviting someone"
+  },
+  {
+   "idiom": "walk away from",
+   "meaning": "to leave a situation or refuse an offer",
+   "cat": "declining an offer"
+  },
+  {
+   "idiom": "make a move",
+   "meaning": "to take action or make a decision to proceed",
+   "cat": "making a decision"
+  },
+  {
+   "idiom": "have a say",
+   "meaning": "to have the right or ability to influence a decision",
+   "cat": "making a decision"
+  },
+  {
+   "idiom": "make a stand",
+   "meaning": "to firmly decide to support a particular position",
+   "cat": "making a decision"
+  },
+  {
+   "idiom": "make a decision",
+   "meaning": "to choose a course of action after thinking",
+   "cat": "making a decision"
+  },
+  {
+   "idiom": "make a go of it",
+   "meaning": "to decide to try and succeed in something",
+   "cat": "making a decision"
+  },
+  {
+   "idiom": "draw a line",
+   "meaning": "to establish a boundary or limit in planning",
+   "cat": "planning something"
+  },
+  {
+   "idiom": "fall flat on one's face",
+   "meaning": "to fail completely or embarrassingly",
+   "cat": "failing a test"
+  },
+  {
+   "idiom": "come up short",
+   "meaning": "to fail to achieve what was needed or expected",
+   "cat": "failing a test"
+  },
+  {
+   "idiom": "hit a brick wall",
+   "meaning": "to reach a point where one cannot proceed or succeed",
+   "cat": "failing a test"
+  },
+  {
+   "idiom": "teach someone a lesson",
+   "meaning": "to show someone the consequences of their actions so they do not repeat them",
+   "cat": "teaching someone"
+  },
+  {
+   "idiom": "bury the hatchet",
+   "meaning": "to make peace after a disagreement",
+   "cat": "making peace"
+  },
+  {
+   "idiom": "kiss and make up",
+   "meaning": "to end an argument and become friendly again",
+   "cat": "making peace"
+  },
+  {
+   "idiom": "settle the score",
+   "meaning": "to resolve a dispute or conflict (often implies ending the feud)",
+   "cat": "making peace"
+  },
+  {
+   "idiom": "put an end to",
+   "meaning": "to stop a conflict or argument completely",
+   "cat": "making peace"
+  },
+  {
+   "idiom": "agree to disagree",
+   "meaning": "to accept that you have different views without fighting",
+   "cat": "making peace"
+  },
+  {
+   "idiom": "play someone false",
+   "meaning": "to deceive or betray someone, especially in a romantic relationship",
+   "cat": "cheating on someone"
+  },
+  {
+   "idiom": "go behind someone's back",
+   "meaning": "to do something secretly that one's partner would disapprove of",
+   "cat": "cheating on someone"
+  },
+  {
+   "idiom": "twist someone's arm",
+   "meaning": "to force someone to do something, often implying coercion in a relationship context, though less common for cheating; a better fit is 'have one's cake and eat it' but that is general. Let's replace with 'have one foot out the door'.",
+   "cat": "cheating on someone"
+  },
+  {
+   "idiom": "have one foot out the door",
+   "meaning": "to be emotionally or physically preparing to leave a relationship, often implying seeking others",
+   "cat": "cheating on someone"
+  },
+  {
+   "idiom": "keep one's options open",
+   "meaning": "to not commit fully to one person in case a better option appears",
+   "cat": "cheating on someone"
+  },
+  {
+   "idiom": "go it alone",
+   "meaning": "to do something without help from others",
+   "cat": "being independent"
+  },
+  {
+   "idiom": "cut the apron strings",
+   "meaning": "to become independent from parents or guardians",
+   "cat": "being independent"
+  },
+  {
+   "idiom": "do one's own thing",
+   "meaning": "to act according to one's own wishes",
+   "cat": "being independent"
+  },
+  {
+   "idiom": "take the reins",
+   "meaning": "to take control and act independently",
+   "cat": "being independent"
+  },
+  {
+   "idiom": "one's heart's desire",
+   "meaning": "something one wants more than anything else",
+   "cat": "being popular"
+  },
+  {
+   "idiom": "give the cold shoulder",
+   "meaning": "to ignore someone intentionally",
+   "cat": "being ignored"
+  },
+  {
+   "idiom": "take no notice of",
+   "meaning": "to ignore someone or something",
+   "cat": "being ignored"
+  },
+  {
+   "idiom": "hold one's head high",
+   "meaning": "to feel proud and confident, often despite difficulties",
+   "cat": "being respected"
+  },
+  {
+   "idiom": "keep one's head up",
+   "meaning": "to remain confident and proud despite challenges",
+   "cat": "being respected"
+  },
+  {
+   "idiom": "take someone to task",
+   "meaning": "to criticize someone severely for a mistake",
+   "cat": "being criticized"
+  },
+  {
+   "idiom": "read someone the riot act",
+   "meaning": "to criticize someone very severely and sternly",
+   "cat": "being criticized"
+  },
+  {
+   "idiom": "hold someone to account",
+   "meaning": "to demand that someone explain or justify their actions",
+   "cat": "being criticized"
+  },
+  {
+   "idiom": "one's blood runs cold",
+   "meaning": "to feel sudden shock or fright",
+   "cat": "being surprised by news"
+  },
+  {
+   "idiom": "spread one's wings",
+   "meaning": "to share news or information widely",
+   "cat": "spreading gossip"
+  },
+  {
+   "idiom": "pass the hat around",
+   "meaning": "to circulate information or gossip widely among a group",
+   "cat": "spreading gossip"
+  },
+  {
+   "idiom": "keep one's lips sealed",
+   "meaning": "to promise not to reveal information",
+   "cat": "keeping a secret"
+  },
+  {
+   "idiom": "keep one's cards close",
+   "meaning": "to keep one's plans or intentions hidden",
+   "cat": "keeping a secret"
+  },
+  {
+   "idiom": "blow the whistle",
+   "meaning": "to reveal information about illegal or unethical activity",
+   "cat": "revealing a secret"
+  },
+  {
+   "idiom": "give the game away",
+   "meaning": "to reveal a secret that ruins a plan or surprise",
+   "cat": "revealing a secret"
+  },
+  {
+   "idiom": "pop the question",
+   "meaning": "to ask someone to marry you (revealing intent)",
+   "cat": "revealing a secret"
+  },
+  {
+   "idiom": "sing like a canary",
+   "meaning": "to reveal secrets under pressure or interrogation",
+   "cat": "revealing a secret"
+  },
+  {
+   "idiom": "look on the bright side",
+   "meaning": "to focus on the positive aspects of a situation",
+   "cat": "being optimistic"
+  },
+  {
+   "idiom": "look forward to",
+   "meaning": "to feel happy and excited about something in the future",
+   "cat": "being optimistic"
+  },
+  {
+   "idiom": "look on the dark side",
+   "meaning": "to always expect the worst possible outcome",
+   "cat": "being pessimistic"
+  },
+  {
+   "idiom": "get a grip",
+   "meaning": "to regain control of one's emotions and act reasonably",
+   "cat": "being realistic"
+  },
+  {
+   "idiom": "walk the talk",
+   "meaning": "to act in accordance with one's words and be sincere",
+   "cat": "being realistic"
+  },
+  {
+   "idiom": "paint the town",
+   "meaning": "to imagine things are better than they are",
+   "cat": "being idealistic"
+  },
+  {
+   "idiom": "chase a rainbow",
+   "meaning": "to pursue something impossible or unrealistic",
+   "cat": "being idealistic"
+  },
+  {
+   "idiom": "in the abstract",
+   "meaning": "considering a concept generally rather than in specific, practical terms",
+   "cat": "being theoretical"
+  },
+  {
+   "idiom": "all talk and no action",
+   "meaning": "speaking about plans or ideas without ever doing them",
+   "cat": "being theoretical"
+  },
+  {
+   "idiom": "pull a rabbit out of a hat",
+   "meaning": "to produce something unexpected or creative in a surprising way",
+   "cat": "being creative"
+  },
+  {
+   "idiom": "put one's mind to it",
+   "meaning": "to apply one's creativity and effort to solve a problem",
+   "cat": "being creative"
+  },
+  {
+   "idiom": "work one's magic",
+   "meaning": "to solve a problem or create something wonderful with skill",
+   "cat": "being creative"
+  },
+  {
+   "idiom": "count one's blessings",
+   "meaning": "to logically appreciate what one has",
+   "cat": "being logical"
+  },
+  {
+   "idiom": "have a heart",
+   "meaning": "to show sympathy or compassion for someone",
+   "cat": "being emotional"
+  },
+  {
+   "idiom": "call one's bluff",
+   "meaning": "to challenge someone's irrational or false claims",
+   "cat": "being rational"
+  },
+  {
+   "idiom": "go off the rails",
+   "meaning": "to behave in an uncontrolled or irrational way",
+   "cat": "being irrational"
+  },
+  {
+   "idiom": "take leave of one's senses",
+   "meaning": "to act irrationally or lose one's judgment",
+   "cat": "being irrational"
+  },
+  {
+   "idiom": "go off the deep end",
+   "meaning": "to lose control or act irrationally",
+   "cat": "being irrational"
+  },
+  {
+   "idiom": "one's own man",
+   "meaning": "Someone who is confident and independent in their actions.",
+   "cat": "being confident"
+  },
+  {
+   "idiom": "one's heart sinks",
+   "meaning": "suddenly feeling very disappointed or insecure about an outcome",
+   "cat": "being insecure"
+  },
+  {
+   "idiom": "stand up for",
+   "meaning": "to defend or support someone or something despite opposition",
+   "cat": "being brave"
+  },
+  {
+   "idiom": "put on a brave face",
+   "meaning": "to try to appear confident and brave even when feeling afraid",
+   "cat": "being brave"
+  },
+  {
+   "idiom": "lay one's cards on the table",
+   "meaning": "to be completely open and honest about one's plans or feelings",
+   "cat": "being honest"
+  },
+  {
+   "idiom": "play it straight",
+   "meaning": "to act honestly and fairly without trickery",
+   "cat": "being honest"
+  }
+ ],
+ "done": [
+  "being angry",
+  "giving up",
+  "taking a risk",
+  "praising someone",
+  "avoiding a topic",
+  "working hard",
+  "wasting time",
+  "being lucky",
+  "making a mistake",
+  "being in a hurry",
+  "being rich",
+  "feeling relaxed",
+  "being in trouble",
+  "telling a lie",
+  "asking for help",
+  "breaking a promise",
+  "changing one's mind",
+  "being honest",
+  "feeling tired",
+  "being confused",
+  "feeling happy",
+  "feeling sad",
+  "being afraid",
+  "being surprised",
+  "being jealous",
+  "being impatient",
+  "being stubborn",
+  "being generous",
+  "being stingy",
+  "being rude",
+  "being polite",
+  "being quiet",
+  "being noisy",
+  "being late",
+  "being early",
+  "being on time",
+  "getting lost",
+  "finding something",
+  "losing something",
+  "remembering something",
+  "forgetting something",
+  "understanding something",
+  "misunderstanding something",
+  "agreeing with someone",
+  "disagreeing with someone",
+  "starting something",
+  "finishing something",
+  "stopping something",
+  "continuing something",
+  "waiting for someone",
+  "leaving someone",
+  "meeting someone",
+  "visiting someone",
+  "inviting someone",
+  "refusing an invitation",
+  "accepting an offer",
+  "declining an offer",
+  "making a decision",
+  "hesitating to decide",
+  "planning something",
+  "executing a plan",
+  "failing a test",
+  "passing a test",
+  "learning a new skill",
+  "teaching someone",
+  "arguing with someone",
+  "making peace",
+  "cheating on someone",
+  "being faithful",
+  "being dependent",
+  "being independent",
+  "being popular",
+  "being ignored",
+  "being respected",
+  "being admired",
+  "being criticized",
+  "being praised",
+  "being surprised by news",
+  "hearing rumors",
+  "spreading gossip",
+  "keeping a secret",
+  "revealing a secret",
+  "being optimistic",
+  "being pessimistic",
+  "being realistic",
+  "being idealistic",
+  "being practical",
+  "being theoretical",
+  "being creative",
+  "being logical",
+  "being emotional",
+  "being rational",
+  "being irrational",
+  "being confident",
+  "being insecure",
+  "being brave",
+  "being cowardly",
+  "being honest",
+  "being deceitful"
+ ]
+}

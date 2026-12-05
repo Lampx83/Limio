@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cleanScore } from "./score-round";
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { CourseAuthzError } from "../courses/authz";
@@ -212,10 +213,7 @@ export async function gradeManualExamAnswer(
       },
     });
     const stillPending = rows.some((r) => r.needsGrading);
-    const totalScore = rows.reduce(
-      (s, r) => s + (r.manualScore ?? r.autoScore ?? 0),
-      0,
-    );
+    const totalScore = cleanScore(rows.reduce((s, r) => s + (r.manualScore ?? r.autoScore ?? 0), 0));
     const scorePct = scorePctFor(
       await loadScoringPlan(answer.attempt.examId, tx),
       new Map(rows.map((r) => [r.questionId, r.manualScore ?? r.autoScore ?? 0])),

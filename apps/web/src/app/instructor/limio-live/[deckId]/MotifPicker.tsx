@@ -10,6 +10,8 @@ import { motifSvgBody } from "@/lib/limioLiveMotifArt";
 import { brandCssVars, brandEffectiveThemeId } from "@/lib/limioLiveBrand";
 import { useLiveBrand } from "../liveBrandContext";
 import { isDarkTheme, layoutThemeClass, slideBgFor } from "../slideThemes";
+import { PlanLimitError, planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 // Chọn hoa văn trang trí (limioLiveMotifs): cho cả bài trong bảng Giao diện, và riêng một slide trong khung sửa.
 // Slide Chữ và hình còn có ảnh riêng của giảng viên (tải từ máy, kéo thả, dán Ctrl+V, dán địa chỉ; mockup
@@ -193,13 +195,17 @@ function OwnImageTiles({ onImage }: { onImage: (c: SlotImageChange) => void }) {
         ...(typeof body === "string" ? { headers: { "content-type": "application/json" }, body } : { body }),
       });
       const j = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-      if (!res.ok || !j.url) throw new Error(j.error ?? "upload_failed");
+      if (!res.ok || !j.url) {
+        const limitMsg = planLimitMessage(j);
+        if (limitMsg) throw new PlanLimitError(limitMsg);
+        throw new Error(j.error ?? "upload_failed");
+      }
       // Ảnh mới thay ảnh cũ: bỏ mô tả, cách đặt, nguồn của ảnh trước.
       onImage({ imageUrl: j.url, imageAlt: undefined, imageFit: undefined, imageCredit: undefined, imageSourceUrl: sourceUrl });
       setUrl("");
       setUrlOpen(false);
     } catch (e) {
-      setErr(slotImageError((e as Error).message, typeof body === "string" ? undefined : label));
+      setErr(e instanceof PlanLimitError ? e.message : slotImageError((e as Error).message, typeof body === "string" ? undefined : label));
     } finally {
       setBusy(null);
     }
@@ -316,7 +322,7 @@ function OwnImageTiles({ onImage }: { onImage: (c: SlotImageChange) => void }) {
       </div>
       {err && (
         <p role="alert" className="text-xs text-red-700 dark:text-red-300">
-          {err}
+          <PlanErrorText text={err} />
         </p>
       )}
     </div>

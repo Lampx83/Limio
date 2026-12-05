@@ -22,7 +22,9 @@ import {
   MisconceptionError,
   NoteError,
   OrderRefundError,
+  PlanLimitError,
   PortfolioError,
+  QrAttendanceError,
   QuizError,
   SectionDeadlineError,
   SkillError,
@@ -35,6 +37,9 @@ import { MeetingNoteDraftError } from "@feedbackme/core-feedback";
  * Returns null if not a known error — caller should rethrow.
  */
 export function mapKnownError(err: unknown): NextResponse | null {
+  if (err instanceof PlanLimitError) {
+    return NextResponse.json({ error: err.code, details: err.details }, { status: 409 });
+  }
   if (err instanceof CourseAuthzError) {
     const status = err.code === "not_found" ? 404 : 403;
     return NextResponse.json({ error: err.code }, { status });
@@ -68,6 +73,16 @@ export function mapKnownError(err: unknown): NextResponse | null {
           : err.code === "not_published" || err.code === "slug_taken" || err.code === "nothing_to_update"
             ? 409
             : 400;
+    return NextResponse.json(err.details ? { error: err.code, details: err.details } : { error: err.code }, { status });
+  }
+  if (err instanceof QrAttendanceError) {
+    const status = err.code.endsWith("_not_found")
+      ? 404
+      : err.code === "validation_failed"
+        ? 400
+        : err.code === "not_in_section" || err.code === "adhoc_not_allowed" || err.code === "attempt_other_device"
+          ? 403
+          : 409;
     return NextResponse.json(err.details ? { error: err.code, details: err.details } : { error: err.code }, { status });
   }
   if (err instanceof AttendanceError) {
@@ -270,6 +285,7 @@ export function mapKnownError(err: unknown): NextResponse | null {
               err.code === "exam_not_oral" ||
               err.code === "exam_not_written" ||
               err.code === "legacy_oral_disabled" ||
+              err.code === "oral_owner_no_tokens" ||
               err.code === "attempt_already_submitted" ||
               err.code === "attempt_limit_reached" ||
               err.code === "session_stale" ||

@@ -10,12 +10,19 @@ import { hskGrammarHtml, type HskGrammarPoint } from "@/lib/hskGrammar";
 import { hskActivityHtml, hskBriefHtml, hskScenarioHtml } from "@/lib/hskActivity";
 import { hskAuthoredHtml, rubyTokensOnlyHtml } from "@/lib/hskAuthoredDom";
 import { hskDropPageRef, hskDropVocabLabel, hskIntroHtml, hskRecolor, type HskKind } from "@/lib/hskLesson";
-import { useCallback } from "react";
+import { useCallback, type MouseEvent } from "react";
 import { useT, useUiLang } from "@/lib/i18n/client";
 import { buildStepReveal, handleStepRevealClick } from "@/lib/lessonReveal";
+import { buildMatch, handleMatchClick } from "@/lib/lessonMatch";
 import { LESSON_FONT_VARIABLES } from "./lessonFonts";
 import "./lessonLook.css";
+import "./lessonMatch.css";
 
+/** Nút dựng trong HTML của bài: "Bước tiếp" của lời giải và "Nối từ". */
+const handleClick = (e: MouseEvent<HTMLElement>) => {
+  handleStepRevealClick(e);
+  handleMatchClick(e);
+};
 
 /**
  * Bài học văn bản ở trang học viên. Bài đã chọn bảng màu + kiểu chữ thì khung
@@ -46,11 +53,18 @@ export default function LessonRichText({
   const dress = useCallback(
     (h0: string) => {
       const h = hskKind ? prepareHsk(h0, hskKind, hskGrammar) : rubyTokensOnlyHtml(h0);
-      return buildStepReveal(buildFaqDetails(hskKind === "vocab" ? h : buildVocabRuby(h)), {
+      const revealed = buildStepReveal(buildFaqDetails(hskKind === "vocab" ? h : buildVocabRuby(h)), {
         next: t("reader.steps.next"),
         all: t("reader.steps.all"),
         reset: t("reader.steps.reset"),
         count: t("reader.steps.count"),
+      });
+      return buildMatch(revealed, {
+        hint: t("reader.match.hint"),
+        check: t("reader.match.check"),
+        reset: t("reader.match.reset"),
+        score: t("reader.match.score"),
+        all: t("reader.match.all"),
       });
     },
     [t, hskKind, hskGrammar],
@@ -62,7 +76,7 @@ export default function LessonRichText({
         key={lang}
         html={html}
         transform={dress}
-        onClick={handleStepRevealClick}
+        onClick={handleClick}
         className={`${base} bg-[rgb(var(--surface))] ${className}`}
       />
     );
@@ -72,7 +86,7 @@ export default function LessonRichText({
       key={lang}
       html={html}
       transform={dress}
-      onClick={handleStepRevealClick}
+      onClick={handleClick}
       className={`${base} lesson-look ${LESSON_FONT_VARIABLES} sm:p-6 ${className}`}
       style={lessonStyleVars(look)}
       attrs={{ "data-palette": look.palette, "data-font": look.font }}

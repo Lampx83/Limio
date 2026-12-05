@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { qrEntryUrl } from "./qrAttendance";
 import { parseScanTarget } from "./scanTarget";
 
 describe("parseScanTarget", () => {
@@ -27,5 +28,20 @@ describe("parseScanTarget", () => {
     expect(parseScanTarget("https://example.com/hello")).toBeNull();
     expect(parseScanTarget("https://limio.vn/oral/ABC")).toBeNull();
     expect(parseScanTarget("")).toBeNull();
+  });
+});
+
+describe("parseScanTarget — mã điểm danh", () => {
+  it("nhận link điểm danh và yêu cầu tải thẳng, kể cả sau tiền tố production", () => {
+    expect(parseScanTarget(qrEntryUrl("https://x.vn", "/limio", "s-1", 42, "abc_-1"))).toEqual({
+      kind: "attendance",
+      code: "s-1",
+      path: "/api/qr-attendance/enter?s=s-1&t=42&k=abc_-1",
+      hard: true,
+    });
+  });
+
+  it("link thi và vấn đáp không cần tải thẳng", () => {
+    expect(parseScanTarget("https://limio.vn/exam/ab12cd")?.hard).toBeUndefined();
   });
 });

@@ -44,6 +44,7 @@ export const viHeader = {
   "nav.myCourses": "Khoá học của tôi",
   "nav.schedule": "Lịch học",
   "nav.goals": "Mục tiêu",
+  "nav.review": "Ôn tập",
   "nav.notes": "Ghi chú",
   "nav.skills": "Kỹ năng",
   "nav.badges": "Huy hiệu",

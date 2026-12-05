@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { AUDIO_DIALOG_HINT, AUDIO_LIMIT, checkAudioFile } from "@/lib/mediaLimits";
+import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 /** Nhãn mô tả (alt) gửi kèm tệp: route tải lên bắt buộc có, và đây là chỗ giảng viên nhận ra tệp trong kho. */
 export const SAMPLE_AUDIO_ALT = "Audio bài mẫu";
@@ -57,7 +59,7 @@ export default function EssayAudioField({
       const res = await fetch(apiUrl(`/api/exams/${examId}/assets`), { method: "POST", body: form });
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
-        setError(uploadErrorMessage(data.error, res.status));
+        setError(planLimitMessage(data) ?? uploadErrorMessage(data.error, res.status));
         return;
       }
       onChange(data.url);
@@ -103,7 +105,7 @@ export default function EssayAudioField({
       <p className="mt-1 text-caption text-faint">{hint ?? `${AUDIO_DIALOG_HINT} Học viên nghe ngay dưới bài mẫu sau khi kiểm tra. Có thể để trống.`}</p>
       {error && (
         <p role="alert" className="mt-1 text-caption text-red-700">
-          {error}
+          <PlanErrorText text={error} />
         </p>
       )}
     </div>

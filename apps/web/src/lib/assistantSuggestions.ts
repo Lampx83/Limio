@@ -49,6 +49,10 @@ const GROUPS: readonly Group[] = [
     match: /^\/instructor\/tournaments/,
     questions: ["Tổ chức đấu trường có nhiệm vụ chấm chéo thế nào?"],
   },
+  {
+    match: /^\/me\/goi/,
+    questions: ["Xem mức đã dùng và hạn mức của gói ở đâu?", "Mua hoặc gia hạn gói thế nào?", "Mua gói khi đang dùng thử thì bắt đầu tính từ khi nào?"],
+  },
 ];
 
 /** Gợi ý chung khi trang không có nhóm riêng (hoặc để bổ sung cho đủ số lượng). */

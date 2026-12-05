@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { prisma } from "@feedbackme/db";
+import { prisma, type PrismaClient } from "@feedbackme/db";
+import { assertOrgCanAddInstructor, hasTeachingRole } from "../plans/instructorLimit";
 import { RoleName } from "@feedbackme/shared-types";
 import { logAudit } from "./audit";
 import type { DbClient } from "./tokens";
@@ -70,6 +71,15 @@ export async function grantRole(
     },
   });
   if (existing) return { userRoleId: existing.id, created: false };
+
+  // Cấp vai giảng dạy đầu tiên cho thành viên của một tổ chức làm tăng số giáo
+  // viên của tổ chức đó (hạn mức theo gói).
+  if (roleName === RoleName.Instructor || roleName === RoleName.CenterTeacher) {
+    const target = await db.user.findUnique({ where: { id: targetUserId }, select: { organizationId: true } });
+    if (target?.organizationId && !(await hasTeachingRole(targetUserId, db as unknown as PrismaClient))) {
+      await assertOrgCanAddInstructor(actorUserId, target.organizationId, db as unknown as PrismaClient);
+    }
+  }
 
   const userRole = await db.userRole.create({
     data: {

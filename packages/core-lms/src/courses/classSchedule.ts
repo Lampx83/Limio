@@ -73,6 +73,8 @@ export interface MeetingItem {
   cancelReason: string | null;
   makeupOfId: string | null;
   locked: boolean;
+  /** CENTER.C2-QR — buổi tự tạo cho điểm danh QR: không có số thứ tự, không tính vào lịch. */
+  adhoc: boolean;
   /** Giáo án của buổi (CENTER C3): chương `sessionNo = seq` của khoá; null khi buổi huỷ, khoá không có giáo án theo buổi, hoặc buổi vượt quá số buổi giáo án. */
   plan: MeetingPlan | null;
   /** CENTER J — buổi đã được giáo viên tuỳ chỉnh kế hoạch (danh sách bài riêng). */
@@ -243,6 +245,7 @@ type MeetingRow = {
   cancelReason: string | null;
   makeupOfId: string | null;
   locked: boolean;
+  adhoc: boolean;
   planCustomized: boolean;
   planTopic: string | null;
   section?: { name: string; courseId: string };
@@ -265,6 +268,7 @@ function toItem(m: MeetingRow, sectionName?: string): MeetingItem {
     cancelReason: m.cancelReason,
     makeupOfId: m.makeupOfId,
     locked: m.locked,
+    adhoc: m.adhoc,
     plan: null,
     planCustomized: m.planCustomized,
     planTopic: m.planCustomized ? m.planTopic : null,
@@ -301,10 +305,10 @@ const normRoom = (r: string | null) => (r && r.trim() ? r.trim().toLowerCase() :
 
 // ── Đánh số & phát hiện trùng ────────────────────────────────────────────
 
-/** Đánh lại `seq` cho cả lớp: buổi không huỷ 1..N theo thời gian, buổi huỷ = null. */
+/** Đánh lại `seq` cho cả lớp: buổi không huỷ 1..N theo thời gian, buổi huỷ = null. Buổi tự tạo (điểm danh QR) không bao giờ có số. */
 async function renumber(sectionId: string, db: DbClient): Promise<void> {
   const rows = await db.classMeeting.findMany({
-    where: { sectionId },
+    where: { sectionId, adhoc: false },
     orderBy: [{ startsAt: "asc" }, { createdAt: "asc" }],
     select: { id: true, seq: true, status: true },
   });
@@ -328,6 +332,7 @@ async function findConflicts(meetingIds: readonly string[], db: DbClient): Promi
     where: {
       id: { notIn: [...meetingIds] },
       status: { not: "cancelled" },
+      adhoc: false,
       startsAt: { lt: maxEnd },
       endsAt: { gt: minStart },
     },
@@ -380,15 +385,17 @@ export async function setClassSchedule(
         data: input.slots.map((s) => ({ scheduleId: schedule.id, ...s })),
       });
 
+      // Buổi tự tạo cho điểm danh QR đứng ngoài kế hoạch: không được tính là buổi đã có, không bị thay hay xoá.
       const existing = await tx.classMeeting.findMany({
-        where: { sectionId },
-        include: { _count: { select: { attendance: true } } },
+        where: { sectionId, adhoc: false },
+        include: { _count: { select: { attendance: true, qrSessions: true } } },
       });
-      // Buổi đã có điểm danh không bao giờ bị thay: xoá buổi sẽ kéo theo mất điểm danh.
+      // Buổi đã có điểm danh hoặc phiên QR không bao giờ bị thay: xoá buổi sẽ kéo theo mất chúng.
       const isReplaceable = (m: (typeof existing)[number]) =>
         m.status === "planned" &&
         !m.locked &&
         m._count.attendance === 0 &&
+        m._count.qrSessions === 0 &&
         m.startsAt.getTime() > now.getTime();
       const replaceable = existing.filter(isReplaceable);
       const kept = existing.filter((m) => !isReplaceable(m));
@@ -626,7 +633,7 @@ export async function getClassSchedule(
       include: MEETING_INCLUDE,
     }),
   ]);
-  const countedMeetings = meetings.filter((m) => m.status !== "cancelled").length;
+  const countedMeetings = meetings.filter((m) => m.status !== "cancelled" && !m.adhoc).length;
   const items = await attachPlans(meetings.map((m) => toItem(m)), "teacher", db);
   // Giáo án theo buổi (nếu khoá có): so số buổi giáo án với số buổi học thật.
   const sessionNos = [...((await loadSessionPlans([section.courseId], "teacher", db)).get(section.courseId)?.keys() ?? [])];

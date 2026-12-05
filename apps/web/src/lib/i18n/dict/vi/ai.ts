@@ -38,6 +38,7 @@ export const viAi = {
   "ai.panel.tabNotes": "Ghi chú",
   "ai.panel.tabNotesN": "Ghi chú · {n}",
   "ai.panel.aria": "Trợ giảng AI và ghi chú",
+  "ai.panel.tabTools": "Công cụ",
   "ai.panel.toolsLabel": "Công cụ học",
   "ai.panel.close": "Đóng panel",
   "ai.panel.openAria": "Mở trợ giảng AI và ghi chú",

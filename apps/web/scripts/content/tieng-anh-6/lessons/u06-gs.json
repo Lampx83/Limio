@@ -1,0 +1,172 @@
+{
+ "unit": 6,
+ "kind": "gs",
+ "data": {
+  "intro": "Hôm nay, Linh và Long đang nói về những gì gia đình họ chuẩn bị cho Tết. Các em hãy lắng nghe cuộc trò chuyện và học cách đưa ra lời khuyên cho trẻ em trong ngày lễ.",
+  "dialogue": [
+   {
+    "who": "Linh",
+    "en": "Hi Long! We are going to celebrate Tet soon.",
+    "vi": "Chào Long! Chúng mình sắp tổ chức Tết rồi."
+   },
+   {
+    "who": "Long",
+    "en": "Yes, we are going to decorate the house with flowers.",
+    "vi": "Đúng vậy, chúng mình sẽ trang hoàng ngôi nhà với hoa."
+   },
+   {
+    "who": "Linh",
+    "en": "My family will have a big family gathering with all our relatives.",
+    "vi": "Gia đình mình sẽ có buổi sum họp lớn với tất cả họ hàng."
+   },
+   {
+    "who": "Long",
+    "en": "I hope to get some lucky money from my grandparents.",
+    "vi": "Mình hy vọng sẽ nhận được tiền lì xì từ ông bà."
+   },
+   {
+    "who": "Linh",
+    "en": "You should ask for it nicely.",
+    "vi": "Cậu nên xin nó một cách lịch sự."
+   },
+   {
+    "who": "Long",
+    "en": "I know. I should behave well and not break things.",
+    "vi": "Mình biết. Mình nên cư xử tốt và không làm hỏng đồ đạc."
+   },
+   {
+    "who": "Linh",
+    "en": "Children must not throw firework near the house.",
+    "vi": "Trẻ em không được ném pháo hoa gần nhà."
+   },
+   {
+    "who": "Long",
+    "en": "That is true. We should make a wish for good luck.",
+    "vi": "Điều đó đúng. Chúng mình nên ước một điều may mắn."
+   },
+   {
+    "who": "Linh",
+    "en": "Let's go to the temple to ring the bell.",
+    "vi": "Hãy đến chùa để đánh chuông nào."
+   },
+   {
+    "who": "Long",
+    "en": "Great idea! I want to wish for a happy New Year.",
+    "vi": "Ý hay đấy! Mình muốn chúc một năm mới hạnh phúc."
+   }
+  ],
+  "key": [
+   {
+    "w": "firework",
+    "ex": [
+     "Children must not throw firework near the house.",
+     "Trẻ em không được ném pháo hoa gần nhà."
+    ]
+   },
+   {
+    "w": "lucky money",
+    "ex": [
+     "I hope to get some lucky money from my grandparents.",
+     "Mình hy vọng sẽ nhận được tiền lì xì từ ông bà."
+    ]
+   },
+   {
+    "w": "decorate",
+    "ex": [
+     "We are going to decorate the house with flowers.",
+     "Chúng mình sẽ trang hoàng ngôi nhà với hoa."
+    ]
+   },
+   {
+    "w": "celebrate",
+    "ex": [
+     "We are going to celebrate Tet soon.",
+     "Chúng mình sắp tổ chức Tết rồi."
+    ]
+   },
+   {
+    "w": "relative",
+    "ex": [
+     "My family will have a big family gathering with all our relatives.",
+     "Gia đình mình sẽ có buổi sum họp lớn với tất cả họ hàng."
+    ]
+   },
+   {
+    "w": "wish",
+    "ex": [
+     "We should make a wish for good luck.",
+     "Chúng mình nên ước một điều may mắn."
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What should children do during Tet?",
+    "options": [
+     "Throw firework",
+     "Behave well",
+     "Break things",
+     "Make noise"
+    ],
+    "answer": 1,
+    "why": "Trong đoạn hội thoại, Long nói rằng trẻ em nên 'behave well' (cư xử tốt) và không làm hỏng đồ đạc."
+   },
+   {
+    "type": "mcq",
+    "q": "What are Linh and Long going to do with flowers?",
+    "options": [
+     "Eat the flowers",
+     "Decorate the house",
+     "Sell the flowers",
+     "Throw the flowers"
+    ],
+    "answer": 1,
+    "why": "Linh nói rằng họ sẽ 'decorate the house' (trang hoàng ngôi nhà) với hoa."
+   },
+   {
+    "type": "tf",
+    "q": "Children must not throw firework near the house.",
+    "answer": true,
+    "why": "Đoạn hội thoại nói rõ rằng 'Children must not throw firework near the house' (Trẻ em không được ném pháo hoa gần nhà)."
+   },
+   {
+    "type": "tf",
+    "q": "Linh's family will have a big family gathering with relatives.",
+    "answer": true,
+    "why": "Linh nói rằng gia đình cô ấy sẽ có 'a big family gathering with all our relatives' (buổi sum họp lớn với tất cả họ hàng)."
+   },
+   {
+    "type": "fill",
+    "q": "We should make a ____ for good luck.",
+    "answers": [
+     "wish"
+    ],
+    "why": "Câu này yêu cầu từ 'wish' (ước) vì ngữ cảnh là 'make a wish' (đưa ra lời ước) cho may mắn."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "decorate",
+      "trang hoàng"
+     ],
+     [
+      "lucky money",
+      "tiền lì xì"
+     ],
+     [
+      "relative",
+      "họ hàng"
+     ],
+     [
+      "firework",
+      "pháo hoa"
+     ]
+    ],
+    "why": "Các cặp từ này được lấy trực tiếp từ đoạn hội thoại và danh sách từ khóa của bài học."
+   }
+  ]
+ },
+ "unresolved": []
+}

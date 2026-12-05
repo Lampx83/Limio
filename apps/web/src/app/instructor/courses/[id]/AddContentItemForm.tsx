@@ -26,6 +26,8 @@ import AiFormatPanel from "@/components/AiFormatPanel";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { plainToRichHtml } from "@/lib/richText";
 import { DEFAULT_LESSON_LOOK, type LessonLook } from "@feedbackme/shared-types";
+import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 const PdfViewer = dynamic(() => import("@/components/PdfViewer"), {
   ssr: false,
@@ -247,7 +249,7 @@ export default function AddContentItemForm({
     setUploading(false);
     if (!res.ok) {
       const d = await res.json().catch(() => ({}));
-      setError(lmsErrorMessage(d.error ?? "upload_failed", res.status));
+      setError(planLimitMessage(d) ?? lmsErrorMessage(d.error ?? "upload_failed", res.status));
       return;
     }
     const data = await res.json();
@@ -266,7 +268,7 @@ export default function AddContentItemForm({
     setUploading(false);
     if (!res.ok) {
       const d = await res.json().catch(() => ({}));
-      setError(lmsErrorMessage(d.error ?? "upload_failed", res.status));
+      setError(planLimitMessage(d) ?? lmsErrorMessage(d.error ?? "upload_failed", res.status));
       return;
     }
     const data = await res.json();
@@ -1156,7 +1158,7 @@ export default function AddContentItemForm({
           </>
         )}
         {error && !(["pdf", "html_block"].includes(type) || (type === "richtext" && richtextMode === "ai")) && (
-          <span className="text-xs text-danger-600">{error}</span>
+          <span className="text-xs text-danger-600"><PlanErrorText text={error} /></span>
         )}
       </div>
     </form>
@@ -1727,7 +1729,7 @@ function VideoUploadPanel({
     if (!res.ok) {
       const d = await res.json().catch(() => ({}));
       setError(
-        lmsErrorMessage((d as { error?: string }).error ?? "upload_failed", res.status),
+        planLimitMessage(d) ?? lmsErrorMessage((d as { error?: string }).error ?? "upload_failed", res.status),
       );
       return;
     }
@@ -1800,7 +1802,7 @@ function AudioUploadPanel({
     setUploading(false);
     if (!res.ok) {
       const d = await res.json().catch(() => ({}));
-      setError(lmsErrorMessage((d as { error?: string }).error ?? "upload_failed", res.status));
+      setError(planLimitMessage(d) ?? lmsErrorMessage((d as { error?: string }).error ?? "upload_failed", res.status));
       return;
     }
     const data = (await res.json()) as { url: string };
@@ -1885,6 +1887,11 @@ function PdfUploadPanel({
       const d = ct.includes("application/json")
         ? ((await res.json().catch(() => ({}))) as { error?: string })
         : {};
+      const limitMsg = planLimitMessage(d);
+      if (limitMsg) {
+        setError(limitMsg);
+        return;
+      }
       if (res.status === 413) {
         if (d.error === "file_too_large") {
           setError(
@@ -1928,7 +1935,7 @@ function PdfUploadPanel({
       </p>
       {error && (
         <p role="alert" className="mt-2 rounded-md bg-danger-50 px-2.5 py-1.5 text-xs font-medium text-danger-700">
-          {error}
+          <PlanErrorText text={error} />
         </p>
       )}
     </div>
@@ -1995,7 +2002,7 @@ function DocxImportPanel({
     if (!res.ok) {
       const d = (await res.json().catch(() => ({}))) as { error?: string; details?: unknown };
       setFilename(null);
-      setError(describeDocxError(d.error, d.details));
+      setError(planLimitMessage(d) ?? describeDocxError(d.error, d.details));
       return;
     }
     const data = (await res.json()) as { html: string; warnings: string[] };
@@ -2056,7 +2063,7 @@ function DocxImportPanel({
       </p>
       {error && (
         <p role="alert" className="mt-2 rounded-md bg-danger-50 px-2.5 py-1.5 text-xs font-medium text-danger-700">
-          {error}
+          <PlanErrorText text={error} />
         </p>
       )}
     </div>
@@ -2110,7 +2117,7 @@ function HtmlUploadPanel({
     if (!res.ok) {
       const d = await res.json().catch(() => ({}));
       setError(
-        lmsErrorMessage((d as { error?: string }).error ?? "upload_failed", res.status),
+        planLimitMessage(d) ?? lmsErrorMessage((d as { error?: string }).error ?? "upload_failed", res.status),
       );
       return;
     }
@@ -2143,7 +2150,7 @@ function HtmlUploadPanel({
       </p>
       {error && (
         <p role="alert" className="mt-2 rounded-md bg-danger-50 px-2.5 py-1.5 text-xs font-medium text-danger-700">
-          {error}
+          <PlanErrorText text={error} />
         </p>
       )}
     </div>
@@ -2198,7 +2205,7 @@ function TranscriptUploadPanel({
     if (!res.ok) {
       const d = await res.json().catch(() => ({}));
       setError(
-        lmsErrorMessage((d as { error?: string }).error ?? "upload_failed", res.status),
+        planLimitMessage(d) ?? lmsErrorMessage((d as { error?: string }).error ?? "upload_failed", res.status),
       );
       return;
     }

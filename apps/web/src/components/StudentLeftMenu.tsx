@@ -20,6 +20,7 @@ import {
   PlayCircle,
   Coins,
   FolderOpen,
+  RotateCcw,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -65,6 +66,7 @@ const GROUPS: Group[] = [
       { label: "Khoá học của tôi", labelKey: "nav.myCourses", href: "/me/enrollments", icon: BookOpen, tourId: "help-tour-nav-courses" },
       { label: "Lịch học", labelKey: "nav.schedule", href: CENTER_LEARNER_HREF, icon: CalendarDays },
       { label: "Mục tiêu", labelKey: "nav.goals", href: LEARNER_GOALS_HREF, icon: Target },
+      { label: "Ôn tập", labelKey: "nav.review", href: "/me/on-tap", icon: RotateCcw },
       { label: "Ghi chú", labelKey: "nav.notes", href: "/me/notes", icon: Pencil, tourId: "help-tour-nav-notes" },
       { label: "Kỹ năng", labelKey: "nav.skills", href: "/me/skills", icon: Brain, tourId: "help-tour-nav-skills" },
       { label: "Huy hiệu", labelKey: "nav.badges", href: "/me/badges", icon: Award, tourId: "help-tour-nav-badges" },

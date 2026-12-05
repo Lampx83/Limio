@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isInstructor } from "@feedbackme/core-lms";
@@ -46,6 +47,8 @@ export async function POST(req: Request) {
   const key = lessonFileKey(now, filename);
   // content-type theo đuôi, không theo MIME client gửi (xem lib/lessonFile).
   const mime = lessonFileMimeForFilename(filename)!;
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const buf = Buffer.from(await file.arrayBuffer());
   await storageFor(key).put(key.key, buf, mime);
 

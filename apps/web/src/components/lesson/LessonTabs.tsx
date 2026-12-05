@@ -38,7 +38,8 @@ export default function LessonTabs({
   };
 
   return (
-    <div className="mt-10">
+    // «bai-tap»: neo của mã QR làm bài trong sách in (lib/bookLinks).
+    <div id="bai-tap" className="mt-10">
       <div
         role="tablist"
         aria-label={t("learn.tabs.aria")}
@@ -51,6 +52,7 @@ export default function LessonTabs({
               key={t.key}
               type="button"
               role="tab"
+              data-lesson-tab={t.key}
               aria-selected={isActive}
               onClick={() => setTab(t.key)}
               className={`relative flex shrink-0 items-center gap-2 px-4 py-3.5 text-base font-semibold transition-colors sm:text-lg ${

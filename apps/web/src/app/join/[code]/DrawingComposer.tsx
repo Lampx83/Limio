@@ -6,6 +6,7 @@ import dynamicImport from "next/dynamic";
 import { Pencil, X } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
 import { getClientId } from "@/lib/clientId";
+import { PLAN_LIMIT_LEARNER_TEXT } from "@/lib/planLimit";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 
 // Lazy-load (ssr:false): Excalidraw nặng và cần window — chỉ tải khi học viên mở khung vẽ.
@@ -141,7 +142,15 @@ export default function DrawingComposer({
         return;
       }
       if (!res.ok) {
-        setInfo("Lỗi đăng hình");
+        // Hình đã tải lên trước khi đăng ghi chú; tệp lẻ do đợt dọn tệp mồ côi xử lý.
+        const err = (await res.json().catch(() => ({}))).error;
+        setInfo(
+          err === "board_full"
+            ? PLAN_LIMIT_LEARNER_TEXT.activity
+            : err === "board_closed"
+              ? "Bảng đã đóng."
+              : "Lỗi đăng hình",
+        );
         return;
       }
       const note = (await res.json()) as { id: string };

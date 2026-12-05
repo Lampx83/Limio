@@ -1,0 +1,4018 @@
+{
+ "l1-1": {
+  "family": "praise",
+  "level": 1
+ },
+ "l1-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l1-3": {
+  "family": "power",
+  "level": 1
+ },
+ "l1-4": {
+  "family": "effort",
+  "level": 1
+ },
+ "l2-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l2-2": {
+  "family": "health",
+  "level": 2
+ },
+ "l2-3": {
+  "family": "health",
+  "level": 2
+ },
+ "l2-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l3-1": {
+  "family": "effort",
+  "level": 3
+ },
+ "l3-2": {
+  "family": "effort",
+  "level": 3
+ },
+ "l3-3": {
+  "family": "difficult-people",
+  "level": 3
+ },
+ "l3-4": {
+  "family": "praise",
+  "level": 3
+ },
+ "l6-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l6-2": {
+  "family": "joy",
+  "level": 1
+ },
+ "l6-3": {
+  "family": "health",
+  "level": 1
+ },
+ "l6-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l7-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "l7-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l7-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l7-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l8-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l8-2": {
+  "family": "money",
+  "level": 2
+ },
+ "l8-3": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l8-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l9-1": {
+  "family": "money",
+  "level": 1
+ },
+ "l9-2": {
+  "family": "money",
+  "level": 1
+ },
+ "l9-3": {
+  "family": "money",
+  "level": 2
+ },
+ "l9-4": {
+  "family": "money",
+  "level": 2
+ },
+ "l10-1": {
+  "family": "work",
+  "level": 1
+ },
+ "l10-2": {
+  "family": "work",
+  "level": 2
+ },
+ "l10-3": {
+  "family": "work",
+  "level": 1
+ },
+ "l10-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l11-1": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l11-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l11-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l11-4": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l12-1": {
+  "family": "money",
+  "level": 1
+ },
+ "l12-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l12-3": {
+  "family": "trouble",
+  "level": 3
+ },
+ "l12-4": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l13-1": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l13-2": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l13-3": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l13-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l14-1": {
+  "family": "money",
+  "level": 1
+ },
+ "l14-2": {
+  "family": "money",
+  "level": 2
+ },
+ "l14-3": {
+  "family": "money",
+  "level": 1
+ },
+ "l14-4": {
+  "family": "money",
+  "level": 2
+ },
+ "l15-1": {
+  "family": "power",
+  "level": 1
+ },
+ "l15-2": {
+  "family": "work",
+  "level": 2
+ },
+ "l15-3": {
+  "family": "choices",
+  "level": 2
+ },
+ "l15-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l16-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l16-2": {
+  "family": "timing",
+  "level": 1
+ },
+ "l16-3": {
+  "family": "timing",
+  "level": 1
+ },
+ "l16-4": {
+  "family": "timing",
+  "level": 1
+ },
+ "l17-1": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l17-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l17-3": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l17-4": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l18-1": {
+  "family": "joy",
+  "level": 1
+ },
+ "l18-2": {
+  "family": "joy",
+  "level": 2
+ },
+ "l18-3": {
+  "family": "joy",
+  "level": 2
+ },
+ "l18-4": {
+  "family": "joy",
+  "level": 1
+ },
+ "l19-1": {
+  "family": "change",
+  "level": 1
+ },
+ "l19-2": {
+  "family": "change",
+  "level": 1
+ },
+ "l19-3": {
+  "family": "change",
+  "level": 1
+ },
+ "l19-4": {
+  "family": "change",
+  "level": 1
+ },
+ "l20-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l20-2": {
+  "family": "joy",
+  "level": 2
+ },
+ "l20-3": {
+  "family": "risk",
+  "level": 1
+ },
+ "l20-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l21-1": {
+  "family": "work",
+  "level": 1
+ },
+ "l21-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l21-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l21-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l22-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l22-2": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l22-3": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l22-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l23-1": {
+  "family": "health",
+  "level": 1
+ },
+ "l23-2": {
+  "family": "health",
+  "level": 1
+ },
+ "l23-3": {
+  "family": "health",
+  "level": 2
+ },
+ "l23-4": {
+  "family": "health",
+  "level": 2
+ },
+ "l24-1": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l24-2": {
+  "family": "change",
+  "level": 2
+ },
+ "l24-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l24-4": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l25-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l25-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l25-3": {
+  "family": "praise",
+  "level": 1
+ },
+ "l25-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l26-1": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l26-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l26-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l26-4": {
+  "family": "joy",
+  "level": 2
+ },
+ "l27-1": {
+  "family": "talking",
+  "level": 2
+ },
+ "l27-2": {
+  "family": "talking",
+  "level": 1
+ },
+ "l27-3": {
+  "family": "talking",
+  "level": 1
+ },
+ "l27-4": {
+  "family": "talking",
+  "level": 2
+ },
+ "l28-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l28-2": {
+  "family": "talking",
+  "level": 1
+ },
+ "l28-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l28-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l29-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l29-2": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l29-3": {
+  "family": "upset",
+  "level": 2
+ },
+ "l29-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l30-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l30-2": {
+  "family": "health",
+  "level": 2
+ },
+ "l30-3": {
+  "family": "health",
+  "level": 3
+ },
+ "l30-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l31-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l31-2": {
+  "family": "timing",
+  "level": 1
+ },
+ "l31-3": {
+  "family": "joy",
+  "level": 1
+ },
+ "l31-4": {
+  "family": "timing",
+  "level": 2
+ },
+ "l32-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l32-2": {
+  "family": "relationships",
+  "level": 3
+ },
+ "l32-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l32-4": {
+  "family": "health",
+  "level": 2
+ },
+ "l33-1": {
+  "family": "joy",
+  "level": 1
+ },
+ "l33-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l33-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l33-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l34-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l34-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l34-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l34-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l35-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l35-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l35-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l35-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l36-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l36-2": {
+  "family": "joy",
+  "level": 1
+ },
+ "l36-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l36-4": {
+  "family": "praise",
+  "level": 2
+ },
+ "l37-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l37-2": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l37-3": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l37-4": {
+  "family": "joy",
+  "level": 2
+ },
+ "l38-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "l38-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l38-3": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l38-4": {
+  "family": "money",
+  "level": 2
+ },
+ "l39-1": {
+  "family": "timing",
+  "level": 2
+ },
+ "l39-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l39-3": {
+  "family": "work",
+  "level": 2
+ },
+ "l39-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l40-1": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l40-2": {
+  "family": "praise",
+  "level": 2
+ },
+ "l40-3": {
+  "family": "power",
+  "level": 2
+ },
+ "l40-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l41-1": {
+  "family": "choices",
+  "level": 1
+ },
+ "l41-2": {
+  "family": "choices",
+  "level": 1
+ },
+ "l41-3": {
+  "family": "effort",
+  "level": 2
+ },
+ "l41-4": {
+  "family": "choices",
+  "level": 1
+ },
+ "l42-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l42-2": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l42-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l42-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l43-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l43-2": {
+  "family": "talking",
+  "level": 1
+ },
+ "l43-3": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l43-4": {
+  "family": "health",
+  "level": 1
+ },
+ "l44-1": {
+  "family": "risk",
+  "level": 1
+ },
+ "l44-2": {
+  "family": "work",
+  "level": 1
+ },
+ "l44-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l44-4": {
+  "family": "choices",
+  "level": 1
+ },
+ "l45-1": {
+  "family": "joy",
+  "level": 1
+ },
+ "l45-2": {
+  "family": "timing",
+  "level": 1
+ },
+ "l45-3": {
+  "family": "choices",
+  "level": 1
+ },
+ "l45-4": {
+  "family": "health",
+  "level": 1
+ },
+ "l46-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l46-2": {
+  "family": "timing",
+  "level": 1
+ },
+ "l46-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l46-4": {
+  "family": "change",
+  "level": 2
+ },
+ "l47-1": {
+  "family": "praise",
+  "level": 1
+ },
+ "l47-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l47-3": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l47-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l48-1": {
+  "family": "health",
+  "level": 1
+ },
+ "l48-2": {
+  "family": "choices",
+  "level": 1
+ },
+ "l48-3": {
+  "family": "health",
+  "level": 1
+ },
+ "l48-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l49-1": {
+  "family": "work",
+  "level": 1
+ },
+ "l49-2": {
+  "family": "change",
+  "level": 2
+ },
+ "l49-3": {
+  "family": "effort",
+  "level": 2
+ },
+ "l49-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l50-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l50-2": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l50-3": {
+  "family": "joy",
+  "level": 1
+ },
+ "l50-4": {
+  "family": "choices",
+  "level": 1
+ },
+ "l51-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l51-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l51-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l51-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l52-1": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l52-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l52-3": {
+  "family": "talking",
+  "level": 1
+ },
+ "l52-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l53-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l53-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l53-3": {
+  "family": "change",
+  "level": 1
+ },
+ "l53-4": {
+  "family": "risk",
+  "level": 2
+ },
+ "l54-1": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l54-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l54-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l54-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l55-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l55-2": {
+  "family": "talking",
+  "level": 2
+ },
+ "l55-3": {
+  "family": "talking",
+  "level": 1
+ },
+ "l55-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l56-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l56-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l56-3": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l56-4": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l57-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l57-2": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l57-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l57-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l58-1": {
+  "family": "work",
+  "level": 1
+ },
+ "l58-2": {
+  "family": "money",
+  "level": 2
+ },
+ "l58-3": {
+  "family": "money",
+  "level": 1
+ },
+ "l58-4": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l59-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l59-2": {
+  "family": "health",
+  "level": 1
+ },
+ "l59-3": {
+  "family": "health",
+  "level": 2
+ },
+ "l59-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l60-1": {
+  "family": "joy",
+  "level": 2
+ },
+ "l60-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l60-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l60-4": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l61-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l61-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l61-3": {
+  "family": "timing",
+  "level": 2
+ },
+ "l61-4": {
+  "family": "choices",
+  "level": 2
+ },
+ "l62-1": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l62-2": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l62-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l62-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l63-1": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l63-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l63-3": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l63-4": {
+  "family": "power",
+  "level": 2
+ },
+ "l64-1": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l64-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l64-3": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l64-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l65-1": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l65-2": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l65-3": {
+  "family": "power",
+  "level": 1
+ },
+ "l65-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l66-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l66-2": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l66-3": {
+  "family": "joy",
+  "level": 1
+ },
+ "l66-4": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l67-1": {
+  "family": "work",
+  "level": 1
+ },
+ "l67-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l67-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l67-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l68-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l68-2": {
+  "family": "work",
+  "level": 2
+ },
+ "l68-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l68-4": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l69-1": {
+  "family": "change",
+  "level": 1
+ },
+ "l69-2": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l69-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l69-4": {
+  "family": "change",
+  "level": 2
+ },
+ "l70-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l70-2": {
+  "family": "joy",
+  "level": 2
+ },
+ "l70-3": {
+  "family": "health",
+  "level": 2
+ },
+ "l70-4": {
+  "family": "timing",
+  "level": 1
+ },
+ "l71-1": {
+  "family": "talking",
+  "level": 2
+ },
+ "l71-2": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l71-3": {
+  "family": "upset",
+  "level": 2
+ },
+ "l71-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l72-1": {
+  "family": "change",
+  "level": 2
+ },
+ "l72-2": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l72-3": {
+  "family": "change",
+  "level": 1
+ },
+ "l72-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l73-1": {
+  "family": "change",
+  "level": 2
+ },
+ "l73-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l73-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l73-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l74-1": {
+  "family": "choices",
+  "level": 1
+ },
+ "l74-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l74-3": {
+  "family": "trouble",
+  "level": 3
+ },
+ "l74-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l75-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l75-2": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l75-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l75-4": {
+  "family": "power",
+  "level": 1
+ },
+ "l76-1": {
+  "family": "upset",
+  "level": 2
+ },
+ "l76-2": {
+  "family": "joy",
+  "level": 2
+ },
+ "l76-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l76-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l77-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l77-2": {
+  "family": "joy",
+  "level": 1
+ },
+ "l77-3": {
+  "family": "upset",
+  "level": 2
+ },
+ "l77-4": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l78-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l78-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l78-3": {
+  "family": "risk",
+  "level": 2
+ },
+ "l78-4": {
+  "family": "timing",
+  "level": 1
+ },
+ "l79-1": {
+  "family": "talking",
+  "level": 3
+ },
+ "l79-2": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l79-3": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l79-4": {
+  "family": "power",
+  "level": 2
+ },
+ "l80-1": {
+  "family": "money",
+  "level": 1
+ },
+ "l80-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l80-3": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l80-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l81-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l81-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l81-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l81-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l82-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l82-2": {
+  "family": "choices",
+  "level": 2
+ },
+ "l82-3": {
+  "family": "upset",
+  "level": 2
+ },
+ "l82-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l83-1": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l83-2": {
+  "family": "talking",
+  "level": 2
+ },
+ "l83-3": {
+  "family": "talking",
+  "level": 2
+ },
+ "l83-4": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l84-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l84-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l84-3": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l84-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l85-1": {
+  "family": "risk",
+  "level": 2
+ },
+ "l85-2": {
+  "family": "health",
+  "level": 1
+ },
+ "l85-3": {
+  "family": "risk",
+  "level": 2
+ },
+ "l85-4": {
+  "family": "health",
+  "level": 1
+ },
+ "l86-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l86-2": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l86-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l86-4": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l87-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l87-2": {
+  "family": "health",
+  "level": 1
+ },
+ "l87-3": {
+  "family": "health",
+  "level": 1
+ },
+ "l87-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l88-1": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l88-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l88-3": {
+  "family": "conflict",
+  "level": 3
+ },
+ "l88-4": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l89-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l89-2": {
+  "family": "timing",
+  "level": 2
+ },
+ "l89-3": {
+  "family": "effort",
+  "level": 3
+ },
+ "l89-4": {
+  "family": "relationships",
+  "level": 3
+ },
+ "l90-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l90-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l90-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l90-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l91-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l91-2": {
+  "family": "money",
+  "level": 1
+ },
+ "l91-3": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l91-4": {
+  "family": "timing",
+  "level": 1
+ },
+ "l92-1": {
+  "family": "work",
+  "level": 2
+ },
+ "l92-2": {
+  "family": "work",
+  "level": 1
+ },
+ "l92-3": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l92-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l93-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l93-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l93-3": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l93-4": {
+  "family": "talking",
+  "level": 2
+ },
+ "l94-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l94-2": {
+  "family": "health",
+  "level": 1
+ },
+ "l94-3": {
+  "family": "upset",
+  "level": 2
+ },
+ "l94-4": {
+  "family": "talking",
+  "level": 1
+ },
+ "l95-1": {
+  "family": "power",
+  "level": 2
+ },
+ "l95-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l95-3": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l95-4": {
+  "family": "power",
+  "level": 1
+ },
+ "l96-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l96-2": {
+  "family": "risk",
+  "level": 1
+ },
+ "l96-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l96-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l97-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l97-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l97-3": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l97-4": {
+  "family": "conflict",
+  "level": 3
+ },
+ "l98-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l98-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l98-3": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l98-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l99-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l99-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l99-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l99-4": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l100-1": {
+  "family": "joy",
+  "level": 1
+ },
+ "l100-2": {
+  "family": "joy",
+  "level": 1
+ },
+ "l100-3": {
+  "family": "joy",
+  "level": 1
+ },
+ "l100-4": {
+  "family": "joy",
+  "level": 1
+ },
+ "l101-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l101-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l101-3": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l101-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l102-1": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l102-2": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l102-3": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l102-4": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l103-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l103-2": {
+  "family": "change",
+  "level": 2
+ },
+ "l103-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l103-4": {
+  "family": "work",
+  "level": 2
+ },
+ "l104-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l104-2": {
+  "family": "choices",
+  "level": 2
+ },
+ "l104-3": {
+  "family": "timing",
+  "level": 1
+ },
+ "l104-4": {
+  "family": "timing",
+  "level": 2
+ },
+ "l105-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l105-2": {
+  "family": "talking",
+  "level": 2
+ },
+ "l105-3": {
+  "family": "talking",
+  "level": 2
+ },
+ "l105-4": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l106-1": {
+  "family": "praise",
+  "level": 1
+ },
+ "l106-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l106-3": {
+  "family": "upset",
+  "level": 2
+ },
+ "l106-4": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l107-1": {
+  "family": "change",
+  "level": 1
+ },
+ "l107-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l107-4": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l108-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l108-2": {
+  "family": "choices",
+  "level": 2
+ },
+ "l108-3": {
+  "family": "money",
+  "level": 1
+ },
+ "l108-4": {
+  "family": "money",
+  "level": 1
+ },
+ "l109-1": {
+  "family": "work",
+  "level": 1
+ },
+ "l109-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l109-3": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l109-4": {
+  "family": "change",
+  "level": 1
+ },
+ "l110-1": {
+  "family": "change",
+  "level": 1
+ },
+ "l110-2": {
+  "family": "choices",
+  "level": 1
+ },
+ "l110-3": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l110-4": {
+  "family": "timing",
+  "level": 2
+ },
+ "l111-1": {
+  "family": "risk",
+  "level": 1
+ },
+ "l111-2": {
+  "family": "change",
+  "level": 2
+ },
+ "l111-3": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l111-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l112-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "l112-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l112-3": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l112-4": {
+  "family": "work",
+  "level": 1
+ },
+ "l113-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l113-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l113-3": {
+  "family": "choices",
+  "level": 1
+ },
+ "l113-4": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l114-1": {
+  "family": "money",
+  "level": 1
+ },
+ "l114-2": {
+  "family": "praise",
+  "level": 2
+ },
+ "l114-3": {
+  "family": "money",
+  "level": 1
+ },
+ "l114-4": {
+  "family": "talking",
+  "level": 1
+ },
+ "l115-1": {
+  "family": "talking",
+  "level": 2
+ },
+ "l115-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l115-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l115-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l116-1": {
+  "family": "work",
+  "level": 1
+ },
+ "l116-2": {
+  "family": "money",
+  "level": 1
+ },
+ "l116-3": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l116-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l117-1": {
+  "family": "talking",
+  "level": 1
+ },
+ "l117-2": {
+  "family": "work",
+  "level": 1
+ },
+ "l117-3": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l117-4": {
+  "family": "risk",
+  "level": 1
+ },
+ "l118-1": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l118-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l118-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l118-4": {
+  "family": "health",
+  "level": 1
+ },
+ "l119-1": {
+  "family": "talking",
+  "level": 1
+ },
+ "l119-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l119-3": {
+  "family": "money",
+  "level": 1
+ },
+ "l119-4": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l120-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l120-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l120-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l120-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l121-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l121-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l121-3": {
+  "family": "choices",
+  "level": 1
+ },
+ "l121-4": {
+  "family": "work",
+  "level": 2
+ },
+ "l122-1": {
+  "family": "risk",
+  "level": 1
+ },
+ "l122-2": {
+  "family": "talking",
+  "level": 1
+ },
+ "l122-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l122-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l123-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l123-2": {
+  "family": "risk",
+  "level": 2
+ },
+ "l123-3": {
+  "family": "choices",
+  "level": 2
+ },
+ "l123-4": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l124-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l124-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l124-3": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l124-4": {
+  "family": "health",
+  "level": 2
+ },
+ "l125-1": {
+  "family": "risk",
+  "level": 1
+ },
+ "l125-2": {
+  "family": "risk",
+  "level": 1
+ },
+ "l125-3": {
+  "family": "risk",
+  "level": 3
+ },
+ "l125-4": {
+  "family": "risk",
+  "level": 2
+ },
+ "l126-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "l126-2": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l126-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l126-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l127-1": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l127-2": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l127-3": {
+  "family": "talking",
+  "level": 1
+ },
+ "l127-4": {
+  "family": "praise",
+  "level": 1
+ },
+ "l128-1": {
+  "family": "praise",
+  "level": 2
+ },
+ "l128-2": {
+  "family": "choices",
+  "level": 2
+ },
+ "l128-3": {
+  "family": "choices",
+  "level": 1
+ },
+ "l128-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l129-1": {
+  "family": "talking",
+  "level": 2
+ },
+ "l129-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l129-3": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l129-4": {
+  "family": "choices",
+  "level": 2
+ },
+ "l130-1": {
+  "family": "money",
+  "level": 1
+ },
+ "l130-2": {
+  "family": "money",
+  "level": 1
+ },
+ "l130-3": {
+  "family": "risk",
+  "level": 1
+ },
+ "l130-4": {
+  "family": "money",
+  "level": 1
+ },
+ "l131-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l131-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l131-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l131-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l132-1": {
+  "family": "money",
+  "level": 2
+ },
+ "l132-2": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l132-3": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l132-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l133-1": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l133-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l133-3": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l133-4": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l134-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l134-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l134-3": {
+  "family": "upset",
+  "level": 2
+ },
+ "l134-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l135-1": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l135-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l135-3": {
+  "family": "talking",
+  "level": 1
+ },
+ "l135-4": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l136-1": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l136-2": {
+  "family": "change",
+  "level": 1
+ },
+ "l136-3": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l136-4": {
+  "family": "effort",
+  "level": 1
+ },
+ "l137-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l137-2": {
+  "family": "risk",
+  "level": 2
+ },
+ "l137-3": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l137-4": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l138-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l138-2": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l138-3": {
+  "family": "understanding",
+  "level": 3
+ },
+ "l138-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l139-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l139-2": {
+  "family": "work",
+  "level": 1
+ },
+ "l139-3": {
+  "family": "work",
+  "level": 1
+ },
+ "l139-4": {
+  "family": "timing",
+  "level": 1
+ },
+ "l140-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l140-2": {
+  "family": "work",
+  "level": 2
+ },
+ "l140-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l140-4": {
+  "family": "choices",
+  "level": 1
+ },
+ "l141-1": {
+  "family": "risk",
+  "level": 1
+ },
+ "l141-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l141-3": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l141-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l142-1": {
+  "family": "change",
+  "level": 2
+ },
+ "l142-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l142-3": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l142-4": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l143-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l143-2": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l143-3": {
+  "family": "effort",
+  "level": 2
+ },
+ "l143-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l144-1": {
+  "family": "work",
+  "level": 2
+ },
+ "l144-2": {
+  "family": "work",
+  "level": 2
+ },
+ "l144-3": {
+  "family": "health",
+  "level": 1
+ },
+ "l144-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l145-1": {
+  "family": "work",
+  "level": 2
+ },
+ "l145-2": {
+  "family": "praise",
+  "level": 2
+ },
+ "l145-3": {
+  "family": "praise",
+  "level": 2
+ },
+ "l145-4": {
+  "family": "joy",
+  "level": 1
+ },
+ "l146-1": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l146-2": {
+  "family": "choices",
+  "level": 1
+ },
+ "l146-3": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l146-4": {
+  "family": "risk",
+  "level": 2
+ },
+ "l147-1": {
+  "family": "upset",
+  "level": 2
+ },
+ "l147-2": {
+  "family": "timing",
+  "level": 1
+ },
+ "l147-3": {
+  "family": "work",
+  "level": 1
+ },
+ "l147-4": {
+  "family": "joy",
+  "level": 3
+ },
+ "l148-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l148-2": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l148-3": {
+  "family": "praise",
+  "level": 1
+ },
+ "l148-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l149-1": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l149-2": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l149-3": {
+  "family": "money",
+  "level": 1
+ },
+ "l149-4": {
+  "family": "money",
+  "level": 1
+ },
+ "l150-1": {
+  "family": "health",
+  "level": 1
+ },
+ "l150-2": {
+  "family": "timing",
+  "level": 1
+ },
+ "l150-3": {
+  "family": "risk",
+  "level": 2
+ },
+ "l150-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l151-1": {
+  "family": "work",
+  "level": 1
+ },
+ "l151-2": {
+  "family": "risk",
+  "level": 2
+ },
+ "l151-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l151-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l152-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l152-2": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l152-3": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l152-4": {
+  "family": "trouble",
+  "level": 3
+ },
+ "l153-1": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l153-2": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l153-3": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l153-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l154-1": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l154-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l154-3": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l154-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l155-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l155-2": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l155-3": {
+  "family": "health",
+  "level": 1
+ },
+ "l155-4": {
+  "family": "money",
+  "level": 2
+ },
+ "l156-1": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l156-2": {
+  "family": "change",
+  "level": 2
+ },
+ "l156-3": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l156-4": {
+  "family": "money",
+  "level": 2
+ },
+ "l157-1": {
+  "family": "money",
+  "level": 2
+ },
+ "l157-2": {
+  "family": "power",
+  "level": 3
+ },
+ "l157-3": {
+  "family": "truth-secrets",
+  "level": 3
+ },
+ "l157-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l158-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "l158-2": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l158-3": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l158-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l159-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l159-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l159-3": {
+  "family": "risk",
+  "level": 2
+ },
+ "l159-4": {
+  "family": "change",
+  "level": 1
+ },
+ "l160-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l160-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l160-3": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l160-4": {
+  "family": "power",
+  "level": 1
+ },
+ "l161-1": {
+  "family": "health",
+  "level": 1
+ },
+ "l161-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l161-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l161-4": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l162-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l162-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l162-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l162-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l163-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l163-2": {
+  "family": "health",
+  "level": 3
+ },
+ "l163-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l163-4": {
+  "family": "joy",
+  "level": 1
+ },
+ "l164-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l164-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l164-3": {
+  "family": "effort",
+  "level": 2
+ },
+ "l164-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l165-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l165-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l165-3": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l165-4": {
+  "family": "difficult-people",
+  "level": 3
+ },
+ "l166-1": {
+  "family": "health",
+  "level": 2
+ },
+ "l166-2": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l166-3": {
+  "family": "health",
+  "level": 2
+ },
+ "l166-4": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l167-1": {
+  "family": "money",
+  "level": 1
+ },
+ "l167-2": {
+  "family": "money",
+  "level": 1
+ },
+ "l167-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l167-4": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l168-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l168-2": {
+  "family": "talking",
+  "level": 1
+ },
+ "l168-3": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l168-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l169-1": {
+  "family": "choices",
+  "level": 1
+ },
+ "l169-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l169-3": {
+  "family": "risk",
+  "level": 1
+ },
+ "l169-4": {
+  "family": "work",
+  "level": 2
+ },
+ "l170-1": {
+  "family": "joy",
+  "level": 1
+ },
+ "l170-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l170-3": {
+  "family": "change",
+  "level": 1
+ },
+ "l170-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l171-1": {
+  "family": "power",
+  "level": 1
+ },
+ "l171-2": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l171-3": {
+  "family": "talking",
+  "level": 2
+ },
+ "l171-4": {
+  "family": "joy",
+  "level": 2
+ },
+ "l172-1": {
+  "family": "choices",
+  "level": 3
+ },
+ "l172-2": {
+  "family": "choices",
+  "level": 1
+ },
+ "l172-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l172-4": {
+  "family": "health",
+  "level": 1
+ },
+ "l173-1": {
+  "family": "health",
+  "level": 3
+ },
+ "l173-2": {
+  "family": "health",
+  "level": 2
+ },
+ "l173-3": {
+  "family": "health",
+  "level": 1
+ },
+ "l173-4": {
+  "family": "work",
+  "level": 2
+ },
+ "l174-1": {
+  "family": "health",
+  "level": 2
+ },
+ "l174-2": {
+  "family": "health",
+  "level": 3
+ },
+ "l174-3": {
+  "family": "choices",
+  "level": 1
+ },
+ "l174-4": {
+  "family": "power",
+  "level": 1
+ },
+ "l175-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l175-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l175-3": {
+  "family": "risk",
+  "level": 2
+ },
+ "l175-4": {
+  "family": "effort",
+  "level": 3
+ },
+ "l176-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l176-2": {
+  "family": "risk",
+  "level": 1
+ },
+ "l176-3": {
+  "family": "power",
+  "level": 2
+ },
+ "l176-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l177-1": {
+  "family": "choices",
+  "level": 1
+ },
+ "l177-2": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l177-3": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l177-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l178-1": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l178-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l178-3": {
+  "family": "choices",
+  "level": 1
+ },
+ "l178-4": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l179-1": {
+  "family": "talking",
+  "level": 2
+ },
+ "l179-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l179-3": {
+  "family": "timing",
+  "level": 2
+ },
+ "l179-4": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l180-1": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l180-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l180-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l180-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l181-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l181-2": {
+  "family": "joy",
+  "level": 1
+ },
+ "l181-3": {
+  "family": "joy",
+  "level": 1
+ },
+ "l181-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l182-1": {
+  "family": "risk",
+  "level": 1
+ },
+ "l182-2": {
+  "family": "money",
+  "level": 1
+ },
+ "l182-3": {
+  "family": "risk",
+  "level": 1
+ },
+ "l182-4": {
+  "family": "money",
+  "level": 1
+ },
+ "l183-1": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l183-2": {
+  "family": "upset",
+  "level": 1
+ },
+ "l183-3": {
+  "family": "health",
+  "level": 1
+ },
+ "l183-4": {
+  "family": "effort",
+  "level": 1
+ },
+ "l184-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l184-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l184-3": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l184-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l185-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l185-2": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l185-3": {
+  "family": "choices",
+  "level": 2
+ },
+ "l185-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l186-1": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l186-2": {
+  "family": "choices",
+  "level": 2
+ },
+ "l186-4": {
+  "family": "choices",
+  "level": 2
+ },
+ "l187-1": {
+  "family": "health",
+  "level": 1
+ },
+ "l187-2": {
+  "family": "choices",
+  "level": 1
+ },
+ "l187-3": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l187-4": {
+  "family": "praise",
+  "level": 2
+ },
+ "l188-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l188-2": {
+  "family": "timing",
+  "level": 1
+ },
+ "l188-3": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l188-4": {
+  "family": "work",
+  "level": 2
+ },
+ "l189-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l189-2": {
+  "family": "money",
+  "level": 1
+ },
+ "l189-3": {
+  "family": "risk",
+  "level": 2
+ },
+ "l189-4": {
+  "family": "risk",
+  "level": 2
+ },
+ "l190-1": {
+  "family": "change",
+  "level": 1
+ },
+ "l190-2": {
+  "family": "change",
+  "level": 2
+ },
+ "l190-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l190-4": {
+  "family": "timing",
+  "level": 2
+ },
+ "l191-1": {
+  "family": "upset",
+  "level": 2
+ },
+ "l191-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l191-3": {
+  "family": "upset",
+  "level": 2
+ },
+ "l191-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l192-1": {
+  "family": "change",
+  "level": 2
+ },
+ "l192-2": {
+  "family": "change",
+  "level": 2
+ },
+ "l192-3": {
+  "family": "change",
+  "level": 1
+ },
+ "l192-4": {
+  "family": "change",
+  "level": 1
+ },
+ "l193-1": {
+  "family": "risk",
+  "level": 1
+ },
+ "l193-2": {
+  "family": "money",
+  "level": 2
+ },
+ "l193-3": {
+  "family": "money",
+  "level": 2
+ },
+ "l193-4": {
+  "family": "money",
+  "level": 1
+ },
+ "l194-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l194-2": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l194-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l194-4": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l195-1": {
+  "family": "talking",
+  "level": 1
+ },
+ "l195-2": {
+  "family": "talking",
+  "level": 2
+ },
+ "l195-3": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l195-4": {
+  "family": "timing",
+  "level": 2
+ },
+ "l196-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "l196-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l196-3": {
+  "family": "effort",
+  "level": 2
+ },
+ "l196-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l197-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l197-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l197-3": {
+  "family": "effort",
+  "level": 3
+ },
+ "l197-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l198-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l198-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l198-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l198-4": {
+  "family": "effort",
+  "level": 2
+ },
+ "l199-1": {
+  "family": "effort",
+  "level": 1
+ },
+ "l199-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l199-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l199-4": {
+  "family": "effort",
+  "level": 1
+ },
+ "l200-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l200-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l200-3": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l200-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l201-1": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l201-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l201-3": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l201-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l202-1": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l202-2": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l202-3": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l202-4": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l203-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l203-2": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l203-3": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l203-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l204-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l204-2": {
+  "family": "power",
+  "level": 2
+ },
+ "l204-3": {
+  "family": "choices",
+  "level": 2
+ },
+ "l204-4": {
+  "family": "choices",
+  "level": 2
+ },
+ "l205-1": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l205-2": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l205-3": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l205-4": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l206-1": {
+  "family": "money",
+  "level": 2
+ },
+ "l206-2": {
+  "family": "understanding",
+  "level": 3
+ },
+ "l206-3": {
+  "family": "risk",
+  "level": 1
+ },
+ "l206-4": {
+  "family": "timing",
+  "level": 1
+ },
+ "l207-1": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l207-2": {
+  "family": "talking",
+  "level": 2
+ },
+ "l207-3": {
+  "family": "talking",
+  "level": 2
+ },
+ "l207-4": {
+  "family": "effort",
+  "level": 1
+ },
+ "l208-1": {
+  "family": "change",
+  "level": 1
+ },
+ "l208-2": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l208-3": {
+  "family": "timing",
+  "level": 1
+ },
+ "l208-4": {
+  "family": "choices",
+  "level": 1
+ },
+ "l209-1": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l209-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l209-3": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l209-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l210-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l210-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l210-3": {
+  "family": "choices",
+  "level": 2
+ },
+ "l210-4": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l211-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l211-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l211-3": {
+  "family": "effort",
+  "level": 2
+ },
+ "l211-4": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l212-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l212-2": {
+  "family": "change",
+  "level": 2
+ },
+ "l212-3": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l212-4": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l213-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l213-2": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l213-3": {
+  "family": "work",
+  "level": 2
+ },
+ "l213-4": {
+  "family": "effort",
+  "level": 1
+ },
+ "l214-1": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l214-2": {
+  "family": "truth-secrets",
+  "level": 1
+ },
+ "l214-3": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l214-4": {
+  "family": "difficult-people",
+  "level": 3
+ },
+ "l215-1": {
+  "family": "choices",
+  "level": 2
+ },
+ "l215-2": {
+  "family": "choices",
+  "level": 2
+ },
+ "l215-3": {
+  "family": "work",
+  "level": 2
+ },
+ "l215-4": {
+  "family": "work",
+  "level": 2
+ },
+ "l216-1": {
+  "family": "change",
+  "level": 3
+ },
+ "l216-2": {
+  "family": "health",
+  "level": 2
+ },
+ "l216-3": {
+  "family": "change",
+  "level": 2
+ },
+ "l216-4": {
+  "family": "trouble",
+  "level": 3
+ },
+ "l217-1": {
+  "family": "talking",
+  "level": 2
+ },
+ "l217-2": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l217-3": {
+  "family": "money",
+  "level": 2
+ },
+ "l217-4": {
+  "family": "money",
+  "level": 1
+ },
+ "l218-1": {
+  "family": "talking",
+  "level": 3
+ },
+ "l218-2": {
+  "family": "truth-secrets",
+  "level": 3
+ },
+ "l218-3": {
+  "family": "upset",
+  "level": 3
+ },
+ "l218-4": {
+  "family": "joy",
+  "level": 1
+ },
+ "l219-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "l219-2": {
+  "family": "effort",
+  "level": 3
+ },
+ "l219-3": {
+  "family": "relationships",
+  "level": 3
+ },
+ "l219-4": {
+  "family": "change",
+  "level": 2
+ },
+ "l220-1": {
+  "family": "power",
+  "level": 3
+ },
+ "l220-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l220-3": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l220-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l221-1": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l221-2": {
+  "family": "work",
+  "level": 1
+ },
+ "l221-3": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l221-4": {
+  "family": "talking",
+  "level": 2
+ },
+ "l222-1": {
+  "family": "joy",
+  "level": 1
+ },
+ "l222-2": {
+  "family": "work",
+  "level": 2
+ },
+ "l222-3": {
+  "family": "work",
+  "level": 2
+ },
+ "l222-4": {
+  "family": "health",
+  "level": 1
+ },
+ "l223-1": {
+  "family": "trouble",
+  "level": 1
+ },
+ "l223-2": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l223-3": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l223-4": {
+  "family": "talking",
+  "level": 2
+ },
+ "l224-1": {
+  "family": "change",
+  "level": 3
+ },
+ "l224-2": {
+  "family": "change",
+  "level": 1
+ },
+ "l224-3": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l224-4": {
+  "family": "talking",
+  "level": 2
+ },
+ "l225-1": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l225-2": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l225-3": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l225-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l226-1": {
+  "family": "timing",
+  "level": 1
+ },
+ "l226-2": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l226-3": {
+  "family": "timing",
+  "level": 2
+ },
+ "l226-4": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l227-1": {
+  "family": "conflict",
+  "level": 1
+ },
+ "l227-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l227-3": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l227-4": {
+  "family": "upset",
+  "level": 2
+ },
+ "l228-1": {
+  "family": "change",
+  "level": 2
+ },
+ "l228-2": {
+  "family": "change",
+  "level": 1
+ },
+ "l228-3": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l228-4": {
+  "family": "choices",
+  "level": 1
+ },
+ "l229-1": {
+  "family": "health",
+  "level": 2
+ },
+ "l229-2": {
+  "family": "praise",
+  "level": 2
+ },
+ "l229-3": {
+  "family": "timing",
+  "level": 2
+ },
+ "l229-4": {
+  "family": "talking",
+  "level": 1
+ },
+ "l230-1": {
+  "family": "work",
+  "level": 2
+ },
+ "l230-2": {
+  "family": "effort",
+  "level": 2
+ },
+ "l230-3": {
+  "family": "effort",
+  "level": 3
+ },
+ "l230-4": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l231-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l231-2": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l231-3": {
+  "family": "health",
+  "level": 2
+ },
+ "l231-4": {
+  "family": "health",
+  "level": 3
+ },
+ "l232-1": {
+  "family": "upset",
+  "level": 2
+ },
+ "l232-2": {
+  "family": "understanding",
+  "level": 3
+ },
+ "l232-3": {
+  "family": "choices",
+  "level": 2
+ },
+ "l232-4": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l233-1": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l233-2": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l233-3": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l233-4": {
+  "family": "talking",
+  "level": 2
+ },
+ "l234-1": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l234-2": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l234-3": {
+  "family": "choices",
+  "level": 2
+ },
+ "l234-4": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l235-1": {
+  "family": "money",
+  "level": 2
+ },
+ "l235-2": {
+  "family": "money",
+  "level": 2
+ },
+ "l235-3": {
+  "family": "money",
+  "level": 2
+ },
+ "l235-4": {
+  "family": "money",
+  "level": 2
+ },
+ "l236-1": {
+  "family": "upset",
+  "level": 2
+ },
+ "l236-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l236-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l236-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l237-1": {
+  "family": "talking",
+  "level": 1
+ },
+ "l237-2": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l237-3": {
+  "family": "truth-secrets",
+  "level": 3
+ },
+ "l237-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l238-1": {
+  "family": "upset",
+  "level": 1
+ },
+ "l238-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l238-3": {
+  "family": "praise",
+  "level": 2
+ },
+ "l238-4": {
+  "family": "talking",
+  "level": 1
+ },
+ "l239-1": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l239-2": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l239-3": {
+  "family": "conflict",
+  "level": 2
+ },
+ "l239-4": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l240-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "l240-2": {
+  "family": "winning-losing",
+  "level": 3
+ },
+ "l240-3": {
+  "family": "power",
+  "level": 1
+ },
+ "l240-4": {
+  "family": "joy",
+  "level": 2
+ },
+ "l241-1": {
+  "family": "talking",
+  "level": 2
+ },
+ "l241-2": {
+  "family": "talking",
+  "level": 1
+ },
+ "l241-3": {
+  "family": "upset",
+  "level": 1
+ },
+ "l241-4": {
+  "family": "health",
+  "level": 1
+ },
+ "l242-1": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l242-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l242-3": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l242-4": {
+  "family": "change",
+  "level": 2
+ },
+ "l243-1": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l243-2": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l243-3": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l243-4": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l244-1": {
+  "family": "health",
+  "level": 1
+ },
+ "l244-2": {
+  "family": "understanding",
+  "level": 1
+ },
+ "l244-3": {
+  "family": "health",
+  "level": 2
+ },
+ "l244-4": {
+  "family": "health",
+  "level": 2
+ },
+ "l245-1": {
+  "family": "work",
+  "level": 2
+ },
+ "l245-2": {
+  "family": "work",
+  "level": 2
+ },
+ "l245-3": {
+  "family": "timing",
+  "level": 1
+ },
+ "l245-4": {
+  "family": "trouble",
+  "level": 2
+ },
+ "l246-1": {
+  "family": "relationships",
+  "level": 3
+ },
+ "l246-2": {
+  "family": "health",
+  "level": 3
+ },
+ "l246-3": {
+  "family": "joy",
+  "level": 2
+ },
+ "l246-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "l247-1": {
+  "family": "work",
+  "level": 2
+ },
+ "l247-2": {
+  "family": "effort",
+  "level": 1
+ },
+ "l247-3": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l247-4": {
+  "family": "work",
+  "level": 3
+ },
+ "l248-1": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l248-2": {
+  "family": "understanding",
+  "level": 2
+ },
+ "l248-3": {
+  "family": "relationships",
+  "level": 1
+ },
+ "l248-4": {
+  "family": "truth-secrets",
+  "level": 2
+ },
+ "l249-1": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l249-2": {
+  "family": "winning-losing",
+  "level": 2
+ },
+ "l249-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l249-4": {
+  "family": "effort",
+  "level": 3
+ },
+ "moi-1": {
+  "family": "effort",
+  "level": 2
+ },
+ "moi-2": {
+  "family": "difficult-people",
+  "level": 1
+ },
+ "l4-1": {
+  "family": "difficult-people",
+  "level": 2
+ },
+ "l4-2": {
+  "family": "relationships",
+  "level": 2
+ },
+ "l4-3": {
+  "family": "effort",
+  "level": 1
+ },
+ "l4-4": {
+  "family": "winning-losing",
+  "level": 1
+ },
+ "l5-1": {
+  "family": "money",
+  "level": 2
+ },
+ "l5-2": {
+  "family": "upset",
+  "level": 2
+ },
+ "l5-3": {
+  "family": "money",
+  "level": 2
+ },
+ "l5-4": {
+  "family": "money",
+  "level": 2
+ },
+ "moi-3": {
+  "family": "change",
+  "level": 1
+ },
+ "moi-4": {
+  "family": "upset",
+  "level": 1
+ },
+ "moi-5": {
+  "family": "effort",
+  "level": 1
+ },
+ "moi-6": {
+  "family": "trouble",
+  "level": 1
+ },
+ "moi-7": {
+  "family": "money",
+  "level": 1
+ },
+ "moi-8": {
+  "family": "understanding",
+  "level": 1
+ },
+ "moi-9": {
+  "family": "effort",
+  "level": 1
+ },
+ "moi-10": {
+  "family": "risk",
+  "level": 1
+ }
+}

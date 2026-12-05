@@ -1,0 +1,120 @@
+{
+ "unit": 2,
+ "kind": "s1",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta cùng đọc một đoạn hội thoại ngắn giữa Hung và Chi để khám phá ngôi nhà của họ và vị trí của các đồ đạc trong phòng.",
+  "passage": {
+   "title": "My Strange House",
+   "text": [
+    "Hung and Chi are talking about their houses. Hung lives in a country house with his parents. 'Look at my new flat!' says Chi. 'It is small but beautiful.'",
+    "Hung asks, 'Where is your bedroom, Chi?' Chi answers, 'It is next to the kitchen. There is a big bed and a chest of drawers in the room.'",
+    "Hung laughs, 'My house is strange! There is a tiger picture on the wall. The sofa is between the window and the door. Let's visit my crazy house next weekend!'"
+   ]
+  },
+  "gist": "Hung và Chi đang nói chuyện về ngôi nhà của họ. Chi sống trong một căn hộ nhỏ, còn Hung sống trong một ngôi nhà ở vùng quê. Họ mô tả vị trí của các đồ đạc như giường, tủ và ghế sofa trong phòng.",
+  "words": [
+   {
+    "w": "crazy",
+    "vi": "kỳ lạ, điên rồ"
+   },
+   {
+    "w": "chest of drawers",
+    "vi": "tủ có ngăn kéo"
+   },
+   {
+    "w": "between",
+    "vi": "ở giữa (hai vật)"
+   },
+   {
+    "w": "next to",
+    "vi": "bên cạnh"
+   },
+   {
+    "w": "strange",
+    "vi": "kỳ lạ"
+   },
+   {
+    "w": "country house",
+    "vi": "nhà ở vùng quê"
+   }
+  ],
+  "speak": {
+   "task": "Hãy nói về phòng của bạn. Bạn có phòng ngủ không? Đồ đạc nào ở trong phòng và chúng nằm ở đâu?",
+   "useful": [
+    "Let me describe my room.",
+    "There is a ... in my room.",
+    "It is next to the ..."
+   ],
+   "model": "Let me describe my room. There is a bed and a desk in my room. The desk is next to the window. I like my room because it is nice and quiet."
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Where does Chi live?",
+    "options": [
+     "In a country house",
+     "In a flat",
+     "In a hotel",
+     "In a town house"
+    ],
+    "answer": 1,
+    "why": "Chi nói: 'Look at my new flat!' nên bạn ấy sống trong một căn hộ (flat)."
+   },
+   {
+    "type": "mcq",
+    "q": "What is between the window and the door in Hung's house?",
+    "options": [
+     "A sofa",
+     "A bed",
+     "A cupboard",
+     "A fridge"
+    ],
+    "answer": 0,
+    "why": "Hung nói: 'The sofa is between the window and the door.'"
+   },
+   {
+    "type": "tf",
+    "q": "Hung's house is in the city.",
+    "answer": false,
+    "why": "Hung nói: 'I live in a country house' (nhà ở vùng quê), không phải ở thành phố."
+   },
+   {
+    "type": "tf",
+    "q": "Chi's bedroom is next to the kitchen.",
+    "answer": true,
+    "why": "Chi trả lời: 'It is next to the kitchen' khi nói về phòng ngủ của mình."
+   },
+   {
+    "type": "fill",
+    "q": "The sofa is ____ the window and the door.",
+    "answers": [
+     "between"
+    ],
+    "why": "Đoạn văn nói rõ: 'The sofa is between the window and the door', nên từ cần điền là 'between'."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "crazy",
+      "kỳ lạ, điên rồ"
+     ],
+     [
+      "chest of drawers",
+      "tủ có ngăn kéo"
+     ],
+     [
+      "between",
+      "ở giữa"
+     ],
+     [
+      "strange",
+      "kỳ lạ"
+     ]
+    ],
+    "why": "Các từ này đều xuất hiện trong bài đọc và có nghĩa tương ứng như trên."
+   }
+  ]
+ },
+ "unresolved": []
+}

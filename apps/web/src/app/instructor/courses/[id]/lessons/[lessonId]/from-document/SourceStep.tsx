@@ -5,6 +5,8 @@ import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { LESSON_MAX_WORDS, type LessonTemplateKey } from "@feedbackme/shared-types";
 import { apiUrl } from "@/lib/apiUrl";
 import TemplatePicker from "./TemplatePicker";
+import { PlanLimitError, planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 const ERRORS: Record<string, string> = {
   file_too_large: "Tệp lớn hơn 10 MB. Hãy chia nhỏ tài liệu hoặc dán phần cần dùng.",
@@ -66,6 +68,8 @@ export default function SourceStep({
       const res = await fetch(apiUrl(`/api/lessons/${lessonId}/drafts`), { method: "POST", body: fd });
       if (!res.ok || !res.body) {
         const d = (await res.json().catch(() => ({}))) as { error?: string };
+        const limitMsg = planLimitMessage(d);
+        if (limitMsg) throw new PlanLimitError(limitMsg);
         throw new Error(d.error ?? `http_${res.status}`);
       }
       // Tệp Word/Markdown vào thẳng bài (không qua AI): trả một JSON thay vì luồng tiến độ.
@@ -101,7 +105,7 @@ export default function SourceStep({
       throw new Error("generate_failed");
     } catch (e) {
       const code = e instanceof Error ? e.message : String(e);
-      setError(ERRORS[code] ?? "AI chưa lập được dàn ý. Vui lòng thử lại sau ít phút.");
+      setError(e instanceof PlanLimitError ? e.message : (ERRORS[code] ?? "AI chưa lập được dàn ý. Vui lòng thử lại sau ít phút."));
       setStage(-1);
     }
   }
@@ -195,7 +199,7 @@ export default function SourceStep({
         </>
       )}
 
-      {error && <p className="banner-danger mt-4 text-sm">{error}</p>}
+      {error && <p className="banner-danger mt-4 text-sm"><PlanErrorText text={error} /></p>}
 
       <div className="mt-5 flex justify-end">
         <button type="button" onClick={submit} disabled={busy} className="btn-primary inline-flex items-center gap-2">

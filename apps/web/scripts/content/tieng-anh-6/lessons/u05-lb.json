@@ -1,0 +1,136 @@
+{
+ "unit": 5,
+ "kind": "lb",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta cùng ôn lại bài về 'Kỳ quan thiên nhiên của Việt Nam'. Bạn sẽ cùng Emma và Tuấn tham gia một chuyến đi thực tế và làm một dự án nhỏ về các quy tắc khi đi du lịch.",
+  "recap": [
+   "Từ vựng: Các từ chỉ kỳ quan tự nhiên (waterfall, mountain range, desert), đồ dùng du lịch (backpack, compass, suncream) và động từ (litter, join in).",
+   "Phát âm: Phân biệt âm /t/ (như trong boat, tent) và âm /d/ (như trong desert). Lưu ý: 'island' và 'wonder' không bắt đầu bằng âm /d/.",
+   "Ngữ pháp: Danh từ đếm được và không đếm được, dùng a/an, some/any, much/many.",
+   "Ngữ pháp: Động từ khuyết thiếu must (phải) và mustn't (không được) để nói về quy tắc.",
+   "Kỹ năng: Đọc hiểu về các kỳ quan và trả lời câu hỏi về nơi chốn bằng giới từ (in, on, under, next to).",
+   "Kỹ năng: Nói về sở thích và ngoại hình của người hướng dẫn du lịch."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which word is an uncountable noun in this unit?",
+    "options": [
+     "backpack",
+     "water",
+     "island",
+     "rock"
+    ],
+    "answer": 1,
+    "why": "Water là danh từ không đếm được, trong khi backpack, island, rock đều là danh từ đếm được."
+   },
+   {
+    "type": "mcq",
+    "q": "Choose the correct sentence using 'mustn't'.",
+    "options": [
+     "You mustn't litter in the national park.",
+     "You must litter in the national park.",
+     "You don't must litter in the national park.",
+     "You must nots litter in the national park."
+    ],
+    "answer": 0,
+    "why": "'Mustn't' dùng để nói về điều cấm kỵ, nghĩa là không được vứt rác bừa bãi."
+   },
+   {
+    "type": "tf",
+    "q": "The word 'desert' is pronounced with a /d/ sound at the beginning.",
+    "answer": true,
+    "why": "Đúng, từ 'desert' được phát âm bắt đầu bằng âm /d/."
+   },
+   {
+    "type": "fill",
+    "q": "There ____ a lot of water in the waterfall.",
+    "answers": [
+     "is"
+    ],
+    "why": "Water là danh từ không đếm được nên động từ to be phải chia là 'is'."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "natural wonder",
+      "kỳ quan thiên nhiên"
+     ],
+     [
+      "litter",
+      "vứt rác bừa bãi"
+     ],
+     [
+      "compass",
+      "la bàn"
+     ],
+     [
+      "suncream",
+      "kem chống nắng"
+     ],
+     [
+      "mountain range",
+      "dãy núi"
+     ],
+     [
+      "backpack",
+      "ba lô"
+     ]
+    ],
+    "why": "Đoán đúng từ vựng, âm thanh và ngữ pháp của bài học."
+   },
+   {
+    "type": "mcq",
+    "q": "Which item is a travel item?",
+    "options": [
+     "plaster",
+     "cooker",
+     "wardrobe",
+     "sink"
+    ],
+    "answer": 0,
+    "why": "Plaster (băng gạc) là đồ dùng du lịch, còn cooker, wardrobe, sink là đồ nội thất."
+   },
+   {
+    "type": "fill",
+    "q": "You ____ bring a backpack when you go hiking.",
+    "answers": [
+     "must",
+     "should"
+    ],
+    "why": "Cả 'must' (phải) và 'should' (nên) đều đúng về mặt ngữ pháp trong ngữ cảnh này, nhưng 'must' nhấn mạnh sự bắt buộc hơn."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the opposite of 'natural' in this unit?",
+    "options": [
+     "man-made",
+     "famous",
+     "beautiful",
+     "large"
+    ],
+    "answer": 0,
+    "why": "'Man-made' có nghĩa là nhân tạo, là từ trái nghĩa với 'natural' (tự nhiên)."
+   },
+   {
+    "type": "tf",
+    "q": "The word 'island' has a /d/ sound at the beginning.",
+    "answer": false,
+    "why": "Sai, vì chữ 'd' trong 'island' không được phát âm (silent letter), nên từ này bắt đầu bằng âm /aɪ/."
+   }
+  ],
+  "project": {
+   "title": "Dự án: Quy tắc cho kỳ quan của bạn",
+   "task": "Bạn hãy tạo một tấm áp phích nhỏ (poster) về một kỳ quan thiên nhiên mà bạn yêu thích (ví dụ: Vịnh Hạ Long hoặc Sa Pa). Trên áp phích, bạn cần viết 3 quy tắc (sử dụng must và mustn't) để bảo vệ nơi đó và liệt kê 3 món đồ cần mang theo khi đi du lịch.",
+   "steps": [
+    "Bước 1: Chọn một kỳ quan thiên nhiên ở Việt Nam và vẽ hoặc dán hình ảnh của nó lên giấy.",
+    "Bước 2: Viết 3 quy tắc sử dụng 'must' (phải) và 'mustn't' (không được) để bảo vệ môi trường.",
+    "Bước 3: Viết 3 món đồ du lịch cần thiết (travel items) bạn sẽ mang theo, sử dụng 'a lot of' hoặc 'some'.",
+    "Bước 4: Trang trí áp phích và giới thiệu về nó cho bạn bè trong lớp."
+   ],
+   "model": "This is Ha Long Bay. It is a natural wonder. You must not litter here. You must follow the rules. You must bring a backpack, a compass, and suncream. There are a lot of beautiful islands."
+  }
+ },
+ "unresolved": []
+}

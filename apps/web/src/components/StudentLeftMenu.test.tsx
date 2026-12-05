@@ -10,6 +10,7 @@ const hrefs = (flags: Parameters<typeof visibleStudentMenuGroups>[0]) => visible
 
 const COMMON = [
   "/me/enrollments",
+  "/me/on-tap",
   "/me/notes",
   "/me/skills",
   "/me/badges",
@@ -37,6 +38,12 @@ describe("visibleStudentMenuGroups", () => {
     const h = hrefs({ showSchedule: true, showGoals: true });
     expect(h.slice(0, 3)).toEqual(["/me/enrollments", "/me/lich-hoc", "/me/muc-tieu"]);
     expect(h).toHaveLength(COMMON.length + 2);
+  });
+
+  it("Ôn tập (câu làm sai theo lịch) luôn hiện, ngay sau Lịch học/Mục tiêu; số đếm do menuBadges", () => {
+    expect(hrefs({})).toContain("/me/on-tap");
+    const h = hrefs({ showSchedule: true, showGoals: true });
+    expect(h.indexOf("/me/on-tap")).toBe(3);
   });
 
   it("không có lớp lịch nhưng đang có mục tiêu: chỉ Mục tiêu, không Lịch học", () => {

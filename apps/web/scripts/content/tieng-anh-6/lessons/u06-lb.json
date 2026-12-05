@@ -1,0 +1,152 @@
+{
+ "unit": 6,
+ "kind": "lb",
+ "data": {
+  "intro": "Chào bạn! Trong bài học ôn tập này, Mai và Nam sẽ cùng bạn nhắc lại những từ vựng và quy tắc quan trọng về Tết. Chúng ta cũng sẽ thực hành đưa ra lời khuyên và hoàn thành một dự án nhỏ để chuẩn bị cho kỳ nghỉ.",
+  "recap": [
+   "Từ vựng: behave, celebrate, decorate, family gathering, lucky money, temple, fireworks, mochi, relative, wish.",
+   "Phát âm: Phân biệt âm /s/ (sun, sing) và /ʃ/ (shy, wish, fish).",
+   "Ngữ pháp: Dùng 'should / should not' để đưa ra lời khuyên cho trẻ em.",
+   "Ngữ pháp: Dùng 'some' trong câu khẳng định và 'any' trong câu phủ định hoặc nghi vấn.",
+   "Kỹ năng: Đọc hiểu đoạn văn ngắn và trả lời câu hỏi về phong tục Tết."
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "What should children do at a family gathering?",
+    "options": [
+     "run about the house",
+     "behave well",
+     "make a lot of noise",
+     "throw things"
+    ],
+    "answer": 1,
+    "why": "Chúng ta dùng 'should' để đưa ra lời khuyên tốt. Trẻ em nên cư xử tốt (behave well) trong buổi sum họp gia đình."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word has the /ʃ/ sound?",
+    "options": [
+     "sun",
+     "sing",
+     "wish",
+     "celebrate"
+    ],
+    "answer": 2,
+    "why": "Từ 'wish' chứa âm /ʃ/ (môi tròn, lưỡi lùi), trong khi các từ còn lại chứa âm /s/."
+   },
+   {
+    "type": "mcq",
+    "q": "We have ____ red envelopes for the lucky money.",
+    "options": [
+     "any",
+     "some",
+     "no",
+     "many"
+    ],
+    "answer": 1,
+    "why": "Câu khẳng định này cần từ 'some' để chỉ số lượng bao lì xì."
+   },
+   {
+    "type": "mcq",
+    "q": "Children ____ eat sweets all night.",
+    "options": [
+     "should",
+     "should not",
+     "can",
+     "must"
+    ],
+    "answer": 1,
+    "why": "Đây là lời khuyên không nên làm điều đó, nên dùng 'should not'."
+   },
+   {
+    "type": "fill",
+    "q": "We need ____ red envelopes for the lucky money.",
+    "answers": [
+     "some"
+    ],
+    "why": "Câu khẳng định này cần từ 'some' để chỉ số lượng bao lì xì."
+   },
+   {
+    "type": "fill",
+    "q": "Children ____ not break things.",
+    "answers": [
+     "should"
+    ],
+    "why": "Ta cần từ 'should' để tạo thành 'should not' (không nên) khi điền vào chỗ trống trước 'not'."
+   },
+   {
+    "type": "tf",
+    "q": "We use 'any' in positive sentences like 'We have any money'.",
+    "answer": false,
+    "why": "Sai. Trong câu khẳng định, chúng ta dùng 'some', còn 'any' dùng cho câu phủ định hoặc nghi vấn."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "decorate",
+      "trang hoàng"
+     ],
+     [
+      "behave",
+      "cư xử"
+     ],
+     [
+      "celebrate",
+      "kỷ niệm"
+     ],
+     [
+      "relative",
+      "họ hàng"
+     ],
+     [
+      "wish",
+      "ước"
+     ],
+     [
+      "fun",
+      "vui vẻ"
+     ]
+    ],
+    "why": "Bài tập này giúp bạn nhớ nghĩa của 6 từ vựng quan trọng trong bài về Tết."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence uses 'any' correctly?",
+    "options": [
+     "I have any money.",
+     "Do you have any money?",
+     "She has any friends.",
+     "We see any flowers."
+    ],
+    "answer": 1,
+    "why": "Câu hỏi nghi vấn 'Do you have...?' dùng 'any', các câu khẳng định khác dùng 'some'."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the correct advice for children on New Year's Eve?",
+    "options": [
+     "should stay up late",
+     "shouldn't break things",
+     "should run loudly",
+     "should throw coins"
+    ],
+    "answer": 1,
+    "why": "Trẻ em không nên làm hỏng đồ đạc (break things), đó là lời khuyên tốt."
+   }
+  ],
+  "project": {
+   "title": "Tết của tôi: Lời khuyên và Ước nguyện",
+   "task": "Bạn hãy tạo một tấm thiệp nhỏ hoặc một bài trình bày ngắn về cách chuẩn bị cho Tết. Hãy viết ra những điều bạn nên làm và những điều bạn không nên làm, cùng với những điều bạn mong muốn.",
+   "steps": [
+    "Bước 1: Vẽ một bức tranh về gia đình bạn đang sum họp hoặc trang trí nhà cửa.",
+    "Bước 2: Viết 3 câu khuyên bảo (sử dụng 'should' và 'should not') cho trẻ em trong ngày Tết.",
+    "Bước 3: Viết 2 câu ước nguyện (sử dụng 'wish' hoặc 'make a wish') cho năm mới.",
+    "Bước 4: Trình bày trước lớp hoặc chia sẻ với bạn bè của bạn."
+   ],
+   "model": "We should decorate the house with peach flowers. Children should not break things. I wish for good luck. I want to have fun with my family."
+  }
+ },
+ "unresolved": []
+}

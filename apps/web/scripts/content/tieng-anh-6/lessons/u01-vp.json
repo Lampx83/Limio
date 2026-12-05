@@ -1,0 +1,279 @@
+{
+ "unit": 1,
+ "kind": "vp",
+ "data": {
+  "intro": "Chào bạn! Hôm nay chúng ta sẽ cùng Phong và Thu khám phá ngôi trường mới của họ. Bài học này giúp bạn làm quen với từ vựng về trường học, học cách phát âm hai âm /ɑː/ và /ʌ/, và ôn lại thì hiện tại đơn.",
+  "examples": [
+   {
+    "w": "activity",
+    "ex": [
+     "My favourite school activity is playing football.",
+     "Hoạt động trường học yêu thích của tôi là chơi bóng đá."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "art",
+    "ex": [
+     "We have art lesson on Monday.",
+     "Chúng tôi có tiết học Mỹ thuật vào thứ Hai."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "boarding school",
+    "ex": [
+     "My friend lives in a boarding school.",
+     "Bạn của tôi sống ở một trường nội trú."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "calculator",
+    "ex": [
+     "I use a calculator for maths.",
+     "Tôi dùng máy tính bỏ túi cho môn Toán."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "classmate",
+    "ex": [
+     "This is my new classmate.",
+     "Đây là bạn cùng lớp mới của tôi."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "compass",
+    "ex": [
+     "I need a compass for drawing circles.",
+     "Tôi cần com-pa để vẽ hình tròn."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "favourite",
+    "ex": [
+     "My favourite subject is science.",
+     "Môn học yêu thích của tôi là Khoa học."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "help",
+    "ex": [
+     "Can you help me with my homework?",
+     "Bạn có thể giúp tôi làm bài tập về nhà không?"
+    ],
+    "tip": ""
+   },
+   {
+    "w": "international",
+    "ex": [
+     "This is an international school.",
+     "Đây là một trường quốc tế."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "interview",
+    "ex": [
+     "The teacher does an interview with new students.",
+     "Giáo viên phỏng vấn học sinh mới."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "knock",
+    "ex": [
+     "Please knock on the door before you enter.",
+     "Làm ơn hãy gõ cửa trước khi vào."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "remember",
+    "ex": [
+     "I remember my new school.",
+     "Tôi nhớ ngôi trường mới của mình."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "share",
+    "ex": [
+     "We share our pencils in class.",
+     "Chúng tôi chia sẻ bút chì của mình trong lớp."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "smart",
+    "ex": [
+     "You look smart in your uniform.",
+     "Bạn trông bảnh bao trong bộ đồng phục."
+    ],
+    "tip": "Ở đây 'smart' nghĩa là gọn gàng, bảnh bao, không phải thông minh."
+   },
+   {
+    "w": "swimming pool",
+    "ex": [
+     "The school has a swimming pool.",
+     "Trường học có một bể bơi."
+    ],
+    "tip": ""
+   }
+  ],
+  "pron": {
+   "explain": "Âm /ɑː/ là âm dài, miệng mở rộng và kéo dài, giống như khi bạn nói 'a' trong từ 'art' hay 'class'. Âm /ʌ/ là âm ngắn, miệng hơi mở, lưỡi ở vị trí trung tâm, giống như trong từ 'lunch' hay 'study'. Hãy cố gắng phân biệt độ dài và vị trí miệng khi phát âm hai âm này.",
+   "a": [
+    "art",
+    "smart",
+    "class",
+    "classmate",
+    "international",
+    "favourite"
+   ],
+   "b": [
+    "lunch",
+    "study",
+    "subject",
+    "compass",
+    "remember",
+    "help"
+   ],
+   "tips": [
+    "Với /ɑː/, hãy mở miệng rộng hơn.",
+    "Với /ʌ/, hãy nói ngắn và nhanh hơn.",
+    "Đừng kéo dài âm /ʌ/ quá lâu."
+   ],
+   "twister": [
+    "My smart classmate studies art and lunch.",
+    "Bạn cùng lớp bảnh bao của tôi học Mỹ thuật và ăn bữa trưa."
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which word has the /ɑː/ sound?",
+    "options": [
+     "lunch",
+     "art",
+     "study",
+     "help"
+    ],
+    "answer": 1,
+    "why": "Từ 'art' chứa âm /ɑː/, các từ còn lại chứa âm /ʌ/."
+   },
+   {
+    "type": "mcq",
+    "q": "What do you use to draw circles in maths?",
+    "options": [
+     "calculator",
+     "compass",
+     "ruler",
+     "rubber"
+    ],
+    "answer": 1,
+    "why": "Compass là com-pa dùng để vẽ hình tròn trong môn Toán."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "options": [
+     "She look smart in her uniform.",
+     "She looks smart in her uniform.",
+     "She looking smart in her uniform.",
+     "She look smarts in her uniform."
+    ],
+    "answer": 1,
+    "why": "Với chủ ngữ 'She' (he/she/it), động từ phải thêm 's' hoặc 'es' trong thì hiện tại đơn."
+   },
+   {
+    "type": "mcq",
+    "q": "Choose the word with the /ʌ/ sound.",
+    "options": [
+     "class",
+     "art",
+     "lunch",
+     "smart"
+    ],
+    "answer": 2,
+    "why": "Từ 'lunch' có âm /ʌ/, các từ còn lại có âm /ɑː/."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the opposite of 'favourite'?",
+    "options": [
+     "best",
+     "least liked",
+     "good",
+     "nice"
+    ],
+    "answer": 1,
+    "why": "'Favourite' nghĩa là yêu thích nhất, từ trái nghĩa là 'least liked' (không thích nhất)."
+   },
+   {
+    "type": "tf",
+    "q": "We use a calculator for art class.",
+    "answer": false,
+    "why": "Chúng ta dùng máy tính bỏ túi cho môn Toán, không phải cho môn Mỹ thuật."
+   },
+   {
+    "type": "tf",
+    "q": "Phong and Thu are new students at the school.",
+    "answer": true,
+    "why": "Đúng, Phong và Thu là học sinh mới trong bài học này."
+   },
+   {
+    "type": "fill",
+    "q": "I need a ____ to draw circles in maths class.",
+    "answers": [
+     "compass"
+    ],
+    "why": "Compass là dụng cụ dùng để vẽ hình tròn trong môn Toán."
+   },
+   {
+    "type": "fill",
+    "q": "My friend ____ in a boarding school.",
+    "answers": [
+     "lives"
+    ],
+    "why": "Chủ ngữ 'My friend' là số ít, nên động từ 'live' thêm 's' thành 'lives'."
+   },
+   {
+    "type": "fill",
+    "q": "Please ____ on the door before you come in.",
+    "answers": [
+     "knock"
+    ],
+    "why": "Câu mệnh lệnh dùng động từ nguyên mẫu, 'knock' nghĩa là gõ cửa."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "favourite",
+      "yêu thích nhất"
+     ],
+     [
+      "smart",
+      "bảnh bao, gọn gàng"
+     ],
+     [
+      "boarding school",
+      "trường nội trú"
+     ],
+     [
+      "compass",
+      "com-pa vẽ hình"
+     ]
+    ],
+    "why": "Các từ vựng này được dịch đúng theo nghĩa trong bài học về trường học."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "bỏ 1 câu quiz có từ ngoài sách"
+}

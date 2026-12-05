@@ -127,6 +127,8 @@ describe("checkUsageQuota — ai_oral.monthly_attempts", () => {
     await oralAttemptsFor(teacher, 2);
     const r = await checkUsageQuota({ userId: teacher }, "ai_oral.monthly_attempts");
     expect(r).toEqual({ allowed: false, limit: 2, used: 2, source: "individual", planKey: "free" });
+    // checkUsageQuota chỉ đọc: hết hạn mức cũng không ghi sự kiện.
+    expect(await limitEvents(teacher)).toHaveLength(0);
   });
 
   it("gói cá nhân hết nhưng quỹ tổ chức còn ⇒ được, nguồn tổ chức", async () => {
@@ -224,7 +226,10 @@ describe("checkUsageQuota — ai_oral.monthly_attempts", () => {
     const teacher = await makeTeacher();
     await subscribe("trial_individual", { userId: teacher });
     await oralAttemptsFor(teacher, 31);
-    const r = await checkUsageQuota({ userId: teacher }, "ai_oral.monthly_attempts");
+    const peek = await checkUsageQuota({ userId: teacher }, "ai_oral.monthly_attempts");
+    expect(peek.allowed).toBe(true);
+    expect(await limitEvents(teacher)).toHaveLength(0);
+    const r = await assertUsageQuota({ userId: teacher }, "ai_oral.monthly_attempts");
     expect(r).toMatchObject({ allowed: true, source: "individual", planKey: "trial_individual" });
     let ev = await limitEvents(teacher);
     expect(ev).toHaveLength(1);
@@ -237,7 +242,7 @@ describe("checkUsageQuota — ai_oral.monthly_attempts", () => {
       source: "individual",
     });
     expect(ev[0]!.eventKey).toBe(`plan.limit.reached:${teacher}:ai_oral.monthly_attempts:${vnDayKey(new Date())}`);
-    await checkUsageQuota({ userId: teacher }, "ai_oral.monthly_attempts");
+    await assertUsageQuota({ userId: teacher }, "ai_oral.monthly_attempts");
     ev = await limitEvents(teacher);
     expect(ev).toHaveLength(1);
   });
@@ -246,7 +251,7 @@ describe("checkUsageQuota — ai_oral.monthly_attempts", () => {
     const teacher = await makeTeacher();
     await subscribe("trial_individual", { userId: teacher });
     await oralAttemptsFor(teacher, 10);
-    const r = await checkUsageQuota({ userId: teacher }, "ai_oral.monthly_attempts");
+    const r = await assertUsageQuota({ userId: teacher }, "ai_oral.monthly_attempts");
     expect(r.allowed).toBe(true);
     expect(await limitEvents(teacher)).toHaveLength(0);
   });
@@ -332,6 +337,39 @@ describe("checkUsageQuota — storage.mb", () => {
   });
 });
 
+describe("checkUsageQuota — nguồn tổ chức chỉ đếm khi cá nhân không đủ", () => {
+  it("cá nhân còn chỗ ⇒ nguồn cá nhân, không chạy truy vấn đếm tổ chức", async () => {
+    const org = await makeOrg("khoa");
+    const teacher = await makeTeacher();
+    await joinOrg(teacher, org.id);
+    await subscribe("org_khoa", { organizationId: org.id });
+    await addFile(teacher, "lesson_video", 10n);
+
+    // Đếm dung lượng tổ chức đi qua $queryRaw (nối StoredFile–User); cá nhân thì không.
+    let rawCalls = 0;
+    const spy = new Proxy(prisma, {
+      get(target, prop, receiver) {
+        if (prop === "$queryRaw") {
+          return (...args: unknown[]) => {
+            rawCalls += 1;
+            return (target.$queryRaw as (...a: unknown[]) => unknown)(...args);
+          };
+        }
+        return Reflect.get(target, prop, receiver);
+      },
+    }) as typeof prisma;
+
+    const r = await checkUsageQuota({ userId: teacher }, "storage.mb", { increment: 1, db: spy });
+    expect(r).toMatchObject({ allowed: true, used: 10, limit: 2048, source: "individual", planKey: "free" });
+    expect(rawCalls).toBe(0);
+
+    // Cá nhân không đủ ⇒ mới đếm tổ chức.
+    const r2 = await checkUsageQuota({ userId: teacher }, "storage.mb", { increment: 4096, db: spy });
+    expect(r2).toMatchObject({ allowed: true, source: "organization", used: 10 });
+    expect(rawCalls).toBe(1);
+  });
+});
+
 describe("checkUsageQuota — org.max_instructors", () => {
   it("org_khoa (30) đã có 30 giảng viên ⇒ từ chối thêm", async () => {
     const org = await makeOrg("khoa");
@@ -360,9 +398,13 @@ describe("checkUsageQuota — org.max_instructors", () => {
       planKey: "org_khoa",
       organizationName: "khoa",
     });
+    expect(await limitEvents(actor)).toHaveLength(0);
+    await expect(
+      assertUsageQuota({ organizationId: org.id, userId: actor }, "org.max_instructors"),
+    ).rejects.toBeInstanceOf(PlanLimitError);
     const ev = await limitEvents(actor);
     expect(ev).toHaveLength(1);
-    expect(ev[0]!.payload).toMatchObject({ metric: "org.max_instructors", enforced: true });
+    expect(ev[0]!.payload).toMatchObject({ metric: "org.max_instructors", enforced: true, limit: 30, used: 30 });
   });
 
   it("tổ chức không gói ⇒ không giới hạn", async () => {

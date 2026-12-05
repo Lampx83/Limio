@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { assertCanEditExam, CourseAuthzError, getOralSessionInfo } from "@feedbackme/core-lms";
+import { assertCanEditExam, checkUsageQuota, CourseAuthzError, getOralSessionInfo } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import ExamMetaForm from "../ExamMetaForm";
 import PublishBar from "./PublishBar";
@@ -13,6 +13,9 @@ import MockExamPanel from "./MockExamPanel";
 import OralMaterialsPanel from "./OralMaterialsPanel";
 import ExamTabs, { parseExamTab } from "./ExamTabs";
 import CreatedBanner from "./CreatedBanner";
+import PlanLimitNotice from "@/components/ui/PlanLimitNotice";
+import { ORAL_OWNER_NO_TOKENS_TEACHER_TEXT } from "@/lib/planLimit";
+import { oralOwnerHasTokenBudget } from "@/lib/oralOwnerTokenBudget";
 
 export const dynamic = "force-dynamic";
 
@@ -96,6 +99,28 @@ export default async function EditExamPage({
     exam.kind === "oral"
       ? await getOralSessionInfo(exam.id)
       : { open: false, joinCode: null, durationOverrideMin: null };
+
+  // Hạn mức lượt vấn đáp AI tháng này của chủ chi phí (chỉ đọc, không ghi sự kiện).
+  let oralQuota: Awaited<ReturnType<typeof checkUsageQuota>> | null = null;
+  let oralOwnerOutOfTokens = false;
+  if (exam.kind === "oral") {
+    const costOwner =
+      exam.createdById ??
+      (exam.courseId
+        ? (
+            await prisma.courseInstructor.findFirst({
+              where: { courseId: exam.courseId, role: "owner" },
+              orderBy: { createdAt: "asc" },
+              select: { userId: true },
+            })
+          )?.userId
+        : null);
+    if (costOwner) {
+      oralQuota = await checkUsageQuota({ userId: costOwner }, "ai_oral.monthly_attempts", { increment: 1 });
+      // Token của lượt vấn đáp trừ vào ví chủ chi phí; hết ví thì học viên không bắt đầu được lượt mới.
+      oralOwnerOutOfTokens = !(await oralOwnerHasTokenBudget(costOwner));
+    }
+  }
 
   const hasContent =
     exam.kind === "oral"
@@ -296,6 +321,23 @@ export default async function EditExamPage({
               Mở buổi để học viên đã ghi danh tự vào thi, và phát mã tham gia
               cho học viên khác (lớp mời ngoài, chưa ghi danh).
             </p>
+            {oralQuota && !oralQuota.allowed && (
+              <PlanLimitNotice
+                details={{ ...oralQuota, key: "ai_oral.monthly_attempts" }}
+                className="mb-4"
+              />
+            )}
+            {oralOwnerOutOfTokens && (
+              <p className="banner-warning mb-4 text-sm" role="status">
+                {ORAL_OWNER_NO_TOKENS_TEACHER_TEXT}
+              </p>
+            )}
+            {oralQuota && oralQuota.allowed && oralQuota.limit != null && oralQuota.used >= 0.8 * oralQuota.limit && (
+              <p className="banner-info mb-4 text-sm" role="status">
+                Thầy/cô đã dùng {new Intl.NumberFormat("vi-VN").format(oralQuota.used)}/
+                {new Intl.NumberFormat("vi-VN").format(oralQuota.limit)} lượt vấn đáp AI của gói tháng này.
+              </p>
+            )}
             <OralSessionControl
               examId={exam.id}
               examStatus={exam.status}

@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { requireFeature } from "@/lib/session";
@@ -42,6 +43,8 @@ export async function POST(req: Request) {
   }
 
   const now = new Date();
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const filename = `${userId}-logo-${now.getTime()}-${randomBytes(8).toString("hex")}.${ext}`;
   const key = liveSlideImageKey(now, filename);
   await storageFor(key).put(key.key, Buffer.from(await file.arrayBuffer()), file.type);

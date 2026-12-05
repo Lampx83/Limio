@@ -1,0 +1,287 @@
+{
+ "unit": 3,
+ "kind": "vp",
+ "data": {
+  "intro": "Chào bạn! Trong bài học này, chúng ta sẽ cùng Linh và Long nói về ngoại hình và tính cách của bạn bè, đồng thời luyện phát âm hai âm /b/ và /p/ rất thú vị. Hãy cùng xem hai bạn đang làm gì trong câu lạc bộ Tiếng Anh nhé!",
+  "examples": [
+   {
+    "w": "active",
+    "ex": [
+     "Linh is very active and plays football every day.",
+     "Linh rất năng động và chơi bóng đá mỗi ngày."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "appearance",
+    "ex": [
+     "What is your friend's appearance like?",
+     "Bạn của bạn trông như thế nào?"
+    ],
+    "tip": ""
+   },
+   {
+    "w": "careful",
+    "ex": [
+     "Long is careful when he draws a picture.",
+     "Long rất cẩn thận khi anh ấy vẽ một bức tranh."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "caring",
+    "ex": [
+     "She is a caring friend who helps others.",
+     "Cô ấy là một người bạn chu đáo biết giúp đỡ người khác."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "cheek",
+    "ex": [
+     "Her cheek is red.",
+     "Má của cô ấy đỏ."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "clever",
+    "ex": [
+     "Long is clever and learns things quickly.",
+     "Long rất thông minh và học những điều mới nhanh chóng."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "confident",
+    "ex": [
+     "Linh is confident when she speaks English.",
+     "Linh rất tự tin khi cô ấy nói tiếng Anh."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "creative",
+    "ex": [
+     "She is creative and makes new ideas for the camp.",
+     "Cô ấy sáng tạo và tạo ra những ý tưởng mới cho trại hè."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "friendly",
+    "ex": [
+     "The kids are friendly at the summer camp.",
+     "Các bạn nhỏ đều thân thiện ở trại hè."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "funny",
+    "ex": [
+     "Long tells a funny story to make us laugh.",
+     "Long kể một câu chuyện hài hước để khiến chúng tôi cười."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "hard-working",
+    "ex": [
+     "Linh is hard-working and does her homework first.",
+     "Linh rất chăm chỉ và làm bài tập về nhà trước."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "kind",
+    "ex": [
+     "He is kind and shares his biscuit with me.",
+     "Anh ấy tốt bụng và chia sẻ chiếc bánh quy của mình với tôi."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "loving",
+    "ex": [
+     "She is a loving person who cares about her family.",
+     "Cô ấy là một người giàu tình thương và quan tâm đến gia đình mình."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "personality",
+    "ex": [
+     "What is your best friend's personality like?",
+     "Tính cách của bạn thân nhất của bạn là như thế nào?"
+    ],
+    "tip": ""
+   },
+   {
+    "w": "shoulder",
+    "ex": [
+     "He puts his hand on my shoulder.",
+     "Anh ấy đặt tay lên vai tôi."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "shy",
+    "ex": [
+     "Linh is a little shy when she meets new people.",
+     "Linh hơi nhút nhát khi cô ấy gặp người mới."
+    ],
+    "tip": ""
+   },
+   {
+    "w": "slim",
+    "ex": [
+     "She is slim and tall.",
+     "Cô ấy mảnh mai và cao."
+    ],
+    "tip": ""
+   }
+  ],
+  "pron": {
+   "explain": "Âm /b/ và /p/ đều là âm môi, nhưng khác nhau ở độ bật hơi. Khi phát âm /b/, bạn chỉ cần đóng môi rồi mở ra nhẹ nhàng, không có luồng khí mạnh (như trong từ 'big', 'boy'). Khi phát âm /p/, bạn cũng đóng môi rồi mở ra, nhưng phải bật một luồng khí mạnh ra ngoài (như trong từ 'pen', 'camp'). Hãy đặt tay trước miệng để cảm nhận luồng khí khi nói /p/.",
+   "a": [
+    "big",
+    "boy",
+    "club",
+    "bed",
+    "blue",
+    "friend"
+   ],
+   "b": [
+    "pen",
+    "play",
+    "camp",
+    "picture",
+    "pig",
+    "pie"
+   ],
+   "tips": [
+    "Đặt tay trước miệng: nếu thấy hơi thổi mạnh thì là /p/, nếu không thấy hơi thì là /b/.",
+    "Âm /b/ giống như tiếng 'b' trong từ 'bé', còn /p/ giống như tiếng 'p' trong từ 'pít' (phát âm nhanh).",
+    "Luyện tập bằng cách đọc to từ 'big' và 'pig' nhiều lần để phân biệt."
+   ],
+   "twister": [
+    "Big blue pigs play in the camp.",
+    "Những chú lợn xanh to lớn chơi trong trại."
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "Which word has the /b/ sound?",
+    "options": [
+     "pen",
+     "pig",
+     "boy",
+     "pie"
+    ],
+    "answer": 2,
+    "why": "Từ 'boy' bắt đầu bằng âm /b/ không bật hơi, các từ còn lại bắt đầu bằng /p/."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word has the /p/ sound?",
+    "options": [
+     "big",
+     "pen",
+     "boy",
+     "club"
+    ],
+    "answer": 1,
+    "why": "Từ 'pen' bắt đầu bằng âm /p/ bật hơi, các từ còn lại bắt đầu bằng /b/."
+   },
+   {
+    "type": "fill",
+    "q": "Linh is very ____ and plays football every day.",
+    "answers": [
+     "active"
+    ],
+    "why": "Dựa vào ngữ cảnh 'chơi bóng đá mỗi ngày', từ 'active' (năng động) là phù hợp nhất."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the sound in the word 'club'?",
+    "options": [
+     "/p/",
+     "/b/",
+     "/t/",
+     "/d/"
+    ],
+    "answer": 1,
+    "why": "Từ 'club' bắt đầu bằng âm /b/ không bật hơi."
+   },
+   {
+    "type": "fill",
+    "q": "Long is ____ when he draws a picture.",
+    "answers": [
+     "careful"
+    ],
+    "why": "Trong ngữ cảnh vẽ tranh, từ 'careful' (cẩn thận) mô tả tính cách phù hợp."
+   },
+   {
+    "type": "mcq",
+    "q": "Which word is different from the others?",
+    "options": [
+     "pen",
+     "pig",
+     "boy",
+     "pie"
+    ],
+    "answer": 2,
+    "why": "Từ 'boy' bắt đầu bằng âm /b/, còn các từ còn lại bắt đầu bằng âm /p/."
+   },
+   {
+    "type": "fill",
+    "q": "She is a ____ person who cares about her family.",
+    "answers": [
+     "loving"
+    ],
+    "why": "Hành động 'quan tâm đến gia đình' phù hợp với tính cách 'loving' (giàu tình thương)."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "funny",
+      "hài hước"
+     ],
+     [
+      "slim",
+      "mảnh mai"
+     ],
+     [
+      "clever",
+      "thông minh"
+     ],
+     [
+      "shy",
+      "nhút nhát"
+     ]
+    ],
+    "why": "Các từ vựng này mô tả tính cách và ngoại hình, cần ghép đúng nghĩa tiếng Việt."
+   },
+   {
+    "type": "fill",
+    "q": "My friend is very ____ and always helps others.",
+    "answers": [
+     "caring"
+    ],
+    "why": "Hành động 'luôn giúp đỡ người khác' phù hợp với tính cách 'caring' (chu đáo, biết quan tâm)."
+   },
+   {
+    "type": "fill",
+    "q": "He is very ____ and shares his biscuit with me.",
+    "answers": [
+     "kind"
+    ],
+    "why": "Hành động 'chia sẻ bánh quy' là biểu hiện của sự 'kind' (tốt bụng)."
+   }
+  ]
+ },
+ "unresolved": [],
+ "note": "vá ví dụ cheek"
+}

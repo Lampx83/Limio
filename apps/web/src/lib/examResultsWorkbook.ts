@@ -334,3 +334,138 @@ export function contentDisposition(name: string): string {
     .replace(/[^\x20-\x7e]/g, "_");
   return `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(name)}`;
 }
+
+// ─── Bảng điểm vấn đáp ───────────────────────────────────────────────────────────────────────────────────
+// Cùng khuôn với "Bảng điểm" của đề thi (khối tiêu đề, hàng tiêu đề cột ở hàng 5, STT, MSSV dạng chữ, "Điểm thang 10",
+// ô trạng thái tô màu, đóng băng khung, bộ lọc) để giáo viên đọc hai loại file như một.
+
+export interface OralScoresRow {
+  displayName: string;
+  /** Mã sinh viên do chính sinh viên khai (không xác thực); trống khi chưa khai. */
+  mssv: string | null;
+  email: string | null;
+  /** Ca thi / lịch thi của lượt (tên, rơi về mã); trống khi lượt không gắn ca. */
+  sessionTitle: string | null;
+  /** Lớp học của sinh viên trong khoá (để phân biệt các lớp thi chung một mã); trống khi không có lớp riêng. */
+  className: string | null;
+  /** Số lần rời tab trong lúc thi (sự kiện tab_blur), đếm như file đề thi. */
+  tabSwitchCount: number;
+  /** Số thứ tự lượt của sinh viên này (chỉ có nghĩa khi đề có người thi nhiều lượt). */
+  attemptNo: number;
+  /** Lượt được tính điểm của sinh viên (điểm cao nhất). */
+  counted: boolean;
+  graded: boolean;
+  /** Điểm giảng viên chốt, 0–100. Chưa chốt thì null, KHÔNG thay bằng điểm AI. */
+  score: number | null;
+  aiScore: number | null;
+  reviewLabel: string;
+  submittedAt: Date | null;
+  gradedAt: Date | null;
+  aiSummary: string;
+  instructorNotes: string;
+}
+
+export interface OralScoresWorkbookInput {
+  examTitle: string;
+  exportedAt: Date;
+  /** Có người thi nhiều lượt thì thêm cột "Lượt" và "Tính điểm". */
+  showAttempts: boolean;
+  /** Thang điểm của vấn đáp (100). */
+  totalPoints: number;
+  rows: OralScoresRow[];
+}
+
+const ORAL_STATUS_FILL: Record<string, string> = {
+  "Đã chấm": "FFDCFCE7",
+  "Chờ chấm": "FFFEF3C7",
+};
+
+export function buildOralScoresWorkbook(input: OralScoresWorkbookInput): Promise<Buffer> {
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "FeedBackMe";
+  wb.created = input.exportedAt;
+
+  const ws = wb.addWorksheet("Tổng hợp");
+  const cols = ["STT", "Họ tên", "MSSV", "Email", "Lớp học", "Ca thi"];
+  const widths = [6, 28, 14, 30, 20, 24];
+  if (input.showAttempts) {
+    cols.push("Lượt", "Tính điểm");
+    widths.push(9, 14);
+  }
+  const statusCol = cols.length + 1;
+  cols.push("Trạng thái", "Điểm", "Điểm thang 10", "Điểm AI đề xuất", "Trạng thái duyệt", "Nộp lúc", "Chấm lúc", "Số lần chuyển tab");
+  widths.push(14, 9, 12, 14, 20, 18, 18, 12);
+
+  const graded = input.rows.filter((r) => r.graded).length;
+  ws.getCell("A1").value = `Bảng điểm vấn đáp: ${input.examTitle}`;
+  ws.getCell("A1").font = { bold: true, size: 14 };
+  ws.getCell("A2").value =
+    `Tổng điểm: ${input.totalPoints} · Điểm thang 10 = điểm ÷ ${input.totalPoints} × 10, làm tròn 1 chữ số · ` +
+    `Điểm là điểm giảng viên đã chốt; điểm AI chỉ là đề xuất`;
+  ws.getCell("A3").value =
+    `Xuất lúc ${formatDateTime(input.exportedAt)} · ${input.rows.length} lượt · ${graded} đã chấm · ` +
+    `${input.rows.length - graded} chờ chấm`;
+  ws.getCell("A3").font = MUTED_FONT;
+
+  const headerRow = 5;
+  const header = ws.getRow(headerRow);
+  header.values = cols;
+  header.font = { bold: true };
+  header.fill = HEADER_FILL;
+  header.alignment = { vertical: "middle", wrapText: true };
+  ws.columns = widths.map((width) => ({ width }));
+
+  input.rows.forEach((r, i) => {
+    const label = r.graded ? "Đã chấm" : "Chờ chấm";
+    const excelRow = ws.addRow([
+      i + 1,
+      r.displayName,
+      r.mssv ?? "",
+      r.email ?? "",
+      r.className ?? "",
+      r.sessionTitle ?? "",
+      ...(input.showAttempts ? [r.attemptNo, r.counted ? "✓ (cao nhất)" : ""] : []),
+      label,
+      r.score ?? "",
+      r.score != null ? Math.round((r.score / input.totalPoints) * 100) / 10 : "",
+      r.aiScore ?? "",
+      r.reviewLabel,
+      r.submittedAt ? formatDateTime(r.submittedAt) : "",
+      r.gradedAt ? formatDateTime(r.gradedAt) : "",
+      r.tabSwitchCount,
+    ]);
+    // MSSV giữ dạng chữ: Excel không được tự bỏ số 0 đầu.
+    excelRow.getCell(3).numFmt = "@";
+    excelRow.getCell(statusCol + 2).numFmt = "0.0";
+    const fill = ORAL_STATUS_FILL[label];
+    if (fill) excelRow.getCell(statusCol).fill = { type: "pattern", pattern: "solid", fgColor: { argb: fill } };
+  });
+
+  ws.views = [{ state: "frozen", ySplit: headerRow, xSplit: 2 }];
+  if (input.rows.length > 0) {
+    ws.autoFilter = {
+      from: { row: headerRow, column: 1 },
+      to: { row: headerRow + input.rows.length, column: cols.length },
+    };
+  }
+
+  // Sheet 2 thay cho "Theo câu" của đề thi: vấn đáp không có câu cố định, nên ghi nhận xét theo từng lượt, cùng thứ tự người.
+  const notes = wb.addWorksheet("Nhận xét");
+  const noteCols = ["STT", "Họ tên", "Điểm", "Điểm AI đề xuất", "Nhận xét AI", "Nhận xét của giảng viên"];
+  notes.columns = [6, 28, 9, 14, 60, 60].map((width) => ({ width }));
+  const noteHeader = notes.getRow(1);
+  noteHeader.values = noteCols;
+  noteHeader.font = { bold: true };
+  noteHeader.fill = HEADER_FILL;
+  noteHeader.alignment = { vertical: "middle", wrapText: true, horizontal: "center" };
+  noteHeader.height = 32;
+  input.rows.forEach((r, i) => {
+    const row = notes.addRow([i + 1, r.displayName, r.score ?? "", r.aiScore ?? "", r.aiSummary, r.instructorNotes]);
+    row.alignment = { vertical: "top", wrapText: true };
+    row.getCell(3).alignment = { horizontal: "center", vertical: "top" };
+    row.getCell(4).alignment = { horizontal: "center", vertical: "top" };
+  });
+  notes.views = [{ state: "frozen", ySplit: 1, xSplit: 2 }];
+
+  return wb.xlsx.writeBuffer().then((b) => Buffer.from(b));
+}

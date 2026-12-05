@@ -14,6 +14,7 @@
  * Bài còn câu chờ chấm tay vẫn chưa có điểm % (null) — quy tắc cũ, không đổi.
  */
 
+import { cleanScore } from "./score-round";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { z } from "zod";
@@ -91,7 +92,7 @@ export function buildScoringPlan(
   return {
     weighted: reason === null,
     reason,
-    totalPoints: questions.reduce((sum, q) => sum + q.points, 0),
+    totalPoints: cleanScore(questions.reduce((sum, q) => sum + q.points, 0)),
     weightSum,
     orphanQuestionCount,
     sections: outSections,

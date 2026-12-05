@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Download, FileText, Sparkles, Upload as UploadIcon } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
+import { planLimitMessage } from "@/lib/planLimit";
+import PlanErrorText from "@/components/ui/PlanErrorText";
 
 interface Props {
   examId: string;
@@ -317,11 +319,12 @@ export default function ImportQuestionsModal({ examId, open, mode, onClose }: Pr
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       setError(
-        mode === "word"
+        planLimitMessage(data) ??
+          (mode === "word"
           ? humanizeWordError(typeof data?.error === "string" ? data.error : undefined)
           : typeof data?.error === "string"
             ? data.error
-            : "confirm_failed",
+            : "confirm_failed"),
       );
       return;
     }
@@ -400,7 +403,7 @@ export default function ImportQuestionsModal({ examId, open, mode, onClose }: Pr
           )}
           {error && (
             <div className="mt-3 rounded border border-red-300 bg-red-50 p-2 text-sm text-red-800">
-              {error}
+              <PlanErrorText text={error} />
             </div>
           )}
         </div>

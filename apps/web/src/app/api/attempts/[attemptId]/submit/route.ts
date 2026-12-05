@@ -11,6 +11,7 @@ import {
   getMasterySnapshotForAttempt,
   getAverageMasteryForQuiz,
   recordMisconceptionsFromAttempt,
+  syncQuestionReviewQueue,
   updateLearnerStateFromAttempt,
 } from "@feedbackme/core-feedback";
 import { requireUserId } from "@/lib/session";
@@ -32,6 +33,10 @@ export async function POST(
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
     const result = await submitAttempt(userId, params.attemptId);
+
+    // Ôn lại câu sai: đưa câu vừa làm sai vào hàng đợi để số đếm ở menu cập nhật ngay. Best-effort — trang Ôn tập vẫn tự nạp
+    // lười từ AnswerResponse nên lỗi ở đây không mất dữ liệu và không được làm hỏng việc nộp bài.
+    await syncQuestionReviewQueue(userId).catch(() => 0);
 
     // D3 — read avgMastery BEFORE BKT update so the multiplier reflects what
     // the learner knew going in (not the post-quiz boost). Null on cold start

@@ -1,0 +1,223 @@
+{
+ "unit": 6,
+ "kind": "gr",
+ "data": {
+  "intro": "Bài học này giúp các em biết cách đưa ra lời khuyên cho bản thân và người khác trong kỳ nghỉ Tết bằng cấu trúc 'should/shouldn't'. Ngoài ra, các em còn học cách dùng 'some' và 'any' để nói về số lượng thức ăn và đồ vật trong ngày lễ.",
+  "rules": [
+   {
+    "title": "Lời khuyên với Should và Should not",
+    "explain": "Chúng ta dùng 'should' (nên) để đưa ra lời khuyên tốt, và 'should not' (không nên) để khuyên không làm điều gì đó. Cấu trúc là: Chủ ngữ + should/should not + động từ nguyên thể. Chủ ngữ có thể là 'I', 'you', 'he', 'she', 'children', 'they'. Chúng ta không dùng 'to' sau 'should'.",
+    "examples": [
+     [
+      "Children should behave well during the holiday.",
+      "Trẻ con nên cư xử tốt trong kỳ nghỉ."
+     ],
+     [
+      "You should not throw fireworks in the house.",
+      "Con không nên ném pháo hoa trong nhà."
+     ],
+     [
+      "Mai should help with housework.",
+      "Mai nên giúp việc nhà."
+     ]
+    ]
+   },
+   {
+    "title": "Gợi ý với Let's và Shall we",
+    "explain": "Để mời ai đó làm gì đó hoặc đưa ra gợi ý chung, chúng ta dùng 'Let's' (hãy cùng) hoặc 'Shall we' (chúng ta hãy...). Cấu trúc: Let's + động từ nguyên thể. Cấu trúc: Shall we + động từ nguyên thể + ...? 'Shall we' dùng để hỏi ý kiến về một kế hoạch chung.",
+    "examples": [
+     [
+      "Let's decorate the house for Tet.",
+      "Hãy cùng trang hoàng nhà cửa cho Tết."
+     ],
+     [
+      "Shall we visit our relatives?",
+      "Chúng ta hãy thăm họ hàng không?"
+     ],
+     [
+      "Let's watch fireworks tonight.",
+      "Hãy cùng xem pháo hoa tối nay."
+     ]
+    ]
+   },
+   {
+    "title": "Some và Any cho số lượng",
+    "explain": "'Some' (một chút, vài) dùng trong câu khẳng định để nói về số lượng không xác định. 'Any' (bất kỳ, chút nào) dùng trong câu phủ định và câu hỏi. Tuy nhiên, chúng ta dùng 'some' trong câu hỏi khi chúng ta mong đợi câu trả lời là 'có' hoặc đang mời ai đó làm gì đó.",
+    "examples": [
+     [
+      "We have some lucky money.",
+      "Chúng tôi có một ít tiền lì xì."
+     ],
+     [
+      "There is not any rice cake left.",
+      "Không còn bánh gạo nào nữa."
+     ],
+     [
+      "Do you have any sweets?",
+      "Con có chút kẹo nào không?"
+     ]
+    ]
+   },
+   {
+    "title": "Danh từ đếm được và không đếm được",
+    "explain": "Một số từ như 'money', 'rice' là không đếm được, không thêm 's' ở cuối. Một số từ như 'firework', 'relative', 'coin' là đếm được, có thể thêm 's' nếu nhiều hơn một. 'Cake' thường là đếm được (một cái bánh), nhưng 'rice cake' có thể được coi là danh từ đếm được khi nói về từng chiếc bánh. Chúng ta dùng 'much' cho không đếm được và 'many' cho đếm được trong câu hỏi và phủ định.",
+    "examples": [
+     [
+      "There is some special food on the table.",
+      "Có một chút thức ăn đặc biệt trên bàn."
+     ],
+     [
+      "How many fireworks do you see?",
+      "Con thấy bao nhiêu pháo hoa?"
+     ],
+     [
+      "I do not have any coins.",
+      "Tôi không có đồng xu nào."
+     ]
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Children should to behave well.",
+    "right": "Children should behave well.",
+    "why": "Sau 'should' và 'should not', động từ luôn ở dạng nguyên thể, không thêm 'to'."
+   },
+   {
+    "wrong": "There are some lucky money in the envelope.",
+    "right": "There is some lucky money in the envelope.",
+    "why": "'Lucky money' (tiền lì xì) là danh từ không đếm được, nên dùng 'is' thay vì 'are'."
+   },
+   {
+    "wrong": "Shall we should visit our relatives?",
+    "right": "Shall we visit our relatives?",
+    "why": "'Shall we' đã mang nghĩa hỏi ý kiến/gợi ý rồi, không cần thêm 'should' phía sau."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "q": "You see your friend playing loud music at midnight. What is the best advice?",
+    "options": [
+     "You should not play loud music.",
+     "You should play loud music.",
+     "You can play loud music.",
+     "You must play loud music."
+    ],
+    "answer": 0,
+    "why": "Chúng ta dùng 'should not' để khuyên không làm điều gì đó gây ồn ào vào ban đêm."
+   },
+   {
+    "type": "mcq",
+    "q": "Complete the sentence: 'We need ____ rice for the family gathering.'",
+    "options": [
+     "many",
+     "any",
+     "some",
+     "much"
+    ],
+    "answer": 2,
+    "why": "Đây là câu khẳng định, nên dùng 'some' cho danh từ không đếm được 'rice'."
+   },
+   {
+    "type": "tf",
+    "q": "In the sentence 'Let's visit the temple', 'Let's' is used to give advice.",
+    "answer": false,
+    "why": "'Let's' được dùng để đưa ra gợi ý hoặc lời mời làm một việc gì đó cùng nhau, không phải lời khuyên riêng lẻ."
+   },
+   {
+    "type": "fill",
+    "q": "Mai ____ visit her relatives this New Year.",
+    "answers": [
+     "should"
+    ],
+    "why": "Câu này cần từ 'should' để đưa ra lời khuyên cho Mai."
+   },
+   {
+    "type": "fill",
+    "q": "There are not ____ fireworks in the sky tonight.",
+    "answers": [
+     "any"
+    ],
+    "why": "Câu phủ định 'are not' yêu cầu dùng 'any' cho danh từ đếm được số nhiều 'fireworks'."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "options": [
+     "Shall we go to the market?",
+     "Do we go to the market?",
+     "Let's go to the market?",
+     "Should we go to the market?"
+    ],
+    "answer": 0,
+    "why": "'Shall we' là cách hỏi ý kiến để đưa ra gợi ý, phù hợp với ngữ cảnh."
+   },
+   {
+    "type": "fill",
+    "q": "You ____ not throw coins into the river.",
+    "answers": [
+     "should"
+    ],
+    "why": "Cấu trúc phủ định của lời khuyên là 'should not' hoặc 'shouldn't'."
+   },
+   {
+    "type": "tf",
+    "q": "We use 'any' in positive sentences like 'I have any money'.",
+    "answer": false,
+    "why": "'Any' dùng trong câu phủ định và câu hỏi. Câu khẳng định dùng 'some'."
+   },
+   {
+    "type": "fill",
+    "q": "Should we buy ____ new clothes for Tet?",
+    "answers": [
+     "some"
+    ],
+    "why": "Trong câu hỏi mời hoặc mong đợi câu trả lời có lợi, chúng ta dùng 'some' thay vì 'any'."
+   },
+   {
+    "type": "mcq",
+    "q": "Complete: 'Children ____ eat lots of sweets.' (Lời khuyên không nên)",
+    "options": [
+     "should not",
+     "should",
+     "can",
+     "must"
+    ],
+    "answer": 0,
+    "why": "Để khuyên không nên ăn nhiều kẹo, ta dùng 'should not'."
+   },
+   {
+    "type": "fill",
+    "q": "There is ____ lucky money in the red envelope.",
+    "answers": [
+     "some"
+    ],
+    "why": "Câu khẳng định với danh từ không đếm được 'lucky money' dùng 'some'."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "should",
+      "nên"
+     ],
+     [
+      "should not",
+      "không nên"
+     ],
+     [
+      "some",
+      "một chút (khẳng định)"
+     ],
+     [
+      "any",
+      "chút nào (phủ định/hỏi)"
+     ]
+    ],
+    "why": "Các em cần nhớ nghĩa và cách dùng chính xác của các từ này trong câu."
+   }
+  ]
+ },
+ "unresolved": []
+}

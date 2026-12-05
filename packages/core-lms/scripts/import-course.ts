@@ -139,6 +139,8 @@ const QuestionSpec = z.object({
   answers: z.array(z.string().min(1)).optional(),
   /** ordering — thứ tự đúng, viết đúng thứ tự */
   sequence: z.array(z.string().min(1)).optional(),
+  /** ordering — các thứ tự đúng khác được chấp nhận (mỗi thứ tự là một mảng nhãn) */
+  altSequences: z.array(z.array(z.string().min(1))).optional(),
   /** matching — từng cặp trái/phải */
   pairs: z.array(z.object({ left: z.string().min(1), right: z.string().min(1) })).optional(),
   /**
@@ -510,8 +512,14 @@ export function expandQuestion(
     explanation: q.explanation,
     points: q.points,
     orderIndex,
-    ...(q.key || q.workOnPaper
-      ? { extra: { ...(q.key ? { manifestKey: q.key } : {}), ...(q.workOnPaper ? { workOnPaper: true } : {}) } }
+    ...(q.key || q.workOnPaper || q.altSequences?.length
+      ? {
+          extra: {
+            ...(q.key ? { manifestKey: q.key } : {}),
+            ...(q.workOnPaper ? { workOnPaper: true } : {}),
+            ...(q.altSequences?.length ? { altSequences: q.altSequences } : {}),
+          },
+        }
       : {}),
   };
 
@@ -1305,15 +1313,16 @@ function objectivesBox(items: string[], lead: string = T().objectivesLead): stri
  *   > [!ghi-nho] **Quy tắc nhớ nhanh**
  *   > UX quyết định chuyện gì xảy ra…
  *
- * Bốn loại đủ cho một bài giảng: điều phải nhớ, ví dụ, bẫy thường gặp, mẹo làm.
+ * Năm loại: điều phải nhớ, ví dụ, bẫy thường gặp, mẹo làm, lưu ý. Mọi nhãn đều có biểu tượng đứng trước.
  * Màu ở đây mang NGHĨA nên cố định theo loại, không đổi theo màu của mục —
  * người học nhìn màu là biết đang đọc loại thông tin nào.
  */
 const CALLOUTS: Record<string, { label: string; hue: string }> = {
-  "ghi-nho": { label: "Ghi nhớ", hue: "59,130,246" },
-  "vi-du": { label: "Ví dụ", hue: "13,148,136" },
-  "canh-bao": { label: "Bẫy thường gặp", hue: "217,150,40" },
-  "meo": { label: "Mẹo thực hành", hue: "139,92,246" },
+  "ghi-nho": { label: "📌 Ghi nhớ", hue: "59,130,246" },
+  "vi-du": { label: "💬 Ví dụ", hue: "13,148,136" },
+  "canh-bao": { label: "🚧 Bẫy thường gặp", hue: "217,150,40" },
+  "meo": { label: "💡 Mẹo thực hành", hue: "139,92,246" },
+  "luu-y": { label: "⚠️ Lưu ý", hue: "220,90,60" },
 };
 
 /**

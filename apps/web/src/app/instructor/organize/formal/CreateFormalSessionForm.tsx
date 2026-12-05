@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Globe, Users } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
 import { fromDateTimeInputValue, toDateTimeInputValue } from "@/lib/datetime";
+import { examSessionCapHint } from "@/lib/planLimit";
 
 type Paper = { id: string; title: string; courseTitle: string; questionCount: number };
 
@@ -27,9 +28,12 @@ const ERRORS: Record<string, string> = {
 export default function CreateFormalSessionForm({
   papers,
   initialPaperId,
+  planMaxCandidates = null,
 }: {
   papers: Paper[];
   initialPaperId?: string;
+  /** Trần thí sinh mỗi ca theo gói của người tạo; null = không giới hạn theo gói. */
+  planMaxCandidates?: number | null;
 }) {
   const router = useRouter();
   const [examId, setExamId] = useState(
@@ -203,6 +207,10 @@ export default function CreateFormalSessionForm({
         </select>
         <span className="mt-1 block text-caption text-faint">{REVEAL_HINT[reveal]}</span>
       </label>
+
+      {planMaxCandidates !== null && (
+        <p className="text-meta">{examSessionCapHint(planMaxCandidates)}</p>
+      )}
 
       {err && (
         <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">

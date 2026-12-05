@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { NextResponse } from "next/server";
 import JSZip from "jszip";
 import { requireUserId } from "@/lib/session";
@@ -80,6 +81,8 @@ export async function POST(req: Request) {
     );
   }
 
+  const quotaBlock = await assertStorageQuotaResponse(userId, file.size);
+  if (quotaBlock) return quotaBlock;
   const buffer = Buffer.from(await file.arrayBuffer());
 
   const pages = await readDocxPageCount(buffer);

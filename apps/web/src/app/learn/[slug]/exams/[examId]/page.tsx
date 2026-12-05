@@ -4,10 +4,12 @@ import { prisma } from "@feedbackme/db";
 import {
   ExamError,
   isUserEnrolled,
+  PlanLimitError,
   startExamAttempt,
   startOralExamAttempt,
 } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
+import { PLAN_LIMIT_LEARNER_TEXT } from "@/lib/planLimit";
 import ExamPreRoom from "@/components/exam/ExamPreRoom";
 import ExamRoomChrome from "@/components/exam/ExamRoomChrome";
 import NetworkBlocked from "@/components/exam/NetworkBlocked";
@@ -74,6 +76,14 @@ export default async function ExamLandingPage({
           <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6 text-center">
             <h1 className="mb-4 text-2xl font-semibold">Không thể bắt đầu buổi vấn đáp</h1>
             <p className="text-faint">{describeExamError(e.code)}</p>
+          </main>
+        );
+      }
+      if (e instanceof PlanLimitError) {
+        return (
+          <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6 text-center">
+            <h1 className="mb-4 text-2xl font-semibold">Không thể bắt đầu buổi vấn đáp</h1>
+            <p className="text-faint">{PLAN_LIMIT_LEARNER_TEXT.oral}</p>
           </main>
         );
       }
@@ -194,6 +204,8 @@ function describeExamError(code: string): string {
       return "Bạn chưa đăng ký khóa học này.";
     case "legacy_oral_disabled":
       return "Vấn đáp AI bản này đã ngừng nhận lượt mới. Vui lòng liên hệ giảng viên.";
+    case "oral_owner_no_tokens":
+      return PLAN_LIMIT_LEARNER_TEXT.oral;
     default:
       return `Lỗi: ${code}`;
   }

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { startOralExamAttempt } from "@feedbackme/core-lms";
+import { PlanLimitError, startOralExamAttempt } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
@@ -57,6 +57,11 @@ export async function POST(
     }
     return NextResponse.json(r, { status: 201 });
   } catch (e) {
+    // Người gọi là học viên: không trả `details` (tên gói, tên tổ chức, số đã
+    // dùng của giảng viên). mapKnownError giữ nguyên `details` cho giảng viên.
+    if (e instanceof PlanLimitError) {
+      return NextResponse.json({ error: "plan_limit_reached" }, { status: 409 });
+    }
     const mapped = mapKnownError(e);
     if (mapped) return mapped;
     throw e;

@@ -3,6 +3,7 @@ import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import { publish } from "@/lib/realtime/publisher";
 import { rateLimit } from "@/lib/realtime/rateLimit";
+import { ACTIVITY_HARD_CAP, activityCap } from "@/lib/planLimit";
 
 export const runtime = "nodejs";
 
@@ -50,7 +51,7 @@ export async function POST(
   try {
     const poll = await prisma.classroomPoll.findUnique({
       where: { id: params.pollId, deletedAt: null },
-      select: { id: true, options: true, sessionId: true },
+      select: { id: true, options: true, sessionId: true, maxResponses: true },
     });
 
     if (!poll) {
@@ -120,11 +121,9 @@ export async function POST(
       const submissionCount = await prisma.classroomPollVote.count({
         where: { pollId: params.pollId },
       });
-      if (submissionCount >= 500) {
-        return Response.json(
-          { error: "Poll has reached maximum submissions (500)" },
-          { status: 400 }
-        );
+      // Chỉ phiếu MỚI bị kiểm; đổi lựa chọn của phiếu đã bầu (nhánh `existing`) không bao giờ bị chặn.
+      if (submissionCount >= activityCap(poll.maxResponses, ACTIVITY_HARD_CAP.poll)) {
+        return Response.json({ error: "activity_full" }, { status: 400 });
       }
       try {
         vote = await prisma.classroomPollVote.create({

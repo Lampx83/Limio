@@ -39,6 +39,7 @@ export const enAi: PartialDict<typeof viAi> = {
   "ai.panel.tabNotes": "Notes",
   "ai.panel.tabNotesN": "Notes · {n}",
   "ai.panel.aria": "AI tutor and notes",
+  "ai.panel.tabTools": "Tools",
   "ai.panel.toolsLabel": "Study tools",
   "ai.panel.close": "Close panel",
   "ai.panel.openAria": "Open the AI tutor and notes",

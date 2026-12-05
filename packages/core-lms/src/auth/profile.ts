@@ -104,6 +104,22 @@ const EXPORT_SELECT = {
         },
         orderBy: { introducedAt: "asc" },
       },
+      // Ôn lại câu làm sai — lịch ôn (lần ôn, độ dễ, hạn kế tiếp) của chính người dùng; không mang câu trả lời.
+      questionReviewStates: {
+        select: {
+          questionId: true,
+          easeFactor: true,
+          intervalDays: true,
+          repetitions: true,
+          lapses: true,
+          dueAt: true,
+          introducedAt: true,
+          lastReviewedAt: true,
+          lastCorrect: true,
+          course: { select: { slug: true } },
+        },
+        orderBy: { introducedAt: "asc" },
+      },
       // LANG G6 — góp ý bài viết do AI sinh cho chính người dùng (kèm trích đoạn bài viết của họ): dữ liệu
       // học tập riêng tư gửi tới nhà cung cấp AI, nên phải nằm trong bản xuất.
       writingFeedbacksReceived: {
@@ -213,11 +229,30 @@ const EXPORT_SELECT = {
       studentAttendances: {
         select: {
           status: true,
+          method: true,
           note: true,
           markedAt: true,
           meeting: { select: { startsAt: true, seq: true, section: { select: { name: true, course: { select: { slug: true, title: true } } } } } },
         },
         orderBy: { markedAt: "asc" },
+      },
+      // CENTER.C2-QR — lượt điểm danh bằng QR và lần bị chặn vì dùng chung máy; không mang mã máy hay tên người khác.
+      qrAttempts: {
+        select: {
+          startedAt: true,
+          submittedAt: true,
+          correctCount: true,
+          passed: true,
+          session: { select: { meeting: { select: { startsAt: true, seq: true, section: { select: { name: true, course: { select: { slug: true, title: true } } } } } } } },
+        },
+        orderBy: { startedAt: "asc" },
+      },
+      qrBlocks: {
+        select: {
+          createdAt: true,
+          session: { select: { meeting: { select: { startsAt: true, seq: true, section: { select: { name: true, course: { select: { slug: true, title: true } } } } } } } },
+        },
+        orderBy: { createdAt: "asc" },
       },
       // Nộp theo nhóm — nhóm đang tham gia trong từng khoá. Lịch sử vào/rời nằm
       // trong LearningEvent (course.team.*), đã có ở bản xuất hoạt động.
@@ -233,21 +268,57 @@ const EXPORT_SELECT = {
         select: { source: true, startsAt: true, endsAt: true, cancelledAt: true, plan: { select: { key: true } } },
         orderBy: { startsAt: "asc" },
       },
+      // Đơn mua gói tài khoản của chính người này (mốc 3): số tiền đã khoá lúc tạo đơn, không mã giao dịch cổng.
+      orders: {
+        where: { planPriceId: { not: null } },
+        select: {
+          id: true,
+          status: true,
+          amountCents: true,
+          createdAt: true,
+          paidAt: true,
+          planPrice: { select: { period: true, plan: { select: { key: true } } } },
+        },
+        orderBy: { createdAt: "asc" },
+      },
 } satisfies Prisma.UserSelect;
 
 type ExportedProfileRaw = Prisma.UserGetPayload<{ select: typeof EXPORT_SELECT }>;
-export type ExportedProfile = Omit<ExportedProfileRaw, "subscriptions"> & {
+type QrMeetingRef = ExportedProfileRaw["qrAttempts"][number]["session"]["meeting"];
+export type ExportedProfile = Omit<ExportedProfileRaw, "subscriptions" | "orders" | "qrAttempts" | "qrBlocks"> & {
+  qrAttendanceAttempts: Array<Omit<ExportedProfileRaw["qrAttempts"][number], "session"> & { meeting: QrMeetingRef }>;
+  qrAttendanceDeviceBlocks: Array<{ createdAt: Date; meeting: QrMeetingRef }>;
   subscriptions: { planKey: string; source: string; startsAt: Date; endsAt: Date; cancelledAt: Date | null }[];
+  planOrders: {
+    id: string;
+    planKey: string | null;
+    period: string | null;
+    amountVnd: number;
+    status: string;
+    createdAt: Date;
+    paidAt: Date | null;
+  }[];
 };
 
 /** Foundational GDPR export — all data tied to the user, in JSON. Never includes passwordHash. */
 export async function exportProfile(userId: string, db: DbClient = prisma): Promise<ExportedProfile> {
-  const { subscriptions, ...rest } = await db.user.findUniqueOrThrow({
+  const { subscriptions, orders, qrAttempts, qrBlocks, ...rest } = await db.user.findUniqueOrThrow({
     where: { id: userId },
     select: EXPORT_SELECT,
   });
   return {
     ...rest,
+    qrAttendanceAttempts: qrAttempts.map(({ session, ...a }) => ({ ...a, meeting: session.meeting })),
+    qrAttendanceDeviceBlocks: qrBlocks.map(({ session, ...b }) => ({ ...b, meeting: session.meeting })),
     subscriptions: subscriptions.map(({ plan, ...s }) => ({ planKey: plan.key, ...s })),
+    planOrders: orders.map((o) => ({
+      id: o.id,
+      planKey: o.planPrice?.plan.key ?? null,
+      period: o.planPrice?.period ?? null,
+      amountVnd: o.amountCents,
+      status: o.status,
+      createdAt: o.createdAt,
+      paidAt: o.paidAt,
+    })),
   };
 }

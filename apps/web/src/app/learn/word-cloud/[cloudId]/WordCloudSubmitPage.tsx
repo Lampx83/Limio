@@ -3,6 +3,7 @@
 import { getClientId } from "@/lib/clientId";
 import { useState } from "react";
 import { toast } from "@/lib/toast";
+import { PLAN_LIMIT_LEARNER_TEXT } from "@/lib/planLimit";
 
 interface WordCloud {
   id: string;
@@ -57,7 +58,7 @@ export default function WordCloudSubmitPage({ wordCloud }: { wordCloud: WordClou
 
       if (!res.ok) {
         const error = await res.json();
-        toast.error(error.error || "Lỗi gửi câu trả lời");
+        toast.error(error.error === "activity_full" ? PLAN_LIMIT_LEARNER_TEXT.activity : error.error || "Lỗi gửi câu trả lời");
         return;
       }
 

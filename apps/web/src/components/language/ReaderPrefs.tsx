@@ -9,7 +9,6 @@ import {
   DEFAULT_READER_PREFS,
   PINYIN_MODES,
   PINYIN_SELECTOR,
-  TEXT_SIZES,
   TRANSLATION_SELECTOR,
   defaultReaderPrefsFor,
   parseReaderPrefs,
@@ -18,12 +17,11 @@ import {
   tapBlockOf,
   type PinyinMode,
   type ReaderPrefs,
-  type TextSize,
 } from "@/lib/readerPrefs";
 
 /**
  * Tuỳ chọn đọc "Aa" của khoá ngoại ngữ (docs/tieu-chi/limio-language-ux-p0.md, mục D). Trạng thái nằm ở khung bài (`LessonFrameShell`) và đi xuống
- * qua context; khung đặt hai thuộc tính `data-rd-pinyin`, `data-rd-size` để CSS (globals.css) ẩn hẳn pinyin và đổi cỡ chữ nội dung.
+ * qua context; khung đặt thuộc tính `data-rd-pinyin`, `data-rd-translation` để CSS (globals.css) ẩn hiện pinyin và bản dịch.
  */
 interface Ctx {
   prefs: ReaderPrefs;
@@ -93,15 +91,14 @@ export function useTapReveal(rootRef: React.RefObject<HTMLElement>, modes: { pin
 
 const SEEN_KEY = "limio:reader:seen";
 
-/** Mẫu chữ ngay trong bảng: học viên thấy kết quả của lựa chọn (pinyin + cỡ chữ) trước khi đóng bảng. */
+/** Mẫu chữ ngay trong bảng: học viên thấy kết quả của lựa chọn (pinyin, bản dịch) trước khi đóng bảng. */
 function Preview({ prefs, pinyinAvailable, hasTranslation }: { prefs: ReaderPrefs; pinyinAvailable: boolean; hasTranslation: boolean }) {
   const t = useT();
-  const scale = prefs.size === "xl" ? 1.25 : prefs.size === "l" ? 1.12 : 1;
   const zh: Array<[string, string]> = [["你", "nǐ"], ["好", "hǎo"], ["吗", "ma"]];
   const tapHint = (pinyinAvailable && prefs.pinyin === "tap") || (hasTranslation && prefs.translation === "tap");
   return (
     <div className="mb-4 border border-token bg-brand-50 px-4 py-3" aria-hidden data-testid="reader-prefs-preview">
-      <div style={{ fontSize: `${scale}rem` }} className="leading-snug">
+      <div className="text-base leading-snug">
         {pinyinAvailable ? (
           <span className="inline-flex items-end gap-1.5">
             {zh.map(([han, py]) => (
@@ -162,12 +159,10 @@ function Seg<T extends string>({ label, value, options, onPick }: { label: strin
   );
 }
 
-const sizeGlyph = (cls: string) => <span className={`font-bold leading-none ${cls}`}>A</span>;
-
 /**
  * Nút "Aa" và bảng tuỳ chọn. Nút nổi bật (viền + chữ màu nhấn, có nhãn trên màn rộng), có chấm khi đang khác mặc định và chấm gợi ý nhấp nháy tới lần mở đầu.
  * Bảng: dưới `sm` là ngăn kéo từ đáy màn hình (ô lớn dễ chạm), từ `sm` là hộp thả dưới nút; mỗi lựa chọn là một ô có biểu tượng và có mẫu chữ xem trước.
- * Không có context (ngoài khung bài) thì không hiện gì.
+ * Không có context (ngoài khung bài), hoặc bài không có pinyin lẫn bản dịch để chỉnh, thì không hiện gì.
  */
 export function ReaderPrefsMenu({ className = "", showLabel = false }: { className?: string; showLabel?: boolean }) {
   const ctx = useReaderPrefs();
@@ -176,8 +171,9 @@ export function ReaderPrefsMenu({ className = "", showLabel = false }: { classNa
   // Giữ bảng thêm ~180 ms sau khi đóng để chạy hoạt ảnh thoát.
   const { mounted } = usePresence(open);
   const [seen, setSeen] = useState(true);
-  const [pos, setPos] = useState({ bottom: 0, left: 0 });
-  // Bài có bản dịch (đoạn `data-rd-tr`) thì bảng có nhóm "Bản dịch"; đo lúc mở bảng.
+  const [pos, setPos] = useState({ top: "auto", bottom: "0px", left: 0 });
+  // Chỉ chỉnh được thứ bài đang có: chữ pinyin và đoạn bản dịch (`data-rd-tr`). Nội dung dựng muộn nên dõi cả trang.
+  const [hasPy, setHasPy] = useState(false);
   const [hasTr, setHasTr] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -203,14 +199,27 @@ export function ReaderPrefsMenu({ className = "", showLabel = false }: { classNa
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
-  if (!ctx) return null;
+  useEffect(() => {
+    const look = () => {
+      setHasPy(!!document.querySelector(PINYIN_SELECTOR));
+      setHasTr(!!document.querySelector("#lesson-content [data-rd-tr]"));
+    };
+    look();
+    const mo = new MutationObserver(look);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
+  const pinyin = !!ctx?.pinyinAvailable && hasPy;
+  if (!ctx || (!pinyin && !hasTr)) return null;
   const toggle = () => {
     if (!open) {
       const r = btn.current?.getBoundingClientRect();
-      // Nút nằm ở thanh đáy: bảng mở LÊN trên nút, căn giữa theo nút nhưng không tràn ra ngoài màn hình.
-      if (r) setPos({ bottom: window.innerHeight - r.top + 8, left: Math.min(Math.max(r.left + r.width / 2, 184), window.innerWidth - 184) });
+      // Nút ở nửa trên màn hình (đầu bài) thì bảng mở xuống dưới nút, nửa dưới thì mở lên; căn giữa theo nút nhưng không tràn ra ngoài.
+      if (r) {
+        const below = r.top < window.innerHeight / 2;
+        setPos({ top: below ? `${r.bottom + 8}px` : "auto", bottom: below ? "auto" : `${window.innerHeight - r.top + 8}px`, left: Math.min(Math.max(r.left + r.width / 2, 184), window.innerWidth - 184) });
+      }
       setSeen(true);
-      setHasTr(!!document.querySelector("#lesson-content [data-rd-tr]"));
       try {
         window.localStorage.setItem(SEEN_KEY, "1");
       } catch {
@@ -220,16 +229,11 @@ export function ReaderPrefsMenu({ className = "", showLabel = false }: { classNa
     setOpen((v) => !v);
   };
   const base = ctx.defaults ?? DEFAULT_READER_PREFS;
-  const changed = ctx.prefs.pinyin !== base.pinyin || ctx.prefs.translation !== base.translation || ctx.prefs.size !== base.size;
+  const changed = ctx.prefs.pinyin !== base.pinyin || ctx.prefs.translation !== base.translation;
   const pinyinOpts: Array<{ v: PinyinMode; text: string; icon: React.ReactNode }> = [
     { v: "show", text: t("reader.prefs.pinyin.show"), icon: <Eye size={22} /> },
     { v: "tap", text: t("reader.prefs.pinyin.tap"), icon: <MousePointerClick size={22} /> },
     { v: "off", text: t("reader.prefs.pinyin.off"), icon: <EyeOff size={22} /> },
-  ];
-  const sizeOpts: Array<{ v: TextSize; text: string; icon: React.ReactNode }> = [
-    { v: "m", text: t("reader.prefs.size.m"), icon: sizeGlyph("text-base") },
-    { v: "l", text: t("reader.prefs.size.l"), icon: sizeGlyph("text-xl") },
-    { v: "xl", text: t("reader.prefs.size.xl"), icon: sizeGlyph("text-[1.75rem]") },
   ];
   const panel = (
     <>
@@ -239,8 +243,8 @@ export function ReaderPrefsMenu({ className = "", showLabel = false }: { classNa
         role="dialog"
         aria-label={t("reader.prefs.title")}
         data-testid="reader-prefs"
-        style={{ ["--rd-bottom" as string]: `${pos.bottom}px`, ["--rd-left" as string]: `${pos.left}px` } as React.CSSProperties}
-        className={`${open ? "rd-sheet-in" : "rd-sheet-out"} fixed inset-x-0 bottom-0 z-[61] max-h-[85vh] overflow-y-auto border-t-4 border-brand-600 bg-[rgb(var(--surface))] p-4 pb-6 shadow-2xl sm:inset-x-auto sm:bottom-[var(--rd-bottom)] sm:left-[var(--rd-left)] sm:w-[22rem] sm:-translate-x-1/2 sm:pb-4 sm:shadow-xl`}
+        style={{ ["--rd-top" as string]: pos.top, ["--rd-bottom" as string]: pos.bottom, ["--rd-left" as string]: `${pos.left}px` } as React.CSSProperties}
+        className={`${open ? "rd-sheet-in" : "rd-sheet-out"} fixed inset-x-0 bottom-0 z-[61] max-h-[85vh] overflow-y-auto border-t-4 border-brand-600 bg-[rgb(var(--surface))] p-4 pb-6 shadow-2xl sm:inset-x-auto sm:top-[var(--rd-top)] sm:bottom-[var(--rd-bottom)] sm:left-[var(--rd-left)] sm:w-[22rem] sm:-translate-x-1/2 sm:pb-4 sm:shadow-xl`}
       >
         <div className="mb-3 flex items-center justify-between">
           <p className="text-sm font-bold uppercase tracking-wider text-brand-700">{t("reader.prefs.title")}</p>
@@ -255,10 +259,9 @@ export function ReaderPrefsMenu({ className = "", showLabel = false }: { classNa
             </button>
           </div>
         </div>
-        <Preview prefs={ctx.prefs} pinyinAvailable={ctx.pinyinAvailable} hasTranslation={hasTr} />
-        {ctx.pinyinAvailable && <Seg label={t("reader.prefs.pinyin")} value={ctx.prefs.pinyin} options={pinyinOpts} onPick={(pinyin) => ctx.setPrefs({ pinyin })} />}
+        <Preview prefs={ctx.prefs} pinyinAvailable={pinyin} hasTranslation={hasTr} />
+        {pinyin && <Seg label={t("reader.prefs.pinyin")} value={ctx.prefs.pinyin} options={pinyinOpts} onPick={(pinyin) => ctx.setPrefs({ pinyin })} />}
         {hasTr && <Seg label={t("reader.prefs.translation")} value={ctx.prefs.translation} options={pinyinOpts} onPick={(translation) => ctx.setPrefs({ translation })} />}
-        <Seg label={t("reader.prefs.size")} value={ctx.prefs.size} options={sizeOpts} onPick={(size) => ctx.setPrefs({ size })} />
       </div>
     </>
   );

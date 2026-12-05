@@ -21,6 +21,7 @@ import { capDurationToWindow, isSessionOpen, sessionOpenState } from "./session-
 import { ExamError } from "./types";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { courseIdOf, emitOrganizeEvent } from "./organize-events";
+import { clampSessionCap, getPlanLimit } from "../plans/quota";
 
 // ============================================================================
 // Cohort CRUD
@@ -494,6 +495,11 @@ async function createExamSessionImpl(
       // Buổi đơn → simple. Scale mặc định của cột là formal (ca trong đợt), nên
       // phải ghi tường minh, nếu không ca này lọt vào tab Kỳ thi chính thức.
       scale: "simple",
+      createdById: actorUserId,
+      maxCandidates: clampSessionCap(
+        undefined,
+        await getPlanLimit(actorUserId, "exam.session.max_candidates", db),
+      ),
       cohortId: d.cohortId ?? null,
       timingMode: d.timingMode,
       status: isManual ? "open" : "draft",

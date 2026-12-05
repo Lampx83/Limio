@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { getPlanLimit } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import OrganizeLayout from "../OrganizeLayout";
@@ -56,6 +57,8 @@ export default async function OrganizeFormalPage({
   });
 
   const courseTitleById = new Map(courses.map((c) => [c.id, c.title]));
+  // Ca tạo ở đây chụp trần theo gói của chính người tạo (người đang xem).
+  const planMaxCandidates = await getPlanLimit(userId, "exam.session.max_candidates");
 
   return (
     <OrganizeLayout
@@ -74,6 +77,7 @@ export default async function OrganizeFormalPage({
       ) : (
         <CreateFormalSessionForm
           initialPaperId={searchParams.examId}
+          planMaxCandidates={planMaxCandidates}
           papers={papers.map((p) => ({
             id: p.id,
             title: p.title,

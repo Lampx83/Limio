@@ -403,14 +403,17 @@ export class ReplicaReadAdapter implements StorageAdapter {
   }
   async getRange(key: string, start: number, end?: number): Promise<RangeRead | null> {
     if (!this.sick() && this.primary.getRange) {
+      const opening = this.primary.getRange(key, start, end);
       try {
-        const part = await this.withProbeTimeout(this.primary.getRange(key, start, end));
+        const part = await this.withProbeTimeout(opening);
         if (part) {
           part.body.once("error", (e) => this.markSick(`stream: ${(e as Error).message}`));
           return part;
         }
       } catch (e) {
         this.markSick((e as Error).message);
+        // Đã bỏ chờ nhưng yêu cầu vẫn chạy: luồng về muộn không ai đọc thì phải đóng, kẻo kẹt socket.
+        opening.then((late) => late?.body.destroy(), () => {});
       }
     }
     return this.replica.getRange ? this.replica.getRange(key, start, end) : null;

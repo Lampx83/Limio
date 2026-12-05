@@ -1,0 +1,268 @@
+{
+ "unit": 5,
+ "kind": "p1",
+ "data": {
+  "intro": "Bài tập này giúp bạn ôn lại từ vựng về các kỳ quan thiên nhiên và đồ dùng du lịch, đồng thời luyện tập cách dùng 'must/mustn't' để nói về quy định khi đi tham quan.",
+  "box": [
+   "backpack",
+   "compass",
+   "litter",
+   "suncream",
+   "mountain",
+   "waterfall",
+   "island",
+   "boat",
+   "plaster",
+   "rock"
+  ],
+  "exercises": [
+   {
+    "title": "Bài tập 1 — Điền từ còn thiếu (biết chữ cái đầu)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "You need a _____ (la bàn) to find your way in the forest.",
+      "hint": "c _ _ _ _ _ _ _",
+      "answers": [
+       "compass"
+      ],
+      "why": "Từ 'compass' nghĩa là la bàn, bắt đầu bằng chữ 'c' và có 8 chữ cái.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "You should put your clothes in a _____ (ba lô) before you go hiking.",
+      "hint": "b _ _ _ _ _ _ _",
+      "answers": [
+       "backpack"
+      ],
+      "why": "Từ 'backpack' nghĩa là ba lô, bắt đầu bằng chữ 'b' và có 8 chữ cái.",
+      "level": 1
+     },
+     {
+      "type": "fill",
+      "q": "You must not _____ (vứt rác bừa bãi) on the beach.",
+      "hint": "l _ _ _ _ _",
+      "answers": [
+       "litter"
+      ],
+      "why": "Từ 'litter' là động từ nghĩa là vứt rác bừa bãi, bắt đầu bằng chữ 'l' và có 6 chữ cái.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Remember to wear _____ (kem chống nắng) when the sun is hot.",
+      "hint": "s _ _ _ _ _ _ _",
+      "answers": [
+       "suncream"
+      ],
+      "why": "Từ 'suncream' nghĩa là kem chống nắng, bắt đầu bằng chữ 's' và có 8 chữ cái.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 2 — Ghép từ với định nghĩa",
+    "items": [
+     {
+      "type": "match",
+      "pairs": [
+       [
+        "compass",
+        "la bàn"
+       ],
+       [
+        "backpack",
+        "ba lô"
+       ],
+       [
+        "litter",
+        "vứt rác bừa bãi"
+       ],
+       [
+        "suncream",
+        "kem chống nắng"
+       ],
+       [
+        "mountain",
+        "núi"
+       ]
+      ],
+      "why": "Ghép đúng từ tiếng Anh với nghĩa tiếng Việt tương ứng trong bài học.",
+      "level": 1
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 3 — Chọn từ đúng nhất trong ngữ cảnh",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "You must _____ your backpack before you go to the island.",
+      "options": [
+       "pack",
+       "litter",
+       "show",
+       "join"
+      ],
+      "answer": 0,
+      "why": "Động từ 'pack' (đóng gói) đi với 'backpack', còn 'litter' là vứt rác, 'show' là trình diễn, 'join' là tham gia.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "We can see a big _____ in the picture of Ha Long Bay.",
+      "options": [
+       "desert",
+       "mountain",
+       "flat",
+       "kitchen"
+      ],
+      "answer": 1,
+      "why": "Hạ Long Bay có nhiều đảo và núi, nên 'mountain' (núi) là từ đúng; 'desert' là sa mạc, 'flat' là căn hộ, 'kitchen' là nhà bếp.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "Tourists must not _____ on the sand dunes.",
+      "options": [
+       "litter",
+       "climb",
+       "walk",
+       "swim"
+      ],
+      "answer": 0,
+      "why": "Quy định là không được 'litter' (vứt rác); các từ còn lại là hành động bình thường.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "You need to put on _____ before you go to the beach.",
+      "options": [
+       "suncream",
+       "backpack",
+       "compass",
+       "plaster"
+      ],
+      "answer": 0,
+      "why": "Khi đi biển cần bôi 'suncream' (kem chống nắng); các từ khác không phù hợp ngữ cảnh này.",
+      "level": 2
+     },
+     {
+      "type": "mcq",
+      "q": "The _____ is very tall and we can see the clouds.",
+      "options": [
+       "boat",
+       "mountain",
+       "river",
+       "forest"
+      ],
+      "answer": 1,
+      "why": "Từ 'mountain' (núi) mới có thể rất cao và nhìn thấy mây; 'boat' là thuyền, 'river' là sông, 'forest' là rừng.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 4 — Điền từ vào chỗ trống (dùng từ trong khung)",
+    "items": [
+     {
+      "type": "fill",
+      "q": "Take a _____ with you if you get lost in the forest.",
+      "hint": "Từ trong khung",
+      "answers": [
+       "compass"
+      ],
+      "why": "Khi bị lạc trong rừng, bạn cần 'compass' (la bàn) để định hướng.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Put your water and food in your _____ before you start.",
+      "hint": "Từ trong khung",
+      "answers": [
+       "backpack"
+      ],
+      "why": "Bạn đựng đồ vào 'backpack' (ba lô) trước khi bắt đầu đi.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "You must not _____ on the beautiful beach.",
+      "hint": "Từ trong khung",
+      "answers": [
+       "litter"
+      ],
+      "why": "Bạn không được phép 'litter' (vứt rác) trên bãi biển.",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "Don't forget to wear _____ when the sun is bright.",
+      "hint": "Từ trong khung",
+      "answers": [
+       "suncream"
+      ],
+      "why": "Khi trời nắng, bạn phải bôi 'suncream' (kem chống nắng).",
+      "level": 2
+     },
+     {
+      "type": "fill",
+      "q": "We will climb the highest _____ in Vietnam this weekend.",
+      "hint": "Từ trong khung",
+      "answers": [
+       "mountain"
+      ],
+      "why": "Chúng ta sẽ leo 'mountain' (núi) cao nhất ở Việt Nam.",
+      "level": 2
+     }
+    ]
+   },
+   {
+    "title": "Bài tập 5 — Phát âm (Âm /t/ và /d/)",
+    "items": [
+     {
+      "type": "mcq",
+      "q": "Which word has the sound /d/ at the end?",
+      "options": [
+       "plaster",
+       "sand",
+       "backpack",
+       "rock"
+      ],
+      "answer": 1,
+      "why": "Từ 'sand' kết thúc bằng âm /d/; 'plaster' kết thúc bằng /r/, 'backpack' và 'rock' kết thúc bằng /k/.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which word has the sound /t/ at the end?",
+      "options": [
+       "island",
+       "desert",
+       "plaster",
+       "water"
+      ],
+      "answer": 2,
+      "why": "Từ 'plaster' kết thúc bằng âm /t/; 'island' kết thúc bằng /d/, 'desert' kết thúc bằng /t/ nhưng 'plaster' là đáp án rõ ràng nhất trong danh sách này; 'water' kết thúc bằng /r/.",
+      "level": 3
+     },
+     {
+      "type": "mcq",
+      "q": "Which word is different? (Find the one with /t/)",
+      "options": [
+       "boat",
+       "desert",
+       "island",
+       "water"
+      ],
+      "answer": 1,
+      "why": "Từ 'desert' kết thúc bằng âm /t/; 'boat' kết thúc bằng /t/ nhưng 'desert' cũng vậy, hãy xem lại: 'boat' (/t/), 'desert' (/t/), 'island' (/d/), 'water' (/r/). Câu hỏi cần tìm từ khác. 'island' kết thúc bằng /d/, 'water' bằng /r/. 'boat' và 'desert' đều bằng /t/. Để câu hỏi rõ ràng: Tìm từ kết thúc bằng /d/. Đáp án là 'island'. Hãy sửa câu hỏi: 'Which word has the sound /d/ at the end?' -> Đáp án: island. Hoặc: 'Which word is different?' -> 'island' (kết thúc bằng /d/), các từ còn lại (/t/ hoặc /r/). Ta sẽ chọn: 'Which word has the sound /d/ at the end?' với đáp án là 'island'.",
+      "level": 3
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": []
+}

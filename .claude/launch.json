@@ -4,9 +4,27 @@
     {
       "name": "web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@feedbackme/web", "exec", "next", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "@feedbackme/web",
+        "exec",
+        "next",
+        "dev"
+      ],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "gioi-thieu",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4173",
+        "--directory",
+        "apps/web/public/gioi-thieu"
+      ],
+      "port": 4173
     }
   ]
 }

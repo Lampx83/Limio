@@ -1,3 +1,4 @@
+import { formatScore } from "@/lib/formatScore";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
@@ -186,8 +187,8 @@ export default async function ExamAttemptReviewPage({
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold tabular-nums">
-              {attempt.score ?? "—"}
-              <span className="text-base font-normal text-faint"> / {totalPoints}</span>
+              {attempt.score === null ? "—" : formatScore(attempt.score)}
+              <span className="text-base font-normal text-faint"> / {formatScore(totalPoints)}</span>
             </p>
             {pending > 0 ? (
               <StatusBadge tone="warning">Còn {pending} câu chờ chấm</StatusBadge>

@@ -144,6 +144,23 @@ export function summarizePdfPages(state: PdfPagesState | null): PdfSummary[] {
   });
 }
 
+/** Trần số video đánh dấu data-watch-key ghi được cho một bài. */
+export const MAX_VIDEO_KEYS = 40;
+const VideoKey = z.string().regex(/^[A-Za-z0-9_-]{1,40}$/);
+
+/** Gộp mốc xem từng video: giữ mốc cao nhất; chưa có gì thì null. */
+export function mergeVideoKeyPcts(
+  existing: Record<string, number> | null,
+  incoming: Record<string, number>,
+): Record<string, number> | null {
+  const out: Record<string, number> = { ...(existing ?? {}) };
+  for (const [key, pct] of Object.entries(incoming)) {
+    if (!(key in out) && Object.keys(out).length >= MAX_VIDEO_KEYS) continue;
+    out[key] = Math.max(out[key] ?? 0, pct);
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
+
 export const EngagementInput = z.object({
   /** Số giây tab hiện, tính từ lần gửi trước. */
   activeSecDelta: z.number().int().min(0).max(MAX_DELTA_SEC),
@@ -159,6 +176,8 @@ export const EngagementInput = z.object({
   videoRanges: z.array(VideoRange).max(MAX_RANGES_PER_BEAT).optional(),
   /** Vị trí phát (giây) tại lần timeupdate gần nhất — "điểm dừng". */
   videoPositionSec: z.number().min(0).optional(),
+  /** Mốc xem cao nhất trong lượt này của từng video có data-watch-key, 0–100. */
+  videoKeys: z.record(VideoKey, z.number().int().min(0).max(100)).optional(),
   /** Đo đọc PDF theo trang — phần chênh kể từ nhịp trước. Thiếu = máy khách cũ hoặc bài không PDF. */
   pdf: z.array(PdfViewInput).max(MAX_PDFS_PER_BEAT).optional(),
 });
@@ -246,8 +265,13 @@ export async function recordLessonEngagement(
       sessionCount: true,
       videoRanges: true,
       pdfPages: true,
+      videoKeyPcts: true,
     },
   });
+
+  const keyPcts = input.videoKeys
+    ? mergeVideoKeyPcts((existing?.videoKeyPcts as Record<string, number> | null) ?? null, input.videoKeys)
+    : null;
 
   const mergedRanges = input.videoRanges
     ? mergeVideoRanges(
@@ -281,10 +305,12 @@ export async function recordLessonEngagement(
       ...next,
       videoRanges: mergedRanges ?? undefined,
       lastVideoPositionSec: input.videoPositionSec,
+      videoKeyPcts: keyPcts ?? undefined,
       pdfPages: (nextPdf as unknown as Prisma.InputJsonValue | null) ?? undefined,
     },
     update: {
       ...next,
+      ...(keyPcts ? { videoKeyPcts: keyPcts } : {}),
       ...(mergedRanges !== undefined ? { videoRanges: mergedRanges } : {}),
       ...(input.videoPositionSec !== undefined
         ? { lastVideoPositionSec: input.videoPositionSec }

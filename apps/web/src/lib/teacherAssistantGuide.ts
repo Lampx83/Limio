@@ -130,6 +130,28 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "diem-danh-qr",
+    title: "Điểm danh QR: mở phiên chiếu mã kèm quiz ngắn",
+    keywords: ["điểm danh qr", "mã qr", "quét mã", "quét qr", "điểm danh bằng quiz", "mở điểm danh", "đại học", "chưa chia lớp", "chưa xếp lớp"],
+    destinationIds: ["my_courses"],
+    body: `Thầy/cô mở phiên bằng nút "Điểm danh QR": cạnh tên lớp ở trang lớp (trong khoá, tab "Lớp học"), ở trang điểm danh của một buổi, hoặc trong thông báo học viên chưa được xếp lớp ở tab "Lớp học" (khoá chưa chia lớp thì nút này dùng cho cả khoá). Lớp đang trong giờ một buổi thì dùng buổi đó; lớp chưa đặt lịch thì Limio tự tạo một "Buổi điểm danh"; lớp đã đặt lịch mà ngoài giờ thì phải thêm buổi dạy bù trước. Chọn 1 đến 20 câu từ "Ngân hàng câu hỏi" (chỉ câu chấm tự động được) hoặc bấm "+ Gõ câu hỏi nhanh". Ở "Cài đặt" có "Mỗi sinh viên làm (số câu)", "Thời gian làm bài (giây)", "Thời gian nhận người vào (phút)", "Số câu đúng tối thiểu" (để 0 thì nộp kịp giờ là có mặt) và "Quét lại mã khi nộp". Bấm "Mở điểm danh", rồi "Màn chiếu" để chiếu mã QR đổi 20 giây một lần. Sinh viên quét bằng camera điện thoại, đăng nhập, bấm "Bắt đầu", trả lời và bấm "Nộp"; họ không thấy đáp án đúng. Bắt đầu làm muộn hơn 15 phút thì ghi đi muộn. Quiz này không tính vào bảng điểm.`,
+    useCases: [
+      `Đầu giờ ở giảng đường đông, thầy/cô chiếu mã QR kèm hai câu ôn bài trước, cả lớp điểm danh trong vài phút thay cho việc gọi tên.`,
+      `Khoá chưa chia lớp, học viên tự ghi danh: thầy/cô bấm Điểm danh QR ở tab Lớp học để điểm danh cho cả khoá mà không cần đặt lịch.`,
+    ],
+  },
+  {
+    id: "diem-danh-qr-theo-doi",
+    title: "Điểm danh QR: theo dõi, chống gian lận, ghi vắng và giới hạn",
+    keywords: ["điểm danh qr", "chống gian lận", "điểm danh hộ", "nên kiểm tra", "máy lạ", "dùng chung máy", "ghi vắng", "đến muộn", "màn chiếu", "gps"],
+    destinationIds: ["my_courses"],
+    body: `Màn theo dõi của phiên điểm danh QR chia bốn nhóm "Đã có mặt", "Đang làm", "Chưa đạt / chưa nộp", "Chưa quét" và gắn nhãn "Nên kiểm tra" ("Thử dùng chung máy", "Máy của người khác", "Máy lạ") để thầy/cô tự gọi kiểm tra, không tự phạt ai; "Màn chiếu" chỉ hiện con số, không hiện tên. Có "+2 phút" và "Kết thúc". Sau khi kết thúc, "Ghi vắng cho n người chưa điểm danh" hiện danh sách tên và chỉ ghi khi thầy/cô xác nhận; dòng đã có không bị đè, còn "Mở phiên mới" dành cho người đến muộn. Sửa kết quả ở "Trang điểm danh của buổi". Với nhóm chưa xếp lớp, "Xem điểm danh" mở trang chuyên cần của nhóm; lớp không thuộc trung tâm cũng hiện "Chuyên cần" và "Buổi đã điểm danh" ở trang lớp khi đã có dữ liệu. Chống gian lận: mã đổi 20 giây, phải đăng nhập và thuộc lớp, một trình duyệt chỉ điểm danh cho một người trong cả buổi. Giới hạn: không dùng định vị GPS; bạn trong lớp gửi link, ảnh mã hoặc gọi video cho người vắng thì người đó mở trong khoảng 25 giây vẫn điểm danh được, dùng điện thoại quen của mình thì không bị gắn nhãn nào (bật "Quét lại mã khi nộp" làm khó hơn); máy hỏng camera thì thầy/cô đánh dấu tay; nên đối chiếu số người có mặt với số người đếm được trong phòng.`,
+    useCases: [
+      `Thấy vài bạn bị gắn nhãn Nên kiểm tra, thầy/cô gọi tên đúng các bạn đó thay vì điểm danh lại cả lớp.`,
+      `Cuối phiên, thầy/cô xem danh sách người chưa quét, hỏi lại trong lớp rồi mới bấm ghi vắng để không ghi oan bạn quên mang điện thoại.`,
+    ],
+  },
+  {
     id: "nhan-xet-sau-buoi",
     title: "Kết thúc buổi, tổng kết gửi cả lớp và nhận xét từng học viên",
     keywords: ["kết thúc buổi", "tổng kết buổi", "nhận xét", "nhận xét học viên", "gửi email phụ huynh", "bài về nhà", "sau buổi học", "đính chính", "học bù"],
@@ -207,6 +229,17 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "tu-luan-de-thi-ai",
+    title: "Rubric và AI gợi ý điểm câu tự luận trong đề thi",
+    keywords: ["chấm tự luận đề thi", "rubric tự luận", "ai chấm tự luận", "gợi ý điểm tự luận", "chấm tự luận hàng loạt", "chấm lại sau khi sửa rubric", "chốt theo đề xuất ai", "chấm bài thi viết", "tiêu chí chấm tự luận"],
+    destinationIds: ["exam_history", "exams"],
+    body: `Mở trang "Chấm bài" của đề thi có câu tự luận (từ Lịch sử thi bấm "Chấm bài · n", hoặc từ trang đề). Đầu trang có khối "Rubric chấm tự luận": bấm "Nhập / sửa rubric", gõ tiêu chí cho từng câu (một ô văn bản tự do, tối đa 5.000 ký tự) rồi bấm "Lưu rubric"; sửa được cả khi đã có bài nộp và không đổi điểm đã chấm. Ngay dưới có khung "✨ Gợi ý điểm tự luận bằng AI cho cả đề": bấm "Gợi ý điểm bằng AI cho n bài tự luận chưa chấm", hộp xác nhận cho biết số bài, ước lượng token, số dư ví của thầy/cô và có ô chọn một câu hoặc tất cả; bấm "Bắt đầu". Lô chạy nền nên đóng trang vẫn chạy, có thanh tiến độ và nút "Dừng". AI chỉ lưu đề xuất, chưa có điểm nào được ghi và học viên không thấy đề xuất; thẻ từng bài hiện "AI đề xuất" và điền sẵn điểm để thầy/cô xem lại rồi bấm "Chấm điểm". Bài bỏ trống không gọi AI. Sửa rubric xong, đề xuất cũ được đánh dấu chấm theo rubric cũ và khung có nút "Chấm lại n bài (sau khi sửa rubric)". Muốn chốt nhanh: bấm "Chọn tất cả n bài" (hoặc tích từng bài) rồi "Chốt theo đề xuất AI cho n bài"; lúc này điểm và nhận xét của AI đến tay học viên nên có hỏi xác nhận. Bài đã chốt không bị chạy lại ở đây; muốn chấm lại thì "Sửa điểm" rồi "Gợi ý chấm". Bộ lọc "Chỉ bài có đề xuất AI" và theo từng câu nằm trên danh sách chờ chấm. Chỉ người sửa được đề dùng khối này.`,
+    useCases: [
+      `Đề thi giữa kỳ có hai câu tự luận cho bốn mươi sinh viên, thầy/cô nhập rubric từng câu rồi cho AI gợi ý điểm cả đề một lần, sau đó xem lại và chốt những bài đồng ý với đề xuất.`,
+      `Chấm thử xong thấy rubric còn mơ hồ, thầy/cô sửa rubric rồi bấm "Chấm lại n bài (sau khi sửa rubric)" để AI chấm lại theo tiêu chí mới.`,
+    ],
+  },
+  {
     id: "phieu-khao-sat",
     title: "Phiếu khảo sát trước và sau (không chấm điểm)",
     keywords: ["khảo sát", "phiếu khảo sát", "bảng hỏi", "pre post", "trước sau", "lần đo", "thang likert", "thang trượt", "thực nghiệm", "nghiên cứu", "xuất câu trả lời", "mã câu"],
@@ -245,7 +278,7 @@ export const GUIDES: readonly GuideEntry[] = [
     title: "AI gợi ý điểm vấn đáp cho cả đề",
     keywords: ["chấm vấn đáp hàng loạt", "ai chấm vấn đáp cả lớp", "chấm cả đề vấn đáp", "chốt theo đề xuất ai", "gợi ý điểm vấn đáp", "chấm nhanh vấn đáp", "mã sinh viên", "xuất điểm vấn đáp"],
     destinationIds: ["oral_exams"],
-    body: `Mở đề vấn đáp, bấm "Chấm bài", rồi ở đầu danh sách lượt bấm "Gợi ý điểm bằng AI cho n lượt chưa chấm". Hộp xác nhận cho biết số lượt, ước lượng token cần và số dư ví của thầy/cô; bấm "Bắt đầu" để chạy. Lô chạy nền nên đóng trang vẫn chạy, có thanh tiến độ và nút "Dừng". AI chỉ lưu đề xuất, chưa có điểm nào được chốt và sinh viên không thấy đề xuất. Danh sách hiện "AI gợi ý" cạnh từng lượt; mở lượt thì điểm đã điền sẵn để thầy/cô xem lại rồi mới bấm "Chốt điểm". Muốn chốt nhanh, tích các lượt có đề xuất rồi bấm "Chốt theo đề xuất AI cho n lượt"; lúc này điểm và nhận xét tóm tắt của AI đến tay sinh viên nên có hỏi xác nhận. Ví không đủ cho cả đề thì chỉ chạy phần đầu vừa ví; muốn chạy lại cả lượt đã có đề xuất thì tích "Chạy lại cả lượt đã có đề xuất (tốn thêm token)". File "Xuất điểm (Excel)" có cột "Mã sinh viên" do sinh viên tự khai ở Cài đặt, để trống nếu chưa khai.`,
+    body: `Mở đề vấn đáp, bấm "Chấm bài", rồi ở đầu danh sách lượt bấm "Gợi ý điểm bằng AI cho n lượt chưa chấm". Hộp xác nhận cho biết số lượt, ước lượng token cần và số dư ví của thầy/cô; bấm "Bắt đầu" để chạy. Lô chạy nền nên đóng trang vẫn chạy, có thanh tiến độ và nút "Dừng". AI chỉ lưu đề xuất, chưa có điểm nào được chốt và sinh viên không thấy đề xuất. Danh sách hiện "AI gợi ý" cạnh từng lượt; mở lượt thì điểm đã điền sẵn để thầy/cô xem lại rồi mới bấm "Chốt điểm". Muốn chốt nhanh, tích các lượt có đề xuất rồi bấm "Chốt theo đề xuất AI cho n lượt"; lúc này điểm và nhận xét tóm tắt của AI đến tay sinh viên nên có hỏi xác nhận. Ví không đủ cho cả đề thì chỉ chạy phần đầu vừa ví; đã sửa rubric và muốn AI chấm lại thì bấm "Chấm lại n lượt đã có đề xuất (sau khi sửa rubric)" ở đầu danh sách, hộp xác nhận sẽ tự tích "Chạy lại cả lượt đã có đề xuất (tốn thêm token)". Lượt đã chốt điểm không bị chạy lại ở đây; muốn chấm lại lượt đó thì mở lượt, bấm "Sửa điểm" rồi "Chấm bằng AI". File "Xuất điểm (Excel)" có cột "Mã sinh viên" do sinh viên tự khai ở Cài đặt, để trống nếu chưa khai.`,
     useCases: [
       `Lớp ba mươi sinh viên vừa thi vấn đáp xong, thầy/cô cho AI gợi ý điểm cả đề một lần rồi xem lại từng lượt và chốt những lượt đồng ý với đề xuất.`,
       `Cần nộp bảng điểm vấn đáp cho khoa, thầy/cô bấm "Xuất điểm (Excel)" và đối chiếu theo cột "Mã sinh viên".`,
@@ -497,11 +530,24 @@ export const GUIDES: readonly GuideEntry[] = [
       `Một bạn đọc báo đã chuyển khoản nhầm hai lần; thầy/cô hoàn một khoản ở ngân hàng rồi vào "Đơn hàng và hoàn tiền", tìm theo mã đơn bạn ấy gửi và xác nhận hoàn để đóng quyền học của đơn thừa.`,
     ],
   },
+  {
+    id: "plans",
+    title: "Gói tài khoản: xem gói, hạn mức, mua và gia hạn",
+    keywords: ["gói", "gói tài khoản", "nâng cấp", "nâng cấp gói", "hạn mức", "dung lượng", "lượt vấn đáp", "gia hạn", "dùng thử", "hết hạn", "mua gói", "thanh toán", "gói pro"],
+    destinationIds: ["plans"],
+    body: `Trang "Gói tài khoản" ở menu "Phân tích và Báo cáo" (chỉ hiện khi Limio đã bật tầng gói). Ba phần: "Gói đang dùng" (tên gói, gói cá nhân hay của tổ chức, dòng "Dùng đến hết ngày ..."; chưa có gói thì là "Miễn phí"), "Mức đã dùng tháng này" ("Vấn đáp AI" theo lượt, "Dung lượng" theo MB) và "So sánh các gói" (mỗi gói một thẻ ghi hạn mức và giá; gói đang dùng ghi "Đang dùng", chưa có gói thì thẻ Miễn phí ghi "Đang dùng"; gói đang dùng đã cao hơn thì thẻ ghi "Gói hiện tại của thầy/cô đã rộng hơn gói này." nhưng vẫn mua được). Nút ở thẻ theo kỳ 1 tháng hoặc 1 năm, ghi kèm giá. Chỉ gói thầy/cô tự mua mới có nút gia hạn; gói dùng thử hay gói tổ chức cung cấp thì nút vẫn là mua. Bấm nút sang cổng SePay; trả xong gói mới hiện sau vài giây. Trang ghi "Thanh toán trực tuyến chưa mở" thì không có nút mua, thầy/cô liên hệ Limio. Đang dùng thử thì gói mua bắt đầu khi hết dùng thử; gia hạn cộng thêm một kỳ sau ngày hết hạn hiện tại, không mất ngày còn lại. Lượt vấn đáp AI của học viên trừ token ở ví người tạo đề; ví hết thì không bắt đầu được lượt mới (lượt đang làm vẫn xong), mua thêm ở trang Token AI. Dùng thử không giới hạn số lượt, chỉ giới hạn token. Chạm hạn mức thì gói cá nhân có nút "Nâng cấp gói", gói tổ chức thì liên hệ quản trị viên của tổ chức. Trong 30 ngày cuối, đầu trang có thanh báo kèm "Xem gói"; email nhắc gửi trước 14 ngày và 3 ngày. Limio chưa tự động gia hạn.`,
+    useCases: [
+      `Thầy/cô đang gần hết lượt vấn đáp AI trong tháng và muốn biết đã dùng bao nhiêu, rồi quyết định có nâng cấp gói hay không.`,
+      `Thầy/cô thấy học viên báo không bắt đầu được lượt vấn đáp vì ví token AI của thầy/cô đã hết, và muốn biết mua thêm ở đâu.`,
+      `Thầy/cô đã tự mua gói Pro, nhận email nhắc gói sắp hết hạn và bấm nút gia hạn 1 năm ở thẻ Pro trước khi hết; một năm mới được cộng tiếp sau ngày hết hạn hiện tại nên những ngày còn lại không bị mất.`,
+      `Thầy/cô đang dùng thử và muốn mua gói Pro sớm; trang sẽ cho biết gói mua bây giờ chỉ bắt đầu tính khi hết dùng thử.`,
+    ],
+  },
 ];
 
 /** Những điều Limio CHƯA có, để trợ lý không hứa nhầm. Luôn đưa vào prompt (ngắn). */
 export const ASSISTANT_LIMITS =
-  "Limio chưa có: gửi thông báo cho cả lớp; chuyển bài tập sang bài học khác (tạo lại ở bài đúng rồi xoá bài cũ); đính kèm tệp làm rubric (chỉ dán chữ); kéo thả để đổi thứ tự chương (đổi bằng ô Order); bảng tiêu chí chấm nhiều cột và hàng cho bài tập, đề thi hay vấn đáp (rubric ở đó chỉ là một ô văn bản tự do, nhưng AI có đọc nó khi gợi ý điểm; riêng nhiệm vụ Đấu trường chấm chéo có bảng tiêu chí); cài đặt XP hoặc huy hiệu cho giảng viên (chỉ có điểm XP trong Đấu trường); Thư viện mẫu, Template và Soạn kịch bản của Limio-Live (đang phát triển); chức năng đợt thi (chỉ có ca thi và phòng thi); giáo viên check-in; trung tâm tự đóng gói giáo án của mình thành giáo trình dùng lại (giáo trình dựng sẵn do quản trị Limio phát hành); giảng viên trung tâm đề nghị nghỉ hoặc đổi buổi, hay ghi chú riêng vào giáo án; báo cáo sau buổi dạy theo từng học viên; AI chấm ảnh, video hoặc PDF scan.";
+  "Limio chưa có: điểm danh theo định vị GPS hoặc bằng mã số gõ tay (điểm danh QR cũng không chặn được việc bạn trong lớp gửi link, ảnh mã hoặc gọi video cho người vắng để họ điểm danh từ xa); gửi thông báo cho cả lớp; chuyển bài tập sang bài học khác (tạo lại ở bài đúng rồi xoá bài cũ); đính kèm tệp làm rubric (chỉ dán chữ); kéo thả để đổi thứ tự chương (đổi bằng ô Order); bảng tiêu chí chấm nhiều cột và hàng cho bài tập, đề thi hay vấn đáp (rubric ở đó chỉ là một ô văn bản tự do, nhưng AI có đọc nó khi gợi ý điểm; riêng nhiệm vụ Đấu trường chấm chéo có bảng tiêu chí); cài đặt XP hoặc huy hiệu cho giảng viên (chỉ có điểm XP trong Đấu trường); Thư viện mẫu, Template và Soạn kịch bản của Limio-Live (đang phát triển); chức năng đợt thi (chỉ có ca thi và phòng thi); giáo viên check-in; trung tâm tự đóng gói giáo án của mình thành giáo trình dùng lại (giáo trình dựng sẵn do quản trị Limio phát hành); giảng viên trung tâm đề nghị nghỉ hoặc đổi buổi, hay ghi chú riêng vào giáo án; báo cáo sau buổi dạy theo từng học viên; AI chấm ảnh, video hoặc PDF scan; tự động gia hạn gói định kỳ (mỗi kỳ thầy/cô bấm gia hạn); hoàn tiền phần còn lại của gói cũ khi đổi gói; mua gói của tổ chức ở trang Gói tài khoản (gói tổ chức do Limio cấp, liên hệ Limio hoặc quản trị viên của tổ chức).";
 
 // ── Chọn mục liên quan ───────────────────────────────────────────────────────
 
@@ -522,10 +568,16 @@ export const MAX_GUIDES_PER_TURN = 3;
  * cộng nửa điểm cho từ khoá xuất hiện ở các câu trước của giảng viên (giữ mạch hội thoại: "vậy bước tiếp theo?").
  * Không khớp mục nào thì trả mảng rỗng (câu chào, trò chuyện) — prompt không phải mang hướng dẫn.
  */
-export function selectGuides(message: string, previousUserMessages: readonly string[] = [], max = MAX_GUIDES_PER_TURN): GuideEntry[] {
+export function selectGuides(
+  message: string,
+  previousUserMessages: readonly string[] = [],
+  max = MAX_GUIDES_PER_TURN,
+  /** Mã mục không dạy trên máy chủ này (vd "plans" khi tầng gói tắt). */
+  exclude: ReadonlySet<string> = new Set(),
+): GuideEntry[] {
   const now = normalize(message);
   const before = normalize(previousUserMessages.slice(-2).join(" "));
-  const scored = GUIDES.map((g) => {
+  const scored = GUIDES.filter((g) => !exclude.has(g.id)).map((g) => {
     let score = 0;
     for (const k of g.keywords) {
       const key = normalize(k);
@@ -546,12 +598,13 @@ export function selectGuides(message: string, previousUserMessages: readonly str
  * (vd ngày trong năm + độ dài hội thoại). Dùng khi chưa có mục hướng dẫn nào khớp (giảng viên chưa có ý tưởng): mỗi
  * ngày, mỗi lượt thấy một nhóm gợi ý khác nhau thay vì lần nào cũng cùng ba tính năng quen thuộc.
  */
-export function pickIdeaSeeds(seed: number, n = 5): string[] {
-  const total = GUIDES.length;
+export function pickIdeaSeeds(seed: number, n = 5, exclude: ReadonlySet<string> = new Set()): string[] {
+  const pool = GUIDES.filter((g) => !exclude.has(g.id));
+  const total = pool.length;
   const start = ((Math.floor(seed) % total) + total) % total;
   const out: string[] = [];
   for (let i = 0; i < Math.min(n, total); i++) {
-    const g = GUIDES[(start + i * 3) % total]!; // bước 3 để các mục liền kề (cùng chủ đề) không vào cùng lượt
+    const g = pool[(start + i * 3) % total]!; // bước 3 để các mục liền kề (cùng chủ đề) không vào cùng lượt
     const u = g.useCases[(Math.floor(seed / total) + i) % g.useCases.length]!;
     out.push(`${g.title}: ${u}`);
   }

@@ -1,3 +1,4 @@
+import { assertStorageQuotaResponse } from "@/lib/storageQuota";
 import { NextResponse } from "next/server";
 import { requireFeature } from "@/lib/session";
 import { allow } from "@/lib/rate-limit";
@@ -49,6 +50,10 @@ export async function POST(req: Request) {
     }
     input = Buffer.from(await file.arrayBuffer());
   }
+
+  // Cả ảnh tải từ máy lẫn ảnh máy chủ lấy từ địa chỉ đều được lưu ⇒ kiểm theo byte thật của ảnh.
+  const quotaBlock = await assertStorageQuotaResponse(userId, input.length);
+  if (quotaBlock) return quotaBlock;
 
   const saved = await saveSlideImage(userId, input);
   if (!saved) return NextResponse.json({ error: "not_image" }, { status: 415 });

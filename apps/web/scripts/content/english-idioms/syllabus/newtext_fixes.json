@@ -1,0 +1,115 @@
+{
+ "l246-2": {
+  "sentence": "After a huge lunch, my uncle patted his stomach and said, quite seriously, that he was heavy with child.",
+  "isCorrect": false,
+  "why": "'Heavy with child' means pregnant; it cannot describe a man who has eaten too much."
+ },
+ "l246-3": {
+  "tip": "'Grig' is an old word you will rarely meet outside this phrase, so learn the whole phrase together and picture someone who cannot stop laughing."
+ },
+ "l246-4": {
+  "sentence": "Completely at ease, she answered every question at once, like a deer in the headlights.",
+  "isCorrect": false,
+  "why": "A deer in the headlights is frozen and unable to react, the opposite of someone who answers at once."
+ },
+ "l247-2": {
+  "tip": "Think of giving a hard nut one blow with a hammer: you may not open it, but you have had a try.",
+  "sentence": "I refuse to even try the puzzle, so I will take a crack at it.",
+  "isCorrect": false,
+  "why": "To take a crack at something is to try it, so someone who refuses to try is not doing that."
+ },
+ "l247-3": {
+  "sentence": "He took one for the team by keeping the whole bonus for himself.",
+  "isCorrect": false,
+  "why": "Taking one for the team means giving something up for the group, not taking more for yourself."
+ },
+ "l247-4": {
+  "examples": [
+   "I pay a gardener, yet I was out mowing the lawn; my neighbour asked why I keep a dog and bark myself.",
+   "We already have an accountant for the tax return, so why keep a dog and bark yourself?"
+  ],
+  "sentence": "You are paying a cleaner, so put that mop down: don't keep a dog and bark yourself.",
+  "isCorrect": true,
+  "why": "The speaker tells someone not to do a job they are already paying another person to do."
+ },
+ "l248-2": {
+  "sentence": "I really have no idea, but I know beyond a shadow of a doubt that it might possibly rain.",
+  "isCorrect": false,
+  "why": "The phrase means complete certainty, which clashes with having no idea."
+ },
+ "l248-3": {
+  "sentence": "They had a heart-to-heart in which neither of them said a single word about how they felt.",
+  "isCorrect": false,
+  "why": "A heart-to-heart is an open talk about feelings."
+ },
+ "l248-4": {
+  "register": "literary · verb phrase",
+  "examples": [
+   "Late that night he decided to bare his soul to his oldest friend.",
+   "Few people bare their souls the first time they meet."
+  ],
+  "tipKind": "trap",
+  "tip": "Write 'bare', which means uncover, not 'bear', which means carry. 'One's' changes with the person: bare my soul, bare her soul.",
+  "situation": "After years of pretending everything was fine, Lena finally told her sister every fear and regret she had been hiding.",
+  "sentence": "In her letters she bares her soul, writing down feelings she has never shown anyone.",
+  "isCorrect": true,
+  "why": "She openly reveals her deepest feelings.",
+  "gap": "bare one's ____",
+  "gapAnswers": [
+   "soul"
+  ]
+ },
+ "l249-2": {
+  "sentence": "The goalkeeper has returned to form and now lets in more easy goals than ever before.",
+  "isCorrect": false,
+  "why": "Returning to form means playing as well as before, not worse than ever."
+ },
+ "l249-3": {
+  "sentence": "Practice makes perfect, so there is no point in rehearsing your speech even once.",
+  "isCorrect": false,
+  "why": "The proverb encourages repeated practice."
+ },
+ "l249-4": {
+  "gap": "dripping water hollows a ____",
+  "gapAnswers": [
+   "stone"
+  ]
+ },
+ "moi-1": {
+  "sentence": "He is such a tough cookie that he burst into tears and gave up at the first complaint.",
+  "isCorrect": false,
+  "why": "Someone who gives up at the first complaint is not strong or determined."
+ },
+ "moi-4": {
+  "sentence": "The kind note from her neighbour was the last straw, and she smiled happily all afternoon.",
+  "isCorrect": false,
+  "why": "The last straw is a final annoyance that ends someone's patience, not a pleasant surprise."
+ },
+ "moi-5": {
+  "gap": "cut ____",
+  "gapAnswers": [
+   "corners"
+  ]
+ },
+ "moi-6": {
+  "examples": [
+   "The company's huge debt is the elephant in the room at every board meeting.",
+   "Nobody mentions the cancelled wedding, but it is the elephant in the room."
+  ]
+ },
+ "moi-7": {
+  "sentence": "Diamonds that size are a dime a dozen, so the museum guards its only one day and night.",
+  "isCorrect": false,
+  "why": "Something that is a dime a dozen is very common, not a unique treasure."
+ },
+ "moi-9": {
+  "sentence": "It was a wild goose chase: they walked straight to the missing key and found it within a minute.",
+  "isCorrect": false,
+  "why": "A wild goose chase is a long search that gets nowhere."
+ },
+ "moi-10": {
+  "sentence": "With all five judges already on her side, her victory was a long shot that could hardly fail.",
+  "isCorrect": false,
+  "why": "A long shot has only a small chance of success."
+ }
+}

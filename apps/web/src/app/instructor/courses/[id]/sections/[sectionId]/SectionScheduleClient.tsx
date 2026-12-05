@@ -19,6 +19,8 @@ export interface ScheduleMeeting {
   status: MeetingStatus;
   cancelReason: string | null;
   makeupOfId: string | null;
+  /** Buổi tự tạo khi mở điểm danh QR ở lớp chưa đặt lịch: không có số, không tính vào lịch. */
+  adhoc: boolean;
   locked: boolean;
   plan: {
     courseSlug: string;
@@ -484,7 +486,7 @@ export default function SectionScheduleClient({
             return (
               <li key={m.id} className={`px-4 py-3 text-sm ${m.status === "cancelled" ? "opacity-70" : ""}`}>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <span className="w-16 font-semibold">{m.seq ? `Buổi ${m.seq}` : "—"}</span>
+                  <span className={m.adhoc ? "font-semibold" : "w-16 font-semibold"}>{m.adhoc ? "Buổi điểm danh" : m.seq ? `Buổi ${m.seq}` : "—"}</span>
                   <span className={m.status === "cancelled" ? "line-through" : ""}>
                     {formatVN(m.startsAt, { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" })} ·{" "}
                     {formatTime(m.startsAt)}–{formatTime(m.endsAt)}

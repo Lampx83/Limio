@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { CourseBookLine, CourseHeroCover } from "./CourseHeroBook";
+import { CourseBookLine, CourseFlipbookLink, CourseHeroCover } from "./CourseHeroBook";
 
 describe("CourseBookLine (AC1)", () => {
   it("đủ ba trường: một dòng 'Nhà xuất bản · Tác giả · Lần xuất bản'", () => {
@@ -31,5 +31,17 @@ describe("CourseHeroCover (AC2)", () => {
 
   it("không có ảnh: không dựng gì", () => {
     expect(renderToStaticMarkup(<CourseHeroCover url={null} />)).toBe("");
+  });
+});
+
+describe("CourseFlipbookLink", () => {
+  it("khoá có sách lật: một đường dẫn thường tới trang đọc (tải cả trang, không qua router)", () => {
+    const html = renderToStaticMarkup(<CourseFlipbookLink courseSlug="english-idioms" label="Read the book" />);
+    expect(html).toContain('href="/read/english-idioms"');
+    expect(html).toContain("Read the book");
+  });
+
+  it("khoá không có sách: không dựng gì", () => {
+    expect(renderToStaticMarkup(<CourseFlipbookLink courseSlug="tieng-anh-6" label="Read the book" />)).toBe("");
   });
 });

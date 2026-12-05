@@ -9,8 +9,8 @@ Nguồn: phản hồi học viên + `docs/mockup/ngoai-ngu-ux.html` (đề xuấ
 - **A4.** Từ `lg` trở lên: không đổi bố cục; chỉ thêm nút "Aa" ở hàng đường dẫn.
 
 ## D. Tuỳ chọn đọc "Aa"
-- **D1.** "Aa" mở bảng có: Pinyin (Luôn hiện / Chạm để xem / Ẩn — chỉ khi khoá có pinyin) và Cỡ chữ (Vừa / Lớn / Rất lớn).
+- **D1.** "Aa" mở bảng có: Pinyin (Luôn hiện / Chạm để xem / Ẩn — chỉ khi khoá có pinyin và bài đang có chữ pinyin) và Bản dịch (khi bài có đoạn bản dịch). Bài không có cả hai thì không có nút "Aa".
 - **D2.** Ẩn = pinyin biến mất hẳn (không làm mờ). Chạm để xem = ẩn sẵn; chạm vào câu/khối thì hiện pinyin của khối đó, chạm lần nữa thì ẩn. Chạm vào nút, liên kết, ô nhập không kích hoạt việc này.
 - **D3.** Lựa chọn nhớ theo khoá (`localStorage`, khoá `limio:reader:<slug>`), lần dựng đầu (máy chủ) luôn là mặc định để không lệch hydration; hỏng/thiếu dữ liệu thì về mặc định.
-- **D4.** Cỡ chữ chỉ đổi phần nội dung bài, không đổi thanh điều hướng.
+- **D4.** Không có chỉnh cỡ chữ (thầy bỏ ngày 4/12/2026); người cần chữ to dùng phóng to của trình duyệt. Giá trị cỡ chữ còn lưu trong trình duyệt được bỏ qua.
 - Ngoài phạm vi P0: lựa chọn Bản dịch (các nút Phiên âm/Nghĩa/Bản dịch hiện có đã ẩn hẳn).

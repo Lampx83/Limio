@@ -15,6 +15,7 @@
  *            (bỏ lớp mặc định) → chữ "Lớp" ghi tay cũ (metadata.class).
  */
 
+import { cleanScoreOrNull } from "./score-round";
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { canEditSession } from "./exam-rounds";
 import { attemptResultStatus, type ExamResultRowStatus } from "./results";
@@ -166,7 +167,7 @@ export async function listSessionRosterResults(
       attemptId: a?.id ?? null,
       attemptCount: attempts.length,
       tabSwitchCount: a?._count.incidents ?? 0,
-      score: a?.score ?? null,
+      score: cleanScoreOrNull(a?.score),
       scorePct: a?.scorePct ?? null,
       submittedAt: a?.submittedAt?.toISOString() ?? null,
       needsGrading: a ? a.answers.some((x) => x.needsGrading) : false,

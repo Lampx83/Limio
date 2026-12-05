@@ -17,6 +17,7 @@ const base: MeetingItem = {
   cancelReason: null,
   makeupOfId: null,
   locked: false,
+  adhoc: false,
   plan: null,
   planCustomized: false,
   planTopic: null,

@@ -16,6 +16,7 @@ import * as XLSX from "xlsx";
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { isOrgAdminOf } from "../auth/roles";
 import { addOrgMember, OrgMemberError } from "./members";
+import { PlanLimitError } from "../plans/quota";
 
 /** Trần số dòng mỗi lần: mỗi dòng tạo user (+ có thể gửi mail) tuần tự trong 1 request. */
 export const MEMBER_IMPORT_MAX_ROWS = 500;
@@ -266,8 +267,9 @@ export async function importOrgMembers(
       }
     } catch (e) {
       // Trạng thái đổi giữa preview và import (race): vẫn chỉ hỏng dòng này.
-      const reason = e instanceof OrgMemberError ? e.code : "unexpected_error";
-      if (!(e instanceof OrgMemberError)) console.error("[org-member-import] row failed", e);
+      const known = e instanceof OrgMemberError || e instanceof PlanLimitError;
+      const reason = e instanceof OrgMemberError ? e.code : e instanceof PlanLimitError ? e.code : "unexpected_error";
+      if (!known) console.error("[org-member-import] row failed", e);
       results.push({ line: row.line, email: row.email, outcome: "failed", reason });
       tally.failed++;
     }

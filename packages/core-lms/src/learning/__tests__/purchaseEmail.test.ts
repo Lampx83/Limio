@@ -92,6 +92,62 @@ describe("email kích hoạt bằng mã", () => {
   });
 });
 
+describe("email xác nhận mua gói", () => {
+  it("đơn gói dùng mẫu plan.purchase_confirmation với ngày của dòng mua", async () => {
+    const user = await makeUser("pe-plan-1@e.com");
+    const plan = await prisma.plan.create({ data: { key: "pe-pro", name: "Pro", scope: "individual", isPublic: true } });
+    const price = await prisma.planPrice.create({ data: { planId: plan.id, period: "year", amountVnd: 990_000 } });
+    const order = await prisma.order.create({
+      data: { userId: user, planPriceId: price.id, amountCents: 990_000, currency: "VND", provider: "sepay_pg", status: "pending", providerRef: "LMPEPLAN1" },
+    });
+    await prisma.subscription.create({
+      data: { planId: plan.id, userId: user, source: "purchase", startsAt: new Date("2026-11-29T03:00:00Z"), endsAt: new Date("2027-11-29T03:00:00Z"), orderId: order.id },
+    });
+    sendTemplatedEmail.mockClear();
+    await prisma.order.update({ where: { id: order.id }, data: { status: "paid", paidAt: new Date() } });
+    const { sendOrderConfirmationEmail } = await import("../purchaseEmail");
+    await sendOrderConfirmationEmail(order.id, SITE);
+    expect(sendTemplatedEmail).toHaveBeenCalledTimes(1);
+    const call = sendTemplatedEmail.mock.calls[0]![0];
+    expect(call.key).toBe("plan.purchase_confirmation");
+    expect(call.to).toBe("pe-plan-1@e.com");
+    expect(call.variables).toMatchObject({
+      planName: "Pro",
+      periodLabel: "1 năm",
+      actionUrl: `${SITE}/me/goi`,
+      startsAt: "10:00 29/11/2026",
+      endsAt: "hết ngày 29/11/2027",
+      extendedUntil: "",
+    });
+    expect(call.variables.amount).toContain("990.000");
+  });
+
+  it("đơn gia hạn (dòng của đơn khác) ⇒ chỉ nói gia hạn đến ngày dùng cuối", async () => {
+    const user = await makeUser("pe-plan-2@e.com");
+    const plan = await prisma.plan.create({ data: { key: "pe-pro-2", name: "Pro", scope: "individual", isPublic: true } });
+    const price = await prisma.planPrice.create({ data: { planId: plan.id, period: "month", amountVnd: 99_000 } });
+    const first = await prisma.order.create({
+      data: { userId: user, planPriceId: price.id, amountCents: 99_000, currency: "VND", provider: "sepay_pg", status: "paid", providerRef: "LMPEPLAN2A" },
+    });
+    const second = await prisma.order.create({
+      data: { userId: user, planPriceId: price.id, amountCents: 99_000, currency: "VND", provider: "sepay_pg", status: "paid", paidAt: new Date(), providerRef: "LMPEPLAN2B" },
+    });
+    // 01/03/2027 00:00 giờ VN = 28/02/2027 17:00Z ⇒ ngày dùng cuối 28/02/2027.
+    await prisma.subscription.create({
+      data: { planId: plan.id, userId: user, source: "purchase", startsAt: new Date("2026-12-31T17:00:00Z"), endsAt: new Date("2027-02-28T17:00:00Z"), orderId: first.id },
+    });
+    sendTemplatedEmail.mockClear();
+    const { sendOrderConfirmationEmail } = await import("../purchaseEmail");
+    await sendOrderConfirmationEmail(second.id, SITE);
+    const call = sendTemplatedEmail.mock.calls[0]![0];
+    expect(call.variables).toMatchObject({ extendedUntil: "hết ngày 28/02/2027", startsAt: "" });
+    const { renderTemplate } = await vi.importActual<typeof import("../../email/templates")>("../../email/templates");
+    const r = await renderTemplate({ key: "plan.purchase_confirmation", variables: call.variables });
+    expect(r.text).toContain("Gia hạn đến: hết ngày 28/02/2027");
+    expect(r.text).not.toContain("Bắt đầu");
+  });
+});
+
 describe("định dạng", () => {
   it("số tiền VND và hạn truy cập", () => {
     expect(formatOrderAmount(199_000, "VND")).toContain("199.000");

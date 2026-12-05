@@ -12,7 +12,7 @@
  */
 import { z } from "zod";
 import { prisma, type PrismaClient } from "@feedbackme/db";
-import { LearningEventType, type AttendanceStatusValue } from "@feedbackme/shared-types";
+import { LearningEventType, type AttendanceMethodValue, type AttendanceStatusValue } from "@feedbackme/shared-types";
 import type { DbClient } from "../auth/tokens";
 import { emitEvent } from "../learning/events";
 import { assertCanTeachMeeting, assertCanViewSection } from "./teachingScope";
@@ -171,7 +171,8 @@ function windowOf(meeting: { startsAt: Date; endsAt: Date }, now: Date) {
   return { state, opensAt, closesAt };
 }
 
-function assertWritable(meeting: LoadedMeeting, now: Date) {
+/** Ném lỗi nếu buổi đã huỷ hoặc đang ngoài cửa sổ ghi điểm danh. */
+export function assertAttendanceWritable(meeting: { status: string; startsAt: Date; endsAt: Date }, now: Date) {
   if (meeting.status === "cancelled") throw new AttendanceError("meeting_cancelled");
   const w = windowOf(meeting, now);
   if (w.state === "not_open") throw new AttendanceError("attendance_not_open");
@@ -265,7 +266,7 @@ export async function markAttendance(
 ): Promise<{ changed: number }> {
   const meeting = await loadMeeting(actorUserId, meetingId, db);
   const input = parse(MarkInput, rawInput);
-  assertWritable(meeting, now);
+  assertAttendanceWritable(meeting, now);
 
   const [roster, existingRows] = await Promise.all([
     currentRosterIds(meeting.sectionId, db),
@@ -285,17 +286,17 @@ export async function markAttendance(
           await tx.studentAttendance.create({
             data: { meetingId, userId: e.userId, status: e.status, note: note ?? null, markedById: actorUserId, markedAt: now },
           });
-          await emitMarked(tx, actorUserId, meeting, e.userId, e.status, null);
+          await emitAttendanceMarked(tx, actorUserId, refOf(meeting), e.userId, e.status, null, "manual");
           changed++;
         } else if (old.status !== e.status) {
           await tx.studentAttendance.update({
             where: { id: old.id },
-            data: { status: e.status, ...(note !== undefined ? { note } : {}), markedById: actorUserId, markedAt: now },
+            data: { status: e.status, ...(note !== undefined ? { note } : {}), method: "manual", markedById: actorUserId, markedAt: now },
           });
-          await emitMarked(tx, actorUserId, meeting, e.userId, e.status, old.status);
+          await emitAttendanceMarked(tx, actorUserId, refOf(meeting), e.userId, e.status, old.status, "manual");
           changed++;
         } else if (note !== undefined && note !== old.note) {
-          await tx.studentAttendance.update({ where: { id: old.id }, data: { note } });
+          await tx.studentAttendance.update({ where: { id: old.id }, data: { note, method: "manual" } });
         }
       }
       return { changed };
@@ -312,7 +313,7 @@ export async function markAllPresent(
   now: Date = new Date(),
 ): Promise<{ marked: number }> {
   const meeting = await loadMeeting(actorUserId, meetingId, db);
-  assertWritable(meeting, now);
+  assertAttendanceWritable(meeting, now);
 
   const [roster, existingRows] = await Promise.all([
     currentRosterIds(meeting.sectionId, db),
@@ -328,7 +329,7 @@ export async function markAllPresent(
         await tx.studentAttendance.create({
           data: { meetingId, userId, status: "present", markedById: actorUserId, markedAt: now },
         });
-        await emitMarked(tx, actorUserId, meeting, userId, "present", null);
+        await emitAttendanceMarked(tx, actorUserId, refOf(meeting), userId, "present", null, "manual");
       }
       return { marked: todo.length };
     },
@@ -336,13 +337,17 @@ export async function markAllPresent(
   );
 }
 
-async function emitMarked(
+const refOf = (m: LoadedMeeting) => ({ id: m.id, sectionId: m.sectionId, courseId: m.section.courseId });
+
+/** Event `attendance.student.marked`: subject là học viên được điểm danh. Phải gọi trong cùng transaction ghi dòng. */
+export async function emitAttendanceMarked(
   tx: DbClient,
   actorUserId: string,
-  meeting: LoadedMeeting,
+  meeting: { id: string; sectionId: string; courseId: string },
   userId: string,
   status: AttendanceStatusValue,
   previousStatus: AttendanceStatusValue | null,
+  method: AttendanceMethodValue,
 ) {
   await emitEvent(
     userId,
@@ -350,12 +355,13 @@ async function emitMarked(
     {
       meetingId: meeting.id,
       sectionId: meeting.sectionId,
-      courseId: meeting.section.courseId,
+      courseId: meeting.courseId,
       status,
       previousStatus,
       markedById: actorUserId,
+      method,
     },
-    { courseId: meeting.section.courseId },
+    { courseId: meeting.courseId },
     tx,
   );
 }

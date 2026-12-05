@@ -2,10 +2,12 @@ import Link from "next/link";
 import { CalendarClock, Lightbulb, RotateCcw } from "lucide-react";
 import {
   SUGGESTION_TEXT,
+  dayTotal,
   nothingToReview,
   practiceWrongTotal,
   scheduleDayLabel,
   scheduleMax,
+  scheduleQuestionTotal,
   scheduleTotal,
   type PracticeReviewRow,
   type ScheduleDay,
@@ -27,6 +29,7 @@ export default function ReviewSchedule({
   courses,
   selected,
   dueToday,
+  questionsDueToday,
   days,
   practice,
   suggestion,
@@ -34,15 +37,18 @@ export default function ReviewSchedule({
   courses: Array<{ id: string; slug: string; title: string }>;
   selected: { id: string; slug: string; title: string };
   dueToday: number;
+  /** Số câu làm sai đến hạn hôm nay (ôn lại câu sai). Không truyền = trang không có khối này. */
+  questionsDueToday?: number;
   days: ScheduleDay[];
   practice: PracticeReviewRow[];
   suggestion: ReviewSuggestion | null;
 }) {
   const slug = selected.slug;
   const wrong = practiceWrongTotal(practice);
-  const done = nothingToReview({ dueToday, practiceWrong: wrong, hasSuggestion: !!suggestion });
+  const done = nothingToReview({ dueToday, questionsDue: questionsDueToday, practiceWrong: wrong, hasSuggestion: !!suggestion });
   const max = scheduleMax(days);
   const total = scheduleTotal(days);
+  const withQuestions = scheduleQuestionTotal(days) > 0;
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6">
@@ -90,6 +96,21 @@ export default function ReviewSchedule({
           ) : (
             <p className="text-meta mt-2">Hôm nay không có thẻ nào đến hạn.</p>
           )}
+          {questionsDueToday !== undefined && (
+            <div className="mt-4 border-t border-token pt-4" data-testid="rv-questions-today">
+              {questionsDueToday > 0 ? (
+                <>
+                  <div className="text-3xl font-bold tabular-nums text-amber-700">{questionsDueToday}</div>
+                  <p className="text-meta">câu làm sai đến hạn ôn</p>
+                  <Link href={`/me/on-tap?course=${encodeURIComponent(slug)}`} className="btn-primary btn-sm mt-3 inline-flex">
+                    Ôn câu làm sai
+                  </Link>
+                </>
+              ) : (
+                <p className="text-meta">Hôm nay không có câu làm sai nào đến hạn.</p>
+              )}
+            </div>
+          )}
         </section>
 
         <section aria-labelledby="rv-week" className="rounded-2xl border border-token bg-[rgb(var(--surface))] p-5">
@@ -100,14 +121,25 @@ export default function ReviewSchedule({
             {days.map((d, i) => (
               <li key={d.dayStart} className="flex items-center gap-3 text-sm">
                 <span className="w-24 shrink-0 text-muted">{scheduleDayLabel(d.dayStart, i)}</span>
-                <span className="h-2 flex-1 overflow-hidden rounded-full bg-[rgb(var(--surface-muted))]" aria-hidden>
-                  <span className="block h-full rounded-full bg-lime-500" style={{ width: `${Math.round((d.count / max) * 100)}%` }} />
+                <span
+                  className="flex h-2 flex-1 overflow-hidden rounded-full bg-[rgb(var(--surface-muted))]"
+                  title={withQuestions ? `${d.count} thẻ từ vựng · ${d.questions ?? 0} câu làm sai` : undefined}
+                  aria-hidden
+                >
+                  <span className="block h-full bg-lime-500" style={{ width: `${Math.round((d.count / max) * 100)}%` }} />
+                  <span className="block h-full bg-amber-500" style={{ width: `${Math.round(((d.questions ?? 0) / max) * 100)}%` }} />
                 </span>
-                <span className="w-8 text-right tabular-nums font-semibold">{d.count}</span>
+                <span className="w-8 text-right tabular-nums font-semibold">{dayTotal(d)}</span>
               </li>
             ))}
           </ul>
-          <p className="text-caption mt-2 text-muted">{total > 0 ? "Số thẻ từ vựng đến hạn mỗi ngày (thẻ quá hạn tính vào hôm nay)." : "Chưa có thẻ nào được lên lịch."}</p>
+          <p className="text-caption mt-2 text-muted">
+            {total === 0
+              ? "Chưa có thẻ nào được lên lịch."
+              : withQuestions
+                ? "Số thẻ từ vựng (xanh) và câu làm sai (cam) đến hạn mỗi ngày; thẻ và câu quá hạn tính vào hôm nay."
+                : "Số thẻ từ vựng đến hạn mỗi ngày (thẻ quá hạn tính vào hôm nay)."}
+          </p>
         </section>
       </div>
 

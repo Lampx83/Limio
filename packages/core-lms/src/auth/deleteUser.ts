@@ -106,6 +106,10 @@ export async function deleteUser(
     await tx.assignmentAiGradeBatch.deleteMany({ where: { startedById: targetUserId } });
     // Chấm vấn đáp bằng AI hàng loạt — các lô do người này bấm chạy (đề xuất nằm ở OralExamEvaluation, đã theo lượt thi).
     await tx.oralAiGradeBatch.deleteMany({ where: { startedById: targetUserId } });
+    // Chấm câu tự luận trong đề thi bằng AI hàng loạt — đề xuất điểm/lý do AI soạn về bài làm của người này (sinh viên)
+    // và các lô do người này bấm chạy (giảng viên). Bài làm được giữ ẩn danh nên đề xuất đi kèm phải xoá hẳn.
+    await tx.examAnswerAiSuggestion.deleteMany({ where: { answer: { attempt: { userId: targetUserId } } } });
+    await tx.examAiGradeBatch.deleteMany({ where: { startedById: targetUserId } });
     // LANG G7 — bài nói: file ghi âm là lời nói riêng của học viên. Bản chữ + góp ý xoá hẳn; liên kết file
     // trên bài nộp được gỡ và TÊN FILE trả về cho tầng gọi (kho file thuộc apps/web) để xoá khỏi kho.
     await tx.speakingFeedback.deleteMany({ where: { userId: targetUserId } });
@@ -147,6 +151,10 @@ export async function deleteUser(
     await tx.meetingStudentNote.deleteMany({ where: { userId: targetUserId } });
     await tx.meetingSummaryDelivery.deleteMany({ where: { userId: targetUserId } });
     await tx.studentAttendance.updateMany({ where: { userId: targetUserId, note: { not: null } }, data: { note: null } });
+    // CENTER.C2-QR — lượt làm (kèm câu trả lời), mã máy đã băm và lần bị chặn vì dùng chung máy gắn danh tính: xoá hẳn.
+    await tx.qrAttendanceAttempt.deleteMany({ where: { userId: targetUserId } });
+    await tx.qrAttendanceDevice.deleteMany({ where: { userId: targetUserId } });
+    await tx.qrAttendanceDeviceBlock.deleteMany({ where: { OR: [{ userId: targetUserId }, { ownerUserId: targetUserId }] } });
     // A8 — e-portfolio là trang trưng bày gắn danh tính; ẩn danh hoá mà giữ
     // lại thì /p/<slug> vẫn sống. Item cascade theo Portfolio.
     await tx.portfolio.deleteMany({ where: { userId: targetUserId } });

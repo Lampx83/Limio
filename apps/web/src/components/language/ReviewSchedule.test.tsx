@@ -71,6 +71,29 @@ describe("ReviewSchedule — Lịch ôn tập", () => {
     expect(text(html)).not.toContain("đã ôn xong");
   });
 
+  it("câu làm sai: số câu hôm nay + nút Ôn câu làm sai đúng khoá; không báo 'đã ôn xong'", () => {
+    const html = render({ questionsDueToday: 5, days: mkDays([0, 0, 0, 0, 0, 0, 0]).map((d, i) => ({ ...d, questions: i === 0 ? 5 : 0 })) });
+    const t = text(html);
+    expect(t).toContain("câu làm sai đến hạn ôn");
+    expect(html).toContain('href="/me/on-tap?course=ielts"');
+    expect(t).toContain("Hôm nay không có thẻ nào đến hạn."); // thẻ từ vựng vẫn nói riêng
+    expect(t).not.toContain("đã ôn xong");
+  });
+
+  it("câu làm sai = 0: nói rõ không có; không truyền prop thì không có khối này", () => {
+    expect(text(render({ questionsDueToday: 0 }))).toContain("không có câu làm sai nào đến hạn");
+    expect(render()).not.toContain("rv-questions-today");
+  });
+
+  it("lịch 7 ngày cộng thẻ và câu thành một số mỗi ngày, chú thích hai màu khi có câu", () => {
+    const days = mkDays([3, 1, 0, 0, 0, 0, 4]).map((d, i) => ({ ...d, questions: i === 1 ? 2 : 0 }));
+    const html = render({ dueToday: 3, questionsDueToday: 0, days });
+    expect(text(html)).toContain("câu làm sai (cam)");
+    expect(html).toContain("1 thẻ từ vựng · 2 câu làm sai");
+    const nums = [...html.matchAll(/tabular-nums font-semibold">(\d+)</g)].map((m) => Number(m[1]));
+    expect(nums).toEqual([3, 3, 0, 0, 0, 0, 4]);
+  });
+
   it("chọn khoá chỉ hiện khi từ hai khoá, giữ đúng đường dẫn", () => {
     expect(render()).not.toContain("/language/lich-on-tap?course=");
     const two = render({ courses: [{ id: "c1", slug: "ielts", title: "IELTS Reading" }, { id: "c2", slug: "toeic", title: "TOEIC" }] });
