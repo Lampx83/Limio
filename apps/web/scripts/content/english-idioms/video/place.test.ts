@@ -1,0 +1,43 @@
+// Chạy: npx vitest run scripts/content/english-idioms/video/place.test.ts
+import { test } from "vitest";
+import assert from "node:assert/strict";
+import { introVideo, placeVideos, type Film } from "./place";
+
+const section = (n: number, idiom: string, inside: string) => `<h3 id="muc-${n}-x" style="a">${n}. ${idiom}</h3>${inside}<p style="b"><audio src="/a${n}"></audio></p>`;
+const figure = (n: number) => `<figure style="margin:1rem 0"><img src="/img/${n}.webp" alt="Illustration: ${n}" loading="lazy" style="c"></figure>`;
+const names = ["fifth wheel", "one over the eight", "5 o&#39;clock shadow", "at sixes and sevens"];
+const lesson = `<p>head</p>${names.map((name, k) => section(k + 1, name, figure(k + 1))).join("")}<h2 id="muc-on-nhanh">Review</h2><img src="/img/other.webp">`;
+const films: Film[] = ["fifth wheel", "one over the eight", "5 o'clock shadow", "at sixes and sevens"].map((idiom, k) => ({
+  key: `bai002${"abcd"[k]}`, idiom, url: `/v/${k}`, track: `/t/${k}`, poster: `/p/${k}`,
+}));
+
+test("mỗi mục đổi tranh thành video của đúng thành ngữ, giữ đường dẫn tranh cho bài tập", () => {
+  const out = placeVideos(lesson, films);
+  assert.equal(out.match(/<video /g)?.length, 4);
+  assert.match(out, /<figure style="margin:1rem 0"><video [^>]*data-watch-key="bai002c" data-picture="\/img\/3\.webp" src="\/v\/2"/);
+  assert.match(out, /<track kind="captions" src="\/t\/2" srclang="en" label="English"><\/video><\/figure>/);
+  assert.ok(out.endsWith('<img src="/img/other.webp">'), "tranh ngoài bốn mục để nguyên");
+  assert.equal(out.match(/<audio /g)?.length, 4);
+});
+
+test("đổi sang bản ráp mới: thay video cũ, tranh vẽ vẫn còn dấu", () => {
+  const first = placeVideos(lesson, films);
+  const again = placeVideos(first, films.map((f) => ({ ...f, url: f.url + "-2" })));
+  assert.equal(again.match(/<video /g)?.length, 4);
+  assert.match(again, /data-picture="\/img\/1\.webp" src="\/v\/0-2"/);
+});
+
+test("tên mục không khớp thành ngữ của phim thì dừng, không gắn nhầm", () => {
+  assert.throws(() => placeVideos(lesson, [films[1]!, films[0]!, films[2]!, films[3]!]), /mục 1/);
+});
+
+test("mục mất tranh thì dừng chứ không lấy tranh ở phần sau", () => {
+  const broken = lesson.replace(figure(4), "");
+  assert.throws(() => placeVideos(broken, films), /mục 4/);
+});
+
+test("video mở bài thay trọn khối cũ, không mang theo phụ đề tiếng Việt", () => {
+  assert.deepEqual(introVideo({ url: "/v", track: "/t", poster: "/p", seconds: 41.6 }), {
+    url: "/v", title: "Intro video: four idioms", posterUrl: "/p", transcriptUrl: "/t", captionLang: "en", durationSec: 42,
+  });
+});

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Trên 232: sinh phim nhà Rosie theo danh sách ở ~/idiom-film/keys.txt như dịch vụ systemd của người dùng (sống qua khởi động lại).
 #   service-232.sh install   cài và bật dịch vụ idiom-film        service-232.sh run   (systemd gọi)
-# Làm xong cả danh sách thì tự dừng; đổi danh sách: sửa keys.txt rồi systemctl --user restart idiom-film.
+# Chạy mãi: sinh, soát (soat.py), sinh lại mục hỏng; đổi danh sách: sửa keys.txt rồi systemctl --user restart idiom-film.
 set -e
 ROOT="$HOME/idiom-film"
 if [ "$1" = run ]; then

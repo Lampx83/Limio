@@ -36,6 +36,11 @@ def compose(s):
     f = s.get("films")
     lines.append("Phim nhà Rosie: chưa đọc được hàng đợi." if f is None else
                  f"Phim nhà Rosie (việc trong hàng đợi Vidgen): xong {f['done']}, đang chạy {f['running']}, chờ {f['queued']}, hỏng {f['failed']}.")
+    if s.get("video_lessons"):
+        lines.append("Video bài đã thay sang tiếng Anh (tự động): Bài " + ", ".join(map(str, sorted(s["video_lessons"]))) + ".")
+    if s.get("film_notes"):
+        alarm = True
+        lines += ["Mục phim máy làm lại không được, cần người xem:"] + short(s["film_notes"])
     if s.get("disk_free_gb") is not None:
         lines.append(f"Đĩa server 224 còn trống {s['disk_free_gb']} GB.")
         alarm = alarm or s["disk_free_gb"] < 20
@@ -95,6 +100,16 @@ def films():
         return None
 
 
+def film_notes():
+    """Mục phim đã hết lượt tự sinh lại (worker.py, build.py để lại trên trang Hàng đợi)."""
+    try:
+        from vidgen import call
+        return [j.get("label", "") for j in call("GET", "/jobs?state=queued&limit=500")["jobs"] if j.get("kind") == "idiom-note"]
+    except (Exception, SystemExit) as e:
+        print("không đọc được lời nhắc phim:", type(e).__name__, flush=True)
+        return []
+
+
 def collect(auto, media):
     now = time.time()
     en, stale = english(auto, now)
@@ -103,8 +118,10 @@ def collect(auto, media):
         notes = open(os.path.join(auto, "notes.txt"), encoding="utf-8").read()   # việc còn thiếu, sửa tay trên server
     except OSError:
         notes = ""
-    return {"now": time.strftime("%H:%M %d/%m", time.gmtime(now + 7 * 3600)), "english": en, "stale_hours": stale, "images": images(media),
-            "videos_vi": videos, "notes": notes, "films": films(), "films_complete": os.path.exists(os.path.join(auto, "films-complete")),
+    applied = read(os.path.join(auto, "..", "video", "applied.json")) or {}
+    queue = films()
+    return {"video_lessons": [int(k) for k in applied if k.isdigit()], "film_notes": film_notes(), "now": time.strftime("%H:%M %d/%m", time.gmtime(now + 7 * 3600)), "english": en, "stale_hours": stale, "images": images(media),
+            "videos_vi": videos, "notes": notes, "films": queue, "films_complete": os.path.exists(os.path.join(auto, "films-complete")),
             "disk_free_gb": shutil.disk_usage(media).free // 10**9}
 
 

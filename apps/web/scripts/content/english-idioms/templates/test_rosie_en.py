@@ -33,9 +33,21 @@ class EnglishPlanTest(unittest.TestCase):
         self.assertEqual(first["D"]["vi"], "Người lanh lợi")
         self.assertNotIn("guess", first["D"])
 
+    def test_lessons_2_and_3_have_english_wording(self):
+        for lesson in ("bai002", "bai003"):
+            films = plan(lesson, "en")
+            self.assertEqual(len(films), 4)
+            self.assertIsNone(VIET.search(json.dumps(films, ensure_ascii=False)))
+            self.assertTrue(all(f["D"]["vi"] and f["D"]["literalVi"] and not f["D"]["literalVi"].endswith("?") for f in films))
+
     def test_lesson_without_english_wording_stops(self):
-        with self.assertRaises(SystemExit):
-            plan("bai002", "en")
+        from lessons import LESSON_FILMS
+        wording = LESSON_FILMS["bai002a"].pop("sense_en")
+        try:
+            with self.assertRaises(SystemExit):
+                plan("bai002", "en")
+        finally:
+            LESSON_FILMS["bai002a"]["sense_en"] = wording
 
 
 class FrameCuesTest(unittest.TestCase):

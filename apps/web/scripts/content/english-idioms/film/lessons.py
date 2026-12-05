@@ -91,6 +91,7 @@ LESSON_FILMS = {
     ]),
     # ——— Bài 2 · Numbers
     "bai002a": dict(idiom="fifth wheel", literal="Bánh xe thứ năm", vi="Người thừa", en="an extra person who feels left out", hl="fifth wheel",
+        sense_en="The odd one out", ask_en="A fifth wheel on a cart",
         shots=[
         S(["rosie", "joe", "clover"], None, "in a sunny muddy farmyard, the small stocky chestnut pony is harnessed to a little wooden cart that rolls on four wheels, and one extra spare wooden wheel with a sad little face sits all alone inside the back of the cart; the little girl and the big farmer in the straw hat stand beside it, puzzled",
           "the sad spare wheel sighs and rolls a little from side to side while the girl and the farmer stare", ROSIE, "Farmer Joe, why does your cart have a fifth wheel?", "Bác Joe ơi, sao xe của bác có tới cái bánh thứ năm?",
@@ -106,6 +107,7 @@ LESSON_FILMS = {
           "the young man sits down on the floor with his popcorn and the dog wags its tail"),
     ]),
     "bai002b": dict(idiom="one over the eight", literal="Một người ở trên số tám", vi="Quá chén", en="slightly drunk", hl="one over the eight",
+        sense_en="A bit drunk", ask_en="One more than eight",
         shots=[
         S(["rosie", "pike"], None, "in a village hall decorated for a party, the thin man in the checked waistcoat and bow tie sits wobbling on top of a huge shiny golden sculpture shaped like the number eight, the little girl stands below looking up, puzzled",
           "the man wobbles on top of the golden eight and waves his arms to keep his balance while the girl watches", ROSIE, "Look! Mr. Pike is one over the eight!", "Nhìn kìa! Ông Pike đang ngồi một mình trên đầu số tám!",
@@ -121,6 +123,7 @@ LESSON_FILMS = {
           "the neighbour waves cheerfully from the taxi window as it starts to move"),
     ]),
     "bai002c": dict(idiom="5 o'clock shadow", literal="Cái bóng lúc năm giờ", vi="Râu lún phún cuối ngày", en="stubble that shows on a man's face late in the day", hl="five o'clock shadow",
+        sense_en="End-of-day stubble", ask_en="A shadow at five o'clock",
         shots=[
         S(["rosie", "ben"], None, "in a cosy hallway lit by low golden evening sun, the ginger man stands and his huge dark shadow on the wall behind him has the round shape of a big alarm clock with two bells and two hands, the little girl points at the shadow, amazed",
           "the clock-shaped shadow ticks its hands round on the wall while the girl points and the man looks over his shoulder", ROSIE, "Daddy, you have a five o'clock shadow on the wall!", "Bố ơi, trên tường có cái bóng năm giờ của bố kìa!",
@@ -136,6 +139,7 @@ LESSON_FILMS = {
           "the tiny boy giggles and licks his fingers"),
     ]),
     "bai002d": dict(idiom="at sixes and sevens", literal="Giữa những số sáu và số bảy", vi="Rối tung", en="in a state of confusion or disorder", hl="at sixes and sevens",
+        sense_en="In a muddle", ask_en="Stuck between sixes and sevens",
         shots=[
         S(["nina"], None, "in a bright office, several big soft toy-like shapes of the numbers six and seven with little legs run wild across the desks scattering papers, the petite woman with glasses and a blonde bun stands in the middle holding her calculator, bewildered",
           "the little number shapes scamper over the desks and throw papers in the air while the woman turns round and round", NINA, "Why is my office at sixes and sevens?", "Sao văn phòng tôi toàn số sáu số bảy chạy loạn thế này?",
@@ -151,6 +155,7 @@ LESSON_FILMS = {
           "the dog sneezes out a cloud of flour"),
     ]),
     "bai003a": dict(idiom="copycat", literal="Con mèo sao chép", vi="Người hay bắt chước", en="someone who copies what others do, say, or wear", hl="copycat",
+        sense_en="Someone who copies you", ask_en="A cat that makes copies",
         shots=[
         S(["rosie", "june", "marmalade"], None, "in a sunny English cottage garden full of flowers, the small round grandmother tips a green watering can over the roses, and right beside her the plump ginger cat stands upright on its hind legs in exactly the same pose, tipping its own tiny green watering can; the little girl watches, delighted",
           "the grandmother tilts her watering can and the cat tilts its tiny can in exactly the same way", ROSIE, "Grandma, look! Your cat is a copycat!", "Bà ơi, nhìn kìa! Con mèo của bà là mèo bắt chước!",
@@ -166,6 +171,7 @@ LESSON_FILMS = {
           "the tiny boy copies the man's smile and they both nod"),
     ]),
     "bai003b": dict(idiom="eager beaver", literal="Con hải ly hăng hái", vi="Người siêng năng, hăng hái quá mức", en="a person who works with great enthusiasm, sometimes more than necessary", hl="eager beaver",
+        sense_en="A very keen worker", ask_en="A beaver that can't wait",
         shots=[
         S(["leo"], None, "in a bright office, a cheerful brown beaver wearing a small tie sits at the desk, stamping papers at great speed and building a tall neat tower out of finished folders; the tall lanky young man stands beside the desk with his bag still on his shoulder, amazed",
           "the beaver stamps paper after paper and slaps another folder on top of the tall tower", LEO, "Why is there an eager beaver doing all my work?", "Sao lại có con hải ly hăm hở làm hết việc của tôi thế này?",
@@ -181,6 +187,7 @@ LESSON_FILMS = {
           "the girl slowly lowers her hand and the class smiles"),
     ]),
     "bai003c": dict(idiom="a wolf in sheep's clothing", literal="Sói đội lốt cừu", vi="Kẻ giả hiền", en="someone who seems friendly or harmless but is actually dangerous", hl="wolf in sheep's clothing",
+        sense_en="A danger that looks harmless", ask_en="A wolf wearing a sheep's coat",
         shots=[
         S(["rosie", "joe"], None, "in a green sunny meadow with a few woolly sheep, one comical grey wolf stands among them wearing a fluffy white sheep costume with a hood and a zip, its grey snout and bushy grey tail clearly sticking out; the little girl and the big farmer in the straw hat peer at it over a wooden fence",
           "the wolf in the fluffy costume tries to chew grass like the sheep and its grey tail swishes out", ROSIE, "Farmer Joe, is that a wolf in sheep's clothing?", "Bác Joe ơi, có phải con sói đội lốt cừu không?",
@@ -196,6 +203,7 @@ LESSON_FILMS = {
           "the cat quickly pulls back its paw and looks innocent"),
     ]),
     "bai003d": dict(idiom="the bee's knees", literal="Đầu gối của con ong", vi="Đỉnh nhất, tuyệt vời nhất", en="an outstanding person or thing; the very best", hl="the bee's knees",
+        sense_en="The very best", ask_en="The knees of a bee",
         shots=[
         S(["rosie", "june"], None, "in a sunny flower garden, one big friendly cartoon bumblebee as large as a puppy stands on a garden table and proudly shows off its two round knees, which wear sparkling golden knee pads; the little girl and the small round grandmother lean close to look",
           "the bee strikes a proud pose and bends one sparkling knee, then the other", ROSIE, "Grandma, look at the bee's knees!", "Bà ơi, nhìn đầu gối của con ong kìa!",

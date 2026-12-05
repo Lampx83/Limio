@@ -1,0 +1,168 @@
+"""Soát khung và clip của Video nhà Rosie rồi quyết định sinh lại (05/12/2026).
+
+Khung: cho Qwen đếm người, con vật, chữ số rồi so với kịch bản (bảng EXPECT) — hỏi «ảnh có đúng kịch bản không» thì máy bắt bẻ
+dáng đứng mà bỏ lọt người bị vẽ đôi. Clip: Whisper nghe lại câu thoại, Qwen tìm phụ đề bị vẽ vào hình.
+Không đạt thì đổi hạt giống (tối đa TRIES lần), kéo theo những mục đã dựng từ nó; hết lượt thì đánh dấu cần người xem.
+Soát bằng máy không bắt được mọi lỗi hình (dáng, tay, trang phục).
+"""
+import base64, json, os, subprocess, urllib.request
+
+from lessons import FRAMES, LESSON_FILMS, split
+
+SEED, STEP, TRIES = 11, 10, 3
+
+
+def _e(people, animals=0, digits=None):
+    span = lambda v: v if isinstance(v, tuple) else (v, v)
+    return {"people": span(people), "animals": span(animals), "digits": digits}
+
+
+EXPECT = {                                            # đếm theo mô tả khung trong lessons.py
+    "bai002a-den": _e(2, 1), "bai002a-F": _e(3), "bai002a-T": _e(3), "bai002a-P": _e(2, 1),
+    "bai002b-den": _e(2, 0, {8}), "bai002b-F": _e(2), "bai002b-T": _e((2, 3)), "bai002b-P": _e(2),
+    "bai002c-den": _e(2), "bai002c-F": _e(2), "bai002c-T": _e(2), "bai002c-P": _e(2),
+    "bai002d-den": _e(1, 0, {6, 7}), "bai002d-F": _e(3), "bai002d-T": _e((1, 4)), "bai002d-P": _e(2, 1),
+    "bai003a-den": _e(2, 1), "bai003a-F": _e(2), "bai003a-T": _e(2), "bai003a-P": _e(2),
+    "bai003b-den": _e(1, 1), "bai003b-F": _e(2), "bai003b-T": _e(2), "bai003b-P": _e(3),
+    "bai003c-den": _e(2, (1, 6)), "bai003c-F": _e(3), "bai003c-T": _e(3), "bai003c-P": _e(1, (1, 2)),
+    "bai003d-den": _e(2, 1), "bai003d-F": _e(2), "bai003d-T": _e(2), "bai003d-P": _e(2),
+}
+ASK = ("Look carefully at this animation frame. Answer with JSON only: "
+       '{"people": <number of human characters in the foreground; ignore a blurred background crowd and do not count reflections in mirrors>, '
+       '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
+       '"text": <true if there is a caption or subtitle drawn on the picture>}')
+
+
+def parse(text):
+    try: found = json.loads(text[text.index("{"):text.rindex("}") + 1])
+    except ValueError: return {}
+    return found if isinstance(found, dict) else {}
+
+
+def judge(expect, seen):
+    """Danh sách chỗ lệch so với kịch bản; rỗng là đạt. Không đọc được câu trả lời cũng là chưa đạt."""
+    if "people" not in seen: return ["máy soát không trả lời được"]
+    out = []
+    for field, name in (("people", "người"), ("animals", "con vật")):
+        low, high = expect[field]; n = seen.get(field)
+        if not isinstance(n, int) or not low <= n <= high: out.append(f"{name}: thấy {n}, kịch bản {low}" + (f"–{high}" if high > low else ""))
+    if expect["digits"] is not None:
+        got = {int(c) for x in seen.get("numbers") or [] for c in str(x) if c.isdigit()}
+        if got != expect["digits"]: out.append(f"chữ số: thấy {sorted(got)}, kịch bản {sorted(expect['digits'])}")
+    if seen.get("text"): out.append("có chữ vẽ vào hình")
+    return out
+
+
+def checkable(key):
+    """Chỉ soát phim bài từ Bài 2: Bài 1 đã duyệt tay và đang trên khoá."""
+    return key.startswith("bai") and not key.startswith("bai001")
+
+
+def passed(key, state, md5):
+    entry = state.get(key) or {}
+    return bool(entry.get("ok")) and entry.get("md5") == md5(key)
+
+
+def source_of(key):
+    """Khung mà mục này dựng từ đó: clip từ khung đầu cảnh, khung sửa từ khung `ref`."""
+    film, part = split(key)
+    if part[0] == "c": return f"{film}-{FRAMES[int(part[1:]) - 1]}"
+    ref = LESSON_FILMS[film]["shots"][FRAMES.index(part)]["ref"]
+    return f"{film}-{ref}" if ref else None
+
+
+def gate(key, state, md5):
+    """Mục phải chờ: khung nguồn chưa soát đạt thì chưa dựng tiếp từ nó. None là làm được ngay."""
+    if not checkable(key): return None
+    source = source_of(key)
+    return source if source and not passed(source, state, md5) else None
+
+
+def dependents(key):
+    film, part = split(key)
+    if part[0] == "c": return []
+    out = [f"{film}-c{FRAMES.index(part) + 1}"]
+    for frame, shot in zip(FRAMES, LESSON_FILMS[film]["shots"]):
+        if shot["ref"] == part: out += [f"{film}-{frame}"] + dependents(f"{film}-{frame}")
+    return out
+
+
+def record(state, seeds, key, md5, problems, have):
+    """Ghi kết quả soát. Không đạt: xin hạt giống mới cho mục này và cho những mục đã dựng từ nó (các mục kéo theo không tính lượt)."""
+    entry = state.setdefault(key, {})
+    tries = entry.get("tries", 0)
+    entry.update(md5=md5, ok=not problems, problems=problems)
+    entry.pop("review", None)
+    if not problems: return
+    if tries >= TRIES:
+        entry["review"] = True
+        return
+    entry["tries"] = tries + 1
+    seeds[key] = seeds.get(key, SEED) + STEP
+    for other in dependents(key):
+        if other not in have: continue
+        seeds[other] = seeds.get(other, SEED) + STEP
+        if other in state:
+            state[other].update(ok=False, md5=None)
+            state[other].pop("review", None)
+
+
+def stale(key, st, seeds):
+    entry = st.get(key) or {}
+    return not entry.get("file") or (key in seeds and entry.get("seed", SEED) != seeds[key])
+
+
+def order(todo, state, md5):
+    """Việc làm được đứng trước, việc đang chờ khung đứng sau; trong mỗi nhóm giữ thứ tự danh sách."""
+    return sorted(todo, key=lambda k: gate(k, state, md5) is not None)
+
+
+def lesson_keys(lesson):
+    return [f"bai{lesson:03d}{f}-{p}" for f in "abcd" for p in FRAMES + ("c1", "c2", "c3", "c4")]
+
+
+def ready(lesson, state, md5):
+    return all(passed(k, state, md5) for k in lesson_keys(lesson))
+
+
+# ---- gọi máy soát trên 232 ----
+def _jpeg(path, at=None):
+    seek = ["-ss", str(at)] if at is not None else []
+    return subprocess.run(["ffmpeg", "-v", "error", *seek, "-i", path, "-vf", "scale=1024:-2", "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-"],
+                          capture_output=True, check=True, timeout=120).stdout
+
+
+def look(jpeg, question=ASK):
+    key = next(l.split("=", 1)[1].strip() for l in open(os.path.expanduser("~/.config/qwen232/key.env")) if l.startswith("QWEN_KEY="))
+    ip = subprocess.run(["docker", "inspect", "vllm-qwen35", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}"],
+                        capture_output=True, text=True, check=True, timeout=60).stdout.split()[0]
+    body = {"model": "qwen3.5-35b-a3b-int4", "temperature": 0, "max_tokens": 600, "chat_template_kwargs": {"enable_thinking": False},
+            "messages": [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg).decode()}},
+                                                      {"type": "text", "text": question}]}]}
+    request = urllib.request.Request(f"http://{ip}:8000/v1/chat/completions", data=json.dumps(body).encode(),
+                                     headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=300) as r:
+        return parse(json.loads(r.read())["choices"][0]["message"]["content"])
+
+
+def listen(key):
+    """Whisper chạy trong ảnh vidgen-lesson:2 (loi.py --check)."""
+    home = os.path.expanduser("~")
+    run = subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "HF_HUB_OFFLINE=1",
+                          "-v", f"{home}/idiom-film:/film", "-v", f"{home}/idiom-templates:/templates", "-v", f"{home}/vidgen-render/voiceclone/hf:/hf:ro",
+                          "--entrypoint", "python3", "vidgen-lesson:2", "/film/code/film/loi.py", "--check", key],
+                         capture_output=True, text=True, timeout=1800)
+    heard = parse((run.stdout.strip().splitlines() or [""])[-1])
+    if run.returncode or "ok" not in heard: raise RuntimeError("nghe lại lỗi: " + run.stderr.strip()[-200:])
+    return heard
+
+
+def inspect(key, path):
+    """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
+    if split(key)[1][0] != "c":
+        seen = look(_jpeg(path))
+        return judge(EXPECT[key], seen) if key in EXPECT else (["có chữ vẽ vào hình"] if seen.get("text") else [])
+    heard = listen(key)
+    problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
+    if any(look(_jpeg(path, at)).get("text") for at in (2, 4.5, 7)): problems.append("có chữ vẽ vào hình")
+    return problems

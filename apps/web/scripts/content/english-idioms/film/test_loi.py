@@ -1,7 +1,7 @@
 """Chạy: python3 -m unittest test_loi (trong thư mục film). Số liệu mốc giờ lấy từ clip Bài 1 do Whisper nghe được (04/12/2026)."""
 import unittest
 
-from loi import window
+from loi import shot_line, window
 
 
 def words(*items):
@@ -31,6 +31,13 @@ class WindowTest(unittest.TestCase):
         heard = words(("What", 1.0, 1.3), ("a", 1.3, 1.4), ("smart", 1.4, 1.8), ("rookie", 1.8, 2.4))
         w = window(heard, "What a smart cookie")
         self.assertEqual((w.start, w.end, w.mute, w.ok), (1.0, 2.4, [], False))
+
+    def test_digits_heard_for_number_words(self):
+        heard = words(("A", 1.0, 1.1), ("5", 1.1, 1.4), ("o'clock", 1.4, 1.8), ("shadow", 1.8, 2.3), ("at", 2.3, 2.4), ("8!", 2.4, 2.9))
+        self.assertTrue(window(heard, "A five o'clock shadow at eight!").ok)
+
+    def test_the_line_of_a_clip_is_looked_up_from_its_key(self):
+        self.assertEqual(shot_line("bai002a-c1"), "Farmer Joe, why does your cart have a fifth wheel?")
 
     def test_silent_clip_is_reported(self):
         w = window([], "Hello there")
