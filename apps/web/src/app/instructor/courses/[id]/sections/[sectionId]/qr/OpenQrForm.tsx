@@ -52,17 +52,6 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
   const nextKey = useRef(1);
   const latestLoad = useRef(0);
 
-  if (choice.kind === "need_makeup") {
-    return (
-      <div className="space-y-3">
-        <p className="banner-warning">{QR_ERROR_TEXT.need_makeup_meeting}</p>
-        <Link href={`/instructor/courses/${section.courseId}/sections/${section.id}?tab=lich-day`} className="btn-primary">
-          Mở lịch dạy của lớp
-        </Link>
-      </div>
-    );
-  }
-
   const total = picked.length + quick.length;
   const per = Number(perStudent) || total;
 
@@ -120,7 +109,17 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
           ))
         ) : (
           <>
-            <p className="text-sm">Chưa có buổi nào đang diễn ra: mở điểm danh sẽ tạo một buổi bắt đầu lúc này.</p>
+            {choice.scheduled ? (
+              <div className="banner-warning flex-col text-sm">
+                <p>Giờ này không trùng buổi nào trong lịch của lớp. Mở điểm danh sẽ tạo một “Buổi điểm danh” riêng bắt đầu lúc này, không tính vào số buổi của lịch.</p>
+                <Link href={`/instructor/courses/${section.courseId}/sections/${section.id}?tab=lich-day`} className="font-semibold underline">
+                  Mở lịch dạy của lớp
+                </Link>
+              </div>
+            ) : (
+              <p className="text-sm">Chưa có buổi nào đang diễn ra: mở điểm danh sẽ tạo một buổi bắt đầu lúc này.</p>
+            )}
+            {initialMeetingId && <p className="banner-warning text-sm">Buổi thầy/cô vừa chọn không diễn ra lúc này, nên kết quả không ghi vào buổi đó.</p>}
             <label className="block text-sm">
               Độ dài buổi (phút)
               <input type="number" name="adhocDurationMin" min={15} max={480} className="input mt-1 w-32" value={adhocMin} onChange={(e) => setAdhocMin(e.target.value)} />

@@ -72,7 +72,7 @@ function MeetingCard({ m, showDay = false }: { m: MeetingItem; showDay?: boolean
             {formatTime(m.startsAt)}–{formatTime(m.endsAt)}
             {m.room ? ` · Phòng ${m.room}` : ""}
           </p>
-          <p className="mt-0.5 text-h4">{m.plan?.title ?? (m.seq ? `Buổi ${m.seq}` : "Buổi dạy bù")}</p>
+          <p className="mt-0.5 text-h4">{m.plan?.title ?? (m.seq ? `Buổi ${m.seq}` : m.adhoc ? "Buổi điểm danh" : "Buổi dạy bù")}</p>
           <Link href={classUrl} className="text-sm text-lime-700 hover:underline dark:text-lime-400">
             {m.sectionName}
           </Link>

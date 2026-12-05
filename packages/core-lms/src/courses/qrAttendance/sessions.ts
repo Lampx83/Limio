@@ -53,9 +53,9 @@ export async function assertQrSection(actorUserId: string, section: QrSection, d
 
 type CandidateMeeting = { id: string; seq: number | null; startsAt: Date; endsAt: Date; adhoc: boolean; plannedTeacherId: string | null };
 
-type MeetingChoice = { kind: "meetings"; meetings: CandidateMeeting[] } | { kind: "adhoc" } | { kind: "need_makeup" };
+type MeetingChoice = { kind: "meetings"; meetings: CandidateMeeting[] } | { kind: "adhoc"; scheduled: boolean };
 
-/** Buổi dùng được lúc này; không có thì tự tạo (lớp chưa đặt lịch) hoặc phải thêm buổi dạy bù. */
+/** Buổi dùng được lúc này; không có thì tự tạo một buổi điểm danh riêng. `scheduled`: lớp đã đặt lịch, để màn mở phiên cảnh báo. */
 async function chooseMeeting(actorUserId: string, section: QrSection, scope: TeachingScope, db: DbClient, now: Date): Promise<MeetingChoice> {
   const rows = await db.classMeeting.findMany({
     where: {
@@ -69,10 +69,9 @@ async function chooseMeeting(actorUserId: string, section: QrSection, scope: Tea
   });
   const meetings = rows.filter((m) => scope === "manage" || isAssignedToMeeting(actorUserId, { plannedTeacherId: m.plannedTeacherId, section }));
   if (meetings.length > 0) return { kind: "meetings", meetings };
-  const scheduled = await db.classSchedule.findUnique({ where: { sectionId: section.id }, select: { id: true } });
-  if (scheduled) return { kind: "need_makeup" };
   if (scope !== "manage" && section.instructorId !== actorUserId) throw new QrAttendanceError("adhoc_not_allowed");
-  return { kind: "adhoc" };
+  const schedule = await db.classSchedule.findUnique({ where: { sectionId: section.id }, select: { id: true } });
+  return { kind: "adhoc", scheduled: schedule !== null };
 }
 
 // ── Ngân hàng câu hỏi ────────────────────────────────────────────────────
@@ -131,8 +130,7 @@ export interface QrPreparation {
   section: { id: string; name: string; label: string; courseId: string; courseTitle: string; isDefault: boolean };
   choice:
     | { kind: "meetings"; meetings: Array<{ id: string; seq: number | null; startsAt: string; endsAt: string; adhoc: boolean }> }
-    | { kind: "adhoc" }
-    | { kind: "need_makeup" };
+    | { kind: "adhoc"; scheduled: boolean };
   runningSessionId: string | null;
   banks: Array<{ id: string; name: string; questionCount: number }>;
 }
@@ -281,7 +279,6 @@ async function resolveMeeting(
     if (choice.meetings.length > 1) throw new QrAttendanceError("validation_failed", "meeting_required");
     return choice.meetings[0]!.id;
   }
-  if (choice.kind === "need_makeup") throw new QrAttendanceError("need_makeup_meeting");
   const durationMin = input.adhocDurationMin ?? QR_ADHOC_DURATION_MIN;
   const meeting = await tx.classMeeting.create({
     data: { sectionId: section.id, startsAt: now, endsAt: new Date(now.getTime() + durationMin * 60_000), adhoc: true },

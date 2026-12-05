@@ -186,6 +186,19 @@ describe("giới hạn của điểm danh QR trong danh sách Limio chưa có", 
   });
 });
 
+describe("lối vào điểm danh QR", () => {
+  it("Lily chỉ nút ngay trong dòng lớp khi mở rộng", () => {
+    const body = GUIDES.find((g) => g.id === "diem-danh-qr")!.body;
+    expect(body).toContain("bấm vào dòng lớp để mở rộng");
+  });
+
+  it("Lily nói không cần đặt lịch: ngoài giờ thì tự tạo buổi điểm danh", () => {
+    const body = GUIDES.find((g) => g.id === "diem-danh-qr")!.body;
+    expect(body).toContain("không cần đặt lịch");
+    expect(body).not.toContain("phải thêm buổi dạy bù trước");
+  });
+});
+
 describe("tổng hợp điểm danh cả khoá", () => {
   const guide = () => GUIDES.find((g) => g.id === "diem-danh-tong-hop")!;
 

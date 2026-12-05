@@ -66,7 +66,7 @@ Nút **"Điểm danh QR"** ở trang lớp, ở trang điểm danh của một b
 Chọn buổi học *(đề xuất)*:
 1. Lớp có buổi không bị huỷ mà thời điểm hiện tại nằm từ 30 phút trước giờ bắt đầu đến giờ kết thúc → dùng buổi đó (nhiều buổi thì cho chọn).
 2. Không có, lớp **chưa đặt lịch**, người bấm là người quản khoá → tự tạo một buổi bắt đầu lúc này, dài 150 phút (sửa được trước khi mở).
-3. Không có, lớp **đã đặt lịch** → không tự tạo (sẽ làm lệch số thứ tự buổi và giáo trình); hướng người dùng tới "+ Thêm buổi dạy bù".
+3. Không có, lớp **đã đặt lịch** → *(đổi 05/12/2026, chủ dự án bỏ chặn)* cũng tự tạo theo mục 2, kèm cảnh báo trên màn mở phiên rằng giờ này không trùng buổi nào trong lịch và lối tới lịch dạy để thêm buổi dạy bù. Buổi tự tạo không mang số thứ tự nên không làm lệch số buổi hay giáo trình; đổi lại nó không vào bảng đối chiếu giáo viên, và nếu thật ra là buổi trong lịch dạy lệch giờ thì buổi đó vẫn trống điểm danh.
 4. Người chỉ dạy (không quản khoá) mở được ở buổi đã xếp cho mình. Nếu là **giảng viên phụ trách lớp** (`CourseSection.instructorId`) thì cũng tự tạo được buổi theo mục 2 *(đề xuất)*.
 
 Buổi tự tạo được đánh dấu riêng (`ClassMeeting.adhoc`) *(đề xuất)*: không mang số thứ tự, không tính vào tổng số buổi khi đặt lịch về sau, không cản việc sinh buổi theo kế hoạch, không vào giáo trình và không vào bảng đối chiếu giáo viên. `renumber` và `setClassSchedule` phải bỏ qua loại buổi này.
@@ -214,7 +214,7 @@ Payload không mang chữ câu hỏi, câu trả lời hay mã máy. Cả hai ti
 ## 6. Tiêu chí nghiệm thu
 
 - [ ] **Q1** Given lớp đại học chưa đặt lịch, when người quản khoá bấm "Điểm danh QR", then tạo được buổi lúc này và mở phiên mà không phải đặt lịch.
-- [ ] **Q2** Given lớp đã đặt lịch và đang trong giờ một buổi, when mở phiên, then dùng buổi đó, không tạo buổi mới. Ngoài giờ thì không tự tạo.
+- [ ] **Q2** Given lớp đã đặt lịch và đang trong giờ một buổi, when mở phiên, then dùng buổi đó, không tạo buổi mới. Ngoài giờ thì tự tạo một buổi riêng không số thứ tự, các buổi trong lịch giữ nguyên *(đổi 05/12/2026)*.
 - [ ] **Q3** Given người không dạy buổi, hoặc người chỉ dạy mở cho nhóm chưa xếp lớp, then không mở được phiên.
 - [ ] **Q4** Given mã của chu kỳ hiện tại, then vào được. Given mã cũ quá 5 giây sang chu kỳ mới, then bị từ chối và không tạo lượt.
 - [ ] **Q5** Given chưa đăng nhập, when quét mã còn hạn rồi đăng nhập trong 3 phút, then vẫn vào làm được.

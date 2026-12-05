@@ -13,7 +13,7 @@ import OpenQrForm from "./OpenQrForm";
 
 const prep = (over: Partial<QrPreparation> = {}): QrPreparation => ({
   section: { id: "sec1", name: "Lớp A", label: "Lớp A", courseId: "c1", courseTitle: "Khoá", isDefault: false },
-  choice: { kind: "adhoc" },
+  choice: { kind: "adhoc", scheduled: false },
   runningSessionId: null,
   banks: [{ id: "b1", name: "Ngân hàng 1", questionCount: 2 }],
   ...over,
@@ -123,10 +123,23 @@ describe("OpenQrForm", () => {
     expect(host.textContent).toContain("Quét lại mã khi nộp");
   });
 
-  it("lớp đã đặt lịch mà giờ này không có buổi: chỉ dẫn tới lịch dạy", async () => {
-    await render(prep({ choice: { kind: "need_makeup" } }));
-    expect(host.textContent).toContain("+ Thêm buổi dạy bù");
+  it("lớp đã đặt lịch mà giờ này không có buổi: vẫn mở được, có báo là sẽ tạo buổi riêng và lối tới lịch dạy", async () => {
+    await render(prep({ choice: { kind: "adhoc", scheduled: true } }));
+    const warning = host.querySelector(".banner-warning")!;
+    expect(warning.textContent).toContain("Giờ này không trùng buổi nào trong lịch của lớp");
+    expect(warning.textContent).toContain("không tính vào số buổi của lịch");
     expect(host.querySelector('a[href="/instructor/courses/c1/sections/sec1?tab=lich-day"]')).not.toBeNull();
-    expect(button("Mở điểm danh")).toBeUndefined();
+    expect(host.querySelector('input[name="adhocDurationMin"]')).not.toBeNull();
+    expect(button("Mở điểm danh")).toBeDefined();
+  });
+
+  it("lớp chưa đặt lịch thì không có cảnh báo nào", async () => {
+    await render(prep({ choice: { kind: "adhoc", scheduled: false } }));
+    expect(host.querySelector(".banner-warning")).toBeNull();
+  });
+
+  it("đi từ trang của một buổi không diễn ra lúc này: báo kết quả không ghi vào buổi đó", async () => {
+    await render(prep({ choice: { kind: "adhoc", scheduled: true } }), "m-cu");
+    expect(host.textContent).toContain("Buổi thầy/cô vừa chọn không diễn ra lúc này");
   });
 });

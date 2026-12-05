@@ -6,7 +6,7 @@ import { apiUrl } from "@/lib/apiUrl";
 import { formatDateTime } from "@/lib/datetime";
 import { useResizableColumns } from "@/lib/useResizableColumns";
 import { EmptyState, ShareCard, StatusBadge, type StatusTone } from "@/components/ui";
-import { CalendarDays, ChevronDown, FileSpreadsheet, Pencil, Plus, RefreshCw, RotateCcw, Search, Trash2, Users } from "lucide-react";
+import { CalendarDays, ChevronDown, FileSpreadsheet, Pencil, Plus, QrCode, RefreshCw, RotateCcw, Search, Trash2, Users } from "lucide-react";
 import ImportStudentsButton from "./ImportStudentsButton";
 import SectionImportPanel from "./SectionImportPanel";
 import UnassignedAttendanceNotice, { type UnassignedAttendance } from "./UnassignedAttendanceNotice";
@@ -509,6 +509,7 @@ export default function SectionsClient({
                                       <CalendarDays className="h-3.5 w-3.5" aria-hidden />
                                       Lịch dạy
                                     </Link>
+                                    <QrAttendanceLink courseId={courseId} sectionId={s.id} className="btn-secondary btn-sm" />
                                     <Link
                                       href={`/instructor/courses/${courseId}/sections/${s.id}?tab=hoc-vien`}
                                       className="btn-secondary btn-sm"
@@ -548,14 +549,17 @@ export default function SectionsClient({
                                   onImported={refresh}
                                 />
                                 {!schedules && (
-                                  <Link
-                                    href={`/instructor/courses/${courseId}/sections/${s.id}`}
-                                    className="btn-secondary btn-sm"
-                                    prefetch={false}
-                                  >
-                                    <Users className="h-3.5 w-3.5" aria-hidden />
-                                    Danh sách học viên ({s.enrolledCount})
-                                  </Link>
+                                  <>
+                                    <Link
+                                      href={`/instructor/courses/${courseId}/sections/${s.id}`}
+                                      className="btn-secondary btn-sm"
+                                      prefetch={false}
+                                    >
+                                      <Users className="h-3.5 w-3.5" aria-hidden />
+                                      Danh sách học viên ({s.enrolledCount})
+                                    </Link>
+                                    <QrAttendanceLink courseId={courseId} sectionId={s.id} className="btn-primary btn-sm" />
+                                  </>
                                 )}
                                 <div className="ml-auto flex flex-wrap gap-2">
                                   <button type="button" onClick={() => setEditId(s.id)} className="btn-secondary btn-sm">
@@ -594,6 +598,15 @@ export default function SectionsClient({
         </div>
       )}
     </div>
+  );
+}
+
+function QrAttendanceLink({ courseId, sectionId, className }: { courseId: string; sectionId: string; className: string }) {
+  return (
+    <Link href={`/instructor/courses/${courseId}/sections/${sectionId}/qr`} className={className} prefetch={false}>
+      <QrCode className="h-3.5 w-3.5" aria-hidden />
+      Điểm danh QR
+    </Link>
   );
 }
 

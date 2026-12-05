@@ -42,7 +42,6 @@ export const QR_ERROR_TEXT: Record<QrErrorCode, string> = {
   section_not_found: "Không tìm thấy lớp.",
   bank_not_found: "Không dùng được ngân hàng câu hỏi này.",
   meeting_not_now: "Buổi đã chọn không diễn ra lúc này.",
-  need_makeup_meeting: "Lớp đã đặt lịch nhưng giờ này không có buổi. Thêm bằng “+ Thêm buổi dạy bù”.",
   adhoc_not_allowed: "Giờ này không có buổi nào xếp cho thầy/cô. Chỉ người quản khoá hoặc giảng viên phụ trách lớp tự tạo được buổi.",
   session_running: "Buổi này đang có một phiên điểm danh chạy.",
   session_closed: "Phiên điểm danh đã đóng. Báo giảng viên.",

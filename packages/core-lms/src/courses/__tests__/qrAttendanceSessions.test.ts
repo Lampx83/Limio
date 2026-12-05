@@ -27,7 +27,7 @@ describe("chọn buổi", () => {
   it("Q1: lớp chưa đặt lịch: người quản khoá mở được, tạo một buổi tự tạo 150 phút", async () => {
     const f = await setupQr("q1");
     const prep = await prepareQrSession(f.owner, f.sectionId, prisma, T0);
-    expect(prep.choice.kind).toBe("adhoc");
+    expect(prep.choice).toEqual({ kind: "adhoc", scheduled: false });
     expect(prep.section).toMatchObject({ id: f.sectionId, label: "Lớp A", courseId: f.courseId, isDefault: false });
     expect(prep.runningSessionId).toBeNull();
 
@@ -49,20 +49,44 @@ describe("chọn buổi", () => {
     expect(m.endsAt.getTime() - m.startsAt.getTime()).toBe(45 * MIN);
   });
 
-  it("Q2: lớp đã đặt lịch: trong giờ thì dùng buổi đó; ngoài giờ trả need_makeup và không tạo buổi", async () => {
+  it("Q2: lớp đã đặt lịch: trong giờ (từ 30 phút trước) thì dùng buổi đó, không tạo buổi mới", async () => {
     const f = await setupQr("q2");
     const [first] = await schedule(f);
 
     const prep = await prepareQrSession(f.owner, f.sectionId, prisma, later(-30 * MIN));
     expect(prep.choice).toMatchObject({ kind: "meetings", meetings: [{ id: first!.id, seq: 1, adhoc: false }] });
-    expect((await prepareQrSession(f.owner, f.sectionId, prisma, later(-31 * MIN))).choice.kind).toBe("need_makeup");
-    expect((await prepareQrSession(f.owner, f.sectionId, prisma, later(121 * MIN))).choice.kind).toBe("need_makeup");
-
-    await expect(open(f.owner, f.sectionId, {}, later(121 * MIN))).rejects.toMatchObject({ code: "need_makeup_meeting" });
     await expect(open(f.owner, f.sectionId, { meetingId: first!.id }, later(121 * MIN))).rejects.toMatchObject({ code: "meeting_not_now" });
     await expect(open(f.owner, f.sectionId, { meetingId: "khong-co" })).rejects.toMatchObject({ code: "meeting_not_now" });
 
     expect((await open(f.owner, f.sectionId)).meetingId).toBe(first!.id);
+    expect(await meetingsOf(f.sectionId)).toHaveLength(2);
+  });
+
+  it("Q2: lớp đã đặt lịch mà ngoài giờ: tự tạo một buổi riêng không có số thứ tự, các buổi trong lịch giữ nguyên", async () => {
+    const f = await setupQr("q2b");
+    const before = await schedule(f);
+    expect((await prepareQrSession(f.owner, f.sectionId, prisma, later(-31 * MIN))).choice).toEqual({ kind: "adhoc", scheduled: true });
+    expect((await prepareQrSession(f.owner, f.sectionId, prisma, later(121 * MIN))).choice).toEqual({ kind: "adhoc", scheduled: true });
+
+    const { meetingId } = await open(f.owner, f.sectionId, {}, later(121 * MIN));
+    const made = await prisma.classMeeting.findUniqueOrThrow({ where: { id: meetingId } });
+    expect([made.adhoc, made.seq, made.startsAt.getTime()]).toEqual([true, null, later(121 * MIN).getTime()]);
+    const after = (await meetingsOf(f.sectionId)).filter((m) => !m.adhoc);
+    expect(after.map((m) => [m.id, m.seq, m.startsAt.getTime()])).toEqual(before.map((m) => [m.id, m.seq, m.startsAt.getTime()]));
+
+    // Mở lại trong lúc buổi tự tạo còn hiệu lực thì dùng lại nó, không sinh thêm buổi.
+    expect((await prepareQrSession(f.owner, f.sectionId, prisma, later(130 * MIN))).choice).toMatchObject({
+      kind: "meetings",
+      meetings: [{ id: meetingId, adhoc: true }],
+    });
+  });
+
+  it("lớp đã đặt lịch, ngoài giờ: người chỉ dạy không phụ trách lớp vẫn không tự tạo được buổi", async () => {
+    const f = await setupQr("q2c");
+    const [first] = await schedule(f);
+    const teacher = await addTeacher(f.courseId, "q2c");
+    await prisma.classMeeting.update({ where: { id: first!.id }, data: { plannedTeacherId: teacher } });
+    await expect(open(teacher, f.sectionId, {}, later(121 * MIN))).rejects.toMatchObject({ code: "adhoc_not_allowed" });
     expect(await meetingsOf(f.sectionId)).toHaveLength(2);
   });
 

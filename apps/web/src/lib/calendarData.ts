@@ -377,7 +377,7 @@ export function meetingToItem(m: MeetingItem, href: string, attendance?: Attenda
       : undefined;
   return {
     id: `meeting:${m.id}`,
-    title: m.plan?.title ?? (m.seq ? `Buổi ${m.seq}` : "Buổi dạy bù"),
+    title: m.plan?.title ?? (m.seq ? `Buổi ${m.seq}` : m.adhoc ? "Buổi điểm danh" : "Buổi dạy bù"),
     courseTitle: m.sectionName,
     dueDay: toDayKey(m.startsAt),
     dueTime: formatTime(m.startsAt),

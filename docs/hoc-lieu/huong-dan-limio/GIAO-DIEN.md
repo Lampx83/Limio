@@ -420,13 +420,15 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
   "Chuyển lớp". Khoá "Chỉ vào bằng link mời lớp" chỉ vào được bằng các link này. Trang đón: "Lời mời tham gia
   lớp học" → "Vào học". Từ tab này còn mở được trang "Nhóm làm bài tập" (mục 6).
 - **Điểm danh QR** (mới, CENTER C2-QR): giảng viên chiếu một mã QR đổi 20 giây một lần, sinh viên quét, làm một quiz ngắn rồi được ghi
-  có mặt. Dùng được cho mọi khoá, kể cả khoá không thuộc trung tâm và khoá chưa chia lớp. Lối vào: nút **"Điểm danh QR"** cạnh tên lớp ở
-  trang lớp; cùng nút đó ở trang điểm danh của một buổi (buổi đã có phiên thì thêm **"Xem phiên QR"**); ở tab "Lớp học", thông báo
+  có mặt. Dùng được cho mọi khoá, kể cả khoá không thuộc trung tâm và khoá chưa chia lớp. Lối vào: tab "Lớp học", bấm vào dòng lớp để mở rộng
+  là thấy nút **"Điểm danh QR"** (khoá thường: cạnh **"Danh sách học viên"**; khoá trung tâm: trong khối lịch dạy, cạnh **"Lịch dạy"**);
+  cùng nút đó nằm cạnh tên lớp ở trang lớp, ở trang điểm danh của một buổi (buổi đã có phiên thì thêm **"Xem phiên QR"**); ở tab "Lớp học", thông báo
   **"n học viên chưa được xếp lớp"** (khoá chưa chia lớp thì ghi **"Khoá chưa chia lớp · n học viên"**) có nút **"Điểm danh QR"** và, khi đã
   có dữ liệu, **"Xem điểm danh"** mở trang **"Điểm danh · Cả khoá"** / **"Điểm danh · Chưa xếp lớp"** (chỉ người quản khoá).
-- **Mở phiên QR**: trang "Điểm danh QR" có khối **"Buổi học"** (lớp đang trong giờ một buổi thì dùng buổi đó; lớp chưa đặt lịch thì tự tạo
-  một buổi bắt đầu lúc này, sửa được **"Độ dài buổi (phút)"**, buổi này tên **"Buổi điểm danh"** và không tính vào số buổi của lịch; lớp đã đặt
-  lịch mà ngoài giờ thì phải thêm buổi dạy bù, nút **"Mở lịch dạy của lớp"**). Khối **"Câu hỏi"** (1 đến 20 câu): chọn từ **"Ngân hàng câu hỏi"**
+- **Mở phiên QR**: trang "Điểm danh QR" có khối **"Buổi học"** (lớp đang trong giờ một buổi, kể cả sớm 30 phút, thì dùng buổi đó; ngoài ra tự tạo
+  một buổi bắt đầu lúc này, không cần đặt lịch, sửa được **"Độ dài buổi (phút)"**, buổi này tên **"Buổi điểm danh"** và không tính vào số buổi của lịch;
+  lớp đã đặt lịch thì có dòng cảnh báo giờ này không trùng buổi nào, kèm **"Mở lịch dạy của lớp"** để thêm buổi dạy bù nếu muốn ghi vào đó;
+  đi từ trang của một buổi không diễn ra lúc này thì có dòng báo kết quả không ghi vào buổi đó). Khối **"Câu hỏi"** (1 đến 20 câu): chọn từ **"Ngân hàng câu hỏi"**
   (chỉ các câu chấm tự động được, có ô "Tìm trong nội dung câu") hoặc **"+ Gõ câu hỏi nhanh"** ("Một đáp án đúng" / "Nhiều đáp án đúng",
   "+ Thêm đáp án", "Bỏ câu"; câu gõ nhanh không vào ngân hàng). Khối **"Cài đặt"**: **"Mỗi sinh viên làm (số câu)"** (mặc định tất cả, ít hơn
   thì rút ngẫu nhiên), **"Thời gian làm bài (giây)"** (mặc định 30 giây mỗi câu, 15 giây đến 15 phút), **"Thời gian nhận người vào (phút)"**
