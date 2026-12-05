@@ -130,6 +130,18 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "diem-danh-tong-hop",
+    title: "Tổng hợp điểm danh cả khoá: mỗi học viên một dòng, mỗi buổi một cột",
+    keywords: ["tổng hợp điểm danh", "bảng điểm danh", "điểm danh cả khoá", "xem theo từng buổi", "ai vắng", "ai có mặt", "chuyên cần cả kỳ", "kết quả điểm danh"],
+    destinationIds: ["my_courses"],
+    body: `Trong khoá, mở tab "Lớp học" và bấm "Tổng hợp điểm danh"; hoặc ở trang lớp, bấm "Xem theo từng buổi" cạnh phần "Chuyên cần". Bảng cho mỗi học viên một dòng, mỗi buổi một cột: ô ghi "Có mặt", "Muộn", "Vắng" hoặc "Có phép", dấu gạch là chưa điểm danh, khác với vắng. Buổi điểm danh bằng quiz, ô hiện số câu đúng trên số câu, màu nền là trạng thái. Cuối dòng là số buổi từng loại và chuyên cần; có phép và chưa điểm danh không tính vào chuyên cần. Phía trên có "Sinh viên", "Buổi", "Chuyên cần", "Cần chú ý" (vắng từ hai buổi liên tiếp) và ô "Tìm theo tên, email...". Khoá nhiều lớp thì chọn lớp ở ô lọc; "Tất cả lớp" chỉ hiện số đếm kèm cột "Lớp", không có cột buổi. Sửa tay một người: bấm vào ô rồi chọn trạng thái, bấm là lưu ngay; buổi quá 7 ngày sau giờ học, hoặc không xếp mình dạy, chỉ xem được. Bấm ngày ở đầu cột để mở trang điểm danh của buổi. Cột gồm buổi không huỷ đã bắt đầu hoặc đã được điểm danh, kể cả buổi tạo ra khi điểm danh QR. Người quản khoá thấy mọi lớp, giảng viên chỉ dạy thấy lớp mình được xếp. Chưa tải ra tệp được.`,
+    useCases: [
+      `Giữa kỳ, thầy/cô mở bảng tổng hợp của lớp, sắp theo cột Vắng để biết ngay bạn nào nghỉ nhiều và cần nhắc.`,
+      `Trước khi chốt điểm chuyên cần, thầy/cô rà các ô còn dấu gạch và bấm vào ô để điểm danh bổ sung khi buổi còn trong hạn sửa.`,
+      `Một học viên hết pin không quét được mã dù có đến lớp, thầy/cô bấm vào ô của bạn đó ở đúng buổi rồi chọn "Có mặt".`,
+    ],
+  },
+  {
     id: "diem-danh-qr",
     title: "Điểm danh QR: mở phiên chiếu mã kèm quiz ngắn",
     keywords: ["điểm danh qr", "mã qr", "quét mã", "quét qr", "điểm danh bằng quiz", "mở điểm danh", "đại học", "chưa chia lớp", "chưa xếp lớp"],

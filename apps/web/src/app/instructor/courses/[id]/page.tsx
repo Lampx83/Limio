@@ -592,14 +592,19 @@ export default async function InstructorCourseEditPage({
                 Cùng 1 khoá học có thể có nhiều lớp — mỗi lớp có link mời riêng để học viên tự đăng ký.
               </p>
             </div>
-            {canEdit && (
-              <Link
-                href={`/instructor/courses/${course.id}/teams`}
-                className="btn-secondary btn-sm"
-              >
-                Nhóm làm bài tập
+            <div className="flex flex-wrap gap-2">
+              <Link href={`/instructor/courses/${course.id}/diem-danh`} className="btn-secondary btn-sm">
+                Tổng hợp điểm danh
               </Link>
-            )}
+              {canEdit && (
+                <Link
+                  href={`/instructor/courses/${course.id}/teams`}
+                  className="btn-secondary btn-sm"
+                >
+                  Nhóm làm bài tập
+                </Link>
+              )}
+            </div>
           </div>
           <SectionsClient courseId={course.id} showResearch={canResearch} />
         </div>

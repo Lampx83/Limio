@@ -22,6 +22,7 @@ export * from "./contentVersions";
 export * from "./classScheduleCalc";
 export * from "./classSchedule";
 export * from "./attendance";
+export * from "./attendanceOverview";
 export * from "./meetingSummary";
 export * from "./meetingNotes";
 export * from "./learnerGoals";

@@ -136,7 +136,9 @@ export default async function SectionRosterPage({
         />
       )}
       {schedule && <SectionScheduleClient courseId={params.id} sectionId={params.sectionId} initial={schedule} teachers={teachers} canManage={canManage} viewerId={userId} autoSendSummary={autoSendSummary} courseTree={courseTree} />}
-      {attendance && <SectionAttendanceSummary summary={attendance} />}
+      {attendance && (
+        <SectionAttendanceSummary summary={attendance} overviewHref={`/instructor/courses/${params.id}/diem-danh?lop=${params.sectionId}`} />
+      )}
       {blocks.meetingList && <AttendedMeetings courseId={params.id} sectionId={params.sectionId} meetings={attendedMeetings} />}
       {centerEnabled && showStudents && (
         <SectionGoalsCard

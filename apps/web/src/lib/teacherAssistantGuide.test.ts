@@ -185,3 +185,35 @@ describe("giới hạn của điểm danh QR trong danh sách Limio chưa có", 
     expect(ASSISTANT_LIMITS).toContain("gửi link, ảnh mã hoặc gọi video cho người vắng");
   });
 });
+
+describe("tổng hợp điểm danh cả khoá", () => {
+  const guide = () => GUIDES.find((g) => g.id === "diem-danh-tong-hop")!;
+
+  it("Lily chỉ đúng lối vào và nói chưa điểm danh khác vắng", () => {
+    expect(guide().body).toContain('"Tổng hợp điểm danh"');
+    expect(guide().body).toContain('"Xem theo từng buổi"');
+    expect(guide().body).toContain("mỗi buổi một cột");
+    expect(guide().body).toContain("chưa điểm danh, khác với vắng");
+  });
+
+  it("Lily chỉ cách sửa tay một ô và nói rõ buổi nào chỉ xem", () => {
+    expect(guide().body).toContain("bấm vào ô");
+    expect(guide().body).toContain('"Có phép"');
+    expect(guide().body).toContain("quá 7 ngày");
+    expect(guide().body).not.toContain("chỉ để xem");
+  });
+
+  it("Lily đọc đúng chữ trong ô của buổi không gắn quiz", () => {
+    expect(guide().body).toContain('"Có mặt"');
+    expect(guide().body).not.toContain("Tham gia");
+    expect(guide().body).not.toContain("✓");
+  });
+
+  it("Lily nói ô của buổi điểm danh bằng quiz hiện số câu đúng", () => {
+    expect(guide().body).toContain("số câu đúng");
+  });
+
+  it("hỏi bảng điểm danh cả khoá thì chọn đúng mục", () => {
+    expect(selectGuides("xem bảng tổng hợp điểm danh cả khoá ở đâu").map((g) => g.id)).toContain("diem-danh-tong-hop");
+  });
+});

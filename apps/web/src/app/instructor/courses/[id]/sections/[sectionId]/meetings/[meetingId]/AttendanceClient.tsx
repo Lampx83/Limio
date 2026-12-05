@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
+import { attendanceErrorText as err } from "@/lib/attendanceErrors";
 import { formatDateTime } from "@/lib/datetime";
 import StickyMobileCTA from "@/components/ui/StickyMobileCTA";
 
@@ -29,17 +30,6 @@ const OPTIONS: ReadonlyArray<{ value: Status; label: string; on: string }> = [
   { value: "absent", label: "Vắng", on: "bg-danger-100 text-danger-700 border-danger-500" },
   { value: "excused", label: "Có phép", on: "bg-sky-100 text-sky-700 border-sky-500" },
 ];
-
-const ERRORS: Record<string, string> = {
-  attendance_not_open: "Chưa đến giờ điểm danh. Điểm danh mở từ 30 phút trước giờ học.",
-  attendance_closed: "Đã quá hạn sửa điểm danh (7 ngày sau buổi học).",
-  meeting_cancelled: "Buổi này đã huỷ nên không điểm danh được.",
-  not_in_roster: "Có học viên không còn thuộc lớp này. Tải lại trang rồi thử lại.",
-  validation_failed: "Thông tin chưa hợp lệ. Ghi chú tối đa 200 ký tự.",
-  forbidden: "Bạn không có quyền điểm danh lớp này.",
-};
-
-const err = (code?: string) => ERRORS[code ?? ""] ?? `Có lỗi xảy ra${code ? ` (${code})` : ""}. Thử lại sau.`;
 
 export default function AttendanceClient({ meetingId, initial }: { meetingId: string; initial: AttendanceView }) {
   const [view, setView] = useState(initial);

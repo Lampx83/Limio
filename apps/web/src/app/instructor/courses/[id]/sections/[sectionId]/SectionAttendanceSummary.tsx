@@ -1,18 +1,26 @@
+import Link from "next/link";
 import type { SectionAttendanceSummary as Summary } from "@feedbackme/core-lms";
 
 /**
  * Chuyên cần của lớp (CENTER C2.10). Chỉ gợi ý để giáo viên chú ý, không tự nhắn ai.
  * Tỉ lệ = (có mặt + muộn) / (có mặt + muộn + vắng); buổi có phép không tính.
  */
-export default function SectionAttendanceSummary({ summary }: { summary: Summary }) {
+export default function SectionAttendanceSummary({ summary, overviewHref }: { summary: Summary; overviewHref?: string }) {
   if (summary.learners.length === 0) return null;
   const flagged = summary.learners.filter((l) => l.needsAttention);
 
   return (
     <section className="mt-8" aria-labelledby="chuyen-can-heading">
-      <h2 id="chuyen-can-heading" className="text-h3">
-        Chuyên cần
-      </h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="chuyen-can-heading" className="text-h3">
+          Chuyên cần
+        </h2>
+        {overviewHref && (
+          <Link href={overviewHref} className="link text-sm">
+            Xem theo từng buổi
+          </Link>
+        )}
+      </div>
       <p className="mt-1 text-sm text-muted">
         {summary.meetingsHeld === 0
           ? "Lớp chưa có buổi nào đã diễn ra."
