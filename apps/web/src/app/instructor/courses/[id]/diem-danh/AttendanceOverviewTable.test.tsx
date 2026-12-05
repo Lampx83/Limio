@@ -59,6 +59,13 @@ const bodyRows = (el: Element) => [...el.querySelectorAll("tbody tr")];
 const marks = (tr: Element) => [...tr.querySelectorAll("[data-cell]")].map((c) => [c.textContent, c.getAttribute("aria-label")]);
 
 describe("AttendanceOverviewTable", () => {
+  it("nút Xuất Excel tải đúng lớp đang xem; lớp chưa có học viên thì không có nút", () => {
+    const link = (v: CourseAttendanceOverview) => [...render(v).querySelectorAll("a[download]")].map((a) => [a.textContent?.trim(), a.getAttribute("href")]);
+    expect(link(view())).toEqual([["Xuất Excel", "/api/courses/c1/attendance-export?lop=s1"]]);
+    expect(link(view({ selected: "all", meetings: [] }))).toEqual([["Xuất Excel", "/api/courses/c1/attendance-export?lop=all"]]);
+    expect(link(view({ rows: [] }))).toEqual([]);
+  });
+
   it("một lớp: mỗi buổi một cột, tiêu đề dẫn tới trang điểm danh của buổi", () => {
     const el = render(view());
     expect(headers(el)).toEqual(["STT", "Sinh viên", "03/12", "05/12", "10/12", "Có mặt", "Muộn", "Vắng", "Có phép", "Chuyên cần"]);

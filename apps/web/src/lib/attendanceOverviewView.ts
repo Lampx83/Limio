@@ -1,6 +1,15 @@
 /** Phần thuần của bảng tổng hợp điểm danh: tìm, sắp xếp, nhãn cột buổi, số liệu ở trên bảng. */
 import { formatDate, formatTime } from "./datetime";
 
+/** Tên trạng thái trong một ô, dùng chung cho bảng trên màn hình và tệp Excel. */
+export const ATTENDANCE_CELL_TEXT = {
+  present: "Có mặt",
+  late: "Muộn",
+  absent: "Vắng",
+  excused: "Có phép",
+  none: "Chưa điểm danh",
+} as const;
+
 export type OverviewSort = { key: "name" | "absent" | "rate"; dir: "asc" | "desc" };
 
 type Row = {

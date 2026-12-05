@@ -213,6 +213,13 @@ describe("tổng hợp điểm danh cả khoá", () => {
     expect(guide().body).toContain("số câu đúng");
   });
 
+  it("Lily chỉ nút Xuất Excel và nói tệp lấy theo lớp đang chọn", () => {
+    expect(guide().body).toContain('"Xuất Excel"');
+    expect(guide().body).toContain("mỗi lớp một trang tính");
+    expect(guide().body).not.toContain("Chưa tải ra tệp được");
+    expect(selectGuides("xuất bảng điểm danh ra excel").map((g) => g.id)).toContain("diem-danh-tong-hop");
+  });
+
   it("hỏi bảng điểm danh cả khoá thì chọn đúng mục", () => {
     expect(selectGuides("xem bảng tổng hợp điểm danh cả khoá ở đâu").map((g) => g.id)).toContain("diem-danh-tong-hop");
   });

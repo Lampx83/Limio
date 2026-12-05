@@ -459,7 +459,9 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
   7 ngày sau giờ học, buổi chưa đến giờ điểm danh, và với giảng viên chỉ dạy là buổi không được xếp, thì ô chỉ xem (rê chuột thấy lý do).
   Bấm ngày ở đầu cột mở trang điểm danh của buổi (cột không được xếp dạy thì ngày không bấm được). "Tất cả lớp" có cột "Lớp" và số đếm, không có cột
   buổi. Cột gồm buổi không huỷ đã bắt đầu hoặc đã được điểm danh, kể cả "Buổi điểm danh" tự tạo bởi điểm danh QR. Bấm "Sinh viên", "Vắng",
-  "Chuyên cần" để sắp xếp. Người quản khoá thấy mọi lớp, giảng viên chỉ dạy thấy lớp được xếp. Chưa tải ra tệp được.
+  "Chuyên cần" để sắp xếp. Người quản khoá thấy mọi lớp, giảng viên chỉ dạy thấy lớp được xếp. **"Xuất Excel"** (cạnh thanh lọc, khi bảng có
+  sinh viên) tải tệp .xlsx của lớp đang chọn, đủ mọi sinh viên dù đang gõ ô tìm: STT, Sinh viên, MSSV, Email, mỗi buổi một cột, các cột đếm và
+  Chuyên cần; ô buổi ghi bằng chữ, buổi quiz ghi kèm điểm, ví dụ "Có mặt (2/3)". Chọn "Tất cả lớp" thì mỗi lớp một trang tính, có đủ cột buổi.
 - **Bật tính năng trung tâm** (mới, CENTER mục G): các mục **"Lịch dạy"** và **"Giáo trình"** trong menu LMS (và khối
   "Lịch dạy", bảng "Chuyên cần" (trừ lớp đã có dữ liệu điểm danh, xem "Điểm danh QR" ở trên), thông báo giáo trình có bản mới ở trang lớp) **chỉ hiện khi tính năng trung tâm được bật** cho
   tài khoản: giảng viên thuộc một tổ chức có **loại "Trung tâm"** (do Platform Admin đặt ở trang quản trị tổ chức; quản trị của

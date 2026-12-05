@@ -85,9 +85,16 @@ Không đổi schema, không có sự kiện mới, không có API mới. Bài l
 - Ô không có điểm quiz ghi bằng chữ: "Có mặt", "Muộn", "Vắng", "Có phép"; chưa điểm danh vẫn là dấu gạch. Thay cho các ký hiệu ✓ M V P ở §3.3.
 - Chủ dự án ban đầu nêu "Vắng/Tham gia", sau đó chốt dùng "Có mặt" để trùng tên với các màn điểm danh khác.
 
+### 3.9. Xuất Excel (chủ dự án: "bổ sung nút xuất file ra excel")
+
+- Nút "Xuất Excel" cạnh ô lọc, hiện khi bảng có sinh viên. Gọi `GET /api/courses/[id]/attendance-export?lop=`; quyền và phạm vi lớp đúng như trang vì dữ liệu đi qua `getCourseAttendanceOverview`.
+- Tệp theo lớp đang chọn, đủ mọi sinh viên (không theo ô tìm, ô sắp xếp). "Tất cả lớp": mỗi lớp được xem một trang tính, có đủ cột buổi.
+- Cột: STT, Sinh viên, MSSV (do sinh viên tự khai), Email, mỗi buổi một cột, Có mặt, Muộn, Vắng, Có phép, Chuyên cần (số phần trăm; chưa có số liệu thì trống).
+- Ô buổi ghi bằng chữ và tô màu theo trạng thái; chưa điểm danh là dấu gạch. Buổi quiz ghi cả hai, ví dụ "Có mặt (2/3)", vì tệp in đen trắng hoặc lọc theo chữ vẫn phải đọc được trạng thái.
+
 ## 4. Chưa làm đợt này
 
-Đưa ô về "chưa điểm danh"; sửa ghi chú trong bảng (sửa ở trang buổi); sửa quá hạn 7 ngày; tải CSV hoặc Excel; đổi màn theo dõi QR và trang buổi; màn cho sinh viên.
+Đưa ô về "chưa điểm danh"; sửa ghi chú trong bảng (sửa ở trang buổi); sửa quá hạn 7 ngày; tải CSV; đổi màn theo dõi QR và trang buổi; màn cho sinh viên.
 
 ## 5. Tiêu chí nghiệm thu
 
@@ -104,4 +111,7 @@ Không đổi schema, không có sự kiện mới, không có API mới. Bài l
 - [ ] **Cho** giảng viên không được xếp dạy buổi đó, **thì** không nhận được điểm quiz của buổi.
 - [ ] **Cho** buổi còn trong hạn sửa, **khi** giảng viên bấm ô và chọn một trạng thái, **thì** điểm danh được lưu, ô và số liệu đổi theo.
 - [ ] **Cho** buổi quá hạn, chưa đến giờ, hoặc không xếp giảng viên đó dạy, **thì** ô không bấm được và nói lý do; gọi thẳng API vẫn bị từ chối.
+- [ ] **Khi** bấm "Xuất Excel" ở một lớp, **thì** tệp có đúng sinh viên, đúng các buổi và đúng trạng thái từng ô của lớp đó.
+- [ ] **Khi** xuất ở "Tất cả lớp", **thì** mỗi lớp được xem là một trang tính.
+- [ ] **Cho** người không có quyền xem lớp, **khi** gọi thẳng đường xuất, **thì** bị từ chối và không nhận được dữ liệu.
 - [ ] Giao diện giảng viên mới được ghi vào `GIAO-DIEN.md` và kho hướng dẫn của Lily.

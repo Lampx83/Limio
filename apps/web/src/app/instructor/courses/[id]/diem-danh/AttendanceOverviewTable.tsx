@@ -1,10 +1,12 @@
 "use client";
 
+import { Download } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { AttendanceEditLock, CourseAttendanceOverview } from "@feedbackme/core-lms";
 import { UserAvatar } from "@/components/ui";
+import { apiUrl } from "@/lib/apiUrl";
 import { filterSortRows, meetingColumnLabels, overviewTotals, type OverviewSort } from "@/lib/attendanceOverviewView";
 import AttendanceCellDialog from "./AttendanceCellDialog";
 import { CELL, LOCK_TEXT, cellText, type CellStatus, type QuizScore } from "./cells";
@@ -85,6 +87,17 @@ export default function AttendanceOverviewTable({ view }: { view: CourseAttendan
         <span className="text-xs text-faint">
           Hiển thị {rows.length}/{view.rows.length}
         </span>
+        {view.rows.length > 0 && (
+          // Tệp theo lớp đang chọn, đủ mọi sinh viên: ô tìm chỉ lọc trên màn hình.
+          <a
+            href={apiUrl(`/api/courses/${view.courseId}/attendance-export?lop=${view.selected}`)}
+            download
+            className="btn-secondary btn-sm ml-auto"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden />
+            Xuất Excel
+          </a>
+        )}
       </div>
 
       {all && <p className="mt-2 text-xs text-muted">Mỗi lớp có lịch riêng: chọn một lớp để xem và sửa từng buổi.</p>}
