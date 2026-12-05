@@ -10,6 +10,18 @@ def seen(people, animals=0, numbers=(), text=False):
     return {"people": people, "animals": animals, "numbers": list(numbers), "text": text}
 
 
+class DigitPromptTest(unittest.TestCase):
+    def test_digit_frames_write_each_digit_as_a_numeral_and_forbid_others(self):
+        # 05/12: «shaped like the number eight» ra số 3, «numbers six and seven» ra 5, 6, 2, 7
+        for key, want in soat.EXPECT.items():
+            if want["digits"] is None: continue
+            film, part = key.rsplit("-", 1)
+            img = LESSON_FILMS[film]["shots"][FRAMES.index(part)]["img"]
+            for d in want["digits"]:
+                self.assertRegex(img, rf"\bdigit {d}\b", key)
+            self.assertIn("no other numbers", img, key)
+
+
 class JudgeTest(unittest.TestCase):
     def test_frame_matching_its_script_passes(self):
         self.assertEqual(soat.judge(soat.EXPECT["bai002a-P"], seen(2, 1)), [])
