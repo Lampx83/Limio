@@ -1,7 +1,7 @@
 """Gắn ảnh và tiếng cho bài của đề cương mới: python3 -m unittest test_attach_new"""
 import unittest
 
-from attach_new import media_key, plan_for
+from attach_new import is_full, media_key, plan_for
 
 BODY = ('<h3 id="muc-1-a">1. a</h3><figure><img src="x"></figure><p><audio controls></audio></p>'
         '<h3 id="muc-2-b">2. b</h3><figure><img src="y"></figure><p>text</p>'
@@ -24,6 +24,14 @@ class PlanTest(unittest.TestCase):
     def test_an_image_comes_with_its_alt_text_and_the_summary_pictures_do_not_count(self):
         self.assertEqual(plan_for(BODY, IDIOMS, {"l902-2": {"image": "l902-2.webp"}}),
                          [{"n": 3, "key": "l902-2", "image": "l902-2.webp", "alt": "c"}])
+
+    def test_a_lesson_is_full_only_when_all_six_sections_have_picture_and_sound(self):
+        idioms = [{"id": f"l7-{k}", "i": str(k)} for k in range(1, 7)]
+        part = '<h3 id="muc-{k}-x">{k}</h3><img src="a"><audio></audio>'
+        body = "".join(part.format(k=k) for k in range(1, 6)) + '<h3 id="muc-6-x">6</h3><audio></audio><h2 id="muc-on-nhanh">r</h2><img src="z">'
+        self.assertFalse(is_full(body, idioms, []))
+        self.assertTrue(is_full(body, idioms, ["l007-6:image"]))
+        self.assertFalse(is_full(body, idioms[:5], []))
 
 
 if __name__ == "__main__":

@@ -28,9 +28,23 @@ def media_key(idiom_id):
     return f"l{901 + k // 4:03d}-{k % 4 + 1}"
 
 
+def sections_of(body):
+    return {int(m[1]): m[2] for m in re.finditer(r'<h3 id="muc-(\d)-[^"]*".*?</h3>(.*?)(?=<h3 |<h2 |$)', body, re.S)}
+
+
+def is_full(body, idioms, done):
+    """Bài hoàn chỉnh: cả sáu mục đều đã có ảnh và tiếng (sẵn trong bài nhập hoặc đã gắn)."""
+    sections = sections_of(body)
+    return len(idioms) == 6 and all(
+        f"<{tag}" in sections.get(k, "") or f"{media_key(idiom['id'])}:{kind}" in done
+        for k, idiom in enumerate(idioms, 1)
+        for tag, kind in (("img", "image"), ("audio", "audio"))
+    )
+
+
 def plan_for(body, idioms, media):
     """Việc cần gắn cho một bài: mục thiếu ảnh/audio mà tệp đã sinh xong."""
-    sections = {int(m[1]): m[2] for m in re.finditer(r'<h3 id="muc-(\d)-[^"]*".*?</h3>(.*?)(?=<h3 |<h2 |$)', body, re.S)}
+    sections = sections_of(body)
     plan = []
     for k, idiom in enumerate(idioms, 1):
         key = media_key(idiom["id"])
@@ -71,6 +85,7 @@ def main(dry):
     syllabus = {l["n"]: l for l in json.loads((HERE / "syllabus.json").read_text())["lessons"]}
     media = generated()
     counts = {"gắn": 0, "lỗi": 0, "ảnh": 0, "audio": 0}
+    full = []
     for mi, module in enumerate(manifest["modules"]):
         for li, lesson in enumerate(module["lessons"]):
             found = re.match(r"Lesson (\d+) ·", lesson["title"])
@@ -112,10 +127,12 @@ def main(dry):
                 key = media_key(idiom["id"])
                 counts["ảnh"] += "<img" in sections[k - 1] or f"{key}:image" in done
                 counts["audio"] += "<audio" in sections[k - 1] or f"{key}:audio" in done
-    print(f"lượt này gắn {counts['gắn']} bài, lỗi {counts['lỗi']} · mục có ảnh {counts['ảnh']}/996, có audio {counts['audio']}/996", flush=True)
+            if is_full(body, syllabus[n]["idioms"], done):
+                full.append({"n": n, "id": lesson_id, "title": lesson["title"]})
+    print(f"lượt này gắn {counts['gắn']} bài, lỗi {counts['lỗi']} · mục có ảnh {counts['ảnh']}/996, có audio {counts['audio']}/996 · bài đủ {len(full)}", flush=True)
     if not dry:
         (HERE / "attach").mkdir(exist_ok=True)
-        (HERE / "attach" / "summary.json").write_text(json.dumps({**counts, "updated": int(time.time())}, ensure_ascii=False))
+        (HERE / "attach" / "summary.json").write_text(json.dumps({**counts, "đủ": sorted(full, key=lambda x: x["n"]), "updated": int(time.time())}, ensure_ascii=False))
     return counts
 
 

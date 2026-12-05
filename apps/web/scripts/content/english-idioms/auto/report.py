@@ -12,6 +12,29 @@ import sys
 import time
 
 TOTAL = 996
+LESSONS = 166
+LINK = "https://limio.vn/learn/english-idioms/lessons/"
+LINKED = 10  # số bài mới ghi kèm đường dẫn; còn lại chỉ ghi số bài
+
+
+def newly_full(s):
+    told = set(s.get("told") or [])
+    return [x for x in (s.get("attach") or {}).get("đủ", []) if x["n"] not in told]
+
+
+def full_lessons(s):
+    full = (s.get("attach") or {}).get("đủ")
+    if full is None:
+        return []
+    lines = [f"Bài hoàn chỉnh (đủ 6 ảnh và 6 audio): {len(full)}/{LESSONS}."]
+    new = newly_full(s)
+    if new:
+        lines += ["", f"Mới xong từ thư trước ({len(new)} bài):"]
+        lines += [f"{x['title']}\n{LINK}{x['id']}" for x in new[:LINKED]]
+        if new[LINKED:]:
+            lines.append("và thêm bài " + ", ".join(str(x["n"]) for x in new[LINKED:]))
+        lines.append("")
+    return lines
 
 
 def compose(s):
@@ -26,6 +49,7 @@ def compose(s):
         if a["lỗi"]:
             alarm = True
             lines.append(f"{a['lỗi']} bài gắn bị lỗi ở lượt gần nhất (docker logs idiom-attach).")
+    lines += full_lessons(s)
     g = s.get("generated")
     lines.append("Ảnh đã sinh: chưa đọc được." if g is None else f"Ảnh đã sinh (kể cả ảnh đang chờ gắn): {g}/{TOTAL}.")
     if s.get("disk_free_gb") is not None:
@@ -36,7 +60,8 @@ def compose(s):
         lines.append(f"Bộ gắn media đã {s['stale_hours']} giờ không chạy xong lượt nào.")
     if s.get("notes"):
         lines += ["", s["notes"].strip()]
-    subject = f"[Limio] English Idioms: tiến độ {s['now']}"
+    new = newly_full(s)
+    subject = f"[Limio] English Idioms: " + (f"thêm {len(new)} bài hoàn chỉnh, {s['now']}" if new else f"tiến độ {s['now']}")
     if finished(s):
         subject, lines = f"[Limio] English Idioms: đã hoàn thành ({s['now']})", lines + ["Khoá đã hoàn thành, thư báo dừng từ đây."]
     elif alarm:
@@ -78,7 +103,8 @@ def collect(auto, media):
     except OSError:
         notes = ""
     done = attach is not None and attach["ảnh"] >= TOTAL and attach["audio"] >= TOTAL
-    return {"now": time.strftime("%H:%M %d/%m", time.gmtime(now + 7 * 3600)), "swapped": None if state is None else "swap" in state, "attach": attach,
+    last = read(os.path.join(auto, "report-last.json")) or {}  # thư gửi được gần nhất: bài nào đã báo
+    return {"told": last.get("told", []), "now": time.strftime("%H:%M %d/%m", time.gmtime(now + 7 * 3600)), "swapped": None if state is None else "swap" in state, "attach": attach,
             "stale_hours": 0 if attach is None or done else int((now - attach["updated"]) // 3600), "generated": generated(media),
             "notes": notes, "complete": os.path.exists(os.path.join(auto, "course-complete")), "disk_free_gb": shutil.disk_usage(media).free // 10**9}
 
@@ -87,7 +113,8 @@ def main():
     auto, media, out = sys.argv[1:4]
     stats = collect(auto, media)
     subject, text = compose(stats)
-    json.dump({"subject": subject, "text": text, "finished": finished(stats)}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
+    told = sorted(set(stats["told"]) | {x["n"] for x in newly_full(stats)})
+    json.dump({"subject": subject, "text": text, "finished": finished(stats), "told": told}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
     print(subject, text, sep="\n")
 
 

@@ -37,6 +37,22 @@ class ReportTest(unittest.TestCase):
         self.assertFalse(finished(dict(full, attach={"ảnh": 995, "audio": 996, "lỗi": 0})))
         self.assertFalse(finished(dict(full, attach=None)))
 
+    def test_newly_completed_lessons_are_announced_once_with_links(self):
+        full = [{"n": n, "id": f"id{n}", "title": f"Lesson {n} · T{n}"} for n in range(1, 14)]
+        subject, text = compose(dict(BASE, attach={**BASE["attach"], "đủ": full}, told=[1]))
+        self.assertIn("thêm 12 bài hoàn chỉnh", subject)
+        self.assertIn("13/166", text)
+        self.assertIn("Lesson 2 · T2\nhttps://limio.vn/learn/english-idioms/lessons/id2", text)
+        self.assertNotIn("lessons/id1\n", text)
+        self.assertNotIn("lessons/id13", text)
+        self.assertIn("và thêm bài 12, 13", text)
+        subject, text = compose(dict(BASE, attach={**BASE["attach"], "đủ": full}, told=list(range(1, 14))))
+        self.assertIn("tiến độ", subject)
+        self.assertNotIn("Mới xong", text)
+
+    def test_an_old_summary_without_the_list_says_nothing_about_full_lessons(self):
+        self.assertNotIn("hoàn chỉnh", compose(BASE)[1])
+
 
 if __name__ == "__main__":
     unittest.main()
