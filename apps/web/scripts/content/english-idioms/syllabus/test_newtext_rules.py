@@ -30,6 +30,10 @@ class IdiomRulesTest(unittest.TestCase):
         self.assertTrue(self.problems(gapAnswers=["biscuit"]))
         self.assertTrue(idiom_problems("one's cup of tea", {**good(), "gap": "____ cup of tea", "gapAnswers": ["one's"]}))
 
+    def test_filling_the_gap_gives_back_the_idiom(self):
+        self.assertTrue(idiom_problems("cut corners", {**good(), "examples": ["We cut corners.", "Never cut corners."], "sentence": "They cut corners on safety.", "gap": "cut ____ corners", "gapAnswers": ["corners"]}))
+        self.assertTrue(self.problems(gap="tough ____s", gapAnswers=["cookie"]))
+
     def test_two_examples_that_really_use_the_idiom(self):
         self.assertTrue(self.problems(examples=["She is strong."]))
         self.assertTrue(self.problems(examples=["She is strong.", "He never gives up."]))

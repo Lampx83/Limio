@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from compose import compose, intro, new_block, reword
+from compose import compose, intro, new_block, reviewed, reword
 
 
 def block(i):
@@ -115,6 +115,17 @@ class NewBlockTest(unittest.TestCase):
         self.assertIn("Common trap", b["html"])
         self.assertEqual([o["isCorrect"] for o in b["check"]["options"]], [False, True])
         self.assertEqual(b["gap"]["answers"], ["cookie"])
+
+
+class ReviewedTest(unittest.TestCase):
+    def test_hand_corrections_win_and_a_text_still_breaking_a_rule_stops_the_run(self):
+        good = {"register": "informal · noun phrase", "examples": ["He is a tough cookie.", "A tough cookie wins."], "tipKind": "tip", "tip": "Picture a biscuit that will not break however hard you press.",
+                "situation": "She rebuilt the shop after the flood and opened it again the following month.", "sentence": "A tough cookie cried at once.", "isCorrect": False, "why": "No.",
+                "gap": "tough ____s", "gapAnswers": ["cookie"]}
+        items = [{"id": "moi-1", "i": "tough cookie"}]
+        with self.assertRaisesRegex(ValueError, "moi-1"):
+            reviewed({"moi-1": good}, {}, items, ["moi-1"])
+        self.assertEqual(reviewed({"moi-1": good}, {"moi-1": {"gap": "tough ____"}}, items, ["moi-1"])["moi-1"]["gap"], "tough ____")
 
 
 class IntroTest(unittest.TestCase):

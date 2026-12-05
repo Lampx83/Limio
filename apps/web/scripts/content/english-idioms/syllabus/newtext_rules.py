@@ -47,6 +47,8 @@ def idiom_problems(idiom, block):
     if block["gap"].count("____") != 1:
         out.append("câu điền cần đúng một ____")
     mine = re.findall(r"[a-z']+", idiom.lower())
+    if re.findall(r"[a-z']+", block["gap"].replace("____", str(block["gapAnswers"][0])).lower()) != mine:
+        out.append("điền đáp án vào câu điền phải ra đúng thành ngữ")
     if any("'" in a or "’" in a or a.lower() not in mine for a in block["gapAnswers"]):
         out.append("đáp án điền phải là một từ của thành ngữ, không có dấu nháy")
     return out

@@ -12,6 +12,7 @@ import re
 import sys
 from pathlib import Path
 
+from newtext_rules import idiom_problems
 from parts import parts
 
 HERE = Path(__file__).resolve().parent
@@ -272,6 +273,19 @@ def compose(lessons, blocks, text):
     return {"course": {"description": COURSE_DESCRIPTION}, "modules": modules}
 
 
+# ── chữ mới đã soát tay ───────────────────────────────────────────────────────
+def reviewed(idioms, fixes, pool, missing):
+    """Chữ Qwen viết + chỗ sửa tay (newtext_fixes.json); cụm nào còn phạm luật thì dừng."""
+    out = {k: dict(v) for k, v in idioms.items()}
+    for key, patch in fixes.items():
+        out.setdefault(key, {}).update(patch)
+    names = {i["id"]: i["i"] for i in pool}
+    bad = [f"{k} «{names[k]}»: {'; '.join(p)}" for k in missing if (p := idiom_problems(names[k], out.get(k, {})))]
+    if bad:
+        raise ValueError("chữ mới chưa đạt:\n" + "\n".join(bad))
+    return out
+
+
 # ── bài mở đầu: sửa tại chỗ ───────────────────────────────────────────────────
 SOURCES = ("About the sources</strong> The list of idioms was compiled from several reference sources, including the programme <em>Topic Conversation for Idioms</em> "
            "by QQEnglish. The selection, grouping, order, explanations and questions are Limio's own; some phrases are given in their standard form or with a note on regional use.")
@@ -301,6 +315,7 @@ def build(dump, folder=HERE):
     load = lambda name: json.loads((folder / name).read_text())
     pool, syllabus, text, reworded = load("pool.json"), load("syllabus.json"), load("newtext.json"), load("new_meanings.json")
     blocks, missing = harvest(dump, pool)
+    text["idioms"] = reviewed(text["idioms"], load("newtext_fixes.json"), pool, missing)
     for item in pool:
         if item["id"] in missing:
             blocks[item["id"]] = new_block(item["i"], item["m"], text["idioms"][item["id"]])
