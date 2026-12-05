@@ -14,6 +14,9 @@ class WordingTest(unittest.TestCase):
     def test_lesson_1_is_already_on_the_course(self):
         self.assertEqual(build.lessons()[:2], [2, 3])
 
+    def test_lessons_of_the_six_idiom_syllabus_wait_until_assembly_handles_them(self):
+        self.assertTrue(all(lesson < 500 for lesson in build.lessons()))
+
     def test_every_lesson_to_build_has_a_topic(self):
         for lesson in build.lessons():
             self.assertIn(lesson, build.LESSON_TOPICS)

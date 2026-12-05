@@ -1,6 +1,8 @@
 """Video nhà Rosie theo bài: mỗi thành ngữ 4 cảnh (1 nghĩa đen · 2 nói nghĩa bằng lời thường · 3, 4 dùng thành ngữ).
 Lời cảnh 1 cũng phải là một câu trọn vẹn có dùng thành ngữ (theo nghĩa đen của hình).
 
+Đề cương 6 thành ngữ (05/12/2026): bài mới n mang mã bai{500+n}, phim a–f, để không trùng tệp của khoá cũ 4 thành ngữ.
+
 Khoá việc của worker.py: "bai001a-den" | "-F" | "-T" | "-P" (khung đầu cảnh 1–4), "bai001a-c1" … "-c4" (clip LTX).
 Khung đầu dựng theo chân dung dàn nhân vật (`who`, tối đa 3 ảnh tham chiếu) và khung trước (`ref`).
 """
@@ -16,6 +18,10 @@ JUNE = "a sweet elderly British grandmother, soft warm voice"
 IVY = "a confident British girl of eleven, crisp clear voice"
 DALTON = "a gentle British man in his forties, soft deep voice"
 GRACE = "a firm friendly British policewoman, steady voice"
+MAYA = "a confident young British woman, lively voice"
+MARCUS = "a laid-back low-voiced British man"
+OSCAR = "a lively nine-year-old British boy, quick excited voice"
+PENNINGTON = "a shrill gossipy older British woman"
 FRAMES = ("den", "F", "T", "P")
 
 
@@ -217,6 +223,103 @@ LESSON_FILMS = {
         S(["jasper", "ivy"], None, "in a hallway, the lanky teenage boy with the long dark fringe admires himself in a tall mirror, wearing sunglasses and holding a tiny plastic trophy high, while the girl with two auburn braids watches from the doorway, unimpressed",
           "the teenage boy poses with the tiny trophy and winks at himself in the mirror", IVY, "Jasper thinks he is the bee's knees today.", "Hôm nay anh Jasper tưởng mình là số một đấy.",
           "the boy nearly drops the trophy and the girl rolls her eyes"),
+    ]),
+    # ---- Bài 1 mới (đề cương 6 thành ngữ): «When Gossip Spreads Fast» ----
+    "bai501a": dict(idiom="make an appearance", literal="Làm ra một cái diện mạo", vi="Có mặt, xuất hiện", en="to show up or be present at an event", hl="make an appearance",
+        sense_en="To show up", ask_en="An appearance that someone makes",
+        shots=[
+        S(["rosie", "arthur", "pike"], None, "at a birthday tea in a sunny English cottage garden, the lid of one enormous pink cake box has burst open and the thin neighbour in the checked waistcoat and bow tie rises up out of it with both arms spread like a stage magician; the little girl and the tall bearded grandfather sit at the table, astonished; exactly three people",
+          "the big pink box wobbles on the garden table and its lid slowly lifts", ROSIE, "Why did Mr. Pike make an appearance from our cake box?", "Sao ông Pike lại chui ra từ hộp bánh nhà mình?",
+          "the neighbour takes a deep bow and the grandfather raises both eyebrows"),
+        S(["harper", "claire"], None, "in a bright office decorated with paper streamers for a party, the tall older woman with a silver bun and burgundy suit, already wearing a coat and carrying a handbag, talks to the woman with the chestnut ponytail who holds a paper plate with a slice of cake; exactly two people",
+          "the older woman buttons the coat and glances at a wristwatch", HARPER, "I will come to your party, but only for ten minutes.", "Tôi sẽ ghé tiệc của chị, nhưng chỉ mười phút thôi.",
+          "the woman with the ponytail smiles and offers the plate of cake"),
+        S([], "F", "the same decorated office: the woman with the chestnut ponytail happily raises a paper cup to the tall older woman with a silver bun, who stands near the door with a small smile; exactly two people",
+          "the woman with the ponytail pours some juice into a paper cup", CLAIRE, "It was lovely that you could make an appearance.", "Thật vui vì sếp đã ghé qua.",
+          "the older woman gives a pleased nod and puts the handbag down"),
+        S(["june", "jasper"], None, "in a warm family dining room at dinner time with plates of food on the table, the lanky teenage boy with the long dark fringe shuffles in through the doorway in wrinkled pyjamas, yawning, and the small round grandmother looks up from the table over half-moon glasses; exactly two people",
+          "the dining room door creaks open and the teenage boy shuffles in yawning", JUNE, "Jasper, how kind of you to make an appearance!", "Jasper, cháu chịu xuất hiện thì quý quá!",
+          "the boy flops into a chair and the grandmother chuckles"),
+    ]),
+    "bai501b": dict(idiom="spread like wildfire", literal="Lan như lửa rừng", vi="(Tin tức) lan rất nhanh", en="(of news or rumours) to reach huge numbers of people in no time", hl="spread like wildfire",
+        sense_en="News that travels fast", ask_en="News that runs like fire",
+        shots=[
+        S(["rosie", "pennington"], None, "along a wooden garden fence between English cottages, the tall thin older woman with towering purple hair leans over the fence whispering, and one bright playful ribbon of cartoon orange flame, like a glowing party streamer, races away along the top of the fence into the distance; the little girl watches with wide eyes; nothing is burnt and everyone is safe; exactly two people",
+          "the older woman leans over the fence and a little orange spark pops up beside her", ROSIE, "Look, her news can really spread like wildfire along the fence!", "Nhìn kìa, tin của bà ấy lan dọc hàng rào như lửa!",
+          "the glowing ribbon zooms away and the little girl turns to follow it with her eyes"),
+        S(["nina", "marcus"], None, "in an office with several desks, the petite woman with a dark-blonde bun and large clear glasses leans over a desk partition to talk to the relaxed man with the short beard who holds a large red mug; exactly two people",
+          "the petite woman peeks over the partition and looks worried", NINA, "I told one person, and now the whole building knows.", "Tôi mới kể cho một người, giờ cả toà nhà biết rồi.",
+          "the man slowly lowers the red mug and stares"),
+        S([], "F", "the same office: the relaxed man with the short beard and red mug shakes his head with an amused smile while the petite woman with the dark-blonde bun covers her mouth; exactly two people",
+          "the man takes a slow sip from the red mug and thinks", MARCUS, "News really does spread like wildfire in this office.", "Ở văn phòng này tin tức lan nhanh thật.",
+          "the woman sinks down behind the partition and the man laughs quietly"),
+        S(["dalton", "tilly"], None, "in a sunny school playground in the morning, the girl with the high white-blonde ponytail and a red and white striped football shirt stands proudly with a football under one arm while the tall teacher with the greying beard and brown corduroy jacket looks surprised; exactly two people",
+          "the girl bounces the football once and puffs out her chest", DALTON, "Your goal story has spread like wildfire this morning, Tilly!", "Sáng nay chuyện ghi bàn của em lan khắp trường rồi, Tilly!",
+          "the girl balances the ball on one knee and grins"),
+    ]),
+    "bai501c": dict(idiom="keep one's ears open", literal="Giữ cho tai mở", vi="Để ý nghe ngóng", en="to listen carefully for information, often secrets or news", hl="keep your ears open",
+        sense_en="To listen out for news", ask_en="Ears that are held open",
+        shots=[
+        S(["rosie", "leo"], None, "at a desk in a bright office, the tall lanky young man sits very still and holds both of his ears wide out from his head, one with each hand, eyes wide and alert, while the little girl beside him tilts her head, puzzled; exactly two people",
+          "the young man slowly takes hold of both ears and pulls them out wide", ROSIE, "Uncle Leo, do you really keep your ears open like that?", "Cậu Leo ơi, cậu giữ tai mở kiểu đó thật à?",
+          "the young man wiggles both ears and the little girl giggles"),
+        S(["harper", "leo"], None, "in a bright office, the tall older woman with a silver bun and burgundy suit bends toward the desk of the tall lanky young man and speaks quietly; the young man holds a pencil over a blank notepad; exactly two people",
+          "the older woman looks around the office and then bends closer", HARPER, "Listen carefully, and tell me any news about the new client.", "Nghe cho kỹ, có tin gì về khách mới thì báo tôi.",
+          "the young man nods and sits up very straight"),
+        S([], "F", "the same office: the tall lanky young man nods eagerly and taps a pencil on the blank notepad while the tall older woman with a silver bun stands beside the desk; exactly two people",
+          "the young man taps the pencil and smiles", LEO, "Of course, Ms. Harper. I will keep my ears open.", "Vâng thưa sếp. Em sẽ để ý nghe ngóng.",
+          "the older woman walks away and the young man leans sideways to listen"),
+        S(["june", "rosie", "hobbs"], None, "at a busy outdoor market stall piled with fruit, the small round grandmother with a wicker shopping basket bends to the little girl, and behind the stall stands the short round greengrocer with a huge grey moustache; exactly three people in front",
+          "the grandmother picks up a punnet of strawberries and puts it back", JUNE, "Keep your ears open, Rosie. Strawberries may get cheaper soon.", "Để ý nghe nhé Rosie. Dâu sắp giảm giá đấy.",
+          "the greengrocer rings a little brass hand bell and the girl spins round"),
+    ]),
+    "bai501d": dict(idiom="lend an ear", literal="Cho mượn một cái tai", vi="Chịu khó lắng nghe", en="to listen attentively to someone", hl="lend an ear",
+        sense_en="To listen kindly", ask_en="An ear that you can borrow",
+        shots=[
+        S(["rosie", "arthur"], None, "in a cosy cottage library with wooden shelves, the tall bearded grandfather politely hands the little girl one giant soft pink toy ear as big as a cushion, as if lending out a library book; the girl hugs it, delighted; exactly two people",
+          "the grandfather pulls a giant soft pink ear down from the shelf", ROSIE, "Grandpa, did you really just lend an ear to me?", "Ông ơi, ông cho cháu mượn tai thật đấy à?",
+          "the girl squeezes the giant soft ear and the grandfather winks"),
+        S(["maya", "leo"], None, "on a wooden park bench under golden autumn trees, the young woman with long braids in a high bun and a purple cardigan sits looking sad, and the tall lanky young man sits down beside her, turning toward her kindly; exactly two people",
+          "the young man sits down on the bench and puts his phone away", LEO, "Tell me what happened. I have lots of time to listen.", "Kể mình nghe chuyện gì đi. Mình có nhiều thời gian nghe mà.",
+          "the young woman takes a breath and begins to smile"),
+        S([], "F", "the same park bench under autumn trees: the young woman with long braids now smiles with relief, and the tall lanky young man listens with his chin resting on one hand; exactly two people",
+          "golden leaves drift down while the young woman finishes her story", MAYA, "Thank you for lending an ear, Leo. I feel better.", "Cảm ơn đã lắng nghe, Leo. Mình thấy nhẹ lòng rồi.",
+          "the young man smiles warmly and they watch the leaves fall"),
+        S(["oscar", "biscuit"], None, "on the stone back step of a cottage, the boy with short black curls and round glasses sits with an open school book on his knees, talking seriously to the small scruffy dog who sits facing him with one ear up; exactly one boy and one dog",
+          "the boy closes his pencil case and turns to the dog", OSCAR, "Biscuit will always lend an ear, even about my homework.", "Biscuit lúc nào cũng chịu nghe, kể cả chuyện bài tập của tớ.",
+          "the dog tilts its head and the boy sighs happily"),
+    ]),
+    "bai501e": dict(idiom="beat around the bush", literal="Đập quanh bụi cây", vi="Nói vòng vo", en="to avoid talking directly about something", hl="beat around the bush",
+        sense_en="To avoid the point", ask_en="Someone who beats around a bush",
+        shots=[
+        S(["rosie", "leo"], None, "in a sunny cottage garden, the tall lanky young man tiptoes around one big perfectly round green bush, gently patting its leaves with a long feather duster; the little girl watches with folded arms; exactly two people",
+          "the young man circles the round bush on tiptoe, patting it with the feather duster", ROSIE, "Uncle Leo, why do you beat around the bush all morning?", "Cậu Leo, sao cả sáng cậu cứ đập quanh bụi cây thế?",
+          "the young man stops, looks at the duster and shrugs"),
+        S(["harper", "leo"], None, "in a large office, the tall lanky young man stands nervously in front of a wide desk, twisting his tie and talking and talking, while the tall older woman with a silver bun sits behind the desk and waits; exactly two people",
+          "the young man talks nervously and points at the weather outside the window", HARPER, "You talk about everything except the thing that you want.", "Cậu nói đủ thứ, trừ đúng điều cậu muốn.",
+          "the young man swallows and loosens his tie"),
+        S([], "F", "the same large office: the tall older woman with a silver bun leans forward over the wide desk with one eyebrow raised and the tall lanky young man straightens up; exactly two people",
+          "the older woman puts down a pen and leans forward", HARPER, "Stop beating around the bush, Leo. What do you need?", "Đừng vòng vo nữa Leo. Cậu cần gì?",
+          "the young man finally spreads his hands and she smiles"),
+        S(["claire", "alfie"], None, "in the family kitchen, the tiny boy in the green dinosaur onesie stands beside a big glass cookie jar on a low table, smiling very sweetly up at the woman with the chestnut ponytail, who has both hands on her hips; exactly two people",
+          "the tiny boy strokes the glass jar and flutters his eyelashes", CLAIRE, "Do not beat around the bush, Alfie. You want a cookie.", "Đừng vòng vo nữa Alfie. Con muốn bánh quy chứ gì.",
+          "the tiny boy nods very hard and points at the jar"),
+    ]),
+    "bai501f": dict(idiom="spill the tea", literal="Làm đổ trà", vi="Tiết lộ chuyện ngồi lê", en="to reveal gossip or secret information", hl="spill the tea",
+        sense_en="To share the gossip", ask_en="Tea that gets spilled",
+        shots=[
+        S(["rosie", "pennington"], None, "at a round table with a lace cloth in a flowery sitting room, the tall thin older woman with towering purple hair excitedly tips a big flowery teapot far over and a wide splash of tea pours onto the tablecloth; the little girl gasps; exactly two people",
+          "the older woman waves the big teapot about while chattering", ROSIE, "Watch out! Mrs. Pennington is going to spill the tea!", "Coi chừng! Bà Pennington sắp làm đổ trà kìa!",
+          "the tea spreads across the lace cloth and the older woman keeps chattering"),
+        S(["maya", "claire"], None, "at a small round table in a cosy cafe, the young woman with long braids in a high bun leans across the table eagerly, and the woman with the chestnut ponytail holds a coffee cup; exactly two people",
+          "the young woman pushes her cup aside and leans in close", MAYA, "Tell me the secret. What happened at the party last night?", "Kể bí mật đi. Tối qua ở bữa tiệc có chuyện gì?",
+          "the woman with the ponytail looks left and right and leans closer"),
+        S([], "F", "the same cosy cafe table: the woman with the chestnut ponytail whispers with a mischievous smile and the young woman with long braids opens her eyes wide; exactly two people",
+          "the woman with the ponytail puts down the cup and smiles", CLAIRE, "All right, I will spill the tea. Ben burnt the cake!", "Thôi được, mình kể đây. Anh Ben làm cháy bánh!",
+          "both women burst out laughing"),
+        S(["pennington", "pepper"], None, "in the flowery sitting room, the grey parrot with a bright red tail perches on a wooden stand chattering proudly, and the tall thin older woman with towering purple hair rushes toward it with one finger to her lips; exactly one woman and one parrot",
+          "the parrot chatters loudly and the older woman hurries across the room", PENNINGTON, "Hush, Pepper! You must not spill the tea about me!", "Suỵt, Pepper! Không được kể chuyện của ta!",
+          "the parrot bobs its head cheekily and she covers her face"),
     ]),
 }
 

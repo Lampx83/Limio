@@ -27,6 +27,13 @@ EXPECT = {                                            # đếm theo mô tả khu
     "bai003b-den": _e(1, 1), "bai003b-F": _e(2), "bai003b-T": _e(2), "bai003b-P": _e(3),
     "bai003c-den": _e(2, (1, 6)), "bai003c-F": _e(3), "bai003c-T": _e(3), "bai003c-P": _e(1, (1, 2)),
     "bai003d-den": _e(2, 1), "bai003d-F": _e(2), "bai003d-T": _e(2), "bai003d-P": _e(2),
+    # Bài 1 mới (đề cương 6 thành ngữ)
+    "bai501a-den": _e(3), "bai501a-F": _e(2), "bai501a-T": _e(2), "bai501a-P": _e(2),
+    "bai501b-den": _e(2), "bai501b-F": _e(2), "bai501b-T": _e(2), "bai501b-P": _e(2),
+    "bai501c-den": _e(2), "bai501c-F": _e(2), "bai501c-T": _e(2), "bai501c-P": _e(3),
+    "bai501d-den": _e(2), "bai501d-F": _e(2), "bai501d-T": _e(2), "bai501d-P": _e(1, 1),
+    "bai501e-den": _e(2), "bai501e-F": _e(2), "bai501e-T": _e(2), "bai501e-P": _e(2),
+    "bai501f-den": _e(2), "bai501f-F": _e(2), "bai501f-T": _e(2), "bai501f-P": _e(1, 1),
 }
 ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '{"people": <number of human characters in the foreground; ignore a blurred background crowd and do not count reflections in mirrors>, '
@@ -119,7 +126,8 @@ def order(todo, state, md5):
 
 
 def lesson_keys(lesson):
-    return [f"bai{lesson:03d}{f}-{p}" for f in "abcd" for p in FRAMES + ("c1", "c2", "c3", "c4")]
+    """Mọi khung và clip của một bài: bài cũ 4 phim, bài của đề cương mới 6 phim."""
+    return [f"{film}-{p}" for film in sorted(LESSON_FILMS) if film.startswith(f"bai{lesson:03d}") for p in FRAMES + ("c1", "c2", "c3", "c4")]
 
 
 def ready(lesson, state, md5):
