@@ -327,6 +327,15 @@ def main():
     print("XONG", stage, sum(1 for k in keys if st.get(k, {}).get("file")), "/", len(keys))
 
 
+def arrange(pending):
+    """Đưa việc của danh sách hiện tại lên đầu hàng, việc đầu tiên làm được đứng trước. Việc còn chờ của danh sách cũ xếp sau:
+    nếu đứng trước, Vidgen giao chúng, thợ trả lại, việc giữ nguyên chỗ nên lần sau lại được giao đúng việc đó (05/12: 0 khung mới)."""
+    mine = [st[k]["job"] for k in pending]
+    queued = (call("GET", "/jobs?state=queued&limit=500") or {}).get("jobs") or []
+    rest = [j["id"] for j in sorted(queued, key=lambda j: j.get("rank") or 0) if j.get("kind") == KIND and j["id"] not in mine]
+    if len(mine) + len(rest) > 1: call("POST", "/jobs/reorder", {"order": mine + rest})
+
+
 def serve_keys(keys, shots):
     """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) dành cho lúc không có việc sinh."""
     failed, sent = {}, None                                         # mục máy soát vừa không chạy được: thử lại sau 10 phút
@@ -350,8 +359,8 @@ def serve_keys(keys, shots):
             if not check(waiting): time.sleep(120)
             continue
         want = [dedupe(k) for k in pending]
-        if want != sent and len(want) > 1:                          # việc làm được lên đầu, kẻo Vidgen cứ giao mãi một việc đang chờ khung
-            try: call("POST", "/jobs/reorder", {"order": [st[k]["job"] for k in pending]}); sent = want
+        if want != sent:                                            # việc làm được lên đầu, kẻo Vidgen cứ giao mãi một việc đang chờ khung
+            try: arrange(pending); sent = want
             except OSError as e: print("không xếp lại được hàng:", e, flush=True)
         rotate(path_of(runnable[0]).endswith(".mp4"))
         if not take(keys, shots, True) and not check(waiting): time.sleep(45)
