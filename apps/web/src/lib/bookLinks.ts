@@ -17,7 +17,8 @@ const LINKS: Record<string, string> = {
   ei1b: at("f825053f-1f9b-4550-bfe1-b80d2725c276", "muc-2-the-apple-of-one-s-eye"),
   ei1c: at("10491245-172a-4af7-8e46-830a63eb4bbd", "muc-1-big-cheese"),
   ei1d: at("e4c6922a-17d2-472e-85fa-3349bf4d2d0b", "muc-5-couch-potato"),
-  ei1q: COURSE,
+  // Quiz của bài chứa «couch potato», bài đứng trước nhất trong bốn bài.
+  ei1q: `${COURSE}/lessons/e4c6922a-17d2-472e-85fa-3349bf4d2d0b?tab=tasks#bai-tap`,
 };
 
 export const BOOK_CODES = Object.keys(LINKS);

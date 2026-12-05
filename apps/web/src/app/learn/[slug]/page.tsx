@@ -51,8 +51,8 @@ import PaymentProcessingNotice from "@/components/PaymentProcessingNotice";
 import LearningPathList from "@/components/LearningPathList";
 import { CourseBookLine, CourseFlipbookLink, CourseHeroCover } from "@/components/course/CourseHeroBook";
 import CourseTeamPanel, { type CourseTeamState } from "@/components/course/CourseTeamPanel";
-import CourseFindBox from "@/components/course/CourseFindBox";
-import { hasCourseFind } from "@/lib/courseFindData";
+import CourseTools from "@/components/course/CourseTools";
+import { hasDictionary } from "@/lib/courseFindData";
 import LeaveCourseButton from "@/components/LeaveCourseButton";
 
 export const dynamic = "force-dynamic";
@@ -147,7 +147,7 @@ export default async function LearnCoursePage({
     mockExams,
     teamAssignmentCount,
     lessonVideos,
-    canFind,
+    dictionary,
   ] = await Promise.all([
     prisma.enrollment.findUniqueOrThrow({
       where: { userId_courseId: { userId: session.user.id, courseId: course.id } },
@@ -175,8 +175,8 @@ export default async function LearnCoursePage({
     }),
     // Bài nào có video — dấu nhỏ cạnh tên bài trong "Nội dung khoá học". Lỗi ở đây không được làm hỏng cả trang khoá.
     loadCourseLessonVideos(course.id).catch(() => new Map<string, LessonVideoInfo>()),
-    // Ô tìm mục trong khoá. Lỗi ở đây không được làm hỏng cả trang khoá.
-    hasCourseFind(course.id).catch(() => false),
+    // Từ điển của khoá (khoá có từ vựng). Lỗi ở đây không được làm hỏng cả trang khoá.
+    hasDictionary(course.id).catch(() => false),
   ]);
   const myTeam: CourseTeamState | null =
     teamAssignmentCount > 0
@@ -357,6 +357,8 @@ export default async function LearnCoursePage({
       {/* Content grid */}
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="space-y-8">
+          <CourseTools courseId={course.id} slug={params.slug} dictionary={dictionary} review={reviewCard?.headline ?? null} />
+
           {/* B4 — lộ trình cá nhân hoá */}
           {learningPath.steps.length > 0 && (
             <section>
@@ -393,7 +395,6 @@ export default async function LearnCoursePage({
                 {t("learn.home.lessonsCompleted")}
               </span>
             </div>
-            {canFind && <CourseFindBox courseId={course.id} slug={params.slug} />}
             <ModuleList
               modules={course.modules}
               slug={params.slug}

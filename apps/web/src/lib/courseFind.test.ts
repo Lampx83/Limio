@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findHeadings, headingIndex } from "./courseFind";
+import { canSearch, cardsOf, findHeadings, groupByLetter, headingIndex } from "./courseFind";
 
 const h3 = (id: string, text: string) => `<h3 id="${id}" style="x">${text}</h3><p>body</p>`;
 const index = headingIndex([
@@ -35,5 +35,107 @@ describe("findHeadings", () => {
 
   it("ô trống, một chữ cái hay toàn mạo từ thì không trả gì", () => {
     for (const q of ["", "  ", "a", "the", "’"]) expect(texts(q)).toEqual([]);
+  });
+});
+
+describe("tra theo nghĩa, ví dụ và tên bài", () => {
+  const full = headingIndex([
+    {
+      id: "L1",
+      title: "Lesson 1 · When Gossip Spreads",
+      html: [h3("muc-1-spill-the-tea", "1. spill the tea") + h3("muc-2-over-the-moon", "2. over the moon")],
+      cards: [
+        { term: "spill the tea", meaning: "share gossip", example: "Come on, spill the tea.", audioUrl: "/a.mp4" },
+        { term: "Over the moon", meaning: "extremely happy", example: "She was over the moon about the news." },
+      ],
+    },
+    { id: "L2", title: "Lesson 2 · Happy Days", html: [], cards: [{ term: "on cloud nine", meaning: "very happy indeed" }] },
+  ]);
+  const found = (q: string) => findHeadings(full, q).map((e) => [e.text, e.matched]);
+
+  it("mục có thẻ từ thì mang nghĩa, ví dụ, tiếng; thẻ không có tiêu đề vẫn tra được, dẫn tới đầu bài", () => {
+    expect(full[0]).toMatchObject({ meaning: "share gossip", example: "Come on, spill the tea.", audioUrl: "/a.mp4" });
+    expect(full[1]!.meaning).toBe("extremely happy");
+    expect(full[2]).toEqual({ text: "on cloud nine", lessonId: "L2", lessonTitle: "Lesson 2 · Happy Days", anchor: "", meaning: "very happy indeed" });
+    expect(full).toHaveLength(3);
+  });
+
+  it("tên thành ngữ đứng trước, rồi tới nghĩa, ví dụ, tên bài; nói rõ khớp ở đâu", () => {
+    expect(found("happy")).toEqual([["over the moon", "meaning"], ["on cloud nine", "meaning"]]);
+    expect(found("news")).toEqual([["over the moon", "example"]]);
+    expect(found("gossip")).toEqual([["spill the tea", "meaning"], ["over the moon", "lesson"]]);
+    expect(found("moon")).toEqual([["over the moon", "name"]]);
+  });
+});
+
+describe("groupByLetter", () => {
+  it("xếp theo chữ cái đầu không kể mạo từ", () => {
+    const list = headingIndex([{ id: "a", title: "A", html: [h3("m1", "1. the big cheese") + h3("m2", "2. apple of one's eye") + h3("m3", "3. a bad apple") + h3("m4", "4. 5 o'clock shadow")] }]);
+    expect(groupByLetter(list).map((g) => [g.letter, g.entries.map((e) => e.text)])).toEqual([
+      ["#", ["5 o'clock shadow"]],
+      ["A", ["apple of one's eye"]],
+      ["B", ["a bad apple", "the big cheese"]],
+    ]);
+  });
+});
+
+describe("tra từ tiếng Trung", () => {
+  const zh = headingIndex([
+    {
+      id: "B1",
+      title: "Bài 1 · Công việc",
+      html: [],
+      cards: [
+        { term: "文件", reading: "wénjiàn", meaning: "tài liệu, văn bản", example: "这份文件很重要。", exampleReading: "Zhè fèn wénjiàn hěn zhòngyào.", exampleMeaning: "Tài liệu này rất quan trọng.", note: "Lượng từ là 份.", audioUrl: "/w.mp3", exampleAudioUrl: "/e.mp3" },
+        { term: "件", reading: "jiàn", meaning: "lượng từ cho sự việc" },
+        { term: "绿色", reading: "lǜsè", meaning: "màu xanh lá" },
+        { term: "问", reading: "wèn", meaning: "hỏi" },
+      ],
+    },
+  ]);
+  const found = (q: string) => findHeadings(zh, q).map((e) => [e.text, e.matched]);
+
+  it("thẻ mang đủ phiên âm, dịch ví dụ, ghi chú và tiếng câu ví dụ", () => {
+    expect(zh[0]).toMatchObject({ reading: "wénjiàn", exampleReading: "Zhè fèn wénjiàn hěn zhòngyào.", exampleMeaning: "Tài liệu này rất quan trọng.", note: "Lượng từ là 份.", exampleAudioUrl: "/e.mp3" });
+  });
+
+  it("gõ chữ Hán, một chữ cũng được; chữ trùng hẳn đứng trước", () => {
+    expect(found("件")).toEqual([["件", "name"], ["文件", "name"]]);
+    expect(found("重要")).toEqual([["文件", "example"]]);
+  });
+
+  it("gõ pinyin có dấu, không dấu, có hay không cách, số thanh, v thay ü", () => {
+    for (const q of ["wénjiàn", "wenjian", "wen jian", "wen2jian4"]) expect(found(q)[0]).toEqual(["文件", "reading"]);
+    expect(found("lvse")).toEqual([["绿色", "reading"]]);
+    expect(found("wen")).toEqual([["问", "reading"], ["文件", "reading"]]);
+    expect(found("jian")).toEqual([["件", "reading"], ["文件", "reading"]]);
+  });
+
+  it("pinyin trùng mạo từ tiếng Anh như «an» vẫn tra được", () => {
+    expect(findHeadings(headingIndex([{ id: "a", title: "A", html: [], cards: [{ term: "安", reading: "ān", meaning: "yên" }] }]), "an").map((e) => e.text)).toEqual(["安"]);
+  });
+
+  it("gõ nghĩa tiếng Việt không dấu cũng ra", () => {
+    expect(found("tai lieu")).toEqual([["文件", "meaning"]]);
+  });
+
+  it("một chữ Hán thì tìm được, một chữ cái thì chưa", () => {
+    expect([canSearch("件"), canSearch(" w "), canSearch("we")]).toEqual([true, false, true]);
+  });
+
+  it("bảng A–Z xếp theo pinyin; mục chữ Hán thiếu phiên âm vào «#»", () => {
+    expect(groupByLetter(zh).map((g) => [g.letter, g.entries.map((e) => e.text)])).toEqual([
+      ["J", ["件"]],
+      ["L", ["绿色"]],
+      ["W", ["问", "文件"]],
+    ]);
+    expect(groupByLetter(headingIndex([{ id: "a", title: "A", html: [], cards: [{ term: "好", meaning: "tốt" }] }]))[0]!.letter).toBe("#");
+  });
+});
+
+describe("cardsOf", () => {
+  it("lấy đủ trường của dòng bảng từ, bỏ trường rỗng và dòng không có từ", () => {
+    expect(cardsOf({ items: [{ id: "1", term: "件", reading: "jiàn", note: " ", trackStartSec: 3 }, { meaning: "x" }, null] })).toEqual([{ term: "件", reading: "jiàn" }]);
+    expect(cardsOf(null)).toEqual([]);
   });
 });

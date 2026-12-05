@@ -119,6 +119,15 @@ def main(dry):
     return counts
 
 
+def fill_card_audio(dry):
+    """Thẻ flashcard tạo trước khi có tiếng: sau mỗi lượt gắn, lấy audio trong bài đưa sang thẻ."""
+    cmd = ["pnpm", "exec", "tsx", "scripts/content/english-idioms/syllabus/fill-card-audio.ts"] + (["--dry-run"] if dry else [])
+    run = subprocess.run(cmd, cwd=WEB, capture_output=True, text=True)
+    print((run.stdout if run.returncode == 0 else "✘ thẻ từ: " + (run.stderr or run.stdout)[-300:]).strip().splitlines()[-1], flush=True)
+    return run.returncode
+
+
 if __name__ == "__main__":
     result = main("--dry-run" in sys.argv)
-    sys.exit(1 if result["lỗi"] else 0)
+    failed = fill_card_audio("--dry-run" in sys.argv)
+    sys.exit(1 if result["lỗi"] or failed else 0)

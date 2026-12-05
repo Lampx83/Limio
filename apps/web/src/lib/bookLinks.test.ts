@@ -5,6 +5,7 @@ import { GET } from "@/app/q/[code]/route";
 const COURSE = "/learn/english-idioms";
 const at = (id: string, anchor: string) => `/learn/english-idioms/lessons/${id}#${anchor}`;
 const CHEESE = at("10491245-172a-4af7-8e46-830a63eb4bbd", "muc-1-big-cheese");
+const QUIZ = "/learn/english-idioms/lessons/e4c6922a-17d2-472e-85fa-3349bf4d2d0b?tab=tasks#bai-tap";
 
 const session = vi.hoisted(() => ({ userId: null as string | null }));
 vi.mock("@/lib/auth", () => ({ auth: async () => (session.userId ? { user: { id: session.userId } } : null) }));
@@ -23,9 +24,9 @@ describe("đường ngắn in trong sách (mã QR)", () => {
     expect(bookLinkTarget("ei1d")).toBe(at("e4c6922a-17d2-472e-85fa-3349bf4d2d0b", "muc-5-couch-potato"));
   });
 
-  it("bài 1 cũ đã tách ra: mã cả bài và mã quiz đưa về trang khoá, nơi có ô tìm thành ngữ", () => {
+  it("bài 1 cũ đã tách ra: mã cả bài đưa về trang khoá, mã quiz mở khu bài tập của một trong bốn bài mới", () => {
     expect(bookLinkTarget("ei1")).toBe(COURSE);
-    expect(bookLinkTarget("ei1q")).toBe(COURSE);
+    expect(bookLinkTarget("ei1q")).toBe(QUIZ);
   });
 
   it("máy quét viết hoa vẫn nhận", () => {
@@ -56,7 +57,7 @@ describe("đường ngắn in trong sách (mã QR)", () => {
 
   it("chưa đăng nhập thì qua trang đăng nhập mà vẫn nhớ đúng tab và mục", async () => {
     session.userId = null;
-    for (const [code, target] of [["ei1q", COURSE], ["ei1c", CHEESE]]) {
+    for (const [code, target] of [["ei1q", QUIZ], ["ei1c", CHEESE]]) {
       const location = (await visit(code!)).headers.get("location")!;
       expect(location.startsWith("/signin?callbackUrl=")).toBe(true);
       expect(new URL(location, "http://x").searchParams.get("callbackUrl")).toBe(target);

@@ -43,10 +43,27 @@ describe("CourseFindBox", () => {
     await mount();
     await type("spill");
     expect(fetchMock).toHaveBeenCalledWith("/api/courses/c1/find?q=spill", expect.anything());
-    expect(host.querySelector("a")!.getAttribute("href")).toBe("/learn/english-idioms/lessons/L1#muc-1-spill-the-tea");
+    expect(host.querySelector("li a")!.getAttribute("href")).toBe("/learn/english-idioms/lessons/L1#muc-1-spill-the-tea");
     expect(host.textContent).toContain("Lesson 1 · Rumours");
     await act(async () => void host.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
     expect(push).toHaveBeenCalledWith("/learn/english-idioms/lessons/L1#muc-1-spill-the-tea");
+  });
+
+  it("kết quả kèm nghĩa; luôn có đường tới từ điển của khoá", async () => {
+    vi.stubGlobal("fetch", answer([{ ...hit, meaning: "share gossip" }]));
+    await mount();
+    expect(host.querySelector('a[href="/learn/english-idioms/dictionary"]')).not.toBeNull();
+    await type("spill");
+    expect(host.querySelector("li")!.textContent).toContain("share gossip");
+  });
+
+  it("một chữ Hán thì hỏi ngay; kết quả hiện cả phiên âm", async () => {
+    const fetchMock = answer([{ ...hit, text: "件", reading: "jiàn" }]);
+    vi.stubGlobal("fetch", fetchMock);
+    await mount();
+    await type("件");
+    expect(fetchMock).toHaveBeenCalledWith("/api/courses/c1/find?q=%E4%BB%B6", expect.anything());
+    expect(host.querySelector("li")!.textContent).toContain("jiàn");
   });
 
   it("một chữ cái thì chưa hỏi", async () => {
@@ -61,7 +78,7 @@ describe("CourseFindBox", () => {
     vi.stubGlobal("fetch", answer([]));
     await mount();
     await type("zzz");
-    expect(host.textContent).toContain("Không thấy thành ngữ nào khớp");
+    expect(host.textContent).toContain("Không thấy mục nào khớp");
     vi.stubGlobal("fetch", answer([], false));
     await type("zzzz");
     expect(host.textContent).toContain("Chưa tìm được");

@@ -4,27 +4,27 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import type { Heading } from "@/lib/courseFind";
+import { canSearch, lessonHref, type Found as Hit } from "@/lib/courseFind";
 import { useT } from "@/lib/i18n/client";
 
-type Found = { query: string; results: Heading[] } | { query: string; failed: true };
+type Answer = { query: string; results: Hit[] } | { query: string; failed: true };
 
-/** Ô tìm thành ngữ: gõ tên, bấm kết quả hoặc Enter để tới đúng mục trong bài. */
+/** Ô tra từ của khoá: gõ từ, phiên âm hay nghĩa, bấm kết quả hoặc Enter để tới đúng mục trong bài. */
 export default function CourseFindBox({ courseId, slug }: { courseId: string; slug: string }) {
   const t = useT();
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [found, setFound] = useState<Found | null>(null);
+  const [found, setFound] = useState<Answer | null>(null);
   const asked = query.trim();
 
   useEffect(() => {
-    if (asked.length < 2) return;
+    if (!canSearch(asked)) return;
     const abort = new AbortController();
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(`/api/courses/${courseId}/find?q=${encodeURIComponent(asked)}`, { signal: abort.signal });
         if (!res.ok) throw new Error(String(res.status));
-        setFound({ query: asked, results: ((await res.json()) as { results: Heading[] }).results });
+        setFound({ query: asked, results: ((await res.json()) as { results: Hit[] }).results });
       } catch {
         if (!abort.signal.aborted) setFound({ query: asked, failed: true });
       }
@@ -35,9 +35,9 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
     };
   }, [asked, courseId]);
 
-  const current = asked.length >= 2 ? found : null;
+  const current = canSearch(asked) ? found : null;
   const results = current && "results" in current ? current.results : [];
-  const href = (h: Heading) => `/learn/${slug}/lessons/${h.lessonId}#${h.anchor}`;
+  const href = (h: Hit) => lessonHref(slug, h);
 
   return (
     <form
@@ -60,6 +60,9 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
           className="input w-full pl-9"
         />
       </label>
+      <Link href={`/learn/${slug}/dictionary`} className="link mt-2 inline-block text-sm">
+        {t("learn.dict.open")}
+      </Link>
       <div aria-live="polite">
         {current && "failed" in current && <p className="mt-2 text-sm text-muted">{t("learn.find.failed")}</p>}
         {current && "results" in current && current.query === asked && results.length === 0 && (
@@ -68,9 +71,12 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
         {results.length > 0 && (
           <ul className="card mt-2 max-h-96 overflow-y-auto !p-1">
             {results.map((h) => (
-              <li key={`${h.lessonId}#${h.anchor}`}>
+              <li key={`${h.lessonId}#${h.anchor}#${h.text}`}>
                 <Link href={href(h)} className="block rounded-lg px-3 py-2 transition-colors hover:bg-brand-soft">
-                  <span className="block text-sm font-semibold">{h.text}</span>
+                  <span className="block text-sm font-semibold">
+                    {h.text} {h.reading && <span className="font-normal text-muted">{h.reading}</span>}
+                  </span>
+                  {h.meaning && <span className="block text-sm text-muted">{h.meaning}</span>}
                   <span className="block text-xs text-faint">{h.lessonTitle}</span>
                 </Link>
               </li>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import { canAccessProtectedMedia, getCourseDetail, CourseError, isUserEnrolled, minutesOf } from "@feedbackme/core-lms";
+import { visibleOutline } from "@/lib/courseOutline";
 import { getLeaderboard } from "@feedbackme/core-gamification";
 import { auth } from "@/lib/auth";
 import EnrollButton, { type AccessPlanOption } from "@/components/EnrollButton";
@@ -97,13 +98,15 @@ export default async function CourseDetailPage({
     getPaymentEnabled(),
     getSpaceForCourseSlug(params.slug),
   ]);
-  let course;
+  let found;
   try {
-    course = await getCourseDetail(params.slug, session?.user?.id ?? null);
+    found = await getCourseDetail(params.slug, session?.user?.id ?? null);
   } catch (e) {
     if (e instanceof CourseError && e.code === "not_found") notFound();
     throw e;
   }
+  // Trang khoá là mặt công khai: chương và bài ẩn không liệt kê, không đếm.
+  const course = { ...found, modules: visibleOutline(found.modules) };
 
   // Mirrors the lesson page's gate: a public course opens every lesson to anyone,
   // but only once published.

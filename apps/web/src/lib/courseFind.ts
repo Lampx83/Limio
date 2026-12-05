@@ -1,5 +1,10 @@
-/** Tìm một mục (tiêu đề cấp 3 có neo) trong cả khoá, vd một thành ngữ, rồi nhảy thẳng tới mục đó trong bài. Hàm thuần. */
-export type Heading = { text: string; lessonId: string; lessonTitle: string; anchor: string };
+/** Từ điển của khoá: mỗi dòng bảng từ hay mỗi mục (tiêu đề cấp 3 có neo, vd một thành ngữ) tra được rồi nhảy thẳng tới bài. Hàm thuần. */
+const EXTRAS = ["reading", "meaning", "example", "exampleReading", "exampleMeaning", "note", "audioUrl", "exampleAudioUrl"] as const;
+export type Card = { term: string } & Partial<Record<(typeof EXTRAS)[number], string>>;
+/** anchor rỗng: dòng bảng từ không có tiêu đề riêng, dẫn tới đầu bài. */
+export type Heading = { text: string; lessonId: string; lessonTitle: string; anchor: string } & Omit<Card, "term">;
+export type Matched = "name" | "reading" | "meaning" | "example" | "lesson";
+export type Found = Heading & { matched: Matched };
 
 const HEADING = /<h3\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g;
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
@@ -14,15 +19,41 @@ function plain(html: string): string {
     .trim();
 }
 
-export function headingIndex(lessons: { id: string; title: string; html: string[] }[]): Heading[] {
-  return lessons.flatMap((l) =>
-    l.html.flatMap((body) =>
+const record = (v: unknown) => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});
+
+/** Các dòng của khối bảng từ (`vocab_list`); dòng không có từ thì bỏ. */
+export function cardsOf(payload: unknown): Card[] {
+  const items = record(payload).items;
+  return (Array.isArray(items) ? items : []).flatMap((raw) => {
+    const it = record(raw);
+    const text = (k: string) => (typeof it[k] === "string" && (it[k] as string).trim() ? (it[k] as string) : null);
+    const term = text("term");
+    return term ? [{ term, ...Object.fromEntries(EXTRAS.flatMap((k) => (text(k) ? [[k, text(k)!]] : []))) }] : [];
+  });
+}
+
+export function headingIndex(lessons: { id: string; title: string; html: string[]; cards?: Card[] }[]): Heading[] {
+  return lessons.flatMap((l) => {
+    const left = new Map((l.cards ?? []).map((c) => [words(c.term).join(" "), c]));
+    const entry = (text: string, anchor: string, card?: Card): Heading => ({
+      text,
+      lessonId: l.id,
+      lessonTitle: l.title,
+      anchor,
+      ...Object.fromEntries(EXTRAS.flatMap((k) => (card?.[k] ? [[k, card[k]]] : []))),
+    });
+    const headings = l.html.flatMap((body) =>
       [...body.matchAll(HEADING)].flatMap((m) => {
         const text = plain(m[2]!).replace(/^\d+[.)]\s*/, "");
-        return text ? [{ text, lessonId: l.id, lessonTitle: l.title, anchor: m[1]! }] : [];
+        if (!text) return [];
+        const key = words(text).join(" ");
+        const card = left.get(key);
+        left.delete(key);
+        return [entry(text, m[1]!, card)];
       }),
-    ),
-  );
+    );
+    return [...headings, ...[...left.values()].map((c) => entry(c.term, "", c))];
+  });
 }
 
 function words(text: string): string[] {
@@ -39,18 +70,68 @@ function words(text: string): string[] {
 const ARTICLES = new Set(["a", "an", "the"]);
 const core = (list: string[]) => list.filter((w) => !ARTICLES.has(w)).join(" ");
 
-export function findHeadings(index: Heading[], query: string, limit = 20): Heading[] {
-  const wanted = words(query).filter((w) => !ARTICLES.has(w));
+const holds = (have: string[], wanted: string[]) => wanted.every((w) => have.some((h) => h.startsWith(w)));
+
+const HAN = /\p{Script=Han}/u;
+const tight = (text: string) => text.replace(/\s+/g, "");
+/** Pinyin để so: bỏ dấu thanh, số thanh, khoảng cách; «v» gõ thay «ü». */
+const pinyinKey = (text: string) => words(text).join("").replace(/\d/g, "").replace(/v/g, "u");
+
+/** Đủ để tìm: hai ký tự, hoặc một chữ Hán. */
+export const canSearch = (query: string) => query.trim().length >= 2 || HAN.test(query);
+
+type Hit = { rank: number; matched: Matched };
+const near = (have: string, wanted: string, inside: number) => (have === wanted ? 0 : have.startsWith(wanted) ? 1 : have.includes(wanted) ? inside : null);
+
+/** Chữ Hán viết liền nên so theo đoạn chữ, không tách từ. */
+function matchHan(entry: Heading, wanted: string): Hit | null {
+  const rank = near(tight(entry.text), wanted, 2);
+  if (rank !== null) return { rank, matched: "name" };
+  const rest = [["meaning", entry.meaning], ["example", entry.example], ["lesson", entry.lessonTitle]] as const;
+  const at = rest.findIndex(([, text]) => text && tight(text).includes(wanted));
+  return at < 0 ? null : { rank: 3 + at, matched: rest[at]![0] };
+}
+
+function matchLatin(entry: Heading, wanted: string[], pinyin: string): Hit | null {
   const phrase = wanted.join(" ");
-  if (phrase.length < 2) return [];
+  const usable = phrase.length >= 2;
+  const name = words(entry.text);
+  if (usable && holds(name, wanted)) {
+    const bare = core(name);
+    return { rank: bare === phrase ? 0 : bare.startsWith(phrase) ? 1 : 2, matched: "name" };
+  }
+  const sound = entry.reading && pinyin.length >= 2 ? near(pinyinKey(entry.reading), pinyin, 3.5) : null;
+  if (sound !== null) return { rank: sound, matched: "reading" };
+  if (!usable) return null;
+  const rest = [["meaning", entry.meaning], ["example", entry.example], ["lesson", entry.lessonTitle]] as const;
+  const at = rest.findIndex(([, text]) => text && holds(words(text), wanted));
+  return at < 0 ? null : { rank: 3 + at, matched: rest[at]![0] };
+}
+
+export function findHeadings(index: Heading[], query: string, limit = 20): Found[] {
+  if (!canSearch(query)) return [];
+  const han = HAN.test(query) ? tight(query) : null;
+  const wanted = words(query).filter((w) => !ARTICLES.has(w));
+  const pinyin = pinyinKey(query);
   return index
     .flatMap((entry, order) => {
-      const have = words(entry.text);
-      if (!wanted.every((w) => have.some((h) => h.startsWith(w)))) return [];
-      const bare = core(have);
-      return [{ entry, order, rank: bare === phrase ? 0 : bare.startsWith(phrase) ? 1 : 2 }];
+      const hit = han ? matchHan(entry, han) : matchLatin(entry, wanted, pinyin);
+      return hit ? [{ entry: { ...entry, matched: hit.matched }, order, rank: hit.rank }] : [];
     })
     .sort((a, b) => a.rank - b.rank || a.order - b.order)
     .slice(0, limit)
     .map((x) => x.entry);
+}
+
+export const lessonHref = (slug: string, h: Heading) => `/learn/${slug}/lessons/${h.lessonId}${h.anchor ? `#${h.anchor}` : ""}`;
+
+/** Bảng A–Z: theo phiên âm nếu có, không thì theo tên mục (không kể mạo từ); không bắt đầu bằng chữ Latin thì vào «#». */
+export function groupByLetter<T extends Heading>(index: T[]): { letter: string; entries: T[] }[] {
+  const sorted = index.map((entry) => ({ entry, key: entry.reading ? words(entry.reading).join(" ") : core(words(entry.text)) })).sort((a, b) => a.key.localeCompare(b.key, "en"));
+  const groups = new Map<string, T[]>();
+  for (const { entry, key } of sorted) {
+    const letter = /^[a-z]/.test(key) ? key[0]!.toUpperCase() : "#";
+    groups.set(letter, [...(groups.get(letter) ?? []), entry]);
+  }
+  return [...groups].map(([letter, entries]) => ({ letter, entries })).sort((a, b) => (a.letter === "#" ? -1 : b.letter === "#" ? 1 : a.letter.localeCompare(b.letter, "en")));
 }
