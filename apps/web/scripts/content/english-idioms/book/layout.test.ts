@@ -16,6 +16,63 @@ describe("dàn trang sách", () => {
   const sections = html.split('<section class="page ').slice(1);
   const pageWith = (needle: string) => sections.findIndex((s) => s.includes(needle)) + 1;
 
+  it("mỗi ô mã QR có sẵn nút vuông cùng chỗ cho bản đọc online; ô chỉ có đường dẫn thì nút mở đường dẫn đó", () => {
+    const blocks = [...html.matchAll(/<div class="qr [^"]*" ([^>]*)><div class="qr-code"><svg data-code="([a-z0-9]+)"><\/svg><span class="qr-play"><svg[\s\S]*?<\/svg><b>(\w+)<\/b><\/span><\/div>/g)];
+    expect(blocks.length).toBe([...html.matchAll(/<div class="qr-code">/g)].length);
+    for (const [, target, code, label] of blocks) {
+      if (target!.startsWith("data-quiz")) expect(label).toBe("Quiz");
+      else if (target!.startsWith("data-video")) expect(label).toBe("Play");
+      else expect([target, label]).toEqual([`data-link="https://limio.vn/q/${code}"`, "Open"]);
+    }
+  });
+
+  it("lời hướng dẫn quét mã chỉ dành cho bản in; bản online bảo bấm nút", () => {
+    expect(html).toMatch(/<span class="for-print">Point your phone camera[^<]*<\/span><span class="for-screen">Tap a square button/);
+    const reading = readingPages(book, qr).join("");
+    expect(reading).not.toMatch(/Point your phone camera|Scan the code|qr-play/);
+    expect(reading).toContain("Tap a square button");
+  });
+
+  it("trang nguồn (thầy 05/12): bản in có mã QR cạnh mỗi nguồn, bản điện tử bấm thẳng vào link", () => {
+    const urls = book.lesson.idioms.flatMap((i) => i.origin.sources.map((s) => s.url));
+    const links = [...html.matchAll(/<a class="source" href="([^"]+)" target="_blank" rel="noopener" data-link="([^"]+)"><span class="qr-code"><svg data-code="([^"]+)"><\/svg><span class="qr-play"><svg[\s\S]*?<\/svg><b>Open<\/b><\/span><\/span>/g)];
+    expect(links.map((l) => l[1])).toEqual(urls);
+    for (const [, href, link, code] of links) expect([link, code]).toEqual([href, href]);
+    const reading = readingPages(book, qr).join("");
+    for (const url of urls) expect(reading).toContain(`href="${url}"`);
+    expect(reading).not.toContain("qr-code");
+  });
+
+  it("chỗ viết (thầy 05/12): trang cuối bài chia bốn ô theo bốn thành ngữ; bản in là dòng kẻ, bản điện tử gõ được vào đúng chỗ đó", () => {
+    const own = sections.find((s) => s.includes('data-title="Your sentences"'))!;
+    const slots = [...own.matchAll(/<li><h3>([\s\S]*?)<\/h3><div class="ruled" data-write="(l1\.s\d)">((?:<i><\/i>){3})<\/div><\/li>/g)];
+    expect(slots.map((s) => s[2])).toEqual(["l1.s1", "l1.s2", "l1.s3", "l1.s4"]);
+    slots.forEach((s, n) => expect(s[1]).toContain(book.lesson.idioms[n]!.name.replace(/'/g, "’")));
+
+    // mọi chỗ để viết trong sách đều gõ được: câu riêng (4), ôn nhanh (1), tình huống, tên tranh, điền từ, bốn ô cuối bài
+    const keys = [...html.matchAll(/data-write="([^"]+)"/g)].map((m) => m[1]!);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys.length).toBe(4 + 1 + book.quiz.situations.length + book.quiz.pictures.length + book.quiz.fills.length + 4);
+    expect(html).not.toMatch(/<div class="ruled">|<div class="own">(?:<p>[^<]*<\/p>)?<div><\/div>/);
+
+    const reading = readingPages(book, qr).join("");
+    expect([...reading.matchAll(/data-write="/g)].length).toBe(keys.length);
+    expect(reading).not.toMatch(/data-write="[^"]+"><i>/);
+    expect(html).toMatch(/<span class="for-print">write your own sentence[^<]*<\/span><span class="for-screen">type your own sentence/);
+  });
+
+  it("bốn trang của một thành ngữ không trang nào dùng lại tranh của trang khác, kể cả khi chưa có tranh riêng (thầy 05/12)", () => {
+    for (const doc of [html, drawnHtml]) {
+      const pages = doc.split('<section class="page ').slice(1);
+      for (const film of ["bai001a", "bai001b", "bai001c", "bai001d"]) {
+        const first = pages.findIndex((p) => p.includes(`data-video="${film}"`));
+        // ink-N.webp là chính bức N.webp đã làm trắng nền, nên tính là một
+        const art = pages.slice(first, first + 4).flatMap((p) => [...p.matchAll(/src="assets\/(?:ink-)?([^"]+)\.(?:webp|jpg)"/g)].map((m) => m[1]!));
+        expect(art, film).toEqual([...new Set(art)]);
+      }
+    }
+  });
+
   it("số trang chia hết cho 4 để đóng sách được", () => {
     expect(sections.length).toBe(36);
   });
@@ -33,19 +90,30 @@ describe("dàn trang sách", () => {
     for (const [n, film] of ["bai001a", "bai001b", "bai001c", "bai001d"].entries()) {
       const first = pageWith(`data-video="${film}"`);
       expect(first % 2, "tranh phim nằm trang trái").toBe(0);
-      expect(sections[first]).toContain(`data-code="ei1${"abcd"[n]}"`);
+      expect(sections[first - 1]).toContain(`data-code="ei1${"abcd"[n]}"`);
       expect(sections[first + 1]).toContain("story-plate");
       expect(sections[first + 2]).toContain("The story behind it");
     }
   });
 
-  it("mỗi thành ngữ chỉ một ô phim trên trang tranh: khung trên chiếu cả phim, hình nghĩa chỉ là tranh", () => {
+  it("trang phim (thầy 05/12): phần thiết kế ở trên, ô phim ở giữa, mã QR của phim ngay dưới (chỉ bản in); trang cách dùng không còn mã", () => {
     const skins = [...readFileSync(join(__dirname, "../templates/rosie.js"), "utf8").matchAll(/^    view: \[([\d, ]+)\]/gm)].map((m) => m[1]!.split(",").map(Number).join(" "));
     expect(skins).toHaveLength(4);
     for (const [n, film] of ["bai001a", "bai001b", "bai001c", "bai001d"].entries()) {
       // vùng hình trong khung phim (bỏ hai dải đen trên dưới) lấy đúng theo khuôn phim
-      expect(html).toContain(`<figure class="still top" data-video="${film}" data-view="${skins[n]}">`);
-      expect(html).toMatch(/<figure class="still bottom"><img/);
+      expect(html).toContain(`<figure class="still mid" data-video="${film}" data-view="${skins[n]}">`);
+      const at = pageWith(`data-video="${film}"`) - 1;
+      const page = sections[at]!;
+      expect(page.match(/<figure/g)).toHaveLength(1);
+      const order = ['class="crest"', 'class="still mid"', 'class="motto"', `data-code="ei1${"abcd"[n]}"`, "Tap the picture"].map((mark) => page.indexOf(mark));
+      expect(order.every((x, i) => x >= 0 && (i === 0 || x > order[i - 1]!))).toBe(true);
+      expect(page).toMatch(/<!--print--><div class="film-qr"><div class="qr [^"]*" data-video=/);
+      // bản in không lặp câu ví dụ đã có ở trang đối diện, trang đó cũng không còn mã
+      expect(page).not.toMatch(/<mark>|What it means/);
+      expect(sections[at + 1]).not.toContain('class="qr');
+      const reading = readingPages(book, qr)[at]!;
+      expect(reading).not.toContain("Watch the film");
+      expect(reading).toContain("Tap the picture");
     }
     expect(html).not.toMatch(/data-(from|to)=/);
   });
@@ -54,7 +122,7 @@ describe("dàn trang sách", () => {
     for (const [n, numeral] of ["I", "II", "III", "IV"].entries()) {
       const first = pageWith(`data-video="bai001${"abcd"[n]}"`);
       expect(sections[first - 1]).toContain(`<p class="numeral">${numeral}</p>`);
-      expect(sections[first - 1]!.match(/<svg class="corners"/g)).toHaveLength(2);
+      expect(sections[first - 1]!.match(/<svg class="corners"/g)).toHaveLength(1);
       expect(sections[first]).toMatch(/<ul class="examples"><li><svg class="bullet"/);
     }
   });
@@ -138,7 +206,7 @@ describe("bản đọc chữ lớn cho điện thoại", () => {
   });
 
   it("bỏ đồ trang trí chỉ có nghĩa trên giấy: hoa văn SVG, mã QR, địa chỉ để gõ tay, đầu trang, số trang", () => {
-    expect(all).not.toMatch(/<svg|qr-code|qr-url|class="runhead"|class="folio"|class="ruled"/);
+    expect(all).not.toMatch(/<svg|qr-code|qr-url|class="runhead"|class="folio"|data-write="[^"]+"><i>/);
   });
 
   it("giữ nội dung và chỗ bấm: phim, quiz, ảnh, dấu câu cong", () => {

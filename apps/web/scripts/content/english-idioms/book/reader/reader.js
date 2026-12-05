@@ -37,7 +37,13 @@
 
   /* ───── bố cục ───── */
   const currentPage = () => { const s = list[index]; return s.right ?? s.left; };
+  const writing = () => document.activeElement?.classList?.contains("pen") === true;
+  let laidWidth = 0, owed = false;
   function layout() {
+    // bàn phím điện thoại bật lên có thể làm khung thấp đi: đang gõ thì để yên, dựng lại trang là mất ô đang gõ
+    if (writing() && window.innerWidth === laidWidth) return void (owed = true);
+    laidWidth = window.innerWidth;
+    owed = false;
     const page = pageW ? currentPage() : initialPage();
     finishNow();
     // điện thoại hiện trang kiểu máy tính: phóng lại nút và chữ trước khi đo khung sách
@@ -122,7 +128,51 @@
     try { history.replaceState(null, "", page === 1 ? location.pathname + location.search : `#page-${page}`); } catch { /* khung xem không cho đổi địa chỉ */ }
   }
 
+  /* ───── chỗ viết: gõ ngay trên trang, chữ hiện như viết tay, lưu trên máy người đọc ───── */
+  const SHEET = 800; // ô viết dàn theo bề ngang này rồi co theo sách: cỡ chữ luôn trên 16px nên điện thoại không tự phóng to khi chạm
+  const inked = (key) => store.get(`idioms-write-${key}`) ?? "";
+  const keep = (key, text) => store.set(`idioms-write-${key}`, text);
+  const rowHeight = (spot) => (spot.h * SHEET) / BOOK.aspect / spot.lines;
+  function place(node, spot) {
+    const row = rowHeight(spot), drop = row * 0.1; // hạ nhẹ cho nét chữ đậu trên dòng kẻ
+    Object.assign(node.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * SHEET}px`, height: `${row * spot.lines + drop}px`, paddingTop: `${drop}px`, lineHeight: `${row}px`, fontSize: `${row * 0.86}px`, transform: `scale(${pageW / SHEET})` });
+    return node;
+  }
+  function field(tag, key, spot) {
+    const node = el(tag, { className: "pen", value: inked(key), spellcheck: false, autocomplete: "off" });
+    node.setAttribute("aria-label", (spot?.lines ?? 1) > 1 ? "Write your sentence" : "Write your answer");
+    if ((spot?.lines ?? 1) > 1) node.placeholder = "Write here…";
+    return node;
+  }
+  function pen(spot) {
+    const area = place(field("textarea", spot.key, spot), spot);
+    let last = area.value;
+    area.addEventListener("input", () => {
+      if (area.scrollHeight > area.clientHeight + 2) { // hết dòng kẻ thì thôi nhận chữ
+        const at = Math.max(0, area.selectionStart - (area.value.length - last.length));
+        area.value = last;
+        area.setSelectionRange(at, at);
+        return;
+      }
+      last = area.value;
+      keep(spot.key, last);
+    });
+    // đang viết thì bấm, kéo trong ô là chuyện chọn chữ, không lật trang
+    area.addEventListener("pointerdown", (event) => { if (document.activeElement === area) event.stopPropagation(); });
+    return area;
+  }
+  /** Chữ đã viết đi theo tờ giấy đang lật và nằm sẵn trên trang bên dưới. */
+  function inkLayer(n, shift = 0) {
+    const copies = (BOOK.pages[n - 1].write ?? []).filter((spot) => inked(spot.key)).map((spot) => place(el("div", { className: "pen", textContent: inked(spot.key) }), spot));
+    if (!copies.length) return "";
+    const layer = el("div", { className: "ink" }, ...copies);
+    Object.assign(layer.style, { left: `${-shift}px`, width: `${pageW}px`, height: `${pageH}px` });
+    return layer;
+  }
+  document.addEventListener("focusout", () => setTimeout(() => { if (owed && !writing()) layout(); }, 300));
+
   /* ───── vùng bấm trên trang ───── */
+  const OPEN = '<svg viewBox="0 0 24 24"><path d="M8 5h11v11h-2.600V9.400L6.800 19 5 17.200 14.600 7.600H8z"/></svg>';
   const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
   function filmName(id) {
     if (id === "intro") return "Intro film: four idioms";
@@ -232,23 +282,28 @@
     video.play()?.catch(() => {});
   }
 
+  /** Ô vuông thay mã QR và đường dẫn nguồn đã vẽ sẵn trên ảnh trang: chỉ đặt vùng bấm. Khung phim thì thêm nút. */
   function hotspots(side, n) {
     for (const spot of BOOK.pages[n - 1].hot) {
-      const label = spot.quiz ? "Start quiz" : "Play film";
-      const title = spot.quiz ? "Start the quiz" : `${label}: ${filmName(spot.video)}`;
-      const button = el("button", { className: `hot${spot.h < 0.2 ? " row" : ""}`, title });
-      button.setAttribute("aria-label", title);
-      Object.assign(button.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
-      button.innerHTML = `<span class="badge">${PLAY}<b>${label}</b></span>`;
-      button.addEventListener("click", (event) => {
+      const label = spot.link ? "Open the link" : spot.quiz ? "Start quiz" : "Play film";
+      const title = spot.link ? `Open ${spot.link}` : spot.quiz ? "Start the quiz" : `${label}: ${filmName(spot.video)}`;
+      const node = spot.link
+        ? el("a", { className: "hot tile", href: spot.link, target: "_blank", rel: "noopener", draggable: false, title })
+        : el("button", { className: `hot${spot.tile ? " tile" : ""}`, title });
+      node.setAttribute("aria-label", title);
+      Object.assign(node.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
+      if (!spot.tile && !spot.link) node.innerHTML = `<span class="badge">${PLAY}<b>${label}</b></span>`;
+      node.addEventListener("click", (event) => {
         event.stopPropagation();
-        if (dragged) return;
+        if (dragged) return event.preventDefault();
+        if (spot.link) return;
         if (spot.quiz) openQuiz();
         else if (spot.view) playOnPage(n, spot);
         else openFilm(spot.video);
       });
-      sides[side].append(button);
+      sides[side].append(node);
     }
+    for (const spot of BOOK.pages[n - 1].write ?? []) sides[side].append(pen(spot));
   }
 
   /* ───── tờ giấy đang lật ───── */
@@ -272,6 +327,8 @@
       const faceBack = el("div", { className: "face back" });
       Object.assign(faceFront.style, { backgroundImage: `url("${src(front)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-i * width}px 0` });
       if (back !== null) Object.assign(faceBack.style, { backgroundImage: `url("${src(back)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-(pageW - (i + 1) * width)}px 0` });
+      faceFront.append(inkLayer(front, i * width));
+      if (back !== null) faceBack.append(inkLayer(back, pageW - (i + 1) * width));
       strip.append(faceFront, faceBack);
       parent.append(strip);
       parent = strip;
@@ -280,6 +337,8 @@
     leafEl.hidden = false;
     paint("left", single ? null : from.left);
     paint("right", to.right);
+    if (!single && from.left !== null) sides.left.append(inkLayer(from.left));
+    if (to.right !== null) sides.right.append(inkLayer(to.right));
     return { a, b, strips, rigid, width, t: 0, frame: 0 };
   }
 
@@ -400,7 +459,7 @@
       animate(target, () => land(target));
       return;
     }
-    if (event.type !== "pointerup" || !onBook || event.target.closest(".hot") || Math.abs(event.clientX - x) > 6) return;
+    if (event.type !== "pointerup" || !onBook || event.target.closest(".hot, .pen") || Math.abs(event.clientX - x) > 6) return;
     const box = book.getBoundingClientRect();
     const spread = list[index];
     const half = single ? box.left + pageW * 0.32 : box.left + box.width / 2;
@@ -416,7 +475,8 @@
       return;
     }
     // đang đứng trong khung phim thì phím mũi tên là để tua, không lật trang
-    if (event.target.tagName === "INPUT" || (event.target.tagName === "VIDEO" && event.key !== "Escape")) return;
+    if (event.target.tagName === "TEXTAREA" || event.target.tagName === "INPUT") return void (event.key === "Escape" && event.target.blur());
+    if (event.target.tagName === "VIDEO" && event.key !== "Escape") return;
     const keys = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
     if (event.key in keys) go((turn ? (turn.target ? turn.b : turn.a) : index) + keys[event.key]);
     else if (event.key === "Home") go(0);
@@ -539,7 +599,7 @@
   let zoomPress = null;
   stage.addEventListener("pointerdown", (event) => { zoomPress = zoomed ? { x: event.clientX, y: event.clientY } : null; });
   stage.addEventListener("pointerup", (event) => {
-    if (zoomPress && !event.target.closest(".hot, .invite") && Math.hypot(event.clientX - zoomPress.x, event.clientY - zoomPress.y) < 6 && event.pointerType === "mouse") setZoom(false);
+    if (zoomPress && !event.target.closest(".hot, .invite, .pen") && Math.hypot(event.clientX - zoomPress.x, event.clientY - zoomPress.y) < 6 && event.pointerType === "mouse") setZoom(false);
     zoomPress = null;
   });
 
@@ -561,6 +621,21 @@
       const { video, view } = node.dataset;
       node.addEventListener("click", () => (view ? playInText(node) : video ? openFilm(video) : openQuiz()));
       node.append(action(video ? "Play film" : "Start quiz", PLAY));
+    }
+    for (const node of article.querySelectorAll("[data-link]:not(a)")) {
+      const link = el("a", { className: "go", href: node.dataset.link, target: "_blank", rel: "noopener" });
+      link.innerHTML = OPEN;
+      link.append("Open on limio.vn");
+      node.append(link);
+    }
+    for (const slot of article.querySelectorAll("[data-write]")) {
+      const key = slot.dataset.write, spot = BOOK.pages[n - 1].write?.find((s) => s.key === key);
+      const node = field(slot.tagName === "U" ? "input" : "textarea", key, spot);
+      if (node.tagName === "TEXTAREA") node.rows = Math.max(2, spot?.lines ?? 2);
+      // không nhận quá chỗ trên trang giấy: chừng một chữ cho mỗi 0,42 cỡ chữ bề ngang
+      if (spot) node.maxLength = Math.round((spot.lines * spot.w * SHEET) / (rowHeight(spot) * 0.86 * 0.42));
+      node.addEventListener("input", () => keep(key, node.value));
+      slot.append(node);
     }
     for (const item of article.querySelectorAll(".contents li")) {
       const target = Number(item.querySelector("b")?.textContent);
@@ -602,7 +677,7 @@
   $("read-open").addEventListener("click", () => setReading(!reading));
   $("invite").addEventListener("click", () => setReading(true));
   let touch = null;
-  page$.addEventListener("pointerdown", (event) => { touch = event.pointerType === "mouse" || !event.isPrimary ? null : { x: event.clientX, y: event.clientY }; });
+  page$.addEventListener("pointerdown", (event) => { touch = event.pointerType === "mouse" || !event.isPrimary || event.target === document.activeElement ? null : { x: event.clientX, y: event.clientY }; });
   page$.addEventListener("pointerup", (event) => {
     if (!touch) return;
     const way = core.swipe(event.clientX - touch.x, event.clientY - touch.y);
@@ -674,7 +749,7 @@
           el("h3", { textContent: score === steps.length ? "All correct" : "Your score" }),
           el("p", { className: "score", textContent: `${score} / ${steps.length}` }),
           el("p", { textContent: "Come back tomorrow and in a week, and try to recall each answer before you check it." }),
-          el("p", { className: "note", textContent: "This practice stays inside the book. To keep your results, scan the quiz code and take it on limio.vn." }),
+          el("p", { className: "note" }, "This practice stays inside the book. To keep your results, ", el("a", { href: "https://limio.vn/q/ei1q", target: "_blank", rel: "noopener", textContent: "take the quiz on limio.vn" }), "."),
           el("div", { className: "actions" }, again));
         return openSheet("Practice quiz", card);
       }
