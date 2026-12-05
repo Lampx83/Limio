@@ -23,6 +23,7 @@ import { prisma } from "@feedbackme/db";
 import { createContentItem, updateContentItem } from "@feedbackme/core-lms";
 import { storageFor } from "../src/lib/storage";
 import { lessonImageKey, lessonTranscriptKey, lessonVideoKey } from "../src/lib/storage-keys";
+import { titlePrefixes, wordsFor } from "./content/english-idioms/auto/lesson-lang";
 
 type Op = { n: number; image?: string; alt?: string; caption?: string; audio?: string };
 
@@ -43,9 +44,9 @@ function figure(url: string, alt: string, caption?: string): string {
     `</figure>`
   );
 }
-const player = (url: string) =>
+const player = (url: string, fallback: string) =>
   `<p style="margin:.6rem 0;text-align:center"><audio controls preload="none" src="${esc(url)}" style="width:100%;max-width:34rem;display:block;margin-inline:auto">` +
-  `Trình duyệt không hỗ trợ phát âm thanh.</audio></p>`;
+  `${fallback}</audio></p>`;
 
 async function main() {
   const slug = arg("course");
@@ -64,11 +65,12 @@ async function main() {
   const owner = await prisma.courseInstructor.findFirst({ where: { course: { slug }, role: "owner" }, select: { userId: true } });
   if (!owner) throw new Error(`khoá ${slug} chưa có chủ`);
   const lesson = await prisma.lesson.findFirst({
-    where: { title: { startsWith: lessonPrefix }, module: { course: { slug } } },
+    where: { OR: titlePrefixes(lessonPrefix).map((p) => ({ title: { startsWith: p } })), module: { course: { slug } } },
     select: { id: true, title: true, contentItems: { where: { type: "richtext" }, orderBy: { orderIndex: "asc" }, select: { id: true, payload: true } } },
   });
   if (!lesson) throw new Error(`không có bài "${lessonPrefix}…" trong ${slug}`);
   console.log(`${lesson.title}${dryRun ? " (dry-run)" : ""}`);
+  const words = wordsFor(lesson.title);
 
   const mapFile = join(dir, "media-map.json");
   const map: Record<string, string> = existsSync(mapFile) ? JSON.parse(readFileSync(mapFile, "utf8")) : {};
@@ -98,7 +100,7 @@ async function main() {
       let at = m.index + m[0].length;
       if (op.image) {
         const u = await upload(op.image, "image", "image/webp");
-        if (!html.includes(u)) add += figure(u, op.alt ?? "", op.caption);
+        if (!html.includes(u)) add += figure(u, words.alt(op.alt ?? ""), op.caption);
         else {
           // ảnh đã gắn từ lượt trước: phần còn thiếu (audio) đặt ngay dưới ảnh, như khi gắn cùng lúc
           const end = html.indexOf("</figure>", html.indexOf(u));
@@ -107,7 +109,7 @@ async function main() {
       }
       if (op.audio) {
         const u = await upload(op.audio, "video", "video/mp4");
-        if (!html.includes(u)) add += player(u);
+        if (!html.includes(u)) add += player(u, words.noAudio);
       }
       if (add) {
         html = html.slice(0, at) + add + html.slice(at);

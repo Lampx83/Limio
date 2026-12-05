@@ -36,7 +36,7 @@ const content = arg("content", join(__dirname, "source/en.json"));
 const out = arg("out");
 const book = readBook(JSON.parse(readFileSync(content, "utf8")));
 const qr = (code: string) =>
-  renderToStaticMarkup(createElement(QRCodeSVG, { value: `https://limio.vn/q/${code}`, level: "M", marginSize: 2, fgColor: "#14332F", size: 100 }));
+  renderToStaticMarkup(createElement(QRCodeSVG, { value: code.startsWith("http") ? code : `https://limio.vn/q/${code}`, level: "M", marginSize: 2, fgColor: "#14332F", size: 100 }));
 
 mkdirSync(out, { recursive: true });
 cpSync(arg("assets"), join(out, "assets"), { recursive: true });

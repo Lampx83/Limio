@@ -9,13 +9,8 @@ import { typesetHtml } from "./typeset";
 
 export type Qr = (code: string) => string;
 
-/** Khung phim không chữ: [nghĩa đen, nghĩa thật], đã chọn bằng mắt. */
-const STILLS: [string, string][] = [
-  ["bai001a-lit-0096", "bai001a-mean-0048"],
-  ["bai001b-lit-0096", "bai001b-mean-0096"],
-  ["bai001c-lit-0096", "bai001c-mean-0048"],
-  ["bai001d-lit-0048", "bai001d-mean-0096"],
-];
+/** Khung phim không chữ làm ảnh chờ của ô phim trên trang (cảnh nghĩa đen), đã chọn bằng mắt. */
+const STILLS = ["bai001a-lit-0096", "bai001b-lit-0096", "bai001c-lit-0096", "bai001d-lit-0048"];
 const FILMS = ["bai001a", "bai001b", "bai001c", "bai001d"];
 const FILM_CODES = ["ei1a", "ei1b", "ei1c", "ei1d"];
 /** Vùng hình trong khung 1280×720 của từng phim (SKINS.view trong templates/rosie.js): sách lật phóng đúng vùng này vào khung tranh. */
@@ -45,8 +40,14 @@ export function markIdiom(sentence: string, name: string): string {
   return sentence.replace(new RegExp(`\\b${words.join("\\s+")}(?:es|s)?\\b`, "gi"), "<mark>$&</mark>");
 }
 
+const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>`;
+const OPEN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-2.600V9.400L6.800 19 5 17.200 14.600 7.600H8z"/></svg>`;
+
+/** Một chỗ, hai bản (thầy, 05/12): bản in là mã QR; bản đọc online thay bằng nút vuông cùng cỡ để bấm ngay trên trang. */
 function qrBlock(qr: Qr, code: string, title: string, line: string, hot: string, extra = "") {
-  return `<div class="qr ${extra}" ${hot}><div class="qr-code">${qr(code)}</div><div class="qr-text"><strong>${title}</strong><span>${line}</span><span class="qr-url">limio.vn/q/${code}</span></div></div>`;
+  const [label, icon] = hot.startsWith("data-quiz") ? ["Quiz", PLAY_ICON] : hot ? ["Play", PLAY_ICON] : ["Open", OPEN_ICON];
+  const target = hot || `data-link="https://limio.vn/q/${code}"`;
+  return `<div class="qr ${extra}" ${target}><div class="qr-code">${qr(code)}<span class="qr-play">${icon}<b>${label}</b></span></div><div class="qr-text"><strong>${title}</strong><span>${line}</span><span class="qr-url">limio.vn/q/${code}</span></div></div>`;
 }
 
 function table(t: Table, cls = "") {
@@ -56,7 +57,10 @@ function table(t: Table, cls = "") {
 }
 
 const box = (label: string, inner: string, cls = "") => `<aside class="box ${cls}"><h4>${label}</h4><div>${inner}</div></aside>`;
-const ruled = (n: number) => `<div class="ruled">${"<i></i>".repeat(n)}</div>`;
+/** Mã bài trong khoá lưu chữ người học gõ ở bản điện tử. */
+const LESSON = "l1";
+/** Dòng kẻ: bản in viết tay; bản điện tử, sách lật đặt ô gõ đúng vào chỗ có data-write (thầy, 05/12). */
+const ruled = (n: number, key: string) => `<div class="ruled" data-write="${LESSON}.${key}">${"<i></i>".repeat(n)}</div>`;
 
 /** Bốn hoạ tiết nét của bài (bánh quy, quả táo, miếng phô mai, củ khoai), tâm ở gốc toạ độ, cỡ chừng 22 × 22. */
 const MOTIFS = {
@@ -152,7 +156,8 @@ function storyOpener(idiom: Idiom, n: number, has: Has): Page {
     cls: "story-plate quote-plate",
     folio: false,
     accent,
-    art: `${wallpaper(`quote${n}`, 1.7)}<figure class="roundel"><img src="assets/${n + 1}.webp" alt=""></figure>
+    // chưa có tranh riêng thì để huy hiệu lớn: tranh mực của thành ngữ đã nằm ở trang cách dùng ngay trước đó (thầy, 05/12)
+    art: `${wallpaper(`quote${n}`, 1.7)}<div class="roundel">${bullet(motif)}</div>
       <blockquote class="pull"><p>${quote}</p><cite>${cite}</cite></blockquote>${fleuron(motif)}<p class="quote-word">${idiom.name}</p>`,
   };
 }
@@ -195,9 +200,9 @@ function guidePage(qr: Qr): Page {
     cls: "guide",
     head: "English Idioms",
     body: `<h2>This book talks to your phone</h2>${fleuron("sprig")}
-      <p class="centred">Point your phone camera at a square code. It opens the matching film or exercise on limio.vn. The first time, you will be asked to sign in.</p>
+      <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching film or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap a square button and the matching film or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
       <div class="seal">${qrBlock(qr, "ei", "The whole course", "Every lesson, film and quiz online.", "", "tall")}</div>
-      <ol class="steps"><li><strong>Look at the page</strong> and guess what the picture is saying.</li><li><strong>Scan the code</strong> to watch Rosie’s family act it out.</li><li><strong>Say it yourself,</strong> then write your own sentence on the ruled lines.</li></ol>`,
+      <ol class="steps"><li><strong>Look at the page</strong> and guess what the picture is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to watch Rosie’s family act it out.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>`,
   };
 }
 
@@ -283,7 +288,7 @@ function guessPage({ lesson }: Book, qr: Qr): Page {
 }
 
 function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
-  const [literal, meaning] = STILLS[n]!;
+  const still = STILLS[n]!;
   const film = FILMS[n]!;
   const { accent, motif } = CHAPTERS[n]!;
   const head = idiom.name;
@@ -294,9 +299,10 @@ function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
       frame: false,
       title: esc(idiom.name),
       accent,
-      art: `${wallpaper(`wall${n}`, 1.35)}<figure class="still top" data-video="${film}" data-view="${VIEWS[n]}"><img src="assets/${literal}.jpg" alt="">${CORNERS}<figcaption>What it sounds like</figcaption></figure>
-        <div class="headword"><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p>${fleuron(motif)}</div>
-        <figure class="still bottom"><img src="assets/${meaning}.jpg" alt="">${CORNERS}<figcaption>What it means</figcaption></figure>`,
+      // thầy 05/12: phần thiết kế ở trên, phim ở giữa trang, bỏ tranh nghĩa; bản in đặt mã QR của phim ngay dưới, bản điện tử bấm vào khung phim
+      art: `${wallpaper(`wall${n}`, 1.35)}<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p></div>
+        <figure class="still mid" data-video="${film}" data-view="${VIEWS[n]}"><img src="assets/${still}.jpg" alt="">${CORNERS}<figcaption>Watch the story</figcaption></figure>
+        <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, FILM_CODES[n]!, "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p></div>`,
     },
     {
       cls: "idiom-text",
@@ -306,8 +312,7 @@ function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
         <p class="register">${esc(joined(idiom.register))}</p>
         <ul class="examples">${idiom.examples.map((e) => `<li>${bullet(motif)}${markIdiom(e, idiom.name)}</li>`).join("")}</ul>
         ${box(idiom.tip.label, idiom.tip.html)}
-        <div class="own"><p>Your own sentence with it</p><div></div></div>
-        ${qrBlock(qr, FILM_CODES[n]!, "Watch the film", "Hear it, then say it with Rosie’s family.", `data-video="${film}"`, "foot")}`,
+        <div class="own"><p>Your own sentence with it</p><div data-write="${LESSON}.o${n + 1}"></div></div>`,
     },
     storyOpener(idiom, n, has),
     {
@@ -328,7 +333,7 @@ function reviewPage({ lesson }: Book): Page {
     title: "Quick review",
     body: `${headpiece("art-basket.webp", "low")}<h2>Quick review</h2>${table(lesson.review, "review")}
       <h2>Say it, write it</h2>${box(lesson.sayIt.challenge.label, lesson.sayIt.challenge.html, "warm")}
-      <div class="own"><div></div></div>
+      <div class="own"><div data-write="${LESSON}.r1"></div></div>
       <p class="sample"><span>When you have written yours, compare:</span> <em>${lesson.sayIt.sample}</em></p>`,
   };
 }
@@ -339,7 +344,7 @@ function situationsPage({ lesson, quiz }: Book): Page {
     title: "Practice",
     body: `<h2>Practice</h2>${fleuron("sprig")}<p class="bank">${lesson.idioms.map((i) => `<span>${i.name}</span>`).join("")}</p>
       <h3>Which idiom fits best?</h3>
-      <ol class="situations">${quiz.situations.map((s) => `<li><p>${esc(s.text)}</p>${ruled(1)}</li>`).join("")}</ol>
+      <ol class="situations">${quiz.situations.map((s, i) => `<li><p>${esc(s.text)}</p>${ruled(1, `q${i + 1}`)}</li>`).join("")}</ol>
       ${headpiece("art-taildog.webp", "end-piece")}`,
   };
 }
@@ -353,29 +358,33 @@ function picturePage({ lesson, quiz }: Book, qr: Qr): Page {
     cls: "dense",
     head: "Lesson 1",
     body: `<h3>Name the picture</h3>
-      <ol class="pictures" start="${s + 1}">${quiz.pictures.map((x, i) => `<li><img src="assets/${x.answer + 1}.webp" alt=""><b>${s + 1 + i}</b>${ruled(1)}</li>`).join("")}</ol>
+      <ol class="pictures" start="${s + 1}">${quiz.pictures.map((x, i) => `<li><img src="assets/${x.answer + 1}.webp" alt=""><b>${s + 1 + i}</b>${ruled(1, `p${i + 1}`)}</li>`).join("")}</ol>
       <h3>Complete the idiom with one word</h3>
-      <ol class="fills" start="${s + p + 1}">${quiz.fills.map((f, i) => `<li><b>${s + p + 1 + i}</b>${esc(f.stem).replace("____", '<u></u>')}</li>`).join("")}</ol>
+      <ol class="fills" start="${s + p + 1}">${quiz.fills.map((f, i) => `<li><b>${s + p + 1 + i}</b>${esc(f.stem).replace("____", `<u data-write="${LESSON}.f${i + 1}"></u>`)}</li>`).join("")}</ol>
       <div class="answers"><p><b>Guess first (page 13).</b> ${guess}.</p><p><b>Answers.</b> ${names(quiz.situations, 1)}; ${names(quiz.pictures, s + 1)}; ${quiz.fills.map((f, i) => `${s + p + 1 + i} ${f.answer}`).join("; ")}.</p></div>
       ${qrBlock(qr, "ei1q", "Take the quiz online", "13 questions, with answers and explanations straight away.", `data-quiz="1"`, "foot")}`,
   };
 }
 
-function sentencesPage(): Page {
+function sentencesPage({ lesson }: Book): Page {
   return {
+    cls: "own-page",
     head: "Lesson 1",
     title: "Your sentences",
-    body: `${headpiece("art-inkwell.webp", "low")}<h2>Your sentences</h2><p class="lede">One true sentence about your own life for each idiom.</p><div class="own"><div></div></div>`,
+    body: `${headpiece("art-inkwell.webp", "low")}<h2>Your sentences</h2><p class="lede">One true sentence about your own life for each idiom.</p>
+      <ol class="writing">${lesson.idioms.map((i, n) => `<li><h3><b>${NUMERALS[n]}</b>${i.name}</h3>${ruled(3, `s${n + 1}`)}</li>`).join("")}</ol>`,
   };
 }
 
-function sourcesPage({ lesson }: Book): Page {
+function sourcesPage({ lesson }: Book, qr: Qr): Page {
+  const source = (s: { label: string; url: string }) =>
+    `<a class="source" href="${esc(s.url)}" target="_blank" rel="noopener" data-link="${esc(s.url)}"><span class="qr-code">${qr(s.url)}<span class="qr-play">${OPEN_ICON}<b>Open</b></span></span><span class="source-text"><b>${esc(s.label)}</b><span>${esc(s.url)}</span></span></a>`;
   return {
     cls: "dense",
     head: "Lesson 1",
     title: "Where the stories come from",
     body: `${headpiece("art-magnifier.webp", "low")}<h2>Where the stories come from</h2>
-      <dl class="sources">${lesson.idioms.map((i) => `<dt>${i.name}</dt>${i.origin.sources.map((s) => `<dd>${esc(s.label)}<span>${esc(s.url)}</span></dd>`).join("")}`).join("")}</dl>${fleuron("sprig", "closing")}`,
+      <div class="sources">${lesson.idioms.map((i) => `<div><h3>${i.name}</h3>${i.origin.sources.map(source).join("")}</div>`).join("")}</div>${fleuron("sprig", "closing")}`,
   };
 }
 
@@ -417,8 +426,8 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
     reviewPage(book),
     situationsPage(book),
     picturePage(book, qr),
-    sentencesPage(),
-    sourcesPage(book),
+    sentencesPage(book),
+    sourcesPage(book, qr),
     colophonPage(),
     backCover(qr),
   ];
@@ -431,8 +440,11 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
 export function readingPages(book: Book, qr: Qr, has: Has = () => false): string[] {
   return pagesOf(book, qr, has).map((page) => {
     const content = `${page.art ?? ""}${page.body ?? ""}`
+      .replace(/<!--print-->[\s\S]*?<!--\/print-->/g, "")
       .replace(/<svg[\s\S]*?<\/svg>/g, "")
-      .replace(/<div class="qr-code"><\/div>|<span class="qr-url">[^<]*<\/span>|<div class="ruled">(?:<i><\/i>)*<\/div>/g, "")
+      .replace(/<span class="for-print">[^<]*<\/span>/g, "")
+      .replace(/<(div|span) class="qr-code">(?:<span class="qr-play"><b>\w+<\/b><\/span>)?<\/\1>|<span class="qr-url">[^<]*<\/span>/g, "")
+      .replace(/(<div class="ruled" data-write="[^"]+">)(?:<i><\/i>)+/g, "$1")
       .replace(/<div class="answers">([\s\S]*?)<\/div>/, '<details class="answers"><summary>Show the answers</summary>$1</details>');
     const accent = page.accent ? ` style="--accent:${page.accent}"` : "";
     return typesetHtml(`<article class="${page.cls ?? ""}"${accent}>${content}</article>`);
