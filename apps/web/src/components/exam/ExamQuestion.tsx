@@ -306,8 +306,9 @@ function ShortAnswerInput({
   );
 }
 
-/** Ô viết gọn luôn cao ít nhất 3 dòng (72px). */
+/** Ô viết gọn luôn cao ít nhất 3 dòng (72px); ô trong đề thi cao ít nhất 8 dòng (168px). */
 const ESSAY_MIN_PX = 72;
+const ESSAY_EXAM_MIN_PX = 168;
 
 function EssayInput({
   value,
@@ -320,14 +321,16 @@ function EssayInput({
 }) {
   const current = value && "text" in value ? value.text : "";
   const ref = useRef<HTMLTextAreaElement>(null);
-  // Chế độ gọn: cao vừa chữ đã gõ (tối thiểu 3 dòng, tối đa ~14 dòng rồi cuộn), không chiếm nửa màn hình khi câu chỉ cần một dòng.
+  // Ô tự cao theo nội dung, KHÔNG có giới hạn và KHÔNG cuộn bên trong: bài gõ dài thì cả trang cuộn xuống,
+  // thí sinh kéo được để xem lại toàn bộ bài (trên điện thoại, cuộn bên trong ô thường không kéo được).
   // Dựng trong vùng đang ẩn (tab chưa mở) thì scrollHeight = 0: không để ô co về 0, và đo lại khi ô hiện ra.
+  const minPx = compact ? ESSAY_MIN_PX : ESSAY_EXAM_MIN_PX;
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!compact || !el) return;
+    if (!el) return;
     const fit = () => {
       el.style.height = "auto";
-      el.style.height = `${Math.min(Math.max(el.scrollHeight, ESSAY_MIN_PX), 360)}px`;
+      el.style.height = `${Math.max(el.scrollHeight, minPx)}px`;
     };
     fit();
     if (typeof ResizeObserver === "undefined") return;
@@ -336,14 +339,14 @@ function EssayInput({
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [compact, current]);
+  }, [minPx, current]);
   return (
     <textarea
       ref={ref}
       value={current}
       onChange={(e) => onChange({ text: e.target.value })}
       rows={compact ? 3 : 8}
-      className={`w-full rounded border border-default px-2 py-1 text-sm ${compact ? "min-h-[4.5rem] resize-none" : ""}`}
+      className="w-full resize-none overflow-hidden rounded border border-default px-2 py-1 text-sm"
       placeholder="Viết bài làm của bạn ở đây…"
     />
   );
