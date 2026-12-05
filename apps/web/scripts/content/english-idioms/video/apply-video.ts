@@ -5,6 +5,7 @@
  *
  * Sửa tại chỗ (giữ id mục), ghi bản cũ ra --backup trước; tệp cũ vẫn nằm trong kho. Bài không đúng khuôn thì dừng, không đổi gì.
  * Bài của đề cương 6 thành ngữ (mã 500+n = «Lesson n») chưa có video mở bài thì được thêm vào đầu bài.
+ * Bài đã có sách lật thì phim cũng được chép vào sách.
  * Tên tệp đã tải lưu ở <dir>/media-map.json nên chạy lại không tải trùng.
  */
 import { randomBytes } from "node:crypto";
@@ -14,7 +15,7 @@ import { prisma } from "@feedbackme/db";
 import { createContentItem, reorderLessonActivities, updateContentItem } from "@feedbackme/core-lms";
 import { storageFor } from "../../../../src/lib/storage";
 import { lessonImageKey, lessonTranscriptKey, lessonVideoKey } from "../../../../src/lib/storage-keys";
-import { introVideo, lessonNumber, placeVideos } from "./place";
+import { bookFiles, introVideo, lessonNumber, placeVideos } from "./place";
 
 type Files = { mp4: string; vtt: string; jpg: string };
 type Spec = { lesson: number; intro: Files & { seconds: number }; films: (Files & { key: string; idiom: string })[] };
@@ -90,6 +91,15 @@ async function main() {
       const added = await prisma.lessonActivity.findFirstOrThrow({ where: { contentItemId }, select: { id: true } });
       await reorderLessonActivities(owner.userId, lesson.id, [added.id, ...lesson.activities.map((a) => a.id)], prisma); // video mở bài đứng đầu
     } else await updateContentItem(owner.userId, videos[0]!.id, { payload: intro }, prisma);
+  }
+  // sách lật của bài: chép phim vào đúng tên trang sách đang gọi, người đọc tải lại trang là xem được
+  const inBook = bookFiles(spec);
+  if (!dryRun) {
+    for (const [rel, file] of inBook) {
+      const key = { layer: "private" as const, key: `books/english-idioms/${rel}` };
+      await storageFor(key).put(key.key, readFileSync(join(dir, file)), rel.endsWith(".mp4") ? "video/mp4" : "image/jpeg");
+    }
+    if (inBook.length) console.log(`  đã chép ${inBook.length} tệp vào sách lật`);
   }
   console.log(dryRun ? "dry-run xong, chưa ghi gì" : `đã gắn: video mở bài${missing ? " (thêm mới)" : ` thay «${title}»`} và ${films.length} video trong mục`);
   await prisma.$disconnect();

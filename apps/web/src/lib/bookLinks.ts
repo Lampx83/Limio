@@ -8,6 +8,10 @@ const at = (lesson: string, anchor: string) => `${COURSE}/lessons/${lesson}#${an
 
 export const BOOK_FALLBACK = "/catalog/english-idioms";
 
+// Sách Bài 1 của đề cương sáu thành ngữ (mã bài 501): mỗi thành ngữ một mục, phim nằm ở đầu mục.
+const L501 = "218916aa-92c8-405e-8f4c-aadc897a4d05";
+const L501_SECTIONS = ["make-an-appearance", "spread-like-wildfire", "keep-one-s-ears-open", "lend-an-ear", "beat-around-the-bush", "spill-the-tea"];
+
 // Sách mẫu in theo Bài 1 cũ (4 thành ngữ). Từ 05/12/2026 khoá dạy 6 thành ngữ một bài nên bốn cụm đó nằm ở bốn bài khác nhau.
 const LINKS: Record<string, string> = {
   ei: BOOK_FALLBACK,
@@ -19,6 +23,9 @@ const LINKS: Record<string, string> = {
   ei1d: at("e4c6922a-17d2-472e-85fa-3349bf4d2d0b", "muc-5-couch-potato"),
   // Quiz của bài chứa «couch potato», bài đứng trước nhất trong bốn bài.
   ei1q: `${COURSE}/lessons/e4c6922a-17d2-472e-85fa-3349bf4d2d0b?tab=tasks#bai-tap`,
+  ei501: `${COURSE}/lessons/${L501}`,
+  ...Object.fromEntries(L501_SECTIONS.map((section, i) => [`ei501${"abcdef"[i]}`, at(L501, `muc-${i + 1}-${section}`)])),
+  ei501q: `${COURSE}/lessons/${L501}?tab=tasks#bai-tap`,
 };
 
 export const BOOK_CODES = Object.keys(LINKS);

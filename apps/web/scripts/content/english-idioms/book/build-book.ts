@@ -1,5 +1,5 @@
 /**
- * Dựng sách mẫu thành HTML (chạy từ apps/web, máy nào cũng được vì nhẹ):
+ * Dựng sách thành HTML (chạy từ apps/web, máy nào cũng được vì nhẹ):
  *
  *   npx tsx scripts/content/english-idioms/book/build-book.ts --assets <thư mục ảnh> --out <thư mục dựng> [--content en.json]
  *
@@ -12,8 +12,8 @@
  *   4. assemble.py <thư mục dựng> <thư mục phim> <thư mục mới> → sách lật tĩnh (index.html + pages, videos…)
  *   5. try_reader.py <sách lật> <thư mục ảnh chụp>  (server có Playwright) → bấm thử trên máy tính và điện thoại
  *
- * Thư mục ảnh: 1…4.webp (tranh mực), art-*.webp và ink-*.webp (art_prep.py), <tên>.jpg (chân dung),
- * phim-bai001?.jpg (ảnh chờ 16:9 của phim: khung cảnh quay gốc không chữ, đủ trên dưới).
+ * Thư mục ảnh: 1…6.webp (tranh mực của sáu thành ngữ), art-*.webp (art_prep.py), ink-1…6.webp (art_prep.py --ink),
+ * <tên>.jpg (chân dung), phim-bai501a…f.jpg và phim-intro501.jpg (ảnh chờ 16:9: khung cảnh quay gốc không chữ).
  * Ảnh và phim của bản mẫu giữ trên server 224: services/idiom-media/english-idioms/media/sach/.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -22,8 +22,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readBook } from "./content";
-import { readingPages, renderBook } from "./layout";
-import { smartText } from "./typeset";
+import { readerData, readingPages, renderBook } from "./layout";
 
 function arg(name: string, fallback?: string): string {
   const i = process.argv.indexOf(`--${name}`);
@@ -45,12 +44,5 @@ cpSync(join(__dirname, "render.py"), join(out, "render.py"));
 const has = (art: string) => existsSync(join(out, "assets", `art-${art}.webp`));
 writeFileSync(join(out, "book.html"), renderBook(book, qr, has));
 writeFileSync(join(out, "read.json"), JSON.stringify(readingPages(book, qr, has)));
-writeFileSync(
-  join(out, "quiz.json"),
-  // chữ quiz của sách lật cùng một kiểu dấu câu với trang in; đáp án người học phải gõ thì giữ nguyên
-  JSON.stringify(
-    { idioms: book.lesson.idioms.map((i) => ({ name: i.name, meaning: i.definition })), guess: book.lesson.guess.choices, quiz: book.quiz },
-    (key, value) => (typeof value === "string" && key !== "answer" ? smartText(value) : value),
-  ),
-);
+writeFileSync(join(out, "quiz.json"), JSON.stringify(readerData(book)));
 console.log(`đã dựng ${join(out, "book.html")}`);

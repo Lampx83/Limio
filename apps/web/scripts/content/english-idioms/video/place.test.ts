@@ -1,7 +1,7 @@
 // Chạy: npx vitest run scripts/content/english-idioms/video/place.test.ts
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { introVideo, lessonNumber, pictureIntoPlayer, placeVideos, type Film } from "./place";
+import { bookFiles, introVideo, lessonNumber, pictureIntoPlayer, placeVideos, type Film } from "./place";
 
 const section = (n: number, idiom: string, inside: string) => `<h3 id="muc-${n}-x" style="a">${n}. ${idiom}</h3>${inside}<p style="b"><audio src="/a${n}"></audio></p>`;
 const figure = (n: number) => `<figure style="margin:1rem 0"><img src="/img/${n}.webp" alt="Illustration: ${n}" loading="lazy" style="c"></figure>`;
@@ -72,4 +72,13 @@ test("mã 501 là Lesson 1 của đề cương mới; video mở bài nói đún
   assert.equal(lessonNumber(501), 1);
   assert.equal(lessonNumber(2), 2);
   assert.equal(introVideo({ url: "/v", track: "/t", poster: "/p", seconds: 60 }, 6).title, "Intro video: six idioms");
+});
+
+test("bài có sách lật: phim cũng được chép vào sách để tải lại trang là xem được", () => {
+  const spec = { lesson: 501, intro: { mp4: "g.mp4", jpg: "g.jpg" }, films: [{ key: "bai501a", mp4: "a.mp4", jpg: "a.jpg" }] };
+  assert.deepEqual(bookFiles(spec), [
+    ["videos/intro501.mp4", "g.mp4"], ["posters/intro501.jpg", "g.jpg"],
+    ["videos/bai501a.mp4", "a.mp4"], ["posters/bai501a.jpg", "a.jpg"],
+  ]);
+  assert.deepEqual(bookFiles({ ...spec, lesson: 502 }), [], "bài chưa có sách");
 });

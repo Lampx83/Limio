@@ -128,6 +128,8 @@ textarea.pen:focus::placeholder { color: transparent; }
 .cinema #sheet-close { position: fixed; top: max(12px, env(safe-area-inset-top, 0px)); right: 14px; border-color: rgba(231, 169, 51, 0.55); }
 .marquee { padding: 10px; border: 1px solid #c9a45c; border-radius: 6px; background: linear-gradient(#fbf6ea, #ecdfbf); box-shadow: inset 0 0 0 4px #fbf6ea, inset 0 0 0 5px rgba(166, 124, 46, 0.7), 0 34px 70px -18px rgba(0, 0, 0, 0.75); }
 .marquee video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 4px solid transparent; }
+.pending { margin: 0; display: grid; place-items: center; width: 100%; height: 100%; aspect-ratio: 16 / 9; padding: 12px; text-align: center; font: italic 400 15px/1.4 var(--utility); color: #f6ecd2; background: #1c2f2c; }
+.screen > .pending { position: absolute; inset: 0; }
 @media (max-width: 600px) { .cinema .panel h2 { font-size: 24px; gap: 10px; } .cinema .panel h2::before, .cinema .panel h2::after { width: 28px; } .marquee { padding: 5px; } .marquee video { border-width: 2px; } }
 @media (max-height: 520px) { .cinema .panel { width: min(100%, calc((100dvh - 92px) * 1.7778)); gap: 8px; } .cinema .panel h2 { font-size: 20px; } .marquee { padding: 5px; } .marquee video { border-width: 2px; } }
 

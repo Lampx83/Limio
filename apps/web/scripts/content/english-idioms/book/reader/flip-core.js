@@ -74,7 +74,7 @@
     return `Page ${left ?? right} of ${total}`;
   }
 
-  const plain = (s) => s.toLowerCase().replace(/[^a-z']/g, "");
+  const plain = (s) => s.toLowerCase().replace(/’/g, "'").replace(/[^a-z']/g, "");
   const sameWord = (typed, answer) => plain(typed) !== "" && plain(typed) === plain(answer);
 
   globalThis.FlipCore = { clamp, spreads, spreadOf, angles, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
