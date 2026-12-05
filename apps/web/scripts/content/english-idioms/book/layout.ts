@@ -166,7 +166,7 @@ function imprintPage(): Page {
     folio: false,
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("apple")}
       <div class="notes"><p><em>English Idioms: Learn them with Rosie’s family.</em><br>A sample edition, December 2026.<br>Published by Limio, limio.vn.</p>
-      <p>The films and drawings in this book were made with AI image and video tools and chosen by Limio. The sources for each story are listed on page 34.</p>
+      <p>The films and drawings in this book were made with AI image and video tools and chosen by Limio. The sources for each story are listed on pages 34 and 35.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
   };
 }
@@ -316,7 +316,7 @@ function idiomPages(idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
       head,
       accent,
       body: `<div class="story"><h3>The story behind it</h3><p class="story-title">${esc(idiom.origin.title.replace(/^Origin:\s*/i, "").replace(/^./, (c) => c.toUpperCase()))}</p>${fleuron(motif)}${idiom.origin.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
-        <p class="fine story-sources">Sources: ${idiom.origin.sources.map((s) => esc(s.label)).join("; ")}. Links on page 34.</p>
+        <p class="fine story-sources">Sources: ${idiom.origin.sources.map((s) => esc(s.label)).join("; ")}. Links on page ${34 + (n >> 1)}.</p>
         ${headpiece(`art-tail${motif}.webp`, "end-piece")}`,
     },
   ];
@@ -372,25 +372,27 @@ function sentencesPage({ lesson }: Book): Page {
   };
 }
 
-function sourcesPage({ lesson }: Book, qr: Qr): Page {
+/** Nguồn trải trên hai trang đối nhau (thầy, 05/12): một trang không quá bốn mã, mỗi mã một khối riêng cách xa nhau,
+ * để quét bằng điện thoại không nhầm sang mã bên cạnh. Trang phải đồng thời khép cuốn sách mẫu. */
+function sourcePages({ lesson }: Book, qr: Qr): Page[] {
   const source = (s: { label: string; url: string }) =>
     `<a class="source" href="${esc(s.url)}" target="_blank" rel="noopener" data-link="${esc(s.url)}"><span class="qr-code">${qr(s.url)}<span class="qr-play">${OPEN_ICON}<b>Open</b></span></span><span class="source-text"><b>${esc(s.label)}</b><span>${esc(s.url)}</span></span></a>`;
-  return {
-    cls: "dense",
-    head: "Lesson 1",
-    title: "Where the stories come from",
-    body: `${headpiece("art-magnifier.webp", "low")}<h2>Where the stories come from</h2>
-      <div class="sources">${lesson.idioms.map((i) => `<div><h3>${i.name}</h3>${i.origin.sources.map(source).join("")}</div>`).join("")}</div>${fleuron("sprig", "closing")}`,
-  };
-}
-
-function colophonPage(): Page {
-  return {
-    cls: "colophon-page",
-    folio: false,
-    body: `${headpiece("art-slumber.webp")}${fleuron("cookie")}<p class="end">The end of the sample</p>
-      <p>The whole course continues online at limio.vn.</p>`,
-  };
+  const columns = (from: number) =>
+    `<div class="sources">${lesson.idioms.slice(from, from + 2).map((i) => `<div><h3>${i.name}</h3>${i.origin.sources.map(source).join("")}</div>`).join("")}</div>`;
+  return [
+    {
+      cls: "dense sources-page",
+      head: "Lesson 1",
+      title: "Where the stories come from",
+      body: `${headpiece("art-magnifier.webp", "low")}<h2>Where the stories come from</h2>${columns(0)}`,
+    },
+    {
+      cls: "dense sources-page sources-end",
+      head: "Lesson 1",
+      body: `${columns(2)}<div class="the-end">${headpiece("art-slumber.webp")}<p class="end">The end of the sample</p>
+        <p>The whole course continues online at limio.vn.</p></div>`,
+    },
+  ];
 }
 
 function backCover(qr: Qr): Page {
@@ -423,8 +425,7 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
     situationsPage(book),
     picturePage(book, qr),
     sentencesPage(book),
-    sourcesPage(book, qr),
-    colophonPage(),
+    ...sourcePages(book, qr),
     backCover(qr),
   ];
 }

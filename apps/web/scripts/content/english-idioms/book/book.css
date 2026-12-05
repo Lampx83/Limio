@@ -85,13 +85,17 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 .online .qr-play svg { width: 10mm; height: 10mm; fill: var(--gold); }
 .online .qr.tall .qr-play { gap: 2mm; font-size: 15pt; }
 .online .qr.tall .qr-play svg { width: 20mm; height: 20mm; }
-/* ô mở đường dẫn (thầy 05/12): online vẫn có mã QR để quét bằng máy khác, nút Open nằm ngay dưới mã */
-.online :is(.qr.scan, .source) .qr-code { display: flex; flex-direction: column; height: auto; overflow: visible; background: #fff; }
-.online :is(.qr.scan, .source) .qr-code > svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-.online :is(.qr.scan, .source) .qr-code .qr-play { flex-direction: row; gap: 1.2mm; height: auto; padding: 1.5mm 0; background: var(--teal); font-size: 8.4pt; }
-.online :is(.qr.scan, .source) .qr-code .qr-play svg { width: 3.4mm; height: 3.4mm; }
-.online .qr.scan.tall .qr-code .qr-play { gap: 2mm; padding: 2.6mm 0; font-size: 13pt; }
-.online .qr.scan.tall .qr-code .qr-play svg { width: 5.4mm; height: 5.4mm; }
+/* ô mở đường dẫn (thầy 05/12): online vẫn có mã QR để quét bằng máy khác; nút Open là một viên viền vàng nhỏ,
+   tách khỏi khung mã, đủ tương phản mà không đè nặng lên trang */
+.online :is(.qr.scan, .source) .qr-code { display: flex; flex-direction: column; align-items: center; gap: 2mm; height: auto; overflow: visible; background: none; border: 0; outline: 0; }
+.online :is(.qr.scan, .source) .qr-code > svg { display: block; width: 100%; height: auto; aspect-ratio: 1; box-sizing: border-box; background: #fff; border: 0.25mm solid var(--gold); outline: 0.18mm solid var(--gold); outline-offset: 0.8mm; }
+.online :is(.qr.scan, .source) .qr-code .qr-play { flex-direction: row; gap: 1.4mm; width: auto; height: auto; padding: 0.9mm 4.2mm 1.1mm 3.4mm; border: 0.25mm solid var(--gold); border-radius: 10mm; box-shadow: none; background: #fffdf6; color: var(--teal); font: italic 400 9.6pt/1.1 var(--text); white-space: nowrap; }
+.online :is(.qr.scan, .source) .qr-code .qr-play b { font-weight: 400; }
+.online :is(.qr.scan, .source) .qr-code .qr-play svg { width: 2.8mm; height: 2.8mm; fill: var(--gold); }
+.online .qr.scan.tall .qr-code { gap: 4mm; }
+.online .qr.scan.tall .qr-code .qr-play { gap: 2.2mm; padding: 1.8mm 8mm 2mm 7mm; font-size: 14pt; }
+.online .qr.scan.tall .qr-code .qr-play svg { width: 4.4mm; height: 4.4mm; }
+.online .teal .qr.scan .qr-code .qr-play { border-color: var(--foil); background: transparent; color: var(--cream); }
 .qr-text { display: flex; flex-direction: column; gap: 0.4mm; font: 400 8.4pt/1.35 var(--utility); }
 .qr-text strong { font: 400 12.5pt var(--display); color: var(--accent); }
 .qr-url { color: var(--soft); font-weight: 600; }
@@ -322,20 +326,22 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .answers + .qr.foot { margin-top: 0; }
 
 .fleuron.closing { margin: auto auto 0; }
-.sources { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; }
-.sources h3 { margin: 0; padding-top: 2mm; border-top: 0.18mm solid var(--rule); text-align: left; font: italic 400 11pt var(--text); color: var(--teal); }
-.source { display: flex; gap: 4mm; align-items: center; margin-top: 3mm; color: inherit; text-decoration: none; }
-.source .qr-code { display: block; width: 19mm; height: 19mm; }
-/* bản điện tử thêm nút Open dưới mã: thu mã lại để trang nguồn vẫn lọt trang */
-.online .source .qr-code { width: 17mm; }
-.source-text { display: flex; flex-direction: column; gap: 0.6mm; min-width: 0; font: 600 8.2pt/1.3 var(--utility); }
+/* nguồn: mỗi mã một khối đứng giữa cột, quanh nó nhiều khoảng trắng (thầy, 05/12: mã sát nhau thì quét nhầm) */
+.sources { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16mm; }
+.sources h3 { margin: 0; padding-top: 3mm; border-top: 0.18mm solid var(--rule); text-align: center; font: italic 400 12.5pt var(--text); color: var(--teal); }
+.source { display: flex; flex-direction: column; align-items: center; gap: 3mm; margin-top: 5mm; text-align: center; color: inherit; text-decoration: none; }
+.source + .source { margin-top: 13mm; }
+.source .qr-code { display: block; width: 22mm; height: 22mm; }
+.online .source .qr-code { width: 20mm; }
+.source-text { display: flex; flex-direction: column; gap: 0.6mm; align-items: center; min-width: 0; max-width: 100%; font: 600 8.4pt/1.3 var(--utility); }
 .source-text > span { font-weight: 400; font-size: 6.6pt; color: var(--soft); overflow-wrap: anywhere; }
 .online .source-text b { color: var(--teal); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.8mm; }
+.sources-page .body { gap: 3.2mm; }
+.the-end { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 2.6mm; text-align: center; }
+.the-end .headpiece { height: 50mm; }
+.the-end .end { font: 400 19pt var(--display); color: var(--teal); }
+.the-end p:last-child { font-style: italic; }
 
-.colophon-page .body { justify-content: center; text-align: center; gap: 6mm; }
-.colophon-page .headpiece { height: 84mm; }
-.colophon-page .end { font: 400 21pt var(--display); color: var(--teal); }
-.colophon-page p:last-child { font-style: italic; }
 
 /* đoạn ngắn canh giữa: chia dòng cho đều, không để rơi một hai chữ xuống dòng cuối */
 .centred, .notes p, .family .intro-line, .oval-caption, .crest > p, .back-text p, .sample em, blockquote, .lede { text-wrap: balance; }

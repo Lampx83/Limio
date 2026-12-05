@@ -215,7 +215,8 @@ textarea.pen:focus::placeholder { color: transparent; }
 .reading .headpiece.grand { max-height: 230px; }
 .reading .ex-libris, .reading .contents i, .reading .match-row i { display: none; }
 /* trang bìa, trang tranh, trang mở bài */
-.reading :is(.cover, .opener, .title-page, .story-plate, .frontis, .back, .colophon-page) { text-align: center; }
+.reading :is(.cover, .opener, .title-page, .story-plate, .frontis, .back, .the-end) { text-align: center; }
+.reading .the-end .headpiece { display: block; margin-inline: auto; }
 .reading .cover-window img, .reading .oval img { width: min(260px, 80%); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .reading :is(.opener-grid, .back-faces, .medallions) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 .reading .back-faces { grid-template-columns: 1fr 1fr 1fr; }
