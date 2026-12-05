@@ -66,5 +66,15 @@ class DownloadTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.dir, "a.mp4")))
 
 
+class ReorderedCourseTest(unittest.TestCase):
+    """Sau lần xếp lại bài dễ lên trước, số bài cũ trỏ sang bài khác: chỉ nhận phim mã 600+n."""
+
+    def test_builds_numbered_for_the_old_order_are_never_applied(self):
+        jobs = [job(n, "cu", 9) for n in NAMES] + [job(n, "cu6", 9, lesson=501) for n in SIX]
+        new = [f"rosie-bai601{x}.mp4" for x in "abcdef"] + ["gioithieu-l601en-01.mp4"]
+        jobs += [job(n, "moi", 1, lesson=601) for n in new]
+        self.assertEqual(list(fetch.choose(jobs, {}, first=fetch.REORDERED)), [601])
+
+
 if __name__ == "__main__":
     unittest.main()

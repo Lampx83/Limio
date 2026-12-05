@@ -7,8 +7,8 @@ const plain = (s: string) => decode(s).replace(/<[^>]+>/g, "").replace(/\s+/g, "
 const SHOWN = /<video [^>]*data-watch-key="[^"]*"[\s\S]*?<\/video>|<img src="[^"]+"[^>]*>/;
 
 const WORDS: Record<number, string> = { 4: "four", 6: "six" };
-/** Mã phim 500+n là «Lesson n» của đề cương 6 thành ngữ. */
-export const lessonNumber = (code: number) => (code >= 500 ? code - 500 : code);
+/** Mã phim 600+n là «Lesson n» của khoá sau lần xếp bài dễ lên trước; 500+n là số của đề cương 6 thành ngữ trước đó. */
+export const lessonNumber = (code: number) => (code >= 600 ? code - 600 : code >= 500 ? code - 500 : code);
 
 /** `allowBare`: mục chưa có tranh thì chèn video ngay dưới tiêu đề và lấy ảnh bìa video làm tranh (bài mới, ảnh còn đang sinh). */
 export function placeVideos(html: string, films: Film[], { allowBare = false } = {}): string {
