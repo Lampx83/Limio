@@ -10,6 +10,7 @@ import json
 import random
 import re
 import sys
+import uuid
 from pathlib import Path
 
 from newtext_rules import idiom_problems, lesson_problems
@@ -176,6 +177,19 @@ def guess_first(n, blocks):
             f"<p {P}>You don't need to be right — guessing wrong often helps you remember better than reading the answer directly.</p>")
 
 
+def flashcards(n, blocks, lesson_ids):
+    """Bảng từ của bài: thẻ lật ngay trong bài và lịch ôn giãn cách của khoá (/learn/<khoá>/flashcards). Mã thẻ cố định theo mã thành ngữ để tiến độ ôn không mất khi nhập lại."""
+    items = []
+    for key, b in zip(lesson_ids, blocks):
+        item = {"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"limio:english-idioms:{key}")), "term": b["name"], "meaning": b["meaning"]}
+        if example := first_example(b):
+            item["example"] = example
+        if sound := re.search(r'<audio\b[^>]*\bsrc="([^"]+)"', b["html"]):
+            item["audioUrl"] = html.unescape(sound[1])
+        items.append(item)
+    return {"type": "vocab_list", "payload": {"title": f"Flashcards · Lesson {n}", "items": items}}
+
+
 def summary(points):
     lis = "".join(f'<li style="margin:.3rem 0">{esc(p)}</li>' for p in points)
     return ('<section aria-label="Lesson summary" style="border-left:4px solid rgba(34,139,110,.55);background:rgba(34,139,110,.06);border-radius:.35rem;padding:.9rem 1.1rem;margin:1.6rem 0 1.3rem">'
@@ -198,13 +212,13 @@ def topic_lesson(lesson, blocks, text):
                       ("muc-on-nhanh", TEAL, "Quick review"), ("muc-noi-thu-viet-thu", GOLD, "Try speaking, try writing")])
             + heading("muc-doan-truoc-1-phut", 1, BLUE, "Guess first (1 minute)") + guess_first(n, blocks)
             + heading("muc-bon-thanh-ngu", 2, PURPLE, "Six idioms") + sections
-            + heading("muc-on-nhanh", 3, TEAL, "Quick review")
-            + table(["Idiom", "Meaning"], [[f"<strong>{esc(b['name'])}</strong>", esc(b["meaning"])] for b in blocks])
-            + heading("muc-noi-thu-viet-thu", 4, GOLD, "Try speaking, try writing")
-            + callout("tip", f"<strong>3-minute challenge:</strong> {esc(text['speak'])}")
-            + f"<p {P}>Write or say your answer first, then compare it with the suggestion: <em>{esc(text['sample'])}</em></p>")
+            + heading("muc-on-nhanh", 3, TEAL, "Quick review"))
+    speak = (heading("muc-noi-thu-viet-thu", 4, GOLD, "Try speaking, try writing")
+             + callout("tip", f"<strong>3-minute challenge:</strong> {esc(text['speak'])}")
+             + f"<p {P}>Write or say your answer first, then compare it with the suggestion: <em>{esc(text['sample'])}</em></p>")
+    cards = flashcards(n, blocks, [i["id"] for i in lesson["idioms"]])
     return {"title": f"Lesson {n} · {lesson['title']}", "description": text["description"], "durationMin": 30,
-            "contents": [goals(["30 minutes", "4 parts", f"{len(quiz['questions'])} review questions"], aims), body, summary(text["summary"])],
+            "contents": [goals(["30 minutes", "4 parts", f"{len(quiz['questions'])} review questions"], aims), body, cards, speak, summary(text["summary"])],
             "quiz": quiz}
 
 

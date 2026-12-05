@@ -1,10 +1,12 @@
 /** Quyết định nhập và đổi đề cương 6 cụm, tách khỏi cơ sở dữ liệu. Hàm thuần. */
 export type Question = { key: string; type: string; [k: string]: unknown };
+/** Một khối của bài: chuỗi là richtext; thẻ từ là khối bảng từ (flashcard). */
+export type Content = string | { type: "vocab_list"; payload: unknown };
 export type LessonWant = {
   title: string;
   description: string;
   durationMin: number;
-  contents: string[];
+  contents: Content[];
   quiz: { title: string; passThresholdPct: number; requireConfidence: boolean; questions: Question[] };
 };
 export type Manifest = {
@@ -19,6 +21,10 @@ export type State = {
   swap?: { hidden: string[]; introModuleId: string; introOrderIndex: number; courseDescription: string; introDescription: string | null };
 };
 export type Have = { contentCount: number; hasQuiz: boolean; keys: string[] };
+
+export function contentInput(content: Content, orderIndex: number) {
+  return typeof content === "string" ? { type: "richtext" as const, orderIndex, payload: { html: content } } : { type: content.type, orderIndex, payload: content.payload };
+}
 
 export function lessonTodo(want: LessonWant, have: Have): { contentFrom: number; quiz: boolean; questions: number[] } {
   if (have.contentCount > want.contents.length) throw new Error(`«${want.title}» đang có ${have.contentCount} khối, đề cương chỉ có ${want.contents.length}`);

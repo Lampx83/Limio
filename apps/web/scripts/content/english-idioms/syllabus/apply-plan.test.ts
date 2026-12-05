@@ -1,7 +1,7 @@
 // Chạy: npx vitest run scripts/content/english-idioms/syllabus/apply-plan.test.ts
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { importProblem, lessonTodo, swapModules, swapProblems, type Manifest, type State } from "./apply-plan";
+import { contentInput, importProblem, lessonTodo, swapModules, swapProblems, type Manifest, type State } from "./apply-plan";
 
 const lesson = (n: number) => ({ title: `Lesson ${n}`, description: "d", durationMin: 30, contents: ["a", "b", "c"], quiz: { title: "q", passThresholdPct: 70, requireConfidence: false, questions: [{ key: `n00${n}-match` }, { key: `n00${n}-s1` }] } });
 const manifest = { modules: [{ title: "One", lessons: [lesson(1), lesson(2)] }, { title: "Two", lessons: [lesson(3)] }] } as unknown as Manifest;
@@ -40,4 +40,10 @@ test("đổi: ẩn mọi chặng cũ đang hiện, mở chặng mới; chặng v
   assert.deepEqual(swapModules(all, ["M1", "M2"]), { hide: ["old1", "old2"], show: ["M1", "M2"] });
   const after = all.map((m) => ({ ...m, isHidden: !["M1", "M2"].includes(m.id) }));
   assert.deepEqual(swapModules(after, ["M1", "M2"]), { hide: [], show: [] });
+});
+
+test("khối chữ thành richtext, khối bảng từ giữ nguyên loại; thứ tự theo vị trí", () => {
+  assert.deepEqual(contentInput("<p>x</p>", 0), { type: "richtext", orderIndex: 0, payload: { html: "<p>x</p>" } });
+  const cards = { type: "vocab_list" as const, payload: { title: "Flashcards", items: [] } };
+  assert.deepEqual(contentInput(cards, 2), { type: "vocab_list", orderIndex: 2, payload: cards.payload });
 });

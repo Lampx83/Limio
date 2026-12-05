@@ -12,10 +12,10 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { prisma } from "@feedbackme/db";
 import {
   CreateQuestionInput, createContentItem, createLesson, createModule, createQuestion, createQuiz,
-  moveLessonToModule, updateContentItem, updateCourse, updateLesson, updateModule,
+  moveLessonToModule, updateContentItem, updateCourse, updateLesson, updateModule, VocabListPayload,
 } from "@feedbackme/core-lms";
 import { expandQuestion } from "../../../../../../packages/core-lms/scripts/import-course";
-import { importProblem, lessonTodo, swapModules, swapProblems, type Have, type Manifest, type State } from "./apply-plan";
+import { contentInput, importProblem, lessonTodo, swapModules, swapProblems, type Have, type Manifest, type State } from "./apply-plan";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -58,6 +58,13 @@ async function main() {
     const check = CreateQuestionInput.safeParse(expandQuestion(q as never, i, mcIds));
     if (!check.success) problems.push(`${l.title} / ${q.key}: ${check.error.issues.map((x) => x.message).join("; ")}`);
   });
+  for (const m of manifest.modules) for (const l of m.lessons) for (const c of l.contents) {
+    if (typeof c === "string") continue;
+    const check = VocabListPayload.safeParse(c.payload);
+    if (!check.success) problems.push(`${l.title} / bảng từ: ${check.error.issues.map((x) => `${x.path.join(".")} ${x.message}`).slice(0, 3).join("; ")}`);
+  }
+  const types = await prisma.$queryRaw<{ v: string }[]>`select unnest(enum_range(null::"ContentType"))::text as v`.catch(() => null);
+  if (types && !types.some((t) => t.v === "vocab_list")) problems.push("cơ sở dữ liệu chưa có loại nội dung vocab_list");
   const extras = await prisma.quizQuestion.findMany({ where: { quiz: { courseId: course.id } }, select: { extra: true } });
   const refuse = importProblem(state, extras.map((x) => String((x.extra as { manifestKey?: string } | null)?.manifestKey ?? "")), manifest);
   if (refuse) problems.push(refuse);
@@ -90,7 +97,7 @@ async function main() {
       }
       const have = (await lessonsNow([lessonId])).get(lessonId)!;
       const todo = lessonTodo(l, have);
-      for (let i = todo.contentFrom; i < l.contents.length; i++) await createContentItem(owner, lessonId, { type: "richtext", orderIndex: i, payload: { html: l.contents[i] } });
+      for (let i = todo.contentFrom; i < l.contents.length; i++) await createContentItem(owner, lessonId, contentInput(l.contents[i]!, i));
       if (!todo.questions.length) continue;
       const quizId = todo.quiz
         ? (await createQuiz(owner, { courseId: course.id, lessonId }, { title: l.quiz.title, passThresholdPct: l.quiz.passThresholdPct, requireConfidence: l.quiz.requireConfidence })).quizId

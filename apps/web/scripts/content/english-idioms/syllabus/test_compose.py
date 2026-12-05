@@ -42,14 +42,28 @@ class ComposeTest(unittest.TestCase):
         self.assertEqual(self.out["modules"][0]["title"], "Part Name 1")
         self.assertEqual(self.out["modules"][0]["description"], "Lessons 1–5 · 30 idioms.")
 
-    def test_a_lesson_has_six_numbered_sections_guess_first_and_a_quick_review(self):
-        body = self.first["contents"][1]
+    def test_a_lesson_has_six_numbered_sections_guess_first_then_flashcards_and_speaking(self):
+        goals, body, cards, speak, summary = self.first["contents"]
         self.assertEqual(re.findall(r'<h3 id="muc-(\d)-[^"]*"[^>]*>(\d)\. ', body), [(str(k), str(k)) for k in range(1, 7)])
         self.assertIn('<h3 id="muc-1-idiom-10"', body)
         self.assertEqual(len(re.findall(r'data-key="m\d"', body)), 12)
-        self.assertEqual(body.count("<tr><td"), 6)
-        self.assertIn("Say it.", body)
-        self.assertNotRegex(" ".join(self.first["contents"]), r"(?i)\bfour\b")
+        self.assertRegex(body, r'<h2 id="muc-on-nhanh".*</h2>$')
+        self.assertEqual(cards["type"], "vocab_list")
+        self.assertIn('id="muc-noi-thu-viet-thu"', speak)
+        self.assertIn("Say it.", speak)
+        self.assertIn("second point", summary)
+        self.assertNotRegex(" ".join(c for c in self.first["contents"] if isinstance(c, str)), r"(?i)\bfour\b")
+
+    def test_flashcards_carry_the_six_idioms_with_example_audio_and_a_stable_id(self):
+        self.blocks["l1-1"]["html"] = '<p><audio controls preload="none" src="/api/lesson-media/videos/a.mp4">x</audio></p>' + self.blocks["l1-1"]["html"]
+        cards = lambda: compose(self.lessons, self.blocks, self.text)["modules"][0]["lessons"][0]["contents"][2]["payload"]
+        first, second = cards()["items"][:2]
+        self.assertEqual(len(cards()["items"]), 6)
+        self.assertEqual((first["term"], first["meaning"], first["example"], first["audioUrl"]), ("idiom 10", "meaning 10", "Example of idiom 10.", "/api/lesson-media/videos/a.mp4"))
+        self.assertNotIn("audioUrl", second)
+        self.assertRegex(first["id"], r"^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        self.assertEqual(cards()["items"][0]["id"], first["id"])
+        self.assertEqual(len({i["id"] for m in self.out["modules"] for l in m["lessons"] for c in l["contents"] if isinstance(c, dict) for i in c["payload"]["items"]}), 66)
 
     def test_guess_choices_are_shuffled(self):
         choices = self.first["contents"][1].split('data-match-choices="1"')[1].split("</ol>")[0]
