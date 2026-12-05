@@ -2,7 +2,7 @@
 import random
 import unittest
 
-from pack import SIZE, metrics, pack
+from pack import SIZE, metrics, pack, pack_easy
 
 
 def pool(old=50, others=796, families=12, seed=1):
@@ -58,6 +58,54 @@ class PackTest(unittest.TestCase):
     def test_a_pool_that_does_not_divide_by_six_is_refused(self):
         with self.assertRaises(ValueError):
             pack(pool(old=1, others=3), seed=1)
+
+
+def graded(**kw):
+    rng = random.Random(11)
+    return [{**i, "ease": round(rng.uniform(1, 10), 2)} for i in pool(**kw)]
+
+
+class PackEasyTest(unittest.TestCase):
+    def setUp(self):
+        self.items = graded()
+        self.by = {i["id"]: i for i in self.items}
+        self.lessons = pack_easy(self.items, seed=7, window=120)
+
+    def test_every_idiom_lands_in_exactly_one_lesson_of_six(self):
+        self.assertEqual({len(l["ids"]) for l in self.lessons}, {6})
+        self.assertEqual(sorted(i for l in self.lessons for i in l["ids"]), sorted(self.by))
+
+    def test_borrowed_rules_still_hold(self):
+        m = metrics(self.lessons, self.items)
+        self.assertEqual(m["max_same_old_lesson"], 1)
+        self.assertLessEqual(m["max_borrowed_per_lesson"], 2)
+        self.assertLess(abs(m["order_correlation"]), 0.2, m)
+
+    def test_the_first_lessons_hold_only_easy_idioms_and_ease_falls_along_the_course(self):
+        ranked = sorted((i["ease"] for i in self.items), reverse=True)
+        floor = ranked[len(ranked) // 4]
+        for lesson in self.lessons[:5]:
+            self.assertTrue(all(self.by[i]["ease"] >= floor for i in lesson["ids"]), lesson)
+        mean = [sum(self.by[i]["ease"] for i in l["ids"]) / 6 for l in self.lessons]
+        blocks = [sum(mean[k:k + 20]) / len(mean[k:k + 20]) for k in range(0, len(mean) - 19, 20)]
+        self.assertEqual(blocks, sorted(blocks, reverse=True))
+
+    def test_a_lesson_gathers_around_one_situation_and_neighbours_differ(self):
+        main = [max(sum(self.by[j]["family"] == l["family"] for j in l["ids"]) for _ in [0]) for l in self.lessons[:100]]
+        self.assertGreaterEqual(sum(main) / len(main), 3.5)
+        families = [l["family"] for l in self.lessons]
+        self.assertLessEqual(sum(a == b for a, b in zip(families, families[1:])), len(families) // 10)
+
+    def test_same_seed_gives_the_same_syllabus(self):
+        self.assertEqual(self.lessons, pack_easy(graded(), seed=7, window=120))
+
+    def test_borrowed_idioms_that_are_all_hard_are_still_spread_inside_the_rules(self):
+        items = [{**i, "ease": 1.0 if i["qq"] is not None else 9.0} for i in pool(old=25, others=200, families=6, seed=5)]
+        lessons = pack_easy(items, seed=3, window=60)
+        m = metrics(lessons, items)
+        self.assertLessEqual(m["max_borrowed_per_lesson"], 2)
+        self.assertEqual(m["max_same_old_lesson"], 1)
+        self.assertEqual(sum(len(l["ids"]) for l in lessons), 300)
 
 
 if __name__ == "__main__":

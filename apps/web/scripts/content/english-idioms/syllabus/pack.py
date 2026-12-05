@@ -98,6 +98,67 @@ def pack(items, seed=1):
     return out
 
 
+def _take(waiting, lesson, candidates):
+    for item in candidates:
+        if len(lesson) == SIZE:
+            return
+        if item in waiting and fits(lesson, item):
+            lesson.append(item)
+            waiting.remove(item)
+
+
+def pack_easy(items, seed=1, window=150):
+    """Đề cương dễ trước: mỗi bài mở bằng cụm dễ nhất còn lại rồi gom thêm cụm cùng tình huống trong `window` cụm dễ kế tiếp.
+
+    Mỗi mục kho thêm `ease` (lớn = dễ và hay gặp). Vẫn giữ luật 6 cụm và cụm mượn; cụm mượn còn quá nhiều so với số bài
+    còn lại thì được xếp trước cho đủ chỗ.
+    """
+    if len(items) % SIZE:
+        raise ValueError(f"kho {len(items)} cụm không chia hết cho {SIZE}")
+    rng = random.Random(seed)
+    waiting = sorted(items, key=lambda i: (-i["ease"], rng.random()))
+    total, lessons = len(items) // SIZE, []
+    while waiting:
+        lesson = []
+        borrowed = [i for i in waiting if i["qq"] is not None]
+        must = len(borrowed) - MAX_BORROWED * (total - len(lessons) - 1)
+        for item in borrowed:
+            if len(lesson) >= must:
+                break
+            _take(waiting, lesson, [item])
+        if not lesson:
+            recent = [_theme(l) for l in lessons[-2:]]
+            first = next((i for i in waiting[:SIZE * 2] if i["family"] not in recent), waiting[0])
+            _take(waiting, lesson, [first])
+        family = lesson[0]["family"]
+        near = waiting[:window]
+        _take(waiting, lesson, [i for i in near if i["family"] == family])
+        _take(waiting, lesson, list(near))
+        _take(waiting, lesson, list(waiting))
+        while len(lesson) < SIZE:
+            _swap_in(lesson, waiting, lessons)
+        lessons.append(lesson)
+    out = []
+    for lesson in lessons:
+        theme = _theme(lesson)
+        rng.shuffle(lesson)
+        out.append({"family": theme, "ids": [x["id"] for x in lesson]})
+    return out
+
+
+def _swap_in(lesson, waiting, lessons):
+    """Cụm mượn còn lại không vào được bài này: đổi với một cụm tự chọn ở bài đã xếp, gần cuối nhất."""
+    for item in list(waiting):
+        for done in reversed(lessons):
+            for k, other in enumerate(done):
+                if other["qq"] is None and fits([x for x in done if x is not other], item) and fits(lesson, other):
+                    done[k] = item
+                    lesson.append(other)
+                    waiting.remove(item)
+                    return
+    raise ValueError("không xếp được cụm còn lại mà vẫn giữ luật")
+
+
 def _ranks(values):
     order = sorted(range(len(values)), key=values.__getitem__)
     ranks = [0.0] * len(values)

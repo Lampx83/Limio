@@ -1,4 +1,4 @@
-"""Gom bài theo luật (pack.py) rồi nhờ Qwen đặt tên tiếng Anh cho từng bài → syllabus.json. Chạy trên server 232:
+"""Gom bài dễ trước khó sau theo luật (pack.py, ease.json) rồi nhờ Qwen đặt tên tiếng Anh cho từng bài → syllabus.json. Chạy trên server 232:
 
     python3 title.py
 
@@ -16,20 +16,20 @@ if "QWEN_BASE" not in os.environ:
     ip = subprocess.run(["docker", "inspect", "vllm-qwen35", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}"],
                         capture_output=True, text=True, check=True).stdout.split()[0]
     os.environ["QWEN_BASE"] = f"http://{ip}:8000/v1"
+from ease_rules import graded  # noqa: E402
 from families import FAMILIES  # noqa: E402
-from pack import metrics, pack  # noqa: E402
+from pack import metrics, pack_easy  # noqa: E402
 from qwenlib import ask_json  # noqa: E402
-from title_rules import overused, title_case, title_ok  # noqa: E402
+from title_rules import apply_fixes, overused, title_case, title_ok  # noqa: E402
 
 SEED = 20261205
+WINDOW = 90  # mỗi bài gom cụm cùng tình huống trong 90 cụm dễ kế tiếp
 
 
 def main():
-    items = json.loads((HERE / "pool.json").read_text())
-    labels = json.loads((HERE / "labels.json").read_text())
-    for i in items:
-        i.update(labels[i["id"]])
-    lessons = pack(items, seed=SEED)
+    load = lambda name: json.loads((HERE / name).read_text())
+    items = graded(load("pool.json"), load("labels.json"), load("ease.json"))
+    lessons = pack_easy(items, seed=SEED, window=WINDOW)
     banned = json.loads((HERE / "banned_titles.json").read_text())
     by = {i["id"]: i for i in items}
     path = HERE / "titles.json"
@@ -69,6 +69,7 @@ def main():
         sys.exit(f"Traceback: còn bài chưa có tên đạt: {missing}")
     out = [{"n": n, "title": title_case(titles[",".join(l["ids"])]), "family": l["family"],
             "idioms": [{k: by[i][k] for k in ("id", "i", "m", "qq", "level")} for i in l["ids"]]} for n, l in enumerate(lessons, 1)]
+    out = apply_fixes(out, load("title_fixes.json"))
     report = metrics(lessons, items)
     (HERE / "syllabus.json").write_text(json.dumps({"seed": SEED, "metrics": report, "lessons": out}, ensure_ascii=False, indent=1))
     print("xong:", report)

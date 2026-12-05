@@ -58,3 +58,15 @@ def title_ok(title, used, banned=(), idioms=()):
         if core and theirs and len(set(core) & theirs) / len(set(core) | theirs) >= 0.5:
             return False
     return True
+
+
+def apply_fixes(lessons, fixes):
+    """Tên đã soát tay (title_fixes.json, khoá là số bài) thay cho tên Qwen viết gượng; trùng tên hay lạc số bài thì dừng."""
+    unknown = set(fixes) - {str(l["n"]) for l in lessons}
+    if unknown:
+        raise ValueError(f"không có bài số {', '.join(sorted(unknown))}")
+    out = [{**l, "title": fixes.get(str(l["n"]), l["title"])} for l in lessons]
+    twice = [t for t, n in Counter(l["title"].lower() for l in out).items() if n > 1]
+    if twice:
+        raise ValueError("tên bài bị trùng: " + ", ".join(l["title"] for l in out if l["title"].lower() in twice))
+    return out
