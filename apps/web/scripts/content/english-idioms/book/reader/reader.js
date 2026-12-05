@@ -140,6 +140,8 @@
   }
   function field(tag, key, spot) {
     const node = el(tag, { className: "pen", value: inked(key), spellcheck: false, autocomplete: "off" });
+    node.dataset.key = key;
+    node.addEventListener("input", () => delete node.dataset.mark);
     node.setAttribute("aria-label", (spot?.lines ?? 1) > 1 ? "Write your sentence" : "Write your answer");
     if ((spot?.lines ?? 1) > 1) node.placeholder = "Write here…";
     return node;
@@ -288,13 +290,58 @@
         event.stopPropagation();
         if (dragged) return event.preventDefault();
         if (spot.link) return;
-        if (spot.quiz) openQuiz();
+        if (spot.quiz) openQuiz(spot.quiz);
         else if (spot.art) playOnPage(n, spot);
         else openFilm(spot.video);
       });
       sides[side].append(node);
     }
     for (const spot of BOOK.pages[n - 1].write ?? []) sides[side].append(pen(spot));
+    if (gradableOn(n).length) {
+      const check = pill("Check my answers", "check-answers", () => checkPage(n, sides[side]));
+      sides[side].append(check);
+    }
+    if (BOOK.review === n && mistakes().length) sides[side].append(pill(`Practise my mistakes (${mistakes().length})`, "practise-missed", () => openQuiz("mistakes")));
+  }
+
+  /* ───── làm bài ngay trên trang, gom câu sai ───── */
+  const WRONG = "idioms-wrong";
+  const setOf = (code) => (BOOK.sets ? BOOK.sets[code] : BOOK);
+  const gradableOn = (n) => (BOOK.pages[n - 1].write ?? []).map((spot) => ({ key: spot.key, ...core.gradable(spot.key) })).filter((item) => item.kind && setOf(item.set)?.quiz);
+  /** Mã câu trong sổ: «601.q3». Mã cũ không còn khớp câu nào thì bỏ qua. */
+  const asItem = (id) => core.gradable(`l${id}`);
+  const exists = (id) => {
+    const item = asItem(id);
+    return Boolean(item && setOf(item.set)?.quiz?.[{ q: "situations", t: "judgements", f: "fills" }[item.kind]]?.[item.i]);
+  };
+  const mistakes = () => {
+    try { return JSON.parse(store.get(WRONG) ?? "[]").filter(exists); } catch { return []; }
+  };
+  const remember = (id, right) => store.set(WRONG, JSON.stringify(core.tally(mistakes(), id, right)));
+  function pill(text, name, act) {
+    const node = el("button", { className: name, textContent: text });
+    node.addEventListener("pointerdown", (event) => event.stopPropagation());
+    node.addEventListener("click", (event) => { event.stopPropagation(); act(); });
+    return node;
+  }
+  /** Chấm những ô đã viết trên trang; ô còn trống thì để yên. */
+  function checkPage(n, host) {
+    const done = gradableOn(n).map((item) => ({ item, typed: inked(item.key).trim() })).filter((row) => row.typed);
+    if (!done.length) return openSheet("Your answers", el("div", { className: "card" }, el("p", { textContent: "Write your answers on the lines first, then check them here." })));
+    const wrong = [];
+    for (const { item, typed } of done) {
+      const result = core.grade(setOf(item.set), item, typed);
+      remember(`${item.set}.${item.kind}${item.i + 1}`, result.right);
+      for (const node of host.querySelectorAll(`.pen[data-key="${item.key}"]`)) node.dataset.mark = result.right ? "right" : "wrong";
+      if (!result.right) wrong.push(result);
+    }
+    const list = el("ul", { className: "missed" }, ...wrong.map((r) => el("li", {}, el("span", { textContent: r.prompt }), el("b", { textContent: r.answer }))));
+    const card = el("div", { className: "card" },
+      el("h3", { textContent: wrong.length ? "Have another look" : "All correct" }),
+      el("p", { className: "score", textContent: `${done.length - wrong.length} / ${done.length}` }));
+    if (wrong.length) card.append(list, el("p", { className: "note", textContent: "The ones you missed are kept. Practise them again at the end of the book, or now." }));
+    if (mistakes().length) card.append(el("div", { className: "actions" }, pill(`Practise my mistakes (${mistakes().length})`, "tool primary", () => openQuiz("mistakes"))));
+    openSheet("Your answers", card);
   }
 
   /* ───── tờ giấy đang lật ───── */
@@ -610,7 +657,7 @@
     const article = page$.querySelector("article") ?? page$.appendChild(el("article"));
     for (const node of article.querySelectorAll("[data-video], [data-quiz]")) {
       const { video, onpage } = node.dataset;
-      node.addEventListener("click", () => (onpage !== undefined ? playInText(node) : video ? openFilm(video) : openQuiz()));
+      node.addEventListener("click", () => (onpage !== undefined ? playInText(node) : video ? openFilm(video) : openQuiz(node.dataset.quiz)));
       node.append(action(video ? "Play" : "Start quiz", PLAY));
     }
     for (const node of article.querySelectorAll("[data-link]:not(a)")) {
@@ -635,10 +682,12 @@
       link.addEventListener("click", () => go(core.spreadOf(list, target)));
       item.append(link);
     }
+    if (gradableOn(n).length) article.append(pill("Check my answers", "go", () => checkPage(n, article)));
+    if (BOOK.review === n && mistakes().length) article.append(pill(`Practise my mistakes (${mistakes().length})`, "go", () => openQuiz("mistakes")));
     const match = article.querySelector(".match");
     if (match) {
       const start = action("Match them on screen");
-      start.addEventListener("click", openQuiz);
+      start.addEventListener("click", () => openQuiz());
       match.after(start);
     }
     if (n < total) {
@@ -722,29 +771,54 @@
   });
 
   /* ───── quiz trong sách: chấm tại chỗ, không đụng tiến độ trên web ───── */
-  const idioms = BOOK.idioms;
+  let idioms = BOOK.idioms;
   const meaningOf = (i) => `${idioms[i].name}: ${idioms[i].meaning}`;
   const button = (text, className = "tool") => el("button", { className, textContent: text });
 
-  function openQuiz() {
-    const quiz = BOOK.quiz;
-    const steps = [matchStep, ...quiz.situations.map((s) => (n) => choiceStep("Which idiom fits best?", s.answer, n, el("p", { textContent: s.text })))];
-    steps.push(...quiz.judgements.map((j) => (n) => judgeStep(j, n)));
-    steps.push(...quiz.fills.map((f) => (n) => fillStep(f, n)));
-    let at = 0, score = 0;
+  /** `id`: mã bộ câu hỏi ghi trên nút của trang; không có thì (sách nhiều bài) lấy bài đang đọc; "mistakes" là sổ câu sai. */
+  function openQuiz(id) {
+    const reader = reading ? shown : list[index].left ?? list[index].right;
+    const again = id === "mistakes";
+    const key = again || !BOOK.sets ? null : BOOK.sets[id] ? String(id) : core.setFor(BOOK.sets, reader);
+    let set = key ? BOOK.sets[key] : BOOK;
+    const heading = again ? "Your mistakes" : set.title ?? "Practice quiz";
+    const tag = key ?? Object.keys(BOOK.sets ?? {})[0] ?? "0";
+    /** Một bước: `record` là mã câu trong sổ câu sai (bước nối cặp không ghi). */
+    const step = (code, kind, i) => ({
+      record: `${code}.${kind}${i + 1}`,
+      make: (n) => {
+        set = setOf(code) ?? BOOK;
+        idioms = set.idioms;
+        const { quiz } = set;
+        if (kind === "q") return choiceStep("Which idiom fits best?", quiz.situations[i].answer, n, el("p", { textContent: quiz.situations[i].text }));
+        return kind === "t" ? judgeStep(quiz.judgements[i], n) : fillStep(quiz.fills[i], n);
+      },
+    });
+    const whole = () => {
+      idioms = set.idioms;
+      return [{ record: null, make: matchStep },
+        ...["q", "t", "f"].flatMap((kind) => set.quiz[{ q: "situations", t: "judgements", f: "fills" }[kind]].map((_, i) => step(tag, kind, i)))];
+    };
+    const steps = again ? mistakes().map((m) => asItem(m)).map((item) => step(item.set, item.kind, item.i)) : whole();
+    let at = 0, score = 0, current = null;
     const show = () => {
       if (at === steps.length) {
-        const again = button("Try again", "tool primary");
-        again.addEventListener("click", openQuiz);
+        const retry = button("Try again", "tool primary");
+        retry.addEventListener("click", () => openQuiz(again ? "mistakes" : key));
+        const left = mistakes().length;
+        const actions = el("div", { className: "actions" });
+        if (!again || left) actions.append(retry);
+        if (!again && left) actions.append(pill(`Practise my mistakes (${left})`, "tool", () => openQuiz("mistakes")));
         const card = el("div", { className: "card" },
           el("h3", { textContent: score === steps.length ? "All correct" : "Your score" }),
           el("p", { className: "score", textContent: `${score} / ${steps.length}` }),
-          el("p", { textContent: "Come back tomorrow and in a week, and try to recall each answer before you check it." }),
-          el("p", { className: "note" }, "This practice stays inside the book. To keep your results, ", el("a", { href: BOOK.quizLink, target: "_blank", rel: "noopener", textContent: "take the quiz on limio.vn" }), "."),
-          el("div", { className: "actions" }, again));
-        return openSheet("Practice quiz", card);
+          el("p", { textContent: "Come back tomorrow and in a week, and try to recall each answer before you check it." }));
+        if (set.quizLink) card.append(el("p", { className: "note" }, "This practice stays inside the book. To keep your results, ", el("a", { href: set.quizLink, target: "_blank", rel: "noopener", textContent: "take the quiz on limio.vn" }), "."));
+        card.append(actions);
+        return openSheet(heading, card);
       }
-      openSheet("Practice quiz", steps[at](at + 1));
+      current = steps[at].record;
+      openSheet(heading, steps[at].make(at + 1));
     };
     function shell(title, number, ...content) {
       const verdict = el("p", { className: "verdict" });
@@ -754,8 +828,10 @@
       next.addEventListener("click", () => { at++; show(); });
       const actions = el("div", { className: "actions" }, next);
       const card = el("div", { className: "card" }, el("p", { className: "step", textContent: `Question ${number} of ${steps.length}` }), el("h3", { textContent: title }), ...content, verdict, actions);
+      const record = current;
       const answered = (right, explanation) => {
         if (right) score++;
+        if (record) remember(record, right);
         verdict.replaceChildren(el("b", { className: right ? "right" : "wrong", textContent: right ? "Correct. " : "Not quite. " }), explanation);
         next.disabled = false;
         next.focus();
@@ -830,7 +906,7 @@
           const bow = (x2 - x1) * 0.55;
           const path = document.createElementNS(wires.namespaceURI, "path");
           path.setAttribute("d", `M${x1} ${y1}C${x1 + bow} ${y1} ${x2 - bow} ${y2} ${x2} ${y2}`);
-          if (checked) path.setAttribute("class", BOOK.guess[j].idiom === i ? "right" : "wrong");
+          if (checked) path.setAttribute("class", set.guess[j].idiom === i ? "right" : "wrong");
           wires.append(path);
         }
         [...left.children].forEach((o, i) => o.classList.toggle("picked", i === picked));
@@ -841,7 +917,7 @@
         option.addEventListener("click", () => { picked = i; draw(); });
         left.append(option);
       });
-      BOOK.guess.forEach((choice, j) => {
+      set.guess.forEach((choice, j) => {
         const option = button(choice.meaning, "opt");
         option.addEventListener("click", () => {
           if (picked === null) return;
@@ -857,16 +933,17 @@
         picked = null;
         draw();
         [...left.children, ...right.children].forEach((o) => (o.disabled = true));
-        const hits = [...pairs].filter(([i, j]) => BOOK.guess[j].idiom === i).length;
+        const hits = [...pairs].filter(([i, j]) => set.guess[j].idiom === i).length;
         answered(hits === idioms.length, `${hits} of ${idioms.length} pairs are right.`);
       });
       actions.prepend(check);
       new ResizeObserver(draw).observe(board);
       return card;
     }
+    if (!steps.length) return openSheet(heading, el("div", { className: "card" }, el("p", { textContent: "No mistakes to practise. Well done." })));
     show();
   }
-  $("quiz-open").addEventListener("click", openQuiz);
+  $("quiz-open").addEventListener("click", () => openQuiz());
 
   /* ───── khởi động ───── */
   function initialPage() {

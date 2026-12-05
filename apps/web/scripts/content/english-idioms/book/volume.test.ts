@@ -1,0 +1,224 @@
+// @vitest-environment node
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { bookLinkTarget } from "../../../../src/lib/bookLinks";
+import { readVolume } from "./content";
+import { renderVolume, volumeData, volumeReadingPages } from "./volume";
+
+const source = JSON.parse(readFileSync(join(__dirname, "source/book1.json"), "utf8"));
+const volume = readVolume(source);
+const qr = (code: string) => `<svg data-code="${code}"></svg>`;
+const html = renderVolume(volume, qr, () => true);
+const sections = html.split('<section class="page ').slice(1);
+const pageWith = (needle: string) => sections.findIndex((s) => s.includes(needle)) + 1;
+const reading = volumeReadingPages(volume, qr, () => true);
+const IDIOMS = volume.lessons.flatMap((l) => l.lesson.idioms.map((idiom, k) => ({ idiom, l, k, code: `ei${l.code}${"abcdef"[k]}`, picture: `assets/${l.number}-${k + 1}.webp` })));
+const codes = (s: string) => [...s.matchAll(/<svg data-code="([^"]+)"/g)].map((m) => m[1]!);
+
+describe("đọc một Book (năm bài) từ khoá", () => {
+  it("Book 1: bài mở đầu, năm bài đúng thứ tự, ba mươi thành ngữ, mỗi cụm ba ví dụ", () => {
+    expect([volume.number, volume.name]).toEqual([1, "Everyday Favourites"]);
+    expect(volume.lessons.map((l) => [l.number, l.code])).toEqual([[1, 601], [2, 602], [3, 603], [4, 604], [5, 605]]);
+    expect(volume.lessons[0]!.topic).toBe("Working Hard and Taking It Easy");
+    expect(IDIOMS).toHaveLength(30);
+    for (const { idiom } of IDIOMS) expect(idiom.examples, idiom.name).toHaveLength(3);
+    for (const l of volume.lessons) {
+      expect(l.quiz.title).toContain(`Lesson ${l.number}`);
+      expect(l.quiz.situations).toHaveLength(6);
+      expect(l.quiz.fills).toHaveLength(6);
+    }
+  });
+
+  it("câu đúng sai viết kiểu nào cũng ra đúng câu cần xét, không dính lời hỏi hay dấu nháy bọc", () => {
+    for (const l of volume.lessons) {
+      expect(l.quiz.judgements.length).toBeGreaterThanOrEqual(5);
+      for (const j of l.quiz.judgements) {
+        expect(j.text).not.toMatch(/use the idiom|Is the following|Does the sentence|^["'“‘]/);
+        expect((j.text.match(/"/g)?.length ?? 0) % 2, j.text).toBe(0);
+      }
+    }
+    expect(volume.lessons[0]!.quiz.judgements[0]!.text).toBe("Practice makes perfect, so there is no point in rehearsing your speech even once.");
+  });
+
+  it("câu tình huống không dính lời hỏi, dấu nháy lẻ hay mã HTML", () => {
+    for (const l of volume.lessons) {
+      const texts = [...l.quiz.situations, ...l.quiz.judgements].map((q) => q.text);
+      for (const t of texts) {
+        expect(t).not.toMatch(/which idiom|&[a-z]+;|^["'“‘]/i);
+        expect(t.match(/“/g)?.length ?? 0, t).toBe(t.match(/”/g)?.length ?? 0);
+        expect((t.match(/"/g)?.length ?? 0) % 2, t).toBe(0);
+      }
+    }
+  });
+
+  it("chỗ trống chen giữa thành ngữ (fall ____ in love) vẫn có đáp án", () => {
+    const fill = volume.lessons[2]!.quiz.fills.find((f) => f.stem === "fall ____ in love")!;
+    expect(fill.accept).toContain(fill.answer);
+    expect(fill.answer).toBe("deeply");
+  });
+
+  it("thiếu quiz của một bài thì báo lỗi", () => {
+    const broken = JSON.parse(JSON.stringify(source));
+    broken.quizzes = broken.quizzes.filter((q: { lesson: number }) => q.lesson !== 3);
+    expect(() => readVolume(broken)).toThrow(/quiz.*3/);
+  });
+});
+
+describe("dàn trang Book 1", () => {
+  it("số trang chia hết cho 4", () => {
+    expect(sections.length % 4).toBe(0);
+    expect(sections.length).toBeGreaterThanOrEqual(130);
+  });
+
+  it("trang nào cũng có hình (thầy 05/12)", () => {
+    expect(sections.map((s, i) => (/<img /.test(s) ? 0 : i + 1)).filter(Boolean)).toEqual([]);
+  });
+
+  it("ảnh đúng thành ngữ: tranh của cụm nằm trên trang trái, trang phải là ba ví dụ", () => {
+    for (const { idiom, code, picture } of IDIOMS) {
+      const at = pageWith(`<svg data-code="${code}"`);
+      expect(at % 2, `${idiom.name}: trang tranh nằm bên trái`).toBe(0);
+      expect(sections[at - 1], idiom.name).toContain(`src="${picture}"`);
+      expect(sections[at]!.match(/<li><svg class="bullet"/g), idiom.name).toHaveLength(3);
+      expect(sections[at]!.match(/<mark>/g)?.length ?? 0, `${idiom.name}: ví dụ nào cũng tô được thành ngữ`).toBeGreaterThanOrEqual(3);
+      expect(sections[at]).toMatch(/<img class="headpiece/);
+    }
+  });
+
+  it("trang kín chữ (đoán trước, chọn thành ngữ) đặt tranh ở góc đầu trang, không chen xuống đáy", () => {
+    const tight = sections.filter((s) => s.includes("<h2>Guess first</h2>") || s.includes("<h3>Which idiom fits best?</h3>"));
+    expect(tight).toHaveLength(10);
+    for (const s of tight) {
+      expect(s).toMatch(/<img class="corner"/);
+      expect(s).not.toMatch(/<img class="filler"/);
+      expect(s, "tranh đèn lồng nền tối, thu nhỏ thành vệt đen").not.toMatch(/<img class="corner" src="assets\/art-lantern/);
+    }
+  });
+
+  it("bảng lộ trình in trong sách không gọi mấy trang đầu là «This lesson»", () => {
+    expect(html).not.toContain(">This lesson<");
+    expect(html).toContain("These opening pages");
+  });
+
+  it("sách lật biết trang kết để bày nút luyện lại câu sai", () => {
+    expect(sections[volumeData(volume).review - 1]).toContain("The end of Book 1");
+  });
+
+  it("chưa có phim thì không có khung hay nút phim nào", () => {
+    expect(html).not.toMatch(/data-video|Watch the (story|film)|intro film/i);
+    expect(Object.keys(volumeData(volume).films)).toEqual([]);
+  });
+
+  it("trong một bài, trang ví dụ không lặp tranh nhỏ", () => {
+    for (const l of volume.lessons) {
+      const art = IDIOMS.filter((x) => x.l === l).map((x) => sections[pageWith(`<svg data-code="${x.code}"`)]!.match(/<img class="headpiece[^"]*" src="([^"]+)"/)![1]);
+      expect(new Set(art).size, `bài ${l.number}`).toBe(6);
+    }
+  });
+
+  it("thành ngữ có chuyện nguồn gốc thì thêm một trang tranh lớn và một trang chuyện", () => {
+    const told = IDIOMS.filter((x) => x.idiom.origin);
+    expect(told.map((x) => x.idiom.name)).toContain("couch potato");
+    for (const { code, idiom } of told) {
+      const at = pageWith(`<svg data-code="${code}"`);
+      expect(sections[at + 1]).toContain('class="plate"');
+      expect(sections[at + 2]).toContain("The story behind it");
+      expect(sections[at + 2]).toContain(idiom.origin!.sources[0]!.label.replace(/'/g, "’"));
+    }
+    expect(sections[pageWith(`<svg data-code="ei601c"`) + 1]).toContain("art-parade.webp");
+  });
+
+  it("trang nguồn: mỗi bài một trang sáu mã, mỗi thành ngữ đúng một link; không trang nào khác quá bốn mã", () => {
+    const first = pageWith('data-title="Where to read more"');
+    const links = sections.slice(first - 1, first + 4).map((s) => [...s.matchAll(/<a class="source" href="([^"]+)"/g)].map((m) => m[1]!));
+    expect(links.map((l) => l.length)).toEqual([6, 6, 6, 6, 6]);
+    expect(new Set(links.flat()).size).toBe(30);
+    for (const url of links.flat()) expect(url).toMatch(/^https:\/\//);
+    const crowded = sections.map((s, i) => [i + 1, s.match(/<(?:div|span) class="qr-code">/g)?.length ?? 0]).filter(([, n]) => n! > 4);
+    expect(crowded.map(([i]) => i)).toEqual([0, 1, 2, 3, 4].map((x) => first + x));
+  });
+
+  it("mọi mã QR dẫn tới một đích trong khoá; mã của từng cụm tới đúng mục của nó", () => {
+    const own = sections.flatMap(codes).filter((c) => !c.startsWith("http"));
+    for (const code of own) expect(bookLinkTarget(code), code).toMatch(/english-idioms/);
+    for (const { idiom, code, k } of IDIOMS) {
+      const slug = idiom.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      expect(bookLinkTarget(code), code).toMatch(new RegExp(`/lessons/[0-9a-f-]{36}#muc-${k + 1}-${slug}$`));
+    }
+    for (const l of volume.lessons) expect(bookLinkTarget(`ei${l.code}q`)).toMatch(/\?tab=tasks#bai-tap$/);
+  });
+
+  it("mục lục và danh mục thành ngữ chỉ đúng số trang", () => {
+    const entries = [...html.matchAll(/<li class="[^"]*"><span>([^<]+)<\/span><i><\/i><b>(\d+)<\/b><\/li>/g)].map((m) => [m[1]!, +m[2]!] as const);
+    for (const l of volume.lessons) {
+      const entry = entries.find(([t]) => t.startsWith(`Lesson ${l.number}:`));
+      expect(sections[entry![1] - 1]).toContain(`<h1>${l.topic}</h1>`);
+    }
+    const index = [...html.matchAll(/<figure class="pick"><img src="([^"]+)" alt=""><figcaption>[^<]+<b>(\d+)<\/b><\/figcaption><\/figure>/g)];
+    expect(index).toHaveLength(30);
+    for (const [, src, page] of index) expect(sections[+page! - 1]).toContain(`src="${src}"`);
+  });
+
+  it("lịch ôn in sẵn (ngày 1, 3, 7, 14, 30) cho cả năm bài, kèm mã tới thẻ ôn", () => {
+    const page = sections[pageWith('data-title="Your review plan"') - 1]!;
+    for (const day of [1, 3, 7, 14, 30]) expect(page).toContain(`<th>Day ${day}</th>`);
+    expect(page.match(/<tr><td>Lesson \d/g)).toHaveLength(5);
+    expect(codes(page)).toEqual(["eir"]);
+    expect(bookLinkTarget("eir")).toBe("/learn/english-idioms/flashcards");
+  });
+
+  it("bức tường tranh cuối sách: ba mươi tranh đánh số, xáo thứ tự, có đáp án in lộn ngược", () => {
+    const at = pageWith('data-title="Thirty pictures"');
+    const two = sections[at - 1]! + sections[at]!;
+    const pictures = [...two.matchAll(/<figure class="wall"><img src="assets\/(\d-\d)\.webp" alt=""><figcaption><b>(\d+)<\/b>/g)];
+    expect(pictures.map((p) => +p[2]!)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+    expect(new Set(pictures.map((p) => p[1])).size).toBe(30);
+    expect(pictures.slice(0, 6).map((p) => p[1]![0]).join("")).not.toBe("111111");
+    const answers = two.match(/<div class="answers">([\s\S]*?)<\/div>/)![1]!;
+    for (const [, key, n] of pictures) {
+      const [l, k] = key!.split("-").map(Number);
+      expect(answers.replace(/’/g, "'")).toContain(`${n} ${volume.lessons[l! - 1]!.lesson.idioms[k! - 1]!.name}`);
+    }
+    expect(two.match(/data-write="l600\.w\d+"/g)).toHaveLength(30);
+  });
+
+  it("chỗ viết có mã riêng, không trùng nhau giữa các bài", () => {
+    const keys = [...html.matchAll(/data-write="([^"]+)"/g)].map((m) => m[1]!);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const l of volume.lessons) expect(keys.filter((k) => k.startsWith(`l${l.code}.`)).length).toBeGreaterThanOrEqual(35);
+  });
+
+  it("quiz trong sách: mỗi bài một bộ riêng, nút trên trang gọi đúng bộ", () => {
+    const data = volumeData(volume);
+    expect(Object.keys(data.sets!)).toEqual(["601", "602", "603", "604", "605"]);
+    for (const l of volume.lessons) {
+      const set = data.sets![String(l.code)]!;
+      expect(set.quizLink).toBe(`https://limio.vn/q/ei${l.code}q`);
+      expect(set.idioms).toHaveLength(6);
+      expect(set.title).toBe(`Lesson ${l.number} practice`);
+      expect(sections[set.from - 1]).toContain(`<h1>${l.topic}</h1>`);
+      expect(html).toContain(`data-quiz="${l.code}"`);
+    }
+  });
+
+  it("tên Book đúng chỗ, không còn gọi là một bài", () => {
+    expect(sections[0]).toContain("Book 1");
+    expect(sections[0]).toContain("Everyday Favourites");
+    expect(html).toContain("The end of Book 1");
+    expect(html).not.toMatch(/The end of Lesson|lesson edition/i);
+  });
+
+  it("trong sách không chỗ nào nói đến AI (thầy 05/12)", () => {
+    const visible = (text: string) => text.replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ");
+    for (const piece of [html, reading.join(" "), JSON.stringify(volumeData(volume))]) expect(visible(piece).match(/.{0,40}\b(AI|A\.I\.|artificial intelligence|AI-generated)\b.{0,40}/g) ?? []).toEqual([]);
+  });
+
+  it("bản đọc chữ lớn: đủ số trang, bỏ đồ chỉ có trên giấy, đáp án giấu sau nút mở", () => {
+    expect(reading).toHaveLength(sections.length);
+    const all = reading.join("\n");
+    expect(all).not.toMatch(/<svg|qr-url|class="runhead"|<div class="answers">/);
+    expect(all).toContain('data-quiz="603"');
+    expect(reading.filter((p) => !p.trim())).toEqual([]);
+  });
+});

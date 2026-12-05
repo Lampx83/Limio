@@ -92,6 +92,13 @@ button:disabled { cursor: default; opacity: 0.35; }
 .hot.tile:hover, .hot.tile:focus-visible { background: rgba(231, 169, 51, 0.13); box-shadow: 0 0 0 2px var(--gold); }
 /* chỗ viết: mực xanh đen, chữ tay, nằm trên dòng kẻ của trang */
 .pen { position: absolute; z-index: 2; box-sizing: border-box; margin: 0; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; resize: none; overflow: hidden; transform-origin: 0 0; font-family: var(--hand); font-weight: 500; text-align: left; color: #1f3a6e; white-space: pre-wrap; overflow-wrap: break-word; user-select: text; -webkit-user-select: text; cursor: text; }
+.check-answers, .practise-missed { position: absolute; z-index: 3; border: 1px solid var(--gold); border-radius: 999px; background: #fffdf6; color: #14564d; font: italic 600 13px/1 var(--hand, serif); padding: 7px 12px; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
+.check-answers { left: 10%; top: 3.6%; }
+.practise-missed { left: 50%; bottom: 12%; transform: translateX(-50%); font-size: 15px; white-space: nowrap; }
+.pen[data-mark="right"] { box-shadow: 0 0 0 2px #2f7d4f; background: rgba(47, 125, 79, 0.1); }
+.pen[data-mark="wrong"] { box-shadow: 0 0 0 2px #b4462f; background: rgba(180, 70, 47, 0.1); }
+.missed { text-align: left; margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.missed span { display: block; }
 .pen::placeholder { color: rgba(31, 58, 110, 0.34); }
 textarea.pen:hover { background: rgba(231, 169, 51, 0.09); }
 textarea.pen:focus { outline: none; background: rgba(231, 169, 51, 0.11); box-shadow: 0 0 0 2px var(--gold); }
@@ -227,6 +234,17 @@ textarea.pen:focus::placeholder { color: transparent; }
 .reading .pull p { font: 400 27px/1.3 var(--display); }
 .reading .quote-word { color: var(--accent); font-style: italic; }
 .reading .still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.reading .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.reading .gallery figure, .reading .walls figure { margin: 0; }
+.reading .pick figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.reading .walls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.reading .wall figcaption { display: flex; align-items: center; gap: 8px; }
+.reading .wall figcaption u { flex: 1; min-width: 0; text-decoration: none; }
+.reading .wall input { width: 100%; }
+.reading .plan { font-size: 13px; }
+.reading .plan input { width: 100%; min-width: 0; }
+.reading .filler, .reading .corner { max-height: 130px; mix-blend-mode: multiply; }
+.reading .corner { position: static; display: block; width: auto; height: auto; margin: 0 auto; }
 .reading :is(.crest, .motto) { text-align: center; margin-bottom: 18px; }
 .reading .crest > p:last-child, .reading .motto p { font-style: italic; }
 .reading .medal { display: none; }

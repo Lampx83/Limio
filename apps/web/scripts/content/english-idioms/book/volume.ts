@@ -1,0 +1,251 @@
+/**
+ * Dàn trang một Book của khoá (bài mở đầu + năm bài, ba mươi thành ngữ): phần đầu sách, năm chương dùng lại
+ * trang của layout.ts, rồi bức tường tranh để tự kiểm và các trang nguồn. Trang nào cũng có hình (thầy, 05/12).
+ */
+import type { Book, Volume } from "./content";
+import type { Has, Page, Qr } from "./layout";
+import {
+  box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, heardPage, idiomPages, judgementsPage, numbered,
+  openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
+  situationsPage, sourceCell, spot, studyPage, usingPage, wallpaper, whoPage,
+} from "./layout";
+
+const DAYS = [1, 3, 7, 14, 30];
+/** Mã chỗ viết của phần không thuộc bài nào. */
+const own = (volume: Volume, tail: string) => `l${600 + (volume.number - 1) * 5}.${tail}`;
+const bookName = (volume: Volume) => `Book ${volume.number}`;
+const idiomMark = (lesson: Book, k: number) => `idiom-${lesson.number}-${k + 1}`;
+
+function cover(volume: Volume): Page {
+  return {
+    cls: "teal cover",
+    folio: false,
+    art: `<div class="cover-title"><h1>English Idioms</h1><p>${bookName(volume)}: ${esc(volume.name)}</p></div>
+      <div class="cover-window"><img src="${pictureOf(volume.lessons[2]!, 1)}" alt=""></div>
+      <div class="cover-foot">${fleuron("sprig")}<p>Thirty idioms in pictures</p><span>Limio, ${bookName(volume)}</span></div>`,
+  };
+}
+
+function titlePage(volume: Volume): Page {
+  return {
+    cls: "title-page",
+    folio: false,
+    body: `<h1>English Idioms</h1><p class="sub">Learn them with Rosie’s family</p>${fleuron("sprig")}
+      ${headpiece("art-openbook.webp", "grand")}
+      <p class="what">${bookName(volume)}: ${esc(volume.name)}</p><p class="who">Limio</p>`,
+  };
+}
+
+function imprintPage(volume: Volume): Page {
+  return {
+    cls: "imprint",
+    folio: false,
+    body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
+      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>December 2026.<br>Published by Limio, limio.vn.</p>
+      <p>Where to read more about each idiom, and where the stories come from: from page ${pageOf("sources")}.</p>
+      <p>Set in Libre Caslon and Source Sans.</p></div>`,
+  };
+}
+
+function contentsPage(volume: Volume): Page {
+  const entry = (label: string, mark = label, cls = "") => `<li class="${cls}"><span>${esc(label)}</span><i></i><b>${pageOf(mark)}</b></li>`;
+  const entries = [
+    ...["Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well", "Your review plan"].map((t) => entry(t)),
+    ...volume.lessons.map((l) => entry(`Lesson ${l.number}: ${l.topic}`, `lesson-${l.number}`, "lesson")),
+    ...["Thirty pictures", "Where to read more"].map((t, i) => entry(t, t, i === 0 ? "lesson" : "")),
+  ];
+  return {
+    cls: "contents-page",
+    body: `<h2>Contents</h2>${fleuron("sprig")}
+      <ol class="contents">${entries.join("")}</ol>
+      <div class="medallions">${volume.lessons.map((l) => `<img src="${pictureOf(l, 1)}" alt="">`).join("")}</div>`,
+  };
+}
+
+/** Ba mươi thành ngữ bằng tranh, mỗi tranh ghi số trang. */
+function indexPage(volume: Volume): Page {
+  const row = (l: Book) =>
+    `<h3>Lesson ${l.number}</h3><div class="gallery">${l.lesson.idioms
+      .map((idiom, k) => `<figure class="pick"><img src="${pictureOf(l, k + 1)}" alt=""><figcaption>${idiom.name}<b>${pageOf(idiomMark(l, k))}</b></figcaption></figure>`)
+      .join("")}</div>`;
+  return { cls: "dense book-index", head: "English Idioms", body: `<h2>Thirty idioms</h2>${volume.lessons.map(row).join("")}` };
+}
+
+function guidePage(qr: Qr): Page {
+  return {
+    cls: "guide",
+    head: "English Idioms",
+    body: `<h2>This book talks to your phone</h2>${fleuron("sprig")}
+      <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching idiom or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap a square button and the matching idiom or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
+      <div class="seal">${qrBlock(qr, "ei", "The whole course", "Every lesson and quiz online.", "", "tall")}</div>
+      <ol class="steps"><li><strong>Look at the picture</strong> and guess what it is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to hear the idiom and practise it.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>`,
+  };
+}
+
+/** Lịch ôn in sẵn: người học ghi ngày học, rồi đánh dấu từng lần quay lại. */
+function planPage(volume: Volume, qr: Qr): Page {
+  const cell = (key: string) => `<td><u data-write="${own(volume, key)}"></u></td>`;
+  const rows = volume.lessons.map((l) => `<tr><td>Lesson ${l.number}</td>${cell(`p${l.number}-0`)}${DAYS.map((d) => cell(`p${l.number}-${d}`)).join("")}</tr>`);
+  return {
+    cls: "dense own-page plan-page",
+    head: "Before you begin",
+    title: "Your review plan",
+    body: `${headpiece("art-inkwell.webp", "low")}<h2>Your review plan</h2>
+      <p class="lede">Come back to each lesson 1, 3, 7, 14 and 30 days after you study it. Cover the meanings, say each idiom aloud, check, then tick the box.</p>
+      <table class="plan"><thead><tr><th>Lesson</th><th>Studied on</th>${DAYS.map((d) => `<th>Day ${d}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>
+      ${box("When a phrase will not come back", "<p>Look at its picture again, make a new sentence about your own day, and try once more tomorrow.</p>")}
+      ${qrBlock(qr, "eir", "Review cards online", "A few minutes of cards on limio.vn.", "", "foot")}`,
+  };
+}
+
+function lessonPages(book: Book, qr: Qr, has: Has): Page[] {
+  const pages = [
+    openerPage(book),
+    guessPage(book, qr),
+    ...book.lesson.idioms.flatMap((idiom, n) => idiomPages(book, idiom, n, qr, has)),
+    reviewPage(book),
+    situationsPage(book),
+    judgementsPage(book),
+    fillsPage(book, qr),
+    ...sentencePages(book),
+    recallPage(book),
+    heardPage(book),
+  ];
+  // tên mục («Practice», trang đoán trước…) lặp lại giữa các bài nên chỗ trỏ số trang phải kèm số bài
+  const local = (s?: string) => s?.replace(/⟨p:([^⟩]+)⟩/g, `⟨p:L${book.number}/$1⟩`);
+  let idiom = 0;
+  return pages.map((page, i) => {
+    const art = page.cls === "spread-art";
+    const extra = i === 0 ? [`lesson-${book.number}`] : art ? [idiomMark(book, idiom++)] : [];
+    return {
+      ...page,
+      title: i === 0 || art ? page.title : undefined,
+      marks: [...(art ? [] : (page.marks ?? []).map((m) => `L${book.number}/${m}`)), ...extra],
+      art: local(page.art),
+      body: local(page.body),
+    };
+  });
+}
+
+/** Ba mươi tranh xáo thứ tự: nhìn tranh, nhớ lại thành ngữ. Đáp án ở chân trang thứ hai. */
+function wallPages(volume: Volume): Page[] {
+  const items = volume.lessons.flatMap((l) => l.lesson.idioms.map((idiom, k) => ({ name: idiom.name, src: pictureOf(l, k + 1) })));
+  const shuffled = items.map((_, i) => items[(i * 7 + 3) % items.length]!);
+  const figure = (x: (typeof items)[number], i: number) => `<figure class="wall"><img src="${x.src}" alt=""><figcaption><b>${i + 1}</b><u data-write="${own(volume, `w${i + 1}`)}"></u></figcaption></figure>`;
+  const half = Math.ceil(shuffled.length / 2);
+  const grid = (from: number, to: number) => `<div class="walls">${shuffled.slice(from, to).map((x, i) => figure(x, from + i)).join("")}</div>`;
+  return [
+    {
+      cls: "dense own-page wall-page",
+      head: bookName(volume),
+      title: "Thirty pictures",
+      body: `<h2>Thirty pictures</h2><p class="lede">Which idiom is behind each picture? Write it before you look anything up.</p>${grid(0, half)}`,
+    },
+    {
+      cls: "dense own-page wall-page",
+      head: bookName(volume),
+      body: `<h2>Thirty pictures, continued</h2>${grid(half, shuffled.length)}<div class="answers"><p><b>Answers.</b> ${shuffled.map((x, i) => `${i + 1} ${x.name}`).join("; ")}.</p></div>`,
+    },
+  ];
+}
+
+const notesPage = (volume: Volume, n: number): Page => ({
+  cls: "dense own-page notes-page",
+  head: bookName(volume),
+  body: `${headpiece(n % 2 ? "art-basket.webp" : "art-magnifier.webp", "low")}<h2>${n % 2 ? "Words I keep" : "Idioms I want to use this week"}</h2>${ruled(12, own(volume, `n${n}`))}`,
+});
+
+function sourcePages(volume: Volume, qr: Qr): Page[] {
+  return volume.lessons.map((l, i) => ({
+    cls: "dense sources-page",
+    head: bookName(volume),
+    title: i === 0 ? "Where to read more" : undefined,
+    marks: [`L${l.number}/sources`, ...(i === 0 ? ["sources"] : [])],
+    body: `<h2>${i === 0 ? "Where to read more" : `Read more: Lesson ${l.number}`}</h2>${fleuron("sprig")}<div class="sources">${l.lesson.idioms.map((x) => sourceCell(x, qr)).join("")}</div>`,
+  }));
+}
+
+const closingPage = (volume: Volume): Page => ({
+  cls: "dense sources-page sources-end",
+  head: bookName(volume),
+  body: `<div class="the-end">${headpiece("art-slumber.webp")}<p class="end">The end of ${bookName(volume)}</p>
+    <p>The whole course continues online at limio.vn.</p></div>`,
+});
+
+function backCover(qr: Qr): Page {
+  return {
+    cls: "teal back",
+    folio: false,
+    art: `<div class="back-text"><h2>Some phrases mean more than their words.</h2>${fleuron("sprig")}
+      <p>Thirty everyday idioms in five lessons. Guess what each one means, picture it, hear it, use it, and come back to it before you forget.</p></div>
+      <div class="back-faces">${["rosie", "arthur", "biscuit"].map((f) => `<div class="arch"><img src="assets/${f}.jpg" alt=""></div>`).join("")}</div>
+      ${qrBlock(qr, "ei", "Learn with us on Limio", "limio.vn", "", "back-qr")}`,
+  };
+}
+
+/** Trang chữ nhiều thì lót hoạ tiết mờ; trang nào chưa có hình thì thêm một tranh nhỏ co theo chỗ còn trống. */
+function illustrate(pages: Page[]): Page[] {
+  return pages.map((page, i) => {
+    const wash = !page.art && /\b(practice|own-page|guess|sources-page|imprint|guide)\b/.test(page.cls ?? "");
+    const pictured = /<img /.test(`${page.art ?? ""}${page.body ?? ""}`);
+    // trang đoán trước và trang chọn thành ngữ kín tới đáy: tranh nhỏ nằm ở góc cạnh đầu đề, không chiếm dòng nào
+    const tight = /<h2>Guess first<\/h2>|<h3>Which idiom fits best\?<\/h3>/.test(page.body ?? "");
+    // tranh đèn lồng nền tối, thu nhỏ ở góc thì thành vệt đen
+    const drawn = tight && spot(i) === "art-lantern.webp" ? spot(i + 1) : spot(i);
+    const art = `<img class="${tight ? "corner" : "filler"}" src="assets/${drawn}" alt="">`;
+    return {
+      ...page,
+      cls: wash ? `${page.cls} washed` : page.cls,
+      art: wash ? wallpaper(`wash${i}`, 1.2) : page.art,
+      body: pictured ? page.body : `${page.body ?? ""}${art}`,
+    };
+  });
+}
+
+/** Bảng lộ trình lấy từ bài mở đầu trên web: trong sách, phần mở đầu không phải một «lesson». */
+const inBook = (page: Page): Page => ({ ...page, body: page.body?.replace(">This lesson<", ">These opening pages<") });
+
+function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
+  const first = volume.lessons[0]!;
+  // phần đầu sách có số trang lẻ để trang mở bài nằm bên trái và mỗi cụm trải trên hai trang đối nhau
+  const front = [
+    cover(volume),
+    frontisPage(has),
+    titlePage(volume),
+    imprintPage(volume),
+    contentsPage(volume),
+    indexPage(volume),
+    guidePage(qr),
+    whoPage(first),
+    ...familyPages(first),
+    studyPage(first, qr),
+    inBook(usingPage(first)),
+    planPage(volume, qr),
+  ];
+  const body = [...front, ...volume.lessons.flatMap((l) => lessonPages(l, qr, has)), ...wallPages(volume)];
+  const end = [...sourcePages(volume, qr), closingPage(volume), backCover(qr)];
+  const spare = (4 - ((body.length + end.length) % 4)) % 4;
+  const notes = Array.from({ length: spare }, (_, i) => notesPage(volume, i + 1));
+  return numbered(illustrate([...body, ...notes, ...end]));
+}
+
+export function renderVolume(volume: Volume, qr: Qr, has: Has = () => false): string {
+  return renderPages(pagesOf(volume, qr, has), `English Idioms, ${bookName(volume)}`);
+}
+
+export function volumeReadingPages(volume: Volume, qr: Qr, has: Has = () => false): string[] {
+  return readingOf(pagesOf(volume, qr, has));
+}
+
+/** Dữ liệu cho sách lật: chưa có phim; mỗi bài một bộ câu hỏi riêng. */
+export function volumeData(volume: Volume) {
+  const pages = pagesOf(volume, () => "", () => false);
+  const sets = volume.lessons.map((l) => {
+    const { quizLink, idioms, guess, quiz } = readerData(l);
+    const from = pages.findIndex((page) => page.marks?.includes(`lesson-${l.number}`)) + 1;
+    return [String(l.code), { title: `Lesson ${l.number} practice`, from, quizLink, idioms, guess, quiz }] as const;
+  });
+  // trang kết của sách: sách lật đặt ở đó nút luyện lại những câu đã làm sai
+  const review = pages.findIndex((page) => page.cls?.includes("sources-end")) + 1;
+  return { films: {} as Record<string, string>, review, sets: Object.fromEntries(sets) };
+}

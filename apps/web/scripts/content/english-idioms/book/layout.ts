@@ -4,7 +4,8 @@
  * đi in và cho ảnh trang của sách lật: phần tử mang data-video / data-quiz trở thành vùng bấm được.
  * Tranh: assets/art-*.webp vẽ riêng cho sách (art.py, chỉnh giấy bằng art_prep.py); hoa văn khung vẽ bằng SVG ở đây.
  */
-import type { Book, Idiom, Table } from "./content";
+import type { Book, Idiom, Table, Volume } from "./content";
+import LOOKUPS from "./lookups.json";
 import { smartText, typesetHtml } from "./typeset";
 
 export type Qr = (code: string) => string;
@@ -15,8 +16,11 @@ const FACES = ["rosie", "arthur", "claire", "ben", "leo", "harper", "pike", "bis
  * câu trích chép nguyên văn từ chính câu chuyện.
  */
 /** `lookup`: trang từ điển đọc thêm (đã mở thử) cho thành ngữ chưa có chuyện nguồn gốc. */
-type Chapter = { accent: string; motif: MotifName; quote?: string; cite?: string; lookup?: { label: string; url: string } };
+type Link = { label: string; url: string };
+/** `plate`: tranh nguyên trang vẽ riêng đứng trước câu chuyện, thay cho trang trích dẫn. */
+type Chapter = { accent: string; motif: MotifName; quote?: string; cite?: string; lookup?: Link; plate?: { art: string; caption: string } };
 const CHAPTERS: Record<string, Chapter> = {
+  "couch potato": { accent: "#7a5a12", motif: "teacup", plate: { art: "parade", caption: "A spoof parade rolls by, and the couch potatoes ride along." } },
   "make an appearance": { accent: "#93292f", motif: "curtain", lookup: { label: "Wiktionary: make an appearance", url: "https://en.wiktionary.org/wiki/make_an_appearance" } },
   "spread like wildfire": { accent: "#9c440e", motif: "flame", quote: "Whose words like wildfire burnt the shining glory", cite: "William Shakespeare, The Rape of Lucrece, as quoted by World Wide Words" },
   "keep one's ears open": { accent: "#34436f", motif: "ear", lookup: { label: "Wiktionary: keep one’s ears open", url: "https://en.wiktionary.org/wiki/keep_one%27s_ears_open" } },
@@ -24,34 +28,49 @@ const CHAPTERS: Record<string, Chapter> = {
   "beat around the bush": { accent: "#3f6b3a", motif: "bush", quote: "Some bete the bussh and some the byrdes take.", cite: "Generydes, a poem of about 1440, as quoted by The Phrase Finder" },
   "spill the tea": { accent: "#86640b", motif: "teacup", quote: "the exact origins of tea as gossip are murky", cite: "Dave Wilton, Wordorigins.org, 2026" },
 };
-function chapterOf(name: string): Chapter {
-  const chapter = CHAPTERS[name];
-  if (!chapter) throw new Error(`chưa khai kiểu chương cho «${name}»`);
-  return chapter;
-}
+const ACCENTS = ["#93292f", "#9c440e", "#34436f", "#8e3a62", "#3f6b3a", "#86640b"];
+const CYCLE: MotifName[] = ["curtain", "flame", "ear", "heart", "bush", "teacup"];
+/** Thành ngữ chưa khai kiểu riêng thì lấy màu và hoạ tiết theo thứ tự của nó trong bài. */
+export const chapterOf = (name: string, n = 0): Chapter => CHAPTERS[name] ?? { accent: ACCENTS[n % 6]!, motif: CYCLE[n % 6]! };
+const lookupOf = (name: string): Link | undefined => CHAPTERS[name]?.lookup ?? (LOOKUPS as Record<string, Link>)[name];
+/** Tranh nhỏ của sách (art_prep.py), chia đều cho các trang để trong một bài không lặp. */
+const SPOTS = ["openbook", "lantern", "watch", "road", "inkwell", "slumber", "taildog", "tailapple", "tailcheese", "tailcookie", "tailpotato", "basket", "magnifier"];
+export const spot = (i: number) => `art-${SPOTS[i % SPOTS.length]}.webp`;
 /** Tranh vẽ riêng nào đã có trong thư mục ảnh. */
 export type Has = (art: string) => boolean;
 const LETTERS = "ABCDEF";
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const joined = (s: string) => s.replace(/\s+·\s+/g, ", ");
 
-/** Dạng chia của các động từ mở đầu thành ngữ trong sách. */
-const FORMS: Record<string, string> = {
-  make: "make|makes|made|making",
-  spread: "spread|spreads|spreading",
-  keep: "keep|keeps|kept|keeping",
-  lend: "lend|lends|lent|lending",
-  beat: "beat|beats|beaten|beating",
-  spill: "spill|spills|spilled|spilt|spilling",
+/** Dạng bất quy tắc của những động từ có trong thành ngữ của sách. */
+const IRREGULAR: Record<string, string> = {
+  make: "made", spread: "spread", keep: "kept", lend: "lent", beat: "beaten", spill: "spilt", lose: "lost", break: "broke|broken", fall: "fell|fallen",
+  get: "got|gotten", take: "took|taken", hit: "hit", go: "went|gone|goes", cry: "cries|cried", sleep: "slept", learn: "learnt", see: "saw|seen",
 };
-/** Tô đậm thành ngữ trong câu, nhận cả đại từ thay cho one's, động từ đã chia, tân ngữ chen sau động từ và dạng số nhiều. */
+function formsOf(word: string): string {
+  const stem = word.endsWith("e") ? word.slice(0, -1) : word;
+  const regular = [word, `${word}s`, `${word}es`, `${word}ed`, `${word}d`, `${stem}ing`, `${word}${word.slice(-1)}ing`, `${word}${word.slice(-1)}ed`];
+  return [...(IRREGULAR[word]?.split("|") ?? []), ...regular].sort((a, b) => b.length - a.length).join("|");
+}
+const OWNER = "(?:my|your|his|her|its|our|their|one's|someone's|somebody's|\\w+'s)";
+/**
+ * Tô đậm thành ngữ trong câu: nhận đại từ thay cho one's / someone's, động từ đã chia, tân ngữ chen sau động từ
+ * (learned the poem by heart), «you can't judge…» cho «don't judge…» và dạng số nhiều.
+ */
 export function markIdiom(sentence: string, name: string): string {
-  const words = name.split(" ").map((w, i) => {
-    if (w === "one's") return "(?:my|your|his|her|its|our|their|one's|\\w+'s)";
-    return i === 0 && FORMS[w] ? `(?:${FORMS[w]})(?:\\s+(?:me|you|him|her|us|them))?` : w;
+  const all = name.split(" ");
+  const negated = all[0] === "don't";
+  const rest = negated ? all.slice(1) : all;
+  const words = rest.map((w, i) => {
+    if (w === "one's" || w === "someone's" || w === "your") return OWNER;
+    if (w === "it" && i === rest.length - 1) return "(?:it|(?:this|that|the)\\s+\\w+)";
+    return `(?:${formsOf(w)})`;
   });
-  return sentence.replace(new RegExp(`\\b${words.join("\\s+")}(?:es|s)?\\b`, "gi"), "<mark>$&</mark>");
+  const pattern = (gap: string) =>
+    new RegExp(`\\b${negated ? "(?:(?:don't|do not)\\s+)?" : ""}${words[0]}${gap}${words.length > 1 ? `\\s+${words.slice(1).join("\\s+")}` : ""}(?:es|s)?\\b`, "gi");
+  const tight = pattern("(?:\\s+(?:me|you|him|her|us|them))?");
+  return sentence.replace(tight.test(sentence) ? new RegExp(tight.source, "gi") : pattern("(?:\\s+[\\w']+){0,4}?"), "<mark>$&</mark>");
 }
 
 const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>`;
@@ -59,7 +78,7 @@ const OPEN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v
 
 /** Một chỗ, hai bản (thầy, 05/12): bản in là mã QR; bản đọc online thay bằng nút vuông cùng cỡ để bấm ngay trên trang.
  * Riêng ô mở đường dẫn (lớp `scan`) giữ mã QR cả ở bản online, nút Open nằm bên dưới. */
-function qrBlock(qr: Qr, code: string, title: string, line: string, hot: string, extra = "") {
+export function qrBlock(qr: Qr, code: string, title: string, line: string, hot: string, extra = "") {
   const [label, icon] = hot.startsWith("data-quiz") ? ["Quiz", PLAY_ICON] : hot ? ["Play", PLAY_ICON] : ["Open", OPEN_ICON];
   const target = hot || `data-link="https://limio.vn/q/${code}"`;
   return `<div class="qr ${extra}${hot ? "" : " scan"}" ${target}><div class="qr-code">${qr(code)}<span class="qr-play">${icon}<b>${label}</b></span></div><div class="qr-text"><strong>${title}</strong><span>${line}</span><span class="qr-url">limio.vn/q/${code}</span></div></div>`;
@@ -71,7 +90,7 @@ function table(t: Table, cls = "") {
     .join("")}</tbody></table>`;
 }
 
-const box = (label: string, inner: string, cls = "") => `<aside class="box ${cls}"><h4>${label}</h4><div>${inner}</div></aside>`;
+export const box = (label: string, inner: string, cls = "") => `<aside class="box ${cls}"><h4>${label}</h4><div>${inner}</div></aside>`;
 
 /** Sáu hoạ tiết nét của bài (màn sân khấu, ngọn lửa, cái tai, trái tim, bụi cây, tách trà), tâm ở gốc toạ độ, cỡ chừng 22 × 22. */
 const MOTIFS = {
@@ -85,10 +104,10 @@ const MOTIFS = {
 type MotifName = keyof typeof MOTIFS;
 type Motif = MotifName | "sprig";
 /** Cành lá nhỏ cho các phần không thuộc thành ngữ nào. */
-const SPRIG = `<path d="M0 9V-4M0-4C-3-5-4-8-3-11 0-10 1-7 0-4ZM0 1C-4 2-8 0-9-4-5-5-1-3 0 1ZM0 1C4 2 8 0 9-4 5-5 1-3 0 1Z"/><circle class="f" cx="0" cy="10.5" r="1.4"/>`;
+export const SPRIG = `<path d="M0 9V-4M0-4C-3-5-4-8-3-11 0-10 1-7 0-4ZM0 1C-4 2-8 0-9-4-5-5-1-3 0 1ZM0 1C4 2 8 0 9-4 5-5 1-3 0 1Z"/><circle class="f" cx="0" cy="10.5" r="1.4"/>`;
 
 /** Giấy bọc hoạ tiết của bài, làm nền trang tranh phim và trang trích dẫn. */
-function wallpaper(id: string, scale: number) {
+export function wallpaper(id: string, scale: number) {
   const at = (x: number, y: number, r: number, shape: string) => `<g transform="translate(${x} ${y}) rotate(${r})">${shape}</g>`;
   return `<svg class="wallpaper" width="100%" height="100%"><defs><pattern id="${id}" width="96" height="64" patternUnits="userSpaceOnUse" patternTransform="scale(${scale})">${
     at(16, 16, -12, MOTIFS.curtain) + at(48, 16, 8, MOTIFS.flame) + at(80, 16, -8, MOTIFS.ear) + at(16, 48, 6, MOTIFS.heart) + at(48, 48, -10, MOTIFS.bush) + at(80, 48, 12, MOTIFS.teacup)
@@ -96,7 +115,7 @@ function wallpaper(id: string, scale: number) {
 }
 
 /** Hoa văn ngắt đoạn: hai dây cuốn ôm một hoạ tiết. */
-function fleuron(motif: Motif = "sprig", cls = "") {
+export function fleuron(motif: Motif = "sprig", cls = "") {
   const vine = `<path d="M14 0C24 0 26-7 33-7c5 0 6 6 2 7-3 .6-5-2-3-4M14 0c12 0 22 6 36 5 6-.5 9-3 14-5"/><path class="f" d="M44 3.800q4-5 9-3.500-3 5-9 3.500ZM25-3.500q0-5 4.500-6.500 1 5-4.500 6.500Z"/><circle class="f" cx="68" cy="-1" r="1.300"/>`;
   return `<svg class="fleuron ${cls}" viewBox="-72 -13 144 26" aria-hidden="true">${vine}<g transform="scale(-1 1)">${vine}</g><g transform="scale(.82)">${motif === "sprig" ? SPRIG : MOTIFS[motif]}</g></svg>`;
 }
@@ -116,15 +135,15 @@ function frame(gutter: "left" | "right" | "none") {
 const rosette = `<circle r="9.5" class="disc"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path class="petal" transform="rotate(${a})" d="M0-2.200C2.400-3.800 2.200-6.800 0-8.200-2.200-6.800-2.400-3.800 0-2.200Z"/>`).join("")}<circle r="1.800" class="heart"/>`;
 const CORNERS = `<svg class="corners" width="100%" height="100%" aria-hidden="true">${[["0", "0"], ["100%", "0"], ["0", "100%"], ["100%", "100%"]].map(([x, y]) => `<svg x="${x}" y="${y}" overflow="visible">${rosette}</svg>`).join("")}</svg>`;
 /** Đầu dòng ví dụ: hoạ tiết của thành ngữ. */
-const bullet = (motif: MotifName) => `<svg class="bullet" viewBox="-13 -13 26 26" aria-hidden="true">${MOTIFS[motif]}</svg>`;
+export const bullet = (motif: MotifName) => `<svg class="bullet" viewBox="-13 -13 26 26" aria-hidden="true">${MOTIFS[motif]}</svg>`;
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
 
 /** Trang tranh: một bức vẽ đóng khung, có lề giấy và lời tranh. */
-const plate = (art: string, caption: string, motif: Motif) =>
+export const plate = (art: string, caption: string, motif: Motif) =>
   `<figure class="plate"><div><img src="assets/art-${art}.webp" alt=""></div><figcaption>${caption}</figcaption>${fleuron(motif)}</figure>`;
-const headpiece = (src: string, cls = "") => `<img class="headpiece ${cls}" src="assets/${src}" alt="">`;
+export const headpiece = (src: string, cls = "") => `<img class="headpiece ${cls}" src="assets/${src}" alt="">`;
 
-type Page = {
+export type Page = {
   cls?: string;
   art?: string;
   body?: string;
@@ -141,16 +160,17 @@ type Page = {
 };
 
 /** Chỗ trỏ tới số trang: điền sau khi đã biết thứ tự trang. */
-const pageOf = (mark: string) => `⟨p:${mark}⟩`;
+export const pageOf = (mark: string) => `⟨p:${mark}⟩`;
 /** Mã của bài: 501 là Bài 1 của đề cương sáu thành ngữ; phim, mã QR và chữ người học gõ đều theo mã này. */
-const codeOf = (book: Book) => 500 + book.number;
+const codeOf = (book: Book) => book.code;
 const filmOf = (book: Book, n: number) => `bai${codeOf(book)}${"abcdef"[n]}`;
-const linkOf = (book: Book, tail = "") => `ei${codeOf(book)}${tail}`;
-const keyOf = (book: Book, key: string) => `l${codeOf(book)}.${key}`;
+export const linkOf = (book: Book, tail = "") => `ei${codeOf(book)}${tail}`;
+export const keyOf = (book: Book, key: string) => `l${codeOf(book)}.${key}`;
 const lessonName = (book: Book) => `Lesson ${book.number}`;
 const pictures = (book: Book) => book.lesson.idioms.map((_, n) => n + 1);
+export const pictureOf = (book: Book, n: number) => `assets/${book.pictures}${n}.webp`;
 /** Dòng kẻ: bản in viết tay; bản điện tử, sách lật đặt ô gõ đúng vào chỗ có data-write (thầy, 05/12). */
-const ruled = (n: number, key: string) => `<div class="ruled" data-write="${key}">${"<i></i>".repeat(n)}</div>`;
+export const ruled = (n: number, key: string) => `<div class="ruled" data-write="${key}">${"<i></i>".repeat(n)}</div>`;
 
 function cover(book: Book): Page {
   return {
@@ -172,15 +192,18 @@ function titlePage(book: Book): Page {
   };
 }
 
-function frontisPage(has: Has): Page {
+export function frontisPage(has: Has): Page {
   if (has("frontis")) return { folio: false, frame: false, art: plate("frontis", "Grandpa Arthur reads to Rosie under the old apple tree.", "sprig") };
   return { folio: false, cls: "frontis", art: `<figure class="oval"><img src="assets/4.webp" alt=""></figure><p class="oval-caption">Someone who listens, and someone with news to tell.</p>${fleuron("sprig")}` };
 }
 
 /** Trang trước câu chuyện: huy hiệu lớn và một câu trích chép từ chính câu chuyện. */
-function storyOpener(idiom: Idiom, n: number): Page {
-  const { accent, quote, cite, motif } = chapterOf(idiom.name);
-  if (!quote || !cite) throw new Error(`chưa chọn câu trích cho «${idiom.name}»`);
+function storyOpener(idiom: Idiom, n: number, has: Has, fallback: number): Page {
+  const { accent, quote, cite, motif, plate: drawn } = chapterOf(idiom.name, n);
+  if (drawn && has(drawn.art)) return { folio: false, frame: false, accent, art: plate(drawn.art, drawn.caption, motif) };
+  if (!quote || !cite) {
+    return { folio: false, frame: false, accent, art: `<figure class="plate"><div><img src="assets/${spot(fallback)}" alt=""></div><figcaption>The story behind «${idiom.name}»</figcaption>${fleuron(motif)}</figure>` };
+  }
   return {
     cls: "story-plate quote-plate",
     folio: false,
@@ -214,7 +237,7 @@ function contentsPage(book: Book): Page {
     cls: "contents-page",
     body: `<h2>Contents</h2>${fleuron("sprig")}
       <ol class="contents">${entries.join("")}</ol>
-      <div class="medallions">${pictures(book).map((n) => `<img src="assets/${n}.webp" alt="">`).join("")}</div>`,
+      <div class="medallions">${pictures(book).map((n) => `<img src="${pictureOf(book, n)}" alt="">`).join("")}</div>`,
   };
 }
 
@@ -229,7 +252,7 @@ function guidePage(qr: Qr): Page {
   };
 }
 
-function whoPage({ intro }: Book): Page {
+export function whoPage({ intro }: Book): Page {
   return {
     cls: "dense who",
     head: "Before you begin",
@@ -252,7 +275,7 @@ function faces(book: Book, from: number) {
     .join("")}</div>`;
 }
 
-function familyPages(book: Book): Page[] {
+export function familyPages(book: Book): Page[] {
   const lead = book.intro.family.replace(/\s*Eight faces you meet in [^.:]*:?\s*$/, "");
   const cut = lead.indexOf(". ") + 1;
   return [
@@ -261,7 +284,7 @@ function familyPages(book: Book): Page[] {
   ];
 }
 
-function studyPage({ intro }: Book, qr: Qr): Page {
+export function studyPage({ intro }: Book, qr: Qr): Page {
   return {
     cls: "study",
     head: "Before you begin",
@@ -273,7 +296,7 @@ function studyPage({ intro }: Book, qr: Qr): Page {
   };
 }
 
-function usingPage({ intro }: Book): Page {
+export function usingPage({ intro }: Book): Page {
   return {
     cls: "using",
     head: "Before you begin",
@@ -284,18 +307,18 @@ function usingPage({ intro }: Book): Page {
   };
 }
 
-function openerPage(book: Book): Page {
+export function openerPage(book: Book): Page {
   return {
     cls: "teal opener",
     folio: false,
     title: book.topic,
     art: `<div class="opener-head"><p>${lessonName(book)}</p><h1>${esc(book.topic)}</h1></div>
-      <div class="opener-grid">${pictures(book).map((n) => `<div class="arch"><img src="assets/${n}.webp" alt=""></div>`).join("")}</div>
+      <div class="opener-grid">${pictures(book).map((n) => `<div class="arch"><img src="${pictureOf(book, n)}" alt=""></div>`).join("")}</div>
       <div class="opener-facts"><span>30 minutes</span><span>${book.lesson.idioms.length} idioms</span><span>${book.quiz.count} questions</span></div>`,
   };
 }
 
-function guessPage(book: Book, qr: Qr): Page {
+export function guessPage(book: Book, qr: Qr): Page {
   const { lesson } = book;
   const rows = lesson.idioms
     .map((idiom, i) => `<div class="match-row"><strong>${idiom.name}</strong><i></i><i></i><span><b>${LETTERS[i]}</b>${esc(lesson.guess.choices[i]!.meaning)}</span></div>`)
@@ -308,13 +331,20 @@ function guessPage(book: Book, qr: Qr): Page {
       <div class="match">${rows}</div>
       <p class="small">${lesson.guess.after}</p>
       <h3>After this lesson you can</h3><ul class="goals">${lesson.objectives.items.map((s) => `<li>${s.replace(/(six idioms):[\s\S]*$/, "$1.")}</li>`).join("")}</ul>
-      ${qrBlock(qr, linkOf(book), "Watch the intro film", "Six pictures, six phrases, no answers yet.", `data-video="intro${codeOf(book)}"`, "foot")}`,
+      ${book.films ? qrBlock(qr, linkOf(book), "Watch the intro film", "Six pictures, six phrases, no answers yet.", `data-video="intro${codeOf(book)}"`, "foot") : qrBlock(qr, linkOf(book), "Open this lesson online", "Listen to all six and practise them.", "", "foot")}`,
   };
 }
 
-function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr): Page[] {
+export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
   const film = filmOf(book, n);
-  const { accent, motif } = chapterOf(idiom.name);
+  const { accent, motif } = chapterOf(idiom.name, n);
+  const small = (book.number - 1) * 6 + n;
+  const crest = `<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p></div>`;
+  const filmed = `<figure class="still mid" data-video="${film}" data-onpage><img src="assets/phim-${film}.jpg" alt="">${CORNERS}<figcaption>Watch the story</figcaption></figure>
+        <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p></div>`;
+  // chưa có phim: tranh của cụm đứng trong khung, mã QR đưa tới đúng mục để nghe và luyện
+  const pictured = `<figure class="still mid"><img src="${pictureOf(book, n + 1)}" alt="">${CORNERS}<figcaption>Picture it</figcaption></figure>
+        <div class="motto">${fleuron(motif)}<div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Hear it and practise", "Listen, repeat, then try it online.", "")}</div></div>`;
   const head = idiom.name;
   const pages: Page[] = [
     {
@@ -325,15 +355,14 @@ function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr): Page[] {
       marks: [idiom.name],
       accent,
       // thầy 05/12: phần thiết kế ở trên, phim ở giữa trang, bỏ tranh nghĩa; bản in đặt mã QR của phim ngay dưới, bản điện tử bấm vào khung phim
-      art: `${wallpaper(`wall${n}`, 1.35)}<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p></div>
-        <figure class="still mid" data-video="${film}" data-onpage><img src="assets/phim-${film}.jpg" alt="">${CORNERS}<figcaption>Watch the story</figcaption></figure>
-        <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p></div>`,
+      art: `${wallpaper(`wall${codeOf(book)}-${n}`, 1.35)}${crest}
+        ${book.films ? filmed : pictured}`,
     },
     {
       cls: "idiom-text",
       head,
       accent,
-      body: `${headpiece(`ink-${n + 1}.webp`)}
+      body: `${headpiece(book.films ? `ink-${n + 1}.webp` : spot(small))}
         <p class="register">${esc(joined(idiom.register))}</p>
         <ul class="examples">${idiom.examples.map((e) => `<li>${bullet(motif)}${markIdiom(e, idiom.name)}</li>`).join("")}</ul>
         ${box(idiom.tip.label, idiom.tip.html)}
@@ -344,7 +373,7 @@ function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr): Page[] {
   if (!origin) return pages;
   return [
     ...pages,
-    storyOpener(idiom, n),
+    storyOpener(idiom, n, has, small + 6),
     {
       cls: `story-text${origin.paragraphs.join("").length > 560 ? " long-story" : ""}`,
       head,
@@ -356,7 +385,7 @@ function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr): Page[] {
   ];
 }
 
-function reviewPage(book: Book): Page {
+export function reviewPage(book: Book): Page {
   const { lesson } = book;
   return {
     cls: "dense review-page",
@@ -370,7 +399,7 @@ function reviewPage(book: Book): Page {
   };
 }
 
-function situationsPage(book: Book): Page {
+export function situationsPage(book: Book): Page {
   const { lesson, quiz } = book;
   return {
     cls: "dense practice",
@@ -383,7 +412,7 @@ function situationsPage(book: Book): Page {
   };
 }
 
-function judgementsPage(book: Book): Page {
+export function judgementsPage(book: Book): Page {
   const { lesson, quiz } = book;
   return {
     cls: "dense practice",
@@ -394,7 +423,7 @@ function judgementsPage(book: Book): Page {
   };
 }
 
-function fillsPage(book: Book, qr: Qr): Page {
+export function fillsPage(book: Book, qr: Qr): Page {
   const { lesson, quiz } = book;
   const s = quiz.situations.length;
   const t = quiz.judgements.length;
@@ -410,12 +439,12 @@ function fillsPage(book: Book, qr: Qr): Page {
     body: `${headpiece("art-lantern.webp")}<h3>Complete the idiom with one word</h3>
       <ol class="fills" start="${s + t + 1}">${quiz.fills.map((f, i) => `<li><b>${s + t + 1 + i}</b>${esc(f.stem).replace("____", `<u data-write="${keyOf(book, `f${i + 1}`)}"></u>`)}</li>`).join("")}</ol>
       <div class="answers"><p><b>Guess first (page ${pageOf("guess")}).</b> ${guess}.</p><p><b>Answers.</b> ${answers}.</p></div>
-      ${qrBlock(qr, linkOf(book, "q"), "Take the quiz online", `${quiz.count} questions, with answers and explanations straight away.`, `data-quiz="1"`, "foot")}`,
+      ${qrBlock(qr, linkOf(book, "q"), "Take the quiz online", `${quiz.count} questions, with answers and explanations straight away.`, `data-quiz="${book.films ? 1 : codeOf(book)}"`, "foot")}`,
   };
 }
 
 /** Câu của riêng mình, hai trang đối nhau, mỗi thành ngữ một ô ba dòng. */
-function sentencePages(book: Book): Page[] {
+export function sentencePages(book: Book): Page[] {
   const half = Math.ceil(book.lesson.idioms.length / 2);
   const list = (from: number, to: number) =>
     `<ol class="writing" start="${from + 1}">${book.lesson.idioms.slice(from, to).map((i, k) => `<li><h3><b>${NUMERALS[from + k]}</b>${i.name}</h3>${ruled(3, keyOf(book, `s${from + k + 1}`))}</li>`).join("")}</ol>`;
@@ -432,7 +461,7 @@ function sentencePages(book: Book): Page[] {
 }
 
 /** Ôn cách quãng: nhớ lại từ nghĩa, theo thứ tự xáo của phần đoán trước. */
-function recallPage(book: Book): Page {
+export function recallPage(book: Book): Page {
   const { lesson } = book;
   return {
     cls: "dense own-page recall",
@@ -444,7 +473,7 @@ function recallPage(book: Book): Page {
   };
 }
 
-function heardPage(book: Book): Page {
+export function heardPage(book: Book): Page {
   return {
     cls: "dense own-page heard",
     head: lessonName(book),
@@ -455,26 +484,23 @@ function heardPage(book: Book): Page {
   };
 }
 
+export function sourceCell(idiom: Idiom, qr: Qr) {
+  const s = idiom.origin?.sources[0] ?? lookupOf(idiom.name);
+  if (!s) throw new Error(`«${idiom.name}» chưa có link đọc thêm`);
+  return `<div class="source-cell"><h3>${idiom.name}</h3><a class="source" href="${esc(s.url)}" target="_blank" rel="noopener" data-link="${esc(s.url)}"><span class="qr-code">${qr(s.url)}<span class="qr-play">${OPEN_ICON}<b>Open</b></span></span><span class="source-text"><b>${esc(s.label)}</b></span></a></div>`;
+}
+
 /** Nguồn trải trên hai trang đối nhau (thầy, 05/12): một trang không quá bốn mã, mỗi mã một khối riêng cách xa nhau,
  * để quét bằng điện thoại không nhầm sang mã bên cạnh. Trang phải đồng thời khép cuốn sách. */
 /** Một trang sáu mã, mỗi thành ngữ đúng một link (thầy 05/12 tối); trang đối diện khép sách. */
 function sourcePages(book: Book, qr: Qr): Page[] {
-  const linkFor = (idiom: Idiom) => {
-    const link = idiom.origin?.sources[0] ?? chapterOf(idiom.name).lookup;
-    if (!link) throw new Error(`«${idiom.name}» chưa có link đọc thêm`);
-    return link;
-  };
-  const cell = (idiom: Idiom) => {
-    const s = linkFor(idiom);
-    return `<div class="source-cell"><h3>${idiom.name}</h3><a class="source" href="${esc(s.url)}" target="_blank" rel="noopener" data-link="${esc(s.url)}"><span class="qr-code">${qr(s.url)}<span class="qr-play">${OPEN_ICON}<b>Open</b></span></span><span class="source-text"><b>${esc(s.label)}</b></span></a></div>`;
-  };
   return [
     {
       cls: "dense sources-page",
       head: lessonName(book),
       title: "Where to read more",
       marks: ["Where to read more", "sources"],
-      body: `<h2>Where to read more</h2>${fleuron("sprig")}<div class="sources">${book.lesson.idioms.map(cell).join("")}</div>`,
+      body: `<h2>Where to read more</h2>${fleuron("sprig")}<div class="sources">${book.lesson.idioms.map((i) => sourceCell(i, qr)).join("")}</div>`,
     },
     {
       cls: "dense sources-page sources-end",
@@ -510,7 +536,7 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
     usingPage(book),
     openerPage(book),
     guessPage(book, qr),
-    ...book.lesson.idioms.flatMap((idiom, n) => idiomPages(book, idiom, n, qr)),
+    ...book.lesson.idioms.flatMap((idiom, n) => idiomPages(book, idiom, n, qr, has)),
     reviewPage(book),
     situationsPage(book),
     judgementsPage(book),
@@ -521,6 +547,11 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
     ...sourcePages(book, qr),
     backCover(qr),
   ];
+  return numbered(pages);
+}
+
+/** Điền số trang vào các chỗ ⟨p:tên⟩. */
+export function numbered(pages: Page[]): Page[] {
   const numbers = new Map(pages.flatMap((page, i) => [page.title, ...(page.marks ?? [])].map((mark) => [mark, i + 1] as const)));
   const filled = (s?: string) =>
     s?.replace(/⟨p:([^⟩]+)⟩/g, (_, mark: string) => {
@@ -553,7 +584,11 @@ export function readerData(book: Book) {
  * (hoa văn, mã QR, địa chỉ để gõ tay, dòng kẻ viết). Chỗ có data-video / data-quiz giữ nguyên để sách lật gắn nút.
  */
 export function readingPages(book: Book, qr: Qr, has: Has = () => false): string[] {
-  return pagesOf(book, qr, has).map((page) => {
+  return readingOf(pagesOf(book, qr, has));
+}
+
+export function readingOf(pages: Page[]): string[] {
+  return pages.map((page) => {
     const content = `${page.art ?? ""}${page.body ?? ""}`
       .replace(/<!--print-->[\s\S]*?<!--\/print-->/g, "")
       .replace(/<svg[\s\S]*?<\/svg>/g, "")
@@ -567,7 +602,10 @@ export function readingPages(book: Book, qr: Qr, has: Has = () => false): string
 }
 
 export function renderBook(book: Book, qr: Qr, has: Has = () => false): string {
-  const pages = pagesOf(book, qr, has);
+  return renderPages(pagesOf(book, qr, has), `English Idioms, Lesson ${book.number}`);
+}
+
+export function renderPages(pages: Page[], title: string): string {
   const sections = pages.map((page, i) => {
     const n = i + 1;
     const side = n % 2 ? "right" : "left";
@@ -579,7 +617,7 @@ export function renderBook(book: Book, qr: Qr, has: Has = () => false): string {
     const attrs = `${page.title ? ` data-title="${page.title}"` : ""}${page.accent ? ` style="--accent:${page.accent}"` : ""}`;
     return `<section class="page ${side} ${page.cls ?? ""}" data-page="${n}"${attrs}>${page.art ?? ""}${border}${head}${page.body ? `<div class="body">${page.body}</div>` : ""}${folio}</section>`;
   });
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>English Idioms, Lesson ${book.number}</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=block" rel="stylesheet">
 <link rel="stylesheet" href="book.css"></head><body>

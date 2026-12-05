@@ -154,9 +154,13 @@ function readLesson(lesson: Source["lessons"][number]) {
 }
 
 const unquote = (s: string) => s.trim().replace(/^["'“‘]\s*/, "").replace(/\s*["'”’]$/, "");
+const ENTITIES: Record<string, string> = { quot: '"', apos: "'", "#39": "'", lt: "<", gt: ">", amp: "&" };
+// vài câu hỏi cũ lưu nguyên mã HTML trong chữ thường: giải mã để sách không in ra «&quot;»
+const decode = (s: string) => s.replace(/&(quot|apos|#39|lt|gt|amp);/g, (_, name: string) => ENTITIES[name]!);
 
 function readQuiz(quiz: Source["quizzes"][number], idioms: Idiom[]) {
-  const of = (letter: string) => need(quiz.questions.filter((q) => new RegExp(`-${letter}\\d+$`).test(q.key)), `quiz nhóm ${letter}`);
+  const questions = quiz.questions.map((q) => ({ ...q, prompt: decode(q.prompt) }));
+  const of = (letter: string) => need(questions.filter((q) => new RegExp(`-${letter}\\d+$`).test(q.key)), `quiz nhóm ${letter}`);
   const right = (q: Question) => need(q.options.filter((o) => o.isCorrect).map((o) => o.label), `${q.key} › đáp án đúng`);
   const known = (i: number, q: Question, what: string) => {
     if (i < 0) throw new Error(`${q.key}: ${what} không phải thành ngữ của bài`);
@@ -166,11 +170,12 @@ function readQuiz(quiz: Source["quizzes"][number], idioms: Idiom[]) {
     title: quiz.title,
     count: quiz.questions.length,
     situations: of("s").map((q) => ({
-      text: need(unquote(q.prompt.replace(/^Situation:\s*/, "").replace(/\s*(—\s*)?Which idiom[^?]*\?\s*$/, "")) || null, `${q.key} › tình huống`),
+      text: need(unquote(q.prompt.replace(/^Situation:\s*/, "").replace(/\s*(—\s*)?Which idiom[^?]*\?\s*$/i, "")) || null, `${q.key} › tình huống`),
       answer: known(idioms.findIndex((x) => x.name === right(q)[0]), q, `đáp án «${right(q)[0]}»`),
     })),
     judgements: of("t").map((q) => {
-      const sentence = q.prompt.includes("\n") ? q.prompt.split("\n").slice(1).join(" ") : q.prompt.split("correctly?")[1];
+      const inline = /^Does the sentence\s+["'“‘]([\s\S]+)["'”’]\s+use the idiom/.exec(q.prompt)?.[1];
+      const sentence = inline ?? (q.prompt.includes("\n") ? q.prompt.split("\n").slice(1).join(" ") : q.prompt.split("correctly?")[1]);
       return {
         text: need(unquote(sentence ?? "") || null, `${q.key} › câu cần xét`),
         idiom: known(idioms.findIndex((x) => q.prompt.includes(x.name)), q, "câu hỏi"),
@@ -181,19 +186,43 @@ function readQuiz(quiz: Source["quizzes"][number], idioms: Idiom[]) {
       const stem = need(q.prompt.split("):")[1]?.trim() || null, `${q.key} › câu điền`);
       const words = stem.split(/\s+/);
       const blank = words.findIndex((w) => w.includes("____"));
-      const idiom = idioms
-        .map((x) => x.name.split(" "))
-        .find((name) => name.length === words.length && name.every((w, i) => i === blank || w === words[i]));
-      return { stem, answer: need(idiom?.[blank], `${q.key} › từ cần điền`), accept: right(q) };
+      const names = idioms.map((x) => x.name.split(" "));
+      const missing = names.find((name) => name.length === words.length && name.every((w, i) => i === blank || w === words[i]))?.[blank];
+      // chỗ trống là một chữ chen vào giữa thành ngữ (fall ____ in love): đáp án lấy từ lựa chọn đúng của câu
+      const inserted = names.some((name) => name.join(" ") === words.filter((_, i) => i !== blank).join(" "));
+      return { stem, answer: need(missing ?? (inserted ? right(q)[0] : null), `${q.key} › từ cần điền`), accept: right(q) };
     }),
   };
 }
 
+type Intro = ReturnType<typeof readIntro>;
+
+function readChapter(current: Source["lessons"][number], quiz: Source["quizzes"][number] | undefined, intro: Intro) {
+  const [, number, topic] = need(current.title.match(/^Lesson (\d+) · (.+)$/), `số và chủ đề trong tiêu đề «${current.title}»`);
+  const lesson = readLesson(current);
+  return { number: Number(number), topic: topic!, intro, lesson, quiz: readQuiz(need(quiz, `quiz của bài ${number}`), lesson.idioms) };
+}
+
+/** Sách mẫu một bài: tranh `assets/<n>.webp`, mỗi cụm có phim, mã 500 + số bài. */
 export function readBook(source: Source) {
   const [first, second] = source.lessons;
   const intro = readIntro(need(first, "bài mở đầu"));
-  const current = need(second, "bài học");
-  const [, number, topic] = need(current.title.match(/^Lesson (\d+) · (.+)$/), `số và chủ đề trong tiêu đề «${current.title}»`);
-  const lesson = readLesson(current);
-  return { number: Number(number), topic: topic!, intro, lesson, quiz: readQuiz(need(source.quizzes[0], "quiz"), lesson.idioms) };
+  const chapter = readChapter(need(second, "bài học"), source.quizzes[0], intro);
+  return { ...chapter, code: 500 + chapter.number, pictures: "", films: true };
+}
+
+export type Volume = ReturnType<typeof readVolume>;
+
+/**
+ * Một Book của khoá (bài mở đầu + năm bài). Mã của bài là 600 + số bài (đề cương sau khi xếp bài dễ lên trước),
+ * tranh là `assets/<bài>-<thành ngữ>.webp`; phim của đề cương này chưa có.
+ */
+export function readVolume(source: Source & { volume: { number: number; name: string }; quizzes: { lesson: number }[] }) {
+  const [first, ...rest] = source.lessons;
+  const intro = readIntro(need(first, "bài mở đầu"));
+  const lessons: Book[] = need(rest, "các bài học").map((current, i) => {
+    const chapter = readChapter(current, source.quizzes.find((q) => (q as { lesson?: number }).lesson === i + 1) as Source["quizzes"][number] | undefined, intro);
+    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: false };
+  });
+  return { ...source.volume, intro, lessons };
 }

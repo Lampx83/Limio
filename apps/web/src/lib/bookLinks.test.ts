@@ -41,6 +41,15 @@ describe("đường ngắn in trong sách (mã QR)", () => {
     expect(bookLinkTarget("ei501q")).toBe(`${COURSE}/lessons/${L35}?tab=tasks#bai-tap`);
   });
 
+  it("sách Book 1: mã của bài, của quiz, của từng cụm và của thẻ ôn", () => {
+    const L1 = "a351768c-9840-45a0-ad89-1bee461da80b";
+    expect(bookLinkTarget("ei601")).toBe(`${COURSE}/lessons/${L1}`);
+    expect(bookLinkTarget("ei601a")).toBe(at(L1, "muc-1-practice-makes-perfect"));
+    expect(bookLinkTarget("ei601f")).toBe(at(L1, "muc-6-get-a-move-on"));
+    expect(bookLinkTarget("ei605q")).toBe(`${COURSE}/lessons/8f1ef221-9f38-4a64-9389-9729fe84dd2e?tab=tasks#bai-tap`);
+    expect(bookLinkTarget("eir")).toBe(`${COURSE}/flashcards`);
+  });
+
   it("máy quét viết hoa vẫn nhận", () => {
     expect(bookLinkTarget("EI1")).toBe(COURSE);
   });
