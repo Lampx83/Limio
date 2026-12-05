@@ -1,4 +1,4 @@
-"""Ráp video tiếng Anh của một bài (4 Video nhà Rosie + video mở bài) khi cả 16 khung, clip đã soát đạt, rồi gửi sang 224
+"""Ráp video tiếng Anh của một bài (mỗi thành ngữ một Video nhà Rosie + video mở bài) khi mọi khung, clip đã soát đạt, rồi gửi sang 224
 qua hàng đợi Vidgen (05/12/2026). Chạy mãi trên 232 như dịch vụ người dùng idiom-build:
 
   python3 build.py            # vòng lặp: bài nào đủ thì ráp, tệp nào chưa gửi thì gửi
@@ -20,7 +20,9 @@ TEMPLATES = os.environ.get("TEMPLATES", os.path.expanduser("~/idiom-templates"))
 STATE = os.path.join(OUT, "..", "build.json")
 KIND, WORKER = "idiom-publish", "limio-idiom-build"
 VERSION = "v1"                                             # đổi khi đổi khuôn: bài đã gửi sẽ được ráp và gửi lại
-LESSON_TOPICS = {2: ("Numbers", "Idioms with numbers"), 3: ("Animals", "Idioms with animals")}
+# mã bài → (chữ to trên video mở bài, câu chủ đề); mã 500+n là Lesson n của đề cương 6 thành ngữ
+LESSON_TOPICS = {2: ("Numbers", "Idioms with numbers"), 3: ("Animals", "Idioms with animals"), 501: ("Gossip", "When gossip spreads fast")}
+WORDS = {4: "four", 6: "six"}
 # lời mở đầu mỗi cảnh 1 do ai nói và đọc bằng giọng nào (bốn người đầu theo Bài 1 đã duyệt)
 SPEAKERS = {ROSIE: ("rosie", "af_bella"), GRANDPA: ("arthur", "bm_george"), LEO: ("leo", "am_michael"), CLAIRE: ("claire", "bf_emma"),
             BEN: ("ben", "am_adam"), NINA: ("nina", "af_sarah"), HARPER: ("harper", "bf_emma"), JUNE: ("june", "bf_emma"),
@@ -31,8 +33,8 @@ FACE = ('Find the head of the character in this picture, including all of the ha
 
 
 def lessons():
-    """Bài 1 đã duyệt tay và đang trên khoá; ráp tự động từ Bài 2. Mã từ 500 là đề cương 6 thành ngữ: khuôn ráp chưa làm cho 6 phim."""
-    return sorted({int(k[3:6]) for k in LESSON_FILMS if int(k[3:6]) < 500} - {1})
+    """Chỉ ráp bài của đề cương 6 thành ngữ (mã từ 500): bài 4 thành ngữ đã ẩn khỏi khoá từ 05/12."""
+    return sorted({int(k[3:6]) for k in LESSON_FILMS if int(k[3:6]) >= 500})
 
 
 def films_of(lesson):
@@ -50,9 +52,10 @@ def intro_data(lesson):
         shot = film["shots"][0]; who = speaker(shot)[0]
         items.append({"idiom": film["idiom"], "image": f"phim-{n}.jpg", "avatar": f"mat-{who}.jpg", "who": who, "q": shot["en"], "qvi": "",
                       "qaudio": f"q{n}-cau.wav", "audio": f"{n}.wav", "focus": "50% 50%"})
-    return {"topic": topic, "vi": about, "intro": {"audio": "intro.wav", "en": f"{about}. Here are four idioms for you."},
-            "outro": {"audio": "outro.wav", "en": "What do they mean? Watch the four videos, then try the practice."},
-            "items": items, "count": "4 idioms", "steps": ["Guess", "Watch 4 videos", "Practise"]}
+    n = len(items)
+    return {"topic": topic, "vi": about, "intro": {"audio": "intro.wav", "en": f"{about}. Here are {WORDS[n]} idioms for you."},
+            "outro": {"audio": "outro.wav", "en": f"What do they mean? Watch the {WORDS[n]} videos, then try the practice."},
+            "items": items, "count": f"{n} idioms", "steps": ["Guess", f"Watch {n} videos", "Practise"]}
 
 
 def face_square(box, width, height):

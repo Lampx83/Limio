@@ -11,11 +11,17 @@ from lessons import LESSON_FILMS
 
 
 class WordingTest(unittest.TestCase):
-    def test_lesson_1_is_already_on_the_course(self):
-        self.assertEqual(build.lessons()[:2], [2, 3])
+    def test_only_lessons_of_the_six_idiom_syllabus_are_built(self):
+        """Bài 4 thành ngữ đã ẩn khỏi khoá từ 05/12: không ráp nữa."""
+        self.assertEqual(build.lessons(), [501])
 
-    def test_lessons_of_the_six_idiom_syllabus_wait_until_assembly_handles_them(self):
-        self.assertTrue(all(lesson < 500 for lesson in build.lessons()))
+    def test_intro_of_a_six_idiom_lesson_counts_to_six(self):
+        data = build.intro_data(501)
+        self.assertEqual(data["intro"]["en"], "When gossip spreads fast. Here are six idioms for you.")
+        self.assertEqual(data["outro"]["en"], "What do they mean? Watch the six videos, then try the practice.")
+        self.assertEqual((data["topic"], data["count"], data["steps"]), ("Gossip", "6 idioms", ["Guess", "Watch 6 videos", "Practise"]))
+        self.assertEqual([i["audio"] for i in data["items"]], [f"{n}.wav" for n in range(1, 7)])
+        self.assertEqual(data["items"][2]["idiom"], "keep one's ears open")
 
     def test_every_lesson_to_build_has_a_topic(self):
         for lesson in build.lessons():

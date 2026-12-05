@@ -25,6 +25,7 @@ import { createContentItem, updateContentItem } from "@feedbackme/core-lms";
 import { storageFor } from "../src/lib/storage";
 import { lessonImageKey, lessonTranscriptKey, lessonVideoKey } from "../src/lib/storage-keys";
 import { titlePrefixes, wordsFor } from "./content/english-idioms/auto/lesson-lang";
+import { pictureIntoPlayer } from "./content/english-idioms/video/place";
 
 type Op = { n: number; image?: string; alt?: string; caption?: string; audio?: string };
 
@@ -102,7 +103,14 @@ async function main() {
       let at = m.index + m[0].length;
       if (op.image) {
         const u = await upload(op.image, "image", "image/webp");
-        if (!html.includes(u)) add += figure(u, words.alt(op.alt ?? ""), op.caption);
+        const behind = pictureIntoPlayer(html, op.n, u); // mục đã có video: tranh chỉ dùng cho bài tập
+        if (behind) {
+          if (!html.includes(u)) {
+            edits.set(ci.id, (html = behind.html));
+            console.log(`  + mục ${op.n}: tranh cho bài tập (sau video)`);
+          }
+          at = behind.at;
+        } else if (!html.includes(u)) add += figure(u, words.alt(op.alt ?? ""), op.caption);
         else {
           // ảnh đã gắn từ lượt trước: phần còn thiếu (audio) đặt ngay dưới ảnh, như khi gắn cùng lúc
           const end = html.indexOf("</figure>", html.indexOf(u));
