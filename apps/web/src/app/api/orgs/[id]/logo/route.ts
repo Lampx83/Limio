@@ -6,17 +6,12 @@ import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 import { storageFor } from "@/lib/storage";
 import { orgLogoKey, orgLogoKeyFromFilename } from "@/lib/storage-keys";
+import { IMAGE_EXT, sniffImageMime } from "@/lib/imageSniff";
 
 export const runtime = "nodejs";
 
 const MAX_LOGO_BYTES = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
-const MIME_TO_EXT: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/gif": "gif",
-};
 
 /** Best-effort delete of a previously uploaded org logo. Xem deletePreviousAvatar. */
 async function deletePreviousLogo(prevUrl: string | null): Promise<void> {
@@ -62,12 +57,25 @@ export async function POST(
     );
   }
 
-  const ext = MIME_TO_EXT[file.type] ?? "bin";
+  // `file.type` do trình duyệt khai theo đuôi tên file, không theo nội dung.
+  // Đuôi file lưu trữ và content-type phải lấy từ byte thật, nếu không route
+  // phục vụ sẽ gắn content-type lệch với nội dung (xem `imageSniff.ts`).
+  const buf = Buffer.from(await file.arrayBuffer());
+  const mime = sniffImageMime(buf);
+  if (!mime) {
+    return NextResponse.json(
+      {
+        error: "unsupported_media_type",
+        details: { allowed: Array.from(ALLOWED_MIME), reason: "content_not_image" },
+      },
+      { status: 415 },
+    );
+  }
+  const ext = IMAGE_EXT[mime];
   const suffix = randomBytes(6).toString("hex");
   const filename = `${params.id}-${suffix}.${ext}`;
   const key = orgLogoKey(params.id, filename);
-  const buf = Buffer.from(await file.arrayBuffer());
-  await storageFor(key).put(key.key, buf, file.type);
+  await storageFor(key).put(key.key, buf, mime);
   const logoUrl = `/api/org-logos/${filename}`;
 
   const before = await prisma.organization.findUnique({

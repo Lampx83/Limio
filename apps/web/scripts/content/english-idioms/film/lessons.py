@@ -276,9 +276,9 @@ LESSON_FILMS = {
     "bai501d": dict(idiom="lend an ear", literal="Cho mượn một cái tai", vi="Chịu khó lắng nghe", en="to listen attentively to someone", hl="lend an ear",
         sense_en="To listen kindly", ask_en="An ear that you can borrow",
         shots=[
-        S(["rosie", "arthur"], None, "in a cosy cottage library with wooden shelves, the tall bearded grandfather politely hands the little girl one giant soft pink toy ear as big as a cushion, as if lending out a library book; the girl hugs it, delighted; exactly two people",
-          "the grandfather pulls a giant soft pink ear down from the shelf", ROSIE, "Grandpa, did you really just lend an ear to me?", "Ông ơi, ông cho cháu mượn tai thật đấy à?",
-          "the girl squeezes the giant soft ear and the grandfather winks"),
+        S(["rosie", "arthur"], None, "in a cosy cottage library with wooden shelves, the tall bearded grandfather politely hands the little girl one enormous pink cushion made in the exact shape of a single human ear, a curled outer rim, inner folds and a round earlobe in plain smooth pink fabric, as if lending out a library book; the girl hugs the ear-shaped cushion, delighted; exactly two people",
+          "the grandfather pulls the giant ear-shaped cushion down from the shelf", ROSIE, "Grandpa, did you really just lend an ear to me?", "Ông ơi, ông cho cháu mượn tai thật đấy à?",
+          "the girl squeezes the giant ear-shaped cushion and the grandfather winks"),
         S(["maya", "leo"], None, "on a wooden park bench under golden autumn trees, the young woman with long braids in a high bun and a purple cardigan sits looking sad, and the tall lanky young man sits down beside her, turning toward her kindly; exactly two people",
           "the young man sits down on the bench and puts his phone away", LEO, "Tell me what happened. I have lots of time to listen.", "Kể mình nghe chuyện gì đi. Mình có nhiều thời gian nghe mà.",
           "the young woman takes a breath and begins to smile"),
