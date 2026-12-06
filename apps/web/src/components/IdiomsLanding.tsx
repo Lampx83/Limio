@@ -9,13 +9,13 @@ import { IDIOMS_BOOK_SLOTS, IDIOMS_COPY, IDIOMS_SLUG, type IdiomsLang } from "@/
  * lưới nội dung, các Book, ba bước, chân trang. Màu lấy từ bìa sách (lục đậm, vàng kim, kem). Server component, không gọi DB.
  */
 const ICONS = [Palette, Film, Headphones, MessagesSquare, ListChecks, ScanLine];
-/** Sắc bìa của từng Book: nền nhạt và màu tên (khớp .sage, .blue… trong scripts/content/english-idioms/book/book.css). */
+/** Vải bìa của từng Book: nền đậm và màu chữ vàng kem (khớp .cloth1 … .cloth5 trong scripts/content/english-idioms/book/book.css). */
 const BOOK_TONES = [
-  { bg: "#d9e6dc", fg: "#0f5e57" },
-  { bg: "#dde3f1", fg: "#1b2a6b" },
-  { bg: "#f3e1c9", fg: "#7a3a22" },
-  { bg: "#f2dcdc", fg: "#7b2b3a" },
-  { bg: "#e4dcf0", fg: "#47306f" },
+  { bg: "#134a44", fg: "#f0e0b0" },
+  { bg: "#1c2a5a", fg: "#f0e0b0" },
+  { bg: "#6b3a1e", fg: "#f0e0b0" },
+  { bg: "#5a1a2b", fg: "#f0e0b0" },
+  { bg: "#3d2a63", fg: "#f0e0b0" },
 ];
 
 export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; children?: React.ReactNode }) {
@@ -76,7 +76,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               src="/brand/idioms/book1-cover.jpg"
               alt="English Idioms, Book 1: the cover: a girl and her grandfather reading a book under an apple tree"
               width={900}
-              height={1110}
+              height={1103}
               priority
               className="h-auto w-full rounded-md shadow-2xl shadow-black/50 ring-1 ring-[#dcb461]/60 lg:rotate-[2.5deg] lg:transition-transform lg:duration-500 lg:hover:rotate-0"
             />
