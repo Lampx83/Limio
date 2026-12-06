@@ -70,7 +70,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               src="/brand/idioms/book1-cover.jpg"
               alt="English Idioms, Book 1: the cover, a ring of thirty small pictures around a girl and her grandfather reading under an apple tree"
               width={900}
-              height={1103}
+              height={1110}
               priority
               className="h-auto w-full rounded-md shadow-2xl shadow-black/50 ring-1 ring-[#dcb461]/60 lg:rotate-[2.5deg] lg:transition-transform lg:duration-500 lg:hover:rotate-0"
             />
