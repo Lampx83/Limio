@@ -1,0 +1,549 @@
+{
+ "_ghi_chu": "Sinh từ docs/hoc-lieu/vietnamese-idioms/02-ung-vien-30-thanh-ngu-book1.md (06/12/2026). Giả định tạm, chờ thầy chốt. source.status chỉ là khong_ro hoặc chua_xac_minh: KHÔNG có mục đã xác minh, nên không được viết hộp nguồn gốc cho mục nào.",
+ "volume": {
+  "number": 1,
+  "name": "Nhà Bống, năm tuần trước Tết (tên làm việc)"
+ },
+ "idioms": [
+  {
+   "n": 1,
+   "lesson": 1,
+   "lesson_name": "Nồi nước dùng: chăm chỉ, kiên trì, lười biếng",
+   "idiom": "Có công mài sắt, có ngày nên kim",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Kiên trì làm việc thì cuối cùng cũng thành công",
+   "meaning_en": "Perseverance pays off (nghĩa gần, không phải câu tương đương chính thức)",
+   "literal_vi": "Chịu khó mài thanh sắt thì có ngày thành cây kim",
+   "usage_vi": "Khuyên người đang nản. «Con cứ tập viết mỗi ngày, có công mài sắt, có ngày nên kim.»",
+   "source": {
+    "status": "chua_xac_minh",
+    "note": "Truyện kể dân gian gắn với Lý Bạch (xem ghi chú 1); nguồn của câu tục ngữ: **chưa xác minh**"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bống mài một cây đinh trên đá mài trong bếp, đòi ra kim"
+  },
+  {
+   "n": 2,
+   "lesson": 1,
+   "lesson_name": "Nồi nước dùng: chăm chỉ, kiên trì, lười biếng",
+   "idiom": "Nước chảy đá mòn",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn",
+   "meaning_en": "Constant dripping wears away the stone",
+   "literal_vi": "Nước chảy mãi thì đá mòn",
+   "usage_vi": "Nói về kiên trì hoặc sức bền. «Ngày nào cũng nhắc, nước chảy đá mòn, thằng bé cũng nghe.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Giọt nước từ vòi bếp phở rơi xuống viên đá, Bống đếm giọt"
+  },
+  {
+   "n": 3,
+   "lesson": 1,
+   "lesson_name": "Nồi nước dùng: chăm chỉ, kiên trì, lười biếng",
+   "idiom": "Cái khó ló cái khôn",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Gặp khó khăn thì người ta nghĩ ra cách hay",
+   "meaning_en": "Necessity is the mother of invention (gần nghĩa)",
+   "literal_vi": "Cái khó thì ló ra cái khôn",
+   "usage_vi": "Khi ai đó xoay xở được lúc bí. «Hết ga giữa giờ cao điểm, chú Út nghĩ ra cách hầm bằng bếp than: cái khó ló cái khôn.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Chú Út chui ra từ gầm bếp, đầu «ló» lên cùng cái bóng đèn sáng"
+  },
+  {
+   "n": 4,
+   "lesson": 1,
+   "lesson_name": "Nồi nước dùng: chăm chỉ, kiên trì, lười biếng",
+   "idiom": "Học một biết mười",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều",
+   "meaning_en": "To learn one thing and grasp ten (a quick learner)",
+   "literal_vi": "Học một điều mà biết mười điều",
+   "usage_vi": "Khen người thông minh. «Cô bé học một biết mười.» Thường là lời khen, nên dùng với trẻ con, học trò",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bống thấy một cái tô mà đếm ra mười tô xếp kiểu tháp"
+  },
+  {
+   "n": 5,
+   "lesson": 1,
+   "lesson_name": "Nồi nước dùng: chăm chỉ, kiên trì, lười biếng",
+   "idiom": "Ăn không ngồi rồi",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Sống nhàn rỗi, chẳng làm việc gì có ích",
+   "meaning_en": "To lounge about and do nothing useful (nghĩa chê)",
+   "literal_vi": "Ăn mà không làm, ngồi rảnh rỗi",
+   "usage_vi": "Chê người lười. Giọng nặng, dùng với bạn bè thân hoặc tự trách mình thì nhẹ hơn",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Chú Út nằm võng giữa quán phở đông khách (cảnh vui, không ác ý)"
+  },
+  {
+   "n": 6,
+   "lesson": 1,
+   "lesson_name": "Nồi nước dùng: chăm chỉ, kiên trì, lười biếng",
+   "idiom": "Há miệng chờ sung",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Chờ may mắn rơi xuống chứ không tự cố gắng",
+   "meaning_en": "To wait for good luck to fall into one's lap",
+   "literal_vi": "Há miệng ra chờ quả sung rụng vào",
+   "usage_vi": "Chê người ỷ lại vào may rủi. «Đừng há miệng chờ sung, muốn mở quán thì phải làm.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Chú Út nằm dưới cây sung há miệng, Cốm ngồi canh, một quả sung rơi trúng Cốm"
+  },
+  {
+   "n": 7,
+   "lesson": 2,
+   "lesson_name": "Cuốn sổ bìa xanh: gia đình, biết ơn, các thế hệ",
+   "idiom": "Uống nước nhớ nguồn",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Biết ơn người, nơi đã cho mình cái mình có",
+   "meaning_en": "Remember where your blessings come from",
+   "literal_vi": "Uống nước thì nhớ nơi nước chảy ra",
+   "usage_vi": "Dùng về lòng biết ơn. **Trong Book này chỉ dùng ở bối cảnh gia đình, thầy cô**, không gắn bối cảnh chính trị lịch sử (xem phần 03)",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bống uống nước và hỏi «nguồn» ở đâu, ông dắt ra xem vòi nước, rồi ra xem hồ chứa? (chỉ gợi ý)"
+  },
+  {
+   "n": 8,
+   "lesson": 2,
+   "lesson_name": "Cuốn sổ bìa xanh: gia đình, biết ơn, các thế hệ",
+   "idiom": "Ăn cháo đá bát",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Phụ ơn, nhận ơn xong quay lưng với người giúp mình",
+   "meaning_en": "To bite the hand that feeds you",
+   "literal_vi": "Ăn cháo xong đá cái bát",
+   "usage_vi": "Chê sự vô ơn, giọng nặng. Dùng khi nói về hành vi, tránh gán cho một người thật",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Cốm ăn hết tô cháo của Bà Tám rồi hất tô; Bống ngăn lại (cảnh dạy, nhẹ)"
+  },
+  {
+   "n": 9,
+   "lesson": 2,
+   "lesson_name": "Cuốn sổ bìa xanh: gia đình, biết ơn, các thế hệ",
+   "idiom": "Tre già măng mọc",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Lớp trẻ nối tiếp lớp già",
+   "meaning_en": "The old make way for the young",
+   "literal_vi": "Tre già thì măng mọc lên",
+   "usage_vi": "Nói về sự nối tiếp thế hệ, thường mang giọng yên tâm, ấm. «Tre già măng mọc, quán phở rồi sẽ có người nối.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bụi tre cạnh hồ, măng mới chui lên cạnh gốc già, Bống chụp ảnh"
+  },
+  {
+   "n": 10,
+   "lesson": 2,
+   "lesson_name": "Cuốn sổ bìa xanh: gia đình, biết ơn, các thế hệ",
+   "idiom": "Con hơn cha là nhà có phúc",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Con giỏi hơn cha mẹ là điều may mắn cho gia đình",
+   "meaning_en": "A child who surpasses the parent is a blessing for the family",
+   "literal_vi": "Con hơn cha thì nhà có phúc",
+   "usage_vi": "Lời khen và khích lệ. Dùng nhẹ nhàng, tránh ngầm so sánh để chê cha mẹ",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bống leo lên vai bố đo chiều cao, vượt bố (hài), bố vui"
+  },
+  {
+   "n": 11,
+   "lesson": 2,
+   "lesson_name": "Cuốn sổ bìa xanh: gia đình, biết ơn, các thế hệ",
+   "idiom": "Cha mẹ sinh con, trời sinh tính",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy",
+   "meaning_en": "Parents give birth to a child, but personality is something a child is born with",
+   "literal_vi": "Cha mẹ sinh con, trời sinh ra tính nết",
+   "usage_vi": "Dùng khi nói con cái khác cha mẹ hoặc anh em khác nhau. «Anh Quân điềm đạm, chú Út lại bay nhảy: cha mẹ sinh con, trời sinh tính.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Hai quả trứng giống nhau, một nở ra con vịt, một nở ra gà (cảnh nghĩa đen biếm họa, không cần dạy sinh học)"
+  },
+  {
+   "n": 12,
+   "lesson": 2,
+   "lesson_name": "Cuốn sổ bìa xanh: gia đình, biết ơn, các thế hệ",
+   "idiom": "Gừng càng già càng cay",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo",
+   "meaning_en": "The older the ginger, the sharper its bite (experience brings strength)",
+   "literal_vi": "Củ gừng càng già càng cay",
+   "usage_vi": "Thường là lời khen người lớn tuổi còn minh mẫn, giỏi. «Ông Bách bảy mươi bốn tuổi mà trí nhớ thì gừng càng già càng cay.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Ông Bách thử củ gừng non và củ gừng già, nhăn mặt vì già cay hơn"
+  },
+  {
+   "n": 13,
+   "lesson": 3,
+   "lesson_name": "Tin đồn trong ngõ: hàng xóm, lời nói",
+   "idiom": "Bán anh em xa, mua láng giềng gần",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa",
+   "meaning_en": "A close neighbour is worth more than a distant relative",
+   "literal_vi": "Bán người thân ở xa, mua láng giềng ở gần",
+   "usage_vi": "Lời khuyên giữ tình hàng xóm. Đây là cách nói «bán, mua» ẩn dụ, không có nghĩa buôn người",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bống rao bán «anh em xa» ở chợ, mua hàng xóm về, người ta ngạc nhiên (cảnh nghĩa đen hài, phải làm nhẹ)"
+  },
+  {
+   "n": 14,
+   "lesson": 3,
+   "lesson_name": "Tin đồn trong ngõ: hàng xóm, lời nói",
+   "idiom": "Tai vách mạch rừng",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Nói chuyện kín cũng có thể bị người khác nghe thấy",
+   "meaning_en": "Walls have ears",
+   "literal_vi": "Vách có tai, mạch rừng (xem ghi chú 2)",
+   "usage_vi": "Nhắc người ta cẩn thận khi nói chuyện riêng. «Nói nhỏ thôi, tai vách mạch rừng.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "B",
+   "literal_scene_idea": "Một bức tường mọc tai (tai nhân vật, phim hoạt hình)"
+  },
+  {
+   "n": 15,
+   "lesson": 3,
+   "lesson_name": "Tin đồn trong ngõ: hàng xóm, lời nói",
+   "idiom": "Lá lành đùm lá rách",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Người có điều kiện giúp người gặp khó khăn",
+   "meaning_en": "The well-off help those in need",
+   "literal_vi": "Lá lành bọc lá rách",
+   "usage_vi": "Dùng cho tình làng nghĩa xóm. «Ngõ mình lá lành đùm lá rách, nhà nào khó thì cả xóm giúp.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Chiếc lá bàng lành bọc lại một lá bàng rách trong gió"
+  },
+  {
+   "n": 16,
+   "lesson": 3,
+   "lesson_name": "Tin đồn trong ngõ: hàng xóm, lời nói",
+   "idiom": "Nước đổ đầu vịt",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Khuyên bảo nhiều mà người nghe chẳng tiếp thu",
+   "meaning_en": "Like water off a duck's back",
+   "literal_vi": "Nước đổ lên đầu con vịt (trôi đi hết)",
+   "usage_vi": "Dùng khi nói lời khuyên vô ích. «Mẹ nhắc mãi mà nước đổ đầu vịt.» Giọng chê nhẹ hoặc đùa",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bống rót nước lên đầu con vịt nhựa, rồi lên đầu chú Út đang ngủ"
+  },
+  {
+   "n": 17,
+   "lesson": 3,
+   "lesson_name": "Tin đồn trong ngõ: hàng xóm, lời nói",
+   "idiom": "Chín người mười ý",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Ai cũng có ý kiến riêng, khó thống nhất",
+   "meaning_en": "So many people, so many opinions",
+   "literal_vi": "Chín người có mười ý kiến",
+   "usage_vi": "Dùng khi họp bàn mà không ai nhường ai. «Họp ngõ chín người mười ý, mãi chưa chọn được ngày làm.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Chín người tranh nhau bảng ý kiến, tờ giấy thứ mười tự bay ra"
+  },
+  {
+   "n": 18,
+   "lesson": 3,
+   "lesson_name": "Tin đồn trong ngõ: hàng xóm, lời nói",
+   "idiom": "Một điều nhịn, chín điều lành",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Nhường nhịn thì tránh được nhiều chuyện rắc rối",
+   "meaning_en": "Give way once and you avoid nine troubles",
+   "literal_vi": "Nhịn một điều thì chín điều (sau đó) đều tốt",
+   "usage_vi": "Khuyên hòa nhã. Lưu ý: dùng cho chuyện nhỏ giữa người ngang hàng, không dùng để khuyên người bị bắt nạt phải cam chịu (xem phần 03)",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Hai cánh cửa hẹp, hai người nhường nhau đi trước, rồi Cốm lách qua"
+  },
+  {
+   "n": 19,
+   "lesson": 4,
+   "lesson_name": "Quán phở và chuyện làm ăn: nghề, tiền, chất lượng",
+   "idiom": "Hữu xạ tự nhiên hương",
+   "type": "TgN",
+   "origin_lang": "HV",
+   "meaning_vi": "Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo",
+   "meaning_en": "Good things speak for themselves",
+   "literal_vi": "Có xạ (xạ hương) thì tự nhiên thơm",
+   "usage_vi": "Hay dùng để nói về người tài, hàng tốt. Trong Book này làm cái «va chạm» với chuyện bán hàng online",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian, câu thường được dẫn đầy đủ hơn nhưng em chưa tra nên không ghi)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Hương phở bay qua ngõ, Cốm lần theo mùi"
+  },
+  {
+   "n": 20,
+   "lesson": 4,
+   "lesson_name": "Quán phở và chuyện làm ăn: nghề, tiền, chất lượng",
+   "idiom": "Tiền nào của nấy",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Giá cao thì hàng tốt, giá rẻ thì hàng kém",
+   "meaning_en": "You get what you pay for",
+   "literal_vi": "Tiền bao nhiêu thì của bấy nhiêu",
+   "usage_vi": "Dùng khi giải thích giá. Nghĩa mang tính khuyên; không phải lúc nào cũng đúng, nên tránh dùng để bào chữa cho hàng đắt",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Hai quả cam, một quả to và một quả khô, Bống hỏi giá"
+  },
+  {
+   "n": 21,
+   "lesson": 4,
+   "lesson_name": "Quán phở và chuyện làm ăn: nghề, tiền, chất lượng",
+   "idiom": "Một nghề cho chín còn hơn chín nghề",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Thành thạo một nghề tốt hơn làm nhiều nghề dở dang",
+   "meaning_en": "Better to master one trade than dabble in nine",
+   "literal_vi": "Một nghề cho chín (thạo) hơn chín nghề (nửa vời)",
+   "usage_vi": "Lời khuyên chuyên tâm. Đối thoại với quan niệm «nhiều nghề» của giới trẻ hiện nay: làm thành chủ đề tranh luận chứ không phải chân lý duy nhất",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Chín cái nón, chín đôi giày nghề, chú Út đội hết cùng lúc"
+  },
+  {
+   "n": 22,
+   "lesson": 4,
+   "lesson_name": "Quán phở và chuyện làm ăn: nghề, tiền, chất lượng",
+   "idiom": "Đứng núi này trông núi nọ",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Không bằng lòng với cái đang có, hay muốn cái khác",
+   "meaning_en": "The grass is always greener on the other side",
+   "literal_vi": "Đứng trên núi này mà nhìn núi kia",
+   "usage_vi": "Chê (nhẹ) người hay thay đổi, không hài lòng. «Vừa nghỉ việc đã định đổi nghề, đứng núi này trông núi nọ.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bống đứng trên chiếc ghế đẩu «núi» nhìn sang cái ghế đẩu «núi nọ»"
+  },
+  {
+   "n": 23,
+   "lesson": 4,
+   "lesson_name": "Quán phở và chuyện làm ăn: nghề, tiền, chất lượng",
+   "idiom": "Tốt gỗ hơn tốt nước sơn",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Chất lượng bên trong quan trọng hơn vẻ ngoài",
+   "meaning_en": "Quality matters more than looks",
+   "literal_vi": "Gỗ tốt hơn là sơn đẹp",
+   "usage_vi": "Lời khuyên chuộng thực chất. «Biển quán mới đẹp thật, nhưng tốt gỗ hơn tốt nước sơn.»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Cái ghế sơn đỏ bóng mà gãy chân, cái ghế gỗ cũ vẫn vững"
+  },
+  {
+   "n": 24,
+   "lesson": 4,
+   "lesson_name": "Quán phở và chuyện làm ăn: nghề, tiền, chất lượng",
+   "idiom": "Bóc ngắn cắn dài",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Chi tiêu vượt khả năng, thu ít mà tiêu nhiều",
+   "meaning_en": "To spend beyond one's means",
+   "literal_vi": "Bóc phần ngắn mà phải cắn phần dài (xem ghi chú 3)",
+   "usage_vi": "Dùng về chuyện tiền bạc. Mẹ Thảo hay nhắc. Dạng chữ hay gặp là «bóc ngắn cắn dài»",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "B",
+   "literal_scene_idea": "Cây mía quá dài, một cái miệng bé: Bống khó nhằn"
+  },
+  {
+   "n": 25,
+   "lesson": 5,
+   "lesson_name": "Tết Bắc, Tết Nam: vùng miền, nếp cũ, nếp mới",
+   "idiom": "Nhập gia tùy tục",
+   "type": "TN",
+   "origin_lang": "HV",
+   "meaning_vi": "Đến nơi nào thì theo phong tục nơi ấy",
+   "meaning_en": "When in Rome, do as the Romans do",
+   "literal_vi": "Vào nhà (nơi) nào thì theo tục nhà (nơi) ấy",
+   "usage_vi": "Lời khuyên cho khách. Dạng đầy đủ hơn mà em có nghe («nhập gia tùy tục, nhập giang tùy khúc») chưa tra, nên chỉ dùng dạng ngắn",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bà Tư vào nhà bước qua ngưỡng cửa theo phong tục mới: phải bỏ nón lá"
+  },
+  {
+   "n": 26,
+   "lesson": 5,
+   "lesson_name": "Tết Bắc, Tết Nam: vùng miền, nếp cũ, nếp mới",
+   "idiom": "Ở bầu thì tròn, ở ống thì dài",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Người ta thích nghi theo hoàn cảnh sống",
+   "meaning_en": "Adapt to your surroundings",
+   "literal_vi": "Ở trong quả bầu thì tròn, ở trong ống tre thì dài",
+   "usage_vi": "Nói về thích nghi, có khi ngụ ý «đừng cố giữ nguyên». Dùng với thái độ tôn trọng",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Một con cá bống trong lọ tròn, rồi trong ống tre"
+  },
+  {
+   "n": 27,
+   "lesson": 5,
+   "lesson_name": "Tết Bắc, Tết Nam: vùng miền, nếp cũ, nếp mới",
+   "idiom": "Đi một ngày đàng, học một sàng khôn",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Đi nhiều thì học được nhiều điều",
+   "meaning_en": "Travel broadens the mind",
+   "literal_vi": "Đi một ngày đường thì học được một sàng (đầy) điều khôn",
+   "usage_vi": "Khuyến khích đi, trải nghiệm. «Đàng» là cách nói cũ của «đường»; «sàng» là cái nong, rá lớn; cần nhắc hai từ này trong bài",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bà Tư xách một cái sàng đầy «khôn» là chiếc bánh tét"
+  },
+  {
+   "n": 28,
+   "lesson": 5,
+   "lesson_name": "Tết Bắc, Tết Nam: vùng miền, nếp cũ, nếp mới",
+   "idiom": "Trăm nghe không bằng một thấy",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Tận mắt thấy còn hơn nghe kể nhiều lần",
+   "meaning_en": "Seeing is believing",
+   "literal_vi": "Nghe trăm lần không bằng thấy một lần",
+   "usage_vi": "Dùng khi mời ai đi xem. Có ý tương tự một thành ngữ chữ Hán, nguồn trực tiếp: **chưa xác minh**",
+   "source": {
+    "status": "chua_xac_minh",
+    "note": "Chưa xác minh"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bà Tám kể về Cần Thơ qua điện thoại, rồi Bống nhìn thấy bà Tư thật"
+  },
+  {
+   "n": 29,
+   "lesson": 5,
+   "lesson_name": "Tết Bắc, Tết Nam: vùng miền, nếp cũ, nếp mới",
+   "idiom": "Ếch ngồi đáy giếng",
+   "type": "TN",
+   "origin_lang": "TV",
+   "meaning_vi": "Hiểu biết hạn hẹp vì ít đi, ít thấy",
+   "meaning_en": "A frog in a well (narrow-minded)",
+   "literal_vi": "Con ếch ngồi dưới đáy giếng",
+   "usage_vi": "Chê (nhẹ) người nhìn đời hẹp. Dùng với người thân thì nên nói cười, không đả kích",
+   "source": {
+    "status": "khong_ro",
+    "note": "Hình ảnh tương ứng có trong thiên «Thu Thủy» sách *Trang Tử* và thành ngữ chữ Hán; có mục từ điển ghi thành ngữ Việt là dịch sát: **mức chắc: trung bình, xem ghi chú 4**"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Con ếch trong cái giếng nhìn lên miệng giếng thành «cả bầu trời»"
+  },
+  {
+   "n": 30,
+   "lesson": 5,
+   "lesson_name": "Tết Bắc, Tết Nam: vùng miền, nếp cũ, nếp mới",
+   "idiom": "Gần mực thì đen, gần đèn thì rạng",
+   "type": "TgN",
+   "origin_lang": "TV",
+   "meaning_vi": "Môi trường quanh mình ảnh hưởng đến con người",
+   "meaning_en": "You are shaped by the company you keep",
+   "literal_vi": "Gần mực thì dính đen, gần đèn thì sáng",
+   "usage_vi": "Lời khuyên chọn bạn, chọn nơi sống; nhắc **không** nên dùng để kỳ thị một nhóm người hay một vùng nào",
+   "source": {
+    "status": "khong_ro",
+    "note": "Không rõ (dân gian)"
+   },
+   "confidence": "A",
+   "literal_scene_idea": "Bống đứng giữa lọ mực và cây đèn; má đen một bên, sáng một bên"
+  }
+ ]
+}
