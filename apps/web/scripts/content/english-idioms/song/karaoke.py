@@ -19,6 +19,24 @@ NAVY = (10, 20, 46)
 GOLD, CORAL = (255, 214, 79), (255, 122, 107)
 CHIP = {"Monday": (255, 138, 101), "Tuesday": (255, 193, 7), "Wednesday": (102, 187, 106), "Thursday": (66, 165, 245),
         "Friday": (171, 117, 230), "Saturday": (240, 98, 146), "Chorus": (38, 198, 218)}
+IDIOM_WHITE, IDIOM_A, IDIOM_B = (150, 240, 222), (96, 236, 255), (58, 160, 255)   # thành ngữ: xanh ngọc khi chưa hát, xanh dương sáng khi đã hát
+MEANING = {  # cụm thành ngữ Book 1 có trong lời bài hát (đã đối chiếu với book1.json) → nghĩa ngắn, tiếng Anh đơn giản cho người học
+    "practice makes perfect": "you get better by doing something again and again",
+    "piece of cake": "something very easy to do",
+    "get a move on": "hurry up",
+    "easier said than done": "it sounds simple, but it is hard to do",
+    "hits the nail on the head": "says exactly the right thing",
+    "missed the point": "did not understand the main idea",
+    "break the ice": "make people feel relaxed when they first meet",
+    "none of his business": "private; he has no right to ask",
+    "wait and see": "be patient and find out later",
+    "sleep on it": "wait until tomorrow before you decide",
+    "get your hopes up": "expect something good too soon",
+    "scared to death": "very, very afraid",
+    "green with envy": "jealous of what someone else has",
+    "cry over spilled milk": "be upset about something that cannot be changed",
+}
+IDIOMS = list(MEANING)
 SCENES = {  # phần bài hát → ảnh khung phim (đã soát; không dùng khung đang sinh lại)
     "Verse 1": ["bai601a-den", "bai601e-den"], "Verse 2": ["bai602a-den", "bai602b-den"], "Verse 3": ["bai603b-den", "bai603d-T"],
     "Verse 4": ["bai604a-P", "bai604c-den"], "Verse 5": ["bai605b-den", "bai605e-den"], "Outro": ["bai604e-P", "bai603a-P"],
@@ -31,12 +49,38 @@ def font(path, size):
     return ImageFont.truetype(path, size)
 
 
+def tok(w):
+    return re.sub(r"[^a-z0-9']", "", w.lower().replace("\u2019", "'"))
+
+
+def idiom_runs(words):
+    """[(j0, j1, cụm)]: các đoạn chữ liền nhau trong dòng thuộc một thành ngữ (so theo chữ đã bỏ dấu câu, không phân biệt hoa thường)."""
+    toks, runs = [tok(w["w"]) for w in words], []
+    for phrase in IDIOMS:
+        ph = phrase.split()
+        for i in range(len(toks) - len(ph) + 1):
+            if toks[i:i + len(ph)] == ph:
+                runs.append((i, i + len(ph) - 1, phrase))
+    return runs
+
+
 def ease(u):
     u = min(1.0, max(0.0, u))
     return u * u * (3 - 2 * u)
 
 
 # ——— dòng chữ ——————————————————————————————————————————————————————————————————————————————————————————————
+def vgrad(w, h, c0, c1, mask):
+    """Ảnh RGBA tô gradient dọc c0→c1, chỉ ở chỗ mask."""
+    grad = Image.new("RGB", (1, h))
+    for yy in range(h):
+        k = yy / h
+        grad.putpixel((0, yy), tuple(int(c0[i] * (1 - k) + c1[i] * k) for i in range(3)))
+    out = grad.resize((w, h)).convert("RGBA")
+    out.putalpha(mask)
+    return out
+
+
 class Line:
     """Một dòng lời: đo chữ, vẽ sẵn lớp trắng và lớp màu (cho hiệu ứng tô chữ theo giọng hát)."""
     def __init__(self, data, max_w=1560, size=82):
@@ -57,10 +101,20 @@ class Line:
         self.w = int(x - space) + 40
         self.h = int(size * 1.55)
         pad = 20
-        mask = Image.new("L", (self.w, self.h), 0)
-        d = ImageDraw.Draw(mask)
-        for w, (x0, x1) in zip(self.words, self.pos):
+        self.runs = idiom_runs(self.words)
+        hit = {j for a, b, _ in self.runs for j in range(a, b + 1)}
+        mask = Image.new("L", (self.w, self.h), 0)          # mọi chữ (cho bóng đổ)
+        plain = Image.new("L", (self.w, self.h), 0)         # chữ thường
+        mark = Image.new("L", (self.w, self.h), 0)          # chữ thuộc thành ngữ + gạch chân
+        d, dp, dm = ImageDraw.Draw(mask), ImageDraw.Draw(plain), ImageDraw.Draw(mark)
+        for j, (w, (x0, x1)) in enumerate(zip(self.words, self.pos)):
             d.text((pad + x0, size * 0.18), w["w"], font=self.f, fill=255)
+            (dm if j in hit else dp).text((pad + x0, size * 0.18), w["w"], font=self.f, fill=255)
+        asc, _desc = self.f.getmetrics()
+        yy0 = int(size * 0.18 + asc + size * 0.10)
+        for a, b, _ in self.runs:                           # gạch chân cả cụm, kể cả khoảng trắng giữa các chữ
+            dm.rounded_rectangle((pad + self.pos[a][0], yy0, pad + self.pos[b][1], yy0 + max(5, size // 13)), 3, fill=255)
+        mask = ImageChops.lighter(mask, mark)
         shadow = Image.new("RGBA", (self.w, self.h), (0, 0, 0, 0))
         sh = Image.new("L", (self.w, self.h), 0)
         sh.paste(mask.point(lambda v: v * 0.7), (0, 5))
@@ -68,12 +122,11 @@ class Line:
         shadow_col = Image.new("RGBA", (self.w, self.h), (0, 0, 0, 255))
         shadow = Image.composite(shadow_col, shadow, shadow.split()[3])
         self.shadow = shadow
-        white = Image.new("RGBA", (self.w, self.h), (255, 255, 255, 255)); white.putalpha(mask)
-        grad = Image.new("RGB", (1, self.h))
-        for yy in range(self.h):
-            k = yy / self.h
-            grad.putpixel((0, yy), tuple(int(GOLD[i] * (1 - k) + CORAL[i] * k) for i in range(3)))
-        fill = grad.resize((self.w, self.h)).convert("RGBA"); fill.putalpha(mask)
+        white = Image.new("RGBA", (self.w, self.h), (255, 255, 255, 255)); white.putalpha(plain)
+        mint = Image.new("RGBA", (self.w, self.h), IDIOM_WHITE + (255,)); mint.putalpha(mark)
+        white.alpha_composite(mint)
+        fill = vgrad(self.w, self.h, GOLD, CORAL, plain)
+        fill.alpha_composite(vgrad(self.w, self.h, IDIOM_A, IDIOM_B, mark))
         self.white, self.fill, self.pad = white, fill, pad
 
     def reveal_x(self, t):
@@ -231,6 +284,18 @@ def sparkles(frame, t, ball_stops, anchors, rest_y):
 
 
 # ——— nền ————————————————————————————————————————————————————————————————————————————————————————————————
+# chuyển động ảnh: (zoom đầu, zoom cuối, vị trí đầu, vị trí cuối); vị trí -1..1 trong phần dư của ảnh phóng to
+MOTIONS = [(1.0, 1.15, (-0.2, 0.1), (0.2, -0.1)),     # tiến vào
+           (1.17, 1.17, (-1, 0.2), (1, -0.2)),         # lia trái sang phải
+           (1.16, 1.0, (0.5, 0.4), (0, 0)),             # lùi ra
+           (1.17, 1.17, (0, 1), (0, -1)),               # lia từ dưới lên
+           (1.17, 1.17, (1, -0.2), (-1, 0.2)),          # lia phải sang trái
+           (1.0, 1.2, (-0.9, -0.7), (0.6, 0.5)),        # tiến vào chéo
+           (1.17, 1.17, (0, -1), (0, 1)),               # lia từ trên xuống
+           (1.03, 1.17, (0.9, 0.3), (0.1, 0))]          # tiến vào từ bên phải
+TRANSITIONS = ["fade", "pushleft", "iris", "wipeup", "pushright", "fade"]
+
+
 class StillsBg:
     """Ảnh khung phim zoom chậm (Ken Burns), chuyển cảnh mờ dần. scenes = [(t0, t1, đường dẫn ảnh)]."""
     def __init__(self, scenes, fade=1.1):
@@ -246,19 +311,38 @@ class StillsBg:
     def kb(self, idx, t):
         t0, t1, path = self.scenes[idx]
         im = self.img(path)
-        u = (t - t0) / max(0.1, t1 - t0)
-        rng = random.Random(idx * 7 + 3)
-        z0, z1 = (1.0, 1.12) if idx % 2 == 0 else (1.12, 1.0)
+        u = min(1.12, (t - t0) / max(0.1, t1 - t0))
+        z0, z1, p0, p1 = MOTIONS[(idx * 3) % len(MOTIONS)]   # 3 nguyên tố cùng 8: duyệt đủ mọi kiểu, hai cảnh kề nhau luôn khác kiểu
         z = z0 + (z1 - z0) * u
         sw, sh = im.size
         bw = min(sw, sh * 16 / 9) / z
         bh = bw * 9 / 16
-        ox, oy = rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5)
-        cx = sw / 2 + ox * (sw - bw) / 2 * (u - 0.5) * 2 * 0.9
-        cy = sh / 2 + oy * (sh - bh) / 2 * (u - 0.5) * 2 * 0.9
-        x0 = min(max(0, cx - bw / 2), sw - bw)
-        y0 = min(max(0, cy - bh / 2), sh - bh)
+        ox, oy = p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u     # -1..1: vị trí trong phần dư của ảnh
+        x0 = min(max(0, (sw - bw) / 2 * (1 + ox)), sw - bw)
+        y0 = min(max(0, (sh - bh) / 2 * (1 + oy)), sh - bh)
         return im.resize((W, H), Image.LANCZOS if z <= 1.01 else Image.BICUBIC, box=(x0, y0, x0 + bw, y0 + bh))
+
+    @staticmethod
+    def mix(kind, a, b, p):
+        """Chuyển từ ảnh a sang b theo kiểu `kind`, p = 0..1."""
+        p = ease(p)
+        if kind in ("pushleft", "pushright"):
+            sgn = 1 if kind == "pushleft" else -1
+            dx = int(W * p) * sgn
+            out = Image.new("RGB", (W, H))
+            out.paste(a, (-dx, 0)); out.paste(b, (W * sgn - dx, 0))
+            return out
+        if kind == "wipeup":
+            y = int(H * (1 - p))
+            out = a.copy()
+            out.paste(b.crop((0, y, W, H)), (0, y))
+            return out
+        if kind == "iris":
+            r = int(math.hypot(W, H) / 2 * p)
+            m = Image.new("L", (W, H), 0)
+            ImageDraw.Draw(m).ellipse((W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r), fill=255)
+            return Image.composite(b, a, m.filter(ImageFilter.GaussianBlur(10)))
+        return Image.blend(a, b, p)
 
     def frame(self, t):
         idx = max((i for i, s in enumerate(self.scenes) if s[0] <= t), default=0)
@@ -266,7 +350,7 @@ class StillsBg:
         fr = self.kb(idx, min(t, self.scenes[idx][1] + self.fade))
         if idx + 1 < len(self.scenes) and t > self.scenes[idx][1] - self.fade:
             b = self.kb(idx + 1, max(t, self.scenes[idx + 1][0]))
-            fr = Image.blend(fr, b, ease((t - (self.scenes[idx][1] - self.fade)) / self.fade))
+            fr = self.mix(TRANSITIONS[idx % len(TRANSITIONS)], fr, b, (t - (self.scenes[idx][1] - self.fade)) / self.fade)
         return fr
 
 
@@ -296,6 +380,28 @@ def gradient_mask(w, h, top=0, bottom=190):
     for y in range(h):
         m.putpixel((0, y), int(top + (bottom - top) * ease(y / h)))
     return m.resize((w, h))
+
+
+def gloss(line, max_w=1500):
+    """Dòng giải nghĩa thành ngữ đứng dưới lời đang hát: «cụm» = nghĩa (cụm tô màu như trên lời)."""
+    size = 44
+    parts = [(f"\u201c{ph}\u201d", f" = {MEANING[ph]}") for _, _, ph in line.runs]
+    while True:
+        f = font(SEMI, size)
+        total = sum(f.getlength(a) + f.getlength(b) for a, b in parts) + 60 * (len(parts) - 1)
+        if total <= max_w or size <= 30:
+            break
+        size -= 2
+    img = Image.new("RGBA", (int(total) + 40, int(size * 1.6)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x = 20
+    for a, b in parts:
+        d.text((x + 2, size * 0.18 + 2), a + b, font=f, fill=(0, 0, 0, 150))
+        d.text((x, size * 0.18), a, font=f, fill=IDIOM_A + (255,))
+        x += f.getlength(a)
+        d.text((x, size * 0.18), b, font=f, fill=(255, 255, 255, 240))
+        x += f.getlength(b) + 60
+    return img
 
 
 def pill(text, color, size=40, pad=(34, 14)):
@@ -352,7 +458,7 @@ def eq_bars(frame, t, cx, y, n=5, color=(255, 214, 79, 230), scale=1.0):
 
 
 # ——— dựng ————————————————————————————————————————————————————————————————————————————————————————————————
-def build_scenes(lines, duration):
+def build_scenes(lines, duration, with_key=False):
     """Chia thời gian thành các cảnh nền: mở đầu, rồi mỗi phần bài hát vài ảnh (đổi ảnh ≤ 9 giây)."""
     segs, choruses = [], 0
     cur = None
@@ -368,15 +474,15 @@ def build_scenes(lines, duration):
                 choruses += 1
             segs.append(cur)
         cur["end"] = ln.end
-    scenes = [(0.0, max(2.0, segs[0]["start"] - 0.5), SCENES["Title"][0])]
+    scenes = [(0.0, max(2.0, segs[0]["start"] - 0.5), SCENES["Title"][0], ("Title", 0))]
     for i, s in enumerate(segs):
         t0 = scenes[-1][1]
         t1 = segs[i + 1]["start"] - 0.5 if i + 1 < len(segs) else duration + 1.2
         frames = SCENES["Chorus"][s["i"] % 3] if s["key"] == "Chorus" else SCENES.get(s["key"], SCENES["Verse 1"])
         n = max(1, math.ceil((t1 - t0) / 8.5))
         for k in range(n):
-            scenes.append((t0 + (t1 - t0) * k / n, t0 + (t1 - t0) * (k + 1) / n, frames[k % len(frames)]))
-    return [(a, b, os.path.join(FRAMES_DIR, f"{p}.png")) for a, b, p in scenes]
+            scenes.append((t0 + (t1 - t0) * k / n, t0 + (t1 - t0) * (k + 1) / n, frames[k % len(frames)], (s["key"], s.get("i", 0))))
+    return [(a, b, os.path.join(FRAMES_DIR, f"{p}.png")) + ((key,) if with_key else ()) for a, b, p, key in scenes]
 
 
 def main():
@@ -400,7 +506,6 @@ def main():
     sub = Image.new("RGBA", (1400, 90), (0, 0, 0, 0))
     sf = font(SEMI, 44)
     ImageDraw.Draw(sub).text((700 - sf.getlength("English Idioms · Book 1 · Everyday Favorites") / 2, 10), "English Idioms · Book 1 · Everyday Favorites", font=sf, fill=(255, 255, 255, 235))
-    tag = pill("AI-generated music", (30, 40, 70), size=26, pad=(24, 10))
     thanks = gradient_text("Thank you!", 140)
     chips = {k: pill(k, c) for k, c in CHIP.items()}
     PANEL_X, PANEL_Y = (W - 1640) // 2, 780
@@ -423,16 +528,23 @@ def main():
         cur = max((i for i, ln in enumerate(lines) if ln.start - 0.6 <= t), default=-1)
         show = cur >= 0 and not (t > lines[cur].end + 1.4 and (cur + 1 >= len(lines) or lines[cur + 1].start - t > 3.2))
         if show:
-            u = ease((t - (lines[cur].start - 0.6)) / 0.4)
-            pm = panel_mask
-            fr.paste(panel, (PANEL_X, PANEL_Y), pm.point(lambda v: int(v * 0.62)))
+            p_ = min(1.0, max(0.0, (t - (lines[cur].start - 0.6)) / 0.45))
+            u = ease(max(0.0, (p_ - 0.45) / 0.55))              # dòng mới chỉ hiện sau khi dòng cũ đã mờ hẳn: hai dòng không bao giờ chồng lên nhau
+            old_a = 1 - ease(min(1.0, p_ / 0.45))
+            fr.paste(panel, (PANEL_X, PANEL_Y), panel_mask.point(lambda v: int(v * 0.62)))
             fr.paste(rim, (PANEL_X, PANEL_Y), rim)
-            if cur > 0 and u < 1:
-                old = lines[cur - 1].render(t, alpha=1 - u)
-                fr.paste(old, (int(W / 2 - old.width / 2), int(LINE_Y - 24 * u)), old)
-            curimg = lines[cur].render(t, alpha=u)
-            fr.paste(curimg, (int(W / 2 - curimg.width / 2), int(LINE_Y + 24 * (1 - u))), curimg)
-            if cur + 1 < len(lines) and lines[cur + 1].start - t < 9 and lines[cur + 1].start - lines[cur].end < 6 and lines[cur + 1].d["text"] != lines[cur].d["text"]:
+            if cur > 0 and old_a > 0.02:
+                old = lines[cur - 1].render(t, alpha=old_a)
+                fr.paste(old, (int(W / 2 - old.width / 2), int(LINE_Y - 24 * (1 - old_a))), old)
+            if u > 0.02:
+                curimg = lines[cur].render(t, alpha=u)
+                fr.paste(curimg, (int(W / 2 - curimg.width / 2), int(LINE_Y + 24 * (1 - u))), curimg)
+            if lines[cur].runs:                                  # dòng có thành ngữ: dưới lời là nghĩa của nó
+                if ("g", cur) not in small:
+                    small[("g", cur)] = gloss(lines[cur])
+                gimg = fade(small[("g", cur)], u)
+                fr.paste(gimg, (int(W / 2 - gimg.width / 2), int(PANEL_Y + 168)), gimg)
+            elif cur + 1 < len(lines) and lines[cur + 1].start - t < 9 and lines[cur + 1].start - lines[cur].end < 6 and lines[cur + 1].d["text"] != lines[cur].d["text"]:
                 if cur + 1 not in small:
                     small[cur + 1] = Line(lines[cur + 1].d, size=44)
                 nimg = small[cur + 1].render(t, alpha=1.0, dim=True)
@@ -474,8 +586,6 @@ def main():
             eq_bars(fr, t, W // 2, 900, scale=1.3)
         elif cur >= 0 and not show:
             eq_bars(fr, t, W // 2, 960, scale=1.0)
-        tg = fade(tag, 0.75)
-        fr.paste(tg, (W - tg.width - 60, 60), tg)
         enc.stdin.write(fr.tobytes())
     enc.stdin.close()
     enc.wait()
