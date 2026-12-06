@@ -9,6 +9,7 @@ import { auth } from "@/lib/auth";
 import EmptyState from "@/components/ui/EmptyState";
 import FlashcardSession from "@/components/FlashcardSession";
 import ReviewReminderToggle from "@/components/ReviewReminderToggle";
+import { arTargetsOf } from "@/lib/ar/targets";
 
 export const dynamic = "force-dynamic";
 
@@ -90,6 +91,14 @@ export default async function FlashcardsPage({
         <p className="mt-6">
           <Link href={`/learn/${params.slug}/palace`} className="link">
             {t("practice.palace.enter")}
+          </Link>
+        </p>
+      )}
+
+      {arTargetsOf(params.slug).length > 0 && (
+        <p className="mt-3">
+          <Link href={`/learn/${params.slug}/ar`} className="link">
+            {t("practice.ar.enter")}
           </Link>
         </p>
       )}

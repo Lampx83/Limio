@@ -44,6 +44,8 @@ export const LearningEventType = {
   // đánh giá nhớ hay quên từng bức (PalaceItemRecalledPayload).
   PalaceItemsAssigned: "palace.items.assigned",
   PalaceItemRecalled: "palace.item.recalled",
+  // Ống kính AR: người học soi trúng tranh của một thành ngữ trong sách (ArTargetFoundPayload).
+  ArTargetFound: "ar.target.found",
   // Ôn lại câu làm sai (docs/tieu-chi/on-lai-cau-sai.md). Payload: questionId, quizId, correct, intervalDays, reviewId —
   // KHÔNG mang câu trả lời. Idempotent qua eventKey `review.question.answered:<userId>:<reviewId>`.
   ReviewQuestionAnswered: "review.question.answered",
@@ -698,6 +700,14 @@ export interface FlashcardSentenceCheckedPayload {
   model: string;
   tokensIn: number;
   tokensOut: number;
+}
+
+export interface ArTargetFoundPayload {
+  courseId: string;
+  lessonId: string;
+  itemId: string;
+  /** Lúc đó trên tranh chiếu phim (true) hay chỉ hiện thẻ nghĩa. */
+  film: boolean;
 }
 
 export interface PalaceItemsAssignedPayload {
