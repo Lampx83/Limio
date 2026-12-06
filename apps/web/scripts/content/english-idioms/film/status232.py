@@ -23,9 +23,20 @@ MODELS_3D = [("potato", "củ khoai"), ("woman", "người phụ nữ")]
 EVERY = 1800
 
 
-def film_counts(keys, log_text):
+def done_keys(keys, log_text, exists=lambda key: False):
+    """Khoá đã xong: có dòng `xong` trong nhật ký, hoặc tệp đã có sẵn (phim dùng lại bản cũ, vd. bai601c = bai001d, không có dòng nhật ký)."""
+    logged = set(re.findall(r"^xong (\S+)", log_text, re.M))
+    return {k for k in keys if k in logged or exists(k)}
+
+
+def file_exists(key):
+    out = os.path.join(ROOT, "out")
+    return os.path.exists(os.path.join(out, "clips" if re.search(r"-c\d$", key) else "khung-bai", key + (".mp4" if re.search(r"-c\d$", key) else ".png")))
+
+
+def film_counts(keys, log_text, exists=lambda key: False):
     """({loại: (xong, tổng)}) theo đuôi khoá: den/F/T/P là khung hình, c1..c4 là clip."""
-    done = set(re.findall(r"^xong (\S+)", log_text, re.M))
+    done = done_keys(keys, log_text, exists)
     out = {"khung": [0, 0], "clip": [0, 0]}
     for k in keys:
         kind = "clip" if re.search(r"-c\d$", k) else "khung"
@@ -34,20 +45,20 @@ def film_counts(keys, log_text):
     return {k: tuple(v) for k, v in out.items()}
 
 
-def films_ready(keys, log_text):
+def films_ready(keys, log_text, exists=lambda key: False):
     """Số phim đã đủ khung và clip (mọi khoá của phim đều xong)."""
-    done = set(re.findall(r"^xong (\S+)", log_text, re.M))
+    done = done_keys(keys, log_text, exists)
     films = {}
     for k in keys:
         films.setdefault(k.split("-", 1)[0], []).append(k in done)
     return sum(all(v) for v in films.values()), len(films)
 
 
-def stages(keys, log_text, three_d, soat_note=""):
-    counts = film_counts(keys, log_text)
-    ready, films = films_ready(keys, log_text)
+def stages(keys, log_text, three_d, soat_note="", exists=lambda key: False):
+    counts = film_counts(keys, log_text, exists)
+    ready, films = films_ready(keys, log_text, exists)
     out = [
-        {"name": "Phim Book 1: khung hình (30 phim × 4 khung)", "done": counts["khung"][0], "total": counts["khung"][1], "note": "máy sinh 232, theo nhật ký worker"},
+        {"name": "Phim Book 1: khung hình (30 phim × 4 khung)", "done": counts["khung"][0], "total": counts["khung"][1], "note": "máy sinh 232, theo nhật ký worker và tệp có sẵn"},
         {"name": "Phim Book 1: clip (30 phim × 4 clip)", "done": counts["clip"][0], "total": counts["clip"][1], "note": "GPU chia lượt với luồng Vietnamese"},
         {"name": "Phim Book 1: phim đủ khung và clip", "done": ready, "total": films, "note": soat_note or "chưa ráp và gắn vào bài, sách lật"},
     ]
@@ -95,7 +106,7 @@ def collect():
     active = sh("systemctl", "--user", "is-active", "idiom-film")[1].strip() == "active"
     running = sh("docker", "inspect", "-f", "{{.State.Running}}", "comfyui")[1].strip() == "true"
     free = shutil.disk_usage(ROOT).free // 10**9
-    return {"updatedAt": time.time(), "stages": stages(keys, log, three_d), "blockers": blockers(active, running, free, three_d)}
+    return {"updatedAt": time.time(), "stages": stages(keys, log, three_d, exists=file_exists), "blockers": blockers(active, running, free, three_d)}
 
 
 def main(argv):
