@@ -2,7 +2,7 @@
 
 Ngày 06/12/2026. Thầy Phạm Xuân Lâm giao: mở khoá thành ngữ Việt theo mô hình English Idioms (nhiều Book, mỗi Book 5 bài × 6 thành ngữ, gia đình nhân vật, phim, sách lật, AR, bài hát; học online miễn phí, chỉ sách giấy thu tiền), nhưng bối cảnh, nhân vật, văn hoá là Việt Nam.
 
-**Trạng thái: chờ thầy duyệt.** Giai đoạn 1 chỉ có tài liệu. Chưa soạn hàng loạt, chưa sinh ảnh, phim, audio; chưa sửa mã.
+**Trạng thái: giả định tạm, chờ thầy chốt.** Giai đoạn 1 là tài liệu. Từ 06/12/2026 phiên điều phối yêu cầu dùng đề xuất của em làm quyết định tạm cho 15 câu hỏi ([05](05-cau-hoi-mo-cho-thay.md)); **đối tượng người học tạm là phương án C** (lõi tiếng Việt, giải thích song ngữ Việt–Anh). Dữ liệu máy đọc của Book 1 ở `apps/web/scripts/content/vietnamese-idioms/`. Chưa sinh ảnh, phim, audio.
 
 | Tài liệu | Nội dung |
 |---|---|
@@ -20,3 +20,7 @@ Ngày 06/12/2026. Thầy Phạm Xuân Lâm giao: mở khoá thành ngữ Việt 
 - **«Độ chắc»** của thành ngữ là em tự chấm theo hiểu biết, **chưa đối chiếu từ điển in** và chưa có người bản ngữ soát. Chỗ nào nguồn gốc không rõ, em ghi «không rõ (dân gian)» hoặc «chưa xác minh».
 - Các dẫn chiếu pháp luật (xuất bản, điện ảnh, mạng xã hội, nhãn AI) lấy từ kết quả tìm kiếm 06/12/2026, **chưa đọc văn bản gốc**; không phải ý kiến pháp lý.
 - Khi thầy duyệt xong, giai đoạn 2 (Qwen, Vidgen) chỉ chạy trên server khi máy rảnh.
+
+## Kiểm lại chỗ «chưa xác minh» (06/12/2026)
+
+Rà lại 03 và 02: những chi tiết chưa chắc **không nằm trong nội dung dùng thật**; chúng chỉ nằm ở tài liệu kế hoạch với nhãn «chưa xác minh». Quy tắc cho nội dung dùng thật (sách, bài, phim): nguồn gốc thành ngữ chỉ lấy từ tệp đã xác minh (hiện **rỗng**); không viết tên chợ, tên địa điểm, số liệu thời tiết, nguồn gốc món phở, cách phân bố món Tết theo vùng; câu giải thích «mạch rừng» và «bóc ngắn» bỏ; truyện Lý Bạch và Trang Tử không dùng. Test `book1.test.ts` giữ các điều này.

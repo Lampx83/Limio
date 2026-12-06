@@ -1,6 +1,6 @@
 # Vietnamese Idioms · Câu hỏi mở cho thầy
 
-Bản 06/12/2026. Mỗi câu có **đề xuất của em** (cột cuối) để thầy chỉ cần «đồng ý» hoặc sửa. Các điểm chưa xác minh do thầy chốt; em không tự quyết thay.
+Bản 06/12/2026. **Cả 15 câu thầy chưa trả lời; cột «Đề xuất của em» đang được dùng làm GIẢ ĐỊNH TẠM, CHỜ THẦY CHỐT** (theo lời nhắn của phiên điều phối). Thầy sửa câu nào thì đổi câu đó. Mỗi câu có **đề xuất của em** (cột cuối) để thầy chỉ cần «đồng ý» hoặc sửa. Các điểm chưa xác minh do thầy chốt; em không tự quyết thay.
 
 | # | Câu hỏi | Vì sao cần | Đề xuất của em |
 |---|---|---|---|

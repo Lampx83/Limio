@@ -14,6 +14,8 @@ Thầy chưa nói rõ ai học. Em giả định như sau và để thành câu 
 | B | Người Việt (học sinh, người đi làm) muốn hiểu và dùng thành ngữ | 100% tiếng Việt | Thị trường lớn nhất; thành ngữ, tục ngữ có trong chương trình Ngữ văn; bán sách giấy dễ hơn | Không phục vụ mục tiêu quốc tế; cạnh tranh sách giáo khoa, sách tham khảo |
 | C | Cả hai, **lõi tiếng Việt, lớp giải thích song ngữ Việt–Anh** | Việt + Anh | Một bộ nội dung, hai thị trường; lớp tiếng Anh dùng lại khuôn English Idioms | Mỗi trang dài hơn; tốn công soát cả hai lớp |
 
+> **GIẢ ĐỊNH TẠM, CHỜ THẦY CHỐT (06/12/2026).** Phiên điều phối chuyển lời nhắn «Làm cuốn tiếng Việt luôn nhé» và yêu cầu dùng đề xuất của em làm quyết định tạm. Đối tượng người học tạm chọn **phương án C** (dòng dưới). Muốn đổi sang A hay B: chỉ cần sửa `audience` trong `apps/web/scripts/content/idioms-lang/vi/config.json` (khi tạo) và hai dòng giải thích ở §1; nội dung tiếng Việt của thành ngữ, truyện, nhân vật không đổi.
+
 **Khuyến nghị của em: phương án C**, giao diện mặc định tiếng Anh (như khoá hiện nay) và có bản tiếng Việt, người học chọn lớp giải thích. Lý do: tên khoá «Vietnamese Idioms» đã nằm trong cách đặt tên «<Ngôn ngữ> Idioms» và thầy muốn người học quốc tế; còn người Việt là thị trường sách giấy thật. Bible dưới đây viết **không phụ thuộc** vào lựa chọn này; chỗ nào có phụ thuộc thì em ghi.
 
 ## 2. Bối cảnh: nơi và thời
