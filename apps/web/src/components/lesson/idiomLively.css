@@ -1,0 +1,48 @@
+/* «Tranh động và đọc theo» ở mục thành ngữ — xem lib/idiomLively.ts. */
+
+/* Hình trôi và phóng rất chậm; clip-path cắt đúng phần phóng ra nên hình không lấn chữ xung quanh. */
+figure[data-lively] img {
+  animation: lk-drift-a 14s ease-in-out infinite alternate;
+}
+/* Hình của hai mục liền nhau trôi ngược chiều. */
+figure[data-lively]:nth-of-type(even) img {
+  animation-name: lk-drift-b;
+}
+@keyframes lk-drift-a {
+  from { transform: translateX(0) scale(1); clip-path: inset(0 0 0 0 round 0.5rem); }
+  to { transform: translateX(1%) scale(1.08); clip-path: inset(3.7% 4.63% 3.7% 2.77% round 0.5rem); }
+}
+@keyframes lk-drift-b {
+  from { transform: translateX(1%) scale(1.08); clip-path: inset(3.7% 4.63% 3.7% 2.77% round 0.5rem); }
+  to { transform: translateX(-1%) scale(1.08); clip-path: inset(3.7% 2.77% 3.7% 4.63% round 0.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  figure[data-lively] img { animation: none; }
+}
+@media print {
+  figure[data-lively] img { animation: none; }
+  button.lk-say { display: none; }
+}
+
+/* Từ đang được đọc. box-shadow thay cho padding để dòng chữ không nhảy. */
+.lk-w[data-on] {
+  background: rgba(250, 204, 21, 0.42);
+  box-shadow: 0 0 0 0.12em rgba(250, 204, 21, 0.42);
+  border-radius: 0.2em;
+}
+button.lk-say {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  margin-left: 0.4rem;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+}
+button.lk-say:hover { background: rgba(127, 127, 127, 0.14); }
+button.lk-say[aria-pressed="true"] { background: rgba(250, 204, 21, 0.35); border-color: rgba(202, 138, 4, 0.7); }

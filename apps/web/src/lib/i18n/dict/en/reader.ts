@@ -129,6 +129,7 @@ export const enReader: PartialDict<typeof viReader> = {
   "reader.match.reset": "Start over",
   "reader.match.score": "{n}/{total} correct. Tap a wrong pair to redo it.",
   "reader.match.all": "All {total} correct!",
+  "reader.say.listen": "Listen and read along",
   "reader.video.cuepoints": "This video has {n} embedded questions — answer each one correctly to keep watching.",
   "reader.pdf.page": "Page {page} / {total}",
   "reader.pdf.prev": "← Previous",

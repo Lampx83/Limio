@@ -28,11 +28,14 @@ export default function FlashcardSession({
   slug,
   mode,
   initialCards,
+  ownSentences,
 }: {
   courseId: string;
   slug: string;
   mode: FlashcardMode;
   initialCards: QueueCard[];
+  /** Khoá tiếng Anh: mặt sau thẻ cho tự đặt câu. */
+  ownSentences?: boolean;
 }) {
   const t = useT();
   const router = useRouter();
@@ -92,6 +95,7 @@ export default function FlashcardSession({
           total={state.cards.length}
           onFlip={() => dispatch({ type: "flip" })}
           onRate={rate}
+          ownSentenceCourseId={ownSentences ? courseId : undefined}
         />
       ) : (
         <FlashcardSummary

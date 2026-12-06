@@ -518,6 +518,7 @@ export default async function LessonPage({
             courseId={course.id}
             lessonId={lesson.id}
             interactive={!anonymous}
+            english={(course.language ?? "").startsWith("en")}
           />
         </div>
         {!anonymous && (
@@ -1464,6 +1465,7 @@ export default async function LessonPage({
           <LessonContent
           items={sections ? sections.theory : shownItems}
           readAloud={practiceForLearner && (lesson.module.course.language ?? "").startsWith("en")}
+          english={(lesson.module.course.language ?? "").startsWith("en")}
           courseId={lesson.module.course.id}
           lessonId={lesson.id}
           deckCover={deckCover}
