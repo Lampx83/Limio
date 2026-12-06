@@ -141,7 +141,7 @@ def lesson_body(key, seed):
              # không đặt lời dặn kiểu «Clear dialogue» ngay sau câu thoại: LTX đọc luôn chữ «Clear» (5/16 clip bài 1, 04/12)
              f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
              f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. The picture stays pure clean film footage from the first frame to the last.')
-        return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
+        return {"kind": "clip", "size": "16:9", "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     c = shots[FRAMES.index(part)]
     refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
     refs = refs[:3]
