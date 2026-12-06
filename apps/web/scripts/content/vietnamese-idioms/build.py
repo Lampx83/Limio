@@ -101,6 +101,12 @@ def check(book, lessons):
             errs.append(f"{tag}: tổng kết cần ít nhất 2 ý")
         if not les.get("story") or not les.get("discuss"):
             errs.append(f"{tag}: thiếu truyện hoặc câu hỏi mở")
+        story = norm(" ".join(les.get("story", [])))
+        for it in les["idioms"]:
+            if norm(it["idiom"]) not in story:
+                errs.append(f"{tag} / {it['idiom']}: truyện không dùng thành ngữ này")
+        if not 4 <= len(les.get("story", [])) <= 8:
+            errs.append(f"{tag}: truyện cần 4–8 đoạn")
         falses = 0
         for it in les["idioms"]:
             t = f"{tag} / {it['idiom']}"
