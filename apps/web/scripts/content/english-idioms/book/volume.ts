@@ -4,6 +4,7 @@
  */
 import type { Book, Volume } from "./content";
 import type { Has, Page, Qr } from "./layout";
+import COVER_ICONS from "./cover-icons.json";
 import {
   box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, heardPage, idiomPages, judgementsPage, numbered,
   openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
@@ -16,20 +17,53 @@ const own = (volume: Volume, tail: string) => `l${600 + (volume.number - 1) * 5}
 const bookName = (volume: Volume) => `Book ${volume.number}`;
 const idiomMark = (lesson: Book, k: number) => `idiom-${lesson.number}-${k + 1}`;
 
-/** Sắc nền bìa của từng Book (khai ở book.css: .sage, .blue, .sand, .rose, .lilac, .mist), lần lượt rồi quay vòng. */
-export const COVER_TONES = ["sage", "blue", "sand", "rose", "lilac", "mist"];
+/** Số sắc vải bìa (khai ở book.css: .cloth1 … .cloth5); Book thứ sáu trở đi quay vòng lại. */
+export const COVER_CLOTHS = 5;
 
-/** Bìa đơn giản: một tranh mềm viền, tên khoá, tên Book, nền nhẹ theo sắc của Book. Không khung hoa văn. */
-function cover(volume: Volume): Page {
+/**
+ * Nền bìa: icon nét có sẵn (Lucide, giấy phép ISC, xem cover-icons.json) lặp nhỏ, sát nhau, xoay nhiều hướng.
+ * Vị trí và góc xoay lấy từ số Book nên dựng lại thì ra y hệt.
+ */
+function coverWall(volume: Volume): string {
+  const names = Object.keys(COVER_ICONS) as (keyof typeof COVER_ICONS)[];
+  let seed = Math.imul(volume.number, 2654435761) >>> 0;
+  const rnd = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const size = 11, gapX = 16, gapY = 14.5;
+  const uses: string[] = [];
+  for (let r = -1; r < 18; r++) {
+    for (let c = -1; c < 14; c++) {
+      const x = c * gapX + (r % 2 ? gapX / 2 : 0) + (rnd() * 2 - 1) - 2;
+      const y = r * gapY + (rnd() * 2 - 1) - 2;
+      const angle = Math.round(rnd() * 360);
+      const k = c * 7 + r * 11 + (((r * c) % 5) + 5) % 5;
+      const name = names[((k % names.length) + names.length) % names.length];
+      uses.push(`<use href="#cv-${name}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size}" height="${size}" transform="rotate(${angle} ${(x + size / 2).toFixed(1)} ${(y + size / 2).toFixed(1)})"/>`);
+    }
+  }
+  const symbols = names
+    .map((n) => `<symbol id="cv-${n}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${COVER_ICONS[n]}</g></symbol>`)
+    .join("");
+  return `<svg class="cover-wall" viewBox="0 0 196.5 241" preserveAspectRatio="none" aria-hidden="true"><defs>${symbols}</defs>${uses.join("")}</svg>`;
+}
+
+/** Bìa: vải màu theo Book, nền icon mờ, nhãn giấy kem có tranh và tên, khung mã QR có nền ở chân bìa. */
+function cover(volume: Volume, qr: Qr): Page {
   // Book 1 có tranh vẽ riêng; Book khác tạm lấy tranh thành ngữ đầu của bài giữa cho đến khi có tranh vẽ riêng
   const own = volume.number === 1;
   const hero = own ? "assets/art-frontis.webp" : pictureOf(volume.lessons[2]!, 1);
   return {
-    cls: `soft cover ${COVER_TONES[(volume.number - 1) % COVER_TONES.length]}`,
+    cls: `cloth cloth${((volume.number - 1) % COVER_CLOTHS) + 1}`,
     folio: false,
     frame: false,
-    art: `<img class="plate${own ? "" : " wide"}" src="${hero}" alt="">
-      <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p></div>`,
+    art: `${coverWall(volume)}
+      <div class="cover-label"><img class="plate${own ? "" : " wide"}" src="${hero}" alt="">
+        <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p></div></div>
+      ${qrBlock(qr, "ei", "Watch, listen, practise", "Films, audio and quizzes, free online.", "", "cover-qr")}`,
   };
 }
 
@@ -217,7 +251,7 @@ function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
   const first = volume.lessons[0]!;
   // phần đầu sách có số trang lẻ để trang mở bài nằm bên trái và mỗi cụm trải trên hai trang đối nhau
   const front = [
-    cover(volume),
+    cover(volume, qr),
     frontisPage(has),
     titlePage(volume),
     imprintPage(volume),
