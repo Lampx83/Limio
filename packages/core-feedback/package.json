@@ -18,14 +18,14 @@
   "dependencies": {
     "@feedbackme/db": "workspace:*",
     "@feedbackme/shared-types": "workspace:*",
-    "openai": "^6.35.0",
+    "openai": "^6.49.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
     "@feedbackme/core-lms": "workspace:*",
-    "@types/node": "^22.10.0",
+    "@types/node": "^22.20.7",
     "dotenv": "^16.4.5",
-    "tsx": "^4.19.2",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }
