@@ -1094,6 +1094,10 @@ model Enrollment {
   // Chống gửi trùng email nhắc hạn (cron enrollment-access-reminder). Reset về
   // null mỗi lần gia hạn để lần hết hạn kế tiếp lại được nhắc.
   accessExpiryReminderSentAt DateTime?
+  // Nhắc ôn thẻ từ vựng qua email: null = tắt (mặc định), chỉ người học tự bật.
+  reviewReminderOptInAt      DateTime?
+  // Lần gửi thư nhắc ôn gần nhất — tối đa một thư mỗi ngày (giờ VN).
+  reviewReminderSentAt       DateTime?
 
   user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   course  Course        @relation(fields: [courseId], references: [id])
@@ -1104,6 +1108,8 @@ model Enrollment {
   @@index([sectionId])
   // Cron reaper (enrollment-access-expiry-check) quét theo cặp này mỗi ngày.
   @@index([status, accessExpiresAt])
+  // Cron flashcard-review-reminder chỉ quét người đã bật nhắc ôn.
+  @@index([reviewReminderOptInAt])
   // Growth events: phân trang "ghi danh đầu tiên" theo thời gian.
   @@index([enrolledAt])
 }

@@ -31,6 +31,10 @@ export const LearningEventType = {
   // LANG G4 — một lượt ôn flashcard. Payload: itemId, contentItemId, rating, mode,
   // intervalDays, reviewId. Idempotent qua eventKey `flashcard.reviewed:<userId>:<reviewId>`.
   FlashcardReviewed: "flashcard.reviewed",
+  // Nhắc ôn thẻ qua email (người học tự bật). Payload: FlashcardReminderPayload / FlashcardReminderSentPayload.
+  FlashcardReminderEnabled: "flashcard.reminder.enabled",
+  FlashcardReminderDisabled: "flashcard.reminder.disabled",
+  FlashcardReminderSent: "flashcard.reminder.sent",
   // Ôn lại câu làm sai (docs/tieu-chi/on-lai-cau-sai.md). Payload: questionId, quizId, correct, intervalDays, reviewId —
   // KHÔNG mang câu trả lời. Idempotent qua eventKey `review.question.answered:<userId>:<reviewId>`.
   ReviewQuestionAnswered: "review.question.answered",
@@ -661,6 +665,19 @@ export interface EnrollmentAccessExpiredPayload {
   enrollmentId: string;
   courseId: string;
   expiredAt: string;
+}
+
+export interface FlashcardReminderPayload {
+  enrollmentId: string;
+  courseId: string;
+  /** Tắt từ nút trên trang ôn, hay từ đường dẫn trong thư. */
+  source: "settings" | "email_link";
+}
+
+export interface FlashcardReminderSentPayload {
+  enrollmentId: string;
+  courseId: string;
+  dueCount: number;
 }
 
 export interface EnrollmentAccessReminderSentPayload {

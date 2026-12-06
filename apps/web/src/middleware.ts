@@ -32,6 +32,8 @@ const PRIVATE_PREFIXES = [
   "/join",
   "/enroll",
   "/signin",
+  // Trang tắt thư nhắc ôn, mở bằng đường dẫn riêng trong thư.
+  "/unsubscribe",
   "/register",
   "/reset",
   "/reset-request",

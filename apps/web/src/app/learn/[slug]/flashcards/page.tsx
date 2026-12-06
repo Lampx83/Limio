@@ -2,12 +2,13 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import { isUserEnrolled } from "@feedbackme/core-lms";
-import { getFlashcardQueue, type FlashcardQueueReason } from "@feedbackme/core-feedback";
+import { getFlashcardQueue, getReviewReminder, type FlashcardQueueReason } from "@feedbackme/core-feedback";
 import { FLASHCARD_MODES, isFlashcardMode } from "@feedbackme/shared-types";
 import { getT } from "@/lib/i18n/server";
 import { auth } from "@/lib/auth";
 import EmptyState from "@/components/ui/EmptyState";
 import FlashcardSession from "@/components/FlashcardSession";
+import ReviewReminderToggle from "@/components/ReviewReminderToggle";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,10 @@ export default async function FlashcardsPage({
   if (!(await isUserEnrolled(userId, course.id))) redirect(`/catalog/${params.slug}?locked=1`);
 
   const mode = isFlashcardMode(searchParams?.mode) ? searchParams.mode : "term_to_meaning";
-  const queue = await getFlashcardQueue(userId, course.id, { mode });
+  const [queue, reminder] = await Promise.all([
+    getFlashcardQueue(userId, course.id, { mode }),
+    getReviewReminder(userId, course.id),
+  ]);
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 lg:px-6">
@@ -80,6 +84,8 @@ export default async function FlashcardsPage({
           <EmptyState title={t("learn.flash.title")} description={t(EMPTY_KEY[queue.reason ?? "all_done"])} />
         )}
       </div>
+
+      {queue.reason !== "empty_deck" && <ReviewReminderToggle courseId={course.id} initial={reminder} />}
     </main>
   );
 }
