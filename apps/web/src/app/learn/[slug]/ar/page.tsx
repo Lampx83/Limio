@@ -8,6 +8,8 @@ import EmptyState from "@/components/ui/EmptyState";
 import IdiomLens from "@/components/ar/IdiomLens";
 import { lensLessons } from "@/lib/ar/lessons";
 import { arTargetsOf } from "@/lib/ar/targets";
+import { models3dOf } from "@/lib/ar/models3d";
+import TurntableViewer from "@/components/ar/TurntableViewer";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +27,7 @@ export default async function ArPage({ params }: { params: { slug: string } }) {
     select: { id: true, title: true, contentItems: { where: { isHidden: false, type: { in: ["richtext", "vocab_list"] } }, orderBy: { orderIndex: "asc" }, select: { type: true, payload: true } } },
   });
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const models = models3dOf(params.slug);
   const lessons = lensLessons(targets, found).map((l) => ({ ...l, mind: `${base}${l.mind}` }));
 
   return (
@@ -37,6 +40,19 @@ export default async function ArPage({ params }: { params: { slug: string } }) {
       <div className="mt-4">
         {lessons.length > 0 ? <IdiomLens courseId={course.id} lessons={lessons} /> : <EmptyState title={t("practice.ar.title")} description={t("practice.ar.empty")} />}
       </div>
+      {models.length > 0 && (
+        <section className="mt-8" aria-labelledby="view3d">
+          <h2 id="view3d" className="text-h3">{t("practice.ar.view3d.title")}</h2>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            {models.map((m) => (
+              <figure key={m.id}>
+                <TurntableViewer base={`${base}${m.base}`} frames={m.frames} ext={m.ext} label={`${t("practice.ar.view3d.label")}: ${m.term}`} hint={t("practice.ar.view3d.hint")} />
+                <figcaption className="text-meta mt-2 text-center"><strong>{m.term}</strong> — {m.meaning}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -110,6 +110,11 @@ describe("dàn trang Book 1", () => {
     expect(Object.keys(volumeData(volume).films)).toEqual([]);
   });
 
+  it("mỗi tranh của cụm có dấu AR đặt ngoài tranh (30 tranh Book 1 có tệp nhận diện)", () => {
+    expect(html.match(/class="ar-seal"/g)).toHaveLength(30);
+    expect(html).toContain('aria-label="AR: point your phone camera at this picture"');
+  });
+
   it("trong một bài, trang ví dụ không lặp tranh nhỏ", () => {
     for (const l of volume.lessons) {
       const art = IDIOMS.filter((x) => x.l === l).map((x) => sections[pageWith(`<svg data-code="${x.code}"`)]!.match(/<img class="headpiece[^"]*" src="([^"]+)"/)![1]);

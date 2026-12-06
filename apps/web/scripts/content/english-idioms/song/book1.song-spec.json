@@ -1,0 +1,19 @@
+{
+  "id": "english-idioms-book1-leos-first-week",
+  "note": "Đề xuất cho Vidgen (chưa chạy). Trường theo deploy/music-232/gen_library.py của Vidgen: id, caption, lyrics, duration, vocal_language, bpm. Lời lấy từ book1.lyrics.txt.",
+  "caption": "gentle, slow, warm musical-theatre ballad for children and English learners, soft strings and piano, clear and slow female vocal, very clear pronunciation, every word distinct, simple memorable melody, repeated chorus, gradual build to a warm final chorus",
+  "vocal_language": "en",
+  "bpm": 72,
+  "duration": 200,
+  "lyrics_file": "book1.lyrics.txt",
+  "accept": [
+    "Nghe rõ từng chữ, không nuốt âm",
+    "Nhịp chậm, êm, hợp người học tiếng Anh",
+    "Điệp khúc giống nhau mỗi lần, dễ hát theo",
+    "Chọn bản rõ lời nhất trong vài bản"
+  ],
+  "unverified": [
+    "Độ dài tối đa của mô hình (200 giây có thể vượt)",
+    "Giọng hát tiếng Anh của ACE-Step chưa ai nghe"
+  ]
+}

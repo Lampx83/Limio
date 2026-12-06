@@ -11,7 +11,7 @@
           "freechat": {
             "scenario": "It is Saturday morning at Rosie's house. The school talent show is next week. Rosie wants to juggle, but she keeps dropping the balls, and her big cousin will not get off the sofa to help.",
             "partnerRole": "Rosie, a cheerful nine-year-old",
-            "learnerRole": "Rosie's friendly neighbour",
+            "learnerRole": "Rosie's friendly neighbor",
             "opening": "Hi! Oh no, I dropped the balls again. The talent show is next week. What should I do?",
             "targets": [
               "practice makes perfect",
@@ -75,7 +75,7 @@
           "freechat": {
             "scenario": "It is Wednesday evening at Rosie's house. Rosie has to say a long poem at school on Friday. The only copy is in an old brown book that looks very dull, and Rosie keeps worrying about the wrong things, like what to wear.",
             "partnerRole": "Rosie, a cheerful nine-year-old",
-            "learnerRole": "Rosie's friendly neighbour",
+            "learnerRole": "Rosie's friendly neighbor",
             "opening": "I have to say a whole poem on Friday, and this old brown book looks so boring! What shall I do?",
             "targets": [
               "easier said than done",
@@ -137,9 +137,9 @@
           "prompt": "Talk with Rosie. Say hello after a long time away. Use as many of today's idioms as you can. You can type or speak.",
           "rubric": "Reward natural, correct use of the lesson's idioms in a friendly conversation. Point out any idiom used with the wrong meaning or form.",
           "freechat": {
-            "scenario": "You moved away last summer, and today you are back for Grandma June's garden party. Rosie is showing you the new puppy. A shy new neighbour is standing alone by the gate, and Mrs. Pennington keeps asking nosy questions.",
+            "scenario": "You moved away last summer, and today you are back for Grandma June's garden party. Rosie is showing you the new puppy. A shy new neighbor is standing alone by the gate, and Mrs. Pennington keeps asking nosy questions.",
             "partnerRole": "Rosie, a cheerful nine-year-old",
-            "learnerRole": "Rosie's friendly neighbour",
+            "learnerRole": "Rosie's friendly neighbor",
             "opening": "Oh, it's you! You came back! Come and meet our new puppy. She only arrived yesterday.",
             "targets": [
               "long time no see",
@@ -154,7 +154,7 @@
               "ideas": [
                 "Greet Rosie after a long time",
                 "Say what you think of the puppy",
-                "Suggest how to help the shy neighbour feel relaxed",
+                "Suggest how to help the shy neighbor feel relaxed",
                 "Answer when Rosie tells you about the nosy questions"
               ],
               "frames": [
@@ -201,10 +201,10 @@
           "prompt": "Talk with Rosie. Help her choose. Use as many of today's idioms as you can. You can type or speak.",
           "rubric": "Reward natural, correct use of the lesson's idioms in a friendly conversation. Point out any idiom used with the wrong meaning or form.",
           "freechat": {
-            "scenario": "Rosie has to choose between the football team with Tilly and the drama club with Ivy. Both meet on Saturday mornings. The football coach has not said yet whether there is a free place.",
+            "scenario": "Rosie has to choose between the soccer team with Tilly and the drama club with Ivy. Both meet on Saturday mornings. The soccer ball coach has not said yet whether there is a free place.",
             "partnerRole": "Rosie, a cheerful nine-year-old",
-            "learnerRole": "Rosie's friendly neighbour",
-            "opening": "I can't choose! Tilly wants me in the football team, and Ivy wants me in the drama club. What would you do?",
+            "learnerRole": "Rosie's friendly neighbor",
+            "opening": "I can't choose! Tilly wants me in the soccer team, and Ivy wants me in the drama club. What would you do?",
             "targets": [
               "make up … mind",
               "sleep on it",
@@ -217,7 +217,7 @@
             "scaffold": {
               "ideas": [
                 "Tell Rosie she does not need to decide now",
-                "Warn her gently about the football place",
+                "Warn her gently about the soccer ball place",
                 "Suggest some steps to help her choose",
                 "Tell her how you decide when you are not sure"
               ],
@@ -267,7 +267,7 @@
           "freechat": {
             "scenario": "Rosie has had a bad morning. Last night a loud storm woke her up. At breakfast Marmalade the cat knocked milk all over her new drawing. Then she saw Tilly riding a shiny new bike.",
             "partnerRole": "Rosie, a cheerful nine-year-old",
-            "learnerRole": "Rosie's friendly neighbour",
+            "learnerRole": "Rosie's friendly neighbor",
             "opening": "What a morning! Marmalade knocked milk all over my drawing, and now Tilly is showing off a shiny new bike.",
             "targets": [
               "cry over spilled milk",

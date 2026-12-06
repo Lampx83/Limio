@@ -25,7 +25,7 @@
  },
  "l247-4": {
   "examples": [
-   "I pay a gardener, yet I was out mowing the lawn; my neighbour asked why I keep a dog and bark myself.",
+   "I pay a gardener, yet I was out mowing the lawn; my neighbor asked why I keep a dog and bark myself.",
    "We already have an accountant for the tax return, so why keep a dog and bark yourself?"
   ],
   "sentence": "You are paying a cleaner, so put that mop down: don't keep a dog and bark yourself.",
@@ -81,7 +81,7 @@
   "why": "Someone who gives up at the first complaint is not strong or determined."
  },
  "moi-4": {
-  "sentence": "The kind note from her neighbour was the last straw, and she smiled happily all afternoon.",
+  "sentence": "The kind note from her neighbor was the last straw, and she smiled happily all afternoon.",
   "isCorrect": false,
   "why": "The last straw is a final annoyance that ends someone's patience, not a pleasant surprise."
  },
