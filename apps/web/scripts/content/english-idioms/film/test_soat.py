@@ -61,7 +61,7 @@ class ClipTest(unittest.TestCase):
         seen_crops = []
         kept = soat._jpeg, soat.look, soat.listen
         soat._jpeg = lambda path, at=None, crop=False: seen_crops.append(crop) or b""
-        soat.look = lambda jpeg: {"text": False}
+        soat.look = lambda jpeg, question=None: {"subtitle": False}
         soat.listen = lambda key: {"ok": True, "heard": ""}
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
@@ -125,6 +125,90 @@ class VerdictTest(unittest.TestCase):
         self.assertTrue(soat.ready(2, state, lambda k: "m"))
         state["bai002c-c4"]["ok"] = False
         self.assertFalse(soat.ready(2, state, lambda k: "m"))
+
+
+class SubtitleVsSceneTextTest(unittest.TestCase):
+    """07/12: soát báo «có chữ vẽ vào hình» cho biển số xe buýt và áp phích trong cảnh (601f-c3, 603f-c3, 605d-c3): không phải phụ đề, vẽ lại chỉ tốn GPU."""
+
+    def test_scene_signage_is_not_a_failure(self):
+        self.assertEqual(soat.judge(soat.EXPECT["bai002c-T"], {**seen(2), "subtitle": False, "signs": True}), [])
+
+    def test_overlaid_subtitle_still_fails(self):
+        self.assertEqual(soat.judge(soat.EXPECT["bai002c-T"], {**seen(2), "subtitle": True}), ["có chữ vẽ vào hình"])
+
+    def test_old_style_answer_with_only_text_still_fails(self):
+        self.assertTrue(soat.judge(soat.EXPECT["bai002c-T"], seen(2, text=True)))
+
+    def test_clip_checks_the_subtitle_field(self):
+        kept = soat._jpeg, soat.look, soat.listen
+        soat._jpeg = lambda path, at=None, crop=False: b""
+        soat.look = lambda jpeg, question=None: {"subtitle": False, "signs": True}
+        soat.listen = lambda key: {"ok": True, "heard": ""}
+        try:
+            self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
+        finally:
+            soat._jpeg, soat.look, soat.listen = kept
+
+
+class EscalationTest(unittest.TestCase):
+    """07/12: hết lượt đổi hạt giống mà vẫn đứng im hơn 3 tiếng. Giờ: lượt cuối đổi cả khung nguồn, rồi mới gọi người, và gọi to."""
+
+    def exhaust(self, state, seeds, key, n=3, have=()):
+        for i in range(n):
+            soat.record(state, seeds, key, f"m{i}", ["x"], set(have))
+
+    def test_exhausted_clip_redraws_its_source_frame_before_asking_for_a_person(self):
+        state, seeds = {"bai002a-F": {"md5": "f", "ok": True}}, {}
+        self.exhaust(state, seeds, "bai002a-c2")
+        soat.record(state, seeds, "bai002a-c2", "m3", ["x"], {"bai002a-F", "bai002a-c2"})
+        self.assertFalse(state["bai002a-c2"].get("review"))
+        self.assertEqual(seeds["bai002a-F"], 21)
+        self.assertFalse(state["bai002a-F"]["ok"])            # khung nguồn phải được soát lại
+        self.assertEqual(state["bai002a-c2"]["tries"], 0)     # clip có thêm một lượt đổi hạt giống nữa
+        self.assertEqual(state["bai002a-c2"]["tier"], 1)
+
+    def test_after_the_escalation_round_it_asks_for_a_person(self):
+        state, seeds = {"bai002a-F": {"md5": "f", "ok": True}}, {}
+        have = {"bai002a-F", "bai002a-c2"}
+        self.exhaust(state, seeds, "bai002a-c2", 4, have)
+        self.exhaust(state, seeds, "bai002a-c2", 3, have)
+        self.assertFalse(state["bai002a-c2"].get("review"))
+        soat.record(state, seeds, "bai002a-c2", "m9", ["x"], have)
+        self.assertTrue(state["bai002a-c2"]["review"])
+
+    def test_item_without_a_source_frame_goes_straight_to_review(self):
+        state, seeds = {}, {}
+        self.exhaust(state, seeds, "bai002c-den", 4)
+        self.assertTrue(state["bai002c-den"]["review"])
+
+    def test_the_source_frame_keeps_its_own_state_but_loses_its_pass(self):
+        state, seeds = {"bai002a-F": {"md5": "f", "ok": True, "tries": 2}}, {}
+        self.exhaust(state, seeds, "bai002a-c2", 4, {"bai002a-F", "bai002a-c2"})
+        self.assertEqual(state["bai002a-F"]["tries"], 0)
+
+
+class RetryErrorsTest(unittest.TestCase):
+    """07/12: 601a-c3 hết 3 lượt vì ComfyUI quá hạn (GPU bận), rồi bị bỏ vĩnh viễn. Lỗi máy thì chờ rồi thử lại, có trần."""
+
+    def test_error_is_retried_after_the_wait(self):
+        st = {"k": {"job": "j", "tries": 3, "err": "Quá 2400 giây", "err_at": 1000, "rounds": 1}}
+        soat.retry_errors(st, now=1000 + soat.RETRY_AFTER + 1)
+        self.assertEqual(st["k"], {"job": "j", "tries": 0, "rounds": 1})
+
+    def test_error_is_left_alone_while_waiting(self):
+        st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": 1}}
+        soat.retry_errors(st, now=1000 + 60)
+        self.assertIn("err", st["k"])
+
+    def test_gives_up_after_the_round_cap(self):
+        st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": soat.RETRY_ROUNDS}}
+        soat.retry_errors(st, now=10**9)
+        self.assertIn("err", st["k"])
+
+    def test_error_without_a_timestamp_is_treated_as_old(self):
+        st = {"k": {"tries": 3, "err": "x"}}
+        soat.retry_errors(st, now=10**9)
+        self.assertNotIn("err", st["k"])
 
 
 if __name__ == "__main__":

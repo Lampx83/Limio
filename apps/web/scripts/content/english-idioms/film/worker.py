@@ -157,6 +157,9 @@ def lesson_body(key, seed):
 def body_for(key, shots):
     seed = seed_of(key)
     if key.startswith("bai"): return lesson_body(key, seed)
+    if key.startswith("song-"):                                   # clip cho video bài hát «Leo's First Week» (song_clips.json): clip từ khung phim đã có
+        c = json.load(open(os.path.join(HERE, "song_clips.json")))[key]
+        return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(c["frame"])), "prompt": c["prompt"]}
     if key.startswith("set_"):                                    # tranh nền khuôn video (sets.py); hạt giống nằm trong khoá
         name, n = key[4:].rsplit("-", 1)
         return {"kind": "image", "size": "16:9", "seed": int(n), "quality": "high", "negative_prompt": SET_NEG, "prompt": f"{SET_LOOK}. {SETS[name]}"}
@@ -347,6 +350,7 @@ def serve_keys(keys, shots):
             failed[key] = time.time(); print("không soát được", key, f"{type(e).__name__}: {e}"[:300], flush=True)
         return True
     while True:
+        soat.retry_errors(st, time.time())
         sweep(keys)
         waiting = unchecked(keys)
         if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó
@@ -400,10 +404,12 @@ def take(todo, shots, only):
             try: call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "chờ máy sinh sẵn sàng"})
             except Exception as e2: print("trả việc không được", e2, flush=True)
             time.sleep(45); return True
-        n = st.get(key, {}).get("tries", 0) + 1
+        old = st.get(key, {})
+        n = old.get("tries", 0) + 1
         try: call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": msg, "retry": n < 3})
         except Exception as e2: print("báo lỗi không được", e2, flush=True)
-        st[key] = {"job": j["id"], "tries": n, **({"err": msg} if n >= 3 else {})}; save(); time.sleep(30)
+        rounds = old.get("rounds", 0) + (1 if n >= 3 else 0)        # hết 3 lượt = một vòng; soat.retry_errors cho thử lại sau 30 phút
+        st[key] = {"job": j["id"], "tries": n, **({"err": msg, "err_at": time.time()} if n >= 3 else {}), **({"rounds": rounds} if rounds else {})}; save(); time.sleep(30)
     return True
 
 
