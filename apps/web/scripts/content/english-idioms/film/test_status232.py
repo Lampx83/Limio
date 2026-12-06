@@ -11,6 +11,10 @@ class StatusTest(unittest.TestCase):
     def test_counts_split_frames_from_clips(self):
         self.assertEqual(s.film_counts(KEYS, LOG), {"khung": (3, 3), "clip": (2, 3)})
 
+    def test_existing_files_count_even_without_a_log_line(self):
+        self.assertEqual(s.film_counts(KEYS, LOG, exists=lambda k: k == "bai601b-c1")["clip"], (3, 3))
+        self.assertEqual(s.films_ready(KEYS, LOG, exists=lambda k: k == "bai601b-c1"), (2, 2))
+
     def test_a_film_is_ready_only_when_every_key_is_done(self):
         self.assertEqual(s.films_ready(KEYS, LOG), (1, 2))
 
