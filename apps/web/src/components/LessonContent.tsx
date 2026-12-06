@@ -125,8 +125,11 @@ export default function LessonContent({
   hskLang = "vi",
   hskStartNo = 0,
   hskAuthored = false,
+  readAloud = false,
 }: {
   items: ContentItem[];
+  /** Học viên của khoá tiếng Anh: thẻ từ có nút «Nói thử» câu ví dụ. */
+  readAloud?: boolean;
   /**
    * Cả bài là bài tác giả soạn (tính trên TOÀN BÀI, không chỉ trên `items`). Phần đuôi sau khối luyện cuối được dựng riêng nên có thể không còn khối nào mang
    * nhãn mục tiêu/tổng kết; thiếu cờ này thì đuôi bị coi là bài sách và ký hiệu pinyin {{汉字^pīnyīn}} hiện thô.
@@ -197,6 +200,7 @@ export default function LessonContent({
                           numberTranscripts={numberTranscripts}
                           hskKind={plan.kinds[idx]}
                           hskLang={hskLang}
+                          readAloud={readAloud}
                         />
                       </div>
                     );
@@ -216,6 +220,7 @@ export default function LessonContent({
               numberTranscripts={numberTranscripts}
               hskKind={plan?.kinds[idx]}
               hskLang={hskLang}
+              readAloud={readAloud}
             />
           )}
         </div>
@@ -292,8 +297,10 @@ function ContentBlock({
   numberTranscripts,
   hskKind,
   hskLang,
+  readAloud,
 }: {
   type: string;
+  readAloud?: boolean;
   hskLang?: "vi" | "en";
   payload: unknown;
   itemId: string;
@@ -394,7 +401,7 @@ function ContentBlock({
       if (items.length === 0) return null;
       // Giao diện bài HSK: tab Từ vựng mở sẵn ở thẻ lật (pinyin, nghĩa, ví dụ), kiểu của mục Từ mới bài HSK.
       if (hskKind) return <HskVocabView title={p.title} items={items} lang={hskLang} trackUrl={typeof p.audioUrl === "string" ? p.audioUrl : undefined} />;
-      return <VocabListView title={p.title} readingLabel={p.readingLabel} items={items} />;
+      return <VocabListView title={p.title} readingLabel={p.readingLabel} items={items} readAloudId={readAloud ? itemId : undefined} />;
     }
     case "dialogue": {
       const p = (payload ?? {}) as {

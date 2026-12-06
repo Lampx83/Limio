@@ -8,6 +8,7 @@ import { SOURCE_TEXT_COLOR } from "@/lib/langText";
 import { stripPinyinTokens } from "@/lib/hskAuthored";
 import { useExclusiveAudio } from "./useExclusiveAudio";
 import VocabFlashcards from "./VocabFlashcards";
+import ReadAloudButton from "./ReadAloudButton";
 import { useT } from "@/lib/i18n/client";
 
 const VIEW_KEY = "limio:vocab-view";
@@ -47,12 +48,15 @@ export default function VocabListView({
   items,
   initialShowReading = true,
   initialShowMeaning = true,
+  readAloudId,
 }: {
   title?: string;
   readingLabel?: string;
   items: VocabViewItem[];
   initialShowReading?: boolean;
   initialShowMeaning?: boolean;
+  /** Id khối từ vựng khi người xem là học viên được «Nói thử» câu ví dụ; không có thì không hiện nút. */
+  readAloudId?: string;
 }) {
   const t = useT();
   const [showReading, setShowReading] = useState(initialShowReading);
@@ -240,6 +244,7 @@ export default function VocabListView({
                       {it.exampleMeaning}
                     </p>
                   )}
+                  {readAloudId && <ReadAloudButton contentItemId={readAloudId} itemId={it.id} />}
                 </div>
               )}
             </li>
