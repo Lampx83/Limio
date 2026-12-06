@@ -35,6 +35,8 @@ export const LearningEventType = {
   FlashcardReminderEnabled: "flashcard.reminder.enabled",
   FlashcardReminderDisabled: "flashcard.reminder.disabled",
   FlashcardReminderSent: "flashcard.reminder.sent",
+  // Đọc to câu ví dụ của thẻ từ, máy so từng từ. Payload: VocabExampleReadAloudPayload — chỉ id và số, không mang chữ.
+  VocabExampleReadAloud: "vocab.example.read_aloud",
   // Ôn lại câu làm sai (docs/tieu-chi/on-lai-cau-sai.md). Payload: questionId, quizId, correct, intervalDays, reviewId —
   // KHÔNG mang câu trả lời. Idempotent qua eventKey `review.question.answered:<userId>:<reviewId>`.
   ReviewQuestionAnswered: "review.question.answered",
@@ -672,6 +674,15 @@ export interface FlashcardReminderPayload {
   courseId: string;
   /** Tắt từ nút trên trang ôn, hay từ đường dẫn trong thư. */
   source: "settings" | "email_link";
+}
+
+export interface VocabExampleReadAloudPayload {
+  courseId: string;
+  contentItemId: string;
+  itemId: string;
+  matched: number;
+  total: number;
+  durationSec: number;
 }
 
 export interface FlashcardReminderSentPayload {

@@ -197,7 +197,7 @@ export async function transcribeRolePlayTurn(
  * Không lưu gì, không ghi sự kiện.
  */
 export async function transcribePreviewVoice(
-  args: { userId: string; language: string | null; audio: AudioPayload },
+  args: { userId: string; language: string | null; audio: AudioPayload; allowShort?: boolean },
   deps: SttDeps,
   db: PrismaClient = prisma,
 ): Promise<PracticeVoiceResult> {
@@ -205,7 +205,7 @@ export async function transcribePreviewVoice(
 }
 
 async function transcribeSpokenAnswer(
-  args: { userId: string; language: string | null; audio: AudioPayload },
+  args: { userId: string; language: string | null; audio: AudioPayload; allowShort?: boolean },
   deps: SttDeps,
   db: PrismaClient,
 ): Promise<PracticeVoiceResult> {
@@ -232,7 +232,8 @@ async function transcribeSpokenAnswer(
   }
   const text = (deps.normalizeText ? deps.normalizeText(stt.text, language) : stt.text).trim();
   const metrics = measureSpeech(text, stt.words, stt.durationSec, stt.speechSegments);
-  if (metrics.silent) throw new PracticeFeedbackError("no_speech");
+  // Đọc to một câu: nói được một hai từ vẫn có kết quả để xem; chỉ không có chữ nào mới là «không nghe thấy tiếng nói».
+  if (args.allowShort ? !text : metrics.silent) throw new PracticeFeedbackError("no_speech");
   return { text, durationSec: stt.durationSec, metrics };
 }
 
