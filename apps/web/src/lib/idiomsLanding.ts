@@ -67,7 +67,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     booksSub: "Start with Book 1. The next Books are on the way.",
     bookOpen: "Open now",
     bookSoon: "Coming soon",
-    bookIntro: "Book 1: Everyday Favourites",
+    bookIntro: "Book 1: Everyday Favorites",
     stepsTitle: "How it works",
     steps: [
       { t: "Read", d: "Open the flip book online. Each lesson tells you what an idiom means and where it comes from." },
@@ -114,7 +114,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     booksSub: "Bắt đầu với Book 1. Các Book tiếp theo đang được làm.",
     bookOpen: "Mở học ngay",
     bookSoon: "Sắp ra mắt",
-    bookIntro: "Book 1: Everyday Favourites",
+    bookIntro: "Book 1: Everyday Favorites",
     stepsTitle: "Học như thế nào",
     steps: [
       { t: "Đọc", d: "Mở sách lật trực tuyến. Mỗi bài cho biết thành ngữ nghĩa là gì và đến từ đâu." },
