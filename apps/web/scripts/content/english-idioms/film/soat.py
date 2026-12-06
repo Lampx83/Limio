@@ -7,6 +7,7 @@ Soát bằng máy không bắt được mọi lỗi hình (dáng, tay, trang ph�
 """
 import base64, json, os, subprocess, urllib.request
 
+from book1 import HEADS
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
@@ -35,6 +36,7 @@ EXPECT = {                                            # đếm theo mô tả khu
     "bai501e-den": _e(2), "bai501e-F": _e(2), "bai501e-T": _e(2), "bai501e-P": _e(2),
     "bai501f-den": _e(2), "bai501f-F": _e(2), "bai501f-T": _e(2), "bai501f-P": _e(1, 1),
 }
+EXPECT.update({f"{film}-{frame}": _e(*heads) for film, four in HEADS.items() for frame, heads in zip(FRAMES, four)})
 ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '{"people": <number of human characters in the foreground; ignore a blurred background crowd and do not count reflections in mirrors>, '
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '

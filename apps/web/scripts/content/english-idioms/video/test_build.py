@@ -11,9 +11,15 @@ from lessons import LESSON_FILMS
 
 
 class WordingTest(unittest.TestCase):
-    def test_only_lessons_of_the_six_idiom_syllabus_are_built(self):
-        """Bài 4 thành ngữ đã ẩn khỏi khoá từ 05/12: không ráp nữa."""
-        self.assertEqual(build.lessons(), [501])
+    def test_only_lessons_of_the_reordered_course_are_built(self):
+        """Khoá đã xếp bài dễ lên trước: phim mang số bài cũ (dưới 600) không còn bài để vào."""
+        self.assertEqual(build.lessons(), [601, 602, 603, 604, 605])
+
+    def test_every_lesson_of_book_1_has_six_opening_lines(self):
+        for lesson in build.lessons():
+            data = build.intro_data(lesson)
+            self.assertEqual(len(data["items"]), 6, lesson)
+            self.assertEqual(data["count"], "6 idioms")
 
     def test_intro_of_a_six_idiom_lesson_counts_to_six(self):
         data = build.intro_data(501)

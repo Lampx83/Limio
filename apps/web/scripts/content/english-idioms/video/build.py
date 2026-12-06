@@ -20,8 +20,11 @@ TEMPLATES = os.environ.get("TEMPLATES", os.path.expanduser("~/idiom-templates"))
 STATE = os.path.join(OUT, "..", "build.json")
 KIND, WORKER = "idiom-publish", "limio-idiom-build"
 VERSION = "v1"                                             # đổi khi đổi khuôn: bài đã gửi sẽ được ráp và gửi lại
-# mã bài → (chữ to trên video mở bài, câu chủ đề); mã 500+n là Lesson n của đề cương 6 thành ngữ
-LESSON_TOPICS = {2: ("Numbers", "Idioms with numbers"), 3: ("Animals", "Idioms with animals"), 501: ("Gossip", "When gossip spreads fast")}
+# mã bài → (chữ to trên video mở bài, câu chủ đề); mã 600+n là Lesson n của khoá sau lần xếp bài dễ lên trước
+LESSON_TOPICS = {2: ("Numbers", "Idioms with numbers"), 3: ("Animals", "Idioms with animals"), 501: ("Gossip", "When gossip spreads fast"),
+                 601: ("Effort", "Working hard and taking it easy"), 602: ("Learning", "When learning gets tough"),
+                 603: ("Love", "When love feels new"), 604: ("Choices", "How to decide what to do"), 605: ("Feelings", "When worry makes you angry")}
+FIRST = 600                       # bài dưới số này thuộc cách xếp cũ, không còn bài để nhận video
 WORDS = {4: "four", 6: "six"}
 # lời mở đầu mỗi cảnh 1 do ai nói và đọc bằng giọng nào (bốn người đầu theo Bài 1 đã duyệt)
 SPEAKERS = {ROSIE: ("rosie", "af_bella"), GRANDPA: ("arthur", "bm_george"), LEO: ("leo", "am_michael"), CLAIRE: ("claire", "bf_emma"),
@@ -33,8 +36,8 @@ FACE = ('Find the head of the character in this picture, including all of the ha
 
 
 def lessons():
-    """Chỉ ráp bài của đề cương 6 thành ngữ (mã từ 500): bài 4 thành ngữ đã ẩn khỏi khoá từ 05/12."""
-    return sorted({int(k[3:6]) for k in LESSON_FILMS if int(k[3:6]) >= 500})
+    """Chỉ ráp bài của khoá đang chạy (mã từ 600): bài 4 thành ngữ đã ẩn, số bài 5xx đã đổi chỗ."""
+    return sorted({int(k[3:6]) for k in LESSON_FILMS if int(k[3:6]) >= FIRST})
 
 
 def films_of(lesson):
