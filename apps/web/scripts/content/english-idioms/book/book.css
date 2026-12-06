@@ -376,9 +376,11 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .book-index .body { gap: 1.3mm; }
 .book-index h2 { margin-bottom: 0.5mm; }
 .book-index h3 { font-size: 9.6pt; margin-top: 0.6mm; }
-.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.2mm; }
+.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.6mm; }
+.pick-col { display: flex; flex-direction: column; gap: 1.1mm; min-width: 0; }
+.pick-col h3 { text-align: center; margin: 0 0 0.4mm; }
 .pick { margin: 0; }
-.pick img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0.25mm solid var(--gold); }
+.pick img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 0.25mm solid var(--gold); }
 .pick figcaption { display: flex; flex-direction: column; margin-top: 0.7mm; text-align: center; font: 400 7pt/1.18 var(--text); }
 .pick figcaption b { font: 400 8.6pt var(--display); color: var(--teal); }
 .walls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8mm 4mm; }
@@ -391,3 +393,19 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .plan td:first-child { text-align: left; white-space: nowrap; }
 .plan td + td { border-left: 0.18mm solid var(--rule); }
 .plan td u { display: block; height: 8mm; text-decoration: none; }
+
+/* ---- bìa vòng ba mươi thành ngữ (volume.ts, --accent là màu nền của Book) ---- */
+.ring { background: radial-gradient(ellipse 80% 70% at 50% 55%, color-mix(in srgb, var(--accent) 78%, #fff 22%) 0%, var(--accent) 52%, color-mix(in srgb, var(--accent) 45%, #000 55%) 100%); color: var(--cream); }
+.ring .frame, .ring .fleuron { stroke: var(--foil); }
+.ring .frame .f { fill: var(--foil); }
+.ring::before { content: ""; position: absolute; left: 33mm; top: 70mm; width: 130mm; height: 122mm; border-radius: 50%; background: radial-gradient(circle, rgba(255, 224, 140, .38) 0%, rgba(255, 224, 140, 0) 70%); }
+.foil { background: linear-gradient(180deg, #fbeab0 0%, #e2bb62 42%, #b88a38 58%, #f1d584 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0.35mm 0.5mm rgba(0, 0, 0, .35)); }
+.ring .cover-title { top: 17mm; }
+.ring .cover-title h1 { font-size: 42pt; }
+.ring .cover-title p { margin-top: 2.2mm; font-size: 12pt; color: #ecdcb0; }
+.bead-ring { position: absolute; left: 23.25mm; top: 54mm; width: 150mm; height: 154mm; border-radius: 50%; border: 0.3mm solid rgba(220, 180, 97, .55); }
+.bead { position: absolute; border-radius: 50%; object-fit: cover; background: #f3ead8; box-shadow: 0 0 0 0.5mm var(--accent), 0 0 0 0.85mm var(--foil), 0 0.6mm 1.4mm rgba(0, 0, 0, .5); }
+.cover-oval { position: absolute; top: 76mm; left: 38.25mm; width: 120mm; height: 110mm; border-radius: 50%; overflow: hidden; background: #f3ead8; box-shadow: 0 0 0 1.1mm var(--accent), 0 0 0 1.6mm var(--foil), 0 0 0 2.8mm var(--accent), 0 0 0 3.1mm var(--foil), 0 2mm 6mm rgba(0, 0, 0, .5); }
+.cover-oval img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.ring .cover-foot { bottom: 15mm; }
+.ring .cover-foot p { font: 400 14pt var(--display); color: var(--foil); }
