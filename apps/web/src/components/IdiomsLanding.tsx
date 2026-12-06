@@ -9,8 +9,14 @@ import { IDIOMS_BOOK_SLOTS, IDIOMS_COPY, IDIOMS_SLUG, type IdiomsLang } from "@/
  * lưới nội dung, các Book, ba bước, chân trang. Màu lấy từ bìa sách (lục đậm, vàng kim, kem). Server component, không gọi DB.
  */
 const ICONS = [Palette, Film, Headphones, MessagesSquare, ListChecks, ScanLine];
-/** Màu bìa của từng Book (khớp COVER_COLOURS trong scripts/content/english-idioms/book/volume.ts). */
-const BOOK_COLOURS = ["#0f1650", "#0f5e57", "#5a1a2b", "#1d4a2a", "#3d1f5c"];
+/** Sắc bìa của từng Book: nền nhạt và màu tên (khớp .sage, .blue… trong scripts/content/english-idioms/book/book.css). */
+const BOOK_TONES = [
+  { bg: "#d9e6dc", fg: "#0f5e57" },
+  { bg: "#dde3f1", fg: "#1b2a6b" },
+  { bg: "#f3e1c9", fg: "#7a3a22" },
+  { bg: "#f2dcdc", fg: "#7b2b3a" },
+  { bg: "#e4dcf0", fg: "#47306f" },
+];
 
 export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; children?: React.ReactNode }) {
   const c = IDIOMS_COPY[lang];
@@ -68,7 +74,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
           <div className="mx-auto w-full max-w-[22rem] lg:max-w-none">
             <Image
               src="/brand/idioms/book1-cover.jpg"
-              alt="English Idioms, Book 1: the cover, a ring of thirty small pictures around a girl and her grandfather reading under an apple tree"
+              alt="English Idioms, Book 1: the cover: a girl and her grandfather reading a book under an apple tree"
               width={900}
               height={1110}
               priority
@@ -120,11 +126,11 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               const open = i === 0;
               const body = (
                 <div
-                  className={`flex aspect-[196/241] flex-col items-center justify-between rounded-md p-4 text-center text-[#f8f0dc] shadow-lg ring-1 ring-[#dcb461]/70 ${open ? "" : "opacity-60"}`}
-                  style={{ backgroundColor: BOOK_COLOURS[i] }}
+                  className={`flex aspect-[196/241] flex-col items-center justify-between rounded-md p-4 text-center shadow-lg ring-1 ring-[#b0853a]/50 ${open ? "" : "opacity-60"}`}
+                  style={{ backgroundColor: BOOK_TONES[i]?.bg, color: BOOK_TONES[i]?.fg }}
                 >
-                  <span className="text-sm font-semibold text-[#f1d584]">English Idioms</span>
-                  <span className="text-4xl font-extrabold text-[#f1d584]">{i + 1}</span>
+                  <span className="text-sm font-semibold">English Idioms</span>
+                  <span className="text-4xl font-extrabold">{i + 1}</span>
                   <span className="text-xs">{open ? c.bookOpen : c.bookSoon}</span>
                 </div>
               );

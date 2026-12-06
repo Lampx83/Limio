@@ -16,27 +16,20 @@ const own = (volume: Volume, tail: string) => `l${600 + (volume.number - 1) * 5}
 const bookName = (volume: Volume) => `Book ${volume.number}`;
 const idiomMark = (lesson: Book, k: number) => `idiom-${lesson.number}-${k + 1}`;
 
-/** Màu nền bìa của từng Book, lần lượt rồi quay vòng; bìa mỗi Book có vòng ba mươi thành ngữ của chính Book đó. */
-export const COVER_COLOURS = ["#0f1650", "#0f5e57", "#5a1a2b", "#1d4a2a", "#3d1f5c", "#4a2a14"];
+/** Sắc nền bìa của từng Book (khai ở book.css: .sage, .blue, .sand, .rose, .lilac, .mist), lần lượt rồi quay vòng. */
+export const COVER_TONES = ["sage", "blue", "sand", "rose", "lilac", "mist"];
 
+/** Bìa đơn giản: một tranh mềm viền, tên khoá, tên Book, nền nhẹ theo sắc của Book. Không khung hoa văn. */
 function cover(volume: Volume): Page {
-  const pics = volume.lessons.flatMap((l) => l.lesson.idioms.map((_, n) => pictureOf(l, n + 1)));
-  const [cx, cy, rx, ry] = [98.25, 131, 75, 77];
-  const size = Math.min(16, ((2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2)) / pics.length) * 0.9);
-  const beads = pics.map((src, i) => {
-    const t = (2 * Math.PI * i) / pics.length - Math.PI / 2;
-    return `<img class="bead" style="left:${(cx + rx * Math.cos(t) - size / 2).toFixed(2)}mm;top:${(cy + ry * Math.sin(t) - size / 2).toFixed(2)}mm;width:${size.toFixed(2)}mm;height:${size.toFixed(2)}mm" src="${src}" alt="">`;
-  });
   // Book 1 có tranh vẽ riêng; Book khác tạm lấy tranh thành ngữ đầu của bài giữa cho đến khi có tranh vẽ riêng
-  const hero = volume.number === 1 ? "assets/art-frontis.webp" : pictureOf(volume.lessons[2]!, 1);
+  const own = volume.number === 1;
+  const hero = own ? "assets/art-frontis.webp" : pictureOf(volume.lessons[2]!, 1);
   return {
-    cls: "ring cover",
+    cls: `soft cover ${COVER_TONES[(volume.number - 1) % COVER_TONES.length]}`,
     folio: false,
-    accent: COVER_COLOURS[(volume.number - 1) % COVER_COLOURS.length],
-    art: `<div class="cover-title"><h1 class="foil">English Idioms</h1><p>${bookName(volume)}: ${esc(volume.name)}</p></div>
-      <div class="bead-ring"></div>${beads.join("")}
-      <div class="cover-oval"><img src="${hero}" alt=""></div>
-      <div class="cover-foot"><p>Thirty idioms in pictures</p></div>`,
+    frame: false,
+    art: `<img class="plate${own ? "" : " wide"}" src="${hero}" alt="">
+      <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p></div>`,
   };
 }
 

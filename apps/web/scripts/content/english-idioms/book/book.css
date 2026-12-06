@@ -394,18 +394,20 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .plan td + td { border-left: 0.18mm solid var(--rule); }
 .plan td u { display: block; height: 8mm; text-decoration: none; }
 
-/* ---- bìa vòng ba mươi thành ngữ (volume.ts, --accent là màu nền của Book) ---- */
-.ring { background: radial-gradient(ellipse 80% 70% at 50% 55%, color-mix(in srgb, var(--accent) 78%, #fff 22%) 0%, var(--accent) 52%, color-mix(in srgb, var(--accent) 45%, #000 55%) 100%); color: var(--cream); }
-.ring .frame, .ring .fleuron { stroke: var(--foil); }
-.ring .frame .f { fill: var(--foil); }
-.ring::before { content: ""; position: absolute; left: 33mm; top: 70mm; width: 130mm; height: 122mm; border-radius: 50%; background: radial-gradient(circle, rgba(255, 224, 140, .38) 0%, rgba(255, 224, 140, 0) 70%); }
-.foil { background: linear-gradient(180deg, #fbeab0 0%, #e2bb62 42%, #b88a38 58%, #f1d584 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0.35mm 0.5mm rgba(0, 0, 0, .35)); }
-.ring .cover-title { top: 17mm; }
-.ring .cover-title h1 { font-size: 42pt; }
-.ring .cover-title p { margin-top: 2.2mm; font-size: 12pt; color: #ecdcb0; }
-.bead-ring { position: absolute; left: 23.25mm; top: 54mm; width: 150mm; height: 154mm; border-radius: 50%; border: 0.3mm solid rgba(220, 180, 97, .55); }
-.bead { position: absolute; border-radius: 50%; object-fit: cover; background: #f3ead8; box-shadow: 0 0 0 0.5mm var(--accent), 0 0 0 0.85mm var(--foil), 0 0.6mm 1.4mm rgba(0, 0, 0, .5); }
-.cover-oval { position: absolute; top: 76mm; left: 38.25mm; width: 120mm; height: 110mm; border-radius: 50%; overflow: hidden; background: #f3ead8; box-shadow: 0 0 0 1.1mm var(--accent), 0 0 0 1.6mm var(--foil), 0 0 0 2.8mm var(--accent), 0 0 0 3.1mm var(--foil), 0 2mm 6mm rgba(0, 0, 0, .5); }
-.cover-oval img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
-.ring .cover-foot { bottom: 15mm; }
-.ring .cover-foot p { font: 400 14pt var(--display); color: var(--foil); }
+/* ---- bìa đơn giản (volume.ts): nền nhẹ theo sắc của Book, một tranh mềm viền ---- */
+.soft { background: var(--bg); }
+.soft::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 55% at 50% 38%, rgba(255, 252, 244, .95) 0%, rgba(255, 252, 244, 0) 70%), linear-gradient(180deg, var(--wash) 0%, rgba(255, 255, 255, 0) 48%, var(--wash2) 100%); }
+.soft::after { content: ""; position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .33 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.soft .plate { position: absolute; z-index: 1; top: 13mm; left: 31mm; width: 134.5mm; height: 166mm; object-fit: cover; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 66% 60% at 50% 47%, #000 54%, transparent 98%); mask-image: radial-gradient(ellipse 66% 60% at 50% 47%, #000 54%, transparent 98%); }
+.soft .plate.wide { top: 40mm; height: 100mm; }
+.cover-ttl { position: absolute; z-index: 1; top: 186mm; left: 0; right: 0; text-align: center; }
+.cover-ttl h1 { font: 400 36pt/1.05 var(--display); color: var(--title); }
+.cover-rule { display: block; position: relative; width: 30mm; height: 0.3mm; margin: 4.4mm auto; background: var(--gold); }
+.cover-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.5mm; height: 1.5mm; background: var(--gold); transform: translate(-50%, -50%) rotate(45deg); }
+.cover-ttl p { font: italic 400 11.5pt var(--text); color: var(--sub); }
+.sage { --bg: #eef2e6; --wash: #cfe0d4; --wash2: #e2ead9; --title: #0f5e57; --sub: #5b6b52; }
+.blue { --bg: #eef0f3; --wash: #d3dcee; --wash2: #e4e9f3; --title: #1b2a6b; --sub: #5a6485; }
+.sand { --bg: #f6eedb; --wash: #f2dcc2; --wash2: #f4e6cc; --title: #7a3a22; --sub: #8a6a4a; }
+.rose { --bg: #f6eceb; --wash: #f0d6d6; --wash2: #f4e3e1; --title: #7b2b3a; --sub: #8d6168; }
+.lilac { --bg: #f1eef5; --wash: #ddd3ec; --wash2: #e8e2f1; --title: #47306f; --sub: #6f6389; }
+.mist { --bg: #eef2f3; --wash: #d3e3e8; --wash2: #e2ecee; --title: #1f5566; --sub: #5a7480; }
