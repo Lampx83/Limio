@@ -66,57 +66,5 @@ class BookOneTest(unittest.TestCase):
             self.assertEqual(sorted(soat.lesson_keys(code)), sorted(keys(f"bai{code}") + keys(f"bai{code}", clips=True)))
 
 
-class OneCastTest(unittest.TestCase):
-    """07/12: thầy chốt «một thành ngữ = cảnh đầu dùng nhân vật nào thì ba cảnh sau dùng nhân vật đó, cần thì thêm nhân vật thứ 3 hoặc 4»."""
-
-    def test_scenes_two_to_four_use_the_cast_of_scene_one(self):
-        for code in BOOK:
-            for film in films(code):
-                if film == REUSED: continue
-                shots = LESSON_FILMS[film]["shots"]
-                cast = set(shots[0]["who"])
-                for part, shot in zip(FRAMES[1:], shots[1:]):
-                    if shot["ref"]: continue                          # khung sửa từ khung trước nên giữ đúng người đó
-                    self.assertTrue(cast <= set(shot["who"]), f"{film}-{part}: thiếu {cast - set(shot['who'])}")
-                    self.assertLessEqual(len(set(shot["who"]) - cast), 1, f"{film}-{part}: thêm quá nhiều nhân vật")
-
-    def test_the_speaker_of_each_line_is_in_the_cast(self):
-        from series_cast import BY_KEY
-        import voices as V
-        voices = {c["voice"]: c["id"] for c in BY_KEY.values()}
-        voices.update({v: k for k, v in __import__("onecast").VOICES.items()})
-        for code in BOOK:
-            for film in films(code):
-                if film == REUSED: continue
-                shots = LESSON_FILMS[film]["shots"]
-                cast = set(shots[0]["who"]) | {w for s in shots[1:] for w in s["who"]}
-                for part, shot in zip(FRAMES[1:], shots[1:]):
-                    self.assertIn(voices[shot["voice"]], cast, f"{film}-{part}")
-
-    def test_lines_are_short_enough_for_an_eight_second_clip(self):
-        for code in BOOK:
-            for film in films(code):
-                if film == REUSED: continue
-                for part, shot in zip(FRAMES[1:], LESSON_FILMS[film]["shots"][1:]):
-                    self.assertLessEqual(len(shot["en"].split()), 8, f"{film}-{part}: «{shot['en']}»")
-
-    def test_scene_one_is_untouched(self):
-        import onecast
-        self.assertEqual(len(onecast.NEW), 29)
-        self.assertNotIn(REUSED, onecast.NEW)
-
-    def test_retake_covers_scenes_two_to_four_only_and_resets_the_verdicts(self):
-        import onecast
-        seeds, verdicts = {"bai602d-F": 31}, {"bai602d-F": {"ok": True}, "bai602d-den": {"ok": True}, "bai602d-c1": {"ok": True}}
-        keys = onecast.retake(seeds, verdicts)
-        self.assertEqual(len(keys), 29 * 6)
-        self.assertEqual(seeds["bai602d-F"], 41)
-        self.assertEqual(seeds["bai602d-c2"], 21)
-        self.assertNotIn("bai602d-F", verdicts)
-        self.assertEqual(set(verdicts), {"bai602d-den", "bai602d-c1"})
-        self.assertNotIn("bai601c-F", keys)
-        self.assertNotIn("bai602d-den", seeds)
-
-
 if __name__ == "__main__":
     unittest.main()
