@@ -10,7 +10,7 @@
  * Idempotent: tên→URL lưu ở <dir>/media-map.json (không tải lại), khối đã chứa URL thì bỏ qua.
  * Không đổi trạng thái khoá (vẫn nháp). Chỉ đọc khối richtext (prod có loại nội dung mới hơn client).
  */
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,16 +39,19 @@ async function main() {
   const mapFile = join(dir, "media-map.json");
   const map: Record<string, string> = existsSync(mapFile) ? JSON.parse(readFileSync(mapFile, "utf8")) : {};
   async function upload(file: string): Promise<string> {
-    if (map[file]) return map[file]!;
+    // khoá theo nội dung: ảnh vẽ lại cùng tên tệp thì được tải lên bản mới, không dùng lại địa chỉ ảnh cũ
+    const sig = existsSync(join(dir, file)) ? createHash("sha1").update(readFileSync(join(dir, file))).digest("hex").slice(0, 10) : "";
+    const slot = `${file}#${sig}`;
+    if (map[slot]) return map[slot]!;
     if (dryRun) return `/dry-run/${file}`;
     const now = new Date();
     const filename = `${owner!.userId}-${now.getTime()}-${randomBytes(8).toString("hex")}${extname(file).toLowerCase()}`;
     const key = lessonImageKey(now, filename);
     await storageFor(key).put(key.key, readFileSync(join(dir, file)), "image/webp");
-    map[file] = `/api/lesson-media/images/${filename}`;
+    map[slot] = `/api/lesson-media/images/${filename}`;
     writeFileSync(mapFile, JSON.stringify(map, null, 2));
-    console.log(`  đã tải ${file} → ${map[file]}`);
-    return map[file]!;
+    console.log(`  đã tải ${file} → ${map[slot]}`);
+    return map[slot]!;
   }
 
   const lessons = [...new Set(book.idioms.map((i) => i.lesson))].sort((a, b) => a - b);

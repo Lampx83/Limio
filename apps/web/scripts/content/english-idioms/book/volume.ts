@@ -24,7 +24,7 @@ export const COVER_CLOTHS = 5;
  * Nền bìa: icon nét có sẵn (Lucide, giấy phép ISC, xem cover-icons.json) lặp nhỏ, sát nhau, xoay nhiều hướng.
  * Vị trí và góc xoay lấy từ số Book nên dựng lại thì ra y hệt.
  */
-function coverWall(volume: Volume): string {
+export function coverWall(volume: { number: number }): string {
   const names = Object.keys(COVER_ICONS) as (keyof typeof COVER_ICONS)[];
   let seed = Math.imul(volume.number, 2654435761) >>> 0;
   const rnd = () => {

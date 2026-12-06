@@ -12,14 +12,14 @@ Luật chung (ở [01](01-series-bible.md) §3): 3D điện ảnh gia đình, **
 - **Tính cách:** hiểu mọi thứ theo nghĩa đen, tò mò, trung thực, thích sưu tập vật nhỏ (nút áo, nắp chai). **Muốn:** hiểu cho ra nghĩa câu người lớn nói. **Sợ:** bị cười vì hỏi ngốc. **Điểm yếu:** hay làm theo nghĩa đen trước khi hỏi xong. **Điểm đáng yêu:** dám hỏi, nên người lớn phải nói rõ ràng.
 - **Giọng:** giọng Hà Nội của bé, thỉnh thoảng chêm «nghen», «hông» học từ mẹ và bà, ông sửa lại. Lanh lảnh, nói nhanh khi hào hứng.
 - **Câu cửa miệng:** «Nghĩa đen hay nghĩa bóng ạ?» và «Con thử nhé!».
-- **Ngoại hình:** tóc bob ngang cằm có mái bằng, kẹp tóc hình con cá màu vàng, má hơi tròn, mắt to, nốt ruồi nhỏ gần khoé mắt phải.
-- **Trang phục cố định (mùa đông):** áo len cam đất, yếm jean xanh nhạt, tất kẻ, giày vải trắng, ba lô nhỏ hình con cá bống (không logo, không chữ).
-- **`look`:** `a petite eight-year-old Vietnamese girl with a chin-length black bob and straight fringe, a small yellow fish-shaped hair clip, round cheeks, big dark eyes, a tiny beauty mark near the right eye, an earthy orange knitted jumper over light-blue denim dungarees, striped socks, white canvas shoes, a small fish-shaped backpack`
+- **Ngoại hình:** tóc bob ngang cằm có mái bằng, má hơi tròn, mắt to, nốt ruồi nhỏ gần khoé mắt phải.
+- **Trang phục cố định (mùa đông):** áo len cam đất, yếm jean xanh nhạt, tất kẻ, giày vải trắng.
+- **`look`:** `a petite eight-year-old Vietnamese girl with a chin-length black bob and straight fringe, round cheeks, big dark eyes, a tiny beauty mark near the right eye, an earthy orange knitted jumper over light-blue denim dungarees, striped socks, white canvas shoes`
 - **`voice`:** `a cheerful eight-year-old Vietnamese girl, clear bright voice, Hanoi accent`
-- **Vật dụng đặc trưng:** ba lô cá bống; hộp đựng nắp chai; cái kẹp tóc cá.
+- **Vật dụng đặc trưng:** hộp đựng nắp chai (không đeo kẹp tóc, ba lô hay phụ kiện hình con vật: dễ vẽ sai và không nhất quán giữa các ảnh, thầy 06/12).
 - **Quan hệ:** cháu của ông Bách và bà Tư; con của Quân và Thảo; «đồng minh» của chú Út; bạn của Cốm.
 - **Chủ đề thành ngữ hợp:** mọi bài là cảnh nghĩa đen; nhất là động vật và đồ vật: nước đổ đầu vịt, ếch ngồi đáy giếng, lá lành đùm lá rách.
-- **Sản phẩm sau này:** nhân vật chính của sách giấy (bìa), nhân vật dẫn trong ứng dụng; mô hình 3D nhỏ để bàn; kẹp tóc cá, ba lô, sticker; bài hát «Nghĩa đen hay nghĩa bóng?».
+- **Sản phẩm sau này:** nhân vật chính của sách giấy (bìa), nhân vật dẫn trong ứng dụng; mô hình 3D nhỏ để bàn; sticker; bài hát «Nghĩa đen hay nghĩa bóng?».
 - **Lưu ý:** không đồng phục có logo trường thật; không ảnh trẻ em thật.
 
 ## 2. Ông Bách (Lê Bách), 74 tuổi
