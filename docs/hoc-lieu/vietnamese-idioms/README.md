@@ -24,3 +24,16 @@ Ngày 06/12/2026. Thầy Phạm Xuân Lâm giao: mở khoá thành ngữ Việt 
 ## Kiểm lại chỗ «chưa xác minh» (06/12/2026)
 
 Rà lại 03 và 02: những chi tiết chưa chắc **không nằm trong nội dung dùng thật**; chúng chỉ nằm ở tài liệu kế hoạch với nhãn «chưa xác minh». Quy tắc cho nội dung dùng thật (sách, bài, phim): nguồn gốc thành ngữ chỉ lấy từ tệp đã xác minh (hiện **rỗng**); không viết tên chợ, tên địa điểm, số liệu thời tiết, nguồn gốc món phở, cách phân bố món Tết theo vùng; câu giải thích «mạch rừng» và «bóc ngắn» bỏ; truyện Lý Bạch và Trang Tử không dùng. Test `book1.test.ts` giữ các điều này.
+
+## Giai đoạn 2 (từ 06/12/2026)
+
+Thầy chốt «Làm cuốn tiếng Việt luôn», chạy riêng luồng English và Vietnamese. Mã và chữ của khoá ở `apps/web/scripts/content/vietnamese-idioms/`:
+
+| Tệp | Việc |
+|---|---|
+| `build.py` | Sinh manifest cho `pnpm import:course` từ `book1.json`, `lessons/bai-NN.json`, `intro.md`; kiểm tự động (không lộ đáp án trong tình huống, không kể nguồn gốc, không từ cần tránh, 2–4 câu đúng/sai là SAI). `python3 build.py --check` chỉ kiểm |
+| `lessons/bai-NN.json` | Phần soạn thêm của từng bài: truyện, ví dụ có bản tiếng Anh, mẹo, tình huống, câu đúng/sai, câu điền |
+| `intro.md`, `config.json` | Bài mở đầu; cấu hình ngôn ngữ (đối tượng tạm: phương án C) |
+| `test_build.py` | `python3 -m unittest test_build` trong thư mục đó |
+
+Mốc 1 (Bài 1 và bài mở đầu về chữ) đã nhập lên limio.vn ở trạng thái **nháp** (khoá `vietnamese-idioms`, chưa công khai). Mọi lựa chọn dùng đề xuất của em ở [05](05-cau-hoi-mo-cho-thay.md) là **giả định tạm, chờ thầy chốt**; đáng chú ý nhất là đối tượng người học. Mã lỗi tư duy của quiz có tiền tố `vi-` để không đè khoá English.

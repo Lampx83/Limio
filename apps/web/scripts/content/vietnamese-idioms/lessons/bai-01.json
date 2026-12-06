@@ -1,0 +1,111 @@
+{
+  "_ghi_chu": "Bài 1 Book 1 (06/12/2026). Chữ do Claude soạn và kiểm; giả định tạm, chờ thầy chốt. Thành ngữ, nghĩa, nghĩa đen lấy từ book1.json theo số n; tệp này chỉ chứa phần soạn thêm. Không có nguồn gốc nào đã xác minh nên KHÔNG có hộp nguồn gốc.",
+  "n": 1,
+  "topic": "Nồi nước dùng",
+  "vi": "chăm chỉ, kiên trì, lười biếng",
+  "hook": "Đầu tháng Chạp, quán Phở Ngõ Nhỏ đông khách. Bống mài một cây đinh để làm kim, chú Út nằm võng, bếp ga hết giữa giờ đông. Sáu câu thành ngữ nói về chăm chỉ, kiên trì và lười.",
+  "story": [
+    "Đầu tháng Chạp, trời trở rét, quán **Phở Ngõ Nhỏ** ở ngõ Cây Sấu đông khách hơn mọi hôm. Bố Quân dậy từ lúc trời chưa sáng để canh nồi nước dùng. Bố bảo muốn nước ngọt thì phải ninh lâu, vội không được.",
+    "Trong bếp, Bống tám tuổi ngồi xổm cạnh viên đá mài, hì hục mài một cây đinh. «Con mài thành cây kim để khâu áo cho Cốm!» Ông Bách bật cười: «Tục ngữ có câu: **Có công mài sắt, có ngày nên kim**. Nhưng cây đinh này mài đến Tết chắc cũng chưa xong đâu cháu.» Bống nghiêng đầu: «Nghĩa đen hay nghĩa bóng ạ?» «Cả hai,» ông đáp.",
+    "Giọt nước từ vòi bếp rơi xuống viên đá cạnh đó. Bống đếm: một, hai, ba… Ông bảo giọt nước nhỏ thế mà rơi mãi, đá cũng phải lõm: **nước chảy đá mòn**. Hôm đó Bống nhìn bố xếp chồng tô đúng một lần, rồi tự xếp được cả một cái tháp tô, còn nghĩ ra thêm hai kiểu nữa. Ông xoa đầu cháu: «**Học một biết mười**.»",
+    "Chú Út hứa sẽ dậy sớm giúp anh, nhưng sáng nào cũng ngủ nướng. Chiều đến chú nằm võng giữa quán, tay cầm điện thoại. Ông Bách nhìn qua kính, lắc đầu: «**Ăn không ngồi rồi** thế kia à?» Bố Quân thở dài: «Có người cứ **há miệng chờ sung** thì quán ai dọn.» Cốm ngồi dưới võng, ngước nhìn chú như chờ xương rơi xuống.",
+    "Đúng lúc đông khách nhất, bếp ga hết. Bố Quân tái mặt. Chú Út bật dậy khỏi võng, chạy vào kho lôi ra hai cái bếp từ cũ, chia nồi nước dùng làm đôi. Quán vẫn bán được. Ông Bách nhìn chú, mỉm cười: «**Cái khó ló cái khôn**.»",
+    "Tối đó, ông đưa cho Bống một cuốn sổ bìa xanh còn trắng trang đầu. «Từ nay câu nào ông dạy, cháu tự chép vào đây.» Bống chép dòng đầu tiên, nắn nót cả tiếng đồng hồ."
+  ],
+  "discuss": "Chú Út hay ngủ nướng nhưng lúc khó lại nghĩ ra cách hay. Bạn có nghĩ một người hay lười vẫn có thể là người giỏi xoay xở không? Vì sao?",
+  "speak": [
+    "Kể một việc bạn đã kiên trì làm một thời gian dài mới thành. Dùng ít nhất một thành ngữ của bài.",
+    "Tôi tập bơi suốt ba tháng. Lúc đầu chìm nghỉm, giờ đã bơi được hết một lượt hồ bơi. Đúng là có công mài sắt, có ngày nên kim."
+  ],
+  "summary": [
+    "«Có công mài sắt, có ngày nên kim» nhấn vào quyết tâm của người làm; «Nước chảy đá mòn» nhấn vào sức mạnh của việc lặp lại đều đặn.",
+    "«Ăn không ngồi rồi» chê người nhàn rỗi, không làm gì; «Há miệng chờ sung» chê người ngồi đợi may mắn thay vì tự làm. Hai câu đều có giọng chê, nên dùng cẩn thận với người lớn tuổi hơn mình.",
+    "«Cái khó ló cái khôn» là lời khen cách xoay xở khi gặp khó; «Học một biết mười» là lời khen học nhanh, hiểu rộng."
+  ],
+  "idioms": [
+    {
+      "n": 1,
+      "m_en": "Keep at it patiently and you will succeed in the end.",
+      "near": true,
+      "register": "tục ngữ · lời khuyên, giọng ấm",
+      "e": [
+        ["Con cứ tập viết mỗi ngày đi, có công mài sắt, có ngày nên kim.", "Keep practising your handwriting every day: with enough patience, you will get there."],
+        ["Ông tôi tập gõ bàn phím từng chữ một, giờ gõ nhanh lắm. Đúng là có công mài sắt, có ngày nên kim.", "My grandfather practised typing one letter at a time and now he is quick. Persistence really does pay off."]
+      ],
+      "tip": "Cách nhớ: hình dung một thanh sắt to mà bạn mài mỗi ngày một chút. «Công» ở đây là công sức, không phải công ty. Đây là lời động viên, đừng dùng để trách người đã cố gắng mà chưa thành.",
+      "c": "Em gái bạn nản vì tập đàn mãi mà vẫn đánh sai. Bạn muốn khuyên em cứ kiên trì thì rồi sẽ giỏi. Thành ngữ nào hợp nhất?",
+      "k": ["Bống vẽ mãi mới đẹp lên, ông bảo: «Có công mài sắt, có ngày nên kim, cháu cứ vẽ tiếp.»", true, "Đúng: ông khuyên Bống kiên trì, hợp với nghĩa của thành ngữ."],
+      "g": ["Có công mài sắt, có ngày nên ____.", ["kim"]]
+    },
+    {
+      "n": 2,
+      "m_en": "Small things done steadily over time add up to a big effect.",
+      "near": false,
+      "register": "tục ngữ · nói về sức bền",
+      "e": [
+        ["Ngày nào mẹ cũng nhắc, nước chảy đá mòn, rồi Bống cũng tự dọn sách vở.", "Mum reminded her every day, and little by little it worked: Bống now tidies her books by herself."],
+        ["Mỗi ngày để dành năm nghìn, nước chảy đá mòn, cuối năm cũng được một khoản kha khá.", "Saving a little each day adds up: by the end of the year it is a decent sum."]
+      ],
+      "tip": "Khác với «Có công mài sắt, có ngày nên kim» (nhấn vào quyết tâm của người làm), «Nước chảy đá mòn» nhấn vào tác dụng của việc lặp lại đều đặn, kể cả khi người trong cuộc không để ý.",
+      "c": "Ngày nào ông cũng nhắc Bống đọc sách mười phút trước khi ngủ. Vài tháng sau, Bống tự đọc mà không cần ai nhắc. Thành ngữ nào nói đúng điều này?",
+      "k": ["Chỉ nhắc đúng một lần là cháu nghe ngay, đúng là nước chảy đá mòn.", false, "«Nước chảy đá mòn» nói về việc lặp lại đều đặn nhiều ngày mới có kết quả; nghe ngay sau một lần nhắc thì không hợp nghĩa."],
+      "g": ["Nước chảy đá ____.", ["mòn", "mon"]]
+    },
+    {
+      "n": 3,
+      "m_en": "Hard times push people to come up with clever solutions.",
+      "near": true,
+      "register": "tục ngữ · lời khen cách xoay xở",
+      "e": [
+        ["Hết ga giữa giờ đông khách, chú Út nghĩ ra cách chia nồi nước dùng sang hai bếp từ: cái khó ló cái khôn.", "The gas ran out at the busiest hour, and Uncle Út thought of splitting the broth between two induction cookers: necessity is the mother of invention."],
+        ["Mất mạng giữa buổi học online, Bống phát wifi từ điện thoại cho máy tính. Cái khó ló cái khôn!", "The internet dropped in the middle of an online class, so Bống shared her phone's connection with the computer. Hard times bring out clever ideas!"]
+      ],
+      "tip": "Hay dùng sau khi việc đã xong, như một lời khen cách xoay xở. «Ló» là «lộ ra, nhô ra»: cái khôn nhô ra từ cái khó.",
+      "c": "Quán phở hết ga ngay giữa giờ đông khách. Chú Út nghĩ ra cách nấu bằng bếp từ để quán vẫn bán được. Thành ngữ nào hợp để khen chú?",
+      "k": ["Thấy nồi nước dùng sắp cạn, cả nhà xoay xở mượn nồi nhà bên cho kịp giờ: cái khó ló cái khôn.", true, "Đúng: gặp khó thì nghĩ ra cách hay."],
+      "g": ["Cái khó ló cái ____.", ["khôn", "khon"]]
+    },
+    {
+      "n": 4,
+      "m_en": "To learn one thing and grasp ten: a very quick learner.",
+      "near": false,
+      "register": "thành ngữ · lời khen",
+      "e": [
+        ["Cô giáo chỉ làm mẫu một bài toán mà Bống làm được cả chục bài tương tự: đúng là học một biết mười.", "The teacher worked one maths problem as an example and Bống solved a dozen similar ones: she really picks things up fast."],
+        ["Cô bé mới xem bố làm một lần đã tự nấu được nồi canh, học một biết mười thật.", "The girl watched her father cook once and made the soup herself: a truly quick learner."]
+      ],
+      "tip": "Hầu như luôn là lời khen, hay dùng với trẻ con và học trò. Nói với người lớn tuổi hơn mình thì nên khéo, vì dễ nghe như đang chấm điểm họ.",
+      "c": "Ông chỉ cho Bống cách xếp một chồng tô đúng một lần. Thế là Bống tự xếp được cả tháp tô, còn nghĩ ra thêm nhiều kiểu khác. Thành ngữ nào khen đúng nhất?",
+      "k": ["Bống học một biết mười: mỗi lần ông giảng bài, bạn ấy chẳng hiểu được gì cả.", false, "«Học một biết mười» là khen học nhanh, hiểu rộng; câu này lại nói chẳng hiểu gì."],
+      "g": ["Học một biết ____.", ["mười", "muoi"]]
+    },
+    {
+      "n": 5,
+      "m_en": "To live in idleness, doing nothing of use.",
+      "near": false,
+      "register": "thành ngữ · giọng chê khá nặng",
+      "e": [
+        ["Đừng ăn không ngồi rồi nữa, ra phụ bố rửa bát đi con!", "Stop lounging around doing nothing: come and help Dad wash up!"],
+        ["Nghỉ việc rồi mà cứ ăn không ngồi rồi thì chẳng được, tôi phải tìm việc gì đó làm chứ.", "I can't just sit around now that I have left my job; I must find something to do."]
+      ],
+      "tip": "! Giọng chê khá nặng. Với người lớn tuổi hoặc người lạ, đừng dùng để nói về họ; nói về chính mình hay đùa với bạn thân thì nhẹ hơn.",
+      "c": "Cả nhà bận rộn chuẩn bị Tết, riêng chú Út nằm võng cả buổi chiều mà chẳng giúp việc gì. Mẹ Thảo muốn chê nhẹ cách sống của chú. Thành ngữ nào hợp?",
+      "k": ["Anh ấy nghỉ làm cả tháng, ngày nào cũng ngồi chơi, ai cũng chê là ăn không ngồi rồi.", true, "Đúng: nhàn rỗi, chẳng làm gì có ích."],
+      "g": ["Ăn không ngồi ____.", ["rồi", "roi"]]
+    },
+    {
+      "n": 6,
+      "m_en": "To sit and wait for luck to fall into your lap instead of working for it.",
+      "near": false,
+      "register": "thành ngữ · giọng chê, hơi hài hước",
+      "e": [
+        ["Muốn mở quán thì phải làm, đừng há miệng chờ sung.", "If you want to open a restaurant, you have to work for it: don't just wait for luck to drop into your mouth."],
+        ["Không ôn bài mà mong được điểm cao thì chỉ là há miệng chờ sung.", "Hoping for a high mark without studying is just waiting for a fig to fall into your mouth."]
+      ],
+      "tip": "Hình ảnh nghĩa đen là há miệng đợi quả sung chín rụng đúng vào miệng, nên câu có giọng chê pha hài. Cùng nhóm chê lười với «Ăn không ngồi rồi», nhưng «Há miệng chờ sung» nói về việc ngồi đợi may mắn.",
+      "c": "Chú Út vừa nghỉ việc, nói rằng cứ ở nhà thế nào cũng có người tìm tới mời làm việc ngon lành. Bố Quân muốn nhắc chú đừng trông chờ vào may mắn như thế. Thành ngữ nào hợp?",
+      "k": ["Muốn thi đậu, cô ấy học bài đều đặn mỗi ngày, đúng là há miệng chờ sung.", false, "«Há miệng chờ sung» nói về người ngồi chờ may mắn mà không làm gì; cô ấy học đều đặn thì không phải."],
+      "g": ["Há miệng chờ ____.", ["sung"]]
+    }
+  ]
+}

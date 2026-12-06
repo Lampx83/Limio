@@ -1,0 +1,14 @@
+{
+  "_ghi_chu": "Cấu hình khoá Vietnamese Idioms (giả định tạm, chờ thầy chốt, 06/12/2026). Đối tượng người học tạm là phương án C: lõi tiếng Việt, giải thích có thêm dòng tiếng Anh. Khoá English Idioms chưa đọc tệp này; công cụ English chưa được tham số hoá.",
+  "code": "vi",
+  "courseSlug": "vietnamese-idioms",
+  "courseTitle": "Vietnamese Idioms: Thành ngữ và tục ngữ Việt Nam",
+  "language": "vi",
+  "category": "Tiếng Việt",
+  "audience": "C",
+  "source": "vi",
+  "glossLangs": ["en"],
+  "country": "VN",
+  "castFile": "nhan-vat.json",
+  "description": "Khoá tự học thành ngữ và tục ngữ Việt Nam qua câu chuyện của một gia đình ở Hà Nội. Mỗi bài có sáu câu quanh một tình huống đời thường: nghĩa, nghĩa đen, ví dụ có bản tiếng Anh, mẹo nhớ hoặc lưu ý khi dùng, thẻ ghi nhớ và 19 câu luyện tập có đáp án, giải thích ngay. Mỗi Book gồm năm bài và một bài Ôn tập trộn lại các câu đã học. Dành cho người đã có tiếng Việt cơ bản, và cho người Việt muốn hiểu rõ khi nào nên dùng, khi nào không. Phần nghĩa và ví dụ đang chờ người bản ngữ soát lại; khoá chưa ghi nguồn gốc của câu nào."
+}
