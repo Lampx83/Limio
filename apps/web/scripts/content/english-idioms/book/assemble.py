@@ -1,6 +1,8 @@
 """Ráp sách lật thành một thư mục tĩnh (chạy trên máy nào cũng được, chỉ chép tệp):
 
-    python3 assemble.py <thư mục dựng đã in> <thư mục video> <thư mục ra (mới)>
+    python3 assemble.py <thư mục dựng đã in> <thư mục video> <thư mục ra (mới)> [ui.json]
+
+ui.json (tuỳ chọn, cho sách ngôn ngữ khác): {"lang": "vi", "replace": {"chữ giao diện gốc": "chữ mới"}} áp lên reader.html/css/js.
 
 Phim của sách khai ở quiz.json (films). Thư mục video chứa <mã>.mp4 và <mã>.jpg (phụ đề đã in sẵn trong phim); phim nào
 chưa có thì sách vẫn ráp, ảnh chờ lấy khung hình assets/phim-<mã>.jpg, sách lật báo phim đang làm. Ra index.html (nội dung trang, để đăng làm artifact),
@@ -26,8 +28,9 @@ def edition(out):
     return digest.hexdigest()[:10]
 
 
-def main(build, films, out):
+def main(build, films, out, ui=None):
     build, films, out = Path(build), Path(films), Path(out)
+    ui = json.loads(Path(ui).read_text()) if ui else {"lang": "en", "replace": {}}
     book = json.loads((build / "book.json").read_text())
     quiz = json.loads((build / "quiz.json").read_text())
     posters = {f: next((p for p in (films / f"{f}.jpg", build / "assets" / f"phim-{f}.jpg") if p.is_file()), None) for f in quiz["films"]}
@@ -58,7 +61,11 @@ def main(build, films, out):
         pages = [{**page, "read": stamped(page["read"])} for page in book["pages"]]
         return {"v": v, "aspect": book["width"] / book["height"], "pages": pages, **quiz}
 
-    read = lambda name: (HERE / name).read_text()
+    def read(name):
+        text = (HERE / name).read_text()
+        for src, dst in sorted(ui["replace"].items(), key=lambda kv: -len(kv[0])):
+            text = text.replace(src, dst)
+        return text
 
     def render(v):
         html = read("reader.html")
@@ -70,10 +77,10 @@ def main(build, films, out):
 
     # bản artifact có phiên bản riêng; bản đăng trên Limio gắn mã vào địa chỉ để trình duyệt không giữ trang cũ
     (out / "index.html").write_text(render(""))
-    (out / "xem.html").write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">' + render(edition(out)) + "</body></html>")
+    (out / "xem.html").write_text('<!doctype html><html lang="' + ui["lang"] + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">' + render(edition(out)) + "</body></html>")
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"đã ráp {out} ({size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

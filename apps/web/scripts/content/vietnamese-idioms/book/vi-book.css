@@ -72,3 +72,4 @@ body { font-size: 10pt; line-height: 1.55; }
 .vi-story .thumbs { margin-top: auto; padding-top: 3mm; }
 .vi-review .body > .own { min-height: 5mm; }
 .vi-review .body { gap: 1.6mm; } .vi-review .box { padding-block: 1.6mm 2mm; }
+.vi-opener .six li { padding: 0.9mm 0; } .vi-opener .hook { font-size: 10pt; }
