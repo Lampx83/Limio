@@ -157,6 +157,9 @@ def lesson_body(key, seed):
 def body_for(key, shots):
     seed = seed_of(key)
     if key.startswith("bai"): return lesson_body(key, seed)
+    if key.startswith("song-"):                                   # clip cho video bài hát «Leo's First Week» (song_clips.json): clip từ khung phim đã có
+        c = json.load(open(os.path.join(HERE, "song_clips.json")))[key]
+        return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(c["frame"])), "prompt": c["prompt"]}
     if key.startswith("set_"):                                    # tranh nền khuôn video (sets.py); hạt giống nằm trong khoá
         name, n = key[4:].rsplit("-", 1)
         return {"kind": "image", "size": "16:9", "seed": int(n), "quality": "high", "negative_prompt": SET_NEG, "prompt": f"{SET_LOOK}. {SETS[name]}"}
