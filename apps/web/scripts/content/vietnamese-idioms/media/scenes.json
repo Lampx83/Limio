@@ -1,0 +1,178 @@
+{
+ "_ghi_chu": "Đề cảnh minh hoạ 30 thành ngữ Book 1 (06/12/2026), tiếng Anh, không chữ. Dựng từ literal_scene_idea trong book1.json; chỗ ý gốc còn mơ hồ đã đơn giản hoá thành một cảnh nghĩa đen rõ. 'who' liệt kê id nhân vật xuất hiện (nhan-vat.json) để gắn `look`; mục không có who là cảnh vật.",
+ "1": {
+  "who": [
+   "bong"
+  ],
+  "p": "in a warm small kitchen, Bong sits on a stool and rubs a long iron nail back and forth on a whetstone, a tiny needle gleaming on the stone beside it, tongue between her lips in concentration"
+ },
+ "2": {
+  "who": [
+   "bong"
+  ],
+  "p": "a kitchen sink tap drips one water drop onto a round smooth stone worn with a small hollow, Bong crouches beside it counting drops on her fingers"
+ },
+ "3": {
+  "who": [
+   "ut"
+  ],
+  "p": "Chu Ut crawls out from under a low kitchen counter with a glowing light bulb floating just above his head, a surprised triumphant grin, a dusty cap of cobweb on his hair"
+ },
+ "4": {
+  "who": [
+   "bong"
+  ],
+  "p": "Bong stands looking up in amazement at a single white bowl in her hand while a neat tower of ten identical bowls rises behind her on a table, cheerful"
+ },
+ "5": {
+  "who": [
+   "ut"
+  ],
+  "p": "Chu Ut lies relaxed in a hammock slung right across a busy noodle shop, steam and customers' empty chairs around him, eyes closed, a cheerful comic scene"
+ },
+ "6": {
+  "who": [
+   "ut",
+   "com"
+  ],
+  "p": "under a leafy fig tree Chu Ut lies on his back with his mouth wide open, Com the dog sits beside him on guard, a single ripe fig falls toward Com's nose"
+ },
+ "7": {
+  "who": [
+   "bong",
+   "bach"
+  ],
+  "p": "at a garden tap Ong Bach and Bong stand together, Bong holding a glass of water and looking up at him with a curious tilt of the head, Ong pointing along a thin stream of water running down a slope toward a distant green hill"
+ },
+ "8": {
+  "who": [
+   "bong",
+   "com",
+   "tam"
+  ],
+  "p": "Com the dog has just licked a small bowl clean and nudges it over with his paw, a smiling Bong gently stops him with both hands and sets the bowl back upright, Ba Tam watching from a doorway with a gentle smile"
+ },
+ "9": {
+  "who": [
+   "bong"
+  ],
+  "p": "beside a small pond an old tall bamboo clump with fresh pale green shoots poking out at its foot, Bong kneeling and taking a photo of the shoots with a small toy camera"
+ },
+ "10": {
+  "who": [
+   "bong",
+   "quan"
+  ],
+  "p": "Bong stands on a stool next to her father Bo Quan, a height chart on the wall, her head now clearly higher than his, he laughs proudly with surprise"
+ },
+ "11": {
+  "who": [],
+  "p": "two identical white eggs side by side on a kitchen counter, one cracked open with a fluffy yellow duckling stepping out, the other cracked open with a tiny fluffy chick, playful 3D scene"
+ },
+ "12": {
+  "who": [
+   "bach"
+  ],
+  "p": "Ong Bach at a wooden table with a small plump young ginger root and a big wrinkled old ginger root, he has just bitten the old one and screws up his face with a shocked smile, a glass of tea nearby"
+ },
+ "13": {
+  "who": [
+   "bong",
+   "tam"
+  ],
+  "p": "Bong in a narrow neighbourhood alley happily waves up at the friendly neighbour Ba Tam leaning out of the window opposite, who waves back, and carries a small basket of fruit to share, warm daylight"
+ },
+ "14": {
+  "who": [],
+  "p": "a whimsical cartoon alley wall with a single large friendly ear growing out of the brick, a small cat sits in front of it looking up curiously, moonlit alley, no text"
+ },
+ "15": {
+  "who": [],
+  "p": "a large green leaf gently wrapping around a torn brown leaf in a light breeze on a branch, soft morning light, macro cartoon scene"
+ },
+ "16": {
+  "who": [
+   "bong",
+   "ut"
+  ],
+  "p": "Bong pours water from a small jug over a yellow toy duck's head, the water runs straight off its back, in the background Chu Ut sleeps soundly on a sofa, comic"
+ },
+ "17": {
+  "who": [],
+  "p": "nine cartoon people of different ages standing around a table each pointing a different direction, a tenth sheet of paper flies up between them like a bird, lively crowd"
+ },
+ "18": {
+  "who": [
+   "thao",
+   "ut"
+  ],
+  "p": "in a narrow corridor two people politely step back and gesture for each other to go first, Com the dog slips cheerfully between their legs, narrow doorway, warm light"
+ },
+ "19": {
+  "who": [
+   "com"
+  ],
+  "p": "Com the dog sniffs the air with closed eyes and follows a visible curl of steam that drifts out of an alley doorway of a small noodle shop, evening light"
+ },
+ "20": {
+  "who": [
+   "bong"
+  ],
+  "p": "at a fruit stall Bong holds two oranges, one big glossy orange and one small shrivelled orange, and looks at the fruit seller with a questioning face, one small saturated accent colour"
+ },
+ "21": {
+  "who": [
+   "ut"
+  ],
+  "p": "Chu Ut stands in a cluttered hallway wearing nine different hats stacked in a tall pile on his head and holding nine pairs of shoes, wobbling, comic"
+ },
+ "22": {
+  "who": [
+   "bong"
+  ],
+  "p": "Bong stands on a small stool as if on a mountain top looking across to a slightly taller stool far away, wearing a tiny explorer hat, dramatic but cute mountain-like perspective"
+ },
+ "23": {
+  "who": [],
+  "p": "two chairs side by side, a bright shiny red-lacquered chair with a broken leg lying tilted on the floor and an old plain wooden chair standing firm, a small boy sits securely on the old one, warm room"
+ },
+ "24": {
+  "who": [
+   "bong"
+  ],
+  "p": "Bong, small, holds a sugarcane that is far longer than she is, with her mouth wide to take a bite and the other end of the sugarcane reaching out of the doorway, funny"
+ },
+ "25": {
+  "who": [
+   "tu"
+  ],
+  "p": "at a house doorway Ba Tu steps over the threshold and takes off her conical hat to hold it politely against her chest, a child's hand welcoming her, warm lamplight"
+ },
+ "26": {
+  "who": [],
+  "p": "two glass containers side by side: a round glass bowl with a small goby fish shaped like the bowl, and a long bamboo tube with the same kind of fish stretched long inside, playful cartoon"
+ },
+ "27": {
+  "who": [
+   "tu"
+  ],
+  "p": "Ba Tu proudly carries a large round woven winnowing tray heaped with sticky rice cakes wrapped in banana leaf, standing happily on a railway platform in winter clothes"
+ },
+ "28": {
+  "who": [
+   "bong",
+   "tu"
+  ],
+  "p": "Bong stares wide-eyed at Ba Tu who has just arrived at the gate, while on the little phone in Bong's hand an old video shows her only as a small flat picture"
+ },
+ "29": {
+  "who": [],
+  "p": "a small green frog sits at the bottom of a deep round stone well looking up at a small circle of blue sky with one white cloud, soft rim light, cute 3D cartoon"
+ },
+ "30": {
+  "who": [
+   "bong"
+  ],
+  "p": "Bong stands in the middle between a black inkwell with a feather pen on her left and a glowing table lamp on her right, her left cheek smudged with ink and her right cheek lit warmly, funny"
+ }
+}
