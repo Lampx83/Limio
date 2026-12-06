@@ -78,6 +78,7 @@ model User {
   streakRecords                  StreakRecord[]
   skillStates                    LearnerSkillState[]
   flashcardStates                FlashcardState[]
+  ownSentences                   LearnerOwnSentence[]
   questionReviewStates           QuestionReviewState[]
   misconceptionFlags             MisconceptionFlag[]
   feedbackDeliveries             FeedbackDelivery[]
@@ -576,6 +577,7 @@ model Course {
   librarySaves          CourseSave[]
   accessCodeBatches     CourseAccessCodeBatch[]
   flashcardStates       FlashcardState[]
+  ownSentences          LearnerOwnSentence[]
   questionReviewStates  QuestionReviewState[]
   cohortExamClasses     CohortExamClass[]
   examRounds            ExamRound[]
@@ -924,6 +926,39 @@ model FlashcardState {
   @@index([contentItemId])
 }
 
+/// Câu người học tự đặt với một thẻ từ (docs/tieu-chi/cau-cua-toi.md). Mỗi người mỗi thẻ một dòng, đặt lại thì thay;
+/// lịch sử nằm ở LearningEvent. Dữ liệu riêng của người học: chỉ chủ nhân đọc.
+model LearnerOwnSentence {
+  id            String    @id @default(uuid())
+  userId        String
+  courseId      String
+  contentItemId String
+  /// `id` của dòng trong payload khối vocab_list (như FlashcardState.itemId).
+  itemId        String
+  sentence      String
+  corrected     String
+  note          String
+  usesTerm      Boolean
+  /// Cảnh để vẽ (tiếng Anh, do mô hình viết). Rỗng = không vẽ.
+  scene         String
+  inputHash     String
+  /// Khoá tệp ở kho riêng; trống khi chưa vẽ xong.
+  pictureKey    String?
+  pictureTries  Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course      Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  contentItem ContentItem @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemId])
+  @@index([userId, courseId])
+  @@index([contentItemId])
+  /// Hàng chờ vẽ.
+  @@index([pictureKey, updatedAt])
+}
+
 model ContentItem {
   id         String      @id @default(uuid())
   lessonId   String
@@ -942,6 +977,7 @@ model ContentItem {
   notes           Note[]
   annotations     LessonAnnotation[]
   flashcardStates FlashcardState[]
+  ownSentences    LearnerOwnSentence[]
   lessonActivity  LessonActivity?
   versions        ContentItemVersion[]
   /// LANG — khối "Bài luyện" sở hữu một bản đề ẩn chứa đoạn văn và câu hỏi của nó (Exam.ownerContentItemId).

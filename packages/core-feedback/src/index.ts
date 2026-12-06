@@ -14,6 +14,7 @@ export * from "./languageProfile";
 export * from "./flashcardSrs";
 export * from "./flashcards";
 export * from "./flashcardReminder";
+export * from "./ownSentence";
 export * from "./questionReview";
 export * from "./writing/index";
 export * from "./speaking/index";

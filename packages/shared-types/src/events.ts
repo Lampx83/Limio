@@ -37,6 +37,9 @@ export const LearningEventType = {
   FlashcardReminderSent: "flashcard.reminder.sent",
   // Đọc to câu ví dụ của thẻ từ, máy so từng từ. Payload: VocabExampleReadAloudPayload — chỉ id và số, không mang chữ.
   VocabExampleReadAloud: "vocab.example.read_aloud",
+  // Câu người học tự đặt với thẻ từ: máy sửa (FlashcardSentenceCheckedPayload, không mang chữ) rồi vẽ (FlashcardSentenceDrawnPayload).
+  FlashcardSentenceChecked: "flashcard.sentence.checked",
+  FlashcardSentenceDrawn: "flashcard.sentence.drawn",
   // Ôn lại câu làm sai (docs/tieu-chi/on-lai-cau-sai.md). Payload: questionId, quizId, correct, intervalDays, reviewId —
   // KHÔNG mang câu trả lời. Idempotent qua eventKey `review.question.answered:<userId>:<reviewId>`.
   ReviewQuestionAnswered: "review.question.answered",
@@ -674,6 +677,29 @@ export interface FlashcardReminderPayload {
   courseId: string;
   /** Tắt từ nút trên trang ôn, hay từ đường dẫn trong thư. */
   source: "settings" | "email_link";
+}
+
+export interface FlashcardSentenceCheckedPayload {
+  courseId: string;
+  contentItemId: string;
+  itemId: string;
+  usesTerm: boolean;
+  changed: boolean;
+  level: "task" | "process" | "self_regulation";
+  levels: ("task" | "process" | "self_regulation")[];
+  elaboration: "kr" | "kcr" | "km" | "kh" | "elaborated";
+  sourceKind: "llm";
+  promptVersion: string;
+  feedbackLanguage: "en" | "vi";
+  model: string;
+  tokensIn: number;
+  tokensOut: number;
+}
+
+export interface FlashcardSentenceDrawnPayload {
+  courseId: string;
+  contentItemId: string;
+  itemId: string;
 }
 
 export interface VocabExampleReadAloudPayload {

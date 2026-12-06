@@ -29,6 +29,7 @@ import {
   vnDayStart,
   type SrsState,
 } from "./flashcardSrs";
+import { ownSentenceView, type OwnSentenceView } from "./ownSentence";
 
 export { FLASHCARD_NEW_PER_DAY, FLASHCARD_SESSION_LIMIT };
 
@@ -57,6 +58,8 @@ export interface QueueCard {
   audioUrl?: string;
   /** Câu tình huống: đọc rồi nhớ ra từ hay cụm hợp nhất. */
   situation?: string;
+  /** Câu người học đã tự đặt với thẻ này (ownSentence.ts). */
+  own?: OwnSentenceView;
   isNew: boolean;
   /** Khoảng ôn tới (ngày) ứng với từng nút, để nút hiển thị đúng kết quả sẽ áp. */
   intervals: Record<FlashcardRating, number>;
@@ -72,6 +75,8 @@ export interface FlashcardQueue {
   newCount: number;
   /** Bộ thẻ có câu tình huống hay không: giao diện chỉ bày cách hỏi theo tình huống khi có. */
   hasSituations?: boolean;
+  /** Khoá tiếng Anh: mặt sau thẻ cho tự đặt câu (ownSentence.ts). */
+  ownSentences?: boolean;
   reason?: FlashcardQueueReason;
 }
 
@@ -128,6 +133,7 @@ interface Deck {
   enrolled: boolean;
   /** Mọi dòng học viên thấy được (kể cả dòng trùng từ): itemId → khối chứa nó. Dùng để kiểm lượt ôn. */
   visible: Map<string, string>;
+  items: DeckItem[];
   /** Thẻ đã gộp trùng, theo thứ tự chương → bài → khối → dòng. */
   cards: DeckItem[];
   states: Map<string, StateRow>;
@@ -144,7 +150,7 @@ async function loadDeck(userId: string, courseId: string, now: Date, db: PrismaC
     where: { userId_courseId: { userId, courseId } },
     select: { id: true },
   });
-  const empty: Deck = { enrolled: false, visible: new Map(), cards: [], states: new Map(), introducedToday: 0 };
+  const empty: Deck = { enrolled: false, visible: new Map(), items: [], cards: [], states: new Map(), introducedToday: 0 };
   if (!enrollment) return empty;
 
   // Chỉ thứ học viên thấy được: module/bài không ẩn, không khoá; khối không ẩn.
@@ -225,7 +231,22 @@ async function loadDeck(userId: string, courseId: string, now: Date, db: PrismaC
   }
   cards.sort((a, b) => a.order - b.order);
 
-  return { enrolled: true, visible: new Map(items.map((i) => [i.itemId, i.contentItemId])), cards, states, introducedToday };
+  return { enrolled: true, visible: new Map(items.map((i) => [i.itemId, i.contentItemId])), items, cards, states, introducedToday };
+}
+
+/**
+ * Một dòng thẻ học viên đang thấy trong khoá đã xuất bản. `enrolled` = ghi danh còn hạn: dùng cho những việc tốn tiền
+ * AI, chặt hơn việc ôn thẻ.
+ */
+export async function findVisibleCard(userId: string, courseId: string, itemId: string, now: Date, db: PrismaClient = prisma) {
+  const enrollment = await db.enrollment.findUnique({
+    where: { userId_courseId: { userId, courseId } },
+    select: { accessExpiresAt: true, course: { select: { status: true } } },
+  });
+  if (!enrollment || (enrollment.accessExpiresAt && enrollment.accessExpiresAt <= now)) return { enrolled: false, card: null };
+  if (enrollment.course.status !== "published") return { enrolled: true, card: null };
+  const deck = await loadDeck(userId, courseId, now, db);
+  return { enrolled: true, card: deck.items.find((i) => i.itemId === itemId) ?? null };
 }
 
 const isDue = (s: StateRow, endOfToday: number) => s.dueAt.getTime() < endOfToday;
@@ -273,15 +294,18 @@ export async function getFlashcardQueue(
   const quota = Math.max(0, FLASHCARD_NEW_PER_DAY - deck.introducedToday);
   const fresh = pool.filter((c) => !deck.states.has(c.itemId)).slice(0, quota);
 
-  const cards = [...due, ...fresh]
-    .slice(0, FLASHCARD_SESSION_LIMIT)
-    .map((c) => toQueueCard(c, deck.states.get(c.itemId), now));
+  const picked = [...due, ...fresh].slice(0, FLASHCARD_SESSION_LIMIT);
+  const rows = await db.learnerOwnSentence.findMany({ where: { userId, courseId, itemId: { in: picked.map((c) => c.itemId) } } });
+  const own = new Map(rows.map((r) => [r.itemId, ownSentenceView(r)]));
+  const course = await db.course.findUnique({ where: { id: courseId }, select: { language: true } });
+  const cards = picked.map((c) => ({ ...toQueueCard(c, deck.states.get(c.itemId), now), ...(own.has(c.itemId) ? { own: own.get(c.itemId)! } : {}) }));
 
   return {
     cards,
     dueCount: due.length,
     newCount: fresh.length,
     hasSituations,
+    ownSentences: (course?.language ?? "").startsWith("en"),
     ...(cards.length === 0 ? { reason: "all_done" as const } : {}),
   };
 }

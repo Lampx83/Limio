@@ -408,7 +408,7 @@ function ContentBlock({
       if (items.length === 0) return null;
       // Giao diện bài HSK: tab Từ vựng mở sẵn ở thẻ lật (pinyin, nghĩa, ví dụ), kiểu của mục Từ mới bài HSK.
       if (hskKind) return <HskVocabView title={p.title} items={items} lang={hskLang} trackUrl={typeof p.audioUrl === "string" ? p.audioUrl : undefined} />;
-      return <VocabListView title={p.title} readingLabel={p.readingLabel} items={items} readAloudId={readAloud ? itemId : undefined} />;
+      return <VocabListView title={p.title} readingLabel={p.readingLabel} items={items} readAloudId={readAloud ? itemId : undefined} ownSentenceCourseId={readAloud ? courseId : undefined} />;
     }
     case "dialogue": {
       const p = (payload ?? {}) as {

@@ -8,6 +8,7 @@ import { SOURCE_TEXT_COLOR } from "@/lib/langText";
 import { stripPinyinTokens } from "@/lib/hskAuthored";
 import { useExclusiveAudio } from "./useExclusiveAudio";
 import VocabFlashcards from "./VocabFlashcards";
+import OwnSentence from "./OwnSentence";
 import ReadAloudButton from "./ReadAloudButton";
 import { useT } from "@/lib/i18n/client";
 
@@ -49,6 +50,7 @@ export default function VocabListView({
   initialShowReading = true,
   initialShowMeaning = true,
   readAloudId,
+  ownSentenceCourseId,
 }: {
   title?: string;
   readingLabel?: string;
@@ -57,6 +59,8 @@ export default function VocabListView({
   initialShowMeaning?: boolean;
   /** Id khối từ vựng khi người xem là học viên được «Nói thử» câu ví dụ; không có thì không hiện nút. */
   readAloudId?: string;
+  /** Id khoá khi người xem được «tự đặt câu» với từng thẻ; không có thì không hiện. */
+  ownSentenceCourseId?: string;
 }) {
   const t = useT();
   const [showReading, setShowReading] = useState(initialShowReading);
@@ -247,6 +251,7 @@ export default function VocabListView({
                   {readAloudId && <ReadAloudButton contentItemId={readAloudId} itemId={it.id} />}
                 </div>
               )}
+              {ownSentenceCourseId && <OwnSentence courseId={ownSentenceCourseId} itemId={it.id} term={it.term} />}
             </li>
           );
         })}

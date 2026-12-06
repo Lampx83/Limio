@@ -8,6 +8,8 @@ import {
 } from "@feedbackme/shared-types";
 import type { QueueCard } from "@feedbackme/core-feedback";
 import { formatInterval } from "@/lib/flashcardSession";
+import { publicOwnSentence } from "@/lib/ownSentencePublic";
+import OwnSentence from "./OwnSentence";
 import { useT, useUiLang } from "@/lib/i18n/client";
 import { useExclusiveAudio } from "./useExclusiveAudio";
 
@@ -31,6 +33,7 @@ export default function FlashcardStage({
   total,
   onFlip,
   onRate,
+  ownSentenceCourseId,
 }: {
   card: QueueCard;
   mode: FlashcardMode;
@@ -39,6 +42,8 @@ export default function FlashcardStage({
   total: number;
   onFlip: () => void;
   onRate: (rating: FlashcardRating) => void;
+  /** Id khoá khi mặt sau thẻ cho «tự đặt câu». */
+  ownSentenceCourseId?: string;
 }) {
   const t = useT();
   const lang = useUiLang();
@@ -94,6 +99,16 @@ export default function FlashcardStage({
           </>
         )}
       </div>
+
+      {flipped && ownSentenceCourseId && (
+        <OwnSentence
+          key={card.itemId}
+          courseId={ownSentenceCourseId}
+          itemId={card.itemId}
+          term={card.term}
+          initial={card.own ? publicOwnSentence(ownSentenceCourseId, card.itemId, card.own) : null}
+        />
+      )}
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-token bg-[rgb(var(--surface))] px-4 py-3 lg:static lg:border-0 lg:bg-transparent lg:p-0">
         {!flipped ? (

@@ -79,6 +79,7 @@ export default async function FlashcardsPage({
             slug={params.slug}
             mode={mode}
             initialCards={queue.cards}
+            ownSentences={queue.ownSentences}
           />
         ) : (
           <EmptyState title={t("learn.flash.title")} description={t(EMPTY_KEY[queue.reason ?? "all_done"])} />
