@@ -1,0 +1,111 @@
+{
+  "_ghi_chu": "Bài 3 Book 1 (06/12/2026). Qwen soạn bản nháp chưa ra bản dùng được (lỗi định dạng ở bài này, chất lượng bài 2 kém), nên Claude viết; chưa có người bản ngữ. «mạch rừng» KHÔNG được giải thích (chưa xác minh). Giả định tạm, chờ thầy chốt.",
+  "n": 3,
+  "topic": "Tin đồn trong ngõ",
+  "vi": "hàng xóm, lời nói",
+  "hook": "Tuần thứ ba trước Tết, Bà Tám nghe được nửa câu «đóng cửa» và kể cả ngõ rằng quán phở sắp đóng. Sáu câu nói về hàng xóm, về lời nói và về chuyện bàn bạc.",
+  "story": [
+    "Tuần thứ ba trước Tết, chiều muộn. Bố Quân và Mẹ Thảo đứng ở cửa quán bàn chuyện tiền Tết, giọng rất nhỏ. Ông Bách đi ngang, nhắc: «Nói nhỏ thôi, **tai vách mạch rừng**.» Bố Quân chỉ gật đầu, rồi bảo vợ: «Rét quá, mai mình đóng cửa sổ phía bếp lại cho đỡ gió nhé.»",
+    "Đúng lúc đó Bà Tám đi chợ về, đứng cách mấy bước. Bà chỉ nghe loáng thoáng: «…mai… đóng cửa…». Bà tròn mắt, chạy ngay về ngõ. Đến tối cả ngõ đã biết quán phở sắp đóng cửa. Mỗi người kể lại thêm một ít, đến sáng hôm sau thành «đóng cửa luôn sau Tết».",
+    "Sáng ra, khách quen kéo đến quán, ai cũng hỏi thăm. Một ông khách đặt tay lên vai Bố Quân: «Có gì khó thì cứ nói. **Bán anh em xa, mua láng giềng gần** mà, cả ngõ này giúp anh được.» Bố Quân ngơ ngác. Bống kéo áo ông: «Bán anh em xa ở đâu hả ông? Ai mua ạ?» Ông Bách cười: «Chỉ là cách nói thôi cháu. Người ở gần giúp được ngay hơn người thân ở xa.»",
+    "Tìm mãi, Mẹ Thảo mới lần ra nguồn tin: Bà Tám. Hôm trước chú Út đã dặn bà đừng kể chuyện chưa rõ, bà gật lia lịa, rồi lại kể. Mẹ Thảo thở dài: «Nhắc mãi mà cứ như **nước đổ đầu vịt**.» Bống nghe vậy liền chạy đi lấy ca nước, rồi quay lại ngơ ngác: «Vịt đâu ạ?»",
+    "Bà Tám nghe chuyện, đỏ mặt. Chiều đó bà bưng sang một nồi chè to, đứng giữa quán xin lỗi, rồi đi từng nhà đính chính: «Người ta đóng cửa sổ cho đỡ rét, không phải đóng quán đâu!» Ông Bách nhìn theo, bảo Bống: «Ngõ mình **lá lành đùm lá rách**. Nhà nào có việc là bà ấy đến đầu tiên, dù hay nói nhiều.»",
+    "Tối đó, cả ngõ họp ở đầu ngõ để bàn làm chợ Tết nhỏ. Người muốn treo đèn lồng, người muốn bán hoa, người lại muốn có cả bánh kẹo. **Chín người mười ý**, họp mãi chưa chốt được gì. Bố Quân bực mình, định cãi lại một bác. Mẹ Thảo khẽ nhìn chồng. Anh nhớ ra **một điều nhịn, chín điều lành**, mỉm cười nhường lời. Cuộc họp bỗng nhẹ hẳn đi."
+  ],
+  "discuss": "Bà Tám nhầm vì chỉ nghe được nửa câu rồi kể cho cả ngõ. Nếu bạn là Bà Tám, sau khi biết mình hiểu sai, bạn sẽ nói và làm gì?",
+  "speak": [
+    "Kể một lần bạn hay người quen hiểu lầm vì chỉ nghe được nửa câu. Dùng ít nhất một thành ngữ của bài.",
+    "Hôm qua tôi nghe nửa câu và tưởng bạn giận tôi. Hỏi lại mới biết hiểu lầm. Chuyện nhỏ thôi, một điều nhịn, chín điều lành, tôi xin lỗi trước."
+  ],
+  "summary": [
+    "«Bán anh em xa, mua láng giềng gần» và «Lá lành đùm lá rách» nói về tình làng nghĩa xóm: câu đầu so sánh người ở gần với người ở xa, câu sau nói việc người có điều kiện giúp người khó khăn.",
+    "«Tai vách mạch rừng» nhắc rằng nói kín cũng có thể bị nghe; «Nước đổ đầu vịt» nói về lời khuyên chẳng có tác dụng gì với người nghe.",
+    "«Chín người mười ý» nói về bàn bạc khó thống nhất; «Một điều nhịn, chín điều lành» khuyên nhường nhịn trong chuyện nhỏ giữa người ngang hàng."
+  ],
+  "idioms": [
+    {
+      "n": 13,
+      "m_en": "A close neighbour can help you more than a relative far away.",
+      "near": true,
+      "register": "tục ngữ · lời khuyên giữ tình hàng xóm",
+      "e": [
+        ["Nhà tôi mất điện giữa đêm, bác hàng xóm sang giúp ngay: bán anh em xa, mua láng giềng gần.", "Our power went out in the middle of the night and the neighbour came over at once: a close neighbour is worth more than a distant relative."],
+        ["Sống ở xa họ hàng, bà cụ vẫn được cả xóm chăm nom: đúng là bán anh em xa, mua láng giềng gần.", "Far from her relatives, the old lady is still looked after by the whole street: a nearby neighbour is a real blessing."]
+      ],
+      "tip": "~ «Bán, mua» ở đây chỉ là cách nói ẩn dụ để so sánh, không có chuyện mua bán thật. Câu không chê họ hàng; chỉ nói rằng người ở gần giúp được ngay lúc cần.",
+      "c": "Nhà Bống bị hỏng bóng đèn giữa đêm. Bác hàng xóm sang giúp ngay, trong khi người thân ở xa không thể tới kịp. Ông nhận xét rằng người ở gần có lúc giúp được nhiều hơn. Thành ngữ nào hợp nhất?",
+      "k": ["Sống ở nơi xa lạ, chị ấy được hàng xóm chăm sóc lúc ốm: bán anh em xa, mua láng giềng gần.", true, "Đúng: người ở gần giúp được ngay lúc cần."],
+      "g": ["Bán anh em xa, mua láng giềng ____.", ["gần", "gan"]]
+    },
+    {
+      "n": 14,
+      "m_en": "Even a private conversation can be overheard: walls have ears.",
+      "near": true,
+      "register": "thành ngữ · lời nhắc cẩn thận",
+      "e": [
+        ["Nói nhỏ thôi, tai vách mạch rừng, ở đây ai cũng nghe được.", "Keep your voice down: walls have ears, and anyone here can hear you."],
+        ["Chuyện riêng của công ty đừng bàn ở thang máy, tai vách mạch rừng đấy.", "Don't discuss private company matters in the lift: walls have ears."]
+      ],
+      "tip": "~ Nghĩa đen: «vách» là bức tường, nên hình ảnh là bức tường có tai. Còn «mạch rừng» thì sách này chưa giải thích, vì chúng tôi chưa tra được nghĩa chắc chắn; bạn chỉ cần nhớ nghĩa của cả câu.",
+      "c": "Hai người bàn chuyện riêng ở chỗ đông người. Một người nhắc: hạ giọng xuống, có thể có người đang nghe đấy. Thành ngữ nào hợp nhất?",
+      "k": ["Muốn giữ bí mật thì cứ nói thật to giữa chợ, vì tai vách mạch rừng mà.", false, "Câu này sai: «tai vách mạch rừng» nhắc rằng nói kín cũng có thể bị nghe, nên phải cẩn thận; nói to giữa chợ là ngược nghĩa."],
+      "g": ["Tai vách mạch ____.", ["rừng", "rung"]]
+    },
+    {
+      "n": 15,
+      "m_en": "Those who are well off look after those in need.",
+      "near": false,
+      "register": "tục ngữ · tình làng nghĩa xóm",
+      "e": [
+        ["Gia đình anh ấy gặp hoạn nạn, bà con trong ngõ góp tiền giúp: lá lành đùm lá rách.", "His family fell on hard times and the neighbours in the lane chipped in: those who are well off look after those in need."],
+        ["Lớp mình quyên góp sách cũ cho bạn khó khăn, đúng là lá lành đùm lá rách.", "Our class collected old books for a classmate in need: the fortunate help the less fortunate."]
+      ],
+      "tip": "Cách nhớ: một chiếc lá lành bọc lấy chiếc lá rách để che chở nó. Câu mang giọng ấm, hay dùng cho tình làng nghĩa xóm; giúp nhau trong khả năng của mình.",
+      "c": "Nhà bên cạnh gặp chuyện khó khăn, cả ngõ cùng góp gạo, góp tiền giúp họ vượt qua. Người ta khen tình cảm hàng xóm ấm áp: ai có điều kiện thì giúp người kém hơn. Thành ngữ nào hợp nhất?",
+      "k": ["Ngõ nhà tôi, ai khó khăn thì cả xóm cùng giúp: lá lành đùm lá rách.", true, "Đúng: người có điều kiện giúp người khó khăn."],
+      "g": ["Lá lành đùm lá ____.", ["rách", "rach"]]
+    },
+    {
+      "n": 16,
+      "m_en": "Advice that has no effect, like water running off a duck's head.",
+      "near": true,
+      "register": "thành ngữ · giọng chê nhẹ hoặc đùa",
+      "e": [
+        ["Mẹ nhắc mãi con phải dọn phòng mà nước đổ đầu vịt.", "Mum keeps telling him to tidy his room, but it is water off a duck's back."],
+        ["Bao nhiêu lần thầy dặn đừng nói chuyện riêng trong giờ học, mà nước đổ đầu vịt.", "The teacher has asked so many times for no private chatting in class, and it makes no difference."]
+      ],
+      "tip": "Cách nhớ: nước trôi tuột khỏi đầu con vịt, không thấm vào đâu. Giọng chê nhẹ hoặc đùa; đừng nói trước mặt người bị chê nếu không thân.",
+      "c": "Cô giáo nhắc cả lớp mười lần là phải làm bài tập về nhà, nhưng cậu bé vẫn chẳng làm. Lời nhắc chẳng có tác dụng gì với cậu. Thành ngữ nào hợp nhất?",
+      "k": ["Bống nghe lời nhắc xong là làm ngay, đúng là nước đổ đầu vịt.", false, "«Nước đổ đầu vịt» là lời khuyên không có tác dụng; Bống làm ngay nên không hợp nghĩa."],
+      "g": ["Nước đổ đầu ____.", ["vịt", "vit"]]
+    },
+    {
+      "n": 17,
+      "m_en": "So many people, so many opinions: everyone has their own view, so it is hard to agree.",
+      "near": true,
+      "register": "thành ngữ · nhận xét khi họp bàn",
+      "e": [
+        ["Họp ngõ bàn chuyện chợ Tết, chín người mười ý, mãi chưa chọn được ngày.", "The street meeting on the Tết market went nowhere: so many people, so many opinions, and no date chosen."],
+        ["Cả nhóm bàn nên đi chơi đâu: chín người mười ý, chẳng ai chịu ai.", "The group argued about where to go: everyone had a different idea and nobody would give way."]
+      ],
+      "tip": "Cách nhớ: có mười ý kiến mà chỉ có chín người, tức là có người còn nghĩ ra thêm ý nữa. Dùng nhẹ nhàng, hơi đùa, khi cuộc bàn bạc chưa ngã ngũ.",
+      "c": "Cả ngõ họp bàn làm chợ Tết nhưng ai cũng có ý riêng về ngày, về chỗ, về món. Họp mãi vẫn chưa chốt được gì. Thành ngữ nào hợp nhất?",
+      "k": ["Cả nhà bàn chuyện mua quà Tết, chín người mười ý nên chưa chọn được món nào.", true, "Đúng: mỗi người một ý nên khó thống nhất."],
+      "g": ["Chín người mười ____.", ["ý", "y"]]
+    },
+    {
+      "n": 18,
+      "m_en": "Giving way once saves you from nine troubles.",
+      "near": true,
+      "register": "tục ngữ · lời khuyên hoà nhã",
+      "e": [
+        ["Hai anh em giành nhau cái quạt, mẹ bảo: một điều nhịn, chín điều lành, nhường em đi con.", "The two brothers were fighting over a fan, and Mum said: give way once and you save yourself nine troubles, so let your little brother have it."],
+        ["Chuyện nhỏ thôi, một điều nhịn, chín điều lành, đừng cãi nhau với hàng xóm vì cái chậu hoa.", "It is a small matter: a little patience avoids a lot of trouble, so don't quarrel with the neighbour over a flowerpot."]
+      ],
+      "tip": "! Chỉ nên dùng cho chuyện nhỏ giữa người ngang hàng. Đừng dùng để khuyên ai đó cam chịu khi bị bắt nạt hay bị đối xử không công bằng.",
+      "c": "Hai người hàng xóm cãi nhau chỉ vì một chiếc chậu hoa đặt lấn ra cửa. Một bên chọn lùi một bước để khỏi to chuyện. Thành ngữ nào khuyên cách làm ấy?",
+      "k": ["Bạn bị bắt nạt hằng ngày thì cứ im lặng: một điều nhịn, chín điều lành.", false, "Câu này sai: thành ngữ chỉ khuyên nhường nhịn chuyện nhỏ giữa người ngang hàng, không khuyên cam chịu khi bị bắt nạt."],
+      "g": ["Một điều nhịn, chín điều ____.", ["lành", "lanh"]]
+    }
+  ]
+}
