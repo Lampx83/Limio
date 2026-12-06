@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arCards } from "./cards";
+import { arCards, targetPictures } from "./cards";
 
 const HTML = [
   "<h2>Six idioms</h2>",
@@ -42,5 +42,16 @@ describe("thẻ AR của một bài", () => {
   it("phim ngoài kho bài học bị bỏ qua", () => {
     const evil = '<h3>1. get a move on</h3><video src="https://elsewhere.example/v.mp4"></video>';
     expect(arCards(evil, VOCAB)[3]!.film).toBeUndefined();
+  });
+});
+
+describe("tranh cần nhận diện", () => {
+  it("theo thứ tự danh sách từ: tranh có tên thành ngữ, thêm tranh gốc của phim; bỏ ảnh ngoài kho và mục không có tranh", () => {
+    expect(targetPictures(HTML, VOCAB)).toEqual([
+      { term: "practice makes perfect", src: "/api/lesson-media/images/a.webp" },
+      { term: "don’t judge a book by its cover", src: "/api/lesson-media/images/b.webp" },
+      { term: "Couch Potato", src: "/api/lesson-media/images/c.webp" },
+      { term: "Couch Potato", src: "/api/lesson-media/images/d.webp" },
+    ]);
   });
 });
