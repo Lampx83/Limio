@@ -1,0 +1,182 @@
+// @vitest-environment jsdom
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { I18nProvider } from "@/lib/i18n/client";
+import IdiomLens, { type LensLesson } from "./IdiomLens";
+import type { ArPose, StartEngine } from "./engine";
+
+const LESSONS: LensLesson[] = [
+  {
+    lessonId: "l1",
+    title: "Lesson 1",
+    mind: "/ar/english-idioms/l1.mind",
+    cards: [
+      { term: "couch potato", meaning: "someone who watches too much TV", film: { src: "/api/lesson-media/videos/f.mp4" } },
+      { term: "lend a hand", meaning: "to help someone", example: "Can you lend me a hand?", audioUrl: "/api/lesson-media/audio/a.mp3" },
+      null,
+    ],
+  },
+  { lessonId: "l2", title: "Lesson 2", mind: "/ar/english-idioms/l2.mind", cards: [{ term: "learn by heart", meaning: "to memorise" }] },
+];
+
+const pose: ArPose = { quad: [{ x: 100, y: 100 }, { x: 500, y: 100 }, { x: 500, y: 325 }, { x: 100, y: 325 }], inputWidth: 640, inputHeight: 480, markerWidth: 400, markerHeight: 225 };
+
+function fakeEngine() {
+  const runs: { mind: string; onPose: (i: number, p: ArPose | null) => void; stop: ReturnType<typeof vi.fn> }[] = [];
+  const start = vi.fn<StartEngine>(async ({ mind, onPose }) => {
+    const run = { mind, onPose, stop: vi.fn() };
+    runs.push(run);
+    return { stop: run.stop };
+  });
+  return { start, runs };
+}
+
+let root: Root | null = null;
+let box: HTMLDivElement;
+const mount = (start: StartEngine) => {
+  box = document.createElement("div");
+  document.body.append(box);
+  root = createRoot(box);
+  act(() => root!.render(
+    <I18nProvider lang="en">
+      <IdiomLens courseId="c1" lessons={LESSONS} start={start} />
+    </I18nProvider>,
+  ));
+};
+const unmount = () => {
+  if (root) act(() => root!.unmount());
+  root = null;
+  box?.remove();
+};
+const button = (label: string) => Array.from(box.querySelectorAll("button")).find((b) => b.textContent === label);
+const flush = () => act(async () => void (await new Promise((r) => setTimeout(r, 0))));
+const press = async (label: string) => {
+  act(() => button(label)!.click());
+  await flush();
+};
+const alertText = () => box.querySelector('[role="alert"]')?.textContent ?? "";
+const open = async (e: ReturnType<typeof fakeEngine>) => {
+  await press("Turn on camera");
+  expect(button("Turn off camera")).toBeTruthy();
+  return e.runs.at(-1)!;
+};
+const film = () => document.querySelector<HTMLVideoElement>("video[data-ar-film]")!;
+const overlay = () => document.querySelector<HTMLElement>("[data-ar-overlay]")!;
+
+let posts: { url: string; body: unknown }[] = [];
+beforeEach(() => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  posts = [];
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+    posts.push({ url, body: JSON.parse(String(init?.body ?? "null")) });
+    return { ok: true };
+  }));
+  HTMLMediaElement.prototype.play = vi.fn(async () => undefined);
+  HTMLMediaElement.prototype.pause = vi.fn();
+  Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 640 });
+  Object.defineProperty(HTMLElement.prototype, "clientHeight", { configurable: true, get: () => 480 });
+});
+afterEach(() => {
+  unmount();
+  vi.unstubAllGlobals();
+});
+
+describe("ống kính thành ngữ (AR)", () => {
+  it("chưa bấm thì không đụng tới camera", () => {
+    const e = fakeEngine();
+    mount(e.start);
+    expect(e.start).not.toHaveBeenCalled();
+    expect(button("Lesson 2")).toBeTruthy();
+  });
+
+  it("người dùng chặn camera: nói cách cho phép; máy không dùng được: nói là không mở được", async () => {
+    const blocked = vi.fn<StartEngine>(async () => Promise.reject(Object.assign(new Error("no"), { name: "NotAllowedError" })));
+    mount(blocked);
+    await press("Turn on camera");
+    expect(alertText()).toContain("Allow camera access");
+    unmount();
+    mount(vi.fn<StartEngine>(async () => Promise.reject(new Error("boom"))));
+    await press("Turn on camera");
+    expect(alertText()).toContain("could not start");
+  });
+
+  it("thấy tranh có phim: phim đè lên tranh, tắt tiếng, tự chạy; nút bật tiếng", async () => {
+    const e = fakeEngine();
+    mount(e.start);
+    const run = await open(e);
+    expect(run.mind).toBe("/ar/english-idioms/l1.mind");
+    act(() => run.onPose(0, pose));
+    expect(film().getAttribute("src")).toBe("/api/lesson-media/videos/f.mp4");
+    expect(film().muted).toBe(true);
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
+    expect(overlay().hidden).toBe(false);
+    expect(overlay().style.transform).toContain("matrix3d(");
+    await press("Sound on");
+    expect(film().muted).toBe(false);
+  });
+
+  it("thấy tranh chưa có phim: thẻ nghĩa trên tranh và nút nghe", async () => {
+    const e = fakeEngine();
+    mount(e.start);
+    const run = await open(e);
+    act(() => run.onPose(1, pose));
+    expect(overlay().textContent).toContain("lend a hand");
+    expect(overlay().textContent).toContain("to help someone");
+    expect(film().hidden).toBe(true);
+    const played = vi.mocked(HTMLMediaElement.prototype.play);
+    played.mockClear();
+    await press("Hear it");
+    expect(played).toHaveBeenCalled();
+  });
+
+  it("mất tranh: che lớp đè, dừng phim, vẫn giữ nghĩa ở dưới", async () => {
+    const e = fakeEngine();
+    mount(e.start);
+    const run = await open(e);
+    act(() => run.onPose(0, pose));
+    act(() => run.onPose(0, null));
+    expect(overlay().hidden).toBe(true);
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+    expect(box.querySelector('[data-testid="ar-panel"]')!.textContent).toContain("couch potato");
+    act(() => run.onPose(0, pose));
+    expect(overlay().hidden).toBe(false);
+  });
+
+  it("mỗi thành ngữ tìm thấy được ghi một lần trong buổi; tranh không có thẻ thì bỏ qua", async () => {
+    const e = fakeEngine();
+    mount(e.start);
+    const run = await open(e);
+    act(() => run.onPose(0, pose));
+    act(() => run.onPose(0, pose));
+    act(() => run.onPose(0, null));
+    act(() => run.onPose(0, pose));
+    act(() => run.onPose(2, pose));
+    expect(posts).toEqual([{ url: "/api/courses/c1/ar/found", body: { lessonId: "l1", term: "couch potato", film: true } }]);
+  });
+
+  it("tắt camera, đổi bài, rời trang đều dừng bộ nhận diện cũ", async () => {
+    const e = fakeEngine();
+    mount(e.start);
+    const first = await open(e);
+    await press("Lesson 2");
+    expect(e.runs).toHaveLength(2);
+    expect(first.stop).toHaveBeenCalled();
+    expect(e.runs[1]!.mind).toBe("/ar/english-idioms/l2.mind");
+    await press("Turn off camera");
+    expect(e.runs[1]!.stop).toHaveBeenCalled();
+    const second = await open(e);
+    unmount();
+    expect(second.stop).toHaveBeenCalled();
+  });
+
+  it("camera mở xong sau khi đã rời trang thì tắt ngay", async () => {
+    let ready: (v: { stop: () => void }) => void = () => undefined;
+    const stop = vi.fn();
+    mount(vi.fn<StartEngine>(() => new Promise((r) => (ready = r))));
+    await press("Turn on camera");
+    unmount();
+    await act(async () => ready({ stop }));
+    expect(stop).toHaveBeenCalled();
+  });
+});
