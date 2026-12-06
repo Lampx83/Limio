@@ -222,15 +222,16 @@ export interface PracticeCheckProgress {
 /**
  * Hoàn thành bài theo Bài luyện (docs/tieu-chi/hoan-thanh-bai-theo-bai-luyen.md): với các khối luyện đưa vào, đếm tổng số câu và số câu học viên
  * ĐÃ KIỂM TRA (`ExamPracticeAnswer.checkedAt` khác rỗng, buổi nào cũng được — làm lại, bỏ buổi hay kết thúc buổi không làm mất trạng thái).
- * Khối chưa có câu nào không tính. Chỉ đọc dữ liệu của chính học viên.
+ * Khối chưa có câu nào, và khối đánh dấu «không bắt buộc» (`payload.optional`), không tính. Chỉ đọc dữ liệu của chính học viên.
  */
 export async function getPracticeCheckProgress(userId: string, contentItemIds: string[], db: DbClient = prisma): Promise<PracticeCheckProgress> {
   if (contentItemIds.length === 0) return { total: 0, checked: 0 };
   const exams = await db.exam.findMany({
     where: { ownerContentItemId: { in: contentItemIds } },
-    select: { id: true, questions: { select: { id: true } } },
+    select: { id: true, ownerContentItem: { select: { payload: true } }, questions: { select: { id: true } } },
   });
-  const withQuestions = exams.filter((e) => e.questions.length > 0);
+  const optional = (payload: unknown) => (payload as { optional?: boolean } | null | undefined)?.optional === true;
+  const withQuestions = exams.filter((e) => e.questions.length > 0 && !optional(e.ownerContentItem?.payload));
   if (withQuestions.length === 0) return { total: 0, checked: 0 };
   const rows = await db.examPracticeAnswer.findMany({
     where: { checkedAt: { not: null }, session: { userId, examId: { in: withQuestions.map((e) => e.id) } } },

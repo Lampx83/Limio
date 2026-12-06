@@ -307,6 +307,23 @@ describe("getPracticeCheckProgress — hoàn thành bài theo Bài luyện", () 
     return sessionId;
   }
 
+  it("khối đánh dấu «không bắt buộc» không tính vào điều kiện hoàn thành bài; bỏ cờ thì tính lại", async () => {
+    const s = await setup("cp-opt");
+    const p = await practice(s);
+    const { contentItemId: extra } = await createContentItem(s.owner, s.lessonId, { type: "exam_practice", payload: { optional: true }, orderIndex: 1 });
+    const examId = (await getOwnedPracticeExamId(extra))!;
+    const sectionId = (await prisma.examSection.findFirstOrThrow({ where: { examId }, select: { id: true } })).id;
+    await createExamQuestion(s.owner, examId, { ...mcq("Luyện thêm"), sectionId });
+    const learner = await user("cp-l-opt@e.com");
+    await enrollInCourse(learner, s.courseId);
+
+    expect(await getPracticeCheckProgress(learner, [p.contentItemId, extra])).toEqual({ total: 3, checked: 0 });
+    expect(await getPracticeCheckProgress(learner, [extra])).toEqual({ total: 0, checked: 0 });
+
+    await updateContentItem(s.owner, extra, { payload: {} });
+    expect(await getPracticeCheckProgress(learner, [p.contentItemId, extra])).toEqual({ total: 4, checked: 0 });
+  });
+
   it("không có khối, hoặc khối chưa có câu nào: 0 / 0 (không đòi gì ở học viên)", async () => {
     const s = await setup("cp-empty");
     const learner = await user("cp-l-empty@e.com");
