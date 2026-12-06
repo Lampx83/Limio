@@ -126,6 +126,7 @@ export const viReader = {
   "reader.match.reset": "Làm lại",
   "reader.match.score": "Đúng {n}/{total}. Bấm cặp sai để nối lại.",
   "reader.match.all": "Đúng cả {total}!",
+  "reader.say.listen": "Nghe và đọc theo",
   "reader.video.cuepoints": "Có {n} câu hỏi gài trong video — phải trả lời đúng để xem tiếp.",
   "reader.pdf.page": "Trang {page} / {total}",
   "reader.pdf.prev": "← Trước",

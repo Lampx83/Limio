@@ -14,14 +14,17 @@ import { useCallback, type MouseEvent } from "react";
 import { useT, useUiLang } from "@/lib/i18n/client";
 import { buildStepReveal, handleStepRevealClick } from "@/lib/lessonReveal";
 import { buildMatch, handleMatchClick } from "@/lib/lessonMatch";
+import { buildLively, handleLivelyClick } from "@/lib/idiomLively";
 import { LESSON_FONT_VARIABLES } from "./lessonFonts";
 import "./lessonLook.css";
 import "./lessonMatch.css";
+import "./idiomLively.css";
 
-/** Nút dựng trong HTML của bài: "Bước tiếp" của lời giải và "Nối từ". */
+/** Nút dựng trong HTML của bài: "Bước tiếp" của lời giải, "Nối từ" và "Nghe và đọc theo". */
 const handleClick = (e: MouseEvent<HTMLElement>) => {
   handleStepRevealClick(e);
   handleMatchClick(e);
+  handleLivelyClick(e);
 };
 
 /**
@@ -35,6 +38,7 @@ export default function LessonRichText({
   className = "",
   hskKind,
   hskGrammar,
+  lively = false,
 }: {
   /** Nội dung bổ sung của các điểm ngữ pháp (chỉ khối ngữ pháp bài HSK): xem lib/hskGrammar.ts. */
   hskGrammar?: Record<string, HskGrammarPoint>;
@@ -44,6 +48,8 @@ export default function LessonRichText({
   /** `payload.look` — không tin cậy, đọc lại qua readLessonLook. */
   look?: unknown;
   className?: string;
+  /** Bài tiếng Anh: hình của mục thành ngữ chuyển động nhẹ, câu ví dụ có nút nghe và đọc theo (lib/idiomLively.ts). */
+  lively?: boolean;
 }) {
   const look = readLessonLook(rawLook);
   const t = useT();
@@ -59,15 +65,16 @@ export default function LessonRichText({
         reset: t("reader.steps.reset"),
         count: t("reader.steps.count"),
       });
-      return buildMatch(revealed, {
+      const matched = buildMatch(revealed, {
         hint: t("reader.match.hint"),
         check: t("reader.match.check"),
         reset: t("reader.match.reset"),
         score: t("reader.match.score"),
         all: t("reader.match.all"),
       });
+      return lively ? buildLively(matched, { listen: t("reader.say.listen") }) : matched;
     },
-    [t, hskKind, hskGrammar],
+    [t, hskKind, hskGrammar, lively],
   );
   const base = `prose prose-sm max-w-none rounded-xl border border-token p-4 dark:prose-invert${hskKind ? ` hsk-plain hsk-${hskKind}${hskKind === "authored" || hskKind === "a-goals" || hskKind === "a-summary" ? " hsk-ab" : ""}` : ""}`; // mọi khối bài HSK không khung viền (khung viền kép với thẻ tình huống…)
   if (!look) {
