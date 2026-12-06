@@ -12,9 +12,9 @@ Luật chung (ở [01](01-series-bible.md) §3): 3D điện ảnh gia đình, **
 - **Tính cách:** hiểu mọi thứ theo nghĩa đen, tò mò, trung thực, thích sưu tập vật nhỏ (nút áo, nắp chai). **Muốn:** hiểu cho ra nghĩa câu người lớn nói. **Sợ:** bị cười vì hỏi ngốc. **Điểm yếu:** hay làm theo nghĩa đen trước khi hỏi xong. **Điểm đáng yêu:** dám hỏi, nên người lớn phải nói rõ ràng.
 - **Giọng:** giọng Hà Nội của bé, thỉnh thoảng chêm «nghen», «hông» học từ mẹ và bà, ông sửa lại. Lanh lảnh, nói nhanh khi hào hứng.
 - **Câu cửa miệng:** «Nghĩa đen hay nghĩa bóng ạ?» và «Con thử nhé!».
-- **Ngoại hình:** tóc bob ngang cằm có mái bằng, má hơi tròn, mắt to, nốt ruồi nhỏ gần khoé mắt phải.
-- **Trang phục cố định (mùa đông):** áo len cam đất, yếm jean xanh nhạt, tất kẻ, giày vải trắng.
-- **`look`:** `a petite eight-year-old Vietnamese girl with a chin-length black bob and straight fringe, round cheeks, big dark eyes, a tiny beauty mark near the right eye, an earthy orange knitted jumper over light-blue denim dungarees, striped socks, white canvas shoes`
+- **Ngoại hình (thầy chọn 07/12/2026, phương án C):** tóc đen dài thẳng tết một bím dài lệch qua vai, má tròn hồng, mắt to.
+- **Trang phục cố định (mùa đông):** áo khoác phao có mũ màu vàng chanh, quần jean tối ôm, giày thể thao trắng.
+- **`look`:** `an eight-year-old Vietnamese girl with long straight black hair worn in a single long side braid over one shoulder, round rosy cheeks, big dark eyes, a lemon-yellow hooded puffer jacket, dark slim jeans, white sneakers`
 - **`voice`:** `a cheerful eight-year-old Vietnamese girl, clear bright voice, Hanoi accent`
 - **Vật dụng đặc trưng:** hộp đựng nắp chai (không đeo kẹp tóc, ba lô hay phụ kiện hình con vật: dễ vẽ sai và không nhất quán giữa các ảnh, thầy 06/12).
 - **Quan hệ:** cháu của ông Bách và bà Tư; con của Quân và Thảo; «đồng minh» của chú Út; bạn của Cốm.
@@ -86,17 +86,17 @@ Luật chung (ở [01](01-series-bible.md) §3): 3D điện ảnh gia đình, **
 - **Sản phẩm sau này:** tạp dề; muôi gỗ khắc hình; bộ đồ chơi quán phở; mô hình 3D để bàn.
 - **Lưu ý:** không nêu nguồn gốc món phở; không dùng tên quán thật, công thức thật của người thật.
 
-## 6. Chú Út (Lê Phong), 27 tuổi
+## 6. Chú Út (Lê Phong), 22 tuổi
 
 - **Vai:** em của bố Quân, vừa nghỉ việc văn phòng, làm nội dung trên mạng. Tương ứng Leo.
 - **Tính cách:** nhanh, lém, hay lên kế hoạch lớn nhưng dở dang; thương Bống. **Muốn:** làm điều mình thích mà vẫn được ông công nhận. **Sợ:** thành «người thất bại» trong mắt ông. **Điểm yếu:** hay hoãn việc, hay đổi hướng. **Điểm đáng yêu:** sáng tạo, luôn nghĩ ra cách khi bí.
 - **Giọng:** giọng Hà Nội trẻ, nhanh, hay chêm từ vay tiếng Anh nhẹ nhàng (vừa phải, không lạm dụng).
 - **Câu cửa miệng:** «Dễ ợt!» và «Để em lên kế hoạch.».
-- **Ngoại hình:** cao, gầy, tóc nhuộm nâu nhạt ở đuôi mái, tai hơi to, nụ cười lệch.
-- **Trang phục cố định:** áo hoodie xanh lơ, quần jean rộng, giày thể thao, tai nghe vắt cổ; túi đeo chéo đựng điện thoại có gậy.
-- **`look`:** `a tall lanky young Vietnamese man of twenty-seven with an undercut and light-brown tips on his fringe, slightly big ears and a lopsided grin, a teal hoodie, loose jeans, chunky sneakers, headphones round his neck, a cross-body bag with a phone on a short stick`
+- **Ngoại hình (thầy chọn 07/12/2026, phương án H):** gầy, tóc undercut (hai bên cắt ngắn, đỉnh dài vuốt ra sau), nụ cười tò mò thân thiện.
+- **Trang phục cố định:** áo hoodie xanh than, quần jean tối, giày thể thao trắng, tai nghe vắt cổ, cầm sổ nhỏ.
+- **`look`:** `a slim Vietnamese young man of twenty-two with an undercut hairstyle (short sides, longer swept-back top), a navy-blue hoodie, dark jeans, white sneakers, headphones resting round his neck, a small notebook in one hand, a curious friendly smile`
 - **`voice`:** `an eager quick young Vietnamese man, Hanoi accent, playful`
-- **Vật dụng đặc trưng:** điện thoại gắn gậy; tai nghe; sổ kế hoạch toàn gạch xoá.
+- **Vật dụng đặc trưng:** sổ kế hoạch toàn gạch xoá; tai nghe; điện thoại.
 - **Quan hệ:** con út ông Bách; em Quân; chú của Bống.
 - **Chủ đề thành ngữ hợp:** lười và chăm, nghề nghiệp, thế hệ.
 - **Sản phẩm sau này:** loạt video ngắn «Chú Út giải nghĩa» (nội dung ngắn cho mạng); áo hoodie; sticker.
@@ -134,12 +134,12 @@ Luật chung (ở [01](01-series-bible.md) §3): 3D điện ảnh gia đình, **
 
 | Nhân vật | Màu chủ đạo | Vật nhận diện |
 |---|---|---|
-| Bống | cam đất, vàng | kẹp cá, ba lô cá |
+| Bống | vàng chanh | hộp nắp chai |
 | Ông Bách | xám xanh, nâu | kính gọng đồng chữ nhật, sổ bìa xanh |
 | Bà Tư | xanh ngọc, đỏ-trắng | nón lá, khăn rằn |
 | Mẹ Thảo | xanh rêu | bình giữ nhiệt |
 | Bố Quân | xanh chàm, kem | tạp dề, khăn vắt vai |
-| Chú Út | xanh lơ | tai nghe, điện thoại gắn gậy |
+| Chú Út | xanh than | tai nghe, sổ kế hoạch |
 | Bà Tám | tím, hoa | túi vải, dép tổ ong |
 | Cốm | kem, nâu nhạt | khăn quàng xanh non |
 
