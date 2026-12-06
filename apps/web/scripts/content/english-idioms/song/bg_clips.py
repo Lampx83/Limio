@@ -25,7 +25,8 @@ def seconds(path):
 def scene_filter(i, clip, d):
     """Bộ lọc cho cảnh i: kéo giãn clip cho đủ d giây (hoặc ping-pong nếu thiếu quá nhiều), rồi lia khung theo kiểu của cảnh."""
     cd = seconds(clip)
-    base = f"[{i}:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30"
+    # cắt bỏ dải đáy 17% (nơi phụ đề dính trong hình của vài clip) rồi phóng lại cho đủ khung; khung lời che phần đáy còn lại
+    base = f"[{i}:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,crop=1600:900:160:0,scale=1920:1080,fps=30"
     if d <= cd * 1.45:
         body = f"{base},setpts=PTS*{max(1.0, d / cd):.4f},trim=duration={d:.3f},setpts=PTS-STARTPTS"
         pre = ""
