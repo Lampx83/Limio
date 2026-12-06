@@ -1,3 +1,6 @@
 {
-  "english-idioms": []
+  "english-idioms": [
+    { "id": "couch-potato", "term": "couch potato", "meaning": "a person who spends a lot of time sitting and watching TV", "base": "/ar/english-idioms/3d/potato", "frames": 48, "ext": "webp" },
+    { "id": "claire-boss", "term": "Claire", "meaning": "Rosie's mom, a team leader at work (character model, Book 1)", "base": "/ar/english-idioms/3d/woman", "frames": 48, "ext": "webp" }
+  ]
 }

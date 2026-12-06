@@ -31,3 +31,13 @@ Bốn kịch bản thử `film/films.py`, `options.py`, `samples.py` và các t�
 
 Khi thầy đồng ý dựng lại: chép `film/*.py` mới lên 232, đặt `RETAKE` cho các khung/clip cần làm lại (xem `idiom-film-samples` trong memory),
 dựng lại video và sách bằng quy trình `video/apply-video.ts`, `book/build-book.ts`.
+
+## Xem mắt khung Book 1 (06/12/2026, 106 khung `bai601`–`bai604` đã ra, theo sheet 4 phim/trang)
+
+Chưa thấy lỗi đạo cụ nặng (kiểu «gối thành thú bông»); số người đúng. Những khung **kiểu Anh** cần sinh lại nếu thầy chốt Mỹ:
+- `bai601f-F`, `bai601f-T`: xe buýt hai tầng đỏ kiểu London (kịch bản đã đổi sang «city bus»).
+- `bai602c-P`: nhà mái rạ + cảnh sát đội mũ kiểu bobby (kịch bản đã đổi sang đồng phục Mỹ).
+- `bai603d-den`, `bai604d-den`, `bai604f-P`, `bai602d-den`, `bai602e-den`: nhà khung gỗ kiểu Tudor/cottage (kịch bản đã đổi «farmhouse»).
+- `bai603f-P`: cảnh sát đội mũ có huy hiệu sao — có thể chấp nhận.
+Cần xem lại kỹ: `bai602c-T` có một vật tối nhỏ lơ lửng gần vai thầy giáo (có thể lỗi vẽ). Khung sân bóng có cột gôn bóng bầu dục (hợp bối cảnh Mỹ).
+Chưa xem: `bai605*` (chưa có khung) và mọi clip (clip chỉ soát bằng máy; chưa xác minh bằng mắt).
