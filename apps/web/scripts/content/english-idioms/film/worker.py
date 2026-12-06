@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
 import soat
+import ship
 from samples import CAST, STYLE, IDIOMS
 from options import OPTIONS, REAL, NEG, NEG_TOON
 from films import FILMS
@@ -397,6 +398,7 @@ def take(todo, shots, only):
         for attempt in range(5):                                     # tệp đã có; báo xong lỗi mạng thì thử lại, không sinh lại
             try: call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}}); break
             except OSError as e: print("báo xong lỗi:", e, flush=True); time.sleep(30)
+        ship.upload(call, j["id"], p, WORKER)                         # để trang Hàng đợi của vidgen.vn phát được; lỗi chỉ ghi nhật ký
     except Exception as e:
         msg = f"{type(e).__name__}: {e}"[:300]
         print("lỗi", key, msg, flush=True)
