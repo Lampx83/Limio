@@ -38,7 +38,7 @@ export default async function FlashcardsPage({
 
   const course = await prisma.course.findUnique({
     where: { slug: params.slug },
-    select: { id: true, title: true },
+    select: { id: true, title: true, language: true },
   });
   if (!course) notFound();
   if (!(await isUserEnrolled(userId, course.id))) redirect(`/catalog/${params.slug}?locked=1`);
@@ -85,6 +85,14 @@ export default async function FlashcardsPage({
           <EmptyState title={t("learn.flash.title")} description={t(EMPTY_KEY[queue.reason ?? "all_done"])} />
         )}
       </div>
+
+      {course.language.startsWith("en") && (
+        <p className="mt-6">
+          <Link href={`/learn/${params.slug}/palace`} className="link">
+            {t("practice.palace.enter")}
+          </Link>
+        </p>
+      )}
 
       {queue.reason !== "empty_deck" && <ReviewReminderToggle courseId={course.id} initial={reminder} />}
     </main>

@@ -1,0 +1,83 @@
+/*
+ * Phòng CSS 3D: bốn tường cách tâm nửa bề rộng phòng, tường đang nhìn nằm ngay mặt màn hình (nhô 1px).
+ * MỖI tường mang trọn phép xoay: xoay một khung cha phẳng thì lúc nhìn ngang (±90°) khung đó chỉ còn một cạnh và
+ * trình duyệt không bắt được cú bấm vào tranh. Tường đặt sau mặt màn hình cũng không bấm được.
+ */
+.pl-stage {
+  --pl-w: min(40rem, calc(100vw - 2rem));
+  --pl-r: calc(var(--pl-w) * 0.8);
+  --pl-eye: calc(var(--pl-w) * 0.66);
+  position: relative;
+  width: var(--pl-w);
+  height: 27rem;
+  margin: 0.75rem auto 0;
+  overflow: hidden;
+  perspective: var(--pl-eye);
+  border-radius: 0.75rem;
+  background: linear-gradient(#efe6d6 0 18%, #cdb899 18% 62%, #8a6a4b 62%, #6d5138);
+  touch-action: pan-y;
+}
+.pl-room { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.pl-wall {
+  position: absolute;
+  top: 1.25rem;
+  bottom: 3rem;
+  left: calc((var(--pl-w) - var(--pl-r)) / 2);
+  width: var(--pl-r);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+  backface-visibility: hidden;
+  background: repeating-linear-gradient(90deg, #f3e7d3 0 2.2rem, #ecdec6 2.2rem 4.4rem);
+  color: #3b2d1f;
+  border-inline: 2px solid rgba(90, 62, 40, 0.25);
+  transform: translateZ(calc(var(--pl-r) / 2 + 1px)) rotateY(calc(var(--pl-yaw) + var(--pl-a))) translateZ(calc(var(--pl-r) / -2));
+  transition: transform 0.7s ease;
+  pointer-events: auto;
+}
+.pl-wall[aria-hidden="true"] { pointer-events: none; filter: brightness(0.86); }
+.pl-wall[aria-hidden="true"] * { pointer-events: none; }
+.pl-front { --pl-a: 0deg; }
+.pl-left { --pl-a: 90deg; }
+.pl-right { --pl-a: -90deg; }
+.pl-door { --pl-a: 180deg; }
+.pl-wall.pl-door { background: repeating-linear-gradient(90deg, #e7d7bd 0 2.2rem, #dfcdb0 2.2rem 4.4rem); }
+button.pl-doorway {
+  width: 11rem;
+  height: 17rem;
+  border: 6px solid #5a3e28;
+  border-radius: 6rem 6rem 0.25rem 0.25rem;
+  background: #9a6b43;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pl-hung { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; max-width: 100%; }
+button.pl-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: min(22rem, 100%);
+  padding: 0.5rem;
+  border: 8px solid #7a5232;
+  border-radius: 0.25rem;
+  background: #fffdf8;
+  color: #3b2d1f;
+  box-shadow: 0 0.6rem 1.2rem rgba(60, 40, 20, 0.35);
+  cursor: pointer;
+}
+button.pl-frame img { width: 100%; max-height: 12rem; object-fit: contain; }
+button.pl-frame strong { font-size: 1.15rem; }
+button.pl-covered { height: 12rem; justify-content: center; }
+button.pl-covered span:first-child { font-size: 3.5rem; line-height: 1; }
+.pl-meaning { margin: 0; max-width: 24rem; padding: 0.25rem 0.6rem; border-radius: 0.4rem; background: #fffdf8; text-align: center; }
+.pl-answers { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.pl-answers button { background: #fffdf8; color: #3b2d1f; }
+@media (prefers-reduced-motion: reduce) {
+  .pl-wall { transition: none; }
+}

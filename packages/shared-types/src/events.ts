@@ -40,6 +40,10 @@ export const LearningEventType = {
   // Câu người học tự đặt với thẻ từ: máy sửa (FlashcardSentenceCheckedPayload, không mang chữ) rồi vẽ (FlashcardSentenceDrawnPayload).
   FlashcardSentenceChecked: "flashcard.sentence.checked",
   FlashcardSentenceDrawn: "flashcard.sentence.drawn",
+  // Nhà 3D của Rosie: nửa số thành ngữ của mỗi bài được treo trong phòng (PalaceItemsAssignedPayload), người học tự
+  // đánh giá nhớ hay quên từng bức (PalaceItemRecalledPayload).
+  PalaceItemsAssigned: "palace.items.assigned",
+  PalaceItemRecalled: "palace.item.recalled",
   // Ôn lại câu làm sai (docs/tieu-chi/on-lai-cau-sai.md). Payload: questionId, quizId, correct, intervalDays, reviewId —
   // KHÔNG mang câu trả lời. Idempotent qua eventKey `review.question.answered:<userId>:<reviewId>`.
   ReviewQuestionAnswered: "review.question.answered",
@@ -694,6 +698,22 @@ export interface FlashcardSentenceCheckedPayload {
   model: string;
   tokensIn: number;
   tokensOut: number;
+}
+
+export interface PalaceItemsAssignedPayload {
+  courseId: string;
+  lessonId: string;
+  /** Thành ngữ được treo trong phòng. */
+  placed: string[];
+  /** Thành ngữ cùng bài không treo: nhóm so sánh. */
+  held: string[];
+}
+
+export interface PalaceItemRecalledPayload {
+  courseId: string;
+  lessonId: string;
+  itemId: string;
+  remembered: boolean;
 }
 
 export interface FlashcardSentenceDrawnPayload {
