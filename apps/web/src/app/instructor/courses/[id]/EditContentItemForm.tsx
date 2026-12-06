@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { toast } from "@/lib/toast";
 import { apiUrl } from "@/lib/apiUrl";
+import { practiceBlockPayload } from "@/lib/practiceBlockPayload";
 import AiFormatPanel from "@/components/AiFormatPanel";
 import SafeHtml from "@/components/SafeHtml";
 import { EXTENSIONS } from "@/components/RichTextEditor";
@@ -99,6 +100,7 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
       : null,
   );
   const [linkTitle, setLinkTitle] = useState<string>(String(initial.title ?? ""));
+  const [practiceOptional, setPracticeOptional] = useState<boolean>(initial.optional === true);
   const [examRefId, setExamRefId] = useState<string | null>((initial.examId as string | null | undefined) ?? null);
   const [htmlBlockBody, setHtmlBlockBody] = useState<string>(
     String(initial.body ?? ""),
@@ -276,7 +278,7 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
         };
         break;
       case "exam_practice":
-        payload = { title: linkTitle.trim() || undefined };
+        payload = practiceBlockPayload(linkTitle, practiceOptional);
         break;
       case "exam_ref":
         if (!examRefId) {
@@ -530,14 +532,28 @@ export default function EditContentItemForm({ item, lessonId, onClose }: Props) 
         </div>
       )}
       {type === "exam_practice" && (
-        <input
-          value={linkTitle}
-          onChange={(e) => setLinkTitle(e.target.value)}
-          maxLength={200}
-          placeholder="Tiêu đề bài luyện (không bắt buộc)"
-          className="input"
-          aria-label="Tiêu đề bài luyện"
-        />
+        <div className="space-y-2">
+          <input
+            value={linkTitle}
+            onChange={(e) => setLinkTitle(e.target.value)}
+            maxLength={200}
+            placeholder="Tiêu đề bài luyện (không bắt buộc)"
+            className="input"
+            aria-label="Tiêu đề bài luyện"
+          />
+          <label className="flex items-start gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={practiceOptional}
+              onChange={(e) => setPracticeOptional(e.target.checked)}
+              className="mt-0.5"
+            />
+            <span>
+              Không bắt buộc để hoàn thành bài
+              <span className="block text-xs text-muted">Dùng cho phần luyện thêm: học viên bỏ qua vẫn được tính xong bài.</span>
+            </span>
+          </label>
+        </div>
       )}
 
       {type === "audio" && (

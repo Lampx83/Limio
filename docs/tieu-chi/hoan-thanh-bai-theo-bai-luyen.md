@@ -17,6 +17,12 @@
 - Số câu tính theo **từng câu** của đề ẩn (kể cả câu trong phiếu đứng riêng như bạn ảo, đóng vai, tự luận).
 - **"Kết thúc bài luyện" không thay cho Kiểm tra**: bấm kết thúc mà còn câu chưa kiểm tra thì bài vẫn chưa xong.
 
+## AC1b — Khối «không bắt buộc» (bổ sung 06/12/2026)
+
+- Giảng viên đánh dấu một khối Bài luyện là «Không bắt buộc để hoàn thành bài» (form sửa khối). Câu của khối đó không tính vào tổng số câu phải kiểm tra.
+- Bài chỉ còn khối không bắt buộc thì giữ cách hoàn thành như bài không có Bài luyện (cuộn hết trang…).
+- Học viên vẫn làm và được nhận xét như khối thường. Bỏ cờ thì khối tính lại.
+
 ## AC2 — Điều kiện cuộn hết trang
 
 - **Given** bài có khối Bài luyện hiện cho học viên, **Then** điều kiện "cuộn tới cuối trang" **không còn áp dụng** cho bài đó (Bài luyện thay cho nó, như quiz và bài tập nộp đang làm). Bài không có Bài luyện giữ nguyên quy tắc cuộn như cũ.

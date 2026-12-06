@@ -7,26 +7,10 @@ Khoá việc của worker.py: "bai001a-den" | "-F" | "-T" | "-P" (khung đầu c
 Khung đầu dựng theo chân dung dàn nhân vật (`who`, tối đa 3 ảnh tham chiếu) và khung trước (`ref`).
 """
 
-GRANDPA = "a warm elderly British man, gentle gravelly voice"
-ROSIE = "a cheerful little British girl, bright clear voice"
-CLAIRE = "a brisk friendly British woman in her thirties"
-BEN = "a hearty good-natured British man around forty"
-LEO = "an eager young British man, quick slightly nervous voice"
-NINA = "a careful slightly anxious British woman"
-HARPER = "a calm authoritative older British woman"
-JUNE = "a sweet elderly British grandmother, soft warm voice"
-IVY = "a confident British girl of eleven, crisp clear voice"
-DALTON = "a gentle British man in his forties, soft deep voice"
-GRACE = "a firm friendly British policewoman, steady voice"
-MAYA = "a confident young British woman, lively voice"
-MARCUS = "a laid-back low-voiced British man"
-OSCAR = "a lively nine-year-old British boy, quick excited voice"
-PENNINGTON = "a shrill gossipy older British woman"
+from voices import (BEN, CLAIRE, DALTON, GRACE, GRANDPA, HARPER, IVY, JUNE, LEO, MARCUS, MAYA, NINA, OSCAR, PENNINGTON, ROSIE, S)
+import book1
+
 FRAMES = ("den", "F", "T", "P")
-
-
-def S(who, ref, img, before, voice, en, vi, after):
-    return dict(who=who, ref=ref, img=img, before=before, voice=voice, en=en, vi=vi, after=after, sec=8)
 
 
 # sense_en, ask_en: chữ trên hình của bản tiếng Anh 100% (nghĩa gọn; câu hỏi nghĩa đen, khuôn tự thêm dấu «?»).
@@ -322,6 +306,8 @@ LESSON_FILMS = {
           "the parrot bobs its head cheekily and she covers her face"),
     ]),
 }
+
+LESSON_FILMS.update(book1.films(LESSON_FILMS))                # Book 1 sau lần xếp bài dễ lên trước: bai601–bai605
 
 
 def split(key):

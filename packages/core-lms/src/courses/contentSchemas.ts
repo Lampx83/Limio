@@ -321,6 +321,8 @@ export const TeacherNotePayload = z.object({
 export const ExamPracticePayload = z
   .object({
     title: z.string().trim().max(200).optional(),
+    /** Luyện thêm: câu của khối này không tính vào điều kiện hoàn thành bài. */
+    optional: z.boolean().optional(),
   })
   .strict();
 

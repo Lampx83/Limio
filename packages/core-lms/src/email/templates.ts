@@ -37,6 +37,8 @@ export type TemplateKey =
   | "instructor.application_approved"
   | "instructor.application_rejected"
   | "course.access_expiring"
+  | "flashcard.review_due"
+  | "flashcard.review_due_en"
   | "order.confirmation"
   | "plan.purchase_confirmation"
   | "plan.expiring"
@@ -205,6 +207,22 @@ const FALLBACKS: Record<string, { subject: string; bodyHtml: string; bodyText: s
     subject: "Khóa \"{{courseTitle}}\" của bạn sắp hết hạn truy cập",
     bodyHtml: `<p>Xin chào {{learnerName}},</p><p>Quyền truy cập khóa <strong>{{courseTitle}}</strong> của bạn sẽ hết hạn vào <strong>{{expiresAtDate}}</strong>. Gia hạn sớm để không bị gián đoạn việc học.</p>`,
     bodyText: `Xin chào {{learnerName}},\n\nQuyền truy cập khóa {{courseTitle}} của bạn sẽ hết hạn vào {{expiresAtDate}}. Gia hạn sớm để không bị gián đoạn việc học.`,
+  },
+  "flashcard.review_due": {
+    subject: "{{dueCount}} thẻ đến hạn ôn trong khóa \"{{courseTitle}}\"",
+    bodyHtml: `<p>Xin chào {{learnerName}},</p><p>Hôm nay bạn có <strong>{{dueCount}}</strong> thẻ đến hạn ôn trong khóa <strong>{{courseTitle}}</strong>. Vài phút ôn lúc này giúp bạn nhớ lâu hơn.</p>
+<a class="button" href="{{reviewUrl}}">Ôn ngay</a>
+<div class="linkbox">{{reviewUrl}}</div>
+<p class="small">Bạn nhận thư này vì đã bật nhắc ôn qua email. <a href="{{unsubscribeUrl}}">Tắt nhắc ôn</a>: {{unsubscribeUrl}}</p>`,
+    bodyText: `Xin chào {{learnerName}},\n\nHôm nay bạn có {{dueCount}} thẻ đến hạn ôn trong khóa {{courseTitle}}.\n\nÔn ngay: {{reviewUrl}}\n\nBạn nhận thư này vì đã bật nhắc ôn qua email. Tắt nhắc ôn: {{unsubscribeUrl}}`,
+  },
+  "flashcard.review_due_en": {
+    subject: "{{dueCount}} cards are ready for review in {{courseTitle}}",
+    bodyHtml: `<p>Hi {{learnerName}},</p><p>You have <strong>{{dueCount}}</strong> cards due for review today in <strong>{{courseTitle}}</strong>. A few minutes now helps you remember them for longer.</p>
+<a class="button" href="{{reviewUrl}}">Review now</a>
+<div class="linkbox">{{reviewUrl}}</div>
+<p class="small">You get this email because you turned on review reminders. <a href="{{unsubscribeUrl}}">Turn reminders off</a>: {{unsubscribeUrl}}</p>`,
+    bodyText: `Hi {{learnerName}},\n\nYou have {{dueCount}} cards due for review today in {{courseTitle}}.\n\nReview now: {{reviewUrl}}\n\nYou get this email because you turned on review reminders. Turn reminders off: {{unsubscribeUrl}}`,
   },
   "order.confirmation": {
     subject: "Limio xác nhận đơn hàng {{orderCode}}",
