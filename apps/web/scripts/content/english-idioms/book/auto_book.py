@@ -1,0 +1,176 @@
+"""Trên 232: dựng lại sách lật Book 1 mỗi khi có thêm bài đã ráp xong phim (dịch vụ người dùng idiom-book).
+
+  python3 auto_book.py            # vòng lặp: mỗi 10 phút xem bài nào đã ráp, có bài mới thì dựng bản sách mới
+  python3 auto_book.py once       # một lượt rồi thoát
+  python3 auto_book.py install    # cài và bật dịch vụ
+
+Nguồn: ~/idiom-film/build.json (idiom-build ghi bài nào đã ráp) và ~/idiom-templates/out-auto/l<mã>/ (video đã ráp). Với mỗi bài đã ráp, đặt
+bai<mã><a–f>.mp4 và intro<mã>.mp4 vào thư mục phim, ảnh chờ phim-*.jpg vào thư mục ảnh rồi chạy đúng chuỗi dựng đã dùng cho bản 17:
+build-book.ts (trong container limio-test-node) → render.py → assemble.py → try_volume.py. Kết quả: ~/idiom-templates/assets/sach/b1-<N>/lat,
+và ~/idiom-book/latest.json (số bản, bài nào có phim). ĐĂNG lên 224 là việc của người chạy: 232 không gọi được 224 (xem ghi chú ở latest.json).
+Không xoá gì: mỗi bản một thư mục mới.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+HOME = os.path.expanduser("~")
+FILM = os.path.join(HOME, "idiom-film")
+TEMPLATES = os.path.join(HOME, "idiom-templates")
+TEST = os.path.join(HOME, "limio-test")
+STATE_DIR = os.path.join(HOME, "idiom-book")
+LESSONS = (601, 602, 603, 604, 605)
+LETTERS = "abcdef"
+EVERY = 600
+MIN_SECONDS = 20
+
+
+def built_lessons(build_state, exists):
+    """Bài đã ráp xong và đủ tệp: build.json có `files` cho bài và mọi tệp video của bài còn nằm trên đĩa."""
+    out = []
+    for lesson in LESSONS:
+        entry = (build_state or {}).get(str(lesson)) or {}
+        if entry.get("files") and all(exists(src) for src in sources(lesson).values()):
+            out.append(lesson)
+    return out
+
+
+def sources(lesson):
+    """{tên trong sách: đường dẫn video đã ráp trên 232}."""
+    out_dir = os.path.join(TEMPLATES, "out-auto", f"l{lesson:03d}")
+    got = {f"bai{lesson}{x}": os.path.join(out_dir, f"rosie-bai{lesson}{x}.mp4") for x in LETTERS}
+    got[f"intro{lesson}"] = os.path.join(out_dir, f"gioithieu-l{lesson:03d}en-01.mp4")
+    return got
+
+
+def next_number(names):
+    """Số bản kế tiếp: b1-<N> lớn nhất đã có + 1."""
+    nums = [int(m.group(1)) for n in names if (m := re.fullmatch(r"b1-(\d+)", n))]
+    return max(nums, default=0) + 1
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def run(*cmd, timeout=3600, **kw):
+    print("chạy:", " ".join(str(c) for c in cmd)[-160:], flush=True)
+    return subprocess.run(cmd, check=True, timeout=timeout, **kw)
+
+
+def duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True)
+    try:
+        return float(out.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def poster(src_video, dst, at="1"):
+    run("ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", src_video, "-frames:v", "1", "-vf", "scale=1280:-2", "-q:v", "3", dst)
+
+
+def build(lessons, number):
+    """Dựng sách lật b1-<number> có phim của `lessons`. Trả đường dẫn thư mục lat."""
+    sys.path.insert(0, os.path.join(FILM, "code", "film"))
+    os.environ.setdefault("FILM_OUT", os.path.join(FILM, "out"))
+    from worker import path_of  # noqa: PLC0415 — chỉ có trên 232
+
+    work = os.path.join(TEST, "in", f"auto-b{number}")             # nằm trong ~/limio-test (container thấy là /work/in/…)
+    assets, films = os.path.join(work, "assets"), os.path.join(work, "phim")
+    os.makedirs(assets), os.makedirs(films)
+    run("cp", "-R", os.path.join(TEST, "in", "assets30") + "/.", assets)
+    for lesson in lessons:
+        for name, src in sources(lesson).items():
+            if duration(src) < MIN_SECONDS:
+                raise RuntimeError(f"video quá ngắn hoặc hỏng: {name}")
+            run("cp", src, os.path.join(films, name + ".mp4"))
+            if name.startswith("intro"):
+                poster(src, os.path.join(assets, f"phim-{name}.jpg"))
+            else:  # ảnh chờ: khung cảnh quay gốc không chữ
+                run("ffmpeg", "-y", "-loglevel", "error", "-i", path_of(f"{name}-den"), "-vf", "scale=1280:-2", "-q:v", "3", os.path.join(assets, f"phim-{name}.jpg"))
+    # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test)
+    rel = os.path.relpath(assets, TEST)
+    run("docker", "exec", "-w", "/work/code/apps/web", "limio-test-node", "sh", "-c",
+        f"npx tsx scripts/content/english-idioms/book/build-book.ts --assets /work/{rel} --out /work/b-auto-{number} "
+        "--content scripts/content/english-idioms/book/source/book1.json 2>&1 | tail -2")
+    if not os.path.exists(os.path.join(TEST, f"b-auto-{number}", "book.html")):
+        raise RuntimeError("build-book.ts không ra book.html")
+    target = os.path.join(TEMPLATES, "assets", "sach", f"b1-{number}")
+    run("mkdir", "-p", target)
+    run("cp", "-R", os.path.join(TEST, f"b-auto-{number}") + "/.", target)
+    book = os.path.join(TEST, "code", "apps", "web", "scripts", "content", "english-idioms", "book")
+    for name in ("check.py", "assemble.py", "try_volume.py"):
+        run("cp", os.path.join(book, name), target)
+    run("cp", "-R", os.path.join(book, "reader"), target)
+    docker = ["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright", "--shm-size=1g",
+              "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "python3", "vidgen-render:1"]
+    run(*docker, f"b1-{number}/render.py", f"b1-{number}")
+    run("python3", os.path.join(target, "assemble.py"), target, films, os.path.join(target, "lat"))
+    os.makedirs(os.path.join(target, "thu"), exist_ok=True)
+    run(*docker, f"b1-{number}/try_volume.py", f"b1-{number}/lat", f"b1-{number}/thu")
+    return os.path.join(target, "lat")
+
+
+def once(last):
+    names = os.listdir(os.path.join(TEMPLATES, "assets", "sach"))
+    lessons = built_lessons(read(os.path.join(FILM, "build.json")), os.path.exists)
+    if not lessons or lessons == (last or {}).get("lessons"):
+        return last
+    number = max(next_number(names), (last or {}).get("number", 0) + 1)
+    lat = build(lessons, number)
+    films = sum(1 for _ in lessons) * 6
+    state = {"number": number, "lessons": lessons, "films": films, "lat": lat, "builtAt": int(time.time()),
+             "publish": "tar từ máy có ssh tới cả hai (Mac): ssh 232 'cd <lat> && tar cf - .' | ssh 224 'tar xf - -C <ban-N>/sach-lat'; rồi bash up-sach.sh <ban-N>/sach-lat"}
+    os.makedirs(STATE_DIR, exist_ok=True)
+    with open(os.path.join(STATE_DIR, "latest.json"), "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+    print("dựng xong bản", number, "bài", lessons, flush=True)
+    return state
+
+
+def install():
+    unit = os.path.join(HOME, ".config", "systemd", "user", "idiom-book.service")
+    os.makedirs(os.path.dirname(unit), exist_ok=True)
+    with open(unit, "w", encoding="utf-8") as f:
+        f.write(f"""[Unit]
+Description=Dung lai sach lat Book 1 khi co them bai da rap phim
+
+[Service]
+ExecStart=/usr/bin/python3 -u {os.path.abspath(__file__)}
+Restart=on-failure
+RestartSec=300
+StandardOutput=append:{HOME}/idiom-book/auto.log
+StandardError=append:{HOME}/idiom-book/auto.log
+
+[Install]
+WantedBy=default.target
+""")
+    os.makedirs(os.path.join(HOME, "idiom-book"), exist_ok=True)
+    subprocess.run(["systemctl", "--user", "daemon-reload"], check=True)
+    subprocess.run(["systemctl", "--user", "enable", "--now", "idiom-book"], check=True)
+
+
+def main(argv):
+    if argv[:1] == ["install"]:
+        return install()
+    last = read(os.path.join(STATE_DIR, "latest.json"))
+    while True:
+        try:
+            last = once(last)
+        except Exception as e:  # noqa: BLE001 — lượt lỗi thì thử lại lượt sau, không dừng dịch vụ
+            print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
+        if argv[:1] == ["once"]:
+            return 0
+        time.sleep(EVERY)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

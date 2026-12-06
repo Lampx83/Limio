@@ -26,8 +26,8 @@ PROBE = """() => {
     return {
       n: +page.dataset.page, x: box.left + scrollX, y: box.top + scrollY,
       over: body ? body.scrollHeight - body.clientHeight : 0,
-      hot: [...page.querySelectorAll('[data-video],[data-quiz],[data-link]')].filter(el => el.getBoundingClientRect().width > 0).map(el => {
-        return { video: el.dataset.video || null, quiz: el.dataset.quiz ? (el.dataset.quiz === '1' ? true : el.dataset.quiz) : false, link: el.dataset.link || null, tile: el.classList.contains('qr'), art: el.hasAttribute('data-onpage') ? rect(el.querySelector(':scope > img')) : null, ...rect(el) };
+      hot: [...page.querySelectorAll('[data-video],[data-quiz],[data-link],[data-audio]')].filter(el => el.getBoundingClientRect().width > 0).map(el => {
+        return { audio: el.dataset.audio || null, video: el.dataset.video || null, quiz: el.dataset.quiz ? (el.dataset.quiz === '1' ? true : el.dataset.quiz) : false, link: el.dataset.link || null, tile: el.classList.contains('qr'), art: el.hasAttribute('data-onpage') ? rect(el.querySelector(':scope > img')) : null, ...rect(el) };
       }),
       write: [...page.querySelectorAll('[data-write]')].map(el => {
         const r = rect(el), first = el.querySelector(':scope > i');
@@ -64,7 +64,9 @@ def shoot(page, pages, folder):
 def spot(h):
     """Một vùng bấm trên ảnh trang của sách lật."""
     out = {"video": h["video"], "quiz": h["quiz"], **fractions(h)}
-    if h["link"] and not h["video"] and not h["quiz"]:
+    if h.get("audio"):
+        out["audio"] = h["audio"]
+    if h["link"] and not h["video"] and not h["quiz"] and not h.get("audio"):
         out["link"] = h["link"]
     if h["tile"]:
         out["tile"] = True

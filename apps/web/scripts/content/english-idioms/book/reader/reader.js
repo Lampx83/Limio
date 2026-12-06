@@ -275,21 +275,33 @@
     video.play()?.catch(() => {});
   }
 
+  /** Tiếng đọc một thành ngữ (nút «Hear it»): bấm lần nữa thì dừng. */
+  let voice = null;
+  function hear(key) {
+    const again = voice && !voice.paused && voice.dataset.key === key;
+    voice?.pause();
+    if (again) return;
+    voice = new Audio(asset(`audio/${key}.mp4`));
+    voice.dataset.key = key;
+    voice.play()?.catch(() => {});
+  }
+
   /** Ô vuông thay mã QR và đường dẫn nguồn đã vẽ sẵn trên ảnh trang: chỉ đặt vùng bấm. Khung phim thì thêm nút. */
   function hotspots(side, n) {
     for (const spot of BOOK.pages[n - 1].hot) {
       const label = spot.link ? "Open the link" : spot.quiz ? "Start quiz" : "Play";
-      const title = spot.link ? `Open ${spot.link}` : spot.quiz ? "Start the quiz" : `Play film: ${filmName(spot.video)}`;
+      const title = spot.audio ? "Hear it" : spot.link ? `Open ${spot.link}` : spot.quiz ? "Start the quiz" : `Play film: ${filmName(spot.video)}`;
       const node = spot.link
         ? el("a", { className: "hot tile", href: spot.link, target: "_blank", rel: "noopener", draggable: false, title })
         : el("button", { className: `hot${spot.tile ? " tile" : ""}`, title });
       node.setAttribute("aria-label", title);
       Object.assign(node.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
-      if (!spot.tile && !spot.link) node.innerHTML = `<span class="badge">${PLAY}<b>${label}</b></span>`;
+      if (!spot.tile && !spot.link && !spot.audio) node.innerHTML = `<span class="badge">${PLAY}<b>${label}</b></span>`;
       node.addEventListener("click", (event) => {
         event.stopPropagation();
         if (dragged) return event.preventDefault();
         if (spot.link) return;
+        if (spot.audio) return hear(spot.audio);
         if (spot.quiz) openQuiz(spot.quiz);
         else if (spot.art) playOnPage(n, spot);
         else openFilm(spot.video);
@@ -659,6 +671,12 @@
       const { video, onpage } = node.dataset;
       node.addEventListener("click", () => (onpage !== undefined ? playInText(node) : video ? openFilm(video) : openQuiz(node.dataset.quiz)));
       node.append(action(video ? "Play" : "Start quiz", PLAY));
+    }
+    for (const node of article.querySelectorAll("[data-audio]")) {
+      node.setAttribute("role", "button");
+      node.tabIndex = 0;
+      node.addEventListener("click", () => hear(node.dataset.audio));
+      node.addEventListener("keydown", (event) => (event.key === "Enter" || event.key === " ") && (event.preventDefault(), hear(node.dataset.audio)));
     }
     for (const node of article.querySelectorAll("[data-link]:not(a)")) {
       const link = el("a", { className: "go", href: node.dataset.link, target: "_blank", rel: "noopener" });
