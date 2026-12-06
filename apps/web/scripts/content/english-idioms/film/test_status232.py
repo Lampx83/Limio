@@ -32,6 +32,24 @@ class StatusTest(unittest.TestCase):
         self.assertEqual(len(got), 3)
         self.assertTrue(any("ComfyUI" in b for b in got))
 
+    def test_clips_waiting_for_a_person_are_named_in_the_blockers(self):
+        verdicts = {"bai601f-c3": {"review": True, "problems": ["có chữ vẽ vào hình"]}, "bai601a-c1": {"ok": True}}
+        got = s.blockers(True, True, 100, {}, review=s.needs_review(verdicts))
+        self.assertEqual(len(got), 1)
+        self.assertIn("bai601f-c3", got[0])
+        self.assertIn("có chữ vẽ vào hình", got[0])
+
+    def test_items_that_gave_up_on_machine_errors_are_named_too(self):
+        st = {"bai601a-c3": {"tries": 3, "err": "Quá 2400 giây", "rounds": 3}, "bai601b-c1": {"tries": 3, "err": "x", "rounds": 1}}
+        self.assertEqual(s.needs_review({}, st), {"bai601a-c3": "máy sinh lỗi 3 vòng: Quá 2400 giây"})
+
+    def test_a_silent_stall_is_a_blocker(self):
+        self.assertEqual(s.blockers(True, True, 100, {}, idle_minutes=30), [])
+        got = s.blockers(True, True, 100, {}, idle_minutes=200, unfinished=5)
+        self.assertEqual(len(got), 1)
+        self.assertIn("200", got[0])
+        self.assertEqual(s.blockers(True, True, 100, {}, idle_minutes=200, unfinished=0), [])
+
 
 if __name__ == "__main__":
     unittest.main()

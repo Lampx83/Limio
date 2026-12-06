@@ -18,7 +18,7 @@ const codes = (s: string) => [...s.matchAll(/<svg data-code="([^"]+)"/g)].map((m
 
 describe("đọc một Book (năm bài) từ khoá", () => {
   it("Book 1: bài mở đầu, năm bài đúng thứ tự, ba mươi thành ngữ, mỗi cụm ba ví dụ", () => {
-    expect([volume.number, volume.name]).toEqual([1, "Everyday Favourites"]);
+    expect([volume.number, volume.name]).toEqual([1, "Everyday Favorites"]);
     expect(volume.lessons.map((l) => [l.number, l.code])).toEqual([[1, 601], [2, 602], [3, 603], [4, 604], [5, 605]]);
     expect(volume.lessons[0]!.topic).toBe("Working Hard and Taking It Easy");
     expect(IDIOMS).toHaveLength(30);
@@ -230,7 +230,7 @@ describe("dàn trang Book 1", () => {
 
   it("tên Book đúng chỗ, không còn gọi là một bài", () => {
     expect(sections[0]).toContain("Book 1");
-    expect(sections[0]).toContain("Everyday Favourites");
+    expect(sections[0]).toContain("Everyday Favorites");
     expect(html).toContain("The end of Book 1");
     expect(html).not.toMatch(/The end of Lesson|lesson edition/i);
   });

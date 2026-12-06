@@ -85,6 +85,8 @@ def build(lessons, number):
 
     work = os.path.join(TEST, "in", f"auto-b{number}")             # nằm trong ~/limio-test (container thấy là /work/in/…)
     assets, films = os.path.join(work, "assets"), os.path.join(work, "phim")
+    if os.path.exists(work):  # lượt trước dở dang: dời sang bên (không xoá), dựng lại từ đầu
+        os.rename(work, f"{work}.dang-do-{int(time.time())}")
     os.makedirs(assets), os.makedirs(films)
     run("cp", "-R", os.path.join(TEST, "in", "assets30") + "/.", assets)
     for lesson in lessons:
@@ -96,7 +98,8 @@ def build(lessons, number):
                 poster(src, os.path.join(assets, f"phim-{name}.jpg"))
             else:  # ảnh chờ: khung cảnh quay gốc không chữ
                 run("ffmpeg", "-y", "-loglevel", "error", "-i", path_of(f"{name}-den"), "-vf", "scale=1280:-2", "-q:v", "3", os.path.join(assets, f"phim-{name}.jpg"))
-    # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test)
+    # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test); container có thể đã tắt
+    subprocess.run(["docker", "start", "limio-test-node"], capture_output=True)
     rel = os.path.relpath(assets, TEST)
     run("docker", "exec", "-w", "/work/code/apps/web", "limio-test-node", "sh", "-c",
         f"npx tsx scripts/content/english-idioms/book/build-book.ts --assets /work/{rel} --out /work/b-auto-{number} "

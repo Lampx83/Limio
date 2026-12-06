@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
 import soat
+import ship
 from samples import CAST, STYLE, IDIOMS
 from options import OPTIONS, REAL, NEG, NEG_TOON
 from films import FILMS
@@ -141,7 +142,7 @@ def lesson_body(key, seed):
              # không đặt lời dặn kiểu «Clear dialogue» ngay sau câu thoại: LTX đọc luôn chữ «Clear» (5/16 clip bài 1, 04/12)
              f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
              f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. The picture stays pure clean film footage from the first frame to the last.')
-        return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
+        return {"kind": "clip", "size": "16:9", "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     c = shots[FRAMES.index(part)]
     refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
     refs = refs[:3]
@@ -157,6 +158,9 @@ def lesson_body(key, seed):
 def body_for(key, shots):
     seed = seed_of(key)
     if key.startswith("bai"): return lesson_body(key, seed)
+    if key.startswith("song-"):                                   # clip cho video bài hát «Leo's First Week» (song_clips.json): clip từ khung phim đã có
+        c = json.load(open(os.path.join(HERE, "song_clips.json")))[key]
+        return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(c["frame"])), "prompt": c["prompt"]}
     if key.startswith("set_"):                                    # tranh nền khuôn video (sets.py); hạt giống nằm trong khoá
         name, n = key[4:].rsplit("-", 1)
         return {"kind": "image", "size": "16:9", "seed": int(n), "quality": "high", "negative_prompt": SET_NEG, "prompt": f"{SET_LOOK}. {SETS[name]}"}
@@ -347,6 +351,7 @@ def serve_keys(keys, shots):
             failed[key] = time.time(); print("không soát được", key, f"{type(e).__name__}: {e}"[:300], flush=True)
         return True
     while True:
+        soat.retry_errors(st, time.time())
         sweep(keys)
         waiting = unchecked(keys)
         if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó
@@ -393,6 +398,7 @@ def take(todo, shots, only):
         for attempt in range(5):                                     # tệp đã có; báo xong lỗi mạng thì thử lại, không sinh lại
             try: call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}}); break
             except OSError as e: print("báo xong lỗi:", e, flush=True); time.sleep(30)
+        ship.upload(call, j["id"], p, WORKER)                         # để trang Hàng đợi của vidgen.vn phát được; lỗi chỉ ghi nhật ký
     except Exception as e:
         msg = f"{type(e).__name__}: {e}"[:300]
         print("lỗi", key, msg, flush=True)
@@ -400,10 +406,12 @@ def take(todo, shots, only):
             try: call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "chờ máy sinh sẵn sàng"})
             except Exception as e2: print("trả việc không được", e2, flush=True)
             time.sleep(45); return True
-        n = st.get(key, {}).get("tries", 0) + 1
+        old = st.get(key, {})
+        n = old.get("tries", 0) + 1
         try: call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": msg, "retry": n < 3})
         except Exception as e2: print("báo lỗi không được", e2, flush=True)
-        st[key] = {"job": j["id"], "tries": n, **({"err": msg} if n >= 3 else {})}; save(); time.sleep(30)
+        rounds = old.get("rounds", 0) + (1 if n >= 3 else 0)        # hết 3 lượt = một vòng; soat.retry_errors cho thử lại sau 30 phút
+        st[key] = {"job": j["id"], "tries": n, **({"err": msg, "err_at": time.time()} if n >= 3 else {}), **({"rounds": rounds} if rounds else {})}; save(); time.sleep(30)
     return True
 
 

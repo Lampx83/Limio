@@ -2,7 +2,10 @@
 
 Khung: cho Qwen đếm người, con vật, chữ số rồi so với kịch bản (bảng EXPECT) — hỏi «ảnh có đúng kịch bản không» thì máy bắt bẻ
 dáng đứng mà bỏ lọt người bị vẽ đôi. Clip: Whisper nghe lại câu thoại, Qwen tìm phụ đề bị vẽ vào hình.
-Không đạt thì đổi hạt giống (tối đa TRIES lần), kéo theo những mục đã dựng từ nó; hết lượt thì đánh dấu cần người xem.
+Không đạt thì đổi hạt giống (tối đa TRIES lần), kéo theo những mục đã dựng từ nó. Hết lượt thì leo thang MỘT vòng: vẽ lại cả khung
+nguồn rồi cho thêm TRIES lượt; vẫn hỏng mới đánh dấu cần người xem (worker báo vào thư tiến độ, xem status232.blockers). Hết lượt vì lỗi máy
+sinh (ComfyUI quá hạn...) thì chờ RETRY_AFTER giây rồi thử lại, tối đa RETRY_ROUNDS vòng.
+Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi; chỉ phụ đề vẽ chồng lên hình mới tính (07/12: 3 clip bị chặn oan).
 Soát bằng máy không bắt được mọi lỗi hình (dáng, tay, trang phục).
 """
 import base64, json, os, subprocess, urllib.request
@@ -11,6 +14,8 @@ from book1 import HEADS
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
+RETRY_AFTER, RETRY_ROUNDS = 1800, 3                     # lỗi máy sinh: chờ 30 phút rồi thử lại, tối đa 3 vòng
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
 
 
@@ -40,7 +45,17 @@ EXPECT.update({f"{film}-{frame}": _e(*heads) for film, four in HEADS.items() for
 ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '{"people": <number of human characters in the foreground; ignore a blurred background crowd and do not count reflections in mirrors>, '
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
-       '"text": <true if there is a caption or subtitle drawn on the picture>}')
+       '"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; text on signs, posters, buses, books or clothes is NOT a subtitle>, '
+       '"signs": <true if there is text on signs, posters, vehicles, books or clothes>}')
+ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
+            '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
+            'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
+            '"signs": <true if there is text on signs, posters, vehicles, books or clothes>}')
+
+
+def subtitle_in(seen):
+    """Có phụ đề chồng lên hình không. Câu trả lời kiểu cũ chỉ có `text` thì vẫn tính (đã chặn cả biển hiệu)."""
+    return bool(seen["subtitle"]) if "subtitle" in seen else bool(seen.get("text"))
 
 
 def parse(text):
@@ -59,7 +74,7 @@ def judge(expect, seen):
     if expect["digits"] is not None:
         got = {int(c) for x in seen.get("numbers") or [] for c in str(x) if c.isdigit()}
         if got != expect["digits"]: out.append(f"chữ số: thấy {sorted(got)}, kịch bản {sorted(expect['digits'])}")
-    if seen.get("text"): out.append("có chữ vẽ vào hình")
+    if subtitle_in(seen): out.append("có chữ vẽ vào hình")
     return out
 
 
@@ -104,10 +119,21 @@ def record(state, seeds, key, md5, problems, have):
     entry.update(md5=md5, ok=not problems, problems=problems)
     entry.pop("review", None)
     if not problems: return
+    source = source_of(key)
     if tries >= TRIES:
-        entry["review"] = True
+        if entry.get("tier", 0) or not source or not checkable(source):
+            entry["review"] = True
+            return
+        entry.update(tier=1, tries=0)                       # vòng leo thang: vẽ lại khung nguồn, clip/khung này có thêm TRIES lượt
+        state.setdefault(source, {}).update(ok=False, md5=None, tries=0)
+        _redraw(state, seeds, source, have)
         return
     entry["tries"] = tries + 1
+    _redraw(state, seeds, key, have, include_self=True)
+
+
+def _redraw(state, seeds, key, have, include_self=False):
+    """Hạt giống mới cho `key` (nếu include_self) và cho mọi mục đã dựng từ nó; các mục kéo theo mất kết quả soát nhưng không mất số lượt."""
     seeds[key] = seeds.get(key, SEED) + STEP
     for other in dependents(key):
         if other not in have: continue
@@ -115,6 +141,19 @@ def record(state, seeds, key, md5, problems, have):
         if other in state:
             state[other].update(ok=False, md5=None)
             state[other].pop("review", None)
+
+
+def clip_seconds(base, entry):
+    """Độ dài clip khi sinh: thêm EXTRA_SECONDS nếu clip này đã hết lượt đổi hạt giống (entry là kết quả soát của nó)."""
+    return base + EXTRA_SECONDS if (entry or {}).get("tier") else base
+
+
+def retry_errors(st, now):
+    """Mục hết lượt vì lỗi máy sinh (không phải vì hỏng hình): chờ RETRY_AFTER giây rồi cho thử lại, tối đa RETRY_ROUNDS vòng."""
+    for key, entry in st.items():
+        if not entry.get("err") or entry.get("rounds", 0) >= RETRY_ROUNDS: continue
+        if now - entry.get("err_at", 0) > RETRY_AFTER:
+            st[key] = {"job": entry.get("job"), "tries": 0, "rounds": entry.get("rounds", 0)}
 
 
 def stale(key, st, seeds):
@@ -176,5 +215,5 @@ def inspect(key, path):
         return judge(EXPECT[key], seen) if key in EXPECT else (["có chữ vẽ vào hình"] if seen.get("text") else [])
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
-    if any(look(_jpeg(path, at, crop=True)).get("text") for at in (2, 4.5, 7)): problems.append("có chữ vẽ vào hình")
+    if any(subtitle_in(look(_jpeg(path, at, crop=True), ASK_CLIP)) for at in (2, 4.5, 7)): problems.append("có chữ vẽ vào hình")
     return problems

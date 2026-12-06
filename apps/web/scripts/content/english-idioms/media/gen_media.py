@@ -3,7 +3,7 @@
   python3 gen_media.py --src ../qwen/numbered.json [--from 51 --to 250] [--audio-only | --image-only]
 
 - Nguồn: numbered.json = {"51": {"lesson": {...}}, ...} (do qwen/assign.py ghi).
-- Ảnh: Qwen viết một đề cảnh (tiếng Anh, không chữ) → Vidgen /images (16:9, quality max) → tải → webp → xoá khỏi thư viện Vidgen
+- Ảnh: Qwen viết một đề cảnh (tiếng Anh, không chữ) → Vidgen /images (16:9, quality medium: 20 bước, ~4 lần nhanh hơn max; thầy chọn 07/12, FIT1 làm max mất ~539 giây một ảnh) → tải → webp → xoá khỏi thư viện Vidgen
   (thư viện tối đa 300 ảnh). Audio: /audio giọng af_heart (idiom + 2 câu ví dụ) → wav → AAC .mp4 chỉ có tiếng.
 - Ra: out/<slug>.webp, out/<slug>.mp4 (slug = l<bài 3 chữ số>-<mục 1..4>); trạng thái ở state.json → chạy lại tiếp được.
 - Khoá Vidgen ~/.config/vidgen/limio-hsk-api.env (không in). Cần đường hầm Qwen 18000 cho đề ảnh.
@@ -93,7 +93,7 @@ def submit_image(slug, it):
         scene = s.get("scene") or (None if note else SCENES.get(slug)) or scene_prompt(it["i"], it["m"], note)
         s["scene"] = scene
         try:
-            r = call("POST", "/images", {"prompt": f"{scene}, {STYLE}", "ratio": "16:9", "count": 1, "quality": "max", "negative_prompt": NEG})
+            r = call("POST", "/images", {"prompt": f"{scene}, {STYLE}", "ratio": "16:9", "count": 1, "quality": "medium", "negative_prompt": NEG})
             s["image_id"] = r["ids"][0]; s.pop("image_err", None); save(); return
         except urllib.error.HTTPError as e:
             body = e.read().decode()[:200]
