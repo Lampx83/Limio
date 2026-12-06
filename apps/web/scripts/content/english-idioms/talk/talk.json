@@ -1,0 +1,38 @@
+{
+  "601": {
+    "lessonId": "a351768c-9840-45a0-ad89-1bee461da80b",
+    "practice": {
+      "title": "Talk with Rosie",
+      "questions": [
+        {
+          "type": "essay",
+          "prompt": "Talk with Rosie. Cheer her up and use as many of today's idioms as you can. You can type or speak.",
+          "rubric": "Reward natural, correct use of the lesson's idioms in a friendly conversation. Point out any idiom used with the wrong meaning or form.",
+          "freechat": {
+            "scenario": "It is Saturday morning at Rosie's house. The school talent show is next week. Rosie wants to juggle, but she keeps dropping the balls, and her big cousin will not get off the sofa to help.",
+            "partnerRole": "Rosie, a cheerful nine-year-old",
+            "learnerRole": "Rosie's friendly neighbour",
+            "opening": "Hi! Oh no, I dropped the balls again. The talent show is next week. What should I do?",
+            "targets": ["practice makes perfect", "lend … a hand", "couch potato", "take it easy", "piece of cake", "get a move on"],
+            "maxTurns": 8,
+            "scaffold": {
+              "ideas": ["Tell Rosie not to worry", "Offer to help her", "Say something about her cousin on the sofa", "Tell her when to start"],
+              "frames": [
+                { "en": "Don't worry, ___ makes perfect." },
+                { "en": "I can lend you ___ ." },
+                { "en": "Your cousin is a real ___ !" },
+                { "en": "Come on, let's get ___ ." }
+              ],
+              "phrases": [
+                { "en": "take it easy" },
+                { "en": "a piece of cake" },
+                { "en": "lend a hand" },
+                { "en": "get a move on" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
