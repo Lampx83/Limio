@@ -54,7 +54,7 @@ def main(out, want):
         if state.get(k, {}).get("scene") == scene and state[k].get("id"):
             continue
         try:
-            r = call("POST", "/images", {"prompt": f"{scene}, {STYLE}", "ratio": ratio, "count": 1, "quality": "max", "negative_prompt": NEG})
+            r = call("POST", "/images", {"prompt": f"{scene}, {STYLE}", "ratio": ratio, "count": 1, "quality": "medium", "negative_prompt": NEG})
             state[k] = {"id": r["ids"][0], "scene": scene}
         except urllib.error.HTTPError as e:
             state[k] = {"error": f"{e.code} {e.read().decode()[:200]}", "scene": scene}
