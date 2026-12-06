@@ -211,5 +211,17 @@ class RetryErrorsTest(unittest.TestCase):
         self.assertNotIn("err", st["k"])
 
 
+class LongerClipTest(unittest.TestCase):
+    """07/12: 601f-c2 (9 từ) bị bỏ mất nửa câu 3 lần vì 8 giây không đủ. 114/120 clip 9–11 từ vẫn qua ở 8 giây, nên chỉ clip đã vào vòng leo thang mới được dài thêm."""
+
+    def test_normal_clip_keeps_its_length(self):
+        self.assertEqual(soat.clip_seconds(8, {}), 8)
+        self.assertEqual(soat.clip_seconds(8, {"tries": 2}), 8)
+
+    def test_clip_that_reached_the_escalation_round_gets_two_more_seconds(self):
+        self.assertEqual(soat.clip_seconds(8, {"tier": 1}), 8 + soat.EXTRA_SECONDS)
+        self.assertEqual(soat.EXTRA_SECONDS, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

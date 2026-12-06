@@ -14,6 +14,7 @@ from book1 import HEADS
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
 RETRY_AFTER, RETRY_ROUNDS = 1800, 3                     # lỗi máy sinh: chờ 30 phút rồi thử lại, tối đa 3 vòng
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
 
@@ -140,6 +141,11 @@ def _redraw(state, seeds, key, have, include_self=False):
         if other in state:
             state[other].update(ok=False, md5=None)
             state[other].pop("review", None)
+
+
+def clip_seconds(base, entry):
+    """Độ dài clip khi sinh: thêm EXTRA_SECONDS nếu clip này đã hết lượt đổi hạt giống (entry là kết quả soát của nó)."""
+    return base + EXTRA_SECONDS if (entry or {}).get("tier") else base
 
 
 def retry_errors(st, now):

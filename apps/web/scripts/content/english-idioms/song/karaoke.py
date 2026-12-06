@@ -432,7 +432,7 @@ def main():
                 fr.paste(old, (int(W / 2 - old.width / 2), int(LINE_Y - 24 * u)), old)
             curimg = lines[cur].render(t, alpha=u)
             fr.paste(curimg, (int(W / 2 - curimg.width / 2), int(LINE_Y + 24 * (1 - u))), curimg)
-            if cur + 1 < len(lines) and lines[cur + 1].start - t < 9 and lines[cur + 1].start - lines[cur].end < 6:
+            if cur + 1 < len(lines) and lines[cur + 1].start - t < 9 and lines[cur + 1].start - lines[cur].end < 6 and lines[cur + 1].d["text"] != lines[cur].d["text"]:
                 if cur + 1 not in small:
                     small[cur + 1] = Line(lines[cur + 1].d, size=44)
                 nimg = small[cur + 1].render(t, alpha=1.0, dim=True)
