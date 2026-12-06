@@ -215,15 +215,15 @@ export type Volume = ReturnType<typeof readVolume>;
 
 /**
  * Một Book của khoá (bài mở đầu + năm bài). Mã của bài là 600 + số bài (đề cương sau khi xếp bài dễ lên trước),
- * tranh là `assets/<bài>-<thành ngữ>.webp`; phim của đề cương này chưa có.
+ * tranh là `assets/<bài>-<thành ngữ>.webp`; bài nào đủ phim (`hasFilm`) thì khung tranh thành khung phim.
  */
-export function readVolume(source: Source & { volume: { number: number; name: string }; quizzes: { lesson: number }[] }) {
+export function readVolume(source: Source & { volume: { number: number; name: string }; quizzes: { lesson: number }[] }, hasFilm: (code: number) => boolean = () => false) {
   const [first, ...rest] = source.lessons;
   const intro = readIntro(need(first, "bài mở đầu"));
   const lessons: Book[] = need(rest, "các bài học").map((current, i) => {
     const chapter = readChapter(current, source.quizzes.find((q) => (q as { lesson?: number }).lesson === i + 1) as Source["quizzes"][number] | undefined, intro);
     // ar: tranh của cụm có tệp nhận diện cho «Ống kính thành ngữ» (hiện chỉ Book 1: ar/book-pictures.json); trang đó in biểu tượng AR
-    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: false, ar: source.volume.number === 1 };
+    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: hasFilm(600 + chapter.number), ar: source.volume.number === 1 };
   });
   return { ...source.volume, intro, lessons };
 }

@@ -279,7 +279,7 @@ export function volumeReadingPages(volume: Volume, qr: Qr, has: Has = () => fals
   return readingOf(pagesOf(volume, qr, has));
 }
 
-/** Dữ liệu cho sách lật: chưa có phim; mỗi bài một bộ câu hỏi riêng. */
+/** Dữ liệu cho sách lật: phim của bài nào đủ phim; mỗi bài một bộ câu hỏi riêng. */
 export function volumeData(volume: Volume) {
   const pages = pagesOf(volume, () => "", () => false);
   const sets = volume.lessons.map((l) => {
@@ -289,5 +289,7 @@ export function volumeData(volume: Volume) {
   });
   // trang kết của sách: sách lật đặt ở đó nút luyện lại những câu đã làm sai
   const review = pages.findIndex((page) => page.cls?.includes("sources-end")) + 1;
-  return { films: {} as Record<string, string>, review, sets: Object.fromEntries(sets) };
+  // phim của những bài đã đủ phim (khoá giống sách một bài: intro<mã> và bai<mã><a–f>)
+  const films = Object.fromEntries(volume.lessons.filter((l) => l.films).flatMap((l) => Object.entries(readerData(l).films)));
+  return { films: films as Record<string, string>, review, sets: Object.fromEntries(sets) };
 }

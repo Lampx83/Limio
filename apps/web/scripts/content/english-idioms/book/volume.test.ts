@@ -110,6 +110,18 @@ describe("dàn trang Book 1", () => {
     expect(Object.keys(volumeData(volume).films)).toEqual([]);
   });
 
+  it("bài nào đủ phim thì khung tranh thành khung phim, vẫn là tranh có dấu AR và phim có tên trong sách lật", () => {
+    const filmed = readVolume(source, (code) => code === 601);
+    const page = renderVolume(filmed, qr, () => true);
+    for (const x of "abcdef") expect(page).toContain(`data-video="bai601${x}"`);
+    expect(page).toContain('data-video="intro601"');
+    expect(page).not.toContain('data-video="bai602a"');
+    expect(page.match(/class="ar-seal"/g)).toHaveLength(30);
+    expect(page).toContain('src="assets/1-1.webp"');            // vẫn đúng tranh đã làm tệp nhận diện AR
+    expect(Object.keys(volumeData(filmed).films).sort()).toEqual(["bai601a", "bai601b", "bai601c", "bai601d", "bai601e", "bai601f", "intro601"]);
+    expect(Object.keys(volumeData(filmed).sets)).toEqual(["601", "602", "603", "604", "605"]);
+  });
+
   it("mỗi tranh của cụm có dấu AR đặt ngoài tranh (30 tranh Book 1 có tệp nhận diện)", () => {
     expect(html.match(/class="ar-seal"/g)).toHaveLength(30);
     expect(html).toContain('aria-label="AR: point your phone camera at this picture"');
