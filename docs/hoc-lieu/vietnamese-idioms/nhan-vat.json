@@ -5,8 +5,8 @@
   "nhan_vat": [
     {"id": "bong", "ten": "Bống", "ten_day_du": "Lê Gia Châu", "tuoi": "8", "vai": "Cháu gái, hiểu mọi thứ theo nghĩa đen",
      "cau_cua_mieng": ["Nghĩa đen hay nghĩa bóng ạ?", "Con thử nhé!"],
-     "vat_dung": ["ba lô hình con cá bống", "kẹp tóc cá màu vàng", "hộp nắp chai"],
-     "look": "a petite eight-year-old Vietnamese girl with a chin-length black bob and straight fringe, a small yellow fish-shaped hair clip, round cheeks, big dark eyes, a tiny beauty mark near the right eye, an earthy orange knitted jumper over light-blue denim dungarees, striped socks, white canvas shoes, a small fish-shaped backpack",
+     "vat_dung": ["hộp nắp chai"],
+     "look": "a petite eight-year-old Vietnamese girl with a chin-length black bob and straight fringe, round cheeks, big dark eyes, a tiny beauty mark near the right eye, an earthy orange knitted jumper over light-blue denim dungarees, striped socks, white canvas shoes",
      "voice": "a cheerful eight-year-old Vietnamese girl, clear bright voice, Hanoi accent"},
     {"id": "bach", "ten": "Ông Bách", "ten_day_du": "Lê Bách", "tuoi": "74", "vai": "Ông nội, thầy giáo Ngữ văn về hưu, người Hà Nội",
      "cau_cua_mieng": ["Tục ngữ có câu…", "Nói có sách, mách có chứng."],

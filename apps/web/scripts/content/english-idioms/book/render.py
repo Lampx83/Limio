@@ -15,8 +15,10 @@ from playwright.sync_api import sync_playwright
 MM = 96 / 25.4
 BLEED, TRIM_W, TRIM_H = 3 * MM, 190.5 * MM, 235 * MM
 
-PROBE = """() => {
-  const missing = ['Libre Caslon Display','Libre Caslon Text','Source Sans 3']
+FONTS = ['Libre Caslon Display', 'Libre Caslon Text', 'Source Sans 3']  # sách khác khai phông của mình ở fonts.json cạnh book.html
+
+PROBE = """(fonts) => {
+  const missing = fonts
     .filter(f => ![...document.fonts].some(x => x.family.replace(/["']/g,'') === f && x.status === 'loaded'));
   const broken = [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'));
   const pages = [...document.querySelectorAll('.page')].map(page => {
@@ -82,11 +84,12 @@ def main(folder):
         page = browser.new_page(viewport={"width": 760, "height": 940}, device_scale_factor=2)
         page.goto((base / "book.html").as_uri(), wait_until="networkidle")
         page.evaluate("async () => { await Promise.all([...document.fonts].map(f => f.load())); await document.fonts.ready; }")
-        printed = page.evaluate(PROBE)
+        fonts = json.loads((base / 'fonts.json').read_text()) if (base / 'fonts.json').exists() else FONTS
+        printed = page.evaluate(PROBE, fonts)
         shoot(page, printed["pages"], base / "print-pages")
         page.pdf(path=str(base / "book.pdf"), prefer_css_page_size=True, print_background=True)
         page.evaluate("() => document.documentElement.classList.add('online')")
-        online = page.evaluate(PROBE)
+        online = page.evaluate(PROBE, fonts)
         shoot(page, online["pages"], base / "pages")
         browser.close()
     out = [{"n": s["n"], "hot": [spot(h) for h in s["hot"]],

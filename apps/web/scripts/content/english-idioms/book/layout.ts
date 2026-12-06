@@ -610,22 +610,25 @@ export function renderBook(book: Book, qr: Qr, has: Has = () => false): string {
   return renderPages(pagesOf(book, qr, has), `English Idioms, Lesson ${book.number}`);
 }
 
-export function renderPages(pages: Page[], title: string): string {
+/** Mặc định là sách English Idioms; sách ngôn ngữ khác truyền tên sách, mã ngôn ngữ và dòng khai phông của mình. */
+export type PagesOptions = { lang?: string; bookName?: string; fonts?: string; css?: string[] };
+export function renderPages(pages: Page[], title: string, opts: PagesOptions = {}): string {
+  const { lang = "en", bookName = "English Idioms", fonts = "Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400", css = [] } = opts;
   const sections = pages.map((page, i) => {
     const n = i + 1;
     const side = n % 2 ? "right" : "left";
     const cover = n === 1 || n === pages.length;
     const border = page.frame === false ? "" : frame(cover ? "none" : side === "right" ? "left" : "right");
     // trang chẵn mang tên sách, trang lẻ mang tên phần
-    const head = page.head ? `<header class="runhead">${side === "left" ? "English Idioms" : page.head}</header>` : "";
+    const head = page.head ? `<header class="runhead">${side === "left" ? bookName : page.head}</header>` : "";
     const folio = page.folio === false ? "" : `<footer class="folio">${n}</footer>`;
     const attrs = `${page.title ? ` data-title="${page.title}"` : ""}${page.accent ? ` style="--accent:${page.accent}"` : ""}`;
     return `<section class="page ${side} ${page.cls ?? ""}" data-page="${n}"${attrs}>${page.art ?? ""}${border}${head}${page.body ? `<div class="body">${page.body}</div>` : ""}${folio}</section>`;
   });
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="book.css"></head><body>
+<link href="https://fonts.googleapis.com/css2?family=${fonts}&display=block" rel="stylesheet">
+<link rel="stylesheet" href="book.css">${css.map((c) => `<link rel="stylesheet" href="${c}">`).join("")}</head><body>
 ${typesetHtml(sections.join("\n"))}
 </body></html>`;
 }
