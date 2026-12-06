@@ -11,6 +11,7 @@ const LABELS = { listen: "Listen and read along" };
 class FakeUtterance {
   lang = "";
   rate = 1;
+  onstart: (() => void) | null = null;
   onboundary: ((e: { charIndex: number; name?: string }) => void) | null = null;
   onend: (() => void) | null = null;
   onerror: (() => void) | null = null;
@@ -135,6 +136,7 @@ describe("đọc theo", () => {
     vi.useFakeTimers();
     const box = mount(buildLively(HTML, LABELS));
     buttons(box)[0]!.click();
+    spoken[0]!.onstart!();
     expect(lit(box)).toEqual([]);
     vi.advanceTimersByTime(700);
     expect(lit(box)).toHaveLength(1);
@@ -143,10 +145,22 @@ describe("đọc theo", () => {
     expect(lit(box)[0]).not.toBe(first);
   });
 
+  it("giọng khởi động chậm thì mốc ước lượng chỉ tính từ lúc tiếng bắt đầu", () => {
+    vi.useFakeTimers();
+    const box = mount(buildLively(HTML, LABELS));
+    buttons(box)[0]!.click();
+    vi.advanceTimersByTime(3000);
+    expect(lit(box)).toEqual([]);
+    spoken[0]!.onstart!();
+    vi.advanceTimersByTime(300);
+    expect(lit(box)).toEqual([]);
+  });
+
   it("giọng đọc có báo từng từ thì không chạy mốc ước lượng", () => {
     vi.useFakeTimers();
     const box = mount(buildLively(HTML, LABELS));
     buttons(box)[0]!.click();
+    spoken[0]!.onstart!();
     spoken[0]!.onboundary!({ charIndex: 0, name: "word" });
     vi.advanceTimersByTime(5000);
     expect(lit(box)).toEqual(["Could"]);

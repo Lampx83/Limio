@@ -20,7 +20,7 @@ export interface WordRange {
 
 const LANG = "en-US";
 const RATE = 0.9;
-/** Chờ giọng đọc báo từ đầu tiên; quá chừng này thì tô theo mốc ước lượng (nhiều giọng không báo vị trí). */
+/** Tiếng bắt đầu mà chừng này vẫn chưa báo từ nào thì tô theo mốc ước lượng (nhiều giọng không báo vị trí). */
 const BOUNDARY_WAIT = 600;
 
 export const splitWords = (text: string): WordRange[] => Array.from(text.matchAll(/\S+/g), (m) => ({ start: m.index, end: m.index + m[0].length }));
@@ -147,14 +147,18 @@ function read(button: Element) {
     if (reading === mine) finish();
   };
 
-  const starts = wordStartTimes(words, RATE);
-  mine.timers.push(
-    setTimeout(() => {
-      const passed = starts.filter((s) => s <= BOUNDARY_WAIT).length - 1;
-      light(button, passed);
-      starts.slice(passed + 1).forEach((s, i) => mine.timers.push(setTimeout(() => light(button, passed + 1 + i), s - BOUNDARY_WAIT)));
-    }, BOUNDARY_WAIT),
-  );
+  // Đếm từ lúc tiếng thật sự bắt đầu: có máy mất vài giây mới phát.
+  utterance.onstart = () => {
+    if (reading !== mine) return;
+    const starts = wordStartTimes(words, RATE);
+    mine.timers.push(
+      setTimeout(() => {
+        const passed = starts.filter((s) => s <= BOUNDARY_WAIT).length - 1;
+        light(button, passed);
+        starts.slice(passed + 1).forEach((s, i) => mine.timers.push(setTimeout(() => light(button, passed + 1 + i), s - BOUNDARY_WAIT)));
+      }, BOUNDARY_WAIT),
+    );
+  };
   speechSynthesis.speak(utterance);
 }
 

@@ -4,8 +4,8 @@
 figure[data-lively] img {
   animation: lk-drift-a 14s ease-in-out infinite alternate;
 }
-figure[data-lively] ~ figure[data-lively] img,
-h3:nth-of-type(even) + figure[data-lively] img {
+/* Hình của hai mục liền nhau trôi ngược chiều. */
+figure[data-lively]:nth-of-type(even) img {
   animation-name: lk-drift-b;
 }
 @keyframes lk-drift-a {
