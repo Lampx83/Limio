@@ -15,6 +15,7 @@ import { useT, useUiLang } from "@/lib/i18n/client";
 import { buildStepReveal, handleStepRevealClick } from "@/lib/lessonReveal";
 import { buildMatch, handleMatchClick } from "@/lib/lessonMatch";
 import { buildLively, handleLivelyClick } from "@/lib/idiomLively";
+import { buildBranch, handleBranchClick } from "@/lib/idiomBranch";
 import { LESSON_FONT_VARIABLES } from "./lessonFonts";
 import "./lessonLook.css";
 import "./lessonMatch.css";
@@ -25,6 +26,7 @@ const handleClick = (e: MouseEvent<HTMLElement>) => {
   handleStepRevealClick(e);
   handleMatchClick(e);
   handleLivelyClick(e);
+  handleBranchClick(e);
 };
 
 /**
@@ -72,7 +74,9 @@ export default function LessonRichText({
         score: t("reader.match.score"),
         all: t("reader.match.all"),
       });
-      return lively ? buildLively(matched, { listen: t("reader.say.listen") }) : matched;
+      if (!lively) return matched;
+      const branched = buildBranch(matched, { ask: t("reader.branch.ask"), right: t("reader.branch.right"), wrong: t("reader.branch.wrong"), show: t("reader.branch.show") });
+      return buildLively(branched, { listen: t("reader.say.listen") });
     },
     [t, hskKind, hskGrammar, lively],
   );

@@ -46,3 +46,30 @@ button.lk-say {
 }
 button.lk-say:hover { background: rgba(127, 127, 127, 0.14); }
 button.lk-say[aria-pressed="true"] { background: rgba(250, 204, 21, 0.35); border-color: rgba(202, 138, 4, 0.7); }
+
+/* «Phim chọn nhánh» — xem lib/idiomBranch.ts. */
+.lk-branch { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; margin: 0.8rem 0 1rem; }
+.lk-branch-ask { margin: 0 !important; font-weight: 600; font-size: 1.15rem; }
+button.lk-branch-choice {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  text-align: left;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+  border-radius: 0.65rem;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+button.lk-branch-choice:hover:not(:disabled) { background: rgba(127, 127, 127, 0.12); }
+button.lk-branch-choice:disabled { cursor: default; opacity: 0.75; }
+button.lk-branch-choice[data-picked="ok"] { border-color: #15803d; background: rgba(21, 128, 61, 0.14); opacity: 1; }
+button.lk-branch-choice[data-picked="no"] { border-color: #b91c1c; background: rgba(185, 28, 28, 0.1); }
+.lk-branch-status { margin: 0 !important; font-weight: 600; min-height: 1.5em; }
+button.lk-unveil { text-decoration: underline; font-size: 0.95rem; cursor: pointer; }
+/* Che dòng nghĩa để người học đoán trước; chữ vẫn nằm trong trang cho trình đọc màn hình. */
+p[data-veiled] { filter: blur(6px); user-select: none; }
+@media print {
+  .lk-branch { display: none; }
+  p[data-veiled] { filter: none; }
+}
