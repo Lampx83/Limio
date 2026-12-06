@@ -30,13 +30,13 @@ class TwoPartReportTest(unittest.TestCase):
         self.assertIn("Chưa nhận được trạng thái từ luồng vi-run", text)
         self.assertNotIn("CẦN XEM", subject)
 
-    def test_a_stale_part_or_a_blocker_raises_the_flag(self):
+    def test_a_stale_part_raises_the_flag_but_a_listed_blocker_only_informs(self):
         old = dict(FRESH, updatedAt=NOW - 9 * 3600)
         self.assertIn("CẦN XEM", compose(dict(BASE, now_epoch=NOW, en_film=FRESH, vi=old))[0])
-        blocked = dict(FRESH, blockers=["ComfyUI khởi động lại"])
-        subject, text = compose(dict(BASE, now_epoch=NOW, en_film=blocked, vi=FRESH))
-        self.assertIn("CẦN XEM", subject)
-        self.assertIn("Đang vướng hoặc chờ: ComfyUI khởi động lại", text)
+        waiting = dict(FRESH, blockers=["chờ thầy chốt đối tượng người học"])
+        subject, text = compose(dict(BASE, now_epoch=NOW, en_film=FRESH, vi=waiting))
+        self.assertNotIn("CẦN XEM", subject)
+        self.assertIn("Đang vướng hoặc chờ: chờ thầy chốt đối tượng người học", text)
 
     def test_unknown_counts_are_not_invented(self):
         _, text = compose(dict(BASE, now_epoch=NOW, en_film=dict(FRESH, stages=[{"name": "Bài hát", "done": None, "total": None, "note": "chờ Vidgen có API nhạc"}]), vi=FRESH))

@@ -69,7 +69,7 @@ def section(title, status, now, who):
         lines.append(f"- {st['name']}" + (f": {count}" if count else "") + (f" — {st['note']}" if st["note"] else ""))
     if status["blockers"]:
         lines.append("Đang vướng hoặc chờ: " + "; ".join(status["blockers"]))
-    return lines, stale or bool(status["blockers"])
+    return lines, stale  # việc đang chờ (blockers) chỉ liệt kê; báo động khi trạng thái cũ, tức luồng đó đã ngừng báo
 
 
 def compose(s):

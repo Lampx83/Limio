@@ -36,7 +36,7 @@ def _w(pattern: str, repl: str, flags=re.I):
 CHUNG = [
     _w(r"neighbour", "neighbor"),
     _w(r"colour", "color"),
-    _w(r"favourite", "favorite"),
+    _w(r"(?<!Everyday )favourite", "favorite"),  # tên Book «Everyday Favourites» là tên công khai (module prod, trang giới thiệu): chờ thầy quyết
     _w(r"honour", "honor"),
     _w(r"recognis", "recogniz"),
     _w(r"realis(?=e|ed|es|ing|ation)", "realiz"),

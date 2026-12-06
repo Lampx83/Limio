@@ -208,7 +208,7 @@ export function readBook(source: Source) {
   const [first, second] = source.lessons;
   const intro = readIntro(need(first, "bài mở đầu"));
   const chapter = readChapter(need(second, "bài học"), source.quizzes[0], intro);
-  return { ...chapter, code: 500 + chapter.number, pictures: "", films: true };
+  return { ...chapter, code: 500 + chapter.number, pictures: "", films: true, ar: false };
 }
 
 export type Volume = ReturnType<typeof readVolume>;
@@ -222,7 +222,8 @@ export function readVolume(source: Source & { volume: { number: number; name: st
   const intro = readIntro(need(first, "bài mở đầu"));
   const lessons: Book[] = need(rest, "các bài học").map((current, i) => {
     const chapter = readChapter(current, source.quizzes.find((q) => (q as { lesson?: number }).lesson === i + 1) as Source["quizzes"][number] | undefined, intro);
-    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: false };
+    // ar: tranh của cụm có tệp nhận diện cho «Ống kính thành ngữ» (hiện chỉ Book 1: ar/book-pictures.json); trang đó in biểu tượng AR
+    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: false, ar: source.volume.number === 1 };
   });
   return { ...source.volume, intro, lessons };
 }
