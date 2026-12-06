@@ -13,21 +13,305 @@
             "partnerRole": "Rosie, a cheerful nine-year-old",
             "learnerRole": "Rosie's friendly neighbour",
             "opening": "Hi! Oh no, I dropped the balls again. The talent show is next week. What should I do?",
-            "targets": ["practice makes perfect", "lend … a hand", "couch potato", "take it easy", "piece of cake", "get a move on"],
+            "targets": [
+              "practice makes perfect",
+              "lend … a hand",
+              "couch potato",
+              "take it easy",
+              "piece of cake",
+              "get a move on"
+            ],
             "maxTurns": 8,
             "scaffold": {
-              "ideas": ["Tell Rosie not to worry", "Offer to help her", "Say something about her cousin on the sofa", "Tell her when to start"],
+              "ideas": [
+                "Tell Rosie not to worry",
+                "Offer to help her",
+                "Say something about her cousin on the sofa",
+                "Tell her when to start"
+              ],
               "frames": [
-                { "en": "Don't worry, ___ makes perfect." },
-                { "en": "I can lend you ___ ." },
-                { "en": "Your cousin is a real ___ !" },
-                { "en": "Come on, let's get ___ ." }
+                {
+                  "en": "Don't worry, ___ makes perfect."
+                },
+                {
+                  "en": "I can lend you ___ ."
+                },
+                {
+                  "en": "Your cousin is a real ___ !"
+                },
+                {
+                  "en": "Come on, let's get ___ ."
+                }
               ],
               "phrases": [
-                { "en": "take it easy" },
-                { "en": "a piece of cake" },
-                { "en": "lend a hand" },
-                { "en": "get a move on" }
+                {
+                  "en": "take it easy"
+                },
+                {
+                  "en": "a piece of cake"
+                },
+                {
+                  "en": "lend a hand"
+                },
+                {
+                  "en": "get a move on"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "602": {
+    "lessonId": "bea4ebb6-7207-410d-9e2b-ea025bf7c7a1",
+    "practice": {
+      "title": "Talk with Rosie",
+      "questions": [
+        {
+          "type": "essay",
+          "prompt": "Talk with Rosie. Help her with her homework. Use as many of today's idioms as you can. You can type or speak.",
+          "rubric": "Reward natural, correct use of the lesson's idioms in a friendly conversation. Point out any idiom used with the wrong meaning or form.",
+          "freechat": {
+            "scenario": "It is Wednesday evening at Rosie's house. Rosie has to say a long poem at school on Friday. The only copy is in an old brown book that looks very dull, and Rosie keeps worrying about the wrong things, like what to wear.",
+            "partnerRole": "Rosie, a cheerful nine-year-old",
+            "learnerRole": "Rosie's friendly neighbour",
+            "opening": "I have to say a whole poem on Friday, and this old brown book looks so boring! What shall I do?",
+            "targets": [
+              "easier said than done",
+              "hit the nail on the head",
+              "get the picture",
+              "judge a book by its cover",
+              "miss the point",
+              "learn … by heart"
+            ],
+            "maxTurns": 8,
+            "scaffold": {
+              "ideas": [
+                "Tell Rosie the book may be better than it looks",
+                "Explain how to remember the lines",
+                "Say that her clothes are not the important thing",
+                "Agree when she finds the real problem"
+              ],
+              "frames": [
+                {
+                  "en": "Don't judge a book by ___ cover."
+                },
+                {
+                  "en": "You can learn it ___ heart."
+                },
+                {
+                  "en": "I think you miss the ___ ."
+                },
+                {
+                  "en": "Yes, you hit the ___ on the head!"
+                }
+              ],
+              "phrases": [
+                {
+                  "en": "easier said than done"
+                },
+                {
+                  "en": "get the picture"
+                },
+                {
+                  "en": "miss the point"
+                },
+                {
+                  "en": "learn by heart"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "603": {
+    "lessonId": "7007916c-15cc-4d05-899e-e61a508e7684",
+    "practice": {
+      "title": "Talk with Rosie",
+      "questions": [
+        {
+          "type": "essay",
+          "prompt": "Talk with Rosie. Say hello after a long time away. Use as many of today's idioms as you can. You can type or speak.",
+          "rubric": "Reward natural, correct use of the lesson's idioms in a friendly conversation. Point out any idiom used with the wrong meaning or form.",
+          "freechat": {
+            "scenario": "You moved away last summer, and today you are back for Grandma June's garden party. Rosie is showing you the new puppy. A shy new neighbour is standing alone by the gate, and Mrs. Pennington keeps asking nosy questions.",
+            "partnerRole": "Rosie, a cheerful nine-year-old",
+            "learnerRole": "Rosie's friendly neighbour",
+            "opening": "Oh, it's you! You came back! Come and meet our new puppy. She only arrived yesterday.",
+            "targets": [
+              "long time no see",
+              "love at first sight",
+              "fall in love",
+              "break the ice",
+              "break … heart",
+              "none of … business"
+            ],
+            "maxTurns": 8,
+            "scaffold": {
+              "ideas": [
+                "Greet Rosie after a long time",
+                "Say what you think of the puppy",
+                "Suggest how to help the shy neighbour feel relaxed",
+                "Answer when Rosie tells you about the nosy questions"
+              ],
+              "frames": [
+                {
+                  "en": "Long time ___ see!"
+                },
+                {
+                  "en": "With the puppy it was love at ___ sight."
+                },
+                {
+                  "en": "Let's play a game to break the ___ ."
+                },
+                {
+                  "en": "That is none of her ___ ."
+                }
+              ],
+              "phrases": [
+                {
+                  "en": "fall in love"
+                },
+                {
+                  "en": "break the ice"
+                },
+                {
+                  "en": "break her heart"
+                },
+                {
+                  "en": "none of her business"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "604": {
+    "lessonId": "7de400a1-faa0-4084-8f08-40364520c082",
+    "practice": {
+      "title": "Talk with Rosie",
+      "questions": [
+        {
+          "type": "essay",
+          "prompt": "Talk with Rosie. Help her choose. Use as many of today's idioms as you can. You can type or speak.",
+          "rubric": "Reward natural, correct use of the lesson's idioms in a friendly conversation. Point out any idiom used with the wrong meaning or form.",
+          "freechat": {
+            "scenario": "Rosie has to choose between the football team with Tilly and the drama club with Ivy. Both meet on Saturday mornings. The football coach has not said yet whether there is a free place.",
+            "partnerRole": "Rosie, a cheerful nine-year-old",
+            "learnerRole": "Rosie's friendly neighbour",
+            "opening": "I can't choose! Tilly wants me in the football team, and Ivy wants me in the drama club. What would you do?",
+            "targets": [
+              "make up … mind",
+              "sleep on it",
+              "wait and see",
+              "get … hopes up",
+              "plan of action",
+              "go with the flow"
+            ],
+            "maxTurns": 8,
+            "scaffold": {
+              "ideas": [
+                "Tell Rosie she does not need to decide now",
+                "Warn her gently about the football place",
+                "Suggest some steps to help her choose",
+                "Tell her how you decide when you are not sure"
+              ],
+              "frames": [
+                {
+                  "en": "You don't have to make up your ___ today."
+                },
+                {
+                  "en": "Why don't you sleep on ___ ?"
+                },
+                {
+                  "en": "Don't get your ___ up yet."
+                },
+                {
+                  "en": "Let's make a plan of ___ ."
+                }
+              ],
+              "phrases": [
+                {
+                  "en": "wait and see"
+                },
+                {
+                  "en": "sleep on it"
+                },
+                {
+                  "en": "plan of action"
+                },
+                {
+                  "en": "go with the flow"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "605": {
+    "lessonId": "8f1ef221-9f38-4a64-9389-9729fe84dd2e",
+    "practice": {
+      "title": "Talk with Rosie",
+      "questions": [
+        {
+          "type": "essay",
+          "prompt": "Talk with Rosie. Help her calm down. Use as many of today's idioms as you can. You can type or speak.",
+          "rubric": "Reward natural, correct use of the lesson's idioms in a friendly conversation. Point out any idiom used with the wrong meaning or form.",
+          "freechat": {
+            "scenario": "Rosie has had a bad morning. Last night a loud storm woke her up. At breakfast Marmalade the cat knocked milk all over her new drawing. Then she saw Tilly riding a shiny new bike.",
+            "partnerRole": "Rosie, a cheerful nine-year-old",
+            "learnerRole": "Rosie's friendly neighbour",
+            "opening": "What a morning! Marmalade knocked milk all over my drawing, and now Tilly is showing off a shiny new bike.",
+            "targets": [
+              "cry over spilled milk",
+              "the last straw",
+              "lose … temper",
+              "green with envy",
+              "scared to death",
+              "peace of mind"
+            ],
+            "maxTurns": 8,
+            "scaffold": {
+              "ideas": [
+                "Tell Rosie the drawing cannot be undone",
+                "Ask how she feels about the bike",
+                "Talk about the storm last night",
+                "Say what would help her feel calm"
+              ],
+              "frames": [
+                {
+                  "en": "Don't cry over spilled ___ ."
+                },
+                {
+                  "en": "Try not to lose your ___ ."
+                },
+                {
+                  "en": "Are you green with ___ ?"
+                },
+                {
+                  "en": "Were you scared to ___ by the storm?"
+                }
+              ],
+              "phrases": [
+                {
+                  "en": "the last straw"
+                },
+                {
+                  "en": "green with envy"
+                },
+                {
+                  "en": "scared to death"
+                },
+                {
+                  "en": "peace of mind"
+                }
               ]
             }
           }

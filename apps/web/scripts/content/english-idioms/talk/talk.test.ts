@@ -13,9 +13,46 @@ const SAID: Record<string, string[]> = {
     "Soon it will be a piece of cake.",
     "We should get a move on.",
   ],
+  "602": [
+    "Saying it is easier said than done, I know.",
+    "Yes, you hit the nail on the head!",
+    "Read it twice and you will get the picture.",
+    "Don't judge a book by its cover.",
+    "I think you miss the point, Rosie.",
+    "You can learn it by heart, one line a day.",
+  ],
+  "603": [
+    "Hello Rosie, long time no see!",
+    "Oh, it is love at first sight.",
+    "Everyone will fall in love with her.",
+    "Let's play a game to break the ice.",
+    "That would break her heart.",
+    "That is none of her business.",
+  ],
+  "604": [
+    "You don't have to make up your mind today.",
+    "Why don't you sleep on it?",
+    "Let's wait and see what the coach says.",
+    "Don't get your hopes up yet.",
+    "We need a plan of action.",
+    "Sometimes I just go with the flow.",
+  ],
+  "605": [
+    "There is no need to cry over spilled milk.",
+    "Was the bike the last straw?",
+    "Try not to lose your temper.",
+    "Are you green with envy?",
+    "Were you scared to death last night?",
+    "A quiet walk will give you peace of mind.",
+  ],
 };
 
 describe("bài luyện nói với nhà Rosie", () => {
+  it("đủ năm bài của Book 1, mỗi bài một lesson riêng", () => {
+    expect(Object.keys(talk)).toEqual(["601", "602", "603", "604", "605"]);
+    expect(new Set(Object.values(talk).map((l) => l.lessonId)).size).toBe(5);
+  });
+
   it.each(Object.entries(talk))("bài %s đúng khuôn nhập Bài luyện", (code, lesson) => {
     const spec = PracticeSpec.parse(lesson.practice);
     expect(practiceProblems(spec, code)).toEqual([]);
