@@ -122,6 +122,15 @@ describe("dàn trang Book 1", () => {
     expect(Object.keys(volumeData(filmed).sets)).toEqual(["601", "602", "603", "604", "605"]);
   });
 
+  it("bài nào đủ tiếng đọc thì mỗi trang thành ngữ có nút nghe, và trang ôn có phần tóm tắt như bài web", () => {
+    const heard = renderVolume(readVolume(source, () => false, (code) => code === 601), qr, () => true);
+    expect([...heard.matchAll(/data-audio="(\d+[a-f])"/g)].map((m) => m[1])).toEqual(["601a", "601b", "601c", "601d", "601e", "601f"]);
+    expect(html).not.toContain("data-audio");                          // chưa đủ tệp thì không có nút
+    const letters = (s: string) => s.replace(/<[^>]+>/g, "").replace(/[^a-zA-Z]/g, "");
+    for (const l of volume.lessons) for (const line of l.lesson.summary) expect(letters(html)).toContain(letters(line).slice(0, 40));
+    expect(html).toContain("<h2>Summary</h2>");
+  });
+
   it("mỗi tranh của cụm có dấu AR đặt ngoài tranh (30 tranh Book 1 có tệp nhận diện)", () => {
     expect(html.match(/class="ar-seal"/g)).toHaveLength(30);
     expect(html).toContain('aria-label="AR: point your phone camera at this picture"');

@@ -254,6 +254,9 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .still figcaption { top: -5mm; }
 /* Dấu «AR»: tranh này soi được bằng camera (Ống kính thành ngữ). Đặt NGOÀI tranh, ở góc dưới phải, để không đổi hình dùng nhận diện. */
 .ar-seal { position: absolute; right: 3mm; bottom: -9mm; width: 12mm; height: 12mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: #fbf0d2; box-shadow: 0 0 0 0.6mm var(--paper), 0 0 0 1mm var(--gold); font: 700 7.6pt var(--text); letter-spacing: 0.04em; }
+.hear { display: none; }
+.online .hear { display: inline-flex; align-self: center; align-items: center; gap: 2mm; padding: 1mm 4.4mm 1.2mm 3.2mm; border: 0.3mm solid var(--accent); border-radius: 99px; background: var(--paper); color: var(--accent); font: 700 8.6pt var(--text); }
+.hear svg { width: 4.6mm; height: 4.6mm; }
 .ar-seal svg { width: 7.2mm; height: 7.2mm; display: block; }
 /* trang phim: khung vòm mạ vàng mang huy hiệu của thành ngữ ở trên, câu ví dụ ở dưới */
 .crest { position: absolute; top: 20mm; height: 53mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 1.8mm; padding: 5mm 7mm 1mm; background: var(--paper); border: 0.45mm solid var(--gold); border-radius: 70mm 70mm 2mm 2mm / 22mm 22mm 2mm 2mm; box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.35mm var(--gold), 0 0 0 2.4mm color-mix(in srgb, var(--accent) 22%, var(--paper)), 0 0 0 2.75mm var(--gold), 0 1.4mm 4mm 2.4mm rgba(80, 52, 16, 0.18); }

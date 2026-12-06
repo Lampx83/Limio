@@ -46,10 +46,12 @@ cpSync(join(__dirname, "book.css"), join(out, "book.css"));
 cpSync(join(__dirname, "render.py"), join(out, "render.py"));
 // bài nào có đủ ảnh chờ của sáu phim và video mở bài (phim-bai<mã><a–f>.jpg, phim-intro<mã>.jpg) thì in khung phim
 const hasFilm = (code: number) => ["a", "b", "c", "d", "e", "f"].map((x) => `bai${code}${x}`).concat(`intro${code}`).every((f) => existsSync(join(out, "assets", `phim-${f}.jpg`)));
+// bài nào có đủ sáu tệp tiếng đọc hear-<mã><a–f>.mp4 trong thư mục ảnh thì trang thành ngữ có nút nghe
+const hasAudio = (code: number) => ["a", "b", "c", "d", "e", "f"].every((x) => existsSync(join(out, "assets", `hear-${code}${x}.mp4`)));
 const has = (art: string) => existsSync(join(out, "assets", `art-${art}.webp`));
 // tệp có khoá "volume" là một Book của khoá (năm bài); không có là sách mẫu một bài
 const built = source.volume
-  ? ((v) => [renderVolume(v, qr, has), volumeReadingPages(v, qr, has), volumeData(v)] as const)(readVolume(source, hasFilm))
+  ? ((v) => [renderVolume(v, qr, has), volumeReadingPages(v, qr, has), volumeData(v)] as const)(readVolume(source, hasFilm, hasAudio))
   : ((b) => [renderBook(b, qr, has), readingPages(b, qr, has), readerData(b)] as const)(readBook(source));
 writeFileSync(join(out, "book.html"), built[0]);
 writeFileSync(join(out, "read.json"), JSON.stringify(built[1]));

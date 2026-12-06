@@ -335,6 +335,8 @@ export function guessPage(book: Book, qr: Qr): Page {
   };
 }
 
+const SPEAKER = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>`;
+
 export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
   const film = filmOf(book, n);
   const { accent, motif } = chapterOf(idiom.name, n);
@@ -364,6 +366,7 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
       head,
       accent,
       body: `${headpiece(book.films && !book.pictures ? `ink-${n + 1}.webp` : spot(small))}
+        ${book.audio ? `<span class="hear" data-audio="${codeOf(book)}${"abcdef"[n]}" role="img" aria-label="Hear “${esc(idiom.name)}”">${SPEAKER}<b>Hear it</b></span>` : ""}
         <p class="register">${esc(joined(idiom.register))}</p>
         <ul class="examples">${idiom.examples.map((e) => `<li>${bullet(motif)}${markIdiom(e, idiom.name)}</li>`).join("")}</ul>
         ${box(idiom.tip.label, idiom.tip.html)}
@@ -470,7 +473,8 @@ export function recallPage(book: Book): Page {
     title: "Come back after a day",
     marks: ["Come back after a day"],
     body: `${headpiece("art-watch.webp", "low")}<h2>Come back after a day</h2><p class="lede">Write each idiom from its meaning, then check on page ${pageOf("Quick review")}.</p>
-      <ol class="writing">${lesson.guess.choices.map((c, i) => `<li><h3><b>${LETTERS[i]}</b>${esc(c.meaning)}</h3>${ruled(1, keyOf(book, `d${i + 1}`))}</li>`).join("")}</ol>`,
+      <ol class="writing">${lesson.guess.choices.map((c, i) => `<li><h3><b>${LETTERS[i]}</b>${esc(c.meaning)}</h3>${ruled(1, keyOf(book, `d${i + 1}`))}</li>`).join("")}</ol>
+      <h2>Summary</h2><ul class="goals">${lesson.summary.map((s) => `<li>${s}</li>`).join("")}</ul>`,
   };
 }
 

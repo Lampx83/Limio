@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent / "reader"
 def edition(out):
     """Mã của bản dựng, đổi khi bất kỳ trang, tranh hay phim nào đổi."""
     digest = hashlib.sha256()
-    for path in sorted(p for name in ("pages", "art", "videos", "posters") for p in (out / name).iterdir()):
+    for path in sorted(p for name in ("pages", "art", "videos", "posters", "audio") for p in (out / name).iterdir()):
         digest.update(f"{path.parent.name}/{path.name}\0".encode())
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     return digest.hexdigest()[:10]
@@ -34,8 +34,10 @@ def main(build, films, out):
     missing = [f for f, poster in posters.items() if poster is None]
     if missing:
         sys.exit(f"thiếu ảnh chờ của phim: {missing}")
-    for name in ("pages", "art", "videos", "posters"):
+    for name in ("pages", "art", "videos", "posters", "audio"):
         (out / name).mkdir(parents=True, exist_ok=True)
+    for hear in sorted((build / "assets").glob("hear-*.mp4")):      # tiếng đọc từng thành ngữ (nút «Hear it»)
+        shutil.copy(hear, out / "audio" / hear.name.removeprefix("hear-"))
     for page in book["pages"]:
         shutil.copy(build / "pages" / f"{page['n']:02d}.jpg", out / "pages")
     # bản đọc chữ lớn: ảnh nào được nhắc thì chép theo, đổi đường dẫn sang art/
