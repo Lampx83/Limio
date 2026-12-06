@@ -69,8 +69,24 @@ def stages(keys, log_text, three_d, soat_note="", exists=lambda key: False):
     return out
 
 
-def blockers(service_active, comfy_running, disk_free_gb, three_d):
+IDLE_LIMIT = 90                                       # phút không có tiến triển (khi còn việc) thì báo kẹt
+
+
+def needs_review(verdicts, st=None):
+    """{khoá: lý do} cho mục đang đứng chờ người: soát hết lượt, hoặc máy sinh lỗi hết vòng thử lại."""
+    out = {k: "; ".join(v.get("problems") or ["không đạt"]) for k, v in (verdicts or {}).items() if v.get("review")}
+    for k, v in (st or {}).items():
+        if v.get("err") and v.get("rounds", 0) >= 3: out[k] = f"máy sinh lỗi {v['rounds']} vòng: {v['err'][:80]}"
+    return out
+
+
+def blockers(service_active, comfy_running, disk_free_gb, three_d, review=None, idle_minutes=None, unfinished=0):
     b = []
+    if review:
+        shown = "; ".join(f"{k} ({why[:60]})" for k, why in sorted(review.items())[:6])
+        b.append(f"{len(review)} mục đã hết lượt tự sinh lại, CẦN NGƯỜI XEM: {shown}")
+    if idle_minutes is not None and idle_minutes > IDLE_LIMIT and unfinished and not review:
+        b.append(f"worker không có tiến triển {int(idle_minutes)} phút dù còn {unfinished} mục chưa xong")
     if service_active is False:
         b.append("dịch vụ idiom-film (232) đang dừng")
     if comfy_running is False:
@@ -99,6 +115,12 @@ def read_3d():
         return {}
 
 
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as f: return json.load(f)
+    except (OSError, ValueError): return {}
+
+
 def collect():
     keys = open(KEYS).read().split() if os.path.exists(KEYS) else []
     log = open(LOG, encoding="utf-8", errors="replace").read() if os.path.exists(LOG) else ""
@@ -106,7 +128,15 @@ def collect():
     active = sh("systemctl", "--user", "is-active", "idiom-film")[1].strip() == "active"
     running = sh("docker", "inspect", "-f", "{{.State.Running}}", "comfyui")[1].strip() == "true"
     free = shutil.disk_usage(ROOT).free // 10**9
-    return {"updatedAt": time.time(), "stages": stages(keys, log, three_d, exists=file_exists), "blockers": blockers(active, running, free, three_d)}
+    out = os.path.join(ROOT, "out")
+    state = {name: read_json(os.path.join(out, name + ".json")) for name in ("soat", "film")}
+    touched = [os.path.getmtime(os.path.join(out, n + ".json")) for n in ("soat", "film") if os.path.exists(os.path.join(out, n + ".json"))]
+    idle = (time.time() - max(touched)) / 60 if touched else None
+    ready, films = films_ready(keys, log, file_exists)
+    counts = film_counts(keys, log, file_exists)
+    unfinished = sum(t - d for d, t in counts.values()) + (films - ready)
+    return {"updatedAt": time.time(), "stages": stages(keys, log, three_d, exists=file_exists),
+            "blockers": blockers(active, running, free, three_d, needs_review(state["soat"], state["film"]), idle, unfinished)}
 
 
 def main(argv):

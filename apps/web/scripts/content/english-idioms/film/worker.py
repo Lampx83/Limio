@@ -350,6 +350,7 @@ def serve_keys(keys, shots):
             failed[key] = time.time(); print("không soát được", key, f"{type(e).__name__}: {e}"[:300], flush=True)
         return True
     while True:
+        soat.retry_errors(st, time.time())
         sweep(keys)
         waiting = unchecked(keys)
         if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó
@@ -403,10 +404,12 @@ def take(todo, shots, only):
             try: call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "chờ máy sinh sẵn sàng"})
             except Exception as e2: print("trả việc không được", e2, flush=True)
             time.sleep(45); return True
-        n = st.get(key, {}).get("tries", 0) + 1
+        old = st.get(key, {})
+        n = old.get("tries", 0) + 1
         try: call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": msg, "retry": n < 3})
         except Exception as e2: print("báo lỗi không được", e2, flush=True)
-        st[key] = {"job": j["id"], "tries": n, **({"err": msg} if n >= 3 else {})}; save(); time.sleep(30)
+        rounds = old.get("rounds", 0) + (1 if n >= 3 else 0)        # hết 3 lượt = một vòng; soat.retry_errors cho thử lại sau 30 phút
+        st[key] = {"job": j["id"], "tries": n, **({"err": msg, "err_at": time.time()} if n >= 3 else {}), **({"rounds": rounds} if rounds else {})}; save(); time.sleep(30)
     return True
 
 
