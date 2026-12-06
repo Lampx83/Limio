@@ -343,7 +343,7 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
   const filmed = `<figure class="still mid" data-video="${film}" data-onpage><img src="assets/phim-${film}.jpg" alt="">${CORNERS}<figcaption>Watch the story</figcaption></figure>
         <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p></div>`;
   // chưa có phim: tranh của cụm đứng trong khung, mã QR đưa tới đúng mục để nghe và luyện
-  const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture"><b>AR</b></span>` : "";
+  const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></span>` : "";
   const pictured = `<figure class="still mid"><img src="${pictureOf(book, n + 1)}" alt="">${CORNERS}<figcaption>Picture it</figcaption>${seal}</figure>
         <div class="motto">${fleuron(motif)}<div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Hear it and practise", "Listen, repeat, then try it online.", "")}</div></div>`;
   const head = idiom.name;
