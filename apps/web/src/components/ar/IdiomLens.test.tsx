@@ -12,12 +12,12 @@ const LESSONS: LensLesson[] = [
     title: "Lesson 1",
     mind: "/ar/english-idioms/l1.mind",
     cards: [
-      { term: "couch potato", meaning: "someone who watches too much TV", film: { src: "/api/lesson-media/videos/f.mp4" } },
-      { term: "lend a hand", meaning: "to help someone", example: "Can you lend me a hand?", audioUrl: "/api/lesson-media/audio/a.mp3" },
+      { itemId: "i1", term: "couch potato", meaning: "someone who watches too much TV", film: { src: "/api/lesson-media/videos/f.mp4" } },
+      { itemId: "i2", term: "lend a hand", meaning: "to help someone", example: "Can you lend me a hand?", audioUrl: "/api/lesson-media/audio/a.mp3" },
       null,
     ],
   },
-  { lessonId: "l2", title: "Lesson 2", mind: "/ar/english-idioms/l2.mind", cards: [{ term: "learn by heart", meaning: "to memorise" }] },
+  { lessonId: "l2", title: "Lesson 2", mind: "/ar/english-idioms/l2.mind", cards: [{ itemId: "i3", term: "learn by heart", meaning: "to memorise" }] },
 ];
 
 const pose: ArPose = { quad: [{ x: 100, y: 100 }, { x: 500, y: 100 }, { x: 500, y: 325 }, { x: 100, y: 325 }], inputWidth: 640, inputHeight: 480, markerWidth: 400, markerHeight: 225 };
@@ -152,7 +152,7 @@ describe("ống kính thành ngữ (AR)", () => {
     act(() => run.onPose(0, null));
     act(() => run.onPose(0, pose));
     act(() => run.onPose(2, pose));
-    expect(posts).toEqual([{ url: "/api/courses/c1/ar/found", body: { lessonId: "l1", term: "couch potato", film: true } }]);
+    expect(posts).toEqual([{ url: "/api/courses/c1/ar/found", body: { lessonId: "l1", itemId: "i1", film: true } }]);
   });
 
   it("tắt camera, đổi bài, rời trang đều dừng bộ nhận diện cũ", async () => {

@@ -22,7 +22,7 @@ describe("thẻ AR của một bài", () => {
 
   it("mỗi thành ngữ của danh sách từ có một thẻ với nghĩa, ví dụ, tiếng", () => {
     expect(cards.map((c) => c.term)).toEqual(VOCAB.map((v) => v.term));
-    expect(by("practice")).toMatchObject({ meaning: VOCAB[0]!.meaning, example: VOCAB[0]!.example, audioUrl: VOCAB[0]!.audioUrl });
+    expect(by("practice")).toMatchObject({ itemId: "1", meaning: VOCAB[0]!.meaning, example: VOCAB[0]!.example, audioUrl: VOCAB[0]!.audioUrl });
   });
 
   it("mục có phim lấy đúng phim và phụ đề của mục đó; mục khác không có", () => {
@@ -33,6 +33,10 @@ describe("thẻ AR của một bài", () => {
 
   it("dấu nháy viết kiểu nào cũng khớp", () => {
     expect(arCards(HTML.replace(/<h3>3\.[\s\S]*$/, '<h3>3. don&#39;t judge a book by its cover</h3><video src="/api/lesson-media/videos/g.mp4"></video>'), VOCAB)[1]!.film).toEqual({ src: "/api/lesson-media/videos/g.mp4" });
+  });
+
+  it("mục từ thiếu mã thì không thành thẻ", () => {
+    expect(arCards("", [{ term: "x", meaning: "y" }])).toEqual([]);
   });
 
   it("phim ngoài kho bài học bị bỏ qua", () => {

@@ -4,6 +4,8 @@
  */
 
 export interface ArCard {
+  /** Mã mục từ: sự kiện học ghi theo mã, không mang chữ. */
+  itemId: string;
   term: string;
   meaning: string;
   example?: string;
@@ -48,10 +50,11 @@ export function arCards(html: string, vocab: unknown[]): ArCard[] {
   const films = filmsOf(html);
   return vocab.flatMap((raw) => {
     const it = asRec(raw);
+    const itemId = str(it.id);
     const term = str(it.term);
     const meaning = str(it.meaning);
-    if (!term || !meaning) return [];
-    const card: ArCard = { term, meaning };
+    if (!itemId || !term || !meaning) return [];
+    const card: ArCard = { itemId, term, meaning };
     const example = str(it.example);
     const audioUrl = str(it.audioUrl);
     const film = films.get(termKey(term));

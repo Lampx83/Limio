@@ -52,7 +52,7 @@ function picturesOf(html: string, into: Map<string, string>) {
   }
 }
 
-async function accessOf(userId: string, courseId: string, now: Date, db: PrismaClient) {
+export async function accessOf(userId: string, courseId: string, now: Date, db: PrismaClient) {
   const enrollment = await db.enrollment.findUnique({
     where: { userId_courseId: { userId, courseId } },
     select: { accessExpiresAt: true, course: { select: { status: true } } },

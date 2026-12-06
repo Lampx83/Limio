@@ -52,14 +52,14 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
   useEffect(() => release, []);
 
   const report = (at: LensLesson, found: ArCard) => {
-    const key = `${at.lessonId}|${found.term}`;
+    const key = found.itemId;
     if (reported.current.has(key)) return;
     reported.current.add(key);
     // Ghi nhận không được chặn hay làm chậm việc xem.
     void fetch(`/api/courses/${courseId}/ar/found`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ lessonId: at.lessonId, term: found.term, film: Boolean(found.film) }),
+      body: JSON.stringify({ lessonId: at.lessonId, itemId: found.itemId, film: Boolean(found.film) }),
     }).catch(() => reported.current.delete(key));
   };
 
