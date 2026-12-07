@@ -1,8 +1,15 @@
 """Chạy: python3 -m unittest test_tien_do_224 (trong thư mục video). Ghép cột web/sách vào bảng tiến độ; không gọi mạng."""
+import base64
 import datetime
+import gzip
+import json
 import unittest
 
 import tien_do_224 as t
+
+def z(project):
+    return {"z": base64.b64encode(gzip.compress(json.dumps(project).encode())).decode()}
+
 
 NOW = datetime.datetime(2026, 12, 7, 9, 0, tzinfo=datetime.timezone.utc)
 
@@ -37,14 +44,15 @@ class MergeTest(unittest.TestCase):
         p = t.merge(project(r, row(603)), {"602": "aa"}, {"lessons": [602], "sig": {"602": "aa"}}, NOW)
         self.assertEqual(p["stats"][0], {"label": "Book 1 hoàn thành", "value": "50%", "hint": "5/10 công đoạn xong (5 bài × 5 công đoạn)"})
         self.assertEqual(p["stats"][1]["label"], "x")
+        self.assertTrue(p["link"]["href"].startswith("/instructor/courses/"))
 
     def test_old_table_is_flagged_not_guessed(self):
         p = t.merge(project(row(602), at="2026-12-07T04:00:00+00:00"), {}, {}, NOW)
         self.assertIn("quá 3 giờ", p["notes"][0])
 
     def test_latest_table_wins(self):
-        jobs = [{"params": {"project": project(at="2026-12-07T08:00:00+00:00")}}, {"params": {"project": project(at="2026-12-07T08:50:00+00:00")}},
-                {"params": {"project": "hỏng"}}, {"params": {}}]
+        jobs = [{"params": z(project(at="2026-12-07T08:00:00+00:00"))}, {"params": z(project(at="2026-12-07T08:50:00+00:00"))},
+                {"params": {"z": "hỏng"}}, {"params": {}}]
         self.assertEqual(t.latest(jobs)["updatedAt"], "2026-12-07T08:50:00+00:00")
         self.assertIsNone(t.latest([]))
 

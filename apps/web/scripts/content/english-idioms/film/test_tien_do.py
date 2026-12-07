@@ -80,6 +80,14 @@ class ProjectTest(unittest.TestCase):
         b["updatedAt"] = "2026-12-08T00:00:00+00:00"
         self.assertEqual(tien_do.digest(a), tien_do.digest(b))
 
+    def test_packed_table_fits_vidgen_params_and_unpacks(self):
+        import base64, gzip, json
+        p = project(files=KEYS, verdicts={k: {"md5": "m", "ok": False, "problems": ["có chữ vẽ vào hình; thừa tay (một người có hơn hai bàn tay)"]} for k in KEYS})
+        text = tien_do.pack(p)
+        self.assertLessEqual(len(text), tien_do.PARAMS_MAX)
+        back = json.loads(gzip.decompress(base64.b64decode(text)))
+        self.assertEqual(back["groups"][0]["rows"][0]["cells"]["khung"], p["groups"][0]["rows"][0]["cells"]["khung"])
+
     def test_topics_match_the_build(self):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "video", "build.py"), encoding="utf-8") as f:
             text = f.read()
