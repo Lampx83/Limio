@@ -7,6 +7,8 @@ import type { StorageKey } from "./storage-keys";
 
 const BOOKS: Record<string, { courseSlug: string }> = {
   "english-idioms": { courseSlug: "english-idioms" },
+  // HSK: một quyển mẫu cho khoá HSK 1 (Chủ đề 1), dựng bởi scripts/content/hsk-book
+  "hsk-1": { courseSlug: "hsk-1-goc" },
 };
 
 export const BOOK_TYPES: Record<string, string> = {
