@@ -343,7 +343,7 @@ const VIEW_360: Record<string, string> = { "couch potato": "ei3dp" };
 /** Ô «Xem 360°» của một thành ngữ (bản in: mã QR; bản online: nút Open bên dưới mã), rỗng nếu thành ngữ chưa có nhân vật 3D. */
 function view360(name: string, qr: Qr) {
   const code = VIEW_360[name];
-  return code ? `<div class="film-qr view-360">${qrBlock(qr, code, "See it in 3D", "Turn the character all the way round.", "")}</div>` : "";
+  return code ? `<div class="film-qr view-360 online-ok">${qrBlock(qr, code, "See it in 3D", "Turn the character all the way round.", "")}</div>` : "";
 }
 
 export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
@@ -356,7 +356,7 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
         <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p>${view360(idiom.name, qr)}</div>`;
   // chưa có phim: tranh của cụm đứng trong khung, mã QR đưa tới đúng mục để nghe và luyện
   const pictured = `<figure class="still mid"><img src="${pictureOf(book, n + 1)}" alt="">${CORNERS}<figcaption>Picture it</figcaption>${seal}</figure>
-        <div class="motto">${fleuron(motif)}<div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Hear it and practise", "Listen, repeat, then try it online.", "")}</div>${view360(idiom.name, qr)}</div>`;
+        <div class="motto">${fleuron(motif)}<div class="film-qr online-ok">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Hear it and practise", "Listen, repeat, then try it online.", "")}</div>${view360(idiom.name, qr)}</div>`;
   const head = idiom.name;
   const pages: Page[] = [
     {
