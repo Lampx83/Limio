@@ -6,6 +6,18 @@ export const IDIOMS_SLUG = "english-idioms";
 export const IDIOMS_PER_BOOK = 30;
 export const IDIOMS_BOOK_SLOTS = 5;
 
+/** Trang giới thiệu: bản tiếng Anh ở đường gốc, bản tiếng Việt thêm `?lang=vi`. Mỗi bản là một URL riêng để Google index cả hai. */
+export const IDIOMS_LANDING_PATH = "/english-idioms";
+export const idiomsLandingPath = (lang: IdiomsLang): string => (lang === "vi" ? `${IDIOMS_LANDING_PATH}?lang=vi` : IDIOMS_LANDING_PATH);
+/** hreflang của trang giới thiệu; người dùng ngôn ngữ khác rơi về bản tiếng Anh. */
+export const IDIOMS_LANDING_LANGUAGES: Record<string, string> = {
+  en: idiomsLandingPath("en"),
+  vi: idiomsLandingPath("vi"),
+  "x-default": idiomsLandingPath("en"),
+};
+/** Ảnh chia sẻ (bìa Book 1), dùng cho trang giới thiệu, trang khoá và JSON-LD khi khoá chưa có ảnh bìa. */
+export const IDIOMS_SHARE_IMAGE = "/brand/idioms/book1-cover.jpg";
+
 export interface IdiomsCopy {
   metaTitle: string;
   metaDescription: string;
@@ -46,9 +58,9 @@ export interface IdiomsCopy {
 
 export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
   en: {
-    metaTitle: "English Idioms: learn them with Rosie’s family",
+    metaTitle: "Learn English Idioms Free with Pictures & Films",
     metaDescription:
-      "Thirty idioms in every Book, each with a picture, a short film, audio and a quiz. Read, watch and practise online for free; pay only if you want the printed book.",
+      "Learn common English idioms online for free: 30 idioms per Book, each with its meaning, examples, a picture, a short film, audio and a quiz. Pay only for print.",
     eyebrow: "A picture-book course",
     heroLead: "Learn English idioms with",
     heroAccent: "Rosie’s family",
@@ -117,9 +129,9 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     footnote: "English Idioms is a Limio course.",
   },
   vi: {
-    metaTitle: "English Idioms: học thành ngữ tiếng Anh cùng nhà Rosie",
+    metaTitle: "Học thành ngữ tiếng Anh miễn phí qua tranh và phim",
     metaDescription:
-      "Mỗi Book có ba mươi thành ngữ, mỗi thành ngữ có tranh, phim ngắn, audio và bài kiểm tra. Đọc, xem và luyện trực tuyến miễn phí; chỉ trả tiền khi bạn muốn có cuốn sách giấy.",
+      "Học thành ngữ tiếng Anh (English idioms) miễn phí: mỗi Book 30 thành ngữ, có nghĩa, ví dụ, tranh, phim ngắn, audio và bài kiểm tra. Chỉ trả tiền sách in.",
     eyebrow: "Khoá học bằng sách tranh",
     heroLead: "Học thành ngữ tiếng Anh cùng",
     heroAccent: "nhà Rosie",
