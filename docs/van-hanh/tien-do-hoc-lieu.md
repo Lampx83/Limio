@@ -8,6 +8,18 @@ Trang theo dõi việc **sinh học liệu cho nhiều môn/khoá**. Mỗi môn 
 
 - Khoá Redis: `ops:content-progress:<mã dự án>`; giá trị là JSON kiểu `Project` (xem đầu `apps/web/src/app/admin/tien-do-hoc-lieu/page.tsx`): `id`, `title`, `subtitle`, `updatedAt`, `link`, `stats[]` (ô số liệu), `pipelines[]` (việc đang chạy), `forecast`, `groups[]` (bảng ma trận: cột = công đoạn, hàng = đối tượng như cấp/Chủ đề/bài; mỗi ô `done|partial|todo|na` + chi tiết), `notes[]`.
 - Thêm môn mới: chỉ cần ghi một khoá `ops:content-progress:<mã mới>` đúng khuôn trên, không sửa trang.
+- Luồng không có bảng từng ô thì đẩy `progress[]` (`{label, done, total, note}`, mỗi mục một công đoạn đếm số), ví dụ Vietnamese Idioms.
+
+## Xem theo Book (từ 07/12/2026)
+
+Thầy muốn xem «mỗi sách đang có gì, thiếu gì», nên trang gom dự án thành **Book** ở phía trang (`apps/web/src/lib/contentProgress.ts`, có test), không bắt các luồng đổi script đẩy:
+
+- **Bảng tổng quan** ở đầu: mỗi họ khoá một khối (English Idioms 33 Book, Vietnamese Idioms 12 Book, HSK 1–9), mỗi Book một hàng: % hoàn thành và số việc xong/tổng của từng phần Bài · Ảnh · Phim · Âm thanh · Sách lật · Lên web · Khác. Book chưa có dự án nào báo thì gộp một hàng «chưa bắt đầu». Ô «—» là luồng chưa theo dõi phần đó.
+- Bấm tên Book (`?book=<họ>-<số>`, ví dụ `?book=hsk-4`) để xem chi tiết bên dưới: ô số liệu, việc đang chạy, bảng từng bài/Chủ đề của đúng Book đó.
+- **Xếp vào Book:** HSK theo bảng `units-N` (hàng `HSK N` của bảng «Khung theo cấp» đi kèm); Idioms theo «Book N» ở đầu tên bảng, không có thì theo tên dự án. Hai dự án báo cùng một Book (HSK 1–3 từng đẩy cả `hsk-a-13` lẫn `hsk123`) thì lấy dự án cập nhật sau.
+- **Xếp công đoạn vào phần** theo tên cột/mục (`partOf`): «Lời nhắc ảnh», «kịch bản» là Bài; «… ảnh», «khung hình» là Ảnh; «clip», «ráp», «phim» là Phim; «Lên Limio/web» là Lên web; bài hát, 3D, AR, bài nói là Khác.
+- **% hoàn thành:** dự án có ô «… hoàn thành: N%» thì lấy đúng số đó (English Idioms Book 1); còn lại là trung bình các phần, mỗi phần nặng như nhau.
+- Họ khoá và số Book dự kiến nằm ở `FAMILIES`; khoá mới không thuộc họ nào vẫn hiện ở dòng «Môn khác».
 - Redis chỉ là chỗ chứa bản chụp: số liệu gốc nằm ở thư mục làm việc của từng dự án và script vận hành tính lại được. Mất Redis thì chạy lại script đẩy.
 
 ## Dự án HSK bản gốc
@@ -23,3 +35,7 @@ Khoá Redis `ops:content-progress:english-idioms`. 232 và 224 không gọi nhau
 - **232:** dịch vụ người dùng `idiom-tien-do` chạy `english-idioms/film/tien_do.py --loop`. Cứ 10 phút tính lại bảng (5 bài × khung, clip, ráp phim; 30 phim × 8 ô), gửi việc `idiom-progress` khi bảng đổi hoặc đã 1 giờ chưa gửi. Khung, clip chỉ tính xong khi tệp hiện tại đã qua máy soát (đúng md5), không đếm theo nhật ký worker.
 - **224:** cron 10 phút chạy `english-idioms/video/tien_do_224.py` (trong `/home/codelab/services/idiom-media/english-idioms/video`). Lấy bảng mới nhất, điền cột «Lên web» (theo `applied.json`) và «Sách lật» (theo `sach-applied.json`), thêm ô «Book 1 hoàn thành» rồi `docker exec feedbackme-redis-1 redis-cli -x SET`.
 - Bảng 232 gửi đã quá 3 giờ thì trang ghi chú ở đầu (dịch vụ 232 có thể đang dừng), không đoán số.
+
+## Dự án Vietnamese Idioms Book 1 (từ 07/12/2026)
+
+Khoá Redis `ops:content-progress:vietnamese-idioms`. Luồng Vietnamese tự ghi `/home/codelab/services/vi-idioms/status.json` (`stages[{name, done, total, note}]`, `blockers`, `now`); cron 10 phút trên 224 chạy `vietnamese-idioms/tien_do_224.py` (bản chép ở cùng thư mục đó) đổi sang `progress[]` rồi ghi Redis. Mục «Cả khoá: …» thành ô số liệu, không tính vào Book 1. status.json quá 6 giờ chưa cập nhật thì trang ghi chú luồng có thể đang dừng. Phim Vietnamese là phim ghép ảnh (CPU) từ 4 ảnh cảnh, không có clip AI.
