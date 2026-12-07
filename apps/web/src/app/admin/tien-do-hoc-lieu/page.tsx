@@ -89,7 +89,8 @@ function ProgressBar({ done, partial, total }: { done: number; partial: number; 
 
 /** Bản đồ nhiệt: hàng = công đoạn, cột = từng Chủ đề; mỗi ô là một chấm có chú thích khi rê chuột. */
 function Heatmap({ g }: { g: Group }) {
-  const num = (label: string) => label.match(/^\d+/)?.[0] ?? label.slice(0, 3);
+  // «12 · …» → 12; «601a · …» → 601a (mã phim English Idioms: bài 601, phim a)
+  const num = (label: string) => label.match(/^\d+[a-z]?(?![a-z])/i)?.[0] ?? label.slice(0, 3);
   return (
     <div className="overflow-x-auto">
       <div className="min-w-[520px]" style={{ display: "grid", gridTemplateColumns: `7.5rem repeat(${g.rows.length}, minmax(0, 1fr)) 3rem`, rowGap: "0.35rem", alignItems: "center" }}>
@@ -287,6 +288,7 @@ export default async function AdminContentProgressPage() {
                     </div>
                     <span className="text-xs tabular-nums text-muted">{pr.pct}%</span>
                   </div>
+                  {g.note && <p className="mb-2 text-caption">{g.note}</p>}
                   <Heatmap g={g} />
                 </div>
               );
