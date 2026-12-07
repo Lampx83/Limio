@@ -11,8 +11,9 @@ FPS = 24
 BEFORE, AFTER = 2.0, 1.0
 # Video Rosie (short=True): clip LTX đọc xong câu rồi còn «lẩm bẩm» thêm một câu rơi từ lời nhắc ("After that, nobody speaks again."), bắt đầu
 # ~0,15 s sau chữ cuối nhưng nhỏ tiếng nên dò theo độ to không thấy. Để đuôi 1 s thì khán giả nghe nhân vật mở sang câu mới rồi bị cắt
-# (thầy 07/12). Nên đuôi ngắn lại và tiếng tắt ngay sau câu thật.
-AFTER_SHORT, AUDIO_TAIL_SHORT = 0.55, 0.25
+# (thầy 07/12). Nên tiếng tắt ngay sau câu thật (0,15 s), còn hình chạy thêm 1,3 s để nhân vật khép xong cử chỉ: cắt hình sớm (0,55 s) thì thầy
+# vẫn thấy nhân vật đang diễn dở. Phần hình sau tiếng là im lặng, miệng nhép nhẹ là hạn chế của clip đã sinh (sửa ở lời nhắc cho clip mới).
+AFTER_SHORT, AUDIO_TAIL_SHORT = 1.3, 0.15
 SYNC = "aresample=48000:async=1:first_pts=0"   # tiếng bắt đầu muộn hơn hình thì lấp lặng
 SPEECH = {}                                    # {số cảnh: (đầu, cuối)} đặt tay khi dò theo độ to bị lệch
 
@@ -117,7 +118,7 @@ def soundtrack(out, F, tick, ting, folder=None, name="phim"):
 
     for s in F["scenes"]:
         a, b = max(0.0, s["s0"] - BEFORE), min(s["d"], s["s1"] + s.get("audioTail", AFTER))
-        fade = 0.2 if s.get("audioTail", AFTER) < AFTER else 0.25
+        fade = 0.12 if s.get("audioTail", AFTER) < AFTER else 0.25
         add(s["clip"], s["at"] + max(0.0, BEFORE - s["s0"]),
             f"{SYNC},atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.12,afade=t=out:st={b - a - fade:.3f}:d={fade},")
     idiom = os.path.join(folder or os.path.join(HERE, "assets"), "idiom.wav")

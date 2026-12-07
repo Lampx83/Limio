@@ -6,7 +6,8 @@ const colour = (text, c) => text.replace(new RegExp(D.hl.replace(/[.*+?^${}()|[\
 // Nhịp chuyển giữa ba cảnh sau (cảnh đầu đã có đoạn đoán và mở nghĩa): hình dịu xuống, tan sang cảnh mới dưới tên
 // thành ngữ cùng ba chấm đếm cảnh, rồi sáng lại. Nằm gọn trong quãng lặng trước câu thoại nên tiếng và phụ đề giữ nguyên.
 const soft = (t, a, b, d) => Math.min(io(seg(t, a, a + d)), 1 - io(seg(t, b - d, b)));
-const bridge = (t, at) => ({ dim: 0.62 * soft(t, at - 0.5, at + 1.35, 0.55), mark: soft(t, at - 0.25, at + 1.2, 0.45), mix: io(seg(t, at, at + 0.8)) });
+// Nhân vật khép xong câu và cử chỉ rồi hình mới tối đi: đuôi cảnh 1,3 s (phim.AFTER_SHORT), hình chỉ bắt đầu tối ở 0,25 s cuối.
+const bridge = (t, at) => ({ dim: 0.62 * soft(t, at - 0.25, at + 1.35, 0.55), mark: soft(t, at, at + 1.2, 0.45), mix: io(seg(t, at, at + 0.8)) });
 
 // Màn chiếu cảnh phim (như film.js): gọi trả về với t, nó đổi khung và gom lời hứa giải mã ảnh vào pending.
 const screen = (parent, css, pending) => {
