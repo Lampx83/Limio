@@ -1,17 +1,81 @@
 {
-  "tieu_de": "Làm quen với nhà Rosie",
-  "doan": [
-    "Video của khoá dùng chung một dàn nhân vật: cô bé Rosie, gia đình và những người quanh em. Cảnh mở đầu thường diễn đúng nghĩa đen, chẳng hạn một chiếc bánh quy ngồi xếp hình khi nói về *a smart cookie*. Cảnh buồn cười đó là cái móc giúp bạn nhớ nghĩa thật.",
-    "Tám gương mặt bạn gặp ngay ở Bài 1:"
-  ],
-  "nhan_vat": [
-    {"khoa": "rosie", "ten": "Rosie", "tuoi": "7 tuổi", "vai": "Cô bé hay hiểu mọi thứ theo nghĩa đen."},
-    {"khoa": "arthur", "ten": "Grandpa Arthur", "tuoi": "72 tuổi", "vai": "Ông ngoại của Rosie, mê kể chuyện xưa."},
-    {"khoa": "claire", "ten": "Claire", "tuoi": "38 tuổi", "vai": "Mẹ Rosie, trưởng nhóm ở công ty."},
-    {"khoa": "ben", "ten": "Ben", "tuoi": "40 tuổi", "vai": "Bố Rosie, chủ tiệm bánh và cà phê."},
-    {"khoa": "leo", "ten": "Leo", "tuoi": "23 tuổi", "vai": "Cậu của Rosie, nhân viên mới đi làm."},
-    {"khoa": "harper", "ten": "Ms. Harper", "tuoi": "56 tuổi", "vai": "Giám đốc công ty, nghiêm mà công bằng."},
-    {"khoa": "pike", "ten": "Mr. Pike", "tuoi": "52 tuổi", "vai": "Ông hàng xóm thích khoe, hay láu cá."},
-    {"khoa": "biscuit", "ten": "Biscuit", "tuoi": "Chó của ông", "vai": "Nhỏ, lông xù, mê bánh thưởng."}
-  ]
+ "tieu_de": "Làm quen với nhà Rosie",
+ "doan": [
+  "Video của khoá dùng chung một dàn nhân vật: cô bé Rosie, gia đình và những người quanh em. Cảnh mở đầu thường diễn đúng nghĩa đen, chẳng hạn một chiếc bánh quy ngồi xếp hình khi nói về *a smart cookie*. Cảnh buồn cười đó là cái móc giúp bạn nhớ nghĩa thật.",
+  "Mười hai gương mặt bạn gặp trong các phim:"
+ ],
+ "nhan_vat": [
+  {
+   "khoa": "rosie",
+   "ten": "Rosie",
+   "tuoi": "7 tuổi",
+   "vai": "Cô bé hay hiểu mọi thứ theo nghĩa đen."
+  },
+  {
+   "khoa": "arthur",
+   "ten": "Grandpa Arthur",
+   "tuoi": "72 tuổi",
+   "vai": "Ông ngoại của Rosie, mê kể chuyện xưa."
+  },
+  {
+   "khoa": "claire",
+   "ten": "Claire",
+   "tuoi": "38 tuổi",
+   "vai": "Mẹ Rosie, trưởng nhóm ở công ty."
+  },
+  {
+   "khoa": "ben",
+   "ten": "Ben",
+   "tuoi": "40 tuổi",
+   "vai": "Bố Rosie, chủ tiệm bánh và cà phê."
+  },
+  {
+   "khoa": "leo",
+   "ten": "Leo",
+   "tuoi": "23 tuổi",
+   "vai": "Cậu của Rosie, nhân viên mới đi làm."
+  },
+  {
+   "khoa": "pike",
+   "ten": "Mr. Pike",
+   "tuoi": "52 tuổi",
+   "vai": "Ông hàng xóm thích khoe, hay láu cá."
+  },
+  {
+   "khoa": "oscar",
+   "ten": "Oscar",
+   "tuoi": "9 tuổi",
+   "vai": "Cậu bé hàng xóm tò mò, hay bày trò mới."
+  },
+  {
+   "khoa": "alfie",
+   "ten": "Alfie",
+   "tuoi": "4 tuổi",
+   "vai": "Em trai Rosie, bắt chước mọi thứ."
+  },
+  {
+   "khoa": "june",
+   "ten": "Grandma June",
+   "tuoi": "69 tuổi",
+   "vai": "Bà của Rosie, làm vườn, hay nói tục ngữ."
+  },
+  {
+   "khoa": "joe",
+   "ten": "Farmer Joe",
+   "tuoi": "61 tuổi",
+   "vai": "Bác nông dân rành thời tiết, con vật và việc nặng."
+  },
+  {
+   "khoa": "biscuit",
+   "ten": "Biscuit",
+   "tuoi": "Chó của ông",
+   "vai": "Nhỏ, lông xù, mê bánh thưởng."
+  },
+  {
+   "khoa": "marmalade",
+   "ten": "Marmalade",
+   "tuoi": "Mèo của Claire",
+   "vai": "Cô mèo vàng kiêu kỳ, chiếm cả ghế sofa."
+  }
+ ]
 }
