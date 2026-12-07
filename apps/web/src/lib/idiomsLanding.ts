@@ -4,7 +4,55 @@ export type IdiomsLang = "en" | "vi";
 export const IDIOMS_SLUG = "english-idioms";
 /** Mỗi Book đều đủ ba mươi thành ngữ (năm bài, mỗi bài sáu thành ngữ). */
 export const IDIOMS_PER_BOOK = 30;
-export const IDIOMS_BOOK_SLOTS = 5;
+/** Mỗi Collection 5 Book; thầy chọn gọi nhóm là Collection (tiếng Việt: Bộ) chứ không phải Level, vì độ khó giữa các Book không tăng rõ (08/12/2026). */
+export const IDIOMS_COLLECTION_SIZE = 5;
+/** Tên 33 Book theo đề cương (scripts/content/english-idioms/syllabus/module_names.json). Tên sách tiếng Anh nên dùng chung cho hai ngôn ngữ. */
+export const IDIOMS_BOOK_TITLES = [
+  "Everyday Favorites",
+  "Out and About",
+  "Taking Chances",
+  "Home and Heart",
+  "Work and Life",
+  "Muddles and Making Up",
+  "Close Ties and Secrets",
+  "Pressure and Praise",
+  "Plans and Celebrations",
+  "Money and Big Choices",
+  "Changing Times",
+  "Guests and Rivals",
+  "Peace and Fresh Starts",
+  "Sharp Eyes and Good Manners",
+  "Nerve and Effort",
+  "Strong Feelings",
+  "Taking the Lead",
+  "Joy and Warning Signs",
+  "Power and Fortune",
+  "Dreams and Characters",
+  "Wits and Thrift",
+  "Back on Track",
+  "Courage and Quiet Words",
+  "Brains and Busy Days",
+  "The Rise and the Fall",
+  "Tricks and Tired Days",
+  "Wisdom from Life",
+  "People and Their Ways",
+  "Never Give Up",
+  "Tempers and Loyalty",
+  "High Stakes",
+  "Sharp Words and Strange Ideas",
+  "Old Sayings and Hard Times"
+] as const;
+
+export type IdiomsCollection = { n: number; first: number; last: number; books: Array<{ n: number; name: string }> };
+/** Chia các Book thành Collection 5 cuốn; Collection cuối có thể ít hơn (33 Book → 6 bộ 5 cuốn và 1 bộ 3 cuốn). */
+export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES, size = IDIOMS_COLLECTION_SIZE): IdiomsCollection[] {
+  const out: IdiomsCollection[] = [];
+  for (let i = 0; i < titles.length; i += size) {
+    const books = titles.slice(i, i + size).map((name, k) => ({ n: i + k + 1, name }));
+    out.push({ n: out.length + 1, first: books[0]!.n, last: books[books.length - 1]!.n, books });
+  }
+  return out;
+}
 
 /** Trang giới thiệu: bản tiếng Anh ở đường gốc, bản tiếng Việt thêm `?lang=vi`. Mỗi bản là một URL riêng để Google index cả hai. */
 export const IDIOMS_LANDING_PATH = "/english-idioms";
@@ -51,8 +99,7 @@ export interface IdiomsCopy {
   booksSub: string;
   bookOpen: string;
   bookSoon: string;
-  bookMore: string;
-  bookTitles: string[];
+  collection: string;
   tasteTitle: string;
   tasteSub: string;
   taste: Array<{ img: string; idiom: string; mean: string }>;
@@ -118,12 +165,11 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       arCap: "Hold your phone over a picture with the AR seal and it plays its film.",
       arSteps: ["Scan the code at the front of the book", "Allow the camera", "Point at a picture with the AR seal"],
     },
-    booksTitle: "The Books",
-    booksSub: "Start with Book 1. The next Books are on the way.",
+    booksTitle: "The Collections",
+    booksSub: "Five Books in every Collection, thirty-three Books in all. Start with Book 1; the next Books are on the way.",
     bookOpen: "Open now",
     bookSoon: "Coming soon",
-    bookMore: "More Books",
-    bookTitles: ["Everyday Favorites", "Out and About", "Taking Chances", "Home and Heart", "Work and Life"],
+    collection: "Collection",
     tasteTitle: "A taste of Book 1",
     tasteSub: "Every idiom has its own hand-drawn picture. Here are six of the thirty.",
     taste: [
@@ -208,12 +254,11 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       arCap: "Đưa điện thoại lên tranh có dấu AR, tranh sẽ chiếu phim của nó.",
       arSteps: ["Quét mã ở đầu sách", "Cho phép dùng camera", "Hướng vào tranh có dấu AR"],
     },
-    booksTitle: "Các Book",
-    booksSub: "Bắt đầu với Book 1. Các Book tiếp theo đang được làm.",
+    booksTitle: "Các Bộ sách",
+    booksSub: "Mỗi Bộ năm Book, tất cả ba mươi ba Book. Bắt đầu với Book 1; các Book tiếp theo đang được làm.",
     bookOpen: "Mở học ngay",
     bookSoon: "Sắp ra mắt",
-    bookMore: "Xem thêm các Book",
-    bookTitles: ["Everyday Favorites", "Out and About", "Taking Chances", "Home and Heart", "Work and Life"],
+    collection: "Bộ",
     tasteTitle: "Nếm thử Book 1",
     tasteSub: "Mỗi thành ngữ có một bức tranh vẽ tay riêng. Đây là sáu trong ba mươi bức.",
     taste: [

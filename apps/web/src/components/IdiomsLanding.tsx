@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
 import { LimeSliceIcon } from "@/components/BrandIcons";
-import { IDIOMS_BOOK_SLOTS, IDIOMS_COPY, IDIOMS_SLUG, type IdiomsLang } from "@/lib/idiomsLanding";
+import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsCollection, type IdiomsLang } from "@/lib/idiomsLanding";
 
 /**
  * Trang giới thiệu khoá English Idioms (/english-idioms). Làm như một cuốn sách tranh: tiêu đề chữ có chân (serif), khung vòm của sách,
@@ -25,6 +25,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
   const other: IdiomsLang = lang === "en" ? "vi" : "en";
   const start = `/catalog/${IDIOMS_SLUG}`;
   const read = `/read/${IDIOMS_SLUG}`;
+  const [first, ...rest] = idiomsCollections() as [IdiomsCollection, ...IdiomsCollection[]];
 
   return (
     <div lang={lang} className="min-h-screen bg-[#fbf6ea] text-slate-800" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif", colorScheme: "light" }}>
@@ -267,21 +268,22 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         </div>
       </section>
 
-      {/* ── Các Book: kệ sách ───────────────────────────────────────────────── */}
+      {/* ── Các Collection: Collection 1 là kệ bìa lớn, các Collection sau là kệ gáy sách (thầy dặn 08/12: đưa hết các Collection lên) ── */}
       <section className="bg-[#0d3f3a] text-white" style={{ backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 0%, #17685f 0%, transparent 70%)" }}>
         <div className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
           <Title light>{c.booksTitle}</Title>
           <p className="mt-4 max-w-2xl text-lg text-[#d8e8e4]">{c.booksSub}</p>
-          <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-6">
-            {Array.from({ length: IDIOMS_BOOK_SLOTS }, (_, i) => {
-              const open = i === 0;
+          <CollectionHead label={c.collection} col={first} className="mt-14" />
+          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
+            {first.books.map((b) => {
+              const open = b.n === 1;
               const cover = open ? (
                 <Image src="/brand/idioms/book1-cover.jpg" alt={c.bookIntro} width={900} height={1103} className="aspect-[196/241] h-auto w-full rounded-[5px] object-cover" />
               ) : (
-                <BookCloth n={i + 1} name={c.bookTitles[i] ?? ""} />
+                <BookCloth n={b.n} name={b.name} />
               );
               const shell = (
-                <div className={`relative rounded-md shadow-[0_18px_30px_-10px_rgba(0,0,0,.6)] ring-1 ring-[#dcb461]/50 `}>
+                <div className="relative rounded-md shadow-[0_18px_30px_-10px_rgba(0,0,0,.6)] ring-1 ring-[#dcb461]/50">
                   {cover}
                   {!open && (
                     <span className="absolute -right-2 bottom-[7%] rounded-l-full bg-[#dcb461] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-[#2f2108] shadow-md">{c.bookSoon}</span>
@@ -289,7 +291,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                 </div>
               );
               return (
-                <li key={i}>
+                <li key={b.n}>
                   {open ? (
                     // Bấm bìa Book 1 thì mở sách lật (thầy dặn 07/12), không vào trang khoá
                     <Link href={read} prefetch={false} className="block transition-transform duration-300 hover:-translate-y-2" aria-label={`${c.readBook}: ${c.bookIntro}`}>
@@ -299,27 +301,30 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                     shell
                   )}
                   <p className="mt-5 text-center text-sm font-semibold text-[#f1d584]" style={{ fontFamily: SERIF }}>
-                    Book {i + 1}
-                    <span className="block text-xs font-normal text-[#cfe3de]">{c.bookTitles[i]}</span>
+                    Book {b.n}
+                    <span className="block text-xs font-normal text-[#cfe3de]">{b.name}</span>
                   </p>
                 </li>
               );
             })}
-            {/* Khoá có rất nhiều Book: trang này chỉ bày 5 cuốn đầu, ô cuối dẫn vào khoá để xem hết. */}
-            <li>
-              <Link
-                href={start}
-                prefetch={false}
-                className="flex aspect-[196/241] w-full flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-[#dcb461]/70 p-4 text-center text-[#f1d584] transition-all duration-300 hover:-translate-y-2 hover:bg-white/5"
-                aria-label={c.bookMore}
-              >
-                <span className="text-5xl font-light leading-none" aria-hidden>+</span>
-                <span className="text-sm font-semibold">{c.bookMore}</span>
-              </Link>
-            </li>
           </ul>
           {/* mặt kệ */}
           <div className="mt-2 h-3 rounded-full bg-gradient-to-b from-[#8a5a2b] to-[#5a3a1a] shadow-[0_10px_20px_rgba(0,0,0,.45)]" aria-hidden />
+
+          <ul className="mt-16 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {rest.map((col) => (
+              <li key={col.n}>
+                <CollectionHead label={c.collection} col={col} />
+                <div className="mt-4 flex h-52 items-end gap-1.5 px-1" aria-label={`${c.collection} ${col.n}: ${col.books.map((b) => `Book ${b.n} ${b.name}`).join(", ")}`}>
+                  {col.books.map((b, k) => (
+                    <Spine key={b.n} n={b.n} name={b.name} tall={k % 2 === 0} />
+                  ))}
+                </div>
+                <div className="h-2.5 rounded-full bg-gradient-to-b from-[#8a5a2b] to-[#5a3a1a] shadow-[0_8px_16px_rgba(0,0,0,.4)]" aria-hidden />
+                <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[#dcb461]">{c.bookSoon}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -378,6 +383,41 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
  * Bìa Book chưa mở: đúng kiểu bìa của sách lật (vải màu riêng từng Book, nền icon mờ, nhãn giấy kem viền vàng),
  * chỉ thiếu tranh vì Book đó chưa có tranh vẽ riêng.
  */
+function CollectionHead({ label, col, className = "" }: { label: string; col: IdiomsCollection; className?: string }) {
+  return (
+    <h3 className={`flex items-baseline gap-3 ${className}`} style={{ fontFamily: SERIF }}>
+      <span className="text-2xl font-semibold text-white">
+        {label} {col.n}
+      </span>
+      <span className="text-sm text-[#cfe3de]">
+        Books {col.first}–{col.last}
+      </span>
+    </h3>
+  );
+}
+
+/** Gáy một Book trên kệ của các Collection sau: màu vải đúng bìa (clothOf), số Book và tên chạy dọc. */
+function Spine({ n, name, tall }: { n: number; name: string; tall: boolean }) {
+  const t = clothOf(n);
+  return (
+    <div
+      className={`relative flex flex-1 flex-col items-center overflow-hidden rounded-t-[3px] pt-3 shadow-[inset_-6px_0_10px_rgba(0,0,0,.28),inset_3px_0_6px_rgba(255,255,255,.08)] ${tall ? "h-full" : "h-[90%]"}`}
+      style={{ backgroundColor: t.dk }}
+      title={`Book ${n}: ${name}`}
+    >
+      <span className="absolute inset-x-0 top-1.5 h-px bg-[#dcb461]/70" aria-hidden />
+      <span className="absolute inset-x-0 bottom-2 h-px bg-[#dcb461]/70" aria-hidden />
+      <span className="text-lg font-bold leading-none text-[#f1d584]" style={{ fontFamily: SERIF }}>{n}</span>
+      <span
+        className="mt-3 max-h-[74%] overflow-hidden text-[0.72rem] leading-tight text-[#f7f0de]"
+        style={{ fontFamily: SERIF, writingMode: "vertical-rl" }}
+      >
+        {name}
+      </span>
+    </div>
+  );
+}
+
 function BookCloth({ n, name }: { n: number; name: string }) {
   const t = clothOf(n);
   return (
