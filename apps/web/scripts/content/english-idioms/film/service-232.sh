@@ -6,7 +6,8 @@ set -e
 ROOT="$HOME/idiom-film"
 if [ "$1" = run ]; then
   cd "$ROOT/code/film"
-  export GENAI_LOCAL=1 FILM_OUT="$ROOT/out"
+  # khung phim bài đi hàng ảnh Vidgen (FIT1), 232 chỉ chạy clip LTX (thầy 07/12/2026); IMAGES_VIA= để quay về sinh khung trên 232
+  export GENAI_LOCAL=1 FILM_OUT="$ROOT/out" IMAGES_VIA="${IMAGES_VIA-vidgen}"
   # việc đang giữ dở từ lượt trước thì trả về hàng, không tính lần thử
   python3 -c 'from worker import call, KIND, WORKER
 for j in call("GET", "/jobs?state=running&limit=20")["jobs"]:
