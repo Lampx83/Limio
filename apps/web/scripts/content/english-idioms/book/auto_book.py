@@ -7,7 +7,8 @@
 Nguồn: ~/idiom-film/build.json (idiom-build ghi bài nào đã ráp) và ~/idiom-templates/out-auto/l<mã>/ (video đã ráp). Với mỗi bài đã ráp, đặt
 bai<mã><a–f>.mp4 và intro<mã>.mp4 vào thư mục phim, ảnh chờ phim-*.jpg vào thư mục ảnh rồi chạy đúng chuỗi dựng đã dùng cho bản 17:
 build-book.ts (trong container limio-test-node) → render.py → assemble.py → try_volume.py. Kết quả: ~/idiom-templates/assets/sach/b1-<N>/lat,
-và ~/idiom-book/latest.json (số bản, bài nào có phim). ĐĂNG lên 224 là việc của người chạy: 232 không gọi được 224 (xem ghi chú ở latest.json).
+và ~/idiom-book/latest.json (số bản, bài nào có phim, dấu bản ráp từng bài). Bài đã có mà được ráp lại (phim làm lại) cũng dựng bản mới.
+Dựng xong thì ship_book.py tự gửi bản đó sang 224 qua Vidgen; 224 tự tải và đăng (video/fetch_book.py). Tệp tar gửi đi nằm ở ~/idiom-book/gui/.
 Không xoá gì: mỗi bản một thư mục mới.
 """
 import json
@@ -16,6 +17,8 @@ import re
 import subprocess
 import sys
 import time
+
+import ship_book
 
 HOME = os.path.expanduser("~")
 FILM = os.path.join(HOME, "idiom-film")
@@ -122,20 +125,44 @@ def build(lessons, number):
     return os.path.join(target, "lat")
 
 
+def needs_build(lessons, sig, last):
+    """Dựng bản mới khi có thêm bài, hoặc một bài đã có được ráp lại (phim làm lại: fp đổi). Bản cũ chưa ghi dấu thì so theo danh sách bài."""
+    if not lessons:
+        return False
+    last = last or {}
+    if lessons != last.get("lessons"):
+        return True
+    return "sig" in last and sig != last["sig"]
+
+
+def save(state):
+    os.makedirs(STATE_DIR, exist_ok=True)
+    with open(os.path.join(STATE_DIR, "latest.json.tmp"), "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+    os.replace(os.path.join(STATE_DIR, "latest.json.tmp"), os.path.join(STATE_DIR, "latest.json"))
+
+
 def once(last):
     names = os.listdir(os.path.join(TEMPLATES, "assets", "sach"))
-    lessons = built_lessons(read(os.path.join(FILM, "build.json")), os.path.exists)
-    if not lessons or lessons == (last or {}).get("lessons"):
-        return last
-    number = max(next_number(names), (last or {}).get("number", 0) + 1)
-    lat = build(lessons, number)
-    films = sum(1 for _ in lessons) * 6
-    state = {"number": number, "lessons": lessons, "films": films, "lat": lat, "builtAt": int(time.time()),
-             "publish": "tar từ máy có ssh tới cả hai (Mac): ssh 232 'cd <lat> && tar cf - .' | ssh 224 'tar xf - -C <ban-N>/sach-lat'; rồi bash up-sach.sh <ban-N>/sach-lat"}
-    os.makedirs(STATE_DIR, exist_ok=True)
-    with open(os.path.join(STATE_DIR, "latest.json"), "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=1)
-    print("dựng xong bản", number, "bài", lessons, flush=True)
+    build_state = read(os.path.join(FILM, "build.json"))
+    lessons = built_lessons(build_state, os.path.exists)
+    sig = ship_book.signature(build_state, lessons)
+    state = last
+    if last and "sig" not in last and lessons == last.get("lessons"):   # bản dựng trước khi có dấu: ghi dấu hiện tại, không dựng lại
+        state = {**last, "sig": sig}
+        save(state)
+    if needs_build(lessons, sig, state):
+        number = max(next_number(names), (state or {}).get("number", 0) + 1)
+        lat = build(lessons, number)
+        state = {"number": number, "lessons": lessons, "sig": sig, "films": len(lessons) * 6, "lat": lat, "builtAt": int(time.time()),
+                 "publish": "tự gửi sang 224 qua Vidgen (ship_book.py → video/fetch_book.py); xem trường ship"}
+        save(state)
+        print("dựng xong bản", number, "bài", lessons, flush=True)
+    if state and not (state.get("ship") or {}).get("done"):
+        shipped = ship_book.ship(state, os.path.join(STATE_DIR, "gui"), log=lambda *a: print(*a, flush=True))
+        if shipped.get("ship") != state.get("ship"):
+            save(shipped)
+        state = shipped
     return state
 
 
