@@ -6,7 +6,8 @@ const colour = (text, c) => text.replace(new RegExp(D.hl.replace(/[.*+?^${}()|[\
 // Nhịp chuyển giữa ba cảnh sau (cảnh đầu đã có đoạn đoán và mở nghĩa): hình dịu xuống, tan sang cảnh mới dưới tên
 // thành ngữ cùng ba chấm đếm cảnh, rồi sáng lại. Nằm gọn trong quãng lặng trước câu thoại nên tiếng và phụ đề giữ nguyên.
 const soft = (t, a, b, d) => Math.min(io(seg(t, a, a + d)), 1 - io(seg(t, b - d, b)));
-const bridge = (t, at) => ({ dim: 0.62 * soft(t, at - 0.5, at + 1.35, 0.55), mark: soft(t, at - 0.25, at + 1.2, 0.45), mix: io(seg(t, at, at + 0.8)) });
+// Nhân vật khép xong câu và cử chỉ rồi hình mới tối đi: đuôi cảnh 1,3 s (phim.AFTER_SHORT), hình chỉ bắt đầu tối ở 0,25 s cuối.
+const bridge = (t, at) => ({ dim: 0.62 * soft(t, at - 0.25, at + 1.35, 0.55), mark: soft(t, at, at + 1.2, 0.45), mix: io(seg(t, at, at + 0.8)) });
 
 // Màn chiếu cảnh phim (như film.js): gọi trả về với t, nó đổi khung và gom lời hứa giải mã ảnh vào pending.
 const screen = (parent, css, pending) => {
@@ -78,8 +79,16 @@ const SKINS = {
   },
 };
 
+// Dáng «tràn khung» cho video nằm trong sách lật và bài học: cảnh phim chiếm trọn 16:9, bỏ dải tên thành ngữ ở trên (sách đã có),
+// chữ thoại/câu hỏi nằm ngay trên hình, trên một dải tối ở đáy. Chỉ đổi cách đặt; diễn tiến, tiếng và thẻ khép không đổi.
+const FULL_ON = typeof FULL !== "undefined" && FULL;
+const shade = "text-shadow:0 2px 12px #000,0 0 5px #000";
+const fullOf = (b) => ({ ...b, view: [0, 0, 1280, 720], frame: "", pad: 0, radius: 0, tape: false, bubble: false, head: [0, 0], foot: [552, 160],
+  en: `font-size:36px;font-weight:700;color:#fff;${shade}`, vi: `font-size:25px;color:#E8E8E8;${shade}`, hl: "color:#FFE08A;background:none",
+  ask: `font-size:34px;font-weight:700;color:#FFE08A;${shade}`, guess: `font-size:36px;font-weight:800;color:#FFE08A;${shade}` });
+
 function buildRosie(s, pending) {
-  const k = SKINS[SKIN]; k.paint(s);
+  const k = FULL_ON ? fullOf(SKINS[SKIN]) : SKINS[SKIN]; k.paint(s);
   const [x, y, w, h] = k.view, pad = k.pad || 0;
   const holder = el(s, `left:${x - pad}px;top:${y - pad}px;width:${w + 2 * pad}px;height:${h + 2 * pad}px;${k.frame || ""}`);
   const show = screen(holder, `left:${pad}px;top:${pad}px;width:${w}px;height:${h}px;border-radius:${k.radius || 0}px`, pending);
@@ -87,10 +96,12 @@ function buildRosie(s, pending) {
   if (k.tape) for (const [tx, ty, r] of [[x - 52, y - 24, -34], [x + w - 88, y - 24, 34]]) el(s, `left:${tx}px;top:${ty}px;width:140px;height:38px;background:rgba(245,214,120,.82);transform:rotate(${r}deg)`);
 
   const head = box(s, `left:0;top:${k.head[0]}px;width:1280px;height:${k.head[1]}px;gap:30px`, "");
+  if (FULL_ON) head.style.display = "none";                                  // tên thành ngữ và nghĩa đã có ở trang sách
   Object.assign(head.style, { flexDirection: "row", alignItems: "center", justifyContent: "center" });
   const name = el(head, `position:static;white-space:nowrap;${k.name}`, D.idiom);
   const sense = el(head, `position:static;white-space:nowrap;${k.sense}`, D.vi);
 
+  const bar = FULL_ON ? el(s, "left:0;top:470px;width:1280px;height:250px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7))") : null;   // dải tối cho chữ dễ đọc
   const foot = `left:0;top:${k.foot[0]}px;width:1280px;height:${k.foot[1]}px;text-align:center;align-items:center`;
   const line = (inner) => (k.bubble ? `<div style="position:static;display:inline-block;background:#fff;border:5px solid #141414;border-radius:34px;padding:2px 34px 5px">${inner}</div>` : inner);
   const caps = LINES.map((l) => box(s, foot, line(P2(`${k.en};line-height:1.35`, colour(l.en, k.hl)) + (l.vi ? P2(`${k.vi};line-height:1.35`, l.vi) : ""))));
@@ -147,6 +158,7 @@ function buildRosie(s, pending) {
     sense.style.display = t >= lead ? "block" : "none"; sense.style.opacity = fade(t, lead, 0.4);
     literal.style.opacity = between(t, 0.4, s1.before - 0.15, 0.3);
     caps.forEach((c, n) => (c.style.opacity = n === i && !pause && t < F.example ? speaking(t, n) : 0));
+    if (bar) bar.style.opacity = Math.max(+literal.style.opacity, ...caps.map((c) => +c.style.opacity), between(t, F.idiom + 0.3, F.reveal, 0.2));
     big.style.opacity = between(t, F.idiom - 0.1, F.c3, 0.25);
     guess.style.opacity = between(t, F.idiom + 0.3, F.reveal, 0.2);
     count3(t);
