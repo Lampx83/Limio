@@ -53,6 +53,18 @@ describe("toán lật trang của sách lật", () => {
     }
   });
 
+  it("tờ đang lật đủ nhiều dải để mỗi nếp gập nhỏ, máy cảm ứng ít dải hơn", () => {
+    for (const w of [380, 520, 700]) {
+      const n: number = core.stripCount(w, false);
+      const mid: number[] = core.angles(0.5, n, 86);
+      const step = Math.max(...mid.slice(1).map((a, i) => Math.abs(a - mid[i])));
+      expect(step, `trang rộng ${w}px: ${n} dải`).toBeLessThanOrEqual(3.2);
+      expect(core.stripCount(w, true)).toBeLessThanOrEqual(n);
+    }
+    expect(core.stripCount(100, true)).toBe(16);
+    expect(core.stripCount(5000, false)).toBe(44);
+  });
+
   it("bìa cứng không cong", () => {
     expect(core.angles(0.5, 1, 0)).toEqual([90]);
   });

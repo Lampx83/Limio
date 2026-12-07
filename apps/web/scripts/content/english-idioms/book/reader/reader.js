@@ -364,7 +364,7 @@
     const front = from.right;
     const back = single ? null : to.left;
     const rigid = [front, back].some((n) => n === 1 || n === total);
-    const count = rigid || still.matches ? 1 : 14;
+    const count = rigid || still.matches ? 1 : core.stripCount(pageW, window.matchMedia("(pointer: coarse)").matches);
     const width = pageW / count;
     leafEl.replaceChildren();
     Object.assign(leafEl.style, { left: `${single ? 0 : pageW}px`, width: `${pageW}px` });
