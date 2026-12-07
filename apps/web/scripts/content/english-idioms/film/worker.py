@@ -148,7 +148,8 @@ def lesson_body(key, seed):
     c = shots[FRAMES.index(part)]
     refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
     refs = refs[:3]
-    keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" +
+    cap = ", and the old bearded grandfather always keeps his flat tweed cap on his head, never bareheaded" if "arthur" in c["who"] or "arthur" in shots[0]["who"] else ""
+    keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
             (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
     body = {"kind": "ref", "size": "16:9", "seed": seed, "image": b64(refs[0]),
             "prompt": f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}."}

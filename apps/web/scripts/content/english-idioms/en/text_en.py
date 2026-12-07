@@ -40,7 +40,7 @@ INTRO_BODY = CONTENTS + headings(
      "<strong>What does mastering an idiom mean?</strong> For every idiom you reach all four levels: (1) you recognise it when you hear or read it; (2) you can explain it in plain English; (3) you remember its exact form; (4) you use it correctly in sentences of your own. The practice exercises test all four."),
     ("Video của khoá dùng chung một dàn nhân vật: cô bé Rosie, gia đình và những người quanh em. Cảnh mở đầu thường diễn đúng nghĩa đen, chẳng hạn một chiếc bánh quy ngồi xếp hình khi nói về",
      "The course videos share one cast: little Rosie, her family and the people around them. The opening scene often acts out the literal meaning, such as a cookie doing a jigsaw puzzle for"),
-    (". Cảnh buồn cười đó là cái móc giúp bạn nhớ nghĩa thật. Tám gương mặt bạn gặp ngay ở Bài 1:", ". That funny picture is the hook that helps you remember the real meaning. Eight faces you meet in Lesson 1:"),
+    (". Cảnh buồn cười đó là cái móc giúp bạn nhớ nghĩa thật. Mười hai gương mặt bạn gặp trong các phim:", ". That funny picture is the hook that helps you remember the real meaning. Twelve faces you meet in the films:"),
 ] + cells(("7 tuổi", "Age 7"), ("72 tuổi", "Age 72"), ("38 tuổi", "Age 38"), ("40 tuổi", "Age 40"), ("23 tuổi", "Age 23"), ("56 tuổi", "Age 56"), ("52 tuổi", "Age 52"), ("Chó của ông", "Grandpa's dog"),
           ("Cô bé hay hiểu mọi thứ theo nghĩa đen.", "A little girl who tends to take everything literally."),
           ("Ông ngoại của Rosie, mê kể chuyện xưa.", "Rosie's grandfather, who loves telling old stories."),

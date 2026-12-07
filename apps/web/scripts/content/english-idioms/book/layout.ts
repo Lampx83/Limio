@@ -10,7 +10,7 @@ import { smartText, typesetHtml } from "./typeset";
 
 export type Qr = (code: string) => string;
 
-const FACES = ["rosie", "arthur", "claire", "ben", "leo", "harper", "pike", "biscuit"];
+const FACES = ["rosie", "arthur", "claire", "ben", "leo", "pike", "oscar", "alfie", "june", "joe", "biscuit", "marmalade"];
 /**
  * Mỗi thành ngữ một màu chương và một hoạ tiết. Có chuyện nguồn gốc thì trang đứng trước câu chuyện là trang trích dẫn,
  * câu trích chép nguyên văn từ chính câu chuyện.
@@ -277,11 +277,12 @@ function faces(book: Book, from: number) {
 }
 
 export function familyPages(book: Book): Page[] {
-  const lead = book.intro.family.replace(/\s*Eight faces you meet in [^.:]*:?\s*$/, "");
+  const lead = book.intro.family.replace(/\s*(?:Eight|Twelve) faces you meet in [^.:]*:?\s*$/, "");
   const cut = lead.indexOf(". ") + 1;
   return [
     { cls: "family", head: "English Idioms", title: "Meet Rosie’s family", body: `<h2>Meet Rosie’s family</h2><p class="intro-line">${lead.slice(0, cut)}</p>${faces(book, 0)}` },
     { cls: "family", head: "Rosie’s family", body: `<p class="intro-line lower">${lead.slice(cut).trim()}</p>${faces(book, 4)}` },
+    { cls: "family", head: "Rosie’s family", body: `<h2>And the rest of the cast</h2>${faces(book, 8)}` },
   ];
 }
 
