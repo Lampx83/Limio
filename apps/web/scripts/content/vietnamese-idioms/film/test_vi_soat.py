@@ -44,6 +44,15 @@ class ClipPrompt(unittest.TestCase):
         self.assertNotIn('"', p)
         self.assertIn("exactly two arms", p)
 
+    def test_every_prompt_fits_the_genai_limit(self):
+        import vi_film
+        vi_film.b64 = lambda path: path
+        for n in vi_film.FILMS:
+            for i in range(1, 5):
+                for part in "kc":
+                    key = f"v{int(n):02d}-{part}{i}"
+                    self.assertLessEqual(len(vi_film.body_for(key)["prompt"]), vi_film.MAX_PROMPT, key)
+
     def test_negative_has_extra_limbs_and_fits(self):
         import vi_film
         self.assertIn("extra arms", vi_film.NEG)

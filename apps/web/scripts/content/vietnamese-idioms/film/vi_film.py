@@ -29,18 +29,23 @@ KIND, WORKER = "vi-idiom-film", "limio-vi-idiom-film"
 FILMS = json.load(open(os.path.join(HERE, f"phim-book{BOOK}.json")))
 CAST = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "nhan-vat.json")))["nhan_vat"]}
 TOC = json.load(open(os.path.join(ROOT, "toc.json")))
+# Nhãn ngắn trong lời nhắc khung: mặt, tóc, quần áo đã có ở ảnh chân dung tham chiếu; chép đủ look làm lời nhắc 2000–2800 ký tự, genai chỉ nhận 1500 (07/12)
+TAG = {"bong": "side braid, thin lemon-yellow sweater, grey trousers", "bach": "silver hair, moustache, glasses, blue-grey waistcoat, checked scarf",
+       "ut": "undercut hair, navy hoodie, headphones round his neck", "quan": "buzz cut, indigo T-shirt, cream apron",
+       "thao": "low ponytail, round glasses, moss-green jacket", "tam": "permed reddish-brown hair, flower-print cardigan, purple shawl",
+       "tu": "short curly grey hair, padded dark-green jacket, checked scarf", "com": "small fluffy cream-and-tan dog, one floppy ear, pale green bandana"}
 WHO = {"bong": "the teenage girl", "bach": "the old man", "ut": "the young man", "quan": "the father", "thao": "the mother",
        "tam": "the neighbour woman", "tu": "the grandmother", "com": "the dog"}
 # Hà Nội mùa đông lạnh, xám, mưa phùn nhưng không có tuyết (08-trang-phuc-theo-mua-va-su-kien.md); khung đầu thử 07/12 ra tuyết và mái chùa kiểu nước khác
-SETTING = ("a real Vietnamese family home in Hanoi in winter, not Chinese, not Japanese: a simple Vietnamese kitchen with a two-burner tabletop gas stove, "
-           "aluminium pots, an electric rice cooker, a pale tiled wall, low plastic stools and a wooden table; through the window a narrow Hanoi alley "
-           "of tall thin tube houses painted pale yellow and cream with small balconies, green wooden shutters, potted plants and parked motorbikes, "
-           "grey misty winter sky, no snow at all, no pagoda or temple roofs")
+SETTING = ("a real Vietnamese family home in Hanoi in winter: a simple kitchen with a tabletop gas stove, a rice cooker, a tiled wall, plastic stools, "
+           "a wooden table; the window shows a narrow alley of tall thin pale-yellow tube houses with balconies, green shutters and motorbikes; "
+           "grey misty sky, no snow, no pagoda roofs")
 STYLE = ("stylized 3D animated family-film look, soft rounded character design, expressive large eyes, smooth skin shading, "
          "warm cinematic lighting, rich but gentle colours, crisp sharp detail")
 st = json.load(open(ST)) if os.path.exists(ST) else {}
 
 
+MAX_PROMPT = 1500                                   # giới hạn mô tả của genai
 SOAT_STEP, SOAT_TRIES = 10, 3                       # khung/clip có chữ vẽ vào hình hoặc thừa tay chân: đổi hạt giống +10, tối đa 3 lượt rồi để người xem
 
 
@@ -108,13 +113,14 @@ def body_for(key):
     deps = needs(key)                     # chân dung đứng trước, khung cảnh 1 (nếu có) đứng cuối: để khung trước làm ảnh đầu thì máy chép y nguyên
     deps = [d for d in deps if d.startswith("nv_")][:2 if i == 1 else 3] + [d for d in deps if not d.startswith("nv_")]
     refs = [path_of(d) for d in deps]
-    people = ", ".join(f"{WHO[w]} ({look(w)})" for w in c["ai"])
+    people = ", ".join(f"{WHO[w]} ({TAG[w]})" for w in c["ai"])
     keep = ("Keep the same characters, faces, hair, clothes and art style as in the reference pictures, never change their outfits or hairstyles" +
             (", keep the same room as in the last reference picture but show a new moment with a new pose and camera angle" if i == 1 else ", and replace the plain studio backdrop with the new place"))
     body = {"kind": "ref", "size": FRAME_SIZE, "seed": seed_of(key), "image": b64(refs[0]), "quality": "high", "negative_prompt": NEG,
-            "prompt": f"Animated feature film frame, widescreen cinematic composition, strong readable character silhouettes, {STYLE}. {keep}. "
-                      f"New scene, {SETTING}: {c['hinh']}. Exactly {len(c['ai'])} characters: {people}. Everyone has a pleasant natural expression with the mouth closed or softly smiling, never sticking out the tongue. {BODY_OK} No text, no letters, no signs."}
+            "prompt": f"Animated film frame, widescreen, {STYLE}. {keep}. "
+                      f"New scene, {SETTING}: {c['hinh']}. Exactly {len(c['ai'])} characters, each looking exactly like their reference picture, with Vietnamese faces, fair skin: {people}. Mouths closed or softly smiling, never the tongue out. {BODY_OK} No text, no letters, no signs."}
     if refs[1:]: body["images"] = [b64(r) for r in refs[1:]]
+    if len(body["prompt"]) > MAX_PROMPT: raise ValueError(f"lời nhắc {key} dài {len(body['prompt'])} ký tự, genai nhận tối đa {MAX_PROMPT}")
     return body
 
 
