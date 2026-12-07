@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
 from vidgen import call
+from vi_soat import clip_problems
 
 OUT = os.path.expanduser(os.environ.get("FILM_OUT", "~/vi-film/out"))
 ST = os.path.join(OUT, "film.json")
@@ -39,6 +40,13 @@ STYLE = ("stylized 3D animated family-film look, soft rounded character design, 
 st = json.load(open(ST)) if os.path.exists(ST) else {}
 
 
+SOAT_STEP, SOAT_TRIES = 10, 3                       # clip có chữ vẽ vào hình: đổi hạt giống +10, tối đa 3 lượt rồi để người xem
+
+
+def seed_of(key):
+    return st.get(key, {}).get("seed_next", SEED)
+
+
 def save():
     os.makedirs(OUT, exist_ok=True)
     with open(ST + ".tmp", "w") as f: json.dump(st, f, ensure_ascii=False, indent=1)
@@ -46,7 +54,7 @@ def save():
 
 
 MAT = json.load(open(os.path.join(ROOT, "nhan-vat.json")))["mat_viet"]    # nét người Việt (thầy 07/12: khung thử ra giống người Trung Quốc)
-NEG = ("Chinese style, Japanese style, Korean style, pagoda roof, temple roof, snow, snowflakes, pale porcelain skin, western kitchen range, "
+NEG = ("Chinese style, Japanese style, Korean style, pagoda roof, temple roof, snow, snowflakes, yellowish skin, tanned skin, flat nose, western kitchen range, "
        "text, letters, watermark, tongue out, blurry, bokeh")
 
 
@@ -90,8 +98,10 @@ def body_for(key):
         loi = re.sub(r"[!?]+", ".", c["loi"]).strip()
         p = (f"Animated feature film shot, {STYLE}, smooth expressive animation. The shot opens quietly, about two seconds with nobody speaking: {c['hinh']}. "
              f"Natural acting, lips in sync. Only after that pause comes the voice of {WHO[c['noi']]}, {voice}, saying aloud in Vietnamese, just once and exactly, the words: {loi} "
-             f"After that nobody speaks again, and for the last second everyone simply keeps still and smiles. The picture stays pure clean film footage from the first frame to the last.")
-        return {"kind": "clip", "size": CLIP_SIZE, "seconds": 8, "seed": SEED, "image": b64(path_of(needs(key)[0])), "prompt": p}
+             f"After that nobody speaks again, and for the last second everyone simply keeps still and smiles. The picture stays pure clean film footage from the first frame to the last, "
+             f"with no subtitles, no captions and no words or letters drawn on the screen: the line is only heard, never written.")
+        # thầy 07/12: LTX không được vẽ phụ đề (clip English ra phụ đề sai chính tả); genai không nhận đề âm cho clip nên soát sau (vi_soat.py)
+        return {"kind": "clip", "size": CLIP_SIZE, "seconds": 8, "seed": seed_of(key), "image": b64(path_of(needs(key)[0])), "prompt": p}
     deps = needs(key)                     # chân dung đứng trước, khung cảnh 1 (nếu có) đứng cuối: để khung trước làm ảnh đầu thì máy chép y nguyên
     deps = [d for d in deps if d.startswith("nv_")][:2 if i == 1 else 3] + [d for d in deps if not d.startswith("nv_")]
     refs = [path_of(d) for d in deps]
@@ -150,7 +160,7 @@ def enqueue(keys):
     if not new: return
     r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Vietnamese Idioms · {k}", "group": "vi-idiom-film", "group_label": "Vietnamese Idioms: phim",
                                           "media": "video" if k[4:5] == "c" else "image", "params": {"key": k}, "est_seconds": 330 if k[4:5] == "c" else 300,
-                                          "gpu_plan": "share", "dedupe_key": f"vi-idiom-film:v2:{k}:{SEED}"} for k in new]})
+                                          "gpu_plan": "share", "dedupe_key": f"vi-idiom-film:v2:{k}:{seed_of(k)}"} for k in new]})
     for k, j in zip(new, r.get("jobs") or [r.get("job") or r]):
         st[k] = {**st.get(k, {}), "job": (j.get("job") or j)["id"]}
     save(); print("đã xếp", len(new), "việc", flush=True)
@@ -169,8 +179,22 @@ def take(todo):
         call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": f"chờ {dep}"}); print("chờ", dep, "cho", key, flush=True); time.sleep(60); return True
     try:
         p, dt = run(j["id"], key)
-        st[key] = {"job": j["id"], "file": p, "seed": SEED}; save(); print("xong", key, f"{dt:.0f}s", flush=True)
         call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}})
+        seed = seed_of(key)
+        try: bad = clip_problems(p) if key[4:5] == "c" else []
+        except Exception as e:                        # máy soát hỏng: giữ clip, ghi chưa soát để soát lại sau
+            bad = []; st[key] = {"chua_soat": f"{type(e).__name__}: {e}"[:200]}; print("chưa soát được", key, e, flush=True)
+        if bad:                                      # cất bản hỏng (không xoá), xếp lại với hạt giống khác
+            old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
+            os.replace(p, os.path.join(old, f"{key}-s{seed}.mp4"))
+            n = st.get(key, {}).get("soat", 0) + 1
+            st[key] = {"soat": n, "seed_next": seed + SOAT_STEP, "loi_soat": bad,
+                       **({"err": "cần người xem: " + ", ".join(bad)} if n >= SOAT_TRIES else {})}
+            save(); print("soát", key, "hạt", seed, ":", ", ".join(bad), flush=True)
+            if n < SOAT_TRIES: enqueue([key])
+            return True
+        st[key] = {"job": j["id"], "file": p, "seed": seed, **{k: v for k, v in st.get(key, {}).items() if k == "chua_soat"}}
+        save(); print("xong", key, f"{dt:.0f}s", flush=True)
     except Exception as e:
         msg = f"{type(e).__name__}: {e}"[:300]; print("lỗi", key, msg, flush=True)
         n = st.get(key, {}).get("tries", 0) + 1
