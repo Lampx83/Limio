@@ -4,6 +4,7 @@ Thầy Lâm dặn 07/12/2026: Việt Nam có nhiều lễ hội, sự kiện, da
 
 ## Chốt của thầy (07/12/2026): chỉ làm bối cảnh, không nêu tên, không nói ở đâu
 Địa danh, di tích, lễ hội, nghệ thuật chỉ xuất hiện như **bối cảnh trong hình và phim**. **Không viết tên, không nói nó ở đâu, không nêu năm, số liệu hay danh hiệu** trong bài, lời thoại, chú thích, lời quảng bá. Làm vậy vừa dễ làm hơn vừa tránh sai.
+- Ví dụ (thầy 07/12): cảnh ra một vịnh có núi đá vôi nhô trên mặt nước và thuyền buồm thì chỉ vẽ cảnh đó, **không nói đây là Vịnh Hạ Long**; mọi địa danh khác cũng vậy.
 - Hình vẽ minh hoạ gợi không khí (sân cổ có bia đá, chợ trên sông, bàn đờn, chợ hoa), không phải bản sao chính xác; không chữ, không biển hiệu.
 - Bảng «các mục đã tra» và nguồn ở dưới **chỉ để nội bộ**, để biết chi tiết hình ảnh nào đúng với từng nơi; không đưa tên và con số trong đó vào nội dung người học nhìn thấy.
 - Chi tiết hình dạng (kiến trúc, trang phục biểu diễn, ghe thuyền): chưa tra ảnh tham khảo thì **chưa xác minh**; tìm ảnh tham khảo đáng tin trước khi viết lệnh vẽ.
