@@ -27,7 +27,7 @@ Tệp chi tiết hơn: `docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md` 
   - Đề âm (negative prompt) của clip đã có subtitles, text, letters, watermark, nhưng LTX distilled chạy CFG 1.0 nên **đề âm không có tác dụng**; đừng trông vào nó.
   - Soát: tìm phụ đề trên **cả khung hình** (không cắt dải đáy như khuôn video) ở 6 thời điểm trải đều clip (`soat.text_in_clip`); có chữ là lỗi, đổi hạt giống sinh lại. Quét lại clip cũ: `film/quet_chu.py`.
   - Phụ đề chỉ thêm ở **bước ráp** (tệp VTT, hay vẽ chữ lúc ghép khuôn), không bao giờ nằm trong clip gốc.
-  - Quét 07/12: 12/17 clip Full HD sinh sáng 07/12 bằng lời nhắc cũ (câu thoại trong ngoặc kép) có chữ cháy vào hình. Lời nhắc mới có hết chữ hay không: chưa xác minh, phải xem các clip sinh sau 14:20 (giờ VN) 07/12.
+  - Quét 07/12: 12/17 clip Full HD sinh sáng 07/12 bằng lời nhắc cũ (câu thoại trong ngoặc kép) có chữ cháy vào hình. Lời nhắc mới **chưa đủ**: bai601a-c3 sinh 14:57 (giờ VN) 07/12 bằng lời nhắc mới vẫn có «Beattful, Rosic makes perfect.» cháy vào hình. Chặn thật hiện là soát rồi sinh lại; muốn đề âm có tác dụng phải chạy LTX với CFG > 1 (sửa ở Vidgen, chậm gấp đôi), chưa làm.
 - **Mỗi người đúng hai tay, hai chân** (thầy 07/12/2026: bai601a-c3 ông bố «bị 4 tay rồi»). Áp cho khung và clip:
   - Lời nhắc clip nói theo hướng khẳng định «Every person has a normal body with exactly two arms and two hands at all times» (nằm trong `CLEAN`), không ghi chữ «extra limbs» vào lời nhắc dương.
   - Đề âm ảnh (`NEG_TOON`, `NEG` trong `film/options.py`) có extra arms, extra hands, extra fingers, extra limbs, deformed hands, fused fingers, duplicated body parts; chỉ có tác dụng với quality high/medium/max (khung phim dùng high). Clip LTX: đề âm vô tác dụng như trên.

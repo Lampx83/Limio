@@ -11,8 +11,10 @@ soát phụ đề nhìn CẢ khung hình (không cắt dải đáy như khuôn v
 phần thời lượng clip. Phụ đề chỉ thêm ở bước ráp (VTT, vẽ chữ khi ghép).
 Tay thừa (thầy 07/12: bai601a-c3 ông bố «bị 4 tay»): hỏi Qwen «mỗi người bao nhiêu tay» thì máy trả 2 cho mọi người, kể cả clip
 hỏng. Bắt Qwen kê TỪNG bàn tay kèm chủ của nó rồi tự đếm (extra_hands): một chủ quá 2 tay, hay tổng quá 2 × số người, là hỏng.
-Soát ở HANDS_AT (đầu, giữa, cuối clip) và trên khung. Thử 07/12 trên 6 clip: bắt được clip 4 tay ở một thời điểm, 5 clip tốt
-không báo nhầm — mẫu còn nhỏ, máy vẫn có thể lọt tay thừa.
+Soát ở HANDS_AT (đầu, giữa, cuối clip) và trên khung. Thử 07/12 (bản đếm cả nhân vật hoạt hình có tay): bắt được clip 4 tay,
+6 clip tốt không báo nhầm, kể cả clip củ khoai có tay — mẫu còn nhỏ, máy vẫn có thể lọt tay thừa.
+Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3 sinh 07/12 bằng lời nhắc mới vẫn có «Beattful, Rosic makes perfect.»;
+chặn thật vẫn là soát rồi sinh lại.
 Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
 import base64, collections, json, os, subprocess, urllib.request
@@ -62,10 +64,12 @@ ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
             '"signs": <true if there is text on signs, posters, vehicles, books or clothes>}')
+# Đếm cả nhân vật hoạt hình có tay (07/12: củ khoai có tay ở bai601c-c1 không được tính là người nên tổng tay «vượt» 2 × số người, báo nhầm)
 ASK_HANDS = ("Look very carefully at the hands in this animation frame. Answer with JSON only: "
-             '{"hands": [<one entry for EVERY visible human hand, even partly visible, even clasped together (two clasped hands are two entries): '
-             '{"owner": <which person it belongs to, short description>, "where": <where it is, e.g. on piano keys, on chest, at hip>}>], '
-             '"people": <number of human characters>}')
+             '{"hands": [<one entry for EVERY visible hand of any character (humans and cartoon characters with arms), even partly visible, '
+             'even clasped together (two clasped hands are two entries): {"owner": <which character it belongs to, short description>, '
+             '"where": <where it is, e.g. on piano keys, on chest, at hip>}>], '
+             '"people": <number of characters that have arms, humans and cartoon characters alike>}')
 
 
 def extra_hands(seen):
