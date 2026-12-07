@@ -43,8 +43,10 @@ def start(n):
     key = f"v{n:02d}"
     try:
         call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Vietnamese Idioms · phim {key}", "group": "vi-idiom-film", "group_label": "Vietnamese Idioms: phim",
-                                         "media": "video", "params": {"key": key}, "est_seconds": 240, "dedupe_key": f"{KIND}:{key}:{int(time.time())}"}]})
-        j = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]}).get("job")
+                                         "media": "video", "params": {"key": key}, "est_seconds": 240, "gpu_plan": "none", "dedupe_key": f"{KIND}:{key}:{int(time.time())}"}]})
+        c = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]})
+        j = c.get("job")
+        if not j: print("Hàng đợi chưa giao việc phim", key, ":", c.get("reason"), flush=True)   # 07/12: thiếu gpu_plan none thì «turn», phim kẹt ở hàng chờ
         if j and (j.get("params") or {}).get("key") == key: return j["id"]
         if j: call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "nhận nhầm phim, trả lại"})
     except Exception as e: print("không báo được Hàng đợi:", e, flush=True)
