@@ -1,6 +1,6 @@
 """Kiểm bản đã in (chạy trên máy có opencv và pypdf, việc nhẹ):
 
-    python3 check.py <thư mục dựng, đã có print-pages/, qr.json và book.pdf từ render.py>
+    python3 check.py <thư mục dựng, đã có print-pages/, qr.json và book.pdf từ render.py --pdf>
 
 Giải mã thử mọi mã QR trên ảnh trang bản in và so với đường dẫn in cạnh mã, đo khoảng cách giữa các mã cùng trang,
 rồi ghi TrimBox/BleedBox cho nhà in (ra book-print.pdf). Mã nào không đọc được hay nằm sát mã khác thì dừng với mã lỗi.

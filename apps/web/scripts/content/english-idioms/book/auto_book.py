@@ -3,6 +3,9 @@
   python3 auto_book.py            # vòng lặp: mỗi 10 phút xem bài nào đã ráp, có bài mới thì dựng bản sách mới
   python3 auto_book.py once       # một lượt rồi thoát
   python3 auto_book.py install    # cài và bật dịch vụ
+  python3 auto_book.py pdf [N]    # khi có người yêu cầu: in PDF của bản b1-N (mặc định bản mới nhất), giải mã thử QR, ra book-print.pdf
+
+Dựng tự động KHÔNG in PDF (thầy dặn 08/12/2026: PDF chỉ sinh khi được yêu cầu).
 
 Nguồn: ~/idiom-film/build.json (idiom-build ghi bài nào đã ráp) và ~/idiom-templates/out-auto/l<mã>/ (video đã ráp). Với mỗi bài đã ráp, đặt
 bai<mã><a–f>.mp4 và intro<mã>.mp4 vào thư mục phim, ảnh chờ phim-*.jpg vào thư mục ảnh rồi chạy đúng chuỗi dựng đã dùng cho bản 17:
@@ -116,13 +119,34 @@ def build(lessons, number):
     for name in ("check.py", "assemble.py", "try_volume.py"):
         run("cp", os.path.join(book, name), target)
     run("cp", "-R", os.path.join(book, "reader"), target)
-    docker = ["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright", "--shm-size=1g",
-              "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "python3", "vidgen-render:1"]
-    run(*docker, f"b1-{number}/render.py", f"b1-{number}")
+    docker = render_docker()
+    run(*docker, f"b1-{number}/render.py", f"b1-{number}")          # chỉ bản online; PDF in riêng khi được yêu cầu (make_pdf)
     run("python3", os.path.join(target, "assemble.py"), target, films, os.path.join(target, "lat"))
     os.makedirs(os.path.join(target, "thu"), exist_ok=True)
     run(*docker, f"b1-{number}/try_volume.py", f"b1-{number}/lat", f"b1-{number}/thu")
     return os.path.join(target, "lat")
+
+
+def render_docker():
+    return ["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright", "--shm-size=1g",
+            "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "python3", "vidgen-render:1"]
+
+
+def make_pdf(number=None):
+    """In PDF bản b1-<number> (mặc định bản mới nhất), rồi check.py giải mã thử mọi mã QR và ghi book-print.pdf (TrimBox/BleedBox cho nhà in)."""
+    sach = os.path.join(TEMPLATES, "assets", "sach")
+    if number is None:
+        number = max(int(m.group(1)) for n in os.listdir(sach) if (m := re.fullmatch(r"b1-(\d+)", n)))
+    folder = f"b1-{number}"
+    if not os.path.exists(os.path.join(sach, folder, "book.html")):
+        raise RuntimeError(f"không có bản {folder}")
+    run(*render_docker(), f"{folder}/render.py", folder, "--pdf")
+    # check.py cần pypdf và opencv; image vidgen-render không có nên cài tạm trong container dùng một lần
+    run("docker", "run", "--rm", "-e", "HOME=/tmp", "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "sh", "vidgen-render:1", "-c",
+        f"pip install -q --user pypdf opencv-python-headless >/dev/null 2>&1 && python3 {folder}/check.py {folder} && chown -R {os.getuid()}:{os.getgid()} {folder}")
+    out = os.path.join(sach, folder, "book-print.pdf")
+    print("bản in:", out, f"{os.path.getsize(out) / 1e6:.0f} MB", flush=True)
+    return out
 
 
 def needs_build(lessons, sig, last):
@@ -191,6 +215,9 @@ WantedBy=default.target
 def main(argv):
     if argv[:1] == ["install"]:
         return install()
+    if argv[:1] == ["pdf"]:
+        make_pdf(int(argv[1]) if len(argv) > 1 else None)
+        return 0
     last = read(os.path.join(STATE_DIR, "latest.json"))
     while True:
         try:

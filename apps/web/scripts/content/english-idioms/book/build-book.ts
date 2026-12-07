@@ -9,7 +9,7 @@
  *   0. art.py <thư mục tranh> (server, qua hàng đợi Vidgen) rồi art_prep.py <thư mục tranh> <thư mục ảnh> <tranh khoá>.
  *      Tranh riêng chưa có thì tranh đầu trang lấy tranh mực của khoá, trang đầu và trang chuyện dàn kiểu khác.
  *   1. build-book.ts (tệp này)                      → book.html, quiz.json, read.json (bản đọc chữ lớn)
- *   2. render.py <thư mục dựng>   (server có Playwright, image vidgen-render trên 232) → book.pdf, pages/, book.json
+ *   2. render.py <thư mục dựng>   (server có Playwright, image vidgen-render trên 232) → pages/, book.json; thêm --pdf để in book.pdf (chỉ khi được yêu cầu)
  *   3. check.py <thư mục dựng>    (cần opencv, pypdf) → giải mã thử mọi mã QR, ghi book-print.pdf có TrimBox/BleedBox
  *   4. assemble.py <thư mục dựng> <thư mục phim> <thư mục mới> → sách lật tĩnh (index.html + pages, videos…)
  *   5. try_reader.py <sách lật> <thư mục ảnh chụp>  (server có Playwright) → bấm thử trên máy tính và điện thoại
