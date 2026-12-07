@@ -25,6 +25,12 @@
   }
 
   /**
+   * Số dải ghép thành tờ giấy đang lật: dải hẹp thì mỗi nếp gập giữa hai dải nhỏ (khoảng 2°), tờ cong mượt, không gấp khúc.
+   * Máy cảm ứng (điện thoại, máy tính bảng) dùng dải rộng hơn và ít dải hơn cho nhẹ máy.
+   */
+  const stripCount = (pageW, coarse) => clamp(Math.round(pageW / (coarse ? 16 : 11)), 16, coarse ? 30 : 44);
+
+  /**
    * Độ sâu 3D (px). Tờ đang lật nhô về phía người xem nên trông cao hơn cuốn sách, nhiều nhất khi mép ngoài gần mắt
    * nhất (nhô đúng một bề ngang trang): mỗi đầu cao thêm pageH·pageW / 2(p − pageW). Chọn p để phần đó không quá `room`,
    * khoảng trống từ mép trên cuốn sách tới mép trên cửa sổ.
@@ -111,5 +117,5 @@
   /** Sổ câu sai: sai thì ghi một lần, làm đúng thì gạch đi. */
   const tally = (list, id, right) => (right ? list.filter((x) => x !== id) : list.includes(id) ? list : [...list, id]);
 
-  globalThis.FlipCore = { gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
+  globalThis.FlipCore = { gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
 })();
