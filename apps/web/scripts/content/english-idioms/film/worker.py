@@ -313,9 +313,22 @@ def body_for(key, shots):
 PUMP = lambda: None                                                   # serve_keys đặt: bơm hàng ảnh Vidgen trong lúc chờ clip
 
 
+MODELS = {"clip": "LTX-2.5 22B distilled", "ref": "Qwen-Image-Edit-2511", "edit": "Qwen-Image-Edit-2511", "image": "Qwen-Image-2512"}
+
+
+def made_by(path, kind):
+    """Khổ thật của tệp, máy và mô hình đã sinh: kèm khi báo xong để trang Hàng đợi Vidgen hiện đúng (Vidgen 0.173)."""
+    out = {"machine": "232", "model": MODELS.get(kind, kind)}
+    size = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path],
+                          capture_output=True, text=True).stdout.strip().split(",")
+    if len(size) == 2 and all(x.isdigit() for x in size): out.update(width=int(size[0]), height=int(size[1]))
+    return out
+
+
 def run(job, key, shots):
     t0 = time.time()
-    g = genai({"op": "submit", "body": body_for(key, shots)})["view"]
+    body = body_for(key, shots)
+    g = genai({"op": "submit", "body": body})["view"]
     waited, held = None, True
     while g["state"] not in ("xong", "loi"):
         if g["state"] == "chay": waited = None
@@ -331,7 +344,7 @@ def run(job, key, shots):
     p = path_of(key)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p + ".part", "wb").write(data); os.replace(p + ".part", p)
-    return p, time.time() - t0
+    return p, time.time() - t0, made_by(p, body["kind"])
 
 
 def enqueue(keys):
@@ -496,10 +509,10 @@ def take(todo, shots, only):
     if dep:
         call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": f"chờ khung {dep}"}); print("chờ khung", dep, "cho", key, flush=True); time.sleep(60); return True
     try:
-        p, dt = run(j["id"], key, shots)
+        p, dt, made = run(j["id"], key, shots)
         st[key] = {"job": j["id"], "file": p, "seed": seed_of(key)}; save(); print("xong", key, f"{dt:.0f}s", flush=True)
         for attempt in range(5):                                     # tệp đã có; báo xong lỗi mạng thì thử lại, không sinh lại
-            try: call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}}); break
+            try: call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key, **made}}); break
             except OSError as e: print("báo xong lỗi:", e, flush=True); time.sleep(30)
         ship.upload(call, j["id"], p, WORKER)                         # để trang Hàng đợi của vidgen.vn phát được; lỗi chỉ ghi nhật ký
     except Exception as e:
