@@ -5,7 +5,7 @@
     "bong"
    ],
    "noi": "bong",
-   "loi": "Có công mài sắt, có ngày nên kim! Cây đinh nhỏ dần rồi nè!",
+   "loi": "Có công mài sắt, có ngày nên kim! Nhỏ dần rồi nè!",
    "hinh": "kitchen, the girl rubs a long iron nail on a whetstone, a tiny shiny needle next to it, tongue between her lips"
   },
   {
@@ -23,7 +23,7 @@
     "bong"
    ],
    "noi": "quan",
-   "loi": "Bố tập nhào bột cả năm. Có công mài sắt, có ngày nên kim.",
+   "loi": "Bố nhào bột mãi. Có công mài sắt, có ngày nên kim.",
    "hinh": "noodle shop kitchen, the father kneads a big lump of dough, the girl watches proudly"
   },
   {
@@ -95,7 +95,7 @@
     "ut"
    ],
    "noi": "quan",
-   "loi": "Nồi bị hỏng mà chú vẫn cứu được. Cái khó ló cái khôn.",
+   "loi": "Nồi hỏng chú cứu được. Cái khó ló cái khôn.",
    "hinh": "the father shows the young man a pot that now has a clever bamboo handle"
   },
   {
@@ -131,7 +131,7 @@
     "bong"
    ],
    "noi": "thao",
-   "loi": "Con nhìn mẹ gấp một cái áo là gấp được cả tủ. Học một biết mười.",
+   "loi": "Mẹ gấp một áo, con gấp cả tủ. Học một biết mười.",
    "hinh": "the mother folds a jumper and the girl neatly folds a pile of clothes"
   },
   {
@@ -149,16 +149,17 @@
     "ut"
    ],
    "noi": "ut",
-   "loi": "Ăn không ngồi rồi mà sướng thế này, chú cứ nằm võng thôi!",
+   "loi": "Ăn không ngồi rồi sướng thế này, chú nằm võng!",
    "hinh": "the young man lies in a hammock slung across the middle of the busy noodle shop, eyes closed, smiling"
   },
   {
    "ai": [
-    "quan"
+    "quan",
+    "ut"
    ],
    "noi": "quan",
    "loi": "Quán đông khách mà em chỉ nằm đó, chẳng giúp được gì.",
-   "hinh": "the father with a big ladle looks at the young man in the hammock, hands on hips"
+   "hinh": "the father with a big ladle looks at the young man still lying in the hammock, hands on hips"
   },
   {
    "ai": [
@@ -191,11 +192,12 @@
   {
    "ai": [
     "bong",
-    "ut"
+    "ut",
+    "com"
    ],
    "noi": "bong",
    "loi": "Chú ơi, chờ quả rơi xuống mãi thì đâu có ăn được.",
-   "hinh": "the girl tugs the young man's sleeve, pointing up at the tree"
+   "hinh": "the girl tugs the young man's sleeve, pointing up at the tree, the dog lying beside him"
   },
   {
    "ai": [
@@ -203,7 +205,7 @@
     "ut"
    ],
    "noi": "quan",
-   "loi": "Cứ há miệng chờ sung thì chẳng bao giờ no. Phải đi làm đã.",
+   "loi": "Há miệng chờ sung thì chẳng no. Phải đi làm đã.",
    "hinh": "the father hands the young man a broom and points at the street"
   },
   {
@@ -227,11 +229,12 @@
   },
   {
    "ai": [
-    "bach"
+    "bach",
+    "bong"
    ],
    "noi": "bach",
    "loi": "Nhớ ơn người đã giúp mình, đó là biết ơn, cháu ạ.",
-   "hinh": "the old man crouches to the girl's height and speaks gently, pointing at the stream"
+   "hinh": "the old man crouches next to the girl and speaks gently, pointing at the stream"
   },
   {
    "ai": [
@@ -264,11 +267,12 @@
   {
    "ai": [
     "bach",
-    "bong"
+    "bong",
+    "com"
    ],
    "noi": "bach",
-   "loi": "Ai giúp mình xong mà quay lưng đi thì buồn lắm cháu ạ.",
-   "hinh": "the old man and the girl sit on a step, the old man speaking softly"
+   "loi": "Ai giúp xong rồi quay đi thì buồn lắm cháu ạ.",
+   "hinh": "the old man and the girl sit on a step with the dog at their feet, the old man speaking softly"
   },
   {
    "ai": [
@@ -276,7 +280,7 @@
     "bong"
    ],
    "noi": "tam",
-   "loi": "Bác cho Cốm ăn rồi, sao nó quay đi? Ăn cháo đá bát thật.",
+   "loi": "Bác cho ăn rồi nó quay đi. Ăn cháo đá bát thật.",
    "hinh": "the neighbour woman stands in her doorway with an empty bowl and a smile, looking at the dog"
   },
   {
@@ -313,7 +317,7 @@
     "bong"
    ],
    "noi": "quan",
-   "loi": "Quán của ông, giờ bố làm, mai con làm. Tre già măng mọc.",
+   "loi": "Quán ông, bố, rồi con. Tre già măng mọc.",
    "hinh": "the father in his apron points proudly at the shop front and at the girl"
   },
   {
@@ -338,7 +342,8 @@
   {
    "ai": [
     "bach",
-    "quan"
+    "quan",
+    "bong"
    ],
    "noi": "bach",
    "loi": "Con cái giỏi vượt cha mẹ là điều may cho cả nhà.",
@@ -350,7 +355,7 @@
     "thao"
    ],
    "noi": "bach",
-   "loi": "Thằng Quân tuy giỏi, nhưng con bé còn giỏi hơn. Con hơn cha là nhà có phúc.",
+   "loi": "Bố giỏi, con giỏi hơn. Con hơn cha là nhà có phúc.",
    "hinh": "the old man and the mother at the table looking over the girl's neat homework"
   },
   {
@@ -368,7 +373,7 @@
     "bach"
    ],
    "noi": "bach",
-   "loi": "Cha mẹ sinh con, trời sinh tính. Hai quả trứng mà ra hai con khác nhau.",
+   "loi": "Cha mẹ sinh con, trời sinh tính! Hai con khác nhau!",
    "hinh": "two identical white eggs on a kitchen counter, one cracked with a duckling stepping out and one with a chick"
   },
   {
@@ -386,7 +391,7 @@
     "quan"
    ],
    "noi": "thao",
-   "loi": "Con của mình khác hẳn nhau. Cha mẹ sinh con, trời sinh tính.",
+   "loi": "Hai con khác hẳn nhau. Cha mẹ sinh con, trời sinh tính.",
    "hinh": "the mother and father watching their children from the doorway, smiling"
   },
   {
@@ -421,7 +426,7 @@
     "quan"
    ],
    "noi": "quan",
-   "loi": "Ông nấu nước dùng ngon hơn bố nhiều. Gừng càng già càng cay.",
+   "loi": "Ông nấu ngon hơn bố. Gừng càng già càng cay.",
    "hinh": "the father tastes a spoonful of broth and gives a thumbs up toward the old man"
   },
   {
@@ -441,16 +446,17 @@
     "tam"
    ],
    "noi": "bong",
-   "loi": "Bán anh em xa, mua láng giềng gần! Bác Tám ơi, bác ơi!",
+   "loi": "Bán anh em xa, mua láng giềng gần! Bác Tám ơi!",
    "hinh": "in a narrow alley the girl happily waves up at the neighbour leaning out of her window, carrying a basket of fruit"
   },
   {
    "ai": [
-    "tam"
+    "tam",
+    "bong"
    ],
    "noi": "tam",
    "loi": "Có gì cứ gọi bác sang giúp ngay, hàng xóm mà.",
-   "hinh": "the neighbour woman at her window waves back with a warm smile"
+   "hinh": "the neighbour woman at her window waves back with a warm smile, the girl waving up from the alley with her fruit basket"
   },
   {
    "ai": [
@@ -458,7 +464,7 @@
     "tam"
    ],
    "noi": "thao",
-   "loi": "Họ hàng ở xa, may nhờ bác Tám. Bán anh em xa, mua láng giềng gần.",
+   "loi": "Có bác Tám giúp. Bán anh em xa, mua láng giềng gần.",
    "hinh": "the mother and the neighbour at the doorway, the mother holding a thank-you basket"
   },
   {
@@ -494,7 +500,7 @@
     "bong"
    ],
    "noi": "bach",
-   "loi": "Nói chuyện riêng thì nhỏ tiếng thôi cháu ạ. Tai vách mạch rừng.",
+   "loi": "Nói nhỏ thôi cháu. Tai vách mạch rừng.",
    "hinh": "the old man puts a finger to his lips with a smile, in the narrow alley"
   },
   {
@@ -530,7 +536,7 @@
     "bong"
    ],
    "noi": "thao",
-   "loi": "Nhà mình có dư thì chia cho bác bên cạnh. Lá lành đùm lá rách.",
+   "loi": "Nhà dư thì chia bác bên cạnh. Lá lành đùm lá rách.",
    "hinh": "the mother hands the girl a box of rice to take to the neighbour"
   },
   {
@@ -550,17 +556,18 @@
     "ut"
    ],
    "noi": "bong",
-   "loi": "Nước đổ đầu vịt! Chú ngủ say quá, con rót nước chú cũng không dậy!",
+   "loi": "Nước đổ đầu vịt! Chú ngủ say, rót nước cũng không dậy!",
    "hinh": "the girl pours water from a jug on a yellow toy duck, water running off its back, behind her the young man asleep on a sofa"
   },
   {
    "ai": [
     "bach",
-    "ut"
+    "ut",
+    "bong"
    ],
    "noi": "bach",
    "loi": "Khuyên cậu mãi mà cậu chẳng nghe lời nào cả.",
-   "hinh": "the old man stands over the young man on the sofa, shaking his head kindly"
+   "hinh": "the old man stands over the young man on the sofa, shaking his head kindly, the girl beside him holding the empty jug"
   },
   {
    "ai": [
@@ -568,7 +575,7 @@
     "ut"
    ],
    "noi": "quan",
-   "loi": "Anh nói đã chín lần rồi, chẳng khác gì nước đổ đầu vịt.",
+   "loi": "Anh nói chín lần, chẳng khác nước đổ đầu vịt.",
    "hinh": "the father holds up nine fingers at the young man who lies half asleep"
   },
   {
@@ -629,7 +636,9 @@
   {
    "ai": [
     "bach",
-    "bong"
+    "bong",
+    "thao",
+    "ut"
    ],
    "noi": "bach",
    "loi": "Biết nhường nhịn thì tránh được nhiều chuyện rắc rối, cháu ạ.",
@@ -641,7 +650,7 @@
     "tam"
    ],
    "noi": "quan",
-   "loi": "Bác Tám nhường tôi, tôi nhường bác. Một điều nhịn, chín điều lành.",
+   "loi": "Nhường nhau đi. Một điều nhịn, chín điều lành.",
    "hinh": "the father and the neighbour at a narrow doorway, both bowing politely"
   },
   {
@@ -667,11 +676,12 @@
   {
    "ai": [
     "quan",
-    "bong"
+    "bong",
+    "com"
    ],
    "noi": "quan",
    "loi": "Phở ngon thì khách tự tìm đến, không cần quảng cáo.",
-   "hinh": "the father stirs a big pot behind the counter, the girl watching customers arrive"
+   "hinh": "the father stirs a big pot behind the counter, the girl watching customers arrive, the dog sitting by her feet"
   },
   {
    "ai": [
@@ -679,7 +689,7 @@
     "quan"
    ],
    "noi": "bach",
-   "loi": "Nồi nước dùng của con đã thơm ngõ rồi. Hữu xạ tự nhiên hương.",
+   "loi": "Nước dùng con thơm ngõ rồi. Hữu xạ tự nhiên hương.",
    "hinh": "the old man steps into the doorway, taking in the steam with a smile"
   },
   {
@@ -715,7 +725,7 @@
     "thao"
    ],
    "noi": "quan",
-   "loi": "Mua nồi rẻ về bị cháy đáy. Đúng là tiền nào của nấy.",
+   "loi": "Nồi rẻ cháy đáy. Đúng là tiền nào của nấy.",
    "hinh": "the father holds up a blackened thin pot, rueful, the mother smiling"
   },
   {
@@ -733,7 +743,7 @@
     "ut"
    ],
    "noi": "ut",
-   "loi": "Một nghề cho chín còn hơn chín nghề! Chú thử cả chín nghề rồi!",
+   "loi": "Một nghề cho chín còn hơn chín nghề! Chú thử rồi!",
    "hinh": "the young man in a cluttered hallway wears nine hats stacked on his head and holds nine pairs of shoes, wobbling"
   },
   {
@@ -751,7 +761,7 @@
     "ut"
    ],
    "noi": "quan",
-   "loi": "Anh nấu phở bao năm mới ngon. Một nghề cho chín còn hơn chín nghề.",
+   "loi": "Nấu lâu mới ngon. Một nghề cho chín còn hơn chín nghề.",
    "hinh": "the father tastes his broth, proud, the young man listening"
   },
   {
@@ -787,7 +797,7 @@
     "bong"
    ],
    "noi": "thao",
-   "loi": "Mua đồ chơi mới rồi con lại muốn cái khác. Đứng núi này trông núi nọ.",
+   "loi": "Có đồ mới lại muốn nữa. Đứng núi này trông núi nọ.",
    "hinh": "the mother and the girl in a room full of toys, the girl looking out of the window"
   },
   {
@@ -795,7 +805,7 @@
     "bong"
    ],
    "noi": "bong",
-   "loi": "Con thích đồ chơi này! Con chơi hết rồi mới xin cái mới!",
+   "loi": "Con thích đồ này! Chơi hết rồi mới xin!",
    "hinh": "the girl hugs her favourite doll, smiling"
   }
  ],
@@ -823,7 +833,7 @@
     "bong"
    ],
    "noi": "quan",
-   "loi": "Cái bàn cũ này đã mười năm vẫn vững. Tốt gỗ hơn tốt nước sơn.",
+   "loi": "Bàn cũ mười năm vẫn vững. Tốt gỗ hơn tốt nước sơn.",
    "hinh": "the father taps the old wooden table of the noodle shop, proud"
   },
   {
@@ -859,7 +869,7 @@
     "quan"
    ],
    "noi": "thao",
-   "loi": "Tháng này tiêu nhiều quá, đúng là bóc ngắn cắn dài rồi anh.",
+   "loi": "Tháng này tiêu nhiều quá, bóc ngắn cắn dài rồi anh.",
    "hinh": "the mother with a pocket calculator and notebook at the kitchen table, the father listening"
   },
   {
@@ -877,7 +887,7 @@
     "tu"
    ],
    "noi": "tu",
-   "loi": "Nhập gia tùy tục! Vào nhà ông bà thì má bỏ nón lá nè!",
+   "loi": "Nhập gia tùy tục! Vào nhà ông bà, má bỏ nón nè!",
    "hinh": "at a house doorway the grandmother steps over the threshold and takes off her conical hat to hold against her chest"
   },
   {
@@ -886,7 +896,7 @@
     "tu"
    ],
    "noi": "bach",
-   "loi": "Bà cứ tự nhiên như nhà mình, nếp nào hay ta cùng theo.",
+   "loi": "Bà cứ tự nhiên như nhà mình. Nếp hay ta theo.",
    "hinh": "the old man welcomes the grandmother at the door, smiling"
   },
   {
@@ -895,7 +905,7 @@
     "tu"
    ],
    "noi": "thao",
-   "loi": "Má ơi, nhà bên này ăn Tết có nếp riêng. Nhập gia tùy tục má nhé.",
+   "loi": "Nhà bên này có nếp riêng. Nhập gia tùy tục nhé.",
    "hinh": "the mother and the grandmother at the stairs inside the house, the mother with a gentle hand on her arm"
   },
   {
@@ -914,7 +924,7 @@
     "bong"
    ],
    "noi": "bong",
-   "loi": "Ở bầu thì tròn, ở ống thì dài! Cá bống đổi hình theo chỗ ở!",
+   "loi": "Ở bầu thì tròn, ở ống thì dài! Cá bống đổi hình!",
    "hinh": "two glass containers side by side, a round bowl with a small goby fish and a long bamboo tube with the fish stretched long, the girl looks at both"
   },
   {
@@ -932,7 +942,7 @@
     "thao"
    ],
    "noi": "tu",
-   "loi": "Con ra Hà Nội mười năm, nói cũng giống người ở đây. Ở bầu thì tròn, ở ống thì dài.",
+   "loi": "Ở lâu thành quen. Ở bầu thì tròn, ở ống thì dài.",
    "hinh": "the grandmother laughs warmly at her daughter in the kitchen"
   },
   {
@@ -950,7 +960,7 @@
     "tu"
    ],
    "noi": "tu",
-   "loi": "Đi một ngày đàng, học một sàng khôn! Má đem bánh tét lên đây!",
+   "loi": "Đi một ngày đàng, học một sàng khôn! Bánh tét nè!",
    "hinh": "on a railway platform in winter the grandmother carries a large round woven winnowing tray heaped with rice cakes wrapped in banana leaf"
   },
   {
@@ -959,7 +969,7 @@
     "tu"
    ],
    "noi": "bong",
-   "loi": "Bà ơi, đàng là đường, sàng là cái rá lớn phải không ạ?",
+   "loi": "Bà ơi, đàng là đường, sàng là cái rá ạ?",
    "hinh": "the girl looks up at the grandmother carrying the heaped tray, curious"
   },
   {
@@ -968,7 +978,7 @@
     "tu"
    ],
    "noi": "bach",
-   "loi": "Bà đi xa thì thấy nhiều, học được nhiều. Đi một ngày đàng, học một sàng khôn.",
+   "loi": "Đúng đó cháu! Đi một ngày đàng, học một sàng khôn.",
    "hinh": "the old man and the grandmother at the train station, the old man taking her bag"
   },
   {
@@ -993,10 +1003,11 @@
   {
    "ai": [
     "bach",
-    "bong"
+    "bong",
+    "tu"
    ],
    "noi": "bach",
-   "loi": "Nhìn tận mắt thì hiểu rõ hơn nghe kể nhiều lần, cháu ạ.",
+   "loi": "Nhìn tận mắt hiểu hơn nghe kể, cháu ạ.",
    "hinh": "the old man and the girl at the gate, the old man pointing at the grandmother"
   },
   {
@@ -1005,7 +1016,7 @@
     "tu"
    ],
    "noi": "tam",
-   "loi": "Nghe kể Cần Thơ mãi, nay thấy bà là hiểu. Trăm nghe không bằng một thấy.",
+   "loi": "Nghe kể mãi, nay thấy bà. Trăm nghe không bằng một thấy.",
    "hinh": "the neighbour woman meets the grandmother and holds both her hands, smiling"
   },
   {
@@ -1041,7 +1052,7 @@
     "ut"
    ],
    "noi": "bach",
-   "loi": "Cậu chưa ra khỏi ngõ mà dám chê nơi khác. Ếch ngồi đáy giếng đấy.",
+   "loi": "Chưa ra khỏi ngõ mà chê nơi khác. Ếch ngồi đáy giếng.",
    "hinh": "the old man at the front door gently teasing the young man who holds a phone"
   },
   {
@@ -1059,7 +1070,7 @@
     "bong"
    ],
    "noi": "bong",
-   "loi": "Gần mực thì đen, gần đèn thì rạng! Má con sáng một bên!",
+   "loi": "Gần mực thì đen, gần đèn thì rạng! Má sáng nè!",
    "hinh": "the girl stands between a black inkwell with a feather pen on her left and a glowing table lamp on her right, left cheek smudged with ink and right cheek lit warmly"
   },
   {
@@ -1068,7 +1079,7 @@
     "bong"
    ],
    "noi": "bach",
-   "loi": "Bạn bè và nơi mình ở ảnh hưởng đến mình đấy, cháu ạ.",
+   "loi": "Bạn bè ảnh hưởng đến mình, cháu ạ.",
    "hinh": "the old man crouches to the girl's height, speaking gently"
   },
   {
@@ -1077,7 +1088,7 @@
     "bong"
    ],
    "noi": "thao",
-   "loi": "Con chơi với bạn chăm học thì cũng chăm hơn. Gần mực thì đen, gần đèn thì rạng.",
+   "loi": "Bạn chăm, con chăm. Gần mực thì đen, gần đèn thì rạng.",
    "hinh": "the mother looks proudly at the girl's neat notebook"
   },
   {
