@@ -98,6 +98,17 @@ class ClipPrompt(unittest.TestCase):
         self.assertNotIn("close-up", vi_film.body_for("v02-k1")["prompt"])
         self.assertNotIn("close-up", vi_film.body_for("v17-k4")["prompt"])       # «cả bàn cười»: không cận một người
 
+    def test_unnamed_extra_person_in_the_script_is_allowed(self):
+        # 08/12: v20-k4 «the stall seller smiles», v23-k1 «a small boy sits…»: người không tên trong kịch bản là đúng, không phải thừa
+        import vi_film
+        vi_film.b64 = lambda path: path
+        p = vi_film.body_for("v20-k4")["prompt"]
+        self.assertNotIn("nobody else", p)
+        self.assertNotIn("close-up", p)
+        self.assertNotIn("kitchen", p)                     # quầy hàng ở chợ, không phải trong bếp
+        self.assertIsNone(vi_film.expect_of("v20-k4")[0])
+        self.assertIsNone(vi_film.expect_of("v23-k1")[0])
+
     def test_crowd_scene_is_not_counted_nor_emptied(self):
         import vi_film
         vi_film.b64 = lambda path: path

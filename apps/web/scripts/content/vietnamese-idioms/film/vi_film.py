@@ -44,7 +44,8 @@ SETTING = ("a real Vietnamese family home in Hanoi in winter: a simple kitchen w
 # 08/12: cảnh ngoài ngõ (v13, v14…) bị ép vào bếp nên máy vẽ người trong bếp rồi vẽ thêm lần nữa ngoài cửa sổ
 SETTING_OUT = ("a narrow alley in Hanoi in winter between tall thin pale-yellow tube houses with balconies, green shutters, open doorways "
                "and parked motorbikes; grey misty sky, no snow, no pagoda roofs")
-OUTDOOR = re.compile(r"\b(alley|street|market|garden|moonlit|gate|tree|doorway)\b")
+OUTDOOR = re.compile(r"\b(alley|street|market|stall|garden|moonlit|gate|tree|doorway)\b")
+EXTRA = re.compile(r"\b(seller|vendor|customer|boy|child|children|stranger|guest|someone)\b")   # 08/12: người không tên có trong kịch bản (v20-k4, v23-k1)
 CROWD = re.compile(r"\b(everyone|whole table|family and neighbours|crowd|busy)\b")     # cảnh cố ý có thêm người: không đếm, không dặn «nobody else»
 LYING = re.compile(r"\b(lies|lying|asleep|sleeping|hammock|sofa)\b")
 STYLE = ("stylized 3D animated family-film look, soft rounded character design, expressive large eyes, smooth skin shading, "
@@ -76,17 +77,17 @@ CLONES = ", twins, clone, duplicate person, the same person twice"              
 
 def neg_for(key):
     """Đề âm cho khung (chỉ có tác dụng từ quality medium): thêm chặn nhân bản người; cảnh không đông thì chặn cả người lạ."""
-    crowd = CROWD.search(shot(key)[2]["hinh"])
+    h = shot(key)[2]["hinh"]; crowd = CROWD.search(h) or EXTRA.search(h)
     return NEG + CLONES + ("" if crowd else ", extra people, bystanders")
 
 
 def once_line(c):
     """Mỗi nhân vật chỉ một lần; cảnh không đông thì không ai khác; người nằm/ngủ vẽ một lần ở dáng nằm (không thêm bản đứng theo ảnh mẫu)."""
     s = "Each of them appears only once in the picture"
-    if not CROWD.search(c["hinh"]): s += ", and nobody else is in it, not even outside the window"
+    if not CROWD.search(c["hinh"]) and not EXTRA.search(c["hinh"]): s += ", and nobody else is in it, not even outside the window"
     s += "."
     if LYING.search(c["hinh"]): s += " Anyone asleep is drawn once, lying down, not also standing."
-    if len(c["ai"]) == 1 and not CROWD.search(c["hinh"]):           # 08/12: cảnh một người ra 2–3 bản sao cả ở medium; khung cận không còn chỗ
+    if len(c["ai"]) == 1 and not CROWD.search(c["hinh"]) and not EXTRA.search(c["hinh"]):           # 08/12: cảnh một người ra 2–3 bản sao cả ở medium; khung cận không còn chỗ
         s += f" Medium close-up of one single {WHO[c['ai'][0]].removeprefix('the ')}, filling most of the frame."
     return s
 
@@ -119,7 +120,7 @@ def expect_of(key):
     """(số người, số chó) phải thấy trong khung theo kịch bản; None cho clip và chân dung."""
     if key.startswith("cast-") or key[4:5] != "k": return None
     c = shot(key)[2]; ai = c["ai"]
-    people = None if CROWD.search(c["hinh"]) else sum(w != "com" for w in ai)       # cảnh đông: chỉ bắt vẽ trùng, không đếm người
+    people = None if CROWD.search(c["hinh"]) or EXTRA.search(c["hinh"]) else sum(w != "com" for w in ai)       # cảnh đông: chỉ bắt vẽ trùng, không đếm người
     return people, int("com" in ai)
 
 
