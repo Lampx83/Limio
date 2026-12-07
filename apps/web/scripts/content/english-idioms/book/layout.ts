@@ -73,6 +73,8 @@ export function markIdiom(sentence: string, name: string): string {
   return sentence.replace(tight.test(sentence) ? new RegExp(tight.source, "gi") : pattern("(?:\\s+[\\w']+){0,4}?"), "<mark>$&</mark>");
 }
 
+/** Dấu AR: chữ «AR» trong bốn góc khung quét (thầy chọn 07/12/2026: nhìn là biết có AR, không phải đoán icon). Dùng ở góc tranh và trang giới thiệu AR. */
+export const AR_MARK = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><text x="12" y="15.6" text-anchor="middle" fill="currentColor" stroke="none" font-size="10" font-weight="700" letter-spacing="0.3">AR</text></svg>`;
 const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>`;
 const OPEN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-2.600V9.400L6.800 19 5 17.200 14.600 7.600H8z"/></svg>`;
 
@@ -157,7 +159,22 @@ export type Page = {
   /** Khung hoa văn; bìa lót, trang tranh phim thì không. */
   frame?: false;
   accent?: string;
+  /** Màu của Lesson (toneOf): đè --accent, --teal, --deep cho mọi trang của Lesson đó, kể cả trang mở bài. */
+  tone?: string;
 };
+
+/**
+ * Mỗi Lesson một màu (thầy dặn 07/12/2026: trang mở bài màu nào thì cả Lesson dùng màu đó cho dễ phân biệt).
+ * Năm sắc đậm khác hẳn nhau, chữ kem và viền vàng đọc rõ trên nền; Lesson thứ sáu trở đi quay vòng.
+ */
+export const LESSON_TONES = ["#a04a1c", "#284c80", "#9a3d6a", "#2f6a3f", "#5a3d85"] as const;
+export const toneOf = (lessonNumber: number) => LESSON_TONES[(lessonNumber - 1) % LESSON_TONES.length]!;
+const toneStyle = (page: Page) =>
+  page.tone
+    ? ` style="--accent:${page.tone};--teal:${page.tone};--deep:color-mix(in srgb, ${page.tone} 72%, #000)"`
+    : page.accent
+      ? ` style="--accent:${page.accent}"`
+      : "";
 
 /** Chỗ trỏ tới số trang: điền sau khi đã biết thứ tự trang. */
 export const pageOf = (mark: string) => `⟨p:${mark}⟩`;
@@ -353,7 +370,7 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
   const { accent, motif } = chapterOf(idiom.name, n);
   const small = (book.number - 1) * 6 + n;
   const crest = `<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p></div>`;
-  const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></span>` : "";
+  const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture">${AR_MARK}</span>` : "";
   const filmed = `<figure class="still mid" data-video="${film}" data-onpage><img src="${book.ar ? pictureOf(book, n + 1) : `assets/phim-${film}.jpg`}" alt="">${CORNERS}<figcaption>Watch the story</figcaption>${seal}</figure>
         <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p>${view360(idiom.name, qr)}</div>`;
   // chưa có phim: tranh của cụm đứng trong khung, mã QR đưa tới đúng mục để nghe và luyện
@@ -586,12 +603,13 @@ export function readerData(book: Book) {
       ...book.lesson.idioms.map((i, n) => [filmOf(book, n), i.name]),
     ]),
     quizLink: `https://limio.vn/q/${linkOf(book, "q")}`,
+    lessonLink: `https://limio.vn/q/${linkOf(book)}`,
     idioms: book.lesson.idioms.map((i) => ({ name: i.name, meaning: i.definition })),
     guess: book.lesson.guess.choices,
     quiz: book.quiz,
   };
   // cùng một kiểu dấu câu với trang in; đáp án người học phải gõ và đường dẫn thì giữ nguyên
-  const asTyped = new Set(["answer", "quizLink"]);
+  const asTyped = new Set(["answer", "quizLink", "lessonLink"]);
   return JSON.parse(JSON.stringify(data, (key, value) => (typeof value === "string" && !asTyped.has(key) ? smartText(value) : value))) as typeof data;
 }
 
@@ -612,8 +630,7 @@ export function readingOf(pages: Page[]): string[] {
       .replace(/<(div|span) class="qr-code">(?:<span class="qr-play"><b>\w+<\/b><\/span>)?<\/\1>|<span class="qr-url">[^<]*<\/span>/g, "")
       .replace(/(<div class="ruled" data-write="[^"]+">)(?:<i><\/i>)+/g, "$1")
       .replace(/<div class="answers">([\s\S]*?)<\/div>/, '<details class="answers"><summary>Show the answers</summary>$1</details>');
-    const accent = page.accent ? ` style="--accent:${page.accent}"` : "";
-    return typesetHtml(`<article class="${page.cls ?? ""}"${accent}>${content}</article>`);
+    return typesetHtml(`<article class="${page.cls ?? ""}"${toneStyle(page)}>${content}</article>`);
   });
 }
 
@@ -633,7 +650,7 @@ export function renderPages(pages: Page[], title: string, opts: PagesOptions = {
     // trang chẵn mang tên sách, trang lẻ mang tên phần
     const head = page.head ? `<header class="runhead">${side === "left" ? bookName : page.head}</header>` : "";
     const folio = page.folio === false ? "" : `<footer class="folio">${n}</footer>`;
-    const attrs = `${page.title ? ` data-title="${page.title}"` : ""}${page.accent ? ` style="--accent:${page.accent}"` : ""}`;
+    const attrs = `${page.title ? ` data-title="${page.title}"` : ""}${toneStyle(page)}`;
     return `<section class="page ${side} ${page.cls ?? ""}" data-page="${n}"${attrs}>${page.art ?? ""}${border}${head}${page.body ? `<div class="body">${page.body}</div>` : ""}${folio}</section>`;
   });
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title>

@@ -31,6 +31,22 @@ export interface IdiomsCopy {
   insideTitle: string;
   insideSub: string;
   inside: Array<{ t: string; d: string }>;
+  /** Chữ của các demo trong mục «Trong một Book có gì»: phim, câu nghe, chat mẫu, quiz đều lấy từ bài easier said than done (602a). */
+  demo: {
+    pictureCap: string;
+    filmCap: string;
+    scenes: string;
+    listen: string;
+    sayIt: string;
+    chat: Array<{ me?: boolean; text: string }>;
+    chatNote: string;
+    quizQ: string;
+    quizRight: string;
+    quizWrong: string;
+    reviewDays: string;
+    arCap: string;
+    arSteps: string[];
+  };
   booksTitle: string;
   booksSub: string;
   bookOpen: string;
@@ -83,6 +99,25 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       { t: "Quizzes and review", d: "Check what you know, then come back on days 1, 3, 7, 14 and 30." },
       { t: "Pages that come alive", d: "Point your phone at the printed page and the picture plays its film." },
     ],
+    demo: {
+      pictureCap: "A real page from Book 1",
+      filmCap: "Farmer Joe and the pumpkin, 35 seconds",
+      scenes: "Four scenes, one idiom",
+      listen: "Listen",
+      sayIt: "Now say it out loud",
+      chat: [
+        { text: "Tell me something that is easier said than done for you!" },
+        { me: true, text: "Get up at six is easy said than done." },
+        { text: "Nice try! We say: “Getting up at six is easier said than done.” Can you say it again?" },
+      ],
+      chatNote: "Rosie fixes one small thing at a time.",
+      quizQ: "“I’ll just stop eating biscuits.” “Hmm, that’s …”",
+      quizRight: "Yes! It sounds easy, but it is hard to do.",
+      quizWrong: "Not quite. Try another one.",
+      reviewDays: "Review on day",
+      arCap: "Hold your phone over a picture with the AR seal and it plays its film.",
+      arSteps: ["Scan the code at the front of the book", "Allow the camera", "Point at a picture with the AR seal"],
+    },
     booksTitle: "The Books",
     booksSub: "Start with Book 1. The next Books are on the way.",
     bookOpen: "Open now",
@@ -154,6 +189,25 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       { t: "Kiểm tra và ôn tập", d: "Kiểm tra điều đã biết, rồi quay lại vào ngày 1, 3, 7, 14 và 30." },
       { t: "Trang sách biết chuyển động", d: "Đưa điện thoại lên trang in, bức tranh sẽ chiếu phim của nó." },
     ],
+    demo: {
+      pictureCap: "Một trang thật trong Book 1",
+      filmCap: "Bác nông dân Joe và quả bí ngô, 35 giây",
+      scenes: "Bốn cảnh, một thành ngữ",
+      listen: "Nghe",
+      sayIt: "Giờ bạn nói to lên",
+      chat: [
+        { text: "Tell me something that is easier said than done for you!" },
+        { me: true, text: "Get up at six is easy said than done." },
+        { text: "Nice try! We say: “Getting up at six is easier said than done.” Can you say it again?" },
+      ],
+      chatNote: "Rosie sửa từng lỗi nhỏ một, nhẹ nhàng.",
+      quizQ: "“I’ll just stop eating biscuits.” “Hmm, that’s …”",
+      quizRight: "Đúng rồi! Nghe thì dễ, làm mới khó.",
+      quizWrong: "Chưa đúng. Thử đáp án khác nhé.",
+      reviewDays: "Ôn lại vào ngày",
+      arCap: "Đưa điện thoại lên tranh có dấu AR, tranh sẽ chiếu phim của nó.",
+      arSteps: ["Quét mã ở đầu sách", "Cho phép dùng camera", "Hướng vào tranh có dấu AR"],
+    },
     booksTitle: "Các Book",
     booksSub: "Bắt đầu với Book 1. Các Book tiếp theo đang được làm.",
     bookOpen: "Mở học ngay",

@@ -6,7 +6,7 @@ import type { Book, Volume } from "./content";
 import type { Has, Page, Qr } from "./layout";
 import {
   box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, heardPage, idiomPages, judgementsPage, numbered,
-  openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
+  AR_MARK, toneOf, openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
   situationsPage, sourceCell, spot, studyPage, usingPage, wallpaper, whoPage,
 } from "./layout";
 
@@ -24,9 +24,16 @@ export { coverWall } from "../../../../src/lib/idiomsCover";
 import { coverWall } from "../../../../src/lib/idiomsCover";
 
 /** Bìa: vải màu theo Book, nền icon mờ, nhãn giấy kem có tranh và tên, khung mã QR có nền ở chân bìa. */
+/** Tác giả của bộ sách (thầy dặn 07/12/2026), ghi ở bìa, trang tên sách và trang bản quyền. */
+export const AUTHOR = "Pham Xuan Lam";
+/** Những người góp sức cho cuốn sách, ghi ở trang bản quyền (thầy dặn 07/12/2026; sau này thêm 3–4 người nữa thì thêm vào đây). */
+export const THANKS = ["Nguyen Thi Huyen"];
+const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+
 function cover(volume: Volume, qr: Qr): Page {
   // Book 1 có tranh vẽ riêng; Book khác tạm lấy tranh thành ngữ đầu của bài giữa cho đến khi có tranh vẽ riêng
   const own = volume.number === 1;
+  // Một khung nhãn duy nhất, mã QR nằm trong khung ngay dưới tên Book (thầy dặn 07/12/2026)
   const hero = own ? "assets/art-frontis.webp" : pictureOf(volume.lessons[2]!, 1);
   return {
     cls: `cloth cloth${((volume.number - 1) % COVER_CLOTHS) + 1}`,
@@ -34,8 +41,8 @@ function cover(volume: Volume, qr: Qr): Page {
     frame: false,
     art: `${coverWall(volume)}
       <div class="cover-label"><img class="plate${own ? "" : " wide"}" src="${hero}" alt="">
-        <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p></div></div>
-      ${qrBlock(qr, "ei", "Watch, listen, practise", "Films, audio and quizzes, free online.", "", "cover-qr")}`,
+        <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p><p class="cover-author">${AUTHOR}</p></div>
+        ${qrBlock(qr, "ei", "Watch, listen, practise", "Films, audio and quizzes online.", "", "cover-qr")}</div>`,
   };
 }
 
@@ -45,7 +52,7 @@ function titlePage(volume: Volume): Page {
     folio: false,
     body: `<h1>English Idioms</h1><p class="sub">Learn them with Rosie’s family</p>${fleuron("sprig")}
       ${headpiece("art-openbook.webp", "grand")}
-      <p class="what">${bookName(volume)}: ${esc(volume.name)}</p><p class="who">Limio</p>`,
+      <p class="what">${bookName(volume)}: ${esc(volume.name)}</p><p class="who">${AUTHOR}</p><p class="house">Limio</p>`,
   };
 }
 
@@ -54,18 +61,19 @@ function imprintPage(volume: Volume): Page {
     cls: "imprint",
     folio: false,
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
-      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>December 2026.<br>Published by Limio, limio.vn.</p>
-      <p>Where to read more about each idiom, and where the stories come from: from page ${pageOf("sources")}.</p>
-      <p>Pictures, films and audio made with Vidgen, vidgen.vn.</p>
+      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>Written by ${AUTHOR}.<br>December 2026.<br>Published by Limio, limio.vn.</p>
+      <p>More about each idiom, and where the stories come from, starts on page ${pageOf("sources")}.</p>
+      ${THANKS.length ? `<p class="thanks"><em>With thanks</em> to ${listed(THANKS)}, who helped make this book.</p>` : ""}
+      <p class="made-with">Made with the help of AI tools. Pictures, films and voices: Vidgen, vidgen.vn, running the Qwen-Image, Qwen-Image-Edit and LTX-2.5 models. Drafting the text: Qwen and Claude.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
   };
 }
 
 function contentsPage(volume: Volume): Page {
-  const entry = (label: string, mark = label, cls = "") => `<li class="${cls}"><span>${esc(label)}</span><i></i><b>${pageOf(mark)}</b></li>`;
+  const entry = (label: string, mark = label, cls = "", tone = "") => `<li class="${cls}"${tone ? ` style="--teal:${tone}"` : ""}><span>${esc(label)}</span><i></i><b>${pageOf(mark)}</b></li>`;
   const entries = [
     ...["Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well", "Your review plan"].map((t) => entry(t)),
-    ...volume.lessons.map((l) => entry(`Lesson ${l.number}: ${l.topic}`, `lesson-${l.number}`, "lesson")),
+    ...volume.lessons.map((l) => entry(`Lesson ${l.number}: ${l.topic}`, `lesson-${l.number}`, "lesson", toneOf(l.number))),
     ...["Thirty pictures", "Where to read more"].map((t, i) => entry(t, t, i === 0 ? "lesson" : "")),
   ];
   return {
@@ -79,9 +87,10 @@ function contentsPage(volume: Volume): Page {
 /** Ba mươi thành ngữ bằng tranh, mỗi tranh ghi số trang. */
 function indexPage(volume: Volume): Page {
   // Mỗi bài một cột, sáu tranh xếp dọc: cột rộng hơn nên tranh to hơn hàng sáu tranh ngang trước đây.
+  // Tên thành ngữ luôn chiếm hai dòng (book.css .pick figcaption span) để tranh các cột thẳng hàng ngang (thầy dặn 07/12).
   const column = (l: Book) =>
-    `<section class="pick-col"><h3>Lesson ${l.number}</h3>${l.lesson.idioms
-      .map((idiom, k) => `<figure class="pick"><img src="${pictureOf(l, k + 1)}" alt=""><figcaption>${idiom.name}<b>${pageOf(idiomMark(l, k))}</b></figcaption></figure>`)
+    `<section class="pick-col" style="--teal:${toneOf(l.number)}"><h3>Lesson ${l.number}</h3>${l.lesson.idioms
+      .map((idiom, k) => `<figure class="pick"><img src="${pictureOf(l, k + 1)}" alt=""><figcaption><span>${idiom.name}</span><b>${pageOf(idiomMark(l, k))}</b></figcaption></figure>`)
       .join("")}</section>`;
   return { cls: "dense book-index", head: "English Idioms", body: `<h2>Thirty idioms</h2><div class="gallery">${volume.lessons.map(column).join("")}</div>` };
 }
@@ -93,8 +102,16 @@ function guidePage(qr: Qr): Page {
     body: `<h2>This book talks to your phone</h2>${fleuron("sprig")}
       <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching idiom or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap a square button and the matching idiom or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
       <div class="seal">${qrBlock(qr, "ei", "The whole course", "Every lesson and quiz online.", "", "tall")}</div>
-      <ol class="steps"><li><strong>Look at the picture</strong> and guess what it is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to hear the idiom and practise it.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>`,
+      <ol class="steps"><li><strong>Look at the picture</strong> and guess what it is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to hear the idiom and practise it.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>
+      ${arIntro(qr, "Pictures that come alive")}`,
   };
+}
+
+/** Giới thiệu AR (đầu sách và trang kết): tranh nào có dấu AR thì giơ ống kính AR của limio.vn lên là tranh chạy phim. */
+function arIntro(qr: Qr, title: string): string {
+  return `<aside class="ar-intro"><span class="ar-seal ar-seal-inline" aria-hidden="true">${AR_MARK}</span><div><h4>${title}</h4>
+    <p><span class="for-print">Pictures with this seal come alive. Scan the code (or open limio.vn/q/eiar), allow the camera and hold your phone over the picture: it plays its film.</span><span class="for-screen">In the printed book, pictures with this seal come alive. Open the AR lens on your phone, allow the camera and hold it over the picture: it plays its film.</span></p></div>
+    ${qrBlock(qr, "eiar", "The AR lens", "Point it at a picture with the seal.", "", "ar-qr")}</aside>`;
 }
 
 /** Lịch ôn in sẵn: người học ghi ngày học, rồi đánh dấu từng lần quay lại. */
@@ -129,6 +146,7 @@ function lessonPages(book: Book, qr: Qr, has: Has): Page[] {
   // tên mục («Practice», trang đoán trước…) lặp lại giữa các bài nên chỗ trỏ số trang phải kèm số bài
   const local = (s?: string) => s?.replace(/⟨p:([^⟩]+)⟩/g, `⟨p:L${book.number}/$1⟩`);
   let idiom = 0;
+  const tone = toneOf(book.number);
   return pages.map((page, i) => {
     const art = page.cls === "spread-art";
     const extra = i === 0 ? [`lesson-${book.number}`] : art ? [idiomMark(book, idiom++)] : [];
@@ -138,6 +156,7 @@ function lessonPages(book: Book, qr: Qr, has: Has): Page[] {
       marks: [...(art ? [] : (page.marks ?? []).map((m) => `L${book.number}/${m}`)), ...extra],
       art: local(page.art),
       body: local(page.body),
+      tone,
     };
   });
 }
@@ -180,11 +199,12 @@ function sourcePages(volume: Volume, qr: Qr): Page[] {
   }));
 }
 
-const closingPage = (volume: Volume): Page => ({
+const closingPage = (volume: Volume, qr: Qr): Page => ({
   cls: "dense sources-page sources-end",
   head: bookName(volume),
   body: `<div class="the-end">${headpiece("art-slumber.webp")}<p class="end">The end of ${bookName(volume)}</p>
-    <p>The whole course continues online at limio.vn.</p></div>`,
+    <p>The whole course continues online at limio.vn.</p></div>
+    ${arIntro(qr, "Watch the pictures again")}`,
 });
 
 function backCover(qr: Qr): Page {
@@ -238,7 +258,7 @@ function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
     planPage(volume, qr),
   ];
   const body = [...front, ...volume.lessons.flatMap((l) => lessonPages(l, qr, has)), ...wallPages(volume)];
-  const end = [...sourcePages(volume, qr), closingPage(volume), backCover(qr)];
+  const end = [...sourcePages(volume, qr), closingPage(volume, qr), backCover(qr)];
   const spare = (4 - ((body.length + end.length) % 4)) % 4;
   const notes = Array.from({ length: spare }, (_, i) => notesPage(volume, i + 1));
   return numbered(illustrate([...body, ...notes, ...end]));
@@ -256,9 +276,9 @@ export function volumeReadingPages(volume: Volume, qr: Qr, has: Has = () => fals
 export function volumeData(volume: Volume) {
   const pages = pagesOf(volume, () => "", () => false);
   const sets = volume.lessons.map((l) => {
-    const { quizLink, idioms, guess, quiz } = readerData(l);
+    const { quizLink, lessonLink, idioms, guess, quiz } = readerData(l);
     const from = pages.findIndex((page) => page.marks?.includes(`lesson-${l.number}`)) + 1;
-    return [String(l.code), { title: `Lesson ${l.number} practice`, from, quizLink, idioms, guess, quiz }] as const;
+    return [String(l.code), { title: `Lesson ${l.number} practice`, from, quizLink, lessonLink, idioms, guess, quiz }] as const;
   });
   // trang kết của sách: sách lật đặt ở đó nút luyện lại những câu đã làm sai
   const review = pages.findIndex((page) => page.cls?.includes("sources-end")) + 1;

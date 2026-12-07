@@ -1,7 +1,8 @@
 import { clothOf, coverWall } from "@/lib/idiomsCover";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Printer, ScanLine } from "lucide-react";
+import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
+import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_BOOK_SLOTS, IDIOMS_COPY, IDIOMS_SLUG, type IdiomsLang } from "@/lib/idiomsLanding";
 
@@ -14,6 +15,10 @@ const SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Geo
 const ICONS = [Palette, Film, Headphones, MessagesSquare, ListChecks, ScanLine];
 /** Vải bìa của từng Book (khớp .cloth1 … .cloth5 trong scripts/content/english-idioms/book/book.css). Book 1 dùng ảnh bìa thật. */
 const ARCH = "rounded-t-[999px] rounded-b-2xl";
+/** Mọi demo trong mục «Trong một Book có gì» cùng dùng một thành ngữ để người xem thấy sáu cách gặp nó. Câu nghe là câu mở đầu phim 602a. */
+const DEMO_IDIOM = "easier said than done";
+const DEMO_LINE = "Farmer Joe, lifting that pumpkin is easier said than done!";
+const QUIZ_OPTIONS = ["a piece of cake", "easier said than done", "sleep on it"];
 
 export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; children?: React.ReactNode }) {
   const c = IDIOMS_COPY[lang];
@@ -23,7 +28,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
 
   return (
     <div lang={lang} className="min-h-screen bg-[#fbf6ea] text-slate-800" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif", colorScheme: "light" }}>
-      <style>{"[data-app-chrome]{display:none !important}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}"}</style>
+      <style>{"[data-app-chrome]{display:none !important}@keyframes idScan{0%,100%{opacity:.35;transform:scale(1.04)}50%{opacity:1;transform:scale(1)}}.id-scan{animation:idScan 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.id-scan{animation:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}"}</style>
       {children}
 
       {/* ── Đầu trang và hero ───────────────────────────────────────────────── */}
@@ -150,26 +155,116 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         </div>
       </section>
 
-      {/* ── Trong một Book có gì ────────────────────────────────────────────── */}
+      {/* ── Trong một Book có gì: mỗi ô là một demo thật của cùng thành ngữ «easier said than done» (bài 602a) ── */}
       <section className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
         <Title>{c.insideTitle}</Title>
         <p className="mt-4 max-w-2xl text-lg text-slate-600">{c.insideSub}</p>
-        <ul className="mt-14 grid gap-x-12 gap-y-9 md:grid-cols-2">
-          {c.inside.map((it, i) => {
-            const Icon = ICONS[i] ?? Palette;
-            return (
-              <li key={it.t} className="flex gap-5 border-t border-[#d9c58f] pt-6">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0f5e57] text-[#f1d584] shadow-md shadow-[#0f5e57]/25">
-                  <Icon className="h-5 w-5" aria-hidden />
+        <div className="mt-14 grid gap-5 lg:grid-cols-6">
+          {/* 1. Tranh: một trang thật của sách */}
+          <DemoCard i={0} it={c.inside[0]} className="lg:col-span-2" center>
+            <figure className="mx-auto max-w-[21rem] rotate-[-1.5deg] rounded-md bg-white p-1.5 shadow-[0_18px_34px_-14px_rgba(80,50,10,.45)] ring-1 ring-[#d9c58f]">
+              <Image src="/brand/idioms/page-easier.jpg" alt={`${DEMO_IDIOM}: ${c.demo.pictureCap}`} width={720} height={888} className="h-auto w-full rounded-sm" />
+            </figure>
+            <p className="mt-4 text-center text-sm italic text-slate-500">{c.demo.pictureCap}</p>
+          </DemoCard>
+
+          {/* 2. Phim ngắn: phát được ngay, kèm dải bốn cảnh */}
+          <DemoCard i={1} it={c.inside[1]} className="lg:col-span-4">
+            <div className="overflow-hidden rounded-2xl bg-black shadow-lg ring-1 ring-black/10">
+              <video
+                className="aspect-video h-auto w-full"
+                src="/brand/idioms/film-easier.mp4"
+                poster="/brand/idioms/film-easier-poster.jpg"
+                controls
+                playsInline
+                preload="none"
+                aria-label={`${DEMO_IDIOM}: ${c.demo.filmCap}`}
+              />
+            </div>
+            <p className="mt-3 text-sm text-slate-500">{c.demo.filmCap}</p>
+            <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#a8803a]">{c.demo.scenes}</p>
+            <ol className="mt-2 grid grid-cols-4 gap-2">
+              {[1, 2, 3, 4].map((n) => (
+                <li key={n} className="relative overflow-hidden rounded-lg ring-1 ring-[#d9c58f]">
+                  <Image src={`/brand/idioms/film-easier-${n}.webp`} alt="" width={480} height={270} className="aspect-video h-auto w-full object-cover" />
+                  <span className="absolute left-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#0f4a45]/85 text-[0.65rem] font-bold text-white">{n}</span>
+                </li>
+              ))}
+            </ol>
+          </DemoCard>
+
+          {/* 3. Audio */}
+          <DemoCard i={2} it={c.inside[2]} className="lg:col-span-2">
+            <AudioDemo src="/brand/idioms/say-easier.m4a" line={DEMO_LINE} idiom={DEMO_IDIOM} listen={c.demo.listen} sayIt={c.demo.sayIt} />
+          </DemoCard>
+
+          {/* 4. Chat với Rosie */}
+          <DemoCard i={3} it={c.inside[3]} className="lg:col-span-2">
+            <div className="space-y-2.5 rounded-2xl bg-[#f6eedb] p-4 ring-1 ring-[#e6d6ad]">
+              {c.demo.chat.map((m, k) =>
+                m.me ? (
+                  <p key={k} className="ml-8 rounded-2xl rounded-br-sm bg-[#0f5e57] px-3.5 py-2 text-[0.9rem] leading-snug text-white">{m.text}</p>
+                ) : (
+                  <div key={k} className="flex items-end gap-2">
+                    <Image src="/brand/idioms/family-rosie.jpg" alt="Rosie" width={64} height={80} className="h-8 w-8 shrink-0 rounded-full object-cover object-top ring-2 ring-white" />
+                    <p className="mr-4 rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 text-[0.9rem] leading-snug text-slate-800 shadow-sm">{m.text}</p>
+                  </div>
+                ),
+              )}
+            </div>
+            <p className="mt-3 text-sm italic text-slate-500">{c.demo.chatNote}</p>
+          </DemoCard>
+
+          {/* 5. Quiz và lịch ôn */}
+          <DemoCard i={4} it={c.inside[4]} className="lg:col-span-2">
+            <QuizDemo q={c.demo.quizQ} options={QUIZ_OPTIONS} answer={1} right={c.demo.quizRight} wrong={c.demo.quizWrong} />
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+              <span className="mr-1">{c.demo.reviewDays}</span>
+              {[1, 3, 7, 14, 30].map((d) => (
+                <span key={d} className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f1e4bf] font-bold text-[#7a5a1c]">{d}</span>
+              ))}
+            </div>
+          </DemoCard>
+
+          {/* 6. AR: điện thoại đặt lên trang in đang chiếu phim */}
+          <div className="relative overflow-hidden rounded-3xl bg-[#0d3f3a] p-6 text-white sm:p-8 lg:col-span-6 lg:p-10" style={{ backgroundImage: "radial-gradient(ellipse 60% 90% at 85% 50%, #17685f 0%, transparent 70%)" }}>
+            <div className="grid items-center gap-10 md:grid-cols-[1fr_1.1fr]">
+              <div>
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#dcb461] text-[#2f2108] shadow-md">
+                  <ScanLine className="h-5 w-5" aria-hidden />
                 </span>
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-900" style={{ fontFamily: SERIF }}>{it.t}</h3>
-                  <p className="mt-1.5 leading-relaxed text-slate-600">{it.d}</p>
+                <h3 className="mt-5 text-3xl font-semibold" style={{ fontFamily: SERIF }}>{c.inside[5]?.t}</h3>
+                <p className="mt-3 max-w-md text-lg leading-relaxed text-[#d8e8e4]">{c.demo.arCap}</p>
+                <ol className="mt-6 space-y-3">
+                  {c.demo.arSteps.map((st, k) => (
+                    <li key={st} className="flex items-center gap-3 text-[#eef5f3]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#dcb461] text-sm font-bold text-[#f1d584]">{k + 1}</span>
+                      {st}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="relative mx-auto w-full max-w-md pb-6">
+                <Image src="/brand/idioms/page-easier.jpg" alt="" width={720} height={888} className="w-[78%] rotate-[-4deg] rounded-sm shadow-2xl" />
+                {/* Khung điện thoại: hình cảnh phim đè đúng vị trí tranh */}
+                <div className="absolute right-0 top-[18%] w-[48%] rotate-[5deg] rounded-[1.9rem] bg-[#111] p-2 shadow-[0_30px_50px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15">
+                  <div className="relative overflow-hidden rounded-[1.45rem] bg-black">
+                    {/* Màn hình = camera nhìn trang sách (phóng to phần tranh), phim chạy đè đúng khung tranh */}
+                    <div className="relative aspect-[9/16] overflow-hidden">
+                      <Image src="/brand/idioms/page-easier.jpg" alt="" width={720} height={888} className="absolute left-1/2 top-1/2 h-auto w-[205%] max-w-none -translate-x-1/2 -translate-y-[44%] blur-[0.6px] brightness-90" />
+                    </div>
+                    <Image src="/brand/idioms/film-easier-2.webp" alt="" width={480} height={270} className="absolute left-[6%] top-[38%] h-auto w-[88%] rounded-[3px] shadow-lg ring-1 ring-white/60" />
+                    <span className="id-scan absolute left-[3%] top-[35.5%] h-[30%] w-[94%] rounded-md border-2 border-[#f1d584]" aria-hidden />
+                    <span className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/25" aria-hidden />
+                    <span className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[0.65rem] font-semibold text-white">
+                      <Play className="h-3 w-3 fill-current" aria-hidden /> AR
+                    </span>
+                  </div>
                 </div>
-              </li>
-            );
-          })}
-        </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ── Các Book: kệ sách ───────────────────────────────────────────────── */}
@@ -196,7 +291,8 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               return (
                 <li key={i}>
                   {open ? (
-                    <Link href={start} prefetch={false} className="block transition-transform duration-300 hover:-translate-y-2" aria-label={c.bookIntro}>
+                    // Bấm bìa Book 1 thì mở sách lật (thầy dặn 07/12), không vào trang khoá
+                    <Link href={read} prefetch={false} className="block transition-transform duration-300 hover:-translate-y-2" aria-label={`${c.readBook}: ${c.bookIntro}`}>
                       {shell}
                     </Link>
                   ) : (
@@ -302,6 +398,24 @@ function BookCloth({ n, name }: { n: number; name: string }) {
         <span className="relative text-4xl font-bold leading-none" style={{ fontFamily: SERIF, color: t.ti }}>{n}</span>
         <span className="relative mt-2 text-[0.68rem] italic leading-tight" style={{ fontFamily: SERIF, color: t.sb }}>{name}</span>
       </div>
+    </div>
+  );
+}
+
+function DemoCard({ i, it, className = "", center = false, children }: { i: number; it?: { t: string; d: string }; className?: string; center?: boolean; children: React.ReactNode }) {
+  const Icon = ICONS[i] ?? Palette;
+  return (
+    <div className={`flex flex-col rounded-3xl bg-white/80 p-6 shadow-[0_10px_30px_-18px_rgba(120,80,20,.35)] ring-1 ring-[#e6d6ad] ${className}`}>
+      <div className="mb-5 flex gap-4">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0f5e57] text-[#f1d584] shadow-md shadow-[#0f5e57]/25">
+          <Icon className="h-5 w-5" aria-hidden />
+        </span>
+        <div>
+          <h3 className="text-xl font-semibold leading-tight text-slate-900" style={{ fontFamily: SERIF }}>{it?.t}</h3>
+          <p className="mt-1 text-[0.95rem] leading-relaxed text-slate-600">{it?.d}</p>
+        </div>
+      </div>
+      <div className={center ? "flex flex-1 flex-col justify-center" : "mt-auto"}>{children}</div>
     </div>
   );
 }
