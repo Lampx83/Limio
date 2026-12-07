@@ -105,6 +105,7 @@ export function buildPages(src: ReturnType<typeof loadSource>, has: (file: strin
     body: `<div class="ex-libris"><p>Quyển sách này của</p><i></i></div>${fleuron("sprig")}
       <div class="notes"><p><em>${BOOK_NAME}. Book ${volume.number}.</em><br>Tháng 12 năm 2026. Limio, limio.vn.</p>
       <p>Bản nháp: tên sách, tên nhân vật và nội dung còn đang chờ duyệt. Chưa có người bản ngữ soát.</p>
+      <p>Tranh, phim và âm thanh làm với Vidgen, vidgen.vn.</p>
       <p>Chữ: Playfair Display, Lora, Be Vietnam Pro.</p></div>`,
   });
   const contentsAt = pages.length + 1;
