@@ -225,5 +225,16 @@ class FramesOnFit1Test(unittest.TestCase):
         self.assertIn(("POST", "/jobs/j1/done"), [(m, p) for m, p, _ in self.calls])
 
 
+class MadeByTest(unittest.TestCase):
+    """Vidgen 0.173: báo xong kèm khổ thật, máy và mô hình để trang Hàng đợi hiện đúng."""
+
+    def test_reports_real_size_machine_and_model(self):
+        import subprocess
+        path = os.path.join(tempfile.mkdtemp(), "x.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=64x36", "-frames:v", "1", path], check=True)
+        self.assertEqual(worker.made_by(path, "clip"), {"machine": "232", "model": "LTX-2.5 22B distilled", "width": 64, "height": 36})
+        self.assertEqual(worker.made_by(path + ".khong-co", "ref"), {"machine": "232", "model": "Qwen-Image-Edit-2511"})
+
+
 if __name__ == "__main__":
     unittest.main()
