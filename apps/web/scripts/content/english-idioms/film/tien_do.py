@@ -112,10 +112,6 @@ def build_project(verdicts, md5, build_state, fingerprint, services, now=None):
         "groups": [{"id": "bai", "title": "Book 1: từng bài", "note": "Ô «Khung hình», «Clip»: số đã soát đạt trên 24. «Lên web», «Sách lật» do 224 điền.",
                     "columns": COLUMNS, "rows": lesson_rows},
                    {"id": "phim", "title": "Book 1: từng phim (1–30), ảnh và clip của 4 cảnh", "collapsed": True,
-                    "note": "Mỗi cột là một phim, đánh số theo thứ tự trong Book: bài 1 là phim 1–6, bài 2 là phim 7–12… (mỗi phim một thành ngữ). "
-                            "Mỗi phim có 4 cảnh; mỗi cảnh vẽ một ảnh rồi từ ảnh đó sinh một clip. Đọc một cột từ trên xuống: "
-                            "xanh = đã qua soát, vàng = có tệp nhưng chưa đạt (đang soát hoặc đang sinh lại), xám = chưa sinh. "
-                            "Rê chuột vào chấm để xem lý do.",
                     "columns": SCENE_COLUMNS, "rows": film_rows}],
         "notes": ["Chỉ tính xong khi tệp hiện tại đã qua máy soát (chữ trong hình, thừa tay, câu thoại); bản cũ trước Full HD không tính.",
                   "Máy soát không thay mắt người: phim đã đạt vẫn cần người xem trước khi dùng nơi khác."],
