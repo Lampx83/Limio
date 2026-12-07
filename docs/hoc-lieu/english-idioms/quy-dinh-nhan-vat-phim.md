@@ -1,5 +1,7 @@
 # Quy định nhân vật và hình ảnh phim English Idioms
 
+> **Quy định chung cho mọi ngôn ngữ nằm ở [`../idioms-quy-dinh-chung.md`](../idioms-quy-dinh-chung.md)** (nhân vật, trang phục, độ phân giải, tranh sách, bố cục web). Tệp này giữ phần riêng của English Idioms (mã, công cụ, dàn nhân vật Book 1); có luật mới thì sửa tệp chung.
+
 Thầy Phạm Xuân Lâm chốt ngày 07/12/2026. Áp dụng cho mọi Book (sách lật, phim, ảnh, bài web). Khi làm Book mới hay sinh lại phim, đọc tệp này trước.
 
 ## 1. Nhân vật trong một phim (4 cảnh)
@@ -19,6 +21,6 @@ Thầy Phạm Xuân Lâm chốt ngày 07/12/2026. Áp dụng cho mọi Book (sá
 - Trang giới thiệu «Start here» của khoá phải liệt kê đủ nhân vật hay gặp trong phim (không chỉ 8 người đầu).
 
 ## 4. Hình ảnh
-- Clip sinh ở **Full HD** (khổ `hd` 1920×1080 của vidgen-genai); 2K và 4K hết VRAM trên máy 232.
-- Ảnh trang sách khi chưa có phim = khung cảnh 1 của đúng phim đó (khớp clip); tranh mực cũ giữ lại nhỏ ở trang chữ hoặc trang sau.
+- Clip sinh ở **Full HD** (khổ `hd` 1920×1080 của vidgen-genai); 2K và 4K hết VRAM trên máy 232. Tranh cũng phải Full HD, tranh mẫu ≥1024 ngang, chân dung cao hơn mức cũ (xem tệp chung, mục A3).
+- Ảnh trang sách khi chưa có phim = khung cảnh 1 của đúng phim đó (khớp clip); tranh mực cũ giữ lại nhỏ ở trang chữ hoặc trang sau, và khi có video thì đưa vào hộp «How to remember».
 - Không dùng chữ «AI» trong sách; hình không nhoè, không vẻ số hoá.
