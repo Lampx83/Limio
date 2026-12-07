@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Bản máy đọc của 06-ho-so-nhan-vat.md (06/12/2026), tên làm việc, chờ thầy duyệt. look/voice viết cho đề vẽ và đề clip như film/series_cast.py; chưa chạy thử trên mô hình. Thầy chọn 07/12/2026: Bống theo phương án C (áo phao vàng chanh, bím tóc lệch), Chú Út theo phương án H (22 tuổi, hoodie xanh than).",
+ "_ghi_chu": "Bản máy đọc của 06-ho-so-nhan-vat.md (06/12/2026), tên làm việc, chờ thầy duyệt. look/voice viết cho đề vẽ và đề clip như film/series_cast.py; chưa chạy thử trên mô hình. Thầy chọn 07/12/2026: Bống theo phương án C, Chú Út theo phương án H; cùng ngày thầy bảo hai nhân vật nhìn trẻ quá: Bống thêm 5 tuổi (13, nhìn thiếu nữ), Chú Út thêm 3 tuổi (25).",
  "khoa": "vietnamese-idioms",
  "boi_canh": "Hà Nội, ngõ nhỏ hư cấu, thời nay, Book 1 là năm tuần trước Tết (mùa đông)",
  "nhan_vat": [
@@ -7,7 +7,7 @@
    "id": "bong",
    "ten": "Bống",
    "ten_day_du": "Lê Gia Châu",
-   "tuoi": "8",
+   "tuoi": "13",
    "vai": "Cháu gái, hiểu mọi thứ theo nghĩa đen",
    "cau_cua_mieng": [
     "Nghĩa đen hay nghĩa bóng ạ?",
@@ -16,8 +16,8 @@
    "vat_dung": [
     "hộp nắp chai"
    ],
-   "look": "an eight-year-old Vietnamese girl with long straight black hair worn in a single long side braid over one shoulder, round rosy cheeks, big dark eyes, a lemon-yellow hooded puffer jacket, dark slim jeans, white sneakers",
-   "voice": "a cheerful eight-year-old Vietnamese girl, clear bright voice, Hanoi accent"
+   "look": "a slim thirteen-year-old Vietnamese teenage girl, taller and graceful with a gentle oval face and softer, more grown-up features, long straight black hair worn in a single long side braid over one shoulder, big dark eyes, a lemon-yellow hooded puffer jacket, dark slim jeans, white sneakers",
+   "voice": "a bright thirteen-year-old Vietnamese girl, clear young voice, Hanoi accent"
   },
   {
    "id": "bach",
@@ -95,7 +95,7 @@
    "id": "ut",
    "ten": "Chú Út",
    "ten_day_du": "Lê Phong",
-   "tuoi": "22",
+   "tuoi": "25",
    "vai": "Em của bố, vừa nghỉ việc văn phòng, làm nội dung trên mạng",
    "cau_cua_mieng": [
     "Dễ ợt!",
@@ -106,7 +106,7 @@
     "tai nghe",
     "điện thoại"
    ],
-   "look": "a slim Vietnamese young man of twenty-two with an undercut hairstyle (short sides, longer swept-back top), a navy-blue hoodie, dark jeans, white sneakers, headphones resting round his neck, a small notebook in one hand, a curious friendly smile",
+   "look": "a slim Vietnamese young man of twenty-five with an undercut hairstyle (short sides, longer swept-back top), a faint shadow of stubble on his jaw, a navy-blue hoodie, dark jeans, white sneakers, headphones resting round his neck, a small notebook in one hand, a calm friendly smile",
    "voice": "an eager quick young Vietnamese man, Hanoi accent, playful"
   },
   {

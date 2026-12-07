@@ -48,12 +48,12 @@ Hồ sơ đầy đủ (ngoại hình, giọng, câu cửa miệng, vật dụng,
 
 | Nhân vật | Tuổi | Vai | Chiều sâu |
 |---|---|---|---|
-| **Bống** (Lê Gia Châu) | 8 | Cháu gái, học lớp 3 | Hiểu mọi thứ theo nghĩa đen, hay hỏi «nghĩa đen hay nghĩa bóng ạ?»; đứng giữa hai bên khi người lớn cãi |
+| **Bống** (Lê Gia Châu) | 13 | Cháu gái, học lớp 8 | Hiểu mọi thứ theo nghĩa đen, hay hỏi «nghĩa đen hay nghĩa bóng ạ?»; đứng giữa hai bên khi người lớn cãi |
 | **Ông Bách** | 74 | Ông nội, thầy giáo Ngữ văn đã về hưu, người Hà Nội | Nói tục ngữ như hơi thở, giữ cuốn sổ bìa xanh; sợ lớp trẻ «mất gốc» nhưng sợ nhất là bị coi là lạc hậu |
 | **Bà Tư** | 70 | Bà ngoại, người Cần Thơ, ở dưới quê | Gọi video mỗi tối; lên Hà Nội ăn Tết ở bài 5; vui tính, thẳng, hơi cứng đầu về nếp miền Tây |
 | **Mẹ Thảo** | 38 | Mẹ Bống, người Cần Thơ, làm kế toán ở công ty | Tính toán, thực tế, thương ông nhưng không chịu «làm dâu theo kiểu cũ»; cố gắng không để mình thành người lúc nào cũng căng |
 | **Bố Quân** | 41 | Bố Bống, chủ quán Phở Ngõ Nhỏ, con cả của ông Bách | Người ở giữa: giữ công thức của ông, nghe vợ, nghe em; ngại xung đột nên hay nói «để bố tính» |
-| **Chú Út** (Lê Phong) | 27 | Em của bố, vừa nghỉ việc văn phòng, làm nội dung trên mạng | Muốn làm nhiều việc, hay đứng núi này trông núi nọ; ông chưa tin nghề «làm video» |
+| **Chú Út** (Lê Phong) | 25 | Em của bố, vừa nghỉ việc văn phòng, làm nội dung trên mạng | Muốn làm nhiều việc, hay đứng núi này trông núi nọ; ông chưa tin nghề «làm video» |
 | **Bà Tám** | 58 | Hàng xóm đối diện, hay hóng chuyện | Mê tin tức, hay thêm mắm muối; ngầm tốt bụng, luôn là người đến đầu tiên khi nhà nào có việc |
 | **Cốm** | chó, 3 tuổi | Chó của nhà | Ngồi cửa quán, mê xương phở; điểm gây cười của mọi cảnh động vật |
 
