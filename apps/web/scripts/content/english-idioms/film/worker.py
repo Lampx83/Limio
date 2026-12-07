@@ -10,7 +10,7 @@ Chế độ `keys` (dịch vụ trên 232) tự soát khung và clip bằng soat
 clip chỉ được sinh khi khung đầu cảnh đã đạt, và tiến trình không tự thoát khi hết việc.
 Chạy ngay trên 232 (không phụ thuộc máy phát triển): GENAI_LOCAL=1 FILM_OUT=~/idiom-film/out, chép film/ và media/vidgen.py sang.
 """
-import base64, hashlib, json, os, signal, subprocess, sys, time, urllib.error
+import base64, hashlib, json, os, signal, subprocess, sys, time, urllib.error, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
@@ -52,6 +52,13 @@ SAME = {
            "a hand knitted grandfather puppet with a grey yarn beard, a flat patchwork tweed cap and a forest green knitted jumper", "a small knitted granddaughter puppet with curly caramel yarn hair, a green headband, a red and white striped top and brown felt dungarees"),
 }
 HOLD_MAX = 900                    # giây một việc được đứng chờ máy sinh đổi chế độ khi đang giữ lượt GPU; quá thì trả lượt cho người khác
+# Thầy 07/12/2026: «Chuyển hết sang FIT1»: IMAGES_VIA=vidgen thì khung phim bài (bai…-den/F/T/P) không chạy trên 232 nữa mà gửi
+# POST /images khổ "hd" kèm ảnh mẫu, vào hàng ảnh của Vidgen (máy FIT1, Vidgen tự gom theo mô hình); 232 chỉ chạy clip LTX và soát.
+# Ảnh về là JPEG trong thư viện Vidgen (≤1920 px), đổi sang PNG 1920×1080; sai khổ thì coi là lỗi, không nhận ảnh nhỏ hơn.
+IMAGES_VIA = os.environ.get("IMAGES_VIA", "")
+API_INFLIGHT = int(os.environ.get("API_INFLIGHT", "4"))          # số khung cùng chờ trong hàng Vidgen: đủ để FIT1 không rảnh, không chiếm cả hàng
+LIB = os.path.join(OUT, "thu-vien.json")                          # md5 tệp ảnh mẫu → mã ảnh trong thư viện Vidgen (đã tải lên, khỏi tải lại)
+lib = load(LIB)
 
 
 def rotate(on):
@@ -156,17 +163,88 @@ def lesson_body(key, seed):
              f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
              f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. {CLEAN}')
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
-    c = shots[FRAMES.index(part)]
-    refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
-    refs = refs[:3]
-    cap = ", and the old bearded grandfather always keeps his flat tweed cap on his head, never bareheaded" if "arthur" in c["who"] or "arthur" in shots[0]["who"] else ""
-    keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
-            (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
-    body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]),
-            "prompt": f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}."}
+    prompt, refs = frame_parts(key)
+    body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}
     if refs[1:]: body["images"] = [b64(r) for r in refs[1:]]
     if os.environ.get("LESSON_QUALITY") == "high": body.update(quality="high", negative_prompt=NEG_TOON)   # "high" mất ~11 phút một khung
     return body
+
+
+def frame_parts(key):
+    """Lời tả và ảnh mẫu (tối đa 3, ảnh đầu quyết định khổ) của một khung phim bài: dùng chung cho 232 và hàng Vidgen."""
+    film, part = split(key); o = OPTIONS[20]
+    shots = LESSON_FILMS[film]["shots"]
+    c = shots[FRAMES.index(part)]
+    refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
+    cap = ", and the old bearded grandfather always keeps his flat tweed cap on his head, never bareheaded" if "arthur" in c["who"] or "arthur" in shots[0]["who"] else ""
+    keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
+            (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
+    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.",
+            refs[:3])
+
+
+def via_api(key):
+    return IMAGES_VIA == "vidgen" and key.startswith("bai") and split(key)[1][0] != "c"
+
+
+def to_png(data, path):
+    """JPEG từ thư viện Vidgen → PNG đúng 1920×1080 (khổ khung phim). Khổ khác thì báo lỗi, không lặng lẽ nhận ảnh nhỏ."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-i", "-", "-frames:v", "1", path + ".part.png"], input=data, capture_output=True, timeout=120)
+    if r.returncode: raise RuntimeError("đổi sang PNG lỗi: " + r.stderr.decode(errors="ignore")[-200:])
+    size = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", path + ".part.png"], capture_output=True, text=True).stdout.strip()
+    if size != "1920,1080": raise RuntimeError(f"ảnh Vidgen khổ {size.replace(',', '×')}, cần 1920×1080")
+    os.replace(path + ".part.png", path)
+
+
+def lib_id(path):
+    """Mã ảnh mẫu trong thư viện Vidgen; chưa có thì tải lên (PUT /images, thân là nguyên tệp)."""
+    with open(path, "rb") as f: data = f.read()
+    h = hashlib.md5(data).hexdigest()
+    if h not in lib:
+        lib[h] = call("PUT", "/images?title=" + urllib.parse.quote(os.path.basename(path)[:60]) + "&role=free", data)["id"]
+        save(LIB, lib)
+    return lib[h]
+
+
+def submit_image(key):
+    prompt, refs = frame_parts(key)
+    req = {"prompt": prompt, "ratio": "hd", "count": 1, "reference": [lib_id(r) for r in refs]}
+    if os.environ.get("LESSON_QUALITY") == "high": req.update(quality="high", negative_prompt=NEG_TOON[:500].rsplit(",", 1)[0])
+    iid = call("POST", "/images", req)["ids"][0]
+    st[key] = {**{k: v for k, v in st.get(key, {}).items() if k in ("tries", "rounds")}, "img": iid, "sent_at": time.time()}; save()
+    print("gửi hàng Vidgen (FIT1)", key, iid, flush=True)
+
+
+def image_failed(key, msg):
+    old = st.get(key, {}); n = old.get("tries", 0) + 1
+    rounds = old.get("rounds", 0) + (1 if n >= 3 else 0)             # như take(): hết 3 lượt thì nghỉ, soat.retry_errors cho thử lại sau
+    st[key] = {"tries": n, **({"err": msg, "err_at": time.time()} if n >= 3 else {}), **({"rounds": rounds} if rounds else {})}; save()
+    print("lỗi", key, msg[:300], flush=True)
+
+
+def pump_images(keys):
+    """Khung phim bài qua hàng Vidgen: nhận ảnh đã xong, rồi gửi thêm khung làm được cho đủ API_INFLIGHT việc đang chờ.
+    Gọi mỗi vòng của serve_keys và trong lúc chờ clip trên 232 (run), nên ảnh về không phải đợi clip xong."""
+    if IMAGES_VIA != "vidgen": return
+    try:
+        flying = [k for k in keys if st.get(k, {}).get("img") and not st[k].get("file")]
+        if flying:
+            rows = {r["id"]: r for r in (call("GET", "/images") or {}).get("items") or []}
+            for k in flying:
+                r = rows.get(st[k]["img"])
+                if r is None or r.get("state") == "failed":
+                    image_failed(k, "Vidgen: " + ((r or {}).get("error") or "ảnh không còn trong thư viện")); continue
+                if r.get("state") != "done": continue
+                p = path_of(k); os.makedirs(os.path.dirname(p), exist_ok=True)
+                try: to_png(call("GET", f"/images/{st[k]['img']}/file", raw=True), p)
+                except RuntimeError as e: image_failed(k, str(e)); continue
+                dt = time.time() - st[k].get("sent_at", time.time())
+                st[k] = {"file": p, "seed": seed_of(k), "img": st[k]["img"]}; save()
+                print("xong", k, f"{dt:.0f}s (hàng Vidgen, FIT1)", flush=True)
+        room = API_INFLIGHT - sum(1 for k in keys if st.get(k, {}).get("img") and not st[k].get("file"))
+        ready = [k for k in keys if via_api(k) and not any(st.get(k, {}).get(x) for x in ("file", "img", "err")) and not blocked(k)]
+        for k in soat.order(ready, verdicts, md5)[:max(room, 0)]: submit_image(k)
+    except OSError as e: print("hàng ảnh Vidgen lỗi, thử lại sau:", e, flush=True)
 
 
 def body_for(key, shots):
@@ -232,6 +310,9 @@ def body_for(key, shots):
     return {"kind": "clip", "size": "9:16", "seconds": s["sec"], "seed": seed, "image": b64(path_of("f-" + key)), "prompt": prompt_for(s)}
 
 
+PUMP = lambda: None                                                   # serve_keys đặt: bơm hàng ảnh Vidgen trong lúc chờ clip
+
+
 def run(job, key, shots):
     t0 = time.time()
     g = genai({"op": "submit", "body": body_for(key, shots)})["view"]
@@ -242,6 +323,7 @@ def run(job, key, shots):
         elif held and time.time() - waited > HOLD_MAX:
             rotate(False); held = False; print("chờ quá lâu, trả lượt GPU:", key, g.get("note"), flush=True)
         time.sleep(25 if (key[:1].isupper() or "-c" in key) else 12)
+        PUMP()
         beat(job, 0.5 if g["state"] == "chay" else 0.1, g.get("note") or g["state"])
         g = genai({"op": "status", "id": g["id"]})["view"]
     if g["state"] == "loi": raise RuntimeError(g.get("error") or "lỗi sinh")
@@ -254,7 +336,7 @@ def run(job, key, shots):
 
 def enqueue(keys):
     """Xếp một việc cho mỗi mục chưa có tệp và chưa có việc."""
-    new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file")]
+    new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file") and not via_api(k)]
     if not new: return
     r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms phim mẫu · {k}", "group": "idiom-film-mau", "group_label": "English Idioms: phim mẫu",
                                           "media": media_of(k), "params": {"key": k}, "est_seconds": 200 if (k[:1].isupper() or "-c" in k) else 80, "gpu_plan": "share",
@@ -357,6 +439,8 @@ def arrange(pending):
 
 def serve_keys(keys, shots):
     """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) dành cho lúc không có việc sinh."""
+    global PUMP
+    PUMP = lambda: pump_images(keys)
     failed, sent = {}, None                                         # mục máy soát vừa không chạy được: thử lại sau 10 phút
     def check(candidates):
         key = next((k for k in candidates if time.time() - failed.get(k, 0) > 600), None)
@@ -368,15 +452,16 @@ def serve_keys(keys, shots):
     while True:
         soat.retry_errors(st, time.time())
         sweep(keys)
+        pump_images(keys)
         waiting = unchecked(keys)
         if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó
         try: enqueue(keys)
         except OSError as e: print("xếp việc lỗi, thử lại:", e, flush=True); time.sleep(60); continue
-        pending = soat.order([k for k in keys if not st.get(k, {}).get("file") and not st.get(k, {}).get("err")], verdicts, md5)
+        pending = soat.order([k for k in keys if not st.get(k, {}).get("file") and not st.get(k, {}).get("err") and not via_api(k)], verdicts, md5)
         runnable = [k for k in pending if not blocked(k)]
         if not runnable:
             rotate(False)
-            if not check(waiting): time.sleep(120)
+            if not check(waiting): time.sleep(30 if IMAGES_VIA else 120)     # khung đang về từ hàng Vidgen: xem lại sớm
             continue
         want = [dedupe(k) for k in pending]
         if want != sent:                                            # việc làm được lên đầu, kẻo Vidgen cứ giao mãi một việc đang chờ khung
@@ -400,6 +485,9 @@ def take(todo, shots, only):
     key = (j.get("params") or {}).get("key")
     if not key or " " in key:
         call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": "thiếu hoặc sai params.key", "retry": False}); return True
+    if via_api(key):                                                 # việc 232 cũ của khung nay đi hàng ảnh Vidgen (FIT1): đóng, không chạy
+        call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": 0, "result": {"key": key, "moved": "hàng ảnh Vidgen (FIT1)"}})
+        st.get(key, {}).pop("job", None); return True
     if only and key not in todo:                                     # chỉ làm đúng danh sách: video chờ thầy duyệt khung, khung khác chờ ảnh bài học xong
         call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "đang tạm nhường GPU cho ảnh bài học"}); time.sleep(60); return True
     if only and not soat.stale(key, st, seeds):                      # việc thừa của một mục đã có tệp
