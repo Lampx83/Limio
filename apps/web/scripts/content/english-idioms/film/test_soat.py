@@ -61,16 +61,18 @@ class ClipTest(unittest.TestCase):
     def test_captions_are_looked_for_on_the_whole_picture_across_the_clip(self):
         seen = []
         kept = soat._jpeg, soat.look, soat.listen, soat.duration
-        soat._jpeg = lambda path, at=None, crop=False: seen.append((at, crop)) or b""
-        soat.look = lambda jpeg, question=None: {"subtitle": False}
+        soat._jpeg = lambda path, at=None, crop=False: str((at, crop)).encode()
+        soat.look = lambda jpeg, question=None: seen.append((jpeg.decode(), question)) or {"subtitle": False}
         soat.listen = lambda key: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
         finally:
             soat._jpeg, soat.look, soat.listen, soat.duration = kept
-        self.assertEqual([crop for _, crop in seen], [False] * len(soat.TEXT_AT))
-        self.assertEqual([at for at, _ in seen], [1.2, 2.4, 3.6, 4.8, 6.0, 7.36])
+        text = [at for at, q in seen if q == soat.ASK_CLIP]
+        self.assertEqual(text, [str((t, False)) for t in (1.2, 2.4, 3.6, 4.8, 6.0, 7.36)])
+        hands = [at for at, q in seen if q == soat.ASK_HANDS]
+        self.assertEqual(hands, [str((t, False)) for t in (0.4, 1.2, 2.4, 3.6, 4.8, 6.0, 7.36)])
 
     def test_a_caption_at_any_moment_fails_the_clip(self):
         kept = soat._jpeg, soat.look, soat.listen, soat.duration
@@ -80,6 +82,20 @@ class ClipTest(unittest.TestCase):
         soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai601a-c4", "x.mp4"), ["có chữ vẽ vào hình"])
+        finally:
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+
+    def test_extra_hand_at_any_moment_fails_the_clip(self):
+        # 07/12 bai601a-c3: ông bố chắp tay trước ngực mà vẫn còn tay chống hông; Qwen kê 5 bàn tay cho 2 người ở 15% clip
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
+        four = [{"owner": "girl", "where": "keys"}] * 2 + [{"owner": "man", "where": "chest"}] * 2 + [{"owner": "man", "where": "hip"}]
+        soat.look = lambda jpeg, question=None: ({"people": 2, "hands": four if jpeg == b"1.2" else four[:4]} if question == soat.ASK_HANDS
+                                                 else {"subtitle": False})
+        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.duration = lambda path: 8.0
+        try:
+            self.assertEqual(soat.inspect("bai601a-c3", "x.mp4"), [soat.LIMBS])
         finally:
             soat._jpeg, soat.look, soat.listen, soat.duration = kept
 
@@ -163,6 +179,37 @@ class SubtitleVsSceneTextTest(unittest.TestCase):
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
         finally:
             soat._jpeg, soat.look, soat.listen, soat.duration = kept
+
+
+class ExtraHandsTest(unittest.TestCase):
+    """Hỏi «mỗi người mấy tay» thì Qwen luôn trả 2 (07/12, cả clip 4 tay); bắt nó kê từng bàn tay rồi tự đếm."""
+
+    def hands(self, *owners):
+        return [{"owner": o, "where": "x"} for o in owners]
+
+    def test_normal_people_pass_even_when_hands_are_hidden(self):
+        self.assertFalse(soat.extra_hands({"people": 2, "hands": self.hands("girl", "girl", "man", "man")}))
+        self.assertFalse(soat.extra_hands({"people": 2, "hands": self.hands("man")}))
+        self.assertFalse(soat.extra_hands({}))
+
+    def test_one_owner_with_three_hands_fails(self):
+        self.assertTrue(soat.extra_hands({"people": 3, "hands": self.hands("Man", "man ", "man", "girl")}))
+
+    def test_more_hands_than_two_per_person_fails(self):
+        self.assertTrue(soat.extra_hands({"people": 2, "hands": self.hands("a", "b", "c", "d", "e")}))
+
+    def test_unknown_owner_is_not_counted_as_one_person(self):
+        self.assertFalse(soat.extra_hands({"people": 3, "hands": self.hands("unknown", "unknown", "unknown")}))
+
+    def test_frame_with_an_extra_hand_fails(self):
+        kept = soat._jpeg, soat.look
+        soat._jpeg = lambda path, at=None, crop=False: b""
+        soat.look = lambda jpeg, question=soat.ASK: ({"people": 2, "hands": self.hands("man", "man", "man")} if question == soat.ASK_HANDS
+                                                     else {**seen(2, 1), "subtitle": False})
+        try:
+            self.assertEqual(soat.inspect("bai002a-P", "x.png"), [soat.LIMBS])
+        finally:
+            soat._jpeg, soat.look = kept
 
 
 class ScanTextTest(unittest.TestCase):
