@@ -19,7 +19,8 @@ STATE_F = os.path.join(HERE, "state.json")
 state = json.load(open(STATE_F)) if os.path.exists(STATE_F) else {}
 CAST = {c["id"]: c for c in json.load(open(os.path.join(HERE, "..", "nhan-vat.json")))["nhan_vat"]}
 SCENES = json.load(open(os.path.join(HERE, "scenes.json")))
-TOC = json.load(open(os.path.join(HERE, "..", "toc.json")))   # kiểu tóc của Bống theo phim (một phim một kiểu)
+TOC = json.load(open(os.path.join(HERE, "..", "toc.json")))
+BOOK = int(os.environ.get("BOOK", "1"))   # kiểu tóc của Bống theo phim (một phim một kiểu)
 BUSY = ("queued", "running", "processing", "pending")
 QUALITY = os.environ.get("QUALITY", "max")
 
@@ -47,8 +48,8 @@ def char_prompt(cid):
 
 def look_of(w, n):
     look = CAST[w]["look"]
-    if w == "bong":
-        look = look.replace(TOC["goc"], TOC["kieu"][TOC["bong_theo_phim"][str(n)]])
+    if w == "bong":   # một kiểu tóc cho cả Book (thầy 07/12); n là số thành ngữ, Book 1 là 1–30
+        look = look.replace(TOC["goc"], TOC["kieu"][TOC["bong_theo_book"][str(BOOK)]])
     return look
 
 

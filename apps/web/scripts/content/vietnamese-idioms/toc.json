@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Kiểu tóc của Bống (thầy Lâm 07/12/2026: tóc có vài kiểu; MỘT phim 4 cảnh thì MỘT kiểu tóc, phim khác đổi). `bim_ben` là kiểu gốc trên bản vẽ nhân vật. Mọi kiểu vẫn là tóc đen dài thẳng, cùng khuôn mặt; phụ kiện trơn, không hình con vật (không cá). Lệnh vẽ thay đúng đoạn tóc của `look` bằng kiểu của phim đó.",
+ "_ghi_chu": "Kiểu tóc của Bống. Thầy Lâm 07/12/2026: MỘT kiểu tóc cho cả một Book, sang Book khác thì đổi kiểu (thay cho luật cũ «một phim một kiểu»). Book 1 dùng `bim_ben` (kiểu gốc trên chân dung đã duyệt). Mọi kiểu vẫn là tóc đen dài thẳng, cùng khuôn mặt; phụ kiện trơn, không hình con vật. Lệnh vẽ thay đúng đoạn tóc của `look` bằng kiểu của Book.",
  "goc": "long straight black hair worn in a single long side braid over one shoulder",
  "kieu": {
   "bim_ben": "long straight black hair worn in a single long side braid over one shoulder",
@@ -11,36 +11,7 @@
   "bui_thap": "long black hair in a neat low bun at the nape, smooth and tidy (for ao dai and ceremonies)",
   "bim_vong": "long black hair in a braid wound around her head like a crown (for festivals)"
  },
- "bong_theo_phim": {
-  "1": "bim_ben",
-  "2": "duoi_ngua_thap",
-  "3": "duoi_ngua_cao",
-  "4": "duoi_ngua_cao",
-  "5": "nua_dau",
-  "6": "hai_bim",
-  "7": "xoa_bang_do",
-  "8": "nua_dau",
-  "9": "hai_bim",
-  "10": "bim_ben",
-  "11": "duoi_ngua_cao",
-  "12": "xoa_bang_do",
-  "13": "duoi_ngua_thap",
-  "14": "hai_bim",
-  "15": "duoi_ngua_thap",
-  "16": "xoa_bang_do",
-  "17": "bim_ben",
-  "18": "duoi_ngua_thap",
-  "19": "duoi_ngua_cao",
-  "20": "hai_bim",
-  "21": "nua_dau",
-  "22": "duoi_ngua_cao",
-  "23": "duoi_ngua_thap",
-  "24": "nua_dau",
-  "25": "bim_ben",
-  "26": "duoi_ngua_thap",
-  "27": "duoi_ngua_cao",
-  "28": "bim_ben",
-  "29": "nua_dau",
-  "30": "duoi_ngua_thap"
+ "bong_theo_book": {
+  "1": "bim_ben"
  }
 }
