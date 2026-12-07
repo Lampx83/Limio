@@ -23,6 +23,8 @@ from series_cast import BY_KEY, KEEP_ONLY
 from lessons import LESSON_FILMS, FRAMES, split
 from sets import SETS, LOOK as SET_LOOK, NEG as SET_NEG
 
+# Clip phim bài học sinh ở Full HD (thầy chọn 07/12/2026; khổ "hd" của vidgen-genai: 1920×1080, ~320 s một clip 8 s). Đặt CLIP_SIZE=16:9 để quay lại 720p.
+CLIP_SIZE = os.environ.get("CLIP_SIZE", "hd")
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
@@ -142,7 +144,7 @@ def lesson_body(key, seed):
              # không đặt lời dặn kiểu «Clear dialogue» ngay sau câu thoại: LTX đọc luôn chữ «Clear» (5/16 clip bài 1, 04/12)
              f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
              f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. The picture stays pure clean film footage from the first frame to the last.')
-        return {"kind": "clip", "size": "16:9", "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
+        return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     c = shots[FRAMES.index(part)]
     refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
     refs = refs[:3]
