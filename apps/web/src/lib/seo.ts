@@ -113,6 +113,11 @@ type PageMetaInput = {
   locale?: string;
   publishedTime?: Date | string | null;
   modifiedTime?: Date | string | null;
+  /**
+   * Bản ngôn ngữ khác của cùng trang (hreflang), mã ngôn ngữ → đường dẫn nội bộ, có thể kèm `x-default`.
+   * Mỗi bản phải tự canonical về chính nó (`path`): canonical bản Việt về bản Anh là bảo Google bỏ bản Việt.
+   */
+  languages?: Record<string, string>;
 };
 
 /** Dựng metadata đầy đủ (canonical + OG + Twitter) cho một trang công khai. */
@@ -126,6 +131,7 @@ export function pageMetadata({
   locale = SITE_LOCALE,
   publishedTime,
   modifiedTime,
+  languages,
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const desc = truncateForMeta(description);
@@ -138,7 +144,12 @@ export function pageMetadata({
     // có nghĩa là "không có canonical": metadata của Next kế thừa theo segment,
     // nên trang sẽ nhặt canonical của layout cha — `/catalog?q=python` từng khai
     // canonical là trang chủ.
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(languages
+        ? { languages: Object.fromEntries(Object.entries(languages).map(([l, p]) => [l, absoluteUrl(p)])) }
+        : {}),
+    },
     // `noindex, follow`, không phải `nofollow`: bản catalog đã lọc hay bài học
     // sau tường đăng nhập không nên tự lên kết quả tìm kiếm, nhưng link bên
     // trong chúng vẫn là đường crawler tìm ra từng khoá học. Khu vực thật sự
