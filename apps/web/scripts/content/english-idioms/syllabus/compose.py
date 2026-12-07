@@ -342,7 +342,6 @@ def reviewed_lessons(lessons, fixes):
 SOURCES = ("About the sources</strong> The list of idioms was compiled from several reference sources, including the programme <em>Topic Conversation for Idioms</em> "
            "by QQEnglish. The selection, grouping, order, explanations and questions are Limio's own; some phrases are given in their standard form or with a note on regional use.")
 INTRO_CHANGES = [("grouped by topic, four idioms to a topic", "six to a lesson, each lesson built around one kind of situation"),
-                 ("Eight faces you meet in Lesson 1:", "Eight faces you meet in the films:"),
                  ("How to study a lesson (about 20 minutes)", "How to study a lesson (about 30 minutes)"),
                  ("look at the four idioms", "look at the six idioms"),
                  ("Study each idiom (8 minutes)", "Study each idiom (12 minutes)"),
