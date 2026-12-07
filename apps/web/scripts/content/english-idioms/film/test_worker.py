@@ -22,6 +22,24 @@ class MediaTest(unittest.TestCase):
             self.assertEqual(media_of(key), "video", key)
 
 
+class NoTextInClipsTest(unittest.TestCase):
+    """Thầy 07/12/2026: clip LTX không có phụ đề hay chữ; câu thoại chỉ là tiếng nói, không nằm trong ngoặc kép (LTX vẽ câu trong ngoặc vào hình)."""
+
+    def test_lesson_clip_prompts_ask_for_a_picture_without_writing(self):
+        for film, data in worker.LESSON_FILMS.items():
+            for i, shot in enumerate(data["shots"]):
+                if not shot.get("en"): continue
+                key = f"{film}-c{i + 1}"
+                orig = worker.b64
+                worker.b64 = lambda path: "x"
+                try:
+                    p = worker.lesson_body(key, 11)["prompt"]
+                finally:
+                    worker.b64 = orig
+                self.assertNotIn(f'"{shot["en"]}"', p, key)
+                self.assertTrue(p.endswith(worker.CLEAN), key)
+
+
 class KeysModeTest(unittest.TestCase):
     """Chạy cả bộ: soát mục đã sinh, mục không đạt được cất bản cũ và xếp việc mới với hạt giống mới."""
 
