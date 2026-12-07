@@ -1,0 +1,71 @@
+"""Chụp trang sách lật HSK (chạy trên server có Playwright, ví dụ mcr.microsoft.com/playwright/python):
+
+    python3 render.py <thư mục dựng bởi build-book.ts>
+
+book.html tự xếp trang (paginate.js). Ở đây chờ xếp xong, chụp từng trang thành pages/NN.jpg (bản đọc online, lớp .online),
+ghi book.json (vùng bấm theo tỉ lệ trang, cùng khuôn với sách English Idioms), read.json (chữ từng trang cho chế độ chữ lớn)
+và book.pdf (bản in). Phông chưa tải được, ảnh hỏng hay trang tràn chữ thì thoát với mã lỗi.
+"""
+import json
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+MM = 96 / 25.4
+BLEED, TRIM_W, TRIM_H = 3 * MM, 190.5 * MM, 235 * MM
+
+PROBE = """(fonts) => {
+  const missing = fonts
+    .filter(f => ![...document.fonts].some(x => x.family.replace(/["']/g,'') === f && x.status === 'loaded'));
+  const broken = [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'));
+  const pages = [...document.querySelectorAll('.page')].map(page => {
+    const box = page.getBoundingClientRect();
+    const rect = (e) => { const q = e.getBoundingClientRect(); return { x: q.left - box.left, y: q.top - box.top, w: q.width, h: q.height }; };
+    return {
+      n: +page.dataset.page, x: box.left + scrollX, y: box.top + scrollY,
+      hot: [...page.querySelectorAll('[data-link]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ link: el.dataset.link, ...rect(el) })),
+    };
+  });
+  return { missing, broken, pages, over: window.__over, read: window.__read };
+}"""
+
+
+def clamp(v):
+    return round(min(1.0, max(0.0, v)), 4)
+
+
+def fractions(r):
+    """Hình chữ nhật trên trang in thành tỉ lệ của trang đã xén."""
+    return {"x": clamp((r["x"] - BLEED) / TRIM_W), "y": clamp((r["y"] - BLEED) / TRIM_H),
+            "w": clamp(min(r["w"], TRIM_W) / TRIM_W),
+            "h": clamp((min(r["y"] + r["h"], BLEED + TRIM_H) - max(r["y"], BLEED)) / TRIM_H)}
+
+
+def main(folder):
+    base = Path(folder).resolve()
+    fonts = json.loads((base / "fonts.json").read_text())
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 760, "height": 940}, device_scale_factor=2)
+        page.goto((base / "book.html").as_uri(), wait_until="networkidle")
+        page.wait_for_function("window.__paginated === true", timeout=120000)
+        page.evaluate("async () => { await document.fonts.ready; }")
+        page.pdf(path=str(base / "book.pdf"), prefer_css_page_size=True, print_background=True)
+        page.evaluate("() => document.documentElement.classList.add('online')")
+        info = page.evaluate(PROBE, fonts)
+        (base / "pages").mkdir(exist_ok=True)
+        for s in info["pages"]:
+            page.screenshot(path=str(base / "pages" / f"{s['n']:02d}.jpg"), type="jpeg", quality=86, full_page=True,
+                            clip={"x": s["x"] + BLEED, "y": s["y"] + BLEED, "width": TRIM_W, "height": TRIM_H})
+        browser.close()
+    out = [{"n": s["n"], "hot": [{"video": None, "quiz": False, "link": h["link"], **fractions(h)} for h in s["hot"]], "write": []} for s in info["pages"]]
+    (base / "book.json").write_text(json.dumps({"width": 1440, "height": 1776, "pages": out}))
+    (base / "read.json").write_text(json.dumps(info["read"], ensure_ascii=False))
+    over, missing, broken = info["over"], info["missing"], info["broken"]
+    print(f"{len(out)} trang; tràn chữ: {over or 'không'}; phông thiếu: {missing or 'không'}; ảnh hỏng: {broken or 'không'}")
+    sys.exit(1 if over or missing or broken else 0)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
