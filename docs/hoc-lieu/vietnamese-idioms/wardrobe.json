@@ -1,0 +1,31 @@
+{
+ "_ghi_chu": "Bản máy đọc của docs/hoc-lieu/vietnamese-idioms/08-trang-phuc-theo-mua-va-su-kien.md (07/12/2026). Chỉ phần quần áo; khuôn mặt, tóc lấy từ nhan-vat.json.",
+ "book1_dong_ha_noi": {
+  "ngay_thuong": {
+   "bong": "a lemon-yellow hooded puffer jacket, dark slim jeans, white sneakers, a soft knitted scarf",
+   "ut": "a navy-blue hoodie under a dark padded jacket, dark jeans, white sneakers, headphones round his neck",
+   "bach": "a blue-grey knitted waistcoat, a brown checked wool scarf, brown trousers, a wool flat cap",
+   "tu": "a thick padded winter jacket over her jade-green ao ba ba blouse, a knitted woollen hat and scarf, black trousers, closed shoes and thick socks, a conical hat in one hand",
+   "thao": "a moss-green padded jacket, a woollen scarf, black trousers, white sneakers",
+   "quan": "a thick dark hoodie under an indigo padded vest, rubber sandals with thick socks"
+  },
+  "quan_pho": {
+   "quan": "an indigo long-sleeved T-shirt under a cream cotton apron, sleeves pushed up because of the steam, a white cloth over one shoulder",
+   "bong": "a warm knitted jumper, sleeves pushed up, no jacket indoors"
+  },
+  "mua_phun_cuoi_chap": {
+   "ghi_chu": "cuối tháng Chạp: thêm ô hoặc áo mưa mỏng, mũ áo khoác, kính mờ hơi nước",
+   "bong": "the yellow puffer jacket with the hood up, holding a small transparent umbrella"
+  },
+  "tet_29_den_mung_1": {
+   "ghi_chu": "áo mới gọn gàng, áo dài là trang phục Tết phổ biến nhất, màu đỏ được chuộng; phong tục chi tiết theo miền chưa xác minh",
+   "bong": "a modern deep-red ao dai with a soft winter coat over it",
+   "ut": "a clean crisp shirt under a smart dark jacket, dark trousers",
+   "bach": "a dark ao dai tunic with a pattern, a neat scarf"
+  }
+ },
+ "cho_tet_ha_noi": {
+  "ghi_chu": "chợ hoa ngoài trời vẫn mặc ấm; đào, quất là cây Tết của Hà Nội",
+  "tat_ca": "warm winter coats and scarves, peach blossom branches and kumquat trees around"
+ }
+}

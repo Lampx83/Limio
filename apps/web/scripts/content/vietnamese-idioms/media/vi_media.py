@@ -50,7 +50,8 @@ def scene_prompt(n):
     for k in sorted(NAMES, key=len, reverse=True):
         txt = txt.replace(k, NAMES[k])
     who = "; ".join(f"{NAMES.get(CAST[w]['ten'].replace('Ông','Ong').replace('Bà','Ba').replace('Chú','Chu').replace('Bố','Bo').replace('Mẹ','Me').replace('Cốm','Com').replace('Bống','Bong').replace('Tư','Tu').replace('Tám','Tam').replace('Út','Ut').replace('Quân','Quan').replace('Thảo','Thao').replace('Bách','Bach'), '')}: {CAST[w]['look']}" for w in sc["who"])
-    return (f"{txt}. {('Characters: ' + who + '. ') if who else ''}Vietnamese family setting in Hanoi in winter, {STYLE}, wide 16:9 composition"), "16:9"
+    outfit = "; ".join(sc.get("outfit", {}).values())   # trang phục riêng của cảnh (docs/.../08-trang-phuc-theo-mua-va-su-kien.md)
+    return (f"{txt}. {('Characters: ' + who + '. ') if who else ''}{('Clothing for this scene: ' + outfit + '. ') if outfit else ''}Vietnamese family setting in Hanoi in winter, {STYLE}, wide 16:9 composition"), "16:9"
 
 
 def submit(key, prompt, ratio):
