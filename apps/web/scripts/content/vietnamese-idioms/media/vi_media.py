@@ -19,6 +19,7 @@ STATE_F = os.path.join(HERE, "state.json")
 state = json.load(open(STATE_F)) if os.path.exists(STATE_F) else {}
 CAST = {c["id"]: c for c in json.load(open(os.path.join(HERE, "..", "nhan-vat.json")))["nhan_vat"]}
 SCENES = json.load(open(os.path.join(HERE, "scenes.json")))
+TOC = json.load(open(os.path.join(HERE, "..", "toc.json")))   # kiểu tóc của Bống theo phim (một phim một kiểu)
 BUSY = ("queued", "running", "processing", "pending")
 QUALITY = os.environ.get("QUALITY", "max")
 
@@ -44,12 +45,19 @@ def char_prompt(cid):
             f"toward the viewer, plain soft light-grey studio background with empty space around, {STYLE}"), "3:4"
 
 
+def look_of(w, n):
+    look = CAST[w]["look"]
+    if w == "bong":
+        look = look.replace(TOC["goc"], TOC["kieu"][TOC["bong_theo_phim"][str(n)]])
+    return look
+
+
 def scene_prompt(n):
     sc = SCENES[str(n)]
     txt = sc["p"]
     for k in sorted(NAMES, key=len, reverse=True):
         txt = txt.replace(k, NAMES[k])
-    who = "; ".join(f"{NAMES.get(CAST[w]['ten'].replace('Ông','Ong').replace('Bà','Ba').replace('Chú','Chu').replace('Bố','Bo').replace('Mẹ','Me').replace('Cốm','Com').replace('Bống','Bong').replace('Tư','Tu').replace('Tám','Tam').replace('Út','Ut').replace('Quân','Quan').replace('Thảo','Thao').replace('Bách','Bach'), '')}: {CAST[w]['look']}" for w in sc["who"])
+    who = "; ".join(f"{NAMES.get(CAST[w]['ten'].replace('Ông','Ong').replace('Bà','Ba').replace('Chú','Chu').replace('Bố','Bo').replace('Mẹ','Me').replace('Cốm','Com').replace('Bống','Bong').replace('Tư','Tu').replace('Tám','Tam').replace('Út','Ut').replace('Quân','Quan').replace('Thảo','Thao').replace('Bách','Bach'), '')}: {look_of(w, n)}" for w in sc["who"])
     outfit = "; ".join(sc.get("outfit", {}).values())   # trang phục riêng của cảnh (docs/.../08-trang-phuc-theo-mua-va-su-kien.md)
     return (f"{txt}. {('Characters: ' + who + '. ') if who else ''}{('Clothing for this scene: ' + outfit + '. ') if outfit else ''}Vietnamese family setting in Hanoi in winter, {STYLE}, wide 16:9 composition"), "16:9"
 
