@@ -9,6 +9,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FILM = os.path.join(HERE, "assets", "film")
 FPS = 24
 BEFORE, AFTER = 2.0, 1.0
+# Video Rosie (short=True): clip LTX đọc xong câu rồi còn «lẩm bẩm» thêm một câu rơi từ lời nhắc ("After that, nobody speaks again."), bắt đầu
+# ~0,15 s sau chữ cuối nhưng nhỏ tiếng nên dò theo độ to không thấy. Để đuôi 1 s thì khán giả nghe nhân vật mở sang câu mới rồi bị cắt
+# (thầy 07/12). Nên tiếng tắt ngay sau câu thật (0,15 s), còn hình chạy thêm 1,3 s để nhân vật khép xong cử chỉ: cắt hình sớm (0,55 s) thì thầy
+# vẫn thấy nhân vật đang diễn dở. Phần hình sau tiếng là im lặng, miệng nhép nhẹ là hạn chế của clip đã sinh (sửa ở lời nhắc cho clip mới).
+AFTER_SHORT, AUDIO_TAIL_SHORT = 1.3, 0.15
 SYNC = "aresample=48000:async=1:first_pts=0"   # tiếng bắt đầu muộn hơn hình thì lấp lặng
 SPEECH = {}                                    # {số cảnh: (đầu, cuối)} đặt tay khi dò theo độ to bị lệch
 
@@ -79,8 +84,9 @@ def prepare(folder=FILM, short=False, speech=SPEECH, extra=None):
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-vf", f"scale=1920:-2:flags=lanczos,crop=1920:804:0:40,fps={FPS}", "-q:v", "3", os.path.join(frames, "%04d.jpg")], check=True)
         d = duration(p)
         s0, s1 = speech.get(n) or sound_window(p, d)
+        after = AFTER_SHORT if short else AFTER
         scenes.append({"clip": p, "dir": f"{rel}/{os.path.basename(frames)}/", "frames": len(os.listdir(frames)), "d": d, "s0": s0, "s1": s1,
-                       "len": BEFORE + (s1 - s0) + AFTER, "before": BEFORE})
+                       "len": BEFORE + (s1 - s0) + after, "before": BEFORE, "after": after, "audioTail": AUDIO_TAIL_SHORT if short else AFTER})
     F = {"fps": FPS, "scenes": scenes}
     scenes[0]["at"] = 0.0
     F["idiom"] = scenes[0]["len"] + 0.35
@@ -111,9 +117,10 @@ def soundtrack(out, F, tick, ting, folder=None, name="phim"):
         filt.append(f"[{i}:a]{chain}aresample=48000,aformat=channel_layouts=stereo,adelay={int(at * 1000)}:all=1[a{i}]")
 
     for s in F["scenes"]:
-        a, b = max(0.0, s["s0"] - BEFORE), min(s["d"], s["s1"] + AFTER)
+        a, b = max(0.0, s["s0"] - BEFORE), min(s["d"], s["s1"] + s.get("audioTail", AFTER))
+        fade = 0.12 if s.get("audioTail", AFTER) < AFTER else 0.25
         add(s["clip"], s["at"] + max(0.0, BEFORE - s["s0"]),
-            f"{SYNC},atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.12,afade=t=out:st={b - a - 0.25:.3f}:d=0.25,")
+            f"{SYNC},atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.12,afade=t=out:st={b - a - fade:.3f}:d={fade},")
     idiom = os.path.join(folder or os.path.join(HERE, "assets"), "idiom.wav")
     add(idiom, F["idiom"], voice_chain(idiom))
     for m in ("c3", "c2", "c1"): add(tick, F[m])
