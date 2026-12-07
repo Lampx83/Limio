@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "media"))
 KIND = "idiom-progress"
 KEY = "ops:content-progress:english-idioms"
 STALE_HOURS = 3
+# trang quản lý khoá English Idioms trên limio.vn (thầy 07/12 hỏi đúng trang này); máy khác đặt COURSE_PAGE
+COURSE_PAGE = os.environ.get("COURSE_PAGE", "/instructor/courses/d5f5a188-d99e-457d-bfee-f1c0b68d7b9d?tab=content")
 
 
 def when(project):
@@ -21,11 +23,18 @@ def when(project):
     except ValueError: return None
 
 
+def unpack(params):
+    """Bảng trong params: `z` = JSON nén gzip + base64 (film/tien_do.pack). Hỏng thì None."""
+    import base64, binascii, gzip, zlib
+    try: return json.loads(gzip.decompress(base64.b64decode(params.get("z") or "")))
+    except (ValueError, OSError, EOFError, binascii.Error, zlib.error): return None
+
+
 def latest(jobs):
     """Bảng mới nhất (theo updatedAt) trong các việc idiom-progress; không có thì None."""
     best = None
     for job in jobs:
-        project = (job.get("params") or {}).get("project")
+        project = unpack(job.get("params") or {})
         if not isinstance(project, dict) or when(project) is None or not isinstance(project.get("groups"), list): continue
         if best is None or when(project) > when(best): best = project
     return best
@@ -51,6 +60,7 @@ def merge(project, applied, book, now):
     cells = [c for r in rows for c in r["cells"].values() if c["state"] != "na"]
     done = sum(c["state"] == "done" for c in cells)
     pct = round(100 * done / len(cells)) if cells else 0
+    project["link"] = {"label": "Mở trang quản lý khoá", "href": COURSE_PAGE}
     project["stats"] = [{"label": "Book 1 hoàn thành", "value": f"{pct}%", "hint": f"{done}/{len(cells)} công đoạn xong (5 bài × 5 công đoạn)"}] + list(project.get("stats") or [])
     age = when(project)
     if age and (now - age).total_seconds() > STALE_HOURS * 3600:

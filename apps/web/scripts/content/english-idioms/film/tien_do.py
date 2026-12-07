@@ -139,10 +139,30 @@ def digest(project):
     return hashlib.md5(json.dumps({k: v for k, v in project.items() if k != "updatedAt"}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+PARAMS_MAX = 3900                     # Vidgen nhận params dưới 4096 ký tự; bảng đầy đủ ~15 KB, nén gzip + base64 còn ~2,4 KB
+
+
+def pack(project):
+    """Bảng nén gzip + base64 cho vừa params của Vidgen. Quá cỡ thì bỏ dần lời giải thích ở bảng Từng phim rồi bỏ cả bảng đó."""
+    import base64, copy, gzip
+    def z(p): return base64.b64encode(gzip.compress(json.dumps(p, ensure_ascii=False, separators=(",", ":")).encode(), 9)).decode()
+    text = z(project)
+    if len(text) <= PARAMS_MAX: return text
+    slim = copy.deepcopy(project)
+    for g in slim["groups"][1:]:
+        for r in g["rows"]:
+            for c in r["cells"].values(): c.pop("detail", None)
+    text = z(slim)
+    if len(text) <= PARAMS_MAX: return text
+    slim["groups"] = slim["groups"][:1]
+    slim.setdefault("notes", []).append("Bảng Từng phim quá lớn để gửi qua Vidgen nên bị lược.")
+    return z(slim)
+
+
 def push(call, project):
-    """Một việc idiom-progress mang bảng trong params; tự nhận và đóng các việc idiom-progress để hàng đợi không treo."""
+    """Một việc idiom-progress mang bảng (nén) trong params; tự nhận và đóng các việc idiom-progress để hàng đợi không treo."""
     call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": "Idioms tiến độ · Book 1", "group": KIND, "group_label": "Idioms: bảng tiến độ",
-                                      "media": "video", "params": {"project": project}, "est_seconds": 1, "gpu_plan": "none",
+                                      "media": "video", "params": {"z": pack(project)}, "est_seconds": 1, "gpu_plan": "none",
                                       "dedupe_key": f"{KIND}:{PROJECT}:{digest(project)[:12]}:{project['updatedAt'][:13]}"}]})
     for _ in range(20):
         job = (call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]}) or {}).get("job")
