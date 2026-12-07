@@ -23,6 +23,14 @@ export interface IdiomsCopy {
   booksSub: string;
   bookOpen: string;
   bookSoon: string;
+  bookMore: string;
+  bookTitles: string[];
+  tasteTitle: string;
+  tasteSub: string;
+  taste: Array<{ img: string; idiom: string; mean: string }>;
+  familyTitle: string;
+  familySub: string;
+  family: Array<{ img: string; name: string; role: string }>;
   bookIntro: string;
   stepsTitle: string;
   steps: Array<{ t: string; d: string }>;
@@ -67,6 +75,30 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     booksSub: "Start with Book 1. The next Books are on the way.",
     bookOpen: "Open now",
     bookSoon: "Coming soon",
+    bookMore: "More Books",
+    bookTitles: ["Everyday Favorites", "Out and About", "Taking Chances", "Home and Heart", "Work and Life"],
+    tasteTitle: "A taste of Book 1",
+    tasteSub: "Every idiom has its own hand-drawn picture. Here are six of the thirty.",
+    taste: [
+      { img: "piece-of-cake", idiom: "a piece of cake", mean: "something very easy" },
+      { img: "couch-potato", idiom: "couch potato", mean: "a person who sits and watches TV all day" },
+      { img: "break-the-ice", idiom: "break the ice", mean: "start a friendly talk with someone new" },
+      { img: "hit-the-nail", idiom: "hit the nail on the head", mean: "say exactly the right thing" },
+      { img: "sleep-on-it", idiom: "sleep on it", mean: "wait until tomorrow to decide" },
+      { img: "spilled-milk", idiom: "don’t cry over spilled milk", mean: "don’t be sad about what is already done" },
+    ],
+    familyTitle: "Meet Rosie’s family",
+    familySub: "The same people act out the idioms in the films, so you always know who is talking.",
+    family: [
+      { img: "rosie", name: "Rosie", role: "7, takes everything literally" },
+      { img: "arthur", name: "Grandpa Arthur", role: "72, loves old stories" },
+      { img: "claire", name: "Claire", role: "Rosie’s mom" },
+      { img: "ben", name: "Ben", role: "runs a bakery café" },
+      { img: "oscar", name: "Oscar", role: "9, the curious neighbor" },
+      { img: "alfie", name: "Alfie", role: "4, copies everything" },
+      { img: "june", name: "Grandma June", role: "gardener, full of sayings" },
+      { img: "marmalade", name: "Marmalade", role: "a proud ginger cat" },
+    ],
     bookIntro: "Book 1: Everyday Favorites",
     stepsTitle: "How it works",
     steps: [
@@ -114,6 +146,30 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     booksSub: "Bắt đầu với Book 1. Các Book tiếp theo đang được làm.",
     bookOpen: "Mở học ngay",
     bookSoon: "Sắp ra mắt",
+    bookMore: "Xem thêm các Book",
+    bookTitles: ["Everyday Favorites", "Out and About", "Taking Chances", "Home and Heart", "Work and Life"],
+    tasteTitle: "Nếm thử Book 1",
+    tasteSub: "Mỗi thành ngữ có một bức tranh vẽ tay riêng. Đây là sáu trong ba mươi bức.",
+    taste: [
+      { img: "piece-of-cake", idiom: "a piece of cake", mean: "việc rất dễ" },
+      { img: "couch-potato", idiom: "couch potato", mean: "người suốt ngày ngồi xem tivi" },
+      { img: "break-the-ice", idiom: "break the ice", mean: "mở lời làm quen cho bớt ngại" },
+      { img: "hit-the-nail", idiom: "hit the nail on the head", mean: "nói trúng phóc" },
+      { img: "sleep-on-it", idiom: "sleep on it", mean: "để mai hẵng quyết định" },
+      { img: "spilled-milk", idiom: "don’t cry over spilled milk", mean: "đừng tiếc điều đã qua" },
+    ],
+    familyTitle: "Làm quen với nhà Rosie",
+    familySub: "Những người này diễn các thành ngữ trong phim, nên bạn luôn biết ai đang nói.",
+    family: [
+      { img: "rosie", name: "Rosie", role: "7 tuổi, hiểu mọi thứ theo nghĩa đen" },
+      { img: "arthur", name: "Grandpa Arthur", role: "72 tuổi, mê kể chuyện xưa" },
+      { img: "claire", name: "Claire", role: "mẹ của Rosie" },
+      { img: "ben", name: "Ben", role: "chủ tiệm bánh và cà phê" },
+      { img: "oscar", name: "Oscar", role: "9 tuổi, cậu hàng xóm tò mò" },
+      { img: "alfie", name: "Alfie", role: "4 tuổi, bắt chước mọi thứ" },
+      { img: "june", name: "Grandma June", role: "làm vườn, hay nói tục ngữ" },
+      { img: "marmalade", name: "Marmalade", role: "cô mèo vàng kiêu kỳ" },
+    ],
     bookIntro: "Book 1: Everyday Favorites",
     stepsTitle: "Học như thế nào",
     steps: [
