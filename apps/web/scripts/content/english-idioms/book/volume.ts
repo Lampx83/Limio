@@ -84,6 +84,7 @@ function imprintPage(volume: Volume): Page {
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
       <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>December 2026.<br>Published by Limio, limio.vn.</p>
       <p>Where to read more about each idiom, and where the stories come from: from page ${pageOf("sources")}.</p>
+      <p>Pictures, films and audio made with Vidgen, vidgen.vn.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
   };
 }
