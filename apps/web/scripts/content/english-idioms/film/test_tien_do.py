@@ -45,9 +45,17 @@ class ProjectTest(unittest.TestCase):
     def test_book_1_has_five_lessons_of_six_films(self):
         p = project()
         self.assertEqual(len(KEYS), 240)
-        self.assertEqual([r["label"].split(" · ")[0] for r in p["groups"][0]["rows"]], [f"Lesson {n}" for n in range(1, 6)])
+        self.assertEqual([r["label"].split(" · ")[0] for r in p["groups"][0]["rows"]], [f"Bài {n}" for n in range(1, 6)])
         self.assertEqual(len(p["groups"][1]["rows"]), 30)
         self.assertEqual(p["stats"][0]["value"], "0/240")
+
+    def test_films_are_numbered_1_to_30_in_book_order(self):
+        rows = project()["groups"][1]["rows"]
+        self.assertEqual([int(r["label"].split(" · ")[0]) for r in rows], list(range(1, 31)))
+        self.assertEqual(rows[0]["label"], "1 · practice makes perfect")
+        self.assertEqual((rows[6]["sub"], rows[29]["sub"]), ("Book 1, bài 2", "Book 1, bài 5"))
+        self.assertEqual(project()["groups"][0]["rows"][1]["sub"], "Book 1, phim 7–12")
+        self.assertEqual(tien_do.place(606), (2, 1))
 
     def test_lesson_counts_pieces_that_passed(self):
         frames = [k for k in KEYS if k.startswith("bai602") and not k[-2:] in tien_do.CLIPS]
