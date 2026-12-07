@@ -6,7 +6,9 @@ vidgen-lesson:2), câu thoại đọc bằng giọng tiếng Việt của Vidgen
 vidgen-render:1, `sh run.sh rosie …`). Phụ đề là chữ của khuôn, không vẽ vào ảnh. Toàn bộ chạy CPU trên 232.
 
   python3 vi_anh4.py 1 [2 …]            # viết ~/idiom-templates/assets/rosie/vi-b1/{phim.json, vNN/canh-1..4.mp4, idiom.wav}
-  cd ~/idiom-templates && sh run.sh rosie assets/rosie/vi-b1 out-vi-b1 --only v01
+  cd ~/idiom-templates && sh run.sh rosie assets/rosie/vi-b1 out-vi-b1-full --only v01 --full
+
+Phim dựng «tràn khung» (--full, thầy 07/12): ảnh trọn 16:9, không dải tên thành ngữ ở trên, lời thoại đè lên đáy ảnh.
 
 Giọng theo nhân vật (bảng VOICES) là lựa chọn ban đầu, chưa ai nghe duyệt.
 """
@@ -49,7 +51,7 @@ def scene(image, voice, out, direction):
     home = os.path.expanduser("~")
     mounts = [x for d in ("vi-film", "idiom-film", "idiom-templates") for x in ("-v", f"{home}/{d}:{home}/{d}")]
     subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", *mounts, "--entrypoint", "python3",
-                    "vidgen-lesson:2", ZOOM, image, voice, out, str(LEAD), str(TAIL), direction], check=True)
+                    "vidgen-lesson:2", os.path.join(HERE, "vi_zoom.py"), ZOOM, image, voice, out, str(LEAD), str(TAIL), direction], check=True)   # 1920×1080
     return [LEAD, round(LEAD + seconds(voice), 3)]
 
 
