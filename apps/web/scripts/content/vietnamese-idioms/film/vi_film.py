@@ -17,6 +17,7 @@ ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
 from vidgen import call
 from vi_soat import problems_of
+import ship
 
 OUT = os.path.expanduser(os.environ.get("FILM_OUT", "~/vi-film/out"))
 ST = os.path.join(OUT, "film.json")
@@ -174,18 +175,23 @@ def take(todo):
     j = c.get("job")
     if not j: print("chưa có việc:", c.get("reason"), flush=True); return False
     key = (j.get("params") or {}).get("key")
-    if key not in todo or st.get(key, {}).get("file"):
+    have = st.get(key, {}).get("file")
+    if have and os.path.exists(have):                 # đã sinh ở việc khác: gửi tệp đó lên rồi mới báo xong (thầy 07/12: xong là phải xem được)
+        ship.upload(call, j["id"], have, WORKER, name=key + os.path.splitext(path_of(key))[1])
         call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": 0, "result": {"key": key}}); return True
+    if key not in todo:                               # không thuộc lượt chạy này: trả về hàng, không báo xong khi chưa có tệp
+        call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": "chờ lượt chạy có mục này"}); time.sleep(60); return True
     dep = next((d for d in needs(key) if not os.path.exists(path_of(d))), None)
     if dep:
         call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": f"chờ {dep}"}); print("chờ", dep, "cho", key, flush=True); time.sleep(60); return True
     try:
         p, dt = run(j["id"], key)
-        call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}})
         seed = seed_of(key)
         try: bad = problems_of(key, p) if key[4:5] in ("c", "k") else []
         except Exception as e:                        # máy soát hỏng: giữ clip, ghi chưa soát để soát lại sau
             bad = []; st[key] = {"chua_soat": f"{type(e).__name__}: {e}"[:200]}; print("chưa soát được", key, e, flush=True)
+        ship.upload(call, j["id"], p, WORKER, name=key + os.path.splitext(path_of(key))[1])   # tệp lên trước rồi mới done (cả bản soát hỏng, để xem được)
+        call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key, "seed": seed, **({"loi_soat": bad} if bad else {})}})
         if bad:                                      # cất bản hỏng (không xoá), xếp lại với hạt giống khác
             old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
             os.replace(p, os.path.join(old, f"{key}-s{seed}" + os.path.splitext(p)[1]))
