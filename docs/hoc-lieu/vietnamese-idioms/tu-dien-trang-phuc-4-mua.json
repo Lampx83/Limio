@@ -1,0 +1,96 @@
+{
+ "_ghi_chu": "Từ điển trang phục cho 12 Book (thầy Lâm 07/12/2026: sách có 4 mùa, nhiều vùng miền, lễ hội, đầu tư trang phục phong phú). Mô tả tiếng Anh để dán vào lệnh vẽ; mục nào ghi 'chua_xac_minh' thì chưa có nguồn, chỉ dùng sau khi tra ảnh tham khảo. Một phim 4 cảnh = một bộ đồ + một kiểu tóc (toc.json). Nhân vật nào cũng giữ màu nhận diện: Bống vàng chanh, ông Bách xám xanh, bà Tư xanh ngọc, Chú Út xanh navy, bố Quân chàm, mẹ Thảo xanh rêu, bác Tám tím.",
+ "xuan": {
+  "tet_bac": {
+   "bong": "a modern deep-red ao dai in soft silk with a thin warm coat over it, hair in a neat low bun",
+   "ut": "a crisp pale shirt under a smart dark jacket, dark trousers, leather shoes",
+   "bach": "a dark patterned ao dai tunic with a neat scarf",
+   "tu": "a jade-green ao dai with small flowers, a thin shawl",
+   "thao": "a moss-green ao dai with a warm coat",
+   "quan": "a clean indigo shirt and dark trousers, a neat vest",
+   "tam": "a purple ao dai with a flower-print shawl"
+  },
+  "mua_phun_nom": {
+   "ghi_chu": "cuối tháng Giêng đến tháng Ba ở Hà Nội: mưa phùn, nồm ẩm, 16–20°C theo báo",
+   "bong": "a thin lemon-yellow windbreaker over a light T-shirt, a small transparent umbrella",
+   "ut": "a light grey rain jacket with the hood down",
+   "tam": "a thin floral raincoat poncho and a plastic umbrella"
+  },
+  "hoi_xuan_lang": {
+   "ghi_chu": "chua_xac_minh: trang phục lễ hội cụ thể của từng nơi chưa tra; chỉ vẽ gợi, không nêu tên",
+   "bong": "a simple pale-yellow ao dai tunic over trousers, a crown braid",
+   "tu": "a four-panel brown tunic (ao tu than, the northern style) with a plain scarf — nguồn: mô tả chung về áo tứ thân; chi tiết lễ hội chua_xac_minh"
+  }
+ },
+ "he": {
+  "nong_bac": {
+   "bong": "a short-sleeved pale-yellow cotton T-shirt, light shorts or knee-length cotton trousers, plastic sandals, a straw hat",
+   "ut": "a light cotton T-shirt, shorts, sandals, a small backpack",
+   "quan": "a sleeveless cotton vest or short-sleeved shirt, a cloth over the shoulder, rubber sandals",
+   "bach": "a short-sleeved checked shirt, light trousers, a straw hat"
+  },
+  "mien_nam_song_nuoc": {
+   "ghi_chu": "ao ba ba là áo rộng, khuy cài trước, không cổ, không xẻ tà, gắn với nông dân Tây Nam Bộ và cả sinh hoạt thường ngày lẫn lễ hội (có nguồn); khăn rằn: chua_xac_minh",
+   "bong": "a pale cotton ao ba ba with small flowers, light trousers, a conical hat, sandals",
+   "tu": "a small-flower jade-green ao ba ba, black silk trousers, a conical hat",
+   "ut": "a short-sleeved cotton shirt, rolled-up trousers, sandals, a conical hat borrowed from a boatman",
+   "quan": "a short-sleeved cotton shirt, light trousers"
+  },
+  "mua_chieu": {
+   "bong": "a light rain poncho over the T-shirt, bare ankles, plastic sandals",
+   "tam": "a thin nylon raincoat in a pale colour"
+  }
+ },
+ "thu": {
+  "trung_thu": {
+   "ghi_chu": "Trung thu còn gọi là Tết trẻ em (Nhân Dân); trang phục riêng của trẻ ở Trung thu: chua_xac_minh",
+   "bong": "a light cardigan in soft yellow over a white blouse, long trousers, canvas shoes, holding a paper lantern with no writing",
+   "ut": "a light shirt with a thin jacket, holding a star lantern"
+  },
+  "khai_giang": {
+   "ghi_chu": "áo dài trắng dần thành đồng phục nữ sinh ở nhiều nơi (Giáo dục Việt Nam); quy định từng trường chua_xac_minh",
+   "bong": "a white ao dai with white trousers for the school opening ceremony, hair in a neat low bun or a tidy ponytail"
+  },
+  "cuoi_hoi_mua_cuoi": {
+   "ghi_chu": "chua_xac_minh phong tục từng miền",
+   "bong": "a soft pastel ao dai, hair in a neat low bun, a small clutch",
+   "ut": "a smart shirt and waistcoat",
+   "quan": "a clean dark shirt and trousers",
+   "thao": "a muted-colour ao dai",
+   "bach": "a dark ao dai tunic with a neat scarf",
+   "tu": "a jade-green ao dai"
+  },
+  "se_lanh_cuoi_thu": {
+   "bong": "a thin pale-yellow knit cardigan over a white shirt, long trousers, canvas shoes",
+   "ut": "a thin hoodie, jeans, sneakers",
+   "bach": "a light cardigan over a buttoned shirt, trousers"
+  }
+ },
+ "dong": {
+  "o_nha_mong": {
+   "bong": "a thin lightweight lemon-yellow fine-knit long-sleeved sweater, loose light-grey cotton house trousers, brown rubber house sandals",
+   "ut": "a thin navy sweatshirt, light cotton trousers, house sandals",
+   "bach": "a thin blue-grey knitted waistcoat over a buttoned shirt",
+   "quan": "a long-sleeved indigo cotton T-shirt, sleeves pushed up"
+  },
+  "ra_ngoai_lanh": {
+   "bong": "a cream wool coat, a soft knitted scarf, white sneakers, the yellow sweater showing at the collar",
+   "ut": "a dark padded jacket over the navy hoodie, headphones round his neck",
+   "bach": "a brown checked wool scarf, a wool flat cap, a long dark coat",
+   "tu": "a thick padded winter jacket over her jade-green blouse, a woollen hat and scarf, closed shoes and thick socks (nguồn: Hà Nội lạnh hơn Cần Thơ)",
+   "thao": "a moss-green padded jacket and a woollen scarf",
+   "quan": "a thick dark hoodie under an indigo padded vest"
+  },
+  "ong_cong_ong_tao": {
+   "ghi_chu": "chua_xac_minh phong tục; chỉ vẽ nhà bếp, mâm cúng đơn giản, không chữ",
+   "bong": "the thin yellow sweater with a plain apron, sleeves pushed up",
+   "quan": "an indigo T-shirt and a cream apron"
+  }
+ },
+ "theo_vung": {
+  "bac": "trời lạnh hơn, áo dài miền Bắc cổ cứng hơn, chất liệu dày hơn (nguồn: Vietnam Tourism); áo tứ thân bốn vạt gắn với miền Bắc (Wikipedia)",
+  "trung": "áo dài được phụ nữ Đàng Trong mặc nhiều (nguồn: tài liệu lịch sử áo dài); chi tiết nón, màu sắc Huế: chua_xac_minh",
+  "nam": "nóng quanh năm, áo bà ba rộng, nón lá, chất liệu mỏng; khăn rằn chua_xac_minh",
+  "dan_toc_thieu_so": "chua_xac_minh, chưa đưa vào ảnh đến khi tra ảnh tham khảo đáng tin"
+ }
+}

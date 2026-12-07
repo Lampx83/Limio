@@ -38,7 +38,7 @@ Bà quen khí hậu nóng quanh năm, nên khi lên Hà Nội mùa đông bà m�
 | Khai giảng (đầu tháng 9), Trung thu (rằm tháng Tám), giỗ, đám cưới | chưa lập bảng trang phục; **chưa xác minh** | | cần tra khi viết Book liên quan |
 
 ## 4b. Áo dài chỉ ở dịp riêng (thầy Lâm 07/12/2026)
-Bống mặc **áo len đan tay vàng chanh, quần vải rộng, tất, dép nhựa** ở nhà và quán; ra ngoài thêm áo khoác nỉ kem và khăn (không còn áo phao vàng). **Áo dài** là lễ phục nên chỉ xuất hiện ở: Tết; lễ ở trường (khai giảng, 20/11; quy định áo dài từng trường **chưa xác minh**); đám cưới, giỗ họ hàng; chụp ảnh gia đình. Chi tiết trong `wardrobe.json` mục `ao_dai_cac_dip_khac`.
+Bống mặc **áo len dệt kim mỏng vàng chanh, quần cotton rộng, dép nhựa** ở nhà và quán (ở nhà không mặc dày, thầy dặn 07/12); ra ngoài thêm áo khoác nỉ kem và khăn (không còn áo phao vàng). **Áo dài** là lễ phục nên chỉ xuất hiện ở: Tết; lễ ở trường (khai giảng, 20/11; quy định áo dài từng trường **chưa xác minh**); đám cưới, giỗ họ hàng; chụp ảnh gia đình. Chi tiết trong `wardrobe.json` mục `ao_dai_cac_dip_khac`.
 
 ## 5. Việc kế tiếp
 - `wardrobe.json` có bộ đồ theo bối cảnh cho từng nhân vật Book 1 (ngày thường, quán phở, chợ, Tết); lệnh vẽ lấy `look` cho khuôn mặt rồi thay phần quần áo theo bối cảnh của cảnh.
