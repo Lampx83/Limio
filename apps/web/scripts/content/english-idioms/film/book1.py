@@ -4,6 +4,7 @@ Mỗi phim bốn cảnh: 1 nghĩa đen (câu trọn vẹn có thành ngữ) · 2
 Khoá học 100% tiếng Anh nên không có lời Việt. «couch potato» dùng lại nguyên phim bai001d đã duyệt.
 HEADS: số (người, con vật) trong từng khung theo mô tả, cho máy soát (soat.py).
 """
+import onecast
 from voices import (AMARA, BEN, CLAIRE, DALTON, DANI, GRACE, GRANDPA, HARPER, IVY, JASPER, JOE, JUNE, LEO, MARCUS, MAYA, NINA,
                     OSCAR, PENNINGTON, ROSIE, S, TILLY)
 
@@ -18,7 +19,7 @@ def F(idiom, hl, en, sense, ask, *shots):
 
 def films(approved):
     """approved: phim đã có (lessons.py), để lấy lại «couch potato»."""
-    return {
+    out = {
         # ——— Lesson 1 · Working Hard and Taking It Easy
         "bai601a": F("practice makes perfect", "practice makes perfect", "doing something again and again makes you good at it", "Try, try again", "Practice that makes things",
             s(["ben", "rosie"], None, "in the family kitchen, many lopsided flat pancakes lie all over the floor and one even hangs from the ceiling lamp; the little girl holds a frying pan with one perfectly round golden pancake flying above it and the broad ginger-bearded man claps; exactly two people",
@@ -316,6 +317,8 @@ def films(approved):
               "the deckchair snaps shut around his leg", JUNE, "Careful, Arthur. Don't lose your temper with that deckchair!", "the deckchair springs open and he falls into it"),
         ),
     }
+    onecast.apply(out)                          # 07/12: cảnh 2–4 dùng đúng cặp nhân vật của cảnh 1 (xem onecast.py)
+    return out
 
 
 _ = lambda *pairs: [p if isinstance(p, tuple) else (p, 0) for p in pairs]
@@ -332,3 +335,5 @@ HEADS = {
     "bai605a": _(2, 2, 2, 2), "bai605b": _(2, 2, 2, (1, 2)), "bai605c": _((2, 1), 2, 2, 2), "bai605d": _(2, 2, 2, 2),
     "bai605e": _((1, 1), 2, 2, 2), "bai605f": _(2, 2, 2, 2),
 }
+for _film, (_shots, _counts) in onecast.NEW.items():                 # cảnh 2–4 theo onecast.py (cảnh 1 giữ nguyên)
+    HEADS[_film] = HEADS[_film][:1] + _(*_counts)
