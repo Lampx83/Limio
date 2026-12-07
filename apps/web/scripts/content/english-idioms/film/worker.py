@@ -25,6 +25,9 @@ from sets import SETS, LOOK as SET_LOOK, NEG as SET_NEG
 
 # Clip phim bài học sinh ở Full HD (thầy chọn 07/12/2026; khổ "hd" của vidgen-genai: 1920×1080, ~320 s một clip 8 s). Đặt CLIP_SIZE=16:9 để quay lại 720p.
 CLIP_SIZE = os.environ.get("CLIP_SIZE", "hd")
+# Ảnh (khung phim, chân dung) cũng Full HD (thầy 07/12/2026: «tranh bạn cũng cần để ở FullHD», tranh mẫu ≥1024 ngang, chân dung cao hơn): khổ "hd" của vidgen-genai = 1920×1080.
+# Trước đó khung sửa ra ~1 MP (1392×752). Đặt IMAGE_SIZE=16:9 để quay lại 1664×928.
+IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
@@ -151,7 +154,7 @@ def lesson_body(key, seed):
     cap = ", and the old bearded grandfather always keeps his flat tweed cap on his head, never bareheaded" if "arthur" in c["who"] or "arthur" in shots[0]["who"] else ""
     keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
             (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
-    body = {"kind": "ref", "size": "16:9", "seed": seed, "image": b64(refs[0]),
+    body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]),
             "prompt": f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}."}
     if refs[1:]: body["images"] = [b64(r) for r in refs[1:]]
     if os.environ.get("LESSON_QUALITY") == "high": body.update(quality="high", negative_prompt=NEG_TOON)   # "high" mất ~11 phút một khung
@@ -176,8 +179,8 @@ def body_for(key, shots):
         style = f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}."
         shot = "Character portrait, one character alone, centred, shown from head to knees, friendly characteristic pose, facing the camera, plain soft warm studio backdrop, clear sky indoors, no cloud, no rain"
         if c["ref"]:
-            return {"kind": "edit", "size": "16:9", "seed": seed, "quality": "high", "negative_prompt": NEG_TOON, "image": b64(path_of(c["ref"])), "prompt": KEEP_ONLY[c["id"]]}
-        body = {"kind": "image", "size": "16:9", "seed": seed, "prompt": f"{style} {shot}: {c['look']}."}
+            return {"kind": "edit", "size": IMAGE_SIZE, "seed": seed, "quality": "high", "negative_prompt": NEG_TOON, "image": b64(path_of(c["ref"])), "prompt": KEEP_ONLY[c["id"]]}
+        body = {"kind": "image", "size": IMAGE_SIZE, "seed": seed, "prompt": f"{style} {shot}: {c['look']}."}
         if o.get("quality"): body.update(quality=o["quality"], negative_prompt=NEG_TOON)
         return body
     if key.startswith("opt"):
