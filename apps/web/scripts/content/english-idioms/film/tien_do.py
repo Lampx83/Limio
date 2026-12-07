@@ -32,6 +32,14 @@ SERVICES = (("idiom-film", "Sinh khung và clip, soát rồi sinh lại"), ("idi
 EVERY, HEARTBEAT = 600, 3600
 
 
+PER_BOOK, FIRST = 5, 601                # mỗi Book 5 bài; bài 601 là bài 1 của Book 1 (mã 600+n chỉ là mã máy, không hiện cho người đọc)
+
+
+def place(lesson):
+    """(Book, bài thứ mấy trong Book) của một mã bài."""
+    return (lesson - FIRST) // PER_BOOK + 1, (lesson - FIRST) % PER_BOOK + 1
+
+
 def films(lesson):
     return sorted(k for k in LESSON_FILMS if k.startswith(f"bai{lesson:03d}"))
 
@@ -76,13 +84,17 @@ def build_project(verdicts, md5, build_state, fingerprint, services, now=None):
         for film in films(lesson):
             cells = {p: piece(f"{film}-{p}", verdicts, md5) for p in FRAMES + CLIPS}
             frame_cells += [cells[p] for p in FRAMES]; clip_cells += [cells[p] for p in CLIPS]
-            film_rows.append({"label": f"{film[3:]} · {LESSON_FILMS[film]['idiom']}", "sub": f"Lesson {lesson - 600}", "cells": cells})
+            book, nth = place(lesson)
+            number = (nth - 1) * len(films(lesson)) + films(lesson).index(film) + 1      # phim thứ mấy trong Book
+            film_rows.append({"label": f"{number} · {LESSON_FILMS[film]['idiom']}", "sub": f"Book {book}, bài {nth}", "cells": cells})
         frames_all += frame_cells; clips_all += clip_cells
         entry = build_state.get(str(lesson))
         ready = soat.ready(lesson, verdicts, md5)
         rap = rap_cell(lesson, ready, entry, fingerprint(lesson, md5) if ready else None)
         shipped = (entry or {}).get("fp") if rap["state"] == "done" else None
-        lesson_rows.append({"label": f"Lesson {lesson - 600} · {TOPICS[lesson]}", "sub": f"bài {lesson}, 6 phim", "lesson": lesson, "fp": shipped,
+        book, nth = place(lesson)
+        first = (nth - 1) * len(films(lesson)) + 1
+        lesson_rows.append({"label": f"Bài {nth} · {TOPICS[lesson]}", "sub": f"Book {book}, phim {first}–{first + len(films(lesson)) - 1}", "lesson": lesson, "fp": shipped,
                             "cells": {"khung": count_cell(frame_cells), "clip": count_cell(clip_cells), "rap": rap,
                                       "web": {"state": "todo", "detail": "224 chưa điền"}, "sach": {"state": "todo", "detail": "224 chưa điền"}}})
     pieces = frames_all + clips_all
@@ -97,10 +109,10 @@ def build_project(verdicts, md5, build_state, fingerprint, services, now=None):
                   {"label": "Đang sinh lại", "value": str(redo), "hint": "soát thấy lỗi (chữ, thừa tay, sai thoại...), đổi hạt giống"},
                   {"label": "Cần người xem", "value": str(review), "hint": "hết lượt tự sinh lại"}],
         "pipelines": [{"name": name, "status": "đang chạy" if services.get(name) else "đang dừng", "note": note} for name, note in SERVICES],
-        "groups": [{"id": "bai", "title": "Từng bài", "note": "Ô «Khung hình», «Clip»: số đã soát đạt trên 24. «Lên web», «Sách lật» do 224 điền.",
+        "groups": [{"id": "bai", "title": "Book 1: từng bài", "note": "Ô «Khung hình», «Clip»: số đã soát đạt trên 24. «Lên web», «Sách lật» do 224 điền.",
                     "columns": COLUMNS, "rows": lesson_rows},
-                   {"id": "phim", "title": "Từng phim: ảnh và clip của 4 cảnh", "collapsed": True,
-                    "note": "Mỗi cột là một phim: 601a là phim a của Lesson 1 (mỗi bài 6 phim a–f, mỗi phim một thành ngữ). "
+                   {"id": "phim", "title": "Book 1: từng phim (1–30), ảnh và clip của 4 cảnh", "collapsed": True,
+                    "note": "Mỗi cột là một phim, đánh số theo thứ tự trong Book: bài 1 là phim 1–6, bài 2 là phim 7–12… (mỗi phim một thành ngữ). "
                             "Mỗi phim có 4 cảnh; mỗi cảnh vẽ một ảnh rồi từ ảnh đó sinh một clip. Đọc một cột từ trên xuống: "
                             "xanh = đã qua soát, vàng = có tệp nhưng chưa đạt (đang soát hoặc đang sinh lại), xám = chưa sinh. "
                             "Rê chuột vào chấm để xem lý do.",
