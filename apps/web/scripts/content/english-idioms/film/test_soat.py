@@ -147,7 +147,14 @@ class VerdictTest(unittest.TestCase):
     def test_blocked_clips_go_behind_everything_that_can_run(self):
         todo = ["bai002a-c1", "bai002a-c2", "bai002a-F", "bai003a-den"]
         state = {"bai002a-den": {"md5": "m", "ok": True}}
-        self.assertEqual(soat.order(todo, state, {"bai002a-den": "m"}.get), ["bai002a-c1", "bai002a-F", "bai003a-den", "bai002a-c2"])
+        self.assertEqual(soat.order(todo, state, {"bai002a-den": "m"}.get), ["bai002a-F", "bai003a-den", "bai002a-c1", "bai002a-c2"])
+
+    def test_all_runnable_pictures_come_before_any_clip(self):
+        # thầy 07/12: tạo hết ảnh rồi mới sang video (đổi mô hình qua lại tốn thời gian nạp)
+        todo = ["bai601a-c1", "bai601a-c2", "bai605f-den", "bai603b-den"]
+        state = {"bai601a-den": {"md5": "m", "ok": True}, "bai601a-F": {"md5": "m", "ok": True}}
+        md5 = {"bai601a-den": "m", "bai601a-F": "m"}.get
+        self.assertEqual(soat.order(todo, state, md5), ["bai605f-den", "bai603b-den", "bai601a-c1", "bai601a-c2"])
 
     def test_lesson_ready_only_when_all_sixteen_pieces_passed(self):
         keys = [f"bai002{f}-{p}" for f in "abcd" for p in ("den", "F", "T", "P", "c1", "c2", "c3", "c4")]
