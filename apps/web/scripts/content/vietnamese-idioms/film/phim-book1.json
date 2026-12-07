@@ -29,7 +29,8 @@
   },
   {
    "ai": [
-    "bong"
+    "bong",
+    "bach"
    ],
    "noi": "bong",
    "loi": "Thế là con cũng thành thợ mài kim rồi nhé!",
@@ -140,7 +141,8 @@
   },
   {
    "ai": [
-    "bong"
+    "bong",
+    "bach"
    ],
    "noi": "bong",
    "loi": "Giờ con biết gấp cả khăn của ông luôn nè!",
@@ -216,7 +218,8 @@
   },
   {
    "ai": [
-    "ut"
+    "ut",
+    "com"
    ],
    "noi": "ut",
    "loi": "Rồi rồi, chú đi hái sung. Tự hái mới ngọt!",
@@ -284,7 +287,8 @@
   {
    "ai": [
     "tam",
-    "bong"
+    "bong",
+    "com"
    ],
    "noi": "tam",
    "loi": "Bác cho ăn rồi nó quay đi. Ăn cháo đá bát thật.",
@@ -361,7 +365,8 @@
   {
    "ai": [
     "bach",
-    "thao"
+    "thao",
+    "bong"
    ],
    "noi": "bach",
    "loi": "Bố giỏi, con giỏi hơn. Con hơn cha là nhà có phúc.",
@@ -434,7 +439,8 @@
   },
   {
    "ai": [
-    "quan"
+    "quan",
+    "bach"
    ],
    "noi": "quan",
    "loi": "Ông nấu ngon hơn bố. Gừng càng già càng cay.",
@@ -648,7 +654,7 @@
    ],
    "noi": "thao",
    "loi": "Một điều nhịn, chín điều lành! Mời anh đi trước.",
-   "hinh": "in a narrow corridor two people step back and politely gesture for each other to go first, the dog slips between their legs, the old man and the girl stand close by, watching"
+   "hinh": "in a narrow corridor two people step back and politely gesture for each other to go first, the old man and the girl stand close by, watching"
   },
   {
    "ai": [
@@ -897,7 +903,8 @@
   },
   {
    "ai": [
-    "quan"
+    "quan",
+    "thao"
    ],
    "noi": "quan",
    "loi": "Ừ, từ giờ mình ghi sổ từng khoản, em nhé.",
@@ -1048,7 +1055,8 @@
   },
   {
    "ai": [
-    "tu"
+    "tu",
+    "bong"
    ],
    "noi": "tu",
    "loi": "Mai bà đưa các con đi xem nhà bà nghen!",

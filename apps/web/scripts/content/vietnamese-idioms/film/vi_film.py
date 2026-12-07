@@ -94,7 +94,8 @@ def needs(key):
     if key.startswith("cast-"): return []
     n, i, c = shot(key)
     if key[4] == "c": return [f"v{int(n):02d}-k{i + 1}"]
-    deps = ([f"v{int(n):02d}-k1"] if i == 1 else []) + ["nv_" + w for w in c["ai"]]
+    # 07/12: đưa khung cảnh 1 làm ảnh tham chiếu thì khung cảnh 2 ra gần y hệt (cùng dáng, hình gắt); cùng phòng nhờ lời tả SETTING
+    deps = ["nv_" + w for w in c["ai"]]
     return deps
 
 
@@ -111,11 +112,11 @@ def body_for(key):
         # thầy 07/12: LTX không được vẽ phụ đề (clip English ra phụ đề sai chính tả); genai không nhận đề âm cho clip nên soát sau (vi_soat.py)
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": 8, "seed": seed_of(key), "image": b64(path_of(needs(key)[0])), "prompt": p}
     deps = needs(key)                     # chân dung đứng trước, khung cảnh 1 (nếu có) đứng cuối: để khung trước làm ảnh đầu thì máy chép y nguyên
-    deps = [d for d in deps if d.startswith("nv_")][:2 if i == 1 else 3] + [d for d in deps if not d.startswith("nv_")]
+    deps = deps[:3]                                   # genai nhận tối đa 3 ảnh tham chiếu
     refs = [path_of(d) for d in deps]
     people = ", ".join(f"{WHO[w]} ({TAG[w]})" for w in c["ai"])
     keep = ("Keep the same characters, faces, hair, clothes and art style as in the reference pictures, never change their outfits or hairstyles" +
-            (", keep the same room as in the last reference picture but show a new moment with a new pose and camera angle" if i == 1 else ", and replace the plain studio backdrop with the new place"))
+            ", and replace the plain studio backdrop with the new place")
     body = {"kind": "ref", "size": FRAME_SIZE, "seed": seed_of(key), "image": b64(refs[0]), "quality": "high", "negative_prompt": NEG,
             "prompt": f"Animated film frame, widescreen, {STYLE}. {keep}. "
                       f"New scene, {SETTING}: {c['hinh']}. Exactly {len(c['ai'])} characters, each looking exactly like their reference picture, with Vietnamese faces, fair skin: {people}. Mouths closed or softly smiling, never the tongue out. {BODY_OK} No text, no letters, no signs."}

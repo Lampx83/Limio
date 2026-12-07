@@ -19,13 +19,29 @@ PHRASE = {"bong": "the girl", "bach": "the old man", "ut": "the young man", "qua
           "tam": "the neighbour woman", "tu": "the grandmother", "com": "the dog"}
 
 
+ROLE = {"bong": r"\bthe girl\b", "bach": r"\bthe old man\b", "ut": r"\bthe young man\b", "quan": r"\bthe father\b", "thao": r"\bthe mother\b",
+        "tam": r"\bthe neighbou?r woman\b", "tu": r"\bthe grandmother\b", "com": r"\bthe dog\b"}
+
+
+def mentioned(c):
+    return [w for w, r in ROLE.items() if re.search(r, c["hinh"], re.I)]
+
+
+def add_mentioned(F):
+    """Người được tả trong hình phải có trong danh sách «ai» để khung lấy đúng chân dung (07/12: khung v01-k4 vẽ ông Bách không kính, không gi-lê)."""
+    for cs in F.values():
+        for c in cs:
+            c["ai"] = c["ai"] + [w for w in mentioned(c) if w not in c["ai"]]
+
+
 def same_cast(F):
     """Luật thầy 07/12/2026: cảnh 1 và cảnh 2 cùng một cặp. Cảnh 1 nhận thêm người của cảnh 2 (đứng cạnh, nhìn), hình cảnh 1 giữ nguyên."""
     for cs in F.values():
-        extra = [w for w in cs[1]["ai"] if w not in cs[0]["ai"]]
-        if extra:
-            cs[0]["ai"] = cs[0]["ai"] + extra
-            cs[0]["hinh"] += ", " + " and ".join(PHRASE[w] for w in extra) + (" stands" if len(extra) == 1 else " stand") + " close by, watching"
+        for a, b in ((0, 1), (1, 0)):                 # hai chiều: cảnh 1 có người (vd. con chó) mà cảnh 2 thiếu thì cảnh 2 cũng nhận
+            extra = [w for w in cs[b]["ai"] if w not in cs[a]["ai"]]
+            if extra:
+                cs[a]["ai"] = cs[a]["ai"] + extra
+                cs[a]["hinh"] += ", " + " and ".join(PHRASE[w] for w in extra) + (" stands" if len(extra) == 1 else " stand") + " close by, watching"
 
 
 F = {
@@ -132,7 +148,7 @@ F = {
  C("bong", "bong", "Con bầu món phở! Phở thắng rồi!", "the girl raises her slip and the whole table laughs"),
 ],
 18: [
- C("thao ut", "thao", "Một điều nhịn, chín điều lành! Mời anh đi trước.", "in a narrow corridor two people step back and politely gesture for each other to go first, the dog slips between their legs"),
+ C("thao ut", "thao", "Một điều nhịn, chín điều lành! Mời anh đi trước.", "in a narrow corridor two people step back and politely gesture for each other to go first"),
  C("bach bong thao ut", "bach", "Biết nhường nhịn thì tránh được nhiều chuyện rắc rối, cháu ạ.", "the old man and the girl watch the polite pair, the old man chuckling"),
  C("quan tam", "quan", "Nhường nhau đi. Một điều nhịn, chín điều lành.", "the father and the neighbour at a narrow doorway, both bowing politely"),
  C("bong com", "bong", "Cốm đi trước! Cốm giỏi nhường nhất nhà!", "the dog trots happily through the gap between them, the girl laughing"),
@@ -212,6 +228,7 @@ F = {
 }
 
 
+add_mentioned(F)
 same_cast(F)
 
 
@@ -240,6 +257,8 @@ def check():
                     errs.append(f"{t}: nhân vật lạ «{w}»")
             if k == 2 and set(cs[0]["ai"]) != set(c["ai"]):
                 errs.append(f"{t}: cảnh 1 và 2 phải cùng cặp nhân vật (khác nhau: {sorted(set(cs[0]['ai']) ^ set(c['ai']))})")
+            if any(w not in c["ai"] for w in mentioned(c)):
+                errs.append(f"{t}: hình tả người không có trong «ai» ({[w for w in mentioned(c) if w not in c['ai']]})")
             if c["noi"] not in c["ai"]:
                 errs.append(f"{t}: người nói không có trong cảnh")
             if c["noi"] == "com":
