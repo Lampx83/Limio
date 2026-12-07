@@ -530,6 +530,7 @@ export const enPractice: PartialDict<typeof viPractice> = {
   "practice.ar.view3d.title": "See it in 3D (no camera needed)",
   "practice.ar.view3d.hint": "Drag with your mouse or finger to turn the character all the way round, or use the ← → keys. Works on a computer too.",
   "practice.ar.view3d.label": "Rotating character",
+  "practice.ar.view3d.own": "Open on its own page",
   "practice.ar.start": "Turn on camera",
   "practice.ar.starting": "Opening the camera…",
   "practice.ar.stop": "Turn off camera",

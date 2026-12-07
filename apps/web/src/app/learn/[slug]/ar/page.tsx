@@ -47,7 +47,10 @@ export default async function ArPage({ params }: { params: { slug: string } }) {
             {models.map((m) => (
               <figure key={m.id}>
                 <TurntableViewer base={`${base}${m.base}`} frames={m.frames} ext={m.ext} label={`${t("practice.ar.view3d.label")}: ${m.term}`} hint={t("practice.ar.view3d.hint")} />
-                <figcaption className="text-meta mt-2 text-center"><strong>{m.term}</strong> — {m.meaning}</figcaption>
+                <figcaption className="text-meta mt-2 text-center">
+                  <strong>{m.term}</strong> — {m.meaning}
+                  <Link href={`/3d/${params.slug}/${m.id}`} className="link ml-2 whitespace-nowrap">{t("practice.ar.view3d.own")}</Link>
+                </figcaption>
               </figure>
             ))}
           </div>

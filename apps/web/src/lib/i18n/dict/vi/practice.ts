@@ -527,6 +527,7 @@ export const viPractice = {
   "practice.ar.view3d.title": "Xem 360° (không cần camera)",
   "practice.ar.view3d.hint": "Kéo chuột hoặc ngón tay để xoay nhân vật quanh một vòng, hoặc dùng phím ← →. Dùng được cả trên máy tính.",
   "practice.ar.view3d.label": "Xoay nhân vật",
+  "practice.ar.view3d.own": "Mở trang riêng",
   "practice.ar.start": "Bật camera",
   "practice.ar.starting": "Đang mở camera…",
   "practice.ar.stop": "Tắt camera",
