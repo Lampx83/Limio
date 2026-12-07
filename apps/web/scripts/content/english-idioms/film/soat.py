@@ -46,7 +46,8 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '{"people": <number of human characters in the foreground; ignore a blurred background crowd and do not count reflections in mirrors>, '
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
        '"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; text on signs, posters, buses, books or clothes is NOT a subtitle>, '
-       '"signs": <true if there is text on signs, posters, vehicles, books or clothes>}')
+       '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
+       '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>}')
 ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
@@ -208,11 +209,22 @@ def listen(key):
     return heard
 
 
+def arthur_capless(key, seen):
+    """Ông Arthur luôn đội mũ lưỡi trai (thầy 07/12/2026: nhiều video ông đầu trần, tóc xù). Chỉ tính khi phim có ông và cảnh không cố ý bỏ mũ (lời tả khung có chữ «cap»)."""
+    film, part = split(key)
+    shots = LESSON_FILMS[film]["shots"]
+    i = FRAMES.index(part)
+    has_arthur = any("arthur" in s["who"] for s in shots[:i + 1]) or "arthur" in shots[0]["who"]
+    return has_arthur and seen.get("grandfather_cap") is False and "cap" not in shots[i]["img"].lower()
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
         seen = look(_jpeg(path))
-        return judge(EXPECT[key], seen) if key in EXPECT else (["có chữ vẽ vào hình"] if seen.get("text") else [])
+        problems = judge(EXPECT[key], seen) if key in EXPECT else (["có chữ vẽ vào hình"] if seen.get("text") else [])
+        if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
+        return problems
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
     if any(subtitle_in(look(_jpeg(path, at, crop=True), ASK_CLIP)) for at in (2, 4.5, 7)): problems.append("có chữ vẽ vào hình")
