@@ -962,6 +962,13 @@
     show();
   }
   $("quiz-open").addEventListener("click", () => openQuiz());
+  // Nút quay về web: trỏ tới đúng bài của trang đang đọc (sách nhiều bài), sách một bài thì về bài đó
+  const lessonLink = () => {
+    const at = reading ? shown : list[index].left ?? list[index].right;
+    const set = BOOK.sets ? BOOK.sets[core.setFor(BOOK.sets, at)] : BOOK;
+    return set?.lessonLink ?? BOOK.lessonLink ?? $("lesson-open").href;
+  };
+  for (const kind of ["pointerdown", "focus", "click"]) $("lesson-open").addEventListener(kind, () => { $("lesson-open").href = lessonLink(); });
 
   /* ───── khởi động ───── */
   function initialPage() {

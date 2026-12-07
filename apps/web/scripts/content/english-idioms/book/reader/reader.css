@@ -34,9 +34,12 @@ button:disabled { cursor: default; opacity: 0.35; }
 .tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .tool.primary { background: var(--gold); border-color: var(--gold); color: #2a1d02; }
 .tool.primary:hover:not(:disabled) { background: #f3bb4b; }
+/* Thanh công cụ chỉ có icon (thầy dặn 07/12); chữ nằm ở aria-label và title (rê chuột thấy) */
+.bar .tool > span { display: none; }
+.bar .tool { padding: 0; }
+a.tool { color: inherit; text-decoration: none; }
 @media (max-width: 720px) {
   .tool span { display: none; }
-  .tool.primary span { display: inline; }
   .bar { gap: 6px; }
   .bar h1 { font-size: 18px; }
 }

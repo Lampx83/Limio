@@ -64,6 +64,8 @@ const LINKS: Record<string, string> = {
   eir: `${COURSE}/flashcards`,
   // Xem 360° (không cần đăng nhập): mỗi nhân vật 3D một trang riêng, lib/ar/models3d.json.
   ei3dp: "/3d/english-idioms/couch-potato",
+  // Ống kính AR: giơ điện thoại lên tranh có dấu AR thì tranh chạy phim (trang giới thiệu đầu sách và trang kết).
+  eiar: `${COURSE}/ar`,
 };
 
 export const BOOK_CODES = Object.keys(LINKS);
