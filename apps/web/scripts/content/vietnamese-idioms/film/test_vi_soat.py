@@ -5,19 +5,29 @@ import vi_soat
 
 class SoatClip(unittest.TestCase):
     def setUp(self):
-        vi_soat._jpeg = lambda path, at: str(at).encode()
+        vi_soat._jpeg = lambda path, at=None: str(at).encode()
 
     def test_overlaid_subtitle_fails(self):
         vi_soat.look = lambda jpeg: {"subtitle": jpeg == b"4.5", "signs": False}
-        self.assertEqual(vi_soat.clip_problems("x.mp4"), ["có chữ vẽ vào hình"])
+        self.assertEqual(vi_soat.problems_of("v01-c1", "x.mp4"), ["có chữ vẽ vào hình"])
 
     def test_text_on_signs_is_not_a_subtitle(self):
         vi_soat.look = lambda jpeg: {"subtitle": False, "signs": True}
-        self.assertEqual(vi_soat.clip_problems("x.mp4"), [])
+        self.assertEqual(vi_soat.problems_of("v01-c1", "x.mp4"), [])
 
     def test_unreadable_answer_is_not_a_pass(self):
         vi_soat.look = lambda jpeg: {}
-        with self.assertRaises(RuntimeError): vi_soat.clip_problems("x.mp4")
+        with self.assertRaises(RuntimeError): vi_soat.problems_of("v01-c1", "x.mp4")
+
+    def test_four_arms_fail_in_clip(self):
+        vi_soat.look = lambda jpeg: {"subtitle": False, "extra_limbs": jpeg == b"7"}
+        self.assertEqual(vi_soat.problems_of("v01-c2", "x.mp4"), ["thừa tay chân"])
+
+    def test_frame_is_looked_at_once(self):
+        seen = []
+        vi_soat.look = lambda jpeg: seen.append(jpeg) or {"subtitle": True, "extra_limbs": True}
+        self.assertEqual(vi_soat.problems_of("v01-k1", "x.png"), ["có chữ vẽ vào hình", "thừa tay chân"])
+        self.assertEqual(seen, [b"None"])
 
     def test_parse_reads_json_inside_chatter(self):
         self.assertEqual(vi_soat.parse('ok {"subtitle": true} done'), {"subtitle": True})
@@ -32,6 +42,12 @@ class ClipPrompt(unittest.TestCase):
         p = vi_film.body_for("v01-c1")["prompt"]
         self.assertIn("no subtitles", p)
         self.assertNotIn('"', p)
+        self.assertIn("exactly two arms", p)
+
+    def test_negative_has_extra_limbs_and_fits(self):
+        import vi_film
+        self.assertIn("extra arms", vi_film.NEG)
+        self.assertLessEqual(len(vi_film.NEG), 500)
 
 
 if __name__ == "__main__":

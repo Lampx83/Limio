@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
 from vidgen import call
-from vi_soat import clip_problems
+from vi_soat import problems_of
 
 OUT = os.path.expanduser(os.environ.get("FILM_OUT", "~/vi-film/out"))
 ST = os.path.join(OUT, "film.json")
@@ -40,7 +40,7 @@ STYLE = ("stylized 3D animated family-film look, soft rounded character design, 
 st = json.load(open(ST)) if os.path.exists(ST) else {}
 
 
-SOAT_STEP, SOAT_TRIES = 10, 3                       # clip có chữ vẽ vào hình: đổi hạt giống +10, tối đa 3 lượt rồi để người xem
+SOAT_STEP, SOAT_TRIES = 10, 3                       # khung/clip có chữ vẽ vào hình hoặc thừa tay chân: đổi hạt giống +10, tối đa 3 lượt rồi để người xem
 
 
 def seed_of(key):
@@ -55,7 +55,9 @@ def save():
 
 MAT = json.load(open(os.path.join(ROOT, "nhan-vat.json")))["mat_viet"]    # nét người Việt (thầy 07/12: khung thử ra giống người Trung Quốc)
 NEG = ("Chinese style, Japanese style, Korean style, pagoda roof, temple roof, snow, snowflakes, yellowish skin, tanned skin, flat nose, western kitchen range, "
-       "text, letters, watermark, tongue out, blurry, bokeh")
+       "text, letters, watermark, tongue out, blurry, bokeh, "
+       "extra arms, extra hands, extra fingers, extra limbs, deformed hands, fused fingers, duplicated body parts")   # thầy 07/12: clip English "bị 4 tay"
+BODY_OK = "Every person has exactly two arms, two hands with five fingers each and two legs."
 
 
 def look(w):
@@ -97,7 +99,7 @@ def body_for(key):
         voice = CAST[c["noi"]].get("giong") or CAST[c["noi"]].get("voice") or WHO[c["noi"]]
         loi = re.sub(r"[!?]+", ".", c["loi"]).strip()
         p = (f"Animated feature film shot, {STYLE}, smooth expressive animation. The shot opens quietly, about two seconds with nobody speaking: {c['hinh']}. "
-             f"Natural acting, lips in sync. Only after that pause comes the voice of {WHO[c['noi']]}, {voice}, saying aloud in Vietnamese, just once and exactly, the words: {loi} "
+             f"Natural acting, lips in sync. {BODY_OK} Only after that pause comes the voice of {WHO[c['noi']]}, {voice}, saying aloud in Vietnamese, just once and exactly, the words: {loi} "
              f"After that nobody speaks again, and for the last second everyone simply keeps still and smiles. The picture stays pure clean film footage from the first frame to the last, "
              f"with no subtitles, no captions and no words or letters drawn on the screen: the line is only heard, never written.")
         # thầy 07/12: LTX không được vẽ phụ đề (clip English ra phụ đề sai chính tả); genai không nhận đề âm cho clip nên soát sau (vi_soat.py)
@@ -108,9 +110,9 @@ def body_for(key):
     people = ", ".join(f"{WHO[w]} ({look(w)})" for w in c["ai"])
     keep = ("Keep the same characters, faces, hair, clothes and art style as in the reference pictures, never change their outfits or hairstyles" +
             (", keep the same room as in the last reference picture but show a new moment with a new pose and camera angle" if i == 1 else ", and replace the plain studio backdrop with the new place"))
-    body = {"kind": "ref", "size": FRAME_SIZE, "seed": SEED, "image": b64(refs[0]), "quality": "high", "negative_prompt": NEG,
+    body = {"kind": "ref", "size": FRAME_SIZE, "seed": seed_of(key), "image": b64(refs[0]), "quality": "high", "negative_prompt": NEG,
             "prompt": f"Animated feature film frame, widescreen cinematic composition, strong readable character silhouettes, {STYLE}. {keep}. "
-                      f"New scene, {SETTING}: {c['hinh']}. Exactly {len(c['ai'])} characters: {people}. Everyone has a pleasant natural expression with the mouth closed or softly smiling, never sticking out the tongue. No text, no letters, no signs."}
+                      f"New scene, {SETTING}: {c['hinh']}. Exactly {len(c['ai'])} characters: {people}. Everyone has a pleasant natural expression with the mouth closed or softly smiling, never sticking out the tongue. {BODY_OK} No text, no letters, no signs."}
     if refs[1:]: body["images"] = [b64(r) for r in refs[1:]]
     return body
 
@@ -181,12 +183,12 @@ def take(todo):
         p, dt = run(j["id"], key)
         call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}})
         seed = seed_of(key)
-        try: bad = clip_problems(p) if key[4:5] == "c" else []
+        try: bad = problems_of(key, p) if key[4:5] in ("c", "k") else []
         except Exception as e:                        # máy soát hỏng: giữ clip, ghi chưa soát để soát lại sau
             bad = []; st[key] = {"chua_soat": f"{type(e).__name__}: {e}"[:200]}; print("chưa soát được", key, e, flush=True)
         if bad:                                      # cất bản hỏng (không xoá), xếp lại với hạt giống khác
             old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
-            os.replace(p, os.path.join(old, f"{key}-s{seed}.mp4"))
+            os.replace(p, os.path.join(old, f"{key}-s{seed}" + os.path.splitext(p)[1]))
             n = st.get(key, {}).get("soat", 0) + 1
             st[key] = {"soat": n, "seed_next": seed + SOAT_STEP, "loi_soat": bad,
                        **({"err": "cần người xem: " + ", ".join(bad)} if n >= SOAT_TRIES else {})}

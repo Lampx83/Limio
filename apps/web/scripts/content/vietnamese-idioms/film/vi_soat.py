@@ -1,4 +1,6 @@
-"""Soát clip phim Vietnamese Idioms: phụ đề hay chữ bị LTX vẽ chồng lên hình là lỗi, sinh lại (thầy 07/12/2026).
+"""Soát khung và clip phim Vietnamese Idioms: phụ đề hay chữ vẽ chồng lên hình, người thừa tay chân là lỗi, sinh lại (thầy 07/12/2026).
+
+Thầy 07/12 về clip English bai601a-c3: "bị 4 tay rồi". Khung và clip đều hỏi Qwen có ai thừa tay, bàn tay, chân không.
 
 Thầy: "khi sinh video bằng LTX thì đừng cho phụ đề vào nhé, phụ đề nếu cần thì đưa vào sau" (clip English có phụ đề sai chính tả do LTX vẽ).
 Lời nhắc clip không có chữ, câu thoại chỉ nằm ở phần lời nói; phụ đề nếu cần chỉ thêm ở bước ráp. Dịch vụ genai không nhận đề âm cho clip
@@ -12,7 +14,9 @@ AT = (2, 4.5, 7)
 ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
-            '"signs": <true if there is text on signs, posters, vehicles, books or clothes>}')
+            '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
+            '"extra_limbs": <true if any person or animal has more than two arms, more than two hands, more than two legs, '
+            'a duplicated or floating hand, or a hand with clearly more than five fingers; hands hidden or cut off by the frame are fine>}')
 
 
 def parse(text):
@@ -27,8 +31,9 @@ def subtitle_in(seen):
     return bool(seen["subtitle"])
 
 
-def _jpeg(path, at):
-    return subprocess.run(["ffmpeg", "-v", "error", "-ss", str(at), "-i", path, "-vf", "scale=1024:-2", "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-"],
+def _jpeg(path, at=None):
+    seek = ["-ss", str(at)] if at is not None else []
+    return subprocess.run(["ffmpeg", "-v", "error", *seek, "-i", path, "-vf", "scale=1024:-2", "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-"],
                           capture_output=True, check=True, timeout=120).stdout
 
 
@@ -45,6 +50,16 @@ def look(jpeg, question=ASK_CLIP):
         return parse(json.loads(r.read())["choices"][0]["message"]["content"])
 
 
-def clip_problems(path):
-    """Danh sách lỗi của một clip; rỗng là đạt."""
-    return ["có chữ vẽ vào hình"] if any(subtitle_in(look(_jpeg(path, at))) for at in AT) else []
+def judge(seen):
+    out = []
+    if subtitle_in(seen): out.append("có chữ vẽ vào hình")
+    if seen.get("extra_limbs"): out.append("thừa tay chân")
+    return out
+
+
+def problems_of(key, path):
+    """Danh sách lỗi của một khung (v01-k1) hay clip (v01-c1); rỗng là đạt. Clip xem 3 khung."""
+    found = []
+    for at in (AT if key[4:5] == "c" else (None,)):
+        found += [p for p in judge(look(_jpeg(path, at))) if p not in found]
+    return found
