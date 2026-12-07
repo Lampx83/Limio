@@ -6,16 +6,16 @@ Luật chung (ở [01](01-series-bible.md) §3): 3D điện ảnh gia đình, **
 
 ---
 
-## 1. Bống (Lê Gia Châu), 8 tuổi
+## 1. Bống (Lê Gia Châu), 13 tuổi
 
-- **Vai:** nhân vật dẫn cảnh nghĩa đen, tương ứng Rosie của English Idioms. Học lớp 3.
+- **Vai:** nhân vật dẫn cảnh nghĩa đen, tương ứng Rosie của English Idioms. Học lớp 8.
 - **Tính cách:** hiểu mọi thứ theo nghĩa đen, tò mò, trung thực, thích sưu tập vật nhỏ (nút áo, nắp chai). **Muốn:** hiểu cho ra nghĩa câu người lớn nói. **Sợ:** bị cười vì hỏi ngốc. **Điểm yếu:** hay làm theo nghĩa đen trước khi hỏi xong. **Điểm đáng yêu:** dám hỏi, nên người lớn phải nói rõ ràng.
 - **Giọng:** giọng Hà Nội của bé, thỉnh thoảng chêm «nghen», «hông» học từ mẹ và bà, ông sửa lại. Lanh lảnh, nói nhanh khi hào hứng.
 - **Câu cửa miệng:** «Nghĩa đen hay nghĩa bóng ạ?» và «Con thử nhé!».
-- **Ngoại hình (thầy chọn 07/12/2026, phương án C):** tóc đen dài thẳng tết một bím dài lệch qua vai, má tròn hồng, mắt to.
+- **Ngoại hình (thầy chọn 07/12/2026, phương án C; cùng ngày thầy dặn thêm 5 tuổi, nhìn thiếu nữ hơn):** thiếu nữ 13 tuổi dáng cao mảnh, khuôn mặt trái xoan, nét mềm, tóc đen dài thẳng tết một bím dài lệch qua vai, mắt to.
 - **Trang phục cố định (mùa đông):** áo khoác phao có mũ màu vàng chanh, quần jean tối ôm, giày thể thao trắng.
-- **`look`:** `an eight-year-old Vietnamese girl with long straight black hair worn in a single long side braid over one shoulder, round rosy cheeks, big dark eyes, a lemon-yellow hooded puffer jacket, dark slim jeans, white sneakers`
-- **`voice`:** `a cheerful eight-year-old Vietnamese girl, clear bright voice, Hanoi accent`
+- **`look`:** `a slim thirteen-year-old Vietnamese teenage girl, taller and graceful with a gentle oval face and softer, more grown-up features, long straight black hair worn in a single long side braid over one shoulder, big dark eyes, a lemon-yellow hooded puffer jacket, dark slim jeans, white sneakers`
+- **`voice`:** `a bright thirteen-year-old Vietnamese girl, clear young voice, Hanoi accent`
 - **Vật dụng đặc trưng:** hộp đựng nắp chai (không đeo kẹp tóc, ba lô hay phụ kiện hình con vật: dễ vẽ sai và không nhất quán giữa các ảnh, thầy 06/12).
 - **Quan hệ:** cháu của ông Bách và bà Tư; con của Quân và Thảo; «đồng minh» của chú Út; bạn của Cốm.
 - **Chủ đề thành ngữ hợp:** mọi bài là cảnh nghĩa đen; nhất là động vật và đồ vật: nước đổ đầu vịt, ếch ngồi đáy giếng, lá lành đùm lá rách.
@@ -86,15 +86,15 @@ Luật chung (ở [01](01-series-bible.md) §3): 3D điện ảnh gia đình, **
 - **Sản phẩm sau này:** tạp dề; muôi gỗ khắc hình; bộ đồ chơi quán phở; mô hình 3D để bàn.
 - **Lưu ý:** không nêu nguồn gốc món phở; không dùng tên quán thật, công thức thật của người thật.
 
-## 6. Chú Út (Lê Phong), 22 tuổi
+## 6. Chú Út (Lê Phong), 25 tuổi
 
 - **Vai:** em của bố Quân, vừa nghỉ việc văn phòng, làm nội dung trên mạng. Tương ứng Leo.
 - **Tính cách:** nhanh, lém, hay lên kế hoạch lớn nhưng dở dang; thương Bống. **Muốn:** làm điều mình thích mà vẫn được ông công nhận. **Sợ:** thành «người thất bại» trong mắt ông. **Điểm yếu:** hay hoãn việc, hay đổi hướng. **Điểm đáng yêu:** sáng tạo, luôn nghĩ ra cách khi bí.
 - **Giọng:** giọng Hà Nội trẻ, nhanh, hay chêm từ vay tiếng Anh nhẹ nhàng (vừa phải, không lạm dụng).
 - **Câu cửa miệng:** «Dễ ợt!» và «Để em lên kế hoạch.».
-- **Ngoại hình (thầy chọn 07/12/2026, phương án H):** gầy, tóc undercut (hai bên cắt ngắn, đỉnh dài vuốt ra sau), nụ cười tò mò thân thiện.
+- **Ngoại hình (thầy chọn 07/12/2026, phương án H; cùng ngày thầy dặn thêm 3 tuổi):** gầy, tóc undercut (hai bên cắt ngắn, đỉnh dài vuốt ra sau), râu lún phún nhẹ, nụ cười điềm tĩnh thân thiện.
 - **Trang phục cố định:** áo hoodie xanh than, quần jean tối, giày thể thao trắng, tai nghe vắt cổ, cầm sổ nhỏ.
-- **`look`:** `a slim Vietnamese young man of twenty-two with an undercut hairstyle (short sides, longer swept-back top), a navy-blue hoodie, dark jeans, white sneakers, headphones resting round his neck, a small notebook in one hand, a curious friendly smile`
+- **`look`:** `a slim Vietnamese young man of twenty-five with an undercut hairstyle (short sides, longer swept-back top), a faint shadow of stubble on his jaw, a navy-blue hoodie, dark jeans, white sneakers, headphones resting round his neck, a small notebook in one hand, a calm friendly smile`
 - **`voice`:** `an eager quick young Vietnamese man, Hanoi accent, playful`
 - **Vật dụng đặc trưng:** sổ kế hoạch toàn gạch xoá; tai nghe; điện thoại.
 - **Quan hệ:** con út ông Bách; em Quân; chú của Bống.
