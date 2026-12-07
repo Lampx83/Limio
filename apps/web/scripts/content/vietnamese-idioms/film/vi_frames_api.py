@@ -90,7 +90,7 @@ def step(todo):
         if bad:
             old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
             n = st[k].get("soat", 0) + 1
-            os.replace(p, os.path.join(old, f"{k}-api{n}.png"))
+            os.replace(p, archive_name(old, k))
             st[k] = {"soat": n, "loi_soat": bad, **({"err": "cần người xem: " + ", ".join(bad)} if n >= SOAT_TRIES else {})}
             save(); print("soát", k, ":", ", ".join(bad), flush=True); left += 1; continue
         st[k] = {"file": p, "via": "fit1-api", "quality": st[k].get("quality", QUALITY)}; save(); print("xong", k, flush=True)
@@ -107,8 +107,15 @@ def recheck(ns):
         if not bad: continue
         old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
         n = st[k].get("soat", 0) + 1
-        os.replace(p, os.path.join(old, f"{k}-api{n}.png"))
+        os.replace(p, archive_name(old, k))
         st[k] = {"soat": n, "loi_soat": bad}; save(); print("soát lại", k, ":", ", ".join(bad), flush=True)
+
+
+def archive_name(folder, key):
+    """Tên chưa dùng trong ban-cu-soat (08/12: mở lại lượt soát làm trùng số, os.replace đè mất bản cũ)."""
+    n = 1
+    while os.path.exists(os.path.join(folder, f"{key}-api{n}.png")): n += 1
+    return os.path.join(folder, f"{key}-api{n}.png")
 
 
 def safe_step(todo):

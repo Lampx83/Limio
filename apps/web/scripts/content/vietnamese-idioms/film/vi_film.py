@@ -86,6 +86,8 @@ def once_line(c):
     if not CROWD.search(c["hinh"]): s += ", and nobody else is in it, not even outside the window"
     s += "."
     if LYING.search(c["hinh"]): s += " Anyone asleep is drawn once, lying down, not also standing."
+    if len(c["ai"]) == 1 and not CROWD.search(c["hinh"]):           # 08/12: cảnh một người ra 2–3 bản sao cả ở medium; khung cận không còn chỗ
+        s += f" Medium close-up of one single {WHO[c['ai'][0]].removeprefix('the ')}, filling most of the frame."
     return s
 
 

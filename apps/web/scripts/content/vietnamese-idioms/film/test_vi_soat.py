@@ -90,6 +90,14 @@ class ClipPrompt(unittest.TestCase):
         self.assertIn("appears only once", p)
         self.assertIn("nobody else", p)
 
+    def test_solo_scene_is_framed_as_a_close_up_of_one_person(self):
+        # 08/12: v02-k4 (một Bống) ra ba Bống cả ở fast lẫn medium; khung cận một người không còn chỗ cho bản sao
+        import vi_film
+        vi_film.b64 = lambda path: path
+        self.assertIn("close-up of one single", vi_film.body_for("v02-k4")["prompt"])
+        self.assertNotIn("close-up", vi_film.body_for("v02-k1")["prompt"])
+        self.assertNotIn("close-up", vi_film.body_for("v17-k4")["prompt"])       # «cả bàn cười»: không cận một người
+
     def test_crowd_scene_is_not_counted_nor_emptied(self):
         import vi_film
         vi_film.b64 = lambda path: path
