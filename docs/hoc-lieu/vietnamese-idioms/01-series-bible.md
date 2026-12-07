@@ -24,6 +24,8 @@ Thầy chưa nói rõ ai học. Em giả định như sau và để thành câu 
 
 **Thời:** hiện nay, không nêu năm. Book 1 chạy **năm tuần trước Tết Nguyên đán**, từ đầu tháng Chạp đến sáng mùng Một; trời lạnh, trang phục áo len, áo khoác nhất quán. Đồng hồ truyện là lịch âm, nhờ vậy mỗi Book gắn một mùa. Em đề xuất:
 
+> Cập nhật 07/12/2026: thầy chốt **12 Book trước**, đi hết một năm; xem [10-lo-trinh-12-book.md](10-lo-trinh-12-book.md). Bảng 4 Book dưới đây là bản cũ.
+
 | Book | Mùa trong truyện | Khung gợi ý (chưa chốt) |
 |---|---|---|
 | 1 | Năm tuần trước Tết (đông) | Nồi nước dùng, sổ bìa xanh, tin đồn, phở online, Tết Bắc Nam |
