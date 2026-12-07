@@ -1,0 +1,183 @@
+"""Phim Vietnamese Idioms: khung đầu Full HD cho từng cảnh rồi clip LTX có thoại tiếng Việt, theo khuôn english-idioms/film/worker.py.
+
+  python3 vi_film.py frames [số thành ngữ …]   # khung đầu 4 cảnh mỗi phim (giữ mặt theo chân dung), khổ hd 1920×1088
+  python3 vi_film.py clips  [số thành ngữ …]   # clip 8 giây từ khung đầu, khổ hd 1920×1080
+  python3 vi_film.py prompt <khoá>             # in lời nhắc, không sinh (vd. v01-k1, v01-c1)
+
+Luật (docs/hoc-lieu/idioms-quy-dinh-chung.md): cảnh 1 và 2 cùng cặp nhân vật (kiểm ở phim_book1.py); một bộ đồ và một kiểu tóc
+cho cả Book (look trong ../nhan-vat.json, tóc theo ../toc.json); không chữ trong hình; lời thoại không để trong ngoặc kép.
+Tranh trang sách = khung cảnh 1 (thầy chốt 07/12/2026), nên khung là sản phẩm chính, clip làm sau.
+Mỗi mục là một việc `vi-idiom-film` trên hàng đợi Vidgen (/jobs), rồi mới vào dịch vụ vidgen-genai trên 232 (GPU.lock, đổi chế độ).
+Chạy trên 232: GENAI_LOCAL=1 FILM_OUT=~/vi-film/out python3 vi_film.py frames 1; chân dung ở $FILM_OUT/nhan-vat/<id>.png.
+"""
+import base64, json, os, re, subprocess, sys, time, urllib.error
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+sys.path.insert(0, os.path.join(HERE, "..", "media"))
+from vidgen import call
+
+OUT = os.path.expanduser(os.environ.get("FILM_OUT", "~/vi-film/out"))
+ST = os.path.join(OUT, "film.json")
+BOOK = int(os.environ.get("BOOK", "1"))
+FRAME_SIZE = os.environ.get("FRAME_SIZE", "hd")    # Full HD (thầy 07/12); "16:9" là 1664×928
+CLIP_SIZE = os.environ.get("CLIP_SIZE", "hd")
+SEED = int(os.environ.get("SEED", "71"))
+KIND, WORKER = "vi-idiom-film", "limio-vi-idiom-film"
+FILMS = json.load(open(os.path.join(HERE, f"phim-book{BOOK}.json")))
+CAST = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "nhan-vat.json")))["nhan_vat"]}
+TOC = json.load(open(os.path.join(ROOT, "toc.json")))
+WHO = {"bong": "the teenage girl", "bach": "the old man", "ut": "the young man", "quan": "the father", "thao": "the mother",
+       "tam": "the neighbour woman", "tu": "the grandmother", "com": "the dog"}
+STYLE = ("stylized 3D animated family-film look, soft rounded character design, expressive large eyes, smooth skin shading, "
+         "warm cinematic lighting, rich but gentle colours, crisp sharp detail")
+st = json.load(open(ST)) if os.path.exists(ST) else {}
+
+
+def save():
+    os.makedirs(OUT, exist_ok=True)
+    with open(ST + ".tmp", "w") as f: json.dump(st, f, ensure_ascii=False, indent=1)
+    os.replace(ST + ".tmp", ST)
+
+
+def look(w):
+    lk = CAST[w]["look"]
+    return lk.replace(TOC["goc"], TOC["kieu"][TOC["bong_theo_book"][str(BOOK)]]) if w == "bong" else lk
+
+
+def path_of(key):
+    if key.startswith("nv_"): return os.path.join(OUT, "nhan-vat", key[3:] + ".png")
+    n, part = key[1:3], key[4:]
+    return os.path.join(OUT, "clips" if part[0] == "c" else "khung", key + (".mp4" if part[0] == "c" else ".png"))
+
+
+def shot(key):
+    n, i = str(int(key[1:3])), int(key[5:]) - 1
+    return n, i, FILMS[n][i]
+
+
+def needs(key):
+    n, i, c = shot(key)
+    if key[4] == "c": return [f"v{int(n):02d}-k{i + 1}"]
+    deps = ([f"v{int(n):02d}-k1"] if i == 1 else []) + ["nv_" + w for w in c["ai"]]
+    return deps
+
+
+def body_for(key):
+    n, i, c = shot(key)
+    if key[4] == "c":     # clip: lời không trong ngoặc kép (LTX vẽ chữ), không để lời dặn ngay sau câu thoại (LTX đọc luôn)
+        voice = CAST[c["noi"]].get("giong") or CAST[c["noi"]].get("voice") or WHO[c["noi"]]
+        loi = re.sub(r"[!?]+", ".", c["loi"]).strip()
+        p = (f"Animated feature film shot, {STYLE}, smooth expressive animation. The shot opens quietly, about two seconds with nobody speaking: {c['hinh']}. "
+             f"Natural acting, lips in sync. Only after that pause comes the voice of {WHO[c['noi']]}, {voice}, saying aloud in Vietnamese, just once and exactly, the words: {loi} "
+             f"After that nobody speaks again, and for the last second everyone simply keeps still and smiles. The picture stays pure clean film footage from the first frame to the last.")
+        return {"kind": "clip", "size": CLIP_SIZE, "seconds": 8, "seed": SEED, "image": b64(path_of(needs(key)[0])), "prompt": p}
+    refs = [path_of(d) for d in needs(key)][:3]
+    people = ", ".join(f"{WHO[w]} ({look(w)})" for w in c["ai"])
+    keep = ("Keep the same characters, faces, hair, clothes and art style as in the reference pictures, never change their outfits or hairstyles" +
+            (", keep the same place as in the first reference picture" if i == 1 else ", and replace the plain studio backdrop with the new place"))
+    body = {"kind": "ref", "size": FRAME_SIZE, "seed": SEED, "image": b64(refs[0]),
+            "prompt": f"Animated feature film frame, widescreen cinematic composition, strong readable character silhouettes, {STYLE}. {keep}. "
+                      f"New scene in a Vietnamese family setting in Hanoi in winter: {c['hinh']}. Exactly {len(c['ai'])} characters: {people}. No text, no letters, no signs."}
+    if refs[1:]: body["images"] = [b64(r) for r in refs[1:]]
+    return body
+
+
+def b64(path):
+    return base64.b64encode(open(path, "rb").read()).decode()
+
+
+def genai(req):
+    cmd = "docker exec -i vidgen-genai python3 -m vidgen.genai.stdio"
+    via = cmd.split() if os.environ.get("GENAI_LOCAL") else ["ssh", "-o", "ConnectTimeout=20", "232", cmd]
+    r = subprocess.run(via, input=json.dumps(req) + "\n", capture_output=True, text=True, timeout=600)
+    lines = r.stdout.strip().splitlines()
+    if not lines: raise RuntimeError("ssh 232: " + r.stderr.strip()[-200:])
+    res = json.loads(lines[-1])
+    if not res.get("ok"): raise RuntimeError(f"genai {res.get('code')}: {res.get('error')}")
+    return res
+
+
+def rotate(on):
+    try: call("POST", "/jobs/ping", {"worker": WORKER, "rotate": on, "ready": True})
+    except Exception as e: print("không đổi được vòng xoay:", e, flush=True)
+
+
+def beat(job, progress, note):
+    try: call("POST", f"/jobs/{job}/heartbeat", {"worker": WORKER, "progress": progress, "note": note[:120]})
+    except urllib.error.HTTPError as e:
+        if e.code == 409: raise RuntimeError("việc bị huỷ trên trang Hàng đợi")
+    except OSError: pass
+
+
+def run(job, key):
+    t0 = time.time()
+    g = genai({"op": "submit", "body": body_for(key)})["view"]
+    while g["state"] not in ("xong", "loi"):
+        time.sleep(25 if key[4] == "c" else 12)
+        beat(job, 0.5 if g["state"] == "chay" else 0.1, g.get("note") or g["state"])
+        g = genai({"op": "status", "id": g["id"]})["view"]
+    if g["state"] == "loi": raise RuntimeError(g.get("error") or "lỗi sinh")
+    p = path_of(key); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p + ".part", "wb").write(base64.b64decode(genai({"op": "file", "id": g["id"]})["b64"])); os.replace(p + ".part", p)
+    return p, time.time() - t0
+
+
+def enqueue(keys):
+    new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file")]
+    if not new: return
+    r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Vietnamese Idioms · {k}", "group": "vi-idiom-film", "group_label": "Vietnamese Idioms: phim",
+                                          "media": "video" if k[4] == "c" else "image", "params": {"key": k}, "est_seconds": 330 if k[4] == "c" else 120,
+                                          "gpu_plan": "share", "dedupe_key": f"vi-idiom-film:v1:{k}:{SEED}"} for k in new]})
+    for k, j in zip(new, r.get("jobs") or [r.get("job") or r]):
+        st[k] = {**st.get(k, {}), "job": (j.get("job") or j)["id"]}
+    save(); print("đã xếp", len(new), "việc", flush=True)
+
+
+def take(todo):
+    try: c = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]})
+    except OSError as e: print("xin việc lỗi:", e, flush=True); time.sleep(15); return False
+    j = c.get("job")
+    if not j: print("chưa có việc:", c.get("reason"), flush=True); return False
+    key = (j.get("params") or {}).get("key")
+    if key not in todo or st.get(key, {}).get("file"):
+        call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": 0, "result": {"key": key}}); return True
+    dep = next((d for d in needs(key) if not os.path.exists(path_of(d))), None)
+    if dep:
+        call("POST", f"/jobs/{j['id']}/release", {"worker": WORKER, "note": f"chờ {dep}"}); print("chờ", dep, "cho", key, flush=True); time.sleep(60); return True
+    try:
+        p, dt = run(j["id"], key)
+        st[key] = {"job": j["id"], "file": p, "seed": SEED}; save(); print("xong", key, f"{dt:.0f}s", flush=True)
+        call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key}})
+    except Exception as e:
+        msg = f"{type(e).__name__}: {e}"[:300]; print("lỗi", key, msg, flush=True)
+        n = st.get(key, {}).get("tries", 0) + 1
+        try: call("POST", f"/jobs/{j['id']}/fail", {"worker": WORKER, "error": msg, "retry": n < 3})
+        except Exception: pass
+        st[key] = {"job": j["id"], "tries": n, **({"err": msg} if n >= 3 else {})}; save(); time.sleep(30)
+    return True
+
+
+def main():
+    stage, names = sys.argv[1], sys.argv[2:]
+    if stage == "prompt":
+        global b64
+        b64 = lambda path: path    # chỉ in, không đọc ảnh
+        b = body_for(names[0]); print(b["prompt"]); print({k: v for k, v in b.items() if k not in ("prompt", "image", "images")}); return
+    ns = [int(x) for x in names] or [int(n) for n in FILMS]
+    part = "c" if stage == "clips" else "k"
+    keys = [f"v{n:02d}-{part}{i}" for n in ns for i in range(1, 5)]
+    missing = sorted({d for k in keys for d in needs(k) if d.startswith("nv_") and not os.path.exists(path_of(d))})
+    if missing: sys.exit("thiếu chân dung: " + ", ".join(missing))
+    todo = [k for k in keys if not st.get(k, {}).get("file")]
+    enqueue(todo)
+    try:
+        while any(not st.get(k, {}).get("file") and not st.get(k, {}).get("err") for k in todo):
+            rotate(part == "c")
+            if not take(todo): time.sleep(45)
+    finally:
+        rotate(False)
+    print("XONG", stage, sum(1 for k in keys if st.get(k, {}).get("file")), "/", len(keys))
+
+
+if __name__ == "__main__":
+    main()
