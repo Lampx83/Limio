@@ -91,6 +91,13 @@ def shot(key):
     return n, i, FILMS[n][i]
 
 
+def expect_of(key):
+    """(số người, số chó) phải thấy trong khung theo kịch bản; None cho clip và chân dung."""
+    if key.startswith("cast-") or key[4:5] != "k": return None
+    ai = shot(key)[2]["ai"]
+    return sum(w != "com" for w in ai), int("com" in ai)
+
+
 def needs(key):
     if key.startswith("cast-"): return []
     n, i, c = shot(key)
@@ -200,7 +207,7 @@ def take(todo):
     try:
         p, dt = run(j["id"], key)
         seed = seed_of(key)
-        try: bad = problems_of(key, p) if key[4:5] in ("c", "k") else []
+        try: bad = problems_of(key, p, expect=expect_of(key)) if key[4:5] in ("c", "k") else []
         except Exception as e:                        # máy soát hỏng: giữ clip, ghi chưa soát để soát lại sau
             bad = []; st[key] = {"chua_soat": f"{type(e).__name__}: {e}"[:200]}; print("chưa soát được", key, e, flush=True)
         ship.upload(call, j["id"], p, WORKER, name=key + os.path.splitext(path_of(key))[1])   # tệp lên trước rồi mới done (cả bản soát hỏng, để xem được)

@@ -14,7 +14,7 @@ import http.client, json, os, subprocess, sys, time, urllib.error, urllib.reques
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import vi_film
-from vi_film import st, save, path_of, needs, body_for, OUT
+from vi_film import st, save, path_of, needs, body_for, expect_of, OUT
 from vi_soat import problems_of
 from vidgen import call, BASE, KEY
 
@@ -78,7 +78,7 @@ def step(todo):
             n = st[k].get("tries", 0) + 1
             st[k] = {"tries": n, **({"err": it.get("error") or it["state"]} if n >= TRIES else {})}; save(); print("lỗi", k, it.get("error"), flush=True); continue
         p = fetch(k, iid)
-        try: bad = problems_of(k, p) if not k.startswith("cast-") else []
+        try: bad = problems_of(k, p, expect=expect_of(k)) if not k.startswith("cast-") else []
         except Exception as e: bad = []; print("chưa soát được", k, e, flush=True)
         if bad:
             old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
@@ -88,6 +88,20 @@ def step(todo):
             save(); print("soát", k, ":", ", ".join(bad), flush=True); left += 1; continue
         st[k] = {"file": p, "via": "fit1-api", "quality": QUALITY}; save(); print("xong", k, flush=True)
     return left
+
+
+def recheck(ns):
+    """Soát lại khung đã nhận bằng bộ soát mới (đếm người, chó, một người vẽ hai lần; thêm 07/12 sau v02-k4).
+    Khung hỏng cất vào ban-cu-soat, xoá dấu «xong» để lượt chạy sau gửi lại."""
+    for k in [f"v{n:02d}-k{i}" for n in ns for i in range(1, 5)]:
+        p = st.get(k, {}).get("file")
+        if not p or not os.path.exists(p): continue
+        bad = problems_of(k, p, expect=expect_of(k))
+        if not bad: continue
+        old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
+        n = st[k].get("soat", 0) + 1
+        os.replace(p, os.path.join(old, f"{k}-api{n}.png"))
+        st[k] = {"soat": n, "loi_soat": bad}; save(); print("soát lại", k, ":", ", ".join(bad), flush=True)
 
 
 def safe_step(todo):
@@ -118,4 +132,6 @@ def main(ns):
 
 
 if __name__ == "__main__":
-    main([int(x) for x in sys.argv[1:]] or list(range(2, 31)))
+    a = sys.argv[1:]
+    if a[:1] == ["soat-lai"]: recheck([int(x) for x in a[1:]] or list(range(1, 31)))
+    else: main([int(x) for x in a] or list(range(2, 31)))

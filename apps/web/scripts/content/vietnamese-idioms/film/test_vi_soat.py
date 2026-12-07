@@ -29,6 +29,21 @@ class SoatClip(unittest.TestCase):
         self.assertEqual(vi_soat.problems_of("v01-k1", "x.png"), ["có chữ vẽ vào hình", "thừa tay chân"])
         self.assertEqual(seen, [b"None"])
 
+    def test_same_person_drawn_twice_fails(self):
+        # v02-k4 (07/12): cảnh chỉ có Bống mà máy vẽ hai Bống
+        vi_soat.look = lambda jpeg: {"subtitle": False, "people": 2, "duplicate": True}
+        self.assertEqual(vi_soat.problems_of("v02-k4", "x.png", expect=(1, 0)), ["một người vẽ hai lần", "sai số người (2, cần 1)"])
+
+    def test_people_and_dog_count_must_match_the_scene(self):
+        vi_soat.look = lambda jpeg: {"subtitle": False, "people": 2, "dogs": 0}
+        self.assertEqual(vi_soat.problems_of("v06-k1", "x.png", expect=(2, 1)), ["sai số chó (0, cần 1)"])
+        vi_soat.look = lambda jpeg: {"subtitle": False, "people": 2, "dogs": 1}
+        self.assertEqual(vi_soat.problems_of("v06-k1", "x.png", expect=(2, 1)), [])
+
+    def test_without_expectation_counts_are_not_judged(self):
+        vi_soat.look = lambda jpeg: {"subtitle": False, "people": 5}
+        self.assertEqual(vi_soat.problems_of("v02-k4", "x.png"), [])
+
     def test_parse_reads_json_inside_chatter(self):
         self.assertEqual(vi_soat.parse('ok {"subtitle": true} done'), {"subtitle": True})
 

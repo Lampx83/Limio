@@ -16,7 +16,10 @@ ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
             '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
             '"extra_limbs": <true if any person or animal has more than two arms, more than two hands, more than two legs, '
-            'a duplicated or floating hand, or a hand with clearly more than five fingers; hands hidden or cut off by the frame are fine>}')
+            'a duplicated or floating hand, or a hand with clearly more than five fingers; hands hidden or cut off by the frame are fine>, '
+            '"people": <number of human characters in the main scene; ignore tiny passers-by far away in the street>, '
+            '"dogs": <number of dogs>, '
+            '"duplicate": <true if the same character appears twice, two figures with the same face, hair and clothes>}')
 
 
 def parse(text):
@@ -50,16 +53,22 @@ def look(jpeg, question=ASK_CLIP):
         return parse(json.loads(r.read())["choices"][0]["message"]["content"])
 
 
-def judge(seen):
+def judge(seen, expect=None):
+    """expect = (số người, số chó) theo kịch bản cảnh; None thì không đếm (clip, chân dung)."""
     out = []
     if subtitle_in(seen): out.append("có chữ vẽ vào hình")
     if seen.get("extra_limbs"): out.append("thừa tay chân")
+    if expect:
+        if seen.get("duplicate"): out.append("một người vẽ hai lần")        # v02-k4 07/12: cảnh một Bống ra hai Bống
+        for what, want in zip(("người", "chó"), expect):
+            got = seen.get("people" if what == "người" else "dogs")
+            if isinstance(got, int) and got != want: out.append(f"sai số {what} ({got}, cần {want})")
     return out
 
 
-def problems_of(key, path):
+def problems_of(key, path, expect=None):
     """Danh sách lỗi của một khung (v01-k1) hay clip (v01-c1); rỗng là đạt. Clip xem 3 khung."""
     found = []
     for at in (AT if key[4:5] == "c" else (None,)):
-        found += [p for p in judge(look(_jpeg(path, at))) if p not in found]
+        found += [p for p in judge(look(_jpeg(path, at)), expect) if p not in found]
     return found
