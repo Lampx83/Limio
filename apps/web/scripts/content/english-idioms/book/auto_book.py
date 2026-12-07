@@ -8,7 +8,7 @@ Nguồn: ~/idiom-film/build.json (idiom-build ghi bài nào đã ráp) và ~/idi
 bai<mã><a–f>.mp4 và intro<mã>.mp4 vào thư mục phim, ảnh chờ phim-*.jpg vào thư mục ảnh rồi chạy đúng chuỗi dựng đã dùng cho bản 17:
 build-book.ts (trong container limio-test-node) → render.py → assemble.py → try_volume.py. Kết quả: ~/idiom-templates/assets/sach/b1-<N>/lat,
 và ~/idiom-book/latest.json (số bản, bài nào có phim, dấu bản ráp từng bài). Bài đã có mà được ráp lại (phim làm lại) cũng dựng bản mới.
-Dựng xong thì ship_book.py tự gửi bản đó sang 224 qua Vidgen; 224 tự tải và đăng (video/fetch_book.py). Tệp tar gửi đi nằm ở ~/idiom-book/gui/.
+Dựng xong thì ship_book.py tự gửi bản đó sang 224 qua Vidgen; 224 tự tải và đăng (video/fetch_book.py). Tệp zip gửi đi nằm ở ~/idiom-book/gui/.
 Không xoá gì: mỗi bản một thư mục mới.
 """
 import json

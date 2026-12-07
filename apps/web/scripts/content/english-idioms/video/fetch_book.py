@@ -8,7 +8,7 @@ Chỉ đăng bản có đủ mọi bài của bản đã đăng trước (không
 xem.html, pages/. Tệp tải về ở video/sach-tai-ve/b1-<số>/; bản đã đăng ghi ở video/sach-applied.json. upload-book.ts ghi đè bản đang
 đọc, không xoá tệp cũ; muốn quay lại bản trước thì đăng lại thư mục của bản đó.
 """
-import json, os, subprocess, sys, tarfile
+import json, os, subprocess, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
@@ -40,16 +40,16 @@ def choose(jobs, applied):
     return best
 
 
-def unpack(tar_path, folder):
-    """Giải nén tar vào folder; từ chối đường dẫn tuyệt đối, '..' và liên kết."""
+def unpack(zip_path, folder):
+    """Giải nén zip vào folder; từ chối đường dẫn tuyệt đối, '..' và liên kết."""
     root = os.path.realpath(folder)
-    with tarfile.open(tar_path) as tar:
-        members = tar.getmembers()
-        for m in members:
-            target = os.path.realpath(os.path.join(root, m.name))
-            if m.issym() or m.islnk() or not (target == root or target.startswith(root + os.sep)):
-                raise RuntimeError(f"tệp sách có đường dẫn lạ: {m.name}")
-        tar.extractall(root, members=members, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+    with zipfile.ZipFile(zip_path) as z:
+        for m in z.infolist():
+            target = os.path.realpath(os.path.join(root, m.filename))
+            link = (m.external_attr >> 16) & 0o170000 == 0o120000
+            if link or os.path.isabs(m.filename) or not (target == root or target.startswith(root + os.sep)):
+                raise RuntimeError(f"tệp sách có đường dẫn lạ: {m.filename}")
+        z.extractall(root)
     missing = [n for n in NEED if not os.path.exists(os.path.join(root, n))]
     if missing:
         raise RuntimeError(f"bản sách thiếu {', '.join(missing)}")
@@ -69,11 +69,11 @@ def main():
     base = os.path.join(HERE, "sach-tai-ve", f"b1-{r['number']}")
     os.makedirs(base, exist_ok=True)
     try:
-        tar_path = download(job, base)
+        zip_path = download(job, base)
         lat = os.path.join(base, "lat")
         if not os.path.exists(os.path.join(lat, "xem.html")):
             os.makedirs(lat, exist_ok=True)
-            unpack(tar_path, lat)
+            unpack(zip_path, lat)
         if dry:
             print("sẽ đăng sách bản", r["number"], "bài", r["lessons"], flush=True); return 0
         subprocess.run(["bash", UP, lat], check=True, timeout=3600)
