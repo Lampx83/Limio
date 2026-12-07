@@ -24,6 +24,9 @@ TOPICS = {601: "Effort", 602: "Learning", 603: "Love", 604: "Choices", 605: "Fee
 CLIPS = ("c1", "c2", "c3", "c4")
 COLUMNS = [{"key": "khung", "label": "Khung hình"}, {"key": "clip", "label": "Clip"}, {"key": "rap", "label": "Ráp phim"},
            {"key": "web", "label": "Lên web"}, {"key": "sach", "label": "Sách lật"}]
+# Hàng của bảng Từng phim theo thứ tự làm: ảnh cảnh 1, clip cảnh 1, ảnh cảnh 2... (clip cN sinh từ ảnh FRAMES[N-1], xem soat.source_of)
+SCENE_COLUMNS = [col for i, (frame, clip) in enumerate(zip(FRAMES, CLIPS), 1)
+                 for col in ({"key": frame, "label": f"Cảnh {i}: ảnh"}, {"key": clip, "label": f"Cảnh {i}: clip"})]
 SERVICES = (("idiom-film", "Sinh khung và clip, soát rồi sinh lại"), ("idiom-build", "Ráp phim bài đủ khung, clip; gửi sang 224"),
             ("idiom-book", "Dựng sách lật khi có bài mới"))
 EVERY, HEARTBEAT = 600, 3600
@@ -96,8 +99,12 @@ def build_project(verdicts, md5, build_state, fingerprint, services, now=None):
         "pipelines": [{"name": name, "status": "đang chạy" if services.get(name) else "đang dừng", "note": note} for name, note in SERVICES],
         "groups": [{"id": "bai", "title": "Từng bài", "note": "Ô «Khung hình», «Clip»: số đã soát đạt trên 24. «Lên web», «Sách lật» do 224 điền.",
                     "columns": COLUMNS, "rows": lesson_rows},
-                   {"id": "phim", "title": "Từng phim (khung đầu, F, T, P và 4 clip)", "collapsed": True,
-                    "columns": [{"key": p, "label": p} for p in FRAMES + CLIPS], "rows": film_rows}],
+                   {"id": "phim", "title": "Từng phim: ảnh và clip của 4 cảnh", "collapsed": True,
+                    "note": "Mỗi cột là một phim: 601a là phim a của Lesson 1 (mỗi bài 6 phim a–f, mỗi phim một thành ngữ). "
+                            "Mỗi phim có 4 cảnh; mỗi cảnh vẽ một ảnh rồi từ ảnh đó sinh một clip. Đọc một cột từ trên xuống: "
+                            "xanh = đã qua soát, vàng = có tệp nhưng chưa đạt (đang soát hoặc đang sinh lại), xám = chưa sinh. "
+                            "Rê chuột vào chấm để xem lý do.",
+                    "columns": SCENE_COLUMNS, "rows": film_rows}],
         "notes": ["Chỉ tính xong khi tệp hiện tại đã qua máy soát (chữ trong hình, thừa tay, câu thoại); bản cũ trước Full HD không tính.",
                   "Máy soát không thay mắt người: phim đã đạt vẫn cần người xem trước khi dùng nơi khác."],
     }
