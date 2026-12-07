@@ -2,7 +2,14 @@
 
 Thầy Lâm dặn 07/12/2026: Việt Nam có nhiều lễ hội, sự kiện, danh lam thắng cảnh, văn hoá truyền thống; xem xét đưa vào để quảng bá, nhưng phải cẩn thận không để sai. Luật của khoá này: **không bịa số liệu, năm, trích dẫn; chỗ chưa xác minh ghi «chưa xác minh».**
 
-## Luật đưa một mục văn hoá vào bài, ảnh, phim
+## Chốt của thầy (07/12/2026): chỉ làm bối cảnh, không nêu tên, không nói ở đâu
+Địa danh, di tích, lễ hội, nghệ thuật chỉ xuất hiện như **bối cảnh trong hình và phim**. **Không viết tên, không nói nó ở đâu, không nêu năm, số liệu hay danh hiệu** trong bài, lời thoại, chú thích, lời quảng bá. Làm vậy vừa dễ làm hơn vừa tránh sai.
+- Hình vẽ minh hoạ gợi không khí (sân cổ có bia đá, chợ trên sông, bàn đờn, chợ hoa), không phải bản sao chính xác; không chữ, không biển hiệu.
+- Bảng «các mục đã tra» và nguồn ở dưới **chỉ để nội bộ**, để biết chi tiết hình ảnh nào đúng với từng nơi; không đưa tên và con số trong đó vào nội dung người học nhìn thấy.
+- Chi tiết hình dạng (kiến trúc, trang phục biểu diễn, ghe thuyền): chưa tra ảnh tham khảo thì **chưa xác minh**; tìm ảnh tham khảo đáng tin trước khi viết lệnh vẽ.
+- Bối cảnh gợi ý theo bài: Bài 2 (ông Bách, sổ bìa xanh): một sân cổ có những bia đá, mái ngói; Bài 5 (Tết Bắc – Nam): cành đào cạnh cành mai, bánh chưng cạnh bánh tét, một khu chợ trên sông cho phía bà Tư, một góc có người chơi đờn. Chỉ đưa vào khi cảnh cần, không nhồi.
+
+## Luật chung khi vẽ một mục văn hoá làm bối cảnh
 1. Chỉ đưa vào khi trạng thái là **đã xác minh**: có ít nhất một nguồn chính thức (UNESCO, Bộ Văn hoá, Thể thao và Du lịch, cơ quan nhà nước) hoặc hai nguồn báo chí uy tín khớp nhau.
 2. Nguồn lệch nhau thì **bỏ năm và số liệu**, chỉ nói điều chắc chắn («được UNESCO ghi danh»), hoặc chọn nguồn gốc (trang UNESCO) và ghi rõ.
 3. Ảnh và phim: vẽ **minh hoạ** gợi hình, không giả làm ảnh chụp thật, **không chữ** trong hình, không dựng chi tiết kiến trúc, nghi lễ, trang phục mà chưa có ảnh tham khảo đã kiểm.
@@ -25,11 +32,5 @@ Thầy Lâm dặn 07/12/2026: Việt Nam có nhiều lễ hội, sự kiện, da
 ## Mục cần tra tiếp (chưa xác minh, chưa dùng)
 Hồ Hoàn Kiếm và Tháp Rùa; chợ hoa Tết Hà Nội; Vịnh Hạ Long; Hội An; Huế (Nhã nhạc cung đình); Giỗ Tổ Hùng Vương; Hội Gióng; múa rối nước; tranh Đông Hồ; áo dài (di sản và ý nghĩa); Trung thu; Tết ở các dân tộc thiểu số.
 
-## Chỗ đặt trong Book 1
-| Bài | Gợi ý | Điều kiện |
-|---|---|---|
-| Bài 2 (ông Bách, tục ngữ, sổ bìa xanh) | Văn Miếu – Quốc Tử Giám qua nhân vật ông thầy giáo Ngữ văn | khi thầy duyệt mục Văn Miếu |
-| Bài 5 (Tết Bắc, Tết Nam) | bánh chưng và bánh tét, đào và mai; chợ nổi Cái Răng và đờn ca tài tử cho quê bà Tư | khi thầy duyệt các mục trên |
-| Hộp «Văn hoá» cuối bài | 2–3 câu trung tính, nguồn bên dưới | dùng khuôn callout có sẵn, chỉ mục đã xác minh |
-
-Ghi chú: mọi mục chỉ là gợi ý; chưa đưa gì vào bài đã đăng.
+## Chỗ đặt trong Book 1 (bản cũ, đã thay bằng chốt của thầy)
+Xem mục «Chốt của thầy» ở đầu: bối cảnh trong hình, không tên, không địa điểm; không có «Hộp Văn hoá» nêu tên. Chưa đưa gì vào bài đã đăng.
