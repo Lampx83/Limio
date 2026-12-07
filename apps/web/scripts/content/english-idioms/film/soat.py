@@ -9,9 +9,13 @@ Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi
 Clip gốc không bao giờ được có phụ đề (thầy 07/12/2026: «khi sinh video bằng LTX thì đừng cho phụ đề vào, phụ đề nếu cần thì đưa vào sau»):
 soát phụ đề nhìn CẢ khung hình (không cắt dải đáy như khuôn video: LTX hay vẽ chữ đúng dải đó, bai601a-c4 lọt vì vậy) ở TEXT_AT
 phần thời lượng clip. Phụ đề chỉ thêm ở bước ráp (VTT, vẽ chữ khi ghép).
-Soát bằng máy không bắt được mọi lỗi hình (dáng, tay, trang phục).
+Tay thừa (thầy 07/12: bai601a-c3 ông bố «bị 4 tay»): hỏi Qwen «mỗi người bao nhiêu tay» thì máy trả 2 cho mọi người, kể cả clip
+hỏng. Bắt Qwen kê TỪNG bàn tay kèm chủ của nó rồi tự đếm (extra_hands): một chủ quá 2 tay, hay tổng quá 2 × số người, là hỏng.
+Soát ở HANDS_AT (đầu, giữa, cuối clip) và trên khung. Thử 07/12 trên 6 clip: bắt được clip 4 tay ở một thời điểm, 5 clip tốt
+không báo nhầm — mẫu còn nhỏ, máy vẫn có thể lọt tay thừa.
+Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, json, os, subprocess, urllib.request
+import base64, collections, json, os, subprocess, urllib.request
 
 from book1 import HEADS
 from lessons import FRAMES, LESSON_FILMS, split
@@ -21,6 +25,8 @@ EXTRA_SECONDS = 2                                        # clip vào vòng leo t
 RETRY_AFTER, RETRY_ROUNDS = 1800, 3                     # lỗi máy sinh: chờ 30 phút rồi thử lại, tối đa 3 vòng
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
 TEXT_AT = (0.15, 0.3, 0.45, 0.6, 0.75, 0.92)            # tìm phụ đề ở các phần này của thời lượng clip, trên cả khung hình
+HANDS_AT = (0.05,) + TEXT_AT                             # đếm bàn tay từ gần đầu clip (khung đầu thường đúng, tay mọc thêm khi cử động)
+TEXT, LIMBS = "có chữ vẽ vào hình", "thừa tay (một người có hơn hai bàn tay)"
 
 
 def _e(people, animals=0, digits=None):
@@ -56,6 +62,19 @@ ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
             '"signs": <true if there is text on signs, posters, vehicles, books or clothes>}')
+ASK_HANDS = ("Look very carefully at the hands in this animation frame. Answer with JSON only: "
+             '{"hands": [<one entry for EVERY visible human hand, even partly visible, even clasped together (two clasped hands are two entries): '
+             '{"owner": <which person it belongs to, short description>, "where": <where it is, e.g. on piano keys, on chest, at hip>}>], '
+             '"people": <number of human characters>}')
+
+
+def extra_hands(seen):
+    """Có người thừa tay không, theo danh sách bàn tay Qwen kê: một chủ quá 2 tay, hay tổng quá 2 × số người."""
+    hands = [h for h in seen.get("hands") or [] if isinstance(h, dict)]
+    owners = collections.Counter(str(h.get("owner") or "").strip().lower() for h in hands)
+    people = seen.get("people")
+    if isinstance(people, int) and people > 0 and len(hands) > 2 * people: return True
+    return any(n > 2 for owner, n in owners.items() if owner not in ("", "unknown", "unclear"))
 
 
 def subtitle_in(seen):
@@ -79,7 +98,7 @@ def judge(expect, seen):
     if expect["digits"] is not None:
         got = {int(c) for x in seen.get("numbers") or [] for c in str(x) if c.isdigit()}
         if got != expect["digits"]: out.append(f"chữ số: thấy {sorted(got)}, kịch bản {sorted(expect['digits'])}")
-    if subtitle_in(seen): out.append("có chữ vẽ vào hình")
+    if subtitle_in(seen): out.append(TEXT)
     return out
 
 
@@ -207,10 +226,22 @@ def duration(path):
     except ValueError: return 8.0
 
 
-def text_in_clip(path):
+def text_in_clip(path, d=None):
     """Có phụ đề hay chữ vẽ chồng lên hình ở bất kỳ thời điểm nào trong TEXT_AT không (nhìn cả khung, không cắt)."""
-    d = duration(path)
+    d = d or duration(path)
     return any(subtitle_in(look(_jpeg(path, round(d * f, 2)), ASK_CLIP)) for f in TEXT_AT)
+
+
+def hands_in_clip(path, d=None):
+    """Có lúc nào một người thừa tay không, xét ở HANDS_AT."""
+    d = d or duration(path)
+    return any(extra_hands(look(_jpeg(path, round(d * f, 2)), ASK_HANDS)) for f in HANDS_AT)
+
+
+def clip_faults(path):
+    """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay. Rỗng là đạt."""
+    d = duration(path)
+    return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip)) if check(path, d)]
 
 
 def listen(key):
@@ -238,10 +269,10 @@ def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
         seen = look(_jpeg(path))
-        problems = judge(EXPECT[key], seen) if key in EXPECT else (["có chữ vẽ vào hình"] if seen.get("text") else [])
+        problems = judge(EXPECT[key], seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
+        if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
         return problems
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
-    if text_in_clip(path): problems.append("có chữ vẽ vào hình")
-    return problems
+    return problems + clip_faults(path)

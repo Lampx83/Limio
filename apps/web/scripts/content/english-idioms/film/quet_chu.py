@@ -1,4 +1,4 @@
-"""Trên 232: quét các clip Book 1 đã sinh tìm phụ đề hay chữ vẽ vào hình (soat.text_in_clip: cả khung, nhiều thời điểm), 07/12/2026.
+"""Trên 232: quét các clip Book 1 đã sinh tìm lỗi hình (soat.clip_faults: phụ đề hay chữ vẽ vào hình trên cả khung, người thừa tay), 07/12/2026.
 
   python3 quet_chu.py                 # quét, in danh sách clip có chữ, ghi out/quet-chu.json; không đổi gì
   python3 quet_chu.py --mark          # đọc out/quet-chu.json (lần quét trước), xoá kết quả soát của các clip đó trong out/soat.json
@@ -18,11 +18,12 @@ def clips():
     return sorted(f[:-4] for f in os.listdir(os.path.join(OUT, "clips")) if f.endswith(".mp4") and FILMS.fullmatch(f[:-4]))
 
 
-def scan(keys, check=soat.text_in_clip, log=print):
+def scan(keys, check=soat.clip_faults, log=print):
     found = []
     for key in keys:
         try:
-            if check(path_of(key)): found.append(key); log("có chữ:", key)
+            faults = check(path_of(key))
+            if faults: found.append(key); log("lỗi:", key, faults)
         except Exception as e:  # noqa: BLE001 — máy soát lỗi ở một clip thì ghi lại, quét tiếp
             log("không soát được", key, f"{type(e).__name__}: {e}"[:160])
     return found
@@ -49,7 +50,7 @@ def main(argv):
         return
     found = scan(clips(), log=lambda *a: print(*a, flush=True))
     with open(saved, "w", encoding="utf-8") as f: json.dump(found, f, indent=1)
-    print(len(found), "clip có chữ:", found, flush=True)
+    print(len(found), "clip có lỗi hình:", found, flush=True)
 
 
 if __name__ == "__main__":

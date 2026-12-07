@@ -27,6 +27,12 @@ Tệp chi tiết hơn: `docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md` 
   - Đề âm (negative prompt) của clip đã có subtitles, text, letters, watermark, nhưng LTX distilled chạy CFG 1.0 nên **đề âm không có tác dụng**; đừng trông vào nó.
   - Soát: tìm phụ đề trên **cả khung hình** (không cắt dải đáy như khuôn video) ở 6 thời điểm trải đều clip (`soat.text_in_clip`); có chữ là lỗi, đổi hạt giống sinh lại. Quét lại clip cũ: `film/quet_chu.py`.
   - Phụ đề chỉ thêm ở **bước ráp** (tệp VTT, hay vẽ chữ lúc ghép khuôn), không bao giờ nằm trong clip gốc.
+  - Quét 07/12: 12/17 clip Full HD sinh sáng 07/12 bằng lời nhắc cũ (câu thoại trong ngoặc kép) có chữ cháy vào hình. Lời nhắc mới có hết chữ hay không: chưa xác minh, phải xem các clip sinh sau 14:20 (giờ VN) 07/12.
+- **Mỗi người đúng hai tay, hai chân** (thầy 07/12/2026: bai601a-c3 ông bố «bị 4 tay rồi»). Áp cho khung và clip:
+  - Lời nhắc clip nói theo hướng khẳng định «Every person has a normal body with exactly two arms and two hands at all times» (nằm trong `CLEAN`), không ghi chữ «extra limbs» vào lời nhắc dương.
+  - Đề âm ảnh (`NEG_TOON`, `NEG` trong `film/options.py`) có extra arms, extra hands, extra fingers, extra limbs, deformed hands, fused fingers, duplicated body parts; chỉ có tác dụng với quality high/medium/max (khung phim dùng high). Clip LTX: đề âm vô tác dụng như trên.
+  - Soát: hỏi Qwen «mỗi người mấy tay» thì nó luôn trả 2, kể cả clip 4 tay. Phải bắt Qwen **kê từng bàn tay kèm chủ** rồi tự đếm (`soat.extra_hands`): một chủ quá 2 tay, hay tổng quá 2 × số người, là hỏng. Clip xét ở 7 thời điểm từ đầu đến cuối (`HANDS_AT`), khung xét một lần.
+  - Độ tin: thử 07/12 trên 6 clip, bắt được clip 4 tay (ở 1/7 thời điểm), 5 clip tốt không báo nhầm. Mẫu nhỏ, máy vẫn có thể lọt tay thừa hay ngón thừa: người xem trước khi đăng vẫn là chốt cuối.
 - Cách nối bốn cảnh dùng chung mọi phim: màn mây và tiếng «ting» ở chỗ đen sang sáng (xem đầu `film/assemble.py`).
 - **Video không ghi số bài** (cả chữ trên hình lẫn lời đọc): video còn đưa đăng nơi khác. Chỉ ghi chủ đề và «4 thành ngữ».
 - Bỏ nhãn chữ thừa trong khuôn video (đã bỏ «Mặt chữ», «Nghĩa thật», «Nghĩa đen:», tên khoá + số bài, ô «Đã thuộc»). Chỉ giữ thành ngữ, nghĩa, ví dụ, câu mời đoán. Bỏ ngôi sao trang trí. Hai ảnh cạnh nhau phải **cao bằng nhau**.
@@ -82,7 +88,7 @@ Tệp chi tiết hơn: `docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md` 
 - Máy soát tự động không thay mắt người: **phim nào soát đạt vẫn phải có người xem trước khi đăng**. Số chưa đo được ghi «chưa xác minh», không bịa.
 - Không xoá vĩnh viễn: cất sang thư mục `ban-cu`, đổi tên, hoặc chuyển vào thùng rác.
 - Thầy giao: **xong video thì đưa lên bài, rồi làm tiếp các bài sau.**
-- Khi có chữ trong hình: không cần sinh lại chỉ vì phụ đề vì khuôn video đã cắt đáy khung.
+- Khi có chữ trong hình: **phải sinh lại** (bỏ quy định cũ 05/12 «không cần sinh lại vì khuôn video đã cắt đáy khung»: clip gốc còn dùng cho sách lật, bài hát, trang hàng đợi; xem A1).
 
 ---
 

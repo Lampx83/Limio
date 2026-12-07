@@ -32,7 +32,10 @@ IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
 # thì đưa vào sau»): câu thoại chỉ là tiếng nói, không đặt trong ngoặc kép (có ngoặc kép LTX vẽ luôn câu đó, sai chính tả, vào hình).
 # Đề âm của clip (NEG_CLIP trong vidgen-genai) có ghi subtitles, text… nhưng LTX distilled chạy CFG 1.0 nên đề âm KHÔNG có tác dụng:
 # chặn thật là lời nhắc sạch + soát phụ đề (soat.text_in_clip) rồi sinh lại. Phụ đề chỉ thêm ở bước ráp.
-CLEAN = "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen."
+# Cũng vì vậy mà đòi đúng hai tay ngay trong lời nhắc (thầy 07/12: bai601a-c3 ông bố «bị 4 tay»), nói theo hướng khẳng định,
+# không nhắc chữ «extra limbs» (CFG 1.0 có thể còn kéo hình về phía chữ đó); soát tay là soat.extra_hands.
+CLEAN = ("Every person has a normal body with exactly two arms and two hands at all times. "
+         "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen.")
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
