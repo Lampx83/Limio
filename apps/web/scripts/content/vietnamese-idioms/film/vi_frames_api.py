@@ -9,7 +9,7 @@ vi_film.py; soát chữ và thừa tay chân bằng vi_soat.py (Qwen trên 232),
   FILM_OUT=~/vi-film/out python3 vi_frames_api.py 2 3 …     # mặc định phim 2–30
 Cần bản Vidgen có khổ «hd» (0.171 trở lên); bản cũ thì dừng ngay và báo.
 """
-import json, os, subprocess, sys, time, urllib.error, urllib.request
+import http.client, json, os, subprocess, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -90,6 +90,13 @@ def step(todo):
     return left
 
 
+def safe_step(todo):
+    """Đứt mạng giữa chừng (Vidgen đóng kết nối, hết giờ) thì đợi vòng sau, không chết cả lô; mã ảnh đã gửi nằm trong film.json nên không gửi lại."""
+    try: return step(todo)
+    except (urllib.error.URLError, ConnectionError, TimeoutError, http.client.HTTPException) as e:
+        print(time.strftime("%H:%M"), "mạng chập chờn, thử lại sau:", repr(e)[:160], flush=True); return 1
+
+
 def main(ns):
     ratios = [r["id"] for r in call("GET", "/images").get("ai", {}).get("ratios", [])]
     if "hd" not in ratios: print(f"danh sách khổ chưa ghi hd (có: {', '.join(ratios)}); gửi thử, máy từ chối thì dừng", flush=True)   # 0.171 nhận hd mà chưa liệt kê
@@ -99,12 +106,12 @@ def main(ns):
     for c in cast:
         if st.get(c, {}).get("file") and not os.path.exists(path_of(c)): st[c].pop("file")
     while any(not os.path.exists(path_of(c)) and not st.get(c, {}).get("err") for c in cast):
-        step(cast); time.sleep(30)
+        safe_step(cast); time.sleep(30)
     still = [c for c in cast if not os.path.exists(path_of(c))]
     if still: sys.exit("chân dung lỗi: " + ", ".join(still))
     todo = [k for k in keys if not st.get(k, {}).get("file")]
     while True:
-        left = step(todo)
+        left = safe_step(todo)
         if not any(not st.get(k, {}).get("file") and not st.get(k, {}).get("err") for k in todo): break
         time.sleep(60 if left else 5)
     print("XONG", sum(1 for k in keys if st.get(k, {}).get("file")), "/", len(keys), flush=True)
