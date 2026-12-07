@@ -62,6 +62,8 @@ const LINKS: Record<string, string> = {
   ...book1,
   // Trang lịch ôn của các Book: thẻ ôn của cả khoá.
   eir: `${COURSE}/flashcards`,
+  // Xem 360° (không cần đăng nhập): mỗi nhân vật 3D một trang riêng, lib/ar/models3d.json.
+  ei3dp: "/3d/english-idioms/couch-potato",
 };
 
 export const BOOK_CODES = Object.keys(LINKS);

@@ -17,6 +17,7 @@ const LESSONS: LensLesson[] = [
       null,
     ],
   },
+  { lessonId: "l3", title: "Lesson 3", mind: "/ar/english-idioms/l3.mind", cards: [{ itemId: "i4", term: "couch potato", meaning: "m", film: { src: "/api/lesson-media/videos/f.mp4" }, spin: { base: "/ar/english-idioms/3d/potato", frames: 48, ext: "webp" } }] },
   { lessonId: "l2", title: "Lesson 2", mind: "/ar/english-idioms/l2.mind", cards: [{ itemId: "i3", term: "learn by heart", meaning: "to memorise" }] },
 ];
 
@@ -114,6 +115,21 @@ describe("ống kính thành ngữ (AR)", () => {
     expect(overlay().style.transform).toContain("matrix3d(");
     await press("Sound on");
     expect(film().muted).toBe(false);
+  });
+
+  it("tranh có nhân vật 3D: củ khoai xoay ngay trên tranh, phim không chạy", async () => {
+    const e = fakeEngine();
+    mount(e.start);
+    await press("Lesson 3");
+    const run = await open(e);
+    expect(run.mind).toBe("/ar/english-idioms/l3.mind");
+    act(() => run.onPose(0, pose));
+    const spin = document.querySelector<HTMLImageElement>("img[data-ar-spin]")!;
+    expect(spin.getAttribute("src")).toBe("/ar/english-idioms/3d/potato/00.webp");
+    expect(film().hidden).toBe(true);
+    expect(film().getAttribute("src")).toBeNull();
+    expect(button("Sound on")).toBeUndefined();
+    expect(overlay().hidden).toBe(false);
   });
 
   it("thấy tranh chưa có phim: thẻ nghĩa trên tranh và nút nghe", async () => {

@@ -3,6 +3,16 @@ name: Deploy (self-hosted)
 on:
   push:
     branches: [main]
+    # Commit chỉ đụng tài liệu hoặc script nội dung (apps/web/scripts) không đổi gì trong image chạy thật, nhưng trước đây
+    # vẫn chiếm hàng đợi một lượt deploy 7–17 phút (đo 07/12/2026: 28/41 commit trong 24 giờ). Hàng đợi tuần tự theo máy
+    # nên mỗi lượt thừa làm chậm mọi lượt thật phía sau. Chỉ MỘT tệp trong scripts được image dùng: worker-healthcheck.cjs
+    # (docker-compose.prod.yml) — nên được thêm lại ở dòng cuối (mẫu sau thắng mẫu trước). Muốn deploy tay: workflow_dispatch.
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!**/*.md"
+      - "!apps/web/scripts/**"
+      - "apps/web/scripts/worker-healthcheck.cjs"
   workflow_dispatch:
     inputs:
       ref:

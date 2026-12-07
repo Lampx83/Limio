@@ -91,3 +91,12 @@ describe("sách của khoá", () => {
     expect(bookForCourse("toString")).toBeNull();
   });
 });
+
+describe("danh sách sách lật", () => {
+  it("HSK 1 có quyển mẫu gắn với khoá hsk-1-goc; khoá không có sách thì không", async () => {
+    const { findBook, bookForCourse } = await import("@/lib/books");
+    expect(findBook("hsk-1")).toEqual({ courseSlug: "hsk-1-goc" });
+    expect(bookForCourse("hsk-1-goc")).toBe("hsk-1");
+    expect(bookForCourse("hsk-4-goc")).toBeNull();
+  });
+});

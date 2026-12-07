@@ -273,6 +273,13 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 /* mã QR của phim nằm ngay dưới ô phim (chỉ bản in; bản điện tử bấm vào khung phim) */
 .film-qr .qr { gap: 5mm; padding: 3mm 7mm 3mm 3.5mm; background: var(--paper); border-block: 0.45mm solid var(--gold); text-align: left; }
 .online .film-qr { display: none; }
+/* ô không phải mã QR của phim (xem 3D, nghe và luyện) vẫn cần trên bản điện tử: ở đó nó là nút bấm */
+.online .film-qr.online-ok { display: block; }
+/* trên màn hình chỉ cần nút bấm: bỏ mã QR (ô vuông) và dòng phụ để hai ô xếp vừa dưới tranh */
+.online .film-qr.online-ok .qr.scan .qr-code > svg { display: none; }
+.online .film-qr.online-ok .qr { padding: 1.6mm 4mm; gap: 3mm; }
+.online .film-qr.online-ok .qr-text > span:not(.for-screen) { font-size: 8.5pt; }
+.online .motto:has(.online-ok) { gap: 2.5mm; }
 .crest .numeral { position: relative; width: 10.5mm; height: 10.5mm; flex: none; border-radius: 50%; border: 0.35mm solid var(--gold); box-shadow: 0 0 0 0.7mm var(--paper), 0 0 0 0.9mm var(--gold); background: var(--paper); font: 400 12pt/10mm var(--display); font-style: normal; color: var(--accent); max-width: none; }
 .crest .numeral::before, .crest .numeral::after { content: ""; position: absolute; top: 4.9mm; width: 20mm; height: 0.3mm; background: linear-gradient(90deg, transparent, var(--gold)); }
 .crest .numeral::before { right: calc(100% + 2.6mm); }

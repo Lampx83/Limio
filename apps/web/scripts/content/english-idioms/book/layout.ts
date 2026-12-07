@@ -337,6 +337,15 @@ export function guessPage(book: Book, qr: Qr): Page {
 
 const SPEAKER = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>`;
 
+/** Thành ngữ có nhân vật 3D xem 360°: mã link ngắn (src/lib/bookLinks.ts) của trang riêng `/3d/<khoá>/<mã>`. */
+const VIEW_360: Record<string, string> = { "couch potato": "ei3dp" };
+
+/** Ô «Xem 360°» của một thành ngữ (bản in: mã QR; bản online: nút Open bên dưới mã), rỗng nếu thành ngữ chưa có nhân vật 3D. */
+function view360(name: string, qr: Qr) {
+  const code = VIEW_360[name];
+  return code ? `<div class="film-qr view-360 online-ok">${qrBlock(qr, code, "See it in 3D", "Turn the character all the way round.", "")}</div>` : "";
+}
+
 export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
   const film = filmOf(book, n);
   const { accent, motif } = chapterOf(idiom.name, n);
@@ -344,10 +353,10 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
   const crest = `<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p></div>`;
   const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></span>` : "";
   const filmed = `<figure class="still mid" data-video="${film}" data-onpage><img src="${book.ar ? pictureOf(book, n + 1) : `assets/phim-${film}.jpg`}" alt="">${CORNERS}<figcaption>Watch the story</figcaption>${seal}</figure>
-        <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p></div>`;
+        <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p>${view360(idiom.name, qr)}</div>`;
   // chưa có phim: tranh của cụm đứng trong khung, mã QR đưa tới đúng mục để nghe và luyện
   const pictured = `<figure class="still mid"><img src="${pictureOf(book, n + 1)}" alt="">${CORNERS}<figcaption>Picture it</figcaption>${seal}</figure>
-        <div class="motto">${fleuron(motif)}<div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Hear it and practise", "Listen, repeat, then try it online.", "")}</div></div>`;
+        <div class="motto">${fleuron(motif)}<div class="film-qr online-ok">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Hear it and practise", "Listen, repeat, then try it online.", "")}</div>${view360(idiom.name, qr)}</div>`;
   const head = idiom.name;
   const pages: Page[] = [
     {
