@@ -1,5 +1,5 @@
-"""python3 -m unittest test_ship_book (trong thư mục book). Gửi sách qua Vidgen với hàm gọi giả; không gọi mạng."""
-import os, tarfile, tempfile, unittest
+"""python3 -m unittest test_ship_book (trong thư mục book). Gửi sách (một tệp zip) qua Vidgen với hàm gọi giả; không gọi mạng."""
+import os, tempfile, unittest, zipfile
 from unittest import mock
 
 import auto_book as a
@@ -44,8 +44,8 @@ class ShipTest(unittest.TestCase):
             self.assertIn(("POST", "/jobs/old/fail", {"worker": s.WORKER, "error": "đã có bản sách mới hơn", "retry": False}), v.calls)
             done = [b for m, p, b in v.calls if p == "/jobs/new/done"][0]["result"]
             self.assertEqual((done["number"], done["lessons"], done["sig"]), (7, [602], {"602": "f1"}))
-            with tarfile.open(os.path.join(d, "gui", "da-gui.tar")) as tar:
-                self.assertIn("pages/p1.jpg", tar.getnames())
+            with zipfile.ZipFile(os.path.join(d, "gui", "da-gui.zip")) as z:
+                self.assertIn("pages/p1.jpg", z.namelist())
 
     def test_a_network_error_leaves_it_for_the_next_round(self):
         with tempfile.TemporaryDirectory() as d:
@@ -57,6 +57,16 @@ class ShipTest(unittest.TestCase):
             self.assertTrue(any(p == "/jobs/new/release" for _, p, _ in v.calls))
             again = s.ship(got, os.path.join(d, "gui"), call=FakeVidgen([{"id": "new", "file": {"name": "x"}}]), log=lambda *x: None)
             self.assertTrue(again["ship"]["done"])
+
+    def test_an_old_tar_attempt_is_dropped_for_a_new_zip_job(self):
+        with tempfile.TemporaryDirectory() as d:
+            state = {**book(d), "ship": {"name": "sach-b1-7.tar", "sha256": "cu", "job": "old"}}
+            v = FakeVidgen([{"id": "old"}, {"id": "new"}])
+            with mock.patch.object(s, "put"):
+                got = s.ship(state, os.path.join(d, "gui"), call=v, log=lambda *x: None)
+            self.assertEqual((got["ship"]["job"], got["ship"]["name"]), ("new", "sach-b1-7.zip"))
+            self.assertNotEqual(got["ship"]["sha256"], "cu")
+            self.assertTrue(got["ship"]["done"])
 
     def test_a_shipped_book_is_not_sent_again(self):
         state = {"number": 7, "lat": "/x", "ship": {"done": True}}

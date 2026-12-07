@@ -1,15 +1,15 @@
 """Trên 232: gửi bản sách lật mới nhất sang 224 qua hàng đợi Vidgen (07/12/2026), để sách tự lên /read/english-idioms mà không cần ai chép tay.
 
 auto_book.py gọi ship(state) sau mỗi lượt. 224 và 232 không gọi được nhau, nên bản sách đi đúng đường của video bài (video/build.py):
-một việc `idiom-book-publish` mỗi bản, 232 đóng thư mục `lat` thành một tệp tar (không nén: ảnh, video đã nén sẵn), tải lên NAS của Vidgen
+một việc `idiom-book-publish` mỗi bản, 232 đóng thư mục `lat` thành một tệp zip (không nén: ảnh, video đã nén sẵn), tải lên NAS của Vidgen
 rồi báo xong kèm sha256; video/fetch_book.py trong container idiom-video-en trên 224 tải về, kiểm, rồi chạy upload-book.ts.
-Gửi hỏng (Vidgen chưa nhận tệp, NAS không tới được) thì để lượt sau thử lại. Gửi xong, tệp tar đổi tên thành gui/da-gui.tar
-(đè bản gửi trước): tar chỉ là bản chuyên chở, thư mục lat của mọi bản vẫn giữ nguyên.
+Gửi hỏng (Vidgen chưa nhận tệp, NAS không tới được) thì để lượt sau thử lại. Gửi xong, tệp zip đổi tên thành gui/da-gui.zip
+(đè bản gửi trước): zip chỉ là bản chuyên chở, thư mục lat của mọi bản vẫn giữ nguyên.
 """
 import hashlib
 import os
 import sys
-import tarfile
+import zipfile
 import urllib.request
 
 KIND, WORKER = "idiom-book-publish", "limio-idiom-book"
@@ -40,12 +40,15 @@ def sha256(path):
 
 
 def pack(lat, dest):
-    """Đóng thư mục sách lật thành tệp tar, đường dẫn bên trong tính từ gốc sách (index.html, pages/…). Đã có thì dùng lại."""
+    """Đóng thư mục sách lật thành tệp zip không nén, đường dẫn bên trong tính từ gốc sách (index.html, pages/…). Đã có thì dùng lại."""
     if os.path.exists(dest):
         return dest
-    with tarfile.open(dest + ".part", "w") as tar:
-        for name in sorted(os.listdir(lat)):
-            tar.add(os.path.join(lat, name), arcname=name)
+    with zipfile.ZipFile(dest + ".part", "w", zipfile.ZIP_STORED, allowZip64=True) as z:
+        for root, dirs, files in os.walk(lat):
+            dirs.sort()
+            for f in sorted(files):
+                full = os.path.join(root, f)
+                z.write(full, os.path.relpath(full, lat))
     os.replace(dest + ".part", dest)
     return dest
 
@@ -53,7 +56,7 @@ def pack(lat, dest):
 def put(url, path):
     size = os.path.getsize(path)
     with open(path, "rb") as f:
-        request = urllib.request.Request(url, data=f, method="PUT", headers={"Content-Length": str(size), "Content-Type": "application/x-tar"})
+        request = urllib.request.Request(url, data=f, method="PUT", headers={"Content-Length": str(size), "Content-Type": "application/zip"})
         with urllib.request.urlopen(request, timeout=3600) as r:
             r.read()
 
@@ -64,7 +67,9 @@ def ship(state, out_dir, call=None, log=print):
         return state
     call = call or _call()
     number, info = state["number"], dict(state.get("ship") or {})
-    name = f"sach-b1-{number}.tar"
+    name = f"sach-b1-{number}.zip"
+    if info.get("name") not in (None, name):                         # lượt trước gói kiểu khác (tar): bỏ, tạo việc mới; việc cũ sẽ bị bỏ khi nhận
+        info = {}
     held = None
     try:
         os.makedirs(out_dir, exist_ok=True)
@@ -94,7 +99,7 @@ def ship(state, out_dir, call=None, log=print):
             "built": state.get("builtAt", 0), "name": name, "size": os.path.getsize(path), "sha256": digest}})
         info["done"] = True
         log("đã gửi sách bản", number, f"{os.path.getsize(path) / 1e6:.0f} MB")
-        os.replace(path, os.path.join(out_dir, "da-gui.tar"))     # chỉ giữ tệp vừa gửi; đóng lại được từ thư mục lat bất cứ lúc nào
+        os.replace(path, os.path.join(out_dir, "da-gui.zip"))     # chỉ giữ tệp vừa gửi; đóng lại được từ thư mục lat bất cứ lúc nào
     except OSError as e:                                             # gồm HTTPError
         log("chưa gửi được sách bản", number, f"{type(e).__name__}: {e}"[:200])
         if held:                                                     # trả việc để lượt sau nhận lại ngay, không chờ hết hạn giữ
