@@ -11,6 +11,8 @@ export interface ArCard {
   example?: string;
   audioUrl?: string;
   film?: { src: string; captions?: string };
+  /** Nhân vật 3D của thành ngữ (lib/ar/models3d.ts): soi tranh thì nó xoay 360° ngay trên tranh, thay cho phim. */
+  spin?: { base: string; frames: number; ext?: "webp" | "png" };
 }
 
 const asRec = (v: unknown): Record<string, unknown> => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});

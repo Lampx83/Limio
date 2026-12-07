@@ -8,7 +8,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import IdiomLens from "@/components/ar/IdiomLens";
 import { lensLessons } from "@/lib/ar/lessons";
 import { arTargetsOf } from "@/lib/ar/targets";
-import { models3dOf } from "@/lib/ar/models3d";
+import { models3dOf, withSpin } from "@/lib/ar/models3d";
 import TurntableViewer from "@/components/ar/TurntableViewer";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export default async function ArPage({ params }: { params: { slug: string } }) {
   });
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const models = models3dOf(params.slug);
-  const lessons = lensLessons(targets, found).map((l) => ({ ...l, mind: `${base}${l.mind}` }));
+  const lessons = lensLessons(targets, found).map((l) => ({ ...l, mind: `${base}${l.mind}`, cards: withSpin(l.cards, models, base) }));
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 lg:px-6">

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useT } from "@/lib/i18n/client";
+import { frameUrls, stepFrame } from "@/lib/ar/turntable";
 import { coverPoint, quadMatrix3d, type Quad } from "@/lib/ar/geometry";
 import type { ArCard } from "@/lib/ar/cards";
 import { startMindArEngine, type ArPose, type StartEngine } from "./engine";
@@ -17,6 +18,19 @@ export interface LensLesson {
 
 /** Bề rộng quy ước của lớp đè; chiều cao theo tỉ lệ tranh, `matrix3d` kéo cả lớp vào đúng chỗ. */
 const LAYER = 1000;
+
+/** Nhân vật 3D xoay tự động trên tranh: các khung dựng sẵn đổi liên tục, không cần thư viện 3D. */
+function SpinLayer({ spin, label }: { spin: NonNullable<ArCard["spin"]>; label: string }) {
+  const urls = useMemo(() => frameUrls(spin.base, spin.frames, spin.ext), [spin]);
+  const [frame, setFrame] = useState(0);
+  useEffect(() => {
+    urls.forEach((u) => (new Image().src = u));
+    const timer = setInterval(() => setFrame((f) => stepFrame(f, 1, spin.frames)), 90);
+    return () => clearInterval(timer);
+  }, [urls, spin.frames]);
+  // eslint-disable-next-line @next/next/no-img-element -- khung hình dựng sẵn, đổi liên tục khi quay
+  return <img className="ar-spin" data-ar-spin src={urls[frame]} alt={label} draggable={false} />;
+}
 
 /** «Ống kính thành ngữ» (docs/tieu-chi/ar-sach.md): chĩa camera vào tranh trong sách, phim hoặc nghĩa hiện ngay trên tranh. */
 export default function IdiomLens({ courseId, lessons, start = startMindArEngine }: { courseId: string; lessons: LensLesson[]; start?: StartEngine }) {
@@ -92,14 +106,14 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
       setActive(target);
       voice.current?.pause();
       player.pause();
-      if (found.film) player.src = found.film.src;
+      if (found.film && !found.spin) player.src = found.film.src;
       else player.removeAttribute("src");
       player.muted = !soundOn.current;
       report(at, found);
     }
     if (changed || !wasVisible) {
       setSeen(true);
-      if (found.film) void player.play()?.catch(() => undefined);
+      if (found.film && !found.spin) void player.play()?.catch(() => undefined);
     }
   };
 
@@ -171,10 +185,11 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
       <div className="ar-stage mt-3" ref={stage} data-on={status === "on" || undefined}>
         <video ref={camera} className="ar-camera" playsInline muted autoPlay />
         <div ref={overlay} className="ar-overlay" data-ar-overlay hidden={!seen}>
-          <video ref={film} className="ar-film" data-ar-film playsInline loop preload="auto" hidden={!card?.film}>
+          <video ref={film} className="ar-film" data-ar-film playsInline loop preload="auto" hidden={!card?.film || !!card.spin}>
             {card?.film?.captions && <track key={card.film.captions} kind="captions" src={card.film.captions} srcLang="en" default />}
           </video>
-          {card && !card.film && (
+          {card?.spin && <SpinLayer spin={card.spin} label={card.term} />}
+          {card && !card.film && !card.spin && (
             <div className="ar-card">
               <strong>{card.term}</strong>
               <span>{card.meaning}</span>
@@ -210,7 +225,7 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        {card?.film && (
+        {card?.film && !card.spin && (
           <button type="button" className="btn btn-secondary" onClick={toggleSound}>
             {t(sound ? "practice.ar.soundOff" : "practice.ar.soundOn")}
           </button>
