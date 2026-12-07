@@ -55,19 +55,33 @@ class JudgeTest(unittest.TestCase):
 
 
 class ClipTest(unittest.TestCase):
-    """05/12: LTX vẽ phụ đề sai chính tả ở dải đáy của nhiều clip, nhưng khuôn video cắt dải đó đi nên không được tính là hỏng."""
+    """05/12 khuôn video cắt dải đáy nên phụ đề ở đó từng được bỏ qua. 07/12 thầy chốt: clip gốc không được có chữ ở đâu cả
+    (bai601a-c4 có «Pracci makes peferect!» mà vẫn đạt), nên soát cả khung hình, ở nhiều thời điểm trải đều clip."""
 
-    def test_captions_are_looked_for_only_in_the_part_of_the_clip_the_film_shows(self):
-        seen_crops = []
-        kept = soat._jpeg, soat.look, soat.listen
-        soat._jpeg = lambda path, at=None, crop=False: seen_crops.append(crop) or b""
+    def test_captions_are_looked_for_on_the_whole_picture_across_the_clip(self):
+        seen = []
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: seen.append((at, crop)) or b""
         soat.look = lambda jpeg, question=None: {"subtitle": False}
         soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
         finally:
-            soat._jpeg, soat.look, soat.listen = kept
-        self.assertEqual(seen_crops, [True, True, True])
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+        self.assertEqual([crop for _, crop in seen], [False] * len(soat.TEXT_AT))
+        self.assertEqual([at for at, _ in seen], [1.2, 2.4, 3.6, 4.8, 6.0, 7.36])
+
+    def test_a_caption_at_any_moment_fails_the_clip(self):
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
+        soat.look = lambda jpeg, question=None: {"subtitle": jpeg == b"6.0"}
+        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.duration = lambda path: 8.0
+        try:
+            self.assertEqual(soat.inspect("bai601a-c4", "x.mp4"), ["có chữ vẽ vào hình"])
+        finally:
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
 
     def test_crop_is_the_one_the_film_template_uses(self):
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "phim.py")
@@ -140,14 +154,31 @@ class SubtitleVsSceneTextTest(unittest.TestCase):
         self.assertTrue(soat.judge(soat.EXPECT["bai002c-T"], seen(2, text=True)))
 
     def test_clip_checks_the_subtitle_field(self):
-        kept = soat._jpeg, soat.look, soat.listen
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat.duration = lambda path: 8.0
         soat._jpeg = lambda path, at=None, crop=False: b""
         soat.look = lambda jpeg, question=None: {"subtitle": False, "signs": True}
         soat.listen = lambda key: {"ok": True, "heard": ""}
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
         finally:
-            soat._jpeg, soat.look, soat.listen = kept
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+
+
+class ScanTextTest(unittest.TestCase):
+    """quet_chu.py: quét lại clip đã sinh; clip có chữ mất kết quả soát để worker soát lại và sinh lại."""
+
+    def test_scan_lists_clips_with_writing_and_skips_errors(self):
+        import quet_chu
+        def check(path):
+            if path.endswith("bai601b-c1.mp4"): raise RuntimeError("máy soát bận")
+            return path.endswith("bai601a-c4.mp4")
+        self.assertEqual(quet_chu.scan(["bai601a-c4", "bai601b-c1", "bai602a-c1"], check, log=lambda *a: None), ["bai601a-c4"])
+
+    def test_mark_forgets_the_verdict_but_keeps_the_tries(self):
+        import quet_chu
+        state = {"bai601a-c4": {"md5": "m", "ok": True, "tries": 2, "review": True}}
+        self.assertEqual(quet_chu.mark(state, ["bai601a-c4"])["bai601a-c4"], {"md5": None, "ok": False, "tries": 2})
 
 
 class EscalationTest(unittest.TestCase):

@@ -28,6 +28,11 @@ CLIP_SIZE = os.environ.get("CLIP_SIZE", "hd")
 # Ảnh (khung phim, chân dung) cũng Full HD (thầy 07/12/2026: «tranh bạn cũng cần để ở FullHD», tranh mẫu ≥1024 ngang, chân dung cao hơn): khổ "hd" của vidgen-genai = 1920×1080.
 # Trước đó khung sửa ra ~1 MP (1392×752). Đặt IMAGE_SIZE=16:9 để quay lại 1664×928.
 IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
+# Clip LTX không bao giờ có phụ đề hay chữ trong hình (thầy 07/12/2026: «khi sinh video bằng LTX thì đừng cho phụ đề vào nhé, phụ đề nếu cần
+# thì đưa vào sau»): câu thoại chỉ là tiếng nói, không đặt trong ngoặc kép (có ngoặc kép LTX vẽ luôn câu đó, sai chính tả, vào hình).
+# Đề âm của clip (NEG_CLIP trong vidgen-genai) có ghi subtitles, text… nhưng LTX distilled chạy CFG 1.0 nên đề âm KHÔNG có tác dụng:
+# chặn thật là lời nhắc sạch + soát phụ đề (soat.text_in_clip) rồi sinh lại. Phụ đề chỉ thêm ở bước ráp.
+CLEAN = "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen."
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
@@ -74,10 +79,10 @@ def prompt_for(s):
     subject = "the cat" if who == "mochi" else ("the man" if who in ("tom", "minh") else "the woman")
     p = f"Live-action comedy sitcom shot, static camera, sharp focus, bright daylight. {look}. {s['action']}"
     if s["en"]:
-        p += f'. Voice of {voice}. The line spoken aloud, word for word: "{s["en"]}" Clear dialogue, lips in sync, expressive comic acting.'
+        p += f'. Expressive comic acting, lips in sync. Voice of {voice}, saying aloud in English, just once and exactly, the words: {s["en"]}'
     else:
         p += ". Lively natural sound, comic timing."
-    return p + f" {subject.capitalize()} stays fully inside the frame."
+    return p + f" {subject.capitalize()} stays fully inside the frame. {CLEAN}"
 
 
 def genai(req):
@@ -146,7 +151,7 @@ def lesson_body(key, seed):
              # lời thoại không để trong ngoặc kép: có ngoặc kép thì LTX vẽ luôn câu đó (sai chính tả) vào hình
              # không đặt lời dặn kiểu «Clear dialogue» ngay sau câu thoại: LTX đọc luôn chữ «Clear» (5/16 clip bài 1, 04/12)
              f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
-             f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. The picture stays pure clean film footage from the first frame to the last.')
+             f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. {CLEAN}')
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     c = shots[FRAMES.index(part)]
     refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
@@ -166,7 +171,8 @@ def body_for(key, shots):
     if key.startswith("bai"): return lesson_body(key, seed)
     if key.startswith("song-"):                                   # clip cho video bài hát «Leo's First Week» (song_clips.json): clip từ khung phim đã có
         c = json.load(open(os.path.join(HERE, "song_clips.json")))[key]
-        return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(c["frame"])), "prompt": c["prompt"]}
+        prompt = c["prompt"].replace("The picture stays pure clean film footage from the first frame to the last.", "").strip()
+        return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(c["frame"])), "prompt": f"{prompt} {CLEAN}"}
     if key.startswith("set_"):                                    # tranh nền khuôn video (sets.py); hạt giống nằm trong khoá
         name, n = key[4:].rsplit("-", 1)
         return {"kind": "image", "size": "16:9", "seed": int(n), "quality": "high", "negative_prompt": SET_NEG, "prompt": f"{SET_LOOK}. {SETS[name]}"}
@@ -191,10 +197,10 @@ def body_for(key, shots):
                  else f"Animated feature film shot, {o['style_en']}, smooth expressive animation. ")
             if c["en"]:   # nhịp: im lặng dựng bối cảnh → một câu thoại → khoảng phản ứng (thầy, 03/12/2026)
                 p += (f'The shot opens quietly, about three seconds with nobody speaking: {c.get("before") or c["action"]}. '
-                      f'Only after that pause comes the voice of {c["voice"]}. The line spoken aloud once, word for word: "{c["en"]}" Clear dialogue, lips in sync, natural acting. '
-                      f'After the line nobody speaks again, and for the last two or three seconds {c.get("after") or "the characters react silently as the scene keeps moving"}.')
+                      f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
+                      f'After the line nobody speaks again, and for the last two or three seconds {c.get("after") or "the characters react silently as the scene keeps moving"}. {CLEAN}')
             else:
-                p += c["action"] + ". Rich natural sound."
+                p += c["action"] + f". Rich natural sound. {CLEAN}"
             sec = max(c["sec"], 8) if c["en"] else c["sec"]
             return {"kind": "clip", "size": "16:9", "seconds": sec, "seed": seed, "image": b64(path_of(f"opt{n:02d}-{c['frame']}")), "prompt": p}
         if part == "den":

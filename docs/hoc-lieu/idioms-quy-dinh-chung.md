@@ -22,6 +22,11 @@ Tệp chi tiết hơn: `docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md` 
 - **Mỗi clip chỉ nói về một thành ngữ**, không nhá thành ngữ kế.
 - Clip dài 8 giây: khoảng **2 giây** đầu cho người xem hiểu bối cảnh rồi mới nói; nói xong **thêm 1 giây** mới hết clip; phim không kết ngay sau câu cuối.
 - Trong hình **không có chữ** (chữ hay lỗi); phụ đề để tệp riêng. Clip không để LTX vẽ phụ đề; lời thoại không đặt trong ngoặc kép trong lời nhắc.
+- **Clip gốc sinh bằng LTX tuyệt đối không có phụ đề hay chữ** (lời thầy 07/12/2026: «khi sinh video bằng LTX thì đừng cho phụ đề vào nhé, phụ đề nếu cần thì đưa vào sau»; clip bai601a-c4 có chữ sai chính tả «Pracci makes peferect!»). Áp cho mọi đường sinh clip, kể cả clip bài hát:
+  - Lời nhắc: câu thoại chỉ là tiếng nói, viết liền sau «saying aloud … the words:», không ngoặc kép; mọi lời nhắc clip kết bằng câu «no writing of any kind anywhere on screen» (`CLEAN` trong `film/worker.py`).
+  - Đề âm (negative prompt) của clip đã có subtitles, text, letters, watermark, nhưng LTX distilled chạy CFG 1.0 nên **đề âm không có tác dụng**; đừng trông vào nó.
+  - Soát: tìm phụ đề trên **cả khung hình** (không cắt dải đáy như khuôn video) ở 6 thời điểm trải đều clip (`soat.text_in_clip`); có chữ là lỗi, đổi hạt giống sinh lại. Quét lại clip cũ: `film/quet_chu.py`.
+  - Phụ đề chỉ thêm ở **bước ráp** (tệp VTT, hay vẽ chữ lúc ghép khuôn), không bao giờ nằm trong clip gốc.
 - Cách nối bốn cảnh dùng chung mọi phim: màn mây và tiếng «ting» ở chỗ đen sang sáng (xem đầu `film/assemble.py`).
 - **Video không ghi số bài** (cả chữ trên hình lẫn lời đọc): video còn đưa đăng nơi khác. Chỉ ghi chủ đề và «4 thành ngữ».
 - Bỏ nhãn chữ thừa trong khuôn video (đã bỏ «Mặt chữ», «Nghĩa thật», «Nghĩa đen:», tên khoá + số bài, ô «Đã thuộc»). Chỉ giữ thành ngữ, nghĩa, ví dụ, câu mời đoán. Bỏ ngôi sao trang trí. Hai ảnh cạnh nhau phải **cao bằng nhau**.

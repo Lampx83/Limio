@@ -6,6 +6,9 @@ Không đạt thì đổi hạt giống (tối đa TRIES lần), kéo theo nhữ
 nguồn rồi cho thêm TRIES lượt; vẫn hỏng mới đánh dấu cần người xem (worker báo vào thư tiến độ, xem status232.blockers). Hết lượt vì lỗi máy
 sinh (ComfyUI quá hạn...) thì chờ RETRY_AFTER giây rồi thử lại, tối đa RETRY_ROUNDS vòng.
 Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi; chỉ phụ đề vẽ chồng lên hình mới tính (07/12: 3 clip bị chặn oan).
+Clip gốc không bao giờ được có phụ đề (thầy 07/12/2026: «khi sinh video bằng LTX thì đừng cho phụ đề vào, phụ đề nếu cần thì đưa vào sau»):
+soát phụ đề nhìn CẢ khung hình (không cắt dải đáy như khuôn video: LTX hay vẽ chữ đúng dải đó, bai601a-c4 lọt vì vậy) ở TEXT_AT
+phần thời lượng clip. Phụ đề chỉ thêm ở bước ráp (VTT, vẽ chữ khi ghép).
 Soát bằng máy không bắt được mọi lỗi hình (dáng, tay, trang phục).
 """
 import base64, json, os, subprocess, urllib.request
@@ -17,6 +20,7 @@ SEED, STEP, TRIES = 11, 10, 3
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
 RETRY_AFTER, RETRY_ROUNDS = 1800, 3                     # lỗi máy sinh: chờ 30 phút rồi thử lại, tối đa 3 vòng
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
+TEXT_AT = (0.15, 0.3, 0.45, 0.6, 0.75, 0.92)            # tìm phụ đề ở các phần này của thời lượng clip, trên cả khung hình
 
 
 def _e(people, animals=0, digits=None):
@@ -197,6 +201,18 @@ def look(jpeg, question=ASK):
         return parse(json.loads(r.read())["choices"][0]["message"]["content"])
 
 
+def duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True, timeout=60).stdout
+    try: return float(out.strip())
+    except ValueError: return 8.0
+
+
+def text_in_clip(path):
+    """Có phụ đề hay chữ vẽ chồng lên hình ở bất kỳ thời điểm nào trong TEXT_AT không (nhìn cả khung, không cắt)."""
+    d = duration(path)
+    return any(subtitle_in(look(_jpeg(path, round(d * f, 2)), ASK_CLIP)) for f in TEXT_AT)
+
+
 def listen(key):
     """Whisper chạy trong ảnh vidgen-lesson:2 (loi.py --check)."""
     home = os.path.expanduser("~")
@@ -227,5 +243,5 @@ def inspect(key, path):
         return problems
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
-    if any(subtitle_in(look(_jpeg(path, at, crop=True), ASK_CLIP)) for at in (2, 4.5, 7)): problems.append("có chữ vẽ vào hình")
+    if text_in_clip(path): problems.append("có chữ vẽ vào hình")
     return problems
