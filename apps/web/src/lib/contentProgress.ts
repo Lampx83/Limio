@@ -8,7 +8,7 @@
  */
 
 export type StageState = "done" | "partial" | "todo" | "na";
-export type Cell = { state: StageState; detail?: string };
+export type Cell = { state: StageState; detail?: string; /** Tệp của ô (ảnh, audio, clip): có thì bấm chấm để xem. */ href?: string };
 export type Row = { label: string; sub?: string; cells: Record<string, Cell>; links?: { label: string; href: string }[] };
 export type Group = {
   id: string;

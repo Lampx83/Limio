@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { isAdmin } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import { getRedis } from "@/lib/redis";
+import { prisma } from "@feedbackme/db";
+import { IDIOM_COLUMNS, idiomCells, idiomKey, splitSections, type VocabEntry } from "@/lib/idiomContentCheck";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
 import { buildBooks, PARTS, ranges, statsFor, type Book, type Group, type PartCount, type Project, type StageState } from "@/lib/contentProgress";
 
@@ -97,7 +99,13 @@ function Heatmap({ g }: { g: Group }) {
                 const cell = r.cells[c.key];
                 return (
                   <div key={r.label} className="flex justify-center">
-                    <Dot s={cell?.state ?? "todo"} size="h-4 w-4" title={`${r.label} · ${c.label}${cell?.detail ? " — " + cell.detail : ""}`} />
+                    {cell?.href ? (
+                      <a href={cell.href} target="_blank" rel="noopener" className="rounded-full transition-transform hover:scale-125" aria-label={`${r.label} · ${c.label}`}>
+                        <Dot s={cell.state} size="h-4 w-4" title={`${r.label} · ${c.label}${cell.detail ? " — " + cell.detail : ""}`} />
+                      </a>
+                    ) : (
+                      <Dot s={cell?.state ?? "todo"} size="h-4 w-4" title={`${r.label} · ${c.label}${cell?.detail ? " — " + cell.detail : ""}`} />
+                    )}
                   </div>
                 );
               })}
@@ -151,14 +159,6 @@ function SmallTable({ g }: { g: Group }) {
   );
 }
 
-function pillCls(status: string): string {
-  const s = status.toLowerCase();
-  if (/(chặn|lỗi|hết hạn)/.test(s)) return "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200";
-  if (/(đang|chạy)/.test(s)) return "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200";
-  if (/(xong|đã lên|đã ghép)/.test(s)) return "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200";
-  return "bg-[rgb(var(--surface-muted))] text-muted";
-}
-
 async function loadProjects(): Promise<Project[]> {
   try {
     const redis = getRedis();
@@ -182,6 +182,36 @@ async function loadProjects(): Promise<Project[]> {
     return out;
   } catch {
     return [];
+  }
+}
+
+/**
+ * Chữ (LLM), audio, tranh của từng thành ngữ English Idioms, đọc thẳng bài trên web (thầy dặn 08/12/2026: bảng phải có hết,
+ * không chỉ ảnh và clip của 232). Gắn thêm ba hàng vào đầu bảng «từng phim»; lỗi DB thì để nguyên bảng.
+ */
+async function withIdiomContent(group: Group): Promise<Group> {
+  try {
+    const items = await prisma.contentItem.findMany({
+      where: { isHidden: false, type: { in: ["vocab_list", "richtext"] }, lesson: { module: { course: { slug: "english-idioms" } } } },
+      select: { type: true, payload: true },
+    });
+    const vocab = new Map<string, VocabEntry>();
+    const sections = new Map<string, string>();
+    for (const it of items) {
+      const payload = (it.payload ?? {}) as { items?: VocabEntry[]; html?: string };
+      if (it.type === "vocab_list") for (const v of payload.items ?? []) if (v.term) vocab.set(idiomKey(v.term), v);
+      if (it.type === "richtext" && payload.html?.includes("<h3")) for (const [k, v] of splitSections(payload.html)) if (!sections.has(k)) sections.set(k, v);
+    }
+    return {
+      ...group,
+      columns: [...IDIOM_COLUMNS, ...group.columns],
+      rows: group.rows.map((r) => {
+        const key = idiomKey(r.label.replace(/^[^·]*·\s*/, ""));
+        return { ...r, cells: { ...idiomCells(vocab.get(key), sections.get(key)), ...r.cells } };
+      }),
+    };
+  } catch {
+    return group;
   }
 }
 
@@ -342,22 +372,7 @@ function Detail({ heading, project, groups, progress, stats, pct }: { heading: s
         </ul>
       )}
 
-      {p.pipelines && p.pipelines.length > 0 && (
-        <ul className="divide-y divide-[rgb(var(--border))] rounded-lg border border-token text-sm">
-          {p.pipelines.map((x) => (
-            <li key={x.name}>
-              <details className="group">
-                <summary className="flex cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2">
-                  <span className="font-medium">{x.name}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-xs ${pillCls(x.status)}`}>{x.status}</span>
-                </summary>
-                {x.note && <p className="px-3 pb-2 text-caption">{x.note}</p>}
-              </details>
-            </li>
-          ))}
-        </ul>
-      )}
-
+      {/* Danh sách luồng chạy (idiom-film đang chạy, Qwen soạn…) không hiện: thầy thấy không cần (08/12/2026). */}
       {matrices.map((g) => {
         const pr = groupProgress(g);
         return (
@@ -408,7 +423,13 @@ export default async function AdminContentProgressPage({ searchParams }: { searc
   if (!userId) redirect("/signin?next=/admin/tien-do-hoc-lieu");
   if (!(await isAdmin(userId))) redirect("/");
 
-  const { families, others } = buildBooks(await loadProjects());
+  // Bảng «từng phim» của English Idioms thêm ba hàng chữ/audio/ảnh đọc từ bài trên web, trước khi gom Book để bảng tổng quan cũng đếm.
+  const projects = await Promise.all(
+    (await loadProjects()).map(async (p) =>
+      p.id === "english-idioms" && p.groups ? { ...p, groups: await Promise.all(p.groups.map((g) => (g.id === "phim" ? withIdiomContent(g) : g))) } : p,
+    ),
+  );
+  const { families, others } = buildBooks(projects);
   const books = families.flatMap((f) => f.books);
   const other = others.find((p) => p.id === searchParams.book);
   const book = books.find((b) => b.key === searchParams.book) ?? (other ? undefined : books[0]);
