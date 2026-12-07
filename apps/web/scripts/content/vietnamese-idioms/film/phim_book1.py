@@ -15,6 +15,19 @@ def C(ai, noi, loi, hinh):
     return {"ai": ai.split(), "noi": noi, "loi": loi, "hinh": hinh}
 
 
+PHRASE = {"bong": "the girl", "bach": "the old man", "ut": "the young man", "quan": "the father", "thao": "the mother",
+          "tam": "the neighbour woman", "tu": "the grandmother", "com": "the dog"}
+
+
+def same_cast(F):
+    """Luật thầy 07/12/2026: cảnh 1 và cảnh 2 cùng một cặp. Cảnh 1 nhận thêm người của cảnh 2 (đứng cạnh, nhìn), hình cảnh 1 giữ nguyên."""
+    for cs in F.values():
+        extra = [w for w in cs[1]["ai"] if w not in cs[0]["ai"]]
+        if extra:
+            cs[0]["ai"] = cs[0]["ai"] + extra
+            cs[0]["hinh"] += ", " + " and ".join(PHRASE[w] for w in extra) + (" stands" if len(extra) == 1 else " stand") + " close by, watching"
+
+
 F = {
 1: [
  C("bong", "bong", "Có công mài sắt, có ngày nên kim! Nhỏ dần rồi nè!", "kitchen, the girl rubs a long iron nail on a whetstone, a tiny shiny needle next to it, tongue between her lips"),
@@ -199,6 +212,9 @@ F = {
 }
 
 
+same_cast(F)
+
+
 def syll(t):
     return len(re.findall(r"[^\s,.!?…;:«»()\-–]+", t))
 
@@ -222,8 +238,8 @@ def check():
             for w in c["ai"] + [c["noi"]]:
                 if w not in cast and w != "cô":
                     errs.append(f"{t}: nhân vật lạ «{w}»")
-            if k == 2 and not set(cs[0]["ai"]) <= set(c["ai"]):
-                errs.append(f"{t}: cảnh 2 thiếu nhân vật của cảnh 1 {sorted(set(cs[0]['ai']) - set(c['ai']))}")
+            if k == 2 and set(cs[0]["ai"]) != set(c["ai"]):
+                errs.append(f"{t}: cảnh 1 và 2 phải cùng cặp nhân vật (khác nhau: {sorted(set(cs[0]['ai']) ^ set(c['ai']))})")
             if c["noi"] not in c["ai"]:
                 errs.append(f"{t}: người nói không có trong cảnh")
             if c["noi"] == "com":
