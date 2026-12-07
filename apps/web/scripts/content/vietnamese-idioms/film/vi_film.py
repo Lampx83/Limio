@@ -2,7 +2,7 @@
 
   python3 vi_film.py cast   [id nhân vật …]     # chân dung dọc Full HD (hd-dọc), ghi vào $FILM_OUT/nhan-vat/<id>.png
   python3 vi_film.py frames [số thành ngữ …]   # khung đầu 4 cảnh mỗi phim (giữ mặt theo chân dung), khổ hd 1920×1088
-  python3 vi_film.py clips  [số thành ngữ …]   # clip 8 giây từ khung đầu, khổ hd 1920×1080
+  python3 vi_film.py clips  [số thành ngữ …]   # ĐÃ TẮT: thầy 07/12 không dùng LTX GPU cho bản Việt (đặt VI_LTX=1 mới chạy)
   python3 vi_film.py prompt <khoá>             # in lời nhắc, không sinh (vd. v01-k1, v01-c1)
 
 Luật (docs/hoc-lieu/idioms-quy-dinh-chung.md): cảnh 1 và 2 cùng cặp nhân vật (kiểm ở phim_book1.py); một bộ đồ và một kiểu tóc
@@ -225,6 +225,8 @@ def main():
         global b64
         b64 = lambda path: path    # chỉ in, không đọc ảnh
         b = body_for(names[0]); print(b["prompt"]); print({k: v for k, v in b.items() if k not in ("prompt", "image", "images")}); return
+    if stage == "clips" and not os.environ.get("VI_LTX"):
+        sys.exit("Thầy 07/12: cuốn tiếng Việt chỉ tạo ảnh rồi dựng phim từ ảnh bằng CPU (Vidgen), không dùng LTX GPU, để GPU cho quyển tiếng Anh.")
     if stage == "cast":
         keys = ["cast-" + w for w in (names or [c for c in CAST])]
     else:
