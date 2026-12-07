@@ -1,3 +1,4 @@
+import { clothOf, coverWall } from "@/lib/idiomsCover";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Printer, ScanLine } from "lucide-react";
@@ -12,13 +13,6 @@ import { IDIOMS_BOOK_SLOTS, IDIOMS_COPY, IDIOMS_SLUG, type IdiomsLang } from "@/
 const SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif";
 const ICONS = [Palette, Film, Headphones, MessagesSquare, ListChecks, ScanLine];
 /** Vải bìa của từng Book (khớp .cloth1 … .cloth5 trong scripts/content/english-idioms/book/book.css). Book 1 dùng ảnh bìa thật. */
-const BOOK_TONES = [
-  { bg: "#134a44", hi: "#1d6a61", fg: "#f0e0b0" },
-  { bg: "#1c2a5a", hi: "#2c3f82", fg: "#f0e0b0" },
-  { bg: "#6b3a1e", hi: "#8a4f2c", fg: "#f0e0b0" },
-  { bg: "#5a1a2b", hi: "#7d2b40", fg: "#f0e0b0" },
-  { bg: "#3d2a63", hi: "#573d8a", fg: "#f0e0b0" },
-];
 const ARCH = "rounded-t-[999px] rounded-b-2xl";
 
 export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; children?: React.ReactNode }) {
@@ -186,26 +180,16 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
           <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-6">
             {Array.from({ length: IDIOMS_BOOK_SLOTS }, (_, i) => {
               const open = i === 0;
-              const tone = BOOK_TONES[i]!;
               const cover = open ? (
                 <Image src="/brand/idioms/book1-cover.jpg" alt={c.bookIntro} width={900} height={1103} className="aspect-[196/241] h-auto w-full rounded-[5px] object-cover" />
               ) : (
-                <div
-                  className="relative flex aspect-[196/241] w-full flex-col items-center justify-between rounded-[5px] px-3 py-5 text-center"
-                  style={{ backgroundColor: tone.bg, backgroundImage: `linear-gradient(100deg, rgba(0,0,0,.35) 0 4%, transparent 9%), radial-gradient(ellipse at 30% 20%, ${tone.hi} 0%, transparent 70%)`, color: tone.fg }}
-                >
-                  <span className="pointer-events-none absolute inset-2 rounded-[3px] border border-[#dcb461]/70" aria-hidden />
-                  <span className="pointer-events-none absolute inset-[0.65rem] rounded-[2px] border border-[#dcb461]/30" aria-hidden />
-                  <span className="relative text-[0.7rem] font-semibold uppercase tracking-[0.2em]">English Idioms</span>
-                  <span className="relative text-6xl font-bold leading-none" style={{ fontFamily: SERIF }}>{i + 1}</span>
-                  <span className="relative px-2 text-[0.7rem] italic leading-tight opacity-90" style={{ fontFamily: SERIF }}>{c.bookTitles[i]}</span>
-                </div>
+                <BookCloth n={i + 1} name={c.bookTitles[i] ?? ""} />
               );
               const shell = (
-                <div className={`relative rounded-md shadow-[0_18px_30px_-10px_rgba(0,0,0,.6)] ring-1 ring-[#dcb461]/50 ${open ? "" : "opacity-75"}`}>
+                <div className={`relative rounded-md shadow-[0_18px_30px_-10px_rgba(0,0,0,.6)] ring-1 ring-[#dcb461]/50 `}>
                   {cover}
                   {!open && (
-                    <span className="absolute -right-2 top-3 rounded-l-full bg-[#dcb461] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-[#2f2108] shadow-md">{c.bookSoon}</span>
+                    <span className="absolute -right-2 bottom-[7%] rounded-l-full bg-[#dcb461] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-[#2f2108] shadow-md">{c.bookSoon}</span>
                   )}
                 </div>
               );
@@ -290,6 +274,34 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
       </section>
 
       <footer className="bg-[#0a3a36] py-6 text-center text-sm text-[#a9c9c3]">{c.footnote}</footer>
+    </div>
+  );
+}
+
+/**
+ * Bìa Book chưa mở: đúng kiểu bìa của sách lật (vải màu riêng từng Book, nền icon mờ, nhãn giấy kem viền vàng),
+ * chỉ thiếu tranh vì Book đó chưa có tranh vẽ riêng.
+ */
+function BookCloth({ n, name }: { n: number; name: string }) {
+  const t = clothOf(n);
+  return (
+    <div className="relative aspect-[196/241] w-full overflow-hidden rounded-[5px]" style={{ backgroundColor: t.dk }}>
+      <span
+        className="absolute inset-0 text-[#dcb461] opacity-[0.22] [&>svg]:h-full [&>svg]:w-full"
+        aria-hidden
+        dangerouslySetInnerHTML={{ __html: coverWall({ number: n }, `cv${n}`) }}
+      />
+      <span className="pointer-events-none absolute inset-y-0 left-0 w-[9%] bg-gradient-to-r from-black/35 to-transparent" aria-hidden />
+      <div
+        className="absolute left-[15%] top-[8%] flex h-[69%] w-[70%] flex-col items-center justify-center px-2 text-center"
+        style={{ backgroundColor: "#f7f0de", boxShadow: `0 0 0 3px ${t.dk}, 0 0 0 4px #dcb461, 0 0 0 7px ${t.dk}, 0 6px 14px rgba(0,0,0,.4)` }}
+      >
+        <span className="pointer-events-none absolute inset-[6px] border border-[#b0853a]" aria-hidden />
+        <span className="relative text-[0.62rem] uppercase leading-tight tracking-[0.18em]" style={{ fontFamily: SERIF, color: t.ti }}>English Idioms</span>
+        <span className="relative my-2 h-px w-8 bg-[#b0853a]" aria-hidden />
+        <span className="relative text-4xl font-bold leading-none" style={{ fontFamily: SERIF, color: t.ti }}>{n}</span>
+        <span className="relative mt-2 text-[0.68rem] italic leading-tight" style={{ fontFamily: SERIF, color: t.sb }}>{name}</span>
+      </div>
     </div>
   );
 }

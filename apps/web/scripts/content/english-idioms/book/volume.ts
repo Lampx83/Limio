@@ -4,7 +4,6 @@
  */
 import type { Book, Volume } from "./content";
 import type { Has, Page, Qr } from "./layout";
-import COVER_ICONS from "./cover-icons.json";
 import {
   box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, heardPage, idiomPages, judgementsPage, numbered,
   openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
@@ -20,36 +19,9 @@ const idiomMark = (lesson: Book, k: number) => `idiom-${lesson.number}-${k + 1}`
 /** Số sắc vải bìa (khai ở book.css: .cloth1 … .cloth5); Book thứ sáu trở đi quay vòng lại. */
 export const COVER_CLOTHS = 5;
 
-/**
- * Nền bìa: icon nét có sẵn (Lucide, giấy phép ISC, xem cover-icons.json) lặp nhỏ, sát nhau, xoay nhiều hướng.
- * Vị trí và góc xoay lấy từ số Book nên dựng lại thì ra y hệt.
- */
-export function coverWall(volume: { number: number }): string {
-  const names = Object.keys(COVER_ICONS) as (keyof typeof COVER_ICONS)[];
-  let seed = Math.imul(volume.number, 2654435761) >>> 0;
-  const rnd = () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const size = 11, gapX = 16, gapY = 14.5;
-  const uses: string[] = [];
-  for (let r = -1; r < 18; r++) {
-    for (let c = -1; c < 14; c++) {
-      const x = c * gapX + (r % 2 ? gapX / 2 : 0) + (rnd() * 2 - 1) - 2;
-      const y = r * gapY + (rnd() * 2 - 1) - 2;
-      const angle = Math.round(rnd() * 360);
-      const k = c * 7 + r * 11 + (((r * c) % 5) + 5) % 5;
-      const name = names[((k % names.length) + names.length) % names.length];
-      uses.push(`<use href="#cv-${name}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size}" height="${size}" transform="rotate(${angle} ${(x + size / 2).toFixed(1)} ${(y + size / 2).toFixed(1)})"/>`);
-    }
-  }
-  const symbols = names
-    .map((n) => `<symbol id="cv-${n}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${COVER_ICONS[n]}</g></symbol>`)
-    .join("");
-  return `<svg class="cover-wall" viewBox="0 0 196.5 241" preserveAspectRatio="none" aria-hidden="true"><defs>${symbols}</defs>${uses.join("")}</svg>`;
-}
+/** Nền bìa: nằm ở src/lib/idiomsCover.ts để trang giới thiệu khoá dùng chung đúng bìa này. */
+export { coverWall } from "../../../../src/lib/idiomsCover";
+import { coverWall } from "../../../../src/lib/idiomsCover";
 
 /** Bìa: vải màu theo Book, nền icon mờ, nhãn giấy kem có tranh và tên, khung mã QR có nền ở chân bìa. */
 function cover(volume: Volume, qr: Qr): Page {
