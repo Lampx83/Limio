@@ -1,10 +1,10 @@
-import { clothOf, coverWall } from "@/lib/idiomsCover";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
+import IdiomsShelf from "@/components/IdiomsShelf";
 import { LimeSliceIcon } from "@/components/BrandIcons";
-import { IDIOMS_BOOK_SLOTS, IDIOMS_COPY, IDIOMS_SLUG, type IdiomsLang } from "@/lib/idiomsLanding";
+import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
 
 /**
  * Trang giới thiệu khoá English Idioms (/english-idioms). Làm như một cuốn sách tranh: tiêu đề chữ có chân (serif), khung vòm của sách,
@@ -267,59 +267,14 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         </div>
       </section>
 
-      {/* ── Các Book: kệ sách ───────────────────────────────────────────────── */}
-      <section className="bg-[#0d3f3a] text-white" style={{ backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 0%, #17685f 0%, transparent 70%)" }}>
+      {/* ── Các Collection: kệ sách sáng, sách 3D, chọn Collection bằng hàng nút (thầy dặn 08/12: đưa hết các Collection lên, làm như kệ Apple Books) ── */}
+      <section className="overflow-hidden bg-[#f4ecd9]" style={{ backgroundImage: "radial-gradient(ellipse 80% 70% at 50% 0%, #fffdf7 0%, transparent 70%)" }}>
         <div className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
-          <Title light>{c.booksTitle}</Title>
-          <p className="mt-4 max-w-2xl text-lg text-[#d8e8e4]">{c.booksSub}</p>
-          <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-6">
-            {Array.from({ length: IDIOMS_BOOK_SLOTS }, (_, i) => {
-              const open = i === 0;
-              const cover = open ? (
-                <Image src="/brand/idioms/book1-cover.jpg" alt={c.bookIntro} width={900} height={1103} className="aspect-[196/241] h-auto w-full rounded-[5px] object-cover" />
-              ) : (
-                <BookCloth n={i + 1} name={c.bookTitles[i] ?? ""} />
-              );
-              const shell = (
-                <div className={`relative rounded-md shadow-[0_18px_30px_-10px_rgba(0,0,0,.6)] ring-1 ring-[#dcb461]/50 `}>
-                  {cover}
-                  {!open && (
-                    <span className="absolute -right-2 bottom-[7%] rounded-l-full bg-[#dcb461] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-[#2f2108] shadow-md">{c.bookSoon}</span>
-                  )}
-                </div>
-              );
-              return (
-                <li key={i}>
-                  {open ? (
-                    // Bấm bìa Book 1 thì mở sách lật (thầy dặn 07/12), không vào trang khoá
-                    <Link href={read} prefetch={false} className="block transition-transform duration-300 hover:-translate-y-2" aria-label={`${c.readBook}: ${c.bookIntro}`}>
-                      {shell}
-                    </Link>
-                  ) : (
-                    shell
-                  )}
-                  <p className="mt-5 text-center text-sm font-semibold text-[#f1d584]" style={{ fontFamily: SERIF }}>
-                    Book {i + 1}
-                    <span className="block text-xs font-normal text-[#cfe3de]">{c.bookTitles[i]}</span>
-                  </p>
-                </li>
-              );
-            })}
-            {/* Khoá có rất nhiều Book: trang này chỉ bày 5 cuốn đầu, ô cuối dẫn vào khoá để xem hết. */}
-            <li>
-              <Link
-                href={start}
-                prefetch={false}
-                className="flex aspect-[196/241] w-full flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-[#dcb461]/70 p-4 text-center text-[#f1d584] transition-all duration-300 hover:-translate-y-2 hover:bg-white/5"
-                aria-label={c.bookMore}
-              >
-                <span className="text-5xl font-light leading-none" aria-hidden>+</span>
-                <span className="text-sm font-semibold">{c.bookMore}</span>
-              </Link>
-            </li>
-          </ul>
-          {/* mặt kệ */}
-          <div className="mt-2 h-3 rounded-full bg-gradient-to-b from-[#8a5a2b] to-[#5a3a1a] shadow-[0_10px_20px_rgba(0,0,0,.45)]" aria-hidden />
+          <Title>{c.booksTitle}</Title>
+          <p className="mt-4 max-w-2xl text-lg text-slate-600">{c.booksSub}</p>
+          <div className="mt-10">
+            <IdiomsShelf collections={idiomsCollections()} read={read} copy={{ collection: c.collection, books: "Books", soon: c.bookSoon, readBook: c.readBook, bookIntro: c.bookIntro }} />
+          </div>
         </div>
       </section>
 
@@ -370,34 +325,6 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
       </section>
 
       <footer className="bg-[#0a3a36] py-6 text-center text-sm text-[#a9c9c3]">{c.footnote}</footer>
-    </div>
-  );
-}
-
-/**
- * Bìa Book chưa mở: đúng kiểu bìa của sách lật (vải màu riêng từng Book, nền icon mờ, nhãn giấy kem viền vàng),
- * chỉ thiếu tranh vì Book đó chưa có tranh vẽ riêng.
- */
-function BookCloth({ n, name }: { n: number; name: string }) {
-  const t = clothOf(n);
-  return (
-    <div className="relative aspect-[196/241] w-full overflow-hidden rounded-[5px]" style={{ backgroundColor: t.dk }}>
-      <span
-        className="absolute inset-0 text-[#dcb461] opacity-[0.22] [&>svg]:h-full [&>svg]:w-full"
-        aria-hidden
-        dangerouslySetInnerHTML={{ __html: coverWall({ number: n }, `cv${n}`) }}
-      />
-      <span className="pointer-events-none absolute inset-y-0 left-0 w-[9%] bg-gradient-to-r from-black/35 to-transparent" aria-hidden />
-      <div
-        className="absolute left-[15%] top-[8%] flex h-[69%] w-[70%] flex-col items-center justify-center px-2 text-center"
-        style={{ backgroundColor: "#f7f0de", boxShadow: `0 0 0 3px ${t.dk}, 0 0 0 4px #dcb461, 0 0 0 7px ${t.dk}, 0 6px 14px rgba(0,0,0,.4)` }}
-      >
-        <span className="pointer-events-none absolute inset-[6px] border border-[#b0853a]" aria-hidden />
-        <span className="relative text-[0.62rem] uppercase leading-tight tracking-[0.18em]" style={{ fontFamily: SERIF, color: t.ti }}>English Idioms</span>
-        <span className="relative my-2 h-px w-8 bg-[#b0853a]" aria-hidden />
-        <span className="relative text-4xl font-bold leading-none" style={{ fontFamily: SERIF, color: t.ti }}>{n}</span>
-        <span className="relative mt-2 text-[0.68rem] italic leading-tight" style={{ fontFamily: SERIF, color: t.sb }}>{name}</span>
-      </div>
     </div>
   );
 }
