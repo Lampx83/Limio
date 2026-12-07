@@ -43,7 +43,12 @@ def submit(key):
     else:
         refs = [portrait_id(d[3:]) for d in needs(key) if d.startswith("nv_")][:3]
         req = {"prompt": b["prompt"], "ratio": "hd", "reference": refs, "quality": QUALITY, "negative_prompt": b["negative_prompt"], "count": 1}
-    r = call("POST", "/images", req)
+    if QUALITY == "fast": req.pop("negative_prompt")   # Vidgen: «fast» bỏ qua đề âm và từ chối nếu gửi; lỗi tay chân, chữ do vi_soat bắt
+    try: r = call("POST", "/images", req)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="ignore")
+        if e.code in (400, 422) and ("ratio" in body or "khổ" in body): sys.exit(f"Vidgen chưa có khổ hd: từ chối {req['ratio']} ({body[:200]}); chờ bản 0.171.")
+        sys.exit(f"Vidgen từ chối {key}: {e.code} {body[:300]}")
     st[key] = {**st.get(key, {}), "image_id": r["ids"][0], "via": "fit1-api"}; save(); print("gửi", key, flush=True)
 
 
@@ -87,7 +92,7 @@ def step(todo):
 
 def main(ns):
     ratios = [r["id"] for r in call("GET", "/images").get("ai", {}).get("ratios", [])]
-    if "hd" not in ratios: sys.exit(f"Vidgen chưa có khổ hd (có: {', '.join(ratios)}); chờ bản 0.171.")
+    if "hd" not in ratios: print(f"danh sách khổ chưa ghi hd (có: {', '.join(ratios)}); gửi thử, máy từ chối thì dừng", flush=True)   # 0.171 nhận hd mà chưa liệt kê
     keys = [f"v{n:02d}-k{i}" for n in ns for i in range(1, 5)]
     missing = sorted({d[3:] for k in keys for d in needs(k) if d.startswith("nv_") and not os.path.exists(path_of(d))})
     cast = [f"cast-{w}" for w in missing]               # chân dung còn thiếu (chó Cơm) vẽ trước; khung cần nó chờ tới khi có
