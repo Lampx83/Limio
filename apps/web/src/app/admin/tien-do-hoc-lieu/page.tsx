@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { isAdmin } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import { getRedis } from "@/lib/redis";
-import { formatDateTime } from "@/lib/datetime";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
 import { buildBooks, PARTS, ranges, statsFor, type Book, type Group, type PartCount, type Project, type StageState } from "@/lib/contentProgress";
 
@@ -385,44 +384,20 @@ function Detail({ heading, project, groups, progress, stats, pct }: { heading: s
         </details>
       ))}
 
-      <div className="grid gap-2 sm:grid-cols-3">
-        {p.forecast && (
-          <details className="rounded-lg border border-token px-3 py-2 text-sm">
-            <summary className="cursor-pointer font-medium">Dự báo</summary>
-            <div className="mt-2 whitespace-pre-line text-caption">{p.forecast.text}</div>
-            {p.forecast.assumptions && (
-              <ul className="mt-1 list-disc pl-4 text-caption">
-                {p.forecast.assumptions.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-            )}
-          </details>
-        )}
-        {p.notes && p.notes.length > 0 && (
-          <details className="rounded-lg border border-token px-3 py-2 text-sm">
-            <summary className="cursor-pointer font-medium">Ghi chú ({p.notes.length})</summary>
-            <ul className="mt-2 list-disc space-y-1 pl-4 text-caption">
-              {p.notes.map((n) => (
-                <li key={n}>{n}</li>
+      {/* Ghi chú và Nhật ký giờ qua giờ không hiển thị (thầy 07/12/2026): trang chỉ để xem có gì, thiếu gì. */}
+      {p.forecast && (
+        <details className="rounded-lg border border-token px-3 py-2 text-sm sm:max-w-sm">
+          <summary className="cursor-pointer font-medium">Dự báo</summary>
+          <div className="mt-2 whitespace-pre-line text-caption">{p.forecast.text}</div>
+          {p.forecast.assumptions && (
+            <ul className="mt-1 list-disc pl-4 text-caption">
+              {p.forecast.assumptions.map((a) => (
+                <li key={a}>{a}</li>
               ))}
             </ul>
-          </details>
-        )}
-        {p.reports && p.reports.length > 0 && (
-          <details className="rounded-lg border border-token px-3 py-2 text-sm">
-            <summary className="cursor-pointer font-medium">Nhật ký giờ qua giờ</summary>
-            <ul className="mt-2 space-y-1.5 text-caption">
-              {p.reports.slice(0, 8).map((r) => (
-                <li key={r.at + r.title}>
-                  <span className="tabular-nums">{formatDateTime(new Date(r.at))}</span>
-                  {r.body && <span className="whitespace-pre-line"> — {r.body.replace(/\n/g, " · ")}</span>}
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-      </div>
+          )}
+        </details>
+      )}
     </section>
   );
 }

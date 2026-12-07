@@ -63,3 +63,22 @@ describe("truncateForMeta", () => {
     expect(out.endsWith("…")).toBe(true);
   });
 });
+
+describe("pageMetadata — hreflang", () => {
+  it("khai bản ngôn ngữ khác thành URL tuyệt đối, canonical vẫn là chính trang", () => {
+    const m = pageMetadata({
+      title: "T",
+      description: "D",
+      path: "/english-idioms?lang=vi",
+      languages: { en: "/english-idioms", vi: "/english-idioms?lang=vi", "x-default": "/english-idioms" },
+    });
+    expect(String(m.alternates?.canonical)).toMatch(/\/english-idioms\?lang=vi$/);
+    const langs = m.alternates?.languages as Record<string, string>;
+    expect(Object.keys(langs)).toEqual(["en", "vi", "x-default"]);
+    for (const u of Object.values(langs)) expect(u).toMatch(/^https?:\/\//);
+  });
+
+  it("không truyền languages thì không khai hreflang", () => {
+    expect(pageMetadata({ title: "T", description: "D", path: "/x" }).alternates).not.toHaveProperty("languages");
+  });
+});

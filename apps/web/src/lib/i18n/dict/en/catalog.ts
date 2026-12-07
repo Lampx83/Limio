@@ -30,6 +30,7 @@ export const enCatalog: PartialDict<typeof viCatalog> = {
   "catalog.detail.statLessons": "Lessons",
   "catalog.detail.tuition": "Tuition",
   "catalog.detail.about": "About this course",
+  "catalog.detail.landing": "See the course introduction",
   "catalog.detail.alreadyEnrolled": "You're enrolled",
   "catalog.detail.moduleLessonCount": "{modules} modules · {lessons} lessons",
   "catalog.detail.inviteNeeded": "Class invite link required",

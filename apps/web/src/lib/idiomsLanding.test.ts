@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { IDIOMS_COPY, resolveIdiomsLang } from "./idiomsLanding";
+import { IDIOMS_COPY, IDIOMS_LANDING_LANGUAGES, idiomsLandingPath, resolveIdiomsLang } from "./idiomsLanding";
 
 describe("idiomsLanding", () => {
   it("hai ngôn ngữ có đủ cùng các mục, không mục nào trống", () => {
@@ -26,5 +26,21 @@ describe("idiomsLanding", () => {
     expect(resolveIdiomsLang(["vi", "en"])).toBe("vi");
     expect(resolveIdiomsLang("fr")).toBe("en");
     expect(resolveIdiomsLang(undefined)).toBe("en");
+  });
+});
+
+describe("idiomsLanding — SEO", () => {
+  it("mỗi bản ngôn ngữ một URL riêng, hreflang trỏ đúng", () => {
+    expect(idiomsLandingPath("en")).toBe("/english-idioms");
+    expect(idiomsLandingPath("vi")).toBe("/english-idioms?lang=vi");
+    expect(IDIOMS_LANDING_LANGUAGES).toEqual({ en: "/english-idioms", vi: "/english-idioms?lang=vi", "x-default": "/english-idioms" });
+  });
+  it("tiêu đề ≤ 52 ký tự (còn chỗ cho ' | Limio'), mô tả ≤ 160 và có từ khoá", () => {
+    for (const l of ["en", "vi"] as const) {
+      expect(IDIOMS_COPY[l].metaTitle.length).toBeLessThanOrEqual(52);
+      expect(IDIOMS_COPY[l].metaDescription.length).toBeLessThanOrEqual(160);
+    }
+    expect(IDIOMS_COPY.en.metaTitle.toLowerCase()).toContain("english idioms");
+    expect(IDIOMS_COPY.vi.metaTitle.toLowerCase()).toContain("thành ngữ tiếng anh");
   });
 });

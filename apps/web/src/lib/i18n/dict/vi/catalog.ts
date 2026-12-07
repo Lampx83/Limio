@@ -29,6 +29,7 @@ export const viCatalog = {
   "catalog.detail.statLessons": "Bài học",
   "catalog.detail.tuition": "Học phí",
   "catalog.detail.about": "Về khóa học",
+  "catalog.detail.landing": "Xem trang giới thiệu khoá",
   "catalog.detail.alreadyEnrolled": "Bạn đã đăng ký",
   "catalog.detail.moduleLessonCount": "{modules} module · {lessons} bài",
   "catalog.detail.inviteNeeded": "Cần link mời của lớp",
