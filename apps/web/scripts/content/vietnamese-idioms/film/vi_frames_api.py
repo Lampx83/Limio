@@ -1,0 +1,109 @@
+"""Khung phim Vietnamese Idioms sinh trên FIT1 qua API ảnh của Vidgen (thầy 07/12/2026: «Ảnh nên tạo hết bằng máy fit1 kể cả ảnh cảnh
+cho phim để đỡ mất thời gian chuyển mô hình»; GPU 232 để cho clip LTX của English).
+
+Khác vi_film.py (gọi thẳng genai 232): ở đây mỗi khung là một ảnh thư viện Vidgen, POST /images {ratio "hd", reference: chân dung}.
+Chân dung tải lên thư viện một lần (PUT /images), mã ảnh ghi ở film.json (khoá lib-<nhân vật>). Lời nhắc, đề âm dùng chung body_for của
+vi_film.py; soát chữ và thừa tay chân bằng vi_soat.py (Qwen trên 232), hỏng thì gửi lại với lời nhắc y hệt (máy chọn hạt giống mới).
+Ảnh tải xong thì xoá khỏi thư viện (giữ thư viện gọn), chân dung tham chiếu thì giữ.
+
+  FILM_OUT=~/vi-film/out python3 vi_frames_api.py 2 3 …     # mặc định phim 2–30
+Cần bản Vidgen có khổ «hd» (0.171 trở lên); bản cũ thì dừng ngay và báo.
+"""
+import json, os, subprocess, sys, time, urllib.error, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import vi_film
+from vi_film import st, save, path_of, needs, body_for, OUT
+from vi_soat import problems_of
+from vidgen import call, BASE, KEY
+
+QUALITY = os.environ.get("QUALITY", "fast")     # «fast» = Lightning 4 bước, cách English đo trên FIT1: 246 s/ảnh 1920×1080, VRAM đỉnh 11,3/12 GB
+BUSY = ("queued", "running")
+TRIES = 3
+
+
+def put_image(path, title):
+    req = urllib.request.Request(f"{BASE}/images?title={urllib.request.quote(title)}&role=free", method="PUT", data=open(path, "rb").read(),
+                                 headers={"Authorization": "Bearer " + KEY, "User-Agent": "curl/8.7.1", "Content-Type": "image/png"})
+    with urllib.request.urlopen(req, timeout=300) as r: return json.loads(r.read())["id"]
+
+
+def portrait_id(w):
+    k = "lib-" + w
+    if not st.get(k):
+        st[k] = put_image(path_of("nv_" + w), f"Vietnamese Idioms · chân dung {w}"); save(); print("tải chân dung", w, flush=True)
+    return st[k]
+
+
+def submit(key):
+    b = body_for(key)
+    if key.startswith("cast-"):                       # chân dung dọc Full HD, không ảnh mẫu
+        req = {"prompt": b["prompt"], "ratio": "hd-dọc", "quality": QUALITY, "negative_prompt": b["negative_prompt"], "count": 1}
+    else:
+        refs = [portrait_id(d[3:]) for d in needs(key) if d.startswith("nv_")][:3]
+        req = {"prompt": b["prompt"], "ratio": "hd", "reference": refs, "quality": QUALITY, "negative_prompt": b["negative_prompt"], "count": 1}
+    r = call("POST", "/images", req)
+    st[key] = {**st.get(key, {}), "image_id": r["ids"][0], "via": "fit1-api"}; save(); print("gửi", key, flush=True)
+
+
+def fetch(key, iid):
+    p = path_of(key); os.makedirs(os.path.dirname(p), exist_ok=True)
+    raw = p + ".tai"
+    open(raw, "wb").write(call("GET", f"/images/{iid}/file", raw=True))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, p], check=True); os.replace(raw, p + ".goc")   # ảnh thư viện có thể là JPEG: đổi sang PNG
+    try: call("DELETE", f"/images/{iid}")
+    except Exception: pass
+    return p
+
+
+def step(todo):
+    """Một vòng: gửi mục chưa gửi, nhận mục đã xong. Trả số mục còn dở."""
+    for k in todo:
+        s = st.get(k, {})
+        if not s.get("file") and not s.get("image_id") and not s.get("err"): submit(k)
+    pend = {st[k]["image_id"]: k for k in todo if st.get(k, {}).get("image_id") and not st[k].get("file")}
+    if not pend: return 0
+    by = {i["id"]: i for i in call("GET", "/images").get("items", [])}
+    left = 0
+    for iid, k in pend.items():
+        it = by.get(iid)
+        if it is None or it["state"] in BUSY: left += 1; continue
+        if it["state"] != "done":
+            n = st[k].get("tries", 0) + 1
+            st[k] = {"tries": n, **({"err": it.get("error") or it["state"]} if n >= TRIES else {})}; save(); print("lỗi", k, it.get("error"), flush=True); continue
+        p = fetch(k, iid)
+        try: bad = problems_of(k, p) if not k.startswith("cast-") else []
+        except Exception as e: bad = []; print("chưa soát được", k, e, flush=True)
+        if bad:
+            old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
+            n = st[k].get("soat", 0) + 1
+            os.replace(p, os.path.join(old, f"{k}-api{n}.png"))
+            st[k] = {"soat": n, "loi_soat": bad, **({"err": "cần người xem: " + ", ".join(bad)} if n >= TRIES else {})}
+            save(); print("soát", k, ":", ", ".join(bad), flush=True); left += 1; continue
+        st[k] = {"file": p, "via": "fit1-api", "quality": QUALITY}; save(); print("xong", k, flush=True)
+    return left
+
+
+def main(ns):
+    ratios = [r["id"] for r in call("GET", "/images").get("ai", {}).get("ratios", [])]
+    if "hd" not in ratios: sys.exit(f"Vidgen chưa có khổ hd (có: {', '.join(ratios)}); chờ bản 0.171.")
+    keys = [f"v{n:02d}-k{i}" for n in ns for i in range(1, 5)]
+    missing = sorted({d[3:] for k in keys for d in needs(k) if d.startswith("nv_") and not os.path.exists(path_of(d))})
+    cast = [f"cast-{w}" for w in missing]               # chân dung còn thiếu (chó Cơm) vẽ trước; khung cần nó chờ tới khi có
+    for c in cast:
+        if st.get(c, {}).get("file") and not os.path.exists(path_of(c)): st[c].pop("file")
+    while any(not os.path.exists(path_of(c)) and not st.get(c, {}).get("err") for c in cast):
+        step(cast); time.sleep(30)
+    still = [c for c in cast if not os.path.exists(path_of(c))]
+    if still: sys.exit("chân dung lỗi: " + ", ".join(still))
+    todo = [k for k in keys if not st.get(k, {}).get("file")]
+    while True:
+        left = step(todo)
+        if not any(not st.get(k, {}).get("file") and not st.get(k, {}).get("err") for k in todo): break
+        time.sleep(60 if left else 5)
+    print("XONG", sum(1 for k in keys if st.get(k, {}).get("file")), "/", len(keys), flush=True)
+
+
+if __name__ == "__main__":
+    main([int(x) for x in sys.argv[1:]] or list(range(2, 31)))
