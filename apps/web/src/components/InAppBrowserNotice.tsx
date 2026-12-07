@@ -7,6 +7,9 @@ import { useState } from "react";
  * Google sẽ thất bại trong các trình duyệt nhúng này. Nút "Sao chép liên kết"
  * đọc window.location.href lúc bấm, không cần server truyền URL tuyệt đối
  * xuống (an toàn với basePath/reverse proxy).
+ *
+ * Bố cục: một khối dọc (tiêu đề → lý do → các bước → nút). Không dùng class
+ * `.banner*` vì chúng là flex hàng ngang, sẽ xếp mỗi đoạn thành một cột hẹp.
  */
 export default function InAppBrowserNotice({ appName }: { appName: string }) {
   const [copied, setCopied] = useState(false);
@@ -23,28 +26,30 @@ export default function InAppBrowserNotice({ appName }: { appName: string }) {
   }
 
   return (
-    <div className="banner-warning text-left">
-      <p className="font-medium">
-        Bạn đang mở liên kết này trong {appName}
+    <div
+      role="alert"
+      className="rounded-xl border border-[rgb(var(--warning)/0.6)] bg-[rgb(var(--surface-warning))] p-4 text-left text-sm leading-relaxed"
+    >
+      <p className="text-base font-semibold">
+        Hãy mở trang này bằng Chrome hoặc Safari
       </p>
-      <p className="mt-1 text-sm">
-        {appName} dùng trình duyệt riêng, và Google chặn đăng nhập từ trình
-        duyệt này — dù đăng nhập lại bao nhiêu lần cũng sẽ không vào được.
-        Hãy mở liên kết bằng Chrome hoặc Safari:
+      <p className="mt-1">
+        Bạn đang xem trong {appName}. Trình duyệt của {appName} bị Google chặn
+        đăng nhập, nên có đăng nhập lại bao nhiêu lần cũng không vào được.
       </p>
-      <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
+      <ol className="mt-3 list-decimal space-y-1.5 pl-5">
         <li>
-          Chạm vào nút menu (⋮ hoặc ⋯) ở góc màn hình và chọn{" "}
-          <strong>&quot;Mở bằng trình duyệt&quot;</strong>, hoặc
+          Chạm vào nút menu (⋮ hoặc ⋯) ở góc màn hình, chọn{" "}
+          <strong>&quot;Mở bằng trình duyệt&quot;</strong>.
         </li>
-        <li>Sao chép liên kết bên dưới rồi dán vào Chrome/Safari.</li>
+        <li>Hoặc sao chép liên kết rồi dán vào Chrome/Safari.</li>
       </ol>
       <button
         type="button"
         onClick={copyLink}
-        className="btn-secondary btn-sm mt-3"
+        className="btn-primary mt-4 w-full"
       >
-        {copied ? "Đã sao chép" : "Sao chép liên kết"}
+        {copied ? "Đã sao chép liên kết" : "Sao chép liên kết"}
       </button>
     </div>
   );
