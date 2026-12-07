@@ -30,7 +30,7 @@ def same_cast(F):
 
 F = {
 1: [
- C("bong", "bong", "Có công mài sắt, có ngày nên kim! Nhỏ dần rồi nè!", "kitchen, the girl rubs a long iron nail on a whetstone, a tiny shiny needle next to it, tongue between her lips"),
+ C("bong", "bong", "Có công mài sắt, có ngày nên kim! Nhỏ dần rồi nè!", "kitchen, the girl rubs a long iron nail on a whetstone, a tiny shiny needle next to it, she sits on a stool at the table with a calm focused face, lips gently closed"),
  C("bach bong", "bach", "Làm đều đặn, kiên nhẫn, cháu ạ, rồi việc khó cũng thành.", "the old man sits beside the girl at a table and gently points at the whetstone, the girl nods"),
  C("quan bong", "quan", "Bố nhào bột mãi. Có công mài sắt, có ngày nên kim.", "noodle shop kitchen, the father kneads a big lump of dough, the girl watches proudly"),
  C("bong", "bong", "Thế là con cũng thành thợ mài kim rồi nhé!", "the girl holds up the needle in the light, proud, the old man claps"),
@@ -246,6 +246,8 @@ def check():
                 errs.append(f"{t}: Cốm không nói")
             if syll(c["loi"]) > 12:
                 errs.append(f"{t}: lời dài {syll(c['loi'])} âm tiết (tối đa 12)")
+            if re.search(r"tongue|grimac|drool|pick(s|ing)? (his|her) nose", c["hinh"], re.I):
+                errs.append(f"{t}: không tả thè lưỡi, nhăn nhó, nét mặt xấu (thầy 07/12)")
             if "sign-less" in c["hinh"] or "text" in c["hinh"].lower():
                 errs.append(f"{t}: hình không được nhắc chữ")
             lw = norm(c["loi"])

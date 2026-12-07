@@ -141,5 +141,7 @@
    "look": "a small fluffy cream-and-tan mongrel dog with one floppy ear and one upright ear, a pale green bandana, a plump belly, tongue out, sitting on four legs",
    "voice": ""
   }
- ]
+ ],
+ "mat_viet": "with a distinctly Vietnamese (Southeast Asian, Kinh) look, not Chinese, not Japanese, not Korean: warm golden-tan skin, a softly rounded face with gentle cheekbones, a small slightly wide nose with a low bridge, full lips, large dark-brown eyes with natural double eyelids",
+ "_mat_viet_ghi_chu": "Thầy Lâm 07/12/2026: Bống và ông Bách trong khung thử nhìn giống người Trung Quốc; mọi người trong khoá phải ra nét người Việt. Lệnh vẽ ghép câu này sau `look` của mọi nhân vật người (không áp cho Cốm)."
 }

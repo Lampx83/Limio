@@ -1,5 +1,6 @@
 """Phim Vietnamese Idioms: khung đầu Full HD cho từng cảnh rồi clip LTX có thoại tiếng Việt, theo khuôn english-idioms/film/worker.py.
 
+  python3 vi_film.py cast   [id nhân vật …]     # chân dung dọc Full HD (hd-dọc), ghi vào $FILM_OUT/nhan-vat/<id>.png
   python3 vi_film.py frames [số thành ngữ …]   # khung đầu 4 cảnh mỗi phim (giữ mặt theo chân dung), khổ hd 1920×1088
   python3 vi_film.py clips  [số thành ngữ …]   # clip 8 giây từ khung đầu, khổ hd 1920×1080
   python3 vi_film.py prompt <khoá>             # in lời nhắc, không sinh (vd. v01-k1, v01-c1)
@@ -28,6 +29,11 @@ CAST = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "nhan-vat.json")))
 TOC = json.load(open(os.path.join(ROOT, "toc.json")))
 WHO = {"bong": "the teenage girl", "bach": "the old man", "ut": "the young man", "quan": "the father", "thao": "the mother",
        "tam": "the neighbour woman", "tu": "the grandmother", "com": "the dog"}
+# Hà Nội mùa đông lạnh, xám, mưa phùn nhưng không có tuyết (08-trang-phuc-theo-mua-va-su-kien.md); khung đầu thử 07/12 ra tuyết và mái chùa kiểu nước khác
+SETTING = ("a real Vietnamese family home in Hanoi in winter, not Chinese, not Japanese: a simple Vietnamese kitchen with a two-burner tabletop gas stove, "
+           "aluminium pots, an electric rice cooker, a pale tiled wall, low plastic stools and a wooden table; through the window a narrow Hanoi alley "
+           "of tall thin tube houses painted pale yellow and cream with small balconies, green wooden shutters, potted plants and parked motorbikes, "
+           "grey misty winter sky, no snow at all, no pagoda or temple roofs")
 STYLE = ("stylized 3D animated family-film look, soft rounded character design, expressive large eyes, smooth skin shading, "
          "warm cinematic lighting, rich but gentle colours, crisp sharp detail")
 st = json.load(open(ST)) if os.path.exists(ST) else {}
@@ -39,15 +45,28 @@ def save():
     os.replace(ST + ".tmp", ST)
 
 
+MAT = json.load(open(os.path.join(ROOT, "nhan-vat.json")))["mat_viet"]    # nét người Việt (thầy 07/12: khung thử ra giống người Trung Quốc)
+NEG = ("Chinese style, Japanese style, Korean style, pagoda roof, temple roof, snow, snowflakes, pale porcelain skin, western kitchen range, "
+       "text, letters, watermark, tongue out, blurry, bokeh")
+
+
 def look(w):
-    lk = CAST[w]["look"]
+    lk = CAST[w]["look"] + ("" if w == "com" else ", " + MAT)
     return lk.replace(TOC["goc"], TOC["kieu"][TOC["bong_theo_book"][str(BOOK)]]) if w == "bong" else lk
 
 
 def path_of(key):
     if key.startswith("nv_"): return os.path.join(OUT, "nhan-vat", key[3:] + ".png")
+    if key.startswith("cast-"): return os.path.join(OUT, "nhan-vat", key[5:] + ".png")     # chân dung sinh mới ghi đè đúng chỗ khung dùng
     n, part = key[1:3], key[4:]
     return os.path.join(OUT, "clips" if part[0] == "c" else "khung", key + (".mp4" if part[0] == "c" else ".png"))
+
+
+def cast_body(w):
+    """Chân dung dọc Full HD (hd-dọc 1088×1920, thầy 07/12: chân dung phân giải cao hơn), quality high để dùng đề âm."""
+    return {"kind": "image", "size": "hd-dọc", "seed": SEED, "quality": "high", "negative_prompt": NEG,
+            "prompt": f"{STYLE}. Full-body character portrait of {look(w)}, a pleasant natural expression with the mouth closed, standing relaxed and "
+                      f"facing the camera, plain soft light-grey studio background with empty space around. No text."}
 
 
 def shot(key):
@@ -56,6 +75,7 @@ def shot(key):
 
 
 def needs(key):
+    if key.startswith("cast-"): return []
     n, i, c = shot(key)
     if key[4] == "c": return [f"v{int(n):02d}-k{i + 1}"]
     deps = ([f"v{int(n):02d}-k1"] if i == 1 else []) + ["nv_" + w for w in c["ai"]]
@@ -63,6 +83,7 @@ def needs(key):
 
 
 def body_for(key):
+    if key.startswith("cast-"): return cast_body(key[5:])
     n, i, c = shot(key)
     if key[4] == "c":     # clip: lời không trong ngoặc kép (LTX vẽ chữ), không để lời dặn ngay sau câu thoại (LTX đọc luôn)
         voice = CAST[c["noi"]].get("giong") or CAST[c["noi"]].get("voice") or WHO[c["noi"]]
@@ -71,13 +92,15 @@ def body_for(key):
              f"Natural acting, lips in sync. Only after that pause comes the voice of {WHO[c['noi']]}, {voice}, saying aloud in Vietnamese, just once and exactly, the words: {loi} "
              f"After that nobody speaks again, and for the last second everyone simply keeps still and smiles. The picture stays pure clean film footage from the first frame to the last.")
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": 8, "seed": SEED, "image": b64(path_of(needs(key)[0])), "prompt": p}
-    refs = [path_of(d) for d in needs(key)][:3]
+    deps = needs(key)                     # chân dung đứng trước, khung cảnh 1 (nếu có) đứng cuối: để khung trước làm ảnh đầu thì máy chép y nguyên
+    deps = [d for d in deps if d.startswith("nv_")][:2 if i == 1 else 3] + [d for d in deps if not d.startswith("nv_")]
+    refs = [path_of(d) for d in deps]
     people = ", ".join(f"{WHO[w]} ({look(w)})" for w in c["ai"])
     keep = ("Keep the same characters, faces, hair, clothes and art style as in the reference pictures, never change their outfits or hairstyles" +
-            (", keep the same place as in the first reference picture" if i == 1 else ", and replace the plain studio backdrop with the new place"))
-    body = {"kind": "ref", "size": FRAME_SIZE, "seed": SEED, "image": b64(refs[0]),
+            (", keep the same room as in the last reference picture but show a new moment with a new pose and camera angle" if i == 1 else ", and replace the plain studio backdrop with the new place"))
+    body = {"kind": "ref", "size": FRAME_SIZE, "seed": SEED, "image": b64(refs[0]), "quality": "high", "negative_prompt": NEG,
             "prompt": f"Animated feature film frame, widescreen cinematic composition, strong readable character silhouettes, {STYLE}. {keep}. "
-                      f"New scene in a Vietnamese family setting in Hanoi in winter: {c['hinh']}. Exactly {len(c['ai'])} characters: {people}. No text, no letters, no signs."}
+                      f"New scene, {SETTING}: {c['hinh']}. Exactly {len(c['ai'])} characters: {people}. Everyone has a pleasant natural expression with the mouth closed or softly smiling, never sticking out the tongue. No text, no letters, no signs."}
     if refs[1:]: body["images"] = [b64(r) for r in refs[1:]]
     return body
 
@@ -113,7 +136,7 @@ def run(job, key):
     t0 = time.time()
     g = genai({"op": "submit", "body": body_for(key)})["view"]
     while g["state"] not in ("xong", "loi"):
-        time.sleep(25 if key[4] == "c" else 12)
+        time.sleep(25 if key[4:5] == "c" else 12)
         beat(job, 0.5 if g["state"] == "chay" else 0.1, g.get("note") or g["state"])
         g = genai({"op": "status", "id": g["id"]})["view"]
     if g["state"] == "loi": raise RuntimeError(g.get("error") or "lỗi sinh")
@@ -126,8 +149,8 @@ def enqueue(keys):
     new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file")]
     if not new: return
     r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Vietnamese Idioms · {k}", "group": "vi-idiom-film", "group_label": "Vietnamese Idioms: phim",
-                                          "media": "video" if k[4] == "c" else "image", "params": {"key": k}, "est_seconds": 330 if k[4] == "c" else 120,
-                                          "gpu_plan": "share", "dedupe_key": f"vi-idiom-film:v1:{k}:{SEED}"} for k in new]})
+                                          "media": "video" if k[4:5] == "c" else "image", "params": {"key": k}, "est_seconds": 330 if k[4:5] == "c" else 300,
+                                          "gpu_plan": "share", "dedupe_key": f"vi-idiom-film:v2:{k}:{SEED}"} for k in new]})
     for k, j in zip(new, r.get("jobs") or [r.get("job") or r]):
         st[k] = {**st.get(k, {}), "job": (j.get("job") or j)["id"]}
     save(); print("đã xếp", len(new), "việc", flush=True)
@@ -163,16 +186,19 @@ def main():
         global b64
         b64 = lambda path: path    # chỉ in, không đọc ảnh
         b = body_for(names[0]); print(b["prompt"]); print({k: v for k, v in b.items() if k not in ("prompt", "image", "images")}); return
-    ns = [int(x) for x in names] or [int(n) for n in FILMS]
-    part = "c" if stage == "clips" else "k"
-    keys = [f"v{n:02d}-{part}{i}" for n in ns for i in range(1, 5)]
+    if stage == "cast":
+        keys = ["cast-" + w for w in (names or [c for c in CAST])]
+    else:
+        ns = [int(x) for x in names] or [int(n) for n in FILMS]
+        part = "c" if stage == "clips" else "k"
+        keys = [f"v{n:02d}-{part}{i}" for n in ns for i in range(1, 5)]
     missing = sorted({d for k in keys for d in needs(k) if d.startswith("nv_") and not os.path.exists(path_of(d))})
     if missing: sys.exit("thiếu chân dung: " + ", ".join(missing))
     todo = [k for k in keys if not st.get(k, {}).get("file")]
     enqueue(todo)
     try:
         while any(not st.get(k, {}).get("file") and not st.get(k, {}).get("err") for k in todo):
-            rotate(part == "c")
+            rotate(stage == "clips")
             if not take(todo): time.sleep(45)
     finally:
         rotate(False)
