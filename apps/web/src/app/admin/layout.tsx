@@ -73,7 +73,8 @@ export default async function AdminLayout({
     <div className="flex w-full">
       <AdminSidebar badges={{ instructors: pendingApplications }} />
       <div className="min-w-0 flex-1">
-        <div className="mx-auto w-full max-w-7xl px-4 py-6 lg:px-6">
+        {/* Giãn hết chiều ngang, căn trái: thanh tab của mọi trang admin nằm cùng một chỗ (thầy dặn 08/12) */}
+        <div className="w-full px-4 py-6 lg:px-6">
           {children}
         </div>
       </div>

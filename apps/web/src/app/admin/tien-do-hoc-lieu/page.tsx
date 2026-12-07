@@ -414,7 +414,7 @@ export default async function AdminContentProgressPage({ searchParams }: { searc
   const book = books.find((b) => b.key === searchParams.book) ?? (other ? undefined : books[0]);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-5 lg:px-6">
+    <main className="space-y-8">
       <AdminSectionTabs section="content" />
       <div>
         <h1 className="text-h1">Tiến độ học liệu</h1>

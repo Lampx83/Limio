@@ -33,7 +33,7 @@ export default async function AdminAiTokensPage({
   ]);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-6 lg:px-6">
+    <main>
       <AdminSectionTabs section="commerce" />
       <h1 className="text-h1">Token AI — đối soát</h1>
       <p className="mt-1 text-meta">
