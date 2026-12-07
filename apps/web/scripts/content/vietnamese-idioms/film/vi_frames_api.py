@@ -14,13 +14,19 @@ import http.client, json, os, subprocess, sys, time, urllib.error, urllib.reques
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import vi_film
-from vi_film import st, save, path_of, needs, body_for, expect_of, OUT
+from vi_film import st, save, path_of, needs, body_for, expect_of, neg_for, OUT
 from vi_soat import problems_of
 from vidgen import call, BASE, KEY
 
 QUALITY = os.environ.get("QUALITY", "fast")     # «fast» = Lightning 4 bước, cách English đo trên FIT1: 246 s/ảnh 1920×1080, VRAM đỉnh 11,3/12 GB
 BUSY = ("queued", "running")
 TRIES = 3
+SOAT_TRIES = 4          # 08/12: lượt đầu fast, soát hỏng thì 3 lượt medium có đề âm chặn nhân bản người (fast vẽ một nhân vật 2–3 lần)
+
+
+def quality_for(key):
+    """Lần đầu dùng QUALITY (fast, ~2 phút); khung đã bị soát loại thì lên medium (~18 phút, nhận đề âm). Thầy đã chốt ảnh quality medium; không dùng high."""
+    return "medium" if st.get(key, {}).get("soat") and QUALITY == "fast" else QUALITY
 
 
 def put_image(path, title):
@@ -42,14 +48,15 @@ def submit(key):
         req = {"prompt": b["prompt"], "ratio": "hd-dọc", "quality": QUALITY, "negative_prompt": b["negative_prompt"], "count": 1}
     else:
         refs = [portrait_id(d[3:]) for d in needs(key) if d.startswith("nv_")][:3]
-        req = {"prompt": b["prompt"], "ratio": "hd", "reference": refs, "quality": QUALITY, "negative_prompt": b["negative_prompt"], "count": 1}
-    if QUALITY == "fast": req.pop("negative_prompt")   # Vidgen: «fast» bỏ qua đề âm và từ chối nếu gửi; lỗi tay chân, chữ do vi_soat bắt
+        q = quality_for(key)
+        req = {"prompt": b["prompt"], "ratio": "hd", "reference": refs, "quality": q, "negative_prompt": neg_for(key), "count": 1}
+    if req["quality"] == "fast": req.pop("negative_prompt")   # Vidgen: «fast» bỏ qua đề âm và từ chối nếu gửi; lỗi tay chân, chữ do vi_soat bắt
     try: r = call("POST", "/images", req)
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="ignore")
         if e.code in (400, 422) and ("ratio" in body or "khổ" in body): sys.exit(f"Vidgen chưa có khổ hd: từ chối {req['ratio']} ({body[:200]}); chờ bản 0.171.")
         sys.exit(f"Vidgen từ chối {key}: {e.code} {body[:300]}")
-    st[key] = {**st.get(key, {}), "image_id": r["ids"][0], "via": "fit1-api"}; save(); print("gửi", key, flush=True)
+    st[key] = {**st.get(key, {}), "image_id": r["ids"][0], "via": "fit1-api", "quality": req["quality"]}; save(); print("gửi", key, flush=True)
 
 
 def fetch(key, iid):
@@ -76,7 +83,7 @@ def step(todo):
         if it is None or it["state"] in BUSY: left += 1; continue
         if it["state"] != "done":
             n = st[k].get("tries", 0) + 1
-            st[k] = {"tries": n, **({"err": it.get("error") or it["state"]} if n >= TRIES else {})}; save(); print("lỗi", k, it.get("error"), flush=True); continue
+            st[k] = {"tries": n, **({"soat": st[k]["soat"]} if st[k].get("soat") else {}), **({"err": it.get("error") or it["state"]} if n >= TRIES else {})}; save(); print("lỗi", k, it.get("error"), flush=True); continue
         p = fetch(k, iid)
         try: bad = problems_of(k, p, expect=expect_of(k)) if not k.startswith("cast-") else []
         except Exception as e: bad = []; print("chưa soát được", k, e, flush=True)
@@ -84,9 +91,9 @@ def step(todo):
             old = os.path.join(OUT, "ban-cu-soat"); os.makedirs(old, exist_ok=True)
             n = st[k].get("soat", 0) + 1
             os.replace(p, os.path.join(old, f"{k}-api{n}.png"))
-            st[k] = {"soat": n, "loi_soat": bad, **({"err": "cần người xem: " + ", ".join(bad)} if n >= TRIES else {})}
+            st[k] = {"soat": n, "loi_soat": bad, **({"err": "cần người xem: " + ", ".join(bad)} if n >= SOAT_TRIES else {})}
             save(); print("soát", k, ":", ", ".join(bad), flush=True); left += 1; continue
-        st[k] = {"file": p, "via": "fit1-api", "quality": QUALITY}; save(); print("xong", k, flush=True)
+        st[k] = {"file": p, "via": "fit1-api", "quality": st[k].get("quality", QUALITY)}; save(); print("xong", k, flush=True)
     return left
 
 

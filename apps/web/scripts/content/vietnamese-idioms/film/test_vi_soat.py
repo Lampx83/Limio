@@ -40,6 +40,12 @@ class SoatClip(unittest.TestCase):
         vi_soat.look = lambda jpeg: {"subtitle": False, "people": 2, "dogs": 1}
         self.assertEqual(vi_soat.problems_of("v06-k1", "x.png", expect=(2, 1)), [])
 
+    def test_crowd_scene_still_catches_a_clone_but_not_the_count(self):
+        vi_soat.look = lambda jpeg: {"subtitle": False, "people": 9, "dogs": 0, "duplicate": False}
+        self.assertEqual(vi_soat.problems_of("v17-k1", "x.png", expect=(None, 0)), [])
+        vi_soat.look = lambda jpeg: {"subtitle": False, "people": 9, "dogs": 0, "duplicate": True}
+        self.assertEqual(vi_soat.problems_of("v17-k1", "x.png", expect=(None, 0)), ["một người vẽ hai lần"])
+
     def test_without_expectation_counts_are_not_judged(self):
         vi_soat.look = lambda jpeg: {"subtitle": False, "people": 5}
         self.assertEqual(vi_soat.problems_of("v02-k4", "x.png"), [])
@@ -67,6 +73,41 @@ class ClipPrompt(unittest.TestCase):
                 for part in "kc":
                     key = f"v{int(n):02d}-{part}{i}"
                     self.assertLessEqual(len(vi_film.body_for(key)["prompt"]), vi_film.MAX_PROMPT, key)
+
+    # 08/12: máy fast vẽ một nhân vật 2–3 lần; cảnh ngoài ngõ bị ép vào bếp nên người vừa trong bếp vừa ngoài cửa sổ
+    def test_outdoor_scene_is_not_forced_into_the_kitchen(self):
+        import vi_film
+        vi_film.b64 = lambda path: path
+        p = vi_film.body_for("v14-k1")["prompt"]           # moonlit alley
+        self.assertIn("alley", p)
+        self.assertNotIn("kitchen", p)
+        self.assertIn("kitchen", vi_film.body_for("v02-k4")["prompt"])
+
+    def test_solo_scene_says_nobody_else(self):
+        import vi_film
+        vi_film.b64 = lambda path: path
+        p = vi_film.body_for("v02-k4")["prompt"]
+        self.assertIn("appears only once", p)
+        self.assertIn("nobody else", p)
+
+    def test_crowd_scene_is_not_counted_nor_emptied(self):
+        import vi_film
+        vi_film.b64 = lambda path: path
+        self.assertNotIn("nobody else", vi_film.body_for("v17-k1")["prompt"])     # nine cartoon family and neighbours
+        self.assertIsNone(vi_film.expect_of("v17-k1")[0])
+        self.assertEqual(vi_film.expect_of("v02-k4"), (1, 0))
+
+    def test_lying_character_is_drawn_once_lying_down(self):
+        import vi_film
+        vi_film.b64 = lambda path: path
+        self.assertIn("lying down", vi_film.body_for("v05-k2")["prompt"])        # young man still lying in the hammock
+
+    def test_retry_negative_blocks_clones_and_fits(self):
+        import vi_film
+        self.assertIn("twins", vi_film.neg_for("v02-k4"))
+        self.assertNotIn("extra people", vi_film.neg_for("v17-k1"))
+        for n in vi_film.FILMS:
+            for i in range(1, 5): self.assertLessEqual(len(vi_film.neg_for(f"v{int(n):02d}-k{i}")), 500)
 
     def test_negative_has_extra_limbs_and_fits(self):
         import vi_film

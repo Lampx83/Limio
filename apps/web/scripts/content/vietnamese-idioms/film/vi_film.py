@@ -41,6 +41,12 @@ WHO = {"bong": "the teenage girl", "bach": "the old man", "ut": "the young man",
 SETTING = ("a real Vietnamese family home in Hanoi in winter: a simple kitchen with a tabletop gas stove, a rice cooker, a tiled wall, plastic stools, "
            "a wooden table; the window shows a narrow alley of tall thin pale-yellow tube houses with balconies, green shutters and motorbikes; "
            "grey misty sky, no snow, no pagoda roofs")
+# 08/12: cảnh ngoài ngõ (v13, v14…) bị ép vào bếp nên máy vẽ người trong bếp rồi vẽ thêm lần nữa ngoài cửa sổ
+SETTING_OUT = ("a narrow alley in Hanoi in winter between tall thin pale-yellow tube houses with balconies, green shutters, open doorways "
+               "and parked motorbikes; grey misty sky, no snow, no pagoda roofs")
+OUTDOOR = re.compile(r"\b(alley|street|market|garden|moonlit|gate|tree|doorway)\b")
+CROWD = re.compile(r"\b(everyone|whole table|family and neighbours|crowd|busy)\b")     # cảnh cố ý có thêm người: không đếm, không dặn «nobody else»
+LYING = re.compile(r"\b(lies|lying|asleep|sleeping|hammock|sofa)\b")
 STYLE = ("stylized 3D animated family-film look, soft rounded character design, expressive large eyes, smooth skin shading, "
          "warm cinematic lighting, rich but gentle colours, crisp sharp detail")
 st = json.load(open(ST)) if os.path.exists(ST) else {}
@@ -65,6 +71,22 @@ NEG = ("Chinese style, Japanese style, Korean style, pagoda roof, temple roof, s
        "text, letters, watermark, tongue out, blurry, bokeh, "
        "extra arms, extra hands, extra fingers, extra limbs, deformed hands, fused fingers, duplicated body parts")   # thầy 07/12: clip English "bị 4 tay"
 BODY_OK = "Every person has exactly two arms, two hands with five fingers each and two legs."
+CLONES = ", twins, clone, duplicate person, the same person twice"                  # 08/12: máy fast vẽ một nhân vật 2–3 lần
+
+
+def neg_for(key):
+    """Đề âm cho khung (chỉ có tác dụng từ quality medium): thêm chặn nhân bản người; cảnh không đông thì chặn cả người lạ."""
+    crowd = CROWD.search(shot(key)[2]["hinh"])
+    return NEG + CLONES + ("" if crowd else ", extra people, bystanders")
+
+
+def once_line(c):
+    """Mỗi nhân vật chỉ một lần; cảnh không đông thì không ai khác; người nằm/ngủ vẽ một lần ở dáng nằm (không thêm bản đứng theo ảnh mẫu)."""
+    s = "Each of them appears only once in the picture"
+    if not CROWD.search(c["hinh"]): s += ", and nobody else is in it, not even outside the window"
+    s += "."
+    if LYING.search(c["hinh"]): s += " Anyone asleep is drawn once, lying down, not also standing."
+    return s
 
 
 def look(w):
@@ -94,8 +116,9 @@ def shot(key):
 def expect_of(key):
     """(số người, số chó) phải thấy trong khung theo kịch bản; None cho clip và chân dung."""
     if key.startswith("cast-") or key[4:5] != "k": return None
-    ai = shot(key)[2]["ai"]
-    return sum(w != "com" for w in ai), int("com" in ai)
+    c = shot(key)[2]; ai = c["ai"]
+    people = None if CROWD.search(c["hinh"]) else sum(w != "com" for w in ai)       # cảnh đông: chỉ bắt vẽ trùng, không đếm người
+    return people, int("com" in ai)
 
 
 def needs(key):
@@ -123,11 +146,12 @@ def body_for(key):
     deps = deps[:3]                                   # genai nhận tối đa 3 ảnh tham chiếu
     refs = [path_of(d) for d in deps]
     people = ", ".join(f"{WHO[w]} ({TAG[w]})" for w in c["ai"])
-    keep = ("Keep the same characters, faces, hair, clothes and art style as in the reference pictures, never change their outfits or hairstyles" +
-            ", and replace the plain studio backdrop with the new place")
+    keep = "Keep every face, hairstyle, outfit and the art style exactly as in the reference pictures; replace the plain studio backdrop with the new place"
     body = {"kind": "ref", "size": FRAME_SIZE, "seed": seed_of(key), "image": b64(refs[0]), "quality": "high", "negative_prompt": NEG,
             "prompt": f"Animated film frame, widescreen, {STYLE}. {keep}. "
-                      f"New scene, {SETTING}: {c['hinh']}. Exactly {len(c['ai'])} characters, each looking exactly like their reference picture, with Vietnamese faces, fair skin: {people}. Mouths closed or softly smiling, never the tongue out. {BODY_OK} No text, no letters, no signs."}
+                      f"New scene, {SETTING_OUT if OUTDOOR.search(c['hinh']) else SETTING}: {c['hinh']}. "
+                      f"{len(c['ai'])} named character{'s' if len(c['ai']) > 1 else ''}, each exactly like their reference picture, with Vietnamese faces, fair skin: {people}. "
+                      f"{once_line(c)} Mouths closed or softly smiling, no tongue out. {BODY_OK} No text, no letters, no signs."}
     if refs[1:]: body["images"] = [b64(r) for r in refs[1:]]
     if len(body["prompt"]) > MAX_PROMPT: raise ValueError(f"lời nhắc {key} dài {len(body['prompt'])} ký tự, genai nhận tối đa {MAX_PROMPT}")
     return body

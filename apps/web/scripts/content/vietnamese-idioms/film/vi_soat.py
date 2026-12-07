@@ -62,7 +62,7 @@ def judge(seen, expect=None):
         if seen.get("duplicate"): out.append("một người vẽ hai lần")        # v02-k4 07/12: cảnh một Bống ra hai Bống
         for what, want in zip(("người", "chó"), expect):
             got = seen.get("people" if what == "người" else "dogs")
-            if isinstance(got, int) and got != want: out.append(f"sai số {what} ({got}, cần {want})")
+            if want is not None and isinstance(got, int) and got != want: out.append(f"sai số {what} ({got}, cần {want})")   # None: cảnh đông, không đếm
     return out
 
 
