@@ -22,6 +22,8 @@ export interface VocabEditorItem {
 export interface VocabEditorValue {
   title: string;
   readingLabel: string;
+  /** "cards" = chỉ thẻ lật, không có nút đổi sang danh sách (khoá English Idioms). Editor không sửa, chỉ giữ lại để lưu không làm mất. */
+  view?: "cards";
   items: VocabEditorItem[];
 }
 
@@ -90,6 +92,7 @@ export function vocabEditorFromPayload(payload: unknown): VocabEditorValue {
   return {
     title: s(p.title),
     readingLabel: s(p.readingLabel),
+    ...(p.view === "cards" ? { view: "cards" as const } : {}),
     items: items.length ? items : [emptyVocabItem()],
   };
 }
@@ -103,6 +106,7 @@ export function vocabPayloadFromEditor(v: VocabEditorValue) {
   const out: Record<string, unknown> & { items: Array<Record<string, unknown>> } = { items: [] };
   put(out, "title", v.title);
   put(out, "readingLabel", v.readingLabel);
+  if (v.view === "cards") out.view = "cards";
   for (const i of v.items) {
     if (vocabRowBlank(i)) continue;
     const row: Record<string, unknown> = { id: i.id };
