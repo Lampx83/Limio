@@ -59,8 +59,8 @@ describe("đọc nội dung khoá để dàn trang sách (Bài 1 của đề cư
     expect(book.quiz.count).toBe(19);
   });
 
-  it("bài mở đầu có tám gương mặt và các bảng", () => {
-    expect(book.intro.people.map((p) => p.name)).toEqual(["Rosie", "Grandpa Arthur", "Claire", "Ben", "Leo", "Ms. Harper", "Mr. Pike", "Biscuit"]);
+  it("bài mở đầu có mười hai gương mặt và các bảng", () => {
+    expect(book.intro.people.map((p) => p.name)).toEqual(["Rosie", "Grandpa Arthur", "Claire", "Ben", "Leo", "Mr. Pike", "Oscar", "Alfie", "Grandma June", "Farmer Joe", "Biscuit", "Marmalade"]);
     expect(book.intro.people[0]).toMatchObject({ age: "Age 7" });
     expect(book.intro.examples.rows).toHaveLength(3);
     expect(book.intro.study.steps).toHaveLength(6);
