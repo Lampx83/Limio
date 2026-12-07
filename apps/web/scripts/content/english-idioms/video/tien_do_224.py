@@ -76,7 +76,8 @@ def read(path):
 
 def main(argv):
     from vidgen import call
-    jobs = call("GET", f"/jobs?state=done&group={KIND}&limit=50").get("jobs", [])
+    # Vidgen trả lượt cũ trước, không sắp mới nhất: xin đủ nhiều để có bảng mới nhất (limit=50 từng kẹt trang ở bảng cũ, 08/12)
+    jobs = call("GET", f"/jobs?state=done&group={KIND}&limit=1000").get("jobs", [])
     project = latest(jobs)
     if not project:
         print("chưa có bảng tiến độ nào từ 232", flush=True); return 1
