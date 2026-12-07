@@ -10,7 +10,7 @@ import type { IdiomsCollection } from "@/lib/idiomsLanding";
 /**
  * Kệ các Collection trên /english-idioms. Bản đầu (nền lục tối, gáy sách phẳng) thầy chê «tối quá, không có hiệu ứng, nhìn quê»
  * và dặn tham khảo kệ sách Apple Books / Amazon (08/12/2026). Bản này: nền sáng, mỗi Book là một cuốn sách 3D đứng nghiêng
- * (thấy gáy), rê chuột thì sách quay thẳng ra và nhấc lên, có vệt sáng lướt qua bìa; chọn Collection bằng hàng nút, đổi Collection
+ * thẳng (thầy dặn không để nghiêng), rê chuột thì sách nhấc lên, có vệt sáng lướt qua bìa; chọn Collection bằng hàng nút, đổi Collection
  * thì sách mới lần lượt trồi lên kệ. Trên điện thoại kệ cuộn ngang.
  */
 
@@ -103,8 +103,8 @@ export default function IdiomsShelf({ collections, read, copy }: { collections: 
 }
 
 /**
- * Một cuốn sách 3D: bìa trước, gáy bên trái, khối giấy bên phải, bìa sau. Đứng nghiêng cho thấy gáy;
- * rê chuột hoặc focus thì quay thẳng ra, nhấc lên, bóng dưới chân giãn ra và một vệt sáng lướt qua bìa.
+ * Một cuốn sách 3D: bìa trước, gáy bên trái, khối giấy bên phải, bìa sau. Đứng thẳng (thầy dặn 08/12 không để nghiêng);
+ * rê chuột hoặc focus thì nhấc lên, bóng dưới chân giãn ra và một vệt sáng lướt qua bìa.
  */
 function Book3D({ n, label, children }: { n: number; label?: string; children: ReactNode }) {
   const t = clothOf(n);
@@ -160,8 +160,8 @@ function Cloth({ n, name }: { n: number; name: string }) {
 }
 
 const CSS = `
-.id-body{transform:rotateY(30deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.id-book:hover .id-body,.id-book:focus-within .id-body,:focus-visible>.id-book .id-body{transform:rotateY(0) translate3d(0,-14px,24px)}
+.id-body{transform:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.id-book:hover .id-body,.id-book:focus-within .id-body,:focus-visible>.id-book .id-body{transform:translate3d(0,-14px,0)}
 .id-floor{position:absolute;left:8%;right:4%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,10,.45),transparent);filter:blur(4px);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .id-book:hover .id-floor,:focus-visible>.id-book .id-floor{transform:scale(.8,.7);opacity:.55}
 .id-sheen{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
