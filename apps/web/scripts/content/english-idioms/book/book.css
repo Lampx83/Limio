@@ -187,15 +187,15 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 
 .family .intro-line { height: 12mm; font-size: 9.8pt; line-height: 1.45; text-align: center; }
 .family .intro-line.lower { height: auto; position: absolute; top: 12mm; left: 0; right: 0; }
-.faces { position: absolute; top: 33.6mm; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; }
+.faces { position: absolute; top: 33.6mm; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 4mm; }
 .faces figure { text-align: center; }
-.faces .arch { width: 52mm; height: 58mm; margin: 0 auto 3mm; box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.4mm var(--gold); }
+.faces .arch { width: 34mm; height: 40mm; margin: 0 auto 2.4mm; box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.4mm var(--gold); }
 .arch { border-radius: 999px 999px 1.5mm 1.5mm; overflow: hidden; }
 .arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.faces figcaption { display: flex; flex-direction: column; line-height: 1.3; height: 18mm; }
-.faces figcaption strong { font: 400 13.5pt var(--display); font-weight: 400; color: var(--teal); }
-.faces figcaption em { font-size: 8pt; color: var(--soft); }
-.faces figcaption span { font-size: 8.2pt; }
+.faces figcaption { display: flex; flex-direction: column; line-height: 1.25; height: 27mm; }
+.faces figcaption strong { font: 400 11.5pt var(--display); font-weight: 400; color: var(--teal); }
+.faces figcaption em { font-size: 7.4pt; color: var(--soft); }
+.faces figcaption span { font-size: 7.2pt; }
 
 .steps { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 2.6mm; }
 .steps li { counter-increment: step; position: relative; padding-left: 12mm; min-height: 8mm; margin: 0; }

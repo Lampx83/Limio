@@ -266,9 +266,9 @@ export function whoPage({ intro }: Book): Page {
   };
 }
 
-function faces(book: Book, from: number) {
+function faces(book: Book, from: number, count = 6) {
   return `<div class="faces">${book.intro.people
-    .slice(from, from + 4)
+    .slice(from, from + count)
     .map(
       (p, i) =>
         `<figure><div class="arch"><img src="assets/${FACES[from + i]}.jpg" alt=""></div><figcaption><strong>${esc(p.name)}</strong><em>${esc(p.age)}</em><span>${esc(p.about)}</span></figcaption></figure>`,
@@ -280,9 +280,9 @@ export function familyPages(book: Book): Page[] {
   const lead = book.intro.family.replace(/\s*(?:Eight|Twelve) faces you meet in [^.:]*:?\s*$/, "");
   const cut = lead.indexOf(". ") + 1;
   return [
+    // Mười hai gương mặt chia 6 + 6 trên HAI trang: số trang nhân vật phải chẵn, nếu lẻ thì mọi trang sau lệch trái/phải và tổng không chia hết cho 4.
     { cls: "family", head: "English Idioms", title: "Meet Rosie’s family", body: `<h2>Meet Rosie’s family</h2><p class="intro-line">${lead.slice(0, cut)}</p>${faces(book, 0)}` },
-    { cls: "family", head: "Rosie’s family", body: `<p class="intro-line lower">${lead.slice(cut).trim()}</p>${faces(book, 4)}` },
-    { cls: "family", head: "Rosie’s family", body: `<h2>And the rest of the cast</h2>${faces(book, 8)}` },
+    { cls: "family", head: "Rosie’s family", body: `<p class="intro-line lower">${lead.slice(cut).trim()}</p>${faces(book, 6)}` },
   ];
 }
 
