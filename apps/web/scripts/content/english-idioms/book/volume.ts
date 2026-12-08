@@ -7,7 +7,7 @@ import type { Has, Page, Qr } from "./layout";
 import {
   box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, heardPage, idiomPages, judgementsPage, numbered,
   AR_MARK, CORNERS, toneOf, openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
-  situationsPage, sourceCell, spot, studyPage, usingPage, wallpaper, whoPage,
+  situationsPage, sourceCell, spot, studyPage, talkPages, usingPage, wallpaper, whoPage,
 } from "./layout";
 import { LESSON_SONGS, SONGS, lessonSongCode, lessonSongId, songCode, songId, songIdioms, type Song } from "./songs";
 
@@ -184,6 +184,7 @@ function lessonPages(book: Book, qr: Qr, has: Has): Page[] {
     guessPage(book, qr),
     ...book.lesson.idioms.flatMap((idiom, n) => idiomPages(book, idiom, n, qr, has)),
     reviewPage(book),
+    ...talkPages(book, qr),
     situationsPage(book),
     judgementsPage(book),
     fillsPage(book, qr),

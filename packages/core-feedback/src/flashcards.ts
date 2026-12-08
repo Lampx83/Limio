@@ -264,6 +264,23 @@ export async function findVisibleItemIdByTerm(userId: string, courseId: string, 
   return deck.cards.find((c) => norm(c.term) === want)?.itemId ?? null;
 }
 
+/** Thẻ học viên thấy được cho từng cụm trong `terms` (cùng chuẩn hoá như trên), đọc bộ thẻ một lần. Phòng nói với Rosie dùng để
+ *  lấy nghĩa của các thành ngữ trong bài từ khoá thật, không tin nghĩa do trình duyệt gửi lên. */
+export async function findVisibleCardsByTerms(userId: string, courseId: string, terms: string[], now: Date, db: PrismaClient = prisma) {
+  const norm = (t: string) => normalizeTerm(t.replace(/[‘’]/g, "'").replace(/\s+/g, " "));
+  const course = await db.course.findUnique({ where: { id: courseId }, select: { status: true } });
+  const deck = await loadDeck(userId, courseId, now, db);
+  const none = terms.map(() => null);
+  if (!deck.enrolled) return { enrolled: false, cards: none };
+  if (course?.status !== "published") return { enrolled: true, cards: none };
+  const cards = terms.map((t) => {
+    const want = norm(t);
+    const c = want ? deck.cards.find((d) => norm(d.term) === want) : undefined;
+    return c ? { itemId: c.itemId, contentItemId: c.contentItemId, term: c.term, meaning: c.meaning } : null;
+  });
+  return { enrolled: true, cards };
+}
+
 const isDue = (s: StateRow, endOfToday: number) => s.dueAt.getTime() < endOfToday;
 
 function toQueueCard(c: DeckItem, s: StateRow | undefined, now: Date): QueueCard {

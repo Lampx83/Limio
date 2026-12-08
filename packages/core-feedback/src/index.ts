@@ -15,6 +15,7 @@ export * from "./flashcardSrs";
 export * from "./flashcards";
 export * from "./flashcardReminder";
 export * from "./ownSentence";
+export * from "./idiomTalk";
 export * from "./palace";
 export { recordArFind, ArError } from "./ar";
 export * from "./questionReview";

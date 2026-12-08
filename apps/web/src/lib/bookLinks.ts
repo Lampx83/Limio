@@ -39,6 +39,8 @@ const book1 = Object.fromEntries(
     return [
       [code, `${COURSE}/lessons/${lesson}`],
       [`${code}q`, `${COURSE}/lessons/${lesson}?tab=tasks#bai-tap`],
+      // Trang «Speak with Rosie» của Lesson: phòng nói (thầy 08/12/2026).
+      [`${code}t`, `/talk/english-idioms/${i + 1}`],
       ...anchors.map((anchor, k) => [`${code}${"abcdef"[k]}`, at(lesson, anchor)]),
     ];
   }),
