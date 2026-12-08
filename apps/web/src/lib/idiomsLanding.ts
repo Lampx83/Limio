@@ -60,6 +60,37 @@ export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES
 }
 
 /** Trang giới thiệu: bản tiếng Anh ở đường gốc, bản tiếng Việt thêm `?lang=vi`. Mỗi bản là một URL riêng để Google index cả hai. */
+/**
+ * Một người trong mục «Meet Rosie's family». `about`, `traits`, `loves` là tiểu sử nhân vật, viết bám bảng nhân vật của khoá
+ * (cast12.ts, nha-rosie.json) và những gì họ làm trong phim Book 1 (film/book1.py); thầy 08/12/2026: «bấm vào thì xem được chi tiết
+ * hơn về nhân vật, tiểu sử, tính cách». Phim và câu nói lấy ở IDIOMS_FAMILY_BOOK1, không dịch.
+ */
+export type IdiomsFamilyMember = { img: string; name: string; role: string; age: string; about: string; traits: string[]; loves: string };
+
+/**
+ * Nhân vật có mặt trong những phim nào của Book 1 và một câu thật họ nói trong phim (đếm từ film/book1.py ngày 08/12/2026:
+ * người có trong khung cảnh; câu là câu thoại có chứa thành ngữ của phim, đúng giọng nhân vật). Alfie và Marmalade không có câu.
+ */
+export const IDIOMS_FAMILY_BOOK1: Record<string, { films: string[]; line?: string }> = {
+  rosie: {
+    films: ["practice makes perfect", "take it easy", "a piece of cake", "get a move on", "easier said than done", "hit the nail on the head", "get the picture",
+      "don’t judge a book by its cover", "learn by heart", "love at first sight", "break the ice", "break someone’s heart", "fall in love", "none of someone’s business",
+      "don’t get your hopes up", "wait and see", "sleep on it", "plan of action", "go with the flow", "make up one’s mind", "scared to death", "peace of mind",
+      "the last straw", "lose one’s temper"],
+    line: "Try again, Daddy. Practice makes perfect!",
+  },
+  arthur: {
+    films: ["get a move on", "don’t judge a book by its cover", "miss the point", "learn by heart", "long time no see", "don’t get your hopes up", "plan of action", "green with envy"],
+    line: "Don’t judge a book by its cover, Rosie.",
+  },
+  claire: { films: ["couch potato", "don’t cry over spilled milk"], line: "Don’t cry over spilled milk, Alfie." },
+  ben: { films: ["practice makes perfect", "couch potato", "hit the nail on the head", "break the ice"], line: "You hit the nail on the head, Rosie!" },
+  oscar: { films: ["lend a hand", "a piece of cake", "get the picture", "make up one’s mind"], line: "Grandma, I’ll lend a hand with the bread!" },
+  alfie: { films: ["break someone’s heart", "don’t cry over spilled milk"] },
+  june: { films: ["lend a hand", "long time no see", "peace of mind"], line: "Ah, peace of mind. Nothing to worry about." },
+  marmalade: { films: ["go with the flow", "don’t cry over spilled milk"] },
+};
+
 export const IDIOMS_LANDING_PATH = "/english-idioms";
 export const idiomsLandingPath = (lang: IdiomsLang): string => (lang === "vi" ? `${IDIOMS_LANDING_PATH}?lang=vi` : IDIOMS_LANDING_PATH);
 /** hreflang của trang giới thiệu; người dùng ngôn ngữ khác rơi về bản tiếng Anh. */
@@ -111,7 +142,9 @@ export interface IdiomsCopy {
   taste: Array<{ img: string; idiom: string; mean: string }>;
   familyTitle: string;
   familySub: string;
-  family: Array<{ img: string; name: string; role: string }>;
+  family: IdiomsFamilyMember[];
+  /** Nhãn của khung chi tiết nhân vật (bấm vào chân dung). */
+  familyUi: { open: string; /** «{n}» là số phim. */ traits: string; loves: string; says: string; inBook: string; films: string; close: string; prev: string; next: string };
   bookIntro: string;
   stepsTitle: string;
   steps: Array<{ t: string; d: string }>;
@@ -192,15 +225,48 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     familyTitle: "Meet Rosie’s family",
     familySub: "The same people act out the idioms in the films, so you always know who is talking.",
     family: [
-      { img: "rosie", name: "Rosie", role: "7, takes everything literally" },
-      { img: "arthur", name: "Grandpa Arthur", role: "72, loves old stories" },
-      { img: "claire", name: "Claire", role: "Rosie’s mom" },
-      { img: "ben", name: "Ben", role: "runs a bakery café" },
-      { img: "oscar", name: "Oscar", role: "9, the curious neighbor" },
-      { img: "alfie", name: "Alfie", role: "4, copies everything" },
-      { img: "june", name: "Grandma June", role: "gardener, full of sayings" },
-      { img: "marmalade", name: "Marmalade", role: "a proud ginger cat" },
+      {
+        img: "rosie", name: "Rosie", role: "7, takes everything literally", age: "Age 7",
+        about: "Rosie hears every idiom word for word. Say “break the ice” and she goes looking for ice. Her mix-ups open most of the films, and they are what help you remember the real meaning.",
+        traits: ["curious", "honest", "quick to laugh"], loves: "puzzles, pancakes and Grandpa’s stories",
+      },
+      {
+        img: "arthur", name: "Grandpa Arthur", role: "72, loves old stories", age: "Age 72",
+        about: "Rosie’s grandfather has a story for everything and never takes off his flat cap. He practises the violin far more than his dog Biscuit would like.",
+        traits: ["patient", "playful", "wise"], loves: "old stories, chess and his telescope",
+      },
+      {
+        img: "claire", name: "Claire", role: "Rosie’s mom", age: "Age 38",
+        about: "Rosie’s mom is a team leader at work and the calm one at home. Spilled milk or burnt cake, she helps everyone move on. Marmalade the cat is hers.",
+        traits: ["calm", "organised", "kind"], loves: "a good plan and a quiet sofa, when Marmalade allows it",
+      },
+      {
+        img: "ben", name: "Ben", role: "runs a bakery café", age: "Age 40",
+        about: "Rosie’s dad runs a bakery café. He cheers everyone on, flips pancakes for the family, and believes a plate of cookies can break the ice with anyone.",
+        traits: ["cheerful", "warm", "encouraging"], loves: "pancakes, cookies and a busy café",
+      },
+      {
+        img: "oscar", name: "Oscar", role: "9, the curious neighbor", age: "Age 9",
+        about: "The boy next door wears round glasses, asks how everything works, and always has a new trick to show Rosie.",
+        traits: ["curious", "clever", "adventurous"], loves: "experiments, puzzles and Grandma June’s bread",
+      },
+      {
+        img: "alfie", name: "Alfie", role: "4, copies everything", age: "Age 4",
+        about: "Rosie’s little brother copies whatever the others do. He wears his green dinosaur suit nearly every day and takes his wooden spoon everywhere.",
+        traits: ["playful", "cheeky", "loving"], loves: "his dinosaur suit, his wooden spoon and his big sister",
+      },
+      {
+        img: "june", name: "Grandma June", role: "gardener, full of sayings", age: "Age 69",
+        about: "Rosie’s grandmother keeps the garden, bakes bread, and has an old saying for every moment. She is always glad to lend a hand.",
+        traits: ["gentle", "wise", "generous"], loves: "her garden, fresh bread and tea with friends",
+      },
+      {
+        img: "marmalade", name: "Marmalade", role: "a proud ginger cat", age: "Claire’s cat",
+        about: "A proud ginger cat who is sure the sofa belongs to her. She goes with the flow, as long as the flow ends in a sunny spot.",
+        traits: ["proud", "lazy", "secretly sweet"], loves: "the sofa, sunny windows and being admired",
+      },
     ],
+    familyUi: { open: "More about", traits: "Personality", loves: "Loves", says: "In the films", inBook: "In Book 1", films: "{n} films", close: "Close", prev: "Previous", next: "Next" },
     bookIntro: "Book 1: Everyday Favorites",
     stepsTitle: "How it works",
     steps: [
@@ -284,15 +350,48 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     familyTitle: "Làm quen với nhà Rosie",
     familySub: "Những người này diễn các thành ngữ trong phim, nên bạn luôn biết ai đang nói.",
     family: [
-      { img: "rosie", name: "Rosie", role: "7 tuổi, hiểu mọi thứ theo nghĩa đen" },
-      { img: "arthur", name: "Grandpa Arthur", role: "72 tuổi, mê kể chuyện xưa" },
-      { img: "claire", name: "Claire", role: "mẹ của Rosie" },
-      { img: "ben", name: "Ben", role: "chủ tiệm bánh và cà phê" },
-      { img: "oscar", name: "Oscar", role: "9 tuổi, cậu hàng xóm tò mò" },
-      { img: "alfie", name: "Alfie", role: "4 tuổi, bắt chước mọi thứ" },
-      { img: "june", name: "Grandma June", role: "làm vườn, hay nói tục ngữ" },
-      { img: "marmalade", name: "Marmalade", role: "cô mèo vàng kiêu kỳ" },
+      {
+        img: "rosie", name: "Rosie", role: "7 tuổi, hiểu mọi thứ theo nghĩa đen", age: "7 tuổi",
+        about: "Rosie nghe thành ngữ nào cũng hiểu từng chữ. Nghe “break the ice” là em đi tìm đá. Những lần hiểu nhầm của em mở đầu phần lớn các phim, và chính chúng giúp bạn nhớ nghĩa thật.",
+        traits: ["tò mò", "thật thà", "hay cười"], loves: "xếp hình, bánh kếp và chuyện ông kể",
+      },
+      {
+        img: "arthur", name: "Grandpa Arthur", role: "72 tuổi, mê kể chuyện xưa", age: "72 tuổi",
+        about: "Ông của Rosie chuyện gì cũng có một câu chuyện xưa để kể, và chẳng bao giờ bỏ chiếc mũ nồi. Ông tập violin nhiều hơn hẳn mức chú chó Biscuit chịu nổi.",
+        traits: ["kiên nhẫn", "vui tính", "thông thái"], loves: "chuyện xưa, cờ vua và chiếc kính thiên văn",
+      },
+      {
+        img: "claire", name: "Claire", role: "mẹ của Rosie", age: "38 tuổi",
+        about: "Mẹ Rosie là trưởng nhóm ở công ty và là người bình tĩnh nhất nhà. Sữa đổ hay bánh cháy, mẹ đều giúp cả nhà cho qua. Cô mèo Marmalade là của mẹ.",
+        traits: ["điềm tĩnh", "ngăn nắp", "tốt bụng"], loves: "một kế hoạch rõ ràng và chiếc sofa yên tĩnh, khi Marmalade chịu nhường",
+      },
+      {
+        img: "ben", name: "Ben", role: "chủ tiệm bánh và cà phê", age: "40 tuổi",
+        about: "Bố Rosie mở một tiệm bánh kiêm cà phê. Bố hay cổ vũ mọi người, lật bánh kếp cho cả nhà, và tin rằng một đĩa bánh quy làm quen được với bất kỳ ai.",
+        traits: ["vui vẻ", "ấm áp", "hay động viên"], loves: "bánh kếp, bánh quy và tiệm đông khách",
+      },
+      {
+        img: "oscar", name: "Oscar", role: "9 tuổi, cậu hàng xóm tò mò", age: "9 tuổi",
+        about: "Cậu bé nhà bên đeo kính tròn, cái gì cũng hỏi vì sao, và lúc nào cũng có trò mới để khoe Rosie.",
+        traits: ["tò mò", "lanh lợi", "thích phiêu lưu"], loves: "thí nghiệm, xếp hình và bánh mì của bà June",
+      },
+      {
+        img: "alfie", name: "Alfie", role: "4 tuổi, bắt chước mọi thứ", age: "4 tuổi",
+        about: "Em trai Rosie ai làm gì cũng bắt chước theo. Em mặc bộ đồ khủng long xanh gần như ngày nào cũng mặc, và đi đâu cũng mang theo chiếc thìa gỗ.",
+        traits: ["ham chơi", "tinh nghịch", "tình cảm"], loves: "bộ đồ khủng long, chiếc thìa gỗ và chị gái",
+      },
+      {
+        img: "june", name: "Grandma June", role: "làm vườn, hay nói tục ngữ", age: "69 tuổi",
+        about: "Bà của Rosie chăm khu vườn, nướng bánh mì, và lúc nào cũng có một câu tục ngữ hợp chuyện. Bà luôn sẵn lòng giúp một tay.",
+        traits: ["hiền hậu", "thông thái", "hào phóng"], loves: "khu vườn, bánh mì mới nướng và uống trà cùng bạn bè",
+      },
+      {
+        img: "marmalade", name: "Marmalade", role: "cô mèo vàng kiêu kỳ", age: "Mèo của Claire",
+        about: "Cô mèo vàng kiêu kỳ, tin chắc chiếc sofa là của mình. Cô sẵn lòng “go with the flow”, miễn là dòng chảy dừng ở chỗ có nắng.",
+        traits: ["kiêu kỳ", "lười biếng", "ngọt ngào ngầm"], loves: "chiếc sofa, cửa sổ đầy nắng và được khen",
+      },
     ],
+    familyUi: { open: "Xem thêm về", traits: "Tính cách", loves: "Thích", says: "Trong phim", inBook: "Trong Book 1", films: "{n} phim", close: "Đóng", prev: "Người trước", next: "Người sau" },
     bookIntro: "Book 1: Everyday Favorites",
     stepsTitle: "Học như thế nào",
     steps: [
