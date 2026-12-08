@@ -126,7 +126,7 @@ describe("dàn trang Book 1", () => {
 
   it("có video bài hát thì thêm trang «Sing along»: phát ngay trên trang, mã QR, lời in đậm thành ngữ kèm đúng số trang (thầy 08/12)", () => {
     expect(html).not.toContain("Sing along");
-    const sung = readVolume(source, () => false, () => false, (n) => n === 1);
+    const sung = readVolume(source, () => false, () => false, (n, lesson) => n === 1 && !lesson);
     const page = renderVolume(sung, qr, () => true);
     const all = page.split('<section class="page ').slice(1);
     const at = all.findIndex((x) => x.includes("<h2>Sing along</h2>"));
@@ -149,6 +149,26 @@ describe("dàn trang Book 1", () => {
     const read = volumeReadingPages(sung, qr, () => true)[at]!;
     expect(read).toContain('data-video="song1"');
     expect(read).not.toMatch(/<svg|eis1/);
+  });
+
+  it("bài hát từng Lesson nằm ngay cuối Lesson, đủ sáu thành ngữ của Lesson trỏ đúng trang; cuối sách vẫn giữ bài ôn cả Book (thầy 08/12)", () => {
+    const sung = readVolume(source, () => false, () => false, () => true);
+    const all = renderVolume(sung, qr, () => true).split('<section class="page ').slice(1);
+    expect(all.length % 4).toBe(0);
+    const at = all.map((x, i) => (x.includes("<h2>Sing along</h2>") ? i : -1)).filter((i) => i >= 0);
+    expect(at).toHaveLength(6);                                          // 5 Lesson + bài ôn cuối sách
+    for (const [k, i] of at.slice(0, 5).entries()) {
+      const n = k + 1, page = all[i]!;
+      expect(page).toContain(`data-video="song1-l${n}" data-onpage><img src="assets/phim-song1-l${n}.jpg"`);
+      expect(codes(page)).toEqual([`eis1l${n}`]);
+      expect(bookLinkTarget(`eis1l${n}`)).toBe(`/read/english-idioms/videos/song1-l${n}.mp4`);
+      const marks = [...page.matchAll(/<b>([^<]+)<\/b><sup>(\d+)<\/sup>/g)];
+      expect(marks).toHaveLength(6);
+      marks.forEach(([, , p]) => expect(all[+p! - 1]!).toMatch(/^(left|right) spread-art"/));
+      // trang bài hát đứng ngay trước trang mở đầu Lesson sau
+      if (n < 5) expect(all[i + 1]!).toContain(`Lesson ${n + 1}`);
+    }
+    expect(volumeData(sung).films["song1-l3"]).toBe("Song: Hearts Feel New");
   });
 
   it("bài nào đủ tiếng đọc thì mỗi trang thành ngữ có nút nghe, và trang ôn có phần tóm tắt như bài web", () => {

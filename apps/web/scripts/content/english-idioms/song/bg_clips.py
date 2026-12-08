@@ -4,7 +4,7 @@
     /song/code/bg_clips.py --words /song/out/leo-A.words.json --audio /song/in/leo-A.mp3 --out /song/out/bg-clips-A.mp4
 
 Mỗi cảnh (theo build_scenes của karaoke.py) là vài đoạn im lặng ghép lại, kéo chậm cho đủ thời lượng (nội suy khung hình), lia khung theo một kiểu
-(trái→phải, dưới→lên, phải→trái, trên→xuống, đứng yên), dải đáy 17% bị cắt vì có clip dính phụ đề; mỗi chỗ nối một kiểu chuyển cảnh, 0,8 giây.
+(trái→phải, dưới→lên, phải→trái, trên→xuống, chéo, phóng to, thu nhỏ; không có cảnh đứng yên), dải đáy 17% bị cắt vì có clip dính phụ đề; mỗi chỗ nối một kiểu chuyển cảnh, 0,8 giây.
 Phim chọn theo thành ngữ trong lời (PICKS), clip không lặp trong cả bài. Mỗi cảnh dựng riêng ra --work rồi nối.
 """
 import argparse, json, os, re, subprocess, sys
@@ -13,8 +13,9 @@ from karaoke import Line, build_scenes  # noqa: E402
 
 FADE = 0.8
 MOVES = {"lr": ("(iw-ow)*t/{d}", "(ih-oh)/2"), "rl": ("(iw-ow)*(1-t/{d})", "(ih-oh)/2"), "up": ("(iw-ow)/2", "(ih-oh)*(1-t/{d})"),
-         "down": ("(iw-ow)/2", "(ih-oh)*t/{d}"), "still": None}
-ORDER = ["lr", "still", "up", "rl", "down", "still", "lr", "down"]
+         "down": ("(iw-ow)/2", "(ih-oh)*t/{d}"), "dl": ("(iw-ow)*t/{d}", "(ih-oh)*t/{d}"), "ur": ("(iw-ow)*(1-t/{d})", "(ih-oh)*(1-t/{d})"),
+         "zin": "1.0+0.12*t/{d}", "zout": "1.12-0.12*t/{d}"}          # zin/zout: phóng to/thu nhỏ chậm; mọi cảnh đều chuyển động, không còn kiểu đứng yên
+ORDER = ["lr", "zin", "up", "rl", "zout", "dl", "down", "ur"]
 XFADES = ["fade", "smoothleft", "circleopen", "wipeup", "smoothright", "dissolve", "horzopen", "slideleft"]
 CLIPS = os.environ.get("SONG_CLIPS", "/film/out/clips")
 SPEECH = os.environ.get("SONG_SPEECH", "/song/out/clip-speech.json")   # speech.py: các đoạn có người nói trong từng clip
@@ -96,7 +97,10 @@ def scene_cmd(i, segs, d, out):
     total = sum(b - a for _, a, b in segs)
     move = MOVES[ORDER[i % len(ORDER)]]
     pan = ""
-    if move:
+    if isinstance(move, str):
+        z = move.format(d=f"{d:.3f}")
+        pan = f",scale=w='trunc(1920*({z})/2)*2':h='trunc(1080*({z})/2)*2':eval=frame,crop=1920:1080"
+    elif move:
         x, y = (e.format(d=f"{d:.3f}") for e in move)
         pan = f",scale=2112:1188,crop=1920:1080:x='{x}':y='{y}'"
     chain = (f"{''.join(labels)}concat=n={len(segs)}:v=1[c];[c]setpts=PTS*{d / total:.4f},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"

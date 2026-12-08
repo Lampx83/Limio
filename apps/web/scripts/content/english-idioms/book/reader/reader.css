@@ -91,6 +91,14 @@ a.tool { color: inherit; text-decoration: none; }
 .face.back { transform: rotateY(180deg); inset: 0 0 0 -0.7px; }
 .face.back::after { background: linear-gradient(rgba(255, 252, 240, var(--g)), rgba(255, 252, 240, var(--g))), linear-gradient(to right, rgba(25, 18, 6, var(--b)), rgba(25, 18, 6, var(--a))); }
 
+/* chân dung sống: clip nằm đúng chỗ ảnh vòm in trên trang, ẩn khi không cử động; hiện, ẩn dịu để không thấy chỗ nối */
+video.live { position: absolute; z-index: 1; object-fit: cover; border-radius: 999px 999px 2px 2px; opacity: 0; transition: opacity 0.35s ease; cursor: pointer; }
+video.live.on { opacity: 1; }
+/* tranh mở đầu Lesson trôi chậm khi rê chuột (hoặc tự trôi một lượt khi để yên) */
+.drift { position: absolute; z-index: 1; overflow: hidden; border-radius: 999px 999px 2px 2px; cursor: pointer; }
+.drift > div { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; transform: scale(1); transition: transform 1.6s cubic-bezier(.3,.6,.3,1); }
+.drift.on > div { transform: scale(1.09); transition: transform 4.2s cubic-bezier(.25,.5,.35,1); }
+@media (prefers-reduced-motion: reduce) { .drift > div, .drift.on > div { transform: none; } }
 .hot { position: absolute; z-index: 2; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
 /* nút phát trên khung phim (thầy 09/12/2026: «tinh tế hơn, nhạt hơn, to hơn, line cũng ok, không có chữ Play»): vòng kính mờ, tam giác nét */
 .hot .badge { display: inline-flex; align-items: center; justify-content: center; width: 70px; height: 70px; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.18); border: 1.5px solid rgba(255, 255, 255, 0.9); color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 0 0 6px rgba(255, 255, 255, 0.08); -webkit-backdrop-filter: blur(9px) saturate(1.15); backdrop-filter: blur(9px) saturate(1.15); transition: transform 0.35s cubic-bezier(.2,.8,.2,1), background 0.35s; }

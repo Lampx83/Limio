@@ -24,6 +24,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readBook, readVolume } from "./content";
+import { lessonSongId } from "./songs";
 import { readerData, readingPages, renderBook } from "./layout";
 import { renderVolume, volumeData, volumeReadingPages } from "./volume";
 
@@ -49,7 +50,8 @@ const hasFilm = (code: number) => ["a", "b", "c", "d", "e", "f"].map((x) => `bai
 // bài nào có đủ sáu tệp tiếng đọc hear-<mã><a–f>.mp4 trong thư mục ảnh thì trang thành ngữ có nút nghe
 const hasAudio = (code: number) => ["a", "b", "c", "d", "e", "f"].every((x) => existsSync(join(out, "assets", `hear-${code}${x}.mp4`)));
 // Book nào có ảnh chờ của bài hát (phim-song<số Book>.jpg; auto_book.py chép cùng video) thì có trang «Sing along»
-const hasSong = (volume: number) => existsSync(join(out, "assets", `phim-song${volume}.jpg`));
+// …và Lesson nào có ảnh chờ bài hát riêng (phim-song<Book>-l<Lesson>.jpg) thì trang «Sing along» nằm cuối Lesson đó
+const hasSong = (volume: number, lesson?: number) => existsSync(join(out, "assets", `phim-${lesson ? lessonSongId(volume, lesson) : `song${volume}`}.jpg`));
 const has = (art: string) => existsSync(join(out, "assets", `art-${art}.webp`));
 // tệp có khoá "volume" là một Book của khoá (năm bài); không có là sách mẫu một bài
 const built = source.volume

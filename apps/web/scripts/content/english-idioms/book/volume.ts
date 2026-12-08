@@ -9,7 +9,7 @@ import {
   AR_MARK, CORNERS, toneOf, openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
   situationsPage, sourceCell, spot, studyPage, usingPage, wallpaper, whoPage,
 } from "./layout";
-import { SONGS, songCode, songId, songIdioms, type Song } from "./songs";
+import { LESSON_SONGS, SONGS, lessonSongCode, lessonSongId, songCode, songId, songIdioms, type Song } from "./songs";
 
 const DAYS = [1, 3, 7, 14, 30];
 /** Mã chỗ viết của phần không thuộc bài nào. */
@@ -188,25 +188,32 @@ function wallPages(volume: Volume): Page[] {
   ];
 }
 
-/** Bài hát của Book nếu đã có video (volume.song) và lời (songs.ts). */
+/** Bài hát ôn cả Book, cuối sách (đã có video và lời). Thầy 08/12/2026: mỗi Lesson một bài ở cuối Lesson, cuối sách thêm một bài ôn
+ * cũng được nhưng phong cách khác năm bài của Lesson. */
 const songOf = (volume: Volume): Song | undefined => (volume.song ? SONGS[volume.number] : undefined);
+/** Bài hát của một Lesson nếu đã có video (book.song) và lời (LESSON_SONGS). */
+const lessonSongOf = (book: Book): Song | undefined => (book.song ? LESSON_SONGS[book.volume]?.[book.number] : undefined);
+/** Thầy 08/12/2026: bài hát của Lesson nằm cuối Lesson (sau trang cuối của Lesson; số trang thành ngữ là số chung của sách). */
+const lessonSongPages = (book: Book, qr: Qr): Page[] => {
+  const song = lessonSongOf(book);
+  return song ? [songPage(`Lesson ${book.number}`, song, qr, lessonSongId(book.volume, book.number), lessonSongCode(book.volume, book.number), "this lesson")] : [];
+};
 
 /**
  * Trang bài hát (thầy 08/12/2026: «Đưa vào sách»): bấm ảnh là bài hát chạy ngay trên trang như phim của thành ngữ,
  * bản in có mã QR; lời in hai cột, thành ngữ của Book in đậm kèm số trang để lật về.
  */
-function songPage(volume: Volume, song: Song, qr: Qr): Page {
-  const id = songId(volume.number);
+function songPage(head: string, song: Song, qr: Qr, id: string, code: string, scope: string): Page {
   const line = (l: string) => l.replace(/\{([^|}]+)\|(\d+)\.(\d+)\}/g, (_, words: string, lesson: string, k: string) => `<b>${words}</b><sup>${pageOf(`idiom-${lesson}-${k}`)}</sup>`);
   const verse = (v: Song["verses"][number]) =>
     v.lines.length ? `<section><h4>${v.label}</h4><p>${v.lines.map(line).join("<br>")}</p></section>` : `<section class="again"><h4>${v.label}</h4></section>`;
   return {
     cls: "dense song-page",
-    head: bookName(volume),
+    head,
     title: "Sing along",
-    body: `<h2>Sing along</h2><p class="lede">${song.about} ${songIdioms(song).length} idioms from this book are in it: listen for them, then sing with Rosie.</p>
+    body: `<h2>Sing along</h2><p class="lede">${song.about} ${songIdioms(song).length} idioms from ${scope} are in it: listen for them, then sing with Rosie.</p>
       <figure class="still song-still" data-video="${id}" data-onpage><img src="assets/phim-${id}.jpg" alt="">${CORNERS}<figcaption>${song.title}</figcaption></figure>
-      <!--print--><div class="film-qr song-qr">${qrBlock(qr, songCode(volume.number), "Play the song", "Scan, then sing along.", `data-video="${id}"`)}</div><!--/print-->
+      <!--print--><div class="film-qr song-qr">${qrBlock(qr, code, "Play the song", "Scan, then sing along.", `data-video="${id}"`)}</div><!--/print-->
       <div class="lyrics">${song.verses.map(verse).join("")}</div>`,
   };
 }
@@ -288,7 +295,7 @@ function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
     planPage(volume, qr),
   ];
   const song = songOf(volume);
-  const body = [...front, ...volume.lessons.flatMap((l) => lessonPages(l, qr, has)), ...wallPages(volume), ...(song ? [songPage(volume, song, qr)] : [])];
+  const body = [...front, ...volume.lessons.flatMap((l) => [...lessonPages(l, qr, has), ...lessonSongPages(l, qr)]), ...wallPages(volume), ...(song ? [songPage(bookName(volume), song, qr, songId(volume.number), songCode(volume.number), "this book")] : [])];
   const end = [...sourcePages(volume, qr), closingPage(volume, qr), backCover(qr)];
   const spare = (4 - ((body.length + end.length) % 4)) % 4;
   const notes = Array.from({ length: spare }, (_, i) => notesPage(volume, i + 1));
@@ -317,5 +324,6 @@ export function volumeData(volume: Volume) {
   const films: Record<string, string> = Object.fromEntries(volume.lessons.filter((l) => l.films).flatMap((l) => Object.entries(readerData(l).films)));
   const song = songOf(volume);
   if (song) films[songId(volume.number)] = `Song: ${song.title}`;
+  for (const l of volume.lessons) { const ls = lessonSongOf(l); if (ls) films[lessonSongId(l.volume, l.number)] = `Song: ${ls.title}`; }
   return { films: films as Record<string, string>, review, sets: Object.fromEntries(sets) };
 }
