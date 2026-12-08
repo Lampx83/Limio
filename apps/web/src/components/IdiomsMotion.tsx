@@ -97,6 +97,42 @@ export function StatCell({ value, label, fontFamily }: { value: string; label: s
 }
 
 /**
+ * Chân dung động của mục «Meet Rosie's family» (thầy 08/12: «sống động hơn, cử động nhẹ nhàng, không phát ra âm thanh, lặp đi lặp lại
+ * quay ngang quay ngửa khi di chuột vào»). Ảnh đứng là khung đầu của clip nên lúc bắt đầu chạy không bị giật. Rê chuột vào (hoặc
+ * chạm trên điện thoại) thì clip tắt tiếng phát lặp; clip đi tới rồi đi lùi nên vòng lặp liền. Máy đặt giảm chuyển động thì đứng yên.
+ */
+export function LivePortrait({ img, alt }: { img: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [on, setOn] = useState(false);
+  const play = () => {
+    const v = ref.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setOn(true);
+    void v.play().catch(() => setOn(false));
+  };
+  const stop = () => {
+    ref.current?.pause();
+    setOn(false);
+  };
+  return (
+    <div className="relative" onMouseEnter={play} onMouseLeave={stop} onTouchStart={() => (on ? stop() : play())}>
+      <Image src={`/brand/idioms/family-${img}-live.jpg`} alt={alt} width={480} height={600} className="aspect-[4/5] h-auto w-full object-cover" />
+      <video
+        ref={ref}
+        src={`/brand/idioms/family-${img}.mp4`}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        tabIndex={-1}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}
+      />
+    </div>
+  );
+}
+
+/**
  * Demo AR tự diễn (thầy 09/12: «cho demo AR luôn ở đây thì hay»): điện thoại trượt tới trang sách, khung quét tìm tranh có dấu AR,
  * bắt được thì phim thật của thành ngữ chạy đè đúng chỗ tranh, rồi điện thoại lùi ra và vòng lại. Chỉ chạy khi cuộn tới;
  * phim tắt tiếng, phát lặp. Rê chuột vào thì dừng vòng ở lúc phim đang chạy để xem cho kỹ.

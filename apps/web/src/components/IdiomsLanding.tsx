@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
-import { ArLiveDemo, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
+import { ArLiveDemo, LivePortrait, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
 import IdiomsShelf from "@/components/IdiomsShelf";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
@@ -161,7 +161,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             {c.family.map((p) => (
               <li key={p.img} className="id-r text-center">
                 <div className={`${ARCH} id-zoom id-lift mx-auto w-full max-w-[11rem] overflow-hidden bg-[#fbf6ea] shadow-md shadow-[#7a3a22]/15 ring-1 ring-[#b0853a]/50 ring-offset-4 ring-offset-[#f1e4bf]`}>
-                  <Image src={`/brand/idioms/family-${p.img}.jpg`} alt={p.name} width={480} height={600} className="aspect-[4/5] h-auto w-full object-cover" />
+                  <LivePortrait img={p.img} alt={p.name} />
                 </div>
                 <p className="mt-4 text-lg font-semibold text-[#0f4a45]" style={{ fontFamily: SERIF }}>{p.name}</p>
                 <p className="text-sm leading-snug text-slate-600">{p.role}</p>
