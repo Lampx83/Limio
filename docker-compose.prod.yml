@@ -89,6 +89,9 @@ x-web-env: &web-env
   # trong code (20 request đồng thời MỖI replica, 4 lần thử lại, chờ hàng đợi 20s).
   # Prod chạy 3 replica nên trần thật = 3 × OPENAI_MAX_CONCURRENCY.
   OPENAI_MAX_CONCURRENCY: ${OPENAI_MAX_CONCURRENCY:-}
+  # Máy chuyển chữ tự host tương thích OpenAI (apps/web/src/lib/speechProvider.ts). Chỉ đặt ở máy với tới mạng nội bộ; trống = tắt.
+  SELF_HOSTED_STT_URL: ${SELF_HOSTED_STT_URL:-}
+  SELF_HOSTED_STT_MODEL: ${SELF_HOSTED_STT_MODEL:-}
   OPENAI_MAX_RETRIES: ${OPENAI_MAX_RETRIES:-}
   OPENAI_QUEUE_TIMEOUT_MS: ${OPENAI_QUEUE_TIMEOUT_MS:-}
   # Sổ ghi dung lượng file. "off" = tắt khẩn cấp (mặc định bật).

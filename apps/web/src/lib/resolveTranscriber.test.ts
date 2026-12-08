@@ -107,4 +107,24 @@ describe("resolveTranscriber", () => {
     const t = (await resolveTranscriber(async () => { throw new Error("openai_not_configured"); }))!;
     await expect(t(audio, {})).rejects.toThrow("openai_not_configured");
   });
+
+  describe("máy chuyển chữ tự host (SELF_HOSTED_STT_URL)", () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    it("chưa đặt biến → như cũ: không cấu hình gì thì undefined", async () => {
+      vi.stubEnv("SELF_HOSTED_STT_URL", "");
+      expect(await resolveTranscriber(async () => fakeOpenai({ n: 0 }))).toBeUndefined();
+    });
+
+    it("đặt biến nhưng máy không với tới → rơi về Whisper qua OpenAI, ghi lý do", async () => {
+      vi.stubEnv("SELF_HOSTED_STT_URL", "http://127.0.0.1:9");
+      const calls = { n: 0 };
+      const t = await resolveTranscriber(async () => fakeOpenai(calls));
+      expect(t).toBeTypeOf("function");
+      const r = await t!(audio, { language: "en" });
+      expect(r.text).toBe("from whisper api");
+      expect(calls.n).toBe(1);
+      expect(warn.mock.calls.map((c) => c.join(" ")).join("\n")).toMatch(/tự host không dùng được/);
+    });
+  });
 });
