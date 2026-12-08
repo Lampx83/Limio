@@ -28,7 +28,6 @@ export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
     en: {
       title: "Dr.",
       name: "Pham Xuan Lam",
-      role: "Team lead, and the idea behind the series",
       unit: "Dean, Faculty of Information Technology, National Economics University (NEU), Hanoi",
       degree: "PhD in Computer Science, National Central University, Taiwan",
       focus: "Educational technology, mobile apps, intelligent systems",
@@ -36,7 +35,6 @@ export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
     vi: {
       title: "TS.",
       name: "Phạm Xuân Lâm",
-      role: "Trưởng nhóm, người khởi xướng bộ sách",
       unit: "Trưởng khoa Công nghệ thông tin, Đại học Kinh tế Quốc dân (NEU)",
       degree: "Tiến sĩ Khoa học máy tính, Đại học Quốc lập Trung ương (National Central University), Đài Loan",
       focus: "Công nghệ giáo dục, ứng dụng di động, hệ thống thông minh",
