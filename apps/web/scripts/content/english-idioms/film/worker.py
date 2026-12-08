@@ -51,6 +51,10 @@ SAME = {
     "17": ("hand knitted wool puppet theatre, visible stitches, flat wooden button eyes, stitched yarn mouths, real miniature set with soft felt grass",
            "a hand knitted grandfather puppet with a grey yarn beard, a flat patchwork tweed cap and a forest green knitted jumper", "a small knitted granddaughter puppet with curly caramel yarn hair, a green headband, a red and white striped top and brown felt dungarees"),
 }
+# Chân dung động ở trang giới thiệu (thầy 09/12/2026: «các nhân vật ở đây sống động hơn, cử động nhẹ nhàng, không phát ra âm thanh,
+# lặp đi lặp lại, quay ngang quay ngửa khi di chuột vào»): clip fam-<id>-c1 từ chân dung bo-nhan-vat/<id>.png; trang web phát không tiếng.
+FAMILY = {"rosie": "the little girl", "arthur": "the old grandfather", "claire": "the woman", "ben": "the man", "oscar": "the boy",
+          "alfie": "the little boy in the green dinosaur costume", "june": "the old grandmother", "marmalade": "the ginger cat"}
 HOLD_MAX = 900                    # giây một việc được đứng chờ máy sinh đổi chế độ khi đang giữ lượt GPU; quá thì trả lượt cho người khác
 # Thầy 07/12/2026: «Chuyển hết sang FIT1»: IMAGES_VIA=vidgen thì khung phim bài (bai…-den/F/T/P) không chạy trên 232 nữa mà gửi
 # POST /images khổ "hd" kèm ảnh mẫu, vào hàng ảnh của Vidgen (máy FIT1, Vidgen tự gom theo mô hình); 232 chỉ chạy clip LTX và soát.
@@ -145,6 +149,7 @@ def needs(key):
         shot = LESSON_FILMS[film]["shots"][FRAMES.index(part)]
         deps = ([f"{film}-{shot['ref']}"] if shot["ref"] else []) + ["nv_" + w for w in shot["who"]]    # cả chân dung nhân vật phải có
         return next((d for d in deps if not os.path.exists(path_of(d))), None)
+    if key.startswith("fam-"): return "nv_" + key[4:].rsplit("-", 1)[0]
     if not key.startswith("opt") or key[6:] == "den": return None
     n, part = int(key[3:5]), key[6:]
     if part[0] == "c" and part[1:].isdigit(): return f"opt{n:02d}-{FILMS[n][int(part[1:]) - 1]['frame']}"
@@ -257,6 +262,15 @@ def body_for(key, shots):
         c = json.load(open(os.path.join(HERE, "song_clips.json")))[key]
         prompt = c["prompt"].replace("The picture stays pure clean film footage from the first frame to the last.", "").strip()
         return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(c["frame"])), "prompt": f"{prompt} {CLEAN}"}
+    if key.startswith("fam-"):                                    # chân dung động trang giới thiệu (FAMILY)
+        who = key[4:].rsplit("-", 1)[0]; subject = FAMILY[who]
+        move = (f"{subject.capitalize()} sits in the same spot facing the camera and gently comes alive: slowly turns its head to look to one side, "
+                "then to the other side, then back to the camera, blinks slowly, the ears twitch and the tail curls softly" if who == "marmalade" else
+                f"{subject.capitalize()} stays standing in the same spot facing the camera and gently comes alive: slowly turns the head to look to one side, "
+                "then to the other side, then back to the camera with a warm smile, blinks naturally and breathes softly, the arms stay relaxed and still")
+        p = (f"Animated feature film shot, smooth gentle animation, same character and art style as the picture. {move}. "
+             f"Static camera, the plain warm studio backdrop stays the same, the whole character stays inside the frame. Nobody speaks, only quiet room tone. {CLEAN}")
+        return {"kind": "clip", "size": "16:9", "seconds": 5, "seed": seed, "image": b64(path_of("nv_" + who)), "prompt": p}
     if key.startswith("set_"):                                    # tranh nền khuôn video (sets.py); hạt giống nằm trong khoá
         name, n = key[4:].rsplit("-", 1)
         return {"kind": "image", "size": "16:9", "seed": int(n), "quality": "high", "negative_prompt": SET_NEG, "prompt": f"{SET_LOOK}. {SETS[name]}"}

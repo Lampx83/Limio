@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
-import { ArLiveDemo, CountUp, MOTION_CSS, Reveal } from "@/components/IdiomsMotion";
+import { ArLiveDemo, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
 import IdiomsShelf from "@/components/IdiomsShelf";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
@@ -19,7 +19,12 @@ const ARCH = "rounded-t-[999px] rounded-b-2xl";
 /** Mọi demo trong mục «Trong một Book có gì» cùng dùng một thành ngữ để người xem thấy sáu cách gặp nó. Câu nghe là câu mở đầu phim 602a. */
 const DEMO_IDIOM = "easier said than done";
 const DEMO_LINE = "Farmer Joe, lifting that pumpkin is easier said than done!";
+/** Câu của thẻ «Check» (How it works): lấy từ cảnh bếp, đúng cảnh trên thẻ «Watch and say» kế bên (thầy 09/12: bớt lặp cảnh bí ngô). */
+const QUIZ_LINE = "No biscuits all week? That’s easier said than done, Leo!";
 const QUIZ_OPTIONS = ["a piece of cake", "easier said than done", "sleep on it"];
+
+/** Phim của Book 1 ở dải dưới phim mẫu (ảnh film-more-1…4.webp lấy từ ảnh chờ của sách lật: bai602b, bai603d, bai603c, bai604f). */
+const MORE_FILMS = ["hit the nail on the head", "long time no see", "break someone’s heart", "make up one’s mind"];
 
 export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; children?: React.ReactNode }) {
   const c = IDIOMS_COPY[lang];
@@ -123,16 +128,8 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
 
       {/* ── Dải số liệu nổi lên giữa hero và phần sau ───────────────────────── */}
       <div className="relative z-10 mx-auto -mt-14 max-w-4xl px-4 lg:px-6">
-        <dl className="grid grid-cols-3 divide-x divide-[#e9dcb8] rounded-2xl border border-[#e9dcb8] bg-white py-5 shadow-xl shadow-[#0d4f49]/10">
-          {c.stats.map((st) => (
-            <div key={st.label} className="px-3 text-center sm:px-6">
-              <dt className="sr-only">{st.label}</dt>
-              <dd>
-                <span className="block text-3xl font-bold text-[#0f5e57] sm:text-4xl" style={{ fontFamily: SERIF }}><CountUp value={st.n} /></span>
-                <span className="mt-1 block text-xs font-medium text-slate-600 sm:text-sm">{st.label}</span>
-              </dd>
-            </div>
-          ))}
+        <dl className="grid grid-cols-3 divide-x divide-[#e9dcb8] rounded-2xl border border-[#e9dcb8] bg-white shadow-xl shadow-[#0d4f49]/10 transition duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#0d4f49]/20">
+          {c.stats.map((st) => <StatCell key={st.label} value={st.n} label={st.label} fontFamily={SERIF} />)}
         </dl>
       </div>
 
@@ -187,29 +184,31 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             <p className="mt-4 text-center text-sm italic text-slate-500">{c.demo.pictureCap}</p>
           </DemoCard>
 
-          {/* 2. Phim ngắn: phát được ngay, kèm dải bốn cảnh */}
+          {/* 2. Phim và bài hát: video lớn là bài hát cuối Book 1 (thầy 08/12: «bài hát cho vào đây cũng ổn», thay phim bí ngô đã lặp
+              ở tranh, audio và AR), dải dưới là bốn phim khác của Book 1. Bản 720p nhẹ của book1-song.mp4 trên máy 232. */}
           <DemoCard i={1} it={c.inside[1]} className="lg:col-span-4">
             <div className="overflow-hidden rounded-2xl bg-black shadow-lg ring-1 ring-black/10">
               <video
                 className="aspect-video h-auto w-full"
-                src="/brand/idioms/film-easier.mp4"
-                poster="/brand/idioms/film-easier-poster.jpg"
+                src="/brand/idioms/song-book1.mp4"
+                poster="/brand/idioms/song-book1.jpg"
                 controls
                 playsInline
                 preload="none"
-                aria-label={`${DEMO_IDIOM}: ${c.demo.filmCap}`}
+                aria-label={c.demo.filmCap}
               />
             </div>
             <p className="mt-3 text-sm text-slate-500">{c.demo.filmCap}</p>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#a8803a]">{c.demo.scenes}</p>
-            <ol className="mt-2 grid grid-cols-4 gap-2">
-              {[1, 2, 3, 4].map((n) => (
-                <li key={n} className="relative overflow-hidden rounded-lg ring-1 ring-[#d9c58f]">
-                  <Image src={`/brand/idioms/film-easier-${n}.webp`} alt="" width={480} height={270} className="aspect-video h-auto w-full object-cover" />
-                  <span className="absolute left-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#0f4a45]/85 text-[0.65rem] font-bold text-white">{n}</span>
+            {/* Bốn phim khác của Book 1, mỗi phim một nhóm nhân vật (thầy 09/12: ông nông dân và bí ngô đã lặp nhiều, nên nhiều nhân vật hơn) */}
+            <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {MORE_FILMS.map((idiom, n) => (
+                <li key={idiom} className="group/film relative overflow-hidden rounded-lg ring-1 ring-[#d9c58f]">
+                  <Image src={`/brand/idioms/film-more-${n + 1}.webp`} alt="" width={640} height={360} className="aspect-video h-auto w-full object-cover transition-transform duration-500 motion-safe:group-hover/film:scale-105" />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1 pt-4 text-[0.7rem] italic leading-tight text-white" style={{ fontFamily: SERIF }}>{idiom}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </DemoCard>
 
           {/* 3. Audio */}
@@ -400,7 +399,7 @@ function StepVisual({ i }: { i: number }) {
   if (i === 1)
     return (
       <>
-        <Image src="/brand/idioms/film-easier-poster.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+        <Image src="/brand/idioms/film-easier-poster-kitchen.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         <span className="absolute inset-0 bg-black/10" aria-hidden />
         <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#0f5e57] shadow-xl" aria-hidden>
           <Play className="ml-0.5 h-6 w-6" />
@@ -410,9 +409,9 @@ function StepVisual({ i }: { i: number }) {
   return (
     <div className="absolute inset-0 flex flex-col justify-center gap-2 bg-[#fbf6ea] p-5" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 90% 0%, #f1e4bf 0%, transparent 55%)" }}>
       <p className="text-sm leading-snug text-slate-700" style={{ fontFamily: SERIF }}>
-        {DEMO_LINE.split(DEMO_IDIOM)[0]}
+        {QUIZ_LINE.split(DEMO_IDIOM)[0]}
         <span className="rounded bg-[#f1e4bf] px-1.5 italic text-[#7a5a1e]">______</span>
-        {DEMO_LINE.split(DEMO_IDIOM)[1]}
+        {QUIZ_LINE.split(DEMO_IDIOM)[1]}
       </p>
       {QUIZ_OPTIONS.map((o) => {
         const ok = o === DEMO_IDIOM;
@@ -434,7 +433,7 @@ function ArPhone({ className = "", small = false }: { className?: string; small?
       <div className={`relative overflow-hidden bg-black ${small ? "rounded-[0.85rem]" : "rounded-[1.45rem]"}`}>
         <div className="relative aspect-[540/959] overflow-hidden">
           <Image src="/brand/idioms/ar-camera-easier.jpg" alt="" fill sizes="220px" className="object-cover brightness-90" />
-          <Image src="/brand/idioms/film-easier-2.webp" alt="" width={480} height={270} className="absolute left-[9.1%] top-[7.3%] h-auto w-[84%] rounded-[2px] shadow-lg ring-1 ring-white/60" />
+          <Image src="/brand/idioms/film-easier-ar.webp" alt="" width={480} height={270} className="absolute left-[9.1%] top-[7.3%] h-auto w-[84%] rounded-[2px] shadow-lg ring-1 ring-white/60" />
           <span className="id-scan absolute left-[6.5%] top-[5.6%] h-[30%] w-[89%] rounded-md border-2 border-[#f1d584]" aria-hidden />
         </div>
         {!small && <span className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/25" aria-hidden />}

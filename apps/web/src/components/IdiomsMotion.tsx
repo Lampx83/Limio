@@ -54,7 +54,7 @@ export function Reveal({ children, className = "", step = 90, as: Tag = "div" }:
 }
 
 /** Số đếm từ 0 lên `to` khi cuộn tới. Chữ không phải số (vd «Free») thì giữ nguyên. */
-export function CountUp({ value }: { value: string }) {
+export function CountUp({ value, run = 0 }: { value: string; run?: number }) {
   const m = /^(\D*)(\d+)(.*)$/.exec(value);
   const [ref, seen] = useSeen<HTMLSpanElement>("0px");
   const [n, setN] = useState<number | null>(null);
@@ -72,8 +72,28 @@ export function CountUp({ value }: { value: string }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seen, value]);
-  return <span ref={ref}>{m && n !== null ? `${m[1]}${n}${m[3]}` : value}</span>;
+  }, [seen, value, run]);
+  return <span ref={ref} className="tabular-nums">{m && n !== null ? `${m[1]}${n}${m[3]}` : value}</span>;
+}
+
+/**
+ * Một ô của dải số liệu (thầy 09/12: «di chuột vào cần có hiệu ứng»): rê chuột vào thì nền ấm lên, con số nhích lên
+ * và đếm lại từ đầu, gạch vàng mảnh mở ra dưới số. Máy đặt giảm chuyển động thì chỉ đổi màu nền và gạch.
+ */
+export function StatCell({ value, label, fontFamily }: { value: string; label: string; fontFamily: string }) {
+  const [run, setRun] = useState(0);
+  return (
+    <div onMouseEnter={() => setRun((r) => r + 1)} className="group px-3 py-5 text-center transition-colors duration-300 first:rounded-l-2xl last:rounded-r-2xl hover:bg-[#fbf6ea] sm:px-6">
+      <dt className="sr-only">{label}</dt>
+      <dd>
+        <span className="block text-3xl font-bold text-[#0f5e57] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 sm:text-4xl" style={{ fontFamily }}>
+          <CountUp value={value} run={run} />
+        </span>
+        <span aria-hidden="true" className="mx-auto mt-1.5 block h-0.5 w-8 origin-center scale-x-0 rounded-full bg-[#c9a14a] transition-transform duration-300 ease-out group-hover:scale-x-100" />
+        <span className="mt-1 block text-xs font-medium text-slate-600 transition-colors duration-300 group-hover:text-[#0f5e57] sm:text-sm">{label}</span>
+      </dd>
+    </div>
+  );
 }
 
 /**

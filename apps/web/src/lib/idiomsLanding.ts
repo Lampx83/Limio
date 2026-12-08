@@ -148,7 +148,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     insideSub: "Six ways to meet the same idiom, so you remember it.",
     inside: [
       { t: "A picture for every idiom", d: "A hand-drawn ink-and-watercolour picture that shows the meaning at a glance." },
-      { t: "Short films", d: "Rosie’s family act each idiom out in a small story you can watch again and again." },
+      { t: "Films and a song", d: "Rosie’s family act each idiom out in a small story. Book 1 ends with a song that brings its idioms back." },
       { t: "Audio to repeat", d: "Hear each idiom and an example sentence, then say it out loud." },
       { t: "Talk with Rosie", d: "Practise the idioms in a short chat and get gentle corrections." },
       { t: "Quizzes and review", d: "Check what you know, then come back on days 1, 3, 7, 14 and 30." },
@@ -156,8 +156,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     ],
     demo: {
       pictureCap: "A real page from Book 1",
-      filmCap: "Farmer Joe and the pumpkin, 35 seconds",
-      scenes: "Four scenes, one idiom",
+      filmCap: "“Leo’s First Week”, the song at the end of Book 1: nine idioms in three minutes",
+      scenes: "More films in Book 1",
       listen: "Listen",
       sayIt: "Now say it out loud",
       chat: [
@@ -240,7 +240,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     insideSub: "Sáu cách gặp cùng một thành ngữ để bạn nhớ nó.",
     inside: [
       { t: "Một tranh cho mỗi thành ngữ", d: "Tranh vẽ tay bằng mực và màu nước, nhìn là hiểu nghĩa." },
-      { t: "Phim ngắn", d: "Gia đình Rosie diễn từng thành ngữ trong một câu chuyện nhỏ, xem lại bao nhiêu lần cũng được." },
+      { t: "Phim và bài hát", d: "Gia đình Rosie diễn từng thành ngữ trong một câu chuyện nhỏ. Book 1 khép lại bằng một bài hát gom các thành ngữ đã học." },
       { t: "Audio để đọc theo", d: "Nghe thành ngữ và câu ví dụ, rồi nói to lên." },
       { t: "Trò chuyện với Rosie", d: "Luyện các thành ngữ trong một đoạn chat ngắn và được sửa nhẹ nhàng." },
       { t: "Kiểm tra và ôn tập", d: "Kiểm tra điều đã biết, rồi quay lại vào ngày 1, 3, 7, 14 và 30." },
@@ -248,8 +248,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     ],
     demo: {
       pictureCap: "Một trang thật trong Book 1",
-      filmCap: "Bác nông dân Joe và quả bí ngô, 35 giây",
-      scenes: "Bốn cảnh, một thành ngữ",
+      filmCap: "«Leo’s First Week», bài hát cuối Book 1: chín thành ngữ trong ba phút",
+      scenes: "Thêm phim trong Book 1",
       listen: "Nghe",
       sayIt: "Giờ bạn nói to lên",
       chat: [

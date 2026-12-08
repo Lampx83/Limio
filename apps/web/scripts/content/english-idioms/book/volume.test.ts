@@ -124,6 +124,33 @@ describe("dàn trang Book 1", () => {
     expect(Object.keys(volumeData(filmed).sets)).toEqual(["601", "602", "603", "604", "605"]);
   });
 
+  it("có video bài hát thì thêm trang «Sing along»: phát ngay trên trang, mã QR, lời in đậm thành ngữ kèm đúng số trang (thầy 08/12)", () => {
+    expect(html).not.toContain("Sing along");
+    const sung = readVolume(source, () => false, () => false, (n) => n === 1);
+    const page = renderVolume(sung, qr, () => true);
+    const all = page.split('<section class="page ').slice(1);
+    const at = all.findIndex((x) => x.includes("<h2>Sing along</h2>"));
+    const song = all[at]!;
+    expect(all.length % 4).toBe(0);
+    expect(song).toContain('data-video="song1" data-onpage><img src="assets/phim-song1.jpg"');
+    expect(codes(song)).toEqual(["eis1"]);
+    expect(bookLinkTarget("eis1")).toBe("/read/english-idioms/videos/song1.mp4");
+    expect(song).toContain("9 idioms from this book");
+    // mỗi thành ngữ in đậm trỏ đúng trang tranh của nó
+    const marks = [...song.matchAll(/<b>([^<]+)<\/b><sup>(\d+)<\/sup>/g)];
+    expect(marks).toHaveLength(9);
+    const expected = ["practice makes perfect", "a piece of cake", "easier said than done", "hit the nail on the head", "none of someone's business",
+      "don't get your hopes up", "wait and see", "green with envy", "don't cry over spilled milk"];
+    marks.forEach(([, words, n], i) => expect(all[+n! - 1]!.slice(0, 200), words).toMatch(new RegExp(`^(left|right) spread-art" data-page="${n}" data-title="${expected[i]!.replace(/'/g, "’")}"`)));
+    // mục lục có dòng bài hát, đúng trang
+    expect(page).toMatch(new RegExp(`<span>Sing along</span><i></i><b>${at + 1}</b>`));
+    expect(volumeData(sung).films).toEqual({ song1: "Song: Leo’s First Week" });
+    // bản đọc chữ lớn giữ khung phát nhạc, bỏ mã QR
+    const read = volumeReadingPages(sung, qr, () => true)[at]!;
+    expect(read).toContain('data-video="song1"');
+    expect(read).not.toMatch(/<svg|eis1/);
+  });
+
   it("bài nào đủ tiếng đọc thì mỗi trang thành ngữ có nút nghe, và trang ôn có phần tóm tắt như bài web", () => {
     const heard = renderVolume(readVolume(source, () => false, (code) => code === 601), qr, () => true);
     expect([...heard.matchAll(/data-audio="(\d+[a-f])"/g)].map((m) => m[1])).toEqual(["601a", "601b", "601c", "601d", "601e", "601f"]);

@@ -6,9 +6,10 @@ import type { Book, Volume } from "./content";
 import type { Has, Page, Qr } from "./layout";
 import {
   box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, heardPage, idiomPages, judgementsPage, numbered,
-  AR_MARK, toneOf, openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
+  AR_MARK, CORNERS, toneOf, openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
   situationsPage, sourceCell, spot, studyPage, usingPage, wallpaper, whoPage,
 } from "./layout";
+import { SONGS, songCode, songId, songIdioms, type Song } from "./songs";
 
 const DAYS = [1, 3, 7, 14, 30];
 /** Mã chỗ viết của phần không thuộc bài nào. */
@@ -74,7 +75,7 @@ function contentsPage(volume: Volume): Page {
   const entries = [
     ...["Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well", "Your review plan"].map((t) => entry(t)),
     ...volume.lessons.map((l) => entry(`Lesson ${l.number}: ${l.topic}`, `lesson-${l.number}`, "lesson", toneOf(l.number))),
-    ...["Thirty pictures", "Where to read more"].map((t, i) => entry(t, t, i === 0 ? "lesson" : "")),
+    ...["Thirty pictures", ...(songOf(volume) ? ["Sing along"] : []), "Where to read more"].map((t, i) => entry(t, t, i === 0 ? "lesson" : "")),
   ];
   return {
     cls: "contents-page",
@@ -183,6 +184,29 @@ function wallPages(volume: Volume): Page[] {
   ];
 }
 
+/** Bài hát của Book nếu đã có video (volume.song) và lời (songs.ts). */
+const songOf = (volume: Volume): Song | undefined => (volume.song ? SONGS[volume.number] : undefined);
+
+/**
+ * Trang bài hát (thầy 08/12/2026: «Đưa vào sách»): bấm ảnh là bài hát chạy ngay trên trang như phim của thành ngữ,
+ * bản in có mã QR; lời in hai cột, thành ngữ của Book in đậm kèm số trang để lật về.
+ */
+function songPage(volume: Volume, song: Song, qr: Qr): Page {
+  const id = songId(volume.number);
+  const line = (l: string) => l.replace(/\{([^|}]+)\|(\d+)\.(\d+)\}/g, (_, words: string, lesson: string, k: string) => `<b>${words}</b><sup>${pageOf(`idiom-${lesson}-${k}`)}</sup>`);
+  const verse = (v: Song["verses"][number]) =>
+    v.lines.length ? `<section><h4>${v.label}</h4><p>${v.lines.map(line).join("<br>")}</p></section>` : `<section class="again"><h4>${v.label}</h4></section>`;
+  return {
+    cls: "dense song-page",
+    head: bookName(volume),
+    title: "Sing along",
+    body: `<h2>Sing along</h2><p class="lede">${song.about} ${songIdioms(song).length} idioms from this book are in it: listen for them, then sing with Rosie.</p>
+      <figure class="still song-still" data-video="${id}" data-onpage><img src="assets/phim-${id}.jpg" alt="">${CORNERS}<figcaption>${song.title}</figcaption></figure>
+      <!--print--><div class="film-qr song-qr">${qrBlock(qr, songCode(volume.number), "Play the song", "Scan, then sing along.", `data-video="${id}"`)}</div><!--/print-->
+      <div class="lyrics">${song.verses.map(verse).join("")}</div>`,
+  };
+}
+
 const notesPage = (volume: Volume, n: number): Page => ({
   cls: "dense own-page notes-page",
   head: bookName(volume),
@@ -259,7 +283,8 @@ function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
     inBook(usingPage(first)),
     planPage(volume, qr),
   ];
-  const body = [...front, ...volume.lessons.flatMap((l) => lessonPages(l, qr, has)), ...wallPages(volume)];
+  const song = songOf(volume);
+  const body = [...front, ...volume.lessons.flatMap((l) => lessonPages(l, qr, has)), ...wallPages(volume), ...(song ? [songPage(volume, song, qr)] : [])];
   const end = [...sourcePages(volume, qr), closingPage(volume, qr), backCover(qr)];
   const spare = (4 - ((body.length + end.length) % 4)) % 4;
   const notes = Array.from({ length: spare }, (_, i) => notesPage(volume, i + 1));
@@ -285,6 +310,8 @@ export function volumeData(volume: Volume) {
   // trang kết của sách: sách lật đặt ở đó nút luyện lại những câu đã làm sai
   const review = pages.findIndex((page) => page.cls?.includes("sources-end")) + 1;
   // phim của những bài đã đủ phim (khoá giống sách một bài: intro<mã> và bai<mã><a–f>)
-  const films = Object.fromEntries(volume.lessons.filter((l) => l.films).flatMap((l) => Object.entries(readerData(l).films)));
+  const films: Record<string, string> = Object.fromEntries(volume.lessons.filter((l) => l.films).flatMap((l) => Object.entries(readerData(l).films)));
+  const song = songOf(volume);
+  if (song) films[songId(volume.number)] = `Song: ${song.title}`;
   return { films: films as Record<string, string>, review, sets: Object.fromEntries(sets) };
 }
