@@ -21,7 +21,7 @@ export type IdiomsAuthorText = {
 
 /**
  * `photo`: chân dung vẽ màu nước từ ảnh thật (thầy 08/12/2026 bỏ bản 3D nhà Rosie, «dùng phong cách vẽ màu nước»; duyệt Lâm, Thảo, Huyền),
- * tệp `author-<photo>.jpg` trong thư mục assets của sách (trên 232: ~/limio-test/in/assets30). Thầy Báu chưa có ảnh thật nên chưa có chân dung.
+ * tệp `author-<photo>.jpg` trong thư mục assets của sách (trên 232: ~/limio-test/in/assets30). Thầy Báu vẽ từ ảnh thật thầy Lâm gửi 08/12/2026. Cả bộ cắt chung một khuôn: mặt cùng cỡ, nền mờ dần cùng màu giấy.
  * Chưa có ảnh đã duyệt thì để trống: trang sách hiện chữ viết tắt như cũ.
  */
 export type IdiomsAuthor = { source?: string; photo?: string; en: IdiomsAuthorText; vi: IdiomsAuthorText };
@@ -77,6 +77,7 @@ export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
   },
   {
     // học vị: thầy Lâm nói 08/12/2026 «riêng thầy Báu là Thạc sỹ»; chuyên ngành thạc sĩ chưa xác minh nên không ghi
+    photo: "bau",
     en: { title: "", name: "Nguyen Dinh Bau", unit: "Lecturer, Faculty of Foreign Languages, National Economics University (NEU), Hanoi", degree: "Master's degree" },
     vi: { title: "ThS.", name: "Nguyễn Đình Báu", unit: "Giảng viên Khoa Ngoại ngữ, Đại học Kinh tế Quốc dân (NEU)" },
   },
