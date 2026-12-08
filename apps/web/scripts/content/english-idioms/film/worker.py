@@ -54,7 +54,9 @@ SAME = {
 # Chân dung động ở trang giới thiệu (thầy 09/12/2026: «các nhân vật ở đây sống động hơn, cử động nhẹ nhàng, không phát ra âm thanh,
 # lặp đi lặp lại, quay ngang quay ngửa khi di chuột vào»): clip fam-<id>-c1 từ chân dung bo-nhan-vat/<id>.png; trang web phát không tiếng.
 FAMILY = {"rosie": "the little girl", "arthur": "the old grandfather", "claire": "the woman", "ben": "the man", "oscar": "the boy",
-          "alfie": "the little boy in the green dinosaur costume", "june": "the old grandmother", "marmalade": "the ginger cat"}
+          "alfie": "the little boy in the green dinosaur costume", "june": "the old grandmother", "marmalade": "the ginger cat",
+          "leo": "the young man", "pike": "the man", "joe": "the old farmer in the straw hat", "biscuit": "the small scruffy dog"}
+PETS = ("marmalade", "biscuit")
 # Bản c2 (thầy 08/12: «ai cũng giống nhau, quay sang 2 bên… mỗi người nên có một biểu cảm riêng»): mỗi người một nét diễn hợp tính cách
 # ở mục «Meet Rosie's family». Không tả cử chỉ tay (tay sinh hay hỏng), không nói, chỉ mặt, đầu, vai, thân.
 FAMILY_MOVE = {
@@ -72,6 +74,11 @@ FAMILY_MOVE = {
     "june": "peers over the top of her glasses with a gentle knowing smile, tilts the head kindly, then gives a soft delighted laugh with rosy cheeks",
     "marmalade": "lifts the chin proudly and looks down the nose like a little king, gives one slow cat blink, the ears twitch, "
                  "the tail swishes once and curls back around the paws",
+    # thầy 08/12 «di chuột vào mặt nhân vật thì cho nó chuyển động»: bốn người còn lại ở trang «Meet Rosie's family»
+    "leo": "looks a little nervous and takes a deep breath, glances down for a moment, then looks up with a hopeful, determined smile and a small confident nod",
+    "pike": "lifts the chin with a smug, self-satisfied smile, slides the eyes sideways slyly, raises one eyebrow, then gives a sly little smirk",
+    "joe": "squints up at the sky as if checking the weather, then looks back with a calm, kind smile and nods slowly, the hat brim dipping",
+    "biscuit": "perks up the ears and tilts the head eagerly as if hearing the word 'treat', the tongue out, the tail wagging happily, then pants with a big doggy smile",
 }
 # Bản c3: clip c2 của Rosie bị máy quay lùi từ cận mặt ra toàn thân (nhún chân làm máy «đi theo»): giữ nét diễn, bỏ nhún, khoá khung hình.
 FAMILY_MOVE_C3 = {
@@ -294,8 +301,8 @@ def body_for(key, shots):
                    "slowly turns the head to look to one side, then to the other side, then back to the camera with a warm smile, blinks naturally and breathes softly")
         else:
             act = FAMILY_MOVE_C3.get(who, FAMILY_MOVE[who]) if version == "c3" else FAMILY_MOVE[who]
-        pose = "sits in the same spot facing the camera" if who == "marmalade" else "stays standing in the same spot facing the camera"
-        still = "" if who in ("marmalade", "alfie") else ", the arms stay relaxed at the sides"
+        pose = "sits in the same spot facing the camera" if who in PETS else "stays standing in the same spot facing the camera"
+        still = "" if who in (*PETS, "alfie") else ", the arms stay relaxed at the sides"
         move = f"{subject.capitalize()} {pose} and gently comes alive: {act}{still}"
         p = (f"Animated feature film shot, smooth gentle animation, same character and art style as the picture. {move}. "
              f"Static camera, the plain warm studio backdrop stays the same, the whole character stays inside the frame. Nobody speaks, only quiet room tone. {CLEAN}")

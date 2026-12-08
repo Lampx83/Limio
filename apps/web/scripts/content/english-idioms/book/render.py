@@ -41,6 +41,8 @@ PROBE = """(fonts) => {
         const lines = Math.max(1, Math.floor(r.h / pitch + 0.05));
         return { key: el.dataset.write, lines, ...r, h: lines * pitch };
       }),
+      live: [...page.querySelectorAll('[data-live]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ id: el.dataset.live, ...rect(el) })),
+      drift: [...page.querySelectorAll('[data-drift]')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
       codes: [...page.querySelectorAll('.qr-code')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
     };
   });
@@ -99,6 +101,13 @@ def main(folder, pdf=False):
         browser.close()
     out = [{"n": s["n"], "hot": [spot(h) for h in s["hot"]],
             "write": [{"key": w["key"], "lines": w["lines"], **fractions(w)} for w in s["write"]]} for s in online["pages"]]
+    # chân dung sống: ảnh vòm có clip live-<id>.mp4 cắt khớp (live_faces.py) thì sách lật cho nhân vật cử động
+    for page, s in zip(out, online["pages"]):
+        live = [{"id": l["id"], **fractions(l)} for l in s["live"] if (base / "assets" / f"live-{l['id']}.mp4").exists()]
+        if live:
+            page["live"] = live
+        if s["drift"]:                                               # tranh mở đầu Lesson: rê chuột thì tranh trôi chậm (reader.js)
+            page["drift"] = [fractions(d) for d in s["drift"]]
     if not pdf:
         (base / "book.json").write_text(json.dumps({"width": 1440, "height": 1776, "pages": out}))
     (base / "qr.json").write_text(json.dumps({s["n"]: [fractions(c) for c in s["codes"]] for s in printed["pages"] if s["codes"]}))

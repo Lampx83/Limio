@@ -99,7 +99,8 @@ def clip_len(name):
 
 def segments(film, n, usable, speech, used, d):
     """Đoạn clip cho một cảnh: chỉ phim này; thiếu đoạn im lặng thì lấy cả đoạn có người nói (nền không có tiếng)."""
-    own = {film: usable.get(film, [])}
+    # máy sinh phim có thể đang dời một clip sang bên để sinh lại: chỉ dùng clip còn tệp lúc dựng cảnh này
+    own = {film: [n for n in usable.get(film, []) if os.path.exists(os.path.join(CLIPS, n))]}
     try:
         return pick_segments({"Verse 1": [film]}, (film, 0), n, own, speech, used, d)
     except SystemExit:

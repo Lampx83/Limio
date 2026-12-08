@@ -19,6 +19,8 @@ export type Idiom = {
   register: string;
   examples: string[];
   tip: Note;
+  /** Phát âm IPA (dòng <p data-ipa> ngay dưới tên trong bài web); bài chưa chèn thì null. */
+  ipa: string | null;
   /** Chỉ có khi đã đọc được nguồn: không có chuyện thì thành ngữ đó không có trang chuyện. */
   origin: Origin | null;
 };
@@ -119,6 +121,7 @@ function readIdiom(heading: Element, nodes: Element[]): Idiom {
     register: text(register),
     examples: listItems(nodes, "ul", `${name} › ví dụ`),
     tip: note(need(nodes.find((n) => n.matches("aside:not([data-nguon-goc])")), `${name} › mẹo`)),
+    ipa: nodes.find((n) => n.matches("p[data-ipa]"))?.textContent?.trim() || null,
     origin: origin ? readOrigin(origin, name) : null,
   };
 }
@@ -208,7 +211,7 @@ export function readBook(source: Source) {
   const [first, second] = source.lessons;
   const intro = readIntro(need(first, "bài mở đầu"));
   const chapter = readChapter(need(second, "bài học"), source.quizzes[0], intro);
-  return { ...chapter, code: 500 + chapter.number, pictures: "", films: true, audio: false, ar: false };
+  return { ...chapter, code: 500 + chapter.number, pictures: "", films: true, audio: false, ar: false, volume: 0, song: false };
 }
 
 export type Volume = ReturnType<typeof readVolume>;
@@ -217,13 +220,15 @@ export type Volume = ReturnType<typeof readVolume>;
  * Một Book của khoá (bài mở đầu + năm bài). Mã của bài là 600 + số bài (đề cương sau khi xếp bài dễ lên trước),
  * tranh là `assets/<bài>-<thành ngữ>.webp`; bài nào đủ phim (`hasFilm`) thì khung tranh thành khung phim; bài nào đủ tiếng đọc (`hasAudio`) thì trang thành ngữ có nút nghe (bản online).
  */
-export function readVolume(source: Source & { volume: { number: number; name: string }; quizzes: { lesson: number }[] }, hasFilm: (code: number) => boolean = () => false, hasAudio: (code: number) => boolean = () => false, hasSong: (volume: number) => boolean = () => false) {
+export function readVolume(source: Source & { volume: { number: number; name: string }; quizzes: { lesson: number }[] }, hasFilm: (code: number) => boolean = () => false, hasAudio: (code: number) => boolean = () => false, hasSong: (volume: number, lesson?: number) => boolean = () => false) {
   const [first, ...rest] = source.lessons;
   const intro = readIntro(need(first, "bài mở đầu"));
   const lessons: Book[] = need(rest, "các bài học").map((current, i) => {
     const chapter = readChapter(current, source.quizzes.find((q) => (q as { lesson?: number }).lesson === i + 1) as Source["quizzes"][number] | undefined, intro);
     // ar: tranh của cụm có tệp nhận diện cho «Ống kính thành ngữ» (hiện chỉ Book 1: ar/book-pictures.json); trang đó in biểu tượng AR
-    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: hasFilm(600 + chapter.number), audio: hasAudio(600 + chapter.number), ar: source.volume.number === 1 };
+    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: hasFilm(600 + chapter.number), audio: hasAudio(600 + chapter.number), ar: source.volume.number === 1,
+      // song: đã có video bài hát của Lesson (ảnh chờ phim-song<Book>-l<Lesson>.jpg) thì cuối Lesson có trang «Sing along»
+      volume: source.volume.number, song: hasSong(source.volume.number, chapter.number) };
   });
   // song: sách có video bài hát của Book (ảnh chờ phim-song<số Book>.jpg) thì thêm trang «Sing along» (songs.ts)
   return { ...source.volume, intro, lessons, song: hasSong(source.volume.number) };

@@ -41,6 +41,8 @@ def main(build, films, out, ui=None):
         (out / name).mkdir(parents=True, exist_ok=True)
     for hear in sorted((build / "assets").glob("hear-*.mp4")):      # tiếng đọc từng thành ngữ (nút «Hear it»)
         shutil.copy(hear, out / "audio" / hear.name.removeprefix("hear-"))
+    for live in sorted((build / "assets").glob("live-*.mp4")):     # chân dung sống (live_faces.py)
+        shutil.copy(live, out / "videos")
     for page in book["pages"]:
         shutil.copy(build / "pages" / f"{page['n']:02d}.jpg", out / "pages")
     # bản đọc chữ lớn: ảnh nào được nhắc thì chép theo, đổi đường dẫn sang art/

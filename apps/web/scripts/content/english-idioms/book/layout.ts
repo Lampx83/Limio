@@ -288,7 +288,7 @@ function faces(book: Book, from: number, count = 6) {
     .slice(from, from + count)
     .map(
       (p, i) =>
-        `<figure><div class="arch"><img src="assets/${FACES[from + i]}.jpg" alt=""></div><figcaption><strong>${esc(p.name)}</strong><em>${esc(p.age)}</em><span>${esc(p.about)}</span></figcaption></figure>`,
+        `<figure><div class="arch" data-live="${FACES[from + i]}"><img src="assets/${FACES[from + i]}.jpg" alt=""></div><figcaption><strong>${esc(p.name)}</strong><em>${esc(p.age)}</em><span>${esc(p.about)}</span></figcaption></figure>`,
     )
     .join("")}</div>`;
 }
@@ -332,7 +332,7 @@ export function openerPage(book: Book): Page {
     folio: false,
     title: book.topic,
     art: `<div class="opener-head"><p>${lessonName(book)}</p><h1>${esc(book.topic)}</h1></div>
-      <div class="opener-grid">${pictures(book).map((n) => `<div class="arch"><img src="${pictureOf(book, n)}" alt=""></div>`).join("")}</div>
+      <div class="opener-grid">${pictures(book).map((n) => `<div class="arch" data-drift><img src="${pictureOf(book, n)}" alt=""></div>`).join("")}</div>
       <div class="opener-facts"><span>30 minutes</span><span>${book.lesson.idioms.length} idioms</span><span>${book.quiz.count} questions</span></div>`,
   };
 }
@@ -395,7 +395,9 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
       cls: "idiom-text",
       head,
       accent,
-      body: `${book.films && book.pictures ? `<figure class="ink-ar">${headpiece(`${book.pictures}${n + 1}.webp`)}${seal}</figure>` : headpiece(book.films && !book.pictures ? `ink-${n + 1}.webp` : spot(small))}
+      // thầy 08/12: trang chữ mở đầu bằng chính thành ngữ, ngay dưới là phát âm IPA
+      body: `<div class="say-name"><p class="name">${esc(idiom.name)}</p>${idiom.ipa ? `<p class="ipa" lang="en-fonipa">${esc(idiom.ipa)}</p>` : ""}</div>
+        ${book.films && book.pictures ? `<figure class="ink-ar">${headpiece(`${book.pictures}${n + 1}.webp`)}${seal}</figure>` : headpiece(book.films && !book.pictures ? `ink-${n + 1}.webp` : spot(small))}
         ${book.audio ? `<span class="hear" data-audio="${codeOf(book)}${"abcdef"[n]}" role="img" aria-label="Hear “${esc(idiom.name)}”">${SPEAKER}<b>Hear it</b></span>` : ""}
         <p class="register">${esc(joined(idiom.register))}</p>
         <ul class="examples">${idiom.examples.map((e) => `<li>${bullet(motif)}${markIdiom(e, idiom.name)}</li>`).join("")}</ul>
@@ -552,7 +554,7 @@ function backCover(qr: Qr): Page {
     folio: false,
     art: `<div class="back-text"><h2>Some phrases mean more than their words.</h2>${fleuron("sprig")}
       <p>News that spreads like wildfire. Gossip poured out like tea. Guess what each idiom means, watch Rosie’s family act it out, read the stories behind them, then use them yourself.</p></div>
-      <div class="back-faces">${["rosie", "arthur", "biscuit"].map((f) => `<div class="arch"><img src="assets/${f}.jpg" alt=""></div>`).join("")}</div>
+      <div class="back-faces">${["rosie", "arthur", "biscuit"].map((f) => `<div class="arch" data-live="${f}"><img src="assets/${f}.jpg" alt=""></div>`).join("")}</div>
       ${qrBlock(qr, "ei", "Learn with us on Limio", "limio.vn", "", "back-qr")}`,
   };
 }
@@ -643,7 +645,7 @@ export function renderBook(book: Book, qr: Qr, has: Has = () => false): string {
 /** Mặc định là sách English Idioms; sách ngôn ngữ khác truyền tên sách, mã ngôn ngữ và dòng khai phông của mình. */
 export type PagesOptions = { lang?: string; bookName?: string; fonts?: string; css?: string[] };
 export function renderPages(pages: Page[], title: string, opts: PagesOptions = {}): string {
-  const { lang = "en", bookName = "English Idioms", fonts = "Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400", css = [] } = opts;
+  const { lang = "en", bookName = "English Idioms", fonts = "Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Charis+SIL", css = [] } = opts;
   const sections = pages.map((page, i) => {
     const n = i + 1;
     const side = n % 2 ? "right" : "left";
