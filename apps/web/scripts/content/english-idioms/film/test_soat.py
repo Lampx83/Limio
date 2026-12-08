@@ -99,6 +99,26 @@ class ClipTest(unittest.TestCase):
         finally:
             soat._jpeg, soat.look, soat.listen, soat.duration = kept
 
+    def _real(self, floating_at):
+        """Clip 8 giây; Qwen báo vật lơ lửng ở những lúc (giây) trong floating_at."""
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
+        soat.look = lambda jpeg, question=None: ({"floating": jpeg.decode() in floating_at, "fused": False} if question == soat.ASK_REAL
+                                                 else {"people": 1, "hands": []} if question == soat.ASK_HANDS else {"subtitle": False})
+        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.duration = lambda path: 8.0
+        try:
+            return soat.inspect("bai601a-c1", "x.mp4")
+        finally:
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+
+    def test_object_floating_through_the_clip_fails_it(self):
+        # thầy 09/12/2026: practice makes perfect, bánh lơ lửng giữa không trung
+        self.assertEqual(self._real({"2.0", "4.4", "6.8"}), [soat.REAL])
+
+    def test_one_odd_look_is_not_enough_to_fail_the_clip(self):
+        self.assertEqual(self._real({"4.4"}), [])
+
     def test_crop_is_the_one_the_film_template_uses(self):
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "phim.py")
         if not os.path.exists(path): self.skipTest("khuôn nằm ở thư mục khác trên máy dựng")

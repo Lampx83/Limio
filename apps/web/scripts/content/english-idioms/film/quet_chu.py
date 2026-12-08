@@ -2,6 +2,7 @@
 
   python3 quet_chu.py                 # quét, in danh sách clip có chữ, ghi out/quet-chu.json; không đổi gì
   python3 quet_chu.py --mark          # đọc out/quet-chu.json (lần quét trước), xoá kết quả soát của các clip đó trong out/soat.json
+  python3 quet_chu.py --real [--mark] # chỉ soát phi thực tế (soat.unreal_in_clip, thầy 09/12/2026), lưu out/quet-that.json
 
 Chỉ chạy --mark khi dịch vụ idiom-film đã dừng (worker giữ soat.json trong bộ nhớ và ghi đè). Clip bị xoá kết quả soát sẽ được worker
 soát lại bằng bộ soát mới, thấy chữ thì đổi hạt giống và sinh lại như mọi lỗi khác. Không xoá tệp nào.
@@ -39,7 +40,8 @@ def mark(state, keys):
 
 
 def main(argv):
-    saved = os.path.join(OUT, "quet-chu.json")
+    real = "--real" in argv
+    saved = os.path.join(OUT, "quet-that.json" if real else "quet-chu.json")
     if "--mark" in argv:
         with open(saved, encoding="utf-8") as f: found = json.load(f)
         path = os.path.join(OUT, "soat.json")
@@ -48,7 +50,8 @@ def main(argv):
         os.replace(path + ".tmp", path)
         print("đã xoá kết quả soát của", len(found), "clip:", found, flush=True)
         return
-    found = scan(clips(), log=lambda *a: print(*a, flush=True))
+    check = (lambda path: [soat.REAL] if soat.unreal_in_clip(path) else []) if real else soat.clip_faults
+    found = scan(clips(), check=check, log=lambda *a: print(*a, flush=True))
     with open(saved, "w", encoding="utf-8") as f: json.dump(found, f, indent=1)
     print(len(found), "clip có lỗi hình:", found, flush=True)
 

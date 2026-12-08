@@ -28,7 +28,9 @@ RETRY_AFTER, RETRY_ROUNDS = 1800, 3                     # lỗi máy sinh: chờ
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
 TEXT_AT = (0.15, 0.3, 0.45, 0.6, 0.75, 0.92)            # tìm phụ đề ở các phần này của thời lượng clip, trên cả khung hình
 HANDS_AT = (0.05,) + TEXT_AT                             # đếm bàn tay từ gần đầu clip (khung đầu thường đúng, tay mọc thêm khi cử động)
+REAL_AT = (0.25, 0.55, 0.85)                             # soát phi thực tế ở ba lúc; cần hai lúc cùng báo mới tính (một lần nhìn nhầm thì bỏ qua)
 TEXT, LIMBS = "có chữ vẽ vào hình", "thừa tay (một người có hơn hai bàn tay)"
+REAL = "phi thực tế: đồ vật lơ lửng, hay tay dính vào tay áo, nhạc cụ, đồ vật"
 
 
 def _e(people, animals=0, digits=None):
@@ -72,6 +74,20 @@ ASK_HANDS = ("Look very carefully at the hands in this animation frame. Answer w
              'even clasped together (two clasped hands are two entries): {"owner": <which character it belongs to, short description>, '
              '"where": <where it is, e.g. on piano keys, on chest, at hip>}>], '
              '"people": <number of characters that have arms, humans and cartoon characters alike>}')
+
+
+# Thầy 09/12/2026: «Khá nhiều video phi thực tế, ví dụ practice make perfect thì Pizza lơ lửng trong không khí, cảnh đánh đàn thì tay và tay áo
+# ko đúng». Hỏi riêng hai lỗi đó; vật đang bị ném hay đang rơi thì không tính (quả bóng tung lên là đúng cảnh).
+ASK_REAL = ("Look very carefully at this animation frame for things that could not happen in real life. Answer with JSON only: "
+            '{"floating": <true if a solid object such as food, a plate, a pan, a cup, a book or furniture hangs in mid-air with nothing holding '
+            'or supporting it; an object clearly being thrown, tossed or falling does NOT count>, '
+            '"fused": <true if a hand melts or merges into a sleeve, a piano or other instrument, a table, an object or another hand, '
+            'or if a sleeve or arm passes through a solid object>, '
+            '"what": <one short sentence naming the problem, or "">}')
+
+
+def unreal(seen):
+    return seen.get("floating") is True or seen.get("fused") is True
 
 
 def extra_hands(seen):
@@ -248,10 +264,16 @@ def hands_in_clip(path, d=None):
     return any(extra_hands(look(_jpeg(path, round(d * f, 2)), ASK_HANDS)) for f in HANDS_AT)
 
 
+def unreal_in_clip(path, d=None):
+    """Clip phi thực tế: ít nhất hai trong REAL_AT cùng thấy vật lơ lửng hay tay dính vào tay áo, đồ vật."""
+    d = d or duration(path)
+    return sum(unreal(look(_jpeg(path, round(d * f, 2)), ASK_REAL)) for f in REAL_AT) >= 2
+
+
 def clip_faults(path):
-    """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay. Rỗng là đạt."""
+    """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay, phi thực tế. Rỗng là đạt."""
     d = duration(path)
-    return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip)) if check(path, d)]
+    return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip), (REAL, unreal_in_clip)) if check(path, d)]
 
 
 def listen(key):
@@ -293,6 +315,7 @@ def inspect(key, path):
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
         if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
+        if unreal(look(_jpeg(path), ASK_REAL)): problems.append(REAL)
         return problems
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
