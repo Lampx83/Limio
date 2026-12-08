@@ -245,16 +245,17 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                 </ol>
               </div>
               <div className="relative mx-auto w-full max-w-md pb-6">
-                <Image src="/brand/idioms/page-easier.jpg" alt="" width={720} height={888} className="w-[78%] rotate-[-4deg] rounded-sm shadow-2xl" />
+                {/* trang chữ kế bên khung phim: tranh mực mang dấu AR (thầy 08/12: khung phim là ảnh phim, tranh mực sang trang kế bên) */}
+                <Image src="/brand/idioms/page-easier-ar.jpg" alt="" width={720} height={888} className="w-[78%] rotate-[-4deg] rounded-sm shadow-2xl" />
                 {/* Khung điện thoại: hình cảnh phim đè đúng vị trí tranh */}
                 <div className="absolute right-0 top-[18%] w-[48%] rotate-[5deg] rounded-[1.9rem] bg-[#111] p-2 shadow-[0_30px_50px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15">
                   <div className="relative overflow-hidden rounded-[1.45rem] bg-black">
-                    {/* Màn hình = camera nhìn trang sách (phóng to phần tranh), phim chạy đè đúng khung tranh */}
-                    <div className="relative aspect-[9/16] overflow-hidden">
-                      <Image src="/brand/idioms/page-easier.jpg" alt="" width={720} height={888} className="absolute left-1/2 top-1/2 h-auto w-[205%] max-w-none -translate-x-1/2 -translate-y-[44%] blur-[0.6px] brightness-90" />
+                    {/* Màn hình = camera nhìn trang có tranh mực (cắt sát từ trang thật), phim chạy đè đúng chỗ tranh */}
+                    <div className="relative aspect-[540/959] overflow-hidden">
+                      <Image src="/brand/idioms/ar-camera-easier.jpg" alt="" fill sizes="220px" className="object-cover brightness-90" />
+                      <Image src="/brand/idioms/film-easier-2.webp" alt="" width={480} height={270} className="absolute left-[9.1%] top-[7.3%] h-auto w-[84%] rounded-[2px] shadow-lg ring-1 ring-white/60" />
+                      <span className="id-scan absolute left-[6.5%] top-[5.6%] h-[30%] w-[89%] rounded-md border-2 border-[#f1d584]" aria-hidden />
                     </div>
-                    <Image src="/brand/idioms/film-easier-2.webp" alt="" width={480} height={270} className="absolute left-[6%] top-[38%] h-auto w-[88%] rounded-[3px] shadow-lg ring-1 ring-white/60" />
-                    <span className="id-scan absolute left-[3%] top-[35.5%] h-[30%] w-[94%] rounded-md border-2 border-[#f1d584]" aria-hidden />
                     <span className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/25" aria-hidden />
                     <span className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[0.65rem] font-semibold text-white">
                       <Play className="h-3 w-3 fill-current" aria-hidden /> AR

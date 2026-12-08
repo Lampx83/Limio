@@ -96,7 +96,7 @@ def ship(state, out_dir, call=None, log=print):
             call("POST", f"/jobs/{job['id']}/uploaded", {"file": name, "worker": WORKER})
         call("POST", f"/jobs/{job['id']}/done", {"worker": WORKER, "result": {
             "number": number, "lessons": state.get("lessons", []), "films": state.get("films", 0), "sig": state.get("sig") or {},
-            "built": state.get("builtAt", 0), "name": name, "size": os.path.getsize(path), "sha256": digest}})
+            "built": state.get("builtAt", 0), "rebuild": bool(state.get("rebuild")), "name": name, "size": os.path.getsize(path), "sha256": digest}})
         info["done"] = True
         log("đã gửi sách bản", number, f"{os.path.getsize(path) / 1e6:.0f} MB")
         os.replace(path, os.path.join(out_dir, "da-gui.zip"))     # chỉ giữ tệp vừa gửi; đóng lại được từ thư mục lat bất cứ lúc nào

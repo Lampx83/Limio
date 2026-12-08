@@ -61,3 +61,16 @@ class UnpackTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RebuildTest(unittest.TestCase):
+    def test_ban_dung_lai_vi_doi_khuon_duoc_dang_du_phim_khong_doi(self):
+        same = {"built": 2, "lessons": [602, 603], "sig": {"602": "x"}}
+        plain = job(22, 3, [602, 603], {"602": "x"})
+        self.assertIsNone(fb.choose([plain], same))
+        self.assertIsNotNone(fb.choose([plain], same, force=True))
+        flagged = job(23, 4, [602, 603], {"602": "x"})
+        flagged["result"]["rebuild"] = True
+        self.assertIsNotNone(fb.choose([flagged], same))
+        self.assertIsNone(fb.choose([flagged], {**same, "built": 9}))   # không đăng bản cũ hơn bản đã đăng
+
