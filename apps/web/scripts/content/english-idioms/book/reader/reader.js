@@ -189,6 +189,28 @@
     node.addEventListener("click", shut);
     return node;
   };
+  const WIDE = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
+  const NARROW = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';
+  /** Nút toàn màn hình của khung phim: cả khung (nút, thanh tua) lên toàn màn hình; iPhone không cho thì dùng trình phát của máy. */
+  const widen = (video) => {
+    const node = el("button", { className: "wide" });
+    const dress = () => {
+      const on = !!document.fullscreenElement && document.fullscreenElement === node.parentNode;
+      node.innerHTML = on ? NARROW : WIDE;
+      node.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+      node.title = on ? "Exit full screen" : "Full screen";
+    };
+    dress();
+    document.addEventListener("fullscreenchange", dress);
+    node.addEventListener("click", () => {
+      const screen = node.parentNode;
+      if (document.fullscreenElement === screen) return void Promise.resolve(document.exitFullscreen()).catch(() => {});
+      if (screen.requestFullscreen) return void Promise.resolve(screen.requestFullscreen()).catch(() => video.webkitEnterFullscreen?.());
+      video.webkitEnterFullscreen?.();
+    });
+    if (!document.fullscreenEnabled && !video.webkitEnterFullscreen) node.hidden = true;
+    return node;
+  };
   /** Bức tranh sống dậy: phim chiếu đủ khung hình ngay tại chỗ bức tranh. Chạm vào hình để dừng hay chạy tiếp. */
   function makeScreen(id) {
     const video = el("video", { src: asset(`videos/${id}.mp4`), autoplay: true, playsInline: true });
@@ -196,7 +218,7 @@
     const tap = el("button", { className: "tap" });
     const seek = el("input", { className: "seek", type: "range", min: 0, max: 1000, value: 0 });
     seek.setAttribute("aria-label", "Move through the film");
-    const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm));
+    const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm), widen(video));
     const dress = (state) => {
       node.dataset.state = state;
       tap.innerHTML = `<span class="knob">${state === "ended" ? AGAIN : PLAY}</span>`;
@@ -231,6 +253,7 @@
     const { node, video, restore } = film;
     film = null;
     video.pause();
+    if (document.fullscreenElement === node) Promise.resolve(document.exitFullscreen()).catch(() => {});
     node.remove();
     restore?.();
   }
@@ -656,6 +679,14 @@
     if (!$("sheet").hidden) {
       if (event.key === "Escape") closeSheet();
       return;
+    }
+    // phim đang toàn màn hình: cách là dừng/chạy, mũi tên tua 5 giây, không lật trang
+    if (film && document.fullscreenElement === film.node) {
+      const { video } = film;
+      if (event.key === " ") video.paused ? video.play()?.catch(() => {}) : video.pause();
+      else if (event.key === "ArrowRight" || event.key === "ArrowLeft") video.currentTime = Math.max(0, video.currentTime + (event.key === "ArrowRight" ? 5 : -5));
+      else return;
+      return void event.preventDefault();
     }
     // đang đứng trong khung phim thì phím mũi tên là để tua, không lật trang
     if (event.target.tagName === "TEXTAREA" || event.target.tagName === "INPUT") return void (event.key === "Escape" && event.target.blur());
