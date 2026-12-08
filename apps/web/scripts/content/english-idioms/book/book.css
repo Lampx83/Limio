@@ -481,6 +481,4 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .author .role { font-style: italic; color: var(--tomato); }
 .author .unit { font-weight: 700; font-size: 9.8pt; }
 .author .degree { font-size: 9.6pt; color: var(--soft); }
-.author .focus { font-size: 9.6pt; }
-.author .focus b { font-weight: 700; color: var(--teal); }
 .authors-page .headpiece.low { margin-top: auto; }

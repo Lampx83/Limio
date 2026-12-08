@@ -318,11 +318,6 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                   {a.role && <p className="mt-1 italic text-[#9d3a24]">{a.role}</p>}
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-800">{a.unit}</p>
                   {a.degree && <p className="mt-2 text-sm leading-relaxed text-slate-500">{a.degree}</p>}
-                  {a.focus && (
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      <span className="font-semibold text-[#0f5e57]">{c.research}:</span> {a.focus}
-                    </p>
-                  )}
                 </li>
               );
             })}

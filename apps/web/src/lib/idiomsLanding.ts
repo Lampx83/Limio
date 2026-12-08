@@ -151,7 +151,6 @@ export interface IdiomsCopy {
   /** Mục nhóm tác giả (thầy 08/12/2026); dữ liệu từng người ở idiomsAuthors.ts. */
   authorsTitle: string;
   authorsSub: string;
-  research: string;
   freeTitle: string;
   freeBody: string;
   paperTitle: string;
@@ -280,7 +279,6 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     ],
     authorsTitle: "Who wrote the books",
     authorsSub: "Four university lecturers in Hanoi who teach, build learning tools, and study how people learn.",
-    research: "Research",
     freeTitle: "Learn online for free",
     freeBody: "Every lesson, film, audio, quiz and flip book on Limio is free. Create an account and begin.",
     paperTitle: "Pay only for paper",
@@ -408,7 +406,6 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     ],
     authorsTitle: "Nhóm tác giả",
     authorsSub: "Bốn giảng viên đại học ở Hà Nội, cùng dạy học, làm công cụ học tập và nghiên cứu cách người học tiếp thu.",
-    research: "Hướng nghiên cứu",
     freeTitle: "Học trực tuyến miễn phí",
     freeBody: "Mọi bài học, phim, audio, bài kiểm tra và sách lật trên Limio đều miễn phí. Tạo tài khoản và bắt đầu.",
     paperTitle: "Chỉ trả tiền cho sách giấy",

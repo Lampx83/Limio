@@ -77,13 +77,13 @@ function imprintPage(volume: Volume): Page {
 
 /**
  * Trang đôi «About the authors» ngay sau mục lục (thầy 08/12/2026: đưa nhóm tác giả vào sách). Hai trang để mọi trang sau giữ nguyên
- * bên trái, bên phải. Mỗi người: tên, học vị, đơn vị, một dòng hướng nghiên cứu; chưa xác minh thì không ghi (src/lib/idiomsAuthors.ts).
+ * bên trái, bên phải. Mỗi người: tên, học vị, đơn vị; chưa xác minh thì không ghi (src/lib/idiomsAuthors.ts).
  */
 function authorsPages(volume: Volume): Page[] {
   const card = (a: IdiomsAuthorText) => `<article class="author">
       <div class="monogram" aria-hidden="true">${authorInitials(a.name)}</div>
       <div><h3>${a.title ? `${a.title} ` : ""}${esc(a.name)}</h3>${a.role ? `<p class="role">${esc(a.role)}</p>` : ""}
-        <p class="unit">${esc(a.unit)}</p>${a.degree ? `<p class="degree">${esc(a.degree)}</p>` : ""}${a.focus ? `<p class="focus"><b>Research:</b> ${esc(a.focus)}</p>` : ""}</div>
+        <p class="unit">${esc(a.unit)}</p>${a.degree ? `<p class="degree">${esc(a.degree)}</p>` : ""}</div>
     </article>`;
   const en = IDIOMS_AUTHORS.map((a) => a.en);
   return [
