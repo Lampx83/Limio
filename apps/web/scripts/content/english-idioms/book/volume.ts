@@ -23,13 +23,14 @@ export const COVER_CLOTHS = 5;
 /** Nền bìa: nằm ở src/lib/idiomsCover.ts để trang giới thiệu khoá dùng chung đúng bìa này. */
 export { coverWall } from "../../../../src/lib/idiomsCover";
 import { coverWall } from "../../../../src/lib/idiomsCover";
+import { IDIOMS_AUTHORS, IDIOMS_TEAM, authorInitials, type IdiomsAuthorText } from "../../../../src/lib/idiomsAuthors";
 
 /** Bìa: vải màu theo Book, nền icon mờ, nhãn giấy kem có tranh và tên, khung mã QR có nền ở chân bìa. */
 /**
  * Tác giả của bộ sách, ghi ở bìa, trang tên sách và trang bản quyền. Thầy dặn 07/12/2026, bổ sung đủ bốn người 08/12/2026:
  * sách tiếng Anh viết không dấu (ở đây), sách tiếng Việt viết có dấu (vietnamese-idioms/book/vi-book.ts).
  */
-export const AUTHORS = ["Pham Xuan Lam", "Nguyen Thi Huyen", "Pham Thao", "Nguyen Dinh Bau"];
+export const AUTHORS = IDIOMS_AUTHORS.map((a) => a.en.name);
 export const AUTHOR = `${AUTHORS.slice(0, -1).join(", ")} and ${AUTHORS.at(-1)}`;
 /** Những người góp sức cho cuốn sách, ghi ở trang bản quyền (thầy dặn 07/12/2026; sau này thêm 3–4 người nữa thì thêm vào đây). */
 export const THANKS = ["Nguyen Thi Huyen"];
@@ -74,10 +75,38 @@ function imprintPage(volume: Volume): Page {
   };
 }
 
+/**
+ * Trang đôi «About the authors» ngay sau mục lục (thầy 08/12/2026: đưa nhóm tác giả vào sách). Hai trang để mọi trang sau giữ nguyên
+ * bên trái, bên phải. Mỗi người: tên, học vị, đơn vị, một dòng hướng nghiên cứu; chưa xác minh thì không ghi (src/lib/idiomsAuthors.ts).
+ */
+function authorsPages(volume: Volume): Page[] {
+  const card = (a: IdiomsAuthorText) => `<article class="author">
+      <div class="monogram" aria-hidden="true">${authorInitials(a.name)}</div>
+      <div><h3>${a.title ? `${a.title} ` : ""}${esc(a.name)}</h3>${a.role ? `<p class="role">${esc(a.role)}</p>` : ""}
+        <p class="unit">${esc(a.unit)}</p>${a.degree ? `<p class="degree">${esc(a.degree)}</p>` : ""}${a.focus ? `<p class="focus"><b>Research:</b> ${esc(a.focus)}</p>` : ""}</div>
+    </article>`;
+  const en = IDIOMS_AUTHORS.map((a) => a.en);
+  return [
+    {
+      cls: "authors-page",
+      head: "English Idioms",
+      title: "About the authors",
+      body: `<h2>About the authors</h2>${fleuron("sprig")}<p class="team">${esc(IDIOMS_TEAM)}</p>
+        <p class="team-lead">${bookName(volume)} was written by four university lecturers in Hanoi who teach, build learning tools, and study how people learn.</p>
+        <div class="authors">${en.slice(0, 2).map(card).join("")}</div>`,
+    },
+    {
+      cls: "authors-page",
+      head: "English Idioms",
+      body: `<div class="authors more">${en.slice(2).map(card).join("")}</div>${headpiece("art-openbook.webp", "low")}`,
+    },
+  ];
+}
+
 function contentsPage(volume: Volume): Page {
   const entry = (label: string, mark = label, cls = "", tone = "") => `<li class="${cls}"${tone ? ` style="--teal:${tone}"` : ""}><span>${esc(label)}</span><i></i><b>${pageOf(mark)}</b></li>`;
   const entries = [
-    ...["Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well", "Your review plan"].map((t) => entry(t)),
+    ...["About the authors", "Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well", "Your review plan"].map((t) => entry(t)),
     ...volume.lessons.map((l) => entry(`Lesson ${l.number}: ${l.topic}`, `lesson-${l.number}`, "lesson", toneOf(l.number))),
     ...["Thirty pictures", ...(songOf(volume) ? ["Sing along"] : []), "Where to read more"].map((t, i) => entry(t, t, i === 0 ? "lesson" : "")),
   ];
@@ -286,6 +315,7 @@ function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
     titlePage(volume),
     imprintPage(volume),
     contentsPage(volume),
+    ...authorsPages(volume),
     indexPage(volume),
     guidePage(qr),
     whoPage(first),
