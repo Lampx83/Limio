@@ -68,6 +68,8 @@ const LINKS: Record<string, string> = {
   eiar: `${COURSE}/ar`,
   // Bài hát của Book (trang «Sing along»): mở thẳng video trong sách lật, không cần đăng nhập. Book 1: «Leo’s First Week».
   eis1: "/read/english-idioms/videos/song1.mp4",
+  // Bài hát từng Lesson (trang «Sing along» cuối mỗi Lesson, thầy 08/12/2026).
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`eis1l${n}`, `/read/english-idioms/videos/song1-l${n}.mp4`])),
 };
 
 export const BOOK_CODES = Object.keys(LINKS);

@@ -17,6 +17,7 @@ và ~/idiom-book/latest.json (số bản, bài nào có phim, dấu bản ráp t
 Dựng xong thì ship_book.py tự gửi bản đó sang 224 qua Vidgen; 224 tự tải và đăng (video/fetch_book.py). Tệp zip gửi đi nằm ở ~/idiom-book/gui/.
 Không xoá gì: mỗi bản một thư mục mới.
 """
+import glob
 import json
 import os
 import re
@@ -115,6 +116,16 @@ def build(lessons, number):
     if os.path.exists(song + ".mp4") and os.path.exists(song + ".jpg"):
         run("cp", song + ".mp4", os.path.join(films, "song1.mp4"))
         run("cp", song + ".jpg", os.path.join(assets, "phim-song1.jpg"))
+    # bài hát từng Lesson (trang «Sing along» cuối mỗi Lesson, thầy 08/12/2026): chỉ những bài đã soát đủ thành ngữ mới được chép vào
+    # ~/song/out/lessons/sach/ (book1-l<N>.mp4 bản nén 720p + .jpg); bài chưa có thì Lesson đó chưa có trang bài hát.
+    for n in range(1, 6):
+        lesson_song = os.path.join(HOME, "song", "out", "lessons", "sach", f"book1-l{n}")
+        if os.path.exists(lesson_song + ".mp4") and os.path.exists(lesson_song + ".jpg"):
+            run("cp", lesson_song + ".mp4", os.path.join(films, f"song1-l{n}.mp4"))
+            run("cp", lesson_song + ".jpg", os.path.join(assets, f"phim-song1-l{n}.jpg"))
+    # chân dung sống ở trang «Meet Rosie's family» (thầy 08/12/2026): clip cắt khớp ảnh vòm bằng live_faces.py vào ~/idiom-book/live
+    for live in sorted(glob.glob(os.path.join(HOME, "idiom-book", "live", "live-*.mp4"))):
+        run("cp", live, assets)
     # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test); container có thể đã tắt
     subprocess.run(["docker", "start", "limio-test-node"], capture_output=True)
     rel = os.path.relpath(assets, TEST)

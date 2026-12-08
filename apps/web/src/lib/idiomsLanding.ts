@@ -148,6 +148,10 @@ export interface IdiomsCopy {
   bookIntro: string;
   stepsTitle: string;
   steps: Array<{ t: string; d: string }>;
+  /** Mục nhóm tác giả (thầy 08/12/2026); dữ liệu từng người ở idiomsAuthors.ts. */
+  authorsTitle: string;
+  authorsSub: string;
+  research: string;
   freeTitle: string;
   freeBody: string;
   paperTitle: string;
@@ -274,6 +278,9 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       { t: "Watch and say", d: "Play the film, listen to the audio, and repeat it. Then chat with Rosie." },
       { t: "Check", d: "Take the quiz and write your own sentences. Review again after a few days." },
     ],
+    authorsTitle: "Who wrote the books",
+    authorsSub: "Four university lecturers in Hanoi who teach, build learning tools, and study how people learn.",
+    research: "Research",
     freeTitle: "Learn online for free",
     freeBody: "Every lesson, film, audio, quiz and flip book on Limio is free. Create an account and begin.",
     paperTitle: "Pay only for paper",
@@ -399,6 +406,9 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       { t: "Xem và nói", d: "Xem phim, nghe audio và đọc theo. Rồi trò chuyện với Rosie." },
       { t: "Kiểm tra", d: "Làm bài kiểm tra và tự viết câu. Ôn lại sau vài ngày." },
     ],
+    authorsTitle: "Nhóm tác giả",
+    authorsSub: "Bốn giảng viên đại học ở Hà Nội, cùng dạy học, làm công cụ học tập và nghiên cứu cách người học tiếp thu.",
+    research: "Hướng nghiên cứu",
     freeTitle: "Học trực tuyến miễn phí",
     freeBody: "Mọi bài học, phim, audio, bài kiểm tra và sách lật trên Limio đều miễn phí. Tạo tài khoản và bắt đầu.",
     paperTitle: "Chỉ trả tiền cho sách giấy",

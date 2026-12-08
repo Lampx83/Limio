@@ -7,6 +7,7 @@ import IdiomsFamily from "@/components/IdiomsFamily";
 import IdiomsShelf from "@/components/IdiomsShelf";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
+import { IDIOMS_AUTHORS, IDIOMS_TEAM, authorInitials } from "@/lib/idiomsAuthors";
 
 /**
  * Trang giới thiệu khoá English Idioms (/english-idioms). Làm như một cuốn sách tranh: tiêu đề chữ có chân (serif), khung vòm của sách,
@@ -291,6 +292,42 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             </li>
           ))}
         </Reveal>
+      </section>
+
+      {/* ── Nhóm tác giả (thầy 08/12/2026): tên nhóm giữ đúng chữ thầy chốt; huy hiệu chữ lồng thay ảnh vì chưa có ảnh được duyệt ── */}
+      <section className="border-t border-[#e7dcc0] bg-[#fbf7ec]">
+        <div className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-24">
+          <Title>{c.authorsTitle}</Title>
+          <p className="mt-3 text-xl italic text-[#a8803a]" style={{ fontFamily: SERIF }}>{IDIOMS_TEAM}</p>
+          <p className="mt-3 max-w-2xl text-lg text-slate-600">{c.authorsSub}</p>
+          <Reveal as="ul" step={90} className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {IDIOMS_AUTHORS.map((author) => {
+              const a = author[lang];
+              return (
+                <li key={a.name} className="id-r flex flex-col">
+                  <div
+                    aria-hidden
+                    className="flex h-20 w-[4.25rem] items-center justify-center rounded-t-full rounded-b-md bg-[#0f5e57] text-xl text-[#f1d584] shadow-[0_0_0_3px_#fbf7ec,0_0_0_4px_#b0853a]"
+                    style={{ fontFamily: SERIF }}
+                  >
+                    {authorInitials(a.name)}
+                  </div>
+                  <h3 className="mt-5 text-2xl font-semibold leading-tight text-slate-900" style={{ fontFamily: SERIF }}>
+                    {a.title ? `${a.title} ` : ""}{a.name}
+                  </h3>
+                  {a.role && <p className="mt-1 italic text-[#9d3a24]">{a.role}</p>}
+                  <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-800">{a.unit}</p>
+                  {a.degree && <p className="mt-2 text-sm leading-relaxed text-slate-500">{a.degree}</p>}
+                  {a.focus && (
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      <span className="font-semibold text-[#0f5e57]">{c.research}:</span> {a.focus}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </Reveal>
+        </div>
       </section>
 
       {/* ── Lời mời cuối: Rosie giới thiệu, miễn phí online, chỉ trả tiền sách giấy (thầy 09/12/2026: «design thêm, đẹp và tinh tế,

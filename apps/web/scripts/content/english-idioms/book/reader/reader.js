@@ -309,6 +309,67 @@
     voice.play()?.catch(() => {});
   }
 
+  /**
+   * Chân dung sống (thầy 08/12/2026: «di chuột vào mặt nhân vật thì cho nó chuyển động… không di chuột thì nhân vật cũng tự chuyển
+   * động rồi lại quay lại trạng thái ban đầu»). Clip live-<id>.mp4 cắt khớp ảnh vòm in trên trang và chạy xuôi rồi ngược, nên khung
+   * cuối trùng ảnh: hiện clip lên thay ảnh, cho chạy, hết lượt thì ẩn đi là nhân vật về đúng dáng cũ. Rê chuột vào: chạy lặp đến khi
+   * rời chuột thì chạy nốt lượt đang dở. Để yên: thỉnh thoảng một người trên trang đang mở tự cử động một lượt.
+   */
+  function liveFace(spot) {
+    const video = el("video", { className: "live", muted: true, playsInline: true, preload: "none", disablePictureInPicture: true });
+    video.setAttribute("aria-hidden", "true");
+    video.setAttribute("muted", "");
+    Object.assign(video.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
+    const load = () => { if (!video.src) { video.preload = "auto"; video.src = asset(`videos/live-${spot.id}.mp4`); } };
+    const stop = () => { video.classList.remove("on"); video.loop = false; };
+    video.addEventListener("ended", () => { stop(); video.currentTime = 0; });
+    video.addEventListener("error", () => video.remove());
+    video.wake = (again) => {
+      if (video.classList.contains("on") && !again) return;
+      load();
+      video.loop = again;
+      video.play()?.then(() => video.classList.add("on")).catch(stop);
+    };
+    video.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse" && !turn) video.wake(true); });
+    video.addEventListener("pointerleave", () => { video.loop = false; });
+    // tải sẵn khi trang hiện ra để lúc rê chuột vào nhân vật cử động ngay
+    setTimeout(load, 600);
+    return video;
+  }
+  /**
+   * Tranh ở trang mở đầu Lesson: rê chuột vào thì tranh trôi chậm vào gần (kiểu máy quay lia trên ảnh), rời chuột thì lùi về.
+   * Lớp phủ là chính ảnh trang, cắt đúng khung vòm, nên lúc đứng yên không thấy gì khác trang in.
+   */
+  function drift(n, spot) {
+    const frame = el("div", { className: "drift" });
+    frame.setAttribute("aria-hidden", "true");
+    Object.assign(frame.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
+    const pic = el("div");
+    Object.assign(pic.style, {
+      width: `${100 / spot.w}%`, height: `${100 / spot.h}%`, left: `${(-spot.x / spot.w) * 100}%`, top: `${(-spot.y / spot.h) * 100}%`,
+      backgroundImage: `url("${src(n)}")`, transformOrigin: `${(spot.x + spot.w / 2) * 100}% ${(spot.y + spot.h / 2) * 100}%`,
+    });
+    frame.append(pic);
+    frame.wake = () => {
+      frame.classList.add("on");
+      clearTimeout(frame.rest);
+      frame.rest = setTimeout(() => frame.classList.remove("on"), 4200);
+    };
+    frame.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse" && !turn) { clearTimeout(frame.rest); frame.classList.add("on"); } });
+    frame.addEventListener("pointerleave", () => frame.classList.remove("on"));
+    return frame;
+  }
+  // nhân vật tự cử động: mỗi 6–12 giây một người (không ai đang cử động thì mới gọi người mới)
+  (function idle() {
+    setTimeout(() => {
+      const faces = [...document.querySelectorAll(".side:not([hidden]) :is(video.live, .drift)")];
+      if (!turn && !still.matches && !document.hidden && faces.length && !faces.some((v) => v.classList.contains("on"))) {
+        faces[Math.floor(Math.random() * faces.length)].wake(false);
+      }
+      idle();
+    }, 6000 + Math.random() * 6000);
+  })();
+
   /** Ô vuông thay mã QR và đường dẫn nguồn đã vẽ sẵn trên ảnh trang: chỉ đặt vùng bấm. Khung phim thì thêm nút. */
   function hotspots(side, n) {
     for (const spot of BOOK.pages[n - 1].hot) {
@@ -337,6 +398,8 @@
       const ask = rosie(sides[side], spot.key, area, spot);
       if (ask) sides[side].append(ask);
     }
+    for (const spot of BOOK.pages[n - 1].live ?? []) sides[side].append(liveFace(spot));
+    for (const spot of BOOK.pages[n - 1].drift ?? []) sides[side].append(drift(n, spot));
     if (gradableOn(n).length) {
       const check = pill("Check my answers", "check-answers", () => checkPage(n, sides[side]));
       sides[side].append(check);
@@ -535,6 +598,12 @@
       if (back !== null) Object.assign(faceBack.style, { backgroundImage: `url("${src(back)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-(pageW - (i + 1) * width)}px 0` });
       faceFront.append(inkLayer(front, i * width));
       if (back !== null) faceBack.append(inkLayer(back, pageW - (i + 1) * width));
+      // bóng gáy theo tờ giấy (thầy 08/12: «có ngay cả khi đang lật… nhạt dần rồi đậm dần»): trang nằm phẳng thì đậm như trang tĩnh,
+      // dựng đứng thì tan hết, nên lúc tờ hạ xuống bóng đã có sẵn, không bật ra đột ngột
+      if (i * width < pageW * 0.16) {
+        faceFront.append(el("div", { className: "gutter", style: `left:${-i * width}px;width:${pageW}px` }));
+        if (back !== null) faceBack.append(el("div", { className: "gutter", style: `left:${-(pageW - (i + 1) * width)}px;width:${pageW}px` }));
+      }
       strip.append(faceFront, faceBack);
       parent.append(strip);
       parent = strip;
@@ -554,6 +623,8 @@
     const angles = core.angles(t, turn.strips.length, bend);
     const shade = (angle) => 0.42 * Math.pow(Math.sin((angle * Math.PI) / 180), 1.5);
     let previous = 0, edge = 0;
+    // theo tiến độ cả tờ chứ không theo dải sát gáy (dải đó dựng lên, hạ xuống rất nhanh nên bóng chớp tắt)
+    leafEl.style.setProperty("--s", Math.abs(Math.cos(Math.PI * t)).toFixed(3));
     turn.strips.forEach((strip, i) => {
       const angle = angles[i];
       strip.style.transform = `rotateY(${-(angle - previous)}deg)`;
