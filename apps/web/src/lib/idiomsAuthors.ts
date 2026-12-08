@@ -20,7 +20,8 @@ export type IdiomsAuthorText = {
 };
 
 /**
- * `photo`: avatar vẽ theo phong cách nhà Rosie từ ảnh thật (thầy 08/12/2026), tệp `author-<photo>.jpg` trong thư mục assets của sách.
+ * `photo`: chân dung vẽ màu nước từ ảnh thật (thầy 08/12/2026 bỏ bản 3D nhà Rosie, «dùng phong cách vẽ màu nước»; duyệt Lâm, Thảo, Huyền),
+ * tệp `author-<photo>.jpg` trong thư mục assets của sách (trên 232: ~/limio-test/in/assets30). Thầy Báu chưa có ảnh thật nên chưa có chân dung.
  * Chưa có ảnh đã duyệt thì để trống: trang sách hiện chữ viết tắt như cũ.
  */
 export type IdiomsAuthor = { source?: string; photo?: string; en: IdiomsAuthorText; vi: IdiomsAuthorText };
@@ -28,6 +29,7 @@ export type IdiomsAuthor = { source?: string; photo?: string; en: IdiomsAuthorTe
 export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
   {
     source: "https://fit.neu.edu.vn/en/lecturer/phd-pham-xuan-lam",
+    photo: "lam",
     en: {
       title: "Dr.",
       name: "Pham Xuan Lam",
@@ -43,6 +45,7 @@ export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
   },
   {
     source: "https://fed.hust.edu.vn/vi/bo-mon/nhom-chuyen-mon-cong-nghe-giao-duc/ts-nguyen-thi-huyen-293950.html",
+    photo: "huyen",
     en: {
       title: "Dr.",
       name: "Nguyen Thi Huyen",
@@ -58,6 +61,7 @@ export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
   },
   {
     source: "https://fit.neu.edu.vn/en/lecturer/pham-thao-1",
+    photo: "thao",
     en: {
       title: "Dr.",
       name: "Pham Thao",
