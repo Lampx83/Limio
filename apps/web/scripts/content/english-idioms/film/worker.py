@@ -73,6 +73,11 @@ FAMILY_MOVE = {
     "marmalade": "lifts the chin proudly and looks down the nose like a little king, gives one slow cat blink, the ears twitch, "
                  "the tail swishes once and curls back around the paws",
 }
+# Bản c3: clip c2 của Rosie bị máy quay lùi từ cận mặt ra toàn thân (nhún chân làm máy «đi theo»): giữ nét diễn, bỏ nhún, khoá khung hình.
+FAMILY_MOVE_C3 = {
+    "rosie": "tilts the head to one side with a puzzled look, eyes wide and curious, then suddenly understands and breaks into a big bright grin, "
+             "the curls bouncing as she nods happily; she stays in exactly the same place and the same size in the frame, the camera does not zoom or move",
+}
 HOLD_MAX = 900                    # giây một việc được đứng chờ máy sinh đổi chế độ khi đang giữ lượt GPU; quá thì trả lượt cho người khác
 # Thầy 07/12/2026: «Chuyển hết sang FIT1»: IMAGES_VIA=vidgen thì khung phim bài (bai…-den/F/T/P) không chạy trên 232 nữa mà gửi
 # POST /images khổ "hd" kèm ảnh mẫu, vào hàng ảnh của Vidgen (máy FIT1, Vidgen tự gom theo mô hình); 232 chỉ chạy clip LTX và soát.
@@ -288,7 +293,7 @@ def body_for(key, shots):
                    if who == "marmalade" else
                    "slowly turns the head to look to one side, then to the other side, then back to the camera with a warm smile, blinks naturally and breathes softly")
         else:
-            act = FAMILY_MOVE[who]
+            act = FAMILY_MOVE_C3.get(who, FAMILY_MOVE[who]) if version == "c3" else FAMILY_MOVE[who]
         pose = "sits in the same spot facing the camera" if who == "marmalade" else "stays standing in the same spot facing the camera"
         still = "" if who in ("marmalade", "alfie") else ", the arms stay relaxed at the sides"
         move = f"{subject.capitalize()} {pose} and gently comes alive: {act}{still}"
