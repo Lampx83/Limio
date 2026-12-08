@@ -53,9 +53,24 @@ def pair_id(a, b):
     return st[k]
 
 
-def refs_for(who):
-    """Mã ảnh mẫu cho danh sách nhân vật: tối đa 3; người thứ 3 và 4 ghép chung một ảnh."""
+def frame_id(key):
+    """Khung đã đạt đưa lên thư viện làm ảnh mẫu (JPEG nhỏ cho khỏi đứt mạng)."""
+    k = "lib-" + key
+    if not st.get(k):
+        out = os.path.join(OUT, "nhan-vat", f"khung-{key}.jpg")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path_of(key), "-vf", "scale=1280:-2", "-q:v", "3", out], check=True)
+        st[k] = put_image(out, f"Vietnamese Idioms · khung {key}"); save(); print("tải khung mẫu", key, flush=True)
+    return st[k]
+
+
+def refs_for(who, key=None):
+    """Mã ảnh mẫu: tối đa 3. Cảnh 4 người: nếu cảnh kia của cặp cảnh 1–2 (cùng dàn) đã đạt thì lấy khung đó làm ảnh mẫu đầu
+    (đủ 4 người đúng trang phục) cộng chân dung hai người làm chính (08/12: ghép cặp chân dung vẫn mất cô Thảo, ông mặc áo cô).
+    Không có thì người thứ 3 và 4 ghép chung một ảnh."""
     if len(who) <= 3: return [portrait_id(w) for w in who]
+    other = key and key[4:] in ("k1", "k2") and key[:4] + ("k2" if key.endswith("k1") else "k1")
+    if other and st.get(other, {}).get("file") and os.path.exists(path_of(other)):
+        return [frame_id(other), portrait_id(who[0]), portrait_id(who[1])]
     return [portrait_id(who[0]), portrait_id(who[1]), pair_id(who[2], who[3])]
 
 
@@ -64,7 +79,7 @@ def submit(key):
     if key.startswith("cast-"):                       # chân dung dọc Full HD, không ảnh mẫu
         req = {"prompt": b["prompt"], "ratio": "hd-dọc", "quality": QUALITY, "negative_prompt": b["negative_prompt"], "count": 1}
     else:
-        refs = refs_for([d[3:] for d in needs(key) if d.startswith("nv_")])
+        refs = refs_for([d[3:] for d in needs(key) if d.startswith("nv_")], key)
         q = quality_for(key)
         req = {"prompt": b["prompt"], "ratio": "hd", "reference": refs, "quality": q, "negative_prompt": neg_for(key), "count": 1}
     if req["quality"] == "fast": req.pop("negative_prompt")   # Vidgen: «fast» bỏ qua đề âm và từ chối nếu gửi; lỗi tay chân, chữ do vi_soat bắt
