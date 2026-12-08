@@ -29,6 +29,8 @@ CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video
 TEXT_AT = (0.15, 0.3, 0.45, 0.6, 0.75, 0.92)            # tìm phụ đề ở các phần này của thời lượng clip, trên cả khung hình
 HANDS_AT = (0.05,) + TEXT_AT                             # đếm bàn tay từ gần đầu clip (khung đầu thường đúng, tay mọc thêm khi cử động)
 REAL_AT = (0.25, 0.55, 0.85)                             # soát phi thực tế ở ba lúc; cần hai lúc cùng báo mới tính (một lần nhìn nhầm thì bỏ qua)
+# Chỉ dùng để quét cho người xem (quet_chu.py --real), KHÔNG cho worker tự sinh lại: quét Book 1 ngày 09/12/2026 báo 35/120 clip, xem tay
+# thì phần lớn báo nhầm (bát khoai đặt trên ghế, cốc nước trên bàn, mũ trên đầu, trái tim vẽ cố ý trong «love at first sight»).
 TEXT, LIMBS = "có chữ vẽ vào hình", "thừa tay (một người có hơn hai bàn tay)"
 REAL = "phi thực tế: đồ vật lơ lửng, hay tay dính vào tay áo, nhạc cụ, đồ vật"
 
@@ -271,9 +273,9 @@ def unreal_in_clip(path, d=None):
 
 
 def clip_faults(path):
-    """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay, phi thực tế. Rỗng là đạt."""
+    """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay. Rỗng là đạt. Phi thực tế (unreal_in_clip) KHÔNG nằm ở đây: xem REAL_AT."""
     d = duration(path)
-    return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip), (REAL, unreal_in_clip)) if check(path, d)]
+    return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip)) if check(path, d)]
 
 
 def listen(key):
@@ -315,7 +317,6 @@ def inspect(key, path):
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
         if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
-        if unreal(look(_jpeg(path), ASK_REAL)): problems.append(REAL)
         return problems
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
