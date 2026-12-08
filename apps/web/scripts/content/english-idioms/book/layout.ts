@@ -435,6 +435,36 @@ export function reviewPage(book: Book): Page {
   };
 }
 
+/**
+ * «Speak with Rosie» (thầy 08/12/2026: Speaking như Viết nhưng tập trung nói và giao tiếp; sách giấy quét mã để vào). Bản in: mã
+ * QR `ei<bài>t` mở phòng nói /talk/english-idioms/<số bài>; sách lật: bấm khối mã là mở phòng. Đứng ngay sau trang «Say it, write it».
+ */
+export function talkPages(book: Book, qr: Qr): Page[] {
+  const { lesson } = book;
+  // hai trang (một cặp) để tranh thành ngữ của các bài sau vẫn nằm bên trái
+  return [
+    {
+      cls: "dense talk-page",
+      head: lessonName(book),
+      title: "Speak with Rosie",
+      marks: ["Speak with Rosie"],
+      body: `${headpiece("art-lantern.webp", "low")}<h2>Speak with Rosie</h2>${fleuron("sprig")}
+        <p class="lede">Rosie is your speaking coach. She chats with you about <em>${esc(book.topic.toLowerCase())}</em>, you answer out loud, and after each answer she gives you one tip.</p>
+        <p class="bank">${lesson.idioms.map((i) => `<span>${i.name}</span>`).join("")}</p>
+        <ol class="steps"><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the code</span></strong> and press the microphone.</li><li><strong>Answer Rosie out loud,</strong> in a whole sentence or two.</li><li><strong>Use all six idioms.</strong> Each one lights up when you say it the right way.</li></ol>
+        ${qrBlock(qr, linkOf(book, "t"), "Speak with Rosie", "Talk out loud and use all six idioms.", "", "foot")}`,
+    },
+    {
+      cls: "dense talk-page talk-log",
+      head: lessonName(book),
+      body: `<h3>My speaking log</h3><p class="lede">Tick each idiom when you have said it to Rosie, then write the best sentence you said with it.</p>
+        <ol class="talk-log-list">${lesson.idioms.map((i, n) => `<li><p><span class="tick" aria-hidden="true"></span><strong>${esc(i.name)}</strong></p>${ruled(1, keyOf(book, `k${n + 1}`))}</li>`).join("")}</ol>
+        ${box("Make it stick", "<p>Find a quiet spot and talk for five minutes. When Rosie shows a better way to say something, say it again out loud, the new way.</p>", "warm")}
+        ${headpiece("art-taildog.webp", "end-piece")}`,
+    },
+  ];
+}
+
 export function situationsPage(book: Book): Page {
   const { lesson, quiz } = book;
   return {

@@ -46,6 +46,8 @@ const PRIVATE_PREFIXES = [
   "/decks",
   // Trang điểm danh QR của sinh viên, chỉ mở bằng mã đang chiếu.
   "/diem-danh",
+  // Phòng nói với Rosie của sách thành ngữ (mở từ mã QR trên sách), cần đăng nhập.
+  "/talk",
 ];
 
 /**

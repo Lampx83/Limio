@@ -204,6 +204,18 @@ export async function transcribePreviewVoice(
   return transcribeSpokenAnswer(args, deps, db);
 }
 
+/**
+ * Chuyển chữ một lượt nói không gắn với đề (phòng nói với Rosie của sách thành ngữ): cùng thứ tự kiểm ví, trừ ví theo thời
+ * lượng và kiểm tiếng nói như các đường trên. Không lưu gì, không ghi sự kiện (tầng gọi ghi `speaking.turn.checked`).
+ */
+export async function transcribeLearnerSpeech(
+  args: { userId: string; language: string | null; audio: AudioPayload },
+  deps: SttDeps,
+  db: PrismaClient = prisma,
+): Promise<PracticeVoiceResult> {
+  return transcribeSpokenAnswer(args, deps, db);
+}
+
 async function transcribeSpokenAnswer(
   args: { userId: string; language: string | null; audio: AudioPayload; allowShort?: boolean },
   deps: SttDeps,

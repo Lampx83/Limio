@@ -40,6 +40,8 @@ export const LearningEventType = {
   // Câu người học tự đặt với thẻ từ: máy sửa (FlashcardSentenceCheckedPayload, không mang chữ) rồi vẽ (FlashcardSentenceDrawnPayload).
   FlashcardSentenceChecked: "flashcard.sentence.checked",
   FlashcardSentenceDrawn: "flashcard.sentence.drawn",
+  // Nói chuyện với Rosie (phòng nói của sách thành ngữ): một lượt người học nói, máy chuyển chữ rồi Rosie đáp và chỉnh (không mang chữ).
+  SpeakingTurnChecked: "speaking.turn.checked",
   // Nhà 3D của Rosie: nửa số thành ngữ của mỗi bài được treo trong phòng (PalaceItemsAssignedPayload), người học tự
   // đánh giá nhớ hay quên từng bức (PalaceItemRecalledPayload).
   PalaceItemsAssigned: "palace.items.assigned",
@@ -690,6 +692,28 @@ export interface FlashcardSentenceCheckedPayload {
   contentItemId: string;
   itemId: string;
   usesTerm: boolean;
+  changed: boolean;
+  level: "task" | "process" | "self_regulation";
+  levels: ("task" | "process" | "self_regulation")[];
+  elaboration: "kr" | "kcr" | "km" | "kh" | "elaborated";
+  sourceKind: "llm";
+  promptVersion: string;
+  feedbackLanguage: "en" | "vi";
+  model: string;
+  tokensIn: number;
+  tokensOut: number;
+}
+
+export interface SpeakingTurnCheckedPayload {
+  courseId: string;
+  /** Bài (Lesson) của sách mà phòng nói thuộc về, vd. "english-idioms/1". */
+  room: string;
+  turnIndex: number;
+  /** Thẻ của các thành ngữ trong phòng; `usedItemIds` là những thẻ người học dùng đúng nghĩa ở lượt này. */
+  itemIds: string[];
+  usedItemIds: string[];
+  words: number;
+  durationSec: number;
   changed: boolean;
   level: "task" | "process" | "self_regulation";
   levels: ("task" | "process" | "self_regulation")[];

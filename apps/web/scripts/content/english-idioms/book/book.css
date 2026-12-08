@@ -482,3 +482,10 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .author .unit { font-weight: 700; font-size: 9.8pt; }
 .author .degree { font-size: 9.6pt; color: var(--soft); }
 .authors-page .headpiece.low { margin-top: auto; }
+
+/* «Speak with Rosie» (thầy 08/12/2026): trang mời vào phòng nói và sổ ghi các thành ngữ đã nói */
+.talk-page .bank { margin: 3mm 0 4mm; }
+.talk-log-list { list-style: none; padding: 0; margin: 3mm 0 5mm; }
+.talk-log-list li { margin: 0 0 3.2mm; }
+.talk-log-list li p { display: flex; align-items: center; gap: 2.4mm; margin: 0 0 1mm; }
+.talk-log-list .tick { width: 4.2mm; height: 4.2mm; border: .35mm solid var(--teal, #0d4f49); border-radius: 1mm; flex: none; }
