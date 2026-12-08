@@ -157,7 +157,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     demo: {
       pictureCap: "A real page from Book 1",
       filmCap: "Farmer Joe and the pumpkin, 35 seconds",
-      scenes: "Four scenes, one idiom",
+      scenes: "More films in Book 1",
       listen: "Listen",
       sayIt: "Now say it out loud",
       chat: [
@@ -249,7 +249,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     demo: {
       pictureCap: "Một trang thật trong Book 1",
       filmCap: "Bác nông dân Joe và quả bí ngô, 35 giây",
-      scenes: "Bốn cảnh, một thành ngữ",
+      scenes: "Thêm phim trong Book 1",
       listen: "Nghe",
       sayIt: "Giờ bạn nói to lên",
       chat: [

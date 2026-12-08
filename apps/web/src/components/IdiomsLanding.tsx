@@ -21,6 +21,9 @@ const DEMO_IDIOM = "easier said than done";
 const DEMO_LINE = "Farmer Joe, lifting that pumpkin is easier said than done!";
 const QUIZ_OPTIONS = ["a piece of cake", "easier said than done", "sleep on it"];
 
+/** Phim của Book 1 ở dải dưới phim mẫu (ảnh film-more-1…4.webp lấy từ ảnh chờ của sách lật: bai602b, bai603d, bai603c, bai604f). */
+const MORE_FILMS = ["hit the nail on the head", "long time no see", "break someone’s heart", "make up one’s mind"];
+
 export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; children?: React.ReactNode }) {
   const c = IDIOMS_COPY[lang];
   const other: IdiomsLang = lang === "en" ? "vi" : "en";
@@ -185,7 +188,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               <video
                 className="aspect-video h-auto w-full"
                 src="/brand/idioms/film-easier.mp4"
-                poster="/brand/idioms/film-easier-poster.jpg"
+                poster="/brand/idioms/film-easier-poster-kitchen.jpg"
                 controls
                 playsInline
                 preload="none"
@@ -194,14 +197,15 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             </div>
             <p className="mt-3 text-sm text-slate-500">{c.demo.filmCap}</p>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#a8803a]">{c.demo.scenes}</p>
-            <ol className="mt-2 grid grid-cols-4 gap-2">
-              {[1, 2, 3, 4].map((n) => (
-                <li key={n} className="relative overflow-hidden rounded-lg ring-1 ring-[#d9c58f]">
-                  <Image src={`/brand/idioms/film-easier-${n}.webp`} alt="" width={480} height={270} className="aspect-video h-auto w-full object-cover" />
-                  <span className="absolute left-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#0f4a45]/85 text-[0.65rem] font-bold text-white">{n}</span>
+            {/* Bốn phim khác của Book 1, mỗi phim một nhóm nhân vật (thầy 09/12: ông nông dân và bí ngô đã lặp nhiều, nên nhiều nhân vật hơn) */}
+            <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {MORE_FILMS.map((idiom, n) => (
+                <li key={idiom} className="group/film relative overflow-hidden rounded-lg ring-1 ring-[#d9c58f]">
+                  <Image src={`/brand/idioms/film-more-${n + 1}.webp`} alt="" width={640} height={360} className="aspect-video h-auto w-full object-cover transition-transform duration-500 motion-safe:group-hover/film:scale-105" />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1 pt-4 text-[0.7rem] italic leading-tight text-white" style={{ fontFamily: SERIF }}>{idiom}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </DemoCard>
 
           {/* 3. Audio */}
@@ -392,7 +396,7 @@ function StepVisual({ i }: { i: number }) {
   if (i === 1)
     return (
       <>
-        <Image src="/brand/idioms/film-easier-poster.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+        <Image src="/brand/idioms/film-card.webp" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         <span className="absolute inset-0 bg-black/10" aria-hidden />
         <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#0f5e57] shadow-xl" aria-hidden>
           <Play className="ml-0.5 h-6 w-6" />
