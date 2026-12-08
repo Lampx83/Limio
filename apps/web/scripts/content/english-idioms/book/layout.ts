@@ -350,7 +350,7 @@ export function guessPage(book: Book, qr: Qr): Page {
       <div class="match">${rows}</div>
       <p class="small">${lesson.guess.after}</p>
       <h3>After this lesson you can</h3><ul class="goals">${lesson.objectives.items.map((s) => `<li>${s.replace(/(six idioms):[\s\S]*$/, "$1.")}</li>`).join("")}</ul>
-      ${book.films ? qrBlock(qr, linkOf(book), "Watch the intro film", "Six pictures, six phrases, no answers yet.", `data-video="intro${codeOf(book)}"`, "foot") : qrBlock(qr, linkOf(book), "Open this lesson online", "Listen to all six and practise them.", "", "foot")}`,
+      ${book.films ? qrBlock(qr, linkOf(book), "Watch the intro film", "Six pictures, six phrases, no answers yet.", `data-video="intro${codeOf(book)}"`, "foot") : qrBlock(qr, linkOf(book), "Open this lesson online", "Listen to all six and practice them.", "", "foot")}`,
   };
 }
 
@@ -377,7 +377,7 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
         <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p>${view360(idiom.name, qr)}</div>`;
   // chưa có phim: tranh của cụm đứng trong khung, mã QR đưa tới đúng mục để nghe và luyện
   const pictured = `<figure class="still mid"><img src="${pictureOf(book, n + 1)}" alt="">${CORNERS}<figcaption>Picture it</figcaption>${seal}</figure>
-        <div class="motto">${fleuron(motif)}<div class="film-qr online-ok">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Hear it and practise", "Listen, repeat, then try it online.", "")}</div>${view360(idiom.name, qr)}</div>`;
+        <div class="motto">${fleuron(motif)}<div class="film-qr online-ok">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Hear it and practice", "Listen, repeat, then try it online.", "")}</div>${view360(idiom.name, qr)}</div>`;
   const head = idiom.name;
   const pages: Page[] = [
     {

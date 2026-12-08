@@ -404,7 +404,7 @@
       const check = pill("Check my answers", "check-answers", () => checkPage(n, sides[side]));
       sides[side].append(check);
     }
-    if (BOOK.review === n && mistakes().length) sides[side].append(pill(`Practise my mistakes (${mistakes().length})`, "practise-missed", () => openQuiz("mistakes")));
+    if (BOOK.review === n && mistakes().length) sides[side].append(pill(`Practice my mistakes (${mistakes().length})`, "practise-missed", () => openQuiz("mistakes")));
   }
 
   /* ───── Rosie: đọc câu tự viết ở ô «Your own sentence», nhắc khi chưa biết viết ─────
@@ -570,8 +570,8 @@
     const card = el("div", { className: "card" },
       el("h3", { textContent: wrong.length ? "Have another look" : "All correct" }),
       el("p", { className: "score", textContent: `${done.length - wrong.length} / ${done.length}` }));
-    if (wrong.length) card.append(list, el("p", { className: "note", textContent: "The ones you missed are kept. Practise them again at the end of the book, or now." }));
-    if (mistakes().length) card.append(el("div", { className: "actions" }, pill(`Practise my mistakes (${mistakes().length})`, "tool primary", () => openQuiz("mistakes"))));
+    if (wrong.length) card.append(list, el("p", { className: "note", textContent: "The ones you missed are kept. Practice them again at the end of the book, or now." }));
+    if (mistakes().length) card.append(el("div", { className: "actions" }, pill(`Practice my mistakes (${mistakes().length})`, "tool primary", () => openQuiz("mistakes"))));
     openSheet("Your answers", card);
   }
 
@@ -938,7 +938,7 @@
       item.append(link);
     }
     if (gradableOn(n).length) article.append(pill("Check my answers", "go", () => checkPage(n, article)));
-    if (BOOK.review === n && mistakes().length) article.append(pill(`Practise my mistakes (${mistakes().length})`, "go", () => openQuiz("mistakes")));
+    if (BOOK.review === n && mistakes().length) article.append(pill(`Practice my mistakes (${mistakes().length})`, "go", () => openQuiz("mistakes")));
     const match = article.querySelector(".match");
     if (match) {
       const start = action("Match them on screen");
@@ -1069,7 +1069,7 @@
         const left = mistakes().length;
         const actions = el("div", { className: "actions" });
         if (!again || left) actions.append(retry);
-        if (!again && left) actions.append(pill(`Practise my mistakes (${left})`, "tool", () => openQuiz("mistakes")));
+        if (!again && left) actions.append(pill(`Practice my mistakes (${left})`, "tool", () => openQuiz("mistakes")));
         const card = el("div", { className: "card" },
           el("h3", { textContent: score === steps.length ? "All correct" : "Your score" }),
           el("p", { className: "score", textContent: `${score} / ${steps.length}` }),
@@ -1201,7 +1201,7 @@
       new ResizeObserver(draw).observe(board);
       return card;
     }
-    if (!steps.length) return openSheet(heading, el("div", { className: "card" }, el("p", { textContent: "No mistakes to practise. Well done." })));
+    if (!steps.length) return openSheet(heading, el("div", { className: "card" }, el("p", { textContent: "No mistakes to practice. Well done." })));
     show();
   }
   $("quiz-open").addEventListener("click", () => openQuiz());
