@@ -68,6 +68,70 @@ def merge(project, applied, book, now):
     return project
 
 
+# Thành phần cuốn sách ngoài phim (thầy 08/12: «đưa hết các thành phần cuốn sách vào … để theo dõi thiếu gì, đang sinh gì»).
+# Tranh riêng thay ảnh chung chung (book/art.py, sinh trên 224 vào ~/idiom-covers): mã → chỗ sẽ gắn trong sách.
+BOOK_ART = {"frontis2": "trang 2 (khác bìa)", "s-title": "thay ảnh cuốn sách mở", "s-writing": "thay ảnh bút lông",
+            "s-watch": "thay ảnh đồng hồ", "s-picnic": "thay ảnh giỏ dã ngoại", "s-magnify": "thay ảnh kính lúp"}
+COVERS = range(2, 36)
+QUEUED = ("queued", "pending")
+RUNNING = ("running", "processing")
+
+
+def count_files(folder, pattern):
+    import glob
+    return len(glob.glob(os.path.join(folder, pattern)))
+
+
+def waiting(keys, state, queue):
+    """Mã nào đã gửi Vidgen mà chưa có tệp: (đang chạy, đang xếp hàng, lỗi)."""
+    run, wait, bad = [], [], []
+    for k in keys:
+        entry = state.get(k) or {}
+        if entry.get("error"): bad.append(k); continue
+        st = queue.get(entry.get("id"), "")
+        (run if st in RUNNING else wait if st in QUEUED or entry.get("id") else bad).append(k)
+    return run, wait, bad
+
+
+def book_parts(lat, covers, queue, lessons_with_films=()):
+    """Mục «progress» của Book 1: (danh sách mục, ghi chú). `lat`: thư mục sách lật đang đăng; `covers`: ~/idiom-covers;
+    `queue`: {mã ảnh Vidgen: trạng thái}. Chỉ đếm tệp có thật; chưa sinh mà đã gửi thì ghi đang sinh / đang chờ."""
+    state = read(os.path.join(covers, "state.json"))
+    have = lambda k: os.path.exists(os.path.join(covers, k + ".png"))
+    items, notes = [], []
+
+    art_done = [k for k in BOOK_ART if have(k)]
+    run, wait, bad = waiting([k for k in BOOK_ART if not have(k)], state, queue)
+    bits = [f"đang sinh: {', '.join(run)}"] * bool(run) + [f"chờ hàng đợi Vidgen: {', '.join(wait)}"] * bool(wait) + [f"lỗi hoặc chưa gửi: {', '.join(bad)}"] * bool(bad)
+    bits += ["đã sinh xong, chờ thầy duyệt rồi gắn vào sách"] if art_done and not (run or wait) else []
+    items.append({"label": "Ảnh riêng cho sách (thay ảnh chung chung)", "done": len(art_done), "total": len(BOOK_ART), "note": "; ".join(bits) or "chưa gửi sinh"})
+
+    rosie = count_files(covers, "rosie-*.png")
+    items.append({"label": "Ảnh Rosie giới thiệu (trang giới thiệu)", "done": min(rosie, 1), "total": 1,
+                  "note": f"{rosie} ảnh mẫu, chờ thầy chọn" if rosie else "đang sinh trên Vidgen (2 kiểu × 2 ảnh)"})
+
+    pages = count_files(os.path.join(lat, "pages"), "*.jpg")
+    items.append({"label": "Trang sách lật (ảnh từng trang)", "done": pages, "total": pages or 1,
+                  "note": f"{pages} trang, gồm bìa" if pages else "chưa có bản sách lật nào trên 224"})
+    audio = count_files(os.path.join(lat, "audio"), "*.mp4")
+    items.append({"label": "Âm thanh «Hear it» (30 thành ngữ)", "done": min(audio, 30), "total": 30, "note": None if audio >= 30 else f"còn thiếu {30 - audio}"})
+    films = count_files(os.path.join(lat, "videos"), "bai*.mp4")
+    intros = count_files(os.path.join(lat, "videos"), "intro*.mp4")
+    lessons = ", ".join(str(n - 600) for n in sorted(int(x) for x in lessons_with_films))
+    items.append({"label": "Phim trong sách lật (30 phim + 5 phim mở bài)", "done": min(films + intros, 35), "total": 35,
+                  "note": f"có phim bài {lessons}; bài còn lại hiện ảnh chờ phim" if lessons else "chưa bài nào có phim"})
+    pdf = os.path.exists(os.path.join(lat, "book.pdf"))
+    items.append({"label": "PDF tải về của sách lật (mã QR thay nút bấm)", "done": int(pdf), "total": 1,
+                  "note": f"{os.path.getsize(os.path.join(lat, 'book.pdf')) / 1e6:.0f} MB" if pdf else "bản đang đăng chưa có; từ nay mỗi bản dựng kèm PDF"})
+
+    cover_done = [n for n in COVERS if have(f"cover{n}")]
+    run, wait, bad = waiting([f"cover{n}" for n in COVERS if not have(f"cover{n}") and f"cover{n}" in state], state, queue)
+    unsent = len(COVERS) - len(cover_done) - len(run) - len(wait) - len(bad)
+    notes.append(f"Bìa Book 2–35: {len(cover_done)}/{len(COVERS)} có tranh" + (f", {len(run)} đang sinh" if run else "") + (f", {len(wait)} chờ hàng đợi" if wait else "")
+                 + (f", {len(bad)} lỗi" if bad else "") + (f", {unsent} chưa gửi (chờ thầy duyệt mẫu Book 2–5)" if unsent else "") + ".")
+    return items, notes
+
+
 def read(path):
     try:
         with open(path, encoding="utf-8") as f: return json.load(f)
@@ -81,7 +145,16 @@ def main(argv):
     project = latest(jobs)
     if not project:
         print("chưa có bảng tiến độ nào từ 232", flush=True); return 1
-    project = merge(project, read(os.path.join(HERE, "applied.json")), read(os.path.join(HERE, "sach-applied.json")), datetime.datetime.now(datetime.timezone.utc))
+    book = read(os.path.join(HERE, "sach-applied.json"))
+    project = merge(project, read(os.path.join(HERE, "applied.json")), book, datetime.datetime.now(datetime.timezone.utc))
+    try:
+        queue = {i["id"]: i.get("state", "") for i in call("GET", "/images").get("items", [])}
+    except Exception:  # noqa: BLE001 — Vidgen chập chờn: vẫn đếm tệp, chỉ không biết ảnh nào đang chạy
+        queue = {}
+    lat = os.path.join(HERE, "sach-tai-ve", f"b1-{book.get('number')}", "lat")
+    items, notes = book_parts(lat, os.path.expanduser("~/idiom-covers"), queue, book.get("lessons") or [])
+    project["progress"] = items + list(project.get("progress") or [])
+    project.setdefault("notes", []).extend(notes)
     text = json.dumps(project, ensure_ascii=False)
     if "--dry-run" in argv:
         print(text[:2000]); return 0
