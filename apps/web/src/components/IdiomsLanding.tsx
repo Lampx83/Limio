@@ -19,6 +19,8 @@ const ARCH = "rounded-t-[999px] rounded-b-2xl";
 /** Mọi demo trong mục «Trong một Book có gì» cùng dùng một thành ngữ để người xem thấy sáu cách gặp nó. Câu nghe là câu mở đầu phim 602a. */
 const DEMO_IDIOM = "easier said than done";
 const DEMO_LINE = "Farmer Joe, lifting that pumpkin is easier said than done!";
+/** Câu của thẻ «Check» (How it works): lấy từ cảnh bếp, đúng cảnh trên thẻ «Watch and say» kế bên (thầy 09/12: bớt lặp cảnh bí ngô). */
+const QUIZ_LINE = "No biscuits all week? That’s easier said than done, Leo!";
 const QUIZ_OPTIONS = ["a piece of cake", "easier said than done", "sleep on it"];
 
 /** Phim của Book 1 ở dải dưới phim mẫu (ảnh film-more-1…4.webp lấy từ ảnh chờ của sách lật: bai602b, bai603d, bai603c, bai604f). */
@@ -188,7 +190,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               <video
                 className="aspect-video h-auto w-full"
                 src="/brand/idioms/film-easier.mp4"
-                poster="/brand/idioms/film-easier-poster-kitchen.jpg"
+                poster="/brand/idioms/film-easier-poster-track.jpg"
                 controls
                 playsInline
                 preload="none"
@@ -396,7 +398,7 @@ function StepVisual({ i }: { i: number }) {
   if (i === 1)
     return (
       <>
-        <Image src="/brand/idioms/film-card.webp" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+        <Image src="/brand/idioms/film-easier-poster-kitchen.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         <span className="absolute inset-0 bg-black/10" aria-hidden />
         <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#0f5e57] shadow-xl" aria-hidden>
           <Play className="ml-0.5 h-6 w-6" />
@@ -406,9 +408,9 @@ function StepVisual({ i }: { i: number }) {
   return (
     <div className="absolute inset-0 flex flex-col justify-center gap-2 bg-[#fbf6ea] p-5" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 90% 0%, #f1e4bf 0%, transparent 55%)" }}>
       <p className="text-sm leading-snug text-slate-700" style={{ fontFamily: SERIF }}>
-        {DEMO_LINE.split(DEMO_IDIOM)[0]}
+        {QUIZ_LINE.split(DEMO_IDIOM)[0]}
         <span className="rounded bg-[#f1e4bf] px-1.5 italic text-[#7a5a1e]">______</span>
-        {DEMO_LINE.split(DEMO_IDIOM)[1]}
+        {QUIZ_LINE.split(DEMO_IDIOM)[1]}
       </p>
       {QUIZ_OPTIONS.map((o) => {
         const ok = o === DEMO_IDIOM;
@@ -430,7 +432,7 @@ function ArPhone({ className = "", small = false }: { className?: string; small?
       <div className={`relative overflow-hidden bg-black ${small ? "rounded-[0.85rem]" : "rounded-[1.45rem]"}`}>
         <div className="relative aspect-[540/959] overflow-hidden">
           <Image src="/brand/idioms/ar-camera-easier.jpg" alt="" fill sizes="220px" className="object-cover brightness-90" />
-          <Image src="/brand/idioms/film-easier-2.webp" alt="" width={480} height={270} className="absolute left-[9.1%] top-[7.3%] h-auto w-[84%] rounded-[2px] shadow-lg ring-1 ring-white/60" />
+          <Image src="/brand/idioms/film-easier-ar.webp" alt="" width={480} height={270} className="absolute left-[9.1%] top-[7.3%] h-auto w-[84%] rounded-[2px] shadow-lg ring-1 ring-white/60" />
           <span className="id-scan absolute left-[6.5%] top-[5.6%] h-[30%] w-[89%] rounded-md border-2 border-[#f1d584]" aria-hidden />
         </div>
         {!small && <span className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/25" aria-hidden />}
