@@ -28,9 +28,16 @@ def shrink(src, dst, edge=1600, quality=72):
             except Exception as e:  # ảnh dạng lạ (mặt nạ, bảng màu): giữ nguyên, không làm hỏng trang
                 print("giữ nguyên một ảnh:", type(e).__name__, flush=True)
         page.compress_content_streams()
-    writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+    writer.compress_identical_objects()
+    first = io.BytesIO()
+    writer.write(first)
+    # Ảnh nền giấy, khung trang lặp lại ở mọi trang (mỗi trang một bản, mặt nạ riêng): lượt một gộp mặt nạ, đọc lại tệp đã ghi thì
+    # lượt hai mới gộp được chính các ảnh.
+    # Bản 51: 155 MB → 70 MB sau lượt một → 16 MB sau lượt hai.
+    again = PdfWriter(clone_from=PdfReader(first))
+    again.compress_identical_objects()   # mặc định: gộp đối tượng trùng, bỏ đối tượng không ai dùng (tên tham số đổi qua các bản pypdf)
     buf = io.BytesIO()
-    writer.write(buf)
+    again.write(buf)
     with open(dst, "wb") as f:
         f.write(buf.getvalue())
     print("PDF tải về:", dst, f"{len(buf.getvalue()) / 1e6:.1f} MB", flush=True)

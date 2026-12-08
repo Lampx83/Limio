@@ -249,6 +249,21 @@ export async function findVisibleCard(userId: string, courseId: string, itemId: 
   return { enrolled: true, card: deck.items.find((i) => i.itemId === itemId) ?? null };
 }
 
+/**
+ * Mã thẻ (itemId) học viên đang thấy có `term` khớp sau chuẩn hoá. Sách lật chỉ biết tên thành ngữ, không biết itemId:
+ * Rosie trong sách (ô «Your own sentence») dùng mã này để đi đúng đường «Câu của tôi». Không ghi danh, khoá chưa xuất bản
+ * hay không thấy thẻ nào thì null.
+ */
+export async function findVisibleItemIdByTerm(userId: string, courseId: string, term: string, now: Date, db: PrismaClient = prisma): Promise<string | null> {
+  const norm = (t: string) => normalizeTerm(t.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " "));
+  const want = norm(term);
+  if (!want) return null;
+  const course = await db.course.findUnique({ where: { id: courseId }, select: { status: true } });
+  if (course?.status !== "published") return null;
+  const deck = await loadDeck(userId, courseId, now, db);
+  return deck.cards.find((c) => norm(c.term) === want)?.itemId ?? null;
+}
+
 const isDue = (s: StateRow, endOfToday: number) => s.dueAt.getTime() < endOfToday;
 
 function toQueueCard(c: DeckItem, s: StateRow | undefined, now: Date): QueueCard {
