@@ -101,42 +101,114 @@ export function StatCell({ value, label, fontFamily }: { value: string; label: s
  * quay ngang quay ngửa khi di chuột vào»). Ảnh đứng là khung đầu của clip nên lúc bắt đầu chạy không bị giật. Rê chuột vào (hoặc
  * chạm trên điện thoại) thì clip tắt tiếng phát lặp; clip đi tới rồi đi lùi nên vòng lặp liền. Máy đặt giảm chuyển động thì đứng yên.
  */
-export function LivePortrait({ img, alt }: { img: string; alt: string }) {
+/*
+ * Thầy 08/12: «thỉnh thoảng những người ở đây có chuyển động nhé, kể cả không di chuột vào» và «mỗi người 2-3 chuyển động».
+ * Một bộ hẹn giờ chung cho cả lưới: cứ vài giây chọn ngẫu nhiên một người đang hiện trên màn hình, đang đứng yên, cho diễn một
+ * động tác rồi về dáng đứng. Tối đa hai người cùng cử động để trang không rối mắt; tab ẩn thì nghỉ.
+ */
+type Idle = { visible: boolean; busy: () => boolean; act: () => void };
+const idlers = new Set<Idle>();
+let idleTimer: ReturnType<typeof setTimeout> | undefined;
+let lastIdle: Idle | undefined;
+function idleTick() {
+  idleTimer = setTimeout(idleTick, 2600 + Math.random() * 2800);
+  if (document.hidden) return;
+  const all = [...idlers];
+  if (all.filter((p) => p.busy()).length >= 2) return;
+  const free = all.filter((p) => p.visible && !p.busy() && p !== lastIdle);
+  const pick = free[Math.floor(Math.random() * free.length)];
+  if (!pick) return;
+  lastIdle = pick;
+  pick.act();
+}
+function joinIdle(p: Idle) {
+  idlers.add(p);
+  if (!idleTimer) idleTimer = setTimeout(idleTick, 1500);
+  return () => {
+    idlers.delete(p);
+    if (!idlers.size && idleTimer) {
+      clearTimeout(idleTimer);
+      idleTimer = undefined;
+    }
+  };
+}
+
+export function LivePortrait({ img, alt, clips = 1 }: { img: string; alt: string; clips?: number }) {
+  const box = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
-  const leaving = useRef(false);
-  const play = () => {
+  // "hover": đang rê chuột, diễn hết động tác này sang động tác khác; "idle": tự diễn một động tác; "leaving": đang về dáng đứng
+  const mode = useRef<"hover" | "idle" | "leaving" | null>(null);
+  const clip = useRef(0);
+  const srcOf = (n: number) => `/brand/idioms/family-${img}${n ? `-${n + 1}` : ""}.mp4`;
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // mỗi lần diễn chọn động tác khác lần trước (có một clip thì lặp lại clip đó)
+  const start = (next: boolean) => {
     const v = ref.current;
-    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    leaving.current = false;
-    v.loop = true;
+    if (!v) return;
+    if (next && clips > 1) {
+      clip.current = (clip.current + 1 + Math.floor(Math.random() * (clips - 1))) % clips;
+      v.src = srcOf(clip.current);
+    }
     setOn(true);
-    void v.play().catch(() => setOn(false));
+    void v.play().catch(() => {
+      mode.current = null;
+      setOn(false);
+    });
+  };
+  const play = () => {
+    if (reduced()) return;
+    const was = mode.current;
+    mode.current = "hover";
+    if (was === null) start(true);
   };
   // Thầy 08/12: bỏ chuột ra thì nhân vật cử động tiếp cho tới khi về dáng ban đầu, không nhảy về khung đầu. Clip đi tới rồi đi lùi
   // (khung ở giây t giống khung ở giây dài−t), nên đang ở nửa đầu thì chuyển sang khung giống hệt ở nửa sau và chạy nốt: đường về ngắn nhất.
   const stop = () => {
     const v = ref.current;
-    if (!v || v.paused) return setOn(false);
-    leaving.current = true;
-    v.loop = false;
+    if (!v || v.paused) {
+      mode.current = null;
+      return setOn(false);
+    }
+    mode.current = "leaving";
     if (Number.isFinite(v.duration) && v.currentTime < v.duration / 2) v.currentTime = v.duration - v.currentTime;
   };
+  // hết một động tác thì đang ở dáng đứng: còn rê chuột thì diễn động tác kế, không thì tắt
   const ended = () => {
-    if (!leaving.current) return;
-    leaving.current = false;
+    if (mode.current === "hover") return start(true);
+    mode.current = null;
     setOn(false);
-    const v = ref.current;
-    if (v) v.currentTime = 0;
   };
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el || reduced()) return;
+    const me: Idle = {
+      visible: false,
+      busy: () => mode.current !== null,
+      act: () => {
+        mode.current = "idle";
+        start(true);
+      },
+    };
+    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([e]) => (me.visible = !!e?.isIntersecting), { threshold: 0.6 });
+    if (io) io.observe(el);
+    else me.visible = true;
+    const leave = joinIdle(me);
+    return () => {
+      io?.disconnect();
+      leave();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [img, clips]);
+
   return (
-    <div className="relative" onMouseEnter={play} onMouseLeave={stop} onTouchStart={() => (on && !leaving.current ? stop() : play())}>
+    <div ref={box} className="relative" onMouseEnter={play} onMouseLeave={stop} onTouchStart={() => (mode.current === "hover" ? stop() : play())}>
       <Image src={`/brand/idioms/family-${img}-live.jpg`} alt={alt} width={480} height={600} className="aspect-[4/5] h-auto w-full object-cover" />
       <video
         ref={ref}
-        src={`/brand/idioms/family-${img}.mp4`}
+        src={srcOf(0)}
         muted
-        loop
         playsInline
         preload="none"
         aria-hidden="true"

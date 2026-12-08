@@ -7,10 +7,33 @@ import { IDIOMS_FAMILY_BOOK1, type IdiomsCopy } from "@/lib/idiomsLanding";
 
 /**
  * Lưới «Meet Rosie's family» và khung chi tiết nhân vật (thầy 08/12/2026: «khi bấm vào thì xem được chi tiết hơn về nhân vật,
- * tiểu sử, tính cách…»). Rê chuột vào chân dung thì cử động (LivePortrait); bấm thì mở hộp thoại có clip chạy lặp, tiểu sử, tính cách,
+ * tiểu sử, tính cách…»). Chân dung thỉnh thoảng tự cử động, rê chuột vào thì diễn liên tục (LivePortrait); bấm thì mở hộp thoại có clip chạy lặp, tiểu sử, tính cách,
  * điều nhân vật thích, một câu thật họ nói trong phim và các phim Book 1 có mặt họ. Phím ← → chuyển người, Esc hoặc bấm nền để đóng.
  */
 const ARCH = "rounded-t-[999px] rounded-b-2xl";
+/** Số động tác (clip family-<id>.mp4, family-<id>-2.mp4, …) của từng người; thầy 08/12: «mỗi người 2-3 chuyển động». */
+const CLIPS: Record<string, number> = { rosie: 3, arthur: 3, claire: 1, ben: 3, oscar: 3, alfie: 3, june: 3, marmalade: 3 };
+const clipSrc = (img: string, n: number) => `/brand/idioms/family-${img}${n ? `-${n + 1}` : ""}.mp4`;
+
+/** Clip trong khung chi tiết: diễn lần lượt từng động tác của người đó, hết thì quay lại động tác đầu. */
+function DialogClip({ img }: { img: string }) {
+  const [n, setN] = useState(0);
+  const count = CLIPS[img] ?? 1;
+  return (
+    <video
+      key={`${img}-${n}`}
+      src={clipSrc(img, n)}
+      poster={`/brand/idioms/family-${img}-live.jpg`}
+      autoPlay
+      muted
+      loop={count === 1}
+      onEnded={() => setN((i) => (i + 1) % count)}
+      playsInline
+      aria-hidden="true"
+      className="aspect-[4/5] h-auto w-full object-cover motion-reduce:hidden"
+    />
+  );
+}
 
 export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy["family"]; ui: IdiomsCopy["familyUi"]; serif: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -54,7 +77,7 @@ export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy
               className="group block w-full rounded-2xl text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f5e57]"
             >
               <div className={`${ARCH} id-zoom id-lift mx-auto w-full max-w-[11rem] overflow-hidden bg-[#fbf6ea] shadow-md shadow-[#7a3a22]/15 ring-1 ring-[#b0853a]/50 ring-offset-4 ring-offset-[#f1e4bf]`}>
-                <LivePortrait img={m.img} alt={m.name} />
+                <LivePortrait img={m.img} alt={m.name} clips={CLIPS[m.img] ?? 1} />
               </div>
               <p className="mt-4 text-lg font-semibold text-[#0f4a45] underline-offset-4 group-hover:underline" style={{ fontFamily: serif }}>{m.name}</p>
               <p className="text-sm leading-snug text-slate-600">{m.role}</p>
@@ -76,17 +99,7 @@ export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy
             </button>
 
             <div className={`${ARCH} mx-auto w-full max-w-[17rem] self-start overflow-hidden bg-[#f1e4bf] shadow-lg ring-1 ring-[#b0853a]/50`}>
-              <video
-                key={p.img}
-                src={`/brand/idioms/family-${p.img}.mp4`}
-                poster={`/brand/idioms/family-${p.img}-live.jpg`}
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-hidden="true"
-                className="aspect-[4/5] h-auto w-full object-cover motion-reduce:hidden"
-              />
+              <DialogClip key={p.img} img={p.img} />
               {/* Máy đặt giảm chuyển động: chỉ ảnh đứng */}
               <img src={`/brand/idioms/family-${p.img}-live.jpg`} alt="" className="hidden aspect-[4/5] h-auto w-full object-cover motion-reduce:block" />
             </div>
