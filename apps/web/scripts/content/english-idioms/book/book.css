@@ -260,6 +260,9 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .hear { display: none; }
 .online .hear { display: inline-flex; align-self: center; align-items: center; gap: 2mm; padding: 1mm 4.4mm 1.2mm 3.2mm; border: 0.3mm solid var(--accent); border-radius: 99px; background: var(--paper); color: var(--accent); font: 700 8.6pt var(--text); }
 .hear svg { width: 4.6mm; height: 4.6mm; }
+/* tranh mực của thành ngữ có phim: đứng đầu trang chữ kế bên khung phim, dấu AR ở góc dưới (thầy 08/12) */
+.ink-ar { position: relative; margin: 0; }
+.ink-ar .ar-seal { right: 2mm; bottom: 1mm; width: 10mm; height: 10mm; }
 .ar-seal svg { width: 7.2mm; height: 7.2mm; display: block; }
 .ar-seal text { font-family: var(--text); }
 /* Giới thiệu AR (trang «This book talks to your phone» và trang kết): dấu AR, lời chỉ cách, mã QR mở ống kính AR */

@@ -371,7 +371,9 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
   const small = (book.number - 1) * 6 + n;
   const crest = `<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p></div>`;
   const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture">${AR_MARK}</span>` : "";
-  const filmed = `<figure class="still mid" data-video="${film}" data-onpage><img src="${book.ar ? pictureOf(book, n + 1) : `assets/phim-${film}.jpg`}" alt="">${CORNERS}<figcaption>Watch the story</figcaption>${seal}</figure>
+  // thầy dặn 07/12 và nhắc 08/12: ảnh của khung phim phải khớp phim (nhà Rosie), nên luôn là khung hình của phim;
+  // tranh mực đã vẽ chuyển sang trang chữ kế bên, mang theo dấu AR (tệp nhận diện AR dựng từ tranh mực, không phải dựng lại)
+  const filmed = `<figure class="still mid" data-video="${film}" data-onpage><img src="assets/phim-${film}.jpg" alt="">${CORNERS}<figcaption>Watch the story</figcaption></figure>
         <div class="motto">${fleuron(motif)}<!--print--><div class="film-qr">${qrBlock(qr, linkOf(book, "abcdef"[n]), "Watch the film", "Scan, then say it with Rosie’s family.", `data-video="${film}"`)}</div><!--/print--><p class="for-screen">Tap the picture to watch the story</p>${view360(idiom.name, qr)}</div>`;
   // chưa có phim: tranh của cụm đứng trong khung, mã QR đưa tới đúng mục để nghe và luyện
   const pictured = `<figure class="still mid"><img src="${pictureOf(book, n + 1)}" alt="">${CORNERS}<figcaption>Picture it</figcaption>${seal}</figure>
@@ -393,7 +395,7 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
       cls: "idiom-text",
       head,
       accent,
-      body: `${headpiece(book.films && !book.pictures ? `ink-${n + 1}.webp` : spot(small))}
+      body: `${book.films && book.pictures ? `<figure class="ink-ar">${headpiece(`${book.pictures}${n + 1}.webp`)}${seal}</figure>` : headpiece(book.films && !book.pictures ? `ink-${n + 1}.webp` : spot(small))}
         ${book.audio ? `<span class="hear" data-audio="${codeOf(book)}${"abcdef"[n]}" role="img" aria-label="Hear “${esc(idiom.name)}”">${SPEAKER}<b>Hear it</b></span>` : ""}
         <p class="register">${esc(joined(idiom.register))}</p>
         <ul class="examples">${idiom.examples.map((e) => `<li>${bullet(motif)}${markIdiom(e, idiom.name)}</li>`).join("")}</ul>
