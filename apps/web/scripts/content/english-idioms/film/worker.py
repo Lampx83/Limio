@@ -85,6 +85,30 @@ FAMILY_MOVE_C3 = {
     "rosie": "tilts the head to one side with a puzzled look, eyes wide and curious, then suddenly understands and breaks into a big bright grin, "
              "the curls bouncing as she nods happily; she stays in exactly the same place and the same size in the frame, the camera does not zoom or move",
 }
+# Bản c4, c5 (thầy 08/12: «bổ sung thêm mỗi người 2-3 chuyển động cho nó phong phú», trang tự phát xen kẽ kể cả khi không rê chuột).
+# Vẫn luật c2: không tả cử chỉ tay, không nói; thêm câu khoá khung (bài học từ c2 của Rosie).
+LOCKED = "the character stays in exactly the same place and the same size in the frame, the camera does not zoom or move"
+FAMILY_MOVE_C4 = {
+    "rosie": "looks up and to one side dreamily as if imagining something wonderful, then giggles with the eyes squeezed shut, the curls bouncing",
+    "arthur": "stifles a big sleepy yawn, blinks slowly a few times, then looks back at the camera with a fond, gentle smile",
+    "claire": "turns the head to one side as if someone just called her name, smiles and nods, then turns back to the camera brightly",
+    "ben": "closes the eyes and sniffs the air as if smelling fresh bread from the oven, then sighs happily with a big contented smile",
+    "oscar": "narrows the eyes behind the glasses with a suspicious, detective look, then breaks into a wide toothy grin",
+    "alfie": "yawns a huge sleepy yawn with the eyes drooping, then suddenly perks up wide awake with a cheeky grin",
+    "june": "closes the eyes and breathes in contentedly as if smelling roses in her garden, then opens them with a warm twinkle",
+    "marmalade": "opens the mouth in a huge lazy cat yawn showing tiny teeth, licks the lips, then settles back looking pleased with itself",
+}
+FAMILY_MOVE_C5 = {
+    "rosie": "gasps in surprise with the eyebrows high and the mouth in a round O, then bursts into happy laughter",
+    "arthur": "leans in a little and raises one bushy eyebrow mysteriously as if about to share a secret, then gives a slow wink and a warm grin",
+    "claire": "laughs warmly with the eyes closing, the ponytail swinging gently, then shakes the head fondly with a smile",
+    "ben": "looks surprised with raised eyebrows and a round mouth, then bursts into a jolly laugh with the shoulders shaking",
+    "oscar": "nods quickly and eagerly several times with a big excited smile, the glasses bobbing on the nose",
+    "alfie": "scrunches up the face and opens the mouth wide pretending to be a fierce little dinosaur, then dissolves into giggles",
+    "june": "nods slowly and wisely with pursed lips as if agreeing with an old saying, then gives a playful little wink",
+    "marmalade": "the ears flick toward a sound, the head turns quickly to watch something off to the side, the tail flicks, then it looks back calmly and slowly blinks",
+}
+FAMILY_MOVE_MORE = {"c3": FAMILY_MOVE_C3, "c4": FAMILY_MOVE_C4, "c5": FAMILY_MOVE_C5}
 HOLD_MAX = 900                    # giây một việc được đứng chờ máy sinh đổi chế độ khi đang giữ lượt GPU; quá thì trả lượt cho người khác
 # Thầy 07/12/2026: «Chuyển hết sang FIT1»: IMAGES_VIA=vidgen thì khung phim bài (bai…-den/F/T/P) không chạy trên 232 nữa mà gửi
 # POST /images khổ "hd" kèm ảnh mẫu, vào hàng ảnh của Vidgen (máy FIT1, Vidgen tự gom theo mô hình); 232 chỉ chạy clip LTX và soát.
@@ -300,7 +324,8 @@ def body_for(key, shots):
                    if who == "marmalade" else
                    "slowly turns the head to look to one side, then to the other side, then back to the camera with a warm smile, blinks naturally and breathes softly")
         else:
-            act = FAMILY_MOVE_C3.get(who, FAMILY_MOVE[who]) if version == "c3" else FAMILY_MOVE[who]
+            act = FAMILY_MOVE_MORE.get(version, {}).get(who, FAMILY_MOVE[who])
+            if version in ("c4", "c5"): act += f"; {LOCKED}"
         pose = "sits in the same spot facing the camera" if who in PETS else "stays standing in the same spot facing the camera"
         still = "" if who in (*PETS, "alfie") else ", the arms stay relaxed at the sides"
         move = f"{subject.capitalize()} {pose} and gently comes alive: {act}{still}"
