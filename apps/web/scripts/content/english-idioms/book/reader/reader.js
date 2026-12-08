@@ -535,6 +535,12 @@
       if (back !== null) Object.assign(faceBack.style, { backgroundImage: `url("${src(back)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-(pageW - (i + 1) * width)}px 0` });
       faceFront.append(inkLayer(front, i * width));
       if (back !== null) faceBack.append(inkLayer(back, pageW - (i + 1) * width));
+      // bóng gáy theo tờ giấy (thầy 08/12: «có ngay cả khi đang lật… nhạt dần rồi đậm dần»): trang nằm phẳng thì đậm như trang tĩnh,
+      // dựng đứng thì tan hết, nên lúc tờ hạ xuống bóng đã có sẵn, không bật ra đột ngột
+      if (i * width < pageW * 0.16) {
+        faceFront.append(el("div", { className: "gutter", style: `left:${-i * width}px;width:${pageW}px` }));
+        if (back !== null) faceBack.append(el("div", { className: "gutter", style: `left:${-(pageW - (i + 1) * width)}px;width:${pageW}px` }));
+      }
       strip.append(faceFront, faceBack);
       parent.append(strip);
       parent = strip;
@@ -554,6 +560,8 @@
     const angles = core.angles(t, turn.strips.length, bend);
     const shade = (angle) => 0.42 * Math.pow(Math.sin((angle * Math.PI) / 180), 1.5);
     let previous = 0, edge = 0;
+    // theo tiến độ cả tờ chứ không theo dải sát gáy (dải đó dựng lên, hạ xuống rất nhanh nên bóng chớp tắt)
+    leafEl.style.setProperty("--s", Math.abs(Math.cos(Math.PI * t)).toFixed(3));
     turn.strips.forEach((strip, i) => {
       const angle = angles[i];
       strip.style.transform = `rotateY(${-(angle - previous)}deg)`;
