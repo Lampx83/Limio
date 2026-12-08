@@ -58,13 +58,16 @@ export type Transcriber = (audio: AudioPayload, opts: { language?: string }) => 
 
 const extFromMime = (m: string) => (m.includes("webm") ? "webm" : m.includes("ogg") ? "ogg" : m.includes("mp4") || m.includes("m4a") ? "m4a" : m.includes("mpeg") ? "mp3" : "wav");
 
-/** Whisper có mốc thời gian từng từ (verbose_json + timestamp_granularities=word) — nguồn đo nhịp nói. */
-export function openAiTranscriber(openai: OpenAI): Transcriber {
+/**
+ * Whisper có mốc thời gian từng từ (verbose_json + timestamp_granularities=word) — nguồn đo nhịp nói.
+ * `model`: mặc định whisper-1 của OpenAI; máy chuyển chữ tự host tương thích OpenAI (vspeech) dùng tên mô hình của nó.
+ */
+export function openAiTranscriber(openai: OpenAI, model: string = SPEAKING_STT_MODEL): Transcriber {
   return async (audio, opts) => {
     const file = await toFile(audio.buffer, `speech.${extFromMime(audio.mimeType)}`, { type: audio.mimeType });
     const r = (await openai.audio.transcriptions.create({
       file,
-      model: SPEAKING_STT_MODEL,
+      model,
       response_format: "verbose_json",
       timestamp_granularities: ["word"],
       ...(opts.language ? { language: opts.language } : {}),
