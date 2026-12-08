@@ -228,12 +228,8 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
           {/* 5. Quiz và lịch ôn */}
           <DemoCard i={4} it={c.inside[4]} className="lg:col-span-2">
             <QuizDemo q={c.demo.quizQ} options={QUIZ_OPTIONS} answer={1} right={c.demo.quizRight} wrong={c.demo.quizWrong} />
-            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-              <span className="mr-1">{c.demo.reviewDays}</span>
-              {[1, 3, 7, 14, 30].map((d) => (
-                <span key={d} className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f1e4bf] font-bold text-[#7a5a1c]">{d}</span>
-              ))}
-            </div>
+            {/* Không hứa lịch ôn cố định: mục Ôn tập giãn khoảng theo từng câu (scheduleReview), không theo ngày 1-3-7-14-30. */}
+            <p className="mt-3 text-sm text-slate-500">{c.demo.reviewDays}</p>
           </DemoCard>
 
           {/* 6. AR: điện thoại đặt lên trang in đang chiếu phim */}

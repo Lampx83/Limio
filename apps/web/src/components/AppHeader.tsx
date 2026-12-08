@@ -79,7 +79,7 @@ export default async function AppHeader({ space = null }: { space?: SpaceBrand |
 
   return (
     <header className="border-b border-token bg-[rgb(var(--surface)/0.85)] backdrop-blur supports-[backdrop-filter]:bg-[rgb(var(--surface)/0.7)]">
-      <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 short:py-1">
+      <div className="flex w-full items-center justify-between gap-1 px-3 py-3 sm:px-6 short:py-1">
         <div className="flex items-center gap-2 shrink-0">
         <StudentMenuTrigger variant="header" languagePages={languagePages} />
         {space ? (
@@ -104,8 +104,8 @@ export default async function AppHeader({ space = null }: { space?: SpaceBrand |
           </Link>
         ) : (
         <Link href="/" className="group flex items-baseline gap-2 shrink-0">
-          <LimeSliceIcon className="h-11 w-11 shrink-0 self-center short:h-8 short:w-8 transition-transform group-hover:scale-105 group-hover:rotate-12" />
-          <span className="text-3xl font-bold tracking-tight short:text-2xl">
+          <LimeSliceIcon className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 self-center short:h-8 short:w-8 transition-transform group-hover:scale-105 group-hover:rotate-12" />
+          <span className="text-2xl sm:text-3xl font-bold tracking-tight short:text-2xl">
             Lim<span className="text-pink-500">io</span>
           </span>
           <HeaderTagline activeRole={activeRole} roles={roles} guest={!user} />
@@ -113,7 +113,8 @@ export default async function AppHeader({ space = null }: { space?: SpaceBrand |
         )}
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* Điện thoại 375px: khoảng cách hẹp lại để hàng nút không đẩy trang tràn ngang (đã đo: thừa 20px, 08/12/2026). */}
+        <div className="flex min-w-0 items-center gap-1 sm:gap-2">
           {/* Nút Đấu trường: ẩn khi đang thi (xem TournamentCta). */}
           <TournamentCta activeRole={activeRole} />
           {showLangSwitch && <LangSwitch />}
