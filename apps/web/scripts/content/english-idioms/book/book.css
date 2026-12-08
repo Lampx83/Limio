@@ -447,3 +447,17 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .cloth3 { --dk: #6b3a1e; --ti: #7a3a22; --sb: #8a6a4a; }
 .cloth4 { --dk: #5a1a2b; --ti: #7b2b3a; --sb: #8d6168; }
 .cloth5 { --dk: #3d2a63; --ti: #47306f; --sb: #6f6389; }
+
+/* ---- trang bài hát «Sing along» (thầy 08/12/2026): ảnh chờ phát bài hát ngay trên trang, mã QR (bản in), lời hai cột ---- */
+.page.song-page .song-still { position: relative; left: auto; right: auto; top: auto; width: 112mm; margin: 6mm auto 1mm; }
+.song-page .song-qr { display: flex; justify-content: center; }
+.song-page .song-qr .qr { padding: 1.6mm 6mm 1.6mm 2.6mm; gap: 3.5mm; }
+.song-page .song-qr .qr-code { width: 17mm; height: 17mm; }
+.lyrics { columns: 2; column-gap: 8mm; margin-top: 1.5mm; font: 400 9.1pt/1.38 var(--text); text-align: left; }
+.lyrics section { break-inside: avoid; margin-bottom: 2.4mm; }
+.lyrics h4 { font: italic 400 8.6pt var(--text); color: var(--accent); margin: 0 0 0.4mm; }
+.lyrics p { margin: 0; }
+.lyrics b { color: var(--teal); font-weight: 700; }
+.lyrics sup { margin-left: 0.5mm; font: 600 6.4pt var(--utility); color: var(--accent); vertical-align: super; }
+.lyrics .again h4 { color: var(--ink); }
+.lyrics .again h4::after { content: " (again)"; }

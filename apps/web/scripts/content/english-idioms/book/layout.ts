@@ -135,7 +135,7 @@ function frame(gutter: "left" | "right" | "none") {
 
 /** Bốn hoa thị mạ vàng ở bốn góc khung tranh phim. */
 const rosette = `<circle r="9.5" class="disc"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path class="petal" transform="rotate(${a})" d="M0-2.200C2.400-3.800 2.200-6.800 0-8.200-2.200-6.800-2.400-3.800 0-2.200Z"/>`).join("")}<circle r="1.800" class="heart"/>`;
-const CORNERS = `<svg class="corners" width="100%" height="100%" aria-hidden="true">${[["0", "0"], ["100%", "0"], ["0", "100%"], ["100%", "100%"]].map(([x, y]) => `<svg x="${x}" y="${y}" overflow="visible">${rosette}</svg>`).join("")}</svg>`;
+export const CORNERS = `<svg class="corners" width="100%" height="100%" aria-hidden="true">${[["0", "0"], ["100%", "0"], ["0", "100%"], ["100%", "100%"]].map(([x, y]) => `<svg x="${x}" y="${y}" overflow="visible">${rosette}</svg>`).join("")}</svg>`;
 /** Đầu dòng ví dụ: hoạ tiết của thành ngữ. */
 export const bullet = (motif: MotifName) => `<svg class="bullet" viewBox="-13 -13 26 26" aria-hidden="true">${MOTIFS[motif]}</svg>`;
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];

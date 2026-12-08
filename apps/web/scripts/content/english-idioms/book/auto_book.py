@@ -109,6 +109,12 @@ def build(lessons, number):
                 run("ffmpeg", "-y", "-loglevel", "error", "-i", path_of(f"{name}-den"), "-vf", "scale=1280:-2", "-q:v", "3", os.path.join(assets, f"phim-{name}.jpg"))
             else:  # khung gốc đang được sinh lại (soát dời bản cũ sang bên): lấy một khung hình của phim đã ráp
                 poster(src, os.path.join(assets, f"phim-{name}.jpg"))
+    # bài hát của Book 1 (trang «Sing along», thầy 08/12/2026): video karaoke đã nén + ảnh chờ, dựng ở ~/song trên 232.
+    # Không có thì sách vẫn dựng, chỉ không có trang bài hát (build-book.ts xét phim-song1.jpg).
+    song = os.path.join(HOME, "song", "out", "book1-song")
+    if os.path.exists(song + ".mp4") and os.path.exists(song + ".jpg"):
+        run("cp", song + ".mp4", os.path.join(films, "song1.mp4"))
+        run("cp", song + ".jpg", os.path.join(assets, "phim-song1.jpg"))
     # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test); container có thể đã tắt
     subprocess.run(["docker", "start", "limio-test-node"], capture_output=True)
     rel = os.path.relpath(assets, TEST)

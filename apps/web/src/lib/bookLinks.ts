@@ -66,6 +66,8 @@ const LINKS: Record<string, string> = {
   ei3dp: "/3d/english-idioms/couch-potato",
   // Ống kính AR: giơ điện thoại lên tranh có dấu AR thì tranh chạy phim (trang giới thiệu đầu sách và trang kết).
   eiar: `${COURSE}/ar`,
+  // Bài hát của Book (trang «Sing along»): mở thẳng video trong sách lật, không cần đăng nhập. Book 1: «Leo’s First Week».
+  eis1: "/read/english-idioms/videos/song1.mp4",
 };
 
 export const BOOK_CODES = Object.keys(LINKS);

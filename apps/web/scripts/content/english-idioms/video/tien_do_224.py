@@ -120,6 +120,9 @@ def book_parts(lat, covers, queue, lessons_with_films=()):
     lessons = ", ".join(str(n - 600) for n in sorted(int(x) for x in lessons_with_films))
     items.append({"label": "Phim trong sách lật (30 phim + 5 phim mở bài)", "done": min(films + intros, 35), "total": 35,
                   "note": f"có phim bài {lessons}; bài còn lại hiện ảnh chờ phim" if lessons else "chưa bài nào có phim"})
+    song = os.path.exists(os.path.join(lat, "videos", "song1.mp4"))
+    items.append({"label": "Bài hát «Leo’s First Week» (trang Sing along)", "done": int(song), "total": 1,
+                  "note": None if song else "video karaoke bản 6 đã duyệt (08/12), chờ bản sách lật kế tiếp"})
     pdf = os.path.exists(os.path.join(lat, "book.pdf"))
     items.append({"label": "PDF tải về của sách lật (mã QR thay nút bấm)", "done": int(pdf), "total": 1,
                   "note": f"{os.path.getsize(os.path.join(lat, 'book.pdf')) / 1e6:.0f} MB" if pdf else "bản đang đăng chưa có; từ nay mỗi bản dựng kèm PDF"})
