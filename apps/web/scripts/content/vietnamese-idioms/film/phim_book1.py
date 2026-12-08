@@ -119,7 +119,7 @@ F = {
 ],
 13: [
  C("bong tam", "bong", "Bán anh em xa, mua láng giềng gần! Bác Tám ơi!", "in a narrow alley the girl happily waves up at the neighbour leaning out of her window, carrying a basket of fruit"),
- C("tam bong", "tam", "Có gì cứ gọi bác sang giúp ngay, hàng xóm mà.", "the neighbour woman at her window waves back with a warm smile, the girl waving up from the alley with her fruit basket"),
+ C("tam bong", "tam", "Có gì cứ gọi bác sang giúp ngay, hàng xóm mà.", "in the alley the neighbour woman stands at her open front door and waves back with a warm smile at the girl, who stands a few steps away holding her fruit basket"),
  C("thao tam", "thao", "Có bác Tám giúp. Bán anh em xa, mua láng giềng gần.", "the mother and the neighbour at the doorway, the mother holding a thank-you basket"),
  C("bong", "bong", "Con mời bác sang ăn bánh, nhà con có nhiều lắm!", "the girl offers a plate of sticky rice cakes with both hands"),
 ],
@@ -136,7 +136,7 @@ F = {
  C("bong tam", "bong", "Bác Tám ơi, mẹ con gửi bác hộp cơm nè!", "the girl hands the neighbour woman a covered rice box, the neighbour touched"),
 ],
 16: [
- C("bong ut", "bong", "Nước đổ đầu vịt! Chú ngủ say, rót nước cũng không dậy!", "the girl pours water from a jug on a yellow toy duck, water running off its back, behind her the young man asleep on a sofa"),
+ C("bong ut", "bong", "Nước đổ đầu vịt! Chú ngủ say, rót nước cũng không dậy!", "the girl pours water from a jug onto a yellow toy duck, water running off its back; behind her, the young man asleep on a sofa"),
  C("bach ut bong", "bach", "Khuyên cậu mãi mà cậu chẳng nghe lời nào cả.", "the old man stands over the young man on the sofa, shaking his head kindly, the girl beside him holding the empty jug"),
  C("quan ut", "quan", "Anh nói chín lần, chẳng khác nước đổ đầu vịt.", "the father holds up nine fingers at the young man who lies half asleep"),
  C("ut", "ut", "Em nghe rồi mà! Từ mai em dậy sớm, hứa luôn!", "the young man sits up with a sleepy grin, hand on heart"),
