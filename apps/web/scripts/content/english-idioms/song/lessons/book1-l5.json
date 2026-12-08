@@ -1,0 +1,64 @@
+{
+ "title": "Let the Worry Go",
+ "subtitle": "English Idioms · Book 1 · Lesson 5",
+ "chips": {
+  "Verse 1": [
+   255,
+   138,
+   101
+  ],
+  "Verse 2": [
+   102,
+   187,
+   106
+  ],
+  "Verse 3": [
+   171,
+   117,
+   230
+  ],
+  "Chorus": [
+   38,
+   198,
+   218
+  ]
+ },
+ "idioms": [
+  {
+   "sung": "scared to death",
+   "film": "bai605a",
+   "idiom": "scared to death",
+   "meaning": "very, very frightened"
+  },
+  {
+   "sung": "green with envy",
+   "film": "bai605b",
+   "idiom": "green with envy",
+   "meaning": "very jealous"
+  },
+  {
+   "sung": "peace of mind",
+   "film": "bai605c",
+   "idiom": "peace of mind",
+   "meaning": "a calm feeling with nothing to worry about"
+  },
+  {
+   "sung": "the last straw",
+   "film": "bai605d",
+   "idiom": "the last straw",
+   "meaning": "one more small problem that makes you lose patience"
+  },
+  {
+   "sung": "don't cry over spilled milk",
+   "film": "bai605e",
+   "idiom": "don't cry over spilled milk",
+   "meaning": "don't be upset about something that cannot be changed now"
+  },
+  {
+   "sung": "lose your temper",
+   "film": "bai605f",
+   "idiom": "lose one's temper",
+   "meaning": "to become very angry"
+  }
+ ]
+}

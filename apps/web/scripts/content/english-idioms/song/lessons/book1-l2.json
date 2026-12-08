@@ -1,0 +1,64 @@
+{
+ "title": "Step by Step",
+ "subtitle": "English Idioms · Book 1 · Lesson 2",
+ "chips": {
+  "Verse 1": [
+   255,
+   138,
+   101
+  ],
+  "Verse 2": [
+   102,
+   187,
+   106
+  ],
+  "Verse 3": [
+   171,
+   117,
+   230
+  ],
+  "Chorus": [
+   38,
+   198,
+   218
+  ]
+ },
+ "idioms": [
+  {
+   "sung": "easier said than done",
+   "film": "bai602a",
+   "idiom": "easier said than done",
+   "meaning": "simple to talk about but hard to really do"
+  },
+  {
+   "sung": "hit the nail on the head",
+   "film": "bai602b",
+   "idiom": "hit the nail on the head",
+   "meaning": "to say exactly what is right"
+  },
+  {
+   "sung": "get the picture",
+   "film": "bai602c",
+   "idiom": "get the picture",
+   "meaning": "to understand the situation"
+  },
+  {
+   "sung": "don't judge a book by its cover",
+   "film": "bai602d",
+   "idiom": "don't judge a book by its cover",
+   "meaning": "don't decide what something is like just from how it looks"
+  },
+  {
+   "sung": "miss the point",
+   "film": "bai602e",
+   "idiom": "miss the point",
+   "meaning": "to not understand the main thing"
+  },
+  {
+   "sung": "learn it by heart",
+   "film": "bai602f",
+   "idiom": "learn by heart",
+   "meaning": "to memorise something so well that you can say it without looking"
+  }
+ ]
+}
