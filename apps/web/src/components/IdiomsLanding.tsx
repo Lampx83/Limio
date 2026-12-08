@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
-import { ArLiveDemo, CountUp, MOTION_CSS, Reveal } from "@/components/IdiomsMotion";
+import { ArLiveDemo, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
 import IdiomsShelf from "@/components/IdiomsShelf";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
@@ -123,16 +123,8 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
 
       {/* ── Dải số liệu nổi lên giữa hero và phần sau ───────────────────────── */}
       <div className="relative z-10 mx-auto -mt-14 max-w-4xl px-4 lg:px-6">
-        <dl className="grid grid-cols-3 divide-x divide-[#e9dcb8] rounded-2xl border border-[#e9dcb8] bg-white py-5 shadow-xl shadow-[#0d4f49]/10">
-          {c.stats.map((st) => (
-            <div key={st.label} className="px-3 text-center sm:px-6">
-              <dt className="sr-only">{st.label}</dt>
-              <dd>
-                <span className="block text-3xl font-bold text-[#0f5e57] sm:text-4xl" style={{ fontFamily: SERIF }}><CountUp value={st.n} /></span>
-                <span className="mt-1 block text-xs font-medium text-slate-600 sm:text-sm">{st.label}</span>
-              </dd>
-            </div>
-          ))}
+        <dl className="grid grid-cols-3 divide-x divide-[#e9dcb8] rounded-2xl border border-[#e9dcb8] bg-white shadow-xl shadow-[#0d4f49]/10 transition duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#0d4f49]/20">
+          {c.stats.map((st) => <StatCell key={st.label} value={st.n} label={st.label} fontFamily={SERIF} />)}
         </dl>
       </div>
 
