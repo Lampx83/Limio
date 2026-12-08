@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeedbackInlineButton from "@/components/FeedbackInlineButton";
 import { Check, Lock } from "lucide-react";
 import type { LessonFrameData, LessonRailItem } from "@feedbackme/core-lms";
 import { lessonViewHref, previewHref, type LessonView } from "@/lib/lessonFrameView";
@@ -243,6 +244,7 @@ export function LessonNavBar({
       <div className="order-first flex min-w-0 basis-full items-center justify-center gap-1.5 [@container_(min-width:46rem)]:order-none [@container_(min-width:46rem)]:basis-0 [@container_(min-width:46rem)]:flex-1">
         <div id="lesson-progress-slot" className="min-w-0 max-w-2xl flex-1" />
         <AiOpenButton />
+        <FeedbackInlineButton label={lang === "en" ? "Feedback" : "Góp ý"} />
       </div>
       {next ? (
         <NextLessonLink href={lessonViewHref(slug, next.id, "lesson", preview)} headline={nextHeadline(next, t("learn.nav.next"))} headlineShort={next.sameUnit ? t("reader.nav.nextShort") : undefined} sub={navSub({ ...next, sameUnit: true })} title={next.title} quiet={nextQuiet} />

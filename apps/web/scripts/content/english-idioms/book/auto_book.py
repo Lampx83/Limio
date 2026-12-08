@@ -15,12 +15,16 @@ bai<mã><a–f>.mp4 và intro<mã>.mp4 vào thư mục phim, ảnh chờ phim-*.
 build-book.ts (trong container limio-test-node) → render.py → assemble.py → try_volume.py. Kết quả: ~/idiom-templates/assets/sach/b1-<N>/lat,
 và ~/idiom-book/latest.json (số bản, bài nào có phim, dấu bản ráp từng bài). Bài đã có mà được ráp lại (phim làm lại) cũng dựng bản mới.
 Dựng xong thì ship_book.py tự gửi bản đó sang 224 qua Vidgen; 224 tự tải và đăng (video/fetch_book.py). Tệp zip gửi đi nằm ở ~/idiom-book/gui/.
-Không xoá gì: mỗi bản một thư mục mới.
+
+Không xoá gì, nhưng cũng không để ổ / đầy (08/12/2026, phiên dọn ổ 232 báo: mỗi bản ~1 GB, một ngày 20 bản, ổ / lên 90%):
+- lượt dựng lỗi KHÔNG lấy số mới: số bản = bản dựng thành công gần nhất + 1, thư mục dở của lượt lỗi trước bị dời sang kho lưu trữ;
+- dựng xong chỉ giữ KEEP bản mới nhất trên ổ /, bản cũ hơn (b1-N, in/auto-bN, b-auto-N) dời sang ARCHIVE trên /data/data (dời, không xoá).
 """
 import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -36,6 +40,8 @@ LESSONS = (601, 602, 603, 604, 605)
 LETTERS = "abcdef"
 EVERY = 600
 MIN_SECONDS = 20
+KEEP = 3
+ARCHIVE = "/data/data/codelab-backup/luu-tru-tu-o-goc/idiom-book-cu"
 
 
 def built_lessons(build_state, exists):
@@ -56,10 +62,50 @@ def sources(lesson):
     return got
 
 
-def next_number(names):
-    """Số bản kế tiếp: b1-<N> lớn nhất đã có + 1."""
+def next_number(names, last_number=0):
+    """Số bản kế tiếp: bản dựng THÀNH CÔNG gần nhất (latest.json) + 1. Lượt lỗi không đẩy số lên: thư mục dở mang số đó được dời đi rồi
+    dựng lại đúng số đó. Mất latest.json thì theo b1-<N> lớn nhất trên đĩa."""
+    if last_number:
+        return last_number + 1
     nums = [int(m.group(1)) for n in names if (m := re.fullmatch(r"b1-(\d+)", n))]
     return max(nums, default=0) + 1
+
+
+def stale(names, keep, newest):
+    """Thư mục bản cũ cần dời khỏi ổ /: mọi b1-N / auto-bN / b-auto-N (kể cả đuôi .dang-do-…) có N nhỏ hơn bản thứ `keep` tính từ `newest`."""
+    floor = newest - keep + 1
+    out = []
+    for n in names:
+        m = re.fullmatch(r"(?:b1-|auto-b|b-auto-)(\d+)(?:\..*)?", n)
+        if m and int(m.group(1)) < floor:
+            out.append(n)
+    return sorted(out)
+
+
+def shelve(path, tag=""):
+    """Dời `path` sang ARCHIVE (khác ổ đĩa nên là chép rồi gỡ bản gốc; không xoá dữ liệu). Liên kết tượng trưng thì để nguyên."""
+    if not os.path.lexists(path) or os.path.islink(path):
+        return
+    dest = os.path.join(ARCHIVE, os.path.basename(os.path.dirname(path)) + "__" + os.path.basename(path) + tag)
+    if os.path.exists(dest):
+        dest += f".{int(time.time())}"
+    os.makedirs(ARCHIVE, exist_ok=True)
+    print("dời sang kho:", path, "→", dest, flush=True)
+    shutil.move(path, dest)
+
+
+def tidy(number):
+    """Sau một bản dựng thành công: chỉ giữ KEEP bản mới nhất trên ổ /."""
+    for parent in (os.path.join(TEMPLATES, "assets", "sach"), os.path.join(TEST, "in"), TEST):
+        try:
+            names = os.listdir(parent)
+        except OSError:
+            continue
+        for name in stale(names, KEEP, number):
+            try:
+                shelve(os.path.join(parent, name))
+            except OSError as e:  # dời hỏng một thư mục thì để lần sau, không làm hỏng bản vừa dựng
+                print("không dời được:", name, f"{type(e).__name__}: {e}"[:200], flush=True)
 
 
 def read(path):
@@ -95,8 +141,9 @@ def build(lessons, number):
 
     work = os.path.join(TEST, "in", f"auto-b{number}")             # nằm trong ~/limio-test (container thấy là /work/in/…)
     assets, films = os.path.join(work, "assets"), os.path.join(work, "phim")
-    if os.path.exists(work):  # lượt trước dở dang: dời sang bên (không xoá), dựng lại từ đầu
-        os.rename(work, f"{work}.dang-do-{int(time.time())}")
+    # lượt trước mang số này bị lỗi giữa chừng: dời cả ba thư mục dở sang kho (không xoá), dựng lại từ đầu với đúng số này
+    for dirty in (work, os.path.join(TEST, f"b-auto-{number}"), os.path.join(TEMPLATES, "assets", "sach", f"b1-{number}")):
+        shelve(dirty, f".dang-do-{int(time.time())}")
     os.makedirs(assets), os.makedirs(films)
     run("cp", "-R", os.path.join(TEST, "in", "assets30") + "/.", assets)
     for lesson in lessons:
@@ -211,12 +258,13 @@ def once(last, rebuild=False):
         state = {**last, "sig": sig}
         save(state)
     if needs_build(lessons, sig, state):
-        number = max(next_number(names), (state or {}).get("number", 0) + 1)
+        number = next_number(names, (state or {}).get("number", 0))
         lat = build(lessons, number)
         state = {"number": number, "lessons": lessons, "sig": sig, "films": len(lessons) * 6, "lat": lat, "builtAt": int(time.time()),
                  "publish": "tự gửi sang 224 qua Vidgen (ship_book.py → video/fetch_book.py); xem trường ship", "rebuild": rebuild}
         save(state)
         print("dựng xong bản", number, "bài", lessons, flush=True)
+        tidy(number)
     if state and not (state.get("ship") or {}).get("done"):
         shipped = ship_book.ship(state, os.path.join(STATE_DIR, "gui"), log=lambda *a: print(*a, flush=True))
         if shipped.get("ship") != state.get("ship"):

@@ -283,6 +283,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .crest .medal .f { fill: var(--accent); stroke: none; }
 .crest h1 { font-size: 38pt; line-height: 1.02; }
 .crest h1.long { font-size: 28pt; }
+.crest .ipa { margin-top: -0.6mm; font: 400 12.5pt/1.2 "Charis SIL", "Noto Serif", serif; letter-spacing: 0.02em; color: var(--soft); font-style: normal; }
 .crest > p:last-child { font-style: italic; font-size: 11.5pt; line-height: 1.4; max-width: 124mm; }
 .motto { position: absolute; top: 183mm; bottom: 17mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 5mm; }
 .motto p { max-width: 128mm; padding: 4mm 6mm 4.4mm; background: var(--paper); border-block: 0.45mm solid var(--gold); font: 400 14.5pt/1.4 var(--display); color: var(--teal); }
@@ -483,9 +484,15 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 /* «About the authors» (thầy 08/12/2026): trang đôi sau mục lục. Huy hiệu chữ lồng thay ảnh chân dung (chưa có ảnh được duyệt). */
 .authors-page .team { text-align: center; font: italic 400 14pt var(--display); color: var(--gold); }
 .authors-page .team-lead { text-align: center; font-style: italic; color: var(--soft); max-width: 112mm; margin: 0 auto 2mm; }
-.authors { display: flex; flex-direction: column; gap: 7mm; margin-top: 3mm; }
-.authors.more { margin-top: 22mm; }
-.author { display: grid; grid-template-columns: 19mm 1fr; gap: 5mm; align-items: start; padding-top: 5mm; border-top: 0.3mm solid var(--rule); }
+.authors { display: flex; flex-direction: column; gap: 3.2mm; margin-top: 2mm; }
+.author { display: grid; grid-template-columns: 19mm 1fr; gap: 5mm; align-items: start; padding-top: 3.2mm; border-top: 0.3mm solid var(--rule); }
+/* «Learning technology in this book» (thầy 08/12/2026): trang đối diện bốn tác giả, mỗi công nghệ một dòng. */
+.edtech-page .lede { text-align: center; font-style: italic; color: var(--soft); max-width: 112mm; margin: 0 auto 3mm; }
+.edtech { display: flex; flex-direction: column; gap: 0; margin: 0; }
+.edtech > div { display: grid; grid-template-columns: 40mm 1fr; gap: 4mm; padding: 2.3mm 0; border-top: 0.3mm solid var(--rule); }
+.edtech dt { font: 400 12pt/1.25 var(--display); color: var(--teal); }
+.edtech dd { margin: 0; font-size: 10pt; line-height: 1.4; }
+.edtech-page .headpiece.low { margin-top: auto; max-height: 34mm; }
 .author .monogram { width: 19mm; height: 22mm; border-radius: 999px 999px 1.5mm 1.5mm; display: flex; align-items: center; justify-content: center;
   background: var(--teal); color: var(--foil); font: 400 15pt var(--display); letter-spacing: 0.04em; box-shadow: 0 0 0 0.8mm var(--paper), 0 0 0 1.1mm var(--gold); }
 .author .portrait { overflow: hidden; background: #f3e6c4; }

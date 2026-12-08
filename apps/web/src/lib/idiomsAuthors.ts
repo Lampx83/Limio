@@ -49,7 +49,8 @@ export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
     en: {
       title: "Dr.",
       name: "Nguyen Thi Huyen",
-      unit: "Lecturer and director of the Educational Technology program, Faculty of Education Science and Technology, Hanoi University of Science and Technology",
+      // thầy 08/12/2026: «chỉ ghi là faculty of Education thôi», «bỏ cái science technology»; tên trường giữ nguyên
+      unit: "Lecturer and director of the Educational Technology program, Faculty of Education, Hanoi University of Science and Technology",
       degree: "PhD in Educational Technology, National Central University, Taiwan",
     },
     vi: {
