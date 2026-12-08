@@ -128,9 +128,7 @@ const TECH_ICONS = {
     <path d="M40 10c2 1.6 3 3.6 3 6M38.6 13.4c1 .8 1.5 1.8 1.5 3" />`,
   write: `<path d="M8 9h21l6 6v24H8z"/><path d="M29 9v6h6"/><path d="M13 20h15M13 25h15M13 30h9"/>
     <path d="M27 36l3.6 3.6L42 26"/><path d="M38.5 5.5l4 4-12 12-5.2 1.2 1.2-5.2z"/><path class="f" d="M25.3 22.7l1.2-5.2 4 4z"/>`,
-  speak: `<path d="M6 10h22a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H15l-6 5v-5H6a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/>
-    <path d="M35 20h7a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-2v5l-6-5h-9a3 3 0 0 1-3-3v-3"/>
-    <circle class="f" cx="11" cy="18" r="1.4"/><circle class="f" cx="17" cy="18" r="1.4"/><circle class="f" cx="23" cy="18" r="1.4"/>`,
+  speak: `<rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 21a13 13 0 0 0 26 0M24 34v8M18 42h12"/><circle class="f" cx="24" cy="12" r="1.6"/><circle class="f" cx="24" cy="18" r="1.6"/>`,
   review: `<rect x="5" y="9" width="38" height="33" rx="2.5"/><path d="M5 17h38M14 5v8M34 5v8"/>
     <circle class="f" cx="12" cy="24" r="2"/><circle class="f" cx="24" cy="24" r="2"/><circle cx="36" cy="24" r="2"/>
     <circle class="f" cx="18" cy="33" r="2"/><circle cx="30" cy="33" r="2"/><path d="M14 24h8M26 24h8M20 33h8" stroke-dasharray="1.2 2"/>`,
@@ -146,7 +144,7 @@ function edtechPage(volume: Volume): Page {
     ["qr", "Square codes", "Scan a code on any page and the matching film, audio or exercise opens on limio.vn."],
     ...(volume.lessons.some((l) => l.ar) ? ([["ar", "Pictures that come alive", "Hold your phone over a picture with the AR seal and it plays its film."]] as Tool[]) : []),
     ["write", "Rosie reads your sentence", "In the online book, write your own sentence with an idiom. Rosie fixes only what needs fixing and adds one tip."],
-    ["speak", "Speak with Rosie", "Each lesson ends with a short talk out loud, using all six idioms."],
+    ["speak", "Say it with Rosie", "Under each idiom, tap the microphone in the online book and say your sentence out loud. Rosie listens and helps."],
     ["review", "Review at the right time", `Come back to each lesson 1, 3, 7, 14 and 30 days later. The plan on page ${pageOf("Your review plan")} keeps track.`],
     ...(songOf(volume) ? ([["song", "Sing along", "A song puts the idioms to music. Listen for them, then sing with Rosie."]] as Tool[]) : []),
   ];
