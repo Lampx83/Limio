@@ -850,15 +850,15 @@
      "key": "e002-t6",
      "type": "true_false",
      "prompt": "Is the following sentence using the idiom 'learn by heart' correctly?\n'She learned the speech by heart before the presentation.'",
-     "explanation": "Incorrect: this sentence is used correctly; a wrong context sentence is needed. 'learn by heart' means: to memorize by rote.",
+     "explanation": "Yes: the sentence uses the idiom correctly. 'learn by heart' means: to memorize something so well that you can say it without looking.",
      "options": [
       {
        "label": "True",
-       "isCorrect": false
+       "isCorrect": true
       },
       {
        "label": "False",
-       "isCorrect": true
+       "isCorrect": false
       }
      ]
     },
@@ -1095,7 +1095,7 @@
     {
      "key": "e003-s5",
      "type": "mcq",
-     "prompt": "Situation: 'A man and a woman met at a coffee shop and realized they felt an instant deep connection.' — which idiom describes this best?",
+     "prompt": "Situation: 'Two coworkers did not like each other at first, but after months of working together, they slowly started to have romantic feelings for each other.' — which idiom describes this best?",
      "explanation": "Answer: “fall in love” — to begin to love someone romantically.",
      "options": [
       {
@@ -1287,19 +1287,11 @@
     {
      "key": "e003-g5",
      "type": "fill_in",
-     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nfall ____ in love",
+     "prompt": "Fill in the missing part of the idiom (one word, no capital letters):\nfall in ____",
      "explanation": "Full form: “fall in love” — to begin to love someone romantically.",
      "options": [
       {
-       "label": "deeply",
-       "isCorrect": true
-      },
-      {
-       "label": "hard",
-       "isCorrect": true
-      },
-      {
-       "label": "madly",
+       "label": "love",
        "isCorrect": true
       }
      ]
@@ -1900,15 +1892,15 @@
      "key": "e005-t1",
      "type": "true_false",
      "prompt": "Is the following sentence using the idiom \"scared to death\" correctly?\n\"He was scared to death when he saw a spider on his hand.\"",
-     "explanation": "Incorrect: The sentence uses the idiom correctly in context. \"scared to death\" means: extremely frightened.",
+     "explanation": "Yes: the sentence uses the idiom correctly. \"scared to death\" means: extremely frightened.",
      "options": [
       {
        "label": "True",
-       "isCorrect": false
+       "isCorrect": true
       },
       {
        "label": "False",
-       "isCorrect": true
+       "isCorrect": false
       }
      ]
     },
