@@ -55,6 +55,24 @@ SAME = {
 # lặp đi lặp lại, quay ngang quay ngửa khi di chuột vào»): clip fam-<id>-c1 từ chân dung bo-nhan-vat/<id>.png; trang web phát không tiếng.
 FAMILY = {"rosie": "the little girl", "arthur": "the old grandfather", "claire": "the woman", "ben": "the man", "oscar": "the boy",
           "alfie": "the little boy in the green dinosaur costume", "june": "the old grandmother", "marmalade": "the ginger cat"}
+# Bản c2 (thầy 08/12: «ai cũng giống nhau, quay sang 2 bên… mỗi người nên có một biểu cảm riêng»): mỗi người một nét diễn hợp tính cách
+# ở mục «Meet Rosie's family». Không tả cử chỉ tay (tay sinh hay hỏng), không nói, chỉ mặt, đầu, vai, thân.
+FAMILY_MOVE = {
+    "rosie": "tilts the head to one side with a puzzled look, eyes wide and curious, then suddenly understands and breaks into a big bright grin, "
+             "bouncing up and down once on her toes so the curls bounce",
+    "arthur": "raises his bushy eyebrows and narrows the eyes with a twinkle as if remembering a funny old story, gives a slow knowing nod, "
+              "then chuckles warmly so the shoulders shake gently and the eyes crinkle",
+    "claire": "listens with a warm patient smile, gives a small encouraging nod, then raises one eyebrow playfully as if to say 'really?', "
+              "and softens into a kind laugh",
+    "ben": "beams a big cheerful grin, gives a cheeky wink, puffs out the chest proudly like a happy baker, then laughs heartily with the head tipping back a little",
+    "oscar": "leans forward with curiosity, eyes growing wide behind the glasses, looks up thinking hard for a moment, "
+             "then lights up with an excited 'aha' smile",
+    "alfie": "wiggles from side to side playfully, scrunches up the nose and giggles, the dinosaur hood spikes wobbling, "
+             "holding the wooden spoon still against the chest",
+    "june": "peers over the top of her glasses with a gentle knowing smile, tilts the head kindly, then gives a soft delighted laugh with rosy cheeks",
+    "marmalade": "lifts the chin proudly and looks down the nose like a little king, gives one slow cat blink, the ears twitch, "
+                 "the tail swishes once and curls back around the paws",
+}
 HOLD_MAX = 900                    # giây một việc được đứng chờ máy sinh đổi chế độ khi đang giữ lượt GPU; quá thì trả lượt cho người khác
 # Thầy 07/12/2026: «Chuyển hết sang FIT1»: IMAGES_VIA=vidgen thì khung phim bài (bai…-den/F/T/P) không chạy trên 232 nữa mà gửi
 # POST /images khổ "hd" kèm ảnh mẫu, vào hàng ảnh của Vidgen (máy FIT1, Vidgen tự gom theo mô hình); 232 chỉ chạy clip LTX và soát.
@@ -264,10 +282,16 @@ def body_for(key, shots):
         return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(c["frame"])), "prompt": f"{prompt} {CLEAN}"}
     if key.startswith("fam-"):                                    # chân dung động trang giới thiệu (FAMILY)
         who = key[4:].rsplit("-", 1)[0]; subject = FAMILY[who]
-        move = (f"{subject.capitalize()} sits in the same spot facing the camera and gently comes alive: slowly turns its head to look to one side, "
-                "then to the other side, then back to the camera, blinks slowly, the ears twitch and the tail curls softly" if who == "marmalade" else
-                f"{subject.capitalize()} stays standing in the same spot facing the camera and gently comes alive: slowly turns the head to look to one side, "
-                "then to the other side, then back to the camera with a warm smile, blinks naturally and breathes softly, the arms stay relaxed and still")
+        version = key.rsplit("-", 1)[1]
+        if version == "c1":                                       # bản đầu: ai cũng quay hai bên (thầy chê giống nhau)
+            act = ("slowly turns its head to look to one side, then to the other side, then back to the camera, blinks slowly, the ears twitch and the tail curls softly"
+                   if who == "marmalade" else
+                   "slowly turns the head to look to one side, then to the other side, then back to the camera with a warm smile, blinks naturally and breathes softly")
+        else:
+            act = FAMILY_MOVE[who]
+        pose = "sits in the same spot facing the camera" if who == "marmalade" else "stays standing in the same spot facing the camera"
+        still = "" if who in ("marmalade", "alfie") else ", the arms stay relaxed at the sides"
+        move = f"{subject.capitalize()} {pose} and gently comes alive: {act}{still}"
         p = (f"Animated feature film shot, smooth gentle animation, same character and art style as the picture. {move}. "
              f"Static camera, the plain warm studio backdrop stays the same, the whole character stays inside the frame. Nobody speaks, only quiet room tone. {CLEAN}")
         return {"kind": "clip", "size": "16:9", "seconds": 5, "seed": seed, "image": b64(path_of("nv_" + who)), "prompt": p}

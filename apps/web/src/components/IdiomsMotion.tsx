@@ -217,8 +217,8 @@ export const MOTION_CSS = `
 .id-cta:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:idSheen 5s ease-in-out 1.2s infinite}
 .id-lift{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .id-lift:hover{transform:translate3d(0,-6px,0);box-shadow:0 26px 44px -24px rgba(80,50,10,.55)}
-.id-zoom img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.id-zoom:hover img{transform:scale(1.06)}
+.id-zoom img,.id-zoom video{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.id-zoom:hover img,.id-zoom:hover video{transform:scale(1.06)}
 .id-tilt{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .id-tilt:hover{transform:rotate(0deg) translate3d(0,-6px,0) scale(1.04)}
 
@@ -242,6 +242,6 @@ export const MOTION_CSS = `
   .id-armed:not(.id-in) .id-r{opacity:1}.id-armed.id-in .id-r{animation:none}
   .id-float,.id-float-slow,.id-glow,.id-cta:after{animation:none}
   .id-ar-run *{animation:none!important}
-  .id-lift,.id-zoom img,.id-tilt{transition:none}
+  .id-lift,.id-zoom img,.id-zoom video,.id-tilt{transition:none}
 }
 `;
