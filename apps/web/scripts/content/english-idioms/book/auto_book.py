@@ -105,8 +105,10 @@ def build(lessons, number):
             run("cp", src, os.path.join(films, name + ".mp4"))
             if name.startswith("intro"):
                 poster(src, os.path.join(assets, f"phim-{name}.jpg"))
-            else:  # ảnh chờ: khung cảnh quay gốc không chữ
+            elif os.path.exists(path_of(f"{name}-den")):  # ảnh chờ: khung cảnh quay gốc không chữ
                 run("ffmpeg", "-y", "-loglevel", "error", "-i", path_of(f"{name}-den"), "-vf", "scale=1280:-2", "-q:v", "3", os.path.join(assets, f"phim-{name}.jpg"))
+            else:  # khung gốc đang được sinh lại (soát dời bản cũ sang bên): lấy một khung hình của phim đã ráp
+                poster(src, os.path.join(assets, f"phim-{name}.jpg"))
     # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test); container có thể đã tắt
     subprocess.run(["docker", "start", "limio-test-node"], capture_output=True)
     rel = os.path.relpath(assets, TEST)
