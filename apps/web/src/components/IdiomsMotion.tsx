@@ -222,6 +222,19 @@ export const MOTION_CSS = `
 .id-tilt{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .id-tilt:hover{transform:rotate(0deg) translate3d(0,-6px,0) scale(1.04)}
 
+/* Rosie công nghệ (IdiomsRosieTech): quỹ đạo quay chậm, bệ sáng thở, sóng âm nhảy */
+@keyframes idOrbit{to{transform:rotate(360deg)}}
+.id-orbit{animation:idOrbit 48s linear infinite}
+.id-orbit-rev{animation-duration:64s;animation-direction:reverse}
+@keyframes idHolo{0%,100%{opacity:.35}50%{opacity:.9}}
+.id-holo{animation:idHolo 3.6s ease-in-out infinite}
+@keyframes idWave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.id-wave{transform-box:fill-box;transform-origin:bottom;animation:idWave 1.1s ease-in-out infinite}
+@keyframes idScreen{0%{opacity:0}3%,25%{opacity:1}28%,100%{opacity:0}}
+.id-screen{animation:idScreen 12s linear infinite both}
+@keyframes idProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.id-progress{transform-box:fill-box;transform-origin:left;animation:idProgress 3s linear infinite}
+
 /* Demo AR: vòng 9 giây. 0–18% điện thoại trượt tới, 18–34% khung quét dò tranh, 34–86% phim chạy, 86–100% lùi ra. */
 .id-ar-phone{transform:rotate(5deg)}
 .id-ar-film,.id-ar-lock,.id-ar-badge{opacity:1}
@@ -240,7 +253,7 @@ export const MOTION_CSS = `
 
 @media (prefers-reduced-motion:reduce){
   .id-armed:not(.id-in) .id-r{opacity:1}.id-armed.id-in .id-r{animation:none}
-  .id-float,.id-float-slow,.id-glow,.id-cta:after{animation:none}
+  .id-float,.id-float-slow,.id-glow,.id-cta:after,.id-orbit,.id-holo,.id-wave,.id-screen,.id-progress{animation:none}
   .id-ar-run *{animation:none!important}
   .id-lift,.id-zoom img,.id-zoom video,.id-tilt{transition:none}
 }

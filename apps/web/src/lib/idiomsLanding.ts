@@ -159,6 +159,8 @@ export interface IdiomsCopy {
   switchTo: string;
   rosieHi: string;
   rosieAlt: string;
+  /** Nhãn các ô công nghệ bay quanh Rosie ở lời mời cuối (IdiomsRosieTech). */
+  rosieTech: { film: string; scan: string; speak: string; rosie: string; quiz: string };
   switchLabel: string;
   footnote: string;
 }
@@ -287,7 +289,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     closing: "Ready for your first idiom?",
     switchTo: "Tiếng Việt",
     rosieHi: "Hi, I'm Rosie! Come and learn idioms with my family.",
-    rosieAlt: "Rosie waving hello",
+    rosieAlt: "Rosie holding a storybook and a phone playing an idiom film, with her dog Biscuit at her feet",
+    rosieTech: { film: "Short films", scan: "Scan the book", speak: "Speak with Rosie", rosie: "Rosie checks your sentence", quiz: "Quick quiz" },
     switchLabel: "Xem trang bằng tiếng Việt",
     footnote: "English Idioms is a Limio course.",
   },
@@ -414,7 +417,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     closing: "Sẵn sàng cho thành ngữ đầu tiên chưa?",
     switchTo: "English",
     rosieHi: "Chào bạn, mình là Rosie! Học thành ngữ cùng gia đình mình nhé.",
-    rosieAlt: "Rosie vẫy tay chào",
+    rosieAlt: "Rosie ôm cuốn sách, cầm điện thoại đang chiếu phim thành ngữ, chú chó Biscuit ngồi dưới chân",
+    rosieTech: { film: "Phim ngắn", scan: "Quét sách", speak: "Nói cùng Rosie", rosie: "Rosie sửa câu", quiz: "Câu đố nhanh" },
     switchLabel: "View this page in English",
     footnote: "English Idioms là một khoá học của Limio.",
   },
