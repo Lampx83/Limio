@@ -742,6 +742,12 @@
     touch = null;
     if (way) go(index + way);
   });
+  // Bản in (mã QR thay cho nút bấm) chỉ có khi bản dựng kèm book.pdf: hỏi một byte, có thì hiện nút tải.
+  if (location.protocol.startsWith("http")) {
+    fetch(asset("book.pdf"), { headers: { Range: "bytes=0-0" } })
+      .then((res) => { if (res.ok) { $("pdf").href = asset("book.pdf"); $("pdf").hidden = false; } })
+      .catch(() => {});
+  }
   if (!document.documentElement.requestFullscreen) $("full").hidden = true;
   $("full").addEventListener("click", () => {
     const request = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();

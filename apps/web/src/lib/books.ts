@@ -16,6 +16,7 @@ export const BOOK_TYPES: Record<string, string> = {
   jpg: "image/jpeg",
   webp: "image/webp",
   mp4: "video/mp4",
+  pdf: "application/pdf",
 };
 
 export function findBook(slug: string): { courseSlug: string } | null {

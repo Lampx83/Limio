@@ -6,7 +6,9 @@
   python3 auto_book.py rebuild    # dựng bản mới ngay dù phim không đổi (khi sửa khuôn sách), rồi gửi sang 224
   python3 auto_book.py pdf [N]    # khi có người yêu cầu: in PDF của bản b1-N (mặc định bản mới nhất), giải mã thử QR, ra book-print.pdf
 
-Dựng tự động KHÔNG in PDF (thầy dặn 08/12/2026: PDF chỉ sinh khi được yêu cầu).
+Bản in cho nhà in (book-print.pdf, ~250 MB) vẫn chỉ sinh khi được yêu cầu (thầy dặn 08/12/2026). Riêng bản tải về cho người đọc thì thầy yêu cầu
+nút tải PDF trên sách lật (12/2026): mỗi bản dựng kèm lat/book.pdf đã nén (shrink_pdf.py), mã QR thay cho nút bấm. In hỏng thì sách vẫn đăng, chỉ
+không có nút PDF.
 
 Nguồn: ~/idiom-film/build.json (idiom-build ghi bài nào đã ráp) và ~/idiom-templates/out-auto/l<mã>/ (video đã ráp). Với mỗi bài đã ráp, đặt
 bai<mã><a–f>.mp4 và intro<mã>.mp4 vào thư mục phim, ảnh chờ phim-*.jpg vào thư mục ảnh rồi chạy đúng chuỗi dựng đã dùng cho bản 17:
@@ -117,7 +119,7 @@ def build(lessons, number):
     run("mkdir", "-p", target)
     run("cp", "-R", os.path.join(TEST, f"b-auto-{number}") + "/.", target)
     book = os.path.join(TEST, "code", "apps", "web", "scripts", "content", "english-idioms", "book")
-    for name in ("check.py", "assemble.py", "try_volume.py"):
+    for name in ("check.py", "assemble.py", "try_volume.py", "shrink_pdf.py"):
         run("cp", os.path.join(book, name), target)
     run("cp", "-R", os.path.join(book, "reader"), target)
     docker = render_docker()
@@ -125,7 +127,20 @@ def build(lessons, number):
     run("python3", os.path.join(target, "assemble.py"), target, films, os.path.join(target, "lat"))
     os.makedirs(os.path.join(target, "thu"), exist_ok=True)
     run(*docker, f"b1-{number}/try_volume.py", f"b1-{number}/lat", f"b1-{number}/thu")
+    try:
+        make_download_pdf(number)
+    except (subprocess.SubprocessError, OSError) as e:  # sách vẫn đăng, chỉ thiếu nút PDF
+        print("không in được PDF tải về:", f"{type(e).__name__}: {e}"[:300], flush=True)
     return os.path.join(target, "lat")
+
+
+def make_download_pdf(number):
+    """PDF cho người đọc tải (nút PDF trên sách lật): bản in còn mã QR, ảnh thu nhỏ, ra b1-<number>/lat/book.pdf."""
+    folder = f"b1-{number}"
+    run(*render_docker(), f"{folder}/render.py", folder, "--pdf")
+    run("docker", "run", "--rm", "-e", "HOME=/tmp", "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "sh", "vidgen-render:1", "-c",
+        f"pip install -q --user pypdf pillow >/dev/null 2>&1 && python3 {folder}/shrink_pdf.py {folder}/book.pdf {folder}/lat/book.pdf"
+        f" && chown {os.getuid()}:{os.getgid()} {folder}/lat/book.pdf")
 
 
 def render_docker():
