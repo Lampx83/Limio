@@ -31,7 +31,7 @@ def quality_for(key):
 
 def put_image(path, title):
     req = urllib.request.Request(f"{BASE}/images?title={urllib.request.quote(title)}&role=free", method="PUT", data=open(path, "rb").read(),
-                                 headers={"Authorization": "Bearer " + KEY, "User-Agent": "curl/8.7.1", "Content-Type": "image/png"})
+                                 headers={"Authorization": "Bearer " + KEY, "User-Agent": "curl/8.7.1", "Content-Type": "image/jpeg" if path.endswith(".jpg") else "image/png"})
     with urllib.request.urlopen(req, timeout=300) as r: return json.loads(r.read())["id"]
 
 
@@ -42,12 +42,29 @@ def portrait_id(w):
     return st[k]
 
 
+def pair_id(a, b):
+    """Hai chân dung ghép cạnh nhau thành một ảnh mẫu (08/12: cảnh 4 người, API nhận tối đa 3 ảnh mẫu nên v18-k1 cứ thiếu Bống)."""
+    k = f"lib-pair-{a}-{b}"
+    if not st.get(k):
+        out = os.path.join(OUT, "nhan-vat", f"cap-{a}-{b}.jpg")     # JPEG 1280 px (~0,5 MB): PNG 6,5 MB tải lên bị đứt (SSLEOF 08/12)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path_of("nv_" + a), "-i", path_of("nv_" + b),
+                        "-filter_complex", "[0]scale=-2:1280[x];[1]scale=-2:1280[y];[x][y]hstack", "-q:v", "3", out], check=True)
+        st[k] = put_image(out, f"Vietnamese Idioms · chân dung {a} + {b}"); save(); print("tải cặp chân dung", a, b, flush=True)
+    return st[k]
+
+
+def refs_for(who):
+    """Mã ảnh mẫu cho danh sách nhân vật: tối đa 3; người thứ 3 và 4 ghép chung một ảnh."""
+    if len(who) <= 3: return [portrait_id(w) for w in who]
+    return [portrait_id(who[0]), portrait_id(who[1]), pair_id(who[2], who[3])]
+
+
 def submit(key):
     b = body_for(key)
     if key.startswith("cast-"):                       # chân dung dọc Full HD, không ảnh mẫu
         req = {"prompt": b["prompt"], "ratio": "hd-dọc", "quality": QUALITY, "negative_prompt": b["negative_prompt"], "count": 1}
     else:
-        refs = [portrait_id(d[3:]) for d in needs(key) if d.startswith("nv_")][:3]
+        refs = refs_for([d[3:] for d in needs(key) if d.startswith("nv_")])
         q = quality_for(key)
         req = {"prompt": b["prompt"], "ratio": "hd", "reference": refs, "quality": q, "negative_prompt": neg_for(key), "count": 1}
     if req["quality"] == "fast": req.pop("negative_prompt")   # Vidgen: «fast» bỏ qua đề âm và từ chối nếu gửi; lỗi tay chân, chữ do vi_soat bắt
