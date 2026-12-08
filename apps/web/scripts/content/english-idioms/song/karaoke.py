@@ -37,6 +37,19 @@ MEANING = {  # cụm thành ngữ Book 1 có trong lời bài hát (đã đối 
     "cry over spilled milk": "be upset about something that cannot be changed",
 }
 IDIOMS = list(MEANING)
+TITLE, SUBTITLE = "Leo's First Week", "English Idioms · Book 1 · Everyday Favorites"
+
+
+def use_config(path):
+    """Bài hát từng Lesson (thầy 08/12/2026: mỗi Lesson một bài, đủ thành ngữ của bài): tên bài, dòng phụ, nhãn phần bài và các thành ngữ
+    (cụm đúng như được hát → nghĩa ngắn) đọc từ tệp JSON (song/lessons/book1-lN.json) thay cho bộ mặc định của «Leo's First Week»."""
+    global MEANING, IDIOMS, TITLE, SUBTITLE, CHIP
+    cfg = json.load(open(path, encoding="utf-8"))
+    MEANING = {i["sung"].lower(): i["meaning"] for i in cfg["idioms"]}
+    IDIOMS = sorted(MEANING, key=len, reverse=True)
+    TITLE, SUBTITLE = cfg["title"], cfg["subtitle"]
+    CHIP = {k: tuple(v) for k, v in cfg.get("chips", {}).items()} or CHIP
+    return cfg
 SCENES = {  # phần bài hát → ảnh khung phim (đã soát; không dùng khung đang sinh lại)
     "Verse 1": ["bai601a-den", "bai601e-den"], "Verse 2": ["bai602a-den", "bai602b-den"], "Verse 3": ["bai603b-den", "bai603d-T"],
     "Verse 4": ["bai604a-P", "bai604c-den"], "Verse 5": ["bai605b-den", "bai605e-den"], "Outro": ["bai604e-P", "bai603a-P"],
@@ -57,7 +70,7 @@ def idiom_runs(words):
     """[(j0, j1, cụm)]: các đoạn chữ liền nhau trong dòng thuộc một thành ngữ (so theo chữ đã bỏ dấu câu, không phân biệt hoa thường)."""
     toks, runs = [tok(w["w"]) for w in words], []
     for phrase in IDIOMS:
-        ph = phrase.split()
+        ph = [tok(x) for x in phrase.split()]
         for i in range(len(toks) - len(ph) + 1):
             if toks[i:i + len(ph)] == ph:
                 runs.append((i, i + len(ph) - 1, phrase))
@@ -489,7 +502,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--words"), ap.add_argument("--audio"), ap.add_argument("--out"), ap.add_argument("--bg", default="stills")
     ap.add_argument("--bgfile"), ap.add_argument("--seconds", type=float, default=0), ap.add_argument("--preview", type=float, default=0)
+    ap.add_argument("--config", help="song/lessons/book1-lN.json: bài hát của một Lesson")
     a = ap.parse_args()
+    if a.config:
+        use_config(a.config)
     data = json.load(open(a.words, encoding="utf-8"))
     lines = [Line(l) for l in data["lines"]]
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.audio]).decode().strip())
@@ -502,10 +518,10 @@ def main():
     panel = Image.new("RGB", (1640, 250), NAVY)
     rim = Image.new("RGBA", (1640, 250), (0, 0, 0, 0))
     ImageDraw.Draw(rim).rounded_rectangle((0, 0, 1639, 249), 44, outline=(255, 255, 255, 60), width=2)
-    title = gradient_text("Leo's First Week", 168)
+    title = gradient_text(TITLE, 168 if len(TITLE) <= 18 else 132)
     sub = Image.new("RGBA", (1400, 90), (0, 0, 0, 0))
     sf = font(SEMI, 44)
-    ImageDraw.Draw(sub).text((700 - sf.getlength("English Idioms · Book 1 · Everyday Favorites") / 2, 10), "English Idioms · Book 1 · Everyday Favorites", font=sf, fill=(255, 255, 255, 235))
+    ImageDraw.Draw(sub).text((700 - sf.getlength(SUBTITLE) / 2, 10), SUBTITLE, font=sf, fill=(255, 255, 255, 235))
     thanks = gradient_text("Thank you!", 140)
     chips = {k: pill(k, c) for k, c in CHIP.items()}
     PANEL_X, PANEL_Y = (W - 1640) // 2, 780

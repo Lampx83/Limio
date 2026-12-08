@@ -1,0 +1,64 @@
+{
+ "title": "Think It, Plan It",
+ "subtitle": "English Idioms · Book 1 · Lesson 4",
+ "chips": {
+  "Verse 1": [
+   255,
+   138,
+   101
+  ],
+  "Verse 2": [
+   102,
+   187,
+   106
+  ],
+  "Verse 3": [
+   171,
+   117,
+   230
+  ],
+  "Chorus": [
+   38,
+   198,
+   218
+  ]
+ },
+ "idioms": [
+  {
+   "sung": "don't get your hopes up",
+   "film": "bai604a",
+   "idiom": "don't get your hopes up",
+   "meaning": "don't expect too much"
+  },
+  {
+   "sung": "wait and see",
+   "film": "bai604b",
+   "idiom": "wait and see",
+   "meaning": "to do nothing yet and find out later what happens"
+  },
+  {
+   "sung": "sleep on it",
+   "film": "bai604c",
+   "idiom": "sleep on it",
+   "meaning": "to wait until tomorrow before you decide"
+  },
+  {
+   "sung": "plan of action",
+   "film": "bai604d",
+   "idiom": "plan of action",
+   "meaning": "a clear list of what to do to reach a goal"
+  },
+  {
+   "sung": "go with the flow",
+   "film": "bai604e",
+   "idiom": "go with the flow",
+   "meaning": "to relax and accept what happens"
+  },
+  {
+   "sung": "make up your mind",
+   "film": "bai604f",
+   "idiom": "make up one's mind",
+   "meaning": "to decide"
+  }
+ ]
+}

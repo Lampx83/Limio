@@ -1,0 +1,64 @@
+{
+ "title": "Hearts Feel New",
+ "subtitle": "English Idioms · Book 1 · Lesson 3",
+ "chips": {
+  "Verse 1": [
+   255,
+   138,
+   101
+  ],
+  "Verse 2": [
+   102,
+   187,
+   106
+  ],
+  "Verse 3": [
+   171,
+   117,
+   230
+  ],
+  "Chorus": [
+   38,
+   198,
+   218
+  ]
+ },
+ "idioms": [
+  {
+   "sung": "love at first sight",
+   "film": "bai603a",
+   "idiom": "love at first sight",
+   "meaning": "loving someone the very first moment you see them"
+  },
+  {
+   "sung": "break the ice",
+   "film": "bai603b",
+   "idiom": "break the ice",
+   "meaning": "to make people feel relaxed when they first meet"
+  },
+  {
+   "sung": "break my heart",
+   "film": "bai603c",
+   "idiom": "break someone's heart",
+   "meaning": "to make someone very sad"
+  },
+  {
+   "sung": "long time no see",
+   "film": "bai603d",
+   "idiom": "long time no see",
+   "meaning": "a friendly hello to someone you have not met for a long while"
+  },
+  {
+   "sung": "fall in love",
+   "film": "bai603e",
+   "idiom": "fall in love",
+   "meaning": "to start to love someone"
+  },
+  {
+   "sung": "none of your business",
+   "film": "bai603f",
+   "idiom": "none of someone's business",
+   "meaning": "something that does not concern you"
+  }
+ ]
+}

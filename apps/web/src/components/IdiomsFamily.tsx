@@ -94,7 +94,8 @@ export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy
             <div className="min-w-0">
               <p className="text-sm font-medium text-[#a8803a]">{p.age}</p>
               <h3 className="mt-1 text-4xl font-semibold text-[#0f4a45]" style={{ fontFamily: serif }}>{p.name}</h3>
-              <p className="mt-1 text-slate-600">{p.role}</p>
+              {/* tuổi đã ở dòng trên: bỏ số tuổi đầu vai trò («72, loves old stories» → «loves old stories») */}
+              <p className="mt-1 text-slate-600">{p.role.replace(/^\d+(\s*tuổi)?,\s*/, "")}</p>
               <p className="mt-5 text-lg leading-relaxed text-slate-700">{p.about}</p>
 
               <dl className="mt-6 grid gap-4 sm:grid-cols-2">

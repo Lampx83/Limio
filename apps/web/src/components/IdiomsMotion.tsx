@@ -104,18 +104,33 @@ export function StatCell({ value, label, fontFamily }: { value: string; label: s
 export function LivePortrait({ img, alt }: { img: string; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
+  const leaving = useRef(false);
   const play = () => {
     const v = ref.current;
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    leaving.current = false;
+    v.loop = true;
     setOn(true);
     void v.play().catch(() => setOn(false));
   };
+  // Thầy 08/12: bỏ chuột ra thì nhân vật cử động tiếp cho tới khi về dáng ban đầu, không nhảy về khung đầu. Clip đi tới rồi đi lùi
+  // (khung ở giây t giống khung ở giây dài−t), nên đang ở nửa đầu thì chuyển sang khung giống hệt ở nửa sau và chạy nốt: đường về ngắn nhất.
   const stop = () => {
-    ref.current?.pause();
+    const v = ref.current;
+    if (!v || v.paused) return setOn(false);
+    leaving.current = true;
+    v.loop = false;
+    if (Number.isFinite(v.duration) && v.currentTime < v.duration / 2) v.currentTime = v.duration - v.currentTime;
+  };
+  const ended = () => {
+    if (!leaving.current) return;
+    leaving.current = false;
     setOn(false);
+    const v = ref.current;
+    if (v) v.currentTime = 0;
   };
   return (
-    <div className="relative" onMouseEnter={play} onMouseLeave={stop} onTouchStart={() => (on ? stop() : play())}>
+    <div className="relative" onMouseEnter={play} onMouseLeave={stop} onTouchStart={() => (on && !leaving.current ? stop() : play())}>
       <Image src={`/brand/idioms/family-${img}-live.jpg`} alt={alt} width={480} height={600} className="aspect-[4/5] h-auto w-full object-cover" />
       <video
         ref={ref}
@@ -126,6 +141,7 @@ export function LivePortrait({ img, alt }: { img: string; alt: string }) {
         preload="none"
         aria-hidden="true"
         tabIndex={-1}
+        onEnded={ended}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}
       />
     </div>

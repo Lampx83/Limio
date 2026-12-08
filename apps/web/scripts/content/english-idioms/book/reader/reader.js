@@ -189,6 +189,28 @@
     node.addEventListener("click", shut);
     return node;
   };
+  const WIDE = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
+  const NARROW = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';
+  /** Nút toàn màn hình của khung phim: cả khung (nút, thanh tua) lên toàn màn hình; iPhone không cho thì dùng trình phát của máy. */
+  const widen = (video) => {
+    const node = el("button", { className: "wide" });
+    const dress = () => {
+      const on = !!document.fullscreenElement && document.fullscreenElement === node.parentNode;
+      node.innerHTML = on ? NARROW : WIDE;
+      node.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+      node.title = on ? "Exit full screen" : "Full screen";
+    };
+    dress();
+    document.addEventListener("fullscreenchange", dress);
+    node.addEventListener("click", () => {
+      const screen = node.parentNode;
+      if (document.fullscreenElement === screen) return void Promise.resolve(document.exitFullscreen()).catch(() => {});
+      if (screen.requestFullscreen) return void Promise.resolve(screen.requestFullscreen()).catch(() => video.webkitEnterFullscreen?.());
+      video.webkitEnterFullscreen?.();
+    });
+    if (!document.fullscreenEnabled && !video.webkitEnterFullscreen) node.hidden = true;
+    return node;
+  };
   /** Bức tranh sống dậy: phim chiếu đủ khung hình ngay tại chỗ bức tranh. Chạm vào hình để dừng hay chạy tiếp. */
   function makeScreen(id) {
     const video = el("video", { src: asset(`videos/${id}.mp4`), autoplay: true, playsInline: true });
@@ -196,7 +218,7 @@
     const tap = el("button", { className: "tap" });
     const seek = el("input", { className: "seek", type: "range", min: 0, max: 1000, value: 0 });
     seek.setAttribute("aria-label", "Move through the film");
-    const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm));
+    const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm), widen(video));
     const dress = (state) => {
       node.dataset.state = state;
       tap.innerHTML = `<span class="knob">${state === "ended" ? AGAIN : PLAY}</span>`;
@@ -231,6 +253,7 @@
     const { node, video, restore } = film;
     film = null;
     video.pause();
+    if (document.fullscreenElement === node) Promise.resolve(document.exitFullscreen()).catch(() => {});
     node.remove();
     restore?.();
   }
@@ -656,6 +679,14 @@
     if (!$("sheet").hidden) {
       if (event.key === "Escape") closeSheet();
       return;
+    }
+    // phim đang toàn màn hình: cách là dừng/chạy, mũi tên tua 5 giây, không lật trang
+    if (film && document.fullscreenElement === film.node) {
+      const { video } = film;
+      if (event.key === " ") video.paused ? video.play()?.catch(() => {}) : video.pause();
+      else if (event.key === "ArrowRight" || event.key === "ArrowLeft") video.currentTime = Math.max(0, video.currentTime + (event.key === "ArrowRight" ? 5 : -5));
+      else return;
+      return void event.preventDefault();
     }
     // đang đứng trong khung phim thì phím mũi tên là để tua, không lật trang
     if (event.target.tagName === "TEXTAREA" || event.target.tagName === "INPUT") return void (event.key === "Escape" && event.target.blur());
@@ -1124,4 +1155,75 @@
   dress();
   layout();
   if (index > 0) $("hint").classList.add("gone");
+  speakUi();
 })();
+
+/**
+ * Đổi ngôn ngữ giao diện sách lật Anh ⇄ Việt (thầy 08/12/2026: «khi xem flip book thì có thể chuyển ngôn ngữ»). Chỉ đổi phần khung
+ * (thanh công cụ, chân trang, nhãn số trang, lời nhắc), nội dung trang sách giữ ngôn ngữ của sách. Mặc định là ngôn ngữ của sách
+ * (data-base, sách tiếng Việt đổi thành "vi" qua ui-vi.json); lựa chọn của người đọc được nhớ trong localStorage.
+ */
+function speakUi() {
+  const button = document.getElementById("lang");
+  if (!button) return;
+  // id → [chữ trên nút, nhãn đọc màn hình]; null là giữ nguyên
+  const UI = {
+    en: {
+      "lesson-open": ["Lesson", "Back to the lesson on limio.vn"], "quiz-open": ["Quiz", "Quiz"], "read-open": ["Large text", "Large text"],
+      "contents-open": ["Pages", "All pages"], sound: ["Sound", "Page sound"], zoom: ["Zoom", "Magnify"], pdf: ["PDF", "Download the printed book (PDF)"],
+      full: [null, "Full screen"], prev: [null, "Previous page"], next: [null, "Next page"], slider: [null, "Go to page"], "sheet-close": ["Close", null],
+      book: [null, "Book. Use the left and right arrow keys to turn pages."], unzoom: ["Fit page", null], invite: ["Read this page in large text", null],
+    },
+    vi: {
+      "lesson-open": ["Bài học", "Quay lại bài học trên limio.vn"], "quiz-open": ["Luyện tập", "Luyện tập"], "read-open": ["Chữ lớn", "Chữ lớn"],
+      "contents-open": ["Trang", "Tất cả các trang"], sound: ["Âm thanh", "Âm thanh lật trang"], zoom: ["Phóng to", "Phóng to"], pdf: ["PDF", "Tải sách in (PDF)"],
+      full: [null, "Toàn màn hình"], prev: [null, "Trang trước"], next: [null, "Trang sau"], slider: [null, "Đến trang"], "sheet-close": ["Đóng", null],
+      book: [null, "Sách. Dùng phím mũi tên trái, phải để lật trang."], unzoom: ["Vừa trang", null], invite: ["Đọc trang này bằng chữ lớn", null],
+    },
+  };
+  const HINT = {
+    en: ["Drag a page corner, click, or use the arrow keys", "Swipe to turn the page. Pinch to zoom."],
+    vi: ["Kéo góc trang, bấm, hoặc dùng phím mũi tên", "Vuốt để lật trang. Chụm hai ngón để phóng to."],
+  };
+  // nhãn số trang do flip-core viết ra (tiếng Anh, hoặc tiếng Việt ở sách tiếng Việt): dịch qua lại
+  const LABEL = {
+    vi: [[/^Back cover$/, "Bìa sau"], [/^Cover$/, "Bìa"], [/^Pages (\d+)–(\d+) of (\d+)$/, "Trang $1–$2 / $3"], [/^Page (\d+) of (\d+)$/, "Trang $1 / $2"], [/^Pages (\d+)–(\d+)$/, "Trang $1–$2"], [/^Page (\d+)$/, "Trang $1"]],
+    en: [[/^Bìa sau$/, "Back cover"], [/^Bìa$/, "Cover"], [/^Trang (\d+)–(\d+) \/ (\d+)$/, "Pages $1–$2 of $3"], [/^Trang (\d+) \/ (\d+)$/, "Page $1 of $2"], [/^Trang (\d+)–(\d+)$/, "Pages $1–$2"], [/^Trang (\d+)$/, "Page $1"]],
+  };
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  let lang = button.dataset.base || "en";
+  try { lang = localStorage.getItem("flip-ui-lang") || lang; } catch { /* trình duyệt chặn bộ nhớ: dùng mặc định */ }
+  const relabel = (node) => {
+    for (const [re, to] of LABEL[lang]) if (re.test(node.textContent)) { node.textContent = node.textContent.replace(re, to); return; }
+  };
+  const apply = () => {
+    for (const [id, [text, label]] of Object.entries(UI[lang])) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (text !== null) {
+        const span = node.querySelector(":scope > span");
+        if (span) span.textContent = text;
+        else { const last = [...node.childNodes].reverse().find((c) => c.nodeType === 3 && c.textContent.trim()); if (last) last.textContent = ` ${text}`; else node.textContent = text; }
+      }
+      if (label !== null) { node.setAttribute("aria-label", label); if (node.hasAttribute("title")) node.title = label; }
+    }
+    const hint = document.getElementById("hint");
+    if (hint) hint.textContent = HINT[lang][coarse ? 1 : 0];
+    const where = document.getElementById("where");
+    if (where) relabel(where);
+    const other = lang === "vi" ? "en" : "vi";
+    button.querySelector("b").textContent = other.toUpperCase();
+    const name = other === "vi" ? "Tiếng Việt" : "English";
+    button.setAttribute("aria-label", name);
+    button.title = name;
+    document.documentElement.lang = lang;
+  };
+  const where = document.getElementById("where");
+  if (where) new MutationObserver(() => relabel(where)).observe(where, { childList: true, characterData: true, subtree: true });
+  button.addEventListener("click", () => {
+    lang = lang === "vi" ? "en" : "vi";
+    try { localStorage.setItem("flip-ui-lang", lang); } catch { /* không nhớ được cũng không sao */ }
+    apply();
+  });
+  apply();
+}
