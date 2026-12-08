@@ -36,10 +36,10 @@ export const AUTHOR = `${AUTHORS.slice(0, -1).join(", ")} and ${AUTHORS.at(-1)}`
 export const THANKS = ["Nguyen Thi Huyen"];
 const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
-function cover(volume: Volume, qr: Qr): Page {
+function cover(volume: Volume): Page {
   // Book 1 có tranh vẽ riêng; Book khác tạm lấy tranh thành ngữ đầu của bài giữa cho đến khi có tranh vẽ riêng
   const own = volume.number === 1;
-  // Một khung nhãn duy nhất, mã QR nằm trong khung ngay dưới tên Book (thầy dặn 07/12/2026)
+  // Bìa chỉ còn tranh, tên bộ và tên Book: tên tác giả và mã QR bỏ khỏi bìa, mã QR sang trang 2 (thầy 08/12/2026)
   const hero = own ? "assets/art-frontis.webp" : pictureOf(volume.lessons[2]!, 1);
   return {
     cls: `cloth cloth${((volume.number - 1) % COVER_CLOTHS) + 1}`,
@@ -47,8 +47,22 @@ function cover(volume: Volume, qr: Qr): Page {
     frame: false,
     art: `${coverWall(volume)}
       <div class="cover-label"><img class="plate${own ? "" : " wide"}" src="${hero}" alt="">
-        <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p><p class="cover-author">${AUTHORS.map((a) => `<span>${a}</span>`).join("")}</p></div>
-        ${qrBlock(qr, "ei", "Watch, listen, practise", "Films, audio and quizzes online.", "", "cover-qr")}</div>`,
+        <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p></div></div>`,
+  };
+}
+
+/**
+ * Trang 2, đối diện bìa: một tranh khác tranh bìa (thầy 08/12/2026: «tranh trang 2 cần khác tranh trang bìa») và mã QR
+ * dời từ bìa sang. Tranh Rosie cầm đèn lồng là tranh đã duyệt sẵn; chưa có tệp thì về trang tranh cũ.
+ */
+function frontisQrPage(qr: Qr, has: Has): Page {
+  if (!has("lantern")) return frontisPage(has);
+  return {
+    folio: false,
+    frame: false,
+    art: `<div class="frontis-qr-page"><img class="pic" src="assets/art-lantern.webp" alt="">
+      <p class="cap">Rosie lights the way into a library full of idioms.</p>${fleuron("sprig")}
+      ${qrBlock(qr, "ei", "Watch, listen, practice", "Films, audio and quizzes for every lesson, online.", "", "frontis-qr")}</div>`,
   };
 }
 
@@ -136,7 +150,7 @@ function guidePage(qr: Qr): Page {
     body: `<h2>This book talks to your phone</h2>${fleuron("sprig")}
       <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching idiom or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap a square button and the matching idiom or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
       <div class="seal">${qrBlock(qr, "ei", "The whole course", "Every lesson and quiz online.", "", "tall")}</div>
-      <ol class="steps"><li><strong>Look at the picture</strong> and guess what it is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to hear the idiom and practise it.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>
+      <ol class="steps"><li><strong>Look at the picture</strong> and guess what it is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to hear the idiom and practice it.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>
       ${arIntro(qr, "Pictures that come alive")}`,
   };
 }
@@ -310,8 +324,8 @@ function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
   const first = volume.lessons[0]!;
   // phần đầu sách có số trang lẻ để trang mở bài nằm bên trái và mỗi cụm trải trên hai trang đối nhau
   const front = [
-    cover(volume, qr),
-    frontisPage(has),
+    cover(volume),
+    frontisQrPage(qr, has),
     titlePage(volume),
     imprintPage(volume),
     contentsPage(volume),
