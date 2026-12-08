@@ -59,7 +59,9 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
        '"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; text on signs, posters, buses, books or clothes is NOT a subtitle>, '
        '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
-       '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>}')
+       '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
+       '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
+       'false if his hair is short and neat or hidden, null if there is no such man>}')
 ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
@@ -273,12 +275,23 @@ def arthur_capless(key, seen):
     return has_arthur and seen.get("grandfather_cap") is False and "cap" not in shots[i]["img"].lower()
 
 
+def arthur_bushy(key, seen):
+    """Ông Arthur tóc ngắn gọn dưới mũ. Thầy 09/12/2026: khung ông vừa tóc xù vừa đội mũ là sai («tóc xù như này cho mũ vào sao được»),
+    phải sinh lại cả khung lẫn clip, không vá mũ lên. Lỗi sinh ra khi khung mẫu ông đầu trần tóc xù mà lời nhắc lại đòi đội mũ."""
+    film, part = split(key)
+    shots = LESSON_FILMS[film]["shots"]
+    i = FRAMES.index(part)
+    has_arthur = any("arthur" in s["who"] for s in shots[:i + 1]) or "arthur" in shots[0]["who"]
+    return has_arthur and seen.get("grandfather_bushy_hair") is True
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
         seen = look(_jpeg(path))
         problems = judge(EXPECT[key], seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
+        if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
         return problems
     heard = listen(key)

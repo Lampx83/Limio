@@ -221,7 +221,9 @@ function backCover(qr: Qr): Page {
 /** Trang chữ nhiều thì lót hoạ tiết mờ; trang nào chưa có hình thì thêm một tranh nhỏ co theo chỗ còn trống. */
 function illustrate(pages: Page[]): Page[] {
   return pages.map((page, i) => {
-    const wash = !page.art && /\b(practice|own-page|guess|sources-page|imprint|guide)\b/.test(page.cls ?? "");
+    // mọi trang chữ đều có nền hoa văn mờ như trang tranh đối diện (thầy 09/12/2026: «page bên trái có background line pattern
+    // nhưng bên phải lại không có à, đều cần có»); trang không khung (bìa, tranh tràn trang) thì không
+    const wash = !page.art && page.frame !== false;
     const pictured = /<img /.test(`${page.art ?? ""}${page.body ?? ""}`);
     // trang đoán trước và trang chọn thành ngữ kín tới đáy: tranh nhỏ nằm ở góc cạnh đầu đề, không chiếm dòng nào
     const tight = /<h2>Guess first<\/h2>|<h3>Which idiom fits best\?<\/h3>/.test(page.body ?? "");

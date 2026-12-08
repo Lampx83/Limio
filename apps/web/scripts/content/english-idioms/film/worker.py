@@ -176,7 +176,9 @@ def frame_parts(key):
     shots = LESSON_FILMS[film]["shots"]
     c = shots[FRAMES.index(part)]
     refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
-    cap = ", and the old bearded grandfather always keeps his flat tweed cap on his head, never bareheaded" if "arthur" in c["who"] or "arthur" in shots[0]["who"] else ""
+    # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
+    cap = (", and the old bearded grandfather always keeps his flat tweed cap on his head, never bareheaded, with only short neat grey hair "
+           "showing at the sides under the cap, never bushy, curly or frizzy hair, whatever his hair looks like in the reference pictures") if "arthur" in c["who"] or "arthur" in shots[0]["who"] else ""
     keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
             (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
     return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.",
