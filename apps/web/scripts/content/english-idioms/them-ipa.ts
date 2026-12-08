@@ -1,9 +1,11 @@
 /**
  * Thêm dòng phát âm IPA dưới tên từng thành ngữ trong các bài English Idioms đã nhập (thầy 08/12/2026).
  *
- *   npx tsx scripts/content/english-idioms/them-ipa.ts --course english-idioms --data ipa-book1.json --backup <thư mục> [--dry-run]
+ *   npx tsx scripts/content/english-idioms/them-ipa.ts --course english-idioms --module "Book 1:" --data ipa-book1.json --backup <thư mục> [--dry-run]
  *   npx tsx scripts/content/english-idioms/them-ipa.ts --source book/source/book1.json --data ipa-book1.json   # tệp nguồn sách
  *
+ * `--module`: chỉ sửa bài trong chặng có tên bắt đầu bằng chữ này. Bắt buộc: bảng IPA chỉ phủ một Book, quét cả khoá thì
+ * bài ở Book khác (trùng vài thành ngữ) sẽ có IPA lác đác một hai cụm, trông như lỗi.
  * Chạy lại được: dòng cũ được thay. Nội dung trước khi sửa được chép ra <backup>. Bài nào không có thành ngữ trong bảng thì để nguyên.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -29,9 +31,11 @@ async function database() {
   const { updateContentItem } = await import("@feedbackme/core-lms");
   const backupDir = arg("backup"), dryRun = process.argv.includes("--dry-run");
   if (!backupDir) throw new Error("thiếu --backup");
+  const moduleTitle = arg("module");
+  if (!moduleTitle) throw new Error('thiếu --module (vd. "Book 1:")');
   const course = await prisma.course.findUniqueOrThrow({ where: { slug: arg("course") ?? "english-idioms" }, select: { id: true } });
   const owner = await prisma.courseInstructor.findFirstOrThrow({ where: { courseId: course.id, role: "owner" }, select: { userId: true } });
-  const items = await prisma.contentItem.findMany({ where: { type: "richtext", lesson: { module: { courseId: course.id } } }, select: { id: true, payload: true, lesson: { select: { title: true } } } });
+  const items = await prisma.contentItem.findMany({ where: { type: "richtext", lesson: { module: { courseId: course.id, title: { startsWith: moduleTitle } } } }, select: { id: true, payload: true, lesson: { select: { title: true } } } });
   mkdirSync(backupDir, { recursive: true });
   let changed = 0;
   for (const item of items) {
