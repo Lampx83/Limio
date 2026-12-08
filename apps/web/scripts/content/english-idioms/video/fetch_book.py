@@ -2,7 +2,10 @@
 Book 1 mới nhất mà 232 đã gửi qua Vidgen (book/ship_book.py) rồi đăng lên /read/english-idioms bằng ../up-sach.sh (chạy upload-book.ts
 trong image web đang chạy, đúng đường đăng tay). Một lượt rồi thoát:
 
-  python3 fetch_book.py [--dry-run]
+  python3 fetch_book.py [--dry-run] [--force]
+
+Bản dựng lại vì đổi khuôn sách (232: auto_book.py rebuild, kết quả có "rebuild": true) được đăng dù phim không đổi; --force cũng vậy
+cho bản đã gửi trước khi có cờ đó (thầy 08/12: sửa khung phim thành ảnh phim nhà Rosie mà sách trên web không đổi).
 
 Chỉ đăng bản có đủ mọi bài của bản đã đăng trước (không lùi về bản ít phim hơn), tệp đúng sha256, giải nén an toàn và có index.html,
 xem.html, pages/. Tệp tải về ở video/sach-tai-ve/b1-<số>/; bản đã đăng ghi ở video/sach-applied.json. upload-book.ts ghi đè bản đang
@@ -21,7 +24,7 @@ NEED = ("index.html", "xem.html", "pages")
 UP = os.path.join(HERE, "..", "up-sach.sh")
 
 
-def choose(jobs, applied):
+def choose(jobs, applied, force=False):
     """Việc gửi sách nên đăng: bản dựng mới nhất (built lớn nhất) có tệp, mới hơn bản đã đăng và không thiếu bài nào của bản đó. Không có thì None."""
     best = None
     for job in jobs:
@@ -33,7 +36,8 @@ def choose(jobs, applied):
     if best is None:
         return None
     r = best["result"]
-    if r["built"] <= applied.get("built", -1) or r.get("sig") and r.get("sig") == applied.get("sig") and r["lessons"] == applied.get("lessons"):
+    same_films = r.get("sig") and r.get("sig") == applied.get("sig") and r["lessons"] == applied.get("lessons")
+    if r["built"] <= applied.get("built", -1) or same_films and not (force or r.get("rebuild")):
         return None
     if not set(applied.get("lessons", [])) <= set(r["lessons"]):
         return None                                                   # bản này thiếu bài đã có phim trên web: không lùi
@@ -62,7 +66,7 @@ def main():
     if os.path.exists(APPLIED):
         with open(APPLIED) as f: applied = json.load(f)
     jobs = call("GET", "/jobs?state=done&group=idiom-book-publish&limit=100").get("jobs", [])
-    job = choose(jobs, applied)
+    job = choose(jobs, applied, force="--force" in sys.argv)
     if not job:
         return 0
     r = job["result"]

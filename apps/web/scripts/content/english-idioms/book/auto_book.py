@@ -167,7 +167,7 @@ def save(state):
     os.replace(os.path.join(STATE_DIR, "latest.json.tmp"), os.path.join(STATE_DIR, "latest.json"))
 
 
-def once(last):
+def once(last, rebuild=False):
     names = os.listdir(os.path.join(TEMPLATES, "assets", "sach"))
     build_state = read(os.path.join(FILM, "build.json"))
     lessons = built_lessons(build_state, os.path.exists)
@@ -180,7 +180,7 @@ def once(last):
         number = max(next_number(names), (state or {}).get("number", 0) + 1)
         lat = build(lessons, number)
         state = {"number": number, "lessons": lessons, "sig": sig, "films": len(lessons) * 6, "lat": lat, "builtAt": int(time.time()),
-                 "publish": "tự gửi sang 224 qua Vidgen (ship_book.py → video/fetch_book.py); xem trường ship"}
+                 "publish": "tự gửi sang 224 qua Vidgen (ship_book.py → video/fetch_book.py); xem trường ship", "rebuild": rebuild}
         save(state)
         print("dựng xong bản", number, "bài", lessons, flush=True)
     if state and not (state.get("ship") or {}).get("done"):
@@ -221,7 +221,7 @@ def main(argv):
         return 0
     last = read(os.path.join(STATE_DIR, "latest.json"))
     if argv[:1] == ["rebuild"]:   # bỏ qua dấu bản trước để needs_build thấy phải dựng; số bản vẫn tăng tiếp
-        state = once({"number": (last or {}).get("number", 0)})
+        state = once({"number": (last or {}).get("number", 0)}, rebuild=True)   # 224 đăng bản này dù phim không đổi
         return 0 if state and (state.get("ship") or {}).get("done") else 1
     while True:
         try:
