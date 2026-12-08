@@ -411,18 +411,19 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .book-index .body { gap: 1.3mm; }
 .book-index h2 { margin-bottom: 0.5mm; }
 .book-index h3 { font-size: 9.6pt; margin-top: 0.6mm; }
-/* Thầy 08/12/2026: «cần có thêm line từ trên xuống để hiểu là đọc từ trên xuống dưới»: mỗi bài một cột, kẻ dọc giữa các cột,
-   gạch màu của bài dưới tên bài. */
-.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
-.pick-col { position: relative; display: flex; flex-direction: column; gap: 1.1mm; min-width: 0; padding: 0 1.3mm; }
-/* mảnh mà vẫn thấy (thầy: «mảnh mai tinh tế nhưng vẫn dễ nhận ra»): nét vàng 0.3 mm, mờ dần ở hai đầu */
-.pick-col + .pick-col::before { content: ""; position: absolute; left: -0.15mm; top: 0; bottom: 0; width: 0.3mm;
-  background: linear-gradient(to bottom, transparent, var(--gold) 6%, var(--gold) 94%, transparent); opacity: 0.8; }
-.pick-col h3 { text-align: center; margin: 0 0 0.8mm; padding-bottom: 0.9mm; border-bottom: 0.5mm solid var(--teal); }
+/* Mỗi bài một cột đọc từ trên xuống. Thầy 08/12/2026 bỏ đường kẻ («nhìn rối»), chọn nền lượn sóng nhẹ theo màu của bài,
+   rồi «để phần màu nhỏ hơn, nhạt hơn, phần phân cách rộng hơn»: dải màu 5 %, hẹp vào 2.2 mm mỗi bên, tranh thu theo dải;
+   chữ vẫn rộng cả cột để tên dài không tràn ba dòng. Cột chẵn lệch nửa nhịp sóng cho hai mép kề nhau không song song. */
+.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 2mm; }
+.pick-col { position: relative; display: flex; flex-direction: column; gap: 1.1mm; min-width: 0; padding: 1.4mm 0.4mm 1.6mm; isolation: isolate; }
+.pick-col::after { content: ""; position: absolute; inset: 0 2.2mm; z-index: -1; background: color-mix(in srgb, var(--teal) 5%, transparent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2780%27 viewBox=%270 0 10 80%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M10 0H5Q-3 20 5 40Q13 60 5 80H10Z%27/%3E%3C/svg%3E") left top / 3.2mm 26mm repeat-y, url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2780%27 viewBox=%270 0 10 80%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H5Q13 20 5 40Q-3 60 5 80H0Z%27/%3E%3C/svg%3E") right top / 3.2mm 26mm repeat-y, linear-gradient(#000,#000) center / calc(100% - 2 * 3.2mm + 0.2mm) 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2780%27 viewBox=%270 0 10 80%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M10 0H5Q-3 20 5 40Q13 60 5 80H10Z%27/%3E%3C/svg%3E") left top / 3.2mm 26mm repeat-y, url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2780%27 viewBox=%270 0 10 80%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H5Q13 20 5 40Q-3 60 5 80H0Z%27/%3E%3C/svg%3E") right top / 3.2mm 26mm repeat-y, linear-gradient(#000,#000) center / calc(100% - 2 * 3.2mm + 0.2mm) 100% no-repeat; }
+.pick-col:nth-child(even)::after { -webkit-mask-position: left 0 top 13mm, right 0 top 13mm, center; mask-position: left 0 top 13mm, right 0 top 13mm, center; }
+.pick-col h3 { text-align: center; margin: 0 0 0.8mm; color: var(--teal); }
 .pick { margin: 0; }
 .pick img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 0.25mm solid var(--gold); }
 /* «có màu border ảnh, chữ riêng để dễ nhận ra thuộc một nhóm» (thầy 08/12): viền tranh và tên thành ngữ theo màu của bài */
-.pick-col .pick img { border: 0.35mm solid var(--teal); }
+.pick-col .pick img { width: calc(100% - 6mm); margin: 0 auto; border: 0.35mm solid var(--teal); }
 .pick-col .pick figcaption span { color: var(--teal); }
 .pick figcaption { display: flex; flex-direction: column; margin-top: 0.7mm; text-align: center; font: 400 7pt/1.18 var(--text); }
 .pick figcaption span { display: flex; align-items: center; justify-content: center; height: 2.36em; }
