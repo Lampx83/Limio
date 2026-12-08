@@ -29,6 +29,8 @@ const PRIVATE_PREFIXES = [
   "/exam",
   "/exam-take",
   "/play",
+  // Lồng tiếng phim nhà Rosie: trang của người đã đăng nhập.
+  "/dub",
   "/join",
   "/enroll",
   "/signin",
