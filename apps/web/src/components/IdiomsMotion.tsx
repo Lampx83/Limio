@@ -234,6 +234,7 @@ export const MOTION_CSS = `
 .id-screen{animation:idScreen 12s linear infinite both}
 @keyframes idProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .id-progress{transform-box:fill-box;transform-origin:left;animation:idProgress 3s linear infinite}
+@media (max-width:639px){.id-chips .id-float{animation:none}}
 
 /* Demo AR: vòng 9 giây. 0–18% điện thoại trượt tới, 18–34% khung quét dò tranh, 34–86% phim chạy, 86–100% lùi ra. */
 .id-ar-phone{transform:rotate(5deg)}
