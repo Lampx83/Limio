@@ -52,10 +52,10 @@ describe("đọc một Book (năm bài) từ khoá", () => {
     }
   });
 
-  it("chỗ trống chen giữa thành ngữ (fall ____ in love) vẫn có đáp án", () => {
-    const fill = volume.lessons[2]!.quiz.fills.find((f) => f.stem === "fall ____ in love")!;
+  it("điền từ còn thiếu của chính thành ngữ (fall in ____ → love), không phải từ thêm vào", () => {
+    const fill = volume.lessons[2]!.quiz.fills.find((f) => f.stem === "fall in ____")!;
     expect(fill.accept).toContain(fill.answer);
-    expect(fill.answer).toBe("deeply");
+    expect(fill.answer).toBe("love");
   });
 
   it("thiếu quiz của một bài thì báo lỗi", () => {
