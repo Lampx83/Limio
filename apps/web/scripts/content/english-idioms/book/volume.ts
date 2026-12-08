@@ -90,8 +90,10 @@ function imprintPage(volume: Volume): Page {
 }
 
 /**
- * Trang đôi «About the authors» ngay sau mục lục (thầy 08/12/2026: đưa nhóm tác giả vào sách). Hai trang để mọi trang sau giữ nguyên
- * bên trái, bên phải. Mỗi người: tên, học vị, đơn vị; chưa xác minh thì không ghi (src/lib/idiomsAuthors.ts).
+ * Trang đôi ngay sau mục lục (thầy 08/12/2026: đưa nhóm tác giả vào sách; chiều cùng ngày: «4 tác giả cho vào 1 trang, trang còn lại
+ * nói về edtech đc áp dụng vào sách»). Hai trang để mọi trang sau giữ nguyên bên trái, bên phải. Mỗi tác giả: tên, học vị, đơn vị;
+ * chưa xác minh thì không ghi (src/lib/idiomsAuthors.ts). Trang công nghệ chỉ kể thứ sách THẬT SỰ có, và không nhắc tới AI
+ * (chỉ dòng «Made with the help of AI tools» ở trang bản quyền được nhắc).
  */
 function authorsPages(volume: Volume): Page[] {
   const card = ({ en: a, photo }: IdiomsAuthor) => `<article class="author">
@@ -107,20 +109,37 @@ function authorsPages(volume: Volume): Page[] {
       title: "About the authors",
       body: `<h2>About the authors</h2>${fleuron("sprig")}<p class="team">${esc(IDIOMS_TEAM)}</p>
         <p class="team-lead">${bookName(volume)} was written by four university lecturers in Hanoi who teach, build learning tools, and study how people learn.</p>
-        <div class="authors">${en.slice(0, 2).map(card).join("")}</div>`,
+        <div class="authors">${en.map(card).join("")}</div>`,
     },
-    {
-      cls: "authors-page",
-      head: "English Idioms",
-      body: `<div class="authors more">${en.slice(2).map(card).join("")}</div>${headpiece("art-openbook.webp", "low")}`,
-    },
+    edtechPage(volume),
   ];
+}
+
+/** «Learning technology in this book»: những công nghệ sách đang dùng, mỗi thứ một dòng; người học dùng cái nào giúp được mình. */
+function edtechPage(volume: Volume): Page {
+  const tools: [string, string][] = [
+    ["Square codes", "Scan a code on any page and the matching film, audio or exercise opens on limio.vn."],
+    ...(volume.lessons.some((l) => l.ar) ? ([["Pictures that come alive", "Hold your phone over a picture with the AR seal and it plays its film."]] as [string, string][]) : []),
+    ["Rosie reads your sentence", "In the online book, write your own sentence with an idiom. Rosie fixes only what needs fixing and adds one tip on using the idiom."],
+    ["Speak with Rosie", "Each lesson ends with a short talk out loud, using all six idioms."],
+    ["Review at the right time", `Come back to each lesson 1, 3, 7, 14 and 30 days later. The plan on page ${pageOf("Your review plan")} and the review cards online keep track.`],
+    ...(songOf(volume) ? ([["Sing along", "A song puts the idioms to music. Listen for them, then sing with Rosie."]] as [string, string][]) : []),
+  ];
+  return {
+    cls: "edtech-page",
+    head: "English Idioms",
+    title: "Learning technology in this book",
+    body: `<h2>Learning technology in this book</h2>${fleuron("sprig")}
+      <p class="lede">Paper and screen work together. Use what helps you; nothing here is required.</p>
+      <dl class="edtech">${tools.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>
+      ${headpiece("art-openbook.webp", "low")}`,
+  };
 }
 
 function contentsPage(volume: Volume): Page {
   const entry = (label: string, mark = label, cls = "", tone = "") => `<li class="${cls}"${tone ? ` style="--teal:${tone}"` : ""}><span>${esc(label)}</span><i></i><b>${pageOf(mark)}</b></li>`;
   const entries = [
-    ...["About the authors", "Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well", "Your review plan"].map((t) => entry(t)),
+    ...["About the authors", "Learning technology in this book", "Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well", "Your review plan"].map((t) => entry(t)),
     ...volume.lessons.map((l) => entry(`Lesson ${l.number}: ${l.topic}`, `lesson-${l.number}`, "lesson", toneOf(l.number))),
     ...["Thirty pictures", ...(songOf(volume) ? ["Sing along"] : []), "Where to read more"].map((t, i) => entry(t, t, i === 0 ? "lesson" : "")),
   ];

@@ -372,7 +372,8 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
   const film = filmOf(book, n);
   const { accent, motif } = chapterOf(idiom.name, n);
   const small = (book.number - 1) * 6 + n;
-  const crest = `<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1><p>${esc(idiom.definition)}</p></div>`;
+  const crest = `<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1>${idiom.ipa ? `<p class="ipa" lang="en-fonipa">${esc(idiom.ipa)}</p>` : ""}<p>${esc(idiom.definition)}</p></div>`;
+  // thầy 08/12/2026: «Chưa có IPA xuất hiện khi giới thiệu idioms à» — trang giới thiệu (khung vòm) có IPA ngay dưới tên
   const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture">${AR_MARK}</span>` : "";
   // thầy dặn 07/12 và nhắc 08/12: ảnh của khung phim phải khớp phim (nhà Rosie), nên luôn là khung hình của phim;
   // tranh mực đã vẽ chuyển sang trang chữ kế bên, mang theo dấu AR (tệp nhận diện AR dựng từ tranh mực, không phải dựng lại)

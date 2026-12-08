@@ -1229,7 +1229,55 @@
   layout();
   if (index > 0) $("hint").classList.add("gone");
   speakUi();
+  feedbackHub(() => (reading ? shown : currentPage()));
 })();
+
+/**
+ * Góp ý qua Feedback Hub ngay trong sách lật (thầy 08/12/2026: «Khi đọc sách và khi xem video, giáo trình trên web, cho phép dùng cái
+ * feedback hub để góp ý nhé»). Sách là trang tĩnh, không có layout của web, nên tự nạp widget: xin token ở /api/feedback-token
+ * (trả kèm địa chỉ hub và mã dự án), được thì hiện nút «Feedback». Mỗi góp ý mang theo sách, trang đang mở và phim đang xem.
+ * Hub chưa bật hay chưa đăng nhập thì nút vẫn ẩn, sách chạy như cũ.
+ */
+function feedbackHub(pageNow) {
+  const button = document.getElementById("feedback");
+  if (!button || !window.fetch) return;
+  const slug = (/^\/read\/([^/]+)\//.exec(location.pathname) || [])[1] || "book";
+  fetch("/api/feedback-token", { credentials: "same-origin" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((cfg) => {
+      if (!cfg || !cfg.hub) return;
+      const script = document.createElement("script");
+      script.src = `${cfg.hub}/widget.js`;
+      script.async = true;
+      script.onload = () => {
+        const hub = window.FeedbackHub;
+        if (!hub) return;
+        let lang = "en";
+        try { lang = localStorage.getItem("flip-ui-lang") || document.documentElement.lang || "en"; } catch { /* mặc định tiếng Anh */ }
+        hub.init({
+          project: cfg.project || "limio",
+          hub: cfg.hub,
+          tokenUrl: "/api/feedback-token",
+          fab: false,
+          trigger: "#feedback",
+          locale: lang === "vi" ? "vi" : "en",
+          colorScheme: "light",
+          getContext: () => {
+            const extra = { book: slug, page: String(pageNow()), viewport: `${window.innerWidth}x${window.innerHeight}` };
+            const video = [...document.querySelectorAll("video")].find((v) => v.currentSrc && !v.paused) || [...document.querySelectorAll("video")].find((v) => v.currentSrc && v.currentTime > 0);
+            if (video) {
+              extra.video = decodeURIComponent(video.currentSrc.split("/").pop().split("?")[0]);
+              extra.videoTime = `${Math.floor(video.currentTime / 60)}:${String(Math.floor(video.currentTime % 60)).padStart(2, "0")}`;
+            }
+            return { contentRef: `book:${slug}:page:${pageNow()}`, extra };
+          },
+        });
+        button.hidden = false;
+      };
+      document.head.appendChild(script);
+    })
+    .catch(() => { /* không có hub: giữ nút ẩn */ });
+}
 
 /**
  * Đổi ngôn ngữ giao diện sách lật Anh ⇄ Việt (thầy 08/12/2026: «khi xem flip book thì có thể chuyển ngôn ngữ»). Chỉ đổi phần khung
@@ -1243,13 +1291,13 @@ function speakUi() {
   const UI = {
     en: {
       "lesson-open": ["Lesson", "Back to the lesson on limio.vn"], "quiz-open": ["Quiz", "Quiz"], "read-open": ["Large text", "Large text"],
-      "contents-open": ["Pages", "All pages"], sound: ["Sound", "Page sound"], zoom: ["Zoom", "Magnify"], pdf: ["PDF", "Download the printed book (PDF)"],
+      "contents-open": ["Pages", "All pages"], sound: ["Sound", "Page sound"], zoom: ["Zoom", "Magnify"], pdf: ["PDF", "Download the printed book (PDF)"], feedback: ["Feedback", "Send feedback about this page"],
       full: [null, "Full screen"], prev: [null, "Previous page"], next: [null, "Next page"], slider: [null, "Go to page"], "sheet-close": ["Close", null],
       book: [null, "Book. Use the left and right arrow keys to turn pages."], unzoom: ["Fit page", null], invite: ["Read this page in large text", null],
     },
     vi: {
       "lesson-open": ["Bài học", "Quay lại bài học trên limio.vn"], "quiz-open": ["Luyện tập", "Luyện tập"], "read-open": ["Chữ lớn", "Chữ lớn"],
-      "contents-open": ["Trang", "Tất cả các trang"], sound: ["Âm thanh", "Âm thanh lật trang"], zoom: ["Phóng to", "Phóng to"], pdf: ["PDF", "Tải sách in (PDF)"],
+      "contents-open": ["Trang", "Tất cả các trang"], sound: ["Âm thanh", "Âm thanh lật trang"], zoom: ["Phóng to", "Phóng to"], pdf: ["PDF", "Tải sách in (PDF)"], feedback: ["Góp ý", "Góp ý về trang này"],
       full: [null, "Toàn màn hình"], prev: [null, "Trang trước"], next: [null, "Trang sau"], slider: [null, "Đến trang"], "sheet-close": ["Đóng", null],
       book: [null, "Sách. Dùng phím mũi tên trái, phải để lật trang."], unzoom: ["Vừa trang", null], invite: ["Đọc trang này bằng chữ lớn", null],
     },

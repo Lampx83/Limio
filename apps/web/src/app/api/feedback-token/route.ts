@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
-import { hubEnabled, signFeedbackToken } from "@/lib/feedback-hub";
+import { hubEnabled, hubProject, hubUrl, signFeedbackToken } from "@/lib/feedback-hub";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,6 +11,8 @@ export const dynamic = "force-dynamic";
  *
  * Danh tính gửi hub là NGƯỜI THẬT đang thao tác: khi admin đang "đăng nhập thay" một học viên, góp ý vẫn
  * thuộc về admin (không đứng tên học viên). Quyền ADMIN trên hub lấy từ DB (isAdmin), không tin vai trò trong JWT.
+ *
+ * Trả kèm địa chỉ hub và mã dự án (không bí mật): sách lật là trang tĩnh, không có layout web, tự nạp widget từ đây.
  */
 export async function GET() {
   if (!hubEnabled()) return NextResponse.json({ error: "Not found" }, { status: 404 });
@@ -24,5 +26,5 @@ export async function GET() {
     admin: await isAdmin(real.id),
   });
   if (!token) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  return NextResponse.json({ token }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ token, hub: hubUrl(), project: hubProject() }, { headers: { "Cache-Control": "no-store" } });
 }
