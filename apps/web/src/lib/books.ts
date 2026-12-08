@@ -5,8 +5,15 @@
  */
 import type { StorageKey } from "./storage-keys";
 
-const BOOKS: Record<string, { courseSlug: string }> = {
-  "english-idioms": { courseSlug: "english-idioms" },
+/**
+ * `feedbackLanguage`: tiếng của lời Rosie nhận xét trong sách. Sách English Idioms là sách Anh–Anh nên luôn là tiếng Anh,
+ * dù giao diện limio.vn đang để tiếng Việt (thầy Lâm 08/12/2026: «sách anh anh thì đừng đưa tiếng Việt vào»).
+ * Không đặt ⇒ theo tiếng giao diện (sách HSK cho người Việt).
+ */
+type BookInfo = { courseSlug: string; feedbackLanguage?: "en" | "vi" };
+
+const BOOKS: Record<string, BookInfo> = {
+  "english-idioms": { courseSlug: "english-idioms", feedbackLanguage: "en" },
   // HSK: một quyển mẫu cho khoá HSK 1 (Chủ đề 1), dựng bởi scripts/content/hsk-book
   "hsk-1": { courseSlug: "hsk-1-goc" },
 };
@@ -19,7 +26,7 @@ export const BOOK_TYPES: Record<string, string> = {
   pdf: "application/pdf",
 };
 
-export function findBook(slug: string): { courseSlug: string } | null {
+export function findBook(slug: string): BookInfo | null {
   return Object.prototype.hasOwnProperty.call(BOOKS, slug) ? BOOKS[slug]! : null;
 }
 

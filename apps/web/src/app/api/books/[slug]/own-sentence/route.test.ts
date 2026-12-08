@@ -19,7 +19,8 @@ vi.mock("@feedbackme/core-feedback", async (original) => ({
   getOwnSentence: m.getOwnSentence,
 }));
 vi.mock("@/lib/openaiClient", () => ({ getOpenaiClient: vi.fn() }));
-vi.mock("@/lib/i18n/server", () => ({ getUiLang: vi.fn(async () => "en") }));
+const ui = vi.hoisted(() => ({ lang: "en" }));
+vi.mock("@/lib/i18n/server", () => ({ getUiLang: vi.fn(async () => ui.lang) }));
 
 const ME = "11111111-2222-4333-8444-555555555555";
 const view = { sentence: "I lend a hand", corrected: "I lend a hand.", note: "Add a full stop.", usesTerm: true, changed: true, picture: "none", pictureKey: null };
@@ -49,6 +50,26 @@ describe("Rosie trong sách lật đi đường «Câu của tôi»", () => {
     expect((await res.json()).own).toMatchObject({ corrected: "I lend a hand.", note: "Add a full stop." });
     expect(m.findItem.mock.calls[0]!.slice(0, 3)).toEqual([ME, "c1", "lend a hand"]);
     expect(m.saveOwnSentence.mock.calls[0]![0]).toEqual({ userId: ME, courseId: "c1", itemId: "i9", sentence: "I lend a hand", feedbackLanguage: "en" });
+  });
+
+  it("sách Anh–Anh: Rosie nhận xét bằng tiếng Anh dù giao diện limio.vn để tiếng Việt", async () => {
+    ui.lang = "vi";
+    try {
+      await post({ term: "lend a hand", sentence: "I lend a hand" });
+      expect(m.saveOwnSentence.mock.calls[0]![0]).toMatchObject({ feedbackLanguage: "en" });
+    } finally {
+      ui.lang = "en";
+    }
+  });
+
+  it("sách không đặt tiếng riêng (HSK) thì theo tiếng giao diện", async () => {
+    ui.lang = "vi";
+    try {
+      await post({ term: "你好", sentence: "我 说 你好" }, { params: { slug: "hsk-1" } });
+      expect(m.saveOwnSentence.mock.calls[0]![0]).toMatchObject({ feedbackLanguage: "vi" });
+    } finally {
+      ui.lang = "en";
+    }
   });
 
   it("thành ngữ không có trong khoá → 404 card_not_in_deck", async () => {
