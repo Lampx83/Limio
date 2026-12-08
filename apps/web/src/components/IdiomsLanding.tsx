@@ -184,17 +184,18 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             <p className="mt-4 text-center text-sm italic text-slate-500">{c.demo.pictureCap}</p>
           </DemoCard>
 
-          {/* 2. Phim ngắn: phát được ngay, kèm dải bốn cảnh */}
+          {/* 2. Phim và bài hát: video lớn là bài hát cuối Book 1 (thầy 08/12: «bài hát cho vào đây cũng ổn», thay phim bí ngô đã lặp
+              ở tranh, audio và AR), dải dưới là bốn phim khác của Book 1. Bản 720p nhẹ của book1-song.mp4 trên máy 232. */}
           <DemoCard i={1} it={c.inside[1]} className="lg:col-span-4">
             <div className="overflow-hidden rounded-2xl bg-black shadow-lg ring-1 ring-black/10">
               <video
                 className="aspect-video h-auto w-full"
-                src="/brand/idioms/film-easier.mp4"
-                poster="/brand/idioms/film-easier-poster-track.jpg"
+                src="/brand/idioms/song-book1.mp4"
+                poster="/brand/idioms/song-book1.jpg"
                 controls
                 playsInline
                 preload="none"
-                aria-label={`${DEMO_IDIOM}: ${c.demo.filmCap}`}
+                aria-label={c.demo.filmCap}
               />
             </div>
             <p className="mt-3 text-sm text-slate-500">{c.demo.filmCap}</p>
