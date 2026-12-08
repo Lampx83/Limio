@@ -30,13 +30,14 @@ def sc(who, ref, img, before, speaker, en, after):
 
 A, R, B, C, L, O, J, AL, JO, P, BI, M = (LOOK[k] for k in ("arthur", "rosie", "ben", "claire", "leo", "oscar", "june", "alfie", "joe", "pike", "biscuit", "marmalade"))
 
+# thầy 09/12/2026: cảnh đánh đàn bai601a «tay và tay áo ko đúng» — tả rõ tay áo xắn, hai bàn tay đặt trên phím, nhìn ngang.
 # phim → (cảnh 2, cảnh 3, cảnh 4, số (người, con vật) của khung 2, 3, 4)
 NEW = {
     # ——— Lesson 1
     "bai601a": ([
-        sc(("ben", "rosie"), None, f"in the cozy living room, {R} sits at an old upright piano and plays a wobbly tune while {B} stands beside her; exactly two people",
+        sc(("ben", "rosie"), None, f"in the cozy living room, {R} sits at an old upright piano, seen from the side, sleeves pushed up above her elbows and both small hands resting clearly on the white keys, and plays a wobbly tune while {B} stands beside her; exactly two people",
            "the little girl plays one wrong note and winces", "ben", "Play it again and again. You'll get better.", "she nods and starts the tune again"),
-        sc((), "F", f"the same living room with the same two people and nobody else: the little girl plays a smooth happy tune and {B} claps; exactly two people",
+        sc((), "F", f"the same living room with the same two people and nobody else: the little girl, sleeves pushed up above her elbows, plays a smooth happy tune with both small hands clearly on the white keys and {B} claps; exactly two people",
            "the little girl plays the tune smoothly and smiles", "ben", "Beautiful, Rosie! Practice makes perfect.", "she plays the last note and takes a bow"),
         sc(("ben", "rosie"), None, f"in the sunny garden, {B} tries to juggle three oranges and drops them all while {R} watches with a grin; exactly two people",
            "the man tosses the oranges and they bounce away", "rosie", "Try again, Daddy. Practice makes perfect!", "the man picks up the oranges and tries once more")],
