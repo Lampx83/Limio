@@ -308,12 +308,145 @@
       });
       sides[side].append(node);
     }
-    for (const spot of BOOK.pages[n - 1].write ?? []) sides[side].append(pen(spot));
+    for (const spot of BOOK.pages[n - 1].write ?? []) {
+      const area = pen(spot);
+      sides[side].append(area);
+      const ask = rosie(sides[side], spot.key, area, spot);
+      if (ask) sides[side].append(ask);
+    }
     if (gradableOn(n).length) {
       const check = pill("Check my answers", "check-answers", () => checkPage(n, sides[side]));
       sides[side].append(check);
     }
     if (BOOK.review === n && mistakes().length) sides[side].append(pill(`Practise my mistakes (${mistakes().length})`, "practise-missed", () => openQuiz("mistakes")));
+  }
+
+  /* ───── Rosie: đọc câu tự viết ở ô «Your own sentence», nhắc khi chưa biết viết ─────
+     Nhắc thì làm ngay trên máy (nghĩa, câu hỏi gợi, khung câu). Đọc câu thì gửi lên limio.vn, đường «Câu của tôi»:
+     /api/books/<sách>/own-sentence. Mở sách ngoài limio.vn (tệp, artifact) thì chỉ còn nhắc. */
+  const ROSIE_BOOK = /^https?:$/.test(location.protocol) ? /\/read\/([a-z0-9-]+)\//.exec(location.pathname)?.[1] ?? null : null;
+  const ROSIE_FACE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.2" r="6.4" fill="#f7dfc8" stroke="#8a4a24" stroke-width=".9"/><path d="M5.400 12.600C4.300 8 7.400 3.800 12 3.800s7.700 4.200 6.600 8.800c-.8-1.800-1.900-3-3.400-3.600-2.400 1-6.200 1-8.200-.2-.6 1.300-1 2.300-1.600 3.800z" fill="#b4532a"/><path d="M6.100 9.500c3.200-2.300 8.600-2.300 11.800 0" stroke="#3f8a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="9.900" cy="13.500" r=".75" fill="#3b2a1a"/><circle cx="14.100" cy="13.500" r=".75" fill="#3b2a1a"/><path d="M10.300 16.200c1 .8 2.400.8 3.400 0" stroke="#8a4a24" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>';
+  const ROSIE_WAIT = 15000; // ô trống mà đã chạm vào chừng này lâu: Rosie tự nhắc (một lần mỗi ô)
+  const nudged = new Set();
+  const hintLevel = new Map();
+  const ownIdiom = (key) => {
+    const found = /^l(\d+)\.([os])(\d+)$/.exec(key);
+    if (!found) return null;
+    const set = BOOK.sets ? BOOK.sets[found[1]] : BOOK;
+    return set?.idioms?.[found[3] - 1] ?? null;
+  };
+  const wordsIn = (text) => text.trim().split(/\s+/).filter(Boolean).length;
+  const rosieMeaning = (idiom) => idiom.meaning.replace(/\s+$/, "").replace(/[^.!?]$/, "$&.");
+  const HINTS = [
+    (idiom) => [`“${idiom.name}” means ${rosieMeaning(idiom)}`, "Think of one real moment from your week. Who was there, and what happened?"],
+    (idiom) => ["Start with when and who, then add the idiom.", `For example: “Last Saturday, my brother …” and then “${idiom.name}”.`],
+    () => ["Keep it short: five to twelve words is plenty.", "Say it aloud first, then write it on the lines."],
+  ];
+  const ROSIE_ERRORS = {
+    401: "Sign in on limio.vn and I’ll read your sentence.",
+    403: "Join this course on limio.vn and I’ll read your sentences.",
+    404: "I can’t find this idiom in your course yet.",
+    402: "I’ve read a lot today. Let’s look at it again tomorrow.",
+    429: "I’ve read a lot today. Let’s look at it again tomorrow.",
+  };
+
+  function rosieNote(host, anchor, parts) {
+    host.querySelector(`.rosie-note[data-key="${anchor.key}"]`)?.remove();
+    const note = el("div", { className: "rosie-note", role: "status" });
+    note.dataset.key = anchor.key;
+    for (const part of parts) note.append(part);
+    note.append(el("p", { className: "sign", textContent: "— Rosie" }));
+    const close = el("button", { className: "x", type: "button", textContent: "×", title: "Close" });
+    close.setAttribute("aria-label", "Close Rosie’s note");
+    close.addEventListener("click", () => note.remove());
+    note.prepend(close);
+    for (const type of ["pointerdown", "click", "wheel"]) note.addEventListener(type, (event) => event.stopPropagation());
+    if (anchor.spot) { // trang lật: đặt sát dưới ô viết, gần đáy trang thì đặt lên trên
+      const { x, y, w, h } = anchor.spot, below = y + h < 0.66;
+      Object.assign(note.style, { left: `${Math.max(0.04, Math.min(x, 0.96 - Math.max(w, 0.5))) * 100}%`, width: `${Math.max(w, 0.5) * 100}%`, fontSize: `${Math.max(11, pageW * 0.026)}px`,
+        ...(below ? { top: `calc(${(y + h) * 100}% + 4px)` } : { bottom: `calc(${(1 - y) * 100}% + 6px)` }) });
+      host.append(note);
+    } else anchor.after.after(note);
+    return note;
+  }
+  const say = (text, cls = "") => el("p", { className: cls, textContent: text });
+
+  function rosieHint(host, anchor, idiom) {
+    const level = hintLevel.get(anchor.key) ?? 0;
+    hintLevel.set(anchor.key, (level + 1) % HINTS.length);
+    rosieNote(host, anchor, HINTS[level](idiom).map((line) => say(line)));
+  }
+
+  async function rosieRead(host, anchor, idiom, field, button) {
+    const sentence = field.value.replace(/\s+/g, " ").trim();
+    if (!ROSIE_BOOK) return rosieNote(host, anchor, [say("Open this book on limio.vn and I’ll read your sentence.")]);
+    if (wordsIn(sentence) > 40) return rosieNote(host, anchor, [say("That’s a long one! Try one sentence of up to forty words.")]);
+    button.disabled = true;
+    button.classList.add("busy");
+    const reading = rosieNote(host, anchor, [say("Reading…", "hand")]);
+    try {
+      const res = await fetch(`/api/books/${ROSIE_BOOK}/own-sentence`, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ term: idiom.name, sentence }) });
+      const body = await res.json().catch(() => ({}));
+      reading.remove();
+      if (!res.ok || !body.own) {
+        const text = body.error === "validation_failed" ? "Write a whole sentence, at least three words, and I’ll read it." : ROSIE_ERRORS[res.status] ?? "I couldn’t read it just now. Try again in a moment.";
+        return rosieNote(host, anchor, [say(text)]);
+      }
+      const own = body.own, parts = [];
+      if (own.changed && field.value.replace(/\s+/g, " ").trim() !== own.corrected) {
+        parts.push(say("Here’s how I’d write it:"), say(own.corrected, "hand"));
+        const use = el("button", { className: "use", type: "button", textContent: "Use this sentence" });
+        use.addEventListener("click", () => {
+          field.value = own.corrected;
+          keep(anchor.key, own.corrected);
+          field.dispatchEvent(new Event("input"));
+          use.remove();
+        });
+        parts.push(use);
+      }
+      if (own.note) parts.push(say(own.note));
+      if (!own.usesTerm) parts.push(say(`Can you fit “${idiom.name}” in, with its meaning? ${rosieMeaning(idiom)}`));
+      else if (!own.changed && !own.note) parts.push(say(`That sentence works: “${idiom.name}” is used just right.`));
+      rosieNote(host, anchor, parts);
+    } catch {
+      reading.remove();
+      rosieNote(host, anchor, [say("I couldn’t reach limio.vn. Check the connection and try again.")]);
+    } finally {
+      button.disabled = false;
+      button.classList.remove("busy");
+    }
+  }
+
+  /** Nút Rosie cạnh một ô câu tự viết. `spot` (trang lật) hoặc `after` (chế độ chữ lớn: đặt nút và lời nhắn sau ô). */
+  function rosie(host, key, field, spot) {
+    const idiom = ownIdiom(key);
+    if (!idiom) return null;
+    const button = el("button", { className: "rosie", type: "button", title: `Rosie reads your sentence with “${idiom.name}”, or gives you a hint` });
+    button.innerHTML = `${ROSIE_FACE}<span>Rosie</span>`;
+    button.setAttribute("aria-label", `Ask Rosie about your sentence with “${idiom.name}”`);
+    const anchor = { key, spot, after: button };
+    if (spot) Object.assign(button.style, { left: `${(spot.x + spot.w) * 100}%`, top: `${(spot.y + spot.h) * 100}%`, fontSize: `${Math.max(11, pageW * 0.024)}px` });
+    for (const type of ["pointerdown", "wheel"]) button.addEventListener(type, (event) => event.stopPropagation());
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (wordsIn(field.value) < 3) rosieHint(host, anchor, idiom);
+      else rosieRead(host, anchor, idiom, field, button);
+    });
+    let timer = 0;
+    const wait = () => {
+      clearTimeout(timer);
+      if (nudged.has(key) || wordsIn(field.value) > 0) return;
+      timer = setTimeout(() => {
+        if (document.activeElement !== field || wordsIn(field.value) > 0 || !field.isConnected) return;
+        nudged.add(key);
+        button.classList.add("nudge");
+        rosieHint(host, anchor, idiom);
+      }, ROSIE_WAIT);
+    };
+    field.addEventListener("focus", wait);
+    field.addEventListener("input", () => { clearTimeout(timer); host.querySelector(`.rosie-note[data-key="${key}"]`)?.classList.add("stale"); });
+    field.addEventListener("blur", () => clearTimeout(timer));
+    return button;
   }
 
   /* ───── làm bài ngay trên trang, gom câu sai ───── */
@@ -692,6 +825,8 @@
       if (spot) node.maxLength = Math.round((spot.lines * spot.w * SHEET) / (rowHeight(spot) * 0.86 * 0.42));
       node.addEventListener("input", () => keep(key, node.value));
       slot.append(node);
+      const ask = rosie(article, key, node, null);
+      if (ask) slot.append(ask);
     }
     for (const item of article.querySelectorAll(".contents li")) {
       const target = Number(item.querySelector("b")?.textContent);
@@ -742,6 +877,12 @@
     touch = null;
     if (way) go(index + way);
   });
+  // Bản in (mã QR thay cho nút bấm) chỉ có khi bản dựng kèm book.pdf: hỏi một byte, có thì hiện nút tải.
+  if (location.protocol.startsWith("http")) {
+    fetch(asset("book.pdf"), { headers: { Range: "bytes=0-0" } })
+      .then((res) => { if (res.ok) { $("pdf").href = asset("book.pdf"); $("pdf").hidden = false; } })
+      .catch(() => {});
+  }
   if (!document.documentElement.requestFullscreen) $("full").hidden = true;
   $("full").addEventListener("click", () => {
     const request = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();

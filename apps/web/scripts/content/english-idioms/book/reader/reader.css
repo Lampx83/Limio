@@ -38,6 +38,7 @@ button:disabled { cursor: default; opacity: 0.35; }
 .bar .tool > span { display: none; }
 .bar .tool { padding: 0; }
 a.tool { color: inherit; text-decoration: none; }
+.tool[hidden] { display: none; }
 @media (max-width: 720px) {
   .tool span { display: none; }
   .bar { gap: 6px; }
@@ -316,3 +317,29 @@ textarea.pen:focus::placeholder { color: transparent; }
 .reading .hear { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 14px 6px 10px; border: 1.5px solid var(--teal); border-radius: 99px; background: none; color: var(--teal); font: 700 14px var(--utility); cursor: pointer; }
 .reading .hear svg { width: 20px; height: 20px; }
 .reading .hear:hover, .reading .hear:focus-visible { background: var(--teal); color: #fff; }
+
+/* Rosie: nút mặt cô bé cạnh ô câu tự viết, lời nhắn như mảnh giấy viết tay kẹp vào sách */
+.rosie { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 0.3em; padding: 0.18em 0.75em 0.18em 0.22em; transform: translate(-100%, 0.35em); border: 1px solid rgba(138, 74, 36, 0.32); border-radius: 99px; background: rgba(255, 250, 238, 0.94); color: #8a4a24; font: 500 1em/1 var(--hand); font-size: 15px; cursor: pointer; box-shadow: 0 1px 3px rgba(70, 40, 10, 0.16); transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+.rosie svg { width: 1.45em; height: 1.45em; flex: none; }
+.rosie span { font-size: 1.15em; }
+.rosie:hover, .rosie:focus-visible { background: #fffaf0; box-shadow: 0 3px 10px -2px rgba(70, 40, 10, 0.3); transform: translate(-100%, 0.15em); }
+.rosie.busy svg { animation: rosieThink 0.9s ease-in-out infinite alternate; }
+.rosie.nudge { animation: rosieNudge 0.7s ease 3; }
+@keyframes rosieThink { to { transform: rotate(-12deg); } }
+@keyframes rosieNudge { 0%, 100% { translate: 0 0; } 30% { translate: 0 -4px; } 60% { translate: 0 1px; } }
+.rosie-note { position: absolute; z-index: 4; box-sizing: border-box; padding: 0.75em 1.9em 0.5em 1em; border: 1px solid rgba(138, 74, 36, 0.26); border-radius: 3px 14px 14px 14px; background: #fffaf0 repeating-linear-gradient(transparent 0 1.55em, rgba(31, 58, 110, 0.07) 1.55em calc(1.55em + 1px)); color: #3b2a1a; font: 400 1em/1.4 "Libre Caslon Text", Georgia, serif; text-align: left; box-shadow: 0 10px 24px -10px rgba(60, 35, 10, 0.45); transform: rotate(-0.5deg); animation: rosieIn 0.28s ease-out; }
+.rosie-note p { margin: 0 0 0.35em; }
+.rosie-note .hand { font-family: var(--hand); font-size: 1.3em; line-height: 1.2; color: #1f3a6e; }
+.rosie-note .sign { margin: 0.15em 0 0; font-family: var(--hand); font-size: 1.2em; color: #8a4a24; text-align: right; }
+.rosie-note .x { position: absolute; top: 0.2em; right: 0.35em; width: 1.6em; height: 1.6em; border: 0; border-radius: 50%; background: none; color: #8a4a24; font-size: 1.1em; line-height: 1; cursor: pointer; }
+.rosie-note .x:hover { background: rgba(138, 74, 36, 0.1); }
+.rosie-note .use { margin: 0.1em 0 0.4em; padding: 0.25em 0.8em; border: 1px solid rgba(31, 58, 110, 0.35); border-radius: 99px; background: none; color: #1f3a6e; font: 600 0.85em/1.2 "Source Sans 3", sans-serif; cursor: pointer; }
+.rosie-note .use:hover { background: rgba(31, 58, 110, 0.07); }
+.rosie-note.stale { opacity: 0.55; }
+@keyframes rosieIn { from { opacity: 0; transform: rotate(-0.5deg) translateY(-6px); } }
+.reading .rosie { position: static; transform: none; margin-top: 6px; }
+.reading .rosie:hover, .reading .rosie:focus-visible { transform: translateY(-1px); }
+.reading .rosie-note { position: relative; margin: 8px 0 4px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .rosie, .rosie-note, .rosie svg { animation: none !important; transition: none; } }
+.reading .own .rosie-note p { margin: 0 0 0.35em; text-align: left; font-style: normal; }
+.reading .own .rosie-note p.sign { text-align: right; }

@@ -3,6 +3,7 @@ import base64
 import datetime
 import gzip
 import json
+import os
 import unittest
 
 import tien_do_224 as t
@@ -59,3 +60,46 @@ class MergeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BookPartsTest(unittest.TestCase):
+    """Thành phần cuốn sách: chỉ đếm tệp có thật; đã gửi Vidgen mà chưa có tệp thì ghi đang sinh / chờ hàng đợi."""
+
+    def setUp(self):
+        import tempfile
+        self.root = tempfile.mkdtemp()
+        self.lat, self.covers = os.path.join(self.root, "lat"), os.path.join(self.root, "covers")
+        for d in ("pages", "audio", "videos"):
+            os.makedirs(os.path.join(self.lat, d))
+        os.makedirs(self.covers)
+
+    def touch(self, *parts):
+        open(os.path.join(*parts), "wb").close()
+
+    def test_counts_real_files_and_names_what_is_still_generating(self):
+        for n in range(1, 4): self.touch(self.lat, "pages", f"{n:02d}.jpg")
+        for n in range(30): self.touch(self.lat, "audio", f"a{n}.mp4")
+        for name in ("bai602a", "bai602b", "intro602"): self.touch(self.lat, "videos", name + ".mp4")
+        self.touch(self.covers, "frontis2.png"); self.touch(self.covers, "cover2.png")
+        json.dump({"s-title": {"id": "i1"}, "s-watch": {"id": "i2"}, "s-picnic": {"error": "400"}, "cover3": {"id": "i3"}},
+                  open(os.path.join(self.covers, "state.json"), "w"))
+        items, notes = t.book_parts(self.lat, self.covers, {"i1": "running", "i2": "queued", "i3": "queued"}, [602])
+        by = {i["label"]: i for i in items}
+        art = by["Ảnh riêng cho sách (thay ảnh chung chung)"]
+        self.assertEqual((art["done"], art["total"]), (1, 6))
+        self.assertIn("đang sinh: s-title", art["note"]); self.assertIn("chờ hàng đợi Vidgen: s-watch", art["note"]); self.assertIn("s-picnic", art["note"])
+        self.assertEqual(by["Trang sách lật (ảnh từng trang)"]["done"], 3)
+        self.assertEqual(by["Âm thanh «Hear it» (30 thành ngữ)"]["done"], 30)
+        films = by["Phim trong sách lật (30 phim + 5 phim mở bài)"]
+        self.assertEqual(films["done"], 3); self.assertIn("bài 2", films["note"])
+        self.assertEqual(by["PDF tải về của sách lật (mã QR thay nút bấm)"]["done"], 0)
+        self.assertEqual(by["Ảnh Rosie giới thiệu (trang giới thiệu)"]["done"], 0)
+        self.assertIn("Bìa Book 2–35: 1/34 có tranh, 1 chờ hàng đợi, 32 chưa gửi", notes[0])
+
+    def test_pdf_and_rosie_count_once_present(self):
+        with open(os.path.join(self.lat, "book.pdf"), "wb") as f: f.write(b"x" * 2_000_000)
+        self.touch(self.covers, "rosie-a-1.png"); self.touch(self.covers, "rosie-b-1.png")
+        items, _ = t.book_parts(self.lat, self.covers, {})
+        by = {i["label"]: i for i in items}
+        self.assertEqual(by["PDF tải về của sách lật (mã QR thay nút bấm)"]["done"], 1)
+        self.assertEqual(by["Ảnh Rosie giới thiệu (trang giới thiệu)"]["note"], "2 ảnh mẫu, chờ thầy chọn")
