@@ -3,6 +3,7 @@
   python3 auto_book.py            # vòng lặp: mỗi 10 phút xem bài nào đã ráp, có bài mới thì dựng bản sách mới
   python3 auto_book.py once       # một lượt rồi thoát
   python3 auto_book.py install    # cài và bật dịch vụ
+  python3 auto_book.py rebuild    # dựng bản mới ngay dù phim không đổi (khi sửa khuôn sách), rồi gửi sang 224
   python3 auto_book.py pdf [N]    # khi có người yêu cầu: in PDF của bản b1-N (mặc định bản mới nhất), giải mã thử QR, ra book-print.pdf
 
 Dựng tự động KHÔNG in PDF (thầy dặn 08/12/2026: PDF chỉ sinh khi được yêu cầu).
@@ -219,6 +220,9 @@ def main(argv):
         make_pdf(int(argv[1]) if len(argv) > 1 else None)
         return 0
     last = read(os.path.join(STATE_DIR, "latest.json"))
+    if argv[:1] == ["rebuild"]:   # bỏ qua dấu bản trước để needs_build thấy phải dựng; số bản vẫn tăng tiếp
+        state = once({"number": (last or {}).get("number", 0)})
+        return 0 if state and (state.get("ship") or {}).get("done") else 1
     while True:
         try:
             last = once(last)

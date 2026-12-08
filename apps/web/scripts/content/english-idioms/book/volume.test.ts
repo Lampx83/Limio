@@ -110,7 +110,7 @@ describe("dàn trang Book 1", () => {
     expect(Object.keys(volumeData(volume).films)).toEqual([]);
   });
 
-  it("bài nào đủ phim thì khung tranh thành khung phim, vẫn là tranh có dấu AR và phim có tên trong sách lật", () => {
+  it("bài nào đủ phim thì khung phim là ảnh của phim, tranh mực có dấu AR sang trang chữ kế bên (thầy 08/12)", () => {
     const filmed = readVolume(source, (code) => code === 601);
     const page = renderVolume(filmed, qr, () => true);
     for (const x of "abcdef") expect(page).toContain(`data-video="bai601${x}"`);
@@ -118,6 +118,8 @@ describe("dàn trang Book 1", () => {
     expect(page).not.toContain('data-video="bai602a"');
     expect(page.match(/class="ar-seal"/g)).toHaveLength(30);
     expect(page).toContain('src="assets/1-1.webp"');            // vẫn đúng tranh đã làm tệp nhận diện AR
+    for (const x of "abcdef") expect(page).toContain(`data-video="bai601${x}" data-onpage><img src="assets/phim-bai601${x}.jpg"`);
+    expect(page.match(/<figure class="ink-ar"><img class="headpiece " src="assets\/1-[1-6]\.webp" alt=""><span class="ar-seal"/g)).toHaveLength(6);
     expect(Object.keys(volumeData(filmed).films).sort()).toEqual(["bai601a", "bai601b", "bai601c", "bai601d", "bai601e", "bai601f", "intro601"]);
     expect(Object.keys(volumeData(filmed).sets)).toEqual(["601", "602", "603", "604", "605"]);
   });
