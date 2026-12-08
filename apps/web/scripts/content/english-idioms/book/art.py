@@ -42,6 +42,22 @@ ART = {
     "slumber": ("16:9", f"{DOG} curled up fast asleep on a small tower of old closed books, a half-eaten cookie beside its nose"),
 }
 
+# Tranh bìa Book 2–35 (thầy 09/12/2026: «design bìa cho tất cả các cuốn»), cùng khổ và phong cách tranh bìa Book 1 (frontis).
+# Mỗi bìa một cảnh nhà Rosie gợi tên Book. Mẫu Book 2–5 gửi thầy duyệt trước; Book 6–35 chỉ vẽ sau khi thầy duyệt.
+CLAIRE = "her mother with a chestnut ponytail and a mustard-yellow blazer"
+BEN = "her father, a round-faced man with a short ginger beard, a teal checked shirt and a cream apron"
+ALFIE = "her tiny brother with ginger curls in a green dinosaur onesie"
+LEO = "her lanky young uncle with messy dark-blond hair, a pale blue shirt and a loosened coral tie"
+OSCAR = "a nine-year-old boy with warm brown skin, short black curls, round glasses and a sky-blue hooded sweatshirt"
+CAT = "a plump fluffy ginger cat with white paws"
+COVERS = {
+    2: f"a sunny little American main street in autumn, {ROSIE} skips along the pavement holding the hand of {ARTHUR}, {DOG} trotting ahead on a lead, a bakery with a striped awning, bicycles, a red mailbox and maple trees with falling leaves",
+    3: f"a lively county fair at dusk, {ROSIE} on tiptoe about to toss a wooden ring at a game stall of bottles, {OSCAR} watching wide-eyed beside her, a Ferris wheel and strings of lanterns behind",
+    4: f"a warm cosy farmhouse kitchen at suppertime, {BEN} sets a steaming pie on the table while {CLAIRE} pours lemonade, {ROSIE} and {ALFIE} lean in eagerly, {CAT} curled on the windowsill, potted herbs and a lamp glowing",
+    5: f"a bustling small office with tall windows, {LEO} hurries between desks carrying a wobbling tower of paper folders and a mug, {ROSIE} visiting with a lunch box, telephones, filing cabinets and a potted plant",
+}
+ART.update({f"cover{n}": ("3:4", scene) for n, scene in COVERS.items()})
+
 
 def main(out, want):
     os.makedirs(out, exist_ok=True)

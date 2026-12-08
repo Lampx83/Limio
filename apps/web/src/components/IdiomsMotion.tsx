@@ -1,0 +1,175 @@
+"use client";
+
+import Image from "next/image";
+import { Play } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+/**
+ * Chuyển động của trang /english-idioms (thầy 09/12/2026: «thêm hiệu ứng animation nhẹ nhàng, hiện đại… có vài animation tự chuyển,
+ * còn vài cái thì di chuột vào mới hoạt động»). Phần tự chạy ở đây: hiện dần khi cuộn tới, số đếm lên, demo AR tự diễn.
+ * Phần chạy khi rê chuột nằm ở class CSS trong IdiomsLanding. Người dùng bật «giảm chuyển động» thì mọi thứ hiện sẵn, đứng yên.
+ */
+
+/** Gọi `on` một lần khi phần tử lọt vào màn hình (hoặc ngay nếu trình duyệt không có IntersectionObserver). */
+function useSeen<T extends Element>(margin = "0px 0px -12% 0px") {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen) return;
+    if (typeof IntersectionObserver === "undefined") return setSeen(true);
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: margin },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [seen, margin]);
+  return [ref, seen] as const;
+}
+
+/**
+ * Bọc một khối: khi cuộn tới thì các con trực tiếp có class `id-r` lần lượt trồi lên (cách nhau `step` ms).
+ * Chưa chạy JS (SSR) thì khối vẫn hiện đủ, vì class ẩn chỉ gắn sau khi hydrate.
+ */
+export function Reveal({ children, className = "", step = 90, as: Tag = "div" }: { children: ReactNode; className?: string; step?: number; as?: "div" | "section" | "ul" | "ol" }) {
+  const [ref, seen] = useSeen<HTMLDivElement>();
+  const [armed, setArmed] = useState(false);
+  useEffect(() => setArmed(true), []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.querySelectorAll<HTMLElement>(":scope > .id-r, :scope > * > .id-r").forEach((c, i) => c.style.setProperty("--id-d", `${i * step}ms`));
+  }, [ref, step]);
+  return (
+    <Tag ref={ref as never} className={`${armed ? "id-armed" : ""} ${seen ? "id-in" : ""} ${className}`}>
+      {children}
+    </Tag>
+  );
+}
+
+/** Số đếm từ 0 lên `to` khi cuộn tới. Chữ không phải số (vd «Free») thì giữ nguyên. */
+export function CountUp({ value }: { value: string }) {
+  const m = /^(\D*)(\d+)(.*)$/.exec(value);
+  const [ref, seen] = useSeen<HTMLSpanElement>("0px");
+  const [n, setN] = useState<number | null>(null);
+  useEffect(() => {
+    if (!m || !seen) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const to = Number(m[2]);
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / 1400);
+      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seen, value]);
+  return <span ref={ref}>{m && n !== null ? `${m[1]}${n}${m[3]}` : value}</span>;
+}
+
+/**
+ * Demo AR tự diễn (thầy 09/12: «cho demo AR luôn ở đây thì hay»): điện thoại trượt tới trang sách, khung quét tìm tranh có dấu AR,
+ * bắt được thì phim thật của thành ngữ chạy đè đúng chỗ tranh, rồi điện thoại lùi ra và vòng lại. Chỉ chạy khi cuộn tới;
+ * phim tắt tiếng, phát lặp. Rê chuột vào thì dừng vòng ở lúc phim đang chạy để xem cho kỹ.
+ */
+export function ArLiveDemo({ pageAlt, liveLabel }: { pageAlt: string; liveLabel: string }) {
+  const [ref, seen] = useSeen<HTMLDivElement>("0px");
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = video.current;
+    if (!v || !seen) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.muted = true;
+    void v.play().catch(() => undefined);
+  }, [seen]);
+  return (
+    <div ref={ref} className={`id-ar relative mx-auto w-full max-w-md pb-6 ${seen ? "id-ar-run" : ""}`}>
+      {/* trang chữ kế bên khung phim: tranh mực mang dấu AR (thầy 08/12) */}
+      <div className="relative w-[78%] rotate-[-4deg]">
+        <Image src="/brand/idioms/page-easier-ar.jpg" alt={pageAlt} width={720} height={888} className="h-auto w-full rounded-sm shadow-2xl" />
+        <span className="id-ar-seal absolute left-[19%] top-[5%] h-[29%] w-[62%] rounded-md border-2 border-[#f1d584]" aria-hidden />
+      </div>
+      <div className="id-ar-phone absolute right-0 top-[18%] w-[48%] rounded-[1.9rem] bg-[#111] p-2 shadow-[0_30px_50px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15">
+        <div className="relative overflow-hidden rounded-[1.45rem] bg-black">
+          <div className="relative aspect-[540/959] overflow-hidden">
+            <Image src="/brand/idioms/ar-camera-easier.jpg" alt="" fill sizes="220px" className="object-cover brightness-90" />
+            <div className="id-ar-film absolute left-[9.1%] top-[7.3%] w-[84%] overflow-hidden rounded-[2px] shadow-lg ring-1 ring-white/60">
+              <video
+                ref={video}
+                className="block aspect-video h-auto w-full object-cover"
+                src="/brand/idioms/film-easier.mp4"
+                poster="/brand/idioms/film-easier-2.webp"
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden
+                tabIndex={-1}
+              />
+            </div>
+            <span className="id-ar-lock absolute left-[6.5%] top-[5.6%] h-[30%] w-[89%] rounded-md border-2 border-[#f1d584]" aria-hidden />
+          </div>
+          <span className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/25" aria-hidden />
+          <span className="id-ar-badge absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[0.65rem] font-semibold text-white">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ff5a4e]" aria-hidden />
+            <Play className="h-3 w-3 fill-current" aria-hidden /> {liveLabel}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** CSS của mọi chuyển động trên trang (gắn một lần ở IdiomsLanding). Dùng dangerouslySetInnerHTML: chữ «>» làm lệch hydrate. */
+export const MOTION_CSS = `
+/* hiện dần: animation chỉ giữ trạng thái đầu (backwards), chạy xong thì trả transform lại cho hiệu ứng rê chuột */
+@keyframes idIn{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.id-armed:not(.id-in) .id-r{opacity:0}
+.id-armed.id-in .id-r{animation:idIn .8s cubic-bezier(.2,.8,.2,1) var(--id-d,0ms) backwards}
+@keyframes idFloat{0%,100%{transform:translate3d(0,0,0) rotate(var(--id-rot,0deg))}50%{transform:translate3d(0,-10px,0) rotate(var(--id-rot,0deg))}}
+.id-float{animation:idFloat 7s ease-in-out infinite}
+.id-float-slow{animation:idFloat 9s ease-in-out infinite;animation-delay:-3s}
+@keyframes idGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+.id-glow{animation:idGlow 6s ease-in-out infinite}
+@keyframes idSheen{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.id-cta{position:relative;overflow:hidden}
+.id-cta:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:idSheen 5s ease-in-out 1.2s infinite}
+.id-lift{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.id-lift:hover{transform:translate3d(0,-6px,0);box-shadow:0 26px 44px -24px rgba(80,50,10,.55)}
+.id-zoom img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.id-zoom:hover img{transform:scale(1.06)}
+.id-tilt{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.id-tilt:hover{transform:rotate(0deg) translate3d(0,-6px,0) scale(1.04)}
+
+/* Demo AR: vòng 9 giây. 0–18% điện thoại trượt tới, 18–34% khung quét dò tranh, 34–86% phim chạy, 86–100% lùi ra. */
+.id-ar-phone{transform:rotate(5deg)}
+.id-ar-film,.id-ar-lock,.id-ar-badge{opacity:1}
+.id-ar-seal{opacity:0}
+@keyframes idArPhone{0%{transform:translate3d(28%,10%,0) rotate(12deg);opacity:0}12%{opacity:1}18%,86%{transform:rotate(5deg);opacity:1}100%{transform:translate3d(28%,10%,0) rotate(12deg);opacity:0}}
+@keyframes idArSeal{0%,14%{opacity:0;transform:scale(1.08)}20%,30%{opacity:1;transform:scale(1)}36%,100%{opacity:0;transform:scale(1)}}
+@keyframes idArLock{0%,18%{opacity:0;transform:scale(1.12)}24%{opacity:1;transform:scale(1)}28%{opacity:.4}32%{opacity:1}36%,100%{opacity:0}}
+@keyframes idArFilm{0%,33%{opacity:0;transform:scale(.92)}38%,84%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1)}}
+@keyframes idArBadge{0%,36%{opacity:0;transform:translate3d(-50%,6px,0)}40%,84%{opacity:1;transform:translate3d(-50%,0,0)}90%,100%{opacity:0;transform:translate3d(-50%,0,0)}}
+.id-ar-run .id-ar-phone{animation:idArPhone 9s cubic-bezier(.45,.05,.2,1) infinite}
+.id-ar-run .id-ar-seal{animation:idArSeal 9s ease-in-out infinite}
+.id-ar-run .id-ar-lock{animation:idArLock 9s ease-in-out infinite}
+.id-ar-run .id-ar-film{animation:idArFilm 9s ease-in-out infinite}
+.id-ar-run .id-ar-badge{animation:idArBadge 9s ease-in-out infinite}
+.id-ar-run:hover *{animation-play-state:paused}
+
+@media (prefers-reduced-motion:reduce){
+  .id-armed:not(.id-in) .id-r{opacity:1}.id-armed.id-in .id-r{animation:none}
+  .id-float,.id-float-slow,.id-glow,.id-cta:after{animation:none}
+  .id-ar-run *{animation:none!important}
+  .id-lift,.id-zoom img,.id-tilt{transition:none}
+}
+`;

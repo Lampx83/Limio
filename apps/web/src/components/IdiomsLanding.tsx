@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
+import { ArLiveDemo, CountUp, MOTION_CSS, Reveal } from "@/components/IdiomsMotion";
 import IdiomsShelf from "@/components/IdiomsShelf";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
@@ -29,6 +30,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
   return (
     <div lang={lang} className="min-h-screen bg-[#fbf6ea] text-slate-800" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif", colorScheme: "light" }}>
       <style>{"[data-app-chrome]{display:none !important}@keyframes idScan{0%,100%{opacity:.35;transform:scale(1.04)}50%{opacity:1;transform:scale(1)}}.id-scan{animation:idScan 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.id-scan{animation:none}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}"}</style>
+      <style dangerouslySetInnerHTML={{ __html: MOTION_CSS }} />
       {children}
 
       {/* ── Đầu trang và hero ───────────────────────────────────────────────── */}
@@ -47,15 +49,28 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               Lim<span className="text-[#f1d584]">io</span>
             </span>
           </Link>
-          <Link
-            href={lang === "en" ? `/english-idioms?lang=${other}` : "/english-idioms"}
-            hrefLang={other}
-            lang={other}
-            aria-label={c.switchLabel}
-            className="rounded-full border border-white/35 px-4 py-1.5 text-sm font-semibold text-white/90 transition-colors hover:border-[#f1d584] hover:text-[#f1d584]"
-          >
-            {c.switchTo}
-          </Link>
+          {/* Chọn ngôn ngữ bằng cờ (thầy 09/12/2026: «thay bằng cờ nhé, nhưng làm tinh tế một chút») */}
+          <nav aria-label={c.switchLabel} className="flex items-center gap-0.5 rounded-full bg-black/15 p-1 ring-1 ring-white/20 backdrop-blur-sm">
+            {(["en", "vi"] as const).map((l) => {
+              const on = l === lang;
+              return (
+                <Link
+                  key={l}
+                  href={l === "en" ? "/english-idioms" : "/english-idioms?lang=vi"}
+                  hrefLang={l}
+                  lang={l}
+                  aria-current={on ? "page" : undefined}
+                  aria-label={l === "en" ? "English" : "Tiếng Việt"}
+                  className={`flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-xs font-semibold tracking-wide transition-all duration-300 ${
+                    on ? "bg-white/15 text-white shadow-[inset_0_0_0_1px_rgba(241,213,132,.55)]" : "text-white/60 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  <Flag lang={l} dim={!on} />
+                  {l.toUpperCase()}
+                </Link>
+              );
+            })}
+          </nav>
         </header>
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-28 pt-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-6 lg:pb-36 lg:pt-10">
@@ -70,7 +85,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#e3efec]">{c.intro}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href={start} prefetch={false} className="inline-flex items-center gap-2 rounded-full bg-[#dcb461] px-7 py-3.5 text-sm font-bold text-[#2f2108] shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-white">
+              <Link href={start} prefetch={false} className="id-cta inline-flex items-center gap-2 rounded-full bg-[#dcb461] px-7 py-3.5 text-sm font-bold text-[#2f2108] shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-white">
                 {c.start}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
@@ -83,20 +98,22 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
 
           {/* Bìa Book 1 với hai bức tranh «rơi» ra ngoài, như đang lật sách */}
           <div className="relative mx-auto w-full max-w-[21rem] lg:max-w-[26rem]">
-            <div className="absolute -inset-6 rounded-full bg-[#dcb461]/10 blur-3xl" aria-hidden />
+            <div className="id-glow absolute -inset-6 rounded-full bg-[#dcb461]/15 blur-3xl" aria-hidden />
+            <div className="id-float relative [--id-rot:0deg] lg:[--id-rot:2deg]">
             <Image
               src="/brand/idioms/book1-cover.jpg"
               alt="English Idioms, Book 1: the cover: a girl and her grandfather reading a book under an apple tree"
               width={900}
-              height={1103}
+              height={1110}
               priority
-              className="relative h-auto w-full rounded-md shadow-2xl shadow-black/60 ring-1 ring-[#dcb461]/60 lg:rotate-[2deg]"
+              className="relative h-auto w-full rounded-md shadow-2xl shadow-black/60 ring-1 ring-[#dcb461]/60"
             />
-            <figure className="absolute -bottom-8 -left-6 hidden w-36 -rotate-6 rounded-lg bg-[#fbf6ea] p-1.5 pb-5 shadow-xl shadow-black/40 sm:block lg:-left-14 lg:w-44">
+            </div>
+            <figure className="id-float-slow absolute -bottom-8 -left-6 hidden w-36 rounded-lg [--id-rot:-6deg] bg-[#fbf6ea] p-1.5 pb-5 shadow-xl shadow-black/40 sm:block lg:-left-14 lg:w-44">
               <Image src={`/brand/idioms/taste-${c.taste[0]!.img}.webp`} alt="" width={800} height={446} className="h-auto w-full rounded" />
               <figcaption className="absolute inset-x-0 bottom-1 text-center text-[0.68rem] italic text-slate-600" style={{ fontFamily: SERIF }}>{c.taste[0]!.idiom}</figcaption>
             </figure>
-            <figure className="absolute -right-4 top-10 hidden w-32 rotate-6 rounded-lg bg-[#fbf6ea] p-1.5 pb-5 shadow-xl shadow-black/40 sm:block lg:-right-12 lg:w-40">
+            <figure className="id-float absolute -right-4 top-10 hidden w-32 rounded-lg [--id-rot:6deg] [animation-delay:-2s] bg-[#fbf6ea] p-1.5 pb-5 shadow-xl shadow-black/40 sm:block lg:-right-12 lg:w-40">
               <Image src={`/brand/idioms/taste-${c.taste[1]!.img}.webp`} alt="" width={800} height={446} className="h-auto w-full rounded" />
               <figcaption className="absolute inset-x-0 bottom-1 text-center text-[0.68rem] italic text-slate-600" style={{ fontFamily: SERIF }}>{c.taste[1]!.idiom}</figcaption>
             </figure>
@@ -111,7 +128,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             <div key={st.label} className="px-3 text-center sm:px-6">
               <dt className="sr-only">{st.label}</dt>
               <dd>
-                <span className="block text-3xl font-bold text-[#0f5e57] sm:text-4xl" style={{ fontFamily: SERIF }}>{st.n}</span>
+                <span className="block text-3xl font-bold text-[#0f5e57] sm:text-4xl" style={{ fontFamily: SERIF }}><CountUp value={st.n} /></span>
                 <span className="mt-1 block text-xs font-medium text-slate-600 sm:text-sm">{st.label}</span>
               </dd>
             </div>
@@ -123,17 +140,19 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
       <section className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
         <Title>{c.tasteTitle}</Title>
         <p className="mt-4 max-w-2xl text-lg text-slate-600">{c.tasteSub}</p>
-        <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-4">
+        <Reveal as="ul" className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-4">
           {c.taste.map((it, i) => (
             <li key={it.img} className={i % 2 ? "lg:translate-y-8" : ""}>
-              <div className={`${ARCH} overflow-hidden bg-[#fbf3dc] shadow-lg shadow-[#b0853a]/20 ring-1 ring-[#b0853a]/40 ring-offset-4 ring-offset-[#fbf6ea]`}>
+              <div className="id-r group">
+              <div className={`${ARCH} id-zoom id-lift overflow-hidden bg-[#fbf3dc] shadow-lg shadow-[#b0853a]/20 ring-1 ring-[#b0853a]/40 ring-offset-4 ring-offset-[#fbf6ea]`}>
                 <Image src={`/brand/idioms/taste-${it.img}.webp`} alt={it.idiom} width={800} height={446} className="aspect-[3/4] h-auto w-full object-cover" />
               </div>
               <p className="mt-5 text-center text-lg font-semibold leading-snug text-slate-900" style={{ fontFamily: SERIF }}>{it.idiom}</p>
               <p className="mt-1 text-center text-sm leading-snug text-slate-500">{it.mean}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </section>
 
       {/* ── Nhà Rosie ───────────────────────────────────────────────────────── */}
@@ -141,17 +160,17 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         <div className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-24">
           <Title>{c.familyTitle}</Title>
           <p className="mt-4 max-w-2xl text-lg text-slate-700">{c.familySub}</p>
-          <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4">
+          <Reveal as="ul" step={70} className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4">
             {c.family.map((p) => (
-              <li key={p.img} className="text-center">
-                <div className={`${ARCH} mx-auto w-full max-w-[11rem] overflow-hidden bg-[#fbf6ea] shadow-md shadow-[#7a3a22]/15 ring-1 ring-[#b0853a]/50 ring-offset-4 ring-offset-[#f1e4bf]`}>
+              <li key={p.img} className="id-r text-center">
+                <div className={`${ARCH} id-zoom id-lift mx-auto w-full max-w-[11rem] overflow-hidden bg-[#fbf6ea] shadow-md shadow-[#7a3a22]/15 ring-1 ring-[#b0853a]/50 ring-offset-4 ring-offset-[#f1e4bf]`}>
                   <Image src={`/brand/idioms/family-${p.img}.jpg`} alt={p.name} width={480} height={600} className="aspect-[4/5] h-auto w-full object-cover" />
                 </div>
                 <p className="mt-4 text-lg font-semibold text-[#0f4a45]" style={{ fontFamily: SERIF }}>{p.name}</p>
                 <p className="text-sm leading-snug text-slate-600">{p.role}</p>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </div>
       </section>
 
@@ -159,7 +178,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
       <section className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
         <Title>{c.insideTitle}</Title>
         <p className="mt-4 max-w-2xl text-lg text-slate-600">{c.insideSub}</p>
-        <div className="mt-14 grid gap-5 lg:grid-cols-6">
+        <Reveal className="mt-14 grid gap-5 lg:grid-cols-6">
           {/* 1. Tranh: một trang thật của sách */}
           <DemoCard i={0} it={c.inside[0]} className="lg:col-span-2" center>
             <figure className="mx-auto max-w-[21rem] rotate-[-1.5deg] rounded-md bg-white p-1.5 shadow-[0_18px_34px_-14px_rgba(80,50,10,.45)] ring-1 ring-[#d9c58f]">
@@ -227,7 +246,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
           </DemoCard>
 
           {/* 6. AR: điện thoại đặt lên trang in đang chiếu phim */}
-          <div className="relative overflow-hidden rounded-3xl bg-[#0d3f3a] p-6 text-white sm:p-8 lg:col-span-6 lg:p-10" style={{ backgroundImage: "radial-gradient(ellipse 60% 90% at 85% 50%, #17685f 0%, transparent 70%)" }}>
+          <div className="id-r relative overflow-hidden rounded-3xl bg-[#0d3f3a] p-6 text-white sm:p-8 lg:col-span-6 lg:p-10" style={{ backgroundImage: "radial-gradient(ellipse 60% 90% at 85% 50%, #17685f 0%, transparent 70%)" }}>
             <div className="grid items-center gap-10 md:grid-cols-[1fr_1.1fr]">
               <div>
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#dcb461] text-[#2f2108] shadow-md">
@@ -244,15 +263,10 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                   ))}
                 </ol>
               </div>
-              <div className="relative mx-auto w-full max-w-md pb-6">
-                {/* trang chữ kế bên khung phim: tranh mực mang dấu AR (thầy 08/12: khung phim là ảnh phim, tranh mực sang trang kế bên) */}
-                <Image src="/brand/idioms/page-easier-ar.jpg" alt="" width={720} height={888} className="w-[78%] rotate-[-4deg] rounded-sm shadow-2xl" />
-                {/* Khung điện thoại: hình cảnh phim đè đúng vị trí tranh */}
-                <ArPhone className="absolute right-0 top-[18%] w-[48%] rotate-[5deg]" />
-              </div>
+              <ArLiveDemo pageAlt={`${DEMO_IDIOM}: ${c.demo.pictureCap}`} liveLabel={c.demo.arLive} />
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── Các Collection: kệ sách sáng, sách 3D, chọn Collection bằng hàng nút (thầy dặn 08/12: đưa hết các Collection lên, làm như kệ Apple Books) ── */}
@@ -269,10 +283,10 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
       {/* ── Học như thế nào: mỗi bước một hình thật của khoá (thầy chê bản số to giữa trang trên điện thoại, 08/12) ── */}
       <section className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
         <Title>{c.stepsTitle}</Title>
-        <ol className="relative mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
+        <Reveal as="ol" step={120} className="relative mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
           {c.steps.map((s, i) => (
-            <li key={s.t} className="group relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f1e4bf] shadow-[0_18px_40px_-22px_rgba(80,50,10,.55)] ring-1 ring-[#e3d3a6]">
+            <li key={s.t} className="id-r group relative">
+              <div className="id-lift relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f1e4bf] shadow-[0_18px_40px_-22px_rgba(80,50,10,.55)] ring-1 ring-[#e3d3a6]">
                 <StepVisual i={i} />
               </div>
               <div className="mt-5 flex items-start gap-4">
@@ -286,40 +300,86 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               </div>
             </li>
           ))}
-        </ol>
+        </Reveal>
       </section>
 
-      {/* ── Miễn phí và sách giấy ───────────────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 pb-20 lg:px-6 lg:pb-28">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="relative overflow-hidden rounded-3xl border border-[#e0d1a0] bg-white p-8 shadow-sm">
-            <Gift className="absolute -right-4 -top-4 h-28 w-28 text-[#0f5e57]/[0.07]" aria-hidden />
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0f5e57] text-[#f1d584]"><Gift className="h-5 w-5" aria-hidden /></span>
-            <h3 className="mt-5 text-2xl font-semibold text-[#0f5e57]" style={{ fontFamily: SERIF }}>{c.freeTitle}</h3>
-            <p className="mt-2 leading-relaxed text-slate-600">{c.freeBody}</p>
-          </div>
-          <div className="relative overflow-hidden rounded-3xl border border-[#e0d1a0] bg-[#f1e4bf] p-8">
-            <Printer className="absolute -right-4 -top-4 h-28 w-28 text-[#7a3a22]/[0.08]" aria-hidden />
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#7a3a22] text-[#f6e2c4]"><Printer className="h-5 w-5" aria-hidden /></span>
-            <h3 className="mt-5 text-2xl font-semibold text-[#7a3a22]" style={{ fontFamily: SERIF }}>{c.paperTitle}</h3>
-            <p className="mt-2 leading-relaxed text-slate-700">{c.paperBody}</p>
-          </div>
-        </div>
-      </section>
+      {/* ── Lời mời cuối: Rosie giới thiệu, miễn phí online, chỉ trả tiền sách giấy (thầy 09/12/2026: «design thêm, đẹp và tinh tế,
+           tạo riêng 1 ảnh Rosie giới thiệu và đưa vào»). Ảnh Rosie trong khung vòm như chân dung nhà Rosie ở trên. ── */}
+      <section className="relative overflow-hidden bg-[#0d4f49] text-white" style={{ backgroundImage: "radial-gradient(ellipse 55% 90% at 20% 100%, #1b8b78 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 95% 0%, #0a3a36 0%, transparent 70%)" }}>
+        <div className="pointer-events-none absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 22px)" }} aria-hidden />
+        <Reveal className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-6 lg:py-28">
+          <figure className="id-r relative mx-auto w-full max-w-[17rem] lg:max-w-[20rem]">
+            <div className="id-glow absolute -inset-8 rounded-full bg-[#dcb461]/15 blur-3xl" aria-hidden />
+            <div className={`${ARCH} id-zoom relative overflow-hidden bg-[#fbf6ea] ring-1 ring-[#dcb461]/70 ring-offset-[6px] ring-offset-[#0d4f49]`}>
+              <Image src="/brand/idioms/family-rosie.jpg" alt={c.rosieAlt} width={480} height={600} sizes="(min-width: 1024px) 20rem, 17rem" className="aspect-[4/5] h-auto w-full object-cover object-top" />
+            </div>
+            <figcaption className="id-float absolute -right-3 -top-6 max-w-[13rem] rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-[0.95rem] leading-snug text-slate-800 shadow-xl shadow-black/30 sm:-right-24 lg:-right-32" style={{ fontFamily: SERIF }}>
+              {c.rosieHi}
+            </figcaption>
+          </figure>
 
-      {/* ── Lời mời cuối ────────────────────────────────────────────────────── */}
-      <section className="bg-[#0d4f49] text-center text-white" style={{ backgroundImage: "radial-gradient(ellipse 60% 100% at 50% 100%, #1b8b78 0%, transparent 70%)" }}>
-        <div className="mx-auto max-w-3xl px-4 py-20 lg:py-24">
-          <p className="text-4xl font-bold leading-tight sm:text-5xl" style={{ fontFamily: SERIF }}>{c.closing}</p>
-          <Link href={start} prefetch={false} className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#dcb461] px-9 py-4 text-sm font-bold text-[#2f2108] shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-white">
-            {c.start}
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
+          <div className="id-r text-center lg:text-left">
+            <p className="text-4xl font-bold leading-tight sm:text-5xl" style={{ fontFamily: SERIF }}>{c.closing}</p>
+            <dl className="mt-10 divide-y divide-white/15 border-y border-white/15 text-left">
+              {[
+                { Icon: Gift, t: c.freeTitle, d: c.freeBody },
+                { Icon: Printer, t: c.paperTitle, d: c.paperBody },
+              ].map(({ Icon, t, d }) => (
+                <div key={t} className="group flex gap-4 py-5">
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#dcb461]/15 text-[#f1d584] ring-1 ring-[#dcb461]/40 transition-colors duration-300 group-hover:bg-[#dcb461] group-hover:text-[#2f2108]">
+                    <Icon className="h-[1.1rem] w-[1.1rem]" aria-hidden />
+                  </span>
+                  <div>
+                    <dt className="text-xl font-semibold text-[#f1d584]" style={{ fontFamily: SERIF }}>{t}</dt>
+                    <dd className="mt-1 leading-relaxed text-[#d8e8e4]">{d}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <Link href={start} prefetch={false} className="id-cta inline-flex items-center gap-2 rounded-full bg-[#dcb461] px-8 py-4 text-sm font-bold text-[#2f2108] shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-white">
+                {c.start}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link href={read} prefetch={false} className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-white/10">
+                <BookOpen className="h-4 w-4" aria-hidden />
+                {c.readBook}
+              </Link>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <footer className="bg-[#0a3a36] py-6 text-center text-sm text-[#a9c9c3]">{c.footnote}</footer>
     </div>
+  );
+}
+
+/** Cờ tròn nhỏ của ngôn ngữ (vẽ SVG, không dùng emoji vì Windows không hiện cờ emoji). Khoá dạy tiếng Anh Mỹ nên tiếng Anh là cờ Mỹ. */
+function Flag({ lang, dim }: { lang: "en" | "vi"; dim?: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" className={`h-5 w-5 shrink-0 rounded-full ring-1 ring-white/40 transition-[filter] duration-300 ${dim ? "saturate-[.45]" : ""}`} aria-hidden>
+      <defs>
+        <clipPath id={`flag-${lang}`}><circle cx="10" cy="10" r="10" /></clipPath>
+      </defs>
+      {lang === "vi" ? (
+        <g clipPath={`url(#flag-${lang})`}>
+          <rect width="20" height="20" fill="#da251d" />
+          <path d="M10 4.6l1.27 3.9h4.1l-3.32 2.41 1.27 3.9L10 12.4l-3.32 2.41 1.27-3.9-3.32-2.41h4.1z" fill="#ffcd00" />
+        </g>
+      ) : (
+        <g clipPath={`url(#flag-${lang})`}>
+          <rect width="20" height="20" fill="#fff" />
+          {[0, 2, 4, 6, 8, 10, 12].map((k) => (
+            <rect key={k} y={k * 1.54} width="20" height="1.54" fill="#b22234" />
+          ))}
+          <rect width="9.5" height="10.8" fill="#3c3b6e" />
+          {[[2, 2], [5, 2], [8, 2], [3.5, 4.3], [6.5, 4.3], [2, 6.6], [5, 6.6], [8, 6.6], [3.5, 8.9], [6.5, 8.9]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x! - 0.4} cy={y! - 0.3} r="0.55" fill="#fff" />
+          ))}
+        </g>
+      )}
+    </svg>
   );
 }
 
@@ -389,7 +449,7 @@ function ArPhone({ className = "", small = false }: { className?: string; small?
 function DemoCard({ i, it, className = "", center = false, children }: { i: number; it?: { t: string; d: string }; className?: string; center?: boolean; children: React.ReactNode }) {
   const Icon = ICONS[i] ?? Palette;
   return (
-    <div className={`flex flex-col rounded-3xl bg-white/80 p-6 shadow-[0_10px_30px_-18px_rgba(120,80,20,.35)] ring-1 ring-[#e6d6ad] ${className}`}>
+    <div className={`id-r id-lift flex flex-col rounded-3xl bg-white/80 p-6 shadow-[0_10px_30px_-18px_rgba(120,80,20,.35)] ring-1 ring-[#e6d6ad] ${className}`}>
       <div className="mb-5 flex gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0f5e57] text-[#f1d584] shadow-md shadow-[#0f5e57]/25">
           <Icon className="h-5 w-5" aria-hidden />

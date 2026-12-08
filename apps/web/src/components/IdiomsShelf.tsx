@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { clothOf, coverWall } from "@/lib/idiomsCover";
-import type { IdiomsCollection } from "@/lib/idiomsLanding";
+import { IDIOMS_COVER_ART, type IdiomsCollection } from "@/lib/idiomsLanding";
 
 /**
  * Kệ các Collection trên /english-idioms. Bản đầu (nền lục tối, gáy sách phẳng) thầy chê «tối quá, không có hiệu ứng, nhìn quê»
@@ -60,11 +60,11 @@ export default function IdiomsShelf({ collections, read, copy }: { collections: 
           {col.books.map((b, i) => {
             const open = b.n === 1;
             const book = (
-              <Book3D n={b.n} label={open ? undefined : copy.soon}>
+              <Book3D n={b.n}>
                 {open ? (
-                  <Image src="/brand/idioms/book1-cover.jpg" alt={copy.bookIntro} width={900} height={1103} className="block aspect-[196/241] h-auto w-full object-cover" />
+                  <Image src="/brand/idioms/book1-cover.jpg" alt={copy.bookIntro} width={900} height={1110} className="block aspect-[196/241] h-auto w-full object-cover" />
                 ) : (
-                  <Cloth n={b.n} name={b.name} />
+                  <Cloth n={b.n} name={b.name} soon={copy.soon} />
                 )}
               </Book3D>
             );
@@ -106,7 +106,7 @@ export default function IdiomsShelf({ collections, read, copy }: { collections: 
  * Một cuốn sách 3D: bìa trước, gáy bên trái, khối giấy bên phải, bìa sau. Đứng thẳng (thầy dặn 08/12 không để nghiêng);
  * rê chuột hoặc focus thì nhấc lên, bóng dưới chân giãn ra và một vệt sáng lướt qua bìa.
  */
-function Book3D({ n, label, children }: { n: number; label?: string; children: ReactNode }) {
+function Book3D({ n, children }: { n: number; children: ReactNode }) {
   const t = clothOf(n);
   return (
     <div className="id-book relative [perspective:1100px]">
@@ -118,7 +118,6 @@ function Book3D({ n, label, children }: { n: number; label?: string; children: R
           <span className="pointer-events-none absolute inset-y-0 left-[4%] w-[3px] bg-gradient-to-r from-black/30 via-white/25 to-transparent" aria-hidden />
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-black/15" aria-hidden />
           <span className="id-sheen pointer-events-none absolute inset-0" aria-hidden />
-          {label && <span className="absolute bottom-2 right-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[0.68rem] font-semibold text-[#0f5e57] shadow-sm backdrop-blur">{label}</span>}
         </div>
         {/* gáy */}
         <span
@@ -139,21 +138,43 @@ function Book3D({ n, label, children }: { n: number; label?: string; children: R
   );
 }
 
-/** Bìa vải của Book chưa có tranh: đúng kiểu bìa sách lật (vải màu riêng, nền icon mờ, nhãn giấy kem viền vàng). */
-function Cloth({ n, name }: { n: number; name: string }) {
+/**
+ * Bìa vải của Book chưa in: cùng bố cục bìa sách lật Book 1 (thầy 09/12/2026: «bìa sách làm liền mạch, QR code và box bên trên cho vào
+ * 1 box thôi»): một khung giấy kem viền vàng trên nền vải, trong khung có tranh, tên bộ sách, tên Book, tác giả; ô mã QR ở chân khung
+ * tạm là nhãn «Coming soon» cho đến khi Book in xong. Book đã có tranh bìa riêng (IDIOMS_COVER_ART) thì hiện tranh, chưa có thì hiện
+ * số Book trong vòng hoa văn. Cỡ chữ theo bề rộng bìa (đơn vị cqw) để bìa nhỏ trên điện thoại vẫn đúng tỉ lệ.
+ */
+function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
   const t = clothOf(n);
+  const art = IDIOMS_COVER_ART.has(n) ? `/brand/idioms/covers/book-${n}.webp` : null;
   return (
-    <div className="relative aspect-[196/241] w-full overflow-hidden" style={{ backgroundColor: t.dk }}>
-      <span className="absolute inset-0 text-[#dcb461] opacity-[0.22] [&>svg]:h-full [&>svg]:w-full" aria-hidden dangerouslySetInnerHTML={{ __html: coverWall({ number: n }, `sh${n}`) }} />
+    <div className="relative aspect-[196/241] w-full overflow-hidden [container-type:inline-size]" style={{ backgroundColor: t.dk }}>
+      <span className="absolute inset-0 text-[#dcb461] opacity-[0.2] [&>svg]:h-full [&>svg]:w-full" aria-hidden dangerouslySetInnerHTML={{ __html: coverWall({ number: n }, `sh${n}`) }} />
       <div
-        className="absolute left-[15%] top-[10%] flex h-[66%] w-[70%] flex-col items-center justify-center px-2 text-center"
-        style={{ backgroundColor: "#f7f0de", boxShadow: `0 0 0 3px ${t.dk}, 0 0 0 4px #dcb461, 0 0 0 7px ${t.dk}, 0 6px 14px rgba(0,0,0,.4)` }}
+        className="absolute left-[13.4%] top-[6.8%] flex h-[83.1%] w-[73.2%] flex-col items-center text-center"
+        style={{ backgroundColor: "#f6efdc", boxShadow: `0 0 0 0.6cqw ${t.dk}, 0 0 0 0.9cqw #c9a45a, 0 2cqw 5cqw rgba(0,0,0,.35)` }}
       >
-        <span className="pointer-events-none absolute inset-[6px] border border-[#b0853a]" aria-hidden />
-        <span className="relative text-[0.6rem] uppercase leading-tight tracking-[0.18em]" style={{ fontFamily: SERIF, color: t.ti }}>English Idioms</span>
-        <span className="relative my-2 h-px w-8 bg-[#b0853a]" aria-hidden />
-        <span className="relative text-4xl font-bold leading-none" style={{ fontFamily: SERIF, color: t.ti }}>{n}</span>
-        <span className="relative mt-2 text-[0.66rem] italic leading-tight" style={{ fontFamily: SERIF, color: t.sb }}>{name}</span>
+        <span className="pointer-events-none absolute inset-[2.2cqw] border border-[#c9a45a]/80" aria-hidden />
+        <div className="relative mt-[5cqw] flex h-[50%] w-[84%] items-center justify-center overflow-hidden">
+          {art ? (
+            <Image src={art} alt="" fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover [mask-image:radial-gradient(ellipse_72%_68%_at_50%_45%,#000_62%,transparent_100%)]" />
+          ) : (
+            <span className="flex aspect-square h-[78%] items-center justify-center rounded-full" style={{ background: `radial-gradient(circle, #fbf6ea 0%, #efe3c4 70%, transparent 71%)`, boxShadow: "inset 0 0 0 0.5cqw #c9a45a55" }}>
+              <span className="font-semibold italic leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "17cqw" }}>{n}</span>
+            </span>
+          )}
+        </div>
+        <span className="relative mt-[2.5cqw] leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "7.4cqw" }}>English Idioms</span>
+        <span className="relative my-[2.4cqw] flex items-center gap-[1cqw]" aria-hidden>
+          <i className="block h-px w-[9cqw] bg-[#b0853a]" />
+          <i className="block h-[1.4cqw] w-[1.4cqw] rotate-45 bg-[#b0853a]" />
+          <i className="block h-px w-[9cqw] bg-[#b0853a]" />
+        </span>
+        <span className="relative px-[4cqw] italic leading-tight" style={{ fontFamily: SERIF, color: t.sb, fontSize: "4cqw" }}>Book {n}: {name}</span>
+        <span className="relative mt-[1.6cqw] tracking-[0.08em]" style={{ fontFamily: SERIF, color: t.ti, fontSize: "3.3cqw" }}>Pham Xuan Lam</span>
+        <span className="relative mt-auto mb-[4.5cqw] w-[80%] border-t border-[#c9a45a]/70 pt-[3cqw]">
+          <span className="inline-block rounded-full border border-[#b0853a] px-[3.2cqw] py-[0.8cqw] font-semibold" style={{ color: t.ti, fontSize: "3.4cqw" }}>{soon}</span>
+        </span>
       </div>
     </div>
   );
