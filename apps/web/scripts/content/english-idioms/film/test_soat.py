@@ -310,3 +310,19 @@ class LongerClipTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArthurHairTest(unittest.TestCase):
+    """Thầy 09/12/2026: ông Arthur vừa tóc xù vừa đội mũ là khung hỏng, phải sinh lại."""
+
+    def test_bushy_hair_under_the_cap_fails_a_frame_with_arthur(self):
+        self.assertTrue(soat.arthur_bushy("bai501a-den", {"grandfather_cap": True, "grandfather_bushy_hair": True}))
+
+    def test_short_hair_under_the_cap_passes(self):
+        self.assertFalse(soat.arthur_bushy("bai501a-den", {"grandfather_cap": True, "grandfather_bushy_hair": False}))
+
+    def test_films_without_arthur_are_not_judged_on_his_hair(self):
+        self.assertFalse(soat.arthur_bushy("bai001c-den", {"grandfather_bushy_hair": True}))
+
+    def test_the_frame_question_asks_about_his_hair(self):
+        self.assertIn("grandfather_bushy_hair", soat.ASK)

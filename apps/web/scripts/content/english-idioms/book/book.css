@@ -44,7 +44,8 @@ ul, ol { padding-left: 4.5mm; }
 li + li { margin-top: 1.1mm; }
 li::marker { color: var(--gold); }
 a { color: inherit; }
-mark { background: linear-gradient(transparent 58%, #f0d489 58% 93%, transparent 93%); color: inherit; }
+/* tô sáng nhạt phủ cả chữ (thầy 09/12/2026: «làm nhạt thôi và phủ hết chữ, hiện tại nó lại gạch phía dưới») */
+mark { background: rgba(240, 212, 137, 0.42); color: inherit; border-radius: 0.6mm; padding: 0 0.35mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .small { font-size: 9.4pt; }
 .centred { text-align: center; }
 .fine { font: 400 7.8pt/1.42 var(--utility); color: var(--soft); }
