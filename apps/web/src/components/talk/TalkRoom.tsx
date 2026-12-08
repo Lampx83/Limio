@@ -216,21 +216,21 @@ export default function TalkRoom({ book, lesson, theme, idioms }: { book: string
 @media (prefers-reduced-motion:reduce){.talk-dot,.talk-in{animation:none}}`}</style>
       <div className="pointer-events-none absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 22px)" }} aria-hidden />
 
-      <div className="relative mx-auto flex min-h-[100dvh] max-w-2xl flex-col px-4 pb-40 pt-5 sm:px-6">
-        <header className="flex items-center gap-3 text-white">
-          <Link href={`/read/${book}`} className="rounded-full p-2 text-[#d8e8e4] hover:bg-white/10" aria-label="Back to the book">
+      <div className="relative mx-auto flex min-h-[100dvh] max-w-2xl flex-col px-4 pb-6 pt-5 sm:px-6">
+        <header className="flex items-center gap-2 text-white sm:gap-3">
+          <Link href={`/read/${book}`} className="shrink-0 rounded-full p-2 text-[#d8e8e4] hover:bg-white/10" aria-label="Back to the book">
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <Image src="/brand/idioms/family-rosie.jpg" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover object-top ring-2 ring-[#dcb461]" />
+          <Image src="/brand/idioms/family-rosie.jpg" alt="" width={44} height={44} className="hidden h-11 w-11 shrink-0 rounded-full object-cover object-top ring-2 ring-[#dcb461] min-[380px]:block" />
           <div className="min-w-0 flex-1">
-            <h1 className="text-xl font-semibold leading-tight" style={{ fontFamily: SERIF }}>Speak with Rosie</h1>
+            <h1 className="truncate text-lg font-semibold leading-tight sm:text-xl" style={{ fontFamily: SERIF }}>Speak with Rosie</h1>
             <p className="truncate text-sm text-[#bfe0d9]">Lesson {lesson} · {theme}</p>
           </div>
-          <button type="button" onClick={() => setVoice((v) => !v)} className="rounded-full p-2 text-[#d8e8e4] hover:bg-white/10" aria-pressed={voice} aria-label={voice ? "Turn Rosie's voice off" : "Turn Rosie's voice on"}>
+          <button type="button" onClick={() => setVoice((v) => !v)} className="shrink-0 rounded-full p-2 text-[#d8e8e4] hover:bg-white/10" aria-pressed={voice} aria-label={voice ? "Turn Rosie's voice off" : "Turn Rosie's voice on"}>
             {voice ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
           </button>
           {lines.length > 0 && (
-            <button type="button" onClick={restart} className="rounded-full p-2 text-[#d8e8e4] hover:bg-white/10" aria-label="Start a new talk">
+            <button type="button" onClick={restart} className="shrink-0 rounded-full p-2 text-[#d8e8e4] hover:bg-white/10" aria-label="Start a new talk">
               <RotateCcw className="h-5 w-5" />
             </button>
           )}
@@ -332,7 +332,8 @@ export default function TalkRoom({ book, lesson, theme, idioms }: { book: string
           </ol>
         )}
         {error && <p className="talk-in mt-4 rounded-xl bg-[#9d3a24]/90 px-4 py-3 text-white" role="alert">{error}</p>}
-        <div ref={bottom} />
+        {/* chừa chỗ cho nút mic cố định ở đáy; scrollIntoView cuộn tới hết khoảng này nên câu cuối không bị nút che */}
+        <div ref={bottom} className={phase !== "intro" || lines.length > 0 ? "h-48" : "h-0"} aria-hidden />
       </div>
 
       {/* nút mic: bấm để nói, bấm lần nữa để gửi */}
@@ -350,7 +351,7 @@ export default function TalkRoom({ book, lesson, theme, idioms }: { book: string
               {phase === "thinking" ? <Loader2 className="relative h-8 w-8 animate-spin" /> : phase === "recording" ? <Square className="relative h-7 w-7 fill-current" /> : <Mic className="relative h-9 w-9" />}
             </button>
             <p className="text-sm text-[#d8e8e4]" aria-live="polite">
-              {phase === "recording" ? `Listening… ${seconds}s · tap to send` : phase === "thinking" ? "Rosie is listening to your answer…" : "Tap the mic and answer Rosie"}
+              {phase === "recording" ? `Listening… ${seconds}s · tap to send` : phase === "thinking" ? (lines.length === 0 ? "Rosie is getting ready…" : "Rosie is listening to your answer…") : "Tap the mic and answer Rosie"}
             </p>
           </div>
         </div>
