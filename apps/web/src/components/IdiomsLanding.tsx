@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
-import { ArLiveDemo, LivePortrait, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
+import { ArLiveDemo, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
+import IdiomsFamily from "@/components/IdiomsFamily";
 import IdiomsShelf from "@/components/IdiomsShelf";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
@@ -157,17 +158,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         <div className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-24">
           <Title>{c.familyTitle}</Title>
           <p className="mt-4 max-w-2xl text-lg text-slate-700">{c.familySub}</p>
-          <Reveal as="ul" step={70} className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4">
-            {c.family.map((p) => (
-              <li key={p.img} className="id-r text-center">
-                <div className={`${ARCH} id-zoom id-lift mx-auto w-full max-w-[11rem] overflow-hidden bg-[#fbf6ea] shadow-md shadow-[#7a3a22]/15 ring-1 ring-[#b0853a]/50 ring-offset-4 ring-offset-[#f1e4bf]`}>
-                  <LivePortrait img={p.img} alt={p.name} />
-                </div>
-                <p className="mt-4 text-lg font-semibold text-[#0f4a45]" style={{ fontFamily: SERIF }}>{p.name}</p>
-                <p className="text-sm leading-snug text-slate-600">{p.role}</p>
-              </li>
-            ))}
-          </Reveal>
+          <IdiomsFamily family={c.family} ui={c.familyUi} serif={SERIF} />
         </div>
       </section>
 
