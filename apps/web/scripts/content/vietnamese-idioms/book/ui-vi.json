@@ -33,6 +33,14 @@
   "`Page ${left ?? right} of ${total}`": "`Trang ${left ?? right} / ${total}`",
   ".replace(` of ${total}`, \"\")": ".replace(` / ${total}`, \"\")",
   "`Page ${n}`": "`Trang ${n}`",
-  "Open on limio.vn": "Mở trên limio.vn"
+  "Open on limio.vn": "Mở trên limio.vn",
+  "?? \"Film\"": "?? \"Phim\"",
+  "\"This film is still being made. Please come back soon.\"": "\"Phim này đang được làm, mời bạn quay lại sau.\"",
+  "\"Close film\"": "\"Đóng phim\"",
+  "\"Move through the film\"": "\"Tua phim\"",
+  "\"Pause film\"": "\"Tạm dừng phim\"",
+  "\"Watch again\"": "\"Xem lại\"",
+  "\"Play film\"": "\"Phát phim\"",
+  "`Play film: ": "`Phát phim: "
  }
 }
