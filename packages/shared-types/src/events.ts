@@ -14,6 +14,9 @@ export const LearningEventType = {
   // lượt đọc, nên cú bấm là dấu vết duy nhất của việc đọc ngoài trang. Payload:
   // LessonPdfOpenedExternalPayload.
   LessonPdfOpenedExternal: "lesson.pdf.opened_external",
+  // Học viên lồng tiếng xong một phim nhà Rosie (English Idioms): đọc thay nhân vật từng câu thoại. Bản ghi âm ở lại
+  // trong trình duyệt, không tải lên máy chủ; payload chỉ mang khoá phim và số đo. Payload: DubTakeCompletedPayload.
+  DubTakeCompleted: "dub.take.completed",
   EnrollmentSectionChanged: "enrollment.section_changed",
   AiTutorAsked: "ai.tutor.asked",
   // Annotation theo vùng chọn trong bài (LessonAnnotation). Payload không mang
@@ -490,6 +493,18 @@ export interface LessonEngagedPayload {
     /** Trang đang mở ở nhịp gần nhất — điểm dừng. */
     lastPage: number;
   }>;
+}
+
+/** Một lượt lồng tiếng trọn phim. Mỗi lượt một event, không chống trùng: làm lại là tín hiệu luyện tập thật. */
+export interface DubTakeCompletedPayload {
+  /** Khoá phim trong apps/web/src/lib/dubFilms.ts, vd "couch-potato". */
+  film: string;
+  /** Số câu thoại học viên đọc thay nhân vật. */
+  lines: number;
+  /** Tổng thời lượng các cửa sổ đọc (giây). */
+  speakingSec: number;
+  /** Lượt thứ mấy trong phiên trang (1 = lần đầu). */
+  take: number;
 }
 
 /** Chỉ id: không tiêu đề, không địa chỉ PDF. Mỗi lần bấm một event, không chống trùng. */
