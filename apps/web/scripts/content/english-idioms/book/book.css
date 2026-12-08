@@ -411,11 +411,19 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .book-index .body { gap: 1.3mm; }
 .book-index h2 { margin-bottom: 0.5mm; }
 .book-index h3 { font-size: 9.6pt; margin-top: 0.6mm; }
-.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.6mm; }
-.pick-col { display: flex; flex-direction: column; gap: 1.1mm; min-width: 0; }
-.pick-col h3 { text-align: center; margin: 0 0 0.4mm; }
+/* Thầy 08/12/2026: «cần có thêm line từ trên xuống để hiểu là đọc từ trên xuống dưới»: mỗi bài một cột, kẻ dọc giữa các cột,
+   gạch màu của bài dưới tên bài. */
+.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+.pick-col { position: relative; display: flex; flex-direction: column; gap: 1.1mm; min-width: 0; padding: 0 1.3mm; }
+/* mảnh mà vẫn thấy (thầy: «mảnh mai tinh tế nhưng vẫn dễ nhận ra»): nét vàng 0.3 mm, mờ dần ở hai đầu */
+.pick-col + .pick-col::before { content: ""; position: absolute; left: -0.15mm; top: 0; bottom: 0; width: 0.3mm;
+  background: linear-gradient(to bottom, transparent, var(--gold) 6%, var(--gold) 94%, transparent); opacity: 0.8; }
+.pick-col h3 { text-align: center; margin: 0 0 0.8mm; padding-bottom: 0.9mm; border-bottom: 0.5mm solid var(--teal); }
 .pick { margin: 0; }
 .pick img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 0.25mm solid var(--gold); }
+/* «có màu border ảnh, chữ riêng để dễ nhận ra thuộc một nhóm» (thầy 08/12): viền tranh và tên thành ngữ theo màu của bài */
+.pick-col .pick img { border: 0.35mm solid var(--teal); }
+.pick-col .pick figcaption span { color: var(--teal); }
 .pick figcaption { display: flex; flex-direction: column; margin-top: 0.7mm; text-align: center; font: 400 7pt/1.18 var(--text); }
 .pick figcaption span { display: flex; align-items: center; justify-content: center; height: 2.36em; }
 .pick figcaption b { font: 400 8.6pt var(--display); color: var(--teal); }
@@ -479,6 +487,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .author { display: grid; grid-template-columns: 19mm 1fr; gap: 5mm; align-items: start; padding-top: 5mm; border-top: 0.3mm solid var(--rule); }
 .author .monogram { width: 19mm; height: 22mm; border-radius: 999px 999px 1.5mm 1.5mm; display: flex; align-items: center; justify-content: center;
   background: var(--teal); color: var(--foil); font: 400 15pt var(--display); letter-spacing: 0.04em; box-shadow: 0 0 0 0.8mm var(--paper), 0 0 0 1.1mm var(--gold); }
+.author .portrait { overflow: hidden; background: #f3e6c4; }
+.author .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .author h3 { font-size: 15pt; color: var(--teal); text-align: left; }
 .author p { margin-top: 1.2mm; line-height: 1.4; }
 .author .role { font-style: italic; color: var(--tomato); }

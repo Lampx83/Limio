@@ -19,7 +19,11 @@ export type IdiomsAuthorText = {
   degree?: string;
 };
 
-export type IdiomsAuthor = { source?: string; en: IdiomsAuthorText; vi: IdiomsAuthorText };
+/**
+ * `photo`: avatar vẽ theo phong cách nhà Rosie từ ảnh thật (thầy 08/12/2026), tệp `author-<photo>.jpg` trong thư mục assets của sách.
+ * Chưa có ảnh đã duyệt thì để trống: trang sách hiện chữ viết tắt như cũ.
+ */
+export type IdiomsAuthor = { source?: string; photo?: string; en: IdiomsAuthorText; vi: IdiomsAuthorText };
 
 export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
   {
