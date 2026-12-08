@@ -332,10 +332,10 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         <div className="pointer-events-none absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 22px)" }} aria-hidden />
         <Reveal className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-6 lg:py-28">
           <figure className="id-r relative mx-auto w-full max-w-[18rem] lg:max-w-[22rem]">
-            <IdiomsRosieTech alt={c.rosieAlt} labels={c.rosieTech} />
-            <figcaption className="id-float absolute -right-3 -top-10 max-w-[13rem] rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-[0.95rem] leading-snug text-slate-800 shadow-xl shadow-black/30 sm:-right-24 lg:-right-32" style={{ fontFamily: SERIF }}>
+            <figcaption className="id-float relative mx-auto mb-3 w-max max-w-[15rem] rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-[0.95rem] leading-snug text-slate-800 shadow-xl shadow-black/30 sm:absolute sm:left-[70%] sm:-top-12 sm:mb-0 sm:max-w-[13rem]" style={{ fontFamily: SERIF }}>
               {c.rosieHi}
             </figcaption>
+            <IdiomsRosieTech alt={c.rosieAlt} labels={c.rosieTech} />
           </figure>
 
           <div className="id-r text-center lg:text-left">

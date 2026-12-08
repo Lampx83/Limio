@@ -59,15 +59,18 @@ function PhoneScreen() {
 }
 
 export default function IdiomsRosieTech({ alt, labels }: { alt: string; labels: RosieTechLabels }) {
+  // Ô trái neo mép phải ở 30% bề ngang (nằm hẳn bên trái Rosie), ô phải neo mép trái ở 70% (bên phải người và cuốn sách);
+  // chỗ trống quanh phim điện thoại (trái, 27–37% chiều cao) và chú chó (trái dưới, từ 60%) được chừa ra.
   const chips: Chip[] = [
-    { Icon: Film, label: labels.film, pos: "left-0 top-[4%] sm:-left-6", delay: "0s" },
-    { Icon: ScanLine, label: labels.scan, pos: "right-0 top-[8%] sm:-right-6", delay: "-1.6s" },
-    { Icon: Mic, label: labels.speak, pos: "-left-2 top-[44%] sm:-left-12", delay: "-3.2s" },
-    { Icon: MessagesSquare, label: labels.rosie, pos: "-right-2 top-[30%] sm:-right-14", delay: "-4.8s" },
-    { Icon: ListChecks, label: labels.quiz, pos: "-right-1 bottom-[24%] sm:-right-10", delay: "-6.4s" },
+    { Icon: Film, label: labels.film, pos: "sm:right-[70%] sm:top-[8%]", delay: "0s" },
+    { Icon: Mic, label: labels.speak, pos: "sm:right-[70%] sm:top-[46%]", delay: "-3.2s" },
+    { Icon: ScanLine, label: labels.scan, pos: "sm:left-[70%] sm:top-[20%]", delay: "-1.6s" },
+    { Icon: MessagesSquare, label: labels.rosie, pos: "sm:left-[70%] sm:top-[44%]", delay: "-4.8s" },
+    { Icon: ListChecks, label: labels.quiz, pos: "sm:left-[64%] sm:bottom-[18%]", delay: "-6.4s" },
   ];
   return (
-    <div className="relative aspect-[4/5] w-full">
+    <div className="relative">
+      <div className="relative aspect-[4/5] w-full">
       {/* nền toàn ký: quầng sáng, hai quỹ đạo nghiêng quay chậm, bệ sáng dưới chân */}
       <div className="id-glow absolute inset-x-[8%] top-[12%] bottom-[18%] rounded-full bg-[#6fe3cf]/15 blur-3xl" aria-hidden />
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 500" fill="none" aria-hidden>
@@ -91,13 +94,17 @@ export default function IdiomsRosieTech({ alt, labels }: { alt: string; labels: 
         <Image src="/brand/idioms/rosie-tech.webp" alt={alt} fill sizes="(min-width: 1024px) 13rem, 11rem" className="object-contain" />
         <PhoneScreen />
       </div>
+      </div>
 
-      {chips.map(({ Icon, label, pos, delay }) => (
-        <div key={label} className={`id-float absolute ${pos} flex items-center gap-2 rounded-xl bg-[#0a3a36]/70 px-2.5 py-1.5 text-[0.78rem] font-medium text-[#d9fbf3] ring-1 ring-[#8ff0dc]/45 shadow-[0_0_18px_-4px_rgba(143,240,220,.55)] backdrop-blur-sm`} style={{ animationDelay: delay }}>
-          <Icon className="h-4 w-4 text-[#8ff0dc]" aria-hidden />
-          <span>{label}</span>
-        </div>
-      ))}
+      {/* Điện thoại: các ô xếp thành hàng dưới ảnh (màn hẹp không đủ chỗ bay quanh mà không che Rosie). Từ sm: phủ đúng khung ảnh, ô bay hai bên. */}
+      <ul className="id-chips mt-5 flex flex-wrap justify-center gap-2 sm:pointer-events-none sm:absolute sm:inset-0 sm:mt-0 sm:block">
+        {chips.map(({ Icon, label, pos, delay }) => (
+          <li key={label} className={`id-float flex w-max items-center gap-2 rounded-xl bg-[#0a3a36]/70 px-2.5 py-1.5 text-[0.78rem] font-medium text-[#d9fbf3] ring-1 ring-[#8ff0dc]/45 shadow-[0_0_18px_-4px_rgba(143,240,220,.55)] backdrop-blur-sm sm:absolute ${pos}`} style={{ animationDelay: delay }}>
+            <Icon className="h-4 w-4 text-[#8ff0dc]" aria-hidden />
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
