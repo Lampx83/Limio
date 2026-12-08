@@ -30,10 +30,10 @@ describe("idiomsLanding", () => {
 });
 
 describe("idiomsLanding — Collection", () => {
-  it("33 Book chia thành 7 Collection: sáu bộ 5 cuốn, bộ cuối 3 cuốn, số Book chạy liền", () => {
+  it("35 Book chia thành 7 Collection, mỗi bộ 5 cuốn, số Book chạy liền", () => {
     const cs = idiomsCollections();
-    expect(IDIOMS_BOOK_TITLES).toHaveLength(33);
-    expect(cs.map((c) => [c.first, c.last])).toEqual([[1, 5], [6, 10], [11, 15], [16, 20], [21, 25], [26, 30], [31, 33]]);
+    expect(IDIOMS_BOOK_TITLES).toHaveLength(35);
+    expect(cs.map((c) => [c.first, c.last])).toEqual([[1, 5], [6, 10], [11, 15], [16, 20], [21, 25], [26, 30], [31, 35]]);
     expect(cs[0]!.books[0]).toEqual({ n: 1, name: "Everyday Favorites" });
   });
 });

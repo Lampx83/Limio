@@ -98,11 +98,11 @@ describe("buildBooks", () => {
     expect(hsk4.parts.am).toEqual({ done: 0, partial: 0, total: 1 });
   });
 
-  it("English Idioms: Book 1 lấy % của chính dự án, Book 2–33 chưa bắt đầu", () => {
+  it("English Idioms: Book 1 lấy % của chính dự án, Book 2–35 chưa bắt đầu", () => {
     const en = fam("english-idioms");
     expect(en.books.map((b) => b.number)).toEqual([1]);
     expect(en.books[0]!.pct).toBe(8);
-    expect(en.notStarted).toHaveLength(32);
+    expect(en.notStarted).toHaveLength(34);
     expect(en.books[0]!.parts.anh).toEqual({ done: 2, partial: 0, total: 2 });
     expect(en.books[0]!.parts.phim).toEqual({ done: 0, partial: 1, total: 3 });
   });

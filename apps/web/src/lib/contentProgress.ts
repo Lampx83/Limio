@@ -66,9 +66,9 @@ export function partOf(label: string): PartKey {
 
 export type Family = { id: string; title: string; total?: number; bookLabel: (n: number) => string };
 
-/** Họ khoá đã biết và số Book dự kiến (English 33, Vietnamese 12 trước theo docs/hoc-lieu/vietnamese-idioms/10-lo-trinh-12-book.md, HSK 1–9). */
+/** Họ khoá đã biết và số Book dự kiến (English 35, Vietnamese 12 trước theo docs/hoc-lieu/vietnamese-idioms/10-lo-trinh-12-book.md, HSK 1–9). */
 export const FAMILIES: Family[] = [
-  { id: "english-idioms", title: "English Idioms", total: 33, bookLabel: (n) => `Book ${n}` },
+  { id: "english-idioms", title: "English Idioms", total: 35, bookLabel: (n) => `Book ${n}` },
   { id: "vietnamese-idioms", title: "Vietnamese Idioms", total: 12, bookLabel: (n) => `Book ${n}` },
   { id: "hsk", title: "HSK", total: 9, bookLabel: (n) => `HSK ${n}` },
 ];

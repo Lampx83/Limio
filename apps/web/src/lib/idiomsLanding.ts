@@ -6,7 +6,7 @@ export const IDIOMS_SLUG = "english-idioms";
 export const IDIOMS_PER_BOOK = 30;
 /** Mỗi Collection 5 Book; thầy chọn gọi nhóm là Collection (tiếng Việt: Bộ) chứ không phải Level, vì độ khó giữa các Book không tăng rõ (08/12/2026). */
 export const IDIOMS_COLLECTION_SIZE = 5;
-/** Tên 33 Book theo đề cương (scripts/content/english-idioms/syllabus/module_names.json). Tên sách tiếng Anh nên dùng chung cho hai ngôn ngữ. */
+/** Tên 35 Book theo đề cương (scripts/content/english-idioms/syllabus/module_names.json). Tên sách tiếng Anh nên dùng chung cho hai ngôn ngữ. */
 export const IDIOMS_BOOK_TITLES = [
   "Everyday Favorites",
   "Out and About",
@@ -40,11 +40,13 @@ export const IDIOMS_BOOK_TITLES = [
   "Tempers and Loyalty",
   "High Stakes",
   "Sharp Words and Strange Ideas",
-  "Old Sayings and Hard Times"
+  "Old Sayings and Hard Times",
+  "Luck, Money and Hard Knocks",
+  "Wise Heads and Warm Hearts",
 ] as const;
 
 export type IdiomsCollection = { n: number; first: number; last: number; books: Array<{ n: number; name: string }> };
-/** Chia các Book thành Collection 5 cuốn; Collection cuối có thể ít hơn (33 Book → 6 bộ 5 cuốn và 1 bộ 3 cuốn). */
+/** Chia các Book thành Collection 5 cuốn; Collection cuối có thể ít hơn (35 Book → 7 bộ 5 cuốn; Book 34–35 thêm 08/12/2026 cho Collection 7 đủ 5 cuốn). */
 export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES, size = IDIOMS_COLLECTION_SIZE): IdiomsCollection[] {
   const out: IdiomsCollection[] = [];
   for (let i = 0; i < titles.length; i += size) {
@@ -166,7 +168,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       arSteps: ["Scan the code at the front of the book", "Allow the camera", "Point at a picture with the AR seal"],
     },
     booksTitle: "The Collections",
-    booksSub: "Five Books in every Collection, thirty-three Books in all. Start with Book 1; the next Books are on the way.",
+    booksSub: "Five Books in every Collection, thirty-five Books in all. Start with Book 1; the next Books are on the way.",
     bookOpen: "Open now",
     bookSoon: "Coming soon",
     collection: "Collection",
@@ -255,7 +257,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       arSteps: ["Quét mã ở đầu sách", "Cho phép dùng camera", "Hướng vào tranh có dấu AR"],
     },
     booksTitle: "Các Bộ sách",
-    booksSub: "Mỗi Bộ năm Book, tất cả ba mươi ba Book. Bắt đầu với Book 1; các Book tiếp theo đang được làm.",
+    booksSub: "Mỗi Bộ năm Book, tất cả ba mươi lăm Book. Bắt đầu với Book 1; các Book tiếp theo đang được làm.",
     bookOpen: "Mở học ngay",
     bookSoon: "Sắp ra mắt",
     collection: "Bộ",

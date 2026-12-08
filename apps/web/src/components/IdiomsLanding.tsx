@@ -278,18 +278,24 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         </div>
       </section>
 
-      {/* ── Học như thế nào: ba bước nối nhau ───────────────────────────────── */}
+      {/* ── Học như thế nào: mỗi bước một hình thật của khoá (thầy chê bản số to giữa trang trên điện thoại, 08/12) ── */}
       <section className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
         <Title>{c.stepsTitle}</Title>
-        <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-          <span className="pointer-events-none absolute left-[16.7%] right-[16.7%] top-7 hidden h-px bg-gradient-to-r from-transparent via-[#b0853a]/60 to-transparent md:block" aria-hidden />
+        <ol className="relative mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
           {c.steps.map((s, i) => (
-            <li key={s.t} className="relative text-center">
-              <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0f5e57] text-2xl font-bold text-[#f1d584] shadow-lg shadow-[#0f5e57]/30 ring-4 ring-[#fbf6ea]" style={{ fontFamily: SERIF }}>
-                {i + 1}
-              </span>
-              <h3 className="mt-5 text-2xl font-semibold text-slate-900" style={{ fontFamily: SERIF }}>{s.t}</h3>
-              <p className="mx-auto mt-2 max-w-xs leading-relaxed text-slate-600">{s.d}</p>
+            <li key={s.t} className="group relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f1e4bf] shadow-[0_18px_40px_-22px_rgba(80,50,10,.55)] ring-1 ring-[#e3d3a6]">
+                <StepVisual i={i} />
+              </div>
+              <div className="mt-5 flex items-start gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0f5e57] text-xl font-bold text-[#f1d584] shadow-md shadow-[#0f5e57]/25" style={{ fontFamily: SERIF }}>
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-2xl font-semibold leading-tight text-slate-900" style={{ fontFamily: SERIF }}>{s.t}</h3>
+                  <p className="mt-1.5 leading-relaxed text-slate-600">{s.d}</p>
+                </div>
+              </div>
             </li>
           ))}
         </ol>
@@ -325,6 +331,42 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
       </section>
 
       <footer className="bg-[#0a3a36] py-6 text-center text-sm text-[#a9c9c3]">{c.footnote}</footer>
+    </div>
+  );
+}
+
+/** Hình của từng bước «How it works»: trang sách thật, khung phim thật có nút phát, và một câu quiz đã chọn đúng. */
+function StepVisual({ i }: { i: number }) {
+  if (i === 0)
+    return (
+      <Image src="/brand/idioms/page-easier.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
+    );
+  if (i === 1)
+    return (
+      <>
+        <Image src="/brand/idioms/film-easier-poster.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+        <span className="absolute inset-0 bg-black/10" aria-hidden />
+        <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#0f5e57] shadow-xl" aria-hidden>
+          <Play className="ml-0.5 h-6 w-6" />
+        </span>
+      </>
+    );
+  return (
+    <div className="absolute inset-0 flex flex-col justify-center gap-2 bg-[#fbf6ea] p-5" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 90% 0%, #f1e4bf 0%, transparent 55%)" }}>
+      <p className="text-sm leading-snug text-slate-700" style={{ fontFamily: SERIF }}>
+        {DEMO_LINE.split(DEMO_IDIOM)[0]}
+        <span className="rounded bg-[#f1e4bf] px-1.5 italic text-[#7a5a1e]">______</span>
+        {DEMO_LINE.split(DEMO_IDIOM)[1]}
+      </p>
+      {QUIZ_OPTIONS.map((o) => {
+        const ok = o === DEMO_IDIOM;
+        return (
+          <span key={o} className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-sm italic ring-1 ${ok ? "bg-emerald-50 text-emerald-900 ring-emerald-400" : "bg-white text-slate-500 ring-[#e8dcb8]"}`}>
+            {o}
+            {ok && <span className="not-italic text-emerald-600">✓</span>}
+          </span>
+        );
+      })}
     </div>
   );
 }
