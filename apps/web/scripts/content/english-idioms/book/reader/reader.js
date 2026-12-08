@@ -1124,4 +1124,75 @@
   dress();
   layout();
   if (index > 0) $("hint").classList.add("gone");
+  speakUi();
 })();
+
+/**
+ * Đổi ngôn ngữ giao diện sách lật Anh ⇄ Việt (thầy 08/12/2026: «khi xem flip book thì có thể chuyển ngôn ngữ»). Chỉ đổi phần khung
+ * (thanh công cụ, chân trang, nhãn số trang, lời nhắc), nội dung trang sách giữ ngôn ngữ của sách. Mặc định là ngôn ngữ của sách
+ * (data-base, sách tiếng Việt đổi thành "vi" qua ui-vi.json); lựa chọn của người đọc được nhớ trong localStorage.
+ */
+function speakUi() {
+  const button = document.getElementById("lang");
+  if (!button) return;
+  // id → [chữ trên nút, nhãn đọc màn hình]; null là giữ nguyên
+  const UI = {
+    en: {
+      "lesson-open": ["Lesson", "Back to the lesson on limio.vn"], "quiz-open": ["Quiz", "Quiz"], "read-open": ["Large text", "Large text"],
+      "contents-open": ["Pages", "All pages"], sound: ["Sound", "Page sound"], zoom: ["Zoom", "Magnify"], pdf: ["PDF", "Download the printed book (PDF)"],
+      full: [null, "Full screen"], prev: [null, "Previous page"], next: [null, "Next page"], slider: [null, "Go to page"], "sheet-close": ["Close", null],
+      book: [null, "Book. Use the left and right arrow keys to turn pages."], unzoom: ["Fit page", null], invite: ["Read this page in large text", null],
+    },
+    vi: {
+      "lesson-open": ["Bài học", "Quay lại bài học trên limio.vn"], "quiz-open": ["Luyện tập", "Luyện tập"], "read-open": ["Chữ lớn", "Chữ lớn"],
+      "contents-open": ["Trang", "Tất cả các trang"], sound: ["Âm thanh", "Âm thanh lật trang"], zoom: ["Phóng to", "Phóng to"], pdf: ["PDF", "Tải sách in (PDF)"],
+      full: [null, "Toàn màn hình"], prev: [null, "Trang trước"], next: [null, "Trang sau"], slider: [null, "Đến trang"], "sheet-close": ["Đóng", null],
+      book: [null, "Sách. Dùng phím mũi tên trái, phải để lật trang."], unzoom: ["Vừa trang", null], invite: ["Đọc trang này bằng chữ lớn", null],
+    },
+  };
+  const HINT = {
+    en: ["Drag a page corner, click, or use the arrow keys", "Swipe to turn the page. Pinch to zoom."],
+    vi: ["Kéo góc trang, bấm, hoặc dùng phím mũi tên", "Vuốt để lật trang. Chụm hai ngón để phóng to."],
+  };
+  // nhãn số trang do flip-core viết ra (tiếng Anh, hoặc tiếng Việt ở sách tiếng Việt): dịch qua lại
+  const LABEL = {
+    vi: [[/^Back cover$/, "Bìa sau"], [/^Cover$/, "Bìa"], [/^Pages (\d+)–(\d+) of (\d+)$/, "Trang $1–$2 / $3"], [/^Page (\d+) of (\d+)$/, "Trang $1 / $2"], [/^Pages (\d+)–(\d+)$/, "Trang $1–$2"], [/^Page (\d+)$/, "Trang $1"]],
+    en: [[/^Bìa sau$/, "Back cover"], [/^Bìa$/, "Cover"], [/^Trang (\d+)–(\d+) \/ (\d+)$/, "Pages $1–$2 of $3"], [/^Trang (\d+) \/ (\d+)$/, "Page $1 of $2"], [/^Trang (\d+)–(\d+)$/, "Pages $1–$2"], [/^Trang (\d+)$/, "Page $1"]],
+  };
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  let lang = button.dataset.base || "en";
+  try { lang = localStorage.getItem("flip-ui-lang") || lang; } catch { /* trình duyệt chặn bộ nhớ: dùng mặc định */ }
+  const relabel = (node) => {
+    for (const [re, to] of LABEL[lang]) if (re.test(node.textContent)) { node.textContent = node.textContent.replace(re, to); return; }
+  };
+  const apply = () => {
+    for (const [id, [text, label]] of Object.entries(UI[lang])) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (text !== null) {
+        const span = node.querySelector(":scope > span");
+        if (span) span.textContent = text;
+        else { const last = [...node.childNodes].reverse().find((c) => c.nodeType === 3 && c.textContent.trim()); if (last) last.textContent = ` ${text}`; else node.textContent = text; }
+      }
+      if (label !== null) { node.setAttribute("aria-label", label); if (node.hasAttribute("title")) node.title = label; }
+    }
+    const hint = document.getElementById("hint");
+    if (hint) hint.textContent = HINT[lang][coarse ? 1 : 0];
+    const where = document.getElementById("where");
+    if (where) relabel(where);
+    const other = lang === "vi" ? "en" : "vi";
+    button.querySelector("b").textContent = other.toUpperCase();
+    const name = other === "vi" ? "Tiếng Việt" : "English";
+    button.setAttribute("aria-label", name);
+    button.title = name;
+    document.documentElement.lang = lang;
+  };
+  const where = document.getElementById("where");
+  if (where) new MutationObserver(() => relabel(where)).observe(where, { childList: true, characterData: true, subtree: true });
+  button.addEventListener("click", () => {
+    lang = lang === "vi" ? "en" : "vi";
+    try { localStorage.setItem("flip-ui-lang", lang); } catch { /* không nhớ được cũng không sao */ }
+    apply();
+  });
+  apply();
+}

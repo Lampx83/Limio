@@ -25,8 +25,12 @@ export { coverWall } from "../../../../src/lib/idiomsCover";
 import { coverWall } from "../../../../src/lib/idiomsCover";
 
 /** Bìa: vải màu theo Book, nền icon mờ, nhãn giấy kem có tranh và tên, khung mã QR có nền ở chân bìa. */
-/** Tác giả của bộ sách (thầy dặn 07/12/2026), ghi ở bìa, trang tên sách và trang bản quyền. */
-export const AUTHOR = "Pham Xuan Lam";
+/**
+ * Tác giả của bộ sách, ghi ở bìa, trang tên sách và trang bản quyền. Thầy dặn 07/12/2026, bổ sung đủ bốn người 08/12/2026:
+ * sách tiếng Anh viết không dấu (ở đây), sách tiếng Việt viết có dấu (vietnamese-idioms/book/vi-book.ts).
+ */
+export const AUTHORS = ["Pham Xuan Lam", "Nguyen Thi Huyen", "Pham Thao", "Nguyen Dinh Bau"];
+export const AUTHOR = `${AUTHORS.slice(0, -1).join(", ")} and ${AUTHORS.at(-1)}`;
 /** Những người góp sức cho cuốn sách, ghi ở trang bản quyền (thầy dặn 07/12/2026; sau này thêm 3–4 người nữa thì thêm vào đây). */
 export const THANKS = ["Nguyen Thi Huyen"];
 const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
@@ -42,7 +46,7 @@ function cover(volume: Volume, qr: Qr): Page {
     frame: false,
     art: `${coverWall(volume)}
       <div class="cover-label"><img class="plate${own ? "" : " wide"}" src="${hero}" alt="">
-        <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p><p class="cover-author">${AUTHOR}</p></div>
+        <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p><p class="cover-author">${AUTHORS.map((a) => `<span>${a}</span>`).join("")}</p></div>
         ${qrBlock(qr, "ei", "Watch, listen, practise", "Films, audio and quizzes online.", "", "cover-qr")}</div>`,
   };
 }
@@ -53,7 +57,7 @@ function titlePage(volume: Volume): Page {
     folio: false,
     body: `<h1>English Idioms</h1><p class="sub">Learn them with Rosie’s family</p>${fleuron("sprig")}
       ${headpiece("art-openbook.webp", "grand")}
-      <p class="what">${bookName(volume)}: ${esc(volume.name)}</p><p class="who">${AUTHOR}</p><p class="house">Limio</p>`,
+      <p class="what">${bookName(volume)}: ${esc(volume.name)}</p><p class="who">${AUTHORS.map((a) => `<span>${a}</span>`).join("")}</p><p class="house">Limio</p>`,
   };
 }
 

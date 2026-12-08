@@ -343,3 +343,6 @@ textarea.pen:focus::placeholder { color: transparent; }
 @media (prefers-reduced-motion: reduce) { .rosie, .rosie-note, .rosie svg { animation: none !important; transition: none; } }
 .reading .own .rosie-note p { margin: 0 0 0.35em; text-align: left; font-style: normal; }
 .reading .own .rosie-note p.sign { text-align: right; }
+
+/* nút đổi ngôn ngữ giao diện (EN ⇄ VI) */
+.bar .tool.lang b { font-size: 12px; letter-spacing: 0.06em; padding: 0 2px; }

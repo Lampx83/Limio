@@ -33,6 +33,7 @@
   "`Page ${left ?? right} of ${total}`": "`Trang ${left ?? right} / ${total}`",
   ".replace(` of ${total}`, \"\")": ".replace(` / ${total}`, \"\")",
   "`Page ${n}`": "`Trang ${n}`",
-  "Open on limio.vn": "Mở trên limio.vn"
+  "Open on limio.vn": "Mở trên limio.vn",
+  "data-base=\"en\" aria-label=\"Tiếng Việt\" title=\"Tiếng Việt\"><b aria-hidden=\"true\">VI</b>": "data-base=\"vi\" aria-label=\"English\" title=\"English\"><b aria-hidden=\"true\">EN</b>"
  }
 }

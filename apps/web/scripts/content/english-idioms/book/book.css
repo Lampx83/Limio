@@ -139,7 +139,8 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 .title-page h1 { font-size: 42pt; }
 .title-page .sub { font-style: italic; font-size: 14pt; }
 .title-page .what { font-size: 10.5pt; }
-.title-page .who { margin-top: auto; font: 400 15pt var(--display); color: var(--teal); }
+.title-page .who { margin-top: auto; font: 400 13pt/1.45 var(--display); color: var(--teal); }
+.title-page .who span { display: block; }
 .title-page .house { font: italic 400 10.5pt var(--text); color: var(--soft); }
 
 /* ---- trang tranh đóng khung ---- */
@@ -437,7 +438,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .cover-rule { display: block; position: relative; width: 30mm; height: 0.3mm; margin: 4mm auto; background: #b0853a; }
 .cover-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.5mm; height: 1.5mm; background: #b0853a; transform: translate(-50%, -50%) rotate(45deg); }
 .cover-ttl p { font: italic 400 10.5pt var(--text); color: var(--sb); }
-.cover-ttl .cover-author { margin-top: 2.2mm; font: 400 12pt var(--display); font-style: normal; letter-spacing: 0.06em; color: var(--ti); }
+.cover-ttl .cover-author { margin-top: 2.2mm; font: 400 10.5pt/1.35 var(--display); font-style: normal; letter-spacing: 0.05em; color: var(--ti); display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 4mm; }
+/* bốn tác giả (thầy 08/12/2026): hai hàng hai tên ở bìa, mỗi tên một dòng ở trang tên sách */
 .qr.cover-qr { position: absolute; left: 14mm; right: 14mm; bottom: 8mm; justify-content: center; gap: 4.5mm; padding-top: 4mm; border-top: 0.25mm solid #d9c58f; }
 .cover-qr .qr-code { width: 17mm; height: 17mm; }
 .cover-qr .qr-text strong { font-size: 11pt; }
