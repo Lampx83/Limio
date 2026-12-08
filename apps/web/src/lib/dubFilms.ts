@@ -13,6 +13,7 @@ export type DubFilm = {
   backHref: string;
   video: string;
   vtt: string;
+  /** Ảnh chờ. Bỏ trống thì hiện khung đầu của phim (phim tải trọn trước nên khung đầu có ngay). Đừng dùng tranh mực cũ: khác phong cách phim nhà Rosie. */
   poster?: string;
 };
 
@@ -24,7 +25,6 @@ export const DUB_FILMS: DubFilm[] = [
     backHref: "/english-idioms",
     video: "/api/lesson-media/videos/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796385297711-12e059a01f86e6d1.mp4",
     vtt: "/api/lesson-media/transcripts/10a531c0-b1c1-4883-a65c-164e7c3e189c-1796371035938-860ed6cc0d9d59be.vtt",
-    poster: "/brand/idioms/taste-couch-potato.webp",
   },
 ];
 
