@@ -358,7 +358,9 @@ textarea.pen:focus::placeholder { color: transparent; }
 .rosie-note .x:hover { background: rgba(138, 74, 36, 0.1); }
 .rosie-note .use { margin: 0.1em 0 0.4em; padding: 0.25em 0.8em; border: 1px solid rgba(31, 58, 110, 0.35); border-radius: 99px; background: none; color: #1f3a6e; font: 600 0.85em/1.2 "Source Sans 3", sans-serif; cursor: pointer; }
 .rosie-note .use:hover { background: rgba(31, 58, 110, 0.07); }
-.rosie-note.stale { opacity: 0.55; }
+/* lời nhắn cũ (đã sửa câu sau khi Rosie đọc): chỉ mờ chữ, nền vẫn đục. Trước đây mờ cả hộp nên chữ trên trang lộ qua, đè lên lời
+   nhắn (thầy báo 08/12/2026 khi bấm «Use this sentence»). */
+.rosie-note.stale > :not(.x) { opacity: 0.55; }
 @keyframes rosieIn { from { opacity: 0; transform: rotate(-0.5deg) translateY(-6px); } }
 .reading .rosie { position: static; transform: none; margin-top: 6px; }
 .reading .rosie:hover, .reading .rosie:focus-visible { transform: translateY(-1px); }

@@ -486,6 +486,8 @@
           field.value = own.corrected;
           keep(anchor.key, own.corrected);
           field.dispatchEvent(new Event("input"));
+          // câu trên dòng giờ chính là câu Rosie viết: lời giải thích bên dưới vẫn đúng, không coi là cũ
+          use.closest(".rosie-note")?.classList.remove("stale");
           use.remove();
         });
         parts.push(use);
