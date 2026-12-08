@@ -45,6 +45,9 @@ export const IDIOMS_BOOK_TITLES = [
   "Wise Heads and Warm Hearts",
 ] as const;
 
+/** Book đã có tranh bìa riêng ở public/brand/idioms/covers/book-<n>.webp (thầy duyệt tranh rồi mới thêm số vào đây). */
+export const IDIOMS_COVER_ART: ReadonlySet<number> = new Set<number>([]);
+
 export type IdiomsCollection = { n: number; first: number; last: number; books: Array<{ n: number; name: string }> };
 /** Chia các Book thành Collection 5 cuốn; Collection cuối có thể ít hơn (35 Book → 7 bộ 5 cuốn; Book 34–35 thêm 08/12/2026 cho Collection 7 đủ 5 cuốn). */
 export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES, size = IDIOMS_COLLECTION_SIZE): IdiomsCollection[] {
@@ -96,6 +99,7 @@ export interface IdiomsCopy {
     reviewDays: string;
     arCap: string;
     arSteps: string[];
+    arLive: string;
   };
   booksTitle: string;
   booksSub: string;
@@ -117,6 +121,8 @@ export interface IdiomsCopy {
   paperBody: string;
   closing: string;
   switchTo: string;
+  rosieHi: string;
+  rosieAlt: string;
   switchLabel: string;
   footnote: string;
 }
@@ -166,6 +172,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       reviewDays: "Review on day",
       arCap: "Hold your phone over a picture with the AR seal and it plays its film.",
       arSteps: ["Scan the code at the front of the book", "Allow the camera", "Point at a picture with the AR seal"],
+      arLive: "Playing",
     },
     booksTitle: "The Collections",
     booksSub: "Five Books in every Collection, thirty-five Books in all. Start with Book 1; the next Books are on the way.",
@@ -208,6 +215,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       "If you like to hold a real book, the printed edition is the only part you pay for. Its QR codes open the same films and quizzes. Ordering opens soon.",
     closing: "Ready for your first idiom?",
     switchTo: "Tiếng Việt",
+    rosieHi: "Hi, I'm Rosie! Come and learn idioms with my family.",
+    rosieAlt: "Rosie waving hello",
     switchLabel: "Xem trang bằng tiếng Việt",
     footnote: "English Idioms is a Limio course.",
   },
@@ -255,6 +264,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       reviewDays: "Ôn lại vào ngày",
       arCap: "Đưa điện thoại lên tranh có dấu AR, tranh sẽ chiếu phim của nó.",
       arSteps: ["Quét mã ở đầu sách", "Cho phép dùng camera", "Hướng vào tranh có dấu AR"],
+      arLive: "Đang chiếu",
     },
     booksTitle: "Các Bộ sách",
     booksSub: "Mỗi Bộ năm Book, tất cả ba mươi lăm Book. Bắt đầu với Book 1; các Book tiếp theo đang được làm.",
@@ -297,6 +307,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       "Nếu bạn thích cầm cuốn sách thật, bản in là phần duy nhất phải trả tiền. Mã QR trong sách mở cùng các phim và bài kiểm tra. Đặt mua sẽ mở sớm.",
     closing: "Sẵn sàng cho thành ngữ đầu tiên chưa?",
     switchTo: "English",
+    rosieHi: "Chào bạn, mình là Rosie! Học thành ngữ cùng gia đình mình nhé.",
+    rosieAlt: "Rosie vẫy tay chào",
     switchLabel: "View this page in English",
     footnote: "English Idioms là một khoá học của Limio.",
   },
