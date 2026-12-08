@@ -198,7 +198,7 @@ describe("dàn trang Book 1", () => {
     for (const { code, idiom } of told) {
       const at = pageWith(`<svg data-code="${code}"`);
       expect(sections[at + 1]).toContain('class="plate"');
-      expect(sections[at + 2]).toContain("The story behind it");
+      expect(sections[at + 2]).toContain(idiom.origin!.kind === "words" ? "<h3>Behind the words</h3>" : "<h3>Did you know?</h3>");
       expect(sections[at + 2]).toContain(idiom.origin!.sources[0]!.label.replace(/'/g, "’"));
     }
     expect(sections[pageWith(`<svg data-code="ei601c"`) + 1]).toContain("art-parade.webp");

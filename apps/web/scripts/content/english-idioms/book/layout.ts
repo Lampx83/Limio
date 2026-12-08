@@ -214,12 +214,15 @@ export function frontisPage(has: Has): Page {
   return { folio: false, cls: "frontis", art: `<figure class="oval"><img src="assets/4.webp" alt=""></figure><p class="oval-caption">Someone who listens, and someone with news to tell.</p>${fleuron("sprig")}` };
 }
 
+/** Tên trang chuyện theo loại: có lịch sử thì «Did you know?», chỉ giải thích chữ thì «Behind the words». */
+const storyHeading = (idiom: Idiom) => (idiom.origin?.kind === "words" ? "Behind the words" : "Did you know?");
+
 /** Trang trước câu chuyện: huy hiệu lớn và một câu trích chép từ chính câu chuyện. */
 function storyOpener(idiom: Idiom, n: number, has: Has, fallback: number): Page {
   const { accent, quote, cite, motif, plate: drawn } = chapterOf(idiom.name, n);
   if (drawn && has(drawn.art)) return { folio: false, frame: false, accent, art: plate(drawn.art, drawn.caption, motif) };
   if (!quote || !cite) {
-    return { folio: false, frame: false, accent, art: `<figure class="plate"><div><img src="assets/${spot(fallback)}" alt=""></div><figcaption>The story behind «${idiom.name}»</figcaption>${fleuron(motif)}</figure>` };
+    return { folio: false, frame: false, accent, art: `<figure class="plate"><div><img src="assets/${spot(fallback)}" alt=""></div><figcaption>${storyHeading(idiom)} «${idiom.name}»</figcaption>${fleuron(motif)}</figure>` };
   }
   return {
     cls: "story-plate quote-plate",
@@ -414,7 +417,7 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
       cls: `story-text${origin.paragraphs.join("").length > 560 ? " long-story" : ""}`,
       head,
       accent,
-      body: `<div class="story"><h3>The story behind it</h3><p class="story-title">${esc(origin.title.replace(/^Origin:\s*/i, "").replace(/^./, (c) => c.toUpperCase()))}</p>${fleuron(motif)}${origin.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
+      body: `<div class="story"><h3>${storyHeading(idiom)}</h3><p class="story-title">${esc(origin.title.replace(/^./, (c) => c.toUpperCase()))}</p>${fleuron(motif)}${origin.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
         <p class="fine story-sources">Sources: ${origin.sources.map((s) => esc(s.label)).join("; ")}. Read more on page ${pageOf("sources")}.</p>
         ${fleuron(motif, "end-motif")}`,
     },

@@ -25,13 +25,15 @@ describe("đọc nội dung khoá để dàn trang sách (Bài 1 của đề cư
     const told = book.lesson.idioms.filter((i) => i.origin);
     expect(told.length).toBeGreaterThanOrEqual(3);
     for (const { origin } of told) {
-      expect(origin!.title).toMatch(/^Origin: /);
+      expect(origin!.title).not.toMatch(/^(Origin|Did you know|Behind the words)/i);   // tiền tố của nhãn web bị bỏ
+      expect(origin!.title).toMatch(/^\p{L}/u);
+      expect(["history", "words"]).toContain(origin!.kind);
       expect(origin!.paragraphs.join(" ")).not.toContain("Sources:");
       expect(origin!.sources.length).toBeGreaterThanOrEqual(1);
       expect(origin!.sources.length).toBeLessThanOrEqual(2);
     }
     const bare = JSON.parse(JSON.stringify(source));
-    for (const item of bare.lessons[1].items) item.payload.html = item.payload.html.replace(/<aside data-nguon-goc="1"[\s\S]*?<\/aside>/g, "");
+    for (const item of bare.lessons[1].items) item.payload.html = item.payload.html.replace(/<aside data-nguon-goc="[^"]*"[\s\S]*?<\/aside>/g, "");
     expect(readBook(bare).lesson.idioms.map((i) => i.origin)).toEqual([null, null, null, null, null, null]);
   });
 
