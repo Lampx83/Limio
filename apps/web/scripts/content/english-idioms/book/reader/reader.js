@@ -1240,7 +1240,8 @@
  */
 function feedbackHub(pageNow) {
   const button = document.getElementById("feedback");
-  if (!button || !window.fetch) return;
+  // mở thử dạng tệp (try_volume.py, file://) thì không có máy chủ để xin token: bỏ qua, không để lỗi lọt vào bảng kiểm
+  if (!button || !window.fetch || !/^https?:$/.test(location.protocol)) return;
   const slug = (/^\/read\/([^/]+)\//.exec(location.pathname) || [])[1] || "book";
   fetch("/api/feedback-token", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : null))
