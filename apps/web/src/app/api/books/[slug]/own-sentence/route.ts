@@ -4,7 +4,9 @@ import { prisma } from "@feedbackme/db";
 import { findBook } from "@/lib/books";
 import { readJson } from "@/lib/apiHelpers";
 import { requireUserId } from "@/lib/session";
-import { GET as cardGet, POST as cardPost } from "../../../courses/[id]/flashcards/sentence/[itemId]/route";
+import { getUiLang } from "@/lib/i18n/server";
+import { postOwnSentence } from "@/lib/ownSentenceApi";
+import { GET as cardGet } from "../../../courses/[id]/flashcards/sentence/[itemId]/route";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,7 +32,7 @@ async function resolve(slug: string, term: unknown) {
   const course = await prisma.course.findUnique({ where: { slug: book.courseSlug }, select: { id: true } });
   const itemId = course ? await findVisibleItemIdByTerm(userId, course.id, term, new Date()) : null;
   if (!course || !itemId) return { error: NextResponse.json({ error: "card_not_in_deck" }, { status: 404, headers: HEADERS }) };
-  return { courseId: course.id, itemId };
+  return { userId, courseId: course.id, itemId, feedbackLanguage: book.feedbackLanguage };
 }
 
 /** Câu đã gửi trước cho thành ngữ `?term=` (Rosie nhắc lại lời nhận xét khi mở lại trang). */
@@ -45,6 +47,7 @@ export async function POST(req: Request, { params }: Params) {
   const body = (await readJson(req)) as { term?: unknown; sentence?: unknown } | null;
   const found = await resolve(params.slug, body?.term);
   if (found.error) return found.error;
-  const forward = new Request(req.url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sentence: body?.sentence }) });
-  return cardPost(forward, { params: { id: found.courseId, itemId: found.itemId } });
+  // Sách có tiếng riêng (English Idioms: luôn tiếng Anh) thì không theo tiếng giao diện limio.vn.
+  const feedbackLanguage = found.feedbackLanguage ?? ((await getUiLang()) === "vi" ? "vi" : "en");
+  return postOwnSentence({ userId: found.userId, courseId: found.courseId, itemId: found.itemId, sentence: body?.sentence, feedbackLanguage });
 }
