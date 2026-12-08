@@ -42,10 +42,10 @@ SETTING = ("a real Vietnamese family home in Hanoi in winter: a simple kitchen w
            "a wooden table; the window shows a narrow alley of tall thin pale-yellow tube houses with balconies, green shutters and motorbikes; "
            "grey misty sky, no snow, no pagoda roofs")
 # 08/12: cảnh ngoài ngõ (v13, v14…) bị ép vào bếp nên máy vẽ người trong bếp rồi vẽ thêm lần nữa ngoài cửa sổ
-SETTING_OUT = ("a narrow alley in Hanoi in winter between tall thin pale-yellow tube houses with balconies, green shutters, open doorways "
+SETTING_OUT = ("outdoors in Hanoi in winter, near tall thin pale-yellow tube houses with balconies, green shutters, open doorways "
                "and parked motorbikes; grey misty sky, no snow, no pagoda roofs")
-OUTDOOR = re.compile(r"\b(alley|street|market|stall|garden|moonlit|gate|tree|doorway)\b")
-EXTRA = re.compile(r"\b(seller|vendor|customer|boy|child|children|stranger|guest|someone)\b")   # 08/12: người không tên có trong kịch bản (v20-k4, v23-k1)
+OUTDOOR = re.compile(r"\b(alley|street|market|stall|garden|moonlit|gate|tree|doorway|platform|station|well)\b")
+EXTRA = re.compile(r"\b(seller|vendor|customer|boy|child|children|stranger|guest|someone|classmates|friends)\b")   # 08/12: người không tên có trong kịch bản (v20-k4, v23-k1)
 CROWD = re.compile(r"\b(everyone|whole table|family and neighbours|crowd|busy)\b")     # cảnh cố ý có thêm người: không đếm, không dặn «nobody else»
 LYING = re.compile(r"\b(lies|lying|asleep|sleeping|hammock|sofa)\b")
 STYLE = ("stylized 3D animated family-film look, soft rounded character design, expressive large eyes, smooth skin shading, "

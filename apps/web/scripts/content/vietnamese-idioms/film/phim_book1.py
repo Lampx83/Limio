@@ -199,13 +199,13 @@ F = {
  C("bong", "bong", "Ở bầu thì tròn, ở ống thì dài! Cá bống đổi hình!", "two glass containers side by side, a round bowl with a small goby fish and a long bamboo tube with the fish stretched long, the girl looks at both"),
  C("bach bong", "bach", "Người ta thích nghi với nơi mình sống, cháu ạ.", "the old man and the girl look at the two containers together"),
  C("tu thao", "tu", "Ở lâu thành quen. Ở bầu thì tròn, ở ống thì dài.", "the grandmother laughs warmly at her daughter in the kitchen"),
- C("thao", "thao", "Má ơi, con vẫn nhớ giọng quê mình mà!", "the mother hugs her mother from the side, smiling"),
+ C("thao tu", "thao", "Má ơi, con vẫn nhớ giọng quê mình mà!", "the mother hugs the grandmother from the side, both smiling"),
 ],
 27: [
  C("tu", "tu", "Đi một ngày đàng, học một sàng khôn! Bánh tét nè!", "on a railway platform in winter the grandmother carries a large round woven winnowing tray heaped with rice cakes wrapped in banana leaf"),
  C("bong tu", "bong", "Bà ơi, đàng là đường, sàng là cái rá ạ?", "the girl looks up at the grandmother carrying the heaped tray, curious"),
  C("bach tu", "bach", "Đúng đó cháu! Đi một ngày đàng, học một sàng khôn.", "the old man and the grandmother at the train station, the old man taking her bag"),
- C("bong", "bong", "Con cũng muốn đi thật xa, rồi kể bà nghe!", "the girl raises her toy camera and a fist, smiling"),
+ C("bong", "bong", "Con cũng muốn đi thật xa, rồi kể bà nghe!", "on the station platform the girl holds up her toy camera in one hand and raises her other fist, smiling"),
 ],
 28: [
  C("bong tu", "bong", "Trăm nghe không bằng một thấy! Bà thật đây rồi!", "the girl stares wide-eyed at the real grandmother who has just arrived at the gate, a small flat old video on the phone in the girl's hand"),
@@ -223,7 +223,7 @@ F = {
  C("bong", "bong", "Gần mực thì đen, gần đèn thì rạng! Má sáng nè!", "the girl stands between a black inkwell with a feather pen on her left and a glowing table lamp on her right, left cheek smudged with ink and right cheek lit warmly"),
  C("bach bong", "bach", "Bạn bè ảnh hưởng đến mình, cháu ạ.", "the old man crouches to the girl's height, speaking gently"),
  C("thao bong", "thao", "Bạn chăm, con chăm. Gần mực thì đen, gần đèn thì rạng.", "the mother looks proudly at the girl's neat notebook"),
- C("bong", "bong", "Con rủ bạn học cùng, mình cùng giỏi lên!", "the girl waves to a few classmates, holding up a notebook"),
+ C("bong", "bong", "Con rủ bạn học cùng, mình cùng giỏi lên!", "at the school gate the girl waves to a few classmates, holding up a notebook"),
 ],
 }
 

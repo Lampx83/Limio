@@ -979,11 +979,12 @@
   },
   {
    "ai": [
-    "thao"
+    "thao",
+    "tu"
    ],
    "noi": "thao",
    "loi": "Má ơi, con vẫn nhớ giọng quê mình mà!",
-   "hinh": "the mother hugs her mother from the side, smiling"
+   "hinh": "the mother hugs the grandmother from the side, both smiling"
   }
  ],
  "27": [
@@ -1020,7 +1021,7 @@
    ],
    "noi": "bong",
    "loi": "Con cũng muốn đi thật xa, rồi kể bà nghe!",
-   "hinh": "the girl raises her toy camera and a fist, smiling"
+   "hinh": "on the station platform the girl holds up her toy camera in one hand and raises her other fist, smiling"
   }
  ],
  "28": [
@@ -1134,7 +1135,7 @@
    ],
    "noi": "bong",
    "loi": "Con rủ bạn học cùng, mình cùng giỏi lên!",
-   "hinh": "the girl waves to a few classmates, holding up a notebook"
+   "hinh": "at the school gate the girl waves to a few classmates, holding up a notebook"
   }
  ]
 }
