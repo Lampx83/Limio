@@ -5,6 +5,7 @@ import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
 import { ArLiveDemo, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
 import IdiomsFamily from "@/components/IdiomsFamily";
 import IdiomsShelf from "@/components/IdiomsShelf";
+import IdiomsRosieTech from "@/components/IdiomsRosieTech";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
 import { IDIOMS_AUTHORS, IDIOMS_TEAM, authorInitials } from "@/lib/idiomsAuthors";
@@ -330,12 +331,9 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
       <section className="relative overflow-hidden bg-[#0d4f49] text-white" style={{ backgroundImage: "radial-gradient(ellipse 55% 90% at 20% 100%, #1b8b78 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 95% 0%, #0a3a36 0%, transparent 70%)" }}>
         <div className="pointer-events-none absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 22px)" }} aria-hidden />
         <Reveal className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-6 lg:py-28">
-          <figure className="id-r relative mx-auto w-full max-w-[17rem] lg:max-w-[20rem]">
-            <div className="id-glow absolute -inset-8 rounded-full bg-[#dcb461]/15 blur-3xl" aria-hidden />
-            <div className={`${ARCH} id-zoom relative overflow-hidden bg-[#fbf6ea] ring-1 ring-[#dcb461]/70 ring-offset-[6px] ring-offset-[#0d4f49]`}>
-              <Image src="/brand/idioms/family-rosie.jpg" alt={c.rosieAlt} width={480} height={600} sizes="(min-width: 1024px) 20rem, 17rem" className="aspect-[4/5] h-auto w-full object-cover object-top" />
-            </div>
-            <figcaption className="id-float absolute -right-3 -top-6 max-w-[13rem] rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-[0.95rem] leading-snug text-slate-800 shadow-xl shadow-black/30 sm:-right-24 lg:-right-32" style={{ fontFamily: SERIF }}>
+          <figure className="id-r relative mx-auto w-full max-w-[18rem] lg:max-w-[22rem]">
+            <IdiomsRosieTech alt={c.rosieAlt} labels={c.rosieTech} />
+            <figcaption className="id-float absolute -right-3 -top-10 max-w-[13rem] rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-[0.95rem] leading-snug text-slate-800 shadow-xl shadow-black/30 sm:-right-24 lg:-right-32" style={{ fontFamily: SERIF }}>
               {c.rosieHi}
             </figcaption>
           </figure>
