@@ -248,20 +248,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                 {/* trang chữ kế bên khung phim: tranh mực mang dấu AR (thầy 08/12: khung phim là ảnh phim, tranh mực sang trang kế bên) */}
                 <Image src="/brand/idioms/page-easier-ar.jpg" alt="" width={720} height={888} className="w-[78%] rotate-[-4deg] rounded-sm shadow-2xl" />
                 {/* Khung điện thoại: hình cảnh phim đè đúng vị trí tranh */}
-                <div className="absolute right-0 top-[18%] w-[48%] rotate-[5deg] rounded-[1.9rem] bg-[#111] p-2 shadow-[0_30px_50px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15">
-                  <div className="relative overflow-hidden rounded-[1.45rem] bg-black">
-                    {/* Màn hình = camera nhìn trang có tranh mực (cắt sát từ trang thật), phim chạy đè đúng chỗ tranh */}
-                    <div className="relative aspect-[540/959] overflow-hidden">
-                      <Image src="/brand/idioms/ar-camera-easier.jpg" alt="" fill sizes="220px" className="object-cover brightness-90" />
-                      <Image src="/brand/idioms/film-easier-2.webp" alt="" width={480} height={270} className="absolute left-[9.1%] top-[7.3%] h-auto w-[84%] rounded-[2px] shadow-lg ring-1 ring-white/60" />
-                      <span className="id-scan absolute left-[6.5%] top-[5.6%] h-[30%] w-[89%] rounded-md border-2 border-[#f1d584]" aria-hidden />
-                    </div>
-                    <span className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/25" aria-hidden />
-                    <span className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[0.65rem] font-semibold text-white">
-                      <Play className="h-3 w-3 fill-current" aria-hidden /> AR
-                    </span>
-                  </div>
-                </div>
+                <ArPhone className="absolute right-0 top-[18%] w-[48%] rotate-[5deg]" />
               </div>
             </div>
           </div>
@@ -338,9 +325,17 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
 
 /** Hình của từng bước «How it works»: trang sách thật, khung phim thật có nút phát, và một câu quiz đã chọn đúng. */
 function StepVisual({ i }: { i: number }) {
+  // Bước 1 quảng bá AR (thầy 09/12: trang sách ở đây trùng ảnh phim bước 2, «thay bằng quảng cáo thực tại ảo tăng cường»):
+  // trang có tranh mực + dấu AR, điện thoại giơ lên thì tranh thành phim.
   if (i === 0)
     return (
-      <Image src="/brand/idioms/page-easier.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
+      <div className="absolute inset-0" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 20% 15%, #fbf3dc 0%, transparent 60%)" }}>
+        <div className="absolute left-[5%] top-[7%] w-[60%] -rotate-3 transition-transform duration-700 group-hover:-rotate-1">
+          <Image src="/brand/idioms/page-easier-ar.jpg" alt="" width={720} height={888} sizes="(min-width: 768px) 20vw, 60vw" className="h-auto w-full rounded-sm shadow-xl" />
+          <span className="id-scan absolute left-[19%] top-[5%] h-[29%] w-[62%] rounded-md border-2 border-[#dcb461]" />
+        </div>
+        <ArPhone className="absolute right-[7%] top-[7%] w-[33%] rotate-[6deg] transition-transform duration-700 group-hover:rotate-[3deg] group-hover:-translate-y-1" small />
+      </div>
     );
   if (i === 1)
     return (
@@ -368,6 +363,25 @@ function StepVisual({ i }: { i: number }) {
           </span>
         );
       })}
+    </div>
+  );
+}
+
+/** Điện thoại đang quét trang sách có tranh mực: màn hình là camera nhìn trang (cắt từ trang thật), phim chạy đè đúng chỗ tranh. */
+function ArPhone({ className = "", small = false }: { className?: string; small?: boolean }) {
+  return (
+    <div className={`rounded-[1.9rem] bg-[#111] shadow-[0_30px_50px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15 ${small ? "rounded-[1.1rem] p-1" : "p-2"} ${className}`}>
+      <div className={`relative overflow-hidden bg-black ${small ? "rounded-[0.85rem]" : "rounded-[1.45rem]"}`}>
+        <div className="relative aspect-[540/959] overflow-hidden">
+          <Image src="/brand/idioms/ar-camera-easier.jpg" alt="" fill sizes="220px" className="object-cover brightness-90" />
+          <Image src="/brand/idioms/film-easier-2.webp" alt="" width={480} height={270} className="absolute left-[9.1%] top-[7.3%] h-auto w-[84%] rounded-[2px] shadow-lg ring-1 ring-white/60" />
+          <span className="id-scan absolute left-[6.5%] top-[5.6%] h-[30%] w-[89%] rounded-md border-2 border-[#f1d584]" aria-hidden />
+        </div>
+        {!small && <span className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/25" aria-hidden />}
+        <span className={`absolute left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-black/60 font-semibold text-white ${small ? "bottom-2 px-2 py-0.5 text-[0.55rem]" : "bottom-4 px-3 py-1 text-[0.65rem]"}`}>
+          <Play className={small ? "h-2.5 w-2.5 fill-current" : "h-3 w-3 fill-current"} aria-hidden /> AR
+        </span>
+      </div>
     </div>
   );
 }

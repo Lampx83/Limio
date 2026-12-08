@@ -197,7 +197,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     bookIntro: "Book 1: Everyday Favorites",
     stepsTitle: "How it works",
     steps: [
-      { t: "Read", d: "Open the flip book online. Each lesson tells you what an idiom means and where it comes from." },
+      { t: "Read and scan", d: "Read the flip book online. In the printed book, hold your phone over a picture with the AR seal and it plays its film." },
       { t: "Watch and say", d: "Play the film, listen to the audio, and repeat it. Then chat with Rosie." },
       { t: "Check", d: "Take the quiz and write your own sentences. Review again after a few days." },
     ],
@@ -286,7 +286,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     bookIntro: "Book 1: Everyday Favorites",
     stepsTitle: "Học như thế nào",
     steps: [
-      { t: "Đọc", d: "Mở sách lật trực tuyến. Mỗi bài cho biết thành ngữ nghĩa là gì và đến từ đâu." },
+      { t: "Đọc và quét", d: "Đọc sách lật trực tuyến. Với sách giấy, giơ điện thoại lên tranh có dấu AR là tranh chạy thành phim." },
       { t: "Xem và nói", d: "Xem phim, nghe audio và đọc theo. Rồi trò chuyện với Rosie." },
       { t: "Kiểm tra", d: "Làm bài kiểm tra và tự viết câu. Ôn lại sau vài ngày." },
     ],
