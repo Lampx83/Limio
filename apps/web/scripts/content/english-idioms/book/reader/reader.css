@@ -371,3 +371,12 @@ textarea.pen:focus::placeholder { color: transparent; }
 
 /* nút đổi ngôn ngữ giao diện (EN ⇄ VI) */
 .bar .tool.lang b { font-size: 12px; letter-spacing: 0.06em; padding: 0 2px; }
+
+/* «Say it with Rosie»: hàng micro luyện nói (reader.js speakButton) */
+.speak-hot { cursor: pointer; border-radius: 99px; }
+.hot.speak-hot:hover, .hot.speak-hot:focus-visible { background: rgba(231, 169, 51, 0.12); box-shadow: 0 0 0 2px var(--gold); }
+.speak-hot.live { animation: micLive 1.1s ease-in-out infinite; }
+@keyframes micLive { 0%, 100% { box-shadow: 0 0 0 2px rgba(201, 72, 40, 0.75); } 50% { box-shadow: 0 0 0 7px rgba(201, 72, 40, 0.12); } }
+.rosie-note .heard { min-height: 1.4em; }
+.rosie-note .again { font-size: 0.86em; color: #8a6a4a; }
+@media (prefers-reduced-motion: reduce) { .speak-hot.live { animation: none; box-shadow: 0 0 0 3px rgba(201, 72, 40, 0.75); } }

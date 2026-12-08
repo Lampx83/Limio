@@ -106,6 +106,13 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 
 .own { display: flex; flex-direction: column; }
 .body > .own { flex: 1 1 0; min-height: 12mm; }
+/* «Say it with Rosie»: luyện nói ngay dưới ô viết (layout.ts speakRow) */
+.speak { display: flex; align-items: center; gap: 3mm; align-self: center; padding: 1.4mm 5mm 1.5mm 1.6mm; border: 0.3mm solid var(--accent); border-radius: 99px; background: color-mix(in srgb, var(--accent) 5%, var(--paper)); }
+.speak .mic { flex: none; display: flex; align-items: center; justify-content: center; width: 9mm; height: 9mm; border-radius: 50%; background: var(--accent); color: var(--paper); }
+.speak .mic svg { width: 5.4mm; height: 5.4mm; }
+.speak p { display: flex; flex-direction: column; font: 400 8.2pt/1.3 var(--text); color: var(--soft); }
+.speak p b { font: 400 11pt/1.2 var(--display); color: var(--accent); }
+.online .speak .for-screen { display: block; }
 .own p { font: italic 400 9pt var(--text); color: var(--soft); text-align: center; }
 .own div { flex: 1; min-height: 0; background: repeating-linear-gradient(to bottom, transparent 0, transparent 8.2mm, var(--rule) 8.2mm, var(--rule) 8.45mm); }
 .ruled i { display: block; height: 8.4mm; border-bottom: 0.2mm solid var(--rule); }
@@ -257,19 +264,21 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .still figcaption::before { right: calc(100% - 1.6mm); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 36% 50%); }
 .still figcaption::after { left: calc(100% - 1.6mm); clip-path: polygon(0 0, 100% 0, 64% 50%, 100% 100%, 0 100%); }
 .still figcaption { top: -5mm; }
-/* Dấu «AR»: tranh này soi được bằng camera (Ống kính thành ngữ). Đặt NGOÀI tranh, ở góc dưới phải, để không đổi hình dùng nhận diện. */
-.ar-seal { position: absolute; right: 3mm; bottom: -9mm; width: 12mm; height: 12mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: #fbf0d2; box-shadow: 0 0 0 0.6mm var(--paper), 0 0 0 1mm var(--gold); font: 700 7.6pt var(--text); letter-spacing: 0.04em; }
+/* Dấu «AR»: tranh này soi được bằng camera (Ống kính thành ngữ). Thầy 09/12: một màu, nhỏ hơn, gắn vào ảnh — nằm đè lên góc dưới phải,
+   phần lớn ở ngoài tranh nên hình dùng nhận diện gần như không đổi. */
+.ar-seal { position: absolute; right: -2.2mm; bottom: -2.2mm; width: 7.6mm; height: 7.6mm; display: flex; align-items: center; justify-content: center; border-radius: 1.4mm; background: var(--paper); color: var(--accent); box-shadow: 0 0 0 0.3mm var(--accent); }
 .hear { display: none; }
 .online .hear { display: inline-flex; align-self: center; align-items: center; gap: 2mm; padding: 1mm 4.4mm 1.2mm 3.2mm; border: 0.3mm solid var(--accent); border-radius: 99px; background: var(--paper); color: var(--accent); font: 700 8.6pt var(--text); }
 .hear svg { width: 4.6mm; height: 4.6mm; }
 /* tranh mực của thành ngữ có phim: đứng đầu trang chữ kế bên khung phim, dấu AR ở góc dưới (thầy 08/12) */
-.ink-ar { position: relative; margin: 0; }
-.ink-ar .ar-seal { right: 2mm; bottom: 1mm; width: 10mm; height: 10mm; }
-.ar-seal svg { width: 7.2mm; height: 7.2mm; display: block; }
+.ink-ar { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+.ink-ar .headpiece { width: auto; max-width: 100%; }
+.ar-seal svg { width: 6mm; height: 6mm; display: block; }
 .ar-seal text { font-family: var(--text); }
 /* Giới thiệu AR (trang «This book talks to your phone» và trang kết): dấu AR, lời chỉ cách, mã QR mở ống kính AR */
 .ar-intro { display: grid; grid-template-columns: auto 1fr auto; gap: 4mm; align-items: center; padding: 2.6mm 3.6mm; border: 0.18mm solid var(--gold); outline: 0.18mm solid var(--gold); outline-offset: 0.7mm; margin: 0.9mm; background: color-mix(in srgb, var(--teal) 6%, var(--paper)); text-align: left; }
-.ar-intro .ar-seal-inline { position: static; width: 11mm; height: 11mm; background: var(--teal); }
+.ar-intro .ar-seal-inline { position: static; width: 10mm; height: 10mm; color: var(--teal); box-shadow: 0 0 0 0.3mm var(--teal); }
+.ar-intro .ar-seal-inline svg { width: 7.6mm; height: 7.6mm; }
 .ar-intro h4 { font: italic 400 10.5pt var(--text); color: var(--teal); margin-bottom: 0.4mm; }
 .ar-intro p { font: 400 8.2pt/1.35 var(--utility); margin: 0; }
 .ar-intro .ar-qr .qr-code { width: 17mm; height: 17mm; }
@@ -424,7 +433,12 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .pick { margin: 0; }
 .pick img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 0.25mm solid var(--gold); }
 /* «có màu border ảnh, chữ riêng để dễ nhận ra thuộc một nhóm» (thầy 08/12): viền tranh và tên thành ngữ theo màu của bài */
-.pick-col .pick img { width: calc(100% - 6mm); margin: 0 auto; border: 0.35mm solid var(--teal); }
+/* thầy 09/12: «cho ảnh to ra, crop 2 bên, kéo dài phần bố trí tranh xuống dưới, có thể bỏ border» — tranh rộng hết cột, cao giãn cho bảng
+   lấp kín trang (cắt hai bên bằng object-fit), bỏ viền; tên thành ngữ và nền cột vẫn mang màu của bài nên vẫn nhận ra nhóm. */
+.book-index .gallery { flex: 1 1 0; min-height: 0; }
+.pick-col { display: grid; grid-template-rows: auto repeat(6, minmax(0, 1fr)); }
+.pick-col .pick { display: flex; flex-direction: column; min-height: 0; }
+.pick-col .pick img { flex: 1 1 0; min-height: 0; width: calc(100% - 1.6mm); height: auto; aspect-ratio: auto; margin: 0 auto; border: 0; border-radius: 1.4mm; object-position: 50% 45%; }
 .pick-col .pick figcaption span { color: var(--teal); }
 .pick figcaption { display: flex; flex-direction: column; margin-top: 0.7mm; text-align: center; font: 400 7pt/1.18 var(--text); }
 .pick figcaption span { display: flex; align-items: center; justify-content: center; height: 2.36em; }
@@ -488,11 +502,14 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .author { display: grid; grid-template-columns: 19mm 1fr; gap: 5mm; align-items: start; padding-top: 3.2mm; border-top: 0.3mm solid var(--rule); }
 /* «Learning technology in this book» (thầy 08/12/2026): trang đối diện bốn tác giả, mỗi công nghệ một dòng. */
 .edtech-page .lede { text-align: center; font-style: italic; color: var(--soft); max-width: 112mm; margin: 0 auto 3mm; }
-.edtech { display: flex; flex-direction: column; gap: 0; margin: 0; }
-.edtech > div { display: grid; grid-template-columns: 40mm 1fr; gap: 4mm; padding: 2.3mm 0; border-top: 0.3mm solid var(--rule); }
-.edtech dt { font: 400 12pt/1.25 var(--display); color: var(--teal); }
-.edtech dd { margin: 0; font-size: 10pt; line-height: 1.4; }
-.edtech-page .headpiece.low { margin-top: auto; max-height: 34mm; }
+.edtech { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm 7mm; margin: 2mm 0 0; }
+.edtech > div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 3.4mm 3mm 3.6mm; border-top: 0.3mm solid var(--rule); }
+.edtech.odd > div:last-child { grid-column: 1 / -1; width: 50%; justify-self: center; }
+.tech-icon { width: 17mm; height: 17mm; margin-bottom: 2.4mm; padding: 2.6mm; border-radius: 50%; background: color-mix(in srgb, var(--teal) 6%, var(--paper));
+  box-shadow: 0 0 0 0.3mm var(--gold), 0 0 0 1mm var(--paper), 0 0 0 1.2mm var(--gold); fill: none; stroke: var(--teal); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.tech-icon .f { fill: var(--gold); stroke: none; }
+.edtech dt { font: 400 12.5pt/1.25 var(--display); color: var(--teal); margin-bottom: 1.2mm; }
+.edtech dd { margin: 0; font-size: 9.8pt; line-height: 1.42; text-wrap: pretty; }
 .author .monogram { width: 19mm; height: 22mm; border-radius: 999px 999px 1.5mm 1.5mm; display: flex; align-items: center; justify-content: center;
   background: var(--teal); color: var(--foil); font: 400 15pt var(--display); letter-spacing: 0.04em; box-shadow: 0 0 0 0.8mm var(--paper), 0 0 0 1.1mm var(--gold); }
 .author .portrait { overflow: hidden; background: #f3e6c4; }
@@ -501,7 +518,6 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .author p { margin-top: 1.2mm; line-height: 1.4; }
 .author .role { font-style: italic; color: var(--tomato); }
 .author .unit { font-weight: 700; font-size: 9.8pt; }
-.author .degree { font-size: 9.6pt; color: var(--soft); }
 .authors-page .headpiece.low { margin-top: auto; }
 
 /* «Speak with Rosie» (thầy 08/12/2026): trang mời vào phòng nói và sổ ghi các thành ngữ đã nói */
