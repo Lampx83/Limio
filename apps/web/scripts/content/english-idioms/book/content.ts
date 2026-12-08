@@ -24,7 +24,9 @@ export type Idiom = {
   /** Chỉ có khi đã đọc được nguồn: không có chuyện thì thành ngữ đó không có trang chuyện. */
   origin: Origin | null;
 };
-export type Origin = { title: string; paragraphs: string[]; sources: { label: string; url: string }[] };
+/** `history`: thành ngữ có lịch sử kể được (trang «Did you know?»); `words`: không có chuyện rõ, chỉ giải thích hình ảnh trong chữ
+ *  (trang «Behind the words»; aside `data-nguon-goc="chu"`). Thầy 08/12/2026: nhiều idiom không hẳn có story behind, dùng cả hai tên. */
+export type Origin = { kind: "history" | "words"; title: string; paragraphs: string[]; sources: { label: string; url: string }[] };
 export type Book = ReturnType<typeof readBook>;
 
 function need<T>(value: T | null | undefined, what: string): T {
@@ -103,7 +105,8 @@ function readOrigin(aside: Element, name: string): Origin {
   const [title, ...body] = [...aside.children];
   const sources = need(body.find((p) => text(p).startsWith("Sources:")), `${name} › nguồn`);
   return {
-    title: text(need(title, `${name} › tên nguồn gốc`)).replace(/^[^\p{L}]+/u, ""),
+    kind: aside.getAttribute("data-nguon-goc") === "chu" ? "words" : "history",
+    title: text(need(title, `${name} › tên nguồn gốc`)).replace(/^[^\p{L}]+/u, "").replace(/^(Origin|Did you know|Behind the words)\s*[:?]?\s*/i, ""),
     paragraphs: need(body.filter((p) => p !== sources).map(html), `${name} › câu chuyện`),
     sources: need([...sources.querySelectorAll("a")].map((a) => ({ label: text(a), url: a.getAttribute("href") ?? "" })), `${name} › đường dẫn nguồn`),
   };

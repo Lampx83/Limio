@@ -52,10 +52,10 @@ describe("đọc một Book (năm bài) từ khoá", () => {
     }
   });
 
-  it("chỗ trống chen giữa thành ngữ (fall ____ in love) vẫn có đáp án", () => {
-    const fill = volume.lessons[2]!.quiz.fills.find((f) => f.stem === "fall ____ in love")!;
+  it("điền từ còn thiếu của chính thành ngữ (fall in ____ → love), không phải từ thêm vào", () => {
+    const fill = volume.lessons[2]!.quiz.fills.find((f) => f.stem === "fall in ____")!;
     expect(fill.accept).toContain(fill.answer);
-    expect(fill.answer).toBe("deeply");
+    expect(fill.answer).toBe("love");
   });
 
   it("thiếu quiz của một bài thì báo lỗi", () => {
@@ -198,7 +198,7 @@ describe("dàn trang Book 1", () => {
     for (const { code, idiom } of told) {
       const at = pageWith(`<svg data-code="${code}"`);
       expect(sections[at + 1]).toContain('class="plate"');
-      expect(sections[at + 2]).toContain("The story behind it");
+      expect(sections[at + 2]).toContain(idiom.origin!.kind === "words" ? "<h3>Behind the words</h3>" : "<h3>Did you know?</h3>");
       expect(sections[at + 2]).toContain(idiom.origin!.sources[0]!.label.replace(/'/g, "’"));
     }
     expect(sections[pageWith(`<svg data-code="ei601c"`) + 1]).toContain("art-parade.webp");
