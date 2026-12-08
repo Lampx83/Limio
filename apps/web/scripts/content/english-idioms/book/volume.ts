@@ -23,7 +23,7 @@ export const COVER_CLOTHS = 5;
 /** Nền bìa: nằm ở src/lib/idiomsCover.ts để trang giới thiệu khoá dùng chung đúng bìa này. */
 export { coverWall } from "../../../../src/lib/idiomsCover";
 import { coverWall } from "../../../../src/lib/idiomsCover";
-import { IDIOMS_AUTHORS, IDIOMS_TEAM, authorInitials, type IdiomsAuthorText } from "../../../../src/lib/idiomsAuthors";
+import { IDIOMS_AUTHORS, IDIOMS_TEAM, authorInitials, type IdiomsAuthor } from "../../../../src/lib/idiomsAuthors";
 
 /** Bìa: vải màu theo Book, nền icon mờ, nhãn giấy kem có tranh và tên, khung mã QR có nền ở chân bìa. */
 /**
@@ -94,12 +94,12 @@ function imprintPage(volume: Volume): Page {
  * bên trái, bên phải. Mỗi người: tên, học vị, đơn vị; chưa xác minh thì không ghi (src/lib/idiomsAuthors.ts).
  */
 function authorsPages(volume: Volume): Page[] {
-  const card = (a: IdiomsAuthorText) => `<article class="author">
-      <div class="monogram" aria-hidden="true">${authorInitials(a.name)}</div>
+  const card = ({ en: a, photo }: IdiomsAuthor) => `<article class="author">
+      ${photo ? `<div class="monogram portrait" aria-hidden="true"><img src="assets/author-${photo}.jpg" alt=""></div>` : `<div class="monogram" aria-hidden="true">${authorInitials(a.name)}</div>`}
       <div><h3>${a.title ? `${a.title} ` : ""}${esc(a.name)}</h3>${a.role ? `<p class="role">${esc(a.role)}</p>` : ""}
         <p class="unit">${esc(a.unit)}</p>${a.degree ? `<p class="degree">${esc(a.degree)}</p>` : ""}</div>
     </article>`;
-  const en = IDIOMS_AUTHORS.map((a) => a.en);
+  const en = IDIOMS_AUTHORS;
   return [
     {
       cls: "authors-page",
