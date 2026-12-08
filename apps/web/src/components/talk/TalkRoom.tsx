@@ -25,6 +25,7 @@ const ERRORS = {
   quota: "We've talked a lot today. Let's carry on tomorrow.",
   mic: "I can't hear you: allow the microphone for limio.vn in your browser, then tap the mic again.",
   nomic: "This browser can't record. Try Chrome or Safari on your phone.",
+  stt_failed: "Rosie couldn't hear that recording just now. Wait a moment and tap the mic again.",
   failed: "Something went wrong. Tap the mic and try again.",
 } as const;
 const errorOf = (status: number, code?: string): string =>
@@ -52,7 +53,7 @@ function Marked({ text, idioms }: { text: string; idioms: Idiom[] }) {
 function pickVoice(): SpeechSynthesisVoice | null {
   if (typeof speechSynthesis === "undefined") return null;
   const voices = speechSynthesis.getVoices().filter((v) => v.lang.replace("_", "-").startsWith("en-US"));
-  return voices.find((v) => /samantha|aria|jenny|female|google us english/i.test(v.name)) ?? voices[0] ?? null;
+  return voices.find((v) => /samantha|aria|jenny|ava|zira|female|google us english/i.test(v.name)) ?? voices[0] ?? null;
 }
 
 export default function TalkRoom({ book, lesson, theme, idioms }: { book: string; lesson: number; theme: string; idioms: Idiom[] }) {
@@ -92,7 +93,10 @@ export default function TalkRoom({ book, lesson, theme, idioms }: { book: string
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
-      u.rate = 0.95;
+      // Rosie 7 tuổi (thầy 08/12/2026: «đây là trẻ con mà bạn lại dùng giọng người lớn»): tạm nâng cao giọng nữ của máy cho giống trẻ con,
+      // đến khi có giọng Rosie nhân bản từ phim LTX.
+      u.rate = 1;
+      u.pitch = 1.6;
       const v = pickVoice();
       if (v) u.voice = v;
       speechSynthesis.speak(u);
@@ -134,6 +138,8 @@ export default function TalkRoom({ book, lesson, theme, idioms }: { book: string
 
     // mức tiếng cho vòng sáng quanh nút mic
     const ctx = new AudioContext();
+    // tạo sau await getUserMedia nên Chrome có thể để ở trạng thái «suspended»: vòng sáng đứng yên dù mic vẫn thu
+    void ctx.resume().catch(() => undefined);
     const analyser = ctx.createAnalyser();
     analyser.fftSize = 256;
     ctx.createMediaStreamSource(stream).connect(analyser);
