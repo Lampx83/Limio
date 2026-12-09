@@ -502,14 +502,14 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .author { display: grid; grid-template-columns: 19mm 1fr; gap: 5mm; align-items: start; padding-top: 3.2mm; border-top: 0.3mm solid var(--rule); }
 /* «Learning technology in this book» (thầy 08/12/2026): trang đối diện bốn tác giả, mỗi công nghệ một dòng. */
 .edtech-page .lede { text-align: center; font-style: italic; color: var(--soft); max-width: 112mm; margin: 0 auto 3mm; }
-.edtech { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm 7mm; margin: 2mm 0 0; }
-.edtech > div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 3.4mm 3mm 3.6mm; border-top: 0.3mm solid var(--rule); }
-.edtech.odd > div:last-child { grid-column: 1 / -1; width: 50%; justify-self: center; }
-.tech-icon { width: 17mm; height: 17mm; margin-bottom: 2.4mm; padding: 2.6mm; border-radius: 50%; background: color-mix(in srgb, var(--teal) 6%, var(--paper));
-  box-shadow: 0 0 0 0.3mm var(--gold), 0 0 0 1mm var(--paper), 0 0 0 1.2mm var(--gold); fill: none; stroke: var(--teal); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.edtech { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 6mm; margin: 1mm 0 0; }
+.edtech > div { display: grid; grid-template-columns: 13mm 1fr; column-gap: 3.4mm; align-items: start; padding: 3mm 0 0; border-top: 0.3mm solid var(--rule); }
+.edtech.odd > div:last-child { grid-column: 1 / -1; width: calc(50% - 3mm); justify-self: center; }
+.tech-icon { grid-row: span 2; width: 13mm; height: 13mm; margin: 0.6mm 0 0 0.6mm; padding: 2mm; border-radius: 50%; background: color-mix(in srgb, var(--teal) 6%, var(--paper));
+  box-shadow: 0 0 0 0.3mm var(--gold), 0 0 0 0.9mm var(--paper), 0 0 0 1.1mm var(--gold); fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .tech-icon .f { fill: var(--gold); stroke: none; }
-.edtech dt { font: 400 12.5pt/1.25 var(--display); color: var(--teal); margin-bottom: 1.2mm; }
-.edtech dd { margin: 0; font-size: 9.8pt; line-height: 1.42; text-wrap: pretty; }
+.edtech dt { font: 400 11.5pt/1.2 var(--display); color: var(--teal); margin-bottom: 0.8mm; }
+.edtech dd { margin: 0; font-size: 9.2pt; line-height: 1.38; text-wrap: pretty; }
 .author .monogram { width: 19mm; height: 22mm; border-radius: 999px 999px 1.5mm 1.5mm; display: flex; align-items: center; justify-content: center;
   background: var(--teal); color: var(--foil); font: 400 15pt var(--display); letter-spacing: 0.04em; box-shadow: 0 0 0 0.8mm var(--paper), 0 0 0 1.1mm var(--gold); }
 .author .portrait { overflow: hidden; background: #f3e6c4; }
