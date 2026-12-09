@@ -195,3 +195,45 @@ h3.sec b { font: 700 13pt var(--han); color: var(--red); margin-right: 1.5mm; }
 .unit.film .play::after { content: ""; position: absolute; left: 5.6mm; top: 4mm; border-left: 5mm solid #fbf0d2; border-top: 3.5mm solid transparent; border-bottom: 3.5mm solid transparent; }
 .unit.film figcaption { font: 400 8.6pt/1.45 var(--text); color: var(--soft); text-align: left; margin-top: 1.2mm; }
 .unit.film figcaption b { color: var(--deep); font-weight: 700; }
+
+/* ---- trau chuốt cho giống sách Idioms (thầy 09/12): hoa văn góc, nền hoạ tiết nhạt, dải phân cách, khung tranh vàng ---- */
+.page:not(.cover):not(.backcover) { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2234%22 height=%2234%22 viewBox=%220 0 34 34%22%3E%3Cg fill=%22none%22 stroke=%22%23b8913a%22 stroke-width=%22.6%22 opacity=%22.085%22%3E%3Cpath d=%22M17 3l14 14-14 14L3 17z%22/%3E%3Cpath d=%22M17 9l8 8-8 8-8-8z%22/%3E%3C/g%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%221.1%22 fill=%22%23a8321e%22 opacity=%22.08%22/%3E%3C/svg%3E"); background-size: 9mm 9mm; background-position: center; }
+.frame::before { content: ""; position: absolute; inset: -2.2mm; background: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Cg transform=%22rotate(0 15 15)%22%3E%3Cg fill=%22none%22 stroke=%22%23b8913a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M1.2 24V6.2Q1.2 1.2 6.2 1.2H24%22 stroke-width=%221.1%22/%3E%3C/g%3E%3Cpath d=%22M12.4 10.2l2.2 2.2-2.2 2.2-2.2-2.2z%22 fill=%22%23a8321e%22/%3E%3Ccircle cx=%2228%22 cy=%221.2%22 r=%221%22 fill=%22%23b8913a%22/%3E%3Ccircle cx=%221.2%22 cy=%2228%22 r=%221%22 fill=%22%23b8913a%22/%3E%3C/g%3E%3C/svg%3E") left top / 12mm 12mm no-repeat, url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Cg transform=%22rotate(90 15 15)%22%3E%3Cg fill=%22none%22 stroke=%22%23b8913a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M1.2 24V6.2Q1.2 1.2 6.2 1.2H24%22 stroke-width=%221.1%22/%3E%3C/g%3E%3Cpath d=%22M12.4 10.2l2.2 2.2-2.2 2.2-2.2-2.2z%22 fill=%22%23a8321e%22/%3E%3Ccircle cx=%2228%22 cy=%221.2%22 r=%221%22 fill=%22%23b8913a%22/%3E%3Ccircle cx=%221.2%22 cy=%2228%22 r=%221%22 fill=%22%23b8913a%22/%3E%3C/g%3E%3C/svg%3E") right top / 12mm 12mm no-repeat, url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Cg transform=%22rotate(180 15 15)%22%3E%3Cg fill=%22none%22 stroke=%22%23b8913a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M1.2 24V6.2Q1.2 1.2 6.2 1.2H24%22 stroke-width=%221.1%22/%3E%3C/g%3E%3Cpath d=%22M12.4 10.2l2.2 2.2-2.2 2.2-2.2-2.2z%22 fill=%22%23a8321e%22/%3E%3Ccircle cx=%2228%22 cy=%221.2%22 r=%221%22 fill=%22%23b8913a%22/%3E%3Ccircle cx=%221.2%22 cy=%2228%22 r=%221%22 fill=%22%23b8913a%22/%3E%3C/g%3E%3C/svg%3E") right bottom / 12mm 12mm no-repeat, url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Cg transform=%22rotate(270 15 15)%22%3E%3Cg fill=%22none%22 stroke=%22%23b8913a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M1.2 24V6.2Q1.2 1.2 6.2 1.2H24%22 stroke-width=%221.1%22/%3E%3C/g%3E%3Cpath d=%22M12.4 10.2l2.2 2.2-2.2 2.2-2.2-2.2z%22 fill=%22%23a8321e%22/%3E%3Ccircle cx=%2228%22 cy=%221.2%22 r=%221%22 fill=%22%23b8913a%22/%3E%3Ccircle cx=%221.2%22 cy=%2228%22 r=%221%22 fill=%22%23b8913a%22/%3E%3C/g%3E%3C/svg%3E") left bottom / 12mm 12mm no-repeat; }
+.folio { background: var(--paper); width: 24mm; left: 50%; margin-left: -12mm; right: auto; border-radius: 4mm; }
+.orn { display: flex; align-items: center; justify-content: center; gap: 2.6mm; width: 62mm; margin: 0 auto 6mm; }
+.orn::before, .orn::after { content: ""; flex: 1; height: 0.25mm; background: linear-gradient(90deg, transparent, var(--gold)); }
+.orn::after { transform: scaleX(-1); }
+.orn i { width: 2.1mm; height: 2.1mm; background: var(--red); transform: rotate(45deg); box-shadow: 0 0 0 0.7mm var(--paper), 0 0 0 0.95mm var(--gold); }
+.title .orn { margin: 3mm auto; }
+.title .seal { width: 15mm; height: 15mm; margin-top: 10mm; background: var(--red); color: #fbf0d2; font: 700 25pt/15mm var(--han); text-align: center; border-radius: 1.2mm; transform: rotate(-4deg); box-shadow: 0 0 0 0.6mm var(--paper), 0 0 0 0.85mm var(--red); }
+.title .who { margin-top: 5mm; }
+.plate .body { left: 30mm; right: 30mm; }
+.plate .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4mm; overflow: visible; }
+.plate .own { width: 112mm; height: 62mm; border: 0.35mm solid var(--gold); border-radius: 50%; outline: 0.2mm solid var(--gold); outline-offset: 1.6mm; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8mm; margin-bottom: 8mm; }
+.plate .own p { font: italic 400 15pt var(--text); color: var(--red); }
+.plate .own span { display: block; width: 70mm; border-bottom: 0.25mm solid var(--gold); }
+.plate .credit { font: 400 10pt/1.6 var(--text); color: var(--ink); }
+.plate .made { margin-top: 6mm; font: 400 8.2pt/1.6 var(--text); color: var(--soft); }
+.guide figure.framed { margin: 8mm auto 0; width: 112mm; padding: 1.6mm; background: var(--paper); border: 0.45mm solid var(--gold); box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.35mm var(--gold), 0 0 0 2.4mm color-mix(in srgb, var(--red) 22%, var(--paper)), 0 0 0 2.75mm var(--gold); }
+.guide figure.framed img { display: block; width: 100%; height: 52mm; object-fit: cover; object-position: 50% 30%; border: 0.18mm solid var(--gold); }
+.guide figure.framed figcaption { font: italic 400 8.6pt/1.4 var(--text); color: var(--soft); text-align: center; padding-top: 1.4mm; }
+.path .body h2, .guide .body h2 { margin-bottom: 3mm; }
+.path h2 { font: 700 20pt var(--text); color: var(--red); text-align: center; }
+.path .body { left: 30mm; right: 30mm; }
+.steps { list-style: none; counter-reset: s; display: grid; gap: 3.4mm; margin-top: 2mm; }
+.steps li { counter-increment: s; position: relative; padding-left: 14mm; font-size: 10pt; line-height: 1.5; min-height: 10mm; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0.4mm; width: 9mm; height: 9mm; border-radius: 50%; background: var(--red); color: #fbf0d2; font: 700 11pt/9mm var(--text); text-align: center; box-shadow: 0 0 0 0.6mm var(--paper), 0 0 0 0.85mm var(--gold); }
+.steps b { display: block; color: var(--deep); font-size: 10.6pt; }
+.steps b span { font: 700 11pt var(--han); color: var(--red); margin-right: 1.6mm; }
+.plan-h { margin-top: 9mm; font: 700 13pt var(--text); color: var(--red); text-align: center; }
+.plan { position: relative; display: flex; justify-content: space-between; margin: 7mm 6mm 3mm; }
+.plan::before { content: ""; position: absolute; left: 6mm; right: 6mm; top: 6.5mm; border-top: 0.35mm dashed var(--gold); }
+.plan div { position: relative; width: 13mm; text-align: center; font: 400 8pt var(--text); color: var(--soft); }
+.plan div b { display: block; width: 13mm; height: 13mm; line-height: 13mm; border-radius: 50%; background: var(--paper); border: 0.4mm solid var(--gold); font: 700 14pt/13mm var(--han); color: var(--red); margin-bottom: 1mm; }
+.plan-note { margin-top: 5mm; font: italic 400 9pt/1.6 var(--text); color: var(--soft); text-align: center; }
+.toc .thumbs { position: absolute; left: 0; right: 0; bottom: 2mm; display: flex; justify-content: space-between; }
+.toc .thumbs img { width: 21mm; height: 21mm; object-fit: cover; border-radius: 50%; border: 0.4mm solid var(--gold); box-shadow: 0 0 0 0.9mm var(--paper), 0 0 0 1.2mm var(--gold); }
+.unit.film .poster { padding: 1.6mm; background: var(--paper); border: 0.45mm solid var(--gold); box-shadow: 0 0 0 1mm var(--paper), 0 0 0 1.35mm var(--gold), 0 0 0 2.4mm color-mix(in srgb, var(--red) 22%, var(--paper)), 0 0 0 2.75mm var(--gold); margin: 3mm 3mm 5mm; }
+.unit.film img { border-radius: 0; box-shadow: none; border: 0.18mm solid var(--gold); }
+.unit.film .play { top: 50%; }
+.unit figure.figure img, .unit.figure img { border: 0.18mm solid var(--gold); padding: 0; box-shadow: 0 0 0 1.4mm var(--paper), 0 0 0 1.75mm var(--gold), 0 1mm 3mm 1.8mm rgba(80, 52, 16, 0.16); border-radius: 0; }
