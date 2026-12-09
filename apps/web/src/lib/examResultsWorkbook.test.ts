@@ -43,7 +43,7 @@ describe("buildExamResultsWorkbook", () => {
       sessionTitle: null,
       exportedAt,
       questions: [{ number: 1, points: 1 }, { number: 2, points: 2 }],
-      rows: [{ row: row({}), cells: ["Đúng", "1/2"] }],
+      rows: [{ row: row({}), cells: [1, 1] }],
     });
     const wb = await readBack(buf);
     expect(wb.worksheets.map((w) => w.name)).toEqual(["Tổng hợp", "Theo câu"]);
@@ -68,7 +68,7 @@ describe("buildExamResultsWorkbook", () => {
       sessionTitle: null,
       exportedAt,
       questions: [{ number: 1, points: 1 }],
-      rows: [{ row: row({ score: 3, scorePct: 50 }), cells: ["Đúng"] }],
+      rows: [{ row: row({ score: 3, scorePct: 50 }), cells: [1] }],
     });
     const ws = (await readBack(buf)).getWorksheet("Tổng hợp")!;
     const data = ws.getRow(6);
@@ -83,7 +83,7 @@ describe("buildExamResultsWorkbook", () => {
       sessionTitle: null,
       exportedAt,
       questions: [{ number: 1, points: 1 }],
-      rows: [{ row: row({ mssv: "0123456", email: "sv@neu.edu.vn", accessCode: "ABCD2345", tabSwitchCount: 3 }), cells: ["Đúng"] }],
+      rows: [{ row: row({ mssv: "0123456", email: "sv@neu.edu.vn", accessCode: "ABCD2345", tabSwitchCount: 3 }), cells: [1] }],
     });
     const ws = (await readBack(buf)).getWorksheet("Tổng hợp")!;
     expect(ws.getRow(6).getCell(3).value).toBe("0123456");
@@ -154,7 +154,7 @@ describe("buildExamResultsWorkbook", () => {
       sessionTitle: null,
       exportedAt,
       questions: [{ number: 1, points: 1 }],
-      rows: [{ row: row({}), cells: ["Đúng"] }],
+      rows: [{ row: row({}), cells: [1] }],
     });
     const wb = await readBack(buf);
     const view = wb.getWorksheet("Tổng hợp")!.views[0] as { state?: string; ySplit?: number };
@@ -316,13 +316,45 @@ describe("buildSessionRosterWorkbook — trọng số và cột điểm từng p
   });
 });
 
+describe("sheet Theo câu: ô điểm là số thật, tô theo trọng điểm", () => {
+  it("ô số cộng được; xanh khi trọn điểm, đỏ khi 0, không tô khi điểm giữa; chờ chấm vẫn là chữ", async () => {
+    const buf = await buildExamResultsWorkbook({
+      examTitle: "Đề",
+      sessionTitle: null,
+      exportedAt,
+      questions: [{ number: 1, points: 2 }, { number: 2, points: 2 }, { number: 3, points: 2 }, { number: 4, points: 2 }],
+      rows: [{ row: row({}), cells: [2, 0, 1.5, "Chờ chấm"] }],
+    });
+    const ws = (await readBack(buf)).getWorksheet("Theo câu")!;
+    const r = ws.getRow(2);
+    expect([r.getCell(3).value, r.getCell(4).value, r.getCell(5).value, r.getCell(6).value]).toEqual([2, 0, 1.5, "Chờ chấm"]);
+    const argb = (c: number) => (r.getCell(c).fill as { fgColor?: { argb?: string } } | undefined)?.fgColor?.argb;
+    expect(argb(3)).toBe("FFDCFCE7");
+    expect(argb(4)).toBe("FFFEE2E2");
+    expect(argb(5)).toBeUndefined();
+    expect(argb(6)).toBe("FFFEF3C7");
+  });
+});
+
 describe("answerCell", () => {
-  it("chờ chấm thắng điểm tự chấm; đúng / sai / điểm lẻ / chưa có", () => {
+  const g = (autoScore: number | null, manualScore: number | null = null) => ({ autoScore, manualScore, needsGrading: false });
+
+  it("ghi số điểm của câu; chờ chấm thắng điểm tự chấm; chưa có bài thì —", () => {
     expect(answerCell(undefined, 2)).toBe("—");
     expect(answerCell({ autoScore: 1, manualScore: null, needsGrading: true }, 2)).toBe("Chờ chấm");
-    expect(answerCell({ autoScore: 2, manualScore: null, needsGrading: false }, 2)).toBe("Đúng");
-    expect(answerCell({ autoScore: 0, manualScore: null, needsGrading: false }, 2)).toBe("Sai");
-    expect(answerCell({ autoScore: 0, manualScore: 1, needsGrading: false }, 2)).toBe("1/2");
+    expect(answerCell(g(2), 2)).toBe(2);
+    expect(answerCell(g(0), 2)).toBe(0);
+    expect(answerCell(g(0, 1), 2)).toBe(1);
+  });
+
+  it("câu tự luận cũng ra số, đã gọt đuôi số thực", () => {
+    expect(answerCell(g(null, 1.9), 2)).toBe(1.9);
+    expect(answerCell(g(null, 0.7 + 0.1), 2)).toBe(0.8);
+  });
+
+  it("câu tối đa 0 điểm ghi —", () => {
+    expect(answerCell(g(0), 0)).toBe("—");
+    expect(answerCell(g(null, 0), 0)).toBe("—");
   });
 });
 

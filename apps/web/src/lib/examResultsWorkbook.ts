@@ -8,7 +8,9 @@ import { resultVerdict } from "./examResultStatus";
  *
  * Hai sheet:
  *   - Tổng hợp: một dòng cho mỗi thí sinh/học viên, có điểm, tỉ lệ và trạng thái.
- *   - Theo câu: cùng thứ tự người, mỗi câu một cột, ô ghi Đúng/Sai/điểm lẻ/Chờ chấm.
+ *   - Theo câu: cùng thứ tự người, mỗi câu một cột, ô ghi điểm của câu đó (số thật,
+ *     cộng được); câu còn chờ chấm ghi "Chờ chấm", chưa có bài ghi "—". Ô tô xanh khi
+ *     được trọn điểm, đỏ khi 0 điểm.
  *
  * Số được ghi thành số thật (không phải chữ), tỉ lệ có định dạng %, để giáo viên
  * tự cộng, lọc, sắp xếp được ngay trong Excel.
@@ -21,7 +23,7 @@ export interface ExamResultsWorkbookInput {
   exportedAt: Date;
   questions: Array<{ number: number; points: number }>;
   /** Mỗi phần tử ứng với một dòng `row`; `cells[i]` là ô của câu thứ i. */
-  rows: Array<{ row: ExamResultRow; cells: string[] }>;
+  rows: Array<{ row: ExamResultRow; cells: Array<number | string> }>;
   /** "Phần 1 40% · Phần 2 60%" khi tỉ lệ điểm tính theo trọng số; null/bỏ trống khi theo tỉ lệ điểm. */
   weightsNote?: string | null;
 }
@@ -37,6 +39,17 @@ const CELL_FILL: Record<string, string> = {
   Sai: "FFFEE2E2",
   "Chờ chấm": "FFFEF3C7",
 };
+
+const FULL_FILL = "FFDCFCE7";
+const ZERO_FILL = "FFFEE2E2";
+
+/** Màu ô điểm của một câu: xanh khi trọn điểm, đỏ khi 0, còn lại không tô. */
+function cellFillFor(value: number | string, points: number): string | undefined {
+  if (typeof value === "string") return CELL_FILL[value];
+  if (points <= 0) return undefined;
+  if (value >= points) return FULL_FILL;
+  return value === 0 ? ZERO_FILL : undefined;
+}
 
 const VERDICT_FILL: Record<string, string> = {
   "Đã chấm": "FFDCFCE7",
@@ -139,7 +152,7 @@ function addSummarySheet(wb: ExcelJS.Workbook, input: ExamResultsWorkbookInput) 
 /** Sheet "Theo câu" chỉ cần tên và tổng điểm của mỗi người. */
 type PerQuestionInput = {
   questions: Array<{ number: number; points: number }>;
-  rows: Array<{ row: Pick<ExamResultRow, "displayName" | "score">; cells: string[] }>;
+  rows: Array<{ row: Pick<ExamResultRow, "displayName" | "score">; cells: Array<number | string> }>;
 };
 
 function addPerQuestionSheet(wb: ExcelJS.Workbook, input: PerQuestionInput) {
@@ -168,12 +181,12 @@ function addPerQuestionSheet(wb: ExcelJS.Workbook, input: PerQuestionInput) {
       ...cells,
       r.score ?? "",
     ]);
-    cells.forEach((text, j) => {
+    cells.forEach((value, j) => {
       const cell = excelRow.getCell(j + 3);
       cell.alignment = { horizontal: "center" };
-      const fill = CELL_FILL[text];
+      const fill = cellFillFor(value, input.questions[j]?.points ?? 0);
       if (fill) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: fill } };
-      if (text === "—") cell.font = MUTED_FONT;
+      if (value === "—") cell.font = MUTED_FONT;
     });
     excelRow.getCell(cols.length).alignment = { horizontal: "center" };
   });
@@ -182,19 +195,23 @@ function addPerQuestionSheet(wb: ExcelJS.Workbook, input: PerQuestionInput) {
 }
 
 /**
- * Ô của một câu trên sheet "Theo câu": Đúng / Sai / điểm lẻ / Chờ chấm / — (chưa
- * có bài). Câu còn chờ chấm tay luôn ghi "Chờ chấm" dù đã có điểm tự chấm một
- * phần, vì điểm đó chưa phải điểm cuối.
+ * Ô của một câu trên sheet "Theo câu": SỐ ĐIỂM của câu đó (số thật, để cộng và
+ * lọc trong Excel), "Chờ chấm" khi câu còn chờ chấm tay, hoặc "—" khi chưa có bài
+ * hay câu không tính điểm (tối đa 0đ).
+ *
+ * Câu còn chờ chấm tay luôn ghi "Chờ chấm" dù đã có điểm tự chấm một phần, vì
+ * điểm đó chưa phải điểm cuối. Trước đây trắc nghiệm ghi "Đúng"/"Sai" và tự luận
+ * cũng bị ghi như vậy dù chấm theo thang điểm; một kiểu ghi chung là số điểm.
  */
 export function answerCell(
   ans: { autoScore: number | null; manualScore: number | null; needsGrading: boolean } | undefined,
   points: number,
-): string {
+): number | string {
   if (!ans) return "—";
   if (ans.needsGrading) return "Chờ chấm";
   const awarded = ans.manualScore ?? ans.autoScore;
-  if (awarded == null) return "—";
-  return awarded >= points ? "Đúng" : awarded > 0 ? `${awarded}/${points}` : "Sai";
+  if (awarded == null || points <= 0) return "—";
+  return Math.round(awarded * 100) / 100;
 }
 
 export interface SessionRosterWorkbookInput {
@@ -208,7 +225,7 @@ export interface SessionRosterWorkbookInput {
   sections?: Array<{ title: string; maxPoints: number; weight: number | null }>;
   questions: Array<{ number: number; points: number }>;
   /** `sectionCells[i]` là ô của phần thứ i: điểm thô, "Chờ chấm" hoặc "—". */
-  rows: Array<{ row: SessionRosterRow; cells: string[]; sectionCells?: Array<number | string> }>;
+  rows: Array<{ row: SessionRosterRow; cells: Array<number | string>; sectionCells?: Array<number | string> }>;
 }
 
 /**

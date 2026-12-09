@@ -117,7 +117,7 @@ async function bangDiem({
     : [];
   const byKey = new Map(answers.map((a) => [`${a.attemptId}:${a.questionId}`, a]));
 
-  const cellFor = (attemptId: string | null, q: { id: string; points: number }): string =>
+  const cellFor = (attemptId: string | null, q: { id: string; points: number }): number | string =>
     answerCell(attemptId ? byKey.get(`${attemptId}:${q.id}`) : undefined, q.points);
 
   const exportedAt = new Date();
