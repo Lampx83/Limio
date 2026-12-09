@@ -71,11 +71,11 @@ describe("dàn trang sách", () => {
     expect(slots.map((s) => s[2])).toEqual([1, 2, 3, 4, 5, 6].map((n) => `l501.s${n}`));
     slots.forEach((s, n) => expect(s[1]).toContain(book.lesson.idioms[n]!.name.replace(/'/g, "’")));
 
-    // mọi chỗ để viết đều gõ được: câu riêng, ôn nhanh, tình huống, đúng sai, điền từ, sáu câu, nhớ lại, nghe được ở đâu
+    // mọi chỗ để viết đều gõ được: câu riêng, ôn nhanh, tình huống, đúng sai, điền từ, sáu câu, ghi chú
     const keys = [...html.matchAll(/data-write="([^"]+)"/g)].map((m) => m[1]!);
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys.every((k) => k.startsWith("l501."))).toBe(true);
-    expect(keys.length).toBe(N + 1 + book.quiz.situations.length + book.quiz.judgements.length + book.quiz.fills.length + N * 3);
+    expect(keys.length).toBe(N + 1 + book.quiz.situations.length + book.quiz.judgements.length + book.quiz.fills.length + N + 1);   // sáu câu riêng + ô ghi chú (bỏ ô nhớ lại và nghe ngoài đời, 09/12)
     expect(html).not.toMatch(/<div class="ruled">|<div class="own">(?:<p>[^<]*<\/p>)?<div><\/div>/);
 
     const reading = readingPages(book, qr).join("");

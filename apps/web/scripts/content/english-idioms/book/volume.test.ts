@@ -263,7 +263,7 @@ describe("dàn trang Book 1", () => {
   it("chỗ viết có mã riêng, không trùng nhau giữa các bài", () => {
     const keys = [...html.matchAll(/data-write="([^"]+)"/g)].map((m) => m[1]!);
     expect(new Set(keys).size).toBe(keys.length);
-    for (const l of volume.lessons) expect(keys.filter((k) => k.startsWith(`l${l.code}.`)).length).toBeGreaterThanOrEqual(35);
+    for (const l of volume.lessons) expect(keys.filter((k) => k.startsWith(`l${l.code}.`)).length).toBeGreaterThanOrEqual(25);
   });
 
   it("quiz trong sách: mỗi bài một bộ riêng, nút trên trang gọi đúng bộ", () => {

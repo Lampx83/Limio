@@ -83,9 +83,12 @@ const SKINS = {
 // chữ thoại/câu hỏi nằm ngay trên hình, trên một dải tối ở đáy. Chỉ đổi cách đặt; diễn tiến, tiếng và thẻ khép không đổi.
 const FULL_ON = typeof FULL !== "undefined" && FULL;
 const shade = "text-shadow:0 2px 12px #000,0 0 5px #000";
-const fullOf = (b) => ({ ...b, view: [0, 0, 1280, 720], frame: "", pad: 0, radius: 0, tape: false, bubble: false, head: [0, 0], foot: [552, 160],
-  en: `font-size:36px;font-weight:700;color:#fff;${shade}`, vi: `font-size:25px;color:#E8E8E8;${shade}`, hl: "color:#FFE08A;background:none",
-  ask: `font-size:34px;font-weight:700;color:#FFE08A;${shade}`, guess: `font-size:36px;font-weight:800;color:#FFE08A;${shade}` });
+// Kiểu phụ đề (FULLSTYLE trong timeline.js, rosie.py --sub): strip = dải tối ở đáy · outline = chữ viền đen, không dải · box = hộp mờ bo góc.
+const FS = typeof FULLSTYLE !== "undefined" ? FULLSTYLE : "strip";
+const outline = "paint-order:stroke fill;-webkit-text-stroke:9px rgba(0,0,0,.92);text-shadow:0 2px 8px rgba(0,0,0,.6)";
+const fullOf = (b) => { const sh = FS === "outline" ? outline : shade; return ({ ...b, view: [0, 0, 1280, 720], frame: "", pad: 0, radius: 0, tape: false, bubble: false, head: [0, 0], foot: FS === "strip" ? [552, 160] : [560, 134], box: FS === "box",
+  en: `font-size:36px;font-weight:700;color:#fff;${sh}`, vi: `font-size:25px;color:#E8E8E8;${sh}`, hl: "color:#FFE08A;background:none",
+  ask: `font-size:34px;font-weight:700;color:#FFE08A;${sh}`, guess: `font-size:36px;font-weight:800;color:#FFE08A;${sh}` }); };
 
 function buildRosie(s, pending) {
   const k = FULL_ON ? fullOf(SKINS[SKIN]) : SKINS[SKIN]; k.paint(s);
@@ -101,9 +104,9 @@ function buildRosie(s, pending) {
   const name = el(head, `position:static;white-space:nowrap;${k.name}`, D.idiom);
   const sense = el(head, `position:static;white-space:nowrap;${k.sense}`, D.vi);
 
-  const bar = FULL_ON ? el(s, "left:0;top:470px;width:1280px;height:250px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7))") : null;   // dải tối cho chữ dễ đọc
+  const bar = FULL_ON && FS === "strip" ? el(s, "left:0;top:470px;width:1280px;height:250px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7))") : null;   // dải tối cho chữ dễ đọc
   const foot = `left:0;top:${k.foot[0]}px;width:1280px;height:${k.foot[1]}px;text-align:center;align-items:center`;
-  const line = (inner) => (k.bubble ? `<div style="position:static;display:inline-block;background:#fff;border:5px solid #141414;border-radius:34px;padding:2px 34px 5px">${inner}</div>` : inner);
+  const line = (inner) => (k.bubble ? `<div style="position:static;display:inline-block;background:#fff;border:5px solid #141414;border-radius:34px;padding:2px 34px 5px">${inner}</div>` : k.box ? `<div style="position:static;display:inline-block;background:rgba(8,8,12,.6);border-radius:20px;padding:4px 30px 9px">${inner}</div>` : inner);
   const caps = LINES.map((l) => box(s, foot, line(P2(`${k.en};line-height:1.35`, colour(l.en, k.hl)) + (l.vi ? P2(`${k.vi};line-height:1.35`, l.vi) : ""))));
   const literal = box(s, foot, line(P2(k.ask, D.literalVi + "?")));
   const guess = box(s, foot, line(P2(k.guess, D.guess || "Đoán nghĩa trước khi xem tiếp")));

@@ -290,7 +290,7 @@ function contentsPage(book: Book): Page {
     ...["Who this course is for", "Meet Rosie’s family", "How to study a lesson", "Using idioms well"].map((t) => entry(t)),
     entry(`${lessonName(book)}: ${book.topic}`, book.topic, "lesson"),
     ...book.lesson.idioms.map((i) => entry(i.name, i.name, "sub")),
-    ...["Quick review", "Practice", "Your sentences", "Come back after a day", "Heard in the wild", "Where to read more"].map((t) => entry(t)),
+    ...["Quick review", "Practice", "Your sentences", "Lesson summary", "Where to read more"].map((t) => entry(t)),
   ];
   return {
     cls: "contents-page",
@@ -495,7 +495,6 @@ export function reviewPage(book: Book): Page {
  */
 export function talkPages(book: Book, qr: Qr): Page[] {
   const { lesson } = book;
-  // hai trang (một cặp) để tranh thành ngữ của các bài sau vẫn nằm bên trái
   return [
     {
       cls: "dense talk-page",
@@ -507,14 +506,6 @@ export function talkPages(book: Book, qr: Qr): Page[] {
         <p class="bank">${lesson.idioms.map((i) => `<span>${i.name}</span>`).join("")}</p>
         <ol class="steps"><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the code</span></strong> and press the microphone.</li><li><strong>Answer Rosie out loud,</strong> in a whole sentence or two.</li><li><strong>Use all six idioms.</strong> Each one lights up when you say it the right way.</li></ol>
         ${qrBlock(qr, linkOf(book, "t"), "Speak with Rosie", "Talk out loud and use all six idioms.", "", "foot")}`,
-    },
-    {
-      cls: "dense talk-page talk-log",
-      head: lessonName(book),
-      body: `<h3>My speaking log</h3><p class="lede">Tick each idiom when you have said it to Rosie, then write the best sentence you said with it.</p>
-        <ol class="talk-log-list">${lesson.idioms.map((i, n) => `<li><p><span class="tick" aria-hidden="true"></span><strong>${esc(i.name)}</strong></p>${ruled(1, keyOf(book, `k${n + 1}`))}</li>`).join("")}</ol>
-        ${box("Make it stick", "<p>Find a quiet spot and talk for five minutes. When Rosie shows a better way to say something, say it again out loud, the new way.</p>", "warm")}
-        ${headpiece("art-taildog.webp", "end-piece")}`,
     },
   ];
 }
@@ -580,28 +571,28 @@ export function sentencePages(book: Book): Page[] {
   ];
 }
 
-/** Ôn cách quãng: nhớ lại từ nghĩa, theo thứ tự xáo của phần đoán trước. */
-export function recallPage(book: Book): Page {
+/** Trang khép bài: tóm tắt và nghĩa của sáu thành ngữ (thay hai trang ôn và trang nhật ký nói, thầy bỏ 09/12/2026; trang này giữ số trang mỗi bài chẵn để trang trái/phải không lệch). */
+export function summaryPage(book: Book): Page {
   const { lesson } = book;
   return {
-    cls: "dense own-page recall",
+    cls: "dense summary-page",
     head: lessonName(book),
-    title: "Come back after a day",
-    marks: ["Come back after a day"],
-    body: `${headpiece("art-watch.webp", "low")}<h2>Come back after a day</h2><p class="lede">Write each idiom from its meaning, then check on page ${pageOf("Quick review")}.</p>
-      <ol class="writing">${lesson.guess.choices.map((c, i) => `<li><h3><b>${LETTERS[i]}</b>${esc(c.meaning)}</h3>${ruled(1, keyOf(book, `d${i + 1}`))}</li>`).join("")}</ol>
-      <h2>Summary</h2><ul class="goals">${lesson.summary.map((s) => `<li>${s}</li>`).join("")}</ul>`,
+    title: "Lesson summary",
+    marks: ["Lesson summary"],
+    body: `${headpiece("art-watch.webp", "low")}<h2>Summary</h2><ul class="goals">${lesson.summary.map((x) => `<li>${x}</li>`).join("")}</ul>
+      <h3>Six idioms, six meanings</h3>
+      <dl class="meanings">${lesson.idioms.map((i) => `<dt>${i.name}</dt><dd>${esc(i.definition)}</dd>`).join("")}</dl>`,
   };
 }
 
-export function heardPage(book: Book): Page {
+/** Chỉ cuốn một bài: trang ghi chú để tổng số trang vẫn chia hết cho 4 (cuốn nhiều bài không cần vì có trang kẻ chung). */
+function notesPage(book: Book): Page {
   return {
-    cls: "dense own-page heard",
+    cls: "dense own-page notes-page",
     head: lessonName(book),
-    title: "Heard in the wild",
-    marks: ["Heard in the wild"],
-    body: `${headpiece("art-tailcheese.webp", "low")}<h2>Heard in the wild</h2><p class="lede">When you meet one of these in a film, a song or a chat, note where, and the sentence.</p>
-      <ol class="writing">${book.lesson.idioms.map((i, n) => `<li><h3><b>${NUMERALS[n]}</b>${i.name}</h3>${ruled(1, keyOf(book, `h${n + 1}`))}</li>`).join("")}</ol>`,
+    title: "My notes",
+    marks: ["My notes"],
+    body: `${headpiece("art-inkwell.webp", "low")}<h2>My notes</h2><p class="lede">Anything you want to remember from this lesson: new words, mistakes, questions.</p>${ruled(14, keyOf(book, "notes"))}`,
   };
 }
 
@@ -663,8 +654,8 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
     judgementsPage(book),
     fillsPage(book, qr),
     ...sentencePages(book),
-    recallPage(book),
-    heardPage(book),
+    summaryPage(book),
+    notesPage(book),
     ...sourcePages(book, qr),
     backCover(qr),
   ];
