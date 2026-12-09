@@ -484,6 +484,7 @@ export function reviewPage(book: Book): Page {
     body: `${headpiece("art-tailapple.webp", "low")}<h2>Quick review</h2>${table(lesson.review, "review")}
       <h2>Say it, write it</h2>${box(lesson.sayIt.challenge.label, lesson.sayIt.challenge.html, "warm")}
       <div class="own"><div data-write="${keyOf(book, "r1")}"></div></div>
+      ${speakRow(keyOf(book, "r1"))}
       <p class="sample"><span>When you have written yours, compare:</span> <em>${lesson.sayIt.sample}</em></p>`,
   };
 }

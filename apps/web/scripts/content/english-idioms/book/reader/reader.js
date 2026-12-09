@@ -420,6 +420,7 @@
   const nudged = new Set();
   const hintLevel = new Map();
   const ownIdiom = (key) => {
+    if (/^l\d+\.r1$/.test(key)) return { name: "", challenge: true };   // «Say it, write it» cuối bài: nói câu trả lời, không gắn với một thành ngữ
     const found = /^l(\d+)\.([os])(\d+)$/.exec(key);
     if (!found) return null;
     const set = BOOK.sets ? BOOK.sets[found[1]] : BOOK;
@@ -551,6 +552,50 @@
     "audio-capture": "I can’t find a microphone. Plug one in or use your phone.",
     network: "I couldn’t hear you through the connection. Try again in a moment.",
   };
+  /* Ghi âm giọng mình để nghe lại (góp ý thầy Báu 09/12/2026: «Say it» = ghi âm và chấm nói). Làm cố gắng, không bắt buộc:
+     trình duyệt không cho ghi (iPhone hay tranh micro với nhận dạng giọng) thì chỉ không có nút nghe lại. */
+  const CAN_TAPE = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder) && !/iP(hone|ad|od)/.test(navigator.userAgent) && !(/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  function tape() {
+    let recorder = null, stream = null, closed = false;
+    const chunks = [];
+    let done = null;
+    const finished = new Promise((resolve) => { done = resolve; });
+    if (CAN_TAPE) {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then((got) => {
+        if (closed) return got.getTracks().forEach((t) => t.stop());
+        stream = got;
+        recorder = new MediaRecorder(got);
+        recorder.ondataavailable = (event) => event.data.size && chunks.push(event.data);
+        recorder.onstop = () => { got.getTracks().forEach((t) => t.stop()); done(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || "audio/webm" })) : null); };
+        recorder.start();
+      }).catch(() => done(null));
+    } else done(null);
+    return { stop() { closed = true; if (recorder && recorder.state !== "inactive") recorder.stop(); else if (!recorder) done(null); return finished; } };
+  }
+  /** Điểm «nói rõ» = độ chắc chắn trình duyệt báo khi nghe (không phải thi phát âm): sao, lời khích lệ, nút nghe lại giọng mình. */
+  const CLEAR = [[0.9, "Very clear"], [0.75, "Clear"], [0.55, "Good, say the words a little slower"], [0, "Try again, slowly and a little louder"]];
+  function clarity(sure, voice) {
+    const out = [];
+    if (sure?.length) {
+      const score = sure.reduce((a, b) => a + b, 0) / sure.length;
+      const stars = Math.max(1, Math.min(5, Math.round(score * 5)));
+      const note = el("p", { className: "clear", textContent: `${"★".repeat(stars)}${"☆".repeat(5 - stars)}  ${CLEAR.find(([min]) => score >= min)[1]}` });
+      note.title = "How clearly the browser could hear you. It is a friendly guide, not an exam.";
+      out.push(note);
+    }
+    if (voice) {
+      const slot = el("p", { className: "replay" });
+      Promise.resolve(voice).then((url) => {
+        if (!url) return slot.remove();
+        const play = el("button", { className: "use", type: "button", textContent: "▶ Hear yourself" });
+        const audio = new Audio(url);
+        play.addEventListener("click", () => { audio.currentTime = 0; audio.play().catch(() => {}); });
+        slot.append(play);
+      });
+      out.push(slot);
+    }
+    return out;
+  }
   function rosieListen(host, anchor, idiom, button) {
     if (listening) return listening.stop();
     if (!ROSIE_BOOK) return rosieNote(host, anchor, [say("Open this book on limio.vn and I’ll listen to you.")]);
@@ -559,20 +604,23 @@
     rec.lang = "en-US";
     rec.interimResults = true;
     rec.maxAlternatives = 1;
-    let heard = "", failed = "";
+    let heard = "", failed = "", sure = [];
+    const take = tape();                                   // ghi âm kèm theo (nếu máy cho), để nghe lại giọng mình
     const live = say("…", "hand heard");
-    rosieNote(host, anchor, [say(`I’m listening. Say a sentence with “${idiom.name}”, then stop.`), live]);
+    rosieNote(host, anchor, [say(idiom.challenge ? "I’m listening. Say your answer to the challenge, then stop." : `I’m listening. Say a sentence with “${idiom.name}”, then stop.`), live]);
     rec.onresult = (event) => {
       heard = [...event.results].map((r) => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
+      sure = [...event.results].filter((r) => r.isFinal && r[0].confidence > 0).map((r) => r[0].confidence);
       live.textContent = heard || "…";
     };
     rec.onerror = (event) => { failed = event.error; };
     rec.onend = () => {
       listening = null;
       button.classList.remove("live");
+      const voice = take.stop();
       if (MIC_ERRORS[failed]) return rosieNote(host, anchor, [say(MIC_ERRORS[failed])]);
       if (!heard) return rosieNote(host, anchor, [say("I didn’t catch anything. Tap the microphone and try again, a little louder.")]);
-      rosieHeard(host, anchor, idiom, heard);
+      rosieHeard(host, anchor, idiom, heard, { sure, voice });
     };
     try {
       rec.start();
@@ -582,9 +630,10 @@
       rosieNote(host, anchor, [say("I couldn’t start listening. Tap again in a moment.")]);
     }
   }
-  async function rosieHeard(host, anchor, idiom, heard) {
-    const parts = [say("I heard you say:"), say(heard, "hand")];
-    if (wordsIn(heard) < 3) return rosieNote(host, anchor, [...parts, say(`Try a whole sentence, at least three words, with “${idiom.name}”.`)]);
+  async function rosieHeard(host, anchor, idiom, heard, extra = {}) {
+    const parts = [say("I heard you say:"), say(heard, "hand"), ...clarity(extra.sure, extra.voice)];
+    if (wordsIn(heard) < 3) return rosieNote(host, anchor, [...parts, say(idiom.challenge ? "Try a whole sentence, at least three words." : `Try a whole sentence, at least three words, with “${idiom.name}”.`)]);
+    if (idiom.challenge) return rosieNote(host, anchor, [...parts, say("Now read the sample under the box and compare. Tap the microphone to say it again.", "again")]);
     rosieNote(host, anchor, [...parts, say("Thinking…", "hand")]);
     try {
       const res = await fetch(`/api/books/${ROSIE_BOOK}/own-sentence`, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ term: idiom.name, sentence: heard.slice(0, 400) }) });
@@ -605,7 +654,7 @@
   function speakButton(host, key, spot, node) {
     const idiom = ownIdiom(key);
     if (!idiom) return null;
-    const title = `Say a sentence with “${idiom.name}” out loud; Rosie listens`;
+    const title = idiom.challenge ? "Say your answer out loud; Rosie listens" : `Say a sentence with “${idiom.name}” out loud; Rosie listens`;
     const button = node ?? el("button", { className: "hot tile speak-hot", type: "button" });
     button.title = title;
     button.setAttribute("aria-label", title);
