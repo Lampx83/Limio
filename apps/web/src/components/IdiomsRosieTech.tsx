@@ -2,61 +2,16 @@ import Image from "next/image";
 import { Film, ListChecks, MessagesSquare, Mic, ScanLine, type LucideIcon } from "lucide-react";
 
 /**
- * Rosie toàn thân (nền trong suốt) ở lời mời cuối trang /english-idioms: một tay cầm điện thoại, một tay ôm sách, chú chó Biscuit
- * ngồi dưới chân; quanh em là các ô công nghệ bay như ảnh toàn ký (thầy 08/12/2026: «Tay cầm cuốn sách và tay cầm mobile …, bay
- * xung quanh là các công nghệ kiểu như mô phỏng»; «có con pet, con chó ấy cũng xuất hiện»; «màn hình điện thoại có gì đó»).
- * Ô công nghệ và màn hình điện thoại vẽ bằng mã chứ không vẽ vào ảnh: nền ảnh sạch, chữ đúng chính tả, có chuyển động thật.
- * Màn hình là một lớp SVG cùng hệ toạ độ với ảnh (549×973), ép vào đúng bốn góc màn hình đo trên ảnh (biến đổi affine).
- * Chuyển động chỉ chạy khi người xem không tắt hiệu ứng (MOTION_CSS: id-orbit, id-holo, id-wave, id-screen).
+ * Rosie toàn thân (nền trong suốt) ở lời mời cuối trang /english-idioms: hai tay ôm sách, người quay sang phía chữ, mắt nhìn khán giả,
+ * chú chó Biscuit ngồi dưới chân; quanh em là các ô công nghệ bay như ảnh toàn ký (thầy 08/12/2026: «bay xung quanh là các công nghệ
+ * kiểu như mô phỏng»; «có con pet, con chó ấy cũng xuất hiện»). Thầy 09/12/2026: «việc cầm điện thoại không được tự nhiên lắm, tôi có thể
+ * bỏ điện thoại đi, người nên quay sang phía ngược lại (phía có chữ), mắt nhìn thẳng vào camera» → bản vẽ lại không điện thoại, màn hình
+ * phim trên tay đã bỏ, ô quiz chuyển sang trái cho khỏi che chú chó.
+ * Ô công nghệ vẽ bằng mã chứ không vẽ vào ảnh: nền ảnh sạch, chữ đúng chính tả, có chuyển động thật.
+ * Chuyển động chỉ chạy khi người xem không tắt hiệu ứng (MOTION_CSS: id-orbit, id-holo).
  */
 type Chip = { Icon: LucideIcon; label: string; pos: string; delay: string };
 export type RosieTechLabels = { film: string; scan: string; speak: string; rosie: string; quiz: string };
-
-/** Ảnh 549×973; màn hình: góc trên trái (99,249), trên phải (153,250), dưới trái (133,348). Nội dung dựng trong khung 120×220. */
-const SCREEN = `matrix(${54 / 120} ${1 / 120} ${34 / 220} ${99 / 220} 99 249)`;
-const CLIPS = [
-  "/brand/idioms/taste-piece-of-cake.webp",
-  "/brand/idioms/taste-break-the-ice.webp",
-  "/brand/idioms/taste-couch-potato.webp",
-  "/brand/idioms/taste-sleep-on-it.webp",
-];
-
-function PhoneScreen() {
-  return (
-    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 549 973" aria-hidden>
-      <defs>
-        <clipPath id="rtScreen"><rect width="120" height="220" rx="9" /></clipPath>
-        <linearGradient id="rtFade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".55" stopColor="#0b2f2c" stopOpacity="0" />
-          <stop offset="1" stopColor="#0b2f2c" />
-        </linearGradient>
-      </defs>
-      <g transform={SCREEN}>
-        <g clipPath="url(#rtScreen)">
-          <rect width="120" height="220" fill="#0b2f2c" />
-          {CLIPS.map((pic, i) => (
-            <g key={pic} className="id-screen" style={{ animationDelay: `${i * 3}s`, opacity: i ? 0 : 1 }}>
-              <image href={pic} x="-70" y="0" width="260" height="150" preserveAspectRatio="xMidYMid slice" />
-              <rect y="80" width="120" height="72" fill="url(#rtFade)" />
-            </g>
-          ))}
-          {/* nút phát giữa khung phim; không viết tên thành ngữ: màn hình chỉ rộng ~25 px trên trang, chữ thành vệt nhoè */}
-          <circle cx="60" cy="72" r="15" fill="#0b2f2c" fillOpacity=".55" stroke="#fff" strokeOpacity=".85" />
-          <path d="M55 63 L69 72 L55 81 Z" fill="#fff" />
-          {/* sóng âm: đang đọc thành ngữ */}
-          <g transform="translate(33 164)">
-            {[0.5, 0.9, 0.6, 1, 0.7, 0.45, 0.8, 0.55].map((h, i) => (
-              <rect key={i} className="id-wave" x={i * 7} y={20 - h * 20} width="4" height={h * 20} rx="2" fill="#8ff0dc" style={{ animationDelay: `${-i * 0.15}s` }} />
-            ))}
-          </g>
-          {/* thanh tiến độ phim */}
-          <rect x="12" y="200" width="96" height="3" rx="1.5" fill="#fff" fillOpacity=".25" />
-          <rect className="id-progress" x="12" y="200" width="96" height="3" rx="1.5" fill="#dcb461" />
-        </g>
-      </g>
-    </svg>
-  );
-}
 
 export default function IdiomsRosieTech({ alt, labels }: { alt: string; labels: RosieTechLabels }) {
   // Ô trái neo mép phải ở 30% bề ngang (nằm hẳn bên trái Rosie), ô phải neo mép trái ở 70% (bên phải người và cuốn sách);
@@ -66,7 +21,7 @@ export default function IdiomsRosieTech({ alt, labels }: { alt: string; labels: 
     { Icon: Mic, label: labels.speak, pos: "sm:right-[70%] sm:top-[46%]", delay: "-3.2s" },
     { Icon: ScanLine, label: labels.scan, pos: "sm:left-[70%] sm:top-[20%]", delay: "-1.6s" },
     { Icon: MessagesSquare, label: labels.rosie, pos: "sm:left-[70%] sm:top-[44%]", delay: "-4.8s" },
-    { Icon: ListChecks, label: labels.quiz, pos: "sm:left-[64%] sm:bottom-[18%]", delay: "-6.4s" },
+    { Icon: ListChecks, label: labels.quiz, pos: "sm:right-[70%] sm:top-[68%]", delay: "-6.4s" },
   ];
   return (
     <div className="relative">
@@ -90,9 +45,8 @@ export default function IdiomsRosieTech({ alt, labels }: { alt: string; labels: 
         </defs>
       </svg>
 
-      <div className="absolute inset-x-0 bottom-[2%] mx-auto aspect-[549/973] h-[96%] drop-shadow-[0_18px_24px_rgba(0,0,0,.35)]">
+      <div className="absolute inset-x-0 bottom-[2%] mx-auto aspect-[640/1185] h-[96%] drop-shadow-[0_18px_24px_rgba(0,0,0,.35)]">
         <Image src="/brand/idioms/rosie-tech.webp" alt={alt} fill sizes="(min-width: 1024px) 13rem, 11rem" className="object-contain" />
-        <PhoneScreen />
       </div>
       </div>
 
