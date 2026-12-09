@@ -194,8 +194,10 @@ describe("lối vào điểm danh QR", () => {
 
   it("Lily nói khoảng cho phép của ô thời gian và việc form báo đúng ô sai", () => {
     const body = GUIDES.find((g) => g.id === "diem-danh-qr")!.body;
-    expect(body).toContain("15 đến 900 giây");
+    expect(body).toContain("0,25 đến 15 phút");
     expect(body).toContain("báo đúng tên ô");
+    expect(body).toContain("giờ của quiz chia theo số câu");
+    expect(body).toContain("gấp sẵn và không bắt buộc điền");
   });
 
   it("Lily nói không cần đặt lịch: ngoài giờ thì tự tạo buổi điểm danh", () => {

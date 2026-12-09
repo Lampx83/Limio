@@ -23,6 +23,8 @@ export interface QrQuizSummary {
   lessonTitle: string;
   hidden: boolean;
   questionCount: number;
+  /** Giờ làm bài của quiz chia cho mọi câu của nó (kể cả tự luận); trống khi quiz không giới hạn giờ. */
+  secPerQuestion: number | null;
 }
 
 const record = (v: unknown): Record<string, unknown> => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});
@@ -105,13 +107,22 @@ export async function listLessonQuizzes(courseId: string, db: DbClient): Promise
       id: true,
       title: true,
       isHidden: true,
+      timeLimitSec: true,
       lesson: { select: { title: true } },
-      _count: { select: { questions: { where: { type: { notIn: ["essay", "short_answer"] } } } } },
+      _count: { select: { questions: true } },
+      questions: { where: { type: { notIn: ["essay", "short_answer"] } }, select: { id: true } },
     },
   });
   return rows
-    .filter((r) => r._count.questions > 0)
-    .map((r) => ({ id: r.id, title: r.title, lessonTitle: r.lesson!.title, hidden: r.isHidden, questionCount: r._count.questions }));
+    .filter((r) => r.questions.length > 0)
+    .map((r) => ({
+      id: r.id,
+      title: r.title,
+      lessonTitle: r.lesson!.title,
+      hidden: r.isHidden,
+      questionCount: r.questions.length,
+      secPerQuestion: r.timeLimitSec ? Math.max(1, Math.round(r.timeLimitSec / r._count.questions)) : null,
+    }));
 }
 
 export async function loadLessonQuizQuestions(courseId: string, quizId: string, db: DbClient): Promise<{ questions: QrQuestion[]; skipped: number }> {

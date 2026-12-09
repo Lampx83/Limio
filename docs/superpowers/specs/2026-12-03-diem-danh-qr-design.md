@@ -77,7 +77,7 @@ Cài đặt phiên:
 |---|---|---|
 | Câu hỏi | bắt buộc chọn | 1–20 câu |
 | Mỗi sinh viên làm | tất cả câu đã chọn | 1 đến số câu đã chọn, rút ngẫu nhiên |
-| Thời gian làm bài | 30 giây × số câu mỗi người làm | 15 giây – 15 phút |
+| Thời gian làm bài | 30 giây × số câu mỗi người làm; mọi câu từ một quiz có đặt giờ thì giờ quiz chia theo số câu của quiz, nhân số câu mỗi người làm | 0,25 – 15 phút (nhập bằng phút, máy chủ nhận giây) |
 | Thời gian nhận người vào | 5 phút | 1–30 phút, có nút "+2 phút" |
 | Số câu đúng tối thiểu | 0 (nộp kịp giờ là có mặt) | 0 đến số câu mỗi người làm |
 | Quét lại mã khi nộp | tắt | bật / tắt |
@@ -248,6 +248,8 @@ Form mở phiên có một ô "Nguồn câu hỏi" gồm quiz trong bài học v
 - [ ] **N4** "Chọn tất cả" tick mọi câu đang liệt kê cho tới khi đủ 20; bấm lại thì bỏ các câu đó. Dùng cho cả quiz và ngân hàng.
 - [ ] **N5** Given đã chọn câu từ quiz chưa ẩn, then form cảnh báo sinh viên có thể làm trước và xem đáp án.
 - [ ] **N6** Given quiz đã ẩn, when học viên mở lượt mới bằng đường link, then bị từ chối. Người sửa được khoá vẫn xem thử; lượt đang làm dở vẫn tiếp tục; quiz trong video không bị ảnh hưởng.
+- [ ] **N7** Given giảng viên để trống "Thời gian làm bài" và mọi câu đã chọn từ một quiz có đặt giờ, then form hiện số phút theo quiz (giờ quiz chia cho mọi câu của quiz, kể cả tự luận, nhân số câu mỗi người làm, kẹp 0,25–15 phút) và gửi đúng số giây đó. Given câu trộn nhiều nguồn hoặc quiz không đặt giờ, then 30 giây mỗi câu. Given giảng viên gõ số phút, then dùng đúng số đó. Ô nhập bằng phút, số lẻ được.
+- [ ] **N8** Bố cục form mở phiên: nút "+ Gõ câu hỏi nhanh" nằm cạnh ô nguồn, luôn có khi chưa đủ 20 câu; "Cài đặt" gấp sẵn kèm dòng tóm tắt giá trị đang dùng và tự mở khi có ô sai (con trỏ về ô đó); thanh cố định ở đáy trang nói còn thiếu gì hoặc "Sẵn sàng"; lưu ý (quiz chưa ẩn, giờ không trùng buổi) có khung nền riêng.
 
 ## 7. Để người dựng quyết
 

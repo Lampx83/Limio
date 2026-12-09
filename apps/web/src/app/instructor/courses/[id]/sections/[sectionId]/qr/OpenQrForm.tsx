@@ -2,36 +2,35 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { QrPreparation } from "@feedbackme/core-lms";
 import { formatDateTime, formatTime } from "@/lib/datetime";
 import { QR_ERROR_TEXT, qrRequest } from "@/lib/qrAttendance";
+import { DURATION_SEC_RANGE, defaultDurationSec, formatMinutes } from "./qrDuration";
 
 // Giới hạn bằng với máy chủ (core-lms/courses/qrAttendance), nơi kiểm thật.
 const MAX_QUESTIONS = 20;
 const MAX_OPTIONS = 6;
-const DEFAULT_ADHOC_MIN = 150;
-const ADHOC_RANGE = { min: 15, max: 480 };
-const DURATION_RANGE = { min: 15, max: 900 };
+// Ô thời gian làm bài tính bằng phút (số lẻ được), máy chủ nhận giây.
+const DURATION_MIN_RANGE = { min: DURATION_SEC_RANGE.min / 60, max: DURATION_SEC_RANGE.max / 60 };
 const INTAKE_RANGE = { min: 1, max: 30 };
 
-type NumberName = "adhocDurationMin" | "perStudent" | "durationSec" | "intakeMin" | "minCorrect";
+type NumberName = "perStudent" | "durationMin" | "intakeMin" | "minCorrect";
 const NUMBER_LABELS: Record<NumberName, string> = {
-  adhocDurationMin: "Độ dài buổi (phút)",
   perStudent: "Mỗi sinh viên làm (số câu)",
-  durationSec: "Thời gian làm bài (giây)",
+  durationMin: "Thời gian làm bài (phút)",
   intakeMin: "Thời gian nhận người vào (phút)",
   minCorrect: "Số câu đúng tối thiểu",
 };
-type NumberCheck = { name: NumberName; value: string; min: number; max: number };
+type NumberCheck = { name: NumberName; value: string; min: number; max: number; decimal?: boolean };
 
-/** Ô trống là "dùng mặc định"; có gõ thì phải là số nguyên trong khoảng. */
-function outOfRange({ value, min, max }: NumberCheck): boolean {
+/** Ô trống là "dùng mặc định"; có gõ thì phải là số (nguyên, trừ ô `decimal`) trong khoảng. */
+function outOfRange({ value, min, max, decimal }: NumberCheck): boolean {
   if (value === "") return false;
   const n = Number(value);
-  return !Number.isInteger(n) || n < min || n > max;
+  return !Number.isFinite(n) || (!decimal && !Number.isInteger(n)) || n < min || n > max;
 }
-const defaultDuration = (perStudent: number) => Math.min(900, Math.max(15, 30 * perStudent));
+const vi = (n: number) => String(n).replace(".", ",");
 
 type ListedQuestion = { id: string; type: string; prompt: string };
 /** Câu đã tick; `quizId` có khi câu lấy từ quiz bài học, trống là từ ngân hàng. */
@@ -40,6 +39,19 @@ type QuickDraft = { key: number; kind: "single" | "multi"; prompt: string; optio
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const meetingName = (m: { seq: number | null; adhoc: boolean }) => (m.seq ? `Buổi ${m.seq}` : m.adhoc ? "Buổi điểm danh" : "Buổi học");
+
+/** Lưu ý có khung nền (`.banner-warning` của hệ thống chỉ là chữ đỏ, dễ nhầm với lỗi). */
+function Notice({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      role="note"
+      data-notice="warning"
+      className="space-y-1 rounded-lg border border-warning-200 bg-warning-50 p-3 text-sm text-warning-800 dark:border-warning-700/40 dark:bg-warning-900/20 dark:text-warning-200"
+    >
+      {children}
+    </div>
+  );
+}
 
 const filled = (q: QuickDraft) => q.options.filter((o) => o.label.trim());
 
@@ -58,29 +70,60 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
   const [meetingId, setMeetingId] = useState(
     meetings.find((m) => m.id === initialMeetingId)?.id ?? (meetings.length === 1 ? meetings[0]!.id : ""),
   );
-  const [adhocMin, setAdhocMin] = useState(String(DEFAULT_ADHOC_MIN));
-  const [source, setSource] = useState("");
+    const [source, setSource] = useState("");
   const [search, setSearch] = useState("");
   const [listed, setListed] = useState<ListedQuestion[]>([]);
   const [skipped, setSkipped] = useState(0);
   const [picked, setPicked] = useState<Picked[]>([]);
   const [quick, setQuick] = useState<QuickDraft[]>([]);
   const [perStudent, setPerStudent] = useState("");
-  const [durationSec, setDurationSec] = useState("");
+  const [durationMin, setDurationMin] = useState("");
   const [intakeMin, setIntakeMin] = useState("5");
   const [minCorrect, setMinCorrect] = useState("0");
   const [requireRescan, setRequireRescan] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [badField, setBadField] = useState<NumberName | null>(null);
   const [busy, setBusy] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [focusTick, setFocusTick] = useState(0);
+  // Ô sai nằm trong Cài đặt (gấp sẵn): mở ra rồi mới đưa con trỏ tới được.
+  useEffect(() => {
+    if (focusTick && badField) document.getElementsByName(badField)[0]?.focus();
+  }, [focusTick]); // eslint-disable-line react-hooks/exhaustive-deps
   const nextKey = useRef(1);
   const latestLoad = useRef(0);
 
   const total = picked.length + quick.length;
   const per = Number(perStudent) || total;
+  // Mọi câu từ cùng một quiz thì thời gian mặc định lấy theo giờ của quiz đó.
+  const onlyQuiz = quick.length === 0 && picked.length > 0 && picked.every((p) => p.quizId && p.quizId === picked[0]!.quizId) ? prep.quizzes.find((z) => z.id === picked[0]!.quizId) : undefined;
+  const defaultTime = defaultDurationSec(per || 1, onlyQuiz ?? null);
+  const typedMin = Number(durationMin);
+  const effectiveSec = durationMin && Number.isFinite(typedMin) ? Math.round(typedMin * 60) : defaultTime.sec;
+  const settingsSummary = [
+    total ? `${per} câu mỗi người` : "chưa chọn câu",
+    `làm bài ${formatMinutes(effectiveSec)} phút`,
+    `nhận người vào ${Number(intakeMin) || 5} phút`,
+    ...(Number(minCorrect) > 0 ? [`đúng tối thiểu ${minCorrect} câu`] : []),
+    ...(requireRescan ? ["quét lại mã khi nộp"] : []),
+  ].join(" · ");
+  const missing =
+    total === 0
+      ? "Chọn hoặc gõ ít nhất 1 câu hỏi."
+      : total > MAX_QUESTIONS
+        ? `Tối đa ${MAX_QUESTIONS} câu, đang chọn ${total}.`
+        : choice.kind === "meetings" && !meetingId
+          ? "Chọn buổi học ở trên."
+          : null;
 
   const [sourceKind, sourceId = ""] = source.split(":");
   const quizId = sourceKind === "quiz" ? sourceId : undefined;
+  const selectedLabel = (() => {
+    const z = prep.quizzes.find((x) => `quiz:${x.id}` === source);
+    if (z) return `${z.lessonTitle} · ${z.title} (${z.questionCount})`;
+    const b = prep.banks.find((x) => `bank:${x.id}` === source);
+    return b ? `${b.name} (${b.questionCount})` : "";
+  })();
   const needle = search.trim().toLowerCase();
   // Ngân hàng lọc ở máy chủ; câu quiz đã tải đủ nên lọc ngay trên máy.
   const shown = quizId ? listed.filter((q) => plain(q.prompt).toLowerCase().includes(needle)) : listed;
@@ -145,29 +188,30 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
     const problem = quick.map(quickProblem).find(Boolean);
     if (problem) return setError(problem);
     const checks: NumberCheck[] = [
-      ...(choice.kind === "adhoc" ? [{ name: "adhocDurationMin" as const, value: adhocMin, ...ADHOC_RANGE }] : []),
       { name: "perStudent", value: perStudent, min: 1, max: total },
-      { name: "durationSec", value: durationSec, ...DURATION_RANGE },
+      { name: "durationMin", value: durationMin, decimal: true, ...DURATION_MIN_RANGE },
       { name: "intakeMin", value: intakeMin, ...INTAKE_RANGE },
       { name: "minCorrect", value: minCorrect, min: 0, max: per },
     ];
     const bad = checks.find(outOfRange);
     setBadField(bad?.name ?? null);
     if (bad) {
-      document.getElementsByName(bad.name)[0]?.focus();
-      return setError(`“${NUMBER_LABELS[bad.name]}” phải là số nguyên từ ${bad.min} đến ${bad.max}.`);
+      setSettingsOpen(true);
+      setFocusTick((t) => t + 1);
+      return setError(`“${NUMBER_LABELS[bad.name]}” phải là số${bad.decimal ? "" : " nguyên"} từ ${vi(bad.min)} đến ${vi(bad.max)}.`);
     }
     setBusy(true);
     setError(null);
     const r = await qrRequest<{ sessionId: string }>("/api/qr-attendance/sessions", "POST", {
       sectionId: section.id,
-      ...(choice.kind === "meetings" ? { meetingId } : { adhocDurationMin: Number(adhocMin) || DEFAULT_ADHOC_MIN }),
+      ...(choice.kind === "meetings" ? { meetingId } : {}),
       bankQuestionIds: picked.filter((p) => !p.quizId).map((p) => p.id),
       ...(picked.some((p) => p.quizId) ? { quizQuestionIds: picked.filter((p) => p.quizId).map((p) => p.id) } : {}),
       quickQuestions: quick.map((q) => ({ kind: q.kind, prompt: q.prompt.trim(), options: filled(q).map((o) => ({ label: o.label.trim(), isCorrect: o.isCorrect })) })),
       settings: {
         ...(perStudent ? { perStudent: Number(perStudent) } : {}),
-        ...(durationSec ? { durationSec: Number(durationSec) } : {}),
+        // Để trống mà theo quiz thì gửi luôn số giây đã hiện ở ô, để máy chủ khỏi tính lại bằng 30 giây mỗi câu.
+        ...(durationMin ? { durationSec: Math.round(Number(durationMin) * 60) } : defaultTime.fromQuiz ? { durationSec: defaultTime.sec } : {}),
         intakeMin: Number(intakeMin) || 5,
         minCorrect: Number(minCorrect) || 0,
         requireRescan,
@@ -193,26 +237,16 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
         ) : (
           <>
             {choice.scheduled ? (
-              <div className="banner-warning flex-col text-sm">
+              <Notice>
                 <p>Giờ này không trùng buổi nào trong lịch của lớp. Mở điểm danh sẽ tạo một “Buổi điểm danh” riêng bắt đầu lúc này, không tính vào số buổi của lịch.</p>
                 <Link href={`/instructor/courses/${section.courseId}/sections/${section.id}?tab=lich-day`} className="font-semibold underline">
                   Mở lịch dạy của lớp
                 </Link>
-              </div>
+              </Notice>
             ) : (
               <p className="text-sm">Chưa có buổi nào đang diễn ra: mở điểm danh sẽ tạo một buổi bắt đầu lúc này.</p>
             )}
-            {initialMeetingId && <p className="banner-warning text-sm">Buổi thầy/cô vừa chọn không diễn ra lúc này, nên kết quả không ghi vào buổi đó.</p>}
-            <NumberField
-              name="adhocDurationMin"
-              hint={`Từ ${ADHOC_RANGE.min} đến ${ADHOC_RANGE.max} phút.`}
-              value={adhocMin}
-              placeholder={String(DEFAULT_ADHOC_MIN)}
-              {...ADHOC_RANGE}
-              narrow
-              invalid={badField === "adhocDurationMin"}
-              onChange={editNumber("adhocDurationMin", setAdhocMin)}
-            />
+            {initialMeetingId && <Notice>Buổi thầy/cô vừa chọn không diễn ra lúc này, nên kết quả không ghi vào buổi đó.</Notice>}
           </>
         )}
       </section>
@@ -222,11 +256,17 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
         <p className="text-meta">
           Đã chọn {total} câu (tối đa {MAX_QUESTIONS}). Chỉ dùng câu chấm tự động được.
         </p>
-        {(prep.quizzes.length > 0 || prep.banks.length > 0) && (
-          <div className="grid gap-2 sm:grid-cols-2">
-            <label className="block text-sm">
+        <div className="flex flex-wrap items-end gap-2">
+          {(prep.quizzes.length > 0 || prep.banks.length > 0) && (
+            <label className="block min-w-0 flex-1 basis-64 text-sm">
               Nguồn câu hỏi
-              <select name="source" className="input mt-1 w-full" value={source} onChange={(e) => changeSource(e.target.value)}>
+              <select
+                name="source"
+                title={source ? selectedLabel : undefined}
+                className="input mt-1 w-full"
+                value={source}
+                onChange={(e) => changeSource(e.target.value)}
+              >
                 <option value="">Chọn nguồn…</option>
                 {prep.quizzes.length > 0 && (
                   <optgroup label="Quiz trong bài học">
@@ -248,26 +288,31 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
                 )}
               </select>
             </label>
-            {source && (
-              <label className="block text-sm">
-                Tìm trong nội dung câu
-                <input
-                  name="search"
-                  className="input mt-1 w-full"
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    if (!quizId) void loadSource(source, e.target.value);
-                  }}
-                />
-              </label>
-            )}
-          </div>
+          )}
+          {total < MAX_QUESTIONS && (
+            <button type="button" className="btn-secondary" onClick={addQuick}>
+              + Gõ câu hỏi nhanh
+            </button>
+          )}
+        </div>
+        {source && (
+          <label className="block text-sm">
+            Tìm trong nội dung câu
+            <input
+              name="search"
+              className="input mt-1 w-full"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                if (!quizId) void loadSource(source, e.target.value);
+              }}
+            />
+          </label>
         )}
         {exposed.length > 0 && (
-          <p className="banner-warning text-sm">
+          <Notice>
             Quiz {exposed.map((z) => `“${z.title}”`).join(", ")} chưa ẩn: sinh viên có thể làm trước và xem đáp án. Muốn tránh, ẩn quiz trong bài học.
-          </p>
+          </Notice>
         )}
         {quizId && skipped > 0 && <p className="text-faint text-sm">Bỏ qua {skipped} câu không dùng được (tự luận, trả lời ngắn, câu nghe…).</p>}
         {shown.length > 0 && (
@@ -351,70 +396,87 @@ export default function OpenQrForm({ prep, initialMeetingId }: { prep: QrPrepara
             )}
           </fieldset>
         ))}
-        {total < MAX_QUESTIONS && (
-          <button type="button" className="btn-secondary" onClick={addQuick}>
-            + Gõ câu hỏi nhanh
-          </button>
-        )}
       </section>
 
-      <section className="card grid gap-3 p-4 sm:grid-cols-2">
-        <h2 className="text-h4 sm:col-span-2">Cài đặt</h2>
-        <NumberField
-          name="perStudent"
-          hint={total ? `Tối đa ${total} (số câu đã chọn). Để trống: làm tất cả.` : "Để trống: làm tất cả câu đã chọn."}
-          value={perStudent}
-          placeholder={total ? String(total) : "tất cả"}
-          min={1}
-          max={total || 1}
-          invalid={badField === "perStudent"}
-          onChange={editNumber("perStudent", setPerStudent)}
-        />
-        <NumberField
-          name="durationSec"
-          hint={`Từ ${DURATION_RANGE.min} đến ${DURATION_RANGE.max} giây. Để trống: 30 giây mỗi câu.`}
-          value={durationSec}
-          placeholder={String(defaultDuration(per || 1))}
-          {...DURATION_RANGE}
-          invalid={badField === "durationSec"}
-          onChange={editNumber("durationSec", setDurationSec)}
-        />
-        <NumberField
-          name="intakeMin"
-          hint={`Từ ${INTAKE_RANGE.min} đến ${INTAKE_RANGE.max} phút.`}
-          value={intakeMin}
-          placeholder="5"
-          {...INTAKE_RANGE}
-          invalid={badField === "intakeMin"}
-          onChange={editNumber("intakeMin", setIntakeMin)}
-        />
-        <NumberField
-          name="minCorrect"
-          hint="0: nộp kịp giờ là có mặt. Tối đa bằng số câu mỗi người làm."
-          value={minCorrect}
-          placeholder="0"
-          min={0}
-          max={per}
-          invalid={badField === "minCorrect"}
-          onChange={editNumber("minCorrect", setMinCorrect)}
-        />
-        <label className="flex items-start gap-2 text-sm sm:col-span-2">
-          <input type="checkbox" name="requireRescan" className="mt-1" checked={requireRescan} onChange={(e) => setRequireRescan(e.target.checked)} />
-          <span>
-            <span className="font-medium">Quét lại mã khi nộp</span>
-            <span className="block text-faint">Sinh viên phải quét mã đang chiếu thêm một lần mới nộp được.</span>
-          </span>
-        </label>
-      </section>
+      <details
+        className="card group p-4"
+        open={settingsOpen}
+        onToggle={(e) => setSettingsOpen((e.currentTarget as HTMLDetailsElement).open)}
+      >
+        <summary className="cursor-pointer list-none">
+          <span className="text-h4">Cài đặt</span>
+          <span className="ml-2 text-sm text-brand-700 group-open:hidden dark:text-brand-300">Mặc định, bấm để đổi</span>
+          <span className="mt-1 block text-meta">{settingsSummary}</span>
+        </summary>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <NumberField
+            name="perStudent"
+            hint={total ? `Tối đa ${total} (số câu đã chọn). Để trống: làm tất cả.` : "Để trống: làm tất cả câu đã chọn."}
+            value={perStudent}
+            placeholder={total ? String(total) : "tất cả"}
+            min={1}
+            max={total || 1}
+            invalid={badField === "perStudent"}
+            onChange={editNumber("perStudent", setPerStudent)}
+          />
+          <NumberField
+            name="durationMin"
+            hint={`Từ ${vi(DURATION_MIN_RANGE.min)} đến ${vi(DURATION_MIN_RANGE.max)} phút (0,5 phút là 30 giây). Để trống: ${formatMinutes(defaultTime.sec)} phút, ${
+              onlyQuiz && defaultTime.fromQuiz ? `theo quiz “${onlyQuiz.title}” (${formatMinutes(onlyQuiz.secPerQuestion!)} phút mỗi câu)` : "tính 30 giây mỗi câu"
+            }.`}
+            value={durationMin}
+            placeholder={formatMinutes(defaultTime.sec)}
+            {...DURATION_MIN_RANGE}
+            step="any"
+            invalid={badField === "durationMin"}
+            onChange={editNumber("durationMin", setDurationMin)}
+          />
+          <NumberField
+            name="intakeMin"
+            hint={`Từ ${INTAKE_RANGE.min} đến ${INTAKE_RANGE.max} phút.`}
+            value={intakeMin}
+            placeholder="5"
+            {...INTAKE_RANGE}
+            invalid={badField === "intakeMin"}
+            onChange={editNumber("intakeMin", setIntakeMin)}
+          />
+          <NumberField
+            name="minCorrect"
+            hint="0: nộp kịp giờ là có mặt. Tối đa bằng số câu mỗi người làm."
+            value={minCorrect}
+            placeholder="0"
+            min={0}
+            max={per}
+            invalid={badField === "minCorrect"}
+            onChange={editNumber("minCorrect", setMinCorrect)}
+          />
+          <label className="flex items-start gap-2 text-sm sm:col-span-2">
+            <input type="checkbox" name="requireRescan" className="mt-1" checked={requireRescan} onChange={(e) => setRequireRescan(e.target.checked)} />
+            <span>
+              <span className="font-medium">Quét lại mã khi nộp</span>
+              <span className="block text-faint">Sinh viên phải quét mã đang chiếu thêm một lần mới nộp được.</span>
+            </span>
+          </label>
+        </div>
+      </details>
 
       {error && (
         <p role="alert" className="banner-danger">
           {error}
         </p>
       )}
-      <button type="button" className="btn-primary" disabled={busy || total === 0 || total > MAX_QUESTIONS || (choice.kind === "meetings" && !meetingId)} onClick={open}>
-        Mở điểm danh
-      </button>
+      <div
+        data-open-bar
+        // chừa chỗ cho nút nổi: menu giảng viên (trái, dưới lg) và "Hỏi Lily" (phải)
+        className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 border-t border-token bg-[rgb(var(--surface))] py-3 pl-14 pr-40 lg:pl-1 xl:pr-1"
+      >
+        <p className={`min-w-0 flex-1 text-sm ${missing ? "text-faint" : ""}`}>
+          {missing ?? `Sẵn sàng: ${total} câu${per !== total ? `, mỗi người làm ${per}` : ""}, làm bài ${formatMinutes(effectiveSec)} phút.`}
+        </p>
+        <button type="button" className="btn-primary" disabled={busy || missing !== null} onClick={open}>
+          Mở điểm danh
+        </button>
+      </div>
     </div>
   );
 }
@@ -426,6 +488,7 @@ function NumberField({
   placeholder,
   min,
   max,
+  step,
   narrow,
   invalid,
   onChange,
@@ -436,6 +499,7 @@ function NumberField({
   placeholder: string;
   min: number;
   max: number;
+  step?: string;
   narrow?: boolean;
   invalid: boolean;
   onChange: (v: string) => void;
@@ -452,6 +516,7 @@ function NumberField({
         placeholder={placeholder}
         min={min}
         max={max}
+        step={step}
         onChange={(e) => onChange(e.target.value)}
       />
       <span className={`mt-1 block ${invalid ? "text-danger-600" : "text-faint"}`}>{hint}</span>

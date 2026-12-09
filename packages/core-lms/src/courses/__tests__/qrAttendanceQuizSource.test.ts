@@ -114,13 +114,14 @@ describe("quiz trong bài học làm nguồn câu hỏi", () => {
     const b = await quizIn(f, l2, "Điểm danh 2", true);
     const a = await quizIn(f, l1, "Điểm danh 1");
     await createQuestion(f.owner, a.quizId, { type: "essay", prompt: "Luận" });
+    await prisma.quiz.update({ where: { id: a.quizId }, data: { timeLimitSec: 600 } });
     await quizIn(f, undefined, "Quiz rời");
     await createCuepointQuiz(f.owner, l1, { atSec: 5, question: { ...MCQ, skillIds: [] } });
 
     const prep = await prepareQrSession(f.owner, f.sectionId, prisma, T0);
     expect(prep.quizzes).toEqual([
-      { id: a.quizId, title: "Điểm danh 1", lessonTitle: "Bài 1", hidden: false, questionCount: 1 },
-      { id: b.quizId, title: "Điểm danh 2", lessonTitle: "Bài 2", hidden: true, questionCount: 1 },
+      { id: a.quizId, title: "Điểm danh 1", lessonTitle: "Bài 1", hidden: false, questionCount: 1, secPerQuestion: 300 },
+      { id: b.quizId, title: "Điểm danh 2", lessonTitle: "Bài 2", hidden: true, questionCount: 1, secPerQuestion: null },
     ]);
     expect(await listQrQuizQuestions(f.owner, f.sectionId, a.quizId, prisma)).toEqual({
       questions: [{ id: a.questionId, type: "mcq", prompt: "Thủ đô?" }],
