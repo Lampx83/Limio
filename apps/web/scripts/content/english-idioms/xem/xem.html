@@ -165,7 +165,7 @@ function filmCard(I){
   const by=k=>I.comps.find(c=>c.k===k);
   const pic=by('picture'),fm=by('film');
   const cols=`<figure>${fm.v?`<video controls preload="none" playsinline src="${esc(fm.v)}"${fm.poster?` poster="${esc(fm.poster)}"`:''}>${fm.vtt?`<track kind="captions" src="${esc(fm.vtt)}" srclang="en" label="English">`:''}</video>`:`<div class="ph${gap(fm)?' gap':''}" title="${esc(fm.note)}">${gap(fm)?'':esc(fm.note)}</div>`}<figcaption>${no(fm)}<b>Phim ráp trên bài web</b>${mark(fm)}</figcaption></figure>`
-    +`<figure>${pic.v?`<a href="${esc(pic.v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(pic.v)}" alt=""></a>`:`<div class="ph${gap(pic)?' gap':''}" title="${esc(pic.note)}">${gap(pic)?'':esc(pic.note)}</div>`}<figcaption>${no(pic)}<b>Tranh trên bài web</b>${mark(pic)}</figcaption></figure>`;
+    +`<figure>${pic.v?`<a href="${esc(pic.v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(pic.v)}" alt=""></a>`:`<div class="ph${gap(pic)?' gap':''}" title="${esc(pic.note)}">${gap(pic)?'':esc(pic.note)}</div>`}<figcaption>${no(pic)}<b>Tranh mực (web, sách lật, quét AR)</b>${mark(pic)}</figcaption></figure>`;
   return `<div class="card c-idiom wide"><div class="ch"><b>Phim và tranh người đọc thấy</b><span class="badge s-idiom">Riêng thành ngữ này</span></div><div class="film" style="grid-template-columns:repeat(auto-fit,minmax(11.5rem,16rem))">${cols}</div></div>`;
 }
 function prodCard(I){
