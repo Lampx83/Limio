@@ -2,22 +2,9 @@
   "lang": "vi",
   "replace": {
     "English Idioms Flipbook": "Sách lật HSK",
-    "Drag a page corner, click, or use the arrow keys": "Kéo góc trang, bấm vào trang hoặc dùng phím mũi tên",
-    "Read this page in large text": "Đọc trang này bằng chữ lớn",
-    "Large text": "Chữ lớn",
-    "All pages": "Mọi trang",
-    ">Pages<": ">Trang<",
-    "Page sound": "Âm thanh",
-    ">Sound<": ">Âm<",
-    "Magnify": "Phóng to",
-    "Full screen": "Toàn màn hình",
-    "Previous page": "Trang trước",
-    "Next page": "Trang sau",
-    "Go to page": "Đi tới trang",
-    "Fit page": "Vừa trang",
-    "return \"Cover\"": "return \"Bìa\"",
-    "`Pages ${left}–${right} of ${total}`": "`Trang ${left}–${right} / ${total}`",
-    "`Page ${left ?? right} of ${total}`": "`Trang ${left ?? right} / ${total}`",
-    "id=\"quiz-open\"": "id=\"quiz-open\" hidden style=\"display:none\""
+    "data-base=\"en\"": "data-base=\"vi\"",
+    "id=\"quiz-open\"": "id=\"quiz-open\" hidden style=\"display:none\"",
+    "\"Hear it\"": "\"Nghe\"",
+    "`Open ${spot.link}`": "`Mở ${spot.link}`"
   }
 }

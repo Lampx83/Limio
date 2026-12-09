@@ -115,3 +115,83 @@ h3.sec b { font: 700 13pt var(--han); color: var(--red); margin-right: 1.5mm; }
 
 /* một chỗ, hai bản: in là chữ; đọc online (render.py thêm lớp .online) ô bài tập là nút bấm */
 .online .webtile em { display: none; }
+
+
+/* nút Nghe: bản in vẫn chừa chỗ (trang không xê dịch) nhưng ẩn; bản đọc trên màn hình bấm được */
+.hear { display: inline-flex; vertical-align: -0.12em; margin-left: 1.6mm; width: 1.15em; height: 1.15em; color: var(--red); visibility: hidden; }
+.hear svg { width: 100%; height: 100%; fill: currentColor; }
+.online .hear { visibility: visible; }
+.turn .zh .hear { font-size: 12pt; }
+.word .head .hear { font-size: 11.5pt; align-self: center; }
+.word .zh2 .hear { font-size: 10pt; }
+
+/* mã QR (khuôn của sách Idioms): bản in là mã, bản đọc trên màn hình là nút «Mở» */
+.qr { display: flex; align-items: center; gap: 4mm; }
+.qr-code { flex: none; width: 22mm; height: 22mm; background: #fff; border: 0.25mm solid var(--gold); outline: 0.18mm solid var(--gold); outline-offset: 0.8mm; overflow: hidden; }
+.qr-code > svg { display: block; width: 100%; height: 100%; }
+.qr-play { display: none; }
+.online .qr-code { display: flex; flex-direction: column; align-items: center; gap: 2mm; height: auto; overflow: visible; background: none; border: 0; outline: 0; }
+.online .qr-code > svg { width: 100%; height: auto; aspect-ratio: 1; background: #fff; border: 0.25mm solid var(--gold); outline: 0.18mm solid var(--gold); outline-offset: 0.8mm; }
+.online .qr-play { display: flex; align-items: center; gap: 1.4mm; padding: 0.9mm 4.2mm 1.1mm 3.4mm; border: 0.25mm solid var(--gold); border-radius: 10mm; background: #fffdf6; color: var(--red); font: italic 400 9.6pt/1.1 var(--text); white-space: nowrap; }
+.online .qr-play b { font-weight: 400; }
+.online .qr-play svg { width: 2.8mm; height: 2.8mm; fill: var(--gold); }
+.online .qr-url { display: none; }
+.qr-text { display: flex; flex-direction: column; gap: 0.4mm; font: 400 8.6pt/1.35 var(--text); }
+.qr-text strong { font: 700 10.5pt var(--text); color: var(--red); }
+.qr-text .qr-url { font: 600 8pt var(--text); color: var(--deep); }
+.unit.web { background: var(--wash); border: 0.3mm solid var(--gold); border-radius: 2mm; padding: 3mm 4mm; }
+.qr.tall { flex-direction: column; text-align: center; gap: 4mm; }
+.qr.tall .qr-code { width: 38mm; height: 38mm; }
+.online .qr.tall .qr-code { width: 38mm; height: auto; }
+
+/* trang «Ôn sau 1 ngày» */
+.review .how, .unit.sec .how, .unit.mine .how { font: italic 400 8.8pt var(--text); color: var(--soft); margin-bottom: 1.4mm; }
+.review .days { display: flex; flex-wrap: wrap; gap: 1mm 4mm; font: 500 9pt var(--text); color: var(--deep); }
+.review .days u { display: inline-block; width: 3.2mm; height: 3.2mm; border: 0.3mm solid var(--gold); border-radius: 0.6mm; vertical-align: -0.5mm; text-decoration: none; }
+.rrow { display: grid; grid-template-columns: 28mm 34mm 1fr; align-items: end; gap: 0 3mm; margin-bottom: 0; }
+.rrow .t { font: 700 14pt var(--han); color: var(--red); line-height: 8.45mm; }
+.rrow .r { font: 500 10pt var(--text); color: var(--deep); line-height: 8.45mm; }
+.ruled { display: block; }
+.ruled > i { display: block; height: 8.45mm; border-bottom: 0.25mm solid var(--rule); }
+.mine { margin-top: 4mm; }
+
+/* chỉ mục từ */
+.ix { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 0; padding: 0.9mm 0; border-bottom: 0.2mm solid var(--rule); font-size: 9.6pt; }
+.ix .t { font: 700 11.5pt var(--han); color: var(--red); min-width: 20mm; }
+.ix .r { font: 400 9.6pt var(--text); color: var(--deep); }
+.ix i { flex: 1; }
+.ix .p { font: 600 10pt var(--han); color: var(--deep); }
+
+/* cách dùng sách, trang kết */
+.guide h2, .closing h2 { font: 700 20pt var(--text); color: var(--red); text-align: center; margin-bottom: 5mm; }
+.guide .how-list { list-style: none; padding: 0; display: grid; gap: 3.2mm; }
+.guide .how-list li { display: grid; grid-template-columns: 17mm 1fr; gap: 3mm; align-items: start; font-size: 10pt; line-height: 1.55; }
+.guide .how-list .mark { font: 700 15pt var(--han); color: var(--red); text-align: center; line-height: 1.2; }
+.guide .how-list .mark svg { width: 6.4mm; height: 6.4mm; fill: var(--red); }
+.guide .how-list b { color: var(--deep); }
+.guide .scan-row { margin-top: 7mm; padding-top: 5mm; border-top: 0.25mm solid var(--gold); }
+.closing .body { left: 30mm; right: 30mm; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5mm; text-align: center; overflow: visible; }
+.closing .lead { font: 400 11pt/1.6 var(--text); max-width: 110mm; }
+.closing .fine { margin-top: 2mm; }
+.backcover { background: var(--red); color: #fff7e6; }
+.backcover::before { content: ""; position: absolute; inset: 7mm; border: 0.35mm solid #e2b95a; }
+.backcover .back-in { position: absolute; inset: 20mm 22mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4mm; }
+.backcover .zh { font: 600 40pt var(--han); letter-spacing: 0.2em; color: #f0cf84; }
+.backcover .line { font: 500 11pt/1.6 var(--text); max-width: 100mm; }
+.backcover .pub { font: 500 9pt var(--text); letter-spacing: 0.2em; color: #f0cf84; margin-top: 8mm; }
+
+/* bìa: vải đỏ có dệt nhẹ, nhãn giấy kem */
+.cover { background-color: var(--red); background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.045) 0 0.4mm, transparent 0.4mm 0.9mm), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 0.4mm, transparent 0.4mm 0.9mm); }
+.cover .label { background: #fbf3df; color: var(--deep); border: 0.35mm solid #e2b95a; outline: 0.25mm solid var(--red); outline-offset: -1.6mm; padding: 5mm 12mm 6mm; margin-top: 4mm; text-align: center; box-shadow: 0 0.8mm 2.4mm rgba(0, 0, 0, 0.3); }
+.cover .label h1 { font: 700 46pt var(--text); letter-spacing: 0.04em; line-height: 1; color: var(--red); }
+.cover .label .sub { font: 500 12pt var(--text); max-width: 100mm; margin: 2.4mm auto 0; color: var(--ink); }
+
+/* phim của bài: ảnh chờ có nút phát; bản đọc trên màn hình bấm để xem ngay trong sách */
+.unit.film { margin-bottom: 3mm; }
+.unit.film figure { margin: 0; }
+.unit.film .poster { position: relative; }
+.unit.film img { display: block; width: 100%; max-height: 70mm; object-fit: cover; border-radius: 1.4mm; box-shadow: 0 0.4mm 1.6mm rgba(60, 40, 20, 0.25); }
+.unit.film .play { position: absolute; left: 50%; top: 50%; width: 15mm; height: 15mm; margin: -7.5mm 0 0 -7.5mm; border-radius: 50%; background: rgba(168, 50, 30, 0.88); border: 0.5mm solid #fbf0d2; }
+.unit.film .play::after { content: ""; position: absolute; left: 5.6mm; top: 4mm; border-left: 5mm solid #fbf0d2; border-top: 3.5mm solid transparent; border-bottom: 3.5mm solid transparent; }
+.unit.film figcaption { font: 400 8.6pt/1.45 var(--text); color: var(--soft); text-align: left; margin-top: 1.2mm; }
+.unit.film figcaption b { color: var(--deep); font-weight: 700; }

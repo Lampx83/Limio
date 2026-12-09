@@ -59,9 +59,9 @@ describe("đường ngắn in trong sách (mã QR)", () => {
     expect(bookLinkTarget("constructor")).toBeNull();
   });
 
-  it("mọi mã đã in đều có đích trong khoá English Idioms", () => {
+  it("mọi mã đã in đều có đích trong khoá của sách (English Idioms hoặc HSK)", () => {
     expect(BOOK_CODES.length).toBeGreaterThanOrEqual(8);
-    for (const code of BOOK_CODES) expect(bookLinkTarget(code)).toMatch(/english-idioms/);
+    for (const code of BOOK_CODES) expect(bookLinkTarget(code)).toMatch(code.startsWith("hk") ? /hsk-1-goc/ : /english-idioms/);
   });
 
   it("chuyển hướng tạm thời bằng đường tương đối (sau proxy, host nội bộ không lộ ra)", async () => {
@@ -83,6 +83,13 @@ describe("đường ngắn in trong sách (mã QR)", () => {
       expect(location.startsWith("/signin?callbackUrl=")).toBe(true);
       expect(new URL(location, "http://x").searchParams.get("callbackUrl")).toBe(target);
     }
+  });
+
+  it("sách lật HSK 1 Quyển 1: mã cả khoá và mã từng bài dẫn tới đúng bài của khoá hsk-1-goc", () => {
+    expect(bookLinkTarget("hk1")).toBe("/learn/hsk-1-goc");
+    expect(bookLinkTarget("hk1q1l0")).toBe("/learn/hsk-1-goc/lessons/0c986271-0b21-4989-9aae-5cc9d64a8942");
+    expect(bookLinkTarget("hk1q1l5")).toBe("/learn/hsk-1-goc/lessons/731e81de-b962-44e7-96d0-0f2afa249ed5");
+    expect(bookLinkTarget("hk1q1l6")).toBeNull();
   });
 
   it("trang giới thiệu khoá thì ai cũng xem được, không bắt đăng nhập", async () => {
