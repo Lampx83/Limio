@@ -147,6 +147,42 @@
     }
     return picked.sort((a, b) => a.line - b.line);
   }
+  /**
+   * Nghe chép («Dictation», góp ý thầy Báu 09/12/2026): so câu học viên gõ với câu trong phim, từng chữ một.
+   * Chữ so không phân biệt hoa thường và bỏ dấu câu (it’s = It's); chữ dài từ 5 ký tự lệch đúng một ký tự (gõ sai chính tả nhẹ) tính
+   * là «typo»: được nửa điểm và hiện lại chữ đúng, vì mục tiêu là nghe ra, không phải thi chính tả. Ghép theo dãy con chung dài nhất nên
+   * thiếu hay thừa một chữ giữa câu không làm lệch cả phần sau.
+   */
+  const dictWord = (w) => String(w).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']/g, "").replace(/^'+|'+$/g, "");
+  /** "ok" nếu giống hệt; "typo" nếu cả hai từ 5 ký tự trở lên và lệch đúng một ký tự (thay, thêm hoặc bớt); còn lại "". */
+  const near = (a, b) => {
+    if (a === b) return "ok";
+    if (a.length < 5 || b.length < 5 || Math.abs(a.length - b.length) > 1) return "";
+    let i = 0;
+    while (a[i] === b[i]) i++;
+    const [x, y] = a.length === b.length ? [a.slice(i + 1), b.slice(i + 1)] : a.length > b.length ? [a.slice(i + 1), b.slice(i)] : [a.slice(i), b.slice(i + 1)];
+    return x === y ? "typo" : "";
+  };
+  function dictate(target, typed) {
+    const goal = String(target).split(/\s+/).filter((w) => dictWord(w));
+    const said = String(typed).split(/\s+/).filter((w) => dictWord(w));
+    const g = goal.map(dictWord), t = said.map(dictWord);
+    const grid = Array.from({ length: g.length + 1 }, () => new Array(t.length + 1).fill(0));
+    for (let i = g.length - 1; i >= 0; i--) for (let j = t.length - 1; j >= 0; j--) grid[i][j] = near(g[i], t[j]) ? grid[i + 1][j + 1] + 1 : Math.max(grid[i + 1][j], grid[i][j + 1]);
+    const words = goal.map((shown) => ({ shown, state: "miss", typed: "" }));
+    const used = new Set();
+    let i = 0, j = 0;
+    while (i < g.length && j < t.length) {
+      const kind = near(g[i], t[j]);
+      if (kind && grid[i][j] === grid[i + 1][j + 1] + 1) { words[i].state = kind; words[i].typed = said[j]; used.add(j); i++; j++; }
+      else if (grid[i + 1][j] >= grid[i][j + 1]) i++;
+      else j++;
+    }
+    const right = words.filter((w) => w.state === "ok").length, typos = words.filter((w) => w.state === "typo").length;
+    const extra = said.filter((_, k) => !used.has(k));
+    const accuracy = g.length ? (right + typos * 0.5) / g.length : 0;
+    return { words, extra, right, typos, total: g.length, accuracy, pass: g.length > 0 && accuracy >= 0.9 && extra.length <= 1 };
+  }
   /** Gõ đúng chữ ở ô trống: so không phân biệt hoa thường, bỏ dấu câu. */
   const gapRight = (typed, answer) => lyricWord(typed) === lyricWord(answer);
 
@@ -170,5 +206,5 @@
   /** Dòng đang hát ở giây `t` (−1 nếu đang ở đoạn nhạc không lời). */
   const lineAt = (lines, t) => lines.findIndex((l) => t >= l.start - 0.2 && t < l.end + 0.6);
 
-  globalThis.FlipCore = { lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
+  globalThis.FlipCore = { dictate, lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
 })();

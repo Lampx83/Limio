@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from assemble import main
+from assemble import main, spoken_lines
 
 FILMS = {"intro501": "Intro film", "bai501a": "make an appearance"}
 
@@ -65,3 +65,49 @@ class Edition(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+VTT = """WEBVTT
+
+00:00:02.000 --> 00:00:07.580
+Rosie, practice makes perfect, even with pancakes all over the floor!
+
+00:00:08.630 --> 00:00:11.007
+practice makes perfect
+
+00:00:16.007 --> 00:00:18.927
+Play it again and again. You'll get better.
+
+00:00:34.087 --> 00:00:37.875
+practice makes perfect: Try, try again
+"""
+
+
+class Dictation(unittest.TestCase):
+    """Tab nghe chép: chỉ câu nhân vật nói, không có thẻ tên thành ngữ và thẻ nghĩa do sách chèn."""
+
+    def test_only_spoken_sentences_with_their_times(self):
+        self.assertEqual(spoken_lines(VTT), [
+            {"start": 2.0, "end": 7.58, "text": "Rosie, practice makes perfect, even with pancakes all over the floor!"},
+            {"start": 16.01, "end": 18.93, "text": "Play it again and again. You'll get better."}])
+
+    def test_countdown_card_of_the_framed_version_is_dropped_and_minutes_are_read(self):
+        vtt = "WEBVTT\n\n00:01:02.500 --> 00:01:04.000\nGuess the meaning before you go on\n\n00:01:05.000 --> 00:01:06.000\nHello there\n\n00:01:07.000 --> 00:01:08.000\nlend a hand: to help\n"
+        self.assertEqual(spoken_lines(vtt), [{"start": 65.0, "end": 66.0, "text": "Hello there"}])
+
+    def test_without_the_meaning_card_nothing_is_guessed(self):
+        self.assertEqual(spoken_lines("WEBVTT\n\n00:00:02.000 --> 00:00:03.000\nHello there\n"), [])
+        self.assertEqual(spoken_lines("WEBVTT\n"), [])
+
+    def test_assembly_writes_the_dictation_file_only_for_lesson_films_with_captions(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            Edition().build(root, b"hai")
+            (root / "films" / "bai501a.vtt").write_text(VTT)
+            (root / "films" / "intro501.vtt").write_text(VTT)
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(root / "build", root / "films", root / "out2")
+            names = sorted(p.name for p in (root / "out2" / "videos").iterdir())
+            self.assertIn("bai501a-dictation.json", names)
+            self.assertNotIn("intro501-dictation.json", names)
+            self.assertEqual(len(json.loads((root / "out2" / "videos" / "bai501a-dictation.json").read_text())["lines"]), 2)

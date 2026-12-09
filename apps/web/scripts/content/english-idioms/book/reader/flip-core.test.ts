@@ -187,6 +187,31 @@ describe("toán lật trang của sách lật", () => {
       expect(core.gapRight("pancake", "Pancakes")).toBe(false);
     });
 
+    it("nghe chép: so từng chữ, bỏ hoa thường và dấu câu, gõ sai nhẹ được nửa điểm và hiện chữ đúng", () => {
+      const goal = "Rosie, practice makes perfect, even with pancakes all over the floor!";
+      const full = core.dictate(goal, "rosie practice makes perfect even with pancakes all over the floor");
+      expect(full).toMatchObject({ right: 11, typos: 0, total: 11, accuracy: 1, pass: true });
+      const slip = core.dictate(goal, "rosie practise makes perfect even with pancakes all over the floor");
+      expect(slip.words[1]).toMatchObject({ shown: "practice", state: "typo", typed: "practise" });
+      expect(slip.accuracy).toBeCloseTo(10.5 / 11);
+      expect(slip.pass).toBe(true);                                  // 95%
+      const gap = core.dictate(goal, "rosie practice makes perfect even with pancakes over the floor");
+      expect(gap.words.map((w: any) => w.state).join(",")).toBe("ok,ok,ok,ok,ok,ok,ok,miss,ok,ok,ok");   // thiếu «all» không làm lệch phần sau
+      expect(gap.pass).toBe(true);                                   // 10/11 = 91%: thiếu một chữ vẫn qua
+      expect(core.dictate(goal, "rosie practice makes perfect even with pancakes the floor").pass).toBe(false);   // thiếu hai chữ thì chưa
+    });
+
+    it("nghe chép: chữ thừa, gõ lung tung, bỏ trống", () => {
+      const goal = "Look at its picture again";
+      expect(core.dictate(goal, "look at its picture again please now").extra).toEqual(["please", "now"]);
+      expect(core.dictate(goal, "look at its picture again please now").pass).toBe(false);
+      expect(core.dictate(goal, "hello there").accuracy).toBe(0);
+      expect(core.dictate(goal, "").words.every((w: any) => w.state === "miss")).toBe(true);
+      expect(core.dictate("", "anything")).toMatchObject({ total: 0, pass: false });
+      expect(core.dictate("It’s fine", "its fine").words[0].state).toBe("miss");   // «its» ≠ «it's»: ngắn dưới 5 ký tự nên không châm chước
+      expect(core.dictate("It’s fine", "it's fine").pass).toBe(true);
+    });
+
     it("chấm karaoke theo dòng: nghe đủ ≥ 40% chữ trong khoảng của dòng thì tính là hát đúng", () => {
       const heard = [{ t: 1, text: "pancakes on the floor" }, { t: 11, text: "practice perfect" }, { t: 40, text: "pancakes" }];
       const score = core.singScore(lines, heard);

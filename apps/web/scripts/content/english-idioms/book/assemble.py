@@ -28,6 +28,28 @@ def edition(out):
     return digest.hexdigest()[:10]
 
 
+def spoken_lines(vtt):
+    """Các câu nhân vật NÓI trong phim, đọc từ phụ đề .vtt của phim (cho tab «Dictation», góp ý thầy Báu 09/12/2026).
+
+    Phụ đề của phim Rosie gồm câu thoại cùng hai thẻ chữ do sách chèn: thẻ tên thành ngữ («practice makes perfect») và thẻ nghĩa
+    («practice makes perfect: Try, try again», luôn là cue cuối). Biết tên thành ngữ từ thẻ nghĩa thì bỏ được cả hai thẻ; thẻ đếm ngược
+    «Guess the meaning…» của bản khung cũng bỏ. Không tìm được thẻ nghĩa thì trả rỗng chứ không đoán: tab nghe chép sẽ không hiện."""
+    cues = []
+    for block in re.split(r"\n\s*\n", vtt.strip()):
+        rows = [r for r in block.splitlines() if r.strip()]
+        timing = next((i for i, r in enumerate(rows) if "-->" in r), None)
+        if timing is None or timing + 1 >= len(rows):
+            continue
+        a, b = (sum(float(x) * 60 ** k for k, x in enumerate(reversed(t.strip().split(":")))) for t in rows[timing].split("-->")[:2])
+        cues.append((a, b, " ".join(rows[timing + 1:]).strip()))
+    gloss = re.match(r"^(.+?): .+", cues[-1][2]) if cues else None
+    if not gloss:
+        return []
+    idiom = gloss.group(1).strip().lower()
+    return [{"start": round(a, 2), "end": round(b, 2), "text": text} for a, b, text in cues[:-1]
+            if text.lower() != idiom and not text.lower().startswith("guess the meaning")]
+
+
 def main(build, films, out, ui=None):
     build, films, out = Path(build), Path(films), Path(out)
     ui = json.loads(Path(ui).read_text()) if ui else {"lang": "en", "replace": {}}
@@ -59,6 +81,10 @@ def main(build, films, out, ui=None):
         if (films / f"{f}.mp4").is_file():
             shutil.copy(films / f"{f}.mp4", out / "videos")
         shutil.copy(poster, out / "posters" / f"{f}.jpg")
+        vtt = films / f"{f}.vtt"                                    # nghe chép: câu thoại có mốc giờ; phim không có phụ đề thì không có tab
+        lines = spoken_lines(vtt.read_text()) if vtt.is_file() and re.fullmatch(r"bai\d+[a-f]", f) else []
+        if lines:
+            (out / "videos" / f"{f}-dictation.json").write_text(json.dumps({"lines": lines}, ensure_ascii=False))
 
     def data(v):
         stamped = lambda text: re.sub(r'src="(art/[^"]+)"', rf'src="\1?v={v}"', text) if v else text
