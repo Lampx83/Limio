@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { canAccessProtectedMedia, enrollInCourse } from "@feedbackme/core-lms";
+import { canAccessProtectedMedia, canGradeCourse, enrollInCourse } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import { bookFileKey, bookFileType, findBook } from "@/lib/books";
@@ -46,7 +46,11 @@ export async function GET(req: Request, { params }: { params: { slug: string; pa
   const course = await prisma.course.findUnique({ where: { slug: book.courseSlug }, select: { id: true } });
   if (!course) return missing();
   const userId = (await auth())?.user?.id ?? null;
-  if (!(await canAccessProtectedMedia(userId, [course.id]))) {
+  if (book.staffOnly) {
+    // trang nội bộ của người dạy: chưa đăng nhập thì mời đăng nhập, đã đăng nhập mà không dạy khoá thì như không có trang
+    if (!userId) return go(`/signin?callbackUrl=${encodeURIComponent(`/read/${params.slug}/${rel === "index.html" ? rel : "index.html"}`)}`);
+    if (!(await canGradeCourse(userId, course.id))) return missing();
+  } else if (!(await canAccessProtectedMedia(userId, [course.id]))) {
     if (rel !== "index.html") return new NextResponse("forbidden", { status: 403 });
     const here = `/read/${params.slug}/${rel}${new URL(req.url).search}`;
     if (!userId) return go(`/signin?callbackUrl=${encodeURIComponent(here)}`);
@@ -64,7 +68,7 @@ export async function GET(req: Request, { params }: { params: { slug: string; pa
     res = new NextResponse(new Uint8Array(body), { headers: { "content-type": type, "content-length": String(body.length) } });
   }
   // Nội dung sau đăng nhập: chỉ trình duyệt của người đó được lưu đệm; trang sách đổi bản thì thấy ngay.
-  if (res.status < 400) res.headers.set("cache-control", rel === "index.html" ? "private, no-cache" : "private, max-age=3600");
+  if (res.status < 400) res.headers.set("cache-control", rel === "index.html" || book.staffOnly ? "private, no-cache" : "private, max-age=3600");
   res.headers.set("x-robots-tag", NOINDEX);
   return res;
 }

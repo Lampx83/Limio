@@ -10,10 +10,17 @@ import type { StorageKey } from "./storage-keys";
  * dù giao diện limio.vn đang để tiếng Việt (thầy Lâm 08/12/2026: «sách anh anh thì đừng đưa tiếng Việt vào»).
  * Không đặt ⇒ theo tiếng giao diện (sách HSK cho người Việt).
  */
-type BookInfo = { courseSlug: string; feedbackLanguage?: "en" | "vi" };
+type BookInfo = {
+  courseSlug: string;
+  feedbackLanguage?: "en" | "vi";
+  /** Chỉ người dạy/chấm của khoá mở được (trang làm việc nội bộ, không phải sách cho học viên): học viên đã ghi danh cũng không thấy. */
+  staffOnly?: boolean;
+};
 
 const BOOKS: Record<string, BookInfo> = {
   "english-idioms": { courseSlug: "english-idioms", feedbackLanguage: "en" },
+  // «Mỗi thành ngữ có gì»: chọn Book, chọn thành ngữ, xem mọi thứ đã sinh, thứ dùng chung được đánh dấu (xem scripts/content/english-idioms/xem, 09/12/2026)
+  "english-idioms-xem": { courseSlug: "english-idioms", staffOnly: true },
   // HSK: một quyển mẫu cho khoá HSK 1 (Chủ đề 1), dựng bởi scripts/content/hsk-book
   "hsk-1": { courseSlug: "hsk-1-goc" },
 };
@@ -35,7 +42,7 @@ export function findBook(slug: string): BookInfo | null {
 /** Tệp trong sách: `index.html` hoặc `<thư mục>/<tên>.<đuôi>`; đường dẫn lạ → null. */
 /** Sách lật của một khoá (để trang khoá treo đường dẫn); khoá không có sách → null. */
 export function bookForCourse(courseSlug: string): string | null {
-  return Object.keys(BOOKS).find((book) => BOOKS[book]!.courseSlug === courseSlug) ?? null;
+  return Object.keys(BOOKS).find((book) => BOOKS[book]!.courseSlug === courseSlug && !BOOKS[book]!.staffOnly) ?? null;
 }
 
 export function bookFileType(rel: string): string | null {

@@ -4,11 +4,12 @@ const m = vi.hoisted(() => ({
   auth: vi.fn(),
   course: vi.fn(),
   canAccess: vi.fn(),
+  canGrade: vi.fn(),
   enroll: vi.fn(),
 }));
 vi.mock("@/lib/auth", () => ({ auth: m.auth }));
 vi.mock("@feedbackme/db", () => ({ prisma: { course: { findUnique: m.course } } }));
-vi.mock("@feedbackme/core-lms", () => ({ canAccessProtectedMedia: m.canAccess, enrollInCourse: m.enroll }));
+vi.mock("@feedbackme/core-lms", () => ({ canAccessProtectedMedia: m.canAccess, canGradeCourse: m.canGrade, enrollInCourse: m.enroll }));
 vi.mock("@/lib/site-settings", () => ({ getPaymentEnabled: vi.fn(async () => true) }));
 vi.mock("@/lib/storage-serve", () => ({ resolveKey: vi.fn(async () => null), streamStorageWithRange: vi.fn(), streamWithRange: vi.fn() }));
 
@@ -56,5 +57,39 @@ describe("mở sách lật khi chưa có quyền", () => {
     m.auth.mockResolvedValue({ user: { id: "u1" } });
     expect((await get(["pages", "01.jpg"])).status).toBe(403);
     expect(m.enroll).not.toHaveBeenCalled();
+  });
+});
+
+/** Trang «Mỗi thành ngữ có gì» (thầy Lâm 09/12/2026): công việc nội bộ, chỉ người dạy khoá mở được, học viên đã ghi danh cũng không. */
+describe("sách chỉ dành cho người dạy (english-idioms-xem)", () => {
+  const staff = async (path: string[]) =>
+    (await import("./route")).GET(new Request(`http://x/read/english-idioms-xem/${path.join("/")}`), { params: { slug: "english-idioms-xem", path } });
+  beforeEach(() => {
+    m.auth.mockReset().mockResolvedValue(null);
+    m.course.mockReset().mockResolvedValue({ id: "c1" });
+    m.canAccess.mockReset().mockResolvedValue(true); // học viên ghi danh: sách thường sẽ mở
+    m.canGrade.mockReset().mockResolvedValue(false);
+    m.enroll.mockReset();
+  });
+
+  it("chưa đăng nhập → mời đăng nhập, quay về trang chính", async () => {
+    const res = await staff(["d", "index.json"]);
+    expect(res.status).toBe(307);
+    expect(where(res)).toBe(`/signin?callbackUrl=${encodeURIComponent("/read/english-idioms-xem/index.html")}`);
+  });
+
+  it("học viên đã ghi danh nhưng không dạy khoá → 404, không ghi danh thêm", async () => {
+    m.auth.mockResolvedValue({ user: { id: "u1" } });
+    const res = await staff(["index.html"]);
+    expect(res.status).toBe(404);
+    expect(m.enroll).not.toHaveBeenCalled();
+  });
+
+  it("người dạy khoá được qua cổng quyền (tệp chưa có thì 404 của kho, không phải 403)", async () => {
+    m.auth.mockResolvedValue({ user: { id: "teacher" } });
+    m.canGrade.mockResolvedValue(true);
+    const res = await staff(["index.html"]);
+    expect(m.canGrade).toHaveBeenCalledWith("teacher", "c1");
+    expect(res.status).toBe(404);
   });
 });

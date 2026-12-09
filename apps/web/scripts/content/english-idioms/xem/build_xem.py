@@ -1,0 +1,353 @@
+"""Trang «Mỗi thành ngữ có gì» (thầy 09/12/2026): chọn Book, chọn thành ngữ, xem MỌI thứ đã sinh cho thành ngữ đó, thứ nào dùng chung thì đánh dấu.
+
+Chạy trên 232 (có ffmpeg, khung phim, clip, chân dung). Đọc:
+  - xem-lessons.json  bản xuất chỉ-đọc từ DB web (dump.sql): chữ, tiếng đọc, tranh, phim ráp, thẻ ôn, quiz của 33 Book đang trên web
+  - film/             kịch bản phim (Book 1 trong book1.py, Book 2–35 trong books/bNN.json) và khung/clip/chân dung đã sinh
+  - syllabus/         đề cương (Book 34–35 chưa lên web chỉ có ở đây)
+Ghi ra OUT (mặc định ~/idiom-film/xem): xem.html, d/index.json, d/bNN.json (một Book một tệp), m/* (ảnh JPEG nhỏ, clip 480p).
+Tên tệp theo luật của /read: một thư mục một cấp, chữ thường, tên chỉ gồm chữ, số, _ và -.
+
+  python3 build_xem.py [--book 2] [--no-media]
+"""
+import html as htmllib
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.expanduser(os.environ.get("IDIOM_ROOT", "~/idiom-film"))
+CODE = os.environ.get("FILM_CODE", os.path.join(ROOT, "code-b", "film"))
+OUTS = [os.path.join(ROOT, "out-b"), os.path.join(ROOT, "out")]     # Book 2–35 ghi ở out-b, Book 1 ở out (chân dung dùng chung qua symlink)
+OUT = os.path.expanduser(os.environ.get("XEM_OUT", os.path.join(ROOT, "xem")))
+LESSONS = os.environ.get("XEM_LESSONS", os.path.join(ROOT, "xem-lessons.json"))
+SYLL = os.path.join(CODE, "..", "syllabus")
+FRAMES = ("den", "F", "T", "P")
+FRAME_NAME = {"den": "Cảnh 1 — hình nghĩa đen", "F": "Cảnh 2 — tình huống, giải thích nghĩa", "T": "Cảnh 3 — cùng chỗ, dùng thành ngữ", "P": "Cảnh 4 — chỗ mới, dùng thành ngữ"}
+G_TEXT, G_MEDIA, G_PRACTICE, G_SHARED = "A. Chữ trên trang thành ngữ", "B. Hình và phim", "C. Bài tập, luyện tập", "D. Phần chung"
+MEDIA = "m"
+NO_MEDIA_BUILD = "--no-media" in sys.argv
+
+
+def clean(s):
+    s = re.sub(r"<br\s*/?>|</(?:p|div|li|tr|td|th|h\d|aside|ul|ol|table|figure|span)>", " ", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", htmllib.unescape(s)).strip()
+
+
+def comp(k, g, title, scope, kind, v=None, st="ok", note="", **extra):
+    """Một thành phần. `st`: ok = đã có · wip = có kịch bản, ảnh/clip đang sinh · todo = chưa làm · na = không áp dụng · unk = chưa xác minh."""
+    d = dict(k=k, g=g, t=title, scope=scope, kind=kind, v=v, st=st, note=note)
+    d.update(extra)
+    return d
+
+
+# ———————————————————————— media (ffmpeg, chạy trên server) ————————————————————————
+
+def find(rel):
+    for base in OUTS:
+        p = os.path.join(base, rel)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def media(kind, src, name):
+    """Chuyển tệp gốc thành bản nhẹ ở OUT/m/<name>; trả đường dẫn tương đối hoặc None. Đã có bản mới hơn thì giữ."""
+    dst = os.path.join(OUT, MEDIA, name)
+    if not src or NO_MEDIA_BUILD:
+        return f"{MEDIA}/{name}" if os.path.exists(dst) else None
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
+        if kind == "img":
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale='min(960,iw)':-2", "-q:v", "5", dst]
+        else:
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale=-2:480", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast",
+                   "-c:a", "aac", "-b:a", "56k", "-movflags", "+faststart", dst]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode:
+            print("lỗi ffmpeg", src, r.stderr[-200:], file=sys.stderr)
+            return None
+    return f"{MEDIA}/{name}"
+
+
+# ———————————————————————— đọc bài web ————————————————————————
+
+def read_sections(body_html):
+    """Sáu mục thành ngữ của phần thân bài: [(tên, html mục)]."""
+    out = []
+    for s in re.split(r'(?=<h3 id="muc-\d-)', body_html)[1:]:
+        s = re.split(r"<h2", s)[0]
+        name = clean(re.search(r"<h3[^>]*>(.*?)</h3>", s).group(1))
+        out.append((re.sub(r"^\d+\.\s*", "", name), s))
+    return out
+
+
+def parse_idiom(s):
+    p = {}
+    m = re.search(r"<p[^>]*data-ipa[^>]*>(.*?)</p>", s)
+    p["ipa"] = clean(m.group(1)) if m else None
+    m = re.search(r'<audio[^>]*src="([^"]+)"', s)
+    p["audio"] = m.group(1) if m else None
+    m = re.search(r"<video[^>]*>", s)
+    if m:
+        tag = m.group(0)
+
+        def g(a):
+            r = re.search(r'(?<![\w-])' + a + r'="([^"]+)"', tag)
+            return r.group(1) if r else None
+        p["film"] = dict(src=g("src"), poster=g("poster"), key=g("data-watch-key"), picture=g("data-picture"))
+        t = re.search(r'<track[^>]*src="([^"]+)"', s)
+        p["film"]["vtt"] = t.group(1) if t else None
+    m = re.search(r'<img[^>]*src="([^"]+)"', s)
+    p["picture"] = m.group(1) if m else (p.get("film") or {}).get("picture")
+    m = re.search(r"<p[^>]*>\s*<strong>[^<]*</strong>\s*(?:—|&mdash;|-)\s*(.*?)</p>", s)
+    p["meaning"] = clean(m.group(1)) if m else None
+    m = re.search(r"Register:</strong>\s*<em>(.*?)</em>", s)
+    p["register"] = clean(m.group(1)) if m else None
+    ul = re.search(r"<ul[^>]*>(.*?)</ul>", s, re.S)
+    p["examples"] = [clean(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", ul.group(1), re.S)] if ul else []
+    m = re.search(r"<aside[^>]*>\s*<div[^>]*>\s*💡[^<]*</div>\s*<div[^>]*>(.*?)</div>", s, re.S)
+    p["tip"] = clean(m.group(1)) if m else None
+    m = re.search(r"<aside[^>]*data-nguon-goc[^>]*>(.*?)</aside>", s, re.S)
+    if m:
+        a = m.group(1)
+        title = re.search(r"<div[^>]*>(.*?)</div>", a, re.S)
+        paras = [clean(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", a, re.S)]
+        links = re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', a)
+        p["origin"] = dict(title=clean(title.group(1)) if title else "", paras=[x for x in paras if not x.startswith("Sources:")], links=[[u, clean(t)] for u, t in links])
+    m = re.search(r'<p[^>]*data-parity="more"[^>]*>(.*?)</p>', s, re.S)
+    p["more"] = [[u, clean(t)] for u, t in re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', m.group(1))] if m else []
+    m = re.search(r'<p[^>]*data-parity="ar"[^>]*>(.*?)</p>', s, re.S)
+    p["ar"] = clean(m.group(1)) if m else None
+    return p
+
+
+def lesson_parts(lesson):
+    """Tách các khối của một bài web."""
+    parts = dict(video=None, goals=None, body=None, tryit=None, summary=None, vocab=None)
+    for it in lesson["items"]:
+        if it["hidden"]:
+            continue
+        if it["type"] == "video" and not parts["video"]:
+            parts["video"] = it["payload"]
+        elif it["type"] == "vocab_list":
+            parts["vocab"] = it["payload"]
+        elif it["type"] == "richtext":
+            h = it["payload"].get("html", "")
+            t = clean(h)
+            if 'id="muc-1-' in h:
+                parts["body"] = h
+            elif "Lesson goals" in t or 'aria-label="Mục tiêu bài học"' in h:
+                parts["goals"] = t
+            elif t.startswith("Summary") or "Summary" in t[:12]:
+                parts["summary"] = t
+            elif "Try speaking" in t:
+                parts["tryit"] = t
+    return parts
+
+
+def quick_review(vocab):
+    """«Quick review» của bài web là danh sách thẻ ôn (vocab_list): cụm → nghĩa."""
+    return [[i.get("term", ""), i.get("meaning", "")] for i in (vocab or {}).get("items", [])]
+
+
+def guess_first(body):
+    """«Guess first»: câu dặn, sáu cụm cần nối và các nghĩa (đã xáo)."""
+    m = re.search(r'id="muc-doan-truoc[^"]*"[^>]*>.*?</h2>(.*?)(?=<h2 id="muc-)', body, re.S)
+    if not m:
+        return None
+    a = m.group(1)
+    intro = re.search(r"<p[^>]*>(.*?)</p>", a, re.S)
+    items = re.search(r"data-match-items[^>]*>(.*?)</ol>", a, re.S)
+    choices = re.search(r"data-match-choices[^>]*>(.*?)</ol>", a, re.S)
+    lis = lambda x: [clean(v) for v in re.findall(r"<li[^>]*>(.*?)</li>", x.group(1), re.S)] if x else []
+    out = clean(intro.group(1)) if intro else ""
+    return f"{out}\nCụm: " + "; ".join(lis(items)) + "\nNghĩa (xáo trộn): " + "; ".join(lis(choices))
+
+
+# ———————————————————————— phim ————————————————————————
+
+def film_comps(code, films):
+    f = films.get(code)
+    comps = []
+    if not f:
+        comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo", "Chưa có kịch bản (Qwen đang soạn hoặc chưa tới Book này)"))
+    else:
+        shots = [dict(frame=FRAMES[i], who=s["who"], line=s["en"], before=s["before"], after=s["after"], img=s["img"], ref=s["ref"]) for i, s in enumerate(f["shots"])]
+        comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh (lời thoại, hình, ai xuất hiện)", "idiom", "script",
+                          dict(hl=f["hl"], sense=f["sense_en"], ask=f["ask_en"], shots=shots), "ok"))
+    for fr in FRAMES:
+        src = find(f"khung-bai/{code}-{fr}.png")
+        rel = media("img", src, f"f-{code}-{fr}.jpg") if src else None
+        comps.append(comp("frame-" + fr, G_MEDIA, "Khung phim — " + FRAME_NAME[fr], "idiom", "image", rel, "ok" if rel else ("wip" if f else "todo"),
+                          "" if rel else ("Có kịch bản, đang đợi sinh ảnh" if f else "Chưa có kịch bản")))
+    for n in range(1, 5):
+        src = find(f"clips/{code}-c{n}.mp4")
+        rel = media("vid", src, f"c-{code}-{n}.mp4") if src else None
+        comps.append(comp(f"clip-{n}", G_MEDIA, f"Clip cảnh {n} (~8 giây, có giọng nói)", "idiom", "video", rel, "ok" if rel else "todo",
+                          "" if rel else "Chưa làm: theo ý thầy, sinh clip sau khi ảnh của mọi Book xong"))
+    return comps
+
+
+# ———————————————————————— lắp từng Book ————————————————————————
+
+def main():
+    only = int(sys.argv[sys.argv.index("--book") + 1]) if "--book" in sys.argv else None
+    sys.path.insert(0, CODE)
+    os.chdir(CODE)
+    import lessons as filmlib  # noqa: PLC0415   (nạp Book 1 và books/bNN.json vào LESSON_FILMS)
+    import books as bookslib   # noqa: PLC0415
+    films = filmlib.LESSON_FILMS
+    bdata = bookslib.load()
+
+    web = json.load(open(LESSONS, encoding="utf-8"))
+    syl = json.load(open(os.path.join(SYLL, "syllabus.json"), encoding="utf-8"))
+    names = json.load(open(os.path.join(SYLL, "module_names.json"), encoding="utf-8"))
+    syl_by_n = {l["n"]: l for l in syl["lessons"]}
+    web_by_book = {}
+    for l in web:
+        m = re.match(r"Book (\d+):", l["module"])
+        if not m:
+            continue
+        e = web_by_book.setdefault(int(m.group(1)), {"start": None, "lessons": {}})
+        n = re.match(r"Lesson (\d+) ·", l["title"])
+        if n:
+            e["lessons"][int(n.group(1))] = l
+        elif l["title"].startswith("Start here"):
+            e["start"] = l
+
+    index = dict(updated=subprocess.run(["date", "-u", "+%Y-%m-%d %H:%M UTC"], capture_output=True, text=True).stdout.strip(), books=[])
+    os.makedirs(os.path.join(OUT, "d"), exist_ok=True)
+    index["series"] = [
+        comp("series-rosie", G_SHARED, "Nhà Rosie: nhân vật gốc, giọng nói, bối cảnh Mỹ", "series", "text",
+             "Mọi phim dùng chung bộ nhân vật và giọng của khoá (28 nhân vật; Rosie có giọng nhân bản). Mỗi Book đổi trang phục nhưng giữ mặt và dáng.", "ok"),
+        comp("series-rules", G_SHARED, "Luật làm phim", "series", "text",
+             "Cảnh 1–2 cùng một cặp nhân vật; cảnh 3 ở lại chỗ cảnh 2; mỗi câu thoại tối đa 8 từ; trong hình không có chữ; Full HD; ông Arthur luôn đội mũ lưỡi trai; "
+             "mỗi Book một bộ trang phục và không đổi trong Book.", "ok"),
+    ]
+    total = 0
+    for b in range(1, 36):
+        if only and b != only:
+            continue
+        w = web_by_book.get(b)
+        lesson_ns = sorted(w["lessons"]) if w else list(range(5 * b - 4, 5 * b + 1))
+        if b == 34:
+            lesson_ns = [n for n in lesson_ns if n != 166]       # bài 166 đang nằm ở Book 33 trên web
+        bd = bdata.get(b)
+        if bd:
+            cast_ids = [f"{c}_b{b}" for c in bd["cast"]]
+        else:
+            cast_ids = []
+            for n in lesson_ns:
+                for i in range(6):
+                    f = films.get(f"bai{600 + n}{'abcdef'[i]}")
+                    for s in (f["shots"] if f else []):
+                        for x in s["who"]:
+                            if x not in cast_ids:
+                                cast_ids.append(x)
+        portraits = []
+        for pid in cast_ids:
+            src = find(f"bo-nhan-vat/{pid}.png")
+            rel = media("img", src, f"p-{pid}.jpg") if src else None
+            base = pid.rsplit("_b", 1)[0] if re.search(r"_b\d+$", pid) else pid
+            portraits.append(dict(id=pid, name=base, img=rel, outfit=((bd or {}).get("outfits", {}).get(base) or {}).get("outfit")))
+        have = sum(1 for p in portraits if p["img"])
+        bc = [comp("portraits", G_SHARED, f"Dàn nhân vật của Book {b} (chân dung, trang phục riêng của Book)", "book", "portraits", portraits,
+                   "ok" if portraits and have == len(portraits) else ("wip" if portraits else "todo"),
+                   f"{have}/{len(portraits)} chân dung đã có ảnh" if portraits else "Chưa chọn dàn nhân vật")]
+        cover = find("bia/b1-art.jpg") if b == 1 else find(f"bia/book-{b}.png")
+        rel = media("img", cover, f"cover-{b}.jpg") if cover else None
+        bc.append(comp("cover", G_SHARED, "Bìa Book", "book", "image", rel, "ok" if rel else "unk", "" if rel else "Chưa xác minh: chưa thấy tệp bìa của Book này"))
+        if w and w["start"]:
+            vis = [i for i in w["start"]["items"] if not i["hidden"] and i["type"] == "richtext"]
+            bc.append(comp("start", G_SHARED, "Bài «Start here» của Book", "book", "text", clean(vis[0]["payload"]["html"])[:700] if vis else None, "ok" if vis else "todo"))
+        else:
+            bc.append(comp("start", G_SHARED, "Bài «Start here» của Book", "book", "text", None, "todo", "Book chưa lên web"))
+        bc.append(comp("flipbook", G_SHARED, "Sách lật (Hear it, Dictation, Song studio, PDF in)", "book", "links",
+                       [["/read/english-idioms/index.html", "Mở sách lật Book 1"]] if b == 1 else [], "ok" if b == 1 else "todo", "" if b == 1 else "Chưa dựng sách lật cho Book này"))
+        bc.append(comp("song", G_SHARED, "Bài hát cả Book (Song studio: điền từ, karaoke)", "book", "text", "«Leo's First Week»" if b == 1 else None,
+                       "ok" if b == 1 else "unk", "" if b == 1 else "Chưa xác minh có bài hát cho Book này"))
+
+        lessons_out = []
+        for n in lesson_ns:
+            wl = (w or {}).get("lessons", {}).get(n)
+            sl = syl_by_n.get(n)
+            if not sl:
+                continue
+            parts = lesson_parts(wl) if wl else {}
+            body = parts.get("body")
+            sections = read_sections(body) if body else []
+            parsed = {nm.lower(): parse_idiom(s) for nm, s in sections}
+            lc = []
+            v = parts.get("video")
+            lc.append(comp("lvideo", G_SHARED, "Video mở bài (giới thiệu cả bài)", "lesson", "video", v.get("url") if v else None, "ok" if v else "todo",
+                           f"{v.get('durationSec', '?')} giây" if v else "Bài chưa có video mở bài"))
+            lc.append(comp("goals", G_PRACTICE, "Mục tiêu bài học", "lesson", "text", parts.get("goals"), "ok" if parts.get("goals") else "todo"))
+            lc.append(comp("guess", G_PRACTICE, "«Guess first»: nối thành ngữ với nghĩa", "lesson", "text", guess_first(body) if body else None, "ok" if body else "todo"))
+            qr = quick_review(parts.get("vocab"))
+            lc.append(comp("qr", G_PRACTICE, "«Quick review»: danh sách thẻ ôn thành ngữ – nghĩa", "lesson", "table", qr, "ok" if qr else "todo"))
+            qs = []
+            for q in (wl or {}).get("quizzes", []):
+                if not q["hidden"]:
+                    qs += q["questions"]
+            lc.append(comp("quiz", G_PRACTICE, f"Quiz của bài ({len(qs)} câu)", "lesson", "quiz", qs, "ok" if qs else "todo"))
+            lc.append(comp("try", G_PRACTICE, "«Try speaking, try writing» (Rosie nhận xét câu người học)", "lesson", "text", parts.get("tryit"), "ok" if parts.get("tryit") else "todo"))
+            lc.append(comp("summary", G_PRACTICE, "Summary cuối bài", "lesson", "text", parts.get("summary"), "ok" if parts.get("summary") else "todo"))
+            vocab = {(i.get("term") or "").lower(): i for i in (parts.get("vocab") or {}).get("items", [])}
+
+            idioms = []
+            for idx, si in enumerate(sl["idioms"]):
+                name = si["i"]
+                code = f"bai{600 + n}{'abcdef'[idx]}"
+                p = parsed.get(name.lower()) or {}
+                if not p and len(sections) == len(sl["idioms"]):
+                    p = parsed.get(sections[idx][0].lower(), {})
+                ok = lambda x: "ok" if x else "todo"
+                cs = [comp("name", G_TEXT, "Idiom (tên cụm)", "idiom", "text", name, "ok", f"mức {si.get('level', '?')} · họ chủ đề «{sl.get('family', '')}» (đề cương)"),
+                      comp("ipa", G_TEXT, "IPA giọng Mỹ", "idiom", "text", p.get("ipa"), ok(p.get("ipa")), "" if p.get("ipa") else "Chưa có IPA trên bài web"),
+                      comp("audio", G_TEXT, "Tiếng đọc cụm (nút «Hear it»)", "idiom", "audio", p.get("audio"), ok(p.get("audio"))),
+                      comp("meaning", G_TEXT, "Nghĩa", "idiom", "text", p.get("meaning") or si.get("m"), "ok"),
+                      comp("register", G_TEXT, "Register (sắc thái)", "idiom", "text", p.get("register"), ok(p.get("register"))),
+                      comp("examples", G_TEXT, "Ví dụ", "idiom", "list", p.get("examples"), ok(p.get("examples")), f"{len(p.get('examples') or [])} câu"),
+                      comp("tip", G_TEXT, "Mẹo nhớ (Practice tip)", "idiom", "text", p.get("tip"), ok(p.get("tip")))]
+                o = p.get("origin")
+                cs.append(comp("origin", G_TEXT, "Chuyện nguồn gốc kèm nguồn tra cứu", "idiom", "origin", o, "ok" if o else "na", "" if o else "Không có: chỉ làm khi tìm được nguồn thật, không bịa"))
+                cs.append(comp("more", G_TEXT, "Đọc thêm: liên kết từ điển", "idiom", "links", p.get("more"), ok(p.get("more"))))
+                cs.append(comp("ar", G_TEXT, "Dấu AR (quét tranh bằng điện thoại)", "idiom", "text", p.get("ar"), ok(p.get("ar"))))
+                vc = vocab.get(name.lower())
+                cs.append(comp("vocab", G_PRACTICE, "Thẻ ôn từ (lật thẻ: nghĩa, ví dụ, tình huống)", "idiom", "vocab",
+                               dict(meaning=vc.get("meaning"), example=vc.get("example"), situation=vc.get("situation"), audio=vc.get("audioUrl")) if vc else None, ok(vc)))
+                cs.append(comp("picture", G_MEDIA, "Tranh minh hoạ trên bài web", "idiom", "image", p.get("picture"), ok(p.get("picture"))))
+                fm = p.get("film")
+                cs.append(comp("film", G_MEDIA, "Phim ráp hoàn chỉnh của thành ngữ (đang trên bài web)", "idiom", "video", fm["src"] if fm else None, "ok" if fm else "todo",
+                               "" if fm else "Bài web chưa gắn phim ráp cho thành ngữ này", poster=(fm or {}).get("poster"), vtt=(fm or {}).get("vtt")))
+                cs += film_comps(code, films)
+                mine = []
+                for q in qs:
+                    txt = (q["prompt"] + " " + " ".join(x["label"] for x in q["options"])).lower()
+                    hit = [x["i"] for x in sl["idioms"] if x["i"].lower() in txt]
+                    if hit == [name]:
+                        mine.append(q)
+                cs.append(comp("myquiz", G_PRACTICE, "Câu quiz chỉ nhắc thành ngữ này", "idiom", "quiz", mine, "ok" if mine else "na", "" if mine else "Không có câu nào chỉ nhắc riêng thành ngữ này"))
+                idioms.append(dict(i=idx + 1, name=name, level=si.get("level"), code=code, comps=cs))
+                total += 1
+            lessons_out.append(dict(n=n, title=(wl["title"] if wl else f"Lesson {n} · {sl['title']}"), onweb=bool(wl), comps=lc, idioms=idioms))
+
+        n_idioms = sum(len(l["idioms"]) for l in lessons_out)
+        data = dict(book=b, name=names.get(str(b), ""), onweb=bool(w), comps=bc, lessons=lessons_out)
+        json.dump(data, open(os.path.join(OUT, "d", f"b{b:02d}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        index["books"].append(dict(book=b, name=names.get(str(b), ""), onweb=bool(w), lessons=len(lessons_out), idioms=n_idioms))
+        print(f"Book {b}: {n_idioms} thành ngữ", flush=True)
+
+    if not only:
+        json.dump(index, open(os.path.join(OUT, "d", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    page = os.path.join(HERE, "xem.html")
+    if os.path.exists(page):
+        open(os.path.join(OUT, "xem.html"), "w", encoding="utf-8").write(open(page, encoding="utf-8").read())
+    print("xong", total, "thành ngữ →", OUT)
+
+
+if __name__ == "__main__":
+    main()
