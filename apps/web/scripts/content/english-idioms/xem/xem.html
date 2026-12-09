@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>English Idioms — mỗi thành ngữ có gì</title>
 <style>
+#pop{position:fixed;z-index:50;display:none;max-width:34rem;min-width:12rem;max-height:70vh;overflow:auto;background:#fff;border:1px solid #94a3b8;border-radius:.5rem;box-shadow:0 10px 30px rgba(15,23,42,.25);padding:.5rem .7rem;font-size:.82rem;line-height:1.4;text-align:left}
+#pop h5{margin:0 0 .3rem;font-size:.78rem;color:#475467}#pop img,#pop video{max-width:100%;max-height:14rem;border-radius:.3rem}
 :root{--ink:#1d2433;--mute:#667085;--line:#d9dee7;--bg:#f3f5f8;--card:#fff;
 --idiom:#1d4ed8;--idiom-bg:#e7efff;--lesson:#b45309;--lesson-bg:#fff1dc;--book:#047857;--book-bg:#dff6ec;--series:#6d28d9;--series-bg:#efe6ff}
 *{box-sizing:border-box}
@@ -223,7 +225,7 @@ function matrixView(books=[BOOK]){
         const c=I.comps.find(x=>x.k===col.k);if(!c)return `<td class="k na">·</td>`;
         if(c.st!=='na'){tot[ci].n++;n++}else tot[ci].na++;
         if(c.st==='ok'){tot[ci].ok++;ok++}
-        return `<td class="k ${gap(c)?'todo':c.st}" title="${esc(c.t+': '+TIP[c.st]+(c.note?' — '+c.note:''))}">${gap(c)?'':ST[c.st]}</td>`}).join('');
+        return `<td class="k ${gap(c)?'todo':c.st}" data-ref="${B.book}|${l.n}|${I.i}|${esc(col.k)}">${gap(c)?'':ST[c.st]}</td>`}).join('');
       rowsN++;rowOk+=ok;rowN+=n;
       const pr=n?Math.round(100*ok/n):100;
       t+=`<tr><td class="nm"><a data-go="${l.n}|${I.i}" data-book="${B.book}" data-card="1">${esc(I.name)}</a></td>${cells}<td class="k pc ${pr===100?'ok':''}">${pr}%</td></tr>`;
@@ -234,6 +236,21 @@ function matrixView(books=[BOOK]){
     +`<tr class="ft"><td class="nm">% đã có</td>${tot.map(x=>{const p=pc(x.ok,x.n);return `<td class="k pct ${p===100?'ok':p>=80?'wip':'todo'}">${p}%</td>`}).join('')}<td class="k pct ${pc(rowOk,rowN)>=80?'wip':'todo'}">${pc(rowOk,rowN)}%</td></tr></tfoot></table></div>`;
   return t;
 }
+// Di chuột vào ô của bảng thì hiện nội dung của thành phần đó (thầy 10/12/2026).
+const pop=document.createElement('div');pop.id='pop';document.body.appendChild(pop);
+let popT=null;
+function compAt(ref){const [b,n,i,k]=ref.split('|');const B=cache[String(b).padStart(2,'0')];const I=B&&B.lessons.find(l=>l.n===+n)?.idioms.find(x=>x.i===+i);return I?{I,c:I.comps.find(x=>x.k===k)}:{}}
+function showPop(td){
+  const {I,c}=compAt(td.dataset.ref||'');if(!c)return;
+  const body=gap(c)?`<span class="miss">${esc(c.note||TIP[c.st])}</span>`:has(c.v)?(c.k==='script'?cellVal(c):inner(c)):`<span class="miss">${esc(c.note||TIP[c.st])}</span>`;
+  pop.innerHTML=`<h5>${esc(I.name)} · ${esc(c.t)} ${mark(c)}</h5>${body}`;
+  pop.querySelectorAll('details').forEach(d=>d.open=true);
+  pop.style.display='block';
+  const r=td.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+  let x=Math.min(r.left,innerWidth-w-8),y=r.bottom+4;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-4);
+  pop.style.left=Math.max(8,x)+'px';pop.style.top=y+'px';
+}
+document.addEventListener('mouseover',e=>{const td=e.target.closest('td.k[data-ref]');if(td){clearTimeout(popT);popT=setTimeout(()=>showPop(td),150);return}if(e.target.closest('#pop')){clearTimeout(popT);return}clearTimeout(popT);popT=setTimeout(()=>{pop.style.display='none'},200)});
 function render(){
   const [n,i]=($('#idiom').value||'').split('|').map(Number);
   const L=BOOK.lessons.find(l=>l.n===n);if(!L){$('#main').innerHTML='<p class="empty">Chọn một thành ngữ.</p>';return}
