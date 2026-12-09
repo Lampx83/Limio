@@ -192,6 +192,9 @@ gồm nhiều ca" — đã lỗi thời, đừng lặp lại.)
   "Nhập thủ công", "Excel import" hoặc "Word import" (file .docx theo file mẫu: đủ 10 dạng câu,
   ảnh và đoạn văn; có bước xem trước, nút "Tải file mẫu"). Lấy từ ngân hàng có 3 cách: "Chọn nhanh theo tiêu chí", "Chọn thủ công",
   "Theo ma trận đề thi". Đề chia "Phần" (ví dụ "Phần 2 - Tự luận").
+  Bài đọc kèm câu hỏi: ở tab Nội dung, nút "Thêm bài đọc" cạnh "Thêm câu hỏi" (cũng có thẻ "Bài đọc + câu hỏi"
+  ở màn hình "Chọn loại câu hỏi" và mục "Thêm đoạn bài đọc (đọc hiểu)" trong menu "⋯") mở trình soạn đoạn; tạo đoạn xong
+  thì bấm "+ Thêm câu hỏi vào đoạn này" trong thẻ của đoạn.
 - **Hai mức Cơ bản / Nâng cao.** *Cơ bản* là trình hướng dẫn 3 bước: "Chọn nội dung
   cần kiểm tra" → "Cấu hình đề" (Số câu hỏi, Thời gian làm bài, "Đề này dành cho",
   "Tỉ lệ mức tư duy") → "Phát đề cho học sinh" (Một đề chung cho cả lớp / Xáo trộn

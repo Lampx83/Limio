@@ -455,14 +455,27 @@ export default function ContentManager({ examId, courseId, editable, passages, q
       {/* CTA chính (chỉ khi chưa chia phần — đã chia thì mỗi khung có CTA riêng) + menu phụ */}
       {editable && !survey && (
         <div className="-mt-3 mb-1 flex flex-wrap items-center justify-between gap-2">
-          {!boxed && edit.kind === "idle" && !addMenuOpen && (
-            <button
-              type="button"
-              onClick={() => setAddMenuOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
-            >
-              <Plus className="h-4 w-4" /> Thêm câu hỏi
-            </button>
+          {edit.kind === "idle" && !addMenuOpen && (
+            <div className="flex flex-wrap items-center gap-2">
+              {!boxed && (
+                <button
+                  type="button"
+                  onClick={() => setAddMenuOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                >
+                  <Plus className="h-4 w-4" /> Thêm câu hỏi
+                </button>
+              )}
+              {/* Bài đọc có nút riêng ở hàng đầu: trước đây chỉ nằm trong menu "⋯" nên
+                  giảng viên không tìm ra. Cùng hành động với mục trong menu đó. */}
+              <button
+                type="button"
+                onClick={() => setEdit({ kind: "newPassage" })}
+                className="inline-flex items-center gap-1.5 rounded border border-token bg-white px-4 py-2 text-sm font-medium text-muted hover:border-brand-300 hover:bg-brand-soft hover:text-brand-700"
+              >
+                <Plus className="h-4 w-4" /> Thêm bài đọc
+              </button>
+            </div>
           )}
           {!boxed && addMenuOpen && (
             <div className="flex flex-wrap items-center gap-2">
@@ -796,6 +809,7 @@ export default function ContentManager({ examId, courseId, editable, passages, q
                 passageId={null}
                 survey={survey}
                 onClose={() => setEdit({ kind: "idle" })}
+                onAddPassage={() => setEdit({ kind: "newPassage" })}
               />
             </div>
           )}
@@ -872,6 +886,7 @@ export default function ContentManager({ examId, courseId, editable, passages, q
                               passageId={null}
                               sectionId={box.section?.id ?? null}
                               onClose={() => setEdit({ kind: "idle" })}
+                              onAddPassage={() => setEdit({ kind: "newPassage" })}
                             />
                           </div>
                         )}

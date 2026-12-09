@@ -183,11 +183,18 @@ export default function QuestionTypePicker({
   onPick,
   onCancel,
   types = QUESTION_TYPES,
+  onPickPassage,
 }: {
   onPick: (type: QuestionType) => void;
   onCancel: () => void;
   /** Giới hạn tile hiển thị (mặc định: cả 10 loại). */
   types?: readonly QuestionType[];
+  /**
+   * Có truyền thì thêm thẻ "Bài đọc + câu hỏi" ở cuối. Bài đọc không phải một dạng
+   * câu hỏi mà là khối chứa nhiều câu, nên thẻ này không đi qua `onPick`: nơi gọi
+   * quyết định mở trình soạn đoạn. Không truyền (Quiz, Ngân hàng) thì không có thẻ.
+   */
+  onPickPassage?: () => void;
 }) {
   const cards: TypeCard[] = types.map((type) => ({ type, preview: TYPE_CARDS[type] }));
 
@@ -221,6 +228,26 @@ export default function QuestionTypePicker({
             {c.preview}
           </button>
         ))}
+        {onPickPassage && (
+          <button
+            type="button"
+            onClick={onPickPassage}
+            className="group relative flex cursor-pointer flex-col items-stretch justify-start rounded-xl border border-token bg-[rgb(var(--surface))] p-3 text-left transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md"
+          >
+            <div className="text-sm font-semibold text-slate-900 group-hover:text-brand-700">
+              Bài đọc + câu hỏi
+            </div>
+            <PreviewBox>
+              <div className="space-y-1.5">
+                <div className="rounded bg-slate-100 px-2 py-1.5 text-slate-500">Đoạn văn hoặc bài nghe…</div>
+                <div className="space-y-1">
+                  <Bullet letter="1" text="Câu hỏi 1" />
+                  <Bullet letter="2" text="Câu hỏi 2" />
+                </div>
+              </div>
+            </PreviewBox>
+          </button>
+        )}
       </div>
     </div>
   );

@@ -147,6 +147,12 @@ interface Props {
   /** Đề Khảo sát: không đáp án đúng, không điểm, không giải thích/skill. */
   survey?: boolean;
   onClose: () => void;
+  /**
+   * Có truyền thì màn hình chọn loại có thêm thẻ "Bài đọc + câu hỏi": bấm vào là gọi hàm
+   * này (nơi gọi mở trình soạn đoạn) thay vì chọn một dạng câu. Chỉ hiện khi tạo câu mới
+   * ngoài đoạn — không có đoạn lồng trong đoạn.
+   */
+  onAddPassage?: () => void;
   /** Bài luyện trong bài học: bỏ ô Điểm và Skill; câu Tự luận có thêm bài mẫu, audio mẫu, tiêu chí cho AI và hai công tắc giọng nói / AI. */
   practiceMode?: boolean;
 }
@@ -203,6 +209,7 @@ export default function QuestionEditor({
   initial,
   survey = false,
   onClose,
+  onAddPassage,
   practiceMode = false,
 }: Props) {
   const router = useRouter();
@@ -316,6 +323,9 @@ export default function QuestionEditor({
             setPickingType(false);
           }}
           onCancel={mode === "create" ? onClose : () => setPickingType(false)}
+          onPickPassage={
+            mode === "create" && !passageId && !survey && !practiceMode ? onAddPassage : undefined
+          }
         />
       </div>
     );
