@@ -375,7 +375,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .fills li { margin: 0; }
 .fills b { font: 400 11pt var(--display); color: var(--teal); margin-right: 2mm; }
 .fills u { display: inline-block; width: 22mm; height: 5.6mm; vertical-align: -0.9mm; border-bottom: 0.25mm solid var(--ink); text-decoration: none; }
-.answers { margin-top: auto; transform: rotate(180deg); font: 400 7.2pt/1.4 var(--utility); color: var(--soft); text-align: center; }
+.answers { margin-top: auto; font: 400 7.2pt/1.4 var(--utility); color: var(--soft); text-align: center; }
 .answers + .qr.foot { margin-top: 0; }
 
 .fleuron.closing { margin: auto auto 0; }
