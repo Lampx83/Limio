@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarCheck, FlaskConical, History, Zap, type LucideIcon } from "lucide-react";
-import { listExamRuns, type ExamRun } from "@feedbackme/core-lms";
+import { Archive, ArrowLeft, CalendarCheck, FlaskConical, History, Zap, type LucideIcon } from "lucide-react";
+import { countArchivedExamRuns, listExamRuns, type ExamRun } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import ExamRunsList from "../organize/ExamRunsList";
 import { RUN_KIND, runKind } from "../organize/runKind";
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 /** Đủ rộng cho một học kỳ; mỗi lần thi tốn vài truy vấn đếm lượt nên không lấy vô hạn. */
 const LIMIT = 100;
 
-type Tab = "all" | "quick" | "field-test" | "formal";
+type Tab = "all" | "quick" | "field-test" | "formal" | "archived";
 
 // Icon mỗi tab tô đúng màu hình thức của nó — tab cũng là chú giải màu cho thẻ.
 const TABS: { key: Tab; label: string; Icon: LucideIcon; iconClass?: string }[] = [
@@ -47,21 +47,56 @@ export default async function ExamHistoryPage({
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/exam-history");
 
-  const tab: Tab = TABS.some((t) => t.key === searchParams.type)
-    ? (searchParams.type as Tab)
-    : "all";
+  const tab: Tab =
+    searchParams.type === "archived"
+      ? "archived"
+      : TABS.some((t) => t.key === searchParams.type)
+        ? (searchParams.type as Tab)
+        : "all";
+  const inArchive = tab === "archived";
 
-  const runs = await listExamRuns(session.user.id, { limit: LIMIT });
-  const shown = runs.filter((r) => matches(tab, r));
+  // Danh sách chính luôn lấy để các tab hình thức có số đúng; danh sách lưu trữ
+  // chỉ lấy khi đang xem, còn nhãn tab chỉ cần một câu đếm rẻ.
+  const [runs, archivedRuns, archivedCount] = await Promise.all([
+    listExamRuns(session.user.id, { limit: LIMIT }),
+    inArchive ? listExamRuns(session.user.id, { limit: LIMIT, archived: "only" }) : Promise.resolve([]),
+    countArchivedExamRuns(session.user.id),
+  ]);
+  const shown = inArchive ? archivedRuns : runs.filter((r) => matches(tab, r));
 
   return (
     <main>
-      <h1 className="text-2xl font-bold">Lịch sử thi</h1>
+      {/* "Đã lưu trữ" không phải một hình thức thi nên không nằm trong thanh tab
+          (thanh tab cuộn ngang trên màn hình hẹp và sẽ giấu nó): là một lối riêng
+          ở đầu trang, luôn nhìn thấy. Xem docs/tieu-chi/luu-tru-lich-su-thi.md. */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h1 className="text-2xl font-bold">{inArchive ? "Lịch sử thi · Đã lưu trữ" : "Lịch sử thi"}</h1>
+        {inArchive ? (
+          <Link
+            href="/instructor/exam-history"
+            className="inline-flex items-center gap-1.5 rounded-md border border-token bg-white px-3 py-1.5 text-sm font-medium text-muted hover:bg-slate-50"
+          >
+            <ArrowLeft aria-hidden size={16} strokeWidth={1.75} />
+            Về Lịch sử thi
+          </Link>
+        ) : (
+          <Link
+            href="/instructor/exam-history?type=archived"
+            className="inline-flex items-center gap-1.5 rounded-md border border-token bg-white px-3 py-1.5 text-sm font-medium text-muted hover:bg-slate-50"
+          >
+            <Archive aria-hidden size={16} strokeWidth={1.75} />
+            Đã lưu trữ
+            <span className="text-xs font-normal text-faint tabular-nums">{archivedCount}</span>
+          </Link>
+        )}
+      </div>
       <p className="mt-1 text-body text-faint">
-        Mọi lần thi bạn đã tổ chức. Bấm nút kết quả để xem chi tiết, “Chấm bài” khi còn
-        bài tự luận chờ chấm, hoặc “Tải” để lấy file điểm.
+        {inArchive
+          ? "Những lần thi bạn đã cất gọn. Kết quả và bài làm vẫn còn nguyên; bấm “Bỏ lưu trữ” để đưa một lần thi về danh sách chính."
+          : "Mọi lần thi bạn đã tổ chức. Bấm nút kết quả để xem chi tiết, “Chấm bài” khi còn bài tự luận chờ chấm, hoặc “Tải” để lấy file điểm. Lần thi đã đóng có thể “Lưu trữ” để cất gọn, xem lại ở mục “Đã lưu trữ”."}
       </p>
 
+      {!inArchive && (
       <nav
         role="tablist"
         aria-label="Lọc theo hình thức thi"
@@ -90,27 +125,30 @@ export default async function ExamHistoryPage({
           );
         })}
       </nav>
+      )}
 
       <div className="mt-5">
         <ExamRunsList
           runs={shown}
           showRooms
-          showKind={tab === "all"}
+          showKind={tab === "all" || inArchive}
           emptyHint={
-            runs.length === 0
-              ? "Chưa có lần thi nào. Mở thi ở mục Tổ chức thi."
-              : "Chưa có lần thi nào theo hình thức này."
+            inArchive
+              ? "Chưa có lần thi nào được lưu trữ. Bấm “Lưu trữ” ở thẻ lần thi đã đóng để cất gọn."
+              : runs.length === 0
+                ? "Chưa có lần thi nào. Mở thi ở mục Tổ chức thi."
+                : "Chưa có lần thi nào theo hình thức này."
           }
         />
       </div>
 
-      {runs.length >= LIMIT && (
+      {(inArchive ? archivedRuns.length : runs.length) >= LIMIT && (
         <p className="mt-4 text-caption text-faint">
           Đang hiện {LIMIT} lần thi gần nhất.
         </p>
       )}
 
-      {runs.length === 0 && (
+      {runs.length === 0 && !inArchive && (
         <p className="mt-4 text-sm">
           <Link href="/instructor/organize" className="underline">
             Tới Tổ chức thi →

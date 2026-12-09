@@ -270,8 +270,10 @@ phiếu mã", "Live monitor", bộ đếm "Đang chờ: N" (người trong phòn
 
 **Lịch sử thi** (`/instructor/exam-history`): tab Tất cả · Link thi nhanh · Thử nghiệm câu hỏi · Kỳ thi chính
 thức. Mỗi thẻ ca có nhãn Đang mở / Đã đóng, số "bài đã nộp", và các nút "Giám sát" (ca đã đóng thành "Xem
-lại") · nút kết quả · "Tải" · "Quản lý ca" (chỉ ca chính thức) · "Phòng thi" · "Đóng ca" / "Mở lại" · "Xoá". Xoá
-chỉ được khi ca đã đóng và chưa có bài nộp; nếu không, hộp thoại "Xoá ca thi?" gợi ý "Lưu trữ ca".
+lại") · nút kết quả · "Tải" · "Quản lý ca" (chỉ ca chính thức) · "Phòng thi" · "Đóng ca" / "Mở lại" · "Lưu trữ"
+(chỉ ca đã đóng) · "Xoá". Xoá chỉ được khi ca đã đóng và chưa có bài nộp; nếu không, hộp thoại "Xoá ca thi?"
+gợi ý "Lưu trữ ca". Ca đã lưu trữ biến khỏi các tab chính và nằm ở trang "Đã lưu trữ" (nút ở góc phải đầu trang
+Lịch sử thi, có số lượng; nút "Về Lịch sử thi" để quay lại); ở đó thẻ có nút "Bỏ lưu trữ" để đưa ca về lại. Lưu trữ không đổi gì với bài làm hay kết quả.
 **Nút kết quả đổi theo tình trạng ca:** chưa ai nộp thì không có nút kết quả và không có "Tải"; ca đang mở có
 bài nộp ghi "Kết quả tạm" (số liệu còn thay đổi); ca đã đóng ghi "Kết quả" (nút xanh nổi bật); ca Thử nghiệm
 câu hỏi ghi "Phân tích câu hỏi" và mở thẳng lát "Theo câu hỏi". Khi còn bài có câu tự luận chờ chấm, ô số ghi

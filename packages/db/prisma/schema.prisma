@@ -5420,6 +5420,11 @@ model ExamSession {
   // Ai bấm đóng ca thủ công gần nhất — phục vụ đối chiếu khi có khiếu nại.
   closedById          String?
   closedAt            DateTime?
+  // Giảng viên cất lần thi đã xong khỏi Lịch sử thi (xem docs/tieu-chi/luu-tru-lich-su-thi.md).
+  // CỘT RIÊNG, không dùng status = archived: status còn là nút đóng/mở ca thủ
+  // công, dùng chung thì bỏ lưu trữ không biết trả ca về trạng thái nào. Chỉ ẩn
+  // khỏi danh sách, không đổi gì với bài làm hay quyền xem kết quả của thí sinh.
+  archivedAt          DateTime?
   // Override Exam.durationMin for this cohort (e.g. extended-time accommodation).
   durationOverrideMin Int?
   // Ghi đè chính sách lộ đáp án của gói đề, cho RIÊNG ca này. NULL = theo gói

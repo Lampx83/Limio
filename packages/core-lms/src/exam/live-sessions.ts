@@ -44,6 +44,65 @@ export interface ExamRun {
   submittedCount: number;
   /** Số bài đã nộp còn câu chờ chấm tay — 0 với đề tự chấm hoàn toàn. */
   pendingGradingCount: number;
+  /** Đã lưu trữ — cất khỏi danh sách chính ở Lịch sử thi, vẫn còn đủ dữ liệu. */
+  archived: boolean;
+}
+
+/**
+ * Ca coi là đã lưu trữ khi có `archivedAt`, hoặc mang `status = archived` từ
+ * nút "Lưu trữ ca" cũ (hộp thoại xoá ca có bài) — hai đường cùng một nghĩa.
+ */
+const ARCHIVED_WHERE: Prisma.ExamSessionWhereInput = {
+  OR: [{ archivedAt: { not: null } }, { status: "archived" }],
+};
+const NOT_ARCHIVED_WHERE: Prisma.ExamSessionWhereInput = {
+  archivedAt: null,
+  status: { not: "archived" },
+};
+
+/** Điều kiện chung của danh sách lần thi và bộ đếm — hai nơi không được lệch nhau. */
+function examRunsWhere(
+  actorUserId: string,
+  opts: { purpose?: "assessment" | "field_test"; scale?: "simple" | "formal"; archived?: "exclude" | "only" },
+): Prisma.ExamSessionWhereInput {
+  return {
+    AND: [
+      opts.archived === "only" ? ARCHIVED_WHERE : NOT_ARCHIVED_WHERE,
+      {
+        // MỌI lần thi, không chỉ lần phát bằng link nhanh. Lọc theo openCode như
+        // trước sẽ giấu mất toàn bộ kỳ thi tổ chức theo đường đợt/ca/phòng — nơi
+        // thí sinh dùng mã cấp riêng hoặc vào bằng tài khoản đã ghi danh.
+        ...(opts.scale ? { scale: opts.scale } : {}),
+        // Mục đích của BUỔI thắng; buổi để trống thì rơi về gói đề. Lọc thẳng
+        // trên exam.purpose như trước sẽ bỏ sót đúng trường hợp sinh ra cột
+        // này: gói đề bình thường đem đi thử nghiệm.
+        ...(opts.purpose
+          ? {
+              OR: [
+                { purpose: opts.purpose },
+                { purpose: null, exam: { purpose: opts.purpose } },
+              ],
+            }
+          : {}),
+        exam: {
+          status: { not: "archived" },
+          // Vấn đáp AI có màn Live/Chấm bài riêng (xem OralSessionControl,
+          // /exams/[examId]/live) — không đi qua danh sách "lần thi" của thi
+          // viết dù ca của nó vô tình trùng scale với ca thi viết.
+          kind: "written",
+          course: { instructors: { some: { userId: actorUserId } } },
+        },
+      },
+    ],
+  };
+}
+
+/** Số lần thi đã lưu trữ — cho nhãn tab "Đã lưu trữ" mà không phải đếm lượt từng ca. */
+export async function countArchivedExamRuns(
+  actorUserId: string,
+  db: PrismaClient = prisma,
+): Promise<number> {
+  return db.examSession.count({ where: examRunsWhere(actorUserId, { archived: "only" }) });
 }
 
 export async function listExamRuns(
@@ -57,35 +116,13 @@ export async function listExamRuns(
     purpose?: "assessment" | "field_test";
     /** Lọc theo quy mô tổ chức — một buổi đơn giản hay kỳ thi nhiều ca. */
     scale?: "simple" | "formal";
+    /** Mặc định ẩn lần thi đã lưu trữ; "only" chỉ lấy những lần đó. */
+    archived?: "exclude" | "only";
   } = {},
   db: PrismaClient = prisma,
 ): Promise<ExamRun[]> {
   const rows = await db.examSession.findMany({
-    where: {
-      // MỌI lần thi, không chỉ lần phát bằng link nhanh. Lọc theo openCode như
-      // trước sẽ giấu mất toàn bộ kỳ thi tổ chức theo đường đợt/ca/phòng — nơi
-      // thí sinh dùng mã cấp riêng hoặc vào bằng tài khoản đã ghi danh.
-      ...(opts.scale ? { scale: opts.scale } : {}),
-      // Mục đích của BUỔI thắng; buổi để trống thì rơi về gói đề. Lọc thẳng
-      // trên exam.purpose như trước sẽ bỏ sót đúng trường hợp sinh ra cột
-      // này: gói đề bình thường đem đi thử nghiệm.
-      ...(opts.purpose
-        ? {
-            OR: [
-              { purpose: opts.purpose },
-              { purpose: null, exam: { purpose: opts.purpose } },
-            ],
-          }
-        : {}),
-      exam: {
-        status: { not: "archived" },
-        // Vấn đáp AI có màn Live/Chấm bài riêng (xem OralSessionControl,
-        // /exams/[examId]/live) — không đi qua danh sách "lần thi" của thi
-        // viết dù ca của nó vô tình trùng scale với ca thi viết.
-        kind: "written",
-        course: { instructors: { some: { userId: actorUserId } } },
-      },
-    },
+    where: examRunsWhere(actorUserId, opts),
     select: {
       id: true,
       roundId: true,
@@ -95,6 +132,7 @@ export async function listExamRuns(
       closesAt: true,
       timingMode: true,
       status: true,
+      archivedAt: true,
       accessMode: true,
       scale: true,
       purpose: true,
@@ -195,5 +233,6 @@ export async function listExamRuns(
     startedCount: countById.get(r.id)?.started ?? 0,
     submittedCount: countById.get(r.id)?.submitted ?? 0,
     pendingGradingCount: countById.get(r.id)?.pendingGrading ?? 0,
+    archived: r.archivedAt !== null || r.status === "archived",
   }));
 }

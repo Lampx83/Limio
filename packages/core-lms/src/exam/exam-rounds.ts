@@ -794,6 +794,8 @@ export const UpdateExamSessionInput = z
       .optional(),
     maxCandidates: z.number().int().min(1).max(100000).nullable().optional(),
     status: z.enum(["draft", "open", "closed", "archived"]).optional(),
+    // Lưu trữ / bỏ lưu trữ lần thi ở Lịch sử thi. Chỉ ca ĐÃ ĐÓNG mới lưu trữ được.
+    archived: z.boolean().optional(),
     // PR2.12 — Per-session mode. Khi đổi sang open_code, service tự sinh
     // openCode mới nếu chưa có.
     accessMode: z
@@ -833,7 +835,17 @@ async function updateExamSessionImpl(
 ): Promise<{ capClampedTo?: number }> {
   const s = await db.examSession.findUnique({
     where: { id: sessionId },
-    select: { roundId: true, examId: true, maxCandidates: true, createdById: true },
+    select: {
+      roundId: true,
+      examId: true,
+      maxCandidates: true,
+      createdById: true,
+      status: true,
+      archivedAt: true,
+      opensAt: true,
+      closesAt: true,
+      timingMode: true,
+    },
   });
   if (!s) throw new ExamError("schedule_not_found");
   await assertCanEditSession(actorUserId, s, db);
@@ -843,6 +855,11 @@ async function updateExamSessionImpl(
     throw new ExamError("validation_failed", parsed.error.flatten());
   const d = parsed.data;
   if (Object.keys(d).length === 0) return {};
+
+  // Lưu trữ chỉ cho ca đã đóng: ca đang mở hay chưa tới giờ mà biến khỏi danh
+  // sách thì giảng viên mất đường giám sát. Bỏ lưu trữ thì không kiểm gì.
+  if (d.archived === true && sessionOpenState(s, new Date()) !== "closed")
+    throw new ExamError("validation_failed", { reason: "session_not_closed" });
 
   // Số thí sinh tối đa: không vượt gói, nhưng cũng không làm giảm số đã chụp
   // (ca tạo lúc gói lớn, hoặc gói vừa bị hạ).
@@ -929,6 +946,16 @@ async function updateExamSessionImpl(
           : {}),
         ...(savedCap !== undefined ? { maxCandidates: savedCap } : {}),
         ...(d.status !== undefined ? { status: d.status } : {}),
+        ...(d.archived !== undefined
+          ? {
+              archivedAt: d.archived ? (s.archivedAt ?? new Date()) : null,
+              // Ca lưu trữ kiểu cũ mang status = archived: bỏ lưu trữ thì về
+              // "closed" (đúng nghĩa vì chỉ ca đã đóng mới lưu trữ được).
+              ...(!d.archived && s.status === "archived" && d.status === undefined
+                ? { status: "closed" as const }
+                : {}),
+            }
+          : {}),
         ...(d.accessMode !== undefined ? { accessMode: d.accessMode } : {}),
         ...openCodePatch,
       },

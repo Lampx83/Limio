@@ -5,6 +5,8 @@ import { copyText } from "@/lib/clipboard";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Archive,
+  ArchiveRestore,
   BarChart3,
   CalendarClock,
   Check,
@@ -139,6 +141,8 @@ function Row({
   const [openRooms, setOpenRooms] = useState(false);
   const [del, setDel] = useState<DeleteState>(null);
   const [delBusy, setDelBusy] = useState(false);
+  const [archBusy, setArchBusy] = useState(false);
+  const [archErr, setArchErr] = useState<string | null>(null);
 
   // Lần thi dùng mã cấp riêng hoặc vào bằng tài khoản thì không có link chung
   // để phát cho cả lớp.
@@ -206,26 +210,35 @@ function Row({
     }
   };
 
-  const doArchive = async () => {
-    setDelBusy(true);
+  // Lưu trữ / bỏ lưu trữ: chỉ ẩn khỏi danh sách chính, không đổi gì với bài làm.
+  // `fromDialog` = bấm từ hộp thoại xoá (ca có bài) nên báo lỗi ngay trong hộp.
+  const setArchived = async (next: boolean, fromDialog = false) => {
+    if (fromDialog) setDelBusy(true);
+    else setArchBusy(true);
     try {
       const res = await fetch(apiUrl(`/api/exam-sessions/${r.sessionId}`), {
         method: "PATCH",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ status: "archived" }),
+        body: JSON.stringify({ archived: next }),
       });
       if (!res.ok) {
-        setDel({ kind: "error", message: "Không lưu trữ được ca. Vui lòng thử lại." });
+        const msg = next ? "Không lưu trữ được ca. Vui lòng thử lại." : "Không bỏ lưu trữ được ca. Vui lòng thử lại.";
+        if (fromDialog) setDel({ kind: "error", message: msg });
+        else setArchErr(msg);
         return;
       }
       setDel(null);
       router.refresh();
     } catch {
-      setDel({ kind: "error", message: "Mất kết nối khi lưu trữ ca. Vui lòng thử lại." });
+      const msg = "Mất kết nối. Vui lòng thử lại.";
+      if (fromDialog) setDel({ kind: "error", message: msg });
+      else setArchErr(msg);
     } finally {
-      setDelBusy(false);
+      if (fromDialog) setDelBusy(false);
+      else setArchBusy(false);
     }
   };
+  const doArchive = () => setArchived(true, true);
 
   const kind = RUN_KIND[runKind(r)];
 
@@ -509,7 +522,7 @@ function Row({
             />
           </button>
         )}
-        {r.timingMode === "manual" && (
+        {r.timingMode === "manual" && !r.archived && (
           <button
             type="button"
             onClick={() => toggle(!r.isOpen)}
@@ -528,17 +541,45 @@ function Row({
             {busy ? "…" : r.isOpen ? "Đóng ca" : "Mở lại"}
           </button>
         )}
+        {/* Chỉ ca đã đóng mới lưu trữ được (server cũng chặn): ca đang mở mà biến
+            khỏi danh sách thì mất đường giám sát. */}
+        {(r.archived || !r.isOpen) && (
+          <button
+            type="button"
+            onClick={() => setArchived(!r.archived)}
+            disabled={archBusy}
+            className={`${BTN} ${r.timingMode === "manual" && !r.archived ? "" : "ml-auto"}`}
+            title={
+              r.archived
+                ? "Đưa lần thi này về danh sách chính"
+                : "Cất lần thi này vào mục Đã lưu trữ — kết quả vẫn giữ nguyên, bỏ lưu trữ được bất cứ lúc nào"
+            }
+          >
+            {r.archived ? (
+              <ArchiveRestore className="h-3.5 w-3.5 text-faint" />
+            ) : (
+              <Archive className="h-3.5 w-3.5 text-faint" />
+            )}
+            {archBusy ? "…" : r.archived ? "Bỏ lưu trữ" : "Lưu trữ"}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setDel({ kind: "confirm" })}
           disabled={delBusy}
-          className={`${BTN} ${r.timingMode === "manual" ? "" : "ml-auto"} text-danger-700`}
+          className={`${BTN} ${r.timingMode === "manual" && !r.archived ? "" : r.archived || !r.isOpen ? "" : "ml-auto"} text-danger-700`}
           title="Xoá ca thi này"
         >
           <Trash2 className="h-3.5 w-3.5" />
           Xoá
         </button>
       </div>
+
+      {archErr && (
+        <p role="alert" className="px-4 pb-2 text-xs text-danger-700">
+          {archErr}
+        </p>
+      )}
 
       {del && (
         <DeleteDialog
@@ -548,6 +589,7 @@ function Row({
           onCancel={() => setDel(null)}
           onConfirm={doDelete}
           onArchive={doArchive}
+          canArchive={!r.isOpen}
         />
       )}
 
@@ -606,6 +648,7 @@ function DeleteDialog({
   onCancel,
   onConfirm,
   onArchive,
+  canArchive,
 }: {
   state: NonNullable<DeleteState>;
   title: string;
@@ -613,6 +656,8 @@ function DeleteDialog({
   onCancel: () => void;
   onConfirm: () => void;
   onArchive: () => void;
+  /** Chỉ ca đã đóng mới lưu trữ được. */
+  canArchive: boolean;
 }) {
   return (
     <div
@@ -644,7 +689,11 @@ function DeleteDialog({
               Ca có bài làm được giữ lại để bảo toàn kết quả và lịch sử thi.
             </p>
             <p className="mt-2 text-sm text-muted">
-              Bạn có thể <b>lưu trữ</b> ca thay vì xoá. Dữ liệu được giữ nguyên.
+              {canArchive ? (
+                <>Bạn có thể <b>lưu trữ</b> ca thay vì xoá. Dữ liệu được giữ nguyên, xem lại ở mục “Đã lưu trữ”.</>
+              ) : (
+                <>Hãy đóng ca trước. Ca đã đóng thì bạn có thể <b>lưu trữ</b> thay vì xoá, dữ liệu được giữ nguyên.</>
+              )}
             </p>
           </>
         )}
@@ -676,6 +725,7 @@ function DeleteDialog({
               <button type="button" onClick={onCancel} disabled={busy} className={BTN}>
                 Đóng
               </button>
+              {canArchive && (
               <button
                 type="button"
                 onClick={onArchive}
@@ -684,6 +734,7 @@ function DeleteDialog({
               >
                 {busy ? "Đang lưu trữ…" : "Lưu trữ ca"}
               </button>
+              )}
             </>
           )}
           {state.kind === "error" && (
