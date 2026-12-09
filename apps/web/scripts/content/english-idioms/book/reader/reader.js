@@ -220,6 +220,7 @@
     seek.setAttribute("aria-label", "Move through the film");
     const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm), widen(video));
     studioPills(id, node, "on-screen");
+    dictationPill(id, node, "on-screen");
     const dress = (state) => {
       node.dataset.state = state;
       tap.innerHTML = `<span class="knob">${state === "ended" ? AGAIN : PLAY}</span>`;
@@ -297,7 +298,7 @@
     const marquee = el("div", { className: "marquee" }, video);
     openSheet(filmName(id), marquee);
     studioPills(id, marquee, "under");
-    dictationPill(id, marquee);
+    dictationPill(id, marquee, "under");
     $("sheet").classList.add("cinema");
     video.play()?.catch(() => {});
   }
@@ -462,14 +463,15 @@
     if (!DICTATION.has(id)) DICTATION.set(id, fetch(asset(`videos/${id}-dictation.json`)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
     return DICTATION.get(id);
   };
-  function dictationPill(id, into) {
+  function dictationPill(id, into, className = "") {
     if (!/^bai\d+[a-f]$/.test(id)) return;
     dictationData(id).then((data) => {
       if (!data?.lines?.length) return;
-      const pill = el("button", { className: "pill", type: "button", textContent: "✎ Dictation: listen and type" });
+      const pill = el("button", { className: "pill", type: "button", textContent: "✎ Dictation" });
+      pill.title = "Listen to the film and type what you hear";
       for (const type of ["pointerdown", "wheel"]) pill.addEventListener(type, (event) => event.stopPropagation());
       pill.addEventListener("click", (event) => { event.stopPropagation(); openDictation(id); });
-      const row = into.querySelector(".studio-pills") ?? into.appendChild(el("div", { className: "studio-pills under" }));
+      const row = into.querySelector(".studio-pills") ?? into.appendChild(el("div", { className: `studio-pills ${className}` }));
       row.append(pill);
     });
   }
