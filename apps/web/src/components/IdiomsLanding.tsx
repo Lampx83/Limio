@@ -327,14 +327,11 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                 </div>
               ))}
             </dl>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <Link href={start} prefetch={false} className="id-cta inline-flex items-center gap-2 rounded-full bg-[#dcb461] px-8 py-4 text-sm font-bold text-[#2f2108] shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-white">
+            {/* Một nút thôi, bấm là đọc Book 1 (thầy 09/12/2026: «để 1 nút thôi, khi bấm vào thì là đọc book 1») */}
+            <div className="mt-9 flex justify-center lg:justify-start">
+              <Link href={read} prefetch={false} className="id-cta inline-flex items-center gap-2 rounded-full bg-[#dcb461] px-8 py-4 text-sm font-bold text-[#2f2108] shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-white">
                 {c.start}
                 <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link href={read} prefetch={false} className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-white/10">
-                <BookOpen className="h-4 w-4" aria-hidden />
-                {c.readBook}
               </Link>
             </div>
           </div>
