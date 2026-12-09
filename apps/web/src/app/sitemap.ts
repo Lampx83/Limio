@@ -5,6 +5,7 @@ import { absoluteUrl } from "@/lib/seo";
 import { models3dOf } from "@/lib/ar/models3d";
 import models3d from "@/lib/ar/models3d.json";
 import { IDIOMS_LANDING_LANGUAGES, IDIOMS_SLUG, idiomsLandingPath } from "@/lib/idiomsLanding";
+import { VI_IDIOMS_PATH, VI_IDIOMS_SLUG } from "@/lib/vietnameseIdiomsLanding";
 
 /**
  * `/sitemap.xml`
@@ -14,7 +15,7 @@ import { IDIOMS_LANDING_LANGUAGES, IDIOMS_SLUG, idiomsLandingPath } from "@/lib/
  *  - `/catalog/[slug]` của mọi khoá đã publish (trang giới thiệu luôn công khai)
  *  - `/learn/[slug]/lessons/[id]` chỉ của khoá `publicAccess` — khoá khác sẽ
  *    redirect về signin, đưa vào sitemap là tự khai báo link hỏng với Google.
- *  - trang giới thiệu riêng của khoá (`/english-idioms`, hai bản ngôn ngữ kèm
+ *  - trang giới thiệu riêng của khoá (`/english-idioms`, `/vietnamese-idioms`; bản English có hai ngôn ngữ kèm
  *    hreflang) và trang nhân vật 3D `/3d/<khoá>/<mã>` của khoá đã publish.
  *  Không đưa sách lật `/read/…`: cần đăng nhập.
  *
@@ -129,6 +130,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
     : [];
 
+  const viIdioms = published.get(VI_IDIOMS_SLUG);
+  const viLandingRoutes: MetadataRoute.Sitemap = viIdioms
+    ? [
+        {
+          url: absoluteUrl(VI_IDIOMS_PATH),
+          ...((viIdioms.updatedAt ?? viIdioms.publishedAt) ? { lastModified: (viIdioms.updatedAt ?? viIdioms.publishedAt)! } : {}),
+          changeFrequency: "weekly" as const,
+          priority: 0.9,
+        },
+      ]
+    : [];
+
   const model3dRoutes: MetadataRoute.Sitemap = Object.keys(models3d)
     .filter((slug) => published.has(slug))
     .flatMap((slug) =>
@@ -139,5 +152,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     );
 
-  return [...staticRoutes, ...landingRoutes, ...courseRoutes, ...model3dRoutes, ...lessonRoutes];
+  return [...staticRoutes, ...landingRoutes, ...viLandingRoutes, ...courseRoutes, ...model3dRoutes, ...lessonRoutes];
 }
