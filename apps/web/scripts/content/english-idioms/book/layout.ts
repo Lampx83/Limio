@@ -28,6 +28,42 @@ const CHAPTERS: Record<string, Chapter> = {
   "beat around the bush": { accent: "#3f6b3a", motif: "bush", quote: "Some bete the bussh and some the byrdes take.", cite: "Generydes, a poem of about 1440, as quoted by The Phrase Finder" },
   "spill the tea": { accent: "#86640b", motif: "teacup", quote: "the exact origins of tea as gossip are murky", cite: "Dave Wilton, Wordorigins.org, 2026" },
 };
+/**
+ * Tranh nguyên trang đứng trước câu chuyện «Did you know?» / «Behind the words» của Book 1, vẽ đúng chính câu chuyện đó
+ * (thầy 09/12/2026: «ảnh cần phù hợp nhé, đang để nhiều ảnh ko liên quan lắm»; duyệt mẫu Lesson 1 cùng ngày). Tệp là assets/art-og-<khoá>.webp,
+ * sinh trên máy 232 (~/idiom-film/out/nguon-goc). Chưa có tệp thì trang này vẫn dùng tranh trang trí như cũ (has() quyết định).
+ */
+const STORY_PLATES: Record<string, { art: string; caption: string }> = {
+  "practice makes perfect": { art: "og-practice", caption: "John Adams writes in his diary by candlelight, around 1761." },
+  "lend a hand": { art: "og-lend", caption: "A young farmer lends an old woman a hand up onto his cart." },
+  "take it easy": { art: "og-easy", caption: "An evening on the porch, slow and calm." },
+  "a piece of cake": { art: "og-cake", caption: "Pilots share cake on an English airfield in the 1940s." },
+  "get a move on": { art: "og-move", caption: "A cart driver gets his horse moving down a busy street." },
+  "easier said than done": { art: "og-easier", caption: "A schoolroom in the late 1400s, where pupils learned the old saying." },
+  "hit the nail on the head": { art: "og-nail", caption: "Margery Kempe tells her life story to a scribe, around 1438." },
+  "get the picture": { art: "og-picture", caption: "The last pieces go in, and the picture makes sense." },
+  "don't judge a book by its cover": { art: "og-book", caption: "A Boston newspaper office in 1849." },
+  "miss the point": { art: "og-point", caption: "An arrow flies past its mark." },
+  "learn by heart": { art: "og-heart", caption: "Aristotle believed the heart was the home of memory." },
+  "love at first sight": { art: "og-sight", caption: "Hero and Leander see each other for the first time." },
+  "break the ice": { art: "og-ice", caption: "Sailors break the ice so the first boat can get through." },
+  "break someone's heart": { art: "og-heartbreak", caption: "A heartbroken hero on Shakespeare’s stage." },
+  "long time no see": { art: "og-longtime", caption: "Two old friends meet again on an American street in the 1890s." },
+  "fall in love": { art: "og-fall", caption: "Love can come as suddenly as sleep." },
+  "none of someone's business": { art: "og-business", caption: "Busy bees, and a neighbor peeking where he should not." },
+  "don't get your hopes up": { art: "og-hopes", caption: "What goes up can come down." },
+  "wait and see": { art: "og-wait", caption: "Prime Minister Asquith in Parliament, 1910." },
+  "sleep on it": { art: "og-sleep", caption: "King Henry VIII sleeps on the matter, 1519." },
+  "plan of action": { art: "og-plan", caption: "A plan drawn on a map, step by step." },
+  "go with the flow": { art: "og-flow", caption: "Let the river carry you." },
+  "make up one's mind": { art: "og-mind", caption: "Putting your thoughts together to decide." },
+  "scared to death": { art: "og-scared", caption: "A fright on a London street in the 1840s." },
+  "green with envy": { art: "og-green", caption: "Shakespeare’s green-eyed monster." },
+  "peace of mind": { art: "og-peace", caption: "A calm mind with no worries." },
+  "the last straw": { art: "og-straw", caption: "One more straw, and the camel’s back breaks." },
+  "don't cry over spilled milk": { art: "og-milk", caption: "No weeping for shed milk." },
+  "lose one's temper": { art: "og-temper", caption: "In old medicine, a good temper was a good balance." },
+};
 const ACCENTS = ["#93292f", "#9c440e", "#34436f", "#8e3a62", "#3f6b3a", "#86640b"];
 const CYCLE: MotifName[] = ["curtain", "flame", "ear", "heart", "bush", "teacup"];
 /** Thành ngữ chưa khai kiểu riêng thì lấy màu và hoạ tiết theo thứ tự của nó trong bài. */
@@ -220,7 +256,8 @@ const storyHeading = (idiom: Idiom) => (idiom.origin?.kind === "words" ? "Behind
 
 /** Trang trước câu chuyện: huy hiệu lớn và một câu trích chép từ chính câu chuyện. */
 function storyOpener(idiom: Idiom, n: number, has: Has, fallback: number): Page {
-  const { accent, quote, cite, motif, plate: drawn } = chapterOf(idiom.name, n);
+  const { accent, quote, cite, motif, plate: own } = chapterOf(idiom.name, n);
+  const drawn = own ?? STORY_PLATES[idiom.name.replace(/’/g, "'")];
   if (drawn && has(drawn.art)) return { folio: false, frame: false, accent, art: plate(drawn.art, drawn.caption, motif) };
   if (!quote || !cite) {
     return { folio: false, frame: false, accent, art: `<figure class="plate"><div><img src="assets/${spot(fallback)}" alt=""></div><figcaption>${storyHeading(idiom)} «${idiom.name}»</figcaption>${fleuron(motif)}</figure>` };
