@@ -93,6 +93,44 @@ def story_plates():
     return out
 
 
+def tkey(t):
+    """Khoá so khớp tên thành ngữ như lib/ar/cards.ts termKey: chữ thường, dấu nháy cong thành thẳng, gọn khoảng trắng."""
+    return re.sub(r"\s+", " ", t.lower().replace("\u2019", "'")).strip()
+
+
+def ar_sources():
+    """(tập khoá thành ngữ đã có tệp nhận diện tranh, {khoá: số khung} nhân vật 3D xoay). Đọc ar/book-pictures.json và src/lib/ar/models3d.json."""
+    pics, spins = set(), {}
+    try:
+        pics = {tkey(x["term"]) for x in json.load(open(os.environ.get("XEM_AR_PICS", os.path.join(HERE, "..", "ar", "book-pictures.json")), encoding="utf-8"))}
+    except OSError:
+        pass
+    try:
+        m = json.load(open(os.environ.get("XEM_AR_3D", os.path.join(HERE, "..", "..", "..", "..", "src", "lib", "ar", "models3d.json")), encoding="utf-8"))
+        for x in m.get("english-idioms", []):
+            spins[tkey(x["term"])] = x["frames"]
+    except OSError:
+        pass
+    return pics, spins
+
+
+def ar_comp(name, vc, film, pics, spins):
+    """Khi quét tranh trong sách bằng «Ống kính thành ngữ» (components/ar/IdiomLens.tsx), thầy chốt (09/12/2026): mỗi lần quét ra MỘT NHÂN VẬT 3D XOAY
+    đè lên tranh, để người học thấy thú vị, ấn tượng và nhớ từ tốt hơn. Phim ráp hay thẻ nghĩa chỉ là thứ thay thế tạm khi chưa có nhân vật, nên không tính là đủ."""
+    t = "Nhân vật 3D xoay hiện ra khi quét AR (chĩa camera vào tranh trong sách)"
+    k = tkey(name)
+    have = []
+    if k not in pics:
+        have.append("chưa có tệp nhận diện tranh nên quét chưa ra gì")
+    if k in spins:
+        under = "nghĩa" + (", ví dụ" if vc and vc.get("example") else "") + (", nút nghe đọc cụm" if vc and vc.get("audioUrl") else "")
+        scan = "" if k in pics else " (nhưng chưa có tệp nhận diện tranh nên chưa quét được)"
+        return comp("ar", G_TEXT, t, "idiom", "text", f"Nhân vật 3D xoay trên tranh ({spins[k]} khung hình); bên dưới hiện {under}.{scan}", "ok" if k in pics else "wip", scan.strip(" ()"))
+    now = "phim ráp chạy đè lên tranh" if film else ("thẻ nghĩa" if vc and vc.get("meaning") else "không có gì")
+    have.append(f"chưa dựng nhân vật 3D; nếu quét lúc này chỉ ra {now}")
+    return comp("ar", G_TEXT, t, "idiom", "text", None, "todo", "Chưa có: " + "; ".join(have))
+
+
 def plate_file(art):
     """Tệp tranh đã vẽ: art-<khoá>.webp trong tệp sách, hoặc bản mẫu PNG <bài>-<tên>.png ở out/nguon-goc."""
     short = art[3:] if art.startswith("og-") else art
@@ -237,6 +275,7 @@ def main():
     bdata = bookslib.load()
 
     plates = story_plates()
+    ar_pics, ar_spins = ar_sources()
     web = json.load(open(LESSONS, encoding="utf-8"))
     syl = json.load(open(os.path.join(SYLL, "syllabus.json"), encoding="utf-8"))
     names = json.load(open(os.path.join(SYLL, "module_names.json"), encoding="utf-8"))
@@ -362,8 +401,8 @@ def main():
                     else:
                         cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", None, "todo", "Chưa vẽ: sách đang dùng tranh trang trí chung cho trang này"))
                 cs.append(comp("more", G_TEXT, "Đọc thêm: liên kết từ điển", "idiom", "links", p.get("more"), ok(p.get("more"))))
-                cs.append(comp("ar", G_TEXT, "Dấu AR (quét tranh bằng điện thoại)", "idiom", "text", p.get("ar"), ok(p.get("ar"))))
                 vc = vocab.get(name.lower())
+                cs.append(ar_comp(name, vc, p.get("film"), ar_pics, ar_spins))
                 cs.append(comp("vocab", G_PRACTICE, "Thẻ ôn từ (lật thẻ: nghĩa, ví dụ, tình huống)", "idiom", "vocab",
                                dict(meaning=vc.get("meaning"), example=vc.get("example"), situation=vc.get("situation"), audio=vc.get("audioUrl")) if vc else None, ok(vc)))
                 cs.append(comp("picture", G_MEDIA, "Tranh minh hoạ trên bài web", "idiom", "image", p.get("picture"), ok(p.get("picture"))))
