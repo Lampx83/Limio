@@ -447,3 +447,8 @@ textarea.pen:focus::placeholder { color: transparent; }
   .studio-side { grid-column: 1; background: none; padding: 0; top: 4px; }
   .studio > .studio-panel { grid-column: 2; }
   .studio .stage { width: 100%; }
+
+/* Phóng to: mức cố định, kéo để xem; nút kính lúp hiện mức đang dùng (góp ý người dùng 09/12/2026) */
+.stage.zoomed { cursor: grab; }
+.stage.zoomed:active { cursor: grabbing; }
+#zoom[data-level]::after { content: attr(data-level); font: 700 11px/1 inherit; margin-left: 2px; }
