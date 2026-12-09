@@ -46,6 +46,19 @@ const book1 = Object.fromEntries(
   }),
 );
 
+// Sách lật HSK 1 (thư mục scripts/content/hsk-book): `hk1` là cả khoá, `hk1q<quyển>l<số bài trong chủ đề>` dẫn tới từng bài của quyển.
+// Quyển 1 = Chủ đề 1: Bài mở đầu, Khởi động, Bài khoá 1–3, Bài tập tổng hợp.
+const HSK1 = "/learn/hsk-1-goc";
+const HSK1_Q1 = [
+  "0c986271-0b21-4989-9aae-5cc9d64a8942",
+  "47a3e712-9954-451b-ac04-d666d553ee7f",
+  "a3ee1a91-0a43-4bc7-b1db-873c95c37518",
+  "4104b956-5378-422f-a5aa-3c18c8c258f4",
+  "b3ad9275-bdd4-4df1-b209-f29b3f0d1394",
+  "731e81de-b962-44e7-96d0-0f2afa249ed5",
+];
+const hsk1 = Object.fromEntries([["hk1", HSK1], ...HSK1_Q1.map((id, i) => [`hk1q1l${i}`, `${HSK1}/lessons/${id}`])]);
+
 // Sách mẫu in theo Bài 1 cũ (4 thành ngữ). Từ 05/12/2026 khoá dạy 6 thành ngữ một bài nên bốn cụm đó nằm ở bốn bài khác nhau.
 const LINKS: Record<string, string> = {
   ei: BOOK_FALLBACK,
@@ -62,6 +75,7 @@ const LINKS: Record<string, string> = {
   // Quiz của bài giữ nhiều cụm của cuốn này nhất.
   ei501q: `${COURSE}/lessons/${L35}?tab=tasks#bai-tap`,
   ...book1,
+  ...hsk1,
   // Trang lịch ôn của các Book: thẻ ôn của cả khoá.
   eir: `${COURSE}/flashcards`,
   // Xem 360° (không cần đăng nhập): mỗi nhân vật 3D một trang riêng, lib/ar/models3d.json.

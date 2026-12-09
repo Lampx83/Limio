@@ -24,7 +24,15 @@ PROBE = """(fonts) => {
     const rect = (e) => { const q = e.getBoundingClientRect(); return { x: q.left - box.left, y: q.top - box.top, w: q.width, h: q.height }; };
     return {
       n: +page.dataset.page, x: box.left + scrollX, y: box.top + scrollY,
-      hot: [...page.querySelectorAll('[data-link]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ link: el.dataset.link, ...rect(el) })),
+      hot: [...page.querySelectorAll('[data-link],[data-audio],[data-video]')].filter(el => el.getBoundingClientRect().width > 0)
+        .map(el => ({ link: el.dataset.link || null, audio: el.dataset.audio || null, video: el.dataset.video || null, tile: el.classList.contains('qr'), ...rect(el) })),
+      write: [...page.querySelectorAll('[data-write]')].map(el => {
+        const r = rect(el), first = el.querySelector(':scope > i');
+        // dòng kẻ: cao bằng một <i>; số dòng = chiều cao / một dòng
+        const pitch = first ? first.getBoundingClientRect().height : r.h;
+        const lines = Math.max(1, Math.floor(r.h / pitch + 0.05));
+        return { key: el.dataset.write, lines, ...r, h: lines * pitch };
+      }),
     };
   });
   return { missing, broken, pages, over: window.__over, read: window.__read };
@@ -40,6 +48,18 @@ def fractions(r):
     return {"x": clamp((r["x"] - BLEED) / TRIM_W), "y": clamp((r["y"] - BLEED) / TRIM_H),
             "w": clamp(min(r["w"], TRIM_W) / TRIM_W),
             "h": clamp((min(r["y"] + r["h"], BLEED + TRIM_H) - max(r["y"], BLEED)) / TRIM_H)}
+
+
+def spot(h):
+    """Một vùng bấm trên ảnh trang: phim (video), nút Nghe (audio), ô mở liên kết (QR là `tile`, bản in có mã, bản online là nút)."""
+    out = {"video": h.get("video"), "quiz": False, **fractions(h)}
+    if h.get("audio"):
+        out["audio"] = h["audio"]
+    elif h["link"] and not h.get("video"):
+        out["link"] = h["link"]
+        if h["tile"]:
+            out["tile"] = True
+    return out
 
 
 def main(folder):
@@ -59,7 +79,8 @@ def main(folder):
             page.screenshot(path=str(base / "pages" / f"{s['n']:02d}.jpg"), type="jpeg", quality=86, full_page=True,
                             clip={"x": s["x"] + BLEED, "y": s["y"] + BLEED, "width": TRIM_W, "height": TRIM_H})
         browser.close()
-    out = [{"n": s["n"], "hot": [{"video": None, "quiz": False, "link": h["link"], **fractions(h)} for h in s["hot"]], "write": []} for s in info["pages"]]
+    out = [{"n": s["n"], "hot": [spot(h) for h in s["hot"]],
+            "write": [{"key": w["key"], "lines": w["lines"], **fractions(w)} for w in s["write"]]} for s in info["pages"]]
     (base / "book.json").write_text(json.dumps({"width": 1440, "height": 1776, "pages": out}))
     (base / "read.json").write_text(json.dumps(info["read"], ensure_ascii=False))
     over, missing, broken = info["over"], info["missing"], info["broken"]
