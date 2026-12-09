@@ -314,6 +314,23 @@ jobs:
         if: always() && steps.ci-gate.outputs.skip != 'true'
         run: docker image prune -f
 
+      # `image prune -f` chỉ xoá image không có tag; mỗi lần deploy lại để lại 4 image có tag
+      # (web, worker, migrate, cron) theo SHA nên ổ đĩa đầy dần. Ngày 08/12/2026 server HUST có
+      # ~790 image (510 GB) và deploy hỏng cả ngày vì hết chỗ. Giữ 5 tag mới nhất mỗi repo;
+      # `docker rmi` (không -f) từ chối xoá image đang có container dùng nên an toàn.
+      # Không chặn deploy nếu bước này lỗi.
+      - name: Prune old tagged images
+        if: always() && steps.ci-gate.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          KEEP=5
+          for repo in $(docker images --format '{{.Repository}}' | grep '^feedbackme/' | sort -u); do
+            docker images "$repo" --format '{{.Repository}}:{{.Tag}}' | tail -n +$((KEEP + 1)) \
+              | xargs -r -n 20 docker rmi || true
+          done
+          docker builder prune -f --filter until=168h || true
+          df -h / | tail -1
+
       - name: Summary
         if: success() && steps.ci-gate.outputs.skip != 'true'
         run: |
