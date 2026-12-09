@@ -144,9 +144,9 @@ function edtechPage(volume: Volume): Page {
     ["qr", "Square codes", "Scan a code on any page and the matching film, audio or exercise opens on limio.vn."],
     ...(volume.lessons.some((l) => l.ar) ? ([["ar", "Pictures that come alive", "Hold your phone over a picture with the AR seal and it plays its film."]] as Tool[]) : []),
     ["write", "Rosie reads your sentence", "In the online book, write your own sentence with an idiom. Rosie fixes only what needs fixing and adds one tip."],
-    ["speak", "Say it with Rosie", "Under each idiom, tap the microphone in the online book and say your sentence out loud. Rosie listens and helps."],
+    ["speak", "Say it with Rosie", "In the online book, tap the microphone under an idiom and say your sentence out loud. Rosie listens, scores how clear you sounded and lets you hear yourself."],
     ["review", "Review at the right time", `Come back to each lesson 1, 3, 7, 14 and 30 days later. The plan on page ${pageOf("Your review plan")} keeps track.`],
-    ...(songOf(volume) ? ([["song", "Sing along", "A song puts the idioms to music. Listen for them, then sing with Rosie."]] as Tool[]) : []),
+    ...(songOf(volume) ? ([["song", "Sing along", "A song puts the idioms to music. Online, fill in the missing words with the subtitles off, then sing karaoke."]] as Tool[]) : []),
   ];
   return {
     cls: "edtech-page",
@@ -296,7 +296,7 @@ function songPage(head: string, song: Song, qr: Qr, id: string, code: string, sc
     cls: "dense song-page",
     head,
     title: "Sing along",
-    body: `<h2>Sing along</h2><p class="lede">${song.about} ${songIdioms(song).length} idioms from ${scope} are in it: listen for them, then sing with Rosie.</p>
+    body: `<h2>Sing along</h2><p class="lede">${song.about} ${songIdioms(song).length} idioms from ${scope} are in it: listen for them, then sing with Rosie. Online, you can also fill the gaps or sing karaoke.</p>
       <figure class="still song-still" data-video="${id}" data-onpage><img src="assets/phim-${id}.jpg" alt="">${CORNERS}<figcaption>${song.title}</figcaption></figure>
       <!--print--><div class="film-qr song-qr">${qrBlock(qr, code, "Play the song", "Scan, then sing along.", `data-video="${id}"`)}</div><!--/print-->
       <div class="lyrics">${song.verses.map(verse).join("")}</div>`,

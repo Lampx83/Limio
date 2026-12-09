@@ -23,3 +23,4 @@ Chưa xác minh: bài web ở máy chủ HUST (`limio.hust.edu.vn`, DB riêng) c
 (`web-parity.ts`) khi thầy cần.
 Cách chạy lại phần web: chép `web-parity.ts`, `webParity.ts`, `lookups.json`, `source/book1.json`, `../ar/book-pictures.json` sang `english-idioms/` của 224,
 rồi `docker exec -w /app/apps/web idiom-video-en npx tsx scripts/content/english-idioms/book/web-parity.ts --backup /idiom-home/parity-backups [--dry-run]`.
+| «Song studio» (điền từ có phụ đề bật/tắt, karaoke), điểm «nói rõ» + nghe lại giọng | có (chỉ ở sách lật online) | không có | **không đưa lên web** (09/12/2026, góp ý thầy Báu): cần video nền không chữ + mốc từng chữ (`studio_assets.py`); web đã có phòng nói «Speak with Rosie» |
