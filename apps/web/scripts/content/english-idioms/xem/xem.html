@@ -6,131 +6,144 @@
 <meta name="robots" content="noindex,nofollow">
 <title>English Idioms — mỗi thành ngữ có gì</title>
 <style>
-:root{--ink:#1d2433;--mute:#667085;--line:#d9dee7;--bg:#f6f7f9;--card:#fff;
+:root{--ink:#1d2433;--mute:#667085;--line:#d9dee7;--bg:#f3f5f8;--card:#fff;
 --idiom:#1d4ed8;--idiom-bg:#e7efff;--lesson:#b45309;--lesson-bg:#fff1dc;--book:#047857;--book-bg:#dff6ec;--series:#6d28d9;--series-bg:#efe6ff}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:.7rem 1rem}
-header h1{margin:0 0 .5rem;font-size:1.05rem}
-.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-select,input[type=search]{font:inherit;padding:.4rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:#fff;max-width:100%}
-select{min-width:14rem}
-.filters{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.5rem;font-size:.85rem}
-.filters label{display:inline-flex;gap:.3rem;align-items:center;cursor:pointer}
-main{max-width:62rem;margin:0 auto;padding:1rem}
-.idiom-head{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;margin:.3rem 0 .2rem}
-.idiom-head h2{margin:0;font-size:1.6rem}
-.sub{color:var(--mute);font-size:.9rem}
-.summary{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1rem}
-.pill{padding:.15rem .6rem;border-radius:99px;font-size:.8rem;font-weight:600;background:#eef0f4}
-.legend{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .8rem;margin:0 0 1rem;font-size:.85rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
-.badge{display:inline-block;padding:.05rem .5rem;border-radius:.3rem;font-size:.75rem;font-weight:700;white-space:nowrap}
-.s-idiom{background:var(--idiom-bg);color:var(--idiom)}
-.s-lesson{background:var(--lesson-bg);color:var(--lesson)}
-.s-book{background:var(--book-bg);color:var(--book)}
-.s-series{background:var(--series-bg);color:var(--series)}
-h3.group{margin:1.6rem 0 .5rem;font-size:1rem;color:#334155;border-bottom:2px solid var(--line);padding-bottom:.25rem}
-.card{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:.5rem;padding:.7rem .9rem;margin:.55rem 0}
-.card.c-idiom{border-left-color:var(--idiom)}.card.c-lesson{border-left-color:#e08a1e}.card.c-book{border-left-color:#10a37a}.card.c-series{border-left-color:#8b5cf6}
-.card.missing{background:#fbfbfc}
-.card-top{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;margin-bottom:.35rem}
-.card-top b{font-size:.95rem}
-.st{font-size:.78rem;font-weight:700;padding:.05rem .45rem;border-radius:.3rem}
-.st-ok{background:#dcfce7;color:#166534}.st-wip{background:#fef3c7;color:#92400e}.st-todo{background:#fee2e2;color:#991b1b}.st-na{background:#eef0f4;color:#475467}.st-unk{background:#e0e7ff;color:#3730a3}
-.note{color:var(--mute);font-size:.82rem}
-.shared-with{font-size:.8rem;color:var(--mute);margin:.2rem 0 .4rem}
-.shared-with a{color:inherit;text-decoration:underline;cursor:pointer}
-img.pic{max-width:100%;max-height:420px;border-radius:.4rem;border:1px solid var(--line);display:block}
-video{max-width:100%;max-height:420px;border-radius:.4rem;background:#000}
-audio{width:100%;max-width:30rem}
-.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.6rem}
-.frames figure{margin:0}.frames figcaption{font-size:.78rem;color:var(--mute);margin-top:.15rem}
-ul.ex{margin:.2rem 0;padding-left:1.2rem}
-table.t{border-collapse:collapse;font-size:.88rem;width:100%}
-table.t td,table.t th{border:1px solid var(--line);padding:.25rem .5rem;text-align:left;vertical-align:top}
-details{margin:.3rem 0}summary{cursor:pointer;color:var(--idiom);font-weight:600;font-size:.88rem}
-.q{border-top:1px dashed var(--line);padding:.35rem 0;font-size:.88rem}
-.q .ok{color:#166534;font-weight:700}
-.script .shot{border-top:1px dashed var(--line);padding:.4rem 0;font-size:.88rem}
-.script .shot:first-child{border-top:0}
-.who{display:inline-block;background:#eef0f4;border-radius:.3rem;padding:0 .35rem;margin-right:.2rem;font-size:.78rem}
-.port{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem}
-.port figure{margin:0;font-size:.78rem}.port img{width:100%;border-radius:.4rem;border:1px solid var(--line)}
-.port .none{height:8rem;border:1px dashed var(--line);border-radius:.4rem;display:flex;align-items:center;justify-content:center;color:var(--mute);background:#fafafa}
-.empty{color:var(--mute);font-style:italic}
+html,body{height:100%}
+body{margin:0;font:13.5px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:.45rem .8rem;display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:center}
+header h1{margin:0;font-size:.95rem;white-space:nowrap}
+select,input[type=search]{font:inherit;padding:.25rem .4rem;border:1px solid var(--line);border-radius:.35rem;background:#fff;max-width:100%}
+select{min-width:11rem}
+input[type=search]{width:9rem}
+.filters{display:flex;flex-wrap:wrap;gap:.2rem .6rem;font-size:.78rem;margin-left:auto}
+.filters label{display:inline-flex;gap:.25rem;align-items:center;cursor:pointer}
+main{padding:.6rem .8rem 1rem;width:100%}
+.head{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;margin:0 0 .45rem}
+.head h2{margin:0;font-size:1.25rem}
+.sub{color:var(--mute);font-size:.8rem}
+.pills{display:flex;flex-wrap:wrap;gap:.25rem;margin-left:auto}
+.pill{padding:.05rem .5rem;border-radius:99px;font-size:.74rem;font-weight:700}
+.badge{display:inline-block;padding:.02rem .4rem;border-radius:.25rem;font-size:.7rem;font-weight:700;white-space:nowrap}
+.s-idiom{background:var(--idiom-bg);color:var(--idiom)}.s-lesson{background:var(--lesson-bg);color:var(--lesson)}.s-book{background:var(--book-bg);color:var(--book)}.s-series{background:var(--series-bg);color:var(--series)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(24rem,1fr));gap:.6rem;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--idiom);border-radius:.45rem;padding:.5rem .65rem;min-width:0}
+.card.c-lesson{border-top-color:#e08a1e}.card.c-book{border-top-color:#10a37a}.card.c-series{border-top-color:#8b5cf6}
+.card.wide{grid-column:1/-1}
+.ch{display:flex;flex-wrap:wrap;gap:.25rem .5rem;align-items:center;margin-bottom:.3rem}
+.ch b{font-size:.88rem}
+.ch .n{color:var(--mute);font-size:.74rem}
+.row{display:grid;grid-template-columns:9.5rem 1fr;gap:.5rem;padding:.22rem 0;border-top:1px dashed #e4e8ee}
+.row:first-of-type{border-top:0}
+.lab{color:#475467;font-size:.78rem;font-weight:600}
+.val{min-width:0;overflow-wrap:anywhere}
+.st{font-weight:800;margin-left:.2rem;font-size:.78rem}
+.st-ok{color:#16a34a}.st-wip{color:#d97706}.st-todo{color:#dc2626}.st-na{color:#98a2b3}.st-unk{color:#4f46e5}
+.pill.st-ok{background:#dcfce7;color:#166534}.pill.st-wip{background:#fef3c7;color:#92400e}.pill.st-todo{background:#fee2e2;color:#991b1b}.pill.st-na{background:#eef0f4;color:#475467}.pill.st-unk{background:#e0e7ff;color:#3730a3}
+.miss{color:var(--mute);font-style:italic;font-size:.8rem}
+.val ul{margin:0;padding-left:1.1rem}
+.val audio{width:100%;max-width:22rem;height:30px;display:block}
 .pre{white-space:pre-wrap}
-footer{max-width:62rem;margin:0 auto;padding:1rem;color:var(--mute);font-size:.8rem}
+details{margin:0}summary{cursor:pointer;color:var(--idiom);font-weight:600;font-size:.8rem}
+details[open]>summary{margin-bottom:.25rem}
+table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1px solid var(--line);padding:.15rem .35rem;vertical-align:top}
+.q{border-top:1px dashed var(--line);padding:.25rem 0;font-size:.8rem}.q .ok{color:#166534;font-weight:700}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:.5rem}
+.film figure{margin:0;min-width:0}
+.film video,.film img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.35rem;background:#111;display:block;border:1px solid var(--line)}
+.film .ph{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:.35rem;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.76rem;text-align:center;padding:.3rem;background:#fafafa}
+.film figcaption{font-size:.76rem;margin-top:.15rem;line-height:1.3}
+.who{display:inline-block;background:#eef0f4;border-radius:.25rem;padding:0 .3rem;margin-right:.15rem;font-size:.7rem}
+.line{font-style:italic}
+.port{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.4rem}
+.port figure{margin:0;font-size:.7rem}.port img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:.3rem;border:1px solid var(--line)}
+.port .none{aspect-ratio:1;border:1px dashed var(--line);border-radius:.3rem;display:flex;align-items:center;justify-content:center;color:var(--mute);background:#fafafa}
+.shared{font-size:.74rem;color:var(--mute)}.shared a{color:inherit;text-decoration:underline;cursor:pointer}
+.empty{color:var(--mute);font-style:italic}
+footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}header .filters{margin-left:0}}
 </style>
 </head>
 <body>
 <header>
-  <h1>English Idioms — mỗi thành ngữ có gì <span class="sub" id="upd"></span></h1>
-  <div class="bar">
-    <select id="book" aria-label="Chọn Book"></select>
-    <select id="idiom" aria-label="Chọn thành ngữ"></select>
-    <input id="q" type="search" placeholder="Tìm thành ngữ trong Book…" aria-label="Tìm thành ngữ">
-  </div>
+  <h1>English Idioms — mỗi thành ngữ có gì</h1>
+  <select id="book" aria-label="Chọn Book"></select>
+  <select id="idiom" aria-label="Chọn thành ngữ"></select>
+  <input id="q" type="search" placeholder="Tìm trong Book…" aria-label="Tìm thành ngữ">
   <div class="filters" id="filters">
-    <label><input type="checkbox" data-s="idiom" checked> <span class="badge s-idiom">Riêng thành ngữ</span></label>
-    <label><input type="checkbox" data-s="lesson" checked> <span class="badge s-lesson">Chung cả bài</span></label>
-    <label><input type="checkbox" data-s="book" checked> <span class="badge s-book">Chung cả Book</span></label>
-    <label><input type="checkbox" data-s="series" checked> <span class="badge s-series">Chung cả khoá</span></label>
-    <label><input type="checkbox" id="onlyMissing"> chỉ hiện phần chưa có</label>
+    <label><input type="checkbox" data-s="idiom" checked><span class="badge s-idiom">Riêng thành ngữ</span></label>
+    <label><input type="checkbox" data-s="lesson" checked><span class="badge s-lesson">Chung cả bài</span></label>
+    <label><input type="checkbox" data-s="book" checked><span class="badge s-book">Chung cả Book</span></label>
+    <label><input type="checkbox" data-s="series" checked><span class="badge s-series">Chung cả khoá</span></label>
+    <label><input type="checkbox" id="onlyMissing"> chỉ phần chưa có</label>
   </div>
 </header>
 <main id="main"><p class="empty">Đang tải…</p></main>
-<footer>
-  Trang nội bộ, chỉ người dạy khoá xem được. «Chưa xác minh» là chưa kiểm xem phần đó đã làm hay chưa, không có nghĩa là chưa làm.
-  Phần chữ lấy từ bài đang trên limio.vn; hình, phim, kịch bản lấy từ máy sinh nội dung.
-</footer>
+<footer id="foot"></footer>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST={ok:'✓ Có',wip:'⏳ Đang làm',todo:'✗ Chưa có',na:'— Không áp dụng',unk:'? Chưa xác minh'};
-const SC={idiom:'Riêng thành ngữ',lesson:'Chung cả bài',book:'Chung cả Book',series:'Chung cả khoá'};
+const MARK={ok:'✓',wip:'⏳',todo:'✗',na:'—',unk:'?'};
+const TIP={ok:'Đã có',wip:'Đang làm',todo:'Chưa có',na:'Không áp dụng',unk:'Chưa xác minh (chưa kiểm xem đã làm hay chưa)'};
+const SC={idiom:'Riêng thành ngữ này',lesson:'Chung cả bài',book:'Chung cả Book',series:'Chung cả khoá'};
 let INDEX,BOOK,cache={};
-
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
 async function loadBook(b){const k=String(b).padStart(2,'0');return cache[k]||(cache[k]=await getJSON('d/b'+k+'.json'))}
-
-function fillBooks(){
-  $('#book').innerHTML=INDEX.books.map(b=>`<option value="${b.book}">Book ${b.book}: ${esc(b.name)}${b.onweb?'':' (chưa lên web)'}</option>`).join('');
-}
+function fillBooks(){$('#book').innerHTML=INDEX.books.map(b=>`<option value="${b.book}">Book ${b.book}: ${esc(b.name)}${b.onweb?'':' (chưa lên web)'}</option>`).join('')}
 function fillIdioms(){
-  const q=$('#q').value.trim().toLowerCase();
-  let html='';
+  const q=$('#q').value.trim().toLowerCase();let html='';
   for(const l of BOOK.lessons){
-    const opts=l.idioms.filter(i=>!q||i.name.toLowerCase().includes(q)).map(i=>`<option value="${l.n}|${i.i}">${l.n}.${i.i} ${esc(i.name)}</option>`).join('');
-    if(opts)html+=`<optgroup label="${esc(l.title)}">${opts}</optgroup>`;
+    const o=l.idioms.filter(i=>!q||i.name.toLowerCase().includes(q)).map(i=>`<option value="${l.n}|${i.i}">${l.n}.${i.i} ${esc(i.name)}</option>`).join('');
+    if(o)html+=`<optgroup label="${esc(l.title)}">${o}</optgroup>`;
   }
   const keep=$('#idiom').value;
-  $('#idiom').innerHTML=html||'<option value="">(không có thành ngữ khớp)</option>';
+  $('#idiom').innerHTML=html||'<option value="">(không có)</option>';
   if([...$('#idiom').options].some(o=>o.value===keep))$('#idiom').value=keep;
 }
-function stat(c){return `<span class="st st-${c.st}">${ST[c.st]}</span>`}
-function badge(c,L,B){
-  const n=c.scope==='lesson'?L.idioms.length:c.scope==='book'?B.lessons.reduce((a,l)=>a+l.idioms.length,0):c.scope==='series'?INDEX.books.reduce((a,b)=>a+b.idioms,0):1;
-  return `<span class="badge s-${c.scope}">${SC[c.scope]}${c.scope==='idiom'?'':` · dùng cho ${n} thành ngữ`}</span>`;
-}
-function body(c){
+const mark=c=>`<span class="st st-${c.st}" title="${esc(TIP[c.st])}">${MARK[c.st]}</span>`;
+const miss=c=>`<span class="miss">${esc(c.note||TIP[c.st])}</span>`;
+const has=v=>!(v==null||v===''||(Array.isArray(v)&&!v.length));
+function inner(c){
   const v=c.v;
-  const miss=()=>`<div class="empty">${esc(c.note||'Chưa có')}</div>`;
-  if(v==null||v===''||(Array.isArray(v)&&!v.length&&c.kind!=='quiz'))return c.st==='ok'?'':miss();
   switch(c.kind){
     case 'text':return `<div class="pre">${esc(v)}</div>`;
-    case 'list':return `<ul class="ex">${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-    case 'image':return `<img class="pic" loading="lazy" src="${esc(v)}" alt="${esc(c.t)}">`;
-    case 'video':return `<video controls preload="metadata" playsinline src="${esc(v)}"${c.poster?` poster="${esc(c.poster)}"`:''}>${c.vtt?`<track kind="captions" src="${esc(c.vtt)}" srclang="en" label="English">`:''}</video>`;
+    case 'list':return `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    case 'image':return `<a href="${esc(v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v)}" alt="" style="max-width:100%;max-height:170px;border-radius:.3rem;border:1px solid var(--line)"></a>`;
+    case 'video':return `<video controls preload="metadata" playsinline src="${esc(v)}" style="max-width:100%;max-height:190px;border-radius:.3rem;background:#000"></video>`;
     case 'audio':return `<audio controls preload="none" src="${esc(v)}"></audio>`;
     case 'links':return v.map(([u,t])=>`<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></div>`).join('');
-    case 'table':return `<table class="t"><tbody>${v.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    case 'origin':return `<div><b>${esc(v.title)}</b></div>${v.paras.map(p=>`<p>${esc(p)}</p>`).join('')}${v.links.length?'<div class="note">Nguồn: '+v.links.map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('; ')+'</div>':''}`;
-    case 'vocab':return `<div><b>Nghĩa:</b> ${esc(v.meaning)}</div><div><b>Ví dụ:</b> ${esc(v.example)}</div><div><b>Tình huống:</b> ${esc(v.situation)}</div>${v.audio?`<audio controls preload="none" src="${esc(v.audio)}"></audio>`:''}`;
-    case 'quiz':return v.length?`<details><summary>Xem ${v.length} câu</summary>${v.map((q,i)=>`<div class="q"><b>${i+1}. [${esc(q.type)}]</b> ${esc(q.prompt)}<br>${(q.options||[]).map(o=>`<span class="${o.ok?'ok':''}">${o.ok?'✓ ':'· '}${esc(o.label)}</span>`).join('<br>')}${q.explanation?`<div class="note">${esc(q.explanation)}</div>`:''}</div>`).join('')}</details>`:miss();
-    case 'script':return `<div class="script"><div class="note">hl: <b>${esc(v.hl)}</b> · nghĩa ngắn: ${esc(v.sense)} · câu hỏi cảnh 1: ${esc(v.ask)}</div>${v.shots.map((s,i)=>`<div class="shot"><b>Cảnh ${i+1}</b> (${s.frame}${s.ref?', sửa từ khung '+s.ref:''}) ${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')}<br>“${esc(s.line)}”<br><span class="note">${esc(s.img)}</span></div>`).join('')}</div>`;
-    case 'portraits':return `<div class="port">${v.map(p=>`<figure>${p.img?`<img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}">`:'<div class="none">chưa có ảnh</div>'}<figcaption><b>${esc(p.name)}</b>${p.outfit?'<br>'+esc(p.outfit):''}</figcaption></figure>`).join('')}</div>`;
+    case 'table':return `<details><summary>${v.length} dòng</summary><table class="t"><tbody>${v.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+    case 'origin':return `<details><summary>${esc(v.title)}</summary>${v.paras.map(p=>`<p style="margin:.2rem 0">${esc(p)}</p>`).join('')}${v.links.length?'<div class="shared">Nguồn: '+v.links.map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('; ')+'</div>':''}</details>`;
+    case 'vocab':return `<div><b>Nghĩa:</b> ${esc(v.meaning)}</div><div><b>Ví dụ:</b> ${esc(v.example)}</div><div><b>Tình huống:</b> ${esc(v.situation)}</div>`;
+    case 'quiz':return v.length?`<details><summary>Xem ${v.length} câu</summary>${v.map((q,i)=>`<div class="q"><b>${i+1}. [${esc(q.type)}]</b> ${esc(q.prompt)}<br>${(q.options||[]).map(o=>`<span class="${o.ok?'ok':''}">${o.ok?'✓ ':'· '}${esc(o.label)}</span>`).join('<br>')}</div>`).join('')}</details>`:'';
+    case 'portraits':return `<details><summary>${v.filter(p=>p.img).length}/${v.length} chân dung</summary><div class="port">${v.map(p=>`<figure>${p.img?`<img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" title="${esc(p.outfit||'')}">`:'<div class="none">chưa có</div>'}<div>${esc(p.name)}</div></figure>`).join('')}</div></details>`;
   }
   return '';
+}
+const row=c=>`<div class="row"><div class="lab">${esc(c.t)}${mark(c)}</div><div class="val">${has(c.v)||c.kind==='quiz'&&c.v&&c.v.length?inner(c):miss(c)}${has(c.v)&&c.note&&c.st!=='ok'?` <span class="miss">${esc(c.note)}</span>`:''}</div></div>`;
+
+function card(cls,title,badgeScope,note,rows,extra=''){
+  if(!rows)return '';
+  return `<div class="card c-${cls}${extra}"><div class="ch"><b>${esc(title)}</b><span class="badge s-${badgeScope}">${SC[badgeScope]}</span>${note?`<span class="n">${note}</span>`:''}</div>${rows}</div>`;
+}
+function filmCard(I){
+  const by=k=>I.comps.find(c=>c.k===k);
+  const sc=by('script'),fr=['den','F','T','P'];
+  const shots=(sc&&sc.v&&sc.v.shots)||[];
+  const names=['1 · nghĩa đen','2 · giải thích nghĩa','3 · dùng thành ngữ','4 · chỗ mới'];
+  const nf=fr.filter(f=>by('frame-'+f).v).length,nc=[1,2,3,4].filter(n=>by('clip-'+n).v).length;
+  let cols='';
+  fr.forEach((f,i)=>{
+    const img=by('frame-'+f).v,clip=by('clip-'+(i+1)).v,s=shots[i];
+    const media=clip?`<video controls preload="none" playsinline src="${esc(clip)}"${img?` poster="${esc(img)}"`:''}></video>`:img?`<a href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt=""></a>`:`<div class="ph">${esc(by('frame-'+f).note)}</div>`;
+    cols+=`<figure>${media}<figcaption><b>Cảnh ${names[i]}</b>${img?'':''}${s?`<br>${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')}<span class="line">“${esc(s.line)}”</span>`:''}</figcaption></figure>`;
+  });
+  const pic=by('picture'),fm=by('film');
+  cols+=`<figure>${fm.v?`<video controls preload="none" playsinline src="${esc(fm.v)}"${fm.poster?` poster="${esc(fm.poster)}"`:''}>${fm.vtt?`<track kind="captions" src="${esc(fm.vtt)}" srclang="en" label="English">`:''}</video>`:`<div class="ph">${esc(fm.note)}</div>`}<figcaption><b>Phim ráp trên bài web</b>${mark(fm)}</figcaption></figure>`;
+  cols+=`<figure>${pic.v?`<a href="${esc(pic.v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(pic.v)}" alt=""></a>`:`<div class="ph">${esc(pic.note)}</div>`}<figcaption><b>Tranh trên bài web</b>${mark(pic)}</figcaption></figure>`;
+  const prompts=shots.length?`<details style="margin-top:.35rem"><summary>Lời tả hình và kịch bản chi tiết</summary>${shots.map((s,i)=>`<div class="q"><b>Cảnh ${i+1}</b> (${esc(s.frame)}${s.ref?', sửa từ '+esc(s.ref):''}) · trước: ${esc(s.before)} · sau: ${esc(s.after)}<br><span class="shared">${esc(s.img)}</span></div>`).join('')}</details>`:'';
+  const miss=!sc||!sc.v?`<div class="miss">${esc(sc?sc.note:'')}</div>`:'';
+  return `<div class="card c-idiom wide"><div class="ch"><b>Phim 4 cảnh</b><span class="badge s-idiom">Riêng thành ngữ này</span><span class="n">khung ảnh ${nf}/4 ${nf===4?'<span class="st st-ok">✓</span>':nf?'<span class="st st-wip">⏳</span>':'<span class="st st-todo">✗</span>'} · clip ${nc}/4 ${nc===4?'<span class="st st-ok">✓</span>':'<span class="st st-todo">✗</span>'}${sc&&sc.v?' · nhấn vào cảnh để xem clip':''}</span></div>${miss}<div class="film">${cols}</div>${prompts}</div>`;
 }
 function render(){
   const [n,i]=($('#idiom').value||'').split('|').map(Number);
@@ -138,42 +151,41 @@ function render(){
   const I=L.idioms.find(x=>x.i===i);
   const show=new Set([...document.querySelectorAll('#filters [data-s]')].filter(x=>x.checked).map(x=>x.dataset.s));
   const only=$('#onlyMissing').checked;
-  let all=[...I.comps,...L.comps,...BOOK.comps,...INDEX.series];
-  const sum={ok:0,wip:0,todo:0,na:0,unk:0};all.forEach(c=>sum[c.st]++);
-  all=all.filter(c=>show.has(c.scope)&&(!only||c.st==='todo'||c.st==='wip'||c.st==='unk'));
-  const groups=[];all.forEach(c=>{let g=groups.find(x=>x.g===c.g);if(!g)groups.push(g={g:c.g,list:[]});g.list.push(c)});
-  groups.sort((a,b)=>a.g.localeCompare(b.g));
-  // gộp bốn khung thành một lưới ảnh
-  const cards=g=>{
-    let out='',frames=g.list.filter(c=>c.k.startsWith('frame-'));
-    const rest=g.list.filter(c=>!c.k.startsWith('frame-'));
-    const fr=()=>frames.length?`<div class="card c-idiom${frames.every(c=>!c.v)?' missing':''}"><div class="card-top"><b>4 khung phim (ảnh)</b><span class="badge s-idiom">Riêng thành ngữ</span> ${frames.every(c=>c.v)?'<span class="st st-ok">✓ Có</span>':frames.some(c=>c.v)?'<span class="st st-wip">⏳ Một phần</span>':`<span class="st st-${frames[0].st}">${ST[frames[0].st]}</span>`}</div><div class="frames">${frames.map(c=>`<figure>${c.v?`<img class="pic" loading="lazy" src="${esc(c.v)}" alt="">`:`<div class="empty">${esc(c.note)}</div>`}<figcaption>${esc(c.t.replace('Khung phim — ',''))}</figcaption></figure>`).join('')}</div></div>`:'';
-    let placed=false;
-    for(const c of rest){
-      if(!placed&&c.k.startsWith('clip-')){out+=fr();placed=true}
-      out+=`<div class="card c-${c.scope}${c.v==null||c.v===''?' missing':''}"><div class="card-top"><b>${esc(c.t)}</b>${badge(c,L,BOOK)}${stat(c)}${c.note&&c.v!=null?`<span class="note">${esc(c.note)}</span>`:''}</div>${c.scope==='lesson'?`<div class="shared-with">Dùng chung với: ${L.idioms.map(x=>x.i===i?`<b>${esc(x.name)}</b>`:`<a data-go="${L.n}|${x.i}">${esc(x.name)}</a>`).join(', ')}</div>`:''}${body(c)}</div>`;
-    }
-    if(!placed)out+=fr();
-    return out;
-  };
-  $('#main').innerHTML=`<div class="idiom-head"><h2>${esc(I.name)}</h2><span class="sub">Book ${BOOK.book} · ${esc(L.title)} · thành ngữ ${I.i}/${L.idioms.length} · mã phim ${esc(I.code)}</span></div>
-  <div class="summary"><span class="pill st-ok">✓ ${sum.ok} có</span><span class="pill st-wip">⏳ ${sum.wip} đang làm</span><span class="pill st-todo">✗ ${sum.todo} chưa có</span><span class="pill st-unk">? ${sum.unk} chưa xác minh</span><span class="pill st-na">— ${sum.na} không áp dụng</span></div>
-  <div class="legend"><span><span class="badge s-idiom">Riêng thành ngữ</span> chỉ của thành ngữ này</span><span><span class="badge s-lesson">Chung cả bài</span> dùng chung với 5 thành ngữ cùng bài</span><span><span class="badge s-book">Chung cả Book</span> dùng chung cả 30 thành ngữ của Book</span><span><span class="badge s-series">Chung cả khoá</span> mọi thành ngữ</span></div>
-  ${groups.map(g=>`<h3 class="group">${esc(g.g)}</h3>${cards(g)}`).join('')||'<p class="empty">Không có thành phần nào khớp bộ lọc.</p>'}`;
+  const keep=c=>!only||c.st==='todo'||c.st==='wip'||c.st==='unk';
+  const sum={ok:0,wip:0,todo:0,na:0,unk:0};[...I.comps,...L.comps,...BOOK.comps,...INDEX.series].forEach(c=>sum[c.st]++);
+  const rows=(list)=>list.filter(keep).map(row).join('');
+  const own=I.comps.filter(c=>!/^(frame-|clip-|script|picture|film)/.test(c.k));
+  const textRows=rows(own.filter(c=>c.g.startsWith('A.')));
+  const practiceRows=rows(own.filter(c=>c.g.startsWith('C.')));
+  const nIdioms=L.idioms.length,nBook=BOOK.lessons.reduce((a,l)=>a+l.idioms.length,0),nAll=INDEX.books.reduce((a,b)=>a+b.idioms,0);
+  const lessonRows=rows(L.comps);
+  const others=L.idioms.filter(x=>x.i!==i).map(x=>`<a data-go="${L.n}|${x.i}">${esc(x.name)}</a>`).join(', ');
+  let h='';
+  h+=`<div class="head"><h2>${esc(I.name)}</h2><span class="sub">Book ${BOOK.book} · ${esc(L.title)} · ${I.i}/${nIdioms} · mã phim ${esc(I.code)}</span><div class="pills"><span class="pill st-ok">✓ ${sum.ok}</span><span class="pill st-wip">⏳ ${sum.wip}</span><span class="pill st-todo">✗ ${sum.todo}</span><span class="pill st-unk">? ${sum.unk}</span><span class="pill st-na">— ${sum.na}</span></div></div><div class="grid">`;
+  if(show.has('idiom')){
+    h+=filmCard(I);
+    h+=card('idiom','Chữ trên trang thành ngữ','idiom','',textRows);
+    h+=card('idiom','Bài tập gắn với thành ngữ','idiom','',practiceRows);
+  }
+  if(show.has('lesson'))h+=card('lesson','Phần chung của bài','lesson',`dùng cho ${nIdioms} thành ngữ: ${others||'—'}`,lessonRows);
+  if(show.has('book'))h+=card('book','Phần chung của Book','book',`dùng cho ${nBook} thành ngữ`,rows(BOOK.comps));
+  if(show.has('series'))h+=card('series','Phần chung của cả khoá','series',`dùng cho ${nAll} thành ngữ`,rows(INDEX.series));
+  h+='</div>';
+  $('#main').innerHTML=h;
   history.replaceState(null,'',`#b=${BOOK.book}&i=${n}|${i}`);
 }
-async function pick(b,keepIdiom){
+async function pick(b,keep){
   BOOK=await loadBook(b);$('#book').value=b;fillIdioms();
-  if(keepIdiom&&[...$('#idiom').options].some(o=>o.value===keepIdiom))$('#idiom').value=keepIdiom;
+  if(keep&&[...$('#idiom').options].some(o=>o.value===keep))$('#idiom').value=keep;
   render();
 }
 $('#book').onchange=()=>{$('#q').value='';pick(+$('#book').value)};
-$('#idiom').onchange=render;$('#q').oninput=()=>{fillIdioms();render()};
-$('#filters').onchange=render;
+$('#idiom').onchange=render;$('#q').oninput=()=>{fillIdioms();render()};$('#filters').onchange=render;
 $('#main').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){$('#idiom').value=a.dataset.go;render();scrollTo(0,0)}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||!(e.key==='ArrowRight'||e.key==='ArrowLeft'))return;const s=$('#idiom'),k=s.selectedIndex+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<s.options.length){s.selectedIndex=k;render()}});
 (async()=>{
-  try{INDEX=await getJSON('d/index.json');}catch(e){$('#main').innerHTML='<p class="empty">Không tải được dữ liệu: '+esc(e.message)+'</p>';return}
-  $('#upd').textContent='· cập nhật '+INDEX.updated;
+  try{INDEX=await getJSON('d/index.json')}catch(e){$('#main').innerHTML='<p class="empty">Không tải được dữ liệu: '+esc(e.message)+'</p>';return}
+  $('#foot').textContent='Cập nhật '+INDEX.updated+'. ✓ có · ⏳ đang làm · ✗ chưa có · ? chưa xác minh · — không áp dụng. Phím ← → chuyển thành ngữ. Chỉ người dạy khoá xem được.';
   fillBooks();
   const h=new URLSearchParams(location.hash.slice(1));
   await pick(+(h.get('b')||1),h.get('i')||'');

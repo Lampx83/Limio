@@ -84,6 +84,34 @@ def count_phrase(people, animals, pet_nouns=()):
     return p
 
 
+STOP = set("a an the to of in on at for with and or be is are my your his her one's someone's someone something".split())
+
+
+def repair(f, cast, idiom):
+    """Sửa những lỗi Qwen hay mắc mà sửa được bằng máy (thay vì bắt Qwen làm lại): chữ lõi, người nói là con vật, thiếu A/B trong lời tả."""
+    if not isinstance(f, dict):
+        return f
+    hl = str(f.get("hl", "")).strip()
+    core = str(f.get("core", "")).lower().strip()
+    ws = [w for w in words(hl) if w not in STOP and len(w) >= 3]
+    if ws and (core not in hl.lower() or core.split()[:1] and core.split()[0] in STOP or len(core.split()) > 2):
+        f["core"] = max(ws, key=len)
+    pair, extra = f.get("pair"), f.get("extra")
+    if isinstance(pair, list) and len(pair) == 2 and isinstance(f.get("shots"), list):
+        human = {"A": pair[0] not in PETS, "B": pair[1] not in PETS, "C": bool(extra) and extra not in PETS}
+        first = next((k for k in "AB" if human[k]), None)
+        for i, s in enumerate(f["shots"]):
+            if not isinstance(s, dict):
+                continue
+            if first and not human.get(s.get("speaker"), False):
+                s["speaker"] = first
+            if i < 3:
+                for k in "AB":
+                    if "{" + k + "}" not in str(s.get("action", "")):
+                        s["action"] = str(s.get("action", "")).rstrip(". ") + f", while {{{k}}} stands nearby"
+    return f
+
+
 def validate_film(f, cast, idiom):
     """Danh sách lỗi của một phim Qwen soạn (rỗng là đạt). `cast`: danh sách id của Book."""
     bad = []
@@ -306,7 +334,8 @@ Answer with JSON only:
 
 
 def make_film(book, cast, outfits, idiom, meaning, level, title):
-    obj, bad = ask(film_prompt(book, cast, outfits, idiom, meaning, level, title), lambda o: validate_film(o, cast, idiom) if isinstance(o, dict) else ["not an object"], tries=6)
+    obj, bad = ask(film_prompt(book, cast, outfits, idiom, meaning, level, title),
+                   lambda o: validate_film(repair(o, cast, idiom), cast, idiom) if isinstance(o, dict) else ["not an object"], tries=6)
     return obj, bad
 
 
