@@ -52,6 +52,12 @@ table.big td.v img{max-height:70px!important;border-radius:.25rem}table.big td.v
 .mx td.k{cursor:default;font-weight:800}.mx td.k.ok{color:#16a34a}.mx td.k.wip{background:#fef3c7;color:#92400e}.mx td.k.todo{background:#fecaca}.mx td.k.na{color:#98a2b3;background:#f4f5f7}.mx td.k.unk{color:#4f46e5}
 .mx tbody tr:hover td{outline:1px solid #94a3b8}
 .mx td.nm a{color:var(--idiom);cursor:pointer;text-decoration:underline}
+.mxwrap{overflow:auto;max-height:calc(100vh - 8rem)}.mx thead th{top:0!important}
+.mx th.vh{height:9.5rem;vertical-align:bottom!important;padding:.2rem .1rem!important;min-width:1.6rem}.mx th.vh span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-weight:600;font-size:.72rem}
+.mx td.k.ok{font-size:1rem}.mx td.k.pc{background:#f4f5f7;color:#475467}.mx td.k.pc.ok{background:#dcfce7;color:#15803d}
+.mx tfoot td{position:sticky;bottom:0;background:#eef1f6;z-index:2;font-size:.72rem;border-top:2px solid #94a3b8}.mx tfoot tr.ft:first-child td{bottom:1.55rem}
+.mx td.pct{font-weight:800}.mx td.pct.ok{background:#bbf7d0;color:#166534}.mx td.pct.wip{background:#fef3c7;color:#92400e}.mx td.pct.todo{background:#fecaca;color:#991b1b}
+.mx td.nm,.mx th.nm{position:sticky;left:0;background:#fff;z-index:1}.mx thead th.nm{background:#eef1f6;z-index:3}
 .no{display:inline-block;min-width:1.35rem;margin-right:.3rem;padding:0 .25rem;border-radius:.25rem;background:#1d2433;color:#fff;font-size:.68rem;font-weight:700;text-align:center}
 .val{min-width:0;overflow-wrap:anywhere}
 .st{font-weight:800;margin-left:.2rem;font-size:.78rem}
@@ -87,7 +93,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
   <h1>English Idioms — mỗi thành ngữ có gì</h1>
   <select id="book" aria-label="Chọn Book"></select>
   <select id="idiom" aria-label="Chọn thành ngữ"></select>
-  <select id="view" aria-label="Kiểu trình bày" style="min-width:8rem"><option value="card">Dạng card</option><option value="table">Dạng bảng</option><option value="matrix">Bảng cả Book</option></select>
+  <select id="view" aria-label="Kiểu trình bày" style="min-width:8rem"><option value="card">Dạng card</option><option value="table">Dạng bảng</option><option value="matrix">Bảng cả Book</option><option value="all">Bảng cả khoá</option></select>
   <input id="q" type="search" placeholder="Tìm trong Book…" aria-label="Tìm thành ngữ">
   <div class="filters" id="filters">
     <label><input type="checkbox" data-s="idiom" checked><span class="badge s-idiom">Riêng thành ngữ</span></label>
@@ -105,7 +111,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MARK={ok:'✓',wip:'⏳',todo:'✗',na:'—',unk:'?'};
 const TIP={ok:'Đã có',wip:'Đang làm',todo:'Chưa có',na:'Không áp dụng',unk:'Chưa xác minh (chưa kiểm xem đã làm hay chưa)'};
 const SC={idiom:'Riêng thành ngữ này',lesson:'Chung cả bài',book:'Chung cả Book',series:'Chung cả khoá'};
-let INDEX,BOOK,cache={};
+let INDEX,BOOK,cache={},RSEQ=0;
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
 async function loadBook(b){const k=String(b).padStart(2,'0');return cache[k]||(cache[k]=await getJSON('d/b'+k+'.json'))}
 function fillBooks(){$('#book').innerHTML=INDEX.books.map(b=>`<option value="${b.book}">Book ${b.book}: ${esc(b.name)}${b.onweb?'':' (chưa lên web)'}</option>`).join('')}
@@ -201,21 +207,32 @@ function tableView(orderAll,show,only){
   const rows=orderAll.filter(c=>show.has(c.scope)&&(!only||c.st==='todo'||c.st==='wip'||c.st==='unk'));
   return `<table class="big"><thead><tr><th>Số</th><th>Thành phần</th><th>Phạm vi</th><th>Trạng thái</th><th>Nội dung</th></tr></thead><tbody>${rows.map(c=>`<tr class="${gap(c)?'g':''}"><td class="n">${no(c)}</td><td>${esc(c.t)}</td><td><span class="badge s-${c.scope}">${SC[c.scope]}</span></td><td>${mark(c)} ${esc(TIP[c.st])}${c.note&&c.st!=='ok'?`<div class="miss">${esc(c.note)}</div>`:''}</td><td class="v">${cellVal(c)}</td></tr>`).join('')}</tbody></table>`;
 }
-function matrixView(){
-  const L0=BOOK.lessons[0],I0=L0.idioms[0];
+function matrixView(books=[BOOK]){
+  const L0=books[0].lessons[0],I0=L0.idioms[0];
   const all0=orderOf(I0,L0),cols=all0.filter(c=>I0.comps.includes(c));
   const ST={ok:'✓',wip:'',todo:'',na:'—',unk:'?'};
-  let t=`<div class="shared" style="margin-bottom:.3rem">Mỗi cột là một thành phần riêng của thành ngữ, đánh số theo thứ tự trong sách lật (số giống nhau ở mọi thành ngữ). ✓ đã có · ô đỏ = chưa có · ô vàng = đang làm · — không áp dụng · ? chưa xác minh. Bấm tên thành ngữ để xem dạng card.</div>`;
-  t+=`<div style="overflow:auto"><table class="big mx"><thead><tr><th class="nm">Thành ngữ</th>${cols.map(c=>`<th title="${esc(c.t)}">${all0.indexOf(c)+1}</th>`).join('')}<th title="Số ô chưa có">Thiếu</th></tr></thead><tbody>`;
-  for(const l of BOOK.lessons){
-    t+=`<tr><td class="nm" colspan="${cols.length+2}" style="background:#eef1f6;font-weight:700">${esc(l.title)}</td></tr>`;
+  const tot=cols.map(()=>({ok:0,n:0,na:0}));let rowsN=0,rowOk=0,rowN=0;
+  const short=t=>t.replace(/\s*\(.*?\)/g,'').replace(/^Khung phim — /,'Khung ').replace(/^Clip cảnh (\d).*/,'Clip $1');
+  let t=`<div class="shared" style="margin-bottom:.3rem">Mỗi dòng là một thành ngữ ${books.length>1?`của cả khoá (${books.length} Book)`:`của Book ${books[0].book}`}, mỗi cột là một thành phần, đánh số và xếp theo thứ tự xuất hiện trong sách lật. <b style="color:#16a34a">✓</b> đã có · ô đỏ = chưa có · ô vàng = đang làm · — không áp dụng · ? chưa xác minh. Hàng cuối: mỗi cột đã có bao nhiêu %. Bấm tên thành ngữ để xem dạng card.</div>`;
+  t+=`<div class="mxwrap"><table class="big mx"><thead><tr><th class="nm">Thành ngữ</th>${cols.map(c=>`<th class="vh" title="${esc(c.t)}"><span>${all0.indexOf(c)+1}. ${esc(short(c.t))}</span></th>`).join('')}<th class="vh"><span>Đủ %</span></th></tr></thead><tbody>`;
+  for(const B of books)for(const l of B.lessons){
+    t+=`<tr class="lh"><td class="nm" colspan="${cols.length+2}" style="background:#eef1f6;font-weight:700">${books.length>1?'Book '+B.book+' · ':''}${esc(l.title)}</td></tr>`;
     for(const I of l.idioms){
-      let miss=0;
-      const cells=cols.map(col=>{const c=I.comps.find(x=>x.k===col.k);if(!c)return `<td class="k na">·</td>`;if(gap(c))miss++;return `<td class="k ${gap(c)?'todo':c.st}" title="${esc(c.t+': '+TIP[c.st]+(c.note?' — '+c.note:''))}">${gap(c)?'':ST[c.st]}</td>`}).join('');
-      t+=`<tr><td class="nm"><a data-go="${l.n}|${I.i}" data-card="1">${esc(I.name)}</a></td>${cells}<td class="k ${miss?'todo':'ok'}">${miss}</td></tr>`;
+      let ok=0,n=0;
+      const cells=cols.map((col,ci)=>{
+        const c=I.comps.find(x=>x.k===col.k);if(!c)return `<td class="k na">·</td>`;
+        if(c.st!=='na'){tot[ci].n++;n++}else tot[ci].na++;
+        if(c.st==='ok'){tot[ci].ok++;ok++}
+        return `<td class="k ${gap(c)?'todo':c.st}" title="${esc(c.t+': '+TIP[c.st]+(c.note?' — '+c.note:''))}">${gap(c)?'':ST[c.st]}</td>`}).join('');
+      rowsN++;rowOk+=ok;rowN+=n;
+      const pr=n?Math.round(100*ok/n):100;
+      t+=`<tr><td class="nm"><a data-go="${l.n}|${I.i}" data-book="${B.book}" data-card="1">${esc(I.name)}</a></td>${cells}<td class="k pc ${pr===100?'ok':''}">${pr}%</td></tr>`;
     }
   }
-  return t+'</tbody></table></div>'+`<div class="shared" style="margin-top:.4rem">${cols.map(c=>`<b>${all0.indexOf(c)+1}</b> ${esc(c.t)}`).join(' · ')}</div>`;
+  const pc=(a,b)=>b?Math.round(100*a/b):100;
+  t+=`</tbody><tfoot><tr class="ft"><td class="nm">Có / áp dụng</td>${tot.map(x=>`<td class="k">${x.ok}/${x.n}</td>`).join('')}<td class="k">${rowOk}/${rowN}</td></tr>`
+    +`<tr class="ft"><td class="nm">% đã có</td>${tot.map(x=>{const p=pc(x.ok,x.n);return `<td class="k pct ${p===100?'ok':p>=80?'wip':'todo'}">${p}%</td>`}).join('')}<td class="k pct ${pc(rowOk,rowN)>=80?'wip':'todo'}">${pc(rowOk,rowN)}%</td></tr></tfoot></table></div>`;
+  return t;
 }
 function render(){
   const [n,i]=($('#idiom').value||'').split('|').map(Number);
@@ -239,6 +256,13 @@ function render(){
   h+=`<div class="head"><h2>${esc(I.name)}</h2><span class="sub">Book ${BOOK.book} · ${esc(L.title)} · ${I.i}/${nIdioms} · mã phim ${esc(I.code)}</span><div class="pills"><span class="pill st-ok">✓ ${sum.ok}</span><span class="pill st-wip">⏳ ${sum.wip}</span><span class="pill st-todo">✗ ${sum.todo}</span><span class="pill st-unk">? ${sum.unk}</span><span class="pill st-na">— ${sum.na}</span></div></div><div class="grid">`;
   const view=$('#view').value;
   if(view!=='card'){
+    if(view==='all'){
+      $('#main').innerHTML=h.replace(/<div class="grid">$/,'')+'<p class="empty">Đang tải dữ liệu cả khoá…</p>';
+      const seq=++RSEQ;
+      Promise.all(INDEX.books.map(b=>loadBook(b.book))).then(all=>{if(seq!==RSEQ)return;$('#main').innerHTML=h.replace(/<div class="grid">$/,'')+matrixView(all)}).catch(e=>{$('#main').innerHTML='<p class="empty">Không tải được: '+esc(e.message)+'</p>'});
+      history.replaceState(null,'',`#b=${BOOK.book}&i=${n}|${i}&v=all`);
+      return;
+    }
     h=h.replace(/<div class="grid">$/,'')+(view==='table'?tableView(orderAll,show,only):matrixView());
     $('#main').innerHTML=h;
     history.replaceState(null,'',`#b=${BOOK.book}&i=${n}|${i}&v=${view}`);
@@ -266,7 +290,7 @@ async function pick(b,keep){
 }
 $('#book').onchange=()=>{$('#q').value='';pick(+$('#book').value)};
 $('#idiom').onchange=render;$('#view').onchange=render;$('#q').oninput=()=>{fillIdioms();render()};$('#filters').onchange=render;
-$('#main').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){$('#idiom').value=a.dataset.go;if(a.dataset.card)$('#view').value='card';render();scrollTo(0,0)}});
+$('#main').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){if(a.dataset.book&&+a.dataset.book!==BOOK.book){pick(+a.dataset.book,a.dataset.go).then(()=>{$('#view').value='card';render();scrollTo(0,0)});return}$('#idiom').value=a.dataset.go;if(a.dataset.card)$('#view').value='card';render();scrollTo(0,0)}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||!(e.key==='ArrowRight'||e.key==='ArrowLeft'))return;const s=$('#idiom'),k=s.selectedIndex+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<s.options.length){s.selectedIndex=k;render()}});
 (async()=>{
   try{INDEX=await getJSON('d/index.json')}catch(e){$('#main').innerHTML='<p class="empty">Không tải được dữ liệu: '+esc(e.message)+'</p>';return}
