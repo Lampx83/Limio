@@ -1,0 +1,32 @@
+"""Danh sách khoá cho worker.py keys của Book 2–35 (chỉ ẢNH: chân dung theo trang phục rồi bốn lớp khung den, F, T, P; không có clip).
+
+  python3 book_keys.py          # mọi Book đã có books/bNN.json, Book nhỏ trước
+  python3 book_keys.py 2 3      # chỉ Book 2, 3
+Thứ tự: chân dung của Book → khung `den` mọi phim → `F` → `T` → `P` (khung dựng tiếp cần khung trước). Clip chờ đến khi ảnh xong hết (thầy 09/12/2026).
+"""
+import sys
+
+import books
+
+FRAMES = ("den", "F", "T", "P")
+
+
+def keys_of(book, data):
+    films = sorted(data.get("films", {}))
+    out = [f"nv_{who}_b{book}" for who in data.get("cast", [])]
+    for frame in FRAMES:
+        out += [f"{film}-{frame}" for film in films]
+    return out
+
+
+def all_keys(only=None):
+    out = []
+    for book, data in sorted(books.load().items()):
+        if only and book not in only:
+            continue
+        out += keys_of(book, data)
+    return out
+
+
+if __name__ == "__main__":
+    print(" ".join(all_keys({int(a) for a in sys.argv[1:]} or None)))

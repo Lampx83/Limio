@@ -9,6 +9,7 @@ Khung đầu dựng theo chân dung dàn nhân vật (`who`, tối đa 3 ảnh t
 
 from voices import (BEN, CLAIRE, DALTON, GRACE, GRANDPA, HARPER, IVY, JUNE, LEO, MARCUS, MAYA, NINA, OSCAR, PENNINGTON, ROSIE, S)
 import book1
+import books
 
 FRAMES = ("den", "F", "T", "P")
 
@@ -308,10 +309,12 @@ LESSON_FILMS = {
 }
 
 LESSON_FILMS.update(book1.films(LESSON_FILMS))                # Book 1 sau lần xếp bài dễ lên trước: bai601–bai605
+books.add_films(LESSON_FILMS)                                   # Book 2–35: books/bNN.json (book_gen.py)
 
 
 def split(key):
     """"bai001a-c2" → ("bai001a", "c2")."""
+    if "-" not in key: return key, ""                           # chân dung theo trang phục Book (nv_arthur_b2) không có phần sau dấu gạch
     film, part = key.rsplit("-", 1)
     return film, part
 
