@@ -19,18 +19,34 @@ PHRASE = {"bong": "the girl", "bach": "the old man", "ut": "the young man", "qua
           "tam": "the neighbour woman", "tu": "the grandmother", "com": "the dog"}
 
 
+ROLE = {"bong": r"\bthe girl\b", "bach": r"\bthe old man\b", "ut": r"\bthe young man\b", "quan": r"\bthe father\b", "thao": r"\bthe mother\b",
+        "tam": r"\bthe neighbou?r woman\b", "tu": r"\bthe grandmother\b", "com": r"\bthe dog\b"}
+
+
+def mentioned(c):
+    return [w for w, r in ROLE.items() if re.search(r, c["hinh"], re.I)]
+
+
+def add_mentioned(F):
+    """Người được tả trong hình phải có trong danh sách «ai» để khung lấy đúng chân dung (07/12: khung v01-k4 vẽ ông Bách không kính, không gi-lê)."""
+    for cs in F.values():
+        for c in cs:
+            c["ai"] = c["ai"] + [w for w in mentioned(c) if w not in c["ai"]]
+
+
 def same_cast(F):
     """Luật thầy 07/12/2026: cảnh 1 và cảnh 2 cùng một cặp. Cảnh 1 nhận thêm người của cảnh 2 (đứng cạnh, nhìn), hình cảnh 1 giữ nguyên."""
     for cs in F.values():
-        extra = [w for w in cs[1]["ai"] if w not in cs[0]["ai"]]
-        if extra:
-            cs[0]["ai"] = cs[0]["ai"] + extra
-            cs[0]["hinh"] += ", " + " and ".join(PHRASE[w] for w in extra) + (" stands" if len(extra) == 1 else " stand") + " close by, watching"
+        for a, b in ((0, 1), (1, 0)):                 # hai chiều: cảnh 1 có người (vd. con chó) mà cảnh 2 thiếu thì cảnh 2 cũng nhận
+            extra = [w for w in cs[b]["ai"] if w not in cs[a]["ai"]]
+            if extra:
+                cs[a]["ai"] = cs[a]["ai"] + extra
+                cs[a]["hinh"] += ", " + " and ".join(PHRASE[w] for w in extra) + (" stands" if len(extra) == 1 else " stand") + " close by, watching"
 
 
 F = {
 1: [
- C("bong", "bong", "Có công mài sắt, có ngày nên kim! Nhỏ dần rồi nè!", "kitchen, the girl rubs a long iron nail on a whetstone, a tiny shiny needle next to it, tongue between her lips"),
+ C("bong", "bong", "Có công mài sắt, có ngày nên kim! Nhỏ dần rồi nè!", "kitchen, the girl rubs a long iron nail on a whetstone, a tiny shiny needle next to it, she sits on a stool at the table with a calm focused face, lips gently closed"),
  C("bach bong", "bach", "Làm đều đặn, kiên nhẫn, cháu ạ, rồi việc khó cũng thành.", "the old man sits beside the girl at a table and gently points at the whetstone, the girl nods"),
  C("quan bong", "quan", "Bố nhào bột mãi. Có công mài sắt, có ngày nên kim.", "noodle shop kitchen, the father kneads a big lump of dough, the girl watches proudly"),
  C("bong", "bong", "Thế là con cũng thành thợ mài kim rồi nhé!", "the girl holds up the needle in the light, proud, the old man claps"),
@@ -103,7 +119,7 @@ F = {
 ],
 13: [
  C("bong tam", "bong", "Bán anh em xa, mua láng giềng gần! Bác Tám ơi!", "in a narrow alley the girl happily waves up at the neighbour leaning out of her window, carrying a basket of fruit"),
- C("tam bong", "tam", "Có gì cứ gọi bác sang giúp ngay, hàng xóm mà.", "the neighbour woman at her window waves back with a warm smile, the girl waving up from the alley with her fruit basket"),
+ C("tam bong", "tam", "Có gì cứ gọi bác sang giúp ngay, hàng xóm mà.", "in the alley the neighbour woman stands at her open front door and waves back with a warm smile at the girl, who stands a few steps away holding her fruit basket"),
  C("thao tam", "thao", "Có bác Tám giúp. Bán anh em xa, mua láng giềng gần.", "the mother and the neighbour at the doorway, the mother holding a thank-you basket"),
  C("bong", "bong", "Con mời bác sang ăn bánh, nhà con có nhiều lắm!", "the girl offers a plate of sticky rice cakes with both hands"),
 ],
@@ -120,7 +136,7 @@ F = {
  C("bong tam", "bong", "Bác Tám ơi, mẹ con gửi bác hộp cơm nè!", "the girl hands the neighbour woman a covered rice box, the neighbour touched"),
 ],
 16: [
- C("bong ut", "bong", "Nước đổ đầu vịt! Chú ngủ say, rót nước cũng không dậy!", "the girl pours water from a jug on a yellow toy duck, water running off its back, behind her the young man asleep on a sofa"),
+ C("bong ut", "bong", "Nước đổ đầu vịt! Chú ngủ say, rót nước cũng không dậy!", "the girl pours water from a jug onto a yellow toy duck, water running off its back; behind her, the young man asleep on a sofa"),
  C("bach ut bong", "bach", "Khuyên cậu mãi mà cậu chẳng nghe lời nào cả.", "the old man stands over the young man on the sofa, shaking his head kindly, the girl beside him holding the empty jug"),
  C("quan ut", "quan", "Anh nói chín lần, chẳng khác nước đổ đầu vịt.", "the father holds up nine fingers at the young man who lies half asleep"),
  C("ut", "ut", "Em nghe rồi mà! Từ mai em dậy sớm, hứa luôn!", "the young man sits up with a sleepy grin, hand on heart"),
@@ -132,7 +148,7 @@ F = {
  C("bong", "bong", "Con bầu món phở! Phở thắng rồi!", "the girl raises her slip and the whole table laughs"),
 ],
 18: [
- C("thao ut", "thao", "Một điều nhịn, chín điều lành! Mời anh đi trước.", "in a narrow corridor two people step back and politely gesture for each other to go first, the dog slips between their legs"),
+ C("thao ut", "thao", "Một điều nhịn, chín điều lành! Mời anh đi trước.", "in a narrow corridor two people step back and politely gesture for each other to go first"),
  C("bach bong thao ut", "bach", "Biết nhường nhịn thì tránh được nhiều chuyện rắc rối, cháu ạ.", "the old man and the girl watch the polite pair, the old man chuckling"),
  C("quan tam", "quan", "Nhường nhau đi. Một điều nhịn, chín điều lành.", "the father and the neighbour at a narrow doorway, both bowing politely"),
  C("bong com", "bong", "Cốm đi trước! Cốm giỏi nhường nhất nhà!", "the dog trots happily through the gap between them, the girl laughing"),
@@ -183,13 +199,13 @@ F = {
  C("bong", "bong", "Ở bầu thì tròn, ở ống thì dài! Cá bống đổi hình!", "two glass containers side by side, a round bowl with a small goby fish and a long bamboo tube with the fish stretched long, the girl looks at both"),
  C("bach bong", "bach", "Người ta thích nghi với nơi mình sống, cháu ạ.", "the old man and the girl look at the two containers together"),
  C("tu thao", "tu", "Ở lâu thành quen. Ở bầu thì tròn, ở ống thì dài.", "the grandmother laughs warmly at her daughter in the kitchen"),
- C("thao", "thao", "Má ơi, con vẫn nhớ giọng quê mình mà!", "the mother hugs her mother from the side, smiling"),
+ C("thao tu", "thao", "Má ơi, con vẫn nhớ giọng quê mình mà!", "the mother hugs the grandmother from the side, both smiling"),
 ],
 27: [
  C("tu", "tu", "Đi một ngày đàng, học một sàng khôn! Bánh tét nè!", "on a railway platform in winter the grandmother carries a large round woven winnowing tray heaped with rice cakes wrapped in banana leaf"),
  C("bong tu", "bong", "Bà ơi, đàng là đường, sàng là cái rá ạ?", "the girl looks up at the grandmother carrying the heaped tray, curious"),
  C("bach tu", "bach", "Đúng đó cháu! Đi một ngày đàng, học một sàng khôn.", "the old man and the grandmother at the train station, the old man taking her bag"),
- C("bong", "bong", "Con cũng muốn đi thật xa, rồi kể bà nghe!", "the girl raises her toy camera and a fist, smiling"),
+ C("bong", "bong", "Con cũng muốn đi thật xa, rồi kể bà nghe!", "on the station platform the girl holds up her toy camera in one hand and raises her other fist, smiling"),
 ],
 28: [
  C("bong tu", "bong", "Trăm nghe không bằng một thấy! Bà thật đây rồi!", "the girl stares wide-eyed at the real grandmother who has just arrived at the gate, a small flat old video on the phone in the girl's hand"),
@@ -207,11 +223,12 @@ F = {
  C("bong", "bong", "Gần mực thì đen, gần đèn thì rạng! Má sáng nè!", "the girl stands between a black inkwell with a feather pen on her left and a glowing table lamp on her right, left cheek smudged with ink and right cheek lit warmly"),
  C("bach bong", "bach", "Bạn bè ảnh hưởng đến mình, cháu ạ.", "the old man crouches to the girl's height, speaking gently"),
  C("thao bong", "thao", "Bạn chăm, con chăm. Gần mực thì đen, gần đèn thì rạng.", "the mother looks proudly at the girl's neat notebook"),
- C("bong", "bong", "Con rủ bạn học cùng, mình cùng giỏi lên!", "the girl waves to a few classmates, holding up a notebook"),
+ C("bong", "bong", "Con rủ bạn học cùng, mình cùng giỏi lên!", "at the school gate the girl waves to a few classmates, holding up a notebook"),
 ],
 }
 
 
+add_mentioned(F)
 same_cast(F)
 
 
@@ -240,12 +257,16 @@ def check():
                     errs.append(f"{t}: nhân vật lạ «{w}»")
             if k == 2 and set(cs[0]["ai"]) != set(c["ai"]):
                 errs.append(f"{t}: cảnh 1 và 2 phải cùng cặp nhân vật (khác nhau: {sorted(set(cs[0]['ai']) ^ set(c['ai']))})")
+            if any(w not in c["ai"] for w in mentioned(c)):
+                errs.append(f"{t}: hình tả người không có trong «ai» ({[w for w in mentioned(c) if w not in c['ai']]})")
             if c["noi"] not in c["ai"]:
                 errs.append(f"{t}: người nói không có trong cảnh")
             if c["noi"] == "com":
                 errs.append(f"{t}: Cốm không nói")
             if syll(c["loi"]) > 12:
                 errs.append(f"{t}: lời dài {syll(c['loi'])} âm tiết (tối đa 12)")
+            if re.search(r"tongue|grimac|drool|pick(s|ing)? (his|her) nose", c["hinh"], re.I):
+                errs.append(f"{t}: không tả thè lưỡi, nhăn nhó, nét mặt xấu (thầy 07/12)")
             if "sign-less" in c["hinh"] or "text" in c["hinh"].lower():
                 errs.append(f"{t}: hình không được nhắc chữ")
             lw = norm(c["loi"])

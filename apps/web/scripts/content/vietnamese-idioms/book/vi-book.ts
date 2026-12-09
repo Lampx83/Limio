@@ -69,7 +69,10 @@ export function paginate(paragraphs: string[], budget: number): string[][] {
 const pad2 = (n: number) => String(n).padStart(2, "0");
 const ACCENTS = ["#0f5e57", "#1b2a6b", "#7a3a22", "#7b2b3a", "#47306f"];
 
-export function buildPages(src: ReturnType<typeof loadSource>, has: (file: string) => boolean): { pages: Page[]; missing: string[] } {
+/** `filmed(n)`: thành ngữ n đã có phim; tranh của trang thành ngữ thành khung phim (bản đọc online bấm vào tranh để xem, như sách English). */
+export function buildPages(
+  src: ReturnType<typeof loadSource>, has: (file: string) => boolean, filmed: (n: number) => boolean = () => false,
+): { pages: Page[]; missing: string[] } {
   const { volume, lessons, cast } = src;
   const missing: string[] = [];
   const picture = (n: number, cls = "") => {
@@ -78,6 +81,10 @@ export function buildPages(src: ReturnType<typeof loadSource>, has: (file: strin
     missing.push(file);
     return `<div class="vi-pic vi-pending ${cls}"><span>Tranh đang được vẽ</span></div>`;
   };
+  const filmOf = (n: number) =>
+    filmed(n) && has(`s${pad2(n)}.webp`)
+      ? `<figure class="vi-film" data-video="v${pad2(n)}" data-onpage>${picture(n)}<figcaption class="for-screen">▶ Bấm vào tranh để xem phim</figcaption></figure>`
+      : picture(n);
   /** Tranh nhỏ của một thành ngữ (cho trang mở bài và trang chuyện); chưa có ảnh thì ô trống nhạt. */
   const thumb = (n: number, name: string) => {
     const file = `s${pad2(n)}.webp`;
@@ -154,7 +161,7 @@ export function buildPages(src: ReturnType<typeof loadSource>, has: (file: strin
     les.idioms.forEach((it, i) => {
       add({
         cls: "vi-idiom", head, accent, title: esc(it.idiom), marks: [it.idiom],
-        body: `${picture(it.n)}<p class="tag">${it.type === "TgN" ? "Tục ngữ" : "Thành ngữ"} · ${i + 1} / 6</p>
+        body: `${filmOf(it.n)}<p class="tag">${it.type === "TgN" ? "Tục ngữ" : "Thành ngữ"} · ${i + 1} / 6</p>
           <h2 class="${it.idiom.length > 26 ? "long" : ""}">${esc(it.idiom)}</h2>
           <p class="meaning">${esc(it.meaning_vi.replace(/\.$/, ""))}.</p>
           <p class="en"><span>English</span> ${esc(it.near ? "Gần nghĩa, không phải câu tương đương chính thức. " : "")}${esc(it.m_en)} <em>${esc(it.register)}</em></p>
@@ -210,9 +217,11 @@ async function main() {
   const assets = resolve(arg("assets") ?? "");
   const out = resolve(arg("out") ?? "");
   const strict = process.argv.includes("--strict");
-  if (!arg("assets") || !arg("out")) throw new Error("dùng: vi-book.ts --assets <thư mục ảnh> --out <thư mục dựng> [--strict]");
+  const films = arg("films") ? resolve(arg("films")!) : undefined;
+  if (!arg("assets") || !arg("out")) throw new Error("dùng: vi-book.ts --assets <thư mục ảnh> --out <thư mục dựng> [--films <thư mục vNN.mp4>] [--strict]");
   const src = loadSource();
-  const { pages, missing } = buildPages(src, (f) => existsSync(join(assets, f)));
+  const filmed = (n: number) => !!films && existsSync(join(films, `v${pad2(n)}.mp4`));
+  const { pages, missing } = buildPages(src, (f) => existsSync(join(assets, f)), filmed);
   if (strict && missing.length) throw new Error(`thiếu ${missing.length} ảnh: ${missing.join(", ")}`);
   mkdirSync(out, { recursive: true });
   cpSync(assets, join(out, "assets"), { recursive: true });
@@ -222,8 +231,10 @@ async function main() {
   writeFileSync(join(out, "fonts.json"), JSON.stringify(FONT_FAMILIES));
   writeFileSync(join(out, "book.html"), renderPages(pages, `${BOOK_NAME}, Book ${src.volume.number}`, { lang: "vi", bookName: BOOK_NAME, fonts: FONTS, css: ["vi-book.css"] }));
   writeFileSync(join(out, "read.json"), JSON.stringify(readingPages(pages)));
-  writeFileSync(join(out, "quiz.json"), JSON.stringify({ films: {}, review: 0, sets: {} }));
-  console.log(`đã dựng ${join(out, "book.html")}: ${pages.length} trang; thiếu ảnh: ${missing.length}`);
+  // phim nào có thì khai ở quiz.json (assemble.py chép vNN.mp4 + ảnh chờ vNN.jpg từ thư mục phim)
+  const filmNames = Object.fromEntries(src.lessons.flatMap((l) => l.idioms).filter((it) => filmed(it.n)).map((it) => [`v${pad2(it.n)}`, it.idiom]));
+  writeFileSync(join(out, "quiz.json"), JSON.stringify({ films: filmNames, review: 0, sets: {} }));
+  console.log(`đã dựng ${join(out, "book.html")}: ${pages.length} trang; thiếu ảnh: ${missing.length}; phim: ${Object.keys(filmNames).length}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

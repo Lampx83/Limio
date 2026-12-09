@@ -138,8 +138,10 @@
     "khăn quàng xanh non",
     "bát ăn nhỏ"
    ],
-   "look": "a small fluffy cream-and-tan mongrel dog with one floppy ear and one upright ear, a pale green bandana, a plump belly, tongue out, sitting on four legs",
+   "look": "a small fluffy cream-and-tan mongrel dog with one floppy ear and one upright ear, a pale green bandana, a plump belly, a happy face with the mouth closed, sitting on four legs",
    "voice": ""
   }
- ]
+ ],
+ "mat_viet": "with a distinctly Vietnamese (Southeast Asian, Kinh) look, not Chinese, not Japanese, not Korean: fair light skin with a soft natural warm tone (not yellowish, not tanned), a softly rounded face with gentle cheekbones, a well-defined straight nose with a medium-high bridge, full lips, large dark-brown eyes with natural double eyelids",
+ "_mat_viet_ghi_chu": "Thầy Lâm 07/12/2026: Bống và ông Bách trong khung thử nhìn giống người Trung Quốc; mọi người trong khoá phải ra nét người Việt. Lệnh vẽ ghép câu này sau `look` của mọi nhân vật người (không áp cho Cốm). Thầy chỉnh 07/12: da trắng hơn (bản trước vàng quá), mũi cao hơn chút (bản trước thấp quá)."
 }

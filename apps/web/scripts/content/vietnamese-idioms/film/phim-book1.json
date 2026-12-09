@@ -7,7 +7,7 @@
    ],
    "noi": "bong",
    "loi": "Có công mài sắt, có ngày nên kim! Nhỏ dần rồi nè!",
-   "hinh": "kitchen, the girl rubs a long iron nail on a whetstone, a tiny shiny needle next to it, tongue between her lips, the old man stands close by, watching"
+   "hinh": "kitchen, the girl rubs a long iron nail on a whetstone, a tiny shiny needle next to it, she sits on a stool at the table with a calm focused face, lips gently closed, the old man stands close by, watching"
   },
   {
    "ai": [
@@ -29,7 +29,8 @@
   },
   {
    "ai": [
-    "bong"
+    "bong",
+    "bach"
    ],
    "noi": "bong",
    "loi": "Thế là con cũng thành thợ mài kim rồi nhé!",
@@ -140,7 +141,8 @@
   },
   {
    "ai": [
-    "bong"
+    "bong",
+    "bach"
    ],
    "noi": "bong",
    "loi": "Giờ con biết gấp cả khăn của ông luôn nè!",
@@ -216,7 +218,8 @@
   },
   {
    "ai": [
-    "ut"
+    "ut",
+    "com"
    ],
    "noi": "ut",
    "loi": "Rồi rồi, chú đi hái sung. Tự hái mới ngọt!",
@@ -284,7 +287,8 @@
   {
    "ai": [
     "tam",
-    "bong"
+    "bong",
+    "com"
    ],
    "noi": "tam",
    "loi": "Bác cho ăn rồi nó quay đi. Ăn cháo đá bát thật.",
@@ -361,7 +365,8 @@
   {
    "ai": [
     "bach",
-    "thao"
+    "thao",
+    "bong"
    ],
    "noi": "bach",
    "loi": "Bố giỏi, con giỏi hơn. Con hơn cha là nhà có phúc.",
@@ -434,7 +439,8 @@
   },
   {
    "ai": [
-    "quan"
+    "quan",
+    "bach"
    ],
    "noi": "quan",
    "loi": "Ông nấu ngon hơn bố. Gừng càng già càng cay.",
@@ -467,7 +473,7 @@
    ],
    "noi": "tam",
    "loi": "Có gì cứ gọi bác sang giúp ngay, hàng xóm mà.",
-   "hinh": "the neighbour woman at her window waves back with a warm smile, the girl waving up from the alley with her fruit basket"
+   "hinh": "in the alley the neighbour woman stands at her open front door and waves back with a warm smile at the girl, who stands a few steps away holding her fruit basket"
   },
   {
    "ai": [
@@ -571,7 +577,7 @@
    ],
    "noi": "bong",
    "loi": "Nước đổ đầu vịt! Chú ngủ say, rót nước cũng không dậy!",
-   "hinh": "the girl pours water from a jug on a yellow toy duck, water running off its back, behind her the young man asleep on a sofa, the old man stands close by, watching"
+   "hinh": "the girl pours water from a jug onto a yellow toy duck, water running off its back; behind her, the young man asleep on a sofa, the old man stands close by, watching"
   },
   {
    "ai": [
@@ -648,7 +654,7 @@
    ],
    "noi": "thao",
    "loi": "Một điều nhịn, chín điều lành! Mời anh đi trước.",
-   "hinh": "in a narrow corridor two people step back and politely gesture for each other to go first, the dog slips between their legs, the old man and the girl stand close by, watching"
+   "hinh": "in a narrow corridor two people step back and politely gesture for each other to go first, the old man and the girl stand close by, watching"
   },
   {
    "ai": [
@@ -897,7 +903,8 @@
   },
   {
    "ai": [
-    "quan"
+    "quan",
+    "thao"
    ],
    "noi": "quan",
    "loi": "Ừ, từ giờ mình ghi sổ từng khoản, em nhé.",
@@ -972,11 +979,12 @@
   },
   {
    "ai": [
-    "thao"
+    "thao",
+    "tu"
    ],
    "noi": "thao",
    "loi": "Má ơi, con vẫn nhớ giọng quê mình mà!",
-   "hinh": "the mother hugs her mother from the side, smiling"
+   "hinh": "the mother hugs the grandmother from the side, both smiling"
   }
  ],
  "27": [
@@ -1013,7 +1021,7 @@
    ],
    "noi": "bong",
    "loi": "Con cũng muốn đi thật xa, rồi kể bà nghe!",
-   "hinh": "the girl raises her toy camera and a fist, smiling"
+   "hinh": "on the station platform the girl holds up her toy camera in one hand and raises her other fist, smiling"
   }
  ],
  "28": [
@@ -1048,7 +1056,8 @@
   },
   {
    "ai": [
-    "tu"
+    "tu",
+    "bong"
    ],
    "noi": "tu",
    "loi": "Mai bà đưa các con đi xem nhà bà nghen!",
@@ -1126,7 +1135,7 @@
    ],
    "noi": "bong",
    "loi": "Con rủ bạn học cùng, mình cùng giỏi lên!",
-   "hinh": "the girl waves to a few classmates, holding up a notebook"
+   "hinh": "at the school gate the girl waves to a few classmates, holding up a notebook"
   }
  ]
 }

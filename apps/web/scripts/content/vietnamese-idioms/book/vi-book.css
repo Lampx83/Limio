@@ -73,3 +73,7 @@ body { font-size: 10pt; line-height: 1.55; }
 .vi-review .body > .own { min-height: 5mm; }
 .vi-review .body { gap: 1.6mm; } .vi-review .box { padding-block: 1.6mm 2mm; }
 .vi-opener .six li { padding: 0.9mm 0; } .vi-opener .hook { font-size: 10pt; }
+
+/* tranh của trang thành ngữ là khung phim: bản đọc online bấm vào tranh để xem (render.py lấy vùng ảnh nhờ data-onpage); nhãn nằm đè góc tranh nên không đổi bố cục trang */
+.vi-film { margin: 0; position: relative; }
+.vi-film figcaption { position: absolute; right: 2.4mm; bottom: 3.4mm; padding: 0.7mm 2mm; border-radius: 1mm; background: rgba(10, 30, 28, 0.62); color: #fff; font: 600 2.7mm/1.2 "Be Vietnam Pro", sans-serif; }

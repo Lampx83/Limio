@@ -1,0 +1,2565 @@
+{
+ "course": {
+  "title": "Vietnamese Idioms: Thành ngữ và tục ngữ Việt Nam",
+  "slug": "vietnamese-idioms",
+  "description": "Khoá tự học thành ngữ và tục ngữ Việt Nam qua câu chuyện của một gia đình ở Hà Nội. Mỗi bài có sáu câu quanh một tình huống đời thường: nghĩa, nghĩa đen, ví dụ có bản tiếng Anh, mẹo nhớ hoặc lưu ý khi dùng, thẻ ghi nhớ và 19 câu luyện tập có đáp án, giải thích ngay. Mỗi Book gồm năm bài và một bài Ôn tập trộn lại các câu đã học. Dành cho người đã có tiếng Việt cơ bản, và cho người Việt muốn hiểu rõ khi nào nên dùng, khi nào không. Phần nghĩa và ví dụ đang chờ người bản ngữ soát lại; khoá chưa ghi nguồn gốc của câu nào.",
+  "language": "vi",
+  "level": "intermediate",
+  "category": "Tiếng Việt",
+  "personalizationEnabled": true
+ },
+ "misconceptions": [
+  {
+   "code": "vi-confusable-idiom",
+   "name": "Nhầm với thành ngữ khác cùng chủ đề",
+   "description": "Chọn một thành ngữ cùng chủ đề nhưng khác nghĩa: chỉ nhớ hình ảnh chứ chưa đối chiếu nghĩa."
+  },
+  {
+   "code": "vi-idiom-misuse",
+   "name": "Không nhận ra câu dùng sai hoặc đúng thành ngữ",
+   "description": "Đọc thành ngữ theo từng chữ hoặc không kiểm tra câu có hợp nghĩa thật của thành ngữ không."
+  },
+  {
+   "code": "vi-meaning-mixup",
+   "name": "Gán nghĩa của thành ngữ này cho thành ngữ kia",
+   "description": "Nhớ được nghĩa nhưng gắn nhầm sang thành ngữ khác; cần ôn lại cặp thành ngữ–nghĩa."
+  }
+ ],
+ "feedbackTemplates": [
+  {
+   "misconception": "vi-confusable-idiom",
+   "priority": 60,
+   "body": "Bạn đã chọn một thành ngữ cùng chủ đề nhưng khác nghĩa. Đọc lại phần nghĩa trong bài rồi tự hỏi: tình huống này đang khen, chê, hay mô tả một trạng thái?"
+  },
+  {
+   "misconception": "vi-idiom-misuse",
+   "priority": 60,
+   "body": "Với câu đúng/sai, đừng dịch từng chữ. Hỏi: nghĩa thật của thành ngữ có hợp với phần còn lại của câu không? Câu tự mâu thuẫn thì thường là dùng sai."
+  },
+  {
+   "misconception": "vi-meaning-mixup",
+   "priority": 60,
+   "body": "Bạn nhớ nghĩa nhưng gắn nhầm thành ngữ. Mở lại bảng Ôn nhanh của bài đó và đọc to từng cặp thành ngữ–nghĩa một lượt."
+  }
+ ],
+ "modules": [
+  {
+   "title": "Book 1: Nhà Bống, năm tuần trước Tết",
+   "description": "Bài 1–5 · 30 câu.",
+   "lessons": [
+    {
+     "title": "Bài mở đầu · Cách tự học thành ngữ Việt",
+     "durationMin": 10,
+     "hideMeta": true,
+     "description": "Khoá này dành cho ai, thành ngữ và tục ngữ là gì, gặp gia đình nhà Bống và cách học một bài.",
+     "body": "## Khoá học này dành cho ai\nBạn nghe và đọc được tiếng Việt cơ bản, nhưng vẫn \"đứng hình\" khi gặp những câu như *ăn không ngồi rồi* hay *há miệng chờ sung*. Hoặc bạn là người Việt, biết các câu ấy nhưng muốn hiểu rõ khi nào nên dùng, khi nào không. Khoá này giúp bạn tự học thành ngữ và tục ngữ Việt Nam qua câu chuyện của một gia đình ở Hà Nội, mỗi bài sáu câu. Không cần giáo viên đi kèm: nghĩa, ví dụ, mẹo nhớ và đáp án đều nằm ngay trong bài.\n\nLõi của khoá là tiếng Việt: thành ngữ, ví dụ và truyện đều bằng tiếng Việt. Phần giải thích có thêm một dòng tiếng Anh để người học nước ngoài đối chiếu.\n\n> [!ghi-nho] **\"Làm chủ\" nghĩa là gì?**\n> Với mỗi câu, bạn đạt đủ bốn mức: (1) nhận ra khi nghe hoặc đọc; (2) giải thích được nghĩa; (3) nhớ đúng nguyên dạng; (4) dùng đúng trong câu của chính mình. Các bài luyện tập kiểm tra cả bốn mức này.\n\n## Thành ngữ và tục ngữ là gì\n**Thành ngữ** là một cụm từ cố định, nghĩa thật không suy ra được từ từng chữ. **Tục ngữ** là một câu trọn ý, thường là lời khuyên hay nhận xét rút ra từ đời sống. Khoá này dạy cả hai; mỗi bài sẽ ghi rõ câu nào thuộc loại nào.\n\n| Câu | Nghĩa đen | Nghĩa thật | Loại |\n| --- | --- | --- | --- |\n| ăn không ngồi rồi | ăn mà không làm, ngồi rảnh rỗi | sống nhàn rỗi, không làm gì có ích | thành ngữ |\n| có công mài sắt, có ngày nên kim | chịu khó mài sắt thì có ngày thành kim | kiên trì thì sẽ thành công | tục ngữ |\n\n> [!canh-bao] Dịch từng chữ ra nghĩa đen. Gặp một cụm nghe vô lý, hãy nghĩ ngay: có thể đây là thành ngữ. Bống, nhân vật nhỏ nhất của khoá, luôn hỏi đúng câu đó: \"Nghĩa đen hay nghĩa bóng ạ?\"\n\n## Nhà Bống ở ngõ Cây Sấu\nChuyện kể về một gia đình ở Hà Nội, sống trên tầng của quán **Phở Ngõ Nhỏ**. Tên ngõ, tên quán và các nhân vật đều là hư cấu. Mỗi Book kể một mùa; Book 1 là **năm tuần trước Tết**.\n\n- **Bống** (13 tuổi): Cháu gái, hiểu mọi thứ theo nghĩa đen. Câu cửa miệng: «Nghĩa đen hay nghĩa bóng ạ?»\n- **Ông Bách** (74 tuổi): Ông nội, thầy giáo Ngữ văn về hưu, người Hà Nội. Câu cửa miệng: «Tục ngữ có câu…»\n- **Bà Tư** (70 tuổi): Bà ngoại, người Cần Thơ, ở dưới quê, lên Hà Nội ăn Tết ở bài 5. Câu cửa miệng: «Trời đất ơi!»\n- **Mẹ Thảo** (38 tuổi): Mẹ Bống, người Cần Thơ, kế toán. Câu cửa miệng: «Để mình tính lại đã.»\n- **Bố Quân** (41 tuổi): Bố Bống, chủ quán Phở Ngõ Nhỏ (tên làm việc). Câu cửa miệng: «Thôi, từ từ đã.»\n- **Chú Út** (25 tuổi): Em của bố, vừa nghỉ việc văn phòng, làm nội dung trên mạng. Câu cửa miệng: «Dễ ợt!»\n- **Bà Tám** (58 tuổi): Hàng xóm đối diện, hay hóng chuyện nhưng tốt bụng. Câu cửa miệng: «Này, bà có nghe gì chưa?»\n- **Cốm** (chó 3 tuổi): Chó của nhà, ngồi cửa quán\n\n## Cách học một bài (khoảng 30 phút)\n1. **Đoán trước (1 phút):** nhìn sáu câu, đoán nghĩa. Sai cũng không sao.\n2. **Đọc chuyện (5 phút):** chuyện ngắn trong ngõ, có đủ sáu câu trong ngữ cảnh.\n3. **Đọc từng câu (12 phút):** nghĩa, ví dụ, và hộp Cách nhớ hoặc Lưu ý.\n4. **Ôn nhanh (1 phút):** bảng thành ngữ và nghĩa.\n5. **Nói thử, viết thử (3 phút):** tự đặt một câu về chính bạn. Không bỏ qua bước này.\n6. **Luyện tập (10 phút):** 19 câu có đáp án và giải thích ngay.\n7. **Ôn lại:** hôm sau và một tuần sau, đọc lại bảng Ôn nhanh hoặc làm lại quiz.\n\n> [!meo] **Quy tắc vàng**\n> Cố nhớ ra câu trả lời **trước**, xem đáp án **sau**. Cố nhớ mà sai vẫn nhớ lâu hơn là chỉ đọc lại.\n\n## Lộ trình\n| Phần | Nội dung |\n| --- | --- |\n| Bài mở đầu | Bài này |\n| Book 1 | Năm bài, mỗi bài sáu câu (30 câu), kể về năm tuần trước Tết của nhà Bống, rồi một bài Ôn tập |\n| Các Book sau | Mỗi Book tự mở như tập đầu: có hồ sơ nhân vật, không cần đọc Book trước |\n\nNhịp gợi ý: **một bài mỗi ngày** thì Book 1 xong trong một tuần; **ba bài mỗi tuần** thì khoảng hai tuần. Bài Ôn tập trộn lại các câu đã học để ôn cách quãng, nên đừng bỏ qua. Mức đạt của bài Ôn tập là 80%.\n\n## Dùng thành ngữ cho đúng\n- **Đừng nhồi.** Một đoạn nói hay viết dùng một hai câu đúng chỗ tự nhiên hơn nhiều so với năm sáu câu.\n- **Nhìn nhãn sắc thái** dưới mỗi câu: có câu là lời khen, có câu là lời chê khá nặng. Với người lớn tuổi hoặc người lạ, ưu tiên cách nói trung tính.\n- **Giữ nguyên dạng.** Thành ngữ là cụm cố định; bớt hay đổi chữ thì nghĩa dễ mất.\n- **Một câu không phải chân lý.** Nhiều tục ngữ khuyên ngược nhau, ví dụ khuyên chuyên một nghề và khuyên mở mang nhiều việc. Hãy xem chúng như những cách nhìn, không phải luật.\n\n> [!luu-y] **Về nội dung**\n> Nhân vật, ngõ, quán trong khoá là hư cấu. Phần nghĩa, ví dụ, câu hỏi do Limio soạn và đang chờ người bản ngữ soát lại. Khoá này **chưa ghi nguồn gốc của câu nào**: câu nào chưa tra được nguồn đáng tin thì chúng tôi không kể câu chuyện về xuất xứ của nó.\n",
+     "summary": [
+      "Học theo thứ tự: đoán trước, đọc chuyện, đọc từng câu, nói thử, luyện tập, rồi ôn lại sau một ngày và một tuần.",
+      "Cố nhớ trước, xem đáp án sau; giữ nguyên dạng thành ngữ; chú ý nhãn sắc thái, nhất là những câu có giọng chê."
+     ]
+    },
+    {
+     "title": "Bài 1 · Nồi nước dùng: chăm chỉ, kiên trì, lười biếng",
+     "description": "Đầu tháng Chạp, quán Phở Ngõ Nhỏ đông khách. Bống mài một cây đinh để làm kim, chú Út nằm võng, bếp ga hết giữa giờ đông. Sáu câu thành ngữ nói về chăm chỉ, kiên trì và lười.",
+     "durationMin": 30,
+     "objectives": [
+      "Giải thích được nghĩa của sáu câu: «Có công mài sắt, có ngày nên kim», «Nước chảy đá mòn», «Cái khó ló cái khôn», «Học một biết mười», «Ăn không ngồi rồi», «Há miệng chờ sung».",
+      "Nhận ra câu nào hợp với một tình huống cho trước.",
+      "Phân biệt câu dùng đúng và dùng sai từng thành ngữ.",
+      "Nhớ nguyên dạng (không thêm bớt chữ) khi nói và viết."
+     ],
+     "body": "## Đoán trước (1 phút)\n\nĐầu tháng Chạp, quán Phở Ngõ Nhỏ đông khách. Bống mài một cây đinh để làm kim, chú Út nằm võng, bếp ga hết giữa giờ đông. Sáu câu thành ngữ nói về chăm chỉ, kiên trì và lười.\n\n- **Có công mài sắt, có ngày nên kim**\n- **Nước chảy đá mòn**\n- **Cái khó ló cái khôn**\n- **Học một biết mười**\n- **Ăn không ngồi rồi**\n- **Há miệng chờ sung**\n\nChưa cần đúng: đoán sai rồi mới thấy đáp án thường nhớ lâu hơn là đọc thẳng.\n\n## Chuyện trong ngõ\n\nĐầu tháng Chạp, trời trở rét, quán **Phở Ngõ Nhỏ** ở ngõ Cây Sấu đông khách hơn mọi hôm. Bố Quân dậy từ lúc trời chưa sáng để canh nồi nước dùng. Bố bảo muốn nước ngọt thì phải ninh lâu, vội không được.\n\nTrong bếp, Bống mười ba tuổi ngồi xổm cạnh viên đá mài, hì hục mài một cây đinh. «Con mài thành cây kim để khâu áo cho Cốm!» Ông Bách bật cười: «Tục ngữ có câu: **Có công mài sắt, có ngày nên kim**. Nhưng cây đinh này mài đến Tết chắc cũng chưa xong đâu cháu.» Bống nghiêng đầu: «Nghĩa đen hay nghĩa bóng ạ?» «Cả hai,» ông đáp.\n\nGiọt nước từ vòi bếp rơi xuống viên đá cạnh đó. Bống đếm: một, hai, ba… Ông bảo giọt nước nhỏ thế mà rơi mãi, đá cũng phải lõm: **nước chảy đá mòn**. Hôm đó Bống nhìn bố xếp chồng tô đúng một lần, rồi tự xếp được cả một cái tháp tô, còn nghĩ ra thêm hai kiểu nữa. Ông xoa đầu cháu: «**Học một biết mười**.»\n\nChú Út hứa sẽ dậy sớm giúp anh, nhưng sáng nào cũng ngủ nướng. Chiều đến chú nằm võng giữa quán, tay cầm điện thoại. Ông Bách nhìn qua kính, lắc đầu: «**Ăn không ngồi rồi** thế kia à?» Bố Quân thở dài: «Có người cứ **há miệng chờ sung** thì quán ai dọn.» Cốm ngồi dưới võng, ngước nhìn chú như chờ xương rơi xuống.\n\nĐúng lúc đông khách nhất, bếp ga hết. Bố Quân tái mặt. Chú Út bật dậy khỏi võng, chạy vào kho lôi ra hai cái bếp từ cũ, chia nồi nước dùng làm đôi. Quán vẫn bán được. Ông Bách nhìn chú, mỉm cười: «**Cái khó ló cái khôn**.»\n\nTối đó, ông đưa cho Bống một cuốn sổ bìa xanh còn trắng trang đầu. «Từ nay câu nào ông dạy, cháu tự chép vào đây.» Bống chép dòng đầu tiên, nắn nót cả tiếng đồng hồ.\n\n## Sáu câu của bài\n\n### 1. Có công mài sắt, có ngày nên kim\n\n**Có công mài sắt, có ngày nên kim**: Kiên trì làm việc thì cuối cùng cũng thành công.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. Keep at it patiently and you will succeed in the end.  ·  *tục ngữ · lời khuyên, giọng ấm*\n\n**Nghĩa đen:** Chịu khó mài thanh sắt thì có ngày thành cây kim.\n\n**Ví dụ**\n- Con cứ tập viết mỗi ngày đi, có công mài sắt, có ngày nên kim. *(Keep practising your handwriting every day: with enough patience, you will get there.)*\n- Ông tôi tập gõ bàn phím từng chữ một, giờ gõ nhanh lắm. Đúng là có công mài sắt, có ngày nên kim. *(My grandfather practised typing one letter at a time and now he is quick. Persistence really does pay off.)*\n\n> [!meo] **Cách nhớ:**\n> hình dung một thanh sắt to mà bạn mài mỗi ngày một chút. «Công» ở đây là công sức, không phải công ty. Đây là lời động viên, đừng dùng để trách người đã cố gắng mà chưa thành.\n\n### 2. Nước chảy đá mòn\n\n**Nước chảy đá mòn**: Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn.\n\n**English:** Small things done steadily over time add up to a big effect.  ·  *tục ngữ · nói về sức bền*\n\n**Nghĩa đen:** Nước chảy mãi thì đá mòn.\n\n**Ví dụ**\n- Ngày nào mẹ cũng nhắc, nước chảy đá mòn, rồi Bống cũng tự dọn sách vở. *(Mum reminded her every day, and little by little it worked: Bống now tidies her books by herself.)*\n- Mỗi ngày để dành năm nghìn, nước chảy đá mòn, cuối năm cũng được một khoản kha khá. *(Saving a little each day adds up: by the end of the year it is a decent sum.)*\n\n> [!meo] **Cách nhớ:**\n> Khác với «Có công mài sắt, có ngày nên kim» (nhấn vào quyết tâm của người làm), «Nước chảy đá mòn» nhấn vào tác dụng của việc lặp lại đều đặn, kể cả khi người trong cuộc không để ý.\n\n### 3. Cái khó ló cái khôn\n\n**Cái khó ló cái khôn**: Gặp khó khăn thì người ta nghĩ ra cách hay.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. Hard times push people to come up with clever solutions.  ·  *tục ngữ · lời khen cách xoay xở*\n\n**Nghĩa đen:** Cái khó thì ló ra cái khôn.\n\n**Ví dụ**\n- Hết ga giữa giờ đông khách, chú Út nghĩ ra cách chia nồi nước dùng sang hai bếp từ: cái khó ló cái khôn. *(The gas ran out at the busiest hour, and Uncle Út thought of splitting the broth between two induction cookers: necessity is the mother of invention.)*\n- Mất mạng giữa buổi học online, Bống phát wifi từ điện thoại cho máy tính. Cái khó ló cái khôn! *(The internet dropped in the middle of an online class, so Bống shared her phone's connection with the computer. Hard times bring out clever ideas!)*\n\n> [!meo] **Cách nhớ:**\n> Hay dùng sau khi việc đã xong, như một lời khen cách xoay xở. «Ló» là «lộ ra, nhô ra»: cái khôn nhô ra từ cái khó.\n\n### 4. Học một biết mười\n\n**Học một biết mười**: Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều.\n\n**English:** To learn one thing and grasp ten: a very quick learner.  ·  *thành ngữ · lời khen*\n\n**Nghĩa đen:** Học một điều mà biết mười điều.\n\n**Ví dụ**\n- Cô giáo chỉ làm mẫu một bài toán mà Bống làm được cả chục bài tương tự: đúng là học một biết mười. *(The teacher worked one maths problem as an example and Bống solved a dozen similar ones: she really picks things up fast.)*\n- Cô bé mới xem bố làm một lần đã tự nấu được nồi canh, học một biết mười thật. *(The girl watched her father cook once and made the soup herself: a truly quick learner.)*\n\n> [!meo] **Cách nhớ:**\n> Hầu như luôn là lời khen, hay dùng với trẻ con và học trò. Nói với người lớn tuổi hơn mình thì nên khéo, vì dễ nghe như đang chấm điểm họ.\n\n### 5. Ăn không ngồi rồi\n\n**Ăn không ngồi rồi**: Sống nhàn rỗi, chẳng làm việc gì có ích.\n\n**English:** To live in idleness, doing nothing of use.  ·  *thành ngữ · giọng chê khá nặng*\n\n**Nghĩa đen:** Ăn mà không làm, ngồi rảnh rỗi.\n\n**Ví dụ**\n- Đừng ăn không ngồi rồi nữa, ra phụ bố rửa bát đi con! *(Stop lounging around doing nothing: come and help Dad wash up!)*\n- Nghỉ việc rồi mà cứ ăn không ngồi rồi thì chẳng được, tôi phải tìm việc gì đó làm chứ. *(I can't just sit around now that I have left my job; I must find something to do.)*\n\n> [!canh-bao] Giọng chê khá nặng. Với người lớn tuổi hoặc người lạ, đừng dùng để nói về họ; nói về chính mình hay đùa với bạn thân thì nhẹ hơn.\n\n### 6. Há miệng chờ sung\n\n**Há miệng chờ sung**: Chờ may mắn rơi xuống chứ không tự cố gắng.\n\n**English:** To sit and wait for luck to fall into your lap instead of working for it.  ·  *thành ngữ · giọng chê, hơi hài hước*\n\n**Nghĩa đen:** Há miệng ra chờ quả sung rụng vào.\n\n**Ví dụ**\n- Muốn mở quán thì phải làm, đừng há miệng chờ sung. *(If you want to open a restaurant, you have to work for it: don't just wait for luck to drop into your mouth.)*\n- Không ôn bài mà mong được điểm cao thì chỉ là há miệng chờ sung. *(Hoping for a high mark without studying is just waiting for a fig to fall into your mouth.)*\n\n> [!meo] **Cách nhớ:**\n> Hình ảnh nghĩa đen là há miệng đợi quả sung chín rụng đúng vào miệng, nên câu có giọng chê pha hài. Cùng nhóm chê lười với «Ăn không ngồi rồi», nhưng «Há miệng chờ sung» nói về việc ngồi đợi may mắn.\n\n## Ôn nhanh\n\n| Thành ngữ | Loại | Nghĩa |\n| --- | --- | --- |\n| **Có công mài sắt, có ngày nên kim** | Tục ngữ | Kiên trì làm việc thì cuối cùng cũng thành công |\n| **Nước chảy đá mòn** | Tục ngữ | Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn |\n| **Cái khó ló cái khôn** | Tục ngữ | Gặp khó khăn thì người ta nghĩ ra cách hay |\n| **Học một biết mười** | Thành ngữ | Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều |\n| **Ăn không ngồi rồi** | Thành ngữ | Sống nhàn rỗi, chẳng làm việc gì có ích |\n| **Há miệng chờ sung** | Thành ngữ | Chờ may mắn rơi xuống chứ không tự cố gắng |\n\n## Nói thử, viết thử\n\n> [!meo] **Thử thách 3 phút:**\n> Kể một việc bạn đã kiên trì làm một thời gian dài mới thành. Dùng ít nhất một thành ngữ của bài.\n\nViết hoặc nói câu trả lời của bạn trước, rồi mới so với gợi ý: *Tôi tập bơi suốt ba tháng. Lúc đầu chìm nghỉm, giờ đã bơi được hết một lượt hồ bơi. Đúng là có công mài sắt, có ngày nên kim.*\n\n## Để bạn nghĩ\n\n> [!ghi-nho] **Câu hỏi mở (không có đáp án đúng sai):**\n> Chú Út hay ngủ nướng nhưng lúc khó lại nghĩ ra cách hay. Bạn có nghĩ một người hay lười vẫn có thể là người giỏi xoay xở không? Vì sao?",
+     "flashcards": {
+      "title": "Thẻ ghi nhớ · Bài 1",
+      "items": [
+       {
+        "term": "Có công mài sắt, có ngày nên kim",
+        "meaning": "Kiên trì làm việc thì cuối cùng cũng thành công",
+        "example": "Con cứ tập viết mỗi ngày đi, có công mài sắt, có ngày nên kim.",
+        "exampleMeaning": "Keep practising your handwriting every day: with enough patience, you will get there.",
+        "note": "Keep at it patiently and you will succeed in the end."
+       },
+       {
+        "term": "Nước chảy đá mòn",
+        "meaning": "Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn",
+        "example": "Ngày nào mẹ cũng nhắc, nước chảy đá mòn, rồi Bống cũng tự dọn sách vở.",
+        "exampleMeaning": "Mum reminded her every day, and little by little it worked: Bống now tidies her books by herself.",
+        "note": "Small things done steadily over time add up to a big effect."
+       },
+       {
+        "term": "Cái khó ló cái khôn",
+        "meaning": "Gặp khó khăn thì người ta nghĩ ra cách hay",
+        "example": "Hết ga giữa giờ đông khách, chú Út nghĩ ra cách chia nồi nước dùng sang hai bếp từ: cái khó ló cái khôn.",
+        "exampleMeaning": "The gas ran out at the busiest hour, and Uncle Út thought of splitting the broth between two induction cookers: necessity is the mother of invention.",
+        "note": "Hard times push people to come up with clever solutions."
+       },
+       {
+        "term": "Học một biết mười",
+        "meaning": "Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều",
+        "example": "Cô giáo chỉ làm mẫu một bài toán mà Bống làm được cả chục bài tương tự: đúng là học một biết mười.",
+        "exampleMeaning": "The teacher worked one maths problem as an example and Bống solved a dozen similar ones: she really picks things up fast.",
+        "note": "To learn one thing and grasp ten: a very quick learner."
+       },
+       {
+        "term": "Ăn không ngồi rồi",
+        "meaning": "Sống nhàn rỗi, chẳng làm việc gì có ích",
+        "example": "Đừng ăn không ngồi rồi nữa, ra phụ bố rửa bát đi con!",
+        "exampleMeaning": "Stop lounging around doing nothing: come and help Dad wash up!",
+        "note": "To live in idleness, doing nothing of use."
+       },
+       {
+        "term": "Há miệng chờ sung",
+        "meaning": "Chờ may mắn rơi xuống chứ không tự cố gắng",
+        "example": "Muốn mở quán thì phải làm, đừng há miệng chờ sung.",
+        "exampleMeaning": "If you want to open a restaurant, you have to work for it: don't just wait for luck to drop into your mouth.",
+        "note": "To sit and wait for luck to fall into your lap instead of working for it."
+       }
+      ]
+     },
+     "summary": [
+      "«Có công mài sắt, có ngày nên kim» nhấn vào quyết tâm của người làm; «Nước chảy đá mòn» nhấn vào sức mạnh của việc lặp lại đều đặn.",
+      "«Ăn không ngồi rồi» chê người nhàn rỗi, không làm gì; «Há miệng chờ sung» chê người ngồi đợi may mắn thay vì tự làm. Hai câu đều có giọng chê, nên dùng cẩn thận với người lớn tuổi hơn mình.",
+      "«Cái khó ló cái khôn» là lời khen cách xoay xở khi gặp khó; «Học một biết mười» là lời khen học nhanh, hiểu rộng."
+     ],
+     "quiz": {
+      "title": "Luyện tập · Bài 1: Nồi nước dùng",
+      "passThresholdPct": 70,
+      "requireConfidence": false,
+      "questions": [
+       {
+        "key": "vn01-match",
+        "type": "matching",
+        "prompt": "Nối từng thành ngữ với nghĩa của nó.",
+        "pairs": [
+         {
+          "left": "Có công mài sắt, có ngày nên kim",
+          "right": "Kiên trì làm việc thì cuối cùng cũng thành công"
+         },
+         {
+          "left": "Nước chảy đá mòn",
+          "right": "Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn"
+         },
+         {
+          "left": "Cái khó ló cái khôn",
+          "right": "Gặp khó khăn thì người ta nghĩ ra cách hay"
+         },
+         {
+          "left": "Học một biết mười",
+          "right": "Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều"
+         },
+         {
+          "left": "Ăn không ngồi rồi",
+          "right": "Sống nhàn rỗi, chẳng làm việc gì có ích"
+         },
+         {
+          "left": "Há miệng chờ sung",
+          "right": "Chờ may mắn rơi xuống chứ không tự cố gắng"
+         }
+        ],
+        "explanation": "Xem lại bảng Ôn nhanh trong bài để đối chiếu từng cặp."
+       },
+       {
+        "key": "vn01-s1",
+        "type": "mcq",
+        "prompt": "Tình huống: Em gái bạn nản vì tập đàn mãi mà vẫn đánh sai. Bạn muốn khuyên em cứ kiên trì thì rồi sẽ giỏi. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Há miệng chờ sung",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Có công mài sắt, có ngày nên kim",
+          "isCorrect": true
+         },
+         {
+          "label": "Nước chảy đá mòn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Cái khó ló cái khôn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Có công mài sắt, có ngày nên kim»: Kiên trì làm việc thì cuối cùng cũng thành công. (Keep at it patiently and you will succeed in the end.)"
+       },
+       {
+        "key": "vn01-s2",
+        "type": "mcq",
+        "prompt": "Tình huống: Ngày nào ông cũng nhắc Bống đọc sách mười phút trước khi ngủ. Vài tháng sau, Bống tự đọc mà không cần ai nhắc. Thành ngữ nào nói đúng điều này?",
+        "options": [
+         {
+          "label": "Ăn không ngồi rồi",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Há miệng chờ sung",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Nước chảy đá mòn",
+          "isCorrect": true
+         },
+         {
+          "label": "Cái khó ló cái khôn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Nước chảy đá mòn»: Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn. (Small things done steadily over time add up to a big effect.)"
+       },
+       {
+        "key": "vn01-s3",
+        "type": "mcq",
+        "prompt": "Tình huống: Quán phở hết ga ngay giữa giờ đông khách. Chú Út nghĩ ra cách nấu bằng bếp từ để quán vẫn bán được. Thành ngữ nào hợp để khen chú?",
+        "options": [
+         {
+          "label": "Ăn không ngồi rồi",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Học một biết mười",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Há miệng chờ sung",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Cái khó ló cái khôn",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Đáp án: «Cái khó ló cái khôn»: Gặp khó khăn thì người ta nghĩ ra cách hay. (Hard times push people to come up with clever solutions.)"
+       },
+       {
+        "key": "vn01-s4",
+        "type": "mcq",
+        "prompt": "Tình huống: Ông chỉ cho Bống cách xếp một chồng tô đúng một lần. Thế là Bống tự xếp được cả tháp tô, còn nghĩ ra thêm nhiều kiểu khác. Thành ngữ nào khen đúng nhất?",
+        "options": [
+         {
+          "label": "Học một biết mười",
+          "isCorrect": true
+         },
+         {
+          "label": "Cái khó ló cái khôn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Há miệng chờ sung",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ăn không ngồi rồi",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Học một biết mười»: Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều. (To learn one thing and grasp ten: a very quick learner.)"
+       },
+       {
+        "key": "vn01-s5",
+        "type": "mcq",
+        "prompt": "Tình huống: Cả nhà bận rộn chuẩn bị Tết, riêng chú Út nằm võng cả buổi chiều mà chẳng giúp việc gì. Mẹ Thảo muốn chê nhẹ cách sống của chú. Thành ngữ nào hợp?",
+        "options": [
+         {
+          "label": "Có công mài sắt, có ngày nên kim",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ăn không ngồi rồi",
+          "isCorrect": true
+         },
+         {
+          "label": "Nước chảy đá mòn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Học một biết mười",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Ăn không ngồi rồi»: Sống nhàn rỗi, chẳng làm việc gì có ích. (To live in idleness, doing nothing of use.)"
+       },
+       {
+        "key": "vn01-s6",
+        "type": "mcq",
+        "prompt": "Tình huống: Chú Út vừa nghỉ việc, nói rằng cứ ở nhà thế nào cũng có người tìm tới mời làm việc ngon lành. Bố Quân muốn nhắc chú đừng trông chờ vào may mắn như thế. Thành ngữ nào hợp?",
+        "options": [
+         {
+          "label": "Nước chảy đá mòn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Có công mài sắt, có ngày nên kim",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Há miệng chờ sung",
+          "isCorrect": true
+         },
+         {
+          "label": "Cái khó ló cái khôn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Há miệng chờ sung»: Chờ may mắn rơi xuống chứ không tự cố gắng. (To sit and wait for luck to fall into your lap instead of working for it.)"
+       },
+       {
+        "key": "vn01-t1",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Có công mài sắt, có ngày nên kim» có đúng nghĩa không?\n«Bống vẽ mãi mới đẹp lên, ông bảo: «Có công mài sắt, có ngày nên kim, cháu cứ vẽ tiếp.»»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: ông khuyên Bống kiên trì, hợp với nghĩa của thành ngữ. «Có công mài sắt, có ngày nên kim» nghĩa là: Kiên trì làm việc thì cuối cùng cũng thành công."
+       },
+       {
+        "key": "vn01-t2",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Nước chảy đá mòn» có đúng nghĩa không?\n«Chỉ nhắc đúng một lần là cháu nghe ngay, đúng là nước chảy đá mòn.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "«Nước chảy đá mòn» nói về việc lặp lại đều đặn nhiều ngày mới có kết quả; nghe ngay sau một lần nhắc thì không hợp nghĩa. «Nước chảy đá mòn» nghĩa là: Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn."
+       },
+       {
+        "key": "vn01-t3",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Cái khó ló cái khôn» có đúng nghĩa không?\n«Thấy nồi nước dùng sắp cạn, cả nhà xoay xở mượn nồi nhà bên cho kịp giờ: cái khó ló cái khôn.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: gặp khó thì nghĩ ra cách hay. «Cái khó ló cái khôn» nghĩa là: Gặp khó khăn thì người ta nghĩ ra cách hay."
+       },
+       {
+        "key": "vn01-t4",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Học một biết mười» có đúng nghĩa không?\n«Bống học một biết mười: mỗi lần ông giảng bài, bạn ấy chẳng hiểu được gì cả.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "«Học một biết mười» là khen học nhanh, hiểu rộng; câu này lại nói chẳng hiểu gì. «Học một biết mười» nghĩa là: Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều."
+       },
+       {
+        "key": "vn01-t5",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Ăn không ngồi rồi» có đúng nghĩa không?\n«Anh ấy nghỉ làm cả tháng, ngày nào cũng ngồi chơi, ai cũng chê là ăn không ngồi rồi.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: nhàn rỗi, chẳng làm gì có ích. «Ăn không ngồi rồi» nghĩa là: Sống nhàn rỗi, chẳng làm việc gì có ích."
+       },
+       {
+        "key": "vn01-t6",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Há miệng chờ sung» có đúng nghĩa không?\n«Muốn thi đậu, cô ấy học bài đều đặn mỗi ngày, đúng là há miệng chờ sung.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "«Há miệng chờ sung» nói về người ngồi chờ may mắn mà không làm gì; cô ấy học đều đặn thì không phải. «Há miệng chờ sung» nghĩa là: Chờ may mắn rơi xuống chứ không tự cố gắng."
+       },
+       {
+        "key": "vn01-g1",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nCó công mài sắt, có ngày nên ____.",
+        "answers": [
+         "kim"
+        ],
+        "explanation": "Dạng đầy đủ: «Có công mài sắt, có ngày nên kim»: Kiên trì làm việc thì cuối cùng cũng thành công."
+       },
+       {
+        "key": "vn01-g2",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nNước chảy đá ____.",
+        "answers": [
+         "mòn",
+         "mon"
+        ],
+        "explanation": "Dạng đầy đủ: «Nước chảy đá mòn»: Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn."
+       },
+       {
+        "key": "vn01-g3",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nCái khó ló cái ____.",
+        "answers": [
+         "khôn",
+         "khon"
+        ],
+        "explanation": "Dạng đầy đủ: «Cái khó ló cái khôn»: Gặp khó khăn thì người ta nghĩ ra cách hay."
+       },
+       {
+        "key": "vn01-g4",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nHọc một biết ____.",
+        "answers": [
+         "mười",
+         "muoi"
+        ],
+        "explanation": "Dạng đầy đủ: «Học một biết mười»: Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều."
+       },
+       {
+        "key": "vn01-g5",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nĂn không ngồi ____.",
+        "answers": [
+         "rồi",
+         "roi"
+        ],
+        "explanation": "Dạng đầy đủ: «Ăn không ngồi rồi»: Sống nhàn rỗi, chẳng làm việc gì có ích."
+       },
+       {
+        "key": "vn01-g6",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nHá miệng chờ ____.",
+        "answers": [
+         "sung"
+        ],
+        "explanation": "Dạng đầy đủ: «Há miệng chờ sung»: Chờ may mắn rơi xuống chứ không tự cố gắng."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Bài 2 · Cuốn sổ bìa xanh: gia đình, biết ơn, các thế hệ",
+     "description": "Tuần thứ hai trước Tết, cả nhà Bống dọn dẹp. Ông Bách chép tục ngữ vào cuốn sổ bìa xanh còn Bống cứ hỏi «nghĩa đen hay nghĩa bóng ạ?». Sáu câu nói về biết ơn, các thế hệ và tính nết mỗi người.",
+     "durationMin": 30,
+     "objectives": [
+      "Giải thích được nghĩa của sáu câu: «Uống nước nhớ nguồn», «Ăn cháo đá bát», «Tre già măng mọc», «Con hơn cha là nhà có phúc», «Cha mẹ sinh con, trời sinh tính», «Gừng càng già càng cay».",
+      "Nhận ra câu nào hợp với một tình huống cho trước.",
+      "Phân biệt câu dùng đúng và dùng sai từng thành ngữ.",
+      "Nhớ nguyên dạng (không thêm bớt chữ) khi nói và viết."
+     ],
+     "body": "## Đoán trước (1 phút)\n\nTuần thứ hai trước Tết, cả nhà Bống dọn dẹp. Ông Bách chép tục ngữ vào cuốn sổ bìa xanh còn Bống cứ hỏi «nghĩa đen hay nghĩa bóng ạ?». Sáu câu nói về biết ơn, các thế hệ và tính nết mỗi người.\n\n- **Uống nước nhớ nguồn**\n- **Ăn cháo đá bát**\n- **Tre già măng mọc**\n- **Con hơn cha là nhà có phúc**\n- **Cha mẹ sinh con, trời sinh tính**\n- **Gừng càng già càng cay**\n\nChưa cần đúng: đoán sai rồi mới thấy đáp án thường nhớ lâu hơn là đọc thẳng.\n\n## Chuyện trong ngõ\n\nTuần thứ hai trước Tết, cả nhà dọn dẹp. Bố Quân lau tủ, Mẹ Thảo giặt rèm, Cốm chạy theo cái chổi lông gà. Ông Bách ngồi ở bàn gỗ, mở cuốn sổ bìa xanh, nắn nót chép thêm một câu bằng bút máy.\n\nBống bưng cốc nước đến, thấy ông chép «**Uống nước nhớ nguồn**». «Nguồn ở đâu hả ông? Ở vòi nước ạ?» Ông hỏi lại: «Nghĩa đen hay nghĩa bóng?» «Cả hai ạ!» Ông bật cười: «Nghĩa bóng là những người đã cho mình cái mình có: ông bà, bố mẹ, thầy cô, hàng xóm.» Bống nghĩ một lúc, uống cạn cốc nước rồi cúi chào cái bình.\n\nLúc đó Bà Tám sang, mang tô cháo nóng cho Cốm. Cốm ăn sạch, rồi lấy mũi hất cái bát lăn lông lốc. «Cốm! **Ăn cháo đá bát** là xấu nhé!» Bống ngăn lại. Ông Bách cười: «Câu ấy chê người vô ơn, không chê chó đâu cháu. Nhưng Cốm cũng nên học.»\n\nMẹ Thảo ghé vào: «Bố ơi, con thấy để Bống chép tay cả cuốn sổ thì lâu quá. Hay cho cháu học qua ứng dụng?» Ông Bách đặt bút xuống: «Chép tay thì nhớ lâu.» Hai người nhìn nhau, không ai nhường. Bống ngồi giữa, quay sang ông rồi lại quay sang mẹ. Điện thoại trên bàn bỗng reo: Bà Tư gọi video từ Cần Thơ. Nghe chuyện, bà cười: «Ông Bách nhà mình bảy mươi bốn tuổi mà nhớ cả trăm câu tục ngữ, đúng là **gừng càng già càng cay**.»\n\nChú Út vào, giơ điện thoại: «Để con quay ông đọc tục ngữ rồi đăng lên mạng nhé!» Ông Bách lắc đầu: «Làm video mà cũng là nghề à?» Bố Quân thở dài, nói nhỏ với ông: «Bố ạ, con với Út cùng bố mẹ sinh ra mà tính khác hẳn nhau. **Cha mẹ sinh con, trời sinh tính**.» Ông lặng đi một lúc rồi gật đầu. Ông lại nhìn nồi nước dùng bốc khói dưới bếp: «Con nấu nước dùng ngon hơn bố ngày xưa nghĩ. **Con hơn cha là nhà có phúc**.» Bố Quân ngượng, gãi đầu.\n\nCuối cùng Mẹ Thảo đề nghị: «Ta thử học bằng hỏi. Bống cứ hỏi, ông trả lời, rồi cháu chụp ảnh trang sổ để ôn.» Ông Bách thở dài, đẩy cuốn sổ về phía cháu: «Thôi được. **Tre già măng mọc**, ông già rồi, để các cháu học theo cách của các cháu.» Bống chụp trang đầu tiên, rồi viết thêm vào cuối trang một dòng nhỏ: «Nghĩa đen hay nghĩa bóng?»\n\n## Sáu câu của bài\n\n### 1. Uống nước nhớ nguồn\n\n**Uống nước nhớ nguồn**: Biết ơn người, nơi đã cho mình cái mình có.\n\n**English:** When you drink the water, remember where it comes from: be grateful to the people who gave you what you have.  ·  *tục ngữ · lời nhắc về lòng biết ơn*\n\n**Nghĩa đen:** Uống nước thì nhớ nơi nước chảy ra.\n\n**Ví dụ**\n- Tết nào nhà tôi cũng đến thăm thầy cô cũ của bố: uống nước nhớ nguồn mà. *(Every Tết my family visits my father's old teachers: when you drink the water, remember its source.)*\n- Cậu ấy thành công rồi vẫn về thăm cô giáo chủ nhiệm, đúng là uống nước nhớ nguồn. *(He has made it, yet he still visits his homeroom teacher: he truly remembers where his blessings come from.)*\n\n> [!meo] **Cách nhớ:**\n> «nguồn» là nơi nước bắt đầu chảy; trong đời sống đó là những người đã cho mình cái mình có. Trong khoá này câu chỉ được dùng cho lòng biết ơn với gia đình, thầy cô, hàng xóm.\n\n### 2. Ăn cháo đá bát\n\n**Ăn cháo đá bát**: Phụ ơn, nhận ơn xong quay lưng với người giúp mình.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. To turn your back on someone who helped you, once you no longer need them.  ·  *thành ngữ · giọng chê nặng*\n\n**Nghĩa đen:** Ăn cháo xong đá cái bát.\n\n**Ví dụ**\n- Anh ta nhờ chú giúp xin việc, được việc rồi chẳng thèm chào chú nữa: đúng là ăn cháo đá bát. *(He asked his uncle to help him get a job and, once he had it, never even greeted him again: a clear case of biting the hand that fed him.)*\n- Đừng ăn cháo đá bát: người ta giúp mình lúc khó thì phải nhớ ơn. *(Don't turn your back on people: when someone helps you in hard times, remember it.)*\n\n> [!canh-bao] Giọng chê rất nặng. Chỉ nói về một hành vi, đừng dùng để gắn nhãn một người cụ thể trước mặt người khác. Trong truyện, chuyện Cốm hất bát chỉ là trò đùa cho nhớ nghĩa đen; không ai nói Cốm vô ơn.\n\n### 3. Tre già măng mọc\n\n**Tre già măng mọc**: Lớp trẻ nối tiếp lớp già.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. As old bamboo gives way, young shoots grow: the young carry on after the old.  ·  *tục ngữ · giọng ấm, yên tâm*\n\n**Nghĩa đen:** Tre già thì măng mọc lên.\n\n**Ví dụ**\n- Ông chủ tiệm lo không có người nối nghiệp, nhưng thấy con gái đã làm giỏi thì mỉm cười: tre già măng mọc. *(The shop owner worried nobody would carry on, but seeing his daughter do so well he smiled: the young take over from the old.)*\n- Thầy giáo về hưu, các thầy cô trẻ về thay: tre già măng mọc, trường vẫn vững. *(A teacher retires and young teachers take his place: one generation follows the next, and the school stays strong.)*\n\n> [!meo] **Cách nhớ:**\n> bụi tre cũ có măng mới mọc ngay cạnh gốc. Câu mang giọng ấm, yên tâm; đừng dùng để ngầm bảo người lớn tuổi hãy nhường chỗ.\n\n### 4. Con hơn cha là nhà có phúc\n\n**Con hơn cha là nhà có phúc**: Con giỏi hơn cha mẹ là điều may mắn cho gia đình.\n\n**English:** When a child surpasses a parent, it is a blessing for the whole family.  ·  *tục ngữ · lời khen, khích lệ*\n\n**Nghĩa đen:** Con hơn cha thì nhà có phúc.\n\n**Ví dụ**\n- Bố mở quán cả đời, nay con trai nấu nồi nước dùng còn ngọt hơn bố. Bố cười: con hơn cha là nhà có phúc. *(Dad has run the shop all his life and now his son's broth is even sweeter than his own. Dad laughs: a child who surpasses the parent is a blessing.)*\n- Ngày xưa bố thi trượt, giờ con đỗ vào trường chuyên: con hơn cha là nhà có phúc. *(Dad failed that exam years ago and now his child has got into a top school: a child who outdoes the parent is a blessing for the family.)*\n\n> [!luu-y] **Ghi chú:**\n> Là lời khen và khích lệ, người lớn thường nói về con cháu. Đừng dùng để ngầm chê cha mẹ không bằng con.\n\n### 5. Cha mẹ sinh con, trời sinh tính\n\n**Cha mẹ sinh con, trời sinh tính**: Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy.\n\n**English:** Parents give a child life, but temperament comes with the child: every person is different.  ·  *tục ngữ · nhận xét, chấp nhận sự khác biệt*\n\n**Nghĩa đen:** Cha mẹ sinh con, trời sinh ra tính nết.\n\n**Ví dụ**\n- Anh Quân điềm đạm, chú Út lại hay bay nhảy: cha mẹ sinh con, trời sinh tính. *(Quân is calm, while Út likes to flit from one thing to another: parents give life, but nature gives temperament.)*\n- Hai chị em cùng lớn lên trong một nhà mà một người thích yên tĩnh, một người thích ồn ào: cha mẹ sinh con, trời sinh tính. *(Two sisters grew up in the same house, one quiet and one lively: each child comes with a nature of their own.)*\n\n> [!meo] **Cách nhớ:**\n> «trời sinh tính» là tính nết như trời cho sẵn, cha mẹ không chọn được. Dùng để chấp nhận khác biệt, đừng dùng để bào chữa cho thói xấu.\n\n### 6. Gừng càng già càng cay\n\n**Gừng càng già càng cay**: Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. The older the ginger, the sharper its bite: age and experience make a person sharper.  ·  *tục ngữ · lời khen người lớn tuổi*\n\n**Nghĩa đen:** Củ gừng càng già càng cay.\n\n**Ví dụ**\n- Ông Bách bảy mươi bốn tuổi mà trí nhớ thì gừng càng già càng cay. *(Mr Bách is seventy-four and his memory is still razor-sharp: the older the ginger, the sharper its bite.)*\n- Bà bán hàng mấy chục năm, nhìn là biết khách cần gì: đúng là gừng càng già càng cay. *(She has been selling for decades and can tell at a glance what a customer needs: the older, the sharper.)*\n\n> [!luu-y] **Ghi chú:**\n> Thường là lời khen người lớn tuổi còn minh mẫn, giỏi giang. Nói trực tiếp với người lớn tuổi thì nên kèm lời trân trọng, kẻo nghe như đang nhắc tuổi họ.\n\n## Ôn nhanh\n\n| Thành ngữ | Loại | Nghĩa |\n| --- | --- | --- |\n| **Uống nước nhớ nguồn** | Tục ngữ | Biết ơn người, nơi đã cho mình cái mình có |\n| **Ăn cháo đá bát** | Thành ngữ | Phụ ơn, nhận ơn xong quay lưng với người giúp mình |\n| **Tre già măng mọc** | Tục ngữ | Lớp trẻ nối tiếp lớp già |\n| **Con hơn cha là nhà có phúc** | Tục ngữ | Con giỏi hơn cha mẹ là điều may mắn cho gia đình |\n| **Cha mẹ sinh con, trời sinh tính** | Tục ngữ | Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy |\n| **Gừng càng già càng cay** | Tục ngữ | Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo |\n\n## Nói thử, viết thử\n\n> [!meo] **Thử thách 3 phút:**\n> Kể về một người đã giúp bạn nhiều (thầy cô, người thân, hàng xóm) và nói bạn muốn cảm ơn họ thế nào. Dùng ít nhất một thành ngữ của bài.\n\nViết hoặc nói câu trả lời của bạn trước, rồi mới so với gợi ý: *Cô giáo cũ dạy tôi những chữ đầu tiên. Tết nào tôi cũng gọi điện chúc cô. Uống nước nhớ nguồn mà.*\n\n## Để bạn nghĩ\n\n> [!ghi-nho] **Câu hỏi mở (không có đáp án đúng sai):**\n> Ông muốn Bống chép tay, Mẹ Thảo muốn học qua ứng dụng, rồi cả nhà chọn «học bằng hỏi». Bạn học tốt nhất khi nào: chép tay, học qua ứng dụng, hay hỏi người khác? Vì sao?",
+     "flashcards": {
+      "title": "Thẻ ghi nhớ · Bài 2",
+      "items": [
+       {
+        "term": "Uống nước nhớ nguồn",
+        "meaning": "Biết ơn người, nơi đã cho mình cái mình có",
+        "example": "Tết nào nhà tôi cũng đến thăm thầy cô cũ của bố: uống nước nhớ nguồn mà.",
+        "exampleMeaning": "Every Tết my family visits my father's old teachers: when you drink the water, remember its source.",
+        "note": "When you drink the water, remember where it comes from: be grateful to the people who gave you what you have."
+       },
+       {
+        "term": "Ăn cháo đá bát",
+        "meaning": "Phụ ơn, nhận ơn xong quay lưng với người giúp mình",
+        "example": "Anh ta nhờ chú giúp xin việc, được việc rồi chẳng thèm chào chú nữa: đúng là ăn cháo đá bát.",
+        "exampleMeaning": "He asked his uncle to help him get a job and, once he had it, never even greeted him again: a clear case of biting the hand that fed him.",
+        "note": "To turn your back on someone who helped you, once you no longer need them."
+       },
+       {
+        "term": "Tre già măng mọc",
+        "meaning": "Lớp trẻ nối tiếp lớp già",
+        "example": "Ông chủ tiệm lo không có người nối nghiệp, nhưng thấy con gái đã làm giỏi thì mỉm cười: tre già măng mọc.",
+        "exampleMeaning": "The shop owner worried nobody would carry on, but seeing his daughter do so well he smiled: the young take over from the old.",
+        "note": "As old bamboo gives way, young shoots grow: the young carry on after the old."
+       },
+       {
+        "term": "Con hơn cha là nhà có phúc",
+        "meaning": "Con giỏi hơn cha mẹ là điều may mắn cho gia đình",
+        "example": "Bố mở quán cả đời, nay con trai nấu nồi nước dùng còn ngọt hơn bố. Bố cười: con hơn cha là nhà có phúc.",
+        "exampleMeaning": "Dad has run the shop all his life and now his son's broth is even sweeter than his own. Dad laughs: a child who surpasses the parent is a blessing.",
+        "note": "When a child surpasses a parent, it is a blessing for the whole family."
+       },
+       {
+        "term": "Cha mẹ sinh con, trời sinh tính",
+        "meaning": "Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy",
+        "example": "Anh Quân điềm đạm, chú Út lại hay bay nhảy: cha mẹ sinh con, trời sinh tính.",
+        "exampleMeaning": "Quân is calm, while Út likes to flit from one thing to another: parents give life, but nature gives temperament.",
+        "note": "Parents give a child life, but temperament comes with the child: every person is different."
+       },
+       {
+        "term": "Gừng càng già càng cay",
+        "meaning": "Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo",
+        "example": "Ông Bách bảy mươi bốn tuổi mà trí nhớ thì gừng càng già càng cay.",
+        "exampleMeaning": "Mr Bách is seventy-four and his memory is still razor-sharp: the older the ginger, the sharper its bite.",
+        "note": "The older the ginger, the sharper its bite: age and experience make a person sharper."
+       }
+      ]
+     },
+     "summary": [
+      "«Uống nước nhớ nguồn» khuyên biết ơn người đã giúp mình; «Ăn cháo đá bát» là mặt trái, chê người quên ơn, giọng nặng hơn nhiều.",
+      "«Tre già măng mọc» và «Con hơn cha là nhà có phúc» nói về sự nối tiếp giữa các thế hệ: câu đầu nói lớp trẻ thay lớp già, câu sau khen con giỏi hơn cha mẹ.",
+      "«Cha mẹ sinh con, trời sinh tính» chấp nhận mỗi người một tính nết; «Gừng càng già càng cay» khen người lớn tuổi vẫn sắc sảo."
+     ],
+     "quiz": {
+      "title": "Luyện tập · Bài 2: Cuốn sổ bìa xanh",
+      "passThresholdPct": 70,
+      "requireConfidence": false,
+      "questions": [
+       {
+        "key": "vn02-match",
+        "type": "matching",
+        "prompt": "Nối từng thành ngữ với nghĩa của nó.",
+        "pairs": [
+         {
+          "left": "Uống nước nhớ nguồn",
+          "right": "Biết ơn người, nơi đã cho mình cái mình có"
+         },
+         {
+          "left": "Ăn cháo đá bát",
+          "right": "Phụ ơn, nhận ơn xong quay lưng với người giúp mình"
+         },
+         {
+          "left": "Tre già măng mọc",
+          "right": "Lớp trẻ nối tiếp lớp già"
+         },
+         {
+          "left": "Con hơn cha là nhà có phúc",
+          "right": "Con giỏi hơn cha mẹ là điều may mắn cho gia đình"
+         },
+         {
+          "left": "Cha mẹ sinh con, trời sinh tính",
+          "right": "Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy"
+         },
+         {
+          "left": "Gừng càng già càng cay",
+          "right": "Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo"
+         }
+        ],
+        "explanation": "Xem lại bảng Ôn nhanh trong bài để đối chiếu từng cặp."
+       },
+       {
+        "key": "vn02-s1",
+        "type": "mcq",
+        "prompt": "Tình huống: Dịp Tết, cả nhà Bống đến thăm cô giáo cũ của mẹ, người đã giúp mẹ học tốt hồi nhỏ. Ông Bách bảo đó là cách nhớ ơn người đã giúp mình. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Tre già măng mọc",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Con hơn cha là nhà có phúc",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Uống nước nhớ nguồn",
+          "isCorrect": true
+         },
+         {
+          "label": "Cha mẹ sinh con, trời sinh tính",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Uống nước nhớ nguồn»: Biết ơn người, nơi đã cho mình cái mình có. (When you drink the water, remember where it comes from: be grateful to the people who gave you what you have.)"
+       },
+       {
+        "key": "vn02-s2",
+        "type": "mcq",
+        "prompt": "Tình huống: Một người được bạn giúp qua lúc khó khăn, nhưng khi đã ổn thì không muốn gặp lại bạn nữa. Bạn thấy thật phụ lòng. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Tre già măng mọc",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Cha mẹ sinh con, trời sinh tính",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Con hơn cha là nhà có phúc",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ăn cháo đá bát",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Đáp án: «Ăn cháo đá bát»: Phụ ơn, nhận ơn xong quay lưng với người giúp mình. (To turn your back on someone who helped you, once you no longer need them.)"
+       },
+       {
+        "key": "vn02-s3",
+        "type": "mcq",
+        "prompt": "Tình huống: Bác chủ quán phở sắp nghỉ, nhưng thấy cậu con trai đã biết nấu và biết bán nên yên tâm: quán rồi sẽ có người nối nghiệp. Thành ngữ nào nói đúng ý ấy?",
+        "options": [
+         {
+          "label": "Tre già măng mọc",
+          "isCorrect": true
+         },
+         {
+          "label": "Ăn cháo đá bát",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Gừng càng già càng cay",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Uống nước nhớ nguồn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Tre già măng mọc»: Lớp trẻ nối tiếp lớp già. (As old bamboo gives way, young shoots grow: the young carry on after the old.)"
+       },
+       {
+        "key": "vn02-s4",
+        "type": "mcq",
+        "prompt": "Tình huống: Ngày xưa bố không biết dùng điện thoại thông minh, giờ con gái hướng dẫn bố rất thành thạo. Bố tự hào và nói một câu khen con. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Tre già măng mọc",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Con hơn cha là nhà có phúc",
+          "isCorrect": true
+         },
+         {
+          "label": "Uống nước nhớ nguồn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Cha mẹ sinh con, trời sinh tính",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Con hơn cha là nhà có phúc»: Con giỏi hơn cha mẹ là điều may mắn cho gia đình. (When a child surpasses a parent, it is a blessing for the whole family.)"
+       },
+       {
+        "key": "vn02-s5",
+        "type": "mcq",
+        "prompt": "Tình huống: Hai anh em lớn lên cùng một nhà, cùng được bố mẹ dạy, nhưng người anh điềm đạm còn người em hay thay đổi, ham cái mới. Người ta nhận xét rằng mỗi người một tính nết khác nhau. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Con hơn cha là nhà có phúc",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ăn cháo đá bát",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Cha mẹ sinh con, trời sinh tính",
+          "isCorrect": true
+         },
+         {
+          "label": "Uống nước nhớ nguồn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Cha mẹ sinh con, trời sinh tính»: Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy. (Parents give a child life, but temperament comes with the child: every person is different.)"
+       },
+       {
+        "key": "vn02-s6",
+        "type": "mcq",
+        "prompt": "Tình huống: Ông bảy mươi tư tuổi nhưng nhớ cả trăm câu tục ngữ và vẫn tính nhẩm nhanh hơn cả cháu. Cả nhà khen ông càng lớn tuổi càng sắc sảo. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Con hơn cha là nhà có phúc",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Uống nước nhớ nguồn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Cha mẹ sinh con, trời sinh tính",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Gừng càng già càng cay",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Đáp án: «Gừng càng già càng cay»: Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo. (The older the ginger, the sharper its bite: age and experience make a person sharper.)"
+       },
+       {
+        "key": "vn02-t1",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Uống nước nhớ nguồn» có đúng nghĩa không?\n«Sau khi đỗ đại học, Lan vẫn về thăm cô giáo cũ mỗi dịp Tết, đúng là uống nước nhớ nguồn.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: Lan nhớ ơn người đã dạy mình. «Uống nước nhớ nguồn» nghĩa là: Biết ơn người, nơi đã cho mình cái mình có."
+       },
+       {
+        "key": "vn02-t2",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Ăn cháo đá bát» có đúng nghĩa không?\n«Anh ấy luôn nhớ ơn người đã giúp mình nên ai cũng nói anh ấy ăn cháo đá bát.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "«Ăn cháo đá bát» chê người vô ơn; anh ấy nhớ ơn nên câu này dùng sai. «Ăn cháo đá bát» nghĩa là: Phụ ơn, nhận ơn xong quay lưng với người giúp mình."
+       },
+       {
+        "key": "vn02-t3",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Tre già măng mọc» có đúng nghĩa không?\n«Ông chủ tiệm sắp nghỉ, thấy con gái đã làm giỏi nên bảo: tre già măng mọc, ông yên tâm rồi.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: lớp trẻ nối tiếp lớp già. «Tre già măng mọc» nghĩa là: Lớp trẻ nối tiếp lớp già."
+       },
+       {
+        "key": "vn02-t4",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Con hơn cha là nhà có phúc» có đúng nghĩa không?\n«Bố buồn lắm vì con học kém hơn mình, nên bảo: con hơn cha là nhà có phúc.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: thành ngữ khen con giỏi hơn cha mẹ, không dùng khi con kém hơn. «Con hơn cha là nhà có phúc» nghĩa là: Con giỏi hơn cha mẹ là điều may mắn cho gia đình."
+       },
+       {
+        "key": "vn02-t5",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Cha mẹ sinh con, trời sinh tính» có đúng nghĩa không?\n«Bống thích vẽ, bạn cùng lớp lại thích chạy nhảy, dù hai bạn được dạy giống nhau: cha mẹ sinh con, trời sinh tính.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: hai bạn khác nhau về tính nết dù lớn lên giống nhau. «Cha mẹ sinh con, trời sinh tính» nghĩa là: Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy."
+       },
+       {
+        "key": "vn02-t6",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Gừng càng già càng cay» có đúng nghĩa không?\n«Ông Bách bảy mươi tuổi mà trí nhớ thì gừng càng già càng cay, nên ông hay quên mọi thứ.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "«Gừng càng già càng cay» khen người lớn tuổi còn minh mẫn; câu này lại nói ông hay quên. «Gừng càng già càng cay» nghĩa là: Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo."
+       },
+       {
+        "key": "vn02-g1",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nUống nước nhớ ____.",
+        "answers": [
+         "nguồn",
+         "nguon"
+        ],
+        "explanation": "Dạng đầy đủ: «Uống nước nhớ nguồn»: Biết ơn người, nơi đã cho mình cái mình có."
+       },
+       {
+        "key": "vn02-g2",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nĂn cháo đá ____.",
+        "answers": [
+         "bát",
+         "bat"
+        ],
+        "explanation": "Dạng đầy đủ: «Ăn cháo đá bát»: Phụ ơn, nhận ơn xong quay lưng với người giúp mình."
+       },
+       {
+        "key": "vn02-g3",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nTre già măng ____.",
+        "answers": [
+         "mọc",
+         "moc"
+        ],
+        "explanation": "Dạng đầy đủ: «Tre già măng mọc»: Lớp trẻ nối tiếp lớp già."
+       },
+       {
+        "key": "vn02-g4",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nCon hơn cha là nhà có ____.",
+        "answers": [
+         "phúc",
+         "phuc"
+        ],
+        "explanation": "Dạng đầy đủ: «Con hơn cha là nhà có phúc»: Con giỏi hơn cha mẹ là điều may mắn cho gia đình."
+       },
+       {
+        "key": "vn02-g5",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nCha mẹ sinh con, ____ sinh tính.",
+        "answers": [
+         "trời",
+         "troi"
+        ],
+        "explanation": "Dạng đầy đủ: «Cha mẹ sinh con, trời sinh tính»: Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy."
+       },
+       {
+        "key": "vn02-g6",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nGừng càng già càng ____.",
+        "answers": [
+         "cay"
+        ],
+        "explanation": "Dạng đầy đủ: «Gừng càng già càng cay»: Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Bài 3 · Tin đồn trong ngõ: hàng xóm, lời nói",
+     "description": "Tuần thứ ba trước Tết, Bà Tám nghe được nửa câu «đóng cửa» và kể cả ngõ rằng quán phở sắp đóng. Sáu câu nói về hàng xóm, về lời nói và về chuyện bàn bạc.",
+     "durationMin": 30,
+     "objectives": [
+      "Giải thích được nghĩa của sáu câu: «Bán anh em xa, mua láng giềng gần», «Tai vách mạch rừng», «Lá lành đùm lá rách», «Nước đổ đầu vịt», «Chín người mười ý», «Một điều nhịn, chín điều lành».",
+      "Nhận ra câu nào hợp với một tình huống cho trước.",
+      "Phân biệt câu dùng đúng và dùng sai từng thành ngữ.",
+      "Nhớ nguyên dạng (không thêm bớt chữ) khi nói và viết."
+     ],
+     "body": "## Đoán trước (1 phút)\n\nTuần thứ ba trước Tết, Bà Tám nghe được nửa câu «đóng cửa» và kể cả ngõ rằng quán phở sắp đóng. Sáu câu nói về hàng xóm, về lời nói và về chuyện bàn bạc.\n\n- **Bán anh em xa, mua láng giềng gần**\n- **Tai vách mạch rừng**\n- **Lá lành đùm lá rách**\n- **Nước đổ đầu vịt**\n- **Chín người mười ý**\n- **Một điều nhịn, chín điều lành**\n\nChưa cần đúng: đoán sai rồi mới thấy đáp án thường nhớ lâu hơn là đọc thẳng.\n\n## Chuyện trong ngõ\n\nTuần thứ ba trước Tết, chiều muộn. Bố Quân và Mẹ Thảo đứng ở cửa quán bàn chuyện tiền Tết, giọng rất nhỏ. Ông Bách đi ngang, nhắc: «Nói nhỏ thôi, **tai vách mạch rừng**.» Bố Quân chỉ gật đầu, rồi bảo vợ: «Rét quá, mai mình đóng cửa sổ phía bếp lại cho đỡ gió nhé.»\n\nĐúng lúc đó Bà Tám đi chợ về, đứng cách mấy bước. Bà chỉ nghe loáng thoáng: «…mai… đóng cửa…». Bà tròn mắt, chạy ngay về ngõ. Đến tối cả ngõ đã biết quán phở sắp đóng cửa. Mỗi người kể lại thêm một ít, đến sáng hôm sau thành «đóng cửa luôn sau Tết».\n\nSáng ra, khách quen kéo đến quán, ai cũng hỏi thăm. Một ông khách đặt tay lên vai Bố Quân: «Có gì khó thì cứ nói. **Bán anh em xa, mua láng giềng gần** mà, cả ngõ này giúp anh được.» Bố Quân ngơ ngác. Bống kéo áo ông: «Bán anh em xa ở đâu hả ông? Ai mua ạ?» Ông Bách cười: «Chỉ là cách nói thôi cháu. Người ở gần giúp được ngay hơn người thân ở xa.»\n\nTìm mãi, Mẹ Thảo mới lần ra nguồn tin: Bà Tám. Hôm trước chú Út đã dặn bà đừng kể chuyện chưa rõ, bà gật lia lịa, rồi lại kể. Mẹ Thảo thở dài: «Nhắc mãi mà cứ như **nước đổ đầu vịt**.» Bống nghe vậy liền chạy đi lấy ca nước, rồi quay lại ngơ ngác: «Vịt đâu ạ?»\n\nBà Tám nghe chuyện, đỏ mặt. Chiều đó bà bưng sang một nồi chè to, đứng giữa quán xin lỗi, rồi đi từng nhà đính chính: «Người ta đóng cửa sổ cho đỡ rét, không phải đóng quán đâu!» Ông Bách nhìn theo, bảo Bống: «Ngõ mình **lá lành đùm lá rách**. Nhà nào có việc là bà ấy đến đầu tiên, dù hay nói nhiều.»\n\nTối đó, cả ngõ họp ở đầu ngõ để bàn làm chợ Tết nhỏ. Người muốn treo đèn lồng, người muốn bán hoa, người lại muốn có cả bánh kẹo. **Chín người mười ý**, họp mãi chưa chốt được gì. Bố Quân bực mình, định cãi lại một bác. Mẹ Thảo khẽ nhìn chồng. Anh nhớ ra **một điều nhịn, chín điều lành**, mỉm cười nhường lời. Cuộc họp bỗng nhẹ hẳn đi.\n\n## Sáu câu của bài\n\n### 1. Bán anh em xa, mua láng giềng gần\n\n**Bán anh em xa, mua láng giềng gần**: Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. A close neighbour can help you more than a relative far away.  ·  *tục ngữ · lời khuyên giữ tình hàng xóm*\n\n**Nghĩa đen:** Bán người thân ở xa, mua láng giềng ở gần.\n\n**Ví dụ**\n- Nhà tôi mất điện giữa đêm, bác hàng xóm sang giúp ngay: bán anh em xa, mua láng giềng gần. *(Our power went out in the middle of the night and the neighbour came over at once: a close neighbour is worth more than a distant relative.)*\n- Sống ở xa họ hàng, bà cụ vẫn được cả xóm chăm nom: đúng là bán anh em xa, mua láng giềng gần. *(Far from her relatives, the old lady is still looked after by the whole street: a nearby neighbour is a real blessing.)*\n\n> [!luu-y] **Ghi chú:**\n> «Bán, mua» ở đây chỉ là cách nói ẩn dụ để so sánh, không có chuyện mua bán thật. Câu không chê họ hàng; chỉ nói rằng người ở gần giúp được ngay lúc cần.\n\n### 2. Tai vách mạch rừng\n\n**Tai vách mạch rừng**: Nói chuyện kín cũng có thể bị người khác nghe thấy.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. Even a private conversation can be overheard: walls have ears.  ·  *thành ngữ · lời nhắc cẩn thận*\n\n**Nghĩa đen:** Vách có tai, mạch rừng (xem ghi chú 2).\n\n**Ví dụ**\n- Nói nhỏ thôi, tai vách mạch rừng, ở đây ai cũng nghe được. *(Keep your voice down: walls have ears, and anyone here can hear you.)*\n- Chuyện riêng của công ty đừng bàn ở thang máy, tai vách mạch rừng đấy. *(Don't discuss private company matters in the lift: walls have ears.)*\n\n> [!luu-y] **Ghi chú:**\n> Nghĩa đen: «vách» là bức tường, nên hình ảnh là bức tường có tai. Còn «mạch rừng» thì sách này chưa giải thích, vì chúng tôi chưa tra được nghĩa chắc chắn; bạn chỉ cần nhớ nghĩa của cả câu.\n\n### 3. Lá lành đùm lá rách\n\n**Lá lành đùm lá rách**: Người có điều kiện giúp người gặp khó khăn.\n\n**English:** Those who are well off look after those in need.  ·  *tục ngữ · tình làng nghĩa xóm*\n\n**Nghĩa đen:** Lá lành bọc lá rách.\n\n**Ví dụ**\n- Gia đình anh ấy gặp hoạn nạn, bà con trong ngõ góp tiền giúp: lá lành đùm lá rách. *(His family fell on hard times and the neighbours in the lane chipped in: those who are well off look after those in need.)*\n- Lớp mình quyên góp sách cũ cho bạn khó khăn, đúng là lá lành đùm lá rách. *(Our class collected old books for a classmate in need: the fortunate help the less fortunate.)*\n\n> [!meo] **Cách nhớ:**\n> một chiếc lá lành bọc lấy chiếc lá rách để che chở nó. Câu mang giọng ấm, hay dùng cho tình làng nghĩa xóm; giúp nhau trong khả năng của mình.\n\n### 4. Nước đổ đầu vịt\n\n**Nước đổ đầu vịt**: Khuyên bảo nhiều mà người nghe chẳng tiếp thu.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. Advice that has no effect, like water running off a duck's head.  ·  *thành ngữ · giọng chê nhẹ hoặc đùa*\n\n**Nghĩa đen:** Nước đổ lên đầu con vịt (trôi đi hết).\n\n**Ví dụ**\n- Mẹ nhắc mãi con phải dọn phòng mà nước đổ đầu vịt. *(Mum keeps telling him to tidy his room, but it is water off a duck's back.)*\n- Bao nhiêu lần thầy dặn đừng nói chuyện riêng trong giờ học, mà nước đổ đầu vịt. *(The teacher has asked so many times for no private chatting in class, and it makes no difference.)*\n\n> [!meo] **Cách nhớ:**\n> nước trôi tuột khỏi đầu con vịt, không thấm vào đâu. Giọng chê nhẹ hoặc đùa; đừng nói trước mặt người bị chê nếu không thân.\n\n### 5. Chín người mười ý\n\n**Chín người mười ý**: Ai cũng có ý kiến riêng, khó thống nhất.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. So many people, so many opinions: everyone has their own view, so it is hard to agree.  ·  *thành ngữ · nhận xét khi họp bàn*\n\n**Nghĩa đen:** Chín người có mười ý kiến.\n\n**Ví dụ**\n- Họp ngõ bàn chuyện chợ Tết, chín người mười ý, mãi chưa chọn được ngày. *(The street meeting on the Tết market went nowhere: so many people, so many opinions, and no date chosen.)*\n- Cả nhóm bàn nên đi chơi đâu: chín người mười ý, chẳng ai chịu ai. *(The group argued about where to go: everyone had a different idea and nobody would give way.)*\n\n> [!meo] **Cách nhớ:**\n> có mười ý kiến mà chỉ có chín người, tức là có người còn nghĩ ra thêm ý nữa. Dùng nhẹ nhàng, hơi đùa, khi cuộc bàn bạc chưa ngã ngũ.\n\n### 6. Một điều nhịn, chín điều lành\n\n**Một điều nhịn, chín điều lành**: Nhường nhịn thì tránh được nhiều chuyện rắc rối.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. Giving way once saves you from nine troubles.  ·  *tục ngữ · lời khuyên hoà nhã*\n\n**Nghĩa đen:** Nhịn một điều thì chín điều (sau đó) đều tốt.\n\n**Ví dụ**\n- Hai anh em giành nhau cái quạt, mẹ bảo: một điều nhịn, chín điều lành, nhường em đi con. *(The two brothers were fighting over a fan, and Mum said: give way once and you save yourself nine troubles, so let your little brother have it.)*\n- Chuyện nhỏ thôi, một điều nhịn, chín điều lành, đừng cãi nhau với hàng xóm vì cái chậu hoa. *(It is a small matter: a little patience avoids a lot of trouble, so don't quarrel with the neighbour over a flowerpot.)*\n\n> [!canh-bao] Chỉ nên dùng cho chuyện nhỏ giữa người ngang hàng. Đừng dùng để khuyên ai đó cam chịu khi bị bắt nạt hay bị đối xử không công bằng.\n\n## Ôn nhanh\n\n| Thành ngữ | Loại | Nghĩa |\n| --- | --- | --- |\n| **Bán anh em xa, mua láng giềng gần** | Tục ngữ | Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa |\n| **Tai vách mạch rừng** | Thành ngữ | Nói chuyện kín cũng có thể bị người khác nghe thấy |\n| **Lá lành đùm lá rách** | Tục ngữ | Người có điều kiện giúp người gặp khó khăn |\n| **Nước đổ đầu vịt** | Thành ngữ | Khuyên bảo nhiều mà người nghe chẳng tiếp thu |\n| **Chín người mười ý** | Thành ngữ | Ai cũng có ý kiến riêng, khó thống nhất |\n| **Một điều nhịn, chín điều lành** | Tục ngữ | Nhường nhịn thì tránh được nhiều chuyện rắc rối |\n\n## Nói thử, viết thử\n\n> [!meo] **Thử thách 3 phút:**\n> Kể một lần bạn hay người quen hiểu lầm vì chỉ nghe được nửa câu. Dùng ít nhất một thành ngữ của bài.\n\nViết hoặc nói câu trả lời của bạn trước, rồi mới so với gợi ý: *Hôm qua tôi nghe nửa câu và tưởng bạn giận tôi. Hỏi lại mới biết hiểu lầm. Chuyện nhỏ thôi, một điều nhịn, chín điều lành, tôi xin lỗi trước.*\n\n## Để bạn nghĩ\n\n> [!ghi-nho] **Câu hỏi mở (không có đáp án đúng sai):**\n> Bà Tám nhầm vì chỉ nghe được nửa câu rồi kể cho cả ngõ. Nếu bạn là Bà Tám, sau khi biết mình hiểu sai, bạn sẽ nói và làm gì?",
+     "flashcards": {
+      "title": "Thẻ ghi nhớ · Bài 3",
+      "items": [
+       {
+        "term": "Bán anh em xa, mua láng giềng gần",
+        "meaning": "Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa",
+        "example": "Nhà tôi mất điện giữa đêm, bác hàng xóm sang giúp ngay: bán anh em xa, mua láng giềng gần.",
+        "exampleMeaning": "Our power went out in the middle of the night and the neighbour came over at once: a close neighbour is worth more than a distant relative.",
+        "note": "A close neighbour can help you more than a relative far away."
+       },
+       {
+        "term": "Tai vách mạch rừng",
+        "meaning": "Nói chuyện kín cũng có thể bị người khác nghe thấy",
+        "example": "Nói nhỏ thôi, tai vách mạch rừng, ở đây ai cũng nghe được.",
+        "exampleMeaning": "Keep your voice down: walls have ears, and anyone here can hear you.",
+        "note": "Even a private conversation can be overheard: walls have ears."
+       },
+       {
+        "term": "Lá lành đùm lá rách",
+        "meaning": "Người có điều kiện giúp người gặp khó khăn",
+        "example": "Gia đình anh ấy gặp hoạn nạn, bà con trong ngõ góp tiền giúp: lá lành đùm lá rách.",
+        "exampleMeaning": "His family fell on hard times and the neighbours in the lane chipped in: those who are well off look after those in need.",
+        "note": "Those who are well off look after those in need."
+       },
+       {
+        "term": "Nước đổ đầu vịt",
+        "meaning": "Khuyên bảo nhiều mà người nghe chẳng tiếp thu",
+        "example": "Mẹ nhắc mãi con phải dọn phòng mà nước đổ đầu vịt.",
+        "exampleMeaning": "Mum keeps telling him to tidy his room, but it is water off a duck's back.",
+        "note": "Advice that has no effect, like water running off a duck's head."
+       },
+       {
+        "term": "Chín người mười ý",
+        "meaning": "Ai cũng có ý kiến riêng, khó thống nhất",
+        "example": "Họp ngõ bàn chuyện chợ Tết, chín người mười ý, mãi chưa chọn được ngày.",
+        "exampleMeaning": "The street meeting on the Tết market went nowhere: so many people, so many opinions, and no date chosen.",
+        "note": "So many people, so many opinions: everyone has their own view, so it is hard to agree."
+       },
+       {
+        "term": "Một điều nhịn, chín điều lành",
+        "meaning": "Nhường nhịn thì tránh được nhiều chuyện rắc rối",
+        "example": "Hai anh em giành nhau cái quạt, mẹ bảo: một điều nhịn, chín điều lành, nhường em đi con.",
+        "exampleMeaning": "The two brothers were fighting over a fan, and Mum said: give way once and you save yourself nine troubles, so let your little brother have it.",
+        "note": "Giving way once saves you from nine troubles."
+       }
+      ]
+     },
+     "summary": [
+      "«Bán anh em xa, mua láng giềng gần» và «Lá lành đùm lá rách» nói về tình làng nghĩa xóm: câu đầu so sánh người ở gần với người ở xa, câu sau nói việc người có điều kiện giúp người khó khăn.",
+      "«Tai vách mạch rừng» nhắc rằng nói kín cũng có thể bị nghe; «Nước đổ đầu vịt» nói về lời khuyên chẳng có tác dụng gì với người nghe.",
+      "«Chín người mười ý» nói về bàn bạc khó thống nhất; «Một điều nhịn, chín điều lành» khuyên nhường nhịn trong chuyện nhỏ giữa người ngang hàng."
+     ],
+     "quiz": {
+      "title": "Luyện tập · Bài 3: Tin đồn trong ngõ",
+      "passThresholdPct": 70,
+      "requireConfidence": false,
+      "questions": [
+       {
+        "key": "vn03-match",
+        "type": "matching",
+        "prompt": "Nối từng thành ngữ với nghĩa của nó.",
+        "pairs": [
+         {
+          "left": "Bán anh em xa, mua láng giềng gần",
+          "right": "Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa"
+         },
+         {
+          "left": "Tai vách mạch rừng",
+          "right": "Nói chuyện kín cũng có thể bị người khác nghe thấy"
+         },
+         {
+          "left": "Lá lành đùm lá rách",
+          "right": "Người có điều kiện giúp người gặp khó khăn"
+         },
+         {
+          "left": "Nước đổ đầu vịt",
+          "right": "Khuyên bảo nhiều mà người nghe chẳng tiếp thu"
+         },
+         {
+          "left": "Chín người mười ý",
+          "right": "Ai cũng có ý kiến riêng, khó thống nhất"
+         },
+         {
+          "left": "Một điều nhịn, chín điều lành",
+          "right": "Nhường nhịn thì tránh được nhiều chuyện rắc rối"
+         }
+        ],
+        "explanation": "Xem lại bảng Ôn nhanh trong bài để đối chiếu từng cặp."
+       },
+       {
+        "key": "vn03-s1",
+        "type": "mcq",
+        "prompt": "Tình huống: Nhà Bống bị hỏng bóng đèn giữa đêm. Bác hàng xóm sang giúp ngay, trong khi người thân ở xa không thể tới kịp. Ông nhận xét rằng người ở gần có lúc giúp được nhiều hơn. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Một điều nhịn, chín điều lành",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Nước đổ đầu vịt",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Chín người mười ý",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Bán anh em xa, mua láng giềng gần",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Đáp án: «Bán anh em xa, mua láng giềng gần»: Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa. (A close neighbour can help you more than a relative far away.)"
+       },
+       {
+        "key": "vn03-s2",
+        "type": "mcq",
+        "prompt": "Tình huống: Hai người bàn chuyện riêng ở chỗ đông người. Một người nhắc: hạ giọng xuống, có thể có người đang nghe đấy. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Tai vách mạch rừng",
+          "isCorrect": true
+         },
+         {
+          "label": "Bán anh em xa, mua láng giềng gần",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Chín người mười ý",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Một điều nhịn, chín điều lành",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Tai vách mạch rừng»: Nói chuyện kín cũng có thể bị người khác nghe thấy. (Even a private conversation can be overheard: walls have ears.)"
+       },
+       {
+        "key": "vn03-s3",
+        "type": "mcq",
+        "prompt": "Tình huống: Nhà bên cạnh gặp chuyện khó khăn, cả ngõ cùng góp gạo, góp tiền giúp họ vượt qua. Người ta khen tình cảm hàng xóm ấm áp: ai có điều kiện thì giúp người kém hơn. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Bán anh em xa, mua láng giềng gần",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Lá lành đùm lá rách",
+          "isCorrect": true
+         },
+         {
+          "label": "Tai vách mạch rừng",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Một điều nhịn, chín điều lành",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Lá lành đùm lá rách»: Người có điều kiện giúp người gặp khó khăn. (Those who are well off look after those in need.)"
+       },
+       {
+        "key": "vn03-s4",
+        "type": "mcq",
+        "prompt": "Tình huống: Cô giáo nhắc cả lớp mười lần là phải làm bài tập về nhà, nhưng cậu bé vẫn chẳng làm. Lời nhắc chẳng có tác dụng gì với cậu. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Một điều nhịn, chín điều lành",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Tai vách mạch rừng",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Nước đổ đầu vịt",
+          "isCorrect": true
+         },
+         {
+          "label": "Lá lành đùm lá rách",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Nước đổ đầu vịt»: Khuyên bảo nhiều mà người nghe chẳng tiếp thu. (Advice that has no effect, like water running off a duck's head.)"
+       },
+       {
+        "key": "vn03-s5",
+        "type": "mcq",
+        "prompt": "Tình huống: Cả ngõ họp bàn làm chợ Tết nhưng ai cũng có ý riêng về ngày, về chỗ, về món. Họp mãi vẫn chưa chốt được gì. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Một điều nhịn, chín điều lành",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Lá lành đùm lá rách",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Nước đổ đầu vịt",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Chín người mười ý",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Đáp án: «Chín người mười ý»: Ai cũng có ý kiến riêng, khó thống nhất. (So many people, so many opinions: everyone has their own view, so it is hard to agree.)"
+       },
+       {
+        "key": "vn03-s6",
+        "type": "mcq",
+        "prompt": "Tình huống: Hai người hàng xóm cãi nhau chỉ vì một chiếc chậu hoa đặt lấn ra cửa. Một bên chọn lùi một bước để khỏi to chuyện. Thành ngữ nào khuyên cách làm ấy?",
+        "options": [
+         {
+          "label": "Một điều nhịn, chín điều lành",
+          "isCorrect": true
+         },
+         {
+          "label": "Chín người mười ý",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Lá lành đùm lá rách",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Bán anh em xa, mua láng giềng gần",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Một điều nhịn, chín điều lành»: Nhường nhịn thì tránh được nhiều chuyện rắc rối. (Giving way once saves you from nine troubles.)"
+       },
+       {
+        "key": "vn03-t1",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Bán anh em xa, mua láng giềng gần» có đúng nghĩa không?\n«Sống ở nơi xa lạ, chị ấy được hàng xóm chăm sóc lúc ốm: bán anh em xa, mua láng giềng gần.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: người ở gần giúp được ngay lúc cần. «Bán anh em xa, mua láng giềng gần» nghĩa là: Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa."
+       },
+       {
+        "key": "vn03-t2",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Tai vách mạch rừng» có đúng nghĩa không?\n«Muốn giữ bí mật thì cứ nói thật to giữa chợ, vì tai vách mạch rừng mà.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: «tai vách mạch rừng» nhắc rằng nói kín cũng có thể bị nghe, nên phải cẩn thận; nói to giữa chợ là ngược nghĩa. «Tai vách mạch rừng» nghĩa là: Nói chuyện kín cũng có thể bị người khác nghe thấy."
+       },
+       {
+        "key": "vn03-t3",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Lá lành đùm lá rách» có đúng nghĩa không?\n«Ngõ nhà tôi, ai khó khăn thì cả xóm cùng giúp: lá lành đùm lá rách.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: người có điều kiện giúp người khó khăn. «Lá lành đùm lá rách» nghĩa là: Người có điều kiện giúp người gặp khó khăn."
+       },
+       {
+        "key": "vn03-t4",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Nước đổ đầu vịt» có đúng nghĩa không?\n«Bống nghe lời nhắc xong là làm ngay, đúng là nước đổ đầu vịt.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "«Nước đổ đầu vịt» là lời khuyên không có tác dụng; Bống làm ngay nên không hợp nghĩa. «Nước đổ đầu vịt» nghĩa là: Khuyên bảo nhiều mà người nghe chẳng tiếp thu."
+       },
+       {
+        "key": "vn03-t5",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Chín người mười ý» có đúng nghĩa không?\n«Cả nhà bàn chuyện mua quà Tết, chín người mười ý nên chưa chọn được món nào.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: mỗi người một ý nên khó thống nhất. «Chín người mười ý» nghĩa là: Ai cũng có ý kiến riêng, khó thống nhất."
+       },
+       {
+        "key": "vn03-t6",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Một điều nhịn, chín điều lành» có đúng nghĩa không?\n«Bạn bị bắt nạt hằng ngày thì cứ im lặng: một điều nhịn, chín điều lành.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: thành ngữ chỉ khuyên nhường nhịn chuyện nhỏ giữa người ngang hàng, không khuyên cam chịu khi bị bắt nạt. «Một điều nhịn, chín điều lành» nghĩa là: Nhường nhịn thì tránh được nhiều chuyện rắc rối."
+       },
+       {
+        "key": "vn03-g1",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nBán anh em xa, mua láng giềng ____.",
+        "answers": [
+         "gần",
+         "gan"
+        ],
+        "explanation": "Dạng đầy đủ: «Bán anh em xa, mua láng giềng gần»: Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa."
+       },
+       {
+        "key": "vn03-g2",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nTai vách mạch ____.",
+        "answers": [
+         "rừng",
+         "rung"
+        ],
+        "explanation": "Dạng đầy đủ: «Tai vách mạch rừng»: Nói chuyện kín cũng có thể bị người khác nghe thấy."
+       },
+       {
+        "key": "vn03-g3",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nLá lành đùm lá ____.",
+        "answers": [
+         "rách",
+         "rach"
+        ],
+        "explanation": "Dạng đầy đủ: «Lá lành đùm lá rách»: Người có điều kiện giúp người gặp khó khăn."
+       },
+       {
+        "key": "vn03-g4",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nNước đổ đầu ____.",
+        "answers": [
+         "vịt",
+         "vit"
+        ],
+        "explanation": "Dạng đầy đủ: «Nước đổ đầu vịt»: Khuyên bảo nhiều mà người nghe chẳng tiếp thu."
+       },
+       {
+        "key": "vn03-g5",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nChín người mười ____.",
+        "answers": [
+         "ý",
+         "y"
+        ],
+        "explanation": "Dạng đầy đủ: «Chín người mười ý»: Ai cũng có ý kiến riêng, khó thống nhất."
+       },
+       {
+        "key": "vn03-g6",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nMột điều nhịn, chín điều ____.",
+        "answers": [
+         "lành",
+         "lanh"
+        ],
+        "explanation": "Dạng đầy đủ: «Một điều nhịn, chín điều lành»: Nhường nhịn thì tránh được nhiều chuyện rắc rối."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Bài 4 · Quán phở và chuyện làm ăn: nghề, tiền, chất lượng",
+     "description": "Tuần thứ tư trước Tết, chú Út muốn bán phở qua ứng dụng và làm biển mới, còn ông Bách tin phở ngon thì khách tự tìm đến. Sáu câu nói về nghề, tiền và chất lượng.",
+     "durationMin": 30,
+     "objectives": [
+      "Giải thích được nghĩa của sáu câu: «Hữu xạ tự nhiên hương», «Tiền nào của nấy», «Một nghề cho chín còn hơn chín nghề», «Đứng núi này trông núi nọ», «Tốt gỗ hơn tốt nước sơn», «Bóc ngắn cắn dài».",
+      "Nhận ra câu nào hợp với một tình huống cho trước.",
+      "Phân biệt câu dùng đúng và dùng sai từng thành ngữ.",
+      "Nhớ nguyên dạng (không thêm bớt chữ) khi nói và viết."
+     ],
+     "body": "## Đoán trước (1 phút)\n\nTuần thứ tư trước Tết, chú Út muốn bán phở qua ứng dụng và làm biển mới, còn ông Bách tin phở ngon thì khách tự tìm đến. Sáu câu nói về nghề, tiền và chất lượng.\n\n- **Hữu xạ tự nhiên hương**\n- **Tiền nào của nấy**\n- **Một nghề cho chín còn hơn chín nghề**\n- **Đứng núi này trông núi nọ**\n- **Tốt gỗ hơn tốt nước sơn**\n- **Bóc ngắn cắn dài**\n\nChưa cần đúng: đoán sai rồi mới thấy đáp án thường nhớ lâu hơn là đọc thẳng.\n\n## Chuyện trong ngõ\n\nTuần thứ tư trước Tết, quán đông kín từ sáng. Chiều muộn, khi khách đã thưa, cả nhà ngồi quanh cái bàn dài. Chú Út mở điện thoại, mắt sáng rỡ: «Mình bán qua ứng dụng giao hàng đi anh, rồi làm cái biển mới cho sáng sủa!»\n\nÔng Bách đặt tách trà xuống: «Phở ngon thì khách tự tìm đến. **Hữu xạ tự nhiên hương**.» Bống thì thầm: «Xạ là gì hả ông?» «Là một thứ thơm. Có xạ thì tự thơm, không cần ai rao.» Bống hít hít, nghe mùi nước dùng bay từ bếp lên. Cốm cũng ngẩng mũi lên theo.\n\nChú Út không chịu: «Nhưng khách chưa biết đến thì làm sao biết thơm ạ? Quán mới mở nhờ ứng dụng đông lắm.» Ông nhíu mày: «Hôm nọ nghỉ việc, hôm nay đòi làm video, giờ lại đòi bán hàng. **Một nghề cho chín còn hơn chín nghề**.» Bố Quân, người hay ngại cãi, khẽ nói với em: «Út này, chú hay **đứng núi này trông núi nọ** quá.» Chú Út đỏ mặt, nhưng vẫn không bỏ ý.\n\nMẹ Thảo mở máy tính. «Biển mới mất bao nhiêu, phí ứng dụng bao nhiêu, rồi bán rẻ quá thì lấy gì mà trả? Nhà mình mà **bóc ngắn cắn dài** thì đến Tết cũng không yên.» Chú Út nhăn nhó: «Nâng giá thì khách chê đắt.» Mẹ Thảo đáp: «Nước dùng ninh bằng xương tốt, **tiền nào của nấy**, mình phải cho khách hiểu.»\n\nÔng Bách vẫn lắc đầu: «Biển có đẹp mấy mà phở dở thì cũng thế thôi. **Tốt gỗ hơn tốt nước sơn**.» Cả nhà im lặng. Bống đứng giữa nhìn người này rồi người kia. Bố Quân gãi đầu: «Để bố tính.» Bống hỏi nhỏ: «Vậy ai thắng ạ?»\n\nCuối cùng Bố Quân chốt: thử bán giới hạn mỗi ngày một số phần qua ứng dụng, giữ nguyên nước dùng, chỉ đổi cách giao, còn biển cũ giữ nguyên, chỉ treo thêm một chiếc đèn nhỏ. Ông Bách gật đầu: «Thử một tuần xem.» Chú Út nhảy cẫng lên. «Không ai thắng cả,» Bố Quân bảo Bống. «Cả nhà cùng thử.»\n\n## Sáu câu của bài\n\n### 1. Hữu xạ tự nhiên hương\n\n**Hữu xạ tự nhiên hương**: Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. What is truly good will be noticed without advertising.  ·  *tục ngữ · gốc Hán Việt, lời khen đồ tốt, người tài*\n\n**Nghĩa đen:** Có xạ (xạ hương) thì tự nhiên thơm.\n\n**Ví dụ**\n- Quán nhỏ trong ngõ chẳng treo biển lớn mà khách vẫn đến đông: hữu xạ tự nhiên hương. *(The little eatery in the lane has no big sign, yet customers keep coming: what is truly good gets noticed by itself.)*\n- Cô ấy không khoe khoang, nhưng ai làm việc cùng cũng quý: hữu xạ tự nhiên hương. *(She never shows off, yet everyone who works with her values her: real quality speaks for itself.)*\n\n> [!luu-y] **Ghi chú:**\n> Câu có chữ Hán Việt nên hơi trang trọng. «Xạ» là xạ hương, một thứ thơm; nghĩa bóng là cái tốt thật thì tự khắc có tiếng. Trong truyện ông dùng câu này còn chú Út không đồng tình: đây là một cách nhìn, không phải chân lý duy nhất.\n\n### 2. Tiền nào của nấy\n\n**Tiền nào của nấy**: Giá cao thì hàng tốt, giá rẻ thì hàng kém.\n\n**English:** You get what you pay for.  ·  *tục ngữ · nhận xét về giá*\n\n**Nghĩa đen:** Tiền bao nhiêu thì của bấy nhiêu.\n\n**Ví dụ**\n- Đôi giày rẻ này mới đi một tháng đã hỏng: tiền nào của nấy. *(These cheap shoes broke after a month: you get what you pay for.)*\n- Nước dùng ninh bằng xương tốt thì giá phải cao hơn một chút, tiền nào của nấy. *(Broth simmered with good bones has to cost a little more: you get what you pay for.)*\n\n> [!luu-y] **Ghi chú:**\n> Hay dùng để giải thích giá. Không phải lúc nào cũng đúng, vì có món đắt mà không tốt; đừng dùng câu này để bào chữa cho hàng đắt.\n\n### 3. Một nghề cho chín còn hơn chín nghề\n\n**Một nghề cho chín còn hơn chín nghề**: Thành thạo một nghề tốt hơn làm nhiều nghề dở dang.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. Mastering one trade is better than dabbling in nine.  ·  *tục ngữ · lời khuyên chuyên tâm*\n\n**Nghĩa đen:** Một nghề cho chín (thạo) hơn chín nghề (nửa vời).\n\n**Ví dụ**\n- Đổi việc liên tục thì chẳng giỏi việc nào: một nghề cho chín còn hơn chín nghề. *(If you keep changing jobs you never get good at any: better to master one trade than to dabble in nine.)*\n- Bác thợ mộc làm một nghề cả đời nên tay nghề không ai bằng: một nghề cho chín còn hơn chín nghề. *(The carpenter spent his whole life on one trade, so nobody can match his skill: mastering one beats dabbling in nine.)*\n\n> [!luu-y] **Ghi chú:**\n> Là lời khuyên chuyên tâm, nhưng nhiều bạn trẻ ngày nay làm nhiều việc cùng lúc. Hãy xem câu này là một cách nhìn để bàn luận, không phải chân lý duy nhất.\n\n### 4. Đứng núi này trông núi nọ\n\n**Đứng núi này trông núi nọ**: Không bằng lòng với cái đang có, hay muốn cái khác.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. Never satisfied with what you have, always eyeing something else.  ·  *thành ngữ · giọng chê nhẹ*\n\n**Nghĩa đen:** Đứng trên núi này mà nhìn núi kia.\n\n**Ví dụ**\n- Vừa nghỉ việc đã định đổi nghề, đúng là đứng núi này trông núi nọ. *(He has only just left his job and is already thinking of a new career: never content with what he has.)*\n- Có chiếc điện thoại tốt rồi mà cứ ngắm mẫu mới: đứng núi này trông núi nọ. *(He has a perfectly good phone and still keeps eyeing the new model: the grass is always greener.)*\n\n> [!luu-y] **Ghi chú:**\n> Giọng chê nhẹ, thường dùng với người thân quen. Đừng dùng khi ai đó thật sự cần thay đổi vì lý do chính đáng.\n\n### 5. Tốt gỗ hơn tốt nước sơn\n\n**Tốt gỗ hơn tốt nước sơn**: Chất lượng bên trong quan trọng hơn vẻ ngoài.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. Good wood beats a good coat of paint: substance matters more than looks.  ·  *tục ngữ · lời khuyên chuộng thực chất*\n\n**Nghĩa đen:** Gỗ tốt hơn là sơn đẹp.\n\n**Ví dụ**\n- Biển quán mới đẹp thật, nhưng tốt gỗ hơn tốt nước sơn. *(The new sign is lovely, but substance matters more than appearance.)*\n- Chiếc tủ cũ trông giản dị mà dùng mấy chục năm vẫn chắc: tốt gỗ hơn tốt nước sơn. *(That old cupboard looks plain but has stayed solid for decades: good wood beats a nice coat of paint.)*\n\n> [!meo] **Cách nhớ:**\n> sơn đẹp che được vẻ ngoài, nhưng gỗ mới quyết định đồ bền hay không. Câu không bảo vẻ ngoài vô ích; chỉ nhắc đừng quên phần bên trong.\n\n### 6. Bóc ngắn cắn dài\n\n**Bóc ngắn cắn dài**: Chi tiêu vượt khả năng, thu ít mà tiêu nhiều.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. To spend beyond your means.  ·  *thành ngữ · nhắc chuyện tiền bạc*\n\n**Nghĩa đen:** Bóc phần ngắn mà phải cắn phần dài (xem ghi chú 3).\n\n**Ví dụ**\n- Lương thì ít mà tháng nào cũng mua sắm: bóc ngắn cắn dài thế này thì hết tiền. *(His pay is small yet he shops every month: spending beyond his means like this, the money will run out.)*\n- Mẹ Thảo hay nhắc cả nhà đừng bóc ngắn cắn dài: có bao nhiêu tiêu bấy nhiêu. *(Mother Thảo keeps reminding the family not to spend beyond their means: spend what you have.)*\n\n> [!luu-y] **Ghi chú:**\n> Chỉ cần nhớ nghĩa và cách dùng (nói về chi tiêu quá khả năng). Sách này chưa giải thích hình ảnh «bóc» vì chưa tra được nghĩa chắc chắn.\n\n## Ôn nhanh\n\n| Thành ngữ | Loại | Nghĩa |\n| --- | --- | --- |\n| **Hữu xạ tự nhiên hương** | Tục ngữ | Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo |\n| **Tiền nào của nấy** | Tục ngữ | Giá cao thì hàng tốt, giá rẻ thì hàng kém |\n| **Một nghề cho chín còn hơn chín nghề** | Tục ngữ | Thành thạo một nghề tốt hơn làm nhiều nghề dở dang |\n| **Đứng núi này trông núi nọ** | Thành ngữ | Không bằng lòng với cái đang có, hay muốn cái khác |\n| **Tốt gỗ hơn tốt nước sơn** | Tục ngữ | Chất lượng bên trong quan trọng hơn vẻ ngoài |\n| **Bóc ngắn cắn dài** | Thành ngữ | Chi tiêu vượt khả năng, thu ít mà tiêu nhiều |\n\n## Nói thử, viết thử\n\n> [!meo] **Thử thách 3 phút:**\n> Kể về một lựa chọn bạn từng phân vân: giữ cái cũ hay thử cái mới. Dùng ít nhất một thành ngữ của bài.\n\nViết hoặc nói câu trả lời của bạn trước, rồi mới so với gợi ý: *Tôi đang phân vân đổi việc. Nhưng đứng núi này trông núi nọ thì chưa chắc đã tốt hơn, nên tôi sẽ làm giỏi việc hiện tại trước.*\n\n## Để bạn nghĩ\n\n> [!ghi-nho] **Câu hỏi mở (không có đáp án đúng sai):**\n> Ông tin «một nghề cho chín còn hơn chín nghề», còn chú Út thích thử nhiều việc. Theo bạn, thời nay nên chuyên một nghề hay biết nhiều việc? Vì sao?",
+     "flashcards": {
+      "title": "Thẻ ghi nhớ · Bài 4",
+      "items": [
+       {
+        "term": "Hữu xạ tự nhiên hương",
+        "meaning": "Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo",
+        "example": "Quán nhỏ trong ngõ chẳng treo biển lớn mà khách vẫn đến đông: hữu xạ tự nhiên hương.",
+        "exampleMeaning": "The little eatery in the lane has no big sign, yet customers keep coming: what is truly good gets noticed by itself.",
+        "note": "What is truly good will be noticed without advertising."
+       },
+       {
+        "term": "Tiền nào của nấy",
+        "meaning": "Giá cao thì hàng tốt, giá rẻ thì hàng kém",
+        "example": "Đôi giày rẻ này mới đi một tháng đã hỏng: tiền nào của nấy.",
+        "exampleMeaning": "These cheap shoes broke after a month: you get what you pay for.",
+        "note": "You get what you pay for."
+       },
+       {
+        "term": "Một nghề cho chín còn hơn chín nghề",
+        "meaning": "Thành thạo một nghề tốt hơn làm nhiều nghề dở dang",
+        "example": "Đổi việc liên tục thì chẳng giỏi việc nào: một nghề cho chín còn hơn chín nghề.",
+        "exampleMeaning": "If you keep changing jobs you never get good at any: better to master one trade than to dabble in nine.",
+        "note": "Mastering one trade is better than dabbling in nine."
+       },
+       {
+        "term": "Đứng núi này trông núi nọ",
+        "meaning": "Không bằng lòng với cái đang có, hay muốn cái khác",
+        "example": "Vừa nghỉ việc đã định đổi nghề, đúng là đứng núi này trông núi nọ.",
+        "exampleMeaning": "He has only just left his job and is already thinking of a new career: never content with what he has.",
+        "note": "Never satisfied with what you have, always eyeing something else."
+       },
+       {
+        "term": "Tốt gỗ hơn tốt nước sơn",
+        "meaning": "Chất lượng bên trong quan trọng hơn vẻ ngoài",
+        "example": "Biển quán mới đẹp thật, nhưng tốt gỗ hơn tốt nước sơn.",
+        "exampleMeaning": "The new sign is lovely, but substance matters more than appearance.",
+        "note": "Good wood beats a good coat of paint: substance matters more than looks."
+       },
+       {
+        "term": "Bóc ngắn cắn dài",
+        "meaning": "Chi tiêu vượt khả năng, thu ít mà tiêu nhiều",
+        "example": "Lương thì ít mà tháng nào cũng mua sắm: bóc ngắn cắn dài thế này thì hết tiền.",
+        "exampleMeaning": "His pay is small yet he shops every month: spending beyond his means like this, the money will run out.",
+        "note": "To spend beyond your means."
+       }
+      ]
+     },
+     "summary": [
+      "«Hữu xạ tự nhiên hương» và «Tốt gỗ hơn tốt nước sơn» cùng đề cao chất lượng thật hơn quảng cáo và vẻ ngoài; «Tiền nào của nấy» nói về mối liên hệ giữa giá và chất lượng.",
+      "«Một nghề cho chín còn hơn chín nghề» khuyên chuyên tâm; «Đứng núi này trông núi nọ» chê nhẹ người không bằng lòng với cái đang có. Cả hai là cách nhìn để bàn luận, không phải chân lý duy nhất.",
+      "«Bóc ngắn cắn dài» nhắc chuyện chi tiêu vượt quá khả năng."
+     ],
+     "quiz": {
+      "title": "Luyện tập · Bài 4: Quán phở và chuyện làm ăn",
+      "passThresholdPct": 70,
+      "requireConfidence": false,
+      "questions": [
+       {
+        "key": "vn04-match",
+        "type": "matching",
+        "prompt": "Nối từng thành ngữ với nghĩa của nó.",
+        "pairs": [
+         {
+          "left": "Hữu xạ tự nhiên hương",
+          "right": "Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo"
+         },
+         {
+          "left": "Tiền nào của nấy",
+          "right": "Giá cao thì hàng tốt, giá rẻ thì hàng kém"
+         },
+         {
+          "left": "Một nghề cho chín còn hơn chín nghề",
+          "right": "Thành thạo một nghề tốt hơn làm nhiều nghề dở dang"
+         },
+         {
+          "left": "Đứng núi này trông núi nọ",
+          "right": "Không bằng lòng với cái đang có, hay muốn cái khác"
+         },
+         {
+          "left": "Tốt gỗ hơn tốt nước sơn",
+          "right": "Chất lượng bên trong quan trọng hơn vẻ ngoài"
+         },
+         {
+          "left": "Bóc ngắn cắn dài",
+          "right": "Chi tiêu vượt khả năng, thu ít mà tiêu nhiều"
+         }
+        ],
+        "explanation": "Xem lại bảng Ôn nhanh trong bài để đối chiếu từng cặp."
+       },
+       {
+        "key": "vn04-s1",
+        "type": "mcq",
+        "prompt": "Tình huống: Quán nhỏ trong ngõ chẳng treo biển lớn, cũng chẳng quảng cáo, nhưng ngày nào khách cũng kéo đến vì món ăn quá ngon. Người ta nói: đồ tốt thì ai cũng sẽ biết đến. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Hữu xạ tự nhiên hương",
+          "isCorrect": true
+         },
+         {
+          "label": "Tốt gỗ hơn tốt nước sơn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Tiền nào của nấy",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Bóc ngắn cắn dài",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Hữu xạ tự nhiên hương»: Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo. (What is truly good will be noticed without advertising.)"
+       },
+       {
+        "key": "vn04-s2",
+        "type": "mcq",
+        "prompt": "Tình huống: Bống thấy hai chiếc nón: một chiếc rất rẻ, đội một lần là rách; chiếc kia đắt hơn nhưng dùng bền nhiều năm. Mẹ nói giá phản ánh chất lượng. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Tốt gỗ hơn tốt nước sơn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Tiền nào của nấy",
+          "isCorrect": true
+         },
+         {
+          "label": "Đứng núi này trông núi nọ",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Hữu xạ tự nhiên hương",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Tiền nào của nấy»: Giá cao thì hàng tốt, giá rẻ thì hàng kém. (You get what you pay for.)"
+       },
+       {
+        "key": "vn04-s3",
+        "type": "mcq",
+        "prompt": "Tình huống: Một người thử đủ thứ việc: hôm nay bán hàng, mai làm video, mốt đi dạy, nhưng việc nào cũng dở dang. Người thân khuyên nên chọn một việc và làm cho thật giỏi. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Hữu xạ tự nhiên hương",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Bóc ngắn cắn dài",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Một nghề cho chín còn hơn chín nghề",
+          "isCorrect": true
+         },
+         {
+          "label": "Đứng núi này trông núi nọ",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Một nghề cho chín còn hơn chín nghề»: Thành thạo một nghề tốt hơn làm nhiều nghề dở dang. (Mastering one trade is better than dabbling in nine.)"
+       },
+       {
+        "key": "vn04-s4",
+        "type": "mcq",
+        "prompt": "Tình huống: Cậu em vừa đi làm được vài tháng đã chán, bắt đầu để ý nghề khác và bảo nghề kia hay hơn. Anh trai nhận xét cậu không bao giờ hài lòng với cái mình đang có. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Hữu xạ tự nhiên hương",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Một nghề cho chín còn hơn chín nghề",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Tốt gỗ hơn tốt nước sơn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Đứng núi này trông núi nọ",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Đáp án: «Đứng núi này trông núi nọ»: Không bằng lòng với cái đang có, hay muốn cái khác. (Never satisfied with what you have, always eyeing something else.)"
+       },
+       {
+        "key": "vn04-s5",
+        "type": "mcq",
+        "prompt": "Tình huống: Hai chiếc ghế: một chiếc sơn đỏ bóng nhưng gãy chân sau vài tuần, chiếc cũ kỹ nhưng vẫn vững. Ông nhắc rằng phần bên trong quan trọng hơn vẻ ngoài. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Tốt gỗ hơn tốt nước sơn",
+          "isCorrect": true
+         },
+         {
+          "label": "Đứng núi này trông núi nọ",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Hữu xạ tự nhiên hương",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Bóc ngắn cắn dài",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Tốt gỗ hơn tốt nước sơn»: Chất lượng bên trong quan trọng hơn vẻ ngoài. (Good wood beats a good coat of paint: substance matters more than looks.)"
+       },
+       {
+        "key": "vn04-s6",
+        "type": "mcq",
+        "prompt": "Tình huống: Một gia đình thu nhập không nhiều nhưng tháng nào cũng mua sắm vượt quá số tiền kiếm được, nên cuối tháng luôn thiếu. Mẹ Thảo muốn nhắc chuyện chi tiêu vượt khả năng. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Một nghề cho chín còn hơn chín nghề",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Bóc ngắn cắn dài",
+          "isCorrect": true
+         },
+         {
+          "label": "Đứng núi này trông núi nọ",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Tiền nào của nấy",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Bóc ngắn cắn dài»: Chi tiêu vượt khả năng, thu ít mà tiêu nhiều. (To spend beyond your means.)"
+       },
+       {
+        "key": "vn04-t1",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Hữu xạ tự nhiên hương» có đúng nghĩa không?\n«Chủ quán không quảng cáo nhưng ai ăn cũng khen, đúng là hữu xạ tự nhiên hương.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: thứ tốt thật thì tự khắc có tiếng. «Hữu xạ tự nhiên hương» nghĩa là: Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo."
+       },
+       {
+        "key": "vn04-t2",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Tiền nào của nấy» có đúng nghĩa không?\n«Món này đắt gấp đôi mà chất lượng kém hẳn, đúng là tiền nào của nấy.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: «tiền nào của nấy» nói giá cao thì hàng tốt; ở đây đắt mà kém nên không hợp nghĩa. «Tiền nào của nấy» nghĩa là: Giá cao thì hàng tốt, giá rẻ thì hàng kém."
+       },
+       {
+        "key": "vn04-t3",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Một nghề cho chín còn hơn chín nghề» có đúng nghĩa không?\n«Anh ấy chỉ làm một nghề suốt đời và giờ là thợ giỏi nhất xóm, đúng là một nghề cho chín còn hơn chín nghề.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: thành thạo một nghề được coi trọng hơn làm nhiều nghề dở dang. «Một nghề cho chín còn hơn chín nghề» nghĩa là: Thành thạo một nghề tốt hơn làm nhiều nghề dở dang."
+       },
+       {
+        "key": "vn04-t4",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Đứng núi này trông núi nọ» có đúng nghĩa không?\n«Cô ấy rất hài lòng với công việc hiện tại và yêu nghề, đúng là đứng núi này trông núi nọ.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: thành ngữ chê người không bằng lòng với cái đang có; cô ấy hài lòng nên không hợp nghĩa. «Đứng núi này trông núi nọ» nghĩa là: Không bằng lòng với cái đang có, hay muốn cái khác."
+       },
+       {
+        "key": "vn04-t5",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Tốt gỗ hơn tốt nước sơn» có đúng nghĩa không?\n«Quán trang trí giản dị nhưng món ăn rất ngon: tốt gỗ hơn tốt nước sơn.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: chất lượng bên trong được coi trọng hơn vẻ ngoài. «Tốt gỗ hơn tốt nước sơn» nghĩa là: Chất lượng bên trong quan trọng hơn vẻ ngoài."
+       },
+       {
+        "key": "vn04-t6",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Bóc ngắn cắn dài» có đúng nghĩa không?\n«Nhà anh ấy chi tiêu rất vừa phải, tháng nào cũng để dành, đúng là bóc ngắn cắn dài.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: thành ngữ nói chi tiêu vượt khả năng; nhà anh ấy lại tiết kiệm. «Bóc ngắn cắn dài» nghĩa là: Chi tiêu vượt khả năng, thu ít mà tiêu nhiều."
+       },
+       {
+        "key": "vn04-g1",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nHữu xạ tự nhiên ____.",
+        "answers": [
+         "hương",
+         "huong"
+        ],
+        "explanation": "Dạng đầy đủ: «Hữu xạ tự nhiên hương»: Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo."
+       },
+       {
+        "key": "vn04-g2",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nTiền nào của ____.",
+        "answers": [
+         "nấy",
+         "nay"
+        ],
+        "explanation": "Dạng đầy đủ: «Tiền nào của nấy»: Giá cao thì hàng tốt, giá rẻ thì hàng kém."
+       },
+       {
+        "key": "vn04-g3",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nMột nghề cho chín còn hơn chín ____.",
+        "answers": [
+         "nghề",
+         "nghe"
+        ],
+        "explanation": "Dạng đầy đủ: «Một nghề cho chín còn hơn chín nghề»: Thành thạo một nghề tốt hơn làm nhiều nghề dở dang."
+       },
+       {
+        "key": "vn04-g4",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nĐứng núi này trông núi ____.",
+        "answers": [
+         "nọ",
+         "no"
+        ],
+        "explanation": "Dạng đầy đủ: «Đứng núi này trông núi nọ»: Không bằng lòng với cái đang có, hay muốn cái khác."
+       },
+       {
+        "key": "vn04-g5",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nTốt gỗ hơn tốt nước ____.",
+        "answers": [
+         "sơn",
+         "son"
+        ],
+        "explanation": "Dạng đầy đủ: «Tốt gỗ hơn tốt nước sơn»: Chất lượng bên trong quan trọng hơn vẻ ngoài."
+       },
+       {
+        "key": "vn04-g6",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nBóc ngắn cắn ____.",
+        "answers": [
+         "dài",
+         "dai"
+        ],
+        "explanation": "Dạng đầy đủ: «Bóc ngắn cắn dài»: Chi tiêu vượt khả năng, thu ít mà tiêu nhiều."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Bài 5 · Tết Bắc, Tết Nam: vùng miền, nếp cũ, nếp mới",
+     "description": "Ngày hai mươi chín Tết, Bà Tư từ Cần Thơ lên Hà Nội ăn Tết với bánh tét trong tay. Bánh chưng của ông, bánh tét của bà, «bát» và «chén» cùng đặt trên một bàn. Sáu câu nói về nếp nhà, thích nghi và mở mang.",
+     "durationMin": 30,
+     "objectives": [
+      "Giải thích được nghĩa của sáu câu: «Nhập gia tùy tục», «Ở bầu thì tròn, ở ống thì dài», «Đi một ngày đàng, học một sàng khôn», «Trăm nghe không bằng một thấy», «Ếch ngồi đáy giếng», «Gần mực thì đen, gần đèn thì rạng».",
+      "Nhận ra câu nào hợp với một tình huống cho trước.",
+      "Phân biệt câu dùng đúng và dùng sai từng thành ngữ.",
+      "Nhớ nguyên dạng (không thêm bớt chữ) khi nói và viết."
+     ],
+     "body": "## Đoán trước (1 phút)\n\nNgày hai mươi chín Tết, Bà Tư từ Cần Thơ lên Hà Nội ăn Tết với bánh tét trong tay. Bánh chưng của ông, bánh tét của bà, «bát» và «chén» cùng đặt trên một bàn. Sáu câu nói về nếp nhà, thích nghi và mở mang.\n\n- **Nhập gia tùy tục**\n- **Ở bầu thì tròn, ở ống thì dài**\n- **Đi một ngày đàng, học một sàng khôn**\n- **Trăm nghe không bằng một thấy**\n- **Ếch ngồi đáy giếng**\n- **Gần mực thì đen, gần đèn thì rạng**\n\nChưa cần đúng: đoán sai rồi mới thấy đáp án thường nhớ lâu hơn là đọc thẳng.\n\n## Chuyện trong ngõ\n\nNgày hai mươi chín Tết, trời lạnh hơn mọi hôm. Cả nhà đứng chờ ở cửa ngõ. Bà Tư xuống xe, tay xách túi bánh tét gói lá, tay kia cầm một cành mai vàng. Bống từng chỉ gặp bà qua màn hình điện thoại, nay lao vào ôm bà thật chặt. Bà cười, xoa đầu cháu: «**Trăm nghe không bằng một thấy**! Cháu bà cao thế này rồi!»\n\nĐến ngưỡng cửa, Bà Tư dừng lại, thì thầm với Mẹ Thảo: «Nhà ông bà thông gia ăn Tết theo nếp nhà họ. Má nhớ rồi, **nhập gia tùy tục**.» Ông Bách nghe thấy, ra tận cửa đón: «Bà cứ tự nhiên. Nhà tôi nhà bà, nếp nào hay thì mình cùng theo.»\n\nBữa cơm tối hai mươi chín Tết, trên bàn có bánh chưng của ông nằm cạnh bánh tét của bà. Bà Tư bảo: «Cho má cái chén.» Ông Bách đưa cái bát. Bống tròn mắt: «Chén là bát hả bà?» «Ừ. Mẹ là má, bát là chén, thìa là muỗng.» Bống lấy giấy bút, bắt đầu chép một cuốn «từ điển Bắc–Nam» nhỏ. Bà Tư nhìn Mẹ Thảo, cười: «Con ở ngoài này mười mấy năm, giờ nói cũng bắt đầu giống bên này. Đúng là **ở bầu thì tròn, ở ống thì dài**.»\n\nChuyện ăn uống thì mỗi người một ý. Bà Tư thích ăn phở kèm rau sống, ông Bách lại thích phở trơn. Bống hỏi: «Vậy ai đúng ạ?» Hai ông bà cùng đáp: «Cả hai.» Ông Bách vuốt râu: «Ông ở Hà Nội cả đời, cứ tưởng ai cũng ăn như ông. Thế là **ếch ngồi đáy giếng**.» Bà Tư gật đầu: «Bà cũng vậy, ở quê tưởng cả nước giống mình.»\n\nÔng kể cho cháu nghe: «Bà đi xa mấy trăm cây số lên đây, ông cũng được học thêm bao nhiêu điều mới. **Đi một ngày đàng, học một sàng khôn**.» Bống hỏi ngay: «Đàng là gì ạ? Sàng là gì ạ?» «Đàng là cách nói cũ của «đường». Sàng là một dụng cụ đan lớn, ý nói rất nhiều.» Bống chép luôn hai chữ vào cuốn từ điển nhỏ.\n\nHai ngày ở nhà ông, Bống đã nói «nghen» giống bà Tư, còn bà Tư lại bắt đầu nói «bát». Ông Bách cười: «**Gần mực thì đen, gần đèn thì rạng**. Ở gần nhau thì cái hay cũng đổi chỗ cho nhau.» Mẹ Thảo bảo Bống chọn lấy cái hay mà học.\n\nSáng mùng Một, hai nhà đổi món cho nhau: ông ăn một miếng bánh tét, bà ăn một miếng bánh chưng, cả hai cùng khen. Bống đưa cuốn «từ điển Bắc–Nam» cho ông xem. Ông Bách đọc từng dòng, lấy bút máy viết thêm một trang vào cuốn sổ bìa xanh, đề tên: «Từ của cháu Bống».\n\n## Sáu câu của bài\n\n### 1. Nhập gia tùy tục\n\n**Nhập gia tùy tục**: Đến nơi nào thì theo phong tục nơi ấy.\n\n**English:** When you visit a place, follow its customs: when in Rome, do as the Romans do.  ·  *thành ngữ · gốc Hán Việt, lời khuyên cho khách*\n\n**Nghĩa đen:** Vào nhà (nơi) nào thì theo tục nhà (nơi) ấy.\n\n**Ví dụ**\n- Sang nhà bạn ăn Tết thì nhớ nhập gia tùy tục, bạn làm sao mình làm vậy. *(When you spend Tết at a friend's house, remember to follow their customs: do what they do.)*\n- Mới chuyển đến chung cư, chị ấy theo nếp của cả khu: nhập gia tùy tục mà. *(She has just moved into the apartment block and follows its habits: when in Rome, do as the Romans do.)*\n\n> [!luu-y] **Ghi chú:**\n> Câu này có người nói dài hơn, nhưng sách chỉ dạy dạng ngắn quen dùng: «nhập gia tùy tục». Hay dùng như lời khuyên nhẹ nhàng cho người mới đến.\n\n### 2. Ở bầu thì tròn, ở ống thì dài\n\n**Ở bầu thì tròn, ở ống thì dài**: Người ta thích nghi theo hoàn cảnh sống.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. A person takes on the shape of their surroundings: people adapt to where they live.  ·  *tục ngữ · nói về thích nghi*\n\n**Nghĩa đen:** Ở trong quả bầu thì tròn, ở trong ống tre thì dài.\n\n**Ví dụ**\n- Chị ấy ra Hà Nội mười năm, giờ nói giọng cũng giống người ở đây: ở bầu thì tròn, ở ống thì dài. *(She has lived in Hà Nội for ten years and even speaks like the locals now: people adapt to where they live.)*\n- Bé sang nước ngoài học một năm đã nói thạo ngôn ngữ mới: ở bầu thì tròn, ở ống thì dài. *(The child studied abroad for a year and already speaks the new language fluently: you take the shape of your surroundings.)*\n\n> [!luu-y] **Ghi chú:**\n> Nói về việc con người thích nghi với nơi mình sống, có khi ngụ ý đừng cố giữ nguyên mọi thứ. Dùng với thái độ tôn trọng, đừng nói để chê ai đó «mất gốc».\n\n### 3. Đi một ngày đàng, học một sàng khôn\n\n**Đi một ngày đàng, học một sàng khôn**: Đi nhiều thì học được nhiều điều.\n\n**English:** Travel broadens the mind: one day's journey teaches a basketful of wisdom.  ·  *tục ngữ · khuyến khích đi và trải nghiệm*\n\n**Nghĩa đen:** Đi một ngày đường thì học được một sàng (đầy) điều khôn.\n\n**Ví dụ**\n- Chuyến đi nào cũng dạy mình điều mới: đi một ngày đàng, học một sàng khôn. *(Every trip teaches you something new: a day's journey brings a basketful of wisdom.)*\n- Em đi thực tập xa nhà ba tháng, về hiểu chuyện hẳn: đi một ngày đàng, học một sàng khôn. *(She did a three-month internship far from home and came back much wiser: travel broadens the mind.)*\n\n> [!meo] **Cách nhớ:**\n> «đàng» là cách nói cũ của «đường»; «sàng» là một dụng cụ đan lớn, nên «một sàng khôn» là rất nhiều điều khôn.\n\n### 4. Trăm nghe không bằng một thấy\n\n**Trăm nghe không bằng một thấy**: Tận mắt thấy còn hơn nghe kể nhiều lần.\n\n**English:** Seeing is believing: seeing something once beats hearing about it a hundred times.  ·  *tục ngữ · mời ai tận mắt xem*\n\n**Nghĩa đen:** Nghe trăm lần không bằng thấy một lần.\n\n**Ví dụ**\n- Nghe kể mãi về biển, cô bé ra biển một lần là mê luôn: trăm nghe không bằng một thấy. *(She heard about the sea for years, and one visit made her fall in love with it: seeing is believing.)*\n- Mời bạn ghé quán một lần đi, trăm nghe không bằng một thấy. *(Do come by the shop once: seeing is believing.)*\n\n> [!luu-y] **Ghi chú:**\n> Hay dùng khi mời ai đến xem tận nơi, hoặc khi mình vừa tận mắt thấy điều từng nghe kể.\n\n### 5. Ếch ngồi đáy giếng\n\n**Ếch ngồi đáy giếng**: Hiểu biết hạn hẹp vì ít đi, ít thấy.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. A frog at the bottom of a well: someone with a narrow view of the world.  ·  *thành ngữ · giọng chê nhẹ*\n\n**Nghĩa đen:** Con ếch ngồi dưới đáy giếng.\n\n**Ví dụ**\n- Cả đời chỉ ở một xóm, anh ấy tưởng cả thế giới giống xóm mình: ếch ngồi đáy giếng. *(He has lived in one small neighbourhood all his life and thinks the whole world is like it: a frog at the bottom of a well.)*\n- Đừng ếch ngồi đáy giếng, ra ngoài xem người ta làm thế nào. *(Don't be like a frog in a well: go and see how other people do it.)*\n\n> [!meo] **Cách nhớ:**\n> con ếch dưới đáy giếng chỉ thấy một mảnh trời tròn nhỏ nên tưởng đó là cả bầu trời. Giọng chê nhẹ; với người thân nên nói cười, không đả kích.\n\n### 6. Gần mực thì đen, gần đèn thì rạng\n\n**Gần mực thì đen, gần đèn thì rạng**: Môi trường quanh mình ảnh hưởng đến con người.\n\n**English:** Gần nghĩa, không phải câu tương đương chính thức. You are shaped by the company you keep.  ·  *tục ngữ · lời khuyên chọn bạn*\n\n**Nghĩa đen:** Gần mực thì dính đen, gần đèn thì sáng.\n\n**Ví dụ**\n- Bống ở với bà mấy hôm đã nói «nghen» như bà: gần mực thì đen, gần đèn thì rạng. *(Bống stayed with her grandmother for a few days and already says «nghen» like her: you are shaped by who you are around.)*\n- Chọn bạn mà chơi, gần mực thì đen, gần đèn thì rạng. *(Choose your friends well: you become like the people around you.)*\n\n> [!canh-bao] Chỉ dùng để nói về chọn bạn, thói quen, môi trường học tập. Đừng dùng để kỳ thị một nhóm người hay một vùng nào.\n\n## Ôn nhanh\n\n| Thành ngữ | Loại | Nghĩa |\n| --- | --- | --- |\n| **Nhập gia tùy tục** | Thành ngữ | Đến nơi nào thì theo phong tục nơi ấy |\n| **Ở bầu thì tròn, ở ống thì dài** | Tục ngữ | Người ta thích nghi theo hoàn cảnh sống |\n| **Đi một ngày đàng, học một sàng khôn** | Tục ngữ | Đi nhiều thì học được nhiều điều |\n| **Trăm nghe không bằng một thấy** | Tục ngữ | Tận mắt thấy còn hơn nghe kể nhiều lần |\n| **Ếch ngồi đáy giếng** | Thành ngữ | Hiểu biết hạn hẹp vì ít đi, ít thấy |\n| **Gần mực thì đen, gần đèn thì rạng** | Tục ngữ | Môi trường quanh mình ảnh hưởng đến con người |\n\n## Nói thử, viết thử\n\n> [!meo] **Thử thách 3 phút:**\n> Kể về một lần bạn đến sống hoặc ở chơi ở nơi khác và học được một thói quen mới. Dùng ít nhất một thành ngữ của bài.\n\nViết hoặc nói câu trả lời của bạn trước, rồi mới so với gợi ý: *Tôi mới chuyển đến thành phố khác, ăn sáng bằng món chưa từng thử. Nhập gia tùy tục, giờ tôi thích luôn.*\n\n## Để bạn nghĩ\n\n> [!ghi-nho] **Câu hỏi mở (không có đáp án đúng sai):**\n> Ở nơi bạn sống, có món ăn hay cách gọi nào mà người ở nơi khác dùng khác đi? Bạn thích cái nào hơn, hay thấy cả hai đều hay?",
+     "flashcards": {
+      "title": "Thẻ ghi nhớ · Bài 5",
+      "items": [
+       {
+        "term": "Nhập gia tùy tục",
+        "meaning": "Đến nơi nào thì theo phong tục nơi ấy",
+        "example": "Sang nhà bạn ăn Tết thì nhớ nhập gia tùy tục, bạn làm sao mình làm vậy.",
+        "exampleMeaning": "When you spend Tết at a friend's house, remember to follow their customs: do what they do.",
+        "note": "When you visit a place, follow its customs: when in Rome, do as the Romans do."
+       },
+       {
+        "term": "Ở bầu thì tròn, ở ống thì dài",
+        "meaning": "Người ta thích nghi theo hoàn cảnh sống",
+        "example": "Chị ấy ra Hà Nội mười năm, giờ nói giọng cũng giống người ở đây: ở bầu thì tròn, ở ống thì dài.",
+        "exampleMeaning": "She has lived in Hà Nội for ten years and even speaks like the locals now: people adapt to where they live.",
+        "note": "A person takes on the shape of their surroundings: people adapt to where they live."
+       },
+       {
+        "term": "Đi một ngày đàng, học một sàng khôn",
+        "meaning": "Đi nhiều thì học được nhiều điều",
+        "example": "Chuyến đi nào cũng dạy mình điều mới: đi một ngày đàng, học một sàng khôn.",
+        "exampleMeaning": "Every trip teaches you something new: a day's journey brings a basketful of wisdom.",
+        "note": "Travel broadens the mind: one day's journey teaches a basketful of wisdom."
+       },
+       {
+        "term": "Trăm nghe không bằng một thấy",
+        "meaning": "Tận mắt thấy còn hơn nghe kể nhiều lần",
+        "example": "Nghe kể mãi về biển, cô bé ra biển một lần là mê luôn: trăm nghe không bằng một thấy.",
+        "exampleMeaning": "She heard about the sea for years, and one visit made her fall in love with it: seeing is believing.",
+        "note": "Seeing is believing: seeing something once beats hearing about it a hundred times."
+       },
+       {
+        "term": "Ếch ngồi đáy giếng",
+        "meaning": "Hiểu biết hạn hẹp vì ít đi, ít thấy",
+        "example": "Cả đời chỉ ở một xóm, anh ấy tưởng cả thế giới giống xóm mình: ếch ngồi đáy giếng.",
+        "exampleMeaning": "He has lived in one small neighbourhood all his life and thinks the whole world is like it: a frog at the bottom of a well.",
+        "note": "A frog at the bottom of a well: someone with a narrow view of the world."
+       },
+       {
+        "term": "Gần mực thì đen, gần đèn thì rạng",
+        "meaning": "Môi trường quanh mình ảnh hưởng đến con người",
+        "example": "Bống ở với bà mấy hôm đã nói «nghen» như bà: gần mực thì đen, gần đèn thì rạng.",
+        "exampleMeaning": "Bống stayed with her grandmother for a few days and already says «nghen» like her: you are shaped by who you are around.",
+        "note": "You are shaped by the company you keep."
+       }
+      ]
+     },
+     "summary": [
+      "«Nhập gia tùy tục» và «Ở bầu thì tròn, ở ống thì dài» nói về thích nghi: câu đầu khuyên theo phong tục nơi mình đến, câu sau nói người ta đổi theo hoàn cảnh sống.",
+      "«Đi một ngày đàng, học một sàng khôn» và «Trăm nghe không bằng một thấy» đề cao trải nghiệm; «Ếch ngồi đáy giếng» chê nhẹ người nhìn đời hẹp vì ít đi, ít thấy.",
+      "«Gần mực thì đen, gần đèn thì rạng» nói môi trường quanh mình ảnh hưởng đến con người; chỉ dùng cho chuyện chọn bạn, thói quen, không dùng để kỳ thị ai."
+     ],
+     "quiz": {
+      "title": "Luyện tập · Bài 5: Tết Bắc, Tết Nam",
+      "passThresholdPct": 70,
+      "requireConfidence": false,
+      "questions": [
+       {
+        "key": "vn05-match",
+        "type": "matching",
+        "prompt": "Nối từng thành ngữ với nghĩa của nó.",
+        "pairs": [
+         {
+          "left": "Nhập gia tùy tục",
+          "right": "Đến nơi nào thì theo phong tục nơi ấy"
+         },
+         {
+          "left": "Ở bầu thì tròn, ở ống thì dài",
+          "right": "Người ta thích nghi theo hoàn cảnh sống"
+         },
+         {
+          "left": "Đi một ngày đàng, học một sàng khôn",
+          "right": "Đi nhiều thì học được nhiều điều"
+         },
+         {
+          "left": "Trăm nghe không bằng một thấy",
+          "right": "Tận mắt thấy còn hơn nghe kể nhiều lần"
+         },
+         {
+          "left": "Ếch ngồi đáy giếng",
+          "right": "Hiểu biết hạn hẹp vì ít đi, ít thấy"
+         },
+         {
+          "left": "Gần mực thì đen, gần đèn thì rạng",
+          "right": "Môi trường quanh mình ảnh hưởng đến con người"
+         }
+        ],
+        "explanation": "Xem lại bảng Ôn nhanh trong bài để đối chiếu từng cặp."
+       },
+       {
+        "key": "vn05-s1",
+        "type": "mcq",
+        "prompt": "Tình huống: Chị Lan lần đầu đến nhà bạn ăn Tết. Chị thấy nhà bạn có những thói quen khác nhà mình, nên quyết định làm theo nếp của nhà bạn. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Ếch ngồi đáy giếng",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Nhập gia tùy tục",
+          "isCorrect": true
+         },
+         {
+          "label": "Trăm nghe không bằng một thấy",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Đi một ngày đàng, học một sàng khôn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Nhập gia tùy tục»: Đến nơi nào thì theo phong tục nơi ấy. (When you visit a place, follow its customs: when in Rome, do as the Romans do.)"
+       },
+       {
+        "key": "vn05-s2",
+        "type": "mcq",
+        "prompt": "Tình huống: Một người từ quê ra thành phố sống mười năm, giờ ăn nói, cách sống đã giống người ở đây. Bạn cũ nhận xét rằng người ta đổi theo nơi mình sống. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Đi một ngày đàng, học một sàng khôn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Gần mực thì đen, gần đèn thì rạng",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ở bầu thì tròn, ở ống thì dài",
+          "isCorrect": true
+         },
+         {
+          "label": "Nhập gia tùy tục",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Ở bầu thì tròn, ở ống thì dài»: Người ta thích nghi theo hoàn cảnh sống. (A person takes on the shape of their surroundings: people adapt to where they live.)"
+       },
+       {
+        "key": "vn05-s3",
+        "type": "mcq",
+        "prompt": "Tình huống: Một cô sinh viên đi thực tập xa nhà ba tháng. Khi về, cô kể được rất nhiều điều mình chưa biết trước đây. Người thân nói đi xa thì học được nhiều. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Trăm nghe không bằng một thấy",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Nhập gia tùy tục",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Gần mực thì đen, gần đèn thì rạng",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Đi một ngày đàng, học một sàng khôn",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Đáp án: «Đi một ngày đàng, học một sàng khôn»: Đi nhiều thì học được nhiều điều. (Travel broadens the mind: one day's journey teaches a basketful of wisdom.)"
+       },
+       {
+        "key": "vn05-s4",
+        "type": "mcq",
+        "prompt": "Tình huống: Bống nghe bà kể mãi về chiếc bánh tét ở quê, nhưng đến khi tự tay cầm chiếc bánh, bạn mới hiểu hết. Bà bảo tự nhìn thấy còn hơn nghe kể nhiều lần. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Trăm nghe không bằng một thấy",
+          "isCorrect": true
+         },
+         {
+          "label": "Gần mực thì đen, gần đèn thì rạng",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ở bầu thì tròn, ở ống thì dài",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ếch ngồi đáy giếng",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Trăm nghe không bằng một thấy»: Tận mắt thấy còn hơn nghe kể nhiều lần. (Seeing is believing: seeing something once beats hearing about it a hundred times.)"
+       },
+       {
+        "key": "vn05-s5",
+        "type": "mcq",
+        "prompt": "Tình huống: Ông cụ cả đời chỉ ở trong làng, chưa từng đi đâu, nên cứ tin rằng mọi nơi cũng giống làng mình. Cháu muốn nhắc (nhẹ nhàng) rằng ông nhìn đời hơi hẹp. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Ở bầu thì tròn, ở ống thì dài",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ếch ngồi đáy giếng",
+          "isCorrect": true
+         },
+         {
+          "label": "Trăm nghe không bằng một thấy",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Đi một ngày đàng, học một sàng khôn",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Ếch ngồi đáy giếng»: Hiểu biết hạn hẹp vì ít đi, ít thấy. (A frog at the bottom of a well: someone with a narrow view of the world.)"
+       },
+       {
+        "key": "vn05-s6",
+        "type": "mcq",
+        "prompt": "Tình huống: Cậu bé chơi với nhóm bạn chăm học nên cũng học chăm hơn hẳn trước. Ông bà nhận xét rằng người ta chịu ảnh hưởng từ môi trường quanh mình. Thành ngữ nào hợp nhất?",
+        "options": [
+         {
+          "label": "Nhập gia tùy tục",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Ở bầu thì tròn, ở ống thì dài",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         },
+         {
+          "label": "Gần mực thì đen, gần đèn thì rạng",
+          "isCorrect": true
+         },
+         {
+          "label": "Ếch ngồi đáy giếng",
+          "isCorrect": false,
+          "misconception": "vi-confusable-idiom"
+         }
+        ],
+        "explanation": "Đáp án: «Gần mực thì đen, gần đèn thì rạng»: Môi trường quanh mình ảnh hưởng đến con người. (You are shaped by the company you keep.)"
+       },
+       {
+        "key": "vn05-t1",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Nhập gia tùy tục» có đúng nghĩa không?\n«Đến nhà người khác ở, anh ấy làm theo nếp của họ: nhập gia tùy tục.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: đến nơi nào thì theo phong tục nơi ấy. «Nhập gia tùy tục» nghĩa là: Đến nơi nào thì theo phong tục nơi ấy."
+       },
+       {
+        "key": "vn05-t2",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Ở bầu thì tròn, ở ống thì dài» có đúng nghĩa không?\n«Anh ấy chuyển đến nơi khác sống nhiều năm mà vẫn y nguyên như cũ, đúng là ở bầu thì tròn, ở ống thì dài.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: thành ngữ nói người ta đổi theo hoàn cảnh sống; anh ấy y nguyên như cũ nên không hợp nghĩa. «Ở bầu thì tròn, ở ống thì dài» nghĩa là: Người ta thích nghi theo hoàn cảnh sống."
+       },
+       {
+        "key": "vn05-t3",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Đi một ngày đàng, học một sàng khôn» có đúng nghĩa không?\n«Đi xa mấy chuyến, em hiểu thêm bao nhiêu điều: đi một ngày đàng, học một sàng khôn.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: đi nhiều thì học được nhiều. «Đi một ngày đàng, học một sàng khôn» nghĩa là: Đi nhiều thì học được nhiều điều."
+       },
+       {
+        "key": "vn05-t4",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Trăm nghe không bằng một thấy» có đúng nghĩa không?\n«Chẳng cần tận mắt xem, nghe người ta kể là đủ, vì trăm nghe không bằng một thấy.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: thành ngữ nói tận mắt thấy hơn nghe kể; câu lại bảo nghe kể là đủ. «Trăm nghe không bằng một thấy» nghĩa là: Tận mắt thấy còn hơn nghe kể nhiều lần."
+       },
+       {
+        "key": "vn05-t5",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Ếch ngồi đáy giếng» có đúng nghĩa không?\n«Anh ấy chưa từng ra khỏi thị trấn mà dám bảo nơi khác chẳng có gì hay: đúng là ếch ngồi đáy giếng.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": true
+         },
+         {
+          "label": "Sai",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         }
+        ],
+        "explanation": "Đúng: hiểu biết hạn hẹp vì ít đi, ít thấy. «Ếch ngồi đáy giếng» nghĩa là: Hiểu biết hạn hẹp vì ít đi, ít thấy."
+       },
+       {
+        "key": "vn05-t6",
+        "type": "true_false",
+        "prompt": "Câu sau dùng thành ngữ «Gần mực thì đen, gần đèn thì rạng» có đúng nghĩa không?\n«Muốn tránh một nhóm người thì cứ bảo họ là xấu, vì gần mực thì đen, gần đèn thì rạng.»",
+        "options": [
+         {
+          "label": "Đúng",
+          "isCorrect": false,
+          "misconception": "vi-idiom-misuse"
+         },
+         {
+          "label": "Sai",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "Câu này sai: thành ngữ nói về ảnh hưởng của môi trường quanh mình, không dùng để kỳ thị hay gán xấu cho một nhóm người. «Gần mực thì đen, gần đèn thì rạng» nghĩa là: Môi trường quanh mình ảnh hưởng đến con người."
+       },
+       {
+        "key": "vn05-g1",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nNhập gia tùy ____.",
+        "answers": [
+         "tục",
+         "tuc"
+        ],
+        "explanation": "Dạng đầy đủ: «Nhập gia tùy tục»: Đến nơi nào thì theo phong tục nơi ấy."
+       },
+       {
+        "key": "vn05-g2",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nỞ bầu thì tròn, ở ống thì ____.",
+        "answers": [
+         "dài",
+         "dai"
+        ],
+        "explanation": "Dạng đầy đủ: «Ở bầu thì tròn, ở ống thì dài»: Người ta thích nghi theo hoàn cảnh sống."
+       },
+       {
+        "key": "vn05-g3",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nĐi một ngày đàng, học một sàng ____.",
+        "answers": [
+         "khôn",
+         "khon"
+        ],
+        "explanation": "Dạng đầy đủ: «Đi một ngày đàng, học một sàng khôn»: Đi nhiều thì học được nhiều điều."
+       },
+       {
+        "key": "vn05-g4",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nTrăm nghe không bằng một ____.",
+        "answers": [
+         "thấy",
+         "thay"
+        ],
+        "explanation": "Dạng đầy đủ: «Trăm nghe không bằng một thấy»: Tận mắt thấy còn hơn nghe kể nhiều lần."
+       },
+       {
+        "key": "vn05-g5",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nẾch ngồi đáy ____.",
+        "answers": [
+         "giếng",
+         "gieng"
+        ],
+        "explanation": "Dạng đầy đủ: «Ếch ngồi đáy giếng»: Hiểu biết hạn hẹp vì ít đi, ít thấy."
+       },
+       {
+        "key": "vn05-g6",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nGần mực thì đen, gần đèn thì ____.",
+        "answers": [
+         "rạng",
+         "rang"
+        ],
+        "explanation": "Dạng đầy đủ: «Gần mực thì đen, gần đèn thì rạng»: Môi trường quanh mình ảnh hưởng đến con người."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Ôn tập Book 1",
+     "description": "Ôn lại 30 câu của Book 1.",
+     "durationMin": 25,
+     "objectives": [
+      "Nhớ lại nghĩa của 30 câu trong Book 1 mà không cần xem bài.",
+      "Phân biệt các câu dễ nhầm giữa các bài khác nhau."
+     ],
+     "body": "## Cách ôn bài này\n\nLàm quiz **trước**, mở bảng tra sau. Quiz có chấm độ tự tin: hãy chọn thật, vì đoán mò mà đúng khác với biết chắc.\n\n> [!meo] **Gặp câu sai thì sao?**\n> Mở lại bài có thành ngữ đó, đọc to phần Ví dụ, rồi tự đặt một câu của riêng bạn. Làm lại quiz sau một ngày.\n\n## Bảng tra nhanh 30 câu của Book 1\n\n| Bài | Thành ngữ | Nghĩa |\n| --- | --- | --- |\n| 1 · Nồi nước dùng | **Có công mài sắt, có ngày nên kim** | Kiên trì làm việc thì cuối cùng cũng thành công |\n| 1 · Nồi nước dùng | **Nước chảy đá mòn** | Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn |\n| 1 · Nồi nước dùng | **Cái khó ló cái khôn** | Gặp khó khăn thì người ta nghĩ ra cách hay |\n| 1 · Nồi nước dùng | **Học một biết mười** | Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều |\n| 1 · Nồi nước dùng | **Ăn không ngồi rồi** | Sống nhàn rỗi, chẳng làm việc gì có ích |\n| 1 · Nồi nước dùng | **Há miệng chờ sung** | Chờ may mắn rơi xuống chứ không tự cố gắng |\n| 2 · Cuốn sổ bìa xanh | **Uống nước nhớ nguồn** | Biết ơn người, nơi đã cho mình cái mình có |\n| 2 · Cuốn sổ bìa xanh | **Ăn cháo đá bát** | Phụ ơn, nhận ơn xong quay lưng với người giúp mình |\n| 2 · Cuốn sổ bìa xanh | **Tre già măng mọc** | Lớp trẻ nối tiếp lớp già |\n| 2 · Cuốn sổ bìa xanh | **Con hơn cha là nhà có phúc** | Con giỏi hơn cha mẹ là điều may mắn cho gia đình |\n| 2 · Cuốn sổ bìa xanh | **Cha mẹ sinh con, trời sinh tính** | Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy |\n| 2 · Cuốn sổ bìa xanh | **Gừng càng già càng cay** | Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo |\n| 3 · Tin đồn trong ngõ | **Bán anh em xa, mua láng giềng gần** | Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa |\n| 3 · Tin đồn trong ngõ | **Tai vách mạch rừng** | Nói chuyện kín cũng có thể bị người khác nghe thấy |\n| 3 · Tin đồn trong ngõ | **Lá lành đùm lá rách** | Người có điều kiện giúp người gặp khó khăn |\n| 3 · Tin đồn trong ngõ | **Nước đổ đầu vịt** | Khuyên bảo nhiều mà người nghe chẳng tiếp thu |\n| 3 · Tin đồn trong ngõ | **Chín người mười ý** | Ai cũng có ý kiến riêng, khó thống nhất |\n| 3 · Tin đồn trong ngõ | **Một điều nhịn, chín điều lành** | Nhường nhịn thì tránh được nhiều chuyện rắc rối |\n| 4 · Quán phở và chuyện làm ăn | **Hữu xạ tự nhiên hương** | Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo |\n| 4 · Quán phở và chuyện làm ăn | **Tiền nào của nấy** | Giá cao thì hàng tốt, giá rẻ thì hàng kém |\n| 4 · Quán phở và chuyện làm ăn | **Một nghề cho chín còn hơn chín nghề** | Thành thạo một nghề tốt hơn làm nhiều nghề dở dang |\n| 4 · Quán phở và chuyện làm ăn | **Đứng núi này trông núi nọ** | Không bằng lòng với cái đang có, hay muốn cái khác |\n| 4 · Quán phở và chuyện làm ăn | **Tốt gỗ hơn tốt nước sơn** | Chất lượng bên trong quan trọng hơn vẻ ngoài |\n| 4 · Quán phở và chuyện làm ăn | **Bóc ngắn cắn dài** | Chi tiêu vượt khả năng, thu ít mà tiêu nhiều |\n| 5 · Tết Bắc, Tết Nam | **Nhập gia tùy tục** | Đến nơi nào thì theo phong tục nơi ấy |\n| 5 · Tết Bắc, Tết Nam | **Ở bầu thì tròn, ở ống thì dài** | Người ta thích nghi theo hoàn cảnh sống |\n| 5 · Tết Bắc, Tết Nam | **Đi một ngày đàng, học một sàng khôn** | Đi nhiều thì học được nhiều điều |\n| 5 · Tết Bắc, Tết Nam | **Trăm nghe không bằng một thấy** | Tận mắt thấy còn hơn nghe kể nhiều lần |\n| 5 · Tết Bắc, Tết Nam | **Ếch ngồi đáy giếng** | Hiểu biết hạn hẹp vì ít đi, ít thấy |\n| 5 · Tết Bắc, Tết Nam | **Gần mực thì đen, gần đèn thì rạng** | Môi trường quanh mình ảnh hưởng đến con người |",
+     "quiz": {
+      "title": "Ôn tập Book 1",
+      "passThresholdPct": 80,
+      "requireConfidence": true,
+      "questions": [
+       {
+        "key": "vr01-match",
+        "type": "matching",
+        "prompt": "Nối từng thành ngữ với nghĩa của nó.",
+        "pairs": [
+         {
+          "left": "Học một biết mười",
+          "right": "Học nhanh, hiểu rộng, từ một điều suy ra nhiều điều"
+         },
+         {
+          "left": "Tốt gỗ hơn tốt nước sơn",
+          "right": "Chất lượng bên trong quan trọng hơn vẻ ngoài"
+         },
+         {
+          "left": "Cha mẹ sinh con, trời sinh tính",
+          "right": "Tính nết mỗi người một khác, không phải cứ cha mẹ thế nào con thế ấy"
+         },
+         {
+          "left": "Đứng núi này trông núi nọ",
+          "right": "Không bằng lòng với cái đang có, hay muốn cái khác"
+         },
+         {
+          "left": "Gừng càng già càng cay",
+          "right": "Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo"
+         },
+         {
+          "left": "Ếch ngồi đáy giếng",
+          "right": "Hiểu biết hạn hẹp vì ít đi, ít thấy"
+         }
+        ],
+        "explanation": "Xem bảng tra nhanh ở cuối bài để đối chiếu."
+       },
+       {
+        "key": "vr01-b015",
+        "type": "mcq",
+        "prompt": "Trong câu: «Không ôn bài mà mong được điểm cao thì chỉ là há miệng chờ sung.», thành ngữ «Há miệng chờ sung» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Chờ may mắn rơi xuống chứ không tự cố gắng",
+          "isCorrect": true
+         },
+         {
+          "label": "Tận mắt thấy còn hơn nghe kể nhiều lần",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Nhường nhịn thì tránh được nhiều chuyện rắc rối",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Môi trường quanh mình ảnh hưởng đến con người",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         }
+        ],
+        "explanation": "«Há miệng chờ sung»: Chờ may mắn rơi xuống chứ không tự cố gắng. (To sit and wait for luck to fall into your lap instead of working for it.)"
+       },
+       {
+        "key": "vr01-b011",
+        "type": "mcq",
+        "prompt": "Trong câu: «Mỗi ngày để dành năm nghìn, nước chảy đá mòn, cuối năm cũng được một khoản kha khá.», thành ngữ «Nước chảy đá mòn» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Con giỏi hơn cha mẹ là điều may mắn cho gia đình",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn",
+          "isCorrect": true
+         },
+         {
+          "label": "Nhường nhịn thì tránh được nhiều chuyện rắc rối",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         }
+        ],
+        "explanation": "«Nước chảy đá mòn»: Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn. (Small things done steadily over time add up to a big effect.)"
+       },
+       {
+        "key": "vr01-b025",
+        "type": "mcq",
+        "prompt": "Trong câu: «Bà bán hàng mấy chục năm, nhìn là biết khách cần gì: đúng là gừng càng già càng cay.», thành ngữ «Gừng càng già càng cay» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Nói chuyện kín cũng có thể bị người khác nghe thấy",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Tận mắt thấy còn hơn nghe kể nhiều lần",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo",
+          "isCorrect": true
+         },
+         {
+          "label": "Sống nhàn rỗi, chẳng làm việc gì có ích",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         }
+        ],
+        "explanation": "«Gừng càng già càng cay»: Người lớn tuổi, nhiều kinh nghiệm thì càng vững vàng, sắc sảo. (The older the ginger, the sharper its bite: age and experience make a person sharper.)"
+       },
+       {
+        "key": "vr01-b023",
+        "type": "mcq",
+        "prompt": "Trong câu: «Ngày xưa bố thi trượt, giờ con đỗ vào trường chuyên: con hơn cha là nhà có phúc.», thành ngữ «Con hơn cha là nhà có phúc» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Khuyên bảo nhiều mà người nghe chẳng tiếp thu",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Nói chuyện kín cũng có thể bị người khác nghe thấy",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Ai cũng có ý kiến riêng, khó thống nhất",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Con giỏi hơn cha mẹ là điều may mắn cho gia đình",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "«Con hơn cha là nhà có phúc»: Con giỏi hơn cha mẹ là điều may mắn cho gia đình. (When a child surpasses a parent, it is a blessing for the whole family.)"
+       },
+       {
+        "key": "vr01-b035",
+        "type": "mcq",
+        "prompt": "Trong câu: «Chuyện nhỏ thôi, một điều nhịn, chín điều lành, đừng cãi nhau với hàng xóm vì cái chậu hoa.», thành ngữ «Một điều nhịn, chín điều lành» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Nhường nhịn thì tránh được nhiều chuyện rắc rối",
+          "isCorrect": true
+         },
+         {
+          "label": "Tận mắt thấy còn hơn nghe kể nhiều lần",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Môi trường quanh mình ảnh hưởng đến con người",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Kiên trì làm việc thì cuối cùng cũng thành công",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         }
+        ],
+        "explanation": "«Một điều nhịn, chín điều lành»: Nhường nhịn thì tránh được nhiều chuyện rắc rối. (Giving way once saves you from nine troubles.)"
+       },
+       {
+        "key": "vr01-b034",
+        "type": "mcq",
+        "prompt": "Trong câu: «Cả nhóm bàn nên đi chơi đâu: chín người mười ý, chẳng ai chịu ai.», thành ngữ «Chín người mười ý» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Biết ơn người, nơi đã cho mình cái mình có",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Ai cũng có ý kiến riêng, khó thống nhất",
+          "isCorrect": true
+         },
+         {
+          "label": "Đến nơi nào thì theo phong tục nơi ấy",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Gặp khó khăn thì người ta nghĩ ra cách hay",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         }
+        ],
+        "explanation": "«Chín người mười ý»: Ai cũng có ý kiến riêng, khó thống nhất. (So many people, so many opinions: everyone has their own view, so it is hard to agree.)"
+       },
+       {
+        "key": "vr01-b041",
+        "type": "mcq",
+        "prompt": "Trong câu: «Nước dùng ninh bằng xương tốt thì giá phải cao hơn một chút, tiền nào của nấy.», thành ngữ «Tiền nào của nấy» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Lớp trẻ nối tiếp lớp già",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Kiên trì làm việc thì cuối cùng cũng thành công",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Giá cao thì hàng tốt, giá rẻ thì hàng kém",
+          "isCorrect": true
+         },
+         {
+          "label": "Ai cũng có ý kiến riêng, khó thống nhất",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         }
+        ],
+        "explanation": "«Tiền nào của nấy»: Giá cao thì hàng tốt, giá rẻ thì hàng kém. (You get what you pay for.)"
+       },
+       {
+        "key": "vr01-b044",
+        "type": "mcq",
+        "prompt": "Trong câu: «Chiếc tủ cũ trông giản dị mà dùng mấy chục năm vẫn chắc: tốt gỗ hơn tốt nước sơn.», thành ngữ «Tốt gỗ hơn tốt nước sơn» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Tận mắt thấy còn hơn nghe kể nhiều lần",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Người có điều kiện giúp người gặp khó khăn",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Hàng xóm gần gũi có lúc giúp được nhiều hơn họ hàng ở xa",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Chất lượng bên trong quan trọng hơn vẻ ngoài",
+          "isCorrect": true
+         }
+        ],
+        "explanation": "«Tốt gỗ hơn tốt nước sơn»: Chất lượng bên trong quan trọng hơn vẻ ngoài. (Good wood beats a good coat of paint: substance matters more than looks.)"
+       },
+       {
+        "key": "vr01-b054",
+        "type": "mcq",
+        "prompt": "Trong câu: «Đừng ếch ngồi đáy giếng, ra ngoài xem người ta làm thế nào.», thành ngữ «Ếch ngồi đáy giếng» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Hiểu biết hạn hẹp vì ít đi, ít thấy",
+          "isCorrect": true
+         },
+         {
+          "label": "Việc nhỏ làm đều đặn lâu ngày sẽ có tác dụng lớn",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Người có điều kiện giúp người gặp khó khăn",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Sống nhàn rỗi, chẳng làm việc gì có ích",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         }
+        ],
+        "explanation": "«Ếch ngồi đáy giếng»: Hiểu biết hạn hẹp vì ít đi, ít thấy. (A frog at the bottom of a well: someone with a narrow view of the world.)"
+       },
+       {
+        "key": "vr01-b050",
+        "type": "mcq",
+        "prompt": "Trong câu: «Mới chuyển đến chung cư, chị ấy theo nếp của cả khu: nhập gia tùy tục mà.», thành ngữ «Nhập gia tùy tục» có nghĩa là gì?",
+        "options": [
+         {
+          "label": "Cái gì thật sự tốt thì tự nhiên người ta biết đến, không cần quảng cáo",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Đến nơi nào thì theo phong tục nơi ấy",
+          "isCorrect": true
+         },
+         {
+          "label": "Con giỏi hơn cha mẹ là điều may mắn cho gia đình",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         },
+         {
+          "label": "Lớp trẻ nối tiếp lớp già",
+          "isCorrect": false,
+          "misconception": "vi-meaning-mixup"
+         }
+        ],
+        "explanation": "«Nhập gia tùy tục»: Đến nơi nào thì theo phong tục nơi ấy. (When you visit a place, follow its customs: when in Rome, do as the Romans do.)"
+       },
+       {
+        "key": "vr01-g01",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nĂn không ngồi ____.",
+        "answers": [
+         "rồi",
+         "roi"
+        ],
+        "explanation": "Dạng đầy đủ: «Ăn không ngồi rồi»: Sống nhàn rỗi, chẳng làm việc gì có ích."
+       },
+       {
+        "key": "vr01-g02",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nCon hơn cha là nhà có ____.",
+        "answers": [
+         "phúc",
+         "phuc"
+        ],
+        "explanation": "Dạng đầy đủ: «Con hơn cha là nhà có phúc»: Con giỏi hơn cha mẹ là điều may mắn cho gia đình."
+       },
+       {
+        "key": "vr01-g03",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nChín người mười ____.",
+        "answers": [
+         "ý",
+         "y"
+        ],
+        "explanation": "Dạng đầy đủ: «Chín người mười ý»: Ai cũng có ý kiến riêng, khó thống nhất."
+       },
+       {
+        "key": "vr01-g04",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nMột nghề cho chín còn hơn chín ____.",
+        "answers": [
+         "nghề",
+         "nghe"
+        ],
+        "explanation": "Dạng đầy đủ: «Một nghề cho chín còn hơn chín nghề»: Thành thạo một nghề tốt hơn làm nhiều nghề dở dang."
+       },
+       {
+        "key": "vr01-g05",
+        "type": "fill_in",
+        "prompt": "Điền phần còn thiếu của thành ngữ (một từ):\nNhập gia tùy ____.",
+        "answers": [
+         "tục",
+         "tuc"
+        ],
+        "explanation": "Dạng đầy đủ: «Nhập gia tùy tục»: Đến nơi nào thì theo phong tục nơi ấy."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
