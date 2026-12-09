@@ -236,13 +236,25 @@ export function ArLiveDemo({ pageAlt, liveLabel }: { pageAlt: string; liveLabel:
     void v.play().catch(() => undefined);
   }, [seen]);
   return (
-    <div ref={ref} className={`id-ar relative mx-auto w-full max-w-md pb-6 ${seen ? "id-ar-run" : ""}`}>
-      {/* trang chữ kế bên khung phim: tranh mực mang dấu AR (thầy 08/12) */}
-      <div className="relative w-[78%] rotate-[-4deg]">
-        <Image src="/brand/idioms/page-easier-ar.jpg" alt={pageAlt} width={720} height={888} className="h-auto w-full rounded-sm shadow-2xl" />
-        <span className="id-ar-seal absolute left-[19%] top-[5%] h-[29%] w-[62%] rounded-md border-2 border-[#f1d584]" aria-hidden />
+    <div ref={ref} className={`id-ar relative mx-auto w-full max-w-lg pb-6 ${seen ? "id-ar-run" : ""}`}>
+      {/* Sách in mở trên bàn (thầy 09/12/2026: «phải thể hiện đó là sách in»): bìa cứng vải lục lộ viền, hai trang giấy có gáy hằn bóng,
+          mép giấy xếp lớp ở đáy; trang phải là trang tranh mực mang dấu AR, trang trái là trang đầu của cùng thành ngữ. */}
+      <div className="relative w-[86%] [transform:perspective(1400px)_rotateX(14deg)_rotate(-3deg)] [transform-origin:50%_100%]">
+        <div className="absolute -inset-x-[2.2%] -top-[2%] -bottom-[4.5%] rounded-[6px] bg-[#0f4d46] shadow-[0_34px_50px_-18px_rgba(0,0,0,.75)] ring-1 ring-black/30" aria-hidden />
+        {/* mép giấy xếp lớp: vài vạch mảnh dưới đáy hai trang */}
+        <div className="absolute inset-x-[0.6%] -bottom-[2.6%] h-[3%] rounded-b-[3px] bg-[repeating-linear-gradient(180deg,#f4ead2_0_1px,#d9c9a3_1px_2px)]" aria-hidden />
+        <div className="relative grid grid-cols-2 overflow-hidden rounded-[3px] bg-[#fbf5e6]">
+          <Image src="/brand/idioms/page-easier.jpg" alt="" width={720} height={888} className="h-auto w-full" />
+          <div className="relative">
+            <Image src="/brand/idioms/page-easier-ar.jpg" alt={pageAlt} width={720} height={888} className="h-auto w-full" />
+            <span className="id-ar-seal absolute left-[19%] top-[5%] h-[29%] w-[62%] rounded-md border-2 border-[#f1d584]" aria-hidden />
+          </div>
+          {/* gáy sách: bóng hằn giữa hai trang, giấy cong sáng dần ra mép ngoài */}
+          <span className="pointer-events-none absolute inset-y-0 left-1/2 w-[16%] -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgba(70,45,10,.08)_35%,rgba(50,30,5,.38)_50%,rgba(70,45,10,.08)_65%,transparent)]" aria-hidden />
+          <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.10),transparent_12%,transparent_88%,rgba(0,0,0,.10))]" aria-hidden />
+        </div>
       </div>
-      <div className="id-ar-phone absolute right-0 top-[18%] w-[48%] rounded-[1.9rem] bg-[#111] p-2 shadow-[0_30px_50px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15">
+      <div className="id-ar-phone absolute -right-[2%] top-[36%] w-[34%] rounded-[1.9rem] bg-[#111] p-2 shadow-[0_30px_50px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15">
         <div className="relative overflow-hidden rounded-[1.45rem] bg-black">
           <div className="relative aspect-[540/959] overflow-hidden">
             <Image src="/brand/idioms/ar-camera-easier.jpg" alt="" fill sizes="220px" className="object-cover brightness-90" />

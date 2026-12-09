@@ -146,8 +146,6 @@ export interface IdiomsCopy {
   /** Nhãn của khung chi tiết nhân vật (bấm vào chân dung). */
   familyUi: { open: string; /** «{n}» là số phim. */ traits: string; loves: string; says: string; inBook: string; films: string; close: string; prev: string; next: string };
   bookIntro: string;
-  stepsTitle: string;
-  steps: Array<{ t: string; d: string }>;
   /** Mục nhóm tác giả (thầy 08/12/2026); dữ liệu từng người ở idiomsAuthors.ts. */
   authorsTitle: string;
   authorsSub: string;
@@ -208,7 +206,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       quizRight: "Yes! It sounds easy, but it is hard to do.",
       quizWrong: "Not quite. Try another one.",
       reviewDays: "Missed a question? It comes back in your review list.",
-      arCap: "Hold your phone over a picture with the AR seal and it plays its film.",
+      arCap: "Hold your phone over a picture with the AR seal in the printed book and it plays its film.",
       arSteps: ["Scan the code at the front of the book", "Allow the camera", "Point at a picture with the AR seal"],
       arLive: "Playing",
     },
@@ -273,12 +271,6 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     ],
     familyUi: { open: "More about", traits: "Personality", loves: "Loves", says: "In the films", inBook: "In Book 1", films: "{n} films", close: "Close", prev: "Previous", next: "Next" },
     bookIntro: "Book 1: Everyday Favorites",
-    stepsTitle: "How it works",
-    steps: [
-      { t: "Read and scan", d: "Read the flip book online. In the printed book, hold your phone over a picture with the AR seal and it plays its film." },
-      { t: "Watch and say", d: "Play the film, listen to the audio, and repeat it. Then chat with Rosie." },
-      { t: "Check", d: "Take the quiz and write your own sentences. Review again after a few days." },
-    ],
     authorsTitle: "Who wrote the books",
     authorsSub: "Four university lecturers in Hanoi who teach, build learning tools, and study how people learn.",
     freeTitle: "Learn online for free",
@@ -336,7 +328,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       quizRight: "Đúng rồi! Nghe thì dễ, làm mới khó.",
       quizWrong: "Chưa đúng. Thử đáp án khác nhé.",
       reviewDays: "Làm sai câu nào, câu đó sẽ quay lại trong mục Ôn tập.",
-      arCap: "Đưa điện thoại lên tranh có dấu AR, tranh sẽ chiếu phim của nó.",
+      arCap: "Đưa điện thoại lên tranh có dấu AR trong sách in, tranh sẽ chiếu phim của nó.",
       arSteps: ["Quét mã ở đầu sách", "Cho phép dùng camera", "Hướng vào tranh có dấu AR"],
       arLive: "Đang chiếu",
     },
@@ -401,12 +393,6 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     ],
     familyUi: { open: "Xem thêm về", traits: "Tính cách", loves: "Thích", says: "Trong phim", inBook: "Trong Book 1", films: "{n} phim", close: "Đóng", prev: "Người trước", next: "Người sau" },
     bookIntro: "Book 1: Everyday Favorites",
-    stepsTitle: "Học như thế nào",
-    steps: [
-      { t: "Đọc và quét", d: "Đọc sách lật trực tuyến. Với sách giấy, giơ điện thoại lên tranh có dấu AR là tranh chạy thành phim." },
-      { t: "Xem và nói", d: "Xem phim, nghe audio và đọc theo. Rồi trò chuyện với Rosie." },
-      { t: "Kiểm tra", d: "Làm bài kiểm tra và tự viết câu. Ôn lại sau vài ngày." },
-    ],
     authorsTitle: "Nhóm tác giả",
     authorsSub: "Bốn giảng viên đại học ở Hà Nội, cùng dạy học, làm công cụ học tập và nghiên cứu cách người học tiếp thu.",
     freeTitle: "Học trực tuyến miễn phí",

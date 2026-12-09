@@ -17,7 +17,6 @@ describe("idiomsLanding", () => {
   });
   it("ba bước, sáu mục trong Book ở cả hai ngôn ngữ", () => {
     for (const l of ["en", "vi"] as const) {
-      expect(IDIOMS_COPY[l].steps).toHaveLength(3);
       expect(IDIOMS_COPY[l].inside).toHaveLength(6);
     }
   });
