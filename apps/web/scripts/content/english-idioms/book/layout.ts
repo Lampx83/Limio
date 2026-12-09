@@ -74,7 +74,8 @@ export function markIdiom(sentence: string, name: string): string {
 }
 
 /** Dấu AR: chữ «AR» trong bốn góc khung quét (thầy chọn 07/12/2026: nhìn là biết có AR, không phải đoán icon). Dùng ở góc tranh và trang giới thiệu AR. */
-export const AR_MARK = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><text x="12" y="15.6" text-anchor="middle" fill="currentColor" stroke="none" font-size="10" font-weight="700" letter-spacing="0.3">AR</text></svg>`;
+// thầy 09/12/2026: «Icon ar thiết kế đơn giản hơn, 1 màu, nhỏ hơn chút và gắn vào ảnh» — bốn góc ngắm và chữ AR, một màu (currentColor)
+export const AR_MARK = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><text x="12" y="15.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="10.5" font-weight="700">AR</text></svg>`;
 const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>`;
 const OPEN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-2.600V9.400L6.800 19 5 17.200 14.600 7.600H8z"/></svg>`;
 
@@ -357,6 +358,8 @@ export function guessPage(book: Book, qr: Qr): Page {
   };
 }
 
+/** Micro cho «Say it with Rosie» (luyện nói), một màu. */
+const MIC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>`;
 const SPEAKER = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>`;
 
 /** Thành ngữ có nhân vật 3D xem 360°: mã link ngắn (src/lib/bookLinks.ts) của trang riêng `/3d/<khoá>/<mã>`. */
@@ -366,6 +369,14 @@ const VIEW_360: Record<string, string> = { "couch potato": "ei3dp" };
 function view360(name: string, qr: Qr) {
   const code = VIEW_360[name];
   return code ? `<div class="film-qr view-360 online-ok">${qrBlock(qr, code, "See it in 3D", "Turn the character all the way round.", "")}</div>` : "";
+}
+
+/** Luyện nói ngay dưới ô viết (thầy 09/12/2026: «Speak with Rosie nên là tính năng luyện nói và phải nói được … ngay sau cái write,
+ *  một tính năng thôi, có icon, họ nói trên điện thoại hoặc máy tính»). Bản online: cả hàng là nút micro (reader.js nghe bằng
+ *  nhận dạng giọng nói của trình duyệt rồi Rosie nhận xét); bản in: chỉ cách mở. Cùng mã với ô viết để biết thành ngữ nào. */
+function speakRow(key: string) {
+  return `<div class="speak" data-speak="${key}"><span class="mic">${MIC}</span><p><b>Say it with Rosie</b>
+    <span class="for-print">Open this page in the online book, tap the microphone and say your sentence out loud.</span><span class="for-screen">Tap here, then say your sentence out loud. Rosie listens and helps.</span></p></div>`;
 }
 
 export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has): Page[] {
@@ -399,14 +410,15 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
       cls: "idiom-text",
       head,
       accent,
-      // thầy 08/12: trang chữ mở đầu bằng chính thành ngữ, ngay dưới là phát âm IPA
-      body: `<div class="say-name"><p class="name">${esc(idiom.name)}</p>${idiom.ipa ? `<p class="ipa" lang="en-fonipa">${esc(idiom.ipa)}</p>` : ""}</div>
+      // thầy 08/12: trang chữ mở đầu bằng chính thành ngữ; 09/12: «Ipa chỉ cần xuất hiện 1 lần ở trang đầu của idiom» — IPA chỉ ở khung vòm
+      body: `<div class="say-name"><p class="name">${esc(idiom.name)}</p></div>
         ${book.films && book.pictures ? `<figure class="ink-ar">${headpiece(`${book.pictures}${n + 1}.webp`)}${seal}</figure>` : headpiece(book.films && !book.pictures ? `ink-${n + 1}.webp` : spot(small))}
         ${book.audio ? `<span class="hear" data-audio="${codeOf(book)}${"abcdef"[n]}" role="img" aria-label="Hear “${esc(idiom.name)}”">${SPEAKER}<b>Hear it</b></span>` : ""}
         <p class="register">${esc(joined(idiom.register))}</p>
         <ul class="examples">${idiom.examples.map((e) => `<li>${bullet(motif)}${markIdiom(e, idiom.name)}</li>`).join("")}</ul>
         ${box(idiom.tip.label, idiom.tip.html)}
-        <div class="own"><p>Your own sentence with it</p><div data-write="${keyOf(book, `o${n + 1}`)}"></div></div>`,
+        <div class="own"><p>Your own sentence with it</p><div data-write="${keyOf(book, `o${n + 1}`)}"></div></div>
+        ${speakRow(keyOf(book, `o${n + 1}`))}`,
     },
   ];
   const { origin } = idiom;

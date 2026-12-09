@@ -24,6 +24,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readBook, readVolume } from "./content";
+import { artQr, type QrStyle } from "./qr-art";
 import { lessonSongId } from "./songs";
 import { readerData, readingPages, renderBook } from "./layout";
 import { renderVolume, volumeData, volumeReadingPages } from "./volume";
@@ -38,8 +39,14 @@ function arg(name: string, fallback?: string): string {
 const content = arg("content", join(__dirname, "source/en.json"));
 const out = arg("out");
 const source = JSON.parse(readFileSync(content, "utf8"));
+// mã QR vẽ kiểu sách (qr-art.ts): thầy 08/12/2026 chê mã vuông «ko nghệ thuật», 09/12 chọn kiểu số 3 «Rosie ở giữa» (seal).
+// --qr-style plain|dots|rounded|seal để thử kiểu khác; check.py giải mã thử mọi mã trong bản in trước khi đưa nhà in.
+const qrStyle = process.argv.includes("--qr-style") ? (arg("qr-style") as QrStyle) : "seal";
+const qrUrl = (code: string) => (code.startsWith("http") ? code : `https://limio.vn/q/${code}`);
 const qr = (code: string) =>
-  renderToStaticMarkup(createElement(QRCodeSVG, { value: code.startsWith("http") ? code : `https://limio.vn/q/${code}`, level: "M", marginSize: 2, fgColor: "#14332F", size: 100 }));
+  qrStyle === "plain"
+    ? renderToStaticMarkup(createElement(QRCodeSVG, { value: qrUrl(code), level: "M", marginSize: 2, fgColor: "#14332F", size: 100 }))
+    : artQr(qrUrl(code), qrStyle);
 
 mkdirSync(out, { recursive: true });
 cpSync(arg("assets"), join(out, "assets"), { recursive: true });

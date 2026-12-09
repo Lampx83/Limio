@@ -140,7 +140,7 @@ function Book3D({ n, children }: { n: number; children: ReactNode }) {
 
 /**
  * Bìa vải của Book chưa in: cùng bố cục bìa sách lật Book 1 (thầy 09/12/2026: «bìa sách làm liền mạch, QR code và box bên trên cho vào
- * 1 box thôi»): một khung giấy kem viền vàng trên nền vải, trong khung có tranh, tên bộ sách, tên Book, tác giả; ô mã QR ở chân khung
+ * 1 box thôi»): một khung giấy kem viền vàng trên nền vải, trong khung có tranh, tên bộ sách, tên Book (bìa không ghi tác giả); ô mã QR ở chân khung
  * tạm là nhãn «Coming soon» cho đến khi Book in xong. Book đã có tranh bìa riêng (IDIOMS_COVER_ART) thì hiện tranh, chưa có thì hiện
  * số Book trong vòng hoa văn. Cỡ chữ theo bề rộng bìa (đơn vị cqw) để bìa nhỏ trên điện thoại vẫn đúng tỉ lệ.
  */
@@ -171,7 +171,6 @@ function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
           <i className="block h-px w-[9cqw] bg-[#b0853a]" />
         </span>
         <span className="relative px-[4cqw] italic leading-tight" style={{ fontFamily: SERIF, color: t.sb, fontSize: "4cqw" }}>Book {n}: {name}</span>
-        <span className="relative mt-[1.6cqw] tracking-[0.08em]" style={{ fontFamily: SERIF, color: t.ti, fontSize: "3.3cqw" }}>Pham Xuan Lam</span>
         <span className="relative mt-auto mb-[4.5cqw] w-[80%] border-t border-[#c9a45a]/70 pt-[3cqw]">
           <span className="inline-block rounded-full border border-[#b0853a] px-[3.2cqw] py-[0.8cqw] font-semibold" style={{ color: t.ti, fontSize: "3.4cqw" }}>{soon}</span>
         </span>

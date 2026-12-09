@@ -398,6 +398,10 @@
       const ask = rosie(sides[side], spot.key, area, spot);
       if (ask) sides[side].append(ask);
     }
+    for (const spot of BOOK.pages[n - 1].speak ?? []) {
+      const mic = speakButton(sides[side], spot.key, spot, null);
+      if (mic) sides[side].append(mic);
+    }
     for (const spot of BOOK.pages[n - 1].live ?? []) sides[side].append(liveFace(spot));
     for (const spot of BOOK.pages[n - 1].drift ?? []) sides[side].append(drift(n, spot));
     if (gradableOn(n).length) {
@@ -534,6 +538,84 @@
     field.addEventListener("focus", wait);
     field.addEventListener("input", () => { clearTimeout(timer); host.querySelector(`.rosie-note[data-key="${key}"]`)?.classList.add("stale"); });
     field.addEventListener("blur", () => clearTimeout(timer));
+    return button;
+  }
+
+  /* ───── «Say it with Rosie»: luyện nói ngay dưới ô viết (thầy 09/12/2026: «phải nói được», nói trên điện thoại hoặc máy tính) ─────
+     Trình duyệt nghe và chép lời (Web Speech API: Chrome, Edge, Safari), rồi Rosie đọc câu vừa nói qua đúng đường «Câu của tôi». */
+  const Listener = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let listening = null;
+  const MIC_ERRORS = {
+    "not-allowed": "Let limio.vn use your microphone (the browser asks once), then tap again.",
+    "service-not-allowed": "Let limio.vn use your microphone (the browser asks once), then tap again.",
+    "audio-capture": "I can’t find a microphone. Plug one in or use your phone.",
+    network: "I couldn’t hear you through the connection. Try again in a moment.",
+  };
+  function rosieListen(host, anchor, idiom, button) {
+    if (listening) return listening.stop();
+    if (!ROSIE_BOOK) return rosieNote(host, anchor, [say("Open this book on limio.vn and I’ll listen to you.")]);
+    if (!Listener) return rosieNote(host, anchor, [say("This browser can’t listen yet. Try Chrome, Edge or Safari, on your phone or computer.")]);
+    const rec = new Listener();
+    rec.lang = "en-US";
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    let heard = "", failed = "";
+    const live = say("…", "hand heard");
+    rosieNote(host, anchor, [say(`I’m listening. Say a sentence with “${idiom.name}”, then stop.`), live]);
+    rec.onresult = (event) => {
+      heard = [...event.results].map((r) => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
+      live.textContent = heard || "…";
+    };
+    rec.onerror = (event) => { failed = event.error; };
+    rec.onend = () => {
+      listening = null;
+      button.classList.remove("live");
+      if (MIC_ERRORS[failed]) return rosieNote(host, anchor, [say(MIC_ERRORS[failed])]);
+      if (!heard) return rosieNote(host, anchor, [say("I didn’t catch anything. Tap the microphone and try again, a little louder.")]);
+      rosieHeard(host, anchor, idiom, heard);
+    };
+    try {
+      rec.start();
+      listening = rec;
+      button.classList.add("live");
+    } catch {
+      rosieNote(host, anchor, [say("I couldn’t start listening. Tap again in a moment.")]);
+    }
+  }
+  async function rosieHeard(host, anchor, idiom, heard) {
+    const parts = [say("I heard you say:"), say(heard, "hand")];
+    if (wordsIn(heard) < 3) return rosieNote(host, anchor, [...parts, say(`Try a whole sentence, at least three words, with “${idiom.name}”.`)]);
+    rosieNote(host, anchor, [...parts, say("Thinking…", "hand")]);
+    try {
+      const res = await fetch(`/api/books/${ROSIE_BOOK}/own-sentence`, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ term: idiom.name, sentence: heard.slice(0, 400) }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.own) return rosieNote(host, anchor, [...parts, say(ROSIE_ERRORS[res.status] ?? "I couldn’t think about it just now. Try again in a moment.")]);
+      const own = body.own;
+      if (own.changed && own.corrected && own.corrected.toLowerCase() !== heard.toLowerCase()) parts.push(say("Try saying it like this:"), say(own.corrected, "hand"));
+      if (own.note) parts.push(say(own.note));
+      if (!own.usesTerm) parts.push(say(`I didn’t hear “${idiom.name}”. Say it again and put the idiom in. ${rosieMeaning(idiom)}`));
+      else if (!own.changed && !own.note) parts.push(say(`Well said: “${idiom.name}” is used just right.`));
+      parts.push(say("Tap the microphone to say it again.", "again"));
+      rosieNote(host, anchor, parts);
+    } catch {
+      rosieNote(host, anchor, [...parts, say("I couldn’t reach limio.vn. Check the connection and try again.")]);
+    }
+  }
+  /** Nút micro: trang lật đặt đè lên hàng «Say it with Rosie» đã in trên ảnh trang; chế độ chữ lớn biến chính hàng đó thành nút. */
+  function speakButton(host, key, spot, node) {
+    const idiom = ownIdiom(key);
+    if (!idiom) return null;
+    const title = `Say a sentence with “${idiom.name}” out loud; Rosie listens`;
+    const button = node ?? el("button", { className: "hot tile speak-hot", type: "button" });
+    button.title = title;
+    button.setAttribute("aria-label", title);
+    if (node) { node.setAttribute("role", "button"); node.tabIndex = 0; node.classList.add("speak-hot"); }
+    if (spot) Object.assign(button.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
+    const anchor = { key: `${key}:speak`, spot, after: button };
+    const go = (event) => { event.stopPropagation(); if (!dragged) rosieListen(host, anchor, idiom, button); };
+    for (const type of ["pointerdown", "wheel"]) button.addEventListener(type, (event) => event.stopPropagation());
+    button.addEventListener("click", go);
+    if (node) node.addEventListener("keydown", (event) => (event.key === "Enter" || event.key === " ") && (event.preventDefault(), go(event)));
     return button;
   }
 
@@ -932,6 +1014,7 @@
       const ask = rosie(article, key, node, null);
       if (ask) slot.append(ask);
     }
+    for (const node of article.querySelectorAll("[data-speak]")) speakButton(article, node.dataset.speak, null, node);
     for (const item of article.querySelectorAll(".contents li")) {
       const target = Number(item.querySelector("b")?.textContent);
       const link = el("button", {});
@@ -1240,7 +1323,8 @@
  */
 function feedbackHub(pageNow) {
   const button = document.getElementById("feedback");
-  if (!button || !window.fetch) return;
+  // mở thử dạng tệp (try_volume.py, file://) thì không có máy chủ để xin token: bỏ qua, không để lỗi lọt vào bảng kiểm
+  if (!button || !window.fetch || !/^https?:$/.test(location.protocol)) return;
   const slug = (/^\/read\/([^/]+)\//.exec(location.pathname) || [])[1] || "book";
   fetch("/api/feedback-token", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : null))

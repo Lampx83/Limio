@@ -96,10 +96,12 @@ function imprintPage(volume: Volume): Page {
  * (chỉ dòng «Made with the help of AI tools» ở trang bản quyền được nhắc).
  */
 function authorsPages(volume: Volume): Page[] {
+  // thầy 09/12/2026: «bỏ cái trình độ đi … ko ghi phd msc hay học ở đâu, tạm bỏ đi» — không in học vị (Dr.) và nơi học (degree);
+  // dữ liệu vẫn giữ ở idiomsAuthors.ts để bật lại khi cần.
   const card = ({ en: a, photo }: IdiomsAuthor) => `<article class="author">
       ${photo ? `<div class="monogram portrait" aria-hidden="true"><img src="assets/author-${photo}.jpg" alt=""></div>` : `<div class="monogram" aria-hidden="true">${authorInitials(a.name)}</div>`}
-      <div><h3>${a.title ? `${a.title} ` : ""}${esc(a.name)}</h3>${a.role ? `<p class="role">${esc(a.role)}</p>` : ""}
-        <p class="unit">${esc(a.unit)}</p>${a.degree ? `<p class="degree">${esc(a.degree)}</p>` : ""}</div>
+      <div><h3>${esc(a.name)}</h3>${a.role ? `<p class="role">${esc(a.role)}</p>` : ""}
+        <p class="unit">${esc(a.unit)}</p></div>
     </article>`;
   const en = IDIOMS_AUTHORS;
   return [
@@ -115,15 +117,36 @@ function authorsPages(volume: Volume): Page[] {
   ];
 }
 
-/** «Learning technology in this book»: những công nghệ sách đang dùng, mỗi thứ một dòng; người học dùng cái nào giúp được mình. */
+/** Hình nét nhỏ cho trang công nghệ (thầy 09/12/2026: «nên có vài hình nhỏ minh hoạ công nghệ đó, hình đơn giản thôi»): vẽ tay bằng SVG
+ *  cùng nét mực với khung trang, không qua máy tạo ảnh; viewBox 48×48, nét = currentColor, chấm vàng = class "f". */
+const TECH_ICONS = {
+  qr: `<rect x="14" y="5" width="20" height="38" rx="3.5"/><path d="M21 9h6"/><rect x="17.5" y="14" width="13" height="13" rx="0.6"/>
+    <rect class="f" x="19.3" y="15.8" width="3.4" height="3.4"/><rect class="f" x="25.3" y="15.8" width="3.4" height="3.4"/><rect class="f" x="19.3" y="21.8" width="3.4" height="3.4"/>
+    <path d="M25.5 22.3h1.6v1.6M28.6 24.8v.1M25.5 25.4h.1"/><path d="M20 33.5h8M20 37h5"/>`,
+  ar: `<rect x="5" y="23" width="26" height="19" rx="0.8"/><path d="M7.5 39l7-8 5 5 3.5-3.5 5.5 6.5"/><circle class="f" cx="25" cy="28.4" r="1.8"/>
+    <rect x="21" y="5" width="15" height="25" rx="2.8" transform="rotate(14 28.5 17.5)"/><path class="f" d="M26.4 13.6l5.6 3.3-5.6 3.3z" transform="rotate(14 28.5 17.5)"/>
+    <path d="M40 10c2 1.6 3 3.6 3 6M38.6 13.4c1 .8 1.5 1.8 1.5 3" />`,
+  write: `<path d="M8 9h21l6 6v24H8z"/><path d="M29 9v6h6"/><path d="M13 20h15M13 25h15M13 30h9"/>
+    <path d="M27 36l3.6 3.6L42 26"/><path d="M38.5 5.5l4 4-12 12-5.2 1.2 1.2-5.2z"/><path class="f" d="M25.3 22.7l1.2-5.2 4 4z"/>`,
+  speak: `<rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 21a13 13 0 0 0 26 0M24 34v8M18 42h12"/><circle class="f" cx="24" cy="12" r="1.6"/><circle class="f" cx="24" cy="18" r="1.6"/>`,
+  review: `<rect x="5" y="9" width="38" height="33" rx="2.5"/><path d="M5 17h38M14 5v8M34 5v8"/>
+    <circle class="f" cx="12" cy="24" r="2"/><circle class="f" cx="24" cy="24" r="2"/><circle cx="36" cy="24" r="2"/>
+    <circle class="f" cx="18" cy="33" r="2"/><circle cx="30" cy="33" r="2"/><path d="M14 24h8M26 24h8M20 33h8" stroke-dasharray="1.2 2"/>`,
+  song: `<path d="M17 36V11l22-5v25"/><path d="M17 17l22-5"/><ellipse class="f" cx="12.5" cy="36.5" rx="5" ry="3.8" transform="rotate(-18 12.5 36.5)"/>
+    <ellipse class="f" cx="34.5" cy="31.5" rx="5" ry="3.8" transform="rotate(-18 34.5 31.5)"/><path d="M6 13c2-2 4-2 6 0M3 19c3-3.4 7-3.4 10 0"/>`,
+} as const;
+const techIcon = (k: keyof typeof TECH_ICONS) => `<svg class="tech-icon" viewBox="0 0 48 48" aria-hidden="true">${TECH_ICONS[k]}</svg>`;
+
+/** «Learning technology in this book»: những công nghệ sách đang dùng, mỗi thứ một ô có hình nét nhỏ; người học dùng cái nào giúp được mình. */
 function edtechPage(volume: Volume): Page {
-  const tools: [string, string][] = [
-    ["Square codes", "Scan a code on any page and the matching film, audio or exercise opens on limio.vn."],
-    ...(volume.lessons.some((l) => l.ar) ? ([["Pictures that come alive", "Hold your phone over a picture with the AR seal and it plays its film."]] as [string, string][]) : []),
-    ["Rosie reads your sentence", "In the online book, write your own sentence with an idiom. Rosie fixes only what needs fixing and adds one tip on using the idiom."],
-    ["Speak with Rosie", "Each lesson ends with a short talk out loud, using all six idioms."],
-    ["Review at the right time", `Come back to each lesson 1, 3, 7, 14 and 30 days later. The plan on page ${pageOf("Your review plan")} and the review cards online keep track.`],
-    ...(songOf(volume) ? ([["Sing along", "A song puts the idioms to music. Listen for them, then sing with Rosie."]] as [string, string][]) : []),
+  type Tool = [keyof typeof TECH_ICONS, string, string];
+  const tools: Tool[] = [
+    ["qr", "Square codes", "Scan a code on any page and the matching film, audio or exercise opens on limio.vn."],
+    ...(volume.lessons.some((l) => l.ar) ? ([["ar", "Pictures that come alive", "Hold your phone over a picture with the AR seal and it plays its film."]] as Tool[]) : []),
+    ["write", "Rosie reads your sentence", "In the online book, write your own sentence with an idiom. Rosie fixes only what needs fixing and adds one tip."],
+    ["speak", "Say it with Rosie", "Under each idiom, tap the microphone in the online book and say your sentence out loud. Rosie listens and helps."],
+    ["review", "Review at the right time", `Come back to each lesson 1, 3, 7, 14 and 30 days later. The plan on page ${pageOf("Your review plan")} keeps track.`],
+    ...(songOf(volume) ? ([["song", "Sing along", "A song puts the idioms to music. Listen for them, then sing with Rosie."]] as Tool[]) : []),
   ];
   return {
     cls: "edtech-page",
@@ -131,8 +154,7 @@ function edtechPage(volume: Volume): Page {
     title: "Learning technology in this book",
     body: `<h2>Learning technology in this book</h2>${fleuron("sprig")}
       <p class="lede">Paper and screen work together. Use what helps you; nothing here is required.</p>
-      <dl class="edtech">${tools.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>
-      ${headpiece("art-openbook.webp", "low")}`,
+      <dl class="edtech${tools.length % 2 ? " odd" : ""}">${tools.map(([k, t, d]) => `<div>${techIcon(k)}<dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>`,
   };
 }
 

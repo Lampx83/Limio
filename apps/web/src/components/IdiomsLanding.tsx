@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Palette, Play, Printer, ScanLine } from "lucide-react";
+import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquare, Mic, Palette, Printer, ScanLine, Sparkles, CalendarClock } from "lucide-react";
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
 import { ArLiveDemo, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
 import IdiomsFamily from "@/components/IdiomsFamily";
@@ -21,8 +21,6 @@ const ARCH = "rounded-t-[999px] rounded-b-2xl";
 /** Mọi demo trong mục «Trong một Book có gì» cùng dùng một thành ngữ để người xem thấy sáu cách gặp nó. Câu nghe là câu mở đầu phim 602a. */
 const DEMO_IDIOM = "easier said than done";
 const DEMO_LINE = "Farmer Joe, lifting that pumpkin is easier said than done!";
-/** Câu của thẻ «Check» (How it works): lấy từ cảnh bếp, đúng cảnh trên thẻ «Watch and say» kế bên (thầy 09/12: bớt lặp cảnh bí ngô). */
-const QUIZ_LINE = "No biscuits all week? That’s easier said than done, Leo!";
 const QUIZ_OPTIONS = ["a piece of cake", "easier said than done", "sleep on it"];
 
 /** Phim của Book 1 ở dải dưới phim mẫu (ảnh film-more-1…4.webp lấy từ ảnh chờ của sách lật: bai602b, bai603d, bai603c, bai604f). */
@@ -135,25 +133,6 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         </dl>
       </div>
 
-      {/* ── Nếm thử: sáu bức tranh trong khung vòm ──────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
-        <Title>{c.tasteTitle}</Title>
-        <p className="mt-4 max-w-2xl text-lg text-slate-600">{c.tasteSub}</p>
-        <Reveal as="ul" className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-4">
-          {c.taste.map((it, i) => (
-            <li key={it.img} className={i % 2 ? "lg:translate-y-8" : ""}>
-              <div className="id-r group">
-              <div className={`${ARCH} id-zoom id-lift overflow-hidden bg-[#fbf3dc] shadow-lg shadow-[#b0853a]/20 ring-1 ring-[#b0853a]/40 ring-offset-4 ring-offset-[#fbf6ea]`}>
-                <Image src={`/brand/idioms/taste-${it.img}.webp`} alt={it.idiom} width={800} height={446} className="aspect-[3/4] h-auto w-full object-cover" />
-              </div>
-              <p className="mt-5 text-center text-lg font-semibold leading-snug text-slate-900" style={{ fontFamily: SERIF }}>{it.idiom}</p>
-              <p className="mt-1 text-center text-sm leading-snug text-slate-500">{it.mean}</p>
-              </div>
-            </li>
-          ))}
-        </Reveal>
-      </section>
-
       {/* ── Nhà Rosie ───────────────────────────────────────────────────────── */}
       <section className="bg-[#f1e4bf]" style={{ backgroundImage: "radial-gradient(circle at 12% 0%, #f8eecf 0%, transparent 45%)" }}>
         <div className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-24">
@@ -205,12 +184,29 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
 
           {/* 3. Audio */}
           <DemoCard i={2} it={c.inside[2]} className="lg:col-span-2">
+            {/* thầy 09/12/2026: «block nào cũng cần có chút icon, hình ảnh» — khung phim có Rosie nói câu này, nằm ngay trên máy nghe */}
+            <div className="relative -mb-6 overflow-hidden rounded-2xl ring-1 ring-[#d9c58f]">
+              <Image src="/brand/idioms/film-easier-2.webp" alt="" width={640} height={360} className="aspect-[16/8] h-auto w-full object-cover" />
+              <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 py-1 pl-1 pr-2.5 text-xs font-semibold text-slate-800 shadow">
+                <Image src="/brand/idioms/family-rosie.jpg" alt="" width={64} height={80} className="h-6 w-6 rounded-full object-cover object-top" />
+                Rosie
+              </span>
+            </div>
             <AudioDemo src="/brand/idioms/say-easier.m4a" line={DEMO_LINE} idiom={DEMO_IDIOM} listen={c.demo.listen} sayIt={c.demo.sayIt} />
           </DemoCard>
 
           {/* 4. Chat với Rosie */}
           <DemoCard i={3} it={c.inside[3]} className="lg:col-span-2">
-            <div className="space-y-2.5 rounded-2xl bg-[#f6eedb] p-4 ring-1 ring-[#e6d6ad]">
+            <div className="overflow-hidden rounded-2xl bg-[#f6eedb] ring-1 ring-[#e6d6ad]">
+            <div className="flex items-center gap-2.5 border-b border-[#e6d6ad] bg-white/70 px-4 py-2.5">
+              <span className="relative">
+                <Image src="/brand/idioms/family-rosie.jpg" alt="" width={64} height={80} className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-white" />
+                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden />
+              </span>
+              <span className="text-sm font-semibold text-slate-800" style={{ fontFamily: SERIF }}>Rosie</span>
+              <Sparkles className="ml-auto h-4 w-4 text-[#c79a3c]" aria-hidden />
+            </div>
+            <div className="space-y-2.5 p-4">
               {c.demo.chat.map((m, k) =>
                 m.me ? (
                   <p key={k} className="ml-8 rounded-2xl rounded-br-sm bg-[#0f5e57] px-3.5 py-2 text-[0.9rem] leading-snug text-white">{m.text}</p>
@@ -222,14 +218,25 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                 ),
               )}
             </div>
+            <div className="mx-3 mb-3 flex items-center gap-2 rounded-full bg-white px-3 py-1.5 ring-1 ring-[#e6d6ad]" aria-hidden>
+              <span className="flex-1 truncate text-sm text-slate-400">{DEMO_IDIOM}…</span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0f5e57] text-white"><Mic className="h-3.5 w-3.5" /></span>
+            </div>
+            </div>
             <p className="mt-3 text-sm italic text-slate-500">{c.demo.chatNote}</p>
           </DemoCard>
 
           {/* 5. Quiz và lịch ôn */}
           <DemoCard i={4} it={c.inside[4]} className="lg:col-span-2">
+            <div className="mb-3 overflow-hidden rounded-xl ring-1 ring-[#d9c58f]">
+              <Image src="/brand/idioms/film-easier-poster-kitchen.jpg" alt="" width={640} height={360} className="aspect-[16/7] h-auto w-full object-cover" />
+            </div>
             <QuizDemo q={c.demo.quizQ} options={QUIZ_OPTIONS} answer={1} right={c.demo.quizRight} wrong={c.demo.quizWrong} />
             {/* Không hứa lịch ôn cố định: mục Ôn tập giãn khoảng theo từng câu (scheduleReview), không theo ngày 1-3-7-14-30. */}
-            <p className="mt-3 text-sm text-slate-500">{c.demo.reviewDays}</p>
+            <p className="mt-1 flex items-start gap-2.5 rounded-xl bg-[#f6eedb] px-3 py-2.5 text-sm text-slate-600 ring-1 ring-[#e6d6ad]">
+              <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-[#0f5e57]" aria-hidden />
+              {c.demo.reviewDays}
+            </p>
           </DemoCard>
 
           {/* 6. AR: điện thoại đặt lên trang in đang chiếu phim */}
@@ -267,28 +274,26 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         </div>
       </section>
 
-      {/* ── Học như thế nào: mỗi bước một hình thật của khoá (thầy chê bản số to giữa trang trên điện thoại, 08/12) ── */}
+      {/* ── Nếm thử: sáu bức tranh trong khung vòm (thầy 09/12/2026: đưa xuống sau mục Collection) ── */}
       <section className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
-        <Title>{c.stepsTitle}</Title>
-        <Reveal as="ol" step={120} className="relative mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
-          {c.steps.map((s, i) => (
-            <li key={s.t} className="id-r group relative">
-              <div className="id-lift relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f1e4bf] shadow-[0_18px_40px_-22px_rgba(80,50,10,.55)] ring-1 ring-[#e3d3a6]">
-                <StepVisual i={i} />
+        <Title>{c.tasteTitle}</Title>
+        <p className="mt-4 max-w-2xl text-lg text-slate-600">{c.tasteSub}</p>
+        <Reveal as="ul" className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-4">
+          {c.taste.map((it, i) => (
+            <li key={it.img} className={i % 2 ? "lg:translate-y-8" : ""}>
+              <div className="id-r group">
+              <div className={`${ARCH} id-zoom id-lift overflow-hidden bg-[#fbf3dc] shadow-lg shadow-[#b0853a]/20 ring-1 ring-[#b0853a]/40 ring-offset-4 ring-offset-[#fbf6ea]`}>
+                <Image src={`/brand/idioms/taste-${it.img}.webp`} alt={it.idiom} width={800} height={446} className="aspect-[3/4] h-auto w-full object-cover" />
               </div>
-              <div className="mt-5 flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0f5e57] text-xl font-bold text-[#f1d584] shadow-md shadow-[#0f5e57]/25" style={{ fontFamily: SERIF }}>
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="text-2xl font-semibold leading-tight text-slate-900" style={{ fontFamily: SERIF }}>{s.t}</h3>
-                  <p className="mt-1.5 leading-relaxed text-slate-600">{s.d}</p>
-                </div>
+              <p className="mt-5 text-center text-lg font-semibold leading-snug text-slate-900" style={{ fontFamily: SERIF }}>{it.idiom}</p>
+              <p className="mt-1 text-center text-sm leading-snug text-slate-500">{it.mean}</p>
               </div>
             </li>
           ))}
         </Reveal>
       </section>
+
+      {/* Mục «How it works» đã bỏ (thầy 09/12/2026: «bị trùng với nội dung bên trên rồi, bỏ đi»); mục «Trong một Book có gì» đã nói đủ các bước. */}
 
       {/* Mục «Who wrote the books» đã bỏ khỏi landing (thầy 08/12/2026: «cái này ko cần đưa vào landing page đâu»); dữ liệu tác giả vẫn ở lib/idiomsAuthors.ts. */}
 
@@ -322,14 +327,11 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
                 </div>
               ))}
             </dl>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <Link href={start} prefetch={false} className="id-cta inline-flex items-center gap-2 rounded-full bg-[#dcb461] px-8 py-4 text-sm font-bold text-[#2f2108] shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-white">
+            {/* Một nút thôi, bấm là đọc Book 1 (thầy 09/12/2026: «để 1 nút thôi, khi bấm vào thì là đọc book 1») */}
+            <div className="mt-9 flex justify-center lg:justify-start">
+              <Link href={read} prefetch={false} className="id-cta inline-flex items-center gap-2 rounded-full bg-[#dcb461] px-8 py-4 text-sm font-bold text-[#2f2108] shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-white">
                 {c.start}
                 <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link href={read} prefetch={false} className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-white/10">
-                <BookOpen className="h-4 w-4" aria-hidden />
-                {c.readBook}
               </Link>
             </div>
           </div>
@@ -366,69 +368,6 @@ function Flag({ lang, dim }: { lang: "en" | "vi"; dim?: boolean }) {
         </g>
       )}
     </svg>
-  );
-}
-
-/** Hình của từng bước «How it works»: trang sách thật, khung phim thật có nút phát, và một câu quiz đã chọn đúng. */
-function StepVisual({ i }: { i: number }) {
-  // Bước 1 quảng bá AR (thầy 09/12: trang sách ở đây trùng ảnh phim bước 2, «thay bằng quảng cáo thực tại ảo tăng cường»):
-  // trang có tranh mực + dấu AR, điện thoại giơ lên thì tranh thành phim.
-  if (i === 0)
-    return (
-      <div className="absolute inset-0" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 20% 15%, #fbf3dc 0%, transparent 60%)" }}>
-        <div className="absolute left-[5%] top-[7%] w-[60%] -rotate-3 transition-transform duration-700 group-hover:-rotate-1">
-          <Image src="/brand/idioms/page-easier-ar.jpg" alt="" width={720} height={888} sizes="(min-width: 768px) 20vw, 60vw" className="h-auto w-full rounded-sm shadow-xl" />
-          <span className="id-scan absolute left-[19%] top-[5%] h-[29%] w-[62%] rounded-md border-2 border-[#dcb461]" />
-        </div>
-        <ArPhone className="absolute right-[7%] top-[7%] w-[33%] rotate-[6deg] transition-transform duration-700 group-hover:rotate-[3deg] group-hover:-translate-y-1" small />
-      </div>
-    );
-  if (i === 1)
-    return (
-      <>
-        <Image src="/brand/idioms/film-easier-poster-kitchen.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-        <span className="absolute inset-0 bg-black/10" aria-hidden />
-        <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#0f5e57] shadow-xl" aria-hidden>
-          <Play className="ml-0.5 h-6 w-6" />
-        </span>
-      </>
-    );
-  return (
-    <div className="absolute inset-0 flex flex-col justify-center gap-2 bg-[#fbf6ea] p-5" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 90% 0%, #f1e4bf 0%, transparent 55%)" }}>
-      <p className="text-sm leading-snug text-slate-700" style={{ fontFamily: SERIF }}>
-        {QUIZ_LINE.split(DEMO_IDIOM)[0]}
-        <span className="rounded bg-[#f1e4bf] px-1.5 italic text-[#7a5a1e]">______</span>
-        {QUIZ_LINE.split(DEMO_IDIOM)[1]}
-      </p>
-      {QUIZ_OPTIONS.map((o) => {
-        const ok = o === DEMO_IDIOM;
-        return (
-          <span key={o} className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-sm italic ring-1 ${ok ? "bg-emerald-50 text-emerald-900 ring-emerald-400" : "bg-white text-slate-500 ring-[#e8dcb8]"}`}>
-            {o}
-            {ok && <span className="not-italic text-emerald-600">✓</span>}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
-/** Điện thoại đang quét trang sách có tranh mực: màn hình là camera nhìn trang (cắt từ trang thật), phim chạy đè đúng chỗ tranh. */
-function ArPhone({ className = "", small = false }: { className?: string; small?: boolean }) {
-  return (
-    <div className={`rounded-[1.9rem] bg-[#111] shadow-[0_30px_50px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15 ${small ? "rounded-[1.1rem] p-1" : "p-2"} ${className}`}>
-      <div className={`relative overflow-hidden bg-black ${small ? "rounded-[0.85rem]" : "rounded-[1.45rem]"}`}>
-        <div className="relative aspect-[540/959] overflow-hidden">
-          <Image src="/brand/idioms/ar-camera-easier.jpg" alt="" fill sizes="220px" className="object-cover brightness-90" />
-          <Image src="/brand/idioms/film-easier-ar.webp" alt="" width={480} height={270} className="absolute left-[9.1%] top-[7.3%] h-auto w-[84%] rounded-[2px] shadow-lg ring-1 ring-white/60" />
-          <span className="id-scan absolute left-[6.5%] top-[5.6%] h-[30%] w-[89%] rounded-md border-2 border-[#f1d584]" aria-hidden />
-        </div>
-        {!small && <span className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/25" aria-hidden />}
-        <span className={`absolute left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-black/60 font-semibold text-white ${small ? "bottom-2 px-2 py-0.5 text-[0.55rem]" : "bottom-4 px-3 py-1 text-[0.65rem]"}`}>
-          <Play className={small ? "h-2.5 w-2.5 fill-current" : "h-3 w-3 fill-current"} aria-hidden /> AR
-        </span>
-      </div>
-    </div>
   );
 }
 

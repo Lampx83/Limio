@@ -41,6 +41,7 @@ PROBE = """(fonts) => {
         const lines = Math.max(1, Math.floor(r.h / pitch + 0.05));
         return { key: el.dataset.write, lines, ...r, h: lines * pitch };
       }),
+      speak: [...page.querySelectorAll('[data-speak]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ key: el.dataset.speak, ...rect(el) })),
       live: [...page.querySelectorAll('[data-live]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ id: el.dataset.live, ...rect(el) })),
       drift: [...page.querySelectorAll('[data-drift]')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
       codes: [...page.querySelectorAll('.qr-code')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
@@ -106,6 +107,8 @@ def main(folder, pdf=False):
         live = [{"id": l["id"], **fractions(l)} for l in s["live"] if (base / "assets" / f"live-{l['id']}.mp4").exists()]
         if live:
             page["live"] = live
+        if s.get("speak"):                                           # luyện nói «Say it with Rosie»: cả hàng là nút micro (reader.js)
+            page["speak"] = [{"key": k["key"], **fractions(k)} for k in s["speak"]]
         if s["drift"]:                                               # tranh mở đầu Lesson: rê chuột thì tranh trôi chậm (reader.js)
             page["drift"] = [fractions(d) for d in s["drift"]]
     if not pdf:
