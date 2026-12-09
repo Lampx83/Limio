@@ -19,7 +19,7 @@ from worker import OUT, md5 as source_md5, path_of
 TEMPLATES = os.environ.get("TEMPLATES", os.path.expanduser("~/idiom-templates"))
 STATE = os.path.join(OUT, "..", "build.json")
 KIND, WORKER = "idiom-publish", "limio-idiom-build"
-VERSION = "v1"                                             # đổi khi đổi khuôn: bài đã gửi sẽ được ráp và gửi lại
+VERSION = "v2"                                             # đổi khi đổi khuôn: bài đã gửi sẽ được ráp và gửi lại
 # mã bài → (chữ to trên video mở bài, câu chủ đề); mã 600+n là Lesson n của khoá sau lần xếp bài dễ lên trước
 LESSON_TOPICS = {2: ("Numbers", "Idioms with numbers"), 3: ("Animals", "Idioms with animals"), 501: ("Gossip", "When gossip spreads fast"),
                  601: ("Effort", "Working hard and taking it easy"), 602: ("Learning", "When learning gets tough"),
@@ -140,7 +140,7 @@ def assemble(lesson):
         "-v", f"{home}/idiom-film:/film", "-v", f"{TEMPLATES}:/templates", "-v", f"{home}/vidgen-render/voiceclone/hf:/hf:ro",
         "--entrypoint", "python3", "vidgen-lesson:2", "/film/code/film/loi.py", prefix, f"rosie/{code}en", f"mobai/{code}", "--lang", "en")
     runner = os.path.join(TEMPLATES, "run.sh")
-    run("sh", runner, "rosie", f"assets/rosie/{code}en", f"out-auto/{code}", timeout=7200)
+    run("sh", runner, "rosie", f"assets/rosie/{code}en", f"out-auto/{code}", "--full", timeout=7200)   # thầy 09/12/2026: tràn khung 16:9, phụ đề ngay trên hình, dải tối ở đáy
     for n, (key, _) in enumerate(films_of(lesson), 1):
         run("ffmpeg", "-y", "-loglevel", "error", "-i", path_of(f"{key}-den"), "-q:v", "3", os.path.join(intro, f"phim-{n}.jpg"))
     for item in data["items"]:

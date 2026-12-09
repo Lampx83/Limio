@@ -103,6 +103,8 @@ function buildRosie(s, pending) {
   Object.assign(head.style, { flexDirection: "row", alignItems: "center", justifyContent: "center" });
   const name = el(head, `position:static;white-space:nowrap;${k.name}`, D.idiom);
   const sense = el(head, `position:static;white-space:nowrap;${k.sense}`, D.vi);
+  const wide = D.idiom.length * 22 + D.vi.length * 19 + 30;                  // ước bề ngang (px); thành ngữ tiếng Việt dài thì thu nhỏ cho vừa, không cắt hai đầu
+  if (wide > 1240) head.style.transform = `scale(${(1240 / wide).toFixed(3)})`;
 
   const bar = FULL_ON && FS === "strip" ? el(s, "left:0;top:470px;width:1280px;height:250px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7))") : null;   // dải tối cho chữ dễ đọc
   const foot = `left:0;top:${k.foot[0]}px;width:1280px;height:${k.foot[1]}px;text-align:center;align-items:center`;
