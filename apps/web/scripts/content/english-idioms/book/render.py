@@ -83,6 +83,23 @@ def spot(h):
     return out
 
 
+# Bản in nói «book», bản online nói «course» (thầy 09/12/2026: «trên sách in thì thay course bằng book»). Đổi chữ trong DOM rồi trả lại
+# trước khi đo bản online. Giữ nguyên thành ngữ có chữ «course»: of course, in due course, par for the course, matter of course.
+PRINT_WORDS = r"""(back) => {
+  window.__swapped = window.__swapped || [];
+  if (back) { for (const [node, text] of window.__swapped) node.nodeValue = text; window.__swapped = []; return 0; }
+  const keep = /(?:\bof|\bdue|\bfor the|\bmatter of) $/i;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode());) {
+    const text = node.nodeValue;
+    if (!/course/i.test(text)) continue;
+    const next = text.replace(/\b(course|Course)\b/g, (word, _w, at) => (keep.test(text.slice(0, at)) ? word : word === "Course" ? "Book" : "book"));
+    if (next !== text) { window.__swapped.push([node, text]); node.nodeValue = next; }
+  }
+  return window.__swapped.length;
+}"""
+
+
 def main(folder, pdf=False):
     base = Path(folder).resolve()
     with sync_playwright() as p:
@@ -91,10 +108,12 @@ def main(folder, pdf=False):
         page.goto((base / "book.html").as_uri(), wait_until="networkidle")
         page.evaluate("async () => { await Promise.all([...document.fonts].map(f => f.load())); await document.fonts.ready; }")
         fonts = json.loads((base / 'fonts.json').read_text()) if (base / 'fonts.json').exists() else FONTS
+        page.evaluate(PRINT_WORDS, False)
         printed = page.evaluate(PROBE, fonts)
         if pdf:
             shoot(page, printed["pages"], base / "print-pages")
             page.pdf(path=str(base / "book.pdf"), prefer_css_page_size=True, print_background=True)
+        page.evaluate(PRINT_WORDS, True)
         page.evaluate("() => document.documentElement.classList.add('online')")
         online = page.evaluate(PROBE, fonts)
         if not pdf:

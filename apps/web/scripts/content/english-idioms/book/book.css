@@ -294,10 +294,11 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .crest h1.long { font-size: 28pt; }
 .crest .ipa { margin-top: -0.6mm; font: 400 12.5pt/1.2 "Charis SIL", "Noto Serif", serif; letter-spacing: 0.02em; color: var(--soft); font-style: normal; }
 .crest > p:last-child { font-style: italic; font-size: 11.5pt; line-height: 1.4; max-width: 124mm; }
-.motto { position: absolute; top: 183mm; bottom: 17mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 5mm; }
+.motto { position: absolute; top: 187mm; bottom: 17mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 5mm; }
 .motto p { max-width: 128mm; padding: 4mm 6mm 4.4mm; background: var(--paper); border-block: 0.45mm solid var(--gold); font: 400 14.5pt/1.4 var(--display); color: var(--teal); }
 /* mã QR của phim nằm ngay dưới ô phim (chỉ bản in; bản điện tử bấm vào khung phim) */
-.film-qr .qr { gap: 5mm; padding: 3mm 7mm 3mm 3.5mm; background: var(--paper); border-block: 0.45mm solid var(--gold); text-align: left; }
+.film-qr .qr-code { width: 18mm; height: 18mm; }   /* thầy 09/12/2026: «QR bị ăn vào ảnh»: nhỏ lại và đẩy thấp xuống */
+.film-qr .qr { gap: 5mm; padding: 2.4mm 7mm 2.4mm 3.5mm; background: var(--paper); border-block: 0.45mm solid var(--gold); text-align: left; }
 .online .film-qr { display: none; }
 /* ô không phải mã QR của phim (xem 3D, nghe và luyện) vẫn cần trên bản điện tử: ở đó nó là nút bấm */
 .online .film-qr.online-ok { display: block; }
@@ -374,7 +375,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .fills li { margin: 0; }
 .fills b { font: 400 11pt var(--display); color: var(--teal); margin-right: 2mm; }
 .fills u { display: inline-block; width: 22mm; height: 5.6mm; vertical-align: -0.9mm; border-bottom: 0.25mm solid var(--ink); text-decoration: none; }
-.answers { margin-top: auto; transform: rotate(180deg); font: 400 7.2pt/1.4 var(--utility); color: var(--soft); text-align: center; }
+.answers { margin-top: auto; font: 400 7.2pt/1.4 var(--utility); color: var(--soft); text-align: center; }
 .answers + .qr.foot { margin-top: 0; }
 
 .fleuron.closing { margin: auto auto 0; }

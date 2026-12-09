@@ -383,6 +383,8 @@
         return el("div", { className: "lyric", "data-line": String(li) }, hear, text);
       });
       const result = el("p", { className: "result", role: "status" });
+      const howBefore = `Listen and type the ${inputs.length} missing words. Subtitles are off. Tap ▶ beside a line to hear it again, then press Check.`;
+      const how = el("p", { className: "how", textContent: howBefore });
       const check = el("button", { className: "pill big", type: "button", textContent: "Check" });
       const again = el("button", { className: "pill", type: "button", textContent: "Try again", hidden: true });
       check.addEventListener("click", () => {
@@ -395,11 +397,12 @@
           if (!ok && !input.nextSibling?.classList?.contains?.("fix")) input.after(el("b", { className: "fix", textContent: ` ${input.dataset.answer.replace(/[^\w’']/g, "")}` }));
         }
         subtitles = true; paintSubs();                         // bật phụ đề để đối chiếu
+        how.textContent = "Subtitles are on now. Tap ▶ beside a line to listen again and compare, or press Try again.";
         result.textContent = right === inputs.length ? `All ${right} right. Beautiful listening!` : `${right} of ${inputs.length} right. Subtitles are on now: listen again and compare.`;
         check.hidden = true; again.hidden = false;
       });
-      again.addEventListener("click", () => { for (const input of inputs) { input.value = ""; input.classList.remove("ok", "no"); input.nextElementSibling?.classList.contains("fix") && input.nextElementSibling.remove(); } subtitles = false; paintSubs(); result.textContent = ""; check.hidden = false; again.hidden = true; });
-      panel.replaceChildren(el("p", { className: "how", textContent: `Listen and type the ${inputs.length} missing words. Subtitles are off. Tap ▶ beside a line to hear it again, then press Check.` }), ...rows, el("div", { className: "studio-bar" }, check, again), result);
+      again.addEventListener("click", () => { for (const input of inputs) { input.value = ""; input.classList.remove("ok", "no"); input.nextElementSibling?.classList.contains("fix") && input.nextElementSibling.remove(); } subtitles = false; paintSubs(); how.textContent = howBefore; result.textContent = ""; check.hidden = false; again.hidden = true; });
+      panel.replaceChildren(how, ...rows, el("div", { className: "studio-bar" }, check, again), result);
     }
 
     function singMode() {
@@ -449,7 +452,7 @@
       return [key, button];
     }));
     paintSubs(); sync();
-    openSheet(`Song studio · ${title}`, el("div", { className: "studio" }, tabs, stage, bar, panel));
+    openSheet(`Song studio · ${title}`, el("div", { className: "studio" }, tabs, el("div", { className: "studio-side" }, stage, bar), panel));
     $("sheet").classList.add("studio-open");
     studioStop = () => { clearInterval(timer); singing?.(); video.pause(); studioStop = null; };
     choose(mode);
@@ -547,7 +550,7 @@
       const doCheck = () => {
         const r = core.dictate(lines[i].text, area.value);
         if (!r.total) return;
-        if (!area.value.trim()) return void result.replaceChildren(el("p", { className: "dict-note", textContent: "Press ▶ Listen, then type what you hear." }));
+        if (!area.value.trim()) { area.focus(); area.classList.add("empty"); setTimeout(() => area.classList.remove("empty"), 1200); return void result.replaceChildren(el("p", { className: "dict-note", textContent: "Type what you hear first. Press ▶ Listen if you need to hear it again." })); }
         best[i] = Math.max(best[i] ?? 0, r.accuracy);
         store.set(memory, JSON.stringify(best));
         verdict(r, false);
@@ -562,7 +565,7 @@
       body.replaceChildren(el("p", { className: "how", textContent: i === 0 ? "Listen to what is said in the film, then type it. Press ▶ as many times as you like. The words are hidden until you check." : "Listen, then type what you hear." }),
         el("div", { className: "studio-bar" }, listen, slow, hint), area, el("div", { className: "studio-bar" }, check, reveal, next), result);
     }
-    openSheet(`Dictation · ${filmName(id)}`, el("div", { className: "studio dict" }, stage, dots, body));
+    openSheet(`Dictation · ${filmName(id)}`, el("div", { className: "studio dict" }, el("div", { className: "studio-side" }, stage, dots), body));
     $("sheet").classList.add("studio-open");
     studioStop = () => { clearInterval(tick); audio.pause(); studioStop = null; };
     const todo = lines.findIndex((_, k) => (best[k] ?? 0) < 0.9);   // mở lại thì vào câu đầu tiên chưa đạt
@@ -1111,7 +1114,7 @@
     press = { x: event.clientX, y: event.clientY, id: event.pointerId, forward: null, last: [], onBook: book.contains(event.target) };
   });
   stage.addEventListener("pointermove", (event) => {
-    if (zoomed) return void (event.pointerType === "mouse" && pan(event));
+    if (zoomed) return;                                 // đang phóng: kéo/cuộn để xem (khối «ngón tay» bên dưới), không đuổi theo chuột
     if (!press || event.pointerId !== press.id) return;
     const dx = event.clientX - press.x;
     if (press.forward === null) {
@@ -1236,23 +1239,25 @@
     zoomed = view.s > 1.001;
     stage.classList.toggle("zoomed", zoomed);
     $("zoom").setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) $("zoom").dataset.level = `${Math.round(view.s * 100)}%`; else delete $("zoom").dataset.level;
     $("unzoom").hidden = !zoomed;
     zoomer.style.transition = glide ? "" : "none";
     zoomer.style.transform = zoomed ? `translate(${view.x}px, ${view.y}px) scale(${view.s})` : "";
   }
+  /** Mức phóng cố định, bấm nút kính lúp để đổi lần lượt rồi về vừa trang (góp ý người dùng 09/12/2026: «zoom di chuyển theo chuột, nhìn lâu chóng mặt»). */
+  const LEVELS = () => (single ? [1.6, 2.4, 3.2] : [1.5, 2, 3]);
   function setZoom(on) {
     const { width, height } = frame();
     const flat = { s: 1, x: 0, y: 0 };
-    applyView(on ? core.zoomAt(flat, single ? 2.4 : 2, width / 2, height / 2, width, height) : flat, true);
+    applyView(on ? core.zoomAt(flat, LEVELS()[0], width / 2, height / 2, width, height) : flat, true);
+  }
+  function stepZoom() {
+    const { width, height } = frame();
+    const next = LEVELS().find((level) => level > view.s + 0.05);
+    applyView(next ? core.zoomAt(view, next, width / 2, height / 2, width, height) : { s: 1, x: 0, y: 0 }, true);
   }
   function leaveZoom() { if (zoomed) setZoom(false); }
-  /** Chuột: đưa con trỏ tới đâu thì xem chỗ đó. */
-  function pan(event) {
-    const { width, height } = frame();
-    const point = at(event);
-    applyView({ s: view.s, x: core.clamp(point.x, 0, width) * (1 - view.s), y: core.clamp(point.y, 0, height) * (1 - view.s) }, true);
-  }
-  $("zoom").addEventListener("click", () => { finishNow(); setZoom(!zoomed); });
+  $("zoom").addEventListener("click", () => { finishNow(); stepZoom(); });
   $("unzoom").addEventListener("click", () => setZoom(false));
 
   /* ngón tay: hai ngón chụm để phóng, một ngón kéo khi đang phóng */
@@ -1263,7 +1268,7 @@
     gesture = a ? { view, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y), two: fingers.size > 1 } : null;
   }
   stage.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "mouse") return;
+    if (event.pointerType === "mouse" && (!zoomed || event.button !== 0)) return;   // chuột chỉ kéo được khi đang phóng
     if (event.isPrimary) { fingers.clear(); dragged = false; }
     fingers.set(event.pointerId, at(event));
     if (fingers.size === 2 && press) { // ngón thứ hai chạm xuống: bỏ tờ đang kéo dở
@@ -1290,6 +1295,14 @@
   }
   stage.addEventListener("pointerup", lifted);
   stage.addEventListener("pointercancel", lifted);
+
+  /** Con lăn / hai ngón trên bàn di chuột: dời trang đang phóng, không đổi mức phóng. */
+  stage.addEventListener("wheel", (event) => {
+    if (!zoomed) return;
+    event.preventDefault();
+    const { width, height } = frame();
+    applyView(core.zoomAt(view, view.s, width / 2, height / 2, width, height, -event.deltaX, -event.deltaY), false);
+  }, { passive: false });
 
   let zoomPress = null;
   stage.addEventListener("pointerdown", (event) => { zoomPress = zoomed ? { x: event.clientX, y: event.clientY } : null; });

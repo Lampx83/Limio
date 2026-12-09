@@ -136,6 +136,8 @@ describe("dàn trang Book 1", () => {
     expect(codes(song)).toEqual(["eis1"]);
     expect(bookLinkTarget("eis1")).toBe("/read/english-idioms/videos/song1.mp4");
     expect(song).toContain("9 idioms from this book");
+    expect(song).toContain("listen to them, then sing with Rosie");     // người dùng 09/12/2026: «listen for them» sai giới từ
+    expect(song).not.toMatch(/listen for them/i);
     // mỗi thành ngữ in đậm trỏ đúng trang tranh của nó
     const marks = [...song.matchAll(/<b>([^<]+)<\/b><sup>(\d+)<\/sup>/g)];
     expect(marks).toHaveLength(9);
