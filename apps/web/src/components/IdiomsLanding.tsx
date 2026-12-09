@@ -183,10 +183,10 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
           </DemoCard>
 
           {/* 3. Audio */}
-          <DemoCard i={2} it={c.inside[2]} className="lg:col-span-2">
-            {/* thầy 09/12/2026: «block nào cũng cần có chút icon, hình ảnh» — khung phim có Rosie nói câu này, nằm ngay trên máy nghe */}
-            <div className="relative -mb-6 overflow-hidden rounded-2xl ring-1 ring-[#d9c58f]">
-              <Image src="/brand/idioms/film-easier-2.webp" alt="" width={640} height={360} className="aspect-[16/8] h-auto w-full object-cover" />
+          <DemoCard i={2} it={c.inside[2]} className="lg:col-span-2" fill>
+            {/* thầy 09/12/2026: «block nào cũng cần có chút icon, hình ảnh» — khung phim 602a (Rosie nói câu này với bác Joe và quả bí), giãn kín phần trên máy nghe */}
+            <div className="relative -mb-6 min-h-[11rem] flex-1 overflow-hidden rounded-t-2xl ring-1 ring-[#d9c58f]">
+              <Image src="/brand/idioms/audio-easier-pumpkin.webp" alt="" fill sizes="(min-width: 1024px) 22rem, 90vw" className="object-cover object-[52%_50%]" />
               <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 py-1 pl-1 pr-2.5 text-xs font-semibold text-slate-800 shadow">
                 <Image src="/brand/idioms/family-rosie.jpg" alt="" width={64} height={80} className="h-6 w-6 rounded-full object-cover object-top" />
                 Rosie
@@ -196,8 +196,8 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
           </DemoCard>
 
           {/* 4. Chat với Rosie */}
-          <DemoCard i={3} it={c.inside[3]} className="lg:col-span-2">
-            <div className="overflow-hidden rounded-2xl bg-[#f6eedb] ring-1 ring-[#e6d6ad]">
+          <DemoCard i={3} it={c.inside[3]} className="lg:col-span-2" fill>
+            <div className="flex flex-1 flex-col overflow-hidden rounded-2xl bg-[#f6eedb] ring-1 ring-[#e6d6ad]">
             <div className="flex items-center gap-2.5 border-b border-[#e6d6ad] bg-white/70 px-4 py-2.5">
               <span className="relative">
                 <Image src="/brand/idioms/family-rosie.jpg" alt="" width={64} height={80} className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-white" />
@@ -206,7 +206,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
               <span className="text-sm font-semibold text-slate-800" style={{ fontFamily: SERIF }}>Rosie</span>
               <Sparkles className="ml-auto h-4 w-4 text-[#c79a3c]" aria-hidden />
             </div>
-            <div className="space-y-2.5 p-4">
+            <div className="flex flex-1 flex-col justify-end space-y-2.5 p-4">
               {c.demo.chat.map((m, k) =>
                 m.me ? (
                   <p key={k} className="ml-8 rounded-2xl rounded-br-sm bg-[#0f5e57] px-3.5 py-2 text-[0.9rem] leading-snug text-white">{m.text}</p>
@@ -229,7 +229,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
           {/* 5. Quiz và lịch ôn */}
           <DemoCard i={4} it={c.inside[4]} className="lg:col-span-2">
             <div className="mb-3 overflow-hidden rounded-xl ring-1 ring-[#d9c58f]">
-              <Image src="/brand/idioms/film-easier-poster-kitchen.jpg" alt="" width={640} height={360} className="aspect-[16/7] h-auto w-full object-cover" />
+              <Image src="/brand/idioms/film-easier-poster-kitchen.jpg" alt="" width={640} height={360} className="aspect-[16/7] h-auto w-full scale-[1.12] object-cover" />
             </div>
             <QuizDemo q={c.demo.quizQ} options={QUIZ_OPTIONS} answer={1} right={c.demo.quizRight} wrong={c.demo.quizWrong} />
             {/* Không hứa lịch ôn cố định: mục Ôn tập giãn khoảng theo từng câu (scheduleReview), không theo ngày 1-3-7-14-30. */}
@@ -371,7 +371,7 @@ function Flag({ lang, dim }: { lang: "en" | "vi"; dim?: boolean }) {
   );
 }
 
-function DemoCard({ i, it, className = "", center = false, children }: { i: number; it?: { t: string; d: string }; className?: string; center?: boolean; children: React.ReactNode }) {
+function DemoCard({ i, it, className = "", center = false, fill = false, children }: { i: number; it?: { t: string; d: string }; className?: string; center?: boolean; fill?: boolean; children: React.ReactNode }) {
   const Icon = ICONS[i] ?? Palette;
   return (
     <div className={`id-r id-lift flex flex-col rounded-3xl bg-white/80 p-6 shadow-[0_10px_30px_-18px_rgba(120,80,20,.35)] ring-1 ring-[#e6d6ad] ${className}`}>
@@ -384,7 +384,7 @@ function DemoCard({ i, it, className = "", center = false, children }: { i: numb
           <p className="mt-1 text-[0.95rem] leading-relaxed text-slate-600">{it?.d}</p>
         </div>
       </div>
-      <div className={center ? "flex flex-1 flex-col justify-center" : "mt-auto"}>{children}</div>
+      <div className={center ? "flex flex-1 flex-col justify-center" : fill ? "flex flex-1 flex-col" : "mt-auto"}>{children}</div>
     </div>
   );
 }
