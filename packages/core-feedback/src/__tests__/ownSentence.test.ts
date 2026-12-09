@@ -11,6 +11,7 @@ import {
   getOwnSentence,
   listOwnSentencesToDraw,
   markOwnSentencePictureFailed,
+  noteInLanguage,
   saveOwnSentence,
 } from "../ownSentence";
 
@@ -183,5 +184,13 @@ describe("hàng chờ vẽ và hình", () => {
     expect((await getFlashcardQueue(f.userId, f.courseId, { mode: "term_to_meaning" })).ownSentences).toBe(false);
     const g = await fx();
     expect(await getOwnSentence(g.userId, f.courseId, f.itemId)).toBeNull();
+  });
+});
+
+describe("noteInLanguage", () => {
+  it("nhận xét tiếng Anh mà lệch sang tiếng Việt thì bỏ, đúng tiếng thì giữ", () => {
+    expect(noteInLanguage("Viết hoa chữ cái đầu câu.", "en")).toBe("");
+    expect(noteInLanguage("'pefect' → 'perfect'.", "en")).toBe("'pefect' → 'perfect'.");
+    expect(noteInLanguage("Sửa 'pefect' thành 'perfect'.", "vi")).toBe("Sửa 'pefect' thành 'perfect'.");
   });
 });

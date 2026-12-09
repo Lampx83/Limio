@@ -39,6 +39,8 @@ const book1 = Object.fromEntries(
     return [
       [code, `${COURSE}/lessons/${lesson}`],
       [`${code}q`, `${COURSE}/lessons/${lesson}?tab=tasks#bai-tap`],
+      // Trang «Speak with Rosie» của Lesson: phòng nói (thầy 08/12/2026).
+      [`${code}t`, `/talk/english-idioms/${i + 1}`],
       ...anchors.map((anchor, k) => [`${code}${"abcdef"[k]}`, at(lesson, anchor)]),
     ];
   }),
@@ -64,6 +66,12 @@ const LINKS: Record<string, string> = {
   eir: `${COURSE}/flashcards`,
   // Xem 360° (không cần đăng nhập): mỗi nhân vật 3D một trang riêng, lib/ar/models3d.json.
   ei3dp: "/3d/english-idioms/couch-potato",
+  // Ống kính AR: giơ điện thoại lên tranh có dấu AR thì tranh chạy phim (trang giới thiệu đầu sách và trang kết).
+  eiar: `${COURSE}/ar`,
+  // Bài hát của Book (trang «Sing along»): mở thẳng video trong sách lật, không cần đăng nhập. Book 1: «Leo’s First Week».
+  eis1: "/read/english-idioms/videos/song1.mp4",
+  // Bài hát từng Lesson (trang «Sing along» cuối mỗi Lesson, thầy 08/12/2026).
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`eis1l${n}`, `/read/english-idioms/videos/song1-l${n}.mp4`])),
 };
 
 export const BOOK_CODES = Object.keys(LINKS);

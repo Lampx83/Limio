@@ -7,7 +7,7 @@ export interface Origin {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-const BOX = /<aside data-nguon-goc="1"[\s\S]*?<\/aside>/g;
+const BOX = /<aside data-nguon-goc="[^"]*"[\s\S]*?<\/aside>/g;   // "1" = có lịch sử, "chu" = chỉ giải thích hình ảnh trong chữ
 
 const LABELS = { vi: { box: "Nguồn gốc", sources: "Nguồn" }, en: { box: "Origin", sources: "Sources" } };
 export type Lang = keyof typeof LABELS;

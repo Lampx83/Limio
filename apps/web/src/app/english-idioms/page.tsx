@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import IdiomsLanding from "@/components/IdiomsLanding";
 import JsonLd from "@/components/JsonLd";
-import { IDIOMS_COPY, resolveIdiomsLang } from "@/lib/idiomsLanding";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import {
+  IDIOMS_COPY,
+  IDIOMS_LANDING_LANGUAGES,
+  IDIOMS_SHARE_IMAGE,
+  IDIOMS_SLUG,
+  idiomsLandingPath,
+  resolveIdiomsLang,
+  type IdiomsLang,
+} from "@/lib/idiomsLanding";
+import { SITE_URL, absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 // Trang giới thiệu khoá English Idioms; khoá nằm ở /catalog/english-idioms, sách lật ở /read/english-idioms.
 type Props = { searchParams: { lang?: string | string[] } };
@@ -13,18 +21,65 @@ export function generateMetadata({ searchParams }: Props): Metadata {
   return pageMetadata({
     title: c.metaTitle,
     description: c.metaDescription,
-    // Canonical về bản gốc, không kèm ?lang: hai ngôn ngữ cùng một trang.
-    path: "/english-idioms",
-    image: "/brand/idioms/book1-cover.jpg",
+    // Mỗi bản ngôn ngữ canonical về chính nó và khai hreflang cho bản kia. Trước đây bản ?lang=vi canonical về
+    // bản tiếng Anh, nên người tìm "học thành ngữ tiếng Anh" không bao giờ gặp trang tiếng Việt.
+    path: idiomsLandingPath(lang),
+    languages: IDIOMS_LANDING_LANGUAGES,
+    image: IDIOMS_SHARE_IMAGE,
     locale: lang === "vi" ? "vi_VN" : "en_US",
   });
+}
+
+/**
+ * WebPage trỏ vào Course của trang khoá (cùng `@id`), không khai Course thứ hai: Course thiếu giá, lịch… sẽ bị
+ * Search Console báo lỗi. Thành ngữ mẫu khai thành DefinedTermSet để Google hiểu trang dạy những cụm từ nào.
+ */
+function landingJsonLd(lang: IdiomsLang) {
+  const c = IDIOMS_COPY[lang];
+  const url = absoluteUrl(idiomsLandingPath(lang));
+  const inLanguage = lang === "vi" ? "vi-VN" : "en";
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: c.metaTitle,
+      description: c.metaDescription,
+      inLanguage,
+      image: absoluteUrl(IDIOMS_SHARE_IMAGE),
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${absoluteUrl(`/catalog/${IDIOMS_SLUG}`)}#course` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "DefinedTermSet",
+      "@id": `${url}#idioms`,
+      name: c.tasteTitle,
+      inLanguage,
+      hasDefinedTerm: c.taste.map((x) => ({
+        "@type": "DefinedTerm",
+        name: x.idiom,
+        description: x.mean,
+      })),
+    },
+  ];
 }
 
 export default function EnglishIdiomsPage({ searchParams }: Props) {
   const lang = resolveIdiomsLang(searchParams.lang);
   return (
     <IdiomsLanding lang={lang}>
-      <JsonLd data={[breadcrumbJsonLd([{ name: lang === "vi" ? "Trang chủ" : "Home", path: "/" }, { name: "English Idioms", path: "/english-idioms" }])]} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: lang === "vi" ? "Trang chủ" : "Home", path: "/" },
+            { name: "English Idioms", path: idiomsLandingPath(lang) },
+          ]),
+          ...landingJsonLd(lang),
+        ]}
+      />
     </IdiomsLanding>
   );
 }

@@ -34,9 +34,13 @@ button:disabled { cursor: default; opacity: 0.35; }
 .tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .tool.primary { background: var(--gold); border-color: var(--gold); color: #2a1d02; }
 .tool.primary:hover:not(:disabled) { background: #f3bb4b; }
+/* Thanh công cụ chỉ có icon (thầy dặn 07/12); chữ nằm ở aria-label và title (rê chuột thấy) */
+.bar .tool > span { display: none; }
+.bar .tool { padding: 0; }
+a.tool { color: inherit; text-decoration: none; }
+.tool[hidden] { display: none; }
 @media (max-width: 720px) {
   .tool span { display: none; }
-  .tool.primary span { display: inline; }
   .bar { gap: 6px; }
   .bar h1 { font-size: 18px; }
 }
@@ -81,13 +85,26 @@ button:disabled { cursor: default; opacity: 0.35; }
 .face { position: absolute; overflow: hidden; inset: 0 -0.7px 0 0; background-color: var(--paper); background-repeat: no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .face::after { content: ""; position: absolute; inset: 0; }
 .face.front::after { background: linear-gradient(rgba(255, 252, 240, var(--g)), rgba(255, 252, 240, var(--g))), linear-gradient(to right, rgba(25, 18, 6, var(--a)), rgba(25, 18, 6, var(--b))); }
+.face .gutter { position: absolute; top: 0; height: 100%; pointer-events: none; opacity: var(--s, 0); }
+.face.front .gutter { background: linear-gradient(to right, rgba(40, 30, 10, 0.3), rgba(40, 30, 10, 0.08) 3%, rgba(255, 255, 255, 0.09) 8%, transparent 16%); }
+.face.back .gutter { background: linear-gradient(to left, rgba(40, 30, 10, 0.26), rgba(40, 30, 10, 0.07) 3%, rgba(255, 255, 255, 0.09) 8%, transparent 16%); }
 .face.back { transform: rotateY(180deg); inset: 0 0 0 -0.7px; }
 .face.back::after { background: linear-gradient(rgba(255, 252, 240, var(--g)), rgba(255, 252, 240, var(--g))), linear-gradient(to right, rgba(25, 18, 6, var(--b)), rgba(25, 18, 6, var(--a))); }
 
+/* chân dung sống: clip nằm đúng chỗ ảnh vòm in trên trang, ẩn khi không cử động; hiện, ẩn dịu để không thấy chỗ nối */
+video.live { position: absolute; z-index: 1; object-fit: cover; border-radius: 999px 999px 2px 2px; opacity: 0; transition: opacity 0.35s ease; cursor: pointer; }
+video.live.on { opacity: 1; }
+/* tranh mở đầu Lesson trôi chậm khi rê chuột (hoặc tự trôi một lượt khi để yên) */
+.drift { position: absolute; z-index: 1; overflow: hidden; border-radius: 999px 999px 2px 2px; cursor: pointer; }
+.drift > div { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; transform: scale(1); transition: transform 1.6s cubic-bezier(.3,.6,.3,1); }
+.drift.on > div { transform: scale(1.09); transition: transform 4.2s cubic-bezier(.25,.5,.35,1); }
+@media (prefers-reduced-motion: reduce) { .drift > div, .drift.on > div { transform: none; } }
 .hot { position: absolute; z-index: 2; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-.hot .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 99px; background: rgba(7, 39, 36, 0.82); color: var(--cream); font: 700 13px var(--utility); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); transition: transform 0.2s ease, background 0.2s; }
-.hot .badge svg { width: 18px; height: 18px; fill: var(--gold); }
-.hot:hover .badge, .hot:focus-visible .badge { transform: scale(1.07); background: var(--teal); }
+/* nút phát trên khung phim (thầy 09/12/2026: «tinh tế hơn, nhạt hơn, to hơn, line cũng ok, không có chữ Play»): vòng kính mờ, tam giác nét */
+.hot .badge { display: inline-flex; align-items: center; justify-content: center; width: 70px; height: 70px; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.18); border: 1.5px solid rgba(255, 255, 255, 0.9); color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 0 0 6px rgba(255, 255, 255, 0.08); -webkit-backdrop-filter: blur(9px) saturate(1.15); backdrop-filter: blur(9px) saturate(1.15); transition: transform 0.35s cubic-bezier(.2,.8,.2,1), background 0.35s; }
+.hot .badge b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.hot .badge svg { width: 27px; height: 27px; margin-left: 5px; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.hot:hover .badge, .hot:focus-visible .badge { transform: scale(1.07); background: rgba(255, 255, 255, 0.26); }
 /* ô vuông và đường dẫn đã vẽ trên trang: rê hay chọn tới thì sáng viền */
 .hot.tile:hover, .hot.tile:focus-visible { background: rgba(231, 169, 51, 0.13); box-shadow: 0 0 0 2px var(--gold); }
 /* chỗ viết: mực xanh đen, chữ tay, nằm trên dòng kẻ của trang */
@@ -104,8 +121,8 @@ textarea.pen:hover { background: rgba(231, 169, 51, 0.09); }
 textarea.pen:focus { outline: none; background: rgba(231, 169, 51, 0.11); box-shadow: 0 0 0 2px var(--gold); }
 textarea.pen:focus::placeholder { color: transparent; }
 .ink { position: absolute; top: 0; pointer-events: none; }
-.book.small .hot .badge { padding: 7px; }
-.book.small .hot .badge b { display: none; }
+.book.small .hot .badge { width: 49px; height: 49px; }
+.book.small .hot .badge svg { width: 20px; height: 20px; margin-left: 3px; }
 
 /* phim chiếu ngay trong khung tranh của trang, đủ cả khung hình: không hộp, không bóng */
 .screen { position: absolute; z-index: 5; overflow: hidden; container-type: inline-size; touch-action: manipulation; }
@@ -113,8 +130,8 @@ textarea.pen:focus::placeholder { color: transparent; }
 .screen.lit video { opacity: 1; }
 .screen .tap { position: absolute; inset: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
 .screen .tap:focus-visible { outline-offset: -3px; }
-.screen .knob { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(7, 39, 36, 0.82); box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px rgba(7, 39, 36, 0.45); transition: opacity 0.25s, transform 0.25s; }
-.screen .knob svg { width: 26px; height: 26px; fill: var(--gold); }
+.screen .knob { display: flex; align-items: center; justify-content: center; width: 70px; height: 70px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 0 0 6px rgba(255, 255, 255, 0.08); -webkit-backdrop-filter: blur(9px) saturate(1.15); backdrop-filter: blur(9px) saturate(1.15); transition: opacity 0.25s, transform 0.25s; }
+.screen .knob svg { width: 27px; height: 27px; margin-left: 5px; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
 .screen[data-state="playing"] .knob { opacity: 0; transform: scale(0.85); }
 /* hết phim: thẻ khép còn chữ ở giữa nên nút xem lại xuống sát đáy */
 .screen[data-state="ended"] .tap { align-items: flex-end; padding-bottom: 8px; }
@@ -125,6 +142,18 @@ textarea.pen:focus::placeholder { color: transparent; }
 .screen .seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--gold); opacity: 0; }
 .screen .seek:is(:hover, :focus-visible)::-webkit-slider-thumb { opacity: 1; }
 .screen .shut { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0, 0, 0, 0.5); color: #fff; font: 400 19px/1 var(--utility); }
+/* nút toàn màn hình: góc dưới phải, ngay trên thanh tua; hiện khi rê chuột vào phim hoặc phim đang dừng */
+.screen .wide { position: absolute; right: 6px; bottom: 16px; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, 0.5); opacity: 0; transition: opacity 0.25s; }
+.screen .wide svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.screen:is(:hover, :focus-within, :fullscreen) .wide, .screen:not([data-state="playing"]) .wide, .screen .wide:focus-visible { opacity: 1; }
+@media (pointer: coarse) { .screen .wide { opacity: 1; } }
+.screen:fullscreen { background: #000; }
+.screen:fullscreen .shut { display: none; }
+.screen:fullscreen .seek { height: 16px; }
+.screen:fullscreen .wide { right: 14px; bottom: 24px; width: 40px; height: 40px; }
+.screen:fullscreen .wide svg { width: 22px; height: 22px; }
+.screen:fullscreen .knob { width: 92px; height: 92px; }
+.screen:fullscreen .knob svg { width: 36px; height: 36px; }
 
 /* phim xem to giữa màn hình */
 .sheet.cinema { background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(10, 58, 53, 0.9), rgba(2, 12, 11, 0.97)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -193,7 +222,7 @@ textarea.pen:focus::placeholder { color: transparent; }
 
 .invite { position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 9px; padding: 9px 18px; border-radius: 99px; border: 1px solid rgba(231, 169, 51, 0.7); background: rgba(7, 39, 36, 0.9); font-weight: 600; font-size: 14px; white-space: nowrap; z-index: 5; }
 .invite[hidden] { display: none; }
-.invite .aa { color: var(--gold); }
+.invite svg { width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .invite.unzoom { top: auto; bottom: 8px; }
 .stage.zoomed #invite, .stage.zoomed .hint { display: none; }
 
@@ -294,7 +323,7 @@ textarea.pen:focus::placeholder { color: transparent; }
 .reading .go.onward { margin-top: 30px; background: none; border: 1.5px solid var(--teal); color: var(--teal); }
 
 /* điện thoại hiện trang kiểu máy tính (flip-core farOut): phóng nút và chữ; luật màn hẹp phải nhắc lại vì media query không bắt được */
-.far :is(.bar, .reading, .sheet, .hot .badge, .hint, .invite, .screen .shut, .screen .knob), .far > .foot { zoom: var(--far); }
+.far :is(.bar, .reading, .sheet, .hot .badge, .hint, .invite, .screen .shut, .screen .knob, .screen .wide), .far > .foot { zoom: var(--far); }
 .far .tool span { display: none; }
 .far .tool.primary span { display: inline; }
 .far .tool.optional, .far #zoom { display: none; }
@@ -311,3 +340,43 @@ textarea.pen:focus::placeholder { color: transparent; }
 .reading .hear { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 14px 6px 10px; border: 1.5px solid var(--teal); border-radius: 99px; background: none; color: var(--teal); font: 700 14px var(--utility); cursor: pointer; }
 .reading .hear svg { width: 20px; height: 20px; }
 .reading .hear:hover, .reading .hear:focus-visible { background: var(--teal); color: #fff; }
+
+/* Rosie: nút mặt cô bé cạnh ô câu tự viết, lời nhắn như mảnh giấy viết tay kẹp vào sách */
+.rosie { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 0.3em; padding: 0.18em 0.75em 0.18em 0.22em; transform: translate(-100%, 0.35em); border: 1px solid rgba(138, 74, 36, 0.32); border-radius: 99px; background: rgba(255, 250, 238, 0.94); color: #8a4a24; font: 500 1em/1 var(--hand); font-size: 15px; cursor: pointer; box-shadow: 0 1px 3px rgba(70, 40, 10, 0.16); transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+.rosie svg { width: 1.45em; height: 1.45em; flex: none; }
+.rosie span { font-size: 1.15em; }
+.rosie:hover, .rosie:focus-visible { background: #fffaf0; box-shadow: 0 3px 10px -2px rgba(70, 40, 10, 0.3); transform: translate(-100%, 0.15em); }
+.rosie.busy svg { animation: rosieThink 0.9s ease-in-out infinite alternate; }
+.rosie.nudge { animation: rosieNudge 0.7s ease 3; }
+@keyframes rosieThink { to { transform: rotate(-12deg); } }
+@keyframes rosieNudge { 0%, 100% { translate: 0 0; } 30% { translate: 0 -4px; } 60% { translate: 0 1px; } }
+.rosie-note { position: absolute; z-index: 4; box-sizing: border-box; padding: 0.75em 1.9em 0.5em 1em; border: 1px solid rgba(138, 74, 36, 0.26); border-radius: 3px 14px 14px 14px; background: #fffaf0 repeating-linear-gradient(transparent 0 1.55em, rgba(31, 58, 110, 0.07) 1.55em calc(1.55em + 1px)); color: #3b2a1a; font: 400 1em/1.4 "Libre Caslon Text", Georgia, serif; text-align: left; box-shadow: 0 10px 24px -10px rgba(60, 35, 10, 0.45); transform: rotate(-0.5deg); animation: rosieIn 0.28s ease-out; }
+.rosie-note p { margin: 0 0 0.35em; }
+.rosie-note .hand { font-family: var(--hand); font-size: 1.3em; line-height: 1.2; color: #1f3a6e; }
+.rosie-note .sign { margin: 0.15em 0 0; font-family: var(--hand); font-size: 1.2em; color: #8a4a24; text-align: right; }
+.rosie-note .x { position: absolute; top: 0.2em; right: 0.35em; width: 1.6em; height: 1.6em; border: 0; border-radius: 50%; background: none; color: #8a4a24; font-size: 1.1em; line-height: 1; cursor: pointer; }
+.rosie-note .x:hover { background: rgba(138, 74, 36, 0.1); }
+.rosie-note .use { margin: 0.1em 0 0.4em; padding: 0.25em 0.8em; border: 1px solid rgba(31, 58, 110, 0.35); border-radius: 99px; background: none; color: #1f3a6e; font: 600 0.85em/1.2 "Source Sans 3", sans-serif; cursor: pointer; }
+.rosie-note .use:hover { background: rgba(31, 58, 110, 0.07); }
+/* lời nhắn cũ (đã sửa câu sau khi Rosie đọc): chỉ mờ chữ, nền vẫn đục. Trước đây mờ cả hộp nên chữ trên trang lộ qua, đè lên lời
+   nhắn (thầy báo 08/12/2026 khi bấm «Use this sentence»). */
+.rosie-note.stale > :not(.x) { opacity: 0.55; }
+@keyframes rosieIn { from { opacity: 0; transform: rotate(-0.5deg) translateY(-6px); } }
+.reading .rosie { position: static; transform: none; margin-top: 6px; }
+.reading .rosie:hover, .reading .rosie:focus-visible { transform: translateY(-1px); }
+.reading .rosie-note { position: relative; margin: 8px 0 4px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .rosie, .rosie-note, .rosie svg { animation: none !important; transition: none; } }
+.reading .own .rosie-note p { margin: 0 0 0.35em; text-align: left; font-style: normal; }
+.reading .own .rosie-note p.sign { text-align: right; }
+
+/* nút đổi ngôn ngữ giao diện (EN ⇄ VI) */
+.bar .tool.lang b { font-size: 12px; letter-spacing: 0.06em; padding: 0 2px; }
+
+/* «Say it with Rosie»: hàng micro luyện nói (reader.js speakButton) */
+.speak-hot { cursor: pointer; border-radius: 99px; }
+.hot.speak-hot:hover, .hot.speak-hot:focus-visible { background: rgba(231, 169, 51, 0.12); box-shadow: 0 0 0 2px var(--gold); }
+.speak-hot.live { animation: micLive 1.1s ease-in-out infinite; }
+@keyframes micLive { 0%, 100% { box-shadow: 0 0 0 2px rgba(201, 72, 40, 0.75); } 50% { box-shadow: 0 0 0 7px rgba(201, 72, 40, 0.12); } }
+.rosie-note .heard { min-height: 1.4em; }
+.rosie-note .again { font-size: 0.86em; color: #8a6a4a; }
+@media (prefers-reduced-motion: reduce) { .speak-hot.live { animation: none; box-shadow: 0 0 0 3px rgba(201, 72, 40, 0.75); } }

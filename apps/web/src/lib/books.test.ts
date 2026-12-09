@@ -7,7 +7,8 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 const who = vi.hoisted(() => ({ userId: null as string | null, allowed: true }));
 const access = vi.hoisted(() => vi.fn(async () => who.allowed));
 vi.mock("@/lib/auth", () => ({ auth: async () => (who.userId ? { user: { id: who.userId } } : null) }));
-vi.mock("@feedbackme/core-lms", () => ({ canAccessProtectedMedia: access }));
+vi.mock("@feedbackme/core-lms", () => ({ canAccessProtectedMedia: access, enrollInCourse: vi.fn(async () => ({})) }));
+vi.mock("@/lib/site-settings", () => ({ getPaymentEnabled: vi.fn(async () => true) }));
 vi.mock("@feedbackme/db", () => ({
   prisma: { course: { findUnique: async ({ where }: { where: { slug: string } }) => (where.slug === "english-idioms" ? { id: "c1" } : null) } },
 }));

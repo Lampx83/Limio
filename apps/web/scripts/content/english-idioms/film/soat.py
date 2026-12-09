@@ -6,9 +6,18 @@ Không đạt thì đổi hạt giống (tối đa TRIES lần), kéo theo nhữ
 nguồn rồi cho thêm TRIES lượt; vẫn hỏng mới đánh dấu cần người xem (worker báo vào thư tiến độ, xem status232.blockers). Hết lượt vì lỗi máy
 sinh (ComfyUI quá hạn...) thì chờ RETRY_AFTER giây rồi thử lại, tối đa RETRY_ROUNDS vòng.
 Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi; chỉ phụ đề vẽ chồng lên hình mới tính (07/12: 3 clip bị chặn oan).
-Soát bằng máy không bắt được mọi lỗi hình (dáng, tay, trang phục).
+Clip gốc không bao giờ được có phụ đề (thầy 07/12/2026: «khi sinh video bằng LTX thì đừng cho phụ đề vào, phụ đề nếu cần thì đưa vào sau»):
+soát phụ đề nhìn CẢ khung hình (không cắt dải đáy như khuôn video: LTX hay vẽ chữ đúng dải đó, bai601a-c4 lọt vì vậy) ở TEXT_AT
+phần thời lượng clip. Phụ đề chỉ thêm ở bước ráp (VTT, vẽ chữ khi ghép).
+Tay thừa (thầy 07/12: bai601a-c3 ông bố «bị 4 tay»): hỏi Qwen «mỗi người bao nhiêu tay» thì máy trả 2 cho mọi người, kể cả clip
+hỏng. Bắt Qwen kê TỪNG bàn tay kèm chủ của nó rồi tự đếm (extra_hands): một chủ quá 2 tay, hay tổng quá 2 × số người, là hỏng.
+Soát ở HANDS_AT (đầu, giữa, cuối clip) và trên khung. Thử 07/12 (bản đếm cả nhân vật hoạt hình có tay): bắt được clip 4 tay,
+6 clip tốt không báo nhầm, kể cả clip củ khoai có tay — mẫu còn nhỏ, máy vẫn có thể lọt tay thừa.
+Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3 sinh 07/12 bằng lời nhắc mới vẫn có «Beattful, Rosic makes perfect.»;
+chặn thật vẫn là soát rồi sinh lại.
+Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, json, os, subprocess, urllib.request
+import base64, collections, json, os, subprocess, urllib.request
 
 from book1 import HEADS
 from lessons import FRAMES, LESSON_FILMS, split
@@ -17,6 +26,13 @@ SEED, STEP, TRIES = 11, 10, 3
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
 RETRY_AFTER, RETRY_ROUNDS = 1800, 3                     # lỗi máy sinh: chờ 30 phút rồi thử lại, tối đa 3 vòng
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
+TEXT_AT = (0.15, 0.3, 0.45, 0.6, 0.75, 0.92)            # tìm phụ đề ở các phần này của thời lượng clip, trên cả khung hình
+HANDS_AT = (0.05,) + TEXT_AT                             # đếm bàn tay từ gần đầu clip (khung đầu thường đúng, tay mọc thêm khi cử động)
+REAL_AT = (0.25, 0.55, 0.85)                             # soát phi thực tế ở ba lúc; cần hai lúc cùng báo mới tính (một lần nhìn nhầm thì bỏ qua)
+# Chỉ dùng để quét cho người xem (quet_chu.py --real), KHÔNG cho worker tự sinh lại: quét Book 1 ngày 09/12/2026 báo 35/120 clip, xem tay
+# thì phần lớn báo nhầm (bát khoai đặt trên ghế, cốc nước trên bàn, mũ trên đầu, trái tim vẽ cố ý trong «love at first sight»).
+TEXT, LIMBS = "có chữ vẽ vào hình", "thừa tay (một người có hơn hai bàn tay)"
+REAL = "phi thực tế: đồ vật lơ lửng, hay tay dính vào tay áo, nhạc cụ, đồ vật"
 
 
 def _e(people, animals=0, digits=None):
@@ -47,11 +63,42 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
        '"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; text on signs, posters, buses, books or clothes is NOT a subtitle>, '
        '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
-       '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>}')
+       '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
+       '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
+       'false if his hair is short and neat or hidden, null if there is no such man>}')
 ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
             '"signs": <true if there is text on signs, posters, vehicles, books or clothes>}')
+# Đếm cả nhân vật hoạt hình có tay (07/12: củ khoai có tay ở bai601c-c1 không được tính là người nên tổng tay «vượt» 2 × số người, báo nhầm)
+ASK_HANDS = ("Look very carefully at the hands in this animation frame. Answer with JSON only: "
+             '{"hands": [<one entry for EVERY visible hand of any character (humans and cartoon characters with arms), even partly visible, '
+             'even clasped together (two clasped hands are two entries): {"owner": <which character it belongs to, short description>, '
+             '"where": <where it is, e.g. on piano keys, on chest, at hip>}>], '
+             '"people": <number of characters that have arms, humans and cartoon characters alike>}')
+
+
+# Thầy 09/12/2026: «Khá nhiều video phi thực tế, ví dụ practice make perfect thì Pizza lơ lửng trong không khí, cảnh đánh đàn thì tay và tay áo
+# ko đúng». Hỏi riêng hai lỗi đó; vật đang bị ném hay đang rơi thì không tính (quả bóng tung lên là đúng cảnh).
+ASK_REAL = ("Look very carefully at this animation frame for things that could not happen in real life. Answer with JSON only: "
+            '{"floating": <true if a solid object such as food, a plate, a pan, a cup, a book or furniture hangs in mid-air with nothing holding '
+            'or supporting it; an object clearly being thrown, tossed or falling does NOT count>, '
+            '"fused": <true if a hand melts or merges into a sleeve, a piano or other instrument, a table, an object or another hand, '
+            'or if a sleeve or arm passes through a solid object>, '
+            '"what": <one short sentence naming the problem, or "">}')
+
+
+def unreal(seen):
+    return seen.get("floating") is True or seen.get("fused") is True
+
+
+def extra_hands(seen):
+    """Có người thừa tay không, theo danh sách bàn tay Qwen kê: một chủ quá 2 tay, hay tổng quá 2 × số người."""
+    hands = [h for h in seen.get("hands") or [] if isinstance(h, dict)]
+    owners = collections.Counter(str(h.get("owner") or "").strip().lower() for h in hands)
+    people = seen.get("people")
+    if isinstance(people, int) and people > 0 and len(hands) > 2 * people: return True
+    return any(n > 2 for owner, n in owners.items() if owner not in ("", "unknown", "unclear"))
 
 
 def subtitle_in(seen):
@@ -75,7 +122,7 @@ def judge(expect, seen):
     if expect["digits"] is not None:
         got = {int(c) for x in seen.get("numbers") or [] for c in str(x) if c.isdigit()}
         if got != expect["digits"]: out.append(f"chữ số: thấy {sorted(got)}, kịch bản {sorted(expect['digits'])}")
-    if subtitle_in(seen): out.append("có chữ vẽ vào hình")
+    if subtitle_in(seen): out.append(TEXT)
     return out
 
 
@@ -163,8 +210,12 @@ def stale(key, st, seeds):
 
 
 def order(todo, state, md5):
-    """Việc làm được đứng trước, việc đang chờ khung đứng sau; trong mỗi nhóm giữ thứ tự danh sách."""
-    return sorted(todo, key=lambda k: gate(k, state, md5) is not None)
+    """Việc làm được đứng trước, việc đang chờ khung đứng sau; trong mỗi nhóm ẢNH TRƯỚC, CLIP SAU, rồi giữ thứ tự danh sách.
+
+    Thầy 07/12/2026: «tập trung tạo hết ảnh đi đã rồi mới chuyển sang tạo video» — GPU 232 đổi qua lại giữa Qwen-Image-Edit và
+    LTX thì mỗi lần phải nạp lại mô hình vài chục GB. Clip chỉ chạy khi không còn ảnh nào làm được (ảnh còn lại đang chờ người xem,
+    hoặc chờ khung nguồn soát xong). Ảnh vẽ lại vì clip hỏng hết lượt (vòng leo thang) cũng được chen lên trước clip."""
+    return sorted(todo, key=lambda k: (gate(k, state, md5) is not None, split(k)[1][0] == "c"))
 
 
 def lesson_keys(lesson):
@@ -197,6 +248,36 @@ def look(jpeg, question=ASK):
         return parse(json.loads(r.read())["choices"][0]["message"]["content"])
 
 
+def duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True, timeout=60).stdout
+    try: return float(out.strip())
+    except ValueError: return 8.0
+
+
+def text_in_clip(path, d=None):
+    """Có phụ đề hay chữ vẽ chồng lên hình ở bất kỳ thời điểm nào trong TEXT_AT không (nhìn cả khung, không cắt)."""
+    d = d or duration(path)
+    return any(subtitle_in(look(_jpeg(path, round(d * f, 2)), ASK_CLIP)) for f in TEXT_AT)
+
+
+def hands_in_clip(path, d=None):
+    """Có lúc nào một người thừa tay không, xét ở HANDS_AT."""
+    d = d or duration(path)
+    return any(extra_hands(look(_jpeg(path, round(d * f, 2)), ASK_HANDS)) for f in HANDS_AT)
+
+
+def unreal_in_clip(path, d=None):
+    """Clip phi thực tế: ít nhất hai trong REAL_AT cùng thấy vật lơ lửng hay tay dính vào tay áo, đồ vật."""
+    d = d or duration(path)
+    return sum(unreal(look(_jpeg(path, round(d * f, 2)), ASK_REAL)) for f in REAL_AT) >= 2
+
+
+def clip_faults(path):
+    """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay. Rỗng là đạt. Phi thực tế (unreal_in_clip) KHÔNG nằm ở đây: xem REAL_AT."""
+    d = duration(path)
+    return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip)) if check(path, d)]
+
+
 def listen(key):
     """Whisper chạy trong ảnh vidgen-lesson:2 (loi.py --check)."""
     home = os.path.expanduser("~")
@@ -218,14 +299,25 @@ def arthur_capless(key, seen):
     return has_arthur and seen.get("grandfather_cap") is False and "cap" not in shots[i]["img"].lower()
 
 
+def arthur_bushy(key, seen):
+    """Ông Arthur tóc ngắn gọn dưới mũ. Thầy 09/12/2026: khung ông vừa tóc xù vừa đội mũ là sai («tóc xù như này cho mũ vào sao được»),
+    phải sinh lại cả khung lẫn clip, không vá mũ lên. Lỗi sinh ra khi khung mẫu ông đầu trần tóc xù mà lời nhắc lại đòi đội mũ."""
+    film, part = split(key)
+    shots = LESSON_FILMS[film]["shots"]
+    i = FRAMES.index(part)
+    has_arthur = any("arthur" in s["who"] for s in shots[:i + 1]) or "arthur" in shots[0]["who"]
+    return has_arthur and seen.get("grandfather_bushy_hair") is True
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
         seen = look(_jpeg(path))
-        problems = judge(EXPECT[key], seen) if key in EXPECT else (["có chữ vẽ vào hình"] if seen.get("text") else [])
+        problems = judge(EXPECT[key], seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
+        if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
+        if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
         return problems
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
-    if any(subtitle_in(look(_jpeg(path, at, crop=True), ASK_CLIP)) for at in (2, 4.5, 7)): problems.append("có chữ vẽ vào hình")
-    return problems
+    return problems + clip_faults(path)

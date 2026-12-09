@@ -189,6 +189,28 @@
     node.addEventListener("click", shut);
     return node;
   };
+  const WIDE = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
+  const NARROW = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';
+  /** Nút toàn màn hình của khung phim: cả khung (nút, thanh tua) lên toàn màn hình; iPhone không cho thì dùng trình phát của máy. */
+  const widen = (video) => {
+    const node = el("button", { className: "wide" });
+    const dress = () => {
+      const on = !!document.fullscreenElement && document.fullscreenElement === node.parentNode;
+      node.innerHTML = on ? NARROW : WIDE;
+      node.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+      node.title = on ? "Exit full screen" : "Full screen";
+    };
+    dress();
+    document.addEventListener("fullscreenchange", dress);
+    node.addEventListener("click", () => {
+      const screen = node.parentNode;
+      if (document.fullscreenElement === screen) return void Promise.resolve(document.exitFullscreen()).catch(() => {});
+      if (screen.requestFullscreen) return void Promise.resolve(screen.requestFullscreen()).catch(() => video.webkitEnterFullscreen?.());
+      video.webkitEnterFullscreen?.();
+    });
+    if (!document.fullscreenEnabled && !video.webkitEnterFullscreen) node.hidden = true;
+    return node;
+  };
   /** Bức tranh sống dậy: phim chiếu đủ khung hình ngay tại chỗ bức tranh. Chạm vào hình để dừng hay chạy tiếp. */
   function makeScreen(id) {
     const video = el("video", { src: asset(`videos/${id}.mp4`), autoplay: true, playsInline: true });
@@ -196,7 +218,7 @@
     const tap = el("button", { className: "tap" });
     const seek = el("input", { className: "seek", type: "range", min: 0, max: 1000, value: 0 });
     seek.setAttribute("aria-label", "Move through the film");
-    const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm));
+    const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm), widen(video));
     const dress = (state) => {
       node.dataset.state = state;
       tap.innerHTML = `<span class="knob">${state === "ended" ? AGAIN : PLAY}</span>`;
@@ -231,6 +253,7 @@
     const { node, video, restore } = film;
     film = null;
     video.pause();
+    if (document.fullscreenElement === node) Promise.resolve(document.exitFullscreen()).catch(() => {});
     node.remove();
     restore?.();
   }
@@ -286,6 +309,67 @@
     voice.play()?.catch(() => {});
   }
 
+  /**
+   * Chân dung sống (thầy 08/12/2026: «di chuột vào mặt nhân vật thì cho nó chuyển động… không di chuột thì nhân vật cũng tự chuyển
+   * động rồi lại quay lại trạng thái ban đầu»). Clip live-<id>.mp4 cắt khớp ảnh vòm in trên trang và chạy xuôi rồi ngược, nên khung
+   * cuối trùng ảnh: hiện clip lên thay ảnh, cho chạy, hết lượt thì ẩn đi là nhân vật về đúng dáng cũ. Rê chuột vào: chạy lặp đến khi
+   * rời chuột thì chạy nốt lượt đang dở. Để yên: thỉnh thoảng một người trên trang đang mở tự cử động một lượt.
+   */
+  function liveFace(spot) {
+    const video = el("video", { className: "live", muted: true, playsInline: true, preload: "none", disablePictureInPicture: true });
+    video.setAttribute("aria-hidden", "true");
+    video.setAttribute("muted", "");
+    Object.assign(video.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
+    const load = () => { if (!video.src) { video.preload = "auto"; video.src = asset(`videos/live-${spot.id}.mp4`); } };
+    const stop = () => { video.classList.remove("on"); video.loop = false; };
+    video.addEventListener("ended", () => { stop(); video.currentTime = 0; });
+    video.addEventListener("error", () => video.remove());
+    video.wake = (again) => {
+      if (video.classList.contains("on") && !again) return;
+      load();
+      video.loop = again;
+      video.play()?.then(() => video.classList.add("on")).catch(stop);
+    };
+    video.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse" && !turn) video.wake(true); });
+    video.addEventListener("pointerleave", () => { video.loop = false; });
+    // tải sẵn khi trang hiện ra để lúc rê chuột vào nhân vật cử động ngay
+    setTimeout(load, 600);
+    return video;
+  }
+  /**
+   * Tranh ở trang mở đầu Lesson: rê chuột vào thì tranh trôi chậm vào gần (kiểu máy quay lia trên ảnh), rời chuột thì lùi về.
+   * Lớp phủ là chính ảnh trang, cắt đúng khung vòm, nên lúc đứng yên không thấy gì khác trang in.
+   */
+  function drift(n, spot) {
+    const frame = el("div", { className: "drift" });
+    frame.setAttribute("aria-hidden", "true");
+    Object.assign(frame.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
+    const pic = el("div");
+    Object.assign(pic.style, {
+      width: `${100 / spot.w}%`, height: `${100 / spot.h}%`, left: `${(-spot.x / spot.w) * 100}%`, top: `${(-spot.y / spot.h) * 100}%`,
+      backgroundImage: `url("${src(n)}")`, transformOrigin: `${(spot.x + spot.w / 2) * 100}% ${(spot.y + spot.h / 2) * 100}%`,
+    });
+    frame.append(pic);
+    frame.wake = () => {
+      frame.classList.add("on");
+      clearTimeout(frame.rest);
+      frame.rest = setTimeout(() => frame.classList.remove("on"), 4200);
+    };
+    frame.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse" && !turn) { clearTimeout(frame.rest); frame.classList.add("on"); } });
+    frame.addEventListener("pointerleave", () => frame.classList.remove("on"));
+    return frame;
+  }
+  // nhân vật tự cử động: mỗi 6–12 giây một người (không ai đang cử động thì mới gọi người mới)
+  (function idle() {
+    setTimeout(() => {
+      const faces = [...document.querySelectorAll(".side:not([hidden]) :is(video.live, .drift)")];
+      if (!turn && !still.matches && !document.hidden && faces.length && !faces.some((v) => v.classList.contains("on"))) {
+        faces[Math.floor(Math.random() * faces.length)].wake(false);
+      }
+      idle();
+    }, 6000 + Math.random() * 6000);
+  })();
+
   /** Ô vuông thay mã QR và đường dẫn nguồn đã vẽ sẵn trên ảnh trang: chỉ đặt vùng bấm. Khung phim thì thêm nút. */
   function hotspots(side, n) {
     for (const spot of BOOK.pages[n - 1].hot) {
@@ -308,12 +392,231 @@
       });
       sides[side].append(node);
     }
-    for (const spot of BOOK.pages[n - 1].write ?? []) sides[side].append(pen(spot));
+    for (const spot of BOOK.pages[n - 1].write ?? []) {
+      const area = pen(spot);
+      sides[side].append(area);
+      const ask = rosie(sides[side], spot.key, area, spot);
+      if (ask) sides[side].append(ask);
+    }
+    for (const spot of BOOK.pages[n - 1].speak ?? []) {
+      const mic = speakButton(sides[side], spot.key, spot, null);
+      if (mic) sides[side].append(mic);
+    }
+    for (const spot of BOOK.pages[n - 1].live ?? []) sides[side].append(liveFace(spot));
+    for (const spot of BOOK.pages[n - 1].drift ?? []) sides[side].append(drift(n, spot));
     if (gradableOn(n).length) {
       const check = pill("Check my answers", "check-answers", () => checkPage(n, sides[side]));
       sides[side].append(check);
     }
-    if (BOOK.review === n && mistakes().length) sides[side].append(pill(`Practise my mistakes (${mistakes().length})`, "practise-missed", () => openQuiz("mistakes")));
+    if (BOOK.review === n && mistakes().length) sides[side].append(pill(`Practice my mistakes (${mistakes().length})`, "practise-missed", () => openQuiz("mistakes")));
+  }
+
+  /* ───── Rosie: đọc câu tự viết ở ô «Your own sentence», nhắc khi chưa biết viết ─────
+     Nhắc thì làm ngay trên máy (nghĩa, câu hỏi gợi, khung câu). Đọc câu thì gửi lên limio.vn, đường «Câu của tôi»:
+     /api/books/<sách>/own-sentence. Mở sách ngoài limio.vn (tệp, artifact) thì chỉ còn nhắc. */
+  const ROSIE_BOOK = /^https?:$/.test(location.protocol) ? /\/read\/([a-z0-9-]+)\//.exec(location.pathname)?.[1] ?? null : null;
+  const ROSIE_FACE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.2" r="6.4" fill="#f7dfc8" stroke="#8a4a24" stroke-width=".9"/><path d="M5.400 12.600C4.300 8 7.400 3.800 12 3.800s7.700 4.200 6.600 8.800c-.8-1.800-1.900-3-3.400-3.600-2.400 1-6.200 1-8.200-.2-.6 1.300-1 2.300-1.600 3.800z" fill="#b4532a"/><path d="M6.100 9.500c3.200-2.300 8.600-2.300 11.800 0" stroke="#3f8a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="9.900" cy="13.500" r=".75" fill="#3b2a1a"/><circle cx="14.100" cy="13.500" r=".75" fill="#3b2a1a"/><path d="M10.300 16.200c1 .8 2.400.8 3.400 0" stroke="#8a4a24" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>';
+  const ROSIE_WAIT = 15000; // ô trống mà đã chạm vào chừng này lâu: Rosie tự nhắc (một lần mỗi ô)
+  const nudged = new Set();
+  const hintLevel = new Map();
+  const ownIdiom = (key) => {
+    const found = /^l(\d+)\.([os])(\d+)$/.exec(key);
+    if (!found) return null;
+    const set = BOOK.sets ? BOOK.sets[found[1]] : BOOK;
+    return set?.idioms?.[found[3] - 1] ?? null;
+  };
+  const wordsIn = (text) => text.trim().split(/\s+/).filter(Boolean).length;
+  const rosieMeaning = (idiom) => idiom.meaning.replace(/\s+$/, "").replace(/[^.!?]$/, "$&.");
+  const HINTS = [
+    (idiom) => [`“${idiom.name}” means ${rosieMeaning(idiom)}`, "Think of one real moment from your week. Who was there, and what happened?"],
+    (idiom) => ["Start with when and who, then add the idiom.", `For example: “Last Saturday, my brother …” and then “${idiom.name}”.`],
+    () => ["Keep it short: five to twelve words is plenty.", "Say it aloud first, then write it on the lines."],
+  ];
+  const ROSIE_ERRORS = {
+    401: "Sign in on limio.vn and I’ll read your sentence.",
+    403: "Join this course on limio.vn and I’ll read your sentences.",
+    404: "I can’t find this idiom in your course yet.",
+    402: "I’ve read a lot today. Let’s look at it again tomorrow.",
+    429: "I’ve read a lot today. Let’s look at it again tomorrow.",
+  };
+
+  function rosieNote(host, anchor, parts) {
+    host.querySelector(`.rosie-note[data-key="${anchor.key}"]`)?.remove();
+    const note = el("div", { className: "rosie-note", role: "status" });
+    note.dataset.key = anchor.key;
+    for (const part of parts) note.append(part);
+    note.append(el("p", { className: "sign", textContent: "— Rosie" }));
+    const close = el("button", { className: "x", type: "button", textContent: "×", title: "Close" });
+    close.setAttribute("aria-label", "Close Rosie’s note");
+    close.addEventListener("click", () => note.remove());
+    note.prepend(close);
+    for (const type of ["pointerdown", "click", "wheel"]) note.addEventListener(type, (event) => event.stopPropagation());
+    if (anchor.spot) { // trang lật: đặt sát dưới ô viết, gần đáy trang thì đặt lên trên
+      const { x, y, w, h } = anchor.spot, below = y + h < 0.66;
+      Object.assign(note.style, { left: `${Math.max(0.04, Math.min(x, 0.96 - Math.max(w, 0.5))) * 100}%`, width: `${Math.max(w, 0.5) * 100}%`, fontSize: `${Math.max(11, pageW * 0.026)}px`,
+        ...(below ? { top: `calc(${(y + h) * 100}% + 4px)` } : { bottom: `calc(${(1 - y) * 100}% + 6px)` }) });
+      host.append(note);
+    } else anchor.after.after(note);
+    return note;
+  }
+  const say = (text, cls = "") => el("p", { className: cls, textContent: text });
+
+  function rosieHint(host, anchor, idiom) {
+    const level = hintLevel.get(anchor.key) ?? 0;
+    hintLevel.set(anchor.key, (level + 1) % HINTS.length);
+    rosieNote(host, anchor, HINTS[level](idiom).map((line) => say(line)));
+  }
+
+  async function rosieRead(host, anchor, idiom, field, button) {
+    const sentence = field.value.replace(/\s+/g, " ").trim();
+    if (!ROSIE_BOOK) return rosieNote(host, anchor, [say("Open this book on limio.vn and I’ll read your sentence.")]);
+    if (wordsIn(sentence) > 40) return rosieNote(host, anchor, [say("That’s a long one! Try one sentence of up to forty words.")]);
+    button.disabled = true;
+    button.classList.add("busy");
+    const reading = rosieNote(host, anchor, [say("Reading…", "hand")]);
+    try {
+      const res = await fetch(`/api/books/${ROSIE_BOOK}/own-sentence`, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ term: idiom.name, sentence }) });
+      const body = await res.json().catch(() => ({}));
+      reading.remove();
+      if (!res.ok || !body.own) {
+        const text = body.error === "validation_failed" ? "Write a whole sentence, at least three words, and I’ll read it." : ROSIE_ERRORS[res.status] ?? "I couldn’t read it just now. Try again in a moment.";
+        return rosieNote(host, anchor, [say(text)]);
+      }
+      const own = body.own, parts = [];
+      if (own.changed && field.value.replace(/\s+/g, " ").trim() !== own.corrected) {
+        parts.push(say("Here’s how I’d write it:"), say(own.corrected, "hand"));
+        const use = el("button", { className: "use", type: "button", textContent: "Use this sentence" });
+        use.addEventListener("click", () => {
+          field.value = own.corrected;
+          keep(anchor.key, own.corrected);
+          field.dispatchEvent(new Event("input"));
+          // câu trên dòng giờ chính là câu Rosie viết: lời giải thích bên dưới vẫn đúng, không coi là cũ
+          use.closest(".rosie-note")?.classList.remove("stale");
+          use.remove();
+        });
+        parts.push(use);
+      }
+      if (own.note) parts.push(say(own.note));
+      if (!own.usesTerm) parts.push(say(`Can you fit “${idiom.name}” in, with its meaning? ${rosieMeaning(idiom)}`));
+      else if (!own.changed && !own.note) parts.push(say(`That sentence works: “${idiom.name}” is used just right.`));
+      rosieNote(host, anchor, parts);
+    } catch {
+      reading.remove();
+      rosieNote(host, anchor, [say("I couldn’t reach limio.vn. Check the connection and try again.")]);
+    } finally {
+      button.disabled = false;
+      button.classList.remove("busy");
+    }
+  }
+
+  /** Nút Rosie cạnh một ô câu tự viết. `spot` (trang lật) hoặc `after` (chế độ chữ lớn: đặt nút và lời nhắn sau ô). */
+  function rosie(host, key, field, spot) {
+    const idiom = ownIdiom(key);
+    if (!idiom) return null;
+    const button = el("button", { className: "rosie", type: "button", title: `Rosie reads your sentence with “${idiom.name}”, or gives you a hint` });
+    button.innerHTML = `${ROSIE_FACE}<span>Rosie</span>`;
+    button.setAttribute("aria-label", `Ask Rosie about your sentence with “${idiom.name}”`);
+    const anchor = { key, spot, after: button };
+    if (spot) Object.assign(button.style, { left: `${(spot.x + spot.w) * 100}%`, top: `${(spot.y + spot.h) * 100}%`, fontSize: `${Math.max(11, pageW * 0.024)}px` });
+    for (const type of ["pointerdown", "wheel"]) button.addEventListener(type, (event) => event.stopPropagation());
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (wordsIn(field.value) < 3) rosieHint(host, anchor, idiom);
+      else rosieRead(host, anchor, idiom, field, button);
+    });
+    let timer = 0;
+    const wait = () => {
+      clearTimeout(timer);
+      if (nudged.has(key) || wordsIn(field.value) > 0) return;
+      timer = setTimeout(() => {
+        if (document.activeElement !== field || wordsIn(field.value) > 0 || !field.isConnected) return;
+        nudged.add(key);
+        button.classList.add("nudge");
+        rosieHint(host, anchor, idiom);
+      }, ROSIE_WAIT);
+    };
+    field.addEventListener("focus", wait);
+    field.addEventListener("input", () => { clearTimeout(timer); host.querySelector(`.rosie-note[data-key="${key}"]`)?.classList.add("stale"); });
+    field.addEventListener("blur", () => clearTimeout(timer));
+    return button;
+  }
+
+  /* ───── «Say it with Rosie»: luyện nói ngay dưới ô viết (thầy 09/12/2026: «phải nói được», nói trên điện thoại hoặc máy tính) ─────
+     Trình duyệt nghe và chép lời (Web Speech API: Chrome, Edge, Safari), rồi Rosie đọc câu vừa nói qua đúng đường «Câu của tôi». */
+  const Listener = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let listening = null;
+  const MIC_ERRORS = {
+    "not-allowed": "Let limio.vn use your microphone (the browser asks once), then tap again.",
+    "service-not-allowed": "Let limio.vn use your microphone (the browser asks once), then tap again.",
+    "audio-capture": "I can’t find a microphone. Plug one in or use your phone.",
+    network: "I couldn’t hear you through the connection. Try again in a moment.",
+  };
+  function rosieListen(host, anchor, idiom, button) {
+    if (listening) return listening.stop();
+    if (!ROSIE_BOOK) return rosieNote(host, anchor, [say("Open this book on limio.vn and I’ll listen to you.")]);
+    if (!Listener) return rosieNote(host, anchor, [say("This browser can’t listen yet. Try Chrome, Edge or Safari, on your phone or computer.")]);
+    const rec = new Listener();
+    rec.lang = "en-US";
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    let heard = "", failed = "";
+    const live = say("…", "hand heard");
+    rosieNote(host, anchor, [say(`I’m listening. Say a sentence with “${idiom.name}”, then stop.`), live]);
+    rec.onresult = (event) => {
+      heard = [...event.results].map((r) => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
+      live.textContent = heard || "…";
+    };
+    rec.onerror = (event) => { failed = event.error; };
+    rec.onend = () => {
+      listening = null;
+      button.classList.remove("live");
+      if (MIC_ERRORS[failed]) return rosieNote(host, anchor, [say(MIC_ERRORS[failed])]);
+      if (!heard) return rosieNote(host, anchor, [say("I didn’t catch anything. Tap the microphone and try again, a little louder.")]);
+      rosieHeard(host, anchor, idiom, heard);
+    };
+    try {
+      rec.start();
+      listening = rec;
+      button.classList.add("live");
+    } catch {
+      rosieNote(host, anchor, [say("I couldn’t start listening. Tap again in a moment.")]);
+    }
+  }
+  async function rosieHeard(host, anchor, idiom, heard) {
+    const parts = [say("I heard you say:"), say(heard, "hand")];
+    if (wordsIn(heard) < 3) return rosieNote(host, anchor, [...parts, say(`Try a whole sentence, at least three words, with “${idiom.name}”.`)]);
+    rosieNote(host, anchor, [...parts, say("Thinking…", "hand")]);
+    try {
+      const res = await fetch(`/api/books/${ROSIE_BOOK}/own-sentence`, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ term: idiom.name, sentence: heard.slice(0, 400) }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.own) return rosieNote(host, anchor, [...parts, say(ROSIE_ERRORS[res.status] ?? "I couldn’t think about it just now. Try again in a moment.")]);
+      const own = body.own;
+      if (own.changed && own.corrected && own.corrected.toLowerCase() !== heard.toLowerCase()) parts.push(say("Try saying it like this:"), say(own.corrected, "hand"));
+      if (own.note) parts.push(say(own.note));
+      if (!own.usesTerm) parts.push(say(`I didn’t hear “${idiom.name}”. Say it again and put the idiom in. ${rosieMeaning(idiom)}`));
+      else if (!own.changed && !own.note) parts.push(say(`Well said: “${idiom.name}” is used just right.`));
+      parts.push(say("Tap the microphone to say it again.", "again"));
+      rosieNote(host, anchor, parts);
+    } catch {
+      rosieNote(host, anchor, [...parts, say("I couldn’t reach limio.vn. Check the connection and try again.")]);
+    }
+  }
+  /** Nút micro: trang lật đặt đè lên hàng «Say it with Rosie» đã in trên ảnh trang; chế độ chữ lớn biến chính hàng đó thành nút. */
+  function speakButton(host, key, spot, node) {
+    const idiom = ownIdiom(key);
+    if (!idiom) return null;
+    const title = `Say a sentence with “${idiom.name}” out loud; Rosie listens`;
+    const button = node ?? el("button", { className: "hot tile speak-hot", type: "button" });
+    button.title = title;
+    button.setAttribute("aria-label", title);
+    if (node) { node.setAttribute("role", "button"); node.tabIndex = 0; node.classList.add("speak-hot"); }
+    if (spot) Object.assign(button.style, { left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, width: `${spot.w * 100}%`, height: `${spot.h * 100}%` });
+    const anchor = { key: `${key}:speak`, spot, after: button };
+    const go = (event) => { event.stopPropagation(); if (!dragged) rosieListen(host, anchor, idiom, button); };
+    for (const type of ["pointerdown", "wheel"]) button.addEventListener(type, (event) => event.stopPropagation());
+    button.addEventListener("click", go);
+    if (node) node.addEventListener("keydown", (event) => (event.key === "Enter" || event.key === " ") && (event.preventDefault(), go(event)));
+    return button;
   }
 
   /* ───── làm bài ngay trên trang, gom câu sai ───── */
@@ -351,8 +654,8 @@
     const card = el("div", { className: "card" },
       el("h3", { textContent: wrong.length ? "Have another look" : "All correct" }),
       el("p", { className: "score", textContent: `${done.length - wrong.length} / ${done.length}` }));
-    if (wrong.length) card.append(list, el("p", { className: "note", textContent: "The ones you missed are kept. Practise them again at the end of the book, or now." }));
-    if (mistakes().length) card.append(el("div", { className: "actions" }, pill(`Practise my mistakes (${mistakes().length})`, "tool primary", () => openQuiz("mistakes"))));
+    if (wrong.length) card.append(list, el("p", { className: "note", textContent: "The ones you missed are kept. Practice them again at the end of the book, or now." }));
+    if (mistakes().length) card.append(el("div", { className: "actions" }, pill(`Practice my mistakes (${mistakes().length})`, "tool primary", () => openQuiz("mistakes"))));
     openSheet("Your answers", card);
   }
 
@@ -364,7 +667,7 @@
     const front = from.right;
     const back = single ? null : to.left;
     const rigid = [front, back].some((n) => n === 1 || n === total);
-    const count = rigid || still.matches ? 1 : 14;
+    const count = rigid || still.matches ? 1 : core.stripCount(pageW, window.matchMedia("(pointer: coarse)").matches);
     const width = pageW / count;
     leafEl.replaceChildren();
     Object.assign(leafEl.style, { left: `${single ? 0 : pageW}px`, width: `${pageW}px` });
@@ -379,6 +682,12 @@
       if (back !== null) Object.assign(faceBack.style, { backgroundImage: `url("${src(back)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-(pageW - (i + 1) * width)}px 0` });
       faceFront.append(inkLayer(front, i * width));
       if (back !== null) faceBack.append(inkLayer(back, pageW - (i + 1) * width));
+      // bóng gáy theo tờ giấy (thầy 08/12: «có ngay cả khi đang lật… nhạt dần rồi đậm dần»): trang nằm phẳng thì đậm như trang tĩnh,
+      // dựng đứng thì tan hết, nên lúc tờ hạ xuống bóng đã có sẵn, không bật ra đột ngột
+      if (i * width < pageW * 0.16) {
+        faceFront.append(el("div", { className: "gutter", style: `left:${-i * width}px;width:${pageW}px` }));
+        if (back !== null) faceBack.append(el("div", { className: "gutter", style: `left:${-(pageW - (i + 1) * width)}px;width:${pageW}px` }));
+      }
       strip.append(faceFront, faceBack);
       parent.append(strip);
       parent = strip;
@@ -398,6 +707,8 @@
     const angles = core.angles(t, turn.strips.length, bend);
     const shade = (angle) => 0.42 * Math.pow(Math.sin((angle * Math.PI) / 180), 1.5);
     let previous = 0, edge = 0;
+    // theo tiến độ cả tờ chứ không theo dải sát gáy (dải đó dựng lên, hạ xuống rất nhanh nên bóng chớp tắt)
+    leafEl.style.setProperty("--s", Math.abs(Math.cos(Math.PI * t)).toFixed(3));
     turn.strips.forEach((strip, i) => {
       const angle = angles[i];
       strip.style.transform = `rotateY(${-(angle - previous)}deg)`;
@@ -523,6 +834,14 @@
     if (!$("sheet").hidden) {
       if (event.key === "Escape") closeSheet();
       return;
+    }
+    // phim đang toàn màn hình: cách là dừng/chạy, mũi tên tua 5 giây, không lật trang
+    if (film && document.fullscreenElement === film.node) {
+      const { video } = film;
+      if (event.key === " ") video.paused ? video.play()?.catch(() => {}) : video.pause();
+      else if (event.key === "ArrowRight" || event.key === "ArrowLeft") video.currentTime = Math.max(0, video.currentTime + (event.key === "ArrowRight" ? 5 : -5));
+      else return;
+      return void event.preventDefault();
     }
     // đang đứng trong khung phim thì phím mũi tên là để tua, không lật trang
     if (event.target.tagName === "TEXTAREA" || event.target.tagName === "INPUT") return void (event.key === "Escape" && event.target.blur());
@@ -692,7 +1011,10 @@
       if (spot) node.maxLength = Math.round((spot.lines * spot.w * SHEET) / (rowHeight(spot) * 0.86 * 0.42));
       node.addEventListener("input", () => keep(key, node.value));
       slot.append(node);
+      const ask = rosie(article, key, node, null);
+      if (ask) slot.append(ask);
     }
+    for (const node of article.querySelectorAll("[data-speak]")) speakButton(article, node.dataset.speak, null, node);
     for (const item of article.querySelectorAll(".contents li")) {
       const target = Number(item.querySelector("b")?.textContent);
       const link = el("button", {});
@@ -701,7 +1023,7 @@
       item.append(link);
     }
     if (gradableOn(n).length) article.append(pill("Check my answers", "go", () => checkPage(n, article)));
-    if (BOOK.review === n && mistakes().length) article.append(pill(`Practise my mistakes (${mistakes().length})`, "go", () => openQuiz("mistakes")));
+    if (BOOK.review === n && mistakes().length) article.append(pill(`Practice my mistakes (${mistakes().length})`, "go", () => openQuiz("mistakes")));
     const match = article.querySelector(".match");
     if (match) {
       const start = action("Match them on screen");
@@ -742,6 +1064,12 @@
     touch = null;
     if (way) go(index + way);
   });
+  // Bản in (mã QR thay cho nút bấm) chỉ có khi bản dựng kèm book.pdf: hỏi một byte, có thì hiện nút tải.
+  if (location.protocol.startsWith("http")) {
+    fetch(asset("book.pdf"), { headers: { Range: "bytes=0-0" } })
+      .then((res) => { if (res.ok) { $("pdf").href = asset("book.pdf"); $("pdf").hidden = false; } })
+      .catch(() => {});
+  }
   if (!document.documentElement.requestFullscreen) $("full").hidden = true;
   $("full").addEventListener("click", () => {
     const request = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
@@ -826,7 +1154,7 @@
         const left = mistakes().length;
         const actions = el("div", { className: "actions" });
         if (!again || left) actions.append(retry);
-        if (!again && left) actions.append(pill(`Practise my mistakes (${left})`, "tool", () => openQuiz("mistakes")));
+        if (!again && left) actions.append(pill(`Practice my mistakes (${left})`, "tool", () => openQuiz("mistakes")));
         const card = el("div", { className: "card" },
           el("h3", { textContent: score === steps.length ? "All correct" : "Your score" }),
           el("p", { className: "score", textContent: `${score} / ${steps.length}` }),
@@ -958,10 +1286,17 @@
       new ResizeObserver(draw).observe(board);
       return card;
     }
-    if (!steps.length) return openSheet(heading, el("div", { className: "card" }, el("p", { textContent: "No mistakes to practise. Well done." })));
+    if (!steps.length) return openSheet(heading, el("div", { className: "card" }, el("p", { textContent: "No mistakes to practice. Well done." })));
     show();
   }
   $("quiz-open").addEventListener("click", () => openQuiz());
+  // Nút quay về web: trỏ tới đúng bài của trang đang đọc (sách nhiều bài), sách một bài thì về bài đó
+  const lessonLink = () => {
+    const at = reading ? shown : list[index].left ?? list[index].right;
+    const set = BOOK.sets ? BOOK.sets[core.setFor(BOOK.sets, at)] : BOOK;
+    return set?.lessonLink ?? BOOK.lessonLink ?? $("lesson-open").href;
+  };
+  for (const kind of ["pointerdown", "focus", "click"]) $("lesson-open").addEventListener(kind, () => { $("lesson-open").href = lessonLink(); });
 
   /* ───── khởi động ───── */
   function initialPage() {
@@ -976,4 +1311,124 @@
   dress();
   layout();
   if (index > 0) $("hint").classList.add("gone");
+  speakUi();
+  feedbackHub(() => (reading ? shown : currentPage()));
 })();
+
+/**
+ * Góp ý qua Feedback Hub ngay trong sách lật (thầy 08/12/2026: «Khi đọc sách và khi xem video, giáo trình trên web, cho phép dùng cái
+ * feedback hub để góp ý nhé»). Sách là trang tĩnh, không có layout của web, nên tự nạp widget: xin token ở /api/feedback-token
+ * (trả kèm địa chỉ hub và mã dự án), được thì hiện nút «Feedback». Mỗi góp ý mang theo sách, trang đang mở và phim đang xem.
+ * Hub chưa bật hay chưa đăng nhập thì nút vẫn ẩn, sách chạy như cũ.
+ */
+function feedbackHub(pageNow) {
+  const button = document.getElementById("feedback");
+  // mở thử dạng tệp (try_volume.py, file://) thì không có máy chủ để xin token: bỏ qua, không để lỗi lọt vào bảng kiểm
+  if (!button || !window.fetch || !/^https?:$/.test(location.protocol)) return;
+  const slug = (/^\/read\/([^/]+)\//.exec(location.pathname) || [])[1] || "book";
+  fetch("/api/feedback-token", { credentials: "same-origin" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((cfg) => {
+      if (!cfg || !cfg.hub) return;
+      const script = document.createElement("script");
+      script.src = `${cfg.hub}/widget.js`;
+      script.async = true;
+      script.onload = () => {
+        const hub = window.FeedbackHub;
+        if (!hub) return;
+        let lang = "en";
+        try { lang = localStorage.getItem("flip-ui-lang") || document.documentElement.lang || "en"; } catch { /* mặc định tiếng Anh */ }
+        hub.init({
+          project: cfg.project || "limio",
+          hub: cfg.hub,
+          tokenUrl: "/api/feedback-token",
+          fab: false,
+          trigger: "#feedback",
+          locale: lang === "vi" ? "vi" : "en",
+          colorScheme: "light",
+          getContext: () => {
+            const extra = { book: slug, page: String(pageNow()), viewport: `${window.innerWidth}x${window.innerHeight}` };
+            const video = [...document.querySelectorAll("video")].find((v) => v.currentSrc && !v.paused) || [...document.querySelectorAll("video")].find((v) => v.currentSrc && v.currentTime > 0);
+            if (video) {
+              extra.video = decodeURIComponent(video.currentSrc.split("/").pop().split("?")[0]);
+              extra.videoTime = `${Math.floor(video.currentTime / 60)}:${String(Math.floor(video.currentTime % 60)).padStart(2, "0")}`;
+            }
+            return { contentRef: `book:${slug}:page:${pageNow()}`, extra };
+          },
+        });
+        button.hidden = false;
+      };
+      document.head.appendChild(script);
+    })
+    .catch(() => { /* không có hub: giữ nút ẩn */ });
+}
+
+/**
+ * Đổi ngôn ngữ giao diện sách lật Anh ⇄ Việt (thầy 08/12/2026: «khi xem flip book thì có thể chuyển ngôn ngữ»). Chỉ đổi phần khung
+ * (thanh công cụ, chân trang, nhãn số trang, lời nhắc), nội dung trang sách giữ ngôn ngữ của sách. Mặc định là ngôn ngữ của sách
+ * (data-base, sách tiếng Việt đổi thành "vi" qua ui-vi.json); lựa chọn của người đọc được nhớ trong localStorage.
+ */
+function speakUi() {
+  const button = document.getElementById("lang");
+  if (!button) return;
+  // id → [chữ trên nút, nhãn đọc màn hình]; null là giữ nguyên
+  const UI = {
+    en: {
+      "lesson-open": ["Lesson", "Back to the lesson on limio.vn"], "quiz-open": ["Quiz", "Quiz"], "read-open": ["Large text", "Large text"],
+      "contents-open": ["Pages", "All pages"], sound: ["Sound", "Page sound"], zoom: ["Zoom", "Magnify"], pdf: ["PDF", "Download the printed book (PDF)"], feedback: ["Feedback", "Send feedback about this page"],
+      full: [null, "Full screen"], prev: [null, "Previous page"], next: [null, "Next page"], slider: [null, "Go to page"], "sheet-close": ["Close", null],
+      book: [null, "Book. Use the left and right arrow keys to turn pages."], unzoom: ["Fit page", null], invite: ["Read this page in large text", null],
+    },
+    vi: {
+      "lesson-open": ["Bài học", "Quay lại bài học trên limio.vn"], "quiz-open": ["Luyện tập", "Luyện tập"], "read-open": ["Chữ lớn", "Chữ lớn"],
+      "contents-open": ["Trang", "Tất cả các trang"], sound: ["Âm thanh", "Âm thanh lật trang"], zoom: ["Phóng to", "Phóng to"], pdf: ["PDF", "Tải sách in (PDF)"], feedback: ["Góp ý", "Góp ý về trang này"],
+      full: [null, "Toàn màn hình"], prev: [null, "Trang trước"], next: [null, "Trang sau"], slider: [null, "Đến trang"], "sheet-close": ["Đóng", null],
+      book: [null, "Sách. Dùng phím mũi tên trái, phải để lật trang."], unzoom: ["Vừa trang", null], invite: ["Đọc trang này bằng chữ lớn", null],
+    },
+  };
+  const HINT = {
+    en: ["Drag a page corner, click, or use the arrow keys", "Swipe to turn the page. Pinch to zoom."],
+    vi: ["Kéo góc trang, bấm, hoặc dùng phím mũi tên", "Vuốt để lật trang. Chụm hai ngón để phóng to."],
+  };
+  // nhãn số trang do flip-core viết ra (tiếng Anh, hoặc tiếng Việt ở sách tiếng Việt): dịch qua lại
+  const LABEL = {
+    vi: [[/^Back cover$/, "Bìa sau"], [/^Cover$/, "Bìa"], [/^Pages (\d+)–(\d+) of (\d+)$/, "Trang $1–$2 / $3"], [/^Page (\d+) of (\d+)$/, "Trang $1 / $2"], [/^Pages (\d+)–(\d+)$/, "Trang $1–$2"], [/^Page (\d+)$/, "Trang $1"]],
+    en: [[/^Bìa sau$/, "Back cover"], [/^Bìa$/, "Cover"], [/^Trang (\d+)–(\d+) \/ (\d+)$/, "Pages $1–$2 of $3"], [/^Trang (\d+) \/ (\d+)$/, "Page $1 of $2"], [/^Trang (\d+)–(\d+)$/, "Pages $1–$2"], [/^Trang (\d+)$/, "Page $1"]],
+  };
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  let lang = button.dataset.base || "en";
+  try { lang = localStorage.getItem("flip-ui-lang") || lang; } catch { /* trình duyệt chặn bộ nhớ: dùng mặc định */ }
+  const relabel = (node) => {
+    for (const [re, to] of LABEL[lang]) if (re.test(node.textContent)) { node.textContent = node.textContent.replace(re, to); return; }
+  };
+  const apply = () => {
+    for (const [id, [text, label]] of Object.entries(UI[lang])) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (text !== null) {
+        const span = node.querySelector(":scope > span");
+        if (span) span.textContent = text;
+        else { const last = [...node.childNodes].reverse().find((c) => c.nodeType === 3 && c.textContent.trim()); if (last) last.textContent = ` ${text}`; else node.textContent = text; }
+      }
+      if (label !== null) { node.setAttribute("aria-label", label); if (node.hasAttribute("title")) node.title = label; }
+    }
+    const hint = document.getElementById("hint");
+    if (hint) hint.textContent = HINT[lang][coarse ? 1 : 0];
+    const where = document.getElementById("where");
+    if (where) relabel(where);
+    const other = lang === "vi" ? "en" : "vi";
+    button.querySelector("b").textContent = other.toUpperCase();
+    const name = other === "vi" ? "Tiếng Việt" : "English";
+    button.setAttribute("aria-label", name);
+    button.title = name;
+    document.documentElement.lang = lang;
+  };
+  const where = document.getElementById("where");
+  if (where) new MutationObserver(() => relabel(where)).observe(where, { childList: true, characterData: true, subtree: true });
+  button.addEventListener("click", () => {
+    lang = lang === "vi" ? "en" : "vi";
+    try { localStorage.setItem("flip-ui-lang", lang); } catch { /* không nhớ được cũng không sao */ }
+    apply();
+  });
+  apply();
+}

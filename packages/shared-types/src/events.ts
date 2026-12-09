@@ -14,6 +14,9 @@ export const LearningEventType = {
   // lượt đọc, nên cú bấm là dấu vết duy nhất của việc đọc ngoài trang. Payload:
   // LessonPdfOpenedExternalPayload.
   LessonPdfOpenedExternal: "lesson.pdf.opened_external",
+  // Học viên lồng tiếng xong một phim nhà Rosie (English Idioms): đọc thay nhân vật từng câu thoại. Bản ghi âm ở lại
+  // trong trình duyệt, không tải lên máy chủ; payload chỉ mang khoá phim và số đo. Payload: DubTakeCompletedPayload.
+  DubTakeCompleted: "dub.take.completed",
   EnrollmentSectionChanged: "enrollment.section_changed",
   AiTutorAsked: "ai.tutor.asked",
   // Annotation theo vùng chọn trong bài (LessonAnnotation). Payload không mang
@@ -40,6 +43,8 @@ export const LearningEventType = {
   // Câu người học tự đặt với thẻ từ: máy sửa (FlashcardSentenceCheckedPayload, không mang chữ) rồi vẽ (FlashcardSentenceDrawnPayload).
   FlashcardSentenceChecked: "flashcard.sentence.checked",
   FlashcardSentenceDrawn: "flashcard.sentence.drawn",
+  // Nói chuyện với Rosie (phòng nói của sách thành ngữ): một lượt người học nói, máy chuyển chữ rồi Rosie đáp và chỉnh (không mang chữ).
+  SpeakingTurnChecked: "speaking.turn.checked",
   // Nhà 3D của Rosie: nửa số thành ngữ của mỗi bài được treo trong phòng (PalaceItemsAssignedPayload), người học tự
   // đánh giá nhớ hay quên từng bức (PalaceItemRecalledPayload).
   PalaceItemsAssigned: "palace.items.assigned",
@@ -492,6 +497,18 @@ export interface LessonEngagedPayload {
   }>;
 }
 
+/** Một lượt lồng tiếng trọn phim. Mỗi lượt một event, không chống trùng: làm lại là tín hiệu luyện tập thật. */
+export interface DubTakeCompletedPayload {
+  /** Khoá phim trong apps/web/src/lib/dubFilms.ts, vd "couch-potato". */
+  film: string;
+  /** Số câu thoại học viên đọc thay nhân vật. */
+  lines: number;
+  /** Tổng thời lượng các cửa sổ đọc (giây). */
+  speakingSec: number;
+  /** Lượt thứ mấy trong phiên trang (1 = lần đầu). */
+  take: number;
+}
+
 /** Chỉ id: không tiêu đề, không địa chỉ PDF. Mỗi lần bấm một event, không chống trùng. */
 export interface LessonPdfOpenedExternalPayload {
   lessonId: string;
@@ -690,6 +707,28 @@ export interface FlashcardSentenceCheckedPayload {
   contentItemId: string;
   itemId: string;
   usesTerm: boolean;
+  changed: boolean;
+  level: "task" | "process" | "self_regulation";
+  levels: ("task" | "process" | "self_regulation")[];
+  elaboration: "kr" | "kcr" | "km" | "kh" | "elaborated";
+  sourceKind: "llm";
+  promptVersion: string;
+  feedbackLanguage: "en" | "vi";
+  model: string;
+  tokensIn: number;
+  tokensOut: number;
+}
+
+export interface SpeakingTurnCheckedPayload {
+  courseId: string;
+  /** Bài (Lesson) của sách mà phòng nói thuộc về, vd. "english-idioms/1". */
+  room: string;
+  turnIndex: number;
+  /** Thẻ của các thành ngữ trong phòng; `usedItemIds` là những thẻ người học dùng đúng nghĩa ở lượt này. */
+  itemIds: string[];
+  usedItemIds: string[];
+  words: number;
+  durationSec: number;
   changed: boolean;
   level: "task" | "process" | "self_regulation";
   levels: ("task" | "process" | "self_regulation")[];

@@ -55,19 +55,80 @@ class JudgeTest(unittest.TestCase):
 
 
 class ClipTest(unittest.TestCase):
-    """05/12: LTX vẽ phụ đề sai chính tả ở dải đáy của nhiều clip, nhưng khuôn video cắt dải đó đi nên không được tính là hỏng."""
+    """05/12 khuôn video cắt dải đáy nên phụ đề ở đó từng được bỏ qua. 07/12 thầy chốt: clip gốc không được có chữ ở đâu cả
+    (bai601a-c4 có «Pracci makes peferect!» mà vẫn đạt), nên soát cả khung hình, ở nhiều thời điểm trải đều clip."""
 
-    def test_captions_are_looked_for_only_in_the_part_of_the_clip_the_film_shows(self):
-        seen_crops = []
-        kept = soat._jpeg, soat.look, soat.listen
-        soat._jpeg = lambda path, at=None, crop=False: seen_crops.append(crop) or b""
-        soat.look = lambda jpeg, question=None: {"subtitle": False}
+    def test_captions_are_looked_for_on_the_whole_picture_across_the_clip(self):
+        seen = []
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: str((at, crop)).encode()
+        soat.look = lambda jpeg, question=None: seen.append((jpeg.decode(), question)) or {"subtitle": False}
         soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
         finally:
-            soat._jpeg, soat.look, soat.listen = kept
-        self.assertEqual(seen_crops, [True, True, True])
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+        text = [at for at, q in seen if q == soat.ASK_CLIP]
+        self.assertEqual(text, [str((t, False)) for t in (1.2, 2.4, 3.6, 4.8, 6.0, 7.36)])
+        hands = [at for at, q in seen if q == soat.ASK_HANDS]
+        self.assertEqual(hands, [str((t, False)) for t in (0.4, 1.2, 2.4, 3.6, 4.8, 6.0, 7.36)])
+
+    def test_a_caption_at_any_moment_fails_the_clip(self):
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
+        soat.look = lambda jpeg, question=None: {"subtitle": jpeg == b"6.0"}
+        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.duration = lambda path: 8.0
+        try:
+            self.assertEqual(soat.inspect("bai601a-c4", "x.mp4"), ["có chữ vẽ vào hình"])
+        finally:
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+
+    def test_extra_hand_at_any_moment_fails_the_clip(self):
+        # 07/12 bai601a-c3: ông bố chắp tay trước ngực mà vẫn còn tay chống hông; Qwen kê 5 bàn tay cho 2 người ở 15% clip
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
+        four = [{"owner": "girl", "where": "keys"}] * 2 + [{"owner": "man", "where": "chest"}] * 2 + [{"owner": "man", "where": "hip"}]
+        soat.look = lambda jpeg, question=None: ({"people": 2, "hands": four if jpeg == b"1.2" else four[:4]} if question == soat.ASK_HANDS
+                                                 else {"subtitle": False})
+        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.duration = lambda path: 8.0
+        try:
+            self.assertEqual(soat.inspect("bai601a-c3", "x.mp4"), [soat.LIMBS])
+        finally:
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+
+    def _real(self, floating_at):
+        """Clip 8 giây; Qwen báo vật lơ lửng ở những lúc (giây) trong floating_at."""
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
+        soat.look = lambda jpeg, question=None: ({"floating": jpeg.decode() in floating_at, "fused": False} if question == soat.ASK_REAL
+                                                 else {"people": 1, "hands": []} if question == soat.ASK_HANDS else {"subtitle": False})
+        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.duration = lambda path: 8.0
+        try:
+            return [soat.REAL] if soat.unreal_in_clip("x.mp4") else []
+        finally:
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+
+    def test_object_floating_through_the_clip_fails_it(self):
+        # thầy 09/12/2026: practice makes perfect, bánh lơ lửng giữa không trung
+        self.assertEqual(self._real({"2.0", "4.4", "6.8"}), [soat.REAL])
+
+    def test_one_odd_look_is_not_enough_to_fail_the_clip(self):
+        self.assertEqual(self._real({"4.4"}), [])
+
+    def test_realism_is_not_part_of_the_automatic_clip_check(self):
+        # máy báo nhầm nhiều: chỉ người xem danh sách quét mới quyết định vẽ lại
+        kept = soat._jpeg, soat.look, soat.duration
+        soat._jpeg = lambda path, at=None, crop=False: b"x"
+        soat.look = lambda jpeg, question=None: {"floating": True, "fused": True} if question == soat.ASK_REAL else {"subtitle": False, "people": 1, "hands": []}
+        soat.duration = lambda path: 8.0
+        try:
+            self.assertEqual(soat.clip_faults("x.mp4"), [])
+        finally:
+            soat._jpeg, soat.look, soat.duration = kept
 
     def test_crop_is_the_one_the_film_template_uses(self):
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "phim.py")
@@ -117,7 +178,14 @@ class VerdictTest(unittest.TestCase):
     def test_blocked_clips_go_behind_everything_that_can_run(self):
         todo = ["bai002a-c1", "bai002a-c2", "bai002a-F", "bai003a-den"]
         state = {"bai002a-den": {"md5": "m", "ok": True}}
-        self.assertEqual(soat.order(todo, state, {"bai002a-den": "m"}.get), ["bai002a-c1", "bai002a-F", "bai003a-den", "bai002a-c2"])
+        self.assertEqual(soat.order(todo, state, {"bai002a-den": "m"}.get), ["bai002a-F", "bai003a-den", "bai002a-c1", "bai002a-c2"])
+
+    def test_all_runnable_pictures_come_before_any_clip(self):
+        # thầy 07/12: tạo hết ảnh rồi mới sang video (đổi mô hình qua lại tốn thời gian nạp)
+        todo = ["bai601a-c1", "bai601a-c2", "bai605f-den", "bai603b-den"]
+        state = {"bai601a-den": {"md5": "m", "ok": True}, "bai601a-F": {"md5": "m", "ok": True}}
+        md5 = {"bai601a-den": "m", "bai601a-F": "m"}.get
+        self.assertEqual(soat.order(todo, state, md5), ["bai605f-den", "bai603b-den", "bai601a-c1", "bai601a-c2"])
 
     def test_lesson_ready_only_when_all_sixteen_pieces_passed(self):
         keys = [f"bai002{f}-{p}" for f in "abcd" for p in ("den", "F", "T", "P", "c1", "c2", "c3", "c4")]
@@ -140,14 +208,62 @@ class SubtitleVsSceneTextTest(unittest.TestCase):
         self.assertTrue(soat.judge(soat.EXPECT["bai002c-T"], seen(2, text=True)))
 
     def test_clip_checks_the_subtitle_field(self):
-        kept = soat._jpeg, soat.look, soat.listen
+        kept = soat._jpeg, soat.look, soat.listen, soat.duration
+        soat.duration = lambda path: 8.0
         soat._jpeg = lambda path, at=None, crop=False: b""
         soat.look = lambda jpeg, question=None: {"subtitle": False, "signs": True}
         soat.listen = lambda key: {"ok": True, "heard": ""}
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
         finally:
-            soat._jpeg, soat.look, soat.listen = kept
+            soat._jpeg, soat.look, soat.listen, soat.duration = kept
+
+
+class ExtraHandsTest(unittest.TestCase):
+    """Hỏi «mỗi người mấy tay» thì Qwen luôn trả 2 (07/12, cả clip 4 tay); bắt nó kê từng bàn tay rồi tự đếm."""
+
+    def hands(self, *owners):
+        return [{"owner": o, "where": "x"} for o in owners]
+
+    def test_normal_people_pass_even_when_hands_are_hidden(self):
+        self.assertFalse(soat.extra_hands({"people": 2, "hands": self.hands("girl", "girl", "man", "man")}))
+        self.assertFalse(soat.extra_hands({"people": 2, "hands": self.hands("man")}))
+        self.assertFalse(soat.extra_hands({}))
+
+    def test_one_owner_with_three_hands_fails(self):
+        self.assertTrue(soat.extra_hands({"people": 3, "hands": self.hands("Man", "man ", "man", "girl")}))
+
+    def test_more_hands_than_two_per_person_fails(self):
+        self.assertTrue(soat.extra_hands({"people": 2, "hands": self.hands("a", "b", "c", "d", "e")}))
+
+    def test_unknown_owner_is_not_counted_as_one_person(self):
+        self.assertFalse(soat.extra_hands({"people": 3, "hands": self.hands("unknown", "unknown", "unknown")}))
+
+    def test_frame_with_an_extra_hand_fails(self):
+        kept = soat._jpeg, soat.look
+        soat._jpeg = lambda path, at=None, crop=False: b""
+        soat.look = lambda jpeg, question=soat.ASK: ({"people": 2, "hands": self.hands("man", "man", "man")} if question == soat.ASK_HANDS
+                                                     else {**seen(2, 1), "subtitle": False})
+        try:
+            self.assertEqual(soat.inspect("bai002a-P", "x.png"), [soat.LIMBS])
+        finally:
+            soat._jpeg, soat.look = kept
+
+
+class ScanTextTest(unittest.TestCase):
+    """quet_chu.py: quét lại clip đã sinh; clip có chữ mất kết quả soát để worker soát lại và sinh lại."""
+
+    def test_scan_lists_clips_with_writing_and_skips_errors(self):
+        import quet_chu
+        def check(path):
+            if path.endswith("bai601b-c1.mp4"): raise RuntimeError("máy soát bận")
+            return path.endswith("bai601a-c4.mp4")
+        self.assertEqual(quet_chu.scan(["bai601a-c4", "bai601b-c1", "bai602a-c1"], check, log=lambda *a: None), ["bai601a-c4"])
+
+    def test_mark_forgets_the_verdict_but_keeps_the_tries(self):
+        import quet_chu
+        state = {"bai601a-c4": {"md5": "m", "ok": True, "tries": 2, "review": True}}
+        self.assertEqual(quet_chu.mark(state, ["bai601a-c4"])["bai601a-c4"], {"md5": None, "ok": False, "tries": 2})
 
 
 class EscalationTest(unittest.TestCase):
@@ -225,3 +341,19 @@ class LongerClipTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArthurHairTest(unittest.TestCase):
+    """Thầy 09/12/2026: ông Arthur vừa tóc xù vừa đội mũ là khung hỏng, phải sinh lại."""
+
+    def test_bushy_hair_under_the_cap_fails_a_frame_with_arthur(self):
+        self.assertTrue(soat.arthur_bushy("bai501a-den", {"grandfather_cap": True, "grandfather_bushy_hair": True}))
+
+    def test_short_hair_under_the_cap_passes(self):
+        self.assertFalse(soat.arthur_bushy("bai501a-den", {"grandfather_cap": True, "grandfather_bushy_hair": False}))
+
+    def test_films_without_arthur_are_not_judged_on_his_hair(self):
+        self.assertFalse(soat.arthur_bushy("bai001c-den", {"grandfather_bushy_hair": True}))
+
+    def test_the_frame_question_asks_about_his_hair(self):
+        self.assertIn("grandfather_bushy_hair", soat.ASK)

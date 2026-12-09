@@ -29,6 +29,8 @@ const PRIVATE_PREFIXES = [
   "/exam",
   "/exam-take",
   "/play",
+  // Lồng tiếng phim nhà Rosie: trang của người đã đăng nhập.
+  "/dub",
   "/join",
   "/enroll",
   "/signin",
@@ -46,6 +48,8 @@ const PRIVATE_PREFIXES = [
   "/decks",
   // Trang điểm danh QR của sinh viên, chỉ mở bằng mã đang chiếu.
   "/diem-danh",
+  // Phòng nói với Rosie của sách thành ngữ (mở từ mã QR trên sách), cần đăng nhập.
+  "/talk",
 ];
 
 /**

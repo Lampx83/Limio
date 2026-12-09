@@ -1,9 +1,12 @@
 """In sách mẫu (chạy trên server có Playwright, ví dụ trong image vidgen-render):
 
-    python3 render.py <thư mục dựng bởi build-book.ts>
+    python3 render.py <thư mục dựng bởi build-book.ts>          # bản đọc online cho sách lật (mặc định)
+    python3 render.py <thư mục dựng bởi build-book.ts> --pdf    # chỉ bản in: book.pdf, print-pages/, khi có người yêu cầu
 
-Hai bản từ một tệp: bản in (còn mã QR) ra book.pdf, print-pages/NN.jpg và qr.json (chỗ từng mã, để check.py giải mã thử);
-bản đọc online (lớp .online: nút vuông thay mã) ra pages/NN.jpg cho sách lật và book.json (vùng bấm, chỗ gõ chữ theo tỉ lệ trang).
+Hai bản từ một tệp: bản đọc online (lớp .online: nút vuông thay mã) ra pages/NN.jpg cho sách lật và book.json (vùng bấm, chỗ gõ chữ
+theo tỉ lệ trang); bản in (còn mã QR) ra book.pdf, print-pages/NN.jpg để check.py giải mã thử. PDF chỉ sinh khi được yêu cầu
+(thầy dặn 08/12/2026): mỗi lần dựng tự động mà in PDF thì tốn ~250 MB và vài phút cho một tệp không ai dùng.
+Lượt nào cũng đo cả hai bản và ghi qr.json, nên trang in tràn chữ vẫn bị bắt ngay cả khi không in PDF.
 Phông chưa tải được hay trang nào tràn chữ thì dừng với mã lỗi.
 """
 import json
@@ -38,6 +41,9 @@ PROBE = """(fonts) => {
         const lines = Math.max(1, Math.floor(r.h / pitch + 0.05));
         return { key: el.dataset.write, lines, ...r, h: lines * pitch };
       }),
+      speak: [...page.querySelectorAll('[data-speak]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ key: el.dataset.speak, ...rect(el) })),
+      live: [...page.querySelectorAll('[data-live]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ id: el.dataset.live, ...rect(el) })),
+      drift: [...page.querySelectorAll('[data-drift]')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
       codes: [...page.querySelectorAll('.qr-code')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
     };
   });
@@ -77,7 +83,7 @@ def spot(h):
     return out
 
 
-def main(folder):
+def main(folder, pdf=False):
     base = Path(folder).resolve()
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -86,21 +92,33 @@ def main(folder):
         page.evaluate("async () => { await Promise.all([...document.fonts].map(f => f.load())); await document.fonts.ready; }")
         fonts = json.loads((base / 'fonts.json').read_text()) if (base / 'fonts.json').exists() else FONTS
         printed = page.evaluate(PROBE, fonts)
-        shoot(page, printed["pages"], base / "print-pages")
-        page.pdf(path=str(base / "book.pdf"), prefer_css_page_size=True, print_background=True)
+        if pdf:
+            shoot(page, printed["pages"], base / "print-pages")
+            page.pdf(path=str(base / "book.pdf"), prefer_css_page_size=True, print_background=True)
         page.evaluate("() => document.documentElement.classList.add('online')")
         online = page.evaluate(PROBE, fonts)
-        shoot(page, online["pages"], base / "pages")
+        if not pdf:
+            shoot(page, online["pages"], base / "pages")
         browser.close()
     out = [{"n": s["n"], "hot": [spot(h) for h in s["hot"]],
             "write": [{"key": w["key"], "lines": w["lines"], **fractions(w)} for w in s["write"]]} for s in online["pages"]]
-    (base / "book.json").write_text(json.dumps({"width": 1440, "height": 1776, "pages": out}))
+    # chân dung sống: ảnh vòm có clip live-<id>.mp4 cắt khớp (live_faces.py) thì sách lật cho nhân vật cử động
+    for page, s in zip(out, online["pages"]):
+        live = [{"id": l["id"], **fractions(l)} for l in s["live"] if (base / "assets" / f"live-{l['id']}.mp4").exists()]
+        if live:
+            page["live"] = live
+        if s.get("speak"):                                           # luyện nói «Say it with Rosie»: cả hàng là nút micro (reader.js)
+            page["speak"] = [{"key": k["key"], **fractions(k)} for k in s["speak"]]
+        if s["drift"]:                                               # tranh mở đầu Lesson: rê chuột thì tranh trôi chậm (reader.js)
+            page["drift"] = [fractions(d) for d in s["drift"]]
+    if not pdf:
+        (base / "book.json").write_text(json.dumps({"width": 1440, "height": 1776, "pages": out}))
     (base / "qr.json").write_text(json.dumps({s["n"]: [fractions(c) for c in s["codes"]] for s in printed["pages"] if s["codes"]}))
     over = [(kind, s["n"], s["over"]) for kind, info in (("in", printed), ("online", online)) for s in info["pages"] if s["over"] > 1]
     missing, broken = printed["missing"], printed["broken"]
-    print(f"{len(out)} trang; tràn chữ: {over or 'không'}; phông thiếu: {missing or 'không'}; ảnh hỏng: {broken or 'không'}")
+    print(f"{len(out)} trang{' (bản in, ra book.pdf)' if pdf else ''}; tràn chữ: {over or 'không'}; phông thiếu: {missing or 'không'}; ảnh hỏng: {broken or 'không'}")
     sys.exit(1 if over or missing or broken else 0)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], pdf="--pdf" in sys.argv[2:])

@@ -41,7 +41,7 @@ export default async function AdminStoragePage() {
   const pct = (n: number) => (r.totalBytes > 0 ? Math.round((n / r.totalBytes) * 100) : 0);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-6 lg:px-6">
+    <main>
       <AdminSectionTabs section="commerce" />
       <h1 className="text-h1">Dung lượng lưu trữ</h1>
       <p className="mt-1 text-meta">

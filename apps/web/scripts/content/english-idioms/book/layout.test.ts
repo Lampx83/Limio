@@ -121,7 +121,7 @@ describe("dàn trang sách", () => {
       expect(next - first, idiom.name).toBe(idiom.origin ? 4 : 2);
       if (!idiom.origin) continue;
       expect(sections[first + 1]).toContain("story-plate");
-      expect(sections[first + 2]).toContain("The story behind it");
+      expect(sections[first + 2]).toContain(idiom.origin.kind === "words" ? "<h3>Behind the words</h3>" : "<h3>Did you know?</h3>");
     }
   });
 

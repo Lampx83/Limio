@@ -62,25 +62,45 @@ export async function resolveTextToSpeech(openai: OpenAI, language: string = "vi
 }
 
 /**
+ * Máy chuyển chữ tự host tương thích OpenAI (vspeech trên mạng nội bộ, `SELF_HOSTED_STT_URL`, vd http://10.2.13.54:8000).
+ * Thêm ngày 08/12/2026: ví OpenAI hết tiền («429 You have no credits remaining») nên mọi đường nói bằng mic, kể cả phòng nói với
+ * Rosie, báo lỗi. Chỉ đặt biến này trên máy chủ với tới được mạng nội bộ đó (limio.vn); máy khác bỏ trống thì như cũ.
+ */
+function selfHostedTranscriber(): Transcriber | undefined {
+  const base = process.env.SELF_HOSTED_STT_URL?.trim();
+  if (!base) return undefined;
+  const client = new OpenAI({ baseURL: `${base.replace(/\/+$/, "")}/v1`, apiKey: "self-hosted", timeout: 45_000, maxRetries: 0 });
+  return openAiTranscriber(client, process.env.SELF_HOSTED_STT_MODEL?.trim() || "whisper-large-v3");
+}
+
+/**
  * Bộ chuyển chữ cho MỌI đường học viên nói bằng mic (câu mở, hội thoại, đóng vai, xem thử, bài nói nộp giảng viên).
- * Đã cấu hình dịch vụ phân tích tiếng nói nội bộ (`speech_analysis.base_url` + `.api_key`) thì gọi nó trước — giọng nói ở lại máy chủ của mình, và có
- * thêm các đoạn có tiếng (VAD) để đo chỗ ngừng chính xác hơn; bận, quá giờ, mạng hay phản hồi lỗi thì tự rơi về Whisper qua OpenAI như trước.
- * Chưa cấu hình thì trả `undefined` để nơi gọi dùng đường Whisper cũ nguyên vẹn.
+ * Thứ tự: dịch vụ phân tích tiếng nói nội bộ (`speech_analysis.base_url` + `.api_key`, có VAD đo chỗ ngừng) → máy chuyển chữ tự host
+ * (`SELF_HOSTED_STT_URL`) → Whisper qua OpenAI. Tầng nào bận, quá giờ, lỗi mạng hay phản hồi lỗi thì tự rơi xuống tầng sau.
+ * Không cấu hình tầng nội bộ nào thì trả `undefined` để nơi gọi dùng đường Whisper cũ nguyên vẹn.
  *
  * Khách hàng OpenAI chỉ được tạo khi thật sự phải rơi về Whisper: dịch vụ chạy được thì thiếu cấu hình OpenAI không lộ ra.
  */
 export async function resolveTranscriber(getOpenai: () => Promise<OpenAI>): Promise<Transcriber | undefined> {
+  const openaiWhisper: Transcriber = async (audio, opts) => openAiTranscriber(await getOpenai())(audio, opts);
+  const selfHosted = selfHostedTranscriber();
+  const afterService = selfHosted
+    ? withSpeechFallback(selfHosted, openaiWhisper, (reason) => console.warn(`[speech] máy chuyển chữ tự host không dùng được (${reason}): dùng Whisper qua OpenAI`))
+    : openaiWhisper;
+
+  const next = selfHosted ? "dùng máy chuyển chữ tự host" : "dùng Whisper qua OpenAI";
+
   const baseUrl = await optionalSecret("speech_analysis.base_url");
-  if (!baseUrl) return undefined;
+  if (!baseUrl) return selfHosted ? afterService : undefined;
   const apiKey = await optionalSecret("speech_analysis.api_key");
   if (!apiKey) {
-    console.warn("[speech] đã có speech_analysis.base_url nhưng thiếu speech_analysis.api_key: dùng Whisper qua OpenAI");
-    return undefined;
+    console.warn(`[speech] đã có speech_analysis.base_url nhưng thiếu speech_analysis.api_key: ${next}`);
+    return selfHosted ? afterService : undefined;
   }
   return withSpeechFallback(
     speechServiceTranscriber({ baseUrl, apiKey }),
-    async (audio, opts) => openAiTranscriber(await getOpenai())(audio, opts),
+    afterService,
     // Chỉ ghi MÃ lý do (busy, timeout, network, http_5xx, bad_response), không ghi chữ hay âm thanh.
-    (reason) => console.warn(`[speech] dịch vụ phân tích tiếng nói không dùng được (${reason}): dùng Whisper qua OpenAI`),
+    (reason) => console.warn(`[speech] dịch vụ phân tích tiếng nói không dùng được (${reason}): ${next}`),
   );
 }

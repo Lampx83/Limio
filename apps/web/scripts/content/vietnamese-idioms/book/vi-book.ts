@@ -18,6 +18,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const SRC = join(HERE, "..");
 
 export const BOOK_NAME = "Thành ngữ Việt";
+/** Tác giả, viết có dấu (sách tiếng Anh viết không dấu, xem AUTHORS trong english-idioms/book/volume.ts). Thầy dặn 08/12/2026. */
+export const TAC_GIA = ["Phạm Xuân Lâm", "Nguyễn Thị Huyền", "Phạm Thảo", "Nguyễn Đình Báu"];
 export const FONTS = "Playfair+Display&family=Lora:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@400;600;700";
 export const FONT_FAMILIES = ["Playfair Display", "Lora", "Be Vietnam Pro"];
 
@@ -99,18 +101,18 @@ export function buildPages(
   add({
     cls: `cloth cloth${((volume.number - 1) % COVER_CLOTHS) + 1}`, folio: false, frame: false,
     art: `${coverWall(volume)}<div class="cover-label">${heroFile ? `<img class="plate wide" src="${heroFile}" alt="">` : ""}
-      <div class="cover-ttl"><h1>${BOOK_NAME}</h1><i class="cover-rule"></i><p>Book ${volume.number}: ${esc(volume.name.replace(/\s*\(tên làm việc\)/, ""))}</p></div></div>`,
+      <div class="cover-ttl"><h1>${BOOK_NAME}</h1><i class="cover-rule"></i><p>Book ${volume.number}: ${esc(volume.name.replace(/\s*\(tên làm việc\)/, ""))}</p><p class="cover-author">${TAC_GIA.map((a) => `<span>${a}</span>`).join("")}</p></div></div>`,
   });
   add({ cls: "cover-in", folio: false, frame: false, body: "" });
   add({
     cls: "title-page", folio: false,
     body: `<h1>${BOOK_NAME}</h1><p class="sub">Học cùng nhà Bống ở một ngõ nhỏ Hà Nội</p>${fleuron("sprig")}
-      <p class="what">Book ${volume.number}: ${esc(volume.name.replace(/\s*\(tên làm việc\)/, ""))}</p><p class="who">Limio</p>`,
+      <p class="what">Book ${volume.number}: ${esc(volume.name.replace(/\s*\(tên làm việc\)/, ""))}</p><p class="who">${TAC_GIA.map((a) => `<span>${a}</span>`).join("")}</p><p class="house">Limio</p>`,
   });
   add({
     cls: "imprint", folio: false,
     body: `<div class="ex-libris"><p>Quyển sách này của</p><i></i></div>${fleuron("sprig")}
-      <div class="notes"><p><em>${BOOK_NAME}. Book ${volume.number}.</em><br>Tháng 12 năm 2026. Limio, limio.vn.</p>
+      <div class="notes"><p><em>${BOOK_NAME}. Book ${volume.number}.</em><br>Tác giả: ${TAC_GIA.slice(0, -1).join(", ")} và ${TAC_GIA.at(-1)}.<br>Tháng 12 năm 2026. Limio, limio.vn.</p>
       <p>Bản nháp: tên sách, tên nhân vật và nội dung còn đang chờ duyệt. Chưa có người bản ngữ soát.</p>
       <p>Tranh, phim và âm thanh làm với Vidgen, vidgen.vn.</p>
       <p>Chữ: Playfair Display, Lora, Be Vietnam Pro.</p></div>`,

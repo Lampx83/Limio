@@ -17,9 +17,16 @@ class AutoBookTest(unittest.TestCase):
         self.assertTrue(got["intro601"].endswith("gioithieu-l601en-01.mp4"))
         self.assertTrue(got["bai601c"].endswith("l601/rosie-bai601c.mp4"))
 
-    def test_next_number_follows_the_highest_existing_build(self):
+    def test_next_number_follows_the_last_successful_build(self):
+        # lượt lỗi để lại b1-12, b1-13 dở dang: không đẩy số lên, dựng lại đúng số sau bản thành công
+        self.assertEqual(a.next_number(["b1-9", "b1-11", "b1-12", "b1-13"], 11), 12)
+        # mất latest.json thì theo bản lớn nhất trên đĩa
         self.assertEqual(a.next_number(["b1-9", "b1-11", "b501-3", "lat1", "b1-x"]), 12)
         self.assertEqual(a.next_number([]), 1)
+
+    def test_stale_keeps_the_newest_builds_on_the_root_disk(self):
+        names = ["b1-69", "b1-70", "b1-71", "b1-72", "auto-b70", "auto-b69.dang-do-1", "b-auto-68", "b-auto-72", "assets30", "b501-3", "song"]
+        self.assertEqual(a.stale(names, 3, 72), ["auto-b69.dang-do-1", "b-auto-68", "b1-69"])
 
 
 if __name__ == "__main__":

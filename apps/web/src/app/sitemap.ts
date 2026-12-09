@@ -2,6 +2,9 @@ import { unstable_cache } from "next/cache";
 import type { MetadataRoute } from "next";
 import { prisma } from "@feedbackme/db";
 import { absoluteUrl } from "@/lib/seo";
+import { models3dOf } from "@/lib/ar/models3d";
+import models3d from "@/lib/ar/models3d.json";
+import { IDIOMS_LANDING_LANGUAGES, IDIOMS_SLUG, idiomsLandingPath } from "@/lib/idiomsLanding";
 
 /**
  * `/sitemap.xml`
@@ -11,6 +14,9 @@ import { absoluteUrl } from "@/lib/seo";
  *  - `/catalog/[slug]` của mọi khoá đã publish (trang giới thiệu luôn công khai)
  *  - `/learn/[slug]/lessons/[id]` chỉ của khoá `publicAccess` — khoá khác sẽ
  *    redirect về signin, đưa vào sitemap là tự khai báo link hỏng với Google.
+ *  - trang giới thiệu riêng của khoá (`/english-idioms`, hai bản ngôn ngữ kèm
+ *    hreflang) và trang nhân vật 3D `/3d/<khoá>/<mã>` của khoá đã publish.
+ *  Không đưa sách lật `/read/…`: cần đăng nhập.
  *
  * Sinh động từ DB nên khoá mới publish có mặt ngay, không cần deploy lại.
  */
@@ -106,5 +112,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...courseRoutes, ...lessonRoutes];
+  const published = new Map(courses.map((c) => [c.slug, c]));
+  const idioms = published.get(IDIOMS_SLUG);
+  const idiomsLastMod = idioms ? (idioms.updatedAt ?? idioms.publishedAt ?? undefined) : undefined;
+  // Hai bản ngôn ngữ là hai URL, mỗi URL khai cả nhóm hreflang (Google yêu cầu khai hai chiều).
+  const languages = Object.fromEntries(
+    Object.entries(IDIOMS_LANDING_LANGUAGES).map(([l, p]) => [l, absoluteUrl(p)]),
+  );
+  const landingRoutes: MetadataRoute.Sitemap = idioms
+    ? (["en", "vi"] as const).map((lang) => ({
+        url: absoluteUrl(idiomsLandingPath(lang)),
+        ...(idiomsLastMod ? { lastModified: idiomsLastMod } : {}),
+        changeFrequency: "weekly",
+        priority: 0.9,
+        alternates: { languages },
+      }))
+    : [];
+
+  const model3dRoutes: MetadataRoute.Sitemap = Object.keys(models3d)
+    .filter((slug) => published.has(slug))
+    .flatMap((slug) =>
+      models3dOf(slug).map((m) => ({
+        url: absoluteUrl(`/3d/${slug}/${m.id}`),
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      })),
+    );
+
+  return [...staticRoutes, ...landingRoutes, ...courseRoutes, ...model3dRoutes, ...lessonRoutes];
 }

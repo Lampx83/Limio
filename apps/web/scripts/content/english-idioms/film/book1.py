@@ -17,13 +17,15 @@ def F(idiom, hl, en, sense, ask, *shots):
     return dict(idiom=idiom, literal="", vi="", en=en, hl=hl, sense_en=sense, ask_en=ask, shots=list(shots))
 
 
+# thầy 09/12/2026: «practice make perfect thì Pizza lơ lửng trong không khí» — cảnh 1 bai601a từng xin bánh bay lên và bánh treo trên đèn,
+# máy vẽ ra bánh đứng yên giữa không trung; nay bánh nằm trong chảo, không có gì treo lơ lửng.
 def films(approved):
     """approved: phim đã có (lessons.py), để lấy lại «couch potato»."""
     out = {
         # ——— Lesson 1 · Working Hard and Taking It Easy
         "bai601a": F("practice makes perfect", "practice makes perfect", "doing something again and again makes you good at it", "Try, try again", "Practice that makes things",
-            s(["ben", "rosie"], None, "in the family kitchen, many lopsided flat pancakes lie all over the floor and one even hangs from the ceiling lamp; the little girl holds a frying pan with one perfectly round golden pancake flying above it and the broad ginger-bearded man claps; exactly two people",
-              "the little girl flips a pancake high into the air while the man ducks", BEN, "Rosie, practice makes perfect, even with pancakes all over the floor!", "the pancake lands neatly in the pan and both of them cheer"),
+            s(["ben", "rosie"], None, "in the family kitchen, a few lopsided flat pancakes lie on the floor; the little girl holds a frying pan with both hands and one perfectly round golden pancake lies flat inside the pan, and the broad ginger-bearded man claps; nothing hangs in the air; exactly two people",
+              "the little girl shakes the pan gently and the pancake slides to the middle of the pan", BEN, "Rosie, practice makes perfect, even with pancakes all over the floor!", "the little girl lifts the pan proudly and both of them cheer"),
             s(["dani", "tilly"], None, "on a sunny soccer ball pitch, the athletic woman in the turquoise track jacket places a soccer ball on the grass and the girl with the high white-blonde ponytail gets ready to kick it towards a small goal; exactly two people",
               "the girl takes a few steps back and looks at the ball", DANI, "Do it again and again, and you will get really good.", "the girl nods and runs up to the ball"),
             s([], "F", "the same soccer ball pitch with the same two people and nobody else: the ball is inside the goal net, the girl jumps with both arms raised and the woman in the track jacket gives a thumbs up; exactly two people",

@@ -52,10 +52,10 @@ describe("đọc một Book (năm bài) từ khoá", () => {
     }
   });
 
-  it("chỗ trống chen giữa thành ngữ (fall ____ in love) vẫn có đáp án", () => {
-    const fill = volume.lessons[2]!.quiz.fills.find((f) => f.stem === "fall ____ in love")!;
+  it("điền từ còn thiếu của chính thành ngữ (fall in ____ → love), không phải từ thêm vào", () => {
+    const fill = volume.lessons[2]!.quiz.fills.find((f) => f.stem === "fall in ____")!;
     expect(fill.accept).toContain(fill.answer);
-    expect(fill.answer).toBe("deeply");
+    expect(fill.answer).toBe("love");
   });
 
   it("thiếu quiz của một bài thì báo lỗi", () => {
@@ -110,7 +110,7 @@ describe("dàn trang Book 1", () => {
     expect(Object.keys(volumeData(volume).films)).toEqual([]);
   });
 
-  it("bài nào đủ phim thì khung tranh thành khung phim, vẫn là tranh có dấu AR và phim có tên trong sách lật", () => {
+  it("bài nào đủ phim thì khung phim là ảnh của phim, tranh mực có dấu AR sang trang chữ kế bên (thầy 08/12)", () => {
     const filmed = readVolume(source, (code) => code === 601);
     const page = renderVolume(filmed, qr, () => true);
     for (const x of "abcdef") expect(page).toContain(`data-video="bai601${x}"`);
@@ -118,8 +118,57 @@ describe("dàn trang Book 1", () => {
     expect(page).not.toContain('data-video="bai602a"');
     expect(page.match(/class="ar-seal"/g)).toHaveLength(30);
     expect(page).toContain('src="assets/1-1.webp"');            // vẫn đúng tranh đã làm tệp nhận diện AR
+    for (const x of "abcdef") expect(page).toContain(`data-video="bai601${x}" data-onpage><img src="assets/phim-bai601${x}.jpg"`);
+    expect(page.match(/<figure class="ink-ar"><img class="headpiece " src="assets\/1-[1-6]\.webp" alt=""><span class="ar-seal"/g)).toHaveLength(6);
     expect(Object.keys(volumeData(filmed).films).sort()).toEqual(["bai601a", "bai601b", "bai601c", "bai601d", "bai601e", "bai601f", "intro601"]);
     expect(Object.keys(volumeData(filmed).sets)).toEqual(["601", "602", "603", "604", "605"]);
+  });
+
+  it("có video bài hát thì thêm trang «Sing along»: phát ngay trên trang, mã QR, lời in đậm thành ngữ kèm đúng số trang (thầy 08/12)", () => {
+    expect(html).not.toContain("Sing along");
+    const sung = readVolume(source, () => false, () => false, (n, lesson) => n === 1 && !lesson);
+    const page = renderVolume(sung, qr, () => true);
+    const all = page.split('<section class="page ').slice(1);
+    const at = all.findIndex((x) => x.includes("<h2>Sing along</h2>"));
+    const song = all[at]!;
+    expect(all.length % 4).toBe(0);
+    expect(song).toContain('data-video="song1" data-onpage><img src="assets/phim-song1.jpg"');
+    expect(codes(song)).toEqual(["eis1"]);
+    expect(bookLinkTarget("eis1")).toBe("/read/english-idioms/videos/song1.mp4");
+    expect(song).toContain("9 idioms from this book");
+    // mỗi thành ngữ in đậm trỏ đúng trang tranh của nó
+    const marks = [...song.matchAll(/<b>([^<]+)<\/b><sup>(\d+)<\/sup>/g)];
+    expect(marks).toHaveLength(9);
+    const expected = ["practice makes perfect", "a piece of cake", "easier said than done", "hit the nail on the head", "none of someone's business",
+      "don't get your hopes up", "wait and see", "green with envy", "don't cry over spilled milk"];
+    marks.forEach(([, words, n], i) => expect(all[+n! - 1]!.slice(0, 200), words).toMatch(new RegExp(`^(left|right) spread-art" data-page="${n}" data-title="${expected[i]!.replace(/'/g, "’")}"`)));
+    // mục lục có dòng bài hát, đúng trang
+    expect(page).toMatch(new RegExp(`<span>Sing along</span><i></i><b>${at + 1}</b>`));
+    expect(volumeData(sung).films).toEqual({ song1: "Song: Leo’s First Week" });
+    // bản đọc chữ lớn giữ khung phát nhạc, bỏ mã QR
+    const read = volumeReadingPages(sung, qr, () => true)[at]!;
+    expect(read).toContain('data-video="song1"');
+    expect(read).not.toMatch(/<svg|eis1/);
+  });
+
+  it("bài hát từng Lesson nằm ngay cuối Lesson, đủ sáu thành ngữ của Lesson trỏ đúng trang; cuối sách vẫn giữ bài ôn cả Book (thầy 08/12)", () => {
+    const sung = readVolume(source, () => false, () => false, () => true);
+    const all = renderVolume(sung, qr, () => true).split('<section class="page ').slice(1);
+    expect(all.length % 4).toBe(0);
+    const at = all.map((x, i) => (x.includes("<h2>Sing along</h2>") ? i : -1)).filter((i) => i >= 0);
+    expect(at).toHaveLength(6);                                          // 5 Lesson + bài ôn cuối sách
+    for (const [k, i] of at.slice(0, 5).entries()) {
+      const n = k + 1, page = all[i]!;
+      expect(page).toContain(`data-video="song1-l${n}" data-onpage><img src="assets/phim-song1-l${n}.jpg"`);
+      expect(codes(page)).toEqual([`eis1l${n}`]);
+      expect(bookLinkTarget(`eis1l${n}`)).toBe(`/read/english-idioms/videos/song1-l${n}.mp4`);
+      const marks = [...page.matchAll(/<b>([^<]+)<\/b><sup>(\d+)<\/sup>/g)];
+      expect(marks).toHaveLength(6);
+      marks.forEach(([, , p]) => expect(all[+p! - 1]!).toMatch(/^(left|right) spread-art"/));
+      // trang bài hát đứng ngay trước trang mở đầu Lesson sau
+      if (n < 5) expect(all[i + 1]!).toContain(`Lesson ${n + 1}`);
+    }
+    expect(volumeData(sung).films["song1-l3"]).toBe("Song: Hearts Feel New");
   });
 
   it("bài nào đủ tiếng đọc thì mỗi trang thành ngữ có nút nghe, và trang ôn có phần tóm tắt như bài web", () => {
@@ -149,7 +198,7 @@ describe("dàn trang Book 1", () => {
     for (const { code, idiom } of told) {
       const at = pageWith(`<svg data-code="${code}"`);
       expect(sections[at + 1]).toContain('class="plate"');
-      expect(sections[at + 2]).toContain("The story behind it");
+      expect(sections[at + 2]).toContain(idiom.origin!.kind === "words" ? "<h3>Behind the words</h3>" : "<h3>Did you know?</h3>");
       expect(sections[at + 2]).toContain(idiom.origin!.sources[0]!.label.replace(/'/g, "’"));
     }
     expect(sections[pageWith(`<svg data-code="ei601c"`) + 1]).toContain("art-parade.webp");
@@ -176,12 +225,12 @@ describe("dàn trang Book 1", () => {
   });
 
   it("mục lục và danh mục thành ngữ chỉ đúng số trang", () => {
-    const entries = [...html.matchAll(/<li class="[^"]*"><span>([^<]+)<\/span><i><\/i><b>(\d+)<\/b><\/li>/g)].map((m) => [m[1]!, +m[2]!] as const);
+    const entries = [...html.matchAll(/<li class="[^"]*"(?: style="[^"]*")?><span>([^<]+)<\/span><i><\/i><b>(\d+)<\/b><\/li>/g)].map((m) => [m[1]!, +m[2]!] as const);
     for (const l of volume.lessons) {
       const entry = entries.find(([t]) => t.startsWith(`Lesson ${l.number}:`));
       expect(sections[entry![1] - 1]).toContain(`<h1>${l.topic}</h1>`);
     }
-    const index = [...html.matchAll(/<figure class="pick"><img src="([^"]+)" alt=""><figcaption>[^<]+<b>(\d+)<\/b><\/figcaption><\/figure>/g)];
+    const index = [...html.matchAll(/<figure class="pick"><img src="([^"]+)" alt=""><figcaption><span>[^<]+<\/span><b>(\d+)<\/b><\/figcaption><\/figure>/g)];
     expect(index).toHaveLength(30);
     for (const [, src, page] of index) expect(sections[+page! - 1]).toContain(`src="${src}"`);
   });
@@ -235,8 +284,11 @@ describe("dàn trang Book 1", () => {
     expect(html).not.toMatch(/The end of Lesson|lesson edition/i);
   });
 
-  it("trong sách không chỗ nào nói đến AI (thầy 05/12)", () => {
-    const visible = (text: string) => text.replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ");
+  // 05/12 thầy dặn không nói đến AI; 07/12 thầy cho đúng một dòng nhỏ ở trang bản quyền (p.made-with) nêu Vidgen và mô hình.
+  it("chỉ dòng nhỏ ở trang bản quyền nói đến AI, ngoài ra không chỗ nào (thầy 05/12, 07/12)", () => {
+    expect(html.match(/<p class="made-with">[^<]*\bAI\b[^<]*Vidgen[^<]*<\/p>/g)).toHaveLength(1);
+    const visible = (text: string) =>
+      text.replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<p class="made-with">[\s\S]*?<\/p>/g, " ").replace(/<[^>]+>/g, " ");
     for (const piece of [html, reading.join(" "), JSON.stringify(volumeData(volume))]) expect(visible(piece).match(/.{0,40}\b(AI|A\.I\.|artificial intelligence|AI-generated)\b.{0,40}/g) ?? []).toEqual([]);
   });
 

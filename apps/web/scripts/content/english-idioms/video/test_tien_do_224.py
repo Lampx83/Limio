@@ -1,0 +1,105 @@
+"""Chạy: python3 -m unittest test_tien_do_224 (trong thư mục video). Ghép cột web/sách vào bảng tiến độ; không gọi mạng."""
+import base64
+import datetime
+import gzip
+import json
+import os
+import unittest
+
+import tien_do_224 as t
+
+def z(project):
+    return {"z": base64.b64encode(gzip.compress(json.dumps(project).encode())).decode()}
+
+
+NOW = datetime.datetime(2026, 12, 7, 9, 0, tzinfo=datetime.timezone.utc)
+
+
+def row(lesson, fp=None):
+    return {"label": f"Lesson {lesson - 600}", "sub": f"bài {lesson}, 6 phim", "lesson": lesson, "fp": fp,
+            "cells": {k: {"state": "todo"} for k in ("khung", "clip", "rap", "web", "sach")}}
+
+
+def project(*rows, at="2026-12-07T08:55:00+00:00"):
+    return {"id": "english-idioms", "updatedAt": at, "stats": [{"label": "x", "value": "1"}], "groups": [{"id": "bai", "columns": [], "rows": list(rows)}]}
+
+
+class MergeTest(unittest.TestCase):
+    def test_web_and_book_cells_follow_what_224_applied(self):
+        p = t.merge(project(row(602, "aa"), row(603, "bb"), row(601)), {"602": "aa", "603": "old", "601": "x"}, {"lessons": [602], "sig": {"602": "aa"}}, NOW)
+        rows = {r["label"]: r["cells"] for r in p["groups"][0]["rows"]}
+        self.assertEqual(rows["Lesson 2"]["web"]["state"], "done")
+        self.assertEqual(rows["Lesson 2"]["sach"]["state"], "done")
+        self.assertEqual(rows["Lesson 3"]["web"]["detail"], "web đang dùng bản cũ; bản mới sắp thay")
+        self.assertEqual(rows["Lesson 3"]["sach"]["state"], "todo")
+        self.assertEqual(rows["Lesson 1"]["web"]["detail"], "web đang dùng bản cũ; bản mới chưa xong")
+
+    def test_internal_fields_do_not_reach_the_page(self):
+        p = t.merge(project(row(602, "aa")), {}, {}, NOW)
+        self.assertNotIn("fp", p["groups"][0]["rows"][0])
+        self.assertNotIn("lesson", p["groups"][0]["rows"][0])
+
+    def test_book_percent_is_the_share_of_finished_lesson_steps(self):
+        r = row(602, "aa")
+        for k in ("khung", "clip", "rap"): r["cells"][k] = {"state": "done"}
+        p = t.merge(project(r, row(603)), {"602": "aa"}, {"lessons": [602], "sig": {"602": "aa"}}, NOW)
+        self.assertEqual(p["stats"][0], {"label": "Book 1 hoàn thành", "value": "50%", "hint": "5/10 công đoạn xong (5 bài × 5 công đoạn)"})
+        self.assertEqual(p["stats"][1]["label"], "x")
+        self.assertTrue(p["link"]["href"].startswith("/instructor/courses/"))
+
+    def test_old_table_is_flagged_not_guessed(self):
+        p = t.merge(project(row(602), at="2026-12-07T04:00:00+00:00"), {}, {}, NOW)
+        self.assertIn("quá 3 giờ", p["notes"][0])
+
+    def test_latest_table_wins(self):
+        jobs = [{"params": z(project(at="2026-12-07T08:00:00+00:00"))}, {"params": z(project(at="2026-12-07T08:50:00+00:00"))},
+                {"params": {"z": "hỏng"}}, {"params": {}}]
+        self.assertEqual(t.latest(jobs)["updatedAt"], "2026-12-07T08:50:00+00:00")
+        self.assertIsNone(t.latest([]))
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class BookPartsTest(unittest.TestCase):
+    """Thành phần cuốn sách: chỉ đếm tệp có thật; đã gửi Vidgen mà chưa có tệp thì ghi đang sinh / chờ hàng đợi."""
+
+    def setUp(self):
+        import tempfile
+        self.root = tempfile.mkdtemp()
+        self.lat, self.covers = os.path.join(self.root, "lat"), os.path.join(self.root, "covers")
+        for d in ("pages", "audio", "videos"):
+            os.makedirs(os.path.join(self.lat, d))
+        os.makedirs(self.covers)
+
+    def touch(self, *parts):
+        open(os.path.join(*parts), "wb").close()
+
+    def test_counts_real_files_and_names_what_is_still_generating(self):
+        for n in range(1, 4): self.touch(self.lat, "pages", f"{n:02d}.jpg")
+        for n in range(30): self.touch(self.lat, "audio", f"a{n}.mp4")
+        for name in ("bai602a", "bai602b", "intro602"): self.touch(self.lat, "videos", name + ".mp4")
+        self.touch(self.covers, "frontis2.png"); self.touch(self.covers, "cover2.png")
+        json.dump({"s-title": {"id": "i1"}, "s-watch": {"id": "i2"}, "s-picnic": {"error": "400"}, "cover3": {"id": "i3"}},
+                  open(os.path.join(self.covers, "state.json"), "w"))
+        items, notes = t.book_parts(self.lat, self.covers, {"i1": "running", "i2": "queued", "i3": "queued"}, [602])
+        by = {i["label"]: i for i in items}
+        art = by["Ảnh riêng cho sách (thay ảnh chung chung)"]
+        self.assertEqual((art["done"], art["total"]), (1, 6))
+        self.assertIn("đang sinh: s-title", art["note"]); self.assertIn("chờ hàng đợi Vidgen: s-watch", art["note"]); self.assertIn("s-picnic", art["note"])
+        self.assertEqual(by["Trang sách lật (ảnh từng trang)"]["done"], 3)
+        self.assertEqual(by["Âm thanh «Hear it» (30 thành ngữ)"]["done"], 30)
+        films = by["Phim trong sách lật (30 phim + 5 phim mở bài)"]
+        self.assertEqual(films["done"], 3); self.assertIn("bài 2", films["note"])
+        self.assertEqual(by["PDF tải về của sách lật (mã QR thay nút bấm)"]["done"], 0)
+        self.assertEqual(by["Ảnh Rosie giới thiệu (trang giới thiệu)"]["done"], 0)
+        self.assertIn("Bìa Book 2–35: 1/34 có tranh, 1 chờ hàng đợi, 32 chưa gửi", notes[0])
+
+    def test_pdf_and_rosie_count_once_present(self):
+        with open(os.path.join(self.lat, "book.pdf"), "wb") as f: f.write(b"x" * 2_000_000)
+        self.touch(self.covers, "rosie-a-1.png"); self.touch(self.covers, "rosie-b-1.png")
+        items, _ = t.book_parts(self.lat, self.covers, {})
+        by = {i["label"]: i for i in items}
+        self.assertEqual(by["PDF tải về của sách lật (mã QR thay nút bấm)"]["done"], 1)
+        self.assertEqual(by["Ảnh Rosie giới thiệu (trang giới thiệu)"]["note"], "2 ảnh mẫu, chờ thầy chọn")

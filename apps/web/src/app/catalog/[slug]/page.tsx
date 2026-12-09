@@ -27,6 +27,7 @@ import { getSpaceForCourseSlug, spaceHomePath } from "@/lib/space/resolve";
 import { getT, getUiLang } from "@/lib/i18n/server";
 import { summarizeLessonVideos } from "@/lib/lessonVideo";
 import { courseLanguageLabel, courseLevelLabel, modulePrefix } from "@/lib/courseLabels";
+import { courseLanding } from "@/lib/courseLanding";
 
 export const dynamic = "force-dynamic";
 
@@ -70,7 +71,7 @@ export async function generateMetadata({
         : t("catalog.detail.metaDescription", { title: course.title, site: SITE_NAME })),
     path: `/catalog/${params.slug}`,
     // Khoá thuộc một space: link gửi đi mang nhận diện của space (ảnh /<space>/og) thay vì ảnh Limio mặc định.
-    image: space ? `${spaceHomePath(space)}/og` : course.coverUrl,
+    image: space ? `${spaceHomePath(space)}/og` : (course.coverUrl ?? courseLanding(params.slug, "en")?.image),
     type: "website",
     locale: course.language === "en" ? "en_US" : undefined,
     noIndex: course.status !== "published",
@@ -172,6 +173,8 @@ export default async function CourseDetailPage({
   // Banner "chưa đăng ký" trong section Nội dung khóa học đã có đủ message +
   // action (Đăng ký ngay / liên hệ giáo viên) — sidebar không lặp lại nút nữa.
   const showEnrollNudge = !enrolled && !publiclyReadable && course.modules.length > 0;
+  // Trang giới thiệu riêng (nếu có): link qua lại giữa hai trang công khai giúp Google thấy cả hai.
+  const landing = courseLanding(params.slug, lang);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6 pb-28 lg:pb-10">
@@ -193,7 +196,7 @@ export default async function CourseDetailPage({
               language: course.language,
               level: course.level,
               category: course.category,
-              coverUrl: course.coverUrl,
+              coverUrl: course.coverUrl ?? landing?.image,
               priceCents: cheapestPlan?.priceCents ?? course.priceCents,
               currency: cheapestPlan?.currency ?? course.currency,
               publishedAt: course.publishedAt,
@@ -310,6 +313,14 @@ export default async function CourseDetailPage({
               </div>
             )}
           </div>
+
+          {landing && (
+            <p className="mt-4 text-sm">
+              <Link href={landing.path} className="font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                {t("catalog.detail.landing")} →
+              </Link>
+            </p>
+          )}
 
           {canReadBook && (
             <div className="mt-5">

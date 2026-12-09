@@ -22,6 +22,24 @@ class MediaTest(unittest.TestCase):
             self.assertEqual(media_of(key), "video", key)
 
 
+class NoTextInClipsTest(unittest.TestCase):
+    """Thầy 07/12/2026: clip LTX không có phụ đề hay chữ; câu thoại chỉ là tiếng nói, không nằm trong ngoặc kép (LTX vẽ câu trong ngoặc vào hình)."""
+
+    def test_lesson_clip_prompts_ask_for_a_picture_without_writing(self):
+        for film, data in worker.LESSON_FILMS.items():
+            for i, shot in enumerate(data["shots"]):
+                if not shot.get("en"): continue
+                key = f"{film}-c{i + 1}"
+                orig = worker.b64
+                worker.b64 = lambda path: "x"
+                try:
+                    p = worker.lesson_body(key, 11)["prompt"]
+                finally:
+                    worker.b64 = orig
+                self.assertNotIn(f'"{shot["en"]}"', p, key)
+                self.assertTrue(p.endswith(worker.CLEAN), key)
+
+
 class KeysModeTest(unittest.TestCase):
     """Chạy cả bộ: soát mục đã sinh, mục không đạt được cất bản cũ và xếp việc mới với hạt giống mới."""
 
@@ -112,6 +130,110 @@ class KeysModeTest(unittest.TestCase):
         worker.soat.inspect = lambda key, p: []
         worker.verify("bai002c-F")
         self.assertFalse(worker.blocked("bai002c-c2"))
+
+
+class FramesOnFit1Test(unittest.TestCase):
+    """Thầy 07/12/2026: «Chuyển hết sang FIT1»: khung phim bài gửi POST /images khổ hd kèm ảnh mẫu (hàng Vidgen giao FIT1), 232 chỉ chạy clip LTX."""
+
+    def setUp(self):
+        for name in ("call", "IMAGES_VIA", "to_png", "lib"):
+            self.addCleanup(setattr, worker, name, getattr(worker, name))
+        worker.IMAGES_VIA, worker.lib = "vidgen", {}
+        self.calls, self.rows, self.n = [], {}, 0
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path, body))
+            if method == "PUT":
+                self.n += 1; return {"id": f"up{self.n}"}
+            if method == "POST" and path == "/images":
+                self.n += 1; self.rows[f"img{self.n}"] = {"id": f"img{self.n}", "state": "queued"}; return {"ids": [f"img{self.n}"]}
+            if method == "GET" and path == "/images": return {"items": list(self.rows.values())}
+            if method == "GET" and path.endswith("/file"): return b"jpeg"
+            if method == "POST" and path == "/jobs": return {"jobs": [{"id": f"j{n}"} for n in range(len(body["jobs"]))]}
+            return {}
+        worker.call = call
+        worker.to_png = lambda data, path: open(path, "wb").write(b"png " + data)
+        for table in (worker.st, worker.seeds, worker.verdicts): table.clear()
+
+    def made(self, key):
+        path = worker.path_of(key)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f: f.write(key.encode())
+        worker.st[key] = {"file": path}
+
+    def cast(self, key):
+        for w in worker.LESSON_FILMS[worker.split(key)[0]]["shots"][worker.FRAMES.index(worker.split(key)[1])]["who"]:
+            self.made("nv_" + w)
+
+    def test_frames_get_no_job_for_232_but_clips_do(self):
+        worker.enqueue(["bai602a-F", "bai602a-c1"])
+        posted = [j["params"]["key"] for _, p, b in self.calls if p == "/jobs" for j in b["jobs"]]
+        self.assertEqual(posted, ["bai602a-c1"])
+
+    def test_a_ready_frame_goes_to_the_vidgen_queue_in_full_hd_with_its_references(self):
+        key = "bai602a-den"; self.cast(key)
+        worker.pump_images([key])
+        sent = [b for m, p, b in self.calls if (m, p) == ("POST", "/images")]
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0]["ratio"], "hd")
+        self.assertEqual(sent[0]["count"], 1)
+        self.assertEqual(len(sent[0]["reference"]), sum(1 for m, *_ in self.calls if m == "PUT"))
+        self.assertEqual(worker.st[key]["img"], sent and "img" + str(self.n))
+        worker.pump_images([key])                                    # đang chờ: không gửi lần hai
+        self.assertEqual(sum(1 for m, p, _ in self.calls if (m, p) == ("POST", "/images")), 1)
+
+    def test_references_already_uploaded_are_not_uploaded_again(self):
+        key = "bai602a-den"; self.cast(key)
+        worker.pump_images([key]); ups = sum(1 for m, *_ in self.calls if m == "PUT")
+        worker.st[key] = {}
+        worker.pump_images([key])
+        self.assertEqual(sum(1 for m, *_ in self.calls if m == "PUT"), ups)
+
+    def test_a_frame_waiting_for_its_source_frame_is_not_sent(self):
+        key = "bai602a-T"; self.cast(key)                            # T dựng từ khung trước, khung đó chưa có
+        worker.pump_images([key])
+        self.assertFalse([p for m, p, _ in self.calls if (m, p) == ("POST", "/images")])
+
+    def test_finished_image_lands_as_the_frame_file(self):
+        key = "bai602a-den"; self.cast(key)
+        worker.pump_images([key])
+        iid = worker.st[key]["img"]; self.rows[iid]["state"] = "done"
+        worker.pump_images([key])
+        self.assertEqual(open(worker.path_of(key), "rb").read(), b"png jpeg")
+        self.assertEqual(worker.st[key]["file"], worker.path_of(key))
+        self.assertEqual(worker.st[key]["seed"], worker.seed_of(key))
+
+    def test_failed_image_is_counted_and_sent_again(self):
+        key = "bai602a-den"; self.cast(key)
+        worker.pump_images([key])
+        self.rows[worker.st[key]["img"]].update(state="failed", error="ComfyUI lỗi")
+        worker.pump_images([key])
+        self.assertEqual(worker.st[key]["tries"], 1)
+        self.assertEqual(sum(1 for m, p, _ in self.calls if (m, p) == ("POST", "/images")), 2)
+
+    def test_no_more_than_the_allowed_number_wait_at_once(self):
+        keys = [f"bai60{n}{c}-den" for n in (2, 3) for c in "abc"]
+        for k in keys: self.cast(k)
+        worker.pump_images(keys)
+        self.assertEqual(sum(1 for m, p, _ in self.calls if (m, p) == ("POST", "/images")), worker.API_INFLIGHT)
+
+    def test_old_232_job_of_a_frame_is_closed_without_running(self):
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path, body))
+            return {"job": {"id": "j1", "params": {"key": "bai602a-F"}}} if path == "/jobs/claim" else {}
+        worker.call = call
+        worker.take(["bai602a-F"], {}, True)
+        self.assertIn(("POST", "/jobs/j1/done"), [(m, p) for m, p, _ in self.calls])
+
+
+class MadeByTest(unittest.TestCase):
+    """Vidgen 0.173: báo xong kèm khổ thật, máy và mô hình để trang Hàng đợi hiện đúng."""
+
+    def test_reports_real_size_machine_and_model(self):
+        import subprocess
+        path = os.path.join(tempfile.mkdtemp(), "x.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=64x36", "-frames:v", "1", path], check=True)
+        self.assertEqual(worker.made_by(path, "clip"), {"machine": "232", "model": "LTX-2.5 22B distilled", "width": 64, "height": 36})
+        self.assertEqual(worker.made_by(path + ".khong-co", "ref"), {"machine": "232", "model": "Qwen-Image-Edit-2511"})
 
 
 if __name__ == "__main__":

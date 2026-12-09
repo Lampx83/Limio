@@ -3,19 +3,33 @@
   python3 auto_book.py            # vòng lặp: mỗi 10 phút xem bài nào đã ráp, có bài mới thì dựng bản sách mới
   python3 auto_book.py once       # một lượt rồi thoát
   python3 auto_book.py install    # cài và bật dịch vụ
+  python3 auto_book.py rebuild    # dựng bản mới ngay dù phim không đổi (khi sửa khuôn sách), rồi gửi sang 224
+  python3 auto_book.py pdf [N]    # khi có người yêu cầu: in PDF của bản b1-N (mặc định bản mới nhất), giải mã thử QR, ra book-print.pdf
+
+Bản in cho nhà in (book-print.pdf, ~250 MB) vẫn chỉ sinh khi được yêu cầu (thầy dặn 08/12/2026). Riêng bản tải về cho người đọc thì thầy yêu cầu
+nút tải PDF trên sách lật (12/2026): mỗi bản dựng kèm lat/book.pdf đã nén (shrink_pdf.py), mã QR thay cho nút bấm. In hỏng thì sách vẫn đăng, chỉ
+không có nút PDF.
 
 Nguồn: ~/idiom-film/build.json (idiom-build ghi bài nào đã ráp) và ~/idiom-templates/out-auto/l<mã>/ (video đã ráp). Với mỗi bài đã ráp, đặt
 bai<mã><a–f>.mp4 và intro<mã>.mp4 vào thư mục phim, ảnh chờ phim-*.jpg vào thư mục ảnh rồi chạy đúng chuỗi dựng đã dùng cho bản 17:
 build-book.ts (trong container limio-test-node) → render.py → assemble.py → try_volume.py. Kết quả: ~/idiom-templates/assets/sach/b1-<N>/lat,
-và ~/idiom-book/latest.json (số bản, bài nào có phim). ĐĂNG lên 224 là việc của người chạy: 232 không gọi được 224 (xem ghi chú ở latest.json).
-Không xoá gì: mỗi bản một thư mục mới.
+và ~/idiom-book/latest.json (số bản, bài nào có phim, dấu bản ráp từng bài). Bài đã có mà được ráp lại (phim làm lại) cũng dựng bản mới.
+Dựng xong thì ship_book.py tự gửi bản đó sang 224 qua Vidgen; 224 tự tải và đăng (video/fetch_book.py). Tệp zip gửi đi nằm ở ~/idiom-book/gui/.
+
+Không xoá gì, nhưng cũng không để ổ / đầy (08/12/2026, phiên dọn ổ 232 báo: mỗi bản ~1 GB, một ngày 20 bản, ổ / lên 90%):
+- lượt dựng lỗi KHÔNG lấy số mới: số bản = bản dựng thành công gần nhất + 1, thư mục dở của lượt lỗi trước bị dời sang kho lưu trữ;
+- dựng xong chỉ giữ KEEP bản mới nhất trên ổ /, bản cũ hơn (b1-N, in/auto-bN, b-auto-N) dời sang ARCHIVE trên /data/data (dời, không xoá).
 """
+import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
+
+import ship_book
 
 HOME = os.path.expanduser("~")
 FILM = os.path.join(HOME, "idiom-film")
@@ -26,6 +40,8 @@ LESSONS = (601, 602, 603, 604, 605)
 LETTERS = "abcdef"
 EVERY = 600
 MIN_SECONDS = 20
+KEEP = 3
+ARCHIVE = "/data/data/codelab-backup/luu-tru-tu-o-goc/idiom-book-cu"
 
 
 def built_lessons(build_state, exists):
@@ -46,10 +62,50 @@ def sources(lesson):
     return got
 
 
-def next_number(names):
-    """Số bản kế tiếp: b1-<N> lớn nhất đã có + 1."""
+def next_number(names, last_number=0):
+    """Số bản kế tiếp: bản dựng THÀNH CÔNG gần nhất (latest.json) + 1. Lượt lỗi không đẩy số lên: thư mục dở mang số đó được dời đi rồi
+    dựng lại đúng số đó. Mất latest.json thì theo b1-<N> lớn nhất trên đĩa."""
+    if last_number:
+        return last_number + 1
     nums = [int(m.group(1)) for n in names if (m := re.fullmatch(r"b1-(\d+)", n))]
     return max(nums, default=0) + 1
+
+
+def stale(names, keep, newest):
+    """Thư mục bản cũ cần dời khỏi ổ /: mọi b1-N / auto-bN / b-auto-N (kể cả đuôi .dang-do-…) có N nhỏ hơn bản thứ `keep` tính từ `newest`."""
+    floor = newest - keep + 1
+    out = []
+    for n in names:
+        m = re.fullmatch(r"(?:b1-|auto-b|b-auto-)(\d+)(?:\..*)?", n)
+        if m and int(m.group(1)) < floor:
+            out.append(n)
+    return sorted(out)
+
+
+def shelve(path, tag=""):
+    """Dời `path` sang ARCHIVE (khác ổ đĩa nên là chép rồi gỡ bản gốc; không xoá dữ liệu). Liên kết tượng trưng thì để nguyên."""
+    if not os.path.lexists(path) or os.path.islink(path):
+        return
+    dest = os.path.join(ARCHIVE, os.path.basename(os.path.dirname(path)) + "__" + os.path.basename(path) + tag)
+    if os.path.exists(dest):
+        dest += f".{int(time.time())}"
+    os.makedirs(ARCHIVE, exist_ok=True)
+    print("dời sang kho:", path, "→", dest, flush=True)
+    shutil.move(path, dest)
+
+
+def tidy(number):
+    """Sau một bản dựng thành công: chỉ giữ KEEP bản mới nhất trên ổ /."""
+    for parent in (os.path.join(TEMPLATES, "assets", "sach"), os.path.join(TEST, "in"), TEST):
+        try:
+            names = os.listdir(parent)
+        except OSError:
+            continue
+        for name in stale(names, KEEP, number):
+            try:
+                shelve(os.path.join(parent, name))
+            except OSError as e:  # dời hỏng một thư mục thì để lần sau, không làm hỏng bản vừa dựng
+                print("không dời được:", name, f"{type(e).__name__}: {e}"[:200], flush=True)
 
 
 def read(path):
@@ -85,8 +141,9 @@ def build(lessons, number):
 
     work = os.path.join(TEST, "in", f"auto-b{number}")             # nằm trong ~/limio-test (container thấy là /work/in/…)
     assets, films = os.path.join(work, "assets"), os.path.join(work, "phim")
-    if os.path.exists(work):  # lượt trước dở dang: dời sang bên (không xoá), dựng lại từ đầu
-        os.rename(work, f"{work}.dang-do-{int(time.time())}")
+    # lượt trước mang số này bị lỗi giữa chừng: dời cả ba thư mục dở sang kho (không xoá), dựng lại từ đầu với đúng số này
+    for dirty in (work, os.path.join(TEST, f"b-auto-{number}"), os.path.join(TEMPLATES, "assets", "sach", f"b1-{number}")):
+        shelve(dirty, f".dang-do-{int(time.time())}")
     os.makedirs(assets), os.makedirs(films)
     run("cp", "-R", os.path.join(TEST, "in", "assets30") + "/.", assets)
     for lesson in lessons:
@@ -96,8 +153,26 @@ def build(lessons, number):
             run("cp", src, os.path.join(films, name + ".mp4"))
             if name.startswith("intro"):
                 poster(src, os.path.join(assets, f"phim-{name}.jpg"))
-            else:  # ảnh chờ: khung cảnh quay gốc không chữ
+            elif os.path.exists(path_of(f"{name}-den")):  # ảnh chờ: khung cảnh quay gốc không chữ
                 run("ffmpeg", "-y", "-loglevel", "error", "-i", path_of(f"{name}-den"), "-vf", "scale=1280:-2", "-q:v", "3", os.path.join(assets, f"phim-{name}.jpg"))
+            else:  # khung gốc đang được sinh lại (soát dời bản cũ sang bên): lấy một khung hình của phim đã ráp
+                poster(src, os.path.join(assets, f"phim-{name}.jpg"))
+    # bài hát của Book 1 (trang «Sing along», thầy 08/12/2026): video karaoke đã nén + ảnh chờ, dựng ở ~/song trên 232.
+    # Không có thì sách vẫn dựng, chỉ không có trang bài hát (build-book.ts xét phim-song1.jpg).
+    song = os.path.join(HOME, "song", "out", "book1-song")
+    if os.path.exists(song + ".mp4") and os.path.exists(song + ".jpg"):
+        run("cp", song + ".mp4", os.path.join(films, "song1.mp4"))
+        run("cp", song + ".jpg", os.path.join(assets, "phim-song1.jpg"))
+    # bài hát từng Lesson (trang «Sing along» cuối mỗi Lesson, thầy 08/12/2026): chỉ những bài đã soát đủ thành ngữ mới được chép vào
+    # ~/song/out/lessons/sach/ (book1-l<N>.mp4 bản nén 720p + .jpg); bài chưa có thì Lesson đó chưa có trang bài hát.
+    for n in range(1, 6):
+        lesson_song = os.path.join(HOME, "song", "out", "lessons", "sach", f"book1-l{n}")
+        if os.path.exists(lesson_song + ".mp4") and os.path.exists(lesson_song + ".jpg"):
+            run("cp", lesson_song + ".mp4", os.path.join(films, f"song1-l{n}.mp4"))
+            run("cp", lesson_song + ".jpg", os.path.join(assets, f"phim-song1-l{n}.jpg"))
+    # chân dung sống ở trang «Meet Rosie's family» (thầy 08/12/2026): clip cắt khớp ảnh vòm bằng live_faces.py vào ~/idiom-book/live
+    for live in sorted(glob.glob(os.path.join(HOME, "idiom-book", "live", "live-*.mp4"))):
+        run("cp", live, assets)
     # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test); container có thể đã tắt
     subprocess.run(["docker", "start", "limio-test-node"], capture_output=True)
     rel = os.path.relpath(assets, TEST)
@@ -110,32 +185,91 @@ def build(lessons, number):
     run("mkdir", "-p", target)
     run("cp", "-R", os.path.join(TEST, f"b-auto-{number}") + "/.", target)
     book = os.path.join(TEST, "code", "apps", "web", "scripts", "content", "english-idioms", "book")
-    for name in ("check.py", "assemble.py", "try_volume.py"):
+    for name in ("check.py", "assemble.py", "try_volume.py", "shrink_pdf.py"):
         run("cp", os.path.join(book, name), target)
     run("cp", "-R", os.path.join(book, "reader"), target)
-    docker = ["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright", "--shm-size=1g",
-              "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "python3", "vidgen-render:1"]
-    run(*docker, f"b1-{number}/render.py", f"b1-{number}")
+    docker = render_docker()
+    run(*docker, f"b1-{number}/render.py", f"b1-{number}")          # chỉ bản online; PDF in riêng khi được yêu cầu (make_pdf)
     run("python3", os.path.join(target, "assemble.py"), target, films, os.path.join(target, "lat"))
     os.makedirs(os.path.join(target, "thu"), exist_ok=True)
     run(*docker, f"b1-{number}/try_volume.py", f"b1-{number}/lat", f"b1-{number}/thu")
+    try:
+        make_download_pdf(number)
+    except (subprocess.SubprocessError, OSError) as e:  # sách vẫn đăng, chỉ thiếu nút PDF
+        print("không in được PDF tải về:", f"{type(e).__name__}: {e}"[:300], flush=True)
     return os.path.join(target, "lat")
 
 
-def once(last):
-    names = os.listdir(os.path.join(TEMPLATES, "assets", "sach"))
-    lessons = built_lessons(read(os.path.join(FILM, "build.json")), os.path.exists)
-    if not lessons or lessons == (last or {}).get("lessons"):
-        return last
-    number = max(next_number(names), (last or {}).get("number", 0) + 1)
-    lat = build(lessons, number)
-    films = sum(1 for _ in lessons) * 6
-    state = {"number": number, "lessons": lessons, "films": films, "lat": lat, "builtAt": int(time.time()),
-             "publish": "tar từ máy có ssh tới cả hai (Mac): ssh 232 'cd <lat> && tar cf - .' | ssh 224 'tar xf - -C <ban-N>/sach-lat'; rồi bash up-sach.sh <ban-N>/sach-lat"}
+def make_download_pdf(number):
+    """PDF cho người đọc tải (nút PDF trên sách lật): bản in còn mã QR, ảnh thu nhỏ, ra b1-<number>/lat/book.pdf."""
+    folder = f"b1-{number}"
+    run(*render_docker(), f"{folder}/render.py", folder, "--pdf")
+    run("docker", "run", "--rm", "-e", "HOME=/tmp", "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "sh", "vidgen-render:1", "-c",
+        f"pip install -q --user pypdf pillow >/dev/null 2>&1 && python3 {folder}/shrink_pdf.py {folder}/book.pdf {folder}/lat/book.pdf"
+        f" && chown {os.getuid()}:{os.getgid()} {folder}/lat/book.pdf")
+
+
+def render_docker():
+    return ["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright", "--shm-size=1g",
+            "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "python3", "vidgen-render:1"]
+
+
+def make_pdf(number=None):
+    """In PDF bản b1-<number> (mặc định bản mới nhất), rồi check.py giải mã thử mọi mã QR và ghi book-print.pdf (TrimBox/BleedBox cho nhà in)."""
+    sach = os.path.join(TEMPLATES, "assets", "sach")
+    if number is None:
+        number = max(int(m.group(1)) for n in os.listdir(sach) if (m := re.fullmatch(r"b1-(\d+)", n)))
+    folder = f"b1-{number}"
+    if not os.path.exists(os.path.join(sach, folder, "book.html")):
+        raise RuntimeError(f"không có bản {folder}")
+    run(*render_docker(), f"{folder}/render.py", folder, "--pdf")
+    # check.py cần pypdf và opencv; image vidgen-render không có nên cài tạm trong container dùng một lần
+    run("docker", "run", "--rm", "-e", "HOME=/tmp", "-v", f"{TEMPLATES}:/w", "-w", "/w/assets/sach", "--entrypoint", "sh", "vidgen-render:1", "-c",
+        f"pip install -q --user pypdf opencv-python-headless >/dev/null 2>&1 && python3 {folder}/check.py {folder} && chown -R {os.getuid()}:{os.getgid()} {folder}")
+    out = os.path.join(sach, folder, "book-print.pdf")
+    print("bản in:", out, f"{os.path.getsize(out) / 1e6:.0f} MB", flush=True)
+    return out
+
+
+def needs_build(lessons, sig, last):
+    """Dựng bản mới khi có thêm bài, hoặc một bài đã có được ráp lại (phim làm lại: fp đổi). Bản cũ chưa ghi dấu thì so theo danh sách bài."""
+    if not lessons:
+        return False
+    last = last or {}
+    if lessons != last.get("lessons"):
+        return True
+    return "sig" in last and sig != last["sig"]
+
+
+def save(state):
     os.makedirs(STATE_DIR, exist_ok=True)
-    with open(os.path.join(STATE_DIR, "latest.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(STATE_DIR, "latest.json.tmp"), "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=1)
-    print("dựng xong bản", number, "bài", lessons, flush=True)
+    os.replace(os.path.join(STATE_DIR, "latest.json.tmp"), os.path.join(STATE_DIR, "latest.json"))
+
+
+def once(last, rebuild=False):
+    names = os.listdir(os.path.join(TEMPLATES, "assets", "sach"))
+    build_state = read(os.path.join(FILM, "build.json"))
+    lessons = built_lessons(build_state, os.path.exists)
+    sig = ship_book.signature(build_state, lessons)
+    state = last
+    if last and "sig" not in last and lessons == last.get("lessons"):   # bản dựng trước khi có dấu: ghi dấu hiện tại, không dựng lại
+        state = {**last, "sig": sig}
+        save(state)
+    if needs_build(lessons, sig, state):
+        number = next_number(names, (state or {}).get("number", 0))
+        lat = build(lessons, number)
+        state = {"number": number, "lessons": lessons, "sig": sig, "films": len(lessons) * 6, "lat": lat, "builtAt": int(time.time()),
+                 "publish": "tự gửi sang 224 qua Vidgen (ship_book.py → video/fetch_book.py); xem trường ship", "rebuild": rebuild}
+        save(state)
+        print("dựng xong bản", number, "bài", lessons, flush=True)
+        tidy(number)
+    if state and not (state.get("ship") or {}).get("done"):
+        shipped = ship_book.ship(state, os.path.join(STATE_DIR, "gui"), log=lambda *a: print(*a, flush=True))
+        if shipped.get("ship") != state.get("ship"):
+            save(shipped)
+        state = shipped
     return state
 
 
@@ -164,7 +298,13 @@ WantedBy=default.target
 def main(argv):
     if argv[:1] == ["install"]:
         return install()
+    if argv[:1] == ["pdf"]:
+        make_pdf(int(argv[1]) if len(argv) > 1 else None)
+        return 0
     last = read(os.path.join(STATE_DIR, "latest.json"))
+    if argv[:1] == ["rebuild"]:   # bỏ qua dấu bản trước để needs_build thấy phải dựng; số bản vẫn tăng tiếp
+        state = once({"number": (last or {}).get("number", 0)}, rebuild=True)   # 224 đăng bản này dù phim không đổi
+        return 0 if state and (state.get("ship") or {}).get("done") else 1
     while True:
         try:
             last = once(last)

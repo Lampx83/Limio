@@ -41,6 +41,7 @@
   "\"Pause film\"": "\"Tạm dừng phim\"",
   "\"Watch again\"": "\"Xem lại\"",
   "\"Play film\"": "\"Phát phim\"",
-  "`Play film: ": "`Phát phim: "
+  "`Play film: ": "`Phát phim: ",
+  "data-base=\"en\" aria-label=\"Tiếng Việt\" title=\"Tiếng Việt\"><b aria-hidden=\"true\">VI</b>": "data-base=\"vi\" aria-label=\"English\" title=\"English\"><b aria-hidden=\"true\">EN</b>"
  }
 }

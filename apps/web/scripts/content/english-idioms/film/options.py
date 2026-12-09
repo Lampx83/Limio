@@ -3,7 +3,8 @@ REAL = ("Cinematic live-action film still, widescreen, shot on a 35mm camera in 
         "real ordinary people with visible skin pores, small blemishes, stray hairs, slightly asymmetric faces and creased everyday clothes, "
         "lived-in cluttered locations, fine film grain. Every person is a Westerner from Britain or the United States, white or Black, "
         "and every location is in an English-speaking Western country.")
-NEG = "asian people, text, letters, writing, signage, shop signs, posters with writing, watermark, airbrushed, plastic smooth skin, beauty filter, studio portrait, perfect symmetry, fashion model, 3d render, illustration, anime, bokeh, blur, glow"
+NEG = "asian people, text, letters, writing, signage, shop signs, posters with writing, watermark, airbrushed, plastic smooth skin, beauty filter, studio portrait, perfect symmetry, fashion model, 3d render, illustration, anime, bokeh, blur, glow, " \
+      "extra arms, extra hands, extra fingers, extra limbs, deformed hands, fused fingers, duplicated body parts"
 
 
 def O(n, name, kind, style, cast, den, bong, lat, why, img_den, img_bong):
@@ -161,7 +162,10 @@ for _o in OPTIONS:
 
 # 21–26: các kiểu hoạt hình điện ảnh quen thuộc (3D gia đình, vẽ tay cổ tích). Chỉ mượn kiểu hình:
 # nhân vật tự tạo, đề không nêu tên hãng hay nhân vật có bản quyền.
-NEG_TOON = "asian people, text, letters, writing, signage, shop signs, posters with writing, watermark, logo, photograph, flat vector art, blur"
+# Tay chân thừa (thầy 07/12: «bị 4 tay rồi»): đề âm ảnh chỉ có tác dụng khi quality high/medium/max. Khung phim bài chạy «fast» (Qwen-Image-Edit-2511 + Lightning 4 bước,
+# không bật LESSON_QUALITY=high) nên đề âm KHÔNG đi kèm khung phim bài; chặn tay thừa ở khung là nhờ soát (soat.extra_hands). Clip LTX cũng không.
+LIMBS_NEG = "extra arms, extra hands, extra fingers, extra limbs, deformed hands, fused fingers, duplicated body parts"
+NEG_TOON = "asian people, text, letters, writing, signage, shop signs, posters with writing, watermark, logo, photograph, flat vector art, blur, " + LIMBS_NEG
 _F3D = "high-end 3d animated family feature film look, large expressive eyes, soft rounded shapes, richly textured materials, warm cinematic lighting"
 _FILMIC = [
     (21, "Ông ngoại và đám mây", "3D điện ảnh gia đình, ấm áp và xúc động (kiểu Pixar)", "Ông Arthur và cháu gái Rosie",

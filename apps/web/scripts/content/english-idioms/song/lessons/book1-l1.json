@@ -1,0 +1,64 @@
+{
+ "title": "Work Hard, Rest Easy",
+ "subtitle": "English Idioms · Book 1 · Lesson 1",
+ "chips": {
+  "Verse 1": [
+   255,
+   138,
+   101
+  ],
+  "Verse 2": [
+   102,
+   187,
+   106
+  ],
+  "Verse 3": [
+   171,
+   117,
+   230
+  ],
+  "Chorus": [
+   38,
+   198,
+   218
+  ]
+ },
+ "idioms": [
+  {
+   "sung": "practice makes perfect",
+   "film": "bai601a",
+   "idiom": "practice makes perfect",
+   "meaning": "doing something again and again makes you good at it"
+  },
+  {
+   "sung": "lend a hand",
+   "film": "bai601b",
+   "idiom": "lend a hand",
+   "meaning": "to help someone"
+  },
+  {
+   "sung": "couch potato",
+   "film": "bai601c",
+   "idiom": "couch potato",
+   "meaning": "someone who sits or lies around watching TV"
+  },
+  {
+   "sung": "take it easy",
+   "film": "bai601d",
+   "idiom": "take it easy",
+   "meaning": "to relax and not worry or work too hard"
+  },
+  {
+   "sung": "piece of cake",
+   "film": "bai601e",
+   "idiom": "a piece of cake",
+   "meaning": "something that is very easy to do"
+  },
+  {
+   "sung": "get a move on",
+   "film": "bai601f",
+   "idiom": "get a move on",
+   "meaning": "to hurry up"
+  }
+ ]
+}

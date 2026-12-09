@@ -51,7 +51,7 @@ with sync_playwright() as p:
     check(page.locator("#sheet-body .score").inner_text() == "1 / 2", "chấm đúng một, sai một; ô trống không tính")
     check(page.locator('.pen[data-key="l601.t1"][data-mark="right"]').count() >= 1 and page.locator('.pen[data-key="l601.t2"][data-mark="wrong"]').count() >= 1, "ô đúng, ô sai được đánh dấu trên trang")
     page.screenshot(path=str(shots / "2-bang-ket-qua.png"))
-    page.locator("#sheet-body button", has_text="Practise my mistakes (1)").click()
+    page.locator("#sheet-body button", has_text="Practice my mistakes (1)").click()
     check(page.locator("#sheet-title").inner_text() == "Your mistakes", "mở được vòng luyện câu sai")
     page.locator("#sheet-body .opt", has_text="Right" if answer[1] else "Wrong").first.click()
     page.locator("#sheet-body button", has_text="See my score").click()

@@ -2,44 +2,21 @@ import { redirect } from "next/navigation";
 import { isAdmin } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import { getRedis } from "@/lib/redis";
-import { formatDateTime } from "@/lib/datetime";
+import { prisma } from "@feedbackme/db";
+import { IDIOM_COLUMNS, idiomCells, idiomKey, splitSections, type VocabEntry } from "@/lib/idiomContentCheck";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
+import { buildBooks, PARTS, ranges, statsFor, type Book, type Group, type PartCount, type Project, type StageState } from "@/lib/contentProgress";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Tiến độ học liệu" };
 
 /**
  * Mỗi môn/khoá đang được sinh học liệu là một "dự án", tự đẩy bảng tiến độ của mình lên Redis
- * (khoá `ops:content-progress:<mã dự án>`, giá trị JSON kiểu `Project` dưới đây) bằng script vận hành.
- * Trang này chỉ hiển thị, không biết gì riêng về môn nào. Xem docs/van-hanh/tien-do-hoc-lieu.md.
+ * (khoá `ops:content-progress:<mã dự án>`, giá trị JSON kiểu `Project` ở `@/lib/contentProgress`) bằng script vận hành.
+ * Trang gom dự án thành từng Book (họ English Idioms, Vietnamese Idioms, HSK): bảng tổng quan ở đầu, bấm một Book để xem chi tiết.
+ * Xem docs/van-hanh/tien-do-hoc-lieu.md.
  */
 const KEY_PREFIX = "ops:content-progress:";
-
-type StageState = "done" | "partial" | "todo" | "na";
-type Cell = { state: StageState; detail?: string };
-type Group = {
-  id: string;
-  title: string;
-  note?: string;
-  /** Gập lại mặc định (bảng dài). */
-  collapsed?: boolean;
-  columns: { key: string; label: string }[];
-  rows: { label: string; sub?: string; cells: Record<string, Cell>; links?: { label: string; href: string }[] }[];
-};
-type Project = {
-  id: string;
-  title: string;
-  subtitle?: string;
-  updatedAt: string;
-  link?: { label: string; href: string };
-  stats?: { label: string; value: string; hint?: string }[];
-  pipelines?: { name: string; status: string; note?: string }[];
-  forecast?: { text: string; assumptions?: string[] };
-  groups?: Group[];
-  /** Báo cáo việc sinh học liệu, mới nhất trước. */
-  reports?: { at: string; title: string; body?: string }[];
-  notes?: string[];
-};
 
 const STATE_LABEL: Record<StageState, string> = { done: "Xong", partial: "Đang làm", todo: "Chưa làm", na: "Không áp dụng" };
 const STATE_CLS: Record<StageState, string> = {
@@ -89,7 +66,8 @@ function ProgressBar({ done, partial, total }: { done: number; partial: number; 
 
 /** Bản đồ nhiệt: hàng = công đoạn, cột = từng Chủ đề; mỗi ô là một chấm có chú thích khi rê chuột. */
 function Heatmap({ g }: { g: Group }) {
-  const num = (label: string) => label.match(/^\d+/)?.[0] ?? label.slice(0, 3);
+  // «12 · …» → 12; «601a · …» → 601a (mã phim English Idioms: bài 601, phim a)
+  const num = (label: string) => label.match(/^\d+[a-z]?(?![a-z])/i)?.[0] ?? label.slice(0, 3);
   return (
     <div className="overflow-x-auto">
       <div className="min-w-[520px]" style={{ display: "grid", gridTemplateColumns: `7.5rem repeat(${g.rows.length}, minmax(0, 1fr)) 3rem`, rowGap: "0.35rem", alignItems: "center" }}>
@@ -121,7 +99,13 @@ function Heatmap({ g }: { g: Group }) {
                 const cell = r.cells[c.key];
                 return (
                   <div key={r.label} className="flex justify-center">
-                    <Dot s={cell?.state ?? "todo"} size="h-4 w-4" title={`${r.label} · ${c.label}${cell?.detail ? " — " + cell.detail : ""}`} />
+                    {cell?.href ? (
+                      <a href={cell.href} target="_blank" rel="noopener" className="rounded-full transition-transform hover:scale-125" aria-label={`${r.label} · ${c.label}`}>
+                        <Dot s={cell.state} size="h-4 w-4" title={`${r.label} · ${c.label}${cell.detail ? " — " + cell.detail : ""}`} />
+                      </a>
+                    ) : (
+                      <Dot s={cell?.state ?? "todo"} size="h-4 w-4" title={`${r.label} · ${c.label}${cell?.detail ? " — " + cell.detail : ""}`} />
+                    )}
                   </div>
                 );
               })}
@@ -175,14 +159,6 @@ function SmallTable({ g }: { g: Group }) {
   );
 }
 
-function pillCls(status: string): string {
-  const s = status.toLowerCase();
-  if (/(chặn|lỗi|hết hạn)/.test(s)) return "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200";
-  if (/(đang|chạy)/.test(s)) return "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200";
-  if (/(xong|đã lên|đã ghép)/.test(s)) return "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200";
-  return "bg-[rgb(var(--surface-muted))] text-muted";
-}
-
 async function loadProjects(): Promise<Project[]> {
   try {
     const redis = getRedis();
@@ -209,16 +185,257 @@ async function loadProjects(): Promise<Project[]> {
   }
 }
 
-export default async function AdminContentProgressPage() {
+/**
+ * Chữ (LLM), audio, tranh của từng thành ngữ English Idioms, đọc thẳng bài trên web (thầy dặn 08/12/2026: bảng phải có hết,
+ * không chỉ ảnh và clip của 232). Gắn thêm ba hàng vào đầu bảng «từng phim»; lỗi DB thì để nguyên bảng.
+ */
+async function withIdiomContent(group: Group): Promise<Group> {
+  try {
+    const items = await prisma.contentItem.findMany({
+      where: { isHidden: false, type: { in: ["vocab_list", "richtext"] }, lesson: { module: { course: { slug: "english-idioms" } } } },
+      select: { type: true, payload: true },
+    });
+    const vocab = new Map<string, VocabEntry>();
+    const sections = new Map<string, string>();
+    for (const it of items) {
+      const payload = (it.payload ?? {}) as { items?: VocabEntry[]; html?: string };
+      if (it.type === "vocab_list") for (const v of payload.items ?? []) if (v.term) vocab.set(idiomKey(v.term), v);
+      if (it.type === "richtext" && payload.html?.includes("<h3")) for (const [k, v] of splitSections(payload.html)) if (!sections.has(k)) sections.set(k, v);
+    }
+    return {
+      ...group,
+      columns: [...IDIOM_COLUMNS, ...group.columns],
+      rows: group.rows.map((r) => {
+        const key = idiomKey(r.label.replace(/^[^·]*·\s*/, ""));
+        return { ...r, cells: { ...idiomCells(vocab.get(key), sections.get(key)), ...r.cells } };
+      }),
+    };
+  } catch {
+    return group;
+  }
+}
+
+/** Ô «có/thiếu» của một phần trong bảng tổng quan: xong/tổng, màu theo mức đủ. */
+function PartCell({ c, part }: { c?: PartCount; part: string }) {
+  if (!c || c.total === 0)
+    return (
+      <span className="text-muted" title={`${part}: luồng này chưa theo dõi`}>
+        —
+      </span>
+    );
+  const full = c.done === c.total;
+  const none = c.done === 0 && c.partial === 0;
+  const cls = full ? "text-emerald-700 dark:text-emerald-300" : none ? "text-red-700 dark:text-red-300" : "text-amber-800 dark:text-amber-300";
+  const title = `${part}: ${c.done}/${c.total} xong${c.partial ? `, ${c.partial} đang làm` : ""}${full ? "" : `, thiếu ${c.total - c.done}`}`;
+  return (
+    <span className={`tabular-nums ${cls}`} title={title}>
+      {full ? "✓ " : ""}
+      {c.done}/{c.total}
+    </span>
+  );
+}
+
+function Overview({ families, selected }: { families: ReturnType<typeof buildBooks>["families"]; selected?: string }) {
+  return (
+    <section className="space-y-3" aria-labelledby="tong-quan">
+      <h2 id="tong-quan" className="text-h2">
+        Tổng quan các Book
+      </h2>
+      <p className="text-caption">
+        Mỗi ô là số việc đã xong trên tổng số việc của phần đó (<span className="text-emerald-700 dark:text-emerald-300">đủ</span>,{" "}
+        <span className="text-amber-800 dark:text-amber-300">đang thiếu</span>, <span className="text-red-700 dark:text-red-300">chưa có gì</span>, — là luồng chưa theo dõi
+        phần này). Bấm tên Book để xem chi tiết.
+      </p>
+      <div className="overflow-x-auto rounded-lg border border-token">
+        <table className="w-full min-w-[760px] text-sm">
+          <thead className="text-left text-caption">
+            <tr className="border-b border-token">
+              <th className="px-3 py-2 font-normal">Book</th>
+              <th className="w-40 px-2 py-2 font-normal">Hoàn thành</th>
+              {PARTS.map((p) => (
+                <th key={p.key} className="px-2 py-2 text-center font-normal">
+                  {p.label}
+                </th>
+              ))}
+              <th className="px-2 py-2 text-right font-normal">Cập nhật</th>
+            </tr>
+          </thead>
+          {families.map(({ family, books, notStarted }) => (
+            <tbody key={family.id}>
+              <tr className="border-b border-token bg-[rgb(var(--surface-muted))]">
+                <th colSpan={PARTS.length + 3} className="px-3 py-1.5 text-left text-xs font-semibold uppercase tracking-wide">
+                  {family.title}
+                  <span className="ml-2 font-normal normal-case tracking-normal text-muted">
+                    {books.length}
+                    {family.total ? `/${family.total}` : ""} Book đã bắt đầu
+                  </span>
+                </th>
+              </tr>
+              {books.map((b) => {
+                const on = b.key === selected;
+                return (
+                  <tr key={b.key} className={`border-b border-token ${on ? "bg-amber-50 dark:bg-amber-950/40" : ""}`}>
+                    <td className="px-3 py-2 font-medium">
+                      <a href={`?book=${b.key}#chi-tiet`} className="link" aria-current={on ? "true" : undefined}>
+                        {b.label}
+                      </a>
+                    </td>
+                    <td className="px-2 py-2">
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1">
+                          <ProgressBar done={b.pct} partial={0} total={100} />
+                        </div>
+                        <span className="w-9 text-right text-xs tabular-nums">{b.pct}%</span>
+                      </div>
+                    </td>
+                    {PARTS.map((p) => (
+                      <td key={p.key} className="px-2 py-2 text-center text-xs">
+                        <PartCell c={b.parts[p.key]} part={p.label} />
+                      </td>
+                    ))}
+                    <td className="whitespace-nowrap px-2 py-2 text-right text-xs text-muted">{timeAgo(b.project.updatedAt)}</td>
+                  </tr>
+                );
+              })}
+              {notStarted.length > 0 && (
+                <tr className="border-b border-token text-muted">
+                  <td className="px-3 py-2">
+                    {family.bookLabel(notStarted[0]!).replace(/\d+$/, "")}
+                    {ranges(notStarted)}
+                  </td>
+                  <td colSpan={PARTS.length + 2} className="px-2 py-2 text-xs">
+                    chưa bắt đầu ({notStarted.length} Book)
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** Chi tiết một Book (hoặc một dự án chưa xếp vào họ khoá nào). */
+function Detail({ heading, project, groups, progress, stats, pct }: { heading: string; project: Project; groups: Group[]; progress: Book["progress"]; stats: NonNullable<Project["stats"]>; pct?: number }) {
+  const p = project;
+  const matrices = groups.filter((g) => g.rows.length >= 8);
+  const tables = groups.filter((g) => g.rows.length < 8);
+  return (
+    <section id="chi-tiet" className="scroll-mt-4 space-y-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-token pb-2">
+        <h2 className="text-h2">
+          {heading}
+          {pct != null && <span className="ml-2 text-base font-normal text-muted">{pct}% hoàn thành</span>}
+        </h2>
+        <p className="text-caption">
+          Cập nhật {timeAgo(p.updatedAt)}
+          {p.link && (
+            <>
+              {" · "}
+              <a href={p.link.href} className="link" target="_blank" rel="noopener">
+                {p.link.label}
+              </a>
+            </>
+          )}
+        </p>
+      </div>
+      {p.subtitle && <p className="text-caption">{p.subtitle}</p>}
+
+      {stats.length > 0 && (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="rounded-lg border border-token px-3 py-2" title={s.hint}>
+              <div className="truncate text-caption">{s.label}</div>
+              <div className="text-lg font-semibold leading-tight">{s.value}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {progress.length > 0 && (
+        <ul className="divide-y divide-[rgb(var(--border))] rounded-lg border border-token text-sm">
+          {progress.map((it) => (
+            <li key={it.label} className="px-3 py-2">
+              <div className="flex items-center gap-3">
+                <span className="flex-1 font-medium">{it.label}</span>
+                <span className="text-xs tabular-nums text-muted">
+                  {it.done}/{it.total}
+                </span>
+              </div>
+              <div className="mt-1">
+                <ProgressBar done={Math.min(it.done, it.total)} partial={0} total={it.total} />
+              </div>
+              {it.note && <p className="mt-1 text-caption">{it.note}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Danh sách luồng chạy (idiom-film đang chạy, Qwen soạn…) không hiện: thầy thấy không cần (08/12/2026). */}
+      {matrices.map((g) => {
+        const pr = groupProgress(g);
+        return (
+          <div key={g.id} className="rounded-lg border border-token p-3">
+            <div className="mb-2 flex items-center gap-3">
+              <h3 className="text-sm font-semibold">{g.title.replace(": từng Chủ đề", "")}</h3>
+              <div className="flex-1">
+                <ProgressBar {...pr} />
+              </div>
+              <span className="text-xs tabular-nums text-muted">{pr.pct}%</span>
+            </div>
+            {g.note && <p className="mb-2 text-caption">{g.note}</p>}
+            <Heatmap g={g} />
+          </div>
+        );
+      })}
+
+      {tables.map((g) => (
+        <details key={g.id} className="rounded-lg border border-token p-3" open={!g.collapsed}>
+          <summary className="cursor-pointer text-sm font-semibold">{g.title}</summary>
+          <div className="mt-2">
+            <SmallTable g={g} />
+          </div>
+        </details>
+      ))}
+
+      {/* Ghi chú và Nhật ký giờ qua giờ không hiển thị (thầy 07/12/2026): trang chỉ để xem có gì, thiếu gì. */}
+      {p.forecast && (
+        <details className="rounded-lg border border-token px-3 py-2 text-sm sm:max-w-sm">
+          <summary className="cursor-pointer font-medium">Dự báo</summary>
+          <div className="mt-2 whitespace-pre-line text-caption">{p.forecast.text}</div>
+          {p.forecast.assumptions && (
+            <ul className="mt-1 list-disc pl-4 text-caption">
+              {p.forecast.assumptions.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          )}
+        </details>
+      )}
+    </section>
+  );
+}
+
+export default async function AdminContentProgressPage({ searchParams }: { searchParams: { book?: string } }) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?next=/admin/tien-do-hoc-lieu");
   if (!(await isAdmin(userId))) redirect("/");
 
-  const projects = await loadProjects();
+  // Bảng «từng phim» của English Idioms thêm ba hàng chữ/audio/ảnh đọc từ bài trên web, trước khi gom Book để bảng tổng quan cũng đếm.
+  const projects = await Promise.all(
+    (await loadProjects()).map(async (p) =>
+      p.id === "english-idioms" && p.groups ? { ...p, groups: await Promise.all(p.groups.map((g) => (g.id === "phim" ? withIdiomContent(g) : g))) } : p,
+    ),
+  );
+  const { families, others } = buildBooks(projects);
+  const books = families.flatMap((f) => f.books);
+  const other = others.find((p) => p.id === searchParams.book);
+  const book = books.find((b) => b.key === searchParams.book) ?? (other ? undefined : books[0]);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-5 lg:px-6">
+    <main className="space-y-8">
       <AdminSectionTabs section="content" />
       <div>
         <h1 className="text-h1">Tiến độ học liệu</h1>
@@ -227,121 +444,28 @@ export default async function AdminContentProgressPage() {
         </p>
       </div>
 
-      {projects.length === 0 && <div className="banner-info">Chưa có dự án nào đẩy tiến độ lên.</div>}
+      {books.length === 0 && others.length === 0 && <div className="banner-info">Chưa có dự án nào đẩy tiến độ lên.</div>}
 
-      {projects.map((p) => {
-        const matrices = (p.groups ?? []).filter((g) => g.rows.length >= 8);
-        const tables = (p.groups ?? []).filter((g) => g.rows.length < 8);
-        return (
-          <section key={p.id} id={p.id} className="space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-token pb-2">
-              <h2 className="text-h2">{p.title}</h2>
-              <p className="text-caption">
-                Cập nhật {timeAgo(p.updatedAt)}
-                {p.link && (
-                  <>
-                    {" · "}
-                    <a href={p.link.href} className="link" target="_blank" rel="noopener">
-                      {p.link.label}
-                    </a>
-                  </>
-                )}
-              </p>
-            </div>
+      <Overview families={families} selected={book?.key} />
 
-            {p.stats && p.stats.length > 0 && (
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                {p.stats.map((s) => (
-                  <div key={s.label} className="rounded-lg border border-token px-3 py-2" title={s.hint}>
-                    <div className="truncate text-caption">{s.label}</div>
-                    <div className="text-lg font-semibold leading-tight">{s.value}</div>
-                  </div>
-                ))}
-              </div>
-            )}
+      {others.length > 0 && (
+        <p className="text-caption">
+          Môn khác:{" "}
+          {others.map((p, i) => (
+            <span key={p.id}>
+              {i > 0 && " · "}
+              <a href={`?book=${p.id}#chi-tiet`} className="link">
+                {p.title}
+              </a>
+            </span>
+          ))}
+        </p>
+      )}
 
-            {p.pipelines && p.pipelines.length > 0 && (
-              <ul className="divide-y divide-[rgb(var(--border))] rounded-lg border border-token text-sm">
-                {p.pipelines.map((x) => (
-                  <li key={x.name}>
-                    <details className="group">
-                      <summary className="flex cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2">
-                        <span className="font-medium">{x.name}</span>
-                        <span className={`rounded-full px-2 py-0.5 text-xs ${pillCls(x.status)}`}>{x.status}</span>
-                      </summary>
-                      {x.note && <p className="px-3 pb-2 text-caption">{x.note}</p>}
-                    </details>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {matrices.map((g) => {
-              const pr = groupProgress(g);
-              return (
-                <div key={g.id} className="rounded-lg border border-token p-3">
-                  <div className="mb-2 flex items-center gap-3">
-                    <h3 className="text-sm font-semibold">{g.title.replace(": từng Chủ đề", "")}</h3>
-                    <div className="flex-1">
-                      <ProgressBar {...pr} />
-                    </div>
-                    <span className="text-xs tabular-nums text-muted">{pr.pct}%</span>
-                  </div>
-                  <Heatmap g={g} />
-                </div>
-              );
-            })}
-
-            {tables.map((g) => (
-              <details key={g.id} className="rounded-lg border border-token p-3" open={!g.collapsed}>
-                <summary className="cursor-pointer text-sm font-semibold">{g.title}</summary>
-                <div className="mt-2">
-                  <SmallTable g={g} />
-                </div>
-              </details>
-            ))}
-
-            <div className="grid gap-2 sm:grid-cols-3">
-              {p.forecast && (
-                <details className="rounded-lg border border-token px-3 py-2 text-sm">
-                  <summary className="cursor-pointer font-medium">Dự báo</summary>
-                  <div className="mt-2 whitespace-pre-line text-caption">{p.forecast.text}</div>
-                  {p.forecast.assumptions && (
-                    <ul className="mt-1 list-disc pl-4 text-caption">
-                      {p.forecast.assumptions.map((a) => (
-                        <li key={a}>{a}</li>
-                      ))}
-                    </ul>
-                  )}
-                </details>
-              )}
-              {p.notes && p.notes.length > 0 && (
-                <details className="rounded-lg border border-token px-3 py-2 text-sm">
-                  <summary className="cursor-pointer font-medium">Ghi chú ({p.notes.length})</summary>
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-caption">
-                    {p.notes.map((n) => (
-                      <li key={n}>{n}</li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              {p.reports && p.reports.length > 0 && (
-                <details className="rounded-lg border border-token px-3 py-2 text-sm">
-                  <summary className="cursor-pointer font-medium">Nhật ký giờ qua giờ</summary>
-                  <ul className="mt-2 space-y-1.5 text-caption">
-                    {p.reports.slice(0, 8).map((r) => (
-                      <li key={r.at + r.title}>
-                        <span className="tabular-nums">{formatDateTime(new Date(r.at))}</span>
-                        {r.body && <span className="whitespace-pre-line"> — {r.body.replace(/\n/g, " · ")}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-            </div>
-          </section>
-        );
-      })}
+      {book && (
+        <Detail heading={`${book.family.title} · ${book.label}`} project={book.project} groups={book.groups} progress={book.progress} stats={statsFor(book)} pct={book.pct} />
+      )}
+      {other && <Detail heading={other.title} project={other} groups={other.groups ?? []} progress={other.progress ?? []} stats={other.stats ?? []} />}
     </main>
   );
 }

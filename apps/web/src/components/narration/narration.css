@@ -40,7 +40,12 @@
 /* Nút nổi của trang đi lên khi thanh phát hiện. `translate` (không phải `transform`) để không đè hiệu ứng hover:scale. */
 .narration-lift {
   translate: 0 calc(-1 * var(--narration-bar-h, 0px));
-  transition: translate 0.2s ease;
+  transition: translate 0.2s ease, opacity 0.2s ease;
+}
+
+/* Điện thoại/máy tính bảng: đang kéo xuống đọc thì nút nổi (z-30/z-40) mờ đi để không che chữ; xem FabScrollHide. */
+@media (max-width: 1023.98px) {
+  html[data-fab-away="1"] .narration-lift:is(.z-30, .z-40) { opacity: 0; pointer-events: none; }
 }
 
 /* Cột nút nổi bên phải của khung bài học Language: giảng viên có thêm nút cam "Bảng giảng viên" (bottom-52, cao 2.75rem, tức

@@ -19,10 +19,14 @@ export type Idiom = {
   register: string;
   examples: string[];
   tip: Note;
+  /** Phát âm IPA (dòng <p data-ipa> ngay dưới tên trong bài web); bài chưa chèn thì null. */
+  ipa: string | null;
   /** Chỉ có khi đã đọc được nguồn: không có chuyện thì thành ngữ đó không có trang chuyện. */
   origin: Origin | null;
 };
-export type Origin = { title: string; paragraphs: string[]; sources: { label: string; url: string }[] };
+/** `history`: thành ngữ có lịch sử kể được (trang «Did you know?»); `words`: không có chuyện rõ, chỉ giải thích hình ảnh trong chữ
+ *  (trang «Behind the words»; aside `data-nguon-goc="chu"`). Thầy 08/12/2026: nhiều idiom không hẳn có story behind, dùng cả hai tên. */
+export type Origin = { kind: "history" | "words"; title: string; paragraphs: string[]; sources: { label: string; url: string }[] };
 export type Book = ReturnType<typeof readBook>;
 
 function need<T>(value: T | null | undefined, what: string): T {
@@ -101,7 +105,8 @@ function readOrigin(aside: Element, name: string): Origin {
   const [title, ...body] = [...aside.children];
   const sources = need(body.find((p) => text(p).startsWith("Sources:")), `${name} › nguồn`);
   return {
-    title: text(need(title, `${name} › tên nguồn gốc`)).replace(/^[^\p{L}]+/u, ""),
+    kind: aside.getAttribute("data-nguon-goc") === "chu" ? "words" : "history",
+    title: text(need(title, `${name} › tên nguồn gốc`)).replace(/^[^\p{L}]+/u, "").replace(/^(Origin|Did you know|Behind the words)\s*[:?]?\s*/i, ""),
     paragraphs: need(body.filter((p) => p !== sources).map(html), `${name} › câu chuyện`),
     sources: need([...sources.querySelectorAll("a")].map((a) => ({ label: text(a), url: a.getAttribute("href") ?? "" })), `${name} › đường dẫn nguồn`),
   };
@@ -119,6 +124,7 @@ function readIdiom(heading: Element, nodes: Element[]): Idiom {
     register: text(register),
     examples: listItems(nodes, "ul", `${name} › ví dụ`),
     tip: note(need(nodes.find((n) => n.matches("aside:not([data-nguon-goc])")), `${name} › mẹo`)),
+    ipa: nodes.find((n) => n.matches("p[data-ipa]"))?.textContent?.trim() || null,
     origin: origin ? readOrigin(origin, name) : null,
   };
 }
@@ -208,7 +214,7 @@ export function readBook(source: Source) {
   const [first, second] = source.lessons;
   const intro = readIntro(need(first, "bài mở đầu"));
   const chapter = readChapter(need(second, "bài học"), source.quizzes[0], intro);
-  return { ...chapter, code: 500 + chapter.number, pictures: "", films: true, audio: false, ar: false };
+  return { ...chapter, code: 500 + chapter.number, pictures: "", films: true, audio: false, ar: false, volume: 0, song: false };
 }
 
 export type Volume = ReturnType<typeof readVolume>;
@@ -217,13 +223,16 @@ export type Volume = ReturnType<typeof readVolume>;
  * Một Book của khoá (bài mở đầu + năm bài). Mã của bài là 600 + số bài (đề cương sau khi xếp bài dễ lên trước),
  * tranh là `assets/<bài>-<thành ngữ>.webp`; bài nào đủ phim (`hasFilm`) thì khung tranh thành khung phim; bài nào đủ tiếng đọc (`hasAudio`) thì trang thành ngữ có nút nghe (bản online).
  */
-export function readVolume(source: Source & { volume: { number: number; name: string }; quizzes: { lesson: number }[] }, hasFilm: (code: number) => boolean = () => false, hasAudio: (code: number) => boolean = () => false) {
+export function readVolume(source: Source & { volume: { number: number; name: string }; quizzes: { lesson: number }[] }, hasFilm: (code: number) => boolean = () => false, hasAudio: (code: number) => boolean = () => false, hasSong: (volume: number, lesson?: number) => boolean = () => false) {
   const [first, ...rest] = source.lessons;
   const intro = readIntro(need(first, "bài mở đầu"));
   const lessons: Book[] = need(rest, "các bài học").map((current, i) => {
     const chapter = readChapter(current, source.quizzes.find((q) => (q as { lesson?: number }).lesson === i + 1) as Source["quizzes"][number] | undefined, intro);
     // ar: tranh của cụm có tệp nhận diện cho «Ống kính thành ngữ» (hiện chỉ Book 1: ar/book-pictures.json); trang đó in biểu tượng AR
-    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: hasFilm(600 + chapter.number), audio: hasAudio(600 + chapter.number), ar: source.volume.number === 1 };
+    return { ...chapter, code: 600 + chapter.number, pictures: `${chapter.number}-`, films: hasFilm(600 + chapter.number), audio: hasAudio(600 + chapter.number), ar: source.volume.number === 1,
+      // song: đã có video bài hát của Lesson (ảnh chờ phim-song<Book>-l<Lesson>.jpg) thì cuối Lesson có trang «Sing along»
+      volume: source.volume.number, song: hasSong(source.volume.number, chapter.number) };
   });
-  return { ...source.volume, intro, lessons };
+  // song: sách có video bài hát của Book (ảnh chờ phim-song<số Book>.jpg) thì thêm trang «Sing along» (songs.ts)
+  return { ...source.volume, intro, lessons, song: hasSong(source.volume.number) };
 }
