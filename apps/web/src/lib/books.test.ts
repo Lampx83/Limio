@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { bookFileType } from "@/lib/books";
 
 /** Sách lật đăng trên Limio (/read/<sách>): cùng quyền vào như bài học của khoá. */
 const who = vi.hoisted(() => ({ userId: null as string | null, allowed: true }));
@@ -20,6 +21,7 @@ beforeAll(async () => {
   mkdirSync(join(dir, "videos"), { recursive: true });
   writeFileSync(join(dir, "index.html"), "<p>sách lật</p>");
   writeFileSync(join(dir, "videos", "intro.mp4"), "0123456789");
+  writeFileSync(join(dir, "videos", "bai601a-dictation.json"), '{"lines":[]}');
   process.env.UPLOADS_ROOT = root;
   delete process.env.S3_BUCKET;
   ({ GET } = await import("@/app/read/[slug]/[[...path]]/route"));
@@ -58,6 +60,16 @@ describe("đọc sách lật trên Limio", () => {
     expect(res.status).toBe(206);
     expect(await res.text()).toBe("234");
     expect(res.headers.get("cache-control")).toMatch(/^private/);
+  });
+
+  it("tệp .json của sách (lời bài hát, câu nghe chép) được đưa ra với đúng kiểu; đuôi lạ thì không", async () => {
+    const res = await open("english-idioms/videos/bai601a-dictation.json");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(await res.json()).toEqual({ lines: [] });
+    expect(bookFileType("videos/song1-l1-studio.json")).toBe("application/json; charset=utf-8");   // upload-book lọc theo hàm này: thiếu thì tệp không bao giờ lên
+    for (const rel of ["videos/x.vtt", "videos/x.mp3", "videos/x.exe", "../x.json"]) expect(bookFileType(rel)).toBeNull();
+    expect((await open("english-idioms/videos/x.exe")).status).toBe(404);
   });
 
   it("chưa đăng nhập: mở sách thì qua trang đăng nhập rồi quay lại; tệp lẻ thì không đưa ra", async () => {

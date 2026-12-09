@@ -24,6 +24,8 @@ export const BOOK_TYPES: Record<string, string> = {
   webp: "image/webp",
   mp4: "video/mp4",
   pdf: "application/pdf",
+  // lời bài hát (Song studio) và câu thoại nghe chép (Dictation) của sách lật; thiếu dòng này thì tệp .json bị upload-book bỏ qua và 404 trên web
+  json: "application/json; charset=utf-8",
 };
 
 export function findBook(slug: string): BookInfo | null {
