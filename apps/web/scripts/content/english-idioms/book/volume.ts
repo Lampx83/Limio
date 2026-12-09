@@ -296,7 +296,7 @@ function songPage(head: string, song: Song, qr: Qr, id: string, code: string, sc
     cls: "dense song-page",
     head,
     title: "Sing along",
-    body: `<h2>Sing along</h2><p class="lede">${song.about} ${songIdioms(song).length} idioms from ${scope} are in it: listen for them, then sing with Rosie. Online, you can also fill the gaps or sing karaoke.</p>
+    body: `<h2>Sing along</h2><p class="lede">${song.about} ${songIdioms(song).length} idioms from ${scope} are in it: listen for them, then sing with Rosie.</p>
       <figure class="still song-still" data-video="${id}" data-onpage><img src="assets/phim-${id}.jpg" alt="">${CORNERS}<figcaption>${song.title}</figcaption></figure>
       <!--print--><div class="film-qr song-qr">${qrBlock(qr, code, "Play the song", "Scan, then sing along.", `data-video="${id}"`)}</div><!--/print-->
       <div class="lyrics">${song.verses.map(verse).join("")}</div>`,
