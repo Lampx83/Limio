@@ -117,5 +117,58 @@
   /** Sổ câu sai: sai thì ghi một lần, làm đúng thì gạch đi. */
   const tally = (list, id, right) => (right ? list.filter((x) => x !== id) : list.includes(id) ? list : [...list, id]);
 
-  globalThis.FlipCore = { gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
+
+  /* ───── «Song studio»: điền từ và karaoke (góp ý thầy Báu 09/12/2026) ───── */
+  /** Chữ trong lời bài hát để so sánh: thường, bỏ dấu câu, «’» thành «'». */
+  const lyricWord = (w) => String(w).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z']/g, "").replace(/^'+|'+$/g, "");
+  const SMALL = new Set(["that", "this", "with", "have", "from", "they", "them", "then", "than", "what", "when", "were", "will", "your", "just", "into", "very", "been", "there", "their", "says", "said"]);
+  /**
+   * Chọn `count` chữ để chừa trống, rải đều theo bài: mỗi lần một dòng, lấy chữ dài nhất (≥ 4 chữ cái, không phải chữ đệm).
+   * Cùng bài cho cùng kết quả (người học làm lại vẫn thấy đúng những ô đó). Trả về [{ line, word }] theo thứ tự bài hát.
+   */
+  function pickGaps(lines, count) {
+    const seen = new Set();
+    const usable = [];
+    lines.forEach((line, li) => {
+      const text = line.words.map((w) => lyricWord(w.w)).join(" ");
+      if (seen.has(text)) return;                          // điệp khúc lặp lại: chỉ tính dòng đầu tiên
+      seen.add(text);
+      const options = line.words.map((w, wi) => ({ wi, text: lyricWord(w.w) })).filter((x) => x.text.length >= 4 && !SMALL.has(x.text)).sort((a, b) => b.text.length - a.text.length || b.wi - a.wi);
+      if (options.length) usable.push({ li, options });
+    });
+    const want = Math.min(count, usable.length), picked = [], taken = new Set();
+    for (let k = 0; k < want; k++) {
+      const start = Math.min(usable.length - 1, Math.floor(((k + 0.5) * usable.length) / want));
+      for (let d = 0; d < usable.length; d++) {                // gặp chữ đã chừa rồi thì xét dòng kế bên
+        const at = usable[(start + d) % usable.length];
+        const pick = at.options.find((o) => !taken.has(o.text));
+        if (pick && !picked.some((x) => x.line === at.li)) { taken.add(pick.text); picked.push({ line: at.li, word: pick.wi }); break; }
+      }
+    }
+    return picked.sort((a, b) => a.line - b.line);
+  }
+  /** Gõ đúng chữ ở ô trống: so không phân biệt hoa thường, bỏ dấu câu. */
+  const gapRight = (typed, answer) => lyricWord(typed) === lyricWord(answer);
+
+  /**
+   * Chấm karaoke (vui là chính, không phải thi): `heard` là các đoạn máy nghe được, mỗi đoạn { t: giây trong bài hát, text }.
+   * Một dòng được tính theo số chữ của dòng đó mà máy nghe thấy trong khoảng của dòng (rộng thêm `slack` giây hai đầu).
+   * Máy nhận dạng giọng hát kém hơn giọng nói nên ngưỡng rộng: dòng nghe được từ 40% chữ trở lên tính là «hát đúng».
+   */
+  function singScore(lines, heard, slack = 2.5) {
+    const per = lines.map((line) => {
+      const bag = heard.filter((h) => h.t >= line.start - slack && h.t <= line.end + slack).flatMap((h) => String(h.text).split(/\s+/).map(lyricWord)).filter(Boolean);
+      const left = [...bag];
+      const words = line.words.map((w) => lyricWord(w.w)).filter(Boolean);
+      const matched = words.filter((w) => { const at = left.indexOf(w); if (at < 0) return false; left.splice(at, 1); return true; }).length;
+      return { matched, total: words.length, nailed: words.length > 0 && matched / words.length >= 0.4 };
+    });
+    const total = per.reduce((a, l) => a + l.total, 0), matched = per.reduce((a, l) => a + l.matched, 0);
+    const lines_ = per.filter((l) => l.nailed).length;
+    return { per, matched, total, nailed: lines_, share: total ? matched / total : 0, stars: matched === 0 ? 0 : Math.max(1, Math.min(5, Math.ceil((matched / total) * 8))) };
+  }
+  /** Dòng đang hát ở giây `t` (−1 nếu đang ở đoạn nhạc không lời). */
+  const lineAt = (lines, t) => lines.findIndex((l) => t >= l.start - 0.2 && t < l.end + 0.6);
+
+  globalThis.FlipCore = { lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
 })();
