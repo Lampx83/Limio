@@ -43,6 +43,8 @@ def main(build, films, out, ui=None):
         shutil.copy(hear, out / "audio" / hear.name.removeprefix("hear-"))
     for live in sorted((build / "assets").glob("live-*.mp4")):     # chân dung sống (live_faces.py)
         shutil.copy(live, out / "videos")
+    for studio in sorted(films.glob("*-studio.*")):                 # «Song studio»: hình nền không chữ + lời có mốc từng chữ (studio_assets.py)
+        shutil.copy(studio, out / "videos")
     for page in book["pages"]:
         shutil.copy(build / "pages" / f"{page['n']:02d}.jpg", out / "pages")
     # bản đọc chữ lớn: ảnh nào được nhắc thì chép theo, đổi đường dẫn sang art/

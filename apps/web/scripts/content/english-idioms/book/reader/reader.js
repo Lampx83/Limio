@@ -219,6 +219,7 @@
     const seek = el("input", { className: "seek", type: "range", min: 0, max: 1000, value: 0 });
     seek.setAttribute("aria-label", "Move through the film");
     const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm), widen(video));
+    studioPills(id, node, "on-screen");
     const dress = (state) => {
       node.dataset.state = state;
       tap.innerHTML = `<span class="knob">${state === "ended" ? AGAIN : PLAY}</span>`;
@@ -293,9 +294,163 @@
     const video = el("video", { src: asset(`videos/${id}.mp4`), poster: asset(`posters/${id}.jpg`), controls: true, autoplay: true, playsInline: true });
     video.setAttribute("aria-label", filmName(id));
     video.addEventListener("error", () => video.replaceWith(pending()));
-    openSheet(filmName(id), el("div", { className: "marquee" }, video));
+    const marquee = el("div", { className: "marquee" }, video);
+    openSheet(filmName(id), marquee);
+    studioPills(id, marquee, "under");
     $("sheet").classList.add("cinema");
     video.play()?.catch(() => {});
+  }
+
+
+  /* ───── «Song studio»: nghe và điền từ (bật/tắt phụ đề), karaoke có chấm (góp ý thầy Báu 09/12/2026) ─────
+     Video của studio là hình nền KHÔNG có chữ + tiếng hát (studio_assets.py), lời và mốc từng chữ ở <mã>-studio.json; phụ đề do trang
+     tự vẽ nên bật/tắt được. Bài nào chưa có tệp studio thì không hiện nút. */
+  const STUDIO = new Map();
+  const studioData = (id) => {
+    if (!STUDIO.has(id)) STUDIO.set(id, fetch(asset(`videos/${id}-studio.json`)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return STUDIO.get(id);
+  };
+  let studioStop = null;
+  /** Hai nút «Fill the gaps» và «Karaoke» cạnh phim bài hát; chỉ hiện khi bài có tệp studio. */
+  function studioPills(id, into, className = "") {
+    if (!/^song/.test(id)) return;
+    studioData(id).then((data) => {
+      if (!data?.lines?.length) return;
+      const row = el("div", { className: `studio-pills ${className}` });
+      for (const [mode, text] of [["gaps", "✎ Fill the gaps"], ["sing", "♪ Karaoke"]]) {
+        const pill = el("button", { className: "pill", type: "button", textContent: text });
+        for (const type of ["pointerdown", "wheel"]) pill.addEventListener(type, (event) => event.stopPropagation());
+        pill.addEventListener("click", (event) => { event.stopPropagation(); openStudio(id, mode); });
+        row.append(pill);
+      }
+      into.append(row);
+    });
+  }
+  async function openStudio(id, mode = "gaps") {
+    const data = await studioData(id);
+    if (!data?.lines?.length) return;
+    const lines = data.lines;
+    const title = filmName(id).replace(/^Song: /, "");
+    const video = el("video", { src: asset(`videos/${id}-studio.mp4`), playsInline: true, preload: "auto" });
+    video.setAttribute("aria-label", title);
+    const caption = el("p", { className: "caption" });
+    caption.setAttribute("aria-live", "off");
+    const stage = el("div", { className: "stage" }, video, caption);
+    const play = el("button", { className: "pill big", type: "button", textContent: "▶ Play" });
+    const subs = el("button", { className: "pill", type: "button" });
+    const bar = el("div", { className: "studio-bar" }, play, subs);
+    const panel = el("div", { className: "studio-panel" });
+    const tabs = el("div", { className: "studio-tabs", role: "tablist" });
+    let subtitles = mode === "listen", clipEnd = null, singing = null;
+    const paintSubs = () => { subs.textContent = subtitles ? "Subtitles: on" : "Subtitles: off"; subs.setAttribute("aria-pressed", String(subtitles)); caption.hidden = !subtitles; };
+    const tick = () => {
+      const t = video.currentTime;
+      if (clipEnd !== null && t >= clipEnd) { clipEnd = null; video.pause(); }
+      const at = core.lineAt(lines, t);
+      if (at < 0) caption.textContent = "";
+      else if (caption.dataset.at !== String(at)) { caption.dataset.at = String(at); caption.replaceChildren(...lines[at].words.map((w) => el("span", { textContent: w.w + " " }))); }
+      if (at >= 0) [...caption.children].forEach((span, i) => span.classList.toggle("sung", lines[at].words[i].s <= t));
+      for (const row of panel.querySelectorAll("[data-line]")) row.classList.toggle("now", Number(row.dataset.line) === at);
+    };
+    const timer = setInterval(tick, 100);
+    const sync = () => { play.textContent = video.paused ? (video.ended || video.currentTime > 0.5 ? "▶ Play again" : "▶ Play") : "❚❚ Pause"; };
+    for (const type of ["play", "pause", "ended", "seeked"]) video.addEventListener(type, sync);
+    play.addEventListener("click", () => { clipEnd = null; if (video.ended) video.currentTime = 0; video.paused ? video.play().catch(() => {}) : video.pause(); });
+    subs.addEventListener("click", () => { subtitles = !subtitles; paintSubs(); });
+    /** Nghe lại đúng một dòng rồi dừng. */
+    const hearLine = (i) => { video.currentTime = Math.max(0, lines[i].start - 0.3); clipEnd = lines[i].end + 0.4; video.play().catch(() => {}); };
+
+    function gapsMode() {
+      subtitles = false; paintSubs();
+      const count = Math.max(5, Math.min(7, Math.round(lines.length / 3)));
+      const gaps = core.pickGaps(lines, count), inputs = [];
+      const rows = lines.map((line, li) => {
+        const hear = el("button", { className: "ear", type: "button", textContent: "▶", title: "Hear this line" });
+        hear.setAttribute("aria-label", `Hear line ${li + 1} again`);
+        hear.addEventListener("click", () => hearLine(li));
+        const text = el("span", { className: "words" });
+        line.words.forEach((w, wi) => {
+          if (gaps.some((g) => g.line === li && g.word === wi)) {
+            const input = el("input", { className: "gap", type: "text", autocomplete: "off", spellcheck: false, size: Math.max(4, core.lyricWord(w.w).length + 1) });
+            input.setAttribute("aria-label", `Missing word, line ${li + 1}`);
+            input.dataset.answer = w.w;
+            inputs.push(input);
+            text.append(input, " ");
+          } else text.append(`${w.w} `);
+        });
+        return el("div", { className: "lyric", "data-line": String(li) }, hear, text);
+      });
+      const result = el("p", { className: "result", role: "status" });
+      const check = el("button", { className: "pill big", type: "button", textContent: "Check" });
+      const again = el("button", { className: "pill", type: "button", textContent: "Try again", hidden: true });
+      check.addEventListener("click", () => {
+        let right = 0;
+        for (const input of inputs) {
+          const ok = core.gapRight(input.value, input.dataset.answer);
+          right += ok ? 1 : 0;
+          input.classList.toggle("ok", ok); input.classList.toggle("no", !ok);
+          if (!ok) input.title = `Answer: ${input.dataset.answer.replace(/[^\w’']/g, "")}`;
+          if (!ok && !input.nextSibling?.classList?.contains?.("fix")) input.after(el("b", { className: "fix", textContent: ` ${input.dataset.answer.replace(/[^\w’']/g, "")}` }));
+        }
+        subtitles = true; paintSubs();                         // bật phụ đề để đối chiếu
+        result.textContent = right === inputs.length ? `All ${right} right. Beautiful listening!` : `${right} of ${inputs.length} right. Subtitles are on now: listen again and compare.`;
+        check.hidden = true; again.hidden = false;
+      });
+      again.addEventListener("click", () => { for (const input of inputs) { input.value = ""; input.classList.remove("ok", "no"); input.nextElementSibling?.classList.contains("fix") && input.nextElementSibling.remove(); } subtitles = false; paintSubs(); result.textContent = ""; check.hidden = false; again.hidden = true; });
+      panel.replaceChildren(el("p", { className: "how", textContent: `Listen and type the ${inputs.length} missing words. Subtitles are off. Tap ▶ beside a line to hear it again, then press Check.` }), ...rows, el("div", { className: "studio-bar" }, check, again), result);
+    }
+
+    function singMode() {
+      subtitles = true; paintSubs();
+      const rows = lines.map((line, li) => el("div", { className: "lyric", "data-line": String(li) }, el("span", { className: "words", textContent: line.text })));
+      const result = el("div", { className: "result", role: "status" });
+      const go = el("button", { className: "pill big", type: "button", textContent: "🎤 Start singing" });
+      const note = el("p", { className: "how", textContent: "Put on headphones so the microphone hears only you, then sing along with the words. Rosie counts the words she hears. It is just for fun." });
+      let heard = [], rec = null, active = false;
+      const finish = () => {
+        if (!active) return; active = false;
+        try { rec?.stop(); } catch { /* already stopped */ }
+        video.pause(); singing = null;
+        const score = core.singScore(lines, heard);
+        const verdict = score.stars === 0 ? "I could not hear you this time. Check the microphone and the headphones, then try again." : score.stars <= 2 ? "A brave start! Sing a little louder and try once more." : score.stars <= 4 ? "Lovely singing! Your voice came through on many lines." : "Superstar! You sang almost every line.";
+        result.replaceChildren(el("p", { className: "stars", textContent: `${"★".repeat(score.stars)}${"☆".repeat(5 - score.stars)}` }), el("p", { textContent: `${score.nailed} of ${lines.length} lines sung. ${verdict}` }));
+        rows.forEach((row, i) => row.classList.toggle("done", score.per[i].nailed));
+        go.textContent = "🎤 Sing again"; go.disabled = false;
+      };
+      go.addEventListener("click", () => {
+        if (active) return finish();
+        if (!Listener) return void result.replaceChildren(say("This browser cannot listen yet. Try Chrome, Edge or Safari, on your phone or computer."));
+        heard = []; result.replaceChildren(); rows.forEach((row) => row.classList.remove("done"));
+        rec = new Listener(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = false;
+        let failed = "";
+        rec.onresult = (event) => { for (let i = event.resultIndex; i < event.results.length; i++) if (event.results[i].isFinal) heard.push({ t: video.currentTime, text: event.results[i][0].transcript }); };
+        rec.onerror = (event) => { failed = event.error; };
+        rec.onend = () => { if (!active) return; if (MIC_ERRORS[failed]) { active = false; video.pause(); result.replaceChildren(say(MIC_ERRORS[failed])); go.textContent = "🎤 Start singing"; return; } try { rec.start(); } catch { /* browser stops long listening: finish() ends it */ } };
+        try { rec.start(); } catch { return void result.replaceChildren(say("I couldn’t start listening. Tap again in a moment.")); }
+        active = true; singing = finish; go.textContent = "■ Stop";
+        video.currentTime = 0; video.play().catch(() => {});
+      });
+      video.addEventListener("ended", finish);
+      panel.replaceChildren(note, el("div", { className: "studio-bar" }, go), ...rows, result);
+    }
+
+    const modes = { listen: ["Listen", () => { subtitles = true; paintSubs(); const rows = lines.map((l, li) => { const b = el("button", { className: "ear", type: "button", textContent: "▶" }); b.addEventListener("click", () => hearLine(li)); return el("div", { className: "lyric", "data-line": String(li) }, b, el("span", { className: "words", textContent: l.text })); }); panel.replaceChildren(el("p", { className: "how", textContent: "Listen, and tap ▶ beside any line to hear it again. Turn the subtitles off to test your ears." }), ...rows); }], gaps: ["Fill the gaps", gapsMode], sing: ["Karaoke", singMode] };
+    const choose = (name) => {
+      singing?.(); video.pause(); clipEnd = null; caption.dataset.at = "";
+      for (const [key, button] of Object.entries(tabButtons)) { button.setAttribute("aria-selected", String(key === name)); button.classList.toggle("on", key === name); }
+      modes[name][1]();
+    };
+    const tabButtons = Object.fromEntries(Object.entries(modes).map(([key, [label]]) => {
+      const button = el("button", { className: "tab", type: "button", role: "tab", textContent: label });
+      button.addEventListener("click", () => choose(key));
+      tabs.append(button);
+      return [key, button];
+    }));
+    paintSubs(); sync();
+    openSheet(`Song studio · ${title}`, el("div", { className: "studio" }, tabs, stage, bar, panel));
+    $("sheet").classList.add("studio-open");
+    studioStop = () => { clearInterval(timer); singing?.(); video.pause(); studioStop = null; };
+    choose(mode);
   }
 
   /** Tiếng đọc một thành ngữ (nút «Hear it»): bấm lần nữa thì dừng. */
@@ -420,6 +575,7 @@
   const nudged = new Set();
   const hintLevel = new Map();
   const ownIdiom = (key) => {
+    if (/^l\d+\.r1$/.test(key)) return { name: "", challenge: true };   // «Say it, write it» cuối bài: nói câu trả lời, không gắn với một thành ngữ
     const found = /^l(\d+)\.([os])(\d+)$/.exec(key);
     if (!found) return null;
     const set = BOOK.sets ? BOOK.sets[found[1]] : BOOK;
@@ -551,6 +707,50 @@
     "audio-capture": "I can’t find a microphone. Plug one in or use your phone.",
     network: "I couldn’t hear you through the connection. Try again in a moment.",
   };
+  /* Ghi âm giọng mình để nghe lại (góp ý thầy Báu 09/12/2026: «Say it» = ghi âm và chấm nói). Làm cố gắng, không bắt buộc:
+     trình duyệt không cho ghi (iPhone hay tranh micro với nhận dạng giọng) thì chỉ không có nút nghe lại. */
+  const CAN_TAPE = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder) && !/iP(hone|ad|od)/.test(navigator.userAgent) && !(/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  function tape() {
+    let recorder = null, stream = null, closed = false;
+    const chunks = [];
+    let done = null;
+    const finished = new Promise((resolve) => { done = resolve; });
+    if (CAN_TAPE) {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then((got) => {
+        if (closed) return got.getTracks().forEach((t) => t.stop());
+        stream = got;
+        recorder = new MediaRecorder(got);
+        recorder.ondataavailable = (event) => event.data.size && chunks.push(event.data);
+        recorder.onstop = () => { got.getTracks().forEach((t) => t.stop()); done(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || "audio/webm" })) : null); };
+        recorder.start();
+      }).catch(() => done(null));
+    } else done(null);
+    return { stop() { closed = true; if (recorder && recorder.state !== "inactive") recorder.stop(); else if (!recorder) done(null); return finished; } };
+  }
+  /** Điểm «nói rõ» = độ chắc chắn trình duyệt báo khi nghe (không phải thi phát âm): sao, lời khích lệ, nút nghe lại giọng mình. */
+  const CLEAR = [[0.9, "Very clear"], [0.75, "Clear"], [0.55, "Good, say the words a little slower"], [0, "Try again, slowly and a little louder"]];
+  function clarity(sure, voice) {
+    const out = [];
+    if (sure?.length) {
+      const score = sure.reduce((a, b) => a + b, 0) / sure.length;
+      const stars = Math.max(1, Math.min(5, Math.round(score * 5)));
+      const note = el("p", { className: "clear", textContent: `${"★".repeat(stars)}${"☆".repeat(5 - stars)}  ${CLEAR.find(([min]) => score >= min)[1]}` });
+      note.title = "How clearly the browser could hear you. It is a friendly guide, not an exam.";
+      out.push(note);
+    }
+    if (voice) {
+      const slot = el("p", { className: "replay" });
+      Promise.resolve(voice).then((url) => {
+        if (!url) return slot.remove();
+        const play = el("button", { className: "use", type: "button", textContent: "▶ Hear yourself" });
+        const audio = new Audio(url);
+        play.addEventListener("click", () => { audio.currentTime = 0; audio.play().catch(() => {}); });
+        slot.append(play);
+      });
+      out.push(slot);
+    }
+    return out;
+  }
   function rosieListen(host, anchor, idiom, button) {
     if (listening) return listening.stop();
     if (!ROSIE_BOOK) return rosieNote(host, anchor, [say("Open this book on limio.vn and I’ll listen to you.")]);
@@ -559,20 +759,23 @@
     rec.lang = "en-US";
     rec.interimResults = true;
     rec.maxAlternatives = 1;
-    let heard = "", failed = "";
+    let heard = "", failed = "", sure = [];
+    const take = tape();                                   // ghi âm kèm theo (nếu máy cho), để nghe lại giọng mình
     const live = say("…", "hand heard");
-    rosieNote(host, anchor, [say(`I’m listening. Say a sentence with “${idiom.name}”, then stop.`), live]);
+    rosieNote(host, anchor, [say(idiom.challenge ? "I’m listening. Say your answer to the challenge, then stop." : `I’m listening. Say a sentence with “${idiom.name}”, then stop.`), live]);
     rec.onresult = (event) => {
       heard = [...event.results].map((r) => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
+      sure = [...event.results].filter((r) => r.isFinal && r[0].confidence > 0).map((r) => r[0].confidence);
       live.textContent = heard || "…";
     };
     rec.onerror = (event) => { failed = event.error; };
     rec.onend = () => {
       listening = null;
       button.classList.remove("live");
+      const voice = take.stop();
       if (MIC_ERRORS[failed]) return rosieNote(host, anchor, [say(MIC_ERRORS[failed])]);
       if (!heard) return rosieNote(host, anchor, [say("I didn’t catch anything. Tap the microphone and try again, a little louder.")]);
-      rosieHeard(host, anchor, idiom, heard);
+      rosieHeard(host, anchor, idiom, heard, { sure, voice });
     };
     try {
       rec.start();
@@ -582,9 +785,10 @@
       rosieNote(host, anchor, [say("I couldn’t start listening. Tap again in a moment.")]);
     }
   }
-  async function rosieHeard(host, anchor, idiom, heard) {
-    const parts = [say("I heard you say:"), say(heard, "hand")];
-    if (wordsIn(heard) < 3) return rosieNote(host, anchor, [...parts, say(`Try a whole sentence, at least three words, with “${idiom.name}”.`)]);
+  async function rosieHeard(host, anchor, idiom, heard, extra = {}) {
+    const parts = [say("I heard you say:"), say(heard, "hand"), ...clarity(extra.sure, extra.voice)];
+    if (wordsIn(heard) < 3) return rosieNote(host, anchor, [...parts, say(idiom.challenge ? "Try a whole sentence, at least three words." : `Try a whole sentence, at least three words, with “${idiom.name}”.`)]);
+    if (idiom.challenge) return rosieNote(host, anchor, [...parts, say("Now read the sample under the box and compare. Tap the microphone to say it again.", "again")]);
     rosieNote(host, anchor, [...parts, say("Thinking…", "hand")]);
     try {
       const res = await fetch(`/api/books/${ROSIE_BOOK}/own-sentence`, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ term: idiom.name, sentence: heard.slice(0, 400) }) });
@@ -605,7 +809,7 @@
   function speakButton(host, key, spot, node) {
     const idiom = ownIdiom(key);
     if (!idiom) return null;
-    const title = `Say a sentence with “${idiom.name}” out loud; Rosie listens`;
+    const title = idiom.challenge ? "Say your answer out loud; Rosie listens" : `Say a sentence with “${idiom.name}” out loud; Rosie listens`;
     const button = node ?? el("button", { className: "hot tile speak-hot", type: "button" });
     button.title = title;
     button.setAttribute("aria-label", title);
@@ -1079,18 +1283,21 @@
   /* ───── tấm phủ: phim, mục trang, quiz ───── */
   let opener = null;
   function openSheet(title, ...content) {
+    studioStop?.();
     finishNow();
     stopFilm();
     leaveZoom();
     if ($("sheet").hidden) opener = document.activeElement;
-    $("sheet").classList.remove("cinema");
+    $("sheet").classList.remove("cinema", "studio-open");
     $("sheet-title").textContent = title;
     $("sheet-body").replaceChildren(...content);
     $("sheet").hidden = false;
     $("sheet-close").focus();
   }
   function closeSheet() {
+    studioStop?.();
     $("sheet-body").replaceChildren();
+    $("sheet").classList.remove("studio-open");
     $("sheet").hidden = true;
     $("sheet").classList.remove("cinema");
     opener?.focus?.();

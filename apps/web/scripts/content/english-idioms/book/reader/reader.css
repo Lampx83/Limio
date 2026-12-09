@@ -378,5 +378,39 @@ textarea.pen:focus::placeholder { color: transparent; }
 .speak-hot.live { animation: micLive 1.1s ease-in-out infinite; }
 @keyframes micLive { 0%, 100% { box-shadow: 0 0 0 2px rgba(201, 72, 40, 0.75); } 50% { box-shadow: 0 0 0 7px rgba(201, 72, 40, 0.12); } }
 .rosie-note .heard { min-height: 1.4em; }
+.rosie-note .clear { margin: 0.1em 0 0.3em; font-weight: 700; color: #8a5a10; letter-spacing: 0.04em; }
+.rosie-note .replay:empty { display: none; }
 .rosie-note .again { font-size: 0.86em; color: #8a6a4a; }
 @media (prefers-reduced-motion: reduce) { .speak-hot.live { animation: none; box-shadow: 0 0 0 3px rgba(201, 72, 40, 0.75); } }
+
+/* ───── Song studio: nghe và điền từ, karaoke (góp ý thầy Báu 09/12/2026) ───── */
+.studio-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.studio-pills.on-screen { position: absolute; z-index: 6; left: 8px; top: 8px; }
+.studio-pills.under { justify-content: center; margin-top: 12px; }
+.studio .pill, .studio-pills .pill { padding: 6px 14px; border: 1px solid rgba(231, 169, 51, 0.7); border-radius: 999px; background: rgba(8, 30, 27, 0.82); color: #f6e7bf; font: 600 14px/1.2 inherit; cursor: pointer; }
+.studio .pill:hover, .studio-pills .pill:hover { background: rgba(231, 169, 51, 0.22); }
+.studio .pill.big { background: var(--gold); color: #2a1d02; border-color: var(--gold); padding: 9px 20px; font-size: 15px; }
+.studio .pill[disabled] { opacity: 0.5; }
+.studio-open .panel { width: min(760px, 100%); }
+.studio { display: flex; flex-direction: column; gap: 12px; color: #f6efdc; }
+.studio-tabs { display: flex; gap: 6px; border-bottom: 1px solid rgba(231, 169, 51, 0.35); }
+.studio .tab { padding: 8px 16px; border: 0; border-bottom: 3px solid transparent; background: none; color: #cdbf9a; font: 600 15px/1.2 inherit; cursor: pointer; }
+.studio .tab.on { color: var(--gold); border-bottom-color: var(--gold); }
+.studio .stage { position: sticky; top: 0; z-index: 3; width: min(100%, 62vh); margin: 0 auto; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
+.studio .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.studio .caption { position: absolute; left: 4%; right: 4%; bottom: 6%; margin: 0; text-align: center; font: 700 clamp(15px, 3.4vw, 26px)/1.25 inherit; color: #fff; text-shadow: 0 2px 6px #000, 0 0 3px #000; }
+.studio .caption span { color: #ffffffb0; transition: color 0.15s; }
+.studio .caption span.sung { color: var(--gold); }
+.studio-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.studio-panel { display: flex; flex-direction: column; gap: 6px; }
+.studio .how { margin: 0 0 4px; color: #d9cfae; font-size: 15px; line-height: 1.45; }
+.studio .lyric { display: flex; align-items: baseline; gap: 10px; padding: 5px 8px; border-radius: 8px; font-size: 18px; line-height: 1.7; }
+.studio .lyric.now { background: rgba(231, 169, 51, 0.16); }
+.studio .lyric.done { box-shadow: inset 3px 0 0 #7be0a1; }
+.studio .ear { flex: none; width: 28px; height: 28px; border: 1px solid rgba(231, 169, 51, 0.6); border-radius: 50%; background: none; color: var(--gold); font-size: 11px; cursor: pointer; }
+.studio .gap { box-sizing: content-box; padding: 1px 6px; border: 0; border-bottom: 2px solid var(--gold); border-radius: 4px 4px 0 0; background: rgba(255, 255, 255, 0.08); color: #fff; font: 700 18px/1.4 inherit; text-align: center; }
+.studio .gap.ok { border-bottom-color: #7be0a1; background: rgba(123, 224, 161, 0.16); }
+.studio .gap.no { border-bottom-color: #ff8a7a; background: rgba(255, 138, 122, 0.16); }
+.studio .fix { color: #7be0a1; }
+.studio .result { margin: 6px 0 0; font-size: 16px; color: #f6e7bf; }
+.studio .stars { margin: 0; font-size: 30px; letter-spacing: 4px; color: var(--gold); }

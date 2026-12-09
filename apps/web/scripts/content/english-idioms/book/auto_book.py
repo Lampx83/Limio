@@ -170,6 +170,13 @@ def build(lessons, number):
         if os.path.exists(lesson_song + ".mp4") and os.path.exists(lesson_song + ".jpg"):
             run("cp", lesson_song + ".mp4", os.path.join(films, f"song1-l{n}.mp4"))
             run("cp", lesson_song + ".jpg", os.path.join(assets, f"phim-song1-l{n}.jpg"))
+    # gói «Song studio» (studio_assets.py): hình nền không chữ + lời có mốc từng chữ cho trang bài hát; chưa có thì chỉ không có nút điền từ/karaoke
+    studio = os.path.join(HOME, "song", "out", "studio")
+    if os.path.isdir(studio):
+        for name in sorted(os.listdir(studio)):
+            sid = name.rsplit("-studio.", 1)[0]
+            if name.endswith(("-studio.mp4", "-studio.json")) and os.path.exists(os.path.join(assets, f"phim-{sid}.jpg")):   # chỉ bài đã có trang bài hát
+                run("cp", os.path.join(studio, name), os.path.join(films, name))
     # chân dung sống ở trang «Meet Rosie's family» (thầy 08/12/2026): clip cắt khớp ảnh vòm bằng live_faces.py vào ~/idiom-book/live
     for live in sorted(glob.glob(os.path.join(HOME, "idiom-book", "live", "live-*.mp4"))):
         run("cp", live, assets)

@@ -162,4 +162,44 @@ describe("toán lật trang của sách lật", () => {
     expect(core.farOut({ w: 980, h: 2100 }, { w: 0, h: 0 }, true), "không biết cỡ màn hình").toBe(1);
     expect(core.farOut({ w: 2000, h: 4000 }, { w: 360, h: 800 }, true), "có trần").toBe(2.8);
   });
+
+  describe("Song studio: điền từ và karaoke", () => {
+    const line = (start: number, text: string) => ({ start, end: start + 3, text, words: text.split(" ").map((w, i) => ({ w, s: start + i * 0.5, e: start + i * 0.5 + 0.4 })) });
+    const lines = [line(0, "Pancakes on the floor"), line(5, "so try it one more time,"), line(10, "Practice makes perfect, he says"), line(15, "Biscuit sees a friend"), line(20, "It's love at first sight"), line(25, "Thank you, family, thank you")];
+
+    it("chọn đúng số ô trống, rải đều theo bài, mỗi dòng nhiều nhất một ô, chữ dài và không phải chữ đệm", () => {
+      const gaps = core.pickGaps(lines, 4);
+      expect(gaps).toHaveLength(4);
+      expect(new Set(gaps.map((g: any) => g.line)).size).toBe(4);
+      expect(gaps.map((g: any) => g.line)).toEqual([...gaps.map((g: any) => g.line)].sort((a: number, b: number) => a - b));
+      for (const g of gaps) expect(core.lyricWord(lines[g.line]!.words[g.word]!.w).length).toBeGreaterThanOrEqual(4);
+      expect(core.pickGaps(lines, 4)).toEqual(gaps);             // cùng bài, cùng ô
+      const chorus = [...lines.slice(0, 3), line(30, "Practice makes perfect, he says"), line(35, "Practice makes perfect, he says")];
+      const words = core.pickGaps(chorus, 5).map((g: any) => core.lyricWord(chorus[g.line]!.words[g.word]!.w));
+      expect(new Set(words).size).toBe(words.length);            // điệp khúc lặp không cho ra cùng một chữ nhiều lần
+      expect(core.pickGaps(lines.slice(0, 2), 9).length).toBeLessThanOrEqual(2);
+    });
+
+    it("ô trống: không phân biệt hoa thường, dấu câu, dấu nháy cong", () => {
+      expect(core.gapRight("PERFECT", "perfect,")).toBe(true);
+      expect(core.gapRight("its", "It’s")).toBe(false);
+      expect(core.gapRight("it’s", "It's")).toBe(true);
+      expect(core.gapRight("pancake", "Pancakes")).toBe(false);
+    });
+
+    it("chấm karaoke theo dòng: nghe đủ ≥ 40% chữ trong khoảng của dòng thì tính là hát đúng", () => {
+      const heard = [{ t: 1, text: "pancakes on the floor" }, { t: 11, text: "practice perfect" }, { t: 40, text: "pancakes" }];
+      const score = core.singScore(lines, heard);
+      expect(score.per[0]).toMatchObject({ matched: 4, total: 4, nailed: true });
+      expect(score.per[2]).toMatchObject({ matched: 2, total: 5, nailed: true });
+      expect(score.per[1].matched).toBe(0);
+      expect(score.nailed).toBe(2);
+      expect(core.singScore(lines, []).stars).toBe(0);
+      expect(core.singScore(lines, heard).stars).toBeGreaterThanOrEqual(1);
+    });
+
+    it("dòng đang hát theo thời gian", () => {
+      expect([0, 4, 7, 11, 40].map((t) => core.lineAt(lines, t))).toEqual([0, -1, 1, 2, -1]);
+    });
+  });
 });

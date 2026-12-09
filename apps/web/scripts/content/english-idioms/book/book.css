@@ -349,6 +349,11 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .review-page .body { gap: 2.4mm; font-size: 9.8pt; }
 .review-page h2 { font-size: 20pt; }
 .review td { padding-block: 1.5mm; }
+.review-page .headpiece.low { height: 29mm; }                     /* chỗ cho hàng «Say it with Rosie» dưới ô viết (góp ý thầy Báu 09/12/2026) */
+.review-page .speak { padding: 0.8mm 4mm 0.9mm 1mm; }
+.review-page .speak .mic { width: 6.4mm; height: 6.4mm; }
+.review-page .speak .mic svg { width: 4mm; height: 4mm; }
+.review-page .speak p { font-size: 7.6pt; line-height: 1.2; }
 .sample { font-size: 9pt; text-align: center; }
 .sample span { display: block; font-size: 8.4pt; color: var(--soft); }
 
