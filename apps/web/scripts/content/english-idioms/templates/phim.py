@@ -69,7 +69,7 @@ def wav_len(path):
         return w.getnframes() / w.getframerate()
 
 
-def prepare(folder=FILM, short=False, speech=SPEECH, extra=None):
+def prepare(folder=FILM, short=False, speech=SPEECH, extra=None, crop=True):
     """short: bản Video nhà Rosie (rosie.py): bỏ câu ví dụ, khép bằng thẻ thành ngữ + nghĩa; tiếng tên thành ngữ ở <folder>/idiom.wav."""
     voices = folder if short else os.path.join(HERE, "assets")
     rel = os.path.relpath(folder, HERE)
@@ -77,11 +77,12 @@ def prepare(folder=FILM, short=False, speech=SPEECH, extra=None):
     for n in (1, 2, 3, 4):
         p = os.path.join(folder, f"canh-{n}.mp4")
         tag = hashlib.md5(open(p, "rb").read()).hexdigest()[:8]
-        frames = os.path.join(folder, f"khung-{n}-{tag}")             # thư mục theo mã tệp: đổi clip thì tách chỗ mới
+        frames = os.path.join(folder, f"{'khung' if crop else 'tron'}-{n}-{tag}")   # thư mục theo mã tệp: đổi clip thì tách chỗ mới; «tron» = giữ nguyên cả khung hình
         if not os.path.isdir(frames):
             os.makedirs(frames)
-            # cắt như film/assemble.py để bỏ phụ đề LTX tự chèn dính vào hình
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-vf", f"scale=1920:-2:flags=lanczos,crop=1920:804:0:40,fps={FPS}", "-q:v", "3", os.path.join(frames, "%04d.jpg")], check=True)
+            # crop=True: cắt như film/assemble.py để bỏ phụ đề LTX tự chèn dính vào hình (clip cũ). crop=False: giữ nguyên cả khung 1920×1024 (clip mới sinh không chữ, thầy 09/12/2026: phim 16:9 không cắt trên dưới)
+            vf = f"scale=1920:-2:flags=lanczos,crop=1920:804:0:40,fps={FPS}" if crop else f"scale=1920:-2:flags=lanczos,fps={FPS}"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-vf", vf, "-q:v", "3", os.path.join(frames, "%04d.jpg")], check=True)
         d = duration(p)
         s0, s1 = speech.get(n) or sound_window(p, d)
         after = AFTER_SHORT if short else AFTER

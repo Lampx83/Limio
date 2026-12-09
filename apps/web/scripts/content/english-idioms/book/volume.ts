@@ -5,8 +5,8 @@
 import type { Book, Volume } from "./content";
 import type { Has, Page, Qr } from "./layout";
 import {
-  box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, heardPage, idiomPages, judgementsPage, numbered,
-  AR_MARK, CORNERS, toneOf, openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, recallPage, renderPages, reviewPage, ruled, sentencePages,
+  box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, idiomPages, judgementsPage, numbered,
+  AR_MARK, CORNERS, toneOf, openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, renderPages, reviewPage, ruled, sentencePages, summaryPage,
   situationsPage, sourceCell, spot, studyPage, talkPages, usingPage, wallpaper, whoPage,
 } from "./layout";
 import { LESSON_SONGS, SONGS, lessonSongCode, lessonSongId, songCode, songId, songIdioms, type Song } from "./songs";
@@ -230,8 +230,7 @@ function lessonPages(book: Book, qr: Qr, has: Has): Page[] {
     judgementsPage(book),
     fillsPage(book, qr),
     ...sentencePages(book),
-    recallPage(book),
-    heardPage(book),
+    summaryPage(book),
   ];
   // tên mục («Practice», trang đoán trước…) lặp lại giữa các bài nên chỗ trỏ số trang phải kèm số bài
   const local = (s?: string) => s?.replace(/⟨p:([^⟩]+)⟩/g, `⟨p:L${book.number}/$1⟩`);

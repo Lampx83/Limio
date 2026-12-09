@@ -66,6 +66,7 @@ details[open]>summary{margin-bottom:.25rem}
 table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1px solid var(--line);padding:.15rem .35rem;vertical-align:top}
 .q{border-top:1px dashed var(--line);padding:.25rem 0;font-size:.8rem}.q .ok{color:#166534;font-weight:700}
 .film{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:.5rem}
+.film.bot{margin-top:.6rem;padding-top:.5rem;border-top:1px dashed var(--line)}
 .film figure{margin:0;min-width:0}
 .film video,.film img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.35rem;background:#111;display:block;border:1px solid var(--line)}
 .film .ph{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:.35rem;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.76rem;text-align:center;padding:.3rem;background:#fafafa}
@@ -152,18 +153,21 @@ function filmCard(I){
   const shots=(sc&&sc.v&&sc.v.shots)||[];
   const names=['1 · nghĩa đen','2 · giải thích nghĩa','3 · dùng thành ngữ','4 · chỗ mới'];
   const nf=fr.filter(f=>by('frame-'+f).v).length,nc=[1,2,3,4].filter(n=>by('clip-'+n).v).length;
-  let cols='';
+  // hàng trên: bốn khung ảnh (ảnh tĩnh, có lời thoại); hàng dưới: bốn clip, phim ráp và tranh trên bài web. Không gộp ảnh làm poster của clip (thầy 09/12).
+  let top='',bot='';
+  const phOf=c=>`<div class="ph gap" title="${esc(c.note)}"></div>`;
   fr.forEach((f,i)=>{
-    const img=by('frame-'+f).v,clip=by('clip-'+(i+1)).v,s=shots[i];
-    const media=clip?`<video controls preload="none" playsinline src="${esc(clip)}"${img?` poster="${esc(img)}"`:''}></video>`:img?`<a href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt=""></a>`:`<div class="ph gap" title="${esc(by('frame-'+f).note)}"></div>`;
-    cols+=`<figure>${media}<figcaption>${no(by('frame-'+f))}${no(by('clip-'+(i+1)))}<b>Cảnh ${names[i]}</b>${s?`<br>${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')}<span class="line">“${esc(s.line)}”</span>`:''}</figcaption></figure>`;
+    const fc=by('frame-'+f),cc=by('clip-'+(i+1)),img=fc.v,clip=cc.v,s=shots[i];
+    top+=`<figure>${img?`<a href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt=""></a>`:phOf(fc)}<figcaption>${no(fc)}<b>Ảnh cảnh ${names[i]}</b>${s?`<br>${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')}<span class="line">“${esc(s.line)}”</span>`:''}</figcaption></figure>`;
+    bot+=`<figure>${clip?`<video controls preload="none" playsinline src="${esc(clip)}"></video>`:phOf(cc)}<figcaption>${no(cc)}<b>Clip cảnh ${names[i]}</b></figcaption></figure>`;
   });
   const pic=by('picture'),fm=by('film');
-  cols+=`<figure>${fm.v?`<video controls preload="none" playsinline src="${esc(fm.v)}"${fm.poster?` poster="${esc(fm.poster)}"`:''}>${fm.vtt?`<track kind="captions" src="${esc(fm.vtt)}" srclang="en" label="English">`:''}</video>`:`<div class="ph${gap(fm)?' gap':''}" title="${esc(fm.note)}">${gap(fm)?'':esc(fm.note)}</div>`}<figcaption>${no(fm)}<b>Phim ráp trên bài web</b>${mark(fm)}</figcaption></figure>`;
-  cols+=`<figure>${pic.v?`<a href="${esc(pic.v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(pic.v)}" alt=""></a>`:`<div class="ph${gap(pic)?' gap':''}" title="${esc(pic.note)}">${gap(pic)?'':esc(pic.note)}</div>`}<figcaption>${no(pic)}<b>Tranh trên bài web</b>${mark(pic)}</figcaption></figure>`;
+  bot+=`<figure>${fm.v?`<video controls preload="none" playsinline src="${esc(fm.v)}"${fm.poster?` poster="${esc(fm.poster)}"`:''}>${fm.vtt?`<track kind="captions" src="${esc(fm.vtt)}" srclang="en" label="English">`:''}</video>`:`<div class="ph${gap(fm)?' gap':''}" title="${esc(fm.note)}">${gap(fm)?'':esc(fm.note)}</div>`}<figcaption>${no(fm)}<b>Phim ráp trên bài web</b>${mark(fm)}</figcaption></figure>`;
+  top+=`<figure>${pic.v?`<a href="${esc(pic.v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(pic.v)}" alt=""></a>`:`<div class="ph${gap(pic)?' gap':''}" title="${esc(pic.note)}">${gap(pic)?'':esc(pic.note)}</div>`}<figcaption>${no(pic)}<b>Tranh trên bài web</b>${mark(pic)}</figcaption></figure>`;
+  const cols=top+'</div><div class="film bot">'+bot;
   const prompts=shots.length?`<details style="margin-top:.35rem"><summary>Lời tả hình và kịch bản chi tiết</summary>${shots.map((s,i)=>`<div class="q"><b>Cảnh ${i+1}</b> (${esc(s.frame)}${s.ref?', sửa từ '+esc(s.ref):''}) · trước: ${esc(s.before)} · sau: ${esc(s.after)}<br><span class="shared">${esc(s.img)}</span></div>`).join('')}</details>`:'';
   const miss=!sc||!sc.v?(gap(sc)?'':`<div class="miss">${esc(sc?sc.note:'')}</div>`):'';
-  return `<div class="card c-idiom wide"><div class="ch"><b>${sc?no(sc):''}Phim 4 cảnh</b><span class="badge s-idiom">Riêng thành ngữ này</span><span class="n">khung ảnh ${nf}/4 ${nf===4?'<span class="st st-ok">✓</span>':nf?'<span class="st st-wip">⏳</span>':'<span class="st st-todo">✗</span>'} · clip ${nc}/4 ${nc===4?'<span class="st st-ok">✓</span>':'<span class="st st-todo">✗</span>'}${sc&&sc.v?' · nhấn vào cảnh để xem clip':''}</span></div>${miss}<div class="film">${cols}</div>${prompts}</div>`;
+  return `<div class="card c-idiom wide"><div class="ch"><b>${sc?no(sc):''}Phim 4 cảnh</b><span class="badge s-idiom">Riêng thành ngữ này</span><span class="n">khung ảnh ${nf}/4 ${nf===4?'<span class="st st-ok">✓</span>':nf?'<span class="st st-wip">⏳</span>':'<span class="st st-todo">✗</span>'} · clip ${nc}/4 ${nc===4?'<span class="st st-ok">✓</span>':'<span class="st st-todo">✗</span>'}${sc&&sc.v?' · ảnh ở hàng trên, clip ở hàng dưới':''}</span></div>${miss}<div class="film">${cols}</div>${prompts}</div>`;
 }
 /** Thứ tự đánh số: phim 4 cảnh trước, rồi chữ trên trang, bài tập, rồi phần chung cả bài, cả Book, cả khoá. Thành phần mới thêm vào dữ liệu tự được đánh số tiếp. */
 function orderOf(I,L){
