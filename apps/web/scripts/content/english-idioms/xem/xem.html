@@ -169,12 +169,28 @@ function filmCard(I){
   const miss=!sc||!sc.v?(gap(sc)?'':`<div class="miss">${esc(sc?sc.note:'')}</div>`):'';
   return `<div class="card c-idiom wide"><div class="ch"><b>${sc?no(sc):''}Phim 4 cảnh</b><span class="badge s-idiom">Riêng thành ngữ này</span><span class="n">khung ảnh ${nf}/4 ${nf===4?'<span class="st st-ok">✓</span>':nf?'<span class="st st-wip">⏳</span>':'<span class="st st-todo">✗</span>'} · clip ${nc}/4 ${nc===4?'<span class="st st-ok">✓</span>':'<span class="st st-todo">✗</span>'}${sc&&sc.v?' · ảnh ở hàng trên, clip ở hàng dưới':''}</span></div>${miss}<div class="film">${cols}</div>${prompts}</div>`;
 }
-/** Thứ tự đánh số: phim 4 cảnh trước, rồi chữ trên trang, bài tập, rồi phần chung cả bài, cả Book, cả khoá. Thành phần mới thêm vào dữ liệu tự được đánh số tiếp. */
+/** Thứ tự đánh số = thứ tự xuất hiện trong sách lật (thầy 09/12/2026): bìa và phần mở sách, phần mở bài (video, mục tiêu, đoán trước), rồi các trang của chính thành ngữ
+ *  (tên và IPA, phim, tranh, nghe, ví dụ, mẹo, chuyện nguồn gốc), rồi phần cuối bài (ôn nhanh, viết, quiz, tóm tắt), nguồn đọc thêm, bài hát; phần chỉ có trên web và phần chung cả khoá đứng cuối.
+ *  Thành phần mới thêm vào dữ liệu mà chưa có trong danh sách này tự được xếp cuối nhóm của nó. */
+const ORD={
+  bookPre:['cover','portraits','start','flipbook'],
+  lessonPre:['lvideo','goals','guess'],
+  idiom:['name','ipa','film','frame-den','frame-F','frame-T','frame-P','clip-1','clip-2','clip-3','clip-4','script','picture','ar','audio','meaning','register','examples','tip','og-art','origin'],
+  lessonPost:['qr','try','quiz','summary'],
+  idiomPost:['more','vocab','myquiz'],
+  bookPost:['song']
+};
+function groupsOf(I,L){
+  const pick=(list,keys)=>keys.map(k=>list.find(c=>c.k===k)).filter(Boolean);
+  const g={bookPre:pick(BOOK.comps,ORD.bookPre),lessonPre:pick(L.comps,ORD.lessonPre),idiom:pick(I.comps,ORD.idiom),lessonPost:pick(L.comps,ORD.lessonPost),idiomPost:pick(I.comps,ORD.idiomPost),bookPost:pick(BOOK.comps,ORD.bookPost)};
+  const placed=new Set(Object.values(g).flat());
+  const left=l=>l.filter(c=>!placed.has(c));
+  g.idiom=[...g.idiom,...left(I.comps)];g.lessonPost=[...g.lessonPost,...left(L.comps)];g.bookPost=[...g.bookPost,...left(BOOK.comps)];
+  return g;
+}
 function orderOf(I,L){
-  const by0=k=>I.comps.find(c=>c.k===k);
-  const filmSet=['script','frame-den','frame-F','frame-T','frame-P','clip-1','clip-2','clip-3','clip-4','film','picture'].map(by0).filter(Boolean);
-  const restOwn=I.comps.filter(c=>!filmSet.includes(c));
-  return [...filmSet,...restOwn.filter(c=>c.g.startsWith('A.')),...restOwn.filter(c=>!c.g.startsWith('A.')),...L.comps,...BOOK.comps,...INDEX.series];
+  const g=groupsOf(I,L);
+  return [...g.bookPre,...g.lessonPre,...g.idiom,...g.lessonPost,...g.idiomPost,...g.bookPost,...INDEX.series];
 }
 function cellVal(c){
   if(gap(c))return '';
@@ -187,10 +203,10 @@ function tableView(orderAll,show,only){
 }
 function matrixView(){
   const L0=BOOK.lessons[0],I0=L0.idioms[0];
-  const cols=orderOf(I0,L0).slice(0,I0.comps.length);
+  const all0=orderOf(I0,L0),cols=all0.filter(c=>I0.comps.includes(c));
   const ST={ok:'✓',wip:'',todo:'',na:'—',unk:'?'};
-  let t=`<div class="shared" style="margin-bottom:.3rem">Mỗi cột là một thành phần riêng của thành ngữ, đánh số 1–${cols.length} (số 1–${cols.length} giống nhau ở mọi thành ngữ). ✓ đã có · ô đỏ = chưa có · ô vàng = đang làm · — không áp dụng · ? chưa xác minh. Bấm tên thành ngữ để xem dạng card.</div>`;
-  t+=`<div style="overflow:auto"><table class="big mx"><thead><tr><th class="nm">Thành ngữ</th>${cols.map((c,k)=>`<th title="${esc(c.t)}">${k+1}</th>`).join('')}<th title="Số ô chưa có">Thiếu</th></tr></thead><tbody>`;
+  let t=`<div class="shared" style="margin-bottom:.3rem">Mỗi cột là một thành phần riêng của thành ngữ, đánh số theo thứ tự trong sách lật (số giống nhau ở mọi thành ngữ). ✓ đã có · ô đỏ = chưa có · ô vàng = đang làm · — không áp dụng · ? chưa xác minh. Bấm tên thành ngữ để xem dạng card.</div>`;
+  t+=`<div style="overflow:auto"><table class="big mx"><thead><tr><th class="nm">Thành ngữ</th>${cols.map(c=>`<th title="${esc(c.t)}">${all0.indexOf(c)+1}</th>`).join('')}<th title="Số ô chưa có">Thiếu</th></tr></thead><tbody>`;
   for(const l of BOOK.lessons){
     t+=`<tr><td class="nm" colspan="${cols.length+2}" style="background:#eef1f6;font-weight:700">${esc(l.title)}</td></tr>`;
     for(const I of l.idioms){
@@ -199,7 +215,7 @@ function matrixView(){
       t+=`<tr><td class="nm"><a data-go="${l.n}|${I.i}" data-card="1">${esc(I.name)}</a></td>${cells}<td class="k ${miss?'todo':'ok'}">${miss}</td></tr>`;
     }
   }
-  return t+'</tbody></table></div>'+`<div class="shared" style="margin-top:.4rem">${cols.map((c,k)=>`<b>${k+1}</b> ${esc(c.t)}`).join(' · ')}</div>`;
+  return t+'</tbody></table></div>'+`<div class="shared" style="margin-top:.4rem">${cols.map(c=>`<b>${all0.indexOf(c)+1}</b> ${esc(c.t)}`).join(' · ')}</div>`;
 }
 function render(){
   const [n,i]=($('#idiom').value||'').split('|').map(Number);
@@ -212,11 +228,12 @@ function render(){
   NUM=new Map();orderAll.forEach((c,k)=>NUM.set(c,k+1));
   const sum={ok:0,wip:0,todo:0,na:0,unk:0};[...I.comps,...L.comps,...BOOK.comps,...INDEX.series].forEach(c=>sum[c.st]++);
   const rows=(list)=>list.filter(keep).map(row).join('');
-  const own=I.comps.filter(c=>!/^(frame-|clip-|script|picture|film)/.test(c.k));
+  const G=groupsOf(I,L);
+  const own=[...G.idiom,...G.idiomPost].filter(c=>!/^(frame-|clip-|script|picture|film)/.test(c.k));
   const textRows=rows(own.filter(c=>c.g.startsWith('A.')));
-  const practiceRows=rows(own.filter(c=>c.g.startsWith('C.')));
+  const practiceRows=rows(own.filter(c=>!c.g.startsWith('A.')));
   const nIdioms=L.idioms.length,nBook=BOOK.lessons.reduce((a,l)=>a+l.idioms.length,0),nAll=INDEX.books.reduce((a,b)=>a+b.idioms,0);
-  const lessonRows=rows(L.comps);
+  const lessonPreRows=rows(G.lessonPre),lessonPostRows=rows(G.lessonPost),bookPreRows=rows(G.bookPre),bookPostRows=rows(G.bookPost);
   const others=L.idioms.filter(x=>x.i!==i).map(x=>`<a data-go="${L.n}|${x.i}">${esc(x.name)}</a>`).join(', ');
   let h='';
   h+=`<div class="head"><h2>${esc(I.name)}</h2><span class="sub">Book ${BOOK.book} · ${esc(L.title)} · ${I.i}/${nIdioms} · mã phim ${esc(I.code)}</span><div class="pills"><span class="pill st-ok">✓ ${sum.ok}</span><span class="pill st-wip">⏳ ${sum.wip}</span><span class="pill st-todo">✗ ${sum.todo}</span><span class="pill st-unk">? ${sum.unk}</span><span class="pill st-na">— ${sum.na}</span></div></div><div class="grid">`;
@@ -227,13 +244,16 @@ function render(){
     history.replaceState(null,'',`#b=${BOOK.book}&i=${n}|${i}&v=${view}`);
     return;
   }
+  // các thẻ xếp theo thứ tự xuất hiện trong sách lật: đầu sách, đầu bài, trang của thành ngữ, cuối bài, rồi phần chỉ có trên web và cả khoá
+  if(show.has('book'))h+=card('book','Đầu sách (bìa, dàn nhân vật, bài Start here)','book',`dùng cho ${nBook} thành ngữ`,bookPreRows);
+  if(show.has('lesson'))h+=card('lesson','Đầu bài (video mở bài, mục tiêu, đoán trước)','lesson',`dùng cho ${nIdioms} thành ngữ: ${others||'—'}`,lessonPreRows);
   if(show.has('idiom')){
     h+=filmCard(I);
     h+=card('idiom','Chữ trên trang thành ngữ','idiom','',textRows);
-    h+=card('idiom','Bài tập gắn với thành ngữ','idiom','',practiceRows);
   }
-  if(show.has('lesson'))h+=card('lesson','Phần chung của bài','lesson',`dùng cho ${nIdioms} thành ngữ: ${others||'—'}`,lessonRows);
-  if(show.has('book'))h+=card('book','Phần chung của Book','book',`dùng cho ${nBook} thành ngữ`,rows(BOOK.comps));
+  if(show.has('lesson'))h+=card('lesson','Cuối bài (ôn nhanh, viết, quiz, tóm tắt)','lesson',`dùng cho ${nIdioms} thành ngữ`,lessonPostRows);
+  if(show.has('idiom'))h+=card('idiom','Bài tập gắn với thành ngữ (chỉ có trên web)','idiom','',practiceRows);
+  if(show.has('book'))h+=card('book','Bài hát và sách lật của Book','book',`dùng cho ${nBook} thành ngữ`,bookPostRows);
   if(show.has('series'))h+=card('series','Phần chung của cả khoá','series',`dùng cho ${nAll} thành ngữ`,rows(INDEX.series));
   h+='</div>';
   $('#main').innerHTML=h;
