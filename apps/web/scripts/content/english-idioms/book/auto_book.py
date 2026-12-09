@@ -151,6 +151,8 @@ def build(lessons, number):
             if duration(src) < MIN_SECONDS:
                 raise RuntimeError(f"video quá ngắn hoặc hỏng: {name}")
             run("cp", src, os.path.join(films, name + ".mp4"))
+            if os.path.exists(src[:-4] + ".vtt"):          # phụ đề cùng tên: assemble.py lấy câu thoại cho tab «Dictation»
+                run("cp", src[:-4] + ".vtt", os.path.join(films, name + ".vtt"))
             if name.startswith("intro"):
                 poster(src, os.path.join(assets, f"phim-{name}.jpg"))
             elif os.path.exists(path_of(f"{name}-den")):  # ảnh chờ: khung cảnh quay gốc không chữ

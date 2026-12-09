@@ -220,6 +220,7 @@
     seek.setAttribute("aria-label", "Move through the film");
     const node = el("div", { className: "screen" }, video, tap, seek, closer(stopFilm), widen(video));
     studioPills(id, node, "on-screen");
+    dictationPill(id, node, "on-screen");
     const dress = (state) => {
       node.dataset.state = state;
       tap.innerHTML = `<span class="knob">${state === "ended" ? AGAIN : PLAY}</span>`;
@@ -297,6 +298,7 @@
     const marquee = el("div", { className: "marquee" }, video);
     openSheet(filmName(id), marquee);
     studioPills(id, marquee, "under");
+    dictationPill(id, marquee, "under");
     $("sheet").classList.add("cinema");
     video.play()?.catch(() => {});
   }
@@ -451,6 +453,120 @@
     $("sheet").classList.add("studio-open");
     studioStop = () => { clearInterval(timer); singing?.(); video.pause(); studioStop = null; };
     choose(mode);
+  }
+
+  /* ───── «Dictation» (nghe chép) dưới phim: nghe từng câu thoại rồi gõ lại (góp ý thầy Báu 09/12/2026) ─────
+     Dùng chính tiếng của phim (thẻ audio phát tệp mp4, hình bị che bằng ảnh chờ nên phụ đề in sẵn không lộ đáp án). Câu và mốc giờ ở
+     <mã>-dictation.json (assemble.py đọc từ phụ đề của phim); phim nào chưa có tệp thì không hiện nút. Chấm bằng core.dictate. */
+  const DICTATION = new Map();
+  const dictationData = (id) => {
+    if (!DICTATION.has(id)) DICTATION.set(id, fetch(asset(`videos/${id}-dictation.json`)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return DICTATION.get(id);
+  };
+  function dictationPill(id, into, className = "") {
+    if (!/^bai\d+[a-f]$/.test(id)) return;
+    dictationData(id).then((data) => {
+      if (!data?.lines?.length) return;
+      const pill = el("button", { className: "pill", type: "button", textContent: "✎ Dictation" });
+      pill.title = "Listen to the film and type what you hear";
+      for (const type of ["pointerdown", "wheel"]) pill.addEventListener(type, (event) => event.stopPropagation());
+      pill.addEventListener("click", (event) => { event.stopPropagation(); openDictation(id); });
+      const row = into.querySelector(".studio-pills") ?? into.appendChild(el("div", { className: `studio-pills ${className}` }));
+      row.append(pill);
+    });
+  }
+  async function openDictation(id) {
+    const data = await dictationData(id);
+    const lines = data?.lines;
+    if (!lines?.length) return;
+    const memory = `dictation:${id}`;
+    let best = [];
+    try { best = JSON.parse(store.get(memory) || "[]"); } catch { best = []; }
+    const audio = new Audio(asset(`videos/${id}.mp4`));
+    audio.preload = "auto";
+    const stage = el("div", { className: "stage" }, el("img", { src: asset(`posters/${id}.jpg`), alt: "" }));
+    const badge = el("p", { className: "dict-badge" });
+    stage.append(badge);
+    const dots = el("div", { className: "dict-dots", role: "list" });
+    const body = el("div", { className: "studio-panel" });
+    let at = 0, stopAt = null;
+    const tick = setInterval(() => { if (stopAt !== null && audio.currentTime >= stopAt) { stopAt = null; audio.pause(); } }, 80);
+    const hear = (rate) => { const line = lines[at]; audio.pause(); audio.currentTime = Math.max(0, line.start - 0.3); audio.playbackRate = rate; stopAt = line.end + 0.5; audio.play().catch(() => {}); };
+    const paintDots = () => {
+      dots.replaceChildren(...lines.map((_, i) => {
+        const dot = el("button", { className: `dot${i === at ? " now" : ""}${(best[i] ?? 0) >= 0.9 ? " done" : ""}`, type: "button", textContent: String(i + 1), role: "listitem" });
+        dot.setAttribute("aria-label", `Sentence ${i + 1}${(best[i] ?? 0) >= 0.9 ? ", done" : ""}`);
+        dot.addEventListener("click", () => go(i));
+        return dot;
+      }));
+      badge.textContent = `Sentence ${at + 1} of ${lines.length}`;
+    };
+    function go(i) {
+      at = i; stopAt = null; audio.pause();
+      paintDots();
+      const area = el("textarea", { className: "dict-input", rows: 2, placeholder: "Type what you hear…", autocomplete: "off", spellcheck: false });
+      area.setAttribute("autocapitalize", "none"); area.setAttribute("autocorrect", "off");
+      area.setAttribute("aria-label", `Type sentence ${i + 1}`);
+      const result = el("div", { className: "dict-result", role: "status" });
+      const listen = el("button", { className: "pill big", type: "button", textContent: "▶ Listen" });
+      const slow = el("button", { className: "pill", type: "button", textContent: "🐢 Slower" });
+      const hint = el("button", { className: "pill", type: "button", textContent: "Hint" });
+      const check = el("button", { className: "pill big", type: "button", textContent: "Check" });
+      const reveal = el("button", { className: "pill", type: "button", textContent: "Show the sentence" });
+      const next = el("button", { className: "pill big", type: "button", textContent: i + 1 < lines.length ? "Next sentence ›" : "Finish ›", hidden: true });
+      listen.addEventListener("click", () => hear(1));
+      slow.addEventListener("click", () => hear(0.7));
+      hint.addEventListener("click", () => {
+        const bare = lines[i].text.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}’']/gu, "")).filter(Boolean);
+        result.replaceChildren(el("p", { className: "dict-hint", textContent: `${bare.length} words: ${bare.map((w) => `${w[0]}${"·".repeat(w.length - 1)}`).join("  ")}` }));
+      });
+      const verdict = (r, final) => {
+        const mark = r.words.map((w) => {
+          const span = el("span", { className: `w ${w.state}`, textContent: w.shown });
+          if (w.state === "typo") span.title = `You typed “${w.typed}”`;
+          return span;
+        });
+        const line = el("p", { className: "dict-line" });
+        mark.forEach((m) => line.append(m, " "));
+        const pct = Math.round(r.accuracy * 100);
+        const note = final ? "Here is the sentence." : r.accuracy === 1 && !r.extra.length ? "Perfect! Every word right." : r.pass ? `${pct}%. Nearly perfect: look at the marked words.` : r.accuracy >= 0.5 ? `${pct}%. Good try! Listen again and fix the red words.` : "Listen again, a little slower, and try once more.";
+        const parts = [el("p", { className: "dict-note", textContent: note }), line];
+        if (r.extra.length) parts.push(el("p", { className: "dict-extra", textContent: `Extra words you typed: ${r.extra.join(" ")}` }));
+        result.replaceChildren(...parts);
+      };
+      const finishCard = () => {
+        const done = lines.filter((_, k) => (best[k] ?? 0) >= 0.9).length;
+        const average = Math.round((lines.reduce((sum, _, k) => sum + (best[k] ?? 0), 0) / lines.length) * 100);
+        const watch = el("button", { className: "pill", type: "button", textContent: "▶ Watch the film" });
+        watch.addEventListener("click", () => openFilm(id));
+        const again = el("button", { className: "pill big", type: "button", textContent: "Start again" });
+        again.addEventListener("click", () => go(0));
+        body.replaceChildren(el("p", { className: "dict-sum", textContent: done === lines.length ? "All sentences done. Your listening is sharp!" : `${done} of ${lines.length} sentences right (${average}% overall).` }),
+          el("p", { className: "how", textContent: done === lines.length ? "Watch the film again and see how many words you caught." : "Go back to any sentence with its number above and try again." }), el("div", { className: "studio-bar" }, watch, again));
+      };
+      const doCheck = () => {
+        const r = core.dictate(lines[i].text, area.value);
+        if (!r.total) return;
+        if (!area.value.trim()) return void result.replaceChildren(el("p", { className: "dict-note", textContent: "Press ▶ Listen, then type what you hear." }));
+        best[i] = Math.max(best[i] ?? 0, r.accuracy);
+        store.set(memory, JSON.stringify(best));
+        verdict(r, false);
+        paintDots();
+        next.hidden = false;
+        if (r.pass) area.classList.add("ok"); else area.classList.remove("ok");
+      };
+      check.addEventListener("click", doCheck);
+      area.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); doCheck(); } });
+      reveal.addEventListener("click", () => { verdict(core.dictate(lines[i].text, lines[i].text), true); next.hidden = false; });
+      next.addEventListener("click", () => (i + 1 < lines.length ? go(i + 1) : finishCard()));
+      body.replaceChildren(el("p", { className: "how", textContent: i === 0 ? "Listen to what is said in the film, then type it. Press ▶ as many times as you like. The words are hidden until you check." : "Listen, then type what you hear." }),
+        el("div", { className: "studio-bar" }, listen, slow, hint), area, el("div", { className: "studio-bar" }, check, reveal, next), result);
+    }
+    openSheet(`Dictation · ${filmName(id)}`, el("div", { className: "studio dict" }, stage, dots, body));
+    $("sheet").classList.add("studio-open");
+    studioStop = () => { clearInterval(tick); audio.pause(); studioStop = null; };
+    const todo = lines.findIndex((_, k) => (best[k] ?? 0) < 0.9);   // mở lại thì vào câu đầu tiên chưa đạt
+    go(todo < 0 ? 0 : todo);
   }
 
   /** Tiếng đọc một thành ngữ (nút «Hear it»): bấm lần nữa thì dừng. */
