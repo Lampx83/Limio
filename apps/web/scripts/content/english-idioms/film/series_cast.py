@@ -91,3 +91,6 @@ BY_KEY = {"nv_" + c["id"]: c for c in SERIES}
 # Đề cho chân dung lấy từ khung phim: sửa ảnh (giữ nguyên mặt, dáng) thay vì dựng theo ảnh mẫu (bản đầu của ông ra dáng búp bê, lệch với phim).
 KEEP_ONLY = {"arthur": "Remove the little girl, the rain cloud, the rain and the garden. Keep only the grandfather, exactly the same face, beard, flat cap, green sweater and body proportions, dry, standing relaxed and smiling, on a plain soft warm beige studio backdrop.",
              "rosie": "Remove the grandfather, the rain cloud, the rain and the garden. Keep only the little girl, exactly the same face, curly hair, green headband, striped top, overalls and body proportions, centred, smiling, on a plain soft warm beige studio backdrop."}
+
+import books
+books.register_cast(BY_KEY, KEEP_ONLY)                          # chân dung theo trang phục của Book 2–35

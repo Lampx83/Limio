@@ -20,6 +20,7 @@ Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, tra
 import base64, collections, json, os, subprocess, urllib.request
 
 from book1 import HEADS
+import books
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
@@ -215,7 +216,7 @@ def order(todo, state, md5):
     Thầy 07/12/2026: «tập trung tạo hết ảnh đi đã rồi mới chuyển sang tạo video» — GPU 232 đổi qua lại giữa Qwen-Image-Edit và
     LTX thì mỗi lần phải nạp lại mô hình vài chục GB. Clip chỉ chạy khi không còn ảnh nào làm được (ảnh còn lại đang chờ người xem,
     hoặc chờ khung nguồn soát xong). Ảnh vẽ lại vì clip hỏng hết lượt (vòng leo thang) cũng được chen lên trước clip."""
-    return sorted(todo, key=lambda k: (gate(k, state, md5) is not None, split(k)[1][0] == "c"))
+    return sorted(todo, key=lambda k: (gate(k, state, md5) is not None, split(k)[1][:1] == "c"))
 
 
 def lesson_keys(lesson):
@@ -295,7 +296,7 @@ def arthur_capless(key, seen):
     film, part = split(key)
     shots = LESSON_FILMS[film]["shots"]
     i = FRAMES.index(part)
-    has_arthur = any("arthur" in s["who"] for s in shots[:i + 1]) or "arthur" in shots[0]["who"]
+    has_arthur = any(books.has(s["who"], "arthur") for s in shots[:i + 1]) or books.has(shots[0]["who"], "arthur")
     return has_arthur and seen.get("grandfather_cap") is False and "cap" not in shots[i]["img"].lower()
 
 
@@ -305,7 +306,7 @@ def arthur_bushy(key, seen):
     film, part = split(key)
     shots = LESSON_FILMS[film]["shots"]
     i = FRAMES.index(part)
-    has_arthur = any("arthur" in s["who"] for s in shots[:i + 1]) or "arthur" in shots[0]["who"]
+    has_arthur = any(books.has(s["who"], "arthur") for s in shots[:i + 1]) or books.has(shots[0]["who"], "arthur")
     return has_arthur and seen.get("grandfather_bushy_hair") is True
 
 

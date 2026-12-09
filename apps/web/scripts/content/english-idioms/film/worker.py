@@ -14,6 +14,7 @@ import base64, hashlib, json, os, signal, subprocess, sys, time, urllib.error, u
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
+import books
 import soat
 import ship
 from samples import CAST, STYLE, IDIOMS
@@ -42,7 +43,7 @@ SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")   
 load = lambda path: json.load(open(path)) if os.path.exists(path) else {}
 st, seeds, verdicts = load(ST), load(SEEDS), load(SOAT)
 RETAKE = dict((a, int(b)) for a, b in (x.split(":") for x in os.environ.get("RETAKE", "").split(",") if x))
-KIND, WORKER = "idiom-film", "limio-idiom-film"
+KIND, WORKER = os.environ.get("FILM_KIND", "idiom-film"), os.environ.get("FILM_WORKER", "limio-idiom-film")   # luồng Book 2–35 dùng tên riêng, khỏi nhận việc của luồng Book 1
 SAME = {
     "11": ("stylised caricature 3d animation with exaggerated tall thin proportions, long expressive noses, painterly warm light",
            "a very tall thin old grandfather with a huge curly grey moustache, a flat brown tweed cap and a forest green jumper", "his tiny granddaughter with a curly dark blonde bob, a green headband, a red and white striped top and brown corduroy dungarees"),
@@ -204,6 +205,7 @@ def needs(key):
         deps = ([f"{film}-{shot['ref']}"] if shot["ref"] else []) + ["nv_" + w for w in shot["who"]]    # cả chân dung nhân vật phải có
         return next((d for d in deps if not os.path.exists(path_of(d))), None)
     if key.startswith("fam-"): return "nv_" + key[4:].rsplit("-", 1)[0]
+    if is_outfit(key): return "nv_" + books.base(key[3:])         # chân dung theo trang phục Book: sửa từ chân dung gốc
     if not key.startswith("opt") or key[6:] == "den": return None
     n, part = int(key[3:5]), key[6:]
     if part[0] == "c" and part[1:].isdigit(): return f"opt{n:02d}-{FILMS[n][int(part[1:]) - 1]['frame']}"
@@ -229,8 +231,16 @@ def lesson_body(key, seed):
     return body
 
 
+def is_outfit(key):
+    """`nv_arthur_b3`: chân dung của một nhân vật trong trang phục riêng của Book 3 (books.py)."""
+    return key.startswith("nv_") and bool(books.VARIANT.match(key[3:]))
+
+
 def frame_parts(key):
     """Lời tả và ảnh mẫu (tối đa 3, ảnh đầu quyết định khổ) của một khung phim bài: dùng chung cho 232 và hàng Vidgen."""
+    if is_outfit(key):                                              # chân dung đổi trang phục: một ảnh mẫu là chân dung gốc
+        c = BY_KEY[key]
+        return KEEP_ONLY[c["id"]], [path_of(c["ref"])]
     film, part = split(key); o = OPTIONS[20]
     shots = LESSON_FILMS[film]["shots"]
     c = shots[FRAMES.index(part)]
@@ -238,7 +248,7 @@ def frame_parts(key):
     # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
     # Chỉ tả điều muốn thấy: câu phủ định («never bushy, curly or frizzy») làm mô hình vẽ ngược (râu xoăn dài, tóc bung, 08/12)
     cap = (", and the old grandfather looks exactly like his character sheet: his flat tweed cap sits snugly on his head, "
-           "a little short neat grey hair shows just above his ears, and his white beard is short and neatly trimmed") if "arthur" in c["who"] or "arthur" in shots[0]["who"] else ""
+           "a little short neat grey hair shows just above his ears, and his white beard is short and neatly trimmed") if books.has(c["who"], "arthur") or books.has(shots[0]["who"], "arthur") else ""
     keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
             (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
     return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.",
@@ -246,7 +256,7 @@ def frame_parts(key):
 
 
 def via_api(key):
-    return IMAGES_VIA == "vidgen" and key.startswith("bai") and split(key)[1][0] != "c"
+    return IMAGES_VIA == "vidgen" and (is_outfit(key) or (key.startswith("bai") and split(key)[1][0] != "c"))
 
 
 def to_png(data, path):

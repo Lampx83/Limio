@@ -339,3 +339,6 @@ HEADS = {
 }
 for _film, (_shots, _counts) in onecast.NEW.items():                 # cảnh 2–4 theo onecast.py (cảnh 1 giữ nguyên)
     HEADS[_film] = HEADS[_film][:1] + _(*_counts)
+
+import books
+HEADS.update(books.heads())                                       # Book 2–35 (books/bNN.json)
