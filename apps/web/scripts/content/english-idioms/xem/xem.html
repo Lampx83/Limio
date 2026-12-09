@@ -85,6 +85,7 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 .port figure{margin:0;font-size:.7rem}.port img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:.3rem;border:1px solid var(--line)}
 .port .none{aspect-ratio:1;border:1px dashed var(--line);border-radius:.3rem;display:flex;align-items:center;justify-content:center;color:var(--mute);background:#fafafa}
 .no.prod{background:#6b7280}
+.verdict{font-size:.78rem;color:#15803d}.verdict.bad{color:#b45309;font-weight:600}
 .shared{font-size:.74rem;color:var(--mute)}.shared a{color:inherit;text-decoration:underline;cursor:pointer}
 .empty{color:var(--mute);font-style:italic}
 footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
@@ -154,7 +155,7 @@ let NUM=new Map(),NUMP=new Map();
 const PROD=['script','frame-den','frame-F','frame-T','frame-P','clip-1','clip-2','clip-3','clip-4'];
 const no=c=>NUM.has(c)?`<span class="no${gap(c)?' gap':''}" title="Thành phần số ${NUM.get(c)}">${NUM.get(c)}</span>`:NUMP.has(c)?`<span class="no prod${gap(c)?' gap':''}" title="Tư liệu sản xuất, người đọc không thấy: S${NUMP.get(c)}">S${NUMP.get(c)}</span>`:'';
 const labelOf=c=>NUMP.has(c)?'S'+NUMP.get(c):NUM.get(c)||'';
-const row=c=>gap(c)?`<div class="row gaprow" title="${esc((TIP[c.st]||'')+(c.note?': '+c.note:''))}"><div class="lab">${no(c)}${esc(c.t)}${mark(c)}</div><div class="val"><div class="gapbox"></div></div></div>`:`<div class="row"><div class="lab">${no(c)}${esc(c.t)}${mark(c)}</div><div class="val">${has(c.v)||c.kind==='quiz'&&c.v&&c.v.length?inner(c):miss(c)}${has(c.v)&&c.note&&c.st!=='ok'?` <span class="miss">${esc(c.note)}</span>`:''}</div></div>`;
+const row=c=>gap(c)?`<div class="row gaprow" title="${esc((TIP[c.st]||'')+(c.note?': '+c.note:''))}"><div class="lab">${no(c)}${esc(c.t)}${mark(c)}</div><div class="val"><div class="gapbox"></div></div></div>`:`<div class="row"><div class="lab">${no(c)}${esc(c.t)}${mark(c)}</div><div class="val">${has(c.v)||c.kind==='quiz'&&c.v&&c.v.length?inner(c):miss(c)}${has(c.v)&&c.note&&(c.st!=='ok'||/^frame-/.test(c.k))?` <span class="miss">${esc(c.note)}</span>`:''}</div></div>`;
 
 function card(cls,title,badgeScope,note,rows,extra=''){
   if(!rows)return '';
@@ -179,7 +180,7 @@ function prodCard(I){
   let top='',bot='';
   fr.forEach((f,i)=>{
     const fc=by('frame-'+f),cc=by('clip-'+(i+1)),img=fc.v,clip=cc.v,s=shots[i];
-    top+=`<figure>${img?`<a href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt=""></a>`:phOf(fc)}<figcaption>${no(fc)}<b>Ảnh cảnh ${names[i]}</b>${s?`<br>${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')}<span class="line">“${esc(s.line)}”</span>`:''}</figcaption></figure>`;
+    top+=`<figure>${img?`<a href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt=""></a>`:phOf(fc)}<figcaption>${no(fc)}<b>Ảnh cảnh ${names[i]}</b>${img&&fc.note?`<br><span class="verdict${/^Chưa đạt/.test(fc.note)?' bad':''}">${esc(fc.note)}</span>`:''}${s?`<br>${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')}<span class="line">“${esc(s.line)}”</span>`:''}</figcaption></figure>`;
     bot+=`<figure>${clip?`<video controls preload="none" playsinline src="${esc(clip)}"></video>`:phOf(cc)}<figcaption>${no(cc)}<b>Clip cảnh ${names[i]}</b></figcaption></figure>`;
   });
   const script=shots.length?`<div style="margin-top:.5rem">${shots.map((s,i)=>`<div class="q"><b>Cảnh ${i+1} · ${names[i].slice(4)}</b> — ${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')} nói: <span class="line">“${esc(s.line)}”</span><br><span class="shared">Trước: ${esc(s.before)} · Sau: ${esc(s.after)}</span><br><span class="shared">Lời tả hình (${esc(s.frame)}${s.ref?', sửa từ '+esc(s.ref):''}): ${esc(s.img)}</span></div>`).join('')}</div>`:(sc&&!gap(sc)?`<div class="miss">${esc(sc.note||'')}</div>`:`<div class="gapbox" style="margin-top:.5rem"></div>`);
@@ -215,7 +216,7 @@ function cellVal(c){
 }
 function tableView(orderAll,show,only){
   const rows=orderAll.filter(c=>show.has(c.scope)&&(!only||c.st==='todo'||c.st==='wip'||c.st==='unk'));
-  return `<table class="big"><thead><tr><th>Số</th><th>Thành phần</th><th>Phạm vi</th><th>Trạng thái</th><th>Nội dung</th></tr></thead><tbody>${rows.map(c=>`<tr class="${gap(c)?'g':''}"><td class="n">${no(c)}</td><td>${esc(c.t)}</td><td><span class="badge s-${c.scope}">${SC[c.scope]}</span></td><td>${mark(c)} ${esc(TIP[c.st])}${c.note&&c.st!=='ok'?`<div class="miss">${esc(c.note)}</div>`:''}</td><td class="v">${cellVal(c)}</td></tr>`).join('')}</tbody></table>`;
+  return `<table class="big"><thead><tr><th>Số</th><th>Thành phần</th><th>Phạm vi</th><th>Trạng thái</th><th>Nội dung</th></tr></thead><tbody>${rows.map(c=>`<tr class="${gap(c)?'g':''}"><td class="n">${no(c)}</td><td>${esc(c.t)}</td><td><span class="badge s-${c.scope}">${SC[c.scope]}</span></td><td>${mark(c)} ${esc(TIP[c.st])}${c.note&&(c.st!=='ok'||/^frame-/.test(c.k))?`<div class="miss">${esc(c.note)}</div>`:''}</td><td class="v">${cellVal(c)}</td></tr>`).join('')}</tbody></table>`;
 }
 function matrixView(books=[BOOK]){
   const L0=books[0].lessons[0],I0=L0.idioms[0];
