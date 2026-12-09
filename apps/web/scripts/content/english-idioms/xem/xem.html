@@ -108,7 +108,7 @@ function inner(c){
   switch(c.kind){
     case 'text':return `<div class="pre">${esc(v)}</div>`;
     case 'list':return `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-    case 'image':return `<a href="${esc(v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v)}" alt="" style="max-width:100%;max-height:170px;border-radius:.3rem;border:1px solid var(--line)"></a>`;
+    case 'image':return `<a href="${esc(v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v)}" alt="" style="max-width:100%;max-height:${c.k==='og-art'?'300':'170'}px;border-radius:.3rem;border:1px solid var(--line)"></a>`;
     case 'video':return `<video controls preload="metadata" playsinline src="${esc(v)}" style="max-width:100%;max-height:190px;border-radius:.3rem;background:#000"></video>`;
     case 'audio':return `<audio controls preload="none" src="${esc(v)}"></audio>`;
     case 'links':return v.map(([u,t])=>`<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></div>`).join('');
