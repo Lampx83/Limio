@@ -307,6 +307,50 @@ def film_comps(code, films, failed=None, soat=None):
 
 # ———————————————————————— lắp từng Book ————————————————————————
 
+def tally_comps(obj, T):
+    """Cộng dồn {khoá thành phần: [số có (st=ok), tổng, số khung đạt, số khung chưa đạt]} từ dữ liệu một Book."""
+    if isinstance(obj, dict):
+        if "k" in obj and "st" in obj and "t" in obj:
+            t = T.setdefault(obj["k"], [0, 0, 0, 0])
+            t[1] += 1
+            t[0] += obj["st"] == "ok"
+            if obj["k"].startswith("frame-") and obj.get("v"):
+                note = obj.get("note") or ""
+                t[2] += note.startswith("Đạt")
+                t[3] += note.startswith("Chưa đạt")
+        for v in obj.values():
+            tally_comps(v, T)
+    elif isinstance(obj, list):
+        for v in obj:
+            tally_comps(v, T)
+
+
+def flow_progress(T, books_onweb, n_books, idioms_onweb):
+    """Mức đã làm của từng bước quy trình (xem.html, kiểu xem «Quy trình»). Mỗi mục: khoá, đã có, tổng, đơn vị, ghi chú.
+    Số đếm theo thành phần mà trang này đã đo; bước nào trang chưa đo riêng thì không có số (done = None), không đoán."""
+    g = lambda k: T.get(k, [0, 0, 0, 0])
+    frames = [g(f"frame-{f}") for f in FRAMES]
+    f_have, f_tot = sum(x[0] for x in frames), sum(x[1] for x in frames)
+    f_pass, f_bad = sum(x[2] for x in frames), sum(x[3] for x in frames)
+    clips = [g(f"clip-{n}") for n in range(1, 5)]
+    out = [
+        dict(k="script", done=g("script")[0], total=g("script")[1], unit="kịch bản"),
+        dict(k="portraits", done=g("portraits")[0], total=g("portraits")[1], unit="Book đủ chân dung"),
+        dict(k="frames", done=f_have, total=f_tot, unit="ảnh khung", note=f"trong đó {f_pass} đạt máy soát, {f_bad} chưa đạt, phần còn lại (Book 1) chưa soát"),
+        dict(k="clips", done=sum(x[0] for x in clips), total=sum(x[1] for x in clips), unit="clip"),
+        dict(k="assemble", done=None, total=None, unit="phim", note="trang này chưa đo riêng bước ráp; xem bước 6"),
+        dict(k="publish", done=g("film")[0], total=g("film")[1], unit="phim đã trên bài web"),
+        dict(k="flipbook", done=g("flipbook")[0], total=g("flipbook")[1], unit="Book có sách lật"),
+        dict(k="web", done=idioms_onweb, total=g("meaning")[1], unit="thành ngữ có bài trên web", note=f"{books_onweb}/{n_books} Book đã có bài trên web"),
+        dict(k="pictures", done=g("picture")[0], total=g("picture")[1], unit="tranh mực"),
+        dict(k="audio", done=g("audio")[0], total=g("audio")[1], unit="thành ngữ có tiếng đọc"),
+        dict(k="ipa", done=g("ipa")[0], total=g("ipa")[1], unit="thành ngữ có IPA trên web", note=f"mẹo nhớ trên web: {g('tip')[0]}/{g('tip')[1]}"),
+        dict(k="song", done=g("song")[0], total=g("song")[1], unit="Book có bài hát"),
+        dict(k="ar", done=g("ar")[0], total=g("ar")[1], unit="thành ngữ có nhân vật AR"),
+    ]
+    return out
+
+
 def main():
     only = int(sys.argv[sys.argv.index("--book") + 1]) if "--book" in sys.argv else None
     sys.path.insert(0, CODE)
@@ -335,6 +379,7 @@ def main():
         elif l["title"].startswith("Start here"):
             e["start"] = l
 
+    T = {}
     index = dict(updated=subprocess.run(["date", "-u", "+%Y-%m-%d %H:%M UTC"], capture_output=True, text=True).stdout.strip(), books=[])
     os.makedirs(os.path.join(OUT, "d"), exist_ok=True)
     index["series"] = [
@@ -466,11 +511,13 @@ def main():
 
         n_idioms = sum(len(l["idioms"]) for l in lessons_out)
         data = dict(book=b, name=names.get(str(b), ""), onweb=bool(w), comps=bc, lessons=lessons_out)
+        tally_comps(data, T)
         json.dump(data, open(os.path.join(OUT, "d", f"b{b:02d}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         index["books"].append(dict(book=b, name=names.get(str(b), ""), onweb=bool(w), lessons=len(lessons_out), idioms=n_idioms))
         print(f"Book {b}: {n_idioms} thành ngữ", flush=True)
 
     if not only:
+        index["flow"] = flow_progress(T, sum(1 for x in index["books"] if x["onweb"]), len(index["books"]), sum(x["idioms"] for x in index["books"] if x["onweb"]))
         json.dump(index, open(os.path.join(OUT, "d", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     page = os.path.join(HERE, "xem.html")
     if os.path.exists(page):
