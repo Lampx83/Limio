@@ -85,6 +85,13 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 .port figure{margin:0;font-size:.7rem}.port img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:.3rem;border:1px solid var(--line)}
 .port .none{aspect-ratio:1;border:1px dashed var(--line);border-radius:.3rem;display:flex;align-items:center;justify-content:center;color:var(--mute);background:#fafafa}
 .no.prod{background:#6b7280}
+.flow{max-width:62rem;margin:0 auto;padding:.5rem 1rem 2rem}.flow h2{margin:1.2rem 0 .3rem}.flow .lead{color:var(--mute);margin:.2rem 0 .8rem}
+.flow ol.chain{list-style:none;margin:0;padding:0;counter-reset:st}.flow ol.chain>li{counter-increment:st;position:relative;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem .7rem 3rem;margin:0 0 .9rem}
+.flow ol.chain>li:before{content:counter(st);position:absolute;left:.8rem;top:.7rem;width:1.6rem;height:1.6rem;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:700;text-align:center;line-height:1.6rem}
+.flow ol.chain>li:not(:last-child):after{content:"↓ rồi mới tới bước sau";position:absolute;left:3rem;bottom:-.95rem;font-size:.72rem;color:#1d4ed8}
+.flow h3{margin:0 0 .25rem;font-size:1rem}.flow dl{display:grid;grid-template-columns:7rem 1fr;gap:.15rem .6rem;margin:.3rem 0 0;font-size:.86rem}.flow dt{color:var(--mute)}.flow dd{margin:0}
+.flow .par{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:.7rem}.flow .par>div{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.6rem .8rem}
+.flow .par h3{font-size:.95rem}.flow code{background:#eef1f6;border-radius:.25rem;padding:0 .25rem;font-size:.82rem}.flow .unk{color:#b45309}.flow .need{font-size:.84rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:.5rem;padding:.5rem .7rem}
 .verdict{font-size:.78rem;color:#15803d}.verdict.bad{color:#b45309;font-weight:600}
 .shared{font-size:.74rem;color:var(--mute)}.shared a{color:inherit;text-decoration:underline;cursor:pointer}
 .empty{color:var(--mute);font-style:italic}
@@ -97,7 +104,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
   <h1>English Idioms — mỗi thành ngữ có gì</h1>
   <select id="book" aria-label="Chọn Book"></select>
   <select id="idiom" aria-label="Chọn thành ngữ"></select>
-  <select id="view" aria-label="Kiểu trình bày" style="min-width:8rem"><option value="card">Dạng card</option><option value="table">Dạng bảng</option><option value="matrix">Bảng cả Book</option><option value="all">Bảng cả khoá</option></select>
+  <select id="view" aria-label="Kiểu trình bày" style="min-width:8rem"><option value="card">Dạng card</option><option value="table">Dạng bảng</option><option value="matrix">Bảng cả Book</option><option value="all">Bảng cả khoá</option><option value="flow">Quy trình làm khoá</option></select>
   <input id="q" type="search" placeholder="Tìm trong Book…" aria-label="Tìm thành ngữ">
   <div class="filters" id="filters">
     <label><input type="checkbox" data-s="idiom" checked><span class="badge s-idiom">Riêng thành ngữ</span></label>
@@ -265,7 +272,69 @@ const KEY='xem.state.v1';
 function saveState(){try{localStorage.setItem(KEY,JSON.stringify({b:BOOK&&BOOK.book,i:$('#idiom').value,v:$('#view').value,only:$('#onlyMissing').checked,q:$('#q').value,f:[...document.querySelectorAll('#filters [data-s]')].filter(x=>x.checked).map(x=>x.dataset.s)}))}catch(e){}}
 function loadState(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return {}}}
 function render(){renderNow();saveState()}
+
+function flowView(){
+  const st=(t,rows,dep)=>`<li><h3>${t}</h3>${dep?`<div class="lead" style="margin:0 0 .2rem">${dep}</div>`:''}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></li>`;
+  const par=(t,t2,rows)=>`<div><h3>${t}</h3><div class="lead" style="margin:0 0 .2rem">${t2}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+  return `<div class="flow">
+<h2>Quy trình làm một khoá English Idioms</h2>
+<p class="lead">Mã nằm ở <code>apps/web/scripts/content/english-idioms/</code>. Em ghi từ mã và phần chú thích đầu từng tệp. Chỗ nào chưa kiểm lại thì ghi <b class="unk">chưa xác minh</b>.</p>
+<h2>A. Chuỗi phim: phải làm đúng thứ tự</h2>
+<p class="lead">Mỗi bước dùng kết quả của bước trước. Làm sai thứ tự thì thiếu đầu vào, hoặc phải làm lại.</p>
+<ol class="chain">
+${st('Soạn kịch bản và dàn nhân vật',[
+ ['Việc','Mỗi Book chọn 12 nhân vật và trang phục riêng; mỗi thành ngữ một kịch bản 4 cảnh, mỗi cảnh 8 giây. Cảnh 1 nghĩa đen, cảnh 2 giải thích bằng từ thường, cảnh 3–4 dùng thành ngữ.'],
+ ['Cách làm','Qwen soạn, máy kiểm luật (câu thoại chứa thành ngữ, tối đa 8 từ, có địa điểm, trong hình không chữ…). Sai thì soạn lại tối đa 6 lượt; vẫn sai thì vào mục <code>failed</code>, vòng sau thử lại (3 vòng).'],
+ ['Tệp / máy','<code>film/book_gen.py</code>, <code>film/books_loop.py</code> · chạy trên 232, không chạy trên Mac'],
+ ['Ra','<code>books/b02.json … b35.json</code> (mục <code>films</code> và <code>failed</code>)']
+],'Không cần bước nào trước, ngoài giáo trình thành ngữ của Book.')}
+${st('Chân dung nhân vật',[
+ ['Việc','Vẽ chân dung từng nhân vật của Book để các ảnh sau giữ đúng mặt và trang phục. Trong một Book không đổi trang phục, kể cả mũ và kính.'],
+ ['Tệp / máy','<code>film/worker.py cast</code> → hàng đợi Vidgen (Qwen Image trên ComfyUI)'],
+ ['Ra','<code>out-b/bo-nhan-vat/</code>']
+],'Cần: dàn nhân vật và trang phục của bước 1.')}
+${st('Ảnh bốn khung của mỗi thành ngữ: den, F, T, P',[
+ ['Việc','Mỗi cảnh một ảnh đầu cảnh. Thứ tự bên trong: <b>den, F, P</b> chỉ cần chân dung; <b>T</b> (cảnh 3) dựng từ khung <b>F</b> nên phải đợi F đạt.'],
+ ['Soát','Qwen đếm người, con vật, chữ số rồi so với kịch bản; không đạt thì đổi hạt giống, cất bản cũ thành <code>.bo&lt;hạt giống&gt;</code> rồi sinh lại. Hết lượt thì vẽ lại cả khung nguồn thêm một vòng; vẫn hỏng thì đánh dấu «cần người xem».'],
+ ['Tệp / máy','<code>film/worker.py</code>, <code>film/soat.py</code> · chạy trên 232, ảnh sinh qua Vidgen'],
+ ['Ra','<code>out-b/khung-bai/</code>']
+],'Cần: kịch bản (bước 1) và chân dung (bước 2).')}
+${st('Clip của mỗi cảnh (LTX, có lời thoại, không phụ đề)',[
+ ['Việc','Mỗi cảnh một clip khoảng 8 giây, làm từ ảnh đầu cảnh. <b>Chỉ sinh khi ảnh đó đã đạt.</b> Nếu ảnh bị làm lại thì clip dựng từ nó phải làm lại theo.'],
+ ['Soát','Whisper nghe lại câu thoại; Qwen tìm phụ đề bị vẽ vào hình và đếm tay. Không đạt thì sinh lại với hạt giống khác.'],
+ ['Ghi chú','Thầy chọn làm clip <i>sau khi ảnh của mọi Book xong</i>. Đó là lịch làm việc, không phải ràng buộc kỹ thuật.'],
+ ['Tệp / máy','<code>film/worker.py clips</code>, <code>film/soat.py</code> · 232 · Full HD 1920×1080 (2K và 4K hết bộ nhớ GPU)']
+],'Cần: ảnh đầu cảnh của chính clip đó đã đạt (bước 3).')}
+${st('Ráp phim',[
+ ['Việc','Ghép 4 clip thành một phim: khung điện ảnh 2.39 có hai dải đen, không vẽ chữ lên hình. Cắt mép trên và đáy clip. Nối cảnh 1→2 bằng màn mây tan và tiếng «ting»; các cảnh sau cắt thẳng. Phụ đề ra tệp .srt riêng; thẻ giới thiệu thành ngữ ghép sau bằng CPU.'],
+ ['Điều kiện','Mọi khung và clip của bài đều đã đạt.'],
+ ['Tệp / máy','<code>film/assemble.py</code>, <code>film/chen.py</code>, <code>video/build.py</code> (dịch vụ <code>idiom-build</code> trên 232)']
+],'Cần: đủ khung và clip đạt (bước 3 và 4).')}
+${st('Đưa sang máy chủ 224 và thay video trong bài',[
+ ['Việc','232 và 224 không gọi được nhau, nên mỗi tệp là một việc <code>idiom-publish</code> qua hàng đợi Vidgen. 224 tải về, đối chiếu sha256, thay video trong bài; bản cũ cất ở <code>video/backups/</code>.'],
+ ['Tệp / máy','<code>video/build.py</code> (232) → <code>video/fetch.py</code> (224)']
+],'Cần: phim đã ráp (bước 5).')}
+${st('Sách lật và PDF',[
+ ['Việc','Dựng lại sách khi có thêm bài đã ráp xong; đăng lên <code>/read/english-idioms</code>. Mỗi bản kèm PDF đã nén; bản in cho nhà in chỉ sinh khi có yêu cầu.'],
+ ['Tệp / máy','<code>book/auto_book.py</code> (232, 10 phút một lượt) → <code>book/ship_book.py</code> → <code>video/fetch_book.py</code> (224, cron 15 phút) → <code>upload-book.ts</code>'],
+ ['Phạm vi','Mã mô tả là <b>sách Book 1</b>. Book 2–35 <b class="unk">chưa xác minh</b>.']
+],'Cần: bài đã ráp (bước 5, 6) và tranh mực của sách (mục B).')}
+</ol>
+<h2>B. Làm lúc nào cũng được, không phụ thuộc chuỗi phim</h2>
+<div class="par">
+${par('Giáo trình, thành ngữ, bài web','Chỉ cần giáo trình của Book.',[['Việc','Chọn thành ngữ, đánh số bài, kiểm trùng toàn khoá, soạn nội dung bài (Qwen).'],['Tệp','<code>qwen/</code>, <code>syllabus/</code>, <code>auto/</code>']])}
+${par('Ảnh minh hoạ và âm thanh phát âm','Cần: bài web đã có.',[['Việc','Qwen viết đề cảnh; Vidgen sinh ảnh 16:9; Vidgen đọc thành ngữ và ví dụ.'],['Tệp','<code>media/gen_media.py</code>, <code>media/gen_audio.py</code>, rồi gắn bằng <code>media/attach_batch.py</code>']])}
+${par('Tranh mực','Vẽ trên Vidgen, màu nước, không chữ.',[['Việc','Một tranh mỗi thành ngữ, dùng cả trên bài web và trong sách lật.'],['Tệp','<code>book/art.py</code>']])}
+${par('Phiên âm và mẹo học','Sinh xong, chưa lên web.',[['Việc','Phiên âm IPA và mẹo cho từng thành ngữ.'],['Tệp','<code>ipa/</code> · đẩy lên bài web: <b class="unk">chưa làm</b>']])}
+${par('Bài hát','Làm riêng cho sách lật.',[['Việc','Bài hát, điền từ và karaoke trong sách lật.'],['Tệp','<code>song/</code>, <code>book/studio_assets.py</code>']])}
+${par('AR (quét tranh)','Cần: tranh mực đã có trong sách.',[['Việc','Biên dịch tranh thành mục tiêu nhận dạng MindAR, trên server (CPU).'],['Tệp','<code>ar/compile.py</code>, <code>ar/book-plan.py</code>']])}
+</div>
+<h2>C. Theo dõi và luật chung</h2>
+<div class="need">Trang này (quy trình, thành phần từng thành ngữ) · trang tiến độ English Idioms · thư tiến độ 3 giờ.<br>Luật nhân vật, trang phục, độ phân giải, bố cục: <code>docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md</code> và <code>docs/hoc-lieu/idioms-quy-dinh-chung.md</code>. Em chưa đọc lại tệp chung trong lượt này.</div>
+</div>`;
+}
 function renderNow(){
+  if($('#view').value==='flow'){$('#main').innerHTML=flowView();history.replaceState(null,'','#v=flow');return}
   const [n,i]=($('#idiom').value||'').split('|').map(Number);
   const L=BOOK.lessons.find(l=>l.n===n);if(!L){$('#main').innerHTML='<p class="empty">Chọn một thành ngữ.</p>';return}
   const I=L.idioms.find(x=>x.i===i);
