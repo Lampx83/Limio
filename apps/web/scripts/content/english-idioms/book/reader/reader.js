@@ -865,6 +865,8 @@
 
   /* ───── tờ giấy đang lật ───── */
   /** Dựng tờ nằm giữa hai thế mở a < b: mặt trước là trang phải của a, mặt sau là trang trái của b. */
+  /** Các dải giấy chồng lên nhau SEAM px để không hở khe sáng khi tờ cong (khớp `.face` trong reader.css; thầy 09/12/2026: «có 1 line trắng khi lật sách»). */
+  const SEAM = 3;
   function lift(a, b) {
     stopFilm();
     const from = list[a], to = list[b];
@@ -872,25 +874,29 @@
     const back = single ? null : to.left;
     const rigid = [front, back].some((n) => n === 1 || n === total);
     const count = rigid || still.matches ? 1 : core.stripCount(pageW, window.matchMedia("(pointer: coarse)").matches);
-    const width = pageW / count;
+    // dải rộng số nguyên (cạnh dải rơi đúng điểm ảnh, không hở khe sáng khi tờ cong); dải cuối nhận phần dư
+    const width = count > 1 ? Math.round(pageW / count) : pageW;
+    const starts = Array.from({ length: count }, (_, i) => i * width);
+    const ends = starts.map((x, i) => (i === count - 1 ? pageW : x + width));
     leafEl.replaceChildren();
     Object.assign(leafEl.style, { left: `${single ? 0 : pageW}px`, width: `${pageW}px` });
     const strips = [];
     let parent = leafEl;
     for (let i = 0; i < count; i++) {
       const strip = el("div", { className: "strip" });
-      Object.assign(strip.style, { width: `${width}px`, left: `${i ? width : 0}px` });
+      Object.assign(strip.style, { width: `${ends[i] - starts[i]}px`, left: `${i ? width : 0}px` });
       const faceFront = el("div", { className: "face front" });
       const faceBack = el("div", { className: "face back" });
-      Object.assign(faceFront.style, { backgroundImage: `url("${src(front)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-i * width}px 0` });
-      if (back !== null) Object.assign(faceBack.style, { backgroundImage: `url("${src(back)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-(pageW - (i + 1) * width)}px 0` });
-      faceFront.append(inkLayer(front, i * width));
-      if (back !== null) faceBack.append(inkLayer(back, pageW - (i + 1) * width));
+      const backAt = pageW - ends[i];                       // chỗ của dải này trên mặt sau (lật ngược)
+      Object.assign(faceFront.style, { backgroundImage: `url("${src(front)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-starts[i]}px 0` });
+      if (back !== null) Object.assign(faceBack.style, { backgroundImage: `url("${src(back)}")`, backgroundSize: `${pageW}px ${pageH}px`, backgroundPosition: `${-backAt + SEAM}px 0` });
+      faceFront.append(inkLayer(front, starts[i]));
+      if (back !== null) faceBack.append(inkLayer(back, backAt - SEAM));
       // bóng gáy theo tờ giấy (thầy 08/12: «có ngay cả khi đang lật… nhạt dần rồi đậm dần»): trang nằm phẳng thì đậm như trang tĩnh,
       // dựng đứng thì tan hết, nên lúc tờ hạ xuống bóng đã có sẵn, không bật ra đột ngột
-      if (i * width < pageW * 0.16) {
-        faceFront.append(el("div", { className: "gutter", style: `left:${-i * width}px;width:${pageW}px` }));
-        if (back !== null) faceBack.append(el("div", { className: "gutter", style: `left:${-(pageW - (i + 1) * width)}px;width:${pageW}px` }));
+      if (starts[i] < pageW * 0.16) {
+        faceFront.append(el("div", { className: "gutter", style: `left:${-starts[i]}px;width:${pageW}px` }));
+        if (back !== null) faceBack.append(el("div", { className: "gutter", style: `left:${-backAt + SEAM}px;width:${pageW}px` }));
       }
       strip.append(faceFront, faceBack);
       parent.append(strip);
