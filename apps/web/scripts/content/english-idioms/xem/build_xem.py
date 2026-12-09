@@ -9,7 +9,7 @@ Tên tệp theo luật của /read: một thư mục một cấp, chữ thườn
 
   python3 build_xem.py [--book 2] [--no-media]
 """
-import html as htmllib
+import glob, html as htmllib
 import json
 import os
 import re
@@ -70,6 +70,40 @@ def media(kind, src, name):
             print("lỗi ffmpeg", src, r.stderr[-200:], file=sys.stderr)
             return None
     return f"{MEDIA}/{name}"
+
+
+
+# ———————————————————————— tranh to trước trang «Did you know?» / «Behind the words» ————————————————————————
+
+PLATE_DIRS = ["~/idiom-templates/assets/sach/b1-77/assets", "~/idiom-film/out/nguon-goc"]
+LAYOUT = os.environ.get("XEM_LAYOUT", os.path.join(HERE, "..", "book", "layout.ts"))
+
+
+def story_plates():
+    """{tên thành ngữ (chữ thường, dấu ' thẳng): (khoá tranh, chú thích)} đọc từ book/layout.ts (STORY_PLATES và plate: trong CHAPTERS)."""
+    try:
+        t = open(LAYOUT, encoding="utf-8").read()
+    except OSError:
+        return {}
+    out = {}
+    for m in re.finditer(r'"([^"]+)":\s*\{\s*art:\s*"([^"]+)",\s*caption:\s*"([^"]*)"', t):
+        out[m.group(1).lower().replace("\u2019", "'")] = (m.group(2), m.group(3))
+    for m in re.finditer(r'"([^"]+)":\s*\{[^}\n]*plate:\s*\{\s*art:\s*"([^"]+)",\s*caption:\s*"([^"]*)"', t):
+        out.setdefault(m.group(1).lower().replace("\u2019", "'"), (m.group(2), m.group(3)))
+    return out
+
+
+def plate_file(art):
+    """Tệp tranh đã vẽ: art-<khoá>.webp trong tệp sách, hoặc bản mẫu PNG <bài>-<tên>.png ở out/nguon-goc."""
+    short = art[3:] if art.startswith("og-") else art
+    for d in PLATE_DIRS:
+        d = os.path.expanduser(d)
+        for name in (f"art-{art}.webp", f"art-{art}.png"):
+            if os.path.exists(os.path.join(d, name)):
+                return os.path.join(d, name)
+        for g in glob.glob(os.path.join(d, f"*-{short}.png")):
+            return g
+    return None
 
 
 # ———————————————————————— đọc bài web ————————————————————————
@@ -202,6 +236,7 @@ def main():
     films = filmlib.LESSON_FILMS
     bdata = bookslib.load()
 
+    plates = story_plates()
     web = json.load(open(LESSONS, encoding="utf-8"))
     syl = json.load(open(os.path.join(SYLL, "syllabus.json"), encoding="utf-8"))
     names = json.load(open(os.path.join(SYLL, "module_names.json"), encoding="utf-8"))
@@ -314,6 +349,18 @@ def main():
                       comp("tip", G_TEXT, "Mẹo nhớ (Practice tip)", "idiom", "text", p.get("tip"), ok(p.get("tip")))]
                 o = p.get("origin")
                 cs.append(comp("origin", G_TEXT, "Chuyện nguồn gốc kèm nguồn tra cứu", "idiom", "origin", o, "ok" if o else "na", "" if o else "Không có: chỉ làm khi tìm được nguồn thật, không bịa"))
+                pl = plates.get(name.lower().replace("\u2019", "'"))
+                if not o:
+                    cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", None, "na", "Không có chuyện nguồn gốc nên không có tranh này"))
+                else:
+                    pf = plate_file(pl[0]) if pl else None
+                    url = media("img", pf, f"og-{pl[0]}.jpg") if pf else None
+                    if url:
+                        cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", url, "ok", pl[1]))
+                    elif pl:
+                        cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", None, "wip", f"Đã khai trong sách («{pl[1]}») nhưng tệp tranh chưa vẽ xong"))
+                    else:
+                        cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", None, "todo", "Chưa vẽ: sách đang dùng tranh trang trí chung cho trang này"))
                 cs.append(comp("more", G_TEXT, "Đọc thêm: liên kết từ điển", "idiom", "links", p.get("more"), ok(p.get("more"))))
                 cs.append(comp("ar", G_TEXT, "Dấu AR (quét tranh bằng điện thoại)", "idiom", "text", p.get("ar"), ok(p.get("ar"))))
                 vc = vocab.get(name.lower())
