@@ -241,11 +241,53 @@ def guess_first(body):
 
 # ———————————————————————— phim ————————————————————————
 
-def film_comps(code, films):
+def load_soat():
+    """Kết quả soát tự động từng khung (out-b/soat.json: {khoá: {ok, problems}}); không đọc được thì {} — khung ghi «chưa soát», không đoán."""
+    for base in OUTS:
+        p = os.path.join(base, "soat.json")
+        if os.path.exists(p):
+            try:
+                with open(p, encoding="utf-8") as f:
+                    return json.load(f)
+            except (OSError, ValueError):
+                return {}
+    return {}
+
+
+def redo_count(key):
+    """Số lần khung bị loại rồi sinh lại: mỗi bản bị loại được cất thành <khoá>.bo<hạt giống>.png cạnh ảnh hiện tại."""
+    src = find(f"khung-bai/{key}.png")
+    if not src:
+        return 0
+    stem = os.path.basename(src)[:-4] + ".bo"
+    return sum(1 for n in os.listdir(os.path.dirname(src)) if n.startswith(stem))
+
+
+def frame_verdict(key, soat, has_img):
+    """(ghi chú, trạng thái) của một khung: đạt / chưa đạt kèm lý do / chưa soát, và số lần làm lại."""
+    if not has_img:
+        return "", None
+    n = redo_count(key)
+    redo = f" · đã làm lại {n} lần" if n else ""
+    v = soat.get(key)
+    if v is None:
+        return "Chưa soát" + redo, None
+    if v.get("ok"):
+        return "Đạt (máy soát)" + redo, None
+    return "Chưa đạt: " + "; ".join(v.get("problems") or ["không rõ lý do"]) + redo, None
+
+
+def film_comps(code, films, failed=None, soat=None):
     f = films.get(code)
+    failed, soat = failed or {}, soat or {}
     comps = []
     if not f:
-        comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo", "Chưa có kịch bản (Qwen đang soạn hoặc chưa tới Book này)"))
+        why = failed.get(code)
+        if why:
+            comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo",
+                              "Đã soạn nhưng chưa đạt: " + "; ".join(why)))
+        else:
+            comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo", "Chưa có kịch bản (Qwen đang soạn hoặc chưa tới Book này)"))
     else:
         shots = [dict(frame=FRAMES[i], who=s["who"], line=s["en"], before=s["before"], after=s["after"], img=s["img"], ref=s["ref"]) for i, s in enumerate(f["shots"])]
         comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh (lời thoại, hình, ai xuất hiện)", "idiom", "script",
@@ -253,8 +295,8 @@ def film_comps(code, films):
     for fr in FRAMES:
         src = find(f"khung-bai/{code}-{fr}.png")
         rel = media("img", src, f"f-{code}-{fr}.jpg") if src else None
-        comps.append(comp("frame-" + fr, G_MEDIA, "Khung phim — " + FRAME_NAME[fr], "idiom", "image", rel, "ok" if rel else ("wip" if f else "todo"),
-                          "" if rel else ("Có kịch bản, đang đợi sinh ảnh" if f else "Chưa có kịch bản")))
+        note = frame_verdict(f"{code}-{fr}", soat, bool(rel))[0] if rel else ("Có kịch bản, đang đợi sinh ảnh" if f else "Chưa có kịch bản")
+        comps.append(comp("frame-" + fr, G_MEDIA, "Khung phim — " + FRAME_NAME[fr], "idiom", "image", rel, "ok" if rel else ("wip" if f else "todo"), note))
     for n in range(1, 5):
         src = find(f"clips/{code}-c{n}.mp4")
         rel = media("vid", src, f"c-{code}-{n}.mp4") if src else None
@@ -273,6 +315,7 @@ def main():
     import books as bookslib   # noqa: PLC0415
     films = filmlib.LESSON_FILMS
     bdata = bookslib.load()
+    soat = load_soat()
 
     plates = story_plates()
     ar_pics, ar_spins = ar_sources()
@@ -409,7 +452,7 @@ def main():
                 fm = p.get("film")
                 cs.append(comp("film", G_MEDIA, "Phim ráp hoàn chỉnh của thành ngữ (đang trên bài web)", "idiom", "video", fm["src"] if fm else None, "ok" if fm else "todo",
                                "" if fm else "Bài web chưa gắn phim ráp cho thành ngữ này", poster=(fm or {}).get("poster"), vtt=(fm or {}).get("vtt")))
-                cs += film_comps(code, films)
+                cs += film_comps(code, films, (bd or {}).get("failed"), soat)
                 mine = []
                 for q in qs:
                     txt = (q["prompt"] + " " + " ".join(x["label"] for x in q["options"])).lower()
