@@ -405,7 +405,7 @@ def main():
                 cs.append(ar_comp(name, vc, p.get("film"), ar_pics, ar_spins))
                 cs.append(comp("vocab", G_PRACTICE, "Thẻ ôn từ (lật thẻ: nghĩa, ví dụ, tình huống)", "idiom", "vocab",
                                dict(meaning=vc.get("meaning"), example=vc.get("example"), situation=vc.get("situation"), audio=vc.get("audioUrl")) if vc else None, ok(vc)))
-                cs.append(comp("picture", G_MEDIA, "Tranh minh hoạ trên bài web", "idiom", "image", p.get("picture"), ok(p.get("picture"))))
+                cs.append(comp("picture", G_MEDIA, "Tranh mực (một tranh dùng cả trên bài web và trong sách lật, cũng là tranh quét AR)", "idiom", "image", p.get("picture"), ok(p.get("picture"))))
                 fm = p.get("film")
                 cs.append(comp("film", G_MEDIA, "Phim ráp hoàn chỉnh của thành ngữ (đang trên bài web)", "idiom", "video", fm["src"] if fm else None, "ok" if fm else "todo",
                                "" if fm else "Bài web chưa gắn phim ráp cho thành ngữ này", poster=(fm or {}).get("poster"), vtt=(fm or {}).get("vtt")))
