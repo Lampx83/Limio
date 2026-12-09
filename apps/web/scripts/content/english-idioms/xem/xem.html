@@ -36,6 +36,23 @@ main{padding:.6rem .8rem 1rem;width:100%}
 .row{display:grid;grid-template-columns:9.5rem 1fr;gap:.5rem;padding:.22rem 0;border-top:1px dashed #e4e8ee}
 .row:first-of-type{border-top:0}
 .lab{color:#475467;font-size:.78rem;font-weight:600}
+.gaprow{background:#fee2e2;border-radius:.3rem}
+.gapbox{min-height:1.5rem;border:1px dashed #dc2626;border-radius:.3rem;background:#fecaca}
+.no.gap{background:#dc2626}
+.film .ph.gap{border-color:#dc2626;background:#fecaca}
+table.big{border-collapse:collapse;width:100%;background:#fff;font-size:.8rem}
+table.big th,table.big td{border:1px solid var(--line);padding:.2rem .4rem;vertical-align:top;text-align:left}
+table.big thead th{position:sticky;top:var(--hh,2.6rem);background:#eef1f6;z-index:2}
+table.big tr.g td{background:#fee2e2}
+table.big td.n{width:2.4rem;text-align:center}
+table.big td.v{max-width:34rem}
+table.big td.v img{max-height:70px!important;border-radius:.25rem}table.big td.v video{max-height:90px!important}table.big td.v audio{max-width:15rem}
+.mx td,.mx th{text-align:center!important;padding:.15rem .25rem!important;font-size:.75rem}
+.mx td.nm,.mx th.nm{text-align:left!important;white-space:nowrap}
+.mx td.k{cursor:default;font-weight:800}.mx td.k.ok{color:#16a34a}.mx td.k.wip{background:#fef3c7;color:#92400e}.mx td.k.todo{background:#fecaca}.mx td.k.na{color:#98a2b3;background:#f4f5f7}.mx td.k.unk{color:#4f46e5}
+.mx tbody tr:hover td{outline:1px solid #94a3b8}
+.mx td.nm a{color:var(--idiom);cursor:pointer;text-decoration:underline}
+.no{display:inline-block;min-width:1.35rem;margin-right:.3rem;padding:0 .25rem;border-radius:.25rem;background:#1d2433;color:#fff;font-size:.68rem;font-weight:700;text-align:center}
 .val{min-width:0;overflow-wrap:anywhere}
 .st{font-weight:800;margin-left:.2rem;font-size:.78rem}
 .st-ok{color:#16a34a}.st-wip{color:#d97706}.st-todo{color:#dc2626}.st-na{color:#98a2b3}.st-unk{color:#4f46e5}
@@ -69,6 +86,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
   <h1>English Idioms — mỗi thành ngữ có gì</h1>
   <select id="book" aria-label="Chọn Book"></select>
   <select id="idiom" aria-label="Chọn thành ngữ"></select>
+  <select id="view" aria-label="Kiểu trình bày" style="min-width:8rem"><option value="card">Dạng card</option><option value="table">Dạng bảng</option><option value="matrix">Bảng cả Book</option></select>
   <input id="q" type="search" placeholder="Tìm trong Book…" aria-label="Tìm thành ngữ">
   <div class="filters" id="filters">
     <label><input type="checkbox" data-s="idiom" checked><span class="badge s-idiom">Riêng thành ngữ</span></label>
@@ -120,7 +138,9 @@ function inner(c){
   }
   return '';
 }
-const row=c=>`<div class="row"><div class="lab">${esc(c.t)}${mark(c)}</div><div class="val">${has(c.v)||c.kind==='quiz'&&c.v&&c.v.length?inner(c):miss(c)}${has(c.v)&&c.note&&c.st!=='ok'?` <span class="miss">${esc(c.note)}</span>`:''}</div></div>`;
+const gap=c=>c&&!has(c.v)&&(c.st==='todo'||c.st==='wip');
+let NUM=new Map();const no=c=>NUM.has(c)?`<span class="no${gap(c)?' gap':''}" title="Thành phần số ${NUM.get(c)}">${NUM.get(c)}</span>`:'';
+const row=c=>gap(c)?`<div class="row gaprow" title="${esc((TIP[c.st]||'')+(c.note?': '+c.note:''))}"><div class="lab">${no(c)}${esc(c.t)}${mark(c)}</div><div class="val"><div class="gapbox"></div></div></div>`:`<div class="row"><div class="lab">${no(c)}${esc(c.t)}${mark(c)}</div><div class="val">${has(c.v)||c.kind==='quiz'&&c.v&&c.v.length?inner(c):miss(c)}${has(c.v)&&c.note&&c.st!=='ok'?` <span class="miss">${esc(c.note)}</span>`:''}</div></div>`;
 
 function card(cls,title,badgeScope,note,rows,extra=''){
   if(!rows)return '';
@@ -135,15 +155,47 @@ function filmCard(I){
   let cols='';
   fr.forEach((f,i)=>{
     const img=by('frame-'+f).v,clip=by('clip-'+(i+1)).v,s=shots[i];
-    const media=clip?`<video controls preload="none" playsinline src="${esc(clip)}"${img?` poster="${esc(img)}"`:''}></video>`:img?`<a href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt=""></a>`:`<div class="ph">${esc(by('frame-'+f).note)}</div>`;
-    cols+=`<figure>${media}<figcaption><b>Cảnh ${names[i]}</b>${img?'':''}${s?`<br>${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')}<span class="line">“${esc(s.line)}”</span>`:''}</figcaption></figure>`;
+    const media=clip?`<video controls preload="none" playsinline src="${esc(clip)}"${img?` poster="${esc(img)}"`:''}></video>`:img?`<a href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt=""></a>`:`<div class="ph gap" title="${esc(by('frame-'+f).note)}"></div>`;
+    cols+=`<figure>${media}<figcaption>${no(by('frame-'+f))}${no(by('clip-'+(i+1)))}<b>Cảnh ${names[i]}</b>${s?`<br>${s.who.map(w=>`<span class="who">${esc(w)}</span>`).join('')}<span class="line">“${esc(s.line)}”</span>`:''}</figcaption></figure>`;
   });
   const pic=by('picture'),fm=by('film');
-  cols+=`<figure>${fm.v?`<video controls preload="none" playsinline src="${esc(fm.v)}"${fm.poster?` poster="${esc(fm.poster)}"`:''}>${fm.vtt?`<track kind="captions" src="${esc(fm.vtt)}" srclang="en" label="English">`:''}</video>`:`<div class="ph">${esc(fm.note)}</div>`}<figcaption><b>Phim ráp trên bài web</b>${mark(fm)}</figcaption></figure>`;
-  cols+=`<figure>${pic.v?`<a href="${esc(pic.v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(pic.v)}" alt=""></a>`:`<div class="ph">${esc(pic.note)}</div>`}<figcaption><b>Tranh trên bài web</b>${mark(pic)}</figcaption></figure>`;
+  cols+=`<figure>${fm.v?`<video controls preload="none" playsinline src="${esc(fm.v)}"${fm.poster?` poster="${esc(fm.poster)}"`:''}>${fm.vtt?`<track kind="captions" src="${esc(fm.vtt)}" srclang="en" label="English">`:''}</video>`:`<div class="ph${gap(fm)?' gap':''}" title="${esc(fm.note)}">${gap(fm)?'':esc(fm.note)}</div>`}<figcaption>${no(fm)}<b>Phim ráp trên bài web</b>${mark(fm)}</figcaption></figure>`;
+  cols+=`<figure>${pic.v?`<a href="${esc(pic.v)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(pic.v)}" alt=""></a>`:`<div class="ph${gap(pic)?' gap':''}" title="${esc(pic.note)}">${gap(pic)?'':esc(pic.note)}</div>`}<figcaption>${no(pic)}<b>Tranh trên bài web</b>${mark(pic)}</figcaption></figure>`;
   const prompts=shots.length?`<details style="margin-top:.35rem"><summary>Lời tả hình và kịch bản chi tiết</summary>${shots.map((s,i)=>`<div class="q"><b>Cảnh ${i+1}</b> (${esc(s.frame)}${s.ref?', sửa từ '+esc(s.ref):''}) · trước: ${esc(s.before)} · sau: ${esc(s.after)}<br><span class="shared">${esc(s.img)}</span></div>`).join('')}</details>`:'';
-  const miss=!sc||!sc.v?`<div class="miss">${esc(sc?sc.note:'')}</div>`:'';
-  return `<div class="card c-idiom wide"><div class="ch"><b>Phim 4 cảnh</b><span class="badge s-idiom">Riêng thành ngữ này</span><span class="n">khung ảnh ${nf}/4 ${nf===4?'<span class="st st-ok">✓</span>':nf?'<span class="st st-wip">⏳</span>':'<span class="st st-todo">✗</span>'} · clip ${nc}/4 ${nc===4?'<span class="st st-ok">✓</span>':'<span class="st st-todo">✗</span>'}${sc&&sc.v?' · nhấn vào cảnh để xem clip':''}</span></div>${miss}<div class="film">${cols}</div>${prompts}</div>`;
+  const miss=!sc||!sc.v?(gap(sc)?'':`<div class="miss">${esc(sc?sc.note:'')}</div>`):'';
+  return `<div class="card c-idiom wide"><div class="ch"><b>${sc?no(sc):''}Phim 4 cảnh</b><span class="badge s-idiom">Riêng thành ngữ này</span><span class="n">khung ảnh ${nf}/4 ${nf===4?'<span class="st st-ok">✓</span>':nf?'<span class="st st-wip">⏳</span>':'<span class="st st-todo">✗</span>'} · clip ${nc}/4 ${nc===4?'<span class="st st-ok">✓</span>':'<span class="st st-todo">✗</span>'}${sc&&sc.v?' · nhấn vào cảnh để xem clip':''}</span></div>${miss}<div class="film">${cols}</div>${prompts}</div>`;
+}
+/** Thứ tự đánh số: phim 4 cảnh trước, rồi chữ trên trang, bài tập, rồi phần chung cả bài, cả Book, cả khoá. Thành phần mới thêm vào dữ liệu tự được đánh số tiếp. */
+function orderOf(I,L){
+  const by0=k=>I.comps.find(c=>c.k===k);
+  const filmSet=['script','frame-den','frame-F','frame-T','frame-P','clip-1','clip-2','clip-3','clip-4','film','picture'].map(by0).filter(Boolean);
+  const restOwn=I.comps.filter(c=>!filmSet.includes(c));
+  return [...filmSet,...restOwn.filter(c=>c.g.startsWith('A.')),...restOwn.filter(c=>!c.g.startsWith('A.')),...L.comps,...BOOK.comps,...INDEX.series];
+}
+function cellVal(c){
+  if(gap(c))return '';
+  if(c.k==='script')return c.v&&c.v.shots?`${c.v.shots.length} cảnh: ${c.v.shots.map(x=>esc(x.line)).join(' / ')}`:'';
+  return has(c.v)?inner(c):`<span class="miss">${esc(c.note||TIP[c.st])}</span>`;
+}
+function tableView(orderAll,show,only){
+  const rows=orderAll.filter(c=>show.has(c.scope)&&(!only||c.st==='todo'||c.st==='wip'||c.st==='unk'));
+  return `<table class="big"><thead><tr><th>Số</th><th>Thành phần</th><th>Phạm vi</th><th>Trạng thái</th><th>Nội dung</th></tr></thead><tbody>${rows.map(c=>`<tr class="${gap(c)?'g':''}"><td class="n">${no(c)}</td><td>${esc(c.t)}</td><td><span class="badge s-${c.scope}">${SC[c.scope]}</span></td><td>${mark(c)} ${esc(TIP[c.st])}${c.note&&c.st!=='ok'?`<div class="miss">${esc(c.note)}</div>`:''}</td><td class="v">${cellVal(c)}</td></tr>`).join('')}</tbody></table>`;
+}
+function matrixView(){
+  const L0=BOOK.lessons[0],I0=L0.idioms[0];
+  const cols=orderOf(I0,L0).slice(0,I0.comps.length);
+  const ST={ok:'✓',wip:'',todo:'',na:'—',unk:'?'};
+  let t=`<div class="shared" style="margin-bottom:.3rem">Mỗi cột là một thành phần riêng của thành ngữ, đánh số 1–${cols.length} (số 1–${cols.length} giống nhau ở mọi thành ngữ). ✓ đã có · ô đỏ = chưa có · ô vàng = đang làm · — không áp dụng · ? chưa xác minh. Bấm tên thành ngữ để xem dạng card.</div>`;
+  t+=`<div style="overflow:auto"><table class="big mx"><thead><tr><th class="nm">Thành ngữ</th>${cols.map((c,k)=>`<th title="${esc(c.t)}">${k+1}</th>`).join('')}<th title="Số ô chưa có">Thiếu</th></tr></thead><tbody>`;
+  for(const l of BOOK.lessons){
+    t+=`<tr><td class="nm" colspan="${cols.length+2}" style="background:#eef1f6;font-weight:700">${esc(l.title)}</td></tr>`;
+    for(const I of l.idioms){
+      let miss=0;
+      const cells=cols.map(col=>{const c=I.comps.find(x=>x.k===col.k);if(!c)return `<td class="k na">·</td>`;if(gap(c))miss++;return `<td class="k ${gap(c)?'todo':c.st}" title="${esc(c.t+': '+TIP[c.st]+(c.note?' — '+c.note:''))}">${gap(c)?'':ST[c.st]}</td>`}).join('');
+      t+=`<tr><td class="nm"><a data-go="${l.n}|${I.i}" data-card="1">${esc(I.name)}</a></td>${cells}<td class="k ${miss?'todo':'ok'}">${miss}</td></tr>`;
+    }
+  }
+  return t+'</tbody></table></div>'+`<div class="shared" style="margin-top:.4rem">${cols.map((c,k)=>`<b>${k+1}</b> ${esc(c.t)}`).join(' · ')}</div>`;
 }
 function render(){
   const [n,i]=($('#idiom').value||'').split('|').map(Number);
@@ -152,6 +204,8 @@ function render(){
   const show=new Set([...document.querySelectorAll('#filters [data-s]')].filter(x=>x.checked).map(x=>x.dataset.s));
   const only=$('#onlyMissing').checked;
   const keep=c=>!only||c.st==='todo'||c.st==='wip'||c.st==='unk';
+  const orderAll=orderOf(I,L);
+  NUM=new Map();orderAll.forEach((c,k)=>NUM.set(c,k+1));
   const sum={ok:0,wip:0,todo:0,na:0,unk:0};[...I.comps,...L.comps,...BOOK.comps,...INDEX.series].forEach(c=>sum[c.st]++);
   const rows=(list)=>list.filter(keep).map(row).join('');
   const own=I.comps.filter(c=>!/^(frame-|clip-|script|picture|film)/.test(c.k));
@@ -162,6 +216,13 @@ function render(){
   const others=L.idioms.filter(x=>x.i!==i).map(x=>`<a data-go="${L.n}|${x.i}">${esc(x.name)}</a>`).join(', ');
   let h='';
   h+=`<div class="head"><h2>${esc(I.name)}</h2><span class="sub">Book ${BOOK.book} · ${esc(L.title)} · ${I.i}/${nIdioms} · mã phim ${esc(I.code)}</span><div class="pills"><span class="pill st-ok">✓ ${sum.ok}</span><span class="pill st-wip">⏳ ${sum.wip}</span><span class="pill st-todo">✗ ${sum.todo}</span><span class="pill st-unk">? ${sum.unk}</span><span class="pill st-na">— ${sum.na}</span></div></div><div class="grid">`;
+  const view=$('#view').value;
+  if(view!=='card'){
+    h=h.replace(/<div class="grid">$/,'')+(view==='table'?tableView(orderAll,show,only):matrixView());
+    $('#main').innerHTML=h;
+    history.replaceState(null,'',`#b=${BOOK.book}&i=${n}|${i}&v=${view}`);
+    return;
+  }
   if(show.has('idiom')){
     h+=filmCard(I);
     h+=card('idiom','Chữ trên trang thành ngữ','idiom','',textRows);
@@ -180,14 +241,15 @@ async function pick(b,keep){
   render();
 }
 $('#book').onchange=()=>{$('#q').value='';pick(+$('#book').value)};
-$('#idiom').onchange=render;$('#q').oninput=()=>{fillIdioms();render()};$('#filters').onchange=render;
-$('#main').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){$('#idiom').value=a.dataset.go;render();scrollTo(0,0)}});
+$('#idiom').onchange=render;$('#view').onchange=render;$('#q').oninput=()=>{fillIdioms();render()};$('#filters').onchange=render;
+$('#main').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){$('#idiom').value=a.dataset.go;if(a.dataset.card)$('#view').value='card';render();scrollTo(0,0)}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||!(e.key==='ArrowRight'||e.key==='ArrowLeft'))return;const s=$('#idiom'),k=s.selectedIndex+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<s.options.length){s.selectedIndex=k;render()}});
 (async()=>{
   try{INDEX=await getJSON('d/index.json')}catch(e){$('#main').innerHTML='<p class="empty">Không tải được dữ liệu: '+esc(e.message)+'</p>';return}
-  $('#foot').textContent='Cập nhật '+INDEX.updated+'. ✓ có · ⏳ đang làm · ✗ chưa có · ? chưa xác minh · — không áp dụng. Phím ← → chuyển thành ngữ. Chỉ người dạy khoá xem được.';
+  $('#foot').textContent='Cập nhật '+INDEX.updated+'. ✓ có · ⏳ đang làm · ✗ chưa có · ? chưa xác minh · — không áp dụng. Số trong ô đen là số thứ tự thành phần. Phím ← → chuyển thành ngữ. Chỉ người dạy khoá xem được.';
   fillBooks();
   const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('v'))$('#view').value=h.get('v');
   await pick(+(h.get('b')||1),h.get('i')||'');
 })();
 </script>
