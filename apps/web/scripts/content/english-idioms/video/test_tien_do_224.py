@@ -58,6 +58,17 @@ class MergeTest(unittest.TestCase):
         self.assertIsNone(t.latest([]))
 
 
+class ContainerRowTest(unittest.TestCase):
+    def test_running_container_shows_its_last_line_and_time(self):
+        row = t.container_row("idiom-video-en", "việc", "video/fetch.py", True, "2026-12-09T17:11:25.228311530Z đã gắn video cho bài 604\n")
+        self.assertEqual(row, {"name": "idiom-video-en", "host": "224", "job": "việc", "file": "video/fetch.py", "state": "on",
+                               "at": "2026-12-09T17:11:25Z", "last": "đã gắn video cho bài 604"})
+
+    def test_finished_job_says_done_and_stopped_one_says_off(self):
+        self.assertEqual(t.container_row("a", "b", "c", True, "2026-12-07T10:25:07.4Z XONG đủ 996 ảnh")["state"], "done")
+        self.assertEqual(t.container_row("a", "b", "c", False, "")["state"], "off")
+
+
 if __name__ == "__main__":
     unittest.main()
 

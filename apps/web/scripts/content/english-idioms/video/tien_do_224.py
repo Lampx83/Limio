@@ -135,6 +135,41 @@ def book_parts(lat, covers, queue, lessons_with_films=()):
     return items, notes
 
 
+# Container Idioms trên 224, cho bảng «Worker đang chạy» (232 gửi phần của nó trong bảng; thầy 10/12/2026)
+CONTAINERS = (("idiom-video-en", "Nhận video từ 232, thay vào bài", "video/fetch.py"),
+              ("idiom-report", "Gửi thư tiến độ 3 giờ một lần", "server/report_loop.sh"),
+              ("idiom-attach", "Gắn ảnh, âm thanh vào bài", "syllabus/attach_new.py"),
+              ("idiom-gen", "Sinh ảnh cho bài web", "media/gen_media.py"))
+
+
+def container_row(name, job, file, running, log):
+    """log: dòng cuối của `docker logs --timestamps`. Dòng mở đầu bằng XONG nghĩa là việc đã hoàn tất."""
+    stamp, _, line = log.strip().partition(" ")
+    state = "done" if line.startswith("XONG") else "on" if running else "off"
+    row = {"name": name, "host": "224", "job": job, "file": file, "state": state}
+    if line:
+        row["at"] = stamp[:19] + "Z"
+        row["last"] = line if len(line) <= 80 else line[:79] + "…"
+    return row
+
+
+def docker(*args):
+    try:
+        r = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return (r.stdout + r.stderr) if r.returncode == 0 else ""
+
+
+def container_workers():
+    rows = []
+    for name, job, file in CONTAINERS:
+        running = docker("inspect", name, "--format", "{{.State.Running}}").strip() == "true"
+        lines = docker("logs", "--timestamps", "--tail", "1", name).strip().splitlines()
+        rows.append(container_row(name, job, file, running, lines[-1] if lines else ""))
+    return rows
+
+
 def read(path):
     try:
         with open(path, encoding="utf-8") as f: return json.load(f)
@@ -158,6 +193,8 @@ def main(argv):
     items, notes = book_parts(lat, os.path.expanduser("~/idiom-covers"), queue, book.get("lessons") or [])
     project["progress"] = items + list(project.get("progress") or [])
     project.setdefault("notes", []).extend(notes)
+    if project.get("workers"):
+        project["workers"] = project["workers"] + container_workers()
     text = json.dumps(project, ensure_ascii=False)
     if "--dry-run" in argv:
         print(text[:2000]); return 0

@@ -21,6 +21,8 @@ export type Group = {
 };
 /** Một công đoạn đếm số (luồng không có bảng từng ô, ví dụ Vietnamese Idioms). */
 export type ProgressItem = { label: string; done: number; total: number; note?: string };
+/** Một tiến trình đang sinh học liệu trên máy chủ. `busy` = vừa ghi nhật ký, `idle` = bật mà đang rảnh, `done` = đã làm xong việc. */
+export type Worker = { name: string; host: string; job: string; file: string; state: "busy" | "idle" | "on" | "done" | "off"; at?: string; last?: string };
 export type Project = {
   id: string;
   title: string;
@@ -32,6 +34,7 @@ export type Project = {
   forecast?: { text: string; assumptions?: string[] };
   groups?: Group[];
   progress?: ProgressItem[];
+  workers?: Worker[];
   /** Báo cáo việc sinh học liệu, mới nhất trước. */
   reports?: { at: string; title: string; body?: string }[];
   notes?: string[];
