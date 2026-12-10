@@ -27,6 +27,19 @@ class Line(unittest.TestCase):
         self.assertEqual(w.last_line(""), "")
 
 
+class Doing(unittest.TestCase):
+    def test_dang_ve_chan_dung_thi_biet_book_nao(self):
+        log = "xong nv_claire_b16 36s (hàng Vidgen, FIT1)\ngửi hàng Vidgen (FIT1) nv_june_b16 d5171c4f\n"
+        self.assertEqual(w.doing_of(log), (["portraits"], 16))
+
+    def test_anh_canh_va_clip(self):
+        self.assertEqual(w.doing_of("gửi hàng Vidgen (FIT1) bai603c-T abbb\nsoát bai605b-c2 đạt"), (["frames"], None))
+        self.assertEqual(w.doing_of("xong bai605f-c3 965s"), (["clips"], None))
+
+    def test_nhat_ky_khong_co_lenh_nao(self):
+        self.assertEqual(w.doing_of("soát bai605f-c3 đạt"), ([], None))
+
+
 class Rows(unittest.TestCase):
     def test_chay_het_viec_roi_thoat_la_xong_viec(self):
         home = tempfile.mkdtemp()

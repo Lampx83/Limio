@@ -111,7 +111,7 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}header .filters{margin-left:0}}
 /* Bảng mô hình và bảng xem nhanh khi rê chuột vào một bước */
-.mtbl{margin:.4rem 0 .8rem;overflow-x:auto}.mtbl table td,.mtbl table th{padding:.28rem .6rem;text-align:left;vertical-align:top}.mtbl .when{white-space:nowrap}
+.mtbl{margin:.4rem 0 .8rem;overflow-x:auto}.mtbl table.big thead th{position:static}.mtbl table td,.mtbl table th{padding:.28rem .6rem;text-align:left;vertical-align:top}.mtbl .when{white-space:nowrap}
 .flow [data-peek]{cursor:pointer}.flow [data-peek]:hover{box-shadow:0 0 0 3px #93c5fd}
 .step .see{margin-left:auto;font-size:.72rem;font-weight:600;color:#1d4ed8;border:1px solid #93c5fd;border-radius:1rem;padding:.05rem .55rem;white-space:nowrap;align-self:center}
 #peek{position:fixed;z-index:60;bottom:.5rem;width:min(48rem,48vw);background:#fff;border:1px solid #64748b;border-radius:.6rem;box-shadow:0 12px 40px rgba(15,23,42,.3);display:flex;flex-direction:column;font-size:.84rem;line-height:1.4}
@@ -132,6 +132,15 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 #peek .pg figure{margin:0}#peek .pg img,#peek .pg video{width:100%;border-radius:.35rem;display:block}#peek .pg figcaption{font-size:.76rem;margin-top:.2rem}#peek .pg audio{width:100%;height:2rem}
 #peek video.one{width:min(100%,24rem);display:block;margin-top:.25rem;border-radius:.3rem;background:#000}
 @media(max-width:700px){#peek{left:.25rem!important;right:.25rem!important;width:auto;top:25%!important}}
+/* Bước nào đang có máy làm */
+.livebox{background:#fff;border:2px solid #16a34a;border-radius:.6rem;padding:.55rem .85rem;margin:.5rem 0;font-size:.9rem}
+.livebox.old,.livebox.err{border-color:#d97706}.livebox ul{margin:.25rem 0 0;padding-left:1.2rem}.livebox .sub{color:var(--mute);font-size:.8rem;margin-top:.25rem}
+.now{display:inline-block;border-radius:1rem;padding:.02rem .55rem;font-style:normal;font-weight:700;font-size:.76rem;white-space:nowrap}
+.step .nowline{margin:.1rem 0 .35rem;font-size:.82rem}.dia .n .now{display:block;width:fit-content;margin-top:.15rem;font-size:.68rem}
+.now-run{background:#16a34a;color:#fff}.now-run::before{content:"● ";animation:blink 1.2s infinite}
+.now-wait{background:#fef3c7;color:#92400e}.now-auto{background:#dbeafe;color:#1e40af}.now-done{background:#dcfce7;color:#166534}.now-stop{background:#e2e8f0;color:#475569}
+@keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.now-run::before{animation:none}}
+.flow .step.is-run{border:2px solid #16a34a}.flow .dia .n.is-run{border:2px solid #16a34a;background:#dcfce7}
 </style>
 </head>
 <body>
@@ -306,7 +315,7 @@ document.addEventListener('mouseover',e=>{const td=e.target.closest('td.k[data-r
 const KEY='xem.state.v1';
 function saveState(){try{localStorage.setItem(KEY,JSON.stringify({b:BOOK&&BOOK.book,i:$('#idiom').value,v:$('#view').value,only:$('#onlyMissing').checked,q:$('#q').value,f:[...document.querySelectorAll('#filters [data-s]')].filter(x=>x.checked).map(x=>x.dataset.s)}))}catch(e){}}
 function loadState(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return {}}}
-function render(){renderNow();saveState()}
+function render(){renderNow();saveState();if($('#view').value==='flow'){paintLive();if(!LIVE)loadLive()}}
 
 const MODEL_RX=/(Qwen-Image(?:-Edit)?(?:-\d{4})?|Qwen(?: 3\.5 35B)?|LTX(?:-2\.5 22B)?|Whisper|ACE-Step|CosyVoice2|Kokoro)/g;
 const markModels=h=>h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(MODEL_RX,'<span class="mdl">$1</span>')+'<');
@@ -386,12 +395,85 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PK)closePeek()});
 $('#view').addEventListener('change',closePeek);
 
+// Bước nào đang có máy làm (thầy 10/12/2026: «không biết bước nào đang làm, kịch bản có đang viết không, hình nhân vật có đang làm không»).
+// Server dựng phim báo lên web mỗi 10 phút; trang hỏi lại mỗi phút.
+let LIVE=null,LIVEERR=false;
+const STEPS={idioms:'1 · Sinh thành ngữ',script:'2 · Kịch bản',portraits:'3 · Chân dung nhân vật',frames:'4 · Ảnh 4 cảnh',clips:'5 · Clip',assemble:'6 · Ráp phim',publish:'7 · Lên bài web',web:'Soạn bài',song:'Bài hát',pictures:'Tranh mực, tiếng đọc',ipa:'Phiên âm, mẹo',ar:'AR',live:'Chân dung cử động',flipbook:'8 · Sách lật'};
+/** Trạng thái một bước: [loại, nhãn, giải thích]. W = danh sách máy, F = số đã làm của bước. */
+function stepNow(k,W,F){
+  const w=n=>W.find(x=>x.name===n)||{state:'off'};
+  const x=F[k]||{},left=x.total&&x.done!=null?Math.max(0,x.total-x.done):null;
+  const full=left===0;
+  if(k==='script'){
+    const g=w('idiom-books-gen');
+    if(g.state==='busy')return ['run','Đang viết',''];
+    if(full)return ['done','Đã viết xong',''];
+    return ['stop','Không viết nữa',left!=null?`máy đã chạy hết lượt, còn ${left} kịch bản chưa đạt`:''];
+  }
+  if(k==='portraits'||k==='frames'){
+    const f=w('idiom-books-film'),d=f.doing||[],what=k==='portraits'?'chân dung':'ảnh cảnh';
+    if(full)return ['done','Đã vẽ xong',''];
+    if(f.state==='busy'&&d.includes(k))return ['run','Đang vẽ',k==='portraits'&&f.book?`đang ở Book ${f.book}`:''];
+    if(f.state==='busy')return ['wait','Đang chờ',k==='frames'?'máy đang vẽ chân dung trước, rồi mới tới ảnh cảnh':'máy đang vẽ ảnh cảnh'];
+    if(f.state==='idle')return ['wait','Đang chờ',`máy bật nhưng hơn 20 phút chưa gửi ${what} nào`];
+    return ['stop','Máy đang tắt',''];
+  }
+  if(k==='clips'){
+    if(w('idiom-film').state==='busy')return ['run','Đang làm','clip Book 1'];
+    return ['wait','Đang chờ','hơn 20 phút không có clip Book 1 nào đang làm; Book 2–35 làm clip sau khi xong ảnh'];
+  }
+  if(k==='assemble'||k==='flipbook'){
+    const b=w(k==='assemble'?'idiom-build':'idiom-book');
+    if(b.state==='busy')return ['run',k==='assemble'?'Đang ráp':'Đang dựng','Book 1'];
+    if(b.state==='off')return ['stop','Máy đang tắt',''];
+    return ['auto','Tự chạy khi có bài mới','Book 1'];
+  }
+  if(k==='publish'){
+    return w('idiom-video-en').state==='off'?['stop','Máy đang tắt','']:['auto','Tự chạy','15 phút một lần đưa phim mới vào bài'];
+  }
+  if(full)return ['done','Xong',''];
+  return ['stop','Không có máy chạy',left!=null?`còn ${left}`:''];
+}
+function paintLive(){
+  const box=document.getElementById('livebox');
+  if(!box)return;
+  document.querySelectorAll('.flow .now,.flow .nowline').forEach(e=>e.remove());
+  document.querySelectorAll('.flow .is-run').forEach(e=>e.classList.remove('is-run'));
+  if(!LIVE){box.className='livebox'+(LIVEERR?' err':'');box.innerHTML=LIVEERR?'Chưa lấy được trạng thái máy (cần đăng nhập tài khoản quản trị).':'Đang hỏi xem máy đang làm gì…';return}
+  const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
+  const S={};Object.keys(STEPS).forEach(k=>S[k]=stepNow(k,LIVE.workers||[],F));
+  document.querySelectorAll('.flow [data-peek]').forEach(el=>{
+    const s=S[el.dataset.peek];if(!s)return;
+    const [cls,label,why]=s;
+    if(cls==='run')el.classList.add('is-run');
+    if(el.classList.contains('step'))el.querySelector('h3').insertAdjacentHTML('afterend',`<div class="nowline"><span class="now now-${cls}">${esc(label)}</span> ${esc(why)}</div>`);
+    else el.insertAdjacentHTML('beforeend',`<em class="now now-${cls}">${esc(label)}</em>`);
+  });
+  const at=new Date(LIVE.updatedAt),mins=Math.round((Date.now()-at)/60000),old=!(mins<30);
+  const hm=isNaN(at)?'?':at.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
+  const running=Object.keys(S).filter(k=>S[k][0]==='run');
+  const line=k=>`${STEPS[k]}: <b>${esc(S[k][1].toLowerCase())}</b>${S[k][2]?' ('+esc(S[k][2])+')':''}`;
+  const asked=['script','portraits','frames','clips'].filter(k=>!running.includes(k));
+  box.className='livebox'+(old?' old':'');
+  box.innerHTML=(running.length?`<b>Máy đang làm:</b><ul>${running.map(k=>`<li><span class="now now-run">${esc(STEPS[k])}</span> ${esc(S[k][2])}</li>`).join('')}</ul>`:'<b>Lúc này không có bước nào đang chạy.</b>')
+    +(asked.length?`<div class="sub">${asked.map(line).join('<br>')}</div>`:'')
+    +`<div class="sub">Máy báo lúc ${hm}${old?' — đã hơn 30 phút chưa báo lại, trạng thái có thể sai':''}.</div>`;
+}
+async function loadLive(){
+  if($('#view').value!=='flow'||document.hidden)return;
+  try{LIVE=await getJSON('/api/admin/content-progress?id=english-idioms');LIVEERR=false}
+  catch(e){LIVEERR=true}
+  paintLive();
+}
+setInterval(loadLive,60000);
+$('#view').addEventListener('change',loadLive);
+
 function modelTable(){
   const m=INDEX.models||[];
   const at=new Date(String(INDEX.updated).replace(' UTC','Z').replace(' ','T'));
   const when=isNaN(at)?esc(INDEX.updated):at.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
   const table=m.length?`<div class="mtbl"><table class="big"><thead><tr><th>Mô hình AI</th><th>Bản đang dùng</th><th>Làm việc gì</th><th>Cập nhật trên máy 232</th></tr></thead><tbody>${m.map(x=>`<tr><td class="when"><span class="mdl">${esc(x.name)}</span></td><td>${esc(x.detail)}</td><td>${esc(x.use)}</td><td class="when">${x.day?esc(x.day):'<span class="unk">chưa xác minh</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
-  return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Rê chuột</b> vào một bước để xem nội dung của bước đó theo từng Book; bấm vào bước để giữ bảng mở.</p>${table}`;
+  return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Rê chuột</b> vào một bước để xem nội dung của bước đó theo từng Book; bấm vào bước để giữ bảng mở.</p><div id="livebox" class="livebox"></div>${table}`;
 }
 
 function flowView(){
