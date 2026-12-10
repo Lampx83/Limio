@@ -79,5 +79,7 @@ def portrait_prompt(outfit, pet=False):
     if pet:
         return (f"Keep exactly the same animal, the same face, fur or feathers, markings, body shape and art style. Change only the collar or accessory to: {outfit}. "
                 "The same plain soft warm studio backdrop, the animal shown whole, facing the camera.")
-    return (f"Keep exactly the same character: the same face, skin, hair, beard and glasses, the same body shape, pose and art style. Change only the clothes and accessories to: {outfit}. "
+    # Chỉ tả điều muốn thấy. Câu cũ «giữ nguyên râu và kính» áp cho mọi người, nên máy vẽ thêm râu, kính cho cả trẻ con và phụ nữ (thầy 10/12/2026)
+    return (f"Keep exactly the same character as in the picture: the same face and head, the same hair, skin and age, the same body shape, pose and art style. "
+            f"Change only the clothes to: {outfit}. "
             "The same plain soft warm studio backdrop, the character shown from head to knees, facing the camera.")

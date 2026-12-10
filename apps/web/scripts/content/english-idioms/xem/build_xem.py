@@ -332,26 +332,30 @@ def live_faces():
     return {os.path.basename(p)[4:].rsplit("-", 1)[0] for o in OUTS for p in glob.glob(os.path.join(o, "clips", "fam-*.mp4"))}
 
 
-# Mô hình đang dùng: (tên, bản cụ thể, làm việc gì, tệp trên máy 232). Ngày lấy từ tệp thật trên máy, không gõ tay (thầy 10/12/2026).
+# Mô hình đang dùng: (tên, ngày phát hành, bản cụ thể, làm việc gì, tệp trên máy 232) (thầy 10/12/2026).
+# Ngày cập nhật trên máy lấy từ tệp thật. Ngày phát hành gõ tay theo trang gốc, tra ngày 10/12/2026; thay mô hình thì sửa cả ngày này:
+#   Qwen: README QwenLM/Qwen3.5 và QwenLM/Qwen-Image · LTX-2.5: docs.ltx.io/api-changelog/2026/8/11 · CosyVoice2: README FunAudioLLM/CosyVoice
+#   (chỉ ghi tháng) · Whisper: CHANGELOG openai/whisper (v20231106) · ACE-Step 1.5: arXiv 2602.00744 nộp 31/01/2026, nguồn khác ghi 28/01 nên
+#   chỉ ghi tháng · Kokoro: model card hexgrad/Kokoro-82M.
 _M = "/data/data/models"
 MODELS = [
-    ("Qwen 3.5 35B", "Qwen3.5-35B-A3B, nén GPTQ Int4", "Viết kịch bản, bài học, mẹo nhớ; soát ảnh", f"{_M}/Qwen3.5-35B-A3B-GPTQ-Int4"),
-    ("Qwen-Image-2512", "qwen_image_2512_fp8_e4m3fn", "Vẽ chân dung nhân vật và tranh mực", f"{_M}/genai/models/image/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors"),
-    ("Qwen-Image-Edit-2511", "qwen_image_edit_2511_fp8mixed", "Vẽ ảnh 4 cảnh theo chân dung, giữ mặt và trang phục", f"{_M}/genai/models/image/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors"),
-    ("LTX-2.5 22B", "ltx-2.5-22b-distilled, nén int8", "Làm clip phim có lời thoại và chân dung cử động", f"{_M}/genai/models/video/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"),
-    ("CosyVoice2", "CosyVoice2-0.5B", "Đổi giọng trong clip về một giọng cố định cho mỗi nhân vật", f"{_M}/cosyvoice/pretrained_models/CosyVoice2-0.5B"),
-    ("Whisper", "faster-whisper large-v3", "Nghe lại lời thoại, canh phụ đề", "~/vidgen-render/voiceclone/hf/whisper/models--Systran--faster-whisper-large-v3"),
-    ("ACE-Step", "ACE-Step 1.5 (acestep-v15-turbo)", "Làm nhạc bài hát", "~/vidgen-render/music/ACE-Step-1.5/checkpoints/acestep-v15-turbo"),
-    ("Kokoro", "Kokoro v1.0, giọng af_heart", "Đọc thành ngữ và câu ví dụ", f"{_M}/tts-router/hf/kokoro/kokoro-v1_0.pth"),
+    ("Qwen 3.5 35B", "24/02/2026", "Qwen3.5-35B-A3B, nén GPTQ Int4", "Viết kịch bản, bài học, mẹo nhớ; soát ảnh", f"{_M}/Qwen3.5-35B-A3B-GPTQ-Int4"),
+    ("Qwen-Image-2512", "31/12/2025", "qwen_image_2512_fp8_e4m3fn", "Vẽ chân dung nhân vật và tranh mực", f"{_M}/genai/models/image/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors"),
+    ("Qwen-Image-Edit-2511", "23/12/2025", "qwen_image_edit_2511_fp8mixed", "Vẽ ảnh 4 cảnh theo chân dung, giữ mặt và trang phục", f"{_M}/genai/models/image/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors"),
+    ("LTX-2.5 22B", "11/08/2026", "ltx-2.5-22b-distilled, nén int8", "Làm clip phim có lời thoại và chân dung cử động", f"{_M}/genai/models/video/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"),
+    ("CosyVoice2", "12/2024", "CosyVoice2-0.5B", "Đổi giọng trong clip về một giọng cố định cho mỗi nhân vật", f"{_M}/cosyvoice/pretrained_models/CosyVoice2-0.5B"),
+    ("Whisper", "06/11/2023", "faster-whisper large-v3", "Nghe lại lời thoại, canh phụ đề", "~/vidgen-render/voiceclone/hf/whisper/models--Systran--faster-whisper-large-v3"),
+    ("ACE-Step", "01/2026", "ACE-Step 1.5 (acestep-v15-turbo)", "Làm nhạc bài hát", "~/vidgen-render/music/ACE-Step-1.5/checkpoints/acestep-v15-turbo"),
+    ("Kokoro", "27/01/2025", "Kokoro v1.0, giọng af_heart", "Đọc thành ngữ và câu ví dụ", f"{_M}/tts-router/hf/kokoro/kokoro-v1_0.pth"),
 ]
 
 
 def model_list():
     out = []
-    for name, detail, use, path in MODELS:
+    for name, released, detail, use, path in MODELS:
         p = os.path.expanduser(path)
         day = time.strftime("%d/%m/%Y", time.localtime(os.path.getmtime(p))) if os.path.exists(p) else None
-        out.append(dict(name=name, detail=detail, use=use, day=day))
+        out.append(dict(name=name, released=released, detail=detail, use=use, day=day))
     return out
 
 
