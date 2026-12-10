@@ -11,6 +11,7 @@ export type IdiomCard = {
   ipa: string;
   meaning: string;
   examples: string[];
+  /** Rỗng khi tranh của cụm còn đang vẽ. */
   picture: string;
   audio: string | null;
   film: { src: string; poster: string | null; captions: string | null } | null;
@@ -61,8 +62,8 @@ export function parseIdiomSection(html: string, anchor: string): IdiomCard | nul
   const video = tag(section, "video");
   const filmSrc = attr(video, "src");
   const poster = attr(video, "poster");
-  const picture = attr(video, "data-picture") ?? attr(tag(section, "img"), "src") ?? poster;
-  if (!name || !meaning || !picture) return null;
+  const picture = attr(video, "data-picture") ?? attr(tag(section, "img"), "src") ?? poster ?? "";
+  if (!name || !meaning) return null;
 
   return {
     name,
