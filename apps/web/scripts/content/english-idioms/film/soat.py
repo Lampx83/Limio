@@ -25,6 +25,7 @@ from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
+MAX_SECONDS = 10                                         # vidgen-genai chỉ nhận clip 1–10 giây
 # Thầy 10/12/2026: không bao giờ bỏ cuộc, lỗi thì chạy lại cho đến khi xong; chỉ dừng khi cần admin quyết.
 RETRY_AFTER, LONGEST_WAIT = 1800, 6 * 3600              # lỗi máy sinh: chờ 30 phút, vòng sau chờ lâu hơn, nhiều nhất 6 giờ
 AGAIN_AFTER = 6 * 3600                                  # hỏng hình quá số lượt: nghỉ 6 giờ rồi làm lại từ đầu
@@ -200,7 +201,7 @@ def _redraw(state, seeds, key, have, include_self=False):
 
 def clip_seconds(base, entry):
     """Độ dài clip khi sinh: thêm EXTRA_SECONDS nếu clip này đã hết lượt đổi hạt giống (entry là kết quả soát của nó)."""
-    return base + EXTRA_SECONDS if (entry or {}).get("tier") else base
+    return min(base + EXTRA_SECONDS, MAX_SECONDS) if (entry or {}).get("tier") else base
 
 
 def retry_errors(st, now):

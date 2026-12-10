@@ -38,7 +38,7 @@ NEW = {
         sc(("ben", "rosie"), None, f"in the cozy living room, {R} sits at an old upright piano, seen from the side, sleeves pushed up above her elbows and both small hands resting clearly on the white keys, and plays a wobbly tune while {B} stands beside her; exactly two people",
            "the little girl plays one wrong note and winces", "ben", "Play it again and again. You'll get better.", "she nods and starts the tune again"),
         sc((), "F", f"the same living room with the same two people and nobody else: the little girl, sleeves pushed up above her elbows, plays a smooth happy tune with both small hands clearly on the white keys and {B} claps; exactly two people",
-           "the little girl plays the tune smoothly and smiles", "ben", "Beautiful, Rosie! Practice makes perfect.", "she plays the last note and takes a bow"),
+           "the little girl plays the tune smoothly and smiles", "ben", "Beautiful, Rosie! Practice makes perfect.", "she plays the last note, rests both hands on the white keys and smiles happily"),
         sc(("ben", "rosie"), None, f"in the sunny garden, {B} tries to juggle three oranges and drops them all while {R} watches with a grin; exactly two people",
            "the man tosses the oranges and they bounce away", "rosie", "Try again, Daddy. Practice makes perfect!", "the man picks up the oranges and tries once more")],
         [2, 2, 2]),

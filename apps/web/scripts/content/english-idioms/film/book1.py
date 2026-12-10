@@ -25,7 +25,7 @@ def films(approved):
         # ——— Lesson 1 · Working Hard and Taking It Easy
         "bai601a": F("practice makes perfect", "practice makes perfect", "doing something again and again makes you good at it", "Try, try again", "Practice that makes things",
             s(["ben", "rosie"], None, "in the family kitchen, a few lopsided flat pancakes lie on the floor; the little girl holds a frying pan with both hands and one perfectly round golden pancake lies flat inside the pan, and the broad ginger-bearded man claps; nothing hangs in the air; exactly two people",
-              "the little girl shakes the pan gently and the pancake slides to the middle of the pan", BEN, "Rosie, practice makes perfect, even with pancakes all over the floor!", "the little girl lifts the pan proudly and both of them cheer"),
+              "the little girl shakes the pan gently and the pancake slides to the middle of the pan", BEN, "Rosie, practice makes perfect, even with pancakes all over the floor!", "the little girl keeps the pan low and level, both hands staying on its handle, and beams proudly while the man claps"),
             s(["dani", "tilly"], None, "on a sunny soccer ball pitch, the athletic woman in the turquoise track jacket places a soccer ball on the grass and the girl with the high white-blonde ponytail gets ready to kick it towards a small goal; exactly two people",
               "the girl takes a few steps back and looks at the ball", DANI, "Do it again and again, and you will get really good.", "the girl nods and runs up to the ball"),
             s([], "F", "the same soccer ball pitch with the same two people and nobody else: the ball is inside the goal net, the girl jumps with both arms raised and the woman in the track jacket gives a thumbs up; exactly two people",
@@ -131,7 +131,7 @@ def films(approved):
             s(["ivy", "dalton"], None, "on a small school stage with red curtains, the girl with two auburn braids speaks confidently with her eyes closed and both hands behind her back, the tall teacher with the graying beard holds a plain sheet of paper; exactly two people",
               "the girl closes her eyes and takes a steady breath", IVY, "I can say the whole poem now without looking at anything.", "the teacher lowers the sheet of paper, amazed"),
             s([], "F", "the same school stage with the same two people and nobody else: the teacher claps happily and the girl takes a deep bow; exactly two people",
-              "the girl finishes and opens her eyes", DALTON, "Wonderful, Ivy! Did you learn all of it by heart?", "the girl nods proudly and takes a bow"),
+              "the girl finishes and opens her eyes", DALTON, "Wonderful, Ivy! Did you learn all of it by heart?", "the girl nods proudly and bends forward to thank the audience"),
             s(["pennington", "pepper"], None, "in a flowery sitting room, the gray parrot with a bright red tail on a wooden stand chatters proudly, the tall thin older woman with towering purple hair covers her mouth in horror; exactly one woman and one parrot",
               "the parrot puffs up its feathers and starts to chatter", PENNINGTON, "Oh no! My parrot has learned all my secrets by heart!", "the parrot bobs its head and she hides her face"),
         ),

@@ -144,7 +144,7 @@ _BEATS21 = [
     ("the grandfather and the girl sit happily in the warm tent, the tiny grey cloud drifts over and stops above the girl's head, a raindrop lands on her nose and she gives a big sneeze",
      "the grandfather chuckles and pulls the blanket around her, they snuggle together and smile while the tiny cloud floats above them"),
 ]
-for _c, (_b, _a) in zip(FILMS[21], _BEATS21): _c.update(before=_b, after=_a, sec=8)
+for _c, (_b, _a) in zip(FILMS[21], _BEATS21): _c.update(before=_b, after=_a, sec=10)
 FILMS[24] = [
     den("the young baker woman sings and twirls in the sunny meadow while the little cloud pours only on her, the ducklings shake water off their fluffy feathers", CLARA, "Such a lovely day! Except right here.", "Trời đẹp quá! Trừ đúng chỗ này."),
     C("F", "den", _o24["img_bong"], "the young woman sighs softly and sneezes, the ducklings tilt their heads and the hedgehog twitches its nose with concern", CLARA, "I'm under the weather, my little friends.", "Các bạn nhỏ ơi, mình thấy trong người không khoẻ."),

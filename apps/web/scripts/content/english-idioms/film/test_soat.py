@@ -358,6 +358,10 @@ class LongerClipTest(unittest.TestCase):
         self.assertEqual(soat.clip_seconds(8, {}), 8)
         self.assertEqual(soat.clip_seconds(8, {"tries": 2}), 8)
 
+    def test_escalation_never_asks_for_more_than_the_model_can_make(self):
+        self.assertEqual(soat.clip_seconds(10, {"tier": 1}), soat.MAX_SECONDS)
+        self.assertEqual(soat.MAX_SECONDS, 10)
+
     def test_clip_that_reached_the_escalation_round_gets_two_more_seconds(self):
         self.assertEqual(soat.clip_seconds(8, {"tier": 1}), 8 + soat.EXTRA_SECONDS)
         self.assertEqual(soat.EXTRA_SECONDS, 2)
