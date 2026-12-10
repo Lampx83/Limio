@@ -47,3 +47,15 @@ Khoá Redis `ops:content-progress:vietnamese-idioms`. Luồng Vietnamese tự gh
 ## Trạng thái trên trang quy trình
 
 Trang quy trình (`/admin/thanh-phan-hoc-lieu`, kiểu xem «Quy trình làm khoá») ghi **Đang làm / Đang chờ / Không có máy chạy** trên từng bước. Trang tĩnh hỏi `GET /api/admin/content-progress?id=english-idioms` (chỉ quản trị) mỗi phút; API đọc đúng danh sách worker ở trên từ Redis. Cách suy ra trạng thái từng bước nằm ở hàm `stepNow` trong `apps/web/scripts/content/english-idioms/xem/xem.html`. Thợ ảnh gửi kèm `doing` (chân dung, ảnh cảnh hay clip) và số Book đang vẽ chân dung (`film/workers232.py`).
+
+## Góp ý của người rà soát
+
+Trang quy trình (`/read/english-idioms-xem`) có nút 💬 ở từng ảnh, clip, phim, chân dung, kịch bản. Góp ý lưu vào Postgres của limio.vn,
+mỗi góp ý một dòng `SiteSetting` khoá `content-note:english-idioms:<uuid>` (API `/api/admin/content-notes`, chỉ quản trị). Không xoá; xử lý xong thì
+bấm «Đánh dấu đã xử lý».
+
+Người làm đọc các góp ý chưa xử lý trên server 224:
+
+```bash
+ssh 224 "docker exec feedbackme-postgres-1 psql -U feedbackme -d feedbackme -At -c \"SELECT value FROM \\\"SiteSetting\\\" WHERE key LIKE 'content-note:english-idioms:%' AND value LIKE '%\\\"done\\\":false%'\""
+```
