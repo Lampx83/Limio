@@ -58,6 +58,23 @@ class MergeTest(unittest.TestCase):
         self.assertIsNone(t.latest([]))
 
 
+class CronRowTest(unittest.TestCase):
+    """Việc chạy bằng cron: nhật ký còn mới là đang bật, lâu không ghi là tắt."""
+
+    def test_nhat_ky_con_moi_thi_dang_bat_va_lay_dong_tom_tat(self):
+        import tempfile
+        path = os.path.join(tempfile.mkdtemp(), "tranh.log")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("09:15 thiếu tranh 26, đang vẽ 6, gắn được 0, cần người xem 0\nthiếu tranh 78, thiếu tiếng 0\nxong-lenh\n")
+        os.utime(path, (1000, 1000))
+        row = t.cron_row("idiom-tranh-tu-dong", "việc", "auto/tranh-tu-dong.sh", path, now=1600)
+        self.assertEqual((row["state"], row["host"], row["last"]), ("on", "224", "09:15 thiếu tranh 26, đang vẽ 6, gắn được 0, cần người xem 0"))
+        self.assertEqual(t.cron_row("a", "b", "c", path, now=1000 + 7200)["state"], "off")
+
+    def test_chua_co_nhat_ky_la_tat(self):
+        self.assertEqual(t.cron_row("a", "b", "c", "/khong/co", now=0)["state"], "off")
+
+
 class ContainerRowTest(unittest.TestCase):
     def test_running_container_shows_its_last_line_and_time(self):
         row = t.container_row("idiom-video-en", "việc", "video/fetch.py", True, "2026-12-09T17:11:25.228311530Z đã gắn video cho bài 604\n")

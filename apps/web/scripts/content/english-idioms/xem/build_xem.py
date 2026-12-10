@@ -428,7 +428,16 @@ def model_prompts():
         return {}
 
 
-def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=0, models=()):
+def shorts_made(path=os.path.expanduser("~/idiom-shorts/state.json")):
+    """Số thành ngữ đã dựng và gửi đủ 4 video dọc (short/auto_shorts.py ghi). Không đọc được thì None, không đoán."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return sum(1 for v in json.load(f).values() if v.get("sent"))
+    except (OSError, ValueError):
+        return None
+
+
+def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=None, models=()):
     """Mức đã làm của từng bước quy trình (xem.html, kiểu xem «Quy trình»). Mỗi mục: khoá, đã có, tổng, đơn vị, ghi chú.
     Số đếm theo thành phần mà trang này đã đo; bước nào trang chưa đo riêng thì không có số (done = None), không đoán."""
     g = lambda k: T.get(k, [0, 0, 0, 0])
@@ -439,7 +448,7 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=0, mode
     names = ", ".join(m["name"] for m in models)
     out = [
         dict(k="cards", done=cards, total=n_books * 30, unit="thẻ đã dựng file in"),
-        dict(k="shorts", done=None, total=None, unit="video dọc", note=f"{shorts} kiểu thử cho một thành ngữ, chờ chọn; chưa làm hàng loạt"),
+        dict(k="shorts", done=shorts, total=None if shorts is None else n_books * 30, unit="thành ngữ đã có 4 video dọc"),
         dict(k="models3d", done=None, total=None, unit="mô hình", note=f"{len(models)} mô hình xem 360° trên web ({names}); chưa có bản in 3D"),
         dict(k="idioms", done=g("meaning")[1], total=n_books * 30, unit="thành ngữ đã chọn và xếp bài"),
         dict(k="script", done=g("script")[0], total=g("script")[1], unit="kịch bản"),
@@ -633,7 +642,7 @@ def main():
         index["shorts"] = short_list()
         index["models3d"] = model3d_list()
         index["flow"] = flow_progress(T, sum(1 for x in index["books"] if x["onweb"]), len(index["books"]), sum(x["idioms"] for x in index["books"] if x["onweb"]),
-                                      cards=len(index["cards"]), shorts=len(index["shorts"]), models=index["models3d"])
+                                      cards=len(index["cards"]), shorts=shorts_made(), models=index["models3d"])
         index["prompts"] = model_prompts()
         json.dump(index, open(os.path.join(OUT, "d", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     page = os.path.join(HERE, "xem.html")

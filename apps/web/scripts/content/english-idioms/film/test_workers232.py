@@ -49,6 +49,14 @@ class Rows(unittest.TestCase):
         rows = w.collect(active=lambda name: False, home=home)
         self.assertEqual(next(r for r in rows if r["name"] == "idiom-books-gen")["state"], "done")
 
+    def test_may_video_doc_co_trong_danh_sach(self):
+        home = tempfile.mkdtemp()
+        os.makedirs(os.path.join(home, "idiom-shorts"))
+        with open(os.path.join(home, "idiom-shorts", "auto.log"), "w") as f:
+            f.write("09:16 đã gửi 603f none of someone's business\n")
+        row = next(r for r in w.collect(active=lambda name: True, home=home) if r["name"] == "idiom-shorts")
+        self.assertEqual((row["state"], row["file"]), ("busy", "short/auto_shorts.py"))
+
     def test_moi_dich_vu_mot_dong_co_ten_tep(self):
         rows = w.collect(now=0, active=lambda name: name != "idiom-book", home="/khong/co")
         self.assertEqual([r["name"] for r in rows], [x[0] for x in w.WORKERS])

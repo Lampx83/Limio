@@ -409,7 +409,7 @@ const PEEK={
   ar:{t:'AR (quét tranh)',keys:['ar'],body:B=>each(B,(I,a)=>{const c=cp(I,'ar');return `<div class="pk">${a} ${c.st==='ok'?'<span class="st st-ok">✓</span> có AR':none(c.note||'chưa có AR')}</div>`})},
   cards:{t:'Flashcard (Book 1)',keys:null,body:()=>{const v=INDEX.cards||[];return v.length?`<p>Bấm vào mặt trước để mở trang hiện ra khi quét mã trên thẻ.</p><div class="cardsg">${v.map(c=>`<figure class="pk"><a href="/cards/english-idioms/${esc(c.code)}" target="_blank" rel="noopener">${c.front?`<img loading="lazy" src="${esc(c.front)}" alt="Mặt trước">`:none('chưa dựng')}</a>${c.back?`<a href="${esc(c.back)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(c.back)}" alt="Mặt sau"></a>`:''}<figcaption>${noteBtn(`card:${c.code}`,`Thẻ ${c.n} · ${c.name}`,c.front)}<b>${c.n}. ${esc(c.name)}</b></figcaption></figure>`).join('')}</div>`:none('chưa dựng thẻ nào')}},
   models3d:{t:'Mô hình 3D',keys:null,body:()=>{const v=INDEX.models3d||[];return `<p>Hiện chỉ có bản xem 360° trên web và AR. Chưa có mô hình nào in 3D được.</p>`+(v.length?`<div class="pg">${v.map(m=>`<figure><a href="/3d/english-idioms/${esc(m.id)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(m.img)}" alt=""></a><figcaption>${noteBtn(`model3d:${m.id}`,`Mô hình 3D ${m.name}`,m.img)}<b>${esc(m.name)}</b><br><span class="shared">${esc(m.meaning)}</span></figcaption></figure>`).join('')}</div>`:none('chưa có mô hình'))}},
-  shorts:{t:'Video dọc (short)',keys:null,body:()=>{const v=INDEX.shorts||[];return v.length?v.map(x=>`<figure class="pk">${noteBtn(`short:${x.name}`,`Video dọc ${x.name}`,x.v)} <b>${esc(x.name)}</b><br><video class="tall" controls preload="metadata" playsinline src="${esc(x.v)}"></video></figure>`).join(''):none('chưa có video dọc')}},
+  shorts:{t:'Video dọc (short)',keys:null,body:()=>{const v=INDEX.shorts||[];const top='<p><a href="/shorts/english-idioms" target="_blank">Xem video đã đăng ở trang Shorts</a>. Dưới đây là 10 kiểu làm thử ban đầu.</p>';return v.length?top+v.map(x=>`<figure class="pk">${noteBtn(`short:${x.name}`,`Video dọc ${x.name}`,x.v)} <b>${esc(x.name)}</b><br><video class="tall" controls preload="metadata" playsinline src="${esc(x.v)}"></video></figure>`).join(''):top+none('chưa có video làm thử')}},
   live:{t:'Chân dung cử động',keys:null,body:()=>{const v=INDEX.live||[];return v.length?`<div class="pg">${v.map(x=>`<figure><video muted loop autoplay playsinline src="${esc(x.v)}"></video><figcaption>${noteBtn(`live:${x.id}`,`Chân dung cử động ${x.id}`,x.v)}<b>${esc(x.id)}</b></figcaption></figure>`).join('')}</div>`:none('chưa có clip')}},
   flipbook:{t:'Sách lật',keys:['flipbook'],body:B=>{const v=bcp(B,'flipbook').v||[];return `<p>${v.length?v.map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('<br>'):none('Book này chưa có sách lật')}</p>`}}
 };
@@ -491,6 +491,17 @@ function stepNow(k,W,F){
     const f=w('idiom-books-film');
     return f.state==='off'?['stop','Máy đang tắt',left!=null?`còn ${left}`:'']:['wait','Đang làm dần',left!=null?`còn ${left} nhân vật của Book 2–35`:''];
   }
+  if(k==='shorts'){
+    const s=w('idiom-shorts');
+    if(s.state==='busy')return ['run','Đang dựng','video dọc Book 1'];
+    if(s.state==='off')return ['stop','Máy đang tắt',''];
+    return ['auto','Tự chạy','thành ngữ nào đủ 4 clip đạt thì tự dựng 4 video dọc rồi đăng lên trang Shorts'];
+  }
+  if(k==='pictures'){
+    if(full)return ['done','Xong',''];
+    if(w('idiom-tranh-tu-dong').state==='off')return ['stop','Máy đang tắt',left!=null?`còn ${left}`:''];
+    return ['auto','Tự chạy','15 phút một lượt vẽ tranh còn thiếu; ảnh xếp hàng chung ở Vidgen nên có lúc phải chờ vài tiếng'];
+  }
   if(k==='publish'){
     return w('idiom-video-en').state==='off'?['stop','Máy đang tắt','']:['auto','Tự chạy','15 phút một lần đưa phim mới vào bài'];
   }
@@ -543,7 +554,7 @@ function modelTable(){
 const INPUTS={
  cards:['Tranh mực (bước 3)','Thành ngữ, phiên âm, nghĩa, 3 ví dụ lấy từ bài web','Chân dung Rosie đặt giữa mã QR','Khổ danh thiếp 90 × 54 mm, thêm 3 mm lề xén cho nhà in'],
  models3d:['Chân dung nhân vật (bước 3 của nhánh A) hoặc tranh của thành ngữ','Để in được còn phải có lưới 3D kín và đế đứng (chưa làm)'],
- shorts:['Clip gốc từng cảnh (bước 5), cắt ngay sau chữ cuối của câu thoại','Câu thoại và mốc từng chữ (Whisper)','Tranh mực, thẻ flashcard, tiếng đọc (cho hai kiểu không cần phim)','Chỉ dùng ffmpeg trên CPU, không cần GPU'],
+ shorts:['Clip gốc từng cảnh (bước 5), cắt ngay sau chữ cuối của câu thoại','Câu thoại và mốc từng chữ (Whisper)','Tranh màu nước cho trang cuối; nghĩa, phiên âm, 3 ví dụ lấy từ nội dung flashcard','Chỉ dùng ffmpeg trên CPU, không cần GPU'],
  idioms:['Danh mục thành ngữ của chương trình tham khảo (bài 1–50)','Từ điển Wiktionary: cụm nào cũng phải có mục thật','Các cụm Qwen đề xuất thêm','Nhãn nhóm tình huống và độ khó 1–3 do Qwen gắn (1 thông dụng, 2 vừa, 3 hiếm)','Luật xếp bài: 6 cụm một bài, dễ trước khó sau, không giữ cấu trúc bài của chương trình tham khảo','Danh sách tên bài không được dùng (<code>syllabus/banned_titles.json</code>)','Khung khoá: 35 Book × 5 bài × 6 thành ngữ'],
  script:['Thành ngữ, nghĩa, độ khó, tên bài (<code>syllabus/syllabus.json</code>)','Tên của Book (<code>syllabus/module_names.json</code>)','Bộ 28 nhân vật: tên, tuổi, vai, ngoại hình, giọng (<code>film/series_cast.py</code>)','12 nhân vật được chọn cho Book và trang phục mới của từng người','Mỗi phim được xếp sẵn: hai người đóng chính, có thêm người thứ ba hay không, và nơi diễn ra từng cảnh (<code>film/book_plan.py</code>)','Câu lệnh cho Qwen: kiểu phim, nội dung từng cảnh, luật lời thoại, luật an toàn, luật tả hình (nguyên văn ở dưới)','Luật máy kiểm lại kịch bản (<code>film/book_rules.py</code>), danh sách thành ngữ người lớn không viết'],
  portraits:['Ảnh gốc của nhân vật (để giữ đúng mặt, tóc, dáng)','Câu tả trang phục của nhân vật trong Book đó: mỗi người một màu chính riêng, ông Arthur luôn đội mũ','Câu lệnh giữ nguyên người, chỉ đổi quần áo, nền phòng chụp ấm (nguyên văn ở dưới)','Cỡ ảnh Full HD','Danh sách những thứ cấm vẽ và chất lượng cao: <b>chỉ Book 1 có</b>. Book 2–35 vẽ qua hàng Vidgen, hiện không gửi kèm'],
@@ -628,11 +639,10 @@ ${step(7,'Đưa phim vào bài web','publish','Cần: phim đã ráp.',[
  ['Việc','232 gửi qua hàng đợi Vidgen; 224 tải về, đối chiếu, thay video trong bài (khi đủ mọi phim của bài). Bản cũ được cất lại.'],
  ['Tệp','<code>video/build.py</code> → <code>video/fetch.py</code>']
 ])}
-${step(7,'Video dọc (short)','shorts','Cần: clip từng cảnh (bước 5).',[
- ['Việc','Đổi phim ngang thành video dọc 9:16. Đã làm thử 10 kiểu cho «a piece of cake»: phim ở giữa, phủ kín theo người nói, lia máy, chia đôi, ba khung truyện, toàn cảnh và cận cảnh, đố ba đáp án, chữ to từng từ, tranh mực, lật thẻ.'],
- ['Máy','Chỉ dùng CPU: cả 10 video dựng mất 3 phút trên 5 nhân.'],
- ['Còn lại','Chờ chọn kiểu rồi mới làm hàng loạt.'],
- ['Tệp','<code>short/muoi_ban.py</code>']
+${step(7,'Video dọc (short)','shorts','Cần: clip từng cảnh (bước 5) đã soát đạt.',[
+ ['Việc','Thành ngữ nào đủ 4 clip đạt thì máy tự dựng 4 video dọc 9:16 (4 kiểu đã chọn), cuối video là trang tranh màu nước, rồi đăng lên <a href="/shorts/english-idioms" target="_blank">kênh English Idioms ở trang Shorts</a>. Không cần ai bấm.'],
+ ['Máy','Chỉ dùng CPU. Máy 232 dựng, máy 224 nhận và đăng, 15 phút một lần.'],
+ ['Tệp','<code>short/auto_shorts.py</code> → <code>video/fetch_shorts.py</code>']
 ],'same')}
 </div>
 

@@ -18,6 +18,7 @@ WORKERS = (
     ("idiom-viet-lai", "Viết lại kịch bản Book 2–35 theo luật mới", "film/viet_lai.py", "idiom-film/viet-lai.log", True),
     ("idiom-build", "Ráp video Book 1", "video/build.py", "idiom-film/build.log", True),
     ("idiom-book", "Dựng sách lật Book 1", "book/auto_book.py", "idiom-book/auto.log", True),
+    ("idiom-shorts", "Dựng video dọc Book 1 rồi gửi 224 đăng", "short/auto_shorts.py", "idiom-shorts/auto.log", True),
     ("idiom-status", "Báo trạng thái phim và 3D", "film/status232.py", "idiom-film/status.log", False),
     ("idiom-tien-do", "Gửi bảng tiến độ này lên web", "film/tien_do.py", None, False),
 )
