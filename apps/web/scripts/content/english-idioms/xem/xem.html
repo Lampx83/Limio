@@ -397,7 +397,7 @@ $('#view').addEventListener('change',closePeek);
 
 // Bước nào đang có máy làm (thầy 10/12/2026: «không biết bước nào đang làm, kịch bản có đang viết không, hình nhân vật có đang làm không»).
 // Server dựng phim báo lên web mỗi 10 phút; trang hỏi lại mỗi phút.
-let LIVE=null,LIVEERR=false;
+let LIVE=null,LIVEERR='';
 const STEPS={idioms:'1 · Sinh thành ngữ',script:'2 · Kịch bản',portraits:'3 · Chân dung nhân vật',frames:'4 · Ảnh 4 cảnh',clips:'5 · Clip',assemble:'6 · Ráp phim',publish:'7 · Lên bài web',web:'Soạn bài',song:'Bài hát',pictures:'Tranh mực, tiếng đọc',ipa:'Phiên âm, mẹo',ar:'AR',live:'Chân dung cử động',flipbook:'8 · Sách lật'};
 /** Trạng thái một bước: [loại, nhãn, giải thích]. W = danh sách máy, F = số đã làm của bước. */
 function stepNow(k,W,F){
@@ -439,7 +439,7 @@ function paintLive(){
   if(!box)return;
   document.querySelectorAll('.flow .now,.flow .nowline').forEach(e=>e.remove());
   document.querySelectorAll('.flow .is-run').forEach(e=>e.classList.remove('is-run'));
-  if(!LIVE){box.className='livebox'+(LIVEERR?' err':'');box.innerHTML=LIVEERR?'Chưa lấy được trạng thái máy (cần đăng nhập tài khoản quản trị).':'Đang hỏi xem máy đang làm gì…';return}
+  if(!LIVE){box.className='livebox'+(LIVEERR?' err':'');box.innerHTML=/ 403$/.test(LIVEERR)?'Trạng thái máy chỉ tài khoản quản trị xem được.':LIVEERR?'Chưa lấy được trạng thái máy, trang tự thử lại sau 1 phút.':'Đang hỏi xem máy đang làm gì…';return}
   const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
   const S={};Object.keys(STEPS).forEach(k=>S[k]=stepNow(k,LIVE.workers||[],F));
   document.querySelectorAll('.flow [data-peek]').forEach(el=>{
@@ -461,8 +461,8 @@ function paintLive(){
 }
 async function loadLive(){
   if($('#view').value!=='flow'||document.hidden)return;
-  try{LIVE=await getJSON('/api/admin/content-progress?id=english-idioms');LIVEERR=false}
-  catch(e){LIVEERR=true}
+  try{LIVE=await getJSON('/api/admin/content-progress?id=english-idioms');LIVEERR=''}
+  catch(e){LIVEERR=String(e.message||e)}
   paintLive();
 }
 setInterval(loadLive,60000);
@@ -472,7 +472,7 @@ function modelTable(){
   const m=INDEX.models||[];
   const at=new Date(String(INDEX.updated).replace(' UTC','Z').replace(' ','T'));
   const when=isNaN(at)?esc(INDEX.updated):at.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
-  const table=m.length?`<div class="mtbl"><table class="big"><thead><tr><th>Mô hình AI</th><th>Bản đang dùng</th><th>Làm việc gì</th><th>Cập nhật trên máy 232</th></tr></thead><tbody>${m.map(x=>`<tr><td class="when"><span class="mdl">${esc(x.name)}</span></td><td>${esc(x.detail)}</td><td>${esc(x.use)}</td><td class="when">${x.day?esc(x.day):'<span class="unk">chưa xác minh</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
+  const table=m.length?`<div class="mtbl"><table class="big"><thead><tr><th>Mô hình AI</th><th>Bản đang dùng</th><th>Làm việc gì</th><th>Ngày phát hành</th><th>Cập nhật trên máy 232</th></tr></thead><tbody>${m.map(x=>`<tr><td class="when"><span class="mdl">${esc(x.name)}</span></td><td>${esc(x.detail)}</td><td>${esc(x.use)}</td><td class="when">${x.released?esc(x.released):'<span class="unk">chưa xác minh</span>'}</td><td class="when">${x.day?esc(x.day):'<span class="unk">chưa xác minh</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
   return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Rê chuột</b> vào một bước để xem nội dung của bước đó theo từng Book; bấm vào bước để giữ bảng mở.</p><div id="livebox" class="livebox"></div>${table}`;
 }
 
