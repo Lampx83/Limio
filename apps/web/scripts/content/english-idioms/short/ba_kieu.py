@@ -1,17 +1,18 @@
 """Bốn kiểu video dọc đã chọn, bản 2 (góp ý ngày 10/12/2026): 01 phim ở giữa · 03 lia máy theo người nói · 05 bốn khung cuộn lên
 · 07 đố ba đáp án (nhịp chậm).
-Mẫu: thành ngữ «a piece of cake» (thẻ 601e).
+Nội dung từng thành ngữ ở data/<mã>.json; chép thành idiom.json trong thư mục làm việc.
 
 Chung: đủ 4 cảnh; đếm ngược 3-2-1 để đoán ngay sau cảnh 1; có khoảng nghỉ giữa các cảnh; trang cuối có phiên âm,
 nghĩa và 3 ví dụ (không có địa chỉ web); chữ chạy theo lời, hạt sáng, pháo giấy và tiếng hiệu ứng.
 
 Chạy trong ảnh Docker có Pillow, numpy, ffmpeg và phông (máy 232, ảnh vidgen-lesson:2):
-    python3 ba_kieu.py <thư mục có bai601e-c1..4.mp4, doc.mp3, vidu3.wav>            → ra/v01.mp4, v03.mp4, v05.mp4, v07.mp4
+    python3 ba_kieu.py <thư mục có idiom.json, bai<mã>-c1..4.mp4, doc.mp3, vidu3.wav>            → ra/v01.mp4, v03.mp4, v05.mp4, v07.mp4
     python3 ba_kieu.py <thư mục> --thu-tieng                                → ra/chuyen-canh.mp4: nghe thử các tiếng chuyển cảnh
     python3 ba_kieu.py <thư mục> --chuyen=ting                              → dựng với tiếng chuyển cảnh khác (xem TRANSITIONS)
     python3 ba_kieu.py <thư mục> --thu                                      → thu/*.jpg: vài khung để soát trước
 Chỉ dùng CPU.
 """
+import json
 import math
 import os
 import random
@@ -28,26 +29,26 @@ W, H, FPS, RATE = 1080, 1920, 24, 48000
 FONTS = "/usr/share/fonts/truetype"
 GOLD, CREAM, INK, PAPER = (242, 199, 92), (240, 233, 214), (18, 46, 42), (255, 249, 236)
 
-IDIOM, IPA = "a piece of cake", "/ə ˌpiːs əv ˈkeɪk/"
-MEANING = "something very easy to do"
-EXAMPLES = ["The exam was a piece of cake.", "Don't worry; fixing it is a piece of cake.", "Cooking this simple soup is a piece of cake."]
+COUNT_SECONDS = 3.8
+BRAND_SECONDS = 4.0                                                # trang chốt: «English Idioms», tranh màu nước, limio.vn và vidgen.vn ở đáy
+WORK = "."                                                         # thư mục có tranh.webp, logo-limio.png, logo-vidgen.png
 
-# a, b: đoạn lấy trong clip gốc. b ngay sau câu thoại (sau đó máy sinh đọc luôn câu dặn). words: mốc từng chữ (Whisper).
-# speaker / listener: tâm ngang của người nói / người nghe trong clip rộng 1920; speaker có thể là các mốc (giây, x).
-SHOTS = [
-    dict(a=0.00, b=4.62, hold=0.6, text="Look, this puzzle really is a piece of cake!",
-         words=[1.60, 2.34, 2.52, 2.88, 3.18, 3.60, 3.78, 4.00, 4.22], speaker=[(0, 1375)], listener=660),
-    dict(a=0.00, b=4.46, hold=1.1, text="So easy! I finished it in one minute.",
-         words=[1.56, 2.14, 2.84, 3.16, 3.48, 3.70, 3.80, 4.02], speaker=[(0, 570)], listener=1330),
-    dict(a=0.20, b=5.90, hold=0.2, text="Oscar, that puzzle was a piece of cake!",
-         words=[1.78, 2.56, 2.96, 3.42, 3.72, 3.88, 4.14, 4.42], speaker=[(0, 1340)], listener=580),
-    dict(a=0.35, b=4.50, hold=1.2, text="Climbing this tree is a piece of cake.",
-         words=[1.92, 2.56, 2.74, 3.10, 3.42, 3.54, 3.86, 4.08], speaker=[(1.3, 1095), (2.3, 1130), (4.5, 1150)], listener=650),
-]
-COUNT_SECONDS, END_SECONDS = 3.8, 10.8
-# Trang cuối: doc.mp3 (đọc tên thành ngữ và 2 ví dụ đầu) phát từ giây 0,75; vidu3.wav (ví dụ thứ ba) từ giây 6,75.
-# Mỗi thẻ ví dụ hiện đúng lúc câu đó bắt đầu được đọc.
-EXAMPLE_AT = (2.1, 4.05, 6.65)
+
+def load_idiom(path):
+    """Nội dung một thành ngữ, từ data/<mã>.json: lời thoại, mốc từng chữ (Whisper), vị trí người nói, ví dụ, câu đố.
+
+    Mỗi cảnh: a, b = đoạn lấy trong clip gốc (b dừng trước chỗ máy sinh đọc thừa câu dặn, nếu có); hold = đứng thêm sau b;
+    speaker / listener = tâm ngang của người nói / người nghe trong clip rộng 1920 (speaker: các mốc [giây, x]).
+    Trang cuối: doc.mp3 (đọc tên thành ngữ và 2 ví dụ đầu) phát từ giây 0,75; vidu3.wav (ví dụ thứ ba) từ giây third_at;
+    mỗi thẻ ví dụ hiện đúng lúc câu đó bắt đầu được đọc (example_at).
+    """
+    global CODE, IDIOM, IPA, MEANING, EXAMPLES, CHOICES, ANSWER, SHOTS, EXAMPLE_AT, THIRD_AT, END_SECONDS, WORK
+    WORK = os.path.dirname(os.path.abspath(path))
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    CODE, IDIOM, IPA, MEANING = d["code"], d["idiom"], d["ipa"], d["meaning"]
+    EXAMPLES, CHOICES, ANSWER, SHOTS = d["examples"], d["choices"], d["answer"], d["shots"]
+    EXAMPLE_AT, THIRD_AT, END_SECONDS = d["example_at"], d["third_at"], d["end_seconds"]
 
 
 # ---------------------------------------------------------------- tiện ích vẽ
@@ -62,6 +63,8 @@ italic = lambda s: font("google/PlayfairDisplay-400i.ttf", s)
 sans = lambda s: font("google/BeVietnamPro-700.ttf", s)
 soft = lambda s: font("google/BeVietnamPro-500.ttf", s)
 ipa_font = lambda s: font("dejavu/DejaVuSans.ttf", s)
+thin = lambda s: font("google/Raleway-300.ttf", s)
+SERIES = (178, 104, 34)                                            # nâu cam: tên bộ ở trang chốt, khác màu tên thành ngữ
 
 
 def clamp(x, lo=0.0, hi=1.0):
@@ -238,7 +241,7 @@ class Clips:
     def __init__(self, work):
         self.frames = []
         for i, s in enumerate(SHOTS, 1):
-            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(s["a"]), "-t", f"{s['b'] - s['a']:.3f}", "-i", f"{work}/bai601e-c{i}.mp4",
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(s["a"]), "-t", f"{s['b'] - s['a']:.3f}", "-i", f"{work}/bai{CODE}-c{i}.mp4",
                                   "-vf", f"fps={FPS},scale=1920:1024", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
             self.frames.append(np.frombuffer(raw, np.uint8).reshape(-1, 1024, 1920, 3))
 
@@ -429,7 +432,6 @@ def scene_07(clips, shot, t, clock):
     return follow(clips, shot, t, clock, pan=False)
 
 
-CHOICES = ["something very sweet to eat", "something very easy to do", "a small present for a friend"]
 CHOICE_AT, TICKS, REVEAL = (1.0, 2.1, 3.2), (4.8, 6.0, 7.2), 8.4
 
 
@@ -457,7 +459,7 @@ def quiz(base, t, clock):
         if p <= 0:
             continue
         y = 745 + i * 215
-        if shown > 0 and i == 1:
+        if shown > 0 and i == ANSWER:
             put(canvas, choice_card(i, True), W / 2, y, scale=1 + 0.07 * math.sin(math.pi * clamp((t - REVEAL) / 0.5)))
         else:
             put(canvas, choice_card(i, False), W / 2 + (1 - p) * 700, y, alpha=p * (1 - 0.65 * shown))
@@ -470,7 +472,7 @@ def quiz(base, t, clock):
         d.arc((cx - radius, cy - radius, cx + radius, cy + radius), -90, -90 + 360 * (1 - clamp(within)), fill=GOLD, width=16)
         put(canvas, text_tile(str(3 - n), "title", 150, (255, 255, 255)), cx, cy - 2, scale=1 + 0.5 * (1 - ease_out(within / 0.25)))
     if shown > 0:
-        put(canvas, text_tile("B is right!", "title", 96, GOLD), W / 2, 1540, scale=0.6 + 0.4 * back_out((t - REVEAL) / 0.55), alpha=shown)
+        put(canvas, text_tile(f"{'ABC'[ANSWER]} is right!", "title", 96, GOLD), W / 2, 1540, scale=0.6 + 0.4 * back_out((t - REVEAL) / 0.55), alpha=shown)
     return canvas
 
 
@@ -561,11 +563,80 @@ def ending(t, clock):
     if grow > 0:
         d.rounded_rectangle((W / 2 - 110 * grow, 512, W / 2 + 110 * grow, 520), 4, fill=GOLD)
     shown = ease_out((t - 1.1) / 0.45)
-    put(canvas, text_tile(MEANING, "sans", 60, (255, 255, 255)), W / 2, 620 + 40 * (1 - shown), alpha=shown)
+    lines = [MEANING]
+    if sans(60).getlength(MEANING) > 980:                          # nghĩa dài thì xuống hai dòng
+        words = MEANING.split()
+        cut = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
+        lines = [" ".join(words[:cut]), " ".join(words[cut:])]
+    for k, line in enumerate(lines):
+        put(canvas, text_tile(line, "sans", 60, (255, 255, 255)), W / 2, 620 + (k - (len(lines) - 1) / 2) * 82 + 40 * (1 - shown), alpha=shown)
     for i in range(3):
         p = ease_out((t - EXAMPLE_AT[i]) / 0.55)
         if p > 0:
             put(canvas, example_card(i), W / 2 + (1 - p) * 700, 870 + i * 262, alpha=p)
+    return canvas
+
+
+@lru_cache(maxsize=None)
+def watercolour():
+    """Tranh màu nước của thành ngữ, mép hoà vào nền giấy. Trả (tranh RGBA rộng 1060, màu giấy của tranh)."""
+    art = Image.open(f"{WORK}/tranh.webp").convert("RGB")
+    paper = art.getpixel((8, 8))
+    width = 1060
+    height = round(width * art.height / art.width)
+    soft_edge = Image.new("L", (width, height), 0)
+    ImageDraw.Draw(soft_edge).rectangle((34, 24, width - 34, height - 24), fill=255)
+    tile = art.resize((width, height), Image.LANCZOS).convert("RGBA")
+    tile.putalpha(soft_edge.filter(ImageFilter.GaussianBlur(11)))
+    return tile, paper
+
+
+@lru_cache(maxsize=None)
+def brand_line(logo, domain, size):
+    """Logo và tên miền trên một hàng."""
+    mark = Image.open(f"{WORK}/{logo}").convert("RGBA").resize((size, size), Image.LANCZOS)
+    if "limio" in logo:                                            # tệp logo có nền trắng: cắt theo viền tròn của lát chanh
+        circle = Image.new("L", (size * 4, size * 4), 0)
+        ImageDraw.Draw(circle).ellipse((size * 0.128, size * 0.128, size * 3.872, size * 3.872), fill=255)
+        mark.putalpha(circle.resize((size, size), Image.LANCZOS))
+    f = title(round(size * 0.62))
+    gap = round(size * 0.22)
+    tile = Image.new("RGBA", (size + gap + math.ceil(f.getlength(domain)) + 4, size + 20), (0, 0, 0, 0))
+    tile.alpha_composite(mark, (0, 10))
+    ImageDraw.Draw(tile).text((size + gap, 10 + size / 2), domain, font=f, fill=INK, anchor="lm")
+    return tile
+
+
+@lru_cache(maxsize=None)
+def spaced(text, size, spacing, fill):
+    """Chữ nét mảnh, giãn đều các con chữ."""
+    f = thin(size)
+    width = sum(f.getlength(c) for c in text) + spacing * (len(text) - 1)
+    tile = Image.new("RGBA", (math.ceil(width) + 16, round(size * 1.45)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tile)
+    x = 8.0
+    for c in text:
+        d.text((x, tile.height / 2), c, font=f, fill=fill, anchor="lm")
+        x += f.getlength(c) + spacing
+    return tile
+
+
+def outro(t):
+    art, paper = watercolour()
+    canvas = Image.new("RGB", (W, H), paper)
+    top = ease_out((t - 0.15) / 0.5)
+    put(canvas, spaced("English Idioms", 62, 5, SERIES), W / 2, 310 - 40 * (1 - top), alpha=top)
+    ImageDraw.Draw(canvas).rectangle((W / 2 - 60 * top, 372, W / 2 + 60 * top, 374), fill=SERIES)
+    put(canvas, art, W / 2, 790, scale=0.96 + 0.05 * clamp(t / BRAND_SECONDS), alpha=ease_out(t / 0.6))
+    name = ease_out((t - 0.5) / 0.5)
+    words = text_tile(IDIOM, "title", 112, INK)
+    put(canvas, words, W / 2, 1285 + 40 * (1 - name), scale=min(1.0, 1000 / words.width), alpha=name)   # thành ngữ dài thì thu cho vừa
+    bottom = ease_out((t - 0.9) / 0.5)
+    left, right = brand_line("logo-limio.png", "limio.vn", 68), brand_line("logo-vidgen.png", "vidgen.vn", 68)
+    gap = 96                                                       # hai tên miền cùng một hàng ở đáy, cỡ nhỏ
+    x = (W - left.width - gap - right.width) / 2
+    for tile, centre in ((left, x + left.width / 2), (right, x + left.width + gap + right.width / 2)):
+        put(canvas, tile, centre, 1680 + 40 * (1 - bottom), alpha=bottom)
     return canvas
 
 
@@ -578,7 +649,7 @@ def segments(style):
     # video phủ kín: cảnh 2 đứng hình ngắn hơn, vì cú trượt sang cảnh 3 đã tạo khoảng nghỉ
     trim = {1: 0.5} if style in ("v03", "v07") else {}
     return ([("scene", 0, scene_seconds(0) + extra), pause] + [("scene", i, scene_seconds(i) + extra - trim.get(i, 0)) for i in (1, 2, 3)]
-            + [("end", None, END_SECONDS + (1.0 if slow else 0.0))])
+            + [("end", None, END_SECONDS + (1.0 if slow else 0.0)), ("brand", None, BRAND_SECONDS)])
 
 
 def picture(style, clips, seg, t, clock, previous):
@@ -589,6 +660,8 @@ def picture(style, clips, seg, t, clock, previous):
         return countdown(blurred(previous), t, clock)
     if kind == "quiz":
         return quiz(blurred(previous), t, clock)
+    if kind == "brand":
+        return outro(t)
     return ending(t, clock)
 
 
@@ -736,7 +809,7 @@ def sound(work, style):
             add(stereo(effect), max(0, clock - 0.12), gain)
         if kind == "scene":
             s = SHOTS[shot]
-            add(load(f"{work}/bai601e-c{shot + 1}.mp4", s["a"], s["b"] - s["a"]), clock)
+            add(load(f"{work}/bai{CODE}-c{shot + 1}.mp4", s["a"], s["b"] - s["a"]), clock)
         elif kind == "count":
             for n, freq in enumerate((880, 880, 880)):
                 add(tick(freq), clock + 0.6 + n, 0.45)
@@ -747,12 +820,14 @@ def sound(work, style):
             for at in TICKS:
                 add(tick(880), clock + at, 0.45)
             add(chime(), clock + REVEAL, 0.32)
+        elif kind == "brand":
+            add(chime(), clock + 0.5, 0.22)
         else:
             add(chime(), clock + 0.15, 0.3)
             add(load(f"{work}/doc.mp3"), clock + 0.75)
             third = load(f"{work}/vidu3.wav")
             voiced = np.nonzero(np.abs(third).max(axis=1) > 0.01)[0]       # cắt khoảng lặng đầu và cuối
-            add(third[max(0, voiced[0] - 2400): voiced[-1] + 4800], clock + 6.75)
+            add(third[max(0, voiced[0] - 2400): voiced[-1] + 4800], clock + THIRD_AT)
             for at in EXAMPLE_AT:
                 add(pop(), clock + at, 0.2)
         clock += seconds
@@ -782,6 +857,7 @@ def preview(work):
     """Vài khung của mỗi kiểu, xếp một hàng, để soát nhanh."""
     clips = Clips(work)
     os.makedirs(f"{work}/thu", exist_ok=True)
+    outro(2.5).save(f"{work}/thu/cuoi.jpg", quality=92)
     s = [scene_seconds(i) for i in range(4)]
     base = blurred(scene_07(clips, 0, s[0] - 0.05, s[0]))
     row = Image.new("RGB", (4 * 380 - 10, 658), "white")
@@ -813,8 +889,8 @@ def demo_transitions(work):
             mix[i:j] += samples[: j - i] * gain
 
         before = SHOTS[1]["a"] + scene_seconds(1) - head
-        add(load(f"{work}/bai601e-c2.mp4", before, SHOTS[1]["b"] - before), 0)
-        add(load(f"{work}/bai601e-c3.mp4", SHOTS[2]["a"], tail), head)
+        add(load(f"{work}/bai{CODE}-c2.mp4", before, SHOTS[1]["b"] - before), 0)
+        add(load(f"{work}/bai{CODE}-c3.mp4", SHOTS[2]["a"], tail), head)
         effect, gain = make()
         add(stereo(effect), head - 0.12, gain)
         audio, out = f"{work}/ra/chuyen-{name}.wav", f"{work}/ra/chuyen-{name}.mp4"
@@ -846,6 +922,7 @@ def main():
     global CHUYEN
     work = sys.argv[1].rstrip("/")
     os.makedirs(f"{work}/ra", exist_ok=True)
+    load_idiom(f"{work}/idiom.json")
     CHUYEN = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--chuyen=")), CHUYEN)
     if "--thu-tieng" in sys.argv:
         demo_transitions(work)

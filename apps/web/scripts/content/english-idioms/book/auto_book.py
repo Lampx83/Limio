@@ -1,4 +1,5 @@
-"""Trên 232: dựng lại sách lật Book 1 mỗi khi có thêm bài đã ráp xong phim (dịch vụ người dùng idiom-book).
+"""Trên 232: dựng lại sách lật Book 1 mỗi khi có gì mới: bài ráp phim, bài hát, chân dung cử động, tranh (dịch vụ người dùng idiom-book).
+Thầy 10/12/2026: tự cập nhật nhưng không liên tục — vừa dựng xong thì đợi MIN_GAP (một tiếng) mới dựng bản tiếp.
 
   python3 auto_book.py            # vòng lặp: mỗi 10 phút xem bài nào đã ráp, có bài mới thì dựng bản sách mới
   python3 auto_book.py once       # một lượt rồi thoát
@@ -21,6 +22,7 @@ Không xoá gì, nhưng cũng không để ổ / đầy (08/12/2026, phiên dọ
 - dựng xong chỉ giữ KEEP bản mới nhất trên ổ /, bản cũ hơn (b1-N, in/auto-bN, b-auto-N) dời sang ARCHIVE trên /data/data (dời, không xoá).
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -39,6 +41,9 @@ STATE_DIR = os.path.join(HOME, "idiom-book")
 LESSONS = (601, 602, 603, 604, 605)
 LETTERS = "abcdef"
 EVERY = 600
+MIN_GAP = 3600                      # hai bản sách cách nhau ít nhất một tiếng
+# những thứ ngoài phim bài mà sách dùng (tính từ thư mục nhà)
+EXTRAS = ("song/out/book1-song.*", "song/out/lessons/sach/*", "song/out/studio/*", "idiom-book/live/live-*.mp4", "limio-test/in/assets30/*")
 MIN_SECONDS = 20
 KEEP = 3
 ARCHIVE = "/data/data/codelab-backup/luu-tru-tu-o-goc/idiom-book-cu"
@@ -250,6 +255,22 @@ def needs_build(lessons, sig, last):
     return "sig" in last and sig != last["sig"]
 
 
+def extras(home=HOME):
+    """Dấu của những thứ ngoài phim: thêm, bớt hay thay một tệp là dấu đổi."""
+    h = hashlib.md5()
+    for pattern in EXTRAS:
+        for path in sorted(glob.glob(os.path.join(home, pattern))):
+            if os.path.isfile(path):
+                s = os.stat(path)
+                h.update(f"{os.path.relpath(path, home)} {s.st_size} {int(s.st_mtime)}\n".encode())
+    return h.hexdigest()[:10]
+
+
+def due(last, now):
+    """Đã qua một tiếng kể từ bản dựng trước chưa."""
+    return now - (last or {}).get("builtAt", 0) >= MIN_GAP
+
+
 def save(state):
     os.makedirs(STATE_DIR, exist_ok=True)
     with open(os.path.join(STATE_DIR, "latest.json.tmp"), "w", encoding="utf-8") as f:
@@ -261,12 +282,18 @@ def once(last, rebuild=False):
     names = os.listdir(os.path.join(TEMPLATES, "assets", "sach"))
     build_state = read(os.path.join(FILM, "build.json"))
     lessons = built_lessons(build_state, os.path.exists)
-    sig = ship_book.signature(build_state, lessons)
+    sig = {**ship_book.signature(build_state, lessons), "extra": extras()}
     state = last
     if last and "sig" not in last and lessons == last.get("lessons"):   # bản dựng trước khi có dấu: ghi dấu hiện tại, không dựng lại
         state = {**last, "sig": sig}
         save(state)
-    if needs_build(lessons, sig, state):
+    elif last and "sig" in last and "extra" not in last["sig"]:          # trước khi sách để ý bài hát, tranh: ghi dấu, không dựng lại
+        state = {**last, "sig": {**last["sig"], "extra": sig["extra"]}}
+        save(state)
+    if needs_build(lessons, sig, state) and (rebuild or due(state, time.time())):
+        old = (state or {}).get("sig") or {}
+        if old and {k: v for k, v in old.items() if k != "extra"} == {k: v for k, v in sig.items() if k != "extra"}:
+            rebuild = True                                              # phim không đổi: phải dặn 224 vẫn đăng bản này
         number = next_number(names, (state or {}).get("number", 0))
         lat = build(lessons, number)
         state = {"number": number, "lessons": lessons, "sig": sig, "films": len(lessons) * 6, "lat": lat, "builtAt": int(time.time()),

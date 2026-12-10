@@ -32,6 +32,7 @@ HANDS_AT = (0.05,) + TEXT_AT                             # đếm bàn tay từ 
 REAL_AT = (0.25, 0.55, 0.85)                             # soát phi thực tế ở ba lúc; cần hai lúc cùng báo mới tính (một lần nhìn nhầm thì bỏ qua)
 # Chỉ dùng để quét cho người xem (quet_chu.py --real), KHÔNG cho worker tự sinh lại: quét Book 1 ngày 09/12/2026 báo 35/120 clip, xem tay
 # thì phần lớn báo nhầm (bát khoai đặt trên ghế, cốc nước trên bàn, mũ trên đầu, trái tim vẽ cố ý trong «love at first sight»).
+DANGER = "trẻ em trong cảnh nguy hiểm"
 TEXT, LIMBS = "có chữ vẽ vào hình", "thừa tay (một người có hơn hai bàn tay)"
 REAL = "phi thực tế: đồ vật lơ lửng, hay tay dính vào tay áo, nhạc cụ, đồ vật"
 
@@ -64,6 +65,8 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
        '"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; text on signs, posters, buses, books or clothes is NOT a subtitle>, '
        '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
+       '"child_in_danger": <true only if a child is inside or reaching into an oven, touching fire or a hot stove, holding a sharp knife, '
+       'climbing a tree or furniture, standing on a chair or another high place, or floating on water>, '
        '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
        '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
        'false if his hair is short and neat or hidden, null if there is no such man>}')
@@ -124,6 +127,7 @@ def judge(expect, seen):
         got = {int(c) for x in seen.get("numbers") or [] for c in str(x) if c.isdigit()}
         if got != expect["digits"]: out.append(f"chữ số: thấy {sorted(got)}, kịch bản {sorted(expect['digits'])}")
     if subtitle_in(seen): out.append(TEXT)
+    if seen.get("child_in_danger") is True: out.append(DANGER)
     return out
 
 

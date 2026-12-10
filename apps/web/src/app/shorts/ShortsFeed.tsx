@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Short } from "@/lib/shorts";
+import type { Channel, Short } from "@/lib/shorts";
 
 const media = (name: string) => `/shorts/media/${name}`;
 const button = "flex min-h-11 items-center justify-center rounded-full border border-white/30 bg-white/10 px-4 text-meta font-semibold backdrop-blur";
@@ -11,7 +11,7 @@ const button = "flex min-h-11 items-center justify-center rounded-full border bo
  * Lướt dọc, mỗi video một màn hình. Trình duyệt chỉ cho tự phát khi tắt tiếng, nên mở trang là video chạy không tiếng;
  * chạm một lần là có tiếng và giữ tiếng cho các video sau. Nút nằm dưới video, không che chữ trong hình.
  */
-export function ShortsFeed({ items, start }: { items: Short[]; start: number }) {
+export function ShortsFeed({ items, start, channels, channel }: { items: Short[]; start: number; channels: Channel[]; channel?: string }) {
   const feed = useRef<HTMLDivElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [active, setActive] = useState(start);
@@ -101,7 +101,7 @@ export function ShortsFeed({ items, start }: { items: Short[]; start: number }) 
   }, [active, items.length, go, toggleSound]);
 
   async function share(s: Short) {
-    const url = `${window.location.origin}/shorts?v=${s.id}`;
+    const url = `${window.location.origin}${window.location.pathname}?v=${s.id}`;
     if (navigator.share) {
       await navigator.share({ title: s.title, url }).catch(() => {}); // người xem đóng bảng chia sẻ
       return;
@@ -118,6 +118,23 @@ export function ShortsFeed({ items, start }: { items: Short[]; start: number }) 
       <Link href="/" className="absolute left-3 top-3 z-10 rounded-full bg-black/50 px-3 py-1.5 text-meta font-semibold backdrop-blur">
         ‹ Limio
       </Link>
+      {channels.length > 0 && (
+        <nav aria-label="Channels" className="absolute left-24 right-20 top-3 z-10 flex gap-1.5 overflow-x-auto [justify-content:safe_center] [scrollbar-width:none]">
+          {[{ slug: "", name: "All" }, ...channels].map((c) => {
+            const current = c.slug === (channel ?? "");
+            return (
+              <Link
+                key={c.slug}
+                href={c.slug ? `/shorts/${c.slug}` : "/shorts"}
+                aria-current={current ? "page" : undefined}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-meta font-semibold backdrop-blur ${current ? "bg-[#F2C75C] text-[#14332F]" : "bg-black/50"}`}
+              >
+                {c.name}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
       <p className="absolute right-3 top-3 z-10 rounded-full bg-black/50 px-3 py-1.5 text-meta tabular-nums backdrop-blur">
         {active + 1} / {items.length}
       </p>

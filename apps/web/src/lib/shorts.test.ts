@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { parseShorts, shortFileKey, shortFileType, startIndex } from "./shorts";
+import { channelsOf, parseShorts, shortFileKey, shortFileType, startIndex } from "./shorts";
 
-const one = { id: "piece-of-cake-1", title: "a piece of cake", meaning: "something very easy to do", video: "piece-of-cake-1.mp4", poster: "piece-of-cake-1.jpg", card: "601e" };
+const one = { id: "piece-of-cake-1", title: "a piece of cake", meaning: "something very easy to do", video: "piece-of-cake-1.mp4", poster: "piece-of-cake-1.jpg", card: "601e", channel: "english-idioms" };
 
 describe("parseShorts", () => {
   it("giữ đúng thứ tự trong danh sách", () => {
@@ -21,6 +21,27 @@ describe("parseShorts", () => {
   it("không phải danh sách thì coi như chưa có video", () => {
     expect(parseShorts({})).toEqual([]);
     expect(parseShorts(null)).toEqual([]);
+  });
+});
+
+describe("kênh", () => {
+  const other = { id: "b", title: "b", video: "b.mp4", poster: "b.jpg" };
+
+  it("video có thẻ thành ngữ mà không ghi kênh thì vào kênh English Idioms", () => {
+    expect(parseShorts([{ ...one, channel: undefined }])[0]!.channel).toBe("english-idioms");
+  });
+
+  it("giữ kênh ghi trong danh sách; mã kênh lạ thì bỏ", () => {
+    expect(parseShorts([{ ...other, channel: "chinese-hsk" }])[0]!.channel).toBe("chinese-hsk");
+    expect(parseShorts([{ ...other, channel: "../x" }])[0]!.channel).toBeUndefined();
+  });
+
+  it("liệt kê mỗi kênh một lần, có tên đọc được", () => {
+    const list = parseShorts([one, { ...other, channel: "chinese-hsk" }, { ...one, id: "c" }]);
+    expect(channelsOf(list)).toEqual([
+      { slug: "english-idioms", name: "English Idioms" },
+      { slug: "chinese-hsk", name: "Chinese Hsk" },
+    ]);
   });
 });
 

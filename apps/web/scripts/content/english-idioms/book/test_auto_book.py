@@ -1,4 +1,6 @@
 """python3 -m unittest test_auto_book (trong thư mục book)"""
+import tempfile
+import os
 import unittest
 
 import auto_book as a
@@ -27,6 +29,24 @@ class AutoBookTest(unittest.TestCase):
     def test_stale_keeps_the_newest_builds_on_the_root_disk(self):
         names = ["b1-69", "b1-70", "b1-71", "b1-72", "auto-b70", "auto-b69.dang-do-1", "b-auto-68", "b-auto-72", "assets30", "b501-3", "song"]
         self.assertEqual(a.stale(names, 3, 72), ["auto-b69.dang-do-1", "b-auto-68", "b1-69"])
+
+
+import auto_book  # noqa: E402
+
+
+class Pace(unittest.TestCase):
+    def test_waits_one_hour_between_builds(self):
+        self.assertTrue(auto_book.due(None, 10_000))
+        self.assertFalse(auto_book.due({"builtAt": 10_000}, 10_000 + 3599))
+        self.assertTrue(auto_book.due({"builtAt": 10_000}, 10_000 + 3600))
+
+    def test_extras_change_when_a_song_arrives(self):
+        with tempfile.TemporaryDirectory() as home:
+            before = auto_book.extras(home)
+            os.makedirs(os.path.join(home, "song", "out", "studio"))
+            with open(os.path.join(home, "song", "out", "studio", "song1-studio.json"), "w") as f:
+                f.write("{}")
+            self.assertNotEqual(before, auto_book.extras(home))
 
 
 if __name__ == "__main__":
