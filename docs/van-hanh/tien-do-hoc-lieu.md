@@ -10,6 +10,10 @@ Trang theo dõi việc **sinh học liệu cho nhiều môn/khoá**. Mỗi môn 
 - Thêm môn mới: chỉ cần ghi một khoá `ops:content-progress:<mã mới>` đúng khuôn trên, không sửa trang.
 - Luồng không có bảng từng ô thì đẩy `progress[]` (`{label, done, total, note}`, mỗi mục một công đoạn đếm số), ví dụ Vietnamese Idioms.
 
+## Bảng «Worker đang chạy» (từ 10/12/2026)
+
+Đầu trang hiện bảng cho mọi dự án có trường `workers[]` (`name`, `host`, `job`, `file`, `state` = `busy|idle|on|done|off`, `at`, `last`). English Idioms: 232 lấy 7 dịch vụ systemd (`film/workers232.py`, gửi kèm bảng tiến độ 10 phút một lần), 224 thêm 4 container (`video/tien_do_224.py`). `busy` = nhật ký vừa ghi trong 20 phút. Thêm worker mới thì thêm vào danh sách ở hai tệp đó.
+
 ## Xem theo Book (từ 07/12/2026)
 
 Thầy muốn xem «mỗi sách đang có gì, thiếu gì», nên trang gom dự án thành **Book** ở phía trang (`apps/web/src/lib/contentProgress.ts`, có test), không bắt các luồng đổi script đẩy:

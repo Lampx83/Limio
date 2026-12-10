@@ -5,7 +5,7 @@ import { getRedis } from "@/lib/redis";
 import { prisma } from "@feedbackme/db";
 import { IDIOM_COLUMNS, idiomCells, idiomKey, splitSections, type VocabEntry } from "@/lib/idiomContentCheck";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
-import { buildBooks, PARTS, ranges, statsFor, type Book, type Group, type PartCount, type Project, type StageState } from "@/lib/contentProgress";
+import { buildBooks, PARTS, ranges, statsFor, type Book, type Group, type PartCount, type Project, type StageState, type Worker } from "@/lib/contentProgress";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Tiến độ học liệu" };
@@ -316,6 +316,63 @@ function Overview({ families, selected }: { families: ReturnType<typeof buildBoo
   );
 }
 
+const WORKER_STATE: Record<Worker["state"], { label: string; dot: string }> = {
+  busy: { label: "Đang làm", dot: "bg-emerald-500" },
+  on: { label: "Đang bật", dot: "bg-sky-500" },
+  idle: { label: "Rảnh", dot: "bg-amber-400" },
+  done: { label: "Xong việc", dot: "bg-[rgb(var(--surface-muted))] border border-token" },
+  off: { label: "Đang tắt", dot: "bg-red-500" },
+};
+
+/** Worker nào đang chạy (thầy hỏi 10/12/2026). Danh sách do máy chủ gửi lên cùng bảng tiến độ, khoảng 10–20 phút một lần. */
+function WorkerBoard({ project }: { project: Project }) {
+  const workers = project.workers ?? [];
+  const busy = workers.filter((w) => w.state === "busy").length;
+  const off = workers.filter((w) => w.state === "off").length;
+  const stale = Date.now() - new Date(project.updatedAt).getTime() > 90 * 60000;
+  return (
+    <details className="rounded-lg border border-token p-3" open>
+      <summary className="cursor-pointer text-sm font-semibold">
+        Worker đang chạy: {project.title.replace(/ · .*$/, "")}
+        <span className="ml-2 font-normal text-muted">
+          {busy} đang làm{off ? `, ${off} đang tắt` : ""} · cập nhật {timeAgo(project.updatedAt)}
+        </span>
+      </summary>
+      {stale && <p className="banner-warning mt-2">Hơn 90 phút chưa có tin mới, bảng này có thể đã cũ.</p>}
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full min-w-[720px] text-xs">
+          <thead className="text-left text-caption">
+            <tr className="border-b border-token">
+              <th className="py-1.5 pr-3 font-normal">Tình trạng</th>
+              <th className="py-1.5 pr-3 font-normal">Việc</th>
+              <th className="py-1.5 pr-3 font-normal">Worker, máy và tệp chạy</th>
+              <th className="py-1.5 font-normal">Dòng nhật ký gần nhất</th>
+            </tr>
+          </thead>
+          <tbody>
+            {workers.map((w) => (
+              <tr key={`${w.host}-${w.name}`} className="border-b border-token align-top">
+                <td className="whitespace-nowrap py-1.5 pr-3">
+                  <span className={`mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle ${WORKER_STATE[w.state]?.dot ?? ""}`} />
+                  {WORKER_STATE[w.state]?.label ?? w.state}
+                </td>
+                <td className="py-1.5 pr-3 font-medium">{w.job}</td>
+                <td className="whitespace-nowrap py-1.5 pr-3 text-muted">
+                  <code>{w.name}</code> · máy {w.host} · <code>{w.file}</code>
+                </td>
+                <td className="py-1.5 text-muted">
+                  {w.at ? `${timeAgo(w.at)}: ` : ""}
+                  {w.last}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
 /** Chi tiết một Book (hoặc một dự án chưa xếp vào họ khoá nào). */
 function Detail({ heading, project, groups, progress, stats, pct }: { heading: string; project: Project; groups: Group[]; progress: Book["progress"]; stats: NonNullable<Project["stats"]>; pct?: number }) {
   const p = project;
@@ -372,7 +429,6 @@ function Detail({ heading, project, groups, progress, stats, pct }: { heading: s
         </ul>
       )}
 
-      {/* Danh sách luồng chạy (idiom-film đang chạy, Qwen soạn…) không hiện: thầy thấy không cần (08/12/2026). */}
       {matrices.map((g) => {
         const pr = groupProgress(g);
         return (
@@ -445,6 +501,12 @@ export default async function AdminContentProgressPage({ searchParams }: { searc
       </div>
 
       {books.length === 0 && others.length === 0 && <div className="banner-info">Chưa có dự án nào đẩy tiến độ lên.</div>}
+
+      {projects
+        .filter((p) => p.workers?.length)
+        .map((p) => (
+          <WorkerBoard key={p.id} project={p} />
+        ))}
 
       <Overview families={families} selected={book?.key} />
 
