@@ -45,6 +45,12 @@ Tệp chi tiết hơn: `docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md` 
 - Trước khi dùng khung ảnh phải soát **nhân đôi nhân vật** và người thừa; lời tả ghi «exactly N people».
 - Phong cách hoạt hình 3D kiểu Pixar/Disney với nhân vật tự tạo; **không nêu tên hãng** trong đề hay quảng bá; soi nhân vật không giống hàng có bản quyền (đã dính Sulley, Mickey, Superman, lâu đài Disney). Bảng soát: `idiom-film-mau/ban-quyen-phong-cach-va-nhan-vat.md`.
 - Giữ nhân vật qua các Book: dàn cố định ở `series_cast.py` (English), `nhan-vat.json` (Vietnamese).
+- **Mỗi nhân vật một giọng, giống nhau ở mọi clip và mọi Book** (thầy 10/12/2026: «hãy cố gắng giữ giọng các nhân vật giống nhau giữa các clip», nghe mẫu rồi «ok, hãy lưu cách làm này cho tất cả các book»). LTX tạo giọng mới cho từng clip, nên **trước khi ráp phim phải đổi giọng**:
+  - Công cụ `film/giong.py` (chạy bằng `film/giong.sh` trên 232, CPU): CosyVoice2 đổi riêng đoạn có lời sang giọng mẫu của nhân vật, giữ hình, nhịp nói và tiếng động ngoài đoạn đó; không ghi đè clip gốc.
+  - `video/build.py` tự gọi bước này trước khi ráp; đường ráp phim mới nào cũng phải gọi nó và lấy tiếng qua `giong.chosen()`.
+  - Giọng mẫu ở `~/idiom-film/giong/mau/<nhân vật>.wav` trên 232, **chốt một lần rồi dùng cho mọi Book**; đừng xoá hay chọn lại.
+  - Whisper nghe lại sau khi đổi; lệch chữ nhiều thì clip đó giữ giọng gốc.
+  - Ngôn ngữ khác tiếng Anh: công cụ đang đặt Whisper tiếng Anh và so chữ theo bảng chữ cái Anh, phải thêm tham số ngôn ngữ trước khi dùng (chưa làm, chưa thử).
 
 ### A3. Độ phân giải (thầy chốt 07/12/2026)
 - **Clip Full HD** (khổ `hd` của vidgen-genai, 1920×1080; clip thực tế ra 1920×1024 vì theo khung đầu). 2K và 4K hết VRAM trên máy 232 (L40 46 GB).

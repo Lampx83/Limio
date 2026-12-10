@@ -286,7 +286,7 @@ function saveState(){try{localStorage.setItem(KEY,JSON.stringify({b:BOOK&&BOOK.b
 function loadState(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return {}}}
 function render(){renderNow();saveState()}
 
-const MODEL_RX=/(Qwen-Image(?:-Edit)?(?:-\d{4})?|Qwen(?: 3\.5 35B)?|LTX(?:-2\.5 22B)?|Whisper|ACE-Step)/g;
+const MODEL_RX=/(Qwen-Image(?:-Edit)?(?:-\d{4})?|Qwen(?: 3\.5 35B)?|LTX(?:-2\.5 22B)?|Whisper|ACE-Step|CosyVoice2)/g;
 const markModels=h=>h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(MODEL_RX,'<span class="mdl">$1</span>')+'<');
 function flowView(){
   const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
@@ -298,7 +298,7 @@ function flowView(){
   return markModels(`<div class="flow">
 <h2>Quy trình làm một khoá English Idioms</h2>
 <p class="lead">Bước 1 làm trước tiên. Xong bước 1 thì ba nhánh chạy cùng lúc; trong mỗi nhánh phải theo đúng số thứ tự. Mã nằm ở <code>apps/web/scripts/content/english-idioms/</code>.</p>
-<p class="lead">Mô hình AI được tô vàng: Qwen 3.5 35B (viết chữ, soát ảnh) · Qwen-Image-2512 (vẽ ảnh) · Qwen-Image-Edit-2511 (vẽ theo ảnh mẫu, giữ mặt nhân vật) · LTX-2.5 22B (làm clip phim và chân dung cử động) · Whisper (nghe lại lời thoại) · ACE-Step (làm nhạc).</p>
+<p class="lead">Mô hình AI được tô vàng: Qwen 3.5 35B (viết chữ, soát ảnh) · Qwen-Image-2512 (vẽ ảnh) · Qwen-Image-Edit-2511 (vẽ theo ảnh mẫu, giữ mặt nhân vật) · LTX-2.5 22B (làm clip phim và chân dung cử động) · CosyVoice2 (giữ giọng nhân vật) · Whisper (nghe lại lời thoại) · ACE-Step (làm nhạc).</p>
 <div class="dia">
 <span class="n big">1 · Sinh thành ngữ<small>${pc("idioms")}</small></span>${ar}
 <div class="lanes">
@@ -338,14 +338,15 @@ ${step(4,'Ảnh của 4 cảnh','frames','Cần: kịch bản và chân dung.',[
 ])}
 ${step(5,'Clip từng cảnh','clips','Cần: ảnh đầu cảnh của chính clip đó đã đạt.',[
  ['Việc','LTX-2.5 22B làm clip khoảng 8 giây, có lời thoại, không phụ đề, Full HD. Bốn clip của một phim làm cùng lúc được.'],
- ['Giọng nói','LTX tự tạo giọng theo câu mô tả của từng nhân vật; <b class="unk">chưa có cách khoá giọng</b>, nên giọng có thể khác nhau giữa các clip.'],
+ ['Giọng nói','LTX tự tạo giọng cho từng clip nên giọng còn khác nhau; bước ráp phim sẽ đưa về một giọng cố định của mỗi nhân vật.'],
  ['Soát','Whisper nghe lại câu thoại; Qwen tìm chữ bị vẽ vào hình và đếm tay.'],
  ['Lịch','Thầy chọn làm clip sau khi ảnh của mọi Book xong.'],
  ['Tệp','<code>film/worker.py</code>, <code>film/soat.py</code> (máy 232)']
 ])}
 ${step(6,'Ráp phim','assemble','Cần: đủ 4 clip đạt của phim đó.',[
+ ['Giữ giọng','Mọi Book: trước khi ghép, CosyVoice2 đổi đoạn có lời của từng clip về giọng mẫu của nhân vật nói câu đó. Hình và nhịp nói giữ nguyên. Whisper nghe lại, lệch chữ nhiều thì clip đó giữ giọng gốc. Chạy bằng CPU.'],
  ['Việc','Ghép 4 clip, khung điện ảnh 2.39, phụ đề ra tệp .srt riêng, thẻ giới thiệu thành ngữ ghép sau.'],
- ['Tệp','<code>film/assemble.py</code>, <code>video/build.py</code>']
+ ['Tệp','<code>film/giong.py</code>, <code>film/assemble.py</code>, <code>video/build.py</code>']
 ])}
 ${step(7,'Đưa phim vào bài web','publish','Cần: phim đã ráp.',[
  ['Việc','232 gửi qua hàng đợi Vidgen; 224 tải về, đối chiếu, thay video trong bài (khi đủ mọi phim của bài). Bản cũ được cất lại.'],

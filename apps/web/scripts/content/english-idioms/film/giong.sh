@@ -13,6 +13,7 @@ listen() {   # ảnh có Whisper và ECAPA
 }
 
 python3 "$HERE/giong.py" lap "$@"
+[ "$(python3 "$HERE/giong.py" con)" = 0 ] && exit 0
 listen nghe
 docker run --rm --network none --cpus 16 --user "$(id -u):$(id -g)" -e HOME=/tmp -e HF_HUB_OFFLINE=1 -e GIONG_W=/w \
   -v "$W":/w -v "$HERE":/code:ro -v "$COSY/src":/work/src:ro -v "$COSY/pretrained_models":/work/pretrained:ro -v "$COSY/wetext":/models/wetext:ro \

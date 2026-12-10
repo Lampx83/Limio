@@ -66,7 +66,8 @@ def main():
         w = hear(load(), os.path.join(clips, o.check + ".mp4"), shot_line(o.check))
         print(json.dumps({"ok": w.ok, "heard": w.heard}, ensure_ascii=False))
         return
-    import rosie
+    import giong, rosie
+    voices = os.environ.get("GIONG_W", os.path.join(os.path.dirname(os.path.dirname(clips)), "giong"))
     rel = os.path.join("assets", o.folder)
     path = os.path.join(templates, rel, "phim.json")
     old = {f["key"]: f.get("speech") for f in json.load(open(path))["films"]} if os.path.exists(path) else {}
@@ -83,13 +84,14 @@ def main():
         film["speech"] = {}
         for i, shot in enumerate(LESSON_FILMS[key]["shots"], 1):
             source = os.path.join(clips, f"{key}-c{i}.mp4"); target = os.path.join(templates, rel, key, f"canh-{i}.mp4")
-            w = hear(model, source, shot["en"])
+            w = hear(model, source, shot["en"])                       # mốc câu dò trên clip gốc
+            audio = giong.chosen(voices, f"{key}-c{i}", source)       # giọng đã đưa về giọng mẫu của nhân vật (thầy 10/12/2026)
             if w.mute:
                 chain = ",".join(f"volume=0:enable='between(t,{x},{y})'" for x, y in w.mute)
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", source, "-c:v", "copy", "-af", chain, "-c:a", "aac", "-b:a", "192k", target + ".part.mp4"], check=True)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", audio, "-c:v", "copy", "-af", chain, "-c:a", "aac", "-b:a", "192k", target + ".part.mp4"], check=True)
                 os.replace(target + ".part.mp4", target)
             else:
-                shutil.copyfile(source, target)
+                shutil.copyfile(audio, target)
             if w.end > w.start: film["speech"][str(i)] = [round(w.start, 2), round(w.end, 2)]
             if not w.ok: doubts.append(f"{key}-c{i}")
             print(f"{key}-c{i} {'' if w.ok else 'CẦN NGHE LẠI '}{w.start:.2f}-{w.end:.2f} câm {w.mute} | {w.heard}", flush=True)
