@@ -24,7 +24,8 @@ OUT = os.path.expanduser(os.environ.get("XEM_OUT", os.path.join(ROOT, "xem")))
 LESSONS = os.environ.get("XEM_LESSONS", os.path.join(ROOT, "xem-lessons.json"))
 SYLL = os.path.join(CODE, "..", "syllabus")
 FRAMES = ("den", "F", "T", "P")
-FRAME_NAME = {"den": "Cảnh 1 — hình nghĩa đen", "F": "Cảnh 2 — tình huống, giải thích nghĩa", "T": "Cảnh 3 — cùng chỗ, dùng thành ngữ", "P": "Cảnh 4 — chỗ mới, dùng thành ngữ"}
+# Tên cho người đọc là Cảnh 1–4; den, F, T, P chỉ là mã tệp bên trong (thầy 10/12/2026: đặt tên thống nhất, dễ hiểu)
+FRAME_NAME = {"den": "1 · Nghĩa đen", "F": "2 · Giải nghĩa", "T": "3 · Dùng thành ngữ lần 1", "P": "4 · Dùng thành ngữ lần 2"}
 G_TEXT, G_MEDIA, G_PRACTICE, G_SHARED = "A. Chữ trên trang thành ngữ", "B. Hình và phim", "C. Bài tập, luyện tập", "D. Phần chung"
 MEDIA = "m"
 NO_MEDIA_BUILD = "--no-media" in sys.argv
@@ -296,7 +297,7 @@ def film_comps(code, films, failed=None, soat=None):
         src = find(f"khung-bai/{code}-{fr}.png")
         rel = media("img", src, f"f-{code}-{fr}.jpg") if src else None
         note = frame_verdict(f"{code}-{fr}", soat, bool(rel))[0] if rel else ("Có kịch bản, đang đợi sinh ảnh" if f else "Chưa có kịch bản")
-        comps.append(comp("frame-" + fr, G_MEDIA, "Khung phim — " + FRAME_NAME[fr], "idiom", "image", rel, "ok" if rel else ("wip" if f else "todo"), note))
+        comps.append(comp("frame-" + fr, G_MEDIA, "Ảnh cảnh " + FRAME_NAME[fr], "idiom", "image", rel, "ok" if rel else ("wip" if f else "todo"), note))
     for n in range(1, 5):
         src = find(f"clips/{code}-c{n}.mp4")
         rel = media("vid", src, f"c-{code}-{n}.mp4") if src else None
@@ -334,11 +335,12 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb):
     f_pass, f_bad = sum(x[2] for x in frames), sum(x[3] for x in frames)
     clips = [g(f"clip-{n}") for n in range(1, 5)]
     out = [
+        dict(k="idioms", done=g("meaning")[1], total=n_books * 30, unit="thành ngữ đã chọn và xếp bài"),
         dict(k="script", done=g("script")[0], total=g("script")[1], unit="kịch bản"),
         dict(k="portraits", done=g("portraits")[0], total=g("portraits")[1], unit="Book đủ chân dung"),
         dict(k="frames", done=f_have, total=f_tot, unit="ảnh khung", note=f"trong đó {f_pass} đạt máy soát, {f_bad} chưa đạt, phần còn lại (Book 1) chưa soát"),
         dict(k="clips", done=sum(x[0] for x in clips), total=sum(x[1] for x in clips), unit="clip"),
-        dict(k="assemble", done=None, total=None, unit="phim", note="trang này chưa đo riêng bước ráp; xem bước 6"),
+        dict(k="assemble", done=None, total=None, unit="phim", note="trang này chưa đo riêng bước ráp; xem bước 7"),
         dict(k="publish", done=g("film")[0], total=g("film")[1], unit="phim đã trên bài web"),
         dict(k="flipbook", done=g("flipbook")[0], total=g("flipbook")[1], unit="Book có sách lật"),
         dict(k="web", done=idioms_onweb, total=g("meaning")[1], unit="thành ngữ có bài trên web", note=f"{books_onweb}/{n_books} Book đã có bài trên web"),
@@ -384,7 +386,7 @@ def main():
     os.makedirs(os.path.join(OUT, "d"), exist_ok=True)
     index["series"] = [
         comp("series-rosie", G_SHARED, "Nhà Rosie: nhân vật gốc, giọng nói, bối cảnh Mỹ", "series", "text",
-             "Mọi phim dùng chung bộ nhân vật và giọng của khoá (28 nhân vật; Rosie có giọng nhân bản). Mỗi Book đổi trang phục nhưng giữ mặt và dáng.", "ok"),
+             "Mọi phim dùng chung bộ 28 nhân vật của khoá. Mỗi Book đổi trang phục nhưng giữ mặt và dáng. Giọng trong clip do LTX tạo theo câu mô tả của từng nhân vật, chưa khoá giọng.", "ok"),
         comp("series-rules", G_SHARED, "Luật làm phim", "series", "text",
              "Cảnh 1–2 cùng một cặp nhân vật; cảnh 3 ở lại chỗ cảnh 2; mỗi câu thoại tối đa 8 từ; trong hình không có chữ; Full HD; ông Arthur luôn đội mũ lưỡi trai; "
              "mỗi Book một bộ trang phục và không đổi trong Book.", "ok"),
