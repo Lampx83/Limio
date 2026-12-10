@@ -13,7 +13,7 @@ UNSAFE = re.compile(
     r"coffin|noose|hot iron|steaming iron|clothes iron|dead|corpse)\b|\bwine\b(?! red)|\brope\b[^.;]{0,40}\bneck\b|\bneck\b[^.;]{0,40}\brope\b")
 
 PLACEHOLDER = re.compile(r"\b(one's|someone's|somebody's|oneself)\b")
-STOP = set("a an the to of in on at for with and or be is are am was were my your his her its our their one's someone's someone somebody something oneself it as".split())
+STOP = set("a an the to of in on at for with and or be is are am was were my your his her its our their one's someone's someone somebody something oneself it it's as".split())
 IRREGULAR = {w.split()[0]: w.split()[1:] for w in (
     "take took taken,break broke broken,get got gotten,go went gone goes,come came,make made,give gave given,keep kept,run ran,hold held,catch caught,"
     "fly flew flown flies,bite bit bitten,ride rode ridden,shake shook shaken,throw threw thrown,eat ate eaten,see saw seen,feel felt,stand stood,sit sat,"
@@ -21,7 +21,7 @@ IRREGULAR = {w.split()[0]: w.split()[1:] for w in (
     "tell told,think thought,buy bought,bring brought,drive drove driven,bury buried,carry carried,lie lay lying,die died dying,tie tied tying,wear wore worn,"
     "write wrote written,sing sang sung,ring rang rung,begin began begun,stick stuck,hang hung,dig dug,win won,lead led,meet met,build built,bend bent,"
     "send sent,spend spent,sleep slept,sweep swept,mean meant,grow grew grown,know knew known,show shown,foot feet,tooth teeth,mouse mice,man men,"
-    "child children,knife knives,leaf leaves,have has had,do does did done"
+    "child children,knife knives,leaf leaves,have has had,do does did done,cry cried cries,try tried tries,life lives,fight fought,wife wives,half halves"
 ).split(",")}
 
 
@@ -32,6 +32,16 @@ def unsafe(text):
 
 def _words(text):
     return re.findall(r"[a-z']+", text.lower().replace("’", "'"))
+
+
+def content_words(idiom):
+    """Những từ mang nghĩa của thành ngữ, câu thoại phải có."""
+    return [w for w in _words(idiom) if w not in STOP and len(w) >= 3]
+
+
+def max_words(idiom):
+    """Số từ tối đa của một câu thoại: 8, riêng thành ngữ dài thì chừa thêm 3 từ quanh nó."""
+    return max(8, len(idiom.split()) + 3)
 
 
 def _has(word, said):
@@ -61,7 +71,7 @@ def line_problems(lines, speakers, idiom):
             bad.append(f"line {i + 1}: not suitable for children ({', '.join(hits)})")
     if len({" ".join(_words(x)) for x in lines}) < len(lines):
         bad.append("two scenes say the same sentence; the four lines must all be different")
-    content = [w for w in _words(idiom) if w not in STOP and len(w) >= 3]
+    content = content_words(idiom)
     for i in (2, 3):
         missing = [w for w in content if not _has(w, _words(lines[i]))]
         if content and len(missing) > (len(content) // 2 if len(content) >= 4 else 0):     # tục ngữ dài người ta hay nói tắt

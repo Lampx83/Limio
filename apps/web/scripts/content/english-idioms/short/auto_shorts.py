@@ -42,7 +42,8 @@ CHANNEL = "english-idioms"
 STYLES = (("v01", 1), ("v03", 2), ("v05", 3), ("v07", 4))       # kiểu dựng → số thứ tự trên trang (thầy đánh số 1–4)
 NARRATOR = "af_heart"
 EVERY = 600
-TRIES = 3                                                        # lỗi tạm (mạng, máy bận) thì thử lại từng ấy lượt
+TRIES = 3                                                        # lỗi tạm (mạng, máy bận) thì thử lại ngay từng ấy lượt
+LATER = 3 * 3600                                                 # sau đó 3 giờ thử một lần, mãi đến khi được (thầy 10/12/2026: không bỏ cuộc)
 WHERE = ('This is one frame of a cartoon. The scene: {scene}. The person speaking right now is: {voice}. '
          'Give the bounding box of that speaker, and of the main other character they are talking to (null if nobody else). '
          'Answer with JSON only: {{"speaker": [left, top, right, bottom], "listener": [left, top, right, bottom]}} using coordinates from 0 to 1000.')
@@ -61,7 +62,16 @@ JUDGE = ('The English idiom "{idiom}" means: {meaning}.\n'
 
 
 class Skip(Exception):
-    """Dữ liệu chưa dùng được (không nghe ra câu thoại…): thử lại vô ích cho đến khi clip đổi."""
+    """Dữ liệu chưa dùng được (không nghe ra câu thoại…): thử lại ngay vô ích, để LATER giây sau hoặc khi clip đổi."""
+
+
+def due(entry, now):
+    """Thành ngữ này đến lượt dựng chưa: chưa gửi được thì luôn còn được thử, hỏng nhiều lần chỉ giãn ra."""
+    if entry.get("sent"):
+        return False
+    if entry.get("skip") or entry.get("tries", 0) >= TRIES:
+        return now - entry.get("failed_at", 0) >= LATER
+    return True
 
 
 # ---------------------------------------------------------------- phần tính, không đụng máy chủ
@@ -378,8 +388,9 @@ def once():
         entry = state.get(code) or {}
         if entry.get("fp") != fp:
             entry = {"fp": fp, "tries": 0}
-        if entry.get("sent") or entry.get("skip") or entry.get("tries", 0) >= TRIES:
+        if not due(entry, time.time()):
             continue
+        entry.pop("skip", None)
         try:
             if not (entry.get("zip") and os.path.exists(entry["zip"])):
                 print(time.strftime("%H:%M"), "dựng", code, card["name"], flush=True)
@@ -392,10 +403,10 @@ def once():
                 print(time.strftime("%H:%M"), "đã gửi", code, card["name"], flush=True)
                 os.replace(entry["zip"], os.path.join(BASE, "gui", "da-gui.zip"))     # chỉ giữ gói vừa gửi; video vẫn ở work/
         except Skip as e:
-            entry["skip"] = str(e)
+            entry.update(skip=str(e), failed_at=int(time.time()))
             print("bỏ qua", code, e, flush=True)
         except Exception as e:  # noqa: BLE001 — một thành ngữ hỏng không chặn các thành ngữ sau
-            entry["tries"] = entry.get("tries", 0) + 1
+            entry.update(tries=entry.get("tries", 0) + 1, failed_at=int(time.time()))
             entry["error"] = f"{type(e).__name__}: {e} {getattr(e, 'stderr', '') or ''}"[:600]
             print("lỗi", code, entry["error"], flush=True)
         state[code] = entry

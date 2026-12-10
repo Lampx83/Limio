@@ -460,20 +460,22 @@ function stepNow(k,W,F){
   const w=n=>W.find(x=>x.name===n)||{state:'off'};
   const x=F[k]||{},left=x.total&&x.done!=null?Math.max(0,x.total-x.done):null;
   const full=left===0;
+  // dừng thì phải nói vì sao (thầy 10/12/2026)
+  const off=n=>['stop','Máy đang tắt',`dịch vụ ${n} đang không chạy${w(n).last?`; dòng cuối trong nhật ký: ${w(n).last}`:''}`];
   if(k==='script'){
-    const g=w('idiom-books-gen'),v=w('idiom-viet-lai');
-    if(v.state==='busy')return ['run','Đang viết lại',left!=null?`theo luật mới ngày 10/12, còn ${left} kịch bản`:''];
-    if(g.state==='busy')return ['run','Đang viết',''];
+    const v=w('idiom-viet-lai');
+    if((v.state==='busy'||v.state==='idle'||v.state==='on')&&!full)return ['run','Đang viết lại',v.why||(left!=null?`còn ${left} kịch bản, máy lặp đến khi xong`:'')];
     if(full)return ['done','Đã viết xong',''];
-    return ['stop','Máy viết đang dừng',left!=null?`còn ${left} kịch bản chưa đạt`:''];
+    if(v.state==='done')return ['stop','Cần admin quyết',`còn ${left} thành ngữ người lớn máy không được tự viết, chờ thầy quyết thay hay bỏ`];
+    return ['stop','Máy viết đã dừng',v.why||(left!=null?`còn ${left} kịch bản chưa đạt; máy chưa ghi lý do`:'máy chưa ghi lý do')];
   }
   if(k==='portraits'||k==='frames'){
     const f=w('idiom-books-film'),d=f.doing||[],what=k==='portraits'?'chân dung':'ảnh cảnh';
     if(full)return ['done','Đã vẽ xong',''];
     if(f.state==='busy'&&d.includes(k))return ['run','Đang vẽ',k==='portraits'&&f.book?`đang ở Book ${f.book}`:''];
     if(f.state==='busy')return ['wait','Đang chờ',k==='frames'?'máy đang vẽ chân dung trước, rồi mới tới ảnh cảnh':'máy đang vẽ ảnh cảnh'];
-    if(f.state==='idle')return ['wait','Đang chờ',`máy bật nhưng hơn 20 phút chưa gửi ${what} nào`];
-    return ['stop','Máy đang tắt',''];
+    if(f.state==='idle')return ['wait','Đang chờ',`máy vẽ gửi mỗi lúc 4 ảnh sang hàng đợi Vidgen, ảnh trước chưa trả về nên hơn 20 phút chưa gửi thêm ${what}`];
+    return off('idiom-books-film');
   }
   if(k==='clips'){
     if(w('idiom-film').state==='busy')return ['run','Đang làm','clip Book 1'];
@@ -482,31 +484,32 @@ function stepNow(k,W,F){
   if(k==='assemble'||k==='flipbook'){
     const b=w(k==='assemble'?'idiom-build':'idiom-book');
     if(b.state==='busy')return ['run',k==='assemble'?'Đang ráp':'Đang dựng','Book 1'];
-    if(b.state==='off')return ['stop','Máy đang tắt',''];
+    if(b.state==='off')return off(k==='assemble'?'idiom-build':'idiom-book');
     return k==='assemble'?['auto','Đang đợi đủ clip','máy đã bật: bài nào của Book 1 đủ clip đạt thì tự ráp, không cần ai bấm']
       :['auto','Đang đợi có phim mới','máy đã bật: có thêm bài của Book 1 ráp xong phim thì tự dựng lại sách, không cần ai bấm'];
   }
   if(k==='live'){
     if(full)return ['done','Xong',''];
     const f=w('idiom-books-film');
-    return f.state==='off'?['stop','Máy đang tắt',left!=null?`còn ${left}`:'']:['wait','Đang làm dần',left!=null?`còn ${left} nhân vật của Book 2–35`:''];
+    return f.state==='off'?off('idiom-books-film'):['wait','Đang làm dần',left!=null?`còn ${left} nhân vật của Book 2–35`:''];
   }
   if(k==='shorts'){
     const s=w('idiom-shorts');
     if(s.state==='busy')return ['run','Đang dựng','video dọc Book 1'];
-    if(s.state==='off')return ['stop','Máy đang tắt',''];
+    if(s.state==='off')return off('idiom-shorts');
     return ['auto','Tự chạy','thành ngữ nào đủ 4 clip đạt thì tự dựng 4 video dọc rồi đăng lên trang Shorts'];
   }
   if(k==='pictures'){
     if(full)return ['done','Xong',''];
-    if(w('idiom-tranh-tu-dong').state==='off')return ['stop','Máy đang tắt',left!=null?`còn ${left}`:''];
+    if(w('idiom-tranh-tu-dong').state==='off')return off('idiom-tranh-tu-dong');
     return ['auto','Tự chạy','15 phút một lượt vẽ tranh còn thiếu; ảnh xếp hàng chung ở Vidgen nên có lúc phải chờ vài tiếng'];
   }
   if(k==='publish'){
-    return w('idiom-video-en').state==='off'?['stop','Máy đang tắt','']:['auto','Tự chạy','15 phút một lần đưa phim mới vào bài'];
+    return w('idiom-video-en').state==='off'?off('idiom-video-en'):['auto','Tự chạy','15 phút một lần đưa phim mới vào bài'];
   }
   if(full)return ['done','Xong',''];
-  return ['stop','Không có máy chạy',left!=null?`còn ${left}`:''];
+  const manual={ar:'phần AR để làm sau, chưa làm tự động',models3d:'mô hình 3D để làm sau, chưa làm tự động',cards:'flashcard còn dựng bằng tay',song:'bài hát còn làm bằng tay'};
+  return ['stop','Không có máy chạy',[manual[k]||'bước này chưa có máy tự làm',left!=null?`còn ${left}`:''].filter(Boolean).join('; ')];
 }
 function paintLive(){
   const box=document.getElementById('livebox');

@@ -481,9 +481,9 @@ def unchecked(keys):
 
 
 def note(key, problems):
-    """Hết lượt vẽ lại: để một việc `idiom-note` trên trang Hàng đợi (không thợ nào nhận) và thư tiến độ đọc được."""
+    """Hỏng hết một đợt vẽ lại: ghi một việc `idiom-note` trên trang Hàng đợi (không thợ nào nhận) để biết; máy tự làm lại sau."""
     try:
-        call("POST", "/jobs", {"jobs": [{"kind": "idiom-note", "label": f"CẦN XEM · {key}: {'; '.join(problems)}"[:120], "group": "idiom-film-mau",
+        call("POST", "/jobs", {"jobs": [{"kind": "idiom-note", "label": f"SẼ TỰ LÀM LẠI · {key}: {'; '.join(problems)}"[:120], "group": "idiom-film-mau",
                                           "group_label": "English Idioms: phim mẫu", "media": media_of(key), "params": {"key": key, "problems": problems},
                                           "est_seconds": 1, "gpu_plan": "none", "dedupe_key": f"idiom-note:{key}:{seed_of(key)}"}]})
     except OSError as e: print("không ghi được lời nhắc", key, e, flush=True)
@@ -558,6 +558,7 @@ def serve_keys(keys, shots):
         return True
     while True:
         soat.retry_errors(st, time.time())
+        if soat.retry_reviews(verdicts, seeds, {k for k in st if st[k].get("file")}, time.time()): save(SEEDS, seeds); save(SOAT, verdicts)
         sweep(keys)
         pump_images(keys)
         waiting = unchecked(keys)

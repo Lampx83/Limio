@@ -29,5 +29,18 @@ class Plans(unittest.TestCase):
         self.assertEqual(got, {"L": [{"n": 1, "image": "L-1.webp", "alt": "a"}], "M": [{"n": 3, "audio": "M-3.mp4"}]})
 
 
+class MayDraw(unittest.TestCase):
+    """Hỏng nhiều lần thì nghỉ rồi vẽ tiếp, không bỏ."""
+
+    def test_con_luot_thi_ve(self):
+        self.assertTrue(v.may_draw({"tries": v.TRIES - 1}, 1000))
+
+    def test_het_luot_thi_nghi_roi_duoc_luot_moi(self):
+        s = {"tries": v.TRIES, "rested_at": 1000}
+        self.assertFalse(v.may_draw(s, 1001))
+        self.assertTrue(v.may_draw(s, 1000 + v.LATER))
+        self.assertEqual((s["tries"], s["rounds"]), (0, 1))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -81,5 +81,22 @@ class Others(unittest.TestCase):
         self.assertEqual({r["channel"] for r in rows}, {"english-idioms"})
 
 
+class Due(unittest.TestCase):
+    """Không bao giờ bỏ hẳn một thành ngữ."""
+
+    def test_moi_thi_lam_gui_roi_thi_thoi(self):
+        self.assertTrue(s.due({}, 1000))
+        self.assertFalse(s.due({"sent": True}, 1000))
+
+    def test_hong_nhieu_lan_thi_gian_ra_chu_khong_bo(self):
+        entry = {"tries": s.TRIES + 5, "failed_at": 1000}
+        self.assertFalse(s.due(entry, 1000 + 60))
+        self.assertTrue(s.due(entry, 1000 + s.LATER))
+
+    def test_bo_qua_vi_du_lieu_cung_duoc_thu_lai(self):
+        self.assertFalse(s.due({"skip": "x", "failed_at": 1000}, 1001))
+        self.assertTrue(s.due({"skip": "x", "failed_at": 1000}, 1000 + s.LATER))
+
+
 if __name__ == "__main__":
     unittest.main()
