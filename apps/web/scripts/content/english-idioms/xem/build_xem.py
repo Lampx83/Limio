@@ -445,7 +445,7 @@ def main():
     os.makedirs(os.path.join(OUT, "d"), exist_ok=True)
     index["series"] = [
         comp("series-rosie", G_SHARED, "Nhà Rosie: nhân vật gốc, giọng nói, bối cảnh Mỹ", "series", "text",
-             "Mọi phim dùng chung bộ 28 nhân vật của khoá. Mỗi Book đổi trang phục nhưng giữ mặt và dáng. Giọng trong clip do LTX tạo, khi ráp phim thì đổi về giọng mẫu cố định của từng nhân vật (CosyVoice2).", "ok"),
+             "Mọi phim dùng chung bộ 28 nhân vật của khoá. Mỗi Book đổi trang phục nhưng giữ mặt và dáng. Phim giữ nguyên giọng do LTX tạo trong clip.", "ok"),
         comp("series-rules", G_SHARED, "Luật làm phim", "series", "text",
              "Cảnh 1–2 cùng một cặp nhân vật; cảnh 3 ở lại chỗ cảnh 2; mỗi câu thoại tối đa 8 từ; trong hình không có chữ; Full HD; ông Arthur luôn đội mũ lưỡi trai; "
              "mỗi Book một bộ trang phục và không đổi trong Book.", "ok"),
@@ -456,8 +456,6 @@ def main():
             continue
         w = web_by_book.get(b)
         lesson_ns = sorted(w["lessons"]) if w else list(range(5 * b - 4, 5 * b + 1))
-        if b == 34:
-            lesson_ns = [n for n in lesson_ns if n != 166]       # bài 166 đang nằm ở Book 33 trên web
         bd = bdata.get(b)
         if bd:
             cast_ids = [f"{c}_b{b}" for c in bd["cast"]]
