@@ -28,9 +28,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target:
-          - { name: server-224, runner: '["self-hosted","Linux"]', optional: false }
-          - { name: aws, runner: '["limio-aws"]', optional: true }
+        # Giữ HUST: đặt repo variable HUST_DEPLOY_HOLD=true thì chỉ còn server-224 (limio.vn); server HUST (aws) không nhận
+        # việc nào. Dùng khi HUST đang demo hoặc đang thi. Mở lại: `gh variable set HUST_DEPLOY_HOLD --body false`
+        # rồi chạy workflow này (workflow_dispatch).
+        target: >-
+          ${{ fromJSON(vars.HUST_DEPLOY_HOLD == 'true'
+          && '[{"name":"server-224","runner":"[\"self-hosted\",\"Linux\"]","optional":false}]'
+          || '[{"name":"server-224","runner":"[\"self-hosted\",\"Linux\"]","optional":false},{"name":"aws","runner":"[\"limio-aws\"]","optional":true}]') }}
     runs-on: ${{ fromJSON(matrix.target.runner) }}
     # Đích phụ (AWS) hỏng không được chặn create-release của server 224.
     continue-on-error: ${{ matrix.target.optional }}
