@@ -19,7 +19,7 @@ from worker import OUT, md5 as source_md5, path_of
 TEMPLATES = os.environ.get("TEMPLATES", os.path.expanduser("~/idiom-templates"))
 STATE = os.path.join(OUT, "..", "build.json")
 KIND, WORKER = "idiom-publish", "limio-idiom-build"
-VERSION = "v3"                                             # đổi khi đổi khuôn: bài đã gửi sẽ được ráp và gửi lại
+VERSION = "v4"                                             # đổi khi đổi khuôn: bài đã gửi sẽ được ráp và gửi lại
 # mã bài → (chữ to trên video mở bài, câu chủ đề); mã 600+n là Lesson n của khoá sau lần xếp bài dễ lên trước
 LESSON_TOPICS = {2: ("Numbers", "Idioms with numbers"), 3: ("Animals", "Idioms with animals"), 501: ("Gossip", "When gossip spreads fast"),
                  601: ("Effort", "Working hard and taking it easy"), 602: ("Learning", "When learning gets tough"),
@@ -139,8 +139,6 @@ def assemble(lesson):
         tts(shot["en"], speaker(shot)[1], 0.92, os.path.join(intro, f"q{n}-cau.wav"))
     for part in ("intro", "outro"):
         tts(data[part]["en"], NARRATOR, 0.95, os.path.join(intro, data[part]["audio"]))
-    # thầy 10/12/2026: Book nào cũng vậy, giọng mỗi nhân vật phải giống nhau giữa các clip; loi.py lấy tiếng đã đổi
-    run("sh", os.path.join(HERE, "..", "film", "giong.sh"), *clip_keys(lesson), timeout=7200)
     home = os.path.expanduser("~")
     run("docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "HF_HUB_OFFLINE=1",
         "-v", f"{home}/idiom-film:/film", "-v", f"{TEMPLATES}:/templates", "-v", f"{home}/vidgen-render/voiceclone/hf:/hf:ro",

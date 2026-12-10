@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
 import books
+import live_books
 import soat
 import ship
 from samples import CAST, STYLE, IDIOMS
@@ -327,17 +328,22 @@ def body_for(key, shots):
         prompt = c["prompt"].replace("The picture stays pure clean film footage from the first frame to the last.", "").strip()
         return {"kind": "clip", "size": "16:9", "seconds": c["sec"], "seed": seed, "image": b64(path_of(c["frame"])), "prompt": f"{prompt} {CLEAN}"}
     if key.startswith("fam-"):                                    # chân dung động trang giới thiệu (FAMILY)
-        who = key[4:].rsplit("-", 1)[0]; subject = FAMILY[who]
+        who = key[4:].rsplit("-", 1)[0]; base = live_books.base_of(who)
         version = key.rsplit("-", 1)[1]
-        if version == "c1":                                       # bản đầu: ai cũng quay hai bên (thầy chê giống nhau)
+        book = who != base                                        # nhân vật Book 2–35 (chân dung nv_<id>_b<N>)
+        subject = live_books.subject_of(base) if book else FAMILY[who]
+        if book:
+            act = f"{live_books.act_of(base, FAMILY_MOVE)}; {LOCKED}"
+        elif version == "c1":                                       # bản đầu: ai cũng quay hai bên (thầy chê giống nhau)
             act = ("slowly turns its head to look to one side, then to the other side, then back to the camera, blinks slowly, the ears twitch and the tail curls softly"
                    if who == "marmalade" else
                    "slowly turns the head to look to one side, then to the other side, then back to the camera with a warm smile, blinks naturally and breathes softly")
         else:
             act = FAMILY_MOVE_MORE.get(version, {}).get(who, FAMILY_MOVE[who])
             if version in ("c4", "c5"): act += f"; {LOCKED}"
-        pose = "sits in the same spot facing the camera" if who in PETS else "stays standing in the same spot facing the camera"
-        still = "" if who in (*PETS, "alfie") else ", the arms stay relaxed at the sides"
+        pet = live_books.is_pet(base)
+        pose = "sits in the same spot facing the camera" if pet else "stays standing in the same spot facing the camera"
+        still = "" if pet or base == "alfie" else ", the arms stay relaxed at the sides"
         move = f"{subject.capitalize()} {pose} and gently comes alive: {act}{still}"
         p = (f"Animated feature film shot, smooth gentle animation, same character and art style as the picture. {move}. "
              f"Static camera, the plain warm studio backdrop stays the same, the whole character stays inside the frame. Nobody speaks, only quiet room tone. {CLEAN}")

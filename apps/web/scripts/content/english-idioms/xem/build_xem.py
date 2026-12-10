@@ -347,7 +347,6 @@ MODELS = [
     ("Qwen-Image-2512", "31/12/2025", "qwen_image_2512_fp8_e4m3fn", "Vẽ chân dung nhân vật và tranh mực", f"{_M}/genai/models/image/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors"),
     ("Qwen-Image-Edit-2511", "23/12/2025", "qwen_image_edit_2511_fp8mixed", "Vẽ ảnh 4 cảnh theo chân dung, giữ mặt và trang phục", f"{_M}/genai/models/image/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors"),
     ("LTX-2.5 22B", "11/08/2026", "ltx-2.5-22b-distilled, nén int8", "Làm clip phim có lời thoại và chân dung cử động", f"{_M}/genai/models/video/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"),
-    ("CosyVoice2", "12/2024", "CosyVoice2-0.5B", "Đổi giọng trong clip về một giọng cố định cho mỗi nhân vật", f"{_M}/cosyvoice/pretrained_models/CosyVoice2-0.5B"),
     ("Whisper", "06/11/2023", "faster-whisper large-v3", "Nghe lại lời thoại, canh phụ đề", "~/vidgen-render/voiceclone/hf/whisper/models--Systran--faster-whisper-large-v3"),
     ("ACE-Step", "01/2026", "ACE-Step 1.5 (acestep-v15-turbo)", "Làm nhạc bài hát", "~/vidgen-render/music/ACE-Step-1.5/checkpoints/acestep-v15-turbo"),
     ("Kokoro", "27/01/2025", "Kokoro v1.0, giọng af_heart", "Đọc thành ngữ và câu ví dụ", f"{_M}/tts-router/hf/kokoro/kokoro-v1_0.pth"),
@@ -374,6 +373,17 @@ def live_clips():
     return out
 
 
+def model_prompts():
+    """Nguyên văn câu lệnh gửi mô hình ở từng bước (cau_lenh.py, chạy riêng vì nó nạp cả mã dây chuyền)."""
+    try:
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cau_lenh.py")
+        got = subprocess.run([sys.executable, script], capture_output=True, text=True, timeout=300, check=True)
+        return json.loads(got.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        print("không lấy được câu lệnh:", type(e).__name__, flush=True)
+        return {}
+
+
 def flow_progress(T, books_onweb, n_books, idioms_onweb):
     """Mức đã làm của từng bước quy trình (xem.html, kiểu xem «Quy trình»). Mỗi mục: khoá, đã có, tổng, đơn vị, ghi chú.
     Số đếm theo thành phần mà trang này đã đo; bước nào trang chưa đo riêng thì không có số (done = None), không đoán."""
@@ -397,7 +407,7 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb):
         dict(k="ipa", done=g("ipa")[0], total=g("ipa")[1], unit="thành ngữ có IPA trên web", note=f"mẹo nhớ trên web: {g('tip')[0]}/{g('tip')[1]}"),
         dict(k="song", done=g("song")[0], total=g("song")[1], unit="Book có bài hát"),
         dict(k="ar", done=g("ar")[0], total=g("ar")[1], unit="thành ngữ có nhân vật AR"),
-        dict(k="live", done=len(live_faces()), total=12, unit="nhân vật Book 1 có chân dung cử động"),
+        dict(k="live", done=len(live_faces()), total=n_books * 12, unit="nhân vật có chân dung cử động (cả 35 Book)"),
     ]
     return out
 
@@ -574,6 +584,7 @@ def main():
         index["models"] = model_list()
         index["live"] = live_clips()
         index["flow"] = flow_progress(T, sum(1 for x in index["books"] if x["onweb"]), len(index["books"]), sum(x["idioms"] for x in index["books"] if x["onweb"]))
+        index["prompts"] = model_prompts()
         json.dump(index, open(os.path.join(OUT, "d", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     page = os.path.join(HERE, "xem.html")
     if os.path.exists(page):

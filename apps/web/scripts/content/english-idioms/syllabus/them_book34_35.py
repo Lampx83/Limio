@@ -25,8 +25,9 @@ def main():
     add = load("book34-35.json")
     pool, syl, names = load("pool.json"), load("syllabus.json"), load("module_names.json")
     have = {x["id"] for x in pool}
-    old = {norm(x["i"]): x["i"] for x in pool if not x["id"].startswith(("b34-", "b35-"))}
     new = [dict(i, qq=None) for l in add["lessons"] for i in l["idioms"]]
+    mine = {i["id"] for i in new}
+    old = {norm(x["i"]): x["i"] for x in pool if x["id"] not in mine}
     clash = [(i["i"], old[norm(i["i"])]) for i in new if norm(i["i"]) in old]
     if clash:
         sys.exit(f"trùng kho cũ: {clash}")

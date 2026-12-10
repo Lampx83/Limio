@@ -147,6 +147,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 .now-wait{background:#fef3c7;color:#92400e}.now-auto{background:#dbeafe;color:#1e40af}.now-done{background:#dcfce7;color:#166534}.now-stop{background:#e2e8f0;color:#475569}
 @keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.now-run::before{animation:none}}
 .flow .step.is-run{border:2px solid #16a34a}.flow .dia .n.is-run{border:2px solid #16a34a;background:#dcfce7}
+.flow .prs{display:grid;gap:.35rem}.flow .pr{border-left:3px solid #c9d4ee;padding:.1rem 0 .1rem .6rem;font-size:.85em;line-height:1.45;overflow-wrap:anywhere}.flow .pr b{display:block;font-weight:600;white-space:normal}.flow .pr{white-space:pre-wrap}.flow .goc summary{cursor:pointer;color:#2a50d0;font-weight:600}.flow .goc .prs{margin-top:.4rem}
 </style>
 </head>
 <body>
@@ -405,7 +406,7 @@ const PEEK={
   pictures:{t:'Tranh mực và tiếng đọc',keys:['picture'],body:B=>B.lessons.map(l=>`<h6>${esc(l.title)}</h6><div class="pg">${l.idioms.map(I=>{const p=cp(I,'picture').v,s=cp(I,'audio').v;return `<figure class="pk">${p?`<a href="${esc(p)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p)}" alt=""></a>`:none('chưa có tranh')}<figcaption>${nb(I,'picture','Tranh mực',p)} ${goA(B,l,I)}</figcaption>${s?`<audio controls preload="none" src="${esc(s)}"></audio>`:''}</figure>`}).join('')}</div>`).join('')},
   ipa:{t:'Phiên âm và mẹo nhớ',keys:['ipa'],body:B=>each(B,(I,a)=>{const p=cp(I,'ipa').v,t=cp(I,'tip').v;return `<div class="pk">${a} ${p?esc(p):none('chưa có phiên âm trên web')}<br>${t?`<span class="shared">${esc(t)}</span>`:none('chưa có mẹo nhớ')}</div>`})},
   ar:{t:'AR (quét tranh)',keys:['ar'],body:B=>each(B,(I,a)=>{const c=cp(I,'ar');return `<div class="pk">${a} ${c.st==='ok'?'<span class="st st-ok">✓</span> có AR':none(c.note||'chưa có AR')}</div>`})},
-  live:{t:'Chân dung cử động (Book 1)',keys:null,body:()=>{const v=INDEX.live||[];return v.length?`<div class="pg">${v.map(x=>`<figure><video muted loop autoplay playsinline src="${esc(x.v)}"></video><figcaption>${noteBtn(`live:${x.id}`,`Chân dung cử động ${x.id}`,x.v)}<b>${esc(x.id)}</b></figcaption></figure>`).join('')}</div>`:none('chưa có clip')}},
+  live:{t:'Chân dung cử động',keys:null,body:()=>{const v=INDEX.live||[];return v.length?`<div class="pg">${v.map(x=>`<figure><video muted loop autoplay playsinline src="${esc(x.v)}"></video><figcaption>${noteBtn(`live:${x.id}`,`Chân dung cử động ${x.id}`,x.v)}<b>${esc(x.id)}</b></figcaption></figure>`).join('')}</div>`:none('chưa có clip')}},
   flipbook:{t:'Sách lật',keys:['flipbook'],body:B=>{const v=bcp(B,'flipbook').v||[];return `<p>${v.length?v.map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('<br>'):none('Book này chưa có sách lật')}</p>`}}
 };
 function bookCount(b,keys){let d=0,n=0;for(const k of keys){const x=(b.t||{})[k];if(x){d+=x[0];n+=x[1]}}return [d,n]}
@@ -456,10 +457,11 @@ function stepNow(k,W,F){
   const x=F[k]||{},left=x.total&&x.done!=null?Math.max(0,x.total-x.done):null;
   const full=left===0;
   if(k==='script'){
-    const g=w('idiom-books-gen');
+    const g=w('idiom-books-gen'),v=w('idiom-viet-lai');
+    if(v.state==='busy')return ['run','Đang viết lại',left!=null?`theo luật mới ngày 10/12, còn ${left} kịch bản`:''];
     if(g.state==='busy')return ['run','Đang viết',''];
     if(full)return ['done','Đã viết xong',''];
-    return ['stop','Không viết nữa',left!=null?`máy đã chạy hết lượt, còn ${left} kịch bản chưa đạt`:''];
+    return ['stop','Máy viết đang dừng',left!=null?`còn ${left} kịch bản chưa đạt`:''];
   }
   if(k==='portraits'||k==='frames'){
     const f=w('idiom-books-film'),d=f.doing||[],what=k==='portraits'?'chân dung':'ảnh cảnh';
@@ -477,7 +479,13 @@ function stepNow(k,W,F){
     const b=w(k==='assemble'?'idiom-build':'idiom-book');
     if(b.state==='busy')return ['run',k==='assemble'?'Đang ráp':'Đang dựng','Book 1'];
     if(b.state==='off')return ['stop','Máy đang tắt',''];
-    return ['auto','Tự chạy khi có bài mới','Book 1'];
+    return k==='assemble'?['auto','Đang đợi đủ clip','máy đã bật: bài nào của Book 1 đủ clip đạt thì tự ráp, không cần ai bấm']
+      :['auto','Đang đợi có phim mới','máy đã bật: có thêm bài của Book 1 ráp xong phim thì tự dựng lại sách, không cần ai bấm'];
+  }
+  if(k==='live'){
+    if(full)return ['done','Xong',''];
+    const f=w('idiom-books-film');
+    return f.state==='off'?['stop','Máy đang tắt',left!=null?`còn ${left}`:'']:['wait','Đang làm dần',left!=null?`còn ${left} nhân vật của Book 2–35`:''];
   }
   if(k==='publish'){
     return w('idiom-video-en').state==='off'?['stop','Máy đang tắt','']:['auto','Tự chạy','15 phút một lần đưa phim mới vào bài'];
@@ -529,27 +537,27 @@ function modelTable(){
 
 // Mỗi bước ăn vào cái gì (thầy 10/12/2026: «với mỗi một bước này, cho tôi biết đầu vào là gì»)
 const INPUTS={
- idioms:['Danh mục thành ngữ của chương trình tham khảo (bài 1–50)','Từ điển Wiktionary và các cụm Qwen đề xuất','Khung khoá: 35 Book × 5 bài × 6 thành ngữ'],
- script:['Từng thành ngữ kèm nghĩa, độ khó và tên bài (<code>syllabus/syllabus.json</code>)','Tên của Book (<code>syllabus/module_names.json</code>)','Bộ 28 nhân vật: tuổi, ngoại hình, giọng (<code>film/series_cast.py</code>)','Luật viết kịch bản (trong <code>film/book_gen.py</code>)'],
- portraits:['Ảnh gốc của nhân vật','Câu tả trang phục của nhân vật trong Book đó (bước 2 viết)'],
- frames:['Câu tả hình của cảnh (trong kịch bản)','Chân dung của các nhân vật có mặt trong cảnh','Riêng cảnh 3: ảnh đã đạt của cảnh 2'],
- clips:['Ảnh đầu cảnh đã đạt','Từ kịch bản: động tác trước khi nói, câu thoại, kiểu giọng, phản ứng sau khi nói'],
- assemble:['4 clip đã đạt của phim','Câu thoại (làm phụ đề)','Giọng mẫu của từng nhân vật'],
- publish:['Phim đã ráp và phụ đề','Bài học trên web chứa thành ngữ đó'],
- web:['Danh sách thành ngữ đã xếp bài (bước 1)','Nội dung khoá đang chạy: thành ngữ cũ giữ lại chữ, thành ngữ mới thì Qwen viết'],
- song:['Lời bài hát chứa các thành ngữ (<code>song/*.lyrics.txt</code>)','Clip phim của nhánh A (làm hình nền)'],
- pictures:['Thành ngữ và câu ví dụ trong bài đã soạn'],
- ipa:['Chữ của từng thành ngữ','Từ điển phát âm CMU','Nghĩa và ví dụ trên bài web (để viết mẹo nhớ)'],
- ar:['Tranh mực của từng bài (bước 3)'],
- live:['Chân dung nhân vật (bước 3 của nhánh A)'],
- flipbook:['Chữ của bài học','Tranh mực','Phim đã ráp','Bài hát','Chân dung nhân vật']
+ idioms:['Danh mục thành ngữ của chương trình tham khảo (bài 1–50)','Từ điển Wiktionary: cụm nào cũng phải có mục thật','Các cụm Qwen đề xuất thêm','Nhãn nhóm tình huống và độ khó 1–3 do Qwen gắn (1 thông dụng, 2 vừa, 3 hiếm)','Luật xếp bài: 6 cụm một bài, dễ trước khó sau, không giữ cấu trúc bài của chương trình tham khảo','Danh sách tên bài không được dùng (<code>syllabus/banned_titles.json</code>)','Khung khoá: 35 Book × 5 bài × 6 thành ngữ'],
+ script:['Thành ngữ, nghĩa, độ khó, tên bài (<code>syllabus/syllabus.json</code>)','Tên của Book (<code>syllabus/module_names.json</code>)','Bộ 28 nhân vật: tên, tuổi, vai, ngoại hình, giọng (<code>film/series_cast.py</code>)','12 nhân vật được chọn cho Book và trang phục mới của từng người','Mỗi phim được xếp sẵn: hai người đóng chính, có thêm người thứ ba hay không, và nơi diễn ra từng cảnh (<code>film/book_plan.py</code>)','Câu lệnh cho Qwen: kiểu phim, nội dung từng cảnh, luật lời thoại, luật an toàn, luật tả hình (nguyên văn ở dưới)','Luật máy kiểm lại kịch bản (<code>film/book_rules.py</code>), danh sách thành ngữ người lớn không viết'],
+ portraits:['Ảnh gốc của nhân vật (để giữ đúng mặt, tóc, dáng)','Câu tả trang phục của nhân vật trong Book đó: mỗi người một màu chính riêng, ông Arthur luôn đội mũ','Câu lệnh giữ nguyên người, chỉ đổi quần áo, nền phòng chụp ấm (nguyên văn ở dưới)','Cỡ ảnh Full HD','Danh sách những thứ cấm vẽ và chất lượng cao: <b>chỉ Book 1 có</b>. Book 2–35 vẽ qua hàng Vidgen, hiện không gửi kèm'],
+ frames:['Câu tả hình của cảnh, lấy từ kịch bản, kèm số người và số con vật phải có','Ảnh kèm theo, tối đa 3: chân dung của các nhân vật có mặt trong cảnh','Riêng cảnh 3: thêm ảnh đã đạt của cảnh 2 để giữ nguyên nơi chốn','Câu tả phong cách chung: phim hoạt hình 3D gia đình','Câu dặn giữ đúng mặt, tóc, lông, quần áo như ảnh kèm (có ông Arthur thì thêm câu tả mũ, tóc, râu)','Cỡ ảnh Full HD'],
+ clips:['Ảnh đầu cảnh đã đạt','Câu tả phong cách chung (như bước 4)','Từ kịch bản: động tác trong 3 giây im lặng đầu','Từ kịch bản: câu thoại','Câu tả giọng của nhân vật nói câu đó','Từ kịch bản: phản ứng trong 2–3 giây cuối','Câu dặn: mỗi người đúng hai tay, không chữ nào trên hình','Cỡ Full HD, dài khoảng 8 giây','Chân dung chưa đưa vào bước này: mô hình đang dùng chỉ nhận ảnh đầu cảnh'],
+ assemble:['4 clip đã đạt của phim, giữ nguyên hình và giọng gốc','Câu thoại trong kịch bản (làm phụ đề)','Mốc thời gian lúc có người nói (Whisper nghe từng clip)','Tên thành ngữ, nghĩa ngắn gọn và câu đố «đoán nghĩa» (cho đoạn đếm ngược và thẻ nghĩa)','Giọng đọc dẫn chuyện (Kokoro) đọc tên thành ngữ, lời mở bài và kết bài','Cho video giới thiệu bài: chủ đề bài, ảnh cảnh 1 của từng phim, khuôn mặt cắt từ chân dung, câu thoại cảnh 1 đọc lại','Khuôn video 16:9 đầy khung (<code>rosie.html</code>)'],
+ publish:['Phim đã ráp','Tệp phụ đề của từng phim','Bài học trên web chứa thành ngữ đó'],
+ web:['Danh sách thành ngữ đã xếp bài: cụm, nghĩa, tên bài (bước 1)','Chữ của khoá đang chạy: thành ngữ cũ giữ lại','Câu lệnh cho Qwen viết phần còn thiếu của từng thành ngữ (nguyên văn ở dưới)','Câu lệnh cho Qwen viết mô tả bài, tổng kết, đề nói (nguyên văn ở dưới)','Luật máy kiểm lại chữ (<code>syllabus/newtext_rules.py</code>)'],
+ song:['Lời bài hát chứa các thành ngữ (<code>song/*.lyrics.txt</code>)','Câu tả kiểu nhạc và giọng hát','Nhịp (BPM), độ dài, ngôn ngữ hát, hạt giống','Clip phim của nhánh A, chỉ lấy đoạn không có người nói (làm hình nền)','Mốc từng chữ do Whisper gióng (cho karaoke và điền từ)'],
+ pictures:['Thành ngữ và nghĩa: Qwen dựa vào đó nghĩ ra cảnh vẽ','Luật viết cảnh cho Qwen (nguyên văn ở dưới)','Câu tả phong cách tranh mực, giống nhau cho mọi tranh','Danh sách những thứ cấm vẽ','Khổ ngang 16:9','Cho tiếng đọc: thành ngữ và hai câu ví dụ, giọng af_heart, tốc độ 0,95'],
+ ipa:['Chữ của từng thành ngữ','Từ điển phát âm CMU (giọng Mỹ)','Từ không có trong từ điển thì hỏi Qwen','Trang Wiktionary của thành ngữ (làm liên kết «Đọc thêm», chỉ khi trang có thật)','Cho mẹo nhớ: nghĩa, hai câu ví dụ và 5 mẹo mẫu','Luật mẹo nhớ: 1–2 câu tiếng Anh, 50–280 ký tự, không nói nguồn gốc, không chép lại nghĩa'],
+ ar:['Tranh trên bài web của từng bài (bước 3)','Tranh in trong sách lật, mỗi bài 6 tranh','Ảnh cả trang sách (để thử nhận diện khi chụp trang)'],
+ live:['Chân dung nhân vật của đúng Book đó (bước 3 của nhánh A)','Nét diễn riêng của từng nhân vật (nghiêng đầu, nhướn mày, cười…)','Câu dặn: đứng yên một chỗ, máy quay không đổi, không ai nói, không chữ (nguyên văn ở dưới)','Cỡ 16:9, dài 5 giây'],
+ flipbook:['Chữ của bài học','Tranh mực','Phim đã ráp','Bài hát, video karaoke và mốc từng chữ','Chân dung và clip chân dung cử động','Tiếng đọc, phiên âm, liên kết từ điển','Khuôn trang sách (<code>book/book.css</code>, <code>book/layout.ts</code>)']
 };
 function flowView(){
   const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
   const pct=k=>{const x=F[k];return x&&x.total&&x.done!=null?Math.round(100*x.done/x.total):null};
   const pc=k=>pct(k)==null?'chưa đo':pct(k)+'%';
   const prog=k=>{const x=F[k];if(!x)return '<span class="unk">chưa có số liệu (dữ liệu trang chưa dựng lại)</span>';if(x.done==null)return `<span class="unk">chưa đo riêng</span>${x.note?' · '+esc(x.note):''}`;const p=pct(k);return `<div class="bar"><i style="width:${p}%"></i></div><b>${x.done}/${x.total} ${esc(x.unit)} (${p}%)</b>${x.note?' · '+esc(x.note):''}`};
-  const step=(num,title,key,need,rows,cls)=>`<div class="step${cls?' '+cls:''}" data-peek="${key}"><h3><span class="num">${num}</span>${title}<span class="see">Xem nội dung</span></h3><div class="lead" style="margin:0 0 .2rem">${need}</div><dl>${[['Đầu vào','<ul class="in">'+(INPUTS[key]||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'],['Đã làm',prog(key)],...rows].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+  const step=(num,title,key,need,rows,cls)=>`<div class="step${cls?' '+cls:''}" data-peek="${key}"><h3><span class="num">${num}</span>${title}<span class="see">Xem nội dung</span></h3><div class="lead" style="margin:0 0 .2rem">${need}</div><dl>${[['Đầu vào','<ul class="in">'+(INPUTS[key]||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'],...((INDEX.prompts||{})[key]?[['Câu gửi mô hình (nguyên văn)','<div class="prs">'+INDEX.prompts[key].map(p=>'<div class="pr"><b>'+p[0]+'</b>'+esc(p[1])+'</div>').join('')+'</div>']]:[]),...(key==='portraits'&&(INDEX.prompts||{}).creation?[['Tạo nhân vật lần đầu','<details class="goc" onclick="event.stopPropagation()"><summary>Xem câu đã tạo ra từng nhân vật (bấm để mở)</summary><div class="prs">'+INDEX.prompts.creation.map(p=>'<div class="pr"><b>'+esc(p[0])+'</b>'+esc(p[1])+'</div>').join('')+'</div></details>']]:[]),['Đã làm',prog(key)],...rows].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
   const node=(t,k)=>`<span class="n" data-peek="${k}">${t}<small>${pc(k)}</small></span>`, ar='<span class="ar">→</span>', plus='<span class="plus">+</span>';
   return markModels(`<div class="flow">
 <h2>Quy trình làm một khoá English Idioms</h2>
@@ -593,15 +601,15 @@ ${step(4,'Ảnh của 4 cảnh','frames','Cần: kịch bản và chân dung.',[
 ])}
 ${step(5,'Clip từng cảnh','clips','Cần: ảnh đầu cảnh của chính clip đó đã đạt.',[
  ['Việc','LTX-2.5 22B làm clip khoảng 8 giây, có lời thoại, không phụ đề, Full HD. Bốn clip của một phim làm cùng lúc được.'],
- ['Giọng nói','LTX tự tạo giọng cho từng clip nên giọng còn khác nhau; bước ráp phim sẽ đưa về một giọng cố định của mỗi nhân vật.'],
+ ['Giọng nói','Dùng luôn giọng LTX tạo ra (thầy chọn 10/12/2026). Mỗi nhân vật có một câu tả giọng dùng cho mọi clip; giữa các clip giọng vẫn khác nhau đôi chút.'],
  ['Soát','Whisper nghe lại câu thoại; Qwen tìm chữ bị vẽ vào hình và đếm tay.'],
  ['Lịch','Thầy chọn làm clip sau khi ảnh của mọi Book xong.'],
  ['Tệp','<code>film/worker.py</code>, <code>film/soat.py</code> (máy 232)']
 ])}
 ${step(6,'Ráp phim','assemble','Cần: đủ 4 clip đạt của phim đó.',[
- ['Giữ giọng','Mọi Book: trước khi ghép, CosyVoice2 đổi đoạn có lời của từng clip về giọng mẫu của nhân vật nói câu đó. Hình và nhịp nói giữ nguyên. Whisper nghe lại, lệch chữ nhiều thì clip đó giữ giọng gốc. Chạy bằng CPU.'],
- ['Việc','Ghép 4 clip, khung điện ảnh 2.39, phụ đề ra tệp .srt riêng, thẻ giới thiệu thành ngữ ghép sau.'],
- ['Tệp','<code>film/giong.py</code>, <code>film/assemble.py</code>, <code>video/build.py</code>']
+ ['Việc','Ghép 4 clip, giữ nguyên khung 16:9 đầy màn hình như clip gốc: không dải đen, phía trên không có gì, phụ đề nằm ở đáy trên một vệt tối mờ. Giữa phim có đoạn đếm ngược để đoán nghĩa, thẻ nghĩa, và thẻ kết.'],
+ ['Giọng nói','Giữ giọng gốc của LTX, không đổi giọng.'],
+ ['Tệp','<code>video/build.py</code>, <code>film/loi.py</code> (máy 232)']
 ])}
 ${step(7,'Đưa phim vào bài web','publish','Cần: phim đã ráp.',[
  ['Việc','232 gửi qua hàng đợi Vidgen; 224 tải về, đối chiếu, thay video trong bài (khi đủ mọi phim của bài). Bản cũ được cất lại.'],
@@ -635,7 +643,7 @@ ${step(4,'AR (quét tranh)','ar','Cần: tranh mực (bước 3).',[
 ${step(4,'Chân dung cử động','live','Cần: chân dung nhân vật (bước 3 của nhánh A).',[
  ['Việc','LTX-2.5 22B biến ảnh chân dung đứng yên thành clip vài giây, không tiếng, mỗi nhân vật một nét diễn riêng: nghiêng đầu, nhướn mày, cười. Clip làm sẵn, không phải 3D.'],
  ['Hiển thị','Trang «Meet Rosie\'s family» trên web và trong sách lật. Trong sách, clip được cắt khớp đúng khung ảnh, phát xuôi rồi ngược cho liền mạch.'],
- ['Phạm vi','Mới làm cho 12 nhân vật của Book 1.'],
+ ['Phạm vi','Cả 35 Book, mỗi Book 12 nhân vật. Book 1 đã xong; Book 2–35 làm ngay khi chân dung của nhân vật đó vẽ xong. Trang hiển thị mới có cho Book 1.'],
  ['Tệp','<code>film/worker.py</code>, <code>book/live_faces.py</code>, <code>components/IdiomsFamily.tsx</code>']
 ],'same')}
 </div>
