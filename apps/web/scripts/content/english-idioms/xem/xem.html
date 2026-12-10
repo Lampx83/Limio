@@ -87,7 +87,7 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 .no.prod{background:#6b7280}
 .flow{padding:.5rem 1.2rem 2rem}.flow h2{margin:1.2rem 0 .3rem}.flow .lead{color:var(--mute);margin:.2rem 0 .8rem}
 .flow h3{margin:0 0 .25rem;font-size:1rem}.flow dl{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.86rem}.flow dt{color:var(--mute)}.flow dd{margin:0;overflow-wrap:anywhere}
-.flow code{background:#eef1f6;border-radius:.25rem;padding:0 .25rem;font-size:.82rem}.flow .unk{color:#b45309}.flow .need{font-size:.84rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:.5rem;padding:.5rem .7rem}
+.flow code{background:#eef1f6;border-radius:.25rem;padding:0 .25rem;font-size:.82rem}.flow .unk{color:#b45309}.flow ul.in{margin:0;padding-left:1.1rem}.flow .need{font-size:.84rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:.5rem;padding:.5rem .7rem}
 .mdl{background:#fde047;color:#422006;border-radius:.25rem;padding:0 .28rem;font-weight:700}
 .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem}.step h3{display:flex;gap:.5rem;align-items:baseline}
 .step .num{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:700;text-align:center;line-height:1.6rem;font-size:.9rem;align-self:center}
@@ -464,12 +464,29 @@ function modelTable(){
   return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Bấm</b> vào một bước để xem nội dung của bước đó theo từng Book.</p><div id="livebox" class="livebox"></div>${table}`;
 }
 
+// Mỗi bước ăn vào cái gì (thầy 10/12/2026: «với mỗi một bước này, cho tôi biết đầu vào là gì»)
+const INPUTS={
+ idioms:['Danh mục thành ngữ của chương trình tham khảo (bài 1–50)','Từ điển Wiktionary và các cụm Qwen đề xuất','Khung khoá: 35 Book × 5 bài × 6 thành ngữ'],
+ script:['Từng thành ngữ kèm nghĩa, độ khó và tên bài (<code>syllabus/syllabus.json</code>)','Tên của Book (<code>syllabus/module_names.json</code>)','Bộ 28 nhân vật: tuổi, ngoại hình, giọng (<code>film/series_cast.py</code>)','Luật viết kịch bản (trong <code>film/book_gen.py</code>)'],
+ portraits:['Ảnh gốc của nhân vật','Câu tả trang phục của nhân vật trong Book đó (bước 2 viết)'],
+ frames:['Câu tả hình của cảnh (trong kịch bản)','Chân dung của các nhân vật có mặt trong cảnh','Riêng cảnh 3: ảnh đã đạt của cảnh 2'],
+ clips:['Ảnh đầu cảnh đã đạt','Từ kịch bản: động tác trước khi nói, câu thoại, kiểu giọng, phản ứng sau khi nói'],
+ assemble:['4 clip đã đạt của phim','Câu thoại (làm phụ đề)','Giọng mẫu của từng nhân vật'],
+ publish:['Phim đã ráp và phụ đề','Bài học trên web chứa thành ngữ đó'],
+ web:['Danh sách thành ngữ đã xếp bài (bước 1)','Nội dung khoá đang chạy: thành ngữ cũ giữ lại chữ, thành ngữ mới thì Qwen viết'],
+ song:['Lời bài hát chứa các thành ngữ (<code>song/*.lyrics.txt</code>)','Clip phim của nhánh A (làm hình nền)'],
+ pictures:['Thành ngữ và câu ví dụ trong bài đã soạn'],
+ ipa:['Chữ của từng thành ngữ','Từ điển phát âm CMU','Nghĩa và ví dụ trên bài web (để viết mẹo nhớ)'],
+ ar:['Tranh mực của từng bài (bước 3)'],
+ live:['Chân dung nhân vật (bước 3 của nhánh A)'],
+ flipbook:['Chữ của bài học','Tranh mực','Phim đã ráp','Bài hát','Chân dung nhân vật']
+};
 function flowView(){
   const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
   const pct=k=>{const x=F[k];return x&&x.total&&x.done!=null?Math.round(100*x.done/x.total):null};
   const pc=k=>pct(k)==null?'chưa đo':pct(k)+'%';
   const prog=k=>{const x=F[k];if(!x)return '<span class="unk">chưa có số liệu (dữ liệu trang chưa dựng lại)</span>';if(x.done==null)return `<span class="unk">chưa đo riêng</span>${x.note?' · '+esc(x.note):''}`;const p=pct(k);return `<div class="bar"><i style="width:${p}%"></i></div><b>${x.done}/${x.total} ${esc(x.unit)} (${p}%)</b>${x.note?' · '+esc(x.note):''}`};
-  const step=(num,title,key,need,rows,cls)=>`<div class="step${cls?' '+cls:''}" data-peek="${key}"><h3><span class="num">${num}</span>${title}<span class="see">Xem nội dung</span></h3><div class="lead" style="margin:0 0 .2rem">${need}</div><dl>${[['Đã làm',prog(key)],...rows].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+  const step=(num,title,key,need,rows,cls)=>`<div class="step${cls?' '+cls:''}" data-peek="${key}"><h3><span class="num">${num}</span>${title}<span class="see">Xem nội dung</span></h3><div class="lead" style="margin:0 0 .2rem">${need}</div><dl>${[['Đầu vào','<ul class="in">'+(INPUTS[key]||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'],['Đã làm',prog(key)],...rows].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
   const node=(t,k)=>`<span class="n" data-peek="${k}">${t}<small>${pc(k)}</small></span>`, ar='<span class="ar">→</span>', plus='<span class="plus">+</span>';
   return markModels(`<div class="flow">
 <h2>Quy trình làm một khoá English Idioms</h2>
