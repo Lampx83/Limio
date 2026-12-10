@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { parseShorts, shortFileKey, shortFileType, startIndex } from "./shorts";
+
+const one = { id: "piece-of-cake-1", title: "a piece of cake", meaning: "something very easy to do", video: "piece-of-cake-1.mp4", poster: "piece-of-cake-1.jpg", card: "601e" };
+
+describe("parseShorts", () => {
+  it("giữ đúng thứ tự trong danh sách", () => {
+    const two = { ...one, id: "b", video: "b.mp4", poster: "b.jpg" };
+    expect(parseShorts([one, two]).map((s) => s.id)).toEqual(["piece-of-cake-1", "b"]);
+  });
+
+  it("bỏ mục thiếu tên, tệp lạ hoặc trùng mã, không làm hỏng cả trang", () => {
+    const list = [one, { ...one, id: "x", title: "" }, { ...one, id: "y", video: "../../secret.mp4" }, { ...one }, null, "abc"];
+    expect(parseShorts(list)).toEqual([one]);
+  });
+
+  it("mã thẻ không có thật thì bỏ đường dẫn thẻ, vẫn giữ video", () => {
+    expect(parseShorts([{ ...one, card: "zzzz" }])[0]!.card).toBeUndefined();
+  });
+
+  it("không phải danh sách thì coi như chưa có video", () => {
+    expect(parseShorts({})).toEqual([]);
+    expect(parseShorts(null)).toEqual([]);
+  });
+});
+
+describe("tệp của Shorts", () => {
+  it("chỉ nhận video và ảnh bìa tên gọn", () => {
+    expect(shortFileType("piece-of-cake-1.mp4")).toBe("video/mp4");
+    expect(shortFileType("a.jpg")).toBe("image/jpeg");
+    for (const bad of ["index.json", "a.html", "../a.mp4", "x/a.mp4", "A B.mp4", ".mp4"]) expect(shortFileType(bad)).toBeNull();
+  });
+
+  it("nằm trong thư mục riêng của Shorts", () => {
+    expect(shortFileKey("a.mp4")).toEqual({ layer: "private", key: "shorts/a.mp4" });
+  });
+});
+
+describe("startIndex", () => {
+  const list = parseShorts([one, { ...one, id: "b", video: "b.mp4", poster: "b.jpg" }]);
+  it("mở đúng video trong link chia sẻ", () => {
+    expect(startIndex(list, "b")).toBe(1);
+  });
+  it("link lạ hoặc không có thì bắt đầu từ đầu", () => {
+    expect(startIndex(list, "khong-co")).toBe(0);
+    expect(startIndex(list, undefined)).toBe(0);
+  });
+});
