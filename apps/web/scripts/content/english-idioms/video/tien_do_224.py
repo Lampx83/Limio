@@ -7,7 +7,7 @@ theo video/applied.json và «Sách lật» theo video/sach-applied.json, tính 
 Phần trăm Book 1 = số ô «Xong» trên bảng Từng bài (5 bài × 5 công đoạn), giống thanh tiến độ của trang.
 Bảng 232 gửi quá 3 giờ thì ghi chú cũ vào đầu (không đoán số mới).
 """
-import datetime, json, os, subprocess, sys
+import datetime, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
@@ -153,6 +153,27 @@ def container_row(name, job, file, running, log):
     return row
 
 
+# Việc chạy bằng cron trên 224: (tên, việc, tệp chạy, nhật ký). Cron 15 phút một lượt, quá CRON_QUIET không ghi là đã tắt.
+CRONS = (("idiom-tranh-tu-dong", "Vẽ tranh mực, đọc tiếng cho thành ngữ còn thiếu", "auto/tranh-tu-dong.sh", os.path.join(HERE, "..", "auto", "tranh.log")),)
+CRON_QUIET = 45 * 60
+
+
+def cron_row(name, job, file, log, now=None):
+    row = {"name": name, "host": "224", "job": job, "file": file, "state": "off"}
+    try:
+        written = os.path.getmtime(log)
+        with open(log, encoding="utf-8", errors="replace") as f:
+            lines = f.read()[-4000:].splitlines()
+    except OSError:
+        return row
+    if (time.time() if now is None else now) - written <= CRON_QUIET:
+        row["state"] = "on"
+    row["at"] = datetime.datetime.fromtimestamp(written, datetime.timezone.utc).isoformat(timespec="seconds")
+    summary = next((x for x in reversed(lines) if "đang vẽ" in x), lines[-1] if lines else "")
+    row["last"] = summary if len(summary) <= 80 else summary[:79] + "…"
+    return row
+
+
 def docker(*args):
     try:
         r = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=30)
@@ -194,7 +215,7 @@ def main(argv):
     project["progress"] = items + list(project.get("progress") or [])
     project.setdefault("notes", []).extend(notes)
     if project.get("workers"):
-        project["workers"] = project["workers"] + container_workers()
+        project["workers"] = project["workers"] + container_workers() + [cron_row(*c) for c in CRONS]
     text = json.dumps(project, ensure_ascii=False)
     if "--dry-run" in argv:
         print(text[:2000]); return 0
