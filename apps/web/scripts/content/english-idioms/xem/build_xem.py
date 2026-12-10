@@ -311,7 +311,7 @@ def film_comps(code, films, failed=None, soat=None, held=None):
     for n in range(1, 5):
         src = find(f"clips/{code}-c{n}.mp4")
         rel = media("vid", src, f"c-{code}-{n}.mp4") if src else None
-        comps.append(comp(f"clip-{n}", G_MEDIA, f"Clip cảnh {n} (~8 giây, có giọng nói)", "idiom", "video", rel, "ok" if rel else "todo",
+        comps.append(comp(f"clip-{n}", G_MEDIA, f"Clip cảnh {n} (8–10 giây, có giọng nói)", "idiom", "video", rel, "ok" if rel else "todo",
                           "" if rel else "Chưa làm: theo ý thầy, sinh clip sau khi ảnh của mọi Book xong"))
     return comps
 

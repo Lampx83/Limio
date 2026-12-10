@@ -97,7 +97,8 @@ FAMILY_MOVE_C4 = {
     "ben": "closes the eyes and sniffs the air as if smelling fresh bread from the oven, then sighs happily with a big contented smile",
     "oscar": "narrows the eyes behind the glasses with a suspicious, detective look, then breaks into a wide toothy grin",
     "alfie": "yawns a huge sleepy yawn with the eyes drooping, then suddenly perks up wide awake with a cheeky grin",
-    "june": "closes the eyes and breathes in contentedly as if smelling roses in her garden, then opens them with a warm twinkle",
+    "june": "closes the eyes with a contented smile as if enjoying the warm sun on her face, tips the head gently from side to side, "
+            "then opens the eyes with a warm twinkle, both gloved hands resting still and low by her hips the whole time",
     "marmalade": "opens the mouth in a huge lazy cat yawn showing tiny teeth, licks the lips, then settles back looking pleased with itself",
 }
 FAMILY_MOVE_C5 = {
@@ -106,9 +107,11 @@ FAMILY_MOVE_C5 = {
     "claire": "laughs warmly with the eyes closing, the ponytail swinging gently, then shakes the head fondly with a smile",
     "ben": "looks surprised with raised eyebrows and a round mouth, then bursts into a jolly laugh with the shoulders shaking",
     "oscar": "nods quickly and eagerly several times with a big excited smile, the glasses bobbing on the nose",
-    "alfie": "scrunches up the face and opens the mouth wide pretending to be a fierce little dinosaur, then dissolves into giggles",
+    "alfie": "keeps both small hands on the wooden spoon against the tummy from the first moment to the last, opens the eyes wide and gives "
+             "a tiny playful dinosaur roar, then giggles, one continuous sharp shot with the same pose and the whole face clearly visible",
     "june": "nods slowly and wisely with pursed lips as if agreeing with an old saying, then gives a playful little wink",
-    "marmalade": "the ears flick toward a sound, the head turns quickly to watch something off to the side, the tail flicks, then it looks back calmly and slowly blinks",
+    "marmalade": "the ears flick toward a sound, the eyes glance to one side and back, the tip of the tail flicks once, then it slowly blinks, "
+                 "the head staying upright and facing the camera the whole time",
 }
 FAMILY_MOVE_MORE = {"c3": FAMILY_MOVE_C3, "c4": FAMILY_MOVE_C4, "c5": FAMILY_MOVE_C5}
 HOLD_MAX = 900                    # giây một việc được đứng chờ máy sinh đổi chế độ khi đang giữ lượt GPU; quá thì trả lượt cho người khác
@@ -213,17 +216,24 @@ def needs(key):
     return f"opt{n:02d}-{next(c for c in FILMS[n] if c['frame'] == part)['ref']}"
 
 
+def speech_prompt(before, voice, line, after):
+    """Nhịp một cảnh có lời: im lặng dựng bối cảnh → một câu thoại → khoảng phản ứng không lời (thầy, 03/12/2026)."""
+    # câu thoại PHẢI đứng cuối lời nhắc: câu nào đứng sau nó, LTX dễ cho nhân vật đọc luôn («After that nobody speaks again», 10/12/2026;
+    # chữ «Clear» của «Clear dialogue», 04/12). Lời thoại không để trong ngoặc kép: có ngoặc kép thì LTX vẽ luôn câu đó vào hình
+    # phải nói rõ mốc giây: chỉ tả «ở giữa» thì clip 10 giây nói tận giây 6–10, hết khoảng phản ứng (thử 10/12)
+    return (f"The shot opens quietly with nobody speaking for about two seconds: {before}. "
+            f"The one spoken line comes early, starting around the third second and finished by the seventh second. "
+            f"The last three seconds are wordless, with only the sounds of the scene: {after}. "
+            f"Natural acting, lips in sync. That one line is in the voice of {voice}, "
+            f"saying aloud in English, just once and exactly, the words: {line}")
+
+
 def lesson_body(key, seed):
     film, part = split(key); o = OPTIONS[20]
     shots = LESSON_FILMS[film]["shots"]
     if part[0] == "c":
         i = int(part[1:]) - 1; c = shots[i]
-        p = (f"Animated feature film shot, {o['style_en']}, smooth expressive animation. "
-             f'The shot opens quietly, about three seconds with nobody speaking: {c["before"]}. '
-             # lời thoại không để trong ngoặc kép: có ngoặc kép thì LTX vẽ luôn câu đó (sai chính tả) vào hình
-             # không đặt lời dặn kiểu «Clear dialogue» ngay sau câu thoại: LTX đọc luôn chữ «Clear» (5/16 clip bài 1, 04/12)
-             f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
-             f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. {CLEAN}')
+        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}
@@ -370,13 +380,12 @@ def body_for(key, shots):
             c = FILMS[n][int(part[1:]) - 1]
             p = (f"Cinematic live-action film shot, real people with real skin texture. {o.get('look', '')} " if real
                  else f"Animated feature film shot, {o['style_en']}, smooth expressive animation. ")
-            if c["en"]:   # nhịp: im lặng dựng bối cảnh → một câu thoại → khoảng phản ứng (thầy, 03/12/2026)
-                p += (f'The shot opens quietly, about three seconds with nobody speaking: {c.get("before") or c["action"]}. '
-                      f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
-                      f'After the line nobody speaks again, and for the last two or three seconds {c.get("after") or "the characters react silently as the scene keeps moving"}. {CLEAN}')
+            if c["en"]:
+                p += f"{CLEAN} " + speech_prompt(c.get("before") or c["action"], c["voice"], c["en"],
+                                                c.get("after") or "the characters react silently as the scene keeps moving")
             else:
                 p += c["action"] + f". Rich natural sound. {CLEAN}"
-            sec = max(c["sec"], 8) if c["en"] else c["sec"]
+            sec = max(c["sec"], soat.MAX_SECONDS) if c["en"] else c["sec"]
             return {"kind": "clip", "size": "16:9", "seconds": sec, "seed": seed, "image": b64(path_of(f"opt{n:02d}-{c['frame']}")), "prompt": p}
         if part == "den":
             text, ref = o["img_den"], None

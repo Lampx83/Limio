@@ -95,14 +95,20 @@ figcaption .nbtn,.pk>.nbtn{margin-right:.3rem}
 #notes ul{list-style:none;padding:0;margin:.4rem 0 0}#notes li{border-top:1px solid var(--line);padding:.5rem 0}#notes li.done .pre{opacity:.55;text-decoration:line-through}#notes .pre{white-space:pre-wrap}
 .flow ul.in{margin:0;padding-left:1.1rem}.flow .need{font-size:.84rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:.5rem;padding:.5rem .7rem}
 .mdl{background:#fde047;color:#422006;border-radius:.25rem;padding:0 .28rem;font-weight:700}
-.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem}.step h3{display:flex;gap:.5rem;align-items:baseline}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.45rem .75rem}.step h3{display:flex;flex-wrap:wrap;gap:.2rem .5rem;align-items:center;margin:0;cursor:pointer}
+.step .more{flex:none;font:inherit;font-size:.72rem;font-weight:600;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:1rem;padding:.05rem .55rem;cursor:pointer;color:#334155;white-space:nowrap}
+.step .more::after{content:" ▾"}.step.open .more::after{content:" ▴"}
+.step .sum{display:flex;gap:.6rem;align-items:center;margin-top:.25rem;font-size:.8rem;cursor:pointer}.step .sum .bar{flex:0 1 10rem;width:10rem;margin:0}
+.step .detail{display:none;margin-top:.45rem;border-top:1px solid var(--line);padding-top:.4rem;cursor:auto}.step.open .detail{display:block}
+.step:not(.open) .nowline:not(.n-wait):not(.n-stop){display:none}
+.step:not(.open) .nowline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .step .num{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:700;text-align:center;line-height:1.6rem;font-size:.9rem;align-self:center}
 .step.root,.step.last{border:2px solid #1d4ed8}
 .subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.5rem 0 0;padding:0;list-style:none}.subs li{background:#f1f5ff;border-radius:.5rem;padding:.45rem .6rem;font-size:.86rem}.subs b{display:block}
 .then{text-align:center;color:#1d4ed8;font-weight:700;margin:.7rem 0}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}.col>h2{margin:0 0 .5rem;font-size:1.05rem;border-bottom:3px solid #1d4ed8;padding-bottom:.25rem}
-.col .step{margin-top:1.6rem}.col .step:first-of-type{margin-top:0}
-.col .step+.step:before{content:"↓ xong mới làm tiếp";position:absolute;left:1rem;top:-1.3rem;font-size:.75rem;color:#1d4ed8;font-weight:600}
+.col .step{margin-top:1.35rem}.col .step:first-of-type{margin-top:0}
+.col .step+.step:before{content:"↓ xong mới làm tiếp";position:absolute;left:1rem;top:-1.17rem;font-size:.72rem;color:#1d4ed8;font-weight:600}
 .col .step+.step.same:before{content:"‖ làm cùng lúc với ô trên";color:#047857}
 .dia{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;margin:.6rem 0 1rem;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:.7rem;align-items:center}
 .dia .lanes{display:grid;gap:.5rem}.dia .lane{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.6rem;align-items:center;border-left:3px solid #1d4ed8;padding-left:.6rem}
@@ -142,7 +148,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 .livebox{background:#fff;border:2px solid #16a34a;border-radius:.6rem;padding:.55rem .85rem;margin:.5rem 0;font-size:.9rem}
 .livebox.old,.livebox.err{border-color:#d97706}.livebox ul{margin:.25rem 0 0;padding-left:1.2rem}.livebox .sub{color:var(--mute);font-size:.8rem;margin-top:.25rem}
 .now{display:inline-block;border-radius:1rem;padding:.02rem .55rem;font-style:normal;font-weight:700;font-size:.76rem;white-space:nowrap}
-.step .nowline{margin:.1rem 0 .35rem;font-size:.82rem}.dia .n .now{display:block;width:fit-content;margin-top:.15rem;font-size:.68rem}
+.step .nowline{margin:.2rem 0 0;font-size:.78rem;color:var(--mute);cursor:pointer}.dia .n .now{display:block;width:fit-content;margin-top:.15rem;font-size:.68rem}
 .now-run{background:#16a34a;color:#fff}.now-run::before{content:"● ";animation:blink 1.2s infinite}
 .now-wait{background:#fef3c7;color:#92400e}.now-auto{background:#dbeafe;color:#1e40af}.now-done{background:#dcfce7;color:#166534}.now-stop{background:#e2e8f0;color:#475569}
 @keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.now-run::before{animation:none}}
@@ -434,6 +440,14 @@ function openPeek(el){
   peek.hidden=false;drawPeek();
 }
 function closePeek(){PK=null;PSEQ++;peek.hidden=true;peek.innerHTML=''}
+// card nào đang mở thì nhớ lại, F5 không bị đóng
+const OPEN=new Set((()=>{try{return JSON.parse(localStorage.getItem('xem-open')||'[]')}catch(e){return []}})());
+function toggleStep(el){
+  const open=el.classList.toggle('open'),k=el.dataset.peek;
+  open?OPEN.add(k):OPEN.delete(k);
+  el.querySelector('.more').setAttribute('aria-expanded',open);
+  try{localStorage.setItem('xem-open',JSON.stringify([...OPEN]))}catch(e){}
+}
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-note],[data-allnotes],#notes'))return;      // việc của hộp góp ý
   if(e.target.closest('#peek')){
@@ -445,6 +459,11 @@ document.addEventListener('click',e=>{
   // chip vừa bấm đã bị vẽ lại thì không còn trong trang: không coi là bấm ra ngoài
   if(!e.target.isConnected)return;
   const el=e.target.closest('[data-peek]');
+  if(el&&el.classList.contains('step')&&!e.target.closest('.see')){
+    if(!e.target.closest('a,.detail'))toggleStep(el);
+    if(PK)closePeek();
+    return;
+  }
   if(el&&!e.target.closest('a')){openPeek(el);return}
   if(PK)closePeek();
 });
@@ -533,8 +552,10 @@ function paintLive(){
     const s=S[el.dataset.peek];if(!s)return;
     const [cls,label,why]=s;
     if(cls==='run')el.classList.add('is-run');
-    if(el.classList.contains('step'))el.querySelector('h3').insertAdjacentHTML('afterend',`<div class="nowline"><span class="now now-${cls}">${esc(label)}</span> ${esc(why)}</div>`);
-    else el.insertAdjacentHTML('beforeend',`<em class="now now-${cls}">${esc(label)}</em>`);
+    if(!el.classList.contains('step'))return el.insertAdjacentHTML('beforeend',`<em class="now now-${cls}">${esc(label)}</em>`);
+    // card gọn: nhãn trạng thái cùng dòng tiêu đề; lý do chỉ hiện sẵn khi đang chờ hoặc bị dừng
+    el.querySelector('.see').insertAdjacentHTML('beforebegin',`<span class="now now-${cls}">${esc(label)}</span>`);
+    if(why)el.querySelector('.detail').insertAdjacentHTML('beforebegin',`<div class="nowline n-${cls}" title="${esc(why)}">${esc(why)}</div>`);
   });
   const at=new Date(LIVE.updatedAt),mins=Math.round((Date.now()-at)/60000),old=!(mins<30);
   const hm=isNaN(at)?'?':at.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
@@ -560,7 +581,7 @@ function modelTable(){
   const at=new Date(String(INDEX.updated).replace(' UTC','Z').replace(' ','T'));
   const when=isNaN(at)?esc(INDEX.updated):at.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
   const table=m.length?`<div class="mtbl"><table class="big"><thead><tr><th>Mô hình AI</th><th>Bản đang dùng</th><th>Làm việc gì</th><th>Ngày phát hành</th><th>Cập nhật trên máy 232</th></tr></thead><tbody>${m.map(x=>`<tr><td class="when"><span class="mdl">${esc(x.name)}</span></td><td>${esc(x.detail)}</td><td>${esc(x.use)}</td><td class="when">${x.released?esc(x.released):'<span class="unk">chưa xác minh</span>'}</td><td class="when">${x.day?esc(x.day):'<span class="unk">chưa xác minh</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
-  return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Bấm</b> vào một bước để xem nội dung của bước đó theo từng Book.</p><div id="livebox" class="livebox"></div>${table}`;
+  return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Bấm</b> vào card để mở chi tiết; bấm <b>Xem nội dung</b> (hoặc một ô trên sơ đồ) để xem nội dung bước đó theo từng Book.</p><div id="livebox" class="livebox"></div>${table}`;
 }
 
 // Mỗi bước ăn vào cái gì (thầy 10/12/2026: «với mỗi một bước này, cho tôi biết đầu vào là gì»)
@@ -572,7 +593,7 @@ const INPUTS={
  script:['Thành ngữ, nghĩa, độ khó, tên bài (<code>syllabus/syllabus.json</code>)','Tên của Book (<code>syllabus/module_names.json</code>)','Bộ 28 nhân vật: tên, tuổi, vai, ngoại hình, giọng (<code>film/series_cast.py</code>)','12 nhân vật được chọn cho Book và trang phục mới của từng người','Mỗi phim được xếp sẵn: hai người đóng chính, có thêm người thứ ba hay không, và nơi diễn ra từng cảnh (<code>film/book_plan.py</code>)','Câu lệnh cho Qwen: kiểu phim, nội dung từng cảnh, luật lời thoại, luật an toàn, luật tả hình (nguyên văn ở dưới)','Luật máy kiểm lại kịch bản (<code>film/book_rules.py</code>), danh sách thành ngữ người lớn không viết'],
  portraits:['Ảnh gốc của nhân vật (để giữ đúng mặt, tóc, dáng)','Câu tả trang phục của nhân vật trong Book đó: mỗi người một màu chính riêng, ông Arthur luôn đội mũ','Câu lệnh giữ nguyên người, chỉ đổi quần áo, nền phòng chụp ấm (nguyên văn ở dưới)','Cỡ ảnh Full HD','Danh sách những thứ cấm vẽ và chất lượng cao: <b>chỉ Book 1 có</b>. Book 2–35 vẽ qua hàng Vidgen, hiện không gửi kèm'],
  frames:['Câu tả hình của cảnh, lấy từ kịch bản, kèm số người và số con vật phải có','Ảnh kèm theo, tối đa 3: chân dung của các nhân vật có mặt trong cảnh','Riêng cảnh 3: thêm ảnh đã đạt của cảnh 2 để giữ nguyên nơi chốn','Câu tả phong cách chung: phim hoạt hình 3D gia đình','Câu dặn giữ đúng mặt, tóc, lông, quần áo như ảnh kèm (có ông Arthur thì thêm câu tả mũ, tóc, râu)','Cỡ ảnh Full HD'],
- clips:['Ảnh đầu cảnh đã đạt','Câu tả phong cách chung (như bước 4)','Từ kịch bản: động tác trong 3 giây im lặng đầu','Từ kịch bản: câu thoại','Câu tả giọng của nhân vật nói câu đó','Từ kịch bản: phản ứng trong 2–3 giây cuối','Câu dặn: mỗi người đúng hai tay, không chữ nào trên hình','Cỡ Full HD, dài khoảng 8 giây','Chân dung chưa đưa vào bước này: mô hình đang dùng chỉ nhận ảnh đầu cảnh'],
+ clips:['Ảnh đầu cảnh đã đạt','Câu tả phong cách chung (như bước 4)','Từ kịch bản: động tác trong 3 giây im lặng đầu','Từ kịch bản: câu thoại','Câu tả giọng của nhân vật nói câu đó','Từ kịch bản: phản ứng trong 2–3 giây cuối','Câu dặn: mỗi người đúng hai tay, không chữ nào trên hình','Cỡ Full HD, dài khoảng 10 giây (clip làm trước tối 10/12 dài 8 giây, vẫn giữ)','Chân dung chưa đưa vào bước này: mô hình đang dùng chỉ nhận ảnh đầu cảnh'],
  assemble:['4 clip đã đạt của phim, giữ nguyên hình và giọng gốc','Câu thoại trong kịch bản (làm phụ đề)','Mốc thời gian lúc có người nói (Whisper nghe từng clip)','Tên thành ngữ, nghĩa ngắn gọn và câu đố «đoán nghĩa» (cho đoạn đếm ngược và thẻ nghĩa)','Giọng đọc dẫn chuyện (Kokoro) đọc tên thành ngữ, lời mở bài và kết bài','Cho video giới thiệu bài: chủ đề bài, ảnh cảnh 1 của từng phim, khuôn mặt cắt từ chân dung, câu thoại cảnh 1 đọc lại','Khuôn video 16:9 đầy khung (<code>rosie.html</code>)'],
  publish:['Phim đã ráp','Tệp phụ đề của từng phim','Bài học trên web chứa thành ngữ đó'],
  web:['Danh sách thành ngữ đã xếp bài: cụm, nghĩa, tên bài (bước 1)','Chữ của khoá đang chạy: thành ngữ cũ giữ lại','Câu lệnh cho Qwen viết phần còn thiếu của từng thành ngữ (nguyên văn ở dưới)','Câu lệnh cho Qwen viết mô tả bài, tổng kết, đề nói (nguyên văn ở dưới)','Luật máy kiểm lại chữ (<code>syllabus/newtext_rules.py</code>)'],
@@ -588,7 +609,9 @@ function flowView(){
   const pct=k=>{const x=F[k];return x&&x.total&&x.done!=null?Math.round(100*x.done/x.total):null};
   const pc=k=>pct(k)==null?'chưa đo':pct(k)+'%';
   const prog=k=>{const x=F[k];if(!x)return '<span class="unk">chưa có số liệu (dữ liệu trang chưa dựng lại)</span>';if(x.done==null)return `<span class="unk">chưa đo riêng</span>${x.note?' · '+esc(x.note):''}`;const p=pct(k);return `<div class="bar"><i style="width:${p}%"></i></div><b>${x.done}/${x.total} ${esc(x.unit)} (${p}%)</b>${x.note?' · '+esc(x.note):''}`};
-  const step=(num,title,key,need,rows,cls)=>`<div class="step${cls?' '+cls:''}" data-peek="${key}"><h3><span class="num">${num}</span>${title}<span class="see">Xem nội dung</span></h3><div class="lead" style="margin:0 0 .2rem">${need}</div><dl>${[['Đầu vào','<ul class="in">'+(INPUTS[key]||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'],...((INDEX.prompts||{})[key]?[['Câu gửi mô hình (nguyên văn)','<div class="prs">'+INDEX.prompts[key].map(p=>'<div class="pr"><b>'+p[0]+'</b>'+esc(p[1])+'</div>').join('')+'</div>']]:[]),...(key==='portraits'&&(INDEX.prompts||{}).creation?[['Tạo nhân vật lần đầu','<details class="goc" onclick="event.stopPropagation()"><summary>Xem câu đã tạo ra từng nhân vật (bấm để mở)</summary><div class="prs">'+INDEX.prompts.creation.map(p=>'<div class="pr"><b>'+esc(p[0])+'</b>'+esc(p[1])+'</div>').join('')+'</div></details>']]:[]),['Đã làm',prog(key)],...rows].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+  // thầy 10/12/2026: «card thật gọn, chỉ thông tin thật cần thiết, expand ra mới hiện chi tiết»
+  const brief=k=>{const x=F[k];return x&&x.total&&x.done!=null?`<div class="sum"><div class="bar"><i style="width:${pct(k)}%"></i></div><span><b>${x.done}/${x.total}</b> ${esc(x.unit)} (${pct(k)}%)</span></div>`:''};
+  const step=(num,title,key,need,rows,cls)=>`<div class="step${cls?' '+cls:''}${OPEN.has(key)?' open':''}" data-peek="${key}"><h3 title="Bấm để xem chi tiết"><span class="num">${num}</span>${title}<span class="see">Xem nội dung</span><button type="button" class="more" aria-expanded="${OPEN.has(key)}">Chi tiết</button></h3>${brief(key)}<div class="detail"><div class="lead" style="margin:0 0 .2rem">${need}</div><dl>${[['Đầu vào','<ul class="in">'+(INPUTS[key]||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'],...((INDEX.prompts||{})[key]?[['Câu gửi mô hình (nguyên văn)','<div class="prs">'+INDEX.prompts[key].map(p=>'<div class="pr"><b>'+p[0]+'</b>'+esc(p[1])+'</div>').join('')+'</div>']]:[]),...(key==='portraits'&&(INDEX.prompts||{}).creation?[['Tạo nhân vật lần đầu','<details class="goc" onclick="event.stopPropagation()"><summary>Xem câu đã tạo ra từng nhân vật (bấm để mở)</summary><div class="prs">'+INDEX.prompts.creation.map(p=>'<div class="pr"><b>'+esc(p[0])+'</b>'+esc(p[1])+'</div>').join('')+'</div></details>']]:[]),...(F[key]&&F[key].done!=null&&!F[key].note?[]:[['Đã làm',prog(key)]]),...rows].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div>`;
   const node=(t,k)=>`<span class="n" data-peek="${k}">${t}<small>${pc(k)}</small></span>`, ar='<span class="ar">→</span>', plus='<span class="plus">+</span>';
   return markModels(`<div class="flow">
 <h2>Quy trình làm một khoá English Idioms</h2>
@@ -616,7 +639,7 @@ ${step(1,'Sinh thành ngữ','idioms','Làm đầu tiên, cho cả khoá. Mọi 
 <div class="cols">
 <div class="col"><h2>A · Phim</h2>
 ${step(2,'Kịch bản và dàn nhân vật','script','Cần: danh sách thành ngữ (bước 1).',[
- ['Việc','Mỗi Book chọn 12 nhân vật và trang phục riêng; mỗi thành ngữ một kịch bản 4 cảnh, mỗi cảnh 8 giây. Cảnh 1 nghĩa đen, cảnh 2 giải thích bằng từ thường, cảnh 3–4 dùng thành ngữ.'],
+ ['Việc','Mỗi Book chọn 12 nhân vật và trang phục riêng; mỗi thành ngữ một kịch bản 4 cảnh, mỗi cảnh 10 giây. Cảnh 1 nghĩa đen, cảnh 2 giải thích bằng từ thường, cảnh 3–4 dùng thành ngữ.'],
  ['Cách làm','Qwen 3.5 35B soạn, máy kiểm luật (câu thoại chứa thành ngữ, tối đa 8 từ, trong hình không chữ…). Sai thì đưa lại bản vừa viết cho Qwen sửa, tối đa 9 lượt; vẫn sai thì để vòng sau.'],
  ['Tệp','<code>film/book_gen.py</code>, <code>film/books_loop.py</code> (máy 232)']
 ])}
@@ -631,7 +654,7 @@ ${step(4,'Ảnh của 4 cảnh','frames','Cần: kịch bản và chân dung.',[
  ['Tệp','<code>film/worker.py</code>, <code>film/soat.py</code>']
 ])}
 ${step(5,'Clip từng cảnh','clips','Cần: ảnh đầu cảnh của chính clip đó đã đạt.',[
- ['Việc','LTX-2.5 22B làm clip khoảng 8 giây, có lời thoại, không phụ đề, Full HD. Bốn clip của một phim làm cùng lúc được.'],
+ ['Việc','LTX-2.5 22B làm clip khoảng 10 giây, có lời thoại, không phụ đề, Full HD. Bốn clip của một phim làm cùng lúc được.'],
  ['Giọng nói','Dùng luôn giọng LTX tạo ra (thầy chọn 10/12/2026). Mỗi nhân vật có một câu tả giọng dùng cho mọi clip; giữa các clip giọng vẫn khác nhau đôi chút.'],
  ['Soát','Whisper nghe lại câu thoại; Qwen tìm chữ bị vẽ vào hình và đếm tay.'],
  ['Lịch','Thầy chọn làm clip sau khi ảnh của mọi Book xong.'],

@@ -22,6 +22,26 @@ class MediaTest(unittest.TestCase):
             self.assertEqual(media_of(key), "video", key)
 
 
+class ClipLengthTest(unittest.TestCase):
+    """Thầy 10/12/2026: «8s có vẻ hơi ngắn, tôi muốn tăng lên 10s»."""
+
+    def test_every_new_lesson_clip_is_ten_seconds(self):
+        for film, data in worker.LESSON_FILMS.items():
+            for i, shot in enumerate(data["shots"]):
+                self.assertEqual(shot["sec"], 10, f"{film}-c{i + 1}")
+
+
+class SpokenLineTest(unittest.TestCase):
+    """10/12/2026: LTX đọc thành lời câu dặn đứng sau câu thoại («After that nobody speaks again»)."""
+
+    def test_the_spoken_line_is_the_last_thing_in_the_prompt(self):
+        p = worker.speech_prompt("a girl waits", "a cheerful man", "Practice makes perfect.", "she smiles")
+        self.assertTrue(p.endswith("the words: Practice makes perfect."), p)
+        for part in ("a girl waits", "a cheerful man", "she smiles"):
+            self.assertIn(part, p)
+        self.assertNotIn("nobody speaks again", p)
+
+
 class NoTextInClipsTest(unittest.TestCase):
     """Thầy 07/12/2026: clip LTX không có phụ đề hay chữ; câu thoại chỉ là tiếng nói, không nằm trong ngoặc kép (LTX vẽ câu trong ngoặc vào hình)."""
 
@@ -37,7 +57,8 @@ class NoTextInClipsTest(unittest.TestCase):
                 finally:
                     worker.b64 = orig
                 self.assertNotIn(f'"{shot["en"]}"', p, key)
-                self.assertTrue(p.endswith(worker.CLEAN), key)
+                self.assertIn(worker.CLEAN, p, key)
+                self.assertTrue(p.endswith(shot["en"]), key)                      # sau câu thoại không còn chữ nào để đọc nhầm
 
 
 class KeysModeTest(unittest.TestCase):

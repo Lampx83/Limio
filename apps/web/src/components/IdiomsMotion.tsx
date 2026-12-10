@@ -137,7 +137,7 @@ function joinIdle(p: Idle) {
  * Clip động tác thứ n của một người. Mỗi clip đi tới rồi đi lùi, và mọi clip của một người bắt đầu đúng khung của ảnh đứng
  * (family-<id>-live.jpg) nên nối clip này sang clip kia không bị nhảy. Thay tệp thì tăng số `v` để trình duyệt không dùng bản cũ.
  */
-export const familyClip = (img: string, n: number) => `/brand/idioms/family-${img}${n ? `-${n + 1}` : ""}.mp4?v=2`;
+export const familyClip = (img: string, n: number) => `/brand/idioms/family-${img}${n ? `-${n + 1}` : ""}.mp4?v=3`;
 
 export function LivePortrait({ img, alt, clips = 1 }: { img: string; alt: string; clips?: number }) {
   const box = useRef<HTMLDivElement>(null);
