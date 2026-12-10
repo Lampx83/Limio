@@ -57,7 +57,8 @@ def find(rel):
 
 def media(kind, src, name):
     """Chuyển tệp gốc thành bản nhẹ ở OUT/m/<name>; trả đường dẫn tương đối hoặc None. Đã có bản mới hơn thì giữ.
-    kind: img, video (phim ngang), tall (video dọc: giữ cao 960 để chữ còn đọc được)."""
+    kind: img, video (phim ngang), tall (video dọc: giữ cao 960 để chữ còn đọc được), pingpong (không tiếng, chạy xuôi rồi ngược nên
+    lặp lại không bị giật)."""
     dst = os.path.join(OUT, MEDIA, name)
     if not src or NO_MEDIA_BUILD:
         return f"{MEDIA}/{name}" if os.path.exists(dst) else None
@@ -65,6 +66,9 @@ def media(kind, src, name):
     if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
         if kind == "img":
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale='min(960,iw)':-2", "-q:v", "5", dst]
+        elif kind == "pingpong":
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale=-2:480,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0,format=yuv420p",
+                   "-an", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast", "-movflags", "+faststart", dst]
         else:
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"scale=-2:{960 if kind == 'tall' else 480}", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast",
                    "-c:a", "aac", "-b:a", "56k", "-movflags", "+faststart", dst]
@@ -368,7 +372,7 @@ def live_clips():
     out = []
     for who in sorted(live_faces()):
         src = (who == "rosie" and find("clips/fam-rosie-c3.mp4")) or find(f"clips/fam-{who}-c2.mp4")
-        v = media("video", src, f"live-{who}.mp4") if src else None
+        v = media("pingpong", src, f"live2-{who}.mp4") if src else None     # đổi tên tệp để trình duyệt không dùng bản cũ đã lưu
         if v:
             out.append(dict(id=who, v=v))
     return out

@@ -30,6 +30,8 @@ FONTS = "/usr/share/fonts/truetype"
 GOLD, CREAM, INK, PAPER = (242, 199, 92), (240, 233, 214), (18, 46, 42), (255, 249, 236)
 
 COUNT_SECONDS = 3.8
+BRAND_SECONDS = 4.0                                                # trang chốt: «English Idioms», tranh màu nước, limio.vn và vidgen.vn ở đáy
+WORK = "."                                                         # thư mục có tranh.webp, logo-limio.png, logo-vidgen.png
 
 
 def load_idiom(path):
@@ -40,7 +42,8 @@ def load_idiom(path):
     Trang cuối: doc.mp3 (đọc tên thành ngữ và 2 ví dụ đầu) phát từ giây 0,75; vidu3.wav (ví dụ thứ ba) từ giây third_at;
     mỗi thẻ ví dụ hiện đúng lúc câu đó bắt đầu được đọc (example_at).
     """
-    global CODE, IDIOM, IPA, MEANING, EXAMPLES, CHOICES, ANSWER, SHOTS, EXAMPLE_AT, THIRD_AT, END_SECONDS
+    global CODE, IDIOM, IPA, MEANING, EXAMPLES, CHOICES, ANSWER, SHOTS, EXAMPLE_AT, THIRD_AT, END_SECONDS, WORK
+    WORK = os.path.dirname(os.path.abspath(path))
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
     CODE, IDIOM, IPA, MEANING = d["code"], d["idiom"], d["ipa"], d["meaning"]
@@ -572,6 +575,55 @@ def ending(t, clock):
     return canvas
 
 
+@lru_cache(maxsize=None)
+def watercolour():
+    """Tranh màu nước của thành ngữ, mép hoà vào nền giấy. Trả (tranh RGBA rộng 1060, màu giấy của tranh)."""
+    art = Image.open(f"{WORK}/tranh.webp").convert("RGB")
+    paper = art.getpixel((8, 8))
+    width = 1060
+    height = round(width * art.height / art.width)
+    soft_edge = Image.new("L", (width, height), 0)
+    ImageDraw.Draw(soft_edge).rectangle((34, 24, width - 34, height - 24), fill=255)
+    tile = art.resize((width, height), Image.LANCZOS).convert("RGBA")
+    tile.putalpha(soft_edge.filter(ImageFilter.GaussianBlur(11)))
+    return tile, paper
+
+
+@lru_cache(maxsize=None)
+def brand_line(logo, domain, size):
+    """Logo và tên miền trên một hàng."""
+    mark = Image.open(f"{WORK}/{logo}").convert("RGBA").resize((size, size), Image.LANCZOS)
+    if "limio" in logo:                                            # tệp logo có nền trắng: cắt theo viền tròn của lát chanh
+        circle = Image.new("L", (size * 4, size * 4), 0)
+        ImageDraw.Draw(circle).ellipse((size * 0.128, size * 0.128, size * 3.872, size * 3.872), fill=255)
+        mark.putalpha(circle.resize((size, size), Image.LANCZOS))
+    f = title(round(size * 0.62))
+    gap = round(size * 0.22)
+    tile = Image.new("RGBA", (size + gap + math.ceil(f.getlength(domain)) + 4, size + 20), (0, 0, 0, 0))
+    tile.alpha_composite(mark, (0, 10))
+    ImageDraw.Draw(tile).text((size + gap, 10 + size / 2), domain, font=f, fill=INK, anchor="lm")
+    return tile
+
+
+def outro(t):
+    art, paper = watercolour()
+    canvas = Image.new("RGB", (W, H), paper)
+    top = ease_out((t - 0.15) / 0.5)
+    put(canvas, text_tile("English Idioms", "title", 96, INK), W / 2, 290 - 40 * (1 - top), alpha=top)
+    ImageDraw.Draw(canvas).rounded_rectangle((W / 2 - 110 * top, 372, W / 2 + 110 * top, 380), 4, fill=GOLD)
+    put(canvas, art, W / 2, 790, scale=0.96 + 0.05 * clamp(t / BRAND_SECONDS), alpha=ease_out(t / 0.6))
+    name = ease_out((t - 0.5) / 0.5)
+    words = text_tile(IDIOM, "title", 112, INK)
+    put(canvas, words, W / 2, 1285 + 40 * (1 - name), scale=min(1.0, 1000 / words.width), alpha=name)   # thành ngữ dài thì thu cho vừa
+    bottom = ease_out((t - 0.9) / 0.5)
+    left, right = brand_line("logo-limio.png", "limio.vn", 68), brand_line("logo-vidgen.png", "vidgen.vn", 68)
+    gap = 96                                                       # hai tên miền cùng một hàng ở đáy, cỡ nhỏ
+    x = (W - left.width - gap - right.width) / 2
+    for tile, centre in ((left, x + left.width / 2), (right, x + left.width + gap + right.width / 2)):
+        put(canvas, tile, centre, 1680 + 40 * (1 - bottom), alpha=bottom)
+    return canvas
+
+
 # ---------------------------------------------------------------- dựng
 
 def segments(style):
@@ -581,7 +633,7 @@ def segments(style):
     # video phủ kín: cảnh 2 đứng hình ngắn hơn, vì cú trượt sang cảnh 3 đã tạo khoảng nghỉ
     trim = {1: 0.5} if style in ("v03", "v07") else {}
     return ([("scene", 0, scene_seconds(0) + extra), pause] + [("scene", i, scene_seconds(i) + extra - trim.get(i, 0)) for i in (1, 2, 3)]
-            + [("end", None, END_SECONDS + (1.0 if slow else 0.0))])
+            + [("end", None, END_SECONDS + (1.0 if slow else 0.0)), ("brand", None, BRAND_SECONDS)])
 
 
 def picture(style, clips, seg, t, clock, previous):
@@ -592,6 +644,8 @@ def picture(style, clips, seg, t, clock, previous):
         return countdown(blurred(previous), t, clock)
     if kind == "quiz":
         return quiz(blurred(previous), t, clock)
+    if kind == "brand":
+        return outro(t)
     return ending(t, clock)
 
 
@@ -750,6 +804,8 @@ def sound(work, style):
             for at in TICKS:
                 add(tick(880), clock + at, 0.45)
             add(chime(), clock + REVEAL, 0.32)
+        elif kind == "brand":
+            add(chime(), clock + 0.5, 0.22)
         else:
             add(chime(), clock + 0.15, 0.3)
             add(load(f"{work}/doc.mp3"), clock + 0.75)
@@ -785,6 +841,7 @@ def preview(work):
     """Vài khung của mỗi kiểu, xếp một hàng, để soát nhanh."""
     clips = Clips(work)
     os.makedirs(f"{work}/thu", exist_ok=True)
+    outro(2.5).save(f"{work}/thu/cuoi.jpg", quality=92)
     s = [scene_seconds(i) for i in range(4)]
     base = blurred(scene_07(clips, 0, s[0] - 0.05, s[0]))
     row = Image.new("RGB", (4 * 380 - 10, 658), "white")
