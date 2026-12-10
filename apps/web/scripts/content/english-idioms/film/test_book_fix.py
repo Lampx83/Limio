@@ -3,6 +3,7 @@ import unittest
 
 import book_fix as x
 import book_rules as r
+import book_gen
 import viet_lai
 
 
@@ -82,6 +83,23 @@ class Reason(unittest.TestCase):
 
     def test_khong_con_gi(self):
         self.assertEqual(x.summary({}), "")
+
+
+class Spoken(unittest.TestCase):
+    """10/12: «act one's age» trượt mãi vì Qwen để nguyên one's trong câu nói. Chữ này máy tự đổi được."""
+
+    def test_the_placeholder_in_a_spoken_line_becomes_a_real_word(self):
+        film = {"hl": "act one's age", "core": "age", "shots": [{"line": "Leo, act one's age!"}, {"line": "He should control oneself."},
+                                                              {"line": "That is someone’s hat."}]}
+        got = book_gen.repair(film, ["leo"], "act one's age")
+        self.assertEqual([s["line"] for s in got["shots"]], ["Leo, act your age!", "He should control yourself.", "That is your hat."])
+        self.assertEqual(got["hl"].lower(), "act your age")
+
+
+class Similar(unittest.TestCase):
+    def test_an_idiom_with_only_short_words_besides_ones_is_not_rejected(self):
+        film = {"hl": "act your age", "core": "age", "shots": [{}, {}, {}, {}]}
+        self.assertNotIn("hl không giống thành ngữ gốc", book_gen.validate_film(film, ["leo"], "act one's age"))
 
 
 class Loop(unittest.TestCase):

@@ -504,11 +504,20 @@ function stepNow(k,W,F){
     if(w('idiom-tranh-tu-dong').state==='off')return off('idiom-tranh-tu-dong');
     return ['auto','Tự chạy','15 phút một lượt vẽ tranh còn thiếu; ảnh xếp hàng chung ở Vidgen nên có lúc phải chờ vài tiếng'];
   }
+  if(k==='song'){
+    const s=w('idiom-song');
+    if(s.state==='off')return off('idiom-song');
+    return [s.state==='busy'?'run':'auto',s.state==='busy'?'Đang dựng':'Tự chạy','Book 1: clip phim nền được thay thì bài hát tự dựng lại. Soạn bài hát mới cho Book 2–35 chưa tự làm được vì chưa có clip phim'];
+  }
+  if(k==='cards'){
+    if(w('idiom-the').state==='off')return off('idiom-the');
+    return ['auto','Tự chạy','Book 1: sửa chữ trên bài web hay đổi tranh thì thẻ tự dựng lại. Book 2–35 chưa có tranh màu nước nên chưa làm thẻ được'];
+  }
   if(k==='publish'){
     return w('idiom-video-en').state==='off'?off('idiom-video-en'):['auto','Tự chạy','15 phút một lần đưa phim mới vào bài'];
   }
   if(full)return ['done','Xong',''];
-  const manual={ar:'phần AR để làm sau, chưa làm tự động',models3d:'mô hình 3D để làm sau, chưa làm tự động',cards:'flashcard còn dựng bằng tay',song:'bài hát còn làm bằng tay'};
+  const manual={ar:'phần AR để làm sau, chưa làm tự động',models3d:'mô hình 3D để làm sau, chưa làm tự động'};
   return ['stop','Không có máy chạy',[manual[k]||'bước này chưa có máy tự làm',left!=null?`còn ${left}`:''].filter(Boolean).join('; ')];
 }
 function paintLive(){
@@ -555,7 +564,7 @@ function modelTable(){
 
 // Mỗi bước ăn vào cái gì (thầy 10/12/2026: «với mỗi một bước này, cho tôi biết đầu vào là gì»)
 const INPUTS={
- cards:['Tranh mực (bước 3)','Thành ngữ, phiên âm, nghĩa, 3 ví dụ lấy từ bài web','Chân dung Rosie đặt giữa mã QR','Khổ danh thiếp 90 × 54 mm, thêm 3 mm lề xén cho nhà in'],
+ cards:['Tranh màu nước của thành ngữ','Thành ngữ, phiên âm, nghĩa, 3 ví dụ lấy từ bài web','Chân dung Rosie đặt giữa mã QR','Khổ danh thiếp 90 × 54 mm, thêm 3 mm lề xén cho nhà in'],
  models3d:['Chân dung nhân vật (bước 3 của nhánh A) hoặc tranh của thành ngữ','Để in được còn phải có lưới 3D kín và đế đứng (chưa làm)'],
  shorts:['Clip gốc từng cảnh (bước 5), cắt ngay sau chữ cuối của câu thoại','Câu thoại và mốc từng chữ (Whisper)','Tranh màu nước cho trang cuối; nghĩa, phiên âm, 3 ví dụ lấy từ nội dung flashcard','Chỉ dùng ffmpeg trên CPU, không cần GPU'],
  idioms:['Danh mục thành ngữ của chương trình tham khảo (bài 1–50)','Từ điển Wiktionary: cụm nào cũng phải có mục thật','Các cụm Qwen đề xuất thêm','Nhãn nhóm tình huống và độ khó 1–3 do Qwen gắn (1 thông dụng, 2 vừa, 3 hiếm)','Luật xếp bài: 6 cụm một bài, dễ trước khó sau, không giữ cấu trúc bài của chương trình tham khảo','Danh sách tên bài không được dùng (<code>syllabus/banned_titles.json</code>)','Khung khoá: 35 Book × 5 bài × 6 thành ngữ'],
@@ -656,7 +665,8 @@ ${step(2,'Soạn bài','web','Cần: danh sách thành ngữ (bước 1).',[
 ])}
 ${step(2,'Bài hát','song','Cần: thành ngữ của Book; video nền lấy từ clip ở nhánh A.',[
  ['Việc','Nhạc làm bằng ACE-Step, Whisper gióng lời từng chữ cho karaoke và điền từ.'],
- ['Tệp','<code>song/</code>, <code>book/studio_assets.py</code>']
+ ['Tự chạy','Clip phim làm nền được thay thì máy dựng lại bài hát của Book 1, giữ nguyên nhạc và lời. Soạn lời và nhạc mới cho Book khác vẫn làm bằng tay.'],
+ ['Tệp','<code>song/</code>, <code>song/auto_song.py</code>, <code>book/studio_assets.py</code>']
 ],'same')}
 ${step(3,'Tranh mực và tiếng đọc','pictures','Cần: bài đã soạn.',[
  ['Tiếng đọc',prog('audio')],
@@ -672,11 +682,12 @@ ${step(4,'AR (quét tranh)','ar','Cần: tranh mực (bước 3).',[
  ['Việc','Biên dịch tranh thành mục tiêu nhận dạng MindAR (chạy CPU).'],
  ['Tệp','<code>ar/compile.py</code>, <code>ar/book-plan.py</code>']
 ])}
-${step(4,'Flashcard','cards','Cần: bài đã soạn và tranh mực.',[
- ['Việc','Thẻ cỡ danh thiếp, mỗi Book một hộp 30 thẻ và 1 thẻ luật chơi «Guess the idiom». Mặt trước: tranh mực và thành ngữ. Mặt sau: phiên âm, nghĩa, 3 ví dụ, mã QR.'],
+${step(4,'Flashcard','cards','Cần: bài đã soạn và tranh màu nước của thành ngữ.',[
+ ['Việc','Thẻ cỡ danh thiếp, mỗi Book một hộp 30 thẻ và 1 thẻ luật chơi «Guess the idiom». Mặt trước: tranh màu nước và thành ngữ. Mặt sau: phiên âm, nghĩa, 3 ví dụ, mã QR.'],
  ['Quét mã','Mở trang công khai <code>/cards/english-idioms/…</code>: phim, tiếng đọc, ví dụ; không cần đăng nhập.'],
  ['Để sau','AR trên mặt tranh màu nước.'],
- ['Tệp','<code>the/cards-data.ts</code>, <code>the/qr-cards.ts</code>, <code>the/render_cards.py</code>']
+ ['Tự chạy','15 phút một lần so chữ trên bài web; chữ, tranh hay khuôn thẻ đổi thì dựng lại cả bộ. Bản cũ được cất lại.'],
+ ['Tệp','<code>the/gui_224.py</code>, <code>the/auto_cards.py</code>, <code>the/render_cards.py</code>']
 ],'same')}
 ${step(4,'Mô hình 3D','models3d','Cần: chân dung nhân vật hoặc tranh.',[
  ['Đang có','Hai mô hình xem 360° trên web và AR: couch potato và Claire.'],
