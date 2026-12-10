@@ -54,6 +54,22 @@ export function channelsOf(list: Short[]): Channel[] {
   return [...slugs].map((slug) => ({ slug, name: channelName(slug) }));
 }
 
+/** Thêm video vào danh sách đang có: thành ngữ nào có bộ mới thì bộ cũ của nó được thay nguyên cụm, đúng chỗ; còn lại nối vào cuối. */
+export function mergeShorts(old: Short[], add: Short[]): Short[] {
+  const group = (s: Short) => s.card ?? s.id;
+  const fresh = new Map<string, Short[]>();
+  for (const s of add) fresh.set(group(s), [...(fresh.get(group(s)) ?? []), s]);
+  const replaced = new Set(add.map((s) => s.id));
+  const out: Short[] = [];
+  for (const s of old) {
+    const next = fresh.get(group(s));
+    if (next) {
+      out.push(...next.splice(0));
+    } else if (!replaced.has(s.id)) out.push(s);
+  }
+  return [...out, ...[...fresh.values()].flat()];
+}
+
 /** Link chia sẻ `/shorts?v=<id>` mở đúng video đó. */
 export function startIndex(list: Short[], id: string | undefined): number {
   return Math.max(0, list.findIndex((s) => s.id === id));

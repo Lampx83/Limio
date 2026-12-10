@@ -1,0 +1,45 @@
+import json, os, tempfile, unittest, zipfile
+
+import fetch_shorts as f
+
+
+def job(code, fp, built, **extra):
+    return {"id": fp, "file": "x.zip", "result": {"code": code, "fp": fp, "name": "x.zip", "sha256": "0", "built": built}, **extra}
+
+
+class Choose(unittest.TestCase):
+    def test_newest_build_of_each_idiom_not_yet_published(self):
+        jobs = [job("601a", "old", 1), job("601a", "new", 2), job("601b", "done", 5), job("601c", "c1", 3)]
+        picked = f.choose(jobs, {"601b": {"fp": "done", "built": 5}})
+        self.assertEqual([j["result"]["fp"] for j in picked], ["new", "c1"])
+
+    def test_never_goes_back_to_an_older_build(self):
+        self.assertEqual(f.choose([job("601a", "old", 1)], {"601a": {"fp": "new", "built": 9}}), [])
+
+    def test_ignores_jobs_without_a_file(self):
+        self.assertEqual(f.choose([job("601a", "x", 1, file=None)], {}), [])
+
+
+class Unpack(unittest.TestCase):
+    def pack(self, folder, files):
+        path = os.path.join(folder, "p.zip")
+        with zipfile.ZipFile(path, "w") as z:
+            for name, body in files.items():
+                z.writestr(name, body)
+        return path
+
+    def test_reads_the_rows_when_every_file_is_there(self):
+        with tempfile.TemporaryDirectory() as d:
+            rows = [{"video": "a-1.mp4", "poster": "a-1.jpg"}]
+            self.assertEqual(f.unpack(self.pack(d, {"index.json": json.dumps(rows), "a-1.mp4": "v", "a-1.jpg": "p"}), os.path.join(d, "out")), rows)
+
+    def test_refuses_strange_paths_and_missing_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(RuntimeError):
+                f.unpack(self.pack(d, {"../a.mp4": "v"}), os.path.join(d, "out"))
+            with self.assertRaises(RuntimeError):
+                f.unpack(self.pack(d, {"index.json": json.dumps([{"video": "b.mp4", "poster": "b.jpg"}])}), os.path.join(d, "out2"))
+
+
+if __name__ == "__main__":
+    unittest.main()
