@@ -105,8 +105,12 @@ def repair(f, cast, idiom):
     """Sửa những lỗi Qwen hay mắc mà sửa được bằng máy (thay vì bắt Qwen làm lại): chữ lõi, người nói là con vật, thiếu A/B trong lời tả."""
     if not isinstance(f, dict):
         return f
-    hl = str(f.get("hl", "")).strip()
     shots = f.get("shots")
+    for s in shots if isinstance(shots, list) else []:                # «act one's age»: câu nói ra miệng phải là «act your age»
+        if isinstance(s, dict) and isinstance(s.get("line"), str):
+            s["line"] = re.sub(r"\b(?:someone|somebody|one)['’]s\b", "your", re.sub(r"\boneself\b", "yourself", s["line"], flags=re.I), flags=re.I) \
+                if book_rules.PLACEHOLDER.search(s["line"].lower().replace("’", "'")) else s["line"]
+    hl = str(f.get("hl", "")).strip()
     said = str(shots[0].get("line", "")) if isinstance(shots, list) and shots and isinstance(shots[0], dict) else ""
     if said and hl.lower() not in said.lower():                       # câu cảnh 1 nói thành ngữ khác dạng hl: lấy đúng đoạn được nói
         found = book_fix.span_of(idiom, said)
@@ -159,7 +163,7 @@ def validate_film(f, cast, idiom):
         bad.append("core must be one distinctive word (or two words) without any article or pronoun, e.g. «fortune» not «a fortune»")
     if len(hl.split()) > len(idiom.split()) + 2:
         bad.append("hl must be only the idiom itself (inflected if needed), not the whole sentence")
-    stems = [w for w in words(idiom) if len(w) > 3]
+    stems = [w for w in words(idiom) if len(w) > 3 and w not in STOP]            # one's, someone's không phải chữ phải có
     if stems and not any(w[:4] in hl for w in stems):
         bad.append("hl không giống thành ngữ gốc")
     for i, s in enumerate(shots):
