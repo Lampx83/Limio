@@ -19,7 +19,7 @@ import { CircularTimer } from "@/components/gameshow/CircularTimer";
 import { Podium } from "@/components/gameshow/Podium";
 import { OptionCard, OPTION_LETTERS } from "@/components/gameshow/OptionCard";
 import { RankBadge, initials, avatarGradient } from "@/components/gameshow/RankBadge";
-import { BarChart3, ChevronUp, ChevronDown, Minus, Flame, Check, Trophy, Play, Users, Volume2, VolumeX } from "lucide-react";
+import { BarChart3, ChevronUp, ChevronDown, Minus, Flame, Check, Trophy, Play, Users, Volume2, VolumeX, Maximize, Minimize } from "lucide-react";
 
 // Font bo tròn, vui mắt, có subset tiếng Việt — chỉ dùng cho tên người chơi
 // trên màn host (chiếu lên máy chiếu nên cần to, dễ nhận, có cá tính).
@@ -84,6 +84,25 @@ export default function HostGameClient({ sessionId, theme }: { sessionId: string
   // nhạc nền chuyển sang nhịp gấp.
   const [urgent, setUrgent] = useState(false);
   const prevStep = useRef<{ status: Status; index: number } | null>(null);
+  // Toàn màn hình khi chiếu cho lớp: chỉ phóng sân chơi, bỏ thanh menu của Limio.
+  const arenaRef = useRef<HTMLDivElement>(null);
+  const [canFullscreen, setCanFullscreen] = useState(false); // iPhone Safari không hỗ trợ
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    setCanFullscreen(!!document.fullscreenEnabled);
+    const onChange = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange);
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    };
+  }, []);
+
+  const toggleFullscreen = () => {
+    const op = document.fullscreenElement ? document.exitFullscreen() : arenaRef.current?.requestFullscreen();
+    void op?.catch(() => {});
+  };
 
   // Full-screen "arena" — ẩn sidebar giảng viên trong lúc host gameshow.
   useEffect(() => {
@@ -306,12 +325,16 @@ export default function HostGameClient({ sessionId, theme }: { sessionId: string
 
   return (
     <div
+      ref={arenaRef}
       data-gs-theme={normalizeGameTheme(theme)}
-      className="gs-host-bg min-h-screen overflow-hidden px-4 py-6 text-white sm:px-8"
+      className="gs-host-bg min-h-screen overflow-hidden px-4 py-6 text-white sm:px-8 [&:fullscreen]:overflow-y-auto"
     >
-      <div className="gs-host-blob -left-24 -top-24 h-80 w-80 bg-cyan-300" aria-hidden="true" />
-      <div className="gs-host-blob -right-20 top-1/3 h-96 w-96 bg-amber-300" aria-hidden="true" />
-      <div className="gs-host-blob -bottom-24 left-1/4 h-80 w-80 bg-fuchsia-300" aria-hidden="true" />
+      {/* Khung cắt riêng cho đốm sáng, để khi toàn màn hình cuộn được mà không thừa khoảng trống. */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="gs-host-blob -left-24 -top-24 h-80 w-80 bg-cyan-300" />
+        <div className="gs-host-blob -right-20 top-1/3 h-96 w-96 bg-amber-300" />
+        <div className="gs-host-blob -bottom-24 left-1/4 h-80 w-80 bg-fuchsia-300" />
+      </div>
       <div className="w-full">
         <div className="flex items-center justify-between gap-2">
           <h1 className={`gs-glass flex min-w-0 items-center gap-2.5 rounded-full py-2 pl-3 pr-6 text-xl font-bold sm:text-2xl ${playerNameFont.className}`}>
@@ -360,6 +383,20 @@ export default function HostGameClient({ sessionId, theme }: { sessionId: string
                 <Volume2 className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
+            {canFullscreen && (
+              <button
+                onClick={toggleFullscreen}
+                aria-label={isFullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"}
+                title={isFullscreen ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình"}
+                className="gs-glass flex h-11 w-11 flex-none items-center justify-center rounded-full text-white transition-colors hover:bg-white/30"
+              >
+                {isFullscreen ? (
+                  <Minimize className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <Maximize className="h-5 w-5" aria-hidden="true" />
+                )}
+              </button>
+            )}
             {snap.status !== "ended" && (
               <button
                 onClick={() => {

@@ -932,6 +932,10 @@ cảnh báo học viên bị ngắt.
 được nhớ theo trình duyệt của thầy/cô. Với slide Word Cloud trong bài giảng, hộp sửa slide có dòng **"Cách hiện
 trên màn chiếu"** với 4 kiểu đó, lưu theo từng slide, và khung xem trước dùng từ mẫu.
 
+**Gameshow — toàn màn hình.** Màn host có nút tròn cạnh nút loa (nhãn "Toàn màn hình" / "Thoát toàn màn hình"),
+bấm để phóng sân chơi kín màn chiếu; bấm lại hoặc nhấn Esc để thoát. Trình duyệt không hỗ trợ (như Safari trên
+iPhone) thì không hiện nút.
+
 **Gameshow — nhạc trên màn chiếu.** Màn host có nút loa tròn cạnh "Kết thúc sớm" (nhãn "Tắt nhạc" / "Bật nhạc").
 Nhạc chỉ phát ở màn host, không phát trên máy học viên: sảnh chờ nhạc vui kèm tiếng bong khi có người vào; đang
 trả lời nhạc căng, 5 giây cuối nhịp dồn gấp; lộ đáp án có tiếng chuông; kết thúc có kèn mừng. Trình duyệt chặn tự
