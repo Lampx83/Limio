@@ -27,7 +27,7 @@ type RevealPolicy = "immediately" | "never" | "after_close" | "score_only";
 interface Paper {
   id: string;
   title: string;
-  courseId: string;
+  /** Tên khoá, hoặc "Đề độc lập". */
   courseTitle: string;
   questionCount: number;
   /** Đề Khảo sát (docs/tieu-chi/de-thi-khao-sat.md AC5): không có chính sách đáp án, có lần đo. */
@@ -174,7 +174,7 @@ export default function QuickExamForm({
           buổi thi.
         </p>
         <Link
-          href={`/instructor/courses/${courses[0]!.id}/exams/new`}
+          href={courses[0] ? `/instructor/courses/${courses[0].id}/exams/new` : "/instructor/exams/new"}
           className="mt-3 inline-block rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
         >
           + Soạn đề thi mới

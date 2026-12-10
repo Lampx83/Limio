@@ -27,7 +27,11 @@ export default async function OrganizeQuickPage({
 
   const papers = await prisma.exam.findMany({
     where: { ownerContentItemId: null,
-      courseId: { in: courses.map((c) => c.id) },
+      // Gồm cả đề độc lập (không gắn khoá) do chính mình tạo.
+      OR: [
+        { courseId: { in: courses.map((c) => c.id) } },
+        { courseId: null, createdById: userId },
+      ],
       status: { not: "archived" },
       // Đề Khảo sát cũng mở bằng QR ở đây (docs/tieu-chi/de-thi-khao-sat.md AC5).
       purpose: { in: ["assessment", "survey"] },
@@ -58,7 +62,7 @@ export default async function OrganizeQuickPage({
       blurb="Khảo sát, điểm danh, kiểm tra nhanh trên lớp. Chọn đề thi, đặt thời lượng, bấm Mở."
       historyType="quick"
     >
-      {courses.length === 0 ? (
+      {courses.length === 0 && papers.length === 0 ? (
         <p className="text-sm">
           Bạn cần là giảng viên của một khoá học trước đã.{" "}
           <Link href="/instructor/courses/new" className="underline">
@@ -76,9 +80,7 @@ export default async function OrganizeQuickPage({
           papers={papers.map((p) => ({
             id: p.id,
             title: p.title,
-            // Query đã lọc courseId trong danh sách khoá sở hữu — luôn có giá trị.
-            courseId: p.courseId!,
-            courseTitle: courseTitleById.get(p.courseId!) ?? "",
+            courseTitle: p.courseId ? (courseTitleById.get(p.courseId) ?? "") : "Đề độc lập",
             questionCount: p._count.questions,
             survey: p.purpose === "survey",
             hasPhases: p.purpose === "survey" && p.passages.length > 0,

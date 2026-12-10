@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { prisma } from "@feedbackme/db";
 import { registerUser } from "../../auth/register";
+import { grantRole } from "../../auth/roles";
 import { createCourse } from "../../courses/courses";
 import {
   createExam,
@@ -51,6 +52,23 @@ async function setup(slug: string) {
 }
 
 describe("listExamRuns", () => {
+  it("liệt kê lần thi của đề độc lập (không gắn khoá) cho người tạo", async () => {
+    const s = await setup("standalone");
+    await grantRole(s.ownerId, { targetUserId: s.ownerId, roleName: "admin" });
+    await grantRole(s.ownerId, { targetUserId: s.ownerId, roleName: "instructor" });
+    const { examId } = await createExam(s.ownerId, null, { title: "Đề độc lập", durationMin: 20 });
+    await createExamQuestion(s.ownerId, examId, { type: "mcq", prompt: "Q", config: mcq(), points: 10 });
+    const shared = await shareExamLink(s.ownerId, examId, { durationMin: 12 });
+
+    const runs = await listExamRuns(s.ownerId);
+    expect(runs.find((r) => r.sessionId === shared.sessionId)?.courseId).toBeNull();
+
+    // Người khác không được thấy.
+    const other = await setup("standalone-other");
+    const theirs = await listExamRuns(other.ownerId);
+    expect(theirs.find((r) => r.sessionId === shared.sessionId)).toBeUndefined();
+  });
+
   it("liệt kê lần thi phát bằng link nhanh", async () => {
     const s = await setup("quick");
     const shared = await shareExamLink(s.ownerId, s.examId, { durationMin: 12 });

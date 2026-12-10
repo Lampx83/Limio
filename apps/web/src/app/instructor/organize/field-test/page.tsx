@@ -27,7 +27,11 @@ export default async function OrganizeFieldTestPage({
 
   const papers = await prisma.exam.findMany({
     where: { ownerContentItemId: null,
-      courseId: { in: courses.map((c) => c.id) },
+      // Gồm cả đề độc lập (không gắn khoá) do chính mình tạo.
+      OR: [
+        { courseId: { in: courses.map((c) => c.id) } },
+        { courseId: null, createdById: userId },
+      ],
       status: { not: "archived" },
       // Ngoại lệ duy nhất: phiếu Khảo sát không có đáp án để đo chất lượng câu.
       purpose: { not: "survey" },
@@ -58,7 +62,7 @@ export default async function OrganizeFieldTestPage({
       blurb="Đo chất lượng câu hỏi trước khi kết nạp vào ngân hàng. Mặc định không hiện đáp án để không đốt câu hỏi."
       historyType="field-test"
     >
-      {courses.length === 0 ? (
+      {courses.length === 0 && papers.length === 0 ? (
         <p className="text-sm">
           Bạn cần là giảng viên của một khoá học trước đã.{" "}
           <Link href="/instructor/courses/new" className="underline">
@@ -76,9 +80,7 @@ export default async function OrganizeFieldTestPage({
           papers={papers.map((p) => ({
             id: p.id,
             title: p.title,
-            // Query đã lọc courseId trong danh sách khoá sở hữu — luôn có giá trị.
-            courseId: p.courseId!,
-            courseTitle: courseTitleById.get(p.courseId!) ?? "",
+            courseTitle: p.courseId ? (courseTitleById.get(p.courseId) ?? "") : "Đề độc lập",
             questionCount: p._count.questions,
           }))}
         />

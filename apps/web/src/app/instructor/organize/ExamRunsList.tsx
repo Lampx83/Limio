@@ -446,7 +446,7 @@ function Row({
             nguyên toàn bộ bài làm. Truyền sessionId để bỏ cửa sổ 24h mặc định
             của trang đó, vì chính ca đã bó tập bài làm rồi. */}
         <Link
-          href={`/instructor/courses/${r.courseId}/exams/${r.examId}/live?sessionId=${r.sessionId}`}
+          href={`/instructor/courses/${r.courseId ?? "none"}/exams/${r.examId}/live?sessionId=${r.sessionId}`}
           className={BTN}
           title={r.isOpen ? "Xem ai đang làm bài, tới câu nào" : "Xem lại diễn biến của ca đã đóng"}
         >

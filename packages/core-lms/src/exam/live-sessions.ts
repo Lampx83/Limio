@@ -90,7 +90,11 @@ function examRunsWhere(
           // /exams/[examId]/live) — không đi qua danh sách "lần thi" của thi
           // viết dù ca của nó vô tình trùng scale với ca thi viết.
           kind: "written",
-          course: { instructors: { some: { userId: actorUserId } } },
+          // Đề độc lập (không gắn khoá) thuộc về người tạo.
+          OR: [
+            { course: { instructors: { some: { userId: actorUserId } } } },
+            { courseId: null, createdById: actorUserId },
+          ],
         },
       },
     ],
