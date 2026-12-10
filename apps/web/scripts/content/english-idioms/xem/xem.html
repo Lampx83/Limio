@@ -110,6 +110,28 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 .empty{color:var(--mute);font-style:italic}
 footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}header .filters{margin-left:0}}
+/* Bảng mô hình và bảng xem nhanh khi rê chuột vào một bước */
+.mtbl{margin:.4rem 0 .8rem;overflow-x:auto}.mtbl table td,.mtbl table th{padding:.28rem .6rem;text-align:left;vertical-align:top}.mtbl .when{white-space:nowrap}
+.flow [data-peek]{cursor:pointer}.flow [data-peek]:hover{box-shadow:0 0 0 3px #93c5fd}
+.step .see{margin-left:auto;font-size:.72rem;font-weight:600;color:#1d4ed8;border:1px solid #93c5fd;border-radius:1rem;padding:.05rem .55rem;white-space:nowrap;align-self:center}
+#peek{position:fixed;z-index:60;bottom:.5rem;width:min(48rem,48vw);background:#fff;border:1px solid #64748b;border-radius:.6rem;box-shadow:0 12px 40px rgba(15,23,42,.3);display:flex;flex-direction:column;font-size:.84rem;line-height:1.4}
+#peek[hidden]{display:none}
+#peek .ph0{display:flex;gap:.6rem;align-items:center;padding:.5rem .8rem;border-bottom:1px solid var(--line)}#peek .ph0 b{font-size:.95rem}#peek .ph0 span{flex:1;color:var(--mute)}
+#peek .ph0 button{border:0;background:#f1f5f9;border-radius:.3rem;cursor:pointer;font-size:1rem;padding:.1rem .55rem}
+#peek .chips{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center;padding:.4rem .8rem;border-bottom:1px solid var(--line)}
+#peek .chips button{min-width:1.85rem;border:1px solid #cbd5e1;border-radius:.3rem;background:#f1f5f9;cursor:pointer;font-size:.75rem;padding:.1rem .2rem}
+#peek .chips button.full{background:#bbf7d0}#peek .chips button.some{background:#fef08a}#peek .chips button.on{outline:2px solid #1d4ed8;font-weight:700}
+#peek .pbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:.1rem .8rem .8rem}
+#peek h6{margin:.8rem 0 .2rem;font-size:.84rem;color:#1d4ed8}
+#peek .pk{padding:.32rem 0;border-bottom:1px solid #eef2f7}#peek .pk a{font-weight:700;cursor:pointer;color:#0f172a;text-decoration:underline dotted}
+#peek .pk ol{margin:.2rem 0 0;padding-left:1.3rem}
+#peek .p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin-top:.25rem}
+#peek .p4 img,#peek .p4 video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.25rem;background:#000}
+#peek .p4 i{display:block;aspect-ratio:16/9;border:1px dashed #cbd5e1;border-radius:.25rem}
+#peek .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.7rem;margin-top:.5rem;align-items:start}
+#peek .pg figure{margin:0}#peek .pg img,#peek .pg video{width:100%;border-radius:.35rem;display:block}#peek .pg figcaption{font-size:.76rem;margin-top:.2rem}#peek .pg audio{width:100%;height:2rem}
+#peek video.one{width:min(100%,24rem);display:block;margin-top:.25rem;border-radius:.3rem;background:#000}
+@media(max-width:700px){#peek{left:.25rem!important;right:.25rem!important;width:auto;top:25%!important}}
 </style>
 </head>
 <body>
@@ -286,26 +308,110 @@ function saveState(){try{localStorage.setItem(KEY,JSON.stringify({b:BOOK&&BOOK.b
 function loadState(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return {}}}
 function render(){renderNow();saveState()}
 
-const MODEL_RX=/(Qwen-Image(?:-Edit)?(?:-\d{4})?|Qwen(?: 3\.5 35B)?|LTX(?:-2\.5 22B)?|Whisper|ACE-Step|CosyVoice2)/g;
+const MODEL_RX=/(Qwen-Image(?:-Edit)?(?:-\d{4})?|Qwen(?: 3\.5 35B)?|LTX(?:-2\.5 22B)?|Whisper|ACE-Step|CosyVoice2|Kokoro)/g;
 const markModels=h=>h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(MODEL_RX,'<span class="mdl">$1</span>')+'<');
+// Rê chuột vào một bước của quy trình thì mở bảng bên cạnh, xem đúng nội dung bước đó theo từng Book (thầy 10/12/2026).
+const peek=document.createElement('aside');peek.id='peek';peek.hidden=true;document.body.appendChild(peek);
+let PK=null,PB=0,PIN=false,pkWait=null,pkOpenT=0,pkCloseT=0,PSEQ=0;
+const cp=(I,k)=>I.comps.find(c=>c.k===k)||{};
+const bcp=(B,k)=>B.comps.find(c=>c.k===k)||{};
+const short=w=>String(w).replace(/_b\d+$/,'');
+const goA=(B,l,I)=>`<a data-go="${l.n}|${I.i}" data-book="${B.book}" title="Bấm để mở đầy đủ thành ngữ này">${l.n}.${I.i} ${esc(I.name)}</a>`;
+const each=(B,fn)=>B.lessons.map(l=>`<h6>${esc(l.title)}</h6>${l.idioms.map(I=>fn(I,goA(B,l,I),l)).join('')}`).join('');
+const none=t=>`<span class="miss">${t}</span>`;
+const FR=['den','F','T','P'];
+const pkFilm=B=>each(B,(I,a)=>{const f=cp(I,'film');return `<div class="pk">${a} ${f.v?`<video class="one" controls preload="none" playsinline src="${esc(f.v)}"${f.poster?` poster="${esc(f.poster)}"`:''}></video>`:none('chưa có phim')}</div>`});
+const PEEK={
+  idioms:{t:'Danh sách thành ngữ',keys:['meaning'],body:B=>each(B,(I,a)=>`<div class="pk">${a} <span class="shared">${esc(cp(I,'meaning').v||'')}</span></div>`)},
+  script:{t:'Kịch bản',keys:['script'],body:B=>each(B,(I,a)=>{const v=cp(I,'script').v,s=(v&&v.shots)||[];return `<div class="pk">${a} ${s.length?`<ol>${s.map(x=>`<li>${(x.who||[]).map(w=>`<span class="who">${esc(short(w))}</span>`).join('')} <span class="line">“${esc(x.line)}”</span><br><span class="shared">${esc(x.before)} → ${esc(x.after)}</span></li>`).join('')}</ol>`:none('chưa có kịch bản')}</div>`})},
+  portraits:{t:'Nhân vật của Book',keys:['portraits'],body:B=>{const v=bcp(B,'portraits').v||[];return v.length?`<div class="pg">${v.map(p=>`<figure>${p.img?`<img loading="lazy" src="${esc(p.img)}" alt="">`:none('chưa vẽ')}<figcaption><b>${esc(short(p.name))}</b>${p.outfit?`<br><span class="shared">${esc(p.outfit)}</span>`:''}</figcaption></figure>`).join('')}</div>`:none('Book này chưa có dàn nhân vật')}},
+  frames:{t:'Ảnh 4 cảnh',keys:FR.map(f=>'frame-'+f),body:B=>each(B,(I,a)=>{const c=FR.map(f=>cp(I,'frame-'+f));return `<div class="pk">${a} ${c.some(x=>x.v)?`<div class="p4">${c.map((x,i)=>x.v?`<a href="${esc(x.v)}" target="_blank" rel="noopener" title="Cảnh ${i+1}${x.note?': '+esc(x.note):''}"><img loading="lazy" src="${esc(x.v)}" alt=""></a>`:'<i></i>').join('')}</div>`:none('chưa vẽ ảnh')}</div>`})},
+  clips:{t:'Clip từng cảnh',keys:[1,2,3,4].map(n=>'clip-'+n),body:B=>each(B,(I,a)=>{const c=[1,2,3,4].map(n=>cp(I,'clip-'+n));return `<div class="pk">${a} ${c.some(x=>x.v)?`<div class="p4">${c.map((x,i)=>{const p=cp(I,'frame-'+FR[i]).v;return x.v?`<video controls preload="none" playsinline src="${esc(x.v)}"${p?` poster="${esc(p)}"`:''}></video>`:'<i></i>'}).join('')}</div>`:none('chưa có clip')}</div>`})},
+  assemble:{t:'Phim đã ráp (trang này chỉ thấy phim đã lên bài)',keys:['film'],body:pkFilm},
+  publish:{t:'Phim trên bài web',keys:['film'],body:pkFilm},
+  web:{t:'Bài web đã soạn',keys:['meaning'],body:B=>(B.onweb?'':`<p>${none('Book này chưa lên web.')}</p>`)+each(B,(I,a)=>{const m=cp(I,'meaning').v,x=cp(I,'examples').v;return `<div class="pk">${a}<br>${m?esc(m):none('chưa có nghĩa')}${x&&x[0]?`<br><span class="shared">${esc(x[0])}</span>`:''}</div>`})},
+  song:{t:'Bài hát',keys:['song'],body:B=>{const v=bcp(B,'song').v;return v?`<p><b>${esc(v)}</b></p>${B.book===1?'<video class="one" controls preload="none" playsinline src="/brand/idioms/song-book1.mp4"></video>':''}`:`<p>${none('Book này chưa có bài hát')}</p>`}},
+  pictures:{t:'Tranh mực và tiếng đọc',keys:['picture'],body:B=>B.lessons.map(l=>`<h6>${esc(l.title)}</h6><div class="pg">${l.idioms.map(I=>{const p=cp(I,'picture').v,s=cp(I,'audio').v;return `<figure class="pk">${p?`<a href="${esc(p)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p)}" alt=""></a>`:none('chưa có tranh')}<figcaption>${goA(B,l,I)}</figcaption>${s?`<audio controls preload="none" src="${esc(s)}"></audio>`:''}</figure>`}).join('')}</div>`).join('')},
+  ipa:{t:'Phiên âm và mẹo nhớ',keys:['ipa'],body:B=>each(B,(I,a)=>{const p=cp(I,'ipa').v,t=cp(I,'tip').v;return `<div class="pk">${a} ${p?esc(p):none('chưa có phiên âm trên web')}<br>${t?`<span class="shared">${esc(t)}</span>`:none('chưa có mẹo nhớ')}</div>`})},
+  ar:{t:'AR (quét tranh)',keys:['ar'],body:B=>each(B,(I,a)=>{const c=cp(I,'ar');return `<div class="pk">${a} ${c.st==='ok'?'<span class="st st-ok">✓</span> có AR':none(c.note||'chưa có AR')}</div>`})},
+  live:{t:'Chân dung cử động (Book 1)',keys:null,body:()=>{const v=INDEX.live||[];return v.length?`<div class="pg">${v.map(x=>`<figure><video muted loop autoplay playsinline src="${esc(x.v)}"></video><figcaption><b>${esc(x.id)}</b></figcaption></figure>`).join('')}</div>`:none('chưa có clip')}},
+  flipbook:{t:'Sách lật',keys:['flipbook'],body:B=>{const v=bcp(B,'flipbook').v||[];return `<p>${v.length?v.map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('<br>'):none('Book này chưa có sách lật')}</p>`}}
+};
+function bookCount(b,keys){let d=0,n=0;for(const k of keys){const x=(b.t||{})[k];if(x){d+=x[0];n+=x[1]}}return [d,n]}
+async function drawPeek(){
+  const P=PEEK[PK],seq=++PSEQ,meta=INDEX.books.find(b=>b.book===PB)||INDEX.books[0];
+  const [d,n]=P.keys?bookCount(meta,P.keys):[0,0];
+  const chips=P.keys?`<div class="chips">Book ${INDEX.books.map(b=>{const [x,y]=bookCount(b,P.keys);return `<button type="button" data-pb="${b.book}" class="${y&&x>=y?'full':x?'some':''}${b.book===PB?' on':''}" title="Book ${b.book}: ${esc(b.name)}${y?` · ${x}/${y}`:''}">${b.book}</button>`}).join('')}</div>`:'';
+  peek.innerHTML=`<div class="ph0"><b>${esc(P.t)}</b><span>${P.keys?`Book ${meta.book}: ${esc(meta.name)}${n?` · ${d}/${n}`:''}`:''}</span><button type="button" data-x aria-label="Đóng">×</button></div>${chips}<div class="pbody"><p class="empty">Đang tải…</p></div>`;
+  try{
+    const B=P.keys?await loadBook(PB):null;
+    if(seq!==PSEQ)return;
+    peek.querySelector('.pbody').innerHTML=P.body(B);
+  }catch(e){if(seq===PSEQ)peek.querySelector('.pbody').innerHTML=none('Không tải được dữ liệu của Book này.')}
+}
+function openPeek(el){
+  if(!PEEK[el.dataset.peek])return;
+  PK=el.dataset.peek;PB=PB||BOOK.book;
+  const r=el.getBoundingClientRect(),right=(r.left+r.right)/2<=innerWidth/2+2;
+  peek.style.left=right?'auto':'.5rem';peek.style.right=right?'.5rem':'auto';
+  peek.style.top=(document.querySelector('header').getBoundingClientRect().height+6)+'px';
+  peek.hidden=false;drawPeek();
+}
+function closePeek(){clearTimeout(pkOpenT);clearTimeout(pkCloseT);PK=null;PIN=false;pkWait=null;PSEQ++;peek.hidden=true;peek.innerHTML=''}
+document.addEventListener('mouseover',e=>{
+  if(e.target.closest('#peek')){clearTimeout(pkCloseT);clearTimeout(pkOpenT);pkWait=null;return}
+  const el=e.target.closest('[data-peek]');
+  if(el){
+    clearTimeout(pkCloseT);
+    if(PIN||PK===el.dataset.peek||pkWait===el)return;
+    clearTimeout(pkOpenT);pkWait=el;pkOpenT=setTimeout(()=>{pkWait=null;openPeek(el)},450);return;
+  }
+  clearTimeout(pkOpenT);pkWait=null;
+  if(PK&&!PIN){clearTimeout(pkCloseT);pkCloseT=setTimeout(closePeek,700)}
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#peek')){
+    PIN=true;
+    if(e.target.closest('[data-x]'))return closePeek();
+    const chip=e.target.closest('[data-pb]');if(chip){PB=+chip.dataset.pb;drawPeek();return}
+    const a=e.target.closest('[data-go]');if(a){const go=a.dataset.go,b=+a.dataset.book;closePeek();pick(b,go).then(()=>{$('#view').value='card';render();scrollTo(0,0)})}
+    return;
+  }
+  // chip vừa bấm đã bị vẽ lại thì không còn trong trang: không coi là bấm ra ngoài
+  if(!e.target.isConnected)return;
+  const el=e.target.closest('[data-peek]');
+  if(el&&!e.target.closest('a')){clearTimeout(pkOpenT);openPeek(el);PIN=true;return}
+  if(PK)closePeek();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PK)closePeek()});
+$('#view').addEventListener('change',closePeek);
+
+function modelTable(){
+  const m=INDEX.models||[];
+  const at=new Date(String(INDEX.updated).replace(' UTC','Z').replace(' ','T'));
+  const when=isNaN(at)?esc(INDEX.updated):at.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
+  const table=m.length?`<div class="mtbl"><table class="big"><thead><tr><th>Mô hình AI</th><th>Bản đang dùng</th><th>Làm việc gì</th><th>Cập nhật trên máy 232</th></tr></thead><tbody>${m.map(x=>`<tr><td class="when"><span class="mdl">${esc(x.name)}</span></td><td>${esc(x.detail)}</td><td>${esc(x.use)}</td><td class="when">${x.day?esc(x.day):'<span class="unk">chưa xác minh</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
+  return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Rê chuột</b> vào một bước để xem nội dung của bước đó theo từng Book; bấm vào bước để giữ bảng mở.</p>${table}`;
+}
+
 function flowView(){
   const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
   const pct=k=>{const x=F[k];return x&&x.total&&x.done!=null?Math.round(100*x.done/x.total):null};
   const pc=k=>pct(k)==null?'chưa đo':pct(k)+'%';
   const prog=k=>{const x=F[k];if(!x)return '<span class="unk">chưa có số liệu (dữ liệu trang chưa dựng lại)</span>';if(x.done==null)return `<span class="unk">chưa đo riêng</span>${x.note?' · '+esc(x.note):''}`;const p=pct(k);return `<div class="bar"><i style="width:${p}%"></i></div><b>${x.done}/${x.total} ${esc(x.unit)} (${p}%)</b>${x.note?' · '+esc(x.note):''}`};
-  const step=(num,title,key,need,rows,cls)=>`<div class="step${cls?' '+cls:''}"><h3><span class="num">${num}</span>${title}</h3><div class="lead" style="margin:0 0 .2rem">${need}</div><dl>${[['Đã làm',prog(key)],...rows].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
-  const node=(t,sub)=>`<span class="n">${t}<small>${sub}</small></span>`, ar='<span class="ar">→</span>', plus='<span class="plus">+</span>';
+  const step=(num,title,key,need,rows,cls)=>`<div class="step${cls?' '+cls:''}" data-peek="${key}"><h3><span class="num">${num}</span>${title}<span class="see">Xem nội dung</span></h3><div class="lead" style="margin:0 0 .2rem">${need}</div><dl>${[['Đã làm',prog(key)],...rows].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+  const node=(t,k)=>`<span class="n" data-peek="${k}">${t}<small>${pc(k)}</small></span>`, ar='<span class="ar">→</span>', plus='<span class="plus">+</span>';
   return markModels(`<div class="flow">
 <h2>Quy trình làm một khoá English Idioms</h2>
 <p class="lead">Bước 1 làm trước tiên. Xong bước 1 thì hai nhánh chạy cùng lúc; trong mỗi nhánh phải theo đúng số thứ tự. Mã nằm ở <code>apps/web/scripts/content/english-idioms/</code>.</p>
-<p class="lead">Mô hình AI được tô vàng: Qwen 3.5 35B (viết chữ, soát ảnh) · Qwen-Image-2512 (vẽ ảnh) · Qwen-Image-Edit-2511 (vẽ theo ảnh mẫu, giữ mặt nhân vật) · LTX-2.5 22B (làm clip phim và chân dung cử động) · CosyVoice2 (giữ giọng nhân vật) · Whisper (nghe lại lời thoại) · ACE-Step (làm nhạc).</p>
+<!--models-->
 <div class="dia">
-<span class="n big">1 · Sinh thành ngữ<small>${pc("idioms")}</small></span>${ar}
+<span class="n big" data-peek="idioms">1 · Sinh thành ngữ<small>${pc("idioms")}</small></span>${ar}
 <div class="lanes">
-<div class="lane"><div class="lname">A · Phim</div><div class="nodes">${node('2 · Kịch bản',pc("script"))}${ar}${node('3 · Chân dung',pc("portraits"))}${ar}${node('4 · Ảnh 4 cảnh',pc("frames"))}${ar}${node('5 · Clip',pc("clips"))}${ar}${node('6 · Ráp phim',pc("assemble"))}${ar}${node('7 · Lên bài web',pc("publish"))}</div></div>
-<div class="lane"><div class="lname">B · Bài, sách</div><div class="nodes">${node('2 · Soạn bài',pc("web"))}${plus}${node('2 · Bài hát',pc("song"))}${ar}${node('3 · Tranh mực, tiếng đọc',pc("pictures"))}${plus}${node('3 · Phiên âm, mẹo',pc("ipa"))}${ar}${node('4 · AR',pc("ar"))}${plus}${node('4 · Chân dung cử động',pc("live"))}</div></div>
+<div class="lane"><div class="lname">A · Phim</div><div class="nodes">${node('2 · Kịch bản',"script")}${ar}${node('3 · Chân dung',"portraits")}${ar}${node('4 · Ảnh 4 cảnh',"frames")}${ar}${node('5 · Clip',"clips")}${ar}${node('6 · Ráp phim',"assemble")}${ar}${node('7 · Lên bài web',"publish")}</div></div>
+<div class="lane"><div class="lname">B · Bài, sách</div><div class="nodes">${node('2 · Soạn bài',"web")}${plus}${node('2 · Bài hát',"song")}${ar}${node('3 · Tranh mực, tiếng đọc',"pictures")}${plus}${node('3 · Phiên âm, mẹo',"ipa")}${ar}${node('4 · AR',"ar")}${plus}${node('4 · Chân dung cử động',"live")}</div></div>
 </div>${ar}
-<span class="n big">8 · Sách lật<small>${pc("flipbook")}</small></span>
+<span class="n big" data-peek="flipbook">8 · Sách lật<small>${pc("flipbook")}</small></span>
 </div>
 
 ${step(1,'Sinh thành ngữ','idioms','Làm đầu tiên, cho cả khoá. Mọi nhánh sau đều đọc danh sách này.',[
@@ -394,7 +500,7 @@ ${step(8,'Sách lật và PDF','flipbook','Bước cuối. Cần: phim đã vào
 
 <h2>Theo dõi và luật chung</h2>
 <div class="need">Trang này (quy trình, thành phần từng thành ngữ) · trang tiến độ English Idioms · thư tiến độ 3 giờ.<br>Luật nhân vật, trang phục, độ phân giải, bố cục: <code>docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md</code> và <code>docs/hoc-lieu/idioms-quy-dinh-chung.md</code>.</div>
-</div>`);
+</div>`).replace('<!--models-->',modelTable());
 }
 function renderNow(){
   if($('#view').value==='flow'){$('#main').innerHTML=flowView();history.replaceState(null,'','#v=flow');return}
