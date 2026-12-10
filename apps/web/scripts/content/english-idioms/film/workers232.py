@@ -64,5 +64,7 @@ def collect(now=None, active=is_active, home=None):
         if written is not None:
             row["at"] = datetime.datetime.fromtimestamp(written, datetime.timezone.utc).isoformat(timespec="seconds")
             row["last"] = last_line(tail(path))
+            if row["state"] == "off" and row["last"].startswith(("HẾT", "XONG")):
+                row["state"] = "done"                     # chạy hết việc rồi tự thoát, không phải bị tắt
         rows.append(row)
     return rows
