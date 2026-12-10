@@ -63,6 +63,8 @@ italic = lambda s: font("google/PlayfairDisplay-400i.ttf", s)
 sans = lambda s: font("google/BeVietnamPro-700.ttf", s)
 soft = lambda s: font("google/BeVietnamPro-500.ttf", s)
 ipa_font = lambda s: font("dejavu/DejaVuSans.ttf", s)
+thin = lambda s: font("google/Raleway-300.ttf", s)
+SERIES = (178, 104, 34)                                            # nâu cam: tên bộ ở trang chốt, khác màu tên thành ngữ
 
 
 def clamp(x, lo=0.0, hi=1.0):
@@ -605,12 +607,26 @@ def brand_line(logo, domain, size):
     return tile
 
 
+@lru_cache(maxsize=None)
+def spaced(text, size, spacing, fill):
+    """Chữ nét mảnh, giãn đều các con chữ."""
+    f = thin(size)
+    width = sum(f.getlength(c) for c in text) + spacing * (len(text) - 1)
+    tile = Image.new("RGBA", (math.ceil(width) + 16, round(size * 1.45)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tile)
+    x = 8.0
+    for c in text:
+        d.text((x, tile.height / 2), c, font=f, fill=fill, anchor="lm")
+        x += f.getlength(c) + spacing
+    return tile
+
+
 def outro(t):
     art, paper = watercolour()
     canvas = Image.new("RGB", (W, H), paper)
     top = ease_out((t - 0.15) / 0.5)
-    put(canvas, text_tile("English Idioms", "title", 96, INK), W / 2, 290 - 40 * (1 - top), alpha=top)
-    ImageDraw.Draw(canvas).rounded_rectangle((W / 2 - 110 * top, 372, W / 2 + 110 * top, 380), 4, fill=GOLD)
+    put(canvas, spaced("English Idioms", 62, 5, SERIES), W / 2, 310 - 40 * (1 - top), alpha=top)
+    ImageDraw.Draw(canvas).rectangle((W / 2 - 60 * top, 372, W / 2 + 60 * top, 374), fill=SERIES)
     put(canvas, art, W / 2, 790, scale=0.96 + 0.05 * clamp(t / BRAND_SECONDS), alpha=ease_out(t / 0.6))
     name = ease_out((t - 0.5) / 0.5)
     words = text_tile(IDIOM, "title", 112, INK)
