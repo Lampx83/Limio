@@ -56,7 +56,8 @@ def find(rel):
 
 
 def media(kind, src, name):
-    """Chuyển tệp gốc thành bản nhẹ ở OUT/m/<name>; trả đường dẫn tương đối hoặc None. Đã có bản mới hơn thì giữ."""
+    """Chuyển tệp gốc thành bản nhẹ ở OUT/m/<name>; trả đường dẫn tương đối hoặc None. Đã có bản mới hơn thì giữ.
+    kind: img, video (phim ngang), tall (video dọc: giữ cao 960 để chữ còn đọc được)."""
     dst = os.path.join(OUT, MEDIA, name)
     if not src or NO_MEDIA_BUILD:
         return f"{MEDIA}/{name}" if os.path.exists(dst) else None
@@ -65,7 +66,7 @@ def media(kind, src, name):
         if kind == "img":
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale='min(960,iw)':-2", "-q:v", "5", dst]
         else:
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale=-2:480", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast",
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"scale=-2:{960 if kind == 'tall' else 480}", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast",
                    "-c:a", "aac", "-b:a", "56k", "-movflags", "+faststart", dst]
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode:
@@ -373,6 +374,45 @@ def live_clips():
     return out
 
 
+# ———————————————————————— sản phẩm đi kèm: thẻ flashcard, mô hình 3D, video dọc (thầy 10/12/2026) ————————————————————————
+
+CARDS_DIR = os.environ.get("XEM_CARDS", os.path.expanduser("~/idiom-film/the-book1"))     # the.json + png/ do the/render_cards.py dựng
+SHORTS_DIR = os.environ.get("XEM_SHORTS", os.path.expanduser("~/idiom-film/video-doc"))   # *.mp4 + ten.json {tên tệp: tên hiện trên trang}
+
+
+def card_list():
+    path = os.path.join(CARDS_DIR, "the.json")
+    if not os.path.exists(path):
+        return []
+    out = []
+    for c in json.load(open(path, encoding="utf-8")):
+        sides = []
+        for side in ("truoc", "sau"):
+            src = os.path.join(CARDS_DIR, "png", f"{c['number']:02d}-{c['code']}-{side}.png")
+            sides.append(media("img", src, f"the-{c['code']}-{side}.jpg") if os.path.exists(src) else None)
+        out.append(dict(code=c["code"], book=c["book"], n=c["number"], name=c["name"], front=sides[0], back=sides[1]))
+    return out
+
+
+def short_list():
+    out = []
+    titles = os.path.join(SHORTS_DIR, "ten.json")
+    titles = json.load(open(titles, encoding="utf-8")) if os.path.exists(titles) else {}
+    for f in sorted(os.listdir(SHORTS_DIR)) if os.path.isdir(SHORTS_DIR) else []:
+        if f.endswith(".mp4"):
+            v = media("tall", os.path.join(SHORTS_DIR, f), f"doc-{f}")
+            if v:
+                out.append(dict(name=titles.get(f[:-4], f[:-4].replace("-", " ")), v=v))
+    return out
+
+
+def model3d_list():
+    path = os.environ.get("XEM_AR_3D", os.path.join(HERE, "..", "..", "..", "..", "src", "lib", "ar", "models3d.json"))
+    if not os.path.exists(path):
+        return []
+    return [dict(id=m["id"], name=m["term"], meaning=m["meaning"], img=f"{m['base']}/00.{m['ext']}") for m in json.load(open(path, encoding="utf-8")).get("english-idioms", [])]
+
+
 def model_prompts():
     """Nguyên văn câu lệnh gửi mô hình ở từng bước (cau_lenh.py, chạy riêng vì nó nạp cả mã dây chuyền)."""
     try:
@@ -384,7 +424,7 @@ def model_prompts():
         return {}
 
 
-def flow_progress(T, books_onweb, n_books, idioms_onweb):
+def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=0, models=()):
     """Mức đã làm của từng bước quy trình (xem.html, kiểu xem «Quy trình»). Mỗi mục: khoá, đã có, tổng, đơn vị, ghi chú.
     Số đếm theo thành phần mà trang này đã đo; bước nào trang chưa đo riêng thì không có số (done = None), không đoán."""
     g = lambda k: T.get(k, [0, 0, 0, 0])
@@ -392,7 +432,11 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb):
     f_have, f_tot = sum(x[0] for x in frames), sum(x[1] for x in frames)
     f_pass, f_bad = sum(x[2] for x in frames), sum(x[3] for x in frames)
     clips = [g(f"clip-{n}") for n in range(1, 5)]
+    names = ", ".join(m["name"] for m in models)
     out = [
+        dict(k="cards", done=cards, total=n_books * 30, unit="thẻ đã dựng file in"),
+        dict(k="shorts", done=None, total=None, unit="video dọc", note=f"{shorts} kiểu thử cho một thành ngữ, chờ chọn; chưa làm hàng loạt"),
+        dict(k="models3d", done=None, total=None, unit="mô hình", note=f"{len(models)} mô hình xem 360° trên web ({names}); chưa có bản in 3D"),
         dict(k="idioms", done=g("meaning")[1], total=n_books * 30, unit="thành ngữ đã chọn và xếp bài"),
         dict(k="script", done=g("script")[0], total=g("script")[1], unit="kịch bản"),
         dict(k="portraits", done=g("portraits")[0], total=g("portraits")[1], unit="Book đủ chân dung"),
@@ -581,7 +625,11 @@ def main():
     if not only:
         index["models"] = model_list()
         index["live"] = live_clips()
-        index["flow"] = flow_progress(T, sum(1 for x in index["books"] if x["onweb"]), len(index["books"]), sum(x["idioms"] for x in index["books"] if x["onweb"]))
+        index["cards"] = card_list()
+        index["shorts"] = short_list()
+        index["models3d"] = model3d_list()
+        index["flow"] = flow_progress(T, sum(1 for x in index["books"] if x["onweb"]), len(index["books"]), sum(x["idioms"] for x in index["books"] if x["onweb"]),
+                                      cards=len(index["cards"]), shorts=len(index["shorts"]), models=index["models3d"])
         index["prompts"] = model_prompts()
         json.dump(index, open(os.path.join(OUT, "d", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     page = os.path.join(HERE, "xem.html")

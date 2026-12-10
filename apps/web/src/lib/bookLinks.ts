@@ -21,7 +21,7 @@ const BOOK_501: [string, string][] = [
 ];
 
 // Sách Book 1 (Lesson 1–5 của đề cương xếp bài dễ lên trước, mã bài 601–605): mã của cụm dẫn tới đúng mục của nó.
-const BOOK_1: [string, string[]][] = [
+export const BOOK_1: [string, string[]][] = [
   // Lesson 1 · Working Hard and Taking It Easy
   ["a351768c-9840-45a0-ad89-1bee461da80b", ["muc-1-practice-makes-perfect", "muc-2-lend-a-hand", "muc-3-couch-potato", "muc-4-take-it-easy", "muc-5-a-piece-of-cake", "muc-6-get-a-move-on"]],
   // Lesson 2 · When Learning Gets Tough
@@ -44,6 +44,11 @@ const book1 = Object.fromEntries(
       ...anchors.map((anchor, k) => [`${code}${"abcdef"[k]}`, at(lesson, anchor)]),
     ];
   }),
+);
+
+// Thẻ flashcard Book 1 (10/12/2026): `ec601e` mở trang công khai của thẻ, không cần đăng nhập (lib/idiomCards.ts).
+const cards1 = Object.fromEntries(
+  BOOK_1.flatMap(([, anchors], i) => anchors.map((_, k) => `${601 + i}${"abcdef"[k]}`)).map((code) => [`ec${code}`, `/cards/english-idioms/${code}`]),
 );
 
 // Sách lật HSK 1 (thư mục scripts/content/hsk-book): `hk1` là cả khoá, `hk1q<quyển>l<số bài trong chủ đề>` dẫn tới từng bài của quyển.
@@ -75,6 +80,7 @@ const LINKS: Record<string, string> = {
   // Quiz của bài giữ nhiều cụm của cuốn này nhất.
   ei501q: `${COURSE}/lessons/${L35}?tab=tasks#bai-tap`,
   ...book1,
+  ...cards1,
   ...hsk1,
   // Trang lịch ôn của các Book: thẻ ôn của cả khoá.
   eir: `${COURSE}/flashcards`,
