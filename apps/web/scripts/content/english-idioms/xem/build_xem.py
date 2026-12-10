@@ -377,7 +377,7 @@ def live_clips():
 # ———————————————————————— sản phẩm đi kèm: thẻ flashcard, mô hình 3D, video dọc (thầy 10/12/2026) ————————————————————————
 
 CARDS_DIR = os.environ.get("XEM_CARDS", os.path.expanduser("~/idiom-film/the-book1"))     # the.json + png/ do the/render_cards.py dựng
-SHORTS_DIR = os.environ.get("XEM_SHORTS", os.path.expanduser("~/idiom-film/video-doc"))   # <tên-thành-ngữ>.mp4
+SHORTS_DIR = os.environ.get("XEM_SHORTS", os.path.expanduser("~/idiom-film/video-doc"))   # *.mp4 + ten.json {tên tệp: tên hiện trên trang}
 
 
 def card_list():
@@ -396,11 +396,13 @@ def card_list():
 
 def short_list():
     out = []
+    titles = os.path.join(SHORTS_DIR, "ten.json")
+    titles = json.load(open(titles, encoding="utf-8")) if os.path.exists(titles) else {}
     for f in sorted(os.listdir(SHORTS_DIR)) if os.path.isdir(SHORTS_DIR) else []:
         if f.endswith(".mp4"):
             v = media("tall", os.path.join(SHORTS_DIR, f), f"doc-{f}")
             if v:
-                out.append(dict(name=f[:-4].replace("-", " "), v=v))
+                out.append(dict(name=titles.get(f[:-4], f[:-4].replace("-", " ")), v=v))
     return out
 
 
@@ -433,7 +435,7 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=0, mode
     names = ", ".join(m["name"] for m in models)
     out = [
         dict(k="cards", done=cards, total=n_books * 30, unit="thẻ đã dựng file in"),
-        dict(k="shorts", done=shorts, total=n_books * 30, unit="video dọc", note="mới làm thử để duyệt kiểu"),
+        dict(k="shorts", done=None, total=None, unit="video dọc", note=f"{shorts} kiểu thử cho một thành ngữ, chờ chọn; chưa làm hàng loạt"),
         dict(k="models3d", done=None, total=None, unit="mô hình", note=f"{len(models)} mô hình xem 360° trên web ({names}); chưa có bản in 3D"),
         dict(k="idioms", done=g("meaning")[1], total=n_books * 30, unit="thành ngữ đã chọn và xếp bài"),
         dict(k="script", done=g("script")[0], total=g("script")[1], unit="kịch bản"),
