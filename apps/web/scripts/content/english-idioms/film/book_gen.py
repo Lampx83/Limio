@@ -17,6 +17,7 @@ import sys
 import time
 import urllib.request
 
+import book_fix
 import book_plan
 import book_rules
 import books
@@ -105,10 +106,17 @@ def repair(f, cast, idiom):
     if not isinstance(f, dict):
         return f
     hl = str(f.get("hl", "")).strip()
+    shots = f.get("shots")
+    said = str(shots[0].get("line", "")) if isinstance(shots, list) and shots and isinstance(shots[0], dict) else ""
+    if said and hl.lower() not in said.lower():                       # câu cảnh 1 nói thành ngữ khác dạng hl: lấy đúng đoạn được nói
+        found = book_fix.span_of(idiom, said)
+        if found and len(found.split()) <= len(idiom.split()) + 2:
+            hl = f["hl"] = found
     core = str(f.get("core", "")).lower().strip()
     ws = [w for w in words(hl) if w not in STOP and len(w) >= 3]
-    if ws and (core not in hl.lower() or core.split()[:1] and core.split()[0] in STOP or len(core.split()) > 2):
-        f["core"] = max(ws, key=len)
+    own = [w for w in ws if any(book_rules._has(o, [w]) for o in book_rules.content_words(idiom))]      # chữ lõi phải là chữ của thành ngữ
+    if ws and (core not in hl.lower() or core.split()[:1] and core.split()[0] in STOP or len(core.split()) > 2 or own and not set(core.split()) & set(own)):
+        f["core"] = max(own or ws, key=len)
     pair, extra = f.get("pair"), f.get("extra")
     if isinstance(pair, list) and len(pair) == 2 and isinstance(f.get("shots"), list):
         human = {"A": pair[0] not in PETS, "B": pair[1] not in PETS, "C": bool(extra) and extra not in PETS}
@@ -129,9 +137,7 @@ def repair(f, cast, idiom):
     return f
 
 
-def max_words(idiom):
-    """Số từ tối đa của một câu thoại: 8, riêng thành ngữ dài thì chừa thêm 3 từ quanh nó."""
-    return max(8, len(idiom.split()) + 3)
+max_words = book_rules.max_words
 
 
 def validate_film(f, cast, idiom):
@@ -279,7 +285,7 @@ def parse_json(text):
 HINTS = [
     (r"cảnh 2: giải thích nghĩa.*chữ lõi (.+)", 'The line of scene 2 must NOT contain the letters "{0}" anywhere, not even inside a longer word. Say what the idiom means with completely different words.'),
     (r"cảnh (\d) (\w+): từ cấm \[(.+?)\].*", 'Scene {0}, field "{1}": remove {2}. Nothing in the picture may carry writing or numbers, and people are only {{A}}, {{B}}, {{C}}. Use a different plain object, or leave it out.'),
-    (r"(?:cảnh )(\d): câu thoại phải 2–8 từ \(đang (\d+)\)", "The line of scene {0} has {1} words. Rewrite it with 2 to 8 words: count them, and drop names, greetings and filler words."),
+    (r"(?:cảnh )(\d): câu thoại phải 2–(\d+) từ \(đang (\d+)\)", "The line of scene {0} has {2} words. Rewrite it with 2 to {1} words: count them, and drop names, greetings and filler words."),
     (r"cảnh 1: câu thoại phải chứa nguyên hl", "The line of scene 1 must contain the text of hl letter for letter. Change the line, or change hl to the exact words that are said."),
     (r"cảnh (\d): câu thoại phải dùng thành ngữ \(chứa «(.+)»\)", 'The line of scene {0} must use the idiom and contain "{1}", still in at most 8 words.'),
     (r"cảnh (\d): thiếu place", 'Scene {0} is missing "place": add it, starting with in, at or on.'),
@@ -424,6 +430,12 @@ def make_film(book, cast, outfits, idiom, meaning, level, title, slot):
     obj, bad = ask(film_prompt(book, outfits, idiom, meaning, level, title, slot), check, tries=9)
     if bad and isinstance(obj, dict) and not rules(obj):      # đúng luật cứng, chỉ còn lời chê của lượt soát
         obj["review"], bad = bad, []
+    if bad and isinstance(obj, dict) and isinstance(obj.get("shots"), list) and len(obj["shots"]) == 4 and all(isinstance(x, dict) for x in obj["shots"]):
+        obj, bad = book_fix.fix(chat, obj, idiom, meaning, rules)      # viết lại riêng câu, ô bị lỗi
+        if not bad:
+            notes = book_rules.judge(chat, parse_json, idiom, meaning, obj, names)
+            if notes:
+                obj["review"] = notes
     return obj, bad
 
 

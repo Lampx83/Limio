@@ -14,8 +14,7 @@ BUSY_SECONDS = 20 * 60
 WORKERS = (
     ("idiom-film", "Làm ảnh và clip Book 1", "film/worker.py", "idiom-film/worker.log", True),
     ("idiom-books-film", "Vẽ ảnh phim Book 2–35", "film/worker.py", "idiom-film/books-film.log", True),
-    ("idiom-books-gen", "Viết kịch bản Book 2–35", "film/books_loop.py", "idiom-film/books-gen.log", True),
-    ("idiom-viet-lai", "Viết lại kịch bản Book 2–35 theo luật mới", "film/viet_lai.py", "idiom-film/viet-lai.log", True),
+    ("idiom-viet-lai", "Viết kịch bản Book 2–35, lặp đến khi đủ", "film/viet_lai.py", "idiom-film/viet-lai.log", True),
     ("idiom-build", "Ráp video Book 1", "video/build.py", "idiom-film/build.log", True),
     ("idiom-book", "Dựng sách lật Book 1", "book/auto_book.py", "idiom-book/auto.log", True),
     ("idiom-shorts", "Dựng video dọc Book 1 rồi gửi 224 đăng", "short/auto_shorts.py", "idiom-shorts/auto.log", True),
@@ -80,6 +79,12 @@ def collect(now=None, active=is_active, home=None):
         path = os.path.join(home, log) if log else None
         written = os.path.getmtime(path) if path and os.path.exists(path) else None
         row = {"name": name, "host": "232", "job": job, "file": file, "state": state_of(active(name), written, now, works)}
+        if name == "idiom-viet-lai":                      # dừng thì phải nói vì sao
+            why = os.path.join(home, "idiom-film", "viet-lai-ly-do.txt")
+            if os.path.exists(why):
+                text = tail(why).strip()
+                if text:
+                    row["why"] = text[:220]
         if written is not None:
             row["at"] = datetime.datetime.fromtimestamp(written, datetime.timezone.utc).isoformat(timespec="seconds")
             text = tail(path)

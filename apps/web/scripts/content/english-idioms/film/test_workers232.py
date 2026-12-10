@@ -44,10 +44,10 @@ class Rows(unittest.TestCase):
     def test_chay_het_viec_roi_thoat_la_xong_viec(self):
         home = tempfile.mkdtemp()
         os.makedirs(os.path.join(home, "idiom-film"))
-        with open(os.path.join(home, "idiom-film", "books-gen.log"), "w") as f:
-            f.write("Book 27: 29 phim\nHẾT\n")
+        with open(os.path.join(home, "idiom-film", "viet-lai.log"), "w") as f:
+            f.write("Book 27 xong: 30 phim\nHẾT viet\n")
         rows = w.collect(active=lambda name: False, home=home)
-        self.assertEqual(next(r for r in rows if r["name"] == "idiom-books-gen")["state"], "done")
+        self.assertEqual(next(r for r in rows if r["name"] == "idiom-viet-lai")["state"], "done")
 
     def test_may_video_doc_co_trong_danh_sach(self):
         home = tempfile.mkdtemp()
@@ -56,6 +56,14 @@ class Rows(unittest.TestCase):
             f.write("09:16 đã gửi 603f none of someone's business\n")
         row = next(r for r in w.collect(active=lambda name: True, home=home) if r["name"] == "idiom-shorts")
         self.assertEqual((row["state"], row["file"]), ("busy", "short/auto_shorts.py"))
+
+    def test_may_viet_dung_thi_kem_ly_do(self):
+        home = tempfile.mkdtemp()
+        os.makedirs(os.path.join(home, "idiom-film"))
+        with open(os.path.join(home, "idiom-film", "viet-lai-ly-do.txt"), "w", encoding="utf-8") as f:
+            f.write("dừng vì 4 vòng liền không thêm được kịch bản nào\n")
+        row = next(r for r in w.collect(active=lambda name: False, home=home) if r["name"] == "idiom-viet-lai")
+        self.assertEqual(row["why"], "dừng vì 4 vòng liền không thêm được kịch bản nào")
 
     def test_moi_dich_vu_mot_dong_co_ten_tep(self):
         rows = w.collect(now=0, active=lambda name: name != "idiom-book", home="/khong/co")

@@ -4,7 +4,8 @@
 
 Chạy trong container limio-idiom-media trên 224 (tranh-tu-dong.sh gọi, 15 phút một lượt). Mỗi lượt: nhận tranh đã vẽ xong, soát,
 gửi thêm (không quá AT_ONCE tranh chờ trên Vidgen cùng lúc, hàng đợi dùng chung), rồi ghi plan-<mã bài>.json cho attach-idiom-media.ts.
-Trạng thái ở <thư mục>/state.json. Tranh không đạt được đổi tên (không xoá) và vẽ lại; sau TRIES lần vẫn không đạt thì để người xem.
+Trạng thái ở <thư mục>/state.json. Tranh không đạt được đổi tên (không xoá) và vẽ lại; hỏng TRIES lần liền thì nghỉ LATER giây rồi
+vẽ tiếp, không bỏ (thầy 10/12/2026).
 Mô hình: Qwen tự host mà web đang dùng (biến LLM_BASE_URL, LLM_SECKEY, LLM_CHAT_MODEL).
 """
 import base64
@@ -20,6 +21,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
 AT_ONCE = 6
 TRIES = 3
+LATER = 3 * 3600
+
+
+def may_draw(s, now):
+    """Tranh này được gửi vẽ chưa. Hỏng nhiều lần thì chờ, hết giờ chờ lại được TRIES lượt mới."""
+    if s.get("tries", 0) < TRIES:
+        return True
+    if now - s.get("rested_at", 0) < LATER:
+        return False
+    s["rounds"], s["tries"] = s.get("rounds", 0) + 1, 0
+    return True
 
 SCENE = ('Write ONE image prompt (English, 25-45 words) for a children\'s book illustration that makes the MEANING of the idiom "{name}" '
          '(meaning: {meaning}) obvious at a glance. Show one simple, funny scene with animals or people acting out the meaning, not just the '
@@ -126,6 +138,8 @@ def main(folder):
         else:
             s["tries"] = s.get("tries", 0) + 1
             s["why"] = bad
+            if s["tries"] >= TRIES:
+                s["rested_at"] = int(time.time())
             os.replace(path, path[:-5] + f".bo{s['tries']}.webp")
             for key in ("image", "image_id", "scene"):
                 s.pop(key, None)
@@ -137,7 +151,7 @@ def main(folder):
         if waiting >= AT_ONCE:
             break
         s = state.setdefault(slug(item), {})
-        if s.get("image") or s.get("image_id") or s.get("tries", 0) >= TRIES:
+        if s.get("image") or s.get("image_id") or not may_draw(s, time.time()):
             continue
         s["scene"] = llm(SCENE.format(name=item["name"], meaning=item["meaning"])).strip().strip('"').splitlines()[0]
         gm.submit_image(slug(item), {"i": item["name"], "m": item["meaning"]})
@@ -151,7 +165,7 @@ def main(folder):
         with open(os.path.join(folder, f"plan-{lesson}.json"), "w", encoding="utf-8") as f:
             json.dump(ops, f, ensure_ascii=False)
     stuck = sum(1 for w in pictures if (state.get(slug(w)) or {}).get("tries", 0) >= TRIES)
-    print(time.strftime("%H:%M"), f"thiếu tranh {len(pictures)}, đang vẽ {waiting}, gắn được {sum(map(len, ready.values()))}, cần người xem {stuck}", flush=True)
+    print(time.strftime("%H:%M"), f"thiếu tranh {len(pictures)}, đang vẽ {waiting}, gắn được {sum(map(len, ready.values()))}, hỏng nhiều lần đang nghỉ chờ vẽ lại {stuck}", flush=True)
 
 
 if __name__ == "__main__":

@@ -304,7 +304,8 @@ class EscalationTest(unittest.TestCase):
 
 
 class RetryErrorsTest(unittest.TestCase):
-    """07/12: 601a-c3 hết 3 lượt vì ComfyUI quá hạn (GPU bận), rồi bị bỏ vĩnh viễn. Lỗi máy thì chờ rồi thử lại, có trần."""
+    """07/12: 601a-c3 hết 3 lượt vì ComfyUI quá hạn (GPU bận), rồi bị bỏ vĩnh viễn. Lỗi máy thì chờ rồi thử lại.
+    10/12 thầy chốt: không bao giờ bỏ, lỗi thì chạy lại; chỉ giãn thời gian chờ."""
 
     def test_error_is_retried_after_the_wait(self):
         st = {"k": {"job": "j", "tries": 3, "err": "Quá 2400 giây", "err_at": 1000, "rounds": 1}}
@@ -316,15 +317,38 @@ class RetryErrorsTest(unittest.TestCase):
         soat.retry_errors(st, now=1000 + 60)
         self.assertIn("err", st["k"])
 
-    def test_gives_up_after_the_round_cap(self):
-        st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": soat.RETRY_ROUNDS}}
-        soat.retry_errors(st, now=10**9)
-        self.assertIn("err", st["k"])
+    def test_never_gives_up_but_waits_longer_each_round(self):
+        st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": 4}}
+        soat.retry_errors(st, now=1000 + soat.RETRY_AFTER + 1)
+        self.assertIn("err", st["k"])                                 # vòng thứ 4 chờ lâu hơn vòng đầu
+        soat.retry_errors(st, now=1000 + 4 * soat.RETRY_AFTER + 1)
+        self.assertNotIn("err", st["k"])
+
+    def test_the_wait_stops_growing(self):
+        st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": 999}}
+        soat.retry_errors(st, now=1000 + soat.LONGEST_WAIT + 1)
+        self.assertNotIn("err", st["k"])
 
     def test_error_without_a_timestamp_is_treated_as_old(self):
         st = {"k": {"tries": 3, "err": "x"}}
         soat.retry_errors(st, now=10**9)
         self.assertNotIn("err", st["k"])
+
+
+class RetryReviewTest(unittest.TestCase):
+    """Hết cả lượt đổi hạt giống lẫn vòng leo thang: nghỉ AGAIN_AFTER rồi làm lại, không chờ người."""
+
+    def test_waits_then_draws_again_with_a_new_seed(self):
+        state, seeds = {"bai002a-c2": {"ok": False, "review": True, "review_at": 1000, "tries": 3, "tier": 1}}, {"bai002a-c2": 51}
+        soat.retry_reviews(state, seeds, {"bai002a-c2"}, now=1000 + 60)
+        self.assertTrue(state["bai002a-c2"]["review"])
+        soat.retry_reviews(state, seeds, {"bai002a-c2"}, now=1000 + soat.AGAIN_AFTER + 1)
+        self.assertEqual((state["bai002a-c2"].get("review"), state["bai002a-c2"]["tries"], seeds["bai002a-c2"]), (None, 0, 51 + soat.STEP))
+
+    def test_old_flag_without_a_time_is_retried_at_once(self):
+        state, seeds = {"bai002a-c2": {"ok": False, "review": True}}, {}
+        soat.retry_reviews(state, seeds, {"bai002a-c2"}, now=10**9)
+        self.assertNotIn("review", state["bai002a-c2"])
 
 
 class LongerClipTest(unittest.TestCase):

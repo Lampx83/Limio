@@ -73,7 +73,7 @@ IDLE_LIMIT = 90                                       # phút không có tiến 
 
 
 def needs_review(verdicts, st=None):
-    """{khoá: lý do} cho mục đang đứng chờ người: soát hết lượt, hoặc máy sinh lỗi hết vòng thử lại."""
+    """{khoá: lý do} cho mục hỏng nhiều lần, đang nghỉ chờ tự làm lại: soát hết lượt, hoặc máy sinh lỗi từ 3 vòng."""
     out = {k: "; ".join(v.get("problems") or ["không đạt"]) for k, v in (verdicts or {}).items() if v.get("review")}
     for k, v in (st or {}).items():
         if v.get("err") and v.get("rounds", 0) >= 3: out[k] = f"máy sinh lỗi {v['rounds']} vòng: {v['err'][:80]}"
@@ -84,7 +84,7 @@ def blockers(service_active, comfy_running, disk_free_gb, three_d, review=None, 
     b = []
     if review:
         shown = "; ".join(f"{k} ({why[:60]})" for k, why in sorted(review.items())[:6])
-        b.append(f"{len(review)} mục đã hết lượt tự sinh lại, CẦN NGƯỜI XEM: {shown}")
+        b.append(f"{len(review)} mục hỏng nhiều lần, máy nghỉ rồi tự làm lại: {shown}")
     if idle_minutes is not None and idle_minutes > IDLE_LIMIT and unfinished and not review:
         b.append(f"worker không có tiến triển {int(idle_minutes)} phút dù còn {unfinished} mục chưa xong")
     if service_active is False:

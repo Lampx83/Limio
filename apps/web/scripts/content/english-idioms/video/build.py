@@ -218,6 +218,13 @@ def read(path):
     with open(path) as f: return json.load(f)
 
 
+LATER = 3 * 3600                                           # ráp hỏng ba lần liền thì 3 giờ thử một lần, đến khi được
+
+
+def may_build(entry, now):
+    return entry.get("tries", 0) < 3 or now - entry.get("failed_at", 0) >= LATER
+
+
 def once(state):
     verdicts = read(os.path.join(OUT, "soat.json"))
     def save():
@@ -229,15 +236,15 @@ def once(state):
         entry = state.get(str(lesson))
         if not entry or entry.get("fp") != fp: entry = state[str(lesson)] = {"fp": fp, "tries": 0}
         if not entry.get("files"):
-            if entry["tries"] >= 3: continue
+            if not may_build(entry, time.time()): continue
             try:
                 entry["files"] = assemble(lesson); entry["built"] = int(time.time()); save(); print("ráp xong bài", lesson, flush=True)
             except Exception as e:
-                entry["tries"] += 1; save()
+                entry["tries"] += 1; entry["failed_at"] = int(time.time()); save()
                 message = f"{type(e).__name__}: {e}"[:200]
                 print("ráp bài", lesson, "lỗi:", message, flush=True)
                 if entry["tries"] >= 3:
-                    call("POST", "/jobs", {"kind": "idiom-note", "label": f"CẦN XEM · ráp bài {lesson}: {message}"[:120], "group": KIND, "media": "video",
+                    call("POST", "/jobs", {"kind": "idiom-note", "label": f"ĐANG THỬ LẠI · ráp bài {lesson}: {message}"[:120], "group": KIND, "media": "video",
                                            "params": {"lesson": lesson}, "est_seconds": 1, "gpu_plan": "none", "dedupe_key": f"idiom-note:build:{lesson}:{fp}"})
                 continue
         try: ship(lesson, entry, save)

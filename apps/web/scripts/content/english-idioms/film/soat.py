@@ -3,8 +3,8 @@
 Khung: cho Qwen đếm người, con vật, chữ số rồi so với kịch bản (bảng EXPECT) — hỏi «ảnh có đúng kịch bản không» thì máy bắt bẻ
 dáng đứng mà bỏ lọt người bị vẽ đôi. Clip: Whisper nghe lại câu thoại, Qwen tìm phụ đề bị vẽ vào hình.
 Không đạt thì đổi hạt giống (tối đa TRIES lần), kéo theo những mục đã dựng từ nó. Hết lượt thì leo thang MỘT vòng: vẽ lại cả khung
-nguồn rồi cho thêm TRIES lượt; vẫn hỏng mới đánh dấu cần người xem (worker báo vào thư tiến độ, xem status232.blockers). Hết lượt vì lỗi máy
-sinh (ComfyUI quá hạn...) thì chờ RETRY_AFTER giây rồi thử lại, tối đa RETRY_ROUNDS vòng.
+nguồn rồi cho thêm TRIES lượt; vẫn hỏng thì nghỉ AGAIN_AFTER giây rồi làm lại từ đầu (thư tiến độ có ghi, xem status232.blockers). Hết lượt vì lỗi máy
+sinh (ComfyUI quá hạn...) thì chờ rồi thử lại mãi, mỗi vòng chờ lâu hơn.
 Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi; chỉ phụ đề vẽ chồng lên hình mới tính (07/12: 3 clip bị chặn oan).
 Clip gốc không bao giờ được có phụ đề (thầy 07/12/2026: «khi sinh video bằng LTX thì đừng cho phụ đề vào, phụ đề nếu cần thì đưa vào sau»):
 soát phụ đề nhìn CẢ khung hình (không cắt dải đáy như khuôn video: LTX hay vẽ chữ đúng dải đó, bai601a-c4 lọt vì vậy) ở TEXT_AT
@@ -17,7 +17,7 @@ Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3
 chặn thật vẫn là soát rồi sinh lại.
 Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, collections, json, os, subprocess, urllib.request
+import base64, collections, json, os, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
@@ -25,7 +25,9 @@ from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
-RETRY_AFTER, RETRY_ROUNDS = 1800, 3                     # lỗi máy sinh: chờ 30 phút rồi thử lại, tối đa 3 vòng
+# Thầy 10/12/2026: không bao giờ bỏ cuộc, lỗi thì chạy lại cho đến khi xong; chỉ dừng khi cần admin quyết.
+RETRY_AFTER, LONGEST_WAIT = 1800, 6 * 3600              # lỗi máy sinh: chờ 30 phút, vòng sau chờ lâu hơn, nhiều nhất 6 giờ
+AGAIN_AFTER = 6 * 3600                                  # hỏng hình quá số lượt: nghỉ 6 giờ rồi làm lại từ đầu
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
 TEXT_AT = (0.15, 0.3, 0.45, 0.6, 0.75, 0.92)            # tìm phụ đề ở các phần này của thời lượng clip, trên cả khung hình
 HANDS_AT = (0.05,) + TEXT_AT                             # đếm bàn tay từ gần đầu clip (khung đầu thường đúng, tay mọc thêm khi cử động)
@@ -175,7 +177,7 @@ def record(state, seeds, key, md5, problems, have):
     source = source_of(key)
     if tries >= TRIES:
         if entry.get("tier", 0) or not source or not checkable(source):
-            entry["review"] = True
+            entry.update(review=True, review_at=time.time())          # nghỉ một lúc, retry_reviews sẽ cho làm lại
             return
         entry.update(tier=1, tries=0)                       # vòng leo thang: vẽ lại khung nguồn, clip/khung này có thêm TRIES lượt
         state.setdefault(source, {}).update(ok=False, md5=None, tries=0)
@@ -202,11 +204,24 @@ def clip_seconds(base, entry):
 
 
 def retry_errors(st, now):
-    """Mục hết lượt vì lỗi máy sinh (không phải vì hỏng hình): chờ RETRY_AFTER giây rồi cho thử lại, tối đa RETRY_ROUNDS vòng."""
+    """Mục hết lượt vì lỗi máy sinh (không phải vì hỏng hình): chờ rồi thử lại mãi, mỗi vòng chờ lâu hơn (tối đa LONGEST_WAIT)."""
     for key, entry in st.items():
-        if not entry.get("err") or entry.get("rounds", 0) >= RETRY_ROUNDS: continue
-        if now - entry.get("err_at", 0) > RETRY_AFTER:
+        if not entry.get("err"): continue
+        if now - entry.get("err_at", 0) > min(RETRY_AFTER * max(entry.get("rounds", 1), 1), LONGEST_WAIT):
             st[key] = {"job": entry.get("job"), "tries": 0, "rounds": entry.get("rounds", 0)}
+
+
+def retry_reviews(state, seeds, have, now):
+    """Mục đã hỏng hết mọi lượt: nghỉ AGAIN_AFTER rồi đổi hạt giống làm lại từ đầu. Trả số mục được làm lại."""
+    again = 0
+    for key, entry in list(state.items()):
+        if not entry.get("review") or now - entry.get("review_at", 0) <= AGAIN_AFTER: continue
+        try: _redraw(state, seeds, key, have, include_self=True)
+        except KeyError: continue                               # cụm đã bị thay, không còn trong kịch bản
+        entry.pop("review", None)
+        entry.update(tries=0, md5=None)
+        again += 1
+    return again
 
 
 def stale(key, st, seeds):
