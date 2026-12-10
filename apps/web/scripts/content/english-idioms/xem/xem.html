@@ -473,13 +473,14 @@ function stepNow(k,W,F){
     const f=w('idiom-books-film'),d=f.doing||[],what=k==='portraits'?'chân dung':'ảnh cảnh';
     if(full)return ['done','Đã vẽ xong',''];
     if(f.state==='busy'&&d.includes(k))return ['run','Đang vẽ',k==='portraits'&&f.book?`đang ở Book ${f.book}`:''];
-    if(f.state==='busy')return ['wait','Đang chờ',k==='frames'?'máy đang vẽ chân dung trước, rồi mới tới ảnh cảnh':'máy đang vẽ ảnh cảnh'];
+    if(f.state==='busy')return ['wait','Đang chờ',!d.includes(k==='portraits'?'frames':'portraits')?`máy đang làm chân dung cử động, xong mới vẽ tiếp ${what}`:k==='frames'?'máy đang vẽ chân dung trước, rồi mới tới ảnh cảnh':'máy đang vẽ ảnh cảnh'];
     if(f.state==='idle')return ['wait','Đang chờ',`máy vẽ gửi mỗi lúc 4 ảnh sang hàng đợi Vidgen, ảnh trước chưa trả về nên hơn 20 phút chưa gửi thêm ${what}`];
     return off('idiom-books-film');
   }
   if(k==='clips'){
     if(w('idiom-film').state==='busy')return ['run','Đang làm','clip Book 1'];
-    return ['wait','Đang chờ','hơn 20 phút không có clip Book 1 nào đang làm; Book 2–35 làm clip sau khi xong ảnh'];
+    if(w('idiom-film').state==='off')return off('idiom-film');
+    return ['wait','Đang chờ ảnh','clip Book 1 còn thiếu phải có ảnh cảnh trước, ảnh đang xếp hàng chung ở Vidgen nên có lúc chờ vài tiếng; Book 2–35 làm clip sau khi xong ảnh'];
   }
   if(k==='assemble'||k==='flipbook'){
     const b=w(k==='assemble'?'idiom-build':'idiom-book');
