@@ -319,9 +319,9 @@ function render(){renderNow();saveState();if($('#view').value==='flow'){paintLiv
 
 const MODEL_RX=/(Qwen-Image(?:-Edit)?(?:-\d{4})?|Qwen(?: 3\.5 35B)?|LTX(?:-2\.5 22B)?|Whisper|ACE-Step|CosyVoice2|Kokoro)/g;
 const markModels=h=>h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(MODEL_RX,'<span class="mdl">$1</span>')+'<');
-// Rê chuột vào một bước của quy trình thì mở bảng bên cạnh, xem đúng nội dung bước đó theo từng Book (thầy 10/12/2026).
+// Bấm vào một bước của quy trình thì mở bảng bên cạnh, xem đúng nội dung bước đó theo từng Book (thầy 10/12/2026: bấm mới hiện, rê chuột thì không).
 const peek=document.createElement('aside');peek.id='peek';peek.hidden=true;document.body.appendChild(peek);
-let PK=null,PB=0,PIN=false,pkWait=null,pkOpenT=0,pkCloseT=0,PSEQ=0;
+let PK=null,PB=0,PSEQ=0;
 const cp=(I,k)=>I.comps.find(c=>c.k===k)||{};
 const bcp=(B,k)=>B.comps.find(c=>c.k===k)||{};
 const short=w=>String(w).replace(/_b\d+$/,'');
@@ -366,21 +366,9 @@ function openPeek(el){
   peek.style.top=(document.querySelector('header').getBoundingClientRect().height+6)+'px';
   peek.hidden=false;drawPeek();
 }
-function closePeek(){clearTimeout(pkOpenT);clearTimeout(pkCloseT);PK=null;PIN=false;pkWait=null;PSEQ++;peek.hidden=true;peek.innerHTML=''}
-document.addEventListener('mouseover',e=>{
-  if(e.target.closest('#peek')){clearTimeout(pkCloseT);clearTimeout(pkOpenT);pkWait=null;return}
-  const el=e.target.closest('[data-peek]');
-  if(el){
-    clearTimeout(pkCloseT);
-    if(PIN||PK===el.dataset.peek||pkWait===el)return;
-    clearTimeout(pkOpenT);pkWait=el;pkOpenT=setTimeout(()=>{pkWait=null;openPeek(el)},450);return;
-  }
-  clearTimeout(pkOpenT);pkWait=null;
-  if(PK&&!PIN){clearTimeout(pkCloseT);pkCloseT=setTimeout(closePeek,700)}
-});
+function closePeek(){PK=null;PSEQ++;peek.hidden=true;peek.innerHTML=''}
 document.addEventListener('click',e=>{
   if(e.target.closest('#peek')){
-    PIN=true;
     if(e.target.closest('[data-x]'))return closePeek();
     const chip=e.target.closest('[data-pb]');if(chip){PB=+chip.dataset.pb;drawPeek();return}
     const a=e.target.closest('[data-go]');if(a){const go=a.dataset.go,b=+a.dataset.book;closePeek();pick(b,go).then(()=>{$('#view').value='card';render();scrollTo(0,0)})}
@@ -389,7 +377,7 @@ document.addEventListener('click',e=>{
   // chip vừa bấm đã bị vẽ lại thì không còn trong trang: không coi là bấm ra ngoài
   if(!e.target.isConnected)return;
   const el=e.target.closest('[data-peek]');
-  if(el&&!e.target.closest('a')){clearTimeout(pkOpenT);openPeek(el);PIN=true;return}
+  if(el&&!e.target.closest('a')){openPeek(el);return}
   if(PK)closePeek();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PK)closePeek()});
@@ -473,7 +461,7 @@ function modelTable(){
   const at=new Date(String(INDEX.updated).replace(' UTC','Z').replace(' ','T'));
   const when=isNaN(at)?esc(INDEX.updated):at.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
   const table=m.length?`<div class="mtbl"><table class="big"><thead><tr><th>Mô hình AI</th><th>Bản đang dùng</th><th>Làm việc gì</th><th>Ngày phát hành</th><th>Cập nhật trên máy 232</th></tr></thead><tbody>${m.map(x=>`<tr><td class="when"><span class="mdl">${esc(x.name)}</span></td><td>${esc(x.detail)}</td><td>${esc(x.use)}</td><td class="when">${x.released?esc(x.released):'<span class="unk">chưa xác minh</span>'}</td><td class="when">${x.day?esc(x.day):'<span class="unk">chưa xác minh</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
-  return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Rê chuột</b> vào một bước để xem nội dung của bước đó theo từng Book; bấm vào bước để giữ bảng mở.</p><div id="livebox" class="livebox"></div>${table}`;
+  return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Bấm</b> vào một bước để xem nội dung của bước đó theo từng Book.</p><div id="livebox" class="livebox"></div>${table}`;
 }
 
 function flowView(){

@@ -11,6 +11,7 @@ Hình ảnh đặt ở Mỹ (thầy 06/12/2026): nhà gỗ, diner, sân sau, ch�
 """
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -29,14 +30,11 @@ CAST_SIZE = 12
 FRAMES = ("den", "F", "T", "P")
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four"}
 
-# Mỗi Book một bảng màu chủ đạo, để trang phục khác nhau giữa các Book (Book 1 dùng bộ gốc ở series_cast.py)
-PALETTES = ["rust orange and teal", "plum purple and mustard", "forest green and cream", "navy blue and coral", "burgundy and sage green",
-            "charcoal gray and sunshine yellow", "turquoise and chocolate brown", "olive and rose pink", "denim blue and brick red",
-            "lavender and moss green", "maroon and powder blue", "tangerine and slate gray", "emerald and sand beige", "magenta and navy",
-            "mint and tomato red", "peach and deep teal", "mustard and indigo", "raspberry and khaki", "sky blue and rust", "lilac and olive green",
-            "scarlet and forest green", "teal and honey gold", "cocoa brown and turquoise", "cherry red and denim", "pine green and butter yellow",
-            "violet and orange", "steel blue and cinnamon", "coral and charcoal", "apricot and navy", "sage and plum", "cobalt blue and ginger",
-            "brick red and mint", "golden yellow and slate blue", "wine red and pale gray", "aqua and amber", "terracotta and ocean blue"]
+# Trong một Book mỗi nhân vật một màu riêng, như Book 1 (thầy 10/12/2026: «từ book 2 trở đi màu rất giống nhau»). Trước đó cả dàn của một Book
+# cùng mặc một cặp màu nên nhìn như đồng phục.
+COLOURS = ["red", "royal blue", "yellow", "green", "purple", "orange", "pink", "turquoise", "navy", "burgundy",
+           "olive", "lavender", "brown", "sky blue", "coral", "mustard", "gray", "white"]
+NEUTRALS = ["cream", "blue denim", "khaki", "charcoal", "tan"]
 
 PEOPLE_BAN = ("crowd people person man men woman women boy boys girl girls child children kid kids friend friends customer customers family teacher "
               "neighbor neighbors stranger strangers audience team students student passerby guest guests waiter waitress clerk officer doctor nurse "
@@ -314,15 +312,23 @@ def pick_cast(book, lessons, names):
     return obj["cast"]
 
 
+def colours_for(book, cast):
+    """{nhân vật: (màu chính, màu phụ)}: trong một Book không ai trùng màu chính; mỗi Book chia một kiểu, chạy lại ra y như cũ."""
+    main = random.Random(book).sample(COLOURS, len(cast))
+    return {i: (main[k], NEUTRALS[(k + book) % len(NEUTRALS)]) for k, i in enumerate(cast)}
+
+
 def make_outfits(book, cast):
-    palette = PALETTES[(book - 2) % len(PALETTES)]
-    base = "\n".join(f"- {i}: {POOL[i]['look']}" for i in cast)
-    prompt = (f"For Book {book} of an animated family series every character wears a NEW outfit (clothes and accessories only) in the colour mood «{palette}». "
-              "The outfit must be clearly different from the one described below. Never change the face, skin, hair, beard or glasses of a person; for an animal change only the collar or add a bandana.\n"
-              "The grandfather «arthur» must always keep a flat tweed cap (give it a new colour). Make clothes ordinary American everyday clothes, no text or logos on clothes, no costumes.\n"
+    colour = colours_for(book, cast)
+    base = "\n".join(f"- {i}: {POOL[i]['look']} | MAIN COLOUR: {colour[i][0]} | second colour: {colour[i][1]}" for i in cast)
+    prompt = (f"For Book {book} of an animated family series every character wears a NEW outfit (clothes and accessories only). "
+              "Each character has their OWN main colour, written after their description, so that nobody looks like anybody else: the biggest garment is exactly that main colour, "
+              "smaller pieces may use the second colour or a simple pattern such as stripes, dots, checks or flowers. Do not use another character's main colour.\n"
+              "The outfit must be clearly different from the one described below. Describe clothes only, never the face, head or hair of a person; for an animal change only the collar or add a bandana in its main colour.\n"
+              "The grandfather «arthur» must always keep a flat tweed cap (in his main colour). Make clothes ordinary American everyday clothes, no text or logos on clothes, no costumes.\n"
               f"Characters and their current look:\n{base}\n"
               'Answer with JSON only: {"<id>": {"outfit": "the full new clothes and accessories, one sentence", "tag": "a short phrase to point at this character in a scene, '
-              'starting with the, naming who they are (age, hair, key feature) and the main new garment, under 16 words"}, ...} for every character.')
+              'starting with the, naming who they are (age, hair, key feature) and the main new garment with its main colour, under 16 words"}, ...} for every character.')
 
     def check(o):
         if not isinstance(o, dict):
@@ -337,8 +343,12 @@ def make_outfits(book, cast):
                 bad.append(f"tag of {i} must start with 'the' and be under 18 words")
             if len(e["outfit"].split()) > 45:
                 bad.append(f"outfit of {i} is too long")
+            if re.search(r"\b(beard\w*|mou?stache\w*|glasses|spectacles|hair|haired)\b", e["outfit"].lower()):
+                bad.append(f"outfit of {i} must describe clothes only: no beard, mustache, glasses or hair")
             if i == "arthur" and "cap" not in e["outfit"].lower():
                 bad.append("arthur must wear a flat tweed cap")
+            if colour[i][0] not in e["outfit"].lower() or colour[i][0] not in e["tag"].lower():
+                bad.append(f"outfit and tag of {i} must both name the main colour {colour[i][0]}")
         return bad
     obj, bad = ask(prompt, check, tries=5, max_tokens=4000)
     if bad:
