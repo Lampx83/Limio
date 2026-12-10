@@ -246,20 +246,51 @@ def parse_json(text):
     return obj
 
 
+# Lỗi của validate_film viết cho người đọc; Qwen sửa trúng hơn khi được bảo cụ thể phải đổi gì.
+HINTS = [
+    (r"cảnh 2: giải thích nghĩa.*chữ lõi (.+)", 'The line of scene 2 must NOT contain the letters "{0}" anywhere, not even inside a longer word. Say what the idiom means with completely different words.'),
+    (r"cảnh (\d) (\w+): từ cấm \[(.+?)\].*", 'Scene {0}, field "{1}": remove {2}. Nothing in the picture may carry writing or numbers, and people are only {{A}}, {{B}}, {{C}}. Use a different plain object, or leave it out.'),
+    (r"(?:cảnh )(\d): câu thoại phải 2–8 từ \(đang (\d+)\)", "The line of scene {0} has {1} words. Rewrite it with 2 to 8 words: count them, and drop names, greetings and filler words."),
+    (r"cảnh 1: câu thoại phải chứa nguyên hl", "The line of scene 1 must contain the text of hl letter for letter. Change the line, or change hl to the exact words that are said."),
+    (r"cảnh (\d): câu thoại phải dùng thành ngữ \(chứa «(.+)»\)", 'The line of scene {0} must use the idiom and contain "{1}", still in at most 8 words.'),
+    (r"cảnh (\d): thiếu place", 'Scene {0} is missing "place": add it, starting with in, at or on.'),
+    (r"cảnh (\d): place phải bắt đầu.*", 'The "place" of scene {0} must start with in, at, on, inside, outside, by, near, under or beside.'),
+    (r"cảnh (\d)(?: \w+)?: (?:\{C\} không có trong cảnh|chỉ cảnh 4 được có \{C\})", 'Scene {0} mentions {{C}}, but {{C}} only exists in scene 4 when "extra" is a third cast id. Remove {{C}}, or set extra to a third character.'),
+]
+
+
+def hint(problem):
+    for pattern, text in HINTS:
+        m = re.fullmatch(pattern, problem)
+        if m:
+            return text.format(*m.groups())
+    return problem
+
+
 def ask(prompt, check, tries=5, **kw):
-    """Hỏi Qwen đến khi `check(obj)` không còn lỗi; mỗi lần sai thì đưa danh sách lỗi cho Qwen sửa. Trả (obj, lỗi còn lại)."""
-    problems = []
-    obj = None
+    """Hỏi Qwen đến khi `check(obj)` không còn lỗi. Trả (obj, lỗi còn lại).
+
+    Sai thì đưa lại ĐÚNG bản vừa viết kèm danh sách lỗi, bảo chỉ sửa chỗ sai (không đưa lại bản cũ thì Qwen viết mới và sai chỗ khác).
+    Cứ lượt thứ tư thì bỏ bản cũ, viết lại từ đầu, kẻo kẹt mãi ở một ý không sửa được."""
+    problems, obj, draft = [], None, None
     for t in range(tries):
-        p = prompt if not problems else prompt + "\n\nYour previous answer had these problems, fix all of them and answer again with the full JSON:\n- " + "\n- ".join(problems)
+        p = prompt
+        if problems:
+            notes = "\n- ".join(hint(x) for x in problems)
+            if draft is not None and t % 3:
+                p += ("\n\nYour previous answer was:\n" + json.dumps(draft, ensure_ascii=False)
+                      + "\n\nIt has these problems. Change only what is needed to fix them, keep everything else, and answer with the full JSON:\n- " + notes)
+            else:
+                p += "\n\nAn earlier attempt had these problems, avoid all of them and answer with the full JSON:\n- " + notes
         try:
             obj = parse_json(chat(p, temperature=0.7 if t < 3 else 0.9, **kw))
         except (ValueError, json.JSONDecodeError) as e:
-            problems = ["the answer was not valid JSON: " + str(e)[:80]]
+            problems, draft = ["the answer was not valid JSON: " + str(e)[:80]], None
             continue
         problems = check(obj)
         if not problems:
             return obj, []
+        draft = obj
     return obj, problems
 
 
@@ -335,7 +366,7 @@ Answer with JSON only:
 
 def make_film(book, cast, outfits, idiom, meaning, level, title):
     obj, bad = ask(film_prompt(book, cast, outfits, idiom, meaning, level, title),
-                   lambda o: validate_film(repair(o, cast, idiom), cast, idiom) if isinstance(o, dict) else ["not an object"], tries=6)
+                   lambda o: validate_film(repair(o, cast, idiom), cast, idiom) if isinstance(o, dict) else ["not an object"], tries=9)
     return obj, bad
 
 
