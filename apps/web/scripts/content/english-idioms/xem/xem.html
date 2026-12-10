@@ -298,13 +298,13 @@ function flowView(){
   return markModels(`<div class="flow">
 <h2>Quy trình làm một khoá English Idioms</h2>
 <p class="lead">Bước 1 làm trước tiên. Xong bước 1 thì ba nhánh chạy cùng lúc; trong mỗi nhánh phải theo đúng số thứ tự. Mã nằm ở <code>apps/web/scripts/content/english-idioms/</code>.</p>
-<p class="lead">Mô hình AI được tô vàng: Qwen 3.5 35B (viết chữ, soát ảnh) · Qwen-Image-2512 (vẽ ảnh) · Qwen-Image-Edit-2511 (vẽ theo ảnh mẫu, giữ mặt nhân vật) · LTX-2.5 22B (làm clip) · Whisper (nghe lại lời thoại) · ACE-Step (làm nhạc).</p>
+<p class="lead">Mô hình AI được tô vàng: Qwen 3.5 35B (viết chữ, soát ảnh) · Qwen-Image-2512 (vẽ ảnh) · Qwen-Image-Edit-2511 (vẽ theo ảnh mẫu, giữ mặt nhân vật) · LTX-2.5 22B (làm clip phim và chân dung cử động) · Whisper (nghe lại lời thoại) · ACE-Step (làm nhạc).</p>
 <div class="dia">
 <span class="n big">1 · Sinh thành ngữ<small>${pc("idioms")}</small></span>${ar}
 <div class="lanes">
 <div class="lane"><div class="lname">A · Phim</div><div class="nodes">${node('2 · Kịch bản',pc("script"))}${ar}${node('3 · Chân dung',pc("portraits"))}${ar}${node('4 · Ảnh 4 cảnh',pc("frames"))}${ar}${node('5 · Clip',pc("clips"))}${ar}${node('6 · Ráp phim',pc("assemble"))}${ar}${node('7 · Lên bài web',pc("publish"))}</div></div>
 <div class="lane"><div class="lname">B · Bài web</div><div class="nodes">${node('2 · Soạn bài',pc("web"))}${ar}${node('3 · Ảnh minh hoạ, âm thanh',pc("audio"))}${plus}${node('3 · Phiên âm, mẹo',pc("ipa"))}</div></div>
-<div class="lane"><div class="lname">C · Sách, AR</div><div class="nodes">${node('2 · Tranh mực',pc("pictures"))}${ar}${node('3 · AR',pc("ar"))}${plus}${node('2 · Bài hát',pc("song"))}</div></div>
+<div class="lane"><div class="lname">C · Sách, AR</div><div class="nodes">${node('2 · Tranh mực',pc("pictures"))}${ar}${node('3 · AR',pc("ar"))}${plus}${node('2 · Bài hát',pc("song"))}${plus}${node('4 · Chân dung cử động',pc("live"))}</div></div>
 </div>${ar}
 <span class="n big">8 · Sách lật<small>${pc("flipbook")}</small></span>
 </div>
@@ -381,6 +381,12 @@ ${step(3,'AR (quét tranh)','ar','Cần: tranh mực đã có trong sách.',[
 ${step(2,'Bài hát','song','Cần: thành ngữ của Book; video nền lấy từ clip ở nhánh A.',[
  ['Việc','Nhạc làm bằng ACE-Step, Whisper gióng lời từng chữ cho karaoke và điền từ.'],
  ['Tệp','<code>song/</code>, <code>book/studio_assets.py</code>']
+],'same')}
+${step(4,'Chân dung cử động','live','Cần: chân dung nhân vật (bước 3 của nhánh A).',[
+ ['Việc','LTX-2.5 22B biến ảnh chân dung đứng yên thành clip vài giây, không tiếng, mỗi nhân vật một nét diễn riêng: nghiêng đầu, nhướn mày, cười. Clip làm sẵn, không phải 3D.'],
+ ['Hiển thị','Trang «Meet Rosie\'s family» trên web và trong sách lật. Trong sách, clip được cắt khớp đúng khung ảnh, phát xuôi rồi ngược cho liền mạch.'],
+ ['Phạm vi','Mới làm cho 12 nhân vật của Book 1.'],
+ ['Tệp','<code>film/worker.py</code>, <code>book/live_faces.py</code>, <code>components/IdiomsFamily.tsx</code>']
 ],'same')}
 </div>
 </div>
