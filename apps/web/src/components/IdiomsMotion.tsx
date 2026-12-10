@@ -133,6 +133,12 @@ function joinIdle(p: Idle) {
   };
 }
 
+/**
+ * Clip động tác thứ n của một người. Mỗi clip đi tới rồi đi lùi, và mọi clip của một người bắt đầu đúng khung của ảnh đứng
+ * (family-<id>-live.jpg) nên nối clip này sang clip kia không bị nhảy. Thay tệp thì tăng số `v` để trình duyệt không dùng bản cũ.
+ */
+export const familyClip = (img: string, n: number) => `/brand/idioms/family-${img}${n ? `-${n + 1}` : ""}.mp4?v=2`;
+
 export function LivePortrait({ img, alt, clips = 1 }: { img: string; alt: string; clips?: number }) {
   const box = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLVideoElement>(null);
@@ -140,7 +146,7 @@ export function LivePortrait({ img, alt, clips = 1 }: { img: string; alt: string
   // "hover": đang rê chuột, diễn hết động tác này sang động tác khác; "idle": tự diễn một động tác; "leaving": đang về dáng đứng
   const mode = useRef<"hover" | "idle" | "leaving" | null>(null);
   const clip = useRef(0);
-  const srcOf = (n: number) => `/brand/idioms/family-${img}${n ? `-${n + 1}` : ""}.mp4`;
+  const srcOf = (n: number) => familyClip(img, n);
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // mỗi lần diễn chọn động tác khác lần trước (có một clip thì lặp lại clip đó)
   const start = (next: boolean) => {

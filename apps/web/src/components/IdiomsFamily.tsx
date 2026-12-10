@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LivePortrait, Reveal } from "@/components/IdiomsMotion";
+import { familyClip, LivePortrait, Reveal } from "@/components/IdiomsMotion";
 import { IDIOMS_FAMILY_BOOK1, type IdiomsCopy } from "@/lib/idiomsLanding";
 
 /**
@@ -13,7 +13,6 @@ import { IDIOMS_FAMILY_BOOK1, type IdiomsCopy } from "@/lib/idiomsLanding";
 const ARCH = "rounded-t-[999px] rounded-b-2xl";
 /** Số động tác (clip family-<id>.mp4, family-<id>-2.mp4, …) của từng người; thầy 08/12: «mỗi người 2-3 chuyển động». */
 const CLIPS: Record<string, number> = { rosie: 3, arthur: 3, claire: 1, ben: 3, oscar: 3, alfie: 3, june: 3, marmalade: 3 };
-const clipSrc = (img: string, n: number) => `/brand/idioms/family-${img}${n ? `-${n + 1}` : ""}.mp4`;
 
 /** Clip trong khung chi tiết: diễn lần lượt từng động tác của người đó, hết thì quay lại động tác đầu. */
 function DialogClip({ img }: { img: string }) {
@@ -22,7 +21,7 @@ function DialogClip({ img }: { img: string }) {
   return (
     <video
       key={`${img}-${n}`}
-      src={clipSrc(img, n)}
+      src={familyClip(img, n)}
       poster={`/brand/idioms/family-${img}-live.jpg`}
       autoPlay
       muted
