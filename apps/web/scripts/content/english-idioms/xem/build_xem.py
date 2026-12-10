@@ -9,12 +9,13 @@ Tên tệp theo luật của /read: một thư mục một cấp, chữ thườn
 
   python3 build_xem.py [--book 2] [--no-media]
 """
-import html as htmllib
+import glob, html as htmllib
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.expanduser(os.environ.get("IDIOM_ROOT", "~/idiom-film"))
@@ -24,7 +25,8 @@ OUT = os.path.expanduser(os.environ.get("XEM_OUT", os.path.join(ROOT, "xem")))
 LESSONS = os.environ.get("XEM_LESSONS", os.path.join(ROOT, "xem-lessons.json"))
 SYLL = os.path.join(CODE, "..", "syllabus")
 FRAMES = ("den", "F", "T", "P")
-FRAME_NAME = {"den": "Cảnh 1 — hình nghĩa đen", "F": "Cảnh 2 — tình huống, giải thích nghĩa", "T": "Cảnh 3 — cùng chỗ, dùng thành ngữ", "P": "Cảnh 4 — chỗ mới, dùng thành ngữ"}
+# Tên cho người đọc là Cảnh 1–4; den, F, T, P chỉ là mã tệp bên trong (thầy 10/12/2026: đặt tên thống nhất, dễ hiểu)
+FRAME_NAME = {"den": "1 · Nghĩa đen", "F": "2 · Giải nghĩa", "T": "3 · Dùng thành ngữ lần 1", "P": "4 · Dùng thành ngữ lần 2"}
 G_TEXT, G_MEDIA, G_PRACTICE, G_SHARED = "A. Chữ trên trang thành ngữ", "B. Hình và phim", "C. Bài tập, luyện tập", "D. Phần chung"
 MEDIA = "m"
 NO_MEDIA_BUILD = "--no-media" in sys.argv
@@ -54,7 +56,8 @@ def find(rel):
 
 
 def media(kind, src, name):
-    """Chuyển tệp gốc thành bản nhẹ ở OUT/m/<name>; trả đường dẫn tương đối hoặc None. Đã có bản mới hơn thì giữ."""
+    """Chuyển tệp gốc thành bản nhẹ ở OUT/m/<name>; trả đường dẫn tương đối hoặc None. Đã có bản mới hơn thì giữ.
+    kind: img, video (phim ngang), tall (video dọc: giữ cao 960 để chữ còn đọc được)."""
     dst = os.path.join(OUT, MEDIA, name)
     if not src or NO_MEDIA_BUILD:
         return f"{MEDIA}/{name}" if os.path.exists(dst) else None
@@ -63,13 +66,85 @@ def media(kind, src, name):
         if kind == "img":
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale='min(960,iw)':-2", "-q:v", "5", dst]
         else:
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale=-2:480", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast",
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"scale=-2:{960 if kind == 'tall' else 480}", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast",
                    "-c:a", "aac", "-b:a", "56k", "-movflags", "+faststart", dst]
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode:
             print("lỗi ffmpeg", src, r.stderr[-200:], file=sys.stderr)
             return None
     return f"{MEDIA}/{name}"
+
+
+
+# ———————————————————————— tranh to trước trang «Did you know?» / «Behind the words» ————————————————————————
+
+PLATE_DIRS = ["~/idiom-templates/assets/sach/b1-77/assets", "~/idiom-film/out/nguon-goc"]
+LAYOUT = os.environ.get("XEM_LAYOUT", os.path.join(HERE, "..", "book", "layout.ts"))
+
+
+def story_plates():
+    """{tên thành ngữ (chữ thường, dấu ' thẳng): (khoá tranh, chú thích)} đọc từ book/layout.ts (STORY_PLATES và plate: trong CHAPTERS)."""
+    try:
+        t = open(LAYOUT, encoding="utf-8").read()
+    except OSError:
+        return {}
+    out = {}
+    for m in re.finditer(r'"([^"]+)":\s*\{\s*art:\s*"([^"]+)",\s*caption:\s*"([^"]*)"', t):
+        out[m.group(1).lower().replace("\u2019", "'")] = (m.group(2), m.group(3))
+    for m in re.finditer(r'"([^"]+)":\s*\{[^}\n]*plate:\s*\{\s*art:\s*"([^"]+)",\s*caption:\s*"([^"]*)"', t):
+        out.setdefault(m.group(1).lower().replace("\u2019", "'"), (m.group(2), m.group(3)))
+    return out
+
+
+def tkey(t):
+    """Khoá so khớp tên thành ngữ như lib/ar/cards.ts termKey: chữ thường, dấu nháy cong thành thẳng, gọn khoảng trắng."""
+    return re.sub(r"\s+", " ", t.lower().replace("\u2019", "'")).strip()
+
+
+def ar_sources():
+    """(tập khoá thành ngữ đã có tệp nhận diện tranh, {khoá: số khung} nhân vật 3D xoay). Đọc ar/book-pictures.json và src/lib/ar/models3d.json."""
+    pics, spins = set(), {}
+    try:
+        pics = {tkey(x["term"]) for x in json.load(open(os.environ.get("XEM_AR_PICS", os.path.join(HERE, "..", "ar", "book-pictures.json")), encoding="utf-8"))}
+    except OSError:
+        pass
+    try:
+        m = json.load(open(os.environ.get("XEM_AR_3D", os.path.join(HERE, "..", "..", "..", "..", "src", "lib", "ar", "models3d.json")), encoding="utf-8"))
+        for x in m.get("english-idioms", []):
+            spins[tkey(x["term"])] = x["frames"]
+    except OSError:
+        pass
+    return pics, spins
+
+
+def ar_comp(name, vc, film, pics, spins):
+    """Khi quét tranh trong sách bằng «Ống kính thành ngữ» (components/ar/IdiomLens.tsx), thầy chốt (09/12/2026): mỗi lần quét ra MỘT NHÂN VẬT 3D XOAY
+    đè lên tranh, để người học thấy thú vị, ấn tượng và nhớ từ tốt hơn. Phim ráp hay thẻ nghĩa chỉ là thứ thay thế tạm khi chưa có nhân vật, nên không tính là đủ."""
+    t = "Nhân vật 3D xoay hiện ra khi quét AR (chĩa camera vào tranh trong sách)"
+    k = tkey(name)
+    have = []
+    if k not in pics:
+        have.append("chưa có tệp nhận diện tranh nên quét chưa ra gì")
+    if k in spins:
+        under = "nghĩa" + (", ví dụ" if vc and vc.get("example") else "") + (", nút nghe đọc cụm" if vc and vc.get("audioUrl") else "")
+        scan = "" if k in pics else " (nhưng chưa có tệp nhận diện tranh nên chưa quét được)"
+        return comp("ar", G_TEXT, t, "idiom", "text", f"Nhân vật 3D xoay trên tranh ({spins[k]} khung hình); bên dưới hiện {under}.{scan}", "ok" if k in pics else "wip", scan.strip(" ()"))
+    now = "phim ráp chạy đè lên tranh" if film else ("thẻ nghĩa" if vc and vc.get("meaning") else "không có gì")
+    have.append(f"chưa dựng nhân vật 3D; nếu quét lúc này chỉ ra {now}")
+    return comp("ar", G_TEXT, t, "idiom", "text", None, "todo", "Chưa có: " + "; ".join(have))
+
+
+def plate_file(art):
+    """Tệp tranh đã vẽ: art-<khoá>.webp trong tệp sách, hoặc bản mẫu PNG <bài>-<tên>.png ở out/nguon-goc."""
+    short = art[3:] if art.startswith("og-") else art
+    for d in PLATE_DIRS:
+        d = os.path.expanduser(d)
+        for name in (f"art-{art}.webp", f"art-{art}.png"):
+            if os.path.exists(os.path.join(d, name)):
+                return os.path.join(d, name)
+        for g in glob.glob(os.path.join(d, f"*-{short}.png")):
+            return g
+    return None
 
 
 # ———————————————————————— đọc bài web ————————————————————————
@@ -169,20 +244,66 @@ def guess_first(body):
 
 # ———————————————————————— phim ————————————————————————
 
-def film_comps(code, films):
+def load_soat():
+    """Kết quả soát tự động từng khung (out-b/soat.json: {khoá: {ok, problems}}); không đọc được thì {} — khung ghi «chưa soát», không đoán."""
+    for base in OUTS:
+        p = os.path.join(base, "soat.json")
+        if os.path.exists(p):
+            try:
+                with open(p, encoding="utf-8") as f:
+                    return json.load(f)
+            except (OSError, ValueError):
+                return {}
+    return {}
+
+
+def redo_count(key):
+    """Số lần khung bị loại rồi sinh lại: mỗi bản bị loại được cất thành <khoá>.bo<hạt giống>.png cạnh ảnh hiện tại."""
+    src = find(f"khung-bai/{key}.png")
+    if not src:
+        return 0
+    stem = os.path.basename(src)[:-4] + ".bo"
+    return sum(1 for n in os.listdir(os.path.dirname(src)) if n.startswith(stem))
+
+
+def frame_verdict(key, soat, has_img):
+    """(ghi chú, trạng thái) của một khung: đạt / chưa đạt kèm lý do / chưa soát, và số lần làm lại."""
+    if not has_img:
+        return "", None
+    n = redo_count(key)
+    redo = f" · đã làm lại {n} lần" if n else ""
+    v = soat.get(key)
+    if v is None:
+        return "Chưa soát" + redo, None
+    if v.get("ok"):
+        return "Đạt (máy soát)" + redo, None
+    return "Chưa đạt: " + "; ".join(v.get("problems") or ["không rõ lý do"]) + redo, None
+
+
+def film_comps(code, films, failed=None, soat=None, held=None):
     f = films.get(code)
+    failed, soat = failed or {}, soat or {}
     comps = []
     if not f:
-        comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo", "Chưa có kịch bản (Qwen đang soạn hoặc chưa tới Book này)"))
+        why = failed.get(code)
+        wait = (held or {}).get(code)
+        if wait:
+            comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo", "Chưa làm phim: " + wait["reason"]))
+        elif why:
+            comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo",
+                              "Đã soạn nhưng chưa đạt: " + "; ".join(why)))
+        else:
+            comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo", "Chưa có kịch bản (Qwen đang soạn hoặc chưa tới Book này)"))
     else:
         shots = [dict(frame=FRAMES[i], who=s["who"], line=s["en"], before=s["before"], after=s["after"], img=s["img"], ref=s["ref"]) for i, s in enumerate(f["shots"])]
         comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh (lời thoại, hình, ai xuất hiện)", "idiom", "script",
-                          dict(hl=f["hl"], sense=f["sense_en"], ask=f["ask_en"], shots=shots), "ok"))
+                          dict(hl=f["hl"], sense=f["sense_en"], ask=f["ask_en"], shots=shots), "wip" if f.get("review") else "ok",
+                          "Cần người xem lại (Qwen soát còn chê): " + "; ".join(f["review"]) if f.get("review") else ""))
     for fr in FRAMES:
         src = find(f"khung-bai/{code}-{fr}.png")
         rel = media("img", src, f"f-{code}-{fr}.jpg") if src else None
-        comps.append(comp("frame-" + fr, G_MEDIA, "Khung phim — " + FRAME_NAME[fr], "idiom", "image", rel, "ok" if rel else ("wip" if f else "todo"),
-                          "" if rel else ("Có kịch bản, đang đợi sinh ảnh" if f else "Chưa có kịch bản")))
+        note = frame_verdict(f"{code}-{fr}", soat, bool(rel))[0] if rel else ("Có kịch bản, đang đợi sinh ảnh" if f else "Chưa có kịch bản")
+        comps.append(comp("frame-" + fr, G_MEDIA, "Ảnh cảnh " + FRAME_NAME[fr], "idiom", "image", rel, "ok" if rel else ("wip" if f else "todo"), note))
     for n in range(1, 5):
         src = find(f"clips/{code}-c{n}.mp4")
         rel = media("vid", src, f"c-{code}-{n}.mp4") if src else None
@@ -193,6 +314,148 @@ def film_comps(code, films):
 
 # ———————————————————————— lắp từng Book ————————————————————————
 
+def tally_comps(obj, T):
+    """Cộng dồn {khoá thành phần: [số có (st=ok), tổng, số khung đạt, số khung chưa đạt]} từ dữ liệu một Book."""
+    if isinstance(obj, dict):
+        if "k" in obj and "st" in obj and "t" in obj:
+            t = T.setdefault(obj["k"], [0, 0, 0, 0])
+            t[1] += 1
+            t[0] += obj["st"] == "ok"
+            if obj["k"].startswith("frame-") and obj.get("v"):
+                note = obj.get("note") or ""
+                t[2] += note.startswith("Đạt")
+                t[3] += note.startswith("Chưa đạt")
+        for v in obj.values():
+            tally_comps(v, T)
+    elif isinstance(obj, list):
+        for v in obj:
+            tally_comps(v, T)
+
+
+def live_faces():
+    """Nhân vật đã có clip chân dung cử động (fam-<id>-cN.mp4)."""
+    return {os.path.basename(p)[4:].rsplit("-", 1)[0] for o in OUTS for p in glob.glob(os.path.join(o, "clips", "fam-*.mp4"))}
+
+
+# Mô hình đang dùng: (tên, ngày phát hành, bản cụ thể, làm việc gì, tệp trên máy 232) (thầy 10/12/2026).
+# Ngày cập nhật trên máy lấy từ tệp thật. Ngày phát hành gõ tay theo trang gốc, tra ngày 10/12/2026; thay mô hình thì sửa cả ngày này:
+#   Qwen: README QwenLM/Qwen3.5 và QwenLM/Qwen-Image · LTX-2.5: docs.ltx.io/api-changelog/2026/8/11 · CosyVoice2: README FunAudioLLM/CosyVoice
+#   (chỉ ghi tháng) · Whisper: CHANGELOG openai/whisper (v20231106) · ACE-Step 1.5: arXiv 2602.00744 nộp 31/01/2026, nguồn khác ghi 28/01 nên
+#   chỉ ghi tháng · Kokoro: model card hexgrad/Kokoro-82M.
+_M = "/data/data/models"
+MODELS = [
+    ("Qwen 3.5 35B", "24/02/2026", "Qwen3.5-35B-A3B, nén GPTQ Int4", "Viết kịch bản, bài học, mẹo nhớ; soát ảnh", f"{_M}/Qwen3.5-35B-A3B-GPTQ-Int4"),
+    ("Qwen-Image-2512", "31/12/2025", "qwen_image_2512_fp8_e4m3fn", "Vẽ chân dung nhân vật và tranh mực", f"{_M}/genai/models/image/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors"),
+    ("Qwen-Image-Edit-2511", "23/12/2025", "qwen_image_edit_2511_fp8mixed", "Vẽ ảnh 4 cảnh theo chân dung, giữ mặt và trang phục", f"{_M}/genai/models/image/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors"),
+    ("LTX-2.5 22B", "11/08/2026", "ltx-2.5-22b-distilled, nén int8", "Làm clip phim có lời thoại và chân dung cử động", f"{_M}/genai/models/video/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"),
+    ("Whisper", "06/11/2023", "faster-whisper large-v3", "Nghe lại lời thoại, canh phụ đề", "~/vidgen-render/voiceclone/hf/whisper/models--Systran--faster-whisper-large-v3"),
+    ("ACE-Step", "01/2026", "ACE-Step 1.5 (acestep-v15-turbo)", "Làm nhạc bài hát", "~/vidgen-render/music/ACE-Step-1.5/checkpoints/acestep-v15-turbo"),
+    ("Kokoro", "27/01/2025", "Kokoro v1.0, giọng af_heart", "Đọc thành ngữ và câu ví dụ", f"{_M}/tts-router/hf/kokoro/kokoro-v1_0.pth"),
+]
+
+
+def model_list():
+    out = []
+    for name, released, detail, use, path in MODELS:
+        p = os.path.expanduser(path)
+        day = time.strftime("%d/%m/%Y", time.localtime(os.path.getmtime(p))) if os.path.exists(p) else None
+        out.append(dict(name=name, released=released, detail=detail, use=use, day=day))
+    return out
+
+
+def live_clips():
+    """Bản nhẹ clip chân dung cử động của từng nhân vật, để xem ngay trên trang."""
+    out = []
+    for who in sorted(live_faces()):
+        src = (who == "rosie" and find("clips/fam-rosie-c3.mp4")) or find(f"clips/fam-{who}-c2.mp4")
+        v = media("video", src, f"live-{who}.mp4") if src else None
+        if v:
+            out.append(dict(id=who, v=v))
+    return out
+
+
+# ———————————————————————— sản phẩm đi kèm: thẻ flashcard, mô hình 3D, video dọc (thầy 10/12/2026) ————————————————————————
+
+CARDS_DIR = os.environ.get("XEM_CARDS", os.path.expanduser("~/idiom-film/the-book1"))     # the.json + png/ do the/render_cards.py dựng
+SHORTS_DIR = os.environ.get("XEM_SHORTS", os.path.expanduser("~/idiom-film/video-doc"))   # *.mp4 + ten.json {tên tệp: tên hiện trên trang}
+
+
+def card_list():
+    path = os.path.join(CARDS_DIR, "the.json")
+    if not os.path.exists(path):
+        return []
+    out = []
+    for c in json.load(open(path, encoding="utf-8")):
+        sides = []
+        for side in ("truoc", "sau"):
+            src = os.path.join(CARDS_DIR, "png", f"{c['number']:02d}-{c['code']}-{side}.png")
+            sides.append(media("img", src, f"the-{c['code']}-{side}.jpg") if os.path.exists(src) else None)
+        out.append(dict(code=c["code"], book=c["book"], n=c["number"], name=c["name"], front=sides[0], back=sides[1]))
+    return out
+
+
+def short_list():
+    out = []
+    titles = os.path.join(SHORTS_DIR, "ten.json")
+    titles = json.load(open(titles, encoding="utf-8")) if os.path.exists(titles) else {}
+    for f in sorted(os.listdir(SHORTS_DIR)) if os.path.isdir(SHORTS_DIR) else []:
+        if f.endswith(".mp4"):
+            v = media("tall", os.path.join(SHORTS_DIR, f), f"doc-{f}")
+            if v:
+                out.append(dict(name=titles.get(f[:-4], f[:-4].replace("-", " ")), v=v))
+    return out
+
+
+def model3d_list():
+    path = os.environ.get("XEM_AR_3D", os.path.join(HERE, "..", "..", "..", "..", "src", "lib", "ar", "models3d.json"))
+    if not os.path.exists(path):
+        return []
+    return [dict(id=m["id"], name=m["term"], meaning=m["meaning"], img=f"{m['base']}/00.{m['ext']}") for m in json.load(open(path, encoding="utf-8")).get("english-idioms", [])]
+
+
+def model_prompts():
+    """Nguyên văn câu lệnh gửi mô hình ở từng bước (cau_lenh.py, chạy riêng vì nó nạp cả mã dây chuyền)."""
+    try:
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cau_lenh.py")
+        got = subprocess.run([sys.executable, script], capture_output=True, text=True, timeout=300, check=True)
+        return json.loads(got.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        print("không lấy được câu lệnh:", type(e).__name__, flush=True)
+        return {}
+
+
+def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=0, models=()):
+    """Mức đã làm của từng bước quy trình (xem.html, kiểu xem «Quy trình»). Mỗi mục: khoá, đã có, tổng, đơn vị, ghi chú.
+    Số đếm theo thành phần mà trang này đã đo; bước nào trang chưa đo riêng thì không có số (done = None), không đoán."""
+    g = lambda k: T.get(k, [0, 0, 0, 0])
+    frames = [g(f"frame-{f}") for f in FRAMES]
+    f_have, f_tot = sum(x[0] for x in frames), sum(x[1] for x in frames)
+    f_pass, f_bad = sum(x[2] for x in frames), sum(x[3] for x in frames)
+    clips = [g(f"clip-{n}") for n in range(1, 5)]
+    names = ", ".join(m["name"] for m in models)
+    out = [
+        dict(k="cards", done=cards, total=n_books * 30, unit="thẻ đã dựng file in"),
+        dict(k="shorts", done=None, total=None, unit="video dọc", note=f"{shorts} kiểu thử cho một thành ngữ, chờ chọn; chưa làm hàng loạt"),
+        dict(k="models3d", done=None, total=None, unit="mô hình", note=f"{len(models)} mô hình xem 360° trên web ({names}); chưa có bản in 3D"),
+        dict(k="idioms", done=g("meaning")[1], total=n_books * 30, unit="thành ngữ đã chọn và xếp bài"),
+        dict(k="script", done=g("script")[0], total=g("script")[1], unit="kịch bản"),
+        dict(k="portraits", done=g("portraits")[0], total=g("portraits")[1], unit="Book đủ chân dung"),
+        dict(k="frames", done=f_have, total=f_tot, unit="ảnh khung", note=f"trong đó {f_pass} đạt máy soát, {f_bad} chưa đạt, phần còn lại (Book 1) chưa soát"),
+        dict(k="clips", done=sum(x[0] for x in clips), total=sum(x[1] for x in clips), unit="clip"),
+        dict(k="assemble", done=None, total=None, unit="phim", note="trang này chưa đo riêng bước ráp; xem bước 7"),
+        dict(k="publish", done=g("film")[0], total=g("film")[1], unit="phim đã trên bài web"),
+        dict(k="flipbook", done=g("flipbook")[0], total=g("flipbook")[1], unit="Book có sách lật"),
+        dict(k="web", done=idioms_onweb, total=g("meaning")[1], unit="thành ngữ có bài trên web", note=f"{books_onweb}/{n_books} Book đã có bài trên web"),
+        dict(k="pictures", done=g("picture")[0], total=g("picture")[1], unit="tranh mực"),
+        dict(k="audio", done=g("audio")[0], total=g("audio")[1], unit="thành ngữ có tiếng đọc"),
+        dict(k="ipa", done=g("ipa")[0], total=g("ipa")[1], unit="thành ngữ có IPA trên web", note=f"mẹo nhớ trên web: {g('tip')[0]}/{g('tip')[1]}"),
+        dict(k="song", done=g("song")[0], total=g("song")[1], unit="Book có bài hát"),
+        dict(k="ar", done=g("ar")[0], total=g("ar")[1], unit="thành ngữ có nhân vật AR"),
+        dict(k="live", done=len(live_faces()), total=n_books * 12, unit="nhân vật có chân dung cử động (cả 35 Book)"),
+    ]
+    return out
+
+
 def main():
     only = int(sys.argv[sys.argv.index("--book") + 1]) if "--book" in sys.argv else None
     sys.path.insert(0, CODE)
@@ -201,7 +464,10 @@ def main():
     import books as bookslib   # noqa: PLC0415
     films = filmlib.LESSON_FILMS
     bdata = bookslib.load()
+    soat = load_soat()
 
+    plates = story_plates()
+    ar_pics, ar_spins = ar_sources()
     web = json.load(open(LESSONS, encoding="utf-8"))
     syl = json.load(open(os.path.join(SYLL, "syllabus.json"), encoding="utf-8"))
     names = json.load(open(os.path.join(SYLL, "module_names.json"), encoding="utf-8"))
@@ -218,11 +484,12 @@ def main():
         elif l["title"].startswith("Start here"):
             e["start"] = l
 
+    T = {}
     index = dict(updated=subprocess.run(["date", "-u", "+%Y-%m-%d %H:%M UTC"], capture_output=True, text=True).stdout.strip(), books=[])
     os.makedirs(os.path.join(OUT, "d"), exist_ok=True)
     index["series"] = [
         comp("series-rosie", G_SHARED, "Nhà Rosie: nhân vật gốc, giọng nói, bối cảnh Mỹ", "series", "text",
-             "Mọi phim dùng chung bộ nhân vật và giọng của khoá (28 nhân vật; Rosie có giọng nhân bản). Mỗi Book đổi trang phục nhưng giữ mặt và dáng.", "ok"),
+             "Mọi phim dùng chung bộ 28 nhân vật của khoá. Mỗi Book đổi trang phục nhưng giữ mặt và dáng. Phim giữ nguyên giọng do LTX tạo trong clip.", "ok"),
         comp("series-rules", G_SHARED, "Luật làm phim", "series", "text",
              "Cảnh 1–2 cùng một cặp nhân vật; cảnh 3 ở lại chỗ cảnh 2; mỗi câu thoại tối đa 8 từ; trong hình không có chữ; Full HD; ông Arthur luôn đội mũ lưỡi trai; "
              "mỗi Book một bộ trang phục và không đổi trong Book.", "ok"),
@@ -233,8 +500,6 @@ def main():
             continue
         w = web_by_book.get(b)
         lesson_ns = sorted(w["lessons"]) if w else list(range(5 * b - 4, 5 * b + 1))
-        if b == 34:
-            lesson_ns = [n for n in lesson_ns if n != 166]       # bài 166 đang nằm ở Book 33 trên web
         bd = bdata.get(b)
         if bd:
             cast_ids = [f"{c}_b{b}" for c in bd["cast"]]
@@ -314,16 +579,28 @@ def main():
                       comp("tip", G_TEXT, "Mẹo nhớ (Practice tip)", "idiom", "text", p.get("tip"), ok(p.get("tip")))]
                 o = p.get("origin")
                 cs.append(comp("origin", G_TEXT, "Chuyện nguồn gốc kèm nguồn tra cứu", "idiom", "origin", o, "ok" if o else "na", "" if o else "Không có: chỉ làm khi tìm được nguồn thật, không bịa"))
+                pl = plates.get(name.lower().replace("\u2019", "'"))
+                if not o:
+                    cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", None, "na", "Không có chuyện nguồn gốc nên không có tranh này"))
+                else:
+                    pf = plate_file(pl[0]) if pl else None
+                    url = media("img", pf, f"og-{pl[0]}.jpg") if pf else None
+                    if url:
+                        cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", url, "ok", pl[1]))
+                    elif pl:
+                        cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", None, "wip", f"Đã khai trong sách («{pl[1]}») nhưng tệp tranh chưa vẽ xong"))
+                    else:
+                        cs.append(comp("og-art", G_TEXT, "Tranh to trước trang chuyện nguồn gốc (sách lật)", "idiom", "image", None, "todo", "Chưa vẽ: sách đang dùng tranh trang trí chung cho trang này"))
                 cs.append(comp("more", G_TEXT, "Đọc thêm: liên kết từ điển", "idiom", "links", p.get("more"), ok(p.get("more"))))
-                cs.append(comp("ar", G_TEXT, "Dấu AR (quét tranh bằng điện thoại)", "idiom", "text", p.get("ar"), ok(p.get("ar"))))
                 vc = vocab.get(name.lower())
+                cs.append(ar_comp(name, vc, p.get("film"), ar_pics, ar_spins))
                 cs.append(comp("vocab", G_PRACTICE, "Thẻ ôn từ (lật thẻ: nghĩa, ví dụ, tình huống)", "idiom", "vocab",
                                dict(meaning=vc.get("meaning"), example=vc.get("example"), situation=vc.get("situation"), audio=vc.get("audioUrl")) if vc else None, ok(vc)))
-                cs.append(comp("picture", G_MEDIA, "Tranh minh hoạ trên bài web", "idiom", "image", p.get("picture"), ok(p.get("picture"))))
+                cs.append(comp("picture", G_MEDIA, "Tranh mực (một tranh dùng cả trên bài web và trong sách lật, cũng là tranh quét AR)", "idiom", "image", p.get("picture"), ok(p.get("picture"))))
                 fm = p.get("film")
                 cs.append(comp("film", G_MEDIA, "Phim ráp hoàn chỉnh của thành ngữ (đang trên bài web)", "idiom", "video", fm["src"] if fm else None, "ok" if fm else "todo",
                                "" if fm else "Bài web chưa gắn phim ráp cho thành ngữ này", poster=(fm or {}).get("poster"), vtt=(fm or {}).get("vtt")))
-                cs += film_comps(code, films)
+                cs += film_comps(code, films, (bd or {}).get("failed"), soat, (bd or {}).get("held"))
                 mine = []
                 for q in qs:
                     txt = (q["prompt"] + " " + " ".join(x["label"] for x in q["options"])).lower()
@@ -337,11 +614,23 @@ def main():
 
         n_idioms = sum(len(l["idioms"]) for l in lessons_out)
         data = dict(book=b, name=names.get(str(b), ""), onweb=bool(w), comps=bc, lessons=lessons_out)
+        tally_comps(data, T)
         json.dump(data, open(os.path.join(OUT, "d", f"b{b:02d}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        index["books"].append(dict(book=b, name=names.get(str(b), ""), onweb=bool(w), lessons=len(lessons_out), idioms=n_idioms))
+        own = {}
+        tally_comps(data, own)      # số có / tổng của riêng Book này, để bảng xem nhanh tô màu từng Book
+        index["books"].append(dict(book=b, name=names.get(str(b), ""), onweb=bool(w), lessons=len(lessons_out), idioms=n_idioms,
+                                   t={k: v[:2] for k, v in own.items()}))
         print(f"Book {b}: {n_idioms} thành ngữ", flush=True)
 
     if not only:
+        index["models"] = model_list()
+        index["live"] = live_clips()
+        index["cards"] = card_list()
+        index["shorts"] = short_list()
+        index["models3d"] = model3d_list()
+        index["flow"] = flow_progress(T, sum(1 for x in index["books"] if x["onweb"]), len(index["books"]), sum(x["idioms"] for x in index["books"] if x["onweb"]),
+                                      cards=len(index["cards"]), shorts=len(index["shorts"]), models=index["models3d"])
+        index["prompts"] = model_prompts()
         json.dump(index, open(os.path.join(OUT, "d", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     page = os.path.join(HERE, "xem.html")
     if os.path.exists(page):

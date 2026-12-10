@@ -26,8 +26,47 @@ env:
   NEXT_TELEMETRY_DISABLED: "1"
 
 jobs:
+  # Cổng «đã kiểm trên PR chưa». Push vào main thường là squash-merge của một PR vừa chạy ĐÚNG bộ kiểm này xanh; chạy lại ~12 phút
+  # (Test chiếm 712 s trong lượt đo 09/12/2026) chỉ để lặp kết quả, mà deploy.yml lại đứng chờ CI xong mới được roll out — nên
+  # mỗi lần deploy mất thêm cả khoảng đó. Gặp commit là merge của PR đã xanh (cùng đầu PR đã kiểm) thì bỏ qua kiểm lại; mọi trường hợp
+  # khác (push thẳng, PR chưa xanh, không đọc được API) vẫn chạy đủ. Đánh đổi: PR xanh trên nền cũ, main đã đi tiếp trước khi merge,
+  # thì tổ hợp mới không được kiểm lại ở đây — giống mọi dự án không dùng merge queue.
+  gate:
+    name: Đã kiểm trên PR?
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    outputs:
+      skip: ${{ steps.pr.outputs.skip }}
+    steps:
+      - id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -uo pipefail
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          [ "$EVENT" = "push" ] || exit 0
+          pr=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '[.[] | select(.merged_at != null and .base.ref == "main" and .merge_commit_sha == "'"$SHA"'")][0].number // empty') || exit 0
+          [ -n "$pr" ] || { echo "không phải merge của PR — chạy đủ"; exit 0; }
+          head=$(gh api "repos/$REPO/pulls/$pr" --jq .head.sha) || exit 0
+          ok=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$head&event=pull_request&per_page=10" \
+                 --jq '[.workflow_runs[] | select(.conclusion == "success")] | length') || exit 0
+          if [ "${ok:-0}" -ge 1 ]; then
+            echo "PR #$pr (đầu $head) đã qua CI — bỏ qua kiểm lại"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "PR #$pr chưa có CI xanh ở đầu $head — chạy đủ"
+          fi
+
   lint-typecheck-test:
     name: Lint / Typecheck / Test
+    needs: gate
+    if: needs.gate.outputs.skip != 'true'
     runs-on: ubuntu-latest
 
     services:

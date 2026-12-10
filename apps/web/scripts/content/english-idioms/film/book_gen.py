@@ -11,11 +11,14 @@ Hình ảnh đặt ở Mỹ (thầy 06/12/2026): nhà gỗ, diner, sân sau, ch�
 """
 import json
 import os
+import random
 import re
 import sys
 import time
 import urllib.request
 
+import book_plan
+import book_rules
 import books
 from series_cast import BY_KEY, SERIES
 
@@ -23,22 +26,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SYLLABUS = os.path.join(HERE, "..", "syllabus", "syllabus.json")
 OUT = os.path.join(HERE, "books")
 MODEL = "qwen3.5-35b-a3b-int4"
+# Tên trùng với từ thường (đồ vật, tháng, loài cá…): không tự đổi thành ký hiệu nhân vật
+WORD_NAMES = {"biscuit", "marmalade", "pepper", "clover", "penny", "pike", "grace", "june"}
 PETS = {"biscuit": "dog", "marmalade": "cat", "pepper": "parrot", "clover": "pony"}
 POOL = {c["id"]: c for c in SERIES}
 CAST_SIZE = 12
 FRAMES = ("den", "F", "T", "P")
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four"}
 
-# Mỗi Book một bảng màu chủ đạo, để trang phục khác nhau giữa các Book (Book 1 dùng bộ gốc ở series_cast.py)
-PALETTES = ["rust orange and teal", "plum purple and mustard", "forest green and cream", "navy blue and coral", "burgundy and sage green",
-            "charcoal gray and sunshine yellow", "turquoise and chocolate brown", "olive and rose pink", "denim blue and brick red",
-            "lavender and moss green", "maroon and powder blue", "tangerine and slate gray", "emerald and sand beige", "magenta and navy",
-            "mint and tomato red", "peach and deep teal", "mustard and indigo", "raspberry and khaki", "sky blue and rust", "lilac and olive green",
-            "scarlet and forest green", "teal and honey gold", "cocoa brown and turquoise", "cherry red and denim", "pine green and butter yellow",
-            "violet and orange", "steel blue and cinnamon", "coral and charcoal", "apricot and navy", "sage and plum", "cobalt blue and ginger",
-            "brick red and mint", "golden yellow and slate blue", "wine red and pale gray", "aqua and amber", "terracotta and ocean blue"]
+# Trong một Book mỗi nhân vật một màu riêng, như Book 1 (thầy 10/12/2026: «từ book 2 trở đi màu rất giống nhau»). Trước đó cả dàn của một Book
+# cùng mặc một cặp màu nên nhìn như đồng phục.
+COLOURS = ["red", "royal blue", "yellow", "green", "purple", "orange", "pink", "turquoise", "navy", "burgundy",
+           "olive", "lavender", "brown", "sky blue", "coral", "mustard", "gray", "white"]
+NEUTRALS = ["cream", "blue denim", "khaki", "charcoal", "tan"]
 
-PEOPLE_BAN = ("crowd people person man men woman women boy boys girl girls child children kid kids friend friends customer customers family teacher "
+DETERMINERS = {"a", "an", "the", "his", "her", "their", "some", "of", "giant", "big", "small", "fresh", "dog"}
+PEOPLE_BAN = ("cashier player players teammate teammates farmer vendor others crowd people person man men woman women boy boys girl girls child children kid kids friend friends customer customers family teacher "
               "neighbor neighbors stranger strangers audience team students student passerby guest guests waiter waitress clerk officer doctor nurse "
               "driver baby babies lady gentleman everyone someone somebody anybody").split()
 TEXT_BAN = ("sign signs text word words written writing letter letters poster posters banner banners label labels caption headline newspaper "
@@ -53,7 +56,7 @@ def words(text):
     return re.findall(r"[a-z']+", text.lower())
 
 
-TEXT_STEMS = re.compile(r"\b(label|sign\b|signs\b|signage|text|words?\b|writ|letter|poster|banner|caption|headline|newspaper|menu|title|number|digit|clock|screen|calendar|chalk|blackboard|whiteboard|logo|printed|inscri|engrav|stamp|receipt|ticket|price tag|tag reading|reads)")
+TEXT_STEMS = re.compile(r"\b(map\b|maps\b|list\b|chart|diagram|label|sign\b|signs\b|signage|text|words?\b|writ|letter|poster|banner|caption|headline|newspaper|menu|title|number|digit|clock|screen|calendar|chalk|blackboard|whiteboard|logo|printed|inscri|engrav|stamp|receipt|ticket|price tag|tag reading|reads)")
 
 
 def banned(text, extra=()):
@@ -84,6 +87,53 @@ def count_phrase(people, animals, pet_nouns=()):
     return p
 
 
+STOP = set("a an the to of in on at for with and or be is are my your his her one's someone's someone something".split())
+
+
+def name_to_mark(text, who, mark):
+    """«Rosie waves» → «{A} waves». Tên trùng đồ vật (a biscuit, a penny) đứng sau mạo từ thì để nguyên."""
+    def swap(m):
+        before = text[:m.start()].lower().split()
+        if who in WORD_NAMES and before and before[-1] in DETERMINERS:
+            return m.group(0)
+        return "{" + mark + "}"
+    return re.sub(rf"\b{re.escape(who)}\b", swap, text, flags=re.I)
+
+
+def repair(f, cast, idiom):
+    """Sửa những lỗi Qwen hay mắc mà sửa được bằng máy (thay vì bắt Qwen làm lại): chữ lõi, người nói là con vật, thiếu A/B trong lời tả."""
+    if not isinstance(f, dict):
+        return f
+    hl = str(f.get("hl", "")).strip()
+    core = str(f.get("core", "")).lower().strip()
+    ws = [w for w in words(hl) if w not in STOP and len(w) >= 3]
+    if ws and (core not in hl.lower() or core.split()[:1] and core.split()[0] in STOP or len(core.split()) > 2):
+        f["core"] = max(ws, key=len)
+    pair, extra = f.get("pair"), f.get("extra")
+    if isinstance(pair, list) and len(pair) == 2 and isinstance(f.get("shots"), list):
+        human = {"A": pair[0] not in PETS, "B": pair[1] not in PETS, "C": bool(extra) and extra not in PETS}
+        first = next((k for k in "AB" if human[k]), None)
+        for i, s in enumerate(f["shots"]):
+            if not isinstance(s, dict):
+                continue
+            for key in ("place", "action", "before", "after"):        # Qwen hay gọi thẳng tên thay vì {A} {B} {C}
+                for k, who in zip("ABC", [pair[0], pair[1], extra]):
+                    if who and isinstance(s.get(key), str):
+                        s[key] = name_to_mark(s[key], who, k)
+            if first and not human.get(s.get("speaker"), False):
+                s["speaker"] = first
+            if i < 3:
+                for k in "AB":
+                    if "{" + k + "}" not in str(s.get("action", "")):
+                        s["action"] = str(s.get("action", "")).rstrip(". ") + f", while {{{k}}} stands nearby"
+    return f
+
+
+def max_words(idiom):
+    """Số từ tối đa của một câu thoại: 8, riêng thành ngữ dài thì chừa thêm 3 từ quanh nó."""
+    return max(8, len(idiom.split()) + 3)
+
+
 def validate_film(f, cast, idiom):
     """Danh sách lỗi của một phim Qwen soạn (rỗng là đạt). `cast`: danh sách id của Book."""
     bad = []
@@ -109,8 +159,8 @@ def validate_film(f, cast, idiom):
     for i, s in enumerate(shots):
         tag = f"cảnh {i + 1}"
         line = str(s.get("line", "")).strip()
-        if not 2 <= len(line.split()) <= 8:
-            bad.append(f"{tag}: câu thoại phải 2–8 từ (đang {len(line.split())})")
+        if not 2 <= len(line.split()) <= max_words(idiom):
+            bad.append(f"{tag}: câu thoại phải 2–{max_words(idiom)} từ (đang {len(line.split())})")
         if i == 0 and hl and hl not in line.lower():
             bad.append("cảnh 1: câu thoại phải chứa nguyên hl")
         if i == 1 and core and core in line.lower():
@@ -126,6 +176,8 @@ def validate_film(f, cast, idiom):
                 bad.append(f"{tag}: thiếu {key}")
                 continue
             v2 = re.sub(r"\{[ABC]\}", "Zed", v)
+            if book_rules.unsafe(v2):
+                bad.append(f"{tag} {key}: not suitable for children ({', '.join(book_rules.unsafe(v2))}); use a harmless picture")
             hit = banned(v2)
             if hit:
                 bad.append(f"{tag} {key}: từ cấm {hit} (chỉ dùng {{A}} {{B}} {{C}} cho người; không có chữ trong hình)")
@@ -144,6 +196,8 @@ def validate_film(f, cast, idiom):
             n_pets = sum(1 for m in members if m in PETS)
             named = set(words(str(s.get("action", "")) + " " + str(s.get("place", "")))) & ANIMAL_WORDS
             s["animals"] = max(n_pets, a) if named else n_pets          # số thú chỉ tính thêm khi lời tả gọi tên con vật đó
+    ids = {"A": pair[0], "B": pair[1], "C": extra}
+    bad += book_rules.line_problems([str(s.get("line", "")) for s in shots], [ids.get(s.get("speaker")) for s in shots], idiom)
     acts = [str(s.get("action", "")) for s in shots[:2]]
     for k, a in enumerate(acts):
         if "{A}" not in a or "{B}" not in a:
@@ -177,7 +231,10 @@ def render_film(f, cast, book, outfits, idiom, meaning):
         voice = BY_KEY["nv_" + speaker]["voice"]
         shots_out.append(dict(who=who, ref=ref, img=img, before=sub(s["before"]), voice=voice, en=s["line"].strip(), after=sub(s["after"])))
         heads.append([people, animals])
-    return dict(idiom=idiom, hl=f["hl"].strip(), en=meaning, sense_en=str(f.get("sense_en", ""))[:60], ask_en=str(f.get("ask_en", ""))[:80], shots=shots_out, heads=heads)
+    film = dict(idiom=idiom, hl=f["hl"].strip(), en=meaning, sense_en=str(f.get("sense_en", ""))[:60], ask_en=str(f.get("ask_en", ""))[:80], shots=shots_out, heads=heads)
+    if f.get("review"):                       # Qwen soát vẫn còn chê sau mọi lượt: giữ phim nhưng để người xem lại
+        film["review"] = f["review"]
+    return film
 
 
 # ———————————————————————— Qwen ————————————————————————
@@ -218,52 +275,71 @@ def parse_json(text):
     return obj
 
 
+# Lỗi của validate_film viết cho người đọc; Qwen sửa trúng hơn khi được bảo cụ thể phải đổi gì.
+HINTS = [
+    (r"cảnh 2: giải thích nghĩa.*chữ lõi (.+)", 'The line of scene 2 must NOT contain the letters "{0}" anywhere, not even inside a longer word. Say what the idiom means with completely different words.'),
+    (r"cảnh (\d) (\w+): từ cấm \[(.+?)\].*", 'Scene {0}, field "{1}": remove {2}. Nothing in the picture may carry writing or numbers, and people are only {{A}}, {{B}}, {{C}}. Use a different plain object, or leave it out.'),
+    (r"(?:cảnh )(\d): câu thoại phải 2–8 từ \(đang (\d+)\)", "The line of scene {0} has {1} words. Rewrite it with 2 to 8 words: count them, and drop names, greetings and filler words."),
+    (r"cảnh 1: câu thoại phải chứa nguyên hl", "The line of scene 1 must contain the text of hl letter for letter. Change the line, or change hl to the exact words that are said."),
+    (r"cảnh (\d): câu thoại phải dùng thành ngữ \(chứa «(.+)»\)", 'The line of scene {0} must use the idiom and contain "{1}", still in at most 8 words.'),
+    (r"cảnh (\d): thiếu place", 'Scene {0} is missing "place": add it, starting with in, at or on.'),
+    (r"cảnh (\d): place phải bắt đầu.*", 'The "place" of scene {0} must start with in, at, on, inside, outside, by, near, under or beside.'),
+    (r"cảnh (\d)(?: \w+)?: (?:\{C\} không có trong cảnh|chỉ cảnh 4 được có \{C\})", 'Scene {0} mentions {{C}}, but {{C}} only exists in scene 4 when "extra" is a third cast id. Remove {{C}}, or set extra to a third character.'),
+]
+
+
+def hint(problem):
+    for pattern, text in HINTS:
+        m = re.fullmatch(pattern, problem)
+        if m:
+            return text.format(*m.groups())
+    return problem
+
+
 def ask(prompt, check, tries=5, **kw):
-    """Hỏi Qwen đến khi `check(obj)` không còn lỗi; mỗi lần sai thì đưa danh sách lỗi cho Qwen sửa. Trả (obj, lỗi còn lại)."""
-    problems = []
-    obj = None
+    """Hỏi Qwen đến khi `check(obj)` không còn lỗi. Trả (obj, lỗi còn lại).
+
+    Sai thì đưa lại ĐÚNG bản vừa viết kèm danh sách lỗi, bảo chỉ sửa chỗ sai (không đưa lại bản cũ thì Qwen viết mới và sai chỗ khác).
+    Cứ lượt thứ tư thì bỏ bản cũ, viết lại từ đầu, kẻo kẹt mãi ở một ý không sửa được."""
+    problems, obj, draft = [], None, None
     for t in range(tries):
-        p = prompt if not problems else prompt + "\n\nYour previous answer had these problems, fix all of them and answer again with the full JSON:\n- " + "\n- ".join(problems)
+        p = prompt
+        if problems:
+            notes = "\n- ".join(hint(x) for x in problems)
+            if draft is not None and t % 3:
+                p += ("\n\nYour previous answer was:\n" + json.dumps(draft, ensure_ascii=False)
+                      + "\n\nIt has these problems. Change only what is needed to fix them, keep everything else, and answer with the full JSON:\n- " + notes)
+            else:
+                p += "\n\nAn earlier attempt had these problems, avoid all of them and answer with the full JSON:\n- " + notes
         try:
             obj = parse_json(chat(p, temperature=0.7 if t < 3 else 0.9, **kw))
         except (ValueError, json.JSONDecodeError) as e:
-            problems = ["the answer was not valid JSON: " + str(e)[:80]]
+            problems, draft = ["the answer was not valid JSON: " + str(e)[:80]], None
             continue
         problems = check(obj)
         if not problems:
             return obj, []
+        draft = obj
     return obj, problems
 
 
-def pick_cast(book, lessons, names):
-    """12 nhân vật của Book (có Rosie), chọn theo chủ đề các bài."""
-    pool = "\n".join(f"- {c['id']}: {c['name']}, age {c['age'] or 'animal'}, {c['role']}" for c in SERIES)
-    themes = "; ".join(f"{l['title']} ({', '.join(i['i'] for i in l['idioms'][:3])}…)" for l in lessons)
-    prompt = (f"We are making an animated family series that teaches English idioms. Book {book} is called «{names.get(str(book), '')}». Its five lessons: {themes}.\n"
-              f"From this cast pool choose exactly {CAST_SIZE} characters for this Book, so that their jobs and places fit the lessons' themes. Always include rosie. "
-              f"Include at least 2 children or teens, at least 1 older person, and at least 1 animal.\nPool:\n{pool}\n"
-              'Answer with JSON only: {"cast": ["rosie", ...]}')
-
-    def check(o):
-        c = o.get("cast") if isinstance(o, dict) else None
-        if not isinstance(c, list) or len(set(c)) != CAST_SIZE or not all(x in POOL for x in c) or "rosie" not in c:
-            return [f"cast must be {CAST_SIZE} different ids from the pool, including rosie"]
-        return []
-    obj, bad = ask(prompt, check, tries=4, max_tokens=800)
-    if bad:  # dàn mặc định: Rosie + người nhà + vài nhân vật thường gặp
-        return ["rosie", "arthur", "claire", "ben", "oscar", "june", "ivy", "leo", "maya", "biscuit", "marmalade", "joe"]
-    return obj["cast"]
+def colours_for(book, cast):
+    """{nhân vật: (màu chính, màu phụ)}: trong một Book không ai trùng màu chính; mỗi Book chia một kiểu, chạy lại ra y như cũ."""
+    main = random.Random(book).sample(COLOURS, len(cast))
+    return {i: (main[k], NEUTRALS[(k + book) % len(NEUTRALS)]) for k, i in enumerate(cast)}
 
 
 def make_outfits(book, cast):
-    palette = PALETTES[(book - 2) % len(PALETTES)]
-    base = "\n".join(f"- {i}: {POOL[i]['look']}" for i in cast)
-    prompt = (f"For Book {book} of an animated family series every character wears a NEW outfit (clothes and accessories only) in the colour mood «{palette}». "
-              "The outfit must be clearly different from the one described below. Never change the face, skin, hair, beard or glasses of a person; for an animal change only the collar or add a bandana.\n"
-              "The grandfather «arthur» must always keep a flat tweed cap (give it a new colour). Make clothes ordinary American everyday clothes, no text or logos on clothes, no costumes.\n"
+    colour = colours_for(book, cast)
+    base = "\n".join(f"- {i}: {POOL[i]['look']} | MAIN COLOUR: {colour[i][0]} | second colour: {colour[i][1]}" for i in cast)
+    prompt = (f"For Book {book} of an animated family series every character wears a NEW outfit (clothes and accessories only). "
+              "Each character has their OWN main colour, written after their description, so that nobody looks like anybody else: the biggest garment is exactly that main colour, "
+              "smaller pieces may use the second colour or a simple pattern such as stripes, dots, checks or flowers. Do not use another character's main colour.\n"
+              "The outfit must be clearly different from the one described below. Describe clothes only, never the face, head or hair of a person; for an animal change only the collar or add a bandana in its main colour.\n"
+              "The grandfather «arthur» must always keep a flat tweed cap (in his main colour). Make clothes ordinary American everyday clothes, no text or logos on clothes, no costumes.\n"
               f"Characters and their current look:\n{base}\n"
               'Answer with JSON only: {"<id>": {"outfit": "the full new clothes and accessories, one sentence", "tag": "a short phrase to point at this character in a scene, '
-              'starting with the, naming who they are (age, hair, key feature) and the main new garment, under 16 words"}, ...} for every character.')
+              'starting with the, naming who they are (age, hair, key feature) and the main new garment with its main colour, under 16 words"}, ...} for every character.')
 
     def check(o):
         if not isinstance(o, dict):
@@ -278,8 +354,12 @@ def make_outfits(book, cast):
                 bad.append(f"tag of {i} must start with 'the' and be under 18 words")
             if len(e["outfit"].split()) > 45:
                 bad.append(f"outfit of {i} is too long")
+            if re.search(r"\b(beard\w*|mou?stache\w*|glasses|spectacles|hair|haired)\b", e["outfit"].lower()):
+                bad.append(f"outfit of {i} must describe clothes only: no beard, mustache, glasses or hair")
             if i == "arthur" and "cap" not in e["outfit"].lower():
                 bad.append("arthur must wear a flat tweed cap")
+            if colour[i][0] not in e["outfit"].lower() or colour[i][0] not in e["tag"].lower():
+                bad.append(f"outfit and tag of {i} must both name the main colour {colour[i][0]}")
         return bad
     obj, bad = ask(prompt, check, tries=5, max_tokens=4000)
     if bad:
@@ -287,26 +367,63 @@ def make_outfits(book, cast):
     return {i: dict(outfit=obj[i]["outfit"].strip(), tag=obj[i]["tag"].strip()) for i in cast}
 
 
-def film_prompt(book, cast, outfits, idiom, meaning, level, lesson_title):
-    cast_lines = "\n".join(f"- {i}: {outfits[i]['tag']}" + (" (an animal: cannot speak)" if i in PETS else "") for i in cast)
+def film_prompt(book, outfits, idiom, meaning, level, lesson_title, slot):
+    a, b = slot["pair"]
+    extra = slot["extra"]
+    p1, p2, p4 = slot["places"]
+    who = lambda k, i: f"- {k} = {i}: {outfits[i]['tag']}" + (f" (a {PETS[i]}: it cannot speak, give it something funny to do)" if i in PETS else f", age {book_plan.age(i)}")
+    cast_lines = "\n".join([who("A", a), who("B", b)] + ([who("C", extra) + " — only in scene 4"] if extra else []))
     return f"""You write one 4-scene animated mini-film (8 seconds per scene) that teaches the English idiom «{idiom}» (meaning: {meaning}; level {level}) in the lesson «{lesson_title}».
-Style: warm, funny, clear family animation set in everyday America (farmhouse, backyard, diner, grocery, school, soccer field, city street). Characters of Book {book}:
+Style: warm, funny, clear family animation set in everyday America, for children aged 6 and up. The characters of this film are fixed:
 {cast_lines}
 
-Choose a PAIR of two different characters from the cast (field pair, ids). Scenes 1 and 2 use that same pair. Scene 3 stays in the same place as scene 2 with the same two people. Scene 4 is a new place and may add ONE extra cast character (field extra, an id or null).
+Scenes 1 and 2 use A and B. Scene 3 stays in the same place as scene 2 with the same two. Scene 4 is a new place{" and adds C" if extra else " with A and B again"}.
+The places are fixed: scene 1 {p1}; scenes 2 and 3 {p2}; scene 4 {p4}. Make the action fit these places.
 - Scene 1: a funny LITERAL picture of the words of the idiom (a silly physical gag a child can see). A character says one short sentence that contains the idiom exactly (hl).
 - Scene 2: an ordinary real-life situation where the idiom's meaning applies; a character explains the meaning in plain everyday words, WITHOUT using the idiom's key word (core).
-- Scenes 3 and 4: two different real-life situations where a character uses the idiom naturally (the line must contain core).
-Rules: each spoken line has 2–8 words, simple. Describe only what the camera sees. NEVER write any visible text, signs, posters, letters, numbers, clocks or screens. Do not mention any person except through {{A}}, {{B}} and {{C}} (A = first of pair, B = second, C = extra in scene 4); never write man, woman, girl, boy, child, people, friend, customer, teacher, etc. Animals that are not in the cast may be named in action. For each scene give animals = the TOTAL number of animals visible in the picture, including any cast animal (0–3).
-If extra is null, never write {{C}} anywhere. In scenes 1–3 only {{A}} and {{B}} exist. Never put any word in quotation marks and never describe anything that carries letters or a label (no label, sign, tag, cup with a name, price, newspaper). hl is only the idiom itself, not a full sentence. Hands: keep the actions simple (holding, pointing, waving); avoid fine hand work. The old grandfather always wears his cap.
-For each scene give: place (starts with in/at/on, e.g. «in the sunny farmhouse kitchen»; omit for scene 3), action (what is visible, uses {{A}} and {{B}}, one sentence, the frame is a still picture), before (what happens in the first 3 silent seconds), speaker (A, B or C: a person, not an animal), line, after (reaction in the last 2 seconds), animals.
+- Scenes 3 and 4: two different real-life situations where a character uses the whole idiom naturally, with the meaning given above.
+Spoken lines: 2–{max_words(idiom)} words, simple, something a native American would really say, correct grammar, pronouns that fit who is speaking and who is meant. Never say «one's» or «someone's». Nobody says their own name. A child never says something only an adult would say. The four lines are all different.
+Safety: nobody gets hurt or is in danger; no fire or matches, knives, weapons, alcohol, smoking, nudity, romance or death. Show a frightening idiom with harmless toys or soft things.
+Pictures: describe only what the camera sees. NEVER write any visible text, signs, posters, letters, numbers, maps, lists, clocks or screens. Refer to the characters ONLY as {{A}}, {{B}} and {{C}}, never by name; never write man, woman, girl, boy, child, people, friend, customer, teacher, etc. In scenes 1–3 only {{A}} and {{B}} exist{", and scene 4 may use {C}" if extra else "; never write {C}"}. Animals that are not characters may be named in action. For each scene give animals = the TOTAL number of animals visible in the picture, including any animal character (0–3). Hands: keep the actions simple (holding, pointing, waving). The old grandfather always wears his cap.
+For each scene give: place (copy the fixed place above; omit for scene 3), action (what is visible, uses {{A}} and {{B}}, one sentence, the frame is a still picture), before (what happens in the first 3 silent seconds), speaker (A, B or C: a person, not an animal), line, after (reaction in the last 2 seconds), animals.
 Also give hl (the idiom exactly as spoken in scene 1, inflected if needed), core (one distinctive word or short phrase from hl, lowercase, that scenes 3 and 4 also say), sense_en (the meaning in at most 5 words) and ask_en (the question that scene 1 asks about the literal picture, at most 8 words).
 Answer with JSON only:
-{{"pair": ["id","id"], "extra": null, "hl": "", "core": "", "sense_en": "", "ask_en": "", "shots": [{{"place": "", "action": "", "before": "", "speaker": "A", "line": "", "after": "", "animals": 0}}, ... 4 items]}}"""
+{{"hl": "", "core": "", "sense_en": "", "ask_en": "", "shots": [{{"place": "", "action": "", "before": "", "speaker": "A", "line": "", "after": "", "animals": 0}}, ... 4 items]}}"""
 
 
-def make_film(book, cast, outfits, idiom, meaning, level, title):
-    obj, bad = ask(film_prompt(book, cast, outfits, idiom, meaning, level, title), lambda o: validate_film(o, cast, idiom) if isinstance(o, dict) else ["not an object"], tries=6)
+def make_film(book, cast, outfits, idiom, meaning, level, title, slot):
+    names = {k: v for k, v in zip("ABC", [*slot["pair"], slot["extra"]]) if v}
+
+    def rules(o):
+        if not isinstance(o, dict):
+            return ["not an object"]
+        o["pair"], o["extra"] = list(slot["pair"]), slot["extra"]
+        shots = o.get("shots")
+        if isinstance(shots, list) and len(shots) == 4 and all(isinstance(x, dict) for x in shots):
+            for i, place in zip((0, 1, 3), slot["places"]):
+                shots[i]["place"] = place
+        return validate_film(repair(o, cast, idiom), cast, idiom)
+
+    judged = []
+
+    def check(o):
+        if isinstance(o, dict):
+            o.pop("review", None)
+        bad = rules(o)
+        if bad:
+            return bad
+        notes = book_rules.judge(chat, parse_json, idiom, meaning, o, names)
+        if not notes:
+            return []
+        judged.append(notes)
+        if len(judged) < 3:
+            return notes
+        o["review"] = notes                  # sửa hai lần vẫn bị chê: giữ phim, để người xem lại
+        return []
+
+    obj, bad = ask(film_prompt(book, outfits, idiom, meaning, level, title, slot), check, tries=9)
+    if bad and isinstance(obj, dict) and not rules(obj):      # đúng luật cứng, chỉ còn lời chê của lượt soát
+        obj["review"], bad = bad, []
     return obj, bad
 
 
@@ -320,21 +437,27 @@ def build_book(book, only=None):
     data.setdefault("name", names.get(str(book), ""))
     save = lambda: (json.dump(data, open(path + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, indent=1), os.replace(path + ".tmp", path))
     if not data.get("cast"):
-        data["cast"] = pick_cast(book, lessons, names)
+        data["cast"] = book_plan.cast_for(book)
         save()
     if not data.get("outfits"):
         data["outfits"] = make_outfits(book, data["cast"])
         save()
     data.setdefault("films", {})
     data.setdefault("failed", {})
-    for l in lessons:
+    plan = book_plan.plan_for(book, data["cast"])
+    for li, l in enumerate(lessons):
         for i, idiom in enumerate(l["idioms"]):
             code = film_code(l["n"], i)
             if only and not code.startswith(f"bai{only}"):
                 continue
             if code in data["films"]:
                 continue
-            f, bad = make_film(book, data["cast"], data["outfits"], idiom["i"], idiom["m"], idiom.get("level", 1), l["title"])
+            if idiom["i"] in book_rules.ADULT:
+                data.setdefault("held", {})[code] = {"reason": "thành ngữ người lớn, chờ thầy quyết thay hay bỏ", "idiom": idiom["i"]}
+                save()
+                continue
+            data.get("held", {}).pop(code, None)                    # cụm đã được thay thì hết bị giữ lại
+            f, bad = make_film(book, data["cast"], data["outfits"], idiom["i"], idiom["m"], idiom.get("level", 1), l["title"], plan[li * 6 + i])
             if bad:
                 data["failed"][code] = bad
                 print("không đạt", code, idiom["i"], bad[:2], flush=True)

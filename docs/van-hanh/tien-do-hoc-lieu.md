@@ -10,6 +10,10 @@ Trang theo dõi việc **sinh học liệu cho nhiều môn/khoá**. Mỗi môn 
 - Thêm môn mới: chỉ cần ghi một khoá `ops:content-progress:<mã mới>` đúng khuôn trên, không sửa trang.
 - Luồng không có bảng từng ô thì đẩy `progress[]` (`{label, done, total, note}`, mỗi mục một công đoạn đếm số), ví dụ Vietnamese Idioms.
 
+## Bảng «Worker đang chạy» (từ 10/12/2026)
+
+Đầu trang hiện bảng cho mọi dự án có trường `workers[]` (`name`, `host`, `job`, `file`, `state` = `busy|idle|on|done|off`, `at`, `last`). English Idioms: 232 lấy 7 dịch vụ systemd (`film/workers232.py`, gửi kèm bảng tiến độ 10 phút một lần), 224 thêm 4 container (`video/tien_do_224.py`). `busy` = nhật ký vừa ghi trong 20 phút. Thêm worker mới thì thêm vào danh sách ở hai tệp đó.
+
 ## Xem theo Book (từ 07/12/2026)
 
 Thầy muốn xem «mỗi sách đang có gì, thiếu gì», nên trang gom dự án thành **Book** ở phía trang (`apps/web/src/lib/contentProgress.ts`, có test), không bắt các luồng đổi script đẩy:
@@ -39,3 +43,19 @@ Khoá Redis `ops:content-progress:english-idioms`. 232 và 224 không gọi nhau
 ## Dự án Vietnamese Idioms Book 1 (từ 07/12/2026)
 
 Khoá Redis `ops:content-progress:vietnamese-idioms`. Luồng Vietnamese tự ghi `/home/codelab/services/vi-idioms/status.json` (`stages[{name, done, total, note}]`, `blockers`, `now`); cron 10 phút trên 224 chạy `vietnamese-idioms/tien_do_224.py` (bản chép ở cùng thư mục đó) đổi sang `progress[]` rồi ghi Redis. Mục «Cả khoá: …» thành ô số liệu, không tính vào Book 1. status.json quá 6 giờ chưa cập nhật thì trang ghi chú luồng có thể đang dừng. Phim Vietnamese là phim ghép ảnh (CPU) từ 4 ảnh cảnh, không có clip AI.
+
+## Trạng thái trên trang quy trình
+
+Trang quy trình (`/admin/thanh-phan-hoc-lieu`, kiểu xem «Quy trình làm khoá») ghi **Đang làm / Đang chờ / Không có máy chạy** trên từng bước. Trang tĩnh hỏi `GET /api/admin/content-progress?id=english-idioms` (chỉ quản trị) mỗi phút; API đọc đúng danh sách worker ở trên từ Redis. Cách suy ra trạng thái từng bước nằm ở hàm `stepNow` trong `apps/web/scripts/content/english-idioms/xem/xem.html`. Thợ ảnh gửi kèm `doing` (chân dung, ảnh cảnh hay clip) và số Book đang vẽ chân dung (`film/workers232.py`).
+
+## Góp ý của người rà soát
+
+Trang quy trình (`/read/english-idioms-xem`) có nút 💬 ở từng ảnh, clip, phim, chân dung, kịch bản. Góp ý lưu vào Postgres của limio.vn,
+mỗi góp ý một dòng `SiteSetting` khoá `content-note:english-idioms:<uuid>` (API `/api/admin/content-notes`, chỉ quản trị). Không xoá; xử lý xong thì
+bấm «Đánh dấu đã xử lý».
+
+Người làm đọc các góp ý chưa xử lý trên server 224:
+
+```bash
+ssh 224 "docker exec feedbackme-postgres-1 psql -U feedbackme -d feedbackme -At -c \"SELECT value FROM \\\"SiteSetting\\\" WHERE key LIKE 'content-note:english-idioms:%' AND value LIKE '%\\\"done\\\":false%'\""
+```

@@ -1,6 +1,6 @@
 /** Hàm thuần: chèn dòng phát âm IPA ngay dưới tên từng thành ngữ trong khối nội dung bài (thầy 08/12/2026). Chạy lại thì thay dòng cũ. */
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/gi, "'").replace(/&amp;/g, "&");
 const key = (s: string) => unescape(s).replace(/[’‘]/g, "'").trim().toLowerCase();
 const OLD = /<p data-ipa="1"[^>]*>[\s\S]*?<\/p>/g;
 

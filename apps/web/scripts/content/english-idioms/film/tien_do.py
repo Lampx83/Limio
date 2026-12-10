@@ -147,7 +147,10 @@ def collect():
     for name, _ in SERVICES:
         try: active[name] = subprocess.run(["systemctl", "--user", "is-active", name], capture_output=True, text=True, timeout=30).stdout.strip() == "active"
         except (OSError, subprocess.SubprocessError): active[name] = False
-    return build_project(read(os.path.join(OUT, "soat.json")), cached_md5, read(os.path.join(OUT, "..", "build.json")), fingerprint, active)
+    import workers232
+    project = build_project(read(os.path.join(OUT, "soat.json")), cached_md5, read(os.path.join(OUT, "..", "build.json")), fingerprint, active)
+    project["workers"] = workers232.collect()          # bảng «Worker đang chạy» trên trang quản trị (thầy 10/12/2026)
+    return project
 
 
 def digest(project):

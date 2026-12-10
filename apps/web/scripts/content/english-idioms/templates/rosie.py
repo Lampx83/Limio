@@ -91,7 +91,7 @@ def render(job):
 
 
 def main(argv, make_tones):
-    a = argparse.ArgumentParser(); a.add_argument("folder"); a.add_argument("out"); a.add_argument("--only"); a.add_argument("--stills"); a.add_argument("--full", action="store_true", help="video tràn khung 16:9, chữ ngay trên hình (cho sách lật và bài học)")
+    a = argparse.ArgumentParser(); a.add_argument("folder"); a.add_argument("out"); a.add_argument("--only"); a.add_argument("--stills"); a.add_argument("--sub", choices=("strip", "outline", "box"), default="strip", help="kiểu phụ đề khi --full: strip = dải tối ở đáy, outline = chữ viền đen, box = hộp mờ"); a.add_argument("--full", action="store_true", help="video tràn khung 16:9, chữ ngay trên hình (cho sách lật và bài học)")
     o = a.parse_args(argv); os.makedirs(o.out, exist_ok=True)
     films = json.load(open(os.path.join(HERE, o.folder, "phim.json")))["films"]
     if o.only: films = [f for f in films if f["key"] in o.only.split(",")]
@@ -102,7 +102,7 @@ def main(argv, make_tones):
         rel = os.path.join(o.folder, film["key"]); folder = os.path.join(HERE, rel)
         speech = {int(k): tuple(v) for k, v in film.get("speech", {}).items()}
         print("==", film["key"], film["skin"], flush=True)
-        F = phim.prepare(folder, short=True, speech=speech, extra={"D": film["D"], "LINES": film["LINES"], "SKIN": film["skin"], "FULL": o.full})
+        F = phim.prepare(folder, short=True, speech=speech, crop=not o.full, extra={"D": film["D"], "LINES": film["LINES"], "SKIN": film["skin"], "FULL": o.full, "FULLSTYLE": o.sub})
         audio = None if stills else phim.soundtrack(o.out, F, tick, ting, folder, film["key"])
         if not stills:
             captions(os.path.join(o.out, f"rosie-{film['key']}.vtt"), film, F)

@@ -1,6 +1,6 @@
 /**
  * Gắn tiếng đọc cho thẻ flashcard còn thiếu trong các bài của đề cương 6 cụm, lấy từ audio đã gắn trong bài. Chạy lặp được.
- *   tsx fill-card-audio.ts [--dry-run]        (đọc prod/state.json cạnh tệp này)
+ *   tsx fill-card-audio.ts [--state <tệp>] [--dry-run]        (không có --state thì đọc prod/state.json cạnh tệp này)
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,7 +13,8 @@ type Card = { term: string; audioUrl?: string };
 
 async function main() {
   const dry = process.argv.includes("--dry-run");
-  const state: State = JSON.parse(readFileSync(join(__dirname, "prod", "state.json"), "utf8"));
+  const at = process.argv.indexOf("--state");
+  const state: State = JSON.parse(readFileSync(at >= 0 ? process.argv[at + 1]! : join(__dirname, "prod", "state.json"), "utf8"));
   const owner = await prisma.courseInstructor.findFirst({ where: { course: { slug: "english-idioms" }, role: "owner" }, select: { userId: true } });
   if (!owner) throw new Error("khoá english-idioms chưa có chủ");
   const lessons = await prisma.lesson.findMany({
