@@ -43,3 +43,7 @@ Khoá Redis `ops:content-progress:english-idioms`. 232 và 224 không gọi nhau
 ## Dự án Vietnamese Idioms Book 1 (từ 07/12/2026)
 
 Khoá Redis `ops:content-progress:vietnamese-idioms`. Luồng Vietnamese tự ghi `/home/codelab/services/vi-idioms/status.json` (`stages[{name, done, total, note}]`, `blockers`, `now`); cron 10 phút trên 224 chạy `vietnamese-idioms/tien_do_224.py` (bản chép ở cùng thư mục đó) đổi sang `progress[]` rồi ghi Redis. Mục «Cả khoá: …» thành ô số liệu, không tính vào Book 1. status.json quá 6 giờ chưa cập nhật thì trang ghi chú luồng có thể đang dừng. Phim Vietnamese là phim ghép ảnh (CPU) từ 4 ảnh cảnh, không có clip AI.
+
+## Trạng thái trên trang quy trình
+
+Trang quy trình (`/admin/thanh-phan-hoc-lieu`, kiểu xem «Quy trình làm khoá») ghi **Đang làm / Đang chờ / Không có máy chạy** trên từng bước. Trang tĩnh hỏi `GET /api/admin/content-progress?id=english-idioms` (chỉ quản trị) mỗi phút; API đọc đúng danh sách worker ở trên từ Redis. Cách suy ra trạng thái từng bước nằm ở hàm `stepNow` trong `apps/web/scripts/content/english-idioms/xem/xem.html`. Thợ ảnh gửi kèm `doing` (chân dung, ảnh cảnh hay clip) và số Book đang vẽ chân dung (`film/workers232.py`).

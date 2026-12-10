@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.expanduser(os.environ.get("IDIOM_ROOT", "~/idiom-film"))
@@ -331,6 +332,40 @@ def live_faces():
     return {os.path.basename(p)[4:].rsplit("-", 1)[0] for o in OUTS for p in glob.glob(os.path.join(o, "clips", "fam-*.mp4"))}
 
 
+# Mô hình đang dùng: (tên, bản cụ thể, làm việc gì, tệp trên máy 232). Ngày lấy từ tệp thật trên máy, không gõ tay (thầy 10/12/2026).
+_M = "/data/data/models"
+MODELS = [
+    ("Qwen 3.5 35B", "Qwen3.5-35B-A3B, nén GPTQ Int4", "Viết kịch bản, bài học, mẹo nhớ; soát ảnh", f"{_M}/Qwen3.5-35B-A3B-GPTQ-Int4"),
+    ("Qwen-Image-2512", "qwen_image_2512_fp8_e4m3fn", "Vẽ chân dung nhân vật và tranh mực", f"{_M}/genai/models/image/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors"),
+    ("Qwen-Image-Edit-2511", "qwen_image_edit_2511_fp8mixed", "Vẽ ảnh 4 cảnh theo chân dung, giữ mặt và trang phục", f"{_M}/genai/models/image/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors"),
+    ("LTX-2.5 22B", "ltx-2.5-22b-distilled, nén int8", "Làm clip phim có lời thoại và chân dung cử động", f"{_M}/genai/models/video/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"),
+    ("CosyVoice2", "CosyVoice2-0.5B", "Đổi giọng trong clip về một giọng cố định cho mỗi nhân vật", f"{_M}/cosyvoice/pretrained_models/CosyVoice2-0.5B"),
+    ("Whisper", "faster-whisper large-v3", "Nghe lại lời thoại, canh phụ đề", "~/vidgen-render/voiceclone/hf/whisper/models--Systran--faster-whisper-large-v3"),
+    ("ACE-Step", "ACE-Step 1.5 (acestep-v15-turbo)", "Làm nhạc bài hát", "~/vidgen-render/music/ACE-Step-1.5/checkpoints/acestep-v15-turbo"),
+    ("Kokoro", "Kokoro v1.0, giọng af_heart", "Đọc thành ngữ và câu ví dụ", f"{_M}/tts-router/hf/kokoro/kokoro-v1_0.pth"),
+]
+
+
+def model_list():
+    out = []
+    for name, detail, use, path in MODELS:
+        p = os.path.expanduser(path)
+        day = time.strftime("%d/%m/%Y", time.localtime(os.path.getmtime(p))) if os.path.exists(p) else None
+        out.append(dict(name=name, detail=detail, use=use, day=day))
+    return out
+
+
+def live_clips():
+    """Bản nhẹ clip chân dung cử động của từng nhân vật, để xem ngay trên trang."""
+    out = []
+    for who in sorted(live_faces()):
+        src = (who == "rosie" and find("clips/fam-rosie-c3.mp4")) or find(f"clips/fam-{who}-c2.mp4")
+        v = media("video", src, f"live-{who}.mp4") if src else None
+        if v:
+            out.append(dict(id=who, v=v))
+    return out
+
+
 def flow_progress(T, books_onweb, n_books, idioms_onweb):
     """Mức đã làm của từng bước quy trình (xem.html, kiểu xem «Quy trình»). Mỗi mục: khoá, đã có, tổng, đơn vị, ghi chú.
     Số đếm theo thành phần mà trang này đã đo; bước nào trang chưa đo riêng thì không có số (done = None), không đoán."""
@@ -521,10 +556,15 @@ def main():
         data = dict(book=b, name=names.get(str(b), ""), onweb=bool(w), comps=bc, lessons=lessons_out)
         tally_comps(data, T)
         json.dump(data, open(os.path.join(OUT, "d", f"b{b:02d}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        index["books"].append(dict(book=b, name=names.get(str(b), ""), onweb=bool(w), lessons=len(lessons_out), idioms=n_idioms))
+        own = {}
+        tally_comps(data, own)      # số có / tổng của riêng Book này, để bảng xem nhanh tô màu từng Book
+        index["books"].append(dict(book=b, name=names.get(str(b), ""), onweb=bool(w), lessons=len(lessons_out), idioms=n_idioms,
+                                   t={k: v[:2] for k, v in own.items()}))
         print(f"Book {b}: {n_idioms} thành ngữ", flush=True)
 
     if not only:
+        index["models"] = model_list()
+        index["live"] = live_clips()
         index["flow"] = flow_progress(T, sum(1 for x in index["books"] if x["onweb"]), len(index["books"]), sum(x["idioms"] for x in index["books"] if x["onweb"]))
         json.dump(index, open(os.path.join(OUT, "d", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     page = os.path.join(HERE, "xem.html")

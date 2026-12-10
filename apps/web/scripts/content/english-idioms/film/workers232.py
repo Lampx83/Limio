@@ -39,6 +39,23 @@ def last_line(text):
     return line if len(line) <= 80 else line[:79] + "…"
 
 
+def doing_of(text):
+    """Thợ ảnh đang làm loại gì, đọc từ vài lệnh gửi/xong gần nhất: portraits = chân dung, frames = ảnh cảnh, clips.
+    Trả (danh sách loại, số Book của chân dung gần nhất hoặc None)."""
+    lines = [x for x in text.splitlines() if x.startswith(("gửi", "xong "))][-8:]
+    kinds, book = set(), None
+    for line in lines:
+        face = re.search(r"\bnv_[a-z]+(?:_b(\d+))?\b", line)
+        if face:
+            kinds.add("portraits")
+            book = int(face.group(1)) if face.group(1) else book
+        elif re.search(r"\bbai\d+[a-z]-(?:den|F|T|P)\b", line):
+            kinds.add("frames")
+        elif re.search(r"\bbai\d+[a-z]-c\d\b", line):
+            kinds.add("clips")
+    return sorted(kinds), book
+
+
 def tail(path):
     with open(path, "rb") as f:
         f.seek(0, os.SEEK_END)
@@ -63,7 +80,13 @@ def collect(now=None, active=is_active, home=None):
         row = {"name": name, "host": "232", "job": job, "file": file, "state": state_of(active(name), written, now, works)}
         if written is not None:
             row["at"] = datetime.datetime.fromtimestamp(written, datetime.timezone.utc).isoformat(timespec="seconds")
-            row["last"] = last_line(tail(path))
+            text = tail(path)
+            row["last"] = last_line(text)
+            if file == "film/worker.py":
+                kinds, book = doing_of(text)
+                row["doing"] = kinds
+                if book:
+                    row["book"] = book
             if row["state"] == "off" and row["last"].startswith(("HẾT", "XONG")):
                 row["state"] = "done"                     # chạy hết việc rồi tự thoát, không phải bị tắt
         rows.append(row)
