@@ -314,7 +314,7 @@ const ORD={
   bookPre:['cover','portraits','start','flipbook'],
   lessonPre:['lvideo','goals','guess'],
   idiom:['name','ipa','film','picture','ar','audio','meaning','register','examples','tip','og-art','origin'],
-  lessonPost:['qr','try','quiz','summary'],
+  lessonPost:['qr','try','quiz','summary','lsong'],
   idiomPost:['more','vocab','myquiz'],
   bookPost:['song']
 };
@@ -409,7 +409,7 @@ const PEEK={
   assemble:{t:'Phim đã ráp (trang này chỉ thấy phim đã lên bài)',keys:['film'],body:pkFilm},
   publish:{t:'Phim trên bài web',keys:['film'],body:pkFilm},
   web:{t:'Bài web đã soạn',keys:['meaning'],body:B=>(B.onweb?'':`<p>${none('Book này chưa lên web.')}</p>`)+each(B,(I,a)=>{const m=cp(I,'meaning').v,x=cp(I,'examples').v;return `<div class="pk">${a}<br>${m?esc(m):none('chưa có nghĩa')}${x&&x[0]?`<br><span class="shared">${esc(x[0])}</span>`:''}</div>`})},
-  song:{t:'Bài hát',keys:['song'],body:B=>{const v=bcp(B,'song').v;return v?`<p><b>${esc(v)}</b></p>${B.book===1?'<video class="one" controls preload="none" playsinline src="/brand/idioms/song-book1.mp4"></video>':''}`:`<p>${none('Book này chưa có bài hát')}</p>`}},
+  song:{t:'Bài hát',keys:['song','lsong'],body:B=>{const v=bcp(B,'song').v;return `<h6>Bài hát của cả Book</h6>${v?`<p><b>${esc(v)}</b></p>${B.book===1?'<video class="one" controls preload="none" playsinline src="/brand/idioms/song-book1.mp4"></video>':''}`:`<p>${none('Book này chưa có bài hát chung')}</p>`}`+B.lessons.map(l=>{const c=(l.comps||[]).find(x=>x.k==='lsong')||{};return `<h6>${esc(l.title)}</h6><div class="pk">${c.v?`<video class="one" controls preload="none" playsinline src="${esc(c.v)}"></video>`:none('chưa có bài hát')}</div>`}).join('')}},
   pictures:{t:'Tranh mực và tiếng đọc',keys:['picture'],body:B=>B.lessons.map(l=>`<h6>${esc(l.title)}</h6><div class="pg">${l.idioms.map(I=>{const p=cp(I,'picture').v,s=cp(I,'audio').v;return `<figure class="pk">${p?`<a href="${esc(p)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p)}" alt=""></a>`:none('chưa có tranh')}<figcaption>${nb(I,'picture','Tranh mực',p)} ${goA(B,l,I)}</figcaption>${s?`<audio controls preload="none" src="${esc(s)}"></audio>`:''}</figure>`}).join('')}</div>`).join('')},
   ipa:{t:'Phiên âm và mẹo nhớ',keys:['ipa'],body:B=>each(B,(I,a)=>{const p=cp(I,'ipa').v,t=cp(I,'tip').v;return `<div class="pk">${a} ${p?esc(p):none('chưa có phiên âm trên web')}<br>${t?`<span class="shared">${esc(t)}</span>`:none('chưa có mẹo nhớ')}</div>`})},
   ar:{t:'AR (quét tranh)',keys:['ar'],body:B=>each(B,(I,a)=>{const c=cp(I,'ar');return `<div class="pk">${a} ${c.st==='ok'?'<span class="st st-ok">✓</span> có AR':none(c.note||'chưa có AR')}</div>`})},
@@ -527,7 +527,7 @@ function stepNow(k,W,F){
   if(k==='song'){
     const s=w('idiom-song');
     if(s.state==='off')return off('idiom-song');
-    return [s.state==='busy'?'run':'auto',s.state==='busy'?'Đang dựng':'Tự chạy','Book 1: clip phim nền được thay thì bài hát tự dựng lại. Soạn bài hát mới cho Book 2–35 chưa tự làm được vì chưa có clip phim'];
+    return [s.state==='busy'?'run':'auto',s.state==='busy'?'Đang dựng':'Tự chạy','Book 1: clip phim nền được thay thì bài hát của Lesson tự dựng lại. Bài hát cho Book 2–35 chưa tự làm được vì chưa có clip phim'];
   }
   if(k==='cards'){
     if(w('idiom-the').state==='off')return off('idiom-the');
@@ -687,7 +687,9 @@ ${step(2,'Soạn bài','web','Cần: danh sách thành ngữ (bước 1).',[
  ['Việc','Qwen viết nghĩa, ví dụ, mô tả bài, tổng kết, đề nói; ghép thành bài học và bài kiểm tra rồi nhập vào khoá. Sách lật dùng lại chữ này.'],
  ['Tệp','<code>syllabus/newtext.py</code>, <code>syllabus/compose.py</code>, <code>syllabus/apply-syllabus.ts</code>']
 ])}
-${step(2,'Bài hát','song','Cần: thành ngữ của Book; video nền lấy từ clip ở nhánh A.',[
+${step(2,'Bài hát','song','Tổng 210 bài: mỗi Lesson một bài (175) và mỗi Book một bài riêng (35). Cần: thành ngữ và clip ở nhánh A.',[
+ ['Bài của Lesson','Hình ghép từ clip phim của bài (đoạn không có người nói).'],
+ ['Bài của Book','Dàn nhân vật cầm míc hát trên sân khấu, diễn lại những cảnh đáng nhớ trong phim. Đang làm thử để duyệt.'],
  ['Việc','Nhạc làm bằng ACE-Step, Whisper gióng lời từng chữ cho karaoke và điền từ.'],
  ['Tự chạy','Clip phim làm nền được thay thì máy dựng lại bài hát của Book 1, giữ nguyên nhạc và lời. Soạn lời và nhạc mới cho Book khác vẫn làm bằng tay.'],
  ['Tệp','<code>song/</code>, <code>song/auto_song.py</code>, <code>book/studio_assets.py</code>']

@@ -3705,6 +3705,329 @@
    "gapAnswers": [
     "world"
    ]
+  },
+  "tm-141": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I was ready to go home, but after a snack I got a second wind.",
+    "The hikers got a second wind when they finally saw the top of the hill."
+   ],
+   "tipKind": "tip",
+   "tip": "Runners talk about this all the time. They feel they cannot take another step, and then their breathing gets easier and they speed up again.",
+   "situation": "Near the end of a long dance practice, Lina is exhausted. Suddenly her favourite song comes on and she feels she could dance for another hour.",
+   "sentence": "I got a second wind and fell asleep on the sofa right away.",
+   "isCorrect": false,
+   "why": "The idiom means new energy, not falling asleep.",
+   "gap": "get a second ____",
+   "gapAnswers": [
+    "wind"
+   ]
+  },
+  "tm-142": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "When the man started shouting at the waiter, the manager showed him the door.",
+    "If you are rude to the other guests, we will have to show you the door."
+   ],
+   "tipKind": "trap",
+   "tip": "It does not mean helping someone find the exit. The person is being told to go, often because of bad behaviour.",
+   "situation": "A visitor at a party keeps insulting everyone. The host calmly tells him that it is time for him to go home now.",
+   "sentence": "Our new neighbours were so lovely that we showed them the door and asked them to stay for lunch.",
+   "isCorrect": false,
+   "why": "The idiom means telling people to leave, not inviting them to stay.",
+   "gap": "show someone the ____",
+   "gapAnswers": [
+    "door"
+   ]
+  },
+  "tm-143": {
+   "register": "informal · spoken phrase",
+   "examples": [
+    "Rise and shine! Breakfast is ready and the sun is already up.",
+    "Dad knocked on my door at seven and called, \"Rise and shine!\""
+   ],
+   "tipKind": "tip",
+   "tip": "Think of the sun, which comes up and then shines. You say it in a happy voice to someone who is still in bed.",
+   "situation": "It is the morning of the school trip and Max is still under his blanket. His mother opens the curtains and cheerfully tells him to get up.",
+   "sentence": "Rise and shine, sleepyhead, or you will miss your breakfast.",
+   "isCorrect": true,
+   "why": "It is a cheerful way to wake someone up in the morning.",
+   "gap": "rise and ____",
+   "gapAnswers": [
+    "shine"
+   ]
+  },
+  "tm-144": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "We were two goals down, so everyone had to dig deep in the second half.",
+    "She was very tired, but she dug deep and finished her project on time."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine your strength is stored far down inside you. When the easy part is used up, you have to go down and get the rest.",
+   "situation": "A cyclist's legs are aching and the last hill is the steepest. He tells himself not to stop and pushes with everything he has left.",
+   "sentence": "My legs were shaking, but I dug deep and ran the last lap.",
+   "isCorrect": true,
+   "why": "The runner used every bit of strength left to finish.",
+   "gap": "dig ____",
+   "gapAnswers": [
+    "deep"
+   ]
+  },
+  "tm-145": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "Don't jump to conclusions; maybe she missed your message because her phone was off.",
+    "I jumped to conclusions and thought Tom had eaten my sandwich, but it was in my bag."
+   ],
+   "tipKind": "trap",
+   "tip": "Picture someone who leaps straight to the end of a story without reading the middle. The answer they land on is often wrong.",
+   "situation": "Nina sees crumbs near her brother and immediately says he ate the whole cake. She has not asked him or looked in the fridge, where the cake is.",
+   "sentence": "Let's check all the facts carefully so that we don't jump to conclusions.",
+   "isCorrect": true,
+   "why": "Checking the facts first is the way to avoid deciding too quickly.",
+   "gap": "jump to ____",
+   "gapAnswers": [
+    "conclusions"
+   ]
+  },
+  "tm-146": {
+   "register": "informal · spoken phrase",
+   "examples": [
+    "You've been staring out of the window for ten minutes. A penny for your thoughts?",
+    "\"A penny for your thoughts,\" said Grandma when she saw my serious face."
+   ],
+   "tipKind": "trap",
+   "tip": "Nobody really pays any money. It is just a gentle way to say, \"You look far away. What is on your mind?\"",
+   "situation": "Ana has been very quiet all evening, looking at the rain. Her friend sits down beside her and kindly asks what is on her mind.",
+   "sentence": "The shop sells this notebook for a penny for your thoughts, so it is very cheap.",
+   "isCorrect": false,
+   "why": "The idiom is a question about what someone is thinking, not a price.",
+   "gap": "a penny for your ____",
+   "gapAnswers": [
+    "thoughts"
+   ]
+  },
+  "tm-147": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I only wanted one plant, but I got carried away and bought nine.",
+    "Don't get carried away; we have only won the first game."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine your excitement is a strong river that picks you up and takes you much farther than you planned to go.",
+   "situation": "Priya planned to bake a dozen cookies for the fair. She was having so much fun that she ended up with nearly two hundred.",
+   "sentence": "I got carried away telling stories and talked for a whole hour.",
+   "isCorrect": true,
+   "why": "The excitement made the speaker go on much longer than planned.",
+   "gap": "get carried ____",
+   "gapAnswers": [
+    "away"
+   ]
+  },
+  "tm-148": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I have a sweet tooth, so I always look at the dessert menu first.",
+    "My uncle has a sweet tooth and keeps chocolate in every drawer."
+   ],
+   "tipKind": "trap",
+   "tip": "It is not about a tooth that hurts. It describes a person who is always happy to see cake, candy or ice cream.",
+   "situation": "Whenever there is cake, chocolate or ice cream in the office, Marco is the first to arrive and the last to leave.",
+   "sentence": "I have a sweet tooth, so I never eat cake or candy.",
+   "isCorrect": false,
+   "why": "A person with a sweet tooth loves sweet food.",
+   "gap": "have a sweet ____",
+   "gapAnswers": [
+    "tooth"
+   ]
+  },
+  "tm-149": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "My little sister can wrap Grandpa around her little finger with one smile.",
+    "He thinks he can wrap the teacher around his little finger, but she knows all his tricks."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a thin ribbon that you can wind any way you like. The other person gives in just as easily.",
+   "situation": "Whatever Sofia asks for, her father says yes. One sweet smile from her and he forgets all the rules he made.",
+   "sentence": "She has him wrapped around her little finger, so he never does anything she asks.",
+   "isCorrect": false,
+   "why": "It means he does whatever she asks.",
+   "gap": "wrap someone around one's little ____",
+   "gapAnswers": [
+    "finger"
+   ]
+  },
+  "tm-150": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "After losing three matches in a row, the coach's job is hanging by a thread.",
+    "Our picnic plan hung by a thread as dark clouds filled the sky."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a button held on by one thin thread. One small pull and it is gone.",
+   "situation": "The team must win today or they are out of the competition. It is the last minute and the score is still against them.",
+   "sentence": "With no money and only one day left, our school trip is hanging by a thread.",
+   "isCorrect": true,
+   "why": "The trip could easily be cancelled at any moment.",
+   "gap": "hang by a ____",
+   "gapAnswers": [
+    "thread"
+   ]
+  },
+  "tm-151": {
+   "register": "informal · adverb phrase",
+   "examples": [
+    "I liked our new neighbour from the word go.",
+    "The match was exciting from the word go, with a goal in the first minute."
+   ],
+   "tipKind": "tip",
+   "tip": "\"Go\" is what you hear when a race starts. So this means right from that very moment.",
+   "situation": "On her first day, Maya and her new teammate started laughing together immediately, and they have been good friends ever since that first minute.",
+   "sentence": "The new game was a success from the word go.",
+   "isCorrect": true,
+   "why": "It was successful right from the very beginning.",
+   "gap": "from the word ____",
+   "gapAnswers": [
+    "go"
+   ]
+  },
+  "tm-152": {
+   "register": "informal · saying",
+   "examples": [
+    "We got lost twice, but we still arrived for the show, so all's well that ends well.",
+    "The cake fell over, yet everyone loved it. All's well that ends well!"
+   ],
+   "tipKind": "tip",
+   "tip": "Say it when a story had some trouble in the middle but a happy last page.",
+   "situation": "The family's flight was late and a bag went missing, but they all reached the wedding with their bag in time. Dad smiles and relaxes.",
+   "sentence": "The game started nicely but finished in a big argument, so all's well that ends well.",
+   "isCorrect": false,
+   "why": "The saying needs a happy ending, and this story ended badly.",
+   "gap": "all's well that ____ well",
+   "gapAnswers": [
+    "ends"
+   ]
+  },
+  "tm-153": {
+   "register": "informal · adverb phrase",
+   "examples": [
+    "We'll leave bright and early to avoid the traffic.",
+    "She arrived bright and early on her first day at work."
+   ],
+   "tipKind": "tip",
+   "tip": "The two words go together like the morning itself: the light is fresh and the day has hardly started.",
+   "situation": "The market opens at six, and Hugo is already waiting at the gate with his basket, wide awake and smiling.",
+   "sentence": "Mum was up bright and early to make us a picnic.",
+   "isCorrect": true,
+   "why": "She got up very early in the morning, full of energy.",
+   "gap": "bright and ____",
+   "gapAnswers": [
+    "early"
+   ]
+  },
+  "tm-154": {
+   "register": "neutral · adjective phrase",
+   "examples": [
+    "My grandmother's soup is second to none.",
+    "The service at this small hotel is second to none."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not let the word \"second\" fool you. If you come second to nobody, nobody is above you, so you are first.",
+   "situation": "Everyone in town agrees that no baker makes bread as good as Mr. Lee's. His is simply the best there is.",
+   "sentence": "Their food is second to none, so we will never eat there again.",
+   "isCorrect": false,
+   "why": "Second to none is high praise, so it is no reason to stay away.",
+   "gap": "second to ____",
+   "gapAnswers": [
+    "none"
+   ]
+  },
+  "tm-155": {
+   "register": "neutral · noun phrase",
+   "examples": [
+    "One kind post had a snowball effect, and soon hundreds of people were offering to help.",
+    "Missing one lesson can have a snowball effect if you never catch up."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a small ball of snow rolling down a hill. It picks up more snow as it goes and soon it is huge.",
+   "situation": "One student starts picking up litter at lunch. Two friends join her, then ten more, and by Friday the whole school is cleaning together.",
+   "sentence": "One friendly smile can start a snowball effect that cheers up a whole class.",
+   "isCorrect": true,
+   "why": "Something small keeps spreading and growing bigger.",
+   "gap": "snowball ____",
+   "gapAnswers": [
+    "effect"
+   ]
+  },
+  "tm-156": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "My computer went haywire and opened fifty windows at once.",
+    "Our plans went haywire when the bus broke down."
+   ],
+   "tipKind": "tip",
+   "tip": "Haywire was thin wire for tying hay, and it easily got into a messy tangle. When something goes haywire, everything gets tangled up.",
+   "situation": "The new robot vacuum suddenly spins in circles, bumps into every chair and throws dust all over the room.",
+   "sentence": "The printer went haywire and printed the same page a hundred times.",
+   "isCorrect": true,
+   "why": "The machine stopped working properly and behaved wildly.",
+   "gap": "go ____",
+   "gapAnswers": [
+    "haywire"
+   ]
+  },
+  "tm-157": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "After our argument, we decided to wipe the slate clean and be friends again.",
+    "A new school year is a chance to wipe the slate clean."
+   ],
+   "tipKind": "tip",
+   "tip": "Long ago people wrote on small boards called slates. One wipe and the old marks were gone.",
+   "situation": "Two brothers have been angry about old quarrels for months. They agree to forget all of it and begin again from today.",
+   "sentence": "She wiped the slate clean by reminding him of every mistake he had ever made.",
+   "isCorrect": false,
+   "why": "Wiping the slate clean means leaving old mistakes behind, not bringing them up.",
+   "gap": "wipe the slate ____",
+   "gapAnswers": [
+    "clean"
+   ]
+  },
+  "tm-158": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "After the exam we played football to let off steam.",
+    "He goes for a long run when he needs to let off steam."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of a boiling kettle. The steam has to come out somewhere, and once it does, things calm down.",
+   "situation": "After a stressful week at work, Carla puts on loud music and dances wildly around her kitchen until she feels calm again.",
+   "sentence": "He went for a swim to let off steam after a hard day.",
+   "isCorrect": true,
+   "why": "The exercise helps him get rid of his stress.",
+   "gap": "let off ____",
+   "gapAnswers": [
+    "steam"
+   ]
+  },
+  "tm-159": {
+   "register": "neutral · set phrase",
+   "examples": [
+    "The singer is leaving in two minutes, so it's now or never if you want a photo.",
+    "I took a deep breath and thought, \"It's now or never,\" and raised my hand."
+   ],
+   "tipKind": "tip",
+   "tip": "Use it just before a brave step. If you wait even a little longer, the chance will be gone.",
+   "situation": "Sam has wanted to ask to join the band all year. Today is the final day for new members and the door closes in one minute.",
+   "sentence": "We can do it any day we like, so it's now or never.",
+   "isCorrect": false,
+   "why": "If any day will do, there is no single last chance.",
+   "gap": "now or ____",
+   "gapAnswers": [
+    "never"
+   ]
   }
  },
  "lessons": {
