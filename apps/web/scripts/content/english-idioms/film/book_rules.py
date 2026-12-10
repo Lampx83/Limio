@@ -56,8 +56,9 @@ def line_problems(lines, speakers, idiom):
             bad.append(f"line {i + 1}: never write A, B, C or braces in a spoken line; use a real name or a pronoun")
         if who and re.search(rf"\b{re.escape(who)}\b", low):
             bad.append(f"line {i + 1}: the speaker must not say their own name; speak as I")
-        if unsafe(low):
-            bad.append(f"line {i + 1}: not suitable for children ({', '.join(unsafe(low))})")
+        hits = [h for h in unsafe(low) if h not in idiom.lower()]       # chữ của chính thành ngữ (bite the bullet) thì được nói
+        if hits:
+            bad.append(f"line {i + 1}: not suitable for children ({', '.join(hits)})")
     if len({" ".join(_words(x)) for x in lines}) < len(lines):
         bad.append("two scenes say the same sentence; the four lines must all be different")
     content = [w for w in _words(idiom) if w not in STOP and len(w) >= 3]
