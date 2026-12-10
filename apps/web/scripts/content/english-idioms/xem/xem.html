@@ -94,7 +94,7 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 .step.root,.step.last{border:2px solid #1d4ed8}
 .subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.5rem 0 0;padding:0;list-style:none}.subs li{background:#f1f5ff;border-radius:.5rem;padding:.45rem .6rem;font-size:.86rem}.subs b{display:block}
 .then{text-align:center;color:#1d4ed8;font-weight:700;margin:.7rem 0}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}.col>h2{margin:0 0 .5rem;font-size:1.05rem;border-bottom:3px solid #1d4ed8;padding-bottom:.25rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}.col>h2{margin:0 0 .5rem;font-size:1.05rem;border-bottom:3px solid #1d4ed8;padding-bottom:.25rem}
 .col .step{margin-top:1.6rem}.col .step:first-of-type{margin-top:0}
 .col .step+.step:before{content:"↓ xong mới làm tiếp";position:absolute;left:1rem;top:-1.3rem;font-size:.75rem;color:#1d4ed8;font-weight:600}
 .col .step+.step.same:before{content:"‖ làm cùng lúc với ô trên";color:#047857}
@@ -297,14 +297,13 @@ function flowView(){
   const node=(t,sub)=>`<span class="n">${t}<small>${sub}</small></span>`, ar='<span class="ar">→</span>', plus='<span class="plus">+</span>';
   return markModels(`<div class="flow">
 <h2>Quy trình làm một khoá English Idioms</h2>
-<p class="lead">Bước 1 làm trước tiên. Xong bước 1 thì ba nhánh chạy cùng lúc; trong mỗi nhánh phải theo đúng số thứ tự. Mã nằm ở <code>apps/web/scripts/content/english-idioms/</code>.</p>
+<p class="lead">Bước 1 làm trước tiên. Xong bước 1 thì hai nhánh chạy cùng lúc; trong mỗi nhánh phải theo đúng số thứ tự. Mã nằm ở <code>apps/web/scripts/content/english-idioms/</code>.</p>
 <p class="lead">Mô hình AI được tô vàng: Qwen 3.5 35B (viết chữ, soát ảnh) · Qwen-Image-2512 (vẽ ảnh) · Qwen-Image-Edit-2511 (vẽ theo ảnh mẫu, giữ mặt nhân vật) · LTX-2.5 22B (làm clip phim và chân dung cử động) · CosyVoice2 (giữ giọng nhân vật) · Whisper (nghe lại lời thoại) · ACE-Step (làm nhạc).</p>
 <div class="dia">
 <span class="n big">1 · Sinh thành ngữ<small>${pc("idioms")}</small></span>${ar}
 <div class="lanes">
 <div class="lane"><div class="lname">A · Phim</div><div class="nodes">${node('2 · Kịch bản',pc("script"))}${ar}${node('3 · Chân dung',pc("portraits"))}${ar}${node('4 · Ảnh 4 cảnh',pc("frames"))}${ar}${node('5 · Clip',pc("clips"))}${ar}${node('6 · Ráp phim',pc("assemble"))}${ar}${node('7 · Lên bài web',pc("publish"))}</div></div>
-<div class="lane"><div class="lname">B · Bài web</div><div class="nodes">${node('2 · Soạn bài',pc("web"))}${ar}${node('3 · Ảnh minh hoạ, âm thanh',pc("audio"))}${plus}${node('3 · Phiên âm, mẹo',pc("ipa"))}</div></div>
-<div class="lane"><div class="lname">C · Sách, AR</div><div class="nodes">${node('2 · Tranh mực',pc("pictures"))}${ar}${node('3 · AR',pc("ar"))}${plus}${node('2 · Bài hát',pc("song"))}${plus}${node('4 · Chân dung cử động',pc("live"))}</div></div>
+<div class="lane"><div class="lname">B · Bài, sách</div><div class="nodes">${node('2 · Soạn bài',pc("web"))}${plus}${node('2 · Bài hát',pc("song"))}${ar}${node('3 · Tranh mực, tiếng đọc',pc("pictures"))}${plus}${node('3 · Phiên âm, mẹo',pc("ipa"))}${ar}${node('4 · AR',pc("ar"))}${plus}${node('4 · Chân dung cử động',pc("live"))}</div></div>
 </div>${ar}
 <span class="n big">8 · Sách lật<small>${pc("flipbook")}</small></span>
 </div>
@@ -317,7 +316,7 @@ ${step(1,'Sinh thành ngữ','idioms','Làm đầu tiên, cho cả khoá. Mọi 
 <li><b>1c. Gắn tình huống và độ khó</b>Qwen gắn cho từng cụm. <code>syllabus/label.py</code></li>
 <li><b>1d. Xếp bài và đặt tên</b>6 thành ngữ một bài, dễ trước khó sau; Qwen đặt tên bài. <code>syllabus/pack.py</code>, <code>syllabus/title.py</code></li></ol>`]
 ],'root')}
-<div class="then">↓ xong bước 1, ba nhánh dưới đây chạy cùng lúc</div>
+<div class="then">↓ xong bước 1, hai nhánh dưới đây chạy cùng lúc</div>
 
 <div class="cols">
 <div class="col"><h2>A · Phim</h2>
@@ -354,35 +353,29 @@ ${step(7,'Đưa phim vào bài web','publish','Cần: phim đã ráp.',[
 ])}
 </div>
 
-<div class="col"><h2>B · Bài web</h2>
-${step(2,'Soạn bài web','web','Cần: danh sách thành ngữ (bước 1).',[
- ['Việc','Qwen viết nghĩa, ví dụ, mô tả bài, tổng kết, đề nói; ghép thành bài học và bài kiểm tra rồi nhập vào khoá.'],
+<div class="col"><h2>B · Bài học và sách (web, sách lật, AR)</h2>
+${step(2,'Soạn bài','web','Cần: danh sách thành ngữ (bước 1).',[
+ ['Việc','Qwen viết nghĩa, ví dụ, mô tả bài, tổng kết, đề nói; ghép thành bài học và bài kiểm tra rồi nhập vào khoá. Sách lật dùng lại chữ này.'],
  ['Tệp','<code>syllabus/newtext.py</code>, <code>syllabus/compose.py</code>, <code>syllabus/apply-syllabus.ts</code>']
 ])}
-${step(3,'Ảnh minh hoạ và âm thanh','audio','Cần: bài web đã soạn.',[
- ['Việc','Qwen viết đề cảnh; Vidgen vẽ ảnh 16:9 và đọc thành ngữ, ví dụ.'],
- ['Tệp','<code>media/gen_media.py</code>, <code>media/gen_audio.py</code>, <code>media/attach_batch.py</code>']
+${step(2,'Bài hát','song','Cần: thành ngữ của Book; video nền lấy từ clip ở nhánh A.',[
+ ['Việc','Nhạc làm bằng ACE-Step, Whisper gióng lời từng chữ cho karaoke và điền từ.'],
+ ['Tệp','<code>song/</code>, <code>book/studio_assets.py</code>']
+],'same')}
+${step(3,'Tranh mực và tiếng đọc','pictures','Cần: bài đã soạn.',[
+ ['Tiếng đọc',prog('audio')],
+ ['Việc','Mỗi thành ngữ một tranh mực màu nước, không chữ, dùng cả trên bài web và trong sách lật. Qwen viết đề cảnh, Vidgen vẽ tranh và đọc thành ngữ, ví dụ.'],
+ ['Tệp','<code>media/gen_media.py</code>, <code>media/gen_audio.py</code>, <code>media/attach_batch.py</code>; tranh trang trí riêng của sách: <code>book/art.py</code>']
 ])}
 ${step(3,'Phiên âm và mẹo nhớ','ipa','Cần: bài web đã soạn.',[
  ['Việc','Phiên âm IPA giọng Mỹ từ từ điển CMU, từ nào không có thì hỏi Qwen; Qwen viết mẹo nhớ còn thiếu.'],
  ['Còn lại','Đẩy lên bài web: <b class="unk">chưa làm</b>'],
  ['Tệp','<code>ipa/ipa_gen.py</code>, <code>ipa/tips_gen.py</code>']
 ],'same')}
-</div>
-
-<div class="col"><h2>C · Sách và AR</h2>
-${step(2,'Tranh mực','pictures','Cần: danh sách thành ngữ (bước 1).',[
- ['Việc','Một tranh màu nước mỗi thành ngữ, không chữ, vẽ qua Vidgen; dùng cả trên bài web và trong sách lật.'],
- ['Tệp','<code>book/art.py</code>']
-])}
-${step(3,'AR (quét tranh)','ar','Cần: tranh mực đã có trong sách.',[
+${step(4,'AR (quét tranh)','ar','Cần: tranh mực (bước 3).',[
  ['Việc','Biên dịch tranh thành mục tiêu nhận dạng MindAR (chạy CPU).'],
  ['Tệp','<code>ar/compile.py</code>, <code>ar/book-plan.py</code>']
 ])}
-${step(2,'Bài hát','song','Cần: thành ngữ của Book; video nền lấy từ clip ở nhánh A.',[
- ['Việc','Nhạc làm bằng ACE-Step, Whisper gióng lời từng chữ cho karaoke và điền từ.'],
- ['Tệp','<code>song/</code>, <code>book/studio_assets.py</code>']
-],'same')}
 ${step(4,'Chân dung cử động','live','Cần: chân dung nhân vật (bước 3 của nhánh A).',[
  ['Việc','LTX-2.5 22B biến ảnh chân dung đứng yên thành clip vài giây, không tiếng, mỗi nhân vật một nét diễn riêng: nghiêng đầu, nhướn mày, cười. Clip làm sẵn, không phải 3D.'],
  ['Hiển thị','Trang «Meet Rosie\'s family» trên web và trong sách lật. Trong sách, clip được cắt khớp đúng khung ảnh, phát xuôi rồi ngược cho liền mạch.'],
@@ -392,7 +385,7 @@ ${step(4,'Chân dung cử động','live','Cần: chân dung nhân vật (bướ
 </div>
 </div>
 
-<div class="then">↓ gộp phim (A) và tranh mực, bài hát (C)</div>
+<div class="then">↓ gộp phim (A) với bài học, tranh mực, bài hát (B)</div>
 ${step(8,'Sách lật và PDF','flipbook','Bước cuối. Cần: phim đã vào bài (bước 7) và tranh mực. Dựng lại được nhiều lần khi có thêm bài.',[
  ['Việc','Dựng sách, đăng lên <code>/read/english-idioms</code>, kèm PDF đã nén.'],
  ['Tệp','<code>book/auto_book.py</code> → <code>book/ship_book.py</code> → <code>video/fetch_book.py</code>'],
