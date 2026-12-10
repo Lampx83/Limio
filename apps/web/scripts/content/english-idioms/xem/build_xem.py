@@ -336,6 +336,12 @@ def tally_comps(obj, T):
             tally_comps(v, T)
 
 
+def lesson_song(n, songs=os.path.expanduser("~/song/out/lessons/sach")):
+    """Video bài hát đã dựng của Lesson n (máy 232), chưa có thì None. Tên tệp đánh theo Book và số bài trong Book."""
+    path = os.path.join(songs, f"book{(n - 1) // 5 + 1}-l{(n - 1) % 5 + 1}.mp4")
+    return path if os.path.exists(path) else None
+
+
 def live_faces():
     """Nhân vật đã có clip chân dung cử động (fam-<id>-cN.mp4)."""
     return {os.path.basename(p)[4:].rsplit("-", 1)[0] for o in OUTS for p in glob.glob(os.path.join(o, "clips", "fam-*.mp4"))}
@@ -462,7 +468,8 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=None, m
         dict(k="pictures", done=g("picture")[0], total=g("picture")[1], unit="tranh mực"),
         dict(k="audio", done=g("audio")[0], total=g("audio")[1], unit="thành ngữ có tiếng đọc"),
         dict(k="ipa", done=g("ipa")[0], total=g("ipa")[1], unit="thành ngữ có IPA trên web", note=f"mẹo nhớ trên web: {g('tip')[0]}/{g('tip')[1]}"),
-        dict(k="song", done=g("song")[0], total=g("song")[1], unit="Book có bài hát"),
+        dict(k="song", done=g("lsong")[0] + g("song")[0], total=g("lsong")[1] + g("song")[1], unit="bài hát",
+             note=f"bài của Lesson {g('lsong')[0]}/{g('lsong')[1]} · bài của Book {g('song')[0]}/{g('song')[1]}"),
         dict(k="ar", done=g("ar")[0], total=g("ar")[1], unit="thành ngữ có nhân vật AR"),
         dict(k="live", done=len(live_faces()), total=n_books * 12, unit="nhân vật có chân dung cử động (cả 35 Book)"),
     ]
@@ -546,7 +553,7 @@ def main():
         bc.append(comp("flipbook", G_SHARED, "Sách lật (Hear it, Dictation, Song studio, PDF in)", "book", "links",
                        [["/read/english-idioms/index.html", "Mở sách lật Book 1"]] if b == 1 else [], "ok" if b == 1 else "todo", "" if b == 1 else "Chưa dựng sách lật cho Book này"))
         bc.append(comp("song", G_SHARED, "Bài hát cả Book (Song studio: điền từ, karaoke)", "book", "text", "«Leo's First Week»" if b == 1 else None,
-                       "ok" if b == 1 else "unk", "" if b == 1 else "Chưa xác minh có bài hát cho Book này"))
+                       "ok" if b == 1 else "todo", "" if b == 1 else "Chưa làm bài hát cho Book này"))
 
         lessons_out = []
         for n in lesson_ns:
@@ -562,6 +569,10 @@ def main():
             v = parts.get("video")
             lc.append(comp("lvideo", G_SHARED, "Video mở bài (giới thiệu cả bài)", "lesson", "video", v.get("url") if v else None, "ok" if v else "todo",
                            f"{v.get('durationSec', '?')} giây" if v else "Bài chưa có video mở bài"))
+            # mỗi Lesson một bài hát (thầy chốt 10/12/2026: 175 bài của Lesson + 35 bài của Book = 210)
+            song = lesson_song(n)
+            lc.append(comp("lsong", G_SHARED, "Bài hát của Lesson (hình ghép từ clip phim)", "lesson", "video",
+                           media("video", song, f"lsong-{n}.mp4") if song else None, "ok" if song else "todo", "" if song else "Chưa làm bài hát cho Lesson này"))
             lc.append(comp("goals", G_PRACTICE, "Mục tiêu bài học", "lesson", "text", parts.get("goals"), "ok" if parts.get("goals") else "todo"))
             lc.append(comp("guess", G_PRACTICE, "«Guess first»: nối thành ngữ với nghĩa", "lesson", "text", guess_first(body) if body else None, "ok" if body else "todo"))
             qr = quick_review(parts.get("vocab"))

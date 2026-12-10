@@ -72,10 +72,11 @@
           "level": 2
         },
         {
-          "id": "b34-10",
-          "i": "bet the house",
-          "m": "to risk everything you have on one plan or idea",
-          "level": 2
+          "id": "tm-159",
+          "i": "now or never",
+          "m": "this is the only chance, so you must act at once",
+          "level": 2,
+          "qq": null
         },
         {
           "id": "b34-11",

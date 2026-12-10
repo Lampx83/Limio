@@ -852,10 +852,10 @@
   "qq": 36
  },
  {
-  "id": "l36-3",
-  "i": "sing a different tune",
-  "m": "to change your opinion or behaviour",
-  "qq": 36
+  "id": "tm-152",
+  "i": "all's well that ends well",
+  "m": "if something finishes happily, the earlier problems do not matter",
+  "qq": null
  },
  {
   "id": "l36-4",
@@ -1026,10 +1026,10 @@
   "qq": 43
  },
  {
-  "id": "l43-4",
-  "i": "hit the hay",
-  "m": "(informal) turn in for the night",
-  "qq": 43
+  "id": "tm-148",
+  "i": "have a sweet tooth",
+  "m": "love eating sweet food",
+  "qq": null
  },
  {
   "id": "l44-1",
@@ -1098,10 +1098,10 @@
   "qq": 46
  },
  {
-  "id": "l46-4",
-  "i": "burn one's boats",
-  "m": "to do something that makes it impossible to go back",
-  "qq": 46
+  "id": "tm-157",
+  "i": "wipe the slate clean",
+  "m": "forget past mistakes or problems and start again fresh",
+  "qq": null
  },
  {
   "id": "l47-1",
@@ -1902,9 +1902,9 @@
   "qq": null
  },
  {
-  "id": "l80-2",
-  "i": "run out of gas",
-  "m": "to lose energy, motivation, or resources",
+  "id": "tm-141",
+  "i": "get a second wind",
+  "m": "feel full of energy again after being very tired",
   "qq": null
  },
  {
@@ -2232,9 +2232,9 @@
   "qq": null
  },
  {
-  "id": "l94-3",
-  "i": "keep one's hair on",
-  "m": "to stay calm and not get angry",
+  "id": "tm-158",
+  "i": "let off steam",
+  "m": "do something active or noisy to get rid of stress, anger or extra energy",
   "qq": null
  },
  {
@@ -2580,9 +2580,9 @@
   "qq": null
  },
  {
-  "id": "l109-2",
-  "i": "under the spotlight",
-  "m": "to be closely watched or examined by the public or press",
+  "id": "tm-149",
+  "i": "wrap someone around one's little finger",
+  "m": "be able to make someone do whatever you want, usually by being charming",
   "qq": null
  },
  {
@@ -3120,9 +3120,9 @@
   "qq": null
  },
  {
-  "id": "l131-4",
-  "i": "like mother, like daughter",
-  "m": "a daughter is very similar to her mother, often in character or habits",
+  "id": "tm-142",
+  "i": "show someone the door",
+  "m": "make it clear that someone must leave",
   "qq": null
  },
  {
@@ -3144,9 +3144,9 @@
   "qq": null
  },
  {
-  "id": "l132-4",
-  "i": "hit the roof",
-  "m": "to become extremely angry suddenly",
+  "id": "tm-147",
+  "i": "get carried away",
+  "m": "become so excited that you do or say more than you meant to",
   "qq": null
  },
  {
@@ -3192,9 +3192,9 @@
   "qq": null
  },
  {
-  "id": "l134-4",
-  "i": "hit the wall",
-  "m": "to reach a point where one can no longer continue due to exhaustion or lack of resources",
+  "id": "tm-144",
+  "i": "dig deep",
+  "m": "make a very big effort, using all the strength or courage you have",
   "qq": null
  },
  {
@@ -3264,9 +3264,9 @@
   "qq": null
  },
  {
-  "id": "l137-4",
-  "i": "bring to light",
-  "m": "to discover or reveal something that was previously hidden or unknown",
+  "id": "tm-150",
+  "i": "hang by a thread",
+  "m": "be in a very risky state and likely to fail or end at any moment",
   "qq": null
  },
  {
@@ -3618,9 +3618,9 @@
   "qq": null
  },
  {
-  "id": "l152-4",
-  "i": "kick up dust",
-  "m": "to create a lot of noise, commotion, or controversy",
+  "id": "tm-156",
+  "i": "go haywire",
+  "m": "stop working properly and behave in a wild, uncontrolled way",
   "qq": null
  },
  {
@@ -4002,9 +4002,9 @@
   "qq": null
  },
  {
-  "id": "l169-3",
-  "i": "keep one's eyes open",
-  "m": "to be alert and watchful for opportunities or dangers while exploring",
+  "id": "tm-143",
+  "i": "rise and shine",
+  "m": "a cheerful way to tell someone to wake up and get out of bed",
   "qq": null
  },
  {
@@ -4032,9 +4032,9 @@
   "qq": null
  },
  {
-  "id": "l170-4",
-  "i": "ride out the storm",
-  "m": "to survive a difficult situation without changing course",
+  "id": "tm-155",
+  "i": "snowball effect",
+  "m": "a process in which something small keeps growing bigger and faster",
   "qq": null
  },
  {
@@ -4380,9 +4380,9 @@
   "qq": null
  },
  {
-  "id": "l185-2",
-  "i": "hit the rocks",
-  "m": "to fail or encounter serious trouble",
+  "id": "tm-154",
+  "i": "second to none",
+  "m": "better than all others; the best",
   "qq": null
  },
  {
@@ -4494,9 +4494,9 @@
   "qq": null
  },
  {
-  "id": "l190-2",
-  "i": "hit the trail",
-  "m": "to start a journey, especially on foot or in nature",
+  "id": "tm-151",
+  "i": "from the word go",
+  "m": "from the very beginning",
   "qq": null
  },
  {
@@ -4746,9 +4746,9 @@
   "qq": null
  },
  {
-  "id": "l201-1",
-  "i": "know the ropes",
-  "m": "to understand the details and procedures of a job",
+  "id": "tm-146",
+  "i": "a penny for your thoughts",
+  "m": "a friendly way to ask a quiet person what they are thinking about",
   "qq": null
  },
  {
@@ -4758,9 +4758,9 @@
   "qq": null
  },
  {
-  "id": "l201-3",
-  "i": "call to mind",
-  "m": "to remember something from the past",
+  "id": "tm-145",
+  "i": "jump to conclusions",
+  "m": "decide something is true too quickly, before you know all the facts",
   "qq": null
  },
  {
@@ -5844,9 +5844,9 @@
   "qq": null
  },
  {
-  "id": "l247-1",
-  "i": "hit the pavement",
-  "m": "to start walking, often to look for work or to leave a place quickly",
+  "id": "tm-153",
+  "i": "bright and early",
+  "m": "very early in the morning, ready and full of energy",
   "qq": null
  },
  {
@@ -6030,9 +6030,9 @@
   "qq": null
  },
  {
-  "id": "b34-10",
-  "i": "bet the house",
-  "m": "to risk everything you have on one plan or idea",
+  "id": "tm-159",
+  "i": "now or never",
+  "m": "this is the only chance, so you must act at once",
   "qq": null
  },
  {
