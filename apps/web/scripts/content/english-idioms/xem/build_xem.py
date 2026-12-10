@@ -279,13 +279,16 @@ def frame_verdict(key, soat, has_img):
     return "Chưa đạt: " + "; ".join(v.get("problems") or ["không rõ lý do"]) + redo, None
 
 
-def film_comps(code, films, failed=None, soat=None):
+def film_comps(code, films, failed=None, soat=None, held=None):
     f = films.get(code)
     failed, soat = failed or {}, soat or {}
     comps = []
     if not f:
         why = failed.get(code)
-        if why:
+        wait = (held or {}).get(code)
+        if wait:
+            comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo", "Chưa làm phim: " + wait["reason"]))
+        elif why:
             comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh", "idiom", "text", None, "todo",
                               "Đã soạn nhưng chưa đạt: " + "; ".join(why)))
         else:
@@ -293,7 +296,8 @@ def film_comps(code, films, failed=None, soat=None):
     else:
         shots = [dict(frame=FRAMES[i], who=s["who"], line=s["en"], before=s["before"], after=s["after"], img=s["img"], ref=s["ref"]) for i, s in enumerate(f["shots"])]
         comps.append(comp("script", G_MEDIA, "Kịch bản phim 4 cảnh (lời thoại, hình, ai xuất hiện)", "idiom", "script",
-                          dict(hl=f["hl"], sense=f["sense_en"], ask=f["ask_en"], shots=shots), "ok"))
+                          dict(hl=f["hl"], sense=f["sense_en"], ask=f["ask_en"], shots=shots), "wip" if f.get("review") else "ok",
+                          "Cần người xem lại (Qwen soát còn chê): " + "; ".join(f["review"]) if f.get("review") else ""))
     for fr in FRAMES:
         src = find(f"khung-bai/{code}-{fr}.png")
         rel = media("img", src, f"f-{code}-{fr}.jpg") if src else None
@@ -544,7 +548,7 @@ def main():
                 fm = p.get("film")
                 cs.append(comp("film", G_MEDIA, "Phim ráp hoàn chỉnh của thành ngữ (đang trên bài web)", "idiom", "video", fm["src"] if fm else None, "ok" if fm else "todo",
                                "" if fm else "Bài web chưa gắn phim ráp cho thành ngữ này", poster=(fm or {}).get("poster"), vtt=(fm or {}).get("vtt")))
-                cs += film_comps(code, films, (bd or {}).get("failed"), soat)
+                cs += film_comps(code, films, (bd or {}).get("failed"), soat, (bd or {}).get("held"))
                 mine = []
                 for q in qs:
                     txt = (q["prompt"] + " " + " ".join(x["label"] for x in q["options"])).lower()
