@@ -198,12 +198,12 @@ NEW = {
            "the young man looks up at the giant bear", "leo", "Buy the giant teddy? I'll sleep on it.", "the little girl hugs the bear's foot")],
         [2, 2, 2]),
     "bai604d": ([
-        sc(("rosie", "arthur"), None, f"in the farmhouse garden, {A} points at a broken wooden fence while {R} holds a hammer and a bucket; exactly two people",
-           "the grandfather points at the broken fence", "arthur", "First find wood, then mend the fence.", "the little girl nods and lifts the hammer"),
-        sc((), "F", f"the same garden with the same two people and nobody else: the little girl holds up a paper covered in arrows and drawings and the grandfather nods; exactly two people",
-           "the little girl holds up her drawing", "arthur", "Good. Now we have a plan of action.", "the little girl salutes with the hammer"),
-        sc(("rosie", "arthur"), None, f"in the farmhouse kitchen, {R} unrolls a huge sheet of paper with arrows and drawings across the table while {A} watches; exactly two people",
-           "the little girl unrolls the big paper", "rosie", "My plan of action: flour, eggs, then oven!", "the grandfather smiles and puts on an apron")],
+        sc(("rosie", "arthur"), None, f"in the farmhouse garden, {R} holds a folded picnic blanket and looks anxiously up at one small gray cloud while {A} sets a plate of sandwiches on a small table; exactly two people",
+           "the little girl looks up at the little cloud", "arthur", "Don't worry now. Fix problems when they happen.", "the little girl spreads the blanket on the grass"),
+        sc((), "F", f"the same garden with the same two people and nobody else: the little girl and the grandfather sit on the picnic blanket under a blue sky happily eating sandwiches; exactly two people",
+           "the grandfather hands the little girl a sandwich", "arthur", "If it rains, we'll cross that bridge then.", "the little girl smiles and takes a big bite"),
+        sc(("rosie", "arthur"), None, f"in the farmhouse kitchen, {R} holds one cookie beside a big glass jar that is almost empty while {A} raises one eyebrow; exactly two people",
+           "the little girl takes a cookie out of the nearly empty jar", "rosie", "No more cookies tomorrow? We'll cross that bridge!", "the grandfather laughs and takes the last cookie")],
         [2, 2, 2]),
     "bai604e": ([
         sc(("rosie", "marmalade"), None, f"on a quiet pond bank, {R} sits on a blanket with a picnic while {M} naps beside her; exactly one girl and one cat",

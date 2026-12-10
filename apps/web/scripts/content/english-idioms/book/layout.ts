@@ -54,7 +54,7 @@ const STORY_PLATES: Record<string, { art: string; caption: string }> = {
   "don't get your hopes up": { art: "og-hopes", caption: "What goes up can come down." },
   "wait and see": { art: "og-wait", caption: "Prime Minister Asquith in Parliament, 1910." },
   "sleep on it": { art: "og-sleep", caption: "King Henry VIII sleeps on the matter, 1519." },
-  "plan of action": { art: "og-plan", caption: "A plan drawn on a map, step by step." },
+  "cross that bridge when one comes to it": { art: "og-bridge", caption: "A traveler reaches the bridge at last, and only then thinks about crossing it." },
   "go with the flow": { art: "og-flow", caption: "Let the river carry you." },
   "make up one's mind": { art: "og-mind", caption: "Putting your thoughts together to decide." },
   "scared to death": { art: "og-scared", caption: "A fright on a London street in the 1840s." },

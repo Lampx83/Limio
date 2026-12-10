@@ -103,29 +103,32 @@
           "level": 1
         },
         {
-          "id": "b34-14",
-          "i": "money can't buy happiness",
-          "m": "being rich does not make a person happy",
-          "level": 1
+          "id": "tm-135",
+          "i": "bring home the bacon",
+          "m": "earn the money your family lives on",
+          "level": 1,
+          "qq": null
         },
         {
-          "id": "tm-13",
-          "i": "worth every penny",
-          "m": "so good that it was worth all the money you paid",
+          "id": "tm-136",
+          "i": "a pretty penny",
+          "m": "a large amount of money",
           "level": 2,
           "qq": null
         },
         {
-          "id": "b34-16",
-          "i": "turn a profit",
-          "m": "to make more money than you spend",
-          "level": 1
+          "id": "tm-137",
+          "i": "cash cow",
+          "m": "something that keeps bringing in a lot of money",
+          "level": 1,
+          "qq": null
         },
         {
-          "id": "b34-17",
-          "i": "throw money away",
-          "m": "to waste money on something that is not worth it",
-          "level": 1
+          "id": "tm-138",
+          "i": "easy come, easy go",
+          "m": "something gained without effort can be lost just as easily",
+          "level": 1,
+          "qq": null
         },
         {
           "id": "b34-18",
@@ -240,10 +243,11 @@
           "qq": null
         },
         {
-          "id": "b35-9",
-          "i": "burst into tears",
-          "m": "to suddenly start crying",
-          "level": 1
+          "id": "tm-139",
+          "i": "pour one's heart out",
+          "m": "tell someone all your deepest feelings",
+          "level": 1,
+          "qq": null
         },
         {
           "id": "b35-10",
@@ -252,10 +256,11 @@
           "level": 2
         },
         {
-          "id": "b35-11",
-          "i": "take the hint",
-          "m": "to understand what someone means without them saying it directly",
-          "level": 1
+          "id": "tm-140",
+          "i": "mean the world to someone",
+          "m": "be extremely important to someone",
+          "level": 1,
+          "qq": null
         },
         {
           "id": "b35-12",

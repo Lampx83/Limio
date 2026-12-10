@@ -27,23 +27,24 @@ def main():
         entries = [e for k, e in entries.items() if not k.startswith("tm-")]
     for e in entries:
         gm.state.setdefault(e["id"], {}).setdefault("scene", e["scene"])
-        item = {"i": e["i"], "m": e["m"], "e": [[x] for x in e["examples"]]}
-        gm.submit_image(e["id"], item)
-        if e["examples"]:
-            gm.do_audio(e["id"], item)
-        print(e["id"], e["i"], "| tiếng:", bool(gm.state[e["id"]].get("audio")), flush=True)
+    item = lambda e: {"i": e["i"], "m": e["m"], "e": [[x] for x in e["examples"]]}
     for _ in range(2880):                                     # tối đa 24 giờ: hàng đợi ảnh chung có lúc vài phút mới xong một ảnh
         try:
+            for e in entries:                                 # gửi vẽ hết trước (ảnh lỗi thì gửi lại), tiếng đọc làm sau, từng cái
+                gm.submit_image(e["id"], item(e))
+            for e in entries:
+                if e["examples"] and not gm.state[e["id"]].get("audio"):
+                    gm.do_audio(e["id"], item(e))
+                    print(e["id"], e["i"], "| tiếng:", bool(gm.state[e["id"]].get("audio")), flush=True)
             left = gm.collect_images()
-            for e in entries:                                 # ảnh lỗi thì gửi lại
-                gm.submit_image(e["id"], {"i": e["i"], "m": e["m"]})
         except OSError as err:                                # mạng đứt giữa chừng (URLError, SSL): chờ rồi hỏi lại, không chết
             print(time.strftime("%H:%M"), "lỗi mạng:", err, flush=True)
             time.sleep(60)
             continue
         have = sum(1 for e in entries if gm.state[e["id"]].get("image"))
-        print(time.strftime("%H:%M"), f"ảnh {have}/{len(entries)}, còn chờ {left}", flush=True)
-        if have == len(entries):
+        voiced = sum(1 for e in entries if gm.state[e["id"]].get("audio") or not e["examples"])
+        print(time.strftime("%H:%M"), f"ảnh {have}/{len(entries)}, tiếng {voiced}/{len(entries)}, còn chờ {left}", flush=True)
+        if have == len(entries) and voiced == len(entries):
             return
         time.sleep(30)
 

@@ -1,10 +1,11 @@
 """Ghi cụm thay thế (thay-the.json) vào đề cương: syllabus.json, pool.json, book34-35.json, third.json, newtext.json. Chạy lại không đổi gì.
 
-    python3 thay_de_cuong.py
+    python3 thay_de_cuong.py [thay-the.json]
 
 Mỗi cụm mới đứng đúng chỗ cụm cũ (cùng bài, cùng vị trí, cùng độ khó), nên mã phim và thứ tự bài không đổi.
 """
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +27,7 @@ def swapped(item, new):
 
 
 def main():
-    entries = load("thay-the.json")
+    entries = load(sys.argv[1] if len(sys.argv) > 1 else "thay-the.json")
     new = {e["old"]: e for e in entries}
     pool, syllabus, extra, third, text = (load(n) for n in ("pool.json", "syllabus.json", "book34-35.json", "third.json", "newtext.json"))
     save("pool.json", [swapped(x, new) for x in pool])
