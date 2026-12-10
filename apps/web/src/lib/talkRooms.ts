@@ -15,7 +15,7 @@ const ENGLISH_IDIOMS_BOOK1: [string, string[]][] = [
   ["Working Hard and Taking It Easy", ["practice makes perfect", "lend a hand", "couch potato", "take it easy", "a piece of cake", "get a move on"]],
   ["When Learning Gets Tough", ["easier said than done", "hit the nail on the head", "get the picture", "don't judge a book by its cover", "miss the point", "learn by heart"]],
   ["When Love Feels New", ["love at first sight", "break the ice", "break someone's heart", "long time no see", "fall in love", "none of someone's business"]],
-  ["How to Decide What to Do", ["don't get your hopes up", "wait and see", "sleep on it", "plan of action", "go with the flow", "make up one's mind"]],
+  ["How to Decide What to Do", ["don't get your hopes up", "wait and see", "sleep on it", "cross that bridge when one comes to it", "go with the flow", "make up one's mind"]],
   ["When Worry Makes You Angry", ["scared to death", "green with envy", "peace of mind", "the last straw", "don't cry over spilled milk", "lose one's temper"]],
 ];
 

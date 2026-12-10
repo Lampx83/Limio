@@ -34,7 +34,7 @@ const SAID: Record<string, string[]> = {
     "Why don't you sleep on it?",
     "Let's wait and see what the coach says.",
     "Don't get your hopes up yet.",
-    "We need a plan of action.",
+    "We'll cross that bridge when we come to it.",
     "Sometimes I just go with the flow.",
   ],
   "605": [

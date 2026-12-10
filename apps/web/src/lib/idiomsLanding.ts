@@ -75,12 +75,12 @@ export const IDIOMS_FAMILY_BOOK1: Record<string, { films: string[]; line?: strin
   rosie: {
     films: ["practice makes perfect", "take it easy", "a piece of cake", "get a move on", "easier said than done", "hit the nail on the head", "get the picture",
       "don’t judge a book by its cover", "learn by heart", "love at first sight", "break the ice", "break someone’s heart", "fall in love", "none of someone’s business",
-      "don’t get your hopes up", "wait and see", "sleep on it", "plan of action", "go with the flow", "make up one’s mind", "scared to death", "peace of mind",
+      "don’t get your hopes up", "wait and see", "sleep on it", "cross that bridge when one comes to it", "go with the flow", "make up one’s mind", "scared to death", "peace of mind",
       "the last straw", "lose one’s temper"],
     line: "Try again, Daddy. Practice makes perfect!",
   },
   arthur: {
-    films: ["get a move on", "don’t judge a book by its cover", "miss the point", "learn by heart", "long time no see", "don’t get your hopes up", "plan of action", "green with envy"],
+    films: ["get a move on", "don’t judge a book by its cover", "miss the point", "learn by heart", "long time no see", "don’t get your hopes up", "cross that bridge when one comes to it", "green with envy"],
     line: "Don’t judge a book by its cover, Rosie.",
   },
   claire: { films: ["couch potato", "don’t cry over spilled milk"], line: "Don’t cry over spilled milk, Alfie." },

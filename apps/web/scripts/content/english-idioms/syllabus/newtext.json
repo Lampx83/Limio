@@ -1563,6 +1563,2148 @@
    "gapAnswers": [
     "colors"
    ]
+  },
+  "tm-15": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "What if it rains on picnic day? We'll cross that bridge when we come to it.",
+    "I don't know how we'll pay for repairs, but let's cross that bridge when we come to it."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a hiker who is still miles from a river. There is no point worrying about getting over it until the hiker is actually standing there.",
+   "situation": "Ben keeps asking what the family will do if the car breaks down on next month's trip. His mother says they can worry about that only if it happens.",
+   "sentence": "Let's cross that bridge when we come to it and solve every possible problem today.",
+   "isCorrect": false,
+   "why": "The idiom means waiting until a problem happens, not solving every problem ahead of time.",
+   "gap": "cross that ____ when one comes to it",
+   "gapAnswers": [
+    "bridge"
+   ]
+  },
+  "tm-16": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "My grandparents offered to foot the bill for our family vacation.",
+    "If you break the neighbor's window, you may have to foot the bill."
+   ],
+   "tipKind": "tip",
+   "tip": "Look for the person who ends up paying. We often say \"foot the bill for\" something, such as a party, a trip or a big repair.",
+   "situation": "After a big birthday dinner with twelve guests, Uncle Joe smiles, takes out his wallet and says that he will pay for everyone.",
+   "sentence": "Aunt Rosa was kind enough to foot the bill for the whole wedding party.",
+   "isCorrect": true,
+   "why": "She paid for an expensive event, which is what the idiom means.",
+   "gap": "____ the bill",
+   "gapAnswers": [
+    "foot"
+   ]
+  },
+  "tm-17": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I heard through the grapevine that our teacher is getting married.",
+    "Did you hear through the grapevine that the bakery is moving?"
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a long, twisting vine with a neighbor beside each bunch of grapes, whispering the news along until it finally reaches your ear.",
+   "situation": "Nobody has made any announcement, but a neighbor told a friend, who told your cousin, who has just told you that the Parkers are selling their house.",
+   "sentence": "I heard it through the grapevine when the principal told me face to face in her office.",
+   "isCorrect": false,
+   "why": "News told directly by the person in charge is not gossip passed from person to person.",
+   "gap": "hear through the ____",
+   "gapAnswers": [
+    "grapevine"
+   ]
+  },
+  "tm-18": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "The rumor mill says our school is getting a swimming pool, but nobody knows for sure.",
+    "As soon as the manager took a day off, the rumor mill started working."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a mill that grinds all day, but instead of flour it turns out stories. Some are true, many are not, and they spread fast.",
+   "situation": "Two new people were seen visiting the office, and by lunchtime everyone has a different unproven story about who they are and why they came.",
+   "sentence": "The rumor mill has been busy since Mr. Lee was seen carrying boxes out of his office.",
+   "isCorrect": true,
+   "why": "People are making up and sharing unproven stories about why he had the boxes.",
+   "gap": "the ____ mill",
+   "gapAnswers": [
+    "rumor"
+   ]
+  },
+  "tm-19": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Our team practiced all month, so we should win hands down.",
+    "In a baking contest, my grandma would win hands down."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a runner so far ahead that she can relax and let her hands hang down as she strolls across the finish line.",
+   "situation": "In the chess final, Omar beats his opponent in only ten moves and never looks worried for a single second.",
+   "sentence": "He won hands down, beating the other runner by just a tiny fraction of a second.",
+   "isCorrect": false,
+   "why": "A very close finish is the opposite of an easy victory.",
+   "gap": "win ____ down",
+   "gapAnswers": [
+    "hands"
+   ]
+  },
+  "tm-20": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "Dad was like a kid in a candy store at the huge tool shop.",
+    "When I walked into the library sale, I felt like a kid in a candy store."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a child surrounded by jars of sweets, eyes wide, not knowing which to try first. Grown-ups can feel this way about books, tools or gadgets.",
+   "situation": "Grandpa loves gardening. At a giant plant fair, he rushes happily from table to table, eyes shining, wanting to look at absolutely everything.",
+   "sentence": "At the music shop, Nina was like a kid in a candy store, trying one guitar after another.",
+   "isCorrect": true,
+   "why": "She was thrilled because there were so many guitars to enjoy.",
+   "gap": "like a kid in a ____ store",
+   "gapAnswers": [
+    "candy"
+   ]
+  },
+  "tm-21": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "If we put our heads together, we can think of a great gift for Mom.",
+    "The neighbors put their heads together to plan a street party."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture friends leaning over one table until their heads almost touch. Several brains working on one puzzle usually do better than one.",
+   "situation": "None of the three classmates can solve the science puzzle alone, so they sit around one desk, share ideas and work out the answer as a team.",
+   "sentence": "We put our heads together by going into separate rooms and refusing to share any ideas.",
+   "isCorrect": false,
+   "why": "The idiom means sharing ideas and working as a group, not working apart.",
+   "gap": "put ____ together",
+   "gapAnswers": [
+    "heads"
+   ]
+  },
+  "tm-22": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I need to get something off my chest: I was the one who broke your mug.",
+    "Talking to Dad helped Sara get her worries off her chest."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a worry as a heavy rock resting on your chest, making it hard to breathe. When you talk about it, the rock rolls away.",
+   "situation": "For a week, Leo has felt bad about losing his sister's book. Tonight he finally tells her the truth and feels much lighter.",
+   "sentence": "After telling her mom what had been bothering her, Ava was glad to get it off her chest.",
+   "isCorrect": true,
+   "why": "She talked about her worry and felt better afterward.",
+   "gap": "get something off one's ____",
+   "gapAnswers": [
+    "chest"
+   ]
+  },
+  "tm-23": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Sit tight, and I'll find out when the next bus is coming.",
+    "The doctor told us to sit tight until the test results came back."
+   ],
+   "tipKind": "trap",
+   "tip": "This does not mean squeezing into a small seat. You can even sit tight while standing up, because it simply means wait and don't act yet.",
+   "situation": "The train has stopped between stations. The driver asks all passengers to stay calm and wait patiently while workers fix the signal.",
+   "sentence": "The house is on sale today only, so we should sit tight and buy it this very minute.",
+   "isCorrect": false,
+   "why": "Buying right away is taking action, but the idiom means waiting and doing nothing for now.",
+   "gap": "sit ____",
+   "gapAnswers": [
+    "tight"
+   ]
+  },
+  "tm-24": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Wait until you taste this pie; it will knock your socks off.",
+    "The young pianist's performance knocked the judges' socks off."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine something so amazing that the surprise blows your socks right off your feet. We use it for great food, shows, ideas and talents.",
+   "situation": "Nobody knew that quiet Mr. Adams could dance. When he performs at the party, every guest stares with open mouths, completely amazed.",
+   "sentence": "The magician's last trick was so amazing that it knocked my socks off.",
+   "isCorrect": true,
+   "why": "The trick impressed the speaker very much.",
+   "gap": "knock someone's ____ off",
+   "gapAnswers": [
+    "socks"
+   ]
+  },
+  "tm-25": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I can't join the club right now because I have a lot on my plate.",
+    "Mom has a lot on her plate with a new job and a move."
+   ],
+   "tipKind": "trap",
+   "tip": "This is usually not about food. If someone has a lot on their plate, they are busy with tasks or problems, not sitting down to a big dinner.",
+   "situation": "This week, Maria must study for two exams, look after her sick dog, finish a school project and help her family paint the kitchen.",
+   "sentence": "I have nothing to do all week, so I really have a lot on my plate.",
+   "isCorrect": false,
+   "why": "Someone with nothing to do is not busy, so the idiom does not fit.",
+   "gap": "have a lot on one's ____",
+   "gapAnswers": [
+    "plate"
+   ]
+  },
+  "tm-26": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The new coach is strict, so every player has to toe the line.",
+    "If you want to stay on the team, you'd better toe the line."
+   ],
+   "tipKind": "trap",
+   "tip": "Write \"toe the line\", not \"tow the line\". Picture runners placing their toes exactly on the starting mark, just where they are told to stand.",
+   "situation": "At his new school, Jack must wear the uniform, arrive on time and follow every instruction, or he will be in trouble.",
+   "sentence": "Employees who toe the line follow the company rules even when they would prefer not to.",
+   "isCorrect": true,
+   "why": "Following the rules and doing what is expected is what the idiom means.",
+   "gap": "toe the ____",
+   "gapAnswers": [
+    "line"
+   ]
+  },
+  "tm-27": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Does the name Julia Carter ring a bell?",
+    "That song rings a bell, but I can't remember where I heard it."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a tiny bell in your head that goes ding when you meet something you have come across before, even if you can't remember all the details.",
+   "situation": "A woman mentions a town called Maple Falls. You are sure you have heard of it somewhere before, although you cannot say exactly where.",
+   "sentence": "That title doesn't ring a bell, because I remember it very well and have read the book twice.",
+   "isCorrect": false,
+   "why": "If you remember something very well, it clearly does sound familiar.",
+   "gap": "ring a ____",
+   "gapAnswers": [
+    "bell"
+   ]
+  },
+  "tm-28": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I really put my foot in my mouth when I asked about the party she wasn't invited to.",
+    "Tom is so nervous that he's afraid he'll put his foot in his mouth."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture someone so clumsy with words that a whole foot lands in their mouth. They wish they could take back what they just said.",
+   "situation": "Kim says the soup tastes awful, then learns that the man sitting beside her cooked it. Her cheeks turn bright red.",
+   "sentence": "I put my foot in my mouth when I asked the woman about her baby, but she wasn't expecting one.",
+   "isCorrect": true,
+   "why": "The speaker said something embarrassing by mistake.",
+   "gap": "put one's ____ in one's mouth",
+   "gapAnswers": [
+    "foot"
+   ]
+  },
+  "tm-29": {
+   "register": "neutral · adverb phrase",
+   "examples": [
+    "The cookies disappeared in the blink of an eye.",
+    "In the blink of an eye, the puppy had run off with my sock."
+   ],
+   "tipKind": "tip",
+   "tip": "A blink takes less than a second. If something happens that fast, you could close your eyes, open them again and find it already done.",
+   "situation": "You set your sandwich on the picnic blanket, turn your head for just a second, and your dog has already swallowed the whole thing.",
+   "sentence": "The line was so slow that we reached the front in the blink of an eye, three hours later.",
+   "isCorrect": false,
+   "why": "Waiting three hours is very slow, not extremely quick.",
+   "gap": "in the ____ of an eye",
+   "gapAnswers": [
+    "blink"
+   ]
+  },
+  "tm-30": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "Emma and Zoe have been joined at the hip since kindergarten.",
+    "My dad and his dog are joined at the hip."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture two friends stuck together side by side, so wherever one goes, the other has to go too. It is often said with a smile.",
+   "situation": "Noah and Eli sit together, eat lunch together, walk home together and even choose the same club. You rarely see one without the other.",
+   "sentence": "The two brothers are joined at the hip; they haven't spoken or met in ten years.",
+   "isCorrect": false,
+   "why": "People who never meet or talk are not close or always together.",
+   "gap": "joined at the ____",
+   "gapAnswers": [
+    "hip"
+   ]
+  },
+  "tm-31": {
+   "register": "informal · sentence",
+   "examples": [
+    "A little bird told me that it's your birthday tomorrow.",
+    "How did I know you got the part? A little bird told me."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a tiny bird landing on your shoulder and whispering news in your ear. You use this playful line when you want to keep your source secret.",
+   "situation": "Grandma somehow knows that you passed your driving test. When you ask how she found out, she just smiles, winks and refuses to name anyone.",
+   "sentence": "A little bird told me you got a promotion, but I promised not to say who it was.",
+   "isCorrect": true,
+   "why": "The speaker heard the news from someone and is keeping that person's name secret.",
+   "gap": "a little ____ told me",
+   "gapAnswers": [
+    "bird"
+   ]
+  },
+  "tm-32": {
+   "register": "informal · exclamation",
+   "examples": [
+    "Hats off to Maria for organizing such a wonderful concert.",
+    "You cooked dinner for thirty people? Hats off to you!"
+   ],
+   "tipKind": "tip",
+   "tip": "Picture people taking off their hats to show respect when someone does something great. We say \"hats off to\" and then name the person we admire.",
+   "situation": "Your neighbor has spent every weekend for a year building a beautiful playground for local families. You want to say how much you admire the work.",
+   "sentence": "Hats off to the driver who splashed mud all over us and never said sorry.",
+   "isCorrect": false,
+   "why": "The idiom praises good work, and splashing people without apologizing deserves no praise.",
+   "gap": "____ off to someone",
+   "gapAnswers": [
+    "hats"
+   ]
+  },
+  "tm-33": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Do your homework before you buy a used car.",
+    "She had clearly done her homework, because she knew all about our company."
+   ],
+   "tipKind": "trap",
+   "tip": "As an idiom, this is not about school assignments. An adult can do their homework before a job interview, a big purchase or an important meeting.",
+   "situation": "Before adopting a rabbit, Priya reads three books, talks to a vet and learns what rabbits eat and how much space they need.",
+   "sentence": "He did his homework on the town, reading about its schools and rents before moving there.",
+   "isCorrect": true,
+   "why": "He found out the facts before making the move.",
+   "gap": "do one's ____",
+   "gapAnswers": [
+    "homework"
+   ]
+  },
+  "tm-34": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I introduced my cousin to my best friend, and they hit it off at once.",
+    "The two dogs hit it off and played together all afternoon."
+   ],
+   "tipKind": "trap",
+   "tip": "The \"it\" never changes, and nothing gets hit. Say \"we hit it off\" or \"I hit it off with her\", not \"I hit off her\".",
+   "situation": "Two strangers sit next to each other on a bus. Within minutes they are laughing like old friends and planning to meet again.",
+   "sentence": "We hit it off so badly that we argued all evening and never wanted to meet again.",
+   "isCorrect": false,
+   "why": "The idiom means liking each other right away, not arguing and staying apart.",
+   "gap": "____ it off",
+   "gapAnswers": [
+    "hit"
+   ]
+  },
+  "tm-35": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "Going to college gave Anna a chance to spread her wings.",
+    "After ten years in the same job, I'm ready to spread my wings."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a young bird opening its wings for the first time, ready to leave the nest and discover what it can do on its own.",
+   "situation": "At twenty, Carlos moves to a new city, learns to cook, starts his first job and joins a theater group, all without his parents' help.",
+   "sentence": "Living abroad for a year really let her spread her wings.",
+   "isCorrect": true,
+   "why": "Living in another country let her try new things and grow more independent.",
+   "gap": "spread one's ____",
+   "gapAnswers": [
+    "wings"
+   ]
+  },
+  "tm-36": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "I'm good at cooking for two, but cooking for fifty is a whole new ball game.",
+    "Now that we have a baby, traveling is a whole new ball game."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine you have finally mastered one sport, and suddenly you are handed different equipment and different rules. What you knew before may not help much.",
+   "situation": "Lisa has taught adults for years. This morning she faces a room of five-year-olds and realizes that nothing works the way it used to.",
+   "sentence": "Moving to the same desk by the same window was a whole new ball game for him.",
+   "isCorrect": false,
+   "why": "Almost nothing changed, so it was not a completely different situation.",
+   "gap": "a whole new ____ game",
+   "gapAnswers": [
+    "ball"
+   ]
+  },
+  "tm-37": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Stop dragging your feet and clean your room.",
+    "The city has been dragging its feet on fixing our broken sidewalk."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture someone walking so unwillingly that their shoes scrape along the floor. They are getting there as slowly as they can because they don't want to go.",
+   "situation": "Dad promised to clean the garage in March. It is now June, and every weekend he finds another excuse to put the job off.",
+   "sentence": "She dragged her feet about writing the thank-you notes because she found the job so boring.",
+   "isCorrect": true,
+   "why": "She delayed the task because she did not want to do it.",
+   "gap": "drag one's ____",
+   "gapAnswers": [
+    "feet"
+   ]
+  },
+  "tm-38": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I keep reminding him to take his lunch, but it goes in one ear and out the other.",
+    "When I'm sleepy, everything the speaker says goes in one ear and out the other."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine words flying into one side of your head and straight out the other side, with nothing in between to catch them and keep them there.",
+   "situation": "The coach explains the new rule three times. A minute later, Max breaks it, as if he had never heard a thing.",
+   "sentence": "Her warning went in one ear and out the other, so I remembered it perfectly all year.",
+   "isCorrect": false,
+   "why": "The idiom means the words were quickly forgotten, not remembered.",
+   "gap": "go in one ____ and out the other",
+   "gapAnswers": [
+    "ear"
+   ]
+  },
+  "tm-39": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "We had to pinch pennies all year to afford the trip.",
+    "My grandfather learned to pinch pennies when he was young."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture someone squeezing each penny tightly between two fingers because they hate to let it go. A person who does this is called a penny-pincher.",
+   "situation": "While saving for a new roof, the Nguyens cancel their movie nights, repair old clothes and buy only what they truly need.",
+   "sentence": "Since I lost my job, I've had to pinch pennies and skip eating out.",
+   "isCorrect": true,
+   "why": "The speaker is spending as little money as possible.",
+   "gap": "pinch ____",
+   "gapAnswers": [
+    "pennies"
+   ]
+  },
+  "tm-40": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "We don't know if it will rain on Saturday, so let's play it by ear.",
+    "I haven't booked a place for dinner; we can just play it by ear."
+   ],
+   "tipKind": "trap",
+   "tip": "Keep the word \"it\". To \"play by ear\" means to play music without reading the notes, but to \"play it by ear\" means to decide as you go.",
+   "situation": "Nora asks what the family will do on Sunday. Dad says they will wait, check the weather and everyone's mood in the morning, and then decide.",
+   "sentence": "Our schedule for the trip is not fixed yet, so we will play it by ear.",
+   "isCorrect": true,
+   "why": "With no fixed schedule, they will decide what to do as things happen.",
+   "gap": "play it by ____",
+   "gapAnswers": [
+    "ear"
+   ]
+  },
+  "tm-41": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "We should go home now before we wear out our welcome.",
+    "My cousin wore out his welcome by staying for three weeks and eating all our snacks."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of a doormat that says hello to a guest. If the guest keeps coming and never leaves, that friendly greeting slowly wears thin.",
+   "situation": "Uncle Ray came for one night. Two weeks later he is still on the sofa, and his hosts keep hinting that it is time to leave.",
+   "sentence": "Our guest wore out his welcome, so we begged him to stay another month.",
+   "isCorrect": false,
+   "why": "People want someone like that to leave, so they would not beg him to stay.",
+   "gap": "wear out one's ____",
+   "gapAnswers": [
+    "welcome"
+   ]
+  },
+  "tm-42": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "The chef did not mince words when he said the soup was far too salty.",
+    "My aunt does not mince words, so don't ask unless you want the truth."
+   ],
+   "tipKind": "trap",
+   "tip": "It is usually used in the negative. To mince is to chop food into tiny soft bits, so someone who does not mince words serves them whole and blunt.",
+   "situation": "When asked about the new plan, Dana says straight out that it is a waste of money, without trying to make it sound any nicer.",
+   "sentence": "He did not mince words, hinting so gently that nobody could tell what he really thought.",
+   "isCorrect": false,
+   "why": "Gentle, unclear hints are the opposite of saying exactly what you think.",
+   "gap": "not ____ words",
+   "gapAnswers": [
+    "mince"
+   ]
+  },
+  "tm-43": {
+   "register": "neutral · prepositional phrase",
+   "examples": [
+    "With Ms. Rivera at the helm, the school library has doubled its visitors.",
+    "The company has had a new leader at the helm since May."
+   ],
+   "tipKind": "tip",
+   "tip": "The helm is the wheel or handle that steers a ship. Whoever stands there decides which way everyone goes, so that person is in charge.",
+   "situation": "Since Mr. Okafor took charge of the town choir, he has chosen the songs, planned the concerts and guided every decision the group makes.",
+   "sentence": "With Grace at the helm, the team finally had a leader who made clear decisions.",
+   "isCorrect": true,
+   "why": "Grace was in charge of the team and guided it.",
+   "gap": "at the ____",
+   "gapAnswers": [
+    "helm"
+   ]
+  },
+  "tm-44": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "The kids were up at six, bright-eyed and bushy-tailed, ready for the zoo.",
+    "I need a good night's sleep so I'll be bright-eyed and bushy-tailed tomorrow."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a lively squirrel with shining eyes and a big fluffy tail, hopping about first thing in the morning and ready for anything.",
+   "situation": "It is seven in the morning on the first day of camp, and Zara is already dressed, smiling, full of energy and waiting by the door.",
+   "sentence": "After staying up all night, he felt bright-eyed and bushy-tailed and could barely lift his head.",
+   "isCorrect": false,
+   "why": "Someone too tired to lift their head is not wide awake or ready to go.",
+   "gap": "bright-eyed and ____-tailed",
+   "gapAnswers": [
+    "bushy"
+   ]
+  },
+  "tm-45": {
+   "register": "neutral · adverb phrase",
+   "examples": [
+    "Your English has improved by leaps and bounds since last summer.",
+    "The little puppy is growing by leaps and bounds."
+   ],
+   "tipKind": "trap",
+   "tip": "This phrase describes how something grows or improves, so it needs a verb before it. Say \"She improved by leaps and bounds\", not \"She leaps and bounds\".",
+   "situation": "In September, Ava could barely swim across the pool. By December, she swims twenty lengths easily, and her coach is amazed at how fast she has improved.",
+   "sentence": "My piano playing is getting better by leaps and bounds, so I still cannot play one easy song.",
+   "isCorrect": false,
+   "why": "The idiom means very fast progress, so the player would not still be stuck on an easy song.",
+   "gap": "by ____ and bounds",
+   "gapAnswers": [
+    "leaps"
+   ]
+  },
+  "tm-46": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I didn't want to sing, but my friends twisted my arm.",
+    "Have another slice of cake. Go on, let me twist your arm!"
+   ],
+   "tipKind": "trap",
+   "tip": "Nobody's arm is really touched. It means friendly persuading, and people often joke \"you've twisted my arm\" when they are happy to say yes.",
+   "situation": "Jo planned to stay home tonight, but her friend keeps asking and describing how fun the dance will be until Jo finally agrees to come.",
+   "sentence": "My sister had to twist my arm, but in the end I agreed to join the fun run.",
+   "isCorrect": true,
+   "why": "The sister persuaded the speaker to do something unplanned.",
+   "gap": "twist someone's ____",
+   "gapAnswers": [
+    "arm"
+   ]
+  },
+  "tm-47": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "I was sick as a dog all weekend and couldn't get out of bed.",
+    "Don't visit Ben today; he's as sick as a dog."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a poor dog lying flat with droopy ears, too ill to wag its tail. Use this for feeling really awful, not just a little unwell.",
+   "situation": "Marco has a high fever, an upset stomach and a pounding head. He cannot eat anything and has not left his bed since yesterday.",
+   "sentence": "I'm sick as a dog today, so I think I'll run a marathon for fun.",
+   "isCorrect": false,
+   "why": "A very ill person could not happily run a marathon.",
+   "gap": "____ as a dog",
+   "gapAnswers": [
+    "sick"
+   ]
+  },
+  "tm-48": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "Get some rest, and you'll be right as rain by Friday.",
+    "I had a bad cold last week, but now I'm as right as rain."
+   ],
+   "tipKind": "trap",
+   "tip": "This has nothing to do with wet weather or being correct. It means you feel completely fine again, usually after being ill, hurt or very tired.",
+   "situation": "Last week Nora had the flu and stayed in bed. Today she is full of energy, eating well and playing soccer with her friends.",
+   "sentence": "The nurse said that with some sleep and water, I would soon be right as rain.",
+   "isCorrect": true,
+   "why": "The nurse meant the speaker would soon be completely well again.",
+   "gap": "right as ____",
+   "gapAnswers": [
+    "rain"
+   ]
+  },
+  "tm-49": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "When I see people being cruel to animals, I see red.",
+    "Mom saw red when she found muddy footprints all over her clean floor."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine anger rushing up so fast that everything in front of you turns bright red. Take a deep breath until the colors come back to normal.",
+   "situation": "Tina has waited an hour for a parking space. Just as one opens, another driver zooms into it and laughs, and she is instantly furious.",
+   "sentence": "I saw red when my friend brought me flowers, because it made me so calm and happy.",
+   "isCorrect": false,
+   "why": "The idiom means sudden anger, not feeling calm and happy.",
+   "gap": "see ____",
+   "gapAnswers": [
+    "red"
+   ]
+  },
+  "tm-50": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "You want to leave at six and I want eight, so let's meet each other halfway at seven.",
+    "My parents agreed to meet me halfway: one hour of games after my homework is done."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture two friends on a long bridge. Each one walks to the middle instead of waiting for the other to cross. Both give a little, so both can agree.",
+   "situation": "Ava wants a movie and Ben wants a board game. After arguing, they agree to play one short game and then watch half the film.",
+   "sentence": "He wanted ten dollars and I offered six, so we agreed to meet each other halfway at eight.",
+   "isCorrect": true,
+   "why": "Each side gave up part of what they wanted so they could agree.",
+   "gap": "meet someone ____",
+   "gapAnswers": [
+    "halfway"
+   ]
+  },
+  "tm-51": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Shake a leg, or we will miss the school bus!",
+    "Dad told us to shake a leg because the movie was starting in ten minutes."
+   ],
+   "tipKind": "trap",
+   "tip": "This has nothing to do with dancing or moving just one leg. When someone says \"Shake a leg!\", they simply want you to hurry up right now.",
+   "situation": "The taxi is waiting outside, but Leo is still in his pajamas, slowly eating cereal. His mom claps her hands and tells him to hurry.",
+   "sentence": "Shake a leg and take all the time you need, because there is no rush.",
+   "isCorrect": false,
+   "why": "The idiom tells someone to hurry, so it cannot go with taking all the time they need.",
+   "gap": "shake a ____",
+   "gapAnswers": [
+    "leg"
+   ]
+  },
+  "tm-52": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "We got to the station one minute before the train left, so we really cut it close.",
+    "Don't cut it close tomorrow; leave home early so you are not late for the test."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine scissors snipping right beside the edge of a clock, with almost no space left over. If you cut it close, you have almost no time to spare.",
+   "situation": "Nina arrives at the theater just as the lights go down. One more minute of looking for her shoes, and the doors would have been locked.",
+   "sentence": "We reached the airport just five minutes before the gate closed, so we really cut it close.",
+   "isCorrect": true,
+   "why": "Arriving with only five minutes left means there was just barely enough time.",
+   "gap": "cut it ____",
+   "gapAnswers": [
+    "close"
+   ]
+  },
+  "tm-53": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "The teacher wanted to get to the bottom of the missing crayons.",
+    "We called a plumber to get to the bottom of the strange noise in our pipes."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture digging through a deep toy box until you reach the very bottom, where the thing causing all the trouble is hiding. That is finding the real cause.",
+   "situation": "Every morning the kitchen floor is wet, and nobody knows why. Sam decides to check each pipe and cupboard until he discovers what is really causing it.",
+   "sentence": "The mechanic took the engine apart to get to the bottom of the rattling sound.",
+   "isCorrect": true,
+   "why": "He is searching for the real cause of a problem, which is what the idiom means.",
+   "gap": "get to the ____ of",
+   "gapAnswers": [
+    "bottom"
+   ]
+  },
+  "tm-54": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "That final match was one for the ages, and fans still talk about it.",
+    "Grandma's eightieth birthday party was one for the ages."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of a memory so special that people of all ages will still be telling it years from now. Use it for amazing games, parties, shows or performances.",
+   "situation": "The whole town came to the concert, the band played until the stars came out, and people say they will remember that evening for the rest of their lives.",
+   "sentence": "The game was so dull that I forgot it right away; it was one for the ages.",
+   "isCorrect": false,
+   "why": "A game that is forgotten right away is not something people will remember for a long time.",
+   "gap": "one for the ____",
+   "gapAnswers": [
+    "ages"
+   ]
+  },
+  "tm-55": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "Tomorrow is your job interview, so put your best foot forward.",
+    "All the dancers put their best foot forward when the judges arrived."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine stepping into a room with your shiniest shoe first, so people notice it. You show your best side, especially when someone is meeting or judging you.",
+   "situation": "Maya is about to meet her new teammates. She wears a clean uniform, smiles warmly and is extra polite because she wants them to think well of her.",
+   "sentence": "He wanted to put his best foot forward, so he wore a neat shirt to meet her parents.",
+   "isCorrect": true,
+   "why": "Dressing neatly is a way to make a good impression.",
+   "gap": "put one's best ____ forward",
+   "gapAnswers": [
+    "foot"
+   ]
+  },
+  "tm-56": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "I don't mind lending you my books, but I draw the line at lending my diary.",
+    "You have to draw the line somewhere, or the party will cost too much."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a chalk line on the floor: everything on this side is fine, and nothing may cross it. We often say \"draw the line at\" something.",
+   "situation": "Mom is happy for the children to stay up late on Friday, but when they ask to stay up until sunrise, she firmly says no, that is too much.",
+   "sentence": "I draw the line at nothing, so you may do absolutely anything you want in my room.",
+   "isCorrect": false,
+   "why": "The idiom means setting a limit, but this sentence says there is no limit at all.",
+   "gap": "draw the ____",
+   "gapAnswers": [
+    "line"
+   ]
+  },
+  "tm-57": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "A free year of repairs was enough to seal the deal, and we bought the car.",
+    "They shook hands to seal the deal."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture closing an envelope and pressing it shut: now nothing can fall out. When you seal the deal, the agreement is closed and certain.",
+   "situation": "Mr. Park is almost ready to rent the apartment. When the owner offers free parking too, he signs the paper right away, and everything is settled.",
+   "sentence": "The offer of free delivery sealed the deal, and we ordered the new sofa.",
+   "isCorrect": true,
+   "why": "The free delivery was the final thing that made the purchase certain.",
+   "gap": "seal the ____",
+   "gapAnswers": [
+    "deal"
+   ]
+  },
+  "tm-58": {
+   "register": "neutral · adverb phrase",
+   "examples": [
+    "The phone rang in the middle of her speech, but she carried on without missing a beat.",
+    "I asked who ate the cake, and without missing a beat, Sam pointed at the dog."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of a drummer who drops one stick, grabs another and keeps the rhythm perfectly. Someone who does this reacts smoothly and does not hesitate at all.",
+   "situation": "A puppy runs onto the stage during Mr. Lee's lesson. He calmly picks it up, says it is today's helper and continues talking, not pausing for even a second.",
+   "sentence": "When asked a surprise question, she answered correctly without missing a beat.",
+   "isCorrect": true,
+   "why": "She answered at once, with no hesitation.",
+   "gap": "without missing a ____",
+   "gapAnswers": [
+    "beat"
+   ]
+  },
+  "tm-59": {
+   "register": "neutral · adverb or adjective phrase",
+   "examples": [
+    "When Dad called himself the world's best dancer, it was totally tongue in cheek.",
+    "Her tongue-in-cheek advice was to do homework while sleeping."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture someone pushing their tongue into their cheek to stop a laugh while saying something silly with a straight face. They do not mean it seriously.",
+   "situation": "With a perfectly straight face, Uncle Joe announces that his burnt toast deserves a gold medal. His wink tells everyone he is only joking.",
+   "sentence": "The doctor spoke tongue in cheek when she gave the serious warning that she wanted us to follow exactly.",
+   "isCorrect": false,
+   "why": "A serious warning meant to be followed exactly is not said as a joke.",
+   "gap": "tongue in ____",
+   "gapAnswers": [
+    "cheek"
+   ]
+  },
+  "tm-60": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "After a good night's sleep, I feel as fresh as a daisy.",
+    "Grandma walked all morning, yet she still looked fresh as a daisy."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a daisy opening its petals in the morning sun, bright and ready for the day. We say this about a person who feels rested and lively.",
+   "situation": "Jack slept for ten hours. This morning he jumps out of bed, smiling, full of energy and ready to start the day while everyone else is still yawning.",
+   "sentence": "I stayed up all night, and now I am so sleepy and fresh as a daisy.",
+   "isCorrect": false,
+   "why": "The idiom means rested and lively, which is the opposite of being sleepy after no sleep.",
+   "gap": "fresh as a ____",
+   "gapAnswers": [
+    "daisy"
+   ]
+  },
+  "tm-61": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "My aunt has always marched to the beat of a different drum, so she rides a unicycle to work.",
+    "Leo marches to the beat of a different drum and wears two different shoes on purpose."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a parade where everyone steps together, except one happy person following their own drummer. That person does things their own way.",
+   "situation": "All the other kids want the same backpack, but Zoe sews her own from old jeans and does not care at all what anyone else is carrying.",
+   "sentence": "My neighbor marches to the beat of a different drum and grows vegetables on his roof instead of a lawn.",
+   "isCorrect": true,
+   "why": "He does things in his own way, unlike most people.",
+   "gap": "march to the beat of a different ____",
+   "gapAnswers": [
+    "drum"
+   ]
+  },
+  "tm-62": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "When our coach got sick, Maria stepped up to the plate and led the practice.",
+    "It's time for someone to step up to the plate and organize the food drive."
+   ],
+   "tipKind": "tip",
+   "tip": "In baseball, the batter walks up to home plate when it is their turn, and everyone is counting on them. Be that person when you are needed.",
+   "situation": "The group leader is suddenly away on the day of the big presentation. Quiet Omar takes charge, hands out the jobs and gives the opening speech himself.",
+   "sentence": "When the team needed help, he stepped up to the plate by hiding in the back room.",
+   "isCorrect": false,
+   "why": "Hiding avoids responsibility, while the idiom means taking it on.",
+   "gap": "step up to the ____",
+   "gapAnswers": [
+    "plate"
+   ]
+  },
+  "tm-63": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "After cleaning the whole house, I just want to put my feet up.",
+    "Sit down and put your feet up while we wash the dishes."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture yourself sinking into a soft chair with your feet resting on a stool. Your body says the work is done, and now it is time to relax.",
+   "situation": "The party is over and the guests have gone home. Mr. Diaz drops into his armchair, rests his heels on a cushion and lets out a happy sigh.",
+   "sentence": "It's a holiday, so I'm going to put my feet up and do nothing for a while.",
+   "isCorrect": true,
+   "why": "Doing nothing for a while on a holiday is relaxing, which matches the idiom.",
+   "gap": "put one's ____ up",
+   "gapAnswers": [
+    "feet"
+   ]
+  },
+  "tm-64": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "My sister and her husband just brought home their little bundle of joy.",
+    "Everyone at the office sent cards to welcome Sara's new bundle of joy."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a tiny baby wrapped up snugly in a soft blanket, like a small package that makes the whole family happy.",
+   "situation": "Aunt May comes home from the hospital carrying a tiny newborn wrapped in a yellow blanket, and the whole family crowds around to say hello.",
+   "sentence": "The couple can't wait to show everyone their new bundle of joy, who was born on Sunday.",
+   "isCorrect": true,
+   "why": "A child born on Sunday is a new baby, which is what the idiom means.",
+   "gap": "bundle of ____",
+   "gapAnswers": [
+    "joy"
+   ]
+  },
+  "tm-65": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "My teacher went to bat for me when I was blamed for something I didn't do.",
+    "A true friend will go to bat for you when others are unfair."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of a baseball player who takes the bat for a teammate. When you go to bat for someone, you stand up and help them when they need it.",
+   "situation": "The coach wants to drop Eli from the team after one bad game. His friend Jada speaks up, explains that Eli was sick and asks for another chance.",
+   "sentence": "I will go to bat for you by telling everyone that the mistake was all your fault.",
+   "isCorrect": false,
+   "why": "Blaming someone in front of everyone does not support or defend them.",
+   "gap": "go to ____ for someone",
+   "gapAnswers": [
+    "bat"
+   ]
+  },
+  "tm-66": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "Wrapped in his blanket by the window, Max was as snug as a bug in a rug.",
+    "Put on these fuzzy socks and you'll be snug as a bug in a rug."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a tiny bug curled deep inside a thick, soft rug, safe from the cold. The rhyming words snug, bug and rug make it easy to remember.",
+   "situation": "Snow is falling outside, but Lucy is tucked under two thick quilts in her pajamas, warm from head to toe and not wanting to move at all.",
+   "sentence": "The kitten fell asleep inside a warm wool hat, snug as a bug in a rug.",
+   "isCorrect": true,
+   "why": "A kitten asleep in a warm hat is cozy and comfortable.",
+   "gap": "snug as a ____ in a rug",
+   "gapAnswers": [
+    "bug"
+   ]
+  },
+  "tm-67": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Asking who ate the last cookie opened a can of worms, and soon everyone was arguing.",
+    "I don't want to open a can of worms, but I think our schedule has a big mistake."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine opening a can and watching dozens of worms wriggle out in every direction. You cannot easily put them all back, just like a pile of new problems.",
+   "situation": "Dad asks one simple question about who should walk the dog, and suddenly the whole family is fighting about chores, bedtimes and money for an hour.",
+   "sentence": "Her kind answer solved everything and opened a can of worms, so nobody had any more problems.",
+   "isCorrect": false,
+   "why": "The idiom means creating many new problems, not ending them all.",
+   "gap": "open a can of ____",
+   "gapAnswers": [
+    "worms"
+   ]
+  },
+  "tm-68": {
+   "register": "neutral · proverb",
+   "examples": [
+    "Don't worry if you can't play the whole song yet, because Rome wasn't built in a day.",
+    "Our garden still looks bare, but Rome wasn't built in a day."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a huge city with temples, roads and walls going up one stone at a time. Anything great, including your own skills, needs many days of work.",
+   "situation": "After one week of drawing lessons, Priya is upset that her horses still look like dogs. Her teacher smiles and says that real skill takes years of practice.",
+   "sentence": "I finished the whole thing in five minutes, which proves that Rome wasn't built in a day.",
+   "isCorrect": false,
+   "why": "The saying is about big achievements needing a long time, not about finishing something in minutes.",
+   "gap": "Rome wasn't ____ in a day",
+   "gapAnswers": [
+    "built"
+   ]
+  },
+  "tm-69": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The man tried to pull a fast one by selling us an empty box.",
+    "Don't try to pull a fast one on Grandma, because she always notices."
+   ],
+   "tipKind": "trap",
+   "tip": "This is not about doing something quickly. If someone pulls a fast one on you, they trick or cheat you, even if the trick takes a long time.",
+   "situation": "A seller shows Marco a shiny new phone, then secretly slips an old broken one into the bag before taking his money.",
+   "sentence": "He pulled a fast one by charging us for tickets to a show that did not exist.",
+   "isCorrect": true,
+   "why": "Taking money for a show that did not exist is cheating someone.",
+   "gap": "pull a ____ one",
+   "gapAnswers": [
+    "fast"
+   ]
+  },
+  "tm-70": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "Mia is very quick on the uptake, so she learned the new game in one round.",
+    "I'm not very quick on the uptake in the morning, so please explain that again."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of \"uptake\" as taking an idea up into your head. If you are quick at taking it up, you understand things fast.",
+   "situation": "The teacher explains the tricky puzzle only once, and before she has even finished talking, Ravi has figured out how it works and solved it.",
+   "sentence": "He is so quick on the uptake that we had to explain the joke to him five times.",
+   "isCorrect": false,
+   "why": "Needing five explanations shows he understands slowly, not fast.",
+   "gap": "quick on the ____",
+   "gapAnswers": [
+    "uptake"
+   ]
+  },
+  "tm-71": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "I'm a night owl, so I do my best drawing after everyone has gone to bed.",
+    "My roommate is a real night owl who rarely sleeps before two in the morning."
+   ],
+   "tipKind": "tip",
+   "tip": "Owls are awake while most other animals sleep. A person who is still happily busy late at night is just like that owl.",
+   "situation": "It is long past midnight, and Hana is still wide awake, happily painting and humming, because the late hours are when she likes being up the most.",
+   "sentence": "My cousin is a night owl who likes to read long after midnight.",
+   "isCorrect": true,
+   "why": "Enjoying being awake long after midnight is what a night owl does.",
+   "gap": "night ____",
+   "gapAnswers": [
+    "owl"
+   ]
+  },
+  "tm-72": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Please keep a lid on the surprise party until Friday.",
+    "He was so angry that he could barely keep a lid on his temper."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture holding the lid down on a jar full of jumping frogs. As long as the lid stays on, nothing gets out, whether it is a secret or a feeling.",
+   "situation": "Tom knows his sister is getting a kitten for her birthday. All week he bites his lip and says nothing, so that nobody lets her find out.",
+   "sentence": "She could not keep a lid on the secret, so she made sure nobody ever heard it.",
+   "isCorrect": false,
+   "why": "If nobody ever heard the secret, she did keep it hidden, so saying she could not is a contradiction.",
+   "gap": "keep a ____ on",
+   "gapAnswers": [
+    "lid"
+   ]
+  },
+  "tm-73": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "After their big argument, Jake baked cookies for his neighbor to mend fences.",
+    "The two sisters finally mended fences and started talking again."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture two neighbors who quarreled now fixing the broken fence between their yards together. While they repair the wood, they repair the friendship too.",
+   "situation": "Weeks after shouting at each other, Lena brings Noor a small gift and says she is sorry. Soon they are laughing and eating lunch together again.",
+   "sentence": "They decided to mend fences by never speaking to each other again.",
+   "isCorrect": false,
+   "why": "Never speaking again keeps the disagreement going instead of making friends again.",
+   "gap": "mend ____",
+   "gapAnswers": [
+    "fences"
+   ]
+  },
+  "tm-74": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Grandpa is in the kitchen cooking up a storm for the whole family.",
+    "We cooked up a storm last night, so there are plenty of leftovers."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture pots steaming and spoons whirling like a windy storm in the kitchen. The result is a big pile of food. It is only about cooking.",
+   "situation": "Twelve guests are coming, so Uncle Ray spends the whole afternoon in the kitchen making soup, noodles, roast chicken, three salads and two big pies.",
+   "sentence": "Mom cooked up a storm for the holiday, and the table was covered with dishes.",
+   "isCorrect": true,
+   "why": "A table covered with dishes shows that she cooked a large amount of food.",
+   "gap": "cook up a ____",
+   "gapAnswers": [
+    "storm"
+   ]
+  },
+  "tm-75": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "The short trailer really whetted my appetite for the new movie.",
+    "A free sample of mango ice cream whetted our appetite for more."
+   ],
+   "tipKind": "trap",
+   "tip": "Write it \"whet\", not \"wet\". To whet means to sharpen, so a small taste sharpens your hunger and makes you want more.",
+   "situation": "The baker hands Ella one tiny bite of warm cinnamon bread. It is so good that she immediately wants to buy the whole loaf.",
+   "sentence": "The smell of fresh popcorn in the lobby whetted our appetite, and we bought a big bag.",
+   "isCorrect": true,
+   "why": "The smell gave a small hint of the treat that made them want it.",
+   "gap": "whet someone's ____",
+   "gapAnswers": [
+    "appetite"
+   ]
+  },
+  "tm-76": {
+   "register": "informal, often humorous · verb phrase",
+   "examples": [
+    "You just wore two different shoes to school, so I rest my case: you need more sleep.",
+    "She showed us the photo of the messy room and said, \"I rest my case.\""
+   ],
+   "tipKind": "trap",
+   "tip": "\"I rest my case\" does not mean \"I give up\". It means \"See? I was right.\" Lawyers use it when they have finished presenting their evidence.",
+   "situation": "Kim says her brother always forgets things. Just then he walks in and asks where he left his backpack. Kim smiles and says nothing more is needed.",
+   "sentence": "You are right and I was wrong, so I rest my case and accept your idea.",
+   "isCorrect": false,
+   "why": "The idiom means you believe you have proved your own point, not that you are giving in.",
+   "gap": "rest one's ____",
+   "gapAnswers": [
+    "case"
+   ]
+  },
+  "tm-77": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "For the last day of camp, we want to go out with a bang and hold a huge talent show.",
+    "The band went out with a bang by playing their biggest hit with fireworks overhead."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture the last firework of the night: it is the biggest and loudest one. Everyone remembers an ending like that.",
+   "situation": "It is the final performance of the year, so the drummer saves her most amazing solo for last, and the crowd jumps up cheering as the curtain falls.",
+   "sentence": "He wanted to go out with a bang, so he slipped away quietly without anyone noticing.",
+   "isCorrect": false,
+   "why": "Leaving quietly and unnoticed is not an exciting or impressive finish.",
+   "gap": "go out with a ____",
+   "gapAnswers": [
+    "bang"
+   ]
+  },
+  "tm-78": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "You and your brother both laugh at the same silly jokes; you're two of a kind.",
+    "Mia and Zoe are two of a kind, always reading and always late."
+   ],
+   "tipKind": "trap",
+   "tip": "Don't mix it up with \"one of a kind\". \"Two of a kind\" means two people are very similar, while \"one of a kind\" means someone is unlike anybody else.",
+   "situation": "Leo and Max both wear green socks, both love frogs and both hum while they work. Their teacher laughs and says they are exactly alike.",
+   "sentence": "The twins are two of a kind: they both love puzzles and hate getting up early.",
+   "isCorrect": true,
+   "why": "The twins share the same likes and dislikes, so they are very much alike.",
+   "gap": "two of a ____",
+   "gapAnswers": [
+    "kind"
+   ]
+  },
+  "tm-79": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "She cut her teeth on small school plays before she acted in movies.",
+    "My uncle cut his teeth on fixing old bicycles, and now he repairs airplanes."
+   ],
+   "tipKind": "tip",
+   "tip": "Babies chew on things while their first teeth come through. In the same way, the thing you cut your teeth on is where you got your very first practice.",
+   "situation": "Before he became a famous chef, Luis learned all the basics as a young helper making sandwiches at a tiny corner café, his very first job.",
+   "sentence": "The young builder cut his teeth on small garden sheds before he ever designed a house.",
+   "isCorrect": true,
+   "why": "The sheds gave him his first experience of building.",
+   "gap": "cut one's ____ on",
+   "gapAnswers": [
+    "teeth"
+   ]
+  },
+  "tm-80": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I was away for two weeks, so I need some time to get up to speed.",
+    "Our new teammate read all the notes to get up to speed on the project."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture jogging to catch a friend who is already running. Once you match their speed, you know what they know and can work side by side.",
+   "situation": "Ben joins the science club in the middle of the year, so a classmate shows him the notes and explains what everyone has been doing until he understands.",
+   "sentence": "I skipped all the new information on purpose so that I could get up to speed.",
+   "isCorrect": false,
+   "why": "Getting up to speed means learning the latest information, not skipping it.",
+   "gap": "get up to ____",
+   "gapAnswers": [
+    "speed"
+   ]
+  },
+  "tm-81": {
+   "register": "neutral, mainly British · verb phrase",
+   "examples": [
+    "He is so worried about the font that he can't see the wood for the trees.",
+    "Take a break from your notes; right now you can't see the wood for the trees."
+   ],
+   "tipKind": "tip",
+   "tip": "Stand with your nose against one tree and you will never notice the whole forest. Here \"wood\" means a small forest. Americans often say \"forest\" instead.",
+   "situation": "Priya spends hours choosing colors for each heading in her science project, and completely forgets that she has not yet explained what her experiment was about.",
+   "sentence": "She understood the whole plan at once, because she can't see the wood for the trees.",
+   "isCorrect": false,
+   "why": "The idiom means missing the big picture, so it cannot explain why she understood the whole plan.",
+   "gap": "can't see the ____ for the trees",
+   "gapAnswers": [
+    "wood"
+   ]
+  },
+  "tm-82": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "After a relaxing holiday, it's hard to go back to the daily grind.",
+    "Mom took a week off to get away from the daily grind."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture turning the handle of a coffee grinder round and round, the same motion every single day. That is how a dull, tiring routine feels.",
+   "situation": "Every weekday Mr. Cole wakes at five, sits in the same traffic, types the same reports and comes home exhausted, only to do it all again tomorrow.",
+   "sentence": "He is tired of the daily grind of packing the same boxes from morning to night.",
+   "isCorrect": true,
+   "why": "Doing the same tiring work all day, every day, is a dull routine.",
+   "gap": "the daily ____",
+   "gapAnswers": [
+    "grind"
+   ]
+  },
+  "tm-83": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "I gritted my teeth and smiled while my cousin sang the same song ten times.",
+    "The shot will only sting for a second, so just grit your teeth."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture pressing your teeth tightly together so that no complaint can slip out. You do not enjoy what is happening, but you keep going.",
+   "situation": "Maya's neighbor talks on and on about his sock collection. She badly wants to leave, but she stays polite, hides her annoyance and waits until he finishes.",
+   "sentence": "I loved every minute of the party so much that I had to grit my teeth.",
+   "isCorrect": false,
+   "why": "The idiom is used for putting up with something unpleasant, not for enjoying yourself.",
+   "gap": "grit one's ____",
+   "gapAnswers": [
+    "teeth"
+   ]
+  },
+  "tm-84": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "The chess champion finally met her match in a ten-year-old boy.",
+    "I always win at table tennis, but I may meet my match today."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of a match as an equal, like two socks in a matching pair. When you meet your match, you face someone just as good as you, or even better.",
+   "situation": "Rex has never lost an arm-wrestling contest at school. Then a new girl sits down across from him, and he struggles with all his strength but cannot win.",
+   "sentence": "He met his match when he easily beat a beginner who had never played before.",
+   "isCorrect": false,
+   "why": "Easily beating a beginner means the opponent was nowhere near as good as him.",
+   "gap": "meet one's ____",
+   "gapAnswers": [
+    "match"
+   ]
+  },
+  "tm-85": {
+   "register": "proverb · full sentence",
+   "examples": [
+    "Fix that little leak today, because a stitch in time saves nine.",
+    "Dad tightened the loose screw before the chair broke, saying, \"A stitch in time saves nine.\""
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a tiny hole in a sweater. One stitch closes it today, but if you wait, the hole grows and you may need nine stitches.",
+   "situation": "Ella notices a small tear in her backpack. Her grandfather tells her to sew it up today, before it gets bigger and all her books fall out.",
+   "sentence": "We patched the small crack right away, because a stitch in time saves nine.",
+   "isCorrect": true,
+   "why": "Repairing a small crack early prevents a bigger problem.",
+   "gap": "a ____ in time saves nine",
+   "gapAnswers": [
+    "stitch"
+   ]
+  },
+  "tm-86": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "We fixed the small leak right away to nip the problem in the bud.",
+    "When the two boys started teasing each other, the teacher nipped it in the bud."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a gardener pinching off a weed while it is still a tiny bud. If you stop trouble that early, it never gets the chance to grow.",
+   "situation": "Dad notices a tiny tear in the tent. He patches it that very afternoon, before the wind can turn it into a huge rip.",
+   "sentence": "The coach heard the first complaints and held a team talk to nip the problem in the bud.",
+   "isCorrect": true,
+   "why": "The coach acted early, before the problem could grow.",
+   "gap": "nip something in the ____",
+   "gapAnswers": [
+    "bud"
+   ]
+  },
+  "tm-87": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "When the champion made two mistakes, the other players saw blood in the water.",
+    "The company's bad news was blood in the water, and its rivals quickly went after its customers."
+   ],
+   "tipKind": "tip",
+   "tip": "Sharks rush toward the smell of blood. In the same way, rivals push harder as soon as they notice that someone is weak. People often \"smell\" or \"see\" it.",
+   "situation": "During the chess final, the leading player starts sweating and loses her queen. Her opponent notices she is shaken, leans forward and begins attacking much more boldly.",
+   "sentence": "Everyone saw blood in the water, so they kindly stopped competing and helped him win.",
+   "isCorrect": false,
+   "why": "The idiom describes rivals moving in on a weak person, not helping that person.",
+   "gap": "____ in the water",
+   "gapAnswers": [
+    "blood"
+   ]
+  },
+  "tm-88": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Could you put in a good word for me with the coach?",
+    "My neighbor put in a good word for my sister, and she got the job."
+   ],
+   "tipKind": "trap",
+   "tip": "Don't leave out \"good\". Say \"put in a good word for someone\", meaning you praise that person to somebody who can give them a chance.",
+   "situation": "Omar wants to help at the animal shelter. His friend already volunteers there, so she tells the manager that Omar is gentle, reliable and wonderful with dogs.",
+   "sentence": "Mr. Tan put in a good word for me, telling the manager how hard I work.",
+   "isCorrect": true,
+   "why": "He praised the speaker to someone who could help.",
+   "gap": "put in a good ____",
+   "gapAnswers": [
+    "word"
+   ]
+  },
+  "tm-89": {
+   "register": "neutral · proverb",
+   "examples": [
+    "Be kind to the new student, because what goes around comes around.",
+    "He never helped anyone move, and now nobody will help him; what goes around comes around."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a boomerang: whatever you throw out into the world curves back to you. Kindness tends to return, and so does unkindness.",
+   "situation": "Last winter Rosa shoveled snow for her elderly neighbor. This spring, when Rosa breaks her arm, that same neighbor brings her dinner every night.",
+   "sentence": "She was rude to everyone and later found herself treated rudely, because what goes around comes around.",
+   "isCorrect": true,
+   "why": "The way she treated others came back to her, which is exactly what the saying means.",
+   "gap": "what goes ____ comes around",
+   "gapAnswers": [
+    "around"
+   ]
+  },
+  "tm-90": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "You broke the rule on video, so you do not have a leg to stand on.",
+    "Without the receipt, we will not have a leg to stand on if the shop says no."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a table with no legs: it falls flat at once. An argument with no facts to hold it up falls down the same way.",
+   "situation": "Tim insists he never touched the cookies, but there are crumbs on his shirt, chocolate on his chin and the empty box under his pillow.",
+   "sentence": "The photos prove he was wrong, so he does not have a leg to stand on.",
+   "isCorrect": true,
+   "why": "With clear proof against him, he has nothing to support his side.",
+   "gap": "not have a ____ to stand on",
+   "gapAnswers": [
+    "leg"
+   ]
+  },
+  "tm-91": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Who put you up to this silly trick?",
+    "My cousin put me up to hiding Dad's slippers."
+   ],
+   "tipKind": "trap",
+   "tip": "The person goes in the middle: \"She put me up to it.\" Don't confuse it with \"put up with something\", which means to accept something annoying.",
+   "situation": "Little Ben draws a mustache on a family photo. He admits that his big sister whispered the idea to him and kept telling him to do it.",
+   "sentence": "My mom put me up to cleaning my teeth because it is good for my health.",
+   "isCorrect": false,
+   "why": "The idiom is for urging someone into mischief, not for telling them to do something healthy.",
+   "gap": "____ someone up to something",
+   "gapAnswers": [
+    "put"
+   ]
+  },
+  "tm-92": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "If you start copying homework, you don't want to go down that road.",
+    "We could argue about who started it, but let's not go down that road."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture choosing a bumpy path that leads somewhere you don't want to be. We often say \"Let's not go down that road\" to stop a bad idea early.",
+   "situation": "Two friends start to bring up an old quarrel at lunch. One stops and suggests they leave that subject alone, because it will only make them upset again.",
+   "sentence": "Skipping practice may seem easy, but if you go down that road, you will soon fall behind.",
+   "isCorrect": true,
+   "why": "It means choosing a course of action that leads to trouble.",
+   "gap": "go down that ____",
+   "gapAnswers": [
+    "road"
+   ]
+  },
+  "tm-93": {
+   "register": "informal proverb · full sentence",
+   "examples": [
+    "Call the company again, because the squeaky wheel gets the grease.",
+    "He complained every day and got a new desk first; the squeaky wheel gets the grease."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a cart with four wheels. Only the noisy one gets oiled, because its squeaking cannot be ignored. Speaking up often brings help faster.",
+   "situation": "Several customers wait quietly for their food. One man keeps calling the waiter and complaining loudly, and his meal arrives before anyone else's.",
+   "sentence": "Stay silent and never ask for anything, because the squeaky wheel gets the grease.",
+   "isCorrect": false,
+   "why": "The proverb says that speaking up gets attention, so it is no reason to stay silent.",
+   "gap": "the squeaky ____ gets the grease",
+   "gapAnswers": [
+    "wheel"
+   ]
+  },
+  "tm-94": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "Putting a bucket under the leaky roof is only a band-aid solution.",
+    "Giving everyone free snacks is a band-aid solution if they are unhappy about the long hours."
+   ],
+   "tipKind": "tip",
+   "tip": "A small sticky bandage can cover a cut, but it cannot heal a broken bone. A fix like that hides the problem while the real cause stays.",
+   "situation": "The old chair wobbles because one leg is cracked. Jon slides a folded napkin under it, which helps for a day, but the crack keeps getting bigger.",
+   "sentence": "Replacing the whole broken engine was a band-aid solution that ended the trouble forever.",
+   "isCorrect": false,
+   "why": "A repair that ends the trouble forever solves the real problem, so it is not just a quick fix.",
+   "gap": "band-aid ____",
+   "gapAnswers": [
+    "solution"
+   ]
+  },
+  "tm-95": {
+   "register": "neutral · adjective phrase",
+   "examples": [
+    "The judges checked the contest and found that everything was above board.",
+    "We want our club's money to be completely above board, so anyone can see the records."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture card players who keep their hands above the table, or board, where everyone can see them. Nothing is hidden, so nobody can cheat.",
+   "situation": "The class treasurer shows every receipt, counts the coins in front of everyone and answers each question honestly, so nobody has any reason to be suspicious.",
+   "sentence": "Every vote was counted in public, so the election was completely above board.",
+   "isCorrect": true,
+   "why": "Counting in public means everything was honest and open.",
+   "gap": "above ____",
+   "gapAnswers": [
+    "board"
+   ]
+  },
+  "tm-96": {
+   "register": "neutral · proverb",
+   "examples": [
+    "All the chess lovers sit at the same lunch table; birds of a feather flock together.",
+    "Birds of a feather flock together, so it's no surprise that the two joggers became friends."
+   ],
+   "tipKind": "tip",
+   "tip": "Look at a flock in the sky: sparrows fly with sparrows and geese fly with geese. People who share interests or habits gather in the same way.",
+   "situation": "At the big picnic, everyone who loves comic books somehow ends up on the same blanket, chatting happily about their favorite heroes.",
+   "sentence": "They have nothing in common and avoid each other, which shows that birds of a feather flock together.",
+   "isCorrect": false,
+   "why": "The saying is about similar people spending time together, not different people avoiding each other.",
+   "gap": "birds of a ____ flock together",
+   "gapAnswers": [
+    "feather"
+   ]
+  },
+  "tm-97": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "After ten years of hard work, Carla is now top dog at the company.",
+    "Everyone wants to be top dog on the debate team."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a pack of dogs where one sits proudly in front and the others follow. That one is in charge of the group.",
+   "situation": "In the office, one woman makes all the big decisions. When she speaks, everyone else stops talking, listens carefully and does what she says.",
+   "sentence": "As the newest helper who only takes orders from everyone, he is clearly top dog.",
+   "isCorrect": false,
+   "why": "Someone who takes orders from everyone is not the most powerful person in the group.",
+   "gap": "top ____",
+   "gapAnswers": [
+    "dog"
+   ]
+  },
+  "tm-98": {
+   "register": "American slang · verb phrase",
+   "examples": [
+    "The truck driver put the hammer down on the empty highway to make up lost time.",
+    "Once the race began, she put the hammer down and flew around the track."
+   ],
+   "tipKind": "trap",
+   "tip": "This is about speed, not about being strict. \"Put the hammer down\" means to press the gas pedal hard. To stop bad behavior firmly, say \"put your foot down\".",
+   "situation": "On a long, straight race track, the driver presses the gas pedal all the way to the floor, and her car shoots ahead at top speed.",
+   "sentence": "The class was noisy, so the teacher put the hammer down and gave everyone a strict new rule.",
+   "isCorrect": false,
+   "why": "The idiom means to drive at full speed, not to act strictly.",
+   "gap": "put the ____ down",
+   "gapAnswers": [
+    "hammer"
+   ]
+  },
+  "tm-99": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "When the team captain started picking up litter, everyone else decided to follow suit.",
+    "One shop lowered its prices, and the others were quick to follow suit."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of a card game: one player puts down a heart, and the next player puts down a heart too. When you follow suit, you copy the move just made.",
+   "situation": "At a meeting, the boss takes off her shoes to get comfortable. A moment later, every other person around the table does exactly the same.",
+   "sentence": "Ben ordered a salad, and I decided to follow suit and ordered one too.",
+   "isCorrect": true,
+   "why": "Ordering the same food right after Ben is doing what he has just done.",
+   "gap": "follow ____",
+   "gapAnswers": [
+    "suit"
+   ]
+  },
+  "tm-100": {
+   "register": "informal, humorous · noun phrase",
+   "examples": [
+    "I'm no spring chicken, so my knees complain when I get out of bed.",
+    "Our coach is no spring chicken, but she can still beat us at tennis."
+   ],
+   "tipKind": "trap",
+   "tip": "It can sound rude when you say it about someone else. People mostly use it jokingly about themselves: \"I'm no spring chicken anymore.\"",
+   "situation": "Uncle Joe, who has grey hair and stiff knees, laughs that he cannot get up from the floor as fast as he did at twenty.",
+   "sentence": "The new boy is only six, so he is clearly no spring chicken.",
+   "isCorrect": false,
+   "why": "A six-year-old is very young, and the idiom describes someone who is not young anymore.",
+   "gap": "no spring ____",
+   "gapAnswers": [
+    "chicken"
+   ]
+  },
+  "tm-101": {
+   "register": "neutral, sometimes critical · adjective phrase",
+   "examples": [
+    "My grandfather is set in his ways and will only drink tea from his blue mug.",
+    "I tried to show Dad a new route to work, but he is too set in his ways."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture jelly that has set and cannot change its shape. A person who is set in their ways keeps doing things in exactly the same manner.",
+   "situation": "Every morning for forty years, Mr. Lee has eaten the same breakfast in the same chair, and he refuses to try anything different.",
+   "sentence": "My uncle is set in his ways and refuses to give up his old radio routine.",
+   "isCorrect": true,
+   "why": "Refusing to change a routine is exactly what the idiom describes.",
+   "gap": "set in one's ____",
+   "gapAnswers": [
+    "ways"
+   ]
+  },
+  "tm-102": {
+   "register": "proverb · full sentence",
+   "examples": [
+    "You miss your old friends now, but time heals all wounds.",
+    "Grandma says time heals all wounds, and a year later I do feel much better."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of a scraped knee that slowly gets better day by day. Sad feelings can heal slowly too. People say this to comfort someone.",
+   "situation": "Lena cried for weeks after her best friend moved away. Months later, she can think about their games and smile instead of feeling so sad.",
+   "sentence": "I know the goodbye still hurts, but time heals all wounds.",
+   "isCorrect": true,
+   "why": "It comforts someone by saying the sad feeling will fade.",
+   "gap": "time ____ all wounds",
+   "gapAnswers": [
+    "heals"
+   ]
+  },
+  "tm-103": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I forgot about the toast, and it burned to a crisp.",
+    "Turn down the heat, or you will burn the pancakes to a crisp."
+   ],
+   "tipKind": "trap",
+   "tip": "Use it for things that heat can actually blacken, usually food. Don't say a plan or a reputation was burned to a crisp; say it was ruined.",
+   "situation": "Dad left the cookies in the oven for an hour. Now they are black, hard and smoky, and nobody can eat a single bite.",
+   "sentence": "When the game was canceled, our weekend plan burned to a crisp.",
+   "isCorrect": false,
+   "why": "The idiom is for food or other things damaged by heat, not for a plan.",
+   "gap": "burn to a ____",
+   "gapAnswers": [
+    "crisp"
+   ]
+  },
+  "tm-104": {
+   "register": "informal, business · verb phrase",
+   "examples": [
+    "We're thrilled that you've agreed to come on board as our new designer.",
+    "The garden project grew quickly after three neighbors decided to come on board."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a crew reaching out to help you step onto their boat. Once you come on board, you travel and work together with them.",
+   "situation": "A busy group building a school playground is delighted when Maria agrees to join them and offers to help with the painting every weekend.",
+   "sentence": "We hope more volunteers will come on board and help us run the food drive.",
+   "isCorrect": true,
+   "why": "The volunteers are being invited to join the project, which is what the idiom means.",
+   "gap": "come on ____",
+   "gapAnswers": [
+    "board"
+   ]
+  },
+  "tm-105": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "We were two points behind, so we decided to go for broke in the last minute.",
+    "Instead of playing it safe, she chose to go for broke and entered the hardest event."
+   ],
+   "tipKind": "trap",
+   "tip": "It does not mean trying to become poor. \"Broke\" here hints at risking so much that you could end up with nothing, all for a big win.",
+   "situation": "In the last seconds of the match, the team sends every player forward to attack, knowing they might lose badly but could also win it all.",
+   "sentence": "He decided to go for broke, so he played very carefully and took no chances.",
+   "isCorrect": false,
+   "why": "Playing carefully with no chances taken is the opposite of risking everything to win.",
+   "gap": "go for ____",
+   "gapAnswers": [
+    "broke"
+   ]
+  },
+  "tm-106": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "When a reporter criticized their teammate, the players quickly began to close ranks around him.",
+    "Families often close ranks when one of them is in trouble."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture soldiers in rows stepping closer so there are no gaps. When friends close ranks, nobody outside can get through to hurt one of them.",
+   "situation": "Some strangers start saying unkind things about Sam, and right away his friends stand together beside him and all speak up in his defense.",
+   "sentence": "When outsiders attacked their plan, the committee members decided to close ranks.",
+   "isCorrect": true,
+   "why": "The members are uniting to support each other against criticism.",
+   "gap": "close ____",
+   "gapAnswers": [
+    "ranks"
+   ]
+  },
+  "tm-107": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "The child tried to play one parent off against another to get more screen time.",
+    "She asked two shops for prices so she could play one off against another."
+   ],
+   "tipKind": "trap",
+   "tip": "Don't drop \"off\". The pattern is \"play A off against B\". You are not playing a game against them; you are using each one to pressure the other.",
+   "situation": "Max tells Mom that Dad already said yes, then tells Dad that Mom agreed. He hopes their confusion will get him a new video game.",
+   "sentence": "He likes to play one friend off against another so that both will try harder to please him.",
+   "isCorrect": true,
+   "why": "He makes his friends compete for his own benefit.",
+   "gap": "____ one off against another",
+   "gapAnswers": [
+    "play"
+   ]
+  },
+  "tm-108": {
+   "register": "informal, mainly British and Australian · adverb phrase",
+   "examples": [
+    "Don't go at your homework like a bull at a gate; read the questions first.",
+    "He rushed into the repair like a bull at a gate and broke another part."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a bull charging straight at a closed gate instead of waiting for someone to open it. It uses lots of force and no thought.",
+   "situation": "Without reading the instructions, Pete grabs the pieces of the new bookshelf and starts forcing them together as fast as he can. Soon everything is back to front.",
+   "sentence": "She studied the map carefully for an hour, like a bull at a gate, before taking a step.",
+   "isCorrect": false,
+   "why": "The idiom means rushing in without thinking, which is the opposite of careful study.",
+   "gap": "like a ____ at a gate",
+   "gapAnswers": [
+    "bull"
+   ]
+  },
+  "tm-109": {
+   "register": "neutral, slightly formal · verb phrase",
+   "examples": [
+    "After a week of silence, Mia decided to extend an olive branch and invited her sister to lunch.",
+    "The two companies were still arguing until one agreed to extend an olive branch."
+   ],
+   "tipKind": "tip",
+   "tip": "The olive branch is a well-known sign of peace. Picture holding one out to someone you argued with, as if to say, \"Let's be friends again.\"",
+   "situation": "Two brothers have not spoken since their argument. Today, one knocks on the other's door with his favorite snack and says he wants to be friends again.",
+   "sentence": "He decided to extend an olive branch by apologizing and asking his friend to start over.",
+   "isCorrect": true,
+   "why": "Apologizing and asking to start over is a clear offer to make peace.",
+   "gap": "extend an olive ____",
+   "gapAnswers": [
+    "branch"
+   ]
+  },
+  "tm-110": {
+   "register": "informal, American · adjective phrase",
+   "examples": [
+    "With a job she loves and a house by the lake, she has it made in the shade.",
+    "Finish your project early and you'll have it made in the shade all weekend."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine relaxing under a cool tree on a hot day while others sweat in the sun. We often say someone \"has it made in the shade\".",
+   "situation": "Grandpa is retired. He has a cozy cottage, plenty of free afternoons, good friends next door and not a single worry in the world.",
+   "sentence": "Now that all my exams are passed and summer is here, I have it made in the shade.",
+   "isCorrect": true,
+   "why": "The speaker is in a comfortable, successful position with no worries.",
+   "gap": "made in the ____",
+   "gapAnswers": [
+    "shade"
+   ]
+  },
+  "tm-111": {
+   "register": "informal · saying",
+   "examples": [
+    "The lead singer has a cold, but the show must go on.",
+    "Half our decorations fell down before the party, but the show must go on."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture actors who keep performing even when a piece of the scenery falls over. We say this for plays, parties, work or any plan that hits a problem.",
+   "situation": "The lights fail in the middle of the school concert, but the children pick up flashlights and keep singing so the audience is not disappointed.",
+   "sentence": "The pianist is sick, but the show must go on, so we will play without her.",
+   "isCorrect": true,
+   "why": "They are continuing the performance despite a problem, which is what the saying means.",
+   "gap": "the ____ must go on",
+   "gapAnswers": [
+    "show"
+   ]
+  },
+  "tm-112": {
+   "register": "informal, American · adjective phrase",
+   "examples": [
+    "The parents came to the meeting loaded for bear, with pages of complaints.",
+    "Our debate team arrived loaded for bear and ready to answer every point."
+   ],
+   "tipKind": "trap",
+   "tip": "\"Loaded\" alone can mean very rich, but \"loaded for bear\" has nothing to do with money. It means you are ready for a tough fight or argument.",
+   "situation": "Ms. Ortiz expects the committee to reject her idea, so she arrives with three folders of facts, an answer for every objection and a determined look.",
+   "sentence": "He just won a big prize, so now he is loaded for bear and can buy anything.",
+   "isCorrect": false,
+   "why": "The idiom means ready for a confrontation, not having lots of money.",
+   "gap": "loaded for ____",
+   "gapAnswers": [
+    "bear"
+   ]
+  },
+  "tm-113": {
+   "register": "informal, American · noun phrase",
+   "examples": [
+    "This last question is for all the marbles.",
+    "The two teams meet on Friday, and the winner takes all the marbles."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a game of marbles where the winner of the last round scoops up every single one. We often say something is \"for all the marbles\".",
+   "situation": "It is the final round of the quiz. Both teams have the same score, and whoever answers next will win the trophy and the entire prize.",
+   "sentence": "The championship comes down to one last race for all the marbles.",
+   "isCorrect": true,
+   "why": "The last race decides who wins everything.",
+   "gap": "all the ____",
+   "gapAnswers": [
+    "marbles"
+   ]
+  },
+  "tm-114": {
+   "register": "informal, American · verb phrase",
+   "examples": [
+    "People who talk during movies really grind my gears.",
+    "It grinds his gears when someone leaves the cap off the toothpaste."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine the gears in a machine scraping together with an awful noise. Something that annoys you feels just as rough. Ask, \"What grinds your gears?\"",
+   "situation": "Every morning, Dana's roommate finishes the milk and puts the empty carton back in the fridge. Dana is thoroughly irritated by it.",
+   "sentence": "I had to grind my gears all night to finish the project on time.",
+   "isCorrect": false,
+   "why": "The idiom means to annoy someone, not to work very hard.",
+   "gap": "grind one's ____",
+   "gapAnswers": [
+    "gears"
+   ]
+  },
+  "tm-115": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "We're going to pull out all the stops to make Grandma's birthday special.",
+    "The team pulled out all the stops and finished the project a day early."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture an organ player pulling out every knob, called a stop, so that all the pipes play at once and make the biggest sound possible.",
+   "situation": "To win the baking contest, Rita practises for weeks, buys the finest ingredients, asks her aunt for advice, and decorates every cake by hand.",
+   "sentence": "We pulled out all the stops for the wedding, from fresh flowers to a live band.",
+   "isCorrect": true,
+   "why": "Arranging so many special things shows they did everything possible to succeed.",
+   "gap": "pull out all the ____",
+   "gapAnswers": [
+    "stops"
+   ]
+  },
+  "tm-116": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The hotel staff will bend over backwards to make sure you enjoy your stay.",
+    "I bend over backwards to help him, and he never even says thank you."
+   ],
+   "tipKind": "trap",
+   "tip": "It is not about exercise or being flexible. It is usually followed by \"to\" and an action: \"She bent over backwards to help us.\"",
+   "situation": "A guest wants a special meal late at night, so the cook goes to two shops, makes it fresh, and serves it with a warm smile.",
+   "sentence": "She bent over backwards to help us by ignoring every question we asked.",
+   "isCorrect": false,
+   "why": "Ignoring every question is no effort to help at all.",
+   "gap": "bend over ____",
+   "gapAnswers": [
+    "backwards"
+   ]
+  },
+  "tm-117": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "When the company started losing money, several managers decided to jump ship.",
+    "Please don't jump ship now, because the team needs you to fix this mistake."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a sailor leaping off a boat as soon as it starts to leak, leaving everyone else to deal with the water.",
+   "situation": "As soon as the club's big event starts going badly, Kevin quits without warning and joins another club, leaving his friends to sort out the mess.",
+   "sentence": "Even when the business was in trouble, Omar refused to jump ship and stayed to help.",
+   "isCorrect": true,
+   "why": "Refusing to leave during trouble correctly uses the idea of not abandoning the group.",
+   "gap": "jump ____",
+   "gapAnswers": [
+    "ship"
+   ]
+  },
+  "tm-118": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "That was a close call; I almost sent the email to the wrong person.",
+    "We caught the last train with ten seconds to spare, which was a close call."
+   ],
+   "tipKind": "trap",
+   "tip": "It is not a phone call from a nearby friend. It means you only just escaped trouble, and you often say it with relief: \"That was a close call!\"",
+   "situation": "Dad's coffee mug tips off the edge of the desk, but he grabs it just before it spills all over his important papers.",
+   "sentence": "It was a close call when the vase wobbled, but I caught it before it broke.",
+   "isCorrect": true,
+   "why": "The vase very nearly broke, which is exactly what the idiom describes.",
+   "gap": "a close ____",
+   "gapAnswers": [
+    "call"
+   ]
+  },
+  "tm-119": {
+   "register": "neutral · noun phrase",
+   "examples": [
+    "As a parting shot, he said our office coffee was the worst he had ever tasted.",
+    "She grabbed her coat and fired a parting shot about my messy desk."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of someone with one hand on the door who turns around to throw one last stinging comment, then leaves before anyone can answer.",
+   "situation": "After an argument, Tara walks to the door, turns her head, says \"At least I can cook!\" and leaves before her brother can reply.",
+   "sentence": "His parting shot was a warm hug and a promise to miss us all very much.",
+   "isCorrect": false,
+   "why": "A warm hug and kind words are not a sharp or hurtful last remark.",
+   "gap": "a parting ____",
+   "gapAnswers": [
+    "shot"
+   ]
+  },
+  "tm-120": {
+   "register": "neutral · noun phrase",
+   "examples": [
+    "\"You look great for once\" is a backhanded compliment if I ever heard one.",
+    "He gave me a backhanded compliment by saying my cooking was better than he expected."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a pat on the back that turns into a little flick. The words start out sounding nice, but the ending stings.",
+   "situation": "A coworker smiles and says, \"Your presentation was surprisingly good. I didn't think you could do it!\" You are not sure whether to say thank you.",
+   "sentence": "\"You're the kindest person I know\" is a backhanded compliment that made her feel wonderful.",
+   "isCorrect": false,
+   "why": "That remark is pure praise with no hidden insult in it.",
+   "gap": "backhanded ____",
+   "gapAnswers": [
+    "compliment"
+   ]
+  },
+  "tm-121": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "Her idea of serving breakfast at midnight sounded completely off the wall.",
+    "My uncle tells off the wall stories about cows that can play the piano."
+   ],
+   "tipKind": "trap",
+   "tip": "It does not mean something has fallen from a wall. It describes ideas, jokes or behaviour that are surprisingly odd, sometimes in a fun way.",
+   "situation": "In a serious planning meeting, Ben suggests that the whole office should wear pirate hats and communicate only by singing. Everyone stares at him.",
+   "sentence": "His plan was so off the wall that it was exactly what everyone does every day.",
+   "isCorrect": false,
+   "why": "Something everyone does daily is ordinary, not strange.",
+   "gap": "off the ____",
+   "gapAnswers": [
+    "wall"
+   ]
+  },
+  "tm-122": {
+   "register": "literary · adverb phrase",
+   "examples": [
+    "When the losers started getting prizes, I felt we had gone through the looking glass.",
+    "Reading those bizarre new rules was like stepping through the looking glass."
+   ],
+   "tipKind": "tip",
+   "tip": "In the story by Lewis Carroll, Alice climbs through a mirror into a world where things work backward. Use it when real life suddenly seems that strange.",
+   "situation": "At the office, workers are now praised for arriving late and scolded for finishing early. Nina feels she has entered a bizarre world where everything is backward.",
+   "sentence": "When the dog started taking its owner for a walk, we knew we were through the looking glass.",
+   "isCorrect": true,
+   "why": "A dog walking its owner is a strange reversal of normal life.",
+   "gap": "through the looking ____",
+   "gapAnswers": [
+    "glass"
+   ]
+  },
+  "tm-123": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "His plan to become a millionaire by selling pet rocks is just pie in the sky.",
+    "Free ice cream every day sounds lovely, but it's pie in the sky."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a delicious pie floating high among the clouds. It looks wonderful, but you will never be able to reach it and take a bite.",
+   "situation": "Max says he will build a castle with a roller coaster inside next month, although he has no money and has never built anything before.",
+   "sentence": "The new library is pie in the sky, because it opened last week and we visit daily.",
+   "isCorrect": false,
+   "why": "The library already exists, so it is not a hope that will never come true.",
+   "gap": "pie in the ____",
+   "gapAnswers": [
+    "sky"
+   ]
+  },
+  "tm-124": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "He says the prize was silly anyway, but that's just sour grapes.",
+    "It sounds like sour grapes when she calls the job boring after not getting it."
+   ],
+   "tipKind": "tip",
+   "tip": "Remember the fable of the fox who could not reach some grapes. He walked away saying they were probably sour anyway.",
+   "situation": "Jake did not get picked for the team. Now he tells everyone that the team is terrible and he never wanted to play for it anyway.",
+   "sentence": "Calling the sold-out concert boring after failing to get a ticket is just sour grapes.",
+   "isCorrect": true,
+   "why": "The speaker pretends not to want something that was impossible to get.",
+   "gap": "sour ____",
+   "gapAnswers": [
+    "grapes"
+   ]
+  },
+  "tm-125": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "I've been feeling out of sorts all day, so I think I'll go to bed early.",
+    "The baby is a bit out of sorts because she missed her nap."
+   ],
+   "tipKind": "trap",
+   "tip": "It has nothing to do with sorting things into groups. Use it with \"feel\", \"seem\" or \"be\" when someone is not quite their usual cheerful, healthy self.",
+   "situation": "Emma has a mild headache, snaps at her best friend for no reason, and does not even feel like playing her favorite game today.",
+   "sentence": "I woke up full of energy and joy, feeling completely out of sorts.",
+   "isCorrect": false,
+   "why": "Being full of energy and joy is the opposite of feeling unwell or grumpy.",
+   "gap": "out of ____",
+   "gapAnswers": [
+    "sorts"
+   ]
+  },
+  "tm-126": {
+   "register": "neutral, critical · noun phrase",
+   "examples": [
+    "Don't be fooled by his crocodile tears; he isn't sorry at all.",
+    "She cried crocodile tears until her mother agreed to buy the toy."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a crocodile weeping while it licks its lips. The tears may look sad, but there is no real sorrow behind them.",
+   "situation": "Leo sobs loudly after breaking his sister's toy, but he keeps peeking through his fingers to see whether Mom believes he is sorry.",
+   "sentence": "Her crocodile tears showed how deeply and honestly she missed her old friend.",
+   "isCorrect": false,
+   "why": "The idiom means the sadness is fake, so it cannot show honest feelings.",
+   "gap": "crocodile ____",
+   "gapAnswers": [
+    "tears"
+   ]
+  },
+  "tm-127": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "We have one week to beat this school play into shape.",
+    "The new coach soon beat the weak team into shape with daily practice."
+   ],
+   "tipKind": "trap",
+   "tip": "No hitting is involved, and it does not mean forcing someone to obey. It means improving something until it reaches a good standard. \"Whip into shape\" means the same.",
+   "situation": "The choir sounds terrible, and the concert is next month. Their leader schedules extra practices and patiently works on every song until they sound really good.",
+   "sentence": "The boss beat the workers into shape so that they would never dare to disagree with him.",
+   "isCorrect": false,
+   "why": "The idiom is about bringing something up to a good standard, not forcing people to obey.",
+   "gap": "beat into ____",
+   "gapAnswers": [
+    "shape"
+   ]
+  },
+  "tm-128": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "As the newest employee, I'm at the bottom of the pecking order.",
+    "It didn't take the puppy long to learn the pecking order in our house."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a group of hens: the boss hen pecks the others and eats first, and each hen knows who comes before and after her.",
+   "situation": "In the office, the director gets the big room by the window, senior staff choose their desks next, and the new intern gets a stool near the door.",
+   "sentence": "The pecking order on our menu lists the snacks from sweetest to saltiest.",
+   "isCorrect": false,
+   "why": "The idiom ranks the importance of members in a group, not the taste of snacks.",
+   "gap": "pecking ____",
+   "gapAnswers": [
+    "order"
+   ]
+  },
+  "tm-129": {
+   "register": "formal, literary · adverb phrase",
+   "examples": [
+    "My grandparents built this farm by the sweat of their brow.",
+    "He is proud that he earned every dollar by the sweat of his brow."
+   ],
+   "tipKind": "tip",
+   "tip": "Your brow is your forehead. Picture someone wiping drops of sweat from it after a long day of work, then looking proudly at what they made.",
+   "situation": "With no help from anyone, Carlos spent years laying bricks every day until he had saved enough to buy a small house for his family.",
+   "sentence": "He bought his first truck by the sweat of his brow, working two jobs for years.",
+   "isCorrect": true,
+   "why": "Years of work at two jobs means he got the truck through his own effort.",
+   "gap": "by the sweat of one's ____",
+   "gapAnswers": [
+    "brow"
+   ]
+  },
+  "tm-130": {
+   "register": "informal, humorous · verb phrase",
+   "examples": [
+    "My teenage cousins are eating us out of house and home.",
+    "That hungry puppy will eat you out of house and home!"
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a guest who eats everything in the kitchen and then starts looking hungrily at the walls. We say it jokingly about people or pets with huge appetites.",
+   "situation": "Uncle Bo has been visiting for a week. He has emptied the fridge twice, finished every snack in the cupboard and is asking what is for dinner.",
+   "sentence": "Our guests have such big appetites that they are eating us out of house and home.",
+   "isCorrect": true,
+   "why": "The guests are eating huge amounts of their hosts' food.",
+   "gap": "eat someone out of ____ and home",
+   "gapAnswers": [
+    "house"
+   ]
+  },
+  "tm-131": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "Raising three children alone is a hard row to hoe.",
+    "The new owners have a hard row to hoe if they want to save the shop."
+   ],
+   "tipKind": "trap",
+   "tip": "Say \"row\", not \"road\". Think of a farmer using a hoe to dig along a long row of rocky, weedy soil.",
+   "situation": "Priya has just moved to a new country with no job, little money, and two children to look after. The coming year will be very tough.",
+   "sentence": "Winning the game was a hard row to hoe, since we scored ten goals without even trying.",
+   "isCorrect": false,
+   "why": "Scoring without trying is very easy, and the idiom describes something very difficult.",
+   "gap": "a hard row to ____",
+   "gapAnswers": [
+    "hoe"
+   ]
+  },
+  "tm-132": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The beauty of the mountains will bowl you over.",
+    "Her kindness completely bowled me over when I first arrived."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture bowling pins tumbling when the ball hits them. Something amazing can hit you so hard that you almost fall over with surprise.",
+   "situation": "Nora opens the door and finds all her old school friends there with a cake. She is so amazed and touched that she cannot speak.",
+   "sentence": "The dull film bowled me over so much that I fell asleep halfway through.",
+   "isCorrect": false,
+   "why": "A dull film that puts you to sleep does not surprise or impress you.",
+   "gap": "____ someone over",
+   "gapAnswers": [
+    "bowl"
+   ]
+  },
+  "tm-133": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "The dog has barked all night, and I'm at my wits' end.",
+    "Her parents were at their wits' end because the baby would not stop crying."
+   ],
+   "tipKind": "tip",
+   "tip": "Your wits are your clever thinking. When you reach the end of them, you have used up every idea and do not know what to try next.",
+   "situation": "Sam has searched the whole house three times for his passport, the flight leaves tonight, and he has no idea where else to look.",
+   "sentence": "Relaxing on the beach without a single worry, she was clearly at her wits' end.",
+   "isCorrect": false,
+   "why": "Someone with no worries is calm, not desperate for a solution.",
+   "gap": "at one's wits' ____",
+   "gapAnswers": [
+    "end"
+   ]
+  },
+  "tm-134": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The last question on the test really threw me for a loop.",
+    "Don't let a sudden change of plans throw you for a loop."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a roller coaster suddenly flipping you upside down in a loop. For a moment you do not know which way is up.",
+   "situation": "Dana expects a normal Monday, but her boss announces that the office is moving to another city next week. She sits there totally confused.",
+   "sentence": "His sudden decision to quit threw everyone for a loop.",
+   "isCorrect": true,
+   "why": "A sudden, unexpected decision would shock and confuse people.",
+   "gap": "throw someone for a ____",
+   "gapAnswers": [
+    "loop"
+   ]
+  },
+  "tm-135": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Mom works at the hospital to bring home the bacon.",
+    "Now that Dad has retired, my sister helps bring home the bacon."
+   ],
+   "tipKind": "trap",
+   "tip": "It is not about buying meat for breakfast. The \"bacon\" stands for the money that pays for your family's food, home and other needs.",
+   "situation": "Every day Mr. Ortiz drives a bus from morning to evening so that he can pay the rent and buy food for his three children.",
+   "sentence": "As a nurse, my aunt is the one who will bring home the bacon this year.",
+   "isCorrect": true,
+   "why": "Her nursing job earns the money the family lives on.",
+   "gap": "bring home the ____",
+   "gapAnswers": [
+    "bacon"
+   ]
+  },
+  "tm-136": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "That new sports car must have cost a pretty penny.",
+    "She could sell those old comic books for a pretty penny."
+   ],
+   "tipKind": "trap",
+   "tip": "It does not mean one nice-looking coin. It means a lot of money, and it often goes with \"cost\", \"pay\" or \"sell for\".",
+   "situation": "Lena looks at the price tag on a diamond watch in a shop window and gasps, because it is more than she earns in a whole year.",
+   "sentence": "The candy was only two cents, so it really cost me a pretty penny.",
+   "isCorrect": false,
+   "why": "Two cents is a tiny price, and the idiom means a large amount of money.",
+   "gap": "a pretty ____",
+   "gapAnswers": [
+    "penny"
+   ]
+  },
+  "tm-137": {
+   "register": "informal, business · noun phrase",
+   "examples": [
+    "The phone game became a cash cow for the small company.",
+    "That old song is still a cash cow, earning money every holiday season."
+   ],
+   "tipKind": "tip",
+   "tip": "A good dairy cow gives milk day after day. A cash cow gives money in the same steady way, again and again.",
+   "situation": "A bakery's cinnamon rolls sell out every single morning, year after year, and the profit from them pays for almost everything else in the shop.",
+   "sentence": "The popular toy became a cash cow and earned the company millions year after year.",
+   "isCorrect": true,
+   "why": "Earning millions again and again is what a steady source of money does.",
+   "gap": "cash ____",
+   "gapAnswers": [
+    "cow"
+   ]
+  },
+  "tm-138": {
+   "register": "informal · saying",
+   "examples": [
+    "I won twenty dollars and spent it the same day, but easy come, easy go.",
+    "He lost the free tickets he found, shrugged, and said, \"Easy come, easy go.\""
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a coin that rolls into your hand by itself and then rolls right out again. You did not work for it, so you do not mind much.",
+   "situation": "Tim finds five dollars on the sidewalk, and an hour later it blows out of his pocket. He just shrugs and smiles.",
+   "sentence": "She saved for ten years to buy that ring, so when she lost it she said, \"Easy come, easy go.\"",
+   "isCorrect": false,
+   "why": "The ring took years of effort to get, so it did not come easily.",
+   "gap": "easy come, easy ____",
+   "gapAnswers": [
+    "go"
+   ]
+  },
+  "tm-139": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I poured my heart out to my best friend after the breakup.",
+    "He sat with his grandmother and poured out his heart about how lonely he felt."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture tipping a full jug until every drop is gone. When you pour your heart out, you let all your feelings flow and hold nothing back.",
+   "situation": "Late one evening, Jenny tells her sister everything: how scared she is, how much she misses home, and how she has been crying at night.",
+   "sentence": "She poured her heart out by saying only, \"Fine, thanks,\" and quickly walking away.",
+   "isCorrect": false,
+   "why": "A two-word answer shares none of her deep feelings.",
+   "gap": "pour one's ____ out",
+   "gapAnswers": [
+    "heart"
+   ]
+  },
+  "tm-140": {
+   "register": "neutral, warm · verb phrase",
+   "examples": [
+    "Your visits mean the world to your grandpa.",
+    "This old photo may look ordinary, but it means the world to me."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine putting the whole world on one side of a scale and one precious thing on the other. To that person, they weigh the same.",
+   "situation": "Ella keeps the little bracelet her best friend made for her in a special box, and she says she would never trade it for anything.",
+   "sentence": "Your letter meant the world to me when I was feeling alone.",
+   "isCorrect": true,
+   "why": "The letter was extremely important to someone who felt alone.",
+   "gap": "mean the ____ to someone",
+   "gapAnswers": [
+    "world"
+   ]
   }
  },
  "lessons": {

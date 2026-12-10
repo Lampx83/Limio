@@ -82,7 +82,7 @@ export const LESSON_SONGS: Record<number, Record<number, Song>> = {
       verses: [
         { label: "Verse 1", lines: ["Will it fly up high? {Don’t get your hopes up|4.1} yet,", "The wind is very slow today, and the grass is wet.", "A giant egg is sitting in the farmer’s hay,", "We will {wait and see|4.2} what hatches out today.", "Leo has to choose, but it is getting late,", "{Sleep on it|4.3}, Leo, the answer can wait."] },
         CHORUS4,
-        { label: "Verse 2", lines: ["Here is my {plan of action|4.4}, step one, two and three,", "To catch a little squirrel up in Grandpa’s tree!", "Marmalade is drifting, happy as can be,", "She likes to {go with the flow|4.5}, so lazy and so free.", "Ice cream in the sunshine, melting while we wait,", "{Make up your mind|4.6}, Oscar, before it is too late!"] },
+        { label: "Verse 2", lines: ["Rosie sees a bridge ahead and worries what will be,", "We’ll {cross that bridge when we come to it|4.4}, says Grandpa, sipping tea.", "Marmalade is drifting, happy as can be,", "She likes to {go with the flow|4.5}, so lazy and so free.", "Ice cream in the sunshine, melting while we wait,", "{Make up your mind|4.6}, Oscar, before it is too late!"] },
         AGAIN,
       ],
     },

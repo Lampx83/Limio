@@ -181,9 +181,9 @@
      "level": 1
     },
     {
-     "id": "l113-3",
-     "i": "plan of action",
-     "m": "a detailed method or strategy for achieving a goal",
+     "id": "tm-15",
+     "i": "cross that bridge when one comes to it",
+     "m": "deal with a problem only when it actually happens",
      "qq": null,
      "level": 1
     },
@@ -258,9 +258,9 @@
    "family": "money",
    "idioms": [
     {
-     "id": "l182-2",
-     "i": "make a fortune",
-     "m": "to acquire a large amount of money or wealth",
+     "id": "tm-16",
+     "i": "foot the bill",
+     "m": "pay for something, especially something expensive",
      "qq": null,
      "level": 1
     },
@@ -314,9 +314,9 @@
      "level": 1
     },
     {
-     "id": "l195-1",
-     "i": "change the subject",
-     "m": "to stop talking about one topic and start another",
+     "id": "tm-17",
+     "i": "hear through the grapevine",
+     "m": "learn news from gossip passed from person to person",
      "qq": null,
      "level": 1
     },
@@ -335,9 +335,9 @@
      "level": 1
     },
     {
-     "id": "l55-2",
-     "i": "cross one's arms",
-     "m": "to fold one's arms across one's chest, often indicating defensiveness, impatience, or coldness",
+     "id": "tm-18",
+     "i": "the rumor mill",
+     "m": "the way gossip and unproven stories get made and passed around",
      "qq": null,
      "level": 2
     },
@@ -489,9 +489,9 @@
      "level": 1
     },
     {
-     "id": "l125-2",
-     "i": "take a risk",
-     "m": "to do something dangerous or uncertain in order to achieve a goal",
+     "id": "tm-19",
+     "i": "win hands down",
+     "m": "win very easily",
      "qq": null,
      "level": 1
     }
@@ -580,9 +580,9 @@
      "level": 1
     },
     {
-     "id": "l209-3",
-     "i": "get the wrong idea",
-     "m": "to form an incorrect understanding of a situation",
+     "id": "tm-20",
+     "i": "like a kid in a candy store",
+     "m": "very excited and happy because there is so much to enjoy",
      "qq": null,
      "level": 1
     },
@@ -615,9 +615,9 @@
      "level": 1
     },
     {
-     "id": "l207-4",
-     "i": "whatever it takes",
-     "m": "using any method or effort necessary to achieve a goal",
+     "id": "tm-21",
+     "i": "put heads together",
+     "m": "work as a group to solve a problem or make a plan",
      "qq": null,
      "level": 1
     },
@@ -804,9 +804,9 @@
      "level": 1
     },
     {
-     "id": "l140-3",
-     "i": "take a seat",
-     "m": "to sit down, often used as a polite invitation or command",
+     "id": "tm-22",
+     "i": "get something off one's chest",
+     "m": "talk about something that has been worrying you, so you feel better",
      "qq": null,
      "level": 1
     },
@@ -881,9 +881,9 @@
      "level": 1
     },
     {
-     "id": "l210-3",
-     "i": "walk away from",
-     "m": "to leave a situation or refuse an offer",
+     "id": "tm-23",
+     "i": "sit tight",
+     "m": "wait patiently and do nothing for now",
      "qq": null,
      "level": 2
     }
@@ -909,9 +909,9 @@
      "level": 1
     },
     {
-     "id": "l201-2",
-     "i": "get the idea",
-     "m": "to understand the plan or suggestion being made",
+     "id": "tm-24",
+     "i": "knock someone's socks off",
+     "m": "amaze or impress someone very much",
      "qq": null,
      "level": 1
     },
@@ -1203,16 +1203,16 @@
      "level": 1
     },
     {
-     "id": "l212-1",
-     "i": "put a stop to",
-     "m": "to end or halt something",
+     "id": "tm-25",
+     "i": "have a lot on one's plate",
+     "m": "have many things to do or worry about",
      "qq": null,
      "level": 1
     },
     {
-     "id": "l139-3",
-     "i": "clear the table",
-     "m": "to remove dishes and food from a table after a meal",
+     "id": "tm-26",
+     "i": "toe the line",
+     "m": "obey the rules and do what is expected",
      "qq": null,
      "level": 1
     },
@@ -1266,10 +1266,10 @@
      "level": 1
     },
     {
-     "id": "l22-3",
-     "i": "a photographic memory",
-     "m": "the ability to remember things in great detail, as if from a photograph",
-     "qq": 22,
+     "id": "tm-27",
+     "i": "ring a bell",
+     "m": "sound familiar or remind you of something",
+     "qq": null,
      "level": 2
     },
     {
@@ -1287,9 +1287,9 @@
    "family": "trouble",
    "idioms": [
     {
-     "id": "l126-2",
-     "i": "in a mess",
-     "m": "in a state of great disorder or confusion",
+     "id": "tm-28",
+     "i": "put one's foot in one's mouth",
+     "m": "say something embarrassing or hurtful by mistake",
      "qq": null,
      "level": 1
     },
@@ -1504,9 +1504,9 @@
      "level": 1
     },
     {
-     "id": "l104-3",
-     "i": "in a hurry",
-     "m": "urgently or quickly",
+     "id": "tm-29",
+     "i": "in the blink of an eye",
+     "m": "extremely quickly",
      "qq": null,
      "level": 1
     },
@@ -1637,9 +1637,9 @@
      "level": 2
     },
     {
-     "id": "l55-1",
-     "i": "arm in arm",
-     "m": "walking while holding each other's arms, showing closeness or friendship",
+     "id": "tm-30",
+     "i": "joined at the hip",
+     "m": "almost always together because they are so close",
      "qq": null,
      "level": 2
     },
@@ -1714,9 +1714,9 @@
      "level": 1
     },
     {
-     "id": "l229-4",
-     "i": "make an appearance",
-     "m": "to show up or be present at an event",
+     "id": "tm-31",
+     "i": "a little bird told me",
+     "m": "someone told me, but I will not say who",
      "qq": null,
      "level": 1
     }
@@ -1945,9 +1945,9 @@
      "level": 1
     },
     {
-     "id": "l198-4",
-     "i": "let things be",
-     "m": "to stop worrying and relax about a situation",
+     "id": "tm-32",
+     "i": "hats off to someone",
+     "m": "used to praise someone for something they did well",
      "qq": null,
      "level": 2
     },
@@ -2057,9 +2057,9 @@
      "level": 1
     },
     {
-     "id": "l199-3",
-     "i": "call for help",
-     "m": "to shout or signal for assistance urgently",
+     "id": "tm-33",
+     "i": "do one's homework",
+     "m": "find out all the facts before doing something",
      "qq": null,
      "level": 1
     }
@@ -2099,9 +2099,9 @@
      "level": 2
     },
     {
-     "id": "l140-1",
-     "i": "pull up a chair",
-     "m": "to invite someone to sit down and join a conversation or activity",
+     "id": "tm-34",
+     "i": "hit it off",
+     "m": "like each other and become friendly right away",
      "qq": null,
      "level": 1
     },
@@ -2484,9 +2484,9 @@
      "level": 1
     },
     {
-     "id": "l190-1",
-     "i": "pack one's bags",
-     "m": "to put items into luggage in preparation for leaving",
+     "id": "tm-35",
+     "i": "spread one's wings",
+     "m": "try new things and become more independent",
      "qq": null,
      "level": 1
     },
@@ -2498,9 +2498,9 @@
      "level": 2
     },
     {
-     "id": "l224-2",
-     "i": "up and down",
-     "m": "in every direction; moving back and forth; fluctuating",
+     "id": "tm-36",
+     "i": "a whole new ball game",
+     "m": "a completely different situation from before",
      "qq": null,
      "level": 1
     }
@@ -2547,9 +2547,9 @@
      "level": 1
     },
     {
-     "id": "l56-1",
-     "i": "back and forth",
-     "m": "moving repeatedly in one direction and then the other",
+     "id": "tm-37",
+     "i": "drag one's feet",
+     "m": "delay doing something because you do not want to do it",
      "qq": null,
      "level": 1
     }
@@ -2568,9 +2568,9 @@
      "level": 2
     },
     {
-     "id": "l243-3",
-     "i": "give someone something to think about",
-     "m": "to make someone consider a situation deeply",
+     "id": "tm-38",
+     "i": "go in one ear and out the other",
+     "m": "be heard but quickly forgotten or ignored",
      "qq": null,
      "level": 1
     },
@@ -2631,10 +2631,10 @@
      "level": 2
     },
     {
-     "id": "l9-4",
-     "i": "bargain hunter",
-     "m": "a person who looks for goods at low prices or good deals",
-     "qq": 9,
+     "id": "tm-39",
+     "i": "pinch pennies",
+     "m": "spend as little money as possible",
+     "qq": null,
      "level": 2
     },
     {
@@ -2645,9 +2645,9 @@
      "level": 1
     },
     {
-     "id": "l84-1",
-     "i": "play by ear",
-     "m": "to do something without a plan, deciding what to do as you go along",
+     "id": "tm-40",
+     "i": "play it by ear",
+     "m": "to decide what to do as things happen, instead of planning ahead",
      "qq": null,
      "level": 2
     }
@@ -2736,9 +2736,9 @@
      "level": 1
     },
     {
-     "id": "l211-1",
-     "i": "forget one's manners",
-     "m": "to behave rudely or without proper etiquette",
+     "id": "tm-41",
+     "i": "wear out one's welcome",
+     "m": "stay so long or behave so badly that people want you gone",
      "qq": null,
      "level": 1
     },
@@ -2757,9 +2757,9 @@
    "family": "talking",
    "idioms": [
     {
-     "id": "l105-3",
-     "i": "speak for oneself",
-     "m": "to express one's own opinions without relying on others",
+     "id": "tm-42",
+     "i": "not mince words",
+     "m": "say exactly what you think, even if it sounds harsh",
      "qq": null,
      "level": 2
     },
@@ -2771,9 +2771,9 @@
      "level": 2
     },
     {
-     "id": "l63-2",
-     "i": "law and order",
-     "m": "the state of a society where laws are obeyed and peace is maintained",
+     "id": "tm-43",
+     "i": "at the helm",
+     "m": "in charge of a group or project",
      "qq": null,
      "level": 2
     },
@@ -2827,9 +2827,9 @@
      "level": 1
     },
     {
-     "id": "l94-2",
-     "i": "look one's best",
-     "m": "to appear as attractive or healthy as possible",
+     "id": "tm-44",
+     "i": "bright-eyed and bushy-tailed",
+     "m": "wide awake, cheerful and ready to go",
      "qq": null,
      "level": 1
     },
@@ -2911,9 +2911,9 @@
      "level": 2
     },
     {
-     "id": "l224-3",
-     "i": "leaps and bounds",
-     "m": "to make rapid or significant progress",
+     "id": "tm-45",
+     "i": "by leaps and bounds",
+     "m": "very quickly and by a large amount",
      "qq": null,
      "level": 1
     },
@@ -2974,9 +2974,9 @@
      "level": 1
     },
     {
-     "id": "l207-2",
-     "i": "take out of context",
-     "m": "to use words in a way that changes their original meaning",
+     "id": "tm-46",
+     "i": "twist someone's arm",
+     "m": "persuade someone to do something they did not plan to do",
      "qq": null,
      "level": 2
     },
@@ -3009,9 +3009,9 @@
      "level": 1
     },
     {
-     "id": "l222-4",
-     "i": "under the influence",
-     "m": "affected by alcohol, drugs, or another external force",
+     "id": "tm-47",
+     "i": "sick as a dog",
+     "m": "very sick",
      "qq": null,
      "level": 1
     },
@@ -3023,9 +3023,9 @@
      "level": 2
     },
     {
-     "id": "l187-1",
-     "i": "clean one's plate",
-     "m": "to eat all the food on one's plate",
+     "id": "tm-48",
+     "i": "right as rain",
+     "m": "completely healthy and well again",
      "qq": null,
      "level": 1
     },
@@ -3051,16 +3051,16 @@
    "family": "conflict",
    "idioms": [
     {
-     "id": "l64-1",
-     "i": "go to war",
-     "m": "to start a conflict or argument with someone",
+     "id": "tm-49",
+     "i": "see red",
+     "m": "suddenly become very angry",
      "qq": null,
      "level": 1
     },
     {
-     "id": "l97-3",
-     "i": "keep the peace",
-     "m": "to maintain order and prevent violence or fighting",
+     "id": "tm-50",
+     "i": "meet someone halfway",
+     "m": "give up part of what you want so you can both agree",
      "qq": null,
      "level": 2
     },
@@ -3100,16 +3100,16 @@
    "family": "timing",
    "idioms": [
     {
-     "id": "l188-1",
-     "i": "wait one's turn",
-     "m": "to wait until it is one's time to do something",
+     "id": "tm-51",
+     "i": "shake a leg",
+     "m": "hurry up",
      "qq": null,
      "level": 1
     },
     {
-     "id": "l245-3",
-     "i": "at the very most",
-     "m": "no more than; the absolute maximum amount",
+     "id": "tm-52",
+     "i": "cut it close",
+     "m": "leave only just enough time to do something",
      "qq": null,
      "level": 1
     },
@@ -3247,9 +3247,9 @@
    "family": "trouble",
    "idioms": [
     {
-     "id": "l98-1",
-     "i": "run for cover",
-     "m": "to quickly move to a safe place because of danger or fear",
+     "id": "tm-53",
+     "i": "get to the bottom of",
+     "m": "find out the real cause of a problem",
      "qq": null,
      "level": 1
     },
@@ -3359,9 +3359,9 @@
      "level": 1
     },
     {
-     "id": "l193-1",
-     "i": "take a gamble",
-     "m": "to attempt something with an uncertain result",
+     "id": "tm-54",
+     "i": "one for the ages",
+     "m": "something so special that people will remember it for a long time",
      "qq": null,
      "level": 1
     },
@@ -3408,9 +3408,9 @@
      "level": 2
     },
     {
-     "id": "l170-2",
+     "id": "tm-55",
      "i": "put one's best foot forward",
-     "m": "to try as hard as possible, often to hide sadness or disappointment",
+     "m": "to try to make the best possible impression",
      "qq": null,
      "level": 1
     },
@@ -3450,9 +3450,9 @@
      "level": 2
     },
     {
-     "id": "l210-1",
-     "i": "draw a line",
-     "m": "to establish a boundary or limit in planning",
+     "id": "tm-56",
+     "i": "draw the line",
+     "m": "to set a limit on what you will accept or do",
      "qq": null,
      "level": 2
     },
@@ -3492,9 +3492,9 @@
    "family": "work",
    "idioms": [
     {
-     "id": "l139-2",
-     "i": "set the table",
-     "m": "to arrange plates, cutlery, and glasses on a table in preparation for a meal",
+     "id": "tm-57",
+     "i": "seal the deal",
+     "m": "do the final thing that makes an agreement certain",
      "qq": null,
      "level": 1
     },
@@ -3576,9 +3576,9 @@
      "level": 1
     },
     {
-     "id": "l106-3",
-     "i": "miss a beat",
-     "m": "to be momentarily surprised, shocked, or to stop thinking for a moment",
+     "id": "tm-58",
+     "i": "without missing a beat",
+     "m": "at once, with no pause or sign of surprise",
      "qq": null,
      "level": 2
     }
@@ -3695,10 +3695,10 @@
      "level": 1
     },
     {
-     "id": "l30-4",
-     "i": "act one's age",
-     "m": "to behave in a way that is suitable for your age",
-     "qq": 30,
+     "id": "tm-59",
+     "i": "tongue in cheek",
+     "m": "said as a joke, not meant seriously",
+     "qq": null,
      "level": 2
     },
     {
@@ -3919,9 +3919,9 @@
      "level": 1
     },
     {
-     "id": "l172-4",
+     "id": "tm-60",
      "i": "fresh as a daisy",
-     "m": "energetic and alert (often used with herbs/flowers)",
+     "m": "lively, well rested and full of energy",
      "qq": null,
      "level": 1
     }
@@ -4017,9 +4017,9 @@
      "level": 1
     },
     {
-     "id": "l195-4",
-     "i": "stall for time",
-     "m": "to delay an action in order to gain more time",
+     "id": "tm-61",
+     "i": "march to the beat of a different drum",
+     "m": "do things your own way, unlike most people",
      "qq": null,
      "level": 2
     }
@@ -4059,9 +4059,9 @@
      "level": 1
     },
     {
-     "id": "l145-1",
-     "i": "take the stage",
-     "m": "to go on stage to perform or speak",
+     "id": "tm-62",
+     "i": "step up to the plate",
+     "m": "take responsibility and act when you are needed",
      "qq": null,
      "level": 2
     },
@@ -4199,9 +4199,9 @@
      "level": 2
     },
     {
-     "id": "l210-4",
-     "i": "break one's promise",
-     "m": "to fail to do something that one has promised to do",
+     "id": "tm-63",
+     "i": "put one's feet up",
+     "m": "sit back and relax",
      "qq": null,
      "level": 1
     },
@@ -4241,16 +4241,16 @@
      "level": 1
     },
     {
-     "id": "l8-3",
-     "i": "have a bun in the oven",
-     "m": "(informal) be expecting a baby",
-     "qq": 8,
+     "id": "tm-64",
+     "i": "bundle of joy",
+     "m": "a new baby",
+     "qq": null,
      "level": 2
     },
     {
-     "id": "l122-4",
-     "i": "take a bullet",
-     "m": "to accept criticism or blame for someone else",
+     "id": "tm-65",
+     "i": "go to bat for someone",
+     "m": "support and defend someone who needs help",
      "qq": null,
      "level": 2
     },
@@ -4556,9 +4556,9 @@
      "level": 1
     },
     {
-     "id": "l96-1",
-     "i": "fight for one's life",
-     "m": "to struggle desperately to stay alive in a dangerous situation",
+     "id": "tm-66",
+     "i": "snug as a bug in a rug",
+     "m": "very warm, cozy and comfortable",
      "qq": null,
      "level": 1
     }
@@ -4605,9 +4605,9 @@
      "level": 1
     },
     {
-     "id": "l177-4",
-     "i": "run a red light",
-     "m": "to break a rule or ignore a warning, often to gain an advantage or save time",
+     "id": "tm-67",
+     "i": "open a can of worms",
+     "m": "start something that causes many new problems",
      "qq": null,
      "level": 1
     }
@@ -4787,9 +4787,9 @@
      "level": 1
     },
     {
-     "id": "l92-4",
-     "i": "brick by brick",
-     "m": "gradually and carefully, building something step by step",
+     "id": "tm-68",
+     "i": "Rome wasn't built in a day",
+     "m": "big achievements take a long time, so be patient",
      "qq": null,
      "level": 2
     },
@@ -4878,9 +4878,9 @@
      "level": 1
     },
     {
-     "id": "l156-1",
-     "i": "sheep in wolf's clothing",
-     "m": "someone who looks or acts tough or frightening but is actually gentle and harmless",
+     "id": "tm-69",
+     "i": "pull a fast one",
+     "m": "trick or cheat someone",
      "qq": null,
      "level": 2
     },
@@ -4934,9 +4934,9 @@
      "level": 1
     },
     {
-     "id": "l62-2",
-     "i": "school of thought",
-     "m": "a group of people with similar ideas or beliefs, often used in academic or professional contexts",
+     "id": "tm-70",
+     "i": "quick on the uptake",
+     "m": "fast to understand things",
      "qq": null,
      "level": 2
     },
@@ -5095,9 +5095,9 @@
      "level": 2
     },
     {
-     "id": "l68-1",
-     "i": "break of dawn",
-     "m": "the very beginning of the morning when the sun first appears",
+     "id": "tm-71",
+     "i": "night owl",
+     "m": "a person who likes to stay up late",
      "qq": null,
      "level": 1
     }
@@ -5137,9 +5137,9 @@
      "level": 1
     },
     {
-     "id": "l243-2",
-     "i": "silence is consent",
-     "m": "not objecting means agreeing",
+     "id": "tm-72",
+     "i": "keep a lid on",
+     "m": "keep something secret or under control",
      "qq": null,
      "level": 2
     },
@@ -5291,9 +5291,9 @@
      "level": 2
     },
     {
-     "id": "l177-2",
-     "i": "lose one's way",
-     "m": "to become confused about direction or to make a mistake in life",
+     "id": "tm-73",
+     "i": "mend fences",
+     "m": "make friends again after a disagreement",
      "qq": null,
      "level": 2
     }
@@ -5305,10 +5305,10 @@
    "family": "joy",
    "idioms": [
     {
-     "id": "l26-4",
+     "id": "tm-74",
      "i": "cook up a storm",
-     "m": "(American, informal) throw yourself into cooking, dancing or another activity",
-     "qq": 26,
+     "m": "to cook a lot of food with great energy",
+     "qq": null,
      "level": 2
     },
     {
@@ -5340,9 +5340,9 @@
      "level": 2
     },
     {
-     "id": "l240-4",
-     "i": "bask in the sunshine",
-     "m": "to enjoy the warmth, success, or praise of others",
+     "id": "tm-75",
+     "i": "whet someone's appetite",
+     "m": "give a small taste that makes someone want more",
      "qq": null,
      "level": 2
     }
@@ -5361,9 +5361,9 @@
      "level": 1
     },
     {
-     "id": "l211-2",
+     "id": "tm-76",
      "i": "rest one's case",
-     "m": "to stop arguing and accept the decision",
+     "m": "to say you have proved your point and need say nothing more",
      "qq": null,
      "level": 2
     },
@@ -5578,9 +5578,9 @@
      "level": 2
     },
     {
-     "id": "l190-3",
-     "i": "see the world",
-     "m": "to travel to many different countries and places",
+     "id": "tm-77",
+     "i": "go out with a bang",
+     "m": "finish something in an exciting and impressive way",
      "qq": null,
      "level": 2
     },
@@ -5662,9 +5662,9 @@
      "level": 2
     },
     {
-     "id": "l242-2",
-     "i": "of a kind",
-     "m": "similar in nature or character; of the same type",
+     "id": "tm-78",
+     "i": "two of a kind",
+     "m": "two people who are very much alike",
      "qq": null,
      "level": 1
     },
@@ -5697,9 +5697,9 @@
    "family": "understanding",
    "idioms": [
     {
-     "id": "l62-4",
-     "i": "grade on a curve",
-     "m": "to adjust grades based on the performance of the whole class rather than fixed standards",
+     "id": "tm-79",
+     "i": "cut one's teeth on",
+     "m": "get your first experience by doing something",
      "qq": null,
      "level": 2
     },
@@ -5718,16 +5718,16 @@
      "level": 1
     },
     {
-     "id": "l142-3",
-     "i": "in the light of",
-     "m": "considering or taking into account new information or circumstances",
+     "id": "tm-80",
+     "i": "get up to speed",
+     "m": "learn the latest information needed to do something well",
      "qq": null,
      "level": 2
     },
     {
-     "id": "l75-1",
-     "i": "see the wood for the trees",
-     "m": "to understand the general situation without being distracted by small details",
+     "id": "tm-81",
+     "i": "can't see the wood for the trees",
+     "m": "to be so busy with small details that you miss the main point",
      "qq": null,
      "level": 1
     },
@@ -5830,9 +5830,9 @@
      "level": 2
     },
     {
-     "id": "l68-2",
-     "i": "rise with the sun",
-     "m": "to wake up and start the day very early",
+     "id": "tm-82",
+     "i": "the daily grind",
+     "m": "the boring, tiring routine of everyday work",
      "qq": null,
      "level": 2
     }
@@ -5900,9 +5900,9 @@
      "level": 2
     },
     {
-     "id": "l76-1",
-     "i": "sting like a bee",
-     "m": "to cause sudden, sharp pain or emotional hurt",
+     "id": "tm-83",
+     "i": "grit one's teeth",
+     "m": "stay calm and carry on through something unpleasant",
      "qq": null,
      "level": 2
     },
@@ -6026,9 +6026,9 @@
      "level": 2
     },
     {
-     "id": "l212-4",
-     "i": "lose one's battle",
-     "m": "to fail in a struggle or competition",
+     "id": "tm-84",
+     "i": "meet one's match",
+     "m": "face someone who is as good as you or better",
      "qq": null,
      "level": 2
     }
@@ -6040,9 +6040,9 @@
    "family": "trouble",
    "idioms": [
     {
-     "id": "l188-3",
-     "i": "stitch in time",
-     "m": "to deal with a problem immediately before it becomes worse",
+     "id": "tm-85",
+     "i": "a stitch in time saves nine",
+     "m": "fixing a small problem now prevents a much bigger one later",
      "qq": null,
      "level": 2
     },
@@ -6054,9 +6054,9 @@
      "level": 2
     },
     {
-     "id": "l59-1",
-     "i": "make one's bed",
-     "m": "to arrange the sheets and blankets on a bed; metaphorically, to create a situation for which one must accept the consequences",
+     "id": "tm-86",
+     "i": "nip something in the bud",
+     "m": "stop a problem early before it gets bigger",
      "qq": null,
      "level": 1
     },
@@ -6187,9 +6187,9 @@
    "family": "difficult-people",
    "idioms": [
     {
-     "id": "l187-3",
+     "id": "tm-87",
      "i": "blood in the water",
-     "m": "a situation where someone takes advantage of another person's weakness or misfortune",
+     "m": "a sign of weakness that makes rivals move in to attack",
      "qq": null,
      "level": 2
     },
@@ -6334,9 +6334,9 @@
    "family": "effort",
    "idioms": [
     {
-     "id": "l199-2",
-     "i": "put in a word",
-     "m": "to ask for help or intervention on behalf of someone",
+     "id": "tm-88",
+     "i": "put in a good word",
+     "m": "to say nice things about someone to help them",
      "qq": null,
      "level": 2
     },
@@ -6453,16 +6453,16 @@
      "level": 2
     },
     {
-     "id": "l12-4",
-     "i": "Mexican standoff",
-     "m": "a deadlock where every side is stuck, since moving first is too dangerous",
-     "qq": 12,
+     "id": "tm-89",
+     "i": "what goes around comes around",
+     "m": "the way you treat others will eventually come back to you",
+     "qq": null,
      "level": 2
     },
     {
-     "id": "l136-1",
-     "i": "have a leg to stand on",
-     "m": "to have a reasonable basis or justification for an argument or action",
+     "id": "tm-90",
+     "i": "not have a leg to stand on",
+     "m": "to have no good reason or proof to support your argument",
      "qq": null,
      "level": 2
     },
@@ -6495,9 +6495,9 @@
      "level": 2
     },
     {
-     "id": "l234-3",
-     "i": "put up to",
-     "m": "to encourage or incite someone to do something, usually something bad",
+     "id": "tm-91",
+     "i": "put someone up to something",
+     "m": "to encourage someone to do something silly or wrong",
      "qq": null,
      "level": 2
     },
@@ -6509,9 +6509,9 @@
      "level": 2
     },
     {
-     "id": "l81-1",
-     "i": "go down the road",
-     "m": "to follow a particular course of action or line of thought",
+     "id": "tm-92",
+     "i": "go down that road",
+     "m": "to choose a course of action, especially one that may cause trouble",
      "qq": null,
      "level": 2
     },
@@ -6586,16 +6586,16 @@
      "level": 3
     },
     {
-     "id": "l227-3",
-     "i": "squeaky wheels get oiled",
-     "m": "people who complain or make noise are more likely to get attention or help",
+     "id": "tm-93",
+     "i": "the squeaky wheel gets the grease",
+     "m": "the people who complain the most get the most attention",
      "qq": null,
      "level": 2
     },
     {
-     "id": "l225-4",
-     "i": "drop like flies",
-     "m": "to die or fail in large numbers very quickly",
+     "id": "tm-94",
+     "i": "band-aid solution",
+     "m": "a quick fix that does not solve the real problem",
      "qq": null,
      "level": 2
     },
@@ -6677,9 +6677,9 @@
    "family": "truth-secrets",
    "idioms": [
     {
-     "id": "l234-4",
-     "i": "find one's place",
-     "m": "to discover where one belongs or fits in a group or society",
+     "id": "tm-95",
+     "i": "above board",
+     "m": "honest and open, with nothing hidden",
      "qq": null,
      "level": 2
     },
@@ -6726,9 +6726,9 @@
    "family": "relationships",
    "idioms": [
     {
-     "id": "l203-2",
-     "i": "make someone's acquaintance",
-     "m": "to meet someone for the first time",
+     "id": "tm-96",
+     "i": "birds of a feather flock together",
+     "m": "people who are alike tend to spend time together",
      "qq": null,
      "level": 2
     },
@@ -6789,9 +6789,9 @@
      "level": 2
     },
     {
-     "id": "l184-2",
-     "i": "rule of law",
-     "m": "the principle that all people and institutions are subject to and accountable to law",
+     "id": "tm-97",
+     "i": "top dog",
+     "m": "the most powerful or important person in a group",
      "qq": null,
      "level": 2
     },
@@ -6803,16 +6803,16 @@
      "level": 2
     },
     {
-     "id": "l220-1",
+     "id": "tm-98",
      "i": "put the hammer down",
-     "m": "to act with authority, decisiveness, or force",
+     "m": "to drive as fast as the vehicle can go",
      "qq": null,
      "level": 3
     },
     {
-     "id": "l63-4",
-     "i": "law of the land",
-     "m": "the official laws and rules that apply to everyone in a specific country",
+     "id": "tm-99",
+     "i": "follow suit",
+     "m": "do the same thing someone else has just done",
      "qq": null,
      "level": 2
     }
@@ -6831,9 +6831,9 @@
      "level": 2
     },
     {
-     "id": "l163-2",
-     "i": "under the stars",
-     "m": "to sleep or spend time outdoors without a roof",
+     "id": "tm-100",
+     "i": "no spring chicken",
+     "m": "not young anymore",
      "qq": null,
      "level": 3
     },
@@ -6845,9 +6845,9 @@
      "level": 2
     },
     {
-     "id": "l174-2",
-     "i": "break one's fast",
-     "m": "to eat the first meal of the day",
+     "id": "tm-101",
+     "i": "set in one's ways",
+     "m": "unwilling to change old habits",
      "qq": null,
      "level": 3
     },
@@ -6922,9 +6922,9 @@
    "family": "change",
    "idioms": [
     {
-     "id": "l228-1",
-     "i": "time heals every wound",
-     "m": "emotional pain eventually lessens with the passage of time",
+     "id": "tm-102",
+     "i": "time heals all wounds",
+     "m": "sad or hurt feelings slowly fade as time passes",
      "qq": null,
      "level": 2
     },
@@ -6936,9 +6936,9 @@
      "level": 1
     },
     {
-     "id": "l69-3",
+     "id": "tm-103",
      "i": "burn to a crisp",
-     "m": "to be completely ruined or destroyed, often used metaphorically for a plan or reputation",
+     "m": "to cook or heat something until it is black and ruined",
      "qq": null,
      "level": 2
     },
@@ -6992,9 +6992,9 @@
      "level": 2
     },
     {
-     "id": "l140-2",
-     "i": "take a chair",
-     "m": "to take a seat, often used formally when joining a meeting or group",
+     "id": "tm-104",
+     "i": "come on board",
+     "m": "join a team or project",
      "qq": null,
      "level": 2
     },
@@ -7048,9 +7048,9 @@
      "level": 1
     },
     {
-     "id": "l147-4",
-     "i": "let it snow",
-     "m": "An expression used to say that one is happy or excited about snow, or metaphorically to say that one is not worried about consequences.",
+     "id": "tm-105",
+     "i": "go for broke",
+     "m": "risk everything and try as hard as you can to win",
      "qq": null,
      "level": 3
     },
@@ -7230,9 +7230,9 @@
      "level": 2
     },
     {
-     "id": "l239-1",
-     "i": "carry the torch",
-     "m": "to have unrequited love for someone",
+     "id": "tm-106",
+     "i": "close ranks",
+     "m": "join together to support each other against criticism or trouble",
      "qq": null,
      "level": 2
     },
@@ -7286,23 +7286,23 @@
      "level": 2
     },
     {
-     "id": "l221-3",
-     "i": "play one against another",
-     "m": "to manipulate people by pitting them against each other",
+     "id": "tm-107",
+     "i": "play one off against another",
+     "m": "to make two people compete or argue so that you gain something",
      "qq": null,
      "level": 2
     },
     {
-     "id": "l154-2",
+     "id": "tm-108",
      "i": "like a bull at a gate",
-     "m": "to attack or rush forward aggressively",
+     "m": "in a hasty, forceful way, without stopping to think",
      "qq": null,
      "level": 2
     },
     {
-     "id": "l64-2",
-     "i": "take up arms",
-     "m": "to start fighting or to join a military force",
+     "id": "tm-109",
+     "i": "extend an olive branch",
+     "m": "offer to make peace",
      "qq": null,
      "level": 2
     }
@@ -7370,9 +7370,9 @@
      "level": 3
     },
     {
-     "id": "l235-1",
+     "id": "tm-110",
      "i": "made in the shade",
-     "m": "to make money easily or without much effort",
+     "m": "in a very comfortable, successful position with nothing to worry about",
      "qq": null,
      "level": 2
     },
@@ -7391,9 +7391,9 @@
      "level": 2
     },
     {
-     "id": "l245-1",
-     "i": "there's no business like show business",
-     "m": "the entertainment industry is unique, exciting, and unpredictable",
+     "id": "tm-111",
+     "i": "the show must go on",
+     "m": "you must keep going even when things go wrong",
      "qq": null,
      "level": 2
     },
@@ -7412,9 +7412,9 @@
    "family": "money",
    "idioms": [
     {
-     "id": "l193-2",
+     "id": "tm-112",
      "i": "loaded for bear",
-     "m": "having plenty of money available",
+     "m": "fully prepared and eager for a fight or argument",
      "qq": null,
      "level": 2
     },
@@ -7447,9 +7447,9 @@
      "level": 2
     },
     {
-     "id": "l235-4",
+     "id": "tm-113",
      "i": "all the marbles",
-     "m": "everything of value; one's last remaining resources",
+     "m": "the whole prize; everything that is at stake",
      "qq": null,
      "level": 2
     }
@@ -7517,23 +7517,23 @@
      "level": 2
     },
     {
-     "id": "l196-3",
+     "id": "tm-114",
      "i": "grind one's gears",
-     "m": "to work very hard or struggle with effort",
+     "m": "to annoy someone very much",
      "qq": null,
      "level": 2
     },
     {
-     "id": "l230-3",
-     "i": "only fools and horses work",
-     "m": "a cynical saying implying that hard work is for the foolish",
+     "id": "tm-115",
+     "i": "pull out all the stops",
+     "m": "do everything possible to succeed",
      "qq": null,
      "level": 3
     },
     {
-     "id": "l249-4",
-     "i": "dripping water hollows a stone",
-     "m": "persistent effort can eventually overcome even the hardest obstacles",
+     "id": "tm-116",
+     "i": "bend over backwards",
+     "m": "try extremely hard to help or please someone",
      "qq": null,
      "level": 3
     },
@@ -7559,9 +7559,9 @@
    "family": "trouble",
    "idioms": [
     {
-     "id": "l157-4",
-     "i": "screw the pooch",
-     "m": "to mess up a situation or make a serious error",
+     "id": "tm-117",
+     "i": "jump ship",
+     "m": "leave a group or job suddenly, especially when trouble comes",
      "qq": null,
      "level": 2
     },
@@ -7594,9 +7594,9 @@
      "level": 2
     },
     {
-     "id": "l194-4",
-     "i": "make a mistake",
-     "m": "to do something wrong or incorrectly",
+     "id": "tm-118",
+     "i": "a close call",
+     "m": "a situation where something bad very nearly happened",
      "qq": null,
      "level": 1
     }
@@ -7615,9 +7615,9 @@
      "level": 2
     },
     {
-     "id": "l223-4",
-     "i": "break one's chops",
-     "m": "to complain persistently or nag someone",
+     "id": "tm-119",
+     "i": "a parting shot",
+     "m": "a sharp last remark made just as someone is leaving",
      "qq": null,
      "level": 2
     },
@@ -7629,9 +7629,9 @@
      "level": 3
     },
     {
-     "id": "l79-1",
-     "i": "blade of grass",
-     "m": "something extremely sharp or cutting (often used in the phrase 'sharp as a blade of grass' or describing a cutting remark)",
+     "id": "tm-120",
+     "i": "backhanded compliment",
+     "m": "a remark that sounds like praise but is really an insult",
      "qq": null,
      "level": 3
     },
@@ -7671,23 +7671,23 @@
      "level": 3
     },
     {
-     "id": "l242-1",
-     "i": "same, same, but different",
-     "m": "something looks or seems very similar to something else, but has a slight difference",
+     "id": "tm-121",
+     "i": "off the wall",
+     "m": "very strange or unusual",
      "qq": null,
      "level": 2
     },
     {
-     "id": "l138-3",
+     "id": "tm-122",
      "i": "through the looking glass",
-     "m": "to view something from a completely different or reversed perspective",
+     "m": "into a strange, upside-down world where nothing makes normal sense",
      "qq": null,
      "level": 3
     },
     {
-     "id": "l232-2",
-     "i": "count angels on pinheads",
-     "m": "to engage in pointless or overly abstract speculation",
+     "id": "tm-123",
+     "i": "pie in the sky",
+     "m": "a nice idea or promise that will probably never happen",
      "qq": null,
      "level": 3
     },
@@ -7727,9 +7727,9 @@
      "level": 2
     },
     {
-     "id": "l218-3",
-     "i": "couldn't happen to a nicer",
-     "m": "used to say that something bad has happened to someone who deserves better",
+     "id": "tm-124",
+     "i": "sour grapes",
+     "m": "pretending not to want something because you cannot have it",
      "qq": null,
      "level": 3
     },
@@ -7783,9 +7783,9 @@
      "level": 2
     },
     {
-     "id": "l231-4",
-     "i": "take the cure",
-     "m": "to undergo a medical treatment or regimen",
+     "id": "tm-125",
+     "i": "out of sorts",
+     "m": "slightly unwell or in a bad mood",
      "qq": null,
      "level": 3
     },
@@ -7860,9 +7860,9 @@
      "level": 2
     },
     {
-     "id": "l214-4",
-     "i": "it's the hit dog that howls",
-     "m": "only the guilty party complains or makes a fuss",
+     "id": "tm-126",
+     "i": "crocodile tears",
+     "m": "fake sadness shown to trick people",
      "qq": null,
      "level": 3
     },
@@ -7958,9 +7958,9 @@
      "level": 3
     },
     {
-     "id": "l157-2",
+     "id": "tm-127",
      "i": "beat into shape",
-     "m": "to force someone to obey or behave properly",
+     "m": "to work hard on something or someone until it is good enough",
      "qq": null,
      "level": 3
     },
@@ -7972,9 +7972,9 @@
      "level": 2
     },
     {
-     "id": "l73-3",
-     "i": "sow one's wild oats",
-     "m": "to behave in an irresponsible or wild way, typically in youth",
+     "id": "tm-128",
+     "i": "pecking order",
+     "m": "the order of who is more or less important in a group",
      "qq": null,
      "level": 2
     },
@@ -8056,9 +8056,9 @@
      "level": 2
     },
     {
-     "id": "l240-2",
-     "i": "third time pays for all",
-     "m": "the third attempt is often the most successful or the one that finally works",
+     "id": "tm-129",
+     "i": "by the sweat of one's brow",
+     "m": "by your own hard work",
      "qq": null,
      "level": 3
     },
@@ -8077,16 +8077,16 @@
      "level": 3
     },
     {
-     "id": "l216-4",
-     "i": "out of house and home",
-     "m": "having lost all one's possessions or being completely displaced",
+     "id": "tm-130",
+     "i": "eat someone out of house and home",
+     "m": "to eat so much of someone's food that little is left",
      "qq": null,
      "level": 3
     },
     {
-     "id": "l219-2",
-     "i": "appetite comes with eating",
-     "m": "desire increases when one starts doing something",
+     "id": "tm-131",
+     "i": "a hard row to hoe",
+     "m": "a very difficult task or situation",
      "qq": null,
      "level": 3
     }
@@ -8105,23 +8105,23 @@
      "level": 3
     },
     {
-     "id": "l60-1",
-     "i": "stone the crows",
-     "m": "to be extremely surprised or amazed",
+     "id": "tm-132",
+     "i": "bowl someone over",
+     "m": "surprise or impress someone very much",
      "qq": null,
      "level": 2
     },
     {
-     "id": "l246-3",
-     "i": "merry as a grig",
-     "m": "very happy and cheerful",
+     "id": "tm-133",
+     "i": "at one's wits' end",
+     "m": "so worried or upset that you do not know what to do",
      "qq": null,
      "level": 2
     },
     {
-     "id": "l218-2",
-     "i": "he who denied it supplied it",
-     "m": "the person who denies something often provides the evidence against themselves",
+     "id": "tm-134",
+     "i": "throw someone for a loop",
+     "m": "shock or confuse someone completely",
      "qq": null,
      "level": 3
     },
@@ -8252,30 +8252,30 @@
      "qq": null
     },
     {
-     "id": "b34-14",
-     "i": "money can't buy happiness",
-     "m": "being rich does not make a person happy",
+     "id": "tm-135",
+     "i": "bring home the bacon",
+     "m": "earn the money your family lives on",
      "level": 1,
      "qq": null
     },
     {
-     "id": "tm-13",
-     "i": "worth every penny",
-     "m": "so good that it was worth all the money you paid",
+     "id": "tm-136",
+     "i": "a pretty penny",
+     "m": "a large amount of money",
      "level": 2,
      "qq": null
     },
     {
-     "id": "b34-16",
-     "i": "turn a profit",
-     "m": "to make more money than you spend",
+     "id": "tm-137",
+     "i": "cash cow",
+     "m": "something that keeps bringing in a lot of money",
      "level": 1,
      "qq": null
     },
     {
-     "id": "b34-17",
-     "i": "throw money away",
-     "m": "to waste money on something that is not worth it",
+     "id": "tm-138",
+     "i": "easy come, easy go",
+     "m": "something gained without effort can be lost just as easily",
      "level": 1,
      "qq": null
     },
@@ -8406,9 +8406,9 @@
      "qq": null
     },
     {
-     "id": "b35-9",
-     "i": "burst into tears",
-     "m": "to suddenly start crying",
+     "id": "tm-139",
+     "i": "pour one's heart out",
+     "m": "tell someone all your deepest feelings",
      "level": 1,
      "qq": null
     },
@@ -8420,9 +8420,9 @@
      "qq": null
     },
     {
-     "id": "b35-11",
-     "i": "take the hint",
-     "m": "to understand what someone means without them saying it directly",
+     "id": "tm-140",
+     "i": "mean the world to someone",
+     "m": "be extremely important to someone",
      "level": 1,
      "qq": null
     },
