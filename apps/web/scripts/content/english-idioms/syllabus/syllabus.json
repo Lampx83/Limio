@@ -3016,9 +3016,9 @@
      "level": 1
     },
     {
-     "id": "l216-2",
-     "i": "six feet under",
-     "m": "buried in a grave; dead",
+     "id": "tm-01",
+     "i": "green around the gills",
+     "m": "looking pale and sick, as if you might throw up",
      "qq": null,
      "level": 2
     },
@@ -4325,9 +4325,9 @@
    "family": "talking",
    "idioms": [
     {
-     "id": "l115-1",
-     "i": "cut the cheese",
-     "m": "to pass gas (fart)",
+     "id": "tm-02",
+     "i": "a frog in one's throat",
+     "m": "a rough, croaky voice that makes it hard to speak clearly",
      "qq": null,
      "level": 2
     },
@@ -5333,9 +5333,9 @@
      "level": 1
     },
     {
-     "id": "l173-2",
-     "i": "drink like a fish",
-     "m": "to drink alcohol excessively",
+     "id": "tm-03",
+     "i": "spice things up",
+     "m": "to make something more exciting or interesting",
      "qq": null,
      "level": 2
     },
@@ -5536,9 +5536,9 @@
      "level": 1
     },
     {
-     "id": "l142-2",
-     "i": "drown one's sorrows",
-     "m": "to try to forget one's problems by drinking alcohol",
+     "id": "tm-04",
+     "i": "tear one's hair out",
+     "m": "to feel very worried or frustrated about something",
      "qq": null,
      "level": 2
     }
@@ -5760,9 +5760,9 @@
      "level": 1
     },
     {
-     "id": "l111-4",
-     "i": "play the field",
-     "m": "to date or socialize with multiple people rather than committing to one",
+     "id": "tm-05",
+     "i": "the more the merrier",
+     "m": "more people will make it more fun, so everyone is welcome",
      "qq": null,
      "level": 2
     },
@@ -6740,9 +6740,9 @@
      "level": 2
     },
     {
-     "id": "l93-2",
-     "i": "in one's birthday suit",
-     "m": "to be naked",
+     "id": "tm-06",
+     "i": "kindred spirit",
+     "m": "a person who has the same interests and feelings as you",
      "qq": null,
      "level": 1
     },
@@ -6824,9 +6824,9 @@
    "family": "health",
    "idioms": [
     {
-     "id": "l229-1",
-     "i": "in the buff",
-     "m": "completely naked without clothes",
+     "id": "tm-07",
+     "i": "get up on the wrong side of the bed",
+     "m": "to be in a bad mood from the moment you wake up",
      "qq": null,
      "level": 2
     },
@@ -6838,9 +6838,9 @@
      "level": 3
     },
     {
-     "id": "l231-3",
-     "i": "hair of the dog",
-     "m": "a small amount of alcohol to cure a hangover",
+     "id": "tm-08",
+     "i": "young at heart",
+     "m": "no longer young, but still lively and playful like a young person",
      "qq": null,
      "level": 2
     },
@@ -7580,9 +7580,9 @@
      "level": 2
     },
     {
-     "id": "l59-4",
-     "i": "sleep with the fishes",
-     "m": "to be killed and disposed of, often by being thrown into water (mafia slang)",
+     "id": "tm-09",
+     "i": "by the skin of one's teeth",
+     "m": "only just, with almost no time or space to spare",
      "qq": null,
      "level": 2
     },
@@ -7762,9 +7762,9 @@
      "level": 2
     },
     {
-     "id": "l246-2",
-     "i": "heavy with child",
-     "m": "pregnant",
+     "id": "tm-10",
+     "i": "with a heavy heart",
+     "m": "feeling very sad while you do something",
      "qq": null,
      "level": 3
     },
@@ -7790,9 +7790,9 @@
      "level": 3
     },
     {
-     "id": "l173-1",
-     "i": "in one's cups",
-     "m": "drunk or intoxicated",
+     "id": "tm-11",
+     "i": "a pain in the neck",
+     "m": "(informal) a person or thing that is very annoying",
      "qq": null,
      "level": 3
     }
@@ -8049,10 +8049,10 @@
    "family": "effort",
    "idioms": [
     {
-     "id": "l2-2",
-     "i": "one over the eight",
-     "m": "slightly drunk",
-     "qq": 2,
+     "id": "tm-12",
+     "i": "no pain, no gain",
+     "m": "you have to work hard and struggle a bit to get good results",
+     "qq": null,
      "level": 2
     },
     {
@@ -8259,9 +8259,9 @@
      "qq": null
     },
     {
-     "id": "b34-15",
-     "i": "champagne taste on a beer budget",
-     "m": "liking expensive things without having the money to pay for them",
+     "id": "tm-13",
+     "i": "worth every penny",
+     "m": "so good that it was worth all the money you paid",
      "level": 2,
      "qq": null
     },
@@ -8399,9 +8399,9 @@
      "qq": null
     },
     {
-     "id": "b35-8",
-     "i": "pop the question",
-     "m": "to ask someone to marry you",
+     "id": "tm-14",
+     "i": "have a soft spot for",
+     "m": "to be very fond of someone or something",
      "level": 1,
      "qq": null
     },

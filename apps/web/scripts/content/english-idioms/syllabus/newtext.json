@@ -441,6 +441,1128 @@
    "gapAnswers": [
     "soul"
    ]
+  },
+  "tm-01": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "After the bumpy boat ride, Tom looked a bit green around the gills.",
+    "You look green around the gills, so sit down and drink some water."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a fish whose gills have turned green: it clearly does not feel well. We say this about a person who looks sick.",
+   "situation": "After riding the roller coaster three times in a row, Mia's face has lost its colour and she is holding her stomach.",
+   "sentence": "The garden looks green around the gills after the spring rain.",
+   "isCorrect": false,
+   "why": "The idiom is about a person who looks sick, not a garden full of green plants.",
+   "gap": "green around the ____",
+   "gapAnswers": [
+    "gills"
+   ]
+  },
+  "tm-02": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "Sorry, I have a frog in my throat, so let me drink some water.",
+    "The singer had a frog in her throat and could not reach the high note."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a tiny frog sitting in your throat, so every word comes out as a croak. We often say \"I have a frog in my throat\".",
+   "situation": "Just before reading her poem to the class, Lily's voice comes out rough and croaky, so she coughs and sips some water.",
+   "sentence": "I have a frog in my throat, so my voice sounds funny today.",
+   "isCorrect": true,
+   "why": "A rough, croaky voice is exactly what the idiom describes.",
+   "gap": "a ____ in one's throat",
+   "gapAnswers": [
+    "frog"
+   ]
+  },
+  "tm-03": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Let's spice things up with a quiz at the end of the party.",
+    "Dad added a treasure hunt to spice things up on our long walk."
+   ],
+   "tipKind": "tip",
+   "tip": "Think of adding spice to plain soup: suddenly it is much more interesting. You can spice things up at a party, in a game or in a story.",
+   "situation": "The family game night is getting boring, so Mum adds funny challenges and a surprise prize to make everyone excited again.",
+   "sentence": "We turned on some lively music to spice things up at the party.",
+   "isCorrect": true,
+   "why": "Lively music makes the party more exciting.",
+   "gap": "____ things up",
+   "gapAnswers": [
+    "spice"
+   ]
+  },
+  "tm-04": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I was tearing my hair out trying to find my lost homework.",
+    "Mum is tearing her hair out because the printer will not work."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture someone grabbing their own hair because a problem is driving them mad. Nobody really pulls any hair out.",
+   "situation": "Sam has spent an hour trying to fix his bike chain, it keeps slipping off, and he is getting more and more upset.",
+   "sentence": "She was tearing her hair out because she felt so calm and relaxed.",
+   "isCorrect": false,
+   "why": "The idiom describes worry or frustration, not calm.",
+   "gap": "tear one's ____ out",
+   "gapAnswers": [
+    "hair"
+   ]
+  },
+  "tm-05": {
+   "register": "informal · saying",
+   "examples": [
+    "Of course your cousin can come to the picnic. The more the merrier!",
+    "We need players for the game, so bring your friends, because the more the merrier."
+   ],
+   "tipKind": "tip",
+   "tip": "Merry means happy and full of fun. Say this to welcome someone who is not sure they are allowed to join.",
+   "situation": "A friend asks if two classmates can join your birthday picnic, and you happily say yes because a bigger group will be even more fun.",
+   "sentence": "I want to study alone in silence, so the more the merrier.",
+   "isCorrect": false,
+   "why": "The saying welcomes extra people, so it does not fit someone who wants to be alone.",
+   "gap": "the more the ____",
+   "gapAnswers": [
+    "merrier"
+   ]
+  },
+  "tm-06": {
+   "register": "neutral · noun phrase",
+   "examples": [
+    "When I met Nina, who also loves drawing dragons, I knew I had found a kindred spirit.",
+    "Grandma is my kindred spirit because we both love gardens and old stories."
+   ],
+   "tipKind": "tip",
+   "tip": "Kindred means related, like family. A kindred spirit is someone whose heart feels like a relative of yours.",
+   "situation": "At a new club you meet someone who loves the same books, laughs at the same jokes and seems to think just like you.",
+   "sentence": "Because we both love space and robots, Leo is a kindred spirit.",
+   "isCorrect": true,
+   "why": "Sharing the same interests and feelings is what makes someone a kindred spirit.",
+   "gap": "kindred ____",
+   "gapAnswers": [
+    "spirit"
+   ]
+  },
+  "tm-07": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "You're very grumpy today. Did you get up on the wrong side of the bed?",
+    "Dad must have got up on the wrong side of the bed, because he is complaining about everything."
+   ],
+   "tipKind": "tip",
+   "tip": "Use it when someone is grumpy all morning for no clear reason. British speakers often say \"get out of bed on the wrong side\".",
+   "situation": "Your brother has been grumpy since breakfast, snapping at everyone and complaining about his socks, although nothing bad has happened to him.",
+   "sentence": "She got up on the wrong side of the bed and smiled happily all day.",
+   "isCorrect": false,
+   "why": "The idiom means being in a bad mood, not a happy one.",
+   "gap": "get up on the ____ side of the bed",
+   "gapAnswers": [
+    "wrong"
+   ]
+  },
+  "tm-08": {
+   "register": "neutral · adjective phrase",
+   "examples": [
+    "My grandpa is eighty, but he is still young at heart and loves flying kites.",
+    "This game is fun for children and for anyone who is young at heart."
+   ],
+   "tipKind": "tip",
+   "tip": "The body has had many birthdays, but the heart still feels young: curious, playful and cheerful.",
+   "situation": "A grandmother of seventy-five goes skating, laughs at silly jokes and is always ready to try something new with the children.",
+   "sentence": "The baby is young at heart because she was born last week.",
+   "isCorrect": false,
+   "why": "We say this about older people who still feel and act young.",
+   "gap": "young at ____",
+   "gapAnswers": [
+    "heart"
+   ]
+  },
+  "tm-09": {
+   "register": "informal · adverb phrase",
+   "examples": [
+    "I caught the school bus by the skin of my teeth.",
+    "Our team won by the skin of their teeth, with a goal in the last second."
+   ],
+   "tipKind": "tip",
+   "tip": "Teeth have no skin, so the space it talks about is tiny. Use it when you only just manage to do something.",
+   "situation": "Ben runs along the platform and jumps onto the train one second before the doors slide shut, so he only just makes it.",
+   "sentence": "He won the race by the skin of his teeth, a whole lap ahead of everyone.",
+   "isCorrect": false,
+   "why": "Being a whole lap ahead is an easy win, not a very narrow one.",
+   "gap": "by the ____ of one's teeth",
+   "gapAnswers": [
+    "skin"
+   ]
+  },
+  "tm-10": {
+   "register": "neutral, rather formal · adverb phrase",
+   "examples": [
+    "With a heavy heart, she said goodbye to her best friend who was moving away.",
+    "We left our old house with a heavy heart."
+   ],
+   "tipKind": "tip",
+   "tip": "Sadness can feel like a weight in your chest, as if your heart has become heavy.",
+   "situation": "Emma has to hand her foster puppy to its new family. She knows it is the right thing, but she feels very sad.",
+   "sentence": "She opened her birthday presents with a heavy heart because she was so excited.",
+   "isCorrect": false,
+   "why": "A heavy heart means sadness, not excitement.",
+   "gap": "with a ____ heart",
+   "gapAnswers": [
+    "heavy"
+   ]
+  },
+  "tm-11": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "This tangled string is a real pain in the neck.",
+    "Washing all these pots by hand is a pain in the neck."
+   ],
+   "tipKind": "trap",
+   "tip": "It is as annoying as a sore neck that will not go away. It sounds rude if you say it to a person's face.",
+   "situation": "Every time you try to print your homework, the paper gets stuck and you must start all over again. It is so annoying.",
+   "sentence": "My new friend is so kind and helpful that he is a pain in the neck.",
+   "isCorrect": false,
+   "why": "The idiom describes someone annoying, not someone kind and helpful.",
+   "gap": "a pain in the ____",
+   "gapAnswers": [
+    "neck"
+   ]
+  },
+  "tm-12": {
+   "register": "informal · saying",
+   "examples": [
+    "My legs ache after practice, but no pain, no gain.",
+    "Learning all these words is hard work, but no pain, no gain."
+   ],
+   "tipKind": "trap",
+   "tip": "Pain and gain rhyme: effort comes first, results come later. It does not mean you should keep going when you are really hurt.",
+   "situation": "Your coach says the extra training is tiring, but you will only get faster if you are willing to work really hard for it.",
+   "sentence": "I got full marks without studying at all, so no pain, no gain.",
+   "isCorrect": false,
+   "why": "The saying means you need effort to get results, and here there was no effort.",
+   "gap": "no pain, no ____",
+   "gapAnswers": [
+    "gain"
+   ]
+  },
+  "tm-13": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "The telescope was expensive, but it was worth every penny.",
+    "We saved up for months for the trip, and it was worth every penny."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture each coin you paid and think that every single one was well spent.",
+   "situation": "You saved for a long time to buy a good bike. It cost a lot, but you love it and have no regrets at all.",
+   "sentence": "The toy broke after one minute, so it was worth every penny.",
+   "isCorrect": false,
+   "why": "Something that breaks at once is not worth what you paid.",
+   "gap": "worth every ____",
+   "gapAnswers": [
+    "penny"
+   ]
+  },
+  "tm-14": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Grandma has a soft spot for stray cats.",
+    "I have a soft spot for that old teddy bear."
+   ],
+   "tipKind": "tip",
+   "tip": "A soft spot is a gentle place in your heart. Add \"for\" before the person or thing you are fond of.",
+   "situation": "Your uncle can never say no to his little dog. He is so fond of it that he gives it treats even when it is naughty.",
+   "sentence": "I have a soft spot for broccoli, so I never want to see it again.",
+   "isCorrect": false,
+   "why": "The idiom means you like something very much.",
+   "gap": "have a ____ spot for",
+   "gapAnswers": [
+    "soft"
+   ]
+  },
+  "b34-1": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "After three failed interviews, I finally caught a break when the manager called me back.",
+    "He's been working hard for years and really deserves to catch a break soon."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a heavy rainstorm ending and the sun suddenly appearing; that sudden shift from bad to good luck is exactly what catching a break feels like.",
+   "situation": "A student fails every exam in the first semester, feels hopeless, but then suddenly finds a scholarship for the exact course they love in the spring term.",
+   "sentence": "She finally caught a break when the storm passed just as her flight was scheduled to leave.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows a sudden improvement in fortune after a difficult period, matching the idiom's definition.",
+   "gap": "catch a ____",
+   "gapAnswers": [
+    "break"
+   ]
+  },
+  "b34-2": {
+   "register": "neutral · noun phrase",
+   "examples": [
+    "Finding a twenty-dollar bill in my old coat was a real stroke of luck.",
+    "The sudden stroke of luck saved the company from bankruptcy just in time."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a lucky coin dropping from the sky and hitting you on the head. This image helps you remember that a stroke of luck is sudden and unexpected.",
+   "situation": "A student arrives at a coffee shop just as the last free seat is taken by a friend, allowing them to study together for an important exam.",
+   "sentence": "Meeting her friend at the coffee shop was a stroke of luck.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes an unexpected, fortunate event where the student found a study partner.",
+   "gap": "stroke of ____",
+   "gapAnswers": [
+    "luck"
+   ]
+  },
+  "b34-3": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I thought I missed the train, but I managed to dodge a bullet when the doors closed just as I ran up.",
+    "After the company announced layoffs, I was relieved to dodge a bullet since my role was safe."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a literal bullet flying past your head. You didn't get hit, so you escaped a dangerous situation by a very small margin.",
+   "situation": "A driver swerves sharply to avoid a collision with a car that suddenly brakes in front of them on a busy highway.",
+   "sentence": "She really dodged a bullet when the old bridge collapsed just after she crossed it.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows the speaker narrowly escaping a dangerous event that would have caused harm.",
+   "gap": "dodge a ____",
+   "gapAnswers": [
+    "bullet"
+   ]
+  },
+  "b34-4": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The horse won by a nose in the final stretch.",
+    "Our team won by a nose after a last-minute goal."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a horse race where the winning head is just slightly ahead of the others at the finish line.",
+   "situation": "In a close race between two runners, the winner crosses the line just inches ahead of the runner in second place.",
+   "sentence": "The candidate won by a nose.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe a victory achieved by a very small margin.",
+   "gap": "win by a ____",
+   "gapAnswers": [
+    "nose"
+   ]
+  },
+  "b34-5": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The new marketing campaign really knocked it out of the park.",
+    "She knocked it out of the park during her presentation to the board."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a baseball player hitting a home run that clears the stadium completely. This image represents an action that is not just good, but spectacularly successful.",
+   "situation": "A chef prepares a complex dinner for a famous food critic. The meal is flawless, the flavors are perfect, and the critic gives a standing ovation.",
+   "sentence": "The team knocked it out of the park with their final project.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe a project that was executed with exceptional success and skill.",
+   "gap": "knock it out of the ____",
+   "gapAnswers": [
+    "park"
+   ]
+  },
+  "b34-6": {
+   "register": "neutral · proverb",
+   "examples": [
+    "She applied for the promotion despite the risk, and fortune favored the bold.",
+    "If you want to start your own business, remember that fortune favors the bold."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a climber reaching a summit because they took a risky path, while others waited safely below and gained nothing.",
+   "situation": "A young entrepreneur decides to invest their savings into a new startup idea, ignoring the safe option of keeping their money in a bank account.",
+   "sentence": "She knew the investment was risky, but fortune favored the bold.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows that taking a calculated risk led to a positive outcome, matching the idiom's meaning.",
+   "gap": "fortune favors the ____",
+   "gapAnswers": [
+    "bold"
+   ]
+  },
+  "b34-7": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Many employees jump at the opportunity to work remotely.",
+    "She didn't hesitate to jump at the opportunity to study abroad."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a person eagerly leaping forward the moment a door opens, showing they do not pause or think twice before taking the chance.",
+   "situation": "A small business owner offers a free training session to any staff member who wants to learn new software skills immediately.",
+   "sentence": "The team members jumped at the opportunity to attend the free training session.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows the team accepting the chance eagerly without hesitation, matching the idiom's definition.",
+   "gap": "jump at the ____",
+   "gapAnswers": [
+    "opportunity"
+   ]
+  },
+  "b34-8": {
+   "register": "neutral · proverb",
+   "examples": [
+    "The interview was only for one spot, so remember that opportunity seldom knocks twice.",
+    "He didn't hesitate to buy the house because he knew opportunity seldom knocks twice."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a door closing forever after a single knock. If you wait for a second tap, the chance is gone forever, so act immediately.",
+   "situation": "A talented musician gets a rare chance to perform at a famous venue but only has one day to decide whether to accept the offer.",
+   "sentence": "She accepted the job offer immediately because she knew opportunity seldom knocks twice.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows the person taking immediate action to seize a rare chance that might not return.",
+   "gap": "opportunity seldom knocks ____",
+   "gapAnswers": [
+    "twice"
+   ]
+  },
+  "b34-9": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "When the chips are down, true friends stick by your side.",
+    "The company survived when the chips were down because of their strong savings."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a gambling table where the game is lost. This idiom describes that exact moment of crisis, not a time of celebration or ease.",
+   "situation": "A small business faces sudden bankruptcy due to a major client leaving, forcing the owner to make painful cuts to staff and operations immediately.",
+   "sentence": "When the chips are down, the team rallied to save the business.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe a moment of serious difficulty where the team had to act to survive.",
+   "gap": "when the ____ are down",
+   "gapAnswers": [
+    "chips"
+   ]
+  },
+  "b34-10": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Many investors bet the house on the new startup, only to lose their savings when it failed.",
+    "She wouldn't bet the house on that single strategy without a backup plan."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine placing a physical house on a table as a wager. This visual helps you remember that you are risking your most valuable asset, not just a small amount of money.",
+   "situation": "A gambler at a casino pushes his entire life savings, including his car and home, onto the felt table for one final roulette spin.",
+   "sentence": "He decided to bet the house on the new technology.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows someone risking their entire financial security on a single venture.",
+   "gap": "bet the ____",
+   "gapAnswers": [
+    "house"
+   ]
+  },
+  "b34-11": {
+   "register": "formal · proverb",
+   "examples": [
+    "He who hesitates is lost when the best apartment on the market goes to someone else.",
+    "She knew that he who hesitates is lost, so she signed the contract immediately."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a race where the runner who stops to tie their shoe loses the gold medal to the one who keeps running without delay.",
+   "situation": "A group of friends spots a limited-time discount at a popular cafe, but one person keeps checking their phone instead of ordering.",
+   "sentence": "He who hesitates is lost when the last ticket is sold out.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the idiom to a scenario where delaying a decision leads to missing an opportunity.",
+   "gap": "he who ____ is lost",
+   "gapAnswers": [
+    "hesitates"
+   ]
+  },
+  "b34-12": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Before signing that contract, you really need to look before you leap.",
+    "He wanted to quit his job immediately, but his friend told him to look before he leaped."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a frog checking the water depth before jumping in; this mental image helps you remember that caution prevents dangerous mistakes.",
+   "situation": "A young entrepreneur is excited to invest their entire savings into a new business idea without reviewing the financial risks or market demand first.",
+   "sentence": "You should look before you leap when considering such a risky investment.",
+   "isCorrect": true,
+   "why": "The sentence correctly advises caution and careful thought before taking a dangerous action involving money.",
+   "gap": "look before you ____",
+   "gapAnswers": [
+    "leap"
+   ]
+  },
+  "b34-13": {
+   "register": "informal · proverb",
+   "examples": [
+    "She puts half her bonus into savings because a penny saved is a penny earned.",
+    "My grandfather always said a penny saved is a penny earned, so he never bought unnecessary gadgets."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not use this idiom to describe earning money through work; it specifically refers to the value of keeping money you already have rather than spending it.",
+   "situation": "A young couple sits at a kitchen table reviewing their monthly budget, deciding to skip a pricey dinner out to pay off a small credit card bill instead.",
+   "sentence": "A penny saved is a penny earned.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the proverb to the concept that reducing expenses increases net wealth just as much as generating new income.",
+   "gap": "a ____ saved is a penny earned",
+   "gapAnswers": [
+    "penny"
+   ]
+  },
+  "b34-14": {
+   "register": "informal · proverb",
+   "examples": [
+    "He bought a mansion but still feels lonely; money can't buy happiness.",
+    "She donated her fortune to charity, proving money can't buy happiness."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not use this phrase to describe someone who is poor but happy. It specifically warns that wealth alone does not guarantee joy.",
+   "situation": "A wealthy celebrity throws a lavish party with expensive gifts, yet looks visibly sad and isolated among the crowd.",
+   "sentence": "Money can't buy happiness.",
+   "isCorrect": true,
+   "why": "The sentence correctly states that wealth does not guarantee a person will feel happy or fulfilled.",
+   "gap": "money can't ____ happiness",
+   "gapAnswers": [
+    "buy"
+   ]
+  },
+  "b34-16": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "The new café finally turned a profit after six months of operation.",
+    "We need to cut costs quickly to turn a profit this quarter."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a scale where the money side is heavier than the spending side. If the money outweighs the costs, you have turned a profit.",
+   "situation": "A small bakery owner reviews the monthly ledger after a long year of low sales, finally seeing that the revenue exceeds all expenses.",
+   "sentence": "The startup managed to turn a profit within its first year of trading.",
+   "isCorrect": true,
+   "why": "The sentence correctly states that the business earned more money than it spent.",
+   "gap": "turn ____ profit",
+   "gapAnswers": [
+    "a"
+   ]
+  },
+  "b34-17": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Buying that expensive car was just throwing money away since it broke down after a week.",
+    "Don't throw money away on lottery tickets; the odds are far too low to win."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a hand dropping cash into a river. The money is gone and never returns, just like spending on useless things.",
+   "situation": "A shopper buys a trendy gadget that stops working the next day, leaving them with a broken item and an empty wallet.",
+   "sentence": "They were throwing money away on that useless subscription service.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes spending money on something that provided no value or lasting benefit.",
+   "gap": "throw ____ away",
+   "gapAnswers": [
+    "money"
+   ]
+  },
+  "b34-18": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The new graphic novel flew off the shelves within hours of release.",
+    "Every copy of the limited edition sneaker flew off the shelves at the pop-up store."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a shop shelf that is empty because customers are grabbing items so fast they seem to be flying away from the display.",
+   "situation": "A crowded electronics store on Black Friday where customers rush to buy the latest smartphone model, leaving the display completely empty.",
+   "sentence": "The new smartphone flew off the shelves immediately after the launch event.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe the rapid sales of a popular product.",
+   "gap": "fly off the ____",
+   "gapAnswers": [
+    "shelves"
+   ]
+  },
+  "b34-19": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "After losing his job, he had to cut his coat according to his cloth.",
+    "You should cut your coat according to your cloth until the economy improves."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a tailor measuring fabric against a customer's waist; if the cloth is short, the coat must be smaller, not bigger.",
+   "situation": "A young couple visits a furniture shop, looks at expensive sofas, but decides to buy a simple second-hand table instead because their savings are low.",
+   "sentence": "She decided to cut her coat according to her cloth by cancelling her vacation plans.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows the person limiting spending to match their available money.",
+   "gap": "cut one's ____ according to one's cloth",
+   "gapAnswers": [
+    "coat"
+   ]
+  },
+  "b34-20": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "He keeps buying gold bars, but you can't take it with you.",
+    "She decided to travel the world instead of saving, knowing you can't take it with you."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a heavy suitcase full of cash. At the grave, you must leave it behind empty-handed, so spend it while you are still here.",
+   "situation": "An elderly billionaire is considering donating his entire fortune to a museum rather than enjoying a final luxury cruise with his family.",
+   "sentence": "You can't take it with you.",
+   "isCorrect": true,
+   "why": "The sentence correctly states that wealth cannot be carried into death, implying one should enjoy resources while alive.",
+   "gap": "you can't ____ it with you",
+   "gapAnswers": [
+    "take"
+   ]
+  },
+  "b34-21": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Job offers are scarce right now, so beggars can't be choosers.",
+    "I know the salary is low, but beggars can't be choosers."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a hungry person holding out an empty bowl to receive whatever food is handed to them, rather than demanding a specific, fancy meal.",
+   "situation": "A young worker arrives at a small company and is offered a lower salary than expected. They need the job immediately and cannot afford to refuse the offer.",
+   "sentence": "Beggars can't be choosers when you need a job so badly.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the idiom to a situation where someone must accept an offer because they need the help.",
+   "gap": "beggars can't be ____",
+   "gapAnswers": [
+    "choosers"
+   ]
+  },
+  "b34-22": {
+   "register": "informal · prepositional phrase",
+   "examples": [
+    "Many students expect the exam answers to be handed to them on a silver platter.",
+    "She didn't earn the promotion; her father got it for her on a silver platter."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a shiny tray held out by someone else. The idiom describes receiving something valuable effortlessly, not literally eating from silverware.",
+   "situation": "A young manager receives a completed project report and a signed contract from his mentor, requiring zero work or strategy from him to secure the deal.",
+   "sentence": "The company didn't struggle to find investors; they were offered the funding on a silver platter.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes receiving funding easily without the company having to put in any effort to secure it.",
+   "gap": "on a ____ platter",
+   "gapAnswers": [
+    "silver"
+   ]
+  },
+  "b34-23": {
+   "register": "informal · phrase",
+   "examples": [
+    "Every little helps when we are collecting donations for the new playground.",
+    "Every little helps; even a ten-minute study session counts toward your goal."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a large jar being filled by many tiny drops of water. Each drop is small, but together they fill the container, showing how small efforts add up.",
+   "situation": "A group of volunteers gathers loose change and small food items in a large community bin to support a local shelter during the winter season.",
+   "sentence": "Every little helps when we pool our resources to buy winter coats for the homeless.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the phrase to show that small contributions, like pooling resources, make a meaningful difference to the cause.",
+   "gap": "every ____ helps",
+   "gapAnswers": [
+    "little"
+   ]
+  },
+  "b34-24": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "I went to the grocery store and also returned the library books, so I killed two birds with one stone.",
+    "She decided to attend the networking event to meet new clients and kill two birds with one stone by finding a job."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not say 'kill two birds with one rock' or change the number of birds. The phrase is fixed as 'two birds' and 'one stone'.",
+   "situation": "A person walks to the post office to mail a package and stops at the bank on the same trip to deposit a cheque.",
+   "sentence": "I killed two birds with one stone by visiting the doctor and picking up my prescription on the same day.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes accomplishing two separate tasks during a single trip.",
+   "gap": "kill ____ birds with one stone",
+   "gapAnswers": [
+    "two"
+   ]
+  },
+  "b35-1": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "She took the sudden budget cuts in stride and immediately started looking for new funding sources.",
+    "Even though the flight was delayed by five hours, the team took it in stride and used the time to review the project."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a calm horse walking over a rocky path without stumbling. The idiom focuses on maintaining your balance and composure when obstacles appear unexpectedly.",
+   "situation": "A project manager receives a notification that a key supplier has gone bankrupt just two days before a major product launch. Instead of panicking, she calmly calls three alternative vendors to secure a new deal.",
+   "sentence": "The team took the unexpected delay in stride and finished the work on time.",
+   "isCorrect": true,
+   "why": "The sentence shows the group remaining calm and efficient despite the problem, which matches the definition of dealing with issues without being upset.",
+   "gap": "take something in ____",
+   "gapAnswers": [
+    "stride"
+   ]
+  },
+  "b35-2": {
+   "register": "informal · proverb",
+   "examples": [
+    "Many hands make light work, so let's all help move these boxes.",
+    "With many hands making light work of the garden, we finished by noon."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a team lifting a heavy table together; the burden feels lighter for each person when shared among many helpers.",
+   "situation": "A community group gathers on a Saturday morning to clear fallen branches from a local park after a storm, working together efficiently.",
+   "sentence": "Many hands make light work of the cleanup, so please join us.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the idiom to a situation where shared effort reduces the difficulty of a task.",
+   "gap": "many ____ make light work",
+   "gapAnswers": [
+    "hands"
+   ]
+  },
+  "b35-3": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The CEO decided to trim the fat from the budget before the next quarter.",
+    "We need to trim the fat from our meeting agenda to save time."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a butcher cutting away excess meat from a steak to make it leaner. This idiom applies to removing unnecessary expenses or features, not just physical food.",
+   "situation": "A manager reviews a project proposal filled with unnecessary features and expensive vendors. She highlights the items that add no value and suggests cutting them to lower the total cost.",
+   "sentence": "The company must trim the fat to survive the economic downturn.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe reducing unnecessary costs to ensure financial survival.",
+   "gap": "trim the ____",
+   "gapAnswers": [
+    "fat"
+   ]
+  },
+  "b35-5": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "When the weather forecast is uncertain, the organizers decided to err on the side of caution and cancel the event.",
+    "I prefer to err on the side of caution regarding my new investment, so I only put in a small amount."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not say 'err on the side of safety' or 'err on the side of careful'. The fixed phrase always uses the word 'caution' regardless of the specific risk.",
+   "situation": "A hiker reaches a narrow bridge during a storm. The water is rising fast, and the path ahead is foggy, making it impossible to see the other side clearly.",
+   "sentence": "The hiker chose to err on the side of caution and turned back before crossing the bridge.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows the hiker choosing a safer option despite not knowing the exact danger level.",
+   "gap": "err on the side of ____",
+   "gapAnswers": [
+    "caution"
+   ]
+  },
+  "b35-6": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "The new software seems complex, but the proof is in the pudding when you see how fast it runs.",
+    "We can argue all day about the recipe, but the proof is in the pudding."
+   ],
+   "tipKind": "trap",
+   "tip": "People often mistakenly say 'the proof is in the pudding' to mean the result is good, but the phrase simply means you must test it to know the truth, regardless of the outcome.",
+   "situation": "A chef presents a new dish to a group of critics who have not tasted it yet. The chef insists the meal is delicious based on the ingredients alone.",
+   "sentence": "The proof is in the pudding.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the idiom to state that the true quality of the pudding can only be determined by tasting it.",
+   "gap": "the proof is in the ____",
+   "gapAnswers": [
+    "pudding"
+   ]
+  },
+  "b35-9": {
+   "register": "neutral · verb phrase",
+   "examples": [
+    "She burst into tears when she heard the sad news.",
+    "The toddler burst into tears as soon as his ice cream fell."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not say 'burst out tears' or 'burst in tears'. The correct preposition is always 'into' when describing the sudden start of crying.",
+   "situation": "A student receives a disappointing exam result and immediately begins to sob uncontrollably in the classroom.",
+   "sentence": "He burst into tears during the movie.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes the sudden onset of crying, which matches the idiom's definition exactly.",
+   "gap": "burst ____ tears",
+   "gapAnswers": [
+    "into"
+   ]
+  },
+  "b35-10": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "The constant noise from the construction site has become a real thorn in my side.",
+    "His refusal to listen to advice is a thorn in the manager's side."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a sharp plant spine stuck in skin. This physical pain mirrors the mental irritation a person feels when an annoying issue persists.",
+   "situation": "A project manager sits at a desk late at night. A single recurring software bug prevents the team from launching their new app, causing daily frustration.",
+   "sentence": "The recurring software bug has been a thorn in the project manager's side for weeks.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe a persistent source of annoyance that causes ongoing frustration.",
+   "gap": "thorn in someone's ____",
+   "gapAnswers": [
+    "side"
+   ]
+  },
+  "b35-11": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "He kept glancing at the door, but she didn't take the hint and stayed to chat.",
+    "When the host said the kitchen was closed, I finally took the hint and left."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a person dropping subtle clues like a dropped coin; taking the hint means you pick it up before they say the price aloud.",
+   "situation": "A guest notices the host checking their watch repeatedly and the lights being dimmed, realizing it is time to depart without being told.",
+   "sentence": "She kept asking for a second opinion, but he didn't take the hint and just said no.",
+   "isCorrect": false,
+   "why": "The sentence describes the person failing to understand the indirect refusal, which contradicts the idiom's meaning of successfully understanding.",
+   "gap": "take the ____",
+   "gapAnswers": [
+    "hint"
+   ]
+  },
+  "b35-12": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The entire audience hung on every word of the CEO's announcement.",
+    "She hung on every word the famous author spoke during the interview."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a child leaning forward, eyes wide, refusing to blink while a storyteller speaks, showing total focus and admiration.",
+   "situation": "A crowd of students sits in a quiet lecture hall, completely silent and focused as a renowned scientist explains a new discovery.",
+   "sentence": "The fans hung on every word the singer said during the live broadcast.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes an audience listening with intense attention and admiration for the speaker.",
+   "gap": "hang on every ____",
+   "gapAnswers": [
+    "word"
+   ]
+  },
+  "b35-13": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "She was nervous as a cat before her big presentation.",
+    "The new puppy acts nervous as a cat whenever the doorbell rings."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not confuse this with 'nervous as a dog'. While dogs are loyal, cats are the animals traditionally associated with being easily startled and skittish in this specific idiom.",
+   "situation": "A small animal hiding under a sofa when a loud noise suddenly occurs, trembling and refusing to come out until the silence returns completely.",
+   "sentence": "He looked nervous as a cat when the teacher called his name unexpectedly.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe a person who is extremely anxious and easily frightened by a sudden event.",
+   "gap": "nervous as a ____",
+   "gapAnswers": [
+    "cat"
+   ]
+  },
+  "b35-14": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "After winning the lottery, he was as happy as a clam.",
+    "The children were happy as a clam playing in the snow."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a clam buried safely in warm sand, feeling completely secure and content with no worries at all.",
+   "situation": "A retired couple sits on their porch watching their grandchildren play in the garden, enjoying a quiet afternoon without any stress.",
+   "sentence": "The old cat was happy as a clam in the warm sunbeam.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe a state of deep contentment and happiness.",
+   "gapAnswers": [
+    "clam"
+   ],
+   "gap": "happy as a ____"
+  },
+  "b35-15": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "He lifted the heavy crate like it was nothing; he's as strong as an ox.",
+    "My grandfather is strong as an ox, even at eighty years old."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a massive, muscular ox pulling a heavy cart to remember this phrase describes immense physical strength, not mental power.",
+   "situation": "A farmer effortlessly lifts a heavy bale of hay onto a truck while neighbors watch in amazement at his incredible muscle power.",
+   "sentence": "That lumberjack is as strong as an ox.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the idiom to describe the lumberjack's exceptional physical strength.",
+   "gap": "strong as ____ ox",
+   "gapAnswers": [
+    "an"
+   ]
+  },
+  "b35-16": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "The empty cardboard box feels light as a feather.",
+    "She lifted the baby, who was light as a feather in her arms."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine holding a dandelion seed on your palm; it barely presses down. This visual helps you remember the phrase describes extreme lightness, not speed or mood.",
+   "situation": "A child tries to lift a large, empty plastic storage bin from the floor. It slides easily across the carpet with just one finger, showing it has almost no mass.",
+   "sentence": "The dried sponge was light as a feather.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the idiom to describe an object with very little weight, matching the definition exactly.",
+   "gap": "light as a ____",
+   "gapAnswers": [
+    "feather"
+   ]
+  },
+  "b35-17": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "The baby slept so quietly, she was as quiet as a church mouse.",
+    "When the teacher entered, the class went as quiet as a church mouse."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a tiny mouse hiding in an empty church with no food or noise, perfectly still and silent.",
+   "situation": "During a surprise inspection, the entire office stopped talking and typing, sitting perfectly still in their chairs without making a single sound.",
+   "sentence": "The cat moved through the room as quiet as a church mouse.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe the cat's silent and stealthy movement.",
+   "gap": "quiet as a ____ mouse",
+   "gapAnswers": [
+    "church"
+   ]
+  },
+  "b35-18": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "He was dead to the world until noon.",
+    "The baby was dead to the world despite the noise."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a heavy blanket or a stone blocking all sound and light. This idiom describes total unconsciousness, not being dead in reality.",
+   "situation": "A person falls asleep on a park bench after a long hike, ignoring the loud traffic and bright streetlights nearby.",
+   "sentence": "He was dead to the world when the fire alarm went off.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows the person is so deeply asleep they did not hear the alarm.",
+   "gap": "dead ____ the world",
+   "gapAnswers": [
+    "to"
+   ]
+  },
+  "b35-19": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "He promised to quit smoking, but old habits die hard and he bought a pack yesterday.",
+    "She tried to stop checking her phone, yet old habits die hard when she hears a notification."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a stubborn old tree that refuses to fall even after a strong storm; the deep roots represent long-established routines that are hard to remove.",
+   "situation": "A man who has smoked for twenty years tries to quit cold turkey, but finds himself reaching for a cigarette during his morning coffee break.",
+   "sentence": "Old habits die hard when he tries to stop biting his nails.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows that despite his effort to stop, the long-standing action persists.",
+   "gap": "____ habits die hard",
+   "gapAnswers": [
+    "old"
+   ]
+  },
+  "b35-20": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "The old cottage looks run-down, but looks can be deceiving; it has a modern interior.",
+    "Don't judge the new employee by her quiet demeanor; looks can be deceiving and she is very loud."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not change the idiom to 'looks are deceiving' or add articles like 'the looks'. The standard form always uses 'looks can be deceiving' without extra words.",
+   "situation": "A rugged-looking security guard with a beard and tattoos stands at the door. He actually works as a gentle kindergarten teacher and loves knitting.",
+   "sentence": "Looks can be deceiving when the scary-looking bouncer is actually a gentle giant who loves cooking.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the idiom to describe a situation where a frightening appearance hides a kind nature.",
+   "gap": "looks can ____ deceiving",
+   "gapAnswers": [
+    "be"
+   ]
+  },
+  "b35-21": {
+   "register": "informal · proverb",
+   "examples": [
+    "After the project failed, she decided to start her own business, proving that when life gives you lemons, make lemonade.",
+    "My car broke down on the way to the interview, but I used the time to study, so when life gives you lemons, make lemonade."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize turning a sour fruit into sweet juice. The idiom is about finding a positive outcome, not literally making drinks.",
+   "situation": "A student fails a crucial exam but discovers a new passion for art while reviewing the failed paper, eventually becoming a successful illustrator.",
+   "sentence": "When life gives you lemons, make lemonade by turning your setback into a new opportunity.",
+   "isCorrect": true,
+   "why": "The sentence correctly applies the idiom to describe transforming a negative event into a positive result.",
+   "gap": "When life gives you ____ , make lemonade",
+   "gapAnswers": [
+    "lemons"
+   ]
+  },
+  "b35-22": {
+   "register": "informal · phrase",
+   "examples": [
+    "I hate spicy food, but to each their own.",
+    "Some people love reality TV, while others prefer documentaries; to each their own."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a buffet table where everyone picks different foods. No one is wrong for choosing the salad over the cake, just different.",
+   "situation": "Two friends argue about music. One loves heavy metal, the other prefers classical. They agree to stop debating and respect each other's unique choices.",
+   "sentence": "To each their own, I suppose.",
+   "isCorrect": true,
+   "why": "The sentence correctly expresses that different preferences are acceptable without judging others.",
+   "gap": "to each ____ own",
+   "gapAnswers": [
+    "their"
+   ]
+  },
+  "b35-23": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "John ruined the party because he thought misery loves company.",
+    "She tried to cheer him up, but he complained that misery loves company."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a gloomy person inviting others to their sad event. They feel better if everyone else is sad too, proving that misery loves company.",
+   "situation": "A friend who failed an exam invites others to complain about their grades, hoping they will feel less alone in their disappointment.",
+   "sentence": "He didn't want to go to the party alone, so he called his friends saying misery loves company.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows a person inviting others to share in their unhappiness, which matches the idiom's meaning.",
+   "gap": "misery loves ____",
+   "gapAnswers": [
+    "company"
+   ]
+  },
+  "b35-24": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "The new manager promised a new broom sweeps clean, so expect the office layout to change tomorrow.",
+    "We know a new broom sweeps clean, but let's hope they don't fire everyone in the first week."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a literal broom sweeping dust away to visualize how a fresh leader clears out old habits and brings order to a messy situation.",
+   "situation": "A school principal arrives on the first day and immediately cancels the old lunch menu and changes the uniform policy for all students.",
+   "sentence": "A new broom sweeps clean when the CEO replaces the entire marketing team.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows a new leader making immediate, sweeping changes to the organization.",
+   "gap": "a new ____ sweeps clean",
+   "gapAnswers": [
+    "broom"
+   ]
+  },
+  "b35-25": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The solution to the problem was hidden in plain sight all along.",
+    "She realized the clue was hidden in plain sight within the first paragraph."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a bright red fire extinguisher on a white wall; you see it instantly, yet your brain ignores it until you need it.",
+   "situation": "A detective finds the missing key on the very table where the suspect was sitting, but nobody noticed it during the entire search.",
+   "sentence": "The answer to the riddle was hidden in plain sight.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes a solution that was visible but overlooked by the characters.",
+   "gap": "hidden in plain ____",
+   "gapAnswers": [
+    "sight"
+   ]
+  },
+  "b35-26": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Once you connect the dots between the emails and the bank records, the fraud becomes obvious.",
+    "The detective spent hours trying to connect the dots before the suspect disappeared."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a children's puzzle where numbered dots are scattered. Connecting them reveals the hidden picture, just like linking clues reveals the truth.",
+   "situation": "A student reviews a messy notebook filled with random notes, dates, and sketches from a history class to understand how a specific war started.",
+   "sentence": "I need more evidence to connect the dots.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the phrase to describe the process of gathering separate pieces of evidence to form a clear understanding.",
+   "gap": "connect the ____",
+   "gapAnswers": [
+    "dots"
+   ]
+  },
+  "b35-27": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The rent is high and the salary is low, so do the math before signing the lease.",
+    "If you buy three items at half price, do the math and see how much you save."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a calculator on your desk. You do not need to guess; you simply use the numbers given to find the clear, obvious result.",
+   "situation": "A student looks at a receipt showing the cost of lunch and the amount of money in their wallet, realizing they cannot afford the meal.",
+   "sentence": "Do the math and you will see that we have enough money for the trip.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to mean calculating the obvious fact that the money is sufficient.",
+   "gap": "do the ____",
+   "gapAnswers": [
+    "math"
+   ]
+  },
+  "b35-28": {
+   "register": "neutral · noun phrase",
+   "examples": [
+    "The final test is the moment of truth for our new software.",
+    "She waited for the moment of truth when the results were announced."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not use this phrase to describe a short pause or a break in an event. It specifically refers to the critical instant where the outcome is decided.",
+   "situation": "A runner stands at the starting line, heart racing, knowing the next few seconds will determine if years of training finally paid off or ended in failure.",
+   "sentence": "This is the moment of truth for the team.",
+   "isCorrect": true,
+   "why": "The sentence correctly identifies the critical instant where the team's success or failure will be revealed.",
+   "gap": "moment of ____",
+   "gapAnswers": [
+    "truth"
+   ]
+  },
+  "b35-30": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The police arrived just as the thieves realized the game was up.",
+    "She tried to hide the missing money, but the game was up when she opened the drawer."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a magician pulling a rabbit out of a hat, but the audience sees the trick. The secret is gone, and the game is over.",
+   "situation": "A student copies answers from a cheat sheet during a math exam, but the teacher walks behind them and sees the paper in their hand.",
+   "sentence": "The game is up.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to state that a secret plan has been discovered.",
+   "gap": "the ____ is up",
+   "gapAnswers": [
+    "game"
+   ]
+  },
+  "b35-7": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The puppy's cute face stole her heart immediately.",
+    "That song has a way of stealing anyone's heart."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize a small thief quietly taking a beating heart and placing it inside your own chest to remember that the action causes love.",
+   "situation": "A charming stranger shares a genuine laugh with you in a crowded cafe, making you feel a sudden, warm attraction without any grand gesture.",
+   "sentence": "His kindness managed to steal her heart within minutes of meeting her.",
+   "isCorrect": true,
+   "why": "This sentence correctly describes the moment someone becomes deeply loved by another person through their actions.",
+   "gap": "steal someone's ____",
+   "gapAnswers": [
+    "heart"
+   ]
+  },
+  "b35-4": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Since the meeting is short, you should pick your battles and focus only on the budget.",
+    "She realized she needed to pick her battles if she wanted to keep her job."
+   ],
+   "tipKind": "tip",
+   "tip": "Don't try to win every single argument. Visualize a battlefield where you only engage when victory is certain and worth the effort.",
+   "situation": "A tired manager notices a junior colleague arguing about office coffee brands during a critical project deadline, while ignoring the actual work.",
+   "sentence": "You need to pick your battles if you want to survive this chaotic week.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to suggest selecting only the most important conflicts to address.",
+   "gap": "pick one's ____",
+   "gapAnswers": [
+    "battles"
+   ]
+  },
+  "b35-29": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "The calm manager showed his true colors when the deadline was missed.",
+    "After years of pretending to be kind, he finally showed his true colors."
+   ],
+   "tipKind": "tip",
+   "tip": "Picture a chameleon changing from a dull grey to a bright, shocking red. That sudden shift reveals its real nature, just like the idiom.",
+   "situation": "A new employee acts polite during the interview, but later screams at a colleague and steals credit for a project in the office break room.",
+   "sentence": "She pretended to be helpful, but her actions showed her true colors.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to describe someone revealing their genuine, negative character through their behavior.",
+   "gap": "show one's true ____",
+   "gapAnswers": [
+    "colors"
+   ]
   }
  },
  "lessons": {
@@ -1937,6 +3059,87 @@
    ],
    "speak": "Describe a time you started a difficult project using 'put your hand to the plough' and how your desire grew like 'appetite comes with eating'.",
    "sample": "When I began my business, I put my hand to the plough without hesitation. Soon, appetite comes with eating, and I wanted to expand rapidly."
+  },
+  "167": {
+   "description": "These idioms help you describe unexpected good fortune, narrow victories, and the rewards of taking brave risks in daily life.",
+   "summary": [
+    "While a stroke of luck is unexpected, catching a break often follows a long period of bad fortune.",
+    "Winning by a nose requires precision, but knocking it out of the park demands exceptional skill and effort."
+   ],
+   "speak": "Describe a time you dodged a bullet or won by a nose, using these idioms to explain the outcome.",
+   "sample": "I almost missed the train but caught a break when it stopped early. Later, I won the race by a nose after running my hardest."
+  },
+  "168": {
+   "description": "These idioms guide decisions when facing urgent chances or difficult situations requiring bold risks or careful thought.",
+   "summary": [
+    "While 'when the chips are down' demands caution, 'bet the house' encourages risking everything on one idea.",
+    "You must 'jump at the opportunity' because 'opportunity seldom knocks twice', yet you should 'look before you leap'."
+   ],
+   "speak": "Describe a time you took a big risk or missed a chance, using 'bet the house' and 'look before you leap'.",
+   "sample": "I almost bet the house on that startup, but I looked before I leap and realized the market was too risky."
+  },
+  "169": {
+   "description": "These idioms help you discuss saving, spending, business success, and the true value of money in daily life.",
+   "summary": [
+    "While some believe money can't buy happiness, others think a penny saved is truly a penny earned.",
+    "Items that fly off the shelves are often worth every penny, whereas others are simply thrown away."
+   ],
+   "speak": "Describe a recent purchase: was it worth every penny, or did you feel like you were throwing money away?",
+   "sample": "That new camera was definitely worth every penny because the quality is amazing, unlike my old phone which I felt I threw money away on."
+  },
+  "170": {
+   "description": "These idioms help learners discuss budgeting, accepting help, and finding efficient solutions in daily life situations.",
+   "summary": [
+    "While you cannot take your wealth with you, you must cut your coat according to your cloth to survive.",
+    "Even when things come on a silver platter, remember that every little helps and you might kill two birds with one stone."
+   ],
+   "speak": "Describe a time you had to cut your coat according to your cloth or accept help where beggars can't be choosers.",
+   "sample": "I had to cut my coat according to my cloth during the crisis, but I realized that every little helps when accepting free food."
+  },
+  "171": {
+   "description": "These six idioms help you manage stress, reduce costs, and make smart choices in difficult daily situations.",
+   "summary": [
+    "Many hands make light work when you face big problems, but you must also pick your battles carefully.",
+    "Trimming the fat saves money, yet you should err on the side of caution when results are uncertain."
+   ],
+   "speak": "Describe a recent challenge where you took it in stride and explain how you picked your battles.",
+   "sample": "I took the sudden deadline in stride and picked my battles by ignoring minor complaints to focus on the main goal."
+  },
+  "172": {
+   "description": "These idioms help describe romantic attraction, deep affection, sudden sadness, persistent annoyances, and attentive listening in daily life.",
+   "summary": [
+    "Stealing a heart or having a soft spot for someone shows deep affection, while bursting into tears reveals sudden sadness.",
+    "Understanding a hint or hanging on every word aids communication, whereas a thorn in your side causes persistent annoyance."
+   ],
+   "speak": "Describe a time you stole someone's heart or had a soft spot for them using two of these idioms.",
+   "sample": "I always had a soft spot for my childhood dog, but when he passed, I burst into tears immediately."
+  },
+  "173": {
+   "description": "These idioms help describe feelings, physical strength, weight, silence, and sleep levels in daily conversations.",
+   "summary": [
+    "Being nervous as a cat contrasts sharply with feeling happy as a clam in different situations.",
+    "While an ox is strong, a feather is light, showing how similes describe opposite physical traits."
+   ],
+   "speak": "Describe a time you felt happy as a clam or nervous as a cat using two idioms.",
+   "sample": "I felt happy as a clam after my exam, but I was nervous as a cat before the results came out."
+  },
+  "174": {
+   "description": "These idioms help you navigate life changes, unexpected appearances, personal struggles, and differing opinions in daily situations.",
+   "summary": [
+    "While old habits are hard to break, a new person often sweeps things clean immediately.",
+    "Misery loves company, yet when life gives lemons, we should try to make lemonade instead."
+   ],
+   "speak": "Describe a time you changed a bad habit or handled a difficult situation using two idioms from this lesson.",
+   "sample": "When I quit smoking, I realized old habits die hard, but when life gives lemons, I made lemonade by running a marathon."
+  },
+  "175": {
+   "description": "These idioms help you describe moments of realization, deception, and uncovering hidden truths in daily life.",
+   "summary": [
+    "When you connect the dots, you often discover the truth hidden in plain sight.",
+    "The moment of truth arrives when someone finally shows their true colors or the game is up."
+   ],
+   "speak": "Describe a time you had to connect the dots to solve a problem or when someone showed their true colors.",
+   "sample": "I had to connect the dots to realize the project was failing, but the moment of truth came when my boss showed his true colors."
   }
  },
  "modules": {
@@ -1971,6 +3174,8 @@
   "33": "Hard Truths and Broken Roots",
   "27": "Challenges and Quick Fixes",
   "26": "Tired Thin and Clean",
-  "31": "Weighing Options Patience"
+  "31": "Weighing Options Patience",
+  "34": "Luck, Money and Hard Knocks",
+  "35": "Wise Heads and Warm Hearts"
  }
 }

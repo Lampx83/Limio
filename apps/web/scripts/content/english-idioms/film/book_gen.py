@@ -456,6 +456,7 @@ def build_book(book, only=None):
                 data.setdefault("held", {})[code] = {"reason": "thành ngữ người lớn, chờ thầy quyết thay hay bỏ", "idiom": idiom["i"]}
                 save()
                 continue
+            data.get("held", {}).pop(code, None)                    # cụm đã được thay thì hết bị giữ lại
             f, bad = make_film(book, data["cast"], data["outfits"], idiom["i"], idiom["m"], idiom.get("level", 1), l["title"], plan[li * 6 + i])
             if bad:
                 data["failed"][code] = bad

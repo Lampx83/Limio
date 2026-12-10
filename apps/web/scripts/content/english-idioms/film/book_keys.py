@@ -1,4 +1,5 @@
-"""Danh sách khoá cho worker.py keys của Book 2–35 (chỉ ẢNH: chân dung theo trang phục rồi bốn lớp khung den, F, T, P; không có clip).
+"""Danh sách khoá cho worker.py keys của Book 2–35: chân dung theo trang phục, bốn lớp khung den, F, T, P, và clip chân dung cử động.
+Clip phim (cảnh có lời) chưa có trong danh sách.
 
   python3 book_keys.py          # mọi Book đã có books/bNN.json, Book nhỏ trước
   python3 book_keys.py 2 3      # chỉ Book 2, 3
@@ -16,6 +17,7 @@ def keys_of(book, data):
     out = [f"nv_{who}_b{book}" for who in data.get("cast", [])]
     for frame in FRAMES:
         out += [f"{film}-{frame}" for film in films]
+    out += [f"fam-{who}_b{book}-c2" for who in data.get("cast", [])]       # chân dung cử động (thầy 10/12/2026: Book nào cũng có)
     return out
 
 

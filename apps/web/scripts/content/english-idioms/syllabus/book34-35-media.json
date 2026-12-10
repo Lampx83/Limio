@@ -1,0 +1,596 @@
+{
+ "b34-1": {
+  "id": "b34-1",
+  "lesson": 167,
+  "i": "catch a break",
+  "m": "to have some good luck, especially after a run of bad luck",
+  "examples": [
+   "After three failed interviews, I finally caught a break when the manager called me back.",
+   "He's been working hard for years and really deserves to catch a break soon."
+  ],
+  "scene": "A tired, smiling cat sits on a curb after rain, suddenly catching a giant, glowing donut falling from the sky. The cat looks happy with one paw raised, against a clean blue sky with no other objects."
+ },
+ "b34-2": {
+  "id": "b34-2",
+  "lesson": 167,
+  "i": "stroke of luck",
+  "m": "a sudden piece of good luck that you did not expect",
+  "examples": [
+   "Finding a twenty-dollar bill in my old coat was a real stroke of luck.",
+   "The sudden stroke of luck saved the company from bankruptcy just in time."
+  ],
+  "scene": "A cheerful cat wearing a tiny hat suddenly finds a giant glowing golden fish falling from the sky, its eyes wide with surprise and joy, against a clean blue background with one small floating cloud."
+ },
+ "b34-3": {
+  "id": "b34-3",
+  "lesson": 167,
+  "i": "dodge a bullet",
+  "m": "to just avoid something bad that nearly happened to you",
+  "examples": [
+   "I thought I missed the train, but I managed to dodge a bullet when the doors closed just as I ran up.",
+   "After the company announced layoffs, I was relieved to dodge a bullet since my role was safe."
+  ],
+  "scene": "A cute smiling rabbit dodges a giant rubber bullet bouncing harmlessly off a soft pillow, looking relieved and happy in a bright, clean room with simple colorful props nearby."
+ },
+ "b34-4": {
+  "id": "b34-4",
+  "lesson": 167,
+  "i": "win by a nose",
+  "m": "to win by a very small amount",
+  "examples": [
+   "The horse won by a nose in the final stretch.",
+   "Our team won by a nose after a last-minute goal."
+  ],
+  "scene": "A cheerful cartoon horse wins a race by a tiny nose length, crossing the finish line just ahead of a smiling rabbit, with a simple ribbon and a wooden fence in the background."
+ },
+ "b34-5": {
+  "id": "b34-5",
+  "lesson": 167,
+  "i": "knock it out of the park",
+  "m": "to do something extremely well",
+  "examples": [
+   "The new marketing campaign really knocked it out of the park.",
+   "She knocked it out of the park during her presentation to the board."
+  ],
+  "scene": "A happy cartoon bear wearing a baseball cap swings a giant bat, sending a baseball flying into a bright blue sky filled with fluffy clouds, with a simple wooden fence in the background."
+ },
+ "b34-6": {
+  "id": "b34-6",
+  "lesson": 167,
+  "i": "fortune favors the bold",
+  "m": "people who are brave and take risks are more likely to succeed",
+  "examples": [
+   "She applied for the promotion despite the risk, and fortune favored the bold.",
+   "If you want to start your own business, remember that fortune favors the bold."
+  ],
+  "scene": "A cheerful cat in a tiny astronaut suit jumps boldly off a high rock toward a floating golden fish, with a small telescope and a star-shaped cookie as props, against a clean blue sky."
+ },
+ "b34-7": {
+  "id": "b34-7",
+  "lesson": 168,
+  "i": "jump at the opportunity",
+  "m": "to accept a chance eagerly and without hesitating",
+  "examples": [
+   "Many employees jump at the opportunity to work remotely.",
+   "She didn't hesitate to jump at the opportunity to study abroad."
+  ],
+  "scene": "A happy cartoon squirrel leaps eagerly toward a giant, shiny acorn held out by a friendly hand, with no hesitation, in a bright, clean, and simple outdoor setting."
+ },
+ "b34-8": {
+  "id": "b34-8",
+  "lesson": 168,
+  "i": "opportunity seldom knocks twice",
+  "m": "a good chance may not come again, so take it when it comes",
+  "examples": [
+   "The interview was only for one spot, so remember that opportunity seldom knocks twice.",
+   "He didn't hesitate to buy the house because he knew opportunity seldom knocks twice."
+  ],
+  "scene": "A cheerful cartoon dog wearing a bow tie gently pushes a large golden doorbell while a friendly blue bird watches, set against a clean white background with soft shadows and no other objects."
+ },
+ "b34-9": {
+  "id": "b34-9",
+  "lesson": 168,
+  "i": "when the chips are down",
+  "m": "when a situation becomes difficult or serious",
+  "examples": [
+   "When the chips are down, true friends stick by your side.",
+   "The company survived when the chips were down because of their strong savings."
+  ],
+  "scene": "A cute chipmunk sits on a lonely poker chip with a worried but friendly smile, holding a tiny magnifying glass to inspect the empty table, under soft warm lighting with a clean white background."
+ },
+ "b34-10": {
+  "id": "b34-10",
+  "lesson": 168,
+  "i": "bet the house",
+  "m": "to risk everything you have on one plan or idea",
+  "examples": [
+   "Many investors bet the house on the new startup, only to lose their savings when it failed.",
+   "She wouldn't bet the house on that single strategy without a backup plan."
+  ],
+  "scene": "A cheerful cartoon dog wearing a tiny suit stands proudly on a giant dice, holding a small house in one paw while tossing a coin high in the air, set against a clean white background with soft shadows."
+ },
+ "b34-11": {
+  "id": "b34-11",
+  "lesson": 168,
+  "i": "he who hesitates is lost",
+  "m": "if you wait too long to decide, you may miss your chance",
+  "examples": [
+   "He who hesitates is lost when the best apartment on the market goes to someone else.",
+   "She knew that he who hesitates is lost, so she signed the contract immediately."
+  ],
+  "scene": "A cute squirrel hesitates holding an acorn while a bird snatches a second one, looking surprised and friendly, simple clean style, white background."
+ },
+ "b34-12": {
+  "id": "b34-12",
+  "lesson": 168,
+  "i": "look before you leap",
+  "m": "think carefully about the results before you act",
+  "examples": [
+   "Before signing that contract, you really need to look before you leap.",
+   "He wanted to quit his job immediately, but his friend told him to look before he leaped."
+  ],
+  "scene": "A friendly cartoon frog sits at the edge of a pond, looking down with a thoughtful smile at a deep hole. One small magnifying glass lies on the grass nearby. The scene is bright, simple, and uncluttered with soft colors."
+ },
+ "b34-13": {
+  "id": "b34-13",
+  "lesson": 169,
+  "i": "a penny saved is a penny earned",
+  "m": "saving money is as valuable as earning it",
+  "examples": [
+   "She puts half her bonus into savings because a penny saved is a penny earned.",
+   "My grandfather always said a penny saved is a penny earned, so he never bought unnecessary gadgets."
+  ],
+  "scene": "A cheerful cartoon pig wearing a tiny vest stands beside a clear glass jar filled with shiny gold coins. The pig holds a single penny in its hand with a happy smile, set against a clean white background with soft shadows."
+ },
+ "b34-14": {
+  "id": "b34-14",
+  "lesson": 169,
+  "i": "money can't buy happiness",
+  "m": "being rich does not make a person happy",
+  "examples": [
+   "He bought a mansion but still feels lonely; money can't buy happiness.",
+   "She donated her fortune to charity, proving money can't buy happiness."
+  ],
+  "scene": "A cheerful dog wearing a tiny crown sits on a mountain of gold coins, holding a broken toy heart with a sad face, surrounded by clean white space and simple shadows."
+ },
+ "tm-13": {
+  "id": "tm-13",
+  "lesson": 169,
+  "i": "worth every penny",
+  "m": "so good that it was worth all the money you paid",
+  "examples": [
+   "The telescope was expensive, but it was worth every penny.",
+   "We saved up for months for the trip, and it was worth every penny."
+  ],
+  "scene": "A happy golden retriever holds a giant, shiny gold coin in its paws while wearing a tiny, fancy chef's hat. The dog beams with a wide, friendly smile against a clean white background, showing pure joy."
+ },
+ "b34-16": {
+  "id": "b34-16",
+  "lesson": 169,
+  "i": "turn a profit",
+  "m": "to make more money than you spend",
+  "examples": [
+   "The new café finally turned a profit after six months of operation.",
+   "We need to cut costs quickly to turn a profit this quarter."
+  ],
+  "scene": "A happy cartoon fox holds a giant gold coin above a tiny empty piggy bank, smiling as the coin lands inside, creating a simple, clean, and funny illustration of making more money than spent."
+ },
+ "b34-17": {
+  "id": "b34-17",
+  "lesson": 169,
+  "i": "throw money away",
+  "m": "to waste money on something that is not worth it",
+  "examples": [
+   "Buying that expensive car was just throwing money away since it broke down after a week.",
+   "Don't throw money away on lottery tickets; the odds are far too low to win."
+  ],
+  "scene": "A friendly cartoon child tosses shiny gold coins into a large, open trash can with a happy expression, while a small, sad toy robot watches from the side in a bright, clean room."
+ },
+ "b34-18": {
+  "id": "b34-18",
+  "lesson": 169,
+  "i": "fly off the shelves",
+  "m": "to sell very quickly because many people want it",
+  "examples": [
+   "The new graphic novel flew off the shelves within hours of release.",
+   "Every copy of the limited edition sneaker flew off the shelves at the pop-up store."
+  ],
+  "scene": "A cheerful cartoon book with arms and legs runs happily across a store floor, leaving a trail of empty shelves behind it, while a smiling shopkeeper waves in the background with a single stack of books nearby."
+ },
+ "b34-19": {
+  "id": "b34-19",
+  "lesson": 170,
+  "i": "cut one's coat according to one's cloth",
+  "m": "to spend only what you can afford",
+  "examples": [
+   "After losing his job, he had to cut his coat according to his cloth.",
+   "You should cut your coat according to your cloth until the economy improves."
+  ],
+  "scene": "A cheerful bear sits at a sewing table, carefully measuring a tiny piece of fabric against a small, cozy coat. The bear smiles while trimming the cloth to fit perfectly, surrounded by simple spools of thread in a bright, clean room."
+ },
+ "b34-20": {
+  "id": "b34-20",
+  "lesson": 170,
+  "i": "you can't take it with you",
+  "m": "enjoy your money while you are alive, because it is no use after death",
+  "examples": [
+   "He keeps buying gold bars, but you can't take it with you.",
+   "She decided to travel the world instead of saving, knowing you can't take it with you."
+  ],
+  "scene": "A cheerful cartoon man in a suit happily pushes a giant gold coin on a skateboard, smiling broadly while leaving a tiny, empty treasure chest behind in a bright, sunny meadow with clean lines and soft colors."
+ },
+ "b34-21": {
+  "id": "b34-21",
+  "lesson": 170,
+  "i": "beggars can't be choosers",
+  "m": "when you need help, you must accept what you are offered",
+  "examples": [
+   "Job offers are scarce right now, so beggars can't be choosers.",
+   "I know the salary is low, but beggars can't be choosers."
+  ],
+  "scene": "A cute, smiling dog with a long tail stands before a large, overflowing bowl of colorful kibble. The dog happily accepts the food with a friendly expression, set against a clean, uncluttered background with no other objects or text."
+ },
+ "b34-22": {
+  "id": "b34-22",
+  "lesson": 170,
+  "i": "on a silver platter",
+  "m": "given to someone without any effort on their part",
+  "examples": [
+   "Many students expect the exam answers to be handed to them on a silver platter.",
+   "She didn't earn the promotion; her father got it for her on a silver platter."
+  ],
+  "scene": "A happy cartoon boy sits at a table with a golden spoon, while a large silver platter floats above him holding a delicious burger, showing he received it without any effort, clean white background."
+ },
+ "b34-23": {
+  "id": "b34-23",
+  "lesson": 170,
+  "i": "every little helps",
+  "m": "even a small amount makes a difference",
+  "examples": [
+   "Every little helps when we are collecting donations for the new playground.",
+   "Every little helps; even a ten-minute study session counts toward your goal."
+  ],
+  "scene": "A cute, smiling bear gently places a single tiny blue pebble into a large, overflowing jar of colorful stones, surrounded by clean white space."
+ },
+ "b34-24": {
+  "id": "b34-24",
+  "lesson": 170,
+  "i": "kill two birds with one stone",
+  "m": "to get two things done with a single action",
+  "examples": [
+   "I went to the grocery store and also returned the library books, so I killed two birds with one stone.",
+   "She decided to attend the networking event to meet new clients and kill two birds with one stone by finding a job."
+  ],
+  "scene": "A friendly cartoon boy tosses one soft ball that gently bounces off a wall and lands in a basket, while a second identical ball simultaneously rolls into the same basket, showing one action achieving two goals in a bright, clean room."
+ },
+ "b35-1": {
+  "id": "b35-1",
+  "lesson": 171,
+  "i": "take something in stride",
+  "m": "to deal calmly with a problem without letting it upset you",
+  "examples": [
+   "She took the sudden budget cuts in stride and immediately started looking for new funding sources.",
+   "Even though the flight was delayed by five hours, the team took it in stride and used the time to review the project."
+  ],
+  "scene": "A happy cat wearing a tiny raincoat calmly walks through a puddle while holding a yellow umbrella, ignoring the splashing water with a cheerful smile and a relaxed posture."
+ },
+ "b35-2": {
+  "id": "b35-2",
+  "lesson": 171,
+  "i": "many hands make light work",
+  "m": "a job is easier when many people help",
+  "examples": [
+   "Many hands make light work, so let's all help move these boxes.",
+   "With many hands making light work of the garden, we finished by noon."
+  ],
+  "scene": "A cute bear struggles to lift a tiny acorn alone, while five smiling chipmunks gently push it from behind, making the heavy task look easy and fun in a bright, clean forest setting."
+ },
+ "b35-3": {
+  "id": "b35-3",
+  "lesson": 171,
+  "i": "trim the fat",
+  "m": "to remove what is not needed, especially costs",
+  "examples": [
+   "The CEO decided to trim the fat from the budget before the next quarter.",
+   "We need to trim the fat from our meeting agenda to save time."
+  ],
+  "scene": "A friendly cartoon chef joyfully trims excess white fat from a juicy steak with a small knife, placing the scraps into a tiny bowl, set against a clean white background."
+ },
+ "b35-5": {
+  "id": "b35-5",
+  "lesson": 171,
+  "i": "err on the side of caution",
+  "m": "to choose the safer action when you are not sure",
+  "examples": [
+   "When the weather forecast is uncertain, the organizers decided to err on the side of caution and cancel the event.",
+   "I prefer to err on the side of caution regarding my new investment, so I only put in a small amount."
+  ],
+  "scene": "A cute puppy stands before a small puddle, wearing a giant yellow raincoat and holding two tiny umbrellas, smiling happily while refusing to step near the water, set against a clean white background."
+ },
+ "b35-6": {
+  "id": "b35-6",
+  "lesson": 171,
+  "i": "the proof is in the pudding",
+  "m": "you can only judge something by trying it or seeing the result",
+  "examples": [
+   "The new software seems complex, but the proof is in the pudding when you see how fast it runs.",
+   "We can argue all day about the recipe, but the proof is in the pudding."
+  ],
+  "scene": "A happy child with a spoon tastes a steaming bowl of creamy pudding, eyes wide with delight, set against a clean kitchen background with one small whisk nearby."
+ },
+ "tm-14": {
+  "id": "tm-14",
+  "lesson": 172,
+  "i": "have a soft spot for",
+  "m": "to be very fond of someone or something",
+  "examples": [
+   "Grandma has a soft spot for stray cats.",
+   "I have a soft spot for that old teddy bear."
+  ],
+  "scene": "A cute fluffy puppy sits happily beside a giant, glowing pink heart, gently hugging a small teddy bear with a warm smile, set against a clean white background with soft lighting."
+ },
+ "b35-9": {
+  "id": "b35-9",
+  "lesson": 172,
+  "i": "burst into tears",
+  "m": "to suddenly start crying",
+  "examples": [
+   "She burst into tears when she heard the sad news.",
+   "The toddler burst into tears as soon as his ice cream fell."
+  ],
+  "scene": "A cute, round blue bear sits on a soft rug holding a broken cookie. Big, shiny tears burst from its eyes like colorful fountains while it smiles with a funny, wobbly expression in a bright, clean room."
+ },
+ "b35-10": {
+  "id": "b35-10",
+  "lesson": 172,
+  "i": "thorn in someone's side",
+  "m": "a person or thing that keeps annoying someone",
+  "examples": [
+   "The constant noise from the construction site has become a real thorn in my side.",
+   "His refusal to listen to advice is a thorn in the manager's side."
+  ],
+  "scene": "A friendly child sits on a sofa while a cute, smiling hedgehog with a single large thorn playfully pokes their side, causing the child to giggle and squirm in a clean, uncluttered room."
+ },
+ "b35-11": {
+  "id": "b35-11",
+  "lesson": 172,
+  "i": "take the hint",
+  "m": "to understand what someone means without them saying it directly",
+  "examples": [
+   "He kept glancing at the door, but she didn't take the hint and stayed to chat.",
+   "When the host said the kitchen was closed, I finally took the hint and left."
+  ],
+  "scene": "A cheerful dog sits near a closed door with a leash on the floor, looking happily at its owner who holds the leash, clearly understanding the owner's silent hint to go for a walk."
+ },
+ "b35-12": {
+  "id": "b35-12",
+  "lesson": 172,
+  "i": "hang on every word",
+  "m": "to listen to someone very carefully because you admire them",
+  "examples": [
+   "The entire audience hung on every word of the CEO's announcement.",
+   "She hung on every word the famous author spoke during the interview."
+  ],
+  "scene": "A cute golden retriever sits on a rug, eyes wide and sparkling, hanging from a tiny wooden clothesline while its owner speaks, showing extreme admiration with a happy, friendly expression in a bright, simple room."
+ },
+ "b35-13": {
+  "id": "b35-13",
+  "lesson": 173,
+  "i": "nervous as a cat",
+  "m": "very nervous and easily frightened",
+  "examples": [
+   "She was nervous as a cat before her big presentation.",
+   "The new puppy acts nervous as a cat whenever the doorbell rings."
+  ],
+  "scene": "A fluffy orange cat sits on a soft rug, eyes wide with fear, paws tucked tight. Beside it rests a single, oversized feather duster. The cat has a friendly, worried expression. Clean white background, simple cartoon style, bright colors, no text."
+ },
+ "b35-14": {
+  "id": "b35-14",
+  "lesson": 173,
+  "i": "happy as a clam",
+  "m": "very happy and content",
+  "examples": [
+   "After winning the lottery, he was as happy as a clam.",
+   "The children were happy as a clam playing in the snow."
+  ],
+  "scene": "A cheerful cartoon clam with a wide smile sits on a sunny beach, holding a tiny red heart. The clam looks extremely content and relaxed under a bright blue sky with soft white clouds, featuring a clean and simple composition."
+ },
+ "b35-15": {
+  "id": "b35-15",
+  "lesson": 173,
+  "i": "strong as an ox",
+  "m": "very strong physically",
+  "examples": [
+   "He lifted the heavy crate like it was nothing; he's as strong as an ox.",
+   "My grandfather is strong as an ox, even at eighty years old."
+  ],
+  "scene": "A friendly, cartoon child wearing a red shirt effortlessly lifts a giant, smiling green ox over their head like a barbell. The ox has tiny, happy eyes and a wide grin. The background is a clean, bright blue sky with two fluffy white clouds, creating a simple and funny scene of super strength."
+ },
+ "b35-16": {
+  "id": "b35-16",
+  "lesson": 173,
+  "i": "light as a feather",
+  "m": "very light in weight",
+  "examples": [
+   "The empty cardboard box feels light as a feather.",
+   "She lifted the baby, who was light as a feather in her arms."
+  ],
+  "scene": "A cheerful cartoon bear gently lifts a tiny blue feather with one paw, smiling widely as the feather floats effortlessly in the air, set against a soft white background with no other objects."
+ },
+ "b35-17": {
+  "id": "b35-17",
+  "lesson": 173,
+  "i": "quiet as a church mouse",
+  "m": "very quiet and shy",
+  "examples": [
+   "The baby slept so quietly, she was as quiet as a church mouse.",
+   "When the teacher entered, the class went as quiet as a church mouse."
+  ],
+  "scene": "A tiny, fluffy mouse sits inside a large, empty church pew with wide, shy eyes and a gentle smile, holding a single small crumb, surrounded by clean wooden benches in soft morning light."
+ },
+ "b35-18": {
+  "id": "b35-18",
+  "lesson": 173,
+  "i": "dead to the world",
+  "m": "very deeply asleep",
+  "examples": [
+   "He was dead to the world until noon.",
+   "The baby was dead to the world despite the noise."
+  ],
+  "scene": "A cute bear sleeps soundly in a cozy bed, snoring loudly with big Zs floating above its head, while a tiny mouse sits on the pillow watching with a smile, all in soft warm colors."
+ },
+ "b35-19": {
+  "id": "b35-19",
+  "lesson": 174,
+  "i": "old habits die hard",
+  "m": "it is difficult to stop doing things you have done for a long time",
+  "examples": [
+   "He promised to quit smoking, but old habits die hard and he bought a pack yesterday.",
+   "She tried to stop checking her phone, yet old habits die hard when she hears a notification."
+  ],
+  "scene": "A friendly cat wearing a tiny chef hat tries to resist a fish, but its paw keeps reaching for it, showing how old habits die hard in a clean, funny scene."
+ },
+ "b35-20": {
+  "id": "b35-20",
+  "lesson": 174,
+  "i": "looks can be deceiving",
+  "m": "something may be different from how it first appears",
+  "examples": [
+   "The old cottage looks run-down, but looks can be deceiving; it has a modern interior.",
+   "Don't judge the new employee by her quiet demeanor; looks can be deceiving and she is very loud."
+  ],
+  "scene": "A fluffy white bunny wearing a tiny black top hat and holding a cane, looking very serious, while a small colorful butterfly lands on its nose, revealing its playful nature."
+ },
+ "b35-21": {
+  "id": "b35-21",
+  "lesson": 174,
+  "i": "when life gives you lemons, make lemonade",
+  "m": "try to make something good out of a bad situation",
+  "examples": [
+   "After the project failed, she decided to start her own business, proving that when life gives you lemons, make lemonade.",
+   "My car broke down on the way to the interview, but I used the time to study, so when life gives you lemons, make lemonade."
+  ],
+  "scene": "A cheerful cartoon bear squeezes a giant yellow lemon into a glass pitcher, creating fizzy pink lemonade. The bear smiles broadly with wide eyes, holding a wooden spoon. The background is a soft, clean white with no other objects or clutter."
+ },
+ "b35-22": {
+  "id": "b35-22",
+  "lesson": 174,
+  "i": "to each their own",
+  "m": "everyone has different tastes, and that is fine",
+  "examples": [
+   "I hate spicy food, but to each their own.",
+   "Some people love reality TV, while others prefer documentaries; to each their own."
+  ],
+  "scene": "A happy bear holding a honey pot while a smiling rabbit nearby holds a crunchy carrot, both enjoying their favorite snacks in a bright, clean meadow with simple green grass and blue sky."
+ },
+ "b35-23": {
+  "id": "b35-23",
+  "lesson": 174,
+  "i": "misery loves company",
+  "m": "unhappy people like others to be unhappy too",
+  "examples": [
+   "John ruined the party because he thought misery loves company.",
+   "She tried to cheer him up, but he complained that misery loves company."
+  ],
+  "scene": "A sad blue bear sits on a bench holding a dripping ice cream. Two other sad blue bears happily sit next to him, each holding their own melting ice cream, all smiling together in a bright, clean park."
+ },
+ "b35-24": {
+  "id": "b35-24",
+  "lesson": 174,
+  "i": "a new broom sweeps clean",
+  "m": "a new person in charge often makes many changes",
+  "examples": [
+   "The new manager promised a new broom sweeps clean, so expect the office layout to change tomorrow.",
+   "We know a new broom sweeps clean, but let's hope they don't fire everyone in the first week."
+  ],
+  "scene": "A cheerful cartoon woman with a bright red broom sweeps a messy room, scattering dust into a tidy pile while smiling happily, set against a clean white background with only a small potted plant nearby."
+ },
+ "b35-25": {
+  "id": "b35-25",
+  "lesson": 175,
+  "i": "hidden in plain sight",
+  "m": "easy to see but not noticed",
+  "examples": [
+   "The solution to the problem was hidden in plain sight all along.",
+   "She realized the clue was hidden in plain sight within the first paragraph."
+  ],
+  "scene": "A cheerful orange cat sits happily on a bright green sofa, wearing a large, comically oversized red bow tie that matches the sofa perfectly, making it blend in while the cat looks directly at the viewer with a friendly smile."
+ },
+ "b35-26": {
+  "id": "b35-26",
+  "lesson": 175,
+  "i": "connect the dots",
+  "m": "to put pieces of information together to understand something",
+  "examples": [
+   "Once you connect the dots between the emails and the bank records, the fraud becomes obvious.",
+   "The detective spent hours trying to connect the dots before the suspect disappeared."
+  ],
+  "scene": "A cheerful cartoon fox holds a pencil, connecting floating puzzle pieces into a smiling face, with a tiny magnifying glass nearby, on a clean white background."
+ },
+ "b35-27": {
+  "id": "b35-27",
+  "lesson": 175,
+  "i": "do the math",
+  "m": "to work out the obvious answer from the facts",
+  "examples": [
+   "The rent is high and the salary is low, so do the math before signing the lease.",
+   "If you buy three items at half price, do the math and see how much you save."
+  ],
+  "scene": "A cute, smiling bear sits at a tiny wooden desk, holding a pencil and looking at a simple stack of coins and a single apple, with a lightbulb glowing brightly above its head to show the obvious answer."
+ },
+ "b35-28": {
+  "id": "b35-28",
+  "lesson": 175,
+  "i": "moment of truth",
+  "m": "the time when you find out if something will succeed",
+  "examples": [
+   "The final test is the moment of truth for our new software.",
+   "She waited for the moment of truth when the results were announced."
+  ],
+  "scene": "A cute, nervous cat holds a single balloon string, eyes wide with hope as the balloon hovers just above a sharp pin. The cat wears a friendly smile, set against a clean, bright background with no other objects."
+ },
+ "b35-30": {
+  "id": "b35-30",
+  "lesson": 175,
+  "i": "the game is up",
+  "m": "a secret or trick has been discovered",
+  "examples": [
+   "The police arrived just as the thieves realized the game was up.",
+   "She tried to hide the missing money, but the game was up when she opened the drawer."
+  ],
+  "scene": "A silly cat holding a stolen fish while a detective owl points a magnifying glass, revealing the secret catch. The cat looks embarrassed with a friendly smile. Simple clean background, bright colors, no text."
+ },
+ "b35-7": {
+  "id": "b35-7",
+  "lesson": 172,
+  "i": "steal someone's heart",
+  "m": "to make someone fall in love with you",
+  "examples": [
+   "The puppy's cute face stole her heart immediately.",
+   "That song has a way of stealing anyone's heart."
+  ],
+  "scene": "A cute puppy wearing a tiny red bow tie gently holds a large, glowing pink heart with both paws. The puppy has a happy, friendly smile as it looks at the viewer, set against a soft, clean white background with no other objects."
+ },
+ "b35-4": {
+  "id": "b35-4",
+  "lesson": 171,
+  "i": "pick one's battles",
+  "m": "to choose which arguments are worth having and ignore the rest",
+  "examples": [
+   "You can't argue with everyone, so you need to pick your battles.",
+   "She decided to pick her battles and ignore the small complaints."
+  ],
+  "scene": "A friendly cartoon fox stands between a giant angry storm cloud and a tiny harmless butterfly, smiling calmly while gently ignoring the storm to focus on the butterfly."
+ },
+ "b35-29": {
+  "id": "b35-29",
+  "lesson": 175,
+  "i": "show one's true colors",
+  "m": "to reveal what you are really like",
+  "examples": [
+   "The new manager promised to be fair, but he showed his true colors on day one.",
+   "I thought she was a friend, but the argument showed her true colors."
+  ],
+  "scene": "A cute blue cat peels off a green mask to reveal a happy orange face underneath, holding a small yellow paintbrush, with a clean white background."
+ }
+}

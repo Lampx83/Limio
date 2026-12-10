@@ -5,77 +5,394 @@
     "35": "Wise Heads and Warm Hearts"
   },
   "lessons": [
-    {"n": 167, "title": "Lucky Breaks", "family": "winning-losing", "idioms": [
-      {"id": "b34-1", "i": "catch a break", "m": "to have some good luck, especially after a run of bad luck", "level": 1},
-      {"id": "b34-2", "i": "stroke of luck", "m": "a sudden piece of good luck that you did not expect", "level": 1},
-      {"id": "b34-3", "i": "dodge a bullet", "m": "to just avoid something bad that nearly happened to you", "level": 1},
-      {"id": "b34-4", "i": "win by a nose", "m": "to win by a very small amount", "level": 2},
-      {"id": "b34-5", "i": "knock it out of the park", "m": "to do something extremely well", "level": 1},
-      {"id": "b34-6", "i": "fortune favors the bold", "m": "people who are brave and take risks are more likely to succeed", "level": 2}
-    ]},
-    {"n": 168, "title": "Grab the Chance", "family": "choices", "idioms": [
-      {"id": "b34-7", "i": "jump at the opportunity", "m": "to accept a chance eagerly and without hesitating", "level": 1},
-      {"id": "b34-8", "i": "opportunity seldom knocks twice", "m": "a good chance may not come again, so take it when it comes", "level": 2},
-      {"id": "b34-9", "i": "when the chips are down", "m": "when a situation becomes difficult or serious", "level": 2},
-      {"id": "b34-10", "i": "bet the house", "m": "to risk everything you have on one plan or idea", "level": 2},
-      {"id": "b34-11", "i": "he who hesitates is lost", "m": "if you wait too long to decide, you may miss your chance", "level": 2},
-      {"id": "b34-12", "i": "look before you leap", "m": "think carefully about the results before you act", "level": 1}
-    ]},
-    {"n": 169, "title": "Money Matters", "family": "money", "idioms": [
-      {"id": "b34-13", "i": "a penny saved is a penny earned", "m": "saving money is as valuable as earning it", "level": 1},
-      {"id": "b34-14", "i": "money can't buy happiness", "m": "being rich does not make a person happy", "level": 1},
-      {"id": "b34-15", "i": "champagne taste on a beer budget", "m": "liking expensive things without having the money to pay for them", "level": 2},
-      {"id": "b34-16", "i": "turn a profit", "m": "to make more money than you spend", "level": 1},
-      {"id": "b34-17", "i": "throw money away", "m": "to waste money on something that is not worth it", "level": 1},
-      {"id": "b34-18", "i": "fly off the shelves", "m": "to sell very quickly because many people want it", "level": 1}
-    ]},
-    {"n": 170, "title": "Making Do", "family": "money", "idioms": [
-      {"id": "b34-19", "i": "cut one's coat according to one's cloth", "m": "to spend only what you can afford", "level": 3},
-      {"id": "b34-20", "i": "you can't take it with you", "m": "enjoy your money while you are alive, because it is no use after death", "level": 2},
-      {"id": "b34-21", "i": "beggars can't be choosers", "m": "when you need help, you must accept what you are offered", "level": 1},
-      {"id": "b34-22", "i": "on a silver platter", "m": "given to someone without any effort on their part", "level": 2},
-      {"id": "b34-23", "i": "every little helps", "m": "even a small amount makes a difference", "level": 1},
-      {"id": "b34-24", "i": "kill two birds with one stone", "m": "to get two things done with a single action", "level": 1}
-    ]},
-    {"n": 171, "title": "Handle It Well", "family": "effort", "idioms": [
-      {"id": "b35-1", "i": "take something in stride", "m": "to deal calmly with a problem without letting it upset you", "level": 2},
-      {"id": "b35-2", "i": "many hands make light work", "m": "a job is easier when many people help", "level": 1},
-      {"id": "b35-3", "i": "trim the fat", "m": "to remove what is not needed, especially costs", "level": 2},
-      {"id": "b35-4", "i": "pick one's battles", "m": "to choose which arguments are worth having and ignore the rest", "level": 2},
-      {"id": "b35-5", "i": "err on the side of caution", "m": "to choose the safer action when you are not sure", "level": 2},
-      {"id": "b35-6", "i": "the proof is in the pudding", "m": "you can only judge something by trying it or seeing the result", "level": 2}
-    ]},
-    {"n": 172, "title": "Hearts and Feelings", "family": "relationships", "idioms": [
-      {"id": "b35-7", "i": "steal someone's heart", "m": "to make someone fall in love with you", "level": 1},
-      {"id": "b35-8", "i": "pop the question", "m": "to ask someone to marry you", "level": 1},
-      {"id": "b35-9", "i": "burst into tears", "m": "to suddenly start crying", "level": 1},
-      {"id": "b35-10", "i": "thorn in someone's side", "m": "a person or thing that keeps annoying someone", "level": 2},
-      {"id": "b35-11", "i": "take the hint", "m": "to understand what someone means without them saying it directly", "level": 1},
-      {"id": "b35-12", "i": "hang on every word", "m": "to listen to someone very carefully because you admire them", "level": 2}
-    ]},
-    {"n": 173, "title": "As Happy as a Clam", "family": "joy", "idioms": [
-      {"id": "b35-13", "i": "nervous as a cat", "m": "very nervous and easily frightened", "level": 2},
-      {"id": "b35-14", "i": "happy as a clam", "m": "very happy and content", "level": 2},
-      {"id": "b35-15", "i": "strong as an ox", "m": "very strong physically", "level": 1},
-      {"id": "b35-16", "i": "light as a feather", "m": "very light in weight", "level": 1},
-      {"id": "b35-17", "i": "quiet as a church mouse", "m": "very quiet and shy", "level": 2},
-      {"id": "b35-18", "i": "dead to the world", "m": "very deeply asleep", "level": 2}
-    ]},
-    {"n": 174, "title": "Old Wisdom", "family": "change", "idioms": [
-      {"id": "b35-19", "i": "old habits die hard", "m": "it is difficult to stop doing things you have done for a long time", "level": 1},
-      {"id": "b35-20", "i": "looks can be deceiving", "m": "something may be different from how it first appears", "level": 1},
-      {"id": "b35-21", "i": "when life gives you lemons, make lemonade", "m": "try to make something good out of a bad situation", "level": 1},
-      {"id": "b35-22", "i": "to each their own", "m": "everyone has different tastes, and that is fine", "level": 1},
-      {"id": "b35-23", "i": "misery loves company", "m": "unhappy people like others to be unhappy too", "level": 2},
-      {"id": "b35-24", "i": "a new broom sweeps clean", "m": "a new person in charge often makes many changes", "level": 2}
-    ]},
-    {"n": 175, "title": "Seeing Clearly", "family": "truth-secrets", "idioms": [
-      {"id": "b35-25", "i": "hidden in plain sight", "m": "easy to see but not noticed", "level": 2},
-      {"id": "b35-26", "i": "connect the dots", "m": "to put pieces of information together to understand something", "level": 1},
-      {"id": "b35-27", "i": "do the math", "m": "to work out the obvious answer from the facts", "level": 1},
-      {"id": "b35-28", "i": "moment of truth", "m": "the time when you find out if something will succeed", "level": 1},
-      {"id": "b35-29", "i": "show one's true colors", "m": "to reveal what you are really like", "level": 1},
-      {"id": "b35-30", "i": "the game is up", "m": "a secret or trick has been discovered", "level": 2}
-    ]}
+    {
+      "n": 167,
+      "title": "Lucky Breaks",
+      "family": "winning-losing",
+      "idioms": [
+        {
+          "id": "b34-1",
+          "i": "catch a break",
+          "m": "to have some good luck, especially after a run of bad luck",
+          "level": 1
+        },
+        {
+          "id": "b34-2",
+          "i": "stroke of luck",
+          "m": "a sudden piece of good luck that you did not expect",
+          "level": 1
+        },
+        {
+          "id": "b34-3",
+          "i": "dodge a bullet",
+          "m": "to just avoid something bad that nearly happened to you",
+          "level": 1
+        },
+        {
+          "id": "b34-4",
+          "i": "win by a nose",
+          "m": "to win by a very small amount",
+          "level": 2
+        },
+        {
+          "id": "b34-5",
+          "i": "knock it out of the park",
+          "m": "to do something extremely well",
+          "level": 1
+        },
+        {
+          "id": "b34-6",
+          "i": "fortune favors the bold",
+          "m": "people who are brave and take risks are more likely to succeed",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "n": 168,
+      "title": "Grab the Chance",
+      "family": "choices",
+      "idioms": [
+        {
+          "id": "b34-7",
+          "i": "jump at the opportunity",
+          "m": "to accept a chance eagerly and without hesitating",
+          "level": 1
+        },
+        {
+          "id": "b34-8",
+          "i": "opportunity seldom knocks twice",
+          "m": "a good chance may not come again, so take it when it comes",
+          "level": 2
+        },
+        {
+          "id": "b34-9",
+          "i": "when the chips are down",
+          "m": "when a situation becomes difficult or serious",
+          "level": 2
+        },
+        {
+          "id": "b34-10",
+          "i": "bet the house",
+          "m": "to risk everything you have on one plan or idea",
+          "level": 2
+        },
+        {
+          "id": "b34-11",
+          "i": "he who hesitates is lost",
+          "m": "if you wait too long to decide, you may miss your chance",
+          "level": 2
+        },
+        {
+          "id": "b34-12",
+          "i": "look before you leap",
+          "m": "think carefully about the results before you act",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "n": 169,
+      "title": "Money Matters",
+      "family": "money",
+      "idioms": [
+        {
+          "id": "b34-13",
+          "i": "a penny saved is a penny earned",
+          "m": "saving money is as valuable as earning it",
+          "level": 1
+        },
+        {
+          "id": "b34-14",
+          "i": "money can't buy happiness",
+          "m": "being rich does not make a person happy",
+          "level": 1
+        },
+        {
+          "id": "tm-13",
+          "i": "worth every penny",
+          "m": "so good that it was worth all the money you paid",
+          "level": 2,
+          "qq": null
+        },
+        {
+          "id": "b34-16",
+          "i": "turn a profit",
+          "m": "to make more money than you spend",
+          "level": 1
+        },
+        {
+          "id": "b34-17",
+          "i": "throw money away",
+          "m": "to waste money on something that is not worth it",
+          "level": 1
+        },
+        {
+          "id": "b34-18",
+          "i": "fly off the shelves",
+          "m": "to sell very quickly because many people want it",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "n": 170,
+      "title": "Making Do",
+      "family": "money",
+      "idioms": [
+        {
+          "id": "b34-19",
+          "i": "cut one's coat according to one's cloth",
+          "m": "to spend only what you can afford",
+          "level": 3
+        },
+        {
+          "id": "b34-20",
+          "i": "you can't take it with you",
+          "m": "enjoy your money while you are alive, because it is no use after death",
+          "level": 2
+        },
+        {
+          "id": "b34-21",
+          "i": "beggars can't be choosers",
+          "m": "when you need help, you must accept what you are offered",
+          "level": 1
+        },
+        {
+          "id": "b34-22",
+          "i": "on a silver platter",
+          "m": "given to someone without any effort on their part",
+          "level": 2
+        },
+        {
+          "id": "b34-23",
+          "i": "every little helps",
+          "m": "even a small amount makes a difference",
+          "level": 1
+        },
+        {
+          "id": "b34-24",
+          "i": "kill two birds with one stone",
+          "m": "to get two things done with a single action",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "n": 171,
+      "title": "Handle It Well",
+      "family": "effort",
+      "idioms": [
+        {
+          "id": "b35-1",
+          "i": "take something in stride",
+          "m": "to deal calmly with a problem without letting it upset you",
+          "level": 2
+        },
+        {
+          "id": "b35-2",
+          "i": "many hands make light work",
+          "m": "a job is easier when many people help",
+          "level": 1
+        },
+        {
+          "id": "b35-3",
+          "i": "trim the fat",
+          "m": "to remove what is not needed, especially costs",
+          "level": 2
+        },
+        {
+          "id": "b35-4",
+          "i": "pick one's battles",
+          "m": "to choose which arguments are worth having and ignore the rest",
+          "level": 2
+        },
+        {
+          "id": "b35-5",
+          "i": "err on the side of caution",
+          "m": "to choose the safer action when you are not sure",
+          "level": 2
+        },
+        {
+          "id": "b35-6",
+          "i": "the proof is in the pudding",
+          "m": "you can only judge something by trying it or seeing the result",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "n": 172,
+      "title": "Hearts and Feelings",
+      "family": "relationships",
+      "idioms": [
+        {
+          "id": "b35-7",
+          "i": "steal someone's heart",
+          "m": "to make someone fall in love with you",
+          "level": 1
+        },
+        {
+          "id": "tm-14",
+          "i": "have a soft spot for",
+          "m": "to be very fond of someone or something",
+          "level": 1,
+          "qq": null
+        },
+        {
+          "id": "b35-9",
+          "i": "burst into tears",
+          "m": "to suddenly start crying",
+          "level": 1
+        },
+        {
+          "id": "b35-10",
+          "i": "thorn in someone's side",
+          "m": "a person or thing that keeps annoying someone",
+          "level": 2
+        },
+        {
+          "id": "b35-11",
+          "i": "take the hint",
+          "m": "to understand what someone means without them saying it directly",
+          "level": 1
+        },
+        {
+          "id": "b35-12",
+          "i": "hang on every word",
+          "m": "to listen to someone very carefully because you admire them",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "n": 173,
+      "title": "As Happy as a Clam",
+      "family": "joy",
+      "idioms": [
+        {
+          "id": "b35-13",
+          "i": "nervous as a cat",
+          "m": "very nervous and easily frightened",
+          "level": 2
+        },
+        {
+          "id": "b35-14",
+          "i": "happy as a clam",
+          "m": "very happy and content",
+          "level": 2
+        },
+        {
+          "id": "b35-15",
+          "i": "strong as an ox",
+          "m": "very strong physically",
+          "level": 1
+        },
+        {
+          "id": "b35-16",
+          "i": "light as a feather",
+          "m": "very light in weight",
+          "level": 1
+        },
+        {
+          "id": "b35-17",
+          "i": "quiet as a church mouse",
+          "m": "very quiet and shy",
+          "level": 2
+        },
+        {
+          "id": "b35-18",
+          "i": "dead to the world",
+          "m": "very deeply asleep",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "n": 174,
+      "title": "Old Wisdom",
+      "family": "change",
+      "idioms": [
+        {
+          "id": "b35-19",
+          "i": "old habits die hard",
+          "m": "it is difficult to stop doing things you have done for a long time",
+          "level": 1
+        },
+        {
+          "id": "b35-20",
+          "i": "looks can be deceiving",
+          "m": "something may be different from how it first appears",
+          "level": 1
+        },
+        {
+          "id": "b35-21",
+          "i": "when life gives you lemons, make lemonade",
+          "m": "try to make something good out of a bad situation",
+          "level": 1
+        },
+        {
+          "id": "b35-22",
+          "i": "to each their own",
+          "m": "everyone has different tastes, and that is fine",
+          "level": 1
+        },
+        {
+          "id": "b35-23",
+          "i": "misery loves company",
+          "m": "unhappy people like others to be unhappy too",
+          "level": 2
+        },
+        {
+          "id": "b35-24",
+          "i": "a new broom sweeps clean",
+          "m": "a new person in charge often makes many changes",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "n": 175,
+      "title": "Seeing Clearly",
+      "family": "truth-secrets",
+      "idioms": [
+        {
+          "id": "b35-25",
+          "i": "hidden in plain sight",
+          "m": "easy to see but not noticed",
+          "level": 2
+        },
+        {
+          "id": "b35-26",
+          "i": "connect the dots",
+          "m": "to put pieces of information together to understand something",
+          "level": 1
+        },
+        {
+          "id": "b35-27",
+          "i": "do the math",
+          "m": "to work out the obvious answer from the facts",
+          "level": 1
+        },
+        {
+          "id": "b35-28",
+          "i": "moment of truth",
+          "m": "the time when you find out if something will succeed",
+          "level": 1
+        },
+        {
+          "id": "b35-29",
+          "i": "show one's true colors",
+          "m": "to reveal what you are really like",
+          "level": 1
+        },
+        {
+          "id": "b35-30",
+          "i": "the game is up",
+          "m": "a secret or trick has been discovered",
+          "level": 2
+        }
+      ]
+    }
   ]
 }
