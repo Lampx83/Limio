@@ -82,7 +82,7 @@ const joined = (s: string) => s.replace(/\s+·\s+/g, ", ");
 /** Dạng bất quy tắc của những động từ có trong thành ngữ của sách. */
 const IRREGULAR: Record<string, string> = {
   make: "made", spread: "spread", keep: "kept", lend: "lent", beat: "beaten", spill: "spilt", lose: "lost", break: "broke|broken", fall: "fell|fallen",
-  get: "got|gotten", take: "took|taken", hit: "hit", go: "went|gone|goes", cry: "cries|cried", sleep: "slept", learn: "learnt", see: "saw|seen",
+  come: "came", get: "got|gotten", take: "took|taken", hit: "hit", go: "went|gone|goes", cry: "cries|cried", sleep: "slept", learn: "learnt", see: "saw|seen",
 };
 function formsOf(word: string): string {
   const stem = word.endsWith("e") ? word.slice(0, -1) : word;
@@ -99,6 +99,8 @@ export function markIdiom(sentence: string, name: string): string {
   const negated = all[0] === "don't";
   const rest = negated ? all.slice(1) : all;
   const words = rest.map((w, i) => {
+    if (w === "one") return "(?:one|I|you|we|they|he|she|it)";
+    if (rest[i - 1] === "one" && w.endsWith("s")) return `(?:${formsOf(w.slice(0, -1))})`;
     if (w === "one's" || w === "someone's" || w === "your") return OWNER;
     if (w === "it" && i === rest.length - 1) return "(?:it|(?:this|that|the)\\s+\\w+)";
     return `(?:${formsOf(w)})`;
