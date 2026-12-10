@@ -1,7 +1,7 @@
 """Viết lại kịch bản Book 2–35 bằng dàn mới (2–3 con vật), trang phục mỗi người một màu và luật mới (10/12/2026). Chạy trên 232:
 
     python3 viet_lai.py chuan-bi [Book …]   # cất bản cũ vào ~/idiom-film/giu-lai-1012/books-cu, chia dàn và trang phục mới
-    python3 viet_lai.py viet [Book …]       # soạn phim, 4 Book một lúc; chạy lại thì làm tiếp chỗ còn thiếu
+    python3 viet_lai.py viet [Book …]       # soạn phim, 8 Book một lúc; chạy lại thì làm tiếp chỗ còn thiếu
 """
 import json
 import os
@@ -48,6 +48,6 @@ def write(book):
 
 if __name__ == "__main__":
     job, which = sys.argv[1], [int(x) for x in sys.argv[2:]] or list(BOOKS)
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(8) as pool:
         list(pool.map(prepare if job == "chuan-bi" else write, which))
     print("HẾT", job, flush=True)

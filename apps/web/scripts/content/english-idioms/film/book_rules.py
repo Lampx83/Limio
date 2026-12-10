@@ -63,7 +63,7 @@ def line_problems(lines, speakers, idiom):
     content = [w for w in _words(idiom) if w not in STOP and len(w) >= 3]
     for i in (2, 3):
         missing = [w for w in content if not _has(w, _words(lines[i]))]
-        if content and len(missing) > (1 if len(content) >= 4 else 0):
+        if content and len(missing) > (len(content) // 2 if len(content) >= 4 else 0):     # tục ngữ dài người ta hay nói tắt
             bad.append(f"line {i + 1}: use the whole idiom «{idiom}» naturally (tense and pronoun may change); missing: {', '.join(missing)}")
     return bad
 

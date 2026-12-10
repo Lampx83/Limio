@@ -404,9 +404,22 @@ def make_film(book, cast, outfits, idiom, meaning, level, title, slot):
                 shots[i]["place"] = place
         return validate_film(repair(o, cast, idiom), cast, idiom)
 
+    judged = []
+
     def check(o):
-        o.pop("review", None) if isinstance(o, dict) else None
-        return rules(o) or book_rules.judge(chat, parse_json, idiom, meaning, o, names)
+        if isinstance(o, dict):
+            o.pop("review", None)
+        bad = rules(o)
+        if bad:
+            return bad
+        notes = book_rules.judge(chat, parse_json, idiom, meaning, o, names)
+        if not notes:
+            return []
+        judged.append(notes)
+        if len(judged) < 3:
+            return notes
+        o["review"] = notes                  # sửa hai lần vẫn bị chê: giữ phim, để người xem lại
+        return []
 
     obj, bad = ask(film_prompt(book, outfits, idiom, meaning, level, title, slot), check, tries=9)
     if bad and isinstance(obj, dict) and not rules(obj):      # đúng luật cứng, chỉ còn lời chê của lượt soát

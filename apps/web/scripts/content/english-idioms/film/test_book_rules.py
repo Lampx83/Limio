@@ -35,6 +35,10 @@ class Lines(unittest.TestCase):
         got = self.check(["The clock is ticking!", "We have little time.", "The pie is ticking.", "Hurry, the clock is ticking!"], idiom="the clock is ticking")
         self.assertEqual(len(got), 1)
 
+    def test_tuc_ngu_dai_duoc_noi_tat_mot_nua(self):
+        ls = ["The early bird catches the worm!", "Start soon and you win.", "You are the early bird!", "Be an early bird tomorrow."]
+        self.assertEqual(self.check(ls, idiom="the early bird catches the worm"), [])
+
 
 class Safety(unittest.TestCase):
     def test_canh_nguy_hiem_bi_chan(self):
