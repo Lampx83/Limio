@@ -25,6 +25,8 @@ STATE = os.path.join(LIVE, "auto.json")
 IMAGE = "vidgen-lesson:2"                                   # có Pillow và phông Georgia
 FONTS = "/usr/share/fonts/truetype/msttcorefonts:/usr/share/fonts/truetype/dejavu"
 KIND, WORKER = "idiom-cards", "limio-idiom-the"
+ART_KIND = "idiom-art"
+INBOX = os.path.join(LIVE, "tranh-den")
 EVERY = 600
 
 
@@ -67,6 +69,61 @@ def receive(call, built, save):
             built[card["code"]] = at
             updated += 1
         call("POST", f"/jobs/{job['id']}/done", {"worker": WORKER, "gpu_seconds": 0, "result": {"built": at}})
+
+
+def to_webp(data):
+    """Thư viện Vidgen trả JPEG; sách và thẻ dùng webp. Phải ghi ra tệp thật: ghi qua ống thì ffmpeg không quay lại điền
+    được độ dài ở đầu tệp, ra webp hỏng."""
+    with tempfile.TemporaryDirectory(prefix="idiom-art-") as work:
+        source, out = os.path.join(work, "in.jpg"), os.path.join(work, "out.webp")
+        with open(source, "wb") as f:
+            f.write(data)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-i", source, "-c:v", "libwebp", "-quality", "90", out], check=True, timeout=120)
+        with open(out, "rb") as f:
+            made = f.read()
+    if made[:4] != b"RIFF" or int.from_bytes(made[4:8], "little") + 8 != len(made):
+        raise OSError("tệp webp làm ra bị hỏng")
+    return made
+
+
+def receive_pictures(call, inbox, art, convert=to_webp):
+    """Nhận tranh gửi từ 224: ghi việc xuống đĩa rồi mới tải, nên đứt mạng thì lượt sau tải lại. Tranh cũ cất vào tranh-cu/.
+    Trả số tranh đã thay."""
+    os.makedirs(inbox, exist_ok=True)
+    while True:
+        job = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [ART_KIND]}).get("job")
+        if not job:
+            break
+        p = job.get("params") or {}
+        if p.get("image_id"):
+            write(os.path.join(inbox, f"cho-{p['built']}-{p['code']}.json"), p)
+        call("POST", f"/jobs/{job['id']}/done", {"worker": WORKER, "gpu_seconds": 0, "result": {"built": p.get("built", 0)}})
+    placed = 0
+    for name in sorted(os.listdir(inbox)):                  # bản gửi sau xếp sau nên thắng
+        if not (name.startswith("cho-") and name.endswith(".json")):
+            continue
+        waiting = os.path.join(inbox, name)
+        p = read(waiting, {})
+        try:
+            data = convert(call("GET", f"/images/{p['image_id']}/file", raw=True))
+        except (OSError, subprocess.SubprocessError) as e:
+            print("chưa tải được tranh", p["code"], e, flush=True)
+            continue
+        target = os.path.join(art, art_name(p["code"]))
+        old = os.path.join(inbox, "tranh-cu")
+        os.makedirs(old, exist_ok=True)
+        if os.path.exists(target):
+            shutil.copy(target, os.path.join(old, f"{time.time_ns()}-{art_name(p['code'])}"))
+        with open(target + ".tmp", "wb") as f:
+            f.write(data)
+        os.replace(target + ".tmp", target)
+        os.replace(waiting, waiting + ".xong")
+        placed += 1
+        try:
+            call("DELETE", f"/images/{p['image_id']}")      # bản gửi tạm; bản gốc vẫn ở kho của web
+        except OSError:
+            pass
+    return placed
 
 
 def merged(cards, card):
@@ -121,6 +178,9 @@ def once(call):
         write(path, merged(read(path, []), card))
 
     try:
+        pictures = receive_pictures(call, INBOX, ART)
+        if pictures:
+            print(time.strftime("%H:%M"), "thay", pictures, "tranh mới nhận từ web", flush=True)
         updated = receive(call, built, save)
     except OSError as e:                                    # Vidgen chưa tới được: vẫn xét tranh, lượt sau nhận tiếp
         print("chưa hỏi được hàng đợi:", e, flush=True)

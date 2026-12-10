@@ -97,5 +97,74 @@ class Send(unittest.TestCase):
         self.assertEqual([(j["params"]["card"]["code"], j["params"]["built"]) for j in sent[-1]["jobs"]], [("601b", 7)])
 
 
+class Pictures(unittest.TestCase):
+    """Tranh đổi trên web (224) thì tệp tranh lên thư viện Vidgen, 232 nhận mã, tải về và đổi sang webp."""
+
+    def setUp(self):
+        base = tempfile.mkdtemp()
+        self.inbox, self.art = os.path.join(base, "den"), os.path.join(base, "art")
+        write(os.path.join(self.art, "4-4.webp"), b"tranh cu")
+        self.library, self.jobs, self.offline = {}, [], False
+
+    def call(self, method, path, body=None, raw=False):
+        if method == "PUT":
+            self.library["anh1"] = body
+            return {"id": "anh1"}
+        if path == "/jobs":
+            self.jobs += [dict(j, id=str(len(self.jobs) + k)) for k, j in enumerate(body["jobs"])]
+        if path == "/jobs/claim":
+            waiting = [j for j in self.jobs if j["kind"] in body["kinds"] and not j.get("taken")]
+            if waiting:
+                waiting[0]["taken"] = True
+                return {"job": waiting[0]}
+        if method == "GET":
+            if self.offline:
+                raise OSError("đứt mạng")
+            return self.library[path.split("/")[2]]
+        if method == "DELETE":
+            del self.library[path.split("/")[2]]
+        return {}
+
+    def card(self, url):
+        return dict(CARD, code="604d", picture=url)
+
+    def art_file(self):
+        with open(os.path.join(self.art, "4-4.webp"), "rb") as f:
+            return f.read()
+
+    def receive(self):
+        return a.receive_pictures(self.call, self.inbox, self.art, convert=lambda data: b"webp:" + data)
+
+    def send(self, before):
+        return g.send_pictures([self.card("/b.webp")], before, self.call, read=lambda url: b"tranh moi", now=9)
+
+    def test_the_first_run_only_remembers_what_is_already_on_the_web(self):
+        self.assertEqual(g.send_pictures([self.card("/a.webp")], None, self.call, read=None), {"604d": "/a.webp"})
+        self.assertEqual((self.jobs, self.library), ([], {}))
+
+    def test_a_new_picture_replaces_the_old_one_which_is_kept(self):
+        self.assertEqual(self.send({"604d": ""}), {"604d": "/b.webp"})
+        self.assertEqual(self.receive(), 1)
+        self.assertEqual(self.art_file(), b"webp:tranh moi")
+        self.assertEqual(len(os.listdir(os.path.join(self.inbox, "tranh-cu"))), 1)
+        self.assertEqual(self.library, {})
+        self.assertEqual(self.receive(), 0)
+
+    def test_a_download_that_fails_is_tried_again_next_time(self):
+        self.send({})
+        self.offline = True
+        self.assertEqual(self.receive(), 0)
+        self.assertEqual(self.art_file(), b"tranh cu")
+        self.offline = False
+        self.assertEqual(self.receive(), 1)
+
+    def test_a_picture_that_cannot_be_read_is_sent_next_time(self):
+        def broken(url):
+            raise OSError("web đang khởi động lại")
+
+        self.assertEqual(g.send_pictures([self.card("/b.webp")], {"604d": "/a.webp"}, self.call, read=broken), {"604d": "/a.webp"})
+        self.assertEqual(self.jobs, [])
+
+
 if __name__ == "__main__":
     unittest.main()
