@@ -12,9 +12,12 @@ Chạy trên 232, CPU, không đụng GPU. Mọi thứ nằm ở thư mục làm
   python3 giong.py ghep                          # trên máy: chép nguyên hình, thay tiếng → W/ra/<khoá>.mp4
   bash giong.sh <khoá> …                         # chạy cả năm chặng
 
-Giọng mẫu W/mau/<nhân vật>.wav đã có thì giữ nguyên, để clip làm sau vẫn đúng giọng cũ.
+Đây là một bước cố định khi ráp phim cho MỌI Book (thầy 10/12/2026): video/build.py gọi giong.sh trước khi ráp, loi.py lấy tiếng
+qua chosen(). Clip đã đổi rồi (cùng clip gốc) thì bỏ qua. Giọng mẫu W/mau/<nhân vật>.wav đã có thì giữ nguyên, để Book làm sau
+vẫn đúng giọng cũ. Đổi xong mà nghe lệch chữ nhiều thì clip đó giữ giọng gốc.
 """
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -24,6 +27,8 @@ import sys
 W = os.environ.get("GIONG_W", os.path.expanduser("~/idiom-film/giong"))
 PAD_BEFORE, PAD_AFTER, FADE = 0.12, 0.18, 0.04
 REF_SECONDS = (12.0, 20.0)
+REF_MIN = 6.0                      # giọng mẫu ngắn hơn thì chưa chốt, đợi thêm clip của nhân vật đó
+RECIPE = 1                         # đổi cách đổi giọng thì tăng số này: mọi clip được làm lại
 
 
 def p(*parts):
@@ -60,9 +65,46 @@ def speech_span(heard, line):
     return flat[first][1], flat[last][2], sum(m.size for m in blocks) / len(want)
 
 
+def md5_of(path):
+    with open(path, "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()
+
+
+def stamp_of(w, key, source):
+    """Ghi chép lần đổi giọng trước của một clip, nếu còn đúng với clip gốc hiện tại."""
+    path = os.path.join(w, "ra", key + ".json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        stamp = json.load(f)
+    return stamp if (stamp.get("nguon"), stamp.get("cach")) == (md5_of(source), RECIPE) else None
+
+
+def chosen(w, key, source):
+    """Tệp lấy tiếng khi ráp phim: bản đã đổi giọng nếu dùng được, không thì clip gốc."""
+    stamp = stamp_of(w, key, source)
+    new = os.path.join(w, "ra", key + ".mp4")
+    return new if stamp and stamp["dung"] and os.path.exists(new) else source
+
+
+def usable(before, after):
+    """Đổi giọng xong vẫn phải nghe ra câu thoại gần như trước (tỉ lệ chữ khớp)."""
+    return after >= min(before, 0.85)
+
+
+def mark(x, dung, **more):
+    save(os.path.join("ra", x["key"] + ".json"), dict(more, nguon=x["nguon"], cach=RECIPE, dung=dung))
+
+
+def have_ref(who):
+    return os.path.exists(p("mau", who + ".wav"))
+
+
 def voice_id(voice, series):
     """Mã nhân vật theo câu tả giọng. Book 1 tả giọng Anh, Book sau tả giọng Mỹ: cùng một người."""
     norm = lambda v: re.sub(r"\s+", " ", re.sub(r"\b(British|American)\b", "", v)).strip().lower()
+    if "grandmother" in norm(voice):                  # Book 1 tả giọng bà June theo cách khác
+        return "june"
     for c in series:
         if norm(c["voice"]) == norm(voice):
             return c["id"]
@@ -88,19 +130,34 @@ def lap(keys):
         film, n = key.rsplit("-c", 1)
         shot = lessons.LESSON_FILMS[film]["shots"][int(n) - 1]
         clip = os.path.join(out, "clips", key + ".mp4")
+        if not os.path.exists(clip) or stamp_of(W, key, clip):
+            continue
         ffmpeg("-i", clip, "-vn", "-ac", "2", "-ar", "48000", p("tieng", key + ".wav"))
         ffmpeg("-i", clip, "-vn", "-ac", "1", "-ar", "16000", p("tieng", key + ".16k.wav"))
-        plan.append(dict(key=key, who=voice_id(shot["voice"], SERIES), line=shot["en"], clip=clip))
+        plan.append(dict(key=key, who=voice_id(shot["voice"], SERIES), line=shot["en"], clip=clip, nguon=md5_of(clip)))
     save("ke-hoach.json", plan)
-    print("lập xong", len(plan), "clip:", sorted({x["who"] for x in plan}))
+    print("cần đổi giọng", len(plan), "clip (bỏ qua", len(keys) - len(plan), "đã làm hoặc chưa có):", sorted({x["who"] for x in plan}))
+
+
+def con():
+    print(len(load("ke-hoach.json", [])))
 
 
 def ghep():
-    for x in load("ke-hoach.json"):
-        wav = p("doi", x["key"] + ".wav")
-        if os.path.exists(wav):
-            ffmpeg("-i", x["clip"], "-i", wav, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", p("ra", x["key"] + ".mp4"))
-    print("ghép xong")
+    plan = {x["key"]: x for x in load("ke-hoach.json")}
+    rows = load("do.json", {}).get("clips", [])
+    kept = 0
+    for r in rows:
+        x = plan[r["key"]]
+        ok = usable(r["chu_truoc"], r["chu_sau"])
+        if ok:
+            part = p("ra", x["key"] + ".part.mp4")
+            ffmpeg("-i", x["clip"], "-i", p("doi", x["key"] + ".wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", part)
+            os.replace(part, p("ra", x["key"] + ".mp4"))
+            kept += 1
+        mark(x, ok, **{k: r[k] for k in ("who", "truoc", "sau", "chu_truoc", "chu_sau")})
+    print("ghép xong", kept, "clip;", len(rows) - kept, "clip giữ giọng gốc vì đổi xong nghe lệch chữ:",
+          [r["key"] for r in rows if not usable(r["chu_truoc"], r["chu_sau"])])
 
 
 # ———————————————— trong docker ————————————————
@@ -138,6 +195,7 @@ def nghe():
         span = speech_span(listen(whisper, p("tieng", x["key"] + ".16k.wav")), x["line"])
         if not span or span[2] < 0.5:
             print("bỏ", x["key"], "không nghe ra câu thoại", flush=True)
+            mark(x, False, ly_do="không nghe ra câu thoại")
             continue
         start, end = max(0.0, span[0] - PAD_BEFORE), min(len(audio) / sr, span[1] + PAD_AFTER)
         cut = audio[int(start * sr):int(end * sr)]
@@ -160,6 +218,9 @@ def nghe():
             cut, sr = sf.read(p("doan", k + ".wav"), dtype="float32")
             parts += [cut, np.zeros(int(0.15 * sr), dtype="float32")]
             total += seconds
+        if total < REF_MIN:
+            print("chưa chốt giọng mẫu", who, f"mới có {total:.1f}s", flush=True)
+            continue
         sf.write(ref, np.concatenate(parts), 16000)
         print("giọng mẫu", who, f"{total:.1f}s", flush=True)
 
@@ -170,9 +231,12 @@ def doi():
     import soundfile as sf  # noqa: PLC0415
     import numpy as np  # noqa: PLC0415
     from cosyvoice.cli.cosyvoice import CosyVoice2  # noqa: PLC0415
+    todo = {k: v for k, v in load("nghe.json").items() if have_ref(v["who"])}
+    if not todo:
+        return
     torch.set_num_threads(16)
     cv = CosyVoice2("/work/pretrained/CosyVoice2-0.5B", load_jit=False, load_trt=False, fp16=False)
-    for key, v in load("nghe.json").items():
+    for key, v in todo.items():
         new = torch.cat([o["tts_speech"] for o in cv.inference_vc(p("doan", key + ".wav"), p("mau", v["who"] + ".wav"), stream=False)], dim=1)
         full, sr = sf.read(p("tieng", key + ".wav"), dtype="float32", always_2d=True)
         new = torchaudio.functional.resample(new, cv.sample_rate, sr).squeeze(0).numpy()
@@ -196,7 +260,8 @@ def do():
     import torch  # noqa: PLC0415
     import torchaudio  # noqa: PLC0415
     whisper, ecapa = models()
-    got, lines = load("nghe.json"), {x["key"]: x["line"] for x in load("ke-hoach.json")}
+    got = {k: v for k, v in load("nghe.json").items() if have_ref(v["who"])}
+    lines = {x["key"]: x["line"] for x in load("ke-hoach.json")}
     rows, after = [], {}
     for key, v in got.items():
         full, sr = sf.read(p("doi", key + ".wav"), dtype="float32", always_2d=True)
@@ -228,4 +293,4 @@ if __name__ == "__main__":
     if step == "lap":
         lap(sys.argv[2:])
     else:
-        {"nghe": nghe, "doi": doi, "do": do, "ghep": ghep}[step]()
+        {"nghe": nghe, "doi": doi, "do": do, "ghep": ghep, "con": con}[step]()

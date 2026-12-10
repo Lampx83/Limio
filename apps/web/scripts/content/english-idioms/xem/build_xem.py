@@ -392,7 +392,7 @@ def main():
     os.makedirs(os.path.join(OUT, "d"), exist_ok=True)
     index["series"] = [
         comp("series-rosie", G_SHARED, "Nhà Rosie: nhân vật gốc, giọng nói, bối cảnh Mỹ", "series", "text",
-             "Mọi phim dùng chung bộ 28 nhân vật của khoá. Mỗi Book đổi trang phục nhưng giữ mặt và dáng. Giọng trong clip do LTX tạo theo câu mô tả của từng nhân vật, chưa khoá giọng.", "ok"),
+             "Mọi phim dùng chung bộ 28 nhân vật của khoá. Mỗi Book đổi trang phục nhưng giữ mặt và dáng. Giọng trong clip do LTX tạo, khi ráp phim thì đổi về giọng mẫu cố định của từng nhân vật (CosyVoice2).", "ok"),
         comp("series-rules", G_SHARED, "Luật làm phim", "series", "text",
              "Cảnh 1–2 cùng một cặp nhân vật; cảnh 3 ở lại chỗ cảnh 2; mỗi câu thoại tối đa 8 từ; trong hình không có chữ; Full HD; ông Arthur luôn đội mũ lưỡi trai; "
              "mỗi Book một bộ trang phục và không đổi trong Book.", "ok"),

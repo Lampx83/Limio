@@ -29,6 +29,11 @@ class WordingTest(unittest.TestCase):
         self.assertEqual([i["audio"] for i in data["items"]], [f"{n}.wav" for n in range(1, 7)])
         self.assertEqual(data["items"][2]["idiom"], "keep one's ears open")
 
+    def test_every_clip_of_a_lesson_goes_through_the_voice_step(self):
+        keys = build.clip_keys(601)
+        self.assertEqual(len(keys), 24)
+        self.assertEqual(keys[:2], ["bai601a-c1", "bai601a-c2"])
+
     def test_every_lesson_to_build_has_a_topic(self):
         for lesson in build.lessons():
             self.assertIn(lesson, build.LESSON_TOPICS)
