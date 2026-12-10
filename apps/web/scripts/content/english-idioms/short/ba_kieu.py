@@ -94,6 +94,13 @@ def text_tile(text, kind, size, fill, stroke=0):
     return tile
 
 
+@lru_cache(maxsize=None)
+def idiom_tile(size, colour, limit=1000):
+    """Tên thành ngữ; dài quá thì thu cỡ chữ cho vừa bề ngang màn hình."""
+    tile = text_tile(IDIOM, "title", size, colour)
+    return tile if tile.width <= limit else text_tile(IDIOM, "title", size * limit // tile.width, colour)
+
+
 def put(canvas, tile, cx, cy, scale=1.0, alpha=1.0):
     """Dán tile (RGBA) vào canvas, tâm (cx, cy)."""
     if alpha <= 0.01 or scale <= 0.02:
@@ -286,7 +293,7 @@ def film_01(clips, shot, t):
 
 def header_01(canvas, clock):
     put(canvas, text_tile("Can you guess what it means?", "italic", 52, CREAM), W / 2, 190)
-    name = text_tile(IDIOM, "title", 112, GOLD)
+    name = idiom_tile(112, GOLD)
     put(canvas, name, W / 2, 325)
     sweep = (clock % 3.4) / 1.1                                    # vệt sáng quét qua tên thành ngữ
     if sweep < 1:
@@ -363,7 +370,7 @@ def scene_03(clips, shot, t, clock):
 
 @lru_cache(maxsize=None)
 def badge_tile():
-    name = text_tile(IDIOM, "title", 74, GOLD)
+    name = idiom_tile(74, GOLD)
     tile = Image.new("RGBA", (name.width + 80, 136), (0, 0, 0, 0))
     ImageDraw.Draw(tile).rounded_rectangle((0, 0, tile.width - 1, 135), 68, fill=(16, 48, 43, 228), outline=GOLD + (255,), width=4)
     tile.alpha_composite(name, (40 - 0, (136 - name.height) // 2))
@@ -422,7 +429,7 @@ def scene_05(clips, shot, t, clock):
     for row in range(180, 215):
         ImageDraw.Draw(fade).line((0, row, W, row), fill=int(255 * (215 - row) / 35))
     canvas.paste(head, (0, 0), fade)
-    put(canvas, text_tile(IDIOM, "title", 92, GOLD), W / 2, 112)
+    put(canvas, idiom_tile(92, GOLD), W / 2, 112)
     return canvas
 
 
@@ -451,7 +458,7 @@ def quiz(base, t, clock):
     SPARKS.draw(canvas, clock, 0.8)
     enter = ease_out(t / 0.6)
     put(canvas, text_tile("What does", "italic", 62, CREAM), W / 2, 270 - 50 * (1 - enter), alpha=enter)
-    put(canvas, text_tile(IDIOM, "title", 108, GOLD), W / 2, 395, scale=0.7 + 0.3 * back_out(t / 0.7), alpha=enter)
+    put(canvas, idiom_tile(108, GOLD), W / 2, 395, scale=0.7 + 0.3 * back_out(t / 0.7), alpha=enter)
     put(canvas, text_tile("mean?", "italic", 62, CREAM), W / 2, 520 + 50 * (1 - enter), alpha=enter)
     shown = ease_out((t - REVEAL) / 0.4)
     for i in range(3):
@@ -492,7 +499,7 @@ def countdown(base, t, clock):
     SPARKS.draw(canvas, clock, 0.8)
     enter = ease_out(t / 0.45)
     put(canvas, text_tile("What does", "italic", 70, CREAM), W / 2, 430 - 60 * (1 - enter), alpha=enter)
-    put(canvas, text_tile(IDIOM, "title", 116, GOLD), W / 2, 570, scale=0.7 + 0.3 * back_out(t / 0.55), alpha=enter)
+    put(canvas, idiom_tile(116, GOLD), W / 2, 570, scale=0.7 + 0.3 * back_out(t / 0.55), alpha=enter)
     put(canvas, text_tile("mean?", "italic", 70, CREAM), W / 2, 710 + 60 * (1 - enter), alpha=enter)
     start = 0.6
     if t >= start:
@@ -557,7 +564,7 @@ def ending(t, clock):
                 xx = x + 40 * math.sin(t * 3 + phase)
                 w, h = 16 * abs(math.cos(t * 5 + phase)) + 4, 24
                 d.rectangle((xx - w / 2, yy - h / 2, xx + w / 2, yy + h / 2), fill=colour)
-    put(canvas, text_tile(IDIOM, "title", 118, GOLD), W / 2, 300, scale=0.5 + 0.5 * back_out(t / 0.6), alpha=clamp(t / 0.25))
+    put(canvas, idiom_tile(118, GOLD), W / 2, 300, scale=0.5 + 0.5 * back_out(t / 0.6), alpha=clamp(t / 0.25))
     put(canvas, text_tile(IPA, "ipa", 52, CREAM), W / 2, 430, alpha=ease_out((t - 0.5) / 0.4))
     grow = ease_out((t - 0.8) / 0.5)
     if grow > 0:
@@ -629,8 +636,7 @@ def outro(t):
     ImageDraw.Draw(canvas).rectangle((W / 2 - 60 * top, 372, W / 2 + 60 * top, 374), fill=SERIES)
     put(canvas, art, W / 2, 790, scale=0.96 + 0.05 * clamp(t / BRAND_SECONDS), alpha=ease_out(t / 0.6))
     name = ease_out((t - 0.5) / 0.5)
-    words = text_tile(IDIOM, "title", 112, INK)
-    put(canvas, words, W / 2, 1285 + 40 * (1 - name), scale=min(1.0, 1000 / words.width), alpha=name)   # thành ngữ dài thì thu cho vừa
+    put(canvas, idiom_tile(112, INK), W / 2, 1285 + 40 * (1 - name), alpha=name)
     bottom = ease_out((t - 0.9) / 0.5)
     left, right = brand_line("logo-limio.png", "limio.vn", 68), brand_line("logo-vidgen.png", "vidgen.vn", 68)
     gap = 96                                                       # hai tên miền cùng một hàng ở đáy, cỡ nhỏ

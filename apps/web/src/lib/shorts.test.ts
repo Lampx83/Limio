@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { channelsOf, parseShorts, shortFileKey, shortFileType, startIndex } from "./shorts";
+import { channelsOf, mergeShorts, parseShorts, shortFileKey, shortFileType, startIndex } from "./shorts";
 
 const one = { id: "piece-of-cake-1", title: "a piece of cake", meaning: "something very easy to do", video: "piece-of-cake-1.mp4", poster: "piece-of-cake-1.jpg", card: "601e", channel: "english-idioms" };
 
@@ -42,6 +42,25 @@ describe("kênh", () => {
       { slug: "english-idioms", name: "English Idioms" },
       { slug: "chinese-hsk", name: "Chinese Hsk" },
     ]);
+  });
+});
+
+describe("mergeShorts", () => {
+  const video = (id: string, card?: string, file = id) =>
+    ({ id, title: id, meaning: "", video: `${file}.mp4`, poster: `${file}.jpg`, ...(card ? { card } : {}) });
+
+  it("bộ mới của một thành ngữ thay cả cụm cũ, đúng chỗ, kể cả khi mã video đổi", () => {
+    const old = [video("a-1", "601a"), video("piece-of-cake-1", "601e"), video("piece-of-cake-2", "601e"), video("z")];
+    const add = [video("a-piece-of-cake-1", "601e"), video("a-piece-of-cake-2", "601e")];
+    expect(mergeShorts(old, add).map((s) => s.id)).toEqual(["a-1", "a-piece-of-cake-1", "a-piece-of-cake-2", "z"]);
+  });
+
+  it("thành ngữ chưa có thì nối vào cuối, video cũ giữ nguyên", () => {
+    expect(mergeShorts([video("a-1", "601a")], [video("b-1", "601b"), video("w")]).map((s) => s.id)).toEqual(["a-1", "b-1", "w"]);
+  });
+
+  it("video không có thẻ thì thay theo mã", () => {
+    expect(mergeShorts([video("w", undefined, "cu")], [video("w", undefined, "moi")])).toEqual([video("w", undefined, "moi")]);
   });
 });
 
