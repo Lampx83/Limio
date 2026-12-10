@@ -39,6 +39,11 @@ class Lines(unittest.TestCase):
         ls = ["The early bird catches the worm!", "Start soon and you win.", "You are the early bird!", "Be an early bird tomorrow."]
         self.assertEqual(self.check(ls, idiom="the early bird catches the worm"), [])
 
+    def test_chu_cua_chinh_thanh_ngu_thi_duoc_noi(self):
+        # «bite the bullet»: câu buộc phải có «bullet», không được coi là không hợp trẻ em
+        ls = ["I must bite the bullet!", "I will just be brave now.", "Time to bite the bullet.", "She bit the bullet today."]
+        self.assertEqual(self.check(ls, idiom="bite the bullet"), [])
+
 
 class Safety(unittest.TestCase):
     def test_canh_nguy_hiem_bi_chan(self):
