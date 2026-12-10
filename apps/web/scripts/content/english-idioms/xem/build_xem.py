@@ -326,6 +326,11 @@ def tally_comps(obj, T):
             tally_comps(v, T)
 
 
+def live_faces():
+    """Nhân vật đã có clip chân dung cử động (fam-<id>-cN.mp4)."""
+    return {os.path.basename(p)[4:].rsplit("-", 1)[0] for o in OUTS for p in glob.glob(os.path.join(o, "clips", "fam-*.mp4"))}
+
+
 def flow_progress(T, books_onweb, n_books, idioms_onweb):
     """Mức đã làm của từng bước quy trình (xem.html, kiểu xem «Quy trình»). Mỗi mục: khoá, đã có, tổng, đơn vị, ghi chú.
     Số đếm theo thành phần mà trang này đã đo; bước nào trang chưa đo riêng thì không có số (done = None), không đoán."""
@@ -349,6 +354,7 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb):
         dict(k="ipa", done=g("ipa")[0], total=g("ipa")[1], unit="thành ngữ có IPA trên web", note=f"mẹo nhớ trên web: {g('tip')[0]}/{g('tip')[1]}"),
         dict(k="song", done=g("song")[0], total=g("song")[1], unit="Book có bài hát"),
         dict(k="ar", done=g("ar")[0], total=g("ar")[1], unit="thành ngữ có nhân vật AR"),
+        dict(k="live", done=len(live_faces()), total=12, unit="nhân vật Book 1 có chân dung cử động"),
     ]
     return out
 
