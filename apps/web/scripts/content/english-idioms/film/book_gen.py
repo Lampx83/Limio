@@ -24,6 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SYLLABUS = os.path.join(HERE, "..", "syllabus", "syllabus.json")
 OUT = os.path.join(HERE, "books")
 MODEL = "qwen3.5-35b-a3b-int4"
+# Tên trùng với từ thường (đồ vật, tháng, loài cá…): không tự đổi thành ký hiệu nhân vật
+WORD_NAMES = {"biscuit", "marmalade", "pepper", "clover", "penny", "pike", "grace", "june"}
 PETS = {"biscuit": "dog", "marmalade": "cat", "pepper": "parrot", "clover": "pony"}
 POOL = {c["id"]: c for c in SERIES}
 CAST_SIZE = 12
@@ -101,6 +103,10 @@ def repair(f, cast, idiom):
         for i, s in enumerate(f["shots"]):
             if not isinstance(s, dict):
                 continue
+            for key in ("place", "action", "before", "after"):        # Qwen hay gọi thẳng tên thay vì {A} {B} {C}
+                for k, who in zip("ABC", [pair[0], pair[1], extra]):
+                    if who and who not in WORD_NAMES and isinstance(s.get(key), str):
+                        s[key] = re.sub(rf"\b{re.escape(who)}\b", "{" + k + "}", s[key], flags=re.I)
             if first and not human.get(s.get("speaker"), False):
                 s["speaker"] = first
             if i < 3:
@@ -108,6 +114,11 @@ def repair(f, cast, idiom):
                     if "{" + k + "}" not in str(s.get("action", "")):
                         s["action"] = str(s.get("action", "")).rstrip(". ") + f", while {{{k}}} stands nearby"
     return f
+
+
+def max_words(idiom):
+    """Số từ tối đa của một câu thoại: 8, riêng thành ngữ dài thì chừa thêm 3 từ quanh nó."""
+    return max(8, len(idiom.split()) + 3)
 
 
 def validate_film(f, cast, idiom):
@@ -135,8 +146,10 @@ def validate_film(f, cast, idiom):
     for i, s in enumerate(shots):
         tag = f"cảnh {i + 1}"
         line = str(s.get("line", "")).strip()
-        if not 2 <= len(line.split()) <= 8:
-            bad.append(f"{tag}: câu thoại phải 2–8 từ (đang {len(line.split())})")
+        if not 2 <= len(line.split()) <= max_words(idiom):
+            bad.append(f"{tag}: câu thoại phải 2–{max_words(idiom)} từ (đang {len(line.split())})")
+        if re.search(r"\b(one's|someone's|somebody's)\b", line.lower()):
+            bad.append(f"{tag}: câu thoại phải nói như người thật: thay one's / someone's bằng my, your, his, her")
         if i == 0 and hl and hl not in line.lower():
             bad.append("cảnh 1: câu thoại phải chứa nguyên hl")
         if i == 1 and core and core in line.lower():
@@ -366,7 +379,7 @@ Choose a PAIR of two different characters from the cast (field pair, ids). Scene
 - Scene 1: a funny LITERAL picture of the words of the idiom (a silly physical gag a child can see). A character says one short sentence that contains the idiom exactly (hl).
 - Scene 2: an ordinary real-life situation where the idiom's meaning applies; a character explains the meaning in plain everyday words, WITHOUT using the idiom's key word (core).
 - Scenes 3 and 4: two different real-life situations where a character uses the idiom naturally (the line must contain core).
-Rules: each spoken line has 2–8 words, simple. Describe only what the camera sees. NEVER write any visible text, signs, posters, letters, numbers, clocks or screens. Do not mention any person except through {{A}}, {{B}} and {{C}} (A = first of pair, B = second, C = extra in scene 4); never write man, woman, girl, boy, child, people, friend, customer, teacher, etc. Animals that are not in the cast may be named in action. For each scene give animals = the TOTAL number of animals visible in the picture, including any cast animal (0–3).
+Rules: each spoken line has 2–{max_words(idiom)} words, simple. Describe only what the camera sees. NEVER write any visible text, signs, posters, letters, numbers, clocks or screens. Do not mention any person except through {{A}}, {{B}} and {{C}} (A = first of pair, B = second, C = extra in scene 4); never write man, woman, girl, boy, child, people, friend, customer, teacher, etc. Animals that are not in the cast may be named in action. For each scene give animals = the TOTAL number of animals visible in the picture, including any cast animal (0–3).
 If extra is null, never write {{C}} anywhere. In scenes 1–3 only {{A}} and {{B}} exist. Never put any word in quotation marks and never describe anything that carries letters or a label (no label, sign, tag, cup with a name, price, newspaper). hl is only the idiom itself, not a full sentence. Hands: keep the actions simple (holding, pointing, waving); avoid fine hand work. The old grandfather always wears his cap.
 For each scene give: place (starts with in/at/on, e.g. «in the sunny farmhouse kitchen»; omit for scene 3), action (what is visible, uses {{A}} and {{B}}, one sentence, the frame is a still picture), before (what happens in the first 3 silent seconds), speaker (A, B or C: a person, not an animal), line, after (reaction in the last 2 seconds), animals.
 Also give hl (the idiom exactly as spoken in scene 1, inflected if needed), core (one distinctive word or short phrase from hl, lowercase, that scenes 3 and 4 also say), sense_en (the meaning in at most 5 words) and ask_en (the question that scene 1 asks about the literal picture, at most 8 words).
