@@ -48,6 +48,7 @@ def write(book):
 
 if __name__ == "__main__":
     job, which = sys.argv[1], [int(x) for x in sys.argv[2:]] or list(BOOKS)
-    with ThreadPoolExecutor(8) as pool:
-        list(pool.map(prepare if job == "chuan-bi" else write, which))
+    for _ in range(1 if job == "chuan-bi" else 3):        # phim chưa đạt được viết lại thêm hai vòng
+        with ThreadPoolExecutor(8) as pool:
+            list(pool.map(prepare if job == "chuan-bi" else write, which))
     print("HẾT", job, flush=True)
