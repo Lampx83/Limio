@@ -126,6 +126,11 @@ class SectionTest(unittest.TestCase):
         out = self.rebuilt('<figure><img src="/old.webp" alt="x"></figure>')
         self.assertRegex(out, r'2\. foot the bill</h3><p data-ipa="1" lang="en-fonipa" style="i">/ˌfʊt ðə ˈbɪl/</p><figure>')
 
+    def test_a_word_history_box_goes_at_the_end_of_the_section(self):
+        body = f'<h3 id="muc-2-make-a-fortune">2. make a fortune</h3>{SOUND}<h2 id="n">Next</h2>'
+        out = new_section(body, *find_section(body, "make a fortune"), {**ENTRY, "history": '<aside data-nguon-goc="1">h</aside>'})
+        self.assertTrue(out.endswith('<aside data-nguon-goc="1">h</aside><h2 id="n">Next</h2>'))
+
     def test_a_section_without_a_picture_gets_one(self):
         out = self.rebuilt("")
         self.assertIn('<img src="{{IMG:tm-1}}" alt="Illustration: foot the bill"', out)

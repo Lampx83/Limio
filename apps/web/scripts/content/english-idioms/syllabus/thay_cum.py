@@ -66,7 +66,7 @@ def new_section(body, head, end, entry):
     audio = re.sub(r'\bsrc="[^"]*"', 'src="{{AUD:%s}}"' % entry["id"], sound[0])
     text = add_example(new_block(entry["i"], entry["m"], entry)["html"], entry["third"])
     title = f'<h3 id="muc-{head[1]}-{slug(entry["i"])}"{head[2]}>{head[1]}. {esc(entry["i"])}</h3>'
-    return body[:head.start()] + title + ipa + picture + audio + text + body[end:]
+    return body[:head.start()] + title + ipa + picture + audio + text + entry.get("history", "") + body[end:]
 
 
 def forms(text):

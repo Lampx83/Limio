@@ -241,3 +241,12 @@ describe("dàn trang sách", () => {
     expect(all).not.toContain('<div class="answers">');
   });
 });
+
+describe("tô đậm thành ngữ", () => {
+  it("«one comes» nhận chủ ngữ và dạng động từ trong câu thật", () => {
+    const name = "cross that bridge when one comes to it";
+    expect(markIdiom("We'll cross that bridge when we come to it.", name)).toBe("We'll <mark>cross that bridge when we come to it</mark>.");
+    expect(markIdiom("Mia can cross that bridge when she comes to it.", name)).toBe("Mia can <mark>cross that bridge when she comes to it</mark>.");
+    expect(markIdiom("He crossed that bridge when he came to it.", name)).toBe("He <mark>crossed that bridge when he came to it</mark>.");
+  });
+});
