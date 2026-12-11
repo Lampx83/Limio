@@ -127,3 +127,23 @@ describe("currentTrackItem", () => {
     expect(currentTrackItem([{ id: "x" }], 3)).toBeNull();
   });
 });
+
+describe("HskVocabView — tranh minh hoạ của từ", () => {
+  const url = "/api/lesson-media/images/hskword-1790000000000-ab12cd34ef567890.webp";
+  const withPicture = [{ ...items[0]!, imageUrl: url }, items[1]!];
+
+  it("lưới Thẻ từ: thẻ có tranh hiện tranh, thẻ không có tranh thì không chừa chỗ", async () => {
+    await act(async () => root.render(<HskVocabView items={withPicture} />));
+    const cards = host.querySelectorAll("li.hsk-wc");
+    expect(cards[0]!.querySelector("img.hsk-wc-pic")?.getAttribute("src")).toBe(url);
+    expect(cards[0]!.querySelector("img.hsk-wc-pic")?.getAttribute("loading")).toBe("lazy");
+    expect(cards[1]!.querySelector("img")).toBeNull();
+  });
+
+  it("Flashcard: mặt trước không có tranh (để còn đoán nghĩa), mặt sau có tranh", async () => {
+    await act(async () => root.render(<HskVocabView items={withPicture} />));
+    await act(async () => btn(/Flashcard/).click());
+    expect(host.querySelector(".hsk-fc-front img")).toBeNull();
+    expect(host.querySelector(".hsk-fc-back img.hsk-fc-pic")?.getAttribute("src")).toBe(url);
+  });
+});

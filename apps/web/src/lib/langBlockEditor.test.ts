@@ -34,6 +34,19 @@ describe("vocab: payload ⇄ state form", () => {
     expect(back).toEqual(payload);
   });
 
+  it("lưu lại không làm mất trường form không sửa: tranh, audio câu ví dụ, mốc giây, tình huống", () => {
+    const item = {
+      id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      term: "再见",
+      meaning: "tạm biệt",
+      imageUrl: "/api/lesson-media/images/hskword-1790000000000-ab12cd34ef567890.webp",
+      exampleAudioUrl: "/api/lesson-media/audio/vd-1790000000000-ab.mp3",
+      trackStartSec: 0,
+      situation: "Bạn ra về.",
+    };
+    expect(vocabPayloadFromEditor(vocabEditorFromPayload({ items: [item] })).items[0]).toEqual(item);
+  });
+
   it("trường để trống không được gửi lên (payload gọn, không có chuỗi rỗng)", () => {
     const v = vocabEditorFromPayload({ items: [{ id: ID1, term: "a", meaning: "b" }] });
     const out = vocabPayloadFromEditor(v);

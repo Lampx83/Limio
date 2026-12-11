@@ -43,6 +43,12 @@ describe("vocab_list — schema (thuần, không cần DB)", () => {
     expect(out.items[0]!.id).not.toBe(out.items[1]!.id);
   });
 
+  it("tranh minh hoạ của từ (imageUrl) được giữ; đường dẫn lạ bị từ chối", () => {
+    const url = "/api/lesson-media/images/hskword-1790000000000-ab12cd34ef567890.webp";
+    expect(vocab({ items: [{ term: "再见", meaning: "tạm biệt", imageUrl: url }] }).items[0]!.imageUrl).toBe(url);
+    expect(() => vocab({ items: [{ term: "再见", meaning: "tạm biệt", imageUrl: "javascript:alert(1)" }] })).toThrow();
+  });
+
   it("G2.1.6: id đã có được giữ nguyên", () => {
     const out = vocab({ items: [{ id: ID_A, term: "你好", meaning: "xin chào" }] });
     expect(out.items[0]!.id).toBe(ID_A);

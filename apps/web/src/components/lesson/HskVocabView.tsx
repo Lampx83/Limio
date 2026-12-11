@@ -160,6 +160,7 @@ function WordCard({ it, playing, now, onAudio, onOpen }: { it: VocabViewItem; pl
             : undefined
         }
       >
+        {it.imageUrl && <img src={it.imageUrl} alt={m.meaning} loading="lazy" draggable={false} className="hsk-wc-pic" />}
         <p className="hsk-wc-han" lang="zh-Hans">
           {han.pieces.length > 0
             ? han.pieces.map((p, i) =>
@@ -369,6 +370,7 @@ function Flash({ items, showReading, lang, playingId, onAudio }: { items: VocabV
             <span className="hsk-fc-hint">{t("practice.fc.vf.hintMeaning")}</span>
           </span>
           <span aria-hidden={!flipped} className="flip-face flip-back hsk-fc-face hsk-fc-back">
+            {it.imageUrl && <img src={it.imageUrl} alt={m.meaning} loading="lazy" draggable={false} className="hsk-fc-pic" />}
             <span className="hsk-fc-b-term">{it.term}</span>
             {it.reading && (
               <span data-masked={showReading ? undefined : "true"} className={`hsk-fc-b-py ${showReading ? "" : "select-none blur-sm"}`}>

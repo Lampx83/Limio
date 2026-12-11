@@ -84,6 +84,7 @@ export default function FlashcardStage({
           </>
         ) : (
           <>
+            {card.imageUrl && <img src={card.imageUrl} alt={card.meaning} draggable={false} className="aspect-video w-full max-w-xs rounded-xl object-cover" />}
             <p className="text-3xl font-medium">{card.term}</p>
             {card.reading && <p className="text-body text-muted">{card.reading}</p>}
             <p className="text-xl">{card.meaning}</p>
