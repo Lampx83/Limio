@@ -586,6 +586,8 @@ model Course {
   organization          Organization?          @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   catalogSectionCourses CatalogSectionCourse[]
   certificates          Certificate[]
+  production            CourseProduction?
+  productionJobs        ProductionJob[]
 
   @@index([status, publishedAt])
   @@index([category, level])
@@ -7087,4 +7089,48 @@ model QrAttendanceDeviceBlock {
 
   @@index([sessionId])
   @@index([userId])
+}
+
+/// Khoá đang được tạo bằng luồng 6 bước trên web (/admin/tao-khoa).
+model CourseProduction {
+  courseId    String    @id
+  /// dạy cái gì, cho ai
+  brief       String    @db.Text
+  sourceName  String?
+  /// chữ lấy từ tài liệu tải lên
+  sourceText  String?   @db.Text
+  /// dàn bài đang sửa: { chapters: [{ title, lessons: [] }] }
+  outline     Json?
+  /// lúc chốt dàn bài, tức là lúc chương và bài được tạo thật
+  confirmedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+/// Hàng việc cho máy sinh học liệu: một món của một bài, hoặc của cả khoá.
+model ProductionJob {
+  id        String    @id @default(uuid())
+  courseId  String
+  /// khoá món trong apps/web/src/lib/courseItems.ts
+  item      String
+  /// id bài học, hoặc "course" khi là việc của cả khoá
+  target    String
+  /// queued | running | done
+  status    String    @default("queued")
+  attempts  Int       @default(0)
+  /// lỗi của lần làm gần nhất
+  error     String?   @db.Text
+  /// chưa tới giờ này thì chưa giao lại
+  notBefore DateTime  @default(now())
+  worker    String?
+  claimedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, item, target])
+  @@index([status, courseId, item])
 }

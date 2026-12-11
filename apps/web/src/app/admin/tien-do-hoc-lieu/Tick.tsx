@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { tickItem } from "./actions";
 
 /** Một ô tích trong bảng chọn việc, bấm là lưu luôn. */
-export function Tick({ course, item, label, checked }: { course: string; item: string; label: string; checked: boolean }) {
+export function Tick({ course, item, label, checked, text = "Làm" }: { course: string; item: string; label: string; checked: boolean; text?: string }) {
   const [on, setOn] = useState(checked);
   const [failed, setFailed] = useState(false);
   const [saving, start] = useTransition();
@@ -30,7 +30,7 @@ export function Tick({ course, item, label, checked }: { course: string; item: s
           });
         }}
       />
-      <span>{saving ? "Đang lưu" : "Làm"}</span>
+      <span>{saving ? "Đang lưu" : text}</span>
       {failed && <span className="text-red-700 dark:text-red-300">chưa lưu được</span>}
     </label>
   );
