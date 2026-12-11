@@ -25,7 +25,7 @@ export function CoursePicker({ courses, selected, view }: { courses: CourseSumma
           <Bar pct={c.overall.pct ?? 0} />
           <div className="mt-1 text-caption">
             {c.books.length}
-            {c.plannedBooks ? `/${c.plannedBooks}` : ""} Book có bài trên web
+            {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book có bài trên web
           </div>
         </a>
       ))}
@@ -33,10 +33,11 @@ export function CoursePicker({ courses, selected, view }: { courses: CourseSumma
   );
 }
 
-export function ViewTabs({ course, view }: { course: string; view: View }) {
+export function ViewTabs({ course: c, view }: { course: CourseSummary; view: View }) {
+  const course = c.key;
   const items: [View, string][] = [
     ["tong", "Tổng tiến độ"],
-    ["bai", course === "english-idioms" ? "Mỗi thành ngữ có gì" : "Mỗi bài có gì"],
+    ["bai", c.profile.browser ? `Mỗi ${c.profile.unit ?? "mục"} có gì` : "Mỗi bài có gì"],
   ];
   return (
     <div className="flex flex-wrap gap-2 text-sm">
@@ -57,30 +58,23 @@ export function OverallBox({ title, overall }: { title: string; overall: Overall
         {overall.pct == null ? `chưa đủ số liệu để tính cho cả giáo trình ${title}` : `toàn giáo trình ${title} đã xong`}
       </p>
       <Bar pct={overall.pct ?? 0} />
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {overall.parts.map((part) => {
           const pct = part.p == null ? null : Math.round(100 * part.p);
           return (
             <div key={part.key}>
-              <div className="flex items-baseline justify-between gap-2 text-sm font-semibold">
+              <div className="flex items-baseline justify-between gap-2 text-sm">
                 <span>{part.name}</span>
-                <span className="tabular-nums">{pct == null ? "chưa đo" : `${pct}%`}</span>
+                <span className="font-semibold tabular-nums">{pct == null ? "chưa đo" : `${pct}%`}</span>
               </div>
               <Bar pct={pct ?? 0} />
-              <ul className="mt-1 text-caption">
-                {part.steps.map((s) => (
-                  <li key={s.key} title={s.note}>
-                    {s.label}: {s.done == null || !s.total ? "chưa có số liệu" : `${s.done}/${s.total} ${s.unit}`}
-                  </li>
-                ))}
-              </ul>
             </div>
           );
         })}
       </div>
       <p className="mt-3 text-caption">
-        Cách tính: mỗi phần là trung bình các dòng trong phần; tổng tính theo {overall.parts.map((p) => `${p.name.toLowerCase()} ${p.weight}%`).join(", ")}. Book chưa có
-        trên web tính là chưa làm.
+        Cách tính: mỗi phần là trung bình các bước đo được trong phần; tổng tính theo {overall.parts.map((p) => `${p.name.toLowerCase()} ${p.weight}%`).join(", ")}. Book chưa
+        có trên web và món chưa có tính là chưa làm.
       </p>
     </section>
   );
@@ -88,7 +82,7 @@ export function OverallBox({ title, overall }: { title: string; overall: Overall
 
 /** Mỗi Book một hàng: bao nhiêu bài đã có từng thứ. */
 export function BooksTable({ course }: { course: CourseSummary }) {
-  const planned = course.plannedBooks ?? 0;
+  const planned = course.profile.plannedBooks ?? 0;
   const have = new Set(course.books.map((b) => b.n));
   const missing = Array.from({ length: planned }, (_, i) => i + 1).filter((n) => !have.has(n));
   if (!course.books.length) return <div className="banner-info">Giáo trình này chưa có bài nào trên web này.</div>;
@@ -237,18 +231,19 @@ export function LessonMatrix({ course, book, words }: { course: CourseSummary; b
   );
 }
 
-/** Trang «từng thành ngữ» của English Idioms: kịch bản, ảnh cảnh, clip, tranh, góp ý (xem scripts/content/english-idioms/xem). */
-export function IdiomBrowser({ book }: { book?: number }) {
-  const src = `/read/english-idioms-xem/index.html${book ? `#b=${book}` : ""}`;
+/** Trang xem từng mục mà giáo trình có sẵn (English Idioms: kịch bản, ảnh cảnh, clip, tranh, góp ý). */
+export function ItemBrowser({ course, book }: { course: CourseSummary; book?: number }) {
+  const unit = course.profile.unit ?? "mục";
+  const src = `${course.profile.browser}${book ? `#b=${book}` : ""}`;
   return (
     <section className="space-y-2">
       <p className="text-caption">
-        Chọn Book, chọn thành ngữ để xem mọi thứ đã sinh và ghi góp ý.{" "}
+        Chọn Book, chọn {unit} để xem mọi thứ đã sinh và ghi góp ý.{" "}
         <a href={src} target="_blank" rel="noopener" className="link">
           Mở toàn màn hình
         </a>
       </p>
-      <iframe src={src} title="Mỗi thành ngữ có gì" className="w-full rounded-lg border border-token bg-white" style={{ height: "calc(100vh - 12rem)", minHeight: "32rem" }} />
+      <iframe src={src} title={`Mỗi ${unit} có gì`} className="w-full rounded-lg border border-token bg-white" style={{ height: "calc(100vh - 12rem)", minHeight: "32rem" }} />
     </section>
   );
 }

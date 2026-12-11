@@ -7,7 +7,7 @@
  * Xem docs/van-hanh/tien-do-hoc-lieu.md.
  */
 
-import type { Step } from "@/lib/courseMaterials";
+import type { Report } from "@/lib/courseMaterials";
 
 export type StageState = "done" | "partial" | "todo" | "na";
 export type Cell = { state: StageState; detail?: string; /** Tệp của ô (ảnh, audio, clip): có thì bấm chấm để xem. */ href?: string };
@@ -40,10 +40,10 @@ export type Project = {
   /** Báo cáo việc sinh học liệu, mới nhất trước. */
   reports?: { at: string; title: string; body?: string }[];
   notes?: string[];
-  /** Giáo trình mà dự án này thuộc về (`CourseKey`); không đặt thì đoán theo tên. */
+  /** Mã giáo trình mà dự án này thuộc về (xem courseProfiles.ts); không đặt thì đoán theo tên. */
   course?: string;
-  /** Số đo cho ô tổng phần trăm của giáo trình: bước cùng khoá thay số đếm từ bài học, khoá mới thì thêm vào. */
-  steps?: Step[];
+  /** Số đo và trạng thái từng bước: bước cùng khoá thay số đếm từ bài học, khoá mới thì thêm vào. */
+  steps?: Report["steps"];
 };
 
 /** Các phần của một Book, là cột của bảng tổng quan. */
