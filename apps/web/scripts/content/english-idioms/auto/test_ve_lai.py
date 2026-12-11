@@ -34,6 +34,39 @@ class Canh(unittest.TestCase):
         self.assertEqual(v.failures(seen), ["phi thực tế"])
 
 
+class DoanNghia(unittest.TestCase):
+    """Máy soát được cho xem tranh không chú thích rồi chọn 1 trong 4 nghĩa."""
+    POOL = ["to help someone", "to wait", "no profit and no loss", "very easy", "to relax"]
+
+    def test_chon_dung_nghia_thi_dat(self):
+        asked = []
+
+        def pick(path, question):
+            asked.append(question)
+            line = next(x for x in question.splitlines() if x.endswith("to help someone"))
+            return line.split(".")[0]
+
+        self.assertTrue(v.guessed("a.webp", "to help someone", "a1", self.POOL, see=pick))
+        self.assertEqual(sum(1 for x in asked[0].splitlines() if x[:3] in ("1. ", "2. ", "3. ", "4. ")), 4)
+        self.assertNotIn("lend a hand", asked[0])
+
+    def test_chon_nghia_khac_hay_khong_chon_thi_loai(self):
+        self.assertFalse(v.guessed("a.webp", "to help someone", "a1", self.POOL, see=lambda p, q: "0"))
+        self.assertFalse(v.guessed("a.webp", "to help someone", "a1", self.POOL, see=lambda p, q: ""))
+
+    def test_chi_doi_doan_dung_o_dot_ve_dau(self):
+        good = {"writing": False, "unsuitable": False, "broken": False, "unreal": False, "shows_meaning": True}
+        wrong = lambda *a: False
+        self.assertEqual(r.judge("a.webp", WANTED[0], {}, WANTED, look=lambda p, q: good, guessed=wrong), ["đoán không ra nghĩa"])
+        # vẽ hỏng cả một đợt rồi thì thôi bắt đoán, kẻo nghĩa trừu tượng không bao giờ có tranh mới
+        self.assertEqual(r.judge("a.webp", WANTED[0], {"rounds": 1}, WANTED, look=lambda p, q: good, guessed=wrong), [])
+
+    def test_loi_khac_thi_khong_can_hoi_them(self):
+        bad = {"writing": True, "unsuitable": False, "broken": False, "unreal": False, "shows_meaning": True}
+        boom = lambda *a: self.fail("không cần hỏi thêm")
+        self.assertEqual(r.judge("a.webp", WANTED[0], {}, WANTED, look=lambda p, q: bad, guessed=boom), ["có chữ trong hình"])
+
+
 class VeLai(unittest.TestCase):
     def test_gui_ve_theo_thu_tu_va_chua_cho_may_ve(self):
         state = {"a1": {"image_id": "j", "sent_at": 100}}
