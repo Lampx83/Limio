@@ -122,6 +122,7 @@ export const DEFAULT_PROFILES: Profile[] = [
       portraits: { have: "yes" },
       writing: { have: "yes" },
       flipbook: { have: "part", note: "1 quyển mẫu (HSK 1)" },
+      poster: { have: "part", note: "ảnh chia sẻ link, bìa 7/14 khoá" },
     },
   },
   {
@@ -156,6 +157,7 @@ export const DEFAULT_PROFILES: Profile[] = [
       dub: { have: "part", note: "1 phim" },
       ar: { have: "part", note: "Book 1" },
       models3d: { have: "part", note: "vài mô hình thử" },
+      poster: { have: "part", note: "bìa sách Book 1, ảnh chia sẻ link" },
     },
     auto: IDIOM_MACHINES,
     plan: IDIOM_MACHINES,
@@ -171,6 +173,7 @@ export const DEFAULT_PROFILES: Profile[] = [
     items: {
       ipa: { have: "na" },
       flipbook: { have: "part", note: "Book 1 dựng xong, chưa lên web" },
+      poster: { have: "part", note: "ảnh bìa, ảnh chia sẻ link" },
     },
     steps: {
       idioms: { label: "Chọn thành ngữ" },

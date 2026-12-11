@@ -30,6 +30,7 @@ describe("giáo trình máy đang làm", () => {
     expect(await getTicked("hsk")).toEqual([]);
     expect(await getTicked("english-idioms")).toContain("film");
     expect(await getTicked("english-idioms")).not.toContain("ar");
+    for (const item of ["introvideo", "poster", "social", "flyer"]) expect(await getTicked("english-idioms")).not.toContain(item);
   });
 
   it("bỏ tích thắng danh sách tích sẵn", async () => {

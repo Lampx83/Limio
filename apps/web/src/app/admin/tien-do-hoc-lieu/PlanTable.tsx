@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { ITEMS, itemColumns, waitingFor, type Have } from "@/lib/courseItems";
+import { GROUP_NOTES, ITEMS, itemColumns, waitingFor, type Have } from "@/lib/courseItems";
 import { Tick } from "./Tick";
 import type { CourseSummary } from "./loadMaterials";
 
@@ -47,6 +47,7 @@ export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[
                 <tr className="border-t border-token bg-[rgb(var(--surface-muted))]">
                   <th colSpan={ordered.length + 1} scope="colgroup" className="p-2 text-left font-semibold">
                     {g}
+                    {GROUP_NOTES[g] && <span className="ml-2 font-normal text-muted">{GROUP_NOTES[g]}</span>}
                   </th>
                 </tr>
                 {ITEMS.filter((i) => i.group === g).map((item) => (
