@@ -188,3 +188,15 @@ describe("hội thoại: avatar người nói (speakers)", () => {
     expect(dialoguePayloadFromEditor(dialogueEditorFromPayload({ turns: [{ id: A, speaker: "A", text: "x" }] }))).not.toHaveProperty("speakers");
   });
 });
+
+describe("từ vựng — sửa bài không làm mất tranh của thẻ", () => {
+  it("imageUrl đi nguyên qua form soạn", () => {
+    const payload = { items: [{ id: "11111111-1111-4111-8111-111111111111", term: "compass", meaning: "com-pa", imageUrl: "/api/lesson-media/images/c.webp" }] };
+    expect(vocabPayloadFromEditor(vocabEditorFromPayload(payload)).items[0]!.imageUrl).toBe("/api/lesson-media/images/c.webp");
+  });
+
+  it("thẻ không có tranh thì payload không có trường imageUrl", () => {
+    const payload = { items: [{ id: "11111111-1111-4111-8111-111111111111", term: "a", meaning: "b" }] };
+    expect("imageUrl" in vocabPayloadFromEditor(vocabEditorFromPayload(payload)).items[0]!).toBe(false);
+  });
+});
