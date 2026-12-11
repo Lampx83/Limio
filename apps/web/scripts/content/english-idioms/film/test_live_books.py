@@ -48,6 +48,16 @@ class LiveBooks(unittest.TestCase):
         self.assertEqual(keys, ["nv_rosie_b7", "nv_pepper_b7", "fam-rosie_b7-c2", "fam-pepper_b7-c2"])
         self.assertEqual(worker.needs("fam-rosie_b7-c2"), "nv_rosie_b7")
 
+    def test_giu_clip_thi_chi_con_anh(self):
+        # thầy 11/12/2026: «Đợi vẽ tranh xong» rồi mới quay clip cử động mới
+        load, books.load = books.load, lambda: {7: {"cast": ["rosie", "pepper"], "films": {"b7-01": {}}}}
+        try:
+            full, held = book_keys.all_keys({7}), book_keys.all_keys({7}, clips=False)
+        finally:
+            books.load = load
+        self.assertIn("fam-pepper_b7-c2", full)
+        self.assertEqual(held, ["nv_rosie_b7", "nv_pepper_b7", "b7-01-den", "b7-01-F", "b7-01-T", "b7-01-P"])
+
     def test_de_clip_dung_chan_dung_cua_book(self):
         worker.b64, old = (lambda path: path), worker.b64
         try:
