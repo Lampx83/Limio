@@ -146,7 +146,7 @@ function Book3D({ n, children }: { n: number; children: ReactNode }) {
  */
 function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
   const t = clothOf(n);
-  const art = IDIOMS_COVER_ART.has(n) ? `/brand/idioms/covers/book-${n}.webp` : null;
+  const art = IDIOMS_COVER_ART.has(n) ? `/brand/idioms/covers/book-${n}-v2.webp` : null;
   return (
     <div className="relative aspect-[196/241] w-full overflow-hidden [container-type:inline-size]" style={{ backgroundColor: t.dk }}>
       <span className="absolute inset-0 text-[#dcb461] opacity-[0.2] [&>svg]:h-full [&>svg]:w-full" aria-hidden dangerouslySetInnerHTML={{ __html: coverWall({ number: n }, `sh${n}`) }} />
@@ -155,23 +155,23 @@ function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
         style={{ backgroundColor: "#f6efdc", boxShadow: `0 0 0 0.6cqw ${t.dk}, 0 0 0 0.9cqw #c9a45a, 0 2cqw 5cqw rgba(0,0,0,.35)` }}
       >
         <span className="pointer-events-none absolute inset-[2.2cqw] border border-[#c9a45a]/80" aria-hidden />
-        <div className="relative mt-[5cqw] flex h-[50%] w-[84%] items-center justify-center overflow-hidden">
+        <div className="relative mt-[3.5cqw] flex h-[57%] w-[86%] shrink-0 items-center justify-center overflow-hidden">
           {art ? (
-            <Image src={art} alt="" fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover [mask-image:radial-gradient(ellipse_72%_68%_at_50%_45%,#000_62%,transparent_100%)]" />
+            <Image src={art} alt="" fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover [mask-image:radial-gradient(ellipse_72%_66%_at_50%_46%,#000_70%,transparent_100%)]" />
           ) : (
             <span className="flex aspect-square h-[78%] items-center justify-center rounded-full" style={{ background: `radial-gradient(circle, #fbf6ea 0%, #efe3c4 70%, transparent 71%)`, boxShadow: "inset 0 0 0 0.5cqw #c9a45a55" }}>
               <span className="font-semibold italic leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "17cqw" }}>{n}</span>
             </span>
           )}
         </div>
-        <span className="relative mt-[2.5cqw] leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "7.4cqw" }}>English Idioms</span>
-        <span className="relative my-[2.4cqw] flex items-center gap-[1cqw]" aria-hidden>
+        <span className="relative mt-[1.5cqw] leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "7.4cqw" }}>English Idioms</span>
+        <span className="relative my-[1.8cqw] flex items-center gap-[1cqw]" aria-hidden>
           <i className="block h-px w-[9cqw] bg-[#b0853a]" />
           <i className="block h-[1.4cqw] w-[1.4cqw] rotate-45 bg-[#b0853a]" />
           <i className="block h-px w-[9cqw] bg-[#b0853a]" />
         </span>
         <span className="relative px-[4cqw] italic leading-tight" style={{ fontFamily: SERIF, color: t.sb, fontSize: "4cqw" }}>Book {n}: {name}</span>
-        <span className="relative mt-auto mb-[4.5cqw] w-[80%] border-t border-[#c9a45a]/70 pt-[3cqw]">
+        <span className="relative mt-auto mb-[3.8cqw] w-[80%] border-t border-[#c9a45a]/70 pt-[2.4cqw]">
           <span className="inline-block rounded-full border border-[#b0853a] px-[3.2cqw] py-[0.8cqw] font-semibold" style={{ color: t.ti, fontSize: "3.4cqw" }}>{soon}</span>
         </span>
       </div>
