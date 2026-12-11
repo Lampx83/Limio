@@ -76,17 +76,26 @@ class Pictures(unittest.TestCase):
         self.assertEqual(sent, [])
 
     def test_report_says_why_it_is_paused(self):
-        r = m.report(self.cards, {}, self.dir, False, "2026-12-11T16:00:00Z")
+        r = m.report(self.cards, {}, self.dir, set(), "2026-12-11T16:00:00Z")
         self.assertEqual(r["course"], "english-global")
+        self.assertEqual(r["workers"][0]["state"], "idle")
         step = r["workers"][0]["steps"]["pictures"]
         self.assertEqual(step["state"], "paused")
-        self.assertIn("giáo trình khác", step["note"])
+        self.assertIn("chưa cho máy làm", step["note"])
 
     def test_report_names_the_picture_being_drawn(self):
-        r = m.report(self.cards, {"b": {"image_id": "j"}}, self.dir, True, "2026-12-11T16:00:00Z")
+        r = m.report(self.cards, {"b": {"image_id": "j"}}, self.dir, {"pictures"}, "2026-12-11T16:00:00Z")
         step = r["workers"][0]["steps"]["pictures"]
         self.assertEqual(step["state"], "run")
         self.assertEqual(step["items"], ["tranh thẻ «knock» · Lớp 6 Tập 1 · Unit 1"])
+        self.assertEqual(r["workers"][0]["steps"]["audio"]["state"], "paused")  # món chưa được tích thì nghỉ
+
+    def test_work_left_counts_only_the_ticked_items(self):
+        self.assertTrue(m.has_work(self.cards, self.dir, {"pictures"}))
+        self.put("media", "a.webp")
+        self.put("media", "b.webp")
+        self.assertFalse(m.has_work(self.cards, self.dir, {"pictures"}))
+        self.assertTrue(m.has_work(self.cards, self.dir, {"pictures", "audio"}))
 
     def test_status_names_the_word_being_drawn(self):
         line = m.status_line(self.cards, {"b": {"image_id": "j"}}, self.dir)

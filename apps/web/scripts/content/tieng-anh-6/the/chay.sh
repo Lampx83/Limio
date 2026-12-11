@@ -2,8 +2,8 @@
 # Cron trên 224, 15 phút một lượt: vẽ tranh, thu giọng cho thẻ từ vựng Tiếng Anh 6 (make_media.py) rồi gắn tệp mới vào khoá
 # (add-cards.ts). Mã chép ở $ROOT/code (giữ nguyên cây apps/web/scripts/content), kết quả ở $ROOT/work, xem $ROOT/work/status.txt.
 #
-# Thầy 11/12/2026: mỗi lúc chỉ một giáo trình được chạy máy, chọn ở trang quản trị «Học liệu». make_media.py hỏi trước khi
-# gửi việc mới (toi_luot.py); chưa tới lượt thì thoát ngay. Gắn tệp đã làm sẵn vào khoá thì lúc nào cũng được.
+# Thầy 11/12/2026: mỗi lúc chỉ một giáo trình được chạy máy, và chỉ làm món được tích ở trang quản trị «Học liệu».
+# make_media.py hỏi trước khi gửi việc mới (toi_luot.py); chưa được làm thì thoát ngay. Gắn tệp đã làm sẵn thì lúc nào cũng được.
 #
 #   */15 * * * * flock -n /tmp/english6-the.lock bash /home/codelab/services/english6-media/the/code/tieng-anh-6/the/chay.sh >> /home/codelab/services/english6-media/the/chay.log 2>&1
 set -euo pipefail

@@ -132,6 +132,8 @@ export const DEFAULT_PROFILES: Profile[] = [
     unit: "từ",
     steps: { idioms: { label: "Từ vựng theo sách" } },
     items: { portraits: { have: "no" } },
+    // máy thẻ từ vựng: scripts/content/tieng-anh-6/the/make_media.py
+    auto: ["pictures", "audio"],
   },
   {
     key: "english-idioms",

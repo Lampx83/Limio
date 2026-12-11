@@ -6,8 +6,8 @@
 <thư mục>/cand/                                   tranh chờ soát và tranh bị loại (đổi tên, không xoá)
 <thư mục>/state.json, status.txt
 <thư mục>/bao-cao.json                            trạng thái cho trang «Học liệu» (chay.sh đẩy lên Redis)
-Mỗi lúc máy chỉ làm một giáo trình: trước khi gửi việc mới hỏi toi_luot("english-global"); không tới lượt thì chỉ nhận
-nốt việc đã gửi rồi thoát.
+Mỗi lúc máy chỉ làm một giáo trình, và chỉ làm món thầy tích ở trang «Học liệu»: trước khi gửi việc mới hỏi
+toi_luot("english-global", "pictures" | "audio"); không được làm món nào thì chỉ nhận nốt việc đã gửi rồi thoát.
 Tranh xếp hàng Vidgen mỗi lần chỉ IMAGES_AT_ONCE cái vì hàng đợi dùng chung (ưu tiên thấp). Không đạt thì Qwen viết cảnh khác
 rồi vẽ lại; hỏng nhiều lần thì nghỉ vài giờ rồi làm tiếp, không bỏ. Người xem muốn loại một tranh đã đạt: đổi tên
 media/<id>.webp sang cand/<id>.loai.webp, máy sẽ viết cảnh khác rồi vẽ lại.
@@ -26,6 +26,7 @@ sys.path[:0] = [HERE, IDIOMS, os.path.join(IDIOMS, "auto")]
 import ve_tranh as v  # noqa: E402  (soát tranh, hỏi Qwen: dùng chung với English Idioms; kéo theo vidgen.py của Idioms)
 
 COURSE = "english-global"
+SUFFIXES = {"pictures": (".webp",), "audio": (".mp3", ".ex.mp3")}   # mã món (courseItems.ts) -> tệp của một thẻ
 
 IMAGES_AT_ONCE = 2
 AUDIO_AT_ONCE = 4
@@ -124,25 +125,33 @@ def status_line(cards, state, folder):
     return line
 
 
-def report(cards, state, folder, mine, at):
-    """Bảng trạng thái theo khuôn trang «Học liệu» (docs/van-hanh/tien-do-hoc-lieu.md)."""
-    def step(left, flying, doing, what):
+def left_of(cards, folder, item):
+    return [c for c in cards if not all(have(folder, c, x) for x in SUFFIXES[item])]
+
+
+def has_work(cards, folder, allowed):
+    return any(left_of(cards, folder, item) for item in allowed)
+
+
+def report(cards, state, folder, allowed, at):
+    """Bảng trạng thái theo khuôn trang «Học liệu» (docs/van-hanh/tien-do-hoc-lieu.md). allowed: món được làm lúc này."""
+    def step(item, flying, doing, what):
+        left = left_of(cards, folder, item)
         if not left:
             return {"state": "auto", "label": "Đã đủ", "items": [], "note": ""}
         note = f"còn {len(left)}/{len(cards)} thẻ"
-        if not mine:
-            return {"state": "paused", "label": "Tạm dừng", "items": [], "note": note + "; admin đang cho máy làm giáo trình khác"}
+        if item not in allowed:
+            return {"state": "paused", "label": "Tạm dừng", "items": [], "note": note + "; admin chưa cho máy làm món này"}
+        flying = [c for c in left if c in flying]
         items = [f"{what} «{c['term']}» · Lớp 6 Tập 1 · Unit {c['unit']}" for c in (flying or left)[:2]]
         return {"state": "run", "label": doing, "items": items, "note": note}
 
-    pictures = [c for c in cards if not have(folder, c)]
-    audio = [c for c in cards if not (have(folder, c, ".mp3") and have(folder, c, ".ex.mp3"))]
-    drawing = [c for c in pictures if (state.get(c["id"]) or {}).get("image_id")]
-    reading = [c for c in audio if any(k.startswith("audio") for k in state.get(c["id"]) or {})]
+    drawing = [c for c in cards if (state.get(c["id"]) or {}).get("image_id")]
+    reading = [c for c in cards if any(k.startswith("audio") for k in state.get(c["id"]) or {})]
     worker = {"name": "english6-the", "host": "224", "job": "Vẽ tranh, thu giọng cho thẻ từ vựng", "file": "make_media.py",
-              "state": "done" if not pictures and not audio else "busy" if mine else "idle",
-              "steps": {"pictures": step(pictures, drawing, "Đang vẽ", "tranh thẻ"),
-                        "audio": step(audio, reading, "Đang thu", "tiếng thẻ")}}
+              "state": "done" if not has_work(cards, folder, SUFFIXES) else "busy" if has_work(cards, folder, allowed) else "idle",
+              "steps": {"pictures": step("pictures", drawing, "Đang vẽ", "tranh thẻ"),
+                        "audio": step("audio", reading, "Đang thu", "tiếng thẻ")}}
     return {"id": "english-global-the", "title": "English Global · thẻ từ vựng", "updatedAt": at, "course": COURSE, "workers": [worker]}
 
 
@@ -243,21 +252,22 @@ def main(folder):
         state = {}
     until = time.time() + MINUTES * 60
     while True:
-        mine = toi_luot(COURSE)
-        for step in (audio_round, image_round):
+        allowed = {item for item in SUFFIXES if toi_luot(COURSE, item)}
+        for step, item in ((audio_round, "audio"), (image_round, "pictures")):
             try:
-                step(call, cards, state, folder, may_send=mine)
+                step(call, cards, state, folder, may_send=item in allowed)
             except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:  # mạng đứt, Vidgen hay Qwen bận: thử lại
                 print(time.strftime("%H:%M"), step.__name__, "lỗi, thử lại:", f"{type(e).__name__}: {e}"[:200], flush=True)
         line = status_line(cards, state, folder)
-        if not mine:
-            line += " · tạm nghỉ: admin đang cho máy làm giáo trình khác"
+        names = {"pictures": "tranh", "audio": "tiếng"}
+        off = [names[i] for i in SUFFIXES if i not in allowed]
+        if off:
+            line += f" · tạm nghỉ ({', '.join(off)}): admin chưa cho máy làm"
         with open(os.path.join(folder, "status.txt"), "w", encoding="utf-8") as f:
             f.write(time.strftime("%d/%m %H:%M UTC ") + line + "\n")
         with open(os.path.join(folder, "bao-cao.json"), "w", encoding="utf-8") as f:
-            json.dump(report(cards, state, folder, mine, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), f, ensure_ascii=False)
-        done = all(have(folder, c, x) for c in cards for x in (".webp", ".mp3", ".ex.mp3"))
-        if done or not mine or time.time() >= until:
+            json.dump(report(cards, state, folder, allowed, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), f, ensure_ascii=False)
+        if not has_work(cards, folder, allowed) or time.time() >= until:
             break
         time.sleep(20)
     print(time.strftime("%H:%M"), line, flush=True)
