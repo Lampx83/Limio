@@ -56,7 +56,7 @@ export async function getProduction(courseId: string) {
 export const listProductions = () =>
   prisma.courseProduction.findMany({
     orderBy: { createdAt: "desc" },
-    select: { courseId: true, confirmedAt: true, createdAt: true, course: { select: { title: true, slug: true } } },
+    select: { courseId: true, confirmedAt: true, createdAt: true, course: { select: { title: true, slug: true, status: true } } },
   });
 
 /** Lưu dàn bài đang sửa. Đã chốt thì không đổi nữa (sửa tiếp trong trang soạn khoá). */

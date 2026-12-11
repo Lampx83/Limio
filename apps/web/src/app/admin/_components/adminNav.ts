@@ -6,6 +6,8 @@
 export interface AdminSectionTab {
   label: string;
   href: string;
+  /** Trang khác cũng thuộc tab này (không có tab riêng, mở từ trong tab). */
+  also?: string[];
 }
 
 export interface AdminSection {
@@ -24,11 +26,10 @@ export const ADMIN_SECTIONS = {
   content: {
     label: "Khoá học",
     tabs: [
-      { label: "Khoá học", href: "/admin/courses" },
+      // Học liệu và tạo khoá mở từ ngay trang Khoá học (thầy Lâm 12/12/2026 gom làm một).
+      { label: "Khoá học", href: "/admin/courses", also: ["/admin/tien-do-hoc-lieu", "/admin/tao-khoa"] },
       { label: "Nhóm danh mục", href: "/admin/catalog-sections" },
       { label: "Skill", href: "/admin/skills" },
-      { label: "Học liệu", href: "/admin/tien-do-hoc-lieu" },
-      { label: "Tạo khoá mới", href: "/admin/tao-khoa" },
     ],
   },
   commerce: {
@@ -48,6 +49,12 @@ export function pathInTab(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
+/** Tab đang sáng của một khu, hoặc undefined nếu đường dẫn không thuộc khu đó. */
+export function activeTab(pathname: string, id: AdminSectionId): AdminSectionTab | undefined {
+  const tabs: AdminSectionTab[] = ADMIN_SECTIONS[id].tabs;
+  return tabs.find((t) => [t.href, ...(t.also ?? [])].some((href) => pathInTab(pathname, href)));
+}
+
 export function pathInSection(pathname: string, id: AdminSectionId): boolean {
-  return ADMIN_SECTIONS[id].tabs.some((t) => pathInTab(pathname, t.href));
+  return activeTab(pathname, id) !== undefined;
 }
