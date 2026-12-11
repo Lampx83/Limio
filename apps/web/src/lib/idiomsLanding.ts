@@ -45,8 +45,12 @@ export const IDIOMS_BOOK_TITLES = [
   "Wise Heads and Warm Hearts",
 ] as const;
 
-/** Book đã có tranh bìa riêng ở public/brand/idioms/covers/book-<n>.webp (thầy duyệt tranh rồi mới thêm số vào đây; 09/12/2026 thầy duyệt Book 3, 4, 5). */
-export const IDIOMS_COVER_ART: ReadonlySet<number> = new Set<number>([3, 4, 5]);
+/**
+ * Book đã có tranh bìa riêng ở public/brand/idioms/covers/book-<n>-v2.webp (thầy duyệt tranh rồi mới thêm số vào đây).
+ * Bản v2 (10/12/2026) vẽ theo đúng bìa Book 1: tán cây phủ trên, hai ông cháu to ở giữa, mỗi Book một loại cây.
+ * Vẽ lại lần nữa thì đổi đuôi tên tệp, vì ảnh cùng tên còn nằm trong bộ nhớ đệm của trình duyệt.
+ */
+export const IDIOMS_COVER_ART: ReadonlySet<number> = new Set<number>([2, 3, 4, 5]);
 
 export type IdiomsCollection = { n: number; first: number; last: number; books: Array<{ n: number; name: string }> };
 /** Chia các Book thành Collection 5 cuốn; Collection cuối có thể ít hơn (35 Book → 7 bộ 5 cuốn; Book 34–35 thêm 08/12/2026 cho Collection 7 đủ 5 cuốn). */
