@@ -57,9 +57,11 @@ export async function claimJob(worker: string, items: string[]) {
       job.target === WHOLE_COURSE
         ? null
         : await prisma.lesson.findUnique({ where: { id: job.target }, select: { id: true, title: true } });
+    const { note } = await prisma.productionJob.findUniqueOrThrow({ where: { id: job.id }, select: { note: true } });
     return {
       id: job.id,
       item: job.item,
+      note,
       course: { id: course.id, slug: course.slug, title: course.title, brief: course.production?.brief ?? "" },
       lesson,
     };
@@ -70,7 +72,7 @@ export async function claimJob(worker: string, items: string[]) {
 export async function finishJob(id: string, worker: string): Promise<boolean> {
   const { count } = await prisma.productionJob.updateMany({
     where: { id, worker, status: "running" },
-    data: { status: "done", error: null },
+    data: { status: "done", error: null, note: null },
   });
   return count > 0;
 }
@@ -87,4 +89,36 @@ export async function failJob(id: string, worker: string, error: string): Promis
 
 export async function retryNow(courseId: string, id: string): Promise<void> {
   await prisma.productionJob.updateMany({ where: { id, courseId, status: "queued" }, data: { notBefore: new Date() } });
+}
+
+/** Máy vừa khởi động: việc nó đang cầm là việc bỏ dở, trả lại hàng ngay thay vì đợi quá hạn. */
+export async function releaseJobs(worker: string): Promise<number> {
+  const { count } = await prisma.productionJob.updateMany({
+    where: { worker, status: "running" },
+    data: { status: "queued", worker: null },
+  });
+  return count;
+}
+
+/** Máy vẽ nhớ mã tranh đang chờ ở đây, để khởi động lại không gửi vẽ lần nữa. */
+export const pendingPictureKey = (jobId: string) => `production:picture:${jobId}`;
+
+/** Làm từ chữ của bài đọc, nên bài đọc đổi thì phải làm lại theo. */
+const FOLLOWS_READING = ["exercises", "audio"];
+
+/** Admin xem rồi góp ý: làm lại món này theo góp ý. Việc đang chạy thì để nó xong đã. */
+export async function redoJob(courseId: string, id: string, note: string): Promise<boolean> {
+  const job = await prisma.productionJob.findFirst({ where: { id, courseId, status: { in: ["queued", "done"] } } });
+  if (!job) return false;
+  const again = { status: "queued", worker: null, error: null, attempts: 0, notBefore: new Date() };
+  // `note` khác rỗng là dấu hiệu «đã có rồi vẫn làm lại»
+  await prisma.productionJob.update({ where: { id }, data: { ...again, note: note.trim().slice(0, 2000) || "Làm lại, khác bản trước" } });
+  await prisma.siteSetting.deleteMany({ where: { key: pendingPictureKey(id) } });
+  if (job.item === "web") {
+    await prisma.productionJob.updateMany({
+      where: { courseId, target: job.target, item: { in: FOLLOWS_READING }, status: { in: ["queued", "done"] } },
+      data: { ...again, note: "Bài đọc vừa đổi" },
+    });
+  }
+  return true;
 }

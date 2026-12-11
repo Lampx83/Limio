@@ -1,6 +1,6 @@
 import DateTime from "@/components/ui/DateTime";
 import { ITEMS } from "@/lib/courseItems";
-import { waitingOn, type QueueJob } from "@/lib/courseFactory/queue";
+import { MACHINE_ITEMS, waitingOn, type QueueJob } from "@/lib/courseFactory/queue";
 import { retryJobAction } from "../actions";
 
 type Job = QueueJob & { attempts: number; error: string | null };
@@ -31,7 +31,15 @@ export function JobList({ courseId, jobs, lessonNames, now }: { courseId: string
               )}
             </span>
             <span className="flex items-center gap-2 text-sm">
-              {job.status === "done" ? "Xong" : job.status === "running" ? "Đang làm" : waiting.length ? `Chờ: ${waiting.map(label).join(", ")}` : "Chờ máy"}
+              {job.status === "done"
+                ? "Xong"
+                : job.status === "running"
+                  ? "Đang làm"
+                  : !MACHINE_ITEMS.includes(job.item)
+                    ? "Chưa có máy làm món này"
+                    : waiting.length
+                      ? `Chờ: ${waiting.map(label).join(", ")}`
+                      : "Chờ máy"}
               {later && (
                 <form action={retryJobAction.bind(null, courseId, job.id)}>
                   <button type="submit" className="btn btn-secondary btn-sm">Chạy lại ngay</button>

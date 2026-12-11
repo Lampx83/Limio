@@ -41,6 +41,7 @@ export async function getProduction(courseId: string) {
         select: {
           slug: true,
           title: true,
+          status: true,
           modules: {
             orderBy: { orderIndex: "asc" },
             select: { title: true, lessons: { orderBy: { orderIndex: "asc" }, select: { id: true, title: true } } },

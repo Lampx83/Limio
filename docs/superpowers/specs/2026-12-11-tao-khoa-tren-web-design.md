@@ -27,3 +27,25 @@ Không làm: chuyển các máy English Idioms sang hàng việc mới; cho gi�
 4. Ở bước 3, tích món nào được lưu món đó. Bấm «Làm thử Bài 1» thì xếp một việc cho mỗi món đã tích; bấm lại không tạo trùng.
 5. Máy có khoá chỉ nhận được việc đúng giáo trình đang chọn, món đang tích, đã đủ món trước. Không có khoá thì 401. Báo lỗi thì việc được xếp lại và trang hiện lý do.
 6. Người không phải quản trị không vào được trang và không gọi được API.
+
+## Đợt 2: máy soạn và bước 4–6
+
+Thầy chốt 11/12/2026 («Được, làm vậy»): bản đầu làm **bài đọc, bài tập, tranh, giọng đọc**; video, bài hát, sách lật thêm sau.
+
+Máy chạy ngay trong dịch vụ `worker` của Limio (mỗi lần deploy tự cập nhật), nhận việc từ hàng việc ở trên:
+
+| Món | Máy làm gì | Dùng |
+|---|---|---|
+| Bài đọc (`web`) | Khối văn bản trong bài: mở đầu, vài mục, tóm tắt | AI tự chạy của Limio |
+| Bài tập (`exercises`) | Quiz 5 câu gắn vào bài | trình sinh câu hỏi có sẵn |
+| Tranh (`pictures`) | Một tranh mực màu nước đầu bài đọc | Vidgen |
+| Giọng đọc (`audio`) | Lời giảng của bài, đọc theo từng mục | NEU TTS |
+
+### Tiêu chí nghiệm thu
+
+7. **Cho** giáo trình đang chọn có việc trong hàng, **khi** máy rảnh, **thì** nó nhận từng việc đúng thứ tự (bài đọc trước), gắn kết quả vào đúng bài; lỗi thì việc quay lại hàng kèm câu lỗi đọc được.
+8. **Cho** máy bị khởi động lại giữa chừng, **khi** chạy lại, **thì** việc dở được nhận lại ngay và bài không có nội dung trùng.
+9. **Cho** bài mẫu đã xong, **khi** admin mở bước 4, **thì** xem được bài đọc, tranh, câu hỏi, nghe được giọng; gõ góp ý cho một món thì món đó làm lại theo góp ý và thay bản cũ (quiz cũ ẩn đi, không xoá).
+10. **Cho** máy đang làm giáo trình khác, **khi** admin bấm «Cho máy làm khoá này», **thì** giáo trình đang chọn đổi sang khoá này, và trang nói rõ khoá kia tạm dừng.
+11. **Khi** admin bấm «Duyệt, làm cả khoá», **thì** mọi bài được xếp việc, bài mẫu không làm lại; trang hiện đã xong mấy trên tổng số và việc nào lỗi.
+12. **Khi** admin bấm «Đăng khoá», **thì** khoá được đăng; còn việc dang dở thì trang hỏi lại trước.

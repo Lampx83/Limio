@@ -7,6 +7,9 @@ export type QueueJob = { id: string; item: string; target: string; status: strin
 /** `target` của việc làm cho cả khoá, không thuộc bài nào. */
 export const WHOLE_COURSE = "course";
 
+/** Món đã có máy làm (producer.ts). Món khác tích được nhưng việc nằm chờ tới khi có máy. */
+export const MACHINE_ITEMS = ["web", "exercises", "pictures", "audio"];
+
 /** Các món làm riêng cho từng bài; món còn lại làm một lần cho cả khoá. */
 const PER_LESSON = new Set(["web", "exercises", "exam", "flashcards", "ipa", "origin", "audio", "pictures", "film", "song", "shorts"]);
 

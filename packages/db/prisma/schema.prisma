@@ -7122,6 +7122,8 @@ model ProductionJob {
   attempts  Int       @default(0)
   /// lỗi của lần làm gần nhất
   error     String?   @db.Text
+  /// góp ý của admin khi bắt làm lại món này
+  note      String?   @db.Text
   /// chưa tới giờ này thì chưa giao lại
   notBefore DateTime  @default(now())
   worker    String?

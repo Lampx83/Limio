@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { isAdmin } from "@feedbackme/core-lms";
+import { prisma } from "@feedbackme/db";
+import { isAdmin, publishCourse } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
-import { enqueue, retryNow } from "@/lib/courseFactory/jobs";
+import { setActiveCourse } from "@/lib/activeCourse";
+import { enqueue, redoJob, retryNow } from "@/lib/courseFactory/jobs";
 import { confirmOutline, saveOutline } from "@/lib/courseFactory/production";
 import type { CourseOutline } from "@/lib/courseFactory/outline";
 
@@ -32,5 +34,30 @@ export async function enqueueSampleAction(courseId: string): Promise<void> {
 export async function retryJobAction(courseId: string, jobId: string): Promise<void> {
   await adminId();
   await retryNow(courseId, jobId);
+  revalidatePath(`/admin/tao-khoa/${courseId}`);
+}
+
+/** Máy mỗi lúc chỉ làm một giáo trình: chuyển máy sang khoá này. */
+export async function switchMachinesAction(courseId: string): Promise<void> {
+  await adminId();
+  const { slug } = await prisma.course.findUniqueOrThrow({ where: { id: courseId }, select: { slug: true } });
+  await setActiveCourse(slug, [slug]);
+  revalidatePath(`/admin/tao-khoa/${courseId}`);
+}
+
+export async function enqueueAllAction(courseId: string): Promise<void> {
+  await adminId();
+  await enqueue(courseId, "all");
+  revalidatePath(`/admin/tao-khoa/${courseId}`);
+}
+
+export async function redoJobAction(courseId: string, jobId: string, form: FormData): Promise<void> {
+  await adminId();
+  await redoJob(courseId, jobId, String(form.get("note") ?? ""));
+  revalidatePath(`/admin/tao-khoa/${courseId}`);
+}
+
+export async function publishAction(courseId: string): Promise<void> {
+  await publishCourse(await adminId(), courseId);
   revalidatePath(`/admin/tao-khoa/${courseId}`);
 }
