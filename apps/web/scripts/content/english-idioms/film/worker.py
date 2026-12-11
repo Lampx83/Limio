@@ -13,7 +13,7 @@ Chạy ngay trên 232 (không phụ thuộc máy phát triển): GENAI_LOCAL=1 F
 import base64, hashlib, json, os, signal, subprocess, sys, time, urllib.error, urllib.parse
 
 sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
-from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+from toi_luot import mon_duoc_lam   # admin chọn giáo trình và món cho máy làm ở trang Học liệu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
@@ -557,6 +557,11 @@ def arrange(pending):
     if len(mine) + len(rest) > 1: call("POST", "/jobs/reorder", {"order": mine + rest})
 
 
+def item_of(key):
+    """Ô trong bảng «Chọn việc cho máy» mà việc này thuộc về."""
+    return "portraits" if key.startswith("nv_") else "live" if key.startswith("fam-") else "film"
+
+
 def serve_keys(keys, shots):
     """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) dành cho lúc không có việc sinh."""
     global PUMP
@@ -569,8 +574,11 @@ def serve_keys(keys, shots):
         except Exception as e:
             failed[key] = time.time(); print("không soát được", key, f"{type(e).__name__}: {e}"[:300], flush=True)
         return True
+    everything = keys
     while True:
-        if not toi_luot():                                          # giáo trình khác đang được làm: trả GPU, đợi
+        allowed = mon_duoc_lam()
+        keys = [k for k in everything if allowed is None or item_of(k) in allowed]
+        if not keys:                                                # giáo trình khác, hoặc chưa tích món nào: trả GPU, đợi
             rotate(False); time.sleep(60); continue
         soat.retry_errors(st, time.time())
         if soat.retry_reviews(verdicts, seeds, {k for k in st if st[k].get("file")}, time.time()): save(SEEDS, seeds); save(SOAT, verdicts)

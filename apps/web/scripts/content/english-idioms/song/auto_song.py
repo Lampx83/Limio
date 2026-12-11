@@ -208,7 +208,7 @@ def main():
         return install()
     while True:
         try:
-            once(toi_luot)
+            once(lambda: toi_luot("english-idioms", "song"))
         except Exception as e:
             print(time.strftime("%H:%M"), "lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         time.sleep(EVERY)

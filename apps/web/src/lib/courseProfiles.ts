@@ -9,6 +9,8 @@
  * Xem docs/van-hanh/tien-do-hoc-lieu.md.
  */
 
+import type { Cell } from "./courseItems";
+
 export type PartKey = "chu" | "tranh" | "phim" | "kem";
 export type ComponentKey = "chu" | "tu" | "am" | "baitap" | "tranh" | "phim";
 
@@ -93,7 +95,16 @@ export type Profile = {
   /** máy báo về mà không nói đang làm bước nào: tên máy → các bước nó phụ trách */
   machines?: Record<string, string[]>;
   steps?: Record<string, StepOverride>;
+  /** ô khai thẳng trong bảng chọn việc, khi không đo được hoặc không áp dụng (xem courseItems.ts) */
+  items?: Record<string, Cell>;
+  /** các món đã có máy tự làm */
+  auto?: string[];
+  /** các món được tích sẵn khi admin chưa chọn gì; không đặt là chưa tích món nào */
+  plan?: string[];
 };
+
+/** Các món English Idioms đang có máy chạy theo lời thầy Lâm dặn trước khi có bảng tích. */
+const IDIOM_MACHINES = ["audio", "pictures", "portraits", "film", "live", "song", "shorts", "cards", "flipbook"];
 
 const MODULE_BOOKS: BookRule = { in: "module", match: "^Book ([0-9]+)\\b", number: "$1", label: "Book $1" };
 
@@ -107,6 +118,11 @@ export const DEFAULT_PROFILES: Profile[] = [
     unit: "từ",
     landing: "/hsk",
     steps: { idioms: { label: "Từ vựng theo đề cương" }, script: { label: "Kịch bản bài khoá" } },
+    items: {
+      portraits: { have: "yes" },
+      writing: { have: "yes" },
+      flipbook: { have: "part", note: "1 quyển mẫu (HSK 1)" },
+    },
   },
   {
     key: "english-global",
@@ -115,6 +131,7 @@ export const DEFAULT_PROFILES: Profile[] = [
     book: { in: "slug", match: "^tieng-anh-([0-9]+)-tap-([0-9]+)$", number: "$1$2", label: "Lớp $1 · Tập $2" },
     unit: "từ",
     steps: { idioms: { label: "Từ vựng theo sách" } },
+    items: { portraits: { have: "no" } },
   },
   {
     key: "english-idioms",
@@ -133,6 +150,15 @@ export const DEFAULT_PROFILES: Profile[] = [
       "idiom-video-en": ["publish"],
     },
     steps: { idioms: { label: "Chọn thành ngữ" }, pictures: { label: "Tranh mực" }, exercises: { counted: false } },
+    items: {
+      ipa: { have: "yes" },
+      speaking: { have: "part", note: "Book 1, 5 Lesson" },
+      dub: { have: "part", note: "1 phim" },
+      ar: { have: "part", note: "Book 1" },
+      models3d: { have: "part", note: "vài mô hình thử" },
+    },
+    auto: IDIOM_MACHINES,
+    plan: IDIOM_MACHINES,
   },
   {
     key: "vietnamese-idioms",
@@ -142,6 +168,10 @@ export const DEFAULT_PROFILES: Profile[] = [
     plannedBooks: 12,
     unit: "thành ngữ",
     landing: "/vietnamese-idioms",
+    items: {
+      ipa: { have: "na" },
+      flipbook: { have: "part", note: "Book 1 dựng xong, chưa lên web" },
+    },
     steps: {
       idioms: { label: "Chọn thành ngữ" },
       script: { measure: { reported: "kịch bản phim" } },

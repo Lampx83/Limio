@@ -1,14 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { findUnique, upsert } = vi.hoisted(() => ({ findUnique: vi.fn(), upsert: vi.fn() }));
-vi.mock("@feedbackme/db", () => ({ prisma: { siteSetting: { findUnique, upsert } } }));
+const { findUnique, findMany, upsert } = vi.hoisted(() => ({ findUnique: vi.fn(), findMany: vi.fn(), upsert: vi.fn() }));
+vi.mock("@feedbackme/db", () => ({ prisma: { siteSetting: { findUnique, findMany, upsert } } }));
 
-import { getActiveCourse, setActiveCourse } from "./activeCourse";
+import { getActiveCourse, getTicked, setActiveCourse, setTicked } from "./activeCourse";
 import { GET } from "@/app/api/ops/dang-lam/route";
 
 describe("giáo trình máy đang làm", () => {
   beforeEach(() => {
     findUnique.mockReset();
+    findMany.mockReset().mockResolvedValue([]);
     upsert.mockReset();
   });
 
@@ -17,16 +18,30 @@ describe("giáo trình máy đang làm", () => {
     expect(await getActiveCourse()).toBe("english-idioms");
   });
 
-  it("máy hỏi thì nhận đúng giáo trình admin đã chọn", async () => {
+  it("máy hỏi thì nhận giáo trình admin chọn và các món đã tích", async () => {
     findUnique.mockResolvedValue({ value: "hsk" });
+    findMany.mockResolvedValue([{ key: "content-workers:tick:hsk:pictures", value: "1" }]);
     const res = await GET();
-    expect(await res.json()).toEqual({ course: "hsk" });
+    expect(await res.json()).toEqual({ course: "hsk", items: ["pictures"] });
     expect(res.headers.get("Cache-Control")).toBe("no-store");
   });
 
-  it("lưu giáo trình có trong danh sách", async () => {
+  it("giáo trình chưa ai tích thì không có món nào, trừ danh sách tích sẵn của English Idioms", async () => {
+    expect(await getTicked("hsk")).toEqual([]);
+    expect(await getTicked("english-idioms")).toContain("film");
+    expect(await getTicked("english-idioms")).not.toContain("ar");
+  });
+
+  it("bỏ tích thắng danh sách tích sẵn", async () => {
+    findMany.mockResolvedValue([{ key: "content-workers:tick:english-idioms:film", value: "0" }]);
+    expect(await getTicked("english-idioms")).not.toContain("film");
+  });
+
+  it("lưu giáo trình và ô tích", async () => {
     await setActiveCourse("hsk", ["hsk", "english-idioms"]);
-    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ update: { value: "hsk" } }));
+    await setTicked("hsk", "song", true);
+    expect(upsert).toHaveBeenNthCalledWith(1, expect.objectContaining({ update: { value: "hsk" } }));
+    expect(upsert).toHaveBeenNthCalledWith(2, expect.objectContaining({ where: { key: "content-workers:tick:hsk:song" }, update: { value: "1" } }));
   });
 
   it("không lưu mã lạ", async () => {
