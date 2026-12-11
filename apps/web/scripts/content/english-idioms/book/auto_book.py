@@ -358,7 +358,7 @@ def main(argv):
         return 0 if state and (state.get("ship") or {}).get("done") else 1
     while True:
         try:
-            if toi_luot():
+            if toi_luot("english-idioms", "flipbook"):
                 last = once(read(os.path.join(STATE_DIR, "latest.json")) or last)
         except Exception as e:  # noqa: BLE001 — lượt lỗi thì thử lại lượt sau, không dừng dịch vụ
             print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)

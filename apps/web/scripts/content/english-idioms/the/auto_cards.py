@@ -239,7 +239,7 @@ def main():
     from vidgen import call
     while True:
         try:
-            if toi_luot():
+            if toi_luot("english-idioms", "cards"):
                 once(call)
         except Exception as e:                              # lỗi thì lượt sau làm lại
             print(time.strftime("%H:%M"), "chưa dựng được:", f"{type(e).__name__}: {e}"[:300], flush=True)

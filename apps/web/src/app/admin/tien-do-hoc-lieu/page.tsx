@@ -1,13 +1,14 @@
 import { redirect } from "next/navigation";
 import { isAdmin } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
-import { getActiveCourse } from "@/lib/activeCourse";
+import { getActiveCourse, getTicked } from "@/lib/activeCourse";
 import { buildBooks, statsFor } from "@/lib/contentProgress";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
 import { ActiveCourse } from "./ActiveCourse";
 import { courseOfProject, loadFlows, loadLessonRows, loadProfiles, loadWords, summarizeCourses, type CourseSummary } from "./loadMaterials";
 import { BooksTable, CoursePicker, ItemBrowser, LessonMatrix, OverallBox, ViewTabs, type View } from "./Materials";
 import { Detail, Dot, loadProjects, Overview, WorkerBoard, withIdiomContent } from "./Pipeline";
+import { PlanTable } from "./PlanTable";
 import { ProcessFlow } from "./ProcessFlow";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,23 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), active];
   const course = wanted.map((k) => courses.find((c) => c.key === k)).find(Boolean) ?? courses[0]!;
   const view: View = searchParams.xem === "bai" ? "bai" : "tong";
+
+  if (searchParams.xem === "chon") {
+    const ticked = new Map(await Promise.all(courses.map(async (c) => [c.key, await getTicked(c.key)] as const)));
+    return (
+      <main className="space-y-6">
+        <AdminSectionTabs section="content" />
+        <div>
+          <h1 className="text-h1">Học liệu</h1>
+          <a href="?" className="link text-sm">
+            Xem tiến độ từng giáo trình
+          </a>
+        </div>
+        <ActiveCourse courses={courses} active={active} />
+        <PlanTable courses={courses} active={active} ticked={ticked} />
+      </main>
+    );
+  }
 
   return (
     <main className="space-y-6">

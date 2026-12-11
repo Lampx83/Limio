@@ -35,7 +35,7 @@ export type LessonRow = {
   lessonId: string;
   lessonTitle: string;
   lessonOrder: number;
-  has: Record<ComponentKey, boolean>;
+  has: Record<ComponentKey, boolean> & Partial<Record<"dethi" | "phienam" | "nguongoc", boolean>>;
 };
 
 export type CourseBook = { n: number; label: string; lessons: LessonRow[] };

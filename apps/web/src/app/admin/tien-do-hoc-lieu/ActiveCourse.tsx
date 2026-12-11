@@ -23,6 +23,9 @@ export function ActiveCourse({ courses, active }: { courses: CourseSummary[]; ac
         <button type="submit" className="btn btn-primary btn-sm">
           Lưu
         </button>
+        <a href="?xem=chon" className="link ml-auto font-semibold">
+          Chọn việc cho máy (bảng tích)
+        </a>
       </div>
       <p className="mt-1 text-caption">
         Mỗi lúc chỉ làm một giáo trình, máy của giáo trình khác tạm nghỉ. Khi đổi, việc đang dở được làm nốt, phần đã làm giữ nguyên.
