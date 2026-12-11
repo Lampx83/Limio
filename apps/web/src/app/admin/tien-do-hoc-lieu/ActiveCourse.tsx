@@ -12,7 +12,8 @@ export function ActiveCourse({ courses, active }: { courses: CourseSummary[]; ac
         <label htmlFor="may-lam" className="font-semibold">
           Máy đang làm giáo trình
         </label>
-        <select key={active} id="may-lam" name="khoa" defaultValue={active} className="select w-auto">
+        <select key={active} id="may-lam" name="khoa" defaultValue={current ? active : ""} required className="select w-auto">
+          {!current && <option value="">Một khoá đang tạo trên web</option>}
           {courses.map((c) => (
             <option key={c.key} value={c.key}>
               {c.title}

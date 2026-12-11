@@ -6,6 +6,7 @@ import { ChevronDown, Search, TriangleAlert } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
 import { formatPrice, isFree } from "@/lib/formatPrice";
 import { toast } from "@/lib/toast";
+import { materialsHref, type MaterialProfile } from "@/lib/materialsLink";
 import { EmptyState } from "@/components/ui";
 import StatusBadge, { type StatusTone } from "@/components/ui/StatusBadge";
 
@@ -130,9 +131,15 @@ const XL_COLS = "xl:grid-cols-[minmax(0,2.3fr)_minmax(0,1fr)_minmax(0,1.5fr)_min
 
 export default function CoursesBrowser({
   lecturers,
+  profiles,
+  producing,
 }: {
   /** Danh mục giảng viên ảo, truyền từ server page để không kéo core-lms vào bundle trình duyệt. */
   lecturers: { code: string; name: string; gender: "female" | "male" }[];
+  /** Giáo trình có trang học liệu: khoá nào tên khớp thì dòng đó có nút «Học liệu». */
+  profiles: MaterialProfile[];
+  /** Id các khoá tạo trên web. */
+  producing: string[];
 }) {
   const [data, setData] = useState<CoursesResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -397,6 +404,7 @@ export default function CoursesBrowser({
                 const learnerEligible = c.status === "published" && c.enrollMode === "open" && isFree(c.priceCents);
                 const lecturerCustom = c.virtualLecturerMode !== null || c.virtualLecturerCode !== null;
                 const lecturerOpen = openLecturer === c.id;
+                const materials = materialsHref(c, profiles, producing);
                 return (
                   <li key={c.id} className="px-4 py-4 hover:bg-base-50">
                     <div className={`grid gap-3 md:grid-cols-3 xl:items-start xl:gap-y-0 ${XL_COLS}`}>
@@ -410,6 +418,11 @@ export default function CoursesBrowser({
                         </div>
                         <p className="truncate text-xs text-faint">{c.slug}</p>
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                          {materials && (
+                            <Link href={materials} prefetch={false} className="btn-secondary btn-sm">
+                              Học liệu
+                            </Link>
+                          )}
                           <Link href={`/admin/courses/${c.id}/access-plans`} prefetch={false} className="btn-secondary btn-sm">
                             Gói bán
                           </Link>

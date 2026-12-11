@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ADMIN_SECTIONS, pathInTab, type AdminSectionId } from "./adminNav";
+import { ADMIN_SECTIONS, activeTab, type AdminSectionId } from "./adminNav";
 
 /** Thanh tab ở đầu các trang cùng một khu của menu admin. Mỗi tab là một trang riêng nên dữ liệu chỉ tải khi mở. */
 export default function AdminSectionTabs({ section }: { section: AdminSectionId }) {
   const pathname = usePathname();
   const { label, tabs } = ADMIN_SECTIONS[section];
+  const current = activeTab(pathname, section)?.href;
   return (
     <nav
       aria-label={label}
       className="-mx-4 mb-5 flex gap-1 overflow-x-auto border-b border-token px-4 sm:mx-0 sm:px-0"
     >
       {tabs.map((t) => {
-        const active = pathInTab(pathname, t.href);
+        const active = t.href === current;
         return (
           <Link
             key={t.href}
