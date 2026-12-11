@@ -1,0 +1,242 @@
+"""Máy đang làm đúng món gì, ở Bộ, Book, Lesson nào (thầy 11/12/2026: «Nói là đang làm hay đang vẽ thì phải nói rõ là đang
+làm bài hay đang vẽ cái gì chương mấy sách mấy tập mấy»).
+
+Hàm thuần: nhận dữ liệu đã đọc sẵn, trả {mã bước: {state, label, short, items, note}} cho trang quy trình
+(xem/xem.html). 232 gọi qua workers232.py; 224 gọi qua video/tien_do_224.py cho tranh mực.
+  state: run = đang làm; wait = chờ; paused = tạm dừng; error = lỗi; auto = không có việc, máy tự chạy khi có.
+  short: vài chữ cho ô trên sơ đồ. items: từng món, ghi đủ vị trí. note: vì sao chờ hoặc lỗi.
+"""
+import re
+
+NAMES = {
+    "arthur": "ông Arthur", "june": "bà June", "rosie": "Rosie", "claire": "Claire", "ben": "Ben", "leo": "Leo", "maya": "Maya",
+    "harper": "cô Harper", "pike": "ông Pike", "biscuit": "chó Biscuit", "oscar": "Oscar", "ivy": "Ivy", "marmalade": "mèo Marmalade",
+    "alfie": "Alfie", "tilly": "Tilly", "jasper": "Jasper", "dalton": "thầy Dalton", "dani": "huấn luyện viên Dani",
+    "amara": "bác sĩ Amara", "grace": "cảnh sát Grace", "joe": "bác Joe", "pennington": "bà Pennington", "pepper": "vẹt Pepper",
+    "clover": "ngựa Clover", "nina": "Nina", "marcus": "Marcus", "penny": "Penny", "hobbs": "ông Hobbs",
+}
+SCENES = {"den": 1, "F": 2, "T": 3, "P": 4}          # ảnh đầu cảnh nào (lessons.FRAMES)
+SHOW = 4                                            # tối đa bấy nhiêu món một bước, còn lại ghi «và N món nữa»
+
+
+def book_of(lesson):
+    return (lesson - 1) // 5 + 1
+
+
+def place(book=None, lesson=None):
+    """«Bộ 3 · Book 14» hoặc «Bộ 1 · Book 1 · Lesson 4». Món gắn với cả Book thì không ghi Lesson."""
+    if lesson:
+        book = book_of(lesson)
+    out = f"Bộ {(book - 1) // 5 + 1} · Book {book}"
+    return f"{out} · Lesson {lesson}" if lesson else out
+
+
+def item(key, idiom_of):
+    """Một mã việc → {step, text (đủ vị trí), short}; không nhận ra thì None. idiom_of(mã phim) → thành ngữ hoặc None."""
+    m = re.fullmatch(r"(?:nv_([a-z]+?)(?:_b(\d+))?)|(?:fam-([a-z]+?)(?:_b(\d+))?-v\d+)", key)
+    if m:
+        who, book, step, what = (m[1], m[2], "portraits", "chân dung") if m[1] else (m[3], m[4], "live", "chân dung cử động")
+        name, book = NAMES.get(who, who.capitalize()), int(book or 1)
+        return {"step": step, "text": f"{what} {name} · {place(book=book)}", "short": f"{name} · Book {book}"}
+    m = re.fullmatch(r"(bai(\d{3})[a-z])-(den|F|T|P|c[1-4])", key)
+    if not m:
+        return None
+    film, lesson, part = m[1], int(m[2]) - 600, m[3]
+    if lesson < 1:
+        return None
+    clip = part.startswith("c")
+    scene = int(part[1]) if clip else SCENES[part]
+    idiom = idiom_of(film)
+    named = f" «{idiom}»" if idiom else ""
+    return {"step": "clips" if clip else "frames", "text": f"{'clip' if clip else 'ảnh'} cảnh {scene}{named} · {place(lesson=lesson)}",
+            "short": f"cảnh {scene} · Book {book_of(lesson)}"}
+
+
+def wait_text(seconds):
+    if not seconds or seconds <= 0:
+        return ""
+    if seconds < 90 * 60:
+        return f"khoảng {max(5, round(seconds / 300) * 5)} phút"
+    return f"khoảng {round(seconds / 3600)} giờ"
+
+
+def step_info(state, label, items=(), note="", short=""):
+    items = list(items)
+    more = len(items) - SHOW
+    shown = items[:SHOW] + ([f"và {more} món nữa"] if more > 0 else [])
+    return {"state": state, "label": label, "short": short, "items": shown, "note": note}
+
+
+def images(flying, rows, label_run="Đang vẽ"):
+    """Ảnh đã gửi sang máy vẽ (Vidgen) mà chưa về. flying: [(món, mã ảnh)], món như item() trả; rows: {mã ảnh: dòng GET /images}.
+    Trả {bước: thông tin}. Có ảnh đang được vẽ thì ghi ảnh đó; chưa thì ghi đang xếp hàng, còn bao nhiêu ảnh phía trước."""
+    by_step = {}
+    for it, image_id in flying:
+        by_step.setdefault(it["step"], []).append((it, rows.get(image_id) or {}))
+    out = {}
+    for step, pairs in by_step.items():
+        running = [it for it, r in pairs if r.get("state") == "running"]
+        queued = sorted(((it, r) for it, r in pairs if r.get("state") == "queued"), key=lambda p: p[1].get("position") or 10 ** 6)
+        if running:
+            note = f"{len(queued)} ảnh nữa đã gửi, đang xếp hàng" if queued else ""
+            out[step] = step_info("run", label_run, [it["text"] for it in running], note, running[0]["short"])
+        elif queued:
+            first = queued[0][1]
+            ahead = (first.get("position") or 1) - 1
+            eta = wait_text(first.get("eta_seconds"))
+            note = "đã gửi sang máy vẽ (Vidgen)" + (f", còn {ahead} ảnh xếp trước" if ahead > 0 else ", sắp tới lượt") + (f", {eta} nữa tới lượt" if eta and ahead > 0 else "")
+            out[step] = step_info("wait", "Đang xếp hàng", [it["text"] for it, _ in queued], note, queued[0][0]["short"])
+        else:
+            out[step] = step_info("wait", "Đang nhận ảnh", [it["text"] for it, _ in pairs], "máy vẽ đã trả lời, đang chờ lấy ảnh về", pairs[0][0]["short"])
+    return out
+
+
+PAUSED = "hàng video đang tạm dừng ở Vidgen để làm ảnh trước"
+
+
+def videos(running_keys, paused_kinds, worker_log, idiom_of, review):
+    """Bước clip và chân dung cử động. running_keys: mã việc video đang chạy; paused_kinds: loại việc đang bị tạm dừng;
+    worker_log: đuôi nhật ký thợ Book 1; review: {mã ảnh: lỗi} những ảnh máy soát bỏ, chờ người xem."""
+    out = {}
+    for key in running_keys:
+        it = item(key, idiom_of)
+        if it and it["step"] in ("clips", "live"):
+            out[it["step"]] = step_info("run", "Đang quay", [it["text"]], "", it["short"])
+    if "clips" not in out:
+        lines = [x for x in worker_log.splitlines() if x.strip()]
+        m = re.fullmatch(r"chờ khung (\S+) cho (\S+)", lines[-1].strip()) if lines else None
+        frame, clip = (item(m[1], idiom_of), item(m[2], idiom_of)) if m else (None, None)
+        paused = "idiom-film" in paused_kinds
+        if frame and clip:
+            why = f"chờ {frame['text'].split(' · ')[0]}"
+            if m[1] in review:
+                why += f": ảnh bị máy soát loại ({review[m[1]]}), chờ người xem"
+            note = why + (f". Các clip khác: {PAUSED}" if paused else "")
+            out["clips"] = step_info("wait", "Đang chờ ảnh", [clip["text"]], note, clip["short"])
+        elif paused:
+            out["clips"] = step_info("paused", "Tạm dừng", note=PAUSED)
+    if "live" not in out and "idiom-film-b" in paused_kinds:
+        out["live"] = step_info("paused", "Tạm dừng", note=PAUSED)
+    return out
+
+
+def clock(hm):
+    """Giờ ghi trong nhật ký trên server (UTC) → giờ Việt Nam."""
+    h, m = hm.split(":")
+    return f"{(int(h) + 7) % 24:02d}:{m}"
+
+
+def shorts(log, fresh, idiom_of):
+    """Video dọc, đọc nhật ký auto_shorts.py. fresh: nhật ký vừa được ghi."""
+    def named(code):
+        film = "bai" + code
+        idiom = idiom_of(film)
+        lesson = int(code[:3]) - 600
+        return f"video dọc{f' «{idiom}»' if idiom else ''} · {place(lesson=lesson)}", f"Book {book_of(lesson)} · Lesson {lesson}"
+    last = sent = skipped = None
+    for line in log.splitlines():
+        m = re.match(r"(\d\d:\d\d) (dựng|đã gửi) (\d{3}[a-z])\b", line)
+        if m:
+            last = (m[2], m[3])
+            if m[2] == "đã gửi":
+                sent = (m[1], m[3])
+            continue
+        m = re.match(r"(bỏ qua|lỗi) (\d{3}[a-z])\b(.*)", line)
+        if m:
+            last = (m[1], m[2])
+            skipped = (m[2], m[3].strip(" :"))
+    if last and last[0] == "dựng" and fresh:
+        text, short = named(last[1])
+        return step_info("run", "Đang dựng", [text], "", short)
+    notes = []
+    if sent:
+        notes.append(f"video gửi gần nhất: {named(sent[1])[0]}, lúc {clock(sent[0])}")
+    if skipped and last and last[0] in ("bỏ qua", "lỗi"):
+        reason = "không nghe ra đúng câu thoại trong clip" if "không nghe ra" in skipped[1] else "lỗi khi dựng"
+        notes.append(f"đang vướng: {named(skipped[0])[0]} ({reason})")
+    return step_info("auto", "Không dựng gì", note="; ".join(notes))
+
+
+def flipbook(log, fresh):
+    """Sách lật Book 1, đọc nhật ký auto_book.py: lượt nào cũng in «chạy: …», lỗi thì «lượt này lỗi: …»."""
+    lines = [x for x in log.splitlines() if x.strip()]
+    errors = [i for i, x in enumerate(lines) if x.startswith("lượt này lỗi:")]
+    why = ""
+    if errors:
+        before = "\n".join(lines[max(0, errors[-1] - 3):errors[-1]])
+        m = re.search(r"tràn chữ: \[\('\w+', (\d+),", before)
+        why = f"chữ tràn khỏi trang {m[1]}" if m else "một bước dựng bị lỗi"
+    text = f"sách lật cả cuốn · {place(book=1)}"
+    failed = bool(errors) and errors[-1] == len(lines) - 1
+    if failed:
+        return step_info("error", "Dựng bị lỗi", [text], f"lượt vừa rồi hỏng vì {why}; máy tự thử lại", "Book 1")
+    if fresh and lines and not lines[-1].startswith(("đã gửi", "dựng xong", "XONG")):
+        return step_info("run", "Đang dựng", [text], f"lượt trước hỏng vì {why}" if why else "", "Book 1")
+    return step_info("auto", "Đang đợi có phim mới", note="có thêm phim ráp xong thì tự dựng lại sách Book 1")
+
+
+def assemble(log, fresh):
+    lines = [x for x in log.splitlines() if x.strip()]
+    done = [int(m[1]) - 600 for x in lines for m in [re.match(r"ráp xong bài (\d{3})", x)] if m]
+    if fresh and lines and lines[-1].startswith("chạy:"):
+        m = re.search(r"(?:bai|/l)(6\d\d)", lines[-1])
+        lesson = int(m[1]) - 600 if m else None
+        text = f"ráp phim · {place(lesson=lesson) if lesson else place(book=1)}"
+        return step_info("run", "Đang ráp", [text], "", f"Book 1 · Lesson {lesson}" if lesson else "Book 1")
+    note = f"ráp xong gần nhất: {place(lesson=done[-1])}" if done else ""
+    return step_info("auto", "Đang đợi đủ clip", note=note)
+
+
+def song_name(song_id):
+    m = re.fullmatch(r"book(\d+)(?:-l(\d+))?", song_id)
+    if not m:
+        return f"bài hát {song_id}", song_id
+    if m[2]:
+        lesson = (int(m[1]) - 1) * 5 + int(m[2])
+        return f"bài hát của Lesson · {place(lesson=lesson)}", f"Book {m[1]} · Lesson {lesson}"
+    return f"bài hát chung cả Book · {place(book=int(m[1]))}", f"Book {m[1]}"
+
+
+def song(log):
+    events = [m for x in log.splitlines() for m in [re.match(r"(\d\d:\d\d) (dựng lại bài hát|xong bài hát|bài) (\S+)(.*)", x)] if m]
+    if events:
+        at, what, song_id, rest = events[-1].groups()
+        text, short = song_name(song_id)
+        if what == "dựng lại bài hát":
+            return step_info("run", "Đang dựng", [text], f"bắt đầu lúc {clock(at)}", short)
+        if what == "bài" and "chưa dựng được" in rest:
+            return step_info("error", "Dựng bị lỗi", [text], "máy tự thử lại", short)
+        if what == "xong bài hát":
+            return step_info("auto", "Không dựng gì", note=f"dựng xong gần nhất: {text}, lúc {clock(at)}")
+    return step_info("auto", "Không dựng gì")
+
+
+def cards(log):
+    events = [m for x in log.splitlines() for m in [re.match(r"(\d\d:\d\d) (dựng lại (\d+) thẻ|xong bộ thẻ mới|chưa dựng được)", x)] if m]
+    if events:
+        at, what, count = events[-1].groups()
+        if what.startswith("dựng lại"):
+            return step_info("run", "Đang dựng", [f"{count} thẻ flashcard · {place(book=1)}"], f"bắt đầu lúc {clock(at)}", "Book 1")
+        if what == "chưa dựng được":
+            return step_info("error", "Dựng bị lỗi", [f"bộ thẻ flashcard · {place(book=1)}"], f"lỗi lúc {clock(at)}, máy tự thử lại", "Book 1")
+        return step_info("auto", "Không dựng gì", note=f"bộ thẻ Book 1 dựng xong gần nhất lúc {clock(at)}")
+    return step_info("auto", "Không dựng gì")
+
+
+def pictures(wanted, state, rows, lesson_of):
+    """Tranh mực (224, auto/ve_tranh.py). wanted: thieu.json; state: state.json; rows: {mã ảnh: dòng GET /images}.
+    Số Lesson lấy từ tên bài trên web (`lessonTitle`); tệp cũ chưa có thì hỏi lesson_of(thành ngữ)."""
+    flying = []
+    for w in wanted:
+        s = state.get(f"{w['lessonId']}-{w['n']}") or {}
+        if not w.get("picture") or not s.get("image_id") or s.get("image"):
+            continue
+        titled = re.match(r"Lesson (\d+)", w.get("lessonTitle") or "")
+        lesson = int(titled[1]) if titled else lesson_of(w["name"])
+        where = place(lesson=lesson) if lesson else "chưa rõ Book"
+        flying.append(({"step": "pictures", "text": f"tranh mực «{w['name']}» · {where}",
+                        "short": f"Book {book_of(lesson)} · Lesson {lesson}" if lesson else w["name"]}, s["image_id"]))
+    left = sum(bool(w.get("picture")) for w in wanted)
+    got = images(flying, rows).get("pictures") or step_info("auto", "Tự chạy", note="15 phút một lượt vẽ tranh còn thiếu")
+    got["note"] = "; ".join(x for x in (got["note"], f"còn {left} thành ngữ chưa có tranh") if x)
+    return got

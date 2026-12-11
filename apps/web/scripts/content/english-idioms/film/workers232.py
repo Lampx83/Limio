@@ -4,10 +4,13 @@
 «Đang bật» chưa phải «đang làm»: dịch vụ bật mà nhật ký lâu không ghi thêm thì ghi là rảnh.
 """
 import datetime
+import json
 import os
 import re
 import subprocess
 import time
+
+import mon_dang_lam as mon
 
 BUSY_SECONDS = 20 * 60
 # (dịch vụ systemd, việc, tệp chạy, nhật ký tính từ thư mục nhà, có phân biệt đang làm / rảnh)
@@ -59,11 +62,76 @@ def doing_of(text):
     return sorted(kinds), book
 
 
-def tail(path):
+def tail(path, size=2000):
     with open(path, "rb") as f:
         f.seek(0, os.SEEK_END)
-        f.seek(max(0, f.tell() - 2000))
+        f.seek(max(0, f.tell() - size))
         return f.read().decode("utf-8", "replace")
+
+
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def idioms(home):
+    """{mã phim: thành ngữ}: Book 1 từ lessons.py, Book 2–35 từ kịch bản ở code-b."""
+    out = {}
+    try:
+        from lessons import LESSON_FILMS
+        out.update({k: v["idiom"] for k, v in LESSON_FILMS.items()})
+    except Exception as e:  # noqa: BLE001 — thiếu tên thì dòng trạng thái chỉ ghi vị trí
+        print("không đọc được lessons.py:", e, flush=True)
+    folder = os.path.join(home, "idiom-film", "code-b", "film", "books")
+    for name in os.listdir(folder) if os.path.isdir(folder) else []:
+        if re.fullmatch(r"b\d+\.json", name):
+            out.update({k: v.get("idiom") for k, v in (read_json(os.path.join(folder, name)).get("films") or {}).items()})
+    return out
+
+
+def add_steps(rows, call, home=None, now=None, idiom_of=None):
+    """Gắn vào mỗi dòng worker mục «steps»: đang làm đúng món gì, ở đâu (mon_dang_lam). call: gọi API Vidgen."""
+    home = home or os.path.expanduser("~")
+    now = time.time() if now is None else now
+    idiom_of = idiom_of or idioms(home).get
+    by_name = {r["name"]: r for r in rows if r["state"] != "off"}
+
+    def log(rel, size=8000):
+        path = os.path.join(home, rel)
+        if not os.path.exists(path):
+            return "", False
+        return tail(path, size), now - os.path.getmtime(path) <= BUSY_SECONDS
+
+    def put(name, steps):
+        if name in by_name:
+            by_name[name].setdefault("steps", {}).update(steps)
+
+    put("idiom-shorts", {"shorts": mon.shorts(*log("idiom-shorts/auto.log"), idiom_of)})
+    put("idiom-book", {"flipbook": mon.flipbook(*log("idiom-book/auto.log"))})
+    put("idiom-build", {"assemble": mon.assemble(*log("idiom-film/build.log"))})
+    put("idiom-song", {"song": mon.song(log("song/auto-song.log")[0])})
+    put("idiom-the", {"cards": mon.cards(log("idiom-film/the-auto.log")[0])})
+    try:
+        pictures = {r["id"]: r for r in (call("GET", "/images") or {}).get("items") or []}
+        running = (call("GET", "/jobs?state=running&limit=200") or {}).get("jobs") or []
+        paused = (call("GET", "/jobs?state=paused&limit=1000") or {}).get("jobs") or []
+    except Exception as e:  # noqa: BLE001 — Vidgen chập chờn: trang ghi «chưa biết món nào», lượt sau báo lại
+        print("chưa hỏi được Vidgen đang làm gì:", f"{type(e).__name__}: {e}"[:200], flush=True)
+        return rows
+    for name, out in (("idiom-film", "out"), ("idiom-books-film", "out-b")):
+        made = read_json(os.path.join(home, "idiom-film", out, "film.json"))
+        flying = [(mon.item(k, idiom_of), v["img"]) for k, v in made.items() if isinstance(v, dict) and v.get("img") and not v.get("file")]
+        put(name, mon.images([(it, img) for it, img in flying if it], pictures))
+    keys = [(j.get("params") or {}).get("key") or "" for j in running if j.get("kind") in ("idiom-film", "idiom-film-b")]
+    verdicts = read_json(os.path.join(home, "idiom-film", "out", "soat.json"))
+    review = {k: "; ".join(v.get("problems") or []) for k, v in verdicts.items() if isinstance(v, dict) and v.get("review")}
+    video = mon.videos(keys, {j.get("kind") for j in paused}, log("idiom-film/worker.log")[0], idiom_of, review)
+    put("idiom-film", {k: v for k, v in video.items() if k == "clips"})
+    put("idiom-books-film", {k: v for k, v in video.items() if k == "live"})
+    return rows
 
 
 def is_active(name):

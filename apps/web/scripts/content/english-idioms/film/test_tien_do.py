@@ -103,5 +103,19 @@ class ProjectTest(unittest.TestCase):
             self.assertRegex(text, rf'{lesson}: \("{re.escape(topic)}"')
 
 
+class MonDangLam(unittest.TestCase):
+    def test_mon_dang_lam_gui_rieng_khong_chen_vao_bang(self):
+        project = {"updatedAt": "2026-12-11T00:00:00+00:00", "groups": [], "stats": [],
+                   "workers": [{"name": "a", "state": "busy", "steps": {"frames": {"state": "run"}}}, {"name": "b", "state": "on"}]}
+        sent = []
+        tien_do.push(lambda method, path, body=None: sent.append((path, body)) or {}, project)
+        jobs = sent[0][1]["jobs"]
+        self.assertEqual([sorted(j["params"]) for j in jobs], [["z"], ["s"]])
+        self.assertEqual({j["group"] for j in jobs}, {"idiom-progress-2026-12-11"})
+        bare, steps = tien_do.split_steps(project)
+        self.assertEqual(steps, {"a": {"frames": {"state": "run"}}})
+        self.assertNotIn("steps", bare["workers"][0])
+
+
 if __name__ == "__main__":
     unittest.main()
