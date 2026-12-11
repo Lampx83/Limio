@@ -68,12 +68,25 @@ class Pictures(unittest.TestCase):
         self.assertIn("tiếng đọc từ 2/2", line)
         self.assertIn("tiếng đọc câu 1/2", line)
 
-    def test_pictures_wait_until_the_given_time(self):
-        self.assertTrue(m.pictures_may_start(self.dir, 100.0))
-        with open(os.path.join(self.dir, "ve-tu.txt"), "w") as f:
-            f.write("200\n")
-        self.assertFalse(m.pictures_may_start(self.dir, 100.0))
-        self.assertTrue(m.pictures_may_start(self.dir, 200.0))
+    def test_nothing_new_is_sent_when_it_is_another_course_turn(self):
+        sent = []
+        call = lambda *a, **k: sent.append(a)
+        m.audio_round(call, self.cards, {}, self.dir, may_send=False)
+        m.image_round(call, self.cards, {}, self.dir, may_send=False)
+        self.assertEqual(sent, [])
+
+    def test_report_says_why_it_is_paused(self):
+        r = m.report(self.cards, {}, self.dir, False, "2026-12-11T16:00:00Z")
+        self.assertEqual(r["course"], "english-global")
+        step = r["workers"][0]["steps"]["pictures"]
+        self.assertEqual(step["state"], "paused")
+        self.assertIn("giáo trình khác", step["note"])
+
+    def test_report_names_the_picture_being_drawn(self):
+        r = m.report(self.cards, {"b": {"image_id": "j"}}, self.dir, True, "2026-12-11T16:00:00Z")
+        step = r["workers"][0]["steps"]["pictures"]
+        self.assertEqual(step["state"], "run")
+        self.assertEqual(step["items"], ["tranh thẻ «knock» · Lớp 6 Tập 1 · Unit 1"])
 
     def test_status_names_the_word_being_drawn(self):
         line = m.status_line(self.cards, {"b": {"image_id": "j"}}, self.dir)

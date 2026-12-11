@@ -5,7 +5,9 @@
 <thư mục>/media/<id thẻ>.webp | .mp3 | .ex.mp3   tệp đã đạt, add-cards.ts gắn vào khoá
 <thư mục>/cand/                                   tranh chờ soát và tranh bị loại (đổi tên, không xoá)
 <thư mục>/state.json, status.txt
-<thư mục>/ve-tu.txt (không bắt buộc)              giờ epoch: trước giờ đó chỉ thu tiếng, để nhường GPU cho việc gấp
+<thư mục>/bao-cao.json                            trạng thái cho trang «Học liệu» (chay.sh đẩy lên Redis)
+Mỗi lúc máy chỉ làm một giáo trình: trước khi gửi việc mới hỏi toi_luot("english-global"); không tới lượt thì chỉ nhận
+nốt việc đã gửi rồi thoát.
 Tranh xếp hàng Vidgen mỗi lần chỉ IMAGES_AT_ONCE cái vì hàng đợi dùng chung (ưu tiên thấp). Không đạt thì Qwen viết cảnh khác
 rồi vẽ lại; hỏng nhiều lần thì nghỉ vài giờ rồi làm tiếp, không bỏ. Người xem muốn loại một tranh đã đạt: đổi tên
 media/<id>.webp sang cand/<id>.loai.webp, máy sẽ viết cảnh khác rồi vẽ lại.
@@ -19,8 +21,11 @@ import time
 import urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "english-idioms", "auto")]
+IDIOMS = os.path.join(HERE, "..", "..", "english-idioms")
+sys.path[:0] = [HERE, IDIOMS, os.path.join(IDIOMS, "auto")]
 import ve_tranh as v  # noqa: E402  (soát tranh, hỏi Qwen: dùng chung với English Idioms; kéo theo vidgen.py của Idioms)
+
+COURSE = "english-global"
 
 IMAGES_AT_ONCE = 2
 AUDIO_AT_ONCE = 4
@@ -119,12 +124,26 @@ def status_line(cards, state, folder):
     return line
 
 
-def pictures_may_start(folder, now):
-    try:
-        with open(os.path.join(folder, "ve-tu.txt"), encoding="utf-8") as f:
-            return now >= float(f.read().strip())
-    except FileNotFoundError:
-        return True
+def report(cards, state, folder, mine, at):
+    """Bảng trạng thái theo khuôn trang «Học liệu» (docs/van-hanh/tien-do-hoc-lieu.md)."""
+    def step(left, flying, doing, what):
+        if not left:
+            return {"state": "auto", "label": "Đã đủ", "items": [], "note": ""}
+        note = f"còn {len(left)}/{len(cards)} thẻ"
+        if not mine:
+            return {"state": "paused", "label": "Tạm dừng", "items": [], "note": note + "; admin đang cho máy làm giáo trình khác"}
+        items = [f"{what} «{c['term']}» · Lớp 6 Tập 1 · Unit {c['unit']}" for c in (flying or left)[:2]]
+        return {"state": "run", "label": doing, "items": items, "note": note}
+
+    pictures = [c for c in cards if not have(folder, c)]
+    audio = [c for c in cards if not (have(folder, c, ".mp3") and have(folder, c, ".ex.mp3"))]
+    drawing = [c for c in pictures if (state.get(c["id"]) or {}).get("image_id")]
+    reading = [c for c in audio if any(k.startswith("audio") for k in state.get(c["id"]) or {})]
+    worker = {"name": "english6-the", "host": "224", "job": "Vẽ tranh, thu giọng cho thẻ từ vựng", "file": "make_media.py",
+              "state": "done" if not pictures and not audio else "busy" if mine else "idle",
+              "steps": {"pictures": step(pictures, drawing, "Đang vẽ", "tranh thẻ"),
+                        "audio": step(audio, reading, "Đang thu", "tiếng thẻ")}}
+    return {"id": "english-global-the", "title": "English Global · thẻ từ vựng", "updatedAt": at, "course": COURSE, "workers": [worker]}
 
 
 def save(folder, state):
@@ -134,7 +153,7 @@ def save(folder, state):
     os.replace(tmp, os.path.join(folder, "state.json"))
 
 
-def audio_round(call, cards, state, folder):
+def audio_round(call, cards, state, folder, may_send=True):
     jobs = [(c, suffix, text) for c in cards for suffix, text in ((".mp3", c["term"]), (".ex.mp3", c.get("example")))
             if text and not have(folder, c, suffix)]
     flying = 0
@@ -142,7 +161,7 @@ def audio_round(call, cards, state, folder):
         s = state.setdefault(c["id"], {})
         key = "audio" + suffix
         if not s.get(key):
-            if flying >= AUDIO_AT_ONCE:
+            if not may_send or flying >= AUDIO_AT_ONCE:
                 continue
             s[key] = call("POST", "/audio", {"text": text, "voice": "af_heart", "speed": 0.95, "language": "en"})["id"]
             save(folder, state)
@@ -168,7 +187,7 @@ def audio_round(call, cards, state, folder):
         save(folder, state)
 
 
-def image_round(call, cards, state, folder):
+def image_round(call, cards, state, folder, may_send=True):
     waiting = [c for c in cards if (state.get(c["id"]) or {}).get("image_id")]
     if waiting:
         by_id = {x["id"]: x for x in call("GET", "/images").get("items", [])}
@@ -193,7 +212,7 @@ def image_round(call, cards, state, folder):
             print("đạt:" if not bad else f"vẽ lại ({', '.join(bad)}):", f"Unit {c['unit']}", c["term"], flush=True)
             save(folder, state)
     flying = sum(1 for c in cards if (state.get(c["id"]) or {}).get("image_id"))
-    for c in to_draw(cards, state, folder, time.time(), IMAGES_AT_ONCE - flying):
+    for c in to_draw(cards, state, folder, time.time(), IMAGES_AT_ONCE - flying if may_send else 0):
         s = state.setdefault(c["id"], {})
         scene = scene_for(c, s)
         try:
@@ -211,6 +230,7 @@ def image_round(call, cards, state, folder):
 
 
 def main(folder):
+    from toi_luot import toi_luot
     from vidgen import call
     for name in ("media", "cand"):
         os.makedirs(os.path.join(folder, name), exist_ok=True)
@@ -223,19 +243,21 @@ def main(folder):
         state = {}
     until = time.time() + MINUTES * 60
     while True:
-        drawing = pictures_may_start(folder, time.time())
-        for step in (audio_round, image_round) if drawing else (audio_round,):
+        mine = toi_luot(COURSE)
+        for step in (audio_round, image_round):
             try:
-                step(call, cards, state, folder)
+                step(call, cards, state, folder, may_send=mine)
             except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:  # mạng đứt, Vidgen hay Qwen bận: thử lại
                 print(time.strftime("%H:%M"), step.__name__, "lỗi, thử lại:", f"{type(e).__name__}: {e}"[:200], flush=True)
         line = status_line(cards, state, folder)
-        if not drawing:
-            line += " · chưa vẽ tranh: đang nhường GPU (giờ bắt đầu ở ve-tu.txt)"
+        if not mine:
+            line += " · tạm nghỉ: admin đang cho máy làm giáo trình khác"
         with open(os.path.join(folder, "status.txt"), "w", encoding="utf-8") as f:
             f.write(time.strftime("%d/%m %H:%M UTC ") + line + "\n")
+        with open(os.path.join(folder, "bao-cao.json"), "w", encoding="utf-8") as f:
+            json.dump(report(cards, state, folder, mine, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), f, ensure_ascii=False)
         done = all(have(folder, c, x) for c in cards for x in (".webp", ".mp3", ".ex.mp3"))
-        if done or time.time() >= until:
+        if done or not mine or time.time() >= until:
             break
         time.sleep(20)
     print(time.strftime("%H:%M"), line, flush=True)

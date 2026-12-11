@@ -2,9 +2,8 @@
 # Cron trên 224, 15 phút một lượt: vẽ tranh, thu giọng cho thẻ từ vựng Tiếng Anh 6 (make_media.py) rồi gắn tệp mới vào khoá
 # (add-cards.ts). Mã chép ở $ROOT/code (giữ nguyên cây apps/web/scripts/content), kết quả ở $ROOT/work, xem $ROOT/work/status.txt.
 #
-# Thầy 11/12/2026: mỗi lúc chỉ một khoá được chạy máy (trước mắt English Idioms). Máy chỉ vẽ/thu khi có tệp $ROOT/duoc-chay;
-# sẽ thay bằng cấu hình chọn khoá chung trên trang «Học liệu». Gắn tệp đã làm sẵn vào khoá thì lúc nào cũng được.
-# Chưa cài cron. Khi được chọn:
+# Thầy 11/12/2026: mỗi lúc chỉ một giáo trình được chạy máy, chọn ở trang quản trị «Học liệu». make_media.py hỏi trước khi
+# gửi việc mới (toi_luot.py); chưa tới lượt thì thoát ngay. Gắn tệp đã làm sẵn vào khoá thì lúc nào cũng được.
 #
 #   */15 * * * * flock -n /tmp/english6-the.lock bash /home/codelab/services/english6-media/the/code/tieng-anh-6/the/chay.sh >> /home/codelab/services/english6-media/the/chay.log 2>&1
 set -euo pipefail
@@ -18,14 +17,11 @@ DBF=$ROOT/.env-db
 (umask 077; : > "$LLMF"; : > "$DBF")
 trap ': > "$LLMF"; : > "$DBF"' EXIT
 
-if [ -e "$ROOT/duoc-chay" ]; then
-  docker exec "$WEBC" env | grep -E '^LLM_' > "$LLMF"
-  docker run --rm --network feedbackme_default --env-file "$LLMF" --user "$(id -u):$(id -g)" -e HOME=/h -e PYTHONDONTWRITEBYTECODE=1 \
-    -v /home/codelab/.config/vidgen:/h/.config/vidgen:ro -v "$ROOT/code:/code:ro" -v "$W:/work" \
-    --entrypoint python3 limio-idiom-media:2 -u /code/tieng-anh-6/the/make_media.py /work
-else
-  echo "$(date -u '+%d/%m %H:%M UTC') không vẽ, không thu: khoá này chưa được chọn chạy máy"
-fi
+docker exec "$WEBC" env | grep -E '^LLM_' > "$LLMF"
+docker run --rm --network feedbackme_default --env-file "$LLMF" --user "$(id -u):$(id -g)" -e HOME=/h -e PYTHONDONTWRITEBYTECODE=1 \
+  -v /home/codelab/.config/vidgen:/h/.config/vidgen:ro -v "$ROOT/code:/code:ro" -v "$W:/work" \
+  --entrypoint python3 limio-idiom-media:2 -u /code/tieng-anh-6/the/make_media.py /work
+docker exec -i feedbackme-redis-1 redis-cli -x SET ops:content-progress:english-global-the < "$W/bao-cao.json" > /dev/null
 
 # Gắn vào khoá khi có tệp mới kể từ lần gắn trước.
 if [ ! -e "$W/da-gan" ] || [ -n "$(find "$W/media" -type f -newer "$W/da-gan" -print -quit)" ]; then
