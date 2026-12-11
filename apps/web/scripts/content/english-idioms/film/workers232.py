@@ -128,7 +128,7 @@ def add_steps(rows, call, home=None, now=None, idiom_of=None):
     keys = [(j.get("params") or {}).get("key") or "" for j in running if j.get("kind") in ("idiom-film", "idiom-film-b")]
     verdicts = read_json(os.path.join(home, "idiom-film", "out", "soat.json"))
     review = {k: "; ".join(v.get("problems") or []) for k, v in verdicts.items() if isinstance(v, dict) and v.get("review")}
-    video = mon.videos(keys, {j.get("kind") for j in paused}, log("idiom-film/worker.log")[0], idiom_of, review)
+    video = mon.videos(keys, {j.get("kind") for j in paused}, log("idiom-film/worker.log")[0], idiom_of, review, log("idiom-film/books-film.log")[0])
     put("idiom-film", {k: v for k, v in video.items() if k == "clips"})
     put("idiom-books-film", {k: v for k, v in video.items() if k == "live"})
     return rows

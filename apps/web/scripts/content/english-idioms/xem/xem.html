@@ -530,7 +530,7 @@ function guessNow(k,W,F){
   if(k==='live'){
     if(full)return ['done','Xong',''];
     const f=w('idiom-books-film');
-    return f.state==='off'?off('idiom-books-film'):['wait','Đang làm dần',left!=null?`còn ${left} nhân vật của Book 2–35`:''];
+    return f.state==='off'?off('idiom-books-film'):['wait','Chờ máy báo',left!=null?`còn ${left} nhân vật của Book 2–35; máy chưa báo đang quay ai`:''];
   }
   if(k==='shorts'){
     const s=w('idiom-shorts');

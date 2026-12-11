@@ -33,7 +33,7 @@ def place(book=None, lesson=None):
 
 def item(key, idiom_of):
     """Một mã việc → {step, text (đủ vị trí), short}; không nhận ra thì None. idiom_of(mã phim) → thành ngữ hoặc None."""
-    m = re.fullmatch(r"(?:nv_([a-z]+?)(?:_b(\d+))?)|(?:fam-([a-z]+?)(?:_b(\d+))?-v\d+)", key)
+    m = re.fullmatch(r"(?:nv_([a-z]+?)(?:_b(\d+))?)|(?:fam-([a-z]+?)(?:_b(\d+))?-[vc]\d+)", key)
     if m:
         who, book, step, what = (m[1], m[2], "portraits", "chân dung") if m[1] else (m[3], m[4], "live", "chân dung cử động")
         name, book = NAMES.get(who, who.capitalize()), int(book or 1)
@@ -94,9 +94,9 @@ def images(flying, rows, label_run="Đang vẽ"):
 PAUSED = "hàng video đang tạm dừng ở Vidgen để làm ảnh trước"
 
 
-def videos(running_keys, paused_kinds, worker_log, idiom_of, review):
+def videos(running_keys, paused_kinds, worker_log, idiom_of, review, books_log=""):
     """Bước clip và chân dung cử động. running_keys: mã việc video đang chạy; paused_kinds: loại việc đang bị tạm dừng;
-    worker_log: đuôi nhật ký thợ Book 1; review: {mã ảnh: lỗi} những ảnh máy soát bỏ, chờ người xem."""
+    worker_log: đuôi nhật ký thợ Book 1; review: {mã ảnh: lỗi} những ảnh máy soát bỏ, chờ người xem; books_log: đuôi nhật ký thợ Book 2–35."""
     out = {}
     for key in running_keys:
         it = item(key, idiom_of)
@@ -117,6 +117,10 @@ def videos(running_keys, paused_kinds, worker_log, idiom_of, review):
             out["clips"] = step_info("paused", "Tạm dừng", note=PAUSED)
     if "live" not in out and "idiom-film-b" in paused_kinds:
         out["live"] = step_info("paused", "Tạm dừng", note=PAUSED)
+    if "live" not in out:   # thầy 11/12/2026: «đang làm dần là sao???» — giữa hai clip vẫn phải ghi tên người
+        done = [it for key in re.findall(r"^xong (fam-\S+)", books_log, re.M) if (it := item(key, idiom_of))]
+        if done:
+            out["live"] = step_info("wait", "Đang chờ lượt", [done[-1]["text"]], "clip vừa quay xong gần nhất; máy xen kẽ với việc vẽ chân dung", done[-1]["short"])
     return out
 
 
