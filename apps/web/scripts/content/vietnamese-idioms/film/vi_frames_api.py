@@ -102,14 +102,18 @@ def fetch(key, iid):
     return p
 
 
+def mon_cua(key):
+    """Món trên bảng «Chọn việc cho máy»: chân dung là nhân vật; khung hình dùng cho cả phim lẫn tranh bài, tích một trong hai là làm."""
+    return ("portraits",) if key.startswith("cast-") else ("film", "pictures")
+
+
 def step(todo):
     """Một vòng: gửi mục chưa gửi, nhận mục đã xong. Trả số mục còn dở."""
     new = [k for k in todo if not any(st.get(k, {}).get(f) for f in ("file", "image_id", "err"))]
-    wait = 0
-    if new and toi_luot("vietnamese-idioms"):
-        for k in new: submit(k)
-    else:
-        wait = len(new)                              # chưa tới lượt: không gửi việc mới, vẫn nhận ảnh đã gửi
+    duoc = {m: toi_luot("vietnamese-idioms", *m) for m in {mon_cua(k) for k in new}}
+    gui = [k for k in new if duoc[mon_cua(k)]]
+    for k in gui: submit(k)
+    wait = len(new) - len(gui)                       # món chưa được tích: không gửi việc mới, vẫn nhận ảnh đã gửi
     pend = {st[k]["image_id"]: k for k in todo if st.get(k, {}).get("image_id") and not st[k].get("file")}
     if not pend: return wait
     by = {i["id"]: i for i in call("GET", "/images").get("items", [])}

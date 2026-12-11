@@ -68,7 +68,8 @@ def submit(key, prompt, ratio):
     s = state.setdefault(key, {})
     if s.get("image") or s.get("image_id"):
         return
-    if not toi_luot("vietnamese-idioms"):          # admin đang cho máy làm giáo trình khác: không gửi việc mới, vẫn thu ảnh đã gửi
+    mon = "portraits" if key.startswith("char-") else "pictures"
+    if not toi_luot("vietnamese-idioms", mon):     # admin chưa cho làm món này: không gửi việc mới, vẫn thu ảnh đã gửi
         return
     try:
         r = call("POST", "/images", {"prompt": prompt, "ratio": ratio, "count": 1, "quality": QUALITY, "negative_prompt": NEG})
