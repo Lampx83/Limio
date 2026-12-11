@@ -176,7 +176,7 @@ def flipbook(log, fresh):
         return step_info("error", "Dựng bị lỗi", [text], f"lượt vừa rồi hỏng vì {why}; máy tự thử lại", "Book 1")
     if fresh and lines and not lines[-1].startswith(("đã gửi", "dựng xong", "XONG")):
         return step_info("run", "Đang dựng", [text], f"lượt trước hỏng vì {why}" if why else "", "Book 1")
-    return step_info("auto", "Đang đợi có phim mới", note="có thêm phim ráp xong thì tự dựng lại sách Book 1")
+    return step_info("auto", "Mỗi đêm dựng một lần", note="có phim, bài hát hay tranh mới thì sau 1 giờ sáng tự dựng lại sách Book 1")
 
 
 def assemble(log, fresh):

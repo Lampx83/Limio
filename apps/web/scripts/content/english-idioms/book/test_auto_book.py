@@ -1,4 +1,5 @@
 """python3 -m unittest test_auto_book (trong thư mục book)"""
+import datetime
 import tempfile
 import os
 import unittest
@@ -34,11 +35,24 @@ class AutoBookTest(unittest.TestCase):
 import auto_book  # noqa: E402
 
 
+def at(day, hour, minute=0):
+    """Mốc giờ Việt Nam trong tháng 12/2026."""
+    return datetime.datetime(2026, 12, day, hour, minute, tzinfo=datetime.timezone(datetime.timedelta(hours=7))).timestamp()
+
+
 class Pace(unittest.TestCase):
-    def test_waits_one_hour_between_builds(self):
-        self.assertTrue(auto_book.due(None, 10_000))
-        self.assertFalse(auto_book.due({"builtAt": 10_000}, 10_000 + 3599))
-        self.assertTrue(auto_book.due({"builtAt": 10_000}, 10_000 + 3600))
+    def test_chi_dung_ban_dem(self):
+        # thầy 11/12/2026: «sách lật thì mỗi ngày 1 lần và làm ban đêm»
+        self.assertFalse(auto_book.due(None, at(11, 14)))
+        self.assertFalse(auto_book.due(None, at(12, 0, 59)))
+        self.assertTrue(auto_book.due(None, at(12, 1)))
+        self.assertTrue(auto_book.due(None, at(12, 4, 59)))
+        self.assertFalse(auto_book.due(None, at(12, 5)))
+
+    def test_moi_dem_mot_ban(self):
+        self.assertTrue(auto_book.due({"builtAt": at(11, 11)}, at(12, 1)))      # bản dựng tay ban ngày không tính cho đêm nay
+        self.assertFalse(auto_book.due({"builtAt": at(12, 1, 20)}, at(12, 4)))
+        self.assertTrue(auto_book.due({"builtAt": at(12, 1, 20)}, at(13, 1)))
 
     def test_extras_change_when_a_song_arrives(self):
         with tempfile.TemporaryDirectory() as home:

@@ -1,7 +1,7 @@
 """Trên 232: dựng lại sách lật Book 1 mỗi khi có gì mới: bài ráp phim, bài hát, chân dung cử động, tranh (dịch vụ người dùng idiom-book).
-Thầy 10/12/2026: tự cập nhật nhưng không liên tục — vừa dựng xong thì đợi MIN_GAP (một tiếng) mới dựng bản tiếp.
+Thầy 11/12/2026: «sách lật thì mỗi ngày 1 lần và làm ban đêm» — chỉ dựng từ 1 đến 5 giờ sáng (giờ Việt Nam), mỗi đêm một bản.
 
-  python3 auto_book.py            # vòng lặp: mỗi 10 phút xem bài nào đã ráp, có bài mới thì dựng bản sách mới
+  python3 auto_book.py            # vòng lặp: mỗi 10 phút xem có gì mới không, có thì đến đêm dựng bản sách mới (lỗi thì thử lại trong đêm)
   python3 auto_book.py once       # một lượt rồi thoát
   python3 auto_book.py install    # cài và bật dịch vụ
   python3 auto_book.py rebuild    # dựng bản mới ngay dù phim không đổi (khi sửa khuôn sách), rồi gửi sang 224
@@ -21,6 +21,7 @@ Không xoá gì, nhưng cũng không để ổ / đầy (08/12/2026, phiên dọ
 - lượt dựng lỗi KHÔNG lấy số mới: số bản = bản dựng thành công gần nhất + 1, thư mục dở của lượt lỗi trước bị dời sang kho lưu trữ;
 - dựng xong chỉ giữ KEEP bản mới nhất trên ổ /, bản cũ hơn (b1-N, in/auto-bN, b-auto-N) dời sang ARCHIVE trên /data/data (dời, không xoá).
 """
+import datetime
 import glob
 import hashlib
 import json
@@ -41,7 +42,8 @@ STATE_DIR = os.path.join(HOME, "idiom-book")
 LESSONS = (601, 602, 603, 604, 605)
 LETTERS = "abcdef"
 EVERY = 600
-MIN_GAP = 3600                      # hai bản sách cách nhau ít nhất một tiếng
+VN = datetime.timezone(datetime.timedelta(hours=7))
+NIGHT = (1, 5)                      # giờ Việt Nam được dựng sách: từ 1 giờ đến trước 5 giờ sáng
 # những thứ ngoài phim bài mà sách dùng (tính từ thư mục nhà)
 EXTRAS = ("song/out/book1-song.*", "song/out/lessons/sach/*", "song/out/studio/*", "idiom-book/live/live-*.mp4", "limio-test/in/assets30/*")
 MIN_SECONDS = 20
@@ -273,8 +275,12 @@ def extras(home=HOME):
 
 
 def due(last, now):
-    """Đã qua một tiếng kể từ bản dựng trước chưa."""
-    return now - (last or {}).get("builtAt", 0) >= MIN_GAP
+    """Đang trong giờ đêm và đêm nay chưa dựng bản nào."""
+    local = datetime.datetime.fromtimestamp(now, VN)
+    start, end = NIGHT
+    if not start <= local.hour < end:
+        return False
+    return (last or {}).get("builtAt", 0) < local.replace(hour=start, minute=0, second=0, microsecond=0).timestamp()
 
 
 def save(state):
@@ -349,7 +355,7 @@ def main(argv):
         return 0 if state and (state.get("ship") or {}).get("done") else 1
     while True:
         try:
-            last = once(last)
+            last = once(read(os.path.join(STATE_DIR, "latest.json")) or last)
         except Exception as e:  # noqa: BLE001 — lượt lỗi thì thử lại lượt sau, không dừng dịch vụ
             print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         if argv[:1] == ["once"]:
