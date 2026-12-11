@@ -67,33 +67,9 @@ export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES
 /**
  * Một người trong mục «Meet Rosie's family». `about`, `traits`, `loves` là tiểu sử nhân vật, viết bám bảng nhân vật của khoá
  * (cast12.ts, nha-rosie.json) và những gì họ làm trong phim Book 1 (film/book1.py); thầy 08/12/2026: «bấm vào thì xem được chi tiết
- * hơn về nhân vật, tiểu sử, tính cách». Phim và câu nói lấy ở IDIOMS_FAMILY_BOOK1, không dịch.
+ * hơn về nhân vật, tiểu sử, tính cách». Hình, thành ngữ và câu nói theo từng Book lấy ở idiomsFamily.ts, không dịch.
  */
-export type IdiomsFamilyMember = { img: string; name: string; role: string; age: string; about: string; traits: string[]; loves: string };
-
-/**
- * Nhân vật có mặt trong những phim nào của Book 1 và một câu thật họ nói trong phim (đếm từ film/book1.py ngày 08/12/2026:
- * người có trong khung cảnh; câu là câu thoại có chứa thành ngữ của phim, đúng giọng nhân vật). Alfie và Marmalade không có câu.
- */
-export const IDIOMS_FAMILY_BOOK1: Record<string, { films: string[]; line?: string }> = {
-  rosie: {
-    films: ["practice makes perfect", "take it easy", "a piece of cake", "get a move on", "easier said than done", "hit the nail on the head", "get the picture",
-      "don’t judge a book by its cover", "learn by heart", "love at first sight", "break the ice", "break someone’s heart", "fall in love", "none of someone’s business",
-      "don’t get your hopes up", "wait and see", "sleep on it", "cross that bridge when one comes to it", "go with the flow", "make up one’s mind", "scared to death", "peace of mind",
-      "the last straw", "lose one’s temper"],
-    line: "Try again, Daddy. Practice makes perfect!",
-  },
-  arthur: {
-    films: ["get a move on", "don’t judge a book by its cover", "miss the point", "learn by heart", "long time no see", "don’t get your hopes up", "cross that bridge when one comes to it", "green with envy"],
-    line: "Don’t judge a book by its cover, Rosie.",
-  },
-  claire: { films: ["couch potato", "don’t cry over spilled milk"], line: "Don’t cry over spilled milk, Alfie." },
-  ben: { films: ["practice makes perfect", "couch potato", "hit the nail on the head", "break the ice"], line: "You hit the nail on the head, Rosie!" },
-  oscar: { films: ["lend a hand", "a piece of cake", "get the picture", "make up one’s mind"], line: "Grandma, I’ll lend a hand with the bread!" },
-  alfie: { films: ["break someone’s heart", "don’t cry over spilled milk"] },
-  june: { films: ["lend a hand", "long time no see", "peace of mind"], line: "Ah, peace of mind. Nothing to worry about." },
-  marmalade: { films: ["go with the flow", "don’t cry over spilled milk"] },
-};
+export type IdiomsFamilyMember = { id: string; name: string; role: string; age: string; about: string; traits: string[]; loves: string };
 
 export const IDIOMS_LANDING_PATH = "/english-idioms";
 export const idiomsLandingPath = (lang: IdiomsLang): string => (lang === "vi" ? `${IDIOMS_LANDING_PATH}?lang=vi` : IDIOMS_LANDING_PATH);
@@ -148,7 +124,7 @@ export interface IdiomsCopy {
   familySub: string;
   family: IdiomsFamilyMember[];
   /** Nhãn của khung chi tiết nhân vật (bấm vào chân dung). */
-  familyUi: { open: string; /** «{n}» là số phim. */ traits: string; loves: string; says: string; inBook: string; films: string; close: string; prev: string; next: string };
+  familyUi: { open: string; /** «{b}» trong inBook là số Book, «{n}» trong count là số thành ngữ. */ traits: string; loves: string; says: string; inBook: string; count: string; close: string; prev: string; next: string };
   bookIntro: string;
   /** Mục nhóm tác giả (thầy 08/12/2026); dữ liệu từng người ở idiomsAuthors.ts. */
   authorsTitle: string;
@@ -233,47 +209,132 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     familySub: "The same people act out the idioms in the films, so you always know who is talking.",
     family: [
       {
-        img: "rosie", name: "Rosie", role: "7, takes everything literally", age: "Age 7",
+        id: "rosie", name: "Rosie", role: "7, takes everything literally", age: "Age 7",
         about: "Rosie hears every idiom word for word. Say “break the ice” and she goes looking for ice. Her mix-ups open most of the films, and they are what help you remember the real meaning.",
         traits: ["curious", "honest", "quick to laugh"], loves: "puzzles, pancakes and Grandpa’s stories",
       },
       {
-        img: "arthur", name: "Grandpa Arthur", role: "72, loves old stories", age: "Age 72",
+        id: "arthur", name: "Grandpa Arthur", role: "72, loves old stories", age: "Age 72",
         about: "Rosie’s grandfather has a story for everything and never takes off his flat cap. He practices the violin far more than his dog Biscuit would like.",
         traits: ["patient", "playful", "wise"], loves: "old stories, chess and his telescope",
       },
       {
-        img: "claire", name: "Claire", role: "Rosie’s mom", age: "Age 38",
+        id: "claire", name: "Claire", role: "Rosie’s mom", age: "Age 38",
         about: "Rosie’s mom is a team leader at work and the calm one at home. Spilled milk or burnt cake, she helps everyone move on. Marmalade the cat is hers.",
         traits: ["calm", "organized", "kind"], loves: "a good plan and a quiet sofa, when Marmalade allows it",
       },
       {
-        img: "ben", name: "Ben", role: "runs a bakery café", age: "Age 40",
+        id: "ben", name: "Ben", role: "runs a bakery café", age: "Age 40",
         about: "Rosie’s dad runs a bakery café. He cheers everyone on, flips pancakes for the family, and believes a plate of cookies can break the ice with anyone.",
         traits: ["cheerful", "warm", "encouraging"], loves: "pancakes, cookies and a busy café",
       },
       {
-        img: "oscar", name: "Oscar", role: "9, the curious neighbor", age: "Age 9",
+        id: "oscar", name: "Oscar", role: "9, the curious neighbor", age: "Age 9",
         about: "The boy next door wears round glasses, asks how everything works, and always has a new trick to show Rosie.",
         traits: ["curious", "clever", "adventurous"], loves: "experiments, puzzles and Grandma June’s bread",
       },
       {
-        img: "alfie", name: "Alfie", role: "4, copies everything", age: "Age 4",
+        id: "alfie", name: "Alfie", role: "4, copies everything", age: "Age 4",
         about: "Rosie’s little brother copies whatever the others do. He wears his green dinosaur suit nearly every day and takes his wooden spoon everywhere.",
         traits: ["playful", "cheeky", "loving"], loves: "his dinosaur suit, his wooden spoon and his big sister",
       },
       {
-        img: "june", name: "Grandma June", role: "gardener, full of sayings", age: "Age 69",
+        id: "june", name: "Grandma June", role: "gardener, full of sayings", age: "Age 69",
         about: "Rosie’s grandmother keeps the garden, bakes bread, and has an old saying for every moment. She is always glad to lend a hand.",
         traits: ["gentle", "wise", "generous"], loves: "her garden, fresh bread and tea with friends",
       },
       {
-        img: "marmalade", name: "Marmalade", role: "a proud ginger cat", age: "Claire’s cat",
+        id: "marmalade", name: "Marmalade", role: "a proud ginger cat", age: "Claire’s cat",
         about: "A proud ginger cat who is sure the sofa belongs to her. She goes with the flow, as long as the flow ends in a sunny spot.",
         traits: ["proud", "lazy", "secretly sweet"], loves: "the sofa, sunny windows and being admired",
       },
+      {
+        id: "leo", name: "Leo", role: "23, Rosie’s uncle, new at work", age: "Age 23",
+        about: "Rosie’s uncle has just started his first office job. He is tall, a little clumsy and tries very hard, so he often learns an idiom the awkward way.",
+        traits: ["eager", "nervous", "hopeful"], loves: "doing well at work and long talks with Maya",
+      },
+      {
+        id: "maya", name: "Maya", role: "22, a student, Leo’s best friend", age: "Age 22",
+        about: "Maya is a student who is rarely without her headphones. She is Leo’s best friend: she listens well, thinks fast and tells him the truth.",
+        traits: ["friendly", "sharp", "honest"], loves: "music, her studies and her friends",
+      },
+      {
+        id: "harper", name: "Ms. Harper", role: "56, the company director", age: "Age 56",
+        about: "Ms. Harper runs the company. She is strict about deadlines and always fair, and a well-chosen idiom is her way of making a point.",
+        traits: ["calm", "strict", "fair"], loves: "a clear plan and work done well",
+      },
+      {
+        id: "pike", name: "Mr. Pike", role: "52, the show-off next door", age: "Age 52",
+        about: "The neighbor who has to have the biggest and the best of everything. His clever little schemes usually end with the joke on him.",
+        traits: ["boastful", "sly", "dramatic"], loves: "showing off and his bow ties",
+      },
+      {
+        id: "biscuit", name: "Biscuit", role: "a scruffy, happy dog", age: "Grandpa’s dog",
+        about: "Grandpa Arthur’s scruffy little dog. He turns up wherever there is food, and he takes every idiom about animals very personally.",
+        traits: ["loyal", "bouncy", "greedy"], loves: "snacks, walks and Grandpa, but not the violin",
+      },
+      {
+        id: "ivy", name: "Ivy", role: "11, the bookworm cousin", age: "Age 11",
+        about: "Rosie’s older cousin reads everything and loves explaining it. When someone gets an idiom wrong, Ivy already has the answer.",
+        traits: ["bookish", "clever", "helpful"], loves: "thick books and being asked a question",
+      },
+      {
+        id: "tilly", name: "Tilly", role: "8, mad about soccer", age: "Age 8",
+        about: "Rosie’s classmate never goes far without her soccer ball. She wants to win at everything, even a spelling game.",
+        traits: ["competitive", "energetic", "brave"], loves: "soccer, races and winning",
+      },
+      {
+        id: "jasper", name: "Jasper", role: "15, the teenage cousin", age: "Age 15",
+        about: "Rosie’s teenage cousin would rather do it tomorrow. He has a dry answer for everything, but he is kinder than he lets on.",
+        traits: ["laid-back", "sarcastic", "cool"], loves: "his skateboard, sleeping in and a good comeback",
+      },
+      {
+        id: "dalton", name: "Mr. Dalton", role: "47, Rosie’s teacher", age: "Age 47",
+        about: "Rosie’s teacher is gentle and patient, and he is forever looking for the glasses that are on top of his head.",
+        traits: ["kind", "patient", "absent-minded"], loves: "a good question and a fresh box of chalk",
+      },
+      {
+        id: "dani", name: "Coach Dani", role: "31, the sports coach", age: "Age 31",
+        about: "The neighborhood coach, with her whistle always ready. When an idiom comes from a game or a race, she is the one to show it.",
+        traits: ["energetic", "direct", "encouraging"], loves: "morning runs, team games and a loud whistle",
+      },
+      {
+        id: "amara", name: "Dr. Amara", role: "44, the neighborhood doctor", age: "Age 44",
+        about: "The doctor everyone on the street goes to. She listens first, and explains an idiom about health as calmly as she takes a temperature.",
+        traits: ["calm", "caring", "wise"], loves: "healthy patients and a quiet cup of tea",
+      },
+      {
+        id: "grace", name: "Officer Grace", role: "35, the neighborhood police officer", age: "Age 35",
+        about: "She knows everyone on the street by name. When somebody is caught red-handed, Officer Grace is usually the one who caught them.",
+        traits: ["fair", "alert", "friendly"], loves: "a calm street and honest answers",
+      },
+      {
+        id: "joe", name: "Farmer Joe", role: "61, runs the farm", age: "Age 61",
+        about: "Farmer Joe runs the farm with his big hands and even bigger laugh. He knows the weather, the animals and every old farm saying.",
+        traits: ["hearty", "practical", "generous"], loves: "his animals, good weather and Clover the pony",
+      },
+      {
+        id: "pennington", name: "Mrs. Pennington", role: "63, loves a bit of gossip", age: "Age 63",
+        about: "The neighbor with the tallest hairdo and the longest list of news. If something has happened, she has already told three people.",
+        traits: ["chatty", "nosy", "well-meaning"], loves: "gossip, brooches and her parrot Pepper",
+      },
+      {
+        id: "pepper", name: "Pepper", role: "a parrot who repeats everything", age: "Mrs. Pennington’s parrot",
+        about: "Mrs. Pennington’s gray parrot hears everything and repeats it at the worst moment. Idioms are the best part to repeat.",
+        traits: ["noisy", "cheeky", "clever"], loves: "attention, seeds and the last word",
+      },
+      {
+        id: "clover", name: "Clover", role: "a small, stubborn pony", age: "Farmer Joe’s pony",
+        about: "A small chestnut pony whose mane falls over its eyes. Clover trots in whenever an idiom is about horses, and often when it is not.",
+        traits: ["gentle", "stubborn", "sweet"], loves: "carrots, a good brush and a nap",
+      },
+      {
+        id: "nina", name: "Nina", role: "29, the careful accountant", age: "Age 29",
+        about: "Claire’s colleague looks after the company’s money and worries ahead of time, so she always has a backup plan.",
+        traits: ["careful", "organized", "a worrier"], loves: "neat numbers and a plan B",
+      },
     ],
-    familyUi: { open: "More about", traits: "Personality", loves: "Loves", says: "In the films", inBook: "In Book 1", films: "{n} films", close: "Close", prev: "Previous", next: "Next" },
+    familyUi: { open: "More about", traits: "Personality", loves: "Loves", says: "In the story", inBook: "In Book {b}", count: "{n} idioms", close: "Close", prev: "Previous", next: "Next" },
     bookIntro: "Book 1: Everyday Favorites",
     authorsTitle: "Who wrote the books",
     authorsSub: "Four university lecturers in Hanoi who teach, build learning tools, and study how people learn.",
@@ -355,47 +416,132 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     familySub: "Những người này diễn các thành ngữ trong phim, nên bạn luôn biết ai đang nói.",
     family: [
       {
-        img: "rosie", name: "Rosie", role: "7 tuổi, hiểu mọi thứ theo nghĩa đen", age: "7 tuổi",
+        id: "rosie", name: "Rosie", role: "7 tuổi, hiểu mọi thứ theo nghĩa đen", age: "7 tuổi",
         about: "Rosie nghe thành ngữ nào cũng hiểu từng chữ. Nghe “break the ice” là em đi tìm đá. Những lần hiểu nhầm của em mở đầu phần lớn các phim, và chính chúng giúp bạn nhớ nghĩa thật.",
         traits: ["tò mò", "thật thà", "hay cười"], loves: "xếp hình, bánh kếp và chuyện ông kể",
       },
       {
-        img: "arthur", name: "Grandpa Arthur", role: "72 tuổi, mê kể chuyện xưa", age: "72 tuổi",
+        id: "arthur", name: "Grandpa Arthur", role: "72 tuổi, mê kể chuyện xưa", age: "72 tuổi",
         about: "Ông của Rosie chuyện gì cũng có một câu chuyện xưa để kể, và chẳng bao giờ bỏ chiếc mũ nồi. Ông tập violin nhiều hơn hẳn mức chú chó Biscuit chịu nổi.",
         traits: ["kiên nhẫn", "vui tính", "thông thái"], loves: "chuyện xưa, cờ vua và chiếc kính thiên văn",
       },
       {
-        img: "claire", name: "Claire", role: "mẹ của Rosie", age: "38 tuổi",
+        id: "claire", name: "Claire", role: "mẹ của Rosie", age: "38 tuổi",
         about: "Mẹ Rosie là trưởng nhóm ở công ty và là người bình tĩnh nhất nhà. Sữa đổ hay bánh cháy, mẹ đều giúp cả nhà cho qua. Cô mèo Marmalade là của mẹ.",
         traits: ["điềm tĩnh", "ngăn nắp", "tốt bụng"], loves: "một kế hoạch rõ ràng và chiếc sofa yên tĩnh, khi Marmalade chịu nhường",
       },
       {
-        img: "ben", name: "Ben", role: "chủ tiệm bánh và cà phê", age: "40 tuổi",
+        id: "ben", name: "Ben", role: "chủ tiệm bánh và cà phê", age: "40 tuổi",
         about: "Bố Rosie mở một tiệm bánh kiêm cà phê. Bố hay cổ vũ mọi người, lật bánh kếp cho cả nhà, và tin rằng một đĩa bánh quy làm quen được với bất kỳ ai.",
         traits: ["vui vẻ", "ấm áp", "hay động viên"], loves: "bánh kếp, bánh quy và tiệm đông khách",
       },
       {
-        img: "oscar", name: "Oscar", role: "9 tuổi, cậu hàng xóm tò mò", age: "9 tuổi",
+        id: "oscar", name: "Oscar", role: "9 tuổi, cậu hàng xóm tò mò", age: "9 tuổi",
         about: "Cậu bé nhà bên đeo kính tròn, cái gì cũng hỏi vì sao, và lúc nào cũng có trò mới để khoe Rosie.",
         traits: ["tò mò", "lanh lợi", "thích phiêu lưu"], loves: "thí nghiệm, xếp hình và bánh mì của bà June",
       },
       {
-        img: "alfie", name: "Alfie", role: "4 tuổi, bắt chước mọi thứ", age: "4 tuổi",
+        id: "alfie", name: "Alfie", role: "4 tuổi, bắt chước mọi thứ", age: "4 tuổi",
         about: "Em trai Rosie ai làm gì cũng bắt chước theo. Em mặc bộ đồ khủng long xanh gần như ngày nào cũng mặc, và đi đâu cũng mang theo chiếc thìa gỗ.",
         traits: ["ham chơi", "tinh nghịch", "tình cảm"], loves: "bộ đồ khủng long, chiếc thìa gỗ và chị gái",
       },
       {
-        img: "june", name: "Grandma June", role: "làm vườn, hay nói tục ngữ", age: "69 tuổi",
+        id: "june", name: "Grandma June", role: "làm vườn, hay nói tục ngữ", age: "69 tuổi",
         about: "Bà của Rosie chăm khu vườn, nướng bánh mì, và lúc nào cũng có một câu tục ngữ hợp chuyện. Bà luôn sẵn lòng giúp một tay.",
         traits: ["hiền hậu", "thông thái", "hào phóng"], loves: "khu vườn, bánh mì mới nướng và uống trà cùng bạn bè",
       },
       {
-        img: "marmalade", name: "Marmalade", role: "cô mèo vàng kiêu kỳ", age: "Mèo của Claire",
+        id: "marmalade", name: "Marmalade", role: "cô mèo vàng kiêu kỳ", age: "Mèo của Claire",
         about: "Cô mèo vàng kiêu kỳ, tin chắc chiếc sofa là của mình. Cô sẵn lòng “go with the flow”, miễn là dòng chảy dừng ở chỗ có nắng.",
         traits: ["kiêu kỳ", "lười biếng", "ngọt ngào ngầm"], loves: "chiếc sofa, cửa sổ đầy nắng và được khen",
       },
+      {
+        id: "leo", name: "Leo", role: "23 tuổi, cậu của Rosie, mới đi làm", age: "23 tuổi",
+        about: "Cậu của Rosie vừa đi làm ở văn phòng. Cậu cao lêu nghêu, hơi vụng mà lúc nào cũng cố hết sức, nên hay hiểu ra một thành ngữ sau một phen lúng túng.",
+        traits: ["nhiệt tình", "hay run", "lạc quan"], loves: "làm tốt việc được giao và trò chuyện với Maya",
+      },
+      {
+        id: "maya", name: "Maya", role: "22 tuổi, sinh viên, bạn thân của Leo", age: "22 tuổi",
+        about: "Maya là sinh viên, đi đâu cũng đeo tai nghe. Là bạn thân của Leo, cô biết lắng nghe, nghĩ nhanh và luôn nói thật với cậu.",
+        traits: ["thân thiện", "nhanh trí", "thẳng thắn"], loves: "âm nhạc, việc học và bạn bè",
+      },
+      {
+        id: "harper", name: "Ms. Harper", role: "56 tuổi, giám đốc công ty", age: "56 tuổi",
+        about: "Bà Harper điều hành công ty. Bà nghiêm chuyện đúng hạn nhưng luôn công bằng, và hay dùng đúng một thành ngữ để nói trúng điều cần nói.",
+        traits: ["điềm tĩnh", "nghiêm khắc", "công bằng"], loves: "kế hoạch rõ ràng và việc làm đến nơi đến chốn",
+      },
+      {
+        id: "pike", name: "Mr. Pike", role: "52 tuổi, ông hàng xóm thích khoe", age: "52 tuổi",
+        about: "Ông hàng xóm cái gì cũng phải to nhất, xịn nhất. Mấy mưu vặt của ông thường kết thúc bằng việc chính ông bị cười.",
+        traits: ["khoác lác", "láu cá", "làm quá"], loves: "khoe của và đeo nơ",
+      },
+      {
+        id: "biscuit", name: "Biscuit", role: "chú chó lông xù vui tính", age: "Chó của ông",
+        about: "Chú chó nhỏ lông xù của ông Arthur. Chỗ nào có đồ ăn là có Biscuit, và thành ngữ nào nói về con vật chú cũng tưởng là nói mình.",
+        traits: ["trung thành", "hiếu động", "tham ăn"], loves: "quà vặt, đi dạo và ông, trừ tiếng vĩ cầm",
+      },
+      {
+        id: "ivy", name: "Ivy", role: "11 tuổi, chị họ mê đọc sách", age: "11 tuổi",
+        about: "Chị họ của Rosie đọc đủ thứ và thích giải thích. Ai hiểu sai một thành ngữ là Ivy đã có sẵn câu trả lời.",
+        traits: ["ham đọc", "thông minh", "hay giúp"], loves: "sách dày và được hỏi bài",
+      },
+      {
+        id: "tilly", name: "Tilly", role: "8 tuổi, mê bóng đá", age: "8 tuổi",
+        about: "Bạn cùng lớp của Rosie, đi đâu cũng ôm quả bóng. Chơi gì Tilly cũng muốn thắng, kể cả trò đánh vần.",
+        traits: ["hiếu thắng", "năng nổ", "gan dạ"], loves: "bóng đá, chạy thi và chiến thắng",
+      },
+      {
+        id: "jasper", name: "Jasper", role: "15 tuổi, anh họ tuổi teen", age: "15 tuổi",
+        about: "Anh họ của Rosie việc gì cũng để mai. Câu nào anh cũng đáp tỉnh bơ, nhưng thật ra anh tốt bụng hơn vẻ ngoài.",
+        traits: ["thong thả", "hay mỉa", "ra vẻ ngầu"], loves: "ván trượt, ngủ nướng và những câu đối đáp",
+      },
+      {
+        id: "dalton", name: "Mr. Dalton", role: "47 tuổi, thầy giáo của Rosie", age: "47 tuổi",
+        about: "Thầy giáo của Rosie hiền và kiên nhẫn, lúc nào cũng đi tìm cặp kính đang nằm trên đầu mình.",
+        traits: ["hiền", "kiên nhẫn", "đãng trí"], loves: "một câu hỏi hay và hộp phấn mới",
+      },
+      {
+        id: "dani", name: "Coach Dani", role: "31 tuổi, huấn luyện viên", age: "31 tuổi",
+        about: "Huấn luyện viên của khu phố, còi lúc nào cũng sẵn. Thành ngữ nào từ sân bóng hay đường chạy là cô diễn cho xem.",
+        traits: ["năng nổ", "thẳng tính", "hay cổ vũ"], loves: "chạy buổi sáng, chơi đồng đội và tiếng còi thật to",
+      },
+      {
+        id: "amara", name: "Dr. Amara", role: "44 tuổi, bác sĩ của khu phố", age: "44 tuổi",
+        about: "Bác sĩ mà cả phố tìm đến. Cô nghe trước đã, rồi giải thích một thành ngữ về sức khỏe nhẹ nhàng như lúc cặp nhiệt độ.",
+        traits: ["điềm đạm", "chu đáo", "hiểu biết"], loves: "bệnh nhân khỏe mạnh và một tách trà yên tĩnh",
+      },
+      {
+        id: "grace", name: "Officer Grace", role: "35 tuổi, cảnh sát khu phố", age: "35 tuổi",
+        about: "Cô thuộc tên từng người trong phố. Ai bị bắt quả tang thì người bắt thường là cô Grace.",
+        traits: ["công bằng", "nhanh mắt", "thân thiện"], loves: "phố xá yên ổn và những câu trả lời thật",
+      },
+      {
+        id: "joe", name: "Farmer Joe", role: "61 tuổi, chủ nông trại", age: "61 tuổi",
+        about: "Bác Joe trông nông trại bằng đôi tay to và tiếng cười còn to hơn. Chuyện mưa nắng, con vật, câu nói của nhà nông bác đều rành.",
+        traits: ["xởi lởi", "thực tế", "hào phóng"], loves: "đàn vật nuôi, trời đẹp và chú ngựa Clover",
+      },
+      {
+        id: "pennington", name: "Mrs. Pennington", role: "63 tuổi, mê buôn chuyện", age: "63 tuổi",
+        about: "Bà hàng xóm có mái tóc cao nhất và nhiều tin nhất phố. Có chuyện gì xảy ra là bà đã kể cho ba người rồi.",
+        traits: ["hay chuyện", "tò mò", "tốt bụng"], loves: "buôn chuyện, cài áo và chú vẹt Pepper",
+      },
+      {
+        id: "pepper", name: "Pepper", role: "chú vẹt nghe gì nhại nấy", age: "Vẹt của bà Pennington",
+        about: "Chú vẹt xám của bà Pennington nghe được gì cũng nhại lại đúng lúc không nên nhại. Khoái nhất là nhại thành ngữ.",
+        traits: ["ồn ào", "lém lỉnh", "sáng dạ"], loves: "được chú ý, hạt ngon và nói câu cuối cùng",
+      },
+      {
+        id: "clover", name: "Clover", role: "chú ngựa lùn bướng bỉnh", age: "Ngựa của bác Joe",
+        about: "Chú ngựa lùn màu hạt dẻ, bờm xõa che mắt. Thành ngữ nào về ngựa là Clover lóc cóc chạy ra, mà không phải về ngựa chú cũng ra.",
+        traits: ["hiền", "bướng", "đáng yêu"], loves: "cà rốt, được chải lông và ngủ trưa",
+      },
+      {
+        id: "nina", name: "Nina", role: "29 tuổi, kế toán cẩn thận", age: "29 tuổi",
+        about: "Đồng nghiệp của Claire giữ sổ sách cho công ty và hay lo xa, nên lúc nào cũng có sẵn phương án dự phòng.",
+        traits: ["cẩn thận", "ngăn nắp", "hay lo"], loves: "con số khớp sổ và kế hoạch dự phòng",
+      },
     ],
-    familyUi: { open: "Xem thêm về", traits: "Tính cách", loves: "Thích", says: "Trong phim", inBook: "Trong Book 1", films: "{n} phim", close: "Đóng", prev: "Người trước", next: "Người sau" },
+    familyUi: { open: "Xem thêm về", traits: "Tính cách", loves: "Thích", says: "Trong truyện", inBook: "Trong Book {b}", count: "{n} thành ngữ", close: "Đóng", prev: "Người trước", next: "Người sau" },
     bookIntro: "Book 1: Everyday Favorites",
     authorsTitle: "Nhóm tác giả",
     authorsSub: "Bốn giảng viên đại học ở Hà Nội, cùng dạy học, làm công cụ học tập và nghiên cứu cách người học tiếp thu.",
