@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Máy làm học liệu hỏi trước khi nhận việc mới: admin đang cho làm giáo trình nào (mỗi lúc một giáo trình).
+"""Máy làm học liệu hỏi trước khi nhận việc mới: admin đang cho làm giáo trình nào, tích những món nào.
 
-Chọn ở trang quản trị «Học liệu». Giáo trình nào cũng dùng được tệp này:
-  Python   from toi_luot import toi_luot ; if toi_luot("hsk"): ...
-  shell    python3 toi_luot.py hsk || exit 0
-Không hỏi được web thì theo lần hỏi được gần nhất; chưa hỏi được lần nào thì coi là English Idioms.
+Chọn ở trang quản trị «Học liệu». Mỗi lúc một giáo trình, và chỉ làm món được tích. Giáo trình nào cũng dùng được tệp này:
+  Python   from toi_luot import toi_luot ; if toi_luot("hsk", "pictures"): ...
+  shell    python3 toi_luot.py hsk pictures || exit 0
+Mã món là khoá trong apps/web/src/lib/courseItems.ts (pictures, audio, film, live, song, shorts, cards, flipbook…).
+Không hỏi được web thì theo lần hỏi được gần nhất; chưa hỏi được lần nào thì coi là English Idioms, món nào cũng được.
 """
 import json, os, sys, time, urllib.request
 
@@ -17,40 +18,51 @@ _said = {}
 
 def ask(url):
     with urllib.request.urlopen(url, timeout=10) as r:
-        return json.load(r)["course"]
+        answer = json.load(r)
+    return {"course": answer["course"], "items": answer.get("items")}
 
 
 def dang_lam():
-    """Mã giáo trình máy được làm lúc này."""
+    """{"course": giáo trình máy được làm, "items": món được tích, hoặc None nếu web chưa có bảng tích}."""
     own = os.environ.get("LIMIO_DANG_LAM_URL")
     for url in [own] if own else [h + "/api/ops/dang-lam" for h in HOSTS]:
         try:
-            course = ask(url)
+            answer = ask(url)
         except Exception:
             continue
         try:
             os.makedirs(os.path.dirname(CACHE), exist_ok=True)
             with open(CACHE, "w") as f:
-                f.write(course)
+                json.dump(answer, f)
         except OSError:
             pass
-        return course
+        return answer
     try:
         with open(CACHE) as f:
-            return f.read().strip() or DEFAULT
-    except OSError:
-        return DEFAULT
+            answer = json.load(f)
+        return {"course": answer["course"], "items": answer.get("items")}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"course": DEFAULT, "items": None}
 
 
-def toi_luot(course=DEFAULT):
-    """True nếu tới lượt giáo trình này. Chỉ ghi nhật ký lúc đổi trạng thái."""
+def mon_duoc_lam(course=DEFAULT):
+    """Các món máy được làm lúc này của giáo trình: None = món nào cũng được; tập rỗng = nghỉ."""
     now = dang_lam()
-    mine = now == course
-    if _said.get(course, True) != mine:
-        print(time.strftime("%H:%M"), "tới lượt lại, làm tiếp" if mine else f"tạm nghỉ: admin đang cho máy làm {now}", flush=True)
-    _said[course] = mine
-    return mine
+    if now["course"] != course:
+        return set()
+    return None if now["items"] is None else set(now["items"])
+
+
+def toi_luot(course=DEFAULT, *items):
+    """True nếu máy được làm: đúng lượt giáo trình, và ít nhất một trong các món nêu ra được tích. Ghi nhật ký lúc đổi."""
+    allowed = mon_duoc_lam(course)
+    ok = allowed is None or bool(allowed & set(items) if items else allowed)
+    if _said.get((course, items), True) != ok:
+        what = " ".join(items) or course
+        print(time.strftime("%H:%M"), f"được làm lại: {what}" if ok else f"tạm nghỉ: admin chưa cho làm {what} ({course})", flush=True)
+    _said[(course, items)] = ok
+    return ok
 
 
 if __name__ == "__main__":
-    sys.exit(0 if toi_luot(sys.argv[1] if len(sys.argv) > 1 else DEFAULT) else 1)
+    sys.exit(0 if toi_luot(*(sys.argv[1:] or [DEFAULT])) else 1)

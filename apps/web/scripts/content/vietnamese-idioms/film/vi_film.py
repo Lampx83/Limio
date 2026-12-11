@@ -280,7 +280,8 @@ def main():
     enqueue(todo)
     try:
         while any(not st.get(k, {}).get("file") and not st.get(k, {}).get("err") for k in todo):
-            if not toi_luot("vietnamese-idioms"):          # giáo trình khác đang được làm: trả GPU, đợi
+            mon = {"cast": ("portraits",), "clips": ("film",)}.get(stage, ("film", "pictures"))
+            if not toi_luot("vietnamese-idioms", *mon):    # admin chưa cho làm món này: trả GPU, đợi
                 rotate(False); time.sleep(60); continue
             rotate(stage == "clips")
             if not take(todo): time.sleep(45)

@@ -79,7 +79,7 @@ def main():
     t0 = time.time()
     while time.time() - t0 < HAN:
         for n in range(1, N + 1):
-            if due(n) and toi_luot("vietnamese-idioms"):
+            if due(n) and toi_luot("vietnamese-idioms", "film"):
                 try: build(n)
                 except subprocess.CalledProcessError as e: print(time.strftime("%H:%M"), "lỗi dựng", n, e, flush=True)
         done = sum(os.path.exists(film(n)) for n in range(1, N + 1))
