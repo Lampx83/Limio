@@ -81,7 +81,7 @@ function NowList({ title, steps }: { title: string; steps: StepView[] }) {
 }
 
 /** Quy trình sinh học liệu của một giáo trình: đang làm gì, rồi từng bước theo thứ tự phụ thuộc. */
-export function ProcessFlow({ course }: { course: CourseSummary }) {
+export function ProcessFlow({ course, busyWith }: { course: CourseSummary; busyWith?: string }) {
   const steps = course.steps;
   const running = steps.filter((s) => s.status === "run");
   const stages = [...new Set(steps.map((s) => s.stage))].sort((a, b) => a - b);
@@ -95,6 +95,11 @@ export function ProcessFlow({ course }: { course: CourseSummary }) {
       </div>
 
       <div className="space-y-3 rounded-lg border border-token p-3 text-sm" aria-label="Lúc này">
+        {busyWith && (
+          <p className="banner-info">
+            <b>Tạm nghỉ:</b> máy đang được giao cho {busyWith}. Đổi ở ô «Máy đang làm giáo trình» đầu trang.
+          </p>
+        )}
         {!course.machineAt ? (
           <p>
             <b>Chưa chạy tự động:</b> chưa máy nào của giáo trình này báo đang làm bước nào. Sơ đồ dưới chỉ cho biết đã có đến đâu.

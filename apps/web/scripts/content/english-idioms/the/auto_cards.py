@@ -14,6 +14,9 @@ import sys
 import tempfile
 import time
 
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
 
@@ -236,7 +239,8 @@ def main():
     from vidgen import call
     while True:
         try:
-            once(call)
+            if toi_luot():
+                once(call)
         except Exception as e:                              # lỗi thì lượt sau làm lại
             print(time.strftime("%H:%M"), "chưa dựng được:", f"{type(e).__name__}: {e}"[:300], flush=True)
         time.sleep(EVERY)

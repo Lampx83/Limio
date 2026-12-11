@@ -13,6 +13,9 @@ import subprocess
 import sys
 import time
 
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+
 HOME = os.path.expanduser("~")
 SONG = os.path.join(HOME, "song")
 FILM = os.path.join(HOME, "idiom-film", "out")
@@ -149,7 +152,7 @@ def put_in_place(song, work):
     subprocess.run([sys.executable, os.path.join(SONG, "code", "studio_assets.py"), song["studio"]], check=True, timeout=3600)
 
 
-def once():
+def once(go=lambda: True):
     verdicts = read(os.path.join(FILM, "soat.json"), {})
     state = read(STATE, {})
     for song in songs():
@@ -163,6 +166,8 @@ def once():
         stamp = h.hexdigest()[:12]
         if not due(state.get(song["id"], {}), stamp, time.time()):
             continue
+        if not go():
+            return
         try:
             listen(good, state)
             print(time.strftime("%H:%M"), "dựng lại bài hát", song["id"], flush=True)
@@ -203,7 +208,7 @@ def main():
         return install()
     while True:
         try:
-            once()
+            once(toi_luot)
         except Exception as e:
             print(time.strftime("%H:%M"), "lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         time.sleep(EVERY)

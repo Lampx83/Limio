@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
 import { isAdmin } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
+import { getActiveCourse } from "@/lib/activeCourse";
 import { buildBooks, statsFor } from "@/lib/contentProgress";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
+import { ActiveCourse } from "./ActiveCourse";
 import { courseOfProject, loadFlows, loadLessonRows, loadProfiles, loadWords, summarizeCourses, type CourseSummary } from "./loadMaterials";
 import { BooksTable, CoursePicker, ItemBrowser, LessonMatrix, OverallBox, ViewTabs, type View } from "./Materials";
 import { Detail, Dot, loadProjects, Overview, WorkerBoard, withIdiomContent } from "./Pipeline";
@@ -22,12 +24,12 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   if (!userId) redirect("/signin?next=/admin/tien-do-hoc-lieu");
   if (!(await isAdmin(userId))) redirect("/");
 
-  const [projects, profiles] = await Promise.all([loadProjects(), loadProfiles()]);
+  const [projects, profiles, active] = await Promise.all([loadProjects(), loadProfiles(), getActiveCourse()]);
   const [rows, flows] = await Promise.all([loadLessonRows(profiles), loadFlows(profiles)]);
   const courses = summarizeCourses(profiles, rows, flows, projects, Date.now());
 
   // đường dẫn cũ chỉ có ?book=english-idioms-1
-  const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), "english-idioms"];
+  const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), active];
   const course = wanted.map((k) => courses.find((c) => c.key === k)).find(Boolean) ?? courses[0]!;
   const view: View = searchParams.xem === "bai" ? "bai" : "tong";
 
@@ -38,12 +40,13 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
         <h1 className="text-h1">Học liệu</h1>
         <p className="text-caption">Chọn giáo trình để xem đang làm gì, làm đến đâu và từng bài đang có gì.</p>
       </div>
-      <CoursePicker courses={courses} selected={course.key} view={view} />
+      <ActiveCourse courses={courses} active={active} />
+      <CoursePicker courses={courses} selected={course.key} view={view} active={active} />
       <ViewTabs course={course} view={view} />
       {view === "tong" ? (
         <>
           <OverallBox title={course.title} overall={course.overall} />
-          <ProcessFlow course={course} />
+          <ProcessFlow course={course} busyWith={course.key === active ? undefined : (courses.find((c) => c.key === active)?.title ?? active)} />
           <BooksTable course={course} />
           <Machines projects={projects.filter((p) => courseOfProject(p) === course.key)} selected={searchParams.book} />
         </>

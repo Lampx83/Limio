@@ -34,6 +34,9 @@ import time
 
 import ship_book
 
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+
 HOME = os.path.expanduser("~")
 FILM = os.path.join(HOME, "idiom-film")
 TEMPLATES = os.path.join(HOME, "idiom-templates")
@@ -355,7 +358,8 @@ def main(argv):
         return 0 if state and (state.get("ship") or {}).get("done") else 1
     while True:
         try:
-            last = once(read(os.path.join(STATE_DIR, "latest.json")) or last)
+            if toi_luot():
+                last = once(read(os.path.join(STATE_DIR, "latest.json")) or last)
         except Exception as e:  # noqa: BLE001 — lượt lỗi thì thử lại lượt sau, không dừng dịch vụ
             print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         if argv[:1] == ["once"]:

@@ -15,12 +15,17 @@ function Bar({ pct }: { pct: number }) {
 
 const tab = (on: boolean) => `rounded-lg border px-3 py-2 ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`;
 
-export function CoursePicker({ courses, selected, view }: { courses: CourseSummary[]; selected: string; view: View }) {
+export function CoursePicker({ courses, selected, view, active }: { courses: CourseSummary[]; selected: string; view: View; active: string }) {
   return (
     <nav aria-label="Chọn giáo trình" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
       {courses.map((c) => (
         <a key={c.key} href={`?khoa=${c.key}${view === "bai" ? "&xem=bai" : ""}`} aria-current={c.key === selected ? "page" : undefined} className={tab(c.key === selected)}>
-          <div className="text-sm font-semibold">{c.title}</div>
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="text-sm font-semibold">{c.title}</span>
+            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c.key === active ? "bg-emerald-600 text-white" : "bg-[rgb(var(--surface-muted))] text-muted"}`}>
+              {c.key === active ? "Máy đang làm" : "Tạm nghỉ"}
+            </span>
+          </div>
           <div className="text-h2 tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</div>
           <Bar pct={c.overall.pct ?? 0} />
           <div className="mt-1 text-caption">
