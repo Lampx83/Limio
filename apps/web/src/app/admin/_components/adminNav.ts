@@ -28,6 +28,7 @@ export const ADMIN_SECTIONS = {
       { label: "Nhóm danh mục", href: "/admin/catalog-sections" },
       { label: "Skill", href: "/admin/skills" },
       { label: "Học liệu", href: "/admin/tien-do-hoc-lieu" },
+      { label: "Tạo khoá mới", href: "/admin/tao-khoa" },
     ],
   },
   commerce: {
