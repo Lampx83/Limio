@@ -134,5 +134,11 @@ class TranhMuc(unittest.TestCase):
         self.assertEqual(got["items"], ["tranh mực «see red» · Bộ 3 · Book 13 · Lesson 63"])
 
 
+class GiuClip(unittest.TestCase):
+    def test_dang_giu_thi_ghi_tam_dung_va_ly_do(self):
+        got = m.videos([], set(), "", IDIOMS, {}, "xong fam-marmalade_b13-c2 160s\n", held="đợi vẽ tranh xong")["live"]
+        self.assertEqual((got["label"], got["note"]), ("Tạm dừng", "đợi vẽ tranh xong"))
+
+
 if __name__ == "__main__":
     unittest.main()

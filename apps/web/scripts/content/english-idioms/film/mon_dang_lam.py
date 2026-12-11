@@ -94,9 +94,9 @@ def images(flying, rows, label_run="Đang vẽ"):
 PAUSED = "hàng video đang tạm dừng ở Vidgen để làm ảnh trước"
 
 
-def videos(running_keys, paused_kinds, worker_log, idiom_of, review, books_log=""):
+def videos(running_keys, paused_kinds, worker_log, idiom_of, review, books_log="", held=""):
     """Bước clip và chân dung cử động. running_keys: mã việc video đang chạy; paused_kinds: loại việc đang bị tạm dừng;
-    worker_log: đuôi nhật ký thợ Book 1; review: {mã ảnh: lỗi} những ảnh máy soát bỏ, chờ người xem; books_log: đuôi nhật ký thợ Book 2–35."""
+    worker_log: đuôi nhật ký thợ Book 1; review: {mã ảnh: lỗi} những ảnh máy soát bỏ, chờ người xem; books_log: đuôi nhật ký thợ Book 2–35; held: lý do đang giữ clip chân dung."""
     out = {}
     for key in running_keys:
         it = item(key, idiom_of)
@@ -115,6 +115,8 @@ def videos(running_keys, paused_kinds, worker_log, idiom_of, review, books_log="
             out["clips"] = step_info("wait", "Đang chờ ảnh", [clip["text"]], note, clip["short"])
         elif paused:
             out["clips"] = step_info("paused", "Tạm dừng", note=PAUSED)
+    if "live" not in out and held:
+        out["live"] = step_info("paused", "Tạm dừng", note=held)
     if "live" not in out and "idiom-film-b" in paused_kinds:
         out["live"] = step_info("paused", "Tạm dừng", note=PAUSED)
     if "live" not in out:   # thầy 11/12/2026: «đang làm dần là sao???» — giữa hai clip vẫn phải ghi tên người
