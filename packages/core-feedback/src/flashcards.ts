@@ -56,7 +56,7 @@ export interface QueueCard {
   exampleMeaning?: string;
   note?: string;
   audioUrl?: string;
-  /** Tranh minh hoạ nghĩa; chỉ hiện ở mặt sau. */
+  /** Tranh minh hoạ, chỉ hiện ở mặt sau khi ôn. */
   imageUrl?: string;
   /** Câu tình huống: đọc rồi nhớ ra từ hay cụm hợp nhất. */
   situation?: string;

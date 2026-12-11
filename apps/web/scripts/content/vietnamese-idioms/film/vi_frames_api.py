@@ -17,6 +17,7 @@ import vi_film
 from vi_film import st, save, path_of, needs, body_for, expect_of, neg_for, OUT
 from vi_soat import problems_of
 from vidgen import call, BASE, KEY
+from toi_luot import toi_luot
 
 QUALITY = os.environ.get("QUALITY", "fast")     # «fast» = Lightning 4 bước, cách English đo trên FIT1: 246 s/ảnh 1920×1080, VRAM đỉnh 11,3/12 GB
 BUSY = ("queued", "running")
@@ -103,11 +104,14 @@ def fetch(key, iid):
 
 def step(todo):
     """Một vòng: gửi mục chưa gửi, nhận mục đã xong. Trả số mục còn dở."""
-    for k in todo:
-        s = st.get(k, {})
-        if not s.get("file") and not s.get("image_id") and not s.get("err"): submit(k)
+    new = [k for k in todo if not any(st.get(k, {}).get(f) for f in ("file", "image_id", "err"))]
+    wait = 0
+    if new and toi_luot("vietnamese-idioms"):
+        for k in new: submit(k)
+    else:
+        wait = len(new)                              # chưa tới lượt: không gửi việc mới, vẫn nhận ảnh đã gửi
     pend = {st[k]["image_id"]: k for k in todo if st.get(k, {}).get("image_id") and not st[k].get("file")}
-    if not pend: return 0
+    if not pend: return wait
     by = {i["id"]: i for i in call("GET", "/images").get("items", [])}
     left = 0
     for iid, k in pend.items():
@@ -126,7 +130,7 @@ def step(todo):
             st[k] = {"soat": n, "loi_soat": bad, **({"err": "cần người xem: " + ", ".join(bad)} if n >= SOAT_TRIES else {})}
             save(); print("soát", k, ":", ", ".join(bad), flush=True); left += 1; continue
         st[k] = {"file": p, "via": "fit1-api", "quality": st[k].get("quality", QUALITY)}; save(); print("xong", k, flush=True)
-    return left
+    return left + wait
 
 
 def recheck(ns):

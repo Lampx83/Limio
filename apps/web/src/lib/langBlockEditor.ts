@@ -18,7 +18,9 @@ export interface VocabEditorItem {
   exampleMeaning: string;
   note: string;
   audioUrl: string;
-  /** Trường form không sửa (tranh, audio câu ví dụ…): giữ lại để lưu không làm mất. */
+  /** Tranh do công cụ gắn: form không sửa, chỉ giữ lại để lưu không làm mất. */
+  imageUrl?: string;
+  /** Trường khác form không sửa (audio câu ví dụ, mốc giây, tình huống): giữ lại để lưu không làm mất. */
   keep?: Record<string, unknown>;
 }
 export interface VocabEditorValue {
@@ -68,7 +70,7 @@ export const emptyTurn = (): TurnEditorItem => ({
   audioUrl: "",
 });
 
-const VOCAB_KEPT = ["imageUrl", "exampleAudioUrl", "trackStartSec", "situation"] as const;
+const VOCAB_KEPT = ["exampleAudioUrl", "trackStartSec", "situation"] as const;
 const kept = (it: Record<string, unknown>) => {
   const keep = Object.fromEntries(VOCAB_KEPT.filter((k) => it[k] !== undefined && it[k] !== "").map((k) => [k, it[k]]));
   return Object.keys(keep).length ? { keep } : {};
@@ -94,6 +96,7 @@ export function vocabEditorFromPayload(payload: unknown): VocabEditorValue {
     exampleMeaning: s(it.exampleMeaning),
     note: s(it.note),
     audioUrl: s(it.audioUrl),
+    ...(s(it.imageUrl) ? { imageUrl: s(it.imageUrl) } : {}),
     ...kept(it),
   }));
   return {
@@ -123,6 +126,7 @@ export function vocabPayloadFromEditor(v: VocabEditorValue) {
     put(row, "exampleMeaning", i.exampleMeaning);
     put(row, "note", i.note);
     put(row, "audioUrl", i.audioUrl);
+    put(row, "imageUrl", i.imageUrl ?? "");
     Object.assign(row, i.keep);
     out.items.push(row);
   }

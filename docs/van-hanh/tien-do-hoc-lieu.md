@@ -1,5 +1,87 @@
 # Trang «Tiến độ học liệu» (admin)
 
+## Từ 11/12/2026: một trang «Học liệu» cho mọi giáo trình
+
+Địa chỉ `/admin/tien-do-hoc-lieu` (trang `/admin/thanh-phan-hoc-lieu` cũ chuyển về đây). Chọn giáo trình bằng `?khoa=<mã>`, `&xem=bai` để xem từng bài.
+
+Trang có: tổng phần trăm (chữ và bài học 15, tranh 15, phim và video 50, sách và sản phẩm kèm 20), **sơ đồ quy trình sinh học liệu** (bước nào cần bước nào, đã xong / đang làm / đang chờ / lỗi / chưa có, đang làm đúng món nào), bảng từng Book đã có gì trên web, và từng bài.
+
+### Giáo trình khai bằng dữ liệu
+
+Khuôn chung các bước (`STANDARD_STEPS`) và bốn giáo trình có sẵn ở `apps/web/src/lib/courseProfiles.ts`. Khoá các bước: `idioms` (danh sách mục học), `script`, `web`, `audio`, `ipa`, `exercises`, `pictures`, `portraits`, `live`, `frames`, `clips`, `assemble`, `publish`, `song`, `shorts`, `cards`, `ar`, `models3d`, `flipbook`, `landing`.
+
+**Thêm giáo trình mới không cần sửa mã:** thêm một dòng bảng `SiteSetting`, khoá `course-materials:<mã>`, giá trị JSON:
+
+```json
+{
+  "title": "Toán 6",
+  "courses": "^toan-6-tap-[0-9]+$",
+  "book": { "in": "slug", "match": "^toan-6-tap-([0-9]+)$", "number": "$1", "label": "Tập $1" },
+  "plannedBooks": 2,
+  "unit": "mục",
+  "landing": "/toan-6",
+  "steps": { "ar": { "skip": true }, "script": { "label": "Kịch bản video" } }
+}
+```
+
+Chỉ `title` và `courses` là bắt buộc. Không khai `book` thì mỗi khoá là một Book. `steps` để đổi tên, đổi phụ thuộc (`needs`) hoặc bỏ (`skip`) một bước. Dòng trùng mã giáo trình có sẵn thì ghi đè từng trường.
+
+### Số liệu lấy ở đâu
+
+- Đếm thẳng từ database, không cần luồng nào gửi: danh sách mục học, bài trên web, tiếng đọc, bài tập, tranh, phim/video trên bài, sách lật.
+- English Idioms lấy số chi tiết từ `d/index.json` của trang «từng thành ngữ» (`xem/build_xem.py`).
+- Còn lại do máy làm học liệu báo.
+
+### Mỗi lúc máy chỉ làm một giáo trình
+
+Chọn ở ô «Máy đang làm giáo trình» đầu trang Học liệu (lưu ở `SiteSetting`, khoá `content-workers:active-course`, chưa chọn thì là `english-idioms`). Đổi là có hiệu lực, không cần deploy.
+
+**Máy nào sinh học liệu cũng phải hỏi trước khi nhận việc mới:** `GET /api/ops/dang-lam` trả `{"course": "english-idioms"}`. Dùng sẵn `apps/web/scripts/content/english-idioms/toi_luot.py` (chép cạnh mã của máy):
+
+```python
+from toi_luot import toi_luot
+if toi_luot("hsk"):
+    lam_viec_ke_tiep()
+```
+
+```bash
+python3 toi_luot.py hsk || exit 0
+```
+
+Việc đang dở thì làm nốt, không huỷ. Không hỏi được web thì theo lần hỏi được gần nhất. Máy chỉ đăng hay gắn thứ đã làm xong, và máy báo tiến độ, không cần hỏi.
+
+Máy English Idioms đã hỏi: trên 232 `idiom-film`, `idiom-books-film`, `idiom-build`, `idiom-shorts`, `idiom-song`, `idiom-the`, `idiom-book`; trên 224 cron `tranh-tu-dong.sh`, `ve-lai.sh`.
+
+### Máy báo đang làm gì
+
+Gửi `Project` JSON lên Redis (`ops:content-progress:<mã dự án>`), `course` là mã giáo trình:
+
+```json
+{
+  "id": "hsk-may",
+  "title": "HSK · máy làm học liệu",
+  "updatedAt": "2026-12-11T16:00:00Z",
+  "course": "hsk",
+  "steps": [{ "key": "song", "done": 0, "total": 9, "unit": "bài" }],
+  "workers": [
+    {
+      "name": "hsk-film", "host": "232", "job": "Quay phim bài khoá", "file": "worker.py", "state": "busy",
+      "steps": { "clips": { "state": "run", "label": "Đang quay", "items": ["clip cảnh 1 · HSK 1 · Chủ đề 3"], "note": "" } }
+    }
+  ]
+}
+```
+
+- `workers[].steps.<bước>.state`: `run` đang làm, `wait` đang chờ, `error` lỗi, `paused` tạm dừng, `auto` máy bật chờ việc. `items` ghi rõ món: khoá, Book, bài. Lỗi hay dừng thì `note` ghi lý do.
+- `steps[]`: số đo của một bước (thay số đếm từ database). Chỉ gửi số đo được.
+- Gửi lại ít nhất 30 phút một lần: quá 90 phút im thì trang không nói máy đang làm gì nữa.
+
+Gửi (chạy trên server 224):
+
+```bash
+docker exec -i feedbackme-redis-1 redis-cli -x SET ops:content-progress:hsk-may < du-an.json
+```
+
 Địa chỉ: `/admin/tien-do-hoc-lieu` (chỉ Platform Admin; mục «Tiến độ học liệu» trong menu admin, nhóm Catalog).
 
 Trang theo dõi việc **sinh học liệu cho nhiều môn/khoá**. Mỗi môn là một «dự án» tự đẩy bảng tiến độ của mình lên Redis; trang chỉ hiển thị, không biết gì riêng về môn nào.

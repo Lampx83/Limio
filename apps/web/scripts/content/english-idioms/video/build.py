@@ -9,6 +9,9 @@ fetch.py trên 224 đọc các việc đã xong, tải về và thay video trong
 """
 import hashlib, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
 
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "film"), os.path.join(HERE, "..", "media")]
 from vidgen import call
@@ -227,7 +230,7 @@ def may_build(entry, now):
     return entry.get("tries", 0) < 3 or now - entry.get("failed_at", 0) >= LATER
 
 
-def once(state):
+def once(state, go=lambda: True):
     verdicts = read(os.path.join(OUT, "soat.json"))
     def save():
         with open(STATE + ".tmp", "w") as f: json.dump(state, f, ensure_ascii=False, indent=1)
@@ -238,7 +241,7 @@ def once(state):
         entry = state.get(str(lesson))
         if not entry or entry.get("fp") != fp: entry = state[str(lesson)] = {"fp": fp, "tries": 0}
         if not entry.get("files"):
-            if not may_build(entry, time.time()): continue
+            if not may_build(entry, time.time()) or not go(): continue
             try:
                 entry["files"] = assemble(lesson); entry["built"] = int(time.time()); save(); print("ráp xong bài", lesson, flush=True)
             except Exception as e:
@@ -280,7 +283,7 @@ def main():
     if sys.argv[1:] == ["install"]: return install()
     state = read(STATE)
     while True:
-        try: once(state)
+        try: once(state, toi_luot)
         except Exception as e: print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         time.sleep(600)
 

@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
 from vidgen import call
+from toi_luot import toi_luot
 from vi_soat import problems_of
 import ship
 from jobmeta import meta
@@ -279,6 +280,8 @@ def main():
     enqueue(todo)
     try:
         while any(not st.get(k, {}).get("file") and not st.get(k, {}).get("err") for k in todo):
+            if not toi_luot("vietnamese-idioms"):          # giáo trình khác đang được làm: trả GPU, đợi
+                rotate(False); time.sleep(60); continue
             rotate(stage == "clips")
             if not take(todo): time.sleep(45)
     finally:

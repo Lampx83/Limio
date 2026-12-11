@@ -16,6 +16,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "media"))
+from toi_luot import toi_luot  # noqa: E402
 
 
 def _qwenlib():
@@ -165,6 +167,8 @@ if __name__ == "__main__":
     out_dir = os.path.join(HERE, "lessons-qwen")
     os.makedirs(out_dir, exist_ok=True)
     for n in [int(x) for x in sys.argv[1:]] or [2, 3, 4, 5]:
+        if not toi_luot("vietnamese-idioms"):
+            sys.exit("Chưa tới lượt Vietnamese Idioms: chọn giáo trình ở trang quản trị «Học liệu» rồi chạy lại.")
         les, errs = gen_lesson(n)
         les["_ghi_chu"] = "Bản nháp do Qwen soạn (06/12/2026); CHƯA được Claude hay người bản ngữ soát." + (f" Còn {len(errs)} lỗi tự động: {errs}" if errs else "")
         with open(os.path.join(out_dir, f"bai-{n:02d}.json"), "w", encoding="utf-8") as f:

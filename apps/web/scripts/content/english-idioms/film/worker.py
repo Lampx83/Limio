@@ -11,6 +11,10 @@ clip chỉ được sinh khi khung đầu cảnh đã đạt, và tiến trình 
 Chạy ngay trên 232 (không phụ thuộc máy phát triển): GENAI_LOCAL=1 FILM_OUT=~/idiom-film/out, chép film/ và media/vidgen.py sang.
 """
 import base64, hashlib, json, os, signal, subprocess, sys, time, urllib.error, urllib.parse
+
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
@@ -566,6 +570,8 @@ def serve_keys(keys, shots):
             failed[key] = time.time(); print("không soát được", key, f"{type(e).__name__}: {e}"[:300], flush=True)
         return True
     while True:
+        if not toi_luot():                                          # giáo trình khác đang được làm: trả GPU, đợi
+            rotate(False); time.sleep(60); continue
         soat.retry_errors(st, time.time())
         if soat.retry_reviews(verdicts, seeds, {k for k in st if st[k].get("file")}, time.time()): save(SEEDS, seeds); save(SOAT, verdicts)
         sweep(keys)
