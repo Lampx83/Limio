@@ -7,6 +7,8 @@
  * Xem docs/van-hanh/tien-do-hoc-lieu.md.
  */
 
+import type { Step } from "@/lib/courseMaterials";
+
 export type StageState = "done" | "partial" | "todo" | "na";
 export type Cell = { state: StageState; detail?: string; /** Tệp của ô (ảnh, audio, clip): có thì bấm chấm để xem. */ href?: string };
 export type Row = { label: string; sub?: string; cells: Record<string, Cell>; links?: { label: string; href: string }[] };
@@ -38,6 +40,10 @@ export type Project = {
   /** Báo cáo việc sinh học liệu, mới nhất trước. */
   reports?: { at: string; title: string; body?: string }[];
   notes?: string[];
+  /** Giáo trình mà dự án này thuộc về (`CourseKey`); không đặt thì đoán theo tên. */
+  course?: string;
+  /** Số đo cho ô tổng phần trăm của giáo trình: bước cùng khoá thay số đếm từ bài học, khoá mới thì thêm vào. */
+  steps?: Step[];
 };
 
 /** Các phần của một Book, là cột của bảng tổng quan. */
@@ -74,10 +80,14 @@ export const FAMILIES: Family[] = [
   { id: "english-idioms", title: "English Idioms", total: 35, bookLabel: (n) => `Book ${n}` },
   { id: "vietnamese-idioms", title: "Vietnamese Idioms", total: 12, bookLabel: (n) => `Book ${n}` },
   { id: "hsk", title: "HSK", total: 9, bookLabel: (n) => `HSK ${n}` },
+  { id: "english-global", title: "English Global", bookLabel: (n) => `Book ${n}` },
 ];
 
-export function familyOf(p: Pick<Project, "id" | "title">): Family {
+export function familyOf(p: Pick<Project, "id" | "title" | "course">): Family {
+  const declared = FAMILIES.find((f) => f.id === p.course);
+  if (declared) return declared;
   const s = `${p.id} ${p.title}`.toLowerCase();
+  if (/english[- ]global|tieng-anh|tiếng anh \d/.test(s)) return FAMILIES[3]!;
   if (/idiom/.test(s) && /vietnamese|tiếng việt/.test(s)) return FAMILIES[1]!;
   if (/idiom/.test(s)) return FAMILIES[0]!;
   if (/hsk/.test(s)) return FAMILIES[2]!;
