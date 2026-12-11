@@ -28,6 +28,21 @@ class Mon(unittest.TestCase):
     def test_chan_dung_cu_dong(self):
         self.assertEqual(m.item("fam-rosie_b3-v1", IDIOMS)["text"], "chân dung cử động Rosie · Bộ 1 · Book 3")
 
+    def test_chan_dung_cu_dong_book_2_tro_di_duoi_c(self):
+        got = m.item("fam-marmalade_b13-c2", IDIOMS)
+        self.assertEqual(got["step"], "live")
+        self.assertEqual(got["text"], "chân dung cử động mèo Marmalade · Bộ 3 · Book 13")
+
+    def test_dang_quay_chan_dung_cu_dong_thi_ghi_ten(self):
+        got = m.videos(["fam-marmalade_b13-c2"], set(), "", IDIOMS, {})["live"]
+        self.assertEqual((got["state"], got["label"], got["short"]), ("run", "Đang quay", "mèo Marmalade · Book 13"))
+
+    def test_giua_hai_clip_thi_ghi_clip_vua_xong(self):
+        log = "xong fam-rosie_b13-c2 110s\nxong nv_june_b22 150s (hàng Vidgen, FIT1)\nxong fam-joe_b13-c2 108s\ngửi hàng Vidgen (FIT1) nv_hobbs_b22 62e7\n"
+        got = m.videos([], set(), "", IDIOMS, {}, log)["live"]
+        self.assertEqual((got["state"], got["label"], got["short"]), ("wait", "Đang chờ lượt", "bác Joe · Book 13"))
+        self.assertIn("chân dung cử động bác Joe", got["items"][0])
+
     def test_ma_la_thi_bo_qua(self):
         self.assertIsNone(m.item("opt24-F", IDIOMS))
 
