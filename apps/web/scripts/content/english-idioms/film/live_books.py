@@ -1,7 +1,7 @@
 """Chân dung cử động cho nhân vật Book 2–35 (thầy 10/12/2026: «phải làm cho tất cả các book»).
 
-Khoá `fam-<id>_b<N>-c2` làm clip từ chân dung `nv_<id>_b<N>`. Người của Book 1 giữ nét diễn đã duyệt (worker.FAMILY_MOVE);
-người chưa có thì lấy nét diễn theo lứa tuổi. Không tả quần áo: mỗi Book một bộ khác, chân dung đã mang sẵn.
+Khoá `fam-<id>_b<N>-c2` làm clip từ chân dung `nv_<id>_b<N>`. Book 1 giữ nét diễn đã duyệt (worker.FAMILY_MOVE); Book 2–35
+mỗi (nhân vật, Book) một kiểu cử động riêng. Không tả quần áo: mỗi Book một bộ khác, chân dung đã mang sẵn.
 """
 import re
 
@@ -10,18 +10,95 @@ from series_cast import SERIES
 CAST = {c["id"]: c for c in SERIES}
 FEMALE = re.compile(r"\b(girl|woman|grandmother|policewoman)\b", re.I)
 PET_KIND = {"marmalade": "cat", "biscuit": "dog", "pepper": "parrot", "clover": "pony"}
-MOVES = {
-    "girl": "tilts the head with a curious look, eyes wide, then breaks into a big bright grin and nods happily",
-    "boy": "raises the eyebrows high in surprise, then breaks into a wide toothy grin and nods eagerly",
-    "woman": "turns the head a little to one side as if listening, then smiles warmly with the eyes crinkling and gives a friendly nod",
-    "man": "raises one eyebrow thoughtfully, then breaks into a broad good-natured smile and gives a slow nod",
-    "old woman": "closes the eyes contentedly, then opens them with a warm twinkle and a gentle knowing nod",
-    "old man": "raises the bushy eyebrows with a twinkle as if remembering a funny story, then chuckles softly",
-    "cat": "blinks slowly, the ears flick toward a sound, the head turns to look, then looks back calmly",
-    "dog": "tilts the head to one side with the ears perked up, blinks, then pants happily",
-    "parrot": "tilts the head quickly from one side to the other, ruffles the feathers and blinks",
-    "pony": "flicks the ears, shakes the shaggy mane gently and blinks slowly",
+# thầy 11/12/2026: «4 con vẹt này đều có chung một kiểu chuyển động… cử động các nhân vật cần phong phú».
+# Mỗi clip = một động tác chính (11 kiểu) + một kiểu kết (7 kiểu), chọn theo (nhân vật, Book): 11 và 7 nguyên tố cùng nhau nên
+# một nhân vật qua 35 Book không lặp. Người không cử động bàn tay (tay sinh hay hỏng), không nói; ai cũng đứng yên một chỗ.
+HUMAN = (
+    "turns the head far to the left as if something caught the eye, watches it for a moment, then swings back with a surprised smile",
+    "looks up high and follows an imaginary butterfly with the eyes and head from one side all the way to the other",
+    "lets out a huge yawn with the eyes squeezed shut, gives the head a quick shake to wake up, then blinks brightly",
+    "scrunches up the nose, tips the head back and gives one big silent sneeze, then looks sheepish",
+    "sways the head and shoulders from side to side to a happy tune with the eyes closed",
+    "gasps with the eyebrows shooting up and the mouth in a round O, then bursts out laughing so the shoulders shake",
+    "narrows the eyes and leans the head forward suspiciously, peers left and then right like a detective, then relaxes",
+    "puffs out both cheeks, holds it as long as possible, then lets it all go in a silly giggle",
+    "shakes the head slowly with pursed lips as if refusing, then gives in with a big shrug of the shoulders and a smile",
+    "looks down shyly, peeks up from under the eyebrows, then beams",
+    "closes the eyes and takes a deep sniff as if smelling something delicious, lifting the chin, then sighs with delight",
+)
+HUMAN_END = (
+    "ends with a slow wink at the camera",
+    "ends with two quick happy nods",
+    "ends by raising both eyebrows playfully",
+    "ends with a wide warm grin",
+    "ends by tilting the head to one side with a curious look",
+    "ends with a soft chuckle that crinkles the eyes",
+    "ends by lifting the chin with a proud, pleased smile",
+)
+PET = {
+    "parrot": (
+        "bobs the head up and down fast as if dancing to a beat",
+        "spreads one wing out wide in a long stretch, then folds it back neatly",
+        "fluffs up every feather into a round ball, shakes them all, then smooths them down",
+        "tips the head almost upside down to peer at the camera, then turns it upright again",
+        "bends down and preens the chest feathers with the beak, then looks up",
+        "turns the head far round to look over its shoulder, then snaps back",
+        "flaps both wings quickly while the feet stay gripping the perch, then settles",
+        "rocks the whole body from side to side on the perch, lifting one foot and then the other",
+        "opens the beak in a big yawn, half closes the eyes sleepily, then wakes with a start",
+        "raises the feathers on top of its head in surprise with the eyes wide, then lets them fall flat",
+        "watches an imaginary fly circle around, the head following it quickly in a full loop",
+    ),
+    "cat": (
+        "lifts one front paw, licks it and washes its face",
+        "opens its mouth in an enormous lazy yawn showing little teeth",
+        "watches an imaginary fly, the head darting left, then right, then up",
+        "flattens its ears and crouches a little, then pops up with wide round eyes",
+        "closes its eyes and pushes its cheek sideways as if being stroked",
+        "sneezes suddenly, shakes its head and looks offended",
+        "stretches its front legs forward and arches its back high, then sits up again",
+        "swishes its tail high from side to side while staring with narrowed eyes",
+        "tilts its head far to one side with huge round curious eyes",
+        "dozes off with the head slowly sinking, then jerks wide awake",
+        "licks its nose, then looks back over its shoulder at a sound",
+    ),
+    "dog": (
+        "tilts its head far to one side, then far to the other side",
+        "shakes its whole body as if shaking off water, the ears flapping",
+        "lifts a back leg and scratches behind its ear",
+        "pants with its tongue hanging out while its tail wags very fast",
+        "raises its nose and sniffs the air eagerly in one direction, then another",
+        "throws its head back in a long silent howl",
+        "yawns widely and smacks its lips sleepily",
+        "pricks up its ears, stares hard to one side, then looks back with a start",
+        "lifts one front paw and holds it up politely",
+        "lowers its head with big pleading puppy eyes, then brightens up",
+        "snaps its mouth at an imaginary fly, misses, and looks puzzled",
+    ),
+    "pony": (
+        "shakes its shaggy mane wildly from side to side",
+        "nods its head up and down energetically",
+        "curls up its top lip and shows its teeth in a silly grin",
+        "blows hard through its nose so that its lips flutter",
+        "turns its head far back to look at its own side",
+        "stretches its neck forward to sniff right at the camera",
+        "swivels its two ears in different directions and listens",
+        "yawns with its mouth wide open",
+        "tosses its forelock out of its eyes with a flick of the head",
+        "chews slowly as if enjoying a carrot, the eyes half closed",
+        "lowers its head very low, then lifts it high and proud",
+    ),
 }
+PET_END = (
+    "ends by looking straight into the camera and blinking slowly",
+    "ends by tilting its head curiously",
+    "ends with a little shake from head to tail",
+    "ends with its eyes half closed, looking very pleased",
+    "ends by perking up suddenly as if hearing its name",
+    "ends by turning its head to one side and back",
+    "ends with two quick blinks",
+)
+ORDER = [c["id"] for c in SERIES]
 
 
 def base_of(who):
@@ -49,6 +126,30 @@ def is_pet(base):
     return base in PET_KIND
 
 
-def act_of(base, known):
-    """Nét diễn: của chính người đó nếu Book 1 đã có, không thì theo loại."""
-    return known.get(base) or MOVES[kind_of(base)]
+def mains_of(kind):
+    return PET.get(kind, HUMAN)
+
+
+def tails_of(kind):
+    return PET_END if kind in PET else HUMAN_END
+
+
+def parts_of(who):
+    """(động tác chính, kiểu kết) của một nhân vật ở một Book: pepper_b7."""
+    base = base_of(who)
+    book = int(who[len(base) + 2:] or 1)
+    kind, turn = kind_of(base), book + ORDER.index(base) * 3       # hai người cùng Book lệch nhau ba nấc
+    mains, tails = mains_of(kind), tails_of(kind)
+    return mains[turn % len(mains)], tails[turn % len(tails)]
+
+
+def act_of(who):
+    """Câu tả cử động cho clip chân dung của `who` (Book 2–35; Book 1 giữ nét đã duyệt ở worker.FAMILY_MOVE)."""
+    main, tail = parts_of(who)
+    kind = kind_of(base_of(who))
+    manner = ""
+    if kind in ("girl", "boy"):
+        manner = " with quick, bouncy, exaggerated energy,"
+    elif kind.startswith("old"):
+        manner = " slowly and gently,"
+    return f"{main},{manner} and {tail}"

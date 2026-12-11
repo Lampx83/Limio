@@ -10,8 +10,30 @@ from series_cast import SERIES
 class LiveBooks(unittest.TestCase):
     def test_moi_nhan_vat_co_net_dien(self):
         for c in SERIES:
-            self.assertTrue(live_books.act_of(c["id"], worker.FAMILY_MOVE), c["id"])
+            self.assertTrue(live_books.act_of(c["id"] + "_b2"), c["id"])
             self.assertTrue(live_books.subject_of(c["id"]).startswith("the "), c["id"])
+
+    def test_mot_nhan_vat_qua_cac_book_khong_lap_cu_dong(self):
+        # thầy 11/12/2026: «4 con vẹt này đều có chung một kiểu chuyển động… cử động các nhân vật cần phong phú»
+        for c in SERIES:
+            acts = [live_books.act_of(f"{c['id']}_b{n}") for n in range(2, 36)]
+            self.assertEqual(len(set(acts)), len(acts), c["id"])
+            mains = [live_books.parts_of(f"{c['id']}_b{n}")[0] for n in range(2, 13)]
+            self.assertEqual(len(set(mains)), 11, c["id"])           # 11 Book liền nhau: 11 động tác chính khác hẳn
+
+    def test_bon_con_vet_trong_anh_thay_gui_khac_nhau(self):
+        self.assertEqual(len({live_books.parts_of(f"pepper_b{n}")[0] for n in (2, 6, 8, 10)}), 4)
+
+    def test_nguoi_khong_cu_dong_ban_tay(self):
+        for kind in ("girl", "boy", "woman", "man", "old woman", "old man"):
+            for text in live_books.mains_of(kind) + live_books.tails_of(kind):
+                self.assertNotRegex(text, r"\b(hand|hands|finger|fingers|wave|waves|clap|claps)\b")
+
+    def test_nguoi_va_thu_dung_kho_rieng(self):
+        for kind in ("woman", "parrot", "cat", "dog", "pony"):
+            self.assertEqual(len(set(live_books.mains_of(kind))), 11, kind)
+            self.assertEqual(len(set(live_books.tails_of(kind))), 7, kind)
+        self.assertFalse(set(live_books.mains_of("cat")) & set(live_books.mains_of("dog")))
 
     def test_loai_nguoi(self):
         self.assertEqual(live_books.kind_of("june"), "old woman")

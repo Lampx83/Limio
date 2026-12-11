@@ -343,7 +343,7 @@ def body_for(key, shots):
         book = who != base                                        # nhân vật Book 2–35 (chân dung nv_<id>_b<N>)
         subject = live_books.subject_of(base) if book else FAMILY[who]
         if book:
-            act = f"{live_books.act_of(base, FAMILY_MOVE)}; {LOCKED}"
+            act = f"{live_books.act_of(who)}; {LOCKED}"
         elif version == "c1":                                       # bản đầu: ai cũng quay hai bên (thầy chê giống nhau)
             act = ("slowly turns its head to look to one side, then to the other side, then back to the camera, blinks slowly, the ears twitch and the tail curls softly"
                    if who == "marmalade" else
