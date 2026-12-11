@@ -1,44 +1,65 @@
 # Trang «Tiến độ học liệu» (admin)
 
-## Từ 11/12/2026: một trang «Học liệu» cho bốn giáo trình
+## Từ 11/12/2026: một trang «Học liệu» cho mọi giáo trình
 
-Địa chỉ `/admin/tien-do-hoc-lieu` (trang `/admin/thanh-phan-hoc-lieu` cũ chuyển về đây). Chọn giáo trình bằng `?khoa=` (`hsk`, `english-global`, `english-idioms`, `vietnamese-idioms`), `&xem=bai` để xem từng bài.
+Địa chỉ `/admin/tien-do-hoc-lieu` (trang `/admin/thanh-phan-hoc-lieu` cũ chuyển về đây). Chọn giáo trình bằng `?khoa=<mã>`, `&xem=bai` để xem từng bài.
 
-Cả bốn dùng một khuôn (`apps/web/src/lib/courseMaterials.ts`):
+Trang có: tổng phần trăm (chữ và bài học 15, tranh 15, phim và video 50, sách và sản phẩm kèm 20), **sơ đồ quy trình sinh học liệu** (bước nào cần bước nào, đã xong / đang làm / đang chờ / lỗi / chưa có, đang làm đúng món nào), bảng từng Book đã có gì trên web, và từng bài.
 
-- **Tổng phần trăm**, bốn phần: chữ và bài học 15, tranh 15, phim và video 50, sách và sản phẩm kèm 20.
-- **Đã có trên web**: đếm thẳng từ database, không cần luồng nào gửi gì. Mỗi bài có hay chưa: bài đọc, từ/thành ngữ, tiếng đọc, bài tập, tranh, video. Bài chỉ có bài tập (bài kiểm tra) không bị tính là thiếu.
-  - Book lấy theo: English/Vietnamese Idioms là chủ đề tên `Book N: …`; HSK là khoá `hsk-N-goc` (cấp đã tách quyển thì lấy `hsk-N-quyen-M`); English Global là khoá `tieng-anh-<lớp>-tap-<tập>`.
-- **English Idioms** lấy số tổng từ `d/index.json` của trang «từng thành ngữ» (`xem/build_xem.py`), vì kịch bản, clip, thẻ… không nằm trong bài.
-- **Máy chủ đang làm**: các bảng do luồng tự gửi (phần dưới của tài liệu này).
+### Giáo trình khai bằng dữ liệu
 
-### Luồng muốn đưa thêm số liệu
+Khuôn chung các bước (`STANDARD_STEPS`) và bốn giáo trình có sẵn ở `apps/web/src/lib/courseProfiles.ts`. Khoá các bước: `idioms` (danh sách mục học), `script`, `web`, `audio`, `ipa`, `exercises`, `pictures`, `portraits`, `live`, `frames`, `clips`, `assemble`, `publish`, `song`, `shorts`, `cards`, `ar`, `models3d`, `flipbook`, `landing`.
 
-Gửi `Project` JSON lên Redis như cũ (`ops:content-progress:<mã>`), thêm hai trường:
+**Thêm giáo trình mới không cần sửa mã:** thêm một dòng bảng `SiteSetting`, khoá `course-materials:<mã>`, giá trị JSON:
 
 ```json
 {
-  "id": "hsk-sach",
-  "title": "HSK · sách lật",
+  "title": "Toán 6",
+  "courses": "^toan-6-tap-[0-9]+$",
+  "book": { "in": "slug", "match": "^toan-6-tap-([0-9]+)$", "number": "$1", "label": "Tập $1" },
+  "plannedBooks": 2,
+  "unit": "mục",
+  "landing": "/toan-6",
+  "steps": { "ar": { "skip": true }, "script": { "label": "Kịch bản video" } }
+}
+```
+
+Chỉ `title` và `courses` là bắt buộc. Không khai `book` thì mỗi khoá là một Book. `steps` để đổi tên, đổi phụ thuộc (`needs`) hoặc bỏ (`skip`) một bước. Dòng trùng mã giáo trình có sẵn thì ghi đè từng trường.
+
+### Số liệu lấy ở đâu
+
+- Đếm thẳng từ database, không cần luồng nào gửi: danh sách mục học, bài trên web, tiếng đọc, bài tập, tranh, phim/video trên bài, sách lật.
+- English Idioms lấy số chi tiết từ `d/index.json` của trang «từng thành ngữ» (`xem/build_xem.py`).
+- Còn lại do máy làm học liệu báo.
+
+### Máy báo đang làm gì
+
+Gửi `Project` JSON lên Redis (`ops:content-progress:<mã dự án>`), `course` là mã giáo trình:
+
+```json
+{
+  "id": "hsk-may",
+  "title": "HSK · máy làm học liệu",
   "updatedAt": "2026-12-11T16:00:00Z",
   "course": "hsk",
-  "steps": [
-    { "key": "kem-sach", "part": "kem", "label": "Sách lật", "done": 1, "total": 9, "unit": "Book" },
-    { "key": "kem-baihat", "part": "kem", "label": "Bài hát", "done": 0, "total": 9, "unit": "bài" }
+  "steps": [{ "key": "song", "done": 0, "total": 9, "unit": "bài" }],
+  "workers": [
+    {
+      "name": "hsk-film", "host": "232", "job": "Quay phim bài khoá", "file": "worker.py", "state": "busy",
+      "steps": { "clips": { "state": "run", "label": "Đang quay", "items": ["clip cảnh 1 · HSK 1 · Chủ đề 3"], "note": "" } }
+    }
   ]
 }
 ```
 
-- `course`: một trong bốn mã ở trên.
-- `part`: `chu`, `tranh`, `phim` hoặc `kem`.
-- `key` trùng bước đang có thì số gửi lên **thay** số đếm; khoá mới thì thêm một dòng vào phần đó. Khoá đang có: `chu`, `tu`, `am`, `baitap`, `tranh`, `phim`, `kem-sach`.
-- Chỉ gửi số đo được. Chưa đo thì `"done": null`.
-- `groups`, `progress`, `workers` (bảng chi tiết, máy đang chạy) vẫn như cũ.
+- `workers[].steps.<bước>.state`: `run` đang làm, `wait` đang chờ, `error` lỗi, `paused` tạm dừng, `auto` máy bật chờ việc. `items` ghi rõ món: khoá, Book, bài. Lỗi hay dừng thì `note` ghi lý do.
+- `steps[]`: số đo của một bước (thay số đếm từ database). Chỉ gửi số đo được.
+- Gửi lại ít nhất 30 phút một lần: quá 90 phút im thì trang không nói máy đang làm gì nữa.
 
 Gửi (chạy trên server 224):
 
 ```bash
-docker exec -i feedbackme-redis-1 redis-cli -x SET ops:content-progress:hsk-sach < du-an.json
+docker exec -i feedbackme-redis-1 redis-cli -x SET ops:content-progress:hsk-may < du-an.json
 ```
 
 Địa chỉ: `/admin/tien-do-hoc-lieu` (chỉ Platform Admin; mục «Tiến độ học liệu» trong menu admin, nhóm Catalog).

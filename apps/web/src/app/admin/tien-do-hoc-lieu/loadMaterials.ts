@@ -2,17 +2,31 @@ import { prisma } from "@feedbackme/db";
 import { bookFileKey, bookForCourse } from "@/lib/books";
 import { resolveKey } from "@/lib/storage-serve";
 import { familyOf, type Project } from "@/lib/contentProgress";
-import { buildCourseBooks, COURSES, mergeSteps, overall, stepsFromBooks, stepsFromFlow, type FlowItem, type LessonRow } from "@/lib/courseMaterials";
+import { buildCourseBooks, buildSteps, liveStates, overall, stepViews, STALE_MS, type FlowItem, type LessonRow } from "@/lib/courseMaterials";
+import { mergeProfiles, type Profile } from "@/lib/courseProfiles";
+
+/** Giáo trình có sẵn trong mã, cộng các giáo trình khai thêm trong database. */
+export async function loadProfiles(): Promise<Profile[]> {
+  try {
+    return mergeProfiles(await prisma.siteSetting.findMany({ where: { key: { startsWith: "course-materials:" } }, select: { key: true, value: true } }));
+  } catch {
+    return mergeProfiles([]);
+  }
+}
 
 type Raw = Omit<LessonRow, "has"> & LessonRow["has"];
 
 /**
- * Mỗi bài của bốn giáo trình đang có gì, đếm thẳng trong database. Gộp ngay trong SQL vì nội dung bài rất dài,
+ * Mỗi bài của các giáo trình đang có gì, đếm thẳng trong database. Gộp ngay trong SQL vì nội dung bài rất dài,
  * kéo hết về web chỉ để biết «có ảnh hay không» thì trang mở chậm.
  */
-export async function loadLessonRows(): Promise<LessonRow[]> {
+export async function loadLessonRows(profiles: Profile[]): Promise<LessonRow[]> {
+  const patterns = profiles.map((p) => new RegExp(p.courses));
+  const courses = await prisma.course.findMany({ select: { id: true, slug: true } });
+  const ids = courses.filter((c) => patterns.some((re) => re.test(c.slug))).map((c) => c.id);
+  if (!ids.length) return [];
   const rows = await prisma.$queryRaw<Raw[]>`
-    SELECT c.slug AS "courseSlug", m.title AS "moduleTitle", m."orderIndex" AS "moduleOrder",
+    SELECT c.slug AS "courseSlug", c.title AS "courseTitle", m.title AS "moduleTitle", m."orderIndex" AS "moduleOrder",
       l.id AS "lessonId", l.title AS "lessonTitle", l."orderIndex" AS "lessonOrder",
       COALESCE(bool_or(ci.type::text IN ('richtext', 'dialogue')), false) AS chu,
       COALESCE(bool_or(ci.type::text = 'vocab_list'), false) AS tu,
@@ -25,34 +39,53 @@ export async function loadLessonRows(): Promise<LessonRow[]> {
     JOIN "Module" m ON m."courseId" = c.id AND NOT m."isHidden"
     JOIN "Lesson" l ON l."moduleId" = m.id AND NOT l."isHidden"
     LEFT JOIN "ContentItem" ci ON ci."lessonId" = l.id AND NOT ci."isHidden"
-    WHERE c.status::text <> 'archived'
-      AND c.slug ~ '^(english-idioms|vietnamese-idioms|hsk-[1-9]-(goc|quyen-[0-9]+)|tieng-anh-[0-9]+-tap-[0-9]+)$'
-    GROUP BY c.slug, m.id, l.id`;
+    WHERE c.id = ANY(${ids}) AND c.status::text <> 'archived'
+    GROUP BY c.id, m.id, l.id`;
   return rows.map(({ chu, tu, am, baitap, tranh, phim, ...r }) => ({ ...r, has: { chu, tu, am, baitap, tranh, phim } }));
 }
 
-export type IdiomFlow = { flow: FlowItem[]; updated?: string };
-
-/** Số đo của trang «từng thành ngữ» English Idioms (kịch bản, clip, thẻ…), dựng trên máy làm phim. Không có thì trả null. */
-export async function loadIdiomFlow(): Promise<IdiomFlow | null> {
+/** Số đo chi tiết do trang «từng mục» của giáo trình dựng sẵn (`d/index.json`). Không có thì trả null. */
+async function loadFlow(book: string): Promise<FlowItem[] | null> {
   try {
-    const file = await resolveKey(bookFileKey("english-idioms-xem", "d/index.json"));
+    const file = await resolveKey(bookFileKey(book, "d/index.json"));
     if (!file) return null;
-    const data = JSON.parse((await file.get()).toString("utf-8")) as { flow?: FlowItem[]; updated?: string };
-    return data.flow?.length ? { flow: data.flow, updated: data.updated } : null;
+    const data = JSON.parse((await file.get()).toString("utf-8")) as { flow?: FlowItem[] };
+    return data.flow?.length ? data.flow : null;
   } catch {
     return null;
   }
 }
 
-export function summarizeCourses(rows: LessonRow[], idiomFlow: IdiomFlow | null, projects: Project[]) {
-  return COURSES.map((def) => {
-    const books = buildCourseBooks(def.key, rows);
+export async function loadFlows(profiles: Profile[]): Promise<Map<string, FlowItem[]>> {
+  const out = new Map<string, FlowItem[]>();
+  for (const p of profiles) {
+    const flow = p.flow ? await loadFlow(p.flow) : null;
+    if (flow) out.set(p.key, flow);
+  }
+  return out;
+}
+
+/** Dự án máy báo thuộc giáo trình nào: máy khai `course`, không khai thì đoán theo tên. */
+export const courseOfProject = (p: Project) => p.course ?? familyOf(p).id;
+
+export function summarizeCourses(profiles: Profile[], rows: LessonRow[], flows: Map<string, FlowItem[]>, projects: Project[], now: number) {
+  return profiles.map((profile) => {
+    const books = buildCourseBooks(profile, rows);
     const flipbooks = new Set(books.flatMap((b) => bookForCourse(b.lessons[0]!.courseSlug) ?? [])).size;
-    const fromFlow = def.key === "english-idioms" && idiomFlow ? stepsFromFlow(idiomFlow.flow) : null;
-    const base = fromFlow ?? stepsFromBooks(books, flipbooks, def.plannedBooks);
-    const pushed = projects.filter((p) => familyOf(p).id === def.key).flatMap((p) => p.steps ?? []);
-    return { ...def, books, fromFlow: !!fromFlow, overall: overall(mergeSteps(base, pushed)) };
+    const reports = projects.filter((p) => courseOfProject(p) === profile.key);
+    const steps = buildSteps(profile, { books, flipbooks, flow: flows.get(profile.key), reports });
+    const reporting = reports.filter((r) => r.workers?.length);
+    return {
+      profile,
+      key: profile.key,
+      title: profile.title,
+      books,
+      steps: stepViews(steps, liveStates(profile, reports, now)),
+      overall: overall(steps),
+      /** lần gần nhất một máy của giáo trình báo đang làm gì; null = không máy nào báo */
+      machineAt: reporting.map((r) => r.updatedAt).sort().at(-1) ?? null,
+      machineStale: reporting.length > 0 && reporting.every((r) => now - new Date(r.updatedAt).getTime() >= STALE_MS),
+    };
   });
 }
 

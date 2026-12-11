@@ -1,42 +1,75 @@
 import { describe, expect, it } from "vitest";
-import { buildCourseBooks, lessonStates, mergeSteps, overall, stepsFromFlow, stepsFromBooks, type LessonRow } from "./courseMaterials";
+import { buildCourseBooks, buildSteps, lessonStates, liveStates, mergeSteps, overall, stepViews, type LessonRow, type Report } from "./courseMaterials";
+import { DEFAULT_PROFILES, mergeProfiles, stepsOf, type Profile } from "./courseProfiles";
 
-const row = (courseSlug: string, moduleTitle: string, lessonId: string, has: Partial<LessonRow["has"]> = {}, moduleOrder = 0, lessonOrder = 0): LessonRow => ({
+const profile = (key: string) => DEFAULT_PROFILES.find((p) => p.key === key)!;
+const full = { chu: true, tu: true, am: true, baitap: true, tranh: true, phim: true };
+
+const row = (courseSlug: string, moduleTitle: string, lessonId: string, has: Partial<LessonRow["has"]> = {}, moduleOrder = 0): LessonRow => ({
   courseSlug,
   moduleTitle,
   moduleOrder,
   lessonId,
   lessonTitle: lessonId,
-  lessonOrder,
+  lessonOrder: 0,
   has: { chu: false, tu: false, am: false, baitap: false, tranh: false, phim: false, ...has },
 });
 
 describe("buildCourseBooks", () => {
-  it("gom bài thành Book theo cách đặt tên của từng giáo trình", () => {
-    const rows = [
-      row("english-idioms", "Book 2: Out and About", "e2", {}, 88),
-      row("english-idioms", "Book 1: Everyday Favorites", "e1", {}, 87),
-      row("vietnamese-idioms", "Book 1: Nhà Bống", "v1"),
-      row("hsk-1-goc", "Chủ đề 1 · 你好", "h1"),
-      row("tieng-anh-6-tap-1", "Unit 1 · My New School", "g1"),
-    ];
-    expect(buildCourseBooks("english-idioms", rows).map((b) => b.label)).toEqual(["Book 1", "Book 2"]);
-    expect(buildCourseBooks("vietnamese-idioms", rows).map((b) => b.label)).toEqual(["Book 1"]);
-    expect(buildCourseBooks("hsk", rows).map((b) => b.label)).toEqual(["HSK 1"]);
-    expect(buildCourseBooks("english-global", rows).map((b) => b.label)).toEqual(["Lớp 6 · Tập 1"]);
+  const rows = [
+    row("english-idioms", "Book 2: Out and About", "e2", {}, 88),
+    row("english-idioms", "Book 1: Everyday Favorites", "e1", {}, 87),
+    row("vietnamese-idioms", "Book 1: Nhà Bống", "v1"),
+    row("hsk-1-goc", "Chủ đề 1 · 你好", "h1"),
+    row("tieng-anh-6-tap-1", "Unit 1 · My New School", "g1"),
+  ];
+
+  it("gom bài thành Book theo luật mỗi giáo trình tự khai", () => {
+    const labels = (k: string) => buildCourseBooks(profile(k), rows).map((b) => b.label);
+    expect(labels("english-idioms")).toEqual(["Book 1", "Book 2"]);
+    expect(labels("vietnamese-idioms")).toEqual(["Book 1"]);
+    expect(labels("hsk")).toEqual(["HSK 1"]);
+    expect(labels("english-global")).toEqual(["Lớp 6 · Tập 1"]);
   });
 
   it("HSK cấp đã tách quyển thì lấy các quyển, bỏ khoá gốc để không đếm đôi", () => {
-    const rows = [row("hsk-4-goc", "Chủ đề 1", "goc"), row("hsk-4-quyen-2", "Chủ đề 6", "q2"), row("hsk-4-quyen-1", "Chủ đề 1", "q1")];
-    const books = buildCourseBooks("hsk", rows);
+    const books = buildCourseBooks(profile("hsk"), [row("hsk-4-goc", "Chủ đề 1", "goc"), row("hsk-4-quyen-2", "Chủ đề 6", "q2"), row("hsk-4-quyen-1", "Chủ đề 1", "q1")]);
     expect(books).toHaveLength(1);
     expect(books[0]!.lessons.map((l) => l.lessonId)).toEqual(["q1", "q2"]);
   });
 
   it("bỏ qua khoá không thuộc giáo trình (bản nháp, bản cũ, lớp riêng)", () => {
-    const rows = [row("hsk-2-goc-ban-cu", "Chủ đề 1", "a"), row("hsk-3-bai-1-8-vi", "Bài 1", "b"), row("tieng-anh-6-tap-1-v1-20261129", "Unit 1", "c")];
-    expect(buildCourseBooks("hsk", rows)).toEqual([]);
-    expect(buildCourseBooks("english-global", rows)).toEqual([]);
+    const other = [row("hsk-2-goc-ban-cu", "Chủ đề 1", "a"), row("hsk-3-bai-1-8-vi", "Bài 1", "b"), row("tieng-anh-6-tap-1-v1-20261129", "Unit 1", "c")];
+    expect(buildCourseBooks(profile("hsk"), other)).toEqual([]);
+    expect(buildCourseBooks(profile("english-global"), other)).toEqual([]);
+  });
+
+  it("giáo trình không khai luật chia Book thì mỗi khoá là một Book", () => {
+    const p: Profile = { key: "toan", title: "Toán", courses: "^toan-" };
+    const books = buildCourseBooks(p, [{ ...row("toan-2", "m", "b"), courseTitle: "Toán 2" }, { ...row("toan-1", "m", "a"), courseTitle: "Toán 1" }]);
+    expect(books.map((b) => b.label)).toEqual(["Toán 1", "Toán 2"]);
+  });
+});
+
+describe("khai báo giáo trình", () => {
+  it("thêm giáo trình mới chỉ cần tên và slug, có đủ các bước của khuôn chung", () => {
+    const all = mergeProfiles([{ key: "course-materials:toan", value: JSON.stringify({ title: "Toán 6", courses: "^toan-6$" }) }]);
+    const p = all.find((x) => x.key === "toan")!;
+    expect(stepsOf(p).map((s) => s.key)).toEqual(stepsOf(profile("english-global")).map((s) => s.key));
+  });
+
+  it("dòng khai sai bị bỏ qua", () => {
+    const all = mergeProfiles([
+      { key: "course-materials:a", value: "{hỏng" },
+      { key: "course-materials:b", value: JSON.stringify({ title: "B", courses: "(" }) },
+      { key: "course-materials:hsk", value: "null" },
+    ]);
+    expect(all).toHaveLength(DEFAULT_PROFILES.length);
+  });
+
+  it("bỏ một bước thì bước sau nối vào bước trước nó", () => {
+    const assemble = stepsOf(profile("vietnamese-idioms")).find((s) => s.key === "assemble")!;
+    expect(assemble.needs).toEqual(["frames"]);
   });
 });
 
@@ -51,44 +84,82 @@ describe("lessonStates", () => {
   });
 });
 
-describe("overall", () => {
-  const rows = [row("vietnamese-idioms", "Book 1: x", "a", { chu: true, tu: true, am: true, baitap: true, tranh: true, phim: true })];
+describe("số liệu và phần trăm", () => {
+  const generic: Profile = { key: "g", title: "G", courses: "^g$", book: { in: "module", match: "^Book (\\d+)", number: "$1", label: "Book $1" }, plannedBooks: 10 };
+  const books = buildCourseBooks(generic, [row("g", "Book 1", "a", full)]);
 
-  it("Book chưa có trên web tính là chưa làm", () => {
-    const books = buildCourseBooks("vietnamese-idioms", rows);
-    const r = overall(stepsFromBooks(books, 0, 10));
-    // 1/10 Book đủ chữ, tranh, phim; chưa có sách lật
-    expect(r.parts.map((p) => Math.round(100 * p.p!))).toEqual([10, 10, 10, 0]);
-    expect(r.pct).toBe(8);
+  it("Book chưa có trên web tính là chưa làm, món chưa có tính là 0", () => {
+    const r = overall(buildSteps(generic, { books, flipbooks: 0, reports: [] }));
+    // tranh: tranh minh hoạ 10%, chân dung cử động chưa có
+    expect(r.parts.map((p) => Math.round(100 * p.p!))).toEqual([10, 5, 10, 0]);
+    expect(r.pct).toBe(7);
   });
 
-  it("không biết kế hoạch bao nhiêu Book thì tính trên các Book đã có", () => {
-    const books = buildCourseBooks("vietnamese-idioms", rows);
-    expect(overall(stepsFromBooks(books, 1, undefined)).pct).toBe(100);
+  it("có số chi tiết của English Idioms thì ra đúng cách tính cũ", () => {
+    const f = (k: string, done: number, total: number) => ({ k, done, total, unit: "" });
+    const steps = buildSteps(profile("english-idioms"), { books: [], flipbooks: 0, reports: [], flow: [f("script", 100, 100), f("pictures", 50, 100), f("clips", 10, 100), f("flipbook", 0, 35)] });
+    const counted = steps.filter((s) => s.part === "kem" && s.counted !== false && s.done != null);
+    expect(counted.map((s) => s.key)).toEqual(["flipbook"]);
+    expect(overall(steps.filter((s) => ["script", "pictures", "clips", "flipbook"].includes(s.key))).pct).toBe(Math.round(15 * 1 + 15 * 0.5 + 50 * 0.1));
   });
 
   it("thiếu số liệu cả một phần thì không đưa ra con số tổng", () => {
-    expect(overall(stepsFromFlow([{ k: "script", done: 1, total: 2, unit: "kịch bản" }])).pct).toBeNull();
+    expect(overall([]).pct).toBeNull();
   });
 
-  it("số liệu của trang English Idioms ra đúng cách tính cũ", () => {
-    const f = (k: string, done: number, total: number) => ({ k, done, total, unit: "" });
-    const r = overall(stepsFromFlow([f("script", 100, 100), f("pictures", 50, 100), f("clips", 10, 100), f("flipbook", 0, 35), f("assemble", 1, 1)]));
-    expect(r.pct).toBe(Math.round(15 * 1 + 15 * 0.5 + 50 * 0.1 + 20 * 0));
+  it("lấy số từ dòng máy báo theo tên", () => {
+    const reports: Report[] = [{ updatedAt: "2026-12-09T00:00:00Z", progress: [{ label: "Mốc 3b: kịch bản phim 30 × 4 cảnh", done: 30, total: 30 }] }];
+    const script = buildSteps(profile("vietnamese-idioms"), { books: [], flipbooks: 0, reports }).find((s) => s.key === "script")!;
+    expect([script.done, script.total]).toEqual([30, 30]);
+  });
+
+  it("số máy gửi thẳng thì thay số đếm, bản ghi sai khuôn bị bỏ", () => {
+    const base = buildSteps(generic, { books, flipbooks: 0, reports: [] });
+    const merged = mergeSteps(base, [{ key: "song", done: 1, total: 10 }, { key: "x", label: "?", part: "la" as never, done: 1, total: 1 }, null as never]);
+    expect(merged.find((s) => s.key === "song")!.done).toBe(1);
+    expect(merged).toHaveLength(base.length);
   });
 });
 
-describe("mergeSteps", () => {
-  it("số máy báo lên thay bước cùng khoá, bước mới thêm vào", () => {
-    const base = stepsFromBooks([], 0, 9);
-    const merged = mergeSteps(base, [
-      { key: "kem-sach", part: "kem", label: "Sách lật", done: 3, total: 9, unit: "Book" },
-      { key: "kem-hat", part: "kem", label: "Bài hát", done: 1, total: 9, unit: "bài" },
-    ]);
-    expect(merged.find((s) => s.key === "kem-sach")!.done).toBe(3);
-    expect(merged).toHaveLength(base.length + 1);
+describe("trạng thái từng bước", () => {
+  const p = profile("english-idioms");
+  const now = Date.parse("2026-12-11T16:00:00Z");
+  const reports: Report[] = [
+    {
+      updatedAt: "2026-12-11T15:46:00Z",
+      workers: [
+        { name: "idiom-film", state: "busy", steps: { clips: { state: "run", label: "Đang quay", items: ["clip «take it easy» · Book 1 · Lesson 1"] } } },
+        { name: "idiom-books-film", state: "busy", steps: { frames: { state: "wait", label: "Đang xếp hàng" } } },
+        { name: "idiom-video-en", state: "on" },
+      ],
+    },
+  ];
+  const step = (key: string, done: number, total: number, needs: string[] = []) => ({ key, label: key, part: "phim" as const, needs, done, total, unit: "" });
+  const views = () =>
+    stepViews([step("portraits", 34, 35), step("frames", 1, 10, ["portraits"]), step("clips", 1, 10, ["frames"]), step("publish", 1, 10, ["clips"]), step("ar", 0, 10)], liveStates(p, reports, now));
+  const of = (key: string) => views().find((v) => v.key === key)!;
+
+  it("nói đúng máy đang làm món nào", () => {
+    expect(of("clips").status).toBe("run");
+    expect(of("clips").items[0]).toContain("take it easy");
+    expect(of("frames").statusLabel).toBe("Đang xếp hàng");
   });
-  it("bỏ bước sai khuôn để một lần gửi hỏng không làm sập trang", () => {
-    expect(mergeSteps([], [{ key: "x", part: "la", label: "?", done: 1, total: 1, unit: "" } as never, null as never])).toEqual([]);
+
+  it("máy đang bận việc khác thì bước còn dở là đang chờ; máy bật là tự chạy", () => {
+    expect(of("portraits").status).toBe("wait");
+    expect(of("publish").status).toBe("auto");
+  });
+
+  it("không máy nào lo thì ghi chưa có", () => {
+    expect(of("ar").statusLabel).toBe("Chưa có");
+  });
+
+  it("xếp bước theo phụ thuộc", () => {
+    expect(views().map((v) => v.stage)).toEqual([1, 2, 3, 4, 1]);
+    expect(of("clips").needsLabels).toEqual([{ label: "frames", ready: false }]);
+  });
+
+  it("máy im hơn 90 phút thì không nói là đang làm", () => {
+    expect(liveStates(p, reports, now + 3 * 3600_000).size).toBe(0);
   });
 });
