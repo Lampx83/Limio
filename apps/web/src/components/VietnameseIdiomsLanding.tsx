@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Film, ListChecks, MessagesSquare, Palette } from 
 import { QuizDemo } from "@/components/IdiomsDemos";
 import { MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
 import { LimeSliceIcon } from "@/components/BrandIcons";
+import { IDIOMS_SERIF } from "@/lib/idiomsLanding";
 import { VI_IDIOMS_COPY as c, VI_IDIOMS_SLUG } from "@/lib/vietnameseIdiomsLanding";
 
 /**
@@ -11,7 +12,7 @@ import { VI_IDIOMS_COPY as c, VI_IDIOMS_SLUG } from "@/lib/vietnameseIdiomsLandi
  * dải số liệu nổi, gia đình nhân vật, «Trong một Book có gì» (tranh, phim, truyện, đoán nghĩa), năm bài, nếm thử sáu bức tranh
  * trong khung vòm, lời mời cuối. Server component, không gọi DB; ảnh ở public/brand/vi-idioms.
  */
-const SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif";
+const SERIF = IDIOMS_SERIF;
 const ICONS = [Palette, Film, MessagesSquare, ListChecks];
 const ARCH = "rounded-t-[999px] rounded-b-2xl";
 const IMG = "/brand/vi-idioms";

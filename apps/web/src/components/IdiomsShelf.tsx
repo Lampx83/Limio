@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { clothOf, coverWall } from "@/lib/idiomsCover";
-import { IDIOMS_COVER_ART, type IdiomsCollection } from "@/lib/idiomsLanding";
+import { IDIOMS_COVER_ART, IDIOMS_SERIF, type IdiomsCollection } from "@/lib/idiomsLanding";
 
 /**
  * Kệ các Collection trên /english-idioms. Bản đầu (nền lục tối, gáy sách phẳng) thầy chê «tối quá, không có hiệu ứng, nhìn quê»
@@ -14,7 +14,7 @@ import { IDIOMS_COVER_ART, type IdiomsCollection } from "@/lib/idiomsLanding";
  * thì sách mới lần lượt trồi lên kệ. Trên điện thoại kệ cuộn ngang.
  */
 
-const SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif";
+const SERIF = IDIOMS_SERIF;
 /** Độ dày sách (px): gáy và khối giấy. */
 const T = 26;
 
@@ -62,7 +62,7 @@ export default function IdiomsShelf({ collections, read, copy }: { collections: 
             const book = (
               <Book3D n={b.n}>
                 {open ? (
-                  <Image src="/brand/idioms/book1-cover.jpg" alt={copy.bookIntro} width={900} height={1110} className="block aspect-[196/241] h-auto w-full object-cover" />
+                  <Image src="/brand/idioms/book1-cover-v2.jpg" alt={copy.bookIntro} width={900} height={1110} className="block aspect-[196/241] h-auto w-full object-cover" />
                 ) : (
                   <Cloth n={b.n} name={b.name} soon={copy.soon} />
                 )}

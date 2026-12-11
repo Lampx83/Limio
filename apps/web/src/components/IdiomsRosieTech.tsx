@@ -45,8 +45,9 @@ export default function IdiomsRosieTech({ alt, labels }: { alt: string; labels: 
         </defs>
       </svg>
 
-      <div className="absolute inset-x-0 bottom-[2%] mx-auto aspect-[640/1185] h-[96%] drop-shadow-[0_18px_24px_rgba(0,0,0,.35)]">
-        <Image src="/brand/idioms/rosie-tech.webp" alt={alt} fill sizes="(min-width: 1024px) 13rem, 11rem" className="object-contain" />
+      {/* Quầng sáng viền quanh Rosie và Biscuit, bám theo đúng đường cắt (thầy 11/12/2026: «tạo outer glow xung quanh Rosie») */}
+      <div className="absolute inset-x-0 bottom-[2%] mx-auto aspect-[640/1185] h-[96%] [filter:drop-shadow(0_0_3px_rgba(255,246,214,.9))_drop-shadow(0_0_10px_rgba(190,255,236,.75))_drop-shadow(0_0_26px_rgba(111,227,207,.55))]">
+        <Image src="/brand/idioms/rosie-tech-v2.webp" alt={alt} fill sizes="(min-width: 1024px) 13rem, 11rem" className="object-contain" />
       </div>
       </div>
 
