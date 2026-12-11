@@ -83,3 +83,27 @@ describe("VocabFlashcards — che phiên âm bằng cách làm mờ", () => {
     expect(host.querySelector('[data-masked="true"]')).toBeNull();
   });
 });
+
+describe("VocabFlashcards — tranh minh hoạ", () => {
+  const withPicture = [{ id: "w2", term: "compass", meaning: "com-pa vẽ hình", imageUrl: "/api/lesson-media/images/compass.webp" }];
+  const imgs = () => [...host.querySelectorAll<HTMLElement>(".flip-face")].map((f) => f.querySelector("img"));
+
+  it("thẻ có tranh: tranh nằm ở mặt trước, alt không lộ từ cần đoán", () => {
+    act(() => root.render(<VocabFlashcards items={withPicture} showReading playingId={null} onToggleAudio={() => undefined} />));
+    const [front, back] = imgs();
+    expect(front?.getAttribute("src")).toBe("/api/lesson-media/images/compass.webp");
+    expect(front?.getAttribute("alt")).not.toContain("compass");
+    expect(back).toBeNull();
+  });
+
+  it("mặt trước là nghĩa: vẫn có tranh để gợi ý", async () => {
+    act(() => root.render(<VocabFlashcards items={withPicture} showReading playingId={null} onToggleAudio={() => undefined} />));
+    await reverse();
+    expect(imgs()[0]).not.toBeNull();
+  });
+
+  it("thẻ không có tranh: không chèn ảnh nào", () => {
+    act(() => root.render(<VocabFlashcards items={items} showReading playingId={null} onToggleAudio={() => undefined} />));
+    expect(host.querySelector("img")).toBeNull();
+  });
+});

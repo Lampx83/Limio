@@ -18,6 +18,8 @@ export interface VocabEditorItem {
   exampleMeaning: string;
   note: string;
   audioUrl: string;
+  /** Tranh do công cụ gắn: form không sửa, chỉ giữ lại để lưu không làm mất. */
+  imageUrl?: string;
 }
 export interface VocabEditorValue {
   title: string;
@@ -86,6 +88,7 @@ export function vocabEditorFromPayload(payload: unknown): VocabEditorValue {
     exampleMeaning: s(it.exampleMeaning),
     note: s(it.note),
     audioUrl: s(it.audioUrl),
+    ...(s(it.imageUrl) ? { imageUrl: s(it.imageUrl) } : {}),
   }));
   return {
     title: s(p.title),
@@ -114,6 +117,7 @@ export function vocabPayloadFromEditor(v: VocabEditorValue) {
     put(row, "exampleMeaning", i.exampleMeaning);
     put(row, "note", i.note);
     put(row, "audioUrl", i.audioUrl);
+    put(row, "imageUrl", i.imageUrl ?? "");
     out.items.push(row);
   }
   return out;

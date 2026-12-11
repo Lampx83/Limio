@@ -27,6 +27,8 @@ export interface VocabViewItem {
   audioUrl?: string;
   /** Audio đọc câu ví dụ. */
   exampleAudioUrl?: string;
+  /** Tranh minh hoạ. */
+  imageUrl?: string;
   /** Giây bắt đầu của từ này trong audio tổng hợp cả bảng từ (để làm sáng thẻ khi đọc tới). */
   trackStartSec?: number;
 }
@@ -204,6 +206,10 @@ export default function VocabListView({
                 )}
                 {!it.audioUrl && anyAudio && <span className="h-7 w-7 shrink-0" aria-hidden />}
                 <div className="min-w-0">
+                  {it.imageUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={it.imageUrl} alt="" loading="lazy" className="mb-1.5 aspect-video w-28 rounded-lg border border-token object-cover" />
+                  )}
                   <HanFontLoader lang={plan.lang} />
                   <span
                     lang={plan.lang}
