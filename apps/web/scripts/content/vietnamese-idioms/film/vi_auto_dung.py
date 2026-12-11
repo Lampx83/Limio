@@ -12,6 +12,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "media"))
 from vidgen import call  # noqa: E402
 from jobmeta import meta  # noqa: E402
 import ship  # noqa: E402
+from toi_luot import toi_luot  # noqa: E402
 
 KIND, WORKER = "vi-idiom-phim", "limio-vi-idiom-phim"     # phim dựng bằng CPU, hiện trên trang Hàng đợi (Vidgen 0.173: kèm khổ, máy, cách dựng)
 OUT = os.path.expanduser(os.environ.get("FILM_OUT", "~/vi-film/out"))
@@ -78,7 +79,7 @@ def main():
     t0 = time.time()
     while time.time() - t0 < HAN:
         for n in range(1, N + 1):
-            if due(n):
+            if due(n) and toi_luot("vietnamese-idioms"):
                 try: build(n)
                 except subprocess.CalledProcessError as e: print(time.strftime("%H:%M"), "lỗi dựng", n, e, flush=True)
         done = sum(os.path.exists(film(n)) for n in range(1, N + 1))

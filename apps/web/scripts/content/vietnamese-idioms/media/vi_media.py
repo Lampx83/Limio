@@ -13,6 +13,7 @@ import json, os, subprocess, sys, time, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from vidgen import call
+from toi_luot import toi_luot
 
 OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 STATE_F = os.path.join(HERE, "state.json")
@@ -66,6 +67,8 @@ def scene_prompt(n):
 def submit(key, prompt, ratio):
     s = state.setdefault(key, {})
     if s.get("image") or s.get("image_id"):
+        return
+    if not toi_luot("vietnamese-idioms"):          # admin đang cho máy làm giáo trình khác: không gửi việc mới, vẫn thu ảnh đã gửi
         return
     try:
         r = call("POST", "/images", {"prompt": prompt, "ratio": ratio, "count": 1, "quality": QUALITY, "negative_prompt": NEG})
