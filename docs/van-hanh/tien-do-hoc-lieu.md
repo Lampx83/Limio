@@ -32,6 +32,26 @@ Chỉ `title` và `courses` là bắt buộc. Không khai `book` thì mỗi kho�
 - English Idioms lấy số chi tiết từ `d/index.json` của trang «từng thành ngữ» (`xem/build_xem.py`).
 - Còn lại do máy làm học liệu báo.
 
+### Mỗi lúc máy chỉ làm một giáo trình
+
+Chọn ở ô «Máy đang làm giáo trình» đầu trang Học liệu (lưu ở `SiteSetting`, khoá `content-workers:active-course`, chưa chọn thì là `english-idioms`). Đổi là có hiệu lực, không cần deploy.
+
+**Máy nào sinh học liệu cũng phải hỏi trước khi nhận việc mới:** `GET /api/ops/dang-lam` trả `{"course": "english-idioms"}`. Dùng sẵn `apps/web/scripts/content/english-idioms/toi_luot.py` (chép cạnh mã của máy):
+
+```python
+from toi_luot import toi_luot
+if toi_luot("hsk"):
+    lam_viec_ke_tiep()
+```
+
+```bash
+python3 toi_luot.py hsk || exit 0
+```
+
+Việc đang dở thì làm nốt, không huỷ. Không hỏi được web thì theo lần hỏi được gần nhất. Máy chỉ đăng hay gắn thứ đã làm xong, và máy báo tiến độ, không cần hỏi.
+
+Máy English Idioms đã hỏi: trên 232 `idiom-film`, `idiom-books-film`, `idiom-build`, `idiom-shorts`, `idiom-song`, `idiom-the`, `idiom-book`; trên 224 cron `tranh-tu-dong.sh`, `ve-lai.sh`.
+
 ### Máy báo đang làm gì
 
 Gửi `Project` JSON lên Redis (`ops:content-progress:<mã dự án>`), `course` là mã giáo trình:

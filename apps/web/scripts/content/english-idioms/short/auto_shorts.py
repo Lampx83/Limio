@@ -25,6 +25,9 @@ import time
 import urllib.request
 import zipfile
 
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.path.expanduser("~")
 BASE = os.path.join(HOME, "idiom-shorts")
@@ -381,7 +384,7 @@ def send(code, entry):
     return True
 
 
-def once():
+def once(go=lambda: True):
     path = os.path.join(BASE, "state.json")
     state = read(path, {})
     for code, card, fp in waiting():
@@ -390,6 +393,8 @@ def once():
             entry = {"fp": fp, "tries": 0}
         if not due(entry, time.time()):
             continue
+        if not go():
+            return
         entry.pop("skip", None)
         try:
             if not (entry.get("zip") and os.path.exists(entry["zip"])):
@@ -449,7 +454,7 @@ def main(argv):
         return 0
     while True:
         try:
-            once()
+            once(toi_luot)
         except Exception as e:  # noqa: BLE001
             print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         if argv[:1] == ["once"]:
