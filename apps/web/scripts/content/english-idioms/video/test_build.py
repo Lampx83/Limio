@@ -78,6 +78,15 @@ class WordingTest(unittest.TestCase):
         self.assertEqual(build.face_square(None, 1664, 928), (575, 544, 0))
         self.assertEqual(build.face_square([5, 5, 6, 6], 1664, 928), (575, 544, 0))
 
+    def test_fingerprint_follows_a_renamed_idiom(self):
+        """11/12: thành ngữ được thay tên mà clip không đổi thì bài không ráp lại, video mở bài và web vẫn giữ tên cũ."""
+        before = build.fingerprint(2, lambda k: "x")
+        film = LESSON_FILMS["bai002a"]
+        old = film["idiom"]
+        film["idiom"] = "cross that bridge when one comes to it"
+        try: self.assertNotEqual(build.fingerprint(2, lambda k: "x"), before)
+        finally: film["idiom"] = old
+
     def test_fingerprint_follows_every_source_piece(self):
         a = build.fingerprint(2, lambda k: "x")
         b = build.fingerprint(2, lambda k: "y" if k == "bai002c-c3" else "x")

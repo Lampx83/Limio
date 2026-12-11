@@ -143,7 +143,7 @@ NEW = {
     "bai603c": ([
         sc(("alfie", "rosie"), None, f"at the kitchen table, {AL} sits sad with big tears rolling down his cheeks while {R} hugs him; exactly two people",
            "the tiny boy sniffs and wipes his nose", "rosie", "Alfie is crying because his toy is broken.", "the little girl pats his back gently"),
-        sc((), "F", f"the same kitchen table with the same two people and nobody else: the little girl holds a small red wooden toy car, one loose wheel lies on the table, and the tiny boy beside her sobs; exactly two people",
+        sc((), "F", f"the same kitchen table with the same two people and nobody else, only one little boy: the boy in the green dinosaur onesie, still sitting in the same chair, now sobs with his mouth open; the little girl next to him has let go of him and holds up a small red wooden toy car in one hand; one loose wheel lies on the table; exactly two people",
            "the little girl holds up the broken toy car", "rosie", "It breaks my heart to see him cry.", "the tiny boy hiccups and looks up"),
         sc(("alfie", "rosie"), None, f"at the kitchen table, {AL} reaches for the last heart-shaped cookie on a plate while {R} holds her hands out; exactly two people",
            "the tiny boy reaches for the cookie", "rosie", "Please don't, Alfie. You'll break my heart!", "the tiny boy hands her half and she smiles")],
@@ -223,13 +223,13 @@ NEW = {
         [2, 2, 2]),
     # ——— Lesson 5
     "bai605a": ([
-        sc(("pike", "rosie"), None, f"in the farmhouse sitting room, {P} trembles under a table with wide eyes while {R} crouches in front of him holding a tiny toy spider; exactly two people",
+        sc(("pike", "rosie"), None, f"in the farmhouse sitting room, {P} sits at a wooden table, trembling with very wide eyes, while {R} sits beside him and puts a tiny black plastic toy spider with eight legs and no wings on the table; exactly two people and one toy spider",
            "the neighbor stares at the tiny toy spider and shakes", "pike", "I'm really, really frightened of that spider!", "the little girl giggles and waves the toy"),
-        sc((), "F", f"the same sitting room with the same two people and nobody else: the neighbor stands hugging the long window curtain with both arms and very wide eyes while the little girl in front of him holds up the tiny toy spider; exactly two people",
-           "the neighbor clings to the curtain", "pike", "I'm scared to death of spiders, even toys!", "the little girl puts the toy in her pocket"),
+        sc((), "F", f"the same sitting room with the same two people and nobody else, only one man: the man with the grey mustache, still in the same chair, leans far back with both open hands raised in front of his chest, very wide eyes and open mouth, while the little girl lifts the same tiny toy spider in her fingers; exactly two people and one toy spider",
+           "the neighbor leans far back and raises both hands", "pike", "I'm scared to death of spiders, even toys!", "the little girl puts the toy in her pocket"),
         sc(("pike", "rosie"), None, f"in the garden at night, {P} jumps back from a harmless owl sitting on the fence while {R} holds a lantern; exactly two people and one owl",
            "the owl hoots and the neighbor jumps", "rosie", "It's only an owl. Scared to death?", "the owl blinks and the neighbor straightens his vest")],
-        [2, 2, (2, 1)]),
+        [(2, (0, 1)), (2, (0, 1)), (2, 1)]),
     "bai605b": ([
         sc(("pike", "arthur"), None, f"over the garden fence, {P} stares at {A}'s shiny new red bicycle while {A} polishes it proudly; exactly two people",
            "the neighbor stares at the bicycle and sighs", "pike", "I want one like that. It isn't fair!", "the grandfather rings the bicycle bell"),
