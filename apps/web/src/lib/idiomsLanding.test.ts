@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, resolveIdiomsLang } from "./idiomsLanding";
 
@@ -50,5 +52,13 @@ describe("idiomsLanding — SEO", () => {
     }
     expect(IDIOMS_COPY.en.metaTitle.toLowerCase()).toContain("english idioms");
     expect(IDIOMS_COPY.vi.metaTitle.toLowerCase()).toContain("thành ngữ tiếng anh");
+  });
+});
+
+describe("idiomsLanding — phông chữ", () => {
+  it("không trang thành ngữ nào dùng phông làm vỡ dấu tiếng Việt", () => {
+    for (const file of ["IdiomsLanding", "IdiomsShelf", "VietnameseIdiomsLanding", "IdiomsFamily", "IdiomsDemos", "IdiomsMotion", "IdiomsRosieTech"]) {
+      expect(readFileSync(join(__dirname, "../components", `${file}.tsx`), "utf8"), file).not.toMatch(/Iowan|Palatino|Book Antiqua|Charter/);
+    }
   });
 });

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import IdiomsLanding from "@/components/IdiomsLanding";
 import JsonLd from "@/components/JsonLd";
+import { bookFileKey } from "@/lib/books";
+import { pickIdiomsVideos } from "@/lib/idiomsMedia";
+import { resolveKey } from "@/lib/storage-serve";
 import {
   IDIOMS_COPY,
   IDIOMS_LANDING_LANGUAGES,
@@ -67,10 +70,21 @@ function landingJsonLd(lang: IdiomsLang) {
   ];
 }
 
-export default function EnglishIdiomsPage({ searchParams }: Props) {
+/** Máy chủ này có video của sách lật trong kho không; hỏi kho tối đa 10 phút một lần, lỗi kho thì coi như không. */
+let stored: { at: number; yes: boolean } | null = null;
+async function hasStoredVideos(): Promise<boolean> {
+  if (!stored || Date.now() - stored.at > 600_000) {
+    const yes = await resolveKey(bookFileKey("english-idioms", "videos/song1.mp4")).then(Boolean, () => false);
+    stored = { at: Date.now(), yes };
+  }
+  return stored.yes;
+}
+
+export default async function EnglishIdiomsPage({ searchParams }: Props) {
   const lang = resolveIdiomsLang(searchParams.lang);
+  const videos = pickIdiomsVideos(Math.random, await hasStoredVideos());
   return (
-    <IdiomsLanding lang={lang}>
+    <IdiomsLanding lang={lang} videos={videos}>
       <JsonLd
         data={[
           breadcrumbJsonLd([

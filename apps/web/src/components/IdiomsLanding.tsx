@@ -5,17 +5,18 @@ import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
 import { ArLiveDemo, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
 import IdiomsFamily from "@/components/IdiomsFamily";
 import { pickIdiomsFamily } from "@/lib/idiomsFamily";
+import { idiomsVideoCaption, pickIdiomsInk, pickIdiomsVideos, type IdiomsVideoPick } from "@/lib/idiomsMedia";
 import IdiomsShelf from "@/components/IdiomsShelf";
 import IdiomsRosieTech from "@/components/IdiomsRosieTech";
 import { LimeSliceIcon } from "@/components/BrandIcons";
-import { IDIOMS_COPY, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
+import { IDIOMS_COPY, IDIOMS_SERIF, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
 
 /**
  * Trang giới thiệu khoá English Idioms (/english-idioms). Làm như một cuốn sách tranh: tiêu đề chữ có chân (serif), khung vòm của sách,
  * màu lấy từ bìa (lục đậm, vàng kim, kem), xen kẽ nền sáng và tối để trang có nhịp. Mục «Nếm thử» và «Nhà Rosie» dùng ảnh thật của khoá
  * (public/brand/idioms). Chỉ bày 5 Book đầu, ô cuối dẫn vào khoá. Server component, không gọi DB.
  */
-const SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif";
+const SERIF = IDIOMS_SERIF;
 const ICONS = [Palette, Film, Headphones, MessagesSquare, ListChecks, ScanLine];
 /** Vải bìa của từng Book (khớp .cloth1 … .cloth5 trong scripts/content/english-idioms/book/book.css). Book 1 dùng ảnh bìa thật. */
 const ARCH = "rounded-t-[999px] rounded-b-2xl";
@@ -24,11 +25,10 @@ const DEMO_IDIOM = "easier said than done";
 const DEMO_LINE = "Farmer Joe, lifting that pumpkin is easier said than done!";
 const QUIZ_OPTIONS = ["a piece of cake", "easier said than done", "sleep on it"];
 
-/** Phim của Book 1 ở dải dưới phim mẫu (ảnh film-more-1…4.webp lấy từ ảnh chờ của sách lật: bai602b, bai603d, bai603c, bai604f). */
-const MORE_FILMS = ["hit the nail on the head", "long time no see", "break someone’s heart", "make up one’s mind"];
-
-export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; children?: React.ReactNode }) {
+export default function IdiomsLanding({ lang, videos = pickIdiomsVideos(), children }: { lang: IdiomsLang; videos?: IdiomsVideoPick; children?: React.ReactNode }) {
   const c = IDIOMS_COPY[lang];
+  const [inkLow, inkHigh] = pickIdiomsInk();
+  const caption = idiomsVideoCaption(videos.main, c.demo);
   const other: IdiomsLang = lang === "en" ? "vi" : "en";
   const start = `/catalog/${IDIOMS_SLUG}`;
   const read = `/read/${IDIOMS_SLUG}`;
@@ -107,7 +107,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             <div className="id-glow absolute -inset-6 rounded-full bg-[#dcb461]/15 blur-3xl" aria-hidden />
             <div className="id-float relative [--id-rot:0deg] lg:[--id-rot:2deg]">
             <Image
-              src="/brand/idioms/book1-cover.jpg"
+              src="/brand/idioms/book1-cover-v2.jpg"
               alt="English Idioms, Book 1: the cover: a girl and her grandfather reading a book under an apple tree"
               width={900}
               height={1110}
@@ -116,12 +116,12 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             />
             </div>
             <figure className="id-float-slow absolute -bottom-8 -left-6 hidden w-36 rounded-lg [--id-rot:-6deg] bg-[#fbf6ea] p-1.5 pb-5 shadow-xl shadow-black/40 sm:block lg:-left-14 lg:w-44">
-              <Image src={`/brand/idioms/taste-${c.taste[0]!.img}.webp`} alt="" width={800} height={446} className="h-auto w-full rounded" />
-              <figcaption className="absolute inset-x-0 bottom-1 text-center text-[0.68rem] italic text-slate-600" style={{ fontFamily: SERIF }}>{c.taste[0]!.idiom}</figcaption>
+              <Image src={inkLow!.src} alt="" width={640} height={357} className="h-auto w-full rounded" />
+              <figcaption className="absolute inset-x-0 bottom-1 text-center text-[0.68rem] italic text-slate-600" style={{ fontFamily: SERIF }}>{inkLow!.idiom}</figcaption>
             </figure>
             <figure className="id-float absolute -right-4 top-10 hidden w-32 rounded-lg [--id-rot:6deg] [animation-delay:-2s] bg-[#fbf6ea] p-1.5 pb-5 shadow-xl shadow-black/40 sm:block lg:-right-12 lg:w-40">
-              <Image src={`/brand/idioms/taste-${c.taste[1]!.img}.webp`} alt="" width={800} height={446} className="h-auto w-full rounded" />
-              <figcaption className="absolute inset-x-0 bottom-1 text-center text-[0.68rem] italic text-slate-600" style={{ fontFamily: SERIF }}>{c.taste[1]!.idiom}</figcaption>
+              <Image src={inkHigh!.src} alt="" width={640} height={357} className="h-auto w-full rounded" />
+              <figcaption className="absolute inset-x-0 bottom-1 text-center text-[0.68rem] italic text-slate-600" style={{ fontFamily: SERIF }}>{inkHigh!.idiom}</figcaption>
             </figure>
           </div>
         </div>
@@ -156,28 +156,27 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
             <p className="mt-4 text-center text-sm italic text-slate-500">{c.demo.pictureCap}</p>
           </DemoCard>
 
-          {/* 2. Phim và bài hát: video lớn là bài hát cuối Book 1 (thầy 08/12: «bài hát cho vào đây cũng ổn», thay phim bí ngô đã lặp
-              ở tranh, audio và AR), dải dưới là bốn phim khác của Book 1. Bản 720p nhẹ của book1-song.mp4 trên máy 232. */}
+          {/* 2. Phim và bài hát: mỗi lần tải trang một phim hoặc bài hát khác của Book 1, dải dưới là bốn phim khác (thầy 11/12/2026:
+              «chọn ngẫu nhiên những cái đã có và hiện, thay vì hiện cố định 1 cái»). */}
           <DemoCard i={1} it={c.inside[1]} className="lg:col-span-4">
             <div className="overflow-hidden rounded-2xl bg-black shadow-lg ring-1 ring-black/10">
               <video
                 className="aspect-video h-auto w-full"
-                src="/brand/idioms/song-book1.mp4"
-                poster="/brand/idioms/song-book1.jpg"
+                src={videos.main.src}
+                poster={videos.main.poster}
                 controls
                 playsInline
                 preload="none"
-                aria-label={c.demo.filmCap}
+                aria-label={caption}
               />
             </div>
-            <p className="mt-3 text-sm text-slate-500">{c.demo.filmCap}</p>
+            <p className="mt-3 text-sm text-slate-500">{caption}</p>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#a8803a]">{c.demo.scenes}</p>
-            {/* Bốn phim khác của Book 1, mỗi phim một nhóm nhân vật (thầy 09/12: ông nông dân và bí ngô đã lặp nhiều, nên nhiều nhân vật hơn) */}
             <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {MORE_FILMS.map((idiom, n) => (
-                <li key={idiom} className="group/film relative overflow-hidden rounded-lg ring-1 ring-[#d9c58f]">
-                  <Image src={`/brand/idioms/film-more-${n + 1}.webp`} alt="" width={640} height={360} className="aspect-video h-auto w-full object-cover transition-transform duration-500 motion-safe:group-hover/film:scale-105" />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1 pt-4 text-[0.7rem] italic leading-tight text-white" style={{ fontFamily: SERIF }}>{idiom}</span>
+              {videos.more.map((f) => (
+                <li key={f.code} className="group/film relative overflow-hidden rounded-lg ring-1 ring-[#d9c58f]">
+                  <Image src={f.poster} alt="" width={640} height={360} className="aspect-video h-auto w-full object-cover transition-transform duration-500 motion-safe:group-hover/film:scale-105" />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1 pt-4 text-[0.7rem] italic leading-tight text-white" style={{ fontFamily: SERIF }}>{f.idiom}</span>
                 </li>
               ))}
             </ul>

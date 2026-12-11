@@ -71,6 +71,12 @@ export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES
  */
 export type IdiomsFamilyMember = { id: string; name: string; role: string; age: string; about: string; traits: string[]; loves: string };
 
+/**
+ * Phông có chân của hai trang giới thiệu thành ngữ. Chỉ dùng phông ĐỦ bộ chữ tiếng Việt: Iowan Old Style, Palatino làm vỡ ư, ơ và các
+ * dấu chồng trên macOS («Nếm thử» hiện thành «Nếm thủ», thầy báo 11/12/2026). Không đưa chúng vào, kể cả đứng sau Georgia.
+ */
+export const IDIOMS_SERIF = "Georgia, 'Times New Roman', 'Noto Serif', 'DejaVu Serif', serif";
+
 export const IDIOMS_LANDING_PATH = "/english-idioms";
 export const idiomsLandingPath = (lang: IdiomsLang): string => (lang === "vi" ? `${IDIOMS_LANDING_PATH}?lang=vi` : IDIOMS_LANDING_PATH);
 /** hreflang của trang giới thiệu; người dùng ngôn ngữ khác rơi về bản tiếng Anh. */
@@ -80,7 +86,7 @@ export const IDIOMS_LANDING_LANGUAGES: Record<string, string> = {
   "x-default": idiomsLandingPath("en"),
 };
 /** Ảnh chia sẻ (bìa Book 1), dùng cho trang giới thiệu, trang khoá và JSON-LD khi khoá chưa có ảnh bìa. */
-export const IDIOMS_SHARE_IMAGE = "/brand/idioms/book1-cover.jpg";
+export const IDIOMS_SHARE_IMAGE = "/brand/idioms/book1-cover-v2.jpg";
 
 export interface IdiomsCopy {
   metaTitle: string;
@@ -98,7 +104,10 @@ export interface IdiomsCopy {
   /** Chữ của các demo trong mục «Trong một Book có gì»: phim, câu nghe, chat mẫu, quiz đều lấy từ bài easier said than done (602a). */
   demo: {
     pictureCap: string;
+    /** Chú thích của bài hát cuối Book; hai mẫu dưới cho phim («{idiom}») và bài hát của một Lesson («{n}»). */
     filmCap: string;
+    oneFilmCap: string;
+    lessonSongCap: string;
     scenes: string;
     listen: string;
     sayIt: string;
@@ -173,6 +182,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     demo: {
       pictureCap: "A real page from Book 1",
       filmCap: "“Leo’s First Week”, the song at the end of Book 1: nine idioms in three minutes",
+      oneFilmCap: "“{idiom}”, a short film from Book 1",
+      lessonSongCap: "The Lesson {n} song from Book 1",
       scenes: "More films in Book 1",
       listen: "Listen",
       sayIt: "Now say it out loud",
@@ -380,6 +391,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     demo: {
       pictureCap: "Một trang thật trong Book 1",
       filmCap: "«Leo’s First Week», bài hát cuối Book 1: chín thành ngữ trong ba phút",
+      oneFilmCap: "«{idiom}», phim ngắn trong Book 1",
+      lessonSongCap: "Bài hát của Lesson {n}, Book 1",
       scenes: "Thêm phim trong Book 1",
       listen: "Nghe",
       sayIt: "Giờ bạn nói to lên",
