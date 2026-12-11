@@ -45,7 +45,6 @@ export const ITEMS: ItemDef[] = [
     { key: "film", label: "Phim, video trên bài", step: "publish", needs: ["portraits"] },
     { key: "live", label: "Chân dung cử động", step: "live", needs: ["portraits"] },
     { key: "song", label: "Bài hát", step: "song", needs: ["web"] },
-    { key: "shorts", label: "Video ngắn", step: "shorts", needs: ["film"] },
   ]),
   ...group("Luyện tập với máy", [
     { key: "sentence", label: "AI sửa câu tự đặt", count: "sentence", needs: ["flashcards"] },
@@ -59,9 +58,19 @@ export const ITEMS: ItemDef[] = [
     { key: "cards", label: "Thẻ giấy có mã QR", step: "cards", needs: ["pictures"] },
     { key: "ar", label: "AR soi tranh", needs: ["pictures"] },
     { key: "models3d", label: "Nhân vật, nhà 3D", needs: ["portraits"] },
-    { key: "landing", label: "Trang giới thiệu", step: "landing", needs: ["web"] },
+  ]),
+  ...group("Marketing", [
+    { key: "landing", label: "Trang giới thiệu khoá", step: "landing", needs: ["web"] },
+    { key: "shorts", label: "Video ngắn TikTok, Reels, Shorts", step: "shorts", needs: ["film"] },
+    { key: "introvideo", label: "Video giới thiệu khoá khoảng 1 phút", needs: ["web"] },
+    { key: "poster", label: "Poster, banner, ảnh bìa, ảnh chia sẻ link", needs: ["pictures"] },
+    { key: "social", label: "Bài đăng mạng xã hội (chữ và ảnh)", needs: ["pictures"] },
+    { key: "flyer", label: "Tờ giới thiệu PDF", needs: ["pictures"] },
   ]),
 ];
+
+/** Câu nhắc ghi cạnh tên nhóm. */
+export const GROUP_NOTES: Record<string, string> = { Marketing: "Máy chỉ làm sẵn, việc đăng ra ngoài thầy tự làm." };
 
 export interface ItemSource {
   profile: Profile;
