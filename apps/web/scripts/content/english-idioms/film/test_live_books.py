@@ -69,5 +69,15 @@ class LiveBooks(unittest.TestCase):
             worker.b64 = old
 
 
+class KhongTaThuKhongCoTrongHinh(unittest.TestCase):
+    """11/12 quay thử: «nhìn theo con ruồi tưởng tượng bay vòng» thì máy vẽ luôn vòng trắng; «xù thành quả bóng» thì mất cả mặt lẫn khăn."""
+
+    def test_dong_tac_khong_nhac_thu_tuong_tuong_hay_vong_bay(self):
+        moves = list(live_books.HUMAN) + [m for pool in live_books.PET.values() for m in pool]
+        for m in moves:
+            for word in ("imaginary", "circle", "full loop", "round ball"):
+                self.assertNotIn(word, m)
+
+
 if __name__ == "__main__":
     unittest.main()

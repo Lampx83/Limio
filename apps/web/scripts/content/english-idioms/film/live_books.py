@@ -15,7 +15,7 @@ PET_KIND = {"marmalade": "cat", "biscuit": "dog", "pepper": "parrot", "clover": 
 # một nhân vật qua 35 Book không lặp. Người không cử động bàn tay (tay sinh hay hỏng), không nói; ai cũng đứng yên một chỗ.
 HUMAN = (
     "turns the head far to the left as if something caught the eye, watches it for a moment, then swings back with a surprised smile",
-    "looks up high and follows an imaginary butterfly with the eyes and head from one side all the way to the other",
+    "looks up high and moves the eyes and head slowly from one side all the way to the other, full of wonder",
     "lets out a huge yawn with the eyes squeezed shut, gives the head a quick shake to wake up, then blinks brightly",
     "scrunches up the nose, tips the head back and gives one big silent sneeze, then looks sheepish",
     "sways the head and shoulders from side to side to a happy tune with the eyes closed",
@@ -39,7 +39,7 @@ PET = {
     "parrot": (
         "bobs the head up and down fast as if dancing to a beat",
         "spreads one wing out wide in a long stretch, then folds it back neatly",
-        "fluffs up every feather into a round ball, shakes them all, then smooths them down",
+        "ruffles its feathers so they puff up a little, gives one quick shake, then they lie flat again, its face always in full view",
         "tips the head almost upside down to peer at the camera, then turns it upright again",
         "bends down and preens the chest feathers with the beak, then looks up",
         "turns the head far round to look over its shoulder, then snaps back",
@@ -47,12 +47,12 @@ PET = {
         "rocks the whole body from side to side on the perch, lifting one foot and then the other",
         "opens the beak in a big yawn, half closes the eyes sleepily, then wakes with a start",
         "raises the feathers on top of its head in surprise with the eyes wide, then lets them fall flat",
-        "watches an imaginary fly circle around, the head following it quickly in a full loop",
+        "cocks its head to the left, then to the right, then looks straight up, listening very hard",
     ),
     "cat": (
         "lifts one front paw, licks it and washes its face",
         "opens its mouth in an enormous lazy yawn showing little teeth",
-        "watches an imaginary fly, the head darting left, then right, then up",
+        "darts its head left, then right, then up, as if hearing tiny noises",
         "flattens its ears and crouches a little, then pops up with wide round eyes",
         "closes its eyes and pushes its cheek sideways as if being stroked",
         "sneezes suddenly, shakes its head and looks offended",
@@ -73,7 +73,7 @@ PET = {
         "pricks up its ears, stares hard to one side, then looks back with a start",
         "lifts one front paw and holds it up politely",
         "lowers its head with big pleading puppy eyes, then brightens up",
-        "snaps its mouth at an imaginary fly, misses, and looks puzzled",
+        "snaps its mouth shut twice, then looks very puzzled",
     ),
     "pony": (
         "shakes its shaggy mane wildly from side to side",
