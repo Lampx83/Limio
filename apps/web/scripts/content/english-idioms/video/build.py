@@ -283,7 +283,7 @@ def main():
     if sys.argv[1:] == ["install"]: return install()
     state = read(STATE)
     while True:
-        try: once(state, toi_luot)
+        try: once(state, lambda: toi_luot("english-idioms", "film"))
         except Exception as e: print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         time.sleep(600)
 

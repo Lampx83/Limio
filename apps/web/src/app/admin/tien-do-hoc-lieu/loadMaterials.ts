@@ -34,14 +34,17 @@ export async function loadLessonRows(profiles: Profile[]): Promise<LessonRow[]> 
       COALESCE(bool_or(ci.type::text = 'exam_practice'), false)
         OR EXISTS (SELECT 1 FROM "Quiz" q WHERE q."lessonId" = l.id AND NOT q."isHidden") AS baitap,
       COALESCE(bool_or(ci.payload::text ~ '<img|lesson-media/images|(posterUrl|imageUrl)": ?"[^"]'), false) AS tranh,
-      COALESCE(bool_or(ci.type::text = 'video' OR ci.payload::text ~ '<video|lesson-media/videos'), false) AS phim
+      COALESCE(bool_or(ci.type::text = 'video' OR ci.payload::text ~ '<video|lesson-media/videos'), false) AS phim,
+      COALESCE(bool_or(ci.type::text = 'exam_practice'), false) AS dethi,
+      COALESCE(bool_or(ci.payload::text ~ 'data-ipa|"(ipa|reading|pinyin|phonetic)": ?"[^"]'), false) AS phienam,
+      COALESCE(bool_or(ci.payload::text ~ 'data-nguon-goc'), false) AS nguongoc
     FROM "Course" c
     JOIN "Module" m ON m."courseId" = c.id AND NOT m."isHidden"
     JOIN "Lesson" l ON l."moduleId" = m.id AND NOT l."isHidden"
     LEFT JOIN "ContentItem" ci ON ci."lessonId" = l.id AND NOT ci."isHidden"
     WHERE c.id = ANY(${ids}) AND c.status::text <> 'archived'
     GROUP BY c.id, m.id, l.id`;
-  return rows.map(({ chu, tu, am, baitap, tranh, phim, ...r }) => ({ ...r, has: { chu, tu, am, baitap, tranh, phim } }));
+  return rows.map(({ chu, tu, am, baitap, tranh, phim, dethi, phienam, nguongoc, ...r }) => ({ ...r, has: { chu, tu, am, baitap, tranh, phim, dethi, phienam, nguongoc } }));
 }
 
 /** Số đo chi tiết do trang «từng mục» của giáo trình dựng sẵn (`d/index.json`). Không có thì trả null. */

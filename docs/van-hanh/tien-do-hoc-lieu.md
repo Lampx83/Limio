@@ -32,25 +32,27 @@ Chỉ `title` và `courses` là bắt buộc. Không khai `book` thì mỗi kho�
 - English Idioms lấy số chi tiết từ `d/index.json` của trang «từng thành ngữ» (`xem/build_xem.py`).
 - Còn lại do máy làm học liệu báo.
 
-### Mỗi lúc máy chỉ làm một giáo trình
+### Máy chỉ làm giáo trình đang chọn, và chỉ làm món được tích
 
-Chọn ở ô «Máy đang làm giáo trình» đầu trang Học liệu (lưu ở `SiteSetting`, khoá `content-workers:active-course`, chưa chọn thì là `english-idioms`). Đổi là có hiệu lực, không cần deploy.
+- Ô «Máy đang làm giáo trình» đầu trang Học liệu: mỗi lúc một giáo trình (`SiteSetting` `content-workers:active-course`, chưa chọn thì là `english-idioms`).
+- Bảng «Chọn việc cho máy» (`/admin/tien-do-hoc-lieu?xem=chon`): hàng là món (`apps/web/src/lib/courseItems.ts`), cột là giáo trình. Mỗi ô ghi có / một phần / chưa / không áp dụng, kèm ô tích «Làm». Mỗi ô đã bấm là một dòng `content-workers:tick:<giáo trình>:<món>`. Chưa bấm gì thì chỉ English Idioms có các món đang chạy sẵn được tích (`plan` trong `courseProfiles.ts`).
+- Giáo trình mới khai bằng `SiteSetting` cũng tự có cột. Ô không đo được thì khai trong `items`, món đã có máy thì khai trong `auto`.
 
-**Máy nào sinh học liệu cũng phải hỏi trước khi nhận việc mới:** `GET /api/ops/dang-lam` trả `{"course": "english-idioms"}`. Dùng sẵn `apps/web/scripts/content/english-idioms/toi_luot.py` (chép cạnh mã của máy):
+**Máy nào sinh học liệu cũng phải hỏi trước khi nhận việc mới:** `GET /api/ops/dang-lam` trả `{"course": "english-idioms", "items": ["pictures", "film"]}`. Dùng sẵn `apps/web/scripts/content/english-idioms/toi_luot.py` (chép cạnh mã của máy):
 
 ```python
 from toi_luot import toi_luot
-if toi_luot("hsk"):
-    lam_viec_ke_tiep()
+if toi_luot("hsk", "pictures"):
+    ve_tranh_ke_tiep()
 ```
 
 ```bash
-python3 toi_luot.py hsk || exit 0
+python3 toi_luot.py hsk pictures || exit 0
 ```
 
-Việc đang dở thì làm nốt, không huỷ. Không hỏi được web thì theo lần hỏi được gần nhất. Máy chỉ đăng hay gắn thứ đã làm xong, và máy báo tiến độ, không cần hỏi.
+Đổi lựa chọn là có hiệu lực, không cần deploy. Việc đang dở thì làm nốt, không huỷ. Không hỏi được web thì theo lần hỏi được gần nhất. Máy chỉ đăng hay gắn thứ đã làm xong, và máy báo tiến độ, không cần hỏi.
 
-Máy English Idioms đã hỏi: trên 232 `idiom-film`, `idiom-books-film`, `idiom-build`, `idiom-shorts`, `idiom-song`, `idiom-the`, `idiom-book`; trên 224 cron `tranh-tu-dong.sh`, `ve-lai.sh`.
+Máy English Idioms đã hỏi: trên 232 `idiom-film` và `idiom-books-film` (chân dung, chân dung cử động, phim), `idiom-build` (phim), `idiom-shorts`, `idiom-song`, `idiom-the` (thẻ giấy), `idiom-book` (sách lật); trên 224 cron `tranh-tu-dong.sh` (tranh, tiếng đọc), `ve-lai.sh` (tranh).
 
 ### Máy báo đang làm gì
 

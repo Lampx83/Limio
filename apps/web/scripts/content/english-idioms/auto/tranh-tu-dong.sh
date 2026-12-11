@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT=/home/codelab/services/idiom-media
 R=$ROOT/english-idioms
 # admin đang cho máy làm giáo trình khác thì lượt này nghỉ
-python3 "$R/toi_luot.py" english-idioms || exit 0
+python3 "$R/toi_luot.py" english-idioms pictures audio || exit 0
 D=/app/apps/web/scripts/content/english-idioms
 W=$R/media/tranh-tu-dong
 mkdir -p "$W"

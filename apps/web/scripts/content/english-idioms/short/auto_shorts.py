@@ -454,7 +454,7 @@ def main(argv):
         return 0
     while True:
         try:
-            once(toi_luot)
+            once(lambda: toi_luot("english-idioms", "shorts"))
         except Exception as e:  # noqa: BLE001
             print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         if argv[:1] == ["once"]:
