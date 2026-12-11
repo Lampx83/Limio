@@ -23,7 +23,7 @@ describe("gộp Khoá học và Học liệu", () => {
   ];
 
   it("khoá thuộc một giáo trình dẫn tới học liệu của giáo trình đó", () => {
-    expect(materialsHref({ id: "c1", slug: "hsk-4" }, profiles, [])).toBe("/admin/tien-do-hoc-lieu?khoa=hsk&xem=bai");
+    expect(materialsHref({ id: "c1", slug: "hsk-4" }, profiles, [])).toBe("/admin/tien-do-hoc-lieu?khoa=hsk&xem=muc");
   });
 
   it("khoá tạo trên web dẫn về trang tạo khoá của nó", () => {
@@ -35,6 +35,6 @@ describe("gộp Khoá học và Học liệu", () => {
   });
 
   it("mẫu tên khoá viết sai trong database không làm hỏng danh sách", () => {
-    expect(materialsHref({ id: "c4", slug: "hsk-1" }, [{ key: "x", courses: "(" }, ...profiles], [])).toBe("/admin/tien-do-hoc-lieu?khoa=hsk&xem=bai");
+    expect(materialsHref({ id: "c4", slug: "hsk-1" }, [{ key: "x", courses: "(" }, ...profiles], [])).toBe("/admin/tien-do-hoc-lieu?khoa=hsk&xem=muc");
   });
 });
