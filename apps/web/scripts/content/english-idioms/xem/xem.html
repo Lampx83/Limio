@@ -525,7 +525,7 @@ function guessNow(k,W,F){
     if(b.state==='busy')return ['run',k==='assemble'?'Đang ráp':'Đang dựng','Book 1'];
     if(b.state==='off')return off(k==='assemble'?'idiom-build':'idiom-book');
     return k==='assemble'?['auto','Đang đợi đủ clip','máy đã bật: bài nào của Book 1 đủ clip đạt thì tự ráp, không cần ai bấm']
-      :['auto','Đang đợi có phim mới','máy đã bật: có thêm bài của Book 1 ráp xong phim thì tự dựng lại sách, không cần ai bấm'];
+      :['auto','Mỗi đêm dựng một lần','máy đã bật: có phim, bài hát hay tranh mới thì sau 1 giờ sáng tự dựng lại sách Book 1, không cần ai bấm'];
   }
   if(k==='live'){
     if(full)return ['done','Xong',''];
@@ -747,7 +747,7 @@ ${step(4,'Mô hình 3D','models3d','Cần: chân dung nhân vật hoặc tranh.'
 </div>
 
 <div class="then">↓ gộp phim (A) với bài học, tranh mực, bài hát (B)</div>
-${step(8,'Sách lật và PDF','flipbook','Bước cuối. Cần: phim đã vào bài (bước 7) và tranh mực. Dựng lại được nhiều lần khi có thêm bài.',[
+${step(8,'Sách lật và PDF','flipbook','Bước cuối. Cần: phim đã vào bài (bước 7) và tranh mực. Có gì mới thì mỗi đêm dựng lại một lần (1–5 giờ sáng).',[
  ['Việc','Dựng sách, đăng lên <code>/read/english-idioms</code>, kèm PDF đã nén.'],
  ['Tệp','<code>book/auto_book.py</code> → <code>book/ship_book.py</code> → <code>video/fetch_book.py</code>'],
  ['Phạm vi','Mã đang dựng <b>sách Book 1</b>. Book 2–35 <b class="unk">chưa xác minh</b>.']
