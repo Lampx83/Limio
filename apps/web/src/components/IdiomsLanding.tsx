@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Film, Gift, Headphones, ListChecks, MessagesSquar
 import { AudioDemo, QuizDemo } from "@/components/IdiomsDemos";
 import { ArLiveDemo, MOTION_CSS, Reveal, StatCell } from "@/components/IdiomsMotion";
 import IdiomsFamily from "@/components/IdiomsFamily";
+import { pickIdiomsFamily } from "@/lib/idiomsFamily";
 import IdiomsShelf from "@/components/IdiomsShelf";
 import IdiomsRosieTech from "@/components/IdiomsRosieTech";
 import { LimeSliceIcon } from "@/components/BrandIcons";
@@ -138,7 +139,7 @@ export default function IdiomsLanding({ lang, children }: { lang: IdiomsLang; ch
         <div className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-24">
           <Title>{c.familyTitle}</Title>
           <p className="mt-4 max-w-2xl text-lg text-slate-700">{c.familySub}</p>
-          <IdiomsFamily family={c.family} ui={c.familyUi} serif={SERIF} />
+          <IdiomsFamily family={pickIdiomsFamily().map((p) => ({ ...c.family.find((m) => m.id === p.id)!, ...p }))} ui={c.familyUi} serif={SERIF} />
         </div>
       </section>
 

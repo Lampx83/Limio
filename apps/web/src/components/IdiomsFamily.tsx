@@ -3,21 +3,21 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { familyClip, LivePortrait, Reveal } from "@/components/IdiomsMotion";
-import { IDIOMS_FAMILY_BOOK1, type IdiomsCopy } from "@/lib/idiomsLanding";
+import type { IdiomsFamilyPick } from "@/lib/idiomsFamily";
+import type { IdiomsCopy, IdiomsFamilyMember } from "@/lib/idiomsLanding";
 
 /**
  * Lưới «Meet Rosie's family» và khung chi tiết nhân vật (thầy 08/12/2026: «khi bấm vào thì xem được chi tiết hơn về nhân vật,
  * tiểu sử, tính cách…»). Chân dung thỉnh thoảng tự cử động, rê chuột vào thì diễn liên tục (LivePortrait); bấm thì mở hộp thoại có clip chạy lặp, tiểu sử, tính cách,
- * điều nhân vật thích, một câu thật họ nói trong phim và các phim Book 1 có mặt họ. Phím ← → chuyển người, Esc hoặc bấm nền để đóng.
+ * điều nhân vật thích, một câu họ nói và các thành ngữ họ diễn trong Book của tấm hình. Phím ← → chuyển người, Esc hoặc bấm nền để đóng.
+ * Ai được hiện và hình ở Book nào do máy chủ chọn mỗi lần tải trang (pickIdiomsFamily).
  */
 const ARCH = "rounded-t-[999px] rounded-b-2xl";
-/** Số động tác (clip family-<id>.mp4, family-<id>-2.mp4, …) của từng người; thầy 08/12: «mỗi người 2-3 chuyển động». */
-const CLIPS: Record<string, number> = { rosie: 3, arthur: 3, claire: 1, ben: 3, oscar: 3, alfie: 3, june: 3, marmalade: 3 };
+export type IdiomsFamilyShown = IdiomsFamilyMember & IdiomsFamilyPick;
 
 /** Clip trong khung chi tiết: diễn lần lượt từng động tác của người đó, hết thì quay lại động tác đầu. */
-function DialogClip({ img }: { img: string }) {
+function DialogClip({ img, count }: { img: string; count: number }) {
   const [n, setN] = useState(0);
-  const count = CLIPS[img] ?? 1;
   return (
     <video
       key={`${img}-${n}`}
@@ -34,7 +34,7 @@ function DialogClip({ img }: { img: string }) {
   );
 }
 
-export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy["family"]; ui: IdiomsCopy["familyUi"]; serif: string }) {
+export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsFamilyShown[]; ui: IdiomsCopy["familyUi"]; serif: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState<number | null>(null);
 
@@ -62,13 +62,12 @@ export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy
   }, []);
 
   const p = at === null ? null : family[at];
-  const book = p ? IDIOMS_FAMILY_BOOK1[p.img] : undefined;
 
   return (
     <>
       <Reveal as="ul" step={70} className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4">
         {family.map((m, i) => (
-          <li key={m.img} className="id-r text-center">
+          <li key={m.id} className="id-r text-center">
             <button
               type="button"
               onClick={() => open(i)}
@@ -76,7 +75,7 @@ export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy
               className="group block w-full rounded-2xl text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f5e57]"
             >
               <div className={`${ARCH} id-zoom id-lift mx-auto w-full max-w-[11rem] overflow-hidden bg-[#fbf6ea] shadow-md shadow-[#7a3a22]/15 ring-1 ring-[#b0853a]/50 ring-offset-4 ring-offset-[#f1e4bf]`}>
-                <LivePortrait img={m.img} alt={m.name} clips={CLIPS[m.img] ?? 1} />
+                <LivePortrait img={m.img} alt={m.name} clips={m.clips} />
               </div>
               <p className="mt-4 text-lg font-semibold text-[#0f4a45] underline-offset-4 group-hover:underline" style={{ fontFamily: serif }}>{m.name}</p>
               <p className="text-sm leading-snug text-slate-600">{m.role}</p>
@@ -98,7 +97,7 @@ export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy
             </button>
 
             <div className={`${ARCH} mx-auto w-full max-w-[17rem] self-start overflow-hidden bg-[#f1e4bf] shadow-lg ring-1 ring-[#b0853a]/50`}>
-              <DialogClip key={p.img} img={p.img} />
+              <DialogClip key={p.img} img={p.img} count={p.clips} />
               {/* Máy đặt giảm chuyển động: chỉ ảnh đứng */}
               <img src={`/brand/idioms/family-${p.img}-live.jpg`} alt="" className="hidden aspect-[4/5] h-auto w-full object-cover motion-reduce:block" />
             </div>
@@ -125,20 +124,20 @@ export default function IdiomsFamily({ family, ui, serif }: { family: IdiomsCopy
                 </div>
               </dl>
 
-              {book?.line && (
+              {p.line && (
                 <figure className="mt-6 border-l-4 border-[#dcb461] pl-4">
                   <figcaption className="text-sm font-semibold text-[#0f5e57]">{ui.says}</figcaption>
-                  <blockquote className="mt-1 text-xl italic text-slate-800" style={{ fontFamily: serif }}>“{book.line}”</blockquote>
+                  <blockquote className="mt-1 text-xl italic text-slate-800" style={{ fontFamily: serif }}>“{p.line}”</blockquote>
                 </figure>
               )}
 
-              {book && (
+              {p.idioms.length > 0 && (
                 <div className="mt-6">
                   <p className="text-sm font-semibold text-[#0f5e57]">
-                    {ui.inBook}: {ui.films.replace("{n}", String(book.films.length))}
+                    {ui.inBook.replace("{b}", String(p.book))}: {ui.count.replace("{n}", String(p.idioms.length))}
                   </p>
                   <ul className="mt-2 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto">
-                    {book.films.map((f) => (
+                    {p.idioms.map((f) => (
                       <li key={f} className="rounded-md bg-white px-2.5 py-1 text-sm italic text-slate-700 ring-1 ring-[#e6d6ad]" style={{ fontFamily: serif }}>{f}</li>
                     ))}
                   </ul>
