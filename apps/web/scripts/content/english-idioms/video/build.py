@@ -80,7 +80,9 @@ def face_square(box, width, height):
 
 
 def fingerprint(lesson, md5):
-    return hashlib.md5((VERSION + "|".join(str(md5(k)) for k in soat.lesson_keys(lesson))).encode()).hexdigest()[:10]
+    # tên thành ngữ được đọc và viết vào video mở bài, và web đối chiếu theo tên: đổi tên thì phải ráp lại
+    names = "|".join(film["idiom"] for _, film in films_of(lesson))
+    return hashlib.md5((VERSION + names + "|".join(str(md5(k)) for k in soat.lesson_keys(lesson))).encode()).hexdigest()[:10]
 
 
 # ---- ráp trên 232 ----
