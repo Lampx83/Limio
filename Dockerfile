@@ -70,9 +70,9 @@ RUN set -eux; \
 #
 # Trần heap Node: mặc định ~2 GB không đủ nữa — `next build` của Limio dùng đỉnh ~3,4 GB RSS và
 # chết "JavaScript heap out of memory" trên runner AWS (2026-10-19, deploy PR #94). Đo trên máy
-# dev: heap 2048 MB → OOM, 6144 MB → xong. 3072 MB là mức có dư mà không đòi nhiều RAM hơn thực dùng.
+# dev: heap 2048 MB → OOM, 6144 MB → xong. 2026-12-11: 3072 MB hết đủ (OOM trên CI), nâng lên 4096 MB.
 RUN --mount=type=cache,id=nextjs-build-cache,target=/app/apps/web/.next/cache \
-    NODE_OPTIONS=--max-old-space-size=3072 pnpm --filter @feedbackme/web build
+    NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter @feedbackme/web build
 
 # ---------- prisma-engine (extracts native binary for the runner) ----------
 # Next.js standalone file tracing skips native .node binaries.  We locate the
