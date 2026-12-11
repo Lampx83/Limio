@@ -242,6 +242,19 @@ describe("dàn trang sách", () => {
   });
 });
 
+describe("vòng tròn trên đầu trang thành ngữ (thầy 11/12/2026: «vòng tròn số trên để nhân vật»)", () => {
+  it("có ảnh mặt người đi cùng Rosie thì vòng trên là ảnh đó, số bài vẫn ở vòng dưới", () => {
+    const faced = renderBook(book, qr, (art) => art === "mat-501a");
+    expect(faced).toContain('<span class="medal face"><img src="assets/art-mat-501a.webp" alt=""></span><p class="numeral">I</p>');
+    expect(faced.match(/class="medal face"/g)).toHaveLength(1);
+  });
+
+  it("chưa có ảnh thì vòng trên giữ hoạ tiết cũ", () => {
+    expect(html).not.toContain("medal face");
+    expect(html.match(/<span class="medal"><svg/g)).toHaveLength(N);
+  });
+});
+
 describe("tô đậm thành ngữ", () => {
   it("«one comes» nhận chủ ngữ và dạng động từ trong câu thật", () => {
     const name = "cross that bridge when one comes to it";

@@ -187,6 +187,12 @@ def build(lessons, number):
     # chân dung sống ở trang «Meet Rosie's family» (thầy 08/12/2026): clip cắt khớp ảnh vòm bằng live_faces.py vào ~/idiom-book/live
     for live in sorted(glob.glob(os.path.join(HOME, "idiom-book", "live", "live-*.mp4"))):
         run("cp", live, assets)
+    # mặt nhân vật đi cùng Rosie ở vòng tròn đầu trang thành ngữ (thầy 11/12/2026), cắt từ chân dung nhân vật
+    try:
+        run("python3", os.path.join(TEST, "code", "apps", "web", "scripts", "content", "english-idioms", "book", "mat_nhan_vat.py"),
+            FILM, assets, *(f"bai{lesson}" for lesson in LESSONS), timeout=900)
+    except (subprocess.SubprocessError, OSError) as e:  # sách vẫn dựng, vòng tròn giữ hoạ tiết cũ
+        print("không cắt được mặt nhân vật:", f"{type(e).__name__}: {e}"[:300], flush=True)
     # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test); container có thể đã tắt
     subprocess.run(["docker", "start", "limio-test-node"], capture_output=True)
     rel = os.path.relpath(assets, TEST)

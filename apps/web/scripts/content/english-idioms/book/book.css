@@ -290,6 +290,9 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .crest .medal { position: absolute; top: -8mm; left: 50%; transform: translateX(-50%); width: 15mm; height: 15mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper); border: 0.45mm solid var(--gold); box-shadow: 0 0 0 0.9mm var(--paper), 0 0 0 1.2mm var(--gold); }
 .crest .medal svg { width: 10.5mm; height: 10.5mm; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .crest .medal .f { fill: var(--accent); stroke: none; }
+/* mặt nhân vật đi cùng Rosie (thầy 11/12/2026): vòng to hơn hoạ tiết cho rõ mặt, mép dưới giữ nguyên chỗ để không đè số bài */
+.crest .medal.face { top: -11mm; width: 18mm; height: 18mm; overflow: hidden; }
+.crest .medal.face img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .crest h1 { font-size: 38pt; line-height: 1.02; }
 .crest h1.long { font-size: 28pt; }
 .crest .ipa { margin-top: -0.6mm; font: 400 12.5pt/1.2 "Charis SIL", "Noto Serif", serif; letter-spacing: 0.02em; color: var(--soft); font-style: normal; }

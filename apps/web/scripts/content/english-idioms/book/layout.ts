@@ -422,7 +422,10 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
   const film = filmOf(book, n);
   const { accent, motif } = chapterOf(idiom.name, n);
   const small = (book.number - 1) * 6 + n;
-  const crest = `<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1>${idiom.ipa ? `<p class="ipa" lang="en-fonipa">${esc(idiom.ipa)}</p>` : ""}<p>${esc(idiom.definition)}</p></div>`;
+  // thầy 11/12/2026: «vòng tròn số trên để nhân vật» — mặt người đi cùng Rosie trong phim của cụm (mat_nhan_vat.py cắt); chưa có ảnh thì giữ hoạ tiết
+  const face = `mat-${codeOf(book)}${"abcdef"[n]}`;
+  const medal = has(face) ? `<span class="medal face"><img src="assets/art-${face}.webp" alt=""></span>` : `<span class="medal">${bullet(motif)}</span>`;
+  const crest = `<div class="crest">${medal}<p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1>${idiom.ipa ? `<p class="ipa" lang="en-fonipa">${esc(idiom.ipa)}</p>` : ""}<p>${esc(idiom.definition)}</p></div>`;
   // thầy 08/12/2026: «Chưa có IPA xuất hiện khi giới thiệu idioms à» — trang giới thiệu (khung vòm) có IPA ngay dưới tên
   const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture">${AR_MARK}</span>` : "";
   // thầy dặn 07/12 và nhắc 08/12: ảnh của khung phim phải khớp phim (nhà Rosie), nên luôn là khung hình của phim;
