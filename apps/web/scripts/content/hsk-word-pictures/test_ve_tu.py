@@ -46,6 +46,24 @@ class Verdict(unittest.TestCase):
         self.assertIsNone(v.failures('{"fits": true}'))
 
 
+class BlindGuess(unittest.TestCase):
+    words = [{"id": str(i), "meaning": m} for i, m in enumerate(["tôi", "bạn", "lớn", "nước", "sách"])]
+
+    def answer(self, pick):
+        """Máy giả: đọc danh sách lựa chọn trong câu hỏi rồi trả số của nghĩa `pick`."""
+        def see(path, question):
+            return next((line.split(".")[0] for line in question.splitlines() if line.endswith(". " + pick)), "0")
+        return see
+
+    def test_doan_dung_nghia_thi_dat(self):
+        self.assertTrue(v.guessed("x.webp", self.words[0], self.words, self.answer("tôi")))
+
+    def test_doan_sai_hoac_chiu_thi_truot(self):
+        self.assertFalse(v.guessed("x.webp", self.words[0], self.words, lambda p, q: "0"))
+        wrong = lambda p, q: next(l.split(".")[0] for l in q.splitlines() if l[:1].isdigit() and not l.endswith(". tôi"))
+        self.assertFalse(v.guessed("x.webp", self.words[0], self.words, wrong))
+
+
 class Queue(unittest.TestCase):
     words = [{"id": str(i)} for i in range(6)]
 

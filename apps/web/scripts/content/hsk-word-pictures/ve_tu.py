@@ -12,6 +12,7 @@ Cần: LLM_BASE_URL, LLM_SECKEY, LLM_CHAT_MODEL (Qwen đọc được ảnh) và
 import base64
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -51,6 +52,8 @@ it keeps the word in the centre; otherwise ignore it. Add no other eye-catching 
 - A number or amount: show exactly that many identical simple objects in a row on a table, no people.
 - An action or feeling: one or two people, face and body showing it clearly.
 - A grammar word or pronoun: act out the example sentence.
+- "I, me": the person points at their own chest. "you": the person points straight at the viewer. "big, small": two of the same thing, very
+  different in size, side by side. "good": a clear thumbs up at something well done.
 Good answers:
 家 (home, family): Three people. A father, a mother and their little boy stand close and smiling in front of the open door of their small house, arms relaxed at their sides.
 人 (person, people): Three people. An old man, a young woman and a boy walk side by side along an empty street, all facing the viewer, hands empty.
@@ -77,6 +80,10 @@ Do not report art style, facial expression, who is looking where, or whether the
 "fits" is false only if the picture clearly shows something else or contradicts the meaning. Everyday gestures (waving, bowing, pointing, nodding) are enough.
 Answer with JSON only: {{"seen": "...", "faults": [{{"type": "...", "what": "one short sentence"}}], "fits": true}}"""
 KINDS = ("body", "objects", "text")
+# Máy soát trên được cho biết trước nghĩa nên hay gật (đêm 11/12: «我» vẽ người chỉ vào người xem vẫn đạt), nên bắt nó đoán mù.
+GUESS = ("This is a picture on a vocabulary flashcard, shown without its word. Four meanings (in Vietnamese) are listed below. Which ONE does the "
+         "picture show most clearly, so clearly that a learner would pick it too? Answer with the number only. "
+         "If it could equally mean several of them, or none, answer 0.\n{choices}")
 
 
 def prompt_for(scene):
@@ -98,6 +105,16 @@ def failures(answer):
     except (AttributeError, ValueError, KeyError, TypeError):
         return None
     return out if fits is True else out + ["không ra nghĩa"]
+
+
+def guessed(path, word, words, see):
+    """Cho máy xem tranh không chú thích, chọn 1 trong 4 nghĩa (3 nghĩa nhiễu lấy từ các từ khác). True nếu chọn đúng."""
+    rnd = random.Random(word["id"])
+    others = sorted({w["meaning"] for w in words if w["meaning"] != word["meaning"]})
+    choices = rnd.sample(others, min(3, len(others))) + [word["meaning"]]
+    rnd.shuffle(choices)
+    answer = see(path, GUESS.format(choices="\n".join(f"{i}. {c}" for i, c in enumerate(choices, 1))))
+    return answer.strip()[:1] == str(choices.index(word["meaning"]) + 1)
 
 
 def may_draw(s, now):
@@ -149,12 +166,16 @@ def write_scene(word, why=()):
     return lines[0].strip().strip('"')
 
 
-def check(path, word, scene):
+def show(path, question):
+    """Đưa máy xem một ảnh kèm câu hỏi, trả nguyên câu trả lời."""
     kind = "webp" if path.endswith(".webp") else "jpeg"
     with open(path, "rb") as f:
         data = base64.b64encode(f.read()).decode()
-    return failures(llm([{"type": "image_url", "image_url": {"url": f"data:image/{kind};base64,{data}"}},
-                         {"type": "text", "text": CHECK.format(term=word["term"], meaning=word["meaning"], scene=scene)}], 0, 900))
+    return llm([{"type": "image_url", "image_url": {"url": f"data:image/{kind};base64,{data}"}}, {"type": "text", "text": question}], 0, 900)
+
+
+def check(path, word, scene):
+    return failures(show(path, CHECK.format(term=word["term"], meaning=word["meaning"], scene=scene)))
 
 
 def vidgen(method, path, body=None, raw=False):
@@ -232,6 +253,8 @@ class Job:
             bad = check(self.path(word_id), word, s.get("scene", ""))
             if bad is None:
                 continue
+            if not bad and not guessed(self.path(word_id), word, self.words, show):
+                bad = ["không ra nghĩa: xem tranh không chú thích thì không đoán được"]
             if not bad:
                 s["ok"] = True
                 print("đạt:", word["term"], word["lesson"], flush=True)
