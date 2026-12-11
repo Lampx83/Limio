@@ -86,6 +86,12 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 .port .none{aspect-ratio:1;border:1px dashed var(--line);border-radius:.3rem;display:flex;align-items:center;justify-content:center;color:var(--mute);background:#fafafa}
 .no.prod{background:#6b7280}
 .flow{padding:.5rem 1.2rem 2rem}.flow h2{margin:1.2rem 0 .3rem}.flow .lead{color:var(--mute);margin:.2rem 0 .8rem}
+.total{background:var(--card);border:2px solid #1d4ed8;border-radius:.6rem;padding:.65rem .85rem;margin:.4rem 0 .8rem;max-width:34rem}
+.total .head{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;font-weight:700}.total .head .num{font-size:2.2rem;font-weight:800;color:#1d4ed8;line-height:1}
+.total .bar{max-width:none;height:.7rem;margin:.4rem 0 .5rem}
+.total .part{display:grid;grid-template-columns:1fr auto;column-gap:.6rem;margin-top:.45rem;font-size:.9rem}
+.total .part .bar{grid-column:1/-1;height:.4rem;margin:.15rem 0 0}.total .part small{color:var(--mute)}
+.total .how{color:var(--mute);font-size:.8rem;margin-top:.55rem}
 .flow h3{margin:0 0 .25rem;font-size:1rem}.flow dl{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.86rem}.flow dt{color:var(--mute)}.flow dd{margin:0;overflow-wrap:anywhere}
 .flow code{background:#eef1f6;border-radius:.25rem;padding:0 .25rem;font-size:.82rem}.flow .unk{color:#b45309}.nbtn{font:inherit;font-size:.82rem;line-height:1.4;background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.05rem .45rem;cursor:pointer;color:inherit}
 .nbtn:hover{border-color:#2b4fd0}.nbtn.has{background:#fff3c4;border-color:#e0a800}.nbtn.primary{background:#2b4fd0;border-color:#2b4fd0;color:#fff;padding:.3rem .9rem}
@@ -628,6 +634,26 @@ const INPUTS={
  live:['Chân dung nhân vật của đúng Book đó (bước 3)','Nét diễn riêng của từng nhân vật (nghiêng đầu, nhướn mày, cười…)','Câu dặn: đứng yên một chỗ, máy quay không đổi, không ai nói, không chữ (nguyên văn ở dưới)','Cỡ 16:9, dài 5 giây'],
  flipbook:['Chữ của bài học','Tranh mực','Phim đã ráp','Bài hát, video karaoke và mốc từng chữ','Chân dung và clip chân dung cử động','Tiếng đọc, phiên âm, liên kết từ điển','Khuôn trang sách (<code>book/book.css</code>, <code>book/layout.ts</code>)']
 };
+// thầy 11/12/2026: trang này phải có đánh giá tổng thể đã xong bao nhiêu phần trăm.
+// Mỗi phần = trung bình % các bước trong phần. Tỷ trọng là ước lượng công sức (phim tốn máy nhất), cộng lại bằng 100
+// và hiện luôn trên trang để người xem biết con số tính từ đâu. Thiếu số liệu của cả một phần thì không hiện, không đoán.
+const PARTS=[
+ ['Chữ và bài học',15,['idioms','script','web','ipa','audio'],'thành ngữ, kịch bản, bài trên web, phiên âm, tiếng đọc'],
+ ['Tranh và chân dung',15,['pictures','portraits','live'],'tranh mực, chân dung, chân dung cử động'],
+ ['Phim',50,['frames','clips','publish'],'ảnh cảnh, clip, phim lên bài web'],
+ ['Sách và sản phẩm kèm',20,['flipbook','song','shorts','cards','ar'],'sách lật, bài hát, video dọc, thẻ, AR']];
+function overall(F){
+  const parts=PARTS.map(([name,w,keys,what])=>{
+    const got=keys.map(k=>F[k]).filter(x=>x&&x.total&&x.done!=null).map(x=>Math.min(1,x.done/x.total));
+    return {name,w,what,p:got.length?got.reduce((a,b)=>a+b,0)/got.length:null};
+  });
+  if(parts.some(x=>x.p==null))return '';
+  const all=Math.round(parts.reduce((s,x)=>s+x.w*x.p,0));
+  const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+  return `<div class="total"><div class="head"><span class="num">${all}%</span> toàn khoá đã xong</div>${bar(all)}`
+    +parts.map(x=>{const p=Math.round(100*x.p);return `<div class="part"><span><b>${x.name}</b> <small>${x.what}</small></span><b>${p}%</b>${bar(p)}</div>`}).join('')
+    +`<div class="how">Cách tính: phim tốn máy nhất nên chiếm ${PARTS[2][1]}% của tổng; chữ ${PARTS[0][1]}%, tranh ${PARTS[1][1]}%, sách và sản phẩm kèm ${PARTS[3][1]}%.</div></div>`;
+}
 function flowView(){
   const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
   const pct=k=>{const x=F[k];return x&&x.total&&x.done!=null?Math.round(100*x.done/x.total):null};
@@ -639,6 +665,7 @@ function flowView(){
   const node=(t,k)=>`<span class="n" data-peek="${k}">${t}<small>${pc(k)}</small></span>`, ar='<span class="ar">→</span>', plus='<span class="plus">+</span>';
   return markModels(`<div class="flow">
 <h2>Quy trình làm một khoá English Idioms</h2>
+${overall(F)}
 <p class="lead">Bước 1 làm trước tiên. Xong bước 1 thì hai nhánh chạy cùng lúc; trong mỗi nhánh phải theo đúng số thứ tự. Mã nằm ở <code>apps/web/scripts/content/english-idioms/</code>.</p>
 <!--models-->
 <div class="dia">
