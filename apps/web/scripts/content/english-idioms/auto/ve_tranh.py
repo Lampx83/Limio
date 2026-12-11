@@ -12,6 +12,7 @@ import base64
 import glob
 import json
 import os
+import random
 import subprocess
 import sys
 import time
@@ -63,6 +64,22 @@ JUDGE = ('This picture illustrates the idiom "{name}" (meaning: {meaning}) in a 
          '"shows_meaning": true if a learner who is told the meaning would agree that this picture fits it}}')
 
 
+# Máy soát trên được cho biết trước nghĩa nên gần như tranh nào cũng gật (11/12: Book 1 đạt 25 tranh, xem bằng mắt 14 tranh
+# không ai đoán ra). Câu này bắt nó đoán mù; thử trên 25 tranh ấy thì khớp mắt người 18 tranh, bắt được 9/14 tranh yếu.
+GUESS = ("Look at this picture without any caption. Four meanings are listed below. Which ONE does the picture show most clearly, so clearly that "
+         "a language learner would pick it too? Answer with the number only. If the picture could equally mean several of them, or none, answer 0.\n{choices}")
+
+
+def guessed(path, meaning, key, pool, see=None):
+    """Cho máy xem tranh không chú thích, chọn 1 trong 4 nghĩa (3 nghĩa nhiễu lấy từ pool). True nếu chọn đúng."""
+    rnd = random.Random(key)
+    others = sorted({m for m in pool if m != meaning})
+    choices = rnd.sample(others, min(3, len(others))) + [meaning]
+    rnd.shuffle(choices)
+    answer = (see or show)(path, GUESS.format(choices="\n".join(f"{i}. {c}" for i, c in enumerate(choices, 1))))
+    return answer.strip()[:1] == str(choices.index(meaning) + 1)
+
+
 def who_of(key):
     """Nhân vật chính gợi ý cho tranh này, để cả sách không toàn một kiểu người."""
     return WHO[sum(key.encode()) % len(WHO)]
@@ -112,10 +129,15 @@ def llm(content, temperature=0.7, max_tokens=300):
         return json.loads(r.read())["choices"][0]["message"]["content"]
 
 
-def look(path, question):
+def show(path, question):
+    """Đưa máy xem một tranh kèm câu hỏi, trả nguyên câu trả lời."""
     with open(path, "rb") as f:
         data = base64.b64encode(f.read()).decode()
-    answer = llm([{"type": "image_url", "image_url": {"url": "data:image/webp;base64," + data}}, {"type": "text", "text": question}], temperature=0)
+    return llm([{"type": "image_url", "image_url": {"url": "data:image/webp;base64," + data}}, {"type": "text", "text": question}], temperature=0)
+
+
+def look(path, question):
+    answer = show(path, question)
     try:
         return json.loads(answer[answer.index("{"): answer.rindex("}") + 1])
     except ValueError:
