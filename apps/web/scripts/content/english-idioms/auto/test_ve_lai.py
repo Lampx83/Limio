@@ -1,0 +1,67 @@
+import os
+import tempfile
+import unittest
+
+import ve_lai as r
+import ve_tranh as v
+
+WANTED = [{"id": "a1", "book": 1, "i": "lend a hand", "m": "to help someone", "old": "/api/lesson-media/images/x-a1.webp"},
+          {"id": "b2", "book": 2, "i": "break even", "m": "no profit and no loss", "old": "/api/lesson-media/images/x-b2.webp"},
+          {"id": "c3", "book": 2, "i": "hold on", "m": "to wait", "old": "/api/lesson-media/images/x-c3.webp"}]
+
+
+class Canh(unittest.TestCase):
+    def test_loi_dan_doi_canh_doi_thuc_va_ghi_thanh_ngu(self):
+        asked = []
+        got = v.write_scene({"name": "lend a hand", "meaning": "to help someone"}, "a1",
+                            ask=lambda q, **kw: asked.append(q) or '"A young man carries a box for his neighbour."\nExtra line')
+        self.assertEqual(got, "Realistic everyday scene, believable in real life. A young man carries a box for his neighbour.")
+        self.assertIn('"lend a hand"', asked[0])
+        self.assertIn("realistic moment from everyday life", asked[0])
+        self.assertNotIn("rejected", asked[0])
+
+    def test_ve_lai_thi_noi_vi_sao_lan_truoc_bi_loai(self):
+        asked = []
+        v.write_scene({"name": "n", "meaning": "m"}, "a1", why=["hình hỏng"], ask=lambda q, **kw: asked.append(q) or "A scene.")
+        self.assertIn("rejected", asked[0])
+        self.assertIn("hình hỏng", asked[0])
+
+    def test_nhan_vat_chinh_doi_theo_ma_tranh(self):
+        self.assertGreater(len({v.who_of(f"{n:04x}") for n in range(40)}), 4)
+
+    def test_anh_phi_thuc_te_bi_loai(self):
+        seen = {"writing": False, "unsuitable": False, "broken": False, "unreal": True, "shows_meaning": True}
+        self.assertEqual(v.failures(seen), ["phi thực tế"])
+
+
+class VeLai(unittest.TestCase):
+    def test_gui_ve_theo_thu_tu_va_chua_cho_may_ve(self):
+        state = {"a1": {"image_id": "j", "sent_at": 100}}
+        self.assertEqual([w["id"] for w in r.to_draw(WANTED, state, 100, room=1)], ["b2"])
+        self.assertEqual([w["id"] for w in r.to_draw(WANTED, state, 100, room=5)], ["b2", "c3"])
+
+    def test_tranh_da_gan_hay_da_co_hinh_thi_khong_ve_nua(self):
+        state = {"a1": {"attached": True}, "b2": {"image": "b2.webp"}}
+        self.assertEqual([w["id"] for w in r.to_draw(WANTED, state, 100, room=5)], ["c3"])
+
+    def test_chi_gan_tranh_dat_va_khong_thuoc_book_dang_giu_cho_nguoi_xem(self):
+        state = {"a1": {"ok": True}, "b2": {"ok": True}, "c3": {"image": "c3.webp"}}
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("a1.webp", "b2.webp", "c3.webp"):
+                open(os.path.join(d, name), "w").close()
+            got = r.to_attach(WANTED, state, held={1}, folder=d)
+        self.assertEqual(got, [{"id": "b2", "code": "b2", "i": "break even", "old": "/api/lesson-media/images/x-b2.webp"}])
+
+    def test_gui_qua_lau_khong_thay_ve_thi_gui_lai(self):
+        state = {"a1": {"image_id": "j", "sent_at": 100, "scene": "s"}, "b2": {"image_id": "k", "sent_at": 100, "image": "b2.webp"}}
+        self.assertEqual(r.forget_lost(state, 100 + r.LOST + 1), ["a1"])
+        self.assertNotIn("image_id", state["a1"])
+        self.assertIn("image_id", state["b2"])
+
+    def test_dong_tong_ket(self):
+        state = {"a1": {"attached": True}, "b2": {"ok": True}, "c3": {"image_id": "j"}}
+        self.assertEqual(r.summary(WANTED, state), "đã thay 1/3 tranh, đạt chờ gắn 1, đang vẽ 1")
+
+
+if __name__ == "__main__":
+    unittest.main()

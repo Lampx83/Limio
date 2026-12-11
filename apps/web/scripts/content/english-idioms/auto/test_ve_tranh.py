@@ -4,7 +4,7 @@ import unittest
 
 import ve_tranh as v
 
-GOOD = {"writing": False, "unsuitable": False, "broken": False, "shows_meaning": True}
+GOOD = {"writing": False, "unsuitable": False, "broken": False, "unreal": False, "shows_meaning": True}
 
 
 class Judge(unittest.TestCase):
@@ -14,7 +14,7 @@ class Judge(unittest.TestCase):
     def test_each_fault_is_named_and_a_missing_answer_counts_as_a_fault(self):
         self.assertEqual(v.failures({**GOOD, "unsuitable": True}), ["không hợp trẻ em"])
         self.assertEqual(v.failures({**GOOD, "shows_meaning": False}), ["không ra nghĩa"])
-        self.assertEqual(len(v.failures({})), 4)
+        self.assertEqual(len(v.failures({})), 5)
 
 
 class Plans(unittest.TestCase):

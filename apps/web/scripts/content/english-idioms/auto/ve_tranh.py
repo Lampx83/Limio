@@ -33,22 +33,55 @@ def may_draw(s, now):
     s["rounds"], s["tries"] = s.get("rounds", 0) + 1, 0
     return True
 
-SCENE = ('Write ONE image prompt (English, 25-45 words) for a children\'s book illustration that makes the MEANING of the idiom "{name}" '
-         '(meaning: {meaning}) obvious at a glance. Show one simple, funny scene with animals or people acting out the meaning, not just the '
-         'literal words. One main subject plus at most two small props, ordinary realistic sizes.\n'
-         'Rules: suitable for young children; no weapons, blood, violence, death, alcohol, smoking or romance; never a child near danger '
-         '(fire, stove, oven, knife, climbing, heights, deep water, traffic); no text, letters, numbers, signs or speech bubbles.\n'
-         'Output only the prompt.')
+REAL = "Realistic everyday scene, believable in real life. "
+WHO = ("a young woman", "an older man", "a middle-aged woman", "a young man", "a grandmother", "two friends", "two work colleagues",
+       "a married couple", "a father and his grown daughter", "two neighbours", "a teacher and an adult student", "a shop keeper and a customer")
+# thầy 11/12/2026: «nhiều cảnh nó vô lý, phi thực tế như này thì cần làm lại» — lời dặn cũ xin cảnh ngộ nghĩnh, con vật làm trò người
+SCENE = ('You write the scene for one pen-and-watercolour illustration in an English idiom book. Idiom: "{name}". Meaning: {meaning}.\n'
+         'Show the MEANING with one realistic moment from everyday life, something you could photograph: real people doing ordinary, '
+         'physically possible things. Show the meaning, not the words: never draw the food, animals, tools or body parts that the idiom names '
+         'unless the meaning itself is about them.\n'
+         'Rules: one to three people, mostly adults; say where they are, what each one does and what each one holds; each person holds at most '
+         'one thing; at most two important objects, normal size, resting or held, nothing floating, flying or splashing; no animals behaving like '
+         'people; faces and body language show the feeling clearly; no text, letters, numbers, signs, screens with writing or speech bubbles, and no paper, book or screen turned toward the viewer; no exaggeration such as huge piles; '
+         'suitable for children: no weapons, blood, violence, death, alcohol, smoking or kissing; never a child near danger (fire, stove, '
+         'knife, climbing, heights, deep water, traffic).\n'
+         'Main character this time, if it fits the meaning: {who}. When the meaning is about love or marriage, use two adults of about the same age.\n'
+         'Two good answers:\n'
+         '"lay down the law": A stern mother stands in a living room with one hand on her hip and one finger raised, speaking firmly to her two '
+         'teenage children who sit on a sofa looking down.\n'
+         '"a piece of cake": A young man leans back with his hands behind his head, smiling beside his finished jigsaw puzzle, while his friend '
+         'across the table still frowns over hers.\n'
+         'Answer with the new scene only: just what can be seen, 20 to 40 words, one paragraph.{again}')
 JUDGE = ('This picture illustrates the idiom "{name}" (meaning: {meaning}) in a book for children. Look very carefully. Answer with JSON only: '
          '{{"writing": true if there is any writing, letters or numbers, '
-         '"unsuitable": true if there is violence, a weapon, blood, alcohol, smoking, or a child in a dangerous situation, '
-         '"broken": true if a body is deformed, has extra or missing limbs, or objects are merged or floating impossibly, '
-         '"shows_meaning": true if a learner could connect this picture with the meaning}}')
+         '"unsuitable": true only if there is violence, a weapon, blood, alcohol, smoking, or a young child in a dangerous situation '
+         '(an adult doing something a little daring is fine), '
+         '"broken": true if a person has an extra, missing or detached arm, hand, leg or head, two bodies are fused together, '
+         'or an object is drawn twice for no reason or floats with nothing holding it, '
+         '"unreal": true if the picture shows something that cannot happen in real life, such as an animal behaving like a person or a giant object, '
+         '"shows_meaning": true if a learner who is told the meaning would agree that this picture fits it}}')
+
+
+def who_of(key):
+    """Nhân vật chính gợi ý cho tranh này, để cả sách không toàn một kiểu người."""
+    return WHO[sum(key.encode()) % len(WHO)]
+
+
+def write_scene(item, key, why=(), ask=None):
+    """Đề vẽ một cảnh đời thực nói lên nghĩa của thành ngữ. why: lý do tranh lần trước bị loại."""
+    again = f"\nThe previous drawing was rejected ({', '.join(why)}). Write a different, simpler scene with fewer people and objects." if why else ""
+    answer = (ask or llm)(SCENE.format(name=item["name"], meaning=item["meaning"], who=who_of(key), again=again))
+    lines = answer.strip().strip('"').splitlines()
+    if not lines:
+        raise OSError("Qwen trả lời rỗng")
+    return REAL + lines[0].strip().strip('"')
 
 
 def failures(seen):
     """Lý do tranh không đạt, theo câu trả lời của máy soát. Trả lời thiếu mục nào coi như không đạt mục đó."""
-    out = [word for key, word in (("writing", "có chữ trong hình"), ("unsuitable", "không hợp trẻ em"), ("broken", "hình hỏng")) if seen.get(key) is not False]
+    faults = (("writing", "có chữ trong hình"), ("unsuitable", "không hợp trẻ em"), ("broken", "hình hỏng"), ("unreal", "phi thực tế"))
+    out = [word for key, word in faults if seen.get(key) is not False]
     if seen.get("shows_meaning") is not True:
         out.append("không ra nghĩa")
     return out
@@ -153,7 +186,7 @@ def main(folder):
         s = state.setdefault(slug(item), {})
         if s.get("image") or s.get("image_id") or not may_draw(s, time.time()):
             continue
-        s["scene"] = llm(SCENE.format(name=item["name"], meaning=item["meaning"])).strip().strip('"').splitlines()[0]
+        s["scene"] = write_scene(item, slug(item), why=s.get("why") or ())
         gm.submit_image(slug(item), {"i": item["name"], "m": item["meaning"]})
         waiting += bool(s.get("image_id"))
     gm.save()
