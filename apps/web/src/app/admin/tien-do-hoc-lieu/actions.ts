@@ -17,6 +17,7 @@ export async function chooseActiveCourse(form: FormData): Promise<void> {
   const profiles = await adminProfiles();
   await setActiveCourse(String(form.get("khoa") ?? ""), profiles.map((p) => p.key));
   revalidatePath("/admin/tien-do-hoc-lieu");
+  revalidatePath("/admin/courses");
 }
 
 export async function tickItem(course: string, item: string, on: boolean): Promise<void> {

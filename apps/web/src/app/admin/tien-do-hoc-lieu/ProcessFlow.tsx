@@ -1,6 +1,7 @@
 import type { Status, StepView } from "@/lib/courseMaterials";
 import { timeAgo } from "./Pipeline";
 import type { CourseSummary } from "./loadMaterials";
+import { RunButton } from "./RunButton";
 
 const TONE: Record<Status, { card: string; pill: string }> = {
   done: { card: "border-emerald-500", pill: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200" },
@@ -96,9 +97,12 @@ export function ProcessFlow({ course, busyWith }: { course: CourseSummary; busyW
 
       <div className="space-y-3 rounded-lg border border-token p-3 text-sm" aria-label="Lúc này">
         {busyWith && (
-          <p className="banner-info">
-            <b>Tạm nghỉ:</b> máy đang được giao cho {busyWith}. Đổi ở ô «Máy đang làm giáo trình» đầu trang.
-          </p>
+          <div className="banner-info flex flex-wrap items-center justify-between gap-2">
+            <p>
+              <b>Tạm nghỉ:</b> máy đang được giao cho {busyWith}. Bấm «Chạy» để giao máy cho giáo trình này, hoặc đổi ở ô «Máy đang làm giáo trình» đầu trang.
+            </p>
+            <RunButton course={course.key} title={course.title} />
+          </div>
         )}
         {!course.machineAt ? (
           <p>

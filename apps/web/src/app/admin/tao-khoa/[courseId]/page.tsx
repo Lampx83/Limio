@@ -73,7 +73,7 @@ export default async function Page({ params }: { params: { courseId: string } })
             tạm dừng; đổi lại lúc nào cũng được ở trang Học liệu.
           </p>
           <form action={switchMachinesAction.bind(null, courseId)}>
-            <button type="submit" className="btn btn-secondary btn-sm">Cho máy làm khoá này</button>
+            <button type="submit" className="btn btn-secondary btn-sm">Chạy (cho máy làm khoá này)</button>
           </form>
         </div>
       )}

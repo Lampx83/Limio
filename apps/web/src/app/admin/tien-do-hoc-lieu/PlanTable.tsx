@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { GROUP_NOTES, ITEMS, itemColumns, waitingFor, type Have } from "@/lib/courseItems";
+import { RunButton } from "./RunButton";
 import { Tick } from "./Tick";
 import type { CourseSummary } from "./loadMaterials";
 
@@ -37,6 +38,7 @@ export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[
                     {c.title}
                   </a>
                   <div className="text-caption font-normal">{c.key === active ? "Máy đang làm" : "Tạm nghỉ"}</div>
+                  {c.key !== active && <RunButton course={c.key} title={c.title} />}
                 </th>
               ))}
             </tr>

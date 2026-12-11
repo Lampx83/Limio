@@ -43,6 +43,8 @@ export async function switchMachinesAction(courseId: string): Promise<void> {
   const { slug } = await prisma.course.findUniqueOrThrow({ where: { id: courseId }, select: { slug: true } });
   await setActiveCourse(slug, [slug]);
   revalidatePath(`/admin/tao-khoa/${courseId}`);
+  revalidatePath("/admin/courses");
+  revalidatePath("/admin/tien-do-hoc-lieu");
 }
 
 export async function enqueueAllAction(courseId: string): Promise<void> {

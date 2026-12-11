@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getActiveCourse } from "@/lib/activeCourse";
 import { listProductions } from "@/lib/courseFactory/production";
 import { loadProjects } from "../tien-do-hoc-lieu/Pipeline";
+import { RunButton } from "../tien-do-hoc-lieu/RunButton";
+import { switchMachinesAction } from "../tao-khoa/actions";
 import { loadFlows, loadLessonRows, loadProfiles, summarizeCourses } from "../tien-do-hoc-lieu/loadMaterials";
 
 /** Các giáo trình đang sản xuất, đứng đầu trang «Khoá học». Bấm một thẻ ra quy trình và từng bài. */
@@ -22,13 +24,13 @@ export async function Producing() {
       </div>
       <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {courses.map((c) => (
-          <Card key={c.key} href={`/admin/tien-do-hoc-lieu?khoa=${c.key}`} title={c.title} working={c.key === active} pct={c.overall.pct}>
+          <Card key={c.key} href={`/admin/tien-do-hoc-lieu?khoa=${c.key}`} title={c.title} working={c.key === active} pct={c.overall.pct} run={<RunButton course={c.key} title={c.title} />}>
             {c.books.length}
             {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book có bài trên web
           </Card>
         ))}
         {creating.map((p) => (
-          <Card key={p.courseId} href={`/admin/tao-khoa/${p.courseId}`} title={p.course.title} working={p.course.slug === active}>
+          <Card key={p.courseId} href={`/admin/tao-khoa/${p.courseId}`} title={p.course.title} working={p.course.slug === active} run={<RunButton course={p.course.slug} title={p.course.title} action={switchMachinesAction.bind(null, p.courseId)} />}>
             Đang tạo, {p.confirmedAt ? "đã chốt dàn bài" : "chưa chốt dàn bài"}
           </Card>
         ))}
@@ -37,10 +39,10 @@ export async function Producing() {
   );
 }
 
-function Card({ href, title, working, pct, children }: { href: string; title: string; working: boolean; pct?: number | null; children: React.ReactNode }) {
+function Card({ href, title, working, pct, run, children }: { href: string; title: string; working: boolean; pct?: number | null; run: React.ReactNode; children: React.ReactNode }) {
   return (
-    <li>
-      <Link href={href} prefetch={false} className="card card-hover flex h-full flex-col gap-1 p-3">
+    <li className="flex flex-col gap-1">
+      <Link href={href} prefetch={false} className="card card-hover flex flex-1 flex-col gap-1 p-3">
         <span className="flex flex-wrap items-center justify-between gap-1">
           <span className="text-sm font-semibold">{title}</span>
           <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${working ? "bg-emerald-600 text-white" : "bg-[rgb(var(--surface-muted))] text-muted"}`}>
@@ -57,6 +59,7 @@ function Card({ href, title, working, pct, children }: { href: string; title: st
         )}
         <span className="text-caption">{children}</span>
       </Link>
+      {!working && run}
     </li>
   );
 }
