@@ -72,6 +72,21 @@ class Queue(unittest.TestCase):
 
 
 class Submit(unittest.TestCase):
+    def setUp(self):
+        turn = mock.patch.object(v, "toi_luot", lambda course: True, create=True)
+        turn.start()
+        self.addCleanup(turn.stop)
+
+    def test_khong_gui_viec_moi_khi_admin_dang_cho_may_lam_khoa_khac(self):
+        folder = tempfile.mkdtemp()
+        with open(os.path.join(folder, "words.json"), "w") as f:
+            json.dump([{"id": "a", "term": "是"}], f)
+        sent = []
+        with mock.patch.object(v, "toi_luot", lambda course: course != "hsk"), mock.patch.object(v, "write_scene", lambda w, why=(): "x"), \
+                mock.patch.object(v, "vidgen", lambda *a: sent.append(a) or {"ids": ["j"]}):
+            v.Job(folder).submit()
+        self.assertEqual(sent, [])
+
     def test_mot_de_bi_tu_choi_khong_chan_cac_tu_sau(self):
         folder = tempfile.mkdtemp()
         with open(os.path.join(folder, "words.json"), "w") as f:

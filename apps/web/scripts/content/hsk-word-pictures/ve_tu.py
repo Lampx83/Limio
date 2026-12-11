@@ -6,6 +6,7 @@
 Chạy trong container limio-idiom-media trên 224 (ve-tu.sh gọi từ cron). Chạy lại được: trạng thái ở <thư mục>/state.json,
 ảnh đạt là <thư mục>/anh/<id>.webp, ảnh bị loại đổi tên (không xoá). Hỏng TRIES lần liền thì nghỉ REST giây rồi vẽ tiếp, không bỏ.
 Hàng đợi Vidgen dùng chung với khoá Idioms nên chỉ để AT_ONCE ảnh chờ cùng lúc.
+Chỉ nhận việc mới khi trang quản trị «Học liệu» đang chọn HSK.
 Cần: LLM_BASE_URL, LLM_SECKEY, LLM_CHAT_MODEL (Qwen đọc được ảnh) và ~/.config/vidgen/limio-hsk-api.env (không in khoá).
 """
 import base64
@@ -17,6 +18,10 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+# toi_luot.py: công tắc «máy đang làm giáo trình nào» (mỗi lúc một giáo trình). Trên 224 tệp nằm cạnh tệp này.
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "english-idioms"))
+from toi_luot import toi_luot
 
 AT_ONCE = 3
 TRIES = 3
@@ -237,6 +242,8 @@ class Job:
             self.save()
 
     def submit(self):
+        if not toi_luot("hsk"):  # ảnh đã gửi vẫn thu về và soát; chỉ không nhận việc mới
+            return
         for word in to_submit(self.words, self.state, time.time()):
             s = self.state.setdefault(word["id"], {})
             s["scene"] = write_scene(word, s.get("why") or ())
@@ -268,6 +275,8 @@ def main(folder, minutes):
                 print("lỗi ở", step.__name__, type(e).__name__, str(e)[:200], flush=True)
         if all(job.state.get(w["id"], {}).get("ok") for w in job.words):
             print("XONG", flush=True)
+            break
+        if not toi_luot("hsk") and not any(s.get("job") and not s.get("ok") for s in job.state.values()):
             break
         time.sleep(15)
     print(job.summary(), flush=True)
