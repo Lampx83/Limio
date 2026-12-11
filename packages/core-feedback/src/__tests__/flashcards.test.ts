@@ -286,6 +286,13 @@ describe("chế độ ôn và trạng thái rỗng (G4.2.5, G4.2.6)", () => {
     });
   });
 
+  it("thẻ mang theo tranh minh hoạ của từ nếu khối có", async () => {
+    const imageUrl = "/api/lesson-media/images/hskword-1790000000000-ab12cd34ef567890.webp";
+    const f = await fx([{ lessons: [{ blocks: [{ items: [], payload: { items: [{ id: randomUUID(), term: "再见", meaning: "tạm biệt", imageUrl }] } }] }] }]);
+    const q = await getFlashcardQueue(f.userId, f.courseId, { mode: "term_to_meaning", now: NOW });
+    expect(q.cards[0]!.imageUrl).toBe(imageUrl);
+  });
+
   it("mỗi thẻ kèm bốn khoảng ôn để nút hiển thị", async () => {
     const f = await fx(one(["a"]));
     const [c] = (await getFlashcardQueue(f.userId, f.courseId, { mode: "term_to_meaning", now: NOW })).cards;

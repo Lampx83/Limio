@@ -294,6 +294,23 @@
   border-color: var(--hk-line);
   background: var(--hk-soft);
 }
+/* Tranh minh hoạ nghĩa của từ: trên đầu thẻ từ, và ở mặt sau flashcard (mặt trước không có để còn đoán nghĩa). */
+.lesson-hsk .hsk-wc-pic,
+.lesson-hsk .hsk-fc-pic {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.65rem;
+}
+.lesson-hsk .hsk-wc-pic {
+  height: auto;
+  margin: 0.4rem 0 0.5rem;
+}
+.lesson-hsk .hsk-fc-pic {
+  max-width: 20rem;
+  height: auto;
+}
 /* Hộp "Cách viết" của từ trong bài tác giả: pinyin + nghĩa phía trên, ví dụ phía dưới. */
 .lesson-hsk .hsk-wd-head {
   margin: 0 0 0.75rem;

@@ -56,6 +56,15 @@ describe("FlashcardStage — mặt trước và mặt sau theo chế độ", () 
     for (const s of ["朋友", "péngyou", "bạn bè", "他是我的朋友。", "Anh ấy là bạn tôi."]) expect(t).toContain(s);
   });
 
+  it("thẻ có tranh: mặt sau hiện tranh, mặt trước không (chế độ nào cũng vậy)", () => {
+    const withPicture = { ...card, imageUrl: "/api/lesson-media/images/hskword-1790000000000-ab12cd34ef567890.webp" };
+    for (const mode of ["term_to_meaning", "meaning_to_term", "audio_to_term"] as const) {
+      expect(stage({ card: withPicture, mode })).not.toContain("<img");
+      expect(stage({ card: withPicture, mode, flipped: true })).toContain('src="/api/lesson-media/images/hskword-1790000000000-ab12cd34ef567890.webp"');
+    }
+    expect(stage({ flipped: true })).not.toContain("<img");
+  });
+
   it("Nghĩa→Hán: mặt trước là nghĩa (không lộ từ); mặt sau mới có từ", () => {
     const front = text(stage({ mode: "meaning_to_term" }));
     expect(front).toContain("bạn bè");
