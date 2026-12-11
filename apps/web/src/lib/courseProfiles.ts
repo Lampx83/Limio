@@ -121,9 +121,13 @@ export const DEFAULT_PROFILES: Profile[] = [
     items: {
       portraits: { have: "yes" },
       writing: { have: "yes" },
+      // bảng từ có sẵn nhưng core-feedback chỉ bật chấm câu cho khoá có language "en"; khoá HSK là "zh"
+      sentence: { have: "no", note: "mới chạy cho khoá tiếng Anh" },
       flipbook: { have: "part", note: "1 quyển mẫu (HSK 1)" },
       poster: { have: "part", note: "ảnh chia sẻ link, bìa 7/14 khoá" },
     },
+    // tranh từ vựng: scripts/content/hsk-word-pictures/ve_tu.py (cron trên 224)
+    auto: ["pictures"],
   },
   {
     key: "english-global",
