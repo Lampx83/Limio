@@ -150,7 +150,9 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 .now{display:inline-block;border-radius:1rem;padding:.02rem .55rem;font-style:normal;font-weight:700;font-size:.76rem;white-space:nowrap}
 .step .nowline{margin:.2rem 0 0;font-size:.78rem;color:var(--mute);cursor:pointer}.dia .n .now{display:block;width:fit-content;margin-top:.15rem;font-size:.68rem}
 .now-run{background:#16a34a;color:#fff}.now-run::before{content:"● ";animation:blink 1.2s infinite}
-.now-wait{background:#fef3c7;color:#92400e}.now-auto{background:#dbeafe;color:#1e40af}.now-done{background:#dcfce7;color:#166534}.now-stop{background:#e2e8f0;color:#475569}
+.now-wait{background:#fef3c7;color:#92400e}.now-err{background:#fee2e2;color:#991b1b}
+.livebox .jobs>li{margin-top:.35rem}.livebox .mon{margin:.1rem 0 0;padding-left:1.1rem}.livebox .vi{color:var(--mute);font-size:.8rem}.livebox .head2{margin-top:.55rem}
+.dia .n .what{display:block;font-style:normal;font-size:.68rem;margin-top:.1rem}.now-auto{background:#dbeafe;color:#1e40af}.now-done{background:#dcfce7;color:#166534}.now-stop{background:#e2e8f0;color:#475569}
 @keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.now-run::before{animation:none}}
 .flow .step.is-run{border:2px solid #16a34a}.flow .dia .n.is-run{border:2px solid #16a34a;background:#dcfce7}
 .flow .prs{display:grid;gap:.35rem}.flow .pr{border-left:3px solid #c9d4ee;padding:.1rem 0 .1rem .6rem;font-size:.85em;line-height:1.45;overflow-wrap:anywhere}.flow .pr b{display:block;font-weight:600;white-space:normal}.flow .pr{white-space:pre-wrap}.flow .goc summary{cursor:pointer;color:#2a50d0;font-weight:600}.flow .goc .prs{margin-top:.4rem}
@@ -474,8 +476,24 @@ $('#view').addEventListener('change',closePeek);
 // Server dựng phim báo lên web mỗi 10 phút; trang hỏi lại mỗi phút.
 let LIVE=null,LIVEERR='';
 const STEPS={cards:'4 · Flashcard',models3d:'4 · Mô hình 3D',shorts:'7 · Video dọc',idioms:'1 · Sinh thành ngữ',script:'2 · Kịch bản',portraits:'3 · Chân dung nhân vật',frames:'4 · Ảnh 4 cảnh',clips:'5 · Clip',assemble:'6 · Ráp phim',publish:'7 · Lên bài web',web:'Soạn bài',song:'Bài hát',pictures:'Tranh mực, tiếng đọc',ipa:'Phiên âm, mẹo',ar:'AR',live:'5 · Chân dung cử động',flipbook:'8 · Sách lật'};
-/** Trạng thái một bước: [loại, nhãn, giải thích]. W = danh sách máy, F = số đã làm của bước. */
+/** Trạng thái một bước: [loại, nhãn, giải thích, vài chữ cho sơ đồ, các món, vì sao]. W = danh sách máy, F = số đã làm của bước.
+ *  Máy nào gửi kèm «steps» (đang làm đúng món gì, Bộ, Book, Lesson — thầy 11/12/2026) thì dùng lời của máy. */
 function stepNow(k,W,F){
+  const f0=F[k]||{},own=W.map(m=>(m.steps||{})[k]).filter(Boolean);
+  const finished=f0.total&&f0.done!=null&&f0.done>=f0.total;
+  if(own.length&&!(finished&&!own.some(o=>o.state==='run'))){
+    const rank={run:0,error:1,wait:2,paused:3,auto:4};
+    own.sort((a,b)=>rank[a.state]-rank[b.state]);
+    const top=own[0],items=own.filter(o=>o.state===top.state).flatMap(o=>o.items||[]);
+    const cls={run:'run',error:'err',wait:'wait',paused:'stop',auto:'auto'}[top.state]||'wait';
+    return [cls,top.label,[items.join('; '),top.note].filter(Boolean).join(' — '),top.short||'',items,top.note||''];
+  }
+  const r=guessNow(k,W,F);
+  if(r[0]==='run')r[2]=[r[2],'máy chưa báo đang làm món nào'].filter(Boolean).join('; ');
+  return r;
+}
+/** Đoán theo nhật ký, cho bước mà máy không gửi «steps». */
+function guessNow(k,W,F){
   const w=n=>W.find(x=>x.name===n)||{state:'off'};
   const x=F[k]||{},left=x.total&&x.done!=null?Math.max(0,x.total-x.done):null;
   const full=left===0;
@@ -491,6 +509,7 @@ function stepNow(k,W,F){
   if(k==='portraits'||k==='frames'){
     const f=w('idiom-books-film'),d=f.doing||[],what=k==='portraits'?'chân dung':'ảnh cảnh';
     if(full)return ['done','Đã vẽ xong',''];
+    if(k==='frames'&&(f.steps||{}).portraits)return ['wait','Chưa tới lượt','máy đang vẽ chân dung của các Book trước, rồi mới tới ảnh cảnh'];
     if(f.state==='busy'&&d.includes(k))return ['run','Đang vẽ',k==='portraits'&&f.book?`đang ở Book ${f.book}`:''];
     if(f.state==='busy')return ['wait','Đang chờ',!d.includes(k==='portraits'?'frames':'portraits')?`máy đang làm chân dung cử động, xong mới vẽ tiếp ${what}`:k==='frames'?'máy đang vẽ chân dung trước, rồi mới tới ảnh cảnh':'máy đang vẽ ảnh cảnh'];
     if(f.state==='idle')return ['wait','Đang chờ',`máy vẽ gửi mỗi lúc 4 ảnh sang hàng đợi Vidgen, ảnh trước chưa trả về nên hơn 20 phút chưa gửi thêm ${what}`];
@@ -543,16 +562,16 @@ function stepNow(k,W,F){
 function paintLive(){
   const box=document.getElementById('livebox');
   if(!box)return;
-  document.querySelectorAll('.flow .now,.flow .nowline').forEach(e=>e.remove());
+  document.querySelectorAll('.flow .now,.flow .nowline,.flow .what').forEach(e=>e.remove());
   document.querySelectorAll('.flow .is-run').forEach(e=>e.classList.remove('is-run'));
   if(!LIVE){box.className='livebox'+(LIVEERR?' err':'');box.innerHTML=/ 403$/.test(LIVEERR)?'Trạng thái máy chỉ tài khoản quản trị xem được.':LIVEERR?'Chưa lấy được trạng thái máy, trang tự thử lại sau 1 phút.':'Đang hỏi xem máy đang làm gì…';return}
   const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
   const S={};Object.keys(STEPS).forEach(k=>S[k]=stepNow(k,LIVE.workers||[],F));
   document.querySelectorAll('.flow [data-peek]').forEach(el=>{
     const s=S[el.dataset.peek];if(!s)return;
-    const [cls,label,why]=s;
+    const [cls,label,why,short]=s;
     if(cls==='run')el.classList.add('is-run');
-    if(!el.classList.contains('step'))return el.insertAdjacentHTML('beforeend',`<em class="now now-${cls}">${esc(label)}</em>`);
+    if(!el.classList.contains('step'))return el.insertAdjacentHTML('beforeend',`<em class="now now-${cls}">${esc(label)}</em>${short?`<em class="what">${esc(short)}</em>`:''}`);
     // card gọn: nhãn trạng thái cùng dòng tiêu đề; lý do chỉ hiện sẵn khi đang chờ hoặc bị dừng
     el.querySelector('.see').insertAdjacentHTML('beforebegin',`<span class="now now-${cls}">${esc(label)}</span>`);
     if(why)el.querySelector('.detail').insertAdjacentHTML('beforebegin',`<div class="nowline n-${cls}" title="${esc(why)}">${esc(why)}</div>`);
@@ -560,10 +579,15 @@ function paintLive(){
   const at=new Date(LIVE.updatedAt),mins=Math.round((Date.now()-at)/60000),old=!(mins<30);
   const hm=isNaN(at)?'?':at.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
   const running=Object.keys(S).filter(k=>S[k][0]==='run');
+  // đang xếp hàng, chờ ảnh hay dựng lỗi mà có món cụ thể thì cũng kể ra từng món
+  const stuck=Object.keys(S).filter(k=>S[k][0]!=='run'&&(S[k][4]||[]).length);
   const line=k=>`${STEPS[k]}: <b>${esc(S[k][1].toLowerCase())}</b>${S[k][2]?' ('+esc(S[k][2])+')':''}`;
-  const asked=['script','portraits','frames','clips'].filter(k=>!running.includes(k));
+  const asked=['script','portraits','frames','clips'].filter(k=>!running.includes(k)&&!stuck.includes(k));
+  const job=k=>{const [cls,label,why,,items,note]=S[k],has=(items||[]).length;
+    return `<li><b>${esc(STEPS[k])}</b> <span class="now now-${cls}">${esc(label)}</span>${has?`<ul class="mon">${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<div class="vi">${esc(has?note:why)}</div></li>`};
   box.className='livebox'+(old?' old':'');
-  box.innerHTML=(running.length?`<b>Máy đang làm:</b><ul>${running.map(k=>`<li><span class="now now-run">${esc(STEPS[k])}</span> ${esc(S[k][2])}</li>`).join('')}</ul>`:'<b>Lúc này không có bước nào đang chạy.</b>')
+  box.innerHTML=(running.length?`<b>Máy đang làm:</b><ul class="jobs">${running.map(job).join('')}</ul>`:'<b>Lúc này không có bước nào đang chạy.</b>')
+    +(stuck.length?`<div class="head2"><b>Đang chờ hoặc bị lỗi:</b></div><ul class="jobs">${stuck.map(job).join('')}</ul>`:'')
     +(asked.length?`<div class="sub">${asked.map(line).join('<br>')}</div>`:'')
     +`<div class="sub">Máy báo lúc ${hm}${old?' — đã hơn 30 phút chưa báo lại, trạng thái có thể sai':''}.</div>`;
 }
@@ -581,7 +605,7 @@ function modelTable(){
   const at=new Date(String(INDEX.updated).replace(' UTC','Z').replace(' ','T'));
   const when=isNaN(at)?esc(INDEX.updated):at.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
   const table=m.length?`<div class="mtbl"><table class="big"><thead><tr><th>Mô hình AI</th><th>Bản đang dùng</th><th>Làm việc gì</th><th>Ngày phát hành</th><th>Cập nhật trên máy 232</th></tr></thead><tbody>${m.map(x=>`<tr><td class="when"><span class="mdl">${esc(x.name)}</span></td><td>${esc(x.detail)}</td><td>${esc(x.use)}</td><td class="when">${x.released?esc(x.released):'<span class="unk">chưa xác minh</span>'}</td><td class="when">${x.day?esc(x.day):'<span class="unk">chưa xác minh</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
-  return `<p class="lead">Số liệu trên trang này lấy lúc <b>${when}</b> (giờ Việt Nam). <b>Bấm</b> vào card để mở chi tiết; bấm <b>Xem nội dung</b> (hoặc một ô trên sơ đồ) để xem nội dung bước đó theo từng Book.</p><div id="livebox" class="livebox"></div>${table}`;
+  return `<p class="lead">Các con số đã làm và phần trăm trên trang này chụp lúc <b>${when}</b> (giờ Việt Nam); máy đang làm gì thì xem khung dưới đây, cập nhật 10–20 phút một lần. <b>Bấm</b> vào card để mở chi tiết; bấm <b>Xem nội dung</b> (hoặc một ô trên sơ đồ) để xem nội dung bước đó theo từng Book.</p><div id="livebox" class="livebox"></div>${table}`;
 }
 
 // Mỗi bước ăn vào cái gì (thầy 10/12/2026: «với mỗi một bước này, cho tôi biết đầu vào là gì»)

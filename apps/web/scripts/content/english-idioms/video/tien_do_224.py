@@ -11,6 +11,7 @@ import datetime, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
+sys.path.append(os.path.join(HERE, "..", "film"))     # mon_dang_lam.py (trên 224 để cạnh tệp này)
 KIND = "idiom-progress"
 KEY = "ops:content-progress:english-idioms"
 STALE_HOURS = 3
@@ -23,10 +24,10 @@ def when(project):
     except ValueError: return None
 
 
-def unpack(params):
-    """Bảng trong params: `z` = JSON nén gzip + base64 (film/tien_do.pack). Hỏng thì None."""
+def unpack(params, key="z"):
+    """Dữ liệu trong params: JSON nén gzip + base64 (film/tien_do.squeeze). `z` = bảng, `s` = món đang làm. Hỏng thì None."""
     import base64, binascii, gzip, zlib
-    try: return json.loads(gzip.decompress(base64.b64decode(params.get("z") or "")))
+    try: return json.loads(gzip.decompress(base64.b64decode(params.get(key) or "")))
     except (ValueError, OSError, EOFError, binascii.Error, zlib.error): return None
 
 
@@ -38,6 +39,12 @@ def latest(jobs):
         if not isinstance(project, dict) or when(project) is None or not isinstance(project.get("groups"), list): continue
         if best is None or when(project) > when(best): best = project
     return best
+
+
+def steps_of(jobs):
+    """Món đang làm mới nhất 232 gửi: {tên worker: {bước: …}}."""
+    found = [d for d in (unpack(j.get("params") or {}, "s") for j in jobs) if isinstance(d, dict) and isinstance(d.get("steps"), dict)]
+    return max(found, key=lambda d: str(d.get("at")))["steps"] if found else {}
 
 
 def web_cell(fp, have, where="web"):
@@ -197,25 +204,53 @@ def read(path):
     except (OSError, ValueError): return {}
 
 
+def groups(now):
+    """Nhóm việc cần đọc: hôm nay, hôm qua (film/tien_do.py gửi mỗi ngày một nhóm)."""
+    return [f"{KIND}-{(now - datetime.timedelta(days=d)):%Y-%m-%d}" for d in (0, 1)]
+
+
+def picture_step(rows, home=HERE):
+    """Tranh mực đang vẽ đúng thành ngữ nào, Book mấy, Lesson mấy."""
+    import mon_dang_lam as mon
+    folder = os.path.join(home, "..", "media", "tranh-tu-dong")
+    wanted, state = read(os.path.join(folder, "thieu.json")), read(os.path.join(folder, "state.json"))
+    if not isinstance(wanted, list):
+        return None
+    lessons = {i["i"].lower(): l["n"] for l in read(os.path.join(home, "..", "syllabus", "syllabus.json")).get("lessons", []) for i in l["idioms"]}
+    return mon.pictures(wanted, state, rows, lambda name: lessons.get(name.lower()))
+
+
 def main(argv):
     from vidgen import call
     # Vidgen trả lượt cũ trước, không sắp mới nhất: xin đủ nhiều để có bảng mới nhất (limit=50 từng kẹt trang ở bảng cũ, 08/12)
-    jobs = call("GET", f"/jobs?state=done&group={KIND}&limit=1000").get("jobs", [])
-    project = latest(jobs)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    read_group = lambda g: call("GET", f"/jobs?state=done&group={g}&limit=1000").get("jobs", [])
+    jobs = [j for g in groups(now) for j in read_group(g)]
+    project = latest(jobs) or latest(read_group(KIND))         # KIND: nhóm cũ, trước khi chia theo ngày
     if not project:
         print("chưa có bảng tiến độ nào từ 232", flush=True); return 1
     book = read(os.path.join(HERE, "sach-applied.json"))
-    project = merge(project, read(os.path.join(HERE, "applied.json")), book, datetime.datetime.now(datetime.timezone.utc))
+    project = merge(project, read(os.path.join(HERE, "applied.json")), book, now)
     try:
-        queue = {i["id"]: i.get("state", "") for i in call("GET", "/images").get("items", [])}
+        rows = {i["id"]: i for i in call("GET", "/images").get("items", [])}
     except Exception:  # noqa: BLE001 — Vidgen chập chờn: vẫn đếm tệp, chỉ không biết ảnh nào đang chạy
-        queue = {}
+        rows = {}
+    queue = {i: r.get("state", "") for i, r in rows.items()}
     lat = os.path.join(HERE, "sach-tai-ve", f"b1-{book.get('number')}", "lat")
     items, notes = book_parts(lat, os.path.expanduser("~/idiom-covers"), queue, book.get("lessons") or [])
     project["progress"] = items + list(project.get("progress") or [])
     project.setdefault("notes", []).extend(notes)
     if project.get("workers"):
-        project["workers"] = project["workers"] + container_workers() + [cron_row(*c) for c in CRONS]
+        steps = steps_of(jobs)
+        for row in project["workers"]:
+            if row["name"] in steps:
+                row["steps"] = steps[row["name"]]
+        crons = [cron_row(*c) for c in CRONS]
+        step = picture_step(rows) if rows else None
+        for row in crons:
+            if step and row["name"] == "idiom-tranh-tu-dong" and row["state"] != "off":
+                row["steps"] = {"pictures": step}
+        project["workers"] = project["workers"] + container_workers() + crons
     text = json.dumps(project, ensure_ascii=False)
     if "--dry-run" in argv:
         print(text[:2000]); return 0

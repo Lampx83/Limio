@@ -86,6 +86,14 @@ class ContainerRowTest(unittest.TestCase):
         self.assertEqual(t.container_row("a", "b", "c", False, "")["state"], "off")
 
 
+class MonDangLam(unittest.TestCase):
+    def test_lay_ban_moi_nhat(self):
+        z = lambda d: base64.b64encode(gzip.compress(json.dumps(d).encode())).decode()
+        jobs = [{"params": {"s": z({"at": "2026-12-11T01", "steps": {"a": 2}})}}, {"params": {"s": z({"at": "2026-12-11T00", "steps": {"a": 1}})}}, {"params": {"z": "hỏng"}}]
+        self.assertEqual(t.steps_of(jobs), {"a": 2})
+        self.assertEqual(t.steps_of([]), {})
+
+
 if __name__ == "__main__":
     unittest.main()
 
