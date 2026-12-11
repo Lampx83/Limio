@@ -27,8 +27,7 @@ export const ADMIN_SECTIONS = {
       { label: "Khoá học", href: "/admin/courses" },
       { label: "Nhóm danh mục", href: "/admin/catalog-sections" },
       { label: "Skill", href: "/admin/skills" },
-      { label: "Tiến độ học liệu", href: "/admin/tien-do-hoc-lieu" },
-      { label: "Mỗi thành ngữ có gì", href: "/admin/thanh-phan-hoc-lieu" },
+      { label: "Học liệu", href: "/admin/tien-do-hoc-lieu" },
     ],
   },
   commerce: {

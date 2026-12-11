@@ -1,5 +1,46 @@
 # Trang «Tiến độ học liệu» (admin)
 
+## Từ 11/12/2026: một trang «Học liệu» cho bốn giáo trình
+
+Địa chỉ `/admin/tien-do-hoc-lieu` (trang `/admin/thanh-phan-hoc-lieu` cũ chuyển về đây). Chọn giáo trình bằng `?khoa=` (`hsk`, `english-global`, `english-idioms`, `vietnamese-idioms`), `&xem=bai` để xem từng bài.
+
+Cả bốn dùng một khuôn (`apps/web/src/lib/courseMaterials.ts`):
+
+- **Tổng phần trăm**, bốn phần: chữ và bài học 15, tranh 15, phim và video 50, sách và sản phẩm kèm 20.
+- **Đã có trên web**: đếm thẳng từ database, không cần luồng nào gửi gì. Mỗi bài có hay chưa: bài đọc, từ/thành ngữ, tiếng đọc, bài tập, tranh, video. Bài chỉ có bài tập (bài kiểm tra) không bị tính là thiếu.
+  - Book lấy theo: English/Vietnamese Idioms là chủ đề tên `Book N: …`; HSK là khoá `hsk-N-goc` (cấp đã tách quyển thì lấy `hsk-N-quyen-M`); English Global là khoá `tieng-anh-<lớp>-tap-<tập>`.
+- **English Idioms** lấy số tổng từ `d/index.json` của trang «từng thành ngữ» (`xem/build_xem.py`), vì kịch bản, clip, thẻ… không nằm trong bài.
+- **Máy chủ đang làm**: các bảng do luồng tự gửi (phần dưới của tài liệu này).
+
+### Luồng muốn đưa thêm số liệu
+
+Gửi `Project` JSON lên Redis như cũ (`ops:content-progress:<mã>`), thêm hai trường:
+
+```json
+{
+  "id": "hsk-sach",
+  "title": "HSK · sách lật",
+  "updatedAt": "2026-12-11T16:00:00Z",
+  "course": "hsk",
+  "steps": [
+    { "key": "kem-sach", "part": "kem", "label": "Sách lật", "done": 1, "total": 9, "unit": "Book" },
+    { "key": "kem-baihat", "part": "kem", "label": "Bài hát", "done": 0, "total": 9, "unit": "bài" }
+  ]
+}
+```
+
+- `course`: một trong bốn mã ở trên.
+- `part`: `chu`, `tranh`, `phim` hoặc `kem`.
+- `key` trùng bước đang có thì số gửi lên **thay** số đếm; khoá mới thì thêm một dòng vào phần đó. Khoá đang có: `chu`, `tu`, `am`, `baitap`, `tranh`, `phim`, `kem-sach`.
+- Chỉ gửi số đo được. Chưa đo thì `"done": null`.
+- `groups`, `progress`, `workers` (bảng chi tiết, máy đang chạy) vẫn như cũ.
+
+Gửi (chạy trên server 224):
+
+```bash
+docker exec -i feedbackme-redis-1 redis-cli -x SET ops:content-progress:hsk-sach < du-an.json
+```
+
 Địa chỉ: `/admin/tien-do-hoc-lieu` (chỉ Platform Admin; mục «Tiến độ học liệu» trong menu admin, nhóm Catalog).
 
 Trang theo dõi việc **sinh học liệu cho nhiều môn/khoá**. Mỗi môn là một «dự án» tự đẩy bảng tiến độ của mình lên Redis; trang chỉ hiển thị, không biết gì riêng về môn nào.
