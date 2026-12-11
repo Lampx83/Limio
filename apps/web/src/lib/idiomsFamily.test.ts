@@ -23,10 +23,22 @@ describe("Meet Rosie's family — mỗi lần vào một nhóm khác", () => {
     }
   });
 
-  it("7 người sau xếp theo số lần xuất hiện trong cả bộ, nhiều trước ít sau", () => {
+  it("thú cưng là nhân vật phụ: luôn đứng sau mọi người", () => {
+    const pets = ["biscuit", "marmalade", "pepper", "clover"];
+    expect(pets.filter((id) => !IDIOMS_CAST[id])).toEqual([]);
     for (const group of TRIALS) {
-      const counts = group.slice(1).map((m) => IDIOMS_CAST[m.id]!.stories);
-      expect(counts).toEqual([...counts].sort((a, b) => b - a));
+      const isPet = group.map((m) => pets.includes(m.id));
+      expect(isPet).toEqual([...isPet].sort((a, b) => Number(a) - Number(b)));
+    }
+    expect(TRIALS.some((g) => g.some((m) => pets.includes(m.id)))).toBe(true);
+  });
+
+  it("người xếp theo số lần xuất hiện trong cả bộ, nhiều trước ít sau; thú cưng ở cuối cũng vậy", () => {
+    for (const group of TRIALS) {
+      for (const pet of [false, true]) {
+        const counts = group.slice(1).filter((m) => ["biscuit", "marmalade", "pepper", "clover"].includes(m.id) === pet).map((m) => IDIOMS_CAST[m.id]!.stories);
+        expect(counts).toEqual([...counts].sort((a, b) => b - a));
+      }
     }
   });
 
