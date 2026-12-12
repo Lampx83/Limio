@@ -18,31 +18,40 @@ const tab = (on: boolean) => `rounded-lg border px-3 py-2 ${on ? "border-emerald
 
 export function CoursePicker({ courses, selected, view, active }: { courses: CourseSummary[]; selected: string; view: View; active: string }) {
   return (
-    <nav aria-label="Chọn giáo trình" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-      {courses.map((c) => (
-        <div key={c.key} className="flex flex-col gap-1">
-          <a href={`?khoa=${c.key}${view === "tong" ? "" : `&xem=${view}`}`} aria-current={c.key === selected ? "page" : undefined} className={`${tab(c.key === selected)} flex-1`}>
-            <div className="flex flex-wrap items-center justify-between gap-1">
-              <span className="text-sm font-semibold">{c.title}</span>
-              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c.key === active ? "bg-emerald-600 text-white" : "bg-[rgb(var(--surface-muted))] text-muted"}`}>
-                {c.key === active ? "Máy đang làm" : "Tạm nghỉ"}
+    <nav aria-label="Chọn giáo trình" className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      {courses.map((c) => {
+        const on = c.key === selected;
+        const working = c.key === active;
+        return (
+          <div key={c.key} className={`flex flex-col rounded-lg border ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`}>
+            <a href={`?khoa=${c.key}${view === "tong" ? "" : `&xem=${view}`}`} aria-current={on ? "page" : undefined} className="block flex-1 px-3 pb-1 pt-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold">{c.title}</span>
+                <span className="text-h2 tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</span>
+              </div>
+              <div className="mt-1">
+                <Bar pct={c.overall.pct ?? 0} />
+              </div>
+            </a>
+            <div className="flex min-h-9 items-center justify-between gap-2 px-3 pb-2">
+              <span className="text-caption">
+                {c.books.length}
+                {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book
               </span>
+              {working ? (
+                <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-medium text-white">Máy đang làm</span>
+              ) : (
+                <RunButton course={c.key} title={c.title} />
+              )}
             </div>
-            <div className="text-h2 tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</div>
-            <Bar pct={c.overall.pct ?? 0} />
-            <div className="mt-1 text-caption">
-              {c.books.length}
-              {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book có bài trên web
-            </div>
-          </a>
-          {c.key !== active && <RunButton course={c.key} title={c.title} />}
-        </div>
-      ))}
+          </div>
+        );
+      })}
     </nav>
   );
 }
 
-export function ViewTabs({ course: c, view }: { course: CourseSummary; view: View }) {
+export function ViewTabs({ course: c, view, trailing }: { course: CourseSummary; view: View; trailing?: React.ReactNode }) {
   const course = c.key;
   const unit = c.profile.unit ?? "mục";
   // English Idioms có trang riêng cho từng thành ngữ (tệp tĩnh), thay cho bảng từng bài; giáo trình khác dùng trang chung đọc từ bài học.
@@ -63,6 +72,7 @@ export function ViewTabs({ course: c, view }: { course: CourseSummary; view: Vie
           {label}
         </a>
       ))}
+      {trailing && <span className="ml-auto self-center">{trailing}</span>}
     </div>
   );
 }
@@ -249,18 +259,11 @@ export function LessonMatrix({ course, book, words }: { course: CourseSummary; b
 }
 
 /** Trang xem từng mục mà giáo trình có sẵn (English Idioms: kịch bản, ảnh cảnh, clip, tranh, góp ý). */
+export function browserSrc(course: CourseSummary, book?: number) {
+  return `${course.profile.browser}${book ? `#b=${book}` : ""}`;
+}
+
 export function ItemBrowser({ course, book }: { course: CourseSummary; book?: number }) {
   const unit = course.profile.unit ?? "mục";
-  const src = `${course.profile.browser}${book ? `#b=${book}` : ""}`;
-  return (
-    <section className="space-y-2">
-      <p className="text-caption">
-        Chọn Book, chọn {unit} để xem mọi thứ đã sinh và ghi góp ý.{" "}
-        <a href={src} target="_blank" rel="noopener" className="link">
-          Mở toàn màn hình
-        </a>
-      </p>
-      <iframe src={src} title={`Mỗi ${unit} có gì`} className="w-full rounded-lg border border-token bg-white" style={{ height: "calc(100vh - 12rem)", minHeight: "32rem" }} />
-    </section>
-  );
+  return <iframe src={browserSrc(course, book)} title={`Mỗi ${unit} có gì`} className="w-full rounded-lg border border-token bg-white" style={{ height: "calc(100vh - 12rem)", minHeight: "32rem" }} />;
 }
