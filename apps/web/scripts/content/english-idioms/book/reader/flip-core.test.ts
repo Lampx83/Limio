@@ -227,4 +227,40 @@ describe("toán lật trang của sách lật", () => {
       expect([0, 4, 7, 11, 40].map((t) => core.lineAt(lines, t))).toEqual([0, -1, 1, 2, -1]);
     });
   });
+
+  describe("nối thành ngữ với nghĩa (trang Guess first)", () => {
+    const tap = (state: { pairs: Record<number, number>; pick: any }, side: "l" | "r", i: number) => core.matchTap(state.pairs, state.pick, side, i);
+    const start = { pairs: {}, pick: null };
+
+    it("bấm một đầu rồi đầu bên kia thì nối hai hàng, hết chọn", () => {
+      const a = tap(start, "l", 2);
+      expect(a).toEqual({ pairs: {}, pick: { side: "l", i: 2 } });
+      expect(tap(a, "r", 5)).toEqual({ pairs: { 2: 5 }, pick: null });
+      expect(tap(tap(start, "r", 5), "l", 2)).toEqual({ pairs: { 2: 5 }, pick: null });
+    });
+
+    it("nối lại: đầu nào đã có dây thì dây cũ bị thay, không có hai dây chung một đầu", () => {
+      const joined = { pairs: { 0: 1, 3: 4 }, pick: null };
+      expect(tap(tap(joined, "l", 0), "r", 4).pairs).toEqual({ 0: 4 });
+      expect(tap(tap(joined, "r", 1), "l", 3).pairs).toEqual({ 3: 1 });
+    });
+
+    it("bấm lại đầu đang chọn: có dây thì gỡ dây, chưa có thì chỉ bỏ chọn; bấm đầu khác cùng bên thì đổi chọn", () => {
+      const linked = { pairs: { 1: 2 }, pick: null };
+      expect(tap(tap(linked, "l", 1), "l", 1)).toEqual({ pairs: {}, pick: null });
+      expect(tap(tap(linked, "r", 2), "r", 2)).toEqual({ pairs: {}, pick: null });
+      expect(tap({ pairs: {}, pick: { side: "l", i: 4 } }, "l", 4)).toEqual({ pairs: {}, pick: null });
+      expect(tap({ pairs: {}, pick: { side: "l", i: 4 } }, "l", 0)).toEqual({ pairs: {}, pick: { side: "l", i: 0 } });
+    });
+
+    it("bấm đầu đã nối khi chưa chọn gì thì chỉ chọn nó, dây cũ giữ đến khi nối chỗ mới", () => {
+      expect(tap({ pairs: { 1: 2 }, pick: null }, "l", 1)).toEqual({ pairs: { 1: 2 }, pick: { side: "l", i: 1 } });
+    });
+
+    it("không sửa trạng thái cũ", () => {
+      const before = { pairs: { 0: 1 }, pick: null };
+      tap(before, "l", 0);
+      expect(before).toEqual({ pairs: { 0: 1 }, pick: null });
+    });
+  });
 });

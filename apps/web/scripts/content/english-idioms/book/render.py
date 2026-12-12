@@ -43,6 +43,10 @@ PROBE = """(fonts) => {
       }),
       speak: [...page.querySelectorAll('[data-speak]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ key: el.dataset.speak, ...rect(el) })),
       live: [...page.querySelectorAll('[data-live]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({ id: el.dataset.live, ...rect(el) })),
+      match: [...page.querySelectorAll('[data-match]')].filter(el => el.getBoundingClientRect().width > 0).map(el => ({
+        key: el.dataset.match,
+        rows: [...el.querySelectorAll('.match-row')].map(row => { const [l, r] = [...row.querySelectorAll(':scope > i')].map(rect); return { l, r }; }),
+      })),
       drift: [...page.querySelectorAll('[data-drift]')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
       codes: [...page.querySelectorAll('.qr-code')].filter(el => el.getBoundingClientRect().width > 0).map(rect),
     };
@@ -128,6 +132,10 @@ def main(folder, pdf=False):
             page["live"] = live
         if s.get("speak"):                                           # luyện nói «Say it with Rosie»: cả hàng là nút micro (reader.js)
             page["speak"] = [{"key": k["key"], **fractions(k)} for k in s["speak"]]
+        if s.get("match"):                                           # «Guess first»: nối thành ngữ với nghĩa, tâm từng vòng tròn (reader.js)
+            page["match"] = [{"key": m["key"], "rows": [{side: {"x": clamp((r[side]["x"] + r[side]["w"] / 2 - BLEED) / TRIM_W),
+                                                               "y": clamp((r[side]["y"] + r[side]["h"] / 2 - BLEED) / TRIM_H)} for side in ("l", "r")}
+                                                       for r in m["rows"]]} for m in s["match"]]
         if s["drift"]:                                               # tranh mở đầu Lesson: rê chuột thì tranh trôi chậm (reader.js)
             page["drift"] = [fractions(d) for d in s["drift"]]
     if not pdf:
