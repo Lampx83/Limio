@@ -33,7 +33,8 @@ import { IDIOMS_AUTHORS, IDIOMS_TEAM, authorInitials, type IdiomsAuthor } from "
 export const AUTHORS = IDIOMS_AUTHORS.map((a) => a.en.name);
 export const AUTHOR = `${AUTHORS.slice(0, -1).join(", ")} and ${AUTHORS.at(-1)}`;
 /** Những người góp sức cho cuốn sách, ghi ở trang bản quyền (thầy dặn 07/12/2026; sau này thêm 3–4 người nữa thì thêm vào đây). */
-export const THANKS = ["Nguyen Thi Huyen"];
+// Thầy Lâm 12/12/2026: lời cảm ơn ở trang bản quyền đổi từ Nguyen Thi Huyen sang «Tin & Zin» (đã mã hoá & vì chèn thẳng vào HTML)
+export const THANKS = ["Tin &amp; Zin"];
 const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
 function cover(volume: Volume): Page {
@@ -81,7 +82,7 @@ function imprintPage(volume: Volume): Page {
     cls: "imprint",
     folio: false,
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
-      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>Written by ${AUTHOR}.<br>December 2026.<br>Published by Limio, limio.vn.</p>
+      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>Written by <span class="authors">${AUTHOR}</span>.<br>January 2027.<br>Published by Limio, limio.vn.</p>
       <p>More about each idiom, and where the stories come from, starts on page ${pageOf("sources")}.</p>
       ${THANKS.length ? `<p class="thanks"><em>With thanks</em> to ${listed(THANKS)}, who helped make this book.</p>` : ""}
       <p class="made-with">Made with the help of AI tools. Pictures, films and voices: Vidgen, vidgen.vn, running the Qwen-Image, Qwen-Image-Edit and LTX-2.5 models. Drafting the text: Qwen and Claude.</p>

@@ -410,6 +410,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .ex-libris i { width: 58mm; border-bottom: 0.25mm solid var(--gold); height: 6mm; }
 .imprint .fleuron { margin-top: 5mm; }
 /* dòng nhỏ: sách làm có AI hỗ trợ (thầy dặn 07/12/2026: nhỏ, khéo, nêu Vidgen và mô hình) */
+/* thầy Lâm 12/12/2026: bốn tác giả nằm trên một dòng */
+.imprint .authors { white-space: nowrap; }
 .imprint .made-with { font-size: 7.4pt; line-height: 1.4; color: var(--soft); max-width: 110mm; margin-inline: auto; }
 .notes { margin-top: auto; display: flex; flex-direction: column; gap: 3.4mm; font-size: 8.8pt; line-height: 1.55; padding-inline: 14mm; }
 
