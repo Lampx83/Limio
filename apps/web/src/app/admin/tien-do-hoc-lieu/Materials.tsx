@@ -1,6 +1,7 @@
 import { COMPONENTS, countBook, lessonStates, type CourseBook, type Overall } from "@/lib/courseMaterials";
 import { ranges } from "@/lib/contentProgress";
 import { Dot } from "./Pipeline";
+import { RunButton } from "./RunButton";
 import type { CourseSummary, Word } from "./loadMaterials";
 
 export type View = "tong" | "bai";
@@ -19,20 +20,23 @@ export function CoursePicker({ courses, selected, view, active }: { courses: Cou
   return (
     <nav aria-label="Chọn giáo trình" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
       {courses.map((c) => (
-        <a key={c.key} href={`?khoa=${c.key}${view === "bai" ? "&xem=bai" : ""}`} aria-current={c.key === selected ? "page" : undefined} className={tab(c.key === selected)}>
-          <div className="flex flex-wrap items-center justify-between gap-1">
-            <span className="text-sm font-semibold">{c.title}</span>
-            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c.key === active ? "bg-emerald-600 text-white" : "bg-[rgb(var(--surface-muted))] text-muted"}`}>
-              {c.key === active ? "Máy đang làm" : "Tạm nghỉ"}
-            </span>
-          </div>
-          <div className="text-h2 tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</div>
-          <Bar pct={c.overall.pct ?? 0} />
-          <div className="mt-1 text-caption">
-            {c.books.length}
-            {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book có bài trên web
-          </div>
-        </a>
+        <div key={c.key} className="flex flex-col gap-1">
+          <a href={`?khoa=${c.key}${view === "bai" ? "&xem=bai" : ""}`} aria-current={c.key === selected ? "page" : undefined} className={`${tab(c.key === selected)} flex-1`}>
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <span className="text-sm font-semibold">{c.title}</span>
+              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c.key === active ? "bg-emerald-600 text-white" : "bg-[rgb(var(--surface-muted))] text-muted"}`}>
+                {c.key === active ? "Máy đang làm" : "Tạm nghỉ"}
+              </span>
+            </div>
+            <div className="text-h2 tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</div>
+            <Bar pct={c.overall.pct ?? 0} />
+            <div className="mt-1 text-caption">
+              {c.books.length}
+              {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book có bài trên web
+            </div>
+          </a>
+          {c.key !== active && <RunButton course={c.key} title={c.title} />}
+        </div>
       ))}
     </nav>
   );

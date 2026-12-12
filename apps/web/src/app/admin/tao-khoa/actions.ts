@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@feedbackme/db";
 import { isAdmin, publishCourse } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
-import { setActiveCourse } from "@/lib/activeCourse";
+import { switchActiveCourse } from "@/lib/activeCourse";
 import { enqueue, redoJob, retryNow } from "@/lib/courseFactory/jobs";
 import { confirmOutline, saveOutline } from "@/lib/courseFactory/production";
 import type { CourseOutline } from "@/lib/courseFactory/outline";
@@ -39,10 +39,12 @@ export async function retryJobAction(courseId: string, jobId: string): Promise<v
 
 /** Máy mỗi lúc chỉ làm một giáo trình: chuyển máy sang khoá này. */
 export async function switchMachinesAction(courseId: string): Promise<void> {
-  await adminId();
+  const actor = await adminId();
   const { slug } = await prisma.course.findUniqueOrThrow({ where: { id: courseId }, select: { slug: true } });
-  await setActiveCourse(slug, [slug]);
+  await switchActiveCourse(actor, slug, [slug]);
   revalidatePath(`/admin/tao-khoa/${courseId}`);
+  revalidatePath("/admin/courses");
+  revalidatePath("/admin/tien-do-hoc-lieu");
 }
 
 export async function enqueueAllAction(courseId: string): Promise<void> {

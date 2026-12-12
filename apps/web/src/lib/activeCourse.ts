@@ -25,6 +25,13 @@ export async function setActiveCourse(course: string, known: string[]): Promise<
   await save(ACTIVE_COURSE_SETTING, course);
 }
 
+/** Admin giao máy cho một giáo trình («Chạy»): đổi giáo trình đang làm và ghi nhật ký ai đổi từ đâu sang đâu. */
+export async function switchActiveCourse(actorUserId: string, course: string, known: string[]): Promise<void> {
+  const from = await getActiveCourse();
+  await setActiveCourse(course, known);
+  if (from !== course) await prisma.auditLog.create({ data: { action: "course.machines.switched", actorUserId, payload: { from, to: course } } });
+}
+
 /** Các món được tích của một giáo trình: bắt đầu từ danh sách tích sẵn, rồi theo những ô admin đã bấm. */
 export async function getTicked(course: string): Promise<string[]> {
   const prefix = tickKey(course, "");
