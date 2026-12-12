@@ -123,6 +123,7 @@ export default function FreeChat({
   // "Ý tưởng" và "Cụm từ hữu ích" mở trước "Bắt đầu" rồi tự thu gọn (học viên mở lại được); "Mẫu câu" luôn mở vì là bảng theo dõi ✓.
   // Phần chuẩn bị là MỘT popup (một section) mở bằng nút "Chuẩn bị"; không còn nhiều khối rải trên trang.
   const [prepOpen, setPrepOpen] = useState(false);
+  const [hintOpen, setHintOpen] = useState(false);
   const uid = useId();
   const openerRef = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -335,6 +336,11 @@ export default function FreeChat({
 
   const learnerTexts = history.filter((m) => m.role === "learner").map((m) => m.text);
   const used = usedTargets(view.targets, learnerTexts);
+  // Gợi ý: cụm đích đầu tiên chưa dùng (chỉ khi cấu hình có cụm đích); mở ra rồi thì tự đóng khi học viên gửi lượt mới.
+  const nextHint = view.targets.find((_, i) => !used[i]) ?? null;
+  useEffect(() => {
+    setHintOpen(false);
+  }, [turns]);
   const scaffold = view.scaffold ?? null;
   const frames = scaffold?.frames ?? [];
   const phrases = scaffold?.phrases ?? [];
@@ -761,6 +767,19 @@ export default function FreeChat({
                 <button type="button" className="fc-link" onClick={reveal.skip}>
                   {t("practice.say.showAll")}
                 </button>
+              )}
+              {nextHint && !recording && (
+                <button type="button" className="fc-link" aria-expanded={hintOpen} onClick={() => setHintOpen((v) => !v)}>
+                  {t("practice.say.hint")}
+                </button>
+              )}
+              {hintOpen && nextHint && (
+                <span className="fc-hint" role="status">
+                  {t("practice.say.hintTry")} <strong><PinyinLabel text={nextHint} /></strong>{" "}
+                  <button type="button" className="fc-link" onClick={() => { setDraft((d) => (d.trim() ? d : nextHint)); setHintOpen(false); }}>
+                    {t("practice.say.hintUse")}
+                  </button>
+                </span>
               )}
               {turns >= 1 && (
                 <button type="button" className="fc-link" disabled={busy || recording} onClick={() => setFinished(true)}>

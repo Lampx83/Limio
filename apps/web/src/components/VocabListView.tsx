@@ -53,6 +53,7 @@ export default function VocabListView({
   initialShowMeaning = true,
   readAloudId,
   ownSentenceCourseId,
+  cardsOnly = false,
 }: {
   title?: string;
   readingLabel?: string;
@@ -63,21 +64,25 @@ export default function VocabListView({
   readAloudId?: string;
   /** Id khoá khi người xem được «tự đặt câu» với từng thẻ; không có thì không hiện. */
   ownSentenceCourseId?: string;
+  /** Chỉ thẻ lật: không hiện nút đổi sang danh sách, không đọc kiểu xem đã nhớ (payload `view: "cards"`). */
+  cardsOnly?: boolean;
 }) {
   const t = useT();
   const [showReading, setShowReading] = useState(initialShowReading);
   const [showMeaning, setShowMeaning] = useState(initialShowMeaning);
-  const [view, setView] = useState<View>("list");
+  const [chosen, setView] = useState<View>("list");
+  const view: View = cardsOnly ? "cards" : chosen;
   const { playingId, toggle } = useExclusiveAudio();
 
   // Nhớ kiểu xem của học viên (danh sách / thẻ lật) cho lần sau. Lần vẽ đầu luôn là danh sách để khớp với máy chủ.
   useEffect(() => {
+    if (cardsOnly) return;
     try {
       if (localStorage.getItem(VIEW_KEY) === "cards") setView("cards");
     } catch {
       /* trình duyệt chặn lưu trữ: dùng mặc định */
     }
-  }, []);
+  }, [cardsOnly]);
   const chooseView = (v: View) => {
     setView(v);
     try {
@@ -119,6 +124,7 @@ export default function VocabListView({
           <span className="chip shrink-0">{t("practice.fc.vl.count", { n: items.length })}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {!cardsOnly && (
           <div
             role="group"
             aria-label={t("practice.fc.vl.viewAria")}
@@ -131,6 +137,7 @@ export default function VocabListView({
               {t("practice.fc.vl.cards")}
             </ViewChip>
           </div>
+          )}
           {(view === "list" || hasReading) && (
             <div
               role="group"
