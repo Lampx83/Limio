@@ -84,7 +84,7 @@ function imprintPage(volume: Volume): Page {
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
       <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>Written by <span class="authors">${AUTHOR}</span>.<br>January 2027.<br>Published by Limio, limio.vn.</p>
       ${THANKS.length ? `<p class="thanks"><em>With thanks</em> to ${listed(THANKS)}, who helped make this book.</p>` : ""}
-      <p class="made-with">Made with the help of AI tools. Pictures, films and voices: Vidgen, vidgen.vn, running the Qwen-Image, Qwen-Image-Edit and LTX-2.5 models. Drafting the text: Qwen and Claude.</p>
+      <p class="made-with">Made with the help of AI tools. Pictures, films, voices and songs: vidgen.vn, running Qwen-Image-2512 and Qwen-Image-Edit-2511 (pictures), LTX-2.5 (films and voices), Kokoro (read-aloud voice), ACE-Step 1.5 (songs) and Whisper large-v3 (captions and lyrics timing). Drafting the text: Qwen 3.5 and Claude.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
   };
 }
