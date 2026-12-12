@@ -39,10 +39,10 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   if (searchParams.xem === "chon") {
     const ticked = new Map(await Promise.all(courses.map(async (c) => [c.key, await getTicked(c.key)] as const)));
     return (
-      <main className="space-y-6">
+      <main className="space-y-4">
         <AdminSectionTabs section="content" />
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h1 className="text-h1">Học liệu</h1>
+          <h1 className="text-h3">Học liệu</h1>
           <a href="?" className="link text-sm">
             Xem tiến độ từng giáo trình
           </a>
@@ -54,10 +54,10 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   }
 
   return (
-    <main className="space-y-6">
+    <main className="space-y-4">
       <AdminSectionTabs section="content" />
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-h1">Học liệu</h1>
+        <h1 className="text-h3">Học liệu</h1>
         <a href="?xem=chon" className="link text-sm font-semibold">
           Chọn việc cho máy (bảng tích)
         </a>
