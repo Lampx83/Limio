@@ -81,3 +81,24 @@ class KhongTaThuKhongCoTrongHinh(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeldProp(unittest.TestCase):
+    """Thầy 12/12/2026 (live:tilly_b8): tay giơ lên mà quả bóng lơ lửng. Ai cầm vật trong chân dung thì lời tả buộc giữ vật suốt clip."""
+
+    def test_nguoi_cam_vat_duoc_buoc_giu(self):
+        act = live_books.act_of("tilly_b8")
+        self.assertIn("soccer ball", act)
+        self.assertIn("never let go", act)
+        self.assertIn("arms stay down", act)
+
+    def test_nguoi_khong_cam_gi_giu_nguyen_loi_ta(self):
+        self.assertNotIn("never let go", live_books.act_of("rosie_b8"))
+        self.assertFalse(live_books.act_of("rosie_b8").endswith("."))
+
+    def test_vat_chi_buoc_khi_chan_dung_co_vat(self):
+        # đặt vật không có trong ảnh thì LTX bịa thêm: jasper chỉ Book 9, 11 (đã soát clip), nina và hobbs chưa buộc
+        self.assertTrue(live_books.hold_of("alfie_b3"))
+        self.assertTrue(live_books.hold_of("jasper_b11"))
+        self.assertEqual(live_books.hold_of("jasper_b4"), "")
+        self.assertEqual(live_books.hold_of("nina_b6"), "")

@@ -143,6 +143,30 @@ def parts_of(who):
     return mains[turn % len(mains)], tails[turn % len(tails)]
 
 
+# thầy 12/12/2026 (live:tilly_b8): «giơ tay lên nhưng bóng lại không rơi xuống -> phản khoa học». Nhân vật cầm sẵn một vật trong chân dung thì clip phải giữ
+# vật đó trong tay suốt clip: không buông, không để lơ lửng, tay không giơ lên cao.
+# Chỉ những chân dung có vật trong tay thật (đã soát 12/12 trên các clip có sẵn): đặt vật không có trong ảnh thì LTX bịa thêm ra.
+HELD = {
+    "tilly": "soccer ball tucked firmly under one arm",
+    "alfie": "wooden spoon held in his hand",
+    "marcus": "red coffee mug held in his hand",
+    "penny": "microphone and the notepad held in her hands",
+}
+HELD_ONLY = {                                   # (nhân vật, Book) có vật, còn các Book khác của họ thì chân dung không mang
+    "jasper_b9": "skateboard held by his side",
+    "jasper_b11": "skateboard held by his side",
+}
+
+
+def hold_of(who):
+    """Câu buộc giữ vật cầm trong chân dung (rỗng nếu chân dung đó không cầm gì)."""
+    item = HELD_ONLY.get(who) or HELD.get(base_of(who))
+    if not item:
+        return ""
+    return (f" The {item} stays exactly where it is in the picture the whole time: it is held the entire clip, never let go, never floating, "
+            "never breaking in two, and the arms stay down and do not lift it or wave.")
+
+
 def act_of(who):
     """Câu tả cử động cho clip chân dung của `who` (Book 2–35; Book 1 giữ nét đã duyệt ở worker.FAMILY_MOVE)."""
     main, tail = parts_of(who)
@@ -152,4 +176,5 @@ def act_of(who):
         manner = " with quick, bouncy, exaggerated energy,"
     elif kind.startswith("old"):
         manner = " slowly and gently,"
-    return f"{main},{manner} and {tail}"
+    hold = hold_of(who)
+    return f"{main},{manner} and {tail}" + (f".{hold}" if hold else "")
