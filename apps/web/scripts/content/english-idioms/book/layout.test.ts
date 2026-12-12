@@ -212,6 +212,13 @@ describe("dàn trang sách", () => {
     expect(reading.filter((page) => !page.trim())).toEqual([]);
   });
 
+  it("trang Guess first có đủ sáu hàng nối, mỗi hàng hai vòng tròn, để sách lật cho bấm nối dây (thầy 12/12/2026)", () => {
+    const page = html.match(/<div class="match" data-match="[^"]+">[\s\S]*?<\/div>\s*<p class="small"/)?.[0] ?? "";
+    expect(page).toMatch(/data-match="l\d+\.m"/);
+    expect(page.match(/<div class="match-row">/g)).toHaveLength(6);
+    expect(page.match(/<i><\/i>/g)).toHaveLength(12);
+  });
+
   it("bỏ đồ trang trí chỉ có nghĩa trên giấy: hoa văn SVG, mã QR, địa chỉ để gõ tay, đầu trang, số trang", () => {
     expect(all).not.toMatch(/<svg|qr-code|qr-url|class="runhead"|class="folio"|data-write="[^"]+"><i>/);
   });

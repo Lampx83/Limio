@@ -644,6 +644,53 @@
     }, 6000 + Math.random() * 6000);
   })();
 
+  /* ───── «Guess first»: nối thành ngữ với nghĩa bằng cách bấm hai đầu; dây lưu trên máy người đọc, không chấm đúng sai ───── */
+  const pairsOf = (key) => { try { return JSON.parse(store.get(`idioms-match-${key}`) ?? "{}") || {}; } catch { return {}; } };
+  function matcher(spot) {
+    const layer = el("div", { className: "match-layer" });
+    const NS = "http://www.w3.org/2000/svg", W = 1000 * BOOK.aspect, H = 1000;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    layer.append(svg);
+    let pairs = pairsOf(spot.key), pick = null;
+    const dots = [];
+    for (const [i, row] of spot.rows.entries()) {
+      for (const side of ["l", "r"]) {
+        const dot = el("button", { className: "match-dot", type: "button", title: side === "l" ? "Pick this idiom" : "Pick this meaning" });
+        dot.setAttribute("aria-label", `${side === "l" ? "Idiom" : "Meaning"} ${i + 1}`);
+        Object.assign(dot.style, { left: `${row[side].x * 100}%`, top: `${row[side].y * 100}%` });
+        dot.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (dragged) return event.preventDefault();
+          ({ pairs, pick } = core.matchTap(pairs, pick, side, i));
+          store.set(`idioms-match-${spot.key}`, JSON.stringify(pairs));
+          draw();
+        });
+        dots.push({ dot, side, i });
+        layer.append(dot);
+      }
+    }
+    function draw() {
+      svg.replaceChildren();
+      for (const [l, r] of Object.entries(pairs)) {
+        const a = spot.rows[l]?.l, b = spot.rows[r]?.r;
+        if (!a || !b) continue;
+        const line = document.createElementNS(NS, "line");
+        line.setAttribute("x1", a.x * W); line.setAttribute("y1", a.y * H); line.setAttribute("x2", b.x * W); line.setAttribute("y2", b.y * H);
+        svg.append(line);
+      }
+      const linked = { l: new Set(Object.keys(pairs).map(Number)), r: new Set(Object.values(pairs)) };
+      for (const { dot, side, i } of dots) {
+        dot.classList.toggle("linked", linked[side].has(i));
+        dot.classList.toggle("picked", !!pick && pick.side === side && pick.i === i);
+      }
+    }
+    draw();
+    return layer;
+  }
+
   /** Ô vuông thay mã QR và đường dẫn nguồn đã vẽ sẵn trên ảnh trang: chỉ đặt vùng bấm. Khung phim thì thêm nút. */
   function hotspots(side, n) {
     for (const spot of BOOK.pages[n - 1].hot) {
@@ -678,6 +725,7 @@
     }
     for (const spot of BOOK.pages[n - 1].live ?? []) sides[side].append(liveFace(spot));
     for (const spot of BOOK.pages[n - 1].drift ?? []) sides[side].append(drift(n, spot));
+    for (const spot of BOOK.pages[n - 1].match ?? []) sides[side].append(matcher(spot));
     if (gradableOn(n).length) {
       const check = pill("Check my answers", "check-answers", () => checkPage(n, sides[side]));
       sides[side].append(check);
