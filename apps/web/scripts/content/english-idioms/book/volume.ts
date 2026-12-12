@@ -101,7 +101,7 @@ function authorsPages(volume: Volume): Page[] {
   const card = ({ en: a, photo }: IdiomsAuthor) => `<article class="author">
       ${photo ? `<div class="monogram portrait" aria-hidden="true"><img src="assets/author-${photo}.jpg" alt=""></div>` : `<div class="monogram" aria-hidden="true">${authorInitials(a.name)}</div>`}
       <div><h3>${esc(a.name)}</h3>${a.role ? `<p class="role">${esc(a.role)}</p>` : ""}
-        <p class="unit">${esc(a.unit)}</p></div>
+        <p class="unit">${esc(a.unit).replace("Educational Technology program", "Educational\u00a0Technology\u00a0program")}</p></div>
     </article>`;
   const en = IDIOMS_AUTHORS;
   return [

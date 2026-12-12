@@ -529,7 +529,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .author h3 { font-size: 15pt; color: var(--teal); text-align: left; }
 .author p { margin-top: 1.2mm; line-height: 1.4; }
 .author .role { font-style: italic; color: var(--tomato); }
-.author .unit { font-weight: 700; font-size: 9.8pt; }
+.author .unit { font-weight: 700; font-size: 9.8pt; text-wrap: balance; } /* thầy 12/12/2026: «program» không rơi xuống dòng một mình; cụm Educational Technology program đi liền, các dòng cân nhau */
 .authors-page .headpiece.low { margin-top: auto; }
 
 /* «Speak with Rosie» (thầy 08/12/2026): trang mời vào phòng nói và sổ ghi các thành ngữ đã nói */
