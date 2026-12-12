@@ -364,8 +364,7 @@ export function usingPage({ intro }: Book): Page {
     head: "Before you begin",
     title: "Using idioms well",
     body: `${headpiece("art-road.webp", "low")}<h2>Using idioms well</h2><ul class="advice">${intro.using.items.map((s) => `<li>${s}</li>`).join("")}</ul>
-      <h2>The road ahead</h2>${table(intro.road)}<p>${intro.road.after}</p>
-      <div class="fine">${intro.using.sources.html.replace(/<strong>(.*?)<\/strong>\s*/, "<strong>$1.</strong> ")}</div>`,
+      <h2>The road ahead</h2>${table(intro.road)}<p>${intro.road.after}</p>`, // thầy Lâm 12/12/2026: «bỏ cái này đi» — bỏ đoạn «About the sources» (intro.using.sources vẫn được đọc từ bài, chỉ không in)
   };
 }
 
