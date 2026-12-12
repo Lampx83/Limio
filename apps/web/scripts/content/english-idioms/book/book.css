@@ -454,6 +454,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .pick-col .pick figcaption span { color: var(--teal); }
 .pick figcaption { display: flex; flex-direction: column; margin-top: 0.7mm; text-align: center; font: 400 7pt/1.18 var(--text); }
 .pick figcaption span { display: flex; align-items: center; justify-content: center; height: 2.36em; }
+/* tên dài quá hai dòng («cross that bridge when one comes to it») đè lên số trang: chữ nhỏ lại, giữ đúng chiều cao hai dòng (12/12/2026) */
+.pick figcaption span.long { font-size: 6.1pt; height: 2.71em; }
 .pick figcaption b { font: 400 8.6pt var(--display); color: var(--teal); }
 .walls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8mm 4mm; }
 .wall { margin: 0; }
