@@ -1,6 +1,6 @@
 /** Hàng việc trong database: xếp việc, giao cho máy, nhận kết quả. Luật giao việc ở queue.ts. */
 import { prisma } from "@feedbackme/db";
-import { getActiveCourse, getTicked } from "@/lib/activeCourse";
+import { getActiveCourses, getTicked } from "@/lib/activeCourse";
 import { pickJob, planJobs, retryDelayMs, WHOLE_COURSE } from "./queue";
 
 /** Máy nhận việc rồi im quá lâu (bị tắt giữa chừng) thì giao lại. Dựng một phim mất vài giờ. */
@@ -27,9 +27,19 @@ export async function enqueue(courseId: string, scope: "sample" | "all"): Promis
 
 export const listJobs = (courseId: string) => prisma.productionJob.findMany({ where: { courseId }, orderBy: { createdAt: "asc" } });
 
-/** Giao một việc của giáo trình đang chọn, trong số các món máy này làm được và admin đang tích. */
+/**
+ * Giao một việc trong số các giáo trình đang chạy (có thể nhiều giáo trình cùng lúc), trong các món máy này làm được và admin đang tích.
+ * Giáo trình nào bấm Chạy trước được xét trước; hết việc thì xét giáo trình kế, nên giáo trình không có việc không chặn giáo trình khác.
+ */
 export async function claimJob(worker: string, items: string[]) {
-  const slug = await getActiveCourse();
+  for (const slug of await getActiveCourses()) {
+    const job = await claimJobOf(slug, worker, items);
+    if (job) return job;
+  }
+  return null;
+}
+
+async function claimJobOf(slug: string, worker: string, items: string[]) {
   const course = await prisma.course.findUnique({
     where: { slug },
     select: { id: true, slug: true, title: true, production: { select: { brief: true } } },

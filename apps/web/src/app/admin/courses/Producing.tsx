@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { getActiveCourse } from "@/lib/activeCourse";
+import { getActiveCourses } from "@/lib/activeCourse";
 import { listProductions } from "@/lib/courseFactory/production";
 import { loadProjects } from "../tien-do-hoc-lieu/Pipeline";
 import { RunButton } from "../tien-do-hoc-lieu/RunButton";
-import { switchMachinesAction } from "../tao-khoa/actions";
+import { toggleMachinesAction } from "../tao-khoa/actions";
 import { loadFlows, loadLessonRows, loadProfiles, summarizeCourses } from "../tien-do-hoc-lieu/loadMaterials";
 
 /** Các giáo trình đang sản xuất, đứng đầu trang «Khoá học». Bấm một thẻ ra quy trình và từng bài. */
 export async function Producing() {
-  const [projects, profiles, active, productions] = await Promise.all([loadProjects(), loadProfiles(), getActiveCourse(), listProductions()]);
+  const [projects, profiles, active, productions] = await Promise.all([loadProjects(), loadProfiles(), getActiveCourses(), listProductions()]);
   const [rows, flows] = await Promise.all([loadLessonRows(profiles), loadFlows(profiles)]);
   const courses = summarizeCourses(profiles, rows, flows, projects, Date.now());
   const creating = productions.filter((p) => p.course.status === "draft");
@@ -24,13 +24,13 @@ export async function Producing() {
       </div>
       <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {courses.map((c) => (
-          <Card key={c.key} href={`/admin/tien-do-hoc-lieu?khoa=${c.key}`} title={c.title} working={c.key === active} pct={c.overall.pct} run={<RunButton course={c.key} title={c.title} />}>
+          <Card key={c.key} href={`/admin/tien-do-hoc-lieu?khoa=${c.key}`} title={c.title} working={active.includes(c.key)} pct={c.overall.pct} run={<RunButton course={c.key} title={c.title} running={active.includes(c.key)} />}>
             {c.books.length}
             {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book có bài trên web
           </Card>
         ))}
         {creating.map((p) => (
-          <Card key={p.courseId} href={`/admin/tao-khoa/${p.courseId}`} title={p.course.title} working={p.course.slug === active} run={<RunButton course={p.course.slug} title={p.course.title} action={switchMachinesAction.bind(null, p.courseId)} />}>
+          <Card key={p.courseId} href={`/admin/tao-khoa/${p.courseId}`} title={p.course.title} working={active.includes(p.course.slug)} run={<RunButton course={p.course.slug} title={p.course.title} running={active.includes(p.course.slug)} action={toggleMachinesAction.bind(null, p.courseId, !active.includes(p.course.slug))} />}>
             Đang tạo, {p.confirmedAt ? "đã chốt dàn bài" : "chưa chốt dàn bài"}
           </Card>
         ))}

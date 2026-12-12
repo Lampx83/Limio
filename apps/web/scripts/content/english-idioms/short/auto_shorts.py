@@ -26,7 +26,7 @@ import urllib.request
 import zipfile
 
 sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
-from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; nhiều giáo trình cùng lúc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.path.expanduser("~")

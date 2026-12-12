@@ -20,7 +20,7 @@ import time
 import urllib.error
 import urllib.request
 
-# toi_luot.py: công tắc «máy đang làm giáo trình nào» (mỗi lúc một giáo trình). Trên 224 tệp nằm cạnh tệp này.
+# toi_luot.py: công tắc «máy đang làm giáo trình nào» (nhiều giáo trình cùng lúc). Trên 224 tệp nằm cạnh tệp này.
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "english-idioms"))
 from toi_luot import toi_luot
 

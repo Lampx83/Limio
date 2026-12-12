@@ -10,7 +10,7 @@ fetch.py trên 224 đọc các việc đã xong, tải về và thay video trong
 import hashlib, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
 
 sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
-from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; nhiều giáo trình cùng lúc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "film"), os.path.join(HERE, "..", "media")]

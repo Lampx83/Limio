@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getActiveCourse, getTicked } from "@/lib/activeCourse";
+import { getActiveCourses, getTicked } from "@/lib/activeCourse";
 import { ITEMS } from "@/lib/courseItems";
 import { MACHINE_ITEMS, planJobs } from "@/lib/courseFactory/queue";
-import { loadProfiles } from "../../tien-do-hoc-lieu/loadMaterials";
 import { SOURCE_LIMIT } from "@/lib/courseFactory/outline";
 import { getProduction } from "@/lib/courseFactory/production";
 import { listJobs } from "@/lib/courseFactory/jobs";
 import { Stepper } from "../Stepper";
-import { enqueueAllAction, enqueueSampleAction, switchMachinesAction } from "../actions";
+import { enqueueAllAction, enqueueSampleAction, toggleMachinesAction } from "../actions";
 import { OutlineEditor } from "./OutlineEditor";
 import { ChooseItems } from "./ChooseItems";
 import { JobList } from "./JobList";
@@ -40,7 +39,7 @@ export default async function Page({ params }: { params: { courseId: string } })
     );
   }
 
-  const [ticked, jobs, active, profiles] = await Promise.all([getTicked(course.slug), listJobs(courseId), getActiveCourse(), loadProfiles()]);
+  const [ticked, jobs, active] = await Promise.all([getTicked(course.slug), listJobs(courseId), getActiveCourses()]);
   const lessons = course.modules.flatMap((m, i) => m.lessons.map((l, j) => [l.id, `Chương ${i + 1}, Bài ${j + 1}: ${l.title}`] as const));
   const sampleId = lessons[0]?.[0] ?? "";
   const machineJobs = jobs.filter((j) => MACHINE_ITEMS.includes(j.item));
@@ -48,8 +47,7 @@ export default async function Page({ params }: { params: { courseId: string } })
   const wholeCourse = machineJobs.some((j) => j.target !== sampleId) || (lessons.length === 1 && machineJobs.length > 0);
   const published = course.status === "published";
   const step = published ? 6 : !jobs.length ? 3 : !wholeCourse ? 4 : unfinished ? 5 : 6;
-  const isActive = active === course.slug;
-  const activeTitle = profiles.find((p) => p.key === active)?.title ?? active;
+  const isActive = active.includes(course.slug);
   const canStart = ticked.some((t) => MACHINE_ITEMS.includes(t));
   // Món tích thêm sau khi đã xếp việc thì chưa có trong hàng.
   const queued = new Set(jobs.map((j) => `${j.item}:${j.target}`));
@@ -68,11 +66,8 @@ export default async function Page({ params }: { params: { courseId: string } })
 
       {!isActive && unfinished + (jobs.length ? 0 : 1) > 0 && (
         <div className="banner-warning space-y-2">
-          <p>
-            Máy mỗi lúc chỉ làm một giáo trình, hiện đang làm «{activeTitle}». Khoá này chờ tới lượt. Chuyển máy sang đây thì «{activeTitle}»
-            tạm dừng; đổi lại lúc nào cũng được ở trang Học liệu.
-          </p>
-          <form action={switchMachinesAction.bind(null, courseId)}>
+          <p>Khoá này đang tạm nghỉ nên máy chưa làm. Bấm Chạy để máy làm, cùng lúc với các giáo trình khác đang chạy.</p>
+          <form action={toggleMachinesAction.bind(null, courseId, true)}>
             <button type="submit" className="btn btn-secondary btn-sm">Chạy (cho máy làm khoá này)</button>
           </form>
         </div>
