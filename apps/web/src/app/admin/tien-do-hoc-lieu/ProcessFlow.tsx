@@ -82,7 +82,7 @@ function NowList({ title, steps }: { title: string; steps: StepView[] }) {
 }
 
 /** Quy trình sinh học liệu của một giáo trình: đang làm gì, rồi từng bước theo thứ tự phụ thuộc. */
-export function ProcessFlow({ course, busyWith }: { course: CourseSummary; busyWith?: string }) {
+export function ProcessFlow({ course, paused }: { course: CourseSummary; paused?: boolean }) {
   const steps = course.steps;
   const running = steps.filter((s) => s.status === "run");
   const stages = [...new Set(steps.map((s) => s.stage))].sort((a, b) => a - b);
@@ -96,10 +96,10 @@ export function ProcessFlow({ course, busyWith }: { course: CourseSummary; busyW
       </div>
 
       <div className="space-y-3 rounded-lg border border-token p-3 text-sm" aria-label="Lúc này">
-        {busyWith && (
+        {paused && (
           <div className="banner-info flex flex-wrap items-center justify-between gap-2">
             <p>
-              <b>Tạm nghỉ:</b> máy đang được giao cho {busyWith}. Bấm «Chạy» để giao máy cho giáo trình này, hoặc đổi ở ô «Máy đang làm giáo trình» đầu trang.
+              <b>Tạm nghỉ:</b> máy không nhận việc mới của giáo trình này (việc đang dở vẫn được làm nốt). Bấm «Chạy» để máy làm tiếp; các giáo trình khác không bị ảnh hưởng.
             </p>
             <RunButton course={course.key} title={course.title} />
           </div>

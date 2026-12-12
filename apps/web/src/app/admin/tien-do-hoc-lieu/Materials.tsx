@@ -16,12 +16,12 @@ function Bar({ pct }: { pct: number }) {
 
 const tab = (on: boolean) => `rounded-lg border px-3 py-2 ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`;
 
-export function CoursePicker({ courses, selected, view, active }: { courses: CourseSummary[]; selected: string; view: View; active: string }) {
+export function CoursePicker({ courses, selected, view, active }: { courses: CourseSummary[]; selected: string; view: View; active: string[] }) {
   return (
     <nav aria-label="Chọn giáo trình" className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
       {courses.map((c) => {
         const on = c.key === selected;
-        const working = c.key === active;
+        const working = active.includes(c.key);
         return (
           <div key={c.key} className={`flex flex-col rounded-lg border ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`}>
             <a href={`?khoa=${c.key}${view === "tong" ? "" : `&xem=${view}`}`} aria-current={on ? "page" : undefined} className="block flex-1 px-3 pb-1 pt-2">
@@ -33,16 +33,13 @@ export function CoursePicker({ courses, selected, view, active }: { courses: Cou
                 <Bar pct={c.overall.pct ?? 0} />
               </div>
             </a>
-            <div className="flex min-h-9 items-center justify-between gap-2 px-3 pb-2">
-              <span className="text-caption">
+            <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 pb-2">
+              <span className="text-caption whitespace-nowrap">
                 {c.books.length}
                 {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book
               </span>
-              {working ? (
-                <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-medium text-white">Máy đang làm</span>
-              ) : (
-                <RunButton course={c.key} title={c.title} />
-              )}
+              {working && <span className="whitespace-nowrap rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-medium text-white">Đang chạy</span>}
+              <RunButton course={c.key} title={c.title} running={working} />
             </div>
           </div>
         );

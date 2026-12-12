@@ -13,8 +13,8 @@ const HAVE: Record<Have, { mark: string; word: string; tone: string }> = {
 };
 
 /** Bảng món × giáo trình. Ô nào được tích, ở giáo trình đang được chọn, thì máy mới làm. */
-export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[]; active: string; ticked: Map<string, string[]> }) {
-  const ordered = [...courses].sort((a, b) => Number(b.key === active) - Number(a.key === active));
+export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[]; active: string[]; ticked: Map<string, string[]> }) {
+  const ordered = [...courses].sort((a, b) => Number(active.includes(b.key)) - Number(active.includes(a.key)));
   const columns = new Map(ordered.map((c) => [c.key, itemColumns({ profile: c.profile, steps: c.steps, lessons: c.books.flatMap((b) => b.lessons) })]));
   const groups = [...new Set(ITEMS.map((i) => i.group))];
   return (
@@ -23,7 +23,7 @@ export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[
         Chọn việc cho máy
       </h2>
       <p className="text-caption">
-        Tích «Làm» ở món muốn có. Máy chỉ làm ô được tích, và chỉ của giáo trình đang được chọn ở trên. Bấm là lưu luôn.
+        Tích «Làm» ở món muốn có. Máy chỉ làm ô được tích, và chỉ của giáo trình đang chạy (chạy được nhiều giáo trình cùng lúc). Bấm là lưu luôn.
       </p>
       <div className="overflow-x-auto rounded-lg border border-token">
         <table className="w-full min-w-[40rem] text-sm">
@@ -37,8 +37,8 @@ export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[
                   <a href={`?khoa=${c.key}`} className="link">
                     {c.title}
                   </a>
-                  <div className="text-caption font-normal">{c.key === active ? "Máy đang làm" : "Tạm nghỉ"}</div>
-                  {c.key !== active && <RunButton course={c.key} title={c.title} />}
+                  <div className="text-caption font-normal">{active.includes(c.key) ? "Máy đang làm" : "Tạm nghỉ"}</div>
+                  <RunButton course={c.key} title={c.title} running={active.includes(c.key)} />
                 </th>
               ))}
             </tr>
@@ -56,6 +56,7 @@ export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[
                   <tr key={item.key} className="border-t border-token align-top">
                     <th scope="row" className="sticky left-0 bg-[rgb(var(--surface))] p-2 text-left font-medium">
                       {item.label}
+                      {item.resource && <span className="ml-1 rounded bg-[rgb(var(--surface-muted))] px-1 text-xs font-normal text-muted" title={item.resource === "gpu" ? "Qua hàng đợi Vidgen, chia GPU 232 với các giáo trình khác" : "Chạy bằng CPU, không phải nhường GPU"}>{item.resource === "gpu" ? "GPU" : "CPU"}</span>}
                     </th>
                     {ordered.map((c) => {
                       const column = columns.get(c.key)!;
@@ -66,7 +67,7 @@ export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[
                       const waiting = waitingFor(item, column);
                       const open = cell.have !== "yes" && cell.have !== "na";
                       return (
-                        <td key={c.key} className={`p-2 ${c.key === active ? "bg-emerald-50/60 dark:bg-emerald-950/20" : ""}`}>
+                        <td key={c.key} className={`p-2 ${active.includes(c.key) ? "bg-emerald-50/60 dark:bg-emerald-950/20" : ""}`}>
                           <div className={look.tone}>
                             <span aria-hidden>{look.mark} </span>
                             {look.word}
@@ -75,7 +76,7 @@ export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[
                           {open && <Tick course={c.key} item={item.key} label={`Làm ${item.label} cho ${c.title}`} checked={on} />}
                           {open && on && (
                             <div className="mt-1 text-caption">
-                              {!machine ? "Chưa có máy làm món này" : waiting.length ? `Đang chờ: ${waiting.join(", ")}` : c.key !== active ? "Chờ tới lượt giáo trình" : "Máy được làm"}
+                              {!machine ? "Chưa có máy làm món này" : waiting.length ? `Đang chờ: ${waiting.join(", ")}` : !active.includes(c.key) ? "Giáo trình đang tạm nghỉ, bấm Chạy" : "Máy được làm"}
                             </div>
                           )}
                         </td>

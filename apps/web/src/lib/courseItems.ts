@@ -24,6 +24,12 @@ export interface ItemDef {
   needs?: string[];
   /** chỉ vài giáo trình mới có: giáo trình không khai thì là «không áp dụng» */
   special?: boolean;
+  /**
+   * Món này tốn gì của máy chủ, đọc từ mã (thầy Lâm 12/12/2026: nhiều khoá chạy song song, «đặc biệt là những gì làm bằng CPU»).
+   * gpu = qua hàng đợi Vidgen, tranh nhau GPU 232; cpu = chạy ngay khi khoá được bật, không phải nhường GPU.
+   * Không khai = chưa xác minh, không đoán.
+   */
+  resource?: "gpu" | "cpu";
 }
 
 const group = (name: string, items: Omit<ItemDef, "group">[]): ItemDef[] => items.map((i) => ({ ...i, group: name }));
@@ -40,10 +46,10 @@ export const ITEMS: ItemDef[] = [
   ]),
   ...group("Hình, tiếng, phim", [
     { key: "audio", label: "Tiếng đọc", step: "audio", needs: ["web"] },
-    { key: "pictures", label: "Tranh", step: "pictures", needs: ["web"] },
-    { key: "portraits", label: "Nhân vật xuyên suốt", step: "portraits" },
-    { key: "film", label: "Phim, video trên bài", step: "publish", needs: ["portraits"] },
-    { key: "live", label: "Chân dung cử động", step: "live", needs: ["portraits"] },
+    { key: "pictures", resource: "gpu", label: "Tranh", step: "pictures", needs: ["web"] },
+    { key: "portraits", resource: "gpu", label: "Nhân vật xuyên suốt", step: "portraits" },
+    { key: "film", resource: "gpu", label: "Phim, video trên bài", step: "publish", needs: ["portraits"] },
+    { key: "live", resource: "gpu", label: "Chân dung cử động", step: "live", needs: ["portraits"] },
     { key: "song", label: "Bài hát", step: "song", needs: ["web"] },
   ]),
   ...group("Luyện tập với máy", [
@@ -54,8 +60,8 @@ export const ITEMS: ItemDef[] = [
     { key: "challenge", label: "Thử thách, bảng xếp hạng tuần và tháng", needs: ["exercises"] },
   ]),
   ...group("Sách và sản phẩm kèm", [
-    { key: "flipbook", label: "Sách lật, PDF, mã QR", step: "flipbook", needs: ["pictures", "audio"] },
-    { key: "cards", label: "Thẻ giấy có mã QR", step: "cards", needs: ["pictures"] },
+    { key: "flipbook", resource: "cpu", label: "Sách lật, PDF, mã QR", step: "flipbook", needs: ["pictures", "audio"] },
+    { key: "cards", resource: "cpu", label: "Thẻ giấy có mã QR", step: "cards", needs: ["pictures"] },
     { key: "ar", label: "AR soi tranh", needs: ["pictures"] },
     { key: "models3d", label: "Nhân vật, nhà 3D", needs: ["portraits"] },
   ]),

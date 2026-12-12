@@ -32,13 +32,15 @@ Chỉ `title` và `courses` là bắt buộc. Không khai `book` thì mỗi kho�
 - English Idioms lấy số chi tiết từ `d/index.json` của trang «từng thành ngữ» (`xem/build_xem.py`).
 - Còn lại do máy làm học liệu báo.
 
-### Máy chỉ làm giáo trình đang chọn, và chỉ làm món được tích
+### Máy làm các giáo trình đang chạy (nhiều giáo trình cùng lúc), và chỉ làm món được tích
 
-- Ô «Máy đang làm giáo trình» đầu trang Học liệu: mỗi lúc một giáo trình (`SiteSetting` `content-workers:active-course`, chưa chọn thì là `english-idioms`).
+- Mỗi thẻ giáo trình (trang Học liệu, tab Khoá học, bảng chọn việc) có nút **Chạy** / **Tạm nghỉ** riêng, độc lập với các giáo trình khác (thầy Lâm 12/12/2026: «Cho phép làm song song nhiều courses»; trước đó 11/12 là mỗi lúc một giáo trình). Tạm nghỉ thì việc đang dở được làm nốt, không nhận việc mới, dữ liệu và ô tích giữ nguyên. Mỗi lần bấm ghi `AuditLog` `course.machines.started` / `course.machines.stopped` (ai, khoá nào, danh sách trước và sau).
+- Danh sách đang chạy nằm ở `SiteSetting` `content-workers:active-courses` (JSON, thứ tự bấm Chạy; chưa chọn lần nào thì là `["english-idioms"]`). `content-workers:active-course` (một mã) luôn bằng khoá đầu danh sách, cho máy chưa cập nhật `toi_luot.py`: máy đó chỉ làm khi khoá của nó đứng đầu.
+- Nhiều khoá cùng chạy dùng chung hàng đợi Vidgen và GPU 232. Vidgen xếp việc theo `rank` (nối cuối, admin kéo tay lên đầu/xuống cuối hoặc theo nhóm), chưa có ưu tiên theo giáo trình, nên mặc định các khoá xen kẽ theo thứ tự gửi. Nhường GPU bằng cách đặt việc gấp lên đầu hàng đợi, không bằng tệp giữ/dừng.
 - Bảng «Chọn việc cho máy» (`/admin/tien-do-hoc-lieu?xem=chon`): hàng là món (`apps/web/src/lib/courseItems.ts`), cột là giáo trình. Mỗi ô ghi có / một phần / chưa / không áp dụng, kèm ô tích «Làm». Mỗi ô đã bấm là một dòng `content-workers:tick:<giáo trình>:<món>`. Chưa bấm gì thì chỉ English Idioms có các món đang chạy sẵn được tích (`plan` trong `courseProfiles.ts`).
 - Giáo trình mới khai bằng `SiteSetting` cũng tự có cột. Ô không đo được thì khai trong `items`, món đã có máy thì khai trong `auto`.
 
-**Máy nào sinh học liệu cũng phải hỏi trước khi nhận việc mới:** `GET /api/ops/dang-lam` trả `{"course": "english-idioms", "items": ["pictures", "film"]}`. Dùng sẵn `apps/web/scripts/content/english-idioms/toi_luot.py` (chép cạnh mã của máy):
+**Máy nào sinh học liệu cũng phải hỏi trước khi nhận việc mới:** `GET /api/ops/dang-lam` trả `{"courses": ["english-idioms", "hsk"], "itemsByCourse": {"english-idioms": ["pictures", "film"], "hsk": []}, "course": "english-idioms", "items": ["pictures", "film"]}` (`course`/`items` là khoá đầu, giữ cho máy cũ). Dùng sẵn `apps/web/scripts/content/english-idioms/toi_luot.py` (chép cạnh mã của máy):
 
 ```python
 from toi_luot import toi_luot
@@ -143,3 +145,10 @@ Người làm đọc các góp ý chưa xử lý trên server 224:
 ```bash
 ssh 224 "docker exec feedbackme-postgres-1 psql -U feedbackme -d feedbackme -At -c \"SELECT value FROM \\\"SiteSetting\\\" WHERE key LIKE 'content-note:english-idioms:%' AND value LIKE '%\\\"done\\\":false%'\""
 ```
+
+### Giới hạn việc nặng CPU khi nhiều giáo trình chạy song song (thầy Lâm duyệt 12/12/2026)
+
+- Việc GPU (tranh, ảnh cảnh, clip LTX, chân dung cử động) đi qua hàng đợi Vidgen. Việc CPU (ffmpeg, Whisper, dựng sách lật/PDF, thẻ giấy) chạy ngay khi giáo trình của nó đang chạy, không nhường GPU, nhưng phải giữ một trong **4 ngăn** dùng chung trên 232, mỗi tiến trình tối đa **8 luồng**.
+- Ngăn là tệp khoá `flock` ở `~/.cache/limio-cpu/ngan0..3.lock` (`apps/web/scripts/content/english-idioms/cpu_slot.py`, chép cạnh mã từng dịch vụ như `toi_luot.py`). Tiến trình chết thì ngăn tự nhả. Đổi số ngăn/luồng bằng `LIMIO_CPU_SLOTS`, `LIMIO_CPU_THREADS`. Không có `cpu_slot.py` cạnh mã thì dịch vụ vẫn chạy như cũ và in cảnh báo.
+- Đã gắn ở: ghép phim (`film/assemble.py`, `film/chen.py`, `-threads 8`), bài hát (`song/auto_song.py`), video dọc (`short/auto_shorts.py`), sách lật (`book/auto_book.py`), dựng video bài (`video/build.py`), thẻ giấy (`the/auto_cards.py`). Whisper `cpu_threads` đưa về 8.
+- 224 (8 lõi, chạy web production và DB) chỉ nhập bài lên web và cron; việc nhập từ các cron chạy lần lượt, mỗi lần một việc, qua khoá `flock -w` chung `/tmp/limio-nhap-224.lock`.

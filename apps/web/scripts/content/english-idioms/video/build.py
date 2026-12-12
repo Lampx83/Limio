@@ -7,10 +7,16 @@ qua hàng đợi Vidgen (05/12/2026). Chạy mãi trên 232 như dịch vụ ng�
 224 và 232 không gọi được nhau, nên mỗi tệp là một việc `idiom-publish`: tải tệp lên NAS của Vidgen rồi báo xong kèm phụ đề;
 fetch.py trên 224 đọc các việc đã xong, tải về và thay video trong bài. Vidgen chưa nhận được tệp thì trả việc, thử lại sau.
 """
-import hashlib, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
+import contextlib, hashlib, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
+try:
+    from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
+except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 
 sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
-from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; nhiều giáo trình cùng lúc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "film"), os.path.join(HERE, "..", "media")]
@@ -91,7 +97,8 @@ def fingerprint(lesson, md5):
 # ---- ráp trên 232 ----
 def run(*command, timeout=3600):
     print("chạy:", " ".join(command[-6:]), flush=True)
-    subprocess.run(command, check=True, timeout=timeout)
+    with cpu_slot(command[0]) if heavy(command) else contextlib.nullcontext():
+        subprocess.run(command, check=True, timeout=timeout)
 
 
 def tts(text, voice, speed, path):

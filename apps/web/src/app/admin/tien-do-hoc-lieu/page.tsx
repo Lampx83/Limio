@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { isAdmin } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
-import { getActiveCourse, getTicked } from "@/lib/activeCourse";
+import { getActiveCourses, getTicked } from "@/lib/activeCourse";
 import { buildBooks, statsFor } from "@/lib/contentProgress";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
 import { ActiveNote } from "./ActiveCourse";
@@ -26,12 +26,12 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   if (!userId) redirect("/signin?next=/admin/tien-do-hoc-lieu");
   if (!(await isAdmin(userId))) redirect("/");
 
-  const [projects, profiles, active] = await Promise.all([loadProjects(), loadProfiles(), getActiveCourse()]);
+  const [projects, profiles, active] = await Promise.all([loadProjects(), loadProfiles(), getActiveCourses()]);
   const [rows, flows] = await Promise.all([loadLessonRows(profiles), loadFlows(profiles)]);
   const courses = summarizeCourses(profiles, rows, flows, projects, Date.now());
 
   // đường dẫn cũ chỉ có ?book=english-idioms-1
-  const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), active];
+  const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), ...active];
   const course = wanted.map((k) => courses.find((c) => c.key === k)).find(Boolean) ?? courses[0]!;
   // giáo trình có trang riêng (tệp tĩnh) thì «mỗi mục» và «mỗi bài» là cùng một trang
   const view: View = searchParams.xem === "muc" ? (course.profile.browser ? "bai" : "muc") : searchParams.xem === "bai" ? "bai" : "tong";
@@ -78,7 +78,7 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
       {view === "tong" ? (
         <>
           <OverallBox title={course.title} overall={course.overall} />
-          <ProcessFlow course={course} busyWith={course.key === active ? undefined : (courses.find((c) => c.key === active)?.title ?? active)} />
+          <ProcessFlow course={course} paused={!active.includes(course.key)} />
           <BooksTable course={course} />
           <Machines projects={projects.filter((p) => courseOfProject(p) === course.key)} selected={searchParams.book} />
         </>
