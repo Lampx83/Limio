@@ -467,6 +467,34 @@ def enqueue(keys):
     save(); print("đã xếp", len(new), "việc", flush=True)
 
 
+REVIVE_EVERY = 300                                               # hỏi danh sách việc hỏng nhiều nhất 5 phút một lần
+REVIVE_AFTER = 1800                                              # cùng một mục thì cách nhau nửa giờ, kẻo việc hỏng thật quay liên tục trên GPU
+revived = {"asked": 0.0}
+
+
+def revive(keys, now=None):
+    """Việc Vidgen đánh «failed» không bao giờ được giao lại, còn enqueue thấy mục đã có mã việc nên không xếp mới: mục đứng mãi
+    (13/12/2026: 29 clip Book 2–35 «Worker mất tín hiệu» nằm hơn hai ngày). Xếp lại đúng việc đó. Mục đang nghỉ sau ba lượt lỗi (`err`)
+    chờ soat.retry_errors; việc bị huỷ là quyết định của admin, không đụng. Trả số việc đã xếp lại."""
+    now = time.time() if now is None else now
+    if now - revived["asked"] < REVIVE_EVERY: return 0
+    mine = {st[k]["job"]: k for k in keys if st.get(k, {}).get("job") and not st[k].get("file") and not st[k].get("err") and not via_api(k)}
+    if not mine: return 0
+    revived["asked"] = now
+    try: jobs = (call("GET", "/jobs?state=failed&group=idiom-film-mau&limit=500") or {}).get("jobs") or []
+    except OSError as e: print("không hỏi được việc hỏng:", e, flush=True); return 0
+    n = 0
+    for j in jobs:
+        k = mine.get(j.get("id"))
+        if not k or now - st[k].get("revived_at", 0) < REVIVE_AFTER: continue
+        try: call("POST", f"/jobs/{j['id']}/retry", {})
+        except OSError as e: print("không xếp lại được", k, e, flush=True); continue
+        st[k]["revived_at"] = now; n += 1
+        print("xếp lại việc hỏng", k, str(j.get("error") or "")[:120], flush=True)
+    if n: save()
+    return n
+
+
 def dedupe(key):
     return f"idiom-film:v5:{key}:{seed_of(key)}"
 
@@ -583,6 +611,7 @@ def serve_keys(keys, shots):
         soat.retry_errors(st, time.time())
         if soat.retry_reviews(verdicts, seeds, {k for k in st if st[k].get("file")}, time.time()): save(SEEDS, seeds); save(SOAT, verdicts)
         sweep(keys)
+        revive(keys)
         pump_images(keys)
         waiting = unchecked(keys)
         if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó
