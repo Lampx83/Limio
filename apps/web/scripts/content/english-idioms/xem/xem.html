@@ -96,6 +96,21 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 .flow code{background:#eef1f6;border-radius:.25rem;padding:0 .25rem;font-size:.82rem}.flow .unk{color:#b45309}.nbtn{font:inherit;font-size:.82rem;line-height:1.4;background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.05rem .45rem;cursor:pointer;color:inherit}
 .nbtn:hover{border-color:#2b4fd0}.nbtn.has{background:#fff3c4;border-color:#e0a800}.nbtn.primary{background:#2b4fd0;border-color:#2b4fd0;color:#fff;padding:.3rem .9rem}
 figcaption .nbtn,.pk>.nbtn{margin-right:.3rem}
+
+/* duyệt toàn màn hình: ảnh/video lớn, góp ý ngay bên dưới, Trước/Tiếp */
+#rv{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b0f19;color:#e5e7eb;display:none;grid-template-rows:auto minmax(0,1fr) auto}
+#rv[open]{display:grid}#rv::backdrop{background:#000}
+#rv .rh{display:flex;gap:.8rem;align-items:center;padding:.5rem .9rem;border-bottom:1px solid #1f2937}#rv .rh b{font-size:1rem}#rv .rh span{flex:1;color:#94a3b8;font-size:.85rem}
+#rv .rm{display:flex;align-items:center;justify-content:center;min-height:0;padding:.4rem;position:relative}
+#rv .rm img,#rv .rm video{max-width:100%;max-height:100%;object-fit:contain;border-radius:.3rem;background:#000}
+#rv .rn{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:5rem;border:0;border-radius:.5rem;background:rgba(255,255,255,.14);color:#fff;font-size:1.8rem;cursor:pointer}#rv .rn:hover{background:rgba(255,255,255,.3)}#rv .rn[disabled]{opacity:.25;cursor:default}
+#rv .rp{left:.6rem}#rv .rx{right:.6rem}
+#rv .rf{padding:.6rem .9rem .8rem;border-top:1px solid #1f2937;display:grid;gap:.4rem;max-height:38vh;overflow:auto}
+#rv .rf textarea{width:100%;box-sizing:border-box;font:inherit;background:#111827;color:#f3f4f6;border:1px solid #374151;border-radius:.4rem;padding:.5rem}
+#rv .rb{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}#rv .rb .msg{color:#fbbf24;font-size:.85rem}
+#rv .old{font-size:.82rem;color:#cbd5e1;margin:0;padding-left:1.1rem}#rv .old .done{text-decoration:line-through;opacity:.55}
+#rv .nbtn{background:#1f2937;color:#e5e7eb;border-color:#374151}#rv .nbtn.primary{background:#2b4fd0;border-color:#2b4fd0;color:#fff}
+img[data-rv],.p4 img,.pg img{cursor:zoom-in}
 #notes{width:min(52rem,94vw);max-height:90vh;border:1px solid var(--line);border-radius:.6rem;padding:1rem}#notes::backdrop{background:rgba(20,25,40,.45)}
 #notes .nh{display:flex;justify-content:space-between;gap:1rem;align-items:start}#notes textarea{width:100%;box-sizing:border-box;font:inherit;margin-top:.6rem}
 #notes ul{list-style:none;padding:0;margin:.4rem 0 0}#notes li{border-top:1px solid var(--line);padding:.5rem 0}#notes li.done .pre{opacity:.55;text-decoration:line-through}#notes .pre{white-space:pre-wrap}
@@ -171,6 +186,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
   <h1>English Idioms — mỗi thành ngữ có gì</h1>
   <select id="book" aria-label="Chọn Book"></select>
   <select id="idiom" aria-label="Chọn thành ngữ"></select>
+  <button type="button" id="rvStart" class="nbtn" title="Xem từng ảnh/video toàn màn hình, góp ý ngay bên dưới, bấm Tiếp để sang cái kế">⛶ Duyệt toàn màn hình</button>
   <button type="button" id="allNotes" class="nbtn" data-allnotes>💬 Góp ý</button>
   <select id="view" aria-label="Kiểu trình bày" style="min-width:8rem"><option value="card">Dạng card</option><option value="table">Dạng bảng</option><option value="matrix">Bảng cả Book</option><option value="all">Bảng cả khoá</option><option value="flow">Quy trình làm khoá</option></select>
   <input id="q" type="search" placeholder="Tìm trong Book…" aria-label="Tìm thành ngữ">
@@ -183,6 +199,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
   </div>
 </header>
 <dialog id="notes" aria-label="Góp ý"></dialog>
+<dialog id="rv" aria-label="Duyệt toàn màn hình"></dialog>
 <main id="main"><p class="empty">Đang tải…</p></main>
 <footer id="foot"></footer>
 <script>
@@ -457,7 +474,7 @@ function toggleStep(el){
   try{localStorage.setItem('xem-open',JSON.stringify([...OPEN]))}catch(e){}
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('[data-note],[data-allnotes],#notes'))return;      // việc của hộp góp ý
+  if(e.target.closest('[data-note],[data-allnotes],#notes,#rv'))return;      // việc của hộp góp ý và hộp duyệt
   if(e.target.closest('#peek')){
     if(e.target.closest('[data-x]'))return closePeek();
     const chip=e.target.closest('[data-pb]');if(chip){PB=+chip.dataset.pb;drawPeek();return}
@@ -475,8 +492,86 @@ document.addEventListener('click',e=>{
   if(el&&!e.target.closest('a')){openPeek(el);return}
   if(PK)closePeek();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PK&&!$('#notes').open)closePeek()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PK&&!$('#notes').open&&!$('#rv').open)closePeek()});
 $('#view').addEventListener('change',closePeek);
+// ---- duyệt toàn màn hình: bấm ảnh/video → xem lớn, góp ý ngay bên dưới, Tiếp để sang cái kế ----
+let RV=[],RVI=0,RVMSG='';
+const rvBox=()=>$('#rv');
+function rvInfo(m){
+  // góp ý của ảnh/video này = nút 💬 gần nhất đứng trước nó trong cùng khối (không có thì chỉ xem, không góp ý được)
+  for(let a=m.parentElement;a&&a!==document.body;a=a.parentElement){
+    const bs=[...a.querySelectorAll('[data-note]')];
+    if(!bs.length)continue;
+    let pick=null;
+    for(const b of bs){if(b.compareDocumentPosition(m)&Node.DOCUMENT_POSITION_FOLLOWING)pick=b;else break}
+    pick=pick||bs[0];
+    return {item:pick.dataset.note,label:pick.dataset.label,src:pick.dataset.src};
+  }
+  return null;
+}
+function rvCollect(from){
+  const scope=(!peek.hidden&&peek.contains(from||peek))?peek.querySelector('.pbody')||peek:($('#main')||document.body);
+  const media=[...scope.querySelectorAll('img,video')].filter(m=>m.offsetParent!==null&&!m.closest('#rv,header,#pop')&&(m.tagName==='VIDEO'||(m.naturalWidth||m.width)>40));
+  const sceneOf=new Map();
+  RV=media.map(m=>{
+    const info=rvInfo(m),grp=m.closest('.p4'),nth=grp?[...grp.querySelectorAll('img,video')].indexOf(m)+1:0;
+    return {el:m,kind:m.tagName==='VIDEO'?'video':'img',src:m.currentSrc||m.src||m.getAttribute('src'),info,scene:grp?nth:0};
+  });
+  return RV;
+}
+function rvOpen(from,at){
+  rvCollect(from);
+  if(!RV.length)return;
+  RVI=Math.max(0,at!=null?RV.findIndex(r=>r.el===at):0);RVMSG='';
+  const box=rvBox();if(!box.open)box.showModal();
+  rvDraw();
+}
+function rvDraw(keepDraft){
+  const box=rvBox(),r=RV[RVI],draft=keepDraft?(box.querySelector('textarea')?.value||''):'';
+  const label=r.info?r.info.label+(r.scene?` · cảnh ${r.scene}`:''):'(không có chỗ góp ý cho ảnh này)';
+  const media=r.kind==='video'?`<video controls autoplay muted loop playsinline src="${esc(r.src)}"></video>`:`<img src="${esc(r.src)}" alt="">`;
+  const olds=r.info?NOTES.filter(n=>n.item===r.info.item&&!n.done):[];
+  box.innerHTML=`<div class="rh"><b>${RVI+1} / ${RV.length}</b><span>${esc(label)}</span><button type="button" class="nbtn" data-rvx aria-label="Đóng">✕ Đóng</button></div>
+<div class="rm"><button type="button" class="rn rp" data-rvp aria-label="Cái trước" ${RVI?'':'disabled'}>‹</button>${media}<button type="button" class="rn rx" data-rvn aria-label="Cái tiếp" ${RVI<RV.length-1?'':'disabled'}>›</button></div>
+<div class="rf">${r.info?`<textarea rows="2" maxlength="2000" placeholder="Chỗ nào chưa ổn, cần sửa thế nào? (Ctrl+Enter: lưu và sang cái tiếp)"></textarea>
+<div class="rb"><button type="button" class="nbtn primary" data-rvs>Lưu và tiếp ›</button><button type="button" class="nbtn" data-rvk>Bỏ qua, tiếp ›</button><span class="msg">${esc(RVMSG)}</span></div>`:'<p class="old">Ảnh này không gắn với mục nào để góp ý; vẫn xem và chuyển được.</p>'}
+${olds.length?`<ul class="old">${olds.map(n=>`<li>${esc(n.text)} <span class="shared">· ${esc(n.author)}</span></li>`).join('')}</ul>`:''}</div>`;
+  if(draft)box.querySelector('textarea').value=draft;
+  if(!keepDraft)box.querySelector('textarea')?.focus({preventScroll:true});
+}
+const rvGo=d=>{const j=RVI+d;if(j<0||j>=RV.length)return;RVI=j;RVMSG='';rvDraw()};
+async function rvSave(next){
+  const r=RV[RVI],t=rvBox().querySelector('textarea'),text=(t?.value||'').trim();
+  if(r.info&&text){
+    try{
+      const body={...r.info,text:r.scene?`[Cảnh ${r.scene}] ${text}`:text};
+      NOTES.unshift(await sendNote('POST',body));paintNotes();RVMSG='Đã lưu.';
+    }catch(e){RVMSG=e===403?'Chỉ tài khoản quản trị góp ý được.':'Chưa lưu được, thử lại.';rvDraw(true);return}
+  }
+  if(next&&RVI<RV.length-1){RVI++;rvDraw()}else rvDraw();
+}
+document.addEventListener('click',e=>{
+  const box=rvBox();
+  if(box.open&&e.target.closest('#rv')){
+    if(e.target.closest('[data-rvx]'))box.close();
+    else if(e.target.closest('[data-rvp]'))rvGo(-1);
+    else if(e.target.closest('[data-rvn]')||e.target.closest('[data-rvk]'))rvGo(1);
+    else if(e.target.closest('[data-rvs]'))rvSave(true);
+    e.stopPropagation();return;
+  }
+  if(e.target.closest('#rvStart')){e.preventDefault();rvOpen(null,null);return}
+  const m=e.target.closest('img');
+  if(m&&!m.closest('#rv,header,#pop')&&(m.closest('a[target=_blank]')||m.closest('.p4,.pg,.cardsg'))){e.preventDefault();e.stopPropagation();rvOpen(m,m)}
+},true);
+document.addEventListener('dblclick',e=>{const v=e.target.closest('video');if(v&&!v.closest('#rv')){e.preventDefault();rvOpen(v,v)}});
+document.addEventListener('keydown',e=>{
+  const box=rvBox();if(!box.open)return;
+  const typing=e.target.matches?.('textarea');
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();rvSave(true);return}
+  if(typing)return;
+  if(e.key==='ArrowRight'||e.key==='n'){e.preventDefault();rvGo(1)}else if(e.key==='ArrowLeft'||e.key==='p'){e.preventDefault();rvGo(-1)}
+});
+
 
 // Bước nào đang có máy làm (thầy 10/12/2026: «không biết bước nào đang làm, kịch bản có đang viết không, hình nhân vật có đang làm không»).
 // Server dựng phim báo lên web mỗi 10 phút; trang hỏi lại mỗi phút.
