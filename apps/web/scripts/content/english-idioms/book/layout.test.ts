@@ -46,10 +46,10 @@ describe("dàn trang sách", () => {
   });
 
   it("lời hướng dẫn quét mã chỉ dành cho bản in; bản online bảo bấm nút", () => {
-    expect(html).toMatch(/<span class="for-print">Point your phone camera[^<]*<\/span><span class="for-screen">Tap a square button/);
+    expect(html).toMatch(/<span class="for-print">Point your phone camera[^<]*<\/span><span class="for-screen">Tap an Open, Play or Quiz button/);
     const reading = readingPages(book, qr).join("");
     expect(reading).not.toMatch(/Point your phone camera|Scan the code|qr-play/);
-    expect(reading).toContain("Tap a square button");
+    expect(reading).toContain("Tap an Open, Play or Quiz button");
   });
 
   const LINKS = book.lesson.idioms.map((i) => i.origin?.sources[0]!.url ?? `https://en.wiktionary.org/wiki/${i.name.replace(/ /g, "_").replace(/'/g, "%27")}`);
