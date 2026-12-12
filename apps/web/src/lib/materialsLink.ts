@@ -10,5 +10,5 @@ export function materialsHref(course: { id: string; slug: string }, profiles: Ma
       return false; // mẫu khai trong database viết sai thì bỏ qua giáo trình đó
     }
   });
-  return profile ? `/admin/tien-do-hoc-lieu?khoa=${profile.key}&xem=bai` : null;
+  return profile ? `/admin/tien-do-hoc-lieu?khoa=${profile.key}&xem=muc` : null;
 }

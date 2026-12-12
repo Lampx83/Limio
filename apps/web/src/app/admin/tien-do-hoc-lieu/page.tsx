@@ -5,7 +5,8 @@ import { getActiveCourse, getTicked } from "@/lib/activeCourse";
 import { buildBooks, statsFor } from "@/lib/contentProgress";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
 import { ActiveCourse } from "./ActiveCourse";
-import { courseOfProject, loadFlows, loadLessonRows, loadProfiles, loadWords, summarizeCourses, type CourseSummary } from "./loadMaterials";
+import { courseOfProject, loadFlows, loadLessonParts, loadLessonRows, loadProfiles, loadWords, summarizeCourses, type CourseSummary } from "./loadMaterials";
+import { ItemExplorer } from "./Items";
 import { BooksTable, CoursePicker, ItemBrowser, LessonMatrix, OverallBox, ViewTabs, type View } from "./Materials";
 import { Detail, Dot, loadProjects, Overview, WorkerBoard, withIdiomContent } from "./Pipeline";
 import { PlanTable } from "./PlanTable";
@@ -19,7 +20,7 @@ export const metadata = { title: "Học liệu" };
  * đang chạy đến đâu → từng bài đã có gì. Giáo trình khai bằng dữ liệu (`@/lib/courseProfiles`), trang không viết riêng cho giáo trình nào.
  * Xem docs/van-hanh/tien-do-hoc-lieu.md.
  */
-export default async function AdminCourseMaterialsPage({ searchParams }: { searchParams: { khoa?: string; xem?: string; b?: string; book?: string } }) {
+export default async function AdminCourseMaterialsPage({ searchParams }: { searchParams: { khoa?: string; xem?: string; b?: string; l?: string; book?: string } }) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?next=/admin/tien-do-hoc-lieu");
@@ -32,7 +33,8 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   // đường dẫn cũ chỉ có ?book=english-idioms-1
   const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), active];
   const course = wanted.map((k) => courses.find((c) => c.key === k)).find(Boolean) ?? courses[0]!;
-  const view: View = searchParams.xem === "bai" ? "bai" : "tong";
+  // giáo trình có trang riêng (tệp tĩnh) thì «mỗi mục» và «mỗi bài» là cùng một trang
+  const view: View = searchParams.xem === "muc" ? (course.profile.browser ? "bai" : "muc") : searchParams.xem === "bai" ? "bai" : "tong";
 
   if (searchParams.xem === "chon") {
     const ticked = new Map(await Promise.all(courses.map(async (c) => [c.key, await getTicked(c.key)] as const)));
@@ -68,6 +70,8 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
           <BooksTable course={course} />
           <Machines projects={projects.filter((p) => courseOfProject(p) === course.key)} selected={searchParams.book} />
         </>
+      ) : view === "muc" ? (
+        <Items course={course} selected={Number(searchParams.b)} lessonId={searchParams.l} />
       ) : course.profile.browser ? (
         <ItemBrowser course={course} book={Number(searchParams.b) || undefined} />
       ) : (
@@ -75,6 +79,15 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
       )}
     </main>
   );
+}
+
+async function Items({ course, selected, lessonId }: { course: CourseSummary; selected: number; lessonId?: string }) {
+  const book = course.books.find((b) => b.n === selected) ?? course.books[0];
+  if (!book) return <div className="banner-info">Giáo trình này chưa có bài nào trên web này.</div>;
+  const words = await loadWords(book.lessons.map((l) => l.lessonId));
+  const lesson = book.lessons.find((l) => l.lessonId === lessonId) ?? book.lessons.find((l) => (words.get(l.lessonId) ?? []).length > 0) ?? book.lessons[0];
+  const parts = lesson ? await loadLessonParts(lesson.lessonId) : [];
+  return <ItemExplorer course={course} book={book} words={words} lessonId={lesson?.lessonId} parts={parts} />;
 }
 
 async function Lessons({ course, selected }: { course: CourseSummary; selected: number }) {

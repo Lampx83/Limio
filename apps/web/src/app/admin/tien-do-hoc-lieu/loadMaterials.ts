@@ -4,6 +4,7 @@ import { resolveKey } from "@/lib/storage-serve";
 import { familyOf, type Project } from "@/lib/contentProgress";
 import { buildCourseBooks, buildSteps, liveStates, overall, stepViews, STALE_MS, type FlowItem, type LessonRow } from "@/lib/courseMaterials";
 import { mergeProfiles, type Profile } from "@/lib/courseProfiles";
+import type { ItemWord } from "@/lib/itemCoverage";
 
 /** Giáo trình có sẵn trong mã, cộng các giáo trình khai thêm trong database. */
 export async function loadProfiles(): Promise<Profile[]> {
@@ -94,7 +95,7 @@ export function summarizeCourses(profiles: Profile[], rows: LessonRow[], flows: 
 
 export type CourseSummary = ReturnType<typeof summarizeCourses>[number];
 
-export type Word = { term?: string; reading?: string; meaning?: string; example?: string; audioUrl?: string };
+export type Word = ItemWord;
 
 /** Từ/thành ngữ của từng bài trong một Book, để xem mỗi mục đã có nghĩa, ví dụ, tiếng đọc chưa. */
 export async function loadWords(lessonIds: string[]): Promise<Map<string, Word[]>> {
@@ -108,5 +109,17 @@ export async function loadWords(lessonIds: string[]): Promise<Map<string, Word[]
     const words = ((it.payload ?? {}) as { items?: Word[] }).items ?? [];
     out.set(it.lessonId, [...(out.get(it.lessonId) ?? []), ...words.filter((w) => w.term)]);
   }
+  return out;
+}
+
+
+/** Một bài có những loại nội dung chung nào (bài đọc, hội thoại, video, bài tập) — dùng chung cho mọi từ của bài. */
+export async function loadLessonParts(lessonId: string): Promise<{ type: string; count: number }[]> {
+  const [items, quizzes] = await Promise.all([
+    prisma.contentItem.groupBy({ by: ["type"], where: { lessonId, isHidden: false }, _count: { _all: true } }),
+    prisma.quiz.count({ where: { lessonId, isHidden: false } }),
+  ]);
+  const out = items.map((i) => ({ type: String(i.type), count: i._count._all }));
+  if (quizzes) out.push({ type: "quiz", count: quizzes });
   return out;
 }
