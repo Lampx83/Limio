@@ -4,7 +4,7 @@
 
 Địa chỉ `/admin/tien-do-hoc-lieu` (trang `/admin/thanh-phan-hoc-lieu` cũ chuyển về đây). Chọn giáo trình bằng `?khoa=<mã>`, `&xem=bai` để xem từng bài.
 
-Trang có: tổng phần trăm (chữ và bài học 15, tranh 15, phim và video 50, sách và sản phẩm kèm 20), **sơ đồ quy trình sinh học liệu** (bước nào cần bước nào, đã xong / đang làm / đang chờ / lỗi / chưa có, đang làm đúng món nào), bảng từng Book đã có gì trên web, và từng bài.
+Trang có (từ 12/12/2026 gom vào một tab «Mỗi mục có gì», giáo trình có trang riêng cho từng mục như English Idioms chỉ còn tab này; giáo trình khác còn thêm tab «Mỗi bài có gì»; đường dẫn cũ xem=tong/muc/bai vẫn mở được): tổng phần trăm (chữ và bài học 15, tranh 15, phim và video 50, sách và sản phẩm kèm 20), **sơ đồ quy trình sinh học liệu** (bước nào cần bước nào, đã xong / đang làm / đang chờ / lỗi / chưa có, đang làm đúng món nào), bảng từng Book đã có gì trên web, và từng bài.
 
 ### Giáo trình khai bằng dữ liệu
 
