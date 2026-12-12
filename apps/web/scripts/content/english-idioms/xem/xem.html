@@ -96,7 +96,7 @@ table.t{border-collapse:collapse;font-size:.8rem;width:100%}table.t td{border:1p
 .flow code{background:#eef1f6;border-radius:.25rem;padding:0 .25rem;font-size:.82rem}.flow .unk{color:#b45309}.nbtn{font:inherit;font-size:.82rem;line-height:1.4;background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.05rem .45rem;cursor:pointer;color:inherit}
 .nbtn:hover{border-color:#2b4fd0}.nbtn.has{background:#fff3c4;border-color:#e0a800}.nbtn.primary{background:#2b4fd0;border-color:#2b4fd0;color:#fff;padding:.3rem .9rem}
 figcaption .nbtn,.pk>.nbtn{margin-right:.3rem}
-#notes{width:min(34rem,94vw);max-height:84vh;border:1px solid var(--line);border-radius:.6rem;padding:1rem}#notes::backdrop{background:rgba(20,25,40,.45)}
+#notes{width:min(52rem,94vw);max-height:90vh;border:1px solid var(--line);border-radius:.6rem;padding:1rem}#notes::backdrop{background:rgba(20,25,40,.45)}
 #notes .nh{display:flex;justify-content:space-between;gap:1rem;align-items:start}#notes textarea{width:100%;box-sizing:border-box;font:inherit;margin-top:.6rem}
 #notes ul{list-style:none;padding:0;margin:.4rem 0 0}#notes li{border-top:1px solid var(--line);padding:.5rem 0}#notes li.done .pre{opacity:.55;text-decoration:line-through}#notes .pre{white-space:pre-wrap}
 .flow ul.in{margin:0;padding-left:1.1rem}.flow .need{font-size:.84rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:.5rem;padding:.5rem .7rem}
@@ -132,7 +132,8 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 .mtbl{margin:.4rem 0 .8rem;overflow-x:auto}.mtbl table.big thead th{position:static}.mtbl table td,.mtbl table th{padding:.28rem .6rem;text-align:left;vertical-align:top}.mtbl .when{white-space:nowrap}
 .flow [data-peek]{cursor:pointer}.flow [data-peek]:hover{box-shadow:0 0 0 3px #93c5fd}
 .step .see{margin-left:auto;font-size:.72rem;font-weight:600;color:#1d4ed8;border:1px solid #93c5fd;border-radius:1rem;padding:.05rem .55rem;white-space:nowrap;align-self:center}
-#peek{position:fixed;z-index:60;bottom:.5rem;width:min(48rem,48vw);background:#fff;border:1px solid #64748b;border-radius:.6rem;box-shadow:0 12px 40px rgba(15,23,42,.3);display:flex;flex-direction:column;font-size:.84rem;line-height:1.4}
+#peekbg{position:fixed;inset:0;z-index:59;background:rgba(20,25,40,.45)}#peekbg[hidden]{display:none}
+#peek{position:fixed;z-index:60;top:50%;left:50%;transform:translate(-50%,-50%);width:min(80rem,94vw);height:min(90vh,60rem);background:#fff;border:1px solid #64748b;border-radius:.6rem;box-shadow:0 12px 40px rgba(15,23,42,.3);display:flex;flex-direction:column;font-size:.9rem;line-height:1.45}
 #peek[hidden]{display:none}
 #peek .ph0{display:flex;gap:.6rem;align-items:center;padding:.5rem .8rem;border-bottom:1px solid var(--line)}#peek .ph0 b{font-size:.95rem}#peek .ph0 span{flex:1;color:var(--mute)}
 #peek .ph0 button{border:0;background:#f1f5f9;border-radius:.3rem;cursor:pointer;font-size:1rem;padding:.1rem .55rem}
@@ -149,7 +150,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 #peek .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.7rem;margin-top:.5rem;align-items:start}
 #peek .pg figure{margin:0}#peek .pg img,#peek .pg video{width:100%;border-radius:.35rem;display:block}#peek .pg figcaption{font-size:.76rem;margin-top:.2rem}#peek .pg audio{width:100%;height:2rem}
 #peek video.one{width:min(100%,24rem);display:block;margin-top:.25rem;border-radius:.3rem;background:#000}
-@media(max-width:700px){#peek{left:.25rem!important;right:.25rem!important;width:auto;top:25%!important}}
+@media(max-width:700px){#peek{width:96vw;height:92vh}}
 /* Bước nào đang có máy làm */
 .livebox{background:#fff;border:2px solid #16a34a;border-radius:.6rem;padding:.55rem .85rem;margin:.5rem 0;font-size:.9rem}
 .livebox.old,.livebox.err{border-color:#d97706}.livebox ul{margin:.25rem 0 0;padding-left:1.2rem}.livebox .sub{color:var(--mute);font-size:.8rem;margin-top:.25rem}
@@ -262,6 +263,7 @@ document.addEventListener('click',async e=>{
   const box=$('#notes');
   const b=e.target.closest('[data-note]'),all=e.target.closest('[data-allnotes]');
   if(b||all){e.preventDefault();NOTEAT=b?{item:b.dataset.note,label:b.dataset.label,src:b.dataset.src}:null;box.innerHTML='';drawNotes();box.showModal();box.querySelector('textarea')?.focus();return}
+  if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){box.close();return}}  // bấm ra ngoài thì đóng
   if(!e.target.closest('#notes'))return;
   if(e.target.closest('[data-close]')){box.close();return}
   const go=e.target.closest('[data-goto]');
@@ -398,6 +400,7 @@ function render(){renderNow();saveState();if($('#view').value==='flow'){paintLiv
 const MODEL_RX=/(Qwen-Image(?:-Edit)?(?:-\d{4})?|Qwen(?: 3\.5 35B)?|LTX(?:-2\.5 22B)?|Whisper|ACE-Step|CosyVoice2|Kokoro)/g;
 const markModels=h=>h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(MODEL_RX,'<span class="mdl">$1</span>')+'<');
 // Bấm vào một bước của quy trình thì mở bảng bên cạnh, xem đúng nội dung bước đó theo từng Book (thầy 10/12/2026: bấm mới hiện, rê chuột thì không).
+const peekbg=document.createElement('div');peekbg.id='peekbg';peekbg.hidden=true;document.body.appendChild(peekbg);
 const peek=document.createElement('aside');peek.id='peek';peek.hidden=true;document.body.appendChild(peek);
 let PK=null,PB=0,PSEQ=0;
 const cp=(I,k)=>I.comps.find(c=>c.k===k)||{};
@@ -442,12 +445,9 @@ async function drawPeek(){
 function openPeek(el){
   if(!PEEK[el.dataset.peek])return;
   PK=el.dataset.peek;PB=PB||BOOK.book;
-  const r=el.getBoundingClientRect(),right=(r.left+r.right)/2<=innerWidth/2+2;
-  peek.style.left=right?'auto':'.5rem';peek.style.right=right?'.5rem':'auto';
-  peek.style.top=(document.querySelector('header').getBoundingClientRect().height+6)+'px';
-  peek.hidden=false;drawPeek();
+  peekbg.hidden=false;peek.hidden=false;drawPeek();
 }
-function closePeek(){PK=null;PSEQ++;peek.hidden=true;peek.innerHTML=''}
+function closePeek(){PK=null;PSEQ++;peek.hidden=true;peekbg.hidden=true;peek.innerHTML=''}
 // card nào đang mở thì nhớ lại, F5 không bị đóng
 const OPEN=new Set((()=>{try{return JSON.parse(localStorage.getItem('xem-open')||'[]')}catch(e){return []}})());
 function toggleStep(el){
