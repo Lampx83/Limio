@@ -6,15 +6,15 @@ import type { CourseSummary, Word } from "./loadMaterials";
 
 export type View = "tong" | "bai" | "muc";
 
-function Bar({ pct }: { pct: number }) {
+function Bar({ pct, thin = false }: { pct: number; thin?: boolean }) {
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-[rgb(var(--surface-muted))]">
+    <div className={`${thin ? "h-1" : "h-2"} w-full overflow-hidden rounded-full bg-[rgb(var(--surface-muted))]`}>
       <div className="h-full bg-emerald-500" style={{ width: `${pct}%` }} />
     </div>
   );
 }
 
-const tab = (on: boolean) => `rounded-lg border px-3 py-2 ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`;
+const tab = (on: boolean) => `rounded-lg border px-3 py-1.5 ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`;
 
 export function CoursePicker({ courses, selected, view, active }: { courses: CourseSummary[]; selected: string; view: View; active: string[] }) {
   return (
@@ -24,16 +24,16 @@ export function CoursePicker({ courses, selected, view, active }: { courses: Cou
         const working = active.includes(c.key);
         return (
           <div key={c.key} className={`flex flex-col rounded-lg border ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`}>
-            <a href={`?khoa=${c.key}${view === "tong" ? "" : `&xem=${view}`}`} aria-current={on ? "page" : undefined} className="block flex-1 px-3 pb-1 pt-2">
+            <a href={`?khoa=${c.key}${view === "tong" ? "" : `&xem=${view}`}`} aria-current={on ? "page" : undefined} className="block flex-1 px-3 pb-1 pt-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold">{c.title}</span>
-                <span className="text-h2 tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</span>
+                <span className="text-base font-semibold tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</span>
               </div>
               <div className="mt-1">
-                <Bar pct={c.overall.pct ?? 0} />
+                <Bar pct={c.overall.pct ?? 0} thin />
               </div>
             </a>
-            <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 pb-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 pb-1.5">
               <span className="text-caption whitespace-nowrap">
                 {c.books.length}
                 {c.profile.plannedBooks ? `/${c.profile.plannedBooks}` : ""} Book

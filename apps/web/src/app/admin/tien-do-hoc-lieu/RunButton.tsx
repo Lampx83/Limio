@@ -11,7 +11,7 @@ export function RunButton({ course, title, running = false, action }: { course: 
       {!action && <input type="hidden" name="on" value={running ? "0" : "1"} />}
       <button
         type="submit"
-        className={`btn ${running ? "btn-secondary" : "btn-primary"} btn-sm whitespace-nowrap`}
+        className={`btn ${running ? "btn-secondary" : "btn-primary"} btn-sm !px-2 !py-0.5 whitespace-nowrap`}
         title={running ? `Cho ${title} tạm nghỉ: việc đang dở được làm nốt, không nhận việc mới` : `Cho máy làm ${title}, cùng lúc với các giáo trình đang chạy`}
       >
         {running ? "Tạm nghỉ" : "Chạy"}
