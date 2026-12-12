@@ -33,8 +33,9 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   // đường dẫn cũ chỉ có ?book=english-idioms-1
   const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), ...active];
   const course = wanted.map((k) => courses.find((c) => c.key === k)).find(Boolean) ?? courses[0]!;
-  // giáo trình có trang riêng (tệp tĩnh) thì «mỗi mục» và «mỗi bài» là cùng một trang
-  const view: View = searchParams.xem === "muc" ? (course.profile.browser ? "bai" : "muc") : searchParams.xem === "bai" ? "bai" : "tong";
+  // Tổng tiến độ nằm ngay đầu «Mỗi mục có gì» (thầy Lâm 12/12/2026); đường dẫn cũ xem=tong/muc đều về trang này.
+  // Giáo trình có trang riêng (tệp tĩnh) chỉ có một tab, nên xem=bai cũng về đó.
+  const view: View = searchParams.xem === "bai" && !course.profile.browser ? "bai" : "muc";
 
   if (searchParams.xem === "chon") {
     const ticked = new Map(await Promise.all(courses.map(async (c) => [c.key, await getTicked(c.key)] as const)));
@@ -68,26 +69,23 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
         course={course}
         view={view}
         trailing={
-          view === "bai" && course.profile.browser ? (
+          view === "muc" && course.profile.browser ? (
             <a href={browserSrc(course, Number(searchParams.b) || undefined)} target="_blank" rel="noopener" className="link text-sm">
               Mở toàn màn hình
             </a>
           ) : undefined
         }
       />
-      {view === "tong" ? (
+      {view === "bai" ? (
+        <Lessons course={course} selected={Number(searchParams.b)} />
+      ) : (
         <>
           <OverallBox title={course.title} overall={course.overall} />
           <ProcessFlow course={course} paused={!active.includes(course.key)} />
+          {course.profile.browser ? <ItemBrowser course={course} book={Number(searchParams.b) || undefined} /> : <Items course={course} selected={Number(searchParams.b)} lessonId={searchParams.l} />}
           <BooksTable course={course} />
           <Machines projects={projects.filter((p) => courseOfProject(p) === course.key)} selected={searchParams.book} />
         </>
-      ) : view === "muc" ? (
-        <Items course={course} selected={Number(searchParams.b)} lessonId={searchParams.l} />
-      ) : course.profile.browser ? (
-        <ItemBrowser course={course} book={Number(searchParams.b) || undefined} />
-      ) : (
-        <Lessons course={course} selected={Number(searchParams.b)} />
       )}
     </main>
   );

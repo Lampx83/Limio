@@ -4,7 +4,8 @@ import { Dot } from "./Pipeline";
 import { RunButton } from "./RunButton";
 import type { CourseSummary, Word } from "./loadMaterials";
 
-export type View = "tong" | "bai" | "muc";
+/** «muc» = Mỗi mục có gì, kèm tổng tiến độ ở đầu trang; «bai» = Mỗi bài có gì (chỉ giáo trình không có trang riêng cho từng mục). */
+export type View = "bai" | "muc";
 
 function Bar({ pct }: { pct: number }) {
   return (
@@ -24,7 +25,7 @@ export function CoursePicker({ courses, selected, view, active }: { courses: Cou
         const working = active.includes(c.key);
         return (
           <div key={c.key} className={`flex flex-col rounded-lg border ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`}>
-            <a href={`?khoa=${c.key}${view === "tong" ? "" : `&xem=${view}`}`} aria-current={on ? "page" : undefined} className="block flex-1 px-3 pb-1 pt-2">
+            <a href={`?khoa=${c.key}${view === "muc" ? "" : `&xem=${view}`}`} aria-current={on ? "page" : undefined} className="block flex-1 px-3 pb-1 pt-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold">{c.title}</span>
                 <span className="text-h2 tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</span>
@@ -53,19 +54,15 @@ export function ViewTabs({ course: c, view, trailing }: { course: CourseSummary;
   const unit = c.profile.unit ?? "mục";
   // English Idioms có trang riêng cho từng thành ngữ (tệp tĩnh), thay cho bảng từng bài; giáo trình khác dùng trang chung đọc từ bài học.
   const items: [View, string][] = c.profile.browser
-    ? [
-        ["tong", "Tổng tiến độ"],
-        ["bai", `Mỗi ${unit} có gì`],
-      ]
+    ? [["muc", `Mỗi ${unit} có gì`]]
     : [
-        ["tong", "Tổng tiến độ"],
         ["muc", `Mỗi ${unit} có gì`],
         ["bai", "Mỗi bài có gì"],
       ];
   return (
     <div className="flex flex-wrap gap-2 text-sm">
       {items.map(([v, label]) => (
-        <a key={v} href={`?khoa=${course}${v === "tong" ? "" : `&xem=${v}`}`} aria-current={v === view ? "page" : undefined} className={`${tab(v === view)} font-medium`}>
+        <a key={v} href={`?khoa=${course}${v === "muc" ? "" : `&xem=${v}`}`} aria-current={v === view ? "page" : undefined} className={`${tab(v === view)} font-medium`}>
           {label}
         </a>
       ))}
