@@ -158,7 +158,7 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 .now-run{background:#16a34a;color:#fff}.now-run::before{content:"● ";animation:blink 1.2s infinite}
 .now-wait{background:#fef3c7;color:#92400e}.now-err{background:#fee2e2;color:#991b1b}
 .livebox .jobs>li{margin-top:.35rem}.livebox .mon{margin:.1rem 0 0;padding-left:1.1rem}.livebox .vi{color:var(--mute);font-size:.8rem}.livebox .head2{margin-top:.55rem}
-.dia .n .what{display:block;font-style:normal;font-size:.68rem;margin-top:.1rem}.now-auto{background:#dbeafe;color:#1e40af}.now-done{background:#dcfce7;color:#166534}.now-stop{background:#e2e8f0;color:#475569}
+.dia .n .what{display:block;font-style:normal;font-size:.68rem;margin-top:.1rem}.dia .n .why{display:block;font-style:normal;font-size:.68rem;margin-top:.1rem;color:var(--mute);max-width:15rem;white-space:normal;line-height:1.25}.now-auto{background:#dbeafe;color:#1e40af}.now-done{background:#dcfce7;color:#166534}.now-stop{background:#e2e8f0;color:#475569}
 @keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.now-run::before{animation:none}}
 .flow .step.is-run{border:2px solid #16a34a}.flow .dia .n.is-run{border:2px solid #16a34a;background:#dcfce7}
 .flow .prs{display:grid;gap:.35rem}.flow .pr{border-left:3px solid #c9d4ee;padding:.1rem 0 .1rem .6rem;font-size:.85em;line-height:1.45;overflow-wrap:anywhere}.flow .pr b{display:block;font-weight:600;white-space:normal}.flow .pr{white-space:pre-wrap}.flow .goc summary{cursor:pointer;color:#2a50d0;font-weight:600}.flow .goc .prs{margin-top:.4rem}
@@ -517,14 +517,14 @@ function guessNow(k,W,F){
     if(full)return ['done','Đã vẽ xong',''];
     if(k==='frames'&&(f.steps||{}).portraits)return ['wait','Chưa tới lượt','máy đang vẽ chân dung của các Book trước, rồi mới tới ảnh cảnh'];
     if(f.state==='busy'&&d.includes(k))return ['run','Đang vẽ',k==='portraits'&&f.book?`đang ở Book ${f.book}`:''];
-    if(f.state==='busy')return ['wait','Đang chờ',!d.includes(k==='portraits'?'frames':'portraits')?`máy đang làm chân dung cử động, xong mới vẽ tiếp ${what}`:k==='frames'?'máy đang vẽ chân dung trước, rồi mới tới ảnh cảnh':'máy đang vẽ ảnh cảnh'];
-    if(f.state==='idle')return ['wait','Đang chờ',`máy vẽ gửi mỗi lúc 4 ảnh sang hàng đợi Vidgen, ảnh trước chưa trả về nên hơn 20 phút chưa gửi thêm ${what}`];
+    if(f.state==='busy')return ['wait','Đang chờ',!d.includes(k==='portraits'?'frames':'portraits')?`máy đang vẽ ảnh cảnh trước; ${what} vẽ ở lượt sau`:k==='frames'?'máy đang vẽ chân dung trước, rồi mới tới ảnh cảnh':'máy đang vẽ ảnh cảnh'];
+    if(f.state==='idle')return ['wait','Đang chờ',`chờ Vidgen trả ảnh đã gửi; máy gửi mỗi lúc 4 ảnh, ảnh trước chưa về nên hơn 20 phút chưa gửi thêm ${what}`];
     return off('idiom-books-film');
   }
   if(k==='clips'){
     if(w('idiom-film').state==='busy')return ['run','Đang làm','clip Book 1'];
     if(w('idiom-film').state==='off')return off('idiom-film');
-    return ['wait','Đang chờ ảnh','clip Book 1 còn thiếu phải có ảnh cảnh trước, ảnh đang xếp hàng chung ở Vidgen nên có lúc chờ vài tiếng; Book 2–35 làm clip sau khi xong ảnh'];
+    return ['wait','Đang chờ ảnh','clip cần ảnh đầu cảnh trước; ảnh xếp chung hàng Vidgen nên có lúc chờ vài tiếng. Book 2–35 làm clip sau khi xong ảnh'];
   }
   if(k==='assemble'||k==='flipbook'){
     const b=w(k==='assemble'?'idiom-build':'idiom-book');
@@ -536,7 +536,7 @@ function guessNow(k,W,F){
   if(k==='live'){
     if(full)return ['done','Xong',''];
     const f=w('idiom-books-film');
-    return f.state==='off'?off('idiom-books-film'):['wait','Chờ máy báo',left!=null?`còn ${left} nhân vật của Book 2–35; máy chưa báo đang quay ai`:''];
+    return f.state==='off'?off('idiom-books-film'):['wait','Chờ máy báo',left!=null?`máy chưa báo đang quay ai; còn ${left} nhân vật của Book 2–35`:''];
   }
   if(k==='shorts'){
     const s=w('idiom-shorts');
@@ -565,10 +565,12 @@ function guessNow(k,W,F){
   const manual={ar:'phần AR để làm sau, chưa làm tự động',models3d:'mô hình 3D để làm sau, chưa làm tự động'};
   return ['stop','Không có máy chạy',[manual[k]||'bước này chưa có máy tự làm',left!=null?`còn ${left}`:''].filter(Boolean).join('; ')];
 }
+/** Câu đầu của lý do, đủ ngắn cho một ô trên sơ đồ; đầy đủ nằm ở chú thích khi rê chuột. */
+const lead=t=>{const x=String(t).split(/[;]| — /)[0].trim();return x.length>60?x.slice(0,59)+'…':x};
 function paintLive(){
   const box=document.getElementById('livebox');
   if(!box)return;
-  document.querySelectorAll('.flow .now,.flow .nowline,.flow .what').forEach(e=>e.remove());
+  document.querySelectorAll('.flow .now,.flow .nowline,.flow .what,.flow .why').forEach(e=>e.remove());
   document.querySelectorAll('.flow .is-run').forEach(e=>e.classList.remove('is-run'));
   if(!LIVE){box.className='livebox'+(LIVEERR?' err':'');box.innerHTML=/ 403$/.test(LIVEERR)?'Trạng thái máy chỉ tài khoản quản trị xem được.':LIVEERR?'Chưa lấy được trạng thái máy, trang tự thử lại sau 1 phút.':'Đang hỏi xem máy đang làm gì…';return}
   const F={};(INDEX.flow||[]).forEach(x=>F[x.k]=x);
@@ -577,7 +579,7 @@ function paintLive(){
     const s=S[el.dataset.peek];if(!s)return;
     const [cls,label,why,short]=s;
     if(cls==='run')el.classList.add('is-run');
-    if(!el.classList.contains('step'))return el.insertAdjacentHTML('beforeend',`<em class="now now-${cls}">${esc(label)}</em>${short?`<em class="what">${esc(short)}</em>`:''}`);
+    if(!el.classList.contains('step')){const reason=s[5]||why;return el.insertAdjacentHTML('beforeend',`<em class="now now-${cls}">${esc(label)}</em>${short?`<em class="what">${esc(short)}</em>`:''}${reason&&cls!=='run'&&cls!=='auto'?`<em class="why" title="${esc(reason)}">${esc(lead(reason))}</em>`:''}`)}
     // card gọn: nhãn trạng thái cùng dòng tiêu đề; lý do chỉ hiện sẵn khi đang chờ hoặc bị dừng
     el.querySelector('.see').insertAdjacentHTML('beforebegin',`<span class="now now-${cls}">${esc(label)}</span>`);
     if(why)el.querySelector('.detail').insertAdjacentHTML('beforebegin',`<div class="nowline n-${cls}" title="${esc(why)}">${esc(why)}</div>`);

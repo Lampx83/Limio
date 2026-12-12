@@ -94,9 +94,10 @@ def images(flying, rows, label_run="Đang vẽ"):
 PAUSED = "hàng video đang tạm dừng ở Vidgen để làm ảnh trước"
 
 
-def videos(running_keys, paused_kinds, worker_log, idiom_of, review, books_log="", held=""):
+def videos(running_keys, paused_kinds, worker_log, idiom_of, review, books_log="", held="", stuck=()):
     """Bước clip và chân dung cử động. running_keys: mã việc video đang chạy; paused_kinds: loại việc đang bị tạm dừng;
-    worker_log: đuôi nhật ký thợ Book 1; review: {mã ảnh: lỗi} những ảnh máy soát bỏ, chờ người xem; books_log: đuôi nhật ký thợ Book 2–35; held: lý do đang giữ clip chân dung."""
+    worker_log: đuôi nhật ký thợ Book 1; review: {mã ảnh: lỗi} những ảnh máy soát bỏ, chờ người xem; books_log: đuôi nhật ký thợ Book 2–35; held: lý do đang giữ clip chân dung;
+    stuck: [(mã khung Book 1, lỗi máy soát)] khung đã hết lượt vẽ lại, chờ người xem (đây là việc cần admin quyết)."""
     out = {}
     for key in running_keys:
         it = item(key, idiom_of)
@@ -115,6 +116,12 @@ def videos(running_keys, paused_kinds, worker_log, idiom_of, review, books_log="
             out["clips"] = step_info("wait", "Đang chờ ảnh", [clip["text"]], note, clip["short"])
         elif paused:
             out["clips"] = step_info("paused", "Tạm dừng", note=PAUSED)
+    if "clips" not in out and stuck:
+        frames = [(item(k, idiom_of), why) for k, why in stuck]
+        frames = [(it, why) for it, why in frames if it]
+        if frames:
+            text = [f"{it['text']}: máy soát loại, {why}" for it, why in frames]
+            out["clips"] = step_info("wait", "Chờ người xem ảnh", text, "ảnh đã vẽ lại hết lượt mà máy soát vẫn loại; thầy xem rồi duyệt hoặc cho vẽ lại, clip của cảnh này mới quay được", frames[0][0]["short"])
     if "live" not in out and held:
         out["live"] = step_info("paused", "Tạm dừng", note=held)
     if "live" not in out and "idiom-film-b" in paused_kinds:
@@ -124,6 +131,17 @@ def videos(running_keys, paused_kinds, worker_log, idiom_of, review, books_log="
         if done:
             out["live"] = step_info("wait", "Đang chờ lượt", [done[-1]["text"]], "clip vừa quay xong gần nhất; máy xen kẽ với việc vẽ chân dung", done[-1]["short"])
     return out
+
+
+def portraits(left, flying_step, doing, books_state):
+    """Bước chân dung của Book 2–35 khi không có ảnh chân dung nào đang bay. left: số Book còn thiếu chân dung (0 = xong, None = chưa đo);
+    flying_step: bước «portraits» đã có từ images() (nếu có thì giữ nguyên); doing: loại việc thợ vẽ làm gần nhất; books_state: on/busy/idle/off."""
+    if flying_step or not left:
+        return flying_step
+    if books_state == "off":
+        return step_info("paused", "Máy đang tắt", note="dịch vụ vẽ Book 2–35 (idiom-books-film) không chạy")
+    why = "đang vẽ ảnh cảnh, chân dung vẽ ở lượt sau" if "frames" in doing else "chờ Vidgen trả ảnh đã gửi, chưa gửi thêm chân dung"
+    return step_info("wait", "Đang chờ lượt", [], f"{why}; còn {left} Book chưa đủ chân dung", f"còn {left} Book")
 
 
 def clock(hm):
@@ -208,8 +226,9 @@ def song(log):
     if events:
         at, what, song_id, rest = events[-1].groups()
         text, short = song_name(song_id)
+        via = "hàng đợi Vidgen" in rest           # bản dựng mới ghi mã việc Vidgen ngay trên dòng «dựng lại bài hát»; bản cũ thì không
         if what == "dựng lại bài hát":
-            return step_info("run", "Đang dựng", [text], f"bắt đầu lúc {clock(at)}", short)
+            return step_info("run", "Đang dựng", [text], f"bắt đầu lúc {clock(at)}; việc xếp trong hàng đợi Vidgen (idiom-song)" if via else f"bắt đầu lúc {clock(at)}; chạy thẳng trên 232, chưa qua hàng đợi Vidgen", short)
         if what == "bài" and "chưa dựng được" in rest:
             return step_info("error", "Dựng bị lỗi", [text], "máy tự thử lại", short)
         if what == "xong bài hát":

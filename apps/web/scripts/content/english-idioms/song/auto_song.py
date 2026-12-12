@@ -15,6 +15,7 @@ import time
 
 sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; mỗi lúc một giáo trình
+from vidgen_job import in_queue  # mọi bản dựng đi qua hàng đợi Vidgen, không chạy lặng lẽ
 
 HOME = os.path.expanduser("~")
 SONG = os.path.join(HOME, "song")
@@ -152,6 +153,16 @@ def put_in_place(song, work):
     subprocess.run([sys.executable, os.path.join(SONG, "code", "studio_assets.py"), song["studio"]], check=True, timeout=3600)
 
 
+def vidgen_call():
+    """Hàm gọi API Vidgen (media/vidgen.py); tìm ở nơi các dịch vụ khác của English Idioms trên 232 để nó."""
+    for folder in (os.path.join(HOME, "idiom-film", "code", "media"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "media")):
+        if os.path.exists(os.path.join(folder, "vidgen.py")):
+            sys.path.insert(0, folder)
+            from vidgen import call
+            return call
+    raise RuntimeError("không thấy media/vidgen.py; không dựng bài hát khi chưa nói được với Vidgen")
+
+
 def once(go=lambda: True):
     verdicts = read(os.path.join(FILM, "soat.json"), {})
     state = read(STATE, {})
@@ -169,9 +180,11 @@ def once(go=lambda: True):
         if not go():
             return
         try:
-            listen(good, state)
-            print(time.strftime("%H:%M"), "dựng lại bài hát", song["id"], flush=True)
-            put_in_place(song, render(song))
+            def build(job_id):
+                listen(good, state)
+                print(time.strftime("%H:%M"), "dựng lại bài hát", song["id"], f"(hàng đợi Vidgen {job_id[:8]})", flush=True)
+                put_in_place(song, render(song))
+            in_queue(vidgen_call(), song["id"], build)
         except Exception as e:                              # một bài hỏng không chặn bài khác; lượt sau làm lại
             print(time.strftime("%H:%M"), "bài", song["id"], "chưa dựng được:", f"{type(e).__name__}: {e}"[:300], flush=True)
             continue

@@ -140,5 +140,50 @@ class GiuClip(unittest.TestCase):
         self.assertEqual((got["label"], got["note"]), ("Tạm dừng", "đợi vẽ tranh xong"))
 
 
+class KhungKet(unittest.TestCase):
+    """Khung đầu cảnh của Book 1 hết lượt vẽ lại mà máy soát vẫn loại: việc cần người quyết, phải nói ra."""
+    def test_khung_cho_nguoi_xem_thi_clip_ghi_cho_nguoi_xem(self):
+        got = m.videos([], set(), "soát bai604e-den thừa tay\n", IDIOMS, {}, stuck=[("bai604e-den", "thừa tay (một người có hơn hai bàn tay)")])["clips"]
+        self.assertEqual((got["state"], got["label"]), ("wait", "Chờ người xem ảnh"))
+        self.assertIn("ảnh cảnh 1", got["items"][0])
+        self.assertIn("thừa tay", got["items"][0])
+        self.assertIn("duyệt hoặc cho vẽ lại", got["note"])
+
+    def test_khong_co_khung_ket_thi_khong_them_gi(self):
+        self.assertNotIn("clips", m.videos([], set(), "", IDIOMS, {}, stuck=[]))
+
+
+class ChanDung(unittest.TestCase):
+    def test_con_thieu_thi_ghi_ly_do_va_con_bao_nhieu_book(self):
+        got = m.portraits(3, None, ["frames"], "busy")
+        self.assertEqual((got["state"], got["short"]), ("wait", "còn 3 Book"))
+        self.assertIn("vẽ ảnh cảnh", got["note"])
+
+    def test_cho_vidgen_tra_anh_khi_may_im(self):
+        self.assertIn("chờ Vidgen trả ảnh", m.portraits(1, None, [], "idle")["note"])
+
+    def test_dang_bay_thi_giu_nguyen(self):
+        flying = {"state": "run", "label": "Đang vẽ"}
+        self.assertIs(m.portraits(2, flying, [], "busy"), flying)
+
+    def test_xong_het_hoac_chua_do_thi_khong_them_buoc(self):
+        self.assertIsNone(m.portraits(0, None, [], "busy"))
+        self.assertIsNone(m.portraits(None, None, [], "busy"))
+
+    def test_may_tat_thi_noi_may_tat(self):
+        self.assertEqual(m.portraits(2, None, [], "off")["label"], "Máy đang tắt")
+
+
+class BaiHatDuongDi(unittest.TestCase):
+    def test_ban_cu_noi_that_la_chua_qua_vidgen(self):
+        got = m.song("07:56 dựng lại bài hát l2\n")
+        self.assertIn("chạy thẳng trên 232, chưa qua hàng đợi Vidgen", got["note"])
+
+    def test_ban_moi_ghi_ma_viec_vidgen(self):
+        got = m.song("07:56 dựng lại bài hát book1-l2 (hàng đợi Vidgen 1a2b3c4d)\n")
+        self.assertIn("xếp trong hàng đợi Vidgen", got["note"])
+        self.assertNotIn("chạy thẳng", got["note"])
+
+
 if __name__ == "__main__":
     unittest.main()
