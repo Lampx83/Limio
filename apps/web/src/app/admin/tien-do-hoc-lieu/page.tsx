@@ -4,10 +4,10 @@ import { auth } from "@/lib/auth";
 import { getActiveCourse, getTicked } from "@/lib/activeCourse";
 import { buildBooks, statsFor } from "@/lib/contentProgress";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
-import { ActiveCourse } from "./ActiveCourse";
+import { ActiveNote } from "./ActiveCourse";
 import { courseOfProject, loadFlows, loadLessonParts, loadLessonRows, loadProfiles, loadWords, summarizeCourses, type CourseSummary } from "./loadMaterials";
 import { ItemExplorer } from "./Items";
-import { BooksTable, CoursePicker, ItemBrowser, LessonMatrix, OverallBox, ViewTabs, type View } from "./Materials";
+import { BooksTable, CoursePicker, browserSrc, ItemBrowser, LessonMatrix, OverallBox, ViewTabs, type View } from "./Materials";
 import { Detail, Dot, loadProjects, Overview, WorkerBoard, withIdiomContent } from "./Pipeline";
 import { PlanTable } from "./PlanTable";
 import { ProcessFlow } from "./ProcessFlow";
@@ -41,13 +41,13 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
     return (
       <main className="space-y-6">
         <AdminSectionTabs section="content" />
-        <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-h1">Học liệu</h1>
           <a href="?" className="link text-sm">
             Xem tiến độ từng giáo trình
           </a>
         </div>
-        <ActiveCourse courses={courses} active={active} />
+        <ActiveNote courses={courses} active={active} />
         <PlanTable courses={courses} active={active} ticked={ticked} />
       </main>
     );
@@ -56,13 +56,25 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   return (
     <main className="space-y-6">
       <AdminSectionTabs section="content" />
-      <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-h1">Học liệu</h1>
-        <p className="text-caption">Chọn giáo trình để xem đang làm gì, làm đến đâu và từng bài đang có gì.</p>
+        <a href="?xem=chon" className="link text-sm font-semibold">
+          Chọn việc cho máy (bảng tích)
+        </a>
       </div>
-      <ActiveCourse courses={courses} active={active} />
       <CoursePicker courses={courses} selected={course.key} view={view} active={active} />
-      <ViewTabs course={course} view={view} />
+      <ActiveNote courses={courses} active={active} />
+      <ViewTabs
+        course={course}
+        view={view}
+        trailing={
+          view === "bai" && course.profile.browser ? (
+            <a href={browserSrc(course, Number(searchParams.b) || undefined)} target="_blank" rel="noopener" className="link text-sm">
+              Mở toàn màn hình
+            </a>
+          ) : undefined
+        }
+      />
       {view === "tong" ? (
         <>
           <OverallBox title={course.title} overall={course.overall} />
