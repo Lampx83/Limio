@@ -10,6 +10,12 @@ import json
 import os
 import shutil
 import subprocess
+try:
+    from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
+except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 import sys
 import tempfile
 import time
@@ -165,9 +171,10 @@ def render(cards):
         shutil.copy(os.path.join(ART, art_name(card["code"])), os.path.join(work, "art", card["code"] + ".webp"))
         shutil.copy(os.path.join(QR, f"ec{card['code']}.png"), os.path.join(work, "qr"))
     write(os.path.join(work, "the.json"), cards)
-    subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
-                    "-e", "FONT_DIR=" + FONTS, "-v", f"{work}:/w", "-v", f"{HERE}:/code:ro", "--entrypoint", "python3", IMAGE,
-                    "/code/render_cards.py", "/w/the.json", "/w/art", "/w/qr", "/w/ra"], check=True, timeout=900)
+    with cpu_slot("thẻ giấy"):
+        subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
+                        "-e", "FONT_DIR=" + FONTS, "-v", f"{work}:/w", "-v", f"{HERE}:/code:ro", "--entrypoint", "python3", IMAGE,
+                        "/code/render_cards.py", "/w/the.json", "/w/art", "/w/qr", "/w/ra"], check=True, timeout=900)
     return os.path.join(work, "ra")
 
 

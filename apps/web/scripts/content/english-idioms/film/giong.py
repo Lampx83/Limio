@@ -165,7 +165,7 @@ def ghep():
 def models():
     from faster_whisper import WhisperModel  # noqa: PLC0415
     from speechbrain.inference.speaker import EncoderClassifier  # noqa: PLC0415
-    whisper = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=12, download_root="/hf/whisper", local_files_only=True)
+    whisper = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=8, download_root="/hf/whisper", local_files_only=True)
     ecapa = EncoderClassifier.from_hparams(source="/hf/ecapa", savedir="/tmp/ecapa")
     return whisper, ecapa
 

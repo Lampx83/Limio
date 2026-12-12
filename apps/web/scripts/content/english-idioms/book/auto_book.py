@@ -29,6 +29,12 @@ import os
 import re
 import shutil
 import subprocess
+try:
+    from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
+except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 import sys
 import time
 
@@ -128,7 +134,8 @@ def read(path):
 
 def run(*cmd, timeout=3600, **kw):
     print("chạy:", " ".join(str(c) for c in cmd)[-160:], flush=True)
-    return subprocess.run(cmd, check=True, timeout=timeout, **kw)
+    with cpu_slot(str(cmd[0])) if heavy(cmd) else contextlib.nullcontext():
+        return subprocess.run(cmd, check=True, timeout=timeout, **kw)
 
 
 def duration(path):

@@ -5,7 +5,7 @@ import sys
 
 from faster_whisper import WhisperModel
 
-model = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=16, download_root="/hf/whisper", local_files_only=True)
+model = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=8, download_root="/hf/whisper", local_files_only=True)
 out = {}
 for path in sys.argv[1:]:
     segments, _ = model.transcribe(path, language="en", word_timestamps=True, beam_size=5, condition_on_previous_text=False)

@@ -61,7 +61,7 @@ def main():
     sys.path[:0] = [here, templates]
     from lessons import LESSON_FILMS
     from faster_whisper import WhisperModel
-    load = lambda: WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=12, download_root="/hf/whisper", local_files_only=True)
+    load = lambda: WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=8, download_root="/hf/whisper", local_files_only=True)
     if o.check:
         w = hear(load(), os.path.join(clips, o.check + ".mp4"), shot_line(o.check))
         print(json.dumps({"ok": w.ok, "heard": w.heard}, ensure_ascii=False))

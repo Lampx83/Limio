@@ -145,3 +145,10 @@ Người làm đọc các góp ý chưa xử lý trên server 224:
 ```bash
 ssh 224 "docker exec feedbackme-postgres-1 psql -U feedbackme -d feedbackme -At -c \"SELECT value FROM \\\"SiteSetting\\\" WHERE key LIKE 'content-note:english-idioms:%' AND value LIKE '%\\\"done\\\":false%'\""
 ```
+
+### Giới hạn việc nặng CPU khi nhiều giáo trình chạy song song (thầy Lâm duyệt 12/12/2026)
+
+- Việc GPU (tranh, ảnh cảnh, clip LTX, chân dung cử động) đi qua hàng đợi Vidgen. Việc CPU (ffmpeg, Whisper, dựng sách lật/PDF, thẻ giấy) chạy ngay khi giáo trình của nó đang chạy, không nhường GPU, nhưng phải giữ một trong **4 ngăn** dùng chung trên 232, mỗi tiến trình tối đa **8 luồng**.
+- Ngăn là tệp khoá `flock` ở `~/.cache/limio-cpu/ngan0..3.lock` (`apps/web/scripts/content/english-idioms/cpu_slot.py`, chép cạnh mã từng dịch vụ như `toi_luot.py`). Tiến trình chết thì ngăn tự nhả. Đổi số ngăn/luồng bằng `LIMIO_CPU_SLOTS`, `LIMIO_CPU_THREADS`. Không có `cpu_slot.py` cạnh mã thì dịch vụ vẫn chạy như cũ và in cảnh báo.
+- Đã gắn ở: ghép phim (`film/assemble.py`, `film/chen.py`, `-threads 8`), bài hát (`song/auto_song.py`), video dọc (`short/auto_shorts.py`), sách lật (`book/auto_book.py`), dựng video bài (`video/build.py`), thẻ giấy (`the/auto_cards.py`). Whisper `cpu_threads` đưa về 8.
+- 224 (8 lõi, chạy web production và DB) chỉ nhập bài lên web và cron; việc nhập từ các cron chạy lần lượt, mỗi lần một việc, qua khoá `flock -w` chung `/tmp/limio-nhap-224.lock`.

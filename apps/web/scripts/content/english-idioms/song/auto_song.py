@@ -15,6 +15,12 @@ import time
 
 sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; nhiều giáo trình cùng lúc
+try:
+    from cpu_slot import cpu_slot   # tối đa 4 việc nặng CPU cùng lúc trên 232
+except ImportError:                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot = lambda *a, **k: contextlib.nullcontext()
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 
 HOME = os.path.expanduser("~")
 SONG = os.path.join(HOME, "song")
@@ -94,9 +100,10 @@ def swap(pairs, keep):
 
 
 def docker(image, entry, *args, extra=()):
-    subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
-                    "-v", f"{SONG}:/song", "-v", f"{HOME}/idiom-film:/film:ro", *extra, "--entrypoint", entry, image, *args],
-                   check=True, timeout=3 * 3600)
+    with cpu_slot("bài hát (docker)"):
+        subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
+                        "-v", f"{SONG}:/song", "-v", f"{HOME}/idiom-film:/film:ro", *extra, "--entrypoint", entry, image, *args],
+                       check=True, timeout=3 * 3600)
 
 
 def listen(good, state):
@@ -149,7 +156,8 @@ def put_in_place(song, work):
         old = os.path.join(SONG, "out", "studio", f"{song['studio']}-studio.{ext}")
         if os.path.exists(old):
             os.replace(old, os.path.join(keep, os.path.basename(old)))
-    subprocess.run([sys.executable, os.path.join(SONG, "code", "studio_assets.py"), song["studio"]], check=True, timeout=3600)
+    with cpu_slot("bài hát (studio)"):
+        subprocess.run([sys.executable, os.path.join(SONG, "code", "studio_assets.py"), song["studio"]], check=True, timeout=3600)
 
 
 def once(go=lambda: True):

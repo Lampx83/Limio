@@ -20,6 +20,12 @@ import os
 import re
 import shutil
 import subprocess
+try:
+    from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
+except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 import sys
 import time
 import urllib.request
@@ -206,7 +212,8 @@ def save(path, data):
 
 
 def run(*command, timeout=3600):
-    return subprocess.run(command, check=True, timeout=timeout, capture_output=True, text=True).stdout
+    with cpu_slot(command[0]) if heavy(command) else contextlib.nullcontext():
+        return subprocess.run(command, check=True, timeout=timeout, capture_output=True, text=True).stdout
 
 
 def file_md5(path):
@@ -236,7 +243,7 @@ def waiting():
 
 def docker(work, script, *args, hear=False, timeout=3600):
     extra = ["-e", "HF_HUB_OFFLINE=1", "-v", f"{HOME}/vidgen-render/voiceclone/hf:/hf:ro"] if hear else []
-    return run("docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "--cpus", "24", *extra,
+    return run("docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "--cpus", str(THREADS), *extra,
                "-v", f"{work}:/w", "--entrypoint", "python3", "vidgen-lesson:2", f"/w/{script}", *args, timeout=timeout)
 
 
