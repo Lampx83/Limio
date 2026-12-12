@@ -33,7 +33,8 @@ import { IDIOMS_AUTHORS, IDIOMS_TEAM, authorInitials, type IdiomsAuthor } from "
 export const AUTHORS = IDIOMS_AUTHORS.map((a) => a.en.name);
 export const AUTHOR = `${AUTHORS.slice(0, -1).join(", ")} and ${AUTHORS.at(-1)}`;
 /** Những người góp sức cho cuốn sách, ghi ở trang bản quyền (thầy dặn 07/12/2026; sau này thêm 3–4 người nữa thì thêm vào đây). */
-export const THANKS = ["Nguyen Thi Huyen"];
+// Thầy Lâm 12/12/2026: lời cảm ơn ở trang bản quyền đổi từ Nguyen Thi Huyen sang «Tin & Zin» (đã mã hoá & vì chèn thẳng vào HTML)
+export const THANKS = ["Tin &amp; Zin"];
 const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
 function cover(volume: Volume): Page {
@@ -81,10 +82,9 @@ function imprintPage(volume: Volume): Page {
     cls: "imprint",
     folio: false,
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
-      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>Written by ${AUTHOR}.<br>December 2026.<br>Published by Limio, limio.vn.</p>
-      <p>More about each idiom, and where the stories come from, starts on page ${pageOf("sources")}.</p>
+      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>Written by <span class="authors">${AUTHOR}</span>.<br>January 2027.<br>Published by Limio, limio.vn.</p>
       ${THANKS.length ? `<p class="thanks"><em>With thanks</em> to ${listed(THANKS)}, who helped make this book.</p>` : ""}
-      <p class="made-with">Made with the help of AI tools. Pictures, films and voices: Vidgen, vidgen.vn, running the Qwen-Image, Qwen-Image-Edit and LTX-2.5 models. Drafting the text: Qwen and Claude.</p>
+      <p class="made-with">Made with the help of AI tools. Pictures, films, voices and songs: vidgen.vn, running Qwen-Image-2512 and Qwen-Image-Edit-2511 (pictures), LTX-2.5 (films and voices), Kokoro (read-aloud voice), ACE-Step 1.5 (songs) and Whisper large-v3 (captions and lyrics timing). Drafting the text: Qwen 3.5 and Claude.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
   };
 }
@@ -101,7 +101,7 @@ function authorsPages(volume: Volume): Page[] {
   const card = ({ en: a, photo }: IdiomsAuthor) => `<article class="author">
       ${photo ? `<div class="monogram portrait" aria-hidden="true"><img src="assets/author-${photo}.jpg" alt=""></div>` : `<div class="monogram" aria-hidden="true">${authorInitials(a.name)}</div>`}
       <div><h3>${esc(a.name)}</h3>${a.role ? `<p class="role">${esc(a.role)}</p>` : ""}
-        <p class="unit">${esc(a.unit)}</p></div>
+        <p class="unit">${esc(a.unit).replace("Educational Technology program", "Educational\u00a0Technology\u00a0program")}</p></div>
     </article>`;
   const en = IDIOMS_AUTHORS;
   return [
@@ -189,7 +189,7 @@ function guidePage(qr: Qr): Page {
     cls: "guide",
     head: "English Idioms",
     body: `<h2>This book talks to your phone</h2>${fleuron("sprig")}
-      <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching idiom or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap a square button and the matching idiom or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
+      <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching idiom or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap an Open, Play or Quiz button and the matching idiom or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
       <div class="seal">${qrBlock(qr, "ei", "The whole course", "Every lesson and quiz online.", "", "tall")}</div>
       <ol class="steps"><li><strong>Look at the picture</strong> and guess what it is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to hear the idiom and practice it.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>
       ${arIntro(qr, "Pictures that come alive")}`,

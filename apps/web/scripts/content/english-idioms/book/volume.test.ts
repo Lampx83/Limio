@@ -286,9 +286,9 @@ describe("dàn trang Book 1", () => {
     expect(html).not.toMatch(/The end of Lesson|lesson edition/i);
   });
 
-  // 05/12 thầy dặn không nói đến AI; 07/12 thầy cho đúng một dòng nhỏ ở trang bản quyền (p.made-with) nêu Vidgen và mô hình.
+  // 05/12 thầy dặn không nói đến AI; 07/12 thầy cho đúng một dòng nhỏ ở trang bản quyền (p.made-with) nêu vidgen.vn (không chữ «Vidgen» trần, thầy 12/12) và mô hình.
   it("chỉ dòng nhỏ ở trang bản quyền nói đến AI, ngoài ra không chỗ nào (thầy 05/12, 07/12)", () => {
-    expect(html.match(/<p class="made-with">[^<]*\bAI\b[^<]*Vidgen[^<]*<\/p>/g)).toHaveLength(1);
+    expect(html.match(/<p class="made-with">[^<]*\bAI\b[^<]*vidgen\.vn[^<]*<\/p>/g)).toHaveLength(1);
     const visible = (text: string) =>
       text.replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<p class="made-with">[\s\S]*?<\/p>/g, " ").replace(/<[^>]+>/g, " ");
     for (const piece of [html, reading.join(" "), JSON.stringify(volumeData(volume))]) expect(visible(piece).match(/.{0,40}\b(AI|A\.I\.|artificial intelligence|AI-generated)\b.{0,40}/g) ?? []).toEqual([]);

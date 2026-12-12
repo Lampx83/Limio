@@ -39,7 +39,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--accent)
 h2 { font-size: 24pt; text-align: center; }
 h2:not(:first-child) { margin-top: 1.5mm; }
 h3 { font-size: 15pt; text-align: center; }
-p, li { text-wrap: pretty; }
+p, li, dd, figcaption, figcaption span { text-wrap: pretty; } /* chữ mồ côi: lời chú thích, định nghĩa cũng phải cân dòng, không chỉ đoạn văn (thầy 12/12/2026) */
 ul, ol { padding-left: 4.5mm; }
 li + li { margin-top: 1.1mm; }
 li::marker { color: var(--gold); }
@@ -206,7 +206,7 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 .faces figcaption { display: flex; flex-direction: column; line-height: 1.25; height: 27mm; }
 .faces figcaption strong { font: 400 11.5pt var(--display); font-weight: 400; color: var(--teal); }
 .faces figcaption em { font-size: 7.4pt; color: var(--soft); }
-.faces figcaption span { font-size: 7.2pt; }
+.faces figcaption span { font-size: 7.2pt; text-wrap: balance; } /* thầy 12/12/2026: «work.», «café.», «job.», «streak.» rơi một mình xuống dòng cuối */
 
 .steps { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 2.6mm; }
 .steps li { counter-increment: step; position: relative; padding-left: 12mm; min-height: 8mm; margin: 0; }
@@ -233,7 +233,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .opener-facts span { min-width: 32mm; text-align: center; padding-top: 2mm; border-top: 0.35mm solid var(--foil); font: italic 400 10pt var(--text); }
 
 .match { display: flex; flex-direction: column; margin: 2mm 0; border-block: 0.45mm solid var(--gold); padding-block: 2mm; }
-.match-row { display: grid; grid-template-columns: 40mm 2.4mm 9mm 2.4mm 1fr; column-gap: 2.4mm; align-items: center; min-height: 14mm; margin: 0; }
+.match-row { display: grid; grid-template-columns: 48mm 2.4mm 9mm 2.4mm 1fr; column-gap: 2.4mm; align-items: center; min-height: 14mm; margin: 0 0 0 -8mm; } /* thầy 12/12/2026: «practice makes perfect» rơi chữ trong khi bên trái còn rộng: cột thành ngữ rộng thêm 8 mm, lấn sang lề trái, cột nghĩa giữ nguyên */
 .match-row strong { text-align: right; line-height: 1.25; font-weight: 400; font-style: italic; font-size: 11pt; color: var(--teal); }
 .match-row i { width: 2.4mm; height: 2.4mm; border-radius: 50%; border: 0.4mm solid var(--gold); }
 .match-row i:nth-of-type(2) { grid-column: 4; }
@@ -410,6 +410,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .ex-libris i { width: 58mm; border-bottom: 0.25mm solid var(--gold); height: 6mm; }
 .imprint .fleuron { margin-top: 5mm; }
 /* dòng nhỏ: sách làm có AI hỗ trợ (thầy dặn 07/12/2026: nhỏ, khéo, nêu Vidgen và mô hình) */
+/* thầy Lâm 12/12/2026: bốn tác giả nằm trên một dòng */
+.imprint .authors { white-space: nowrap; }
 .imprint .made-with { font-size: 7.4pt; line-height: 1.4; color: var(--soft); max-width: 110mm; margin-inline: auto; }
 .notes { margin-top: auto; display: flex; flex-direction: column; gap: 3.4mm; font-size: 8.8pt; line-height: 1.55; padding-inline: 14mm; }
 
@@ -513,7 +515,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 /* «Learning technology in this book» (thầy 08/12/2026): trang đối diện bốn tác giả, mỗi công nghệ một dòng. */
 .edtech-page .lede { text-align: center; font-style: italic; color: var(--soft); max-width: 112mm; margin: 0 auto 3mm; }
 .edtech { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 6mm; margin: 1mm 0 0; }
-.edtech > div { display: grid; grid-template-columns: 13mm 1fr; column-gap: 3.4mm; align-items: start; padding: 3mm 0 0; border-top: 0.3mm solid var(--rule); }
+.edtech > div { display: grid; grid-template-columns: 13mm 1fr; grid-template-rows: auto 1fr; column-gap: 3.4mm; align-items: start; padding: 3mm 0 0; border-top: 0.3mm solid var(--rule); }
+/* thầy 12/12/2026: ô thấp hơn ô bên cạnh bị kéo cao bằng ô đó, phần dư chia cho cả hàng tiêu đề nên tiêu đề cách đoạn văn xa hơn; hàng thứ hai (đoạn văn) hút phần dư */
 .edtech.odd > div:last-child { grid-column: 1 / -1; width: calc(50% - 3mm); justify-self: center; }
 .tech-icon { grid-row: span 2; width: 13mm; height: 13mm; margin: 0.6mm 0 0 0.6mm; padding: 2mm; border-radius: 50%; background: color-mix(in srgb, var(--teal) 6%, var(--paper));
   box-shadow: 0 0 0 0.3mm var(--gold), 0 0 0 0.9mm var(--paper), 0 0 0 1.1mm var(--gold); fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
@@ -527,7 +530,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .author h3 { font-size: 15pt; color: var(--teal); text-align: left; }
 .author p { margin-top: 1.2mm; line-height: 1.4; }
 .author .role { font-style: italic; color: var(--tomato); }
-.author .unit { font-weight: 700; font-size: 9.8pt; }
+.author .unit { font-weight: 700; font-size: 9.8pt; text-wrap: balance; } /* thầy 12/12/2026: «program» không rơi xuống dòng một mình; cụm Educational Technology program đi liền, các dòng cân nhau */
 .authors-page .headpiece.low { margin-top: auto; }
 
 /* «Speak with Rosie» (thầy 08/12/2026): trang mời vào phòng nói và sổ ghi các thành ngữ đã nói */

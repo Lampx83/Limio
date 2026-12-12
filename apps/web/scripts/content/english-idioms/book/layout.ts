@@ -279,9 +279,9 @@ function imprintPage(book: Book, sources: string): Page {
     cls: "imprint",
     folio: false,
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
-      <div class="notes"><p><em>English Idioms: Learn them with Rosie’s family.</em><br>${lessonName(book)} edition, December 2026.<br>Published by Limio, limio.vn.</p>
+      <div class="notes"><p><em>English Idioms: Learn them with Rosie’s family.</em><br>${lessonName(book)} edition, January 2027.<br>Published by Limio, limio.vn.</p>
       <p>Where to read more about each idiom, and where the stories come from: on page ${sources}.</p>
-      <p>Pictures, films and audio made with Vidgen, vidgen.vn.</p>
+      <p>Pictures, films and audio made with vidgen.vn.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
   };
 }
@@ -307,7 +307,7 @@ function guidePage(qr: Qr): Page {
     cls: "guide",
     head: "English Idioms",
     body: `<h2>This book talks to your phone</h2>${fleuron("sprig")}
-      <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching film or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap a square button and the matching film or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
+      <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching film or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap an Open, Play or Quiz button and the matching film or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
       <div class="seal">${qrBlock(qr, "ei", "The whole course", "Every lesson, film and quiz online.", "", "tall")}</div>
       <ol class="steps"><li><strong>Look at the page</strong> and guess what the picture is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to watch Rosie’s family act it out.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>`,
   };
@@ -364,8 +364,7 @@ export function usingPage({ intro }: Book): Page {
     head: "Before you begin",
     title: "Using idioms well",
     body: `${headpiece("art-road.webp", "low")}<h2>Using idioms well</h2><ul class="advice">${intro.using.items.map((s) => `<li>${s}</li>`).join("")}</ul>
-      <h2>The road ahead</h2>${table(intro.road)}<p>${intro.road.after}</p>
-      <div class="fine">${intro.using.sources.html.replace(/<strong>(.*?)<\/strong>\s*/, "<strong>$1.</strong> ")}</div>`,
+      <h2>The road ahead</h2>${table(intro.road)}<p>${intro.road.after}</p>`, // thầy Lâm 12/12/2026: «bỏ cái này đi» — bỏ đoạn «About the sources» (intro.using.sources vẫn được đọc từ bài, chỉ không in)
   };
 }
 

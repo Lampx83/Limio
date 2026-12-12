@@ -66,7 +66,7 @@ export const IDIOMS_AUTHORS: IdiomsAuthor[] = [
     en: {
       title: "Dr.",
       name: "Pham Thao",
-      unit: "Lecturer, Faculty of Information Technology, NEU; in charge of the EdTech Lab, School of Technology, NEU",
+      unit: "Lecturer, Faculty of Information Technology, NEU; Head of the EdTech Lab, College of Technology, NEU",
       degree: "PhD in Network Learning Technology, National Central University, Taiwan",
     },
     vi: {
