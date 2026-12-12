@@ -257,5 +257,55 @@ class MadeByTest(unittest.TestCase):
         self.assertEqual(worker.made_by(path + ".khong-co", "ref"), {"machine": "232", "model": "Qwen-Image-Edit-2511"})
 
 
+class ReviveFailedJobsTest(unittest.TestCase):
+    """13/12/2026: 29 clip Book 2–35 bị Vidgen đánh «failed» (worker mất tín hiệu) nằm hơn hai ngày: st còn giữ mã việc nên không ai xếp lại."""
+
+    def setUp(self):
+        self.calls, self.failed = [], [{"id": "j1", "error": "Worker mất tín hiệu, hết số lần thử."}, {"id": "j-cu", "error": "x"}]
+        self.old = (worker.call, worker.st, worker.save, dict(worker.revived))
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path))
+            return {"jobs": self.failed} if method == "GET" else {"ok": True}
+        worker.call, worker.st, worker.save = call, {"bai001a-c1": {"job": "j1"}}, lambda *a, **k: None
+        worker.revived["asked"] = 0.0
+
+    def tearDown(self):
+        worker.call, worker.st, worker.save = self.old[:3]
+        worker.revived.update(self.old[3])
+
+    def retried(self):
+        return [p for m, p in self.calls if m == "POST"]
+
+    def test_a_failed_job_of_an_unfinished_item_is_queued_again(self):
+        self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 1)
+        self.assertEqual(self.retried(), ["/jobs/j1/retry"])
+
+    def test_the_same_item_waits_half_an_hour_before_the_next_retry(self):
+        worker.revive(["bai001a-c1"], now=10000)
+        worker.revive(["bai001a-c1"], now=10000 + worker.REVIVE_EVERY + 1)
+        self.assertEqual(len(self.retried()), 1)
+        worker.revive(["bai001a-c1"], now=10000 + worker.REVIVE_AFTER + 1)
+        self.assertEqual(len(self.retried()), 2)
+
+    def test_the_failed_list_is_not_asked_on_every_round(self):
+        worker.revive(["bai001a-c1"], now=10000)
+        worker.revive(["bai001a-c1"], now=10030)
+        self.assertEqual(sum(1 for m, _ in self.calls if m == "GET"), 1)
+
+    def test_items_with_a_file_or_resting_after_three_tries_are_left_alone(self):
+        for entry in ({"job": "j1", "file": "/x.mp4"}, {"job": "j1", "err": "hỏng", "err_at": 10000}):
+            worker.st = {"bai001a-c1": entry}
+            worker.revived["asked"] = 0.0
+            self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 0, entry)
+        self.assertEqual(self.retried(), [])
+
+    def test_a_refused_retry_does_not_stop_the_worker(self):
+        def call(method, path, body=None, **kw):
+            if method == "POST": raise OSError("409")
+            return {"jobs": self.failed}
+        worker.call = call
+        self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
