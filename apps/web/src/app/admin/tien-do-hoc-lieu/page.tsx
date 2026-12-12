@@ -1,15 +1,16 @@
 import { redirect } from "next/navigation";
 import { isAdmin } from "@feedbackme/core-lms";
+import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
-import { getActiveCourses, getTicked } from "@/lib/activeCourse";
+import { getActiveCourses } from "@/lib/activeCourse";
 import { buildBooks, statsFor } from "@/lib/contentProgress";
+import { profileForCourse } from "@/lib/courseProfiles";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
 import { ActiveNote } from "./ActiveCourse";
-import { courseOfProject, loadFlows, loadLessonParts, loadLessonRows, loadProfiles, loadWords, summarizeCourses, type CourseSummary } from "./loadMaterials";
-import { ItemExplorer } from "./Items";
-import { BooksTable, CoursePicker, browserSrc, ItemBrowser, LessonMatrix, OverallBox, ViewTabs, type View } from "./Materials";
+import { courseOfProject, loadFlows, loadLessonRows, loadProfiles, summarizeCourses } from "./loadMaterials";
+import { ItemsView, LessonsView } from "./CourseViews";
+import { BooksTable, CoursePicker, OverallBox, ViewTabs, type View } from "./Materials";
 import { Detail, Dot, loadProjects, Overview, WorkerBoard, withIdiomContent } from "./Pipeline";
-import { PlanTable } from "./PlanTable";
 import { ProcessFlow } from "./ProcessFlow";
 
 export const dynamic = "force-dynamic";
@@ -25,8 +26,13 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?next=/admin/tien-do-hoc-lieu");
   if (!(await isAdmin(userId))) redirect("/");
+  // Bảng tích chung đã bỏ: cấu hình biên soạn nằm trong trang chi tiết từng khoá (thầy Lâm 12/12/2026).
+  if (searchParams.xem === "chon") redirect("/admin/courses");
 
-  const [projects, profiles, active] = await Promise.all([loadProjects(), loadProfiles(), getActiveCourses()]);
+  const [projects, declared, active] = await Promise.all([loadProjects(), loadProfiles(), getActiveCourses()]);
+  // khoá chưa khai giáo trình cũng xem được, cùng khuôn: tự nó là một giáo trình
+  const own = searchParams.khoa && !declared.some((p) => p.key === searchParams.khoa) ? await prisma.course.findUnique({ where: { slug: searchParams.khoa }, select: { slug: true, title: true } }) : null;
+  const profiles = own ? [...declared, profileForCourse(declared, own)] : declared;
   const [rows, flows] = await Promise.all([loadLessonRows(profiles), loadFlows(profiles)]);
   const courses = summarizeCourses(profiles, rows, flows, projects, Date.now());
 
@@ -34,77 +40,30 @@ export default async function AdminCourseMaterialsPage({ searchParams }: { searc
   const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), ...active];
   const course = wanted.map((k) => courses.find((c) => c.key === k)).find(Boolean) ?? courses[0]!;
   // Tổng tiến độ nằm ngay đầu «Mỗi mục có gì» (thầy Lâm 12/12/2026); đường dẫn cũ xem=tong/muc đều về trang này.
-  // Giáo trình có trang riêng (tệp tĩnh) chỉ có một tab, nên xem=bai cũng về đó.
-  const view: View = searchParams.xem === "bai" && !course.profile.browser ? "bai" : "muc";
-
-  if (searchParams.xem === "chon") {
-    const ticked = new Map(await Promise.all(courses.map(async (c) => [c.key, await getTicked(c.key)] as const)));
-    return (
-      <main className="space-y-6">
-        <AdminSectionTabs section="content" />
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h1 className="text-h1">Học liệu</h1>
-          <a href="?" className="link text-sm">
-            Xem tiến độ từng giáo trình
-          </a>
-        </div>
-        <ActiveNote courses={courses} active={active} />
-        <PlanTable courses={courses} active={active} ticked={ticked} />
-      </main>
-    );
-  }
+  const view: View = searchParams.xem === "bai" ? "bai" : "muc";
 
   return (
     <main className="space-y-6">
       <AdminSectionTabs section="content" />
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-h1">Học liệu</h1>
-        <a href="?xem=chon" className="link text-sm font-semibold">
-          Chọn việc cho máy (bảng tích)
-        </a>
       </div>
       <CoursePicker courses={courses} selected={course.key} view={view} active={active} />
       <ActiveNote courses={courses} active={active} />
-      <ViewTabs
-        course={course}
-        view={view}
-        trailing={
-          view === "muc" && course.profile.browser ? (
-            <a href={browserSrc(course, Number(searchParams.b) || undefined)} target="_blank" rel="noopener" className="link text-sm">
-              Mở toàn màn hình
-            </a>
-          ) : undefined
-        }
-      />
+      <ViewTabs course={course} view={view} />
       {view === "bai" ? (
-        <Lessons course={course} selected={Number(searchParams.b)} />
+        <LessonsView course={course} selected={Number(searchParams.b)} />
       ) : (
         <>
           <OverallBox title={course.title} overall={course.overall} />
           <ProcessFlow course={course} paused={!active.includes(course.key)} />
-          {course.profile.browser ? <ItemBrowser course={course} book={Number(searchParams.b) || undefined} /> : <Items course={course} selected={Number(searchParams.b)} lessonId={searchParams.l} />}
+          <ItemsView course={course} selected={Number(searchParams.b)} lessonId={searchParams.l} />
           <BooksTable course={course} />
           <Machines projects={projects.filter((p) => courseOfProject(p) === course.key)} selected={searchParams.book} />
         </>
       )}
     </main>
   );
-}
-
-async function Items({ course, selected, lessonId }: { course: CourseSummary; selected: number; lessonId?: string }) {
-  const book = course.books.find((b) => b.n === selected) ?? course.books[0];
-  if (!book) return <div className="banner-info">Giáo trình này chưa có bài nào trên web này.</div>;
-  const words = await loadWords(book.lessons.map((l) => l.lessonId));
-  const lesson = book.lessons.find((l) => l.lessonId === lessonId) ?? book.lessons.find((l) => (words.get(l.lessonId) ?? []).length > 0) ?? book.lessons[0];
-  const parts = lesson ? await loadLessonParts(lesson.lessonId) : [];
-  return <ItemExplorer course={course} book={book} words={words} lessonId={lesson?.lessonId} parts={parts} />;
-}
-
-async function Lessons({ course, selected }: { course: CourseSummary; selected: number }) {
-  const book = course.books.find((b) => b.n === selected) ?? course.books[0];
-  if (!book) return <div className="banner-info">Giáo trình này chưa có bài nào trên web này.</div>;
-  const words = await loadWords(book.lessons.map((l) => l.lessonId));
-  return <LessonMatrix course={course} book={book} words={words} />;
 }
 
 /** Bảng chi tiết mà các máy làm học liệu tự gửi. */

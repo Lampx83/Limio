@@ -2,7 +2,7 @@ import type { LessonRow, StepView } from "./courseMaterials";
 import type { Profile } from "./courseProfiles";
 
 /**
- * Các món một giáo trình có thể có, mỗi món là một hàng của bảng «Chọn việc cho máy» (thầy Lâm 11/12/2026:
+ * Các món một giáo trình có thể có, mỗi món là một dòng ở phần «Biên soạn» của trang chi tiết khoá (thầy Lâm 11/12/2026:
  * «có 1 trang hiện như này để tôi check vào là mỗi cuốn sẽ làm gì, nếu check thì mới làm»).
  * Không giả định giáo trình là ngoại ngữ: món nào không hợp thì giáo trình khai «không áp dụng».
  */

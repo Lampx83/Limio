@@ -1,5 +1,5 @@
 import type { CourseBook } from "@/lib/courseMaterials";
-import { coverage, hasField, ITEM_FIELDS, type ItemField } from "@/lib/itemCoverage";
+import { coverage, hasField, type ItemField } from "@/lib/itemCoverage";
 import type { CourseSummary, Word } from "./loadMaterials";
 
 const PART_LABEL: Record<string, string> = {
@@ -61,7 +61,7 @@ export function ItemExplorer({
   lessonId,
   parts,
 }: {
-  course: CourseSummary;
+  course: Pick<CourseSummary, "key" | "profile" | "books">;
   book: CourseBook;
   words: Map<string, Word[]>;
   lessonId?: string;
@@ -72,6 +72,8 @@ export function ItemExplorer({
   const all = lessons.flatMap((l) => words.get(l.lessonId) ?? []);
   const lesson = lessons.find((l) => l.lessonId === lessonId) ?? lessons.find((l) => (words.get(l.lessonId) ?? []).length > 0) ?? lessons[0];
   const list = (lesson && words.get(lesson.lessonId)) ?? [];
+  // chỉ xét những thứ Book này có dùng: phiên âm hay hình mà không mục nào có thì không tính là từng mục bị thiếu
+  const fields = coverage(all).filter((c) => c.used).map((c) => c.field);
   return (
     <section className="space-y-3">
       <nav aria-label="Chọn Book" className="flex flex-wrap gap-1.5 text-sm">
@@ -94,7 +96,7 @@ export function ItemExplorer({
         <nav aria-label="Chọn bài" className="max-h-[70vh] space-y-1 overflow-y-auto text-sm">
           {lessons.map((l) => {
             const w = words.get(l.lessonId) ?? [];
-            const missing = w.filter((x) => ITEM_FIELDS.some((f) => !hasField(x, f.key))).length;
+            const missing = w.filter((x) => fields.some((f) => !hasField(x, f.key))).length;
             return (
               <a key={l.lessonId} href={href(course.key, book.n, l.lessonId)} aria-current={l.lessonId === lesson?.lessonId ? "page" : undefined} className={`${pill(l.lessonId === lesson?.lessonId)} block`}>
                 <span className="font-medium">{l.lessonTitle}</span>
@@ -136,7 +138,7 @@ export function ItemExplorer({
                   <li key={`${w.term}-${i}`} className="rounded-lg border border-token p-3">
                     <p className="text-base font-semibold">{w.term}</p>
                     <dl className="mt-2 grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-[9rem_1fr]">
-                      {ITEM_FIELDS.map((f) => (
+                      {fields.map((f) => (
                         <div key={f.key} className="contents">
                           <dt className="text-muted">{f.label}</dt>
                           <dd className="min-w-0">
