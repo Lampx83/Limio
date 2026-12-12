@@ -54,6 +54,15 @@ describe("ô trong bảng chọn việc", () => {
     expect(cellFor(item("dictionary"), source("hsk", { lessons: [lesson({ tu: true }), lesson({ tu: true })] })).have).toBe("yes");
   });
 
+  it("HSK chưa có AI sửa câu tự đặt dù có bảng từ, vì tính năng mới chạy cho khoá tiếng Anh", () => {
+    expect(cellFor(item("sentence"), source("hsk", { lessons: [lesson({ tu: true })] }))).toEqual({ have: "no", note: "mới chạy cho khoá tiếng Anh" });
+    expect(cellFor(item("sentence"), source("english-idioms", { lessons: [lesson({ tu: true })] })).have).toBe("yes");
+  });
+
+  it("HSK khai máy vẽ tranh, để admin biết tích ô đó là có máy làm", () => {
+    expect(source("hsk").profile.auto).toEqual(["pictures"]);
+  });
+
   it("tích món mà món đứng trước chưa có thì báo đang chờ gì", () => {
     const cells = itemColumns(source("toan-6", { steps: [step("portraits", 0, 4), step("publish", 0, 4)] }));
     expect(waitingFor(item("film"), cells)).toEqual(["Nhân vật xuyên suốt"]);
