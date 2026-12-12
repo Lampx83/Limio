@@ -82,7 +82,7 @@ function imprintPage(volume: Volume): Page {
     cls: "imprint",
     folio: false,
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
-      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>Written by <span class="authors">${AUTHOR}</span>.<br>January 2027.<br>Published by Limio, limio.vn.</p>
+      <div class="notes"><p><em>English Idioms. ${bookName(volume)}: ${esc(volume.name)}.</em><br>Written by <span class="authors">${AUTHOR}.</span><br>January 2027.<br>Published by Limio, limio.vn.</p>
       ${THANKS.length ? `<p class="thanks"><em>With thanks</em> to ${listed(THANKS)}, who helped make this book.</p>` : ""}
       <p class="made-with">Made with the help of AI tools. Pictures, films, voices and songs: vidgen.vn, running Qwen-Image-2512 and Qwen-Image-Edit-2511 (pictures), LTX-2.5 (films and voices), Kokoro (read-aloud voice), ACE-Step 1.5 (songs) and Whisper large-v3 (captions and lyrics timing). Drafting the text: Qwen 3.5 and Claude.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
@@ -179,7 +179,7 @@ function indexPage(volume: Volume): Page {
   // Tên thành ngữ luôn chiếm hai dòng (book.css .pick figcaption span) để tranh các cột thẳng hàng ngang (thầy dặn 07/12).
   const column = (l: Book) =>
     `<section class="pick-col" style="--teal:${toneOf(l.number)}"><h3>Lesson ${l.number}</h3>${l.lesson.idioms
-      .map((idiom, k) => `<figure class="pick"><img src="${pictureOf(l, k + 1)}" alt=""><figcaption><span>${idiom.name}</span><b>${pageOf(idiomMark(l, k))}</b></figcaption></figure>`)
+      .map((idiom, k) => `<figure class="pick"><img src="${pictureOf(l, k + 1)}" alt=""><figcaption><span${idiom.name.length > 32 ? ' class="long"' : ""}>${idiom.name}</span><b>${pageOf(idiomMark(l, k))}</b></figcaption></figure>`)
       .join("")}</section>`;
   return { cls: "dense book-index", head: "English Idioms", body: `<h2>Thirty idioms</h2><div class="gallery">${volume.lessons.map(column).join("")}</div>` };
 }

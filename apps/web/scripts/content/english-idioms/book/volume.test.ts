@@ -232,7 +232,7 @@ describe("dàn trang Book 1", () => {
       const entry = entries.find(([t]) => t.startsWith(`Lesson ${l.number}:`));
       expect(sections[entry![1] - 1]).toContain(`<h1>${l.topic}</h1>`);
     }
-    const index = [...html.matchAll(/<figure class="pick"><img src="([^"]+)" alt=""><figcaption><span>[^<]+<\/span><b>(\d+)<\/b><\/figcaption><\/figure>/g)];
+    const index = [...html.matchAll(/<figure class="pick"><img src="([^"]+)" alt=""><figcaption><span(?: class="long")?>[^<]+<\/span><b>(\d+)<\/b><\/figcaption><\/figure>/g)];
     expect(index).toHaveLength(30);
     for (const [, src, page] of index) expect(sections[+page! - 1]).toContain(`src="${src}"`);
   });

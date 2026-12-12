@@ -1197,7 +1197,7 @@
       animate(target, () => land(target));
       return;
     }
-    if (event.type !== "pointerup" || !onBook || event.target.closest(".hot, .pen") || Math.abs(event.clientX - x) > 6) return;
+    if (event.type !== "pointerup" || !onBook || event.target.closest(".hot, .pen, .match-dot") || Math.abs(event.clientX - x) > 6) return;
     const box = book.getBoundingClientRect();
     const spread = list[index];
     const half = single ? box.left + pageW * 0.32 : box.left + box.width / 2;
