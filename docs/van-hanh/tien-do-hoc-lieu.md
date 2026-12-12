@@ -37,7 +37,7 @@ Chỉ `title` và `courses` là bắt buộc. Không khai `book` thì mỗi kho�
 - Mỗi thẻ giáo trình (trang Học liệu, tab Khoá học, bảng chọn việc) có nút **Chạy** / **Tạm nghỉ** riêng, độc lập với các giáo trình khác (thầy Lâm 12/12/2026: «Cho phép làm song song nhiều courses»; trước đó 11/12 là mỗi lúc một giáo trình). Tạm nghỉ thì việc đang dở được làm nốt, không nhận việc mới, dữ liệu và ô tích giữ nguyên. Mỗi lần bấm ghi `AuditLog` `course.machines.started` / `course.machines.stopped` (ai, khoá nào, danh sách trước và sau).
 - Danh sách đang chạy nằm ở `SiteSetting` `content-workers:active-courses` (JSON, thứ tự bấm Chạy; chưa chọn lần nào thì là `["english-idioms"]`). `content-workers:active-course` (một mã) luôn bằng khoá đầu danh sách, cho máy chưa cập nhật `toi_luot.py`: máy đó chỉ làm khi khoá của nó đứng đầu.
 - Nhiều khoá cùng chạy dùng chung hàng đợi Vidgen và GPU 232. Vidgen xếp việc theo `rank` (nối cuối, admin kéo tay lên đầu/xuống cuối hoặc theo nhóm), chưa có ưu tiên theo giáo trình, nên mặc định các khoá xen kẽ theo thứ tự gửi. Nhường GPU bằng cách đặt việc gấp lên đầu hàng đợi, không bằng tệp giữ/dừng.
-- Bảng «Chọn việc cho máy» (`/admin/tien-do-hoc-lieu?xem=chon`): hàng là món (`apps/web/src/lib/courseItems.ts`), cột là giáo trình. Mỗi ô ghi có / một phần / chưa / không áp dụng, kèm ô tích «Làm». Mỗi ô đã bấm là một dòng `content-workers:tick:<giáo trình>:<món>`. Chưa bấm gì thì chỉ English Idioms có các món đang chạy sẵn được tích (`plan` trong `courseProfiles.ts`).
+- Phần «Biên soạn» trong trang chi tiết khoá (`/admin/courses/<id>`): mỗi dòng là một món (`apps/web/src/lib/courseItems.ts`), cấu hình đi theo giáo trình nên các khoá cùng giáo trình dùng chung. Mỗi ô ghi có / một phần / chưa / không áp dụng, kèm ô tích «Làm». Mỗi ô đã bấm là một dòng `content-workers:tick:<giáo trình>:<món>`. Chưa bấm gì thì chỉ English Idioms có các món đang chạy sẵn được tích (`plan` trong `courseProfiles.ts`).
 - Giáo trình mới khai bằng `SiteSetting` cũng tự có cột. Ô không đo được thì khai trong `items`, món đã có máy thì khai trong `auto`.
 
 **Máy nào sinh học liệu cũng phải hỏi trước khi nhận việc mới:** `GET /api/ops/dang-lam` trả `{"courses": ["english-idioms", "hsk"], "itemsByCourse": {"english-idioms": ["pictures", "film"], "hsk": []}, "course": "english-idioms", "items": ["pictures", "film"]}` (`course`/`items` là khoá đầu, giữ cho máy cũ). Dùng sẵn `apps/web/scripts/content/english-idioms/toi_luot.py` (chép cạnh mã của máy):
@@ -136,7 +136,7 @@ Trang quy trình (`/admin/thanh-phan-hoc-lieu`, kiểu xem «Quy trình làm kho
 
 ## Góp ý của người rà soát
 
-Trang quy trình (`/read/english-idioms-xem`) có nút 💬 ở từng ảnh, clip, phim, chân dung, kịch bản. Góp ý lưu vào Postgres của limio.vn,
+Trang quy trình (`/read/english-idioms-xem/index.html`, từ 13/12/2026 không còn nhúng trong trang quản trị) có nút 💬 ở từng ảnh, clip, phim, chân dung, kịch bản. Góp ý lưu vào Postgres của limio.vn,
 mỗi góp ý một dòng `SiteSetting` khoá `content-note:english-idioms:<uuid>` (API `/api/admin/content-notes`, chỉ quản trị). Không xoá; xử lý xong thì
 bấm «Đánh dấu đã xử lý».
 

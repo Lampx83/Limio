@@ -90,8 +90,6 @@ export type Profile = {
   landing?: string;
   /** sách chứa `d/index.json` có số đo chi tiết (English Idioms) */
   flow?: string;
-  /** trang xem từng mục, thay cho bảng từng bài */
-  browser?: string;
   /** máy báo về mà không nói đang làm bước nào: tên máy → các bước nó phụ trách */
   machines?: Record<string, string[]>;
   steps?: Record<string, StepOverride>;
@@ -145,7 +143,6 @@ export const DEFAULT_PROFILES: Profile[] = [
     unit: "thành ngữ",
     landing: "/english-idioms",
     flow: "english-idioms-xem",
-    browser: "/read/english-idioms-xem/index.html",
     machines: {
       "idiom-books-film": ["portraits", "frames", "live"],
       "idiom-film": ["clips"],
@@ -221,6 +218,12 @@ export function mergeProfiles(settings: { key: string; value: string }[]): Profi
     out.set(key, next);
   }
   return [...out.values()];
+}
+
+/** Giáo trình của một khoá. Khoá chưa khai (kể cả khoá tạo sau này) tự là một giáo trình: cùng khuôn, chỉ khác tên (thầy Lâm 12/12/2026). */
+export function profileForCourse(profiles: Profile[], course: { slug: string; title: string }): Profile {
+  const own = profiles.find((p) => new RegExp(p.courses).test(course.slug));
+  return own ?? { key: course.slug, title: course.title, courses: `^${course.slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$` };
 }
 
 /** Các bước của một giáo trình: khuôn chung, sửa theo khai báo. Bước bị bỏ thì bước sau nối thẳng vào bước trước nó. */

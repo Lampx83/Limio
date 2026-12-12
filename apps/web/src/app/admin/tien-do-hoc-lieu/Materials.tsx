@@ -4,7 +4,7 @@ import { Dot } from "./Pipeline";
 import { RunButton } from "./RunButton";
 import type { CourseSummary, Word } from "./loadMaterials";
 
-/** «muc» = Mỗi mục có gì, kèm tổng tiến độ ở đầu trang; «bai» = Mỗi bài có gì (chỉ giáo trình không có trang riêng cho từng mục). */
+/** «muc» = Mỗi mục có gì, kèm tổng tiến độ ở đầu trang; «bai» = Mỗi bài có gì. */
 export type View = "bai" | "muc";
 
 function Bar({ pct }: { pct: number }) {
@@ -49,16 +49,14 @@ export function CoursePicker({ courses, selected, view, active }: { courses: Cou
   );
 }
 
-export function ViewTabs({ course: c, view, trailing }: { course: CourseSummary; view: View; trailing?: React.ReactNode }) {
+export function ViewTabs({ course: c, view }: { course: CourseSummary; view: View }) {
   const course = c.key;
   const unit = c.profile.unit ?? "mục";
-  // English Idioms có trang riêng cho từng thành ngữ (tệp tĩnh), thay cho bảng từng bài; giáo trình khác dùng trang chung đọc từ bài học.
-  const items: [View, string][] = c.profile.browser
-    ? [["muc", `Mỗi ${unit} có gì`]]
-    : [
-        ["muc", `Mỗi ${unit} có gì`],
-        ["bai", "Mỗi bài có gì"],
-      ];
+  // một khuôn cho mọi giáo trình: chỉ khác tên gọi mục (thầy Lâm 12/12/2026)
+  const items: [View, string][] = [
+    ["muc", `Mỗi ${unit} có gì`],
+    ["bai", "Mỗi bài có gì"],
+  ];
   return (
     <div className="flex flex-wrap gap-2 text-sm">
       {items.map(([v, label]) => (
@@ -66,7 +64,6 @@ export function ViewTabs({ course: c, view, trailing }: { course: CourseSummary;
           {label}
         </a>
       ))}
-      {trailing && <span className="ml-auto self-center">{trailing}</span>}
     </div>
   );
 }
@@ -191,7 +188,7 @@ function Words({ words }: { words: Word[] }) {
 }
 
 /** Một Book: mỗi bài một hàng, mỗi thứ một cột; mở bài ra thấy từng từ/thành ngữ. */
-export function LessonMatrix({ course, book, words }: { course: CourseSummary; book: CourseBook; words: Map<string, Word[]> }) {
+export function LessonMatrix({ course, book, words }: { course: Pick<CourseSummary, "key" | "profile" | "books">; book: CourseBook; words: Map<string, Word[]> }) {
   return (
     <section className="space-y-3">
       <nav aria-label="Chọn Book" className="flex flex-wrap gap-1.5 text-sm">
@@ -250,14 +247,4 @@ export function LessonMatrix({ course, book, words }: { course: CourseSummary; b
       </div>
     </section>
   );
-}
-
-/** Trang xem từng mục mà giáo trình có sẵn (English Idioms: kịch bản, ảnh cảnh, clip, tranh, góp ý). */
-export function browserSrc(course: CourseSummary, book?: number) {
-  return `${course.profile.browser}${book ? `#b=${book}` : ""}`;
-}
-
-export function ItemBrowser({ course, book }: { course: CourseSummary; book?: number }) {
-  const unit = course.profile.unit ?? "mục";
-  return <iframe src={browserSrc(course, book)} title={`Mỗi ${unit} có gì`} className="w-full rounded-lg border border-token bg-white" style={{ height: "calc(100vh - 12rem)", minHeight: "32rem" }} />;
 }

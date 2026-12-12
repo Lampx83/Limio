@@ -37,3 +37,13 @@ describe("trang mỗi từ có gì", () => {
     expect(empty).toContain("chưa có từ nào trên web");
   });
 });
+
+describe("một khuôn cho mọi khoá", () => {
+  const html = renderToStaticMarkup(<ItemExplorer course={course} book={book as never} words={words} lessonId="l1" parts={[]} />);
+
+  it("thẻ mục chỉ liệt kê những thứ giáo trình có dùng, thứ không dùng không bị tính là thiếu", () => {
+    expect(html).toContain("<dt class=\"text-muted\">Phiên âm</dt>");
+    expect(html).not.toContain("<dt class=\"text-muted\">Hình</dt>");
+    expect(html).toContain("1 từ, đủ cả");
+  });
+});

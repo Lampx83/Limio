@@ -38,3 +38,37 @@ export function coverage(words: ItemWord[]): { field: ItemField; have: number; t
 }
 
 export const hasField = has;
+
+const plain = (s: string) =>
+  s
+    .replace(/&#39;|&#x27;|&apos;|’/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/^\s*(illustration|minh hoạ|minh họa)\s*:\s*/i, "")
+    .trim()
+    .toLowerCase();
+
+/**
+ * Hình của một mục có thể nằm trong bài đọc: ảnh có chú thích (alt) trùng tên mục, hoặc tranh đầu tiên
+ * (thẻ ảnh hay `data-picture` của video) nằm dưới tiêu đề «N. tên mục», trước tiêu đề kế tiếp.
+ */
+export function withBodyPictures<T extends ItemWord>(words: T[], htmls: string[]): T[] {
+  const byName = new Map<string, string>();
+  const keep = (name: string, src?: string) => {
+    if (src && name && !byName.has(name)) byName.set(name, src);
+  };
+  for (const html of htmls) {
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      const alt = tag.match(/\salt="([^"]+)"/)?.[1];
+      if (alt) keep(plain(alt), tag.match(/\ssrc="([^"]+)"/)?.[1]);
+    }
+    // cắt theo tiêu đề: mỗi đoạn bắt đầu bằng một tiêu đề và chỉ chứa phần thuộc nó
+    for (const section of html.split(/(?=<h[1-6]\b)/)) {
+      const title = section.match(/^<h3\b[^>]*>([\s\S]*?)<\/h3>/)?.[1];
+      if (!title) continue;
+      const name = plain(title.replace(/<[^>]+>/g, "").replace(/^\s*\d+\s*[.)]\s*/, ""));
+      keep(name, section.match(/\sdata-picture="([^"]+)"/)?.[1] ?? section.match(/<img\b[^>]*?\ssrc="([^"]+)"/)?.[1]);
+    }
+  }
+  return words.map((w) => (w.imageUrl?.trim() || !w.term ? w : { ...w, imageUrl: byName.get(plain(w.term)) }));
+}

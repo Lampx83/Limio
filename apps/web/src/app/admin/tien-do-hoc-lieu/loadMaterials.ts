@@ -4,7 +4,7 @@ import { resolveKey } from "@/lib/storage-serve";
 import { familyOf, type Project } from "@/lib/contentProgress";
 import { buildCourseBooks, buildSteps, liveStates, overall, stepViews, STALE_MS, type FlowItem, type LessonRow } from "@/lib/courseMaterials";
 import { mergeProfiles, type Profile } from "@/lib/courseProfiles";
-import type { ItemWord } from "@/lib/itemCoverage";
+import { type ItemWord, withBodyPictures } from "@/lib/itemCoverage";
 
 /** Giáo trình có sẵn trong mã, cộng các giáo trình khai thêm trong database. */
 export async function loadProfiles(): Promise<Profile[]> {
@@ -100,15 +100,18 @@ export type Word = ItemWord;
 /** Từ/thành ngữ của từng bài trong một Book, để xem mỗi mục đã có nghĩa, ví dụ, tiếng đọc chưa. */
 export async function loadWords(lessonIds: string[]): Promise<Map<string, Word[]>> {
   const items = await prisma.contentItem.findMany({
-    where: { lessonId: { in: lessonIds }, type: "vocab_list", isHidden: false },
-    select: { lessonId: true, payload: true },
+    where: { lessonId: { in: lessonIds }, type: { in: ["vocab_list", "richtext"] }, isHidden: false },
+    select: { lessonId: true, type: true, payload: true },
     orderBy: { orderIndex: "asc" },
   });
   const out = new Map<string, Word[]>();
+  const bodies = new Map<string, string[]>();
   for (const it of items) {
-    const words = ((it.payload ?? {}) as { items?: Word[] }).items ?? [];
-    out.set(it.lessonId, [...(out.get(it.lessonId) ?? []), ...words.filter((w) => w.term)]);
+    const payload = (it.payload ?? {}) as { items?: Word[]; html?: string };
+    if (it.type === "richtext") bodies.set(it.lessonId, [...(bodies.get(it.lessonId) ?? []), payload.html ?? ""]);
+    else out.set(it.lessonId, [...(out.get(it.lessonId) ?? []), ...(payload.items ?? []).filter((w) => w.term)]);
   }
+  for (const [lessonId, words] of out) out.set(lessonId, withBodyPictures(words, bodies.get(lessonId) ?? []));
   return out;
 }
 
