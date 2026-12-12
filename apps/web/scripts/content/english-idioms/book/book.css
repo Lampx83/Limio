@@ -494,11 +494,11 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .cloth5 { --dk: #3d2a63; --ti: #47306f; --sb: #6f6389; }
 
 /* ---- trang bài hát «Sing along» (thầy 08/12/2026): ảnh chờ phát bài hát ngay trên trang, mã QR (bản in), lời hai cột ---- */
-.page.song-page .song-still { position: relative; left: auto; right: auto; top: auto; width: 94mm; margin: 5mm auto 0; }
+.page.song-page .song-still { position: relative; left: auto; right: auto; top: auto; width: 94mm; margin: 3mm auto 0; }
 /* mã QR chỉ ở bản in; không đặt display ở đây để .online .film-qr vẫn ẩn được nó */
 .song-page .song-qr .qr { width: fit-content; margin: 0 auto; padding: 1.4mm 6mm 1.4mm 2.6mm; gap: 3.5mm; }
 .song-page .song-qr .qr-code { width: 16mm; height: 16mm; }
-.lyrics { columns: 2; column-gap: 8mm; margin-top: 10mm; font: 400 8.9pt/1.34 var(--text); text-align: left; }
+.lyrics { columns: 2; column-gap: 8mm; margin-top: 4mm; font: 400 8.9pt/1.34 var(--text); text-align: left; }
 .lyrics section { break-inside: avoid; margin-bottom: 2mm; }
 .lyrics h4 { font: italic 400 8.6pt var(--text); color: var(--accent); margin: 0 0 0.4mm; }
 .lyrics p { margin: 0; }
