@@ -72,5 +72,59 @@ class Rows(unittest.TestCase):
         self.assertEqual(next(r for r in rows if r["name"] == "idiom-book")["state"], "off")
 
 
+class LyDoGiu(unittest.TestCase):
+    def setUp(self):
+        self.home = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.home, "idiom-film", "chup-tong"))
+
+    def put(self, rel, text):
+        with open(os.path.join(self.home, "idiom-film", rel), "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def test_khong_co_tep_thi_khong_giu(self):
+        self.assertEqual(w.hold_reason(self.home), "")
+
+    def test_doc_dung_loi_ghi_trong_tep(self):
+        self.put("giu-clip-chan-dung", "11/12: nhường GPU cho Book 1 quay lại cảnh miệng mấp máy; vong_b1.py tự bỏ khi xong\n")
+        self.put("chup-tong/vong-b1.log", "12/12 01:27 UTC còn 1 cảnh\n")
+        got = w.hold_reason(self.home)
+        self.assertIn("nhường GPU cho Book 1", got)
+        self.assertIn("Book 1 còn 1 cảnh chưa quay xong", got)
+        self.assertIn("xong Book 1 thì tự chạy tiếp", got)
+        self.assertNotIn("vẽ tranh", got)
+
+    def test_co_khung_ket_thi_noi_ket(self):
+        self.put("giu-clip-chan-dung", "nhường GPU\n")
+        got = w.hold_reason(self.home, [("bai604e-den", "thừa tay")])
+        self.assertIn("đang kẹt vì khung bai604e-den chờ người xem", got)
+        self.assertNotIn("tự chạy tiếp", got)
+
+    def test_tep_trong_thi_noi_khong_ghi_ly_do(self):
+        self.put("giu-clip-chan-dung", "")
+        self.assertIn("tệp giữ không ghi lý do", w.hold_reason(self.home))
+
+    def test_khung_ket_chi_lay_khung_book_1_het_luot(self):
+        got = w.book1_stuck({"bai604e-den": {"review": True, "problems": ["thừa tay"]}, "bai604e-c1": {"review": True},
+                             "bai701a-den": {"review": True}, "bai605a-F": {"review": None, "problems": ["x"]}})
+        self.assertEqual(got, [("bai604e-den", "thừa tay")])
+
+    def test_chan_dung_con_thieu(self):
+        books = os.path.join(self.home, "idiom-film", "code-b", "film", "books")
+        have = os.path.join(self.home, "idiom-film", "out-b", "bo-nhan-vat")
+        os.makedirs(books)
+        os.makedirs(have)
+        for n, cast in ((2, ["june", "ben"]), (3, ["june"])):
+            with open(os.path.join(books, f"b{n}.json"), "w") as f:
+                f.write('{"cast": %s}' % str(cast).replace("'", '"'))
+        for name in ("june_b2.png", "june_b3.png"):
+            open(os.path.join(have, name), "w").close()
+        self.assertEqual(w.portraits_left(self.home), 1)           # Book 2 còn thiếu ben_b2
+        open(os.path.join(have, "ben_b2.png"), "w").close()
+        self.assertEqual(w.portraits_left(self.home), 0)
+
+    def test_chua_co_thu_muc_thi_khong_do(self):
+        self.assertIsNone(w.portraits_left(self.home))
+
+
 if __name__ == "__main__":
     unittest.main()

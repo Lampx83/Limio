@@ -92,6 +92,48 @@ def idioms(home):
     return out
 
 
+def hold_reason(home, stuck=()):
+    """Vì sao clip chân dung cử động đang bị giữ: đọc đúng lời ghi trong tệp giữ (người tạo tệp là người biết), kèm Book 1 còn mấy cảnh
+    và khung nào đang chờ người xem. Không có tệp thì trả chuỗi rỗng; tệp để trống thì nói thẳng là không ghi lý do, không bịa."""
+    path = os.path.join(home, "idiom-film", "giu-clip-chan-dung")
+    if not os.path.exists(path):
+        return ""
+    lines = tail(path, 400).strip().splitlines()
+    text = re.sub(r"^\d{1,2}/\d{1,2}(?:/\d{4})?:\s*", "", lines[0].strip()) if lines else ""
+    text = re.sub(r";?\s*\S*\.py tự bỏ khi xong\.?$", "", text).strip(" .;") or "tệp giữ không ghi lý do"
+    left = ""
+    try:
+        m = re.search(r"còn (\d+) cảnh", tail(os.path.join(home, "idiom-film", "chup-tong", "vong-b1.log"), 400).strip().splitlines()[-1])
+        left = f"Book 1 còn {m[1]} cảnh chưa quay xong" if m else ""
+    except (OSError, IndexError):
+        pass
+    after = f"đang kẹt vì khung {', '.join(k for k, _ in stuck)} chờ người xem" if stuck else "xong Book 1 thì tự chạy tiếp"
+    return "; ".join(x for x in (text, left, after) if x)
+
+
+def book1_stuck(verdicts):
+    """Khung đầu cảnh của Book 1 đã hết lượt vẽ lại mà máy soát vẫn loại: [(mã, lỗi)]. Chỉ người xem mới gỡ được."""
+    out = []
+    for key, v in sorted(verdicts.items()):
+        if isinstance(v, dict) and v.get("review") and re.fullmatch(r"bai6\d\d[a-z]-(?:den|F|T|P)", key):
+            out.append((key, "; ".join(v.get("problems") or []) or "máy soát không ghi lỗi"))
+    return out
+
+
+def portraits_left(home):
+    """Số Book (2–35) còn thiếu ít nhất một chân dung trong dàn nhân vật. None nếu chưa đọc được."""
+    folder = os.path.join(home, "idiom-film", "code-b", "film", "books")
+    have_dir = os.path.join(home, "idiom-film", "out-b", "bo-nhan-vat")
+    if not os.path.isdir(folder) or not os.path.isdir(have_dir):
+        return None
+    have, left = set(os.listdir(have_dir)), 0
+    for name in os.listdir(folder):
+        m = re.fullmatch(r"b(\d+)\.json", name)
+        if m and any(f"{c}_b{m[1]}.png" not in have for c in read_json(os.path.join(folder, name)).get("cast") or []):
+            left += 1
+    return left
+
+
 def add_steps(rows, call, home=None, now=None, idiom_of=None):
     """Gắn vào mỗi dòng worker mục «steps»: đang làm đúng món gì, ở đâu (mon_dang_lam). call: gọi API Vidgen."""
     home = home or os.path.expanduser("~")
@@ -128,10 +170,16 @@ def add_steps(rows, call, home=None, now=None, idiom_of=None):
     keys = [(j.get("params") or {}).get("key") or "" for j in running if j.get("kind") in ("idiom-film", "idiom-film-b")]
     verdicts = read_json(os.path.join(home, "idiom-film", "out", "soat.json"))
     review = {k: "; ".join(v.get("problems") or []) for k, v in verdicts.items() if isinstance(v, dict) and v.get("review")}
-    held = "thầy chọn đợi vẽ tranh xong rồi mới quay clip cử động mới" if os.path.exists(os.path.join(home, "idiom-film", "giu-clip-chan-dung")) else ""
-    video = mon.videos(keys, {j.get("kind") for j in paused}, log("idiom-film/worker.log")[0], idiom_of, review, log("idiom-film/books-film.log")[0], held)
+    stuck = book1_stuck(verdicts)
+    video = mon.videos(keys, {j.get("kind") for j in paused}, log("idiom-film/worker.log")[0], idiom_of, review, log("idiom-film/books-film.log")[0],
+                       hold_reason(home, stuck), stuck)
     put("idiom-film", {k: v for k, v in video.items() if k == "clips"})
     put("idiom-books-film", {k: v for k, v in video.items() if k == "live"})
+    books = by_name.get("idiom-books-film")
+    if books:                                                  # chân dung thành bước riêng thay vì để trang đoán
+        step = mon.portraits(portraits_left(home), (books.get("steps") or {}).get("portraits"), books.get("doing") or [], books["state"])
+        if step:
+            put("idiom-books-film", {"portraits": step})
     return rows
 
 

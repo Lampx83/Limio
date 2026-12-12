@@ -58,5 +58,65 @@ class Songs(unittest.TestCase):
         self.assertEqual((len(book["films"]), book["films"][0], book["films"][-1]), (30, "bai601a", "bai605f"))
 
 
+class QuaVidgen(unittest.TestCase):
+    """Bài hát phải đi qua hàng đợi Vidgen: gửi việc, nhận, làm, báo xong; không nói được với Vidgen thì không làm tay."""
+    def fake(self, claim=None, fail_on=()):
+        calls = []
+
+        def call(method, path, body=None, **kw):
+            calls.append((method, path, body))
+            if path in fail_on:
+                raise OSError("Vidgen không trả lời")
+            if path == "/jobs/claim":
+                return {"job": claim if claim is not None else {"id": "job-1234567890", "params": {"song": "book1"}}}
+            return {}
+        return call, calls
+
+    def test_gui_nhan_lam_roi_bao_xong(self):
+        call, calls = self.fake()
+        ran = []
+        result, job_id = a.in_queue(call, "book1", lambda j: ran.append(j) or "ok", now=lambda: 1000.0, hour=7)
+        self.assertEqual((result, job_id, ran), ("ok", "job-1234567890", ["job-1234567890"]))
+        self.assertEqual([c[1] for c in calls], ["/jobs", "/jobs/claim", "/jobs/job-1234567890/done"])
+        self.assertEqual(calls[0][2]["jobs"][0]["kind"], "idiom-song")
+        self.assertEqual(calls[0][2]["jobs"][0]["dedupe_key"], "idiom-song:book1:7")
+
+    def test_lam_hong_thi_bao_loi_va_nem_tiep(self):
+        call, calls = self.fake()
+
+        def work(_):
+            raise ValueError("ffmpeg hỏng")
+        with self.assertRaises(ValueError):
+            a.in_queue(call, "book1", work, hour=7)
+        fail = calls[-1]
+        self.assertEqual(fail[1], "/jobs/job-1234567890/fail")
+        self.assertIn("ffmpeg hỏng", fail[2]["error"])
+        self.assertFalse(fail[2]["retry"])
+
+    def test_khong_noi_duoc_voi_vidgen_thi_khong_dung(self):
+        call, calls = self.fake(fail_on=("/jobs",))
+        ran = []
+        with self.assertRaises(OSError):
+            a.in_queue(call, "book1", lambda j: ran.append(j), hour=7)
+        self.assertEqual(ran, [])
+
+    def test_khong_nhan_duoc_viec_thi_khong_dung(self):
+        call, calls = self.fake(claim=None)
+        call2 = lambda m, p, b=None, **kw: ({"job": None} if p == "/jobs/claim" else {})
+        ran = []
+        with self.assertRaises(RuntimeError):
+            a.in_queue(call2, "book1", lambda j: ran.append(j), hour=7)
+        self.assertEqual(ran, [])
+
+    def test_nhan_nham_viec_bai_khac_thi_tra_lai(self):
+        call, calls = self.fake(claim={"id": "j9", "params": {"song": "book2"}})
+        ran = []
+        with self.assertRaises(RuntimeError):
+            a.in_queue(call, "book1", lambda j: ran.append(j), hour=7)
+        self.assertEqual(ran, [])
+        self.assertEqual(calls[-1][1], "/jobs/j9/fail")
+        self.assertTrue(calls[-1][2]["retry"])
+
+
 if __name__ == "__main__":
     unittest.main()
