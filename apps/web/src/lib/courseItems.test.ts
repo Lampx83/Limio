@@ -59,3 +59,12 @@ describe("ô trong bảng chọn việc", () => {
     expect(waitingFor(item("film"), cells)).toEqual(["Nhân vật xuyên suốt"]);
   });
 });
+
+describe("món tốn GPU hay CPU", () => {
+  it("chỉ khai món đã đọc từ mã; còn lại để trống (chưa xác minh)", () => {
+    const by = (r: string) => ITEMS.filter((i) => i.resource === r).map((i) => i.key).sort();
+    expect(by("gpu")).toEqual(["film", "live", "pictures", "portraits"]);
+    expect(by("cpu")).toEqual(["cards", "flipbook"]);
+    expect(ITEMS.find((i) => i.key === "audio")?.resource).toBeUndefined();
+  });
+});

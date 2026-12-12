@@ -56,6 +56,7 @@ export function PlanTable({ courses, active, ticked }: { courses: CourseSummary[
                   <tr key={item.key} className="border-t border-token align-top">
                     <th scope="row" className="sticky left-0 bg-[rgb(var(--surface))] p-2 text-left font-medium">
                       {item.label}
+                      {item.resource && <span className="ml-1 rounded bg-[rgb(var(--surface-muted))] px-1 text-xs font-normal text-muted" title={item.resource === "gpu" ? "Qua hàng đợi Vidgen, chia GPU 232 với các giáo trình khác" : "Chạy bằng CPU, không phải nhường GPU"}>{item.resource === "gpu" ? "GPU" : "CPU"}</span>}
                     </th>
                     {ordered.map((c) => {
                       const column = columns.get(c.key)!;
