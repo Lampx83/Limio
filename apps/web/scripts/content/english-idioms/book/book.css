@@ -206,7 +206,7 @@ td { padding: 1.6mm 2mm 1.6mm 1mm; border-bottom: 0.18mm solid var(--rule); vert
 .faces figcaption { display: flex; flex-direction: column; line-height: 1.25; height: 27mm; }
 .faces figcaption strong { font: 400 11.5pt var(--display); font-weight: 400; color: var(--teal); }
 .faces figcaption em { font-size: 7.4pt; color: var(--soft); }
-.faces figcaption span { font-size: 7.2pt; }
+.faces figcaption span { font-size: 7.2pt; text-wrap: balance; } /* thầy 12/12/2026: «work.», «café.», «job.», «streak.» rơi một mình xuống dòng cuối */
 
 .steps { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 2.6mm; }
 .steps li { counter-increment: step; position: relative; padding-left: 12mm; min-height: 8mm; margin: 0; }
