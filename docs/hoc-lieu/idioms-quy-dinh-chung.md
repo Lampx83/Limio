@@ -77,6 +77,7 @@ Tệp chi tiết hơn: `docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md` 
 - Có test giữ từng luật (`book/layout.test.ts`); thêm kiểu trang mới thì phải kèm hình.
 - **Chế bản (thầy 12/12/2026: «chú ý các nguyên tắc chế bản sách nhé, ví dụ ko có chữ rơi xuống dòng sau, ko có dòng bị rơi sang trang sau»).** Mọi trang của sách lật và bản in phải đạt:
   - **Không có dòng cuối chỉ một chữ** (chữ mồ côi rơi xuống dòng sau): đoạn nhiều dòng thì dòng cuối phải có ít nhất hai chữ. Cách xử lý: `text-wrap: pretty` (đoạn dài) hoặc `balance` (tiêu đề, dòng ngắn, đơn vị tác giả), nối cụm không được tách bằng khoảng trắng không ngắt (`\u00a0`, ví dụ «Educational Technology program»), hoặc sửa câu chữ khi cần.
+  - Luật này áp cho **mọi khối chữ**, kể cả lời chú thích nhân vật (`figcaption span`), định nghĩa (`dd`), dòng đơn vị: không chỉ thẻ `p`. Thêm kiểu khối chữ mới thì kiểm dòng cuối.
   - **Không có dòng nào tràn sang trang sau hay bị cắt**: mỗi trang là khổ cố định, phần dư bị ẩn (`overflow: hidden`), nên thân trang không được cao hơn khung; `render.py` đã dừng khi `over` > 0.
   - **Không có ô trong lưới bị kéo giãn làm khoảng cách tiêu đề–đoạn lệch nhau** (sửa 12/12/2026 ở trang công nghệ giáo dục: `grid-template-rows: auto 1fr`).
   - **Đầu người trong chân dung không bị cắt** ở mép khung hay ảnh.

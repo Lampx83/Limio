@@ -39,7 +39,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--accent)
 h2 { font-size: 24pt; text-align: center; }
 h2:not(:first-child) { margin-top: 1.5mm; }
 h3 { font-size: 15pt; text-align: center; }
-p, li { text-wrap: pretty; }
+p, li, dd, figcaption, figcaption span { text-wrap: pretty; } /* chữ mồ côi: lời chú thích, định nghĩa cũng phải cân dòng, không chỉ đoạn văn (thầy 12/12/2026) */
 ul, ol { padding-left: 4.5mm; }
 li + li { margin-top: 1.1mm; }
 li::marker { color: var(--gold); }
