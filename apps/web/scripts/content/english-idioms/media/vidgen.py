@@ -1,14 +1,17 @@
 """Gọi API Vidgen (khoá ở ~/.config/vidgen/limio-hsk-api.env, không in)."""
 import io, json, os, time, urllib.error, urllib.request
+from course_tag import with_course
 env = {}
 for l in open(os.path.expanduser("~/.config/vidgen/limio-hsk-api.env")):
     l = l.strip()
     if "=" in l and not l.startswith("#"):
         k, v = l.split("=", 1); env[k] = v.strip().strip('"').strip("'")
 BASE, KEY = env["VIDGEN_API_BASE"], env["VIDGEN_API_KEY"]
+COURSE = os.environ.get("LIMIO_COURSE") or "english-idioms"      # mã giáo trình gắn vào việc gửi Vidgen để xếp ưu tiên GPU theo giáo trình (course_tag.py)
 
 def call(method, path, body=None, raw=False, tries=10):
     """Vượt giới hạn số lượt gọi mỗi phút (429) thì chờ 60 giây rồi thử lại; lỗi khác ném ngay, thân lỗi vẫn đọc được."""
+    body = with_course(method, path, body, COURSE)
     for i in range(tries):
         raw_body = isinstance(body, (bytes, bytearray))                 # PUT /images: thân là nguyên tệp ảnh
         req = urllib.request.Request(BASE + path, method=method, data=(bytes(body) if raw_body else json.dumps(body).encode() if body is not None else None),
