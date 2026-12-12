@@ -13,6 +13,7 @@ và ghi lý do vào state.json; clip được sinh lại (dấu đổi) thì t�
 Thư mục ~/idiom-shorts: code/ (tệp này, ba_kieu.py, nghe.py, 2 logo), work/<mã>-<dấu>/, gui/ (zip chờ gửi), state.json, auto.log.
 Đổi khuôn video thì tăng VERSION: mọi thành ngữ được dựng lại, tên tệp mới (trình duyệt lưu đệm một tuần).
 """
+import contextlib
 import difflib
 import hashlib
 import json

@@ -21,6 +21,7 @@ Không xoá gì, nhưng cũng không để ổ / đầy (08/12/2026, phiên dọ
 - lượt dựng lỗi KHÔNG lấy số mới: số bản = bản dựng thành công gần nhất + 1, thư mục dở của lượt lỗi trước bị dời sang kho lưu trữ;
 - dựng xong chỉ giữ KEEP bản mới nhất trên ổ /, bản cũ hơn (b1-N, in/auto-bN, b-auto-N) dời sang ARCHIVE trên /data/data (dời, không xoá).
 """
+import contextlib
 import datetime
 import glob
 import hashlib
