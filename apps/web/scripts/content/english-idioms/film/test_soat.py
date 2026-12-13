@@ -367,6 +367,25 @@ class LongerClipTest(unittest.TestCase):
         self.assertEqual(soat.EXTRA_SECONDS, 2)
 
 
+class FireNearChild(unittest.TestCase):
+    """Cảnh có trẻ: hỏi riêng về lửa (13/12/2026: 2 ảnh trẻ ngồi sát lò sưởi đang cháy lọt câu hỏi chung)."""
+
+    def inspect(self, child, fire):
+        old = (soat._jpeg, soat.look, soat.has_child)
+        soat._jpeg = lambda *a, **k: b""
+        soat.look = lambda jpeg, question=soat.ASK: {"fire": fire} if question == soat.ASK_FIRE else {"people": 2, "animals": 0, "hands": []}
+        soat.has_child = lambda key: child
+        try: return soat.inspect("bai606f-den", "x.png")
+        finally: soat._jpeg, soat.look, soat.has_child = old
+
+    def test_a_fire_in_a_scene_with_a_child_fails_the_picture(self):
+        self.assertIn(soat.DANGER, self.inspect(True, True))
+
+    def test_adults_by_a_fire_and_children_without_one_pass(self):
+        self.assertNotIn(soat.DANGER, self.inspect(False, True))
+        self.assertNotIn(soat.DANGER, self.inspect(True, False))
+
+
 if __name__ == "__main__":
     unittest.main()
 
