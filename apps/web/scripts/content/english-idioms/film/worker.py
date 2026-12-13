@@ -43,6 +43,7 @@ IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
 # không nhắc chữ «extra limbs» (CFG 1.0 có thể còn kéo hình về phía chữ đó); soát tay là soat.extra_hands.
 CLEAN = ("Every person has a normal body with exactly two arms and two hands at all times. "
          "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen.")
+KEEP_CAP = "The old grandfather keeps his flat cap on his own head for the whole shot."
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
@@ -238,7 +239,8 @@ def lesson_body(key, seed):
     shots = LESSON_FILMS[film]["shots"]
     if part[0] == "c":
         i = int(part[1:]) - 1; c = shots[i]
-        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
+        cap = f" {KEEP_CAP}" if books.has(c["who"] or shots[0]["who"], "arthur") else ""
+        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN}{cap} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}

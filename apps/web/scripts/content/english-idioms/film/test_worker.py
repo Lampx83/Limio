@@ -536,6 +536,21 @@ class ClipsPerFilmTest(unittest.TestCase):
         self.assertIn("fam-rosie_b9-c2", worker.admit(self.keys + ["fam-rosie_b9-c2"]))
 
 
+class CapInClipPrompt(unittest.TestCase):
+    def prompt(self, who):
+        shot = {"who": [who], "ref": None, "img": "x", "before": "b", "voice": "a man", "en": "Hello there.", "after": "a", "sec": 10}
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": [shot] * 4}}), mock.patch.object(worker, "b64", lambda p: ""), \
+             mock.patch.object(worker, "seed_of", lambda k: 1):
+            return worker.lesson_body("bai999z-c1", 1)["prompt"]
+
+    def test_the_grandfather_is_told_to_keep_his_cap_on(self):
+        self.assertIn(worker.KEEP_CAP, self.prompt("arthur_b4"))
+        self.assertNotIn(worker.KEEP_CAP, self.prompt("june_b4"))
+
+    def test_the_spoken_line_stays_last(self):
+        self.assertTrue(self.prompt("arthur_b4").endswith("Hello there."))
+
+
 class BlankPaperTest(unittest.TestCase):
     def prompt(self, img):
         film = {"bai999z": {"shots": [{"who": [], "ref": None, "img": img}]}}
