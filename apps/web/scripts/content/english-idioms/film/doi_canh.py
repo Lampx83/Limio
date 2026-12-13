@@ -78,6 +78,9 @@ def check_answer(film, i, new, tags, idiom):
         return ["answer with JSON: action, before, after, animals"]
     bad = []
     needed = set(cast_of(film, i))
+    for k, form in (("action", "what is visible"), ("before", "first 3 silent seconds"), ("after", "reaction in the last 2 seconds")):
+        if form in new[k].lower():
+            bad.append(f"{k}: you copied the placeholder text; write what really happens in this scene")
     for k in ("action", "before", "after"):
         plain = re.sub(r"\{[ABC]\}", "Zed", new[k])
         if set(re.findall(r"\{([A-Z])\}", new[k])) - needed:

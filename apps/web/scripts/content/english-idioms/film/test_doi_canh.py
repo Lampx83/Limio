@@ -121,6 +121,17 @@ class BareLetters(unittest.TestCase):
         self.assertEqual(f["shots"][0]["after"], f"{TAGS['A']} hugs {TAGS['B']}")
 
 
+class EchoedTemplate(unittest.TestCase):
+    """13/12/2026, bai608a: Qwen chép nguyên câu mẫu «the first 3 silent seconds» làm lời tả clip."""
+
+    def test_the_answer_form_copied_back_is_refused(self):
+        for k, echo in (("before", "the first 3 silent seconds"), ("after", "The reaction in the last 2 seconds."), ("action", "what is visible")):
+            new = dict(action="{A} points at a red ball held by {B}", before="x", after="y", animals=0)
+            new[k] = echo
+            bad = doi_canh.check_answer(film(), 0, new, TAGS_B, "call it a day")
+            self.assertTrue(any("placeholder" in b for b in bad), k)
+
+
 class Hazard(unittest.TestCase):
     """Thầy 10/12/2026: không vẽ trẻ em trong cảnh nguy hiểm. Cảnh như vậy bị giữ lại, không vẽ và không dựng clip, đến khi viết lại."""
 
