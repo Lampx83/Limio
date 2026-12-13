@@ -1746,10 +1746,10 @@
      ],
      "ref": null,
      "img": "at the playground, the little curly-haired girl in a gray hooded windbreaker pushes a soft toy box across the ground while the big sunburnt farmer in an orange flannel shirt watches and the elegant woman with silver-streaked curls in a white lab coat smiles nearby; exactly three people",
-     "before": "the first 3 silent seconds",
+     "before": "the little curly-haired girl in a gray hooded windbreaker pushes the soft toy box slowly across the ground.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I break a sweat climbing high.",
-     "after": "the reaction in the last 2 seconds"
+     "after": "she wipes her forehead with her sleeve and the two grown-ups smile."
     }
    ],
    "heads": [
@@ -1795,6 +1795,27 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I break a sweat climbing high.",
      "after": "the little curly-haired girl in a gray hooded windbreaker reaches the top and waves."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "lời tả là câu mẫu bị chép lại"
+     ],
+     "who": [
+      "rosie_b17",
+      "joe_b17",
+      "amara_b17"
+     ],
+     "ref": null,
+     "img": "at the playground, the little curly-haired girl in a gray hooded windbreaker pushes a soft toy box across the ground while the big sunburnt farmer in an orange flannel shirt watches and the elegant woman with silver-streaked curls in a white lab coat smiles nearby; exactly three people",
+     "before": "the first 3 silent seconds",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I break a sweat climbing high.",
+     "after": "the reaction in the last 2 seconds"
     }
    ]
   },

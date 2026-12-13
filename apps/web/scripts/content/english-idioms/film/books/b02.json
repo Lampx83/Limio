@@ -848,11 +848,11 @@
       "oscar_b2"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap and the short sturdy boy in a yellow hooded track jacket share one tiny stool in oversized coats; exactly two people",
-     "before": "the first 3 silent seconds",
+     "img": "in a cozy living room, the tall bearded grandfather in an orange tweed cap and the short sturdy boy in a yellow hooded track jacket kneel on the rug building a little toy house out of soft sofa cushions; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket carries a soft cushion across the rug to the tall bearded grandfather in an orange tweed cap.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Make yourself at home.",
-     "after": "the reaction in the last 2 seconds"
+     "after": "the tall bearded grandfather in an orange tweed cap pats the top cushion and they both smile."
     },
     {
      "who": [
@@ -943,6 +943,26 @@
      ],
      "ref": null,
      "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap sits on a large soft beanbag with the short sturdy boy in a yellow hooded track jacket cuddling beside him; exactly two people",
+     "before": "the first 3 silent seconds",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Make yourself at home.",
+     "after": "the reaction in the last 2 seconds"
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "lời tả là câu mẫu bị chép lại"
+     ],
+     "who": [
+      "arthur_b2",
+      "oscar_b2"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap and the short sturdy boy in a yellow hooded track jacket share one tiny stool in oversized coats; exactly two people",
      "before": "the first 3 silent seconds",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Make yourself at home.",
