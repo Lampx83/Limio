@@ -630,12 +630,16 @@ def redo_scene(key, problems):
         import doi_canh                                             # bản chạy Book 1 không có: phim Book 1 viết tay
         entry = verdicts.get(key) or {}
         if not doi_canh.due(key, entry): return
-        if problems == [soat.SCRIBBLE] and not soat.paper_scene(key): return      # biển nền: viết lại cảnh không xoá được, chỉ đổi hạt giống
-        film = doi_canh.rewrite(key, problems)
+        if problems == [soat.SCRIBBLE] and not soat.paper_scene(key):   # biển nền: viết lại cảnh hay đổi hạt giống không xoá được
+            film, changed = doi_canh.plain_place(key, lambda k: soat.passed(k, verdicts, md5))
+            keys = [f"{doi_canh.split(key)[0]}-{FRAMES[j]}" for j in changed]
+            if not keys: return
+        else:
+            film, keys = doi_canh.rewrite(key, problems), [key]
     except Exception as e:                                          # Qwen bận hay viết không đạt: lần trượt sau thử lại
         print("chưa đổi được đề", key, type(e).__name__, str(e)[:200], flush=True); return
     if not film: return
-    adopt_scene(key, film)
+    for k in keys: adopt_scene(k, film)
     entry["tries"] = 0
     save(SOAT, verdicts)
     print("đổi đề", key, flush=True)

@@ -225,5 +225,38 @@ class Cap(unittest.TestCase):
         self.assertFalse(doi_canh.due("bai609a-den", {"ok": True, "fails": 3}))
 
 
+class PlainPlace(unittest.TestCase):
+    """13/12/2026: nơi công cộng làm máy vẽ tự thêm biển chữ méo; đổi nơi chốn thì sạch 9/10, đổi hạt giống hay dặn «biển trơn» thì không."""
+
+    def film(self):
+        img = lambda ref: f"at the outdoor fruit market, {'the same scene' if ref else 'the girl smiles'}; exactly one person"
+        return {"shots": [{"ref": None, "img": img(None)}, {"ref": None, "img": img(None)}, {"ref": "F", "img": img("F")}, {"ref": None, "img": img(None)}]}
+
+    def test_the_frame_and_everything_drawn_from_it_move_together(self):
+        film = self.film()
+        self.assertEqual(doi_canh.move_to_plain_place(film, 1, passed=lambda i: False), [1, 2])
+        new = doi_canh.PLAIN_PLACES["at the outdoor fruit market"]
+        self.assertTrue(film["shots"][1]["img"].startswith(new + ", ") and film["shots"][2]["img"].startswith(new + ", "))
+        self.assertTrue(film["shots"][0]["img"].startswith("at the outdoor fruit market"))
+
+    def test_a_continued_scene_moves_its_source_with_it(self):
+        self.assertEqual(doi_canh.move_to_plain_place(self.film(), 2, passed=lambda i: False), [1, 2])
+
+    def test_nothing_moves_when_a_frame_of_the_group_is_already_accepted(self):
+        film = self.film()
+        self.assertEqual(doi_canh.move_to_plain_place(film, 2, passed=lambda i: i == 1), [])
+        self.assertEqual(film, self.film())
+
+    def test_a_place_that_is_already_plain_stays(self):
+        film = {"shots": [{"ref": None, "img": "on a sandy beach, she waves; exactly one person"}]}
+        self.assertEqual(doi_canh.move_to_plain_place(film, 0, passed=lambda i: False), [])
+
+    def test_the_new_places_draw_no_signs_and_hold_no_danger(self):
+        for new in doi_canh.PLAIN_PLACES.values():
+            self.assertFalse(kiem_de.public_place(f"{new}, x"), new)
+            self.assertIsNone(kiem_de.DANGER.search(new), new)
+            self.assertNotIn(new, doi_canh.PLAIN_PLACES)
+
+
 if __name__ == "__main__":
     unittest.main()

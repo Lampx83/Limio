@@ -908,7 +908,7 @@
       "grace_b3"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the tall woman in a burgundy blazer holds a giant foam cannon and aims it at a floating doughnut while the policewoman in a red utility jacket covers their eyes.; exactly two people",
+     "img": "in a cozy home kitchen with fresh bread on a wooden table, the tall woman in a burgundy blazer holds a giant foam cannon and aims it at a floating doughnut while the policewoman in a red utility jacket covers their eyes.; exactly two people",
      "before": "the tall woman in a burgundy blazer winds up the cannon and points it directly at the doughnut.",
      "voice": "a shrill gossipy older American woman",
      "en": "I will give it my best shot.",
@@ -1324,20 +1324,20 @@
       "pennington_b3"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the tall woman in a burgundy blazer and the farmer in a coral flannel shirt lift a heavy hay bale together while the tall woman in a burgundy blazer gestures with both hands.; exactly two people",
-     "before": "the tall woman in a burgundy blazer struggles alone with the bale, then the farmer in a coral flannel shirt steps in to help lift.",
+     "img": "on a grassy field beside plain striped tents and balloons, the tall woman in a burgundy blazer and the farmer in a coral flannel shirt lift a heavy hay bale together, each holding one end with both hands.; exactly two people",
+     "before": "the tall woman in a burgundy blazer and the farmer in a coral flannel shirt bend down and take hold of the two ends of the bale.",
      "voice": "a shrill gossipy older American woman",
      "en": "We join together to move this heavy thing.",
-     "after": "the tall woman in a burgundy blazer wipes sweat from forehead as the bale settles."
+     "after": "the tall woman in a burgundy blazer and the farmer in a coral flannel shirt straighten up with the bale and smile."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer lift a hay bale together on a grassy field; exactly two people",
-     "before": "the farmer in a coral flannel shirt and the tall woman in a burgundy blazer strain to lift the bale",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer stand side by side and push the hay bale across the grass with both hands, leaning forward.; exactly two people",
+     "before": "the farmer in a coral flannel shirt and the tall woman in a burgundy blazer put their hands on the bale and lean in.",
      "voice": "a slow rumbling rural American man",
      "en": "Let us pitch in to get it moving.",
-     "after": "the bale moves and they smile"
+     "after": "the bale slides forward and they smile at each other."
     },
     {
      "who": [
@@ -1391,6 +1391,43 @@
      "voice": "a slow rumbling rural American man",
      "en": "Let us pitch in to get it moving.",
      "after": "the farmer in a coral flannel shirt smiles as the wagon rolls forward easily."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "ảnh thừa cánh tay, khung nối chép y ảnh mẫu"
+     ],
+     "who": [
+      "joe_b3",
+      "pennington_b3"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall woman in a burgundy blazer and the farmer in a coral flannel shirt lift a heavy hay bale together while the tall woman in a burgundy blazer gestures with both hands.; exactly two people",
+     "before": "the tall woman in a burgundy blazer struggles alone with the bale, then the farmer in a coral flannel shirt steps in to help lift.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We join together to move this heavy thing.",
+     "after": "the tall woman in a burgundy blazer wipes sweat from forehead as the bale settles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "ảnh thừa cánh tay, khung nối chép y ảnh mẫu"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer lift a hay bale together on a grassy field; exactly two people",
+     "before": "the farmer in a coral flannel shirt and the tall woman in a burgundy blazer strain to lift the bale",
+     "voice": "a slow rumbling rural American man",
+     "en": "Let us pitch in to get it moving.",
+     "after": "the bale moves and they smile"
     }
    ]
   },
