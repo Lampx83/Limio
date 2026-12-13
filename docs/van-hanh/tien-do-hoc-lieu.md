@@ -152,3 +152,21 @@ ssh 224 "docker exec feedbackme-postgres-1 psql -U feedbackme -d feedbackme -At 
 - Ngăn là tệp khoá `flock` ở `~/.cache/limio-cpu/ngan0..3.lock` (`apps/web/scripts/content/english-idioms/cpu_slot.py`, chép cạnh mã từng dịch vụ như `toi_luot.py`). Tiến trình chết thì ngăn tự nhả. Đổi số ngăn/luồng bằng `LIMIO_CPU_SLOTS`, `LIMIO_CPU_THREADS`. Không có `cpu_slot.py` cạnh mã thì dịch vụ vẫn chạy như cũ và in cảnh báo.
 - Đã gắn ở: ghép phim (`film/assemble.py`, `film/chen.py`, `-threads 8`), bài hát (`song/auto_song.py`), video dọc (`short/auto_shorts.py`), sách lật (`book/auto_book.py`), dựng video bài (`video/build.py`), thẻ giấy (`the/auto_cards.py`). Whisper `cpu_threads` đưa về 8.
 - 224 (8 lõi, chạy web production và DB) chỉ nhập bài lên web và cron; việc nhập từ các cron chạy lần lượt, mỗi lần một việc, qua khoá `flock -w` chung `/tmp/limio-nhap-224.lock`.
+
+## Trang «Duyệt nhanh» ảnh, phim English Idioms (13/12/2026)
+
+`https://limio.vn/read/english-idioms-xem/duyet.html` — người dạy khoá mở được; chấm cần tài khoản quản trị.
+Mỗi lần một cảnh: ảnh, phim (nếu đã quay), mô tả tiếng Anh và tiếng Việt, nút chọn lỗi. Mã ở `apps/web/scripts/content/english-idioms/xem/`
+(`duyet.html`, `duyet_build.py`, `duyet-publish.sh`); quy tắc chấm kiểm bằng `node --test duyet.test.mjs`.
+Làm mới dữ liệu (chưa tự động): `bash duyet-publish.sh`.
+
+Kết quả chấm lưu qua `/api/admin/content-notes` (`SiteSetting` khoá `content-note:english-idioms:<uuid>`):
+
+| Trường | Giá trị |
+|---|---|
+| `item` | `<mã phim>:frame-<den/F/T/P>` hoặc `<mã phim>:clip-<1..4>` |
+| `src` | tên tệp đã chấm, mang mã băm 10 ký tự đầu SHA-1 của tệp gốc trên 232: `duyetm/f-bai606a-F-<mã>.jpg` |
+| `text` | `[Đạt] …` hoặc `[Không đạt] Lỗi ảnh: …; …. <ghi chú>` |
+| `done` | `[Đạt]` lưu sẵn là đã xử lý; `[Không đạt]` để mở cho tới khi vẽ lại |
+
+Chương trình phim chưa đọc kết quả này để tự vẽ lại: phần đó cần nối (đọc góp ý mở, so mã băm với tệp hiện tại, vẽ lại kèm lời chê, đánh dấu đã xử lý).
