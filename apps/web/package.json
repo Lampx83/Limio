@@ -70,7 +70,7 @@
     "stripe": "^22.1.0",
     "tsx": "^4.19.2",
     "xlsx": "^0.18.5",
-    "zod": "^3.23.8"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",
