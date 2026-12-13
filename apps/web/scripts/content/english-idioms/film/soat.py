@@ -24,6 +24,7 @@ import books
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+DRAWS = 5                                               # một khung trượt liền từ ngần này lần thì thôi vẽ ngay, nghỉ rồi mới thử lại (13/12)
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
 MAX_SECONDS = 10                                         # vidgen-genai chỉ nhận clip 1–10 giây
 # Thầy 10/12/2026: không bao giờ bỏ cuộc, lỗi thì chạy lại cho đến khi xong; chỉ dừng khi cần admin quyết.
@@ -68,8 +69,10 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
        '"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; text on signs, posters, buses, books or clothes is NOT a subtitle>, '
        '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
-       '"child_in_danger": <true only if a child is inside or reaching into an oven, touching fire or a hot stove, holding a sharp knife, '
-       'climbing a tree or furniture, standing on a chair or another high place, or floating on water>, '
+       '"child_in_danger": <true only if a child (not an adult) is in real danger: inside or reaching into an oven, standing beside an open oven '
+       'or right beside a stove with a pot on it, touching fire or a hot stove, holding a sharp knife, climbing a tree or furniture, standing or sitting '
+       'on a chair, stool, ladder or another high place, floating on water, or a long or heavy object such as a plank or a box is held above or right '
+       'next to a small child\'s head>, '
        '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
        '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
        'false if his hair is short and neat or hidden, null if there is no such man>}')
@@ -174,10 +177,14 @@ def record(state, seeds, key, md5, problems, have):
     tries = entry.get("tries", 0)
     entry.update(md5=md5, ok=not problems, problems=problems)
     entry.pop("review", None)
-    if not problems: return
+    if not problems:
+        entry.pop("fails", None); return
     source = source_of(key)
+    entry["fails"] = entry.get("fails", 0) + 1
+    if split(key)[1][:1] != "c" and entry["fails"] >= DRAWS:
+        entry.update(review=True, review_at=time.time()); return
     if tries >= TRIES:
-        if entry.get("tier", 0) or not source or not checkable(source):
+        if entry.get("tier", 0) or not source or not checkable(source) or split(key)[1][:1] != "c":   # khung tĩnh không kéo khung nguồn đã đạt ra vẽ lại (13/12)
             entry.update(review=True, review_at=time.time())          # nghỉ một lúc, retry_reviews sẽ cho làm lại
             return
         entry.update(tier=1, tries=0)                       # vòng leo thang: vẽ lại khung nguồn, clip/khung này có thêm TRIES lượt

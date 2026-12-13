@@ -1,5 +1,5 @@
 """Chạy: python3 -m unittest test_worker (trong thư mục film). Không gọi Vidgen: thay mô-đun vidgen bằng bản rỗng."""
-import os, sys, tempfile, types, unittest
+import contextlib, io, os, sys, tempfile, types, unittest, urllib.error
 
 fake = types.ModuleType("vidgen")
 fake.call = lambda *a, **k: None
@@ -167,7 +167,7 @@ class FramesOnFit1Test(unittest.TestCase):
                 self.n += 1; return {"id": f"up{self.n}"}
             if method == "POST" and path == "/images":
                 self.n += 1; self.rows[f"img{self.n}"] = {"id": f"img{self.n}", "state": "queued"}; return {"ids": [f"img{self.n}"]}
-            if method == "GET" and path == "/images": return {"items": list(self.rows.values())}
+            if method == "GET" and path.split("?")[0] == "/images": return {"items": list(self.rows.values())}
             if method == "GET" and path.endswith("/file"): return b"jpeg"
             if method == "POST" and path == "/jobs": return {"jobs": [{"id": f"j{n}"} for n in range(len(body["jobs"]))]}
             return {}
@@ -305,6 +305,179 @@ class ReviveFailedJobsTest(unittest.TestCase):
             return {"jobs": self.failed}
         worker.call = call
         self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 0)
+
+
+def refused(text, code=400):
+    return urllib.error.HTTPError("u", code, "Bad Request", None, io.BytesIO(text.encode()))
+
+
+class OneBadFrameDoesNotStopTheQueueTest(unittest.TestCase):
+    """13/12/2026: một POST /images bị 400 ném ra khỏi vòng lặp, các khung sau không được gửi và nhật ký chỉ ghi «Bad Request»."""
+
+    def setUp(self):
+        names = ("st", "save", "via_api", "blocked", "submit_image", "IMAGES_VIA", "API_INFLIGHT")
+        self.old = {n: getattr(worker, n) for n in names}
+        self.order, worker.soat.order = worker.soat.order, lambda keys, *a: list(keys)
+        worker.st, worker.save, worker.IMAGES_VIA, worker.API_INFLIGHT = {}, lambda *a, **k: None, "vidgen", 2
+        worker.via_api, worker.blocked = (lambda k: True), (lambda k: None)
+        self.tried = []
+
+    def tearDown(self):
+        for n, v in self.old.items(): setattr(worker, n, v)
+        worker.soat.order = self.order
+
+    def pump(self, error_for):
+        def submit(k):
+            self.tried.append(k)
+            if k in error_for: raise error_for[k]
+            worker.st[k] = {"img": "i-" + k}
+        worker.submit_image = submit
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): worker.pump_images(["a", "b", "c", "d"])
+        return out.getvalue()
+
+    def test_the_frames_after_a_refused_one_are_still_sent(self):
+        log = self.pump({"a": refused('{"error": "đề quá dài"}')})
+        self.assertEqual(self.tried, ["a", "b", "c"])
+        self.assertEqual(worker.st["a"]["tries"], 1)
+        self.assertIn("đề quá dài", log)
+
+    def test_a_full_library_stops_the_round_and_blames_no_frame(self):
+        log = self.pump({"a": refused('{"error": "Thư viện tối đa 3000 ảnh; xoá bớt ảnh cũ."}')})
+        self.assertEqual(self.tried, ["a"])
+        self.assertNotIn("a", worker.st)
+        self.assertIn("Thư viện tối đa", log)
+
+    def test_a_server_error_waits_for_the_next_round(self):
+        self.pump({"a": refused("lỗi máy chủ", 502)})
+        self.assertEqual(self.tried, ["a"])
+        self.assertEqual(worker.st, {})
+
+
+class CloseOldNotesTest(unittest.TestCase):
+    """Ghi chú «SẼ TỰ LÀM LẠI» nằm chờ mãi (241 việc): khung đã soát đạt thì huỷ ghi chú, không xoá."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.soat.passed, dict(worker.noted))
+        self.calls = []
+        jobs = [{"id": "n1", "kind": "idiom-note", "params": {"key": "bai609a-den"}},
+                {"id": "n2", "kind": "idiom-note", "params": {"key": "bai609a-F"}},
+                {"id": "n3", "kind": "idiom-note", "params": {"key": "bai609a-F"}},
+                {"id": "f1", "kind": "idiom-film", "params": {"key": "bai609a-den"}}]
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path))
+            return {"jobs": jobs}
+        worker.call, worker.soat.passed = call, lambda key, *a: key == "bai609a-den"
+        worker.noted["asked"] = 0.0
+
+    def tearDown(self):
+        worker.call, worker.soat.passed = self.old[:2]
+        worker.noted.update(self.old[2])
+
+    def test_notes_of_passed_frames_and_older_duplicates_are_cancelled(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(worker.close_notes(now=10000), 2)
+        self.assertEqual([p for m, p in self.calls if m == "DELETE"], ["/jobs/n1", "/jobs/n2"])
+
+    def test_a_long_backlog_is_closed_a_batch_at_a_time(self):
+        jobs = [{"id": f"n{i}", "kind": "idiom-note", "params": {"key": f"k{i}"}} for i in range(90)]
+        worker.call = lambda method, path, body=None, **kw: (self.calls.append((method, path)), {"jobs": jobs})[1]
+        worker.soat.passed = lambda *a: True
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(worker.close_notes(now=10000), worker.NOTES_A_ROUND)
+
+    def test_it_does_not_ask_on_every_round(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            worker.close_notes(now=10000)
+            worker.close_notes(now=10060)
+        self.assertEqual(sum(1 for m, _ in self.calls if m == "GET"), 1)
+
+
+class RedoSceneTest(unittest.TestCase):
+    """Khung trượt lần thứ ba: máy đổi đề rồi vẽ theo đề mới ngay, không chờ khởi động lại."""
+
+    def setUp(self):
+        import doi_canh
+        self.mod = doi_canh
+        self.old = (doi_canh.rewrite, worker.save, dict(worker.verdicts), worker.LESSON_FILMS.get("bai999a"))
+        shot = dict(who=["claire_b9", "ben_b9"], ref=None, img="đề mới", before="b", voice="v", en="Hi!", after="a")
+        self.film = dict(shots=[shot] * 4, heads=[[2, 0]] * 4)
+        worker.LESSON_FILMS["bai999a"] = dict(shots=["cũ"] * 4)
+        worker.save = lambda *a, **k: None
+        self.asked = []
+        doi_canh.rewrite = lambda key, why: self.asked.append((key, why)) or self.film
+
+    def tearDown(self):
+        self.mod.rewrite, worker.save = self.old[:2]
+        worker.verdicts.clear(); worker.verdicts.update(self.old[2])
+        worker.LESSON_FILMS.pop("bai999a", None)
+        worker.soat.EXPECT.pop("bai999a-den", None)
+
+    def redo(self, fails):
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": fails, "tries": 3}
+        with contextlib.redirect_stdout(io.StringIO()): worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+        return worker.verdicts["bai999a-den"]
+
+    def test_the_third_failure_swaps_in_the_new_scene(self):
+        entry = self.redo(3)
+        self.assertEqual(worker.LESSON_FILMS["bai999a"]["shots"][0]["img"], "đề mới")
+        self.assertEqual(worker.soat.EXPECT["bai999a-den"]["people"], (2, 2))
+        self.assertEqual(entry["tries"], 0)
+
+    def test_before_that_only_the_seed_changes(self):
+        self.redo(2)
+        self.assertEqual(self.asked, [])
+
+    def test_a_failed_rewrite_leaves_everything(self):
+        self.mod.rewrite = lambda key, why: None
+        self.assertEqual(self.redo(3)["tries"], 3)
+        self.assertEqual(worker.LESSON_FILMS["bai999a"]["shots"][0], "cũ")
+
+
+class AskByIdTest(unittest.TestCase):
+    """Vidgen 0.207: GET /images?ids=… (tối đa 200) trả đúng các ảnh đang chờ, không phải tải cả thư viện mỗi vòng."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.st, worker.IMAGES_VIA, worker.blocked, worker.image_failed)
+        self.paths, self.failed = [], []
+        worker.IMAGES_VIA, worker.blocked = "vidgen", lambda k: "chờ"
+        worker.st = {f"k{i}": {"img": f"m{i}"} for i in range(250)}
+        worker.image_failed = lambda k, msg: self.failed.append(k)
+        def call(method, path, body=None, **kw):
+            self.paths.append(path)
+            return {"items": [{"id": i, "state": "queued"} for i in path.split("ids=")[1].split(",") if i != "m7"]}
+        worker.call = call
+
+    def tearDown(self):
+        worker.call, worker.st, worker.IMAGES_VIA, worker.blocked, worker.image_failed = self.old
+
+    def test_only_the_waiting_pictures_are_asked_for_200_at_a_time(self):
+        worker.pump_images([f"k{i}" for i in range(250)])
+        self.assertEqual([len(p.split("ids=")[1].split(",")) for p in self.paths], [200, 50])
+        self.assertEqual(self.failed, ["k7"])                       # không trả về nghĩa là ảnh không còn
+
+
+class HeldSceneTest(unittest.TestCase):
+    """Cảnh trẻ em có thể gặp nguy: không gửi vẽ khung, không dựng clip, ảnh đang vẽ dở cũng không nhận (13/12/2026)."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.st, worker.IMAGES_VIA, worker.HELD, worker.save, worker.needs)
+        worker.HELD, worker.save, worker.needs = {"bai999a-F"}, lambda *a, **k: None, lambda k: None
+        self.paths = []
+        worker.call = lambda method, path, body=None, **kw: self.paths.append(path) or {"items": [{"id": "m1", "state": "done"}]}
+        worker.IMAGES_VIA, worker.st = "vidgen", {"bai999a-F": {"img": "m1"}}
+
+    def tearDown(self):
+        worker.call, worker.st, worker.IMAGES_VIA, worker.HELD, worker.save, worker.needs = self.old
+
+    def test_the_frame_and_the_clip_made_from_it_are_blocked(self):
+        self.assertTrue(worker.blocked("bai999a-F"))
+        self.assertTrue(worker.blocked("bai999a-c2"))               # clip thứ 2 dựng từ khung F
+
+    def test_a_picture_already_being_drawn_is_dropped(self):
+        with contextlib.redirect_stdout(io.StringIO()): worker.pump_images(["bai999a-F"])
+        self.assertNotIn("bai999a-F", worker.st)
+        self.assertFalse(any("/file" in p for p in self.paths))
 
 
 if __name__ == "__main__":

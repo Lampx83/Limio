@@ -1,0 +1,2406 @@
+{
+ "v": 2,
+ "book": 29,
+ "name": "Never Give Up",
+ "cast": [
+  "rosie",
+  "jasper",
+  "oscar",
+  "joe",
+  "pennington",
+  "grace",
+  "nina",
+  "marcus",
+  "penny",
+  "hobbs",
+  "biscuit",
+  "clover"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "a white corduroy jumper dress with tan side panels, paired with tan knee-high socks and white sneakers, accented by a tan sash belt.",
+   "tag": "the little girl with a white corduroy jumper dress"
+  },
+  "jasper": {
+   "outfit": "a yellow oversized varsity jacket with cream stripes on the sleeves, cream cargo pants, and yellow high-top sneakers with white soles.",
+   "tag": "the lanky boy with a yellow varsity jacket"
+  },
+  "oscar": {
+   "outfit": "a lavender hooded windbreaker with blue denim sleeves, blue denim shorts with lavender trim, and lavender canvas sneakers with white laces.",
+   "tag": "the short boy with a lavender hooded windbreaker"
+  },
+  "joe": {
+   "outfit": "a burgundy flannel button-down shirt with khaki stripes, khaki cargo pants held by burgundy suspenders, and burgundy rubber work boots.",
+   "tag": "the farmer with a burgundy flannel shirt"
+  },
+  "pennington": {
+   "outfit": "a sky blue tweed blazer with charcoal lapels, charcoal wide-leg trousers, and sky blue loafers with a small silver buckle.",
+   "tag": "the tall woman with a sky blue tweed blazer"
+  },
+  "grace": {
+   "outfit": "a coral utility jacket with tan pockets, tan cargo trousers, and coral work boots with tan soles, worn over a tan t-shirt.",
+   "tag": "the policewoman with a coral utility jacket"
+  },
+  "nina": {
+   "outfit": "a purple button-down blouse with cream cuffs, cream pleated trousers, and purple flats with a cream bow on the toe.",
+   "tag": "the woman with a purple button-down blouse"
+  },
+  "marcus": {
+   "outfit": "a royal blue polo shirt with blue denim trim on the collar, blue denim jeans, and royal blue sneakers with white laces.",
+   "tag": "the man with a royal blue polo shirt"
+  },
+  "penny": {
+   "outfit": "a navy trench coat with khaki lining, khaki slim-fit trousers, and navy loafers with a gold buckle detail.",
+   "tag": "the reporter with a navy trench coat"
+  },
+  "hobbs": {
+   "outfit": "an orange and white striped apron over a charcoal t-shirt, charcoal jeans, and orange slip-on shoes with white soles.",
+   "tag": "the produce seller with an orange striped apron"
+  },
+  "biscuit": {
+   "outfit": "a pink collar with a tan tag, and a tan bandana with pink stripes tied around its neck.",
+   "tag": "the mongrel with a pink collar"
+  },
+  "clover": {
+   "outfit": "a green leather halter with cream stitching, and a cream bandana tied loosely around its neck.",
+   "tag": "the pony with a green leather halter"
+  }
+ },
+ "films": {
+  "bai741b": {
+   "idiom": "dash someone's hopes",
+   "hl": "You just dash my hopes!",
+   "en": "to destroy someone's expectations or dreams",
+   "sense_en": "stop a dream from happening",
+   "ask_en": "Can we dash hopes like a ball?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the short boy with a lavender hooded windbreaker holds a bouncy ball and throws it at a giant soft cloud shaped like a dream; the cloud pops while the policewoman with a coral utility jacket stands nearby; exactly two people",
+     "before": "the short boy with a lavender hooded windbreaker looks excited and runs forward with the ball.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "You just dash my hopes!",
+     "after": "the short boy with a lavender hooded windbreaker looks surprised while the cloud dissolves into dust."
+    },
+    {
+     "who": [
+      "oscar_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the policewoman with a coral utility jacket points at a muddy path blocking a bridge while the short boy with a lavender hooded windbreaker looks at a compass in his hands.; exactly two people",
+     "before": "the policewoman with a coral utility jacket puts a hand on the short boy with a lavender hooded windbreaker's shoulder.",
+     "voice": "a firm friendly American policewoman",
+     "en": "This mud stops your plan to cross.",
+     "after": "the short boy with a lavender hooded windbreaker nods and looks at the mud."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the short boy with a lavender hooded windbreaker pulls a loose string on a toy box, making a toy truck fall over just as he reached for it, while the policewoman with a coral utility jacket stands nearby; exactly two people",
+     "before": "the short boy with a lavender hooded windbreaker reaches out with both hands.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "That string will dash my hopes.",
+     "after": "the short boy with a lavender hooded windbreaker shakes his head slowly."
+    },
+    {
+     "who": [
+      "oscar_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the policewoman with a coral utility jacket holds a box and gently pushes it away from the short boy with a lavender hooded windbreaker who is reaching for it.; exactly two people",
+     "before": "the short boy with a lavender hooded windbreaker smiles and stretches out an arm.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Please do not dash my hopes today.",
+     "after": "the short boy with a lavender hooded windbreaker sits back and smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'dash someone's hopes' refers to destroying expectations or dreams, not a physical object falling over due to a loose string. The situation describes a minor physical accident, which",
+    "line 4: The character speaking is Oscar, but the dialogue attributes the line to Oscar while the prompt description says 'oscar says'. However, the core issue is the context: Grace gently pushing a bo"
+   ]
+  },
+  "bai741c": {
+   "idiom": "stiff upper lip",
+   "hl": "stiff upper lip",
+   "en": "to remain calm and not show emotion, especially in difficult situations",
+   "sense_en": "stay calm and don't show fear",
+   "ask_en": "Is this a real or silly chin?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b29",
+      "hobbs_b29"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall woman with a sky blue tweed blazer stands with a wooden block stuck to her chin, while the produce seller with an orange striped apron holds a rubber band to pull it, making the tall woman with a sky blue tweed blazer look like a stiff statue.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer freezes in a funny pose with a block on her chin while the produce seller with an orange striped apron prepares to pull a rubber band.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I must keep a stiff upper lip.",
+     "after": "the produce seller with an orange striped apron laughs and gently removes the wooden block from the tall woman with a sky blue tweed blazer's chin."
+    },
+    {
+     "who": [
+      "pennington_b29",
+      "hobbs_b29"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall woman with a sky blue tweed blazer drops a heavy toolbox, looks shocked, then smiles calmly while the produce seller with an orange striped apron helps pick it up.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer drops a toolbox and jumps back, then quickly composes herself with a calm smile.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Just stay calm and keep your chin up.",
+     "after": "the tall woman with a sky blue tweed blazer nods and gives a small wave while the produce seller with an orange striped apron lifts the box."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the tall woman with a sky blue tweed blazer pretends to fall off a bike, lands on a soft mat, and smiles without making a loud noise while the produce seller with an orange striped apron watches.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer leans back as if falling, lands softly on a mat, and keeps a brave face.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I will keep a stiff upper lip.",
+     "after": "the produce seller with an orange striped apron claps happily and helps the tall woman with a sky blue tweed blazer stand up."
+    },
+    {
+     "who": [
+      "pennington_b29",
+      "hobbs_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall woman with a sky blue tweed blazer trips over a soft foam ball but stands up smiling, while the produce seller with an orange striped apron points and the pony with a green leather halter does a silly dance with its legs.; exactly two people and one pony",
+     "before": "the tall woman with a sky blue tweed blazer trips on a foam ball, the produce seller with an orange striped apron watches closely, and the pony with a green leather halter the pony hops in a funny circle.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Good job keeping a stiff upper lip.",
+     "after": "the tall woman with a sky blue tweed blazer laughs, the produce seller with an orange striped apron pats the tall woman with a sky blue tweed blazer's shoulder, and the pony with a green leather halter bows politely."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The phrase 'keep your chin up' is an idiom meaning 'stay hopeful,' not a plain-word explanation of 'stiff upper lip' (which means 'remain calm and not show emotion'). This fails criterion (d)."
+   ]
+  },
+  "bai741d": {
+   "idiom": "fall from grace",
+   "hl": "He fell from grace",
+   "en": "to lose one's good reputation or status",
+   "sense_en": "Lose good reputation or status",
+   "ask_en": "Did the statue fall from grace?",
+   "shots": [
+    {
+     "who": [
+      "joe_b29",
+      "rosie_b29"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the farmer with a burgundy flannel shirt holds a statue on a tall stack of crates while the little girl with a white corduroy jumper dress points up at it.; exactly two people",
+     "before": "the farmer with a burgundy flannel shirt carefully lifts the statue onto the highest crate.",
+     "voice": "a slow rumbling rural American man",
+     "en": "He fell from grace.",
+     "after": "The statue tips and lands softly on a pile of hay."
+    },
+    {
+     "who": [
+      "joe_b29",
+      "rosie_b29"
+     ],
+     "ref": null,
+     "img": "at the county fair, the farmer with a burgundy flannel shirt points to a fallen plush toy on the ground near the little girl with a white corduroy jumper dress standing safely on the floor; exactly two people",
+     "before": "the farmer with a burgundy flannel shirt gestures toward the fallen toy",
+     "voice": "a slow rumbling rural American man",
+     "en": "He lost his top spot.",
+     "after": "the little girl with a white corduroy jumper dress looks at the toy on the ground"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: the farmer with a burgundy flannel shirt in burgundy flannel and the little girl with a white corduroy jumper dress in white corduroy watch a soft trophy roll from a low table into a bucket on the floor; exactly two people",
+     "before": "the farmer with a burgundy flannel shirt and the little girl with a white corduroy jumper dress stand safely on the ground watching the trophy",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "He fell from grace today.",
+     "after": "the little girl with a white corduroy jumper dress points at the fallen trophy while the farmer with a burgundy flannel shirt shakes his head"
+    },
+    {
+     "who": [
+      "joe_b29",
+      "rosie_b29",
+      "jasper_b29"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the lanky boy with a yellow varsity jacket walks past the farmer with a burgundy flannel shirt and the little girl with a white corduroy jumper dress, holding a deflated balloon that drops to the ground.; exactly three people",
+     "before": "the lanky boy with a yellow varsity jacket holds the balloon up, then lets it slip.",
+     "voice": "a dry bored American teenage boy",
+     "en": "He fell from grace fast.",
+     "after": "the lanky boy with a yellow varsity jacket smiles and picks up the balloon from the sidewalk."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The pronoun 'He' is incorrect because Jasper is the speaker referring to himself; a child would say 'I fell from grace fast.'"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: high shelf. Keep every child away from that"
+     ],
+     "who": [
+      "joe_b29",
+      "rosie_b29"
+     ],
+     "ref": null,
+     "img": "at the county fair, the farmer with a burgundy flannel shirt stands next to the little girl with a white corduroy jumper dress in front of a wobbly high shelf of plush toys.; exactly two people",
+     "before": "The shelf shakes as a heavy bear is placed on top.",
+     "voice": "a slow rumbling rural American man",
+     "en": "He lost his top spot.",
+     "after": "The bear slides down and lands gently on the floor."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: high shelf. Keep every child away from that"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: the farmer with a burgundy flannel shirt and the little girl with a white corduroy jumper dress watch a trophy drop into a soft bucket.; exactly two people",
+     "before": "A shiny trophy falls from a high shelf into the bucket.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "He fell from grace today.",
+     "after": "The trophy lands with a soft thud inside the bucket."
+    }
+   ]
+  },
+  "bai741e": {
+   "idiom": "put a brave face on",
+   "hl": "put a brave face on",
+   "en": "to try to appear happy or confident despite feeling sad or worried",
+   "sense_en": "act happy when sad",
+   "ask_en": "Can a pony wear a mask?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in the school gym, the man with a royal blue polo shirt wears a giant clown mask on his head while the pony with a green leather halter wears a tiny painted smile on its forehead.; exactly one person and one pony",
+     "before": "the man with a royal blue polo shirt holds the mask up to show it to the camera.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I will put a brave face on.",
+     "after": "the pony with a green leather halter giggles and nudges the mask with its nose."
+    },
+    {
+     "who": [
+      "marcus_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the man with a royal blue polo shirt sits with a sad look as the pony with a green leather halter gently places a soft, colorful ribbon on the man with a royal blue polo shirt's shoulder.; exactly one person and one pony",
+     "before": "the man with a royal blue polo shirt sighs deeply while looking down at the floorboards.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Just smile when you feel scared.",
+     "after": "the man with a royal blue polo shirt smiles faintly as the pony with a green leather halter wags its tail happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the man with a royal blue polo shirt stands next to a pile of soft pillows and puts a brave face on while the pony with a green leather halter does a silly somersault.; exactly one person and one pony",
+     "before": "the man with a royal blue polo shirt pretends to be brave before a big, fluffy cloud.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Let me put a brave face on.",
+     "after": "the pony with a green leather halter laughs and nudges the man with a royal blue polo shirt with its wet nose."
+    },
+    {
+     "who": [
+      "marcus_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the man with a royal blue polo shirt quietly puts a brave face on while the pony with a green leather halter balances a stack of soft books on its head.; exactly one person and one pony",
+     "before": "the man with a royal blue polo shirt takes a deep breath before opening the big door.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I need to put a brave face on.",
+     "after": "the pony with a green leather halter winks and drops a book softly on the rug."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The explanation 'Just smile when you feel scared' is too simplistic and misses the core meaning of the idiom, which is to hide sadness or worry, not just to smile. A better sentence is: 'It me",
+    "line 3: The scene shows {A} standing next to pillows and {B} doing a somersault, which does not depict {A} feeling sad or worried while trying to hide it. The idiom requires an internal struggle that ",
+    "line 4: The scene shows {A} quietly putting a brave face on while {B} balances books, which lacks the context of {A} feeling sad or worried. The idiom implies an emotional state being concealed. A bet"
+   ]
+  },
+  "bai741f": {
+   "idiom": "jump out of one's skin",
+   "hl": "jump out of my skin",
+   "en": "to be extremely frightened by a sudden surprise",
+   "sense_en": "extremely frightened by surprise",
+   "ask_en": "Does he really jump out?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short boy with a lavender hooded windbreaker stands on a sand dune as a large beach ball suddenly bounces up, lifting the short boy with a lavender hooded windbreaker off the ground so his feet dangle in the air while the mongrel with a pink collar looks up with a wagging tail; exactly one person and one dog",
+     "before": "the short boy with a lavender hooded windbreaker looks down at the sand while the mongrel with a pink collar sniffs near his feet.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I almost jump out of my skin!",
+     "after": "the short boy with a lavender hooded windbreaker lands back on the sand and laughs while the mongrel with a pink collar wags his tail faster."
+    },
+    {
+     "who": [
+      "oscar_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the short boy with a lavender hooded windbreaker sits at the table while the mongrel with a pink collar barks softly at a shadow under the table, causing the short boy with a lavender hooded windbreaker to pull his chair back quickly with a wide smile; exactly one person and one dog",
+     "before": "the short boy with a lavender hooded windbreaker is eating an apple while the mongrel with a pink collar stares intently at the floor.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "That loud bark scared me so much.",
+     "after": "the short boy with a lavender hooded windbreaker pets the mongrel with a pink collar and relaxes back into the chair."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the short boy with a lavender hooded windbreaker reaches for a cookie jar and the mongrel with a pink collar sneezes loudly, making the short boy with a lavender hooded windbreaker jump backward so hard he bumps the table leg; exactly one person and one dog",
+     "before": "the short boy with a lavender hooded windbreaker reaches for a jar while the mongrel with a pink collar sleeps quietly on the rug.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I almost jumped out of my skin!",
+     "after": "the short boy with a lavender hooded windbreaker laughs and picks up the cookie while the mongrel with a pink collar wakes up."
+    },
+    {
+     "who": [
+      "oscar_b29",
+      "biscuit_b29",
+      "joe_b29"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the farmer with a burgundy flannel shirt stands by the pond feeding ducks when the mongrel with a pink collar runs up and barks, making the farmer with a burgundy flannel shirt drop his bread basket and jump high in the air.; exactly two people and one dog",
+     "before": "the farmer with a burgundy flannel shirt stands still watching ducks while the mongrel with a pink collar runs toward them.",
+     "voice": "a slow rumbling rural American man",
+     "en": "That made me jump out of my skin!",
+     "after": "the farmer with a burgundy flannel shirt laughs and bends down to pet the mongrel with a pink collar while the ducks splash."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "review": [
+    "line 1: The dialogue 'I almost jump out of my skin!' uses the wrong verb tense. Since the event just happened, a native speaker would use the past tense: 'I almost jumped out of my skin!'",
+    "line 2: The scene description contradicts the dialogue. The dialogue says 'That loud bark scared me so much,' but the picture description states B 'barks softly.' A soft bark would not cause the react",
+    "line 3: The scene description contains a logical error where the character {A} is described as 'standing nearby' while simultaneously 'reaching for a cookie jar' and 'jumping backward.' Additionally, "
+   ]
+  },
+  "bai742b": {
+   "idiom": "rise from the ashes",
+   "hl": "rise from the ashes",
+   "en": "to recover or start again after a failure, defeat, or destruction",
+   "sense_en": "start again after failure",
+   "ask_en": "How does the man get out of the ashes?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b29",
+      "rosie_b29"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the man with a royal blue polo shirt lifts a toy phoenix from a small pile of gray paper ash while the little girl with a white corduroy jumper dress watches safely on the floor; exactly two people",
+     "before": "the man with a royal blue polo shirt holds the paper pile and the toy bird still",
+     "voice": "a laid-back low-voiced American man",
+     "en": "He must rise from the ashes.",
+     "after": "the little girl with a white corduroy jumper dress claps with eyes wide as the man with a royal blue polo shirt points the bird upward"
+    },
+    {
+     "who": [
+      "marcus_b29",
+      "rosie_b29"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the man with a royal blue polo shirt wipes a spilled juice spot from the table while the little girl with a white corduroy jumper dress nods and smiles.; exactly two people",
+     "before": "the man with a royal blue polo shirt accidentally knocks over a juice glass and looks sad, then the little girl with a white corduroy jumper dress hands a napkin to help clean it.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We clean the mess and start fresh.",
+     "after": "the man with a royal blue polo shirt wipes the table and gives a thumbs up while the little girl with a white corduroy jumper dress takes a sip of milk."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: the man with a royal blue polo shirt holds a broken clay mug while the little girl with a white corduroy jumper dress points to a glue bottle on the table.; exactly two people",
+     "before": "the man with a royal blue polo shirt looks at a broken clay mug in disappointment while the little girl with a white corduroy jumper dress slides a glue bottle toward it.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "This mug can rise from the ashes.",
+     "after": "the man with a royal blue polo shirt sticks the pieces together and hugs the fixed mug."
+    },
+    {
+     "who": [
+      "marcus_b29",
+      "rosie_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the little girl with a white corduroy jumper dress sits on a hay bale while the mongrel with a pink collar chases a falling feather and jumps over a broken fence.; exactly two people and one dog",
+     "before": "the little girl with a white corduroy jumper dress watches a broken fence in the red barn while the mongrel with a pink collar runs around excitedly.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The fence can rise from the ashes.",
+     "after": "the little girl with a white corduroy jumper dress hugs the mongrel with a pink collar and the mongrel with a pink collar wags its tail while looking at the fence."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'rise from the ashes' implies recovering from total destruction or a major failure, but a broken clay mug is a minor object that can simply be 'fixed' or 'repaired.' Using the idiom "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: climb, ladder"
+     ],
+     "who": [
+      "marcus_b29",
+      "rosie_b29"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the man with a royal blue polo shirt stands inside a large glass box filled with soft gray stuffing while the little girl with a white corduroy jumper dress points at a tiny plastic ladder leaning against the box.; exactly two people",
+     "before": "the man with a royal blue polo shirt sits inside a soft gray box filled with fluffy stuffing, looking up with a confused smile while the little girl with a white corduroy jumper dress walks toward the box with a small plastic ladder.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "He must rise from the ashes.",
+     "after": "the little girl with a white corduroy jumper dress laughs and lifts the plastic ladder higher as the man with a royal blue polo shirt tries to climb out."
+    }
+   ]
+  },
+  "bai742d": {
+   "idiom": "bring down the curtain on",
+   "hl": "bring down the curtain on",
+   "en": "put a final stop to something that has lasted a while",
+   "sense_en": "stop something that lasted long",
+   "ask_en": "Does the pony pull the curtain?",
+   "shots": [
+    {
+     "who": [
+      "penny_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the reporter with a navy trench coat pulls a huge paper curtain over the pony with a green leather halter while the pony with a green leather halter stands on tiptoes wearing a tiny stage hat.; exactly one person and one pony",
+     "before": "the reporter with a navy trench coat holds a rope and points to the curtain covering the pony with a green leather halter.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "We bring down the curtain on this game.",
+     "after": "the pony with a green leather halter waves hooves playfully from behind the paper."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the reporter with a navy trench coat waves a hand to stop a long game of tag while the pony with a green leather halter rests with a juice box.; exactly one person and one pony",
+     "before": "the reporter with a navy trench coat raises a hand and the pony with a green leather halter stops running.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "We need to stop this game now.",
+     "after": "the pony with a green leather halter nods and drinks the juice happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: the reporter with a navy trench coat hangs a small cloth over a messy block tower while the pony with a green leather halter watches the blocks fall gently.; exactly one person and one pony",
+     "before": "the reporter with a navy trench coat drapes the cloth over the blocks and the pony with a green leather halter looks surprised.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Let us bring down the curtain on blocks.",
+     "after": "the pony with a green leather halter claps hooves softly as the blocks settle."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the reporter with a navy trench coat pulls a soft blanket over a tired dog while the pony with a green leather halter puts a paw over the blanket.; exactly one person and one pony",
+     "before": "the reporter with a navy trench coat tucks the blanket and the pony with a green leather halter looks sleepy.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "We bring down the curtain on play time.",
+     "after": "the pony with a green leather halter yawns and snuggles into the blanket."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'bring down the curtain on' implies a formal or definitive end to an event or period, not the physical act of knocking over a toy. The scene shows the blocks falling gently, which co",
+    "line 4: The idiom is used correctly here, but the phrasing 'We bring down the curtain on play time' is slightly unnatural for a child's immediate action. A native speaker would typically use the imper",
+    "line 1: The sentence 'We bring down the curtain on this game' uses the present simple tense for an action happening right now. In this context, a native speaker would use the imperative or future tens"
+   ]
+  },
+  "bai742e": {
+   "idiom": "go to the dogs",
+   "hl": "go to the dogs",
+   "en": "to decline in quality, condition, or value; to deteriorate or fail",
+   "sense_en": "things get bad or broken",
+   "ask_en": "Do bikes go to the dogs?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the little girl with a white corduroy jumper dress points at a bicycle that has turned into a pile of floppy dogs, while the pony with a green leather halter wears the bike's saddle as a hat.; exactly one person and one pony",
+     "before": "the little girl with a white corduroy jumper dress looks shocked as the pony with a green leather halter nudges a pile of dog toys that look exactly like the bike parts.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "This bike did go to the dogs.",
+     "after": "the little girl with a white corduroy jumper dress laughs and the pony with a green leather halter wags a toy tail."
+    },
+    {
+     "who": [
+      "rosie_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the little girl with a white corduroy jumper dress kicks a deflated soccer ball while the pony with a green leather halter tries to wear it as a helmet but keeps falling over.; exactly one person and one pony",
+     "before": "the little girl with a white corduroy jumper dress picks up the flat ball and the pony with a green leather halter nudges it with a soft nose.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Things fall apart when they get old.",
+     "after": "the little girl with a white corduroy jumper dress pats the pony with a green leather halter's head and they both smile."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the little girl with a white corduroy jumper dress shakes a broken toy robot while the pony with a green leather halter tries to eat the plastic arm.; exactly one person and one pony",
+     "before": "the little girl with a white corduroy jumper dress shows the robot to the pony with a green leather halter who looks confused.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "That toy will go to the dogs.",
+     "after": "the little girl with a white corduroy jumper dress hugs the sad robot and the pony with a green leather halter rests its head on the little girl with a white corduroy jumper dress's shoulder."
+    },
+    {
+     "who": [
+      "rosie_b29",
+      "clover_b29",
+      "hobbs_b29"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the produce seller with an orange striped apron looks at a rusty old tricycle while the little girl with a white corduroy jumper dress holds a plush dog that is falling apart.; exactly two people and one pony",
+     "before": "the produce seller with an orange striped apron shakes his head and the little girl with a white corduroy jumper dress shows the broken toy.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Old things will go to the dogs.",
+     "after": "the produce seller with an orange striped apron smiles and gives the little girl with a white corduroy jumper dress a new bandage for the toy."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'go to the dogs' describes a process of deterioration over time, not a prediction of immediate destruction. Saying 'That toy will go to the dogs' implies it hasn't started falling ap"
+   ]
+  },
+  "bai743a": {
+   "idiom": "make the running",
+   "hl": "make the running",
+   "en": "to take the lead or be the most active person",
+   "sense_en": "take the lead",
+   "ask_en": "Who is chasing the dog?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b29",
+      "joe_b29"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tall woman with a sky blue tweed blazer chases a large rubber chicken while the farmer with a burgundy flannel shirt laughs and holds a leash with a real dog.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer trips over the rubber chicken and slides across the porch floor.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I cannot make the running!",
+     "after": "the farmer with a burgundy flannel shirt hands the tall woman with a sky blue tweed blazer a towel to wipe the sweat from the tall woman with a sky blue tweed blazer's face."
+    },
+    {
+     "who": [
+      "pennington_b29",
+      "joe_b29"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the farmer with a burgundy flannel shirt organizes all the books on the shelf with speed while the tall woman with a sky blue tweed blazer watches and sips tea.; exactly two people",
+     "before": "the farmer with a burgundy flannel shirt runs back and forth grabbing books and placing them perfectly on the shelf.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I like to be the most active one.",
+     "after": "the tall woman with a sky blue tweed blazer smiles and nods while the farmer with a burgundy flannel shirt dusts off the farmer with a burgundy flannel shirt's hands."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the tall woman with a sky blue tweed blazer quickly stacks the returned books into a tall pile while the farmer with a burgundy flannel shirt watches a small hourglass.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer grabs books from the cart and places them on the shelf with surprising speed.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You make the running today.",
+     "after": "the farmer with a burgundy flannel shirt gives the tall woman with a sky blue tweed blazer a thumbs up and points to a quiet reading corner."
+    },
+    {
+     "who": [
+      "pennington_b29",
+      "joe_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall woman with a sky blue tweed blazer leads a group of soft balls in a relay race while the farmer with a burgundy flannel shirt cheers from the sidelines.; exactly two people and one dog",
+     "before": "the mongrel with a pink collar the mongrel with a pink collar runs ahead of the balls and trips over a soft ball.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Who makes the running now?",
+     "after": "the tall woman with a sky blue tweed blazer laughs and helps the mongrel with a pink collar up while the balls roll away."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai743b": {
+   "idiom": "put pen to paper",
+   "hl": "put pen to paper",
+   "en": "to start writing something down officially",
+   "sense_en": "start writing officially",
+   "ask_en": "Does this pen touch paper yet?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the lanky boy with a yellow varsity jacket tries to press a giant plastic fountain pen into a floating rubber duck while the policewoman with a coral utility jacket watches with a raised eyebrow.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket leans forward holding the giant pen toward the duck.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I need to put pen to paper.",
+     "after": "the policewoman with a coral utility jacket shakes head slowly as the duck bobs away."
+    },
+    {
+     "who": [
+      "jasper_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the lanky boy with a yellow varsity jacket holds a small blue notebook open while the policewoman with a coral utility jacket points at the blank pages with a serious look.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket looks confused at the empty notebook page.",
+     "voice": "a firm friendly American policewoman",
+     "en": "We must write down the rules now.",
+     "after": "the lanky boy with a yellow varsity jacket nods and grabs a small marker from their pocket."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the lanky boy with a yellow varsity jacket holds a small blue marker over a blank notebook page while the policewoman with a coral utility jacket smiles and watches.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket taps the marker against the notebook cover.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Time to put pen to paper.",
+     "after": "the policewoman with a coral utility jacket gives a thumbs up while the lanky boy with a yellow varsity jacket lowers the marker."
+    },
+    {
+     "who": [
+      "jasper_b29",
+      "grace_b29",
+      "oscar_b29"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short boy with a lavender hooded windbreaker holds a small blue marker over a blank notepad while the lanky boy with a yellow varsity jacket and the policewoman with a coral utility jacket watch from the side.; exactly three people",
+     "before": "the short boy with a lavender hooded windbreaker looks at the notepad then at the marker.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I will put pen to paper now.",
+     "after": "the lanky boy with a yellow varsity jacket and the policewoman with a coral utility jacket clap as the short boy with a lavender hooded windbreaker holds the marker steady."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai743c": {
+   "idiom": "another string to one's bow",
+   "hl": "another string to my bow",
+   "en": "an additional skill, resource, or option",
+   "sense_en": "extra skill or option",
+   "ask_en": "What is another string to my bow?",
+   "shots": [
+    {
+     "who": [
+      "penny_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the reporter with a navy trench coat holds a tiny toy bow with five colorful strings hanging loosely while the pony with a green leather halter pulls on the longest one with a confused look; exactly one person and one pony",
+     "before": "the reporter with a navy trench coat points to the tangled strings on the toy bow as the pony with a green leather halter looks at the excessive amount of strings.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I need another string to my bow.",
+     "after": "the pony with a green leather halter laughs and tries to untangle the extra strings with its hooves."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the reporter with a navy trench coat holds a tray of muffins while the pony with a green leather halter helps dust the flour with a soft cloth instead of using hands; exactly one person and one pony",
+     "before": "the reporter with a navy trench coat drops a spoon and looks worried while the pony with a green leather halter quickly grabs a nearby cloth to help.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "That helps because you have a useful skill.",
+     "after": "the reporter with a navy trench coat smiles and hands the pony with a green leather halter a muffin as the pony with a green leather halter happily accepts it."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the reporter with a navy trench coat holds a whisk while the pony with a green leather halter uses its tail to stir a large pot of dough as the oven warms; exactly one person and one pony",
+     "before": "The dough is too thick for the reporter with a navy trench coat alone so the pony with a green leather halter steps in with a soft tail.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You have another string to my bow.",
+     "after": "the pony with a green leather halter wiggles its tail happily while mixing the dough faster."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the reporter with a navy trench coat holds a watering can while the pony with a green leather halter uses its soft tail to carry a bouquet of flowers across the grass.; exactly one person and one pony",
+     "before": "the reporter with a navy trench coat runs out of hands to carry the heavy flowers so the pony with a green leather halter offers its tail.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Now I have another string to my bow.",
+     "after": "the pony with a green leather halter trots over the grass carrying the flowers with a proud smile."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom is misused; the speaker (Penny) says 'to my bow' but the context shows Clover is the one providing the skill, so it should be 'to your bow'. Additionally, the phrase 'another string ",
+    "line 4: The idiom is misused; Penny says 'Now I have another string to my bow,' implying Penny gained the skill, but the scene shows Clover carrying flowers with its tail. Penny is the one receiving h"
+   ]
+  },
+  "bai743e": {
+   "idiom": "rank and file",
+   "hl": "rank and file",
+   "en": "the ordinary members of an organization or group",
+   "sense_en": "ordinary members of a group",
+   "ask_en": "Are these ranks just boxes?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b29",
+      "oscar_b29"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the tall woman with a sky blue tweed blazer and the short boy with a lavender hooded windbreaker stand in a line formed by stacked cereal boxes that are taller than them.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer points at the tall boxes while the short boy with a lavender hooded windbreaker looks up with wide eyes.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We need the whole rank and file.",
+     "after": "the short boy with a lavender hooded windbreaker giggles and pushes a box over."
+    },
+    {
+     "who": [
+      "pennington_b29",
+      "oscar_b29"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall woman with a sky blue tweed blazer points to a long line of folded umbrellas waiting behind the short boy with a lavender hooded windbreaker.; exactly two people",
+     "before": "the short boy with a lavender hooded windbreaker looks confused at the long line while the tall woman with a sky blue tweed blazer gestures warmly.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Those are just the everyday helpers here.",
+     "after": "the short boy with a lavender hooded windbreaker nods and joins the back of the line."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the short boy with a lavender hooded windbreaker waves at a large bus while the line of folded umbrellas shifts closer to the curb, while the tall woman with a sky blue tweed blazer stands nearby.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer smiles and taps the short boy with a lavender hooded windbreaker's shoulder as the bus approaches.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "The rank and file is waiting to go.",
+     "after": "the tall woman with a sky blue tweed blazer gives a thumbs up to the bus."
+    },
+    {
+     "who": [
+      "pennington_b29",
+      "oscar_b29"
+     ],
+     "ref": null,
+     "img": "at the playground, the tall woman with a sky blue tweed blazer and the short boy with a lavender hooded windbreaker watch a group of soft blocks stacked on a play structure together.; exactly two people",
+     "before": "the short boy with a lavender hooded windbreaker runs to join the group while the tall woman with a sky blue tweed blazer stands nearby.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Everyone in the rank and file is playing.",
+     "after": "the short boy with a lavender hooded windbreaker waves back from the top of the slide."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'rank and file' refers to the ordinary members of a group, not a physical line of objects like umbrellas. The scene shows umbrellas shifting, which implies the objects themselves are"
+   ]
+  },
+  "bai744a": {
+   "idiom": "bet the farm",
+   "hl": "Do you bet the farm?",
+   "en": "to risk everything on a single outcome",
+   "sense_en": "risk everything on one thing",
+   "ask_en": "Are we betting a real farm?",
+   "shots": [
+    {
+     "who": [
+      "joe_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the farmer with a burgundy flannel shirt lifts a tiny cardboard tractor with one hand while the policewoman with a coral utility jacket holds a giant farm model.; exactly two people",
+     "before": "the farmer with a burgundy flannel shirt and the policewoman with a coral utility jacket look confused at a large toy farm on the grass.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Do you bet the farm?",
+     "after": "the policewoman with a coral utility jacket laughs and lowers the model as the tractor wobbles."
+    },
+    {
+     "who": [
+      "joe_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the policewoman with a coral utility jacket points to a single coin in a jar while the farmer with a burgundy flannel shirt looks at a pile of spare parts.; exactly two people",
+     "before": "the farmer with a burgundy flannel shirt and the policewoman with a coral utility jacket stand near a workbench with tools scattered around.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Risking all your coins on one try.",
+     "after": "the farmer with a burgundy flannel shirt nods slowly and puts the coin back in the jar."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the farmer with a burgundy flannel shirt holds up a single tire while the policewoman with a coral utility jacket shakes her head at a stack of old parts.; exactly two people",
+     "before": "the farmer with a burgundy flannel shirt and the policewoman with a coral utility jacket look at the tire and the pile of parts.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I could not bet the farm on this.",
+     "after": "the farmer with a burgundy flannel shirt puts the tire down and smiles."
+    },
+    {
+     "who": [
+      "joe_b29",
+      "grace_b29",
+      "jasper_b29"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the lanky boy with a yellow varsity jacket gestures to a brand new bike while the farmer with a burgundy flannel shirt and the policewoman with a coral utility jacket look at the shiny frame.; exactly three people",
+     "before": "the lanky boy with a yellow varsity jacket points to the bike and the farmer with a burgundy flannel shirt touches his cap.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I will not bet the farm here.",
+     "after": "the farmer with a burgundy flannel shirt and the policewoman with a coral utility jacket both give a thumbs up."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'I could not bet the farm on this' uses the wrong modal verb for the context. 'Could not' implies an inability or impossibility, whereas the idiom is about a conscious choice to avo",
+    "line 4: The phrasing 'I will not bet the farm here' is unnatural. The idiom is typically followed by the specific thing being risked (e.g., 'on this') or the outcome, not the location 'here'. Better s"
+   ]
+  },
+  "bai744c": {
+   "idiom": "have a bee in one's bonnet",
+   "hl": "You have a bee in your bonnet",
+   "en": "to be obsessed or very excited about a particular idea or subject",
+   "sense_en": "Obsessed with an idea",
+   "ask_en": "Is there a bee in that hat?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tall woman with a sky blue tweed blazer wears a large blue hat with a real bumblebee buzzing inside while the mongrel with a pink collar tries to lick the glass of a bookcase.; exactly one person and one dog",
+     "before": "The bumblebee bumps against the inside of the hat while the mongrel with a pink collar sniffs the air curiously.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You have a bee in your bonnet",
+     "after": "the mongrel with a pink collar barks happily at the buzzing sound inside the hat."
+    },
+    {
+     "who": [
+      "pennington_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall woman with a sky blue tweed blazer holds a red balloon while the mongrel with a pink collar chases a bouncing rubber ball across the floor.; exactly one person and one dog",
+     "before": "the tall woman with a sky blue tweed blazer points to the bouncing ball with excitement while the mongrel with a pink collar runs back and forth.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You are so excited about that ball",
+     "after": "the mongrel with a pink collar trips over the ball and rolls gently on the gym floor."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: the tall woman with a sky blue tweed blazer holds the red balloon and watches the mongrel with a pink collar try to catch a floating piece of paper.; exactly one person and one dog",
+     "before": "the mongrel with a pink collar jumps repeatedly trying to catch the paper while the tall woman with a sky blue tweed blazer smiles.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You really have a bee in your bonnet",
+     "after": "the mongrel with a pink collar catches the paper and spins in a happy circle."
+    },
+    {
+     "who": [
+      "pennington_b29",
+      "biscuit_b29",
+      "nina_b29"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the woman with a purple button-down blouse holds a small toy airplane while the mongrel with a pink collar chases a plastic toy bee on the floor.; exactly two people and one dog",
+     "before": "the woman with a purple button-down blouse looks at the toy plane and smiles as the mongrel with a pink collar runs around the porch.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "I have a bee in my bonnet",
+     "after": "the mongrel with a pink collar trips over the toy bee and lands softly on the wood."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "review": [
+    "line 3: The situation does not match the idiom's meaning. Pennington is watching Biscuit chase paper, but the idiom 'have a bee in one's bonnet' describes the person who is obsessed, not the observer."
+   ]
+  },
+  "bai744d": {
+   "idiom": "like a dog with two tails",
+   "hl": "like a dog with two tails",
+   "en": "extremely happy or pleased about something",
+   "sense_en": "extremely happy about something",
+   "ask_en": "Can a dog really have two tails?",
+   "shots": [
+    {
+     "who": [
+      "penny_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the reporter with a navy trench coat holds a cardboard cutout of a dog with two tails while the man with a royal blue polo shirt laughs and points at the silly prop.; exactly two people",
+     "before": "the reporter with a navy trench coat stands still holding the cutout while a duck waddles nearby.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "You look like a dog with two tails!",
+     "after": "the man with a royal blue polo shirt laughs and the reporter with a navy trench coat smiles back."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the reporter with a navy trench coat holds a large seashell while the man with a royal blue polo shirt smiles and gestures excitedly at the ocean.; exactly two people",
+     "before": "the reporter with a navy trench coat finds the shell and shows it to the man with a royal blue polo shirt.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I am so happy about this find.",
+     "after": "the man with a royal blue polo shirt nods and the reporter with a navy trench coat hugs the shell."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the reporter with a navy trench coat and the man with a royal blue polo shirt stand smiling broadly while holding a large kite.; exactly two people",
+     "before": "the reporter with a navy trench coat and the man with a royal blue polo shirt see the kite flying high.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We are like a dog with two tails.",
+     "after": "the reporter with a navy trench coat claps hands and the man with a royal blue polo shirt jumps."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the reporter with a navy trench coat and the man with a royal blue polo shirt sit at a table eating pie while smiling with full cheeks.; exactly two people",
+     "before": "the reporter with a navy trench coat serves a slice of pie to the man with a royal blue polo shirt.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I feel like a dog with two tails.",
+     "after": "the man with a royal blue polo shirt laughs and takes a bite."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai745a": {
+   "idiom": "work one's fingers to the bone",
+   "hl": "you work your fingers to the bone",
+   "en": "to work extremely hard until exhausted",
+   "sense_en": "work extremely hard until tired",
+   "ask_en": "Do my fingers look broken?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the little girl with a white corduroy jumper dress pretends to polish a shiny rock with the mongrel with a pink collar while the mongrel with a pink collar chews the rock as if it were a bone.; exactly one person and one dog",
+     "before": "the little girl with a white corduroy jumper dress looks at hands and the mongrel with a pink collar chews a small shiny rock.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I think you work your fingers to the bone.",
+     "after": "the little girl with a white corduroy jumper dress laughs and the mongrel with a pink collar drops the rock."
+    },
+    {
+     "who": [
+      "rosie_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "at the playground, the little girl with a white corduroy jumper dress pushes a heavy swing very high while the mongrel with a pink collar tries to catch the chain with its paws.; exactly one person and one dog",
+     "before": "the little girl with a white corduroy jumper dress pushes the swing hard and the mongrel with a pink collar jumps at the chain.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I push until my arms feel like jelly.",
+     "after": "the little girl with a white corduroy jumper dress wipes sweat and the mongrel with a pink collar licks the little girl with a white corduroy jumper dress's hand."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same person and nobody else: the little girl with a white corduroy jumper dress digs a deep hole in the sand while the mongrel with a pink collar barks and digs a small pit next to it.; exactly one person and one dog",
+     "before": "the little girl with a white corduroy jumper dress digs the sand hard and the mongrel with a pink collar digs a tiny hole.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We work our fingers to the bone for treasure.",
+     "after": "the little girl with a white corduroy jumper dress shows a shiny stone and the mongrel with a pink collar barks happily."
+    },
+    {
+     "who": [
+      "rosie_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the little girl with a white corduroy jumper dress stacks cans high on a shelf while the mongrel with a pink collar runs in circles under the cart.; exactly one person and one dog",
+     "before": "the little girl with a white corduroy jumper dress stacks cans carefully and the mongrel with a pink collar spins around the cart.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I work my fingers to the bone to stack.",
+     "after": "the little girl with a white corduroy jumper dress smiles and the mongrel with a pink collar stops spinning to wag tail."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The sentence 'I work my fingers to the bone to stack' is unnatural and grammatically awkward for a child; native speakers would not use 'to stack' as the infinitive of purpose in this context."
+   ]
+  },
+  "bai745b": {
+   "idiom": "cut the mustard",
+   "hl": "cut the mustard",
+   "en": "to meet the required standard or to perform satisfactorily",
+   "sense_en": "meet the required standard",
+   "ask_en": "Does this tiny carrot cut the mustard?",
+   "shots": [
+    {
+     "who": [
+      "nina_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the woman with a purple button-down blouse hands a giant rubber carrot to the pony with a green leather halter, who tries to slice a soft pillow with it.; exactly one person and one pony",
+     "before": "the woman with a purple button-down blouse points to the rubber carrot while the pony with a green leather halter nibbles the pillow gently.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That carrot won't cut the mustard.",
+     "after": "the pony with a green leather halter drops the carrot and wags its tail happily."
+    },
+    {
+     "who": [
+      "nina_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the woman with a purple button-down blouse and the pony with a green leather halter walk together while the pony with a green leather halter tries to carry a heavy sack of leaves but drops it immediately.; exactly one person and one pony",
+     "before": "the woman with a purple button-down blouse points at the fallen sack while the pony with a green leather halter sniffs the ground.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That big sack is too heavy for you.",
+     "after": "the pony with a green leather halter nudges the sack with its nose and looks curious."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the woman with a purple button-down blouse watches as the pony with a green leather halter easily carries a light bundle of colorful leaves on its back.; exactly one person and one pony",
+     "before": "the woman with a purple button-down blouse claps hands while the pony with a green leather halter trots forward with the bundle.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Now you really cut the mustard.",
+     "after": "the pony with a green leather halter stops and lets out a soft whinny."
+    },
+    {
+     "who": [
+      "nina_b29",
+      "clover_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the man with a royal blue polo shirt helps the woman with a purple button-down blouse and the pony with a green leather halter stack a tall tower of large foam blocks without it falling.; exactly two people and one pony",
+     "before": "the man with a royal blue polo shirt nods while the woman with a purple button-down blouse and the pony with a green leather halter watch the tower rise.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "We finally cut the mustard today.",
+     "after": "the man with a royal blue polo shirt smiles and claps as the tower stands tall."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai745e": {
+   "idiom": "keep one's hand in",
+   "hl": "keep your hand in",
+   "en": "to continue practicing something to maintain one's skill",
+   "sense_en": "practice to stay good",
+   "ask_en": "Why put a hand in?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b29",
+      "joe_b29"
+     ],
+     "ref": null,
+     "img": "in the school gym, the lanky boy with a yellow varsity jacket tries to hold a giant foam ball with a tiny bandage on the farmer with a burgundy flannel shirt's thumb, looking confused.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket lifts the bandaged thumb high while the farmer with a burgundy flannel shirt holds a giant soft ball.",
+     "voice": "a slow rumbling rural American man",
+     "en": "You must keep your hand in.",
+     "after": "the lanky boy with a yellow varsity jacket nods and taps the thumb gently."
+    },
+    {
+     "who": [
+      "jasper_b29",
+      "joe_b29"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the farmer with a burgundy flannel shirt mows the lawn while the lanky boy with a yellow varsity jacket watches, then the farmer with a burgundy flannel shirt stops to adjust the mower.; exactly two people",
+     "before": "the farmer with a burgundy flannel shirt pushes the mower and then pauses to check the engine.",
+     "voice": "a slow rumbling rural American man",
+     "en": "If you stop working, you get sloppy.",
+     "after": "the farmer with a burgundy flannel shirt resumes mowing with a smile."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the lanky boy with a yellow varsity jacket holds a tiny broom and sweeps a few leaves while the farmer with a burgundy flannel shirt watches.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket sweeps slowly while the farmer with a burgundy flannel shirt leans on the porch railing.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I keep my hand in to stay sharp.",
+     "after": "the farmer with a burgundy flannel shirt nods in approval."
+    },
+    {
+     "who": [
+      "jasper_b29",
+      "joe_b29",
+      "hobbs_b29"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the lanky boy with a yellow varsity jacket stacks books neatly while the produce seller with an orange striped apron watches from behind a counter.; exactly three people",
+     "before": "the lanky boy with a yellow varsity jacket arranges books and the produce seller with an orange striped apron smiles warmly.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I keep my hand in with books.",
+     "after": "the produce seller with an orange striped apron gives a thumbs up."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The explanation 'If you stop working, you get sloppy' is too vague and does not clearly define the idiom as 'practicing to maintain skill'; it sounds like a warning about laziness rather than "
+   ]
+  },
+  "bai745f": {
+   "idiom": "do one's darnedest",
+   "hl": "do my darnedest",
+   "en": "to try as hard as possible",
+   "sense_en": "Try as hard as possible",
+   "ask_en": "Is he trying his darnedest?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short boy with a lavender hooded windbreaker pulls a huge boulder with a rope tied to his waist while the pony with a green leather halter laughs and nudges his back.; exactly one person and one pony",
+     "before": "the short boy with a lavender hooded windbreaker struggles to pull the boulder, his windbreaker flapping in the wind.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I will do my darnedest!",
+     "after": "The boulder cracks slightly, and the short boy with a lavender hooded windbreaker smiles at the pony with a green leather halter."
+    },
+    {
+     "who": [
+      "oscar_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the short boy with a lavender hooded windbreaker tries to fit a giant key into a tiny lock while the pony with a green leather halter hops on the counter and drops a small feather into his hand.; exactly one person and one pony",
+     "before": "the short boy with a lavender hooded windbreaker looks confused at the key and lock, then nods to the pony with a green leather halter.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "You just try as hard as you can.",
+     "after": "the pony with a green leather halter nudges the key, making it fit, and the short boy with a lavender hooded windbreaker claps."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the short boy with a lavender hooded windbreaker stacks building blocks on the pony with a green leather halter's back while the pony with a green leather halter balances perfectly and wags its tail slowly.; exactly one person and one pony",
+     "before": "the short boy with a lavender hooded windbreaker carefully places the top block, and the pony with a green leather halter holds still.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let's do our darnedest to build it.",
+     "after": "The tower stands tall, and the short boy with a lavender hooded windbreaker high-fives the pony with a green leather halter."
+    },
+    {
+     "who": [
+      "oscar_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the short boy with a lavender hooded windbreaker throws a soft frisbee for the pony with a green leather halter to catch while ducks swim nearby.; exactly one person and one pony",
+     "before": "the pony with a green leather halter runs fast and jumps to catch the frisbee.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "You did your darnedest to catch it!",
+     "after": "the pony with a green leather halter drops the frisbee in the short boy with a lavender hooded windbreaker's lap and paws at the water."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "bai741a": {
+   "idiom": "get one's goat",
+   "hl": "get your goat",
+   "en": "to annoy or irritate someone",
+   "sense_en": "annoy or irritate someone",
+   "ask_en": "What funny animal is the goat?",
+   "shots": [
+    {
+     "who": [
+      "penny_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the reporter with a navy trench coat holds a large rubber goat prop while the mongrel with a pink collar tries to bite the rubber leg, and the reporter with a navy trench coat lifts the goat high to avoid the bite.; exactly one person and one dog",
+     "before": "A dog barks at a rubber toy while the reporter with a navy trench coat lifts it up.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "This silly toy will get your goat!",
+     "after": "the reporter with a navy trench coat laughs and pets the dog while holding the toy up."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "at the playground, the reporter with a navy trench coat sits on a swing while the mongrel with a pink collar runs back and forth barking and wagging a tail near the swing's path, making the reporter with a navy trench coat cover their ears.; exactly one person and one dog",
+     "before": "A dog runs around the reporter with a navy trench coat on a swing making noise.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "That loud noise is really annoying.",
+     "after": "the reporter with a navy trench coat pushes off the swing to move away from the dog."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same person and nobody else: the mongrel with a pink collar pulls a soft teddy bear out of the reporter with a navy trench coat's pocket and tugs it repeatedly while the reporter with a navy trench coat tries to hold onto the bear.; exactly one person and one dog",
+     "before": "A dog pulls a toy from the reporter with a navy trench coat's pocket repeatedly.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Stop pulling that bear to get my goat.",
+     "after": "the reporter with a navy trench coat snatches the bear back and sits down."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "biscuit_b29",
+      "nina_b29"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the woman with a purple button-down blouse drops a box of cereal while the mongrel with a pink collar jumps up to catch the falling box, scaring the woman with a purple button-down blouse and making the woman with a purple button-down blouse drop their own basket.; exactly two people and one dog",
+     "before": "A dog jumps at a falling box while the woman with a purple button-down blouse drops a basket.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You really did get my goat today.",
+     "after": "the woman with a purple button-down blouse picks up the basket and smiles at the dog."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "the answer was not valid JSON: Expecting ',' delimiter: line 1 column 1631 (char 1630)"
+   ]
+  },
+  "bai743f": {
+   "idiom": "keep one's nose to the grindstone",
+   "hl": "keep your nose to the grindstone",
+   "en": "to work hard and steadily without stopping",
+   "sense_en": "work hard without stopping",
+   "ask_en": "Why is the nose touching the stone?",
+   "shots": [
+    {
+     "who": [
+      "nina_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the woman with a purple button-down blouse leans so far forward over a desk that her purple nose gently touches the wooden surface while the man with a royal blue polo shirt looks on with a raised eyebrow.; exactly two people",
+     "before": "the woman with a purple button-down blouse leans forward slowly until her nose rests on the desk.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You must keep your nose to the grindstone.",
+     "after": "the man with a royal blue polo shirt chuckles and points at the woman with a purple button-down blouse's funny posture."
+    },
+    {
+     "who": [
+      "nina_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the man with a royal blue polo shirt helps the woman with a purple button-down blouse fold a large pile of laundry together without pausing.; exactly two people",
+     "before": "the woman with a purple button-down blouse and the man with a royal blue polo shirt start folding laundry side by side.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Work hard and steady to finish this pile.",
+     "after": "the woman with a purple button-down blouse nods and hands another shirt to the man with a royal blue polo shirt."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the woman with a purple button-down blouse and the man with a royal blue polo shirt stack books on a shelf in a continuous line until the shelf is full.; exactly two people",
+     "before": "the woman with a purple button-down blouse picks up a book and hands it to the man with a royal blue polo shirt.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Let us keep our noses to the grindstone.",
+     "after": "the man with a royal blue polo shirt smiles and places the last book on top."
+    },
+    {
+     "who": [
+      "nina_b29",
+      "marcus_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the woman with a purple button-down blouse and the man with a royal blue polo shirt hike steadily along a path while a pony named the pony with a green leather halter trots happily beside them.; exactly two people and one pony",
+     "before": "the woman with a purple button-down blouse and the man with a royal blue polo shirt walk forward while the pony with a green leather halter trots nearby.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We keep our noses to the grindstone here.",
+     "after": "the pony with a green leather halter trots faster and does a happy spin."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'keep one's nose to the grindstone' refers to working hard at a task, not hiking or walking. The situation does not match the meaning of the idiom."
+   ]
+  },
+  "bai744b": {
+   "idiom": "risk one's neck",
+   "hl": "risk my neck",
+   "en": "to put oneself in a situation of extreme danger",
+   "sense_en": "Put yourself in real danger",
+   "ask_en": "Can you risk your neck for a bun?",
+   "shots": [
+    {
+     "who": [
+      "penny_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the reporter with a navy trench coat wears a toy neck brace and balances a giant soft bun on their head while the mongrel with a pink collar tugs a leash attached to the bun.; exactly one person and one dog",
+     "before": "the reporter with a navy trench coat stands still trying to keep the heavy soft bun balanced on the toy neck brace.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I will risk my neck for that bun.",
+     "after": "the mongrel with a pink collar accidentally pulls, and the soft bun slides off, bouncing safely on the sidewalk."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the reporter with a navy trench coat points to a high shelf while the mongrel with a pink collar jumps up on tiptoes to reach a soft plush toy shaped like an apple.; exactly one person and one dog",
+     "before": "the reporter with a navy trench coat and the mongrel with a pink collar look up at the high shelf where a soft toy apple sits.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Climbing that high puts you in danger.",
+     "after": "the mongrel with a pink collar lands softly on its paws holding the toy apple, and the reporter with a navy trench coat nods approvingly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the reporter with a navy trench coat leans forward to grab a soft toy pear while the mongrel with a pink collar gently pulls the leash to stop the reporter with a navy trench coat from falling over.; exactly one person and one dog",
+     "before": "the reporter with a navy trench coat stretches far out toward the soft toy pear on a lower table.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Do not risk your neck for a toy.",
+     "after": "the reporter with a navy trench coat sits back safely on the bench while the mongrel with a pink collar wags its tail holding the leash."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "at the county fair, the reporter with a navy trench coat stands on a small soft step stool to pet a fluffy toy llama while the mongrel with a pink collar holds the stool steady with its paws.; exactly one person and one dog",
+     "before": "the reporter with a navy trench coat carefully steps onto the soft stool to reach the high fluffy llama.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I will risk my neck for that llama.",
+     "after": "the reporter with a navy trench coat pets the llama gently and steps down safely while the mongrel with a pink collar gives a happy bark."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "bai744f": {
+   "idiom": "warm the cockles of someone's heart",
+   "hl": "That story warmed the cockles of my heart",
+   "en": "to make someone feel very happy and content",
+   "sense_en": "makes you feel very happy",
+   "ask_en": "Do these animals need a heater?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b29",
+      "oscar_b29"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the lanky boy with a yellow varsity jacket holds a tiny shivering bird wearing a coat while the short boy with a lavender hooded windbreaker tries to blow warm air on it, making the bird shiver less.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket points at the bird and the short boy with a lavender hooded windbreaker blows air gently.",
+     "voice": "a dry bored American teenage boy",
+     "en": "That story warmed the cockles of my heart.",
+     "after": "the lanky boy with a yellow varsity jacket smiles at the short boy with a lavender hooded windbreaker while the bird stops shivering."
+    },
+    {
+     "who": [
+      "jasper_b29",
+      "oscar_b29"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the short boy with a lavender hooded windbreaker shows a drawing to the lanky boy with a yellow varsity jacket who hugs the short boy with a lavender hooded windbreaker with a big happy smile while looking out the window.; exactly two people",
+     "before": "the short boy with a lavender hooded windbreaker holds up a colorful drawing and the lanky boy with a yellow varsity jacket looks at it.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "This kind moment makes me feel so good inside.",
+     "after": "the lanky boy with a yellow varsity jacket gives the short boy with a lavender hooded windbreaker a high five with a big grin."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the lanky boy with a yellow varsity jacket shows a photo of a puppy to the short boy with a lavender hooded windbreaker who giggles and covers their mouth while hugging a plush toy.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket points at the photo and the short boy with a lavender hooded windbreaker leans in closer.",
+     "voice": "a dry bored American teenage boy",
+     "en": "That puppy photo warmed the cockles of my heart.",
+     "after": "the short boy with a lavender hooded windbreaker nods happily while hugging the soft toy tighter."
+    },
+    {
+     "who": [
+      "jasper_b29",
+      "oscar_b29",
+      "joe_b29"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the farmer with a burgundy flannel shirt hugs the lanky boy with a yellow varsity jacket and the short boy with a lavender hooded windbreaker with a big smile while the lanky boy with a yellow varsity jacket and the short boy with a lavender hooded windbreaker lean in happily.; exactly three people",
+     "before": "the lanky boy with a yellow varsity jacket and the short boy with a lavender hooded windbreaker sit at the booth listening to the farmer with a burgundy flannel shirt.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Your visit warmed the cockles of my heart today.",
+     "after": "the lanky boy with a yellow varsity jacket and the short boy with a lavender hooded windbreaker laugh and wave at the farmer with a burgundy flannel shirt."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai745c": {
+   "idiom": "spin one's wheels",
+   "hl": "You're spinning your wheels!",
+   "en": "to waste time and effort without making progress",
+   "sense_en": "working hard with no progress",
+   "ask_en": "Why is the wheel going round?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the little girl with a white corduroy jumper dress pushes a toy car on a raised stand while the wheels spin frantically but the car stays still, while the policewoman with a coral utility jacket stands nearby; exactly two people",
+     "before": "the little girl with a white corduroy jumper dress pushes the car back and forth quickly, causing the wheels to blur in place.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You're spinning your wheels!",
+     "after": "the little girl with a white corduroy jumper dress stops pushing and looks at the wheels with a confused, funny face."
+    },
+    {
+     "who": [
+      "rosie_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the little girl with a white corduroy jumper dress pedals a bicycle that is held upside down in a stand while the policewoman with a coral utility jacket watches.; exactly two people",
+     "before": "the little girl with a white corduroy jumper dress pedals furiously as the bicycle wheels spin rapidly but do not move forward.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You are working hard without moving forward.",
+     "after": "the policewoman with a coral utility jacket gently stops the little girl with a white corduroy jumper dress and points to the ground to show the missing movement."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the little girl with a white corduroy jumper dress tries to push a stuck bike while the policewoman with a coral utility jacket points out the effort is wasted.; exactly two people",
+     "before": "the little girl with a white corduroy jumper dress pushes the bike back and forth, making no progress against a blockage.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am just spinning my wheels here.",
+     "after": "the little girl with a white corduroy jumper dress takes a deep breath and asks the policewoman with a coral utility jacket for help to lift it."
+    },
+    {
+     "who": [
+      "rosie_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the little girl with a white corduroy jumper dress runs back and forth trying to dribble a ball that stays stuck in the mud, while the policewoman with a coral utility jacket smiles.; exactly two people",
+     "before": "the little girl with a white corduroy jumper dress runs quickly around the ball without lifting it from the ground.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Stop spinning your wheels and try again.",
+     "after": "the little girl with a white corduroy jumper dress nods, takes a deep breath, and kicks the ball out of the mud."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai745d": {
+   "idiom": "fire in the belly",
+   "hl": "fire in the belly",
+   "en": "a strong desire or passion to achieve something",
+   "sense_en": "strong desire to achieve",
+   "ask_en": "Is that real fire inside?",
+   "shots": [
+    {
+     "who": [
+      "penny_b29",
+      "pennington_b29"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the reporter with a navy trench coat holds a glowing, warm orange while the tall woman with a sky blue tweed blazer looks shocked as the reporter with a navy trench coat points to their chest where a cartoon heart with sparkles is visible.; exactly two people",
+     "before": "the reporter with a navy trench coat blows on a warm orange and gestures to their chest where a small, animated heart is glowing.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I have fire in the belly right now!",
+     "after": "the tall woman with a sky blue tweed blazer laughs and shakes head while the heart glows brighter for a moment."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "pennington_b29"
+     ],
+     "ref": null,
+     "img": "at the county fair, the reporter with a navy trench coat hands the tall woman with a sky blue tweed blazer a small, slightly bent paper airplane as the tall woman with a sky blue tweed blazer tries to fold another one with focused determination.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer attempts to fly a bent paper airplane that crashes, then tries again with a smile.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Just keep trying until you make it fly.",
+     "after": "the tall woman with a sky blue tweed blazer successfully launches a new airplane that soars straight up."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: the tall woman with a sky blue tweed blazer watches the reporter with a navy trench coat practice throwing bean bags at a ring target, showing repeated failures followed by a confident smile.; exactly two people",
+     "before": "the reporter with a navy trench coat misses three bean bag throws and wipes dust off knees before aiming again.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Keep your fire in the belly to win.",
+     "after": "the reporter with a navy trench coat throws a fourth bag that lands perfectly in the center ring."
+    },
+    {
+     "who": [
+      "penny_b29",
+      "pennington_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the mongrel with a pink collar chases a bright red ball that rolls away while the reporter with a navy trench coat and the tall woman with a sky blue tweed blazer watch and clap as the dog retrieves it.; exactly two people and one dog",
+     "before": "the mongrel with a pink collar spots a red ball and trots eagerly after it down the sidewalk.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Even the dog has fire in the belly.",
+     "after": "the mongrel with a pink collar drops the ball at the reporter with a navy trench coat's feet and wags tail happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'Keep your fire in the belly to win' is unnatural and grammatically awkward for a child; native speakers would say 'Keep your fire in your belly to win' or 'Keep that fire in your b",
+    "line 4: The idiom 'fire in the belly' implies a strong desire to achieve a specific goal or overcome a challenge. A dog chasing a ball is an instinctual reflex, not a conscious, passionate drive to ac"
+   ]
+  },
+  "bai742a": {
+   "idiom": "time heals all wounds",
+   "hl": "time heals all wounds",
+   "en": "sad or hurt feelings slowly fade as time passes",
+   "sense_en": "sadness fades as time passes",
+   "ask_en": "Does a toy knight heal?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b29",
+      "jasper_b29"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the produce seller with an orange striped apron holds a stuffed bear that pretends to be cut with a plastic sword while the lanky boy with a yellow varsity jacket holds a watering can.; exactly two people",
+     "before": "the produce seller with an orange striped apron looks at the bear and sighs, the lanky boy with a yellow varsity jacket tilts the can.",
+     "voice": "a dry bored American teenage boy",
+     "en": "time heals all wounds",
+     "after": "the lanky boy with a yellow varsity jacket pours water on the bear and the bear stands up straight."
+    },
+    {
+     "who": [
+      "hobbs_b29",
+      "jasper_b29"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the produce seller with an orange striped apron points to a wilting potted plant while the lanky boy with a yellow varsity jacket sits on a bench looking sad.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket drops head on hands, the produce seller with an orange striped apron gestures to the plant.",
+     "voice": "a booming cheerful American market trader",
+     "en": "just let the days go by",
+     "after": "the lanky boy with a yellow varsity jacket looks at the plant and smiles slightly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the lanky boy with a yellow varsity jacket draws on a sketchbook while the produce seller with an orange striped apron hands over a fresh flower.; exactly two people",
+     "before": "the lanky boy with a yellow varsity jacket draws a sad face, the produce seller with an orange striped apron offers the flower.",
+     "voice": "a dry bored American teenage boy",
+     "en": "time heals the pain",
+     "after": "the lanky boy with a yellow varsity jacket draws a smiley face next to the drawing."
+    },
+    {
+     "who": [
+      "hobbs_b29",
+      "jasper_b29"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the produce seller with an orange striped apron and the lanky boy with a yellow varsity jacket share a warm cookie while the produce seller with an orange striped apron wipes a crumb from the lanky boy with a yellow varsity jacket's cheek.; exactly two people",
+     "before": "the produce seller with an orange striped apron offers the cookie, the lanky boy with a yellow varsity jacket takes a bite.",
+     "voice": "a booming cheerful American market trader",
+     "en": "time heals everything",
+     "after": "the lanky boy with a yellow varsity jacket laughs and points to the soft cookie."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'time heals the pain' is not the standard idiom and sounds unnatural to a native speaker; the idiom is 'time heals all wounds' or 'time heals everything'. Better sentence: 'time hea"
+   ]
+  },
+  "bai742c": {
+   "idiom": "burn to a crisp",
+   "hl": "burned to a crisp",
+   "en": "to cook or heat something until it is black and ruined",
+   "sense_en": "cooked until black and ruined",
+   "ask_en": "Can bread burn to a crisp?",
+   "shots": [
+    {
+     "who": [
+      "nina_b29",
+      "pennington_b29"
+     ],
+     "ref": null,
+     "img": "at the playground, the woman with a purple button-down blouse holds a giant plush toast that is comically black and powdery while the tall woman with a sky blue tweed blazer points at it.; exactly two people",
+     "before": "the woman with a purple button-down blouse tosses the plush toast in the air and it lands perfectly black.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That toast burned to a crisp.",
+     "after": "the tall woman with a sky blue tweed blazer nods and smiles at the silly black toast."
+    },
+    {
+     "who": [
+      "nina_b29",
+      "pennington_b29"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the tall woman with a sky blue tweed blazer holds a soft, grey, crumbly toy loaf while the woman with a purple button-down blouse looks concerned.; exactly two people",
+     "before": "the tall woman with a sky blue tweed blazer squeezes the toy loaf and grey crumbs fall out.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "It is cooked until black and ruined.",
+     "after": "the woman with a purple button-down blouse laughs and pats the soft toy loaf."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the woman with a purple button-down blouse holds the grey toy loaf and shows the blackened side to the tall woman with a sky blue tweed blazer.; exactly two people",
+     "before": "the woman with a purple button-down blouse gently taps the black side of the toy loaf.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "The toy bread burned to a crisp.",
+     "after": "the tall woman with a sky blue tweed blazer giggles and shakes her head."
+    },
+    {
+     "who": [
+      "nina_b29",
+      "pennington_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the woman with a purple button-down blouse and the tall woman with a sky blue tweed blazer stand near the policewoman with a coral utility jacket who holds a blackened plush cookie.; exactly three people",
+     "before": "the policewoman with a coral utility jacket hands the black plush cookie to the tall woman with a sky blue tweed blazer.",
+     "voice": "a firm friendly American policewoman",
+     "en": "This cookie burned to a crisp.",
+     "after": "the woman with a purple button-down blouse and the tall woman with a sky blue tweed blazer all laugh together."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'The toy bread burned to a crisp' is incorrect because the idiom 'burn to a crisp' implies the object was actually cooked or heated by fire/heat, which a toy cannot experience. Us"
+   ]
+  },
+  "bai743d": {
+   "idiom": "come on board",
+   "hl": "come on board",
+   "en": "join a team or project",
+   "sense_en": "join the team or project",
+   "ask_en": "Can the dog climb the ladder?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the little girl with a white corduroy jumper dress holds a tiny wooden boat while the mongrel with a pink collar in a sailor hat gently nudges it with a soft toy pillow on the floor; exactly one person and one dog",
+     "before": "the little girl with a white corduroy jumper dress smiles at the mongrel with a pink collar holding the boat.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Why don't you come on board?",
+     "after": "the mongrel with a pink collar looks up happily at the boat."
+    },
+    {
+     "who": [
+      "rosie_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the little girl with a white corduroy jumper dress and the mongrel with a pink collar stand by a large red wagon filled with apples while the little girl with a white corduroy jumper dress gestures for the mongrel with a pink collar to help push it.; exactly one person and one dog",
+     "before": "the little girl with a white corduroy jumper dress pretends to struggle pushing the wagon alone, then the mongrel with a pink collar stands ready with paws on the handle.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We need more help to move this load.",
+     "after": "the mongrel with a pink collar pushes the wagon forward with a happy wag."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the little girl with a white corduroy jumper dress and the mongrel with a pink collar stand together next to the wagon while the little girl with a white corduroy jumper dress points to the wagon and then to the mongrel with a pink collar.; exactly one person and one dog",
+     "before": "the little girl with a white corduroy jumper dress smiles and extends a hand toward the mongrel with a pink collar who looks eager to work.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Please come on board and help us.",
+     "after": "the mongrel with a pink collar barks once and jumps up to the wagon seat."
+    },
+    {
+     "who": [
+      "rosie_b29",
+      "biscuit_b29",
+      "hobbs_b29"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the little girl with a white corduroy jumper dress and the mongrel with a pink collar stand with the produce seller with an orange striped apron in front of a large table where they all hold a colorful puzzle piece together.; exactly two people and one dog",
+     "before": "the produce seller with an orange striped apron adjusts his cap and points to the empty spot on the table while the little girl with a white corduroy jumper dress and the mongrel with a pink collar look on attentively.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You two should come on board now.",
+     "after": "the little girl with a white corduroy jumper dress and the mongrel with a pink collar smile and the produce seller with an orange striped apron gives a thumbs up."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child could get hurt: climb, climbing. Keep every child away from that"
+     ],
+     "who": [
+      "rosie_b29",
+      "biscuit_b29"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the little girl with a white corduroy jumper dress holds a tiny wooden boat while the mongrel with a pink collar wears a sailor hat and tries to climb a stack of salt shakers as if climbing a ship's mast.; exactly one person and one dog",
+     "before": "the little girl with a white corduroy jumper dress points to the boat and the mongrel with a pink collar wags its tail, then the mongrel with a pink collar attempts to jump onto the salt shakers.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Why don't you come on board?",
+     "after": "the mongrel with a pink collar loses balance and falls gently into a pile of napkins."
+    }
+   ]
+  },
+  "bai744e": {
+   "idiom": "go for broke",
+   "hl": "broke",
+   "en": "risk everything and try as hard as you can to win",
+   "sense_en": "risk everything to win",
+   "ask_en": "Why is the apron broken?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the produce seller with an orange striped apron drops a giant stack of bread and the apron strings snap, leaving the bread scattered, while the policewoman with a coral utility jacket stands nearby; exactly two people",
+     "before": "the produce seller with an orange striped apron balances a towering loaf, then trips.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I went for broke with this bread.",
+     "after": "the produce seller with an orange striped apron laughs and picks up a loaf."
+    },
+    {
+     "who": [
+      "hobbs_b29",
+      "grace_b29"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the produce seller with an orange striped apron and the policewoman with a coral utility jacket push a giant wheelbarrow of flowers uphill together.; exactly two people",
+     "before": "The wheelbarrow is stuck on a small rock.",
+     "voice": "a firm friendly American policewoman",
+     "en": "We have to give it our all.",
+     "after": "the policewoman with a coral utility jacket winks and pushes harder."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same two people and nobody else: the produce seller with an orange striped apron throws all the flower seeds from a bag into the air, hoping some will land in the deep dirt behind a tall fence, while the policewoman with a coral utility jacket stands nearby; exactly two people",
+     "before": "The fence is too high to reach the soil directly.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You must go for broke to win.",
+     "after": "Seeds scatter, and the produce seller with an orange striped apron smiles hopefully."
+    },
+    {
+     "who": [
+      "hobbs_b29",
+      "grace_b29",
+      "clover_b29"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the pony with a green leather halter jumps over a high obstacle made of soft pillows while the produce seller with an orange striped apron and the policewoman with a coral utility jacket watch and clap.; exactly two people and one pony",
+     "before": "the pony with a green leather halter practices jumping but keeps stumbling on the soft pillows.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Go for broke and try your best.",
+     "after": "the pony with a green leather halter jumps high and spins happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'go for broke' means to risk everything to win, but the scene shows a child throwing seeds randomly into the air, which is not a calculated risk or an effort to win a competition. Ad"
+   ]
+  },
+  "bai742f": {
+   "idiom": "wipe the slate clean",
+   "hl": "wipe the slate clean",
+   "en": "forget past mistakes or problems and start again fresh",
+   "sense_en": "forget past and start fresh",
+   "ask_en": "What is a clean slate?",
+   "shots": [
+    {
+     "who": [
+      "nina_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "at the county fair, the woman with a purple button-down blouse tries to wipe the board with a sponge, sending dust everywhere, while the man with a royal blue polo shirt laughs.; exactly two people",
+     "before": "the woman with a purple button-down blouse stands before a large board holding a large sponge.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We can wipe the slate clean.",
+     "after": "the man with a royal blue polo shirt points at the messy board while the woman with a purple button-down blouse looks surprised."
+    },
+    {
+     "who": [
+      "nina_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the woman with a purple button-down blouse drops a box of toys, they scatter, and the man with a royal blue polo shirt helps pick them up smiling.; exactly two people",
+     "before": "the woman with a purple button-down blouse looks down at scattered toys on the ground.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Let us forget the mess and start fresh.",
+     "after": "the woman with a purple button-down blouse smiles and the man with a royal blue polo shirt nods while holding a toy car."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the man with a royal blue polo shirt hands the woman with a purple button-down blouse a new kite after the old one broke, and the woman with a purple button-down blouse looks hopeful.; exactly two people",
+     "before": "the man with a royal blue polo shirt holds out a bright new kite to the woman with a purple button-down blouse.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Let's wipe the slate clean now.",
+     "after": "the woman with a purple button-down blouse takes the kite and jumps with joy."
+    },
+    {
+     "who": [
+      "nina_b29",
+      "marcus_b29"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the woman with a purple button-down blouse buys two apples for the man with a royal blue polo shirt to apologize for a mistake, and the man with a royal blue polo shirt accepts them happily.; exactly two people",
+     "before": "the woman with a purple button-down blouse places two shiny apples on the table.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Let's wipe the slate clean and move on.",
+     "after": "the man with a royal blue polo shirt eats an apple and gives a thumbs up."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'wipe the slate clean' is an idiom meaning to forget past mistakes and start fresh. In this scene, the old kite broke (an accident), and a new one is being given. This is a replacem"
+   ]
+  }
+ },
+ "failed": {}
+}

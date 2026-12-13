@@ -29,7 +29,7 @@ OUT = os.path.join(HERE, "books")
 MODEL = "qwen3.5-35b-a3b-int4"
 # Tên trùng với từ thường (đồ vật, tháng, loài cá…): không tự đổi thành ký hiệu nhân vật
 WORD_NAMES = {"biscuit", "marmalade", "pepper", "clover", "penny", "pike", "grace", "june"}
-PETS = {"biscuit": "dog", "marmalade": "cat", "pepper": "parrot", "clover": "pony"}
+PETS = books.PETS
 POOL = {c["id"]: c for c in SERIES}
 CAST_SIZE = 12
 FRAMES = ("den", "F", "T", "P")
@@ -132,6 +132,8 @@ def repair(f, cast, idiom):
                 for k, who in zip("ABC", [pair[0], pair[1], extra]):
                     if who and isinstance(s.get(key), str):
                         s[key] = name_to_mark(s[key], who, k)
+                if isinstance(s.get(key), str):
+                    s[key] = books.mark_bare(s[key])                  # «A holds … B holds»: thiếu ngoặc nhọn thì đoạn dưới nối thừa người
             if first and not human.get(s.get("speaker"), False):
                 s["speaker"] = first
             if i < 3:
@@ -230,7 +232,7 @@ def render_film(f, cast, book, outfits, idiom, meaning):
         people = sum(1 for m in members if m not in PETS)
         pets = [PETS[m] for m in members if m in PETS]
         animals = max(len(pets), int(s.get("animals", 0)))          # `animals` = TỔNG số con vật thấy trong khung, gồm cả thú của dàn
-        count = count_phrase(people, animals, tuple(pets) if animals == len(pets) else ())
+        count = count_phrase(people, len(pets), tuple(pets))       # thú nền không đếm trong lời dặn: đòi «một con vật» ở hồ vịt là đề không vẽ nổi
         if i == 2:
             img = f"{sub(f['shots'][1]['place'])}, the same scene as the reference picture with the same {'two people' if people == 2 else 'person' if people == 1 else 'people'} and nobody else: {sub(s['action'])}; {count}"
             who, ref = [], "F"

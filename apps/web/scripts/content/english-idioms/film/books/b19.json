@@ -1,0 +1,2403 @@
+{
+ "v": 2,
+ "book": 19,
+ "name": "Power and Fortune",
+ "cast": [
+  "rosie",
+  "jasper",
+  "oscar",
+  "joe",
+  "pennington",
+  "penny",
+  "hobbs",
+  "claire",
+  "ben",
+  "biscuit",
+  "marmalade",
+  "clover"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "a royal blue corduroy pinafore dress over a tan striped turtleneck with tan knee-high socks and royal blue Mary Janes.",
+   "tag": "the curly-haired girl in a royal blue pinafore dress"
+  },
+  "jasper": {
+   "outfit": "a gray denim jacket over a cream graphic tee, gray cargo pants, and cream high-top sneakers.",
+   "tag": "the lanky boy in a gray denim jacket"
+  },
+  "oscar": {
+   "outfit": "a green fleece vest over a blue denim button-down shirt, green khaki shorts, and blue denim sneakers.",
+   "tag": "the short boy in a green fleece vest"
+  },
+  "joe": {
+   "outfit": "a navy flannel work shirt with navy suspenders, navy dungarees, and khaki work boots.",
+   "tag": "the farmer in a navy flannel work shirt"
+  },
+  "pennington": {
+   "outfit": "a mustard tunic dress with charcoal trim, a charcoal velvet scarf, and mustard ankle boots.",
+   "tag": "the tall woman in a mustard tunic dress"
+  },
+  "penny": {
+   "outfit": "a pink blazer over a tan blouse, pink pleated trousers, and tan loafers.",
+   "tag": "the reporter in a pink blazer"
+  },
+  "hobbs": {
+   "outfit": "an orange and cream checkered shirt with an orange apron, khaki trousers, and orange rubber boots.",
+   "tag": "the produce seller in an orange and cream shirt"
+  },
+  "claire": {
+   "outfit": "a coral cardigan over a blue denim shirt, coral maxi skirt, and blue denim sandals.",
+   "tag": "the woman in a coral cardigan"
+  },
+  "ben": {
+   "outfit": "a purple chef's coat with khaki cuffs, purple apron, and khaki chef pants.",
+   "tag": "the baker in a purple chef's coat"
+  },
+  "biscuit": {
+   "outfit": "a yellow bandana with charcoal stripes around its neck.",
+   "tag": "the mongrel with a yellow bandana"
+  },
+  "marmalade": {
+   "outfit": "a burgundy collar with tan stitching and a tiny brass bell.",
+   "tag": "the cat with a burgundy collar"
+  },
+  "clover": {
+   "outfit": "a red leather halter with cream stitching and a cream lead rope.",
+   "tag": "the pony with a red leather halter"
+  }
+ },
+ "films": {
+  "bai691a": {
+   "idiom": "pull the strings",
+   "hl": "pull the strings",
+   "en": "to control someone or something secretly or behind the scenes",
+   "sense_en": "control secretly behind scenes",
+   "ask_en": "Who pulls the strings here?",
+   "shots": [
+    {
+     "who": [
+      "claire_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the woman in a coral cardigan holds a marionette while the mongrel with a yellow bandana tugs a loose string, making the puppet dance wildly.; exactly one person and one dog",
+     "before": "the woman in a coral cardigan points to the puppet's legs while the mongrel with a yellow bandana looks confused and holds the string.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I can pull the strings.",
+     "after": "the mongrel with a yellow bandana wags tail as the puppet bows."
+    },
+    {
+     "who": [
+      "claire_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the woman in a coral cardigan adjusts a bike seat while the mongrel with a yellow bandana nudges the handlebars with a paw to steer the bike.; exactly one person and one dog",
+     "before": "the woman in a coral cardigan steps back and watches the mongrel with a yellow bandana guide the bike toward the repair stand.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You are guiding the bike.",
+     "after": "the mongrel with a yellow bandana sits proudly beside the fixed bike."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the woman in a coral cardigan points to the mongrel with a yellow bandana who is directing a toy car from behind a box, making it turn sharply.; exactly one person and one dog",
+     "before": "the mongrel with a yellow bandana taps the box with a paw while the car swerves away from the woman in a coral cardigan.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You pull the strings from the back.",
+     "after": "the woman in a coral cardigan smiles and nods at the clever dog."
+    },
+    {
+     "who": [
+      "claire_b19",
+      "biscuit_b19",
+      "penny_b19"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the reporter in a pink blazer points to a coach on the sideline who nods to the mongrel with a yellow bandana who kicks a ball.; exactly two people and one dog",
+     "before": "the reporter in a pink blazer watches the coach signal the mongrel with a yellow bandana to move into position.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "The coach pulls the strings.",
+     "after": "the mongrel with a yellow bandana wags tail after scoring a goal."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'pull the strings' implies controlling someone or something secretly or behind the scenes. In the scene, {B} is directing a toy car from behind a box, which is a literal action of mo"
+   ]
+  },
+  "bai691b": {
+   "idiom": "in someone's pocket",
+   "hl": "he is in your pocket",
+   "en": "so dependent on someone that you do whatever they want",
+   "sense_en": "controlled by someone else",
+   "ask_en": "Who is hiding in the pocket?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b19",
+      "hobbs_b19"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the tall woman in a mustard tunic dress points at a tiny plush bear inside the produce seller in an orange and cream shirt's shirt pocket while the produce seller in an orange and cream shirt holds a basket of apples.; exactly two people",
+     "before": "the tall woman in a mustard tunic dress notices the bear peeking out and the produce seller in an orange and cream shirt tries to hide it.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "he is in your pocket",
+     "after": "the produce seller in an orange and cream shirt laughs and pulls the bear out to show it is just a toy."
+    },
+    {
+     "who": [
+      "pennington_b19",
+      "hobbs_b19"
+     ],
+     "ref": null,
+     "img": "at the county fair, the tall woman in a mustard tunic dress tries to make a decision about a game, but the produce seller in an orange and cream shirt nods and the tall woman in a mustard tunic dress immediately changes their mind to match the produce seller in an orange and cream shirt's wish.; exactly two people",
+     "before": "the tall woman in a mustard tunic dress looks confused while the produce seller in an orange and cream shirt smiles and gestures with their hands.",
+     "voice": "a booming cheerful American market trader",
+     "en": "you just do whatever I say",
+     "after": "the tall woman in a mustard tunic dress shrugs and nods along happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: the tall woman in a mustard tunic dress looks at the produce seller in an orange and cream shirt while the produce seller in an orange and cream shirt points toward the Ferris wheel, and the tall woman in a mustard tunic dress immediately walks in that direction without asking.; exactly two people",
+     "before": "the tall woman in a mustard tunic dress pauses to think, then looks to the produce seller in an orange and cream shirt for a clue before moving.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "you are in his pocket",
+     "after": "the produce seller in an orange and cream shirt gives a thumbs up as the tall woman in a mustard tunic dress follows along."
+    },
+    {
+     "who": [
+      "pennington_b19",
+      "hobbs_b19"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the produce seller in an orange and cream shirt walks ahead while the tall woman in a mustard tunic dress trails behind holding the produce seller in an orange and cream shirt's hand, looking up to the produce seller in an orange and cream shirt for every step to take.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt points down the street and the tall woman in a mustard tunic dress starts walking without hesitation.",
+     "voice": "a booming cheerful American market trader",
+     "en": "she is in your pocket",
+     "after": "the tall woman in a mustard tunic dress smiles and walks closer to the produce seller in an orange and cream shirt."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai691f": {
+   "idiom": "hold all the cards",
+   "hl": "I hold all the cards",
+   "en": "to have complete control or power over a situation",
+   "sense_en": "You have total control",
+   "ask_en": "Who holds the cards now?",
+   "shots": [
+    {
+     "who": [
+      "penny_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the reporter in a pink blazer stands behind a desk holding a deck of playing cards that are physically stuck to the reporter in a pink blazer's hands like giant gloves, while the mongrel with a yellow bandana tries to bite the reporter in a pink blazer's fingers.; exactly one person and one dog",
+     "before": "the reporter in a pink blazer looks at the camera with a confused expression while the mongrel with a yellow bandana sniffs the air.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I hold all the cards.",
+     "after": "the reporter in a pink blazer tries to wave but the cards are stuck, and the mongrel with a yellow bandana wags tail happily."
+    },
+    {
+     "who": [
+      "penny_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the reporter in a pink blazer sits in a booth holding a large empty plate while the mongrel with a yellow bandana sits on the chair next to the reporter in a pink blazer with a full plate of food, looking very satisfied.; exactly one person and one dog",
+     "before": "the reporter in a pink blazer points to the empty plate and then to the food.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You have the power to choose the meal.",
+     "after": "the mongrel with a yellow bandana eats a fry and pats the reporter in a pink blazer on the leg with a paw."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the reporter in a pink blazer stands up and hands a set of keys to the mongrel with a yellow bandana, who puts them in a pocket of the yellow bandana and wags tail.; exactly one person and one dog",
+     "before": "the reporter in a pink blazer smiles and gestures to the door.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Now you hold all the cards.",
+     "after": "the mongrel with a yellow bandana puts on a tiny hat from the bandana and struts."
+    },
+    {
+     "who": [
+      "penny_b19",
+      "biscuit_b19",
+      "rosie_b19"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the reporter in a pink blazer hands a stack of toy cards to the curly-haired girl in a royal blue pinafore dress, who is sitting on a hay bale while the mongrel with a yellow bandana jumps up to play fetch with a soft ball.; exactly two people and one dog",
+     "before": "the reporter in a pink blazer points to the pile of toys on the floor.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You hold all the cards here.",
+     "after": "the curly-haired girl in a royal blue pinafore dress stacks the cards high while the mongrel with a yellow bandana brings back the ball."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai692b": {
+   "idiom": "in the black",
+   "hl": "in the black",
+   "en": "making a profit; having a positive financial balance",
+   "sense_en": "making a profit",
+   "ask_en": "Why is the man in a black box?",
+   "shots": [
+    {
+     "who": [
+      "joe_b19",
+      "hobbs_b19"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the farmer in a navy flannel work shirt stands inside a large black trash can while the produce seller in an orange and cream shirt points at him with a surprised look.; exactly two people",
+     "before": "the farmer in a navy flannel work shirt steps forward and falls into the can, getting stuck.",
+     "voice": "a booming cheerful American market trader",
+     "en": "He is literally in the black.",
+     "after": "the produce seller in an orange and cream shirt laughs and helps pull the can away."
+    },
+    {
+     "who": [
+      "joe_b19",
+      "hobbs_b19"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the produce seller in an orange and cream shirt holds up a red piggy bank and the farmer in a navy flannel work shirt holds up a green one filled with coins.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt shakes the red bank and it makes no sound.",
+     "voice": "a slow rumbling rural American man",
+     "en": "The green one has money left over.",
+     "after": "the farmer in a navy flannel work shirt smiles and hugs the green bank."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt shows a stack of coins to the farmer in a navy flannel work shirt who nods happily while holding a green book.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt counts the coins and places them in a jar.",
+     "voice": "a booming cheerful American market trader",
+     "en": "We are finally in the black this year.",
+     "after": "the produce seller in an orange and cream shirt gives a thumbs up to the farmer in a navy flannel work shirt."
+    },
+    {
+     "who": [
+      "joe_b19",
+      "hobbs_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the farmer in a navy flannel work shirt sits on a sofa holding a green envelope while the cat with a burgundy collar bats at a black yarn ball.; exactly two people and one cat",
+     "before": "the farmer in a navy flannel work shirt opens the envelope and pulls out a green card.",
+     "voice": "a slow rumbling rural American man",
+     "en": "The mail says we are in the black.",
+     "after": "the cat with a burgundy collar chases the yarn ball and rolls over."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The situation does not match the meaning. Receiving mail (even a green envelope) does not prove a business is profitable; the idiom refers to financial results, not the color of an envelope or"
+   ]
+  },
+  "bai692c": {
+   "idiom": "break the bank",
+   "hl": "break the bank",
+   "en": "to cost too much money or to ruin a bank financially",
+   "sense_en": "cost too much money",
+   "ask_en": "Can a toy break a real bank?",
+   "shots": [
+    {
+     "who": [
+      "ben_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the baker in a purple chef's coat holds a giant toy brick that is too heavy for the short boy in a green fleece vest to lift, and the toy brick bends the metal floor like a real bank vault door.; exactly two people",
+     "before": "the short boy in a green fleece vest tries to lift the heavy toy brick while the baker in a purple chef's coat watches with a smile.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "This toy brick would break the bank.",
+     "after": "the short boy in a green fleece vest laughs and lets the toy bounce on the bent floor."
+    },
+    {
+     "who": [
+      "ben_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the baker in a purple chef's coat holds a tiny soccer ball while the short boy in a green fleece vest points at a huge pile of expensive golden trophies that would cost too much to buy.; exactly two people",
+     "before": "the baker in a purple chef's coat looks at the trophies and then at the small ball in hand.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Those trophies would cost too much money.",
+     "after": "the baker in a purple chef's coat nods and pushes the tiny ball toward the goal."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same two people and nobody else: the baker in a purple chef's coat holds a normal soccer ball while the short boy in a green fleece vest points at a tiny toy trophy and smiles.; exactly two people",
+     "before": "the short boy in a green fleece vest picks up the small toy trophy and shows it to the baker in a purple chef's coat.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "This toy trophy won't break the bank.",
+     "after": "the baker in a purple chef's coat laughs and tosses the normal ball to the short boy in a green fleece vest."
+    },
+    {
+     "who": [
+      "ben_b19",
+      "oscar_b19",
+      "claire_b19"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the woman in a coral cardigan holds a small coin while the baker in a purple chef's coat and the short boy in a green fleece vest look at a huge toy safe that is clearly too expensive for them.; exactly three people",
+     "before": "the woman in a coral cardigan looks at the big toy safe and shakes her head.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "That big safe would break the bank.",
+     "after": "the baker in a purple chef's coat and the short boy in a green fleece vest both giggle and look at the small coin."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai692d": {
+   "idiom": "keep up with the Joneses",
+   "hl": "keep up with the Joneses",
+   "en": "to try to match the lifestyle or possessions of your neighbours or friends so as not to seem poorer",
+   "sense_en": "match others to seem equal",
+   "ask_en": "Who is the pony trying to beat?",
+   "shots": [
+    {
+     "who": [
+      "ben_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "at the county fair, the baker in a purple chef's coat stands on a tall ladder holding a tiny pony the pony with a red leather halter while the pony with a red leather halter chases a giant inflatable clown with a net.; exactly one person and one pony",
+     "before": "the baker in a purple chef's coat points up at a giant inflatable clown as the pony with a red leather halter bounces excitedly holding a net.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You must keep up with the Joneses.",
+     "after": "the pony with a red leather halter trips over the net and lands softly in hay."
+    },
+    {
+     "who": [
+      "ben_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the baker in a purple chef's coat holds a small umbrella while the pony with a red leather halter struggles to drag a huge identical umbrella that is far too heavy.; exactly one person and one pony",
+     "before": "the pony with a red leather halter pants and pulls hard on the giant red umbrella as the baker in a purple chef's coat watches.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You cannot just copy your neighbor's big things.",
+     "after": "the baker in a purple chef's coat helps lift the umbrella so the pony with a red leather halter can walk comfortably."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the baker in a purple chef's coat wears a shiny new hat while the pony with a red leather halter wears a floppy hat with a bell that keeps jingling loudly.; exactly one person and one pony",
+     "before": "the pony with a red leather halter shakes head to make the bell ring as the baker in a purple chef's coat smiles and adjusts their own hat.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I will not keep up with the Joneses.",
+     "after": "the pony with a red leather halter rests the bell hat on its head and smiles."
+    },
+    {
+     "who": [
+      "ben_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the baker in a purple chef's coat buys one small apple while the pony with a red leather halter tries to carry three huge watermelons that are rolling away.; exactly one person and one pony",
+     "before": "the pony with a red leather halter pushes the watermelons with its nose while the baker in a purple chef's coat looks at the small fruit.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Why do we keep up with the Joneses?",
+     "after": "the pony with a red leather halter drops the melons and happily munches a slice of apple."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'keep up with the Joneses' describes the *act* of trying to match others, not the *reason* for doing so. Asking 'Why do we keep up with the Joneses?' implies the action is already ha"
+   ]
+  },
+  "bai692f": {
+   "idiom": "licence to print money",
+   "hl": "licence to print money",
+   "en": "a situation that guarantees easy and continuous profit",
+   "sense_en": "guaranteed easy profit",
+   "ask_en": "Who has a licence to print money?",
+   "shots": [
+    {
+     "who": [
+      "penny_b19",
+      "jasper_b19"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the reporter in a pink blazer holds a toy printing press while the lanky boy in a gray denim jacket feeds a stack of giant paper bills into it, producing a river of cash that overflows the room.; exactly two people",
+     "before": "the reporter in a pink blazer points to the toy press and the lanky boy in a gray denim jacket looks surprised as bills pile up.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "This press is a licence to print money.",
+     "after": "the lanky boy in a gray denim jacket laughs and tries to catch a floating bill."
+    },
+    {
+     "who": [
+      "penny_b19",
+      "jasper_b19"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the reporter in a pink blazer sits on a bench next to a lemonade stand where the lanky boy in a gray denim jacket is selling cups, and a long line of ducks is waiting to buy them.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket hands out a cup and the ducks flap their wings excitedly.",
+     "voice": "a dry bored American teenage boy",
+     "en": "The ducks love these lemons so much.",
+     "after": "the reporter in a pink blazer nods and gives a thumbs up."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a gray denim jacket holds a new bucket while the reporter in a pink blazer smiles as the ducks line up even longer to get their cups.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket points to the bucket and the ducks waddle forward.",
+     "voice": "a dry bored American teenage boy",
+     "en": "This bucket is a licence to print money.",
+     "after": "the reporter in a pink blazer claps hands and the ducks cheer."
+    },
+    {
+     "who": [
+      "penny_b19",
+      "jasper_b19"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the reporter in a pink blazer and the lanky boy in a gray denim jacket sit in a bucket while sandcastle builders pay them with handfuls of shiny sea glass for the perfect view.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket takes a handful of sea glass and the reporter in a pink blazer winks.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "This view is a licence to print money.",
+     "after": "the lanky boy in a gray denim jacket waves at a passing dog."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'licence to print money' means a situation guaranteeing easy and continuous profit. A bucket is just a tool; it does not guarantee profit on its own. The scene implies the bucket its"
+   ]
+  },
+  "bai693a": {
+   "idiom": "put down roots",
+   "hl": "put down roots",
+   "en": "to settle in a place and become part of the community",
+   "sense_en": "stay and become part of the place",
+   "ask_en": "Do plants need roots to stay?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the produce seller in an orange and cream shirt tries to hold the short boy in a green fleece vest and a small tree upright with a rope while the short boy in a green fleece vest laughs as the produce seller in an orange and cream shirt pulls the tree toward the produce seller in an orange and cream shirt's feet.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt holds a rope around the short boy in a green fleece vest and a small tree, looking confused while the short boy in a green fleece vest wiggles free.",
+     "voice": "a booming cheerful American market trader",
+     "en": "We must put down roots to stay.",
+     "after": "the produce seller in an orange and cream shirt lets go and the tree falls over; the short boy in a green fleece vest claps hands."
+    },
+    {
+     "who": [
+      "hobbs_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the short boy in a green fleece vest points to the warm bread and the smiling face of the produce seller in an orange and cream shirt behind the counter.; exactly two people",
+     "before": "the short boy in a green fleece vest looks around at the warm bread and the produce seller in an orange and cream shirt while the produce seller in an orange and cream shirt wipes hands on an apron.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "It means to stay and know everyone here.",
+     "after": "the produce seller in an orange and cream shirt nods and hands the short boy in a green fleece vest a warm loaf of bread."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt hands the short boy in a green fleece vest a cookie while the produce seller in an orange and cream shirt smiles at the familiar faces in the room.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt hands the short boy in a green fleece vest a cookie and looks around the room with a happy expression.",
+     "voice": "a booming cheerful American market trader",
+     "en": "We put down roots in this town.",
+     "after": "the short boy in a green fleece vest takes a bite and waves at the produce seller in an orange and cream shirt."
+    },
+    {
+     "who": [
+      "hobbs_b19",
+      "oscar_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the pony with a red leather halter stands next to the short boy in a green fleece vest while the short boy in a green fleece vest points to a new flower patch that has grown tall.; exactly two people and one pony",
+     "before": "the pony with a red leather halter sniffs the air while the short boy in a green fleece vest points to the tall flowers and smiles.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "We put down roots right here.",
+     "after": "the pony with a red leather halter gently nuzzles the short boy in a green fleece vest's hand."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai693d": {
+   "idiom": "curiosity killed the cat",
+   "hl": "Curiosity killed the cat",
+   "en": "used to warn someone that asking too many questions or being too inquisitive can lead to trouble",
+   "sense_en": "Too many questions cause trouble",
+   "ask_en": "Did that cat really die?",
+   "shots": [
+    {
+     "who": [
+      "penny_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the reporter in a pink blazer points to a wall where a cartoon cat is squeezed inside a tiny toy box while the pony with a red leather halter pulls the box shut.; exactly one person and one pony",
+     "before": "the reporter in a pink blazer gestures to the box and the pony with a red leather halter tugs the lid with its nose.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Curiosity killed the cat.",
+     "after": "the pony with a red leather halter lets go of the box and nuzzles the reporter in a pink blazer gently."
+    },
+    {
+     "who": [
+      "penny_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the reporter in a pink blazer holds a closed treasure chest while the pony with a red leather halter paws at the lid, trying to pry it open with its nose.; exactly one person and one pony",
+     "before": "the reporter in a pink blazer shakes the chest slightly and the pony with a red leather halter pushes harder with its snout.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Asking too much causes a mess.",
+     "after": "the pony with a red leather halter stops pushing and rests its head on the reporter in a pink blazer's shoulder."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the reporter in a pink blazer gently stops the pony with a red leather halter from poking a pile of soft feathers with a toy stick.; exactly one person and one pony",
+     "before": "the pony with a red leather halter lifts the toy stick and the reporter in a pink blazer catches the hand before it strikes.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Your curiosity killed the cat.",
+     "after": "the pony with a red leather halter lowers the stick and looks at the feathers curiously."
+    },
+    {
+     "who": [
+      "penny_b19",
+      "clover_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the short boy in a green fleece vest asks the reporter in a pink blazer about a hidden path while the pony with a red leather halter sniffs a soft blue balloon tied to a bush.; exactly two people and one pony",
+     "before": "the short boy in a green fleece vest points forward and the pony with a red leather halter tugs the balloon string gently.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Don't let curiosity kill the cat.",
+     "after": "the short boy in a green fleece vest nods and follows the reporter in a pink blazer away from the path."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom is used incorrectly. The phrase 'Curiosity killed the cat' is a warning about future trouble, not a statement of fact about a past event. Since the cat is not actually in danger or h",
+    "line 4: The idiom is used correctly as a warning, but the scene description is confusing. Character {C} asks about a path, while {B} sniffs a balloon. The warning 'Don't let curiosity kill the cat' is"
+   ]
+  },
+  "bai693e": {
+   "idiom": "sleep like a log",
+   "hl": "sleep like a log",
+   "en": "rest so deeply that nothing wakes you",
+   "sense_en": "Rest so deeply you won't wake",
+   "ask_en": "Do logs actually sleep?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b19",
+      "rosie_b19"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall woman in a mustard tunic dress lies flat on the grass while a large tree log is rolled over the tall woman in a mustard tunic dress without waking her, while the curly-haired girl in a royal blue pinafore dress stands nearby; exactly two people",
+     "before": "the tall woman in a mustard tunic dress lies still on the grass looking tired while the curly-haired girl in a royal blue pinafore dress rolls a heavy wooden log over the tall woman in a mustard tunic dress.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I sleep like a log.",
+     "after": "the tall woman in a mustard tunic dress does not stir as the log rolls away and the curly-haired girl in a royal blue pinafore dress giggles."
+    },
+    {
+     "who": [
+      "pennington_b19",
+      "rosie_b19"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the curly-haired girl in a royal blue pinafore dress points to the tall woman in a mustard tunic dress who is slumped in a chair with eyes closed and a soft snore visible.; exactly two people",
+     "before": "the tall woman in a mustard tunic dress falls asleep in a workshop chair while the curly-haired girl in a royal blue pinafore dress watches with a small smile.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You are so quiet you are resting deeply.",
+     "after": "the tall woman in a mustard tunic dress sleeps on while the curly-haired girl in a royal blue pinafore dress quietly walks away."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the tall woman in a mustard tunic dress leans against a workbench while the curly-haired girl in a royal blue pinafore dress tries to shake her awake with a toy hammer.; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress gently taps the tall woman in a mustard tunic dress with a toy hammer but the tall woman in a mustard tunic dress does not wake up.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You sleep like a log.",
+     "after": "the curly-haired girl in a royal blue pinafore dress shrugs and leaves the tall woman in a mustard tunic dress to keep sleeping."
+    },
+    {
+     "who": [
+      "pennington_b19",
+      "rosie_b19"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall woman in a mustard tunic dress sits on a stool in a shop while the curly-haired girl in a royal blue pinafore dress puts a helmet on her head.; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress places a helmet on the sleeping head of the tall woman in a mustard tunic dress without waking her.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I sleep like a log last night.",
+     "after": "the tall woman in a mustard tunic dress smiles in her sleep while the curly-haired girl in a royal blue pinafore dress smiles back."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: 'You are so quiet you are resting deeply' does not explain the idiom's meaning of sleeping so deeply that nothing wakes you; it focuses on being quiet rather than the depth of sleep or inabili",
+    "line 4: 'I sleep like a log last night' uses the wrong verb tense. 'Sleep' is present tense, but 'last night' requires past tense. Better: 'I slept like a log last night.'"
+   ]
+  },
+  "bai694a": {
+   "idiom": "rain cats and dogs",
+   "hl": "It is raining cats and dogs!",
+   "en": "pour down with rain",
+   "sense_en": "pouring down with rain",
+   "ask_en": "Are real cats and dogs falling?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b19",
+      "claire_b19"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the curly-haired girl in a royal blue pinafore dress points at a large soft plush cat and a soft plush dog tumbling down from the ceiling onto a pile of pillows, while the woman in a coral cardigan stands nearby; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress looks up at the ceiling with wide eyes while the plush toys start to fall.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "It is raining cats and dogs!",
+     "after": "the curly-haired girl in a royal blue pinafore dress giggles as the soft animals land gently around her feet."
+    },
+    {
+     "who": [
+      "rosie_b19",
+      "claire_b19"
+     ],
+     "ref": null,
+     "img": "in the school gym, the woman in a coral cardigan stands by the window pointing at heavy water droplets hitting the glass while the curly-haired girl in a royal blue pinafore dress watches the puddles forming on the floor.; exactly two people",
+     "before": "the woman in a coral cardigan notices the storm outside and turns to the curly-haired girl in a royal blue pinafore dress with a worried expression.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "The water is coming down very hard outside.",
+     "after": "the curly-haired girl in a royal blue pinafore dress nods and pulls her hood up over her curly hair."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the woman in a coral cardigan holds an umbrella open under the indoor ceiling as a toy rain cloud drips water onto a mat below, while the curly-haired girl in a royal blue pinafore dress stands nearby; exactly two people",
+     "before": "the woman in a coral cardigan lifts the umbrella while the toy cloud continues to drip water steadily.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "Look, it is raining cats and dogs.",
+     "after": "the woman in a coral cardigan smiles and waves the umbrella to show how heavy the water is."
+    },
+    {
+     "who": [
+      "rosie_b19",
+      "claire_b19",
+      "jasper_b19"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the curly-haired girl in a royal blue pinafore dress, the woman in a coral cardigan, and the lanky boy in a gray denim jacket sit on the porch floor watching toy dogs and cats slide on a blue blanket; exactly three people",
+     "before": "the curly-haired girl in a royal blue pinafore dress points at the sliding toys.",
+     "voice": "a dry bored American teenage boy",
+     "en": "It is raining cats and dogs out there.",
+     "after": "the woman in a coral cardigan smiles and the lanky boy in a gray denim jacket nods."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "a child could get hurt: roof"
+     ],
+     "who": [
+      "rosie_b19",
+      "claire_b19",
+      "jasper_b19"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the curly-haired girl in a royal blue pinafore dress and the lanky boy in a gray denim jacket stand under the porch roof watching the heavy rain while the lanky boy in a gray denim jacket holds a large yellow umbrella.; exactly three people",
+     "before": "the lanky boy in a gray denim jacket steps out to look at the sky and gestures toward the falling water.",
+     "voice": "a dry bored American teenage boy",
+     "en": "It is raining cats and dogs out there.",
+     "after": "the curly-haired girl in a royal blue pinafore dress laughs and kicks a small puddle with her shoe."
+    }
+   ]
+  },
+  "bai694b": {
+   "idiom": "on the ropes",
+   "hl": "on the ropes",
+   "en": "in serious trouble, close to defeat or failure",
+   "sense_en": "in serious trouble",
+   "ask_en": "Is the cat on the ropes?",
+   "shots": [
+    {
+     "who": [
+      "penny_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the reporter in a pink blazer holds a pink boxing glove while the cat with a burgundy collar stands on a rope tied to a tree branch, looking wobbly.; exactly one person and one cat",
+     "before": "the reporter in a pink blazer points the glove at the cat as the cat balances precariously on the rope.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "The cat is on the ropes.",
+     "after": "the cat with a burgundy collar wobbles and then hops safely onto a rock while the reporter in a pink blazer laughs."
+    },
+    {
+     "who": [
+      "penny_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the reporter in a pink blazer and the cat with a burgundy collar watch a sandcastle that is almost completely washed away by a gentle wave.; exactly one person and one cat",
+     "before": "the cat with a burgundy collar meows and points a paw at the crumbling sandcastle as the water rises.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "That castle is in big trouble now.",
+     "after": "the reporter in a pink blazer shakes head sadly while the cat with a burgundy collar looks at the wet sand."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the reporter in a pink blazer and the cat with a burgundy collar watch a group of seagulls swooping down to steal a picnic basket.; exactly one person and one cat",
+     "before": "the cat with a burgundy collar tries to push the basket away but slips on a shell as the birds dive.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "We are on the ropes.",
+     "after": "the reporter in a pink blazer grabs the basket just in time while the cat with a burgundy collar chases a bird away."
+    },
+    {
+     "who": [
+      "penny_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the reporter in a pink blazer and the cat with a burgundy collar watch a tall stack of cookies that is leaning dangerously over the table edge.; exactly one person and one cat",
+     "before": "the cat with a burgundy collar reaches out with a paw to steady the stack as it tips forward.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "The cookies are on the ropes.",
+     "after": "the reporter in a pink blazer catches the falling cookies and the cat with a burgundy collar purrs with relief."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "bai694c": {
+   "idiom": "take one's medicine",
+   "hl": "take your medicine",
+   "en": "to accept an unpleasant situation or punishment without complaining",
+   "sense_en": "accept bad things without complaining",
+   "ask_en": "Does the dog like bitter green pills?",
+   "shots": [
+    {
+     "who": [
+      "joe_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the farmer in a navy flannel work shirt holds a giant red pill shaped like a loaf while the mongrel with a yellow bandana tries to eat it.; exactly one person and one dog",
+     "before": "the farmer in a navy flannel work shirt lifts the huge pill high above the mongrel with a yellow bandana's head.",
+     "voice": "a slow rumbling rural American man",
+     "en": "You must take your medicine now.",
+     "after": "the mongrel with a yellow bandana wags tail and takes a tiny bite of the soft bread."
+    },
+    {
+     "who": [
+      "joe_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the farmer in a navy flannel work shirt sits on a bench looking sad while the mongrel with a yellow bandana gently licks the farmer in a navy flannel work shirt's hand.; exactly one person and one dog",
+     "before": "the farmer in a navy flannel work shirt sighs deeply and rubs the mongrel with a yellow bandana's ears.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I must accept this bad day without crying.",
+     "after": "the farmer in a navy flannel work shirt smiles slightly and the mongrel with a yellow bandana rests head on knee."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the farmer in a navy flannel work shirt stands in a puddle while the mongrel with a yellow bandana shakes water off the farmer in a navy flannel work shirt's boots happily.; exactly one person and one dog",
+     "before": "the farmer in a navy flannel work shirt steps into a large muddy puddle with a sigh.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I need to take my medicine like mud.",
+     "after": "the farmer in a navy flannel work shirt laughs and the mongrel with a yellow bandana jumps up and down in the mud."
+    },
+    {
+     "who": [
+      "joe_b19",
+      "biscuit_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the baker in a purple chef's coat hands a soft blue ball to the farmer in a navy flannel work shirt who catches it and nods.; exactly two people and one dog",
+     "before": "the baker in a purple chef's coat points to the ball and the farmer in a navy flannel work shirt looks ready to play.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Take your medicine and let us play.",
+     "after": "the farmer in a navy flannel work shirt throws the ball and the mongrel with a yellow bandana chases it excitedly."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'I need to take my medicine like mud' is not a natural idiom usage and the simile 'like mud' is confusing and incorrect. The idiom means accepting an unpleasant reality, not compa",
+    "line 4: The idiom 'take your medicine' implies accepting punishment or a difficult consequence, but handing a soft blue ball to play with is a pleasant, voluntary activity, not an unpleasant situation"
+   ]
+  },
+  "bai694d": {
+   "idiom": "keep one's nose clean",
+   "hl": "keep your nose clean",
+   "en": "to behave well and avoid getting into trouble",
+   "sense_en": "behave well, no trouble",
+   "ask_en": "Why is the boy's nose so white?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the produce seller in an orange and cream shirt points to the short boy in a green fleece vest whose nose is covered in white cream while holding a paintbrush.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt and the short boy in a green fleece vest look at the nose covered in white cream.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You must keep your nose clean.",
+     "after": "the short boy in a green fleece vest wipes the cream off with a big smile."
+    },
+    {
+     "who": [
+      "hobbs_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the produce seller in an orange and cream shirt gestures to a spilled cup of water on the floor while the short boy in a green fleece vest looks worried.; exactly two people",
+     "before": "the short boy in a green fleece vest drops the cup and looks at the puddle.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Do not make messes or cause trouble.",
+     "after": "the short boy in a green fleece vest quickly grabs a towel to wipe the floor."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the short boy in a green fleece vest neatly puts a pencil back in the cup while the produce seller in an orange and cream shirt nods approvingly.; exactly two people",
+     "before": "the short boy in a green fleece vest sees the pencil on the floor and picks it up.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I will keep my nose clean today.",
+     "after": "the produce seller in an orange and cream shirt gives a thumbs up to the neat pencil."
+    },
+    {
+     "who": [
+      "hobbs_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the produce seller in an orange and cream shirt and the short boy in a green fleece vest sit at the counter eating pie without making any mess.; exactly two people",
+     "before": "the short boy in a green fleece vest eats a bite of pie and licks the spoon.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Good job keeping your nose clean.",
+     "after": "the short boy in a green fleece vest smiles with a crumb on the chin and laughs."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai695a": {
+   "idiom": "rain on one's parade",
+   "hl": "Don't rain on my parade",
+   "en": "to spoil someone's plans or ruin a happy occasion",
+   "sense_en": "to spoil a happy plan",
+   "ask_en": "Does water ruin the fun?",
+   "shots": [
+    {
+     "who": [
+      "joe_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the farmer in a navy flannel work shirt holds a garden hose over a toy parade while the pony with a red leather halter pulls a wagon filled with soft foam clouds that drip water everywhere.; exactly one person and one pony",
+     "before": "the farmer in a navy flannel work shirt points the hose at the foam clouds while the pony with a red leather halter pulls the wagon forward.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Don't rain on my parade",
+     "after": "the farmer in a navy flannel work shirt laughs and catches a soft foam cloud."
+    },
+    {
+     "who": [
+      "joe_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the farmer in a navy flannel work shirt looks at a shiny new bicycle while the pony with a red leather halter drops a bucket of colorful confetti over the handlebars.; exactly one person and one pony",
+     "before": "the farmer in a navy flannel work shirt admires the bike while the pony with a red leather halter lifts the bucket high.",
+     "voice": "a slow rumbling rural American man",
+     "en": "You are spoiling my big moment",
+     "after": "the farmer in a navy flannel work shirt smiles and wipes confetti from the seat."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the pony with a red leather halter trips and spills a bag of streamers onto the farmer in a navy flannel work shirt who is trying to fix a tire.; exactly one person and one pony",
+     "before": "the pony with a red leather halter walks near the farmer in a navy flannel work shirt holding the streamer bag.",
+     "voice": "a slow rumbling rural American man",
+     "en": "You are going to rain on the parade",
+     "after": "the farmer in a navy flannel work shirt laughs and pulls a streamer from the pony with a red leather halter's mane."
+    },
+    {
+     "who": [
+      "joe_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the farmer in a navy flannel work shirt puts on a shiny trophy hat while the pony with a red leather halter gently tosses soft foam balls that land near the farmer in a navy flannel work shirt's feet.; exactly one person and one pony",
+     "before": "the farmer in a navy flannel work shirt stands proud with the hat while the pony with a red leather halter winds up to toss.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Please stop trying to rain on the parade",
+     "after": "the farmer in a navy flannel work shirt picks up a foam ball and shares it with the pony with a red leather halter."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'rain on the parade' is used as a prediction of a future action ('You are going to rain on the parade'), but the scene shows the action already happening (spilling streamers). The id"
+   ]
+  },
+  "bai695b": {
+   "idiom": "walk a tightrope",
+   "hl": "walk a tightrope",
+   "en": "to behave in a way that is very difficult or risky, often trying to balance two opposing things",
+   "sense_en": "balancing two hard choices",
+   "ask_en": "Can she walk on this line?",
+   "shots": [
+    {
+     "who": [
+      "claire_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the woman in a coral cardigan carefully balances on a single red rope stretched between two fruit crates while the pony with a red leather halter tries to eat a banana from the other side.; exactly one person and one pony",
+     "before": "the woman in a coral cardigan steps onto the red rope and wobbles while the pony with a red leather halter stretches a hoof toward a banana.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I have to walk a tightrope here.",
+     "after": "the woman in a coral cardigan wobbles but catches balance as the pony with a red leather halter drops the banana peel."
+    },
+    {
+     "who": [
+      "claire_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "at the county fair, the woman in a coral cardigan holds a large blue balloon in one hand and a heavy bag of popcorn in the other, trying not to drop either while the pony with a red leather halter looks on.; exactly one person and one pony",
+     "before": "the woman in a coral cardigan lifts both items and starts walking slowly down the fair path.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "It is hard to keep both things safe.",
+     "after": "the woman in a coral cardigan smiles and keeps walking without dropping anything."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the woman in a coral cardigan stands between a giant teddy bear and a squeaky rubber duck, holding both toys while the pony with a red leather halter nudges the duck.; exactly one person and one pony",
+     "before": "the woman in a coral cardigan holds the bear and duck steady as the pony with a red leather halter pushes the duck slightly.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "This is like walking a tightrope for me.",
+     "after": "the woman in a coral cardigan laughs and squeezes both toys gently."
+    },
+    {
+     "who": [
+      "claire_b19",
+      "clover_b19",
+      "rosie_b19"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the curly-haired girl in a royal blue pinafore dress holds the pony with a red leather halter's halter in one hand and a large ice cream cone in the other while the woman in a coral cardigan walks beside them.; exactly two people and one pony",
+     "before": "the curly-haired girl in a royal blue pinafore dress walks carefully balancing the halter and cone as the woman in a coral cardigan watches.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am walking a tightrope right now.",
+     "after": "the curly-haired girl in a royal blue pinafore dress finishes the ice cream without spilling a drop."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai695c": {
+   "idiom": "live on the edge",
+   "hl": "live on the edge",
+   "en": "to live a dangerous or risky life",
+   "sense_en": "taking big risks",
+   "ask_en": "Why are they standing there?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b19",
+      "pennington_b19"
+     ],
+     "ref": null,
+     "img": "in the school gym, the produce seller in an orange and cream shirt balances on a wobbly red stool while the tall woman in a mustard tunic dress holds a stack of soft foam blocks above his head.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt wobbles and the tall woman in a mustard tunic dress giggles while adjusting the blocks.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I love to live on the edge.",
+     "after": "the tall woman in a mustard tunic dress gently lowers the blocks as the produce seller in an orange and cream shirt steps off safely."
+    },
+    {
+     "who": [
+      "hobbs_b19",
+      "pennington_b19"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the produce seller in an orange and cream shirt sits on a rocking chair while the tall woman in a mustard tunic dress points to a small garden rake leaning against the railing.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt leans back and the tall woman in a mustard tunic dress smiles at the rake.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "He takes big risks just for fun.",
+     "after": "the produce seller in an orange and cream shirt laughs and pushes the rocking chair forward."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt holds a large beach umbrella while the tall woman in a mustard tunic dress tries to balance a small toy boat on her knee.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt opens the umbrella and the tall woman in a mustard tunic dress balances the boat carefully.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You like to live on the edge too.",
+     "after": "the tall woman in a mustard tunic dress nods and the produce seller in an orange and cream shirt sets the umbrella down gently."
+    },
+    {
+     "who": [
+      "hobbs_b19",
+      "pennington_b19"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the produce seller in an orange and cream shirt stands on a low bookshelf step while the tall woman in a mustard tunic dress holds a stack of soft pillows to catch him.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt climbs up slowly and the tall woman in a mustard tunic dress smiles with open arms.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You love to live on the edge.",
+     "after": "the produce seller in an orange and cream shirt jumps down and hugs the tall woman in a mustard tunic dress with the pillows."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The pronoun 'her' is inconsistent with the character definition {B} = pennington (male name), and the action of balancing a toy boat on a knee is not a dangerous or risky situation, failing to",
+    "line 4: The pronoun 'You' is incorrect because {B} (Pennington) is speaking to {A} (Hobbs), so the sentence should address Hobbs directly (e.g., 'He loves to live on the edge') or the context implies "
+   ]
+  },
+  "bai695d": {
+   "idiom": "in harm's way",
+   "hl": "in harm's way",
+   "en": "in a place or situation where there is a risk of injury or death",
+   "sense_en": "at risk of getting hurt",
+   "ask_en": "Are the toys really dangerous?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b19",
+      "penny_b19"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the produce seller in an orange and cream shirt stands behind a large cardboard cutout shaped like a sword, while the reporter in a pink blazer points to a soft foam pillow placed in front of it.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt holds the sword cutout upright and the reporter in a pink blazer points at the pillow with a puzzled look.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are never in harm's way here.",
+     "after": "the reporter in a pink blazer laughs and the produce seller in an orange and cream shirt nods while adjusting the pillow."
+    },
+    {
+     "who": [
+      "hobbs_b19",
+      "penny_b19"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the reporter in a pink blazer holds a whisk while the produce seller in an orange and cream shirt gently places a soft oven mitt over a bowl of warm soup to show safety.; exactly two people",
+     "before": "the reporter in a pink blazer gestures toward the bowl and the produce seller in an orange and cream shirt steps forward to cover it with the mitt.",
+     "voice": "a booming cheerful American market trader",
+     "en": "The mitt keeps you safe from the heat.",
+     "after": "the reporter in a pink blazer smiles and the produce seller in an orange and cream shirt gives a thumbs up."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt hands the reporter in a pink blazer a soft foam block instead of a real stone, keeping the reporter in a pink blazer safe from any potential bumps.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt picks up the foam block and hands it to the reporter in a pink blazer with a smile.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I am not in harm's way.",
+     "after": "the reporter in a pink blazer hugs the foam block and the produce seller in an orange and cream shirt winks."
+    },
+    {
+     "who": [
+      "hobbs_b19",
+      "penny_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the cat with a burgundy collar bats a soft rubber duck toy near a real duck while the produce seller in an orange and cream shirt watches from a bench.; exactly two people and one cat",
+     "before": "the cat with a burgundy collar jumps and chases the rubber duck; the real duck swims nearby.",
+     "voice": "a booming cheerful American market trader",
+     "en": "The cat is not in harm's way.",
+     "after": "the cat with a burgundy collar paws the toy and the real duck quacks softly."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "review": [
+    "line 4: The pronoun 'The cat' does not fit the scene description, which states that {C} (Marmalade) is the character batting the toy. If {C} is a cat, the dialogue should identify the character direct"
+   ]
+  },
+  "bai691c": {
+   "idiom": "big fish in a small pond",
+   "hl": "big fish in a small pond",
+   "en": "a person who is important or influential in a limited or local area",
+   "sense_en": "Important in a small group",
+   "ask_en": "Is that a real fish?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b19",
+      "rosie_b19"
+     ],
+     "ref": null,
+     "img": "in the school gym, the short boy in a green fleece vest holds a tiny rubber fish in a giant basketball hoop while the curly-haired girl in a royal blue pinafore dress laughs.; exactly two people",
+     "before": "the short boy in a green fleece vest drops the fish into the hoop with a splash and looks proud.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I am the big fish in a small pond.",
+     "after": "the curly-haired girl in a royal blue pinafore dress points at the tiny fish and giggles."
+    },
+    {
+     "who": [
+      "oscar_b19",
+      "rosie_b19"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the curly-haired girl in a royal blue pinafore dress sits on a swing wearing a cape while the short boy in a green fleece vest bows and hands the curly-haired girl in a royal blue pinafore dress a cookie.; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress stands up tall on the swing and waves a hand like a queen.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You rule the porch because you are big here.",
+     "after": "the short boy in a green fleece vest shrugs and smiles while eating another cookie."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the short boy in a green fleece vest holds a giant plastic dinosaur while the curly-haired girl in a royal blue pinafore dress holds a tiny toy mouse.; exactly two people",
+     "before": "the short boy in a green fleece vest roars loudly and the curly-haired girl in a royal blue pinafore dress jumps back in fake fear.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I am a big fish in this small yard.",
+     "after": "the curly-haired girl in a royal blue pinafore dress pretends to swim away on the porch floor."
+    },
+    {
+     "who": [
+      "oscar_b19",
+      "rosie_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the short boy in a green fleece vest stands on the floor near the curly-haired girl in a royal blue pinafore dress and the pony with a red leather halter touching a plush fish toy; exactly two people and one pony",
+     "before": "the short boy in a green fleece vest holds plush fish toy up with the curly-haired girl in a royal blue pinafore dress smiling beside the pony with a red leather halter",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I am the big fish in this quiet library.",
+     "after": "the short boy in a green fleece vest laughs while the pony with a red leather halter nuzzles the toy near the curly-haired girl in a royal blue pinafore dress"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'You rule the porch because you are big here' is unnatural for a child explaining an idiom. 'Rule' is too strong and the phrasing is awkward. A better sentence is: 'You are the mo"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "a child could get hurt: high shelf. Keep every child away from that"
+     ],
+     "who": [
+      "oscar_b19",
+      "rosie_b19",
+      "clover_b19"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the pony with a red leather halter nudges the short boy in a green fleece vest with a soft nose while the short boy in a green fleece vest reaches a book on a high shelf.; exactly two people and one pony",
+     "before": "the short boy in a green fleece vest stretches tall and pulls down the book easily.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I am the big fish in this quiet library.",
+     "after": "the pony with a red leather halter wags its tail and snorts happily."
+    }
+   ]
+  },
+  "bai692a": {
+   "idiom": "down on one's luck",
+   "hl": "down on my luck",
+   "en": "to be experiencing a period of bad fortune, often resulting in poverty or financial difficulty",
+   "sense_en": "experiencing bad fortune",
+   "ask_en": "Why is he down on the ground?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b19",
+      "pennington_b19"
+     ],
+     "ref": null,
+     "img": "at the playground, the lanky boy in a gray denim jacket stands on a giant ladder made of soft pillows while the tall woman in a mustard tunic dress pushes a heavy box of feathers onto the lanky boy in a gray denim jacket's head, causing the lanky boy in a gray denim jacket to fall and land in a heap of pillows.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket climbs the wobbly pillow ladder triumphantly while the tall woman in a mustard tunic dress watches with a mischievous grin.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I feel down on my luck.",
+     "after": "the lanky boy in a gray denim jacket laughs and waves from the pile of pillows as the tall woman in a mustard tunic dress helps them up."
+    },
+    {
+     "who": [
+      "jasper_b19",
+      "pennington_b19"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the lanky boy in a gray denim jacket looks at an empty wallet and a sad face while the tall woman in a mustard tunic dress gently places a friendly toy dog on the counter.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket checks pockets and finds nothing, then sighs and slumps shoulders.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You are having a hard time.",
+     "after": "the lanky boy in a gray denim jacket smiles and pats the toy dog's head."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a gray denim jacket holds an empty shopping basket with a shrug while the tall woman in a mustard tunic dress points to a basket full of toys and says something kind.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket looks around the empty aisle and pats the empty basket sadly.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I am down on my luck.",
+     "after": "the tall woman in a mustard tunic dress hands the lanky boy in a gray denim jacket a toy and they both laugh."
+    },
+    {
+     "who": [
+      "jasper_b19",
+      "pennington_b19"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the lanky boy in a gray denim jacket sits on a bench holding a broken umbrella while the tall woman in a mustard tunic dress offers a colorful paper umbrella.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket frowns at the broken umbrella as a breeze blows it away.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I think I am down on my luck.",
+     "after": "the lanky boy in a gray denim jacket nods, takes the paper umbrella, and smiles brightly."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai693b": {
+   "idiom": "the tide has turned",
+   "hl": "the tide has turned",
+   "en": "the situation has changed and is now going in the opposite direction",
+   "sense_en": "things are going the other way now",
+   "ask_en": "Is the water moving up or down?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the curly-haired girl in a royal blue pinafore dress stands in a giant plastic bathtub filled with water while the baker in a purple chef's coat pushes a toy boat away as water flows backward with a fan, and the curly-haired girl in a royal blue pinafore dress watches with a funny smile; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress looks confused as water splashes backward onto the floor.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Look, the tide has turned.",
+     "after": "the curly-haired girl in a royal blue pinafore dress giggles as the toy boat floats away from her."
+    },
+    {
+     "who": [
+      "rosie_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the curly-haired girl in a royal blue pinafore dress tries to lift a heavy bag of flour and fails, then the baker in a purple chef's coat gently lifts the same bag with one hand; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress struggles to pull the bag while the baker in a purple chef's coat watches with a smile.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "The odds have finally changed.",
+     "after": "the curly-haired girl in a royal blue pinafore dress claps happily and jumps up and down."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a royal blue pinafore dress holds a deflated balloon, then the baker in a purple chef's coat pulls a string and a new balloon inflates rapidly, lifting the curly-haired girl in a royal blue pinafore dress up; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress looks sad as the first balloon goes limp.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Now the tide has turned for us.",
+     "after": "the baker in a purple chef's coat gives a thumbs up while the curly-haired girl in a royal blue pinafore dress floats slightly."
+    },
+    {
+     "who": [
+      "rosie_b19",
+      "ben_b19",
+      "hobbs_b19"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the produce seller in an orange and cream shirt leans over a desk where the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat are looking at a soft red ball, the produce seller in an orange and cream shirt points to the ball rolling toward them while the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat cheer.; exactly three people",
+     "before": "the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat look worried as the ball rolls slowly away.",
+     "voice": "a booming cheerful American market trader",
+     "en": "The tide has turned completely.",
+     "after": "the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat high-five while the produce seller in an orange and cream shirt nods approvingly."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 1: The description contains redundant and contradictory phrasing ('while {A} stands nearby, while {B} stands nearby') that conflicts with the visual action of A being in the tub and B pushing the",
+    "line 2: The explanation 'The odds have finally changed' is too abstract and formal for a 6-year-old's video explaining a simple idiom. A better sentence would be 'Now things are going our way.'",
+    "line 3: The scene description is contradictory. It states 'A holds a deflated balloon' and 'lifting A up', but then lists '{A} stands nearby' and '{B} stands nearby', which conflicts with A and B bein",
+    "line 4: The scene description is confusing. It states 'C leans over a desk where A and B are looking at a soft red ball', but then lists '{A} stands nearby' and '{B} stands nearby', which contradicts "
+   ]
+  },
+  "bai693c": {
+   "idiom": "show one's hand",
+   "hl": "show your hand",
+   "en": "to reveal one's plans, intentions, or true feelings",
+   "sense_en": "reveal plans or true feelings",
+   "ask_en": "Why is he holding the glove up?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the lanky boy in a gray denim jacket holds a giant inflatable glove over his head while the mongrel with a yellow bandana pulls a string to pop it.; exactly one person and one dog",
+     "before": "the lanky boy in a gray denim jacket stands holding the deflated glove looking confused as the mongrel with a yellow bandana barks and pulls a string.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Stop, do not show your hand yet!",
+     "after": "the lanky boy in a gray denim jacket laughs and points at the popped glove while the mongrel with a yellow bandana wags tail."
+    },
+    {
+     "who": [
+      "jasper_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the lanky boy in a gray denim jacket holds a folded paper while the mongrel with a yellow bandana tries to read it by sniffing the edges.; exactly one person and one dog",
+     "before": "the lanky boy in a gray denim jacket looks at the paper hiding the route while the mongrel with a yellow bandana sniffs the paper curiously.",
+     "voice": "a dry bored American teenage boy",
+     "en": "We cannot share the plan now.",
+     "after": "the lanky boy in a gray denim jacket smiles and pats the mongrel with a yellow bandana's head as the bus approaches."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the lanky boy in a gray denim jacket opens a box to reveal a toy bird while the mongrel with a yellow bandana jumps up to look.; exactly one person and one dog",
+     "before": "the lanky boy in a gray denim jacket holds a closed box tightly while the mongrel with a yellow bandana sits waiting expectantly.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I will show my hand soon.",
+     "after": "the lanky boy in a gray denim jacket laughs as the toy bird flies out and the mongrel with a yellow bandana chases it."
+    },
+    {
+     "who": [
+      "jasper_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "at the playground, the lanky boy in a gray denim jacket builds a sand tower while the mongrel with a yellow bandana knocks it down with a soft foam block.; exactly one person and one dog",
+     "before": "the lanky boy in a gray denim jacket carefully builds the tower while the mongrel with a yellow bandana holds the foam block behind the lanky boy in a gray denim jacket's back.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Do not show your hand yet.",
+     "after": "the lanky boy in a gray denim jacket giggles and rebuilds the tower while the mongrel with a yellow bandana barks happily."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'show one's hand' means to reveal one's own plans or intentions. Jasper is telling Biscuit not to reveal Biscuit's plans, but the phrasing 'Do not show your hand yet' is grammaticall"
+   ]
+  },
+  "bai695f": {
+   "idiom": "out on a limb",
+   "hl": "I am out on a limb",
+   "en": "in a vulnerable or risky position, often because one has taken a stand that others do not support",
+   "sense_en": "Risky position without support",
+   "ask_en": "Why is that girl so high?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the curly-haired girl in a royal blue pinafore dress stands on the floor balancing a soft toy on one stretched-out arm while the mongrel with a yellow bandana watches; exactly one person and one dog",
+     "before": "the curly-haired girl in a royal blue pinafore dress slowly stretches one arm out.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am out on a limb.",
+     "after": "the mongrel with a yellow bandana wags and the curly-haired girl in a royal blue pinafore dress giggles."
+    },
+    {
+     "who": [
+      "rosie_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the curly-haired girl in a royal blue pinafore dress sits on a stool balancing on one foot while the mongrel with a yellow bandana holds a soft pillow under the curly-haired girl in a royal blue pinafore dress's other foot as a safety net.; exactly one person and one dog",
+     "before": "the curly-haired girl in a royal blue pinafore dress wobbles and looks unsure, while the mongrel with a yellow bandana watches with wide eyes.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Being alone here feels very risky.",
+     "after": "the mongrel with a yellow bandana nudges a soft cushion closer so the curly-haired girl in a royal blue pinafore dress sits down."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a royal blue pinafore dress stands safely on the floor reaching for a toy cake on the table while the mongrel with a yellow bandana plays with a ball nearby; exactly one person and one dog",
+     "before": "the curly-haired girl in a royal blue pinafore dress looks up nervously at the cake.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "This feels like being out on a limb.",
+     "after": "the mongrel with a yellow bandana looks at the curly-haired girl in a royal blue pinafore dress with concern."
+    },
+    {
+     "who": [
+      "rosie_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the curly-haired girl in a royal blue pinafore dress stands on a high hay bale reaching for a toy bird while the mongrel with a yellow bandana sleeps on the floor far away with no safety net.; exactly one person and one dog",
+     "before": "the curly-haired girl in a royal blue pinafore dress stretches up and looks unsure, while the mongrel with a yellow bandana sleeps without moving.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I feel out on a limb.",
+     "after": "the curly-haired girl in a royal blue pinafore dress grabs the toy and jumps down safely."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'out on a limb' implies taking a stand or being in a risky position due to lack of support, but the scene shows the character simply reaching for a toy while the dog is distracted. T"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child could get hurt: stands on a high stool. Keep every child away from that"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a royal blue pinafore dress stands on a high stool reaching for a toy cake while the mongrel with a yellow bandana plays with a ball far away and does not look at the curly-haired girl in a royal blue pinafore dress.; exactly one person and one dog",
+     "before": "the curly-haired girl in a royal blue pinafore dress stands alone and wobbles, while the mongrel with a yellow bandana chases the ball near the door.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "This feels like being out on a limb.",
+     "after": "the curly-haired girl in a royal blue pinafore dress grabs the toy and jumps down safely."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "rosie_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the curly-haired girl in a royal blue pinafore dress climbs a tall ladder to hang a balloon while the mongrel with a yellow bandana barks and tries to catch it with a soft plush toy in front of the ladder.; exactly one person and one dog",
+     "before": "the curly-haired girl in a royal blue pinafore dress steps onto the top rung and tilts sideways, looking scared.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am out on a limb.",
+     "after": "the mongrel with a yellow bandana gently catches the balloon so the curly-haired girl in a royal blue pinafore dress slides down safely."
+    }
+   ]
+  },
+  "bai694e": {
+   "idiom": "get the short end of the stick",
+   "hl": "get the short end of the stick",
+   "en": "to receive the worse part of a deal or situation",
+   "sense_en": "receive the worse part",
+   "ask_en": "Who has the short piece?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall woman in a mustard tunic dress holds a long brown stick while the short boy in a green fleece vest holds a tiny stub of the same stick and looks surprised.; exactly two people",
+     "before": "the tall woman in a mustard tunic dress and the short boy in a green fleece vest stand waiting, the tall woman in a mustard tunic dress points to the long stick in hand, then the short boy in a green fleece vest gestures at the tiny piece.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You get the short end of the stick.",
+     "after": "the short boy in a green fleece vest shrugs with a funny face while the tall woman in a mustard tunic dress smiles."
+    },
+    {
+     "who": [
+      "pennington_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "at the playground, the tall woman in a mustard tunic dress hands the short boy in a green fleece vest a small scoop of ice cream while the tall woman in a mustard tunic dress holds a large cone.; exactly two people",
+     "before": "the short boy in a green fleece vest looks at the small scoop, then at the tall woman in a mustard tunic dress, then sighs happily.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I always get the smaller piece.",
+     "after": "the tall woman in a mustard tunic dress laughs and pats the short boy in a green fleece vest on the head."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the tall woman in a mustard tunic dress and the short boy in a green fleece vest stand next to a seesaw with the short boy in a green fleece vest on the low end while the tall woman in a mustard tunic dress sits high up.; exactly two people",
+     "before": "the short boy in a green fleece vest wobbles down to the ground while the tall woman in a mustard tunic dress watches from above.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You get the short end again.",
+     "after": "the short boy in a green fleece vest jumps off the seesaw and does a happy dance."
+    },
+    {
+     "who": [
+      "pennington_b19",
+      "oscar_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the cat with a burgundy collar tries to grab a small cracker from the short boy in a green fleece vest while the tall woman in a mustard tunic dress and the short boy in a green fleece vest hold a large bag of cookies.; exactly two people and one cat",
+     "before": "the cat with a burgundy collar jumps and misses the cookie bag, landing softly on a pile of pillows.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "The cat gets the short end of the stick.",
+     "after": "the tall woman in a mustard tunic dress gives the cat with a burgundy collar a soft toy while the cat with a burgundy collar looks happy."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'get the short end of the stick' is used as a verb phrase meaning 'to receive the worse part,' but the sentence 'You get the short end again' is grammatically incomplete and unnatura",
+    "line 4: The sentence 'The cat gets the short end of the stick' is grammatically correct, but the scene description creates a logical mismatch. The cat ({C}) is trying to grab a cracker from {B}, while"
+   ]
+  },
+  "bai691e": {
+   "idiom": "leave one's mark",
+   "hl": "leave my mark",
+   "en": "to have a noticeable or lasting effect on a place or on history",
+   "sense_en": "make a lasting effect",
+   "ask_en": "How do you leave a mark?",
+   "shots": [
+    {
+     "who": [
+      "claire_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the woman in a coral cardigan pushes a large soft toy into a mud puddle and the cat with a burgundy collar steps on it, leaving a deep, funny footprint in the clay.; exactly one person and one cat",
+     "before": "the woman in a coral cardigan looks at the mud puddle while the cat with a burgundy collar sits nearby on a patch of grass.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I just want to leave my mark here.",
+     "after": "the cat with a burgundy collar looks at the footprint and paws at it happily."
+    },
+    {
+     "who": [
+      "claire_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the woman in a coral cardigan plants a small tree with a smooth stone while the cat with a burgundy collar digs a hole with a plastic shovel and drops a soft rubber ball inside.; exactly one person and one cat",
+     "before": "the woman in a coral cardigan holds a trowel and smiles at the cat with a burgundy collar who is digging enthusiastically.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "Doing nice things helps us stay in memories.",
+     "after": "the cat with a burgundy collar covers the ball with dirt and the woman in a coral cardigan pats the soil gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the woman in a coral cardigan and the cat with a burgundy collar look at a row of freshly painted birdhouses where the cat with a burgundy collar has left colorful paw prints on the wood.; exactly one person and one cat",
+     "before": "the woman in a coral cardigan points to the birdhouses while the cat with a burgundy collar sits on the fence tail wagging.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "Did you leave your mark on them?",
+     "after": "the cat with a burgundy collar purrs loudly and nuzzles the painted wood."
+    },
+    {
+     "who": [
+      "claire_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the woman in a coral cardigan hands a loaf of bread to the cat with a burgundy collar while the woman in a coral cardigan sits on the counter next to a tray of star-shaped pastries.; exactly one person and one cat",
+     "before": "the woman in a coral cardigan smiles at the cat with a burgundy collar and the cat with a burgundy collar wags tail at the smell of baking.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "Your kindness will leave a mark on them.",
+     "after": "the cat with a burgundy collar knocks a star cookie gently with a paw onto the counter."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'leave your mark' is used as a question about physical evidence (paw prints) in a context where the characters are already looking at the result. This creates a logical disconnect be"
+   ]
+  },
+  "bai692e": {
+   "idiom": "burn a hole in one's pocket",
+   "hl": "It's burning a hole in my pocket!",
+   "en": "(of money) to make you want to spend it quickly",
+   "sense_en": "Money you want to spend now",
+   "ask_en": "Why is the money on fire?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tall woman in a mustard tunic dress holds a bill with a small red plush fire toy attached to it while the cat with a burgundy collar bats at the toy with a paw.; exactly one person and one cat",
+     "before": "the tall woman in a mustard tunic dress looks shocked as the plush fire toy jumps and glows.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "It's burning a hole in my pocket!",
+     "after": "the cat with a burgundy collar sniffs the toy and the tall woman in a mustard tunic dress laughs."
+    },
+    {
+     "who": [
+      "pennington_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tall woman in a mustard tunic dress pats a full change purse while the cat with a burgundy collar watches a bird toy on the table.; exactly one person and one cat",
+     "before": "the tall woman in a mustard tunic dress taps the purse and the cat with a burgundy collar chases a shadow.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "This cash is itching to be spent.",
+     "after": "the tall woman in a mustard tunic dress smiles and puts the purse in a bag."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the cat with a burgundy collar chases a toy mouse near the tall woman in a mustard tunic dress's bag while the tall woman in a mustard tunic dress shakes her head.; exactly one person and one cat",
+     "before": "the tall woman in a mustard tunic dress reaches for her bag and the cat with a burgundy collar dashes away.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "The money is burning a hole in my pocket.",
+     "after": "the tall woman in a mustard tunic dress shakes her head and the cat with a burgundy collar stops."
+    },
+    {
+     "who": [
+      "pennington_b19",
+      "marmalade_b19",
+      "joe_b19"
+     ],
+     "ref": null,
+     "img": "in the school gym, the farmer in a navy flannel work shirt wears a cap and holds a wad of cash while the tall woman in a mustard tunic dress looks on.; exactly two people and one cat",
+     "before": "the farmer in a navy flannel work shirt shakes the cash and the tall woman in a mustard tunic dress nods.",
+     "voice": "a slow rumbling rural American man",
+     "en": "This cash is burning a hole in my pocket.",
+     "after": "the farmer in a navy flannel work shirt hands the cash to the tall woman in a mustard tunic dress."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The pronoun 'her' is incorrect because the character {A} is Pennington, who is male; better sentence: 'The money is burning a hole in my pocket.'"
+   ]
+  },
+  "bai693f": {
+   "idiom": "snug as a bug in a rug",
+   "hl": "snug as a bug in a rug",
+   "en": "very warm, cozy and comfortable",
+   "sense_en": "very warm and cozy",
+   "ask_en": "Is that a bug inside a rug?",
+   "shots": [
+    {
+     "who": [
+      "joe_b19",
+      "claire_b19"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the farmer in a navy flannel work shirt wears a giant wool rug over his body with a toy bug stuck to his face, while the woman in a coral cardigan stands nearby; exactly two people",
+     "before": "the farmer in a navy flannel work shirt trips and falls, the rug covers him completely like a cocoon.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I am snug as a bug in a rug.",
+     "after": "the woman in a coral cardigan laughs and points at the toy bug on the farmer in a navy flannel work shirt's nose."
+    },
+    {
+     "who": [
+      "joe_b19",
+      "claire_b19"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the farmer in a navy flannel work shirt and the woman in a coral cardigan sit on a wooden bench eating warm pie while wearing heavy coats.; exactly two people",
+     "before": "the woman in a coral cardigan takes a bite of hot pie and wraps her scarf tighter around her neck.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "The wind is cold but we feel so warm.",
+     "after": "the farmer in a navy flannel work shirt nods and smiles while holding his hot mug."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the farmer in a navy flannel work shirt pulls a soft blanket over the woman in a coral cardigan as she dozes on the bench.; exactly two people",
+     "before": "the woman in a coral cardigan leans against the farmer in a navy flannel work shirt's shoulder and closes her eyes while a squirrel watches from afar.",
+     "voice": "a slow rumbling rural American man",
+     "en": "You look snug as a bug in a rug.",
+     "after": "the woman in a coral cardigan hums softly and pulls the blanket up to her chin."
+    },
+    {
+     "who": [
+      "joe_b19",
+      "claire_b19",
+      "biscuit_b19"
+     ],
+     "ref": null,
+     "img": "at the county fair, the mongrel with a yellow bandana curls into a tiny ball inside a soft yellow beanbag chair.; exactly two people and one dog",
+     "before": "the mongrel with a yellow bandana jumps into the chair, spins three times, and tucks his head under his tail.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "The dog is snug as a bug in a rug.",
+     "after": "the mongrel with a yellow bandana lets out a happy sigh while the farmer in a navy flannel work shirt pets the dog gently."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai694f": {
+   "idiom": "open a can of worms",
+   "hl": "open a can of worms",
+   "en": "start something that causes many new problems",
+   "sense_en": "start trouble that grows fast",
+   "ask_en": "Can you guess what is inside?",
+   "shots": [
+    {
+     "who": [
+      "ben_b19",
+      "jasper_b19"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the baker in a purple chef's coat holds a tiny metal can and pulls a long, soft, red toy worm out with a big smile while the lanky boy in a gray denim jacket laughs.; exactly two people",
+     "before": "the baker in a purple chef's coat shakes the can gently and taps it on the table.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Do not open a can of worms.",
+     "after": "the lanky boy in a gray denim jacket covers eyes with hands and giggles."
+    },
+    {
+     "who": [
+      "ben_b19",
+      "jasper_b19"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the baker in a purple chef's coat picks up a single dry leaf from the ground and suddenly a pile of dry leaves, twigs, and soft red toy worms spills out all over the lanky boy in a gray denim jacket's boots.; exactly two people",
+     "before": "the baker in a purple chef's coat points to the single leaf with a confused look.",
+     "voice": "a dry bored American teenage boy",
+     "en": "One small thing made a huge mess.",
+     "after": "the baker in a purple chef's coat shrugs and picks up a toy worm."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a gray denim jacket asks the baker in a purple chef's coat a simple question and suddenly a chaotic pile of soft red toy worms falls from the trees onto the baker in a purple chef's coat's head.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket points a finger at the baker in a purple chef's coat while the baker in a purple chef's coat looks surprised.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You really opened a can of worms.",
+     "after": "the lanky boy in a gray denim jacket jumps back and drops the box."
+    },
+    {
+     "who": [
+      "ben_b19",
+      "jasper_b19",
+      "penny_b19"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the reporter in a pink blazer asks the lanky boy in a gray denim jacket a simple question and suddenly a chaotic pile of soft red toy worms falls from the ceiling onto the baker in a purple chef's coat's desk.; exactly three people",
+     "before": "the reporter in a pink blazer points a finger at the lanky boy in a gray denim jacket while the baker in a purple chef's coat and the lanky boy in a gray denim jacket look up.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "That question opened a can of worms.",
+     "after": "the baker in a purple chef's coat and the lanky boy in a gray denim jacket look at the pile and smile."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'opened a can of worms' is used by Ben to describe worms falling on his head after Jasper asked a question, but the scene description says 'Ben asks {A} a simple question' (which is "
+   ]
+  },
+  "bai691d": {
+   "idiom": "wrap someone around one's little finger",
+   "hl": "wrap someone around your little finger",
+   "en": "be able to make someone do whatever you want, usually by being charming",
+   "sense_en": "make them do anything you want",
+   "ask_en": "Who is wrapped around whose finger?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the lanky boy in a gray denim jacket holds a soft towel looped tightly around the baker in a purple chef's coat's little finger while the baker in a purple chef's coat walks forward and the lanky boy in a gray denim jacket is dragged along the sand.; exactly two people",
+     "before": "Both characters stand on the sand holding the towel ends, the lanky boy in a gray denim jacket grins mischievously while the baker in a purple chef's coat looks confused.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You can wrap someone around your little finger.",
+     "after": "the baker in a purple chef's coat stops walking and pulls the towel off the lanky boy in a gray denim jacket's hand while the lanky boy in a gray denim jacket laughs."
+    },
+    {
+     "who": [
+      "jasper_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the lanky boy in a gray denim jacket points at a fresh pastry while the baker in a purple chef's coat nods and hands it over to the lanky boy in a gray denim jacket immediately.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket looks at the baker in a purple chef's coat with a sweet smile and the baker in a purple chef's coat looks ready to serve.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "He makes me do whatever he wants.",
+     "after": "the lanky boy in a gray denim jacket takes a big bite of the pastry while the baker in a purple chef's coat smiles back warmly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the baker in a purple chef's coat holds a tray of muffins while the lanky boy in a gray denim jacket points to the counter and the baker in a purple chef's coat walks over to hand the lanky boy in a gray denim jacket a muffin.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket gestures toward the muffins with a hopeful look and the baker in a purple chef's coat looks at the tray.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I can wrap her around my little finger.",
+     "after": "the baker in a purple chef's coat laughs and places a muffin in the lanky boy in a gray denim jacket's hand."
+    },
+    {
+     "who": [
+      "jasper_b19",
+      "ben_b19",
+      "joe_b19"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the farmer in a navy flannel work shirt sits on a bench holding a bag of seeds while the baker in a purple chef's coat smiles and the farmer in a navy flannel work shirt immediately hands the bag to the baker in a purple chef's coat.; exactly three people",
+     "before": "the baker in a purple chef's coat looks at the farmer in a navy flannel work shirt with a bright smile and the farmer in a navy flannel work shirt looks ready to share.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I can wrap him around my little finger.",
+     "after": "the farmer in a navy flannel work shirt chuckles and pats the baker in a purple chef's coat's shoulder as the baker in a purple chef's coat runs to feed the ducks."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "review": [
+    "line 3: The pronoun 'her' does not fit the context. The character speaking is Jasper ({A}), and the person he is interacting with is Ben ({B}), who is male. The sentence should use 'him' instead of 'h"
+   ]
+  },
+  "bai695e": {
+   "idiom": "hang by a thread",
+   "hl": "hangs by a thread",
+   "en": "be in a very risky state and likely to fail or end at any moment",
+   "sense_en": "very likely to end now",
+   "ask_en": "Is the cat hanging by a thread?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the lanky boy in a gray denim jacket balances a giant blue ribbon on a single long strand of yarn tied to a flower stem while a cat watches closely, while the baker in a purple chef's coat stands nearby; exactly two people",
+     "before": "The cat stretches its paw toward the ribbon as the lanky boy in a gray denim jacket holds his breath.",
+     "voice": "a dry bored American teenage boy",
+     "en": "The ribbon hangs by a thread.",
+     "after": "The cat gently paws the yarn, and the ribbon swings safely without falling."
+    },
+    {
+     "who": [
+      "jasper_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the baker in a purple chef's coat points to a large bouncy castle where the air pump is silent and the structure is slowly deflating, while the lanky boy in a gray denim jacket stands nearby; exactly two people",
+     "before": "The bouncy castle sags lower and lower while the baker in a purple chef's coat gestures toward the flat floor.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "The fun is almost gone.",
+     "after": "the lanky boy in a gray denim jacket laughs and grabs the hose to re-inflate the castle immediately."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a gray denim jacket holds a tall stack of paper plates that is wobbling dangerously on a single loose toothpick, while the baker in a purple chef's coat watches with wide eyes; exactly two people",
+     "before": "The top plates slide off-center as the toothpick bends under the weight.",
+     "voice": "a dry bored American teenage boy",
+     "en": "The stack hangs by a thread.",
+     "after": "the baker in a purple chef's coat gently steadies the stack and they all laugh in relief."
+    },
+    {
+     "who": [
+      "jasper_b19",
+      "ben_b19",
+      "pennington_b19"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tall woman in a mustard tunic dress holds a tray of cupcakes that tilt dangerously on a single wobbly wooden stick.; exactly three people",
+     "before": "The tray tilts further until the tall woman in a mustard tunic dress catches it just before the cupcakes fall.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "The tray hangs by a thread.",
+     "after": "the tall woman in a mustard tunic dress places the tray on a stable table and smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The situation does not match the meaning of the idiom. A tray of cupcakes tilting on a stick is unstable, but the idiom 'hang by a thread' specifically implies a precarious state where somethi"
+   ]
+  }
+ },
+ "failed": {}
+}

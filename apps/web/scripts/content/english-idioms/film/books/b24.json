@@ -1,0 +1,2304 @@
+{
+ "v": 2,
+ "book": 24,
+ "name": "Brains and Busy Days",
+ "cast": [
+  "rosie",
+  "jasper",
+  "oscar",
+  "arthur",
+  "june",
+  "penny",
+  "hobbs",
+  "claire",
+  "ben",
+  "leo",
+  "marmalade",
+  "pepper"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "brown corduroy overalls with tan floral embroidery over a tan t-shirt, paired with brown canvas sneakers and a tan beaded necklace.",
+   "tag": "the curly girl in brown corduroy overalls"
+  },
+  "jasper": {
+   "outfit": "orange varsity jacket with cream stripes on the sleeves, cream cargo pants, and orange high-top sneakers with a cream skateboard strap.",
+   "tag": "the lanky boy in an orange varsity jacket"
+  },
+  "oscar": {
+   "outfit": "pink t-shirt with blue denim shorts, blue denim suspenders, and pink sneakers with blue denim laces.",
+   "tag": "the short boy in a pink t-shirt"
+  },
+  "arthur": {
+   "outfit": "yellow flat tweed cap, a khaki knitted cardigan over a yellow striped shirt, and khaki corduroy trousers.",
+   "tag": "the bearded grandfather in a yellow cap"
+  },
+  "june": {
+   "outfit": "green floral apron dress over a charcoal blouse, green gardening gloves, and green slip-on shoes with a charcoal belt.",
+   "tag": "the round grandmother in a green apron dress"
+  },
+  "penny": {
+   "outfit": "coral trench coat over a tan turtleneck, tan leather boots, and a coral leather satchel with tan straps.",
+   "tag": "the reporter woman in a coral trench coat"
+  },
+  "hobbs": {
+   "outfit": "olive striped apron over a cream button-down shirt, olive cargo pants, and cream work boots.",
+   "tag": "the produce seller in an olive striped apron"
+  },
+  "claire": {
+   "outfit": "lavender blazer over a blue denim shirt, blue denim jeans, and lavender loafers with blue denim laces.",
+   "tag": "the woman with a ponytail in a lavender blazer"
+  },
+  "ben": {
+   "outfit": "royal blue checked shirt with khaki rolled sleeves, khaki baker's apron, and royal blue work boots.",
+   "tag": "the round man in a royal blue shirt"
+  },
+  "leo": {
+   "outfit": "white button-down shirt with charcoal stripes, charcoal trousers, and white sneakers with charcoal laces.",
+   "tag": "the tall man in a white shirt"
+  },
+  "marmalade": {
+   "outfit": "a purple collar with a tan bell, and a tan bandana tied around its neck.",
+   "tag": "the ginger cat in a purple collar"
+  },
+  "pepper": {
+   "outfit": "a gray bandana with cream stripes tied around its neck.",
+   "tag": "the parrot with a gray bandana"
+  }
+ },
+ "films": {
+  "bai716a": {
+   "idiom": "smart cookie",
+   "hl": "smart cookie",
+   "en": "a clever, quick-witted person",
+   "sense_en": "clever quick-witted person",
+   "ask_en": "Is this cookie smart?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the produce seller in an olive striped apron holds a round sugar cookie with a drawn smiley face on it, while the ginger cat in a purple collar tries to bite the cookie but knocks it off the table, and the produce seller in an olive striped apron catches the cookie in mid-air with a surprised look.; exactly one person and one cat",
+     "before": "the produce seller in an olive striped apron presents the cookie to the ginger cat in a purple collar. the ginger cat in a purple collar jumps up to grab it.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You are a smart cookie.",
+     "after": "the produce seller in an olive striped apron smiles and points at the cookie, the ginger cat in a purple collar looks proud."
+    },
+    {
+     "who": [
+      "hobbs_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the produce seller in an olive striped apron helps the ginger cat in a purple collar reach a floating frisbee from the water using a long stick, while the ginger cat in a purple collar watches intently.; exactly one person and one cat",
+     "before": "the ginger cat in a purple collar meows at a frisbee stuck in the water.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You figured that out quickly.",
+     "after": "the ginger cat in a purple collar grabs the stick and pulls the frisbee out."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the produce seller in an olive striped apron gives a thumbs up to the ginger cat in a purple collar who has successfully stacked three flat stones on top of each other near the water.; exactly one person and one cat",
+     "before": "the ginger cat in a purple collar carefully places the third stone on the pile.",
+     "voice": "a booming cheerful American market trader",
+     "en": "What a smart cookie you are.",
+     "after": "the ginger cat in a purple collar puffs out chest proudly, stones wobble but stay."
+    },
+    {
+     "who": [
+      "hobbs_b24",
+      "marmalade_b24",
+      "arthur_b24"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the produce seller in an olive striped apron, the ginger cat in a purple collar, and the bearded grandfather in a yellow cap watch the ginger cat in a purple collar use a shell to dig a perfect moat around a sandcastle while the bearded grandfather in a yellow cap nods in approval.; exactly two people and one cat",
+     "before": "the ginger cat in a purple collar digs the sand with a seashell.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You are such a smart cookie.",
+     "after": "the bearded grandfather in a yellow cap laughs and pats the ginger cat in a purple collar on the head."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai716b": {
+   "idiom": "a feather in one's cap",
+   "hl": "that is a feather in your cap",
+   "en": "a success that adds to your reputation",
+   "sense_en": "a win that boosts your fame",
+   "ask_en": "Is a real feather on the hat?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b24",
+      "june_b24"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the lanky boy in an orange varsity jacket balances a giant soft white feather on the round grandmother in a green apron dress's cap while the round grandmother in a green apron dress looks confused.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket lifts the huge feather and places it on the round grandmother in a green apron dress's head with a silly grin.",
+     "voice": "a dry bored American teenage boy",
+     "en": "that is a feather in your cap",
+     "after": "the round grandmother in a green apron dress pats the giant feather and laughs at the silly look."
+    },
+    {
+     "who": [
+      "jasper_b24",
+      "june_b24"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the lanky boy in an orange varsity jacket shows a trophy to the round grandmother in a green apron dress who nods happily while holding a fresh pie.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket points proudly at the shiny cup on the counter while the round grandmother in a green apron dress smiles.",
+     "voice": "a dry bored American teenage boy",
+     "en": "winning this contest adds to your good name",
+     "after": "the round grandmother in a green apron dress gives the lanky boy in an orange varsity jacket a warm hug and claps the hands together."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a green apron dress points to the trophy while the lanky boy in an orange varsity jacket nods and smiles at the praise.; exactly two people",
+     "before": "the round grandmother in a green apron dress gestures warmly toward the trophy while the lanky boy in an orange varsity jacket looks proud and happy.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "that trophy is a feather in your cap",
+     "after": "the lanky boy in an orange varsity jacket beams with joy and gives a little thumbs up."
+    },
+    {
+     "who": [
+      "jasper_b24",
+      "june_b24"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the lanky boy in an orange varsity jacket holds a bright blue ribbon while the round grandmother in a green apron dress claps softly in the blooming flowers.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket displays the ribbon proudly while the round grandmother in a green apron dress beams with approval.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "this ribbon is a feather in your cap",
+     "after": "the lanky boy in an orange varsity jacket waves happily and the round grandmother in a green apron dress pats the soft blue ribbon."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai717b": {
+   "idiom": "in a fog",
+   "hl": "in a fog",
+   "en": "confused and unable to think clearly",
+   "sense_en": "confused and unable to think",
+   "ask_en": "Is the boy lost in a fog?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b24",
+      "ben_b24"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the short boy in a pink t-shirt stands inside a large, clear glass jar filled with white cotton fluff while the round man in a royal blue shirt looks on.; exactly two people",
+     "before": "the short boy in a pink t-shirt looks around with a dazed expression, tapping the glass.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I feel like I am in a fog.",
+     "after": "the round man in a royal blue shirt shakes head gently and points outside the jar."
+    },
+    {
+     "who": [
+      "oscar_b24",
+      "ben_b24"
+     ],
+     "ref": null,
+     "img": "in the school gym, the short boy in a pink t-shirt stands with hands on head looking very puzzled while the round man in a royal blue shirt gestures with open palms.; exactly two people",
+     "before": "the short boy in a pink t-shirt tries to put a shoe on the wrong foot and looks confused.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Your brain feels fuzzy right now.",
+     "after": "the short boy in a pink t-shirt laughs and takes the shoe off."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the short boy in a pink t-shirt tries to find a red ball in a pile of blue balls, looking very stuck, while the round man in a royal blue shirt stands nearby; exactly two people",
+     "before": "the short boy in a pink t-shirt picks up the wrong ball and shrugs at the round man in a royal blue shirt.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I am in a fog about the ball.",
+     "after": "the round man in a royal blue shirt points to the red ball on the floor."
+    },
+    {
+     "who": [
+      "oscar_b24",
+      "ben_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the short boy in a pink t-shirt and the round man in a royal blue shirt sit on the steps while the parrot with a gray bandana tries to put a small flower in its beak.; exactly two people and one parrot",
+     "before": "the parrot with a gray bandana drops the flower and looks confused like the short boy in a pink t-shirt.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "The parrot is in a fog too.",
+     "after": "the parrot with a gray bandana pecks the flower and hops happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'in a fog about the ball' is not a natural or standard usage of the idiom. 'In a fog' typically describes a general state of mental confusion, not confusion regarding a specific obj",
+    "line 4: The sentence 'The parrot is in a fog too' is unnatural because the idiom 'in a fog' is almost exclusively used for human mental states. Attributing this specific cognitive confusion to a parro"
+   ]
+  },
+  "bai717c": {
+   "idiom": "wet behind the ears",
+   "hl": "wet behind the ears",
+   "en": "new at something and still rather naive about it",
+   "sense_en": "New and still learning",
+   "ask_en": "Why is she wet behind the ears?",
+   "shots": [
+    {
+     "who": [
+      "penny_b24",
+      "rosie_b24"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the reporter woman in a coral trench coat points at the curly girl in brown corduroy overalls who is covered in pond water dripping from curly hair while holding a rubber duck.; exactly two people",
+     "before": "the reporter woman in a coral trench coat and the curly girl in brown corduroy overalls stand by the pond; the curly girl in brown corduroy overalls jumps up splashing water.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are wet behind the ears.",
+     "after": "the curly girl in brown corduroy overalls giggles and shakes water off like a dog."
+    },
+    {
+     "who": [
+      "penny_b24",
+      "rosie_b24"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the reporter woman in a coral trench coat hands a dry towel to the curly girl in brown corduroy overalls who is sitting on the sand looking at a small sandcastle.; exactly two people",
+     "before": "the curly girl in brown corduroy overalls finishes building a sandcastle and looks up with a proud smile.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are new at this and still learning.",
+     "after": "the curly girl in brown corduroy overalls nods and wraps the towel around the curly girl in brown corduroy overalls's shoulders."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the reporter woman in a coral trench coat watches the curly girl in brown corduroy overalls try to dig a hole but the sand collapses, and the reporter woman in a coral trench coat shakes head gently.; exactly two people",
+     "before": "the curly girl in brown corduroy overalls pats the sand to make a wall but it crumbles instantly.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are still wet behind the ears.",
+     "after": "the curly girl in brown corduroy overalls laughs and tries a different spot with more care."
+    },
+    {
+     "who": [
+      "penny_b24",
+      "rosie_b24",
+      "claire_b24"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the woman with a ponytail in a lavender blazer watches the curly girl in brown corduroy overalls carefully pour milk into a bowl while the reporter woman in a coral trench coat stands nearby smiling.; exactly three people",
+     "before": "the curly girl in brown corduroy overalls holds the milk carton with both hands and focuses intently.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "She is still wet behind the ears.",
+     "after": "the curly girl in brown corduroy overalls looks proud as the milk fills the bowl without spilling."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai717f": {
+   "idiom": "stand out like a sore thumb",
+   "hl": "You stand out like a sore thumb",
+   "en": "to be very obvious or conspicuous",
+   "sense_en": "Very obvious or conspicuous",
+   "ask_en": "Why does that hat look so silly?",
+   "shots": [
+    {
+     "who": [
+      "ben_b24",
+      "hobbs_b24"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the round man in a royal blue shirt wears a giant plastic orange thumb on their head that blocks their eyes while the produce seller in an olive striped apron laughs and the produce seller in an olive striped apron stands nearby; exactly two people",
+     "before": "the round man in a royal blue shirt walks up holding the giant thumb prop and puts it on their head.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You stand out like a sore thumb",
+     "after": "the round man in a royal blue shirt stumbles forward bumping into a bench as the produce seller in an olive striped apron points and chuckles."
+    },
+    {
+     "who": [
+      "ben_b24",
+      "hobbs_b24"
+     ],
+     "ref": null,
+     "img": "at the playground, the produce seller in an olive striped apron points to the round man in a royal blue shirt wearing a bright red raincoat while holding a yellow ball and the produce seller in an olive striped apron stands nearby; exactly two people",
+     "before": "the produce seller in an olive striped apron and the round man in a royal blue shirt walk through the playground where the round man in a royal blue shirt holds the red coat and yellow ball.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You are so easy to see in this outfit",
+     "after": "the round man in a royal blue shirt looks down at the red coat and smiles while shrugging shoulders."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the round man in a royal blue shirt points at the produce seller in an olive striped apron wearing a tiny blue swimsuit while holding a beach ball and the produce seller in an olive striped apron stands nearby; exactly two people",
+     "before": "the produce seller in an olive striped apron stands on the swings holding a beach ball wearing only a swimsuit.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "That blue swimsuit stands out like a sore thumb",
+     "after": "the produce seller in an olive striped apron looks confused and then shrugs while holding the ball tighter."
+    },
+    {
+     "who": [
+      "ben_b24",
+      "hobbs_b24"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the produce seller in an olive striped apron picks up a green watermelon while the rest of the shelf has only red apples.; exactly two people",
+     "before": "the produce seller in an olive striped apron stands in an aisle of apples holding a single green watermelon.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "That green fruit stands out like a sore thumb",
+     "after": "the produce seller in an olive striped apron nods and places the watermelon gently into a shopping basket."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai718a": {
+   "idiom": "everybody and his brother",
+   "hl": "everybody and his brother",
+   "en": "everyone; a very large number of people",
+   "sense_en": "a very large number of people",
+   "ask_en": "Is that really his brother?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b24",
+      "june_b24"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the short boy in a pink t-shirt holds a tiny cat while the round grandmother in a green apron dress points at a long line of cats that look exactly like the cat.; exactly two people",
+     "before": "the short boy in a pink t-shirt points to a small kitten, then the round grandmother in a green apron dress waves to a huge pile of identical kittens.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "There is everybody and his brother here.",
+     "after": "the short boy in a pink t-shirt laughs as the round grandmother in a green apron dress picks up a kitten and shakes it gently."
+    },
+    {
+     "who": [
+      "oscar_b24",
+      "june_b24"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the round grandmother in a green apron dress gestures to a long line of walkers while the short boy in a pink t-shirt looks around in surprise.; exactly two people",
+     "before": "the short boy in a pink t-shirt walks behind the round grandmother in a green apron dress and stops, looking at the many walkers on the path.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "So many folks are walking on this path.",
+     "after": "the short boy in a pink t-shirt smiles and waves at the many walkers."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the short boy in a pink t-shirt points to a distant group near a picnic blanket while the round grandmother in a green apron dress nods.; exactly two people",
+     "before": "the short boy in a pink t-shirt squints at a group far away and points toward them.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Everybody and his brother comes to the picnic.",
+     "after": "the round grandmother in a green apron dress waves happily at the approaching group."
+    },
+    {
+     "who": [
+      "oscar_b24",
+      "june_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the short boy in a pink t-shirt looks at a large group of faces with raised hands while the ginger cat in a purple collar chases a toy mouse across the floor.; exactly two people and one cat",
+     "before": "the short boy in a pink t-shirt scans the room full of faces, and the ginger cat in a purple collar dashes past the legs of the group.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Everybody and his brother raised their hand.",
+     "after": "the ginger cat in a purple collar catches the toy mouse and the short boy in a pink t-shirt giggles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'everybody and his brother' is used as a noun phrase subject ('Everybody and his brother comes'), but the context implies a general statement about attendance rather than a specific ",
+    "line 4: The pronoun 'their' is used correctly in the sentence, but the idiom 'everybody and his brother' is being used with 'their' (everybody and his brother raised their hand), which creates a gramm"
+   ]
+  },
+  "bai718b": {
+   "idiom": "in the doghouse",
+   "hl": "in the doghouse",
+   "en": "to be in a position of disfavor with someone",
+   "sense_en": "in trouble with someone",
+   "ask_en": "Is he really in the doghouse?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b24",
+      "penny_b24"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the bearded grandfather in a yellow cap stands inside a large cardboard doghouse while the reporter woman in a coral trench coat points at him with a surprised smile.; exactly two people",
+     "before": "the bearded grandfather in a yellow cap crawls inside the cardboard box and sits down with a thud.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are literally in the doghouse.",
+     "after": "the bearded grandfather in a yellow cap pokes his head out wearing a yellow cap and shrugs."
+    },
+    {
+     "who": [
+      "arthur_b24",
+      "penny_b24"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the bearded grandfather in a yellow cap sits on a stool looking sad while the reporter woman in a coral trench coat hands him a wrench with a gentle expression.; exactly two people",
+     "before": "the bearded grandfather in a yellow cap looks at a broken bike part and sighs deeply.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are in trouble for breaking the bike.",
+     "after": "the bearded grandfather in a yellow cap nods and takes the wrench to fix the bike."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the bearded grandfather in a yellow cap quietly fixes the bike chain while the reporter woman in a coral trench coat watches and nods with approval.; exactly two people",
+     "before": "the bearded grandfather in a yellow cap reaches for the tools and starts working carefully.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I hope I am out of the doghouse.",
+     "after": "the reporter woman in a coral trench coat smiles and gives a thumbs up."
+    },
+    {
+     "who": [
+      "arthur_b24",
+      "penny_b24",
+      "jasper_b24"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the bearded grandfather in a yellow cap and the reporter woman in a coral trench coat stand together while the lanky boy in an orange varsity jacket runs up to them holding a soccer ball.; exactly three people",
+     "before": "the lanky boy in an orange varsity jacket trips over the ball and looks worried.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Did I get you in the doghouse?",
+     "after": "the bearded grandfather in a yellow cap and the reporter woman in a coral trench coat laugh and shake their heads."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai718c": {
+   "idiom": "the more the merrier",
+   "hl": "the more the merrier",
+   "en": "more people will make it more fun, so everyone is welcome",
+   "sense_en": "more people mean more fun",
+   "ask_en": "does adding more make it silly?",
+   "shots": [
+    {
+     "who": [
+      "leo_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the tall man in a white shirt tries to carry a single apple while the parrot with a gray bandana balances five oranges on its head and a basket of bananas on its back.; exactly one person and one parrot",
+     "before": "the tall man in a white shirt struggles to hold the apple; the parrot with a gray bandana hops onto a fruit stand.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "the more the merrier",
+     "after": "the parrot with a gray bandana wobbles but laughs as the tall man in a white shirt helps steady the fruit."
+    },
+    {
+     "who": [
+      "leo_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "at the county fair, the tall man in a white shirt and the parrot with a gray bandana sit on a bench eating cotton candy while watching a large group run past them.; exactly one person and one parrot",
+     "before": "the tall man in a white shirt looks at the empty bench; the parrot with a gray bandana offers a piece of candy.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "fun times are better with more people",
+     "after": "the tall man in a white shirt smiles and waves as the group runs by."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the tall man in a white shirt and the parrot with a gray bandana stand at a game booth while three other characters join them to play with soft foam balls.; exactly one person and one parrot",
+     "before": "the tall man in a white shirt aims a ball; the parrot with a gray bandana claps its wings.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "it is the more the merrier",
+     "after": "the tall man in a white shirt and the parrot with a gray bandana high five as the foam balls fly."
+    },
+    {
+     "who": [
+      "leo_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall man in a white shirt and the parrot with a gray bandana dance on the sidewalk while two other characters join in with silly steps.; exactly one person and one parrot",
+     "before": "the tall man in a white shirt starts a simple dance; the parrot with a gray bandana spins around.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "joining in makes it the more the merrier",
+     "after": "the tall man in a white shirt and the parrot with a gray bandana laugh as the group does a circle dance."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'it is the more the merrier' is grammatically incorrect and unnatural; the idiom is used as a predicate without 'it is'. Better: 'It's the more the merrier' or 'The more the merrier"
+   ]
+  },
+  "bai718e": {
+   "idiom": "dressed to the nines",
+   "hl": "dressed to the nines",
+   "en": "wearing very elegant and fashionable clothes",
+   "sense_en": "wearing very elegant clothes",
+   "ask_en": "Why is she wearing nine coats?",
+   "shots": [
+    {
+     "who": [
+      "penny_b24",
+      "leo_b24"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the reporter woman in a coral trench coat wears nine thick trench coats stacked on top of each other and struggles to walk while the tall man in a white shirt laughs holding a beach ball.; exactly two people",
+     "before": "the reporter woman in a coral trench coat walks stiffly with arms out to balance the heavy stack of coats.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I am dressed to the nines!",
+     "after": "the reporter woman in a coral trench coat trips slightly on the sand while the tall man in a white shirt covers their mouth laughing."
+    },
+    {
+     "who": [
+      "penny_b24",
+      "leo_b24"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the reporter woman in a coral trench coat stands in a sparkly red dress and pearls while the tall man in a white shirt points at the outfit in amazement.; exactly two people",
+     "before": "the reporter woman in a coral trench coat twirls around to show off the fancy clothes and shiny shoes.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You look so fancy tonight.",
+     "after": "the reporter woman in a coral trench coat smiles and bows politely to the tall man in a white shirt."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the tall man in a white shirt puts on a blue suit and tie while the reporter woman in a coral trench coat claps and nods in approval.; exactly two people",
+     "before": "the tall man in a white shirt adjusts the collar of the jacket and straightens the tie.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are dressed to the nines.",
+     "after": "the tall man in a white shirt gives a happy thumbs up to the reporter woman in a coral trench coat."
+    },
+    {
+     "who": [
+      "penny_b24",
+      "leo_b24"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the reporter woman in a coral trench coat and the tall man in a white shirt stand together wearing matching formal hats and bright scarves near the water.; exactly two people",
+     "before": "the reporter woman in a coral trench coat and the tall man in a white shirt pose for a photo with the ducks swimming nearby.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We are dressed to the nines.",
+     "after": "the reporter woman in a coral trench coat and the tall man in a white shirt wave happily at the ducks."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "bai718f": {
+   "idiom": "thick as thieves",
+   "hl": "we're as thick as thieves",
+   "en": "to be very close friends, often in a secretive way",
+   "sense_en": "very close friends",
+   "ask_en": "How thick can two friends be?",
+   "shots": [
+    {
+     "who": [
+      "june_b24",
+      "arthur_b24"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the round grandmother in a green apron dress and the bearded grandfather in a yellow cap hug tightly, their round bodies pressing together so hard they look like one giant green and yellow blob.; exactly two people",
+     "before": "the round grandmother in a green apron dress and the bearded grandfather in a yellow cap stand apart, then lean in and squeeze together until they merge.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "we're as thick as thieves",
+     "after": "the bearded grandfather in a yellow cap winks and they both giggle, staying stuck together."
+    },
+    {
+     "who": [
+      "june_b24",
+      "arthur_b24"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the round grandmother in a green apron dress and the bearded grandfather in a yellow cap sit on a bench sharing a jar of jam, passing the spoon back and forth with huge smiles.; exactly two people",
+     "before": "the round grandmother in a green apron dress opens the jam jar and the bearded grandfather in a yellow cap reaches for the spoon without speaking.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "we share everything together",
+     "after": "the round grandmother in a green apron dress points to the empty jar and nods happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a green apron dress and the bearded grandfather in a yellow cap stand side-by-side whispering behind their hands while looking at a sleeping cat.; exactly two people",
+     "before": "the round grandmother in a green apron dress leans close to the bearded grandfather in a yellow cap and points silently at the cat.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "they are thick as thieves",
+     "after": "the bearded grandfather in a yellow cap nods and they both stifle a giggle."
+    },
+    {
+     "who": [
+      "june_b24",
+      "arthur_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the round grandmother in a green apron dress, the bearded grandfather in a yellow cap, and the parrot with a gray bandana huddle together sharing a large pastry while the parrot with a gray bandana peeks over the counter.; exactly two people and one parrot",
+     "before": "the parrot with a gray bandana lands on the bearded grandfather in a yellow cap shoulder and pecks gently at the pastry.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "we are thick as thieves",
+     "after": "the round grandmother in a green apron dress hands the parrot with a gray bandana a crumb and the parrot with a gray bandana bows happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'thick as thieves' is used to describe the relationship between the speakers (June and Arthur), but June says 'they are thick as thieves' while pointing at a sleeping cat. A cat cann"
+   ]
+  },
+  "bai719c": {
+   "idiom": "hold the fort",
+   "hl": "hold the fort",
+   "en": "to remain in charge of a place or situation while others are away",
+   "sense_en": "stay in charge while others are gone",
+   "ask_en": "Who holds the fort?",
+   "shots": [
+    {
+     "who": [
+      "june_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the round grandmother in a green apron dress stands on a log and the ginger cat in a purple collar sits on a small fortress made of soft pillows and stuffed bears while the round grandmother in a green apron dress points at them.; exactly one person and one cat",
+     "before": "the round grandmother in a green apron dress balances on the log while the ginger cat in a purple collar arranges the stuffed bears into a circle on the pillows.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You hold the fort.",
+     "after": "the ginger cat in a purple collar waves a paw at a squirrel passing by."
+    },
+    {
+     "who": [
+      "june_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the round grandmother in a green apron dress sits at a desk with the ginger cat in a purple collar on a chair while the round grandmother in a green apron dress points to a stack of papers and the ginger cat in a purple collar taps the stack with a paw.; exactly one person and one cat",
+     "before": "the round grandmother in a green apron dress organizes the papers and the ginger cat in a purple collar watches the papers with wide eyes.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Stay here while I go out.",
+     "after": "the ginger cat in a purple collar gives a thumbs up with a paw."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: the round grandmother in a green apron dress waves goodbye to an open door while the ginger cat in a purple collar sits behind a desk and holds a large stuffed bear upright.; exactly one person and one cat",
+     "before": "the round grandmother in a green apron dress walks toward the door and the ginger cat in a purple collar adjusts the bear to look like a guard.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Can you hold the fort?",
+     "after": "the ginger cat in a purple collar nods and pats the bear."
+    },
+    {
+     "who": [
+      "june_b24",
+      "marmalade_b24",
+      "claire_b24"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the round grandmother in a green apron dress walks out the door while the ginger cat in a purple collar sits on the sofa and the woman with a ponytail in a lavender blazer sits next to the ginger cat in a purple collar to watch the room.; exactly two people and one cat",
+     "before": "the round grandmother in a green apron dress waves goodbye to the ginger cat in a purple collar and the woman with a ponytail in a lavender blazer and leaves through the open door.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I will hold the fort.",
+     "after": "the round grandmother in a green apron dress smiles from the doorway while the ginger cat in a purple collar purrs."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai719d": {
+   "idiom": "eat one's words",
+   "hl": "eat your words",
+   "en": "to admit that one was wrong and take back what one said",
+   "sense_en": "admit you were wrong",
+   "ask_en": "Who eats the spoken words?",
+   "shots": [
+    {
+     "who": [
+      "leo_b24",
+      "jasper_b24"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall man in a white shirt holds a soft stuffed owl while the lanky boy in an orange varsity jacket gently presses a pillow into the tall man in a white shirt's open mouth.; exactly two people",
+     "before": "the tall man in a white shirt laughs and gestures wildly at the soft owl.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I will eat your words!",
+     "after": "the tall man in a white shirt giggles as the lanky boy in an orange varsity jacket pulls the pillow away."
+    },
+    {
+     "who": [
+      "leo_b24",
+      "jasper_b24"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall man in a white shirt points to the goal while the lanky boy in an orange varsity jacket shakes head and crosses arms.; exactly two people",
+     "before": "the tall man in a white shirt confidently kicks a ball high over the crossbar.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You thought you could do that?",
+     "after": "the tall man in a white shirt looks down at the grass and smiles."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same two people and nobody else: the tall man in a white shirt shrugs and touches chest while the lanky boy in an orange varsity jacket nods with a smile.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket points to the ball resting safely in the net.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I must eat my words now.",
+     "after": "the lanky boy in an orange varsity jacket laughs and gives a high five to the tall man in a white shirt."
+    },
+    {
+     "who": [
+      "leo_b24",
+      "jasper_b24"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall man in a white shirt holds a broken toy car while the lanky boy in an orange varsity jacket hands over a new wheel.; exactly two people",
+     "before": "the tall man in a white shirt shakes head while holding the toy car.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I have to eat my words.",
+     "after": "the tall man in a white shirt smiles while the lanky boy in an orange varsity jacket hands over a new wheel."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai720a": {
+   "idiom": "take up the slack",
+   "hl": "take up the slack",
+   "en": "to do more work than usual to help others or compensate for a lack of effort",
+   "sense_en": "do more work to help",
+   "ask_en": "Who takes the loose rope?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the short boy in a pink t-shirt pulls a giant loose rope while the parrot with a gray bandana tries to hold a heavy bag that keeps slipping.; exactly one person and one parrot",
+     "before": "the short boy in a pink t-shirt notices the rope is loose and the bag is falling.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I have to take up the slack.",
+     "after": "the parrot with a gray bandana claps wings as the bag is saved."
+    },
+    {
+     "who": [
+      "oscar_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the parrot with a gray bandana drops a large net in the grass and cannot lift it alone, while the short boy in a pink t-shirt stands nearby; exactly one person and one parrot",
+     "before": "the parrot with a gray bandana struggles to pull a heavy net with its beak.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "You dropped the net, so I lift it.",
+     "after": "the short boy in a pink t-shirt lifts the net easily while the parrot with a gray bandana looks surprised."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the parrot with a gray bandana forgets to carry the fishing poles, so the short boy in a pink t-shirt carries all four poles alone.; exactly one person and one parrot",
+     "before": "the parrot with a gray bandana realizes the poles are missing from its beak.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I will take up the slack for you.",
+     "after": "the short boy in a pink t-shirt walks away with all poles as the parrot with a gray bandana flies beside."
+    },
+    {
+     "who": [
+      "oscar_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the parrot with a gray bandana tries to build a sandcastle but only holds one bucket while the short boy in a pink t-shirt builds the whole tower.; exactly one person and one parrot",
+     "before": "the parrot with a gray bandana drops the bucket and looks at the messy pile.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let me take up the slack here.",
+     "after": "the short boy in a pink t-shirt finishes the castle and the parrot with a gray bandana cheers."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The explanation 'You dropped the net, so I lift it' describes a specific reaction to an accident rather than the general meaning of compensating for a lack of effort or doing more work than us"
+   ]
+  },
+  "bai720b": {
+   "idiom": "rack one's brains",
+   "hl": "rack your brains",
+   "en": "to think very hard or work mentally with great effort",
+   "sense_en": "think very hard",
+   "ask_en": "Can he rack your brains?",
+   "shots": [
+    {
+     "who": [
+      "ben_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the round man in a royal blue shirt wears a metal coat rack on his head while the ginger cat in a purple collar pulls hard on a loose wire attached to the rack.; exactly one person and one cat",
+     "before": "the round man in a royal blue shirt looks confused and the ginger cat in a purple collar tugs the wire gently.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I cannot rack your brains.",
+     "after": "the round man in a royal blue shirt shakes his head and the ginger cat in a purple collar drops the wire, purring."
+    },
+    {
+     "who": [
+      "ben_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the round man in a royal blue shirt sits at a table with a blank paper, tapping a pencil furiously while the ginger cat in a purple collar watches with wide eyes.; exactly one person and one cat",
+     "before": "the round man in a royal blue shirt furrows brow and taps pencil fast.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You must think very hard.",
+     "after": "the round man in a royal blue shirt stops tapping and smiles as the pencil stops."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the round man in a royal blue shirt holds a crumpled paper and looks at the ginger cat in a purple collar who points at a large puzzle on the wall.; exactly one person and one cat",
+     "before": "the round man in a royal blue shirt stares at the paper, then at the puzzle.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I need to rack your brains.",
+     "after": "the round man in a royal blue shirt nods confidently and begins to work on the puzzle."
+    },
+    {
+     "who": [
+      "ben_b24",
+      "marmalade_b24",
+      "hobbs_b24"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the round man in a royal blue shirt stands next to the produce seller in an olive striped apron who wears a cap; the round man in a royal blue shirt holds a small white flower and points to a garden hose.; exactly two people and one cat",
+     "before": "the round man in a royal blue shirt looks puzzled and the produce seller in an olive striped apron smiles kindly.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You should rack your brains.",
+     "after": "the produce seller in an olive striped apron pats the round man in a royal blue shirt's shoulder and the round man in a royal blue shirt runs to get the hose."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The pronoun 'your' is incorrect; the speaker (Ben) is referring to his own mental effort, not the listener's. A native speaker would say 'I need to rack my brains.'",
+    "line 4: The pronoun 'your' is incorrect; the speaker (Hobbs) is advising the listener to use their own mental effort, but the context implies the listener is the one struggling with the puzzle/flower."
+   ]
+  },
+  "bai720c": {
+   "idiom": "well begun is half done",
+   "hl": "Well begun is half done",
+   "en": "A good start makes the rest of the task easier.",
+   "sense_en": "A good start makes the rest easier",
+   "ask_en": "Is the half of the cake really there?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b24",
+      "rosie_b24"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the bearded grandfather in a yellow cap holds a giant cake shaped like a half-eaten slice while the curly girl in brown corduroy overalls looks at an empty plate.; exactly two people",
+     "before": "the bearded grandfather in a yellow cap presents the cake to the curly girl in brown corduroy overalls with a proud smile.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Well begun is half done.",
+     "after": "the curly girl in brown corduroy overalls giggles and shakes head."
+    },
+    {
+     "who": [
+      "arthur_b24",
+      "rosie_b24"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the bearded grandfather in a yellow cap neatly stacks three hay bales in a straight line while the curly girl in brown corduroy overalls watches the messy pile behind them.; exactly two people",
+     "before": "the bearded grandfather in a yellow cap places the first bale carefully and straight.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "If we start neat, the rest gets easy.",
+     "after": "the curly girl in brown corduroy overalls nods and smiles at the tidy line."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the curly girl in brown corduroy overalls points to the straight line of hay while the bearded grandfather in a yellow cap easily stacks two more bales on top without them falling.; exactly two people",
+     "before": "the curly girl in brown corduroy overalls gestures to the organized stack while the bearded grandfather in a yellow cap lifts the next bale.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "This well begun makes the rest so easy.",
+     "after": "the bearded grandfather in a yellow cap pats the curly girl in brown corduroy overalls on the shoulder and smiles."
+    },
+    {
+     "who": [
+      "arthur_b24",
+      "rosie_b24"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the bearded grandfather in a yellow cap and the curly girl in brown corduroy overalls quickly finish a large puzzle because the corner pieces were placed first.; exactly two people",
+     "before": "the bearded grandfather in a yellow cap points to the completed corner while the curly girl in brown corduroy overalls slots in a puzzle piece.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "A well begun is half done!",
+     "after": "the curly girl in brown corduroy overalls cheers and gives a high five."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: 'This well begun makes the rest so easy' is grammatically incorrect and unnatural. 'Well begun' is an adjective phrase, not a noun, so it cannot be the subject of the sentence. A native speake",
+    "line 4: 'A well begun is half done!' is grammatically incorrect. 'Well begun' is an adjective phrase and cannot function as the subject with the article 'A'. The correct idiom is 'Well begun is half d"
+   ]
+  },
+  "bai720d": {
+   "idiom": "play the fool",
+   "hl": "play the fool",
+   "en": "to act in a silly or foolish way",
+   "sense_en": "act silly on purpose",
+   "ask_en": "Who is making a silly face?",
+   "shots": [
+    {
+     "who": [
+      "penny_b24",
+      "leo_b24"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the reporter woman in a coral trench coat balances a whole loaf of bread on their head while the tall man in a white shirt tries to catch a floating banana with a broom.; exactly two people",
+     "before": "the reporter woman in a coral trench coat places the bread on their head and the tall man in a white shirt spots the banana floating nearby.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You play the fool.",
+     "after": "the reporter woman in a coral trench coat drops the bread and the tall man in a white shirt laughs while the banana falls safely."
+    },
+    {
+     "who": [
+      "penny_b24",
+      "leo_b24"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall man in a white shirt stands on one leg, holding their arms out like wings and making a funny noise while the reporter woman in a coral trench coat watches with a smile.; exactly two people",
+     "before": "the tall man in a white shirt steps forward and pretends to be a clumsy bird.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "He is acting silly to make us laugh.",
+     "after": "the tall man in a white shirt jumps down and pretends to fly away, making the reporter woman in a coral trench coat giggle."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the reporter woman in a coral trench coat puts a large paper bag over their head, walks into a pole, and pretends to be a knight while the tall man in a white shirt helps them up.; exactly two people",
+     "before": "the reporter woman in a coral trench coat puts the bag on and stumbles into the pole.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Stop playing the fool.",
+     "after": "the reporter woman in a coral trench coat takes off the bag and laughs at their own mistake."
+    },
+    {
+     "who": [
+      "penny_b24",
+      "leo_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "at the playground, the reporter woman in a coral trench coat does a somersault on the grass while the tall man in a white shirt claps and the ginger cat in a purple collar chases its own tail in circles nearby.; exactly two people and one cat",
+     "before": "the reporter woman in a coral trench coat prepares to roll on the ground and the ginger cat in a purple collar looks up.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "She is playing the fool again.",
+     "after": "the ginger cat in a purple collar bumps into the reporter woman in a coral trench coat, and all three laugh together."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai720e": {
+   "idiom": "get one's juices flowing",
+   "hl": "get your juices flowing",
+   "en": "to become energetic, active, or creative",
+   "sense_en": "become energetic or creative",
+   "ask_en": "Where are the real juices?",
+   "shots": [
+    {
+     "who": [
+      "claire_b24",
+      "jasper_b24"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the woman with a ponytail in a lavender blazer holds a glass of orange liquid while the lanky boy in an orange varsity jacket wears a straw in his mouth trying to drink it directly from the woman with a ponytail in a lavender blazer's hand, looking silly.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket struggles to reach the glass while the woman with a ponytail in a lavender blazer laughs and points at the straw.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You need to get your juices flowing.",
+     "after": "the lanky boy in an orange varsity jacket drops the straw and makes a funny face."
+    },
+    {
+     "who": [
+      "claire_b24",
+      "jasper_b24"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the woman with a ponytail in a lavender blazer and the lanky boy in an orange varsity jacket sit on a sofa looking sleepy while the woman with a ponytail in a lavender blazer gestures with open hands to explain the idea.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket yawns widely and rubs his eyes while the woman with a ponytail in a lavender blazer leans forward.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "This means waking up your brain to work.",
+     "after": "the lanky boy in an orange varsity jacket nods slowly and sits up straighter."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the lanky boy in an orange varsity jacket stands up suddenly and starts dancing wildly to clear the silliness from his body, while the woman with a ponytail in a lavender blazer stands nearby; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket stretches his arms high and then starts hopping around the room.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Dancing helps me get my juices flowing.",
+     "after": "the woman with a ponytail in a lavender blazer claps and smiles while the lanky boy in an orange varsity jacket spins in circles."
+    },
+    {
+     "who": [
+      "claire_b24",
+      "jasper_b24",
+      "oscar_b24"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the woman with a ponytail in a lavender blazer, the lanky boy in an orange varsity jacket, and the short boy in a pink t-shirt run happily along a path surrounded by falling leaves and a squirrel watching them.; exactly three people",
+     "before": "the short boy in a pink t-shirt trips over a root then jumps up to chase the squirrel.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Running here really gets my juices flowing.",
+     "after": "The three jump and wave at the squirrel."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  "bai720f": {
+   "idiom": "move heaven and earth",
+   "hl": "move heaven and earth",
+   "en": "to do everything possible to achieve something, often with great effort and speed",
+   "sense_en": "do everything possible",
+   "ask_en": "Can we lift the sky?",
+   "shots": [
+    {
+     "who": [
+      "june_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the round grandmother in a green apron dress tries to lift a giant fluffy cloud with a rope while the parrot with a gray bandana pulls the other end.; exactly one person and one parrot",
+     "before": "the round grandmother in a green apron dress ties a rope to a floating cloud and signals the parrot with a gray bandana to pull.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We must move heaven and earth!",
+     "after": "the parrot with a gray bandana slips and pulls the round grandmother in a green apron dress into the air."
+    },
+    {
+     "who": [
+      "june_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the round grandmother in a green apron dress points to a broken bicycle while the parrot with a gray bandana holds a giant wrench with a silly expression.; exactly one person and one parrot",
+     "before": "the round grandmother in a green apron dress shows the broken bike to the parrot with a gray bandana and gestures wildly.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We will do everything to fix this.",
+     "after": "the parrot with a gray bandana nods and gives a thumbs up."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the round grandmother in a green apron dress lifts a heavy engine block while the parrot with a gray bandana pushes a cart to help.; exactly one person and one parrot",
+     "before": "the round grandmother in a green apron dress struggles to lift the heavy engine block off the ground.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I will move heaven and earth.",
+     "after": "the parrot with a gray bandana pushes the cart and they both smile."
+    },
+    {
+     "who": [
+      "june_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the round grandmother in a green apron dress tightens a bolt on a bike while the parrot with a gray bandana balances a stack of colorful tires.; exactly one person and one parrot",
+     "before": "the round grandmother in a green apron dress works hard on the bike chain while the parrot with a gray bandana balances tires.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We will move heaven and earth.",
+     "after": "the parrot with a gray bandana drops the tires and cheers."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "bai716d": {
+   "idiom": "have another thing coming",
+   "hl": "You have another thing coming",
+   "en": "To be mistaken in one's expectations, often used to tell someone they are wrong",
+   "sense_en": "You are mistaken",
+   "ask_en": "Is that a real banana?",
+   "shots": [
+    {
+     "who": [
+      "penny_b24",
+      "ben_b24"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the reporter woman in a coral trench coat holds a giant yellow banana while the round man in a royal blue shirt stands with arms crossed looking skeptical as a tiny toy elephant sits on the floor.; exactly two people",
+     "before": "the reporter woman in a coral trench coat presents the banana like a prize while the round man in a royal blue shirt shakes head slowly.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You have another thing coming",
+     "after": "the reporter woman in a coral trench coat shrugs as the round man in a royal blue shirt points to a real tiny banana on the shelf."
+    },
+    {
+     "who": [
+      "penny_b24",
+      "ben_b24"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the round man in a royal blue shirt holds an empty umbrella while rain starts falling from a blue sky, while the reporter woman in a coral trench coat stands nearby; exactly two people",
+     "before": "the round man in a royal blue shirt smiles confidently at the reporter woman in a coral trench coat who watches the clear sky.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I thought it would not rain",
+     "after": "the round man in a royal blue shirt pulls the umbrella inside out as the reporter woman in a coral trench coat laughs gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the reporter woman in a coral trench coat drops a single pink ball while the round man in a royal blue shirt stands ready to catch it.; exactly two people",
+     "before": "the reporter woman in a coral trench coat throws the ball hard toward the round man in a royal blue shirt who leans back.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You expect another thing coming",
+     "after": "the round man in a royal blue shirt watches the ball bounce past and waves a hand."
+    },
+    {
+     "who": [
+      "penny_b24",
+      "ben_b24",
+      "oscar_b24"
+     ],
+     "ref": null,
+     "img": "at the playground, the short boy in a pink t-shirt tries to lift a heavy red slide while the reporter woman in a coral trench coat and the round man in a royal blue shirt watch with big smiles.; exactly three people",
+     "before": "the short boy in a pink t-shirt pushes hard against the slide with a red face.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "You get another thing coming",
+     "after": "the short boy in a pink t-shirt gives up and the slide stays still."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'You expect another thing coming' is grammatically incorrect and not the idiom. The idiom is 'You have another thing coming.' A better sentence is: 'You have another thing coming.",
+    "line 4: The sentence 'You get another thing coming' is grammatically incorrect and not the idiom. The idiom is 'You have another thing coming.' A better sentence is: 'You have another thing coming.'"
+   ]
+  },
+  "bai716e": {
+   "idiom": "sing someone's praises",
+   "hl": "sing her praises",
+   "en": "to speak very highly of someone",
+   "sense_en": "speak very highly of someone",
+   "ask_en": "Does the cat actually sing?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the curly girl in brown corduroy overalls holds a guitar while the ginger cat in a purple collar stands on a music stand with a tiny microphone, both wearing headphones as the curly girl in brown corduroy overalls makes the cat hum loudly.; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls points to the cat and then to the guitar in a silly manner.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I would sing her praises right now.",
+     "after": "the curly girl in brown corduroy overalls laughs as the ginger cat in a purple collar knocks over the microphone stand."
+    },
+    {
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the curly girl in brown corduroy overalls shows a drawing of a puzzle piece to the ginger cat in a purple collar while the ginger cat in a purple collar nods enthusiastically and pats the curly girl in brown corduroy overalls on the back with a soft paw.; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls holds up the drawing with a big smile.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I always tell everyone how smart you are.",
+     "after": "the ginger cat in a purple collar rubs against the curly girl in brown corduroy overalls's leg happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the curly girl in brown corduroy overalls points at a completed toy tower while the ginger cat in a purple collar sits beside it looking proud.; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls looks at the tower and then at the ginger cat in a purple collar.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I love to sing her praises for this.",
+     "after": "the ginger cat in a purple collar bats a loose block off the top."
+    },
+    {
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the curly girl in brown corduroy overalls points to a shiny acorn in the grass while the ginger cat in a purple collar sits nearby and gives a thumbs-up with a paw.; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls picks up the acorn and shows it to the ginger cat in a purple collar.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I will sing her praises for this find.",
+     "after": "the ginger cat in a purple collar hops away to chase a butterfly."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The pronoun 'her' is incorrect because the idiom 'sing someone's praises' requires the object to be the person being praised (B/Marmalade), but the sentence structure 'sing her praises for thi",
+    "line 4: The pronoun 'her' is used correctly, but the phrasing 'sing her praises for this find' is slightly unnatural for a child's dialogue. It is more idiomatic to say 'sing her praises for finding t"
+   ]
+  },
+  "bai716f": {
+   "idiom": "lose one's touch",
+   "hl": "I lost my touch",
+   "en": "to no longer have the skill or creativity one previously had",
+   "sense_en": "No longer have the skill",
+   "ask_en": "Did the bird lose the ball?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the produce seller in an olive striped apron tries to kick a soccer ball but his foot misses completely while the parrot with a gray bandana catches the ball with its beak.; exactly one person and one parrot",
+     "before": "the produce seller in an olive striped apron winds up for a big kick on the grass field.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I lost my touch",
+     "after": "the produce seller in an olive striped apron looks at the parrot with a gray bandana who drops the ball on the produce seller in an olive striped apron's nose."
+    },
+    {
+     "who": [
+      "hobbs_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the produce seller in an olive striped apron tries to hammer a nail but hits his own thumb instead of the wood while the parrot with a gray bandana watches.; exactly one person and one parrot",
+     "before": "the produce seller in an olive striped apron holds a hammer and a piece of wood in the garage.",
+     "voice": "a booming cheerful American market trader",
+     "en": "My hands are not steady anymore",
+     "after": "the parrot with a gray bandana the parrot gently pats the produce seller in an olive striped apron's thumb with its wing."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the produce seller in an olive striped apron tries to build a toy but drops all the pieces while the parrot with a gray bandana puts on a tiny hat.; exactly one person and one parrot",
+     "before": "the produce seller in an olive striped apron holds a hammer and a piece of wood in the garage.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I think I lost my touch",
+     "after": "the parrot with a gray bandana the parrot picks up a small piece of wood."
+    },
+    {
+     "who": [
+      "hobbs_b24",
+      "pepper_b24",
+      "june_b24"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the produce seller in an olive striped apron struggles to fix a bike while the round grandmother in a green apron dress the grandmother fixes a tire easily and the parrot with a gray bandana watches.; exactly two people and one parrot",
+     "before": "the produce seller in an olive striped apron holds a wrench near a bicycle in the shop.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You lost your touch today",
+     "after": "the produce seller in an olive striped apron nods and smiles while the parrot with a gray bandana taps the handlebars."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai718d": {
+   "idiom": "take one for the team",
+   "hl": "take one for the team",
+   "en": "to make a personal sacrifice for the benefit of a group",
+   "sense_en": "sacrifice self for group",
+   "ask_en": "Who takes the heavy ball?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in the school gym, the produce seller in an olive striped apron stands tall holding a giant soft foam ball while the ginger cat in a purple collar sits on the produce seller in an olive striped apron's shoulder wearing a tiny helmet.; exactly one person and one cat",
+     "before": "the produce seller in an olive striped apron lifts the ball high above their head as the ginger cat in a purple collar pats the ball gently.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You take one for the team.",
+     "after": "the ginger cat in a purple collar slides off and bounces the ball away."
+    },
+    {
+     "who": [
+      "hobbs_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the produce seller in an olive striped apron sits on a wooden chair handing a large slice of cake to the ginger cat in a purple collar who is sitting on the railing.; exactly one person and one cat",
+     "before": "the produce seller in an olive striped apron smiles and points to the cake while the ginger cat in a purple collar looks eager.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I give my piece so everyone gets some.",
+     "after": "the ginger cat in a purple collar nibbles the cake happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the produce seller in an olive striped apron holds a wet umbrella open while the ginger cat in a purple collar sits under it dry and clean.; exactly one person and one cat",
+     "before": "the produce seller in an olive striped apron tilts the umbrella fully over the ginger cat in a purple collar as rain falls around the produce seller in an olive striped apron.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I will take one for the team.",
+     "after": "the ginger cat in a purple collar purrs and nods at the produce seller in an olive striped apron."
+    },
+    {
+     "who": [
+      "hobbs_b24",
+      "marmalade_b24",
+      "jasper_b24"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the produce seller in an olive striped apron sits quietly on a soft bench while the lanky boy in an orange varsity jacket holds a large soft teddy bear nearby.; exactly two people and one cat",
+     "before": "the produce seller in an olive striped apron stops tapping a pencil to keep the peace.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I take one for the team.",
+     "after": "the produce seller in an olive striped apron looks up and smiles at the quiet room."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'take one for the team' implies making a personal sacrifice or enduring something unpleasant for the group. Jasper sitting quietly on a soft bench while holding a teddy bear is a com"
+   ]
+  },
+  "bai719b": {
+   "idiom": "get the sack",
+   "hl": "get the sack",
+   "en": "(British, informal) lose your job because your employer ends it",
+   "sense_en": "lose your job now",
+   "ask_en": "Why is the cat in a sack?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "at the playground, the curly girl in brown corduroy overalls laughs as the ginger cat in a purple collar the ginger cat sits inside a small canvas sack while the curly girl in brown corduroy overalls holds the sack open.; exactly one person and one cat",
+     "before": "The cat crawls into the empty sack and hides its head.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The cat wants to get the sack!",
+     "after": "the ginger cat in a purple collar pops out of the sack with a silly hat on its head."
+    },
+    {
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the curly girl in brown corduroy overalls hands an empty sack to the ginger cat in a purple collar while a store manager points to a door.; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls looks at the door, then looks confused at the empty sack.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You must leave your job today.",
+     "after": "the ginger cat in a purple collar waves a paw and walks away with the sack."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the curly girl in brown corduroy overalls shakes head sadly while the ginger cat in a purple collar puts a toy box into the sack.; exactly one person and one cat",
+     "before": "the ginger cat in a purple collar looks at the toy box, then looks at the curly girl in brown corduroy overalls.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "She has to get the sack.",
+     "after": "the ginger cat in a purple collar puts the toy box down and hugs a stuffed dog."
+    },
+    {
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the curly girl in brown corduroy overalls sits on a bench with the ginger cat in a purple collar while the ginger cat in a purple collar places a small sack next to a bus.; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls looks at the bus, then looks at the sack.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "He might get the sack.",
+     "after": "the ginger cat in a purple collar jumps onto the sack and bounces up and down."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The pronoun 'She' is incorrect because the character {B} is explicitly defined as 'marmalade, the ginger cat' (male). Additionally, the scene shows the cat packing a toy box, which does not vi",
+    "line 4: The pronoun 'He' is correct for the cat, but the idiom 'get the sack' is strictly used for humans losing employment, not animals. Using it for a cat in a literal context (packing a sack for a "
+   ]
+  },
+  "bai719e": {
+   "idiom": "order of the day",
+   "hl": "order of the day",
+   "en": "the main subject or activity for the current time; what is currently happening or expected",
+   "sense_en": "main activity for now",
+   "ask_en": "What is the order of the day here?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b24",
+      "arthur_b24"
+     ],
+     "ref": null,
+     "img": "at the county fair, the curly girl in brown corduroy overalls holds a toy sword and points to a giant inflatable castle while the bearded grandfather in a yellow cap holds a plush bear.; exactly two people",
+     "before": "the curly girl in brown corduroy overalls pokes the castle with the sword and the bearded grandfather in a yellow cap laughs.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The order of the day is games",
+     "after": "the curly girl in brown corduroy overalls spins around happily and the bearded grandfather in a yellow cap nods."
+    },
+    {
+     "who": [
+      "rosie_b24",
+      "arthur_b24"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the bearded grandfather in a yellow cap points to a row of parked scooters while the curly girl in brown corduroy overalls tries to balance on one.; exactly two people",
+     "before": "the bearded grandfather in a yellow cap gestures to the scooters and the curly girl in brown corduroy overalls wobbles.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Riding scooters is the main thing we do",
+     "after": "the curly girl in brown corduroy overalls rides away slowly and the bearded grandfather in a yellow cap smiles."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the curly girl in brown corduroy overalls points to a bakery door while the bearded grandfather in a yellow cap gestures toward it.; exactly two people",
+     "before": "the curly girl in brown corduroy overalls looks confused and the bearded grandfather in a yellow cap gestures toward the bakery.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "The order of the day is fresh bread",
+     "after": "the curly girl in brown corduroy overalls nods and skips toward the bakery."
+    },
+    {
+     "who": [
+      "rosie_b24",
+      "arthur_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the curly girl in brown corduroy overalls holds a bag of apples while the bearded grandfather in a yellow cap hands over coins and the parrot with a gray bandana lands on a fruit stand.; exactly two people and one parrot",
+     "before": "the curly girl in brown corduroy overalls picks an apple and the parrot with a gray bandana pecks at a banana.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The order of the day is fruit",
+     "after": "the parrot with a gray bandana squawks happily and the bearded grandfather in a yellow cap laughs."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The situation (a bakery door) does not match the idiom's meaning of 'the main activity for the current time' or 'what is happening now.' Saying 'The order of the day is fresh bread' implies th",
+    "line 4: The scene description is confusing and grammatically awkward ('{C} lands on a fruit stand'), making the sentence unnatural for a child. Additionally, 'The order of the day is fruit' is vague; "
+   ]
+  },
+  "bai716c": {
+   "idiom": "two of a kind",
+   "hl": "two of a kind",
+   "en": "two people who are very much alike",
+   "sense_en": "two people very alike",
+   "ask_en": "Are these two the same kind?",
+   "shots": [
+    {
+     "who": [
+      "claire_b24",
+      "leo_b24"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the woman with a ponytail in a lavender blazer and the tall man in a white shirt stand on a scale with two identical toy parrots, one on each side.; exactly two people",
+     "before": "the woman with a ponytail in a lavender blazer and the tall man in a white shirt step onto the scale holding the toys.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "We are two of a kind.",
+     "after": "the woman with a ponytail in a lavender blazer and the tall man in a white shirt laugh as the scale balances perfectly."
+    },
+    {
+     "who": [
+      "claire_b24",
+      "leo_b24"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the woman with a ponytail in a lavender blazer and the tall man in a white shirt both accidentally drop their hay bales at the exact same time while trying to stack them.; exactly two people",
+     "before": "the woman with a ponytail in a lavender blazer and the tall man in a white shirt reach for the hay bales simultaneously.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We do the same silly things.",
+     "after": "the tall man in a white shirt points at the woman with a ponytail in a lavender blazer and they both giggle."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the woman with a ponytail in a lavender blazer and the tall man in a white shirt both try to catch a flying hay bale with their hats, missing in the same funny way.; exactly two people",
+     "before": "the woman with a ponytail in a lavender blazer and the tall man in a white shirt look up at the flying hay bale.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You are two of a kind.",
+     "after": "the woman with a ponytail in a lavender blazer and the tall man in a white shirt high-five while dusting off their hats."
+    },
+    {
+     "who": [
+      "claire_b24",
+      "leo_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the woman with a ponytail in a lavender blazer, the tall man in a white shirt, and the parrot with a gray bandana all wear identical oversized sunglasses and dance the same silly jig.; exactly two people and one parrot",
+     "before": "the woman with a ponytail in a lavender blazer and the tall man in a white shirt put on sunglasses and look at the parrot with a gray bandana.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You two are two of a kind.",
+     "after": "the parrot with a gray bandana flaps wings and the woman with a ponytail in a lavender blazer and the tall man in a white shirt join the dance."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai717a": {
+   "idiom": "cut one's teeth on",
+   "hl": "cut his teeth on",
+   "en": "get your first experience by doing something",
+   "sense_en": "get first experience doing something",
+   "ask_en": "Did he bite the toy?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b24",
+      "arthur_b24"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the lanky boy in an orange varsity jacket wearing an orange varsity jacket tries to bite the sharp edge of a soft foam sword held by the bearded grandfather in a yellow cap in a yellow cap.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket leans forward and opens mouth wide to bite the soft sword.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You cut his teeth on that toy.",
+     "after": "the bearded grandfather in a yellow cap laughs and pulls the foam sword away safely."
+    },
+    {
+     "who": [
+      "jasper_b24",
+      "arthur_b24"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the lanky boy in an orange varsity jacket holds a bruised apple while the bearded grandfather in a yellow cap points at a basket of fresh pears.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket looks sad at the bruised apple in his hands.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You got your start by trying first.",
+     "after": "the lanky boy in an orange varsity jacket smiles and nods while looking at the fresh fruit."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the lanky boy in an orange varsity jacket and the bearded grandfather in a yellow cap look at a wooden box full of small apples.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket gestures toward the box of small apples.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I cut my teeth on those small apples.",
+     "after": "the lanky boy in an orange varsity jacket picks up a small apple and gives a thumbs up."
+    },
+    {
+     "who": [
+      "jasper_b24",
+      "arthur_b24"
+     ],
+     "ref": null,
+     "img": "at the county fair, the lanky boy in an orange varsity jacket holds a large ribbon while the bearded grandfather in a yellow cap pats a soft stuffed dog.; exactly two people",
+     "before": "the lanky boy in an orange varsity jacket shows the ribbon to the bearded grandfather in a yellow cap with a proud smile.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I cut my teeth on those stuffed dogs.",
+     "after": "the bearded grandfather in a yellow cap laughs and claps hands together happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai717d": {
+   "idiom": "get up to speed",
+   "hl": "get up to speed",
+   "en": "learn the latest information needed to do something well",
+   "sense_en": "learn the latest info",
+   "ask_en": "How do we get up to speed?",
+   "shots": [
+    {
+     "who": [
+      "leo_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tall man in a white shirt tries to lift a giant loaf of bread while the ginger cat in a purple collar pushes the tall man in a white shirt's back to make the tall man in a white shirt stand taller.; exactly one person and one cat",
+     "before": "the tall man in a white shirt struggles to reach a high shelf, looking dizzy.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We must get up to speed.",
+     "after": "the ginger cat in a purple collar taps the bread, then winks at the camera."
+    },
+    {
+     "who": [
+      "leo_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the tall man in a white shirt points to a wilting plant while the ginger cat in a purple collar hands the tall man in a white shirt a bright watering can.; exactly one person and one cat",
+     "before": "the tall man in a white shirt looks confused holding a dull tool.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I need the latest tricks for these flowers.",
+     "after": "the ginger cat in a purple collar nods and pretends to water the plant with a toy hose."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the tall man in a white shirt and the ginger cat in a purple collar work together to pull a heavy sunflower from the dirt while smiling.; exactly one person and one cat",
+     "before": "the tall man in a white shirt checks a clipboard and looks puzzled.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Now I get up to speed on flowers.",
+     "after": "the ginger cat in a purple collar purrs and rubs against the pulled sunflower."
+    },
+    {
+     "who": [
+      "leo_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the tall man in a white shirt sets up a toy race track while the ginger cat in a purple collar pushes a toy car to the finish line.; exactly one person and one cat",
+     "before": "the tall man in a white shirt looks at the messy track pieces.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Let us get up to speed now.",
+     "after": "the ginger cat in a purple collar sits on the car and waves a tiny flag."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'get up to speed' means to learn information, not to physically lift something. The scene shows physical effort, which contradicts the definition. Better sentence: 'Now I know how to",
+    "line 4: The idiom 'get up to speed' is used incorrectly here. Setting up a track and pushing a car is an action, not learning new information. Better sentence: 'Let us start the race now.'"
+   ]
+  },
+  "bai717e": {
+   "idiom": "can't see the wood for the trees",
+   "hl": "I can't see the wood for the trees",
+   "en": "to be so busy with small details that you miss the main point",
+   "sense_en": "missing the big picture",
+   "ask_en": "Which is the big wood here?",
+   "shots": [
+    {
+     "who": [
+      "claire_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the woman with a ponytail in a lavender blazer stands behind a single large tree trunk while the parrot with a gray bandana balances a tiny toy tree on its beak, blocking the woman with a ponytail in a lavender blazer's view of the trunk.; exactly one person and one parrot",
+     "before": "the parrot with a gray bandana spins around and holds the toy tree directly in front of the woman with a ponytail in a lavender blazer's face, hiding the real tree.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I can't see the wood for the trees.",
+     "after": "the woman with a ponytail in a lavender blazer pushes the toy tree away and points to the real trunk with a smile."
+    },
+    {
+     "who": [
+      "claire_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the woman with a ponytail in a lavender blazer frantically stacks tiny paper clips into a towering, wobbly pile on a desk while the parrot with a gray bandana watches from a chair.; exactly one person and one parrot",
+     "before": "the woman with a ponytail in a lavender blazer drops a clip and scrambles to fix the pile, completely ignoring the large open window behind them.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You miss the big view by focusing on small things.",
+     "after": "the woman with a ponytail in a lavender blazer stops, looks out the window, and relaxes the shoulders."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the woman with a ponytail in a lavender blazer sits at a desk covered in tiny screws and nuts while the parrot with a gray bandana gently nudges a large, easy-to-see puzzle piece away from the clutter.; exactly one person and one parrot",
+     "before": "the woman with a ponytail in a lavender blazer tries to fit a tiny screw into the big puzzle hole and fails repeatedly.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I can't see the wood for the trees here.",
+     "after": "the woman with a ponytail in a lavender blazer laughs and places the big puzzle piece into the correct spot."
+    },
+    {
+     "who": [
+      "claire_b24",
+      "pepper_b24",
+      "rosie_b24"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the woman with a ponytail in a lavender blazer and the curly girl in brown corduroy overalls sit at a booth while the parrot with a gray bandana flies down to the table holding a giant soft pillow; the woman with a ponytail in a lavender blazer points to a tiny napkin.; exactly two people and one parrot",
+     "before": "the curly girl in brown corduroy overalls and the woman with a ponytail in a lavender blazer argue over the tiny napkin while ignoring the huge pillow the parrot with a gray bandana is holding.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We can't see the wood for the trees.",
+     "after": "the woman with a ponytail in a lavender blazer and the curly girl in brown corduroy overalls both laugh and look at the big pillow together."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai719f": {
+   "idiom": "the daily grind",
+   "hl": "the daily grind",
+   "en": "the boring, tiring routine of everyday work",
+   "sense_en": "boring tired work routine",
+   "ask_en": "What is this giant coffee grinder doing?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b24",
+      "penny_b24"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the produce seller in an olive striped apron pushes a giant wooden coffee grinder with the reporter woman in a coral trench coat riding on top while the produce seller in an olive striped apron wears a striped apron.; exactly two people",
+     "before": "the produce seller in an olive striped apron struggles to push the heavy grinder as the reporter woman in a coral trench coat bounces on the lid.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You have the daily grind today.",
+     "after": "the reporter woman in a coral trench coat laughs and waves at the camera as the grinder slows down."
+    },
+    {
+     "who": [
+      "hobbs_b24",
+      "penny_b24"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the reporter woman in a coral trench coat points to the produce seller in an olive striped apron sitting at a table stacking the same heavy books over and over again.; exactly two people",
+     "before": "the produce seller in an olive striped apron sighs and moves a book from the bottom pile to the top pile for the third time.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "It is just hard everyday work.",
+     "after": "the produce seller in an olive striped apron nods and gives a tired thumbs up."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the reporter woman in a coral trench coat looks tired while the produce seller in an olive striped apron continues stacking books without speaking.; exactly two people",
+     "before": "the reporter woman in a coral trench coat gestures with both hands to describe the long repetitive task.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "This daily grind is very slow.",
+     "after": "the produce seller in an olive striped apron stops stacking and smiles warmly back."
+    },
+    {
+     "who": [
+      "hobbs_b24",
+      "penny_b24",
+      "ben_b24"
+     ],
+     "ref": null,
+     "img": "in the school gym, the round man in a royal blue shirt laughs while the produce seller in an olive striped apron and the reporter woman in a coral trench coat watch a group of balls bouncing on the floor.; exactly three people",
+     "before": "the round man in a royal blue shirt wipes sweat from his forehead and points to the bouncing balls.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "My daily grind is getting kids to play.",
+     "after": "the round man in a royal blue shirt does a silly high five with the produce seller in an olive striped apron."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'the daily grind' refers to boring, tiring routine work. Getting kids to play is typically described as fun or chaotic, not a 'grind' in the sense of tedious labor, making the usage "
+   ]
+  },
+  "bai719a": {
+   "idiom": "bright and early",
+   "hl": "bright and early",
+   "en": "very early in the morning, ready and full of energy",
+   "sense_en": "Very early and energetic",
+   "ask_en": "Is the sun really bright?",
+   "shots": [
+    {
+     "who": [
+      "ben_b24",
+      "claire_b24"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the round man in a royal blue shirt stands in a spotlight while holding a giant glowing lightbulb that makes the room shine, looking confused as the woman with a ponytail in a lavender blazer walks in.; exactly two people",
+     "before": "the round man in a royal blue shirt holds up a massive bulb while darkness surrounds them.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I woke up bright and early.",
+     "after": "the woman with a ponytail in a lavender blazer smiles and waves at the giant lightbulb."
+    },
+    {
+     "who": [
+      "ben_b24",
+      "claire_b24"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the round man in a royal blue shirt sits at a booth with a full breakfast plate, looking wide awake and happy while the woman with a ponytail in a lavender blazer stirs coffee.; exactly two people",
+     "before": "the round man in a royal blue shirt wipes crumbs from their mouth and stretches happily.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You are awake and full of energy.",
+     "after": "the round man in a royal blue shirt nods and takes a big bite of toast."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: the woman with a ponytail in a lavender blazer puts a fresh pie on the counter and waves happily while the round man in a royal blue shirt looks ready to eat.; exactly two people",
+     "before": "the woman with a ponytail in a lavender blazer places the pie down and claps hands together.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "We came here bright and early.",
+     "after": "the round man in a royal blue shirt gives a thumbs up with a full mouth."
+    },
+    {
+     "who": [
+      "ben_b24",
+      "claire_b24",
+      "oscar_b24"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the round man in a royal blue shirt and the woman with a ponytail in a lavender blazer stand next to the short boy in a pink t-shirt who is feeding a fluffy rabbit while looking energetic.; exactly three people",
+     "before": "the short boy in a pink t-shirt offers a carrot to the rabbit while smiling.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "We are bright and early here.",
+     "after": "the short boy in a pink t-shirt laughs and pets the rabbit."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'bright and early' describes the time of arrival or the state of being ready in the morning, not a location or a general state of being 'here'. Saying 'We are bright and early here' "
+   ]
+  }
+ },
+ "failed": {}
+}

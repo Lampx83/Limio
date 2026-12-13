@@ -1,0 +1,90 @@
+"""Chạy: python3 -m unittest test_chu_tran. Đề thật của Book 2 còn chữ A/B trần (13/12/2026): máy vẽ ra bốn người trong khi đề đòi hai."""
+import unittest
+
+import book_gen
+import books
+import fix_ab
+
+
+class MarkBare(unittest.TestCase):
+    def test_bare_letters_become_marks(self):
+        self.assertEqual(books.mark_bare("A holds a duck call while B holds a horn"), "{A} holds a duck call while {B} holds a horn")
+        self.assertEqual(books.mark_bare("A, B, and C sit while A pours milk for C."), "{A}, {B}, and {C} sit while {A} pours milk for {C}.")
+        self.assertEqual(books.mark_bare("B offers A a red apple and A's hat"), "{B} offers {A} a red apple and {A}'s hat")
+        for text, out in (("making A drop it", "making {A} drop it"), ("startling A slightly.", "startling {A} slightly."),
+                          ("showing A winning", "showing {A} winning"), ("A dropped the worm", "{A} dropped the worm")):
+            self.assertEqual(books.mark_bare(text), out)
+
+    def test_the_article_stays(self):
+        for text in ("A gust of wind blows", "in a shop, A small dog rolls a wheel", "A bus pulls up", "A curly-haired character looks",
+                     "A light breeze blows", "{A} waves at {B}"):
+            self.assertEqual(books.mark_bare(text), text)
+
+
+class Repair(unittest.TestCase):
+    def test_bare_letters_do_not_add_the_same_people_again(self):
+        shot = {"action": "A holds a horn while B claps", "place": "in the park", "before": "A and B stand", "after": "B nods", "line": "Call it a day!", "speaker": "A"}
+        f = {"pair": ["harper", "arthur"], "extra": None, "hl": "call it a day", "core": "call", "shots": [dict(shot) for _ in range(4)]}
+        out = book_gen.repair(f, ["harper", "arthur"], "call it a day")
+        self.assertEqual(out["shots"][0]["action"], "{A} holds a horn while {B} claps")
+        self.assertEqual(out["shots"][0]["before"], "{A} and {B} stand")
+
+
+class FixStored(unittest.TestCase):
+    TAGS = {"A": "the tall woman in a burgundy blouse", "B": "the bearded grandfather in a tweed cap"}
+
+    def test_stored_prompt_names_each_person_once_and_drops_background_animals(self):
+        img = ("at the duck pond, A holds a duck call while B holds a horn, while the tall woman in a burgundy blouse stands nearby, "
+               "while the bearded grandfather in a tweed cap stands nearby; exactly two people and one animal")
+        self.assertEqual(fix_ab.fix_img(img, self.TAGS, ["harper", "arthur"]),
+                         "at the duck pond, the tall woman in a burgundy blouse holds a duck call while the bearded grandfather in a tweed cap holds a horn; exactly two people")
+
+    def test_someone_really_missing_from_the_action_stays(self):
+        img = "in the yard, the tall woman in a burgundy blouse waves, while the bearded grandfather in a tweed cap stands nearby; exactly two people"
+        self.assertEqual(fix_ab.fix_img(img, self.TAGS, ["harper", "arthur"]), img)
+
+    def test_a_short_name_or_both_characters_is_not_added_again(self):
+        tags = {"A": "the grandfather in a purple tweed vest", "B": "the short boy in turquoise swim trunks"}
+        img = "in a bakery, The grandfather and The short boy share a milkshake, while the grandfather in a purple tweed vest stands nearby; exactly two people"
+        self.assertEqual(fix_ab.fix_img(img, tags, ["arthur", "leo"]),
+                         "in a bakery, the grandfather in a purple tweed vest and The short boy share a milkshake; exactly two people")
+        img = ("in a garden, Both characters hold their noses, while the grandfather in a purple tweed vest stands nearby, "
+               "while the short boy in turquoise swim trunks stands nearby; exactly two people")
+        self.assertEqual(fix_ab.fix_img(img, tags, ["arthur", "leo"]),
+                         "in a garden, the grandfather in a purple tweed vest and the short boy in turquoise swim trunks hold their noses; exactly two people")
+
+    def test_a_cast_pet_keeps_its_count_and_is_named_once(self):
+        tags = {"A": "the woman in a mustard blazer", "B": "the gray parrot with a navy bandana"}
+        img = "at the market, A lifts apples and B the parrot flies up; exactly one person and one parrot"
+        self.assertEqual(fix_ab.fix_img(img, tags, ["claire", "pepper"]),
+                         "at the market, the woman in a mustard blazer lifts apples and the gray parrot with a navy bandana flies up; exactly one person and one parrot")
+
+
+class Heads(unittest.TestCase):
+    def test_background_animals_are_not_counted_strictly(self):
+        data = {2: {"films": {"bai609a": {"heads": [[2, 1], [1, 1], [2, 0], [2, 0]], "shots": [
+            {"who": ["harper_b2", "arthur_b2"]}, {"who": ["claire_b2", "pepper_b2"]}, {"who": []}, {"who": ["harper_b2", "arthur_b2"]}]}}}}
+        old, books.load = books.load, lambda: data
+        try:
+            self.assertEqual(books.heads()["bai609a"], [(2, (0, 99)), (1, 1), (2, 0), (2, 0)])
+        finally:
+            books.load = old
+
+
+class StoredScripts(unittest.TestCase):
+    """Kịch bản lưu trong books/ không còn chỗ nào fix_ab phải sửa."""
+
+    def test_no_stored_scene_puts_a_child_in_danger(self):
+        import doi_canh
+        self.assertEqual(doi_canh.held(), {})                       # thầy 10/12/2026: không vẽ trẻ em trong cảnh nguy hiểm
+
+    def test_no_stored_scene_still_needs_the_repair(self):
+        left = []
+        for book, data in sorted(books.load().items()):
+            for code, film in data["films"].items():
+                left += [f"{code}-{i}" for i, _ in fix_ab.fix_film(film, data["outfits"])]
+        self.assertEqual(left[:5], [], f"{len(left)} cảnh còn phải sửa: chạy python3 fix_ab.py --apply")
+
+
+if __name__ == "__main__":
+    unittest.main()

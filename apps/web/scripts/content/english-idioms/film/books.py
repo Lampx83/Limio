@@ -12,6 +12,28 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(HERE, "books")
 VARIANT = re.compile(r"^(?P<base>[a-z]+)_b(?P<book>\d+)$")
+PETS = {"biscuit": "dog", "marmalade": "cat", "pepper": "parrot", "clover": "pony"}
+
+# Chữ A/B/C đứng trần trong lời tả là chỗ của nhân vật mà Qwen quên ngoặc nhọn (13/12/2026: thành người thừa trong tranh).
+# «A» còn là mạo từ: chỉ coi là nhân vật khi sau nó không phải danh từ, tính từ (dấu câu, liên từ, giới từ, động từ, trạng từ).
+BARE = re.compile(r"(?<![A-Za-z{\-'’])([ABC])(?![A-Za-z}\-])")
+AFTER_NAME = set("and or who while to with at in on from by off up is was a an the alone together dropped drop dance jump walk stand sit feel laugh smile fall see think look run go win lose try know cry relax".split())
+ADJECTIVE_LY = set("curly early friendly lovely ugly silly holly lonely chilly woolly prickly".split())
+NOUN_S = set("bus glass dress compass grass cactus canvas gas pants scissors jeans stairs".split())
+
+
+def mark_bare(text):
+    """«A holds … while B holds …» → «{A} holds … while {B} holds …»; mạo từ «A gust», «A small dog» giữ nguyên."""
+    def swap(m):
+        if m.group(1) == "A":
+            found = re.match(r"\s+([a-z]+(?:-[a-z]+)*)", text[m.end():])
+            nxt = found.group(1) if found else None
+            verb = nxt and (nxt in AFTER_NAME or nxt.endswith("ing") or nxt.endswith("ly") and nxt not in ADJECTIVE_LY
+                            or nxt.endswith("s") and "-" not in nxt and nxt not in NOUN_S)
+            if nxt and not verb:
+                return "A"
+        return "{%s}" % m.group(1)
+    return BARE.sub(swap, text)
 
 
 def base(who):
@@ -51,12 +73,22 @@ def add_films(lesson_films):
                                       shots=shots_of(f))
 
 
+def head(film, i):
+    """(người, con vật) máy soát đòi ở cảnh i."""
+    people, animals = film["heads"][i]
+    shots = film.get("shots") or []
+    who = (shots[i]["who"] or shots[0]["who"]) if i < len(shots) else []
+    pets = sum(1 for w in who if base(w) in PETS)
+    # thú không thuộc dàn là vật nền (vịt ở hồ, «duck call»): máy đếm cả đàn, nên không đòi đúng số
+    return (people, (pets, 99) if shots and animals > pets else animals)
+
+
 def heads():
     """{phim: [(người, con vật) × 4 khung]} cho máy soát (soat.EXPECT)."""
     out = {}
     for data in load().values():
         for code, f in data.get("films", {}).items():
-            out[code] = [tuple(h) for h in f["heads"]]
+            out[code] = [head(f, i) for i in range(len(f["heads"]))]
     return out
 
 
@@ -72,7 +104,6 @@ def register_cast(by_key, keep_only):
             keep_only[f"{who}_b{book}"] = portrait_prompt(o["outfit"], pet=who in PETS)
 
 
-PETS = ("biscuit", "marmalade", "pepper", "clover")
 
 
 def portrait_prompt(outfit, pet=False):
