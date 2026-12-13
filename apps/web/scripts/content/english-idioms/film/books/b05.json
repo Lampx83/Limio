@@ -2038,11 +2038,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The young woman with braids in an olive green jumpsuit lifts the curtain of the tablecloth to show The chestnut pony with a white halter and blue denim straps hiding under the table while The young woman with braids in an olive green jumpsuit serves the food.; exactly one person and one pony",
-     "before": "The young woman with braids in an olive green jumpsuit holds a plate while The chestnut pony with a white halter and blue denim straps peeks out from the shadows under the table.",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The young woman with braids in an olive green jumpsuit lifts a toy curtain while The chestnut pony with a white halter and blue denim straps hides under a soft rug; exactly one person and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit holds curtain, The chestnut pony with a white halter and blue denim straps under rug",
      "voice": "a confident young American woman, lively voice",
      "en": "We are doing this behind the scenes.",
-     "after": "The chestnut pony with a white halter and blue denim straps smiles and wags its tail."
+     "after": "The young woman with braids in an olive green jumpsuit smiles at The chestnut pony with a white halter and blue denim straps"
     },
     {
      "who": [
@@ -2077,6 +2077,25 @@
    ],
    "review": [
     "line 3: The scene shows Maya serving food while Clover hides under the table, which implies Clover is the one working behind the scenes, but Maya says 'We are doing this behind the scenes,' incorrectl"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The young woman with braids in an olive green jumpsuit lifts the curtain of the tablecloth to show The chestnut pony with a white halter and blue denim straps hiding under the table while The young woman with braids in an olive green jumpsuit serves the food.; exactly one person and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit holds a plate while The chestnut pony with a white halter and blue denim straps peeks out from the shadows under the table.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We are doing this behind the scenes.",
+     "after": "The chestnut pony with a white halter and blue denim straps smiles and wags its tail."
+    }
    ]
   },
   "bai623c": {

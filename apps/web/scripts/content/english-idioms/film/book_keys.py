@@ -1,5 +1,5 @@
 """Danh sách khoá cho worker.py keys của Book 2–35: chân dung theo trang phục, bốn lớp khung den, F, T, P, và clip chân dung cử động.
-Clip phim (cảnh có lời) chưa có trong danh sách.
+Clip phim (cảnh có lời) đứng cuối; worker.admit chỉ cho vào hàng khi ảnh của mọi Book đã xong.
 
   python3 book_keys.py          # mọi Book đã có books/bNN.json, Book nhỏ trước
   python3 book_keys.py 2 3      # chỉ Book 2, 3
@@ -29,6 +29,7 @@ def all_keys(only=None, clips=True):
     chosen = [(b, d) for b, d in sorted(books.load().items()) if not only or b in only]
     each = [keys_of(b, d) for b, d in chosen]
     keys = [k for ks in each for k in ks if k.startswith("nv_")] + [k for ks in each for k in ks if not k.startswith("nv_")]
+    if clips: keys += [f"{film}-c{n}" for _, d in chosen for film in sorted(d.get("films", {})) for n in (1, 2, 3, 4)]   # chỉ chạy khi ảnh xong (worker.admit)
     return keys if clips else [k for k in keys if not k.startswith("fam-")]
 
 

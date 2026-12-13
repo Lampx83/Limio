@@ -17,6 +17,12 @@ Lời thầy nhắn phiên Vidgen, chuyển qua phiên điều phối: «1 đế
 - Đổi kịch bản hay câu lệnh: thử trên vài khung trước, giữ khung đã soát đạt.
 - Đo trước và sau: `python3 do_anh.py ~/idiom-film/books-film.log [từ-dòng]`.
 
+## Clip phim sách (13/12/2026)
+
+Clip đứng cuối danh sách của `book_keys.py`; `worker.admit` chỉ cho vào hàng khi ảnh mọi Book đã xong (đạt, hoặc đã vẽ đủ `DRAWS` lần), mỗi lúc `CLIP_AHEAD` = 8 đoạn.
+Muốn tạm không quay: đặt tệp `~/idiom-film/giu-clip-chan-dung` rồi khởi động lại dịch vụ (giữ cả clip chân dung lẫn clip phim).
+Một đoạn 10 giây Full HD mất khoảng 7 phút trên 232 (đo Book 1), và trong lúc quay 232 không vẽ ảnh.
+
 ## Kịch bản trên 232 là bản đang chạy
 
 `books/bNN.json` trong git chỉ là bản chụp: máy phim tự đổi đề khung trượt nhiều lần và ghi thẳng vào tệp trên 232.

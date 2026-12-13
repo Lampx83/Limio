@@ -10,6 +10,19 @@ def seen(people, animals=0, numbers=(), text=False):
     return {"people": people, "animals": animals, "numbers": list(numbers), "text": text}
 
 
+class SpeechCheckWhere(unittest.TestCase):
+    """13/12/2026: máy nghe lại chỉ tìm clip ở thư mục Book 1, nên clip Book 2–35 không bao giờ soát được."""
+
+    def test_a_book_clip_is_looked_for_where_it_was_made(self):
+        cmd = soat.listen_cmd("bai606a-c1", "/h/idiom-film/out-b/clips/bai606a-c1.mp4", "/h/idiom-film/code-b/film", "/h")
+        self.assertIn("FILM_OUT=/film/out-b", cmd)
+        self.assertEqual(cmd[-3:], ["/film/code-b/film/loi.py", "--check", "bai606a-c1"])
+
+    def test_a_trial_folder_works_too(self):
+        cmd = soat.listen_cmd("bai606a-c1", "/h/idiom-film/thu-clip-sach/clips/bai606a-c1.mp4", "/h/idiom-film/code-b/film", "/h")
+        self.assertIn("FILM_OUT=/film/thu-clip-sach", cmd)
+
+
 class DigitPromptTest(unittest.TestCase):
     def test_digit_frames_write_each_digit_as_a_numeral_and_forbid_others(self):
         # 05/12: «shaped like the number eight» ra số 3, «numbers six and seven» ra 5, 6, 2, 7
@@ -63,7 +76,7 @@ class ClipTest(unittest.TestCase):
         kept = soat._jpeg, soat.look, soat.listen, soat.duration
         soat._jpeg = lambda path, at=None, crop=False: str((at, crop)).encode()
         soat.look = lambda jpeg, question=None: seen.append((jpeg.decode(), question)) or {"subtitle": False}
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
@@ -78,7 +91,7 @@ class ClipTest(unittest.TestCase):
         kept = soat._jpeg, soat.look, soat.listen, soat.duration
         soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
         soat.look = lambda jpeg, question=None: {"subtitle": jpeg == b"6.0"}
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai601a-c4", "x.mp4"), ["có chữ vẽ vào hình"])
@@ -92,7 +105,7 @@ class ClipTest(unittest.TestCase):
         four = [{"owner": "girl", "where": "keys"}] * 2 + [{"owner": "man", "where": "chest"}] * 2 + [{"owner": "man", "where": "hip"}]
         soat.look = lambda jpeg, question=None: ({"people": 2, "hands": four if jpeg == b"1.2" else four[:4]} if question == soat.ASK_HANDS
                                                  else {"subtitle": False})
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai601a-c3", "x.mp4"), [soat.LIMBS])
@@ -105,7 +118,7 @@ class ClipTest(unittest.TestCase):
         soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
         soat.look = lambda jpeg, question=None: ({"floating": jpeg.decode() in floating_at, "fused": False} if question == soat.ASK_REAL
                                                  else {"people": 1, "hands": []} if question == soat.ASK_HANDS else {"subtitle": False})
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             return [soat.REAL] if soat.unreal_in_clip("x.mp4") else []
@@ -212,7 +225,7 @@ class SubtitleVsSceneTextTest(unittest.TestCase):
         soat.duration = lambda path: 8.0
         soat._jpeg = lambda path, at=None, crop=False: b""
         soat.look = lambda jpeg, question=None: {"subtitle": False, "signs": True}
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
         finally:

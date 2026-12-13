@@ -480,5 +480,48 @@ class HeldSceneTest(unittest.TestCase):
         self.assertFalse(any("/file" in p for p in self.paths))
 
 
+class ClipsAfterImagesTest(unittest.TestCase):
+    """Thầy 13/12/2026: «Xong phần ảnh thì đến phần phim luôn» — clip phim sách tự vào hàng khi ảnh xong, mỗi lúc một ít."""
+
+    FRAMES = ["bai999a-den", "bai999a-F", "bai999b-den"]
+    CLIPS = [f"bai999{x}-c{n}" for x in "ab" for n in (1, 2, 3, 4)]
+
+    def setUp(self):
+        self.old = (worker.st, worker.verdicts, worker.blocked, worker.BOOK_FILMS, worker.CLIP_AHEAD)
+        worker.BOOK_FILMS, worker.CLIP_AHEAD = {"bai999a", "bai999b"}, 3
+        worker.st = {k: {"file": "x"} for k in self.FRAMES}
+        worker.verdicts = {k: {"ok": True} for k in self.FRAMES}
+        worker.blocked = lambda k: None
+        self.keys = self.FRAMES + self.CLIPS
+
+    def tearDown(self):
+        worker.st, worker.verdicts, worker.blocked, worker.BOOK_FILMS, worker.CLIP_AHEAD = self.old
+
+    def clips(self):
+        return [k for k in worker.admit(self.keys) if "-c" in k]
+
+    def test_no_clip_while_a_picture_is_still_to_be_done(self):
+        worker.verdicts["bai999a-F"] = {"ok": False, "fails": 1}
+        self.assertEqual(self.clips(), [])
+        self.assertEqual(worker.admit(self.keys), self.FRAMES)
+
+    def test_a_picture_that_used_all_its_draws_does_not_hold_the_films_back(self):
+        worker.verdicts["bai999a-F"] = {"ok": False, "fails": worker.soat.DRAWS}
+        self.assertEqual(len(self.clips()), 3)
+
+    def test_only_a_few_clips_wait_at_a_time_and_made_ones_stay_to_be_checked(self):
+        self.assertEqual(self.clips(), self.CLIPS[:3])
+        worker.st["bai999a-c1"] = {"file": "x"}
+        worker.st["bai999a-c2"] = {"job": "j"}
+        self.assertEqual(self.clips(), self.CLIPS[:4])
+
+    def test_a_clip_that_cannot_start_does_not_take_a_place(self):
+        worker.blocked = lambda k: "bai999a-den" if k == "bai999a-c1" else None
+        self.assertEqual(self.clips(), self.CLIPS[1:4])
+
+    def test_other_clips_are_left_alone(self):
+        self.assertIn("fam-rosie_b9-c2", worker.admit(self.keys + ["fam-rosie_b9-c2"]))
+
+
 if __name__ == "__main__":
     unittest.main()
