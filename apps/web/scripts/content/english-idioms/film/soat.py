@@ -222,12 +222,17 @@ def record(state, seeds, key, md5, problems, have):
 def _redraw(state, seeds, key, have, include_self=False):
     """Hạt giống mới cho `key` (nếu include_self) và cho mọi mục đã dựng từ nó; các mục kéo theo mất kết quả soát nhưng không mất số lượt."""
     seeds[key] = seeds.get(key, SEED) + STEP
+    spared = set()                                  # khung người duyệt đã nhận, cùng mọi thứ dựng từ nó: giữ nguyên
     for other in dependents(key):
+        if other in spared: continue
+        if split(other)[1][0] != "c" and (state.get(other) or {}).get("human"):
+            spared.update([other, *dependents(other)]); continue
         if other not in have: continue
         seeds[other] = seeds.get(other, SEED) + STEP
         if other in state:
             state[other].update(ok=False, md5=None)
             state[other].pop("review", None)
+            state[other].pop("human", None)
 
 
 def clip_seconds(base, entry):

@@ -169,4 +169,12 @@ Kết quả chấm lưu qua `/api/admin/content-notes` (`SiteSetting` khoá `con
 | `text` | `[Đạt] …` hoặc `[Không đạt] Lỗi ảnh: …; …. <ghi chú>` |
 | `done` | `[Đạt]` lưu sẵn là đã xử lý; `[Không đạt]` để mở cho tới khi vẽ lại |
 
-Chương trình phim chưa đọc kết quả này để tự vẽ lại: phần đó cần nối (đọc góp ý mở, so mã băm với tệp hiện tại, vẽ lại kèm lời chê, đánh dấu đã xử lý).
+Chương trình phim tự đọc kết quả này (13/12/2026), đi qua hàng đợi Vidgen vì 224 và 232 không gọi được nhau:
+
+1. Cron `idiom-gop-y` trên 224 (10 phút, `film/gop_y_224.py`) gửi mỗi góp ý một việc `idiom-review`.
+2. Worker Book 2–35 trên 232 (`film/gop_y.py`) đọc việc đang chờ rồi huỷ. `[Đạt]` đúng bản đang có: coi là đạt, không vẽ đè. `[Không đạt]`:
+   vẽ lại với hạt giống mới, chêm lời chê vào lời tả; «Không hợp trẻ em», hoặc chê đến bản thứ hai, thì đổi cả đề (chỉ ảnh).
+3. Bản mới về (hoặc bản bị chê không còn) thì 232 gửi `idiom-review-done`; 224 đặt `done=true` cho góp ý đó.
+
+Trang duyệt chỉ thấy bản mới sau khi chạy lại `duyet-publish.sh`; trước đó cảnh đã đóng góp ý vẫn hiện ảnh cũ ở trạng thái «chờ duyệt».
+Phim Book 1 do thợ khác giữ, không nhận góp ý theo đường này.
