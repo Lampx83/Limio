@@ -253,6 +253,7 @@ def is_outfit(key):
 
 
 BLANK_PAPER = "All papers, cards, books and signs are blank, showing only plain coloured shapes."
+PLAIN_SIGNS = "Any signs, banners and kerbs are plain, with only coloured shapes."
 
 
 def frame_parts(key):
@@ -271,6 +272,7 @@ def frame_parts(key):
     keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
             (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
     blank = f" {BLANK_PAPER}" if kiem_de.has_paper(c["img"]) else ""
+    if kiem_de.public_place(c["img"]): blank += f" {PLAIN_SIGNS}"
     return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.{blank}",
             refs[:3])
 

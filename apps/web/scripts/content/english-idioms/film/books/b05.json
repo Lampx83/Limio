@@ -585,11 +585,11 @@
       "clover_b5"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, The chestnut pony with a white halter and blue denim straps nudges a soft toy hay bale so The young woman with braids in an olive green jumpsuit picks up a low book, while The curly-haired girl in a navy corduroy jumper dress smiles; exactly two people and one pony",
-     "before": "The chestnut pony with a white halter and blue denim straps stands near a hay bale on the floor.",
+     "img": "in a red barn with hay bales, The young woman with braids in an olive green jumpsuit holds The chestnut pony with a white halter and blue denim straps the pony's nose to push a soft toy hay bale so The curly-haired girl in a navy corduroy jumper dress can reach a low basket; exactly two people and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress reaches for the basket while The chestnut pony with a white halter and blue denim straps pushes",
      "voice": "a confident young American woman, lively voice",
      "en": "You went the extra mile to help me.",
-     "after": "The young woman with braids in an olive green jumpsuit holds the book and smiles at The curly-haired girl in a navy corduroy jumper dress."
+     "after": "The young woman with braids in an olive green jumpsuit smiles and The curly-haired girl in a navy corduroy jumper dress hugs the pony"
     }
    ],
    "heads": [
@@ -631,6 +631,27 @@
      "voice": "a confident young American woman, lively voice",
      "en": "You went the extra mile to help me.",
      "after": "The chestnut pony with a white halter and blue denim straps the pony wiggles its ears and eats a piece of hay."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "rosie_b5",
+      "maya_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, The chestnut pony with a white halter and blue denim straps nudges a soft toy hay bale so The young woman with braids in an olive green jumpsuit picks up a low book, while The curly-haired girl in a navy corduroy jumper dress smiles; exactly two people and one pony",
+     "before": "The chestnut pony with a white halter and blue denim straps stands near a hay bale on the floor.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You went the extra mile to help me.",
+     "after": "The young woman with braids in an olive green jumpsuit holds the book and smiles at The curly-haired girl in a navy corduroy jumper dress."
     }
    ]
   },
@@ -1351,11 +1372,11 @@
       "joe_b5"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, The curly-haired girl in a navy corduroy jumper dress stands with The bald farmer in a sky blue flannel shirt, who wears a cap, and The curly-haired girl in a navy corduroy jumper dress hands a broken chain to The bald farmer in a sky blue flannel shirt while pointing at The lanky young man in a green varsity jacket.; exactly three people",
-     "before": "The curly-haired girl in a navy corduroy jumper dress points at the broken chain and then at The lanky young man in a green varsity jacket.",
+     "img": "in a bicycle repair shop, The curly-haired girl in a navy corduroy jumper dress holds a broken toy wagon, points to The lanky young man in a green varsity jacket, and The bald farmer in a sky blue flannel shirt shrugs with empty hands; exactly three people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the broken toy wagon",
      "voice": "a slow rumbling rural American man",
      "en": "He broke it, you pass the buck.",
-     "after": "The curly-haired girl in a navy corduroy jumper dress looks down at the floor."
+     "after": "The bald farmer in a sky blue flannel shirt gestures to The lanky young man in a green varsity jacket while The lanky young man in a green varsity jacket looks away"
     }
    ],
    "heads": [
@@ -1379,6 +1400,29 @@
    "review": [
     "line 3: The phrase 'pass the buck' is a transitive verb phrase requiring an object (e.g., 'pass the buck to you'), not a standalone statement like 'pass the buck.' Additionally, the character Rosie is",
     "line 4: The character Joe says 'He broke it, you pass the buck,' which is grammatically incorrect and unnatural. The idiom requires an object or a prepositional phrase to indicate who receives the res"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 3"
+     ],
+     "who": [
+      "rosie_b5",
+      "leo_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, The curly-haired girl in a navy corduroy jumper dress stands with The bald farmer in a sky blue flannel shirt, who wears a cap, and The curly-haired girl in a navy corduroy jumper dress hands a broken chain to The bald farmer in a sky blue flannel shirt while pointing at The lanky young man in a green varsity jacket.; exactly three people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress points at the broken chain and then at The lanky young man in a green varsity jacket.",
+     "voice": "a slow rumbling rural American man",
+     "en": "He broke it, you pass the buck.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress looks down at the floor."
+    }
    ]
   },
   "bai624b": {
@@ -2361,8 +2405,8 @@
       "biscuit_b5"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, The scruffy mongrel with a royal blue bandana pulls The tall woman with purple hair in a turquoise tweed blazer by the leash to stop just before a painted curb line.; exactly two people and one dog",
-     "before": "The scruffy mongrel with a royal blue bandana walks forward excitedly but stops suddenly with The tall woman with purple hair in a turquoise tweed blazer holding the leash tight at the painted line.",
+     "img": "on a quiet city sidewalk, The scruffy mongrel with a royal blue bandana pulls The tall woman with purple hair in a turquoise tweed blazer by the leash to stop just before the plain yellow edge of the curb.; exactly two people and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana walks forward excitedly but stops suddenly with The tall woman with purple hair in a turquoise tweed blazer holding the leash tight at the curb.",
      "voice": "a shrill gossipy older American woman",
      "en": "We have to toe the line.",
      "after": "The scruffy mongrel with a royal blue bandana sits politely on the spot while The tall woman with purple hair in a turquoise tweed blazer looks up to cross the street."

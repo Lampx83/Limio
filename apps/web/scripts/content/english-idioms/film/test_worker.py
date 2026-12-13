@@ -535,6 +535,11 @@ class BlankPaperTest(unittest.TestCase):
         self.assertIn(worker.BLANK_PAPER, self.prompt("she balances a giant paper bill"))
         self.assertIn(worker.BLANK_PAPER, self.prompt("he opens a big book"))
 
+    def test_signs_in_public_places_are_asked_to_be_plain(self):
+        for place in ("at the county fair", "on a quiet city sidewalk", "in the cozy public library", "at the outdoor fruit market"):
+            self.assertIn(worker.PLAIN_SIGNS, self.prompt(f"{place}, she kicks a ball"), place)
+        self.assertNotIn(worker.PLAIN_SIGNS, self.prompt("in a cozy living room, she sets down a shopping bag"))
+
     def test_other_scenes_are_left_as_written(self):
         self.assertNotIn(worker.BLANK_PAPER, self.prompt("she kicks a ball"))
 
