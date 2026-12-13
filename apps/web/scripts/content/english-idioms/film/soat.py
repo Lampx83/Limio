@@ -98,6 +98,20 @@ ASK_REAL = ("Look very carefully at this animation frame for things that could n
             '"what": <one short sentence naming the problem, or "">}')
 
 
+# Câu hỏi chung bỏ sót trẻ ngồi sát lò sưởi (13/12/2026); hỏi riêng thì bắt được, nên chỉ hỏi cho cảnh có trẻ.
+ASK_FIRE = ("Look carefully at this animation frame for a burning fire. Answer with JSON only: "
+            '{"fire": <true only if there is a fireplace, open hearth or cooking stove with visible burning flames>}')
+
+
+def has_child(key):
+    """Cảnh phim sách này có trẻ em không. Phim Book 1 (bản chạy không có doi_canh) viết tay và đã duyệt: False."""
+    try: import doi_canh
+    except ImportError: return False
+    code, i = doi_canh.split(key)
+    found = doi_canh.find(code) if i is not None else None
+    return bool(found and doi_canh.children_of(found[2], i))
+
+
 def unreal(seen):
     return seen.get("floating") is True or seen.get("fused") is True
 
@@ -345,6 +359,7 @@ def inspect(key, path):
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
         if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
+        if DANGER not in problems and has_child(key) and look(_jpeg(path), ASK_FIRE).get("fire") is True: problems.append(DANGER)
         return problems
     heard = listen(key)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]

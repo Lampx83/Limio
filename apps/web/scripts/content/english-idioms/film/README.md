@@ -26,4 +26,7 @@ Thầy: không vẽ trẻ em trong cảnh nguy hiểm. Sáng 13/12 có 4 ảnh �
 2. `doi_canh` không nhận cảnh viết lại còn dính; viết lại lần hai dùng `anew=True` để Qwen không nhìn hình cũ.
 3. `soat.ASK` hỏi thêm: trẻ đứng cạnh lò mở, bếp đang đun, ghế cao, vật dài nặng trên đầu.
 
+4. Cảnh có trẻ được hỏi riêng về lửa (`soat.ASK_FIRE`): câu hỏi chung bỏ sót trẻ ngồi sát lò sưởi. Đừng đặt cảnh có trẻ ở
+   «farmhouse kitchen»: máy vẽ hay tự thêm lò sưởi đang cháy.
+
 Thêm hay sửa kịch bản thì chạy test. Ảnh đã đạt vẫn nên xem bằng mắt: máy soát có thể sót.
