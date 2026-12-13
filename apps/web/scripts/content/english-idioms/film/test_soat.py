@@ -286,6 +286,12 @@ class VerdictTest(unittest.TestCase):
         md5 = {"bai601a-den": "m", "bai601a-F": "m"}.get
         self.assertEqual(soat.order(todo, state, md5), ["bai605f-den", "bai603b-den", "bai601a-c1", "bai601a-c2"])
 
+    def test_pictures_the_reviewer_asked_for_go_first(self):
+        # thầy 13/12: góp ý đúng thì ưu tiên làm lại, ảnh trước phim sau
+        todo = ["bai601a-den", "bai601a-c1", "bai603b-den", "bai605f-den", "bai605f-c1"]
+        got = soat.order(todo, {}, lambda k: None, {"bai605f-den", "bai605f-c1"})
+        self.assertEqual(got[:3], ["bai605f-den", "bai601a-den", "bai603b-den"])
+
     def test_lesson_ready_only_when_all_sixteen_pieces_passed(self):
         keys = [f"bai002{f}-{p}" for f in "abcd" for p in ("den", "F", "T", "P", "c1", "c2", "c3", "c4")]
         state = {k: {"md5": "m", "ok": True} for k in keys}

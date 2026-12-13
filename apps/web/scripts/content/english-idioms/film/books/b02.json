@@ -80,11 +80,11 @@
       "rosie_b2"
      ],
      "ref": null,
-     "img": "in the school gym, the young woman with braids in a purple silk wrap dress tries to wear a tiny red shirt that looks like a folded square, struggling as it barely covers her waist while the little curly girl in a royal blue corduroy pinafore points and laughs.; exactly two people",
-     "before": "the young woman with braids in a purple silk wrap dress pulls the red fabric tight over her hips, looking confused by the size.",
+     "img": "in the school gym, the young woman with braids in a purple silk wrap dress wears a short, tight bright red T-shirt pulled on over her dress, its hem far above her waist, and tugs the hem down with both hands while the little curly girl in a royal blue corduroy pinafore points and laughs.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress pulls the hem of the tiny red T-shirt down, but it springs back up above her waist.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You are out of shape.",
-     "after": "the little curly girl in a royal blue corduroy pinafore giggles as the young woman with braids in a purple silk wrap dress gives up and lets the shirt slide down."
+     "after": "the little curly girl in a royal blue corduroy pinafore giggles as the young woman with braids in a purple silk wrap dress gives up, lifts her hands and smiles."
     },
     {
      "who": [
@@ -92,16 +92,16 @@
       "rosie_b2"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the little curly girl in a royal blue corduroy pinafore puffs her cheeks and tries to hop over a small wooden hurdle, stumbling clumsily while the young woman with braids in a purple silk wrap dress shakes her head with a smile.; exactly two people",
-     "before": "the little curly girl in a royal blue corduroy pinafore runs toward the hurdle but trips over her own feet.",
+     "img": "on the wooden front porch, the little curly girl in a royal blue corduroy pinafore sits on the floor boards beside a small wooden hurdle that has toppled onto its side, rubbing one knee with a sheepish little smile and rosy cheeks, while the young woman with braids in a purple silk wrap dress shakes her head with a warm smile.; exactly two people",
+     "before": "the little curly girl in a royal blue corduroy pinafore pats the toppled hurdle and lets out a long tired breath.",
      "voice": "a confident young American woman, lively voice",
      "en": "You need to exercise more.",
-     "after": "the little curly girl in a royal blue corduroy pinafore sits down and takes a deep breath, looking at the young woman with braids in a purple silk wrap dress."
+     "after": "the little curly girl in a royal blue corduroy pinafore stays sitting, takes a deep breath and looks up at the young woman with braids in a purple silk wrap dress."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the young woman with braids in a purple silk wrap dress and the little curly girl in a royal blue corduroy pinafore are pushing a large, heavy cardboard box across the floorboards, moving it very slowly with red faces.; exactly two people",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the young woman with braids in a purple silk wrap dress and the little curly girl in a royal blue corduroy pinafore are pushing a large, heavy cardboard box across the floorboards, moving it very slowly, with rosy cheeks and small relaxed smiles.; exactly two people",
      "before": "the young woman with braids in a purple silk wrap dress and the little curly girl in a royal blue corduroy pinafore push together but barely make the box inch forward.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "We are out of shape.",
@@ -161,6 +161,63 @@
      "voice": "a confident young American woman, lively voice",
      "en": "My legs are out of shape.",
      "after": "the young woman with braids in a purple silk wrap dress steps onto the stool and easily grabs the book."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê hoặc ảnh sai mô tả (13/12)"
+     ],
+     "who": [
+      "maya_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in the school gym, the young woman with braids in a purple silk wrap dress tries to wear a tiny red shirt that looks like a folded square, struggling as it barely covers her waist while the little curly girl in a royal blue corduroy pinafore points and laughs.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress pulls the red fabric tight over her hips, looking confused by the size.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You are out of shape.",
+     "after": "the little curly girl in a royal blue corduroy pinafore giggles as the young woman with braids in a purple silk wrap dress gives up and lets the shirt slide down."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê hoặc ảnh sai mô tả (13/12)"
+     ],
+     "who": [
+      "maya_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the little curly girl in a royal blue corduroy pinafore puffs her cheeks and tries to hop over a small wooden hurdle, stumbling clumsily while the young woman with braids in a purple silk wrap dress shakes her head with a smile.; exactly two people",
+     "before": "the little curly girl in a royal blue corduroy pinafore runs toward the hurdle but trips over her own feet.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You need to exercise more.",
+     "after": "the little curly girl in a royal blue corduroy pinafore sits down and takes a deep breath, looking at the young woman with braids in a purple silk wrap dress."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê hoặc ảnh sai mô tả (13/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the young woman with braids in a purple silk wrap dress and the little curly girl in a royal blue corduroy pinafore are pushing a large, heavy cardboard box across the floorboards, moving it very slowly with red faces.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress and the little curly girl in a royal blue corduroy pinafore push together but barely make the box inch forward.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We are out of shape.",
+     "after": "the little curly girl in a royal blue corduroy pinafore wipes her forehead and looks at the box with a tired smile."
     }
    ]
   },

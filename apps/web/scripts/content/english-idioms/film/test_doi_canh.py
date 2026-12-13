@@ -2,6 +2,7 @@
 import copy
 import unittest
 
+import books
 import kiem_de
 import soat
 import doi_canh
@@ -256,6 +257,24 @@ class PlainPlace(unittest.TestCase):
             self.assertFalse(kiem_de.public_place(f"{new}, x"), new)
             self.assertIsNone(kiem_de.DANGER.search(new), new)
             self.assertNotIn(new, doi_canh.PLAIN_PLACES)
+
+
+class CalmMouths(unittest.TestCase):
+    """13/12/2026: «puffs her cheeks» thành cái mõm chu ra trong ảnh, người duyệt chê hai khung liền."""
+
+    def shot(self, **text):
+        return books.shots_of({"shots": [dict(who=[], ref=None, voice="x", en="Hello.", **{"img": "", "before": "", "after": "", **text})]})[0]
+
+    def test_puffed_cheeks_and_pouts_never_reach_the_prompts(self):
+        for text in ("she puffs her cheeks and hops", "he puffs cheeks out.", "the pony looks grumpy and puffs its cheeks.", "a grumpy pouting face",
+                     "she crosses arms and pouts.", "she pouts and looks away"):
+            got = self.shot(img=text, before=text, after=text)
+            for field in ("img", "before", "after"):
+                self.assertNotRegex(got[field], r"(?i)puff|pout|cheek", f"{field}: {got[field]}")
+
+    def test_other_text_is_left_alone(self):
+        text = "a puffy jacket, rosy cheeks and a cheerful shout"
+        self.assertEqual(self.shot(img=text)["img"], text)
 
 
 if __name__ == "__main__":

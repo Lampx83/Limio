@@ -82,9 +82,20 @@ def load():
     return out
 
 
+# Máy vẽ biến «phồng má», «chu môi» thành cái mõm (13/12/2026): thay bằng cử chỉ giữ nguyên hình miệng, cho cả ảnh lẫn clip
+MOUTH = ((re.compile(r"\bpuff(s|ing)? (?:out )?(?:(?:his|her|their|its) )?cheeks(?: out)?", re.I), {None: "breathe out", "s": "breathes out", "ing": "breathing out"}),
+         (re.compile(r"\bpout(s|ing)?\b", re.I), {None: "frown", "s": "frowns", "ing": "frowning"}))
+
+
+def calm_mouth(text):
+    for pattern, forms in MOUTH:
+        text = pattern.sub(lambda m: forms[m.group(1) and m.group(1).lower()], text)
+    return text
+
+
 def shots_of(film):
     from voices import S
-    return [S(s["who"], s["ref"], s["img"], s["before"], s["voice"], s["en"], "", s["after"]) for s in film["shots"]]
+    return [S(s["who"], s["ref"], calm_mouth(s["img"]), calm_mouth(s["before"]), s["voice"], s["en"], "", calm_mouth(s["after"])) for s in film["shots"]]
 
 
 def add_films(lesson_films):

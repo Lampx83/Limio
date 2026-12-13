@@ -187,6 +187,37 @@ class FramesOnFit1Test(unittest.TestCase):
         for w in worker.LESSON_FILMS[worker.split(key)[0]]["shots"][worker.FRAMES.index(worker.split(key)[1])]["who"]:
             self.made("nv_" + w)
 
+    def urgent_only(self, key):
+        self.addCleanup(setattr, worker, "review", worker.review)
+        self.addCleanup(setattr, worker, "API_INFLIGHT", worker.API_INFLIGHT)
+        worker.review = {"hints": {key: {"hint": "", "seen": []}}}
+
+    def test_a_rejected_picture_is_sent_first_even_when_the_queue_is_full(self):
+        key, other = "bai602a-den", "bai602b-den"; self.cast(key); self.cast(other)
+        self.urgent_only(key)
+        worker.API_INFLIGHT = 1
+        worker.st["bai602c-den"] = {"img": "flying"}; self.rows["flying"] = {"id": "flying", "state": "queued"}
+        worker.pump_images(["bai602c-den", other, key])
+        self.assertTrue(worker.st[key].get("img"))
+        self.assertFalse(worker.st.get(other, {}).get("img"))
+
+    def test_the_extra_room_for_rejected_pictures_is_one_batch_only(self):
+        keys = ["bai602a-den", "bai602b-den", "bai602c-den"]
+        for k in keys: self.cast(k)
+        self.urgent_only(keys[0])
+        worker.review["hints"].update({k: {"hint": "", "seen": []} for k in keys})
+        worker.API_INFLIGHT = 1
+        worker.st[keys[0]] = {"img": "flying"}; self.rows["flying"] = {"id": "flying", "state": "queued"}
+        worker.pump_images(keys)
+        self.assertFalse([b for m, p, b in self.calls if (m, p) == ("POST", "/images")])
+
+    def test_only_rejected_pictures_carry_the_course_for_gpu_priority(self):
+        key, other = "bai602a-den", "bai602b-den"; self.cast(key); self.cast(other)
+        self.urgent_only(key)
+        worker.pump_images([other, key])
+        sent = [b for m, p, b in self.calls if (m, p) == ("POST", "/images")]
+        self.assertEqual([b.get("course") for b in sent], ["english-idioms", None])
+
     def test_frames_get_no_job_for_232_but_clips_do(self):
         worker.enqueue(["bai602a-F", "bai602a-c1"])
         posted = [j["params"]["key"] for _, p, b in self.calls if p == "/jobs" for j in b["jobs"]]
