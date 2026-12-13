@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
 import books
+import gop_y
 import kiem_de
 import live_books
 import soat
@@ -128,6 +129,8 @@ IMAGES_VIA = os.environ.get("IMAGES_VIA", "")
 API_INFLIGHT = int(os.environ.get("API_INFLIGHT", "4"))          # số khung cùng chờ trong hàng Vidgen: đủ để FIT1 không rảnh, không chiếm cả hàng
 LIB = os.path.join(OUT, "thu-vien.json")                          # md5 tệp ảnh mẫu → mã ảnh trong thư viện Vidgen (đã tải lên, khỏi tải lại)
 lib = load(LIB)
+REVIEW = os.path.join(OUT, "gop-y.json")                          # góp ý của người duyệt (gop_y.py)
+review = load(REVIEW)
 
 
 def rotate(on):
@@ -240,7 +243,7 @@ def lesson_body(key, seed):
     if part[0] == "c":
         i = int(part[1:]) - 1; c = shots[i]
         cap = f" {KEEP_CAP}" if books.has(c["who"] or shots[0]["who"], "arthur") else ""
-        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN}{cap} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
+        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN}{cap}{reviewer_hint(key)} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}
@@ -256,6 +259,12 @@ def is_outfit(key):
 
 BLANK_PAPER = "All papers, cards, books and signs are blank, showing only plain coloured shapes."
 PLAIN_SIGNS = "Any signs, banners and kerbs are plain, with only coloured shapes."
+
+
+def reviewer_hint(key):
+    """Lời người duyệt chê, đã đổi thành điều phải thấy (gop_y.py); trống nếu chưa ai chê."""
+    hint = review.get("hints", {}).get(key, {}).get("hint")
+    return f" {hint}" if hint else ""
 
 
 def frame_parts(key):
@@ -275,6 +284,7 @@ def frame_parts(key):
             (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
     blank = f" {BLANK_PAPER}" if kiem_de.has_paper(c["img"]) else ""
     if kiem_de.public_place(c["img"]): blank += f" {PLAIN_SIGNS}"
+    blank += reviewer_hint(key)
     return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.{blank}",
             refs[:3])
 
@@ -588,6 +598,32 @@ def close_notes(now=None):
     return n
 
 
+def adopt_scene(key, film):
+    """Dùng ngay đề mới doi_canh vừa ghi: lời tả, số đầu phải thấy, và bỏ lệnh giữ vì nguy hiểm."""
+    import doi_canh
+    code, i = doi_canh.split(key)
+    LESSON_FILMS[code]["shots"][i] = books.shots_of(film)[i]
+    soat.EXPECT[key] = soat._e(*books.head(film, i))
+    if HELD is not None: HELD.discard(key)                          # đề mới đã qua kiểm, không còn nguy hiểm cho trẻ
+
+
+def rewrite_for_reviewer(key, reason, unsafe):
+    """Người duyệt chê đến mức phải đổi đề. Viết không đạt thì giữ đề cũ, vẫn vẽ lại kèm lời chê."""
+    try:
+        import doi_canh
+        film = doi_canh.rewrite(key, [reason], anew=unsafe)
+        if film: adopt_scene(key, film); print("đổi đề theo người duyệt", key, flush=True)
+    except Exception as e:
+        print("chưa đổi được đề", key, type(e).__name__, str(e)[:200], flush=True)
+
+
+def take_reviews():
+    import book_gen
+    def persist():
+        save(); save(SEEDS, seeds); save(SOAT, verdicts); save(REVIEW, review)
+    gop_y.take(sys.modules[__name__], call, lambda p: book_gen.chat(p, temperature=0.2, max_tokens=120), review, persist)
+
+
 def redo_scene(key, problems):
     """Khung trượt từ 3 lần: đổi đề (doi_canh, chỉ phim Book 2–35), không chỉ đổi hạt giống (13/12/2026)."""
     try:
@@ -599,10 +635,7 @@ def redo_scene(key, problems):
     except Exception as e:                                          # Qwen bận hay viết không đạt: lần trượt sau thử lại
         print("chưa đổi được đề", key, type(e).__name__, str(e)[:200], flush=True); return
     if not film: return
-    code, i = doi_canh.split(key)
-    LESSON_FILMS[code]["shots"][i] = books.shots_of(film)[i]
-    soat.EXPECT[key] = soat._e(*books.head(film, i))
-    if HELD is not None: HELD.discard(key)                          # đề mới đã qua kiểm, không còn nguy hiểm cho trẻ
+    adopt_scene(key, film)
     entry["tries"] = 0
     save(SOAT, verdicts)
     print("đổi đề", key, flush=True)
@@ -749,6 +782,7 @@ def serve_keys(keys, shots):
         sweep(keys)
         revive(keys)
         close_notes()
+        if KIND == "idiom-film-b": take_reviews()                   # trang duyệt chỉ dựng từ phim Book 2–35
         pump_images(keys)
         waiting = unchecked(keys)
         if check(review_now(waiting)): continue
