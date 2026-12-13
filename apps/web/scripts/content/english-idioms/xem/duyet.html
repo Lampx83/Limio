@@ -15,15 +15,21 @@ select,button,textarea{font:inherit}
 select{padding:.25rem .4rem;border:1px solid var(--line);border-radius:.35rem;background:#fff;max-width:100%}
 header .count{margin-left:auto;color:var(--mute);font-size:.85rem}
 header a{color:var(--blue);font-size:.85rem}
-main{max-width:76rem;margin:0 auto;padding:.7rem .8rem 7rem}
+main{padding:.5rem .5rem var(--chrome,7rem)}
 .top{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:baseline;margin-bottom:.5rem}
 .top h2{margin:0;font-size:1.2rem}
 .top span{color:var(--mute);font-size:.85rem}
 .badge{border-radius:99px;padding:.05rem .6rem;font-size:.78rem;font-weight:700}
 .b-pending{background:#fef3c7;color:#92400e}.b-ok{background:#dcfce7;color:var(--green)}.b-bad{background:#fee2e2;color:var(--red)}.b-redone{background:#e0e7ff;color:#3730a3}
-.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.8rem;align-items:start}
-@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
-.media img,.media video{width:100%;display:block;border-radius:.5rem;background:#111;border:1px solid var(--line);margin-bottom:.5rem}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) clamp(17rem,20vw,26rem);gap:.5rem;align-items:start}
+/* Ảnh to hết cỡ mà vẫn thấy trọn: rộng bằng cột, cao không quá phần màn hình còn lại giữa hai thanh. */
+.media img,.media video{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - var(--chrome,7rem));margin:0 auto .5rem;border-radius:.4rem;background:#111}
+.media img{cursor:zoom-in}
+.media.one{position:sticky;top:var(--head,3rem)}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}.media.one{position:static}}
+#zoom{position:fixed;inset:0;z-index:10;background:#000;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#zoom[hidden]{display:none}
+#zoom img{width:100%;height:100%;object-fit:contain}
 .box{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.6rem .8rem;margin-bottom:.6rem}
 .box h3{margin:0 0 .25rem;font-size:.8rem;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
 .box p{margin:0 0 .35rem}
@@ -39,7 +45,8 @@ textarea{width:100%;border:1px solid var(--line);border-radius:.4rem;padding:.4r
 .bar button:disabled{opacity:.4;cursor:default}
 .bar .ok{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
 .bar .bad{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
-#msg{width:100%;text-align:center;font-size:.85rem;color:var(--mute)}
+#msg{font-size:.85rem;color:var(--mute);text-align:center}
+#msg:empty{display:none}
 #msg.err{color:var(--red);font-weight:600}
 .empty{color:var(--mute);font-style:italic;text-align:center;padding:3rem 0}
 </style>
@@ -65,6 +72,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:.4rem;padding:.4r
   <button type="button" id="next">Bỏ qua ›</button>
   <div id="msg" role="status"></div>
 </div>
+<div id="zoom" hidden title="Bấm để thu nhỏ"><img alt=""></div>
 <script id="logic">
 // Quy tắc chấm, không đụng tới trang: kiểm bằng duyet.test.mjs.
 // Một cảnh = một ảnh và (nếu đã quay) một phim. Góp ý gắn với đúng BẢN tệp: tên tệp mang mã băm nội dung,
@@ -171,15 +179,14 @@ function render() {
   const chips = kind => `<div class="chips">${CHIPS[kind].map(c => `<button type="button" data-kind="${kind}" data-chip="${esc(c)}" class="${picked[kind].includes(c) ? 'on' : ''}" aria-pressed="${picked[kind].includes(c)}">${esc(c)}</button>`).join('')}</div>`;
   const draft = $('#note')?.dataset.key === s.code + s.n ? $('#note').value : '';
   $('#main').innerHTML = `
-  <div class="top"><h2>${esc(s.idiom)}</h2><span>${esc(s.meaning_vi || s.meaning)}</span>
-    <span>${esc(s.code)} · Lesson ${s.lesson} · Cảnh ${s.n}/4 (${esc(s.role)})</span>
-    <span class="badge b-${st.state}">${name}</span>${st.redone ? '<span class="badge b-redone">Đã làm lại, duyệt lại</span>' : ''}</div>
   <div class="cols">
-    <div class="media">
-      ${s.image ? `<a href="${esc(s.image)}" target="_blank" rel="noopener"><img src="${esc(s.image)}" alt="${esc(s.img_vi || s.img)}"></a>` : '<p class="empty">Chưa có ảnh</p>'}
+    <div class="media${s.clip ? '' : ' one'}">
+      ${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.img_vi || s.img)}" title="Bấm để xem toàn màn hình">` : '<p class="empty">Chưa có ảnh</p>'}
       ${s.clip ? `<video controls playsinline preload="metadata" src="${esc(s.clip)}"></video>` : ''}
     </div>
     <div>
+      <div class="top"><h2>${esc(s.idiom)}</h2><span class="badge b-${st.state}">${name}</span>${st.redone ? '<span class="badge b-redone">Đã làm lại, duyệt lại</span>' : ''}
+        <span>${esc(s.meaning_vi || s.meaning)}</span><span>${esc(s.code)} · Lesson ${s.lesson} · Cảnh ${s.n}/4 (${esc(s.role)})</span></div>
       <div class="box"><h3>Ảnh phải vẽ</h3>${bilingual(s.img_vi, s.img)}</div>
       <div class="box"><h3>Trong phim</h3>${bilingual(s.before_vi, s.before)}<p class="line">“${esc(s.line)}”</p>${s.line_vi ? `<p class="en">${esc(s.line_vi)}</p>` : ''}${bilingual(s.after_vi, s.after)}</div>
       <div class="box"><h3>Lỗi của ảnh</h3>${chips('anh')}${s.clip ? `<h3>Lỗi của phim</h3>${chips('phim')}` : ''}
@@ -189,6 +196,21 @@ function render() {
     </div>
   </div>`;
   buttons(s);
+  fit();
+}
+
+// Chiều cao hai thanh trên, dưới: phần còn lại dành hết cho ảnh.
+function fit() {
+  const head = $('header').offsetHeight, root = document.documentElement.style;
+  root.setProperty('--head', head + 'px');
+  root.setProperty('--chrome', head + $('.bar').offsetHeight + 16 + 'px');
+}
+
+function zoom(src) {
+  const z = $('#zoom');
+  z.hidden = !src;
+  if (src) { z.firstElementChild.src = src; z.requestFullscreen?.().catch(() => {}); }
+  else if (document.fullscreenElement) document.exitFullscreen();
 }
 
 function buttons(s) {
@@ -235,7 +257,11 @@ async function save() {
   }
 }
 
+$('#zoom').onclick = () => zoom();
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('#zoom').hidden = true; });
+addEventListener('resize', fit);
 $('#main').addEventListener('click', e => {
+  if (e.target.matches('.media img')) return zoom(e.target.getAttribute('src'));
   const b = e.target.closest('[data-chip]');
   if (!b) return;
   const arr = picked[b.dataset.kind], i = arr.indexOf(b.dataset.chip);
@@ -251,6 +277,7 @@ $('#next').onclick = () => move(1);
 $('#filter').onchange = () => { CUR = 0; move(0); };
 $('#book').onchange = () => loadBook().catch(e => say(e.message, true));
 document.addEventListener('keydown', e => {
+  if (!$('#zoom').hidden) { if (e.key === 'Escape') zoom(); return; }
   if (e.target.closest('textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight' && !$('#next').disabled) move(1);
   if (e.key === 'ArrowLeft' && !$('#prev').disabled) move(-1);
