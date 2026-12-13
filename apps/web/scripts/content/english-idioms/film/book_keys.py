@@ -4,7 +4,7 @@ Clip phim (cảnh có lời) đứng cuối; worker.admit chỉ cho vào hàng k
   python3 book_keys.py          # mọi Book đã có books/bNN.json, Book nhỏ trước
   python3 book_keys.py 2 3      # chỉ Book 2, 3
 Có tệp ~/idiom-film/giu-clip-chan-dung thì tạm không quay clip chân dung, chỉ làm ảnh (bỏ tệp rồi khởi động lại dịch vụ là quay tiếp).
-Thứ tự: chân dung mọi Book → rồi từng Book: khung `den` mọi phim → `F` → `T` → `P` (khung dựng tiếp cần khung trước). Clip chờ đến khi ảnh xong hết (thầy 09/12/2026).
+Thứ tự: chân dung mọi Book → rồi từng Book: khung `den` mọi phim → `F` → `T` → `P` (khung dựng tiếp cần khung trước). Clip của một phim chờ đủ bốn khung của phim đó (worker.admit, thầy 13/12/2026).
 """
 import os
 import sys
@@ -29,7 +29,7 @@ def all_keys(only=None, clips=True):
     chosen = [(b, d) for b, d in sorted(books.load().items()) if not only or b in only]
     each = [keys_of(b, d) for b, d in chosen]
     keys = [k for ks in each for k in ks if k.startswith("nv_")] + [k for ks in each for k in ks if not k.startswith("nv_")]
-    if clips: keys += [f"{film}-c{n}" for _, d in chosen for film in sorted(d.get("films", {})) for n in (1, 2, 3, 4)]   # chỉ chạy khi ảnh xong (worker.admit)
+    if clips: keys += [f"{film}-c{n}" for _, d in chosen for film in sorted(d.get("films", {})) for n in (1, 2, 3, 4)]   # chạy khi phim đủ bốn khung (worker.admit)
     return keys if clips else [k for k in keys if not k.startswith("fam-")]
 
 

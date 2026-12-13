@@ -618,24 +618,30 @@ CLIP_AHEAD = int(os.environ.get("CLIP_AHEAD", "8"))                  # số clip
 BOOK_FILMS = None
 
 
+def film_drawn(film):
+    """Bốn khung của một phim đã xong: có tệp, và đạt hoặc đã vẽ đủ DRAWS lần (clip của khung chưa đạt vẫn bị blocked() giữ)."""
+    keys = [f"{film}-{f}" for f in FRAMES]
+    return all(st.get(k, {}).get("file") and (verdicts.get(k, {}).get("ok") or verdicts.get(k, {}).get("fails", 0) >= soat.DRAWS) for k in keys)
+
+
 def admit(everything):
-    """Danh sách việc của vòng này. Clip phim Book 2–35 chỉ vào khi ảnh đã xong hết (thầy 09/12 và 13/12/2026: «Xong phần ảnh thì đến
-    phần phim luôn»), mỗi lúc CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc. Ảnh đã vẽ đủ DRAWS lần mà chưa đạt không giữ phim lại."""
+    """Danh sách việc của vòng này. Clip phim Book 2–35 vào ngay khi phim của nó đủ bốn khung (thầy 13/12/2026: quay song song với vẽ),
+    mỗi lúc CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc."""
     global BOOK_FILMS
     if BOOK_FILMS is None: BOOK_FILMS = {code for d in books.load().values() for code in d.get("films", {})}
     parts = {k: k.rpartition("-") for k in everything}
     clips = [k for k, (film, _, part) in parts.items() if film in BOOK_FILMS and part[:1] == "c"]
     if not clips: return everything
     rest = [k for k in everything if k not in set(clips)]
-    pictures = [k for k in rest if parts[k][0] in BOOK_FILMS]
-    done = all(st.get(k, {}).get("file") and (verdicts.get(k, {}).get("ok") or verdicts.get(k, {}).get("fails", 0) >= soat.DRAWS) for k in pictures)
     started = [k for k in clips if k in st]
-    if not (done and pictures): return rest + started
     room = CLIP_AHEAD - sum(1 for k in started if not st[k].get("file") and not st[k].get("err"))
-    new = []
+    new, drawn = [], {}
     for k in clips:
         if len(new) >= room: break
-        if k not in st and not blocked(k): new.append(k)
+        if k in st: continue
+        film = parts[k][0]
+        if film not in drawn: drawn[film] = film_drawn(film)
+        if drawn[film] and not blocked(k): new.append(k)
     chosen = set(started) | set(new)
     return rest + [k for k in clips if k in chosen]
 
