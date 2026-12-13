@@ -31,6 +31,7 @@ main{padding:.5rem .5rem var(--chrome,7rem)}
 #zoom[hidden]{display:none}
 #zoom img{width:100%;height:100%;object-fit:contain}
 .box{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.6rem .8rem;margin-bottom:.6rem}
+.box.fixed{background:#eef2ff;border-color:#a5b4fc}
 .box h3{margin:0 0 .25rem;font-size:.8rem;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
 .box p{margin:0 0 .35rem}
 .en{color:var(--mute);font-size:.9rem}
@@ -58,6 +59,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:.4rem;padding:.4r
   <select id="book" aria-label="Chọn Book"></select>
   <select id="filter" aria-label="Lọc theo trạng thái">
     <option value="pending">Chờ duyệt</option>
+    <option value="fixed">Đã sửa, xem lại</option>
     <option value="bad">Không đạt</option>
     <option value="ok">Đạt</option>
     <option value="all">Tất cả</option>
@@ -101,6 +103,16 @@ function sceneState(scene, notes) {
   return { state, redone: state === 'pending' && older };
 }
 
+// Phần (ảnh, phim) đã làm lại sau khi bị chê mà bản mới chưa ai chấm: kèm lời chê gần nhất để người duyệt đối chiếu.
+function fixedNotes(scene, notes) {
+  return parts(scene).flatMap(p => {
+    const mine = notes.filter(n => n.item === p.item);
+    if (mine.some(n => base(n.src) === base(p.src))) return [];
+    const last = mine.filter(n => !isOk(n)).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0];
+    return last ? [{ kind: p.kind, note: last }] : [];
+  });
+}
+
 function buildPosts(scene, picked, text, notes) {
   const all = parts(scene), note = String(text || '').trim();
   const label = p => `${scene.code} «${scene.idiom}» · ${p.kind === 'anh' ? 'Ảnh' : 'Phim'} cảnh ${scene.n}`;
@@ -136,7 +148,13 @@ async function getJSON(u) {
 }
 function say(text, err) { const m = $('#msg'); m.textContent = text || ''; m.classList.toggle('err', !!err); }
 const stateOf = s => sceneState(s, NOTES);
-const list = () => { const f = $('#filter').value; return SCENES.filter(s => f === 'all' || stateOf(s).state === f || s === KEEP); };
+const fixedOf = s => fixedNotes(s, NOTES);
+// Trong mục «Chờ duyệt», cảnh đã sửa đứng trước để người chê xem lại ngay.
+const list = () => {
+  const f = $('#filter').value;
+  const rows = SCENES.filter(s => f === 'all' || s === KEEP || (f === 'fixed' ? fixedOf(s).length > 0 : stateOf(s).state === f));
+  return f === 'pending' ? rows.sort((a, b) => (fixedOf(b).length > 0) - (fixedOf(a).length > 0)) : rows;
+};
 let KEEP = null;
 
 function paintBooks() {
@@ -157,7 +175,7 @@ async function loadBook() {
 function counts() {
   const c = { pending: 0, ok: 0, bad: 0 };
   SCENES.forEach(s => c[stateOf(s).state]++);
-  return `Chờ ${c.pending} · Đạt ${c.ok} · Không đạt ${c.bad}`;
+  return `Chờ ${c.pending} · Đã sửa ${SCENES.filter(s => fixedOf(s).length).length} · Đạt ${c.ok} · Không đạt ${c.bad}`;
 }
 
 function bilingual(vi, en) {
@@ -177,6 +195,7 @@ function render() {
   const st = stateOf(s);
   const name = { pending: 'Chờ duyệt', ok: 'Đạt', bad: 'Không đạt' }[st.state];
   const notes = NOTES.filter(n => parts(s).some(p => p.item === n.item) && !isOk(n));
+  const fixed = fixedOf(s);
   const chips = kind => `<div class="chips">${CHIPS[kind].map(c => `<button type="button" data-kind="${kind}" data-chip="${esc(c)}" class="${picked[kind].includes(c) ? 'on' : ''}" aria-pressed="${picked[kind].includes(c)}">${esc(c)}</button>`).join('')}</div>`;
   const draft = $('#note')?.dataset.key === s.code + s.n ? $('#note').value : '';
   $('#main').innerHTML = `
@@ -186,13 +205,14 @@ function render() {
       ${s.clip ? `<video controls playsinline preload="metadata" src="${esc(s.clip)}"></video>` : ''}
     </div>
     <div>
-      <div class="top"><h2>${esc(s.idiom)}</h2><span class="badge b-${st.state}">${name}</span>${st.redone ? '<span class="badge b-redone">Đã làm lại, duyệt lại</span>' : ''}
+      <div class="top"><h2>${esc(s.idiom)}</h2><span class="badge b-${st.state}">${name}</span>${fixed.length ? `<span class="badge b-redone">Đã sửa ${fixed.map(x => x.kind === 'anh' ? 'ảnh' : 'phim').join(' và ')}</span>` : ''}
         <span>${esc(s.meaning_vi || s.meaning)}</span><span>${esc(s.code)} · Lesson ${s.lesson} · Cảnh ${s.n}/4 (${esc(s.role)})</span></div>
+      ${fixed.length ? `<div class="box fixed"><h3>Đã sửa theo góp ý, xem lại bản mới</h3>${fixed.map(x => `<p><b>${x.kind === 'anh' ? 'Ảnh' : 'Phim'}:</b> ${esc(x.note.text.replace(/^\[Không đạt\]\s*/, ''))} <span class="en">· ${esc(x.note.author)}</span></p>`).join('')}</div>` : ''}
       <div class="box"><h3>Ảnh phải vẽ</h3>${bilingual(s.img_vi, s.img)}</div>
       <div class="box"><h3>Trong phim</h3>${bilingual(s.before_vi, s.before)}<p class="line">“${esc(s.line)}”</p>${s.line_vi ? `<p class="en">${esc(s.line_vi)}</p>` : ''}${bilingual(s.after_vi, s.after)}</div>
       <div class="box"><h3>Lỗi của ảnh</h3>${chips('anh')}${s.clip ? `<h3>Lỗi của phim</h3>${chips('phim')}` : ''}
         <textarea id="note" data-key="${esc(s.code + s.n)}" rows="3" maxlength="1800" placeholder="Ghi thêm (có chữ hoặc chọn lỗi nghĩa là không đạt)">${esc(draft)}</textarea></div>
-      ${notes.length ? `<div class="box history"><h3>Góp ý đã có</h3><ul>${notes.map(n => `<li class="${n.done || !parts(s).some(p => base(p.src) === base(n.src)) ? 'old' : ''}">${esc(n.text)} · ${esc(n.author)} · ${new Date(n.createdAt).toLocaleString('vi-VN')}${n.done ? ' · đã xử lý' : ''}${parts(s).some(p => base(p.src) === base(n.src)) ? '' : ' · bản trước'}</li>`).join('')}</ul></div>` : ''}
+      ${notes.length ? `<div class="box history"><h3>Góp ý đã có</h3><ul>${notes.map(n => `<li class="${n.done || !parts(s).some(p => base(p.src) === base(n.src)) ? 'old' : ''}">${esc(n.text)} · ${esc(n.author)} · ${new Date(n.createdAt).toLocaleString('vi-VN')}${parts(s).some(p => base(p.src) === base(n.src)) ? (n.done ? ' · đã xử lý' : '') : ' · đã sửa (bản trước)'}</li>`).join('')}</ul></div>` : ''}
       ${s.check ? `<p class="en">Máy soát: ${esc(s.check)}</p>` : ''}
     </div>
   </div>`;
