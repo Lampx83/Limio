@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>English Idioms — Duyệt nhanh</title>
+<style>
+:root{--ink:#1d2433;--mute:#667085;--line:#d9dee7;--bg:#f3f5f8;--blue:#1d4ed8;--red:#b91c1c;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:.5rem .8rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center}
+header h1{margin:0;font-size:1rem}
+select,button,textarea{font:inherit}
+select{padding:.25rem .4rem;border:1px solid var(--line);border-radius:.35rem;background:#fff;max-width:100%}
+header .count{margin-left:auto;color:var(--mute);font-size:.85rem}
+header a{color:var(--blue);font-size:.85rem}
+main{max-width:76rem;margin:0 auto;padding:.7rem .8rem 7rem}
+.top{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:baseline;margin-bottom:.5rem}
+.top h2{margin:0;font-size:1.2rem}
+.top span{color:var(--mute);font-size:.85rem}
+.badge{border-radius:99px;padding:.05rem .6rem;font-size:.78rem;font-weight:700}
+.b-pending{background:#fef3c7;color:#92400e}.b-ok{background:#dcfce7;color:var(--green)}.b-bad{background:#fee2e2;color:var(--red)}.b-redone{background:#e0e7ff;color:#3730a3}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.8rem;align-items:start}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.media img,.media video{width:100%;display:block;border-radius:.5rem;background:#111;border:1px solid var(--line);margin-bottom:.5rem}
+.box{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.6rem .8rem;margin-bottom:.6rem}
+.box h3{margin:0 0 .25rem;font-size:.8rem;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.box p{margin:0 0 .35rem}
+.en{color:var(--mute);font-size:.9rem}
+.line{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.5rem}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:.3rem .75rem;cursor:pointer}
+.chips button.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+textarea{width:100%;border:1px solid var(--line);border-radius:.4rem;padding:.4rem .5rem}
+.history{font-size:.85rem}.history li{margin-bottom:.25rem}.history .old{color:var(--mute)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:.5rem .8rem;display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}
+.bar button{border:1px solid var(--line);border-radius:.45rem;background:#fff;padding:.55rem 1.1rem;cursor:pointer}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar .ok{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.bar .bad{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+#msg{width:100%;text-align:center;font-size:.85rem;color:var(--mute)}
+#msg.err{color:var(--red);font-weight:600}
+.empty{color:var(--mute);font-style:italic;text-align:center;padding:3rem 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>English Idioms — Duyệt nhanh</h1>
+  <select id="book" aria-label="Chọn Book"></select>
+  <select id="filter" aria-label="Lọc theo trạng thái">
+    <option value="pending">Chờ duyệt</option>
+    <option value="bad">Không đạt</option>
+    <option value="ok">Đạt</option>
+    <option value="all">Tất cả</option>
+  </select>
+  <span class="count" id="count"></span>
+  <a href="index.html">Trang xem đầy đủ</a>
+</header>
+<main id="main"><p class="empty">Đang tải…</p></main>
+<div class="bar">
+  <button type="button" id="prev">‹ Trước</button>
+  <button type="button" id="ok" class="ok">Đạt</button>
+  <button type="button" id="bad" class="bad">Không đạt</button>
+  <button type="button" id="next">Bỏ qua ›</button>
+  <div id="msg" role="status"></div>
+</div>
+<script id="logic">
+// Quy tắc chấm, không đụng tới trang: kiểm bằng duyet.test.mjs.
+// Một cảnh = một ảnh và (nếu đã quay) một phim. Góp ý gắn với đúng BẢN tệp: tên tệp mang mã băm nội dung,
+// nên ảnh vẽ lại tự quay về «chờ duyệt».
+const base = src => String(src || '').split('/').pop();
+const isOk = n => n.text.startsWith('[Đạt]');
+
+function parts(scene) {
+  const out = [];
+  if (scene.image) out.push({ kind: 'anh', item: `${scene.code}:frame-${scene.frame}`, src: scene.image });
+  if (scene.clip) out.push({ kind: 'phim', item: `${scene.code}:clip-${scene.n}`, src: scene.clip });
+  return out;
+}
+
+function sceneState(scene, notes) {
+  let bad = false, allOk = true, older = false;
+  for (const p of parts(scene)) {
+    const mine = notes.filter(n => n.item === p.item);
+    const cur = mine.filter(n => base(n.src) === base(p.src));
+    if (cur.some(n => !n.done && !isOk(n))) bad = true;
+    if (!cur.some(isOk)) allOk = false;
+    if (mine.some(n => base(n.src) !== base(p.src) && !isOk(n))) older = true;
+  }
+  const state = bad ? 'bad' : allOk ? 'ok' : 'pending';
+  return { state, redone: state === 'pending' && older };
+}
+
+function buildPosts(scene, picked, text, notes) {
+  const all = parts(scene), note = String(text || '').trim();
+  const label = p => `${scene.code} «${scene.idiom}» · ${p.kind === 'anh' ? 'Ảnh' : 'Phim'} cảnh ${scene.n}`;
+  const post = (p, body, done) => ({ item: p.item, label: label(p), src: p.src, text: body.slice(0, 2000), done });
+  if (!picked.anh.length && !picked.phim.length && !note) {
+    return all
+      .filter(p => !notes.some(n => n.item === p.item && base(n.src) === base(p.src) && isOk(n)))
+      .map(p => post(p, `[Đạt] ${p.kind === 'anh' ? 'ảnh' : 'phim'}`, true));
+  }
+  let chosen = all.filter(p => picked[p.kind].length);
+  if (!chosen.length) chosen = all.slice(0, 1);
+  return chosen.map((p, i) => {
+    const errs = picked[p.kind].length ? `Lỗi ${p.kind === 'anh' ? 'ảnh' : 'phim'}: ${picked[p.kind].join('; ')}. ` : '';
+    return post(p, `[Không đạt] ${errs}${i === 0 ? note : ''}`.trim(), false);
+  });
+}
+</script>
+<script>
+const API = '/api/admin/content-notes', COURSE = 'english-idioms';
+const CHIPS = {
+  anh: ['Thừa người, thú', 'Thiếu người, thú', 'Sai tay, chân, mặt', 'Chữ méo, biển', 'Sai nhân vật, quần áo', 'Không đúng mô tả', 'Lệch cảnh trước', 'Không hợp trẻ em'],
+  phim: ['Giật, biến hình', 'Sai hành động', 'Sai lời, giọng'],
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let INDEX, SCENES = [], NOTES = [], CUR = 0, BUSY = false, CAN = true;
+let picked = { anh: [], phim: [] };
+
+async function getJSON(u) {
+  const r = await fetch(u, { cache: 'no-cache', credentials: 'same-origin' });
+  if (!r.ok) throw new Error(u + ' ' + r.status);
+  return r.json();
+}
+function say(text, err) { const m = $('#msg'); m.textContent = text || ''; m.classList.toggle('err', !!err); }
+const stateOf = s => sceneState(s, NOTES);
+const list = () => { const f = $('#filter').value; return SCENES.filter(s => f === 'all' || stateOf(s).state === f || s === KEEP); };
+let KEEP = null;
+
+function paintBooks() {
+  const sel = $('#book'), val = sel.value;
+  sel.innerHTML = INDEX.books.map(b => `<option value="${b.book}">Book ${b.book}: ${esc(b.name)} (${b.scenes} cảnh)</option>`).join('');
+  if (val) sel.value = val;
+}
+
+async function loadBook() {
+  const b = INDEX.books.find(x => String(x.book) === $('#book').value);
+  $('#main').innerHTML = '<p class="empty">Đang tải…</p>';
+  SCENES = (await getJSON(b.file)).scenes;
+  CUR = 0; KEEP = null; picked = { anh: [], phim: [] };
+  localStorage.setItem('duyet-book', b.book);
+  render();
+}
+
+function counts() {
+  const c = { pending: 0, ok: 0, bad: 0 };
+  SCENES.forEach(s => c[stateOf(s).state]++);
+  return `Chờ ${c.pending} · Đạt ${c.ok} · Không đạt ${c.bad}`;
+}
+
+function bilingual(vi, en) {
+  return (vi ? `<p>${esc(vi)}</p>` : '') + (en ? `<p class="en">${esc(en)}</p>` : '');
+}
+
+function render() {
+  const rows = list();
+  CUR = Math.max(0, Math.min(CUR, rows.length - 1));
+  const s = rows[CUR];
+  $('#count').textContent = counts() + (rows.length ? ` · đang xem ${CUR + 1}/${rows.length}` : '');
+  if (!s) {
+    $('#main').innerHTML = '<p class="empty">Không còn cảnh nào trong mục này. Chọn Book hoặc mục khác ở trên.</p>';
+    buttons(null);
+    return;
+  }
+  const st = stateOf(s);
+  const name = { pending: 'Chờ duyệt', ok: 'Đạt', bad: 'Không đạt' }[st.state];
+  const notes = NOTES.filter(n => parts(s).some(p => p.item === n.item) && !isOk(n));
+  const chips = kind => `<div class="chips">${CHIPS[kind].map(c => `<button type="button" data-kind="${kind}" data-chip="${esc(c)}" class="${picked[kind].includes(c) ? 'on' : ''}" aria-pressed="${picked[kind].includes(c)}">${esc(c)}</button>`).join('')}</div>`;
+  const draft = $('#note')?.dataset.key === s.code + s.n ? $('#note').value : '';
+  $('#main').innerHTML = `
+  <div class="top"><h2>${esc(s.idiom)}</h2><span>${esc(s.meaning_vi || s.meaning)}</span>
+    <span>${esc(s.code)} · Lesson ${s.lesson} · Cảnh ${s.n}/4 (${esc(s.role)})</span>
+    <span class="badge b-${st.state}">${name}</span>${st.redone ? '<span class="badge b-redone">Đã làm lại, duyệt lại</span>' : ''}</div>
+  <div class="cols">
+    <div class="media">
+      ${s.image ? `<a href="${esc(s.image)}" target="_blank" rel="noopener"><img src="${esc(s.image)}" alt="${esc(s.img_vi || s.img)}"></a>` : '<p class="empty">Chưa có ảnh</p>'}
+      ${s.clip ? `<video controls playsinline preload="metadata" src="${esc(s.clip)}"></video>` : ''}
+    </div>
+    <div>
+      <div class="box"><h3>Ảnh phải vẽ</h3>${bilingual(s.img_vi, s.img)}</div>
+      <div class="box"><h3>Trong phim</h3>${bilingual(s.before_vi, s.before)}<p class="line">“${esc(s.line)}”</p>${s.line_vi ? `<p class="en">${esc(s.line_vi)}</p>` : ''}${bilingual(s.after_vi, s.after)}</div>
+      <div class="box"><h3>Lỗi của ảnh</h3>${chips('anh')}${s.clip ? `<h3>Lỗi của phim</h3>${chips('phim')}` : ''}
+        <textarea id="note" data-key="${esc(s.code + s.n)}" rows="3" maxlength="1800" placeholder="Ghi thêm (có chữ hoặc chọn lỗi nghĩa là không đạt)">${esc(draft)}</textarea></div>
+      ${notes.length ? `<div class="box history"><h3>Góp ý đã có</h3><ul>${notes.map(n => `<li class="${n.done || !parts(s).some(p => base(p.src) === base(n.src)) ? 'old' : ''}">${esc(n.text)} · ${esc(n.author)} · ${new Date(n.createdAt).toLocaleString('vi-VN')}${n.done ? ' · đã xử lý' : ''}${parts(s).some(p => base(p.src) === base(n.src)) ? '' : ' · bản trước'}</li>`).join('')}</ul></div>` : ''}
+      ${s.check ? `<p class="en">Máy soát: ${esc(s.check)}</p>` : ''}
+    </div>
+  </div>`;
+  buttons(s);
+}
+
+function buttons(s) {
+  const has = picked.anh.length || picked.phim.length || $('#note')?.value.trim();
+  $('#ok').disabled = !s || BUSY || !CAN || !!has;
+  $('#bad').disabled = !s || BUSY || !CAN || !has;
+  $('#prev').disabled = !s || CUR === 0;
+  $('#next').disabled = !s;
+}
+
+async function send(method, body) {
+  const r = await fetch(API, { method, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course: COURSE, ...body }) });
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).note;
+}
+
+function move(step) {
+  KEEP = null; CUR += step; picked = { anh: [], phim: [] }; say('');
+  render(); scrollTo(0, 0);
+}
+
+async function save() {
+  const rows = list(), s = rows[CUR];
+  if (!s || BUSY || !CAN) return;
+  const posts = buildPosts(s, picked, $('#note')?.value, NOTES);
+  const rejected = posts.some(p => !p.done);
+  BUSY = true; buttons(s); say('Đang lưu…');
+  try {
+    for (const { done, ...body } of posts) {
+      let note = await send('POST', body);
+      NOTES.unshift(note);
+      if (done) Object.assign(note, await send('PATCH', { id: note.id, done: true }));
+    }
+    const wasAll = $('#filter').value === 'all';
+    KEEP = null; picked = { anh: [], phim: [] };
+    if (wasAll) CUR++;
+    else if (stateOf(s).state === $('#filter').value) CUR++;
+    BUSY = false;
+    render(); scrollTo(0, 0);
+    say(rejected ? `Đã lưu: cảnh ${s.n} của «${s.idiom}» không đạt.` : `Đã lưu: cảnh ${s.n} của «${s.idiom}» đạt.`);
+  } catch (e) {
+    BUSY = false; KEEP = s; buttons(s);
+    say(`Chưa lưu được (${e.message}). Lỗi đã chọn và chữ đã gõ vẫn còn, hãy bấm lại.`, true);
+  }
+}
+
+$('#main').addEventListener('click', e => {
+  const b = e.target.closest('[data-chip]');
+  if (!b) return;
+  const arr = picked[b.dataset.kind], i = arr.indexOf(b.dataset.chip);
+  if (i < 0) arr.push(b.dataset.chip); else arr.splice(i, 1);
+  b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', i < 0);
+  buttons(list()[CUR]);
+});
+$('#main').addEventListener('input', () => buttons(list()[CUR]));
+$('#ok').onclick = save;
+$('#bad').onclick = save;
+$('#prev').onclick = () => move(-1);
+$('#next').onclick = () => move(1);
+$('#filter').onchange = () => { CUR = 0; move(0); };
+$('#book').onchange = () => loadBook().catch(e => say(e.message, true));
+document.addEventListener('keydown', e => {
+  if (e.target.closest('textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight' && !$('#next').disabled) move(1);
+  if (e.key === 'ArrowLeft' && !$('#prev').disabled) move(-1);
+  if (e.key === 'Enter' && !$('#ok').disabled && !e.target.closest('button,a,video')) save();
+});
+
+(async () => {
+  try {
+    INDEX = await getJSON('duyet/index.json');
+    paintBooks();
+    const want = localStorage.getItem('duyet-book');
+    if (INDEX.books.some(b => String(b.book) === want)) $('#book').value = want;
+    try {
+      NOTES = (await getJSON(`${API}?course=${COURSE}`)).notes;
+    } catch (e) {
+      CAN = false;
+      say(e.message.endsWith('403') ? 'Chỉ tài khoản quản trị chấm được. Thầy đăng nhập bằng tài khoản quản trị.' : 'Chưa tải được góp ý, hãy tải lại trang.', true);
+    }
+    await loadBook();
+  } catch (e) {
+    $('#main').innerHTML = `<p class="empty">Chưa tải được dữ liệu (${esc(e.message)}).</p>`;
+  }
+})();
+</script>
+</body>
+</html>
