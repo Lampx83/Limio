@@ -73,6 +73,28 @@ def add_films(lesson_films):
                                       shots=shots_of(f))
 
 
+# Con vật hay thú bông mà đề nhắc tới ngoài dàn nhân vật: máy soát đếm cả chúng (13/12/2026)
+OTHER_ANIMALS = set(("duck ducks duckling ducklings swan swans gull gulls pigeon pigeons bird birds fish goldfish squirrel squirrels rabbit rabbits butterfly butterflies "
+                     "bee bees frog frogs turtle turtles retriever lamb lambs chick chicks chicken chickens hen hens rooster cow cows sheep goat goats pig pigs "
+                     "deer fox owl mouse mice snail snails crab crabs seagull seagulls bear bears lion elephant monkey giraffe zebra").split())
+PET_WORDS = {"dog": "dog dogs puppy puppies mongrel retriever", "cat": "cat cats kitten kittens", "parrot": "parrot parrots bird birds", "pony": "pony ponies horse horses"}
+STUFFED = re.compile(r"\b(?:teddy|plush|stuffed|soft toy(?! (?:car|truck|ball|box|block)))", re.I)
+
+
+def extra_animals(film, i, who):
+    """Đề của cảnh i (và khung nguồn nó sửa từ đó) có con vật hay thú bông ngoài dàn không."""
+    shots = film["shots"]
+    texts = [shots[i].get("img") or ""]
+    ref = shots[i].get("ref")
+    order = ("den", "F", "T", "P")                                 # thứ tự khung trong một phim (book_gen.FRAMES)
+    if ref in order: texts.append(shots[order.index(ref)].get("img") or "")
+    text = " ".join(t.rpartition("; exactly ")[0] or t for t in texts)
+    own = {w for who_ in who for w in PET_WORDS.get(PETS.get(base(who_)), "").split()}
+    words = set(re.findall(r"[a-z]+", text.lower()))
+    every = OTHER_ANIMALS | {w for group in PET_WORDS.values() for w in group.split()}
+    return bool((words & every) - own or STUFFED.search(text))
+
+
 def head(film, i):
     """(người, con vật) máy soát đòi ở cảnh i."""
     people, animals = film["heads"][i]
@@ -80,7 +102,8 @@ def head(film, i):
     who = (shots[i]["who"] or shots[0]["who"]) if i < len(shots) else []
     pets = sum(1 for w in who if base(w) in PETS)
     # thú không thuộc dàn là vật nền (vịt ở hồ, «duck call»): máy đếm cả đàn, nên không đòi đúng số
-    return (people, (pets, 99) if shots and animals > pets else animals)
+    extra = i < len(shots) and extra_animals(film, i, who)
+    return (people, (pets, 99) if shots and (animals > pets or extra) else animals)
 
 
 def heads():

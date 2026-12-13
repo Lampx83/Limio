@@ -301,7 +301,7 @@
       "alfie_b3"
      ],
      "ref": null,
-     "img": "in a bright farmhouse dining room with large windows, the policewoman in a red utility jacket holds a closed surprise box with a big bow and smiles while the chubby boy in a purple hoodie sits on the rug hugging a soft toy; exactly two people",
+     "img": "in a sunny playroom with a soft rug and large windows, the policewoman in a red utility jacket holds a closed surprise box with a big bow and smiles while the chubby boy in a purple hoodie sits on the rug hugging a soft toy; exactly two people",
      "before": "the policewoman in a red utility jacket shakes the closed box gently and the chubby boy in a purple hoodie watches with wide eyes.",
      "voice": "a firm friendly American policewoman",
      "en": "I will take a chance on this box.",
@@ -313,11 +313,11 @@
       "alfie_b3"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the chubby boy in a purple hoodie rolls a soft red ball across the flat grass toward a little toy goal while the policewoman in a red utility jacket kneels beside him and smiles; exactly two people",
-     "before": "the chubby boy in a purple hoodie looks at the little goal, then at the policewoman in a red utility jacket.",
+     "img": "at the town park by the duck pond, the chubby boy in a purple hoodie sits on the grass and holds a soft ball while the policewoman in a red utility jacket stands nearby; exactly two people",
+     "before": "the chubby boy in a purple hoodie looks at the ball with both hands.",
      "voice": "a firm friendly American policewoman",
      "en": "I will take a chance and try.",
-     "after": "the ball rolls into the goal and the chubby boy in a purple hoodie laughs."
+     "after": "the policewoman in a red utility jacket smiles and the chubby boy in a purple hoodie nods happily."
     },
     {
      "who": [],
@@ -440,6 +440,46 @@
      "voice": "a firm friendly American policewoman",
      "en": "Try the risk to get the ball.",
      "after": "the chubby boy in a purple hoodie grabs the ball and laughs."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "con vật: thấy 8, kịch bản 0"
+     ],
+     "who": [
+      "grace_b3",
+      "alfie_b3"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the chubby boy in a purple hoodie rolls a soft red ball across the flat grass toward a little toy goal while the policewoman in a red utility jacket kneels beside him and smiles; exactly two people",
+     "before": "the chubby boy in a purple hoodie looks at the little goal, then at the policewoman in a red utility jacket.",
+     "voice": "a firm friendly American policewoman",
+     "en": "I will take a chance and try.",
+     "after": "the ball rolls into the goal and the chubby boy in a purple hoodie laughs."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "con vật: thấy 6, kịch bản 0"
+     ],
+     "who": [
+      "grace_b3",
+      "alfie_b3"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the chubby boy in a purple hoodie sits on the grass holding a red ball while the policewoman in a red utility jacket kneels nearby smiling; exactly two people",
+     "before": "the chubby boy in a purple hoodie looks at the ball with a worried face",
+     "voice": "a firm friendly American policewoman",
+     "en": "I will take a chance and try.",
+     "after": "the chubby boy in a purple hoodie smiles and hugs the ball as the policewoman in a red utility jacket claps softly"
     }
    ]
   },
@@ -1732,7 +1772,7 @@
       "alfie_b3"
      ],
      "ref": null,
-     "img": "in a bright farmhouse dining room with large windows, In a kitchen, the elegant woman in a royal blue dress stands on a large drawn square on the floor while the chubby boy in a purple hoodie sits safely on a soft toy nearby, pointing at the square; exactly two people",
+     "img": "in a bright modern dining room with large windows, the elegant woman in a royal blue dress stands on a large drawn square on the floor while the chubby boy in a purple hoodie sits safely on a soft toy nearby, pointing at the square; exactly two people",
      "before": "the elegant woman in a royal blue dress draws a simple square grid on the kitchen floor.",
      "voice": "a calm kind American woman doctor",
      "en": "We must go back to square one.",
