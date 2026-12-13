@@ -83,7 +83,7 @@ class OneCastTest(unittest.TestCase):
     def test_the_speaker_of_each_line_is_in_the_cast(self):
         from series_cast import BY_KEY
         import voices as V
-        voices = {c["voice"]: c["id"] for c in BY_KEY.values()}
+        voices = {c["voice"]: c["id"] for c in BY_KEY.values() if "_b" not in c["id"]}       # bản trang phục của một Book dùng chung giọng
         voices.update({v: k for k, v in __import__("onecast").VOICES.items()})
         for code in BOOK:
             for film in films(code):
