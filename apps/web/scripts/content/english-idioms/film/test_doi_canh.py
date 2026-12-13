@@ -98,6 +98,13 @@ class Cap(unittest.TestCase):
         self.assertEqual((entry["fails"], entry.get("review")), (soat.DRAWS, True))
         self.assertEqual(seeds["bai609a-den"], soat.SEED + soat.STEP * (soat.DRAWS - 1))
 
+    def test_a_failing_still_frame_never_redraws_the_passed_frame_it_was_edited_from(self):
+        state, seeds = {"bai002a-F": {"ok": True, "md5": "m"}, "bai002a-T": {"tries": soat.TRIES}}, {}
+        soat.record(state, seeds, "bai002a-T", "m", ["người: thấy 3, kịch bản 2"], {"bai002a-F", "bai002a-T"})
+        self.assertNotIn("bai002a-F", seeds)
+        self.assertTrue(state["bai002a-F"]["ok"])
+        self.assertTrue(state["bai002a-T"]["review"])
+
     def test_a_pass_resets_the_count(self):
         state, seeds = {}, {}
         self.fail(state, seeds)

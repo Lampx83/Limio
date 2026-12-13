@@ -182,7 +182,7 @@ def record(state, seeds, key, md5, problems, have):
     if split(key)[1][:1] != "c" and entry["fails"] >= DRAWS:
         entry.update(review=True, review_at=time.time()); return
     if tries >= TRIES:
-        if entry.get("tier", 0) or not source or not checkable(source):
+        if entry.get("tier", 0) or not source or not checkable(source) or split(key)[1][:1] != "c":   # khung tĩnh không kéo khung nguồn đã đạt ra vẽ lại (13/12)
             entry.update(review=True, review_at=time.time())          # nghỉ một lúc, retry_reviews sẽ cho làm lại
             return
         entry.update(tier=1, tries=0)                       # vòng leo thang: vẽ lại khung nguồn, clip/khung này có thêm TRIES lượt
