@@ -80,6 +80,24 @@ class Cast(unittest.TestCase):
         self.assertGreaterEqual(len({v.cast_of(f"{n:04x}") for n in range(40)}), 5)
 
 
+class Printed(unittest.TestCase):
+    """Giấy, bản đồ, lịch, máy tính, điện thoại… vẽ ra là có chữ: lời dặn không đủ, 19/34 tranh bị loại vì chữ (13/12)."""
+    ITEM = {"name": "in the red", "meaning": "owing money"}
+
+    def test_a_scene_with_something_printed_is_asked_again_and_told_which_thing(self):
+        asked, answers = [], ["{A} frowns at a calculator and a letter.", "{A} turns both empty pockets inside out."]
+        got = v.write_scene(self.ITEM, "k", ask=lambda prompt: asked.append(prompt) or answers.pop(0))
+        self.assertIn("pockets", got)
+        self.assertIn("calculator, letter", asked[1])
+        self.assertNotIn("calculator, letter", asked[0])
+
+    def test_words_that_only_look_alike_are_left_alone(self):
+        for scene in ("{A} watches {B} from the side.", "{A} carries a cardboard box.", "{A} listens closely."):
+            asked = []
+            v.write_scene(self.ITEM, "k", ask=lambda prompt: asked.append(1) or scene)
+            self.assertEqual(len(asked), 1, scene)
+
+
 class Plans(unittest.TestCase):
     def test_only_checked_pictures_and_finished_audio_are_attached(self):
         wanted = [{"lessonId": "L", "n": 1, "name": "a", "picture": True, "audio": False},

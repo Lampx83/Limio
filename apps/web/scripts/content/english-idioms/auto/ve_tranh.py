@@ -138,6 +138,12 @@ UNNAMED = re.compile(r"\b(man|men|woman|women|boy|girl|child|children|friends?|c
                      r"customer|shopkeeper|teacher|student|waiter|boss)\b", re.I)
 
 
+# Đồ vật vẽ ra là có chữ hay số
+PRINTED = re.compile(r"\b(papers?|letters?|receipts?|maps?|calendars?|calculators?|(?:smart|tele|cell)?phones?|laptops?|screens?|signs?|tickets?|"
+                     r"notes?|notebooks?|books?|newspapers?|magazines?|menus?|posters?|labels?|blueprints?|documents?|certificates?|cards?|"
+                     r"clocks?|bills?|banknotes?|cash|whiteboards?|chalkboards?|blackboards?)\b", re.I)
+
+
 def fill(scene, cast):
     """{A} thành lời tả đầy đủ ở lần đầu, lần sau gọi ngắn (tả lại nguyên câu thì máy vẽ thêm một người nữa)."""
     seen = set()
@@ -158,11 +164,15 @@ def write_scene(item, key, why=(), ask=None):
     cast = cast_of(key)
     prompt = SCENE.format(name=item["name"], meaning=item["meaning"], again=again,
                           people="; ".join(f"{{{n}}} = {full}" for n, (full, _) in zip("ABC", cast)))
-    for _ in range(TRIES):          # quá ba lần vẫn lẫn người không tên thì cứ vẽ, máy soát tranh chặn sau
-        lines = (ask or llm)(prompt).strip().strip('"').splitlines()
+    retry = ""
+    for _ in range(TRIES):          # quá ba lần vẫn chưa đúng thì cứ vẽ, máy soát tranh chặn sau
+        lines = (ask or llm)(prompt + retry).strip().strip('"').splitlines()
         scene = positive(lines[0].strip().strip('"')) if lines else ""
-        if "{A}" in scene and not UNNAMED.search(scene):
+        printed = sorted({w.lower() for w in PRINTED.findall(scene)})
+        if "{A}" in scene and not UNNAMED.search(scene) and not printed:
             break
+        if printed:
+            retry = f"\nThese things come out covered in writing: {', '.join(printed)}. Show the meaning with plain objects instead."
     if not scene:
         raise OSError("Qwen trả lời rỗng")
     return REAL + fill(scene, cast)
