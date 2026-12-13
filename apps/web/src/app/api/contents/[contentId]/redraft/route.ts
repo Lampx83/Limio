@@ -12,7 +12,8 @@ export const runtime = "nodejs";
  * này (không gọi AI, không tốn token). Khi Áp dụng, khối được THAY và bản hiện tại
  * vào lịch sử (before_regenerate). Trả { draftId, courseId, lessonId } để mở màn Dàn ý.
  */
-export async function POST(_req: Request, { params }: { params: { contentId: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ contentId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const item = await prisma.contentItem.findUnique({

@@ -19,13 +19,14 @@ export const dynamic = "force-dynamic";
  * Same data shape as /learn/.../page.tsx so ExamPlayer reuses 100% — the only
  * difference is `resultUrl` points back to /exam (Q6: re-enter code each time).
  */
-export default async function ExamTakePage({
-  params,
-  searchParams,
-}: {
-  params: { attemptId: string };
-  searchParams: { st?: string };
-}) {
+export default async function ExamTakePage(
+  props: {
+    params: Promise<{ attemptId: string }>;
+    searchParams: Promise<{ st?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const subject = await requireExamSubject(params.attemptId, {
     candidateOnly: true,
   });
@@ -79,9 +80,9 @@ export default async function ExamTakePage({
 
   // A7.8 — Strict proctoring: block non-SEB resume of an in-progress attempt.
   if (requiresSeb(examDetail.proctoringLevel)) {
-    const { isSeb } = detectSeb(headers());
+    const { isSeb } = detectSeb(await headers());
     if (!isSeb) {
-      const h = headers();
+      const h = await headers();
       const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
       const proto = h.get("x-forwarded-proto") ?? "http";
       return (

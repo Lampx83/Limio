@@ -17,7 +17,8 @@ async function authorizeOwner(boardId: string, userId: string) {
 }
 
 // GET — host view: whiteboard + snapshot elements hiện tại
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });
@@ -48,7 +49,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 }
 
 // PATCH — close/reopen whiteboard
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });
@@ -88,7 +90,8 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
 }
 
 // DELETE — xoá whiteboard
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

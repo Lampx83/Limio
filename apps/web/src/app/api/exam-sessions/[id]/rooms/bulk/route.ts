@@ -7,10 +7,8 @@ export const runtime = "nodejs";
 
 // POST /api/exam-sessions/[id]/rooms/bulk
 // Body: { count: number; namePrefix?: string }
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

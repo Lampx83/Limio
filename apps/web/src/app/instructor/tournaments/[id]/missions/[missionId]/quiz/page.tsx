@@ -8,11 +8,12 @@ import QuestionRow from "@/app/instructor/courses/[id]/QuestionRow";
 
 export const dynamic = "force-dynamic";
 
-export default async function TournamentMissionQuizEditorPage({
-  params,
-}: {
-  params: { id: string; missionId: string };
-}) {
+export default async function TournamentMissionQuizEditorPage(
+  props: {
+    params: Promise<{ id: string; missionId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/login");

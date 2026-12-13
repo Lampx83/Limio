@@ -40,13 +40,14 @@ const STATUS_TONE: Record<SessionStatus, string> = {
   archived: "bg-amber-100 text-amber-800",
 };
 
-export default async function ExamSessionDetailPage({
-  params,
-  searchParams,
-}: {
-  params: { sessionId: string };
-  searchParams: { tab?: string };
-}) {
+export default async function ExamSessionDetailPage(
+  props: {
+    params: Promise<{ sessionId: string }>;
+    searchParams: Promise<{ tab?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id)
     redirect(
@@ -244,7 +245,7 @@ export default async function ExamSessionDetailPage({
           accessMode={detail.examAccessMode}
           openCode={detail.examOpenCode}
           assignedCodeSource={detail.examAssignedCodeSource}
-          baseUrl={(() => {
+          baseUrl={await (async () => {
             // Prefer NEXTAUTH_URL (deploy-time config — always the canonical
             // public origin with the right scheme). Fall back to derived from
             // request headers, defaulting proto to "https" because production
@@ -253,7 +254,7 @@ export default async function ExamSessionDetailPage({
             // proxy didn't forward x-forwarded-proto.
             const envUrl = process.env.NEXTAUTH_URL;
             if (envUrl) return envUrl.replace(/\/$/, "");
-            const h = headers();
+            const h = await headers();
             const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
             const proto = h.get("x-forwarded-proto") ?? "https";
             return host ? `${proto}://${host}` : "";

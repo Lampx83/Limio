@@ -25,7 +25,7 @@ const HEADERS = { "cache-control": "private, no-store" };
 const MAX_BYTES = 6 * 1024 * 1024;
 const STATUS: Record<string, number> = { validation_failed: 400, not_enrolled: 403, card_not_in_deck: 404, control_group: 403, analysis_empty: 502 };
 
-type Params = { params: { book: string; lesson: string } };
+type Params = { params: Promise<{ book: string; lesson: string }> };
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status, headers: HEADERS });
 const json = (v: unknown) => {
   if (typeof v !== "string") return undefined;
@@ -36,7 +36,8 @@ const json = (v: unknown) => {
   }
 };
 
-export async function POST(req: Request, { params }: Params) {
+export async function POST(req: Request, props: Params) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return fail("unauthorized", 401);
   const def = findTalkRoom(params.book, params.lesson);

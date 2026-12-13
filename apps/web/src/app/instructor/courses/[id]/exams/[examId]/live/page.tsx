@@ -30,13 +30,14 @@ const LIVE_CARD_LIMIT = 150;
  * 24h. Có sessionId thì bỏ cửa sổ 24h — ca đã bó tập bài làm rồi, và giáo
  * viên cần xem lại ca đã đóng từ tuần trước chứ không chỉ ca đang chạy.
  */
-export default async function ExamLiveDashboardPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; examId: string };
-  searchParams?: { sessionId?: string; roomId?: string };
-}) {
+export default async function ExamLiveDashboardPage(
+  props: {
+    params: Promise<{ id: string; examId: string }>;
+    searchParams?: Promise<{ sessionId?: string; roomId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const sessionId = searchParams?.sessionId ?? null;
   const roomId = searchParams?.roomId ?? null;
   const session = await auth();

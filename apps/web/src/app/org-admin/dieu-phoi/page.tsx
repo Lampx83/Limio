@@ -12,7 +12,10 @@ export const dynamic = "force-dynamic";
  * Bảng điều phối lịch của một trường (CENTER M): vạch "bây giờ", khối ngang là buổi học hoặc vòng đời lớp.
  * Quản trị nhiều trường, hoặc Platform Admin, chọn trường bằng `?truong=` (Platform Admin thấy mọi trường đã bật tính năng trung tâm).
  */
-export default async function OrgBoardPage({ searchParams }: { searchParams: { che_do?: string; ngay?: string; truong?: string; chu_y?: string } }) {
+export default async function OrgBoardPage(
+  props: { searchParams: Promise<{ che_do?: string; ngay?: string; truong?: string; chu_y?: string }> }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/dieu-phoi");
   const userId = session.user.id;

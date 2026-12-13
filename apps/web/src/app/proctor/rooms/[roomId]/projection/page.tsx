@@ -10,11 +10,12 @@ import { auth } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export default async function RoomProjectionPage({
-  params,
-}: {
-  params: { roomId: string };
-}) {
+export default async function RoomProjectionPage(
+  props: {
+    params: Promise<{ roomId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id)
     redirect(`/signin?callbackUrl=/proctor/rooms/${params.roomId}/projection`);
@@ -35,7 +36,7 @@ export default async function RoomProjectionPage({
   // x-forwarded-proto. Default proto in the header fallback is "https" —
   // production always terminates TLS at the proxy.
   const envUrl = process.env.NEXTAUTH_URL?.replace(/\/$/, "");
-  const h = headers();
+  const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? "https";
   const baseUrl = envUrl ? `${envUrl}/exam/` : `${proto}://${host}/exam/`;

@@ -14,7 +14,8 @@ export const metadata: Metadata = { title: "Soạn bài luyện", ...NOINDEX };
  * Editor riêng của khối "Bài luyện" (docs/tieu-chi/limio-language-bai-luyen-editor.md): giảng viên đưa đoạn văn, âm thanh, ảnh
  * và câu hỏi lên đây, KHÔNG qua mục Đề thi. Quyền: ai sửa được khoá chứa bài.
  */
-export default async function PracticeEditorPage({ params }: { params: { id: string; contentId: string } }) {
+export default async function PracticeEditorPage(props: { params: Promise<{ id: string; contentId: string }> }) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/bai-luyen/${params.contentId}`);

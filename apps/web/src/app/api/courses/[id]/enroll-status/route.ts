@@ -10,10 +10,8 @@ export const runtime = "nodejs";
  * `/learn/[slug]?paid=1` — webhook processing can lag a few seconds behind
  * the browser redirect, so the learn page can't assume enrollment exists yet.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

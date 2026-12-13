@@ -6,11 +6,12 @@ export const metadata = {
   title: "Kịch bản được chia sẻ | Limio",
 };
 
-export default async function SharedActivityPlanPage({
-  params,
-}: {
-  params: { shareCode: string };
-}) {
+export default async function SharedActivityPlanPage(
+  props: {
+    params: Promise<{ shareCode: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin");

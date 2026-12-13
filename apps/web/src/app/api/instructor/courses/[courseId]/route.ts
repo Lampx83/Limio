@@ -5,10 +5,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 
-export async function PATCH(
-  req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

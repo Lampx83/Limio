@@ -14,7 +14,8 @@ const HEADERS = { "cache-control": "private, no-store" };
  * Thống kê của mình; của người khác thì phải là giảng viên/trợ giảng của khoá
  * (cùng quy tắc với hồ sơ 4 kỹ năng). Chỉ gồm số đếm.
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const viewerId = await requireUserId();
   if (!viewerId) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
 

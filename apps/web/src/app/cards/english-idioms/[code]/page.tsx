@@ -8,7 +8,7 @@ import { cardRef, cardsOfBook, parseIdiomSection, type CardRef, type IdiomCard }
 export const dynamic = "force-dynamic";
 
 type Card = CardRef & IdiomCard;
-type Props = { params: { code: string } };
+type Props = { params: Promise<{ code: string }> };
 
 const loadBook = cache(async (book: number): Promise<Card[]> => {
   const refs = cardsOfBook(book);
@@ -32,7 +32,8 @@ async function findCard(code: string) {
   return at < 0 ? null : { card: book[at]!, previous: book[at - 1], next: book[at + 1], book };
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const found = await findCard(params.code);
   if (!found) return { title: "Card not found" };
   const { card } = found;
@@ -50,7 +51,8 @@ const pathOf = (code: string) => `/cards/english-idioms/${code}`;
  * Trang mở khi quét mã QR trên thẻ flashcard: công khai, không cần đăng nhập, ưu tiên điện thoại. Chỉ hiện đúng phần của thẻ
  * (phim, tiếng đọc, nghĩa, ví dụ) và danh sách các thẻ cùng Book; cả bài học vẫn cần đăng nhập.
  */
-export default async function CardPage({ params }: Props) {
+export default async function CardPage(props: Props) {
+  const params = await props.params;
   const found = await findCard(params.code);
   if (!found) notFound();
   const { card, previous, next, book } = found;

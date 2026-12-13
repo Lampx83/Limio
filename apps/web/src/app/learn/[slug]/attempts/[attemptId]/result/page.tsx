@@ -32,11 +32,12 @@ interface FeedbackByQuestion {
   remediationLessonIds: string[];
 }
 
-export default async function ResultPage({
-  params,
-}: {
-  params: { slug: string; attemptId: string };
-}) {
+export default async function ResultPage(
+  props: {
+    params: Promise<{ slug: string; attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const t = await getT();
   const lang = await getUiLang();
   const session = await auth();

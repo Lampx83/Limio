@@ -22,11 +22,12 @@ const STATUS_TONE: Record<string, string> = {
   archived: "bg-amber-100 text-amber-800",
 };
 
-export default async function InstructorExamsPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function InstructorExamsPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/exams`);

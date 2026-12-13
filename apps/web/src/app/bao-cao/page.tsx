@@ -10,11 +10,12 @@ import PublisherReportView from "@/components/report/PublisherReportView";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Báo cáo nhà xuất bản" };
 
-export default async function PublisherReportPage({
-  searchParams,
-}: {
-  searchParams: { course?: string; range?: string };
-}) {
+export default async function PublisherReportPage(
+  props: {
+    searchParams: Promise<{ course?: string; range?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/bao-cao");
   return (

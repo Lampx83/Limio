@@ -34,7 +34,8 @@ function errorResponse(e: unknown) {
 
 // POST /api/instructor/courses/[courseId]/cover — tải ảnh bìa / banner lên (multipart, trường "file"). Quyền = quyền sửa khoá
 // (kiểm trong updateCourse). Thay ảnh thì tệp cũ được dọn.
-export async function POST(req: Request, { params }: { params: { courseId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
@@ -76,7 +77,8 @@ export async function POST(req: Request, { params }: { params: { courseId: strin
 }
 
 // DELETE — gỡ ảnh bìa: coverUrl về null và dọn tệp.
-export async function DELETE(_req: Request, { params }: { params: { courseId: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

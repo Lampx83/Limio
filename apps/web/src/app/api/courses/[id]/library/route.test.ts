@@ -19,7 +19,7 @@ const put = (body: unknown) =>
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     }),
-    { params: { id: "c1" } },
+    { params: Promise.resolve({ id: "c1" }) },
   );
 
 beforeEach(() => {

@@ -6,7 +6,8 @@ import { revalidateCenterAccess } from "@/lib/centerAccess";
 export const runtime = "nodejs";
 
 /** PATCH /api/orgs/[id]/kind — body: { kind: "school" | "center" | "publisher" }. Chỉ Platform Admin (đổi loại là đổi phạm vi dữ liệu học viên admin được thấy). */
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

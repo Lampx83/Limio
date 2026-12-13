@@ -168,7 +168,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       // không bao giờ throw). `loginOrLinkSso` không báo user mới hay cũ nên chỉ
       // lưu khi tài khoản vừa tạo trong vài phút; user cũ đăng nhập lại bị bỏ qua.
       try {
-        await recordAcquisitionTouch(result.id, cookies().get(ATTRIBUTION_COOKIE)?.value, {
+        await recordAcquisitionTouch(result.id, (await cookies()).get(ATTRIBUTION_COOKIE)?.value, {
           onlyIfFreshUser: true,
         });
       } catch {
@@ -211,7 +211,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       // and for any "real actor" lookups by app code that respect it.
       const adminId = token.userId as string | undefined;
       if (adminId) {
-        const raw = cookies().get(IMPERSONATION_COOKIE)?.value;
+        const raw = (await cookies()).get(IMPERSONATION_COOKIE)?.value;
         const decoded = decodeImpersonationCookie(raw);
         if (decoded && decoded.adminId === adminId) {
           const target = await prisma.user.findUnique({
@@ -254,7 +254,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async signIn({ user, account }) {
       if (!user.id) return;
       try {
-        const ua = headers().get("user-agent");
+        const ua = (await headers()).get("user-agent");
         const { device, browser } = categorizeUserAgent(ua);
         await emitEvent(user.id, LearningEventType.SessionStarted, {
           device,

@@ -13,11 +13,12 @@ export const dynamic = "force-dynamic";
  * GV xem kết quả 1 quiz cụ thể: stats tổng + bảng SV + drawer detail.
  * Vào từ `/instructor/courses/[id]` → QuizSection → nút "Kết quả".
  */
-export default async function QuizResultsPage({
-  params,
-}: {
-  params: { id: string; quizId: string };
-}) {
+export default async function QuizResultsPage(
+  props: {
+    params: Promise<{ id: string; quizId: string }>;
+  }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) redirect("/login");
 

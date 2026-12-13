@@ -12,7 +12,8 @@ export const metadata = { title: "Đơn hàng và hoàn tiền" };
  * Đơn hàng và hoàn tiền của nhà xuất bản. Đơn hiện ẩn danh (mã đơn, số tiền, cổng thanh toán): quản trị nhà xuất bản không thấy tên hay email người mua.
  * Hoàn tiền thật làm ở cổng thanh toán; ở đây xác nhận để đơn đổi trạng thái và quyền học của người mua đóng lại.
  */
-export default async function PublisherOrdersPage({ searchParams }: { searchParams: { truong?: string; khoa?: string } }) {
+export default async function PublisherOrdersPage(props: { searchParams: Promise<{ truong?: string; khoa?: string }> }) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/don-hang");
   const area = await loadPublisherArea(session.user.id, searchParams);

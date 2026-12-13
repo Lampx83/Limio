@@ -17,10 +17,8 @@ const MIME: Record<string, string> = {
  * Public read của ảnh bìa khoá — hiện ở banner trang khoá, danh mục và thư viện (cả khách chưa đăng nhập), nên không gate
  * auth (giống /api/org-logos). Tên tệp mang hậu tố ngẫu nhiên nên vẫn là capability URL.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { file: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   const file = params.file;
   if (!isSafeFilename(file)) {
     return new NextResponse("forbidden", { status: 403 });

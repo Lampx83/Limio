@@ -236,11 +236,12 @@ async function resolveCode(code: string): Promise<Resolved | null> {
   return null; // wrong length entirely
 }
 
-export default async function ExamClaimPage({
-  params,
-}: {
-  params: { code: string };
-}) {
+export default async function ExamClaimPage(
+  props: {
+    params: Promise<{ code: string }>;
+  }
+) {
+  const params = await props.params;
   const code = params.code.trim().toUpperCase();
   const r = await resolveCode(code);
   if (!r) return <NotFoundCode code={code} />;
@@ -321,7 +322,7 @@ export default async function ExamClaimPage({
 
   // Giới hạn mạng của trường (nếu có): chặn ngay từ trang vào ca, trước phòng chờ.
   if (target) {
-    const net = await checkExamNetwork(target.examId, headers());
+    const net = await checkExamNetwork(target.examId, await headers());
     if (!net.allowed)
       return (
         <NetworkBlocked
@@ -356,9 +357,9 @@ export default async function ExamClaimPage({
   // r.state === "ok"
   // A7.8 — Strict proctoring requires Safe Exam Browser.
   if (requiresSeb(r.proctoringLevel)) {
-    const { isSeb } = detectSeb(headers());
+    const { isSeb } = detectSeb(await headers());
     if (!isSeb) {
-      const h = headers();
+      const h = await headers();
       const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
       const proto = h.get("x-forwarded-proto") ?? "http";
       return (

@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { upsertPlanPrice } from "@feedbackme/core-lms";
 import { guardPlatformAdmin, planErrorResponse } from "@/lib/adminPlansApi";
 
-export async function PUT(req: Request, { params }: { params: { key: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ key: string }> }) {
+  const params = await props.params;
   const g = await guardPlatformAdmin();
   if ("res" in g) return g.res;
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;

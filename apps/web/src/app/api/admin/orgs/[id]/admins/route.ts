@@ -16,10 +16,8 @@ function errorStatus(code: OrgAdminError["code"]): number {
   }
 }
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 
@@ -27,10 +25,8 @@ export async function GET(
   return NextResponse.json({ admins });
 }
 
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

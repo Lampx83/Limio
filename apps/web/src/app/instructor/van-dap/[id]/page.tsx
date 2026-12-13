@@ -6,7 +6,8 @@ import type { EditorData } from "./types";
 
 export const dynamic = "force-dynamic";
 
-export default async function VanDapExamPage({ params }: { params: { id: string } }) {
+export default async function VanDapExamPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireVanDapUser();
   if (!userId) redirect("/instructor/dashboard");
 

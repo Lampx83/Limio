@@ -7,10 +7,8 @@ import { duplicateLiveDeck } from "@feedbackme/core-lms";
  * POST /api/instructor/limio-live/decks/[deckId]/duplicate
  * Sao chép bài giảng (kèm toàn bộ slide) thành một bài mới của chính người gọi.
  */
-export async function POST(
-  _req: NextRequest,
-  { params }: { params: { deckId: string } }
-) {
+export async function POST(_req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {

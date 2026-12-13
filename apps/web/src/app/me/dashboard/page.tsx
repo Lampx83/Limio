@@ -23,11 +23,12 @@ import StartSampleCard from "@/components/learnerStart/StartSampleCard";
 
 export const dynamic = "force-dynamic";
 
-export default async function LearnerDashboard({
-  searchParams,
-}: {
-  searchParams: { tour?: string };
-}) {
+export default async function LearnerDashboard(
+  props: {
+    searchParams: Promise<{ tour?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/me/dashboard");
   const userId = session.user.id;
@@ -35,7 +36,7 @@ export default async function LearnerDashboard({
   // Chỉ hiện help tour cho workspace Học viên — trang này cũng phục vụ role
   // "mentor" (xem ROLE_DEFAULT_PATH), scope hiện tại (CLAUDE.md §6) chỉ chốt
   // cho học viên nên bỏ qua mentor thay vì đoán nội dung phù hợp cho họ.
-  const activeRole = getActiveRole(session.user.roles ?? []);
+  const activeRole = await getActiveRole(session.user.roles ?? []);
   const isLearnerWorkspace = activeRole === "learner";
   const now = new Date();
 

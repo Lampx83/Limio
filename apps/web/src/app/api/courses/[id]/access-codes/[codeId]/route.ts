@@ -6,10 +6,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 // DELETE /api/courses/[id]/access-codes/[codeId] — thu hồi một mã CHƯA dùng.
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { id: string; codeId: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string; codeId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

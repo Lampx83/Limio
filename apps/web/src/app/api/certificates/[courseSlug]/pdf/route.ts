@@ -11,10 +11,8 @@ export const runtime = "nodejs";
 // A6 — Tải PDF chứng nhận thật (khác bản in trình duyệt trước đây). Chỉ chủ
 // sở hữu (đã đăng nhập, đúng userId) mới tải được — không phải trang public,
 // khác /verify/[certNumber] vốn không đòi hỏi đăng nhập.
-export async function GET(
-  _req: Request,
-  { params }: { params: { courseSlug: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ courseSlug: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

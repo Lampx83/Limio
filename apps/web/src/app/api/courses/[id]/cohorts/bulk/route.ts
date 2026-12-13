@@ -7,8 +7,8 @@ import { readJson } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 
-function getBaseUrl(): string {
-  const h = headers();
+async function getBaseUrl(): Promise<string> {
+  const h = (await headers());
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? "http";
   return `${proto}://${host}`;
@@ -26,10 +26,8 @@ interface BulkRow {
  * Mỗi row tạo cohort mới hoặc cập nhật cohort hiện có (match by code).
  * Email không tồn tại → skip với reason 'instructor_not_found'.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -41,7 +39,7 @@ export async function POST(
   if (!rows || rows.length === 0)
     return NextResponse.json({ error: "validation_failed" }, { status: 400 });
 
-  const baseUrl = getBaseUrl();
+  const baseUrl = await getBaseUrl();
 
   // Resolve course → organization once (all rows share the same course).
   const course = await prisma.course.findUnique({

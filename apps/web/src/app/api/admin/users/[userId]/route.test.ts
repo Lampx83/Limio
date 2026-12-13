@@ -12,7 +12,7 @@ vi.mock("@/lib/storage", () => ({ storageFor }));
 
 import { DELETE } from "./route";
 
-const call = () => DELETE(new Request("http://localhost:3000/api/admin/users/u9", { method: "DELETE" }), { params: { userId: "u9" } });
+const call = () => DELETE(new Request("http://localhost:3000/api/admin/users/u9", { method: "DELETE" }), { params: Promise.resolve({ userId: "u9" }) });
 
 beforeEach(() => {
   deleteUser.mockReset();

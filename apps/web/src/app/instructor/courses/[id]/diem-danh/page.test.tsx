@@ -24,7 +24,7 @@ vi.mock("@feedbackme/core-lms", () => ({
 
 async function backLink() {
   const host = document.createElement("div");
-  host.innerHTML = renderToStaticMarkup(await CourseAttendancePage({ params: { id: "c1" } }));
+  host.innerHTML = renderToStaticMarkup(await CourseAttendancePage({ params: Promise.resolve({ id: "c1" }) }));
   return host.querySelector("a")!.getAttribute("href");
 }
 

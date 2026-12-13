@@ -17,7 +17,7 @@ vi.mock("@feedbackme/core-lms", async (importActual) => {
 
 const get = () =>
   import("./route").then(({ GET }) =>
-    GET(new Request("http://x/api/reports/courses/c-1/revenue-export"), { params: { courseId: "c-1" } }),
+    GET(new Request("http://x/api/reports/courses/c-1/revenue-export"), { params: Promise.resolve({ courseId: "c-1" }) }),
   );
 
 describe("GET …/revenue-export", () => {

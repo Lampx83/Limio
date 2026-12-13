@@ -45,13 +45,14 @@ function MethodCard({ href, icon: Icon, badge, badgeTone, title, description, fi
   );
 }
 
-export default async function ContentSourceSelectPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; examId: string };
-  searchParams?: { sectionId?: string };
-}) {
+export default async function ContentSourceSelectPage(
+  props: {
+    params: Promise<{ id: string; examId: string }>;
+    searchParams?: Promise<{ sectionId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

@@ -2,10 +2,14 @@ import { shortsMetadata, ShortsView } from "./ShortsView";
 
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: { v?: string } };
+type Props = { searchParams: Promise<{ v?: string }> };
 
-export const generateMetadata = ({ searchParams }: Props) => shortsMetadata(undefined, searchParams.v);
+export const generateMetadata = async (props: Props) => {
+  const searchParams = await props.searchParams;
+  return shortsMetadata(undefined, searchParams.v);
+};
 
-export default function ShortsPage({ searchParams }: Props) {
+export default async function ShortsPage(props: Props) {
+  const searchParams = await props.searchParams;
   return <ShortsView v={searchParams.v} />;
 }

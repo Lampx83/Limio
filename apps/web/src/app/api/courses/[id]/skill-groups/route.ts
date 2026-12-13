@@ -25,10 +25,8 @@ function groupPrefix(code: string): string {
   return parts.length >= 2 ? parts.slice(0, 2).join(".") : parts[0]!;
 }
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const courseId = params.id;
 
   // Verify the course exists.

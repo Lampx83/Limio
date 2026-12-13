@@ -14,10 +14,8 @@ export const runtime = "nodejs";
  * chọn, trả về HTML đã định dạng để FE hiện preview. KHÔNG ghi DB — instructor
  * bấm "Áp dụng" ở FE mới thay nội dung trong ô, rồi tự lưu như bình thường.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { lessonId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

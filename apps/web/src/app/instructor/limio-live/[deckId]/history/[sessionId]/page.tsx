@@ -155,11 +155,12 @@ const KIND_LABEL: Record<LiveSlideResult["kind"], string> = {
   whiteboard: "Whiteboard",
 };
 
-export default async function LiveSessionHistoryDetailPage({
-  params,
-}: {
-  params: { deckId: string; sessionId: string };
-}) {
+export default async function LiveSessionHistoryDetailPage(
+  props: {
+    params: Promise<{ deckId: string; sessionId: string }>;
+  }
+) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) redirect("/instructor/dashboard?blocked=limio_live");
 

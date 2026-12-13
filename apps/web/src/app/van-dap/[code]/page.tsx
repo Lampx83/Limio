@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
  * lượt hỏi–đáp). Hiện mới tra đúng mã và chỉ hiện thông tin học viên ĐƯỢC thấy: tên đề, thời lượng, ngôn ngữ.
  * Dàn câu hỏi, đáp án mong đợi và đoạn nguồn không bao giờ có ở trang này (xem getVanDapPublicView).
  */
-export default async function VanDapJoinPage({ params }: { params: { code: string } }) {
+export default async function VanDapJoinPage(props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const code = normalizeJoinCode(params.code);
   const join = await resolveVanDapJoinCode(code);
 

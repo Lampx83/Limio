@@ -16,11 +16,12 @@ import { toDayKey } from "@/lib/datetime";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminOrgDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function AdminOrgDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const org = await prisma.organization.findUnique({
     where: { id: params.id },
     select: {

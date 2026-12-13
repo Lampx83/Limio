@@ -21,11 +21,12 @@ import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: { category?: string; level?: string; language?: string; q?: string; space?: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    searchParams: Promise<{ category?: string; level?: string; language?: string; q?: string; space?: string }>;
+  }
+): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const t = await getT();
   // Thứ tự cố định (không theo thứ tự user gõ) để `?q=a&level=b` và
   // `?level=b&q=a` ra cùng một canonical.
@@ -62,11 +63,12 @@ async function getDistinctCategories(): Promise<string[]> {
     .sort();
 }
 
-export default async function CatalogPage({
-  searchParams,
-}: {
-  searchParams: { category?: string; level?: string; language?: string; q?: string; space?: string };
-}) {
+export default async function CatalogPage(
+  props: {
+    searchParams: Promise<{ category?: string; level?: string; language?: string; q?: string; space?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const t = await getT();
   const lang = await getUiLang();
   // Lọc theo space: chỉ nhận space đang có trong danh sách chọn (slug lạ bị bỏ qua như không lọc).

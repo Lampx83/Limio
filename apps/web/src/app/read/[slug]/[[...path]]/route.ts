@@ -35,7 +35,11 @@ async function enrollForBook(req: Request, userId: string, courseId: string): Pr
   }
 }
 
-export async function GET(req: Request, { params }: { params: { slug: string; path?: string[] } }) {
+export async function GET(
+  req: Request,
+  props: { params: Promise<{ slug: string; path?: string[] }> }
+) {
+  const params = await props.params;
   const book = findBook(params.slug);
   if (!book) return missing();
   if (!params.path?.length) return go(`/read/${params.slug}/index.html`);

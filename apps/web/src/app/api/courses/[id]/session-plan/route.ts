@@ -18,17 +18,20 @@ async function guard<T>(fn: (userId: string) => Promise<T>) {
 }
 
 /** Phân phối chương trình của khoá (CENTER K): bài theo buổi cho mọi lớp. Người quản khoá và người chỉ dạy xem được. */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   return guard((u) => getCourseSessionPlan(u, params.id));
 }
 
 /** Thay toàn bộ bảng: { sessions: Array<{ topic?: string | null; lessonIds: string[] }> }, dòng i là buổi i+1. Người quản khoá. */
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const body = await readJson(req);
   return guard((u) => saveCourseSessionPlan(u, params.id, body));
 }
 
 /** "Xoá phân phối": khoá quay về giáo án theo chương. Người quản khoá. */
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   return guard((u) => clearCourseSessionPlan(u, params.id));
 }

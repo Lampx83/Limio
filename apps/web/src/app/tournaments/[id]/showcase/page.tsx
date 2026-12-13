@@ -34,13 +34,14 @@ type SortKey = "recent" | "votes" | "score" | "mission";
 
 const PAGE_SIZE = 24;
 
-export default async function ShowcasePage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams: { sort?: string; mission?: string; page?: string };
-}) {
+export default async function ShowcasePage(
+  props: {
+    params: Promise<{ id: string }>;
+    searchParams: Promise<{ sort?: string; mission?: string; page?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect(`/signin?callbackUrl=/tournaments/${params.id}/showcase`);

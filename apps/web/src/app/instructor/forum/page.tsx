@@ -9,11 +9,12 @@ export const dynamic = "force-dynamic";
 
 const STALE_HOURS = 48;
 
-export default async function InstructorForumHubPage({
-  searchParams,
-}: {
-  searchParams?: { course?: string; status?: string };
-}) {
+export default async function InstructorForumHubPage(
+  props: {
+    searchParams?: Promise<{ course?: string; status?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin?callbackUrl=/instructor/forum");

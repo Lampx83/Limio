@@ -11,7 +11,8 @@ export const runtime = "nodejs";
 // ?page=N (chế độ tài liệu) → chỉ xoá trang đó, giữ trang khác. Không có
 // page → xoá toàn bộ mọi trang (bảng trắng tự do luôn rơi vào nhánh này vì
 // chỉ có 1 trang ảo "0").
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

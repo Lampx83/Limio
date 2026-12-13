@@ -12,7 +12,8 @@ const CONTENT_TYPE_BY_EXT: Record<string, string> = {
 };
 
 // GET — public, không cần login (guest join bằng code phải xem được ảnh nền).
-export async function GET(_req: Request, { params }: { params: { file: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   const file = params.file;
   if (!isSafeFilename(file)) {
     return new NextResponse("forbidden", { status: 403 });

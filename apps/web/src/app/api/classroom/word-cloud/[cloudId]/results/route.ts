@@ -19,10 +19,8 @@ function countPhrases(submissions: { text: string }[]): Record<string, number> {
   return freq;
 }
 
-export async function GET(
-  req: Request,
-  { params }: { params: { cloudId: string } }
-) {
+export async function GET(req: Request, props: { params: Promise<{ cloudId: string }> }) {
+  const params = await props.params;
   try {
     // Verify word cloud exists
     const wordCloud = await prisma.wordCloud.findUnique({

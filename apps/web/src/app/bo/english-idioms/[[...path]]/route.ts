@@ -8,7 +8,8 @@ const KEEP = ["content-type", "content-range", "accept-ranges", "cache-control",
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: Request, { params }: { params: { path?: string[] } }) {
+export async function GET(req: Request, props: { params: Promise<{ path?: string[] }> }) {
+  const params = await props.params;
   const host = (req.headers.get("host") ?? "").split(":")[0]!.toLowerCase();
   const path = params.path ?? [];
   if (!HOSTS.has(host) || !path.every((p) => PART.test(p))) return new Response("Not found", { status: 404 });

@@ -29,7 +29,7 @@ beforeAll(async () => {
 
 const open = (url: string, headers: Record<string, string> = {}) => {
   const [slug, ...path] = url.split("/");
-  return GET(new Request(`http://localhost/read/${url}`, { headers }), { params: { slug: slug!, path: path.length ? path : undefined } });
+  return GET(new Request(`http://localhost/read/${url}`, { headers }), { params: Promise.resolve({ slug: slug!, path: path.length ? path : undefined }) });
 };
 
 describe("đọc sách lật trên Limio", () => {

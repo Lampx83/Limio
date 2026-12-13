@@ -7,11 +7,12 @@ import { getT } from "@/lib/i18n/server";
 // `error=Configuration`, khiến sinh viên tưởng hệ thống hỏng. Trang này nói
 // đúng điều nên làm: thử lại bằng trình duyệt thật, hoặc dùng email + mật khẩu.
 // Cố tình là route riêng, KHÔNG trỏ về /api/auth/error (sẽ tạo vòng lặp redirect).
-export default async function AuthErrorPage({
-  searchParams,
-}: {
-  searchParams: { error?: string };
-}) {
+export default async function AuthErrorPage(
+  props: {
+    searchParams: Promise<{ error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const t = await getT();
   const denied = searchParams.error === "AccessDenied";
   return (

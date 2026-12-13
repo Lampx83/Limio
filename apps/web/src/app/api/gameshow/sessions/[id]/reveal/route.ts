@@ -9,7 +9,8 @@ export const runtime = "nodejs";
 // Kết thúc câu hỏi hiện tại: lộ đáp án đúng + leaderboard mới nhất.
 // Session chuyển "running" -> "reveal". Không tự động sang câu kế — host
 // bấm "next" riêng để chủ động canh thời gian đọc kết quả.
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireHostSession(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });

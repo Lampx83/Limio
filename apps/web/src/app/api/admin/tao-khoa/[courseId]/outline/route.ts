@@ -16,7 +16,8 @@ export const maxDuration = 300;
  * Một lượt mất cả phút nên trả luồng NDJSON có nhịp giữ kết nối:
  * {"type":"ping"}* rồi {"type":"done","outline"} hoặc {"type":"error","error"}.
  */
-export async function POST(req: Request, { params }: { params: { courseId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!(await isAdmin(userId))) return NextResponse.json({ error: "forbidden" }, { status: 403 });

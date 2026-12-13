@@ -4,11 +4,12 @@ import WordCloudSubmitPage from "./WordCloudSubmitPage";
 
 export const dynamic = "force-dynamic";
 
-export default async function LearnerWordCloudPage({
-  params,
-}: {
-  params: { cloudId: string };
-}) {
+export default async function LearnerWordCloudPage(
+  props: {
+    params: Promise<{ cloudId: string }>;
+  }
+) {
+  const params = await props.params;
   // Get word cloud details without auth check - public page
   const wordCloud = await prisma.wordCloud.findUnique({
     where: { id: params.cloudId, deletedAt: null },

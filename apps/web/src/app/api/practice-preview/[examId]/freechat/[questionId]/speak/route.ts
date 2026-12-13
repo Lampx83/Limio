@@ -13,7 +13,11 @@ export const maxDuration = 30;
  * Xem trước của GIẢNG VIÊN: đọc lời mở đầu của bạn ảo, hoặc một mẫu câu khi có `?frame=<chỉ số>` (văn bản từ cấu hình câu, không nhận từ trình duyệt).
  * Chỉ người sửa được khoá chứa đề.
  */
-export async function POST(req: Request, { params }: { params: { examId: string; questionId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ examId: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

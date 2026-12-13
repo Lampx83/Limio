@@ -37,10 +37,8 @@ const EXT_BY_MIME: Record<string, string> = {
  * Returns { assetId, url, s3Key, kind } — caller embeds the URL into passage
  * contentJson.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
@@ -142,7 +140,8 @@ export async function POST(
 }
 
 /** Các audio của đề đã có transcript (tên tệp → có/không), cho nhãn "Có transcript" trên thẻ audio trong trình soạn. */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

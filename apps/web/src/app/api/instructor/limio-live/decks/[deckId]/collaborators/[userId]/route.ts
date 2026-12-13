@@ -4,7 +4,11 @@ import { DeckCollaboratorError, removeDeckCollaborator } from "@feedbackme/core-
 import { requireFeature } from "@/lib/session";
 
 /** DELETE: chủ bài gỡ một đồng giảng viên, hoặc đồng giảng viên tự rời (userId = chính mình). */
-export async function DELETE(_req: NextRequest, { params }: { params: { deckId: string; userId: string } }) {
+export async function DELETE(
+  _req: NextRequest,
+  props: { params: Promise<{ deckId: string; userId: string }> }
+) {
+  const params = await props.params;
   try {
     const actor = await requireFeature("limio_live.access");
     if (!actor) return NextResponse.json({ error: "forbidden" }, { status: 403 });

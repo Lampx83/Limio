@@ -25,13 +25,14 @@ const EMPTY_KEY = {
  * LANG G4 — ôn flashcard từ vựng của chính học viên đang đăng nhập. Không nhận userId
  * từ URL. Chế độ hỏi đi qua `?mode=`; đổi chế độ là tải lại phiên từ máy chủ.
  */
-export default async function FlashcardsPage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string };
-  searchParams?: { mode?: string };
-}) {
+export default async function FlashcardsPage(
+  props: {
+    params: Promise<{ slug: string }>;
+    searchParams?: Promise<{ mode?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/learn/${params.slug}/flashcards`);

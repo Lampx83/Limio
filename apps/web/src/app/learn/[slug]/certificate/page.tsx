@@ -24,11 +24,12 @@ export const dynamic = "force-dynamic";
 // riêng cho khối chứng nhận, không đổi font toàn trang (page vẫn Inter).
 const roboto = Roboto({ subsets: ["latin", "vietnamese"], weight: ["400", "700"] });
 
-export default async function CertificatePage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+export default async function CertificatePage(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+) {
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   if (!session?.user?.id) {

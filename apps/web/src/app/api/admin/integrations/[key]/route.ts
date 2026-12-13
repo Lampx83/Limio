@@ -10,10 +10,8 @@ import { readJson } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 
-export async function POST(
-  req: Request,
-  { params }: { params: { key: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ key: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!(await isAdmin(userId))) {
@@ -37,10 +35,8 @@ export async function POST(
   }
 }
 
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { key: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ key: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!(await isAdmin(userId))) {

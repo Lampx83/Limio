@@ -16,11 +16,12 @@ export const dynamic = "force-dynamic";
  * một attempt tuỳ exam.answerMode — cả hai đọc/ghi chung OralExamTurn nên
  * chuyển đề giữa hai chế độ không mất lịch sử.
  */
-export default async function OralExamRuntimePage({
-  params,
-}: {
-  params: { slug: string; examId: string; attemptId: string };
-}) {
+export default async function OralExamRuntimePage(
+  props: {
+    params: Promise<{ slug: string; examId: string; attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

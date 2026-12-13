@@ -30,13 +30,14 @@ import { qrClassBlocks } from "@/lib/qrClassBlocks";
 
 export const dynamic = "force-dynamic";
 
-export default async function SectionRosterPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; sectionId: string };
-  searchParams: { tab?: string };
-}) {
+export default async function SectionRosterPage(
+  props: {
+    params: Promise<{ id: string; sectionId: string }>;
+    searchParams: Promise<{ tab?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

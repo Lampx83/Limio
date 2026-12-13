@@ -11,11 +11,12 @@ export const dynamic = "force-dynamic";
 
 type View = "list" | "pending";
 
-export default async function InstructorAssignmentsPage({
-  searchParams,
-}: {
-  searchParams?: { course?: string; lesson?: string; filter?: string; view?: string };
-}) {
+export default async function InstructorAssignmentsPage(
+  props: {
+    searchParams?: Promise<{ course?: string; lesson?: string; filter?: string; view?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin?callbackUrl=/instructor/assignments");

@@ -13,7 +13,11 @@ export const maxDuration = 30;
  * lấy từ cấu hình câu ở máy chủ, nên route này không thể bị dùng để đọc chữ tuỳ ý. Cùng điều kiện truy cập với route hội thoại; không gọi mô hình,
  * không trừ ví. Trả `{ speech }` (null nếu đọc lỗi). Chỉ số không phải số nguyên hoặc ngoài khoảng: 404.
  */
-export async function POST(req: Request, { params }: { params: { id: string; questionId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ id: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

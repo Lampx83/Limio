@@ -6,7 +6,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** PUT /api/orgs/[id]/members/[userId]/center-teacher — body: { enabled: boolean }. Cấp/thu hồi vai trò giảng viên trung tâm. */
-export async function PUT(req: Request, { params }: { params: { id: string; userId: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string; userId: string }> }) {
+  const params = await props.params;
   const actorId = await requireUserId();
   if (!actorId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

@@ -11,7 +11,8 @@ export const dynamic = "force-dynamic";
 //   { type: "note.moderated", noteId, hidden }
 //   { type: "note.deleted", noteId }
 // Client áp event vào local state (đã có snapshot từ GET /api/public/boards/[code]).
-export async function GET(req: Request, { params }: { params: { code: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const board = await prisma.interactiveBoard.findUnique({
     where: { code: params.code.toUpperCase(), deletedAt: null },
     select: { id: true },

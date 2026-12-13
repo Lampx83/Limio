@@ -14,7 +14,7 @@ vi.mock("@/lib/site-settings", () => ({ getPaymentEnabled: vi.fn(async () => tru
 vi.mock("@/lib/storage-serve", () => ({ resolveKey: vi.fn(async () => null), streamStorageWithRange: vi.fn(), streamWithRange: vi.fn() }));
 
 const get = async (path: string[], query = "") =>
-  (await import("./route")).GET(new Request(`http://x/read/english-idioms/${path.join("/")}${query}`), { params: { slug: "english-idioms", path } });
+  (await import("./route")).GET(new Request(`http://x/read/english-idioms/${path.join("/")}${query}`), { params: Promise.resolve({ slug: "english-idioms", path }) });
 const where = (res: Response) => res.headers.get("location");
 
 /** Từ landing bấm vào sách: đăng nhập xong phải về đúng trang sách (thầy Lâm 08/12/2026). */
@@ -63,7 +63,7 @@ describe("mở sách lật khi chưa có quyền", () => {
 /** Trang «Mỗi thành ngữ có gì» (thầy Lâm 09/12/2026): công việc nội bộ, chỉ người dạy khoá mở được, học viên đã ghi danh cũng không. */
 describe("sách chỉ dành cho người dạy (english-idioms-xem)", () => {
   const staff = async (path: string[]) =>
-    (await import("./route")).GET(new Request(`http://x/read/english-idioms-xem/${path.join("/")}`), { params: { slug: "english-idioms-xem", path } });
+    (await import("./route")).GET(new Request(`http://x/read/english-idioms-xem/${path.join("/")}`), { params: Promise.resolve({ slug: "english-idioms-xem", path }) });
   beforeEach(() => {
     m.auth.mockReset().mockResolvedValue(null);
     m.course.mockReset().mockResolvedValue({ id: "c1" });

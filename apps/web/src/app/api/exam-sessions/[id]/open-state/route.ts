@@ -12,10 +12,8 @@ export const runtime = "nodejs";
  * Ca hẹn giờ bị từ chối ở tầng service — đóng tay một ca theo lịch không có
  * tác dụng, để lọt qua thì GV tưởng đã đóng mà học sinh vẫn vào được.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

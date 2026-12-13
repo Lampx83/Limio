@@ -22,10 +22,8 @@ export const runtime = "nodejs";
  * "không đọc" là hai chuyện khác nhau, mà một bảng chỉ có người đã đọc thì
  * không phân biệt được — và sẽ đẩy mọi giá trị trung bình lên cao.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const denied = await requireResearcher(userId);

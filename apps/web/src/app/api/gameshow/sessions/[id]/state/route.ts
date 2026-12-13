@@ -6,7 +6,8 @@ export const runtime = "nodejs";
 
 // Public — participant dùng để rehydrate state khi reload trang giữa chừng.
 // KHÔNG BAO GIỜ trả isCorrect của option — chỉ lộ ở question.ended/SSE.
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const gameSession = await prisma.gameSession.findUnique({
     where: { id: params.id },
     select: {

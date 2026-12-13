@@ -40,7 +40,7 @@ describe("POST /api/exams/[id]/oral-attempt", () => {
       }),
     );
     const { POST } = await import("./route");
-    const res = await POST(new Request("http://x", { method: "POST" }), { params: { id: "e1" } });
+    const res = await POST(new Request("http://x", { method: "POST" }), { params: Promise.resolve({ id: "e1" }) });
     expect(res.status).toBe(409);
     const body = await res.json();
     expect(body).toEqual({ error: "plan_limit_reached" });

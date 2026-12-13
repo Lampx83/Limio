@@ -122,11 +122,12 @@ export const dynamic = "force-dynamic";
  * chúng chỉ redirect về `/signin`, và index chúng nghĩa là đẩy hàng nghìn trang
  * đăng nhập trùng nhau vào kết quả tìm kiếm.
  */
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string; lessonId: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string; lessonId: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const t = await getT();
   const lesson = await prisma.lesson.findUnique({
     where: { id: params.lessonId },
@@ -177,21 +178,22 @@ const NO_USER = "__anonymous__";
 /** Module đã lưu trữ có tên bắt đầu bằng tiền tố này; bài trong đó chuyển hướng sang bản mới. */
 const LEGACY_MODULE_PREFIX = "[Cũ — lưu trữ]";
 
-export default async function LessonPage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string; lessonId: string };
-  /**
-   * `gv=1` bật chế độ giảng viên (hiện ghi chú), `stage=1` biến trang thành
-   * màn chiếu: bỏ hết phần điều hướng, chỉ còn nội dung. Cả hai đều nằm trên
-   * URL chứ không phải trong state, để cửa sổ trình chiếu mở ra bằng một
-   * đường dẫn là xong. `preview=1` (chỉ người dạy khoá) là giảng viên soạn bài
-   * xem thử: chỉ còn tên bài, nội dung, các tab Bài tập/Thảo luận và nút
-   * lên/xuống; bỏ mọi nút điều hướng/công cụ khác.
-   */
-  searchParams?: { gv?: string; stage?: string; preview?: string; view?: string };
-}) {
+export default async function LessonPage(
+  props: {
+    params: Promise<{ slug: string; lessonId: string }>;
+    /**
+     * `gv=1` bật chế độ giảng viên (hiện ghi chú), `stage=1` biến trang thành
+     * màn chiếu: bỏ hết phần điều hướng, chỉ còn nội dung. Cả hai đều nằm trên
+     * URL chứ không phải trong state, để cửa sổ trình chiếu mở ra bằng một
+     * đường dẫn là xong. `preview=1` (chỉ người dạy khoá) là giảng viên soạn bài
+     * xem thử: chỉ còn tên bài, nội dung, các tab Bài tập/Thảo luận và nút
+     * lên/xuống; bỏ mọi nút điều hướng/công cụ khác.
+     */
+    searchParams?: Promise<{ gv?: string; stage?: string; preview?: string; view?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const t = await getT();
   const lang = await getUiLang();
   const session = await auth();
@@ -284,7 +286,7 @@ export default async function LessonPage({
   // vào khoá của chính mình.
   // Đang chọn vai "học viên" (RoleSwitcher) thì trang phải y hệt học viên thật: không nút Slide, không ghi chú giảng viên,
   // không vào bài khi chưa ghi danh — dù tài khoản này có quyền sửa khoá.
-  const viewingAsLearner = getActiveRole(session?.user?.roles ?? []) === "learner";
+  const viewingAsLearner = await getActiveRole(session?.user?.roles ?? []) === "learner";
   const canEdit = userId && !viewingAsLearner ? await canEditCourse(userId, lesson.module.course.id) : false;
   // "Chiếu lớp" (docs/tieu-chi/hsk-che-do-chieu-lop.md, D2): người dạy của khoá (kể cả giảng viên không sửa, trợ giảng), chỉ khoá ngoại ngữ.
   const canTeach = lesson.module.course.languageMode && userId && !viewingAsLearner ? await canGradeCourse(userId, lesson.module.course.id) : false;
@@ -673,7 +675,7 @@ export default async function LessonPage({
         _sort: q.createdAt.getTime(),
       } as TaskItem & { _sort: number };
     }),
-    ...visibleAssignments.map<TaskItem>((a) => ({
+    ...visibleAssignments.map<TaskItem>((a) => (({
       kind: "assignment",
       id: a.id,
       title: a.title,
@@ -685,6 +687,7 @@ export default async function LessonPage({
       requireSelfRating: a.requireSelfRating,
       requireReflection: a.requireReflection,
       submissionMode: a.submissionMode,
+
       submission: a.submissions[0]
         ? {
             id: a.submissions[0].id,
@@ -717,8 +720,9 @@ export default async function LessonPage({
             contributionNote: a.submissions[0].contributionNote,
           }
         : null,
-      _sort: a.createdAt.getTime(),
-    }) as TaskItem & { _sort: number }),
+
+      _sort: a.createdAt.getTime()
+    }) as TaskItem & { _sort: number })),
   ]
     .sort((a, b) => (a as any)._sort - (b as any)._sort)
     .map(({ _sort, ...rest }: any) => rest);
@@ -854,7 +858,7 @@ export default async function LessonPage({
     allCoursesEnabled: isLessonFrameAllCoursesEnabled(await getSiteSetting(LESSON_FRAME_ALL_COURSES_KEY)),
     enrolled: !!enrolled,
     // Giảng viên khác vào lớp bằng link mời cũng là học viên của khoá này (xem isLearnerInCourse).
-    activeRoleIsLearner: isLearnerRole(getActiveRole(session?.user?.roles ?? [])),
+    activeRoleIsLearner: isLearnerRole(await getActiveRole(session?.user?.roles ?? [])),
     hasDeckCover: !!deckCover,
     preview: searchParams?.preview,
     gv: searchParams?.gv,

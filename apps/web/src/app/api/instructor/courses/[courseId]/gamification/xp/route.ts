@@ -7,10 +7,8 @@ import { requireUserId } from "@/lib/session";
 export const runtime = "nodejs";
 
 /** Giao dịch XP gần đây của 1 học viên trong khoá — drill-down của tab Gamification. */
-export async function GET(
-  req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const viewerId = await requireUserId();
   if (!viewerId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

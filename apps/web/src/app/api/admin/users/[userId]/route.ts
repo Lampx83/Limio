@@ -4,10 +4,8 @@ import { requireAdmin } from "@/lib/session";
 import { storageFor } from "@/lib/storage";
 import { practiceAnswerKeyFromAudioKey, submissionKeyFromFilename } from "@/lib/storage-keys";
 
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { userId: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

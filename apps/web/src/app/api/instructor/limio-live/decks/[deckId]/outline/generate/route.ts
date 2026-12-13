@@ -31,7 +31,8 @@ const json = (body: unknown, status: number) => Response.json(body, { status });
  * hết hạn mức giữa chừng thì không tạo gì. Chỉ chạy với bài giảng CHƯA có slide: tạo lại
  * kèm giữ slide đã sửa tay thuộc bước sau.
  */
-export async function POST(req: Request, { params }: { params: { deckId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return json({ error: "forbidden" }, 403);
 

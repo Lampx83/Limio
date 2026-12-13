@@ -5,7 +5,8 @@ import { getManagedKinds } from "@/lib/orgAdminOrgs";
 export const dynamic = "force-dynamic";
 
 /** Cửa vào "Quản trị đơn vị": trung tâm vào Tổng quan, trường học thông thường vào Thành viên. (Trước đây /org-admin không có trang, báo 404.) */
-export default async function OrgAdminHome({ searchParams }: { searchParams: { truong?: string } }) {
+export default async function OrgAdminHome(props: { searchParams: Promise<{ truong?: string }> }) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin");
   const q = searchParams.truong ? `?truong=${encodeURIComponent(searchParams.truong)}` : "";

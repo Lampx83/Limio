@@ -10,13 +10,18 @@ import PrintBlock from "@/components/lesson/PrintBlock";
  * Khoá không bật cờ: không render gì thêm. Lỗi tra cờ thì KHÔNG chặn hiển thị trang (đây là lớp làm khó
  * người dùng thường; chỗ chặn chắc là trang `/print` tự tra cờ ở máy chủ).
  */
-export default async function LessonPrintGuardLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: { slug: string; lessonId: string };
-}) {
+export default async function LessonPrintGuardLayout(
+  props: {
+    children: React.ReactNode;
+    params: Promise<{ slug: string; lessonId: string }>;
+  }
+) {
+  const params = await props.params;
+
+  const {
+    children
+  } = props;
+
   let blocked = false;
   try {
     blocked = await isLessonPrintBlocked(params.lessonId);

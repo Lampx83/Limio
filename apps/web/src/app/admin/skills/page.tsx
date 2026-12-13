@@ -5,11 +5,12 @@ import AdminSectionTabs from "../_components/AdminSectionTabs";
 
 export const revalidate = 30;
 
-export default async function AdminSkillsPage({
-  searchParams,
-}: {
-  searchParams: { auto?: string };
-}) {
+export default async function AdminSkillsPage(
+  props: {
+    searchParams: Promise<{ auto?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   // B1.5 — one auto tag exists per lesson; showing them by default would bury
   // the taxonomy an admin actually authored.
   const includeAuto = searchParams.auto === "1";

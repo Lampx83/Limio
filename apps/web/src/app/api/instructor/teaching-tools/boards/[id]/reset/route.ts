@@ -7,7 +7,8 @@ export const runtime = "nodejs";
 
 // Xoá toàn bộ note của board, giữ nguyên board (id + code + title/prompt) để
 // giáo viên dạy nhiều lớp nhỏ dùng lại cùng 1 QR thay vì tạo board mới mỗi lớp.
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

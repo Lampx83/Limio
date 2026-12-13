@@ -16,7 +16,8 @@ const MAX_FILE_BYTES = 2 * 1024 * 1024;
  * POST /api/courses/[id]/sections/import/preview — multipart, field `file` (.xlsx/.xls/.csv).
  * Chỉ phân loại từng dòng (kèm kỳ / giáo viên đã tra), không ghi DB.
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

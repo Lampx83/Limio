@@ -20,7 +20,7 @@ export const maxDuration = 60;
 const HEADERS = { "cache-control": "private, no-store" };
 const TERM_MAX = 80;
 
-type Params = { params: { slug: string } };
+type Params = { params: Promise<{ slug: string }> };
 
 async function resolve(slug: string, term: unknown) {
   const userId = await requireUserId();
@@ -36,14 +36,16 @@ async function resolve(slug: string, term: unknown) {
 }
 
 /** Câu đã gửi trước cho thành ngữ `?term=` (Rosie nhắc lại lời nhận xét khi mở lại trang). */
-export async function GET(req: Request, { params }: Params) {
+export async function GET(req: Request, props: Params) {
+  const params = await props.params;
   const found = await resolve(params.slug, new URL(req.url).searchParams.get("term"));
   if (found.error) return found.error;
-  return cardGet(req, { params: { id: found.courseId, itemId: found.itemId } });
+  return cardGet(req, { params: Promise.resolve({ id: found.courseId, itemId: found.itemId }) });
 }
 
 /** Gửi `{ term, sentence }` để Rosie đọc và nhận xét. */
-export async function POST(req: Request, { params }: Params) {
+export async function POST(req: Request, props: Params) {
+  const params = await props.params;
   const body = (await readJson(req)) as { term?: unknown; sentence?: unknown } | null;
   const found = await resolve(params.slug, body?.term);
   if (found.error) return found.error;

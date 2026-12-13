@@ -7,7 +7,11 @@ import PracticeSetup from "@/components/exam/PracticeSetup";
 export const dynamic = "force-dynamic";
 
 /** LANG G5e — chọn phạm vi luyện đề (kỹ năng / phần / cả đề). */
-export default async function PracticeSetupPage({ params, searchParams }: { params: { slug: string; examId: string }; searchParams?: { filter?: string } }) {
+export default async function PracticeSetupPage(
+  props: { params: Promise<{ slug: string; examId: string }>; searchParams?: Promise<{ filter?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/learn/${params.slug}/exams/${params.examId}/practice`);
   const course = await prisma.course.findUnique({ where: { slug: params.slug }, select: { id: true } });

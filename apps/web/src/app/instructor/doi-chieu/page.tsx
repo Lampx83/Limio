@@ -12,7 +12,8 @@ import EmptyState from "@/components/ui/EmptyState";
 export const dynamic = "force-dynamic";
 
 /** Đối chiếu lịch dạy của chính mình (CENTER C5.7): các buổi được xếp, giờ vào/ra và ai đã dạy. */
-export default async function DoiChieuPage({ searchParams }: { searchParams: { tuan?: string } }) {
+export default async function DoiChieuPage(props: { searchParams: Promise<{ tuan?: string }> }) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/doi-chieu");
   if (!(await getInstructorCenterAccess(session.user.id))) redirect("/instructor/dashboard");

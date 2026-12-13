@@ -9,10 +9,8 @@ export const dynamic = "force-dynamic";
 // SSE cho đồng biên soạn (co-share) — payload chỉ là tín hiệu "có gì đó vừa
 // đổi", client nhận rồi refetch nguyên list (không merge từng field, xem
 // activity-plans.ts). Chỉ owner/collaborator được subscribe.
-export async function GET(
-  req: Request,
-  { params }: { params: { planId: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ planId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return new Response("forbidden", { status: 403 });

@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
 const STATUS: Record<string, number> = { validation_failed: 400, not_enrolled: 403, not_found: 404 };
 
 /** Ống kính AR: người đăng nhập vừa soi trúng tranh của một thành ngữ. */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = ((await readJson(req)) ?? {}) as Record<string, unknown>;

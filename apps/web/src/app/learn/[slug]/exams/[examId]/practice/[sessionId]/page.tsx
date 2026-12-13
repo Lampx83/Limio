@@ -5,7 +5,10 @@ import PracticePlayer from "@/components/exam/PracticePlayer";
 
 export const dynamic = "force-dynamic";
 
-export default async function PracticeSessionPage({ params }: { params: { slug: string; examId: string; sessionId: string } }) {
+export default async function PracticeSessionPage(
+  props: { params: Promise<{ slug: string; examId: string; sessionId: string }> }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/learn/${params.slug}/exams/${params.examId}/practice/${params.sessionId}`);
   const s = await getPracticeSession(session.user.id, params.sessionId).catch(() => null);

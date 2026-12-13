@@ -7,11 +7,12 @@ export const metadata = {
   title: "Trình chiếu | Limio",
 };
 
-export default async function LiveDeckPresentPage({
-  params,
-}: {
-  params: { deckId: string };
-}) {
+export default async function LiveDeckPresentPage(
+  props: {
+    params: Promise<{ deckId: string }>;
+  }
+) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) redirect("/instructor/dashboard?blocked=limio_live");
 

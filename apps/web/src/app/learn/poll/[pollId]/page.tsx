@@ -4,11 +4,12 @@ import PollVotingPage from "./PollVotingPage";
 
 export const dynamic = "force-dynamic";
 
-export default async function LearnerPollPage({
-  params,
-}: {
-  params: { pollId: string };
-}) {
+export default async function LearnerPollPage(
+  props: {
+    params: Promise<{ pollId: string }>;
+  }
+) {
+  const params = await props.params;
   console.log("[learn/poll/[pollId]] Attempting to load poll:", params.pollId);
 
   try {

@@ -10,7 +10,8 @@ export const runtime = "nodejs";
  * { passageId, audioKey, playId } (playId do máy khách sinh, gửi lại không tính hai
  * lần). Hết lượt → 403 audio_plays_exhausted. Đề thường luôn được (không giới hạn).
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const subject = await requireExamSubject(params.id);
   if (!subject) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);

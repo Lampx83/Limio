@@ -68,7 +68,7 @@ export function useReaderPrefsState(slug: string | undefined) {
 }
 
 /** "Chạm để xem": chạm vào một khối thì hiện/ẩn pinyin của khối đó (đặt `data-rd-shown` lên từng phần tử pinyin; CSS ẩn phần tử chưa có dấu). */
-export function useTapReveal(rootRef: React.RefObject<HTMLElement>, modes: { pinyin: PinyinMode; translation: PinyinMode }) {
+export function useTapReveal(rootRef: React.RefObject<HTMLElement | null>, modes: { pinyin: PinyinMode; translation: PinyinMode }) {
   const { pinyin, translation } = modes;
   useEffect(() => {
     const root = rootRef.current;

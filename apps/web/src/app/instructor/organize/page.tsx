@@ -18,11 +18,12 @@ export const dynamic = "force-dynamic";
  * Nên chúng nằm ở hai cột riêng — ExamPurpose và ExamSessionScale — thay vì
  * nhồi chung một enum.
  */
-export default async function OrganizePage({
-  searchParams,
-}: {
-  searchParams: { examId?: string };
-}) {
+export default async function OrganizePage(
+  props: {
+    searchParams: Promise<{ examId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/organize");
 

@@ -10,10 +10,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** Chuỗi thử nghiệm của một câu hỏi + đánh giá đã đủ điều kiện kết nạp chưa. */
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -36,10 +34,8 @@ export async function GET(
  * Body: { reason?: string } — bắt buộc khi bằng chứng chưa đủ. Cảnh báo chứ
  * không chặn cứng: giáo viên có căn cứ mà thống kê không thấy.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

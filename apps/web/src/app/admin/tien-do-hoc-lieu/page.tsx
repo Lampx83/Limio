@@ -21,7 +21,10 @@ export const metadata = { title: "Học liệu" };
  * đang chạy đến đâu → từng bài đã có gì. Giáo trình khai bằng dữ liệu (`@/lib/courseProfiles`), trang không viết riêng cho giáo trình nào.
  * Xem docs/van-hanh/tien-do-hoc-lieu.md.
  */
-export default async function AdminCourseMaterialsPage({ searchParams }: { searchParams: { khoa?: string; xem?: string; b?: string; l?: string; book?: string } }) {
+export default async function AdminCourseMaterialsPage(
+  props: { searchParams: Promise<{ khoa?: string; xem?: string; b?: string; l?: string; book?: string }> }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?next=/admin/tien-do-hoc-lieu");

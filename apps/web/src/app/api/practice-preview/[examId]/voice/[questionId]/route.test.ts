@@ -25,7 +25,7 @@ function call(file: File | "none" = new File([new Uint8Array([1, 2, 3, 4])], "gh
   const form = new FormData();
   if (file !== "none") form.append("file", file);
   return POST(new Request("http://localhost:3000/api/practice-preview/ex1/voice/q1", { method: "POST", body: form }), {
-    params: { examId: "ex1", questionId: "q1" },
+    params: Promise.resolve({ examId: "ex1", questionId: "q1" }),
   });
 }
 

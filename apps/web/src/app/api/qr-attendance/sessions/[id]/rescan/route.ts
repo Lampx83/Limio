@@ -4,7 +4,8 @@ import { qrStudentRoute } from "@/lib/qrAttendanceCookies";
 
 export const runtime = "nodejs";
 
-export function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   return qrStudentRoute(params.id, { scope: "qr_rescan", perMinute: 30 }, async (userId, device) => {
     const body = (await readJson(req)) as { slot?: unknown; sig?: unknown } | null;
     if (!Number.isSafeInteger(body?.slot) || typeof body?.sig !== "string") throw new QrAttendanceError("validation_failed");

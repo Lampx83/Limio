@@ -25,7 +25,8 @@ const PENDING = new Set(["script", "stale", "failed"]);
 /**
  * Quản trị bấm "Tạo giọng". Trả ngay 202; việc chạy nền lần lượt từng dòng, tiến độ đọc ở GET .../narrations.
  */
-export async function POST(req: Request, { params }: { params: { courseId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const parsed = Body.safeParse(await readJson(req));
   if (!parsed.success) return NextResponse.json({ error: "validation_failed" }, { status: 400 });

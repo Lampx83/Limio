@@ -9,10 +9,8 @@ import { getPlanByShareCode, joinActivityPlanAsCollaborator } from "@feedbackme/
  * synced in real time. Only via the direct link, never from the public
  * marketplace listing alone.
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { shareCode: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ shareCode: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {

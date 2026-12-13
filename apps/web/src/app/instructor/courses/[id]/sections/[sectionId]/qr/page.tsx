@@ -7,13 +7,14 @@ import OpenQrForm from "./OpenQrForm";
 
 export const dynamic = "force-dynamic";
 
-export default async function OpenQrPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; sectionId: string };
-  searchParams: { buoi?: string };
-}) {
+export default async function OpenQrPage(
+  props: {
+    params: Promise<{ id: string; sectionId: string }>;
+    searchParams: Promise<{ buoi?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/sections/${params.sectionId}/qr`);
 

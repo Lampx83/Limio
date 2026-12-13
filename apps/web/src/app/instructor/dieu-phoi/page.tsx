@@ -9,7 +9,8 @@ import CenterBoardView from "@/components/center/CenterBoardView";
 export const dynamic = "force-dynamic";
 
 /** Bảng điều phối lịch cho chủ khoá / đồng giảng viên của một trường (CENTER M, Q1): thấy các khoá của mình; giảng viên trung tâm (chỉ dạy) chỉ thấy buổi được xếp cho mình. OrgAdmin dùng /org-admin/dieu-phoi. */
-export default async function InstructorBoardPage({ searchParams }: { searchParams: { che_do?: string; ngay?: string } }) {
+export default async function InstructorBoardPage(props: { searchParams: Promise<{ che_do?: string; ngay?: string }> }) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/dieu-phoi");
   const userId = session.user.id;

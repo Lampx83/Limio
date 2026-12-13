@@ -5,7 +5,8 @@ import { reportViewerErrorStatus } from "@/lib/reportApi";
 
 export const runtime = "nodejs";
 
-export async function DELETE(_req: Request, { params }: { params: { id: string; userId: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string; userId: string }> }) {
+  const params = await props.params;
   const actor = await requireUserId();
   if (!actor) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

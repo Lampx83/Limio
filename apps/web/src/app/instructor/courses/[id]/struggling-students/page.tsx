@@ -10,11 +10,12 @@ export const dynamic = "force-dynamic";
 const WEAK_MASTERY_THRESHOLD = 0.5;
 const WEAK_MIN_ATTEMPTS = 2;
 
-export default async function StrugglingStudentsPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function StrugglingStudentsPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

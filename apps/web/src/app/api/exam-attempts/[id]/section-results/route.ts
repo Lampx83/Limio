@@ -10,7 +10,8 @@ export const runtime = "nodejs";
  * chủ thì thử quyền chấm đề (giảng viên/trợ giảng), không có quyền → 403/404 như các API kết quả khác.
  * Đề thường → 404 (không có kết quả theo phần).
  */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

@@ -29,7 +29,11 @@ const json = (body: unknown, status: number) => Response.json(body, { status });
  * Trả ĐỀ XUẤT thay thế cho slide ({type, config}); KHÔNG ghi gì vào slide. Giảng viên xem bản so
  * sánh rồi chấp nhận qua PATCH slide với source:"ai". Chỉ áp cho slide Nội dung có bố cục mới.
  */
-export async function POST(req: Request, { params }: { params: { deckId: string; slideId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ deckId: string; slideId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return json({ error: "forbidden" }, 403);
 

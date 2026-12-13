@@ -8,7 +8,10 @@ import NotesClient, { type NotesView } from "./NotesClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function MeetingNotesPage({ params }: { params: { id: string; sectionId: string; meetingId: string } }) {
+export default async function MeetingNotesPage(
+  props: { params: Promise<{ id: string; sectionId: string; meetingId: string }> }
+) {
+  const params = await props.params;
   const session = await auth();
   const here = `/instructor/courses/${params.id}/sections/${params.sectionId}/meetings/${params.meetingId}/notes`;
   if (!session?.user?.id) redirect(`/signin?callbackUrl=${here}`);

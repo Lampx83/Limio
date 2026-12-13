@@ -10,7 +10,8 @@ const ShareSchema = z.object({ action: z.enum(["enable", "rotate", "disable"]) }
  * POST /api/instructor/limio-live/decks/[deckId]/share  { action: "enable" | "rotate" | "disable" }
  * Bật / tạo link mới / tắt link xem chỉ đọc /bai-giang/<mã> — chỉ chủ bài. Trả { shareCode } (null khi tắt).
  */
-export async function POST(req: NextRequest, { params }: { params: { deckId: string } }) {
+export async function POST(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });

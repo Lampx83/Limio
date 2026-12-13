@@ -10,10 +10,8 @@ export const runtime = "nodejs";
  * Trả về danh sách topic distinct trong bank — populate filter UI.
  * Topic được lưu trong BankQuestion.config.topic (set bởi MCQ import).
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

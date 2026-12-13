@@ -7,11 +7,12 @@ import SignInForm from "./SignInForm";
 
 // SignInForm đọc ?callbackUrl= qua useSearchParams — App Router bắt buộc bọc
 // Suspense cho client component dùng hook này.
-export default async function SignInPage({
-  searchParams,
-}: {
-  searchParams?: { callbackUrl?: string | string[] };
-}) {
+export default async function SignInPage(
+  props: {
+    searchParams?: Promise<{ callbackUrl?: string | string[] }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   // Đã đăng nhập mà vẫn tới đây (vd mở link /signin?callbackUrl=... từ Zalo sang
   // trình duyệt): không bắt nhập lại mật khẩu.
   const session = await auth();

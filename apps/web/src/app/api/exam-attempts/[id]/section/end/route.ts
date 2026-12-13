@@ -12,7 +12,8 @@ export const runtime = "nodejs";
  * máy khách đang thấy; nếu máy chủ đã sang phần khác (gửi lặp vì mất mạng) thì
  * không kết thúc luôn phần kế. Phần cuối thì nộp cả bài và xếp hàng chấm điểm.
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const subject = await requireExamSubject(params.id);
   if (!subject) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req).catch(() => null)) as { sectionId?: unknown } | null;

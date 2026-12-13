@@ -18,7 +18,8 @@ import { AutoRefresh } from "./AutoRefresh";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Tạo khoá" };
 
-export default async function Page({ params }: { params: { courseId: string } }) {
+export default async function Page(props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const production = await getProduction(params.courseId);
   if (!production) notFound();
   const { course, courseId } = production;

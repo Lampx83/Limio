@@ -15,11 +15,12 @@ export const dynamic = "force-dynamic";
 
 type Tab = "exam" | "bank";
 
-export default async function ItemAnalyticsPage({
-  searchParams,
-}: {
-  searchParams?: { tab?: string; examId?: string; bankId?: string; expand?: string };
-}) {
+export default async function ItemAnalyticsPage(
+  props: {
+    searchParams?: Promise<{ tab?: string; examId?: string; bankId?: string; expand?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin?callbackUrl=/instructor/item-analytics");

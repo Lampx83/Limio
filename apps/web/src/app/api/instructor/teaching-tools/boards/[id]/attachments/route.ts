@@ -14,7 +14,8 @@ export const runtime = "nodejs";
 
 // POST — GV upload file trực tiếp làm đính kèm note (ảnh/pdf, ≤5MB). Học viên
 // (public) vẫn chỉ dán URL — không có route tương đương ở /api/public/boards.
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

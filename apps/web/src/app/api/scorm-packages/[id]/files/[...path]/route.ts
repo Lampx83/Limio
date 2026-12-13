@@ -30,10 +30,8 @@ const MIME: Record<string, string> = {
   ".ttf": "font/ttf",
 };
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string; path: string[] } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string; path: string[] }> }) {
+  const params = await props.params;
   // Require auth — but allow any signed-in user (SCORM content within a
   // package isn't course-scoped here). For per-course gating, callers should
   // wrap this with their own check.

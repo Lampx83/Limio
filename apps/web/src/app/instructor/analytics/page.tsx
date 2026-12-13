@@ -14,11 +14,12 @@ const ACTIVITY_EVENT_TYPES = [
   "assignment.submitted",
 ];
 
-export default async function InstructorAnalyticsPage({
-  searchParams,
-}: {
-  searchParams?: { course?: string };
-}) {
+export default async function InstructorAnalyticsPage(
+  props: {
+    searchParams?: Promise<{ course?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin?callbackUrl=/instructor/analytics");

@@ -36,8 +36,9 @@ function errorStatus(code: CustomMissionError["code"]): number {
  */
 export async function POST(
   req: Request,
-  { params }: { params: { tournamentId: string; missionId: string } },
+  props: { params: Promise<{ tournamentId: string; missionId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

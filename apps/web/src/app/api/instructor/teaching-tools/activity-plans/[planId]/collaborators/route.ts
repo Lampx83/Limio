@@ -7,10 +7,8 @@ import { listActivityPlanCollaborators } from "@feedbackme/core-lms";
  * GET /api/instructor/teaching-tools/activity-plans/[planId]/collaborators
  * List co-authors — owner or any collaborator can view.
  */
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { planId: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ planId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {

@@ -17,8 +17,9 @@ const UpdateBody = z.object({
 /** Sửa giá/thời hạn, hoặc tắt (isActive=false) 1 gói bán khoá học — chỉ admin. */
 export async function PATCH(
   req: Request,
-  { params }: { params: { courseId: string; planId: string } },
+  props: { params: Promise<{ courseId: string; planId: string }> }
 ) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

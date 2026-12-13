@@ -6,10 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
 const BodySchema = z.object({ prerequisiteSkillId: z.string().uuid() });
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     const { skill } = await getSkillDetail(params.id);
     return NextResponse.json({
@@ -23,10 +21,8 @@ export async function GET(
   }
 }
 
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const raw = await readJson(req);

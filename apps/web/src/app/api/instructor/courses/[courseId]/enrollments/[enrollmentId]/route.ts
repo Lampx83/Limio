@@ -18,8 +18,9 @@ type Status = (typeof VALID_STATUSES)[number];
 
 export async function PATCH(
   req: Request,
-  { params }: { params: { courseId: string; enrollmentId: string } },
+  props: { params: Promise<{ courseId: string; enrollmentId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -100,8 +101,9 @@ export async function PATCH(
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: { courseId: string; enrollmentId: string } },
+  props: { params: Promise<{ courseId: string; enrollmentId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

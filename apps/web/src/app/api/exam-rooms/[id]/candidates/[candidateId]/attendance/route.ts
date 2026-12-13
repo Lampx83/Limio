@@ -10,8 +10,9 @@ export const runtime = "nodejs";
 // Authz: proctor of room OR edit-round
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string; candidateId: string } },
+  props: { params: Promise<{ id: string; candidateId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

@@ -39,11 +39,12 @@ function matches(tab: Tab, r: ExamRun): boolean {
  *
  * Lấy một lần rồi lọc tại chỗ, để số trên các tab luôn khớp với danh sách.
  */
-export default async function ExamHistoryPage({
-  searchParams,
-}: {
-  searchParams: { type?: string };
-}) {
+export default async function ExamHistoryPage(
+  props: {
+    searchParams: Promise<{ type?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/exam-history");
 

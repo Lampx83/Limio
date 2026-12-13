@@ -3,10 +3,8 @@ import { deleteQuiz, updateQuiz } from "@feedbackme/core-lms";
 import { requireUserId } from "@/lib/session";
 import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
-export async function PATCH(
-  req: Request,
-  { params }: { params: { quizId: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);
@@ -20,10 +18,8 @@ export async function PATCH(
   }
 }
 
-export async function DELETE(
-  req: Request,
-  { params }: { params: { quizId: string } },
-) {
+export async function DELETE(req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const force = new URL(req.url).searchParams.get("force") === "true";

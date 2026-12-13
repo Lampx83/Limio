@@ -19,7 +19,8 @@ export const maxDuration = 120;
  * cần tải file lên lại. Dàn ý mới thay dàn ý cũ và huỷ xác nhận. Chỉ khi bài chưa có slide. Trả NDJSON như import-pptx:
  * ping* → {"type":"done","outline","warnings"} | {"type":"error","error","status"}.
  */
-export async function POST(req: Request, { params }: { params: { deckId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const deck = await prisma.liveDeck.findFirst({

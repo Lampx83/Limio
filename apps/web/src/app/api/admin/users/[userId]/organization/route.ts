@@ -6,10 +6,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** Gắn / đổi / gỡ organization của user. Body: { organizationId: string | null }. */
-export async function PUT(
-  req: Request,
-  { params }: { params: { userId: string } },
-) {
+export async function PUT(req: Request, props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

@@ -18,7 +18,8 @@ export const runtime = "nodejs";
  * Mỗi dòng một thí sinh của ca, kể cả em chưa vào thi; có mã lớp học, mã lớp
  * thi. Dùng chung cho ca trong đợt và ca lẻ. Xem listSessionRosterResults.
  */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

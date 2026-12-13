@@ -10,10 +10,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** GET — full batch + items + creator/approver (for review UI). */
-export async function GET(
-  _req: Request,
-  { params }: { params: { batchId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ batchId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -26,10 +24,8 @@ export async function GET(
 }
 
 /** DELETE — cancel a draft batch. */
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { batchId: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ batchId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

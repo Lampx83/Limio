@@ -7,13 +7,14 @@ import ManualBankPicker from "./ManualBankPicker";
 
 export const dynamic = "force-dynamic";
 
-export default async function ManualBankPickerPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; examId: string };
-  searchParams?: { sectionId?: string };
-}) {
+export default async function ManualBankPickerPage(
+  props: {
+    params: Promise<{ id: string; examId: string }>;
+    searchParams?: Promise<{ sectionId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

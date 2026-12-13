@@ -12,10 +12,8 @@ export const dynamic = "force-dynamic";
  * bundle. Authenticated only; we don't gate by enrollment here because
  * the same payload also drives instructor preview.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { quizId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const quiz = await getLearnerSafeQuiz(params.quizId);

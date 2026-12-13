@@ -8,10 +8,11 @@ import {
 import { requireUserId } from "@/lib/session";
 import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
-type Ctx = { params: { submissionId: string } };
+type Ctx = { params: Promise<{ submissionId: string }> };
 
 /** A8 — ghim bài vào e-portfolio (đã chấm hay chưa đều được), hoặc sửa câu giới thiệu. Body: { note?: string | null } */
-export async function PUT(req: Request, { params }: Ctx) {
+export async function PUT(req: Request, props: Ctx) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { note?: unknown } | null;
@@ -26,7 +27,8 @@ export async function PUT(req: Request, { params }: Ctx) {
   }
 }
 
-export async function DELETE(_req: Request, { params }: Ctx) {
+export async function DELETE(_req: Request, props: Ctx) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const r = await unpinPortfolioItem(userId, params.submissionId);

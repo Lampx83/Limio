@@ -6,7 +6,8 @@ import { publishGameEnded } from "@/lib/gameshow/bus";
 export const runtime = "nodejs";
 
 // Host kết thúc sớm bất kỳ lúc nào (lobby/running/reveal -> ended).
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireHostSession(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });

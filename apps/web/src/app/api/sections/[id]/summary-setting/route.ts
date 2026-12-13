@@ -6,7 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** Bật/tắt tự gửi tổng kết chung sau buổi của lớp: { enabled: boolean }. Chỉ người quản khoá. */
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const raw = (await readJson(req)) as { enabled?: unknown } | null;

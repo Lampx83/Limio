@@ -37,13 +37,14 @@ const STATUS_TONE: Record<RoundStatus, string> = {
   archived: "bg-amber-100 text-amber-800",
 };
 
-export default async function ExamRoundDetailPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams: { tab?: string };
-}) {
+export default async function ExamRoundDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+    searchParams: Promise<{ tab?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id)
     redirect(`/signin?callbackUrl=/instructor/exam-rounds/${params.id}`);

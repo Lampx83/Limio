@@ -9,7 +9,8 @@ export const runtime = "nodejs";
  * GET: số buổi dạy đã mở từng slide của bài giảng — { [slideId]: số buổi }. Dùng để cảnh báo khi
  * giảng viên sửa một slide tương tác đã có kết quả (H12). Chỉ chủ bài giảng.
  */
-export async function GET(_req: Request, { params }: { params: { deckId: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const deck = await prisma.liveDeck.findFirst({ where: { id: params.deckId, ...deckAccessWhere(userId) }, select: { id: true } });

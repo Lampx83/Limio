@@ -6,7 +6,8 @@ export const runtime = "nodejs";
 // GET — public snapshot: whiteboard + elements của 1 trang (không cần login).
 // ?page=N để lấy đúng trang đó; bỏ trống → trang GV đang chiếu (currentPage),
 // đảm bảo guest join giữa chừng vào đúng trang đang dạy.
-export async function GET(req: Request, { params }: { params: { code: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const board = await prisma.whiteboard.findUnique({
     where: { code: params.code.toUpperCase(), deletedAt: null },
     select: {

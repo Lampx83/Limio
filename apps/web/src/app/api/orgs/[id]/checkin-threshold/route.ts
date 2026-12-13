@@ -5,7 +5,8 @@ import { requireUserId } from "@/lib/session";
 export const runtime = "nodejs";
 
 /** PATCH /api/orgs/[id]/checkin-threshold — body: { minutes: số nguyên 5–120 }. Quản trị trường hoặc Platform Admin. */
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await req.json().catch(() => null)) as { minutes?: unknown } | null;

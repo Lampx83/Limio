@@ -15,10 +15,8 @@ const BodySchema = z.object({
   clientId: z.string().min(1).max(64).optional(),
 });
 
-export async function POST(
-  req: Request,
-  { params }: { params: { cloudId: string } }
-) {
+export async function POST(req: Request, props: { params: Promise<{ cloudId: string }> }) {
+  const params = await props.params;
   // Public endpoint — no login required (QR code submission from classroom)
   const session = await auth();
   const userId = session?.user?.id ?? null;

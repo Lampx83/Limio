@@ -5,7 +5,8 @@ import HostGameClient from "./HostGameClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function HostGameshowPage({ params }: { params: { id: string } }) {
+export default async function HostGameshowPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(`/signin?callbackUrl=/instructor/gameshow/${params.id}`);

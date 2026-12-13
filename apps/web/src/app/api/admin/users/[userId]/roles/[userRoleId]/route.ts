@@ -4,8 +4,9 @@ import { requireAdmin } from "@/lib/session";
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: { userId: string; userRoleId: string } },
+  props: { params: Promise<{ userId: string; userRoleId: string }> }
 ) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

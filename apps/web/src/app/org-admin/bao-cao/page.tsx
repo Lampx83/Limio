@@ -9,7 +9,10 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Báo cáo nhà xuất bản" };
 
 /** Báo cáo nhà xuất bản trong khu quản trị: chỉ các khoá của nhà xuất bản đang chọn. Số liệu ẩn danh, như /bao-cao. */
-export default async function OrgPublisherReportPage({ searchParams }: { searchParams: { truong?: string; course?: string; range?: string } }) {
+export default async function OrgPublisherReportPage(
+  props: { searchParams: Promise<{ truong?: string; course?: string; range?: string }> }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/bao-cao");
   const userId = session.user.id;

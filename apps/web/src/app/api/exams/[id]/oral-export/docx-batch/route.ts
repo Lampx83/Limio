@@ -24,7 +24,8 @@ const bodySchema = z.object({
 // A6.6 — Xuất Word các lượt vấn đáp đã kết thúc của 1 đề, theo lựa chọn của GV.
 // Một lượt trả về thẳng file Word; từ hai lượt trở lên trả về 1 file .zip có một
 // thư mục chứa file của từng người.
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

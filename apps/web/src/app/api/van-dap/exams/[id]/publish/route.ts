@@ -4,7 +4,8 @@ import { withVanDap } from "@/lib/vanDapApi";
 
 export const runtime = "nodejs";
 
-export function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   return withVanDap(async (userId) => {
     await publishVanDapExam(userId, params.id);
     return NextResponse.json({ ok: true });

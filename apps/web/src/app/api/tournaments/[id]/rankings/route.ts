@@ -6,10 +6,8 @@ export const dynamic = "force-dynamic";
 
 const TOP_N = 50;
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const tournament = await prisma.tournament.findUnique({
     where: { id: params.id },
     select: { id: true },

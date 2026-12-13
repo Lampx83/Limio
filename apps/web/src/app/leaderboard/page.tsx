@@ -26,11 +26,12 @@ function isPeriod(s: string | undefined): s is Period {
   return !!s && (PERIODS as string[]).includes(s);
 }
 
-export default async function LeaderboardPage({
-  searchParams,
-}: {
-  searchParams?: { period?: string; scope?: string; courseId?: string };
-}) {
+export default async function LeaderboardPage(
+  props: {
+    searchParams?: Promise<{ period?: string; scope?: string; courseId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/leaderboard");
 

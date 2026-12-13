@@ -2,10 +2,8 @@ import { NextResponse } from "next/server";
 import { ResendVerificationError, resendVerificationEmail } from "@feedbackme/core-lms";
 import { requireAdmin } from "@/lib/session";
 
-export async function POST(
-  _req: Request,
-  { params }: { params: { userId: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

@@ -19,7 +19,7 @@ import { ExamError } from "@feedbackme/core-lms";
 import { GET } from "./route";
 
 const call = (headers: Record<string, string> = {}) =>
-  GET(new Request("http://localhost:3000/api/practice-sessions/s1/audio/q1", { headers }), { params: { id: "s1", questionId: "q1" } });
+  GET(new Request("http://localhost:3000/api/practice-sessions/s1/audio/q1", { headers }), { params: Promise.resolve({ id: "s1", questionId: "q1" }) });
 
 beforeEach(() => {
   state.userId = "u1";

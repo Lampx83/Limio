@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LanguageLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
-  if (!session?.user?.id || !isLearnerRole(getActiveRole(session.user.roles ?? []))) return <>{children}</>;
+  if (!session?.user?.id || !isLearnerRole(await getActiveRole(session.user.roles ?? []))) return <>{children}</>;
   const menu = await getStudentMenuContext(session.user.id);
   return (
     <div className="flex w-full">

@@ -27,13 +27,14 @@ import { StatusBadge } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-export default async function GradingInboxPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; examId: string };
-  searchParams?: { cau?: string; deXuat?: string };
-}) {
+export default async function GradingInboxPage(
+  props: {
+    params: Promise<{ id: string; examId: string }>;
+    searchParams?: Promise<{ cau?: string; deXuat?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

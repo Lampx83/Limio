@@ -25,7 +25,7 @@ function call(opts: { turn?: string | null; file?: File | "none" } = {}) {
   const turn = opts.turn === undefined ? "2" : opts.turn;
   const qs = turn === null ? "" : `?turn=${turn}`;
   return POST(new Request(`http://localhost:3000/api/practice-sessions/s1/roleplay/q1${qs}`, { method: "POST", body: form }), {
-    params: { id: "s1", questionId: "q1" },
+    params: Promise.resolve({ id: "s1", questionId: "q1" }),
   });
 }
 

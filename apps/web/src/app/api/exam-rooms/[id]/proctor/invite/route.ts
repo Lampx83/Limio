@@ -10,10 +10,8 @@ export const runtime = "nodejs";
 // Body: { email, displayName }
 // - If email exists → assign as proctor, no email sent
 // - If not → create pending user + send invite email with reset link
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -26,7 +24,7 @@ export async function POST(
       { error: "email + displayName required" },
       { status: 400 },
     );
-  const h = headers();
+  const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? "http";
   const baseUrl = `${proto}://${host}`;

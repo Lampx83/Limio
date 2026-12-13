@@ -23,7 +23,11 @@ const STATUS = {
 } as const;
 
 /** Trang quản trị một khoá, khoá nào cũng cùng một bố cục: đầu trang, rồi các tab (thầy Lâm 12/12/2026). */
-export default async function AdminCourseDetailPage({ params, searchParams }: { params: { courseId: string }; searchParams: { xem?: string; b?: string; l?: string } }) {
+export default async function AdminCourseDetailPage(
+  props: { params: Promise<{ courseId: string }>; searchParams: Promise<{ xem?: string; b?: string; l?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   if (!(await requireAdmin())) redirect("/signin?callbackUrl=/admin/courses");
   const [row, orgs, profiles, productions] = await Promise.all([
     prisma.course.findUnique({

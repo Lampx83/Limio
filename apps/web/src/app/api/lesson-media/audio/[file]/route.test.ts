@@ -23,7 +23,7 @@ vi.mock("@/lib/storage-serve", async (importActual) => {
 const FILE = "11111111-2222-4333-8444-555555555555-1790000000000-ab12cd34ef567890";
 const get = (file: string, headers: Record<string, string> = {}) =>
   import("./route").then(({ GET }) =>
-    GET(new Request(`http://x/api/lesson-media/audio/${file}`, { headers }), { params: { file } }),
+    GET(new Request(`http://x/api/lesson-media/audio/${file}`, { headers }), { params: Promise.resolve({ file }) }),
   );
 
 describe("GET /api/lesson-media/audio/[file]", () => {

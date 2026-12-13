@@ -9,7 +9,8 @@ export const runtime = "nodejs";
  * Transcript của một video trong đoạn văn (tải lên hoặc dán link), như audio ở `assets/[file]`. Chỉ người sửa được khoá chứa đề.
  * Khoá video là `src` (đường dẫn trong nút video) nên đi qua tham số/ thân yêu cầu, không đặt trong đường dẫn URL.
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const src = new URL(req.url).searchParams.get("src") ?? "";
@@ -22,7 +23,8 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
   }
 }
 
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { src?: unknown; transcript?: unknown; alt?: unknown } | null;

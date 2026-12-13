@@ -11,11 +11,12 @@ export const dynamic = "force-dynamic";
  * Trang soạn quiz toàn màn hình: danh sách câu bên trái, vùng soạn ở giữa.
  * Thay cho khối <details> lồng trong trang bài học (chật, form bị ép hẹp).
  */
-export default async function QuizEditorPage({
-  params,
-}: {
-  params: { id: string; quizId: string };
-}) {
+export default async function QuizEditorPage(
+  props: {
+    params: Promise<{ id: string; quizId: string }>;
+  }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) redirect("/login");
 

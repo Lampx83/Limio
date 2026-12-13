@@ -10,10 +10,8 @@ export const runtime = "nodejs";
  * Long-running for large batches (≤200 candidates expected for v1);
  * future P5 work: queue via BullMQ.
  */
-export async function POST(
-  _req: Request,
-  { params }: { params: { batchId: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ batchId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

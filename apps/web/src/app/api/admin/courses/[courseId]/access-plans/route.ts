@@ -14,10 +14,8 @@ const CreateBody = z.object({
 });
 
 /** List every access plan (kể cả đã tắt) cho khoá học — chỉ admin. */
-export async function GET(
-  _req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 
@@ -26,10 +24,8 @@ export async function GET(
 }
 
 /** Tạo 1 gói bán khoá học theo thời hạn — chỉ admin (không phải instructor sở hữu khoá). */
-export async function POST(
-  req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

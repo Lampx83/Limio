@@ -12,7 +12,8 @@ export const runtime = "nodejs";
  * Duyệt/từ chối một bản góp ý AI. Body: { action: "approve"|"reject", note?, removeErrorIds?, editErrors? }.
  * Quyền: người chấm được bài nộp chứa bản góp ý này (cùng luật với chấm bài).
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as Record<string, unknown> | null;

@@ -8,13 +8,14 @@ import EmailEditorClient from "../../../admin/emails/[key]/EmailEditorClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function OrgEmailEditPage({
-  params,
-  searchParams,
-}: {
-  params: { key: string };
-  searchParams: { scope?: string };
-}) {
+export default async function OrgEmailEditPage(
+  props: {
+    params: Promise<{ key: string }>;
+    searchParams: Promise<{ scope?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/emails");
   const userId = session.user.id;

@@ -62,7 +62,9 @@ describe("LibraryView — Thư viện giáo trình", () => {
 
   it("form là GET tới đúng trang (chạy được khi chưa có JavaScript)", () => {
     const html = render();
-    expect(html).toMatch(/<form[^>]*method="get"[^>]*action="\/language\/thu-vien"/);
+    const form = html.match(/<form[^>]*>/)?.[0] ?? "";
+    expect(form).toContain('method="get"');
+    expect(form).toContain('action="/language/thu-vien"');
   });
 
   it("thẻ chưa ghi danh: tên dẫn sang /catalog, có Preview khi có bài xem thử, KHÔNG có nút Học", () => {

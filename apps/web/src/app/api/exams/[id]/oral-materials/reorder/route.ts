@@ -6,10 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** A6.1 — Body: { orderedIds: string[] } — phải là hoán vị đầy đủ tài liệu hiện có. */
-export async function PATCH(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const body = (await readJson(req)) as { orderedIds?: unknown };

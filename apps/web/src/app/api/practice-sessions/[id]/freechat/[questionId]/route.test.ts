@@ -16,7 +16,7 @@ import { POST } from "./route";
 
 const call = (body: unknown | "bad") =>
   POST(new Request("http://localhost:3000/api/practice-sessions/s1/freechat/q1", { method: "POST", body: body === "bad" ? "{not json" : JSON.stringify(body) }), {
-    params: { id: "s1", questionId: "q1" },
+    params: Promise.resolve({ id: "s1", questionId: "q1" }),
   });
 
 beforeEach(() => {

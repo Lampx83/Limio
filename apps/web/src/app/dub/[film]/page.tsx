@@ -15,7 +15,8 @@ export const metadata: Metadata = { title: "Dub the film", robots: { index: fals
  * Lồng tiếng một phim nhà Rosie. Chưa đăng nhập: về trang đăng nhập rồi quay lại đúng trang này. Đã đăng nhập mà chưa ghi danh
  * khoá miễn phí: ghi danh luôn (như sách lật, phòng nói với Rosie); khoá thu phí hoặc link mời: về trang khoá.
  */
-export default async function DubPage({ params }: { params: { film: string } }) {
+export default async function DubPage(props: { params: Promise<{ film: string }> }) {
+  const params = await props.params;
   const film = findDubFilm(params.film);
   if (!film) notFound();
   const course = await prisma.course.findUnique({ where: { slug: film.courseSlug }, select: { id: true } });
@@ -25,7 +26,7 @@ export default async function DubPage({ params }: { params: { film: string } }) 
   const userId = (await auth())?.user?.id ?? null;
   if (!userId) redirect(`/signin?callbackUrl=${encodeURIComponent(here)}`);
   if (!(await canAccessProtectedMedia(userId, [course.id]))) {
-    const h = headers();
+    const h = await headers();
     const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
     try {
       await enrollInCourse(userId, course.id, undefined, {

@@ -12,10 +12,11 @@ import { formatDate } from "@/lib/datetime";
 // thay đổi đi đường khác (GV chấm lại, học viên đổi tên hiển thị).
 export const revalidate = 300;
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 type Group = PublicPortfolio["groups"][number];
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const p = await getPublicPortfolio(params.slug);
   return {
     title: p ? `Portfolio — ${p.displayName}` : "Không tìm thấy",
@@ -29,7 +30,8 @@ const BODY_PREVIEW = 400;
 const ACCENTS = ["#ec4899", "#f59e0b", "#dc2626", "#65a30d", "#6366f1"];
 const NEUTRAL_ACCENT = "#64748b";
 
-export default async function PublicPortfolioPage({ params }: Props) {
+export default async function PublicPortfolioPage(props: Props) {
+  const params = await props.params;
   const p = await getPublicPortfolio(params.slug);
   if (!p) notFound();
 

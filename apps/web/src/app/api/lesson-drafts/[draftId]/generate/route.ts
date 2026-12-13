@@ -15,7 +15,8 @@ export const maxDuration = 300;
  * Luồng NDJSON: {"type":"start","total"} {"type":"progress","done","total","label","ok"}* {"type":"ping"}*
  * rồi {"type":"done","result"} hoặc {"type":"error","error","status"}.
  */
-export async function POST(_req: Request, { params }: { params: { draftId: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ draftId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

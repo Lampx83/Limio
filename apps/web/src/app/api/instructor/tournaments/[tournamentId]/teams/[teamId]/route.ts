@@ -14,8 +14,9 @@ const Input = z.object({ name: z.string() });
 // PATCH — giảng viên (người tạo giải hoặc admin) đổi tên một đội.
 export async function PATCH(
   req: Request,
-  { params }: { params: { tournamentId: string; teamId: string } },
+  props: { params: Promise<{ tournamentId: string; teamId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

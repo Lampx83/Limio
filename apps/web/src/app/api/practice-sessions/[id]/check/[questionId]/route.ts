@@ -24,7 +24,11 @@ export const maxDuration = 120; // câu mở: mô hình viết góp ý có thể
  * bản cũ (`feedbackReused`). Lỗi AI (chưa cấu hình, hết hạn mức, mô hình lỗi...) KHÔNG làm hỏng việc kiểm tra: kết quả vẫn
  * trả (kèm bài mẫu trong `config`) cùng `feedbackError` là mã ngắn. Toạ độ SSMMD và số mục bị lọc không ra trình duyệt.
  */
-export async function POST(req: Request, { params }: { params: { id: string; questionId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ id: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { lessonId?: unknown; restore?: unknown } | null;

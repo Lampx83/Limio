@@ -7,10 +7,8 @@ import { getPlanByShareCode, copyActivityPlan } from "@feedbackme/core-lms";
  * POST /api/instructor/teaching-tools/activity-plans/shared/[shareCode]/copy
  * Copy a plan reached via its share link into the caller's own library.
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { shareCode: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ shareCode: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {

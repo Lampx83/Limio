@@ -16,11 +16,12 @@ import BuyTokensClient from "./BuyTokensClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function AiTokensPage({
-  searchParams,
-}: {
-  searchParams?: { paid?: string; cancelled?: string };
-}) {
+export default async function AiTokensPage(
+  props: {
+    searchParams?: Promise<{ paid?: string; cancelled?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?next=/me/ai-tokens");

@@ -13,10 +13,8 @@ const ReorderSchema = z.object({
  * POST /api/instructor/teaching-tools/activity-plans/[planId]/items/reorder
  * Display-order only — does not affect which order events can be run live.
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { planId: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ planId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {

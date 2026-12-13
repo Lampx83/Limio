@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   const sessionId = query.get("s") ?? "";
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(sessionId)) return NextResponse.json({ error: "validation_failed" }, { status: 400 });
 
-  const deviceId = readQrDevice(sessionId).deviceId ?? newQrDeviceId();
+  const deviceId = (await readQrDevice(sessionId)).deviceId ?? newQrDeviceId();
   const deviceHash = hashQrDevice(deviceId);
   const userId = await requireUserId();
   const page = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/diem-danh/${sessionId}`;

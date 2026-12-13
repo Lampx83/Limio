@@ -12,7 +12,7 @@ vi.mock("@feedbackme/core-lms", () => ({ findProtectingCourseIds, findProtecting
 vi.mock("@/lib/auth", () => ({ auth }));
 
 const FILE = "u1-1790000000000-aaaa1111bbbb2222.pdf";
-const ctx = (file = FILE) => ({ params: { file } });
+const ctx = (file = FILE) => ({ params: Promise.resolve({ file }) });
 const req = () => new Request(`http://x/api/lesson-media/pdfs/${FILE}`);
 const ok = () => new NextResponse("bytes", { headers: { "cache-control": "public, max-age=604800, immutable" } });
 

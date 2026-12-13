@@ -9,7 +9,8 @@ export const runtime = "nodejs";
 // POST — chuyển trang (chỉ chế độ "annotate tài liệu", pages.length > 0).
 // Mọi client đang mở (host + guest) theo trang này qua SSE `doc.page.changed`
 // — không có nav riêng cho guest, đảm bảo cả lớp luôn xem cùng 1 trang với GV.
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

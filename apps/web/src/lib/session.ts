@@ -102,7 +102,7 @@ export async function requireExamSubject(
   // Try the candidate cookie FIRST when the route is candidate-only. This
   // matches the intent of /exam-take/ pages — instructors should hit
   // /learn/.../ not the public route. Falls through to User session otherwise.
-  const token = cookies().get(EXAM_SESSION_COOKIE)?.value;
+  const token = (await cookies()).get(EXAM_SESSION_COOKIE)?.value;
   const payload = token ? verifyExamSession(token) : null;
   const cookieOk =
     payload &&

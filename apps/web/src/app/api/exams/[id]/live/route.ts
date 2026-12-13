@@ -15,10 +15,8 @@ export const dynamic = "force-dynamic";
  * Tintin: backend is Redis Streams + Hash. Multi-container safe; clients
  * resume via Last-Event-ID (Stream id) on reconnect.
  */
-export async function GET(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return new Response("unauthorized", { status: 401 });

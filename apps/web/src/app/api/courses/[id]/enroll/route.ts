@@ -13,10 +13,8 @@ function getBaseUrl(req: Request): string {
   return host ? `${proto}://${host}` : "";
 }
 
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
@@ -68,10 +66,8 @@ export async function POST(
 }
 
 /** Học viên tự rời khoá (gỡ ghi danh). Không xoá dữ liệu: chuyển enrollment sang "dropped". */
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

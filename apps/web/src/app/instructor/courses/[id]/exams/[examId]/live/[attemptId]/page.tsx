@@ -7,11 +7,12 @@ import AttemptDetailLive from "./AttemptDetailLive";
 
 export const dynamic = "force-dynamic";
 
-export default async function ExamAttemptDrillDownPage({
-  params,
-}: {
-  params: { id: string; examId: string; attemptId: string };
-}) {
+export default async function ExamAttemptDrillDownPage(
+  props: {
+    params: Promise<{ id: string; examId: string; attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id)
     redirect(

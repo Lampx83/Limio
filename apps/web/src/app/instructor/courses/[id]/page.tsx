@@ -52,19 +52,20 @@ const STATUS_LABEL: Record<string, string> = {
   archived: "Lưu trữ",
 };
 
-export default async function InstructorCourseEditPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams?: {
-    lesson?: string;
-    tab?: string;
-    assignmentLesson?: string;
-    assignmentFilter?: string;
-    section?: string;
-  };
-}) {
+export default async function InstructorCourseEditPage(
+  props: {
+    params: Promise<{ id: string }>;
+    searchParams?: Promise<{
+      lesson?: string;
+      tab?: string;
+      assignmentLesson?: string;
+      assignmentFilter?: string;
+      section?: string;
+    }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const TAB_VALUES: EditorTab[] = [
     "overview",
     "content",
