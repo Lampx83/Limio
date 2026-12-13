@@ -43,6 +43,7 @@ IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
 # không nhắc chữ «extra limbs» (CFG 1.0 có thể còn kéo hình về phía chữ đó); soát tay là soat.extra_hands.
 CLEAN = ("Every person has a normal body with exactly two arms and two hands at all times. "
          "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen.")
+KEEP_CAP = "The old grandfather keeps his flat cap on his own head for the whole shot."
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
@@ -238,7 +239,8 @@ def lesson_body(key, seed):
     shots = LESSON_FILMS[film]["shots"]
     if part[0] == "c":
         i = int(part[1:]) - 1; c = shots[i]
-        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
+        cap = f" {KEEP_CAP}" if books.has(c["who"] or shots[0]["who"], "arthur") else ""
+        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN}{cap} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}
@@ -618,24 +620,30 @@ CLIP_AHEAD = int(os.environ.get("CLIP_AHEAD", "8"))                  # số clip
 BOOK_FILMS = None
 
 
+def film_drawn(film):
+    """Bốn khung của một phim đã xong: có tệp, và đạt hoặc đã vẽ đủ DRAWS lần (clip của khung chưa đạt vẫn bị blocked() giữ)."""
+    keys = [f"{film}-{f}" for f in FRAMES]
+    return all(st.get(k, {}).get("file") and (verdicts.get(k, {}).get("ok") or verdicts.get(k, {}).get("fails", 0) >= soat.DRAWS) for k in keys)
+
+
 def admit(everything):
-    """Danh sách việc của vòng này. Clip phim Book 2–35 chỉ vào khi ảnh đã xong hết (thầy 09/12 và 13/12/2026: «Xong phần ảnh thì đến
-    phần phim luôn»), mỗi lúc CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc. Ảnh đã vẽ đủ DRAWS lần mà chưa đạt không giữ phim lại."""
+    """Danh sách việc của vòng này. Clip phim Book 2–35 vào ngay khi phim của nó đủ bốn khung (thầy 13/12/2026: quay song song với vẽ),
+    mỗi lúc CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc."""
     global BOOK_FILMS
     if BOOK_FILMS is None: BOOK_FILMS = {code for d in books.load().values() for code in d.get("films", {})}
     parts = {k: k.rpartition("-") for k in everything}
     clips = [k for k, (film, _, part) in parts.items() if film in BOOK_FILMS and part[:1] == "c"]
     if not clips: return everything
     rest = [k for k in everything if k not in set(clips)]
-    pictures = [k for k in rest if parts[k][0] in BOOK_FILMS]
-    done = all(st.get(k, {}).get("file") and (verdicts.get(k, {}).get("ok") or verdicts.get(k, {}).get("fails", 0) >= soat.DRAWS) for k in pictures)
     started = [k for k in clips if k in st]
-    if not (done and pictures): return rest + started
     room = CLIP_AHEAD - sum(1 for k in started if not st[k].get("file") and not st[k].get("err"))
-    new = []
+    new, drawn = [], {}
     for k in clips:
         if len(new) >= room: break
-        if k not in st and not blocked(k): new.append(k)
+        if k in st: continue
+        film = parts[k][0]
+        if film not in drawn: drawn[film] = film_drawn(film)
+        if drawn[film] and not blocked(k): new.append(k)
     chosen = set(started) | set(new)
     return rest + [k for k in clips if k in chosen]
 

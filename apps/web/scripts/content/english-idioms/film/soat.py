@@ -324,6 +324,19 @@ def unreal_in_clip(path, d=None):
     return sum(unreal(look(_jpeg(path, round(d * f, 2)), ASK_REAL)) for f in REAL_AT) >= 2
 
 
+CAP_AT = (0.5, 0.75, 0.95)
+
+
+def cap_off_in_clip(key, path):
+    """Clip của cảnh có ông Arthur: đa số khung mẫu (2/3) thấy ông đầu trần. Khung đầu đã soát có mũ, nên chỉ xét nửa sau."""
+    film, part = split(key)
+    i, shots = int(part[1:]) - 1, LESSON_FILMS[film]["shots"]
+    if not books.has(shots[i]["who"] or shots[0]["who"], "arthur"): return False       # người già khác trong phim không bị tính là ông
+    frame = f"{film}-{FRAMES[i]}"
+    d = duration(path)
+    return sum(arthur_capless(frame, look(_jpeg(path, round(d * f, 2)))) for f in CAP_AT) >= 2
+
+
 def clip_faults(path):
     """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay. Rỗng là đạt. Phi thực tế (unreal_in_clip) KHÔNG nằm ở đây: xem REAL_AT."""
     d = duration(path)
@@ -392,4 +405,6 @@ def inspect(key, path):
         return problems
     heard = listen(key, path)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
-    return problems + clip_faults(path)
+    problems += clip_faults(path)
+    if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
+    return problems

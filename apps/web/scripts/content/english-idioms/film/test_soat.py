@@ -37,6 +37,34 @@ class WritingOnPaper(unittest.TestCase):
         self.assertEqual(self.inspect("she kicks a ball; exactly one person", "STOP"), ([], False))
 
 
+class CapInClips(unittest.TestCase):
+    """13/12/2026, clip thử bai618b-c4: ông cởi mũ đội cho mèo mà máy soát clip không hỏi tới mũ."""
+
+    def capless(self, caps, img="in a bakery, he holds a kitten", who="arthur_b4"):
+        film = {"bai999z": {"shots": [{"who": [who], "img": img}] * 4}}
+        seen = iter(caps)
+        with mock.patch.dict(soat.LESSON_FILMS, film), mock.patch.object(soat, "look", lambda j, q=soat.ASK: {"grandfather_cap": next(seen)}), \
+             mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), mock.patch.object(soat, "duration", lambda p: 10.0):
+            return soat.cap_off_in_clip("bai999z-c4", "x.mp4")
+
+    def test_a_cap_gone_in_most_samples_fails(self):
+        self.assertTrue(self.capless([True, False, False]))
+
+    def test_one_odd_reading_passes(self):
+        self.assertFalse(self.capless([True, False, True]))
+        self.assertFalse(self.capless([True, True, True]))
+
+    def test_a_scene_without_him_is_not_judged_even_if_another_scene_has_him(self):
+        shots = [{"who": ["arthur_b4"], "img": "x"}] * 3 + [{"who": ["june_b4"], "img": "x"}]
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(soat, "look", lambda *a, **k: {"grandfather_cap": False}), \
+             mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), mock.patch.object(soat, "duration", lambda p: 10.0):
+            self.assertFalse(soat.cap_off_in_clip("bai999z-c4", "x.mp4"))
+
+    def test_films_without_him_and_scenes_about_the_cap_are_left_alone(self):
+        self.assertFalse(self.capless([False, False, False], who="june_b4"))
+        self.assertFalse(self.capless([False, False, False], img="in a bakery, he lifts his cap"))
+
+
 class GarbledSigns(unittest.TestCase):
     """13/12/2026: biển hội chợ «COUNTDY», vỉa hè «SCRAM…» — cảnh không nhắc giấy hay biển nên câu hỏi chép chữ không được hỏi."""
 
