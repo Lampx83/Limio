@@ -7,6 +7,7 @@ nghĩa và 3 ví dụ (không có địa chỉ web); chữ chạy theo lời, h�
 
 Chạy trong ảnh Docker có Pillow, numpy, ffmpeg và phông (máy 232, ảnh vidgen-lesson:2):
     python3 ba_kieu.py <thư mục có idiom.json, bai<mã>-c1..4.mp4, doc.mp3, vidu3.wav>            → ra/v01.mp4, v03.mp4, v05.mp4, v07.mp4
+    python3 ba_kieu.py <thư mục> --kieu=v03                                 → chỉ dựng kiểu đã chọn (từ 13/12/2026 mỗi thành ngữ một kiểu)
     python3 ba_kieu.py <thư mục> --thu-tieng                                → ra/chuyen-canh.mp4: nghe thử các tiếng chuyển cảnh
     python3 ba_kieu.py <thư mục> --chuyen=ting                              → dựng với tiếng chuyển cảnh khác (xem TRANSITIONS)
     python3 ba_kieu.py <thư mục> --thu                                      → thu/*.jpg: vài khung để soát trước
@@ -924,6 +925,15 @@ def demo_transitions(work):
     print("xong tiếng thử")
 
 
+def chosen(argv):
+    """Các kiểu cần dựng: --kieu=v03 hoặc --kieu=v01,v05; không ghi thì cả bốn."""
+    named = next((a.split("=", 1)[1].split(",") for a in argv if a.startswith("--kieu=")), list(SCENES))
+    unknown = [k for k in named if k not in SCENES]
+    if unknown:
+        raise SystemExit(f"không có kiểu {unknown[0]}")
+    return named
+
+
 def main():
     global CHUYEN
     work = sys.argv[1].rstrip("/")
@@ -936,7 +946,7 @@ def main():
     if "--thu" in sys.argv:
         preview(work)
         return
-    jobs = [Process(target=render, args=(style, work)) for style in SCENES]
+    jobs = [Process(target=render, args=(style, work)) for style in chosen(sys.argv)]
     for job in jobs:
         job.start()
     for job in jobs:

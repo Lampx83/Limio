@@ -5,12 +5,14 @@ Cần lib/idiomCards.ts, lib/bookLinks.ts chép từ apps/web/src/lib.
     python3 gui_224.py
 """
 import hashlib
+import io
 import json
 import os
 import subprocess
 import sys
 import time
 import urllib.request
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -20,6 +22,8 @@ KIND = "idiom-cards"
 SENT = os.path.join(HERE, "da-gui.json")
 INSIDE = "/app/apps/web/scripts/content/english-idioms"
 ART_KIND = "idiom-art"
+SHORT_KIND = "idiom-shorts-cards"
+SHORT_SENT = os.path.join(HERE, "da-gui-the-bai.json")
 PICTURES = os.path.join(HERE, "da-gui-tranh.json")
 WEB = "http://127.0.0.1:8004"
 
@@ -65,6 +69,51 @@ def send_pictures(cards, before, call, read, now=None):
     return after
 
 
+def send_short_cards(cards, before, call, put, now=None):
+    """Chữ thẻ Book 2 trở đi cho short loại ảnh (short/anh.py): cả bộ đi một tệp, chỉ gửi khi có thẻ đổi. Trả dấu của bản 232 đang có."""
+    if not cards:
+        return before
+    data = json.dumps(cards, sort_keys=True, ensure_ascii=False).encode()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest == before:
+        return before
+    now = int(time.time()) if now is None else now
+    name, worker = "the-bai.zip", "limio-idiom-cards-224"                             # hàng đợi Vidgen không nhận tệp .json
+    packed = io.BytesIO()
+    with zipfile.ZipFile(packed, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("the-bai.json", data)
+    made = call("POST", "/jobs", {"jobs": [{"kind": SHORT_KIND, "label": "Idioms chữ thẻ cho short ảnh", "group": SHORT_KIND,
+                                            "group_label": "English Idioms: chữ cho short ảnh", "media": "audio", "params": {"built": now},
+                                            "est_seconds": 1, "gpu_plan": "none", "dedupe_key": f"{SHORT_KIND}:{digest[:12]}:{now}"}]})
+    wanted = made["jobs"][0]["id"]
+    for _ in range(20):
+        job = call("POST", "/jobs/claim", {"worker": worker, "kinds": [SHORT_KIND]}).get("job")
+        if not job:
+            return before
+        if job["id"] == wanted:
+            break
+        call("POST", f"/jobs/{job['id']}/fail", {"worker": worker, "error": "đã có bản mới hơn", "retry": False})   # việc sót lượt trước
+    else:
+        return before
+    body = packed.getvalue()
+    try:
+        link = call("POST", f"/jobs/{wanted}/upload", {"file": name, "size": len(body), "worker": worker})
+        put(link["url"], body)
+        call("POST", f"/jobs/{wanted}/uploaded", {"file": name, "worker": worker})
+        call("POST", f"/jobs/{wanted}/done", {"worker": worker,
+                                              "result": {"built": now, "name": name, "sha256": hashlib.sha256(body).hexdigest()}})
+    except OSError as e:
+        call("POST", f"/jobs/{wanted}/fail", {"worker": worker, "error": f"chưa gửi được: {e}"[:300], "retry": False})
+        raise
+    return digest
+
+
+def put_file(url, data):
+    request = urllib.request.Request(url, data=data, method="PUT", headers={"Content-Length": str(len(data)), "Content-Type": "application/zip"})
+    with urllib.request.urlopen(request, timeout=600) as r:
+        r.read()
+
+
 def read_picture(url):
     with urllib.request.urlopen(WEB + url, timeout=60) as r:
         data = r.read()
@@ -86,19 +135,24 @@ def keep(path, data):
     os.replace(path + ".tmp", path)
 
 
-def read_cards():
+def in_media_image(sql_file, script, out_name):
+    """Đọc bài học từ CSDL bằng `sql_file` rồi cho `script` (tsx) đổi ra media/the/`out_name`. Trả nội dung tệp đó."""
     os.makedirs(os.path.join(ROOT, "media", "the"), exist_ok=True)
-    live = os.path.join(ROOT, "media", "the", "b1-live.json")
-    with open(os.path.join(HERE, "b1.sql"), "rb") as sql, open(live, "wb") as out:
+    live = os.path.join(ROOT, "media", "the", out_name.replace(".json", "-live.json"))
+    with open(os.path.join(HERE, sql_file), "rb") as sql, open(live, "wb") as out:
         subprocess.run(["docker", "exec", "-i", "feedbackme-postgres-1", "psql", "-U", "feedbackme", "-d", "feedbackme", "-At"],
                        stdin=sql, stdout=out, check=True, timeout=120)
     mounts = [f"{ROOT}:{INSIDE}"] + [f"{HERE}/lib/{n}:/app/apps/web/src/lib/{n}:ro" for n in ("idiomCards.ts", "bookLinks.ts")]
     subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
                     *[x for m in mounts for x in ("-v", m)], "--entrypoint", "sh", "limio-idiom-media:2", "-c",
-                    f"cd /app/apps/web && npx tsx {INSIDE}/the/cards-data.ts {INSIDE}/media/the/b1-live.json {INSIDE}/media/the/the.json"],
+                    f"cd /app/apps/web && npx tsx {INSIDE}/the/{script} {INSIDE}/media/the/{os.path.basename(live)} {INSIDE}/media/the/{out_name}"],
                    check=True, timeout=600, stdout=subprocess.DEVNULL)
-    with open(os.path.join(ROOT, "media", "the", "the.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "media", "the", out_name), encoding="utf-8") as f:
         return json.load(f)
+
+
+def read_cards():
+    return in_media_image("b1.sql", "cards-data.ts", "the.json")
 
 
 def main():
@@ -117,6 +171,11 @@ def main():
         if had is not None:
             n = sum(1 for code, url in pictures.items() if had.get(code) != url)
             print(time.strftime("%m-%d %H:%M"), "đã gửi tranh của", n, "thẻ sang 232", flush=True)
+    had = load(SHORT_SENT)
+    sig = send_short_cards(in_media_image("bai.sql", "cards-short.ts", "the-bai.json"), had, call, put_file)
+    if sig != had:
+        keep(SHORT_SENT, sig)
+        print(time.strftime("%m-%d %H:%M"), "đã gửi chữ thẻ Book 2 trở đi cho short ảnh", flush=True)
 
 
 if __name__ == "__main__":
