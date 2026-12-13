@@ -579,6 +579,16 @@ class SignsAreNoReasonToRewrite(unittest.TestCase):
         self.assertTrue(self.due([worker.soat.SCRIBBLE, "người: thấy 3, kịch bản 2"], False))
 
 
+    def test_a_frame_stuck_on_garbled_signs_moves_to_a_plain_place(self):
+        import doi_canh
+        with mock.patch.object(worker.soat, "paper_scene", lambda k: False), mock.patch.object(doi_canh, "plain_place", return_value=({"x": 1}, [1, 2])), \
+             mock.patch.object(worker, "adopt_scene") as adopt, mock.patch.object(worker, "save"), \
+             mock.patch.dict(worker.verdicts, {"bai999a-F": {"ok": False, "fails": 3, "tries": 3}}):
+            worker.redo_scene("bai999a-F", [worker.soat.SCRIBBLE])
+            self.assertEqual(worker.verdicts["bai999a-F"]["tries"], 0)
+        self.assertEqual([c.args[0] for c in adopt.call_args_list], ["bai999a-F", "bai999a-T"])
+
+
 class BlankPaperTest(unittest.TestCase):
     def prompt(self, img):
         film = {"bai999z": {"shots": [{"who": [], "ref": None, "img": img}]}}

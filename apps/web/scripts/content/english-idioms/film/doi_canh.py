@@ -165,6 +165,57 @@ def find(code):
     return (path, data, data["films"][code]) if code in data.get("films", {}) else None
 
 
+# Nơi hay bị vẽ thêm biển chữ méo → nơi trơn cùng nghĩa (thử nền hội chợ 13/12: đổi nơi sạch 9/10, đề cũ 1/10)
+PLAIN_PLACES = {
+    "at the county fair": "on a grassy field beside plain striped tents and balloons",
+    "at the outdoor fruit market": "on a grassy yard beside a wooden table piled with fresh fruit",
+    "in a bright grocery store aisle": "in a home pantry with plain jars and baskets of fruit",
+    "in a small warm bakery": "in a cozy home kitchen with fresh bread on a wooden table",
+    "at the neighborhood diner": "in a cozy home dining nook with a checkered tablecloth",
+    "at the bus stop on a sunny street": "on a sunny grassy country lane",
+    "on a quiet city sidewalk": "on a quiet garden path beside a low white fence",
+    "in a bicycle repair shop": "in a tidy garage with plain bare walls",
+    "in the cozy public library": "in a cozy reading room with soft armchairs",
+}
+
+
+def move_to_plain_place(film, i, passed):
+    """Đổi nơi chốn của cảnh i cùng cả nhóm dựng chung một ảnh gốc; trả chỉ số cảnh đã đổi. Trong nhóm đã có khung được nhận
+    (`passed(j)`) thì thôi: đổi một mình khung này sẽ lệch nền."""
+    shots = film["shots"]
+    root = FRAMES.index(shots[i]["ref"]) if shots[i].get("ref") else i
+    group = [root] + [j for j, s in enumerate(shots) if s.get("ref") == FRAMES[root]]
+    place = shots[root]["img"].split(",")[0]
+    new = PLAIN_PLACES.get(place.lower())
+    if not new or any(passed(j) for j in group):
+        return []
+    changed = [j for j in group if shots[j]["img"].split(",")[0] == place]
+    for j in changed:
+        shots[j]["img"] = new + shots[j]["img"][len(place):]
+    return changed
+
+
+def save_book(path, data):
+    if not os.path.exists(f"{path}.{STAMP}"):
+        shutil.copy2(path, f"{path}.{STAMP}")
+    with open(path + ".moi", "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(path + ".moi", path)
+
+
+def plain_place(key, passed):
+    """(phim, chỉ số cảnh đã đổi sang nơi trơn) cho khung `key`; `passed(mã khung)`. Ghi vào books/bNN.json khi có đổi."""
+    code, i = split(key)
+    found = find(code) if i is not None else None
+    if not found:
+        return None, []
+    path, data, film = found
+    changed = move_to_plain_place(film, i, lambda j: passed(f"{code}-{FRAMES[j]}"))
+    if changed:
+        save_book(path, data)
+    return film, changed
+
+
 def rewrite(key, reasons, ask=None, anew=False):
     """Viết lại cảnh của khung `key` trong books/bNN.json. Trả phim mới, hoặc None."""
     code, i = split(key)
@@ -174,11 +225,7 @@ def rewrite(key, reasons, ask=None, anew=False):
     path, data, film = found
     if not rewrite_shot(film, i, data["outfits"], reasons, ask, anew):
         return None
-    if not os.path.exists(f"{path}.{STAMP}"):
-        shutil.copy2(path, f"{path}.{STAMP}")
-    with open(path + ".moi", "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
-    os.replace(path + ".moi", path)
+    save_book(path, data)
     return film
 
 
