@@ -239,6 +239,7 @@ def render_film(f, cast, book, outfits, idiom, meaning):
         else:
             img = f"{sub(s['place'])}, {sub(s['action'])}; {count}"
             who, ref = [var(m) for m in members], None
+            img = books.name_missing(img, who, outfits)            # Qwen quên tả người thứ ba: ảnh ra hai người giống nhau
         speaker = ids[s["speaker"]]
         voice = BY_KEY["nv_" + speaker]["voice"]
         shots_out.append(dict(who=who, ref=ref, img=img, before=sub(s["before"]), voice=voice, en=s["line"].strip(), after=sub(s["after"])))

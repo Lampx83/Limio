@@ -47,6 +47,28 @@ def has(who_list, name):
     return any(base(w) == name for w in who_list)
 
 
+def name_missing(img, who, outfits):
+    """Lời tả phải gọi đủ mọi nhân vật trong `who`: thiếu một người mà vẫn đếm đủ thì máy vẽ chép thêm người khác (13/12/2026, bai606d-P)."""
+    head, sep, count = img.rpartition("; exactly ")
+    if not sep:
+        head, count = img, ""
+    extra = []
+    for w in who:
+        tag = outfits[base(w)]["tag"]
+        if tag.lower() in head.lower():
+            continue
+        noun = re.split(r" (?:in|with|wearing) ", tag)[0].split()[-1]
+        short = re.search(rf"\bthe {re.escape(noun)}\b(?![\w'’])(?! (?:in|with|wearing) )", head, re.I)       # gọi tắt «The grandfather»
+        if short:
+            head = head[:short.start()] + tag + head[short.end():]
+            continue
+        verb = {"dog": "sits close by", "cat": "sits close by", "parrot": "perches close by", "pony": "stands close by"}.get(PETS.get(base(w)))
+        extra.append(f"and {tag} {verb or 'stands close by and smiles'}")
+    if extra:
+        head = f"{head.rstrip(' .')}, {', '.join(extra)}"
+    return head + sep + count
+
+
 def load():
     """{số Book: dữ liệu} của mọi tệp books/bNN.json có sẵn."""
     out = {}

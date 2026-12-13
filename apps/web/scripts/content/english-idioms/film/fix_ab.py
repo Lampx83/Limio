@@ -1,4 +1,4 @@
-"""Sửa đề đã lưu trong books/bNN.json còn chữ A/B/C trần (13/12/2026), và cho vẽ lại đúng những khung bị đổi. Chạy trên 232, dừng
+"""Sửa đề đã lưu trong books/bNN.json còn chữ A/B/C trần hoặc quên tả một nhân vật (13/12/2026), và cho vẽ lại đúng những khung bị đổi. Chạy trên 232, dừng
 idiom-books-film trước. Tệp kịch bản và trạng thái cũ được chép sang tên khác; khung cũ do soat.sweep cất sang .bo<hạt giống>.
 
   python3 fix_ab.py                     # chỉ liệt kê
@@ -66,6 +66,7 @@ def fix_film(film, outfits):
         ids = dict(zip("ABC", list(pair) + ([third] if third and i == 3 else [])))
         tags = {k: outfits[books.base(w)]["tag"] for k, w in ids.items()}
         new = {"img": fix_img(s["img"], tags, members), "before": fill(s["before"], tags), "after": fill(s["after"], tags)}
+        new["img"] = books.name_missing(new["img"], s["who"], outfits)
         diff = [k for k in new if new[k] != s[k]]
         if diff:
             s.update(new)
