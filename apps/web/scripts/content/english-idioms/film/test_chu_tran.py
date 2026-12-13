@@ -71,6 +71,33 @@ class Heads(unittest.TestCase):
             books.load = old
 
 
+class AnimalCount(unittest.TestCase):
+    """13/12/2026: đề có chó, ao vịt hay gấu bông mà sổ ghi 0 con vật thì ảnh đúng bị loại mãi (bai612f-T: 19 lượt)."""
+
+    def head(self, img, heads=(2, 0), who=("claire_b2", "ben_b2"), ref=None, first=""):
+        shots = [dict(who=list(who), ref=None, img=first or img), dict(who=list(who), ref=ref, img=img)]
+        return books.head(dict(heads=[list(heads)] * 2, shots=shots), 1)
+
+    def test_an_animal_or_stuffed_toy_outside_the_cast_is_not_counted_exactly(self):
+        for img in ("on a beach, they stand as a golden retriever brings a wet ball",
+                    "at the town park by the duck pond, he holds a soft ball",
+                    "in a room, she holds a box while he sits hugging a soft toy",
+                    "in a room, he holds a teddy bear"):
+            self.assertEqual(self.head(img), (2, (0, 99)), img)
+
+    def test_the_cast_pet_alone_is_still_counted(self):
+        pet = ("claire_b2", "biscuit_b2")
+        self.assertEqual(self.head("she pats the scruffy mongrel dog; exactly one person and one dog", (1, 1), pet), (1, 1))
+        self.assertEqual(self.head("they play with a soft toy car and a ball"), (2, 0))
+
+    def test_an_edited_frame_keeps_the_animals_of_its_source(self):
+        shots = [dict(who=["claire_b2"], ref=None, img="x"), dict(who=["claire_b2"], ref=None, img="a golden retriever runs"),
+                 dict(who=[], ref="F", img="the same scene, she smiles")]
+        self.assertEqual(books.head(dict(heads=[[1, 0]] * 3, shots=shots), 2), (1, (0, 99)))
+        shots = [dict(who=["claire_b2"], ref=None, img="a golden retriever runs"), dict(who=[], ref="den", img="the same scene, she smiles")]
+        self.assertEqual(books.head(dict(heads=[[1, 0]] * 2, shots=shots), 1), (1, (0, 99)))
+
+
 class StoredScripts(unittest.TestCase):
     """Kịch bản lưu trong books/ không còn chỗ nào fix_ab phải sửa."""
 
