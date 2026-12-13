@@ -228,7 +228,7 @@
       "grace_b20"
      ],
      "ref": null,
-     "img": "at the county fair, the tiny boy in a green hooded sweatshirt with khaki shorts lies on the grass with a toy truck parked directly under a picnic table while the policewoman in a pink utility jacket kneels pointing at the truck.; exactly two people",
+     "img": "on a grassy field beside plain striped tents and balloons, the tiny boy in a green hooded sweatshirt with khaki shorts lies on the grass with a toy truck parked directly under a picnic table while the policewoman in a pink utility jacket kneels pointing at the truck.; exactly two people",
      "before": "the tiny boy in a green hooded sweatshirt with khaki shorts crawls under the table to hide the truck from view.",
      "voice": "a firm friendly American policewoman",
      "en": "The truck is under the table.",
@@ -636,7 +636,7 @@
       "arthur_b20"
      ],
      "ref": null,
-     "img": "at the county fair, the bearded grandfather in a sky blue flannel shirt wearing his cap waves goodbye to a giant stuffed bear while the petite woman in a brown tweed blazer holds the parrot with an olive blue denim bandana's foot to keep them from running back.; exactly two people and one parrot",
+     "img": "on a grassy field beside plain striped tents and balloons, the bearded grandfather in a sky blue flannel shirt wearing his cap waves goodbye to a giant stuffed bear while the petite woman in a brown tweed blazer holds the parrot with an olive blue denim bandana's foot to keep them from running back.; exactly two people and one parrot",
      "before": "the bearded grandfather in a sky blue flannel shirt and the petite woman in a brown tweed blazer stand together as a giant teddy bear is placed back in its booth.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Let us close the door on that bear.",
@@ -1063,7 +1063,7 @@
       "grace_b20"
      ],
      "ref": null,
-     "img": "at the county fair, the policewoman in a pink utility jacket stands near a spinning ride, breathing fast while the round grandmother in an orange gingham blouse gently pats the policewoman in a pink utility jacket's arm.; exactly two people",
+     "img": "on a grassy field beside plain striped tents and balloons, the policewoman in a pink utility jacket stands near a spinning ride, breathing fast while the round grandmother in an orange gingham blouse gently pats the policewoman in a pink utility jacket's arm.; exactly two people",
      "before": "the policewoman in a pink utility jacket paces back and forth looking very worried.",
      "voice": "a soft cheerful elderly American woman",
      "en": "Take a breath and relax your shoulders.",
@@ -1072,7 +1072,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: the round grandmother in an orange gingham blouse holds a spilled ice cream cone while the policewoman in a pink utility jacket gasps and waves arms wildly.; exactly two people",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the round grandmother in an orange gingham blouse holds a spilled ice cream cone while the policewoman in a pink utility jacket gasps and waves arms wildly.; exactly two people",
      "before": "the policewoman in a pink utility jacket sees the mess and starts shouting with hands in the air.",
      "voice": "a firm friendly American policewoman",
      "en": "Just don't have a cow about it.",
@@ -2379,7 +2379,7 @@
       "dalton_b20"
      ],
      "ref": null,
-     "img": "at the county fair, the petite woman in a brown tweed blazer tries to spin a giant carnival wheel with one hand while the tall man in a burgundy corduroy blazer holds a rope attached to it.; exactly two people",
+     "img": "on a grassy field beside plain striped tents and balloons, the petite woman in a brown tweed blazer tries to spin a giant carnival wheel with one hand while the tall man in a burgundy corduroy blazer holds a rope attached to it.; exactly two people",
      "before": "the petite woman in a brown tweed blazer pushes hard on the wheel while the tall man in a burgundy corduroy blazer stands still holding the rope.",
      "voice": "a careful slightly anxious American woman",
      "en": "I cannot pull a fast one.",
