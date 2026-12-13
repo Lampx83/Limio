@@ -2,7 +2,7 @@
 """Dữ liệu cho trang «Duyệt nhanh» (duyet.html), chạy trên 232.
 
 Đọc kịch bản bản đang chạy (~/idiom-film/code-b/film/books/bNN.json) và ảnh, phim hiện có (out-b),
-ghi ra OUT (mặc định ~/idiom-duyet/out): duyet.html, duyet/index.json, duyet/bNN.json, duyetm/* (ảnh, phim bản nhẹ).
+ghi ra OUT (mặc định ~/idiom-duyet/out): duyet.html, duyet/index.json, duyet/bNN.json, duyetm/* (ảnh giữ cỡ gốc tới 1920 px, phim tới 1280 px).
 Tên tệp nhẹ mang mã băm nội dung tệp gốc: ảnh vẽ lại là tệp mới, trang tự đưa cảnh về «chờ duyệt».
 Chỉ đọc thư mục phim. Mô tả tiếng Việt do Qwen trên 232 dịch, nhớ lại ở OUT/../dich.json.
 
@@ -39,8 +39,8 @@ def light(kind, src, code, part):
     if not os.path.isfile(dst):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         tmp = dst + ".tam." + ext
-        args = ["-vf", "scale=960:-2", "-frames:v", "1", "-q:v", "5"] if kind == "f" else [
-            "-vf", "scale=854:-2", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart"]
+        args = ["-vf", "scale='min(1920,iw)':-2", "-frames:v", "1", "-q:v", "3"] if kind == "f" else [
+            "-vf", "scale='min(1280,iw)':-2", "-c:v", "libx264", "-crf", "27", "-preset", "veryfast", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart"]
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, *args, tmp], check=True)
         os.replace(tmp, dst)
     return rel
