@@ -6,6 +6,8 @@ fake.call = lambda *a, **k: None
 sys.modules["vidgen"] = fake
 os.environ["FILM_OUT"] = tempfile.mkdtemp()
 
+from unittest import mock
+
 import worker
 from worker import media_of
 
@@ -521,6 +523,20 @@ class ClipsAfterImagesTest(unittest.TestCase):
 
     def test_other_clips_are_left_alone(self):
         self.assertIn("fam-rosie_b9-c2", worker.admit(self.keys + ["fam-rosie_b9-c2"]))
+
+
+class BlankPaperTest(unittest.TestCase):
+    def prompt(self, img):
+        film = {"bai999z": {"shots": [{"who": [], "ref": None, "img": img}]}}
+        with mock.patch.dict(worker.LESSON_FILMS, film):
+            return worker.frame_parts("bai999z-den")[0]
+
+    def test_paper_and_books_are_asked_to_be_blank(self):
+        self.assertIn(worker.BLANK_PAPER, self.prompt("she balances a giant paper bill"))
+        self.assertIn(worker.BLANK_PAPER, self.prompt("he opens a big book"))
+
+    def test_other_scenes_are_left_as_written(self):
+        self.assertNotIn(worker.BLANK_PAPER, self.prompt("she kicks a ball"))
 
 
 if __name__ == "__main__":

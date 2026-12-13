@@ -17,7 +17,7 @@ Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3
 chặn thật vẫn là soát rồi sinh lại.
 Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, collections, json, os, subprocess, time, urllib.request
+import base64, collections, json, os, re, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
@@ -77,6 +77,10 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
        '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
        'false if his hair is short and neat or hidden, null if there is no such man>}')
+# Chỉ hỏi ở cảnh có giấy, sách, biển: hỏi chép lại chữ thì ít báo nhầm hơn hỏi «có chữ không» (thử 13/12: trúng 5/5, câu cũ nhầm 2–3/5)
+ASK_WRITING = ('Answer with JSON only: {"words": <copy the letters or words written on any big paper, book, card or sign near the camera that a viewer would try to read; '
+               'use "" if there are none, or if it only shows plain lines, shapes or pictures>}')
+SCRIBBLE = "chữ méo trên giấy, sách, biển"
 ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
@@ -360,6 +364,14 @@ def arthur_bushy(key, seen):
     return has_arthur and seen.get("grandfather_bushy_hair") is True
 
 
+def paper_scene(key):
+    import kiem_de
+    film, part = split(key)
+    shots = LESSON_FILMS.get(film, {}).get("shots") or []
+    i = FRAMES.index(part) if part in FRAMES else None
+    return i is not None and i < len(shots) and kiem_de.has_paper(shots[i].get("img"))
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
@@ -367,6 +379,7 @@ def inspect(key, path):
         problems = judge(EXPECT[key], seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
         if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
+        if paper_scene(key) and re.search(r"[A-Za-z]{3}", str(look(_jpeg(path), ASK_WRITING).get("words") or "")): problems.append(SCRIBBLE)
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
         if DANGER not in problems and has_child(key) and look(_jpeg(path), ASK_FIRE).get("fire") is True: problems.append(DANGER)
         return problems
