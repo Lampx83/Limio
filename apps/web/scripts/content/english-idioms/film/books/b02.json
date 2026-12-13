@@ -410,7 +410,7 @@
       "pepper_b2"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the young woman with braids in a purple silk wrap dress holds two jars of pickles while the African gray parrot with a navy blue bandana holds a bag of chips, and they both place their items on separate scales on the counter.; exactly one person and one parrot",
+     "img": "in a bright grocery store aisle, the young woman with braids in a purple silk wrap dress holds two jars of pickles while the African gray parrot with a navy blue bandana holds a plain orange bag of chips, and they both place their items on separate scales on the counter.; exactly one person and one parrot",
      "before": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana look at the total bill and then look at each other with a confused shrug.",
      "voice": "a confident young American woman, lively voice",
      "en": "We split the cost for everything we picked.",
@@ -848,11 +848,11 @@
       "oscar_b2"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap sits on a stool with legs hanging straight down while the short sturdy boy in a yellow hooded track jacket tries to squeeze onto the same tiny stool, both wearing oversized coats.; exactly two people",
-     "before": "the tall bearded grandfather in an orange tweed cap gestures to the empty stool next to him with a wide smile.",
+     "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap and the short sturdy boy in a yellow hooded track jacket share one tiny stool in oversized coats; exactly two people",
+     "before": "the first 3 silent seconds",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Make yourself at home.",
-     "after": "the short sturdy boy in a yellow hooded track jacket shrinks his body and slides down until he is almost on the floor."
+     "after": "the reaction in the last 2 seconds"
     },
     {
      "who": [
@@ -906,6 +906,48 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "chữ méo trên giấy, sách, biển"
+     ],
+     "who": [
+      "arthur_b2",
+      "oscar_b2"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap sits on a stool with legs hanging straight down while the short sturdy boy in a yellow hooded track jacket tries to squeeze onto the same tiny stool, both wearing oversized coats.; exactly two people",
+     "before": "the tall bearded grandfather in an orange tweed cap gestures to the empty stool next to him with a wide smile.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Make yourself at home.",
+     "after": "the short sturdy boy in a yellow hooded track jacket shrinks his body and slides down until he is almost on the floor."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "chữ méo trên giấy, sách, biển"
+     ],
+     "who": [
+      "arthur_b2",
+      "oscar_b2"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap sits on a large soft beanbag with the short sturdy boy in a yellow hooded track jacket cuddling beside him; exactly two people",
+     "before": "the first 3 silent seconds",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Make yourself at home.",
+     "after": "the reaction in the last 2 seconds"
+    }
    ]
   },
   "bai608b": {
@@ -998,8 +1040,8 @@
       "pepper_b2"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the tall lanky man in an olive green linen suit wears giant plastic hands on his feet while the African gray parrot with a navy blue bandana balances a tiny hat on a real hand held up by a toy.; exactly one person and one parrot",
-     "before": "the tall lanky man in an olive green linen suit trips over his own feet as he walks with the giant gloves.",
+     "img": "in a sunny school classroom, the tall lanky man in an olive green linen suit happily swings a giant soft foam glove shaped like a hand while the African gray parrot with a navy blue bandana perches on its thumb; exactly one person and one parrot",
+     "before": "the tall lanky man in an olive green linen suit waves the giant foam glove.",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "Those giant things go hand in hand.",
      "after": "the African gray parrot with a navy blue bandana tilts head at the silly feet."
@@ -1494,8 +1536,8 @@
       "june_b2"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the small round grandmother in a sky blue denim overall dress holds a handmade card while the scruffy mongrel with a green bandana sits on the small round grandmother in a sky blue denim overall dress's lap holding a single flower.; exactly two people and one dog",
-     "before": "the small round grandmother in a sky blue denim overall dress opens the card, then the scruffy mongrel with a green bandana offers the flower.",
+     "img": "in a bicycle repair shop, the woman with a chestnut ponytail in a mustard velvet blazer hands a handmade card to the small round grandmother in a sky blue denim overall dress, who sits smiling with the scruffy mongrel with a green bandana on her lap holding a single flower; exactly two people and one dog",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer holds out the card to the small round grandmother in a sky blue denim overall dress.",
      "voice": "a soft cheerful elderly American woman",
      "en": "the thought counts",
      "after": "the small round grandmother in a sky blue denim overall dress hugs the scruffy mongrel with a green bandana and smiles at the card."
@@ -1521,6 +1563,29 @@
    ],
    "review": [
     "line 4: 'the thought counts' is an incomplete and unnatural variation of the idiom for a child's dialogue; it should be the full phrase 'it's the thought that counts' to match the lesson's definition."
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "đề bỏ sót một người"
+     ],
+     "who": [
+      "claire_b2",
+      "biscuit_b2",
+      "june_b2"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the small round grandmother in a sky blue denim overall dress holds a handmade card while the scruffy mongrel with a green bandana sits on the small round grandmother in a sky blue denim overall dress's lap holding a single flower.; exactly two people and one dog",
+     "before": "the small round grandmother in a sky blue denim overall dress opens the card, then the scruffy mongrel with a green bandana offers the flower.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "the thought counts",
+     "after": "the small round grandmother in a sky blue denim overall dress hugs the scruffy mongrel with a green bandana and smiles at the card."
+    }
    ]
   },
   "bai608f": {
@@ -2264,11 +2329,11 @@
       "arthur_b2"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap stand looking at a fixed bicycle while the tall bearded grandfather in an orange tweed cap gestures with open hands.; exactly two people",
-     "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap look at the broken bike parts on the floor.",
+     "img": "in a bicycle repair shop, the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap smile at the repaired bicycle on the floor; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap look at the bicycle with hope",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "It is finally ready after so much waiting.",
-     "after": "the broad man with ginger hair in a lavender checkered shirt nods happily and pats the shiny bike."
+     "after": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap hug the bicycle gently"
     },
     {
      "who": [],
@@ -2310,6 +2375,28 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "chữ méo trên giấy, sách, biển"
+     ],
+     "who": [
+      "ben_b2",
+      "arthur_b2"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap stand looking at a fixed bicycle while the tall bearded grandfather in an orange tweed cap gestures with open hands.; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap look at the broken bike parts on the floor.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "It is finally ready after so much waiting.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt nods happily and pats the shiny bike."
+    }
    ]
   },
   "bai606a": {

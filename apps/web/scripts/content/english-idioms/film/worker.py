@@ -594,6 +594,7 @@ def redo_scene(key, problems):
         import doi_canh                                             # bản chạy Book 1 không có: phim Book 1 viết tay
         entry = verdicts.get(key) or {}
         if not doi_canh.due(key, entry): return
+        if problems == [soat.SCRIBBLE] and not soat.paper_scene(key): return      # biển nền: viết lại cảnh không xoá được, chỉ đổi hạt giống
         film = doi_canh.rewrite(key, problems)
     except Exception as e:                                          # Qwen bận hay viết không đạt: lần trượt sau thử lại
         print("chưa đổi được đề", key, type(e).__name__, str(e)[:200], flush=True); return
@@ -716,8 +717,17 @@ def item_of(key):
     return "portraits" if key.startswith("nv_") else "live" if key.startswith("fam-") else "film"
 
 
+CLIP_BACKLOG = 4                                                    # chừng này clip dựng xong chưa soát thì soát trước khi dựng tiếp
+
+
+def review_now(waiting):
+    """Mục soát ngay ở đầu vòng: khung (clip và khung sau đang chờ nó); không có khung thì clip, khi đã dồn đủ CLIP_BACKLOG."""
+    pictures = [k for k in waiting if "-c" not in k]
+    return pictures or (waiting if len(waiting) >= CLIP_BACKLOG else [])
+
+
 def serve_keys(keys, shots):
-    """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) dành cho lúc không có việc sinh."""
+    """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) làm lúc không có việc sinh, hoặc khi dồn đủ CLIP_BACKLOG."""
     global PUMP
     PUMP = lambda: pump_images(keys)
     failed, sent = {}, None                                         # mục máy soát vừa không chạy được: thử lại sau 10 phút
@@ -741,7 +751,7 @@ def serve_keys(keys, shots):
         close_notes()
         pump_images(keys)
         waiting = unchecked(keys)
-        if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó
+        if check(review_now(waiting)): continue
         try: enqueue(keys)
         except OSError as e: print("xếp việc lỗi, thử lại:", e, flush=True); time.sleep(60); continue
         pending = soat.order([k for k in keys if not st.get(k, {}).get("file") and not st.get(k, {}).get("err") and not via_api(k)], verdicts, md5)

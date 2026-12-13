@@ -134,6 +134,7 @@ def rewrite_shot(film, i, outfits, reasons, ask=None, anew=False):
     new, bad = ask(prompt, lambda o: check_answer(film, i, o, tags, film["idiom"]))
     if bad or new is None:
         return False
+    new = dict(new, **{k: books.mark_bare(new[k]) for k in ("action", "before", "after")})       # «A and B» trần → {A}, {B}
     img, head = render(film, i, new, tags)
     film.setdefault("old_shots", []).append(dict(i=i, heads=film["heads"][i], why=reasons, **shot))
     shot.update(img=img, before=fill(new["before"], tags), after=fill(new["after"], tags))

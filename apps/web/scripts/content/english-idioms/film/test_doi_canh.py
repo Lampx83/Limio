@@ -110,6 +110,17 @@ class OneShot(unittest.TestCase):
         self.assertIn("one shared action", seen[0])
 
 
+class BareLetters(unittest.TestCase):
+    """13/12/2026, bai609f: Qwen viết «A and B hug the bicycle» ở lời tả clip, chữ trần lọt vào kịch bản."""
+
+    def test_bare_letters_in_the_clip_texts_become_the_characters(self):
+        f = film()
+        new = {"action": "{A} points at a red ball held by {B}", "before": "A and B look at it", "after": "A hugs B", "animals": 0}
+        self.assertTrue(doi_canh.rewrite_shot(f, 0, OUTFITS, [], lambda p, check: (new, check(new))))
+        self.assertEqual(f["shots"][0]["before"], f"{TAGS['A']} and {TAGS['B']} look at it")
+        self.assertEqual(f["shots"][0]["after"], f"{TAGS['A']} hugs {TAGS['B']}")
+
+
 class Hazard(unittest.TestCase):
     """Thầy 10/12/2026: không vẽ trẻ em trong cảnh nguy hiểm. Cảnh như vậy bị giữ lại, không vẽ và không dựng clip, đến khi viết lại."""
 

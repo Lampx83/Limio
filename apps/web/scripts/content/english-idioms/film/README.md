@@ -19,7 +19,7 @@ Lời thầy nhắn phiên Vidgen, chuyển qua phiên điều phối: «1 đế
 
 ## Clip phim sách (13/12/2026)
 
-Clip đứng cuối danh sách của `book_keys.py`; `worker.admit` cho clip của một phim vào hàng ngay khi phim đó đủ bốn khung (đạt, hoặc đã vẽ đủ `DRAWS` lần; thầy chốt quay song song với vẽ, 13/12/2026), mỗi lúc `CLIP_AHEAD` = 8 đoạn. Khung chưa đạt thì riêng clip của khung đó chờ.
+Clip đứng cuối danh sách của `book_keys.py`; `worker.admit` cho clip của một phim vào hàng ngay khi phim đó đủ bốn khung (đạt, hoặc đã vẽ đủ `DRAWS` lần; thầy chốt quay song song với vẽ, 13/12/2026), mỗi lúc `CLIP_AHEAD` = 8 đoạn. Clip dựng xong được soát khi dồn đủ `CLIP_BACKLOG` = 4 đoạn (hoặc lúc máy rảnh). Khung chưa đạt thì riêng clip của khung đó chờ.
 Muốn tạm không quay: đặt tệp `~/idiom-film/giu-clip-chan-dung` rồi khởi động lại dịch vụ (giữ cả clip chân dung lẫn clip phim).
 Một đoạn 10 giây Full HD mất khoảng 7 phút trên 232 (đo Book 1), và trong lúc quay 232 không vẽ ảnh.
 
