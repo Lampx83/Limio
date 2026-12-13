@@ -548,6 +548,7 @@ def note(key, problems):
 
 
 noted = {"asked": 0.0}
+NOTES_A_ROUND = 40                  # huỷ cả trăm việc một lượt thì chạm trần gọi mỗi phút, vòng gửi ảnh đứng theo
 
 
 def close_notes(now=None):
@@ -565,9 +566,10 @@ def close_notes(now=None):
     for key, ids in mine.items():
         done += ids if soat.passed(key, verdicts, md5) else ids[:-1]
     n = 0
-    for jid in done:
+    for jid in done[:NOTES_A_ROUND]:
         try: call("DELETE", f"/jobs/{jid}"); n += 1
-        except OSError as e: print("không huỷ được ghi chú", jid, e, flush=True)
+        except OSError as e:
+            if getattr(e, "code", 0) != 409: print("không huỷ được ghi chú", jid, e, flush=True)      # 409: máy kia vừa đóng rồi
     if n: print("đã đóng", n, "ghi chú cũ", flush=True)
     return n
 

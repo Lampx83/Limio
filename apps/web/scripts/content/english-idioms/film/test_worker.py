@@ -379,6 +379,13 @@ class CloseOldNotesTest(unittest.TestCase):
             self.assertEqual(worker.close_notes(now=10000), 2)
         self.assertEqual([p for m, p in self.calls if m == "DELETE"], ["/jobs/n1", "/jobs/n2"])
 
+    def test_a_long_backlog_is_closed_a_batch_at_a_time(self):
+        jobs = [{"id": f"n{i}", "kind": "idiom-note", "params": {"key": f"k{i}"}} for i in range(90)]
+        worker.call = lambda method, path, body=None, **kw: (self.calls.append((method, path)), {"jobs": jobs})[1]
+        worker.soat.passed = lambda *a: True
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(worker.close_notes(now=10000), worker.NOTES_A_ROUND)
+
     def test_it_does_not_ask_on_every_round(self):
         with contextlib.redirect_stdout(io.StringIO()):
             worker.close_notes(now=10000)
