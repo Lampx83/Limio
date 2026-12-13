@@ -309,6 +309,22 @@ def image_failed(key, msg):
     print("lỗi", key, msg[:300], flush=True)
 
 
+QUEUE_WIDE = ("Thư viện tối đa", "hạn mức", "chưa được bật", "còn ")      # Vidgen từ chối vì cả hàng, không phải vì khung này
+
+
+def send_frames(keys, room):
+    """Gửi đến khi đủ `room` khung. Một khung bị từ chối (400) không chặn các khung sau; lỗi của cả hàng thì dừng vòng này, không đổ cho khung nào."""
+    sent = refused = 0
+    for k in keys:
+        if sent >= room or refused >= 5: return
+        try: submit_image(k); sent += 1
+        except urllib.error.HTTPError as e:
+            text = e.read().decode("utf-8", "replace")[:300]
+            if e.code != 400 or any(w in text for w in QUEUE_WIDE):
+                print("hàng ảnh Vidgen lỗi, thử lại sau:", e, text, flush=True); return
+            image_failed(k, "Vidgen từ chối: " + text); refused += 1
+
+
 def pump_images(keys):
     """Khung phim bài qua hàng Vidgen: nhận ảnh đã xong, rồi gửi thêm khung làm được cho đủ API_INFLIGHT việc đang chờ.
     Gọi mỗi vòng của serve_keys và trong lúc chờ clip trên 232 (run), nên ảnh về không phải đợi clip xong."""
@@ -325,12 +341,13 @@ def pump_images(keys):
                 p = path_of(k); os.makedirs(os.path.dirname(p), exist_ok=True)
                 try: to_png(call("GET", f"/images/{st[k]['img']}/file", raw=True), p)
                 except RuntimeError as e: image_failed(k, str(e)); continue
+                except OSError as e: print("chưa tải được", k, e, flush=True); continue      # thử lại vòng sau, không chặn khung khác
                 dt = time.time() - st[k].get("sent_at", time.time())
                 st[k] = {"file": p, "seed": seed_of(k), "img": st[k]["img"]}; save()
                 print("xong", k, f"{dt:.0f}s (hàng Vidgen, FIT1)", flush=True)
         room = API_INFLIGHT - sum(1 for k in keys if st.get(k, {}).get("img") and not st[k].get("file"))
         ready = [k for k in keys if via_api(k) and not any(st.get(k, {}).get(x) for x in ("file", "img", "err")) and not blocked(k)]
-        for k in soat.order(ready, verdicts, md5)[:max(room, 0)]: submit_image(k)
+        send_frames(soat.order(ready, verdicts, md5), room)
     except OSError as e: print("hàng ảnh Vidgen lỗi, thử lại sau:", e, flush=True)
 
 
@@ -530,6 +547,31 @@ def note(key, problems):
     except OSError as e: print("không ghi được lời nhắc", key, e, flush=True)
 
 
+noted = {"asked": 0.0}
+
+
+def close_notes(now=None):
+    """Huỷ (không xoá) ghi chú «SẼ TỰ LÀM LẠI» của khung đã soát đạt và ghi chú cũ hơn của cùng một khung. Trả số ghi chú đã huỷ."""
+    now = time.time() if now is None else now
+    if now - noted["asked"] < REVIVE_AFTER: return 0
+    noted["asked"] = now
+    try: jobs = (call("GET", "/jobs?state=queued&group=idiom-film-mau&limit=500") or {}).get("jobs") or []
+    except OSError as e: print("không hỏi được ghi chú:", e, flush=True); return 0
+    mine = {}
+    for j in jobs:
+        key = (j.get("params") or {}).get("key")
+        if j.get("kind") == "idiom-note" and key: mine.setdefault(key, []).append(j["id"])
+    done = []
+    for key, ids in mine.items():
+        done += ids if soat.passed(key, verdicts, md5) else ids[:-1]
+    n = 0
+    for jid in done:
+        try: call("DELETE", f"/jobs/{jid}"); n += 1
+        except OSError as e: print("không huỷ được ghi chú", jid, e, flush=True)
+    if n: print("đã đóng", n, "ghi chú cũ", flush=True)
+    return n
+
+
 def verify(key):
     problems = soat.inspect(key, path_of(key))
     soat.record(verdicts, seeds, key, md5(key), problems, {k for k in st if st[k].get("file")})
@@ -612,6 +654,7 @@ def serve_keys(keys, shots):
         if soat.retry_reviews(verdicts, seeds, {k for k in st if st[k].get("file")}, time.time()): save(SEEDS, seeds); save(SOAT, verdicts)
         sweep(keys)
         revive(keys)
+        close_notes()
         pump_images(keys)
         waiting = unchecked(keys)
         if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó

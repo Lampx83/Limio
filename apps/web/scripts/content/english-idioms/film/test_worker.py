@@ -1,5 +1,5 @@
 """Chạy: python3 -m unittest test_worker (trong thư mục film). Không gọi Vidgen: thay mô-đun vidgen bằng bản rỗng."""
-import os, sys, tempfile, types, unittest
+import contextlib, io, os, sys, tempfile, types, unittest, urllib.error
 
 fake = types.ModuleType("vidgen")
 fake.call = lambda *a, **k: None
@@ -305,6 +305,85 @@ class ReviveFailedJobsTest(unittest.TestCase):
             return {"jobs": self.failed}
         worker.call = call
         self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 0)
+
+
+def refused(text, code=400):
+    return urllib.error.HTTPError("u", code, "Bad Request", None, io.BytesIO(text.encode()))
+
+
+class OneBadFrameDoesNotStopTheQueueTest(unittest.TestCase):
+    """13/12/2026: một POST /images bị 400 ném ra khỏi vòng lặp, các khung sau không được gửi và nhật ký chỉ ghi «Bad Request»."""
+
+    def setUp(self):
+        names = ("st", "save", "via_api", "blocked", "submit_image", "IMAGES_VIA", "API_INFLIGHT")
+        self.old = {n: getattr(worker, n) for n in names}
+        self.order, worker.soat.order = worker.soat.order, lambda keys, *a: list(keys)
+        worker.st, worker.save, worker.IMAGES_VIA, worker.API_INFLIGHT = {}, lambda *a, **k: None, "vidgen", 2
+        worker.via_api, worker.blocked = (lambda k: True), (lambda k: None)
+        self.tried = []
+
+    def tearDown(self):
+        for n, v in self.old.items(): setattr(worker, n, v)
+        worker.soat.order = self.order
+
+    def pump(self, error_for):
+        def submit(k):
+            self.tried.append(k)
+            if k in error_for: raise error_for[k]
+            worker.st[k] = {"img": "i-" + k}
+        worker.submit_image = submit
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): worker.pump_images(["a", "b", "c", "d"])
+        return out.getvalue()
+
+    def test_the_frames_after_a_refused_one_are_still_sent(self):
+        log = self.pump({"a": refused('{"error": "đề quá dài"}')})
+        self.assertEqual(self.tried, ["a", "b", "c"])
+        self.assertEqual(worker.st["a"]["tries"], 1)
+        self.assertIn("đề quá dài", log)
+
+    def test_a_full_library_stops_the_round_and_blames_no_frame(self):
+        log = self.pump({"a": refused('{"error": "Thư viện tối đa 3000 ảnh; xoá bớt ảnh cũ."}')})
+        self.assertEqual(self.tried, ["a"])
+        self.assertNotIn("a", worker.st)
+        self.assertIn("Thư viện tối đa", log)
+
+    def test_a_server_error_waits_for_the_next_round(self):
+        self.pump({"a": refused("lỗi máy chủ", 502)})
+        self.assertEqual(self.tried, ["a"])
+        self.assertEqual(worker.st, {})
+
+
+class CloseOldNotesTest(unittest.TestCase):
+    """Ghi chú «SẼ TỰ LÀM LẠI» nằm chờ mãi (241 việc): khung đã soát đạt thì huỷ ghi chú, không xoá."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.soat.passed, dict(worker.noted))
+        self.calls = []
+        jobs = [{"id": "n1", "kind": "idiom-note", "params": {"key": "bai609a-den"}},
+                {"id": "n2", "kind": "idiom-note", "params": {"key": "bai609a-F"}},
+                {"id": "n3", "kind": "idiom-note", "params": {"key": "bai609a-F"}},
+                {"id": "f1", "kind": "idiom-film", "params": {"key": "bai609a-den"}}]
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path))
+            return {"jobs": jobs}
+        worker.call, worker.soat.passed = call, lambda key, *a: key == "bai609a-den"
+        worker.noted["asked"] = 0.0
+
+    def tearDown(self):
+        worker.call, worker.soat.passed = self.old[:2]
+        worker.noted.update(self.old[2])
+
+    def test_notes_of_passed_frames_and_older_duplicates_are_cancelled(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(worker.close_notes(now=10000), 2)
+        self.assertEqual([p for m, p in self.calls if m == "DELETE"], ["/jobs/n1", "/jobs/n2"])
+
+    def test_it_does_not_ask_on_every_round(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            worker.close_notes(now=10000)
+            worker.close_notes(now=10060)
+        self.assertEqual(sum(1 for m, _ in self.calls if m == "GET"), 1)
 
 
 if __name__ == "__main__":

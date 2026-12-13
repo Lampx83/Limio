@@ -66,7 +66,7 @@ class Heads(unittest.TestCase):
             {"who": ["harper_b2", "arthur_b2"]}, {"who": ["claire_b2", "pepper_b2"]}, {"who": []}, {"who": ["harper_b2", "arthur_b2"]}]}}}}
         old, books.load = books.load, lambda: data
         try:
-            self.assertEqual(books.heads()["bai609a"], [(2, (0, 9)), (1, 1), (2, 0), (2, 0)])
+            self.assertEqual(books.heads()["bai609a"], [(2, (0, 99)), (1, 1), (2, 0), (2, 0)])
         finally:
             books.load = old
 

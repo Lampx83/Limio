@@ -83,7 +83,7 @@ def heads():
                 who = (shots[i]["who"] or shots[0]["who"]) if i < len(shots) else []
                 pets = sum(1 for w in who if base(w) in PETS)
                 # thú không thuộc dàn là vật nền (vịt ở hồ, «duck call»): máy đếm cả đàn, nên không đòi đúng số
-                rows.append((people, (pets, 9) if shots and animals > pets else animals))
+                rows.append((people, (pets, 99) if shots and animals > pets else animals))
             out[code] = rows
     return out
 
