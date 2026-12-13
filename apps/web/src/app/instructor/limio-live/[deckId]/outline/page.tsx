@@ -10,7 +10,8 @@ export const metadata = {
   title: "Dàn ý bài giảng | Limio",
 };
 
-export default async function OutlinePage({ params }: { params: { deckId: string } }) {
+export default async function OutlinePage(props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) redirect("/instructor/dashboard?blocked=limio_live");
   const deck = await prisma.liveDeck.findFirst({

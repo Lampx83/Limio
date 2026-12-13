@@ -39,11 +39,12 @@ const MAKE_LINKS: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Hoạt động trên lớp", href: "/instructor/teaching-tools" },
 ];
 
-export default async function InstructorDashboard({
-  searchParams,
-}: {
-  searchParams: { tour?: string };
-}) {
+export default async function InstructorDashboard(
+  props: {
+    searchParams: Promise<{ tour?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/dashboard");
   const userId = session.user.id;

@@ -21,10 +21,8 @@ const MIME: Record<string, string> = {
  * with), giving us a "capability URL" without auth overhead on every
  * request.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { file: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   const file = params.file;
   if (!isSafeFilename(file)) {
     return new NextResponse("forbidden", { status: 403 });

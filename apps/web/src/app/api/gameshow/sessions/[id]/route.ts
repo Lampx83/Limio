@@ -6,7 +6,8 @@ import { getSessionQuestions } from "@/lib/gameshow/sessionQuestions";
 export const runtime = "nodejs";
 
 // Host-only — bao gồm đáp án đúng, KHÔNG bao giờ dùng route này cho participant.
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return Response.json({ error: "unauthorized" }, { status: 401 });
 

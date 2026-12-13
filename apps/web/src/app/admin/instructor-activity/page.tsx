@@ -71,11 +71,12 @@ function Stat({
   );
 }
 
-export default async function InstructorActivityPage({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}) {
+export default async function InstructorActivityPage(
+  props: {
+    searchParams: Promise<SearchParams>;
+  }
+) {
+  const searchParams = await props.searchParams;
   // Mọi tài khoản có quyền giảng viên (mọi scope).
   const roleRows = await prisma.userRole.findMany({
     where: { role: { name: "instructor" } },

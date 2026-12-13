@@ -18,10 +18,8 @@ const MIME: Record<string, string> = {
  * công khai, nên không gate auth (giống /api/avatars). Filename mang suffix
  * ngẫu nhiên nên vẫn là capability URL.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { file: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   const file = params.file;
   if (!isSafeFilename(file)) {
     return new NextResponse("forbidden", { status: 403 });

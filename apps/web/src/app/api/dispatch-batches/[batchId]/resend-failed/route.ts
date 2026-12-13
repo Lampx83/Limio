@@ -6,10 +6,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** POST — retry items currently in `failed` state. Returns counts. */
-export async function POST(
-  _req: Request,
-  { params }: { params: { batchId: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ batchId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

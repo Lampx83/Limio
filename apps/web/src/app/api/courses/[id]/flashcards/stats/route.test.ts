@@ -14,7 +14,7 @@ const OTHER = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
 const COURSE = "cccccccc-1111-4222-8333-444444444444";
 const call = async (q = "") => {
   const { GET } = await import("./route");
-  return GET(new Request(`http://x/api/courses/${COURSE}/flashcards/stats${q}`), { params: { id: COURSE } });
+  return GET(new Request(`http://x/api/courses/${COURSE}/flashcards/stats${q}`), { params: Promise.resolve({ id: COURSE }) });
 };
 const stats = { total: 3, learned: 1, dueToday: 1, struggling: 0, distribution: { new: 2, learning: 1, mature: 0 }, newAvailable: 2, enrolled: true };
 

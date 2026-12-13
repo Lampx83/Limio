@@ -23,13 +23,14 @@ export const dynamic = "force-dynamic";
  * idempotent w.r.t. resuming an in-progress attempt — so re-hitting this URL
  * never creates a second attempt.
  */
-export default async function ExamLandingPage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string; examId: string };
-  searchParams?: { retake?: string };
-}) {
+export default async function ExamLandingPage(
+  props: {
+    params: Promise<{ slug: string; examId: string }>;
+    searchParams?: Promise<{ retake?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   // ?retake=1 chỉ do nút "Thi lại" ở trang đã nộp tạo ra — mở lại link/refresh thì không tự đốt lượt (xem decideOralStart).
   const retake = searchParams?.retake === "1";
   const session = await auth();
@@ -152,7 +153,7 @@ export default async function ExamLandingPage({
 
   // Giới hạn mạng của trường (nếu có) — bước này bắt đầu lượt làm ngay trong
   // server component nên không đi qua API /api/exams/[id]/attempts.
-  const net = await checkExamNetwork(params.examId, headers());
+  const net = await checkExamNetwork(params.examId, await headers());
   if (!net.allowed)
     return (
       <NetworkBlocked

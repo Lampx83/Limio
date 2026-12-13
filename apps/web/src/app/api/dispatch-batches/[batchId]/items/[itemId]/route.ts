@@ -8,8 +8,9 @@ export const runtime = "nodejs";
 /** PATCH — toggle item.selected. Body: { selected: boolean } */
 export async function PATCH(
   req: Request,
-  { params }: { params: { batchId: string; itemId: string } },
+  props: { params: Promise<{ batchId: string; itemId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

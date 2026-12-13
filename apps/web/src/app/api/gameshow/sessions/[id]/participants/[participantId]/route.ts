@@ -10,8 +10,9 @@ export const runtime = "nodejs";
 // lời, xoá đi sẽ mồ côi GameAnswer và làm sai leaderboard.
 export async function DELETE(
   _req: Request,
-  { params }: { params: { id: string; participantId: string } },
+  props: { params: Promise<{ id: string; participantId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireHostSession(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });

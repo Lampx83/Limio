@@ -8,11 +8,12 @@ import { plainToRichHtml } from "@/lib/richText";
 
 export const dynamic = "force-dynamic";
 
-export default async function GradeEssaysPage({
-  searchParams,
-}: {
-  searchParams?: { course?: string };
-}) {
+export default async function GradeEssaysPage(
+  props: {
+    searchParams?: Promise<{ course?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin?callbackUrl=/instructor/grade-essays");

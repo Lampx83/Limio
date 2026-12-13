@@ -27,7 +27,8 @@ const MAX_SNAPSHOT_ELEMENTS = 5000; // hard cap / whiteboard (kiosk triển lãm
 
 // POST — public: client (host hoặc guest) đẩy batch element vừa đổi
 // (không cần login — join bằng code, giống notes của InteractiveBoard).
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const code = params.code.toUpperCase();
 
   // Rate limit rộng hơn note (vẽ tay tần suất cao hơn nhiều so với gõ note).

@@ -14,7 +14,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Thanh toán | Limio", robots: { index: false, follow: false, nocache: true } };
 
 /** Trang thanh toán khoá (docs/tieu-chi/trang-thanh-toan.md, AC1). Việc tạo đơn và cấp quyền vẫn ở /api/orders/checkout + IPN. */
-export default async function CheckoutPage({ params }: { params: { slug: string } }) {
+export default async function CheckoutPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   const userId = session?.user?.id ?? null;

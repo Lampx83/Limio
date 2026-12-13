@@ -14,10 +14,8 @@ const ImportSchema = z.object({
  * Các bài học được chọn (khoá giảng viên được sửa) → slide content nối vào
  * cuối bài giảng. Quyền kiểm ở core (canEditCourse + chủ deck).
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { deckId: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });

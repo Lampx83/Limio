@@ -51,10 +51,8 @@ const PostInput = z.object({
 });
 
 // POST — assign a reviewer to a submission by hand.
-export async function POST(
-  req: Request,
-  { params }: { params: { tournamentId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ tournamentId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
@@ -98,10 +96,8 @@ export async function POST(
 const DeleteInput = z.object({ assignmentId: z.string().min(1) });
 
 // DELETE — remove a reviewer assignment (even if already reviewed; UI warns).
-export async function DELETE(
-  req: Request,
-  { params }: { params: { tournamentId: string } },
-) {
+export async function DELETE(req: Request, props: { params: Promise<{ tournamentId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

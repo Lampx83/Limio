@@ -15,7 +15,8 @@ export const maxDuration = 120;
  * giảng viên bấm; AI rút từ chính chữ của bài, rồi hộp Mục tiêu đặt đầu bài, hộp
  * Tổng kết đặt cuối bài (bấm lại thì thay bản cũ, không lặp). Trừ vào ví token AI.
  */
-export async function POST(_req: Request, { params }: { params: { draftId: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ draftId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

@@ -10,7 +10,8 @@ export const runtime = "nodejs";
  * Lưu rubric (văn bản tự do) của một câu tự luận ngay ở trang chấm. Chỉ đổi `config.rubric` của câu — cùng nơi trình
  * soạn câu hỏi đọc/ghi (docs/tieu-chi/cham-tu-luan-bang-ai-hang-loat.md, AC1).
  */
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { rubric?: unknown } | null;

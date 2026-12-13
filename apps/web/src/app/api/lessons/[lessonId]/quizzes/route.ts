@@ -12,10 +12,8 @@ export const dynamic = "force-dynamic";
  * editor (AddContentItemForm) to populate the quiz picker. Returns a
  * minimal shape — id + title + question count — no questions/options.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { lessonId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const quizzes = await prisma.quiz.findMany({
@@ -38,10 +36,8 @@ export async function GET(
   });
 }
 
-export async function POST(
-  req: Request,
-  { params }: { params: { lessonId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

@@ -35,7 +35,8 @@ export const maxDuration = 120;
  * kết nối: {"type":"start"}, {"type":"ping"}*, rồi {"type":"done","outline","warnings"} hoặc {"type":"error","error","status"}.
  * Docs: docs/tieu-chi/dan-y-chinh-bang-ai.md (R3–R11).
  */
-export async function POST(req: Request, { params }: { params: { deckId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

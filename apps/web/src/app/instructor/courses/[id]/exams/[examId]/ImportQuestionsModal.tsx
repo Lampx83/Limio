@@ -486,7 +486,7 @@ function Upload({
 }: {
   mode: "file" | "ai" | "word";
   examId: string;
-  fileInputRef: React.RefObject<HTMLInputElement>;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
   onFile: (f: File) => void;
   onExtractAi: (rawText: string) => void;
   loading: boolean;

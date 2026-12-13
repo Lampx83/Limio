@@ -5,7 +5,11 @@ import { withVanDap } from "@/lib/vanDapApi";
 
 export const runtime = "nodejs";
 
-export function PATCH(req: Request, { params }: { params: { id: string; scenarioId: string } }) {
+export async function PATCH(
+  req: Request,
+  props: { params: Promise<{ id: string; scenarioId: string }> }
+) {
+  const params = await props.params;
   return withVanDap(async (userId) => {
     const body = (await readJson(req)) as Record<string, unknown> | null;
     await updateVanDapScenario(userId, params.id, params.scenarioId, (body ?? {}) as never);
@@ -13,7 +17,11 @@ export function PATCH(req: Request, { params }: { params: { id: string; scenario
   });
 }
 
-export function DELETE(_req: Request, { params }: { params: { id: string; scenarioId: string } }) {
+export async function DELETE(
+  _req: Request,
+  props: { params: Promise<{ id: string; scenarioId: string }> }
+) {
+  const params = await props.params;
   return withVanDap(async (userId) => {
     await deleteVanDapScenario(userId, params.id, params.scenarioId);
     return NextResponse.json({ ok: true });

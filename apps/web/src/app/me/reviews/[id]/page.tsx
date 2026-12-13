@@ -9,11 +9,12 @@ export const dynamic = "force-dynamic";
 
 type RubricCriterion = { id: string; label: string; scale: "1-5" | "pass_fail"; weight: number };
 
-export default async function ReviewDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ReviewDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect(`/login?next=/me/reviews/${params.id}`);

@@ -15,8 +15,8 @@ export const runtime = "nodejs";
  * hiển thị khi lưu do thuộc tính `download` ở LessonContent đặt (header không
  * mang `filename=` nên `download` được ưu tiên).
  */
-export const GET = guardedLessonMedia(async function GET(_req: Request, { params }: { params: { file: string } }) {
-  const file = params.file;
+export const GET = guardedLessonMedia(async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
+  const { file } = await params;
   if (!isSafeFilename(file)) {
     return new NextResponse("forbidden", { status: 403 });
   }

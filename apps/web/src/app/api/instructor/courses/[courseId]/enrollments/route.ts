@@ -8,10 +8,8 @@ export const runtime = "nodejs";
 const VALID_STATUSES = ["active", "completed", "dropped", "refunded"] as const;
 type Status = (typeof VALID_STATUSES)[number];
 
-export async function GET(
-  req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

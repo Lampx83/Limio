@@ -12,7 +12,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** Tổng quan nhóm của khoá cho GV (docs/group-submission-AC.md mục B). */
-export async function GET(_req: Request, { params }: { params: { courseId: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -25,7 +26,8 @@ export async function GET(_req: Request, { params }: { params: { courseId: strin
 }
 
 /** Đổi số người tối đa / khoá-mở khoá danh sách. */
-export async function PATCH(req: Request, { params }: { params: { courseId: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { teamMaxSize?: number | null; locked?: boolean };
@@ -48,7 +50,8 @@ type Body =
   | { action: "rename"; teamId?: string; name?: string };
 
 /** Chuyển / thêm / gỡ thành viên, đổi trưởng nhóm — được cả khi đã khoá. */
-export async function POST(req: Request, { params }: { params: { courseId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as Body;

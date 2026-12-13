@@ -16,10 +16,8 @@ export const runtime = "nodejs";
  * `credited: false` trong kết quả confirm nghĩa là đơn này đã được cộng token
  * từ trước — không phải lỗi, chỉ là bấm hai lần.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

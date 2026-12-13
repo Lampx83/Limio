@@ -19,8 +19,9 @@ const UpdateSlideSchema = z.object({
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { deckId: string; slideId: string } }
+  props: { params: Promise<{ deckId: string; slideId: string }> }
 ) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {
@@ -100,8 +101,9 @@ export async function PATCH(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { deckId: string; slideId: string } }
+  props: { params: Promise<{ deckId: string; slideId: string }> }
 ) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {

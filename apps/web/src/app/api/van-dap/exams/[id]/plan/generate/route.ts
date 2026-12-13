@@ -13,7 +13,8 @@ export const maxDuration = 300;
  *   {"type":"start"} {"type":"ping"}* rồi {"type":"done","items":n,"parts":n} hoặc {"type":"error","error","status"}.
  * Lỗi ở bất kỳ bước nào thì dàn cũ còn nguyên (chỉ thay khi đã có dàn đầy đủ).
  */
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireVanDapUser();
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

@@ -26,13 +26,14 @@ const ERROR_LABEL_KEY: Record<string, MessageKey> = {
   no_questions: "practice.quiz.page.err.noQuestions",
 };
 
-export default async function QuizPage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string; quizId: string };
-  searchParams?: { batdau?: string };
-}) {
+export default async function QuizPage(
+  props: {
+    params: Promise<{ slug: string; quizId: string }>;
+    searchParams?: Promise<{ batdau?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   if (!session?.user?.id) {
@@ -60,7 +61,7 @@ export default async function QuizPage({
   const enrolled = await isUserEnrolled(userId, quiz.courseId);
   // Vai "học viên" đang chọn: không có chế độ xem thử của giảng viên, y hệt học viên thật.
   const instructorPreview =
-    !enrolled && getActiveRole(session?.user?.roles ?? []) !== "learner"
+    !enrolled && await getActiveRole(session?.user?.roles ?? []) !== "learner"
       ? await canEditCourse(userId, quiz.courseId)
       : false;
   if (!enrolled && !instructorPreview) {

@@ -11,7 +11,8 @@ export const runtime = "nodejs";
 export const maxDuration = 120; // Whisper + mô hình chấm có thể mất hơn một lượt gọi thường
 
 /** LANG G7 — góp ý hiện hành cho bài nói CỦA MÌNH (nháp kèm nhãn "chưa duyệt", hoặc đã duyệt) kèm bản chữ. */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   return NextResponse.json({ feedback: await getSpeakingFeedbackForLearner(userId, params.id) });
@@ -21,7 +22,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
  * Học viên bấm "Nhận góp ý bài nói": bản ghi âm được gửi tới OpenAI (chuyển chữ) rồi AI chấm; trừ ví token
  * AI của CHÍNH học viên. Cùng bản ghi thì dùng lại bản chữ/góp ý cũ, không gọi AI và không trừ lại.
  */
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

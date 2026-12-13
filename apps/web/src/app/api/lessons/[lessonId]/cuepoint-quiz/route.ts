@@ -15,10 +15,8 @@ export const dynamic = "force-dynamic";
  * Body: { atSec, question: { type, prompt, options[], skillIds[], ... } }
  * Returns: { quizId, questionId }
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { lessonId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

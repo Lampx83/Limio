@@ -11,10 +11,8 @@ export const runtime = "nodejs";
  * Restores subject/body from the given revision. The revert itself is
  * recorded as a new revision so it can be undone.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { key: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ key: string }> }) {
+  const params = await props.params;
   const url = new URL(req.url);
   const access = await requireScopeAccess(url.searchParams.get("scope"));
   if (!access.ok) return access.response;

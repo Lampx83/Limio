@@ -146,7 +146,7 @@ export default async function RootLayout({
 }) {
   const aiTokensPageUnlocked = !(await getAiTokensPageLocked().catch(() => true));
   // SPACE: trang thuộc space của trường/dự án (middleware gắn x-space-path) ⇒ đổi màu, logo, chân trang theo space.
-  const spacePath = headers().get("x-space-path");
+  const spacePath = (await headers()).get("x-space-path");
   const space = spacePath ? await getSpaceForPath(spacePath) : null;
   const spaceBrand = space ? toBrand(space) : null;
   // I18N: ngôn ngữ giao diện (cookie chọn tay > course.language của khoá đang xem > vi).

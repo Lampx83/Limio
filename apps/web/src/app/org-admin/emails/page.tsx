@@ -7,11 +7,12 @@ import EmailListClient from "../../admin/emails/EmailListClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function OrgEmailsPage({
-  searchParams,
-}: {
-  searchParams: { scope?: string };
-}) {
+export default async function OrgEmailsPage(
+  props: {
+    searchParams: Promise<{ scope?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/emails");
   const userId = session.user.id;

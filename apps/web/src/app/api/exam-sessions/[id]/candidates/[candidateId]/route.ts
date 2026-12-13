@@ -4,10 +4,11 @@ import { withUser } from "../_shared";
 
 export const runtime = "nodejs";
 
-type Params = { params: { id: string; candidateId: string } };
+type Params = { params: Promise<{ id: string; candidateId: string }> };
 
 /** PATCH { displayName?, mssv?, email? } — sửa một thí sinh của ca. */
-export async function PATCH(req: Request, { params }: Params) {
+export async function PATCH(req: Request, props: Params) {
+  const params = await props.params;
   const body = await readJson(req);
   return withUser(async (userId) => {
     await updateSessionCandidate(userId, params.candidateId, body);
@@ -16,7 +17,8 @@ export async function PATCH(req: Request, { params }: Params) {
 }
 
 /** DELETE — xoá thí sinh chưa làm bài. */
-export async function DELETE(_req: Request, { params }: Params) {
+export async function DELETE(_req: Request, props: Params) {
+  const params = await props.params;
   return withUser(async (userId) => {
     await removeSessionCandidate(userId, params.candidateId);
     return { ok: true };

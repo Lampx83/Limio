@@ -5,11 +5,12 @@ import AccessPlansManager from "./AccessPlansManager";
 
 export const dynamic = "force-dynamic";
 
-export default async function CourseAccessPlansPage({
-  params,
-}: {
-  params: { courseId: string };
-}) {
+export default async function CourseAccessPlansPage(
+  props: {
+    params: Promise<{ courseId: string }>;
+  }
+) {
+  const params = await props.params;
   const course = await prisma.course.findUnique({
     where: { id: params.courseId },
     select: { id: true, title: true, slug: true, priceCents: true, currency: true },

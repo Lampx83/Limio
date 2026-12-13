@@ -4,7 +4,11 @@ import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 
 /** POST — khôi phục khối về một phiên bản; bản hiện tại được chụp lại trước (hoàn tác được). */
-export async function POST(_req: Request, { params }: { params: { contentId: string; versionId: string } }) {
+export async function POST(
+  _req: Request,
+  props: { params: Promise<{ contentId: string; versionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

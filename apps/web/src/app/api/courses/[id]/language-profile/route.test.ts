@@ -20,7 +20,7 @@ const COURSE = "cccccccc-1111-4222-8333-444444444444";
 
 const call = async (query = "") => {
   const { GET } = await import("./route");
-  return GET(new Request(`http://x/api/courses/${COURSE}/language-profile${query}`), { params: { id: COURSE } });
+  return GET(new Request(`http://x/api/courses/${COURSE}/language-profile${query}`), { params: Promise.resolve({ id: COURSE }) });
 };
 
 const ok = { enabled: true, skills: [], suggestion: null };

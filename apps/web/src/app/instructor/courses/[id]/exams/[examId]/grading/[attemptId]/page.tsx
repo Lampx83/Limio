@@ -11,11 +11,12 @@ import OralRubricEditor from "../OralRubricEditor";
 export const dynamic = "force-dynamic";
 
 /** A6.4 — Chấm 1 lượt vấn đáp: toàn bộ hội thoại + điểm AI đề xuất + form GV duyệt. */
-export default async function OralGradingDetailPage({
-  params,
-}: {
-  params: { id: string; examId: string; attemptId: string };
-}) {
+export default async function OralGradingDetailPage(
+  props: {
+    params: Promise<{ id: string; examId: string; attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

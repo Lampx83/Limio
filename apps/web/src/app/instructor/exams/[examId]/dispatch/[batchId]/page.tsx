@@ -6,11 +6,12 @@ import DispatchReviewClient from "./DispatchReviewClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function ExamDispatchReviewPage({
-  params,
-}: {
-  params: { examId: string; batchId: string };
-}) {
+export default async function ExamDispatchReviewPage(
+  props: {
+    params: Promise<{ examId: string; batchId: string }>;
+  }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) redirect(`/signin?callbackUrl=/instructor/exams/${params.examId}/dispatch/${params.batchId}`);
 

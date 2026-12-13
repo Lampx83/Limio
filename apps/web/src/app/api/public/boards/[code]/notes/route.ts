@@ -22,7 +22,8 @@ const COLORS = [
 const COLOR_SET = new Set(COLORS);
 
 // POST — public: học viên post note (không cần login)
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const code = params.code.toUpperCase();
 
   // Rate limit: 1 note/5s theo THIẾT BỊ (clientId; client cũ → IP) + trần theo IP và theo bảng.

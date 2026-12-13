@@ -9,10 +9,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 
-export async function PATCH(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -31,10 +29,8 @@ export async function PATCH(
  * Hard-delete câu hỏi. ?force=true để wipe luôn ExamQuestionFromBank
  * back-links khi câu đã được copy vào đề thi.
  */
-export async function DELETE(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function DELETE(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

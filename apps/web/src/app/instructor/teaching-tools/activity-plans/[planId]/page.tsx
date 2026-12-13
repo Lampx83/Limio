@@ -7,11 +7,12 @@ export const metadata = {
   title: "Sửa kịch bản | Limio",
 };
 
-export default async function ActivityPlanEditorPage({
-  params,
-}: {
-  params: { planId: string };
-}) {
+export default async function ActivityPlanEditorPage(
+  props: {
+    params: Promise<{ planId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin");

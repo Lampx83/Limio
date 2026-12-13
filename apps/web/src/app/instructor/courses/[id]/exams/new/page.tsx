@@ -14,11 +14,12 @@ function toLocalInput(d: Date): string {
   return new Date(d.getTime() - tz).toISOString().slice(0, 16);
 }
 
-export default async function NewExamPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function NewExamPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/exams/new`);

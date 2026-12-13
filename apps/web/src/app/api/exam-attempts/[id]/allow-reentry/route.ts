@@ -10,10 +10,8 @@ export const runtime = "nodejs";
  * dở khi họ quên email/SĐT đã nhập lần đầu. Quyền dùng một lần, hết hạn sau ít
  * phút — xem grantAttemptReentry.
  */
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const actorUserId = await requireUserId();
   if (!actorUserId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

@@ -10,11 +10,12 @@ export const dynamic = "force-dynamic";
 /** A6.5 — Điểm tạo đề vấn đáp AI riêng, tách khỏi luồng tạo đề thi viết
  * (/instructor/exams/new) — kind cố định = oral, không có wizard Cơ bản/
  * Nâng cao vì vấn đáp không có ngân hàng câu hỏi để lấy mẫu. */
-export default async function NewOralExamPage({
-  searchParams,
-}: {
-  searchParams?: { courseId?: string };
-}) {
+export default async function NewOralExamPage(
+  props: {
+    searchParams?: Promise<{ courseId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) redirect("/instructor/dashboard");
   // Bản cũ đã tắt: không còn tạo đề mới, về danh sách (có banner giải thích).

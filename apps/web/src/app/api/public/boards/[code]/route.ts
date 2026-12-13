@@ -3,7 +3,8 @@ import { prisma } from "@feedbackme/db";
 export const runtime = "nodejs";
 
 // GET — public snapshot: thông tin board + notes (chỉ hidden=false)
-export async function GET(_req: Request, { params }: { params: { code: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const board = await prisma.interactiveBoard.findUnique({
     where: { code: params.code.toUpperCase(), deletedAt: null },
     select: {

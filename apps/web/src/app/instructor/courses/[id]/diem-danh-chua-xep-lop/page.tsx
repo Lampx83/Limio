@@ -9,7 +9,8 @@ import SectionAttendanceSummary from "../sections/[sectionId]/SectionAttendanceS
 export const dynamic = "force-dynamic";
 
 /** Điểm danh của học viên chưa được xếp lớp (cả khoá khi khoá chưa chia lớp). Chỉ người quản khoá. */
-export default async function UnassignedAttendancePage({ params }: { params: { id: string } }) {
+export default async function UnassignedAttendancePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/diem-danh-chua-xep-lop`);
   const userId = session.user.id;

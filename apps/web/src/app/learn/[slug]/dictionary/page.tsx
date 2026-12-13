@@ -10,7 +10,8 @@ import { getT } from "@/lib/i18n/server";
 export const dynamic = "force-dynamic";
 
 /** Từ điển của khoá có từ vựng (người học đã ghi danh hoặc người sửa khoá). */
-export default async function DictionaryPage({ params }: { params: { slug: string } }) {
+export default async function DictionaryPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/learn/${params.slug}/dictionary`);

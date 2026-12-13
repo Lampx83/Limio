@@ -7,7 +7,8 @@ import { loadLearnerGoalProgress } from "@/lib/goalProgress";
 export const runtime = "nodejs";
 
 /** Giáo viên: từng học viên của lớp kèm mục tiêu và tiến độ (nhãn + nhận định). */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

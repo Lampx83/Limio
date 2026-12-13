@@ -10,7 +10,8 @@ import OverviewView from "@/components/center/OverviewView";
 export const dynamic = "force-dynamic";
 
 /** Tổng quan trung tâm (CENTER L): hôm nay, lớp, giáo viên, học viên cần liên hệ. Chỉ quản trị trường và Platform Admin. */
-export default async function CenterOverviewPage({ searchParams }: { searchParams: { truong?: string } }) {
+export default async function CenterOverviewPage(props: { searchParams: Promise<{ truong?: string }> }) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/tong-quan");
   const userId = session.user.id;

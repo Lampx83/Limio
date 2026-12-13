@@ -26,10 +26,8 @@ const EXT_BY_MIME: Record<string, string> = {
 };
 
 /** A6.1 — List tài liệu vấn đáp AI của 1 exam. GV-only, không có route cho SV. */
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   try {
@@ -46,10 +44,8 @@ export async function GET(
  * Upload tài liệu dạng file (document | rubric).
  * multipart/form-data: file=<file>, title=<string>, type=document|rubric
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

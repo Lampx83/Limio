@@ -28,7 +28,7 @@ const post = (choice: string, clientId: string | undefined = CLIENT) =>
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ choice, ...(clientId ? { clientId } : {}) }),
   });
-const ctx = { params: { pollId: "p1" } };
+const ctx = { params: Promise.resolve({ pollId: "p1" }) };
 
 describe("POST /api/classroom/quick-poll/[pollId]/vote", () => {
   beforeEach(() => {

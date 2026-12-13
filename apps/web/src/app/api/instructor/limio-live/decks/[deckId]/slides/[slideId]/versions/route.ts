@@ -6,7 +6,11 @@ import { requireFeature } from "@/lib/session";
 export const runtime = "nodejs";
 
 /** GET: các phiên bản của một slide để hoàn tác (mới nhất trước). Chỉ chủ bài giảng. */
-export async function GET(_req: Request, { params }: { params: { deckId: string; slideId: string } }) {
+export async function GET(
+  _req: Request,
+  props: { params: Promise<{ deckId: string; slideId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   try {

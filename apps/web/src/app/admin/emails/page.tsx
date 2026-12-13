@@ -5,11 +5,12 @@ import EmailListClient from "./EmailListClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminEmailsPage({
-  searchParams,
-}: {
-  searchParams: { scope?: string };
-}) {
+export default async function AdminEmailsPage(
+  props: {
+    searchParams: Promise<{ scope?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const scopeParam = (searchParams.scope ?? "global").trim();
 
   // Platform admin (admin/layout already gated this) can see global + every org.

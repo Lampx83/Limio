@@ -20,10 +20,8 @@ const CreateSlideSchema = z.object({
  * POST /api/instructor/limio-live/decks/[deckId]/slides
  * Add a slide to a deck (appended at the end — real presentation order). `insertAt` chèn vào vị trí đó (nút [+] giữa các slide).
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { deckId: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {

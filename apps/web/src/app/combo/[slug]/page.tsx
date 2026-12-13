@@ -10,7 +10,8 @@ import { formatPrice } from "@/lib/formatPrice";
 export const dynamic = "force-dynamic";
 
 /** Trang công khai của combo (docs/tieu-chi/combo-khoa-hoc.md, AC3). */
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const b = await getBundleBySlug(params.slug);
   return { title: b ? `${b.title} | Limio` : "Combo | Limio" };
 }
@@ -21,7 +22,8 @@ function durationText(months: number | null): string {
   return `Truy cập ${months} tháng`;
 }
 
-export default async function BundlePage({ params }: { params: { slug: string } }) {
+export default async function BundlePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id ?? null;
   const admin = userId ? await isAdmin(userId) : false;

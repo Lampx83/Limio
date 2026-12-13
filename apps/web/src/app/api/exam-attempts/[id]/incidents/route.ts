@@ -7,10 +7,8 @@ import { recordIncident } from "@/lib/exam-live-bus";
 export const runtime = "nodejs";
 
 /** A7.7.3 — Append an incident to the attempt log. Flag only, no auto-DQ. */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const subject = await requireExamSubject(params.id);
   if (!subject) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);

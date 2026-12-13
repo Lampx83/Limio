@@ -6,7 +6,8 @@ export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false, follow: false } };
 
 /** Trang mở từ đường "tắt nhắc ôn" trong thư. Mở trang không đổi gì; phải bấm nút. */
-export default async function UnsubscribeReviewPage({ searchParams }: { searchParams?: { e?: string; t?: string } }) {
+export default async function UnsubscribeReviewPage(props: { searchParams?: Promise<{ e?: string; t?: string }> }) {
+  const searchParams = await props.searchParams;
   const e = searchParams?.e ?? "";
   const token = searchParams?.t ?? "";
   const found = e && token ? await getReviewReminderByToken(e, token, process.env.NEXTAUTH_SECRET ?? "") : null;

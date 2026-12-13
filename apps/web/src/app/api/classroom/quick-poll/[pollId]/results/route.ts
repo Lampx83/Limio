@@ -1,9 +1,7 @@
 import { prisma } from "@feedbackme/db";
 
-export async function GET(
-  req: Request,
-  { params }: { params: { pollId: string } }
-) {
+export async function GET(req: Request, props: { params: Promise<{ pollId: string }> }) {
+  const params = await props.params;
   try {
     // Get poll details
     const poll = await prisma.classroomPoll.findUnique({

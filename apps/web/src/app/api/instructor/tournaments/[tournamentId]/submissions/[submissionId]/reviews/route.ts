@@ -21,10 +21,9 @@ type ScoreEntry = { criterionId: string; score: number };
  */
 export async function GET(
   _req: Request,
-  {
-    params,
-  }: { params: { tournamentId: string; submissionId: string } },
+  props: { params: Promise<{ tournamentId: string; submissionId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

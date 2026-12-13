@@ -13,10 +13,8 @@ export const runtime = "nodejs";
  *   Passages   — list of existing passages on this exam (for PassageTitle reference)
  *   Reference  — enum values + syntax notes
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

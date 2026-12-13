@@ -14,7 +14,8 @@ export const dynamic = "force-dynamic";
  * Lớp và giáo viên của trường (CENTER, xếp lớp): người điều hành trung tâm không dạy vẫn dựng lớp, thêm hoặc gỡ giáo viên của khoá
  * và chọn giáo viên phụ trách từng lớp. Quyền ở máy chủ: `assertCanRunSections` (core-lms) và `assertCanManageInstructors`.
  */
-export default async function OrgClassesPage({ searchParams }: { searchParams: { khoa?: string; truong?: string } }) {
+export default async function OrgClassesPage(props: { searchParams: Promise<{ khoa?: string; truong?: string }> }) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/lop-hoc");
   const userId = session.user.id;

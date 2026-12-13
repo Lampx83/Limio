@@ -10,7 +10,8 @@ export const runtime = "nodejs";
  * GET /api/exam-sessions/[id]/lobby — số học viên đang chờ trong lobby của ca.
  * Chỉ người có quyền xem ca mới đọc được (getExamSession kiểm tra quyền).
  */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

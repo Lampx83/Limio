@@ -7,7 +7,8 @@ export const runtime = "nodejs";
 
 // POST /api/courses/[id]/publisher-orders/[orderId]/refund — xác nhận ĐÃ hoàn tiền cho đơn: đơn → refunded, đóng quyền học.
 // Hệ thống không chuyển tiền; việc hoàn tiền thật làm ở cổng thanh toán hay ngân hàng.
-export async function POST(_req: Request, { params }: { params: { id: string; orderId: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string; orderId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

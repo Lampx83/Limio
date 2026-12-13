@@ -8,7 +8,7 @@ vi.mock("@feedbackme/core-feedback", () => ({ setReviewReminder }));
 const ME = "11111111-2222-4333-8444-555555555555";
 const post = async (raw: string) => {
   const { POST } = await import("./route");
-  return POST(new Request("http://x/api/courses/c/flashcards/reminder", { method: "POST", body: raw }), { params: { id: "c" } });
+  return POST(new Request("http://x/api/courses/c/flashcards/reminder", { method: "POST", body: raw }), { params: Promise.resolve({ id: "c" }) });
 };
 
 describe("POST /api/courses/[id]/flashcards/reminder", () => {

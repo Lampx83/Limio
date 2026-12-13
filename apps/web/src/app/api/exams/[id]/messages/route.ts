@@ -7,10 +7,8 @@ import { recordMessageBroadcast } from "@/lib/exam-live-bus";
 export const runtime = "nodejs";
 
 /** A5.3.5 — Instructor broadcasts a message to every in-progress attempt. */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const actorUserId = await requireUserId();
   if (!actorUserId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

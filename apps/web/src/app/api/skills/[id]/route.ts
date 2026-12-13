@@ -3,10 +3,8 @@ import { deleteSkill, updateSkill } from "@feedbackme/core-lms";
 import { requireAdmin } from "@/lib/session";
 import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
-export async function PATCH(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const body = await readJson(req);
@@ -20,10 +18,8 @@ export async function PATCH(
   }
 }
 
-export async function DELETE(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function DELETE(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const url = new URL(req.url);

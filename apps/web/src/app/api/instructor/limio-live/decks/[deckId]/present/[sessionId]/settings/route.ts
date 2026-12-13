@@ -12,8 +12,9 @@ const Schema = z.object({ identityMode: z.enum(["anonymous", "login"]) });
  */
 export async function POST(
   req: NextRequest,
-  { params }: { params: { deckId: string; sessionId: string } }
+  props: { params: Promise<{ deckId: string; sessionId: string }> }
 ) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });

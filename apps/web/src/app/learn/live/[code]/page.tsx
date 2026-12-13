@@ -7,7 +7,8 @@ import LiveJoinClient from "./LiveJoinClient";
 export const dynamic = "force-dynamic";
 
 // Mã của một slide tương tác (mỗi slide một QR): trang gắn với đúng slide đó. Mã chung cả phiên (cũ) vẫn chạy ngầm và tự theo slide đang chiếu.
-export default async function LearnerLiveSessionPage({ params }: { params: { code: string } }) {
+export default async function LearnerLiveSessionPage(props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const code = normalizeJoinCode(params.code);
   if (!code) notFound();
 

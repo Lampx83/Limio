@@ -35,13 +35,14 @@ function toLocalInput(d: Date): string {
   return new Date(d.getTime() - tz).toISOString().slice(0, 16);
 }
 
-export default async function EditExamPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; examId: string };
-  searchParams: { tab?: string; created?: string; fallback?: string };
-}) {
+export default async function EditExamPage(
+  props: {
+    params: Promise<{ id: string; examId: string }>;
+    searchParams: Promise<{ tab?: string; created?: string; fallback?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const requestedTab = parseExamTab(searchParams?.tab);
   const justCreated = searchParams?.created === "1";
   const fallbackUsed = searchParams?.fallback === "1";

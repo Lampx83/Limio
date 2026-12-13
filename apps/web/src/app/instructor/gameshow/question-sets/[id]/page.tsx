@@ -5,7 +5,8 @@ import QuestionSetEditorClient from "./QuestionSetEditorClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function QuestionSetEditorPage({ params }: { params: { id: string } }) {
+export default async function QuestionSetEditorPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(`/signin?callbackUrl=/instructor/gameshow/question-sets/${params.id}`);

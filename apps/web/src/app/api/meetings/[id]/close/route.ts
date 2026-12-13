@@ -7,7 +7,8 @@ import { dispatchClassMail } from "@/lib/queue/classMailJob";
 export const runtime = "nodejs";
 
 /** Kết thúc buổi (C4.1): đóng buổi, chụp tổng kết, và nếu lớp bật tự gửi thì xếp hàng gửi cả lớp (C4.4). */
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

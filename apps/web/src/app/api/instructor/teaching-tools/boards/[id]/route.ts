@@ -16,7 +16,8 @@ async function authorizeOwner(boardId: string, userId: string) {
 }
 
 // GET — host view: board + notes (ẩn cả note hidden cho owner)
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });
@@ -62,7 +63,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 
 // PATCH — close/reopen board, và/hoặc cập nhật danh sách cột (grid theo nhóm).
 // Đổi tên/xoá cột không đụng tới note đã có — note giữ nguyên nhãn cột gốc (xem schema).
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });
@@ -115,7 +117,8 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
 }
 
 // DELETE — xóa board (cascade xóa notes)
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

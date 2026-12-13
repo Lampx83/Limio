@@ -24,7 +24,8 @@ function draftError(e: unknown): NextResponse | null {
 }
 
 /** GET — toàn bộ bản nháp: tài liệu đã tách đoạn, dàn ý, giao diện, cách viết. */
-export async function GET(_req: Request, { params }: { params: { draftId: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ draftId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -42,7 +43,8 @@ export async function GET(_req: Request, { params }: { params: { draftId: string
  * Sửa dàn ý/cách viết là bỏ chốt; `confirm: true` chỉ được nhận khi dàn ý
  * (đã gửi kèm hoặc đang lưu) không còn lỗi chặn — trả 422 kèm danh sách lỗi.
  */
-export async function PUT(req: Request, { params }: { params: { draftId: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ draftId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as Record<string, unknown> | null;
@@ -96,7 +98,8 @@ export async function PUT(req: Request, { params }: { params: { draftId: string 
 }
 
 /** DELETE — bỏ bản nháp (giữ lại trong DB với trạng thái đã bỏ, không xoá). */
-export async function DELETE(_req: Request, { params }: { params: { draftId: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ draftId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

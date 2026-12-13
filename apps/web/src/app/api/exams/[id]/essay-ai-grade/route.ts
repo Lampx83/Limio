@@ -25,7 +25,8 @@ function parseMode(v: unknown): EssayAiGradeMode {
  *        Chỉ đọc. `?mode=new|stale|all`, `?questionId=…`.
  * POST → tạo lô và xếp hàng chạy. Chỉ chạy phần vừa số dư ví, không chạy rồi dừng giữa chừng. Chỉ LƯU ĐỀ XUẤT.
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const sp = new URL(req.url).searchParams;
@@ -60,7 +61,8 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
   }
 }
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = ((await readJson(req)) ?? {}) as { mode?: unknown; questionId?: unknown };

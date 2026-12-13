@@ -10,11 +10,12 @@ import { plainToRichHtml } from "@/lib/richText";
 
 export const dynamic = "force-dynamic";
 
-export default async function MissionDetailPage({
-  params,
-}: {
-  params: { id: string; missionId: string };
-}) {
+export default async function MissionDetailPage(
+  props: {
+    params: Promise<{ id: string; missionId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect(`/signin?callbackUrl=/tournaments/${params.id}/missions/${params.missionId}`);

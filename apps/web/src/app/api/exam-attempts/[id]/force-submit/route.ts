@@ -13,10 +13,8 @@ export const runtime = "nodejs";
  * Tintin: marks the attempt + emits audit events sync; enqueues BullMQ
  * grading job so the instructor click returns immediately.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const actorUserId = await requireUserId();
   if (!actorUserId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

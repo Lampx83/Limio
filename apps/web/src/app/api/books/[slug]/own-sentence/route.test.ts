@@ -25,7 +25,7 @@ vi.mock("@/lib/i18n/server", () => ({ getUiLang: vi.fn(async () => ui.lang) }));
 const ME = "11111111-2222-4333-8444-555555555555";
 const view = { sentence: "I lend a hand", corrected: "I lend a hand.", note: "Add a full stop.", usesTerm: true, changed: true, picture: "none", pictureKey: null };
 const url = "http://x/api/books/english-idioms/own-sentence";
-const params = { params: { slug: "english-idioms" } };
+const params = { params: Promise.resolve({ slug: "english-idioms" }) };
 const post = async (body: unknown, p = params) => (await import("./route")).POST(new Request(url, { method: "POST", body: JSON.stringify(body) }), p);
 const get = async (term: string) => (await import("./route")).GET(new Request(`${url}?term=${encodeURIComponent(term)}`), params);
 
@@ -65,7 +65,7 @@ describe("Rosie trong sách lật đi đường «Câu của tôi»", () => {
   it("sách không đặt tiếng riêng (HSK) thì theo tiếng giao diện", async () => {
     ui.lang = "vi";
     try {
-      await post({ term: "你好", sentence: "我 说 你好" }, { params: { slug: "hsk-1" } });
+      await post({ term: "你好", sentence: "我 说 你好" }, { params: Promise.resolve({ slug: "hsk-1" }) });
       expect(m.saveOwnSentence.mock.calls[0]![0]).toMatchObject({ feedbackLanguage: "vi" });
     } finally {
       ui.lang = "en";
@@ -80,7 +80,7 @@ describe("Rosie trong sách lật đi đường «Câu của tôi»", () => {
   });
 
   it("sách lạ hoặc thiếu tên thành ngữ → 400", async () => {
-    expect((await post({ term: "lend a hand", sentence: "a b c" }, { params: { slug: "khong-co" } })).status).toBe(400);
+    expect((await post({ term: "lend a hand", sentence: "a b c" }, { params: Promise.resolve({ slug: "khong-co" }) })).status).toBe(400);
     expect((await post({ sentence: "a b c" })).status).toBe(400);
     expect((await post({ term: "x".repeat(81), sentence: "a b c" })).status).toBe(400);
   });

@@ -16,9 +16,10 @@ import {
 import { SITE_URL, absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 // Trang giới thiệu khoá English Idioms; khoá nằm ở /catalog/english-idioms, sách lật ở /read/english-idioms.
-type Props = { searchParams: { lang?: string | string[] } };
+type Props = { searchParams: Promise<{ lang?: string | string[] }> };
 
-export function generateMetadata({ searchParams }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const lang = resolveIdiomsLang(searchParams.lang);
   const c = IDIOMS_COPY[lang];
   return pageMetadata({
@@ -80,7 +81,8 @@ async function hasStoredVideos(): Promise<boolean> {
   return stored.yes;
 }
 
-export default async function EnglishIdiomsPage({ searchParams }: Props) {
+export default async function EnglishIdiomsPage(props: Props) {
+  const searchParams = await props.searchParams;
   const lang = resolveIdiomsLang(searchParams.lang);
   const videos = pickIdiomsVideos(Math.random, await hasStoredVideos());
   return (

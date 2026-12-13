@@ -23,10 +23,8 @@ const UpdateTemplateSchema = z.object({
  * GET /api/instructor/teaching-tools/timer-templates/[id]
  * Get a specific timer template
  */
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {
@@ -64,10 +62,8 @@ export async function GET(
  * PATCH /api/instructor/teaching-tools/timer-templates/[id]
  * Update a timer template
  */
-export async function PATCH(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {
@@ -109,10 +105,8 @@ export async function PATCH(
  * DELETE /api/instructor/teaching-tools/timer-templates/[id]
  * Delete a timer template
  */
-export async function DELETE(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {

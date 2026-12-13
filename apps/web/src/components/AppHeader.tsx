@@ -40,9 +40,9 @@ export default async function AppHeader({ space = null }: { space?: SpaceBrand |
   const t = await getT();
   const user = session?.user;
   // Trang chủ/giới thiệu của space có công tắc ngôn ngữ riêng (?lang=) — không chồng thêm công tắc giao diện lên đó.
-  const showLangSwitch = !/^\/(?:s\/|micro4asia(?:\/|$))/.test(headers().get("x-space-path") ?? "");
+  const showLangSwitch = !/^\/(?:s\/|micro4asia(?:\/|$))/.test((await headers()).get("x-space-path") ?? "");
   const roles = switchableRoles(user?.roles ?? []);
-  const activeRole = getActiveRole(roles);
+  const activeRole = await getActiveRole(roles);
   // Chỉ cần cho nhánh guest bên dưới — bỏ qua query khi đã đăng nhập.
   const registerEnabled = user ? true : await getRegisterEnabled();
   // /language/* có menu học viên cho người đã đăng nhập bằng vai học viên (khách chỉ thấy trang giới thiệu).

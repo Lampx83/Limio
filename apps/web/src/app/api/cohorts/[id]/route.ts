@@ -11,17 +11,15 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 
-function getBaseUrl(): string {
-  const h = headers();
+async function getBaseUrl(): Promise<string> {
+  const h = (await headers());
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? "http";
   return `${proto}://${host}`;
 }
 
-export async function PATCH(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as Record<string, unknown> | null;
@@ -45,7 +43,7 @@ export async function PATCH(
         const result = await findOrInviteUserByEmail({
           email,
           displayName: email.split("@")[0]!,
-          baseUrl: getBaseUrl(),
+          baseUrl: await getBaseUrl(),
           templateKey: "cohort.instructor_invite",
           organizationId: cohort?.course.organizationId ?? null,
         });
@@ -90,10 +88,8 @@ export async function PATCH(
   }
 }
 
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

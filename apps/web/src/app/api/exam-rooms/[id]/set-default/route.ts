@@ -9,10 +9,8 @@ export const runtime = "nodejs";
  * Đánh dấu phòng này làm phòng mặc định của ca thi nó thuộc. Thí sinh join
  * exam open_code mà không nhập mã phòng sẽ tự gán vào đây.
  */
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

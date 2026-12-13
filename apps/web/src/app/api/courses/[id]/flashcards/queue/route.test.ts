@@ -11,7 +11,7 @@ const ME = "11111111-2222-4333-8444-555555555555";
 const COURSE = "cccccccc-1111-4222-8333-444444444444";
 const call = async (q = "") => {
   const { GET } = await import("./route");
-  return GET(new Request(`http://x/api/courses/${COURSE}/flashcards/queue${q}`), { params: { id: COURSE } });
+  return GET(new Request(`http://x/api/courses/${COURSE}/flashcards/queue${q}`), { params: Promise.resolve({ id: COURSE }) });
 };
 
 describe("GET /api/courses/[id]/flashcards/queue", () => {

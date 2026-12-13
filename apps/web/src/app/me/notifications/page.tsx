@@ -73,13 +73,18 @@ const INSTRUCTOR_TYPES: NotificationType[] = [
   "instructor.forum.new_thread",
 ];
 
-export default async function NotificationsPage({
-  searchParams,
-  forceRole,
-}: {
-  searchParams: { type?: string; role?: string };
-  forceRole?: Role;
-}) {
+export default async function NotificationsPage(
+  props: {
+    searchParams: Promise<{ type?: string; role?: string }>;
+    forceRole?: Role;
+  }
+) {
+  const searchParams = await props.searchParams;
+
+  const {
+    forceRole
+  } = props;
+
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?callbackUrl=/me/notifications");
@@ -87,7 +92,7 @@ export default async function NotificationsPage({
 
   // forceRole (when imported from /instructor/notifications) wins; else
   // ?role= query (rare); else the cookie-driven active role.
-  const requestedRole = (forceRole ?? searchParams.role ?? getActiveRole(roles)) as string;
+  const requestedRole = (forceRole ?? searchParams.role ?? await getActiveRole(roles)) as string;
   const role: Role =
     requestedRole === "instructor" || requestedRole === "admin" || requestedRole === "mentor"
       ? requestedRole

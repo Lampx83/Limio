@@ -9,11 +9,12 @@ import AdminSectionTabs from "../_components/AdminSectionTabs";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminAiTokensPage({
-  searchParams,
-}: {
-  searchParams: { status?: string };
-}) {
+export default async function AdminAiTokensPage(
+  props: {
+    searchParams: Promise<{ status?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?next=/admin/ai-tokens");

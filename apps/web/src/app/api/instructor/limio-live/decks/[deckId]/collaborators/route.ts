@@ -20,7 +20,8 @@ function fail(e: unknown) {
 }
 
 /** GET: chủ và đồng giảng viên của bài giảng (docs/tieu-chi/dong-giang-vien-bai-giang.md). Chỉ chủ và đồng giảng viên xem được. */
-export async function GET(_req: NextRequest, { params }: { params: { deckId: string } }) {
+export async function GET(_req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
@@ -33,7 +34,8 @@ export async function GET(_req: NextRequest, { params }: { params: { deckId: str
 const AddSchema = z.object({ email: z.string().min(1).max(254) });
 
 /** POST { email }: chủ bài thêm đồng giảng viên bằng email của tài khoản đã có. */
-export async function POST(req: NextRequest, { params }: { params: { deckId: string } }) {
+export async function POST(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });

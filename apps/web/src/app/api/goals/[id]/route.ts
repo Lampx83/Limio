@@ -9,7 +9,8 @@ export const runtime = "nodejs";
  * Đổi mục tiêu hoặc trạng thái (C6.7). { patch?: { framework?, targetLevel?, targetDate?, hoursPerWeek? },
  * status?: "active" | "achieved" | "archived" }. Mọi thay đổi phát event goal.* mang giá trị cũ và mới.
  */
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { patch?: unknown; status?: "active" | "achieved" | "archived" } | null;

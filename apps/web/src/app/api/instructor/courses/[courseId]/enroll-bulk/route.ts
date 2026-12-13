@@ -15,10 +15,8 @@ export const runtime = "nodejs";
 const MAX_ROWS = 500;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export async function POST(
-  req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

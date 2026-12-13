@@ -18,7 +18,8 @@ export const dynamic = "force-dynamic";
  * Không nhận `userId` từ URL: trang này chỉ xem của mình. Giảng viên xem hồ sơ học
  * viên qua API /api/courses/:id/language-profile?userId= (màn riêng để sau).
  */
-export default async function LanguageSkillsPage({ params }: { params: { slug: string } }) {
+export default async function LanguageSkillsPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/learn/${params.slug}/skills`);

@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
  * mà không phải bấm gì. 15s đủ chậm để không quấy DB với vài chục phòng.
  */
 export default async function ProctorRoomPage() {
-  const token = cookies().get(PROCTOR_SESSION_COOKIE)?.value;
+  const token = (await cookies()).get(PROCTOR_SESSION_COOKIE)?.value;
   const payload = token ? verifyProctorSession(token) : null;
   if (!payload) redirect("/giam-thi");
 

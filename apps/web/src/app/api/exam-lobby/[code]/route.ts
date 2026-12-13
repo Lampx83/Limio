@@ -13,7 +13,8 @@ export const runtime = "nodejs";
  * tạo lượt làm và không đếm giờ; chỉ ghi nhận đang có mặt để giảng viên và giám
  * thị thấy số người chờ.
  */
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
 
   const target = await resolveLobbyTarget(params.code);

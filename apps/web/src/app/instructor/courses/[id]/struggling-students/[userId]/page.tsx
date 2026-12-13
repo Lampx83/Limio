@@ -7,11 +7,12 @@ import { formatDateTime } from "@/lib/datetime";
 
 export const dynamic = "force-dynamic";
 
-export default async function StudentMisconceptionsPage({
-  params,
-}: {
-  params: { id: string; userId: string };
-}) {
+export default async function StudentMisconceptionsPage(
+  props: {
+    params: Promise<{ id: string; userId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

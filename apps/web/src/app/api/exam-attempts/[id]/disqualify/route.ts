@@ -7,10 +7,8 @@ import { recordStatus } from "@/lib/exam-live-bus";
 export const runtime = "nodejs";
 
 /** A5.3.5 — Instructor flags an attempt (status=flagged). No auto-zero. */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const actorUserId = await requireUserId();
   if (!actorUserId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

@@ -13,7 +13,8 @@ export const runtime = "nodejs";
  * POST /api/exam-lobby/[code]/claim — vào thi bằng tài khoản đã đăng nhập (ca mã chung).
  * Đây là bước duy nhất tạo lượt làm và bắt đầu đếm giờ.
  */
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

@@ -12,11 +12,12 @@ export const dynamic = "force-dynamic";
  * chưa có UI/route công bố điểm đã duyệt cho sinh viên. Trang này vì vậy chỉ
  * xác nhận đã nộp, không poll/không hiện điểm — khác trang result của thi viết.
  */
-export default async function OralExamSubmittedPage({
-  params,
-}: {
-  params: { slug: string; examId: string; attemptId: string };
-}) {
+export default async function OralExamSubmittedPage(
+  props: {
+    params: Promise<{ slug: string; examId: string; attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

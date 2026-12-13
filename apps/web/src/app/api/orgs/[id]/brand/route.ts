@@ -11,7 +11,8 @@ export const runtime = "nodejs";
  * { brand: { colors, bg, logoPos, logoSize, logoShow, defaultTemplate? } | null }. Logo KHÔNG nằm ở đây: dùng logo của trường
  * (POST /api/orgs/[id]/logo). Mọi giảng viên của trường dùng bộ này cho bài chưa có thương hiệu riêng.
  */
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

@@ -3,10 +3,8 @@ import { getAttemptResult } from "@feedbackme/core-lms";
 import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { attemptId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ attemptId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

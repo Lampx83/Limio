@@ -15,13 +15,14 @@ export const dynamic = "force-dynamic";
  * ẩn danh như /exam/[code] của thi viết) nhưng bỏ qua Enrollment — hợp với
  * lớp mời ngoài không quản lý qua ghi danh. Xem joinOralSessionByCode.
  */
-export default async function OralJoinByCodePage({
-  params,
-  searchParams,
-}: {
-  params: { code: string };
-  searchParams?: { retake?: string };
-}) {
+export default async function OralJoinByCodePage(
+  props: {
+    params: Promise<{ code: string }>;
+    searchParams?: Promise<{ retake?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   // ?retake=1 chỉ do nút "Thi lại" tạo ra — mở lại link/refresh không tự đốt lượt.
   const retake = searchParams?.retake === "1";
   const code = params.code.toUpperCase();
@@ -30,7 +31,7 @@ export default async function OralJoinByCodePage({
     // Đăng nhập Google chắc chắn thất bại trong webview của Zalo/Messenger/...
     // — chặn ở đây và hướng dẫn mở trình duyệt thật thay vì đá vào /signin để
     // rồi thất bại lặp lại vô ích. Xem lib/inAppBrowser.ts.
-    const embedded = detectInAppBrowser(headers().get("user-agent"));
+    const embedded = detectInAppBrowser((await headers()).get("user-agent"));
     if (embedded) {
       return (
         <main className="mx-auto max-w-md px-4 py-16">

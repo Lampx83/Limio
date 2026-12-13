@@ -14,10 +14,8 @@ const COLOR_SET = new Set<string>(BOARD_NOTE_COLORS);
 // Không có xác thực ownership ở server — UI chỉ hiện nút sửa cho note mà trình
 // duyệt đó vừa tạo (lưu id vào localStorage), giống cơ chế trust-based đã dùng
 // cho việc tự chọn nhóm lúc post. Không sửa authorName/column ở đây.
-export async function PATCH(
-  req: Request,
-  { params }: { params: { code: string; noteId: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ code: string; noteId: string }> }) {
+  const params = await props.params;
   const code = params.code.toUpperCase();
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";

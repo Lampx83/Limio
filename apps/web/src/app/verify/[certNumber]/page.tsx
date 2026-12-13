@@ -11,14 +11,14 @@ import EmptyState from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: { certNumber: string } };
+type Props = { params: Promise<{ certNumber: string }> };
 
 /**
  * Ngôn ngữ trang: lựa chọn tay (cookie) thắng; không có thì theo ngôn ngữ của khoá cấp chứng nhận — người xác minh
  * chứng nhận của một khoá tiếng Anh (vd. nhà tuyển dụng, đoàn đánh giá quốc tế) thấy trang tiếng Anh.
  */
 async function pageLang(courseId: string | null): Promise<UiLang> {
-  const cookie = cookies().get(LANG_COOKIE)?.value;
+  const cookie = (await cookies()).get(LANG_COOKIE)?.value;
   const course = courseId
     ? await prisma.course.findUnique({ where: { id: courseId }, select: { language: true } }).catch(() => null)
     : null;
@@ -26,7 +26,8 @@ async function pageLang(courseId: string | null): Promise<UiLang> {
 }
 const tFor = (lang: UiLang) => (key: MessageKey, params?: TParams) => translate(VI, EN, lang, key, params);
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const cert = await getCertificateByNumber(params.certNumber);
   const t = tFor(await pageLang(cert?.courseId ?? null));
   return {
@@ -39,7 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // chứng nhận (in trên PDF, hoặc dán link vào LinkedIn) đều tra được. Chỉ trả
 // về đúng những gì bản thân tấm chứng nhận đã công khai — tên, khoá học,
 // ngày cấp — không có điểm số hay dữ liệu learner model nào khác (§5.4).
-export default async function VerifyCertificatePage({ params }: Props) {
+export default async function VerifyCertificatePage(props: Props) {
+  const params = await props.params;
   const cert = await getCertificateByNumber(params.certNumber);
   const lang = await pageLang(cert?.courseId ?? null);
   const t = tFor(lang);

@@ -40,11 +40,12 @@ const TFNG_LABEL: Record<string, string> = {
  * ngắn có ô chấm ngay tại chỗ. ("Xem log làm bài" — tiến độ, sự cố, dòng thời
  * gian — là trang khác, ở /live/[attemptId].)
  */
-export default async function ExamAttemptReviewPage({
-  params,
-}: {
-  params: { id: string; examId: string; attemptId: string };
-}) {
+export default async function ExamAttemptReviewPage(
+  props: {
+    params: Promise<{ id: string; examId: string; attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const base = `/instructor/courses/${params.id}/exams/${params.examId}`;
   const session = await auth();
   if (!session?.user?.id)

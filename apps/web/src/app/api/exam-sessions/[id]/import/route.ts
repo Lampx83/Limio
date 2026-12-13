@@ -6,8 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 
-function baseUrl(): string {
-  const h = headers();
+async function baseUrl(): Promise<string> {
+  const h = (await headers());
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? "http";
   return `${proto}://${host}`;
@@ -20,10 +20,8 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : n
  * POST /api/exam-sessions/[id]/import — nhập phòng + giám thị + lớp học +
  * thí sinh cho MỘT ca từ một bảng dán. Xem core-lms/exam/session-import.ts.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { rows?: unknown } | null;
@@ -43,7 +41,7 @@ export async function POST(
   }));
 
   try {
-    const result = await importSessionRooms(userId, params.id, rows, baseUrl());
+    const result = await importSessionRooms(userId, params.id, rows, await baseUrl());
     return NextResponse.json(result);
   } catch (e) {
     const mapped = mapKnownError(e);

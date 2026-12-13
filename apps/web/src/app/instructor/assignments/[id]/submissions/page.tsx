@@ -17,11 +17,12 @@ import { EmptyState } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-export default async function SubmissionsPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function SubmissionsPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

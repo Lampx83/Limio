@@ -40,7 +40,7 @@ export default async function MeLayout({
 }) {
   const session = await auth();
   const roles = session?.user?.roles ?? [];
-  const activeRole = getActiveRole(roles);
+  const activeRole = await getActiveRole(roles);
 
   const isStudentWorkspace = activeRole !== "instructor" && activeRole !== "admin";
   const menu = isStudentWorkspace ? await getStudentMenuContext(session?.user?.id) : null;

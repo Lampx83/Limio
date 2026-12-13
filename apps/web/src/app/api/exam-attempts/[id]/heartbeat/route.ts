@@ -27,10 +27,8 @@ export const runtime = "nodejs";
  *
  * Never writes to LearningEvent (would flood the append-only log, §5.1).
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   // At most 1 heartbeat per 8s per attempt — silently accept extras so the
   // client doesn't retry, but skip all processing to protect the DB.
   // Per-process in-memory limiter (not Redis): saves 1 round-trip on hot path.

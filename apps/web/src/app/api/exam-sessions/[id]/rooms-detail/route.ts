@@ -11,10 +11,8 @@ export const runtime = "nodejs";
  * getExamSession là hàng rào quyền: nó ném nếu người gọi không sửa được khoá
  * học. Mã giám thị mở ra danh sách người thật nên không thể để lộ rộng hơn.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

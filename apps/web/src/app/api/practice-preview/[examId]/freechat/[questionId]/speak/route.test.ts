@@ -13,7 +13,7 @@ vi.mock("@/lib/freeChatSpeech", () => ({ speakPartnerLine: speak }));
 import { POST } from "./route";
 
 // docs/tieu-chi/limio-language-ban-ao-scaffolding-moc-1.md AC3: xem thử của giảng viên có đủ nút nghe thử mẫu câu.
-const call = (query = "") => POST(new Request(`http://localhost:3000/x${query}`, { method: "POST" }), { params: { examId: "e1", questionId: "q1" } });
+const call = (query = "") => POST(new Request(`http://localhost:3000/x${query}`, { method: "POST" }), { params: Promise.resolve({ examId: "e1", questionId: "q1" }) });
 const FREECHAT = {
   scenario: "Choose what to take.",
   opening: "What would you take?",

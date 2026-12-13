@@ -14,7 +14,8 @@ import TurntableViewer from "@/components/ar/TurntableViewer";
 export const dynamic = "force-dynamic";
 
 /** «Ống kính thành ngữ» (docs/tieu-chi/ar-sach.md): soi tranh trong sách bằng camera điện thoại. Chỉ của người đã ghi danh. */
-export default async function ArPage({ params }: { params: { slug: string } }) {
+export default async function ArPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/learn/${params.slug}/ar`);

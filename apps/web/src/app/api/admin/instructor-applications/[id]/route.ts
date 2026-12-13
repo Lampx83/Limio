@@ -8,7 +8,8 @@ import { requireAdmin } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 
 // Duyệt / từ chối một đơn xin làm giáo viên. Chỉ admin nền tảng.
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

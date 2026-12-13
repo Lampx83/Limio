@@ -9,7 +9,8 @@ import { findDubFilm } from "@/lib/dubFilms";
  * Học viên lồng tiếng xong một lượt phim. Máy khách gọi nền và không chờ; chỉ gửi số đo, không gửi âm thanh
  * (bản ghi ở lại trong trình duyệt). Xem recordDubTake.
  */
-export async function POST(req: Request, { params }: { params: { film: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ film: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const film = findDubFilm(params.film);

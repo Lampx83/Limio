@@ -10,10 +10,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
  * Trả về 204 không kèm nội dung: đây là đường ghi số liệu, người học không chờ
  * gì ở đây, và mọi byte trả về đều là byte thừa trên một đường gọi lặp lại.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { lessonId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

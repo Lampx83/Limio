@@ -11,13 +11,14 @@ export const dynamic = "force-dynamic";
 // thi có liên kết ra ngoài (đoạn văn, tài liệu tham khảo).
 export const metadata = { referrer: "no-referrer" as const };
 
-export default async function ExamRuntimePage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string; examId: string; attemptId: string };
-  searchParams: { st?: string };
-}) {
+export default async function ExamRuntimePage(
+  props: {
+    params: Promise<{ slug: string; examId: string; attemptId: string }>;
+    searchParams: Promise<{ st?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(`/signin?callbackUrl=/learn/${params.slug}/exams/${params.examId}/${params.attemptId}`);

@@ -15,7 +15,11 @@ export const maxDuration = 60;
  * Máy chủ không lưu hội thoại; trừ ví token của HỌC VIÊN; ghi sự kiện không mang chữ. Trả `{ reply, turn, maxTurns, speech }`: `speech` là giọng đọc lời bạn ảo (null nếu đọc lỗi — vẫn có chữ).
  * Nói thì trình duyệt chuyển chữ trước qua route `roleplay/{câu}?turn=n` rồi mới gửi chữ vào đây.
  */
-export async function POST(req: Request, { params }: { params: { id: string; questionId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ id: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   let body: { history?: unknown; message?: unknown };

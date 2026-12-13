@@ -12,11 +12,12 @@ export const dynamic = "force-dynamic";
  * Server-side resolves mode (open vs assigned) so the form knows whether to
  * prompt for email. Invalid code → 404 (no leak).
  */
-export default async function ExamResultPage({
-  params,
-}: {
-  params: { code: string };
-}) {
+export default async function ExamResultPage(
+  props: {
+    params: Promise<{ code: string }>;
+  }
+) {
+  const params = await props.params;
   const code = params.code.trim().toUpperCase();
   let mode: "open" | "assigned" | null = null;
   let examTitle: string | null = null;

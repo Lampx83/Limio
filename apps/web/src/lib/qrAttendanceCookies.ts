@@ -18,8 +18,10 @@ const cookieOptions = (maxAge: number) => ({
   maxAge,
 });
 
-export function readQrDevice(sessionId: string): { deviceId: string | null; deviceHash: string | null; ticket?: string } {
-  const jar = cookies();
+export async function readQrDevice(
+  sessionId: string,
+): Promise<{ deviceId: string | null; deviceHash: string | null; ticket?: string }> {
+  const jar = (await cookies());
   const deviceId = jar.get(QR_DEVICE_COOKIE)?.value || null;
   return {
     deviceId,
@@ -61,7 +63,7 @@ export function qrStudentRoute(
   run: (userId: string, device: { deviceHash: string; ticket?: string }) => Promise<unknown>,
 ): Promise<NextResponse> {
   return qrRoute(async (userId) => {
-    const { deviceHash, ticket } = readQrDevice(sessionId);
+    const { deviceHash, ticket } = await readQrDevice(sessionId);
     if (limit && !(await allow(limit.scope, qrRateSubject(userId, deviceHash ?? ""), limit.perMinute, 60_000)).ok)
       throw new QrRateLimited();
     // Máy chưa có cookie nhận máy thì không khớp lượt nào và không có vé.

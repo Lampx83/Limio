@@ -6,11 +6,12 @@ import ExamWizard from "./ExamWizard";
 
 export const dynamic = "force-dynamic";
 
-export default async function NewExamHubPage({
-  searchParams,
-}: {
-  searchParams?: { courseId?: string };
-}) {
+export default async function NewExamHubPage(
+  props: {
+    searchParams?: Promise<{ courseId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/exams/new");
   const userId = session.user.id;

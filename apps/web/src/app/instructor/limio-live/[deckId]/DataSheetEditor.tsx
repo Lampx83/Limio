@@ -32,7 +32,7 @@ const tdCls = "border-b border-r border-token p-0 last:border-r-0";
 /** Dòng báo ngắn sau khi dán (tự ẩn). */
 function useFlash(): [string, (m: string) => void] {
   const [msg, setMsg] = useState("");
-  const t = useRef<ReturnType<typeof setTimeout>>();
+  const t = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(t.current), []);
   return [
     msg,

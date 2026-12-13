@@ -2,7 +2,8 @@ import Link from "next/link";
 
 export const metadata = { title: "Huỷ nhận email lớp học", robots: { index: false } };
 
-export default function ClassEmailUnsubscribedPage({ searchParams }: { searchParams: { status?: string } }) {
+export default async function ClassEmailUnsubscribedPage(props: { searchParams: Promise<{ status?: string }> }) {
+  const searchParams = await props.searchParams;
   const ok = searchParams.status === "ok";
   return (
     <main className="mx-auto max-w-lg px-4 py-16 text-center">

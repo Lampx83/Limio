@@ -10,7 +10,11 @@ export const runtime = "nodejs";
  * POST: khôi phục slide về một phiên bản (H11). Trạng thái hiện tại được chụp trước nên khôi phục
  * cũng hoàn tác được. Trả slide sau khi khôi phục.
  */
-export async function POST(_req: Request, { params }: { params: { deckId: string; slideId: string; versionId: string } }) {
+export async function POST(
+  _req: Request,
+  props: { params: Promise<{ deckId: string; slideId: string; versionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   try {

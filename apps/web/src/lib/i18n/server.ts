@@ -19,8 +19,8 @@ const courseLanguageBySlug = unstable_cache(
 
 /** Ngôn ngữ giao diện của request hiện tại (cache theo request). Không bao giờ ném lỗi: lỗi DB ⇒ rơi về cookie/vi. */
 export const getUiLang = cache(async (): Promise<UiLang> => {
-  const cookie = cookies().get(LANG_COOKIE)?.value;
-  const slug = headers().get(COURSE_SLUG_HEADER);
+  const cookie = (await cookies()).get(LANG_COOKIE)?.value;
+  const slug = (await headers()).get(COURSE_SLUG_HEADER);
   let courseLanguage: string | null = null;
   if (slug && !parseCookieWins(cookie)) {
     courseLanguage = await courseLanguageBySlug(slug).catch(() => null);

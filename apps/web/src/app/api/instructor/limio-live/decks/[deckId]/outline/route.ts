@@ -77,7 +77,8 @@ function view(deck: NonNullable<Awaited<ReturnType<typeof ownedDeck>>>) {
 }
 
 /** GET: dàn ý của bài giảng (chỉ chủ bài giảng). 404 nếu bài soạn tay, không có dàn ý. */
-export async function GET(_req: Request, { params }: { params: { deckId: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const deck = await ownedDeck(params.deckId, userId);
@@ -90,7 +91,8 @@ export async function GET(_req: Request, { params }: { params: { deckId: string 
  * Body: { outline, minutes?, confirm? }. Sửa dàn ý luôn huỷ xác nhận cũ; `confirm: true`
  * ghi nhận giảng viên đã xem và xác nhận dàn ý vừa gửi (chỉ khi không có lỗi chặn).
  */
-export async function PUT(req: Request, { params }: { params: { deckId: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const deck = await ownedDeck(params.deckId, userId);

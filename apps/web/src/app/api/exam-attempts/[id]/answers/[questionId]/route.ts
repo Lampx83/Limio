@@ -9,8 +9,9 @@ export const runtime = "nodejs";
 /** A7.4.4 — Autosave a single answer. Idempotent by answer hash. */
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string; questionId: string } },
+  props: { params: Promise<{ id: string; questionId: string }> }
 ) {
+  const params = await props.params;
   const subject = await requireExamSubject(params.id);
   if (!subject) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);

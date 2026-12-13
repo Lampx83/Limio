@@ -5,7 +5,8 @@ import { requireQuestionSetOwner } from "@/lib/gameshow/questionSetAuth";
 
 export const runtime = "nodejs";
 
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireQuestionSetOwner(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });
@@ -30,7 +31,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
   });
 }
 
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireQuestionSetOwner(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });
@@ -46,7 +48,8 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   return Response.json({ ok: true });
 }
 
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireQuestionSetOwner(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });

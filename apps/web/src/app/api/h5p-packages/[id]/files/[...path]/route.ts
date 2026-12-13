@@ -28,10 +28,8 @@ const MIME: Record<string, string> = {
   ".ttf": "font/ttf",
 };
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string; path: string[] } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string; path: string[] }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return new NextResponse("unauthorized", { status: 401 });
   const pkg = await prisma.h5pPackage.findUnique({

@@ -48,10 +48,8 @@ async function cleanupOldLogo(oldUrl: unknown, newUrl: unknown, deckId: string):
  * GET /api/instructor/limio-live/decks/[deckId]
  * Get a deck with its ordered slides
  */
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { deckId: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {
@@ -74,10 +72,8 @@ export async function GET(
   }
 }
 
-export async function PATCH(
-  req: NextRequest,
-  { params }: { params: { deckId: string } }
-) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {
@@ -125,10 +121,8 @@ export async function PATCH(
   }
 }
 
-export async function DELETE(
-  req: NextRequest,
-  { params }: { params: { deckId: string } }
-) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {

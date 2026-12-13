@@ -19,7 +19,8 @@ export const runtime = "nodejs";
  * GET  → lô hiện tại + kế hoạch (số bài sẽ chạy, ước lượng token, số dư ví) cho hộp xác nhận. Chỉ đọc.
  * POST → tạo lô và xếp hàng chạy. Chỉ chạy phần vừa số dư ví, không chạy rồi dừng giữa chừng. Chỉ LƯU GỢI Ý, không ghi điểm.
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const includeFresh = new URL(req.url).searchParams.get("includeFresh") === "1";
@@ -50,7 +51,8 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
   }
 }
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = ((await readJson(req)) ?? {}) as { includeFresh?: unknown };

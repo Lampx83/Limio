@@ -10,7 +10,8 @@ export const dynamic = "force-dynamic";
  * Phim và bài hát Book 1 phát ở trang giới thiệu, ai cũng xem được, tua được (Range). Lấy đúng tệp sách lật đã đăng trong kho
  * (sách lật vẫn phải đăng nhập); chỉ những tên trong danh sách của trang giới thiệu mới mở.
  */
-export async function GET(req: Request, { params }: { params: { file: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   const code = idiomsVideoCode(params.file);
   const key = code ? bookFileKey("english-idioms", `videos/${code}.mp4`) : null;
   const file = key ? await resolveKey(key) : null;

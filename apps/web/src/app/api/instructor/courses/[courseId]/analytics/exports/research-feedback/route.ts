@@ -19,10 +19,8 @@ export const runtime = "nodejs";
  * `attemptId` là cột thường, không có khoá ngoại, nên phải tự lọc theo danh
  * sách lượt làm bài của khoá thay vì join thẳng.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const denied = await requireResearcher(userId);

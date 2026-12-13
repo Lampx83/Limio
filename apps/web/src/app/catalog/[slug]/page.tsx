@@ -40,11 +40,12 @@ export const dynamic = "force-dynamic";
  * khách `getCourseDetail` trả 404 — query nhẹ ở đây không include modules vì
  * `generateMetadata` chạy thêm một lần nữa ngoài page.
  */
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const course = await prisma.course.findUnique({
     where: { slug: params.slug },
     select: {
@@ -84,13 +85,14 @@ export async function generateMetadata({
   };
 }
 
-export default async function CourseDetailPage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string };
-  searchParams?: { paywall?: string; locked?: string; cancelled?: string };
-}) {
+export default async function CourseDetailPage(
+  props: {
+    params: Promise<{ slug: string }>;
+    searchParams?: Promise<{ paywall?: string; locked?: string; cancelled?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const t = await getT();
   const lang = await getUiLang();
   const showPaywall = searchParams?.paywall === "1";

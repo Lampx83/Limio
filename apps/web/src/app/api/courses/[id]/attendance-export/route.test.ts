@@ -37,7 +37,7 @@ function viewOf(selected: string) {
   };
 }
 
-const get = (query = "") => GET(new Request(`http://x/api/courses/c1/attendance-export${query}`), { params: { id: "c1" } });
+const get = (query = "") => GET(new Request(`http://x/api/courses/c1/attendance-export${query}`), { params: Promise.resolve({ id: "c1" }) });
 
 async function workbook(res: Response) {
   const wb = new ExcelJS.Workbook();

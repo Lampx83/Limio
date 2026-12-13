@@ -23,7 +23,8 @@ function draftError(e: unknown): NextResponse | null {
  * cách viết, giao diện giữ nguyên. Luồng NDJSON như lúc tạo bản nháp:
  * {"type":"start"} {"type":"ping"}* rồi {"type":"done"} hoặc {"type":"error","error","status"}.
  */
-export async function POST(req: Request, { params }: { params: { draftId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ draftId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as Record<string, unknown> | null;

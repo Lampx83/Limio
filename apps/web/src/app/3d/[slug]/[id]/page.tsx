@@ -14,7 +14,8 @@ export const dynamic = "force-dynamic";
  * Trang riêng của một nhân vật 3D xem 360° (không cần đăng nhập, không cần camera): `/3d/<khoá>/<mã>`, dùng làm link gửi tay hoặc mã QR.
  * Trang công khai nên cho Google index (có trong sitemap): người tìm "couch potato meaning" gặp trang này rồi đi tiếp vào khoá.
  */
-export function generateMetadata({ params }: { params: { slug: string; id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string; id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const m = model3dById(params.slug, params.id);
   if (!m) return { title: "360°", robots: { index: false, follow: false } };
   return pageMetadata({
@@ -26,7 +27,8 @@ export function generateMetadata({ params }: { params: { slug: string; id: strin
   });
 }
 
-export default async function Model3dPage({ params }: { params: { slug: string; id: string } }) {
+export default async function Model3dPage(props: { params: Promise<{ slug: string; id: string }> }) {
+  const params = await props.params;
   const m = model3dById(params.slug, params.id);
   if (!m) notFound();
   const [t, course] = await Promise.all([

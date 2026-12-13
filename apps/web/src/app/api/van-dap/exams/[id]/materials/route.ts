@@ -26,7 +26,8 @@ const EXT_BY_MIME: Record<string, string> = {
  * Tải tài liệu nguồn (PDF, Word, .txt, .md; tối đa 20 MB). multipart/form-data: file, title?.
  * Tệp không đọc được chữ (PDF scan) bị từ chối NGAY với `material_unreadable` — không lưu, không im lặng (AC1.2).
  */
-export function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   return withVanDap(async (userId) => {
     // Kiểm quyền và trạng thái nháp TRƯỚC khi đọc tệp / ghi storage.
     await loadDraftVanDapExam(userId, params.id);

@@ -13,10 +13,8 @@ export const runtime = "nodejs";
  * Get-or-create the latest 24h conversation for this user+lesson, with all
  * its messages. Used by AiTutorPanel on mount.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { lessonId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

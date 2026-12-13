@@ -19,11 +19,12 @@ export const dynamic = "force-dynamic";
  * (trang đó là /catalog/<slug>). Chỉ đọc tên khoá, mô tả và ảnh bìa — những thứ
  * vốn đã công khai ở catalog — nên không lộ gì thêm cho người chỉ có link.
  */
-export async function generateMetadata({
-  params,
-}: {
-  params: { code: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ code: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const code = params.code.trim().toUpperCase();
   const section = await prisma.courseSection.findUnique({
     where: { inviteCode: code },
@@ -52,11 +53,12 @@ export async function generateMetadata({
   });
 }
 
-export default async function EnrollByCodePage({
-  params,
-}: {
-  params: { code: string };
-}) {
+export default async function EnrollByCodePage(
+  props: {
+    params: Promise<{ code: string }>;
+  }
+) {
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   const userId = session?.user?.id ?? null;

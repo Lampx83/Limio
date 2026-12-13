@@ -6,13 +6,14 @@ import EmailEditorClient from "./EmailEditorClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminEmailEditPage({
-  params,
-  searchParams,
-}: {
-  params: { key: string };
-  searchParams: { scope?: string };
-}) {
+export default async function AdminEmailEditPage(
+  props: {
+    params: Promise<{ key: string }>;
+    searchParams: Promise<{ scope?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const key = decodeURIComponent(params.key);
   const scopeParam = (searchParams.scope ?? "global").trim();
 

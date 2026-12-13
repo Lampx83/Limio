@@ -19,10 +19,8 @@ async function assertOwnerOrAdmin(tournamentId: string, userId: string) {
   return { ok: true as const };
 }
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const guard = await assertOwnerOrAdmin(params.id, userId);
@@ -40,10 +38,8 @@ const PostInput = z.object({
   email: z.string().trim().email(),
 });
 
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const guard = await assertOwnerOrAdmin(params.id, userId);
@@ -72,10 +68,8 @@ export async function POST(
   return NextResponse.json({ ok: true, user });
 }
 
-export async function DELETE(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function DELETE(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const guard = await assertOwnerOrAdmin(params.id, userId);

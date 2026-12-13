@@ -6,7 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** GET /api/exams/[id]/section-weights — trọng số các phần + trạng thái áp dụng. */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -22,7 +23,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
  * PUT /api/exams/[id]/section-weights — { weights: [{sectionId, weight}], confirmRecalc? }.
  * weights rỗng = bỏ trọng số. Đã có bài chấm xong thì cần confirmRecalc.
  */
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);

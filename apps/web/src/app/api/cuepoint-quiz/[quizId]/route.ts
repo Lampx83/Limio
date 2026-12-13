@@ -10,10 +10,8 @@ export const dynamic = "force-dynamic";
  * Read a cuepoint quiz's inline question — used by the cuepoint editor to
  * prefill the inline form when re-opening an existing video.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { quizId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -29,10 +27,8 @@ export async function GET(
 /**
  * Update the inline question of a cuepoint quiz. Body: `{ atSec?, question }`.
  */
-export async function PATCH(
-  req: Request,
-  { params }: { params: { quizId: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);
@@ -51,10 +47,8 @@ export async function PATCH(
  * Used by the cuepoint editor to roll back inline-quiz creation if the
  * subsequent content-item save fails.
  */
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { quizId: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

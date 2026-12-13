@@ -7,11 +7,12 @@ export const dynamic = "force-dynamic";
  * duy nhất cấu hình đợt. Giữ route này để link/bookmark cũ vẫn dùng được.
  * Các trang con (`/exam-rounds/[id]/…`) vẫn ở đây: đó là màn quản lý một đợt.
  */
-export default function ExamRoundsRedirect({
-  searchParams,
-}: {
-  searchParams: { status?: string };
-}) {
+export default async function ExamRoundsRedirect(
+  props: {
+    searchParams: Promise<{ status?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const q = searchParams.status ? `?status=${encodeURIComponent(searchParams.status)}` : "";
   redirect(`/instructor/organize/formal${q}`);
 }

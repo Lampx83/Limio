@@ -30,11 +30,12 @@ function formatDate(d: Date) {
   return formatDateVN(d);
 }
 
-export default async function InstructorTournamentsPage({
-  searchParams,
-}: {
-  searchParams: { status?: string };
-}) {
+export default async function InstructorTournamentsPage(
+  props: {
+    searchParams: Promise<{ status?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/tournaments");
   const userId = session.user.id;

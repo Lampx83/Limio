@@ -11,10 +11,8 @@ export const runtime = "nodejs";
  * cuepoint) when all are correct. Does NOT touch QuizAttempt — these
  * are formative checks, not graded attempts.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { quizId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);

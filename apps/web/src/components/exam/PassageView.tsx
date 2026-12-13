@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type JSX } from "react";
 import { PASSAGE_FONT_SIZE_VALUES } from "@/lib/passageFontSizes";
 import { passageHighlightColor, passageTextColor } from "@/lib/passageColors";
 import { passageLook } from "@/lib/passageLook";

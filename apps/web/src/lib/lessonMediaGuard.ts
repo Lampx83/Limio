@@ -90,7 +90,7 @@ export async function lessonMediaAccess(filename: string, kind: MediaKind = "les
   return { allowed: true, protected: true };
 }
 
-type MediaHandler = (req: Request, ctx: { params: { file: string } }) => Promise<NextResponse>;
+type MediaHandler = (req: Request, ctx: { params: Promise<{ file: string }> }) => Promise<NextResponse>;
 
 /**
  * Bọc handler GET của một route `/api/lesson-media/<loại>/[file]`. Tên file không hợp lệ đi thẳng vào
@@ -110,7 +110,7 @@ export function guardedExamAsset(handler: MediaHandler): MediaHandler {
 
 function guardedMedia(handler: MediaHandler, kind: MediaKind): MediaHandler {
   return async (req, ctx) => {
-    const file = ctx.params.file;
+    const { file } = await ctx.params;
     if (!isSafeFilename(file)) return handler(req, ctx);
     const access = await lessonMediaAccess(file, kind);
     if (!access.allowed) return access.response;

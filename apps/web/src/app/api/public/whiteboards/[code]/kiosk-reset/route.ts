@@ -11,7 +11,8 @@ export const runtime = "nodejs";
 // nên đi qua endpoint riêng, tách khỏi reset thường (luôn yêu cầu đăng nhập).
 // Luôn xoá TOÀN BỘ mọi trang + đưa currentPage về 0 — dọn sạch cho khách kế
 // tiếp, khác với reset thường (có thể chỉ xoá 1 trang).
-export async function POST(_req: Request, { params }: { params: { code: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const code = params.code.toUpperCase();
 
   // Rate limit rộng — chống spam gọi liên tục, không nhằm chặn người dùng

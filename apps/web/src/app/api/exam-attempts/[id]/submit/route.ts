@@ -16,10 +16,8 @@ export const runtime = "nodejs";
  * N-question grading $transaction. The result page surfaces `score` once the
  * worker fills it in (status flips to "graded").
  */
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const subject = await requireExamSubject(params.id);
   if (!subject) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

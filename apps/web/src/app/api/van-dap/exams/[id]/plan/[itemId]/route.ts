@@ -5,7 +5,8 @@ import { withVanDap } from "@/lib/vanDapApi";
 
 export const runtime = "nodejs";
 
-export function PATCH(req: Request, { params }: { params: { id: string; itemId: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string; itemId: string }> }) {
+  const params = await props.params;
   return withVanDap(async (userId) => {
     const body = (await readJson(req)) as Record<string, unknown> | null;
     await updateVanDapItem(userId, params.id, params.itemId, (body ?? {}) as never);
@@ -13,7 +14,8 @@ export function PATCH(req: Request, { params }: { params: { id: string; itemId: 
   });
 }
 
-export function DELETE(_req: Request, { params }: { params: { id: string; itemId: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string; itemId: string }> }) {
+  const params = await props.params;
   return withVanDap(async (userId) => {
     await deleteVanDapItem(userId, params.id, params.itemId);
     return NextResponse.json({ ok: true });

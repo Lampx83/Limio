@@ -13,10 +13,8 @@ function getBaseUrl(req: Request): string {
   return host ? `${proto}://${host}` : "";
 }
 
-export async function POST(
-  req: Request,
-  { params }: { params: { code: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

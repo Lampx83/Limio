@@ -19,7 +19,8 @@ const MIME_TO_EXT: Record<string, string> = {
  * POST /api/orgs/[id]/space/asset — multipart `file`: ảnh dùng trong space (logo, logo đối tác, ảnh hero, biểu tượng khoá).
  * Trả { url }. Lưu cùng chỗ và cùng đường phục vụ với logo trường (`/api/org-logos/<tên>`) nhưng KHÔNG đổi logo trường.
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!(await isAdmin(userId))) return NextResponse.json({ error: "forbidden" }, { status: 403 });

@@ -10,7 +10,8 @@ export const runtime = "nodejs";
  * Transcript của một audio trong đề (docs/tieu-chi/bai-doc-anh-audio-xoa-transcript.md, AC3). Chỉ người sửa được khoá chứa đề.
  * Transcript KHÔNG nằm trong tài liệu đoạn văn nên đi đường riêng này; học viên không có route nào để đọc nó.
  */
-export async function GET(_req: Request, { params }: { params: { id: string; file: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string; file: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!isSafeFilename(params.file)) return NextResponse.json({ error: "validation_failed" }, { status: 400 });
@@ -23,7 +24,8 @@ export async function GET(_req: Request, { params }: { params: { id: string; fil
   }
 }
 
-export async function PATCH(req: Request, { params }: { params: { id: string; file: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string; file: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!isSafeFilename(params.file)) return NextResponse.json({ error: "validation_failed" }, { status: 400 });

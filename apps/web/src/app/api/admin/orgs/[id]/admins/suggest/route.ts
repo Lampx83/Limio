@@ -3,7 +3,8 @@ import { suggestOrgAdminCandidates, OrgAdminError } from "@feedbackme/core-lms";
 import { requireAdmin } from "@/lib/session";
 
 /** Gợi ý user để cấp OrgAdmin khi gõ email/tên. Chỉ Platform Admin. */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 
