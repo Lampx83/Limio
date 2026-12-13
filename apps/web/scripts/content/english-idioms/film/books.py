@@ -78,6 +78,7 @@ OTHER_ANIMALS = set(("duck ducks duckling ducklings swan swans gull gulls pigeon
                      "bee bees frog frogs turtle turtles retriever lamb lambs chick chicks chicken chickens hen hens rooster cow cows sheep goat goats pig pigs "
                      "deer fox owl mouse mice snail snails crab crabs seagull seagulls bear bears lion elephant monkey giraffe zebra").split())
 PET_WORDS = {"dog": "dog dogs puppy puppies mongrel retriever", "cat": "cat cats kitten kittens", "parrot": "parrot parrots bird birds", "pony": "pony ponies horse horses"}
+DOLL = re.compile(r"\b(?:dolls?|mannequins?|statue of)\b", re.I)          # máy soát đếm cả những thứ này là người, hỏi cách khác vẫn đếm
 STUFFED = re.compile(r"\b(?:teddy|plush|stuffed|soft toy(?! (?:car|truck|ball|box|block)))", re.I)
 
 
@@ -103,6 +104,7 @@ def head(film, i):
     pets = sum(1 for w in who if base(w) in PETS)
     # thú không thuộc dàn là vật nền (vịt ở hồ, «duck call»): máy đếm cả đàn, nên không đòi đúng số
     extra = i < len(shots) and extra_animals(film, i, who)
+    if i < len(shots) and DOLL.search(shots[i].get("img") or ""): people = (people, people + 1)
     return (people, (pets, 99) if shots and (animals > pets or extra) else animals)
 
 

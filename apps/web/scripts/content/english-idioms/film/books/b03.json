@@ -2380,11 +2380,11 @@
       "amara_b3"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the wiry girl in a lavender jacket holds a carton of milk while the elegant woman in a royal blue dress points at a sleeping infant in a stroller.; exactly two people",
-     "before": "the wiry girl in a lavender jacket looks at the quiet infant, then looks at the noisy the wiry girl in a lavender jacket who was just talking.",
+     "img": "in a bright grocery store aisle, the wiry girl in a lavender jacket holds a milk carton while the elegant woman in a royal blue dress points at a teddy bear sleeping on a soft cushion on a low shelf; exactly two people",
+     "before": "the wiry girl in a lavender jacket looks at the teddy bear, the elegant woman in a royal blue dress gestures gently.",
      "voice": "a calm kind American woman doctor",
      "en": "He is resting very soundly right now.",
-     "after": "the wiry girl in a lavender jacket puts a finger to their lips and whispers quietly."
+     "after": "the elegant woman in a royal blue dress nods while the wiry girl in a lavender jacket smiles softly."
     },
     {
      "who": [],
@@ -2447,6 +2447,26 @@
      "voice": "a calm kind American woman doctor",
      "en": "You do not sleep like a baby.",
      "after": "the wiry girl in a lavender jacket laughs and falls off the toy onto the soft rubber mat."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "tilly_b3",
+      "amara_b3"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the wiry girl in a lavender jacket holds a carton of milk while the elegant woman in a royal blue dress points at a sleeping infant in a stroller.; exactly two people",
+     "before": "the wiry girl in a lavender jacket looks at the quiet infant, then looks at the noisy the wiry girl in a lavender jacket who was just talking.",
+     "voice": "a calm kind American woman doctor",
+     "en": "He is resting very soundly right now.",
+     "after": "the wiry girl in a lavender jacket puts a finger to their lips and whispers quietly."
     }
    ]
   },

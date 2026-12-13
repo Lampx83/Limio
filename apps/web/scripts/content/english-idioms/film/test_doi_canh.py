@@ -120,6 +120,11 @@ class Hazard(unittest.TestCase):
         data["shots"][0].update(img=f"{TAGS['A']} stands on a ladder; exactly one person")
         self.assertFalse(kiem_de.hazard(data["shots"][0], TAGS, 0, ()))
 
+    def test_a_doll_lying_on_the_floor_looks_like_a_fallen_baby(self):
+        for text in ("points at a sleeping doll on the floor", "looks at a doll lying on the rug"):
+            self.assertTrue(self.held(img=f"in a shop, {TAGS['B']} {text}; exactly one person"), text)
+        self.assertFalse(self.held(img=f"at home, {TAGS['B']} hugs a doll; exactly one person"))
+
     def test_clothes_are_not_hazards(self):
         self.assertFalse(self.held(img=f"at home, {TAGS['B']} in a green jumpsuit sits on the rug with a fire engine; exactly one person"))
 

@@ -17,6 +17,11 @@ Lời thầy nhắn phiên Vidgen, chuyển qua phiên điều phối: «1 đế
 - Đổi kịch bản hay câu lệnh: thử trên vài khung trước, giữ khung đã soát đạt.
 - Đo trước và sau: `python3 do_anh.py ~/idiom-film/books-film.log [từ-dòng]`.
 
+## Kịch bản trên 232 là bản đang chạy
+
+`books/bNN.json` trong git chỉ là bản chụp: máy phim tự đổi đề khung trượt nhiều lần và ghi thẳng vào tệp trên 232.
+Sửa kịch bản thì kéo bản trên 232 về trước, đừng chép đè từ git lên.
+
 ## Trẻ em và cảnh nguy hiểm (13/12/2026)
 
 Thầy: không vẽ trẻ em trong cảnh nguy hiểm. Sáng 13/12 có 4 ảnh được máy soát cho đạt mà trẻ đứng cạnh bếp, lò hay dưới tấm ván. Ba lớp chặn:
