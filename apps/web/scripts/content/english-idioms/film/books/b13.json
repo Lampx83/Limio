@@ -321,11 +321,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the lanky man in a coral button-down shows a bruised hand to the scruffy mongrel with a gray bandana, the scruffy mongrel with a gray bandana brings a soft blue toy bear to hug the hand.; exactly one person and one dog",
-     "before": "the lanky man in a coral button-down looks at the hand, the scruffy mongrel with a gray bandana runs to get the toy.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the lanky man in a coral button-down shows his bruised arm to the scruffy mongrel with a gray bandana the scruffy mongrel who hugs the bump with a soft blue sponge toy; exactly one person and one dog",
+     "before": "the lanky man in a coral button-down extends his arm",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "My hand is black and blue now.",
-     "after": "the lanky man in a coral button-down smiles and pets the scruffy mongrel with a gray bandana."
+     "after": "the scruffy mongrel with a gray bandana presses the toy to the bump"
     },
     {
      "who": [
@@ -358,6 +358,25 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the lanky man in a coral button-down shows a bruised hand to the scruffy mongrel with a gray bandana, the scruffy mongrel with a gray bandana brings a soft blue toy bear to hug the hand.; exactly one person and one dog",
+     "before": "the lanky man in a coral button-down looks at the hand, the scruffy mongrel with a gray bandana runs to get the toy.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "My hand is black and blue now.",
+     "after": "the lanky man in a coral button-down smiles and pets the scruffy mongrel with a gray bandana."
+    }
    ]
   },
   "bai662c": {
@@ -591,11 +610,11 @@
       "marmalade_b13"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the upright woman in a sky blue blazer holds a large hay bale while the plump cat with a royal blue bandana tries to bite it, causing the upright woman in a sky blue blazer to laugh.; exactly one person and one cat",
-     "before": "the upright woman in a sky blue blazer points to the hay bale and makes a chewing motion with her mouth.",
+     "img": "in a red barn with hay bales, the upright woman in a sky blue blazer holds a hay bale and the plump cat with a royal blue bandana nibbles the bale; exactly one person and one cat",
+     "before": "the upright woman in a sky blue blazer lifts the hay bale",
      "voice": "a calm authoritative older American woman",
      "en": "Do not chew someone out.",
-     "after": "the plump cat with a royal blue bandana drops the hay and looks guilty while the upright woman in a sky blue blazer pats the cat's head."
+     "after": "the upright woman in a sky blue blazer smiles at the plump cat with a royal blue bandana"
     },
     {
      "who": [
@@ -649,6 +668,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "harper_b13",
+      "marmalade_b13"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the upright woman in a sky blue blazer holds a large hay bale while the plump cat with a royal blue bandana tries to bite it, causing the upright woman in a sky blue blazer to laugh.; exactly one person and one cat",
+     "before": "the upright woman in a sky blue blazer points to the hay bale and makes a chewing motion with her mouth.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Do not chew someone out.",
+     "after": "the plump cat with a royal blue bandana drops the hay and looks guilty while the upright woman in a sky blue blazer pats the cat's head."
+    }
    ]
   },
   "bai663e": {
@@ -751,11 +792,11 @@
       "leo_b13"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the wiry girl in an orange track jacket stands with hands on hips while the lanky man in a coral button-down gestures wildly and then stops.; exactly two people",
-     "before": "the lanky man in a coral button-down points toward a puddle and tries to lead the way.",
+     "img": "on a trail in the autumn woods, the wiry girl in an orange track jacket stands with hands on hips near the lanky man in a coral button-down who stops walking; exactly two people",
+     "before": "the lanky man in a coral button-down steps toward the mud",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "She said no crossing the mud.",
-     "after": "the wiry girl in an orange track jacket shakes head firmly and stays still."
+     "after": "the lanky man in a coral button-down looks at the wiry girl in an orange track jacket and stays still"
     },
     {
      "who": [],
@@ -800,6 +841,28 @@
    ],
    "review": [
     "line 3: The pronoun 'He' is incorrect because the character performing the action in the scene is {A} (Tilly), who is female. Additionally, the description says {A} shakes her head while placing a han"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "tilly_b13",
+      "leo_b13"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the wiry girl in an orange track jacket stands with hands on hips while the lanky man in a coral button-down gestures wildly and then stops.; exactly two people",
+     "before": "the lanky man in a coral button-down points toward a puddle and tries to lead the way.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "She said no crossing the mud.",
+     "after": "the wiry girl in an orange track jacket shakes head firmly and stays still."
+    }
    ]
   },
   "bai664c": {
@@ -1215,11 +1278,11 @@
       "pennington_b13"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the wiry girl in an orange track jacket and the tall woman in a green tweed blazer try to stand a wobbly, tiny plastic chair under a massive, old wooden grandfather figure that is slowly tipping over, but the tiny chair holds the heavy figure up perfectly while the wiry girl in an orange track jacket and the tall woman in a green tweed blazer struggle.; exactly two people",
-     "before": "the wiry girl in an orange track jacket and the tall woman in a green tweed blazer struggle to lift the heavy figure.",
+     "img": "on a grassy field beside plain striped tents and balloons, the wiry girl in an orange track jacket and the tall woman in a green tweed blazer hold a tiny plastic chair under a giant wooden figure leaning on it; exactly two people",
+     "before": "the figure tilts slightly over the small chair",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "Does the chair stand the test of time?",
-     "after": "the tall woman in a green tweed blazer points at the tiny chair holding the huge figure."
+     "after": "they smile as the chair supports the heavy figure"
     },
     {
      "who": [
@@ -1276,6 +1339,29 @@
    ],
    "review": [
     "line 4: The situation does not match the meaning of the idiom. Balancing a pumpkin on a head demonstrates physical stability or strength, not that the pumpkin has remained popular, effective, or valid"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "tilly_b13",
+      "pennington_b13"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the wiry girl in an orange track jacket and the tall woman in a green tweed blazer try to stand a wobbly, tiny plastic chair under a massive, old wooden grandfather figure that is slowly tipping over, but the tiny chair holds the heavy figure up perfectly while the wiry girl in an orange track jacket and the tall woman in a green tweed blazer struggle.; exactly two people",
+     "before": "the wiry girl in an orange track jacket and the tall woman in a green tweed blazer struggle to lift the heavy figure.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Does the chair stand the test of time?",
+     "after": "the tall woman in a green tweed blazer points at the tiny chair holding the huge figure."
+    }
    ]
   },
   "bai665e": {
@@ -1312,11 +1398,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the upright woman in a sky blue blazer and the young woman in a yellow sweater look at a broken puzzle that the young woman in a yellow sweater has just reconnected with a happy smile.; exactly two people",
-     "before": "the upright woman in a sky blue blazer points at the missing gap in the puzzle while the young woman in a yellow sweater shakes their head no.",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the upright woman in a sky blue blazer and the young woman in a yellow sweater smile at the fresh flower on the heavy books; exactly two people",
+     "before": "the upright woman in a sky blue blazer looks sad while the young woman in a yellow sweater places the flower",
      "voice": "a confident young American woman, lively voice",
      "en": "We turned the corner with this piece.",
-     "after": "the upright woman in a sky blue blazer laughs and claps hands together as the puzzle image becomes clear."
+     "after": "both look happy at the improved situation"
     },
     {
      "who": [
@@ -1352,6 +1438,25 @@
    ],
    "review": [
     "line 3: The idiom 'turn the corner' refers to a difficult situation improving over time, not the act of fixing a single puzzle piece. The sentence 'We turned the corner with this piece' implies the pi"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the upright woman in a sky blue blazer and the young woman in a yellow sweater look at a broken puzzle that the young woman in a yellow sweater has just reconnected with a happy smile.; exactly two people",
+     "before": "the upright woman in a sky blue blazer points at the missing gap in the puzzle while the young woman in a yellow sweater shakes their head no.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We turned the corner with this piece.",
+     "after": "the upright woman in a sky blue blazer laughs and claps hands together as the puzzle image becomes clear."
+    }
    ]
   },
   "bai665f": {
@@ -1388,11 +1493,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a navy pinafore dress watches a duck swim away with a worm while the stocky pony with a purple halter happily grabs the other half of the worm that the curly-haired girl in a navy pinafore dress dropped.; exactly one person and one pony",
-     "before": "the curly-haired girl in a navy pinafore dress watches a duck take the worm; the stocky pony with a purple halter looks at the worm the curly-haired girl in a navy pinafore dress dropped and eats it.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a navy pinafore dress watches the stocky pony with a purple halter nudge a shiny red frisbee toward them on the park bench; exactly one person and one pony",
+     "before": "the curly-haired girl in a navy pinafore dress looks down at the broken toy truck",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "When that door closes, another one opens right there.",
-     "after": "the curly-haired girl in a navy pinafore dress claps and laughs while the stocky pony with a purple halter chews happily."
+     "after": "the curly-haired girl in a navy pinafore dress looks up at the stocky pony with a purple halter and smiles"
     },
     {
      "who": [
@@ -1418,7 +1523,7 @@
     ],
     [
      1,
-     2
+     1
     ],
     [
      1,
@@ -1427,6 +1532,25 @@
    ],
    "review": [
     "line 3: The situation does not match the idiom's meaning. The idiom implies a new opportunity replaces a lost one, but here {A} simply drops a worm and {B} picks up the remaining piece; this is a shar"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a navy pinafore dress watches a duck swim away with a worm while the stocky pony with a purple halter happily grabs the other half of the worm that the curly-haired girl in a navy pinafore dress dropped.; exactly one person and one pony",
+     "before": "the curly-haired girl in a navy pinafore dress watches a duck take the worm; the stocky pony with a purple halter looks at the worm the curly-haired girl in a navy pinafore dress dropped and eats it.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "When that door closes, another one opens right there.",
+     "after": "the curly-haired girl in a navy pinafore dress claps and laughs while the stocky pony with a purple halter chews happily."
+    }
    ]
   },
   "bai661a": {
@@ -2191,11 +2315,11 @@
       "biscuit_b13"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the young woman in a yellow sweater and the scruffy mongrel with a gray bandana run toward a popcorn cart just as the line forms completely, and the young woman in a yellow sweater grabs a bucket before the gate closes.; exactly one person and one dog",
-     "before": "the young woman in a yellow sweater checks a pocket watch and the scruffy mongrel with a gray bandana wags his tail anxiously.",
+     "img": "on a grassy field beside plain striped tents and balloons, the young woman in a yellow sweater and the scruffy mongrel with a gray bandana stand on the grass holding one popcorn bucket near striped tents; exactly one person and one dog",
+     "before": "the pair rushes forward with wide eyes",
      "voice": "a confident young American woman, lively voice",
      "en": "We almost missed the last ticket.",
-     "after": "the young woman in a yellow sweater hugs the scruffy mongrel with a gray bandana while handing him a popcorn kernel."
+     "after": "the young woman in a yellow sweater smiles at the scruffy mongrel with a gray bandana while the scruffy mongrel with a gray bandana looks at the bucket"
     },
     {
      "who": [],
@@ -2236,6 +2360,28 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "maya_b13",
+      "biscuit_b13"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the young woman in a yellow sweater and the scruffy mongrel with a gray bandana run toward a popcorn cart just as the line forms completely, and the young woman in a yellow sweater grabs a bucket before the gate closes.; exactly one person and one dog",
+     "before": "the young woman in a yellow sweater checks a pocket watch and the scruffy mongrel with a gray bandana wags his tail anxiously.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We almost missed the last ticket.",
+     "after": "the young woman in a yellow sweater hugs the scruffy mongrel with a gray bandana while handing him a popcorn kernel."
+    }
    ]
   },
   "bai664a": {

@@ -241,20 +241,20 @@
       "oscar_b27"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, The woman in a purple wrap dress and charcoal belt taps The sturdy boy in a navy track jacket and charcoal shorts on the shoulder with a light stick; The sturdy boy in a navy track jacket and charcoal shorts immediately taps The woman in a purple wrap dress and charcoal belt back with a foam baton.; exactly two people",
-     "before": "The woman in a purple wrap dress and charcoal belt looks annoyed and gently taps The sturdy boy in a navy track jacket and charcoal shorts on the shoulder with a soft stick.",
+     "img": "at the bus stop on a sunny street, The woman in a purple wrap dress and charcoal belt in a purple wrap dress and The sturdy boy in a navy track jacket and charcoal shorts in a navy track jacket hold a foam baton and a light stick facing each other; exactly two people",
+     "before": "They stand silently at the bus stop holding their objects.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I will copy your rude move right back.",
-     "after": "The woman in a purple wrap dress and charcoal belt laughs and shrugs as The sturdy boy in a navy track jacket and charcoal shorts smiles holding the foam baton."
+     "after": "They both lift their objects toward each other in a playful gesture."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy track jacket and charcoal shorts throws a soft foam ball at The woman in a purple wrap dress and charcoal belt; The woman in a purple wrap dress and charcoal belt catches it and gently tosses it back to The sturdy boy in a navy track jacket and charcoal shorts.; exactly two people",
-     "before": "The sturdy boy in a navy track jacket and charcoal shorts tosses a soft foam ball at The woman in a purple wrap dress and charcoal belt who ducks slightly.",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The woman in a purple wrap dress and charcoal belt in a purple wrap dress and The sturdy boy in a navy track jacket and charcoal shorts in a navy track jacket hold a foam baton facing each other; exactly two people",
+     "before": "The sturdy boy in a navy track jacket and charcoal shorts aims the baton forward",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "I can play that game too.",
-     "after": "The sturdy boy in a navy track jacket and charcoal shorts catches the ball and nods happily."
+     "after": "The woman in a purple wrap dress and charcoal belt blocks the baton with her own"
     },
     {
      "who": [
@@ -262,11 +262,11 @@
       "oscar_b27"
      ],
      "ref": null,
-     "img": "at the playground, The sturdy boy in a navy track jacket and charcoal shorts spins The woman in a purple wrap dress and charcoal belt around on a merry-go-round; The woman in a purple wrap dress and charcoal belt spins The sturdy boy in a navy track jacket and charcoal shorts back gently on the same ride.; exactly two people",
-     "before": "The sturdy boy in a navy track jacket and charcoal shorts pushes The woman in a purple wrap dress and charcoal belt to spin fast on the merry-go-round.",
+     "img": "at the playground, The woman in a purple wrap dress and charcoal belt and The sturdy boy in a navy track jacket and charcoal shorts push a small blue seesaw together; exactly two people",
+     "before": "The woman in a purple wrap dress and charcoal belt lifts her knees off the ground",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "Now I can play that game too.",
-     "after": "The woman in a purple wrap dress and charcoal belt laughs and gives The sturdy boy in a navy track jacket and charcoal shorts a high five."
+     "after": "The sturdy boy in a navy track jacket and charcoal shorts smiles while balancing on the opposite end"
     }
    ],
    "heads": [
@@ -290,6 +290,68 @@
    "review": [
     "line 3: The idiom is 'two can play that game', not 'I can play that game too'. The phrase specifically implies a mutual or reciprocal action between two parties, not just one person's ability. Better ",
     "line 4: The idiom is 'two can play that game', not 'I can play that game too'. Additionally, the situation described (spinning someone back gently on a ride) is a cooperative game, not a response to n"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "claire_b27",
+      "oscar_b27"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The woman in a purple wrap dress and charcoal belt taps The sturdy boy in a navy track jacket and charcoal shorts on the shoulder with a light stick; The sturdy boy in a navy track jacket and charcoal shorts immediately taps The woman in a purple wrap dress and charcoal belt back with a foam baton.; exactly two people",
+     "before": "The woman in a purple wrap dress and charcoal belt looks annoyed and gently taps The sturdy boy in a navy track jacket and charcoal shorts on the shoulder with a soft stick.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I will copy your rude move right back.",
+     "after": "The woman in a purple wrap dress and charcoal belt laughs and shrugs as The sturdy boy in a navy track jacket and charcoal shorts smiles holding the foam baton."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy track jacket and charcoal shorts throws a soft foam ball at The woman in a purple wrap dress and charcoal belt; The woman in a purple wrap dress and charcoal belt catches it and gently tosses it back to The sturdy boy in a navy track jacket and charcoal shorts.; exactly two people",
+     "before": "The sturdy boy in a navy track jacket and charcoal shorts tosses a soft foam ball at The woman in a purple wrap dress and charcoal belt who ducks slightly.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I can play that game too.",
+     "after": "The sturdy boy in a navy track jacket and charcoal shorts catches the ball and nods happily."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "claire_b27",
+      "oscar_b27"
+     ],
+     "ref": null,
+     "img": "at the playground, The sturdy boy in a navy track jacket and charcoal shorts spins The woman in a purple wrap dress and charcoal belt around on a merry-go-round; The woman in a purple wrap dress and charcoal belt spins The sturdy boy in a navy track jacket and charcoal shorts back gently on the same ride.; exactly two people",
+     "before": "The sturdy boy in a navy track jacket and charcoal shorts pushes The woman in a purple wrap dress and charcoal belt to spin fast on the merry-go-round.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Now I can play that game too.",
+     "after": "The woman in a purple wrap dress and charcoal belt laughs and gives The sturdy boy in a navy track jacket and charcoal shorts a high five."
+    }
    ]
   },
   "bai732f": {
@@ -326,11 +388,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The lanky man in an orange polo and cream cargo pants stands tall and easily pushes The baker in a gray henley and tan chinos's sand sculpture over, then The baker in a gray henley and tan chinos tries to push back but is too small.; exactly two people",
-     "before": "The lanky man in an orange polo and cream cargo pants smiles confidently while The baker in a gray henley and tan chinos looks up sadly.",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The lanky man in an orange polo and cream cargo pants holds a large plastic bucket over The baker in a gray henley and tan chinos's sandcastle; exactly two people",
+     "before": "The lanky man in an orange polo and cream cargo pants stands ready with the bucket",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "It is the law of the jungle.",
-     "after": "The lanky man in an orange polo and cream cargo pants offers a hand to help The baker in a gray henley and tan chinos stand up."
+     "after": "The baker in a gray henley and tan chinos looks at the sandcastle"
     },
     {
      "who": [
@@ -365,6 +427,25 @@
    ],
    "review": [
     "line 4: The situation (taking a cookie) does not match the idiom's meaning of 'strong dominating the weak with no rules'; it is a simple physical limitation (height), not a rule-free power struggle. A"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The lanky man in an orange polo and cream cargo pants stands tall and easily pushes The baker in a gray henley and tan chinos's sand sculpture over, then The baker in a gray henley and tan chinos tries to push back but is too small.; exactly two people",
+     "before": "The lanky man in an orange polo and cream cargo pants smiles confidently while The baker in a gray henley and tan chinos looks up sadly.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "It is the law of the jungle.",
+     "after": "The lanky man in an orange polo and cream cargo pants offers a hand to help The baker in a gray henley and tan chinos stand up."
+    }
    ]
   },
   "bai733b": {
@@ -465,20 +546,20 @@
       "marmalade_b27"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, The young woman in a lavender hoodie and blue denim jeans points to the left then right then up at a tree, while The fluffy cat in a white collar with khaki trim rolls a ball back and forth.; exactly one person and one cat",
-     "before": "The young woman in a lavender hoodie and blue denim jeans looks confused and gestures wildly in three directions.",
+     "img": "on a trail in the autumn woods, The young woman in a lavender hoodie and blue denim jeans and The fluffy cat in a white collar with khaki trim stand on the autumn trail sharing a ball toss; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans looks uncertain holding the ball still.",
      "voice": "a confident young American woman, lively voice",
      "en": "We cannot keep flipping our choices every minute.",
-     "after": "The fluffy cat in a white collar with khaki trim chases the ball past The young woman in a lavender hoodie and blue denim jeans who smiles."
+     "after": "The young woman in a lavender hoodie and blue denim jeans sighs and shakes head while The fluffy cat in a white collar with khaki trim paws the ball softly."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: The young woman in a lavender hoodie and blue denim jeans holds a red jacket, then a green hat, then a blue scarf, looking very frustrated, while The fluffy cat in a white collar with khaki trim stands nearby.; exactly one person and one cat",
-     "before": "The young woman in a lavender hoodie and blue denim jeans picks up the jacket and immediately puts it down.",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: The young woman in a lavender hoodie and blue denim jeans holds a red jacket and The fluffy cat in a white collar with khaki trim sits nearby watching; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans picks up the jacket.",
      "voice": "a confident young American woman, lively voice",
      "en": "Stop trying to chop and change the plan.",
-     "after": "The young woman in a lavender hoodie and blue denim jeans sighs and finally puts the red jacket on."
+     "after": "The young woman in a lavender hoodie and blue denim jeans looks frustrated holding it."
     },
     {
      "who": [
@@ -515,6 +596,45 @@
    "review": [
     "line 3: The phrase 'chop and change the plan' is unnatural; the idiom refers to changing one's own mind or decisions, not altering an external plan. A native speaker would say 'Stop trying to chop and",
     "line 4: The phrase 'chop and change the rules' is incorrect usage; one does not change rules by 'chopping and changing' them in this context. The idiom applies to the person's indecision. A native spe"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "maya_b27",
+      "marmalade_b27"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, The young woman in a lavender hoodie and blue denim jeans points to the left then right then up at a tree, while The fluffy cat in a white collar with khaki trim rolls a ball back and forth.; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans looks confused and gestures wildly in three directions.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We cannot keep flipping our choices every minute.",
+     "after": "The fluffy cat in a white collar with khaki trim chases the ball past The young woman in a lavender hoodie and blue denim jeans who smiles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: The young woman in a lavender hoodie and blue denim jeans holds a red jacket, then a green hat, then a blue scarf, looking very frustrated, while The fluffy cat in a white collar with khaki trim stands nearby.; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans picks up the jacket and immediately puts it down.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Stop trying to chop and change the plan.",
+     "after": "The young woman in a lavender hoodie and blue denim jeans sighs and finally puts the red jacket on."
+    }
    ]
   },
   "bai733f": {
@@ -564,11 +684,11 @@
       "marmalade_b27"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, The fluffy cat in a white collar with khaki trim sits between The baker in a gray henley and tan chinos and The produce seller in a sky blue shirt and khaki overalls, first chasing a warm sunbeam, then shivering and hiding under a cool hat while The baker in a gray henley and tan chinos and The produce seller in a sky blue shirt and khaki overalls watch.; exactly two people and one cat",
-     "before": "The fluffy cat in a white collar with khaki trim darts into the sun then retreats from the shade instantly.",
+     "img": "on a quiet city sidewalk, The baker in a gray henley and tan chinos and The produce seller in a sky blue shirt and khaki overalls watch The fluffy cat in a white collar with khaki trim shiver in a cool hat; exactly two people and one cat",
+     "before": "The fluffy cat in a white collar with khaki trim chases warm sunbeam",
      "voice": "a booming cheerful American market trader",
      "en": "That cat is blowing hot and cold.",
-     "after": "The fluffy cat in a white collar with khaki trim puffs up and purrs while The baker in a gray henley and tan chinos giggles."
+     "after": "The baker in a gray henley and tan chinos and The produce seller in a sky blue shirt and khaki overalls smile"
     }
    ],
    "heads": [
@@ -592,6 +712,31 @@
    "review": [
     "line 2: The sentence 'You keep changing your mind too much' is a description of the behavior, not a direct explanation of the idiom's meaning as requested. A clearer explanation for a child would be '",
     "line 4: The cat's behavior (chasing a sunbeam then hiding under a hat) describes physical temperature changes, not changing one's mind or opinion. This scene incorrectly uses the idiom to describe lit"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "ben_b27",
+      "hobbs_b27",
+      "marmalade_b27"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, The fluffy cat in a white collar with khaki trim sits between The baker in a gray henley and tan chinos and The produce seller in a sky blue shirt and khaki overalls, first chasing a warm sunbeam, then shivering and hiding under a cool hat while The baker in a gray henley and tan chinos and The produce seller in a sky blue shirt and khaki overalls watch.; exactly two people and one cat",
+     "before": "The fluffy cat in a white collar with khaki trim darts into the sun then retreats from the shade instantly.",
+     "voice": "a booming cheerful American market trader",
+     "en": "That cat is blowing hot and cold.",
+     "after": "The fluffy cat in a white collar with khaki trim puffs up and purrs while The baker in a gray henley and tan chinos giggles."
+    }
    ]
   },
   "bai734a": {
@@ -1026,11 +1171,11 @@
       "pennington_b27"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, The woman in a purple wrap dress and charcoal belt shows The tall woman in a royal blue blazer and denim accents a drawing made with both hands at once while The tall woman in a royal blue blazer and denim accents nods with a smile.; exactly two people",
-     "before": "The woman in a purple wrap dress and charcoal belt holds up the drawing and The tall woman in a royal blue blazer and denim accents looks closely.",
+     "img": "in a sunny school classroom, The woman in a purple wrap dress and charcoal belt and The tall woman in a royal blue blazer and denim accents hold one shared drawing together with both hands; exactly two people",
+     "before": "two hands grip the paper",
      "voice": "a shrill gossipy older American woman",
      "en": "Doing it with two hands is fun.",
-     "after": "The woman in a purple wrap dress and charcoal belt wiggles their fingers in the air."
+     "after": "The tall woman in a royal blue blazer and denim accents smiles at the art"
     },
     {
      "who": [],
@@ -1075,6 +1220,28 @@
    ],
    "review": [
     "line 4: The situation does not match the meaning of the idiom. Building a fort with pillows instead of blocks is a change of materials, but it is not a 'new and different way that breaks from traditio"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "claire_b27",
+      "pennington_b27"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The woman in a purple wrap dress and charcoal belt shows The tall woman in a royal blue blazer and denim accents a drawing made with both hands at once while The tall woman in a royal blue blazer and denim accents nods with a smile.; exactly two people",
+     "before": "The woman in a purple wrap dress and charcoal belt holds up the drawing and The tall woman in a royal blue blazer and denim accents looks closely.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Doing it with two hands is fun.",
+     "after": "The woman in a purple wrap dress and charcoal belt wiggles their fingers in the air."
+    }
    ]
   },
   "bai735d": {
@@ -1660,11 +1827,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: The slim girl in a burgundy plaid jumper and tan blouse stops The pony in a pink halter with charcoal straps from chasing a runaway apple cart with a toy hammer, reminding The pony in a pink halter with charcoal straps to let the grown-ups handle the situation.; exactly one person and one pony",
-     "before": "The pony in a pink halter with charcoal straps gallops toward the cart holding a soft foam hammer while The slim girl in a burgundy plaid jumper and tan blouse waves hands to stop it.",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: The slim girl in a burgundy plaid jumper and tan blouse blocks The pony in a pink halter with charcoal straps from chasing a toy cart with a toy hammer in the red barn with hay bales; exactly one person and one pony",
+     "before": "The pony in a pink halter with charcoal straps moves toward the toy cart.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Don't take the law into your own hands here.",
-     "after": "The pony in a pink halter with charcoal straps stops, looks at the cart, and waits for The slim girl in a burgundy plaid jumper and tan blouse to call for help."
+     "after": "The pony in a pink halter with charcoal straps stops and looks at The slim girl in a burgundy plaid jumper and tan blouse."
     },
     {
      "who": [
@@ -1696,6 +1863,25 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: The slim girl in a burgundy plaid jumper and tan blouse stops The pony in a pink halter with charcoal straps from chasing a runaway apple cart with a toy hammer, reminding The pony in a pink halter with charcoal straps to let the grown-ups handle the situation.; exactly one person and one pony",
+     "before": "The pony in a pink halter with charcoal straps gallops toward the cart holding a soft foam hammer while The slim girl in a burgundy plaid jumper and tan blouse waves hands to stop it.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Don't take the law into your own hands here.",
+     "after": "The pony in a pink halter with charcoal straps stops, looks at the cart, and waits for The slim girl in a burgundy plaid jumper and tan blouse to call for help."
+    }
    ]
   },
   "bai732b": {
@@ -1723,11 +1909,11 @@
       "hobbs_b27"
      ],
      "ref": null,
-     "img": "in a cozy living room, The tall woman in a royal blue blazer and denim accents tries to hand a ball to The produce seller in a sky blue shirt and khaki overalls while The produce seller in a sky blue shirt and khaki overalls tries to hand a book to The tall woman in a royal blue blazer and denim accents at the same time.; exactly two people",
-     "before": "The tall woman in a royal blue blazer and denim accents and The produce seller in a sky blue shirt and khaki overalls both reach forward with their hands full of items.",
+     "img": "in a cozy living room, The tall woman in a royal blue blazer and denim accents and The produce seller in a sky blue shirt and khaki overalls sit on the floor sharing one soft ball between them; exactly two people",
+     "before": "They look at each other with confused smiles",
      "voice": "a booming cheerful American market trader",
      "en": "You cannot give your heart to two people.",
-     "after": "The tall woman in a royal blue blazer and denim accents and The produce seller in a sky blue shirt and khaki overalls both laugh and drop the items to shake hands."
+     "after": "They both nod and place the ball gently between them"
     },
     {
      "who": [],
@@ -1769,6 +1955,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "pennington_b27",
+      "hobbs_b27"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The tall woman in a royal blue blazer and denim accents tries to hand a ball to The produce seller in a sky blue shirt and khaki overalls while The produce seller in a sky blue shirt and khaki overalls tries to hand a book to The tall woman in a royal blue blazer and denim accents at the same time.; exactly two people",
+     "before": "The tall woman in a royal blue blazer and denim accents and The produce seller in a sky blue shirt and khaki overalls both reach forward with their hands full of items.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You cannot give your heart to two people.",
+     "after": "The tall woman in a royal blue blazer and denim accents and The produce seller in a sky blue shirt and khaki overalls both laugh and drop the items to shake hands."
+    }
    ]
   },
   "bai732c": {
@@ -1885,11 +2094,11 @@
       "marmalade_b27"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, The young woman in a lavender hoodie and blue denim jeans drops a round yellow ball that rolls to The fluffy cat in a white collar with khaki trim, who pushes it back to The young woman in a lavender hoodie and blue denim jeans while they stand nearby; exactly one person and one cat",
-     "before": "The young woman in a lavender hoodie and blue denim jeans lets go of the ball as The fluffy cat in a white collar with khaki trim watches nearby.",
+     "img": "on a quiet city sidewalk, The young woman in a lavender hoodie and blue denim jeans rolls a round yellow ball to The fluffy cat in a white collar with khaki trim on the quiet city sidewalk; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans leans forward to push the ball",
      "voice": "a confident young American woman, lively voice",
      "en": "What goes around comes around.",
-     "after": "The fluffy cat in a white collar with khaki trim purrs happily at the returned ball."
+     "after": "The fluffy cat in a white collar with khaki trim pushes the ball back with a paw"
     },
     {
      "who": [
@@ -1906,11 +2115,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: The young woman in a lavender hoodie and blue denim jeans helps The fluffy cat in a white collar with khaki trim reach a high green pear, and The fluffy cat in a white collar with khaki trim later brings a soft blue toy to The young woman in a lavender hoodie and blue denim jeans while The young woman in a lavender hoodie and blue denim jeans stands nearby and The fluffy cat in a white collar with khaki trim stands nearby; exactly one person and one cat",
-     "before": "The young woman in a lavender hoodie and blue denim jeans reaches up to grab the fruit for The fluffy cat in a white collar with khaki trim.",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: The young woman in a lavender hoodie and blue denim jeans shares an orange slice with The fluffy cat in a white collar with khaki trim at the fruit market; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans holds the orange slice out",
      "voice": "a confident young American woman, lively voice",
      "en": "Kindness comes around to help you.",
-     "after": "The young woman in a lavender hoodie and blue denim jeans hugs the soft toy from The fluffy cat in a white collar with khaki trim."
+     "after": "The fluffy cat in a white collar with khaki trim nudges a whole orange toward The young woman in a lavender hoodie and blue denim jeans"
     },
     {
      "who": [
@@ -1918,11 +2127,11 @@
       "marmalade_b27"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, The young woman in a lavender hoodie and blue denim jeans shares a treat with a squirrel that brings a bright feather to The young woman in a lavender hoodie and blue denim jeans while The fluffy cat in a white collar with khaki trim stands nearby.; exactly one person and one cat",
-     "before": "The young woman in a lavender hoodie and blue denim jeans tosses a treat while The fluffy cat in a white collar with khaki trim watches the squirrel.",
+     "img": "on a grassy field beside plain striped tents and balloons, The young woman in a lavender hoodie and blue denim jeans shares a treat with The fluffy cat in a white collar with khaki trim on the grass; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans holds out a snack to the cat",
      "voice": "a confident young American woman, lively voice",
      "en": "What goes around comes around, so help others!",
-     "after": "The fluffy cat in a white collar with khaki trim bats at the feather in delight."
+     "after": "the cat purrs and nudges The young woman in a lavender hoodie and blue denim jeans's hand"
     }
    ],
    "heads": [
@@ -1940,13 +2149,73 @@
     ],
     [
      1,
-     2
+     1
     ]
    ],
    "review": [
     "line 3: The sentence 'Kindness comes around to help you' is unnatural phrasing for this idiom and does not clearly convey the meaning of reciprocity. A native speaker would say 'Kindness comes back to",
     "line 4: The scene description includes 'while B stands nearby' redundantly, and the dialogue 'What goes around comes around, so help others!' is slightly awkward. A more natural phrasing for a child w",
     "line 3: The scene description repeats 'while {A} stands nearby and {B} stands nearby' unnecessarily, which is a structural error in the script instructions."
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "maya_b27",
+      "marmalade_b27"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, The young woman in a lavender hoodie and blue denim jeans drops a round yellow ball that rolls to The fluffy cat in a white collar with khaki trim, who pushes it back to The young woman in a lavender hoodie and blue denim jeans while they stand nearby; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans lets go of the ball as The fluffy cat in a white collar with khaki trim watches nearby.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "What goes around comes around.",
+     "after": "The fluffy cat in a white collar with khaki trim purrs happily at the returned ball."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: The young woman in a lavender hoodie and blue denim jeans helps The fluffy cat in a white collar with khaki trim reach a high green pear, and The fluffy cat in a white collar with khaki trim later brings a soft blue toy to The young woman in a lavender hoodie and blue denim jeans while The young woman in a lavender hoodie and blue denim jeans stands nearby and The fluffy cat in a white collar with khaki trim stands nearby; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans reaches up to grab the fruit for The fluffy cat in a white collar with khaki trim.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Kindness comes around to help you.",
+     "after": "The young woman in a lavender hoodie and blue denim jeans hugs the soft toy from The fluffy cat in a white collar with khaki trim."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "maya_b27",
+      "marmalade_b27"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, The young woman in a lavender hoodie and blue denim jeans shares a treat with a squirrel that brings a bright feather to The young woman in a lavender hoodie and blue denim jeans while The fluffy cat in a white collar with khaki trim stands nearby.; exactly one person and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans tosses a treat while The fluffy cat in a white collar with khaki trim watches the squirrel.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "What goes around comes around, so help others!",
+     "after": "The fluffy cat in a white collar with khaki trim bats at the feather in delight."
+    }
    ]
   },
   "bai732e": {
@@ -1962,11 +2231,11 @@
       "marmalade_b27"
      ],
      "ref": null,
-     "img": "in the cozy public library, The produce seller in a sky blue shirt and khaki overalls stands on a stool holding a giant plush leg while The fluffy cat in a white collar with khaki trim pulls the other end of the leg with a toy mouse, causing The produce seller in a sky blue shirt and khaki overalls to wobble.; exactly one person and one cat",
-     "before": "The produce seller in a sky blue shirt and khaki overalls lifts the giant plush leg and points to it while The fluffy cat in a white collar with khaki trim tugs the toy mouse attached to the leg.",
+     "img": "in the cozy public library, The produce seller in a sky blue shirt and khaki overalls and The fluffy cat in a white collar with khaki trim pull opposite ends of a giant plush leg on the library floor; exactly one person and one cat",
+     "before": "both hold the leg taut",
      "voice": "a booming cheerful American market trader",
      "en": "You do not have a leg to stand on.",
-     "after": "The produce seller in a sky blue shirt and khaki overalls loses balance and gently falls onto a stack of soft pillows as The fluffy cat in a white collar with khaki trim chases the mouse."
+     "after": "The produce seller in a sky blue shirt and khaki overalls wobbles while The fluffy cat in a white collar with khaki trim looks up"
     },
     {
      "who": [
@@ -2023,6 +2292,28 @@
    ],
    "review": [
     "line 4: The idiom 'no leg to stand on' refers to a lack of evidence or a weak argument, not physical size or strength. A tiny car losing to a truck is a matter of physics, not a lack of proof for a cl"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "hobbs_b27",
+      "marmalade_b27"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, The produce seller in a sky blue shirt and khaki overalls stands on a stool holding a giant plush leg while The fluffy cat in a white collar with khaki trim pulls the other end of the leg with a toy mouse, causing The produce seller in a sky blue shirt and khaki overalls to wobble.; exactly one person and one cat",
+     "before": "The produce seller in a sky blue shirt and khaki overalls lifts the giant plush leg and points to it while The fluffy cat in a white collar with khaki trim tugs the toy mouse attached to the leg.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You do not have a leg to stand on.",
+     "after": "The produce seller in a sky blue shirt and khaki overalls loses balance and gently falls onto a stack of soft pillows as The fluffy cat in a white collar with khaki trim chases the mouse."
+    }
    ]
   },
   "bai733c": {

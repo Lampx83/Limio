@@ -589,11 +589,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the sturdy policewoman in a turquoise polo shirt nods at the plump fluffy cat in a gray bandana while the plump fluffy cat in a gray bandana stops throwing fur balls and sits quietly.; exactly one person and one cat",
-     "before": "the plump fluffy cat in a gray bandana stops playing rough and looks at the sturdy policewoman in a turquoise polo shirt.",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the sturdy policewoman in a turquoise polo shirt shakes head at the plump fluffy cat in a gray bandana knocking over books; exactly one person and one cat",
+     "before": "the plump fluffy cat in a gray bandana reaches for books",
      "voice": "a firm friendly American policewoman",
      "en": "I hope you clean up your act",
-     "after": "the plump fluffy cat in a gray bandana purrs softly and curls up nicely."
+     "after": "the sturdy policewoman in a turquoise polo shirt looks disappointed"
     },
     {
      "who": [
@@ -602,11 +602,11 @@
       "rosie_b6"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the little curly-haired girl in a yellow polka dot sundress walks past the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana while the little curly-haired girl in a yellow polka dot sundress stops to pick up a rock it just threw.; exactly two people and one cat",
-     "before": "the little curly-haired girl in a yellow polka dot sundress drops the rock and looks apologetic.",
+     "img": "on a trail in the autumn woods, the little curly-haired girl in a yellow polka dot sundress picks up a rock near the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana; exactly two people and one cat",
+     "before": "the little curly-haired girl in a yellow polka dot sundress stands holding the rock looking at the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I promise to clean up my act",
-     "after": "the little curly-haired girl in a yellow polka dot sundress puts the rock back and smiles."
+     "after": "the little curly-haired girl in a yellow polka dot sundress hands the rock to the sturdy policewoman in a turquoise polo shirt and smiles"
     }
    ],
    "heads": [
@@ -630,6 +630,46 @@
    "review": [
     "line 3: The idiom 'clean up your act' is typically used as a command or a warning about future behavior, not as a hope for the immediate future in this context. The scene shows the character already s",
     "line 4: The idiom 'clean up my act' refers to improving one's overall behavior or habits, not just picking up a single object. Picking up a rock is a specific action, not a behavioral change, so the i"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the sturdy policewoman in a turquoise polo shirt nods at the plump fluffy cat in a gray bandana while the plump fluffy cat in a gray bandana stops throwing fur balls and sits quietly.; exactly one person and one cat",
+     "before": "the plump fluffy cat in a gray bandana stops playing rough and looks at the sturdy policewoman in a turquoise polo shirt.",
+     "voice": "a firm friendly American policewoman",
+     "en": "I hope you clean up your act",
+     "after": "the plump fluffy cat in a gray bandana purrs softly and curls up nicely."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "grace_b6",
+      "marmalade_b6",
+      "rosie_b6"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the little curly-haired girl in a yellow polka dot sundress walks past the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana while the little curly-haired girl in a yellow polka dot sundress stops to pick up a rock it just threw.; exactly two people and one cat",
+     "before": "the little curly-haired girl in a yellow polka dot sundress drops the rock and looks apologetic.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I promise to clean up my act",
+     "after": "the little curly-haired girl in a yellow polka dot sundress puts the rock back and smiles."
+    }
    ]
   },
   "bai627f": {
@@ -666,11 +706,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt slide a large box of toys across the floor toward a corner while the petite woman in an orange pencil skirt speaks in a whisper.; exactly two people",
-     "before": "the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt push the box carefully while the petite woman in an orange pencil skirt whispers to avoid attention.",
+     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt slide a large box of toys across the floor toward a corner; exactly two people",
+     "before": "A toy car sits on the floor",
      "voice": "a careful slightly anxious American woman",
      "en": "Let's keep it under the radar.",
-     "after": "the wiry eight-year-old in a mustard yellow t-shirt nods and pushes the box completely out of sight."
+     "after": "the petite woman in an orange pencil skirt whispers with a finger to lips"
     },
     {
      "who": [
@@ -678,11 +718,11 @@
       "nina_b6"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt quickly fix a squeaky wheel on a bike while the petite woman in an orange pencil skirt talks loudly about the weather.; exactly two people",
-     "before": "the wiry eight-year-old in a mustard yellow t-shirt tightens a bolt quickly while the petite woman in an orange pencil skirt gestures widely while talking.",
+     "img": "in a bicycle repair shop, the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt quietly adjust a bike wheel together in a shop with soft toys nearby; exactly two people",
+     "before": "the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt hold the bike steady",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "The repair stays under the radar.",
-     "after": "the petite woman in an orange pencil skirt stops talking and looks at the fixed wheel with a smile."
+     "after": "the petite woman in an orange pencil skirt smiles while the wiry eight-year-old in a mustard yellow t-shirt wipes the wheel"
     }
    ],
    "heads": [
@@ -726,6 +766,43 @@
      "voice": "a careful slightly anxious American woman",
      "en": "We are doing this without anyone noticing.",
      "after": "the wiry eight-year-old in a mustard yellow t-shirt points to the hidden car and winks at the petite woman in an orange pencil skirt."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt slide a large box of toys across the floor toward a corner while the petite woman in an orange pencil skirt speaks in a whisper.; exactly two people",
+     "before": "the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt push the box carefully while the petite woman in an orange pencil skirt whispers to avoid attention.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Let's keep it under the radar.",
+     "after": "the wiry eight-year-old in a mustard yellow t-shirt nods and pushes the box completely out of sight."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "tilly_b6",
+      "nina_b6"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the wiry eight-year-old in a mustard yellow t-shirt and the petite woman in an orange pencil skirt quickly fix a squeaky wheel on a bike while the petite woman in an orange pencil skirt talks loudly about the weather.; exactly two people",
+     "before": "the wiry eight-year-old in a mustard yellow t-shirt tightens a bolt quickly while the petite woman in an orange pencil skirt gestures widely while talking.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "The repair stays under the radar.",
+     "after": "the petite woman in an orange pencil skirt stops talking and looks at the fixed wheel with a smile."
     }
    ]
   },
@@ -1072,11 +1149,11 @@
       "rosie_b6"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the little curly-haired girl in a yellow polka dot sundress waves at a bus driving by while the tall bearded grandfather in a red flat cap points to the side of the vehicle and the little curly-haired girl in a yellow polka dot sundress smiles.; exactly two people",
-     "before": "the little curly-haired girl in a yellow polka dot sundress squints at the moving bus and then points to the same spot the tall bearded grandfather in a red flat cap is indicating.",
+     "img": "at the bus stop on a sunny street, the tall bearded grandfather in a red flat cap points to a toy bus and the little curly-haired girl in a yellow polka dot sundress smiles at it; exactly two people",
+     "before": "sunny street scene",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "You can get the drift from the bus.",
-     "after": "the little curly-haired girl in a yellow polka dot sundress waves at the vehicle as it stops."
+     "after": "the little curly-haired girl in a yellow polka dot sundress nods understanding"
     }
    ],
    "heads": [
@@ -1100,6 +1177,28 @@
    "review": [
     "line 3: The sentence 'I get the drift without reading' is unnatural and confusing in this context. The idiom 'get the drift' means to understand the general idea, not to understand something without r",
     "line 4: The sentence 'You can get the drift from the bus' is incorrect. You cannot 'get the drift' from a physical object like a bus unless you are understanding a message or idea associated with it. "
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "arthur_b6",
+      "rosie_b6"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the little curly-haired girl in a yellow polka dot sundress waves at a bus driving by while the tall bearded grandfather in a red flat cap points to the side of the vehicle and the little curly-haired girl in a yellow polka dot sundress smiles.; exactly two people",
+     "before": "the little curly-haired girl in a yellow polka dot sundress squints at the moving bus and then points to the same spot the tall bearded grandfather in a red flat cap is indicating.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You can get the drift from the bus.",
+     "after": "the little curly-haired girl in a yellow polka dot sundress waves at the vehicle as it stops."
+    }
    ]
   },
   "bai628f": {
@@ -1295,20 +1394,20 @@
       "marmalade_b6"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana sit on opposite sides of a table with a frowning expression, then the sturdy policewoman in a turquoise polo shirt offers a cookie to the plump fluffy cat in a gray bandana.; exactly one person and one cat",
-     "before": "the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana avoid looking at each other while sitting near a bicycle.",
+     "img": "in a bicycle repair shop, the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana sit together holding a cookie in the bicycle repair shop; exactly one person and one cat",
+     "before": "Both look frowning and tense",
      "voice": "a firm friendly American policewoman",
      "en": "Let us fix this upset feeling.",
-     "after": "the plump fluffy cat in a gray bandana takes the cookie and smiles at the sturdy policewoman in a turquoise polo shirt."
+     "after": "the plump fluffy cat in a gray bandana smiles after taking the cookie"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana stand near a bike, the sturdy policewoman in a turquoise polo shirt gestures to the plump fluffy cat in a gray bandana and the plump fluffy cat in a gray bandana nods while holding a wrench.; exactly one person and one cat",
-     "before": "the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana look at each other with a small frown before smiling.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana share a cookie near a bike in the bicycle repair shop; exactly one person and one cat",
+     "before": "the sturdy policewoman in a turquoise polo shirt smiles at the plump fluffy cat in a gray bandana holding the cookie",
      "voice": "a firm friendly American policewoman",
      "en": "Let us clear the air.",
-     "after": "the plump fluffy cat in a gray bandana gives the sturdy policewoman in a turquoise polo shirt a thumbs up."
+     "after": "the plump fluffy cat in a gray bandana purrs and nods happily"
     },
     {
      "who": [
@@ -1316,11 +1415,11 @@
       "marmalade_b6"
      ],
      "ref": null,
-     "img": "on the green soccer field, the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana stand on the grass, the sturdy policewoman in a turquoise polo shirt hands the plump fluffy cat in a gray bandana a soft soccer ball and they high-five.; exactly one person and one cat",
-     "before": "the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana stand apart on the field before walking together.",
+     "img": "on the green soccer field, the sturdy policewoman in a turquoise polo shirt hands the plump fluffy cat in a gray bandana a soft soccer ball on the green field for a shared high-five; exactly one person and one cat",
+     "before": "The grass is still and the sun shines on the green field",
      "voice": "a firm friendly American policewoman",
      "en": "Let us clear the air now.",
-     "after": "the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana run together to kick the ball."
+     "after": "The fluffy cat the plump fluffy cat in a gray bandana paws gently at the ball while the sturdy policewoman in a turquoise polo shirt smiles"
     }
    ],
    "heads": [
@@ -1340,6 +1439,69 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "grace_b6",
+      "marmalade_b6"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana sit on opposite sides of a table with a frowning expression, then the sturdy policewoman in a turquoise polo shirt offers a cookie to the plump fluffy cat in a gray bandana.; exactly one person and one cat",
+     "before": "the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana avoid looking at each other while sitting near a bicycle.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let us fix this upset feeling.",
+     "after": "the plump fluffy cat in a gray bandana takes the cookie and smiles at the sturdy policewoman in a turquoise polo shirt."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana stand near a bike, the sturdy policewoman in a turquoise polo shirt gestures to the plump fluffy cat in a gray bandana and the plump fluffy cat in a gray bandana nods while holding a wrench.; exactly one person and one cat",
+     "before": "the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana look at each other with a small frown before smiling.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let us clear the air.",
+     "after": "the plump fluffy cat in a gray bandana gives the sturdy policewoman in a turquoise polo shirt a thumbs up."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "grace_b6",
+      "marmalade_b6"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana stand on the grass, the sturdy policewoman in a turquoise polo shirt hands the plump fluffy cat in a gray bandana a soft soccer ball and they high-five.; exactly one person and one cat",
+     "before": "the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana stand apart on the field before walking together.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let us clear the air now.",
+     "after": "the sturdy policewoman in a turquoise polo shirt and the plump fluffy cat in a gray bandana run together to kick the ball."
+    }
    ]
   },
   "bai629d": {
@@ -1388,11 +1550,11 @@
       "tilly_b6"
      ],
      "ref": null,
-     "img": "in the cozy public library, the strong athletic woman in an olive green jacket and the wiry eight-year-old in a mustard yellow t-shirt stand by a bookshelf while the wiry eight-year-old in a mustard yellow t-shirt tries to throw a stack of soft pillows at a sleeping cat.; exactly two people",
-     "before": "the wiry eight-year-old in a mustard yellow t-shirt winds up to toss the pillows while the strong athletic woman in an olive green jacket watches with a serious face.",
+     "img": "in the cozy public library, the wiry eight-year-old in a mustard yellow t-shirt holds a soft pillow near the strong athletic woman in an olive green jacket in the library; exactly two people",
+     "before": "the wiry eight-year-old in a mustard yellow t-shirt lifts the pillow toward the strong athletic woman in an olive green jacket",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I almost crossed the line with those pillows.",
-     "after": "the strong athletic woman in an olive green jacket smiles and the wiry eight-year-old in a mustard yellow t-shirt carefully lowers the pillows to the floor."
+     "after": "the strong athletic woman in an olive green jacket gently stops the wiry eight-year-old in a mustard yellow t-shirt"
     }
    ],
    "heads": [
@@ -1410,7 +1572,7 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "review": [
@@ -1436,6 +1598,26 @@
      "voice": "a bold energetic eight-year-old American girl",
      "en": "Do not cross the line.",
      "after": "the strong athletic woman in an olive green jacket jumps off the beam and laughs while the wiry eight-year-old in a mustard yellow t-shirt giggles holding the tape."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "dani_b6",
+      "tilly_b6"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the strong athletic woman in an olive green jacket and the wiry eight-year-old in a mustard yellow t-shirt stand by a bookshelf while the wiry eight-year-old in a mustard yellow t-shirt tries to throw a stack of soft pillows at a sleeping cat.; exactly two people",
+     "before": "the wiry eight-year-old in a mustard yellow t-shirt winds up to toss the pillows while the strong athletic woman in an olive green jacket watches with a serious face.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I almost crossed the line with those pillows.",
+     "after": "the strong athletic woman in an olive green jacket smiles and the wiry eight-year-old in a mustard yellow t-shirt carefully lowers the pillows to the floor."
     }
    ]
   },
@@ -1525,11 +1707,11 @@
       "nina_b6"
      ],
      "ref": null,
-     "img": "in a flower garden, the little curly-haired girl in a yellow polka dot sundress tries to push a giant inflatable soccer ball past the petite woman in an orange pencil skirt, but the little curly-haired girl in a yellow polka dot sundress gets bounced backward onto soft grass while the petite woman in an orange pencil skirt laughs.; exactly two people",
-     "before": "the little curly-haired girl in a yellow polka dot sundress runs at the ball with determined face.",
+     "img": "in a flower garden, the little curly-haired girl in a yellow polka dot sundress and the petite woman in an orange pencil skirt both hold a giant inflatable soccer ball together in a flower garden; exactly two people",
+     "before": "the little curly-haired girl in a yellow polka dot sundress pushes the ball alone",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "if you can't beat them, join them",
-     "after": "the little curly-haired girl in a yellow polka dot sundress rolls onto back and points at ball."
+     "after": "the petite woman in an orange pencil skirt joins the push and they smile"
     },
     {
      "who": [
@@ -1537,20 +1719,20 @@
       "nina_b6"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the little curly-haired girl in a yellow polka dot sundress tries to drag a heavy toy tractor that the petite woman in an orange pencil skirt is pulling, but the little curly-haired girl in a yellow polka dot sundress falls while the petite woman in an orange pencil skirt keeps pulling forward.; exactly two people",
-     "before": "the little curly-haired girl in a yellow polka dot sundress and the petite woman in an orange pencil skirt pull opposite sides of the toy.",
+     "img": "in the sunny backyard, the little curly-haired girl in a yellow polka dot sundress and the petite woman in an orange pencil skirt both pull a heavy toy tractor together on the grass; exactly two people",
+     "before": "the little curly-haired girl in a yellow polka dot sundress stands alone, then the petite woman in an orange pencil skirt joins her.",
      "voice": "a careful slightly anxious American woman",
      "en": "Let us pull together for fun",
-     "after": "the little curly-haired girl in a yellow polka dot sundress nods and grabs the rope side."
+     "after": "Both smile as the tractor moves forward."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the petite woman in an orange pencil skirt and the little curly-haired girl in a yellow polka dot sundress sit on a seesaw that won't move, then the little curly-haired girl in a yellow polka dot sundress hops on to make it balance with the petite woman in an orange pencil skirt.; exactly two people",
-     "before": "The seesaw stays stuck on the ground.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a yellow polka dot sundress and the petite woman in an orange pencil skirt pull a heavy toy tractor together on the sunny backyard grass; exactly two people",
+     "before": "they struggle to move it alone",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "We can join them now",
-     "after": "the petite woman in an orange pencil skirt smiles and they both laugh."
+     "after": "they smile as it rolls forward"
     },
     {
      "who": [
@@ -1559,11 +1741,11 @@
       "dalton_b6"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the tall soft-shouldered man in a white dress shirt watches the petite woman in an orange pencil skirt and the little curly-haired girl in a yellow polka dot sundress struggle with a heavy tray, then the tall soft-shouldered man in a white dress shirt helps lift it so they can join them.; exactly three people",
-     "before": "the tall soft-shouldered man in a white dress shirt walks in with a tray of cookies.",
+     "img": "in a small warm bakery, the little curly-haired girl in a yellow polka dot sundress in a yellow polka dot sundress, the petite woman in an orange pencil skirt in an orange pencil skirt, and the tall soft-shouldered man in a white dress shirt in a white dress shirt lift a soft toy tray together in a warm bakery; exactly three people",
+     "before": "the little curly-haired girl in a yellow polka dot sundress and the petite woman in an orange pencil skirt try to lift the toy tray alone",
      "voice": "a careful slightly anxious American woman",
      "en": "Let us join them to work",
-     "after": "the tall soft-shouldered man in a white dress shirt winks and the little curly-haired girl in a yellow polka dot sundress offers a cookie."
+     "after": "the tall soft-shouldered man in a white dress shirt smiles as they all hold the toy tray"
     }
    ],
    "heads": [
@@ -1587,6 +1769,91 @@
    "review": [
     "line 3: The idiom 'if you can't beat them, join them' is not used; the character says 'We can join them now', which is a partial quote and does not convey the full meaning of the idiom. Better sentenc",
     "line 4: The character says 'Let us join them to work', which is unnatural phrasing for a child and does not use the idiom. Better sentence: 'If we can't beat them, let's join them.'"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "rosie_b6",
+      "nina_b6"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the little curly-haired girl in a yellow polka dot sundress tries to push a giant inflatable soccer ball past the petite woman in an orange pencil skirt, but the little curly-haired girl in a yellow polka dot sundress gets bounced backward onto soft grass while the petite woman in an orange pencil skirt laughs.; exactly two people",
+     "before": "the little curly-haired girl in a yellow polka dot sundress runs at the ball with determined face.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "if you can't beat them, join them",
+     "after": "the little curly-haired girl in a yellow polka dot sundress rolls onto back and points at ball."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "rosie_b6",
+      "nina_b6"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the little curly-haired girl in a yellow polka dot sundress tries to drag a heavy toy tractor that the petite woman in an orange pencil skirt is pulling, but the little curly-haired girl in a yellow polka dot sundress falls while the petite woman in an orange pencil skirt keeps pulling forward.; exactly two people",
+     "before": "the little curly-haired girl in a yellow polka dot sundress and the petite woman in an orange pencil skirt pull opposite sides of the toy.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Let us pull together for fun",
+     "after": "the little curly-haired girl in a yellow polka dot sundress nods and grabs the rope side."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the petite woman in an orange pencil skirt and the little curly-haired girl in a yellow polka dot sundress sit on a seesaw that won't move, then the little curly-haired girl in a yellow polka dot sundress hops on to make it balance with the petite woman in an orange pencil skirt.; exactly two people",
+     "before": "The seesaw stays stuck on the ground.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We can join them now",
+     "after": "the petite woman in an orange pencil skirt smiles and they both laugh."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "rosie_b6",
+      "nina_b6",
+      "dalton_b6"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tall soft-shouldered man in a white dress shirt watches the petite woman in an orange pencil skirt and the little curly-haired girl in a yellow polka dot sundress struggle with a heavy tray, then the tall soft-shouldered man in a white dress shirt helps lift it so they can join them.; exactly three people",
+     "before": "the tall soft-shouldered man in a white dress shirt walks in with a tray of cookies.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Let us join them to work",
+     "after": "the tall soft-shouldered man in a white dress shirt winks and the little curly-haired girl in a yellow polka dot sundress offers a cookie."
+    }
    ]
   },
   "bai630a": {
@@ -1992,11 +2259,11 @@
       "marmalade_b6"
      ],
      "ref": null,
-     "img": "in the cozy public library, the petite woman in an orange pencil skirt sits at a table reading a book while the plump fluffy cat in a gray bandana knocks a small toy airplane off a stack of books, causing the petite woman in an orange pencil skirt to smile and tap her chin.; exactly one person and one cat",
-     "before": "the plump fluffy cat in a gray bandana chases the rolling toy plane around the table legs.",
+     "img": "in the cozy public library, the petite woman in an orange pencil skirt in orange pencil skirt and the plump fluffy cat in a gray bandana in gray bandana smile at toy airplane near books; exactly one person and one cat",
+     "before": "the petite woman in an orange pencil skirt sits with the plump fluffy cat in a gray bandana near toy",
      "voice": "a careful slightly anxious American woman",
      "en": "This toy makes me remember playing outside.",
-     "after": "the petite woman in an orange pencil skirt picks up the plane and the plump fluffy cat in a gray bandana pounces on it gently."
+     "after": "the petite woman in an orange pencil skirt taps chin remembering play"
     },
     {
      "who": [],
@@ -2014,11 +2281,11 @@
       "amara_b6"
      ],
      "ref": null,
-     "img": "in the school gym, the petite woman in an orange pencil skirt and the elegant woman in a burgundy turtleneck stand together watching the plump fluffy cat in a gray bandana play with a soft foam ball, while the elegant woman in a burgundy turtleneck nods warmly at the sight.; exactly two people and one cat",
-     "before": "the plump fluffy cat in a gray bandana rolls the foam ball toward the elegant woman in a burgundy turtleneck and the elegant woman in a burgundy turtleneck catches it.",
+     "img": "in the school gym, the petite woman in an orange pencil skirt and the elegant woman in a burgundy turtleneck watch the plump fluffy cat in a gray bandana play with a soft foam ball; exactly two people and one cat",
+     "before": "cat rolls ball gently",
      "voice": "a careful slightly anxious American woman",
      "en": "The cat brings to mind our fun games.",
-     "after": "the elegant woman in a burgundy turtleneck smiles and pets the cat while the plump fluffy cat in a gray bandana wags its tail."
+     "after": "the elegant woman in a burgundy turtleneck nods warmly"
     }
    ],
    "heads": [
@@ -2038,6 +2305,49 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "nina_b6",
+      "marmalade_b6"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the petite woman in an orange pencil skirt sits at a table reading a book while the plump fluffy cat in a gray bandana knocks a small toy airplane off a stack of books, causing the petite woman in an orange pencil skirt to smile and tap her chin.; exactly one person and one cat",
+     "before": "the plump fluffy cat in a gray bandana chases the rolling toy plane around the table legs.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "This toy makes me remember playing outside.",
+     "after": "the petite woman in an orange pencil skirt picks up the plane and the plump fluffy cat in a gray bandana pounces on it gently."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "nina_b6",
+      "marmalade_b6",
+      "amara_b6"
+     ],
+     "ref": null,
+     "img": "in the school gym, the petite woman in an orange pencil skirt and the elegant woman in a burgundy turtleneck stand together watching the plump fluffy cat in a gray bandana play with a soft foam ball, while the elegant woman in a burgundy turtleneck nods warmly at the sight.; exactly two people and one cat",
+     "before": "the plump fluffy cat in a gray bandana rolls the foam ball toward the elegant woman in a burgundy turtleneck and the elegant woman in a burgundy turtleneck catches it.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "The cat brings to mind our fun games.",
+     "after": "the elegant woman in a burgundy turtleneck smiles and pets the cat while the plump fluffy cat in a gray bandana wags its tail."
+    }
    ]
   },
   "bai629c": {
@@ -2053,11 +2363,11 @@
       "marmalade_b6"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the small round grandmother in a coral knitted cardigan gently pats the plump fluffy cat in a gray bandana on the back with a soft sponge while the plump fluffy cat in a gray bandana wears a cardboard cutout shaped like a hand.; exactly one person and one cat",
-     "before": "the small round grandmother in a coral knitted cardigan holds the sponge up to the plump fluffy cat in a gray bandana's back as the plump fluffy cat in a gray bandana turns around wearing the cardboard cutout.",
+     "img": "at the outdoor fruit market, the small round grandmother in a coral knitted cardigan pats the cardboard hand on the plump fluffy cat in a gray bandana with a soft sponge; exactly one person and one cat",
+     "before": "the plump fluffy cat in a gray bandana stands still waiting",
      "voice": "a soft cheerful elderly American woman",
      "en": "You get a pat on the back.",
-     "after": "the plump fluffy cat in a gray bandana shakes the cardboard cutout happily."
+     "after": "the plump fluffy cat in a gray bandana wags tail in delight"
     },
     {
      "who": [
@@ -2065,11 +2375,11 @@
       "marmalade_b6"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the small round grandmother in a coral knitted cardigan smiles and points at the plump fluffy cat in a gray bandana holding a winning ribbon after the plump fluffy cat in a gray bandana helped a dog sit still.; exactly one person and one cat",
-     "before": "the plump fluffy cat in a gray bandana looks shy while holding the ribbon, then looks at the small round grandmother in a coral knitted cardigan.",
+     "img": "on a grassy field beside plain striped tents and balloons, the small round grandmother in a coral knitted cardigan gives the plump fluffy cat in a gray bandana a pat on the back for holding a ribbon; exactly one person and one cat",
+     "before": "the plump fluffy cat in a gray bandana sits still with ribbon",
      "voice": "a soft cheerful elderly American woman",
      "en": "That was a great job for you.",
-     "after": "the small round grandmother in a coral knitted cardigan gives the plump fluffy cat in a gray bandana a gentle hug."
+     "after": "the small round grandmother in a coral knitted cardigan smiles warmly"
     },
     {
      "who": [],
@@ -2111,6 +2421,48 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "june_b6",
+      "marmalade_b6"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the small round grandmother in a coral knitted cardigan gently pats the plump fluffy cat in a gray bandana on the back with a soft sponge while the plump fluffy cat in a gray bandana wears a cardboard cutout shaped like a hand.; exactly one person and one cat",
+     "before": "the small round grandmother in a coral knitted cardigan holds the sponge up to the plump fluffy cat in a gray bandana's back as the plump fluffy cat in a gray bandana turns around wearing the cardboard cutout.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You get a pat on the back.",
+     "after": "the plump fluffy cat in a gray bandana shakes the cardboard cutout happily."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "june_b6",
+      "marmalade_b6"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the small round grandmother in a coral knitted cardigan smiles and points at the plump fluffy cat in a gray bandana holding a winning ribbon after the plump fluffy cat in a gray bandana helped a dog sit still.; exactly one person and one cat",
+     "before": "the plump fluffy cat in a gray bandana looks shy while holding the ribbon, then looks at the small round grandmother in a coral knitted cardigan.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "That was a great job for you.",
+     "after": "the small round grandmother in a coral knitted cardigan gives the plump fluffy cat in a gray bandana a gentle hug."
+    }
    ]
   },
   "bai630f": {
@@ -2210,20 +2562,20 @@
       "rosie_b6"
      ],
      "ref": null,
-     "img": "in an office with big windows, the strong athletic woman in an olive green jacket holds a large, soft teddy bear, then places it on a desk and smiles, while the little curly-haired girl in a yellow polka dot sundress stands nearby; exactly two people",
-     "before": "the strong athletic woman in an olive green jacket looks worried while holding the teddy bear tight against chest.",
+     "img": "in an office with big windows, the strong athletic woman in an olive green jacket places the large soft toy beside the little curly-haired girl in a yellow polka dot sundress on the desk; exactly two people",
+     "before": "the strong athletic woman in an olive green jacket lifts the toy up",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "That big bear feels good to put down.",
-     "after": "the strong athletic woman in an olive green jacket waves a hand happily and the little curly-haired girl in a yellow polka dot sundress giggles."
+     "after": "the strong athletic woman in an olive green jacket and the little curly-haired girl in a yellow polka dot sundress smile at the toy"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in an olive green jacket holds a small toy box, then sets it on the desk and sighs with joy, while the little curly-haired girl in a yellow polka dot sundress stands nearby; exactly two people",
-     "before": "the strong athletic woman in an olive green jacket holds the toy box tightly and looks worried.",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in an olive green jacket places the large soft toy beside the little curly-haired girl in a yellow polka dot sundress on the desk; exactly two people",
+     "before": "the strong athletic woman in an olive green jacket holds the soft toy",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Now this weight off shoulders feels light.",
-     "after": "the little curly-haired girl in a yellow polka dot sundress jumps up and down with excitement."
+     "after": "the strong athletic woman in an olive green jacket and the little curly-haired girl in a yellow polka dot sundress smile"
     },
     {
      "who": [
@@ -2245,7 +2597,7 @@
     ],
     [
      2,
-     1
+     0
     ],
     [
      2,
@@ -2259,6 +2611,45 @@
    "review": [
     "line 3: The sentence 'Now this weight off shoulders feels light' is grammatically incorrect and unnatural. The idiom is 'a weight off one's shoulders' (requiring the article 'a' and the possessive 'my",
     "line 4: The sentence 'I feel a weight off shoulders now' is grammatically incorrect. It is missing the article 'a' and the possessive pronoun (e.g., 'my'). A native speaker would say 'I feel like a we"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dani_b6",
+      "rosie_b6"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the strong athletic woman in an olive green jacket holds a large, soft teddy bear, then places it on a desk and smiles, while the little curly-haired girl in a yellow polka dot sundress stands nearby; exactly two people",
+     "before": "the strong athletic woman in an olive green jacket looks worried while holding the teddy bear tight against chest.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "That big bear feels good to put down.",
+     "after": "the strong athletic woman in an olive green jacket waves a hand happily and the little curly-haired girl in a yellow polka dot sundress giggles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in an olive green jacket holds a small toy box, then sets it on the desk and sighs with joy, while the little curly-haired girl in a yellow polka dot sundress stands nearby; exactly two people",
+     "before": "the strong athletic woman in an olive green jacket holds the toy box tightly and looks worried.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Now this weight off shoulders feels light.",
+     "after": "the little curly-haired girl in a yellow polka dot sundress jumps up and down with excitement."
+    }
    ]
   },
   "bai626e": {
@@ -2274,11 +2665,11 @@
       "pepper_b6"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the elegant woman in a burgundy turtleneck holds a large brass bell while the lively parrot in a pink bandana pulls a rope, making the bell shake violently and the lively parrot in a pink bandana fluff its feathers in a silly way.; exactly one person and one parrot",
-     "before": "the elegant woman in a burgundy turtleneck rings the bell loudly while the lively parrot in a pink bandana pulls the rope frantically.",
+     "img": "on a grassy field beside plain striped tents and balloons, the elegant woman in a burgundy turtleneck holds a brass bell and the lively parrot in a pink bandana pulls a rope to shake it; exactly one person and one parrot",
+     "before": "the lively parrot in a pink bandana fluffs feathers and the bell vibrates",
      "voice": "a calm kind American woman doctor",
      "en": "Does that ring a bell?",
-     "after": "the lively parrot in a pink bandana tilts head and the elegant woman in a burgundy turtleneck smiles at the noise."
+     "after": "the elegant woman in a burgundy turtleneck smiles and the lively parrot in a pink bandana looks at the bell"
     },
     {
      "who": [
@@ -2335,6 +2726,28 @@
    "review": [
     "line 3: The sentence 'This hat does ring a bell' is unnatural for a child's video; the emphatic 'does' is unnecessary and sounds stiff. Better: 'This hat rings a bell.'",
     "line 4: The sentence 'This fruit does ring a bell' is unnatural for a child's video; the emphatic 'does' is unnecessary and sounds stiff. Better: 'This fruit rings a bell.'"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "amara_b6",
+      "pepper_b6"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the elegant woman in a burgundy turtleneck holds a large brass bell while the lively parrot in a pink bandana pulls a rope, making the bell shake violently and the lively parrot in a pink bandana fluff its feathers in a silly way.; exactly one person and one parrot",
+     "before": "the elegant woman in a burgundy turtleneck rings the bell loudly while the lively parrot in a pink bandana pulls the rope frantically.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Does that ring a bell?",
+     "after": "the lively parrot in a pink bandana tilts head and the elegant woman in a burgundy turtleneck smiles at the noise."
+    }
    ]
   },
   "bai627a": {

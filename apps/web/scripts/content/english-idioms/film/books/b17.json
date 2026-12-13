@@ -250,11 +250,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a gray hooded windbreaker tries to lift a heavy box of muffins but it is too big, and the thin man with a pencil mustache in a yellow blazer nods while the little curly-haired girl in a gray hooded windbreaker looks disappointed.; exactly two people",
-     "before": "the little curly-haired girl in a gray hooded windbreaker pushes hard against the box and slips slightly.",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a gray hooded windbreaker holds a small empty box and the thin man with a pencil mustache in a yellow blazer holds a full muffin tray; exactly two people",
+     "before": "the little curly-haired girl in a gray hooded windbreaker tries to lift the box",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I come up short with this box.",
-     "after": "the thin man with a pencil mustache in a yellow blazer steps in to help lift it."
+     "after": "the thin man with a pencil mustache in a yellow blazer nods at the little curly-haired girl in a gray hooded windbreaker"
     },
     {
      "who": [
@@ -312,6 +312,23 @@
      "voice": "a smooth boastful American man in his fifties",
      "en": "You come up short today.",
      "after": "the little curly-haired girl in a gray hooded windbreaker shrugs and looks at the balloon."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a gray hooded windbreaker tries to lift a heavy box of muffins but it is too big, and the thin man with a pencil mustache in a yellow blazer nods while the little curly-haired girl in a gray hooded windbreaker looks disappointed.; exactly two people",
+     "before": "the little curly-haired girl in a gray hooded windbreaker pushes hard against the box and slips slightly.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I come up short with this box.",
+     "after": "the thin man with a pencil mustache in a yellow blazer steps in to help lift it."
     }
    ]
   },
@@ -489,20 +506,20 @@
       "clover_b17"
      ],
      "ref": null,
-     "img": "in a cozy living room, the slim girl with braids in a burgundy turtleneck and the stocky chestnut pony with an olive halter race with toy cars on the floor, and the stocky chestnut pony with an olive halter zooms ahead while the slim girl with braids in a burgundy turtleneck struggles to push her car.; exactly one person and one pony",
-     "before": "the slim girl with braids in a burgundy turtleneck pushes her car hard while the stocky chestnut pony with an olive halter nudges its car forward with its nose.",
+     "img": "in a cozy living room, the slim girl with braids in a burgundy turtleneck watches the stocky chestnut pony with an olive halter win the toy car race on the floor; exactly one person and one pony",
+     "before": "toy cars lined up at start",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "You are so fast you win easily.",
-     "after": "the stocky chestnut pony with an olive halter nudges the slim girl with braids in a burgundy turtleneck's hand gently while the slim girl with braids in a burgundy turtleneck laughs."
+     "after": "the slim girl with braids in a burgundy turtleneck smiles at the stocky chestnut pony with an olive halter's lead"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a burgundy turtleneck and the stocky chestnut pony with an olive halter race on a rug, and the stocky chestnut pony with an olive halter dashes to the finish line before the slim girl with braids in a burgundy turtleneck can take a step.; exactly one person and one pony",
-     "before": "the slim girl with braids in a burgundy turtleneck takes a deep breath and starts running slowly.",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a burgundy turtleneck and the stocky chestnut pony with an olive halter watch a toy car race on the floor; exactly one person and one pony",
+     "before": "the stocky chestnut pony with an olive halter crosses the finish line ahead of the slim girl with braids in a burgundy turtleneck",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "You left me in the dust!",
-     "after": "the stocky chestnut pony with an olive halter wiggles its ears and the slim girl with braids in a burgundy turtleneck claps happily."
+     "after": "the slim girl with braids in a burgundy turtleneck gestures at the stocky chestnut pony with an olive halter with an open palm"
     },
     {
      "who": [
@@ -556,6 +573,45 @@
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "You really leave someone in the dust!",
      "after": "the slim girl with braids in a burgundy turtleneck waves the dust away while the stocky chestnut pony with an olive halter does a happy spin."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ivy_b17",
+      "clover_b17"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the slim girl with braids in a burgundy turtleneck and the stocky chestnut pony with an olive halter race with toy cars on the floor, and the stocky chestnut pony with an olive halter zooms ahead while the slim girl with braids in a burgundy turtleneck struggles to push her car.; exactly one person and one pony",
+     "before": "the slim girl with braids in a burgundy turtleneck pushes her car hard while the stocky chestnut pony with an olive halter nudges its car forward with its nose.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "You are so fast you win easily.",
+     "after": "the stocky chestnut pony with an olive halter nudges the slim girl with braids in a burgundy turtleneck's hand gently while the slim girl with braids in a burgundy turtleneck laughs."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a burgundy turtleneck and the stocky chestnut pony with an olive halter race on a rug, and the stocky chestnut pony with an olive halter dashes to the finish line before the slim girl with braids in a burgundy turtleneck can take a step.; exactly one person and one pony",
+     "before": "the slim girl with braids in a burgundy turtleneck takes a deep breath and starts running slowly.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "You left me in the dust!",
+     "after": "the stocky chestnut pony with an olive halter wiggles its ears and the slim girl with braids in a burgundy turtleneck claps happily."
     }
    ]
   },
@@ -1407,20 +1463,20 @@
       "dani_b17"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the elegant woman with silver-streaked curls in a white lab coat and the strong athletic woman in a navy track jacket stand under a light rain shower; the elegant woman with silver-streaked curls in a white lab coat holds a closed umbrella over the strong athletic woman in a navy track jacket, who refuses a thick coat and smiles while shivering slightly, showing determination not to change plans.; exactly two people",
-     "before": "the elegant woman with silver-streaked curls in a white lab coat tries to offer the coat while rain falls lightly.",
+     "img": "on a quiet city sidewalk, the elegant woman with silver-streaked curls in a white lab coat holds a closed umbrella over the strong athletic woman in a navy track jacket on the quiet city sidewalk; exactly two people",
+     "before": "rain begins to fall softly",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "My plan is very strong.",
-     "after": "the elegant woman with silver-streaked curls in a white lab coat nods and keeps the umbrella steady over the strong athletic woman in a navy track jacket."
+     "after": "the strong athletic woman in a navy track jacket smiles with steady eyes"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a navy track jacket stands firmly on the curb while a gust of wind blows the elegant woman with silver-streaked curls in a white lab coat's papers into the air; the strong athletic woman in a navy track jacket grabs the papers and holds them tight without moving an inch, showing resolve.; exactly two people",
-     "before": "the strong athletic woman in a navy track jacket watches the papers fly in the wind.",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the elegant woman with silver-streaked curls in a white lab coat holds a closed umbrella over the strong athletic woman in a navy track jacket who stands firmly holding the umbrella tight without moving; exactly two people",
+     "before": "strong wind pushes the umbrella",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "She is hard as nails.",
-     "after": "the elegant woman with silver-streaked curls in a white lab coat thanks the strong athletic woman in a navy track jacket while holding the papers close."
+     "after": "the strong athletic woman in a navy track jacket grips the handle without flinching"
     },
     {
      "who": [
@@ -1457,6 +1513,46 @@
    "review": [
     "line 2: The sentence 'My plan is very strong' does not explain the idiom 'hard as nails' (which means tough, unemotional, or determined). It uses the wrong adjective and fails to connect the visual of",
     "line 4: The idiom 'hard as nails' is used to describe a physical apple, which contradicts the lesson's definition of 'very tough, unemotional, or determined' (referring to character). While the apple "
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "amara_b17",
+      "dani_b17"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the elegant woman with silver-streaked curls in a white lab coat and the strong athletic woman in a navy track jacket stand under a light rain shower; the elegant woman with silver-streaked curls in a white lab coat holds a closed umbrella over the strong athletic woman in a navy track jacket, who refuses a thick coat and smiles while shivering slightly, showing determination not to change plans.; exactly two people",
+     "before": "the elegant woman with silver-streaked curls in a white lab coat tries to offer the coat while rain falls lightly.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "My plan is very strong.",
+     "after": "the elegant woman with silver-streaked curls in a white lab coat nods and keeps the umbrella steady over the strong athletic woman in a navy track jacket."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a navy track jacket stands firmly on the curb while a gust of wind blows the elegant woman with silver-streaked curls in a white lab coat's papers into the air; the strong athletic woman in a navy track jacket grabs the papers and holds them tight without moving an inch, showing resolve.; exactly two people",
+     "before": "the strong athletic woman in a navy track jacket watches the papers fly in the wind.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "She is hard as nails.",
+     "after": "the elegant woman with silver-streaked curls in a white lab coat thanks the strong athletic woman in a navy track jacket while holding the papers close."
+    }
    ]
   },
   "bai685a": {
@@ -2145,20 +2241,20 @@
       "clover_b17"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the tall soft-shouldered man in a lavender corduroy jacket drops a sandwich on the grass, then sits on the ground and shares it with the stocky chestnut pony with an olive halter as ducks gather nearby.; exactly one person and one pony",
-     "before": "the tall soft-shouldered man in a lavender corduroy jacket drops a sandwich on the grass, then sits on the ground and shares it with the stocky chestnut pony with an olive halter the pony as ducks gather nearby.",
+     "img": "at the town park by the duck pond, the tall soft-shouldered man in a lavender corduroy jacket and the stocky chestnut pony with an olive halter share a sandwich on the grass near the pond; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket gently offers the sandwich to the stocky chestnut pony with an olive halter",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Just relax and make the best of it.",
-     "after": "the stocky chestnut pony with an olive halter chews contentedly while the tall soft-shouldered man in a lavender corduroy jacket smiles at the ducks."
+     "after": "the tall soft-shouldered man in a lavender corduroy jacket smiles as the stocky chestnut pony with an olive halter accepts the food"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a lavender corduroy jacket slips on a wet leaf, stumbles slightly, then laughs and helps the stocky chestnut pony with an olive halter stand up on the slippery bank.; exactly one person and one pony",
-     "before": "the tall soft-shouldered man in a lavender corduroy jacket slips on a wet leaf, stumbles slightly, then laughs and helps the stocky chestnut pony with an olive halter the pony stand up on the slippery bank.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a lavender corduroy jacket sits on the grass near the pond with the stocky chestnut pony with an olive halter sharing a sandwich; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket trips on a leaf and the stocky chestnut pony with an olive halter stumbles",
      "voice": "a gentle deep-voiced American teacher",
      "en": "We just roll with the punches.",
-     "after": "the stocky chestnut pony with an olive halter nudges the tall soft-shouldered man in a lavender corduroy jacket affectionately with a soft nose."
+     "after": "the tall soft-shouldered man in a lavender corduroy jacket laughs and the stocky chestnut pony with an olive halter stands steady"
     },
     {
      "who": [
@@ -2181,11 +2277,11 @@
     ],
     [
      1,
-     3
+     2
     ],
     [
      1,
-     2
+     1
     ],
     [
      2,
@@ -2194,6 +2290,45 @@
    ],
    "review": [
     "line 3: The phrase 'We just roll with the punches' is grammatically awkward in this context because the subject 'We' implies a shared action that hasn't happened yet or is a general statement, whereas"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dalton_b17",
+      "clover_b17"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the tall soft-shouldered man in a lavender corduroy jacket drops a sandwich on the grass, then sits on the ground and shares it with the stocky chestnut pony with an olive halter as ducks gather nearby.; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket drops a sandwich on the grass, then sits on the ground and shares it with the stocky chestnut pony with an olive halter the pony as ducks gather nearby.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Just relax and make the best of it.",
+     "after": "the stocky chestnut pony with an olive halter chews contentedly while the tall soft-shouldered man in a lavender corduroy jacket smiles at the ducks."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a lavender corduroy jacket slips on a wet leaf, stumbles slightly, then laughs and helps the stocky chestnut pony with an olive halter stand up on the slippery bank.; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket slips on a wet leaf, stumbles slightly, then laughs and helps the stocky chestnut pony with an olive halter the pony stand up on the slippery bank.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "We just roll with the punches.",
+     "after": "the stocky chestnut pony with an olive halter nudges the tall soft-shouldered man in a lavender corduroy jacket affectionately with a soft nose."
+    }
    ]
   },
   "bai682c": {
@@ -2297,20 +2432,20 @@
       "dani_b17"
      ],
      "ref": null,
-     "img": "in an office with big windows, the sturdy policewoman in a royal blue windbreaker wears a uniform, while the strong athletic woman in a navy track jacket wears colorful clothes and dances to music only the strong athletic woman in a navy track jacket can hear; exactly two people",
-     "before": "the sturdy policewoman in a royal blue windbreaker stands still in a line, the strong athletic woman in a navy track jacket puts on headphones and moves rhythmically.",
+     "img": "in an office with big windows, the sturdy policewoman in a royal blue windbreaker watches the strong athletic woman in a navy track jacket tap a toy drum to a private rhythm; exactly two people",
+     "before": "the sturdy policewoman in a royal blue windbreaker stands still while the strong athletic woman in a navy track jacket taps a toy drum",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I do things my own way, even if others are quiet",
-     "after": "the sturdy policewoman in a royal blue windbreaker smiles and nods while the strong athletic woman in a navy track jacket keeps dancing."
+     "after": "the sturdy policewoman in a royal blue windbreaker smiles at the strong athletic woman in a navy track jacket's unique rhythm"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a navy track jacket points to the sturdy policewoman in a royal blue windbreaker who is now wearing bright shoes and dancing, while the strong athletic woman in a navy track jacket wears standard shoes and walks normally; exactly two people",
-     "before": "the strong athletic woman in a navy track jacket watches the sturdy policewoman in a royal blue windbreaker dance in colorful shoes while the strong athletic woman in a navy track jacket walks straight.",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the sturdy policewoman in a royal blue windbreaker dances in bright shoes and the strong athletic woman in a navy track jacket taps a toy drum nearby in an office; exactly two people",
+     "before": "the sturdy policewoman in a royal blue windbreaker stands still and the strong athletic woman in a navy track jacket holds the drum",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "A is marching to the beat of a different drum",
-     "after": "the sturdy policewoman in a royal blue windbreaker spins happily while the strong athletic woman in a navy track jacket claps along."
+     "after": "the strong athletic woman in a navy track jacket smiles at the sturdy policewoman in a royal blue windbreaker dancing"
     },
     {
      "who": [
@@ -2345,6 +2480,45 @@
    ],
    "review": [
     "line 2: The sentence 'even if others are quiet' does not logically explain the idiom 'march to the beat of a different drum,' which means acting differently from others, not just in the presence of si"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "grace_b17",
+      "dani_b17"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the sturdy policewoman in a royal blue windbreaker wears a uniform, while the strong athletic woman in a navy track jacket wears colorful clothes and dances to music only the strong athletic woman in a navy track jacket can hear; exactly two people",
+     "before": "the sturdy policewoman in a royal blue windbreaker stands still in a line, the strong athletic woman in a navy track jacket puts on headphones and moves rhythmically.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I do things my own way, even if others are quiet",
+     "after": "the sturdy policewoman in a royal blue windbreaker smiles and nods while the strong athletic woman in a navy track jacket keeps dancing."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a navy track jacket points to the sturdy policewoman in a royal blue windbreaker who is now wearing bright shoes and dancing, while the strong athletic woman in a navy track jacket wears standard shoes and walks normally; exactly two people",
+     "before": "the strong athletic woman in a navy track jacket watches the sturdy policewoman in a royal blue windbreaker dance in colorful shoes while the strong athletic woman in a navy track jacket walks straight.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "A is marching to the beat of a different drum",
+     "after": "the sturdy policewoman in a royal blue windbreaker spins happily while the strong athletic woman in a navy track jacket claps along."
+    }
    ]
   },
   "bai683e": {

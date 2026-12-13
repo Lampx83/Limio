@@ -168,20 +168,20 @@
       "hobbs_b19"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the tall woman in a mustard tunic dress tries to make a decision about a game, but the produce seller in an orange and cream shirt nods and the tall woman in a mustard tunic dress immediately changes their mind to match the produce seller in an orange and cream shirt's wish.; exactly two people",
-     "before": "the tall woman in a mustard tunic dress looks confused while the produce seller in an orange and cream shirt smiles and gestures with their hands.",
+     "img": "on a grassy field beside plain striped tents and balloons, the tall woman in a mustard tunic dress drops the ball after the produce seller in an orange and cream shirt nods; exactly two people",
+     "before": "the tall woman in a mustard tunic dress holds ball up",
      "voice": "a booming cheerful American market trader",
      "en": "you just do whatever I say",
-     "after": "the tall woman in a mustard tunic dress shrugs and nods along happily."
+     "after": "the tall woman in a mustard tunic dress looks at ground"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the tall woman in a mustard tunic dress looks at the produce seller in an orange and cream shirt while the produce seller in an orange and cream shirt points toward the Ferris wheel, and the tall woman in a mustard tunic dress immediately walks in that direction without asking.; exactly two people",
-     "before": "the tall woman in a mustard tunic dress pauses to think, then looks to the produce seller in an orange and cream shirt for a clue before moving.",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the tall woman in a mustard tunic dress drops the red ball after the produce seller in an orange and cream shirt nods; exactly two people",
+     "before": "the tall woman in a mustard tunic dress holds the ball while the produce seller in an orange and cream shirt looks on",
      "voice": "a shrill gossipy older American woman",
      "en": "you are in his pocket",
-     "after": "the produce seller in an orange and cream shirt gives a thumbs up as the tall woman in a mustard tunic dress follows along."
+     "after": "the tall woman in a mustard tunic dress watches the ball roll away"
     },
     {
      "who": [
@@ -213,6 +213,46 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "pennington_b19",
+      "hobbs_b19"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall woman in a mustard tunic dress tries to make a decision about a game, but the produce seller in an orange and cream shirt nods and the tall woman in a mustard tunic dress immediately changes their mind to match the produce seller in an orange and cream shirt's wish.; exactly two people",
+     "before": "the tall woman in a mustard tunic dress looks confused while the produce seller in an orange and cream shirt smiles and gestures with their hands.",
+     "voice": "a booming cheerful American market trader",
+     "en": "you just do whatever I say",
+     "after": "the tall woman in a mustard tunic dress shrugs and nods along happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the tall woman in a mustard tunic dress looks at the produce seller in an orange and cream shirt while the produce seller in an orange and cream shirt points toward the Ferris wheel, and the tall woman in a mustard tunic dress immediately walks in that direction without asking.; exactly two people",
+     "before": "the tall woman in a mustard tunic dress pauses to think, then looks to the produce seller in an orange and cream shirt for a clue before moving.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "you are in his pocket",
+     "after": "the produce seller in an orange and cream shirt gives a thumbs up as the tall woman in a mustard tunic dress follows along."
+    }
    ]
   },
   "bai691f": {
@@ -621,11 +661,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt hands the short boy in a green fleece vest a cookie while the produce seller in an orange and cream shirt smiles at the familiar faces in the room.; exactly two people",
-     "before": "the produce seller in an orange and cream shirt hands the short boy in a green fleece vest a cookie and looks around the room with a happy expression.",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt smiles at the short boy in a green fleece vest while holding a cookie near warm bread behind the counter; exactly two people",
+     "before": "the produce seller in an orange and cream shirt hands the cookie to the short boy in a green fleece vest",
      "voice": "a booming cheerful American market trader",
      "en": "We put down roots in this town.",
-     "after": "the short boy in a green fleece vest takes a bite and waves at the produce seller in an orange and cream shirt."
+     "after": "the short boy in a green fleece vest hugs the produce seller in an orange and cream shirt"
     },
     {
      "who": [
@@ -658,6 +698,25 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt hands the short boy in a green fleece vest a cookie while the produce seller in an orange and cream shirt smiles at the familiar faces in the room.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt hands the short boy in a green fleece vest a cookie and looks around the room with a happy expression.",
+     "voice": "a booming cheerful American market trader",
+     "en": "We put down roots in this town.",
+     "after": "the short boy in a green fleece vest takes a bite and waves at the produce seller in an orange and cream shirt."
+    }
    ]
   },
   "bai693d": {
@@ -1388,11 +1447,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt hands the reporter in a pink blazer a soft foam block instead of a real stone, keeping the reporter in a pink blazer safe from any potential bumps.; exactly two people",
-     "before": "the produce seller in an orange and cream shirt picks up the foam block and hands it to the reporter in a pink blazer with a smile.",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt in an orange and cream shirt places a soft foam block near the reporter in a pink blazer in a pink blazer in the farmhouse kitchen; exactly two people",
+     "before": "the reporter in a pink blazer looks worried holding a whisk",
      "voice": "a rapid eager American woman reporter",
      "en": "I am not in harm's way.",
-     "after": "the reporter in a pink blazer hugs the foam block and the produce seller in an orange and cream shirt winks."
+     "after": "the reporter in a pink blazer smiles and relaxes"
     },
     {
      "who": [
@@ -1428,6 +1487,25 @@
    ],
    "review": [
     "line 4: The pronoun 'The cat' does not fit the scene description, which states that {C} (Marmalade) is the character batting the toy. If {C} is a cat, the dialogue should identify the character direct"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange and cream shirt hands the reporter in a pink blazer a soft foam block instead of a real stone, keeping the reporter in a pink blazer safe from any potential bumps.; exactly two people",
+     "before": "the produce seller in an orange and cream shirt picks up the foam block and hands it to the reporter in a pink blazer with a smile.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I am not in harm's way.",
+     "after": "the reporter in a pink blazer hugs the foam block and the produce seller in an orange and cream shirt winks."
+    }
    ]
   },
   "bai691c": {
@@ -1455,11 +1533,11 @@
       "rosie_b19"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the curly-haired girl in a royal blue pinafore dress sits on a swing wearing a cape while the short boy in a green fleece vest bows and hands the curly-haired girl in a royal blue pinafore dress a cookie.; exactly two people",
-     "before": "the curly-haired girl in a royal blue pinafore dress stands up tall on the swing and waves a hand like a queen.",
+     "img": "on the wooden front porch, the short boy in a green fleece vest bows to the curly-haired girl in a royal blue pinafore dress who sits safely on the wooden porch floor and receives a cookie; exactly two people",
+     "before": "the short boy in a green fleece vest approaches the curly-haired girl in a royal blue pinafore dress holding a cookie.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You rule the porch because you are big here.",
-     "after": "the short boy in a green fleece vest shrugs and smiles while eating another cookie."
+     "after": "the curly-haired girl in a royal blue pinafore dress smiles and accepts the cookie."
     },
     {
      "who": [],
@@ -1526,6 +1604,26 @@
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I am the big fish in this quiet library.",
      "after": "the pony with a red leather halter wags its tail and snorts happily."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "oscar_b19",
+      "rosie_b19"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the curly-haired girl in a royal blue pinafore dress sits on a swing wearing a cape while the short boy in a green fleece vest bows and hands the curly-haired girl in a royal blue pinafore dress a cookie.; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress stands up tall on the swing and waves a hand like a queen.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You rule the porch because you are big here.",
+     "after": "the short boy in a green fleece vest shrugs and smiles while eating another cookie."
     }
    ]
   },
@@ -1614,11 +1712,11 @@
       "ben_b19"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the curly-haired girl in a royal blue pinafore dress stands in a giant plastic bathtub filled with water while the baker in a purple chef's coat pushes a toy boat away as water flows backward with a fan, and the curly-haired girl in a royal blue pinafore dress watches with a funny smile; exactly two people",
-     "before": "the curly-haired girl in a royal blue pinafore dress looks confused as water splashes backward onto the floor.",
+     "img": "at the neighborhood diner, the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat watch a toy boat float backward in a giant plastic bathtub on the floor; exactly two people",
+     "before": "water moves away from the tub edge",
      "voice": "a hearty good-natured American man around forty",
      "en": "Look, the tide has turned.",
-     "after": "the curly-haired girl in a royal blue pinafore dress giggles as the toy boat floats away from her."
+     "after": "the curly-haired girl in a royal blue pinafore dress points at the backward water flow"
     },
     {
      "who": [
@@ -1626,20 +1724,20 @@
       "ben_b19"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the curly-haired girl in a royal blue pinafore dress tries to lift a heavy bag of flour and fails, then the baker in a purple chef's coat gently lifts the same bag with one hand; exactly two people",
-     "before": "the curly-haired girl in a royal blue pinafore dress struggles to pull the bag while the baker in a purple chef's coat watches with a smile.",
+     "img": "in a red barn with hay bales, the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat lift a single soft blue toy bag together; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress struggles alone with the bag",
      "voice": "a hearty good-natured American man around forty",
      "en": "The odds have finally changed.",
-     "after": "the curly-haired girl in a royal blue pinafore dress claps happily and jumps up and down."
+     "after": "the baker in a purple chef's coat helps the curly-haired girl in a royal blue pinafore dress place the bag safely on the hay"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a royal blue pinafore dress holds a deflated balloon, then the baker in a purple chef's coat pulls a string and a new balloon inflates rapidly, lifting the curly-haired girl in a royal blue pinafore dress up; exactly two people",
-     "before": "the curly-haired girl in a royal blue pinafore dress looks sad as the first balloon goes limp.",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a royal blue pinafore dress in a royal blue pinafore dress and the baker in a purple chef's coat in a purple chef's coat lift a soft blue toy bag together in a red barn with hay bales; exactly two people",
+     "before": "holding the deflated bag low",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Now the tide has turned for us.",
-     "after": "the baker in a purple chef's coat gives a thumbs up while the curly-haired girl in a royal blue pinafore dress floats slightly."
+     "after": "smiling as the bag lifts high"
     },
     {
      "who": [
@@ -1648,11 +1746,11 @@
       "hobbs_b19"
      ],
      "ref": null,
-     "img": "in an office with big windows, the produce seller in an orange and cream shirt leans over a desk where the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat are looking at a soft red ball, the produce seller in an orange and cream shirt points to the ball rolling toward them while the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat cheer.; exactly three people",
-     "before": "the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat look worried as the ball rolls slowly away.",
+     "img": "in an office with big windows, the produce seller in an orange and cream shirt points as the soft red ball rolls toward the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat who cheer; exactly three people",
+     "before": "the ball rolls slowly toward the group",
      "voice": "a booming cheerful American market trader",
      "en": "The tide has turned completely.",
-     "after": "the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat high-five while the produce seller in an orange and cream shirt nods approvingly."
+     "after": "the group laughs and raises their hands in victory"
     }
    ],
    "heads": [
@@ -1678,6 +1776,89 @@
     "line 2: The explanation 'The odds have finally changed' is too abstract and formal for a 6-year-old's video explaining a simple idiom. A better sentence would be 'Now things are going our way.'",
     "line 3: The scene description is contradictory. It states 'A holds a deflated balloon' and 'lifting A up', but then lists '{A} stands nearby' and '{B} stands nearby', which conflicts with A and B bein",
     "line 4: The scene description is confusing. It states 'C leans over a desk where A and B are looking at a soft red ball', but then lists '{A} stands nearby' and '{B} stands nearby', which contradicts "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "rosie_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the curly-haired girl in a royal blue pinafore dress stands in a giant plastic bathtub filled with water while the baker in a purple chef's coat pushes a toy boat away as water flows backward with a fan, and the curly-haired girl in a royal blue pinafore dress watches with a funny smile; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress looks confused as water splashes backward onto the floor.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Look, the tide has turned.",
+     "after": "the curly-haired girl in a royal blue pinafore dress giggles as the toy boat floats away from her."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "rosie_b19",
+      "ben_b19"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the curly-haired girl in a royal blue pinafore dress tries to lift a heavy bag of flour and fails, then the baker in a purple chef's coat gently lifts the same bag with one hand; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress struggles to pull the bag while the baker in a purple chef's coat watches with a smile.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "The odds have finally changed.",
+     "after": "the curly-haired girl in a royal blue pinafore dress claps happily and jumps up and down."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a royal blue pinafore dress holds a deflated balloon, then the baker in a purple chef's coat pulls a string and a new balloon inflates rapidly, lifting the curly-haired girl in a royal blue pinafore dress up; exactly two people",
+     "before": "the curly-haired girl in a royal blue pinafore dress looks sad as the first balloon goes limp.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Now the tide has turned for us.",
+     "after": "the baker in a purple chef's coat gives a thumbs up while the curly-haired girl in a royal blue pinafore dress floats slightly."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "rosie_b19",
+      "ben_b19",
+      "hobbs_b19"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the produce seller in an orange and cream shirt leans over a desk where the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat are looking at a soft red ball, the produce seller in an orange and cream shirt points to the ball rolling toward them while the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat cheer.; exactly three people",
+     "before": "the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat look worried as the ball rolls slowly away.",
+     "voice": "a booming cheerful American market trader",
+     "en": "The tide has turned completely.",
+     "after": "the curly-haired girl in a royal blue pinafore dress and the baker in a purple chef's coat high-five while the produce seller in an orange and cream shirt nods approvingly."
+    }
    ]
   },
   "bai693c": {
@@ -1894,11 +2075,11 @@
       "oscar_b19"
      ],
      "ref": null,
-     "img": "at the playground, the tall woman in a mustard tunic dress hands the short boy in a green fleece vest a small scoop of ice cream while the tall woman in a mustard tunic dress holds a large cone.; exactly two people",
-     "before": "the short boy in a green fleece vest looks at the small scoop, then at the tall woman in a mustard tunic dress, then sighs happily.",
+     "img": "at the playground, the tall woman in a mustard tunic dress shares ice cream cones with the short boy in a green fleece vest on the playground; exactly two people",
+     "before": "the short boy in a green fleece vest looks at the small cone",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I always get the smaller piece.",
-     "after": "the tall woman in a mustard tunic dress laughs and pats the short boy in a green fleece vest on the head."
+     "after": "the short boy in a green fleece vest sighs at the small cone"
     },
     {
      "who": [],
@@ -1944,6 +2125,28 @@
    "review": [
     "line 3: The idiom 'get the short end of the stick' is used as a verb phrase meaning 'to receive the worse part,' but the sentence 'You get the short end again' is grammatically incomplete and unnatura",
     "line 4: The sentence 'The cat gets the short end of the stick' is grammatically correct, but the scene description creates a logical mismatch. The cat ({C}) is trying to grab a cracker from {B}, while"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "pennington_b19",
+      "oscar_b19"
+     ],
+     "ref": null,
+     "img": "at the playground, the tall woman in a mustard tunic dress hands the short boy in a green fleece vest a small scoop of ice cream while the tall woman in a mustard tunic dress holds a large cone.; exactly two people",
+     "before": "the short boy in a green fleece vest looks at the small scoop, then at the tall woman in a mustard tunic dress, then sighs happily.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I always get the smaller piece.",
+     "after": "the tall woman in a mustard tunic dress laughs and pats the short boy in a green fleece vest on the head."
+    }
    ]
   },
   "bai691e": {
@@ -1992,11 +2195,11 @@
       "marmalade_b19"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the woman in a coral cardigan hands a loaf of bread to the cat with a burgundy collar while the woman in a coral cardigan sits on the counter next to a tray of star-shaped pastries.; exactly one person and one cat",
-     "before": "the woman in a coral cardigan smiles at the cat with a burgundy collar and the cat with a burgundy collar wags tail at the smell of baking.",
+     "img": "in a small warm bakery, the woman in a coral cardigan hands a star-shaped pastry to the cat with a burgundy collar on the bakery floor; exactly one person and one cat",
+     "before": "the woman in a coral cardigan smiles gently at the cat",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "Your kindness will leave a mark on them.",
-     "after": "the cat with a burgundy collar knocks a star cookie gently with a paw onto the counter."
+     "after": "the cat with a burgundy collar rests the pastry on its paws"
     }
    ],
    "heads": [
@@ -2019,6 +2222,28 @@
    ],
    "review": [
     "line 3: The idiom 'leave your mark' is used as a question about physical evidence (paw prints) in a context where the characters are already looking at the result. This creates a logical disconnect be"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "claire_b19",
+      "marmalade_b19"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the woman in a coral cardigan hands a loaf of bread to the cat with a burgundy collar while the woman in a coral cardigan sits on the counter next to a tray of star-shaped pastries.; exactly one person and one cat",
+     "before": "the woman in a coral cardigan smiles at the cat with a burgundy collar and the cat with a burgundy collar wags tail at the smell of baking.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "Your kindness will leave a mark on them.",
+     "after": "the cat with a burgundy collar knocks a star cookie gently with a paw onto the counter."
+    }
    ]
   },
   "bai692e": {
@@ -2280,11 +2505,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the baker in a purple chef's coat holds a tray of muffins while the lanky boy in a gray denim jacket points to the counter and the baker in a purple chef's coat walks over to hand the lanky boy in a gray denim jacket a muffin.; exactly two people",
-     "before": "the lanky boy in a gray denim jacket gestures toward the muffins with a hopeful look and the baker in a purple chef's coat looks at the tray.",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a gray denim jacket points at a muffin on the counter and the baker in a purple chef's coat hands it over immediately; exactly two people",
+     "before": "the lanky boy in a gray denim jacket points while the baker in a purple chef's coat smiles",
      "voice": "a dry bored American teenage boy",
      "en": "I can wrap her around my little finger.",
-     "after": "the baker in a purple chef's coat laughs and places a muffin in the lanky boy in a gray denim jacket's hand."
+     "after": "the lanky boy in a gray denim jacket holds the muffin happily"
     },
     {
      "who": [
@@ -2293,11 +2518,11 @@
       "joe_b19"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the farmer in a navy flannel work shirt sits on a bench holding a bag of seeds while the baker in a purple chef's coat smiles and the farmer in a navy flannel work shirt immediately hands the bag to the baker in a purple chef's coat, and the lanky boy in a gray denim jacket stands close by and smiles; exactly three people",
-     "before": "the baker in a purple chef's coat looks at the farmer in a navy flannel work shirt with a bright smile and the farmer in a navy flannel work shirt looks ready to share.",
+     "img": "at the town park by the duck pond, the baker in a purple chef's coat charms the farmer in a navy flannel work shirt to hand the seed bag to the lanky boy in a gray denim jacket nearby; exactly three people",
+     "before": "the baker in a purple chef's coat smiles at the farmer in a navy flannel work shirt holding seeds",
      "voice": "a hearty good-natured American man around forty",
      "en": "I can wrap him around my little finger.",
-     "after": "the farmer in a navy flannel work shirt chuckles and pats the baker in a purple chef's coat's shoulder as the baker in a purple chef's coat runs to feed the ducks."
+     "after": "the lanky boy in a gray denim jacket receives bag while the baker in a purple chef's coat smiles"
     }
    ],
    "heads": [
@@ -2315,11 +2540,53 @@
     ],
     [
      3,
-     3
+     0
     ]
    ],
    "review": [
     "line 3: The pronoun 'her' does not fit the context. The character speaking is Jasper ({A}), and the person he is interacting with is Ben ({B}), who is male. The sentence should use 'him' instead of 'h"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the baker in a purple chef's coat holds a tray of muffins while the lanky boy in a gray denim jacket points to the counter and the baker in a purple chef's coat walks over to hand the lanky boy in a gray denim jacket a muffin.; exactly two people",
+     "before": "the lanky boy in a gray denim jacket gestures toward the muffins with a hopeful look and the baker in a purple chef's coat looks at the tray.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I can wrap her around my little finger.",
+     "after": "the baker in a purple chef's coat laughs and places a muffin in the lanky boy in a gray denim jacket's hand."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      3
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "jasper_b19",
+      "ben_b19",
+      "joe_b19"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the farmer in a navy flannel work shirt sits on a bench holding a bag of seeds while the baker in a purple chef's coat smiles and the farmer in a navy flannel work shirt immediately hands the bag to the baker in a purple chef's coat, and the lanky boy in a gray denim jacket stands close by and smiles; exactly three people",
+     "before": "the baker in a purple chef's coat looks at the farmer in a navy flannel work shirt with a bright smile and the farmer in a navy flannel work shirt looks ready to share.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I can wrap him around my little finger.",
+     "after": "the farmer in a navy flannel work shirt chuckles and pats the baker in a purple chef's coat's shoulder as the baker in a purple chef's coat runs to feed the ducks."
+    }
    ]
   },
   "bai695e": {

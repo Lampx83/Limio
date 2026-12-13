@@ -616,20 +616,20 @@
       "pepper_b30"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the round-faced man in a purple flannel shirt looks at a wet bench, then at a dry patch of sidewalk, and shrugs while the parrot with a sky blue bandana shakes a wet umbrella to make water fly.; exactly one person and one parrot",
-     "before": "the round-faced man in a purple flannel shirt wipes a wet spot on a bench with a handkerchief while the parrot with a sky blue bandana hops up and down.",
+     "img": "at the bus stop on a sunny street, the round-faced man in a purple flannel shirt and the parrot with a sky blue bandana share a dry umbrella near the wet bench; exactly one person and one parrot",
+     "before": "A cloud passes over the sunny street",
      "voice": "a hearty good-natured American man around forty",
      "en": "Don't worry, the rain only fell there once so far.",
-     "after": "the parrot with a sky blue bandana flies onto the round-faced man in a purple flannel shirt's shoulder and shakes dry feathers."
+     "after": "the round-faced man in a purple flannel shirt smiles at the dry sidewalk"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the round-faced man in a purple flannel shirt steps away from a puddle as the rain starts again while the parrot with a sky blue bandana lands on a dry rock.; exactly one person and one parrot",
-     "before": "the round-faced man in a purple flannel shirt jumps back as a drop hits the wet pavement near the parrot with a sky blue bandana's feet.",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the round-faced man in a purple flannel shirt and the parrot with a sky blue bandana share a dry umbrella near the wet bench; exactly one person and one parrot",
+     "before": "rain starts again while the parrot with a sky blue bandana lands on a dry rock",
      "voice": "a hearty good-natured American man around forty",
      "en": "That lightning never strikes twice in the same place.",
-     "after": "the parrot with a sky blue bandana claps wings and hops onto the round-faced man in a purple flannel shirt's arm."
+     "after": "rain stops again and the parrot with a sky blue bandana keeps the rock dry"
     },
     {
      "who": [
@@ -637,11 +637,11 @@
       "pepper_b30"
      ],
      "ref": null,
-     "img": "at the playground, the round-faced man in a purple flannel shirt laughs while the parrot with a sky blue bandana gently taps a soft foam ball with its beak, avoiding it again.; exactly one person and one parrot",
-     "before": "the round-faced man in a purple flannel shirt points at the ball rolling away while the parrot with a sky blue bandana flaps wings near the slide.",
+     "img": "at the playground, the round-faced man in a purple flannel shirt and the parrot with a sky blue bandana watch the soft foam ball roll once on the playground ground; exactly one person and one parrot",
+     "before": "ball rolls near the round-faced man in a purple flannel shirt",
      "voice": "a hearty good-natured American man around forty",
      "en": "Even the ball proves lightning never strikes twice.",
-     "after": "the parrot with a sky blue bandana lands on the round-faced man in a purple flannel shirt's shoulder and preens feathers."
+     "after": "the round-faced man in a purple flannel shirt smiles as ball stops"
     }
    ],
    "heads": [
@@ -665,6 +665,65 @@
    "review": [
     "line 3: The sentence 'That lightning never strikes twice in the same place' is grammatically incorrect and unnatural. The idiom is a general statement and does not take the demonstrative 'That' at the",
     "line 4: The sentence 'Even the ball proves lightning never strikes twice' is unnatural. The ball is an inanimate object and cannot 'prove' a concept; the situation (avoiding a ball) is a metaphor, not"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "ben_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the round-faced man in a purple flannel shirt looks at a wet bench, then at a dry patch of sidewalk, and shrugs while the parrot with a sky blue bandana shakes a wet umbrella to make water fly.; exactly one person and one parrot",
+     "before": "the round-faced man in a purple flannel shirt wipes a wet spot on a bench with a handkerchief while the parrot with a sky blue bandana hops up and down.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Don't worry, the rain only fell there once so far.",
+     "after": "the parrot with a sky blue bandana flies onto the round-faced man in a purple flannel shirt's shoulder and shakes dry feathers."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the round-faced man in a purple flannel shirt steps away from a puddle as the rain starts again while the parrot with a sky blue bandana lands on a dry rock.; exactly one person and one parrot",
+     "before": "the round-faced man in a purple flannel shirt jumps back as a drop hits the wet pavement near the parrot with a sky blue bandana's feet.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "That lightning never strikes twice in the same place.",
+     "after": "the parrot with a sky blue bandana claps wings and hops onto the round-faced man in a purple flannel shirt's arm."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "ben_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "at the playground, the round-faced man in a purple flannel shirt laughs while the parrot with a sky blue bandana gently taps a soft foam ball with its beak, avoiding it again.; exactly one person and one parrot",
+     "before": "the round-faced man in a purple flannel shirt points at the ball rolling away while the parrot with a sky blue bandana flaps wings near the slide.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Even the ball proves lightning never strikes twice.",
+     "after": "the parrot with a sky blue bandana lands on the round-faced man in a purple flannel shirt's shoulder and preens feathers."
+    }
    ]
   },
   "bai747e": {
@@ -1138,11 +1197,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the young woman in a pink denim jumpsuit hands a spare marker to the round-faced man in a purple flannel shirt, then the round-faced man in a purple flannel shirt uses it to help the young woman in a pink denim jumpsuit finish drawing a shape together.; exactly two people",
-     "before": "the young woman in a pink denim jumpsuit looks at the empty marker and then at the round-faced man in a purple flannel shirt.",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the young woman in a pink denim jumpsuit slides a stack of books toward the round-faced man in a purple flannel shirt so both can reach them safely; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit pushes the books while the round-faced man in a purple flannel shirt reaches forward.",
      "voice": "a confident young American woman, lively voice",
      "en": "Let's lift all boats today.",
-     "after": "the round-faced man in a purple flannel shirt draws a curve while the young woman in a pink denim jumpsuit points to the paper happily."
+     "after": "the round-faced man in a purple flannel shirt smiles as both touch the books."
     },
     {
      "who": [
@@ -1174,6 +1233,27 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the young woman in a pink denim jumpsuit hands a spare marker to the round-faced man in a purple flannel shirt, then the round-faced man in a purple flannel shirt uses it to help the young woman in a pink denim jumpsuit finish drawing a shape together.; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit looks at the empty marker and then at the round-faced man in a purple flannel shirt.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Let's lift all boats today.",
+     "after": "the round-faced man in a purple flannel shirt draws a curve while the young woman in a pink denim jumpsuit points to the paper happily."
+    }
    ]
   },
   "bai749c": {
@@ -1349,11 +1429,11 @@
       "pepper_b30"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the grandmother in an olive corduroy skirt suit gently hands the parrot with a sky blue bandana a soft pillow and the parrot with a sky blue bandana sits down happily on it instead of fighting with the box.; exactly one person and one parrot",
-     "before": "the parrot with a sky blue bandana squawks loudly and knocks over a stack of cereal boxes.",
+     "img": "in a bright grocery store aisle, the grandmother in an olive corduroy skirt suit places a soft pillow on the floor and the parrot with a sky blue bandana sits happily on it; exactly one person and one parrot",
+     "before": "the grandmother in an olive corduroy skirt suit holds the pillow near the parrot with a sky blue bandana",
      "voice": "a soft cheerful elderly American woman",
      "en": "She is so sweet and gentle to everyone.",
-     "after": "the parrot with a sky blue bandana nuzzles the pillow and stops making noise."
+     "after": "the parrot with a sky blue bandana rests calmly on the pillow"
     },
     {
      "who": [],
@@ -1399,6 +1479,28 @@
    "review": [
     "line 3: The phrase 'pure sugar and spice' is not a standard collocation for this idiom; 'sugar and spice' is typically used as a noun phrase describing a quality, not modified by 'pure' in this contex",
     "line 4: The idiom 'sugar and spice' is traditionally used to describe a single person (often a girl) or a specific quality, not a whole family. Using it to describe a group's collective nature is awkw"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "june_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the grandmother in an olive corduroy skirt suit gently hands the parrot with a sky blue bandana a soft pillow and the parrot with a sky blue bandana sits down happily on it instead of fighting with the box.; exactly one person and one parrot",
+     "before": "the parrot with a sky blue bandana squawks loudly and knocks over a stack of cereal boxes.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "She is so sweet and gentle to everyone.",
+     "after": "the parrot with a sky blue bandana nuzzles the pillow and stops making noise."
+    }
    ]
   },
   "bai750c": {
@@ -1414,11 +1516,11 @@
       "leo_b30"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the young woman in a pink denim jumpsuit chases the lanky young man in a mustard cardigan while the lanky young man in a mustard cardigan zigzags between trees, and the young woman in a pink denim jumpsuit trips over a fallen leaf.; exactly two people",
-     "before": "the lanky young man in a mustard cardigan laughs and runs in a circle around the young woman in a pink denim jumpsuit while the young woman in a pink denim jumpsuit watches confused.",
+     "img": "on a trail in the autumn woods, the young woman in a pink denim jumpsuit in a pink denim jumpsuit chases the lanky young man in a mustard cardigan in a mustard cardigan who dodges a fallen leaf on the autumn trail; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit runs toward the lanky young man in a mustard cardigan with arms wide while the lanky young man in a mustard cardigan weaves between trees",
      "voice": "a confident young American woman, lively voice",
      "en": "I just want to get the runaround!",
-     "after": "the young woman in a pink denim jumpsuit sits on the grass and the lanky young man in a mustard cardigan offers a red apple."
+     "after": "the young woman in a pink denim jumpsuit trips on the leaf and the lanky young man in a mustard cardigan laughs"
     },
     {
      "who": [
@@ -1426,20 +1528,20 @@
       "leo_b30"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the young woman in a pink denim jumpsuit asks a question to the lanky young man in a mustard cardigan who points to a window then to a book then to a plant.; exactly two people",
-     "before": "the young woman in a pink denim jumpsuit holds a paper and looks puzzled while the lanky young man in a mustard cardigan waves hands vaguely.",
+     "img": "in a sunny school classroom, the young woman in a pink denim jumpsuit and the lanky young man in a mustard cardigan both look at a plant in a classroom; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit asks the lanky young man in a mustard cardigan a question",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "They give evasive answers all day.",
-     "after": "the young woman in a pink denim jumpsuit nods and the lanky young man in a mustard cardigan smiles gently."
+     "after": "the lanky young man in a mustard cardigan points to the plant evasively"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the young woman in a pink denim jumpsuit asks where the homework is while the lanky young man in a mustard cardigan points to the ceiling then to the door then to a plant.; exactly two people",
-     "before": "the young woman in a pink denim jumpsuit looks confused while the lanky young man in a mustard cardigan shrugs and smiles vaguely.",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the young woman in a pink denim jumpsuit and the lanky young man in a mustard cardigan look at the plant; exactly two people",
+     "before": "The plant sits between them in the sunlit room",
      "voice": "a confident young American woman, lively voice",
      "en": "Please do not get the runaround now.",
-     "after": "the lanky young man in a mustard cardigan points to a real desk and the young woman in a pink denim jumpsuit smiles."
+     "after": "the lanky young man in a mustard cardigan shrugs with an evasive smile"
     },
     {
      "who": [
@@ -1447,11 +1549,11 @@
       "leo_b30"
      ],
      "ref": null,
-     "img": "in a cozy living room, the young woman in a pink denim jumpsuit asks for a snack while the lanky young man in a mustard cardigan points to the fridge then the oven then the sink.; exactly two people",
-     "before": "the young woman in a pink denim jumpsuit looks hungry while the lanky young man in a mustard cardigan gestures vaguely without speaking.",
+     "img": "in a cozy living room, the young woman in a pink denim jumpsuit points at the toy bowl held by the lanky young man in a mustard cardigan; exactly two people",
+     "before": "the lanky young man in a mustard cardigan offers the bowl",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "I will not get the runaround today.",
-     "after": "the lanky young man in a mustard cardigan opens a cupboard and hands the young woman in a pink denim jumpsuit a cookie."
+     "after": "the young woman in a pink denim jumpsuit shakes head firmly"
     }
    ],
    "heads": [
@@ -1475,6 +1577,86 @@
    "review": [
     "line 3: Maya says 'Please do not get the runaround now,' which is grammatically incorrect and unnatural. The idiom 'get the runaround' describes the experience of being evaded, not an action the liste",
     "line 4: Leo says 'I will not get the runaround today,' which implies he will not be the victim of evasion, but the context shows him being the one doing the evading (pointing to objects). The idiom is"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "maya_b30",
+      "leo_b30"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the young woman in a pink denim jumpsuit chases the lanky young man in a mustard cardigan while the lanky young man in a mustard cardigan zigzags between trees, and the young woman in a pink denim jumpsuit trips over a fallen leaf.; exactly two people",
+     "before": "the lanky young man in a mustard cardigan laughs and runs in a circle around the young woman in a pink denim jumpsuit while the young woman in a pink denim jumpsuit watches confused.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I just want to get the runaround!",
+     "after": "the young woman in a pink denim jumpsuit sits on the grass and the lanky young man in a mustard cardigan offers a red apple."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "maya_b30",
+      "leo_b30"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the young woman in a pink denim jumpsuit asks a question to the lanky young man in a mustard cardigan who points to a window then to a book then to a plant.; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit holds a paper and looks puzzled while the lanky young man in a mustard cardigan waves hands vaguely.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "They give evasive answers all day.",
+     "after": "the young woman in a pink denim jumpsuit nods and the lanky young man in a mustard cardigan smiles gently."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the young woman in a pink denim jumpsuit asks where the homework is while the lanky young man in a mustard cardigan points to the ceiling then to the door then to a plant.; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit looks confused while the lanky young man in a mustard cardigan shrugs and smiles vaguely.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Please do not get the runaround now.",
+     "after": "the lanky young man in a mustard cardigan points to a real desk and the young woman in a pink denim jumpsuit smiles."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "maya_b30",
+      "leo_b30"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the young woman in a pink denim jumpsuit asks for a snack while the lanky young man in a mustard cardigan points to the fridge then the oven then the sink.; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit looks hungry while the lanky young man in a mustard cardigan gestures vaguely without speaking.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I will not get the runaround today.",
+     "after": "the lanky young man in a mustard cardigan opens a cupboard and hands the young woman in a pink denim jumpsuit a cookie."
+    }
    ]
   },
   "bai750d": {
@@ -1862,11 +2044,11 @@
       "leo_b30"
      ],
      "ref": null,
-     "img": "at the playground, the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan hold hands in a circle, then the lanky young man in a mustard cardigan lets go, causing the upright woman in a coral linen blazer to stumble into a soft foam cushion.; exactly two people",
-     "before": "the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan stand in a circle, the lanky young man in a mustard cardigan looks nervous, then suddenly drops the upright woman in a coral linen blazer's hand.",
+     "img": "at the playground, the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan hold a single rope together on the playground ground; exactly two people",
+     "before": "they pull gently",
      "voice": "a calm authoritative older American woman",
      "en": "Our team needs everyone holding on tight.",
-     "after": "the lanky young man in a mustard cardigan quickly grabs the upright woman in a coral linen blazer's hand again and they both laugh."
+     "after": "the rope stays taut"
     },
     {
      "who": [],
@@ -1884,11 +2066,11 @@
       "pepper_b30"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the upright woman in a coral linen blazer, the lanky young man in a mustard cardigan, and the parrot with a sky blue bandana pull a giant toy shopping cart; the parrot with a sky blue bandana gets tangled in the handle, causing the whole group to wobble softly.; exactly two people and one parrot",
-     "before": "the parrot with a sky blue bandana gets tangled in the handle while the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan pull together.",
+     "img": "in a bright grocery store aisle, the upright woman in a coral linen blazer, the lanky young man in a mustard cardigan, and the parrot with a sky blue bandana pull a giant toy shopping cart together; exactly two people and one parrot",
+     "before": "The trio stands ready with the cart in a bright grocery aisle",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "Our toy team is only as strong as its weakest link.",
-     "after": "the parrot with a sky blue bandana breaks free happily while the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan pull straight."
+     "after": "The group tilts slightly as the parrot struggles with the handle"
     }
    ],
    "heads": [
@@ -1911,6 +2093,51 @@
    ],
    "review": [
     "line 3: The idiom 'only as strong as its weakest link' is used to describe a group's collective strength failing due to one member, but the scene shows a single person ({B}) struggling with a small ob"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "harper_b30",
+      "leo_b30"
+     ],
+     "ref": null,
+     "img": "at the playground, the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan hold hands in a circle, then the lanky young man in a mustard cardigan lets go, causing the upright woman in a coral linen blazer to stumble into a soft foam cushion.; exactly two people",
+     "before": "the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan stand in a circle, the lanky young man in a mustard cardigan looks nervous, then suddenly drops the upright woman in a coral linen blazer's hand.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Our team needs everyone holding on tight.",
+     "after": "the lanky young man in a mustard cardigan quickly grabs the upright woman in a coral linen blazer's hand again and they both laugh."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "harper_b30",
+      "leo_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the upright woman in a coral linen blazer, the lanky young man in a mustard cardigan, and the parrot with a sky blue bandana pull a giant toy shopping cart; the parrot with a sky blue bandana gets tangled in the handle, causing the whole group to wobble softly.; exactly two people and one parrot",
+     "before": "the parrot with a sky blue bandana gets tangled in the handle while the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan pull together.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Our toy team is only as strong as its weakest link.",
+     "after": "the parrot with a sky blue bandana breaks free happily while the upright woman in a coral linen blazer and the lanky young man in a mustard cardigan pull straight."
+    }
    ]
   },
   "bai749a": {
@@ -1960,11 +2187,11 @@
       "arthur_b30"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the woman in a green denim jacket and the slim girl in a burgundy corduroy jumper dress stand between two arguing the bearded grandfather in a gray tweed vest and the bearded grandfather in a gray tweed vest while handing them a shared toy truck.; exactly three people",
-     "before": "the bearded grandfather in a gray tweed vest and the bearded grandfather in a gray tweed vest tug on opposite sides of the toy truck while the woman in a green denim jacket steps in.",
+     "img": "in a sunny school classroom, the woman in a green denim jacket and the slim girl in a burgundy corduroy jumper dress stand between two arguing the bearded grandfather in a gray tweed vests while handing them a shared toy truck; exactly three people",
+     "before": "The two the bearded grandfather in a gray tweed vests argue loudly.",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "Let us pour oil on the water here.",
-     "after": "the bearded grandfather in a gray tweed vest and the bearded grandfather in a gray tweed vest stop arguing and look at the truck together."
+     "after": "The the bearded grandfather in a gray tweed vests smile and share the truck."
     }
    ],
    "heads": [
@@ -2026,6 +2253,27 @@
      "voice": "a brisk friendly American woman in her thirties",
      "en": "We need to pour oil on troubled waters.",
      "after": "the slim girl in a burgundy corduroy jumper dress points at the boat splashing oil on the floor."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "claire_b30",
+      "ivy_b30",
+      "arthur_b30"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the woman in a green denim jacket and the slim girl in a burgundy corduroy jumper dress stand between two arguing the bearded grandfather in a gray tweed vest and the bearded grandfather in a gray tweed vest while handing them a shared toy truck.; exactly three people",
+     "before": "the bearded grandfather in a gray tweed vest and the bearded grandfather in a gray tweed vest tug on opposite sides of the toy truck while the woman in a green denim jacket steps in.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "Let us pour oil on the water here.",
+     "after": "the bearded grandfather in a gray tweed vest and the bearded grandfather in a gray tweed vest stop arguing and look at the truck together."
     }
    ]
   },
@@ -2117,11 +2365,11 @@
       "pepper_b30"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the lanky young man in a mustard cardigan stands with feet apart while the parrot with a sky blue bandana pecks the lanky young man in a mustard cardigan's cardigan from the left, then right, and finally jumps to the center, forcing the lanky young man in a mustard cardigan to bring both arms down to cover the gap.; exactly one person and one parrot",
-     "before": "the lanky young man in a mustard cardigan looks confused as the parrot with a sky blue bandana tries to poke through the open space between the lanky young man in a mustard cardigan's legs.",
+     "img": "at the town park by the duck pond, the lanky young man in a mustard cardigan in a mustard cardigan stands close with the parrot with a sky blue bandana wearing a sky blue bandana as they join arms to cover the gap; exactly one person and one parrot",
+     "before": "A quiet park with a duck pond where the lanky young man in a mustard cardigan and the parrot with a sky blue bandana prepare to stand together.",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "We need to close ranks now.",
-     "after": "the lanky young man in a mustard cardigan wraps the parrot with a sky blue bandana in a warm hug while the ducks swim by."
+     "after": "the lanky young man in a mustard cardigan smiles as the parrot with a sky blue bandana looks at the camera showing the joined arms clearly."
     },
     {
      "who": [
@@ -2160,7 +2408,7 @@
    "heads": [
     [
      1,
-     3
+     1
     ],
     [
      1,
@@ -2177,6 +2425,29 @@
    ],
    "review": [
     "line 4: The situation does not match the meaning of the idiom. 'Close ranks' means to unite against external criticism or trouble, not to physically brace a door against wind. Additionally, 'fix this "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "leo_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the lanky young man in a mustard cardigan stands with feet apart while the parrot with a sky blue bandana pecks the lanky young man in a mustard cardigan's cardigan from the left, then right, and finally jumps to the center, forcing the lanky young man in a mustard cardigan to bring both arms down to cover the gap.; exactly one person and one parrot",
+     "before": "the lanky young man in a mustard cardigan looks confused as the parrot with a sky blue bandana tries to poke through the open space between the lanky young man in a mustard cardigan's legs.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We need to close ranks now.",
+     "after": "the lanky young man in a mustard cardigan wraps the parrot with a sky blue bandana in a warm hug while the ducks swim by."
+    }
    ]
   },
   "bai749d": {
@@ -2192,11 +2463,11 @@
       "alfie_b30"
      ],
      "ref": null,
-     "img": "in the school gym, the bearded grandfather in a gray tweed vest and the chubby boy in a red hooded tunic pretend to be wrestling dolls while the bearded grandfather in a gray tweed vest sits on a seesaw balancing them apart.; exactly two people",
-     "before": "the bearded grandfather in a gray tweed vest holds two soft wrestling dolls while the chubby boy in a red hooded tunic watches with wide eyes.",
+     "img": "in the school gym, the bearded grandfather in a gray tweed vest sits on a seesaw with the chubby boy in a red hooded tunic and a toy puppet on opposite ends, holding them apart; exactly two people",
+     "before": "seesaw tilts with the chubby boy in a red hooded tunic and toy down",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "I can play one off against another.",
-     "after": "the chubby boy in a red hooded tunic giggles and pats the soft dolls gently."
+     "after": "the bearded grandfather in a gray tweed vest smirks as the chubby boy in a red hooded tunic and toy rise up"
     },
     {
      "who": [
@@ -2252,6 +2523,28 @@
    ],
    "review": [
     "line 3: The idiom 'play one off against another' requires two distinct parties to be pitted against each other. Here, Arthur hands items to Alfie and a dog, but the dog is not a party in a competition"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "arthur_b30",
+      "alfie_b30"
+     ],
+     "ref": null,
+     "img": "in the school gym, the bearded grandfather in a gray tweed vest and the chubby boy in a red hooded tunic pretend to be wrestling dolls while the bearded grandfather in a gray tweed vest sits on a seesaw balancing them apart.; exactly two people",
+     "before": "the bearded grandfather in a gray tweed vest holds two soft wrestling dolls while the chubby boy in a red hooded tunic watches with wide eyes.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I can play one off against another.",
+     "after": "the chubby boy in a red hooded tunic giggles and pats the soft dolls gently."
+    }
    ]
   },
   "bai749e": {
@@ -2355,11 +2648,11 @@
       "ben_b30"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the curly-haired girl in a white corduroy pinafore dress and the round-faced man in a purple flannel shirt stand apart with crossed arms after dropping a toy, then the curly-haired girl in a white corduroy pinafore dress slowly walks closer.; exactly two people",
-     "before": "the curly-haired girl in a white corduroy pinafore dress and the round-faced man in a purple flannel shirt look angry and stare at the ground in silence.",
+     "img": "in the sunny backyard, the curly-haired girl in a white corduroy pinafore dress and the round-faced man in a purple flannel shirt stand near a red ball with open hands offering peace; exactly two people",
+     "before": "the curly-haired girl in a white corduroy pinafore dress and the round-faced man in a purple flannel shirt stand apart with crossed arms after dropping the toy",
      "voice": "a hearty good-natured American man around forty",
      "en": "Let us stop fighting and start being friends.",
-     "after": "the round-faced man in a purple flannel shirt smiles and reaches out a hand to the curly-haired girl in a white corduroy pinafore dress."
+     "after": "the round-faced man in a purple flannel shirt smiles and steps closer to the curly-haired girl in a white corduroy pinafore dress"
     },
     {
      "who": [],
@@ -2404,6 +2697,29 @@
    ],
    "review": [
     "line 3: The idiom 'extend an olive branch' is a statement of intent or an offer made by the speaker, not a question asking for permission to make peace. A child would not ask 'Can we extend an olive b"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "rosie_b30",
+      "ben_b30"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the curly-haired girl in a white corduroy pinafore dress and the round-faced man in a purple flannel shirt stand apart with crossed arms after dropping a toy, then the curly-haired girl in a white corduroy pinafore dress slowly walks closer.; exactly two people",
+     "before": "the curly-haired girl in a white corduroy pinafore dress and the round-faced man in a purple flannel shirt look angry and stare at the ground in silence.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let us stop fighting and start being friends.",
+     "after": "the round-faced man in a purple flannel shirt smiles and reaches out a hand to the curly-haired girl in a white corduroy pinafore dress."
+    }
    ]
   },
   "bai746d": {
@@ -2431,11 +2747,11 @@
       "maya_b30"
      ],
      "ref": null,
-     "img": "on the green soccer field, the bearded grandfather in a gray tweed vest sits on the grass bench with a red face while the young woman in a pink denim jumpsuit hands the bearded grandfather in a gray tweed vest a soft toy hammer and the bearded grandfather in a gray tweed vest gently hits a squeaky dog toy.; exactly two people",
-     "before": "the bearded grandfather in a gray tweed vest sighs loudly and rubs a tired forehead.",
+     "img": "on the green soccer field, the young woman in a pink denim jumpsuit hands a soft toy hammer to the bearded grandfather in a gray tweed vest who sits on the grass bench and hits a squeaky toy; exactly two people",
+     "before": "the bearded grandfather in a gray tweed vest sits with a red face holding the toy",
      "voice": "a confident young American woman, lively voice",
      "en": "You need to squeeze that stress out.",
-     "after": "the bearded grandfather in a gray tweed vest smiles as the dog toy squeaks softly."
+     "after": "the bearded grandfather in a gray tweed vest smiles and lowers the hammer"
     },
     {
      "who": [],
@@ -2467,7 +2783,7 @@
     ],
     [
      2,
-     1
+     0
     ],
     [
      2,
@@ -2482,6 +2798,28 @@
     "line 2: 'squeeze that stress out' is not a natural or standard English expression for releasing stress; 'squeeze' is typically used for physical objects, not abstract concepts like stress. A better se",
     "line 3: The sentence 'I run to let off steam now' is grammatically correct but sounds unnatural and overly formal for a 6-year-old child in a casual context. A better sentence is: 'Running helps me le",
     "line 4: The sentence 'This loud music lets off steam' is grammatically correct but semantically awkward because music itself does not 'let off steam'; the *act* of playing the music is what releases t"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "arthur_b30",
+      "maya_b30"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the bearded grandfather in a gray tweed vest sits on the grass bench with a red face while the young woman in a pink denim jumpsuit hands the bearded grandfather in a gray tweed vest a soft toy hammer and the bearded grandfather in a gray tweed vest gently hits a squeaky dog toy.; exactly two people",
+     "before": "the bearded grandfather in a gray tweed vest sighs loudly and rubs a tired forehead.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You need to squeeze that stress out.",
+     "after": "the bearded grandfather in a gray tweed vest smiles as the dog toy squeaks softly."
+    }
    ]
   }
  },

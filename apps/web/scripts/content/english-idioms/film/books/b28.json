@@ -460,11 +460,11 @@
       "arthur_b28"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the strong athletic woman in a turquoise windbreaker and tan shorts holds a large paper sail with the tall bearded grandfather in a white flat tweed cap and blue denim vest inside a cardboard box on a stick, while the strong athletic woman in a turquoise windbreaker and tan shorts blows hard with a bellows until the box tips over.; exactly two people",
-     "before": "the strong athletic woman in a turquoise windbreaker and tan shorts and the tall bearded grandfather in a white flat tweed cap and blue denim vest stand smiling as a gust of air from the bellows hits the paper sail.",
+     "img": "at the bus stop on a sunny street, the strong athletic woman in a turquoise windbreaker and tan shorts blows a bellows to tip the cardboard box with the tall bearded grandfather in a white flat tweed cap and blue denim vest inside; exactly two people",
+     "before": "the strong athletic woman in a turquoise windbreaker and tan shorts prepares the bellows",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "That gust will take the wind out of my sails.",
-     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest wobbles and looks at the fallen box while the strong athletic woman in a turquoise windbreaker and tan shorts laughs."
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest laughs as the box tips"
     },
     {
      "who": [
@@ -518,6 +518,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "dani_b28",
+      "arthur_b28"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the strong athletic woman in a turquoise windbreaker and tan shorts holds a large paper sail with the tall bearded grandfather in a white flat tweed cap and blue denim vest inside a cardboard box on a stick, while the strong athletic woman in a turquoise windbreaker and tan shorts blows hard with a bellows until the box tips over.; exactly two people",
+     "before": "the strong athletic woman in a turquoise windbreaker and tan shorts and the tall bearded grandfather in a white flat tweed cap and blue denim vest stand smiling as a gust of air from the bellows hits the paper sail.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "That gust will take the wind out of my sails.",
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest wobbles and looks at the fallen box while the strong athletic woman in a turquoise windbreaker and tan shorts laughs."
+    }
    ]
   },
   "bai737d": {
@@ -913,20 +935,20 @@
       "arthur_b28"
      ],
      "ref": null,
-     "img": "on the green soccer field, the strong athletic woman in a turquoise windbreaker and tan shorts and the tall bearded grandfather in a white flat tweed cap and blue denim vest watch the tall bearded grandfather in a white flat tweed cap and blue denim vest trip over a soft foam ball and fall onto the grass.; exactly two people",
-     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest runs forward, steps on the foam ball, and tumbles sideways.",
+     "img": "on the green soccer field, the strong athletic woman in a turquoise windbreaker and tan shorts watches the tall bearded grandfather in a white flat tweed cap and blue denim vest sit on the grass after tripping over a soft foam ball; exactly two people",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest steps forward toward the soft foam ball",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "You are fine, I just dislike how you ran.",
-     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest sits up, laughs, and pats the foam ball gently."
+     "after": "the strong athletic woman in a turquoise windbreaker and tan shorts smiles kindly while the tall bearded grandfather in a white flat tweed cap and blue denim vest sits up rubbing knees"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on the green soccer field, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a turquoise windbreaker and tan shorts hugs the tall bearded grandfather in a white flat tweed cap and blue denim vest tightly while the tall bearded grandfather in a white flat tweed cap and blue denim vest holds a red foam block that was thrown.; exactly two people",
-     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest drops the red block and the strong athletic woman in a turquoise windbreaker and tan shorts immediately wraps arms around the tall bearded grandfather in a white flat tweed cap and blue denim vest.",
+     "img": "on the green soccer field, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a turquoise windbreaker and tan shorts hugs the tall bearded grandfather in a white flat tweed cap and blue denim vest on the green soccer field holding a red foam ball; exactly two people",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest sits on grass holding ball",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I love you, but I hate that throw.",
-     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest smiles and pushes the block away with one foot."
+     "after": "the strong athletic woman in a turquoise windbreaker and tan shorts smiles hugging the tall bearded grandfather in a white flat tweed cap and blue denim vest"
     },
     {
      "who": [
@@ -962,6 +984,45 @@
    ],
    "review": [
     "line 2: The explanation 'I just dislike how you ran' does not match the idiom's meaning of separating the person from the action; it sounds like a critique of the running style rather than disapproval"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "dani_b28",
+      "arthur_b28"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the strong athletic woman in a turquoise windbreaker and tan shorts and the tall bearded grandfather in a white flat tweed cap and blue denim vest watch the tall bearded grandfather in a white flat tweed cap and blue denim vest trip over a soft foam ball and fall onto the grass.; exactly two people",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest runs forward, steps on the foam ball, and tumbles sideways.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "You are fine, I just dislike how you ran.",
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest sits up, laughs, and pats the foam ball gently."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a turquoise windbreaker and tan shorts hugs the tall bearded grandfather in a white flat tweed cap and blue denim vest tightly while the tall bearded grandfather in a white flat tweed cap and blue denim vest holds a red foam block that was thrown.; exactly two people",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest drops the red block and the strong athletic woman in a turquoise windbreaker and tan shorts immediately wraps arms around the tall bearded grandfather in a white flat tweed cap and blue denim vest.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I love you, but I hate that throw.",
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest smiles and pushes the block away with one foot."
+    }
    ]
   },
   "bai739a": {
@@ -989,11 +1050,11 @@
       "amara_b28"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the elegant woman in a pink medical tunic and cream blouse hands the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore a single small yellow leaf while the elegant woman in a pink medical tunic and cream blouse holds a whole bouquet of colorful flowers.; exactly two people",
-     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore looks at the single leaf, then at the big bouquet in the elegant woman in a pink medical tunic and cream blouse hands.",
+     "img": "on a quiet city sidewalk, the elegant woman in a pink medical tunic and cream blouse holds a bouquet of colorful flowers and the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore holds a single small yellow leaf on the sidewalk; exactly two people",
+     "before": "the elegant woman in a pink medical tunic and cream blouse stands with flowers, the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore stands with a leaf.",
      "voice": "a calm kind American woman doctor",
      "en": "You are the helper while I lead.",
-     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore smiles and nods while tucking the small leaf into a pocket."
+     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore looks at the leaf while the elegant woman in a pink medical tunic and cream blouse smiles."
     },
     {
      "who": [],
@@ -1061,6 +1122,26 @@
      "voice": "a calm kind American woman doctor",
      "en": "I must play second fiddle here.",
      "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore laughs and spins the accordion while the elegant woman in a pink medical tunic and cream blouse looks at the tiny violin."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "rosie_b28",
+      "amara_b28"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the elegant woman in a pink medical tunic and cream blouse hands the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore a single small yellow leaf while the elegant woman in a pink medical tunic and cream blouse holds a whole bouquet of colorful flowers.; exactly two people",
+     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore looks at the single leaf, then at the big bouquet in the elegant woman in a pink medical tunic and cream blouse hands.",
+     "voice": "a calm kind American woman doctor",
+     "en": "You are the helper while I lead.",
+     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore smiles and nods while tucking the small leaf into a pocket."
     }
    ]
   },
@@ -1233,11 +1314,11 @@
       "grace_b28"
      ],
      "ref": null,
-     "img": "on a sandy beach, the strong athletic woman in a turquoise windbreaker and tan shorts offers a plain cracker to the sturdy policewoman in a coral utility jacket and blue denim cargo pants who is panting from running and then happily bites it.; exactly two people",
-     "before": "the sturdy policewoman in a coral utility jacket and blue denim cargo pants wipes sweat from forehead and stares at the cracker with wide eyes.",
+     "img": "on a sandy beach, the strong athletic woman in a turquoise windbreaker and tan shorts and the sturdy policewoman in a coral utility jacket and blue denim cargo pants share a plain cracker on the sand; exactly two people",
+     "before": "the strong athletic woman in a turquoise windbreaker and tan shorts holds cracker near the sturdy policewoman in a coral utility jacket and blue denim cargo pants",
      "voice": "a firm friendly American policewoman",
      "en": "It tastes great because I am starving.",
-     "after": "the sturdy policewoman in a coral utility jacket and blue denim cargo pants nods and takes another big bite."
+     "after": "the sturdy policewoman in a coral utility jacket and blue denim cargo pants bites cracker happily"
     },
     {
      "who": [],
@@ -1279,6 +1360,28 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dani_b28",
+      "grace_b28"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the strong athletic woman in a turquoise windbreaker and tan shorts offers a plain cracker to the sturdy policewoman in a coral utility jacket and blue denim cargo pants who is panting from running and then happily bites it.; exactly two people",
+     "before": "the sturdy policewoman in a coral utility jacket and blue denim cargo pants wipes sweat from forehead and stares at the cracker with wide eyes.",
+     "voice": "a firm friendly American policewoman",
+     "en": "It tastes great because I am starving.",
+     "after": "the sturdy policewoman in a coral utility jacket and blue denim cargo pants nods and takes another big bite."
+    }
    ]
   },
   "bai740f": {
@@ -1643,11 +1746,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore shares a cookie with the wiry eight-year-old in an orange track jacket and cream shorts, then the wiry eight-year-old in an orange track jacket and cream shorts offers a large juice box to the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore.; exactly two people",
-     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore breaks a cookie in half and gives one piece to the wiry eight-year-old in an orange track jacket and cream shorts.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore and the wiry eight-year-old in an orange track jacket and cream shorts sit on the grass stacking soft blocks together; exactly two people",
+     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore places a block near the wiry eight-year-old in an orange track jacket and cream shorts",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "You did a good turn, I do one.",
-     "after": "the wiry eight-year-old in an orange track jacket and cream shorts takes a sip and the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore laughs while eating the cookie."
+     "after": "the wiry eight-year-old in an orange track jacket and cream shorts smiles and hands a block to the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore"
     },
     {
      "who": [
@@ -1726,6 +1829,25 @@
      "voice": "a firm friendly American policewoman",
      "en": "That was a good turn, here is another.",
      "after": "the sturdy policewoman in a coral utility jacket and blue denim cargo pants smiles warmly and holds the pastry while the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore walks away."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore shares a cookie with the wiry eight-year-old in an orange track jacket and cream shorts, then the wiry eight-year-old in an orange track jacket and cream shorts offers a large juice box to the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore.; exactly two people",
+     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore breaks a cookie in half and gives one piece to the wiry eight-year-old in an orange track jacket and cream shorts.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You did a good turn, I do one.",
+     "after": "the wiry eight-year-old in an orange track jacket and cream shorts takes a sip and the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore laughs while eating the cookie."
     }
    ]
   },
@@ -1742,11 +1864,11 @@
       "alfie_b28"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the wiry eight-year-old in an orange track jacket and cream shorts grips a giant rusty toy screw with both hands while the tiny chubby boy in a purple corduroy jumpsuit with tan stripes watches, and the wiry eight-year-old in an orange track jacket and cream shorts turns the screw hard until the tiny chubby boy in a purple corduroy jumpsuit with tan stripes is squeezed between the screw and a fence post.; exactly two people",
-     "before": "the wiry eight-year-old in an orange track jacket and cream shorts positions the giant screw near the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and prepares to turn it.",
+     "img": "in the sunny backyard, the wiry eight-year-old in an orange track jacket and cream shorts and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes turn a giant rusty toy screw together on the sunny backyard grass; exactly two people",
+     "before": "sunny backyard with simple fence post and toy",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "We need to turn the screw now.",
-     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes smiles and nods as the screw stops turning."
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes smiles as the screw turns"
     },
     {
      "who": [
@@ -1754,11 +1876,11 @@
       "alfie_b28"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the wiry eight-year-old in an orange track jacket and cream shorts gently pushes a balloon toward the tiny chubby boy in a purple corduroy jumpsuit with tan stripes until the balloon touches the tiny chubby boy in a purple corduroy jumpsuit with tan stripes's nose, and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes laughs while the wiry eight-year-old in an orange track jacket and cream shorts shakes head slightly.; exactly two people",
-     "before": "the wiry eight-year-old in an orange track jacket and cream shorts holds the balloon and looks at the tiny chubby boy in a purple corduroy jumpsuit with tan stripes waiting.",
+     "img": "in a small warm bakery, the wiry eight-year-old in an orange track jacket and cream shorts gently squeezes a soft balloon against the tiny chubby boy in a purple corduroy jumpsuit with tan stripes's nose; exactly two people",
+     "before": "the balloon rests loosely between them",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "Just squeeze a little more.",
-     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes giggles and claps hands happily."
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes laughs while the wiry eight-year-old in an orange track jacket and cream shorts shakes head"
     },
     {
      "who": [],
@@ -1802,6 +1924,50 @@
    ],
    "review": [
     "line 3: The idiom 'turn the screw' implies increasing pressure to force an outcome, but the scene shows Tilly physically pushing Alfie to get a cookie, which is a literal physical shove rather than an"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "tilly_b28",
+      "alfie_b28"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the wiry eight-year-old in an orange track jacket and cream shorts grips a giant rusty toy screw with both hands while the tiny chubby boy in a purple corduroy jumpsuit with tan stripes watches, and the wiry eight-year-old in an orange track jacket and cream shorts turns the screw hard until the tiny chubby boy in a purple corduroy jumpsuit with tan stripes is squeezed between the screw and a fence post.; exactly two people",
+     "before": "the wiry eight-year-old in an orange track jacket and cream shorts positions the giant screw near the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and prepares to turn it.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "We need to turn the screw now.",
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes smiles and nods as the screw stops turning."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "tilly_b28",
+      "alfie_b28"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the wiry eight-year-old in an orange track jacket and cream shorts gently pushes a balloon toward the tiny chubby boy in a purple corduroy jumpsuit with tan stripes until the balloon touches the tiny chubby boy in a purple corduroy jumpsuit with tan stripes's nose, and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes laughs while the wiry eight-year-old in an orange track jacket and cream shorts shakes head slightly.; exactly two people",
+     "before": "the wiry eight-year-old in an orange track jacket and cream shorts holds the balloon and looks at the tiny chubby boy in a purple corduroy jumpsuit with tan stripes waiting.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Just squeeze a little more.",
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes giggles and claps hands happily."
+    }
    ]
   },
   "bai740a": {
@@ -1850,11 +2016,11 @@
       "marmalade_b28"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the elegant woman in a pink medical tunic and cream blouse trips over a soft pile of leaves while the plump ginger cat with a sky blue collar hops happily over them, then the elegant woman in a pink medical tunic and cream blouse smiles and sits on a rock.; exactly one person and one cat",
-     "before": "the elegant woman in a pink medical tunic and cream blouse walks with a heavy sigh and steps on a leaf.",
+     "img": "on a trail in the autumn woods, the elegant woman in a pink medical tunic and cream blouse sits on a rock near the plump ginger cat with a sky blue collar beside a pile of autumn leaves; exactly one person and one cat",
+     "before": "the elegant woman in a pink medical tunic and cream blouse looks grumpy after stepping on a leaf",
      "voice": "a calm kind American woman doctor",
      "en": "My morning felt like I got up on the wrong side.",
-     "after": "the plump ginger cat with a sky blue collar brings a pinecone and drops it at the elegant woman in a pink medical tunic and cream blouse's feet."
+     "after": "the plump ginger cat with a sky blue collar nudges the elegant woman in a pink medical tunic and cream blouse while the elegant woman in a pink medical tunic and cream blouse smiles"
     }
    ],
    "heads": [
@@ -1877,6 +2043,29 @@
    ],
    "review": [
     "line 3: The idiom is used in the present tense ('I got up') while the scene describes a current action ('trying to tie a shoe'). For a child describing their current bad mood caused by the morning, th"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "amara_b28",
+      "marmalade_b28"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the elegant woman in a pink medical tunic and cream blouse trips over a soft pile of leaves while the plump ginger cat with a sky blue collar hops happily over them, then the elegant woman in a pink medical tunic and cream blouse smiles and sits on a rock.; exactly one person and one cat",
+     "before": "the elegant woman in a pink medical tunic and cream blouse walks with a heavy sigh and steps on a leaf.",
+     "voice": "a calm kind American woman doctor",
+     "en": "My morning felt like I got up on the wrong side.",
+     "after": "the plump ginger cat with a sky blue collar brings a pinecone and drops it at the elegant woman in a pink medical tunic and cream blouse's feet."
+    }
    ]
   },
   "bai737a": {

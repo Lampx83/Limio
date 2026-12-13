@@ -168,11 +168,11 @@
       "arthur_b20"
      ],
      "ref": null,
-     "img": "on the green soccer field, the tall man in a burgundy corduroy blazer runs in circles around the bearded grandfather in a sky blue flannel shirt at high speed while the bearded grandfather in a sky blue flannel shirt watches with a smile.; exactly two people",
-     "before": "the tall man in a burgundy corduroy blazer starts running and the bearded grandfather in a sky blue flannel shirt claps hands.",
+     "img": "on the green soccer field, the tall man in a burgundy corduroy blazer jumps energetically on the green soccer field with the bearded grandfather in a sky blue flannel shirt smiling nearby; exactly two people",
+     "before": "the tall man in a burgundy corduroy blazer prepares to jump",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "You have so much energy today!",
-     "after": "the tall man in a burgundy corduroy blazer stops running and gives the bearded grandfather in a sky blue flannel shirt a high five."
+     "after": "the bearded grandfather in a sky blue flannel shirt smiles as the tall man in a burgundy corduroy blazer lands"
     },
     {
      "who": [],
@@ -213,6 +213,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "dalton_b20",
+      "arthur_b20"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall man in a burgundy corduroy blazer runs in circles around the bearded grandfather in a sky blue flannel shirt at high speed while the bearded grandfather in a sky blue flannel shirt watches with a smile.; exactly two people",
+     "before": "the tall man in a burgundy corduroy blazer starts running and the bearded grandfather in a sky blue flannel shirt claps hands.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You have so much energy today!",
+     "after": "the tall man in a burgundy corduroy blazer stops running and gives the bearded grandfather in a sky blue flannel shirt a high five."
+    }
    ]
   },
   "bai696c": {
@@ -317,11 +339,11 @@
       "biscuit_b20"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the athletic woman in a yellow windbreaker with blue panels sits on a bench looking at a broken kite in her lap while the scruffy mongrel with a royal blue bandana licks her hand, then the athletic woman in a yellow windbreaker with blue panels nods and starts fixing the string.; exactly one person and one dog",
-     "before": "the athletic woman in a yellow windbreaker with blue panels stares sadly at the kite, the scruffy mongrel with a royal blue bandana rests head on her knee.",
+     "img": "at the town park by the duck pond, the athletic woman in a yellow windbreaker with blue panels sits on a bench with the scruffy mongrel with a royal blue bandana near her as she holds a broken kite string; exactly one person and one dog",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks down at the kite while the scruffy mongrel with a royal blue bandana leans close",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Now I start to deal with this.",
-     "after": "the athletic woman in a yellow windbreaker with blue panels smiles as the scruffy mongrel with a royal blue bandana wags its tail hard."
+     "after": "the athletic woman in a yellow windbreaker with blue panels nods slightly with a calm expression"
     },
     {
      "who": [],
@@ -338,11 +360,11 @@
       "biscuit_b20"
      ],
      "ref": null,
-     "img": "on a sandy beach, the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana watch a small sandcastle collapse, then the athletic woman in a yellow windbreaker with blue panels points to the wet sand and they both start rebuilding it together with big smiles.; exactly one person and one dog",
-     "before": "A wave knocks the castle down, the scruffy mongrel with a royal blue bandana looks confused.",
+     "img": "on a sandy beach, the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana build a sandcastle together on the beach with big smiles; exactly one person and one dog",
+     "before": "the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana watch a collapsed sandcastle",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Let us come to grips with this.",
-     "after": "the scruffy mongrel with a royal blue bandana barks happily as they pat the new sand."
+     "after": "the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana smile while shaping the sand"
     }
    ],
    "heads": [
@@ -362,6 +384,50 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dani_b20",
+      "biscuit_b20"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the athletic woman in a yellow windbreaker with blue panels sits on a bench looking at a broken kite in her lap while the scruffy mongrel with a royal blue bandana licks her hand, then the athletic woman in a yellow windbreaker with blue panels nods and starts fixing the string.; exactly one person and one dog",
+     "before": "the athletic woman in a yellow windbreaker with blue panels stares sadly at the kite, the scruffy mongrel with a royal blue bandana rests head on her knee.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Now I start to deal with this.",
+     "after": "the athletic woman in a yellow windbreaker with blue panels smiles as the scruffy mongrel with a royal blue bandana wags its tail hard."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dani_b20",
+      "biscuit_b20"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana watch a small sandcastle collapse, then the athletic woman in a yellow windbreaker with blue panels points to the wet sand and they both start rebuilding it together with big smiles.; exactly one person and one dog",
+     "before": "A wave knocks the castle down, the scruffy mongrel with a royal blue bandana looks confused.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Let us come to grips with this.",
+     "after": "the scruffy mongrel with a royal blue bandana barks happily as they pat the new sand."
+    }
    ]
   },
   "bai696f": {
@@ -389,20 +455,20 @@
       "pepper_b20"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the tall man in a burgundy corduroy blazer drops a tray of muffins, scatters them, then quickly picks up every single one and hands the best ones to the parrot with an olive blue denim bandana; exactly one person and one parrot",
-     "before": "the tall man in a burgundy corduroy blazer trips and muffins fly everywhere. the parrot with an olive blue denim bandana looks surprised.",
+     "img": "in a small warm bakery, the tall man in a burgundy corduroy blazer hands a clean muffin to the parrot with an olive blue denim bandana after the tray falls; exactly one person and one parrot",
+     "before": "muffins scatter on floor",
      "voice": "a gentle deep-voiced American teacher",
      "en": "You are kind even when you make a mistake.",
-     "after": "the parrot with an olive blue denim bandana takes a muffin and smiles warmly while the tall man in a burgundy corduroy blazer smiles back."
+     "after": "the tall man in a burgundy corduroy blazer smiles at the parrot with an olive blue denim bandana"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the tall man in a burgundy corduroy blazer bumps into a shelf, knocking a jar down, then quickly catches it and smiles at the parrot with an olive blue denim bandana; exactly one person and one parrot",
-     "before": "the tall man in a burgundy corduroy blazer bumps the shelf and the jar tips over. the parrot with an olive blue denim bandana looks startled.",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the tall man in a burgundy corduroy blazer offers a clean muffin to the parrot with an olive blue denim bandana in a warm bakery; exactly one person and one parrot",
+     "before": "the tray falls out of view",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Your heart is always in the right place.",
-     "after": "the tall man in a burgundy corduroy blazer wipes the shelf and the parrot with an olive blue denim bandana claps with a wing."
+     "after": "they smile at each other"
     },
     {
      "who": [
@@ -411,11 +477,11 @@
       "arthur_b20"
      ],
      "ref": null,
-     "img": "in a flower garden, the bearded grandfather in a sky blue flannel shirt accidentally breaks a flower pot while planting, then quickly glues it back together and hands a flower to the tall man in a burgundy corduroy blazer, while the bearded grandfather in a sky blue flannel shirt wears a cap, while the parrot with an olive blue denim bandana stands nearby; exactly two people and one parrot",
-     "before": "the bearded grandfather in a sky blue flannel shirt trips and the pot shatters. the tall man in a burgundy corduroy blazer looks concerned, then the bearded grandfather in a sky blue flannel shirt smiles.",
+     "img": "in a flower garden, the tall man in a burgundy corduroy blazer the parrot with an olive blue denim bandana and the bearded grandfather in a sky blue flannel shirt stand together in a garden showing a mended flower pot; exactly two people and one parrot",
+     "before": "the broken pot lies on the ground",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Your heart is in the right place.",
-     "after": "the tall man in a burgundy corduroy blazer and the bearded grandfather in a sky blue flannel shirt smile together while the parrot with an olive blue denim bandana claps with wings."
+     "after": "the tall man in a burgundy corduroy blazer smiles at the bearded grandfather in a sky blue flannel shirt"
     }
    ],
    "heads": [
@@ -435,6 +501,67 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dalton_b20",
+      "pepper_b20"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tall man in a burgundy corduroy blazer drops a tray of muffins, scatters them, then quickly picks up every single one and hands the best ones to the parrot with an olive blue denim bandana; exactly one person and one parrot",
+     "before": "the tall man in a burgundy corduroy blazer trips and muffins fly everywhere. the parrot with an olive blue denim bandana looks surprised.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You are kind even when you make a mistake.",
+     "after": "the parrot with an olive blue denim bandana takes a muffin and smiles warmly while the tall man in a burgundy corduroy blazer smiles back."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the tall man in a burgundy corduroy blazer bumps into a shelf, knocking a jar down, then quickly catches it and smiles at the parrot with an olive blue denim bandana; exactly one person and one parrot",
+     "before": "the tall man in a burgundy corduroy blazer bumps the shelf and the jar tips over. the parrot with an olive blue denim bandana looks startled.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Your heart is always in the right place.",
+     "after": "the tall man in a burgundy corduroy blazer wipes the shelf and the parrot with an olive blue denim bandana claps with a wing."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dalton_b20",
+      "pepper_b20",
+      "arthur_b20"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the bearded grandfather in a sky blue flannel shirt accidentally breaks a flower pot while planting, then quickly glues it back together and hands a flower to the tall man in a burgundy corduroy blazer, while the bearded grandfather in a sky blue flannel shirt wears a cap, while the parrot with an olive blue denim bandana stands nearby; exactly two people and one parrot",
+     "before": "the bearded grandfather in a sky blue flannel shirt trips and the pot shatters. the tall man in a burgundy corduroy blazer looks concerned, then the bearded grandfather in a sky blue flannel shirt smiles.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Your heart is in the right place.",
+     "after": "the tall man in a burgundy corduroy blazer and the bearded grandfather in a sky blue flannel shirt smile together while the parrot with an olive blue denim bandana claps with wings."
+    }
    ]
   },
   "bai697c": {
@@ -484,11 +611,11 @@
       "amara_b20"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the round grandmother in an orange gingham blouse, the petite woman in a brown tweed blazer, and the elegant woman in a red silk blouse walk along a path covered in leaves, with the round grandmother in an orange gingham blouse pointing ahead toward a bright blue kite flying in the sky.; exactly three people",
-     "before": "the round grandmother in an orange gingham blouse stops walking and points upward while the petite woman in a brown tweed blazer and the elegant woman in a red silk blouse look at the kite.",
+     "img": "on a trail in the autumn woods, the round grandmother in an orange gingham blouse, the petite woman in a brown tweed blazer, and the elegant woman in a red silk blouse stand on the leafy trail, all looking up at a blue kite in the sky; exactly three people",
+     "before": "The three stop walking and turn their heads upward together",
      "voice": "a soft cheerful elderly American woman",
      "en": "We set our sights on the blue kite.",
-     "after": "the elegant woman in a red silk blouse smiles and the round grandmother in an orange gingham blouse starts walking faster with purpose."
+     "after": "the round grandmother in an orange gingham blouse smiles and points while the petite woman in a brown tweed blazer and the elegant woman in a red silk blouse nod in agreement"
     }
    ],
    "heads": [
@@ -511,6 +638,29 @@
    ],
    "review": [
     "line 3: The idiom 'set one's sights on' implies aiming for a goal that requires effort or a journey to reach, not simply placing an object on a shelf. The action described (placing a bird on a shelf) "
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "june_b20",
+      "nina_b20",
+      "amara_b20"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the round grandmother in an orange gingham blouse, the petite woman in a brown tweed blazer, and the elegant woman in a red silk blouse walk along a path covered in leaves, with the round grandmother in an orange gingham blouse pointing ahead toward a bright blue kite flying in the sky.; exactly three people",
+     "before": "the round grandmother in an orange gingham blouse stops walking and points upward while the petite woman in a brown tweed blazer and the elegant woman in a red silk blouse look at the kite.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We set our sights on the blue kite.",
+     "after": "the elegant woman in a red silk blouse smiles and the round grandmother in an orange gingham blouse starts walking faster with purpose."
+    }
    ]
   },
   "bai697d": {
@@ -712,11 +862,11 @@
       "dalton_b20"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the policewoman in a pink utility jacket throws a ball toward a tree but misses; the tall man in a burgundy corduroy blazer catches a soft ball and tosses it gently to the policewoman in a pink utility jacket.; exactly two people",
-     "before": "the policewoman in a pink utility jacket misses the target and looks at the ground.",
+     "img": "on the wooden front porch, the policewoman in a pink utility jacket and the tall man in a burgundy corduroy blazer hold a soft ball on the wooden porch; exactly two people",
+     "before": "the policewoman in a pink utility jacket drops the ball",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Your old way failed; let's change of tack.",
-     "after": "the policewoman in a pink utility jacket catches the new ball and laughs."
+     "after": "the tall man in a burgundy corduroy blazer catches the ball"
     }
    ],
    "heads": [
@@ -740,6 +890,28 @@
    "review": [
     "line 3: The phrase 'take a change of tack' is not the standard idiom; the correct usage is 'make a change of tack' or simply 'change tack'. Better sentence: 'Let's make a change of tack.'",
     "line 4: The phrase 'change of tack' is used incorrectly as a verb phrase without a proper auxiliary or article structure in this context; it should be 'let's change tack' or 'let's make a change of ta"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "grace_b20",
+      "dalton_b20"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the policewoman in a pink utility jacket throws a ball toward a tree but misses; the tall man in a burgundy corduroy blazer catches a soft ball and tosses it gently to the policewoman in a pink utility jacket.; exactly two people",
+     "before": "the policewoman in a pink utility jacket misses the target and looks at the ground.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Your old way failed; let's change of tack.",
+     "after": "the policewoman in a pink utility jacket catches the new ball and laughs."
+    }
    ]
   },
   "bai698a": {
@@ -988,11 +1160,11 @@
       "dalton_b20"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the athletic woman in a yellow windbreaker with blue panels trips on a root and slides on leaves, then stands up and brushes off their knees, while the tall man in a burgundy corduroy blazer stands nearby; exactly two people",
-     "before": "the athletic woman in a yellow windbreaker with blue panels attempts a big jump over a log but loses balance.",
+     "img": "on a trail in the autumn woods, the athletic woman in a yellow windbreaker with blue panels stands with the tall man in a burgundy corduroy blazer on the trail brushing leaves; exactly two people",
+     "before": "sliding down",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Just keep trying until you succeed.",
-     "after": "the athletic woman in a yellow windbreaker with blue panels laughs and offers a hand to the tall man in a burgundy corduroy blazer."
+     "after": "smiling at each other"
     },
     {
      "who": [],
@@ -1036,6 +1208,28 @@
    ],
    "review": [
     "line 1: The idiom 'make a go of it' means to try hard to succeed, but the scene shows a literal, impossible action (stuffing a giant duck in a tiny shoe) which contradicts the idiom's meaning of 'tryi"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dani_b20",
+      "dalton_b20"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the athletic woman in a yellow windbreaker with blue panels trips on a root and slides on leaves, then stands up and brushes off their knees, while the tall man in a burgundy corduroy blazer stands nearby; exactly two people",
+     "before": "the athletic woman in a yellow windbreaker with blue panels attempts a big jump over a log but loses balance.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Just keep trying until you succeed.",
+     "after": "the athletic woman in a yellow windbreaker with blue panels laughs and offers a hand to the tall man in a burgundy corduroy blazer."
+    }
    ]
   },
   "bai699a": {
@@ -1312,20 +1506,20 @@
       "amara_b20"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the round grandmother in an orange gingham blouse drops a string of plastic pearls, scrambles to pick them up, then smiles and keeps walking, while the elegant woman in a red silk blouse stands nearby; exactly two people",
-     "before": "the round grandmother in an orange gingham blouse trips over the pearls and drops to knees.",
+     "img": "in the sunny backyard, the round grandmother in an orange gingham blouse holds the pearl string with head up and the elegant woman in a red silk blouse smiles nearby; exactly two people",
+     "before": "pearls drop on grass",
      "voice": "a soft cheerful elderly American woman",
      "en": "Just keep your head up.",
-     "after": "the elegant woman in a red silk blouse nods while picking up a loose pearl."
+     "after": "the elegant woman in a red silk blouse nods in approval"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the round grandmother in an orange gingham blouse tries to carry a stack of heavy books that slide off, then stands tall and smiles while the elegant woman in a red silk blouse watches helpfully.; exactly two people",
-     "before": "the round grandmother in an orange gingham blouse looks at the fallen books with a sad face.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the round grandmother in an orange gingham blouse and the elegant woman in a red silk blouse stand tall in the sunny backyard with a stack of heavy books held safely between them; exactly two people",
+     "before": "books slide off",
      "voice": "a calm kind American woman doctor",
      "en": "Just hold your head high.",
-     "after": "the round grandmother in an orange gingham blouse bends down to pick up the books with a smile."
+     "after": "the elegant woman in a red silk blouse smiles approvingly"
     },
     {
      "who": [
@@ -1333,11 +1527,11 @@
       "amara_b20"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the round grandmother in an orange gingham blouse accidentally knocks over a tray of cupcakes, then stands tall while the elegant woman in a red silk blouse helps clean the floor.; exactly two people",
-     "before": "the round grandmother in an orange gingham blouse turns pale and cowers behind a counter.",
+     "img": "in a small warm bakery, the round grandmother in an orange gingham blouse stands tall with the elegant woman in a red silk blouse holding a soft sponge near the fallen cupcakes; exactly two people",
+     "before": "the round grandmother in an orange gingham blouse looks at the spilled treats",
      "voice": "a soft cheerful elderly American woman",
      "en": "I will hold my head high.",
-     "after": "the elegant woman in a red silk blouse hands the round grandmother in an orange gingham blouse a clean napkin and smiles."
+     "after": "the elegant woman in a red silk blouse smiles while the round grandmother in an orange gingham blouse lifts her chin"
     }
    ],
    "heads": [
@@ -1357,6 +1551,65 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "june_b20",
+      "amara_b20"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the round grandmother in an orange gingham blouse drops a string of plastic pearls, scrambles to pick them up, then smiles and keeps walking, while the elegant woman in a red silk blouse stands nearby; exactly two people",
+     "before": "the round grandmother in an orange gingham blouse trips over the pearls and drops to knees.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Just keep your head up.",
+     "after": "the elegant woman in a red silk blouse nods while picking up a loose pearl."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the round grandmother in an orange gingham blouse tries to carry a stack of heavy books that slide off, then stands tall and smiles while the elegant woman in a red silk blouse watches helpfully.; exactly two people",
+     "before": "the round grandmother in an orange gingham blouse looks at the fallen books with a sad face.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Just hold your head high.",
+     "after": "the round grandmother in an orange gingham blouse bends down to pick up the books with a smile."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "june_b20",
+      "amara_b20"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the round grandmother in an orange gingham blouse accidentally knocks over a tray of cupcakes, then stands tall while the elegant woman in a red silk blouse helps clean the floor.; exactly two people",
+     "before": "the round grandmother in an orange gingham blouse turns pale and cowers behind a counter.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I will hold my head high.",
+     "after": "the elegant woman in a red silk blouse hands the round grandmother in an orange gingham blouse a clean napkin and smiles."
+    }
    ]
   },
   "bai700a": {
@@ -1656,11 +1909,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the parrot with an olive blue denim bandana drops a fluffy cupcake and the tiny boy in a green hooded sweatshirt with khaki shorts ignores the mess while the parrot with an olive blue denim bandana looks upset.; exactly one person and one parrot",
-     "before": "the parrot with an olive blue denim bandana drops the cupcake and looks at the tiny boy in a green hooded sweatshirt with khaki shorts for help. the tiny boy in a green hooded sweatshirt with khaki shorts keeps eating its own snack.",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the tiny boy in a green hooded sweatshirt with khaki shorts drops a cookie and the parrot with an olive blue denim bandana walks away without picking it up; exactly one person and one parrot",
+     "before": "cookie falls to floor",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "That mean bird has a heart of stone.",
-     "after": "the parrot with an olive blue denim bandana huffs and turns its head to the wall."
+     "after": "the tiny boy in a green hooded sweatshirt with khaki shorts looks sad while the parrot with an olive blue denim bandana is gone"
     },
     {
      "who": [
@@ -1695,6 +1948,25 @@
    ],
    "review": [
     "line 3: The idiom is used to describe a 'mean bird', but the scene shows {B} (Pepper) dropping a cupcake and {A} (Alfie) ignoring the mess. The idiom should describe the person who is unkind (the one "
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the parrot with an olive blue denim bandana drops a fluffy cupcake and the tiny boy in a green hooded sweatshirt with khaki shorts ignores the mess while the parrot with an olive blue denim bandana looks upset.; exactly one person and one parrot",
+     "before": "the parrot with an olive blue denim bandana drops the cupcake and looks at the tiny boy in a green hooded sweatshirt with khaki shorts for help. the tiny boy in a green hooded sweatshirt with khaki shorts keeps eating its own snack.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "That mean bird has a heart of stone.",
+     "after": "the parrot with an olive blue denim bandana huffs and turns its head to the wall."
+    }
    ]
   },
   "bai697a": {

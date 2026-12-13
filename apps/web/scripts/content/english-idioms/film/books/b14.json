@@ -690,11 +690,11 @@
       "biscuit_b14"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, The woman in a coral trench coat stands on a giant white cloud while The dog wearing a burgundy bandana chases a floating white cloud toy that looks like a storm cloud, then The dog wearing a burgundy bandana pops it with a soft squeak, making The woman in a coral trench coat step down onto real grass.; exactly one person and one dog",
-     "before": "The woman in a coral trench coat looks worriedly at a small dark storm cloud hovering over The dog wearing a burgundy bandana. The dog wearing a burgundy bandana jumps up to bite the cloud toy.",
+     "img": "at the bus stop on a sunny street, The woman in a coral trench coat stands on a giant white cloud with The dog wearing a burgundy bandana popping a matching cloud toy nearby; exactly one person and one dog",
+     "before": "The woman in a coral trench coat stands on a giant white cloud with The dog wearing a burgundy bandana popping a matching cloud toy nearby",
      "voice": "a calm authoritative older American woman",
      "en": "We are finally in the clear.",
-     "after": "The dog wearing a burgundy bandana wags tail happily while The woman in a coral trench coat pats the ground."
+     "after": "The woman in a coral trench coat steps down onto real grass after The dog wearing a burgundy bandana pops the toy"
     },
     {
      "who": [
@@ -702,11 +702,11 @@
       "biscuit_b14"
      ],
      "ref": null,
-     "img": "at the playground, The woman in a coral trench coat and The dog wearing a burgundy bandana sit on a swing set; The dog wearing a burgundy bandana is tangled in a colorful ribbon that looks like a scary snake, then The woman in a coral trench coat gently untangles the ribbon so The dog wearing a burgundy bandana can run free.; exactly one person and one dog",
-     "before": "The dog wearing a burgundy bandana gets stuck in a loop of ribbon and looks scared. The woman in a coral trench coat pulls the ribbon loose carefully.",
+     "img": "at the playground, The woman in a coral trench coat untangles the colorful ribbon from The dog wearing a burgundy bandana on the swing; exactly one person and one dog",
+     "before": "The woman in a coral trench coat holds the ribbon and The dog wearing a burgundy bandana sits still",
      "voice": "a calm authoritative older American woman",
      "en": "Now we are safe and free from worry.",
-     "after": "The dog wearing a burgundy bandana shakes off the ribbon and runs in a circle."
+     "after": "The woman in a coral trench coat and The dog wearing a burgundy bandana smile with relief"
     },
     {
      "who": [],
@@ -723,11 +723,11 @@
       "biscuit_b14"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, The woman in a coral trench coat and The dog wearing a burgundy bandana walk past a tall tower of canned soup that is wobbling; The dog wearing a burgundy bandana barks softly to warn The woman in a coral trench coat, who quickly moves the tower to a safe shelf before it falls.; exactly one person and one dog",
-     "before": "The can tower leans dangerously. The dog wearing a burgundy bandana jumps back and barks. The woman in a coral trench coat pushes the cans to a lower shelf.",
+     "img": "in a bright grocery store aisle, The woman in a coral trench coat in a coral trench coat and The dog wearing a burgundy bandana the animal wearing a burgundy bandana stand together beside a stable stack of canned soup; exactly one person and one dog",
+     "before": "The stack of soup sits quietly next to them.",
      "voice": "a calm authoritative older American woman",
      "en": "We are in the clear.",
-     "after": "The dog wearing a burgundy bandana sits calmly next to The woman in a coral trench coat as they walk away."
+     "after": "The woman in a coral trench coat smiles and The dog wearing a burgundy bandana wags its tail."
     }
    ],
    "heads": [
@@ -747,6 +747,73 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "harper_b14",
+      "biscuit_b14"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The woman in a coral trench coat stands on a giant white cloud while The dog wearing a burgundy bandana chases a floating white cloud toy that looks like a storm cloud, then The dog wearing a burgundy bandana pops it with a soft squeak, making The woman in a coral trench coat step down onto real grass.; exactly one person and one dog",
+     "before": "The woman in a coral trench coat looks worriedly at a small dark storm cloud hovering over The dog wearing a burgundy bandana. The dog wearing a burgundy bandana jumps up to bite the cloud toy.",
+     "voice": "a calm authoritative older American woman",
+     "en": "We are finally in the clear.",
+     "after": "The dog wearing a burgundy bandana wags tail happily while The woman in a coral trench coat pats the ground."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "harper_b14",
+      "biscuit_b14"
+     ],
+     "ref": null,
+     "img": "at the playground, The woman in a coral trench coat and The dog wearing a burgundy bandana sit on a swing set; The dog wearing a burgundy bandana is tangled in a colorful ribbon that looks like a scary snake, then The woman in a coral trench coat gently untangles the ribbon so The dog wearing a burgundy bandana can run free.; exactly one person and one dog",
+     "before": "The dog wearing a burgundy bandana gets stuck in a loop of ribbon and looks scared. The woman in a coral trench coat pulls the ribbon loose carefully.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Now we are safe and free from worry.",
+     "after": "The dog wearing a burgundy bandana shakes off the ribbon and runs in a circle."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "harper_b14",
+      "biscuit_b14"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, The woman in a coral trench coat and The dog wearing a burgundy bandana walk past a tall tower of canned soup that is wobbling; The dog wearing a burgundy bandana barks softly to warn The woman in a coral trench coat, who quickly moves the tower to a safe shelf before it falls.; exactly one person and one dog",
+     "before": "The can tower leans dangerously. The dog wearing a burgundy bandana jumps back and barks. The woman in a coral trench coat pushes the cans to a lower shelf.",
+     "voice": "a calm authoritative older American woman",
+     "en": "We are in the clear.",
+     "after": "The dog wearing a burgundy bandana sits calmly next to The woman in a coral trench coat as they walk away."
+    }
    ]
   },
   "bai667e": {
@@ -868,11 +935,11 @@
       "dalton_b14"
      ],
      "ref": null,
-     "img": "on the green soccer field, The man in a brown leather jacket stands on the center line while The soft-shouldered man in a royal blue cardigan holds a whistle and points at The man in a brown leather jacket.; exactly two people",
-     "before": "The soft-shouldered man in a royal blue cardigan blows the whistle and points at The man in a brown leather jacket.",
+     "img": "on the green soccer field, The soft-shouldered man in a royal blue cardigan holds a whistle near The man in a brown leather jacket on the green soccer field; exactly two people",
+     "before": "The soft-shouldered man in a royal blue cardigan points at The man in a brown leather jacket",
      "voice": "a gentle deep-voiced American teacher",
      "en": "You are in the hot seat now.",
-     "after": "The man in a brown leather jacket smiles and kicks a soft ball gently."
+     "after": "The man in a brown leather jacket looks worried"
     }
    ],
    "heads": [
@@ -892,6 +959,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "pike_b14",
+      "dalton_b14"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, The man in a brown leather jacket stands on the center line while The soft-shouldered man in a royal blue cardigan holds a whistle and points at The man in a brown leather jacket.; exactly two people",
+     "before": "The soft-shouldered man in a royal blue cardigan blows the whistle and points at The man in a brown leather jacket.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You are in the hot seat now.",
+     "after": "The man in a brown leather jacket smiles and kicks a soft ball gently."
+    }
    ]
   },
   "bai668a": {
@@ -1014,11 +1103,11 @@
       "oscar_b14"
      ],
      "ref": null,
-     "img": "in the cozy public library, The short boy in turquoise swim trunks looks at a book then puts it back on the shelf while The grandfather in a purple tweed vest and The woman in a coral trench coat watch from a bench.; exactly three people",
-     "before": "The short boy in turquoise swim trunks looks at the book cover then looks at The grandfather in a purple tweed vest and The woman in a coral trench coat.",
+     "img": "in the cozy public library, The grandfather in a purple tweed vest, The woman in a coral trench coat, and The short boy in turquoise swim trunks hold books together; exactly three people",
+     "before": "The short boy in turquoise swim trunks picks up book",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I will tighten my belt to save money.",
-     "after": "The grandfather in a purple tweed vest and The woman in a coral trench coat give a thumbs up."
+     "after": "The grandfather in a purple tweed vest and The woman in a coral trench coat smile"
     }
    ],
    "heads": [
@@ -1038,6 +1127,29 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "arthur_b14",
+      "harper_b14",
+      "oscar_b14"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, The short boy in turquoise swim trunks looks at a book then puts it back on the shelf while The grandfather in a purple tweed vest and The woman in a coral trench coat watch from a bench.; exactly three people",
+     "before": "The short boy in turquoise swim trunks looks at the book cover then looks at The grandfather in a purple tweed vest and The woman in a coral trench coat.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I will tighten my belt to save money.",
+     "after": "The grandfather in a purple tweed vest and The woman in a coral trench coat give a thumbs up."
+    }
    ]
   },
   "bai668c": {
@@ -1128,11 +1240,11 @@
       "pepper_b14"
      ],
      "ref": null,
-     "img": "in a flower garden, The athletic woman in a mustard windbreaker mimics shopping while The parrot wearing an orange bandana parrot holds a tiny bag, and The athletic woman in a mustard windbreaker dramatically lies down on soft petals as if collapsed from the weight.; exactly one person and one parrot",
-     "before": "The athletic woman in a mustard windbreaker counts imaginary bags while The parrot wearing an orange bandana watches with a tilted head.",
+     "img": "in a flower garden, The athletic woman in a mustard windbreaker lies on soft petals holding a tiny bag with The parrot wearing an orange bandana nearby; exactly one person and one parrot",
+     "before": "The athletic woman in a mustard windbreaker stands holding the bag while The parrot wearing an orange bandana looks on",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I will shop till you drop.",
-     "after": "The athletic woman in a mustard windbreaker wiggles fingers on the grass while The parrot wearing an orange bandana drops a tiny flower on her nose."
+     "after": "The athletic woman in a mustard windbreaker smiles from the petals as The parrot wearing an orange bandana tilts its head"
     },
     {
      "who": [
@@ -1140,11 +1252,11 @@
       "pepper_b14"
      ],
      "ref": null,
-     "img": "in the sunny backyard, The athletic woman in a mustard windbreaker and The parrot wearing an orange bandana carry many small shopping bags; The athletic woman in a mustard windbreaker puts them down, wipes a brow, and looks tired but happy while The parrot wearing an orange bandana pecks at a loose string.; exactly one person and one parrot",
-     "before": "The athletic woman in a mustard windbreaker and The parrot wearing an orange bandana walk in a circle carrying bags before stopping to rest.",
+     "img": "in the sunny backyard, The athletic woman in a mustard windbreaker and The parrot wearing an orange bandana sit on the sunny grass with shopping bags near them; exactly one person and one parrot",
+     "before": "The athletic woman in a mustard windbreaker stands holding bags then sits down",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I walked around so long I am tired.",
-     "after": "The athletic woman in a mustard windbreaker smiles and pats The parrot wearing an orange bandana, who flies down to help with a bag."
+     "after": "The athletic woman in a mustard windbreaker wipes brow while The parrot wearing an orange bandana pecks a bag string"
     },
     {
      "who": [],
@@ -1189,6 +1301,49 @@
    ],
    "review": [
     "line 1: The idiom is 'shop till you drop', but the character says 'shop till you drop' while addressing the parrot. The idiom means the shopper collapses from exhaustion, not that the listener drops. "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "dani_b14",
+      "pepper_b14"
+     ],
+     "ref": null,
+     "img": "in a flower garden, The athletic woman in a mustard windbreaker mimics shopping while The parrot wearing an orange bandana parrot holds a tiny bag, and The athletic woman in a mustard windbreaker dramatically lies down on soft petals as if collapsed from the weight.; exactly one person and one parrot",
+     "before": "The athletic woman in a mustard windbreaker counts imaginary bags while The parrot wearing an orange bandana watches with a tilted head.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I will shop till you drop.",
+     "after": "The athletic woman in a mustard windbreaker wiggles fingers on the grass while The parrot wearing an orange bandana drops a tiny flower on her nose."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "dani_b14",
+      "pepper_b14"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The athletic woman in a mustard windbreaker and The parrot wearing an orange bandana carry many small shopping bags; The athletic woman in a mustard windbreaker puts them down, wipes a brow, and looks tired but happy while The parrot wearing an orange bandana pecks at a loose string.; exactly one person and one parrot",
+     "before": "The athletic woman in a mustard windbreaker and The parrot wearing an orange bandana walk in a circle carrying bags before stopping to rest.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I walked around so long I am tired.",
+     "after": "The athletic woman in a mustard windbreaker smiles and pats The parrot wearing an orange bandana, who flies down to help with a bag."
+    }
    ]
   },
   "bai668e": {
@@ -1279,11 +1434,11 @@
       "june_b14"
      ],
      "ref": null,
-     "img": "at the playground, The soft-shouldered man in a royal blue cardigan stands under a sprinkler while holding a full piggy bank; water shoots through the hole and washes coins away as The soft-shouldered man in a royal blue cardigan tries to catch them with a tiny cup, while The grandmother in a lavender cardigan stands nearby; exactly two people",
-     "before": "The sprinkler turns on and sprays coins out of the bank onto the grass.",
+     "img": "at the playground, The soft-shouldered man in a royal blue cardigan in a royal blue cardigan holds a piggy bank under a sprinkler as water washes coins away and The grandmother in a lavender cardigan in a lavender cardigan watches nearby; exactly two people",
+     "before": "water sprays through the piggy bank hole",
      "voice": "a gentle deep-voiced American teacher",
      "en": "You really spend money like water.",
-     "after": "The soft-shouldered man in a royal blue cardigan shrugs and watches the coins float away while The grandmother in a lavender cardigan laughs."
+     "after": "The soft-shouldered man in a royal blue cardigan tries to catch coins with a tiny cup"
     },
     {
      "who": [
@@ -1341,6 +1496,28 @@
    "review": [
     "line 3: The idiom 'spend money like water' refers to the act of spending, but the sentence 'Don't spend money like water on toys' is an imperative command that is grammatically correct but slightly un",
     "line 4: The scene shows Dalton leaving money behind while chasing a bus, which implies he forgot it or left it, not that he spent it wastefully. The idiom requires the money to be gone due to spending"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "dalton_b14",
+      "june_b14"
+     ],
+     "ref": null,
+     "img": "at the playground, The soft-shouldered man in a royal blue cardigan stands under a sprinkler while holding a full piggy bank; water shoots through the hole and washes coins away as The soft-shouldered man in a royal blue cardigan tries to catch them with a tiny cup, while The grandmother in a lavender cardigan stands nearby; exactly two people",
+     "before": "The sprinkler turns on and sprays coins out of the bank onto the grass.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You really spend money like water.",
+     "after": "The soft-shouldered man in a royal blue cardigan shrugs and watches the coins float away while The grandmother in a lavender cardigan laughs."
+    }
    ]
   },
   "bai669a": {
@@ -1455,11 +1632,11 @@
       "pepper_b14"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, The man in a brown leather jacket stands on a stool while The parrot wearing an orange bandana pushes a giant cardboard cutout of a house that tips over and crushes The man in a brown leather jacket in a pile of soft foam blocks.; exactly one person and one parrot",
-     "before": "The man in a brown leather jacket points to the cardboard house while The parrot wearing an orange bandana balances a ball on its beak.",
+     "img": "in a bicycle repair shop, The man in a brown leather jacket in a brown leather jacket and The parrot wearing an orange bandana with an orange bandana hold a giant cardboard house cutout that tips over onto soft foam blocks; exactly one person and one parrot",
+     "before": "The man in a brown leather jacket stands on a stool holding the house while The parrot wearing an orange bandana pushes it",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I will bring down the house!",
-     "after": "The man in a brown leather jacket pops up from the foam blocks laughing while The parrot wearing an orange bandana flips upside down."
+     "after": "the house lands on foam blocks and The man in a brown leather jacket smiles at The parrot wearing an orange bandana"
     },
     {
      "who": [
@@ -1512,6 +1689,28 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "pike_b14",
+      "pepper_b14"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, The man in a brown leather jacket stands on a stool while The parrot wearing an orange bandana pushes a giant cardboard cutout of a house that tips over and crushes The man in a brown leather jacket in a pile of soft foam blocks.; exactly one person and one parrot",
+     "before": "The man in a brown leather jacket points to the cardboard house while The parrot wearing an orange bandana balances a ball on its beak.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I will bring down the house!",
+     "after": "The man in a brown leather jacket pops up from the foam blocks laughing while The parrot wearing an orange bandana flips upside down."
+    }
    ]
   },
   "bai669d": {
@@ -2065,20 +2264,20 @@
       "pepper_b14"
      ],
      "ref": null,
-     "img": "in the school gym, The little girl in a green corduroy pinafore dress waits calmly while The parrot wearing an orange bandana repeatedly tries to fly across the gym but keeps falling onto soft mats, and The little girl in a green corduroy pinafore dress watches with a gentle smile.; exactly one person and one parrot",
-     "before": "The parrot wearing an orange bandana attempts to fly again and lands softly on a mat, while The little girl in a green corduroy pinafore dress watches without laughing.",
+     "img": "in the school gym, The little girl in a green corduroy pinafore dress sits on the gym floor watching The parrot wearing an orange bandana hop toward a soft mat; exactly one person and one parrot",
+     "before": "parrot lands softly",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Waiting kindly is a good quality.",
-     "after": "The parrot wearing an orange bandana looks up at The little girl in a green corduroy pinafore dress and flaps its wings happily."
+     "after": "The little girl in a green corduroy pinafore dress smiles gently"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: The little girl in a green corduroy pinafore dress stands still beside The parrot wearing an orange bandana as The parrot wearing an orange bandana slowly pecks at a shiny ball on the floor, and The little girl in a green corduroy pinafore dress helps The parrot wearing an orange bandana reach it without rushing.; exactly one person and one parrot",
-     "before": "The parrot wearing an orange bandana taps the ball gently and looks at The little girl in a green corduroy pinafore dress, who waits for the perfect moment to help.",
+     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: The little girl in a green corduroy pinafore dress sits on the gym floor watching The parrot wearing an orange bandana hop toward a shiny ball; exactly one person and one parrot",
+     "before": "The parrot wearing an orange bandana hops slowly toward the shiny ball",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Patience is a virtue, so we wait.",
-     "after": "The parrot wearing an orange bandana gently pushes the ball with its beak and looks proud."
+     "after": "The little girl in a green corduroy pinafore dress smiles as The parrot wearing an orange bandana reaches the shiny ball"
     },
     {
      "who": [
@@ -2086,11 +2285,11 @@
       "pepper_b14"
      ],
      "ref": null,
-     "img": "on the wooden front porch, The little girl in a green corduroy pinafore dress sits on a swing while The parrot wearing an orange bandana tries to build a tower of acorns, and The little girl in a green corduroy pinafore dress helps The parrot wearing an orange bandana place the last acorn very slowly.; exactly one person and one parrot",
-     "before": "The parrot wearing an orange bandana drops an acorn and looks sad, while The little girl in a green corduroy pinafore dress waits for The parrot wearing an orange bandana to try again.",
+     "img": "on the wooden front porch, The little girl in a green corduroy pinafore dress and The parrot wearing an orange bandana place one acorn on a small tower together slowly on the porch floor; exactly one person and one parrot",
+     "before": "The parrot wearing an orange bandana balances a single acorn while The little girl in a green corduroy pinafore dress watches closely.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Patience is a virtue, so we wait slowly.",
-     "after": "The parrot wearing an orange bandana smiles and clacks its beak happily at the finished tower."
+     "after": "The little girl in a green corduroy pinafore dress smiles gently as The parrot wearing an orange bandana steadies the final acorn."
     }
    ],
    "heads": [
@@ -2114,6 +2313,67 @@
    "review": [
     "line 3: The scene shows Rosie actively helping Pepper reach the ball, which contradicts the idiom's meaning of waiting calmly without interference. The sentence 'so we wait' implies inaction, but the ",
     "line 4: The phrase 'wait slowly' is not a natural English expression; one waits patiently or waits for a long time, but 'slowly' modifies the act of waiting in a way that sounds awkward and unnatural "
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "rosie_b14",
+      "pepper_b14"
+     ],
+     "ref": null,
+     "img": "in the school gym, The little girl in a green corduroy pinafore dress waits calmly while The parrot wearing an orange bandana repeatedly tries to fly across the gym but keeps falling onto soft mats, and The little girl in a green corduroy pinafore dress watches with a gentle smile.; exactly one person and one parrot",
+     "before": "The parrot wearing an orange bandana attempts to fly again and lands softly on a mat, while The little girl in a green corduroy pinafore dress watches without laughing.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Waiting kindly is a good quality.",
+     "after": "The parrot wearing an orange bandana looks up at The little girl in a green corduroy pinafore dress and flaps its wings happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: The little girl in a green corduroy pinafore dress stands still beside The parrot wearing an orange bandana as The parrot wearing an orange bandana slowly pecks at a shiny ball on the floor, and The little girl in a green corduroy pinafore dress helps The parrot wearing an orange bandana reach it without rushing.; exactly one person and one parrot",
+     "before": "The parrot wearing an orange bandana taps the ball gently and looks at The little girl in a green corduroy pinafore dress, who waits for the perfect moment to help.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Patience is a virtue, so we wait.",
+     "after": "The parrot wearing an orange bandana gently pushes the ball with its beak and looks proud."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "rosie_b14",
+      "pepper_b14"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, The little girl in a green corduroy pinafore dress sits on a swing while The parrot wearing an orange bandana tries to build a tower of acorns, and The little girl in a green corduroy pinafore dress helps The parrot wearing an orange bandana place the last acorn very slowly.; exactly one person and one parrot",
+     "before": "The parrot wearing an orange bandana drops an acorn and looks sad, while The little girl in a green corduroy pinafore dress waits for The parrot wearing an orange bandana to try again.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Patience is a virtue, so we wait slowly.",
+     "after": "The parrot wearing an orange bandana smiles and clacks its beak happily at the finished tower."
+    }
    ]
   },
   "bai667a": {

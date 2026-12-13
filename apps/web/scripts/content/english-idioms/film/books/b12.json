@@ -92,20 +92,20 @@
       "marmalade_b12"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the round grandmother in a pink knitted vest and the plump tabby cat wearing a green bandana walk side by side on a path while the plump tabby cat wearing a green bandana drags a large empty wagon that has no animal attached to it.; exactly one person and one cat",
-     "before": "the round grandmother in a pink knitted vest looks back and points at the empty wagon dragging behind them.",
+     "img": "on a trail in the autumn woods, the round grandmother in a pink knitted vest points to the wagon the plump tabby cat wearing a green bandana drags on the path; exactly one person and one cat",
+     "before": "the plump tabby cat wearing a green bandana pulls the wagon slowly as the round grandmother in a pink knitted vest watches",
      "voice": "a soft cheerful elderly American woman",
      "en": "That wagon is just extra and not needed.",
-     "after": "the round grandmother in a pink knitted vest taps the wagon gently and it rolls along easily."
+     "after": "the round grandmother in a pink knitted vest shakes her head at the wagon"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the round grandmother in a pink knitted vest and the plump tabby cat wearing a green bandana stand looking at a pile of five mismatched hats while the plump tabby cat wearing a green bandana holds a single hat that does not match the group.; exactly one person and one cat",
-     "before": "the plump tabby cat wearing a green bandana tries to stack the loose hat on top of the pile but it keeps falling off.",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the round grandmother in a pink knitted vest points at a single red hat in the plump tabby cat wearing a green bandana's paws beside a stack of four other hats on the trail; exactly one person and one cat",
+     "before": "the plump tabby cat wearing a green bandana holds the lone hat up",
      "voice": "a soft cheerful elderly American woman",
      "en": "That extra hat is just a fifth wheel.",
-     "after": "the plump tabby cat wearing a green bandana puts the hat back in the pile where it fits perfectly."
+     "after": "the round grandmother in a pink knitted vest shakes her head"
     },
     {
      "who": [
@@ -141,6 +141,45 @@
    ],
    "review": [
     "line 3: The idiom 'fifth wheel' refers to a person, not an object. Using it for a hat is a misuse of the idiom's meaning. Better sentence: 'That extra hat is just a fifth wheel' -> 'That extra hat is "
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "june_b12",
+      "marmalade_b12"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the round grandmother in a pink knitted vest and the plump tabby cat wearing a green bandana walk side by side on a path while the plump tabby cat wearing a green bandana drags a large empty wagon that has no animal attached to it.; exactly one person and one cat",
+     "before": "the round grandmother in a pink knitted vest looks back and points at the empty wagon dragging behind them.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "That wagon is just extra and not needed.",
+     "after": "the round grandmother in a pink knitted vest taps the wagon gently and it rolls along easily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the round grandmother in a pink knitted vest and the plump tabby cat wearing a green bandana stand looking at a pile of five mismatched hats while the plump tabby cat wearing a green bandana holds a single hat that does not match the group.; exactly one person and one cat",
+     "before": "the plump tabby cat wearing a green bandana tries to stack the loose hat on top of the pile but it keeps falling off.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "That extra hat is just a fifth wheel.",
+     "after": "the plump tabby cat wearing a green bandana puts the hat back in the pile where it fits perfectly."
+    }
    ]
   },
   "bai656b": {
@@ -168,11 +207,11 @@
       "nina_b12"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the slim girl with braids in a lavender oversized cardigan watches the petite woman with a bun in a turquoise tunic fix a bike with the same tools the petite woman with a bun in a turquoise tunic uses.; exactly two people",
-     "before": "the slim girl with braids in a lavender oversized cardigan watches the petite woman with a bun in a turquoise tunic tighten a bolt on the bike.",
+     "img": "in a bicycle repair shop, the slim girl with braids in a lavender oversized cardigan watches the petite woman with a bun in a turquoise tunic fix a toy bike with a soft hammer; exactly two people",
+     "before": "the slim girl with braids in a lavender oversized cardigan smiles while the petite woman with a bun in a turquoise tunic gently taps the toy bike",
      "voice": "a careful slightly anxious American woman",
      "en": "You do exactly what I do.",
-     "after": "the slim girl with braids in a lavender oversized cardigan picks up a wrench and smiles."
+     "after": "the slim girl with braids in a lavender oversized cardigan nods and copies the petite woman with a bun in a turquoise tunic's tapping motion"
     },
     {
      "who": [],
@@ -213,6 +252,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ivy_b12",
+      "nina_b12"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the slim girl with braids in a lavender oversized cardigan watches the petite woman with a bun in a turquoise tunic fix a bike with the same tools the petite woman with a bun in a turquoise tunic uses.; exactly two people",
+     "before": "the slim girl with braids in a lavender oversized cardigan watches the petite woman with a bun in a turquoise tunic tighten a bolt on the bike.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You do exactly what I do.",
+     "after": "the slim girl with braids in a lavender oversized cardigan picks up a wrench and smiles."
+    }
    ]
   },
   "bai656c": {
@@ -473,11 +534,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the slim girl with braids in a lavender oversized cardigan watches the short sturdy boy in a navy zip-up hoodie organize the nearby table while the short sturdy boy in a navy zip-up hoodie wears a librarian badge.; exactly two people",
-     "before": "the slim girl with braids in a lavender oversized cardigan tries to help but the short sturdy boy in a navy zip-up hoodie gently stops the hand.",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the slim girl with braids in a lavender oversized cardigan takes a back seat beside the short sturdy boy in a navy zip-up hoodie who organizes books on the table; exactly two people",
+     "before": "the slim girl with braids in a lavender oversized cardigan watches the short sturdy boy in a navy zip-up hoodie place a book",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "Let me take a back seat today.",
-     "after": "the slim girl with braids in a lavender oversized cardigan smiles and nods from the floor."
+     "after": "the short sturdy boy in a navy zip-up hoodie smiles at the slim girl with braids in a lavender oversized cardigan"
     },
     {
      "who": [
@@ -553,6 +614,23 @@
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Maybe you should take a back seat.",
      "after": "the short sturdy boy in a navy zip-up hoodie slides down the stairs laughing."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the slim girl with braids in a lavender oversized cardigan watches the short sturdy boy in a navy zip-up hoodie organize the nearby table while the short sturdy boy in a navy zip-up hoodie wears a librarian badge.; exactly two people",
+     "before": "the slim girl with braids in a lavender oversized cardigan tries to help but the short sturdy boy in a navy zip-up hoodie gently stops the hand.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let me take a back seat today.",
+     "after": "the slim girl with braids in a lavender oversized cardigan smiles and nods from the floor."
     }
    ]
   },
@@ -1541,20 +1619,20 @@
       "rosie_b12"
      ],
      "ref": null,
-     "img": "in a bright modern dining room with large windows, the curly-haired girl in a mustard corduroy pinafore dress sits with a half-eaten cookie while the round grandmother in a pink knitted vest finishes the last one, making the curly-haired girl in a mustard corduroy pinafore dress look surprised.; exactly two people",
-     "before": "the curly-haired girl in a mustard corduroy pinafore dress looks at the empty plate with wide eyes.",
+     "img": "in a bright modern dining room with large windows, the curly-haired girl in a mustard corduroy pinafore dress and the round grandmother in a pink knitted vest share an empty plate after eating all the cookies; exactly two people",
+     "before": "the curly-haired girl in a mustard corduroy pinafore dress looks at the empty plate",
      "voice": "a soft cheerful elderly American woman",
      "en": "I ate it all now.",
-     "after": "the curly-haired girl in a mustard corduroy pinafore dress giggles and points at the empty plate."
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress smiles with surprise"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a mustard corduroy pinafore dress pretends to be a sleepy bear while the round grandmother in a pink knitted vest gently wakes the curly-haired girl in a mustard corduroy pinafore dress up by waving a soft feather duster.; exactly two people",
-     "before": "the curly-haired girl in a mustard corduroy pinafore dress lies on the floor with eyes closed pretending to sleep.",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a pink knitted vest and the curly-haired girl in a mustard corduroy pinafore dress share an empty plate after eating all the cookies; exactly two people",
+     "before": "the round grandmother in a pink knitted vest holds the empty plate with a mischievous smile",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Now I turn the tables on you.",
-     "after": "the round grandmother in a pink knitted vest yawns and playfully nuzzles the curly-haired girl in a mustard corduroy pinafore dress's shoulder."
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress laughs while the round grandmother in a pink knitted vest gently turns the plate over"
     },
     {
      "who": [
@@ -1581,7 +1659,7 @@
     ],
     [
      2,
-     1
+     0
     ],
     [
      3,
@@ -1611,6 +1689,43 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You can turn the tables on me!",
      "after": "the round grandmother in a pink knitted vest laughs and pats the sand off the round grandmother in a pink knitted vest's knees."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "june_b12",
+      "rosie_b12"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the curly-haired girl in a mustard corduroy pinafore dress sits with a half-eaten cookie while the round grandmother in a pink knitted vest finishes the last one, making the curly-haired girl in a mustard corduroy pinafore dress look surprised.; exactly two people",
+     "before": "the curly-haired girl in a mustard corduroy pinafore dress looks at the empty plate with wide eyes.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I ate it all now.",
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress giggles and points at the empty plate."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a mustard corduroy pinafore dress pretends to be a sleepy bear while the round grandmother in a pink knitted vest gently wakes the curly-haired girl in a mustard corduroy pinafore dress up by waving a soft feather duster.; exactly two people",
+     "before": "the curly-haired girl in a mustard corduroy pinafore dress lies on the floor with eyes closed pretending to sleep.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Now I turn the tables on you.",
+     "after": "the round grandmother in a pink knitted vest yawns and playfully nuzzles the curly-haired girl in a mustard corduroy pinafore dress's shoulder."
     }
    ]
   },
@@ -1639,20 +1754,20 @@
       "marmalade_b12"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the elegant woman with silver curls in a red blazer and the plump tabby cat wearing a green bandana watch a toy car crash into a soft cushion and stop moving while the plump tabby cat wearing a green bandana covers its eyes.; exactly one person and one cat",
-     "before": "the elegant woman with silver curls in a red blazer pushes the toy car gently toward the cushion while the plump tabby cat wearing a green bandana sits nearby.",
+     "img": "in the sunny backyard, the elegant woman with silver curls in a red blazer and the plump tabby cat wearing a green bandana watch a toy car crash into a cushion and stop moving; exactly one person and one cat",
+     "before": "the toy car rolls toward the cushion",
      "voice": "a calm kind American woman doctor",
      "en": "It crashed hard and failed completely.",
-     "after": "the plump tabby cat wearing a green bandana peeks through fingers and giggles."
+     "after": "the plump tabby cat wearing a green bandana covers its eyes with a paw"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the elegant woman with silver curls in a red blazer and the plump tabby cat wearing a green bandana watch a large cardboard castle tower topple over in a cloud of soft foam blocks while the plump tabby cat wearing a green bandana rolls on the ground.; exactly one person and one cat",
-     "before": "the elegant woman with silver curls in a red blazer pushes the top block of the cardboard castle while the plump tabby cat wearing a green bandana sits nearby.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the elegant woman with silver curls in a red blazer and the plump tabby cat wearing a green bandana watch a cardboard castle tower topple into a cloud of foam blocks; exactly one person and one cat",
+     "before": "the elegant woman with silver curls in a red blazer holds the tower upright",
      "voice": "a calm kind American woman doctor",
      "en": "The castle went down in flames.",
-     "after": "the plump tabby cat wearing a green bandana chases the rolling foam blocks."
+     "after": "the plump tabby cat wearing a green bandana rolls on the ground laughing"
     },
     {
      "who": [
@@ -1684,6 +1799,45 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "amara_b12",
+      "marmalade_b12"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the elegant woman with silver curls in a red blazer and the plump tabby cat wearing a green bandana watch a toy car crash into a soft cushion and stop moving while the plump tabby cat wearing a green bandana covers its eyes.; exactly one person and one cat",
+     "before": "the elegant woman with silver curls in a red blazer pushes the toy car gently toward the cushion while the plump tabby cat wearing a green bandana sits nearby.",
+     "voice": "a calm kind American woman doctor",
+     "en": "It crashed hard and failed completely.",
+     "after": "the plump tabby cat wearing a green bandana peeks through fingers and giggles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the elegant woman with silver curls in a red blazer and the plump tabby cat wearing a green bandana watch a large cardboard castle tower topple over in a cloud of soft foam blocks while the plump tabby cat wearing a green bandana rolls on the ground.; exactly one person and one cat",
+     "before": "the elegant woman with silver curls in a red blazer pushes the top block of the cardboard castle while the plump tabby cat wearing a green bandana sits nearby.",
+     "voice": "a calm kind American woman doctor",
+     "en": "The castle went down in flames.",
+     "after": "the plump tabby cat wearing a green bandana chases the rolling foam blocks."
+    }
    ]
   },
   "bai659e": {
@@ -2077,11 +2231,11 @@
       "rosie_b12"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the sharp reporter in an olive trench coat and the curly-haired girl in a mustard corduroy pinafore dress stand on a giant wooden ship's wheel stuck in the mud, with the sharp reporter in an olive trench coat holding the spokes while the curly-haired girl in a mustard corduroy pinafore dress sits on top like a captain.; exactly two people",
-     "before": "the sharp reporter in an olive trench coat points at the wheel while the curly-haired girl in a mustard corduroy pinafore dress waves a stick like a flag.",
+     "img": "on a trail in the autumn woods, the sharp reporter in an olive trench coat and the curly-haired girl in a mustard corduroy pinafore dress hold a giant wooden ship's wheel together on an autumn trail; exactly two people",
+     "before": "two characters grasp the wheel spokes",
      "voice": "a rapid eager American woman reporter",
      "en": "You are at the helm now.",
-     "after": "the curly-haired girl in a mustard corduroy pinafore dress spins the wheel and the sharp reporter in an olive trench coat laughs."
+     "after": "both look at the wheel while the reporter smiles"
     },
     {
      "who": [
@@ -2098,11 +2252,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the sharp reporter in an olive trench coat points to a messy pile of papers, then nods at the curly-haired girl in a mustard corduroy pinafore dress who picks up the top sheet and organizes the stack neatly.; exactly two people",
-     "before": "the sharp reporter in an olive trench coat looks confused at the mess while the curly-haired girl in a mustard corduroy pinafore dress steps forward confidently.",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the sharp reporter in an olive trench coat nods at the curly-haired girl in a mustard corduroy pinafore dress who holds a small toy boat steering toy cars on the desk; exactly two people",
+     "before": "the sharp reporter in an olive trench coat points to the toy boat",
      "voice": "a rapid eager American woman reporter",
      "en": "Good job, you are at the helm.",
-     "after": "the curly-haired girl in a mustard corduroy pinafore dress gives a thumbs up while the stack looks tidy."
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress smiles holding the boat steady"
     },
     {
      "who": [
@@ -2138,6 +2292,46 @@
    ],
    "review": [
     "line 2: The sentence 'I will lead the line with this toy' does not explain the idiom 'at the helm' (meaning 'in charge'). It describes an action but fails to connect the concept of leadership to the i"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "penny_b12",
+      "rosie_b12"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the sharp reporter in an olive trench coat and the curly-haired girl in a mustard corduroy pinafore dress stand on a giant wooden ship's wheel stuck in the mud, with the sharp reporter in an olive trench coat holding the spokes while the curly-haired girl in a mustard corduroy pinafore dress sits on top like a captain.; exactly two people",
+     "before": "the sharp reporter in an olive trench coat points at the wheel while the curly-haired girl in a mustard corduroy pinafore dress waves a stick like a flag.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are at the helm now.",
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress spins the wheel and the sharp reporter in an olive trench coat laughs."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the sharp reporter in an olive trench coat points to a messy pile of papers, then nods at the curly-haired girl in a mustard corduroy pinafore dress who picks up the top sheet and organizes the stack neatly.; exactly two people",
+     "before": "the sharp reporter in an olive trench coat looks confused at the mess while the curly-haired girl in a mustard corduroy pinafore dress steps forward confidently.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Good job, you are at the helm.",
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress gives a thumbs up while the stack looks tidy."
+    }
    ]
   },
   "bai658d": {
@@ -2238,11 +2432,11 @@
       "marmalade_b12"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the tall bearded grandfather in a yellow flannel shirt points to a small bike wheel then a giant wheel, showing how fast size grows, while the plump tabby cat wearing a green bandana stands nearby; exactly one person and one cat",
-     "before": "the tall bearded grandfather in a yellow flannel shirt slides a small toy wheel toward a large tire while the plump tabby cat wearing a green bandana watches.",
+     "img": "in a bicycle repair shop, the tall bearded grandfather in a yellow flannel shirt and the plump tabby cat wearing a green bandana hold wheels of different sizes; exactly one person and one cat",
+     "before": "the tall bearded grandfather in a yellow flannel shirt lifts the small wheel and the plump tabby cat wearing a green bandana lifts the large wheel",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Skills grow super fast without stopping.",
-     "after": "the tall bearded grandfather in a yellow flannel shirt gives a thumbs up while the plump tabby cat wearing a green bandana purrs."
+     "after": "the tall bearded grandfather in a yellow flannel shirt smiles and the plump tabby cat wearing a green bandana looks happy"
     },
     {
      "who": [],
@@ -2284,6 +2478,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "arthur_b12",
+      "marmalade_b12"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall bearded grandfather in a yellow flannel shirt points to a small bike wheel then a giant wheel, showing how fast size grows, while the plump tabby cat wearing a green bandana stands nearby; exactly one person and one cat",
+     "before": "the tall bearded grandfather in a yellow flannel shirt slides a small toy wheel toward a large tire while the plump tabby cat wearing a green bandana watches.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Skills grow super fast without stopping.",
+     "after": "the tall bearded grandfather in a yellow flannel shirt gives a thumbs up while the plump tabby cat wearing a green bandana purrs."
+    }
    ]
   },
   "bai656d": {
@@ -2394,11 +2610,11 @@
       "rosie_b12"
      ],
      "ref": null,
-     "img": "in a bright modern dining room with large windows, the elegant woman with silver curls in a red blazer pulls a giant wooden pole to lift the curly-haired girl in a mustard corduroy pinafore dress and the bed up toward the ceiling while the curly-haired girl in a mustard corduroy pinafore dress yawns happily; exactly two people",
-     "before": "the curly-haired girl in a mustard corduroy pinafore dress sleeps under covers on a bed that looks like a heavy wooden crate on the floor.",
+     "img": "in a bright modern dining room with large windows, the elegant woman with silver curls in a red blazer pulls a giant golden spring to lift the curly-haired girl in a mustard corduroy pinafore dress and the bed upward; exactly two people",
+     "before": "the sun rises behind the window",
      "voice": "a calm kind American woman doctor",
      "en": "You have to rise and shine.",
-     "after": "the curly-haired girl in a mustard corduroy pinafore dress stretches wide as the bed reaches the light, and the elegant woman with silver curls in a red blazer giggles."
+     "after": "the elegant woman with silver curls in a red blazer points at the floating bed with a grin"
     },
     {
      "who": [
@@ -2415,11 +2631,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the elegant woman with silver curls in a red blazer and the curly-haired girl in a mustard corduroy pinafore dress stand near a small pond as the elegant woman with silver curls in a red blazer gently pushes the curly-haired girl in a mustard corduroy pinafore dress toward a rowboat waiting at the dock; exactly two people",
-     "before": "the curly-haired girl in a mustard corduroy pinafore dress stands still and looks at the water, taking a deep breath.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the elegant woman with silver curls in a red blazer in a red blazer gently nudges sleepy the curly-haired girl in a mustard corduroy pinafore dress in a mustard pinafore dress near a tree at the town park; exactly two people",
+     "before": "the elegant woman with silver curls in a red blazer and the curly-haired girl in a mustard corduroy pinafore dress stand still by the tree",
      "voice": "a calm kind American woman doctor",
      "en": "It is time to rise and shine.",
-     "after": "the curly-haired girl in a mustard corduroy pinafore dress hops into the boat and the elegant woman with silver curls in a red blazer hands the curly-haired girl in a mustard corduroy pinafore dress a paddle."
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress yawns and smiles as the elegant woman with silver curls in a red blazer speaks"
     },
     {
      "who": [
@@ -2446,12 +2662,52 @@
     ],
     [
      2,
-     2
+     1
     ],
     [
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "amara_b12",
+      "rosie_b12"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the elegant woman with silver curls in a red blazer pulls a giant wooden pole to lift the curly-haired girl in a mustard corduroy pinafore dress and the bed up toward the ceiling while the curly-haired girl in a mustard corduroy pinafore dress yawns happily; exactly two people",
+     "before": "the curly-haired girl in a mustard corduroy pinafore dress sleeps under covers on a bed that looks like a heavy wooden crate on the floor.",
+     "voice": "a calm kind American woman doctor",
+     "en": "You have to rise and shine.",
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress stretches wide as the bed reaches the light, and the elegant woman with silver curls in a red blazer giggles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the elegant woman with silver curls in a red blazer and the curly-haired girl in a mustard corduroy pinafore dress stand near a small pond as the elegant woman with silver curls in a red blazer gently pushes the curly-haired girl in a mustard corduroy pinafore dress toward a rowboat waiting at the dock; exactly two people",
+     "before": "the curly-haired girl in a mustard corduroy pinafore dress stands still and looks at the water, taking a deep breath.",
+     "voice": "a calm kind American woman doctor",
+     "en": "It is time to rise and shine.",
+     "after": "the curly-haired girl in a mustard corduroy pinafore dress hops into the boat and the elegant woman with silver curls in a red blazer hands the curly-haired girl in a mustard corduroy pinafore dress a paddle."
+    }
    ]
   }
  },

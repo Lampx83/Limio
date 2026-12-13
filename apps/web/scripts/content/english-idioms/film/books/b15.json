@@ -663,11 +663,11 @@
       "hobbs_b15"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper watch the short produce seller in an orange striped polo hesitate to throw a red apple into a hoop, then the short produce seller in an orange striped polo drops it softly.; exactly three people",
-     "before": "the short produce seller in an orange striped polo aims the apple, hand trembling, while the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper watch.",
+     "img": "at the outdoor fruit market, the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper watch the short produce seller in an orange striped polo hold a red apple near a hoop; exactly three people",
+     "before": "the short produce seller in an orange striped polo looks at the hoop",
      "voice": "a booming cheerful American market trader",
      "en": "I lost my nerve over the throw.",
-     "after": "the short produce seller in an orange striped polo laughs and picks up the apple to try again."
+     "after": "the little curly-haired girl in a pink corduroy jumper smiles while the short produce seller in an orange striped polo drops the apple softly"
     }
    ],
    "heads": [
@@ -708,6 +708,28 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I lost my nerve just then.",
      "after": "the quick reporter in a coral blazer nods and the little curly-haired girl in a pink corduroy jumper smiles at the board."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "penny_b15",
+      "rosie_b15",
+      "hobbs_b15"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper watch the short produce seller in an orange striped polo hesitate to throw a red apple into a hoop, then the short produce seller in an orange striped polo drops it softly.; exactly three people",
+     "before": "the short produce seller in an orange striped polo aims the apple, hand trembling, while the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper watch.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I lost my nerve over the throw.",
+     "after": "the short produce seller in an orange striped polo laughs and picks up the apple to try again."
     }
    ]
   },
@@ -745,11 +767,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie tries to read a soft book but the fluffy cat wearing a sky blue bandana flips pages wildly with a tail, making the tiny chubby four-year-old in a royal blue hoodie slam the book shut in a huff.; exactly one person and one cat",
-     "before": "the fluffy cat wearing a sky blue bandana swings tail and turns pages too fast for reading.",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie sits on the floor with a broken toy car and the fluffy cat wearing a sky blue bandana fixes it with silly tape causing the toy to fall apart; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie holds the broken toy car",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "You make my blood boil.",
-     "after": "the tiny chubby four-year-old in a royal blue hoodie crosses arms and the fluffy cat wearing a sky blue bandana drops the book in surprise."
+     "after": "the tiny chubby four-year-old in a royal blue hoodie crosses arms in a frown"
     },
     {
      "who": [
@@ -757,11 +779,11 @@
       "marmalade_b15"
      ],
      "ref": null,
-     "img": "in the school gym, the tiny chubby four-year-old in a royal blue hoodie tries to balance a soft foam ball on the fluffy cat wearing a sky blue bandana's head while the fluffy cat wearing a sky blue bandana wobbles and knocks it away, making the tiny chubby four-year-old in a royal blue hoodie stomp feet in a tiny tantrum.; exactly one person and one cat",
-     "before": "the fluffy cat wearing a sky blue bandana shakes head and knocks the ball away from the tiny chubby four-year-old in a royal blue hoodie's hands.",
+     "img": "in the school gym, the tiny chubby four-year-old in a royal blue hoodie stomps feet in a tantrum after the foam ball falls from the fluffy cat wearing a sky blue bandana's head; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie tries to balance the ball on the fluffy cat wearing a sky blue bandana",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "That really makes my blood boil.",
-     "after": "the tiny chubby four-year-old in a royal blue hoodie jumps up and down while the fluffy cat wearing a sky blue bandana looks guilty and hides a paw."
+     "after": "the tiny chubby four-year-old in a royal blue hoodie shows fierce anger"
     }
    ],
    "heads": [
@@ -802,6 +824,43 @@
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "That makes my blood boil!",
      "after": "the tiny chubby four-year-old in a royal blue hoodie waves hand at steam and the fluffy cat wearing a sky blue bandana fans the air with a paw."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie tries to read a soft book but the fluffy cat wearing a sky blue bandana flips pages wildly with a tail, making the tiny chubby four-year-old in a royal blue hoodie slam the book shut in a huff.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a sky blue bandana swings tail and turns pages too fast for reading.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "You make my blood boil.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie crosses arms and the fluffy cat wearing a sky blue bandana drops the book in surprise."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tiny chubby four-year-old in a royal blue hoodie tries to balance a soft foam ball on the fluffy cat wearing a sky blue bandana's head while the fluffy cat wearing a sky blue bandana wobbles and knocks it away, making the tiny chubby four-year-old in a royal blue hoodie stomp feet in a tiny tantrum.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a sky blue bandana shakes head and knocks the ball away from the tiny chubby four-year-old in a royal blue hoodie's hands.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "That really makes my blood boil.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie jumps up and down while the fluffy cat wearing a sky blue bandana looks guilty and hides a paw."
     }
    ]
   },
@@ -1097,11 +1156,11 @@
       "clover_b15"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt try to feed the small pony wearing a lavender halter using a bucket, a basket, and a carrot while the small pony wearing a lavender halter jumps happily.; exactly two people and one pony",
-     "before": "the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt offer different foods to the pony.",
+     "img": "on the wooden front porch, the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt offer a carrot to the small pony wearing a lavender halter together on the porch; exactly two people and one pony",
+     "before": "the small pony wearing a lavender halter turns its head toward the carrot",
      "voice": "a slow rumbling rural American man",
      "en": "I will use every trick in the book now.",
-     "after": "the small pony wearing a lavender halter eats the carrot and wags its tail."
+     "after": "the small pony wearing a lavender halter lowers its head to eat the carrot"
     }
    ],
    "heads": [
@@ -1124,6 +1183,29 @@
    ],
    "review": [
     "line 3: The idiom 'use every trick in the book' implies trying many different methods or strategies. The scene description only lists 'pushing, pulling, and tying,' which are physical actions, not dis"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "nina_b15",
+      "joe_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt try to feed the small pony wearing a lavender halter using a bucket, a basket, and a carrot while the small pony wearing a lavender halter jumps happily.; exactly two people and one pony",
+     "before": "the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt offer different foods to the pony.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I will use every trick in the book now.",
+     "after": "the small pony wearing a lavender halter eats the carrot and wags its tail."
+    }
    ]
   },
   "bai674f": {
@@ -1376,11 +1458,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the slim eleven-year-old in a red denim jacket holds a toy shark that looks scary but is made of soft foam, then smiles when the fluffy cat wearing a sky blue bandana stops hissing and starts playing with it gently.; exactly one person and one cat",
-     "before": "the slim eleven-year-old in a red denim jacket looks worried holding the foam shark, the fluffy cat wearing a sky blue bandana hisses softly.",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the slim eleven-year-old in a red denim jacket smiles at the fluffy cat wearing a sky blue bandana holding a soft toy shark together in an office; exactly one person and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket argues with the fluffy cat wearing a sky blue bandana",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Look how you changed your tune.",
-     "after": "the slim eleven-year-old in a red denim jacket hugs the fluffy cat wearing a sky blue bandana as they both laugh."
+     "after": "the slim eleven-year-old in a red denim jacket smiles at the fluffy cat wearing a sky blue bandana"
     },
     {
      "who": [
@@ -1416,6 +1498,25 @@
    ],
    "review": [
     "line 4: The pronoun 'she' does not fit the context. The sentence refers to {B} (Marmalade), who is described as a cat. In the previous scenes, {B} is referred to as 'that cat' or 'he' (implied by 'his"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the slim eleven-year-old in a red denim jacket holds a toy shark that looks scary but is made of soft foam, then smiles when the fluffy cat wearing a sky blue bandana stops hissing and starts playing with it gently.; exactly one person and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket looks worried holding the foam shark, the fluffy cat wearing a sky blue bandana hisses softly.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Look how you changed your tune.",
+     "after": "the slim eleven-year-old in a red denim jacket hugs the fluffy cat wearing a sky blue bandana as they both laugh."
+    }
    ]
   },
   "bai675c": {
@@ -1622,11 +1723,11 @@
       "marmalade_b15"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the tiny chubby four-year-old in a royal blue hoodie stands on a wobbling stack of apples while the fluffy cat wearing a sky blue bandana sits on a stable crate nearby.; exactly one person and one cat",
-     "before": "the tiny chubby four-year-old in a royal blue hoodie wobbles precariously on the round fruit stack.",
+     "img": "at the outdoor fruit market, the tiny chubby four-year-old in a royal blue hoodie and the fluffy cat wearing a sky blue bandana stand on the ground next to a wobbling toy apple tower; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie points at the wobbly toy apples while the fluffy cat wearing a sky blue bandana looks on.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "The apples are not on solid ground.",
-     "after": "the fluffy cat wearing a sky blue bandana meows and taps the stable crate with a paw."
+     "after": "the tiny chubby four-year-old in a royal blue hoodie laughs and the fluffy cat wearing a sky blue bandana purrs as the toy apples stay upright."
     },
     {
      "who": [
@@ -1717,6 +1818,26 @@
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "Now we are on solid ground.",
      "after": "the fluffy cat wearing a sky blue bandana purrs loudly and sits happily."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child is shown in a dangerous situation (standing on furniture, climbing, fire, oven, ladder): keep every child safely on the ground"
+     ],
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the tiny chubby four-year-old in a royal blue hoodie stands on a wobbling stack of apples while the fluffy cat wearing a sky blue bandana sits on a stable crate nearby.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie wobbles precariously on the round fruit stack.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "The apples are not on solid ground.",
+     "after": "the fluffy cat wearing a sky blue bandana meows and taps the stable crate with a paw."
     }
    ]
   },
@@ -2045,11 +2166,11 @@
       "pennington_b15"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the tall thin woman in a green tweed blazer pushes a broken bicycle toward the short produce seller in an orange striped polo while the short produce seller in an orange striped polo shakes head.; exactly two people",
-     "before": "the short produce seller in an orange striped polo inspects the bike and looks worried about fixing it.",
+     "img": "in a bicycle repair shop, the tall thin woman in a green tweed blazer pushes a bicycle near the short produce seller in an orange striped polo who shakes his head; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer arrives with the bike and the short produce seller in an orange striped polo looks up",
      "voice": "a shrill gossipy older American woman",
      "en": "You risk trouble just to help him.",
-     "after": "the short produce seller in an orange striped polo smiles and shrugs shoulders."
+     "after": "the tall thin woman in a green tweed blazer smiles at the short produce seller in an orange striped polo's refusal"
     },
     {
      "who": [],
@@ -2094,6 +2215,28 @@
    ],
    "review": [
     "line 2: The sentence 'You risk trouble just to help him' does not explain the idiom 'stick one's neck out' as defined (taking a risk that might cause trouble or criticism). It describes the action but"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "hobbs_b15",
+      "pennington_b15"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall thin woman in a green tweed blazer pushes a broken bicycle toward the short produce seller in an orange striped polo while the short produce seller in an orange striped polo shakes head.; exactly two people",
+     "before": "the short produce seller in an orange striped polo inspects the bike and looks worried about fixing it.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You risk trouble just to help him.",
+     "after": "the short produce seller in an orange striped polo smiles and shrugs shoulders."
+    }
    ]
   },
   "bai671d": {
@@ -2355,11 +2498,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in a yellow flannel shirt hands a small box to the quick reporter in a coral blazer and the quick reporter in a coral blazer opens it.; exactly two people",
-     "before": "the big sunburnt farmer in a yellow flannel shirt points to the box with a big smile.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in a yellow flannel shirt and the quick reporter in a coral blazer shake hands on the wooden front porch; exactly two people",
+     "before": "They both nod with big smiles",
      "voice": "a rapid eager American woman reporter",
      "en": "Now let us seal the deal.",
-     "after": "the big sunburnt farmer in a yellow flannel shirt waves happily."
+     "after": "the quick reporter in a coral blazer gives the big sunburnt farmer in a yellow flannel shirt a high-five"
     },
     {
      "who": [
@@ -2391,6 +2534,25 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in a yellow flannel shirt hands a small box to the quick reporter in a coral blazer and the quick reporter in a coral blazer opens it.; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt points to the box with a big smile.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Now let us seal the deal.",
+     "after": "the big sunburnt farmer in a yellow flannel shirt waves happily."
+    }
    ]
   },
   "bai673f": {
@@ -2418,11 +2580,11 @@
       "penny_b15"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the quick reporter in a coral blazer drops a stack of hay bales and the short produce seller in an orange striped polo catches the falling bale instantly while the quick reporter in a coral blazer looks surprised but happy.; exactly two people",
-     "before": "the quick reporter in a coral blazer accidentally lets go of the hay stack.",
+     "img": "in a red barn with hay bales, the short produce seller in an orange striped polo catches the falling hay bale that the quick reporter in a coral blazer dropped instantly; exactly two people",
+     "before": "the quick reporter in a coral blazer drops the hay bale while the short produce seller in an orange striped polo stands ready",
      "voice": "a rapid eager American woman reporter",
      "en": "He caught it instantly with no pause.",
-     "after": "the short produce seller in an orange striped polo sets the bale down and smiles."
+     "after": "the quick reporter in a coral blazer looks surprised but happy as the short produce seller in an orange striped polo holds the bale"
     },
     {
      "who": [],
@@ -2464,6 +2626,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "hobbs_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the quick reporter in a coral blazer drops a stack of hay bales and the short produce seller in an orange striped polo catches the falling bale instantly while the quick reporter in a coral blazer looks surprised but happy.; exactly two people",
+     "before": "the quick reporter in a coral blazer accidentally lets go of the hay stack.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "He caught it instantly with no pause.",
+     "after": "the short produce seller in an orange striped polo sets the bale down and smiles."
+    }
    ]
   },
   "bai674b": {

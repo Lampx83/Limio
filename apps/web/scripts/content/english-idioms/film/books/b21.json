@@ -114,11 +114,11 @@
       "penny_b21"
      ],
      "ref": null,
-     "img": "at the playground, the reporter with an auburn bob in a green turtleneck interviews the little girl with curly hair in an orange pullover dress and the plump ginger cat with a lavender bandana while the plump ginger cat with a lavender bandana wears a giant foam hat and holds a squeaky toy upside down.; exactly two people and one cat",
-     "before": "the reporter with an auburn bob in a green turtleneck leans in with a recorder as the little girl with curly hair in an orange pullover dress points to the messy toy pile.",
+     "img": "at the playground, the reporter with an auburn bob in a green turtleneck interviews the little girl with curly hair in an orange pullover dress and the plump ginger cat with a lavender bandana who wears a giant foam hat and holds a squeaky toy upside down; exactly two people and one cat",
+     "before": "the plump ginger cat with a lavender bandana sits with toy",
      "voice": "a rapid eager American woman reporter",
      "en": "This game has no rhyme or reason.",
-     "after": "the plump ginger cat with a lavender bandana bounces the hat off its head happily."
+     "after": "the little girl with curly hair in an orange pullover dress shakes head"
     }
    ],
    "heads": [
@@ -138,6 +138,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "rosie_b21",
+      "marmalade_b21",
+      "penny_b21"
+     ],
+     "ref": null,
+     "img": "at the playground, the reporter with an auburn bob in a green turtleneck interviews the little girl with curly hair in an orange pullover dress and the plump ginger cat with a lavender bandana while the plump ginger cat with a lavender bandana wears a giant foam hat and holds a squeaky toy upside down.; exactly two people and one cat",
+     "before": "the reporter with an auburn bob in a green turtleneck leans in with a recorder as the little girl with curly hair in an orange pullover dress points to the messy toy pile.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "This game has no rhyme or reason.",
+     "after": "the plump ginger cat with a lavender bandana bounces the hat off its head happily."
+    }
    ]
   },
   "bai701b": {
@@ -479,11 +502,11 @@
       "marmalade_b21"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the baker with ginger hair in a yellow checkered shirt and the plump ginger cat with a lavender bandana stand on a leafy path; the baker with ginger hair in a yellow checkered shirt points down the trail while the plump ginger cat with a lavender bandana stretches a rubber band.; exactly one person and one cat",
-     "before": "the baker with ginger hair in a yellow checkered shirt gestures toward the distant path, the plump ginger cat with a lavender bandana bounces the rubber band on the ground.",
+     "img": "on a trail in the autumn woods, the baker with ginger hair in a yellow checkered shirt points down the trail and the plump ginger cat with a lavender bandana holds a rubber band; exactly one person and one cat",
+     "before": "The baker gestures toward the path as the cat watches the band",
      "voice": "a hearty good-natured American man around forty",
      "en": "Let's go out into the woods to play.",
-     "after": "the plump ginger cat with a lavender bandana bounces the band and starts running down the path."
+     "after": "The cat bounces the band on the ground and the baker smiles"
     },
     {
      "who": [],
@@ -500,11 +523,11 @@
       "marmalade_b21"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the baker with ginger hair in a yellow checkered shirt and the plump ginger cat with a lavender bandana stand by a window; the baker with ginger hair in a yellow checkered shirt hands the plump ginger cat with a lavender bandana a soft siren toy while the plump ginger cat with a lavender bandana waves a small flag.; exactly one person and one cat",
-     "before": "the baker with ginger hair in a yellow checkered shirt leans forward handing the siren to the plump ginger cat with a lavender bandana, the plump ginger cat with a lavender bandana looks at the toy.",
+     "img": "in a sunny school classroom, the baker with ginger hair in a yellow checkered shirt hands a siren toy to the plump ginger cat with a lavender bandana and they wave a flag together in a sunny classroom; exactly one person and one cat",
+     "before": "They stand by the window",
      "voice": "a hearty good-natured American man around forty",
      "en": "Let's hit the streets to celebrate!",
-     "after": "the plump ginger cat with a lavender bandana blows the siren and jumps up and down."
+     "after": "the plump ginger cat with a lavender bandana shakes the toy happily"
     }
    ],
    "heads": [
@@ -528,6 +551,50 @@
    "review": [
     "line 3: The idiom 'hit the streets' implies going out into a city environment, often for work, protest, or urban activity. Using it for a picnic on a 'leafy path' (woods) contradicts the definition pr",
     "line 4: The idiom 'hit the streets' is not standardly used for a celebration by a window or with a siren toy in a way that suggests 'going out' in the sense of the definition (city, work, protest). Wh"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ben_b21",
+      "marmalade_b21"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the baker with ginger hair in a yellow checkered shirt and the plump ginger cat with a lavender bandana stand on a leafy path; the baker with ginger hair in a yellow checkered shirt points down the trail while the plump ginger cat with a lavender bandana stretches a rubber band.; exactly one person and one cat",
+     "before": "the baker with ginger hair in a yellow checkered shirt gestures toward the distant path, the plump ginger cat with a lavender bandana bounces the rubber band on the ground.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let's go out into the woods to play.",
+     "after": "the plump ginger cat with a lavender bandana bounces the band and starts running down the path."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ben_b21",
+      "marmalade_b21"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the baker with ginger hair in a yellow checkered shirt and the plump ginger cat with a lavender bandana stand by a window; the baker with ginger hair in a yellow checkered shirt hands the plump ginger cat with a lavender bandana a soft siren toy while the plump ginger cat with a lavender bandana waves a small flag.; exactly one person and one cat",
+     "before": "the baker with ginger hair in a yellow checkered shirt leans forward handing the siren to the plump ginger cat with a lavender bandana, the plump ginger cat with a lavender bandana looks at the toy.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let's hit the streets to celebrate!",
+     "after": "the plump ginger cat with a lavender bandana blows the siren and jumps up and down."
+    }
    ]
   },
   "bai702e": {
@@ -555,20 +622,20 @@
       "clover_b21"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the relaxed man with a beard in a turquoise polo shirt stands behind the stocky pony with a pink ribbon halter watching the stocky pony with a pink ribbon halter fix a wobbly bicycle wheel with a very close face.; exactly one person and one pony",
-     "before": "the stocky pony with a pink ribbon halter tries to tighten a bolt while the relaxed man with a beard in a turquoise polo shirt leans over the shoulder watching every move.",
+     "img": "in a bicycle repair shop, the relaxed man with a beard in a turquoise polo shirt watches the stocky pony with a pink ribbon halter fix the bicycle wheel; exactly one person and one pony",
+     "before": "the relaxed man with a beard in a turquoise polo shirt stands behind the stocky pony with a pink ribbon halter",
      "voice": "a laid-back low-voiced American man",
      "en": "You are watching me too closely",
-     "after": "the stocky pony with a pink ribbon halter smiles and waves the relaxed man with a beard in a turquoise polo shirt back with a hand."
+     "after": "the stocky pony with a pink ribbon halter pauses to look back"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the relaxed man with a beard in a turquoise polo shirt stands very close behind the stocky pony with a pink ribbon halter who is painting a bike frame while the relaxed man with a beard in a turquoise polo shirt holds a brush.; exactly one person and one pony",
-     "before": "the stocky pony with a pink ribbon halter paints carefully while the relaxed man with a beard in a turquoise polo shirt leans in to inspect the paint job.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the relaxed man with a beard in a turquoise polo shirt stands close behind the stocky pony with a pink ribbon halter who paints a bike frame with a brush; exactly one person and one pony",
+     "before": "the stocky pony with a pink ribbon halter focuses on painting while the relaxed man with a beard in a turquoise polo shirt watches closely",
      "voice": "a laid-back low-voiced American man",
      "en": "Stop breathing down my neck",
-     "after": "the relaxed man with a beard in a turquoise polo shirt steps back and the stocky pony with a pink ribbon halter waves a paintbrush happily."
+     "after": "the stocky pony with a pink ribbon halter turns and gestures for the relaxed man with a beard in a turquoise polo shirt to step back"
     },
     {
      "who": [
@@ -605,6 +672,45 @@
    "review": [
     "line 4: 'Why breathing down my neck?' is grammatically incorrect and unnatural for a native speaker. It is missing the auxiliary verb 'are' and the pronoun 'you' is implied but the structure is broken",
     "line 4: The scene description shows {A} (Marcus) standing behind {C} (Rosie), but the dialogue is spoken by {C}. The question 'Why breathing down my neck?' implies {C} is asking why {A} is doing it, b"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "marcus_b21",
+      "clover_b21"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the relaxed man with a beard in a turquoise polo shirt stands behind the stocky pony with a pink ribbon halter watching the stocky pony with a pink ribbon halter fix a wobbly bicycle wheel with a very close face.; exactly one person and one pony",
+     "before": "the stocky pony with a pink ribbon halter tries to tighten a bolt while the relaxed man with a beard in a turquoise polo shirt leans over the shoulder watching every move.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "You are watching me too closely",
+     "after": "the stocky pony with a pink ribbon halter smiles and waves the relaxed man with a beard in a turquoise polo shirt back with a hand."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the relaxed man with a beard in a turquoise polo shirt stands very close behind the stocky pony with a pink ribbon halter who is painting a bike frame while the relaxed man with a beard in a turquoise polo shirt holds a brush.; exactly one person and one pony",
+     "before": "the stocky pony with a pink ribbon halter paints carefully while the relaxed man with a beard in a turquoise polo shirt leans in to inspect the paint job.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Stop breathing down my neck",
+     "after": "the relaxed man with a beard in a turquoise polo shirt steps back and the stocky pony with a pink ribbon halter waves a paintbrush happily."
+    }
    ]
   },
   "bai702f": {
@@ -641,11 +747,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the sunburnt farmer in an olive green flannel shirt and the reporter with an auburn bob in a green turtleneck rush toward a leaking balloon stand while the reporter with an auburn bob in a green turtleneck points at the puddle.; exactly two people",
-     "before": "the reporter with an auburn bob in a green turtleneck waves her hand frantically at a deflated balloon and a wet patch on the ground.",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the sunburnt farmer in an olive green flannel shirt and the reporter with an auburn bob in a green turtleneck look at a leaking balloon on the grass; exactly two people",
+     "before": "they spot the puddle",
      "voice": "a rapid eager American woman reporter",
      "en": "the leak is on the front burner",
-     "after": "the sunburnt farmer in an olive green flannel shirt runs forward quickly to help stop the water."
+     "after": "they nod at the leak"
     },
     {
      "who": [
@@ -681,6 +787,25 @@
    "review": [
     "line 4: The situation does not match the meaning. A stray dog cannot have a flat tire on a bike, making the scenario physically impossible and confusing for children. Additionally, 'the bike fix' is a",
     "line 4: The idiom is misapplied. 'On the front burner' refers to a priority task or problem, not a specific object like a 'bike fix'. The sentence should focus on the action or the problem itself, e.g"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the sunburnt farmer in an olive green flannel shirt and the reporter with an auburn bob in a green turtleneck rush toward a leaking balloon stand while the reporter with an auburn bob in a green turtleneck points at the puddle.; exactly two people",
+     "before": "the reporter with an auburn bob in a green turtleneck waves her hand frantically at a deflated balloon and a wet patch on the ground.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "the leak is on the front burner",
+     "after": "the sunburnt farmer in an olive green flannel shirt runs forward quickly to help stop the water."
+    }
    ]
   },
   "bai703a": {
@@ -730,11 +855,11 @@
       "marmalade_b21"
      ],
      "ref": null,
-     "img": "in the cozy public library, the baker with ginger hair in a yellow checkered shirt and the tall woman with purple hair in a purple tweed blazer stand near a bookshelf where the plump ginger cat with a lavender bandana is happily batting at a stack of books, and the baker with ginger hair in a yellow checkered shirt grabs a comic book from the top.; exactly two people and one cat",
-     "before": "the plump ginger cat with a lavender bandana slides off the shelf and the baker with ginger hair in a yellow checkered shirt points to a specific comic book.",
+     "img": "in the cozy public library, the baker with ginger hair in a yellow checkered shirt holds a comic book near a bookshelf where the tall woman with purple hair in a purple tweed blazer and the plump ginger cat with a lavender bandana watch; exactly two people and one cat",
+     "before": "cat bats at books",
      "voice": "a hearty good-natured American man around forty",
      "en": "I did lay my hands on that book.",
-     "after": "the plump ginger cat with a lavender bandana purrs and rubs against the baker with ginger hair in a yellow checkered shirt's legs while the baker with ginger hair in a yellow checkered shirt opens the book."
+     "after": "the baker with ginger hair in a yellow checkered shirt smiles holding book"
     }
    ],
    "heads": [
@@ -754,6 +879,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "ben_b21",
+      "pennington_b21",
+      "marmalade_b21"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the baker with ginger hair in a yellow checkered shirt and the tall woman with purple hair in a purple tweed blazer stand near a bookshelf where the plump ginger cat with a lavender bandana is happily batting at a stack of books, and the baker with ginger hair in a yellow checkered shirt grabs a comic book from the top.; exactly two people and one cat",
+     "before": "the plump ginger cat with a lavender bandana slides off the shelf and the baker with ginger hair in a yellow checkered shirt points to a specific comic book.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I did lay my hands on that book.",
+     "after": "the plump ginger cat with a lavender bandana purrs and rubs against the baker with ginger hair in a yellow checkered shirt's legs while the baker with ginger hair in a yellow checkered shirt opens the book."
+    }
    ]
   },
   "bai703b": {
@@ -929,11 +1077,11 @@
       "claire_b21"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the woman with a chestnut ponytail in a navy blue cardigan points to a big box of cereal then picks a smaller box and puts it in the cart, while the relaxed man with a beard in a turquoise polo shirt stands nearby; exactly two people",
-     "before": "the woman with a chestnut ponytail in a navy blue cardigan looks at a large cereal box, then swaps it for a smaller one in the cart.",
+     "img": "in a bright grocery store aisle, the relaxed man with a beard in a turquoise polo shirt and the woman with a chestnut ponytail in a navy blue cardigan hold a large cereal box and a smaller cereal box together in the cart; exactly two people",
+     "before": "they look at both boxes",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "We buy fewer things now.",
-     "after": "the relaxed man with a beard in a turquoise polo shirt nods while adding a banana to the cart."
+     "after": "they smile at each other"
     },
     {
      "who": [],
@@ -977,6 +1125,28 @@
    ],
    "review": [
     "line 4: The situation (sharing food) does not match the idiom's meaning of reducing spending; sharing an ice cream bar is an act of generosity or resourcefulness, not necessarily cutting costs or bein"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "marcus_b21",
+      "claire_b21"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the woman with a chestnut ponytail in a navy blue cardigan points to a big box of cereal then picks a smaller box and puts it in the cart, while the relaxed man with a beard in a turquoise polo shirt stands nearby; exactly two people",
+     "before": "the woman with a chestnut ponytail in a navy blue cardigan looks at a large cereal box, then swaps it for a smaller one in the cart.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "We buy fewer things now.",
+     "after": "the relaxed man with a beard in a turquoise polo shirt nods while adding a banana to the cart."
+    }
    ]
   },
   "bai704a": {
@@ -1326,11 +1496,11 @@
       "clover_b21"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, the produce seller with a walrus mustache in a brown corduroy vest offers a muffin to the stocky pony with a pink ribbon halter while the stocky pony with a pink ribbon halter shakes the stocky pony with a pink ribbon halter's head no and points to a hidden cookie jar behind a curtain.; exactly one person and one pony",
-     "before": "the produce seller with a walrus mustache in a brown corduroy vest holds out a plate while the stocky pony with a pink ribbon halter looks at the hidden jar.",
+     "img": "in the farmhouse kitchen, the produce seller with a walrus mustache in a brown corduroy vest offers a muffin to the stocky pony with a pink ribbon halter who points to a hidden cookie jar behind a curtain; exactly one person and one pony",
+     "before": "the stocky pony with a pink ribbon halter shakes head no",
      "voice": "a booming cheerful American market trader",
      "en": "You are in the know.",
-     "after": "the stocky pony with a pink ribbon halter giggles and wags the stocky pony with a pink ribbon halter's tail while the produce seller with a walrus mustache in a brown corduroy vest laughs."
+     "after": "the stocky pony with a pink ribbon halter points to jar"
     }
    ],
    "heads": [
@@ -1350,6 +1520,28 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "hobbs_b21",
+      "clover_b21"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the produce seller with a walrus mustache in a brown corduroy vest offers a muffin to the stocky pony with a pink ribbon halter while the stocky pony with a pink ribbon halter shakes the stocky pony with a pink ribbon halter's head no and points to a hidden cookie jar behind a curtain.; exactly one person and one pony",
+     "before": "the produce seller with a walrus mustache in a brown corduroy vest holds out a plate while the stocky pony with a pink ribbon halter looks at the hidden jar.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You are in the know.",
+     "after": "the stocky pony with a pink ribbon halter giggles and wags the stocky pony with a pink ribbon halter's tail while the produce seller with a walrus mustache in a brown corduroy vest laughs."
+    }
    ]
   },
   "bai702c": {
@@ -1621,11 +1813,11 @@
       "clover_b21"
      ],
      "ref": null,
-     "img": "in a flower garden, the relaxed man with a beard in a turquoise polo shirt tells the stocky pony with a pink ribbon halter to run to the flowers, then the stocky pony with a pink ribbon halter stops to sniff a daisy while the relaxed man with a beard in a turquoise polo shirt waits, and the tall woman with purple hair in a purple tweed blazer stands close by and smiles; exactly two people and one pony",
-     "before": "the stocky pony with a pink ribbon halter gallops then stops at a flower.",
+     "img": "in a flower garden, the tall woman with purple hair in a purple tweed blazer the relaxed man with a beard in a turquoise polo shirt and the stocky pony with a pink ribbon halter wait together near a daisy; exactly two people and one pony",
+     "before": "the relaxed man with a beard in a turquoise polo shirt tells the stocky pony with a pink ribbon halter to run",
      "voice": "a shrill gossipy older American woman",
      "en": "We must hurry up and wait here.",
-     "after": "the stocky pony with a pink ribbon halter wags tail while the relaxed man with a beard in a turquoise polo shirt laughs."
+     "after": "the tall woman with purple hair in a purple tweed blazer smiles"
     }
    ],
    "heads": [
@@ -1649,6 +1841,31 @@
    "review": [
     "line 4: The situation does not match the meaning of the idiom. The idiom requires the speaker to be told to hurry but then forced to wait. Here, {C} stops voluntarily to sniff a flower, and {B} is the",
     "line 4: The phrase 'hurry up and wait' is an idiom describing a state of forced inaction after a command to act. It is not a command to 'hurry up and wait here' as a combined action. The sentence stru"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "pennington_b21",
+      "marcus_b21",
+      "clover_b21"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the relaxed man with a beard in a turquoise polo shirt tells the stocky pony with a pink ribbon halter to run to the flowers, then the stocky pony with a pink ribbon halter stops to sniff a daisy while the relaxed man with a beard in a turquoise polo shirt waits, and the tall woman with purple hair in a purple tweed blazer stands close by and smiles; exactly two people and one pony",
+     "before": "the stocky pony with a pink ribbon halter gallops then stops at a flower.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We must hurry up and wait here.",
+     "after": "the stocky pony with a pink ribbon halter wags tail while the relaxed man with a beard in a turquoise polo shirt laughs."
+    }
    ]
   },
   "bai705a": {

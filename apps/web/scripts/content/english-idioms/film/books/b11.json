@@ -245,11 +245,11 @@
       "pike_b11"
      ],
      "ref": null,
-     "img": "in the school gym, the wiry eight-year-old girl in a white athletic tank top sits on a bench looking at a broken toy while the thin man with a yellow linen shirt sits beside the wiry eight-year-old girl in a white athletic tank top.; exactly two people",
-     "before": "the wiry eight-year-old girl in a white athletic tank top stares sadly at a broken plastic toy on the floor.",
+     "img": "in the school gym, the wiry eight-year-old girl in a white athletic tank top and the thin man with a yellow linen shirt sit on the gym floor beside a broken toy; exactly two people",
+     "before": "the wiry eight-year-old girl in a white athletic tank top looks at the toy",
      "voice": "a smooth boastful American man in his fifties",
      "en": "Let's put the sad thing behind us.",
-     "after": "the wiry eight-year-old girl in a white athletic tank top nods and picks up a new ball to play with."
+     "after": "the thin man with a yellow linen shirt gestures toward the toy"
     },
     {
      "who": [],
@@ -291,6 +291,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "tilly_b11",
+      "pike_b11"
+     ],
+     "ref": null,
+     "img": "in the school gym, the wiry eight-year-old girl in a white athletic tank top sits on a bench looking at a broken toy while the thin man with a yellow linen shirt sits beside the wiry eight-year-old girl in a white athletic tank top.; exactly two people",
+     "before": "the wiry eight-year-old girl in a white athletic tank top stares sadly at a broken plastic toy on the floor.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Let's put the sad thing behind us.",
+     "after": "the wiry eight-year-old girl in a white athletic tank top nods and picks up a new ball to play with."
+    }
    ]
   },
   "bai651e": {
@@ -339,11 +361,11 @@
       "biscuit_b11"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the lanky fifteen-year-old boy in a gray oversized track jacket holds a hose and aims at a target while the scruffy mongrel dog with an olive bandana drags the target further away each time the lanky fifteen-year-old boy in a gray oversized track jacket sprays.; exactly one person and one dog",
-     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket squirts water and misses the moving target.",
+     "img": "in the sunny backyard, the lanky fifteen-year-old boy in a gray oversized track jacket drags a toy cart with the scruffy mongrel dog with an olive bandana tugging its handle; exactly one person and one dog",
+     "before": "cart sits still",
      "voice": "a dry bored American teenage boy",
      "en": "You keep moving the goalposts.",
-     "after": "the scruffy mongrel dog with an olive bandana shakes off water and the lanky fifteen-year-old boy in a gray oversized track jacket sighs with a smile."
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket gestures at the cart"
     }
    ],
    "heads": [
@@ -363,6 +385,28 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "jasper_b11",
+      "biscuit_b11"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the lanky fifteen-year-old boy in a gray oversized track jacket holds a hose and aims at a target while the scruffy mongrel dog with an olive bandana drags the target further away each time the lanky fifteen-year-old boy in a gray oversized track jacket sprays.; exactly one person and one dog",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket squirts water and misses the moving target.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You keep moving the goalposts.",
+     "after": "the scruffy mongrel dog with an olive bandana shakes off water and the lanky fifteen-year-old boy in a gray oversized track jacket sighs with a smile."
+    }
    ]
   },
   "bai652a": {
@@ -842,11 +886,11 @@
       "biscuit_b11"
      ],
      "ref": null,
-     "img": "at the playground, the athletic woman in a turquoise windbreaker balances a large round foam ball on her nose while the scruffy mongrel dog with an olive bandana balances a matching foam ball on its tail, then both balls fall on their heads.; exactly one person and one dog",
-     "before": "the athletic woman in a turquoise windbreaker stands holding a large foam ball, the scruffy mongrel dog with an olive bandana holds a matching foam ball with its paws.",
+     "img": "at the playground, the athletic woman in a turquoise windbreaker and the scruffy mongrel dog with an olive bandana hold two foam balls near their heads; exactly one person and one dog",
+     "before": "They look at the balls",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Do you put two and two together?",
-     "after": "the athletic woman in a turquoise windbreaker laughs and pats the foam balls as the scruffy mongrel dog with an olive bandana shakes the fallen balls off its ears."
+     "after": "They point to their heads"
     },
     {
      "who": [
@@ -875,11 +919,11 @@
       "biscuit_b11"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the athletic woman in a turquoise windbreaker points to a wet umbrella and the scruffy mongrel dog with an olive bandana standing in a puddle while the scruffy mongrel dog with an olive bandana shakes water off its fur.; exactly one person and one dog",
-     "before": "the athletic woman in a turquoise windbreaker looks at the sky then at the wet ground while the scruffy mongrel dog with an olive bandana shivers slightly.",
+     "img": "at the bus stop on a sunny street, the athletic woman in a turquoise windbreaker points to the scruffy mongrel dog with an olive bandana shaking water off its fur near the wet umbrella; exactly one person and one dog",
+     "before": "the athletic woman in a turquoise windbreaker looks at the puddle and umbrella",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "We put two and two together.",
-     "after": "the athletic woman in a turquoise windbreaker shrugs and smiles while the scruffy mongrel dog with an olive bandana shakes off more water onto the dry pavement."
+     "after": "the athletic woman in a turquoise windbreaker smiles and speaks"
     }
    ],
    "heads": [
@@ -899,6 +943,48 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "dani_b11",
+      "biscuit_b11"
+     ],
+     "ref": null,
+     "img": "at the playground, the athletic woman in a turquoise windbreaker balances a large round foam ball on her nose while the scruffy mongrel dog with an olive bandana balances a matching foam ball on its tail, then both balls fall on their heads.; exactly one person and one dog",
+     "before": "the athletic woman in a turquoise windbreaker stands holding a large foam ball, the scruffy mongrel dog with an olive bandana holds a matching foam ball with its paws.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Do you put two and two together?",
+     "after": "the athletic woman in a turquoise windbreaker laughs and pats the foam balls as the scruffy mongrel dog with an olive bandana shakes the fallen balls off its ears."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "dani_b11",
+      "biscuit_b11"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the athletic woman in a turquoise windbreaker points to a wet umbrella and the scruffy mongrel dog with an olive bandana standing in a puddle while the scruffy mongrel dog with an olive bandana shakes water off its fur.; exactly one person and one dog",
+     "before": "the athletic woman in a turquoise windbreaker looks at the sky then at the wet ground while the scruffy mongrel dog with an olive bandana shivers slightly.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "We put two and two together.",
+     "after": "the athletic woman in a turquoise windbreaker shrugs and smiles while the scruffy mongrel dog with an olive bandana shakes off more water onto the dry pavement."
+    }
    ]
   },
   "bai653d": {
@@ -1293,11 +1379,11 @@
       "biscuit_b11"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the young Black woman in a burgundy tunic top stares at a shelf full of expensive pastries, then pushes back a small, empty coin purse from her pocket, shaking her head, while the scruffy mongrel dog with an olive bandana stands nearby; exactly one person and one dog",
-     "before": "the young Black woman in a burgundy tunic top points at a chocolate cake, then looks at the empty purse in her hand.",
+     "img": "in a small warm bakery, the young Black woman in a burgundy tunic top holds an empty coin purse near the scruffy mongrel dog with an olive bandana who sits with a toy pastry; exactly one person and one dog",
+     "before": "the young Black woman in a burgundy tunic top looks at the shelf",
      "voice": "a confident young American woman, lively voice",
      "en": "I bought treats I could not afford.",
-     "after": "the scruffy mongrel dog with an olive bandana sighs, drops a single crumb on the floor, and rests his head on his paws."
+     "after": "the young Black woman in a burgundy tunic top shakes her head"
     },
     {
      "who": [],
@@ -1339,6 +1425,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "maya_b11",
+      "biscuit_b11"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the young Black woman in a burgundy tunic top stares at a shelf full of expensive pastries, then pushes back a small, empty coin purse from her pocket, shaking her head, while the scruffy mongrel dog with an olive bandana stands nearby; exactly one person and one dog",
+     "before": "the young Black woman in a burgundy tunic top points at a chocolate cake, then looks at the empty purse in her hand.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I bought treats I could not afford.",
+     "after": "the scruffy mongrel dog with an olive bandana sighs, drops a single crumb on the floor, and rests his head on his paws."
+    }
    ]
   },
   "bai655a": {
@@ -1500,11 +1608,11 @@
       "joe_b11"
      ],
      "ref": null,
-     "img": "on a sandy beach, the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt are burying the big sunburnt farmer in a navy denim button-down shirt in the sand up to the neck, and the thin man with a yellow linen shirt is patting the sand down fast.; exactly two people",
-     "before": "the big sunburnt farmer in a navy denim button-down shirt stands still while the thin man with a yellow linen shirt digs a hole and scoops sand over the big sunburnt farmer in a navy denim button-down shirt's legs.",
+     "img": "on a sandy beach, the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt dig a sandy hole together with great energy; exactly two people",
+     "before": "the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt stand on the beach and start digging fast",
      "voice": "a smooth boastful American man in his fifties",
      "en": "We are digging this hole with great energy.",
-     "after": "the big sunburnt farmer in a navy denim button-down shirt wiggles a hand and smiles from under the sand."
+     "after": "the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt stop and smile at the deep hole"
     },
     {
      "who": [],
@@ -1546,6 +1654,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "pike_b11",
+      "joe_b11"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt are burying the big sunburnt farmer in a navy denim button-down shirt in the sand up to the neck, and the thin man with a yellow linen shirt is patting the sand down fast.; exactly two people",
+     "before": "the big sunburnt farmer in a navy denim button-down shirt stands still while the thin man with a yellow linen shirt digs a hole and scoops sand over the big sunburnt farmer in a navy denim button-down shirt's legs.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We are digging this hole with great energy.",
+     "after": "the big sunburnt farmer in a navy denim button-down shirt wiggles a hand and smiles from under the sand."
+    }
    ]
   },
   "bai655e": {
@@ -1561,11 +1692,11 @@
       "harper_b11"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the soft-shouldered man in a mustard cardigan sits in a chair while the tall upright woman in a green silk blouse gently pushes a large soft pillow toward him, causing the soft-shouldered man in a mustard cardigan to flail his legs and arms in slow motion as if fighting the pillow.; exactly two people",
-     "before": "the soft-shouldered man in a mustard cardigan looks surprised as the tall upright woman in a green silk blouse approaches with the pillow.",
+     "img": "in a small warm bakery, the soft-shouldered man in a mustard cardigan kicks and flails at a pillow that the tall upright woman in a green silk blouse holds; exactly two people",
+     "before": "the soft-shouldered man in a mustard cardigan sits and the tall upright woman in a green silk blouse presents the pillow",
      "voice": "a calm authoritative older American woman",
      "en": "He is kicking and screaming for bread.",
-     "after": "the soft-shouldered man in a mustard cardigan stops flailing and smiles while taking a bun."
+     "after": "the soft-shouldered man in a mustard cardigan kicks the pillow harder"
     },
     {
      "who": [
@@ -1619,6 +1750,28 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "dalton_b11",
+      "harper_b11"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the soft-shouldered man in a mustard cardigan sits in a chair while the tall upright woman in a green silk blouse gently pushes a large soft pillow toward him, causing the soft-shouldered man in a mustard cardigan to flail his legs and arms in slow motion as if fighting the pillow.; exactly two people",
+     "before": "the soft-shouldered man in a mustard cardigan looks surprised as the tall upright woman in a green silk blouse approaches with the pillow.",
+     "voice": "a calm authoritative older American woman",
+     "en": "He is kicking and screaming for bread.",
+     "after": "the soft-shouldered man in a mustard cardigan stops flailing and smiles while taking a bun."
+    }
    ]
   },
   "bai655f": {
@@ -1994,11 +2147,11 @@
       "dani_b11"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the athletic woman in a turquoise windbreaker slides into a booth where the thin man with a yellow linen shirt and the stocky chestnut pony with a red leather halter are waiting, and the stocky chestnut pony with a red leather halter puts a toy car on the table.; exactly two people and one pony",
-     "before": "the athletic woman in a turquoise windbreaker greets them while the stocky chestnut pony with a red leather halter pushes the car in a circle.",
+     "img": "at the neighborhood diner, the athletic woman in a turquoise windbreaker slides into the booth where the thin man with a yellow linen shirt and the stocky chestnut pony with a red leather halter share a toy car; exactly two people and one pony",
+     "before": "the athletic woman in a turquoise windbreaker walks toward the booth",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "This whole new ball game is fun",
-     "after": "the athletic woman in a turquoise windbreaker laughs and the stocky chestnut pony with a red leather halter bumps the car to the thin man with a yellow linen shirt."
+     "after": "all three look at the toy car and smile"
     }
    ],
    "heads": [
@@ -2021,6 +2174,29 @@
    ],
    "review": [
     "line 3: The idiom 'a whole new ball game' refers to a completely different situation, not the ease of a task. Saying 'This whole new ball game is easier' incorrectly implies the idiom means 'easier si"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "pike_b11",
+      "clover_b11",
+      "dani_b11"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the athletic woman in a turquoise windbreaker slides into a booth where the thin man with a yellow linen shirt and the stocky chestnut pony with a red leather halter are waiting, and the stocky chestnut pony with a red leather halter puts a toy car on the table.; exactly two people and one pony",
+     "before": "the athletic woman in a turquoise windbreaker greets them while the stocky chestnut pony with a red leather halter pushes the car in a circle.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "This whole new ball game is fun",
+     "after": "the athletic woman in a turquoise windbreaker laughs and the stocky chestnut pony with a red leather halter bumps the car to the thin man with a yellow linen shirt."
+    }
    ]
   },
   "bai652f": {
@@ -2036,11 +2212,11 @@
       "rosie_b11"
      ],
      "ref": null,
-     "img": "on a sandy beach, the big sunburnt farmer in a navy denim button-down shirt tries to pull the little curly-haired girl in a coral corduroy pinafore dress out of the sand by holding the little curly-haired girl in a coral corduroy pinafore dress's legs, but the little curly-haired girl in a coral corduroy pinafore dress is buried up to the knees with a silly expression.; exactly two people",
-     "before": "the big sunburnt farmer in a navy denim button-down shirt pulls the little curly-haired girl in a coral corduroy pinafore dress's legs as the little curly-haired girl in a coral corduroy pinafore dress stays rooted to the sand with a funny face.",
+     "img": "on a sandy beach, the big sunburnt farmer in a navy denim button-down shirt pulls the little curly-haired girl in a coral corduroy pinafore dress who is stuck in sand; exactly two people",
+     "before": "the big sunburnt farmer in a navy denim button-down shirt grips the little curly-haired girl in a coral corduroy pinafore dress's ankles while the little curly-haired girl in a coral corduroy pinafore dress resists",
      "voice": "a slow rumbling rural American man",
      "en": "Stop dragging your feet!",
-     "after": "the little curly-haired girl in a coral corduroy pinafore dress wiggles the buried legs and laughs."
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress laughs as the big sunburnt farmer in a navy denim button-down shirt lifts the little curly-haired girl in a coral corduroy pinafore dress from sand"
     },
     {
      "who": [
@@ -2097,6 +2273,28 @@
    "review": [
     "line 3: The idiom 'dragging your feet' is intransitive and does not take a direct object like 'your feet' in this context; the sentence 'Do not keep dragging your feet today' is grammatically awkward ",
     "line 4: The phrase 'before the ducks' is incorrect usage; 'before' implies time or position in a queue, not location. The scene shows the ducks swimming away, so the idiom should relate to the action "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "joe_b11",
+      "rosie_b11"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the big sunburnt farmer in a navy denim button-down shirt tries to pull the little curly-haired girl in a coral corduroy pinafore dress out of the sand by holding the little curly-haired girl in a coral corduroy pinafore dress's legs, but the little curly-haired girl in a coral corduroy pinafore dress is buried up to the knees with a silly expression.; exactly two people",
+     "before": "the big sunburnt farmer in a navy denim button-down shirt pulls the little curly-haired girl in a coral corduroy pinafore dress's legs as the little curly-haired girl in a coral corduroy pinafore dress stays rooted to the sand with a funny face.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Stop dragging your feet!",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress wiggles the buried legs and laughs."
+    }
    ]
   },
   "bai653b": {
@@ -2333,11 +2531,11 @@
       "pennington_b11"
      ],
      "ref": null,
-     "img": "in the cozy public library, the wiry eight-year-old girl in a white athletic tank top blows on a giant cartoon windsock held by the tall thin woman with a sky blue blazer, causing books to fly off shelves while the wiry eight-year-old girl in a white athletic tank top giggles.; exactly two people",
-     "before": "Silence as the wiry eight-year-old girl in a white athletic tank top puffs cheeks and blows hard.",
+     "img": "in the cozy public library, the wiry eight-year-old girl in a white athletic tank top blows on a large soft windsock held by the tall thin woman with a sky blue blazer; exactly two people",
+     "before": "the wiry eight-year-old girl in a white athletic tank top holds breath ready to blow",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I can get a second wind!",
-     "after": "the wiry eight-year-old girl in a white athletic tank top laughs as the tall thin woman with a sky blue blazer catches a falling book."
+     "after": "the tall thin woman with a sky blue blazer steadies the windsock while the wiry eight-year-old girl in a white athletic tank top laughs"
     },
     {
      "who": [
@@ -2390,6 +2588,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "tilly_b11",
+      "pennington_b11"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the wiry eight-year-old girl in a white athletic tank top blows on a giant cartoon windsock held by the tall thin woman with a sky blue blazer, causing books to fly off shelves while the wiry eight-year-old girl in a white athletic tank top giggles.; exactly two people",
+     "before": "Silence as the wiry eight-year-old girl in a white athletic tank top puffs cheeks and blows hard.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I can get a second wind!",
+     "after": "the wiry eight-year-old girl in a white athletic tank top laughs as the tall thin woman with a sky blue blazer catches a falling book."
+    }
    ]
   }
  },
