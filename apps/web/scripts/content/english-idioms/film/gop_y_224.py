@@ -36,11 +36,12 @@ def notes_of(rows):
 
 
 def to_send(rows, sent):
-    """Góp ý chưa gửi mà 232 cần biết: chê còn mở, và đạt (để không vẽ đè). Cũ trước."""
+    """Góp ý chưa gửi mà 232 cần biết: chê còn mở đã được soát, và đạt (để không vẽ đè). Cũ trước."""
     out = []
     for uid, n in notes_of(rows):
         text, src = str(n.get("text", "")), SRC.search(str(n.get("src", "")))
-        wanted = text.startswith("[Đạt]") or (text.startswith("[Không đạt]") and not n.get("done"))
+        # Người chấm có lúc chê sai (13/12): lời chê nằm chờ đến khi được soát («verified»); lời đạt đi ngay để khoá ảnh.
+        wanted = text.startswith("[Đạt]") or (text.startswith("[Không đạt]") and not n.get("done") and n.get("verified") is True)
         if uid in sent or not wanted or not src or not ITEM.fullmatch(str(n.get("item", ""))):
             continue
         out.append({"note": uid, "item": n["item"], "hash": src.group(1), "text": text[:1200], "at": str(n.get("createdAt", ""))})
