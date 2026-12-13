@@ -46,7 +46,7 @@ def fix_img(img, tags, members):
     for k, w in zip("ABC", members):
         noun = books.PETS.get(books.base(w))
         if noun and k in tags:
-            out = out.replace(f"{tags[k]} the {noun}", tags[k])
+            out = re.sub(re.escape(f"{tags[k]} the {noun}") + r"(?!['’\w])", lambda m: tags[k], out)     # «the pony's nose» là sở hữu, giữ nguyên
     head, sep, count = out.rpartition("; exactly ")
     if sep:
         people = count.split(" and ")[0]
