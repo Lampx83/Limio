@@ -848,11 +848,11 @@
       "oscar_b2"
      ],
      "ref": null,
-     "img": "in a cozy living room, the tall bearded grandfather in an orange tweed cap and the short sturdy boy in a yellow hooded track jacket kneel on the rug building a little toy house out of soft sofa cushions; exactly two people",
-     "before": "the short sturdy boy in a yellow hooded track jacket carries a soft cushion across the rug to the tall bearded grandfather in an orange tweed cap.",
+     "img": "in a cozy living room, the tall bearded grandfather in an orange tweed cap and the short sturdy boy in a yellow hooded track jacket kneel on the rug stacking big square sofa cushions into a tall wobbly tower; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket carries a big square cushion across the rug to the tall bearded grandfather in an orange tweed cap.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Make yourself at home.",
-     "after": "the tall bearded grandfather in an orange tweed cap pats the top cushion and they both smile."
+     "after": "the tall bearded grandfather in an orange tweed cap places it on top and they both laugh."
     },
     {
      "who": [
@@ -967,6 +967,26 @@
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Make yourself at home.",
      "after": "the reaction in the last 2 seconds"
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "đề vẽ ra sai hoặc chữ méo nhiều lượt"
+     ],
+     "who": [
+      "arthur_b2",
+      "oscar_b2"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the tall bearded grandfather in an orange tweed cap and the short sturdy boy in a yellow hooded track jacket kneel on the rug building a little toy house out of soft sofa cushions; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket carries a soft cushion across the rug to the tall bearded grandfather in an orange tweed cap.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Make yourself at home.",
+     "after": "the tall bearded grandfather in an orange tweed cap pats the top cushion and they both smile."
     }
    ]
   },
@@ -2349,7 +2369,7 @@
       "arthur_b2"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap smile at the repaired bicycle on the floor; exactly two people",
+     "img": "in a tidy garage with plain bare walls, the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap smile at the repaired bicycle on the floor; exactly two people",
      "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap look at the bicycle with hope",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "It is finally ready after so much waiting.",
@@ -2358,7 +2378,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the broad man with ginger hair in a lavender checkered shirt lifts the fixed bicycle onto a stand while the tall bearded grandfather in an orange tweed cap wipes sweat from his brow.; exactly two people",
+     "img": "in a tidy garage with plain bare walls, the same scene as the reference picture with the same two people and nobody else: the broad man with ginger hair in a lavender checkered shirt lifts the fixed bicycle onto a stand while the tall bearded grandfather in an orange tweed cap wipes sweat from his brow.; exactly two people",
      "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap finish tightening the last bolt on the bike chain.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "The bike is ready at long last.",
@@ -2416,6 +2436,43 @@
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "It is finally ready after so much waiting.",
      "after": "the broad man with ginger hair in a lavender checkered shirt nods happily and pats the shiny bike."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "đề vẽ ra sai hoặc chữ méo nhiều lượt"
+     ],
+     "who": [
+      "ben_b2",
+      "arthur_b2"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap smile at the repaired bicycle on the floor; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap look at the bicycle with hope",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "It is finally ready after so much waiting.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap hug the bicycle gently"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "đề vẽ ra sai hoặc chữ méo nhiều lượt"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the broad man with ginger hair in a lavender checkered shirt lifts the fixed bicycle onto a stand while the tall bearded grandfather in an orange tweed cap wipes sweat from his brow.; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap finish tightening the last bolt on the bike chain.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "The bike is ready at long last.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt gives a thumbs up and smiles broadly."
     }
    ]
   },
@@ -2453,11 +2510,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a gray pleated skirt and the African gray parrot with a navy blue bandana stand near a booth; the slim girl with braids in a gray pleated skirt hands a folded paper to the worker and smiles.; exactly one person and one parrot",
-     "before": "the slim girl with braids in a gray pleated skirt counts coins in a pocket and then pulls out the folded paper.",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a gray pleated skirt drops shiny gold coins into a round glass jar and smiles while the African gray parrot with a navy blue bandana watches.; exactly one person and one parrot",
+     "before": "the slim girl with braids in a gray pleated skirt counts gold coins in her palm.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "I will foot the bill for rides.",
-     "after": "the African gray parrot with a navy blue bandana tilts head as the slim girl with braids in a gray pleated skirt waves at the worker."
+     "after": "the last coin clinks into the jar and the African gray parrot with a navy blue bandana bobs its head."
     },
     {
      "who": [
@@ -2490,6 +2547,25 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "đề vẽ ra sai hoặc chữ méo nhiều lượt"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a gray pleated skirt and the African gray parrot with a navy blue bandana stand near a booth; the slim girl with braids in a gray pleated skirt hands a folded paper to the worker and smiles.; exactly one person and one parrot",
+     "before": "the slim girl with braids in a gray pleated skirt counts coins in a pocket and then pulls out the folded paper.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I will foot the bill for rides.",
+     "after": "the African gray parrot with a navy blue bandana tilts head as the slim girl with braids in a gray pleated skirt waves at the worker."
+    }
    ]
   },
   "bai607b": {
