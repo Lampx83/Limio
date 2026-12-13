@@ -50,6 +50,18 @@ def fake_worker(folder, keys):
     return w
 
 
+class NoWritingInHints(unittest.TestCase):
+    """606f-F: lời chê «gói bim bim không có hãng» dịch ra thành lời đòi chữ, trái luật không chữ trong hình."""
+
+    def test_a_translation_asking_for_writing_is_dropped(self):
+        for line in ("The snack bag shows a clear brand name.", "The box has a logo on the front.", "The sign displays the words Open Now.",
+                     "The bag carries a printed label.", "The card shows the number five."):
+            self.assertEqual(gop_y.hint_for([], "thiếu hãng", lambda p, line=line: line), "", line)
+
+    def test_an_ordinary_translation_is_kept(self):
+        self.assertIn("orange bag", gop_y.hint_for([], "túi màu cam", lambda p: "The parrot stands next to a plain orange bag."))
+
+
 class Handle(unittest.TestCase):
     KEYS = ("bai606a-F", "bai606a-c2", "bai606a-T", "bai606a-c3")
 

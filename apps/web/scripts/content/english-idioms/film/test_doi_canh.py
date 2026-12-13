@@ -111,6 +111,29 @@ class OneShot(unittest.TestCase):
         self.assertIn("one shared action", seen[0])
 
 
+class BigPoseRules(unittest.TestCase):
+    """Đợt người chê 13/12/2026: ý chính dựa vào vật nhỏ, rót nước, cử động miệng… thì ảnh tĩnh không hiểu được; đề quay đòi quá nhiều."""
+
+    def test_the_writer_of_new_films_is_told_both_rules(self):
+        import book_gen
+        slot = dict(pair=("claire", "alfie"), extra=None, places=("at the park", "in a kitchen", "in a garden"))
+        outfits = {"claire": {"tag": TAGS["A"]}, "alfie": {"tag": TAGS["B"]}}
+        prompt = book_gen.film_prompt(2, outfits, "call it a day", "stop working", "B1", "Work", slot)
+        self.assertIn(book_gen.PICTURE_RULE, prompt)
+        self.assertIn(book_gen.CLIP_RULE, prompt)
+        for word in ("pouring", "whispering", "string", "big body pose"):
+            self.assertIn(word, book_gen.PICTURE_RULE)
+        for word in ("appears", "one small movement", "animals never speak"):
+            self.assertIn(word, book_gen.CLIP_RULE)
+
+    def test_a_rewrite_follows_the_same_rules(self):
+        import book_gen
+        seen = []
+        doi_canh.rewrite_shot(film(), 0, OUTFITS, ["x"], ask=lambda prompt, check: (seen.append(prompt), (None, ["x"]))[1])
+        self.assertIn(book_gen.PICTURE_RULE, seen[0])
+        self.assertIn(book_gen.CLIP_RULE, seen[0])
+
+
 class BareLetters(unittest.TestCase):
     """13/12/2026, bai609f: Qwen viết «A and B hug the bicycle» ở lời tả clip, chữ trần lọt vào kịch bản."""
 

@@ -45,6 +45,8 @@ IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
 CLEAN = ("Every person has a normal body with exactly two arms and two hands at all times. "
          "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen.")
 KEEP_CAP = "The old grandfather keeps his flat cap on his own head for the whole shot."
+KEEP_STILL = "Each movement is small and stays in place, and every object keeps the same shape from the first frame to the last."
+QUIET_PET = "Only the person speaks; the animal stays quiet with its mouth closed."
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
@@ -243,7 +245,8 @@ def lesson_body(key, seed):
     if part[0] == "c":
         i = int(part[1:]) - 1; c = shots[i]
         cap = f" {KEEP_CAP}" if books.has(c["who"] or shots[0]["who"], "arthur") else ""
-        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN}{cap}{reviewer_hint(key)} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
+        quiet = f" {QUIET_PET}" if any(books.base(w) in books.PETS for w in (c["who"] or shots[0]["who"])) else ""
+        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {KEEP_STILL}{quiet}{cap}{reviewer_hint(key)} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}

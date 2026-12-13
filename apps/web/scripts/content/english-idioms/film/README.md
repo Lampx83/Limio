@@ -17,6 +17,11 @@ Lời thầy nhắn phiên Vidgen, chuyển qua phiên điều phối: «1 đế
 - Đổi kịch bản hay câu lệnh: thử trên vài khung trước, giữ khung đã soát đạt.
 - Đo trước và sau: `python3 do_anh.py ~/idiom-film/books-film.log [từ-dòng]`.
 
+## Ý chính phải nhìn thấy được (13/12/2026, từ đợt người chê)
+
+- `book_gen.PICTURE_RULE` và `CLIP_RULE` đi vào mọi đề mới và đề viết lại: ý chính là tư thế to, không dựa vào vật nhỏ cầm tay, rót nước, khẩu hình, đuổi bắt, dây quấn; clip chỉ một cử động nhỏ tại chỗ.
+- Cảnh đã viết sẵn mà chưa vẽ: `python3 loc_canh.py liet-ke 200` để Qwen chỉ ra cảnh nghi vấn, người viết đề mới, rồi `python3 loc_canh.py ap de.json`. Đừng để Qwen tự viết lại, và đừng chặn bằng từ khoá.
+
 ## Clip phim sách (13/12/2026)
 
 Clip đứng cuối danh sách của `book_keys.py`; từ tối 13/12/2026 (thầy) `worker.admit` chỉ cho quay clip của cảnh mà ảnh đã được người duyệt bấm [Đạt] đúng bản đang có (máy chấm đạt chưa tính), mỗi lúc `CLIP_AHEAD` = 8 đoạn; cảnh chưa duyệt thì việc quay đang xếp hàng bị huỷ, clip đã làm giữ nguyên. Clip dựng xong được soát khi dồn đủ `CLIP_BACKLOG` = 4 đoạn (hoặc lúc máy rảnh).
