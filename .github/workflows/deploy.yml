@@ -112,7 +112,7 @@ jobs:
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH_API: https://api.github.com/repos/${{ github.repository }}/branches/main
+          DEPLOY_RUNS_API: https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy.yml/runs?branch=main&per_page=30
           RUNS_API: https://api.github.com/repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}&per_page=1
           WORKFLOW_API: https://api.github.com/repos/${{ github.repository }}/actions/workflows/ci.yml
         run: |
@@ -121,32 +121,37 @@ jobs:
           # first version of this gate silently treated that failure as "no CI
           # run exists" and deployed anyway.
 
-          # Commit này còn là đầu nhánh main không?
+          # Lượt này còn cần không?
           #
           # Push liên tiếp là chuyện bình thường ở đây. Khi có commit mới, CI của
           # commit cũ bị huỷ (ci.yml đặt cancel-in-progress), và lượt deploy cũ
           # ngồi chờ tới 20 phút một kết quả sẽ không bao giờ tới, rồi đỏ — trong
           # khi lượt deploy mới xếp hàng phía sau vì deploy-prod không cho chạy
-          # song song. Tức là mỗi lần push nhanh tay lại mất thêm 20 phút và một
-          # dấu X đỏ, cho một tình huống hoàn toàn bình thường.
+          # song song. Nên lượt cũ được bỏ qua.
           #
-          # Commit cũ thì bỏ qua luôn: commit mới đã chở nội dung của nó rồi.
+          # Nhưng CHỈ bỏ khi đã có lượt deploy MỚI HƠN sẽ chở nội dung của nó.
+          # Xem đầu nhánh main là chưa đủ: commit chỉ đụng tài liệu hay
+          # apps/web/scripts không sinh lượt deploy nào, nên bỏ lượt này thì không
+          # còn ai chở (13/12/2026: PR 482 nâng Next 15 đã merge, GitHub báo
+          # thành công, mà hai máy vẫn chạy bản cũ).
           is_superseded() {
             b=$(mktemp)
             c=$(curl -sS -o "$b" -w '%{http_code}' \
                   -H "Authorization: Bearer ${GH_TOKEN}" \
                   -H "Accept: application/vnd.github+json" \
-                  "$BRANCH_API" || echo 000)
-            tip=""
-            [ "$c" = "200" ] && tip=$(jq -r '.commit.sha // ""' "$b")
+                  "$DEPLOY_RUNS_API" || echo 000)
+            newer=0
+            # Lượt mới hơn đã huỷ hoặc hỏng thì không chở được gì.
+            [ "$c" = "200" ] && newer=$(jq -r --argjson me "$GITHUB_RUN_NUMBER" \
+              '[.workflow_runs[] | select(.run_number > $me and (.status != "completed" or .conclusion == "success"))] | length' "$b")
             rm -f "$b"
-            # Không đọc được đầu nhánh thì coi như KHÔNG bị thay thế: thà chờ CI
+            # Không đọc được danh sách thì coi như KHÔNG bị thay thế: thà chờ CI
             # rồi báo đỏ, còn hơn lặng lẽ bỏ qua một lượt deploy thật.
-            [ -n "$tip" ] && [ "$tip" != "$GITHUB_SHA" ]
+            [ "${newer:-0}" -gt 0 ]
           }
 
           if is_superseded; then
-            echo "::notice::main đã có commit mới hơn — bỏ qua lượt deploy của $GITHUB_SHA"
+            echo "::notice::đã có lượt deploy mới hơn — bỏ qua lượt deploy của $GITHUB_SHA"
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -209,7 +214,7 @@ jobs:
                 echo "CI xanh — tiếp tục deploy"; exit 0
               fi
               if [ "$concl" = "cancelled" ] && is_superseded; then
-                echo "::notice::CI bị huỷ vì có commit mới hơn — bỏ qua lượt deploy này"
+                echo "::notice::CI bị huỷ và đã có lượt deploy mới hơn — bỏ qua lượt này"
                 echo "skip=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi

@@ -200,8 +200,14 @@ class Take(unittest.TestCase):
 
 
 class Send224(unittest.TestCase):
-    def row(self, uid, item, text, done=False, src="duyetm/f-bai606a-F-0123456789.jpg", at="2026-12-13T10:00:00Z"):
-        return {"key": f"content-note:english-idioms:{uid}", "value": json.dumps(dict(item=item, src=src, text=text, done=done, createdAt=at, label="x", author="y"))}
+    def row(self, uid, item, text, done=False, verified=True, src="duyetm/f-bai606a-F-0123456789.jpg", at="2026-12-13T10:00:00Z"):
+        return {"key": f"content-note:english-idioms:{uid}", "value": json.dumps(dict(item=item, src=src, text=text, done=done, createdAt=at, label="x", author="y", **({"verified": True} if verified else {})))}
+
+    def test_a_rejection_waits_until_someone_has_checked_it(self):
+        rows = [self.row("a", "bai606a:frame-F", "[Không đạt] gói bim bim không có hãng", verified=False),
+                self.row("b", "bai606a:frame-T", "[Đạt] ảnh", done=True, verified=False),
+                self.row("c", "bai606a:frame-P", "[Không đạt] có cốc trong nồi", at="2026-12-13T11:00:00Z")]
+        self.assertEqual([n["note"] for n in gop_y_224.to_send(rows, sent={})], ["b", "c"])
 
     def test_only_open_rejections_and_approvals_are_sent_oldest_first(self):
         rows = [self.row("b", "bai606a:frame-F", "[Không đạt] mờ", at="2026-12-13T11:00:00Z"),
