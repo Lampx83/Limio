@@ -1,6 +1,7 @@
 """Chạy: python3 -m unittest test_soat (trong thư mục film). Soát khung, clip và quyết định sinh lại; không gọi mạng."""
 import os
 import unittest
+from unittest import mock
 
 import soat
 from lessons import FRAMES, LESSON_FILMS
@@ -8,6 +9,32 @@ from lessons import FRAMES, LESSON_FILMS
 
 def seen(people, animals=0, numbers=(), text=False):
     return {"people": people, "animals": animals, "numbers": list(numbers), "text": text}
+
+
+class WritingOnPaper(unittest.TestCase):
+    """13/12/2026: tờ hoá đơn to đầy chữ méo (bai606a-den, «BREELETON») vẫn đạt, rồi clip giữ nguyên chữ suốt nửa đầu."""
+
+    def inspect(self, img, words):
+        film = {"bai999z": {"shots": [{"who": [], "img": img}]}}
+        asked = []
+        def look(jpeg, question=soat.ASK):
+            asked.append(question)
+            return {"words": words} if question == soat.ASK_WRITING else {}
+        with mock.patch.dict(soat.LESSON_FILMS, film), mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
+             mock.patch.object(soat, "arthur_capless", lambda *a: False), mock.patch.object(soat, "arthur_bushy", lambda *a: False), \
+             mock.patch.object(soat, "has_child", lambda k: False), mock.patch.dict(soat.EXPECT, {}, clear=False):
+            return soat.inspect("bai999z-den", "x.png"), soat.ASK_WRITING in asked
+
+    def test_words_on_a_big_paper_fail_the_picture(self):
+        self.assertEqual(self.inspect("she balances a giant paper bill; exactly one person", "BREELETON"), ([soat.SCRIBBLE], True))
+        self.assertEqual(self.inspect("she holds a big book; exactly one person", ["Puosiud", "siurtes"]), ([soat.SCRIBBLE], True))
+
+    def test_plain_shapes_pass(self):
+        self.assertEqual(self.inspect("she holds a card; exactly one person", ""), ([], True))
+        self.assertEqual(self.inspect("she holds a card; exactly one person", ["8", "a"]), ([], True))
+
+    def test_scenes_without_paper_are_not_asked(self):
+        self.assertEqual(self.inspect("she kicks a ball; exactly one person", "STOP"), ([], False))
 
 
 class SpeechCheckWhere(unittest.TestCase):

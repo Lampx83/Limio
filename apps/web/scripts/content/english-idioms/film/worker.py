@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
 import books
+import kiem_de
 import live_books
 import soat
 import ship
@@ -251,6 +252,9 @@ def is_outfit(key):
     return key.startswith("nv_") and bool(books.VARIANT.match(key[3:]))
 
 
+BLANK_PAPER = "All papers, cards, books and signs are blank, showing only plain coloured shapes."
+
+
 def frame_parts(key):
     """Lời tả và ảnh mẫu (tối đa 3, ảnh đầu quyết định khổ) của một khung phim bài: dùng chung cho 232 và hàng Vidgen."""
     if is_outfit(key):                                              # chân dung đổi trang phục: một ảnh mẫu là chân dung gốc
@@ -266,7 +270,8 @@ def frame_parts(key):
            "a little short neat grey hair shows just above his ears, and his white beard is short and neatly trimmed") if books.has(c["who"], "arthur") or books.has(shots[0]["who"], "arthur") else ""
     keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
             (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
-    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.",
+    blank = f" {BLANK_PAPER}" if kiem_de.has_paper(c["img"]) else ""
+    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.{blank}",
             refs[:3])
 
 

@@ -10,6 +10,15 @@ DANGER = re.compile(r"\b(?:stand(?:s|ing)? (?:up )?on (?:a|an|the|her|his) (?:[\
 SHORT = re.compile(r" (?:in|with|wearing) ")
 # Rộng hơn DANGER: cảnh có trẻ em mà dính một trong các thứ này thì không vẽ, không dựng clip, đến khi viết lại (13/12/2026: 4 ảnh đã «đạt»
 # có trẻ cạnh bếp, lò và dưới tấm ván). Thà giữ nhầm một cảnh lành còn hơn vẽ một cảnh nguy hiểm.
+# Đồ vật máy hay vẽ đầy chữ méo (13/12/2026)
+PAPER = re.compile(r"\b(?:papers?|bills?|letters?|signs?|posters?|maps?|newspapers?|notes?|cards?|charts?|lists?|tickets?|menus?|calendars?|labels?|banners?|"
+                   r"boards?|sheets?|screens?|envelopes?|receipts?|certificates?|scrolls?|books?|magazines?)\b", re.I)
+
+
+def has_paper(img):
+    return bool(PAPER.search((img or "").rpartition("; exactly ")[0] or img or ""))
+
+
 HAZARD = re.compile(r"\b(?:stove|oven|flames?|campfire|candles?|boiling|kettle|knife|climb\w*|ladder|roof|cliff|slope|branch|plank|beam|up high|"
                     r"top shelf|high shelf|leaps?|sleeping (?:[\w-]+ )?doll|doll (?:lying|on the (?:floor|ground))|wade\w*|hang(?:s|ing)? from|edge of (?:a|the) (?!\w*\s*(?:table|desk|bed|rug|sofa))\w+|"
                     r"(?:stands?|standing|balanc\w+) on (?:a|an|the) (?:[\w-]+ ){0,2}?(?:chair|stool|wall|fence|box|table|log|rock))\b", re.I)
