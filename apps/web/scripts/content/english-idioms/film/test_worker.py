@@ -457,5 +457,28 @@ class AskByIdTest(unittest.TestCase):
         self.assertEqual(self.failed, ["k7"])                       # không trả về nghĩa là ảnh không còn
 
 
+class HeldSceneTest(unittest.TestCase):
+    """Cảnh trẻ em có thể gặp nguy: không gửi vẽ khung, không dựng clip, ảnh đang vẽ dở cũng không nhận (13/12/2026)."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.st, worker.IMAGES_VIA, worker.HELD, worker.save, worker.needs)
+        worker.HELD, worker.save, worker.needs = {"bai999a-F"}, lambda *a, **k: None, lambda k: None
+        self.paths = []
+        worker.call = lambda method, path, body=None, **kw: self.paths.append(path) or {"items": [{"id": "m1", "state": "done"}]}
+        worker.IMAGES_VIA, worker.st = "vidgen", {"bai999a-F": {"img": "m1"}}
+
+    def tearDown(self):
+        worker.call, worker.st, worker.IMAGES_VIA, worker.HELD, worker.save, worker.needs = self.old
+
+    def test_the_frame_and_the_clip_made_from_it_are_blocked(self):
+        self.assertTrue(worker.blocked("bai999a-F"))
+        self.assertTrue(worker.blocked("bai999a-c2"))               # clip thứ 2 dựng từ khung F
+
+    def test_a_picture_already_being_drawn_is_dropped(self):
+        with contextlib.redirect_stdout(io.StringIO()): worker.pump_images(["bai999a-F"])
+        self.assertNotIn("bai999a-F", worker.st)
+        self.assertFalse(any("/file" in p for p in self.paths))
+
+
 if __name__ == "__main__":
     unittest.main()

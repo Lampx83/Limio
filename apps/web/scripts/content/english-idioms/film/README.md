@@ -16,3 +16,14 @@ Lời thầy nhắn phiên Vidgen, chuyển qua phiên điều phối: «1 đế
 - Máy phim tự đổi đề khi một khung trượt từ 3 lần; trượt liền 5 lần thì nghỉ 6 giờ.
 - Đổi kịch bản hay câu lệnh: thử trên vài khung trước, giữ khung đã soát đạt.
 - Đo trước và sau: `python3 do_anh.py ~/idiom-film/books-film.log [từ-dòng]`.
+
+## Trẻ em và cảnh nguy hiểm (13/12/2026)
+
+Thầy: không vẽ trẻ em trong cảnh nguy hiểm. Sáng 13/12 có 4 ảnh được máy soát cho đạt mà trẻ đứng cạnh bếp, lò hay dưới tấm ván. Ba lớp chặn:
+
+1. `kiem_de.hazard` xét đề ảnh và lời tả clip (before, after). Cảnh dính bếp, lò, nến, thang, ghế đẩu, kệ cao, mái nhà, ván, vật trên đầu trẻ
+   thì máy phim giữ lại: không vẽ, không dựng clip, đến khi viết lại. Test `test_chu_tran` không cho kịch bản như vậy vào git.
+2. `doi_canh` không nhận cảnh viết lại còn dính; viết lại lần hai dùng `anew=True` để Qwen không nhìn hình cũ.
+3. `soat.ASK` hỏi thêm: trẻ đứng cạnh lò mở, bếp đang đun, ghế cao, vật dài nặng trên đầu.
+
+Thêm hay sửa kịch bản thì chạy test. Ảnh đã đạt vẫn nên xem bằng mắt: máy soát có thể sót.

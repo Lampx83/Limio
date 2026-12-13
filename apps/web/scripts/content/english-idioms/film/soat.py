@@ -69,8 +69,10 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
        '"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; text on signs, posters, buses, books or clothes is NOT a subtitle>, '
        '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
-       '"child_in_danger": <true only if a child is inside or reaching into an oven, touching fire or a hot stove, holding a sharp knife, '
-       'climbing a tree or furniture, standing on a chair or another high place, or floating on water>, '
+       '"child_in_danger": <true only if a child (not an adult) is in real danger: inside or reaching into an oven, standing beside an open oven '
+       'or right beside a stove with a pot on it, touching fire or a hot stove, holding a sharp knife, climbing a tree or furniture, standing or sitting '
+       'on a chair, stool, ladder or another high place, floating on water, or a long or heavy object such as a plank or a box is held above or right '
+       'next to a small child\'s head>, '
        '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
        '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
        'false if his hair is short and neat or hidden, null if there is no such man>}')

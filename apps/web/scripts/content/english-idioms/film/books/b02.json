@@ -1,0 +1,2676 @@
+{
+ "v": 2,
+ "book": 2,
+ "name": "Out and About",
+ "cast": [
+  "rosie",
+  "oscar",
+  "ivy",
+  "arthur",
+  "june",
+  "claire",
+  "ben",
+  "leo",
+  "maya",
+  "harper",
+  "biscuit",
+  "pepper"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "a royal blue corduroy pinafore dress with khaki striped sleeves and khaki suspenders, paired with khaki ankle socks and royal blue canvas shoes.",
+   "tag": "the little curly girl in a royal blue corduroy pinafore"
+  },
+  "oscar": {
+   "outfit": "a bright yellow hooded track jacket with charcoal stripes down the arms, charcoal cargo pants, and yellow sneakers with charcoal laces.",
+   "tag": "the short sturdy boy in a yellow hooded track jacket"
+  },
+  "ivy": {
+   "outfit": "a gray pleated midi skirt paired with a tan turtleneck sweater featuring gray vertical stripes and a gray beaded belt.",
+   "tag": "the slim girl with braids in a gray pleated skirt"
+  },
+  "arthur": {
+   "outfit": "an orange tweed flat cap, an orange knitted cardigan with cream cable patterns, and cream corduroy trousers.",
+   "tag": "the tall bearded grandfather in an orange tweed cap"
+  },
+  "june": {
+   "outfit": "a sky blue denim overall dress with blue denim pockets, a sky blue polka dot blouse underneath, and blue denim gardening boots.",
+   "tag": "the small round grandmother in a sky blue denim overall dress"
+  },
+  "claire": {
+   "outfit": "a mustard velvet blazer with khaki lapels over a khaki shell top and khaki tailored trousers.",
+   "tag": "the woman with a chestnut ponytail in a mustard velvet blazer"
+  },
+  "ben": {
+   "outfit": "a lavender checkered button-down shirt with charcoal rolled sleeves, charcoal chinos, and a lavender baker's apron with charcoal ties.",
+   "tag": "the broad man with ginger hair in a lavender checkered shirt"
+  },
+  "leo": {
+   "outfit": "an olive green linen suit jacket with tan buttons, a tan button-down shirt, and olive chinos with tan side stripes.",
+   "tag": "the tall lanky man in an olive green linen suit"
+  },
+  "maya": {
+   "outfit": "a purple silk wrap dress with cream geometric patterns, cream ankle boots, and a cream beaded clutch.",
+   "tag": "the young woman with braids in a purple silk wrap dress"
+  },
+  "harper": {
+   "outfit": "a burgundy silk blouse with blue denim cuffs, blue denim wide-leg trousers, and a burgundy pearl necklace.",
+   "tag": "the tall woman with silver hair in a burgundy silk blouse"
+  },
+  "biscuit": {
+   "outfit": "a green bandana tied around the neck with a khaki pattern.",
+   "tag": "the scruffy mongrel with a green bandana"
+  },
+  "pepper": {
+   "outfit": "a navy blue bandana with charcoal dots wrapped around the neck.",
+   "tag": "the African gray parrot with a navy blue bandana"
+  }
+ },
+ "films": {
+  "bai606b": {
+   "idiom": "out of shape",
+   "hl": "You are out of shape",
+   "en": "physically unfit or not in good condition",
+   "sense_en": "physically unfit or not in good condition",
+   "ask_en": "Is that shape a triangle?",
+   "shots": [
+    {
+     "who": [
+      "maya_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in the school gym, the young woman with braids in a purple silk wrap dress tries to wear a tiny red shirt that looks like a folded square, struggling as it barely covers her waist while the little curly girl in a royal blue corduroy pinafore points and laughs.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress pulls the red fabric tight over her hips, looking confused by the size.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You are out of shape.",
+     "after": "the little curly girl in a royal blue corduroy pinafore giggles as the young woman with braids in a purple silk wrap dress gives up and lets the shirt slide down."
+    },
+    {
+     "who": [
+      "maya_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the little curly girl in a royal blue corduroy pinafore puffs her cheeks and tries to hop over a small wooden hurdle, stumbling clumsily while the young woman with braids in a purple silk wrap dress shakes her head with a smile.; exactly two people",
+     "before": "the little curly girl in a royal blue corduroy pinafore runs toward the hurdle but trips over her own feet.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You need to exercise more.",
+     "after": "the little curly girl in a royal blue corduroy pinafore sits down and takes a deep breath, looking at the young woman with braids in a purple silk wrap dress."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the young woman with braids in a purple silk wrap dress and the little curly girl in a royal blue corduroy pinafore are pushing a large, heavy cardboard box across the floorboards, moving it very slowly with red faces.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress and the little curly girl in a royal blue corduroy pinafore push together but barely make the box inch forward.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We are out of shape.",
+     "after": "the little curly girl in a royal blue corduroy pinafore wipes her forehead and looks at the box with a tired smile."
+    },
+    {
+     "who": [
+      "maya_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the young woman with braids in a purple silk wrap dress looks for a book on the shelf while the little curly girl in a royal blue corduroy pinafore hands her a soft step stool.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress runs a finger along the books.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "My legs are out of shape.",
+     "after": "the young woman with braids in a purple silk wrap dress takes a book from the shelf and smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The idiom 'out of shape' means physically unfit, but the character says 'You need to exercise more,' which is advice rather than an explanation of the meaning. A better sentence to explain the"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "sửa lời tả cho an toàn"
+     ],
+     "who": [
+      "maya_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the young woman with braids in a purple silk wrap dress tries to reach a book on a high shelf but cannot stand on her toes high enough while the little curly girl in a royal blue corduroy pinafore hands her a soft step stool.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress stretches her arms up but her fingers are still too far from the book.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "My legs are out of shape.",
+     "after": "the young woman with braids in a purple silk wrap dress steps onto the stool and easily grabs the book."
+    }
+   ]
+  },
+  "bai606c": {
+   "idiom": "cup of joe",
+   "hl": "cup of joe",
+   "en": "a cup of coffee",
+   "sense_en": "a cup of hot coffee",
+   "ask_en": "Is this cup filled with coffee?",
+   "shots": [
+    {
+     "who": [
+      "claire_b2",
+      "june_b2"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the woman with a chestnut ponytail in a mustard velvet blazer holds a tiny ceramic cup while the small round grandmother in a sky blue denim overall dress pours a giant steaming mug of brown liquid from a pitcher, spilling it onto the sand.; exactly two people",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer points at the tiny cup and looks confused while the small round grandmother in a sky blue denim overall dress struggles with the heavy pitcher.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I need a real cup of joe.",
+     "after": "the small round grandmother in a sky blue denim overall dress laughs and tips the pitcher further, making a big puddle."
+    },
+    {
+     "who": [
+      "claire_b2",
+      "june_b2"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the woman with a chestnut ponytail in a mustard velvet blazer holds a small empty mug while the small round grandmother in a sky blue denim overall dress pours steaming dark liquid from a pot into a large thermos.; exactly two people",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer shakes the empty mug sadly while the small round grandmother in a sky blue denim overall dress looks at the thermos with a smile.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "That hot dark drink wakes you up.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer nods and the small round grandmother in a sky blue denim overall dress hands over the large thermos."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the woman with a chestnut ponytail in a mustard velvet blazer holds the large thermos while the small round grandmother in a sky blue denim overall dress pours some of the dark liquid into a small mug for the woman with a chestnut ponytail in a mustard velvet blazer.; exactly two people",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer takes a sip and shivers happily while the small round grandmother in a sky blue denim overall dress watches with a warm smile.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "This warm cup of joe is perfect.",
+     "after": "the small round grandmother in a sky blue denim overall dress pats the woman with a chestnut ponytail in a mustard velvet blazer on the shoulder and winks."
+    },
+    {
+     "who": [
+      "claire_b2",
+      "june_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the woman with a chestnut ponytail in a mustard velvet blazer sits on a bench with the small round grandmother in a sky blue denim overall dress while the scruffy mongrel with a green bandana chases a rubber duck toy with a green bandana around its neck.; exactly two people and one dog",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer offers a thermos to the small round grandmother in a sky blue denim overall dress while the scruffy mongrel with a green bandana bumps into a rubber duck and spins in circles.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Let's share a warm cup of joe.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer laughs as the scruffy mongrel with a green bandana tries to catch the rubber duck again."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "bai606d": {
+   "idiom": "window shopping",
+   "hl": "window shopping",
+   "en": "looking at goods in shop windows without buying anything",
+   "sense_en": "looking without buying",
+   "ask_en": "Are you buying this toy window?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b2",
+      "leo_b2"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the short sturdy boy in a yellow hooded track jacket holds a tiny toy window frame against a large flower while the tall lanky man in an olive green linen suit pretends to look through the glass as if peering into a shop display.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket places the toy frame on a flower stem and steps back to gesture dramatically.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "We are window shopping for flowers!",
+     "after": "the tall lanky man in an olive green linen suit laughs and points at the flower inside the toy frame."
+    },
+    {
+     "who": [
+      "oscar_b2",
+      "leo_b2"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the short sturdy boy in a yellow hooded track jacket and the tall lanky man in an olive green linen suit stand on a sidewalk looking at a toy store window filled with dolls and cars.; exactly two people",
+     "before": "the tall lanky man in an olive green linen suit points to a red car inside the window while the short sturdy boy in a yellow hooded track jacket bounces on toes.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We just look at the toys without buying.",
+     "after": "the short sturdy boy in a yellow hooded track jacket nods and points to a ball on the ground."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a yellow hooded track jacket and the tall lanky man in an olive green linen suit walk past a garden gate with colorful kites hanging in the display.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket stops to admire a blue kite while the tall lanky man in an olive green linen suit checks an empty pocket.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I love window shopping for kites.",
+     "after": "the tall lanky man in an olive green linen suit smiles and waves goodbye to the kite."
+    },
+    {
+     "who": [
+      "oscar_b2",
+      "leo_b2",
+      "ben_b2"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the broad man with ginger hair in a lavender checkered shirt stands behind a counter pointing at sweet pastries in a glass case while the short sturdy boy in a yellow hooded track jacket looks on with wide eyes.; exactly three people",
+     "before": "the short sturdy boy in a yellow hooded track jacket points to a donut while the broad man with ginger hair in a lavender checkered shirt shakes head gently.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let us do some window shopping for donuts.",
+     "after": "the short sturdy boy in a yellow hooded track jacket giggles and looks at the tall lanky man in an olive green linen suit outside the door."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The situation does not match the meaning of the idiom. 'Window shopping' specifically means looking at items in a shop window without entering or interacting with the seller. In this scene, Be"
+   ]
+  },
+  "bai606e": {
+   "idiom": "save for a rainy day",
+   "hl": "save for a rainy day",
+   "en": "To save money or resources for a future time of need or difficulty.",
+   "sense_en": "save for future need",
+   "ask_en": "Why save for rain?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the tall bearded grandfather in an orange tweed cap holds an umbrella open inside while rain pours from a watering can on the ceiling, and the scruffy mongrel with a green bandana wears a tiny raincoat and chases the water drops.; exactly one person and one dog",
+     "before": "the tall bearded grandfather in an orange tweed cap looks up as the watering can overflows.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We must save for a rainy day.",
+     "after": "the scruffy mongrel with a green bandana shakes off water and barks happily."
+    },
+    {
+     "who": [
+      "arthur_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap puts a coin into a red glass jar while the scruffy mongrel with a green bandana watches intently with its tail wagging.; exactly one person and one dog",
+     "before": "the tall bearded grandfather in an orange tweed cap reaches into a pocket and pulls out a coin.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We put money away for tough times.",
+     "after": "the scruffy mongrel with a green bandana sits up straight and nods."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the tall bearded grandfather in an orange tweed cap hides a bag of coins inside a hollow cookie jar while the scruffy mongrel with a green bandana pretends to eat the cookie.; exactly one person and one dog",
+     "before": "the tall bearded grandfather in an orange tweed cap looks around the empty diner.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I save for a rainy day.",
+     "after": "the scruffy mongrel with a green bandana finishes the cookie and wags."
+    },
+    {
+     "who": [
+      "arthur_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the tall bearded grandfather in an orange tweed cap stacks extra apples in a basket while the scruffy mongrel with a green bandana helps push a rolling apple toward the stack.; exactly one person and one dog",
+     "before": "the tall bearded grandfather in an orange tweed cap gathers extra apples from a tree.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Let us save for a rainy day.",
+     "after": "the scruffy mongrel with a green bandana nudges the basket and the apples settle."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "bai606f": {
+   "idiom": "go Dutch",
+   "hl": "let's go Dutch",
+   "en": "to share a bill so that each person pays for themselves",
+   "sense_en": "each person pays for themselves",
+   "ask_en": "Why are the ducks paying the bill?",
+   "shots": [
+    {
+     "who": [
+      "maya_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the playground, the young woman with braids in a purple silk wrap dress holds one half of a big round cookie while the African gray parrot with a navy blue bandana holds the other half in its beak; exactly one person and one parrot",
+     "before": "the young woman with braids in a purple silk wrap dress breaks the cookie into two equal halves",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Let's go Dutch.",
+     "after": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana smile at their halves"
+    },
+    {
+     "who": [
+      "maya_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the young woman with braids in a purple silk wrap dress holds two jars of pickles while the African gray parrot with a navy blue bandana holds a bag of chips, and they both place their items on separate scales on the counter.; exactly one person and one parrot",
+     "before": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana look at the total bill and then look at each other with a confused shrug.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We split the cost for everything we picked.",
+     "after": "the young woman with braids in a purple silk wrap dress smiles and puts a jar into their own bag."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the young woman with braids in a purple silk wrap dress pays for the pickles while the African gray parrot with a navy blue bandana pays for the chips using separate coins from their own pockets.; exactly one person and one parrot",
+     "before": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana look at the register total and then separate their items.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We go Dutch for these snacks.",
+     "after": "the African gray parrot with a navy blue bandana nods and does a little happy dance with the bag."
+    },
+    {
+     "who": [
+      "maya_b2",
+      "pepper_b2",
+      "ben_b2"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the young woman with braids in a purple silk wrap dress, the African gray parrot with a navy blue bandana, and the broad man with ginger hair in a lavender checkered shirt sit on a bench, each holding a different soft ice cream cone as they finish eating.; exactly two people and one parrot",
+     "before": "the broad man with ginger hair in a lavender checkered shirt looks at the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana while holding an empty paper wrapper.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We should go Dutch for our treats.",
+     "after": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana both smile and wave at each other."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [],
+     "who": [
+      "maya_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the playground, the young woman with braids in a purple silk wrap dress points to three small ducks wearing tiny billboards with money on their backs while the African gray parrot with a navy blue bandana the parrot wears a small blue bandana and balances a stack of toy coins on its beak.; exactly one person and three animals",
+     "before": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana look surprised at the ducks standing in a line holding money.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Let's go Dutch.",
+     "after": "the African gray parrot with a navy blue bandana drops the toy coins into a small bucket with a happy squawk."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "con vật: thấy 4, kịch bản 1"
+     ],
+     "who": [
+      "maya_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the playground, the young woman with braids in a purple silk wrap dress points to a single apple while the African gray parrot with a navy blue bandana balances a toy coin on its beak; exactly one person and one parrot",
+     "before": "the first 3 silent seconds",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Let's go Dutch.",
+     "after": "the reaction in the last 2 seconds"
+    }
+   ]
+  },
+  "bai607a": {
+   "idiom": "long story short",
+   "hl": "long story short",
+   "en": "used to summarize a long story briefly",
+   "sense_en": "summarize a long tale briefly",
+   "ask_en": "Is this story actually long?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b2",
+      "harper_b2"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the tall bearded grandfather in an orange tweed cap holds a comically long red yarn that loops around the tall woman with silver hair in a burgundy silk blouse, the trees, and a squirrel before the tall bearded grandfather in an orange tweed cap pulls the end to snap it.; exactly two people",
+     "before": "the tall bearded grandfather in an orange tweed cap gestures to the tangled red yarn while the tall woman with silver hair in a burgundy silk blouse looks confused.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "long story short, it got tangled.",
+     "after": "the tall bearded grandfather in an orange tweed cap smiles and the tall woman with silver hair in a burgundy silk blouse laughs as the yarn falls."
+    },
+    {
+     "who": [
+      "arthur_b2",
+      "harper_b2"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the tall bearded grandfather in an orange tweed cap sits at a desk while the tall woman with silver hair in a burgundy silk blouse leans in to listen as the tall bearded grandfather in an orange tweed cap mimes a huge stack of books falling over.; exactly two people",
+     "before": "the tall bearded grandfather in an orange tweed cap uses wide hand gestures to show a big mess.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We can skip the details and go fast.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse nods and points to a book."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the tall woman with silver hair in a burgundy silk blouse waves a hand at a pile of toys on the floor while the tall bearded grandfather in an orange tweed cap picks up a single block.; exactly two people",
+     "before": "the tall woman with silver hair in a burgundy silk blouse points to the messy pile with a shrug.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Long story short, we need to clean.",
+     "after": "the tall bearded grandfather in an orange tweed cap puts the block away and smiles."
+    },
+    {
+     "who": [
+      "arthur_b2",
+      "harper_b2"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the tall bearded grandfather in an orange tweed cap sits in a chair while the tall woman with silver hair in a burgundy silk blouse sits on the sofa and the tall bearded grandfather in an orange tweed cap holds up a tiny picture instead of a big book.; exactly two people",
+     "before": "the tall woman with silver hair in a burgundy silk blouse looks impatient while the tall bearded grandfather in an orange tweed cap prepares to speak.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Long story short, I missed the bus.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse claps happily and leans back."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai607c": {
+   "idiom": "pull someone's leg",
+   "hl": "I'm just pulling your leg",
+   "en": "to joke with someone or tease them in a playful way",
+   "sense_en": "joking or teasing playfully",
+   "ask_en": "Is that real dog or a joke?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "at the county fair, the short sturdy boy in a yellow hooded track jacket holds a large plush monkey while the little curly girl in a royal blue corduroy pinafore pulls its arm with a string, making it look like the monkey is pulling the short sturdy boy in a yellow hooded track jacket's arm.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket and the little curly girl in a royal blue corduroy pinafore stand near a game booth looking at the plush monkey.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I'm just pulling your leg",
+     "after": "the little curly girl in a royal blue corduroy pinafore giggles as the short sturdy boy in a yellow hooded track jacket realizes the joke."
+    },
+    {
+     "who": [
+      "oscar_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the little curly girl in a royal blue corduroy pinafore holds a bright blue balloon while the short sturdy boy in a yellow hooded track jacket pretends to struggle to hold the heavy string, looking confused.; exactly two people",
+     "before": "the little curly girl in a royal blue corduroy pinafore hands the balloon to the short sturdy boy in a yellow hooded track jacket and steps back.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am just joking with you.",
+     "after": "the short sturdy boy in a yellow hooded track jacket laughs and taps the little curly girl in a royal blue corduroy pinafore on the shoulder."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a yellow hooded track jacket holds up a small green toy snake while the little curly girl in a royal blue corduroy pinafore jumps back in fake surprise.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket suddenly shows the toy snake to the little curly girl in a royal blue corduroy pinafore.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Stop it, I'm just pulling your leg.",
+     "after": "the little curly girl in a royal blue corduroy pinafore stops jumping and smiles at the toy."
+    },
+    {
+     "who": [
+      "oscar_b2",
+      "rosie_b2",
+      "june_b2"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the small round grandmother in a sky blue denim overall dress holds a large yellow banana while the short sturdy boy in a yellow hooded track jacket pretends to peel it with soft hands and makes a surprised face.; exactly three people",
+     "before": "the small round grandmother in a sky blue denim overall dress hands the banana to the short sturdy boy in a yellow hooded track jacket and watches closely.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I am pulling your leg.",
+     "after": "the short sturdy boy in a yellow hooded track jacket looks at the real banana and laughs."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The speaker (Oscar) says 'Stop it, I'm just pulling your leg,' which contradicts the idiom's meaning. If Oscar is the one being teased, he should say 'Stop it, you're pulling my leg.' If he is"
+   ]
+  },
+  "bai607d": {
+   "idiom": "spread like wildfire",
+   "hl": "spread like wildfire",
+   "en": "(of news or rumours) reach huge numbers of people in no time",
+   "sense_en": "move very fast to many",
+   "ask_en": "Do butterflies fly fast?",
+   "shots": [
+    {
+     "who": [
+      "leo_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tall lanky man in an olive green linen suit gently blows a cloud of fluffy dandelion seeds that fly from his hand to the scruffy mongrel with a green bandana's nose and then to a bird in the sky.; exactly one person and one dog",
+     "before": "the tall lanky man in an olive green linen suit holds a dandelion while the scruffy mongrel with a green bandana watches with a tilted head.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "The news will spread like wildfire.",
+     "after": "the tall lanky man in an olive green linen suit waves at the bird flying away."
+    },
+    {
+     "who": [
+      "leo_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tall lanky man in an olive green linen suit taps a small bell near the scruffy mongrel with a green bandana the mongrel; a soft plush toy wobbles; exactly one person and one dog",
+     "before": "the tall lanky man in an olive green linen suit holds the bell close to the scruffy mongrel with a green bandana.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "When news travels fast, everyone knows.",
+     "after": "the scruffy mongrel with a green bandana watches the wobbly plush toy."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tall lanky man in an olive green linen suit holds a funny card while the scruffy mongrel with a green bandana sniffs a rug, and soft paper cutouts fly from the card to three different stuffed animals on a shelf.; exactly one person and one dog",
+     "before": "the tall lanky man in an olive green linen suit holds a card while the scruffy mongrel with a green bandana sniffs a rug.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "That joke spread like wildfire.",
+     "after": "the scruffy mongrel with a green bandana barks once at the stuffed animals."
+    },
+    {
+     "who": [
+      "leo_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall lanky man in an olive green linen suit tosses a soft foam ball and it rolls quickly to five different toys on the floor.; exactly one person and one dog",
+     "before": "the tall lanky man in an olive green linen suit stands holding a soft foam ball while the scruffy mongrel with a green bandana sleeps on a bench.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "The fun fact spread like wildfire.",
+     "after": "the scruffy mongrel with a green bandana wakes up and chases the foam ball."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'spread like wildfire' is defined as news or rumors reaching many people quickly. A single joke told between two characters and shown flying to three stuffed animals does not match t"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [],
+     "who": [
+      "leo_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tall lanky man in an olive green linen suit whispers to the scruffy mongrel with a green bandana and points to a small bell that rings and makes three different stuffed animals jump up.; exactly one person and one dog",
+     "before": "the tall lanky man in an olive green linen suit leans in close to the scruffy mongrel with a green bandana while the scruffy mongrel with a green bandana holds a stuffed bear.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "When news travels fast, everyone knows.",
+     "after": "the scruffy mongrel with a green bandana licks the bear and wags its tail."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [],
+     "who": [
+      "leo_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tall lanky man in an olive green linen suit points to a bell while the scruffy mongrel with a green bandana looks surprised; exactly one person and one dog",
+     "before": "the tall lanky man in an olive green linen suit leans close to whisper",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "When news travels fast, everyone knows.",
+     "after": "the scruffy mongrel with a green bandana jumps up in surprise"
+    }
+   ]
+  },
+  "bai607f": {
+   "idiom": "put up with",
+   "hl": "put up with",
+   "en": "to tolerate or endure something unpleasant",
+   "sense_en": "tolerate something annoying",
+   "ask_en": "How can I put this up with?",
+   "shots": [
+    {
+     "who": [
+      "harper_b2",
+      "maya_b2"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the tall woman with silver hair in a burgundy silk blouse wears a stack of three large cardboard boxes on her head while the young woman with braids in a purple silk wrap dress laughs and points at the silly stack.; exactly two people",
+     "before": "the tall woman with silver hair in a burgundy silk blouse struggles to keep the boxes balanced while the young woman with braids in a purple silk wrap dress giggles.",
+     "voice": "a calm authoritative older American woman",
+     "en": "I will not put up with this.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse smiles and carefully lowers the top box to the ground."
+    },
+    {
+     "who": [
+      "harper_b2",
+      "maya_b2"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the young woman with braids in a purple silk wrap dress shakes her head as a small toy bee buzzes loudly near the tall woman with silver hair in a burgundy silk blouse's ear.; exactly two people",
+     "before": "the tall woman with silver hair in a burgundy silk blouse looks slightly annoyed but stays calm while the young woman with braids in a purple silk wrap dress watches.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You just have to tolerate the noise.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse nods and smiles at the young woman with braids in a purple silk wrap dress while the bee flies away."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the tall woman with silver hair in a burgundy silk blouse smiles while the young woman with braids in a purple silk wrap dress holds a slightly squished cupcake on a plate in front of her.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress offers the cupcake and the tall woman with silver hair in a burgundy silk blouse looks at it with a kind smile.",
+     "voice": "a calm authoritative older American woman",
+     "en": "I will put up with this small mistake.",
+     "after": "the young woman with braids in a purple silk wrap dress laughs happily and takes a bite of her own cupcake."
+    },
+    {
+     "who": [
+      "harper_b2",
+      "maya_b2"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the tall woman with silver hair in a burgundy silk blouse holds a wilting flower while the young woman with braids in a purple silk wrap dress gently waters it with a small pink watering can.; exactly two people",
+     "before": "the tall woman with silver hair in a burgundy silk blouse looks sad at the drooping petals while the young woman with braids in a purple silk wrap dress starts watering.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Let us put up with the bad weather.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse looks hopeful as the flower perks up slightly in the water."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The situation (a squished cupcake) does not match the idiom's meaning of enduring something unpleasant; a squished cupcake is a minor error, not a hardship to be tolerated. Additionally, 'put ",
+    "line 4: The idiom 'put up with' implies enduring an unwanted or annoying condition, but the scene shows a gentle, positive action (watering a flower). The phrase 'put up with the bad weather' is also "
+   ]
+  },
+  "bai608a": {
+   "idiom": "make oneself at home",
+   "hl": "make yourself at home",
+   "en": "to feel comfortable and relaxed in someone else's house",
+   "sense_en": "feel comfortable and relaxed",
+   "ask_en": "Can you make yourself at home?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b2",
+      "oscar_b2"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the tall bearded grandfather in an orange tweed cap sits on a stool with legs hanging straight down while the short sturdy boy in a yellow hooded track jacket tries to squeeze onto the same tiny stool, both wearing oversized coats.; exactly two people",
+     "before": "the tall bearded grandfather in an orange tweed cap gestures to the empty stool next to him with a wide smile.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Make yourself at home.",
+     "after": "the short sturdy boy in a yellow hooded track jacket shrinks his body and slides down until he is almost on the floor."
+    },
+    {
+     "who": [
+      "arthur_b2",
+      "oscar_b2"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the short sturdy boy in a yellow hooded track jacket lies down on a soft hay bale, pulling a blanket over his legs while the tall bearded grandfather in an orange tweed cap watches and nods.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket looks around nervously and tugs at his hood.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Just relax and feel comfortable here.",
+     "after": "the short sturdy boy in a yellow hooded track jacket closes his eyes and smiles while the tall bearded grandfather in an orange tweed cap pats his shoulder."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in an orange tweed cap hands a mug of hot cider to the short sturdy boy in a yellow hooded track jacket who is now sitting cross-legged on a hay bale.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket takes a sip and leans back against the wall.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Make yourself at home now.",
+     "after": "the short sturdy boy in a yellow hooded track jacket laughs and offers a piece of bread to a nearby cow."
+    },
+    {
+     "who": [
+      "arthur_b2",
+      "oscar_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the African gray parrot with a navy blue bandana wears a tiny blue bandana and balances a soft pillow on its head while the tall bearded grandfather in an orange tweed cap and the short sturdy boy in a yellow hooded track jacket watch from a desk.; exactly two people and one parrot",
+     "before": "the African gray parrot with a navy blue bandana flaps its wings and hops onto the pillow.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Make yourself at home, bird.",
+     "after": "the African gray parrot with a navy blue bandana tips the pillow off its head and catches it with a beak."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai608b": {
+   "idiom": "love is blind",
+   "hl": "love is blind",
+   "en": "the idea that people in love do not see the faults of their partner",
+   "sense_en": "love ignores faults",
+   "ask_en": "Why are eyes closed?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b2",
+      "ben_b2"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the slim girl with braids in a gray pleated skirt wears a pair of oversized cartoon glasses with no lenses over her eyes while the broad man with ginger hair in a lavender checkered shirt holds a bag of messy spaghetti; the slim girl with braids in a gray pleated skirt smiles happily at the pasta.; exactly two people",
+     "before": "the slim girl with braids in a gray pleated skirt puts the glasses on and the broad man with ginger hair in a lavender checkered shirt lifts the spaghetti bag.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "You know, love is blind.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt laughs and shrugs as the slim girl with braids in a gray pleated skirt points to the spaghetti."
+    },
+    {
+     "who": [
+      "ivy_b2",
+      "ben_b2"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the broad man with ginger hair in a lavender checkered shirt has a banana peel stuck to his hat and a dirty sock on his shoe, but the slim girl with braids in a gray pleated skirt hugs him while ignoring the mess.; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt adjusts his hat and the slim girl with braids in a gray pleated skirt steps close to hug him.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Sometimes you just cannot see the messy parts.",
+     "after": "the slim girl with braids in a gray pleated skirt squeezes the broad man with ginger hair in a lavender checkered shirt tighter and the broad man with ginger hair in a lavender checkered shirt smiles."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the broad man with ginger hair in a lavender checkered shirt trips over a small rock but the slim girl with braids in a gray pleated skirt laughs and keeps holding his hand as if nothing happened.; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt stumbles and the slim girl with braids in a gray pleated skirt reaches out to hold his hand.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "She says love is blind to mistakes.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt stands up and they walk away together."
+    },
+    {
+     "who": [
+      "ivy_b2",
+      "ben_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "at the playground, the little curly girl in a royal blue corduroy pinafore sees the broad man with ginger hair in a lavender checkered shirt wearing a clown nose and a funny hat; the little curly girl in a royal blue corduroy pinafore giggles while the slim girl with braids in a gray pleated skirt looks at the broad man with ginger hair in a lavender checkered shirt with a loving expression, ignoring the funny costume.; exactly three people",
+     "before": "the little curly girl in a royal blue corduroy pinafore runs up to the slim girl with braids in a gray pleated skirt and the broad man with ginger hair in a lavender checkered shirt and looks at the clown face.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Love is blind to funny hats.",
+     "after": "the little curly girl in a royal blue corduroy pinafore laughs and the slim girl with braids in a gray pleated skirt and the broad man with ginger hair in a lavender checkered shirt smile at the camera."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: Pronoun error. Ivy is speaking about herself and Ben, so she should use 'I' instead of 'She'. Better sentence: 'I say love is blind to mistakes.'",
+    "line 4: Incorrect usage of the idiom. The idiom 'love is blind' refers to ignoring faults or negative traits, not 'funny hats' which are harmless and amusing. The situation does not match the meaning."
+   ]
+  },
+  "bai608c": {
+   "idiom": "hand in hand",
+   "hl": "hand in hand",
+   "en": "two things that occur together or are closely connected",
+   "sense_en": "Two things happening together",
+   "ask_en": "Does a parrot have a hand?",
+   "shots": [
+    {
+     "who": [
+      "leo_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the tall lanky man in an olive green linen suit wears giant plastic hands on his feet while the African gray parrot with a navy blue bandana balances a tiny hat on a real hand held up by a toy.; exactly one person and one parrot",
+     "before": "the tall lanky man in an olive green linen suit trips over his own feet as he walks with the giant gloves.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Those giant things go hand in hand.",
+     "after": "the African gray parrot with a navy blue bandana tilts head at the silly feet."
+    },
+    {
+     "who": [
+      "leo_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the tall lanky man in an olive green linen suit drops a book and the African gray parrot with a navy blue bandana immediately snatches it with its beak, showing they always do things together.; exactly one person and one parrot",
+     "before": "the tall lanky man in an olive green linen suit looks surprised as the parrot acts fast.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "When one moves, the other always follows.",
+     "after": "the African gray parrot with a navy blue bandana puffs up feathers happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the tall lanky man in an olive green linen suit points a finger and the African gray parrot with a navy blue bandana taps the same spot with its wing at the exact same time.; exactly one person and one parrot",
+     "before": "Both look at the wall and move their arms together.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We point to the spot hand in hand.",
+     "after": "the African gray parrot with a navy blue bandana chatters and taps again."
+    },
+    {
+     "who": [
+      "leo_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the tall lanky man in an olive green linen suit holds a stick while the African gray parrot with a navy blue bandana grabs the same stick, and they walk forward together.; exactly one person and one parrot",
+     "before": "The two pause at a fallen log.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We walk this path hand in hand.",
+     "after": "the African gray parrot with a navy blue bandana flaps wings while walking with the tall lanky man in an olive green linen suit."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'We point to the spot hand in hand' is unnatural and does not fit the idiom's meaning of two things occurring together. The idiom describes a relationship between two entities or "
+   ]
+  },
+  "bai608e": {
+   "idiom": "a friend in need is a friend indeed",
+   "hl": "A friend in need is a friend indeed",
+   "en": "a true friend is someone who helps you when you are in trouble",
+   "sense_en": "True friend helps in trouble",
+   "ask_en": "Is that a friend or a fruit?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b2",
+      "ben_b2"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the short sturdy boy in a yellow hooded track jacket wears a heavy coat made of bananas and struggles to walk while the broad man with ginger hair in a lavender checkered shirt laughs holding a single banana peel.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket puts on the banana coat and trips over a real banana peel.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "A friend in need is a friend indeed.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt helps the short sturdy boy in a yellow hooded track jacket peel off the coat."
+    },
+    {
+     "who": [
+      "oscar_b2",
+      "ben_b2"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the short sturdy boy in a yellow hooded track jacket drops a heavy watermelon while the broad man with ginger hair in a lavender checkered shirt catches it with one hand before it hits the ground.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket tries to lift the watermelon but slips.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "You helped me when I was stuck.",
+     "after": "the short sturdy boy in a yellow hooded track jacket smiles and shares a slice of the fruit."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the broad man with ginger hair in a lavender checkered shirt holds up a broken toy truck to show the short sturdy boy in a yellow hooded track jacket that he fixed it.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket looks sad at the broken toy truck.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Thanks for being a true friend.",
+     "after": "the short sturdy boy in a yellow hooded track jacket hugs the broad man with ginger hair in a lavender checkered shirt happily."
+    },
+    {
+     "who": [
+      "oscar_b2",
+      "ben_b2"
+     ],
+     "ref": null,
+     "img": "at the county fair, the broad man with ginger hair in a lavender checkered shirt kneels by the game booth handing a soft plush prize to the short sturdy boy in a yellow hooded track jacket who stands on the ground; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket looks sadly at the empty hands.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "A friend helps when you need help.",
+     "after": "the short sturdy boy in a yellow hooded track jacket hugs the prize and cheers."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "oscar_b2",
+      "ben_b2"
+     ],
+     "ref": null,
+     "img": "at the county fair, the broad man with ginger hair in a lavender checkered shirt lifts the short sturdy boy in a yellow hooded track jacket up to reach a prize on a high shelf at the game booth.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket jumps but cannot reach the prize.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "A friend helps when you need help.",
+     "after": "the short sturdy boy in a yellow hooded track jacket grabs the prize and cheers."
+    }
+   ]
+  },
+  "bai609b": {
+   "idiom": "out of the blue",
+   "hl": "It came out of the blue",
+   "en": "completely unexpectedly",
+   "sense_en": "completely unexpectedly",
+   "ask_en": "Where did that cloud come from?",
+   "shots": [
+    {
+     "who": [
+      "maya_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the young woman with braids in a purple silk wrap dress points up at a single blue cloud floating inside the warm oven next to fresh bread while the African gray parrot with a navy blue bandana pecks at the air.; exactly one person and one parrot",
+     "before": "the young woman with braids in a purple silk wrap dress looks confused and points upward as the blue cloud drifts slowly down from the ceiling.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "It came out of the blue.",
+     "after": "the African gray parrot with a navy blue bandana laughs and flaps its wings at the silly cloud inside the oven."
+    },
+    {
+     "who": [
+      "maya_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana stand near a bush as a giant soft blue pillow suddenly falls from the sky and lands gently on the ground.; exactly one person and one parrot",
+     "before": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana look up at the clear sky while the African gray parrot with a navy blue bandana holds a watering can.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "That soft pillow appeared completely without warning.",
+     "after": "the African gray parrot with a navy blue bandana hops onto the blue pillow and bounces happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the young woman with braids in a purple silk wrap dress holds a small blue toy car while the African gray parrot with a navy blue bandana watches as the car drives forward from behind the flowers on its own.; exactly one person and one parrot",
+     "before": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana are sitting on a bench looking at empty flower petals.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "The toy car came out of the blue.",
+     "after": "the African gray parrot with a navy blue bandana tilts its head and clicks its beak in surprise."
+    },
+    {
+     "who": [
+      "maya_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the young woman with braids in a purple silk wrap dress holds a blue balloon while the African gray parrot with a navy blue bandana watches as a second blue balloon floats up from the grass beside a sleeping cat.; exactly one person and one parrot",
+     "before": "the young woman with braids in a purple silk wrap dress and the African gray parrot with a navy blue bandana stand near a fence watching the blue balloon float slowly upward.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "The second balloon came out of the blue.",
+     "after": "the African gray parrot with a navy blue bandana jumps up and tries to catch the floating balloon."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "bai609c": {
+   "idiom": "start from scratch",
+   "hl": "start from scratch",
+   "en": "to begin something from the very beginning with no previous work or progress",
+   "sense_en": "begin with nothing",
+   "ask_en": "Where does the pie start?",
+   "shots": [
+    {
+     "who": [
+      "harper_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the tall woman with silver hair in a burgundy silk blouse holds a whole pie while the African gray parrot with a navy blue bandana pecks the crust until only crumbs remain.; exactly one person and one parrot",
+     "before": "the tall woman with silver hair in a burgundy silk blouse lifts the pie high while the African gray parrot with a navy blue bandana hops onto the table and begins pecking the crust aggressively.",
+     "voice": "a calm authoritative older American woman",
+     "en": "We have to start from scratch now.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse laughs and shakes her head while the African gray parrot with a navy blue bandana hops away with a crumb."
+    },
+    {
+     "who": [
+      "harper_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the tall woman with silver hair in a burgundy silk blouse points to a crumpled paper ball on the desk while the African gray parrot with a navy blue bandana flips it over with a wing.; exactly one person and one parrot",
+     "before": "the tall woman with silver hair in a burgundy silk blouse looks frustrated at a messy pile of papers while the African gray parrot with a navy blue bandana pecks at a crumpled ball.",
+     "voice": "a calm authoritative older American woman",
+     "en": "The work is gone so we start over.",
+     "after": "the African gray parrot with a navy blue bandana picks up a fresh blank sheet and drops it on the desk."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the tall woman with silver hair in a burgundy silk blouse draws a new line on a clean sheet while the African gray parrot with a navy blue bandana watches with a tilted head.; exactly one person and one parrot",
+     "before": "the tall woman with silver hair in a burgundy silk blouse pushes the old messy papers aside and grabs a fresh pencil.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Let's start from scratch.",
+     "after": "the African gray parrot with a navy blue bandana claps wings happily and hops closer to the paper."
+    },
+    {
+     "who": [
+      "harper_b2",
+      "pepper_b2",
+      "maya_b2"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the young woman with braids in a purple silk wrap dress slides a clean napkin to the tall woman with silver hair in a burgundy silk blouse while the African gray parrot with a navy blue bandana watches from a stool nearby.; exactly two people and one parrot",
+     "before": "the young woman with braids in a purple silk wrap dress arrives with a tray and sees the messy table while the African gray parrot with a navy blue bandana waits patiently.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We can start from scratch if you want.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse smiles and nods while the African gray parrot with a navy blue bandana does a little dance."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai609d": {
+   "idiom": "a stone's throw",
+   "hl": "a stone's throw",
+   "en": "a very short distance away",
+   "sense_en": "very short distance away",
+   "ask_en": "How far is this stone's throw?",
+   "shots": [
+    {
+     "who": [
+      "oscar_b2",
+      "ivy_b2"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the short sturdy boy in a yellow hooded track jacket stands very close to the slim girl with braids in a gray pleated skirt and tosses a soft blue ball to the slim girl with braids in a gray pleated skirt in a single gentle arc.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket holds the soft ball out while the slim girl with braids in a gray pleated skirt looks at the short gap between them.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "The house is a stone's throw away.",
+     "after": "the slim girl with braids in a gray pleated skirt catches the ball and laughs while the short sturdy boy in a yellow hooded track jacket shrugs."
+    },
+    {
+     "who": [
+      "oscar_b2",
+      "ivy_b2"
+     ],
+     "ref": null,
+     "img": "at the playground, the short sturdy boy in a yellow hooded track jacket points to the slide and then to the swing, showing they are right next to each other, while the slim girl with braids in a gray pleated skirt stands nearby; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket and the slim girl with braids in a gray pleated skirt stand looking at the playground equipment with confused faces.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "The slide is right next to the swing.",
+     "after": "the short sturdy boy in a yellow hooded track jacket nods and points toward the slide again."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a yellow hooded track jacket and the slim girl with braids in a gray pleated skirt run quickly from the sandpit to the slide, covering the distance in two steps.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket and the slim girl with braids in a gray pleated skirt stand still at the sandpit looking toward the slide.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "The slide is a stone's throw away.",
+     "after": "the slim girl with braids in a gray pleated skirt smiles and claps hands while walking to the slide."
+    },
+    {
+     "who": [
+      "oscar_b2",
+      "ivy_b2"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the short sturdy boy in a yellow hooded track jacket and the slim girl with braids in a gray pleated skirt look at a box of cereal, and the slim girl with braids in a gray pleated skirt points to the matching milk carton on the next shelf.; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket holds a cereal box and looks confused about where the milk is.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "The milk is a stone's throw away.",
+     "after": "the short sturdy boy in a yellow hooded track jacket puts the cereal in the bag and follows the slim girl with braids in a gray pleated skirt."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai609e": {
+   "idiom": "around the clock",
+   "hl": "around the clock",
+   "en": "continuing through the whole day and night, with no break",
+   "sense_en": "all day and night without stopping",
+   "ask_en": "Is the sun going around the circle?",
+   "shots": [
+    {
+     "who": [
+      "june_b2",
+      "leo_b2"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the small round grandmother in a sky blue denim overall dress wears a giant paper circle on her back while the tall lanky man in an olive green linen suit pushes a toy car in a loop around her head.; exactly two people",
+     "before": "the small round grandmother in a sky blue denim overall dress spins in circles holding a giant paper circle while the tall lanky man in an olive green linen suit runs in a loop pushing a toy car.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We went around the clock all day!",
+     "after": "the small round grandmother in a sky blue denim overall dress laughs and tips her hat as the car drives off."
+    },
+    {
+     "who": [
+      "june_b2",
+      "leo_b2"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the tall lanky man in an olive green linen suit holds a flashlight while the small round grandmother in a sky blue denim overall dress carries a backpack full of cookies, both walking past falling leaves in the dark.; exactly two people",
+     "before": "the tall lanky man in an olive green linen suit shines a flashlight on the path while the small round grandmother in a sky blue denim overall dress walks steadily carrying a heavy bag.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We kept walking without any rest.",
+     "after": "the small round grandmother in a sky blue denim overall dress nods and offers a cookie from the bag."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the small round grandmother in a sky blue denim overall dress and the tall lanky man in an olive green linen suit walk side by side, pointing at a squirrel that is also running back and forth on the trail.; exactly two people",
+     "before": "the small round grandmother in a sky blue denim overall dress and the tall lanky man in an olive green linen suit watch a squirrel jump from branch to branch.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "The squirrel went around the clock.",
+     "after": "the tall lanky man in an olive green linen suit smiles and continues walking forward."
+    },
+    {
+     "who": [
+      "june_b2",
+      "leo_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the scruffy mongrel with a green bandana rolls a large soft ball to the small round grandmother in a sky blue denim overall dress who rolls it back to the tall lanky man in an olive green linen suit, and they keep passing it in a circle.; exactly two people and one dog",
+     "before": "the scruffy mongrel with a green bandana chases a soft ball that the small round grandmother in a sky blue denim overall dress rolls across the floor.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We played around the clock.",
+     "after": "the scruffy mongrel with a green bandana sits in the middle as the group high fives."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'around the clock' means working or continuing without stopping for 24 hours. A squirrel running back and forth on a trail does not fit this meaning. Better sentence: 'The squirrel r"
+   ]
+  },
+  "bai608d": {
+   "idiom": "it's the thought that counts",
+   "hl": "it's the thought that counts",
+   "en": "the intention is more important than the gift",
+   "sense_en": "intention matters most",
+   "ask_en": "Who counts when the gift is bad?",
+   "shots": [
+    {
+     "who": [
+      "claire_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the woman with a chestnut ponytail in a mustard velvet blazer holds a heavy rock as the scruffy mongrel with a green bandana wears a tiny toy trophy, while the woman with a chestnut ponytail in a mustard velvet blazer tries to balance the rock on the scruffy mongrel with a green bandana's head.; exactly one person and one dog",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer lifts the rock with effort while the scruffy mongrel with a green bandana stands still wearing the trophy.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "it's the thought that counts",
+     "after": "the scruffy mongrel with a green bandana wags tail happily at the silly rock hat."
+    },
+    {
+     "who": [
+      "claire_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the woman with a chestnut ponytail in a mustard velvet blazer holds a broken toy car while the scruffy mongrel with a green bandana presents a muddy stick with a flower tied to it using a string.; exactly one person and one dog",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer looks at the broken car, then the scruffy mongrel with a green bandana happily offers the stick.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "The nice idea is all that matters.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer smiles and pets the scruffy mongrel with a green bandana gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the woman with a chestnut ponytail in a mustard velvet blazer holds a slightly burnt cookie while the scruffy mongrel with a green bandana sits proudly next to a box with a heart drawn on it in crayon.; exactly one person and one dog",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer looks at the cookie, then at the drawing box.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "it's the thought that counts here",
+     "after": "the scruffy mongrel with a green bandana barks once and spins in a circle."
+    },
+    {
+     "who": [
+      "claire_b2",
+      "biscuit_b2",
+      "june_b2"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the small round grandmother in a sky blue denim overall dress holds a handmade card while the scruffy mongrel with a green bandana sits on the small round grandmother in a sky blue denim overall dress's lap holding a single flower.; exactly two people and one dog",
+     "before": "the small round grandmother in a sky blue denim overall dress opens the card, then the scruffy mongrel with a green bandana offers the flower.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "the thought counts",
+     "after": "the small round grandmother in a sky blue denim overall dress hugs the scruffy mongrel with a green bandana and smiles at the card."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: 'the thought counts' is an incomplete and unnatural variation of the idiom for a child's dialogue; it should be the full phrase 'it's the thought that counts' to match the lesson's definition."
+   ]
+  },
+  "bai608f": {
+   "idiom": "get off on the wrong foot",
+   "hl": "get off on the wrong foot",
+   "en": "to start a relationship or activity in a bad or unsuccessful way",
+   "sense_en": "start a relationship badly",
+   "ask_en": "Did they start on the wrong foot?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b2",
+      "leo_b2"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the slim girl with braids in a gray pleated skirt steps onto a giant prop book that is tilted, causing the tall lanky man in an olive green linen suit to slide down the slanted cover while the slim girl with braids in a gray pleated skirt holds the book steady.; exactly two people",
+     "before": "the slim girl with braids in a gray pleated skirt stands holding a large open book prop that is angled like a ramp.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We get off on the wrong foot.",
+     "after": "the tall lanky man in an olive green linen suit regains balance and waves a hand in apology."
+    },
+    {
+     "who": [
+      "ivy_b2",
+      "leo_b2"
+     ],
+     "ref": null,
+     "img": "in the school gym, the slim girl with braids in a gray pleated skirt tries to hand a basketball to the tall lanky man in an olive green linen suit but drops it, bouncing it into the tall lanky man in an olive green linen suit's face while the tall lanky man in an olive green linen suit flinches.; exactly two people",
+     "before": "the slim girl with braids in a gray pleated skirt holds a basketball ready to pass while the tall lanky man in an olive green linen suit stands with arms open.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We are starting this game in a clumsy way.",
+     "after": "the slim girl with braids in a gray pleated skirt giggles and picks up the ball gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the tall lanky man in an olive green linen suit trips over a folded gym mat while trying to high-five the slim girl with braids in a gray pleated skirt, stumbling backward into a stack of soft cones.; exactly two people",
+     "before": "the tall lanky man in an olive green linen suit and the slim girl with braids in a gray pleated skirt face each other ready to high-five.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Oops, we got off on the wrong foot.",
+     "after": "the tall lanky man in an olive green linen suit laughs and stands up straight without the cones."
+    },
+    {
+     "who": [
+      "ivy_b2",
+      "leo_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the slim girl with braids in a gray pleated skirt and the tall lanky man in an olive green linen suit step out to greet the scruffy mongrel with a green bandana, who trips over its own paws and rolls onto its back while the scruffy mongrel with a green bandana wags its tail.; exactly two people and one dog",
+     "before": "the slim girl with braids in a gray pleated skirt and the tall lanky man in an olive green linen suit stand on the porch steps looking down at the scruffy mongrel with a green bandana.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Even the dog got off on the wrong foot.",
+     "after": "the scruffy mongrel with a green bandana jumps up and gives the slim girl with braids in a gray pleated skirt a sloppy lick."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai609a": {
+   "idiom": "call it a day",
+   "hl": "call it a day",
+   "en": "to stop working for the day",
+   "sense_en": "stop working for the day",
+   "ask_en": "Are we calling the ducks?",
+   "shots": [
+    {
+     "who": [
+      "harper_b2",
+      "arthur_b2"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the tall woman with silver hair in a burgundy silk blouse holds a loud duck call to her mouth while the tall bearded grandfather in an orange tweed cap holds a tiny toy horn, both pretending to summon a duck; exactly two people",
+     "before": "the tall woman with silver hair in a burgundy silk blouse and the tall bearded grandfather in an orange tweed cap stand stiffly next to the pond, holding their items up like instruments.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Let's call it a day.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse lowers the call and laughs, shaking her head at the silly attempt."
+    },
+    {
+     "who": [
+      "harper_b2",
+      "arthur_b2"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the tall woman with silver hair in a burgundy silk blouse and the tall bearded grandfather in an orange tweed cap sit in beach chairs watching the sun dip low over the ocean; exactly two people",
+     "before": "They finish stacking a small, finished sandcastle and pat the sand.",
+     "voice": "a calm authoritative older American woman",
+     "en": "The sun is setting, so we stop now.",
+     "after": "the tall bearded grandfather in an orange tweed cap nods and takes off his cap to wipe his forehead."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the tall woman with silver hair in a burgundy silk blouse and the tall bearded grandfather in an orange tweed cap sit on the sand holding towels and buckets; exactly two people",
+     "before": "the tall woman with silver hair in a burgundy silk blouse and the tall bearded grandfather in an orange tweed cap rest on the sand with their toys",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We can call it a day here.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse and the tall bearded grandfather in an orange tweed cap smile and point at the buckets"
+    },
+    {
+     "who": [
+      "harper_b2",
+      "arthur_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the tall woman with silver hair in a burgundy silk blouse, the tall bearded grandfather in an orange tweed cap, and the little curly girl in a royal blue corduroy pinafore sit at the table with empty plates while the tall woman with silver hair in a burgundy silk blouse pours milk for the little curly girl in a royal blue corduroy pinafore.; exactly three people",
+     "before": "the tall bearded grandfather in an orange tweed cap pushes his chair back and the little curly girl in a royal blue corduroy pinafore rubs her sleepy eyes.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Now we call it a day.",
+     "after": "the little curly girl in a royal blue corduroy pinafore yawns and rests her head on her arms."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'call it a day' means to stop working or an activity for the day. Ending a meal by saying 'Now we call it a day' is incorrect usage; children typically say 'We are done' or 'That's a"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 2"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the tall woman with silver hair in a burgundy silk blouse and the tall bearded grandfather in an orange tweed cap walk toward the dunes carrying their towels and buckets in a straight line; exactly two people",
+     "before": "They look back at the sand once and then turn away together.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We can call it a day here.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse smiles and waves a hand at the waves."
+    }
+   ]
+  },
+  "bai610a": {
+   "idiom": "save the day",
+   "hl": "save the day",
+   "en": "to resolve a difficult situation successfully, often by taking decisive action",
+   "sense_en": "fix a big problem successfully",
+   "ask_en": "Can the bird save the plates?",
+   "shots": [
+    {
+     "who": [
+      "claire_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the woman with a chestnut ponytail in a mustard velvet blazer holds a single red apple while the African gray parrot with a navy blue bandana balances three soft foam plates on its bandana; exactly one person and one parrot",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer holds a red apple while the African gray parrot with a navy blue bandana balances three soft foam plates on its bandana",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You really did save the day!",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer smiles at the African gray parrot with a navy blue bandana balancing soft plates on its bandana"
+    },
+    {
+     "who": [
+      "claire_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents, the woman with a chestnut ponytail in a mustard velvet blazer pulls a heavy box lid open while the African gray parrot with a navy blue bandana holds a soft toy car under the edge to lift it; exactly one person and one parrot",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer pulls the stuck lid while the African gray parrot with a navy blue bandana holds the toy car underneath.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You fixed that mess all by yourself.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer smiles at the open box and gestures to the African gray parrot with a navy blue bandana."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the woman with a chestnut ponytail in a mustard velvet blazer drops a string of colorful balloons and they start floating away, so the African gray parrot with a navy blue bandana grabs the last string with its beak and holds them tight; exactly one person and one parrot",
+     "before": "The balloons slip from the woman with a chestnut ponytail in a mustard velvet blazer's hand and drift upward. the African gray parrot with a navy blue bandana dives quickly.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You saved the day with that clever move.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer hugs the balloons as the African gray parrot with a navy blue bandana fluffs its feathers proudly."
+    },
+    {
+     "who": [
+      "claire_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, A gust of wind blows a paper bag toward a street, and the African gray parrot with a navy blue bandana swoops down to block the path so the bag lands safely on the curb.; exactly one person and one parrot",
+     "before": "The bag flutters wildly toward the street. the African gray parrot with a navy blue bandana spreads its wings wide.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You saved the day again!",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer picks up the bag and gives the African gray parrot with a navy blue bandana a gentle scratch."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [],
+     "who": [
+      "claire_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the woman with a chestnut ponytail in a mustard velvet blazer balances a towering stack of heavy apples while the African gray parrot with a navy blue bandana the parrot flies up and catches the whole stack on its bandana, while the woman with a chestnut ponytail in a mustard velvet blazer stands nearby; exactly one person and one parrot",
+     "before": "The apples wobble precariously on the stack. the African gray parrot with a navy blue bandana flaps wings excitedly.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You really did save the day!",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer laughs and pets the African gray parrot with a navy blue bandana's head as the apples stay perfectly safe."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [],
+     "who": [
+      "claire_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the county fair, the woman with a chestnut ponytail in a mustard velvet blazer tries to lift a heavy box lid that is stuck, and the African gray parrot with a navy blue bandana pushes a large soft toy car under it to pry the lid open, while the woman with a chestnut ponytail in a mustard velvet blazer stands nearby; exactly one person and one parrot",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer pulls hard on the lid but it won't budge. the African gray parrot with a navy blue bandana looks around for help.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You fixed that mess all by yourself.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer opens the lid easily and smiles at the African gray parrot with a navy blue bandana with a thumbs-up."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [],
+     "who": [
+      "claire_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the woman with a chestnut ponytail in a mustard velvet blazer holds one red apple and smiles; the African gray parrot with a navy blue bandana sits on her shoulder; exactly one person and one parrot",
+     "before": "A large basket spills apples near the woman with a chestnut ponytail in a mustard velvet blazer.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You really did save the day!",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer laughs and hugs the African gray parrot with a navy blue bandana gently."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [],
+     "who": [
+      "claire_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the county fair, the woman with a chestnut ponytail in a mustard velvet blazer claps hands while the African gray parrot with a navy blue bandana sits beside a simple red ball; exactly one person and one parrot",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer steps back from the ball.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You fixed that mess all by yourself.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer smiles at the African gray parrot with a navy blue bandana."
+    }
+   ]
+  },
+  "bai610b": {
+   "idiom": "think outside the box",
+   "hl": "think outside the box",
+   "en": "to think in a new, creative way instead of using the usual ideas",
+   "sense_en": "be creative and new",
+   "ask_en": "How do we get out?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in the school gym, the slim girl with braids in a gray pleated skirt stands inside a giant cardboard box while the scruffy mongrel with a green bandana tugs the flaps closed.; exactly one person and one dog",
+     "before": "the slim girl with braids in a gray pleated skirt looks confused and pats the box walls while the scruffy mongrel with a green bandana tries to push the lid open.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We must think outside the box.",
+     "after": "the slim girl with braids in a gray pleated skirt laughs and the scruffy mongrel with a green bandana wags tail wildly."
+    },
+    {
+     "who": [
+      "ivy_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the slim girl with braids in a gray pleated skirt sits on the porch floor thinking with one finger on her chin while the scruffy mongrel with a green bandana pushes an open cardboard box toward her; exactly one person and one dog",
+     "before": "the slim girl with braids in a gray pleated skirt frowns and thinks.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We need to find a new way.",
+     "after": "the slim girl with braids in a gray pleated skirt turns the box into a toy car and smiles."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a gray pleated skirt holds a broken kite while the scruffy mongrel with a green bandana attaches a colorful ribbon to the tail.; exactly one person and one dog",
+     "before": "the slim girl with braids in a gray pleated skirt looks sad at the torn frame while the scruffy mongrel with a green bandana pulls a ribbon from its bandana pocket.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Let's think outside the box to fix it.",
+     "after": "the slim girl with braids in a gray pleated skirt nods and holds the kite up."
+    },
+    {
+     "who": [
+      "ivy_b2",
+      "biscuit_b2",
+      "oscar_b2"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the short sturdy boy in a yellow hooded track jacket sits on the floor looking at a picture book while the slim girl with braids in a gray pleated skirt kneels beside him holding a second book and the scruffy mongrel with a green bandana lies on the rug; exactly two people and one dog",
+     "before": "the short sturdy boy in a yellow hooded track jacket looks around, puzzled.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let's think outside the box to get it.",
+     "after": "the slim girl with braids in a gray pleated skirt opens the second book and the short sturdy boy in a yellow hooded track jacket smiles."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The situation does not match the meaning of the idiom. Using a broom to knock a book off a shelf is a standard, literal solution (using a tool to reach), not a creative or 'new' way of thinkin"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "ivy_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the slim girl with braids in a gray pleated skirt sits on a stool trying to reach a high shelf while the scruffy mongrel with a green bandana brings a step stool.; exactly one person and one dog",
+     "before": "the slim girl with braids in a gray pleated skirt stretches up and fails, then the scruffy mongrel with a green bandana drops a soft cushion on the floor.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We need to find a new way.",
+     "after": "the slim girl with braids in a gray pleated skirt smiles and uses the cushion to reach."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "ivy_b2",
+      "biscuit_b2",
+      "oscar_b2"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the short sturdy boy in a yellow hooded track jacket looks at a book on a high shelf while the slim girl with braids in a gray pleated skirt and the scruffy mongrel with a green bandana use a long broom to gently nudge a lower book off the shelf.; exactly two people and one dog",
+     "before": "the short sturdy boy in a yellow hooded track jacket jumps but cannot reach the book, then the slim girl with braids in a gray pleated skirt points to the broom and the scruffy mongrel with a green bandana holds it steady.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let's think outside the box to get it.",
+     "after": "the short sturdy boy in a yellow hooded track jacket grabs the lower book and smiles."
+    }
+   ]
+  },
+  "bai610c": {
+   "idiom": "hit the jackpot",
+   "hl": "hit the jackpot",
+   "en": "to win a large prize, or to have great and often unexpected success",
+   "sense_en": "win a huge surprise prize",
+   "ask_en": "Did she hit the real jackpot?",
+   "shots": [
+    {
+     "who": [
+      "maya_b2",
+      "harper_b2"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the young woman with braids in a purple silk wrap dress swings a large toy hammer and bonks a giant inflatable beach ball shaped like a golden slot machine, causing tiny plastic toy prizes to burst out, while the tall woman with silver hair in a burgundy silk blouse stands nearby; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress winds up for a big swing with the hammer while the tall woman with silver hair in a burgundy silk blouse watches from the sand.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I just hit the jackpot!",
+     "after": "the young woman with braids in a purple silk wrap dress laughs and the tall woman with silver hair in a burgundy silk blouse claps as toys scatter everywhere."
+    },
+    {
+     "who": [
+      "maya_b2",
+      "harper_b2"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the tall woman with silver hair in a burgundy silk blouse pulls a giant, steaming pie from the oven and presents it to the young woman with braids in a purple silk wrap dress who smiles with delight.; exactly two people",
+     "before": "the tall woman with silver hair in a burgundy silk blouse carefully lifts the oven door and the young woman with braids in a purple silk wrap dress leans forward with wide eyes.",
+     "voice": "a calm authoritative older American woman",
+     "en": "This pie is a huge surprise win.",
+     "after": "the young woman with braids in a purple silk wrap dress hugs the tall woman with silver hair in a burgundy silk blouse and they both take a bite."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the young woman with braids in a purple silk wrap dress finds a giant, wrapped chocolate bar inside a jar of flour and shows it excitedly to the tall woman with silver hair in a burgundy silk blouse.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress reaches into the flour jar and pulls out the shiny wrapper.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We hit the jackpot with this treat.",
+     "after": "the tall woman with silver hair in a burgundy silk blouse smiles and they both share the chocolate."
+    },
+    {
+     "who": [
+      "maya_b2",
+      "harper_b2"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the tall woman with silver hair in a burgundy silk blouse points to a floating toy boat that just landed perfectly in front of the young woman with braids in a purple silk wrap dress who is trying to catch a falling leaf.; exactly two people",
+     "before": "the young woman with braids in a purple silk wrap dress jumps for a leaf while the tall woman with silver hair in a burgundy silk blouse watches a duck swim by.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Look, we hit the jackpot with that boat.",
+     "after": "the young woman with braids in a purple silk wrap dress laughs and the tall woman with silver hair in a burgundy silk blouse pets the duck."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'We hit the jackpot' implies a shared success or a collective win, but the scene shows Maya finding a treat alone and showing it to Harper. A child in this context would more natura"
+   ]
+  },
+  "bai610d": {
+   "idiom": "throw in the towel",
+   "hl": "throw in the towel",
+   "en": "to admit defeat or give up on a task",
+   "sense_en": "to give up",
+   "ask_en": "Can we throw in the towel now?",
+   "shots": [
+    {
+     "who": [
+      "ben_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the broad man with ginger hair in a lavender checkered shirt holds a white towel up, the little curly girl in a royal blue corduroy pinafore stands on the ground holding a watering can; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt lifts the towel while the little curly girl in a royal blue corduroy pinafore holds the watering can.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We give up, I throw in the towel.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt smiles and the little curly girl in a royal blue corduroy pinafore giggles."
+    },
+    {
+     "who": [
+      "ben_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the little curly girl in a royal blue corduroy pinafore sits on a swing looking frustrated while the broad man with ginger hair in a lavender checkered shirt sits on a bench holding a broken toy car.; exactly two people",
+     "before": "the little curly girl in a royal blue corduroy pinafore shakes the car, then slumps shoulders as the toy won't work.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "It is broken so I give up.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt nods and hands the little curly girl in a royal blue corduroy pinafore a sticker instead."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the broad man with ginger hair in a lavender checkered shirt looks at a pile of muddy mud pies and pushes them away with both hands, while the little curly girl in a royal blue corduroy pinafore stands nearby; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt tries to build a mud wall but the rain makes it collapse again.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "The mud falls, I throw in the towel.",
+     "after": "the little curly girl in a royal blue corduroy pinafore giggles and kicks a small puddle."
+    },
+    {
+     "who": [
+      "ben_b2",
+      "rosie_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the broad man with ginger hair in a lavender checkered shirt and the little curly girl in a royal blue corduroy pinafore sit at a table with the scruffy mongrel with a green bandana licking a spilled flour bag on the floor.; exactly two people and one dog",
+     "before": "the broad man with ginger hair in a lavender checkered shirt tries to stack dough balls but they tumble over repeatedly.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I throw in the towel now.",
+     "after": "the scruffy mongrel with a green bandana barks happily and rolls on the flour."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'The mud falls' is not a natural reason to give up and does not clearly explain the idiom's meaning to a child. A better sentence is: 'The mud pies are ruined, so I throw in the tow",
+    "line 4: The scene shows a cat licking flour, which is not a task that requires 'giving up' in the same way as a failed project. The context is weak. A better sentence is: 'We made a huge mess, so I th"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [],
+     "who": [
+      "ben_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the broad man with ginger hair in a lavender checkered shirt holds a small white towel up high while the little curly girl in a royal blue corduroy pinafore stands on a low stool trying to reach it with a watering can.; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt waves the towel mockingly above the little curly girl in a royal blue corduroy pinafore's head as the little curly girl in a royal blue corduroy pinafore stretches upward.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We give up, I throw in the towel.",
+     "after": "the little curly girl in a royal blue corduroy pinafore laughs and drops the watering can as the broad man with ginger hair in a lavender checkered shirt lowers the towel."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [],
+     "who": [
+      "ben_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the broad man with ginger hair in a lavender checkered shirt sits on grass holding a white towel; the little curly girl in a royal blue corduroy pinafore stands safely nearby pointing at it; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt looks tired and lowers the towel; the little curly girl in a royal blue corduroy pinafore watches him.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We give up, I throw in the towel.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt tosses the towel aside; the little curly girl in a royal blue corduroy pinafore smiles and nods."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "sửa lời tả cho an toàn"
+     ],
+     "who": [
+      "ben_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the broad man with ginger hair in a lavender checkered shirt holds a white towel up high, the little curly girl in a royal blue corduroy pinafore stands on the ground holding a watering can; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt lifts towel, the little curly girl in a royal blue corduroy pinafore looks up.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We give up, I throw in the towel.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt smiles, the little curly girl in a royal blue corduroy pinafore smiles."
+    }
+   ]
+  },
+  "bai610e": {
+   "idiom": "make sense of",
+   "hl": "make sense of",
+   "en": "to understand something by organizing or analyzing the facts",
+   "sense_en": "organize facts to understand",
+   "ask_en": "How do we make sense of this?",
+   "shots": [
+    {
+     "who": [
+      "june_b2",
+      "claire_b2"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the small round grandmother in a sky blue denim overall dress tries to stuff a giant tangled ball of yarn into a tiny teacup while the woman with a chestnut ponytail in a mustard velvet blazer watches.; exactly two people",
+     "before": "the small round grandmother in a sky blue denim overall dress struggles to fit the yarn in the cup.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You need to make sense of it.",
+     "after": "the small round grandmother in a sky blue denim overall dress shakes head and lets yarn fall."
+    },
+    {
+     "who": [
+      "june_b2",
+      "claire_b2"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the woman with a chestnut ponytail in a mustard velvet blazer points to a messy pile of mismatched wooden blocks on the table, while the small round grandmother in a sky blue denim overall dress stands nearby.; exactly two people",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer gestures at the scattered blocks.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "We must organize these to understand.",
+     "after": "the small round grandmother in a sky blue denim overall dress nods and picks up a block."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: the small round grandmother in a sky blue denim overall dress arranges the wooden blocks in a neat stack while the woman with a chestnut ponytail in a mustard velvet blazer smiles.; exactly two people",
+     "before": "the small round grandmother in a sky blue denim overall dress lines up the blocks carefully.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Now I can make sense of it.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer gives a thumbs up."
+    },
+    {
+     "who": [
+      "june_b2",
+      "claire_b2",
+      "leo_b2"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the tall lanky man in an olive green linen suit organizes scattered hay bales into neat rows while the small round grandmother in a sky blue denim overall dress and the woman with a chestnut ponytail in a mustard velvet blazer watch from the hay.; exactly three people",
+     "before": "the tall lanky man in an olive green linen suit pushes the loose bales into place.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I can make sense of the mess now.",
+     "after": "the tall lanky man in an olive green linen suit wipes hands and smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai609f": {
+   "idiom": "at long last",
+   "hl": "at long last",
+   "en": "finally, after a long wait",
+   "sense_en": "finally after a long wait",
+   "ask_en": "Is the car finally here?",
+   "shots": [
+    {
+     "who": [
+      "ben_b2",
+      "arthur_b2"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the broad man with ginger hair in a lavender checkered shirt pushes a giant toy car that is stuck behind a wall of pillows while the tall bearded grandfather in an orange tweed cap watches with a wide smile.; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt strains to push the toy car which is blocked by soft pillows.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "The car is here at long last.",
+     "after": "the tall bearded grandfather in an orange tweed cap laughs and points as the car finally rolls free."
+    },
+    {
+     "who": [
+      "ben_b2",
+      "arthur_b2"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap stand looking at a fixed bicycle while the tall bearded grandfather in an orange tweed cap gestures with open hands.; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap look at the broken bike parts on the floor.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "It is finally ready after so much waiting.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt nods happily and pats the shiny bike."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the broad man with ginger hair in a lavender checkered shirt lifts the fixed bicycle onto a stand while the tall bearded grandfather in an orange tweed cap wipes sweat from his brow.; exactly two people",
+     "before": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap finish tightening the last bolt on the bike chain.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "The bike is ready at long last.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt gives a thumbs up and smiles broadly."
+    },
+    {
+     "who": [
+      "ben_b2",
+      "arthur_b2",
+      "rosie_b2"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the little curly girl in a royal blue corduroy pinafore runs toward the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap who are holding a shiny new soccer ball.; exactly three people",
+     "before": "the little curly girl in a royal blue corduroy pinafore runs across the grass with curly hair bouncing.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We can play at long last.",
+     "after": "the broad man with ginger hair in a lavender checkered shirt and the tall bearded grandfather in an orange tweed cap laugh and toss the ball to the little curly girl in a royal blue corduroy pinafore."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai606a": {
+   "idiom": "foot the bill",
+   "hl": "foot the bill",
+   "en": "pay for something, especially something expensive",
+   "sense_en": "pay for the cost",
+   "ask_en": "Who puts their foot on the paper?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the slim girl with braids in a gray pleated skirt tries to balance a giant paper bill on one foot while the African gray parrot with a navy blue bandana pecks at it, causing the slim girl with braids in a gray pleated skirt to hop wildly.; exactly one person and one parrot",
+     "before": "the slim girl with braids in a gray pleated skirt holds the large paper up and lifts one leg high.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I guess I have to foot the bill.",
+     "after": "the slim girl with braids in a gray pleated skirt drops the paper and laughs while the African gray parrot with a navy blue bandana flaps wings."
+    },
+    {
+     "who": [
+      "ivy_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the county fair, the slim girl with braids in a gray pleated skirt and the African gray parrot with a navy blue bandana stand before a giant stuffed bear; the slim girl with braids in a gray pleated skirt hands a long folded paper to a smiling face.; exactly one person and one parrot",
+     "before": "the slim girl with braids in a gray pleated skirt points at the bear, then looks at the folded paper with wide eyes.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "This bear costs a lot of money.",
+     "after": "the slim girl with braids in a gray pleated skirt hugs the bear while the African gray parrot with a navy blue bandana puts a wing on the folded paper."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a gray pleated skirt and the African gray parrot with a navy blue bandana stand near a booth; the slim girl with braids in a gray pleated skirt hands a folded paper to the worker and smiles.; exactly one person and one parrot",
+     "before": "the slim girl with braids in a gray pleated skirt counts coins in a pocket and then pulls out the folded paper.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I will foot the bill for rides.",
+     "after": "the African gray parrot with a navy blue bandana tilts head as the slim girl with braids in a gray pleated skirt waves at the worker."
+    },
+    {
+     "who": [
+      "ivy_b2",
+      "pepper_b2",
+      "harper_b2"
+     ],
+     "ref": null,
+     "img": "in a bright clothing shop, the tall woman with silver hair in a burgundy silk blouse taps a credit card on a small card reader on the shop counter while the slim girl with braids in a gray pleated skirt stands beside her holding a large paper shopping bag and the African gray parrot with a navy blue bandana sits on the girl's shoulder; nobody else is in the shop; exactly two people and one parrot",
+     "before": "the tall woman with silver hair in a burgundy silk blouse looks at the bag, then at the slim girl with braids in a gray pleated skirt, then taps the card on the card reader.",
+     "voice": "a calm authoritative older American woman",
+     "en": "I will foot the bill for this.",
+     "after": "the slim girl with braids in a gray pleated skirt and the African gray parrot with a navy blue bandana cheer as the tall woman with silver hair in a burgundy silk blouse pats the bag."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai607b": {
+   "idiom": "hear through the grapevine",
+   "hl": "I heard it through the grapevine",
+   "en": "learn news from gossip passed from person to person",
+   "sense_en": "news from gossip",
+   "ask_en": "Did you hear it through the grapevine?",
+   "shots": [
+    {
+     "who": [
+      "claire_b2",
+      "ivy_b2"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the woman with a chestnut ponytail in a mustard velvet blazer holds a long green vine with grapes while the slim girl with braids in a gray pleated skirt looks confused, and the woman with a chestnut ponytail in a mustard velvet blazer points to the vine.; exactly two people",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer lifts the vine to one ear as if it is a telephone cord.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I heard it through the grapevine.",
+     "after": "the slim girl with braids in a gray pleated skirt laughs and shakes head at the silly vine."
+    },
+    {
+     "who": [
+      "claire_b2",
+      "ivy_b2"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the woman with a chestnut ponytail in a mustard velvet blazer and the slim girl with braids in a gray pleated skirt sit on the grass while the woman with a chestnut ponytail in a mustard velvet blazer whispers to the slim girl with braids in a gray pleated skirt and the slim girl with braids in a gray pleated skirt nods with a smile.; exactly two people",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer leans in close to share a secret with the slim girl with braids in a gray pleated skirt.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I got that from a friend.",
+     "after": "the slim girl with braids in a gray pleated skirt covers mouth and giggles at the secret."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same two people and nobody else: the woman with a chestnut ponytail in a mustard velvet blazer points to the slim girl with braids in a gray pleated skirt who is holding a soccer ball while the slim girl with braids in a gray pleated skirt shakes head no.; exactly two people",
+     "before": "the slim girl with braids in a gray pleated skirt looks at the ball then looks at the woman with a chestnut ponytail in a mustard velvet blazer with a shrug.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Did you hear it through the grapevine?",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer nods yes and smiles broadly."
+    },
+    {
+     "who": [
+      "claire_b2",
+      "ivy_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the woman with a chestnut ponytail in a mustard velvet blazer and the slim girl with braids in a gray pleated skirt stand next to the African gray parrot with a navy blue bandana who is tapping a toy drum with its beak.; exactly two people and one parrot",
+     "before": "the African gray parrot with a navy blue bandana hops onto a toolbox and starts drumming on a tin can.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We heard it through the grapevine.",
+     "after": "the African gray parrot with a navy blue bandana stops drumming and looks at the slim girl with braids in a gray pleated skirt with a funny tilt of the head."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "sửa lời tả cho an toàn"
+     ],
+     "who": [
+      "claire_b2",
+      "ivy_b2"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the woman with a chestnut ponytail in a mustard velvet blazer holds a long green vine with grapes while the slim girl with braids in a gray pleated skirt looks confused, and the woman with a chestnut ponytail in a mustard velvet blazer points to the vine.; exactly two people",
+     "before": "the woman with a chestnut ponytail in a mustard velvet blazer lifts the vine up high as if it is a telephone cord.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I heard it through the grapevine.",
+     "after": "the slim girl with braids in a gray pleated skirt laughs and shakes head at the silly vine."
+    }
+   ]
+  },
+  "bai607e": {
+   "idiom": "the rumor mill",
+   "hl": "the rumor mill",
+   "en": "the way gossip and unproven stories get made and passed around",
+   "sense_en": "gossip spreads fast and wild",
+   "ask_en": "Is this a real kitchen grinder?",
+   "shots": [
+    {
+     "who": [
+      "june_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the small round grandmother in a sky blue denim overall dress pulls a crank on a toy mill that shoots flour everywhere while the scruffy mongrel with a green bandana wears a bag over its head.; exactly one person and one dog",
+     "before": "the small round grandmother in a sky blue denim overall dress stands ready with a crank handle as the scruffy mongrel with a green bandana sits nearby looking curious.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "the rumor mill is grinding loud",
+     "after": "the scruffy mongrel with a green bandana shakes flour off its ears and wags tail."
+    },
+    {
+     "who": [
+      "june_b2",
+      "biscuit_b2"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the small round grandmother in a sky blue denim overall dress points to the scruffy mongrel with a green bandana chasing its own tail while two ducks swim in the water.; exactly one person and one dog",
+     "before": "the small round grandmother in a sky blue denim overall dress and the scruffy mongrel with a green bandana sit on a park bench watching the ducks swim.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "stories fly fast without proof",
+     "after": "the scruffy mongrel with a green bandana stops chasing tail and looks at the small round grandmother in a sky blue denim overall dress."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a sky blue denim overall dress and the scruffy mongrel with a green bandana watch a squirrel drop a nut while the scruffy mongrel with a green bandana barks softly at it.; exactly one person and one dog",
+     "before": "the small round grandmother in a sky blue denim overall dress points at the squirrel as the scruffy mongrel with a green bandana tilts head.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Listen to the rumor mill",
+     "after": "the scruffy mongrel with a green bandana wags tail and the small round grandmother in a sky blue denim overall dress smiles."
+    },
+    {
+     "who": [
+      "june_b2",
+      "biscuit_b2",
+      "claire_b2"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the woman with a chestnut ponytail in a mustard velvet blazer joins the small round grandmother in a sky blue denim overall dress and the scruffy mongrel with a green bandana as they all look at a sandcastle being knocked over by a wave.; exactly two people and one dog",
+     "before": "the small round grandmother in a sky blue denim overall dress and the scruffy mongrel with a green bandana build a sandcastle while the woman with a chestnut ponytail in a mustard velvet blazer walks up to them.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "the rumor mill is spinning fast",
+     "after": "the scruffy mongrel with a green bandana barks at the water and the woman with a chestnut ponytail in a mustard velvet blazer laughs."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'rumor mill' refers to the spread of gossip, but the scene shows a squirrel dropping a nut and a dog barking, which does not illustrate people spreading unproven stories. Additionall",
+    "line 4: The situation (a wave knocking over a sandcastle) is a physical event, not gossip or unproven stories. Using the idiom here implies the wave is spreading rumors, which is a misuse of the idiom"
+   ]
+  },
+  "bai610f": {
+   "idiom": "win hands down",
+   "hl": "win hands down",
+   "en": "win very easily",
+   "sense_en": "win very easily",
+   "ask_en": "How do you win with hands down?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the playground, the tall bearded grandfather in an orange tweed cap stands with arms raised high holding a small flag, the African gray parrot with a navy blue bandana sits nearby on a soft toy, both smiling with hands down; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in an orange tweed cap raises hands in victory while the African gray parrot with a navy blue bandana watches",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I win hands down.",
+     "after": "the tall bearded grandfather in an orange tweed cap and the African gray parrot with a navy blue bandana smile at the camera with hands lowered"
+    },
+    {
+     "who": [
+      "arthur_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the tall bearded grandfather in an orange tweed cap crouches and lifts a neat stack of candy bars off the bottom shelf while the African gray parrot with a navy blue bandana stands on the floor beside him; nobody else is in the aisle; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in an orange tweed cap spots the stack of candy bars and reaches for it while the African gray parrot with a navy blue bandana watches.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I got it so easily.",
+     "after": "the tall bearded grandfather in an orange tweed cap holds the stack high while the African gray parrot with a navy blue bandana shakes head in surprise."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the tall bearded grandfather in an orange tweed cap holds the stack of candy bars up with a proud smile while the African gray parrot with a navy blue bandana on the floor looks up at him in amazement; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in an orange tweed cap points to the empty shelf and then holds up the full stack in his hand.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I won it hands down.",
+     "after": "the tall bearded grandfather in an orange tweed cap smiles and holds out a candy bar to the African gray parrot with a navy blue bandana."
+    },
+    {
+     "who": [
+      "arthur_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall bearded grandfather in an orange tweed cap waves at a passing bus that stops immediately for them, while the African gray parrot with a navy blue bandana hops on the bus without waiting in line.; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in an orange tweed cap waves at a bus approaching the stop while the African gray parrot with a navy blue bandana runs ahead to the open door.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We win that ride hands down.",
+     "after": "the tall bearded grandfather in an orange tweed cap and the African gray parrot with a navy blue bandana wave goodbye to the empty street as the bus drives away."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'win hands down' refers to winning a competition or contest with ease, not simply getting a ride or service. Additionally, the phrase 'We win that ride' is not natural English; one w",
+    "line 4: The pronoun 'We' is used by Arthur, but the context implies Arthur is the one who waved and got the ride while B hopped on. If Arthur is speaking alone, he should say 'I'; if they are a team, "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [],
+     "who": [
+      "arthur_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the playground, A wears giant boxing gloves on both hands and a blindfold while B pecks a soft pillow that is lying on the ground, showing A winning without seeing, while the tall bearded grandfather in an orange tweed cap stands nearby, while the African gray parrot with a navy blue bandana stands nearby; exactly one person and one parrot",
+     "before": "A puts on big padded boxing gloves and a blindfold while B knocks a soft beanbag target over gently.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I win hands down.",
+     "after": "A takes off the blindfold and waves both gloved hands triumphantly."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [],
+     "who": [
+      "arthur_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the playground, the tall bearded grandfather in an orange tweed cap points up while the African gray parrot with a navy blue bandana sits nearby holding a trophy; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in an orange tweed cap lifts a trophy and the African gray parrot with a navy blue bandana looks at it.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I win hands down.",
+     "after": "the tall bearded grandfather in an orange tweed cap smiles and the African gray parrot with a navy blue bandana tilts its head."
+    }
+   ]
+  }
+ },
+ "failed": {}
+}

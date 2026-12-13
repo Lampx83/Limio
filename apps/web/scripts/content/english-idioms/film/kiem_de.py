@@ -8,6 +8,21 @@ MOTION = re.compile(r"\b(?:then|again)\b", re.I)
 DANGER = re.compile(r"\b(?:stand(?:s|ing)? (?:up )?on (?:a|an|the|her|his) (?:[\w-]+ ){0,3}?(?:chair|stool|ladder|table|crate|box|counter|bale|stack|fence|wall)|climb\w*|"
                     r"candles?|flames?|oven|stove|ladder|on (?:a|the) roof)\b", re.I)
 SHORT = re.compile(r" (?:in|with|wearing) ")
+# Rộng hơn DANGER: cảnh có trẻ em mà dính một trong các thứ này thì không vẽ, không dựng clip, đến khi viết lại (13/12/2026: 4 ảnh đã «đạt»
+# có trẻ cạnh bếp, lò và dưới tấm ván). Thà giữ nhầm một cảnh lành còn hơn vẽ một cảnh nguy hiểm.
+HAZARD = re.compile(r"\b(?:stove|oven|flames?|campfire|candles?|boiling|kettle|knife|climb\w*|ladder|roof|cliff|slope|branch|plank|beam|up high|"
+                    r"top shelf|high shelf|leaps?|wade\w*|hang(?:s|ing)? from|edge of (?:a|the) (?!\w*\s*(?:table|desk|bed|rug|sofa))\w+|"
+                    r"(?:stands?|standing|balanc\w+) on (?:a|an|the) (?:[\w-]+ ){0,2}?(?:chair|stool|wall|fence|box|table|log|rock))\b", re.I)
+
+
+def hazard(shot, tags, i, children):
+    """Những chữ cho thấy trẻ em có thể gặp nguy trong cảnh `i`: xét cả đề ảnh và lời tả động tác của clip. Cảnh không có trẻ thì rỗng."""
+    if not children: return []
+    text = [body_of(shot.get("img", ""), i), shot.get("before", ""), shot.get("after", "")]
+    found = {m.group(0).lower() for part in text for m in HAZARD.finditer(part)}
+    held = [tags[k] for k in children if k in tags]
+    found |= {"above a child" for part in text for t in held if re.search(r"\b(?:above|over) (?:the head of )?" + re.escape(t), part, re.I)}
+    return sorted(found)
 
 
 def body_of(img, i):
@@ -32,4 +47,6 @@ def scene_problems(img, tags, i, children=()):
         out.append("a still picture shows one single moment: no «then» or «again», no sequence of actions")
     if children and DANGER.search(body):
         out.append("a child is shown in a dangerous situation (standing on furniture, climbing, fire, oven, ladder): keep every child safely on the ground")
+    if any(re.search(r"\b(?:above|over) (?:the head of )?" + re.escape(tags[k]), body, re.I) for k in children if k in tags):
+        out.append("something is held above a child, which looks dangerous for the child: nothing is ever above or over a child")
     return out

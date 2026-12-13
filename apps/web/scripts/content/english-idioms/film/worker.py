@@ -331,6 +331,9 @@ def pump_images(keys):
     if IMAGES_VIA != "vidgen": return
     try:
         flying = [k for k in keys if st.get(k, {}).get("img") and not st[k].get("file")]
+        for k in [k for k in flying if held(k)]:                        # cảnh vừa bị giữ: ảnh đang vẽ dở không nhận
+            st.pop(k); flying.remove(k); save()
+            print("bỏ ảnh đang vẽ, cảnh chưa an toàn cho trẻ:", k, flush=True)
         if flying:
             ids, rows = [st[k]["img"] for k in flying], {}
             for n in range(0, len(ids), 200):                           # Vidgen 0.207: hỏi đúng các ảnh đang chờ, tối đa 200 mã một lần
@@ -589,6 +592,7 @@ def redo_scene(key, problems):
     code, i = doi_canh.split(key)
     LESSON_FILMS[code]["shots"][i] = books.shots_of(film)[i]
     soat.EXPECT[key] = soat._e(*books.head(film, i))
+    if HELD is not None: HELD.discard(key)                          # đề mới đã qua kiểm, không còn nguy hiểm cho trẻ
     entry["tries"] = 0
     save(SOAT, verdicts)
     print("đổi đề", key, flush=True)
@@ -603,8 +607,24 @@ def verify(key):
     if verdicts[key].get("review"): note(key, problems)
 
 
+HELD = None
+
+
+def held(key):
+    """Khung, hoặc clip dựng từ khung, của cảnh phim sách mà trẻ em có thể gặp nguy: không vẽ đến khi viết lại (13/12/2026)."""
+    global HELD
+    if not key.startswith("bai") or "-" not in key: return False
+    if HELD is None:
+        try: import doi_canh; HELD = set(doi_canh.held())           # bản chạy Book 1 không có doi_canh: phim Book 1 viết tay
+        except ImportError: HELD = set()
+    film, part = split(key)
+    if part[0] == "c" and part[1:].isdigit(): key = f"{film}-{FRAMES[int(part[1:]) - 1]}"
+    return key in HELD
+
+
 def blocked(key):
     """Mục chưa làm được: thiếu tệp phải có trước, hoặc khung nguồn chưa soát đạt."""
+    if held(key): return "viết lại cảnh (trẻ em)"
     dep = needs(key)
     if dep and not os.path.exists(path_of(dep)): return dep
     return soat.gate(key, verdicts, md5)

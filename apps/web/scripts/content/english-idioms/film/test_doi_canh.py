@@ -33,6 +33,14 @@ class Check(unittest.TestCase):
                            (f"{TAGS['A']} waves while {TAGS['B']} stands on a wooden chair", "child")):
             self.assertIn(mark, " | ".join(self.problems(body)), body)
 
+    def test_nothing_is_held_above_a_child(self):
+        # 13/12/2026: «holds a wooden plank above the chubby boy» được máy soát cho đạt
+        for body in (f"{TAGS['A']} holds a wooden plank above {TAGS['B']} who hugs a soft toy",
+                     f"{TAGS['A']} swings a box over {TAGS['B']}'s head",
+                     f"{TAGS['A']} holds a board above the head of {TAGS['B']}"):
+            self.assertIn("child", " | ".join(self.problems(body)), body)
+        self.assertEqual(self.problems(f"{TAGS['B']} holds a flag above {TAGS['A']}", children=("B",)), [])
+
     def test_an_adult_on_a_ladder_alone_is_fine(self):
         self.assertEqual(self.problems(f"{TAGS['A']} stands on a ladder while {TAGS['B']} claps", children=()), [])
 
@@ -83,6 +91,52 @@ class Rewrite(unittest.TestCase):
         f["shots"][2]["img"] = "at the park, the same scene as the reference picture with the same two people and nobody else: x; exactly two people"
         self.assertTrue(doi_canh.rewrite_shot(f, 2, OUTFITS, [], lambda p, check: (self.GOOD, check(self.GOOD))))
         self.assertTrue(f["shots"][2]["img"].startswith("at the park, the same scene as the reference picture with the same two people and nobody else: the woman"))
+
+
+TAGS_B = dict(TAGS)
+
+
+class Hazard(unittest.TestCase):
+    """Thầy 10/12/2026: không vẽ trẻ em trong cảnh nguy hiểm. Cảnh như vậy bị giữ lại, không vẽ và không dựng clip, đến khi viết lại."""
+
+    def held(self, i=0, **change):
+        data = film()
+        data["shots"][i].update(change)
+        return kiem_de.hazard(data["shots"][i], TAGS, i, ("B",))
+
+    def test_the_scenes_that_slipped_through_are_held(self):
+        A, B = TAGS["A"], TAGS["B"]
+        for change in (dict(img=f"in the kitchen, {A} holds a wooden plank above {B} who hugs a soft toy; exactly two people"),
+                       dict(img=f"at the diner, {A} points at a box while {B} looks at a real stove.; exactly two people"),
+                       dict(img=f"in a bakery, {B} opens the oven door to smell them; exactly two people"),
+                       dict(before=f"{B} reaches a hand toward the hot stove top."),
+                       dict(after=f"{B} climbs onto the pony."),
+                       dict(img=f"at the park, {B} stands on a small stool to reach a book; exactly two people")):
+            self.assertTrue(self.held(**change), change)
+
+    def test_a_calm_scene_and_a_scene_without_children_are_not_held(self):
+        self.assertFalse(self.held())
+        data = film()
+        data["shots"][0].update(img=f"{TAGS['A']} stands on a ladder; exactly one person")
+        self.assertFalse(kiem_de.hazard(data["shots"][0], TAGS, 0, ()))
+
+    def test_clothes_are_not_hazards(self):
+        self.assertFalse(self.held(img=f"at home, {TAGS['B']} in a green jumpsuit sits on the rug with a fire engine; exactly one person"))
+
+
+    def test_a_rewrite_that_keeps_a_child_in_danger_is_refused(self):
+        answer = dict(action="at the park, {A} waves while {B} claps", before="{B} climbs the ladder.", after="they smile", animals=0)
+        bad = doi_canh.check_answer(film(), 0, answer, TAGS_B, "call it a day")
+        self.assertTrue(any("child" in b for b in bad), bad)
+
+
+    def test_a_second_try_does_not_show_qwen_the_unsafe_picture(self):
+        seen = []
+        data = film()
+        data["shots"][0]["img"] = f"at the park, {TAGS['B']} stands on a chair; exactly one person"
+        doi_canh.rewrite_shot(data, 0, OUTFITS, ["a child could get hurt"], ask=lambda p, c: (seen.append(p), (None, ["x"]))[1], anew=True)
+        self.assertNotIn("stands on a chair", seen[0])
+        self.assertIn("do NOT reuse it", seen[0])
 
 
 class Cap(unittest.TestCase):

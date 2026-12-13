@@ -1,0 +1,2326 @@
+{
+ "v": 2,
+ "book": 16,
+ "name": "Strong Feelings",
+ "cast": [
+  "rosie",
+  "tilly",
+  "jasper",
+  "arthur",
+  "june",
+  "claire",
+  "ben",
+  "leo",
+  "maya",
+  "biscuit",
+  "marmalade",
+  "pepper"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "a long lavender corduroy dress with a blue denim pinafore apron featuring white polka dots and blue canvas shoes.",
+   "tag": "the little girl in a lavender corduroy dress with a blue pinafore"
+  },
+  "tilly": {
+   "outfit": "a mustard yellow oversized tunic with khaki cargo shorts, a khaki utility belt, and mustard socks tucked into blue denim boots.",
+   "tag": "the wiry girl in a mustard tunic and khaki cargo shorts"
+  },
+  "jasper": {
+   "outfit": "a charcoal gray flannel shirt worn open over a gray t-shirt, paired with gray skinny jeans and charcoal slip-on sneakers.",
+   "tag": "the lanky boy in a charcoal flannel shirt and gray jeans"
+  },
+  "arthur": {
+   "outfit": "a purple tweed flat cap, a purple knitted vest over a tan button-down shirt, and tan corduroy trousers.",
+   "tag": "the bearded grandfather in a purple tweed cap and tan trousers"
+  },
+  "june": {
+   "outfit": "a pink cardigan sweater over a cream blouse, a cream floral skirt with pink ribbons, and pink gardening clogs.",
+   "tag": "the round grandmother in a pink cardigan and cream floral skirt"
+  },
+  "claire": {
+   "outfit": "a green silk blouse with blue denim wide-leg trousers, a blue denim scarf, and green leather loafers.",
+   "tag": "the woman in a green silk blouse and blue denim trousers"
+  },
+  "ben": {
+   "outfit": "a turquoise polo shirt with khaki chinos, a khaki utility belt, and turquoise canvas sneakers.",
+   "tag": "the broad man in a turquoise polo and khaki chinos"
+  },
+  "leo": {
+   "outfit": "a red button-down shirt with a charcoal striped tie, charcoal chinos, and red leather sneakers.",
+   "tag": "the tall young man in a red shirt and charcoal chinos"
+  },
+  "maya": {
+   "outfit": "a sky blue knit sweater over a tan t-shirt, tan linen pants, and sky blue canvas sneakers.",
+   "tag": "the young woman in a sky blue sweater and tan linen pants"
+  },
+  "biscuit": {
+   "outfit": "a coral bandana tied around the neck.",
+   "tag": "the scruffy dog wearing a coral bandana"
+  },
+  "marmalade": {
+   "outfit": "a brown collar with a tiny brass bell.",
+   "tag": "the fluffy cat wearing a brown collar"
+  },
+  "pepper": {
+   "outfit": "an orange bandana tied around the neck.",
+   "tag": "the lively parrot wearing an orange bandana"
+  }
+ },
+ "films": {
+  "bai677a": {
+   "idiom": "go along to get along",
+   "hl": "go along to get along",
+   "en": "to agree with others to avoid conflict",
+   "sense_en": "agree to avoid fighting",
+   "ask_en": "How do you go along to get along?",
+   "shots": [
+    {
+     "who": [
+      "june_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "at the county fair, the round grandmother in a pink cardigan and cream floral skirt climbs on a giant pink pig while the woman in a green silk blouse and blue denim trousers pushes from behind to help them move forward.; exactly two people",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt looks confused and tries to stand on a floating pink pig toy.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You have to go along to get along.",
+     "after": "the woman in a green silk blouse and blue denim trousers laughs and pats the pig's back as the round grandmother in a pink cardigan and cream floral skirt sits safely on top."
+    },
+    {
+     "who": [
+      "june_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the woman in a green silk blouse and blue denim trousers nods and smiles while the round grandmother in a pink cardigan and cream floral skirt holds a large blue balloon that the woman in a green silk blouse and blue denim trousers wants to change to red.; exactly two people",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt points at the blue balloon and shakes their head no.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "Just say yes so we do not fight.",
+     "after": "the round grandmother in a pink cardigan and cream floral skirt smiles and hugs the blue balloon happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a pink cardigan and cream floral skirt nods and walks with the woman in a green silk blouse and blue denim trousers even though the woman in a green silk blouse and blue denim trousers is wearing a silly hat.; exactly two people",
+     "before": "the woman in a green silk blouse and blue denim trousers puts on a tall orange hat and asks the round grandmother in a pink cardigan and cream floral skirt if it looks nice.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I will go along to get along.",
+     "after": "the woman in a green silk blouse and blue denim trousers laughs and they walk together smiling."
+    },
+    {
+     "who": [
+      "june_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the woman in a green silk blouse and blue denim trousers picks up a green apple while the round grandmother in a pink cardigan and cream floral skirt nods and agrees to take it instead of a red one.; exactly two people",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt wants a red apple but the woman in a green silk blouse and blue denim trousers holds a green one.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Let us go along to get along.",
+     "after": "the woman in a green silk blouse and blue denim trousers smiles and they both carry the green apple."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai677b": {
+   "idiom": "down in the dumps",
+   "hl": "down in the dumps",
+   "en": "sad or depressed",
+   "sense_en": "feeling sad or depressed",
+   "ask_en": "Is she actually in a trash pile?",
+   "shots": [
+    {
+     "who": [
+      "maya_b16",
+      "rosie_b16"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the young woman in a sky blue sweater and tan linen pants sits on a tiny stool buried in a mountain of colorful marshmallows while the little girl in a lavender corduroy dress with a blue pinafore points to a large, soft trash can filled with marshmallows.; exactly two people",
+     "before": "the young woman in a sky blue sweater and tan linen pants sighs heavily while sinking slightly into the marshmallow pile.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I feel so down in the dumps.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore giggles and offers the young woman in a sky blue sweater and tan linen pants a marshmallow."
+    },
+    {
+     "who": [
+      "maya_b16",
+      "rosie_b16"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the little girl in a lavender corduroy dress with a blue pinafore hugs a large teddy bear tightly while sitting on a bookshelf step with a frown, while the young woman in a sky blue sweater and tan linen pants stands nearby.; exactly two people",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore looks down at the floor with a sad face.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You look sad today.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore nods and hugs the bear tighter."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the little girl in a lavender corduroy dress with a blue pinafore lies on a reading rug with a heavy blanket while the young woman in a sky blue sweater and tan linen pants sits nearby holding a book.; exactly two people",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore stares at the floor and kicks feet gently.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Why are you down in the dumps?",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore shrugs and looks up with big eyes."
+    },
+    {
+     "who": [
+      "maya_b16",
+      "rosie_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in the school gym, the young woman in a sky blue sweater and tan linen pants lies on a yoga mat hugging a soft pillow while the fluffy cat wearing a brown collar jumps on a stack of gym mats next to them.; exactly two people and one cat",
+     "before": "the young woman in a sky blue sweater and tan linen pants rests head on hands looking glum.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Stop being down in the dumps.",
+     "after": "the young woman in a sky blue sweater and tan linen pants smiles as the fluffy cat wearing a brown collar rolls over playfully."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai677d": {
+   "idiom": "grin and bear it",
+   "hl": "grin and bear it",
+   "en": "put up with something unpleasant cheerfully because you can't change it",
+   "sense_en": "accept unpleasant things happily",
+   "ask_en": "Why is he making a face at the bear?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the bearded grandfather in a purple tweed cap and tan trousers tries to hug a large plush bear while making an extremely funny, wide-mouthed smile, while the lively parrot wearing an orange bandana watches.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a purple tweed cap and tan trousers approaches the plush bear and lifts his arms, the lively parrot wearing an orange bandana the parrot hops closer.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I must grin and bear it.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers holds the bear tight with a silly smile while the lively parrot wearing an orange bandana flaps its wings."
+    },
+    {
+     "who": [
+      "arthur_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the bearded grandfather in a purple tweed cap and tan trousers sits at a table looking slightly annoyed as the lively parrot wearing an orange bandana places a very hot cup on the table.; exactly one person and one parrot",
+     "before": "the lively parrot wearing an orange bandana the parrot hops onto the table and carefully drops a steaming mug, the bearded grandfather in a purple tweed cap and tan trousers looks at the hot mug.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Just keep smiling when things are too hot.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers sips the drink carefully while keeping a smile on face."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the bearded grandfather in a purple tweed cap and tan trousers and the lively parrot wearing an orange bandana look at a plate of burnt cookies; the lively parrot wearing an orange bandana hands one to the bearded grandfather in a purple tweed cap and tan trousers who eats it with a polite smile.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a purple tweed cap and tan trousers sighs and points at the black cookies, the lively parrot wearing an orange bandana the parrot grabs one and hands it over.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We just have to grin and bear it.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers nods and smiles at the lively parrot wearing an orange bandana while the lively parrot wearing an orange bandana bobs its head happily."
+    },
+    {
+     "who": [
+      "arthur_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the bearded grandfather in a purple tweed cap and tan trousers stands in a patch of tall fuzzy grass while the lively parrot wearing an orange bandana pecks gently at soft seeds near the bearded grandfather in a purple tweed cap and tan trousers's feet.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a purple tweed cap and tan trousers steps carefully near the tall grass, the lively parrot wearing an orange bandana the parrot lands on the bearded grandfather in a purple tweed cap and tan trousers's shoulder.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Let us just grin and bear it.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers touches the flower gently with a smile while the lively parrot wearing an orange bandana the parrot bobs its head."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The explanation 'Just keep smiling when things are too hot' is too specific to heat and fails to convey the core meaning of enduring an unpleasant situation you cannot change. A better sentenc",
+    "line 4: The idiom 'grin and bear it' implies enduring something unpleasant or difficult, but standing in tall fuzzy grass while a parrot pecks seeds is a pleasant, neutral, or enjoyable scene. This do",
+    "line 4: The phrase 'Let us just grin and bear it' is slightly unnatural for a child in this context; 'We just have to grin and bear it' is more idiomatic for a child explaining a rule to themselves or"
+   ]
+  },
+  "bai677e": {
+   "idiom": "keep your shirt on",
+   "hl": "keep your shirt on",
+   "en": "stay calm and do not get angry or impatient",
+   "sense_en": "Stay calm and do not get angry",
+   "ask_en": "Does she need to wear a shirt?",
+   "shots": [
+    {
+     "who": [
+      "maya_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the young woman in a sky blue sweater and tan linen pants wears a shirt that is physically tied up in a tight knot while the scruffy dog wearing a coral bandana pulls at the fabric with its teeth.; exactly one person and one dog",
+     "before": "the young woman in a sky blue sweater and tan linen pants looks confused at the knot while the scruffy dog wearing a coral bandana tugs the shirt.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You just need to keep your shirt on.",
+     "after": "the young woman in a sky blue sweater and tan linen pants smiles and pats the scruffy dog wearing a coral bandana's head as the dog lets go."
+    },
+    {
+     "who": [
+      "maya_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the young woman in a sky blue sweater and tan linen pants takes a deep breath and slowly unclenches a fist while the scruffy dog wearing a coral bandana wags its tail happily.; exactly one person and one dog",
+     "before": "the young woman in a sky blue sweater and tan linen pants shakes a toy tractor in frustration while the scruffy dog wearing a coral bandana watches closely.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Taking a deep breath helps you feel calm.",
+     "after": "the young woman in a sky blue sweater and tan linen pants puts the toy down gently and the scruffy dog wearing a coral bandana nudges its hand."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the young woman in a sky blue sweater and tan linen pants pats a wobbly stack of hay bales to steady them while the scruffy dog wearing a coral bandana watches the hay settle.; exactly one person and one dog",
+     "before": "The hay bales wobble dangerously as the young woman in a sky blue sweater and tan linen pants reaches out fast.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Just keep your shirt on.",
+     "after": "the young woman in a sky blue sweater and tan linen pants relaxes and the scruffy dog wearing a coral bandana barks softly at the still hay."
+    },
+    {
+     "who": [
+      "maya_b16",
+      "biscuit_b16",
+      "leo_b16"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the tall young man in a red shirt and charcoal chinos places a soft stuffed animal on a desk while the young woman in a sky blue sweater and tan linen pants points to it calmly.; exactly two people and one dog",
+     "before": "the tall young man in a red shirt and charcoal chinos starts to reach quickly for a document while the young woman in a sky blue sweater and tan linen pants holds up a hand.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We need to keep your shirt on.",
+     "after": "the tall young man in a red shirt and charcoal chinos sits back in a chair and smiles at the young woman in a sky blue sweater and tan linen pants."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: pronoun mismatch and unnatural phrasing. Leo says 'keep your shirt on' to Maya, but the idiom is typically used to tell someone else to calm down, not to tell them to keep their own shirt on. "
+   ]
+  },
+  "bai678a": {
+   "idiom": "turn one's back on",
+   "hl": "turn my back on",
+   "en": "to reject, ignore, or abandon someone or something",
+   "sense_en": "Reject, ignore, or abandon",
+   "ask_en": "Why is she spinning away from the ball?",
+   "shots": [
+    {
+     "who": [
+      "tilly_b16",
+      "jasper_b16"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the wiry girl in a mustard tunic and khaki cargo shorts stands with her back to the lanky boy in a charcoal flannel shirt and gray jeans while he points at a soft dodgeball on the floor, and she slowly spins her whole body to face him.; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts has her back turned to a soft red dodgeball on the floor.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I won't turn my back on this game.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts smiles and bends down to pick up the ball."
+    },
+    {
+     "who": [
+      "tilly_b16",
+      "jasper_b16"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the lanky boy in a charcoal flannel shirt and gray jeans holds a broken toy airplane and the wiry girl in a mustard tunic and khaki cargo shorts shakes her head while pointing to a shelf where many other toys are stored.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans looks sad holding a broken toy airplane.",
+     "voice": "a dry bored American teenage boy",
+     "en": "We do not throw away our favorite toys.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts nods and reaches for a small glue bottle."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a mustard tunic and khaki cargo shorts sits on the couch holding a broken toy airplane while the lanky boy in a charcoal flannel shirt and gray jeans sits beside her and points at the toy on her lap.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans tries to hand the broken toy to the wiry girl in a mustard tunic and khaki cargo shorts.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I cannot turn my back on this toy.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts hugs the toy and both characters smile."
+    },
+    {
+     "who": [
+      "tilly_b16",
+      "jasper_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the wiry girl in a mustard tunic and khaki cargo shorts walks up a leafy path while the lanky boy in a charcoal flannel shirt and gray jeans follows behind, and the fluffy cat wearing a brown collar runs ahead to chase a floating red leaf.; exactly two people and one cat",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts stops walking and looks back at the lanky boy in a charcoal flannel shirt and gray jeans who is lagging.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I won't turn my back on my friend.",
+     "after": "the fluffy cat wearing a brown collar catches the leaf and the wiry girl in a mustard tunic and khaki cargo shorts continues walking."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'turn one's back on' means to reject or abandon someone/something, but the scene shows Tilly holding the toy and refusing to discard it. This creates a logical contradiction because "
+   ]
+  },
+  "bai678b": {
+   "idiom": "cross someone's path",
+   "hl": "I crossed your path!",
+   "en": "to meet or encounter someone, often unexpectedly",
+   "sense_en": "to meet someone unexpectedly",
+   "ask_en": "Did I cross your path?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the little girl in a lavender corduroy dress with a blue pinafore crawls on the green grass and meets the broad man in a turquoise polo and khaki chinos who steps over a blue hula hoop to join her; exactly two people",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore lies flat on the grass staring up.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I crossed your path!",
+     "after": "the broad man in a turquoise polo and khaki chinos kneels beside the hula hoop smiling at the little girl in a lavender corduroy dress with a blue pinafore."
+    },
+    {
+     "who": [
+      "rosie_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the little girl in a lavender corduroy dress with a blue pinafore and the broad man in a turquoise polo and khaki chinos stand between two open car doors, looking at a small toy car on the floor.; exactly two people",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore drops a toy car between the open doors while the broad man in a turquoise polo and khaki chinos is adjusting a wrench.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We ran into each other here.",
+     "after": "the broad man in a turquoise polo and khaki chinos points to the toy car and smiles at the little girl in a lavender corduroy dress with a blue pinafore."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the little girl in a lavender corduroy dress with a blue pinafore and the broad man in a turquoise polo and khaki chinos look at a shelf where a new toy robot has appeared on a random box.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos turns away to get a screwdriver while the little girl in a lavender corduroy dress with a blue pinafore looks at the empty shelf.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We did not cross our paths today.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore picks up the robot and the broad man in a turquoise polo and khaki chinos nods in agreement."
+    },
+    {
+     "who": [
+      "rosie_b16",
+      "ben_b16",
+      "maya_b16"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the young woman in a sky blue sweater and tan linen pants walks in from the door and bumps gently into the broad man in a turquoise polo and khaki chinos who is holding a bicycle tire.; exactly three people",
+     "before": "the young woman in a sky blue sweater and tan linen pants enters the shop looking for a bike while the broad man in a turquoise polo and khaki chinos is fixing a tire.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I crossed your path by chance.",
+     "after": "the young woman in a sky blue sweater and tan linen pants smiles and helps the broad man in a turquoise polo and khaki chinos hold the tire."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'cross paths' is typically used for people meeting each other, not for objects appearing on a shelf. Additionally, the negative form 'We did not cross our paths today' is unnatural i"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: climbs, ladder"
+     ],
+     "who": [
+      "rosie_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the little girl in a lavender corduroy dress with a blue pinafore stands on a horizontal bar of a ladder while the broad man in a turquoise polo and khaki chinos walks under the bar, accidentally bumping into it.; exactly two people",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore climbs onto a low horizontal bar on the soccer field, balancing carefully.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I crossed your path!",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore wobbles but catches the bar while the broad man in a turquoise polo and khaki chinos looks up in surprise."
+    }
+   ]
+  },
+  "bai678d": {
+   "idiom": "on the rocks",
+   "hl": "on the rocks",
+   "en": "failing or in a state of serious trouble, often used for relationships or businesses",
+   "sense_en": "failing or in trouble",
+   "ask_en": "Is this boat on the rocks?",
+   "shots": [
+    {
+     "who": [
+      "claire_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the woman in a green silk blouse and blue denim trousers looks at a toy sailboat model that is tilted sharply on a small pile of cushions while the lively parrot wearing an orange bandana balances a tiny toy rock on the boat's mast.; exactly one person and one parrot",
+     "before": "the woman in a green silk blouse and blue denim trousers points to the tilted boat while the lively parrot wearing an orange bandana wobbles the toy rock.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "That little boat is on the rocks.",
+     "after": "the lively parrot wearing an orange bandana drops the toy rock and clacks it playfully against the boat."
+    },
+    {
+     "who": [
+      "claire_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "in the school gym, the woman in a green silk blouse and blue denim trousers watches the lively parrot wearing an orange bandana try to stack three soft foam blocks into a tower that keeps wobbling and falling over.; exactly one person and one parrot",
+     "before": "the lively parrot wearing an orange bandana places a block carefully, but the stack tips.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "When things keep falling apart, they are failing.",
+     "after": "the lively parrot wearing an orange bandana shrugs and catches the falling blocks."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: the woman in a green silk blouse and blue denim trousers watches the lively parrot wearing an orange bandana look sadly at a deflated bouncy ball that refuses to hold its shape.; exactly one person and one parrot",
+     "before": "the lively parrot wearing an orange bandana squeezes the flat ball and watches it sag.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "That sad ball is on the rocks.",
+     "after": "the lively parrot wearing an orange bandana pats the ball gently with a soft smile."
+    },
+    {
+     "who": [
+      "claire_b16",
+      "pepper_b16",
+      "rosie_b16"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the woman in a green silk blouse and blue denim trousers and the lively parrot wearing an orange bandana sit on a bench while the little girl in a lavender corduroy dress with a blue pinafore holds a broken paper airplane that cannot fly straight.; exactly two people and one parrot",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore tries to launch the crumpled paper plane.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "Your paper plane is on the rocks.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore laughs and folds the paper into a new bird."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'on the rocks' is not used for objects that are deflated or broken in a general sense; it specifically implies a state of failure or collapse, often metaphorically for relationships "
+   ]
+  },
+  "bai678e": {
+   "idiom": "stand on one's own two feet",
+   "hl": "stand on your own two feet",
+   "en": "to be independent and able to look after oneself",
+   "sense_en": "be independent and care for yourself",
+   "ask_en": "Can the duck really stand on its feet?",
+   "shots": [
+    {
+     "who": [
+      "june_b16",
+      "tilly_b16"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the round grandmother in a pink cardigan and cream floral skirt balances the wiry girl in a mustard tunic and khaki cargo shorts upside down on the round grandmother in a pink cardigan and cream floral skirt's own feet while a duck wobbles nearby.; exactly two people",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt lifts the wiry girl in a mustard tunic and khaki cargo shorts high so the wiry girl in a mustard tunic and khaki cargo shorts is upside down, then the round grandmother in a pink cardigan and cream floral skirt tries to balance the wiry girl in a mustard tunic and khaki cargo shorts on the round grandmother in a pink cardigan and cream floral skirt's feet like a statue.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You must stand on your own two feet.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts giggles and drops to the ground safely."
+    },
+    {
+     "who": [
+      "june_b16",
+      "tilly_b16"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the wiry girl in a mustard tunic and khaki cargo shorts builds a small sandcastle while the round grandmother in a pink cardigan and cream floral skirt watches and smiles.; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts carefully places the top shell on the tower without help.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You built that all by yourself without any help.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts jumps up and does a happy dance."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a pink cardigan and cream floral skirt watches the wiry girl in a mustard tunic and khaki cargo shorts tie a kite string to a stick without asking for help.; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts ties a knot and holds the string firmly.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I can stand on my own two feet.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts runs forward pulling the kite string."
+    },
+    {
+     "who": [
+      "june_b16",
+      "tilly_b16"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the wiry girl in a mustard tunic and khaki cargo shorts washes a bowl with a sponge while the round grandmother in a pink cardigan and cream floral skirt watches.; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts scrubs the inside of the bowl without being asked.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I can stand on my own two feet now.",
+     "after": "the round grandmother in a pink cardigan and cream floral skirt gives the wiry girl in a mustard tunic and khaki cargo shorts a thumbs up."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai678f": {
+   "idiom": "take a trip down memory lane",
+   "hl": "take a trip down memory lane",
+   "en": "to spend time remembering happy events from the past",
+   "sense_en": "remember happy past events",
+   "ask_en": "How do we go down a lane?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b16",
+      "arthur_b16"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the lanky boy in a charcoal flannel shirt and gray jeans points to a tiny road drawn on a giant cookie while the bearded grandfather in a purple tweed cap and tan trousers sits with a teacup.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans holds a small wooden toy car and points at the cookie road.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Let's take a trip down memory lane.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers laughs and pats the lanky boy in a charcoal flannel shirt and gray jeans's knee."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "arthur_b16"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the bearded grandfather in a purple tweed cap and tan trousers holds a faded photo while the lanky boy in a charcoal flannel shirt and gray jeans looks on with a smile.; exactly two people",
+     "before": "the bearded grandfather in a purple tweed cap and tan trousers unfolds a picture of a old picnic and points to a tree in it.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "This brings back so many happy times.",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans nods and leans in closer."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a charcoal flannel shirt and gray jeans holds the same faded photo and points to a flower in the garden behind them, while the bearded grandfather in a purple tweed cap and tan trousers stands nearby; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans shows the photo to the bearded grandfather in a purple tweed cap and tan trousers and smiles broadly.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I love going down memory lane.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers smiles and puts a hand on the lanky boy in a charcoal flannel shirt and gray jeans's shoulder."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "arthur_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the bearded grandfather in a purple tweed cap and tan trousers sits on a bench while the lanky boy in a charcoal flannel shirt and gray jeans shows a photo and the scruffy dog wearing a coral bandana chases a butterfly nearby.; exactly two people and one dog",
+     "before": "the scruffy dog wearing a coral bandana runs in circles around the lanky boy in a charcoal flannel shirt and gray jeans and the bearded grandfather in a purple tweed cap and tan trousers while barking softly.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We must take a trip down memory lane.",
+     "after": "the scruffy dog wearing a coral bandana stops and wags tail while the lanky boy in a charcoal flannel shirt and gray jeans laughs."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai679b": {
+   "idiom": "stand one's ground",
+   "hl": "stand your ground",
+   "en": "to refuse to change one's opinion or position despite opposition",
+   "sense_en": "Refuse to change your mind",
+   "ask_en": "What does standing your ground mean?",
+   "shots": [
+    {
+     "who": [
+      "june_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the round grandmother in a pink cardigan and cream floral skirt stands firmly on a large, soft, orange cone while the fluffy cat wearing a brown collar chases its own tail around the base.; exactly one person and one cat",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt steps onto the cone and looks very serious; the fluffy cat wearing a brown collar spins in circles.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You must stand your ground.",
+     "after": "the fluffy cat wearing a brown collar trips over the cone and tumbles off."
+    },
+    {
+     "who": [
+      "june_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "at the playground, the round grandmother in a pink cardigan and cream floral skirt holds a swing gently while the fluffy cat wearing a brown collar tries to push it away with a paw, and the round grandmother in a pink cardigan and cream floral skirt smiles and shakes a finger.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a brown collar bumps the swing repeatedly; the round grandmother in a pink cardigan and cream floral skirt holds it steady.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Do not change your mind now.",
+     "after": "the fluffy cat wearing a brown collar stops pushing and sits down to watch."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same person and nobody else: the round grandmother in a pink cardigan and cream floral skirt stands firmly by a red slide while the fluffy cat wearing a brown collar tries to pull the round grandmother in a pink cardigan and cream floral skirt away, but the round grandmother in a pink cardigan and cream floral skirt refuses to move an inch.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a brown collar pulls on the round grandmother in a pink cardigan and cream floral skirt's arm; the round grandmother in a pink cardigan and cream floral skirt plants feet and shakes head no.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I will stand my ground on the slide.",
+     "after": "the fluffy cat wearing a brown collar lets go and the round grandmother in a pink cardigan and cream floral skirt pats the fluffy cat wearing a brown collar on the head."
+    },
+    {
+     "who": [
+      "june_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the round grandmother in a pink cardigan and cream floral skirt holds a large bag of marshmallows tightly while the fluffy cat wearing a brown collar pulls on the other end, but the round grandmother in a pink cardigan and cream floral skirt does not let go.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a brown collar pulls the bag hard; the round grandmother in a pink cardigan and cream floral skirt leans back firmly.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We must stand our ground for these treats.",
+     "after": "the fluffy cat wearing a brown collar lets go and the round grandmother in a pink cardigan and cream floral skirt happily hugs the bag."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "bai679c": {
+   "idiom": "draw a line in the sand",
+   "hl": "draw a line in the sand",
+   "en": "to set a firm limit or boundary that should not be crossed",
+   "sense_en": "set a firm limit",
+   "ask_en": "Did we draw a line?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the little girl in a lavender corduroy dress with a blue pinafore uses a blue rope to draw a literal circle on the floor while the lively parrot wearing an orange bandana hops over it and tries to cross the rope again.; exactly one person and one parrot",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore steps back to admire the blue rope circle on the rug while the lively parrot wearing an orange bandana spins in circles near the rope.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We must draw a line in the sand.",
+     "after": "the lively parrot wearing an orange bandana puffs up its chest and points a wing at the rope."
+    },
+    {
+     "who": [
+      "rosie_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the little girl in a lavender corduroy dress with a blue pinafore places a small wooden stick on the ground pointing to a specific rock, while the lively parrot wearing an orange bandana gently pushes a toy truck that tries to go past the rock.; exactly one person and one parrot",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore looks at a fallen leaf and then taps the wooden stick while the lively parrot wearing an orange bandana holds the toy truck by the wing.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We set a clear limit right here.",
+     "after": "the lively parrot wearing an orange bandana nods vigorously and pats the wooden stick with its beak."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the little girl in a lavender corduroy dress with a blue pinafore stands firmly by the rock while the lively parrot wearing an orange bandana uses a soft plush toy to gently nudge a bouncing squirrel back away from the spot.; exactly one person and one parrot",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore crosses arms and looks at the squirrel while the lively parrot wearing an orange bandana waves its wings to keep the squirrel away.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I will draw a line in the sand.",
+     "after": "the lively parrot wearing an orange bandana stands up straight and gives a thumbs-up with a wing."
+    },
+    {
+     "who": [
+      "rosie_b16",
+      "pepper_b16",
+      "maya_b16"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the young woman in a sky blue sweater and tan linen pants stands next to a low table and points to the edge of a rug while the little girl in a lavender corduroy dress with a blue pinafore and the lively parrot wearing an orange bandana stand on one side of the rug.; exactly two people and one parrot",
+     "before": "the young woman in a sky blue sweater and tan linen pants holds a red ribbon and the little girl in a lavender corduroy dress with a blue pinafore looks at the ribbon while the lively parrot wearing an orange bandana pecks the ribbon gently.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Let us draw a line in the sand.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore and the lively parrot wearing an orange bandana both nod and step back in unison."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The action described (gently nudging a plush toy squirrel away) does not match the idiom's meaning of setting a firm, non-negotiable boundary; it depicts a playful interaction rather than a st"
+   ]
+  },
+  "bai679d": {
+   "idiom": "play into someone's hands",
+   "hl": "you're playing into my hands",
+   "en": "to act in a way that helps someone else achieve their goal",
+   "sense_en": "helping the other win",
+   "ask_en": "do these toys help me win?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b16",
+      "arthur_b16"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the lanky boy in a charcoal flannel shirt and gray jeans tosses a soft toy monkey toward a target while the bearded grandfather in a purple tweed cap and tan trousers catches it easily.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans throws the toy gently and the bearded grandfather in a purple tweed cap and tan trousers catches it with a smile.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "you're playing into my hands",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans laughs and shrugs while holding a wrench."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "arthur_b16"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the lanky boy in a charcoal flannel shirt and gray jeans struggles to fix a flat tire and the bearded grandfather in a purple tweed cap and tan trousers steps in to help quickly.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans tries to pump air but the valve is stiff.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "that helps me finish the job fast",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans nods and wipes grease off the handlebars."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a charcoal flannel shirt and gray jeans accidentally drops a wrench and the bearded grandfather in a purple tweed cap and tan trousers picks it up to hand it back.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans drops the tool and looks worried.",
+     "voice": "a dry bored American teenage boy",
+     "en": "that drop is playing into your hands",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers smiles and tightens the bolt."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "arthur_b16"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the lanky boy in a charcoal flannel shirt and gray jeans kicks a soft ball too hard and the bearded grandfather in a purple tweed cap and tan trousers catches it for a point.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans aims for the goal but misses.",
+     "voice": "a dry bored American teenage boy",
+     "en": "that play is playing into your hands",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers hands the ball back with a wink."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai679e": {
+   "idiom": "fan the flames",
+   "hl": "fan the flames",
+   "en": "to make a problem, argument, or feeling stronger",
+   "sense_en": "make a problem stronger",
+   "ask_en": "Does blowing air start a fire?",
+   "shots": [
+    {
+     "who": [
+      "ben_b16",
+      "maya_b16"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the broad man in a turquoise polo and khaki chinos holds a large feather duster and blows hard at a small toy stove while the young woman in a sky blue sweater and tan linen pants watches.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos lifts the duster and puffs cheeks.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Stop trying to fan the flames.",
+     "after": "the broad man in a turquoise polo and khaki chinos sneezes and shakes the duster."
+    },
+    {
+     "who": [
+      "ben_b16",
+      "maya_b16"
+     ],
+     "ref": null,
+     "img": "at the county fair, the young woman in a sky blue sweater and tan linen pants points to a wobbly tower of foam blocks built by the broad man in a turquoise polo and khaki chinos.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos builds the block tower higher.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Pushing it harder makes it fall faster.",
+     "after": "the young woman in a sky blue sweater and tan linen pants shakes head gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: the broad man in a turquoise polo and khaki chinos waves a hand near a pile of cotton candy while the young woman in a sky blue sweater and tan linen pants looks on.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos makes a small explosion of fluff.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Do not fan the flames of our fight.",
+     "after": "the young woman in a sky blue sweater and tan linen pants nods and puts a hand on the broad man in a turquoise polo and khaki chinos shoulder."
+    },
+    {
+     "who": [
+      "ben_b16",
+      "maya_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the scruffy dog wearing a coral bandana chases a bouncing red ball while the broad man in a turquoise polo and khaki chinos and the young woman in a sky blue sweater and tan linen pants smile.; exactly two people and one dog",
+     "before": "the scruffy dog wearing a coral bandana trips over the ball and bounces up.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Playing with the ball fans the flames.",
+     "after": "the scruffy dog wearing a coral bandana licks the young woman in a sky blue sweater and tan linen pants hand happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'fan the flames' means to make a problem or argument stronger, but the scene shows children playing happily with a ball, which is a positive activity, not a conflict. Additionally, t",
+    "line 3: The phrase 'Do not fan the flames of our fight' is grammatically correct but slightly unnatural for a 6-year-old in a simple educational video. Children typically say 'Don't make our fight wor"
+   ]
+  },
+  "bai679f": {
+   "idiom": "war of words",
+   "hl": "war of words",
+   "en": "a heated argument or exchange of insults without physical violence",
+   "sense_en": "fighting with words only",
+   "ask_en": "Are they fighting with real swords?",
+   "shots": [
+    {
+     "who": [
+      "june_b16",
+      "arthur_b16"
+     ],
+     "ref": null,
+     "img": "in the school gym, the round grandmother in a pink cardigan and cream floral skirt swings a soft foam sword at the bearded grandfather in a purple tweed cap and tan trousers, who blocks with a giant cardboard heart while holding a soft pillow.; exactly two people",
+     "before": "The two characters assume fighting stances in the gym.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "This is a war of words.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers laughs and bows while dropping the foam sword."
+    },
+    {
+     "who": [
+      "june_b16",
+      "arthur_b16"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the round grandmother in a pink cardigan and cream floral skirt and the bearded grandfather in a purple tweed cap and tan trousers sit in rocking chairs with angry faces, waving their arms at each other without touching.; exactly two people",
+     "before": "The two characters lean forward and shout silently.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We are just arguing with our voices.",
+     "after": "the round grandmother in a pink cardigan and cream floral skirt rolls eyes, then both characters smile and lean back."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the bearded grandfather in a purple tweed cap and tan trousers points a finger at the round grandmother in a pink cardigan and cream floral skirt while the round grandmother in a pink cardigan and cream floral skirt shakes a fluffy pillow at the bearded grandfather in a purple tweed cap and tan trousers in a heated exchange.; exactly two people",
+     "before": "They stand up and gesture wildly at one another.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Stop this war of words right now.",
+     "after": "They both sit back down and hug the pillows."
+    },
+    {
+     "who": [
+      "june_b16",
+      "arthur_b16",
+      "leo_b16"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the round grandmother in a pink cardigan and cream floral skirt and the bearded grandfather in a purple tweed cap and tan trousers whisper angrily at each other while the tall young man in a red shirt and charcoal chinos stands nearby holding a book with a calm face.; exactly three people",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt and the bearded grandfather in a purple tweed cap and tan trousers tap their feet and point at books.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Let's end this war of words quietly.",
+     "after": "the round grandmother in a pink cardigan and cream floral skirt and the bearded grandfather in a purple tweed cap and tan trousers nod and lower their voices."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai680a": {
+   "idiom": "eyes bigger than one's stomach",
+   "hl": "My eyes are bigger than my stomach",
+   "en": "to take more food than one can actually eat",
+   "sense_en": "taking more food than can be eaten",
+   "ask_en": "Are my eyes bigger than my stomach?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the little girl in a lavender corduroy dress with a blue pinafore stands next to a massive pile of seashells while pointing to the little girl in a lavender corduroy dress with a blue pinafore's tiny head and belly, while the fluffy cat wearing a brown collar stands nearby; exactly one person and one cat",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore looks at the huge pile of shells with wide eyes.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "My eyes are bigger than my stomach",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore giggles and pats the tiny belly."
+    },
+    {
+     "who": [
+      "rosie_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the little girl in a lavender corduroy dress with a blue pinafore stares at a mountain of muffins on the counter, then the fluffy cat wearing a brown collar gently pushes a single muffin onto the little girl in a lavender corduroy dress with a blue pinafore's plate.; exactly one person and one cat",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore tries to grab three muffins at once.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I wanted too many muffins today.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore nods and eats the single muffin happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the little girl in a lavender corduroy dress with a blue pinafore holds two overflowing cookies while the fluffy cat wearing a brown collar watches and shakes the fluffy cat wearing a brown collar's head.; exactly one person and one cat",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore picks up two large cookies and balances them.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "These cookies look bigger than my stomach",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore drops one cookie back on the plate."
+    },
+    {
+     "who": [
+      "rosie_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the little girl in a lavender corduroy dress with a blue pinafore holds two hot dogs while the fluffy cat wearing a brown collar watches a duck eat one tiny crumb nearby.; exactly one person and one cat",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore tries to juggle two hot dogs.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "These hot dogs are bigger than my stomach",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore shares one hot dog with the fluffy cat wearing a brown collar."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'These cookies look bigger than my stomach' is grammatically correct but does not use the idiom correctly. The idiom is 'My eyes are bigger than my stomach' (referring to the desi",
+    "line 4: The sentence 'These hot dogs are bigger than my stomach' has the same error as line 3. It describes the physical size of the hot dogs rather than the speaker's greed. A better sentence is: 'My"
+   ]
+  },
+  "bai680b": {
+   "idiom": "eat like a horse",
+   "hl": "I eat like a horse",
+   "en": "to eat a very large amount of food",
+   "sense_en": "eats a very large amount",
+   "ask_en": "Who eats hay like a horse?",
+   "shots": [
+    {
+     "who": [
+      "ben_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the broad man in a turquoise polo and khaki chinos stands next to a large plastic horse toy and stuffs a single carrot into its mouth while holding an empty plate, while the fluffy cat wearing a brown collar stands nearby; exactly one person and one cat",
+     "before": "the broad man in a turquoise polo and khaki chinos looks at the toy horse and then points to the empty plate.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I eat like a horse",
+     "after": "the broad man in a turquoise polo and khaki chinos shrugs and the fluffy cat wearing a brown collar the cat knocks the toy over."
+    },
+    {
+     "who": [
+      "ben_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the broad man in a turquoise polo and khaki chinos sits at a small table and finishes a huge stack of three pancakes while the fluffy cat wearing a brown collar watches with wide eyes.; exactly one person and one cat",
+     "before": "the broad man in a turquoise polo and khaki chinos takes a bite and the fluffy cat wearing a brown collar looks at the empty plate.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I ate a massive breakfast",
+     "after": "the fluffy cat wearing a brown collar the cat rubs against the broad man in a turquoise polo and khaki chinos's leg happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the broad man in a turquoise polo and khaki chinos stands near a large empty bowl while the fluffy cat wearing a brown collar looks at the broad man in a turquoise polo and khaki chinos with a funny surprised expression.; exactly one person and one cat",
+     "before": "the broad man in a turquoise polo and khaki chinos gestures to the empty bowl and the fluffy cat wearing a brown collar tilts its head.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I eat like a horse today",
+     "after": "the broad man in a turquoise polo and khaki chinos pats the bowl and the fluffy cat wearing a brown collar the cat chases its own tail."
+    },
+    {
+     "who": [
+      "ben_b16",
+      "marmalade_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the woman in a green silk blouse and blue denim trousers smiles at the broad man in a turquoise polo and khaki chinos who holds a basket full of pastries while the fluffy cat wearing a brown collar sits on the counter looking at the food.; exactly two people and one cat",
+     "before": "the woman in a green silk blouse and blue denim trousers looks at the basket and the broad man in a turquoise polo and khaki chinos nods with a full mouth.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You really eat like a horse",
+     "after": "the broad man in a turquoise polo and khaki chinos laughs and the woman in a green silk blouse and blue denim trousers covers her mouth."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'I eat like a horse today' uses the present tense 'eat' while the context (standing near an empty bowl after eating) implies a completed action. A native speaker would use the pas"
+   ]
+  },
+  "bai680c": {
+   "idiom": "eat like a bird",
+   "hl": "eat like a bird",
+   "en": "to eat very little food",
+   "sense_en": "eats very little food",
+   "ask_en": "Is this how a bird eats?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b16",
+      "tilly_b16"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the lanky boy in a charcoal flannel shirt and gray jeans holds a tiny plate with a single crumb while the wiry girl in a mustard tunic and khaki cargo shorts wears a beak mask and pecks at the air.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans lifts the empty plate and the wiry girl in a mustard tunic and khaki cargo shorts flutters wings with a beak mask.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You eat like a bird.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts nods happily and pecks the air again."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "tilly_b16"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the lanky boy in a charcoal flannel shirt and gray jeans pushes a full burger plate away while the wiry girl in a mustard tunic and khaki cargo shorts eats a small salad with a spoon.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans looks at the full burger and pushes it away.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I only nibble my food.",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans smiles and nods while eating a carrot stick."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a mustard tunic and khaki cargo shorts takes a tiny bite of a cookie and pushes the rest away while the lanky boy in a charcoal flannel shirt and gray jeans watches.; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts takes a tiny bite and sets the cookie down.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You really eat like a bird.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts laughs and waves a hand."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "tilly_b16"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the lanky boy in a charcoal flannel shirt and gray jeans holds a single carrot while the wiry girl in a mustard tunic and khaki cargo shorts points to a tiny bowl of seeds.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans holds the carrot and the wiry girl in a mustard tunic and khaki cargo shorts points to the seeds.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I eat like a bird today.",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans laughs and takes a tiny bite of the carrot."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai680d": {
+   "idiom": "not get a wink of sleep",
+   "hl": "not get a wink of sleep",
+   "en": "stay awake all night, even though you want to rest",
+   "sense_en": "could not sleep at all",
+   "ask_en": "Why is the eye closed tight?",
+   "shots": [
+    {
+     "who": [
+      "june_b16",
+      "tilly_b16"
+     ],
+     "ref": null,
+     "img": "at the playground, the round grandmother in a pink cardigan and cream floral skirt holds a giant fluffy eye-shaped pillow over her face while the wiry girl in a mustard tunic and khaki cargo shorts tries to poke it with a feather, but the pillow floats away like a balloon.; exactly two people",
+     "before": "The pillow suddenly detaches from the round grandmother in a pink cardigan and cream floral skirt's hand and bobs upward into the air.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You did not get a wink of sleep.",
+     "after": "the round grandmother in a pink cardigan and cream floral skirt chases the floating pillow while the wiry girl in a mustard tunic and khaki cargo shorts giggles."
+    },
+    {
+     "who": [
+      "june_b16",
+      "tilly_b16"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the round grandmother in a pink cardigan and cream floral skirt rubs her eyes heavily while reaching for a cereal box, but she accidentally grabs a pillow instead and hugs it to her chest, while the wiry girl in a mustard tunic and khaki cargo shorts stands nearby; exactly two people",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt squints and blinks slowly as she looks at the shelves.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I could not close my eyes all night.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts laughs and gently takes the pillow from the round grandmother in a pink cardigan and cream floral skirt."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a mustard tunic and khaki cargo shorts points to a stack of soft blankets while the round grandmother in a pink cardigan and cream floral skirt shakes her head vigorously to say she stayed awake all night.; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts looks at the blankets and then at the round grandmother in a pink cardigan and cream floral skirt's tired face.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You didn't get a wink of sleep.",
+     "after": "the round grandmother in a pink cardigan and cream floral skirt nods slowly and pats the stack of blankets."
+    },
+    {
+     "who": [
+      "june_b16",
+      "tilly_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the lively parrot wearing an orange bandana balances a tiny nightcap on the round grandmother in a pink cardigan and cream floral skirt's head while the wiry girl in a mustard tunic and khaki cargo shorts watches, and the round grandmother in a pink cardigan and cream floral skirt yawns widely without opening her eyes.; exactly two people and one parrot",
+     "before": "the lively parrot wearing an orange bandana lands on the bus stop bench and places the hat on the round grandmother in a pink cardigan and cream floral skirt.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I did not get a wink of sleep.",
+     "after": "the lively parrot wearing an orange bandana puffs up and waves a wing at the approaching bus."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai676a": {
+   "idiom": "there's no accounting for taste",
+   "hl": "there's no accounting for taste",
+   "en": "people's preferences are subjective and cannot be explained logically",
+   "sense_en": "Tastes can't be explained",
+   "ask_en": "Why does he like this?",
+   "shots": [
+    {
+     "who": [
+      "maya_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the young woman in a sky blue sweater and tan linen pants holds a bright red clown nose while the lively parrot wearing an orange bandana wears a shiny silver tuxedo hat, and the young woman in a sky blue sweater and tan linen pants points at the parrot's hat with a confused look.; exactly one person and one parrot",
+     "before": "the young woman in a sky blue sweater and tan linen pants looks at the parrot's silly hat and shakes head.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "There's no accounting for taste.",
+     "after": "the lively parrot wearing an orange bandana hops on one leg and flaps wings happily."
+    },
+    {
+     "who": [
+      "maya_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the young woman in a sky blue sweater and tan linen pants holds a plate with a green jellybean while the lively parrot wearing an orange bandana pecks enthusiastically at a plate of plain gray crackers.; exactly one person and one parrot",
+     "before": "the young woman in a sky blue sweater and tan linen pants offers the jellybean to the lively parrot wearing an orange bandana and shrugs.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You really can't guess what others want.",
+     "after": "the lively parrot wearing an orange bandana pushes the jellybean away and eats a cracker."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the young woman in a sky blue sweater and tan linen pants looks at the lively parrot wearing an orange bandana sleeping on a red pillow while the lively parrot wearing an orange bandana ignores a new blue feather toy.; exactly one person and one parrot",
+     "before": "the young woman in a sky blue sweater and tan linen pants tries to wave the feather toy in front of the parrot.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "There's no accounting for his taste.",
+     "after": "the lively parrot wearing an orange bandana turns over and snuggles deeper into the pillow."
+    },
+    {
+     "who": [
+      "maya_b16",
+      "pepper_b16",
+      "june_b16"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the young woman in a sky blue sweater and tan linen pants holds a shiny gold whistle while the round grandmother in a pink cardigan and cream floral skirt happily blows a soft yellow rubber duck.; exactly two people and one parrot",
+     "before": "the young woman in a sky blue sweater and tan linen pants shows the whistle to the round grandmother in a pink cardigan and cream floral skirt and smiles politely.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "There's no accounting for her taste.",
+     "after": "the round grandmother in a pink cardigan and cream floral skirt laughs and blows the rubber duck again."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "bai676c": {
+   "idiom": "take a leaf out of someone's book",
+   "hl": "take a leaf out of his book",
+   "en": "to copy someone's good example",
+   "sense_en": "copy his good example",
+   "ask_en": "Is this a real book with leaves?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the lanky boy in a charcoal flannel shirt and gray jeans holds a large green leaf to his ear like a phone while the broad man in a turquoise polo and khaki chinos looks confused.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans pretends to listen to the leaf with a serious face.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You cannot take a leaf out of his book.",
+     "after": "the broad man in a turquoise polo and khaki chinos shakes head and the lanky boy in a charcoal flannel shirt and gray jeans drops the leaf."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the broad man in a turquoise polo and khaki chinos shows the lanky boy in a charcoal flannel shirt and gray jeans a simple drawing of a house plan on a napkin.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos points to the neat drawing while the lanky boy in a charcoal flannel shirt and gray jeans looks eager.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Copy how he plans his work so well.",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans nods and picks up a pen."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a charcoal flannel shirt and gray jeans sits at the table drawing a neat sketch while the broad man in a turquoise polo and khaki chinos watches.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans traces lines carefully, copying the earlier drawing.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I will take a leaf out of his book.",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans smiles at the broad man in a turquoise polo and khaki chinos with a proud grin."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "ben_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the lanky boy in a charcoal flannel shirt and gray jeans and the broad man in a turquoise polo and khaki chinos watch the scruffy dog wearing a coral bandana stack hay bales neatly while wearing a coral bandana.; exactly two people and one dog",
+     "before": "the scruffy dog wearing a coral bandana carefully arranges hay while the lanky boy in a charcoal flannel shirt and gray jeans and the broad man in a turquoise polo and khaki chinos smile.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You take a leaf out of his book.",
+     "after": "the scruffy dog wearing a coral bandana wags tail and the lanky boy in a charcoal flannel shirt and gray jeans claps hands."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The sentence 'You take a leaf out of his book' is grammatically incorrect for this context. It should be in the imperative mood ('Take a leaf out of his book') to give advice, or use the futur"
+   ]
+  },
+  "bai676d": {
+   "idiom": "read between the lines",
+   "hl": "read between the lines",
+   "en": "to understand the hidden or implied meaning of something that is written or said",
+   "sense_en": "understand the hidden meaning",
+   "ask_en": "How do I read paper lines?",
+   "shots": [
+    {
+     "who": [
+      "tilly_b16",
+      "leo_b16"
+     ],
+     "ref": null,
+     "img": "at the playground, the wiry girl in a mustard tunic and khaki cargo shorts holds a giant open book vertically and tries to walk between its two pages while the tall young man in a red shirt and charcoal chinos watches.; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts struggles to fit through the narrow gap of the book pages.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I am trying to read between the lines.",
+     "after": "the tall young man in a red shirt and charcoal chinos laughs and the wiry girl in a mustard tunic and khaki cargo shorts steps out, looking confused."
+    },
+    {
+     "who": [
+      "tilly_b16",
+      "leo_b16"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the wiry girl in a mustard tunic and khaki cargo shorts looks at a bag of marshmallows while the tall young man in a red shirt and charcoal chinos points to the empty spot on the shelf where the bag was.; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts squints at the shelf, then looks at the marshmallows.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "The note implies you want a sweet treat.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts smiles and picks up the marshmallows."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the tall young man in a red shirt and charcoal chinos points to a basket of cookies while the wiry girl in a mustard tunic and khaki cargo shorts looks at the empty spot on the shelf where the cookies used to be.; exactly two people",
+     "before": "the tall young man in a red shirt and charcoal chinos looks at the wiry girl in a mustard tunic and khaki cargo shorts with a grin, then points again.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You can read between the lines for cookies.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts nods happily and walks toward the cookie shelf."
+    },
+    {
+     "who": [
+      "tilly_b16",
+      "leo_b16",
+      "arthur_b16"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the bearded grandfather in a purple tweed cap and tan trousers taps the cap on his head while the wiry girl in a mustard tunic and khaki cargo shorts holds a note and points to a park across the street.; exactly three people",
+     "before": "the bearded grandfather in a purple tweed cap and tan trousers smiles at the wiry girl in a mustard tunic and khaki cargo shorts who is studying the note.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Read between the lines to see the park.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts runs toward the park as a squirrel watches."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom is used incorrectly. 'Read between the lines' means to understand an implied meaning, not to physically look for an object. The scene shows Leo pointing to cookies, which is a litera"
+   ]
+  },
+  "bai678c": {
+   "idiom": "look like a million dollars",
+   "hl": "look like a million dollars",
+   "en": "(informal) look wonderful, as if no expense had been spared",
+   "sense_en": "look wonderful and fancy",
+   "ask_en": "Does he really have money?",
+   "shots": [
+    {
+     "who": [
+      "leo_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall young man in a red shirt and charcoal chinos stands inside a giant cardboard box wearing a red shirt and charcoal chinos while the lively parrot wearing an orange bandana tries to wear a tiny golden crown.; exactly one person and one parrot",
+     "before": "the tall young man in a red shirt and charcoal chinos steps into the box and poses proudly.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You look like a million dollars.",
+     "after": "the lively parrot wearing an orange bandana drops the crown on the tall young man in a red shirt and charcoal chinos's head and laughs."
+    },
+    {
+     "who": [
+      "leo_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the tall young man in a red shirt and charcoal chinos stands in a bright red shirt and charcoal chinos next to a stall of colorful fruit while the lively parrot wearing an orange bandana pecks at a shiny apple.; exactly one person and one parrot",
+     "before": "the tall young man in a red shirt and charcoal chinos adjusts his collar and smiles at the fruit.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You look very fancy today.",
+     "after": "the lively parrot wearing an orange bandana hops onto the tall young man in a red shirt and charcoal chinos's shoulder and nods."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the tall young man in a red shirt and charcoal chinos holds a giant orange while wearing a paper crown and the lively parrot wearing an orange bandana wears a tiny paper cape.; exactly one person and one parrot",
+     "before": "the tall young man in a red shirt and charcoal chinos shows the orange to the lively parrot wearing an orange bandana with a big smile.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We both look like a million dollars.",
+     "after": "the lively parrot wearing an orange bandana flaps its wings and does a happy spin."
+    },
+    {
+     "who": [
+      "leo_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "at the county fair, the tall young man in a red shirt and charcoal chinos wears a shiny sash and a big ribbon while the lively parrot wearing an orange bandana wears a tiny medal around its neck.; exactly one person and one parrot",
+     "before": "the tall young man in a red shirt and charcoal chinos points to the ribbon on his chest.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We really look like a million dollars.",
+     "after": "the lively parrot wearing an orange bandana bows and tips its orange bandana."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "bai679a": {
+   "idiom": "it takes two to tango",
+   "hl": "It takes two to tango",
+   "en": "both parties are responsible for a situation or conflict",
+   "sense_en": "Both sides share blame",
+   "ask_en": "Who is the other dancer?",
+   "shots": [
+    {
+     "who": [
+      "tilly_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the wiry girl in a mustard tunic and khaki cargo shorts and the woman in a green silk blouse and blue denim trousers stand apart holding opposite ends of a tiny red accordion while a small bear tries to play a drum in the middle; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts pulls the accordion left while the woman in a green silk blouse and blue denim trousers pulls it right, making the bear spin in circles.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "It takes two to tango.",
+     "after": "the woman in a green silk blouse and blue denim trousers drops the accordion and the bear falls gently onto a hay bale."
+    },
+    {
+     "who": [
+      "tilly_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the wiry girl in a mustard tunic and khaki cargo shorts and the woman in a green silk blouse and blue denim trousers stand back-to-back pushing against an invisible wall until both stumble backward; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts pushes hard while the woman in a green silk blouse and blue denim trousers pushes back with equal force, causing them to wobble.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "We both pushed to make this mess.",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts laughs and the woman in a green silk blouse and blue denim trousers smiles as they step away from the imaginary wall."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a mustard tunic and khaki cargo shorts and the woman in a green silk blouse and blue denim trousers stand in the middle of the office pointing at each other while holding a broken pencil in the middle; exactly two people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts looks angry and the woman in a green silk blouse and blue denim trousers looks frustrated as they argue over the broken item.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You and me, it takes two to tango.",
+     "after": "They both look down at the pencil and nod in understanding."
+    },
+    {
+     "who": [
+      "tilly_b16",
+      "claire_b16",
+      "leo_b16"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the wiry girl in a mustard tunic and khaki cargo shorts, the woman in a green silk blouse and blue denim trousers, and the tall young man in a red shirt and charcoal chinos sit at a booth with a spilled milk carton while a cow statue watches from the corner.; exactly three people",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts looks at the woman in a green silk blouse and blue denim trousers, the woman in a green silk blouse and blue denim trousers looks at the tall young man in a red shirt and charcoal chinos, and the tall young man in a red shirt and charcoal chinos looks at the wiry girl in a mustard tunic and khaki cargo shorts while pointing at the milk.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "It takes two to tango here.",
+     "after": "All three laugh and the tall young man in a red shirt and charcoal chinos starts wiping the table with a cloth."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'You and me' is grammatically incorrect as a subject; it should be 'You and I'. Additionally, the scene description places the characters in an office with a broken pencil, which is",
+    "line 4: The idiom 'it takes two to tango' implies mutual responsibility for a conflict or situation. A spilled milk carton with a cow statue does not inherently show two people acting together to caus"
+   ]
+  },
+  "bai677c": {
+   "idiom": "fly off the handle",
+   "hl": "fly off the handle",
+   "en": "to suddenly lose control of one's temper",
+   "sense_en": "suddenly lose temper",
+   "ask_en": "Do tools really fly off?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the bearded grandfather in a purple tweed cap and tan trousers holds a hammer while a cartoon wooden handle detaches and flies into the air, hitting a hanging pot, while the broad man in a turquoise polo and khaki chinos stands nearby; exactly two people",
+     "before": "the bearded grandfather in a purple tweed cap and tan trousers swings the hammer gently and the handle pops loose, flying upward in a slow arc.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "That hammer can fly off the handle.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers looks up at the flying handle with wide eyes while the broad man in a turquoise polo and khaki chinos laughs."
+    },
+    {
+     "who": [
+      "arthur_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the broad man in a turquoise polo and khaki chinos stands next to a tipped-over picnic basket while the bearded grandfather in a purple tweed cap and tan trousers points at the spilled items with a calm smile; exactly two people",
+     "before": "the bearded grandfather in a purple tweed cap and tan trousers pushes the basket slightly, causing a blanket and food to spill out in a harmless pile.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "He did not lose his temper at all.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers nods and shakes a finger gently while the broad man in a turquoise polo and khaki chinos smiles."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the bearded grandfather in a purple tweed cap and tan trousers holds a deflated balloon that suddenly zips around the head, causing the bearded grandfather in a purple tweed cap and tan trousers to jump back, while the broad man in a turquoise polo and khaki chinos stands nearby; exactly two people",
+     "before": "the bearded grandfather in a purple tweed cap and tan trousers squeezes the balloon and it slips from the grip, zooming around the head like a tiny plane.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "He did not fly off the handle.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers catches the balloon and laughs while the broad man in a turquoise polo and khaki chinos claps hands."
+    },
+    {
+     "who": [
+      "arthur_b16",
+      "ben_b16",
+      "june_b16"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the round grandmother in a pink cardigan and cream floral skirt holds a sandcastle that collapses when a wave hits, and the round grandmother in a pink cardigan and cream floral skirt laughs while shaking a small bucket.; exactly three people",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt builds a small tower and a gentle wave washes it away without the round grandmother in a pink cardigan and cream floral skirt getting angry.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "She did not fly off the handle.",
+     "after": "the bearded grandfather in a purple tweed cap and tan trousers and the broad man in a turquoise polo and khaki chinos join the round grandmother in a pink cardigan and cream floral skirt in laughing as the tide recedes."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai676b": {
+   "idiom": "tongue in cheek",
+   "hl": "tongue in cheek",
+   "en": "said as a joke, not meant seriously",
+   "sense_en": "said as a joke, not serious",
+   "ask_en": "Why is the tongue stuck out?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the little girl in a lavender corduroy dress with a blue pinafore holds a cucumber up to her face with her tongue sticking out playfully while the woman in a green silk blouse and blue denim trousers laughs.; exactly two people",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore makes a silly face and places a cucumber against her mouth.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am speaking tongue in cheek.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore wiggles her tongue and the woman in a green silk blouse and blue denim trousers covers her mouth while laughing."
+    },
+    {
+     "who": [
+      "rosie_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the woman in a green silk blouse and blue denim trousers points at a messy pile of toys and the little girl in a lavender corduroy dress with a blue pinafore nods while smiling mischievously.; exactly two people",
+     "before": "the woman in a green silk blouse and blue denim trousers looks at the mess and the little girl in a lavender corduroy dress with a blue pinafore pretends to be very serious.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You are saying that to make me smile.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore giggles and the woman in a green silk blouse and blue denim trousers gives a knowing wink."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the little girl in a lavender corduroy dress with a blue pinafore points to a giant plastic bug on a flower and says the idiom, while the woman in a green silk blouse and blue denim trousers stands nearby; exactly two people",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore holds up a large toy beetle and looks at the woman in a green silk blouse and blue denim trousers seriously.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "This bug eats ice cream, tongue in cheek.",
+     "after": "the woman in a green silk blouse and blue denim trousers laughs and the little girl in a lavender corduroy dress with a blue pinafore hides behind her pinafore."
+    },
+    {
+     "who": [
+      "rosie_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the little girl in a lavender corduroy dress with a blue pinafore points at a cake shaped like a rock and the woman in a green silk blouse and blue denim trousers smiles while saying the idiom.; exactly two people",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore looks confused at the rock-cake and the woman in a green silk blouse and blue denim trousers shakes her head.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "We are not serving rocks, tongue in cheek.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore laughs and takes a bite of a normal cupcake."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'This bug eats ice cream, tongue in cheek' is grammatically awkward and unnatural for a child; the idiom is placed at the end as if it modifies the verb 'eats' directly, which is ",
+    "line 4: The sentence 'We are not serving rocks, tongue in cheek' is grammatically incorrect because the idiom is dangling at the end without a clear subject or verb connection. It should be 'We are no"
+   ]
+  },
+  "bai680f": {
+   "idiom": "fresh as a daisy",
+   "hl": "You look fresh as a daisy",
+   "en": "lively, well rested and full of energy",
+   "sense_en": "Full of energy and rested",
+   "ask_en": "Is this a real daisy?",
+   "shots": [
+    {
+     "who": [
+      "leo_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall young man in a red shirt and charcoal chinos holds a wilted flower while the scruffy dog wearing a coral bandana chews a plastic daisy toy, making the tall young man in a red shirt and charcoal chinos look surprised.; exactly one person and one dog",
+     "before": "the tall young man in a red shirt and charcoal chinos examines the plastic flower closely while the scruffy dog wearing a coral bandana plays with it in mouth.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You look fresh as a daisy.",
+     "after": "the tall young man in a red shirt and charcoal chinos smiles and pats the scruffy dog wearing a coral bandana on the head."
+    },
+    {
+     "who": [
+      "leo_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall young man in a red shirt and charcoal chinos runs past the scruffy dog wearing a coral bandana who is sleeping under a tree, then the tall young man in a red shirt and charcoal chinos jumps high in the air.; exactly one person and one dog",
+     "before": "the scruffy dog wearing a coral bandana wakes up and watches the tall young man in a red shirt and charcoal chinos run with big energy.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I feel full of energy now.",
+     "after": "the scruffy dog wearing a coral bandana wags tail happily while the tall young man in a red shirt and charcoal chinos lands."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the tall young man in a red shirt and charcoal chinos kicks a ball and the scruffy dog wearing a coral bandana runs fast to catch it with the plastic daisy in mouth.; exactly one person and one dog",
+     "before": "the tall young man in a red shirt and charcoal chinos kicks the ball gently while the scruffy dog wearing a coral bandana zooms forward.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You are fresh as a daisy.",
+     "after": "the scruffy dog wearing a coral bandana drops the toy and smiles with tongue out."
+    },
+    {
+     "who": [
+      "leo_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall young man in a red shirt and charcoal chinos tightens a bolt while the scruffy dog wearing a coral bandana spins around holding a soft daisy toy like a frisbee.; exactly one person and one dog",
+     "before": "the tall young man in a red shirt and charcoal chinos works on a bike while the scruffy dog wearing a coral bandana plays nearby.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "He is fresh as a daisy.",
+     "after": "the tall young man in a red shirt and charcoal chinos stops working and laughs at the scruffy dog wearing a coral bandana."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "bai676e": {
+   "idiom": "jump to conclusions",
+   "hl": "don't jump to conclusions",
+   "en": "decide something is true too quickly, before you know all the facts",
+   "sense_en": "decide too quickly without facts",
+   "ask_en": "Why is he jumping over the box?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the lanky boy in a charcoal flannel shirt and gray jeans stands on a low wooden box and jumps over a soft, colorful plush pillow placed on the trail while the fluffy cat wearing a brown collar watches from a tree branch.; exactly one person and one cat",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans points to the plush pillow on the trail and looks at the fluffy cat wearing a brown collar with a questioning expression.",
+     "voice": "a dry bored American teenage boy",
+     "en": "don't jump to conclusions",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans lands gently and laughs while the fluffy cat wearing a brown collar waves a paw from the branch."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the lanky boy in a charcoal flannel shirt and gray jeans holds a crumpled paper ball in one hand and points to a stack of books on the desk while the fluffy cat wearing a brown collar sits on the floor near the books.; exactly one person and one cat",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans looks at the crumpled paper, then at the neat stack of books, then looks confused.",
+     "voice": "a dry bored American teenage boy",
+     "en": "maybe the books did it",
+     "after": "the fluffy cat wearing a brown collar taps the floor with a paw and looks at the paper ball."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: the lanky boy in a charcoal flannel shirt and gray jeans looks at a wet puddle on the floor and points to a bucket near the door while the fluffy cat wearing a brown collar watches the puddle from the desk.; exactly one person and one cat",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans sees the wet floor, looks at the bucket, and then looks back at the floor.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I won't jump to conclusions",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans picks up a sponge and wipes the floor while the fluffy cat wearing a brown collar purrs softly."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the lanky boy in a charcoal flannel shirt and gray jeans looks at a broken toy car on the floor and points to the fluffy cat wearing a brown collar sleeping under the sofa while a dog runs past in the background.; exactly one person and one cat",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans sees the broken car, looks at the fluffy cat wearing a brown collar, then looks at the running dog.",
+     "voice": "a dry bored American teenage boy",
+     "en": "let's not jump to conclusions",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans kneels to look for the dog while the fluffy cat wearing a brown collar opens one eye."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'maybe the books did it' does not explain the idiom 'jump to conclusions' (deciding something is true too quickly without facts). Instead, it suggests the books are the cause of a",
+    "line 3: The scene shows Jasper pointing to a bucket near a puddle, implying he is identifying the cause (the bucket) rather than withholding judgment. This contradicts the idiom's meaning of avoiding ",
+    "line 4: The scene shows Jasper pointing to a sleeping cat while a dog runs past, yet he says 'let's not jump to conclusions.' This is confusing because the visual suggests he is already blaming the ca"
+   ]
+  },
+  "bai676f": {
+   "idiom": "a penny for your thoughts",
+   "hl": "a penny for your thoughts",
+   "en": "a friendly way to ask a quiet person what they are thinking about",
+   "sense_en": "ask what someone is thinking",
+   "ask_en": "How many pennies for a big smile?",
+   "shots": [
+    {
+     "who": [
+      "tilly_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the wiry girl in a mustard tunic and khaki cargo shorts holds a single shiny coin against the scruffy dog wearing a coral bandana's ear while the scruffy dog wearing a coral bandana balances a wrench on its nose.; exactly one person and one dog",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts lifts the coin high and places it gently against the dog's ear as the scruffy dog wearing a coral bandana tilts its head.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I offer a penny for your thoughts.",
+     "after": "the scruffy dog wearing a coral bandana drops the wrench and wags its tail happily."
+    },
+    {
+     "who": [
+      "tilly_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the wiry girl in a mustard tunic and khaki cargo shorts sits on the grass watching the scruffy dog wearing a coral bandana chew a stick silently while looking at the clouds.; exactly one person and one dog",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts sits down next to the scruffy dog wearing a coral bandana and watches the dog stare up at the sky without moving.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You seem very quiet and deep in mind.",
+     "after": "the scruffy dog wearing a coral bandana drops the stick and licks the wiry girl in a mustard tunic and khaki cargo shorts's hand."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the wiry girl in a mustard tunic and khaki cargo shorts kneels beside the scruffy dog wearing a coral bandana and points a finger at the dog's quiet face.; exactly one person and one dog",
+     "before": "the scruffy dog wearing a coral bandana sits still staring at a butterfly, and the wiry girl in a mustard tunic and khaki cargo shorts leans in close to ask a question.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I want a penny for your thoughts.",
+     "after": "the scruffy dog wearing a coral bandana barks once and chases the butterfly away."
+    },
+    {
+     "who": [
+      "tilly_b16",
+      "biscuit_b16",
+      "leo_b16"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall young man in a red shirt and charcoal chinos stands behind the wiry girl in a mustard tunic and khaki cargo shorts who is staring at a broken toy car while the scruffy dog wearing a coral bandana sleeps nearby.; exactly two people and one dog",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts stares silently at the toy, and the tall young man in a red shirt and charcoal chinos steps up gently to ask a friendly question.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "May I offer a penny for your thoughts?",
+     "after": "the wiry girl in a mustard tunic and khaki cargo shorts smiles and points to the broken toy."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'I want a penny for your thoughts' is incorrect because the idiom is a polite offer or question, not a demand. A native speaker would say 'May I have a penny for your thoughts?' o",
+    "line 4: The sentence 'May I offer a penny for your thoughts?' is unnatural. The standard phrasing is 'May I have a penny for your thoughts?' or simply 'A penny for your thoughts?'"
+   ]
+  },
+  "bai677f": {
+   "idiom": "get carried away",
+   "hl": "got carried away",
+   "en": "become so excited that you do or say more than you meant to",
+   "sense_en": "too excited to stop",
+   "ask_en": "Who got carried away?",
+   "shots": [
+    {
+     "who": [
+      "ben_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the broad man in a turquoise polo and khaki chinos tries to stack three large watermelons on top of a tall tower of empty cereal boxes but the whole stack wobbles and falls over, while the woman in a green silk blouse and blue denim trousers stands nearby; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos stacks the items carefully while the woman in a green silk blouse and blue denim trousers watches with a smile.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You got carried away with the stacking.",
+     "after": "the broad man in a turquoise polo and khaki chinos laughs and picks up one melon as the boxes scatter."
+    },
+    {
+     "who": [
+      "ben_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the woman in a green silk blouse and blue denim trousers points at a puddle and the broad man in a turquoise polo and khaki chinos jumps in it happily, splashing water everywhere while the woman in a green silk blouse and blue denim trousers shakes head and smiles.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos sees the puddle and gets very excited, bouncing on toes.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I got so excited I jumped in water.",
+     "after": "the woman in a green silk blouse and blue denim trousers giggles and steps back to avoid the splash."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the broad man in a turquoise polo and khaki chinos holds a small toy truck and pushes it fast through the air while the woman in a green silk blouse and blue denim trousers watches the toy fly over the bench.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos makes loud engine noises and waves the toy truck vigorously.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I got carried away playing with the truck.",
+     "after": "the woman in a green silk blouse and blue denim trousers catches the truck gently and hands it back."
+    },
+    {
+     "who": [
+      "ben_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "at the playground, the woman in a green silk blouse and blue denim trousers swings on a swing set very high and laughs loudly while the broad man in a turquoise polo and khaki chinos stands on the ground clapping and smiling.; exactly two people",
+     "before": "the woman in a green silk blouse and blue denim trousers pumps legs higher and higher, looking very happy.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I got carried away on the swing.",
+     "after": "the woman in a green silk blouse and blue denim trousers slows down and smiles at the broad man in a turquoise polo and khaki chinos."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai680e": {
+   "idiom": "have a sweet tooth",
+   "hl": "have a sweet tooth",
+   "en": "love eating sweet food",
+   "sense_en": "Love eating sweet food",
+   "ask_en": "Is that a real tooth?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the lanky boy in a charcoal flannel shirt and gray jeans points to a giant candy cane growing out of his ear like a real tooth while the broad man in a turquoise polo and khaki chinos laughs.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans walks along the trail and stops to look at his ear.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You really have a sweet tooth.",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans touches his ear in confusion while the broad man in a turquoise polo and khaki chinos smiles."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "ben_b16"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the broad man in a turquoise polo and khaki chinos shows a plate of colorful cookies to the lanky boy in a charcoal flannel shirt and gray jeans who is reaching for one.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos places the plate on the desk and gestures toward the treats.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You love eating sugary treats like cookies.",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans grabs a cookie and nods happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a charcoal flannel shirt and gray jeans holds a chocolate bar and looks at the broad man in a turquoise polo and khaki chinos with wide eyes.; exactly two people",
+     "before": "the lanky boy in a charcoal flannel shirt and gray jeans unwraps the chocolate and offers half to the broad man in a turquoise polo and khaki chinos.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I have a sweet tooth.",
+     "after": "the broad man in a turquoise polo and khaki chinos takes the chocolate and smiles back."
+    },
+    {
+     "who": [
+      "jasper_b16",
+      "ben_b16",
+      "maya_b16"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the young woman in a sky blue sweater and tan linen pants and the lanky boy in a charcoal flannel shirt and gray jeans share a bowl of gummy bears while the broad man in a turquoise polo and khaki chinos watches.; exactly three people",
+     "before": "the young woman in a sky blue sweater and tan linen pants fills a bowl and passes it to the lanky boy in a charcoal flannel shirt and gray jeans.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We both have a sweet tooth.",
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans and the young woman in a sky blue sweater and tan linen pants laugh while eating the candy."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  }
+ },
+ "failed": {}
+}

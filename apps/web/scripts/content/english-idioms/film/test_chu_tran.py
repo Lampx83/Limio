@@ -74,6 +74,10 @@ class Heads(unittest.TestCase):
 class StoredScripts(unittest.TestCase):
     """Kịch bản lưu trong books/ không còn chỗ nào fix_ab phải sửa."""
 
+    def test_no_stored_scene_puts_a_child_in_danger(self):
+        import doi_canh
+        self.assertEqual(doi_canh.held(), {})                       # thầy 10/12/2026: không vẽ trẻ em trong cảnh nguy hiểm
+
     def test_no_stored_scene_still_needs_the_repair(self):
         left = []
         for book, data in sorted(books.load().items()):

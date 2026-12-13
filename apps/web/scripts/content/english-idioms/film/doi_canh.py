@@ -95,11 +95,16 @@ def check_answer(film, i, new, tags, idiom):
     if animals and not animals & set(book_gen.words(idiom)):
         bad.append(f"remove the extra animals {sorted(animals)}; an animal character is only referred to as {{A}}, {{B}} or {{C}}")
     if not bad:
-        bad = kiem_de.scene_problems(render(film, i, new, tags)[0], tags, i, children_of(film, i))
+        img = render(film, i, new, tags)[0]
+        bad = kiem_de.scene_problems(img, tags, i, children_of(film, i))
+        risk = kiem_de.hazard(dict(img=img, before=fill(new["before"], tags), after=fill(new["after"], tags)), tags, i, children_of(film, i))
+        if risk:
+            bad.append(f"a child could get hurt ({', '.join(risk)}) in the action, before or after: children sit or stand on the floor or ground, "
+                       "away from anything hot, sharp, high or heavy, and nothing is held above them")
     return bad
 
 
-def rewrite_shot(film, i, outfits, reasons, ask=None):
+def rewrite_shot(film, i, outfits, reasons, ask=None, anew=False):
     """Đổi cảnh i của một phim (sửa tại chỗ). `ask(prompt, check)` → (câu trả lời, lỗi còn lại). Trả False nếu Qwen không viết đạt."""
     ask = ask or (lambda prompt, check: book_gen.ask(prompt, check, tries=4, max_tokens=800))
     tags, shot = tags_of(film, i, outfits), film["shots"][i]
@@ -112,11 +117,12 @@ def rewrite_shot(film, i, outfits, reasons, ask=None):
     prompt = (f"A children's animated mini-film teaches the English idiom «{film['idiom']}» (meaning: {film.get('en', '')}). "
               f"One scene must be rewritten because the image model keeps failing to draw it. {role}\nCharacters:\n{who}\nPlace: {place_of(film, i)}\n"
               f"Spoken line (do not change it): {shot['en']}\n"
-              f"Original description: {marks(kiem_de.body_of(origin['img'], i).split(', ', 1 if i != 2 else 0)[-1], tags)}\n"
+              + ("The old picture was unsafe for a child: do NOT reuse it. Invent a new calm picture at floor level that shows the same idea.\n" if anew else
+                 f"Original description: {marks(kiem_de.body_of(origin['img'], i).split(', ', 1 if i != 2 else 0)[-1], tags)}\n") +
               f"Why it failed: {'; '.join(reasons) or 'too hard to draw'}\n"
               "KEEP the original idea and its key object; change only what makes it impossible to draw. Rules: one single moment (no sequence); "
               "name every character exactly once with {A}, {B}, {C}; nobody else in the picture, not even in the background; no other animals (a toy is fine); "
-              "a few simple objects; hands do simple things; children stay safely on the ground, use toys or soft things instead of anything risky; "
+              "a few simple objects; hands do simple things; children stay safely on the floor or ground, far from stoves, ovens, fire, sharp tools, heights, water and traffic, with nothing held above them; no climbing, ladders, planks or high shelves for anyone; use toys or soft things instead of anything risky; "
               "nothing with writing or numbers; under 40 words.\n"
               'Answer with JSON only: {"action": "what is visible", "before": "the first 3 silent seconds", "after": "the reaction in the last 2 seconds", "animals": total animals in the picture}')
     new, bad = ask(prompt, lambda o: check_answer(film, i, o, tags, film["idiom"]))
@@ -129,6 +135,17 @@ def rewrite_shot(film, i, outfits, reasons, ask=None):
     return True
 
 
+def held(data=None):
+    """{khung: [chữ nguy hiểm]} cho mọi cảnh phim sách đang bị giữ vì có trẻ em."""
+    out = {}
+    for d in (data or books.load()).values():
+        for code, f in d.get("films", {}).items():
+            for i, shot in enumerate(f["shots"]):
+                why = kiem_de.hazard(shot, tags_of(f, i, d["outfits"]), i, children_of(f, i))
+                if why: out[f"{code}-{FRAMES[i]}"] = why
+    return out
+
+
 def find(code):
     """(đường dẫn, dữ liệu Book, phim) của một mã bài; None nếu không phải phim Book 2–35."""
     path = os.path.join(books.DIR, f"b{(int(code[3:6]) - 601) // 5 + 1:02d}.json")
@@ -138,14 +155,14 @@ def find(code):
     return (path, data, data["films"][code]) if code in data.get("films", {}) else None
 
 
-def rewrite(key, reasons, ask=None):
+def rewrite(key, reasons, ask=None, anew=False):
     """Viết lại cảnh của khung `key` trong books/bNN.json. Trả phim mới, hoặc None."""
     code, i = split(key)
     found = find(code) if i is not None else None
     if not found:
         return None
     path, data, film = found
-    if not rewrite_shot(film, i, data["outfits"], reasons, ask):
+    if not rewrite_shot(film, i, data["outfits"], reasons, ask, anew):
         return None
     if not os.path.exists(f"{path}.{STAMP}"):
         shutil.copy2(path, f"{path}.{STAMP}")
