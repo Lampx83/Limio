@@ -167,7 +167,7 @@ class FramesOnFit1Test(unittest.TestCase):
                 self.n += 1; return {"id": f"up{self.n}"}
             if method == "POST" and path == "/images":
                 self.n += 1; self.rows[f"img{self.n}"] = {"id": f"img{self.n}", "state": "queued"}; return {"ids": [f"img{self.n}"]}
-            if method == "GET" and path == "/images": return {"items": list(self.rows.values())}
+            if method == "GET" and path.split("?")[0] == "/images": return {"items": list(self.rows.values())}
             if method == "GET" and path.endswith("/file"): return b"jpeg"
             if method == "POST" and path == "/jobs": return {"jobs": [{"id": f"j{n}"} for n in range(len(body["jobs"]))]}
             return {}
@@ -432,6 +432,29 @@ class RedoSceneTest(unittest.TestCase):
         self.mod.rewrite = lambda key, why: None
         self.assertEqual(self.redo(3)["tries"], 3)
         self.assertEqual(worker.LESSON_FILMS["bai999a"]["shots"][0], "cũ")
+
+
+class AskByIdTest(unittest.TestCase):
+    """Vidgen 0.207: GET /images?ids=… (tối đa 200) trả đúng các ảnh đang chờ, không phải tải cả thư viện mỗi vòng."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.st, worker.IMAGES_VIA, worker.blocked, worker.image_failed)
+        self.paths, self.failed = [], []
+        worker.IMAGES_VIA, worker.blocked = "vidgen", lambda k: "chờ"
+        worker.st = {f"k{i}": {"img": f"m{i}"} for i in range(250)}
+        worker.image_failed = lambda k, msg: self.failed.append(k)
+        def call(method, path, body=None, **kw):
+            self.paths.append(path)
+            return {"items": [{"id": i, "state": "queued"} for i in path.split("ids=")[1].split(",") if i != "m7"]}
+        worker.call = call
+
+    def tearDown(self):
+        worker.call, worker.st, worker.IMAGES_VIA, worker.blocked, worker.image_failed = self.old
+
+    def test_only_the_waiting_pictures_are_asked_for_200_at_a_time(self):
+        worker.pump_images([f"k{i}" for i in range(250)])
+        self.assertEqual([len(p.split("ids=")[1].split(",")) for p in self.paths], [200, 50])
+        self.assertEqual(self.failed, ["k7"])                       # không trả về nghĩa là ảnh không còn
 
 
 if __name__ == "__main__":

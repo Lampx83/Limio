@@ -332,7 +332,9 @@ def pump_images(keys):
     try:
         flying = [k for k in keys if st.get(k, {}).get("img") and not st[k].get("file")]
         if flying:
-            rows = {r["id"]: r for r in (call("GET", "/images") or {}).get("items") or []}
+            ids, rows = [st[k]["img"] for k in flying], {}
+            for n in range(0, len(ids), 200):                           # Vidgen 0.207: hỏi đúng các ảnh đang chờ, tối đa 200 mã một lần
+                rows.update({r["id"]: r for r in (call("GET", "/images?ids=" + ",".join(ids[n:n + 200])) or {}).get("items") or []})
             for k in flying:
                 r = rows.get(st[k]["img"])
                 if r is None or r.get("state") == "failed":
