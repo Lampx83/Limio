@@ -111,7 +111,7 @@ import TeacherBar, { StageListener } from "@/components/lesson/TeacherBar";
 import { isNativeVideoUrl } from "@/lib/videoUrl";
 import { Download, Eye, Lock, MonitorPlay, PenLine } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import { SITE_NAME, absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { SITE_NAME, absoluteUrl, breadcrumbJsonLd, pageMetadata, isLessonIndexable } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -137,6 +137,7 @@ export async function generateMetadata({
       updatedAt: true,
       module: {
         select: {
+          isHidden: true,
           course: {
             select: { title: true, slug: true, status: true, publicAccess: true, coverUrl: true },
           },
@@ -148,8 +149,12 @@ export async function generateMetadata({
   if (!lesson) return { title: t("learn.lesson.notFound"), robots: { index: false } };
 
   const course = lesson.module.course;
-  const indexable =
-    course.publicAccess && course.status === "published" && !lesson.isHidden;
+  const indexable = isLessonIndexable({
+    publicAccess: course.publicAccess,
+    status: course.status,
+    lessonHidden: lesson.isHidden,
+    moduleHidden: lesson.module.isHidden,
+  });
 
   return pageMetadata({
     title: `${lesson.title} — ${course.title}`,

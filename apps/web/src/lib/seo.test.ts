@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { courseJsonLd, pageMetadata, truncateForMeta } from "./seo";
+import { courseJsonLd, isLessonIndexable, pageMetadata, truncateForMeta } from "./seo";
 
 const base = { slug: "py", title: "Python", description: "Học Python" };
 
@@ -80,5 +80,22 @@ describe("pageMetadata — hreflang", () => {
 
   it("không truyền languages thì không khai hreflang", () => {
     expect(pageMetadata({ title: "T", description: "D", path: "/x" }).alternates).not.toHaveProperty("languages");
+  });
+});
+
+describe("isLessonIndexable", () => {
+  const open = { publicAccess: true, status: "published", lessonHidden: false, moduleHidden: false };
+
+  it("bài công khai, không ẩn thì lập chỉ mục", () => {
+    expect(isLessonIndexable(open)).toBe(true);
+  });
+
+  it.each([
+    ["khoá không mở công khai", { publicAccess: false }],
+    ["khoá còn nháp", { status: "draft" }],
+    ["bài ẩn", { lessonHidden: true }],
+    ["module ẩn", { moduleHidden: true }],
+  ])("%s thì không", (_name, change) => {
+    expect(isLessonIndexable({ ...open, ...change })).toBe(false);
   });
 });
