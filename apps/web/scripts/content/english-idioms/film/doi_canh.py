@@ -66,7 +66,7 @@ def render(film, i, new, tags):
     cast = cast_of(film, i)
     pets = [books.PETS[w] for w in cast.values() if w in books.PETS]
     people = len(cast) - len(pets)
-    action = fill(new["action"].strip().rstrip("."), tags)
+    action = fill(re.sub(r"^(?:in|at|on|inside|outside) (?:a|an|the) [^,{}]+, ", "", new["action"].strip().rstrip("."), flags=re.I), tags)       # nơi chốn đã ghi ở đầu đề
     if i == 2:
         action = f"the same scene as the reference picture with the same {'two people' if people == 2 else 'person' if people == 1 else 'people'} and nobody else: {action}"
     img = f"{place_of(film, i)}, {action}; {book_gen.count_phrase(people, len(pets), tuple(pets))}"
@@ -105,14 +105,19 @@ def rewrite_shot(film, i, outfits, reasons, ask=None):
     tags, shot = tags_of(film, i, outfits), film["shots"][i]
     cast = cast_of(film, i)
     who = "\n".join("- {%s} = %s%s" % (k, tags[k], " (an animal: it cannot speak)" if cast[k] in books.PETS else "") for k in cast)
+    origin = next((o for o in film.get("old_shots", []) if o["i"] == i), shot)          # viết lại lần nữa vẫn đi từ ý gốc
+    role = (f"It is the FIRST scene: a funny LITERAL picture of the words of the idiom, and the learner is then asked «{film.get('ask_en', '')}». "
+            "The object or gesture that comes from the idiom's words MUST stay clearly visible." if i == 0 else
+            "It shows the idiom's meaning in an ordinary real-life situation. Keep the same situation and the same key object, so that the spoken line still makes sense.")
     prompt = (f"A children's animated mini-film teaches the English idiom «{film['idiom']}» (meaning: {film.get('en', '')}). "
-              f"One scene must be rewritten because the image model keeps failing to draw it.\nCharacters:\n{who}\nPlace: {place_of(film, i)}\n"
-              f"Spoken line (keep its meaning, do not change it): {shot['en']}\n"
-              f"Current action: {marks(kiem_de.body_of(shot['img'], i).split(', ', 1 if i != 2 else 0)[-1], tags)}\n"
+              f"One scene must be rewritten because the image model keeps failing to draw it. {role}\nCharacters:\n{who}\nPlace: {place_of(film, i)}\n"
+              f"Spoken line (do not change it): {shot['en']}\n"
+              f"Original description: {marks(kiem_de.body_of(origin['img'], i).split(', ', 1 if i != 2 else 0)[-1], tags)}\n"
               f"Why it failed: {'; '.join(reasons) or 'too hard to draw'}\n"
-              "Write a SIMPLER still picture that fits the same line. Rules: one single moment; name every character exactly once with {A}, {B}, {C}; "
-              "nobody else in the picture, not even in the background; no other animals; at most one or two simple objects; hands do simple things (holding, pointing, waving); "
-              "children stay safely on the ground; nothing with writing or numbers; under 30 words.\n"
+              "KEEP the original idea and its key object; change only what makes it impossible to draw. Rules: one single moment (no sequence); "
+              "name every character exactly once with {A}, {B}, {C}; nobody else in the picture, not even in the background; no other animals (a toy is fine); "
+              "a few simple objects; hands do simple things; children stay safely on the ground, use toys or soft things instead of anything risky; "
+              "nothing with writing or numbers; under 40 words.\n"
               'Answer with JSON only: {"action": "what is visible", "before": "the first 3 silent seconds", "after": "the reaction in the last 2 seconds", "animals": total animals in the picture}')
     new, bad = ask(prompt, lambda o: check_answer(film, i, o, tags, film["idiom"]))
     if bad or new is None:

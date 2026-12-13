@@ -52,6 +52,23 @@ class Rewrite(unittest.TestCase):
         self.assertIn("người: thấy 4", said[0])
         self.assertIn("{A} waves while {B} claps", said[0])
 
+    def test_the_idea_of_the_scene_is_kept_and_a_second_rewrite_starts_from_the_original(self):
+        f = film()
+        f["ask_en"] = "Why is it night?"
+        said = []
+        ask = lambda p, check: (said.append(p) or (self.GOOD, check(self.GOOD)))
+        viet = lambda i: doi_canh.rewrite_shot(f, i, OUTFITS, [], ask)
+        viet(0); viet(0); viet(1)
+        self.assertIn("LITERAL", said[0]); self.assertIn("Why is it night?", said[0])
+        self.assertIn("{A} waves while {B} claps", said[1])                 # lần hai vẫn đọc cảnh gốc, không phải cảnh đã gọt
+        self.assertNotIn("LITERAL", said[2]); self.assertIn("real-life", said[2])
+
+    def test_the_place_is_not_said_twice(self):
+        f = film()
+        new = dict(self.GOOD, action="In a park, {A} points at a ball while {B} holds it")
+        self.assertTrue(doi_canh.rewrite_shot(f, 0, OUTFITS, [], lambda p, check: (new, check(new))))
+        self.assertEqual(f["shots"][0]["img"], f"at the park, {TAGS['A']} points at a ball while {TAGS['B']} holds it; exactly two people")
+
     def test_a_bad_answer_is_refused(self):
         f = film()
         bad = dict(self.GOOD, action="{A} waves and then {A} sits")
