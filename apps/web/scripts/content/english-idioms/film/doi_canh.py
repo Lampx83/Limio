@@ -101,6 +101,8 @@ def check_answer(film, i, new, tags, idiom):
         if risk:
             bad.append(f"a child could get hurt ({', '.join(risk)}) in the action, before or after: children sit or stand on the floor or ground, "
                        "away from anything hot, sharp, high or heavy, and nothing is held above them")
+    if re.search(r"\b(?:while|as)\s+\{[ABC]\}", new["action"]):
+        bad.append("write one shared action in one main clause: no «while» or «as» joining two separate actions")
     return bad
 
 
@@ -124,7 +126,8 @@ def rewrite_shot(film, i, outfits, reasons, ask=None, anew=False):
                  "otherwise the image model turns it into a second copy of a character.\n" if i == 2 else "") +
               f"Why it failed: {'; '.join(reasons) or 'too hard to draw'}\n"
               "KEEP the original idea and its key object; change only what makes it impossible to draw. Rules: one single moment (no sequence); "
-              "name every character exactly once with {A}, {B}, {C}; nobody else in the picture, not even in the background; no other animals (a toy is fine); "
+              "name every character exactly once with {A}, {B}, {C}; when there are several, one shared action that connects them, "
+              "in one main clause, never two separate actions joined by «while» or «as»; nobody else in the picture, not even in the background; no other animals (a toy is fine); "
               "a few simple objects; hands do simple things; children stay safely on the floor or ground, far from stoves, ovens, fire, sharp tools, heights, water and traffic, with nothing held above them; no climbing, ladders, planks or high shelves for anyone; use toys or soft things instead of anything risky; "
               "nothing with writing or numbers; under 40 words.\n"
               'Answer with JSON only: {"action": "what is visible", "before": "the first 3 silent seconds", "after": "the reaction in the last 2 seconds", "animals": total animals in the picture}')
