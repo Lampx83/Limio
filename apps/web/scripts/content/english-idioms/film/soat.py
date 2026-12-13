@@ -80,6 +80,11 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
 # Chỉ hỏi ở cảnh có giấy, sách, biển: hỏi chép lại chữ thì ít báo nhầm hơn hỏi «có chữ không» (thử 13/12: trúng 5/5, câu cũ nhầm 2–3/5)
 ASK_WRITING = ('Answer with JSON only: {"words": <copy the letters or words written on any big paper, book, card or sign near the camera that a viewer would try to read; '
                'use "" if there are none, or if it only shows plain lines, shapes or pictures>}')
+# Chữ méo trên biển, vỉa hè ở cảnh không nhắc tới chữ (13/12): chỉ loại khi vừa thấy méo vừa đọc ra được chữ
+ASK_GARBLE = ('Answer with JSON only: {"garbled": <true only if some writing anywhere in the picture (sign, banner, wall, kerb, ground, clothes) is visibly broken: '
+              'letters that do not spell a real English word, or invented letter shapes; false if there is no writing or every word is spelled correctly>}')
+ASK_ALL_WORDS = ('List every piece of writing you can see anywhere in this picture, copied letter by letter exactly as drawn, without correcting spelling. '
+                 'Answer with JSON only: {"words": [..]}')
 SCRIBBLE = "chữ méo trên giấy, sách, biển"
 ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
@@ -380,6 +385,8 @@ def inspect(key, path):
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
         if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
         if paper_scene(key) and re.search(r"[A-Za-z]{3}", str(look(_jpeg(path), ASK_WRITING).get("words") or "")): problems.append(SCRIBBLE)
+        if SCRIBBLE not in problems and look(_jpeg(path), ASK_GARBLE).get("garbled") is True \
+                and re.search(r"[A-Za-z]{3}", str(look(_jpeg(path), ASK_ALL_WORDS).get("words") or "")): problems.append(SCRIBBLE)
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
         if DANGER not in problems and has_child(key) and look(_jpeg(path), ASK_FIRE).get("fire") is True: problems.append(DANGER)
         return problems

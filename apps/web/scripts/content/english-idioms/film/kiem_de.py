@@ -15,6 +15,14 @@ PAPER = re.compile(r"\b(?:papers?|bills?|letters?|signs?|posters?|maps?|newspape
                    r"boards?|sheets?|screens?|envelopes?|receipts?|certificates?|scrolls?|books?|magazines?)\b", re.I)
 
 
+# Nơi công cộng: máy tự vẽ thêm biển hiệu, chữ trên vỉa hè
+PUBLIC = re.compile(r"\b(?:library|market|park|street|sidewalk|cafe|café|diner|bakery|fair|beach|station|school|playground|shop|store|museum|restaurant|town)\b", re.I)
+
+
+def public_place(img):
+    return bool(PUBLIC.search((img or "").split(",")[0]))
+
+
 def has_paper(img):
     return bool(PAPER.search((img or "").rpartition("; exactly ")[0] or img or ""))
 
