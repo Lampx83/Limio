@@ -134,6 +134,14 @@ class StoredScripts(unittest.TestCase):
                 left += [f"{code}-{i}" for i, _ in fix_ab.fix_film(film, data["outfits"])]
         self.assertEqual(left[:5], [], f"{len(left)} cảnh còn phải sửa: chạy python3 fix_ab.py --apply")
 
+    def test_a_continued_scene_keeps_the_place_of_the_picture_it_is_drawn_from(self):
+        place = lambda shot: shot["img"].split(",")[0].strip().lower()
+        left = [f"{code}-{film['shots'].index(shot)}"
+                for book, data in sorted(books.load().items()) for code, film in data["films"].items()
+                for shot in film["shots"]
+                if shot.get("ref") and place(shot) != place(film["shots"]["den F T P".split().index(shot["ref"])])]
+        self.assertEqual(left, [], "cảnh nối ghi nơi chốn khác ảnh gốc")
+
 
 if __name__ == "__main__":
     unittest.main()

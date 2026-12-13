@@ -1830,7 +1830,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the woman with a chestnut ponytail in a mustard velvet blazer drops a string of colorful balloons and they start floating away, so the African gray parrot with a navy blue bandana grabs the last string with its beak and holds them tight; exactly one person and one parrot",
+     "img": "on a grassy field beside plain striped tents, the same scene as the reference picture with the same person and nobody else: the woman with a chestnut ponytail in a mustard velvet blazer drops a string of colorful balloons and they start floating away, so the African gray parrot with a navy blue bandana grabs the last string with its beak and holds them tight; exactly one person and one parrot",
      "before": "The balloons slip from the woman with a chestnut ponytail in a mustard velvet blazer's hand and drift upward. the African gray parrot with a navy blue bandana dives quickly.",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "You saved the day with that clever move.",
@@ -1939,6 +1939,23 @@
      "voice": "a brisk friendly American woman in her thirties",
      "en": "You fixed that mess all by yourself.",
      "after": "the woman with a chestnut ponytail in a mustard velvet blazer smiles at the African gray parrot with a navy blue bandana."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "nơi chốn lệch với cảnh cùng ảnh gốc"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the woman with a chestnut ponytail in a mustard velvet blazer drops a string of colorful balloons and they start floating away, so the African gray parrot with a navy blue bandana grabs the last string with its beak and holds them tight; exactly one person and one parrot",
+     "before": "The balloons slip from the woman with a chestnut ponytail in a mustard velvet blazer's hand and drift upward. the African gray parrot with a navy blue bandana dives quickly.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "You saved the day with that clever move.",
+     "after": "the woman with a chestnut ponytail in a mustard velvet blazer hugs the balloons as the African gray parrot with a navy blue bandana fluffs its feathers proudly."
     }
    ]
   },
@@ -2501,11 +2518,11 @@
       "pepper_b2"
      ],
      "ref": null,
-     "img": "at the county fair, the slim girl with braids in a gray pleated skirt and the African gray parrot with a navy blue bandana stand before a giant stuffed bear; the slim girl with braids in a gray pleated skirt hands a long folded paper to a smiling face.; exactly one person and one parrot",
-     "before": "the slim girl with braids in a gray pleated skirt points at the bear, then looks at the folded paper with wide eyes.",
+     "img": "on a grassy field beside plain striped tents and balloons, the slim girl with braids in a gray pleated skirt and the African gray parrot with a navy blue bandana stand before a giant stuffed bear; the slim girl with braids in a gray pleated skirt holds a small open coin purse and looks up at the bear with wide eyes.; exactly one person and one parrot",
+     "before": "the slim girl with braids in a gray pleated skirt points at the bear, then peeks into her coin purse.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "This bear costs a lot of money.",
-     "after": "the slim girl with braids in a gray pleated skirt hugs the bear while the African gray parrot with a navy blue bandana puts a wing on the folded paper."
+     "after": "the slim girl with braids in a gray pleated skirt hugs the bear while the African gray parrot with a navy blue bandana puts a wing on the coin purse."
     },
     {
      "who": [],
@@ -2565,6 +2582,26 @@
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "I will foot the bill for rides.",
      "after": "the African gray parrot with a navy blue bandana tilts head as the slim girl with braids in a gray pleated skirt waves at the worker."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "nơi chốn lệch với cảnh cùng ảnh gốc"
+     ],
+     "who": [
+      "ivy_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the county fair, the slim girl with braids in a gray pleated skirt and the African gray parrot with a navy blue bandana stand before a giant stuffed bear; the slim girl with braids in a gray pleated skirt hands a long folded paper to a smiling face.; exactly one person and one parrot",
+     "before": "the slim girl with braids in a gray pleated skirt points at the bear, then looks at the folded paper with wide eyes.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "This bear costs a lot of money.",
+     "after": "the slim girl with braids in a gray pleated skirt hugs the bear while the African gray parrot with a navy blue bandana puts a wing on the folded paper."
     }
    ]
   },
