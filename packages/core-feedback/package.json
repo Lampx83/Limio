@@ -19,7 +19,7 @@
     "@feedbackme/db": "workspace:*",
     "@feedbackme/shared-types": "workspace:*",
     "openai": "^6.35.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@feedbackme/core-lms": "workspace:*",
