@@ -625,6 +625,23 @@ class CapInClipPrompt(unittest.TestCase):
         self.assertTrue(self.prompt("arthur_b4").endswith("Hello there."))
 
 
+class ClipPromptKeepsStill(unittest.TestCase):
+    def prompt(self, who):
+        shot = {"who": who, "ref": None, "img": "x", "before": "b", "voice": "a man", "en": "Hello there.", "after": "a", "sec": 10}
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": [shot] * 4}}), mock.patch.object(worker, "b64", lambda p: ""), \
+             mock.patch.object(worker, "seed_of", lambda k: 1):
+            return worker.lesson_body("bai999z-c1", 1)["prompt"]
+
+    def test_movements_stay_small_and_the_line_stays_last(self):
+        p = self.prompt(["claire_b2"])
+        self.assertIn(worker.KEEP_STILL, p)
+        self.assertNotIn(worker.QUIET_PET, p)
+        self.assertTrue(p.endswith("Hello there."))
+
+    def test_a_pet_in_the_scene_is_told_to_stay_quiet(self):
+        self.assertIn(worker.QUIET_PET, self.prompt(["arthur_b2", "biscuit_b2"]))
+
+
 class ReviewOrderTest(unittest.TestCase):
     """13/12/2026: hàng clip không bao giờ cạn nên clip dựng xong không được soát; dồn đủ CLIP_BACKLOG thì soát trước."""
 

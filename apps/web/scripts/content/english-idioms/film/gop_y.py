@@ -34,6 +34,8 @@ CHIP_HINTS = {
 ASK = ("A reviewer wrote in Vietnamese what is wrong with a picture or a short animated clip. Write ONE short English sentence (at most 25 words) "
        "that tells the illustrator what the picture must show instead. Describe only what should be seen, never what should be absent. "
        "No quotation marks. Answer with the sentence only.\nReviewer: ")
+# Đề vẽ cấm chữ: lời chê kiểu «gói bánh không có hãng» dịch ra không được thành lời đòi chữ (606f-F, 13/12/2026)
+TEXTY = re.compile(r"\b(?:brands?|logos?|text|words?|letters?|lettering|writing|written|labell?(?:s|ed)?|numbers?|digits?|captions?|slogans?)\b", re.I)
 asked = {"at": 0.0}
 
 
@@ -69,7 +71,7 @@ def hint_for(chips, note, ask):
     if note and ask:
         try:
             line = re.sub(r"[\"“”«»\n]+", " ", ask(ASK + note[:600])).strip()[:200]
-            if line and line.isascii() and not re.search(r"\b(no|not|without|never|don't)\b", line, re.I):
+            if line and line.isascii() and not TEXTY.search(line) and not re.search(r"\b(no|not|without|never|don't)\b", line, re.I):
                 parts.append(line)
         except Exception as e:                                     # Qwen bận: vẫn vẽ lại, chỉ thiếu câu dịch ghi chú
             print("không dịch được ghi chú", type(e).__name__, str(e)[:120], flush=True)

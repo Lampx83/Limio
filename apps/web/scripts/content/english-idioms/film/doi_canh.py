@@ -128,7 +128,8 @@ def rewrite_shot(film, i, outfits, reasons, ask=None, anew=False):
                  "Every big thing in that picture is still there unless your action says what fills its place: name it (or what replaces it), "
                  "otherwise the image model turns it into a second copy of a character.\n" if i == 2 else "") +
               f"Why it failed: {'; '.join(reasons) or 'too hard to draw'}\n"
-              "KEEP the original idea and its key object; change only what makes it impossible to draw. Rules: one single moment (no sequence); "
+              "KEEP the original idea and its key object; change only what makes it impossible to draw. "
+              f"{book_gen.PICTURE_RULE} {book_gen.CLIP_RULE} Rules: one single moment (no sequence); "
               "name every character exactly once with {A}, {B}, {C}; when there are several, one shared action that connects them, "
               "in one main clause, never two separate actions joined by «while» or «as»; nobody else in the picture, not even in the background; no other animals (a toy is fine); "
               "a few simple objects; hands do simple things; children stay safely on the floor or ground, far from stoves, ovens, fire, sharp tools, heights, water and traffic, with nothing held above them; no climbing, ladders, planks or high shelves for anyone; use toys or soft things instead of anything risky; "

@@ -380,6 +380,15 @@ def make_outfits(book, cast):
     return {i: dict(outfit=obj[i]["outfit"].strip(), tag=obj[i]["tag"].strip()) for i in cast}
 
 
+# Thầy 13/12/2026, từ đợt người chê: «dựa vào việc chê này để cải thiện việc sinh ảnh»
+PICTURE_RULE = ("The main idea of a picture must be a big body pose or gesture that a child understands from one still picture. "
+                "Never let the main idea depend on a small hand-held object (coin, card, photo, button), pouring liquid, a mouth movement "
+                "(whispering, blowing), eating, catching or chasing, or string or yarn wrapped around someone. When the idiom needs whispering or a "
+                "secret, use a large pose: a hand cupped beside the mouth, leaning close to the other's ear. An animal never holds things with hands.")
+CLIP_RULE = ("before and after: one small movement in place. Nothing appears, disappears or changes shape; nobody catches anything, finishes eating "
+             "or moves to another spot; never two actions in a row; animals never speak.")
+
+
 def film_prompt(book, outfits, idiom, meaning, level, lesson_title, slot):
     a, b = slot["pair"]
     extra = slot["extra"]
@@ -397,7 +406,7 @@ The places are fixed: scene 1 {p1}; scenes 2 and 3 {p2}; scene 4 {p4}. Make the 
 - Scenes 3 and 4: two different real-life situations where a character uses the whole idiom naturally, with the meaning given above.
 Spoken lines: 2–{max_words(idiom)} words, simple, something a native American would really say, correct grammar, pronouns that fit who is speaking and who is meant. Never say «one's» or «someone's». Nobody says their own name. A child never says something only an adult would say. The four lines are all different.
 Safety: nobody gets hurt or is in danger; no fire or matches, knives, weapons, alcohol, smoking, nudity, romance or death. Show a frightening idiom with harmless toys or soft things.
-Pictures: describe only what the camera sees. NEVER write any visible text, signs, posters, letters, numbers, maps, lists, clocks or screens. Refer to the characters ONLY as {{A}}, {{B}} and {{C}}, never by name; never write man, woman, girl, boy, child, people, friend, customer, teacher, etc. In scenes 1–3 only {{A}} and {{B}} exist{", and scene 4 may use {C}" if extra else "; never write {C}"}. Animals that are not characters may be named in action. For each scene give animals = the TOTAL number of animals visible in the picture, including any animal character (0–3). Hands: keep the actions simple (holding, pointing, waving). The old grandfather always wears his cap.
+Pictures: describe only what the camera sees. NEVER write any visible text, signs, posters, letters, numbers, maps, lists, clocks or screens. Refer to the characters ONLY as {{A}}, {{B}} and {{C}}, never by name; never write man, woman, girl, boy, child, people, friend, customer, teacher, etc. In scenes 1–3 only {{A}} and {{B}} exist{", and scene 4 may use {C}" if extra else "; never write {C}"}. Animals that are not characters may be named in action. For each scene give animals = the TOTAL number of animals visible in the picture, including any animal character (0–3). Hands: keep the actions simple (holding, pointing, waving). The old grandfather always wears his cap. {PICTURE_RULE} {CLIP_RULE}
 For each scene give: place (copy the fixed place above; omit for scene 3), action (what is visible, uses {{A}} and {{B}}, one sentence, the frame is a still picture), before (what happens in the first 3 silent seconds), speaker (A, B or C: a person, not an animal), line, after (reaction in the last 2 seconds), animals.
 Also give hl (the idiom exactly as spoken in scene 1, inflected if needed), core (one distinctive word or short phrase from hl, lowercase, that scenes 3 and 4 also say), sense_en (the meaning in at most 5 words) and ask_en (the question that scene 1 asks about the literal picture, at most 8 words).
 Answer with JSON only:
