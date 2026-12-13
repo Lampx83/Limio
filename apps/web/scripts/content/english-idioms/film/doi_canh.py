@@ -119,6 +119,9 @@ def rewrite_shot(film, i, outfits, reasons, ask=None, anew=False):
               f"Spoken line (do not change it): {shot['en']}\n"
               + ("The old picture was unsafe for a child: do NOT reuse it. Invent a new calm picture at floor level that shows the same idea.\n" if anew else
                  f"Original description: {marks(kiem_de.body_of(origin['img'], i).split(', ', 1 if i != 2 else 0)[-1], tags)}\n") +
+              (f"The reference picture it is drawn from shows: {marks(kiem_de.body_of(film['shots'][1]['img'], 1), tags)}\n"
+                 "Every big thing in that picture is still there unless your action says what fills its place: name it (or what replaces it), "
+                 "otherwise the image model turns it into a second copy of a character.\n" if i == 2 else "") +
               f"Why it failed: {'; '.join(reasons) or 'too hard to draw'}\n"
               "KEEP the original idea and its key object; change only what makes it impossible to draw. Rules: one single moment (no sequence); "
               "name every character exactly once with {A}, {B}, {C}; nobody else in the picture, not even in the background; no other animals (a toy is fine); "
