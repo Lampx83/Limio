@@ -61,6 +61,8 @@ Good answers:
 冷 (cold): One person. [MAI] shivers on a snowy street in a thick coat, both arms wrapped around herself, breath showing as white mist.
 Recurring characters, write the tag in square brackets when one fits: [MAI] young woman student, [NAM] young man classmate, [TEACHER] elderly teacher,
 [AUNT] woman of 40, [UNCLE] man of 42, [KID] boy of 8. Describe other people briefly.
+With two or three people, describe every one of them in its own words (age, hair, shirt colour) so that each is clearly a different person; a tag counts
+as that description. Say only what is there: write sentences without "no", "not" or "without", because the drawing machine draws whatever is mentioned.
 Rules: start with "No people.", "One person.", "Two people." or "Three people." (three only if the word is about a family or people); say what each visible hand
 is doing; each person holds at most one thing; people do not touch each other; no paper, book, screen, clock or calendar facing the viewer;
 no writing, signs or speech bubbles; never a child near fire, knives, heights, water or traffic; no weapons, blood, alcohol or smoking.
@@ -76,17 +78,35 @@ Then list the faults. Report only defects that anyone would notice at once and c
 - "objects": an object floating in the air with nothing holding it, two objects melted into each other, or an object with an impossible shape.
   Two people holding one object while handing it over is normal.
 - "text": clearly readable letters, words or digits.
+- "twin": two people in the picture look like the same person drawn twice: the same face and the same hairstyle, even if their clothes differ slightly.
 Do not report art style, facial expression, who is looking where, or whether the gesture is the best choice.
 "fits" is false only if the picture clearly shows something else or contradicts the meaning. Everyday gestures (waving, bowing, pointing, nodding) are enough.
 Answer with JSON only: {{"seen": "...", "faults": [{{"type": "...", "what": "one short sentence"}}], "fits": true}}"""
-KINDS = ("body", "objects", "text")
+KINDS = ("body", "objects", "text", "twin")
+NEGATION = re.compile(r"\b(no|not|without|nobody|never|nothing)\b|n't\b", re.I)
 # Máy soát trên được cho biết trước nghĩa nên hay gật (đêm 11/12: «我» vẽ người chỉ vào người xem vẫn đạt), nên bắt nó đoán mù.
 GUESS = ("This is a picture on a vocabulary flashcard, shown without its word. Four meanings (in Vietnamese) are listed below. Which ONE does the "
          "picture show most clearly, so clearly that a learner would pick it too? Answer with the number only. "
          "If it could equally mean several of them, or none, answer 0.\n{choices}")
 
 
+def positive(scene):
+    """Máy vẽ chế độ «fast» hay vẽ đúng thứ bị phủ định («no shopping bags» ra túi), nên bỏ các mệnh đề phủ định khỏi đề."""
+    scene = re.sub(r"^\s*No people\.", "Only objects.", scene)
+    sentences = []
+    for sentence in re.split(r"(?<=[.!?])\s+", scene.strip()):
+        if not NEGATION.search(sentence):  # câu không phủ định thì giữ nguyên chữ
+            sentences.append(sentence)
+            continue
+        parts = [p for p in re.split(r"\s*[,;]\s*", sentence.rstrip(".!?")) if p and not NEGATION.search(p)]
+        if parts:
+            text = ", ".join(parts)
+            sentences.append(text[0].upper() + text[1:] + ".")
+    return " ".join(sentences)
+
+
 def prompt_for(scene):
+    scene = positive(scene)
     return STYLE + re.sub(r"\[([A-Za-z_]+)\]", lambda m: CAST.get(m.group(1).upper(), "a " + m.group(1).lower()), scene)
 
 
