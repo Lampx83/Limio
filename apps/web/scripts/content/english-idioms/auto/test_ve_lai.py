@@ -26,9 +26,6 @@ class Canh(unittest.TestCase):
         self.assertIn("rejected", asked[0])
         self.assertIn("hình hỏng", asked[0])
 
-    def test_nhan_vat_chinh_doi_theo_ma_tranh(self):
-        self.assertGreater(len({v.who_of(f"{n:04x}") for n in range(40)}), 4)
-
     def test_anh_phi_thuc_te_bi_loai(self):
         seen = {"writing": False, "unsuitable": False, "broken": False, "unreal": True, "twin": False, "shows_meaning": True}
         self.assertEqual(v.failures(seen), ["phi thực tế"])

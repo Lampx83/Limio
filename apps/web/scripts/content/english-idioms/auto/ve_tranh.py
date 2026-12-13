@@ -36,8 +36,35 @@ def may_draw(s, now):
     return True
 
 REAL = "Realistic everyday scene, believable in real life. "
-WHO = ("a young woman", "an older man", "a middle-aged woman", "a young man", "a grandmother", "two friends", "two work colleagues",
-       "a married couple", "a father and his grown daughter", "two neighbours", "a teacher and an adult student", "a shop keeper and a customer")
+# Người trong cảnh do mã đặt sẵn: dặn Qwen «tả mỗi người một kiểu» thì nó vẫn viết «his friend», «two colleagues», máy vẽ ra
+# một người thành hai (13/12: 14/35 tranh vẽ lại bị loại vì thế). Mỗi người: (tả đầy đủ, gọi lại ngắn). Toàn người lớn.
+CASTS = (
+    (("a tall young woman with a short black bob and a yellow raincoat", "the woman in the raincoat"),
+     ("a short plump older man with a bald head, a white beard and a green cardigan", "the bald man"),
+     ("a slim young man with curly red hair and a blue hoodie", "the red-haired man")),
+    (("a grandmother with a white hair bun, round glasses and a purple shawl", "the grandmother"),
+     ("a tall young man with short black curly hair and a red sweater", "the man in the red sweater"),
+     ("a young woman with a long blonde braid and denim overalls", "the woman with the braid")),
+    (("a broad middle-aged man with a thick dark moustache, a flat cap and a brown vest", "the man in the cap"),
+     ("a young woman with big curly hair and a turquoise dress", "the woman in the dress"),
+     ("an elderly woman with short silver hair and a mustard jacket", "the silver-haired woman")),
+    (("a middle-aged woman with a high ponytail, square glasses and a navy blazer", "the woman in the blazer"),
+     ("a young man with shaggy blond hair and a striped t-shirt", "the blond man"),
+     ("an old man with white hair, a grey beard and a red checked shirt", "the old man")),
+    (("a young man with a shaved head, black glasses and an orange jacket", "the man in orange"),
+     ("an elderly woman with curly white hair and a flowered apron", "the woman in the apron"),
+     ("a middle-aged man with wavy grey hair and a long green coat", "the man in the long coat")),
+    (("a short young woman with straight red hair and a white knit sweater", "the red-haired woman"),
+     ("a very tall thin man with a grey ponytail and a denim shirt", "the thin man"),
+     ("a plump woman with black hair in two buns and a pink blouse", "the woman in pink")),
+)
+
+
+def cast_of(key):
+    """Ba người của tranh này, đổi theo mã để cả sách không toàn một kiểu người."""
+    return random.Random(key).choice(CASTS)
+
+
 # thầy 11/12/2026: «nhiều cảnh nó vô lý, phi thực tế như này thì cần làm lại» — lời dặn cũ xin cảnh ngộ nghĩnh, con vật làm trò người
 SCENE = ('You write the scene for one pen-and-watercolour illustration in an English idiom book. Idiom: "{name}". Meaning: {meaning}.\n'
          'Show the MEANING with one realistic moment from everyday life, something you could photograph: real people doing ordinary, '
@@ -48,20 +75,19 @@ SCENE = ('You write the scene for one pen-and-watercolour illustration in an Eng
          'people; faces and body language show the feeling clearly; no text, letters, numbers, signs, screens with writing or speech bubbles, and no paper, book or screen turned toward the viewer; no exaggeration such as huge piles; '
          'suitable for children: no weapons, blood, violence, death, alcohol, smoking or kissing; never a child near danger (fire, stove, '
          'knife, climbing, heights, deep water, traffic).\n'
-         'With two or three people, describe each one in its own words (age, hair, clothing colour) so that each is clearly a different '
-         'person. The drawing machine draws whatever is mentioned, so say only what is there, in sentences without "no", "not" or "without".\n'
-         'Main character this time, if it fits the meaning: {who}. When the meaning is about love or marriage, use two adults of about the same age.\n'
+         'The only people available are these three: {people}. Write {{A}}, {{B}} or {{C}} wherever you mean that person, and give them no '
+         'other description and no other words for people (no "man", "woman", "friend", "child" or "customer"). Use one, two or three of them. When the meaning is about love or marriage, use two of about the same age, or one.\n'
+         'The drawing machine draws whatever is mentioned, so say only what is there, in sentences without "no", "not" or "without".\n'
          'The test: someone who sees the picture without any words should be able to guess the meaning. So show something happening AND how a '
          'person reacts to it, with one telling detail; two people just talking, walking or holding an object tells nothing.\n'
          'Good answers:\n'
-         '"get a move on": A father stands at an open front door urgently tapping his wristwatch, while his teenage daughter hops on one foot, '
-         'hurriedly pulling on a shoe with her backpack half on.\n'
-         '"hit the nail on the head": A plumber kneels by a sink and points exactly at one cracked pipe joint spraying water, while the woman '
-         'beside him nods hard, amazed, giving a thumbs up.\n'
-         '"wait and see": An older man sits on a low stool in a garden, chin on both hands, patiently watching a flower pot with one tiny green '
-         'sprout.\n'
-         '"a piece of cake": A young man leans back with his hands behind his head, smiling beside his finished jigsaw puzzle, while his friend '
-         'across the table still frowns over hers.\n'
+         '"get a move on": {{A}} stands at an open front door urgently tapping a wristwatch, while {{B}} hops on one foot, hurriedly pulling '
+         'on a shoe with a backpack half on.\n'
+         '"hit the nail on the head": {{A}} kneels by a sink and points exactly at one cracked pipe joint spraying water, while {{B}} nods hard, '
+         'amazed, giving a thumbs up.\n'
+         '"wait and see": {{A}} sits on a low stool in a garden, chin on both hands, patiently watching a flower pot with one tiny green sprout.\n'
+         '"a piece of cake": {{A}} leans back with both hands behind the head, smiling beside a finished jigsaw puzzle, while {{B}} across the '
+         'table still frowns over another one.\n'
          'Answer with the new scene only: just what can be seen, 20 to 40 words, one paragraph.{again}')
 JUDGE = ('This picture illustrates the idiom "{name}" (meaning: {meaning}) in a book for children. Look very carefully. Answer with JSON only: '
          '{{"writing": true if there is any writing, letters or numbers, '
@@ -90,11 +116,6 @@ def guessed(path, meaning, key, pool, see=None):
     return answer.strip()[:1] == str(choices.index(meaning) + 1)
 
 
-def who_of(key):
-    """Nhân vật chính gợi ý cho tranh này, để cả sách không toàn một kiểu người."""
-    return WHO[sum(key.encode()) % len(WHO)]
-
-
 # Máy vẽ hay vẽ đúng thứ bị phủ định («no shopping bags» ra túi): bỏ mệnh đề phủ định khỏi đề (13/12/2026, hai tranh nhân đôi người)
 NEGATION = re.compile(r"\b(no|not|without|nobody|never|nothing|neither|nor)\b|n't\b", re.I)
 
@@ -112,15 +133,39 @@ def positive(scene):
     return " ".join(sentences)
 
 
+# Từ chỉ người ngoài {A} {B} {C}: thêm một người không tả là máy vẽ chép lại người đã có
+UNNAMED = re.compile(r"\b(man|men|woman|women|boy|girl|child|children|friends?|colleagues?|neighbou?rs?|person|people|couple|someone|another|"
+                     r"customer|shopkeeper|teacher|student|waiter|boss)\b", re.I)
+
+
+def fill(scene, cast):
+    """{A} thành lời tả đầy đủ ở lần đầu, lần sau gọi ngắn (tả lại nguyên câu thì máy vẽ thêm một người nữa)."""
+    seen = set()
+
+    def one(m):
+        full, short = cast["ABC".index(m.group(1))]
+        text = short if m.group(1) in seen else full
+        seen.add(m.group(1))
+        start = not scene[:m.start()].strip() or scene[:m.start()].rstrip().endswith((".", "!", "?"))
+        return text[0].upper() + text[1:] if start else text
+
+    return re.sub(r"\{([ABC])\}", one, scene)
+
+
 def write_scene(item, key, why=(), ask=None):
     """Đề vẽ một cảnh đời thực nói lên nghĩa của thành ngữ. why: lý do tranh lần trước bị loại."""
     again = f"\nThe previous drawing was rejected ({', '.join(why)}). Write a different, simpler scene with fewer people and objects." if why else ""
-    answer = (ask or llm)(SCENE.format(name=item["name"], meaning=item["meaning"], who=who_of(key), again=again))
-    lines = answer.strip().strip('"').splitlines()
-    scene = positive(lines[0].strip().strip('"')) if lines else ""
+    cast = cast_of(key)
+    prompt = SCENE.format(name=item["name"], meaning=item["meaning"], again=again,
+                          people="; ".join(f"{{{n}}} = {full}" for n, (full, _) in zip("ABC", cast)))
+    for _ in range(TRIES):          # quá ba lần vẫn lẫn người không tên thì cứ vẽ, máy soát tranh chặn sau
+        lines = (ask or llm)(prompt).strip().strip('"').splitlines()
+        scene = positive(lines[0].strip().strip('"')) if lines else ""
+        if "{A}" in scene and not UNNAMED.search(scene):
+            break
     if not scene:
         raise OSError("Qwen trả lời rỗng")
-    return REAL + scene
+    return REAL + fill(scene, cast)
 
 
 def failures(seen):

@@ -30,7 +30,7 @@ class Scene(unittest.TestCase):
     def test_qwen_is_told_to_tell_the_people_apart_and_to_say_only_what_is_there(self):
         asked = []
         v.write_scene(self.ITEM, "k", ask=lambda prompt: asked.append(prompt) or "A man rests.")
-        self.assertIn("clearly a different person", asked[0])
+        self.assertIn("The only people available are these three", asked[0])
         self.assertIn('without "no", "not" or "without"', asked[0])
 
     def test_negated_parts_are_dropped_because_the_drawing_machine_draws_them_anyway(self):
@@ -42,6 +42,42 @@ class Scene(unittest.TestCase):
     def test_a_scene_without_negation_is_left_word_for_word(self):
         self.assertEqual(self.written("A man sits on a bench, panting. His friend hands him water."),
                          "A man sits on a bench, panting. His friend hands him water.")
+
+
+class Cast(unittest.TestCase):
+    """Dặn «tả mỗi người một kiểu» thì Qwen vẫn viết «his friend»; mã đặt sẵn hai, ba người khác hẳn nhau (13/12)."""
+    ITEM = {"name": "miss the point", "meaning": "to fail to understand what matters"}
+
+    def test_qwen_gets_the_people_by_name_with_their_looks(self):
+        asked = []
+        v.write_scene(self.ITEM, "k", ask=lambda prompt: asked.append(prompt) or "{A} points at {B}.")
+        for name, (full, _) in zip("ABC", v.cast_of("k")):
+            self.assertIn(f"{{{name}}} = {full}", asked[0])
+
+    def test_names_become_the_full_look_once_and_a_short_name_after_that(self):
+        a, b, _ = v.cast_of("k")
+        got = v.write_scene(self.ITEM, "k", ask=lambda prompt: "{A} points at a clock while {B} polishes it. {A} frowns at {B}.")
+        self.assertEqual(got, v.REAL + f"{a[0][0].upper()}{a[0][1:]} points at a clock while {b[0]} polishes it. {a[1][0].upper()}{a[1][1:]} frowns at {b[1]}.")
+
+    def test_a_scene_that_brings_in_an_unnamed_person_is_asked_again(self):
+        answers = ["A man points at a clock while his friend polishes it.", "{A} points at a clock beside another woman.", "{A} points at a clock."]
+        got = v.write_scene(self.ITEM, "k", ask=lambda prompt: answers.pop(0))
+        self.assertEqual(answers, [])
+        self.assertIn(v.cast_of("k")[0][0][1:], got)
+        self.assertNotIn("friend", got)
+
+    def test_after_three_tries_the_last_scene_is_drawn_so_the_work_never_stops(self):
+        asked = []
+        got = v.write_scene(self.ITEM, "k", ask=lambda prompt: asked.append(1) or "Two colleagues stand at a fork in a path.")
+        self.assertEqual((len(asked), got), (3, v.REAL + "Two colleagues stand at a fork in a path."))
+
+    def test_every_cast_is_three_different_adults_and_the_book_gets_several_casts(self):
+        for cast in v.CASTS:
+            self.assertEqual(len({full for full, _ in cast}), 3)
+            self.assertEqual(len({short for _, short in cast}), 3)
+            for full, short in cast:
+                self.assertNotRegex(full + " " + short, r"(?i)\b(boy|girl|child|no|not|without)\b")
+        self.assertGreaterEqual(len({v.cast_of(f"{n:04x}") for n in range(40)}), 5)
 
 
 class Plans(unittest.TestCase):
