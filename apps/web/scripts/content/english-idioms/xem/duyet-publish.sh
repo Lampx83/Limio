@@ -11,6 +11,9 @@ ssh -n 232 'mkdir -p ~/idiom-duyet/code ~/idiom-duyet/out ~/idiom-duyet/send'
 scp -q "$HERE/duyet_build.py" "$HERE/duyet.html" "$HERE/duyet_auto.py" "$HERE/../media/vidgen.py" "$HERE/../media/course_tag.py" 232:idiom-duyet/code/
 scp -q "$HERE/idiom-duyet.service" 232:.config/systemd/user/
 scp -q "$HERE/up-duyet.sh" "$HERE/upload-duyet.ts" 224:
+ssh -n 224 'mkdir -p ~/duyet-idioms'
+scp -q "$HERE/up-xem.sh" 224:duyet-idioms/
+scp -q "$HERE/xem.html" "$HERE/build_xem.py" "$HERE/cau_lenh.py" 232:idiom-film/code-b/xem/
 scp -q "$HERE/../video/fetch_duyet.py" 224:services/idiom-media/english-idioms/video/
 URL=$(ssh -n 232 "set -e; cd ~/idiom-duyet/code; flock ~/idiom-duyet/build.lock nice -n 10 python3 duyet_build.py ${1:-} >&2
   tar -C ~/idiom-duyet/out -cf ~/idiom-duyet/send/duyet.tar .

@@ -2,6 +2,7 @@ import type { Status, StepView } from "@/lib/courseMaterials";
 import { timeAgo } from "./Pipeline";
 import type { CourseSummary } from "./loadMaterials";
 import { RunButton } from "./RunButton";
+import { StepPeek } from "./StepPeek";
 
 const TONE: Record<Status, { card: string; pill: string }> = {
   done: { card: "border-emerald-500", pill: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200" },
@@ -17,10 +18,23 @@ const TONE: Record<Status, { card: string; pill: string }> = {
 
 const amount = (s: StepView) => (s.done == null || !s.total ? null : `${s.done}/${s.total}${s.unit ? ` ${s.unit}` : ""}`);
 
-function Card({ s }: { s: StepView }) {
+/** Các bước trang «từng mục» có ô xem (xem.html, `PEEK`); tiếng đọc xem chung với tranh. */
+const PEEKABLE = new Set([
+  "idioms", "script", "portraits", "live", "frames", "clips", "assemble", "publish", "web", "pictures", "ipa", "song", "shorts", "cards", "ar", "models3d", "flipbook",
+]);
+
+/** Bấm vào thẻ một bước thì xem được gì: ô xem trong trang (`src`), một trang khác (`href`), hay không có gì. */
+export function peekOf(profile: { flow?: string; landing?: string }, key: string): { src: string } | { href: string } | null {
+  if (key === "landing") return profile.landing ? { href: profile.landing } : null;
+  const panel = key === "audio" ? "pictures" : key;
+  return profile.flow && PEEKABLE.has(panel) ? { src: `/read/${profile.flow}/index.html#peek=${panel}` } : null;
+}
+
+function Card({ s, peek }: { s: StepView; peek: ReturnType<typeof peekOf> }) {
   const pct = s.done != null && s.total ? Math.min(100, Math.round((100 * s.done) / s.total)) : null;
-  return (
-    <div className={`rounded-lg border border-l-4 p-3 ${TONE[s.status].card}`} title={s.note}>
+  const className = `rounded-lg border border-l-4 p-2.5 ${TONE[s.status].card}`;
+  const body = (
+    <>
       <div className="flex flex-wrap items-start justify-between gap-1">
         <h3 className="text-sm font-semibold">{s.label}</h3>
         <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${TONE[s.status].pill}`}>{s.statusLabel}</span>
@@ -58,6 +72,23 @@ function Card({ s }: { s: StepView }) {
           ))}
         </p>
       )}
+    </>
+  );
+  if (peek && "src" in peek) {
+    return (
+      <StepPeek src={peek.src} title={s.label} className={className}>
+        {body}
+      </StepPeek>
+    );
+  }
+  return (
+    <div className={className} title={s.note}>
+      {body}
+      {peek && (
+        <a href={peek.href} target="_blank" rel="noopener" className="link mt-1 inline-block text-xs">
+          Xem nội dung
+        </a>
+      )}
     </div>
   );
 }
@@ -92,7 +123,10 @@ export function ProcessFlow({ course, paused }: { course: CourseSummary; paused?
         <h2 id="quy-trinh" className="text-h2">
           Quy trình sinh học liệu
         </h2>
-        <p className="text-caption">Đọc từ trên xuống. Các bước cùng một hàng làm song song được; dòng «Cần» ghi bước phải xong trước.</p>
+        <p className="text-caption">
+          Đọc từ trái sang phải. Các bước cùng một cột làm song song được; dòng «Cần» ghi bước phải xong trước.
+          {course.profile.flow && " Bấm vào một bước để xem nội dung đã làm."}
+        </p>
       </div>
 
       <div className="space-y-3 rounded-lg border border-token p-3 text-sm" aria-label="Lúc này">
@@ -121,19 +155,20 @@ export function ProcessFlow({ course, paused }: { course: CourseSummary; paused?
         )}
       </div>
 
-      <ol className="space-y-1">
+      <ol className="flex items-start gap-1 overflow-x-auto p-1 pb-3">
         {stages.map((n, i) => (
-          <li key={n}>
+          <li key={n} className="flex min-w-[10rem] flex-1 basis-0 gap-1">
             {i > 0 && (
-              <div aria-hidden className="pb-1 text-center text-muted">
-                ↓
+              <div aria-hidden className="pt-8 text-muted">
+                →
               </div>
             )}
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="flex min-w-0 flex-1 flex-col gap-2">
+              <p className="text-caption">Bước {i + 1}</p>
               {steps
                 .filter((s) => s.stage === n)
                 .map((s) => (
-                  <Card key={s.key} s={s} />
+                  <Card key={s.key} s={s} peek={peekOf(course.profile, s.key)} />
                 ))}
             </div>
           </li>
