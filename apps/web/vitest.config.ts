@@ -1,10 +1,12 @@
 import { resolve } from "node:path";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 // Tối thiểu: cho test dùng alias "@/" giống tsconfig và biên dịch JSX (tsconfig để
 // jsx = "preserve" cho Next, esbuild của vitest cần "automatic" để test component).
 export default defineConfig({
   esbuild: { jsx: "automatic" },
+  // duyet.test.mjs viết cho `node --test`; vitest nhặt vào sẽ báo "No test suite found".
+  test: { exclude: [...configDefaults.exclude, "scripts/content/**/*.test.mjs"] },
   resolve: {
     alias: {
       "@": resolve(__dirname, "src"),
