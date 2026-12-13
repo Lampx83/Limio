@@ -73,18 +73,22 @@ def add_films(lesson_films):
                                       shots=shots_of(f))
 
 
+def head(film, i):
+    """(người, con vật) máy soát đòi ở cảnh i."""
+    people, animals = film["heads"][i]
+    shots = film.get("shots") or []
+    who = (shots[i]["who"] or shots[0]["who"]) if i < len(shots) else []
+    pets = sum(1 for w in who if base(w) in PETS)
+    # thú không thuộc dàn là vật nền (vịt ở hồ, «duck call»): máy đếm cả đàn, nên không đòi đúng số
+    return (people, (pets, 99) if shots and animals > pets else animals)
+
+
 def heads():
     """{phim: [(người, con vật) × 4 khung]} cho máy soát (soat.EXPECT)."""
     out = {}
     for data in load().values():
         for code, f in data.get("films", {}).items():
-            shots, rows = f.get("shots") or [], []
-            for i, (people, animals) in enumerate(f["heads"]):
-                who = (shots[i]["who"] or shots[0]["who"]) if i < len(shots) else []
-                pets = sum(1 for w in who if base(w) in PETS)
-                # thú không thuộc dàn là vật nền (vịt ở hồ, «duck call»): máy đếm cả đàn, nên không đòi đúng số
-                rows.append((people, (pets, 99) if shots and animals > pets else animals))
-            out[code] = rows
+            out[code] = [head(f, i) for i in range(len(f["heads"]))]
     return out
 
 

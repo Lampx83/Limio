@@ -574,11 +574,30 @@ def close_notes(now=None):
     return n
 
 
+def redo_scene(key, problems):
+    """Khung trượt từ 3 lần: đổi đề (doi_canh, chỉ phim Book 2–35), không chỉ đổi hạt giống (13/12/2026)."""
+    try:
+        import doi_canh                                             # bản chạy Book 1 không có: phim Book 1 viết tay
+        entry = verdicts.get(key) or {}
+        if not doi_canh.due(key, entry): return
+        film = doi_canh.rewrite(key, problems)
+    except Exception as e:                                          # Qwen bận hay viết không đạt: lần trượt sau thử lại
+        print("chưa đổi được đề", key, type(e).__name__, str(e)[:200], flush=True); return
+    if not film: return
+    code, i = doi_canh.split(key)
+    LESSON_FILMS[code]["shots"][i] = books.shots_of(film)[i]
+    soat.EXPECT[key] = soat._e(*books.head(film, i))
+    entry["tries"] = 0
+    save(SOAT, verdicts)
+    print("đổi đề", key, flush=True)
+
+
 def verify(key):
     problems = soat.inspect(key, path_of(key))
     soat.record(verdicts, seeds, key, md5(key), problems, {k for k in st if st[k].get("file")})
     save(SEEDS, seeds); save(SOAT, verdicts)
     print("soát", key, "; ".join(problems) or "đạt", flush=True)
+    if problems: redo_scene(key, problems)
     if verdicts[key].get("review"): note(key, problems)
 
 

@@ -71,5 +71,16 @@ class Heads(unittest.TestCase):
             books.load = old
 
 
+class StoredScripts(unittest.TestCase):
+    """Kịch bản lưu trong books/ không còn chỗ nào fix_ab phải sửa."""
+
+    def test_no_stored_scene_still_needs_the_repair(self):
+        left = []
+        for book, data in sorted(books.load().items()):
+            for code, film in data["films"].items():
+                left += [f"{code}-{i}" for i, _ in fix_ab.fix_film(film, data["outfits"])]
+        self.assertEqual(left[:5], [], f"{len(left)} cảnh còn phải sửa: chạy python3 fix_ab.py --apply")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -393,5 +393,46 @@ class CloseOldNotesTest(unittest.TestCase):
         self.assertEqual(sum(1 for m, _ in self.calls if m == "GET"), 1)
 
 
+class RedoSceneTest(unittest.TestCase):
+    """Khung trượt lần thứ ba: máy đổi đề rồi vẽ theo đề mới ngay, không chờ khởi động lại."""
+
+    def setUp(self):
+        import doi_canh
+        self.mod = doi_canh
+        self.old = (doi_canh.rewrite, worker.save, dict(worker.verdicts), worker.LESSON_FILMS.get("bai999a"))
+        shot = dict(who=["claire_b9", "ben_b9"], ref=None, img="đề mới", before="b", voice="v", en="Hi!", after="a")
+        self.film = dict(shots=[shot] * 4, heads=[[2, 0]] * 4)
+        worker.LESSON_FILMS["bai999a"] = dict(shots=["cũ"] * 4)
+        worker.save = lambda *a, **k: None
+        self.asked = []
+        doi_canh.rewrite = lambda key, why: self.asked.append((key, why)) or self.film
+
+    def tearDown(self):
+        self.mod.rewrite, worker.save = self.old[:2]
+        worker.verdicts.clear(); worker.verdicts.update(self.old[2])
+        worker.LESSON_FILMS.pop("bai999a", None)
+        worker.soat.EXPECT.pop("bai999a-den", None)
+
+    def redo(self, fails):
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": fails, "tries": 3}
+        with contextlib.redirect_stdout(io.StringIO()): worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+        return worker.verdicts["bai999a-den"]
+
+    def test_the_third_failure_swaps_in_the_new_scene(self):
+        entry = self.redo(3)
+        self.assertEqual(worker.LESSON_FILMS["bai999a"]["shots"][0]["img"], "đề mới")
+        self.assertEqual(worker.soat.EXPECT["bai999a-den"]["people"], (2, 2))
+        self.assertEqual(entry["tries"], 0)
+
+    def test_before_that_only_the_seed_changes(self):
+        self.redo(2)
+        self.assertEqual(self.asked, [])
+
+    def test_a_failed_rewrite_leaves_everything(self):
+        self.mod.rewrite = lambda key, why: None
+        self.assertEqual(self.redo(3)["tries"], 3)
+        self.assertEqual(worker.LESSON_FILMS["bai999a"]["shots"][0], "cũ")
+
+
 if __name__ == "__main__":
     unittest.main()

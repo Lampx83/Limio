@@ -24,6 +24,7 @@ import books
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+DRAWS = 5                                               # một khung trượt liền từ ngần này lần thì thôi vẽ ngay, nghỉ rồi mới thử lại (13/12)
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
 MAX_SECONDS = 10                                         # vidgen-genai chỉ nhận clip 1–10 giây
 # Thầy 10/12/2026: không bao giờ bỏ cuộc, lỗi thì chạy lại cho đến khi xong; chỉ dừng khi cần admin quyết.
@@ -174,8 +175,12 @@ def record(state, seeds, key, md5, problems, have):
     tries = entry.get("tries", 0)
     entry.update(md5=md5, ok=not problems, problems=problems)
     entry.pop("review", None)
-    if not problems: return
+    if not problems:
+        entry.pop("fails", None); return
     source = source_of(key)
+    entry["fails"] = entry.get("fails", 0) + 1
+    if split(key)[1][:1] != "c" and entry["fails"] >= DRAWS:
+        entry.update(review=True, review_at=time.time()); return
     if tries >= TRIES:
         if entry.get("tier", 0) or not source or not checkable(source):
             entry.update(review=True, review_at=time.time())          # nghỉ một lúc, retry_reviews sẽ cho làm lại

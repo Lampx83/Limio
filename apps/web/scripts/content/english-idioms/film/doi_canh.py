@@ -1,0 +1,206 @@
+"""Viết lại cảnh phim Book 2–35 bằng Qwen khi đề khó đạt (13/12/2026). Máy phim tự gọi khi một khung trượt từ 3 lần;
+chạy tay trên 232 (dừng idiom-books-film trước) để xử lý hàng tồn. Lời thoại giữ nguyên; cảnh cũ lưu ở film["old_shots"].
+
+  python3 doi_canh.py --kiem                       # liệt kê khung chưa đạt có đề phạm luật
+  python3 doi_canh.py --kiem --apply               # viết lại và cho vẽ lại
+  python3 doi_canh.py --nhat-ky ~/idiom-film/books-film.log --apply --toi-da 20     # khung đang trượt từ 3 lần
+  python3 doi_canh.py --apply bai610d-den bai614d-den
+"""
+import json
+import os
+import re
+import shutil
+import sys
+
+import book_gen
+import book_plan
+import book_rules
+import books
+import kiem_de
+
+DUE = 3                                  # trượt lần thứ ba thì đổi đề
+FRAMES = book_gen.FRAMES
+STAMP = "truoc-doi-canh"
+
+
+def split(key):
+    code, part = key.rsplit("-", 1)
+    return code, FRAMES.index(part) if part in FRAMES else None
+
+
+def due(key, entry):
+    return split(key)[1] is not None and not entry.get("ok") and entry.get("fails", 0) >= DUE
+
+
+def cast_of(film, i):
+    """{A/B/C: id gốc} của cảnh i."""
+    ids = list(film["shots"][0]["who"])
+    third = film["shots"][3]["who"][2:3]
+    return {k: books.base(w) for k, w in zip("ABC", ids + (third if i == 3 else []))}
+
+
+def tags_of(film, i, outfits):
+    return {k: outfits[w]["tag"] for k, w in cast_of(film, i).items()}
+
+
+def children_of(film, i):
+    return tuple(k for k, w in cast_of(film, i).items() if w not in books.PETS and int(book_plan.age(w)) < 13)
+
+
+def marks(text, tags):
+    for k, tag in sorted(tags.items(), key=lambda x: -len(x[1])):
+        text = re.sub(re.escape(tag), "{%s}" % k, text, flags=re.I)
+    return text
+
+
+def fill(text, tags):
+    return re.sub(r"\{([ABC])\}", lambda m: tags.get(m[1], m[0]), text)
+
+
+def place_of(film, i):
+    return film["shots"][1 if i == 2 else i]["img"].split(", ", 1)[0]
+
+
+def render(film, i, new, tags):
+    """Đề vẽ theo đúng khuôn book_gen.render_film. Trả (img, [số người, số con vật])."""
+    cast = cast_of(film, i)
+    pets = [books.PETS[w] for w in cast.values() if w in books.PETS]
+    people = len(cast) - len(pets)
+    action = fill(new["action"].strip().rstrip("."), tags)
+    if i == 2:
+        action = f"the same scene as the reference picture with the same {'two people' if people == 2 else 'person' if people == 1 else 'people'} and nobody else: {action}"
+    img = f"{place_of(film, i)}, {action}; {book_gen.count_phrase(people, len(pets), tuple(pets))}"
+    return img, [people, max(len(pets), int(new.get("animals") or 0))]
+
+
+def check_answer(film, i, new, tags, idiom):
+    if not (isinstance(new, dict) and all(isinstance(new.get(k), str) and new[k].strip() for k in ("action", "before", "after"))):
+        return ["answer with JSON: action, before, after, animals"]
+    bad = []
+    needed = set(cast_of(film, i))
+    for k in ("action", "before", "after"):
+        plain = re.sub(r"\{[ABC]\}", "Zed", new[k])
+        if set(re.findall(r"\{([A-Z])\}", new[k])) - needed:
+            bad.append(f"{k}: only {', '.join('{%s}' % x for x in sorted(needed))} exist in this scene")
+        if book_rules.unsafe(plain):
+            bad.append(f"{k}: not suitable for children ({', '.join(book_rules.unsafe(plain))})")
+        if book_gen.banned(plain):
+            bad.append(f"{k}: forbidden words {book_gen.banned(plain)}: people are only {{A}}, {{B}}, {{C}}, and nothing carries writing")
+    for k in sorted(needed):
+        if new["action"].count("{%s}" % k) != 1:
+            bad.append("the action must name {%s} exactly once" % k)
+    if len(new["action"].split()) > 40:
+        bad.append("the action must be under 40 words")
+    animals = set(book_gen.words(new["action"])) & book_gen.ANIMAL_WORDS
+    if animals and not animals & set(book_gen.words(idiom)):
+        bad.append(f"remove the extra animals {sorted(animals)}; an animal character is only referred to as {{A}}, {{B}} or {{C}}")
+    if not bad:
+        bad = kiem_de.scene_problems(render(film, i, new, tags)[0], tags, i, children_of(film, i))
+    return bad
+
+
+def rewrite_shot(film, i, outfits, reasons, ask=None):
+    """Đổi cảnh i của một phim (sửa tại chỗ). `ask(prompt, check)` → (câu trả lời, lỗi còn lại). Trả False nếu Qwen không viết đạt."""
+    ask = ask or (lambda prompt, check: book_gen.ask(prompt, check, tries=4, max_tokens=800))
+    tags, shot = tags_of(film, i, outfits), film["shots"][i]
+    cast = cast_of(film, i)
+    who = "\n".join("- {%s} = %s%s" % (k, tags[k], " (an animal: it cannot speak)" if cast[k] in books.PETS else "") for k in cast)
+    prompt = (f"A children's animated mini-film teaches the English idiom «{film['idiom']}» (meaning: {film.get('en', '')}). "
+              f"One scene must be rewritten because the image model keeps failing to draw it.\nCharacters:\n{who}\nPlace: {place_of(film, i)}\n"
+              f"Spoken line (keep its meaning, do not change it): {shot['en']}\n"
+              f"Current action: {marks(kiem_de.body_of(shot['img'], i).split(', ', 1 if i != 2 else 0)[-1], tags)}\n"
+              f"Why it failed: {'; '.join(reasons) or 'too hard to draw'}\n"
+              "Write a SIMPLER still picture that fits the same line. Rules: one single moment; name every character exactly once with {A}, {B}, {C}; "
+              "nobody else in the picture, not even in the background; no other animals; at most one or two simple objects; hands do simple things (holding, pointing, waving); "
+              "children stay safely on the ground; nothing with writing or numbers; under 30 words.\n"
+              'Answer with JSON only: {"action": "what is visible", "before": "the first 3 silent seconds", "after": "the reaction in the last 2 seconds", "animals": total animals in the picture}')
+    new, bad = ask(prompt, lambda o: check_answer(film, i, o, tags, film["idiom"]))
+    if bad or new is None:
+        return False
+    img, head = render(film, i, new, tags)
+    film.setdefault("old_shots", []).append(dict(i=i, heads=film["heads"][i], why=reasons, **shot))
+    shot.update(img=img, before=fill(new["before"], tags), after=fill(new["after"], tags))
+    film["heads"][i] = head
+    return True
+
+
+def find(code):
+    """(đường dẫn, dữ liệu Book, phim) của một mã bài; None nếu không phải phim Book 2–35."""
+    path = os.path.join(books.DIR, f"b{(int(code[3:6]) - 601) // 5 + 1:02d}.json")
+    if not os.path.exists(path):
+        return None
+    data = json.load(open(path, encoding="utf-8"))
+    return (path, data, data["films"][code]) if code in data.get("films", {}) else None
+
+
+def rewrite(key, reasons, ask=None):
+    """Viết lại cảnh của khung `key` trong books/bNN.json. Trả phim mới, hoặc None."""
+    code, i = split(key)
+    found = find(code) if i is not None else None
+    if not found:
+        return None
+    path, data, film = found
+    if not rewrite_shot(film, i, data["outfits"], reasons, ask):
+        return None
+    if not os.path.exists(f"{path}.{STAMP}"):
+        shutil.copy2(path, f"{path}.{STAMP}")
+    with open(path + ".moi", "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(path + ".moi", path)
+    return film
+
+
+def flagged():
+    """[(khung, lý do)] của mọi đề phạm luật."""
+    out = []
+    for _, data in sorted(books.load().items()):
+        for code, film in data["films"].items():
+            for i, shot in enumerate(film["shots"]):
+                why = kiem_de.scene_problems(shot["img"], tags_of(film, i, data["outfits"]), i, children_of(film, i))
+                if why:
+                    out.append((f"{code}-{FRAMES[i]}", why))
+    return out
+
+
+def stuck(log):
+    """[(khung, lý do lần cuối)] trượt từ DUE lần trong nhật ký, nặng nhất trước."""
+    fails = {}
+    with open(log, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            m = re.match(r"^soát (\S+?-(?:den|F|T|P)) (.+)$", line.strip())
+            if m and m[2] != "đạt":
+                fails.setdefault(m[1], []).append(m[2])
+    return [(k, v[-1].split("; ")) for k, v in sorted(fails.items(), key=lambda x: -len(x[1])) if len(v) >= DUE]
+
+
+def main(argv):
+    import fix_ab
+    import worker
+    apply = "--apply" in argv
+    opt = lambda name, default=None: argv[argv.index(name) + 1] if name in argv else default
+    keys = [a for i, a in enumerate(argv) if re.match(r"^bai\w+-(den|F|T|P)$", a)]
+    todo = [(k, []) for k in keys]
+    if "--kiem" in argv:
+        todo = flagged()
+    if "--nhat-ky" in argv:
+        todo = stuck(os.path.expanduser(opt("--nhat-ky")))
+    todo = [(k, why) for k, why in todo if not worker.soat.passed(k, worker.verdicts, worker.md5)][:int(opt("--toi-da", 100000))]
+    print(len(todo), "khung cần viết lại:", " ".join(k for k, _ in todo[:12]), "…" if len(todo) > 12 else "", flush=True)
+    if not apply:
+        return
+    done = []
+    for n, (key, why) in enumerate(todo, 1):
+        try:
+            if rewrite(key, why):
+                done.append(key)
+                print(n, "viết lại", key, flush=True)
+            else:
+                print(n, "chưa viết được", key, flush=True)
+        except (RuntimeError, OSError, KeyError, ValueError) as e:
+            print(n, "lỗi", key, type(e).__name__, str(e)[:200], flush=True)
+    if done:
+        fix_ab.redraw(done, STAMP)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
