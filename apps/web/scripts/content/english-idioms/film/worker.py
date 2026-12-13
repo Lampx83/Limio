@@ -558,7 +558,8 @@ def sweep(keys):
             stem, ext = os.path.splitext(path)
             os.replace(path, f"{stem}.bo{st[k].get('seed', soat.SEED)}{ext}")
         st.pop(k); save()
-        print("sinh lại", k, "hạt giống", seed_of(k), flush=True)
+        if awaiting_review(k): print("cất clip cũ", k, "— chờ người duyệt ảnh cảnh mới quay", flush=True)
+        else: print("sinh lại", k, "hạt giống", seed_of(k), flush=True)
 
 
 def unchecked(keys):
@@ -769,7 +770,7 @@ def main():
 def arrange(pending):
     """Đưa việc của danh sách hiện tại lên đầu hàng, việc đầu tiên làm được đứng trước. Việc còn chờ của danh sách cũ xếp sau:
     nếu đứng trước, Vidgen giao chúng, thợ trả lại, việc giữ nguyên chỗ nên lần sau lại được giao đúng việc đó (05/12: 0 khung mới)."""
-    mine = [st[k]["job"] for k in pending]
+    mine = [st[k]["job"] for k in pending if st.get(k, {}).get("job")]   # clip chờ người duyệt không được xếp nên không có việc
     queued = (call("GET", "/jobs?state=queued&limit=500") or {}).get("jobs") or []
     rest = [j["id"] for j in sorted(queued, key=lambda j: j.get("rank") or 0) if j.get("kind") == KIND and j["id"] not in mine]
     if len(mine) + len(rest) > 1: call("POST", "/jobs/reorder", {"order": mine + rest})

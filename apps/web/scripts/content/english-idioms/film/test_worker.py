@@ -1,4 +1,6 @@
 """Chạy: python3 -m unittest test_worker (trong thư mục film). Không gọi Vidgen: thay mô-đun vidgen bằng bản rỗng."""
+import io
+import contextlib
 import contextlib, io, os, sys, tempfile, types, unittest, urllib.error
 
 fake = types.ModuleType("vidgen")
@@ -581,6 +583,31 @@ class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
     def test_clips_outside_the_books_are_left_alone(self):
         self.assertIn("fam-rosie_b9-c2", worker.admit(self.keys + ["fam-rosie_b9-c2"]))
         self.assertFalse(worker.awaiting_review("bai002c-c2"))
+
+    def test_a_clip_set_aside_and_waiting_for_review_does_not_crash_the_queue_order(self):
+        """13/12/2026: sweep cất clip cũ, enqueue không xếp vì cảnh chờ duyệt, arrange đọc st[k]["job"] → KeyError, dịch vụ khởi động lại."""
+        worker.st["bai999a-c1"] = {"job": "j-that"}
+        worker.arrange(["bai999a-c4", "bai999a-c1"])                 # c4 không có trong st
+        orders = [b["order"] for m, p, b in self.calls if p == "/jobs/reorder"]
+        self.assertEqual(orders, [])                                 # chỉ còn một việc: không cần sắp
+        worker.st["bai999a-c2"] = {"job": "j-hai"}
+        worker.arrange(["bai999a-c4", "bai999a-c1", "bai999a-c2"])
+        self.assertEqual([b["order"] for m, p, b in self.calls if p == "/jobs/reorder"], [["j-that", "j-hai"]])
+
+    def test_setting_aside_a_clip_that_waits_for_review_does_not_claim_to_redo_it(self):
+        """Dòng «sinh lại bai606c-c2» làm người đọc nhật ký tưởng máy đang quay cảnh chưa duyệt."""
+        out = io.StringIO()
+        old = worker.soat.stale, worker.path_of, worker.seed_of
+        worker.soat.stale, worker.path_of, worker.seed_of = (lambda *a: True), (lambda k: "x"), (lambda k: 21)
+        self.exists_real, worker.os.path.exists = worker.os.path.exists, lambda p: False
+        worker.st["bai999a-c1"] = {"file": "x"}
+        try:
+            with contextlib.redirect_stdout(out): worker.sweep(["bai999a-c1"])
+        finally:
+            worker.soat.stale, worker.path_of, worker.seed_of = old
+            worker.os.path.exists = self.exists_real
+        self.assertNotIn("sinh lại", out.getvalue())
+        self.assertIn("cất clip cũ bai999a-c1", out.getvalue())
 
 
 class CapInClipPrompt(unittest.TestCase):
