@@ -22,6 +22,17 @@ class Prompt(unittest.TestCase):
         self.assertNotIn("[", v.prompt_for("One person. [DOCTOR] sits at a desk."))
 
 
+class Positive(unittest.TestCase):
+    def test_bo_menh_de_phu_dinh_ma_giu_phan_con_lai(self):
+        scene = v.prompt_for("Two people. [MAI] hands a cup to [NAM]. The exchange is the only focus, with no other objects visible, "
+                             "clearly showing giving. No text is visible.")[len(v.STYLE):]
+        self.assertNotRegex(scene, r"(?i)\b(no|not|without|nobody|never|nothing)\b")
+        self.assertIn("The exchange is the only focus, clearly showing giving.", scene)
+
+    def test_canh_khong_co_nguoi_thi_noi_la_chi_co_do_vat(self):
+        self.assertEqual(v.prompt_for("No people. Three red apples in a row.")[len(v.STYLE):], "Only objects. Three red apples in a row.")
+
+
 class Request(unittest.TestCase):
     def test_che_do_fast_khong_duoc_gui_de_am(self):
         # Vidgen trả 400 nếu gửi negative_prompt cùng quality fast
@@ -37,6 +48,10 @@ class Verdict(unittest.TestCase):
     def test_loi_tay_chan_hay_co_chu_thi_loai(self):
         got = v.failures('{"seen":"x","faults":[{"type":"body","what":"three hands"}],"fits":true}')
         self.assertEqual(got, ["body: three hands"])
+
+    def test_mot_nguoi_bi_ve_thanh_hai_thi_loai(self):
+        got = v.failures('{"seen":"x","faults":[{"type":"twin","what":"both girls are the same person"}],"fits":true}')
+        self.assertEqual(got, ["twin: both girls are the same person"])
 
     def test_khong_ra_nghia_thi_loai(self):
         self.assertEqual(v.failures('{"faults": [], "fits": false}'), ["không ra nghĩa"])
