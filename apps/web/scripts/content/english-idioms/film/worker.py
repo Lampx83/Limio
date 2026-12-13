@@ -607,6 +607,32 @@ def verify(key):
     if verdicts[key].get("review"): note(key, problems)
 
 
+CLIP_AHEAD = int(os.environ.get("CLIP_AHEAD", "8"))                  # số clip phim sách cùng chờ trong hàng Vidgen
+BOOK_FILMS = None
+
+
+def admit(everything):
+    """Danh sách việc của vòng này. Clip phim Book 2–35 chỉ vào khi ảnh đã xong hết (thầy 09/12 và 13/12/2026: «Xong phần ảnh thì đến
+    phần phim luôn»), mỗi lúc CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc. Ảnh đã vẽ đủ DRAWS lần mà chưa đạt không giữ phim lại."""
+    global BOOK_FILMS
+    if BOOK_FILMS is None: BOOK_FILMS = {code for d in books.load().values() for code in d.get("films", {})}
+    parts = {k: k.rpartition("-") for k in everything}
+    clips = [k for k, (film, _, part) in parts.items() if film in BOOK_FILMS and part[:1] == "c"]
+    if not clips: return everything
+    rest = [k for k in everything if k not in set(clips)]
+    pictures = [k for k in rest if parts[k][0] in BOOK_FILMS]
+    done = all(st.get(k, {}).get("file") and (verdicts.get(k, {}).get("ok") or verdicts.get(k, {}).get("fails", 0) >= soat.DRAWS) for k in pictures)
+    started = [k for k in clips if k in st]
+    if not (done and pictures): return rest + started
+    room = CLIP_AHEAD - sum(1 for k in started if not st[k].get("file") and not st[k].get("err"))
+    new = []
+    for k in clips:
+        if len(new) >= room: break
+        if k not in st and not blocked(k): new.append(k)
+    chosen = set(started) | set(new)
+    return rest + [k for k in clips if k in chosen]
+
+
 HELD = None
 
 
@@ -690,7 +716,7 @@ def serve_keys(keys, shots):
     everything = keys
     while True:
         allowed = mon_duoc_lam()
-        keys = [k for k in everything if allowed is None or item_of(k) in allowed]
+        keys = [k for k in admit(everything) if allowed is None or item_of(k) in allowed]
         if not keys:                                                # giáo trình khác, hoặc chưa tích món nào: trả GPU, đợi
             rotate(False); time.sleep(60); continue
         soat.retry_errors(st, time.time())

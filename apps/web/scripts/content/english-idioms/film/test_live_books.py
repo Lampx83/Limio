@@ -43,6 +43,13 @@ class LiveBooks(unittest.TestCase):
         self.assertEqual(live_books.kind_of("dalton"), "man")
         self.assertEqual(live_books.kind_of("pepper"), "parrot")
 
+    def test_film_clips_are_listed_after_every_picture(self):
+        keys = book_keys.all_keys({2})
+        clips = [i for i, k in enumerate(keys) if k.startswith("bai") and "-c" in k]
+        pictures = [i for i, k in enumerate(keys) if k.startswith("bai") and "-c" not in k]
+        self.assertEqual(len(clips), len(pictures))
+        self.assertGreater(min(clips), max(pictures))
+
     def test_khoa_chan_dung_cu_dong_cua_moi_book(self):
         keys = book_keys.keys_of(7, {"cast": ["rosie", "pepper"], "films": {}})
         self.assertEqual(keys, ["nv_rosie_b7", "nv_pepper_b7", "fam-rosie_b7-c2", "fam-pepper_b7-c2"])

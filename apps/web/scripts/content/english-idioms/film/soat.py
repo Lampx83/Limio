@@ -31,6 +31,7 @@ MAX_SECONDS = 10                                         # vidgen-genai chỉ nh
 RETRY_AFTER, LONGEST_WAIT = 1800, 6 * 3600              # lỗi máy sinh: chờ 30 phút, vòng sau chờ lâu hơn, nhiều nhất 6 giờ
 AGAIN_AFTER = 6 * 3600                                  # hỏng hình quá số lượt: nghỉ 6 giờ rồi làm lại từ đầu
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
+HERE = os.path.dirname(os.path.abspath(__file__))
 TEXT_AT = (0.15, 0.3, 0.45, 0.6, 0.75, 0.92)            # tìm phụ đề ở các phần này của thời lượng clip, trên cả khung hình
 HANDS_AT = (0.05,) + TEXT_AT                             # đếm bàn tay từ gần đầu clip (khung đầu thường đúng, tay mọc thêm khi cử động)
 REAL_AT = (0.25, 0.55, 0.85)                             # soát phi thực tế ở ba lúc; cần hai lúc cùng báo mới tính (một lần nhìn nhầm thì bỏ qua)
@@ -320,13 +321,20 @@ def clip_faults(path):
     return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip)) if check(path, d)]
 
 
-def listen(key):
+def listen_cmd(key, path, here, home):
+    """Lệnh docker nghe lại clip `path`: mã lấy ở `here` (code/film của Book 1 hay code-b/film), clip ở đúng thư mục đã quay ra nó."""
+    root = os.path.join(home, "idiom-film")
+    out = os.path.relpath(os.path.dirname(os.path.dirname(path)), root)          # <out>/clips/<mã>.mp4
+    code = os.path.relpath(here, root)
+    return ["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "HF_HUB_OFFLINE=1",
+            "-e", f"FILM_OUT=/film/{out}",
+            "-v", f"{root}:/film", "-v", f"{home}/idiom-templates:/templates", "-v", f"{home}/vidgen-render/voiceclone/hf:/hf:ro",
+            "--entrypoint", "python3", "vidgen-lesson:2", f"/film/{code}/loi.py", "--check", key]
+
+
+def listen(key, path):
     """Whisper chạy trong ảnh vidgen-lesson:2 (loi.py --check)."""
-    home = os.path.expanduser("~")
-    run = subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "HF_HUB_OFFLINE=1",
-                          "-v", f"{home}/idiom-film:/film", "-v", f"{home}/idiom-templates:/templates", "-v", f"{home}/vidgen-render/voiceclone/hf:/hf:ro",
-                          "--entrypoint", "python3", "vidgen-lesson:2", "/film/code/film/loi.py", "--check", key],
-                         capture_output=True, text=True, timeout=1800)
+    run = subprocess.run(listen_cmd(key, path, HERE, os.path.expanduser("~")), capture_output=True, text=True, timeout=1800)
     heard = parse((run.stdout.strip().splitlines() or [""])[-1])
     if run.returncode or "ok" not in heard: raise RuntimeError("nghe lại lỗi: " + run.stderr.strip()[-200:])
     return heard
@@ -361,6 +369,6 @@ def inspect(key, path):
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
         if DANGER not in problems and has_child(key) and look(_jpeg(path), ASK_FIRE).get("fire") is True: problems.append(DANGER)
         return problems
-    heard = listen(key)
+    heard = listen(key, path)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
     return problems + clip_faults(path)
