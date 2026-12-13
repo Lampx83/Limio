@@ -124,6 +124,9 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Cổng deploy
+        run: bash scripts/test-deploy-gate.sh
+
   docker-build:
     name: Verify Docker image builds
     runs-on: ubuntu-latest
