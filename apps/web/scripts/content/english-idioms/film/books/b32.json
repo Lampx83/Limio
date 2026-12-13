@@ -355,7 +355,7 @@
       "penny_b32"
      ],
      "ref": null,
-     "img": "at the county fair, the reporter woman in a red trench coat and tan boots points to a box of old photos while the sturdy boy in a pink striped shirt and charcoal shorts looks curious.; exactly two people",
+     "img": "on a grassy field beside plain striped tents and balloons, the reporter woman in a red trench coat and tan boots points to a box of old photos while the sturdy boy in a pink striped shirt and charcoal shorts looks curious.; exactly two people",
      "before": "the reporter woman in a red trench coat and tan boots picks up a crumpled photo and shows it to the sturdy boy in a pink striped shirt and charcoal shorts.",
      "voice": "a rapid eager American woman reporter",
      "en": "Old stories help us write new ones.",
@@ -364,7 +364,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: the sturdy boy in a pink striped shirt and charcoal shorts holds up a pile of colorful leaves while the reporter woman in a red trench coat and tan boots nods approvingly.; exactly two people",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the sturdy boy in a pink striped shirt and charcoal shorts holds up a pile of colorful leaves while the reporter woman in a red trench coat and tan boots nods approvingly.; exactly two people",
      "before": "the sturdy boy in a pink striped shirt and charcoal shorts gathers the leaves from the ground.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "These leaves are grist for the mill.",
@@ -640,7 +640,7 @@
       "biscuit_b32"
      ],
      "ref": null,
-     "img": "at the county fair, the reporter woman in a red trench coat and tan boots holds a soft foam feather up to the scruffy dog wearing an orange bandana while the scruffy dog wearing an orange bandana wears a pillow over its head.; exactly one person and one dog",
+     "img": "on a grassy field beside plain striped tents and balloons, the reporter woman in a red trench coat and tan boots holds a soft foam feather up to the scruffy dog wearing an orange bandana while the scruffy dog wearing an orange bandana wears a pillow over its head.; exactly one person and one dog",
      "before": "the scruffy dog wearing an orange bandana barks happily and the reporter woman in a red trench coat and tan boots smiles, then the reporter woman in a red trench coat and tan boots gently pokes the scruffy dog wearing an orange bandana with the foam feather.",
      "voice": "a rapid eager American woman reporter",
      "en": "That comment would cut to the quick.",
@@ -2345,7 +2345,7 @@
       "pepper_b32"
      ],
      "ref": null,
-     "img": "at the county fair, the reporter woman in a red trench coat and tan boots sits on a bench while the parrot wearing a charcoal harness with coral stitching bounces a soft rubber ball on the ground next to her.; exactly two people and one parrot",
+     "img": "on a grassy field beside plain striped tents and balloons, the reporter woman in a red trench coat and tan boots sits on a bench while the parrot wearing a charcoal harness with coral stitching bounces a soft rubber ball on the ground next to her.; exactly two people and one parrot",
      "before": "the reporter woman in a red trench coat and tan boots watches the ball bounce with a tired smile as the parrot wearing a charcoal harness with coral stitching hops after it.",
      "voice": "a rapid eager American woman reporter",
      "en": "I am a bit out of sorts.",
