@@ -105,7 +105,7 @@ class DollCount(unittest.TestCase):
         return books.head(dict(heads=[[2, 0]], shots=[dict(who=["claire_b2", "ben_b2"], ref=None, img=img)]), 0)
 
     def test_a_doll_may_be_counted_as_one_more_person(self):
-        for img in ("they hold a tiny newborn doll", "a stern-faced mannequin stands by", "a giant statue of the girl"):
+        for img in ("they hold a tiny newborn doll", "a stern-faced mannequin stands by", "a giant statue of the girl", "he brushes a garden gnome", "a scarecrow waves"):
             self.assertEqual(self.head(img)[0], (2, 3), img)
 
     def test_like_a_statue_is_not_a_doll(self):

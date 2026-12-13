@@ -144,6 +144,18 @@ class Hazard(unittest.TestCase):
         self.assertIn("do NOT reuse it", seen[0])
 
 
+    def test_an_edited_frame_is_rewritten_knowing_what_the_source_picture_shows(self):
+        # bai619c-T: ảnh mẫu có con gấu sáng to mà đề không nhắc, máy vẽ thay con gấu bằng một cậu bé thứ hai
+        seen = []
+        data = film()
+        data["shots"][1]["img"] = f"at the park, {TAGS['A']} shows {TAGS['B']} a giant glowing bear on the water; exactly two people"
+        ask = lambda p, c: (seen.append(p), (None, ["x"]))[1]
+        doi_canh.rewrite_shot(data, 2, OUTFITS, ["người: thấy 3, kịch bản 2"], ask=ask)
+        self.assertIn("giant glowing bear", seen[0])
+        doi_canh.rewrite_shot(data, 0, OUTFITS, ["x"], ask=ask)
+        self.assertNotIn("giant glowing bear", seen[1])
+
+
 class Cap(unittest.TestCase):
     def fail(self, state, seeds, key="bai609a-den"):
         soat.record(state, seeds, key, "m", ["người: thấy 4, kịch bản 2"], set())

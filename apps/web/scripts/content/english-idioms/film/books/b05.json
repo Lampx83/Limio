@@ -404,11 +404,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer watches as The scruffy mongrel with a royal blue bandana neatly folds a towel while The upright woman with silver hair in a mustard yellow blazer smiles and nods approvingly.; exactly one person and one dog",
-     "before": "The scruffy mongrel with a royal blue bandana shakes out a wrinkled towel and begins folding it with care.",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer watches The scruffy mongrel with a royal blue bandana hold a folded towel; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana holds the towel still.",
      "voice": "a calm authoritative older American woman",
      "en": "That is how you get your act together.",
-     "after": "The scruffy mongrel with a royal blue bandana places the folded towel on the shelf and wags its tail."
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles and nods."
     },
     {
      "who": [
@@ -441,6 +441,25 @@
      2,
      2
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer watches as The scruffy mongrel with a royal blue bandana neatly folds a towel while The upright woman with silver hair in a mustard yellow blazer smiles and nods approvingly.; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana shakes out a wrinkled towel and begins folding it with care.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That is how you get your act together.",
+     "after": "The scruffy mongrel with a royal blue bandana places the folded towel on the shelf and wags its tail."
+    }
    ]
   },
   "bai622a": {
