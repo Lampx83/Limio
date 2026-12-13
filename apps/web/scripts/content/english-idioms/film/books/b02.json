@@ -284,7 +284,7 @@
       "ben_b2"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the broad man with ginger hair in a lavender checkered shirt stands behind a counter pointing at sweet pastries in a glass case while the short sturdy boy in a yellow hooded track jacket looks on with wide eyes.; exactly three people",
+     "img": "in a small warm bakery, the broad man with ginger hair in a lavender checkered shirt stands behind a counter pointing at sweet pastries in a glass case while the short sturdy boy in a yellow hooded track jacket looks on with wide eyes, and the tall lanky man in an olive green linen suit stands close by and smiles; exactly three people",
      "before": "the short sturdy boy in a yellow hooded track jacket points to a donut while the broad man with ginger hair in a lavender checkered shirt shakes head gently.",
      "voice": "a hearty good-natured American man around forty",
      "en": "Let us do some window shopping for donuts.",
@@ -617,7 +617,7 @@
       "june_b2"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the small round grandmother in a sky blue denim overall dress holds a large yellow banana while the short sturdy boy in a yellow hooded track jacket pretends to peel it with soft hands and makes a surprised face.; exactly three people",
+     "img": "at the outdoor fruit market, the small round grandmother in a sky blue denim overall dress holds a large yellow banana while the short sturdy boy in a yellow hooded track jacket pretends to peel it with soft hands and makes a surprised face, and the little curly girl in a royal blue corduroy pinafore stands close by and smiles; exactly three people",
      "before": "the small round grandmother in a sky blue denim overall dress hands the banana to the short sturdy boy in a yellow hooded track jacket and watches closely.",
      "voice": "a soft cheerful elderly American woman",
      "en": "I am pulling your leg.",
@@ -692,7 +692,7 @@
       "biscuit_b2"
      ],
      "ref": null,
-     "img": "in the school gym, the tall lanky man in an olive green linen suit tosses a soft foam ball and it rolls quickly to five different toys on the floor.; exactly one person and one dog",
+     "img": "in the school gym, the tall lanky man in an olive green linen suit tosses a soft foam ball and it rolls quickly to five different toys on the floor, and the scruffy mongrel with a green bandana sits close by; exactly one person and one dog",
      "before": "the tall lanky man in an olive green linen suit stands holding a soft foam ball while the scruffy mongrel with a green bandana sleeps on a bench.",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "The fun fact spread like wildfire.",
@@ -1842,7 +1842,7 @@
       "pepper_b2"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, A gust of wind blows a paper bag toward a street, and the African gray parrot with a navy blue bandana swoops down to block the path so the bag lands safely on the curb.; exactly one person and one parrot",
+     "img": "on a quiet city sidewalk, A gust of wind blows a paper bag toward a street, and the African gray parrot with a navy blue bandana swoops down to block the path so the bag lands safely on the curb, and the woman with a chestnut ponytail in a mustard velvet blazer stands close by and smiles; exactly one person and one parrot",
      "before": "The bag flutters wildly toward the street. the African gray parrot with a navy blue bandana spreads its wings wide.",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "You saved the day again!",
@@ -2823,11 +2823,11 @@
       "pepper_b2"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the tall bearded grandfather in an orange tweed cap waves at a passing bus that stops immediately for them, while the African gray parrot with a navy blue bandana hops on the bus without waiting in line.; exactly one person and one parrot",
-     "before": "the tall bearded grandfather in an orange tweed cap waves at a bus approaching the stop while the African gray parrot with a navy blue bandana runs ahead to the open door.",
+     "img": "on a grassy country lane, the tall bearded grandfather in an orange tweed cap waves to a small plain yellow bus with smooth empty sides while the African gray parrot with a navy blue bandana perches on its open door.; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in an orange tweed cap waves at the little yellow bus as it rolls up the lane.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "We win that ride hands down.",
-     "after": "the tall bearded grandfather in an orange tweed cap and the African gray parrot with a navy blue bandana wave goodbye to the empty street as the bus drives away."
+     "after": "the tall bearded grandfather in an orange tweed cap and the African gray parrot with a navy blue bandana wave goodbye as the bus drives away."
     }
    ],
    "heads": [
@@ -2888,6 +2888,26 @@
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "I win hands down.",
      "after": "the tall bearded grandfather in an orange tweed cap smiles and the African gray parrot with a navy blue bandana tilts its head."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "xe buýt có số và bảng chữ méo nhiều lượt"
+     ],
+     "who": [
+      "arthur_b2",
+      "pepper_b2"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall bearded grandfather in an orange tweed cap waves at a passing bus that stops immediately for them, while the African gray parrot with a navy blue bandana hops on the bus without waiting in line.; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in an orange tweed cap waves at a bus approaching the stop while the African gray parrot with a navy blue bandana runs ahead to the open door.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We win that ride hands down.",
+     "after": "the tall bearded grandfather in an orange tweed cap and the African gray parrot with a navy blue bandana wave goodbye to the empty street as the bus drives away."
     }
    ]
   }

@@ -120,6 +120,37 @@ class PetPossessive(unittest.TestCase):
         self.assertEqual(fix_ab.fix_img(img, {"A": "the girl in red", "B": tag}, ["claire_b2"] + members), img)
 
 
+class NameEveryone(unittest.TestCase):
+    """13/12/2026: 184 cảnh P đòi «exactly three people» mà chỉ tả hai người: máy vẽ chép thêm một người, máy soát đếm đủ 3 nên cho qua."""
+
+    OUTFITS = {"oscar": {"tag": "the sturdy boy in a yellow jacket"}, "leo": {"tag": "the lanky man in an olive suit"},
+               "ben": {"tag": "the broad man in a lavender shirt"}, "arthur": {"tag": "the bearded grandfather in an orange cap"},
+               "pepper": {"tag": "the African gray parrot with a blue bandana"}, "marmalade": {"tag": "the fluffy cat with a brown collar"}}
+
+    def name(self, img, who):
+        return books.name_missing(img, who, self.OUTFITS)
+
+    def test_a_person_left_out_is_placed_in_the_picture(self):
+        img = "in a bakery, the broad man in a lavender shirt points at pastries while the sturdy boy in a yellow jacket looks on.; exactly three people"
+        self.assertEqual(self.name(img, ["oscar_b2", "leo_b2", "ben_b2"]),
+                         "in a bakery, the broad man in a lavender shirt points at pastries while the sturdy boy in a yellow jacket looks on, "
+                         "and the lanky man in an olive suit stands close by and smiles; exactly three people")
+
+    def test_a_pet_left_out_sits_or_perches_close_by(self):
+        img = "in a room, the broad man in a lavender shirt waves; exactly one person and one parrot"
+        self.assertIn(", and the African gray parrot with a blue bandana perches close by; exactly", self.name(img, ["ben", "pepper"]))
+
+    def test_a_short_name_is_replaced_instead_of_adding_a_second_one(self):
+        img = "at the stop, The grandfather and the cat share a red umbrella under the cat's hat.; exactly one person and one cat"
+        out = self.name(img, ["arthur", "marmalade"])
+        self.assertTrue(out.startswith("at the stop, the bearded grandfather in an orange cap and the fluffy cat with a brown collar share"), out)
+        self.assertNotIn("close by", out)
+
+    def test_a_complete_picture_is_left_alone(self):
+        img = "in a bakery, the sturdy boy in a yellow jacket waves; exactly one person"
+        self.assertEqual(self.name(img, ["oscar"]), img)
+
+
 class StoredScripts(unittest.TestCase):
     """Kịch bản lưu trong books/ không còn chỗ nào fix_ab phải sửa."""
 
