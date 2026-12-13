@@ -1333,11 +1333,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer push a stuck wagon while the farmer in a coral flannel shirt points at the wheels.; exactly two people",
-     "before": "the farmer in a coral flannel shirt tries to push alone but fails, then the tall woman in a burgundy blazer joins the effort.",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer lift a hay bale together on a grassy field; exactly two people",
+     "before": "the farmer in a coral flannel shirt and the tall woman in a burgundy blazer strain to lift the bale",
      "voice": "a slow rumbling rural American man",
      "en": "Let us pitch in to get it moving.",
-     "after": "the farmer in a coral flannel shirt smiles as the wagon rolls forward easily."
+     "after": "the bale moves and they smile"
     },
     {
      "who": [
@@ -1373,6 +1373,25 @@
    ],
    "review": [
     "line 3: 'Let us pitch in to get it moving' is unnatural for a 6-year-old; children typically use 'Let's' instead of the formal 'Let us'. Better: 'Let's pitch in to get it moving.'"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer push a stuck wagon while the farmer in a coral flannel shirt points at the wheels.; exactly two people",
+     "before": "the farmer in a coral flannel shirt tries to push alone but fails, then the tall woman in a burgundy blazer joins the effort.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Let us pitch in to get it moving.",
+     "after": "the farmer in a coral flannel shirt smiles as the wagon rolls forward easily."
+    }
    ]
   },
   "bai614d": {

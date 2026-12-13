@@ -1617,11 +1617,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer playfully pokes The young woman with braids in an olive green jumpsuit with a soft foam carrot while The young woman with braids in an olive green jumpsuit laughs.; exactly two people",
-     "before": "The tall woman with purple hair in a turquoise tweed blazer leans forward and The young woman with braids in an olive green jumpsuit covers her eyes.",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer playfully pokes The young woman with braids in an olive green jumpsuit with a soft foam carrot on the sandy beach; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer stands with arms crossed and a grumpy pouting face while The young woman with braids in an olive green jumpsuit points at her",
      "voice": "a shrill gossipy older American woman",
      "en": "I won't give you a hard time now.",
-     "after": "The young woman with braids in an olive green jumpsuit peeks through fingers and smiles."
+     "after": "The young woman with braids in an olive green jumpsuit laughs as The tall woman with purple hair in a turquoise tweed blazer lowers her arms"
     },
     {
      "who": [
@@ -1656,6 +1656,25 @@
    ],
    "review": [
     "line 2: The explanation 'making it tough' is vague and does not clearly convey the specific meaning of treating someone unkindly or criticizing them severely; a better sentence is: 'Stop being mean an"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer playfully pokes The young woman with braids in an olive green jumpsuit with a soft foam carrot while The young woman with braids in an olive green jumpsuit laughs.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer leans forward and The young woman with braids in an olive green jumpsuit covers her eyes.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I won't give you a hard time now.",
+     "after": "The young woman with braids in an olive green jumpsuit peeks through fingers and smiles."
+    }
    ]
   },
   "bai624e": {

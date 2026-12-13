@@ -165,11 +165,11 @@
       "oscar_b9"
      ],
      "ref": null,
-     "img": "in the sunny backyard, The relaxed man in a turquoise polo shirt hands The sturdy boy in a navy corduroy jumpsuit a freshly baked cookie while The sturdy boy in a navy corduroy jumpsuit looks tired and sad.; exactly two people",
-     "before": "The sturdy boy in a navy corduroy jumpsuit sighs and sits on a bench; The relaxed man in a turquoise polo shirt walks over holding a warm treat.",
+     "img": "in the sunny backyard, The relaxed man in a turquoise polo shirt hands a cookie to The sturdy boy in a navy corduroy jumpsuit; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit looks tired and sad",
      "voice": "a laid-back low-voiced American man",
      "en": "This cookie will bring you pure joy.",
-     "after": "The sturdy boy in a navy corduroy jumpsuit takes a bite, eyes light up, and smiles broadly."
+     "after": "The sturdy boy in a navy corduroy jumpsuit smiles happily"
     },
     {
      "who": [],
@@ -214,6 +214,28 @@
    ],
    "review": [
     "line 4: The idiom 'make one's day' means to make someone else's day happy, but Oscar says 'Watching the pony makes my day,' which means the pony makes *Oscar's* day happy. This reverses the intended m"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "marcus_b9",
+      "oscar_b9"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The relaxed man in a turquoise polo shirt hands The sturdy boy in a navy corduroy jumpsuit a freshly baked cookie while The sturdy boy in a navy corduroy jumpsuit looks tired and sad.; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit sighs and sits on a bench; The relaxed man in a turquoise polo shirt walks over holding a warm treat.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "This cookie will bring you pure joy.",
+     "after": "The sturdy boy in a navy corduroy jumpsuit takes a bite, eyes light up, and smiles broadly."
+    }
    ]
   },
   "bai641d": {
@@ -603,11 +625,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: The relaxed man in a turquoise polo shirt and The elegant woman in a red silk wrap dress look at a stack of three wobbly cardboard boxes while The elegant woman in a red silk wrap dress hands The relaxed man in a turquoise polo shirt a sturdy wooden crate.; exactly two people",
-     "before": "The relaxed man in a turquoise polo shirt tries to stack the cardboard boxes and they tumble down.",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: The relaxed man in a turquoise polo shirt and The elegant woman in a red silk wrap dress inspect the wooden crate on the sidewalk; exactly two people",
+     "before": "they look at the crate",
      "voice": "a calm kind American woman doctor",
      "en": "The wooden crate is up to scratch.",
-     "after": "The relaxed man in a turquoise polo shirt places the wooden crate down securely."
+     "after": "they nod in approval"
     },
     {
      "who": [
@@ -640,6 +662,26 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: The relaxed man in a turquoise polo shirt and The elegant woman in a red silk wrap dress look at a stack of three wobbly cardboard boxes while The elegant woman in a red silk wrap dress hands The relaxed man in a turquoise polo shirt a sturdy wooden crate.; exactly two people",
+     "before": "The relaxed man in a turquoise polo shirt tries to stack the cardboard boxes and they tumble down.",
+     "voice": "a calm kind American woman doctor",
+     "en": "The wooden crate is up to scratch.",
+     "after": "The relaxed man in a turquoise polo shirt places the wooden crate down securely."
+    }
    ]
   },
   "bai642c": {
@@ -689,11 +731,11 @@
       "nina_b9"
      ],
      "ref": null,
-     "img": "in the school gym, The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit watch The petite woman in a mustard knit sweater vest make a perfect basketball shot and bounce for joy while The petite woman in a mustard knit sweater vest smiles and wags a finger.; exactly three people",
-     "before": "The petite woman in a mustard knit sweater vest throws the ball toward the hoop while The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit watch.",
+     "img": "in the school gym, The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit watch The petite woman in a mustard knit sweater vest bounce a basketball with joy; exactly three people",
+     "before": "The petite woman in a mustard knit sweater vest aims and shoots the ball toward the hoop",
      "voice": "a careful slightly anxious American woman",
      "en": "Your warm up helps you reap the benefits.",
-     "after": "The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit high-five The petite woman in a mustard knit sweater vest as the ball drops in."
+     "after": "The petite woman in a mustard knit sweater vest smiles and wags a finger while The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit clap"
     }
    ],
    "heads": [
@@ -716,6 +758,29 @@
    ],
    "review": [
     "line 4: The speaker is Nina ({C}), but she says 'Your warm up', addressing someone else. In the scene, she is the one making the shot and celebrating, so she should be talking about her own effort or "
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "dani_b9",
+      "oscar_b9",
+      "nina_b9"
+     ],
+     "ref": null,
+     "img": "in the school gym, The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit watch The petite woman in a mustard knit sweater vest make a perfect basketball shot and bounce for joy while The petite woman in a mustard knit sweater vest smiles and wags a finger.; exactly three people",
+     "before": "The petite woman in a mustard knit sweater vest throws the ball toward the hoop while The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit watch.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Your warm up helps you reap the benefits.",
+     "after": "The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit high-five The petite woman in a mustard knit sweater vest as the ball drops in."
+    }
    ]
   },
   "bai642d": {
@@ -973,11 +1038,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: The policewoman in an orange high-visibility jacket hands The chestnut pony in a sky blue wool saddle blanket a shiny silver bell while The chestnut pony in a sky blue wool saddle blanket stands near a workbench.; exactly one person and one pony",
-     "before": "The chestnut pony in a sky blue wool saddle blanket looks nervous holding the bell tightly in its mouth.",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: The policewoman in an orange high-visibility jacket hands The chestnut pony in a sky blue wool saddle blanket a shiny silver bell near a workbench; exactly one person and one pony",
+     "before": "The policewoman gestures toward a distant stage tent",
      "voice": "a firm friendly American policewoman",
      "en": "Break a leg before you ring the bell.",
-     "after": "The chestnut pony in a sky blue wool saddle blanket drops the bell, rings it happily, and smiles."
+     "after": "The pony looks at the bell"
     },
     {
      "who": [
@@ -1012,6 +1077,25 @@
    ],
    "review": [
     "line 3: The situation (ringing a bell at a workbench) does not match the idiom's meaning of wishing someone well for a performance or event. The idiom is used before a show, not a random task. Better "
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: The policewoman in an orange high-visibility jacket hands The chestnut pony in a sky blue wool saddle blanket a shiny silver bell while The chestnut pony in a sky blue wool saddle blanket stands near a workbench.; exactly one person and one pony",
+     "before": "The chestnut pony in a sky blue wool saddle blanket looks nervous holding the bell tightly in its mouth.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Break a leg before you ring the bell.",
+     "after": "The chestnut pony in a sky blue wool saddle blanket drops the bell, rings it happily, and smiles."
+    }
    ]
   },
   "bai641b": {
@@ -1048,11 +1132,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: The petite woman in a mustard knit sweater vest offers The farmer in a yellow flannel button-down shirt a plain gray cookie while The farmer in a yellow flannel button-down shirt shakes head and offers a plate with many different colorful shapes instead.; exactly two people",
-     "before": "The petite woman in a mustard knit sweater vest reaches for the plain cookie but The farmer in a yellow flannel button-down shirt gently pushes it away.",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: in the farmhouse kitchen The petite woman in a mustard knit sweater vest and The farmer in a yellow flannel button-down shirt stir colorful fruit and sprinkles into the pot of gray oatmeal; exactly two people",
+     "before": "The petite woman in a mustard knit sweater vest holds a spoon over the pot",
      "voice": "a careful slightly anxious American woman",
      "en": "yes, this variety is the spice of life",
-     "after": "The petite woman in a mustard knit sweater vest happily picks up a star-shaped colorful cookie."
+     "after": "The farmer in a yellow flannel button-down shirt smiles at the colorful mixture"
     },
     {
      "who": [
@@ -1084,6 +1168,25 @@
      2,
      3
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: The petite woman in a mustard knit sweater vest offers The farmer in a yellow flannel button-down shirt a plain gray cookie while The farmer in a yellow flannel button-down shirt shakes head and offers a plate with many different colorful shapes instead.; exactly two people",
+     "before": "The petite woman in a mustard knit sweater vest reaches for the plain cookie but The farmer in a yellow flannel button-down shirt gently pushes it away.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "yes, this variety is the spice of life",
+     "after": "The petite woman in a mustard knit sweater vest happily picks up a star-shaped colorful cookie."
+    }
    ]
   },
   "bai643d": {
@@ -1209,11 +1312,11 @@
       "pennington_b9"
      ],
      "ref": null,
-     "img": "in a flower garden, The tall woman in a white tweed blazer points to a small pink flower while The relaxed man in a turquoise polo shirt points to a large blue flower, then both reach out to hold a medium purple flower between them.; exactly two people",
-     "before": "The relaxed man in a turquoise polo shirt and The tall woman in a white tweed blazer argue over which flower is best.",
+     "img": "in a flower garden, The relaxed man in a turquoise polo shirt and The tall woman in a white tweed blazer hold one medium purple flower between them in the garden; exactly two people",
+     "before": "The relaxed man in a turquoise polo shirt and The tall woman in a white tweed blazer stand apart facing each other",
      "voice": "a shrill gossipy older American woman",
      "en": "We can meet in the middle.",
-     "after": "They nod and gently pick the purple flower together."
+     "after": "They smile while holding the shared flower"
     },
     {
      "who": [],
@@ -1231,11 +1334,11 @@
       "jasper_b9"
      ],
      "ref": null,
-     "img": "in the sunny backyard, The relaxed man in a turquoise polo shirt, The tall woman in a white tweed blazer, and The lanky boy in a lavender oversized denim jacket stand around a soccer ball, The relaxed man in a turquoise polo shirt pulls left, The tall woman in a white tweed blazer pulls right, and The lanky boy in a lavender oversized denim jacket joins in the middle to balance the ball.; exactly three people",
-     "before": "The relaxed man in a turquoise polo shirt and The tall woman in a white tweed blazer pull the ball away from The lanky boy in a lavender oversized denim jacket who wants to play.",
+     "img": "in the sunny backyard, The relaxed man in a turquoise polo shirt, The tall woman in a white tweed blazer, and The lanky boy in a lavender oversized denim jacket pull a soft rope together to meet the ball in the middle; exactly three people",
+     "before": "The relaxed man in a turquoise polo shirt, The tall woman in a white tweed blazer, and The lanky boy in a lavender oversized denim jacket hold the rope ends with tension",
      "voice": "a dry bored American teenage boy",
      "en": "We should split the difference here.",
-     "after": "They all laugh and start playing soccer together."
+     "after": "the group smiles as the ball settles at the center"
     }
    ],
    "heads": [
@@ -1255,6 +1358,51 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "marcus_b9",
+      "pennington_b9"
+     ],
+     "ref": null,
+     "img": "in a flower garden, The tall woman in a white tweed blazer points to a small pink flower while The relaxed man in a turquoise polo shirt points to a large blue flower, then both reach out to hold a medium purple flower between them.; exactly two people",
+     "before": "The relaxed man in a turquoise polo shirt and The tall woman in a white tweed blazer argue over which flower is best.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We can meet in the middle.",
+     "after": "They nod and gently pick the purple flower together."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "marcus_b9",
+      "pennington_b9",
+      "jasper_b9"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The relaxed man in a turquoise polo shirt, The tall woman in a white tweed blazer, and The lanky boy in a lavender oversized denim jacket stand around a soccer ball, The relaxed man in a turquoise polo shirt pulls left, The tall woman in a white tweed blazer pulls right, and The lanky boy in a lavender oversized denim jacket joins in the middle to balance the ball.; exactly three people",
+     "before": "The relaxed man in a turquoise polo shirt and The tall woman in a white tweed blazer pull the ball away from The lanky boy in a lavender oversized denim jacket who wants to play.",
+     "voice": "a dry bored American teenage boy",
+     "en": "We should split the difference here.",
+     "after": "They all laugh and start playing soccer together."
+    }
    ]
   },
   "bai644b": {
@@ -1282,11 +1430,11 @@
       "marmalade_b9"
      ],
      "ref": null,
-     "img": "in an office with big windows, The petite woman in a mustard knit sweater vest sighs while looking at The ginger cat in a royal blue bandana playing with a toy, then smiles while The petite woman in a mustard knit sweater vest looks at a messy desk.; exactly one person and one cat",
-     "before": "The petite woman in a mustard knit sweater vest watches The ginger cat in a royal blue bandana relax with a toy and wishes for that life.",
+     "img": "in an office with big windows, The petite woman in a mustard knit sweater vest sits at a messy desk looking at The ginger cat in a royal blue bandana playing with a toy; exactly one person and one cat",
+     "before": "The petite woman in a mustard knit sweater vest sighs",
      "voice": "a careful slightly anxious American woman",
      "en": "I think your fun time looks more fun than my work.",
-     "after": "The ginger cat in a royal blue bandana meows happily and curls up on the desk."
+     "after": "The petite woman in a mustard knit sweater vest smiles"
     },
     {
      "who": [],
@@ -1327,6 +1475,29 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "nina_b9",
+      "marmalade_b9"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, The petite woman in a mustard knit sweater vest sighs while looking at The ginger cat in a royal blue bandana playing with a toy, then smiles while The petite woman in a mustard knit sweater vest looks at a messy desk.; exactly one person and one cat",
+     "before": "The petite woman in a mustard knit sweater vest watches The ginger cat in a royal blue bandana relax with a toy and wishes for that life.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "I think your fun time looks more fun than my work.",
+     "after": "The ginger cat in a royal blue bandana meows happily and curls up on the desk."
+    }
    ]
   },
   "bai644c": {
@@ -1508,11 +1679,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy corduroy jumpsuit hands The policewoman in an orange high-visibility jacket a screwdriver with a big smile while The policewoman in an orange high-visibility jacket looks at the wobbly wheel.; exactly two people",
-     "before": "The policewoman in an orange high-visibility jacket inspects the wheel and shrugs at The sturdy boy in a navy corduroy jumpsuit.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy corduroy jumpsuit holds a wrench near The policewoman in an orange high-visibility jacket who points at a loose chain; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit looks confused with wrench in hand",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "The ball is in your court now.",
-     "after": "The policewoman in an orange high-visibility jacket takes the tool and begins working."
+     "after": "The policewoman in an orange high-visibility jacket smiles confidently at the chain"
     },
     {
      "who": [
@@ -1545,6 +1716,25 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy corduroy jumpsuit hands The policewoman in an orange high-visibility jacket a screwdriver with a big smile while The policewoman in an orange high-visibility jacket looks at the wobbly wheel.; exactly two people",
+     "before": "The policewoman in an orange high-visibility jacket inspects the wheel and shrugs at The sturdy boy in a navy corduroy jumpsuit.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "The ball is in your court now.",
+     "after": "The policewoman in an orange high-visibility jacket takes the tool and begins working."
+    }
    ]
   },
   "bai645a": {
@@ -1717,11 +1907,11 @@
       "dani_b9"
      ],
      "ref": null,
-     "img": "in the sunny backyard, The policewoman in an orange high-visibility jacket sits on a bench with a stiff back, then slowly stands up and walks in a small circle to feel better, while The athletic woman in an olive athletic windbreaker stands nearby; exactly two people",
-     "before": "The policewoman in an orange high-visibility jacket rubs a stiff knee while sitting; The athletic woman in an olive athletic windbreaker points to the open grass path.",
+     "img": "in the sunny backyard, The policewoman in an orange high-visibility jacket and The athletic woman in an olive athletic windbreaker stand in the sunny backyard with hands on hips; exactly two people",
+     "before": "The policewoman in an orange high-visibility jacket sits on the bench",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "walk around to feel your body again",
-     "after": "The policewoman in an orange high-visibility jacket smiles and takes a big step forward."
+     "after": "The policewoman in an orange high-visibility jacket smiles and stretches arms upward"
     },
     {
      "who": [],
@@ -1738,11 +1928,11 @@
       "dani_b9"
      ],
      "ref": null,
-     "img": "in a small warm bakery, The policewoman in an orange high-visibility jacket and The athletic woman in an olive athletic windbreaker stand near a display, then both take slow steps to the counter to rest their tired feet.; exactly two people",
-     "before": "Characters sit on stools waiting; the smell of bread fills the air.",
+     "img": "in a small warm bakery, The policewoman in an orange high-visibility jacket and The athletic woman in an olive athletic windbreaker stand near the warm bakery counter with hands resting on their hips; exactly two people",
+     "before": "both stand still near the display case",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "let's stretch our legs before ordering",
-     "after": "The policewoman in an orange high-visibility jacket nods and takes a deep, relaxed breath."
+     "after": "both smile and shift their weight"
     }
    ],
    "heads": [
@@ -1765,6 +1955,48 @@
    ],
    "review": [
     "line 3: The idiom 'stretch one's legs' implies walking to relieve stiffness after sitting, but the scene describes standing after a chat and doing a 'quick side-to-side walk,' which is not the correct"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "grace_b9",
+      "dani_b9"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The policewoman in an orange high-visibility jacket sits on a bench with a stiff back, then slowly stands up and walks in a small circle to feel better, while The athletic woman in an olive athletic windbreaker stands nearby; exactly two people",
+     "before": "The policewoman in an orange high-visibility jacket rubs a stiff knee while sitting; The athletic woman in an olive athletic windbreaker points to the open grass path.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "walk around to feel your body again",
+     "after": "The policewoman in an orange high-visibility jacket smiles and takes a big step forward."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "grace_b9",
+      "dani_b9"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, The policewoman in an orange high-visibility jacket and The athletic woman in an olive athletic windbreaker stand near a display, then both take slow steps to the counter to rest their tired feet.; exactly two people",
+     "before": "Characters sit on stools waiting; the smell of bread fills the air.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "let's stretch our legs before ordering",
+     "after": "The policewoman in an orange high-visibility jacket nods and takes a deep, relaxed breath."
+    }
    ]
   },
   "bai645d": {
@@ -1946,11 +2178,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The athletic woman in an olive athletic windbreaker points to a pile of soft foam blocks that The relaxed man in a turquoise polo shirt pushed over, blocking the return path, while The relaxed man in a turquoise polo shirt shakes their head sadly.; exactly two people",
-     "before": "The athletic woman in an olive athletic windbreaker looks at The relaxed man in a turquoise polo shirt and points at the blocked path.",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The athletic woman in an olive athletic windbreaker points to a broken wooden ramp that The relaxed man in a turquoise polo shirt knocked over blocking the path; exactly two people",
+     "before": "A broken wooden ramp blocks the bus stop path",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "You have to burn your bridges now.",
-     "after": "The relaxed man in a turquoise polo shirt sighs and looks at the blocked path with regret."
+     "after": "The relaxed man in a turquoise polo shirt looks sad and shakes head"
     },
     {
      "who": [
@@ -1959,11 +2191,11 @@
       "clover_b9"
      ],
      "ref": null,
-     "img": "at the playground, The athletic woman in an olive athletic windbreaker and The relaxed man in a turquoise polo shirt watch as The chestnut pony in a sky blue wool saddle blanket accidentally knocks over a stack of soft blocks, blocking the path back to the slide, while The chestnut pony in a sky blue wool saddle blanket tries to pull the blocks with its mouth.; exactly two people and one pony",
-     "before": "The chestnut pony in a sky blue wool saddle blanket pushes the blocks with its nose, making them fall.",
+     "img": "at the playground, The athletic woman in an olive athletic windbreaker and The relaxed man in a turquoise polo shirt watch The chestnut pony in a sky blue wool saddle blanket pull soft blocks away from the slide path; exactly two people and one pony",
+     "before": "The chestnut pony in a sky blue wool saddle blanket nudges blocks with its mouth",
      "voice": "a laid-back low-voiced American man",
      "en": "Now you have to burn your bridges.",
-     "after": "The chestnut pony in a sky blue wool saddle blanket looks at the blocks and wiggles its ears innocently."
+     "after": "The athletic woman in an olive athletic windbreaker and The relaxed man in a turquoise polo shirt point at the blocked path"
     }
    ],
    "heads": [
@@ -1987,6 +2219,46 @@
    "review": [
     "line 3: The idiom 'burn your bridges' means to destroy a relationship or opportunity, not to force someone to do so. The sentence 'You have to burn your bridges now' implies Dani is ordering Clover to",
     "line 4: The idiom is used incorrectly. The pony accidentally knocked over blocks, which is an accident, not a deliberate act of destroying a relationship. Furthermore, saying 'Now you have to burn you"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The athletic woman in an olive athletic windbreaker points to a pile of soft foam blocks that The relaxed man in a turquoise polo shirt pushed over, blocking the return path, while The relaxed man in a turquoise polo shirt shakes their head sadly.; exactly two people",
+     "before": "The athletic woman in an olive athletic windbreaker looks at The relaxed man in a turquoise polo shirt and points at the blocked path.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "You have to burn your bridges now.",
+     "after": "The relaxed man in a turquoise polo shirt sighs and looks at the blocked path with regret."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "dani_b9",
+      "marcus_b9",
+      "clover_b9"
+     ],
+     "ref": null,
+     "img": "at the playground, The athletic woman in an olive athletic windbreaker and The relaxed man in a turquoise polo shirt watch as The chestnut pony in a sky blue wool saddle blanket accidentally knocks over a stack of soft blocks, blocking the path back to the slide, while The chestnut pony in a sky blue wool saddle blanket tries to pull the blocks with its mouth.; exactly two people and one pony",
+     "before": "The chestnut pony in a sky blue wool saddle blanket pushes the blocks with its nose, making them fall.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Now you have to burn your bridges.",
+     "after": "The chestnut pony in a sky blue wool saddle blanket looks at the blocks and wiggles its ears innocently."
+    }
    ]
   },
   "bai644f": {

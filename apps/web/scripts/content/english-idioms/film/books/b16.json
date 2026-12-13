@@ -101,11 +101,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a pink cardigan and cream floral skirt nods and walks with the woman in a green silk blouse and blue denim trousers even though the woman in a green silk blouse and blue denim trousers is wearing a silly hat.; exactly two people",
-     "before": "the woman in a green silk blouse and blue denim trousers puts on a tall orange hat and asks the round grandmother in a pink cardigan and cream floral skirt if it looks nice.",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a pink cardigan and cream floral skirt nods and walks with the woman in a green silk blouse and blue denim trousers holding a large blue balloon; exactly two people",
+     "before": "A quiet city sidewalk with a large blue balloon",
      "voice": "a soft cheerful elderly American woman",
      "en": "I will go along to get along.",
-     "after": "the woman in a green silk blouse and blue denim trousers laughs and they walk together smiling."
+     "after": "the round grandmother in a pink cardigan and cream floral skirt smiles as the woman in a green silk blouse and blue denim trousers keeps the blue balloon"
     },
     {
      "who": [
@@ -137,6 +137,25 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a pink cardigan and cream floral skirt nods and walks with the woman in a green silk blouse and blue denim trousers even though the woman in a green silk blouse and blue denim trousers is wearing a silly hat.; exactly two people",
+     "before": "the woman in a green silk blouse and blue denim trousers puts on a tall orange hat and asks the round grandmother in a pink cardigan and cream floral skirt if it looks nice.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I will go along to get along.",
+     "after": "the woman in a green silk blouse and blue denim trousers laughs and they walk together smiling."
+    }
    ]
   },
   "bai677b": {
@@ -806,11 +825,11 @@
       "marmalade_b16"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the round grandmother in a pink cardigan and cream floral skirt holds a large bag of marshmallows tightly while the fluffy cat wearing a brown collar pulls on the other end, but the round grandmother in a pink cardigan and cream floral skirt does not let go.; exactly one person and one cat",
-     "before": "the fluffy cat wearing a brown collar pulls the bag hard; the round grandmother in a pink cardigan and cream floral skirt leans back firmly.",
+     "img": "in a bright grocery store aisle, the round grandmother in a pink cardigan and cream floral skirt and the fluffy cat wearing a brown collar hold the marshmallow bag firmly in the aisle; exactly one person and one cat",
+     "before": "Both grip the bag tightly",
      "voice": "a soft cheerful elderly American woman",
      "en": "We must stand our ground for these treats.",
-     "after": "the fluffy cat wearing a brown collar lets go and the round grandmother in a pink cardigan and cream floral skirt happily hugs the bag."
+     "after": "They smile as the bag stays put"
     }
    ],
    "heads": [
@@ -830,6 +849,28 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "june_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the round grandmother in a pink cardigan and cream floral skirt holds a large bag of marshmallows tightly while the fluffy cat wearing a brown collar pulls on the other end, but the round grandmother in a pink cardigan and cream floral skirt does not let go.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a brown collar pulls the bag hard; the round grandmother in a pink cardigan and cream floral skirt leans back firmly.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We must stand our ground for these treats.",
+     "after": "the fluffy cat wearing a brown collar lets go and the round grandmother in a pink cardigan and cream floral skirt happily hugs the bag."
+    }
    ]
   },
   "bai679c": {
@@ -845,11 +886,11 @@
       "pepper_b16"
      ],
      "ref": null,
-     "img": "in a cozy living room, the little girl in a lavender corduroy dress with a blue pinafore uses a blue rope to draw a literal circle on the floor while the lively parrot wearing an orange bandana hops over it and tries to cross the rope again.; exactly one person and one parrot",
-     "before": "the little girl in a lavender corduroy dress with a blue pinafore steps back to admire the blue rope circle on the rug while the lively parrot wearing an orange bandana spins in circles near the rope.",
+     "img": "in a cozy living room, the little girl in a lavender corduroy dress with a blue pinafore and the lively parrot wearing an orange bandana stand near a blue rope loop on the floor; exactly one person and one parrot",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore places the rope on the rug",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "We must draw a line in the sand.",
-     "after": "the lively parrot wearing an orange bandana puffs up its chest and points a wing at the rope."
+     "after": "the lively parrot wearing an orange bandana pauses near the rope"
     },
     {
      "who": [
@@ -906,6 +947,28 @@
    ],
    "review": [
     "line 3: The action described (gently nudging a plush toy squirrel away) does not match the idiom's meaning of setting a firm, non-negotiable boundary; it depicts a playful interaction rather than a st"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "rosie_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the little girl in a lavender corduroy dress with a blue pinafore uses a blue rope to draw a literal circle on the floor while the lively parrot wearing an orange bandana hops over it and tries to cross the rope again.; exactly one person and one parrot",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore steps back to admire the blue rope circle on the rug while the lively parrot wearing an orange bandana spins in circles near the rope.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We must draw a line in the sand.",
+     "after": "the lively parrot wearing an orange bandana puffs up its chest and points a wing at the rope."
+    }
    ]
   },
   "bai679d": {
@@ -1091,11 +1154,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the bearded grandfather in a purple tweed cap and tan trousers points a finger at the round grandmother in a pink cardigan and cream floral skirt while the round grandmother in a pink cardigan and cream floral skirt shakes a fluffy pillow at the bearded grandfather in a purple tweed cap and tan trousers in a heated exchange.; exactly two people",
-     "before": "They stand up and gesture wildly at one another.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a pink cardigan and cream floral skirt and the bearded grandfather in a purple tweed cap and tan trousers sit in rocking chairs on the wooden porch waving their arms at each other; exactly two people",
+     "before": "they shout angrily while pointing fingers",
      "voice": "a soft cheerful elderly American woman",
      "en": "Stop this war of words right now.",
-     "after": "They both sit back down and hug the pillows."
+     "after": "they stop and look at each other in silence"
     },
     {
      "who": [
@@ -1128,6 +1191,26 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the bearded grandfather in a purple tweed cap and tan trousers points a finger at the round grandmother in a pink cardigan and cream floral skirt while the round grandmother in a pink cardigan and cream floral skirt shakes a fluffy pillow at the bearded grandfather in a purple tweed cap and tan trousers in a heated exchange.; exactly two people",
+     "before": "They stand up and gesture wildly at one another.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Stop this war of words right now.",
+     "after": "They both sit back down and hug the pillows."
+    }
    ]
   },
   "bai680a": {
@@ -1155,11 +1238,11 @@
       "marmalade_b16"
      ],
      "ref": null,
-     "img": "in a bright modern dining room with large windows, the little girl in a lavender corduroy dress with a blue pinafore stares at a mountain of muffins on the counter, then the fluffy cat wearing a brown collar gently pushes a single muffin onto the little girl in a lavender corduroy dress with a blue pinafore's plate.; exactly one person and one cat",
-     "before": "the little girl in a lavender corduroy dress with a blue pinafore tries to grab three muffins at once.",
+     "img": "in a bright modern dining room with large windows, the little girl in a lavender corduroy dress with a blue pinafore and the fluffy cat wearing a brown collar look at the single muffin on the plate with the mountain of muffins nearby; exactly one person and one cat",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore reaches for the stack",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I wanted too many muffins today.",
-     "after": "the little girl in a lavender corduroy dress with a blue pinafore nods and eats the single muffin happily."
+     "after": "the fluffy cat wearing a brown collar nudges the single muffin forward"
     },
     {
      "who": [],
@@ -1204,6 +1287,28 @@
    "review": [
     "line 3: The sentence 'These cookies look bigger than my stomach' is grammatically correct but does not use the idiom correctly. The idiom is 'My eyes are bigger than my stomach' (referring to the desi",
     "line 4: The sentence 'These hot dogs are bigger than my stomach' has the same error as line 3. It describes the physical size of the hot dogs rather than the speaker's greed. A better sentence is: 'My"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "rosie_b16",
+      "marmalade_b16"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the little girl in a lavender corduroy dress with a blue pinafore stares at a mountain of muffins on the counter, then the fluffy cat wearing a brown collar gently pushes a single muffin onto the little girl in a lavender corduroy dress with a blue pinafore's plate.; exactly one person and one cat",
+     "before": "the little girl in a lavender corduroy dress with a blue pinafore tries to grab three muffins at once.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I wanted too many muffins today.",
+     "after": "the little girl in a lavender corduroy dress with a blue pinafore nods and eats the single muffin happily."
+    }
    ]
   },
   "bai680b": {
@@ -1240,11 +1345,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the broad man in a turquoise polo and khaki chinos stands near a large empty bowl while the fluffy cat wearing a brown collar looks at the broad man in a turquoise polo and khaki chinos with a funny surprised expression.; exactly one person and one cat",
-     "before": "the broad man in a turquoise polo and khaki chinos gestures to the empty bowl and the fluffy cat wearing a brown collar tilts its head.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the broad man in a turquoise polo and khaki chinos finishes a huge stack of three pancakes at a small table with the fluffy cat wearing a brown collar watching with wide eyes; exactly one person and one cat",
+     "before": "the broad man in a turquoise polo and khaki chinos lifts the last pancake and the fluffy cat wearing a brown collar stares",
      "voice": "a hearty good-natured American man around forty",
      "en": "I eat like a horse today",
-     "after": "the broad man in a turquoise polo and khaki chinos pats the bowl and the fluffy cat wearing a brown collar the cat chases its own tail."
+     "after": "the broad man in a turquoise polo and khaki chinos licks lips and the fluffy cat wearing a brown collar blinks"
     },
     {
      "who": [
@@ -1280,6 +1385,25 @@
    ],
    "review": [
     "line 3: The sentence 'I eat like a horse today' uses the present tense 'eat' while the context (standing near an empty bowl after eating) implies a completed action. A native speaker would use the pas"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the broad man in a turquoise polo and khaki chinos stands near a large empty bowl while the fluffy cat wearing a brown collar looks at the broad man in a turquoise polo and khaki chinos with a funny surprised expression.; exactly one person and one cat",
+     "before": "the broad man in a turquoise polo and khaki chinos gestures to the empty bowl and the fluffy cat wearing a brown collar tilts its head.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I eat like a horse today",
+     "after": "the broad man in a turquoise polo and khaki chinos pats the bowl and the fluffy cat wearing a brown collar the cat chases its own tail."
+    }
    ]
   },
   "bai680c": {
@@ -1440,11 +1564,11 @@
       "pepper_b16"
      ],
      "ref": null,
-     "img": "on a sandy beach, the young woman in a sky blue sweater and tan linen pants holds a bright red clown nose while the lively parrot wearing an orange bandana wears a shiny silver tuxedo hat, and the young woman in a sky blue sweater and tan linen pants points at the parrot's hat with a confused look.; exactly one person and one parrot",
-     "before": "the young woman in a sky blue sweater and tan linen pants looks at the parrot's silly hat and shakes head.",
+     "img": "on a sandy beach, the young woman in a sky blue sweater and tan linen pants holds a bright red clown nose and points at the lively parrot wearing an orange bandana's shiny silver tuxedo hat on a sandy beach; exactly one person and one parrot",
+     "before": "the young woman in a sky blue sweater and tan linen pants looks confused at the lively parrot wearing an orange bandana",
      "voice": "a confident young American woman, lively voice",
      "en": "There's no accounting for taste.",
-     "after": "the lively parrot wearing an orange bandana hops on one leg and flaps wings happily."
+     "after": "the young woman in a sky blue sweater and tan linen pants points at the lively parrot wearing an orange bandana's hat"
     },
     {
      "who": [
@@ -1461,11 +1585,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the young woman in a sky blue sweater and tan linen pants looks at the lively parrot wearing an orange bandana sleeping on a red pillow while the lively parrot wearing an orange bandana ignores a new blue feather toy.; exactly one person and one parrot",
-     "before": "the young woman in a sky blue sweater and tan linen pants tries to wave the feather toy in front of the parrot.",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the young woman in a sky blue sweater and tan linen pants watches the lively parrot wearing an orange bandana eat gray crackers instead of blue feathers; exactly one person and one parrot",
+     "before": "the lively parrot wearing an orange bandana ignores blue feathers",
      "voice": "a confident young American woman, lively voice",
      "en": "There's no accounting for his taste.",
-     "after": "the lively parrot wearing an orange bandana turns over and snuggles deeper into the pillow."
+     "after": "the lively parrot wearing an orange bandana finishes eating gray crackers"
     },
     {
      "who": [
@@ -1498,6 +1622,45 @@
      2,
      2
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "maya_b16",
+      "pepper_b16"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the young woman in a sky blue sweater and tan linen pants holds a bright red clown nose while the lively parrot wearing an orange bandana wears a shiny silver tuxedo hat, and the young woman in a sky blue sweater and tan linen pants points at the parrot's hat with a confused look.; exactly one person and one parrot",
+     "before": "the young woman in a sky blue sweater and tan linen pants looks at the parrot's silly hat and shakes head.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "There's no accounting for taste.",
+     "after": "the lively parrot wearing an orange bandana hops on one leg and flaps wings happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the young woman in a sky blue sweater and tan linen pants looks at the lively parrot wearing an orange bandana sleeping on a red pillow while the lively parrot wearing an orange bandana ignores a new blue feather toy.; exactly one person and one parrot",
+     "before": "the young woman in a sky blue sweater and tan linen pants tries to wave the feather toy in front of the parrot.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "There's no accounting for his taste.",
+     "after": "the lively parrot wearing an orange bandana turns over and snuggles deeper into the pillow."
+    }
    ]
   },
   "bai676c": {
@@ -1963,11 +2126,11 @@
       "biscuit_b16"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the tall young man in a red shirt and charcoal chinos holds a wilted flower while the scruffy dog wearing a coral bandana chews a plastic daisy toy, making the tall young man in a red shirt and charcoal chinos look surprised.; exactly one person and one dog",
-     "before": "the tall young man in a red shirt and charcoal chinos examines the plastic flower closely while the scruffy dog wearing a coral bandana plays with it in mouth.",
+     "img": "in a bicycle repair shop, the tall young man in a red shirt and charcoal chinos holds a plastic daisy toy that the scruffy dog wearing a coral bandana chews; exactly one person and one dog",
+     "before": "the tall young man in a red shirt and charcoal chinos and the scruffy dog wearing a coral bandana stand in the shop",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "You look fresh as a daisy.",
-     "after": "the tall young man in a red shirt and charcoal chinos smiles and pats the scruffy dog wearing a coral bandana on the head."
+     "after": "the tall young man in a red shirt and charcoal chinos raises eyebrows at the toy"
     },
     {
      "who": [
@@ -1975,11 +2138,11 @@
       "biscuit_b16"
      ],
      "ref": null,
-     "img": "on the green soccer field, the tall young man in a red shirt and charcoal chinos runs past the scruffy dog wearing a coral bandana who is sleeping under a tree, then the tall young man in a red shirt and charcoal chinos jumps high in the air.; exactly one person and one dog",
-     "before": "the scruffy dog wearing a coral bandana wakes up and watches the tall young man in a red shirt and charcoal chinos run with big energy.",
+     "img": "on the green soccer field, the tall young man in a red shirt and charcoal chinos and the scruffy dog wearing a coral bandana stand together on the green soccer field; exactly one person and one dog",
+     "before": "the tall young man in a red shirt and charcoal chinos stands ready and the scruffy dog wearing a coral bandana sits nearby",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "I feel full of energy now.",
-     "after": "the scruffy dog wearing a coral bandana wags tail happily while the tall young man in a red shirt and charcoal chinos lands."
+     "after": "the tall young man in a red shirt and charcoal chinos smiles and the scruffy dog wearing a coral bandana wags its tail"
     },
     {
      "who": [],
@@ -2020,6 +2183,49 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "leo_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall young man in a red shirt and charcoal chinos holds a wilted flower while the scruffy dog wearing a coral bandana chews a plastic daisy toy, making the tall young man in a red shirt and charcoal chinos look surprised.; exactly one person and one dog",
+     "before": "the tall young man in a red shirt and charcoal chinos examines the plastic flower closely while the scruffy dog wearing a coral bandana plays with it in mouth.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You look fresh as a daisy.",
+     "after": "the tall young man in a red shirt and charcoal chinos smiles and pats the scruffy dog wearing a coral bandana on the head."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "leo_b16",
+      "biscuit_b16"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall young man in a red shirt and charcoal chinos runs past the scruffy dog wearing a coral bandana who is sleeping under a tree, then the tall young man in a red shirt and charcoal chinos jumps high in the air.; exactly one person and one dog",
+     "before": "the scruffy dog wearing a coral bandana wakes up and watches the tall young man in a red shirt and charcoal chinos run with big energy.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I feel full of energy now.",
+     "after": "the scruffy dog wearing a coral bandana wags tail happily while the tall young man in a red shirt and charcoal chinos lands."
+    }
    ]
   },
   "bai676e": {
@@ -2201,11 +2407,11 @@
       "claire_b16"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the woman in a green silk blouse and blue denim trousers points at a puddle and the broad man in a turquoise polo and khaki chinos jumps in it happily, splashing water everywhere while the woman in a green silk blouse and blue denim trousers shakes head and smiles.; exactly two people",
-     "before": "the broad man in a turquoise polo and khaki chinos sees the puddle and gets very excited, bouncing on toes.",
+     "img": "at the bus stop on a sunny street, the broad man in a turquoise polo and khaki chinos jumps into a small blue toy pool and the woman in a green silk blouse and blue denim trousers smiles; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos stands near a small blue toy pool",
      "voice": "a hearty good-natured American man around forty",
      "en": "I got so excited I jumped in water.",
-     "after": "the woman in a green silk blouse and blue denim trousers giggles and steps back to avoid the splash."
+     "after": "the woman in a green silk blouse and blue denim trousers smiles and shakes her head"
     },
     {
      "who": [],
@@ -2246,6 +2452,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ben_b16",
+      "claire_b16"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the woman in a green silk blouse and blue denim trousers points at a puddle and the broad man in a turquoise polo and khaki chinos jumps in it happily, splashing water everywhere while the woman in a green silk blouse and blue denim trousers shakes head and smiles.; exactly two people",
+     "before": "the broad man in a turquoise polo and khaki chinos sees the puddle and gets very excited, bouncing on toes.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "I got so excited I jumped in water.",
+     "after": "the woman in a green silk blouse and blue denim trousers giggles and steps back to avoid the splash."
+    }
    ]
   },
   "bai680e": {

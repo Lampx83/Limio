@@ -101,11 +101,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the tall man in a white pinstripe shirt watches the wiry girl in a mustard track jacket bouncing a ball against the wall and then catching it.; exactly two people",
-     "before": "the wiry girl in a mustard track jacket bounces the ball fast, stops, then bounces it again without pausing.",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the tall man in a white pinstripe shirt watches the wiry girl in a mustard track jacket bouncing a ball; exactly two people",
+     "before": "the wiry girl in a mustard track jacket sits still",
      "voice": "a gentle deep-voiced American teacher",
      "en": "You look like a cat on a hot tin roof.",
-     "after": "the wiry girl in a mustard track jacket stops bouncing, looks at the ground, and fidgets with her jacket."
+     "after": "the tall man in a white pinstripe shirt points at the wiry girl in a mustard track jacket's bouncing knees"
     },
     {
      "who": [
@@ -162,6 +162,23 @@
      "voice": "a gentle deep-voiced American teacher",
      "en": "I feel like a cat on a hot tin roof.",
      "after": "the tall man in a white pinstripe shirt drops the roof and shakes his hands in panic."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the tall man in a white pinstripe shirt watches the wiry girl in a mustard track jacket bouncing a ball against the wall and then catching it.; exactly two people",
+     "before": "the wiry girl in a mustard track jacket bounces the ball fast, stops, then bounces it again without pausing.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You look like a cat on a hot tin roof.",
+     "after": "the wiry girl in a mustard track jacket stops bouncing, looks at the ground, and fidgets with her jacket."
     }
    ]
   },
@@ -503,11 +520,11 @@
       "dalton_b31"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the tall man in a white pinstripe shirt guides the lanky boy in an olive green tee and the chestnut pony with an orange halter through a narrow space between stacked boxes while the chestnut pony with an orange halter balances a small toy on its back.; exactly two people and one pony",
-     "before": "the tall man in a white pinstripe shirt holds out arms to show the path while the lanky boy in an olive green tee leads the chestnut pony with an orange halter forward slowly.",
+     "img": "in a bright grocery store aisle, the tall man in a white pinstripe shirt guides the lanky boy in an olive green tee and the chestnut pony with an orange halter past stacked boxes with a toy on its back; exactly two people and one pony",
+     "before": "The group approaches the narrow aisle entrance",
      "voice": "a gentle deep-voiced American teacher",
      "en": "We need to thread the needle here.",
-     "after": "They clear the aisle and the tall man in a white pinstripe shirt smiles while the chestnut pony with an orange halter tosses the toy in the air."
+     "after": "The toy stays balanced as they pass safely"
     }
    ],
    "heads": [
@@ -527,6 +544,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "jasper_b31",
+      "clover_b31",
+      "dalton_b31"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the tall man in a white pinstripe shirt guides the lanky boy in an olive green tee and the chestnut pony with an orange halter through a narrow space between stacked boxes while the chestnut pony with an orange halter balances a small toy on its back.; exactly two people and one pony",
+     "before": "the tall man in a white pinstripe shirt holds out arms to show the path while the lanky boy in an olive green tee leads the chestnut pony with an orange halter forward slowly.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "We need to thread the needle here.",
+     "after": "They clear the aisle and the tall man in a white pinstripe shirt smiles while the chestnut pony with an orange halter tosses the toy in the air."
+    }
    ]
   },
   "bai753b": {
@@ -554,11 +594,11 @@
       "dalton_b31"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the athletic woman in a coral windbreaker and the tall man in a white pinstripe shirt stand between a large blue tent and a large red tent, the athletic woman in a coral windbreaker waving to the blue side while the tall man in a white pinstripe shirt waves to the red side.; exactly two people",
-     "before": "the athletic woman in a coral windbreaker points toward the blue tent while the tall man in a white pinstripe shirt points toward the red tent, both looking eager.",
+     "img": "on a grassy field beside plain striped tents and balloons, the athletic woman in a coral windbreaker and the tall man in a white pinstripe shirt share a large blue balloon between two striped tents; exactly two people",
+     "before": "the athletic woman in a coral windbreaker and the tall man in a white pinstripe shirt stand between the tents, the athletic woman in a coral windbreaker looking left while the tall man in a white pinstripe shirt looks right",
      "voice": "a gentle deep-voiced American teacher",
      "en": "We are trying to make everyone happy.",
-     "after": "the athletic woman in a coral windbreaker and the tall man in a white pinstripe shirt shrug and smile at each other as a dog walks between them."
+     "after": "they smile at each other and hold the balloon together"
     },
     {
      "who": [],
@@ -576,11 +616,11 @@
       "joe_b31"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the farmer in a brown corduroy shirt hands a blue ball to the athletic woman in a coral windbreaker while the tall man in a white pinstripe shirt hands a red ball to the athletic woman in a coral windbreaker, and the athletic woman in a coral windbreaker tries to hold both balls.; exactly three people",
-     "before": "the farmer in a brown corduroy shirt and the tall man in a white pinstripe shirt stand on opposite sides of the sidewalk offering different toys to the athletic woman in a coral windbreaker.",
+     "img": "on a quiet city sidewalk, the farmer in a brown corduroy shirt and the tall man in a white pinstripe shirt offer two balls to the athletic woman in a coral windbreaker who holds both gently; exactly three people",
+     "before": "the farmer in a brown corduroy shirt and the tall man in a white pinstripe shirt approach the athletic woman in a coral windbreaker with balls.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Stop buttering your bread on both sides.",
-     "after": "the athletic woman in a coral windbreaker drops both balls in surprise and laughs while the farmer in a brown corduroy shirt and the tall man in a white pinstripe shirt clap."
+     "after": "the athletic woman in a coral windbreaker looks confused while holding the balls."
     }
    ],
    "heads": [
@@ -600,6 +640,50 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "dani_b31",
+      "dalton_b31"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the athletic woman in a coral windbreaker and the tall man in a white pinstripe shirt stand between a large blue tent and a large red tent, the athletic woman in a coral windbreaker waving to the blue side while the tall man in a white pinstripe shirt waves to the red side.; exactly two people",
+     "before": "the athletic woman in a coral windbreaker points toward the blue tent while the tall man in a white pinstripe shirt points toward the red tent, both looking eager.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "We are trying to make everyone happy.",
+     "after": "the athletic woman in a coral windbreaker and the tall man in a white pinstripe shirt shrug and smile at each other as a dog walks between them."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "dani_b31",
+      "dalton_b31",
+      "joe_b31"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the farmer in a brown corduroy shirt hands a blue ball to the athletic woman in a coral windbreaker while the tall man in a white pinstripe shirt hands a red ball to the athletic woman in a coral windbreaker, and the athletic woman in a coral windbreaker tries to hold both balls.; exactly three people",
+     "before": "the farmer in a brown corduroy shirt and the tall man in a white pinstripe shirt stand on opposite sides of the sidewalk offering different toys to the athletic woman in a coral windbreaker.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Stop buttering your bread on both sides.",
+     "after": "the athletic woman in a coral windbreaker drops both balls in surprise and laughs while the farmer in a brown corduroy shirt and the tall man in a white pinstripe shirt clap."
+    }
    ]
   },
   "bai753c": {
@@ -648,11 +732,11 @@
       "marmalade_b31"
      ],
      "ref": null,
-     "img": "in the cozy public library, the athletic woman in a coral windbreaker and the ginger cat with a gray collar sit at a table where the athletic woman in a coral windbreaker places a book and the ginger cat with a gray collar wraps a tail around the book.; exactly one person and one cat",
-     "before": "the athletic woman in a coral windbreaker looks at a group of cats and dogs playing with yarn in the corner.",
+     "img": "in the cozy public library, the athletic woman in a coral windbreaker and the ginger cat with a gray collar rest near a shared book in the library; exactly one person and one cat",
+     "before": "the athletic woman in a coral windbreaker looks at the ginger cat with a gray collar with a warm smile.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I will cast our lot with these friends.",
-     "after": "the ginger cat with a gray collar kneads the book and the athletic woman in a coral windbreaker laughs softly."
+     "after": "the athletic woman in a coral windbreaker leans closer to the book."
     }
    ],
    "heads": [
@@ -675,6 +759,29 @@
    ],
    "review": [
     "line 3: The idiom 'cast one's lot with' requires the speaker to align themselves with a person, group, or cause, not a location. Saying 'cast our lot with you here' incorrectly treats 'here' as the en"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "dani_b31",
+      "marmalade_b31"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the athletic woman in a coral windbreaker and the ginger cat with a gray collar sit at a table where the athletic woman in a coral windbreaker places a book and the ginger cat with a gray collar wraps a tail around the book.; exactly one person and one cat",
+     "before": "the athletic woman in a coral windbreaker looks at a group of cats and dogs playing with yarn in the corner.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I will cast our lot with these friends.",
+     "after": "the ginger cat with a gray collar kneads the book and the athletic woman in a coral windbreaker laughs softly."
+    }
    ]
   },
   "bai753e": {
@@ -862,11 +969,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the man with a moustache in an olive polo waves at a group of balls flying toward them and both the man with a moustache in an olive polo and the lanky boy in an olive green tee sprint away.; exactly two people",
-     "before": "the man with a moustache in an olive polo sees the balls flying and grabs the lanky boy in an olive green tee's arm.",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the man with a moustache in an olive polo and the lanky boy in an olive green tee run from a soft toy ball at the bus stop; exactly two people",
+     "before": "toy ball rolls near them",
      "voice": "a smooth boastful American man in his fifties",
      "en": "Let's take to our heels before they hit.",
-     "after": "the lanky boy in an olive green tee laughs as they hide behind a trash can."
+     "after": "they sprint away smiling"
     },
     {
      "who": [
@@ -874,11 +981,11 @@
       "jasper_b31"
      ],
      "ref": null,
-     "img": "at the playground, the lanky boy in an olive green tee sees a large bouncy castle slide away and both the man with a moustache in an olive polo and the lanky boy in an olive green tee run to safety.; exactly two people",
-     "before": "the lanky boy in an olive green tee spots the moving castle and gasps in surprise.",
+     "img": "at the playground, the man with a moustache in an olive polo and the lanky boy in an olive green tee run away from a large bouncy castle on the playground; exactly two people",
+     "before": "the bouncy castle begins to drift",
      "voice": "a dry bored American teenage boy",
      "en": "We must take to our heels now.",
-     "after": "the man with a moustache in an olive polo pats the lanky boy in an olive green tee's back as they stand safely apart."
+     "after": "the man with a moustache in an olive polo and the lanky boy in an olive green tee stop safely on the ground"
     }
    ],
    "heads": [
@@ -898,6 +1005,45 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the man with a moustache in an olive polo waves at a group of balls flying toward them and both the man with a moustache in an olive polo and the lanky boy in an olive green tee sprint away.; exactly two people",
+     "before": "the man with a moustache in an olive polo sees the balls flying and grabs the lanky boy in an olive green tee's arm.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Let's take to our heels before they hit.",
+     "after": "the lanky boy in an olive green tee laughs as they hide behind a trash can."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "pike_b31",
+      "jasper_b31"
+     ],
+     "ref": null,
+     "img": "at the playground, the lanky boy in an olive green tee sees a large bouncy castle slide away and both the man with a moustache in an olive polo and the lanky boy in an olive green tee run to safety.; exactly two people",
+     "before": "the lanky boy in an olive green tee spots the moving castle and gasps in surprise.",
+     "voice": "a dry bored American teenage boy",
+     "en": "We must take to our heels now.",
+     "after": "the man with a moustache in an olive polo pats the lanky boy in an olive green tee's back as they stand safely apart."
+    }
    ]
   },
   "bai755d": {
@@ -1744,20 +1890,20 @@
       "biscuit_b31"
      ],
      "ref": null,
-     "img": "in the garage workshop, the silver-haired woman in a yellow linen blazer tries to fix a broken wagon but drops the handle, then smiles and walks the wagon anyway, while the scruffy dog with a royal blue bandana stands nearby; exactly one person and one dog",
-     "before": "the silver-haired woman in a yellow linen blazer lifts the wagon, the wheel falls off, and the scruffy dog with a royal blue bandana sniffs the parts.",
+     "img": "in the garage workshop, the silver-haired woman in a yellow linen blazer holds the broken wagon handle with the scruffy dog with a royal blue bandana nearby as they both smile; exactly one person and one dog",
+     "before": "the handle falls",
      "voice": "a calm authoritative older American woman",
      "en": "we keep going when things break",
-     "after": "the silver-haired woman in a yellow linen blazer pushes the broken wagon past the scruffy dog with a royal blue bandana with a happy shrug."
+     "after": "the silver-haired woman in a yellow linen blazer smiles while the scruffy dog with a royal blue bandana looks on"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the silver-haired woman in a yellow linen blazer finishes painting a chair while the scruffy dog with a royal blue bandana knocks over a bucket of blue paint, and the silver-haired woman in a yellow linen blazer continues the job carefully.; exactly one person and one dog",
-     "before": "the scruffy dog with a royal blue bandana steps in the paint, splashing the floor as the silver-haired woman in a yellow linen blazer watches.",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the silver-haired woman in a yellow linen blazer holds the broken wagon handle with the scruffy dog with a royal blue bandana nearby as they both smile; exactly one person and one dog",
+     "before": "the silver-haired woman in a yellow linen blazer and the scruffy dog with a royal blue bandana stand in the garage",
      "voice": "a calm authoritative older American woman",
      "en": "We know the show must go on today.",
-     "after": "the silver-haired woman in a yellow linen blazer wipes a spot and paints a new flower on the chair."
+     "after": "the silver-haired woman in a yellow linen blazer and the scruffy dog with a royal blue bandana smile at the camera"
     },
     {
      "who": [
@@ -1792,6 +1938,45 @@
    ],
    "review": [
     "line 4: The situation does not match the meaning of the idiom. The idiom means continuing despite a problem, but here the character successfully fixes the flat tire and puts both tires back on, implyi"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "harper_b31",
+      "biscuit_b31"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the silver-haired woman in a yellow linen blazer tries to fix a broken wagon but drops the handle, then smiles and walks the wagon anyway, while the scruffy dog with a royal blue bandana stands nearby; exactly one person and one dog",
+     "before": "the silver-haired woman in a yellow linen blazer lifts the wagon, the wheel falls off, and the scruffy dog with a royal blue bandana sniffs the parts.",
+     "voice": "a calm authoritative older American woman",
+     "en": "we keep going when things break",
+     "after": "the silver-haired woman in a yellow linen blazer pushes the broken wagon past the scruffy dog with a royal blue bandana with a happy shrug."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the silver-haired woman in a yellow linen blazer finishes painting a chair while the scruffy dog with a royal blue bandana knocks over a bucket of blue paint, and the silver-haired woman in a yellow linen blazer continues the job carefully.; exactly one person and one dog",
+     "before": "the scruffy dog with a royal blue bandana steps in the paint, splashing the floor as the silver-haired woman in a yellow linen blazer watches.",
+     "voice": "a calm authoritative older American woman",
+     "en": "We know the show must go on today.",
+     "after": "the silver-haired woman in a yellow linen blazer wipes a spot and paints a new flower on the chair."
+    }
    ]
   },
   "bai752a": {
@@ -1891,11 +2076,11 @@
       "harper_b31"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the silver-haired woman in a yellow linen blazer sits on a log explaining to the curly girl in a red pleated skirt while pointing to a small backpack and then to a large pile of camping gear nearby.; exactly two people",
-     "before": "the curly girl in a red pleated skirt holds a small snack bag, the silver-haired woman in a yellow linen blazer sweeps hand toward the big pile of supplies.",
+     "img": "on a trail in the autumn woods, the silver-haired woman in a yellow linen blazer and the curly girl in a red pleated skirt look at the backpack and gear together; exactly two people",
+     "before": "Both look at the items with calm expressions",
      "voice": "a calm authoritative older American woman",
      "en": "It means risking everything you have.",
-     "after": "the curly girl in a red pleated skirt nods thoughtfully while looking at the big pile of gear."
+     "after": "the curly girl in a red pleated skirt nods with a thoughtful face"
     },
     {
      "who": [],
@@ -1940,6 +2125,28 @@
    "review": [
     "line 3: The idiom 'played for all the marbles' implies a high-stakes competition where everything is at risk, but the scene shows a box of marbles as the prize itself, which is a literal interpretatio",
     "line 4: The scene shows one character giving marbles to another, which looks like a gift or a trade, not a high-stakes game where everything is at risk. The idiom does not fit this action. Better sent"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "rosie_b31",
+      "harper_b31"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the silver-haired woman in a yellow linen blazer sits on a log explaining to the curly girl in a red pleated skirt while pointing to a small backpack and then to a large pile of camping gear nearby.; exactly two people",
+     "before": "the curly girl in a red pleated skirt holds a small snack bag, the silver-haired woman in a yellow linen blazer sweeps hand toward the big pile of supplies.",
+     "voice": "a calm authoritative older American woman",
+     "en": "It means risking everything you have.",
+     "after": "the curly girl in a red pleated skirt nods thoughtfully while looking at the big pile of gear."
+    }
    ]
   },
   "bai754b": {
@@ -2256,11 +2463,11 @@
       "clover_b31"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the wiry girl in a mustard track jacket runs with a giant bouncy ball that nearly hits the chestnut pony with an orange halter, then stops just inches from the pony's nose.; exactly one person and one pony",
-     "before": "the wiry girl in a mustard track jacket runs fast holding a giant ball, the chestnut pony with an orange halter stands still eating an apple.",
+     "img": "on a quiet city sidewalk, the wiry girl in a mustard track jacket holds a giant bouncy ball inches from the chestnut pony with an orange halter's nose; exactly one person and one pony",
+     "before": "the wiry girl in a mustard track jacket runs toward the chestnut pony with an orange halter",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "Wow, that was a close call.",
-     "after": "the wiry girl in a mustard track jacket laughs and pats the chestnut pony with an orange halter's neck, the chestnut pony with an orange halter blinks slowly."
+     "after": "the wiry girl in a mustard track jacket smiles at the safe distance"
     },
     {
      "who": [
@@ -2313,6 +2520,28 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "tilly_b31",
+      "clover_b31"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the wiry girl in a mustard track jacket runs with a giant bouncy ball that nearly hits the chestnut pony with an orange halter, then stops just inches from the pony's nose.; exactly one person and one pony",
+     "before": "the wiry girl in a mustard track jacket runs fast holding a giant ball, the chestnut pony with an orange halter stands still eating an apple.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Wow, that was a close call.",
+     "after": "the wiry girl in a mustard track jacket laughs and pats the chestnut pony with an orange halter's neck, the chestnut pony with an orange halter blinks slowly."
+    }
    ]
   }
  },

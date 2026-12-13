@@ -226,11 +226,11 @@
       "biscuit_b32"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the reporter woman in a red trench coat and tan boots sits at a table with the petite woman in a green striped blouse and khaki trousers and the scruffy dog wearing an orange bandana while the scruffy dog wearing an orange bandana chases a bouncing rubber ball.; exactly two people and one dog",
-     "before": "the scruffy dog wearing an orange bandana the dog runs in circles chasing a bouncy ball near the table.",
+     "img": "at the neighborhood diner, the reporter woman in a red trench coat and tan boots and the petite woman in a green striped blouse and khaki trousers sit at a diner table with the scruffy dog wearing an orange bandana chasing a bouncing rubber ball nearby; exactly two people and one dog",
+     "before": "the dog runs toward the ball",
      "voice": "a careful slightly anxious American woman",
      "en": "Stop drawing a long bow about the ball.",
-     "after": "the reporter woman in a red trench coat and tan boots laughs and pats the scruffy dog wearing an orange bandana on the head."
+     "after": "the reporter woman in a red trench coat and tan boots points at the dog while the petite woman in a green striped blouse and khaki trousers smiles"
     }
    ],
    "heads": [
@@ -250,6 +250,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "penny_b32",
+      "nina_b32",
+      "biscuit_b32"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the reporter woman in a red trench coat and tan boots sits at a table with the petite woman in a green striped blouse and khaki trousers and the scruffy dog wearing an orange bandana while the scruffy dog wearing an orange bandana chases a bouncing rubber ball.; exactly two people and one dog",
+     "before": "the scruffy dog wearing an orange bandana the dog runs in circles chasing a bouncy ball near the table.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Stop drawing a long bow about the ball.",
+     "after": "the reporter woman in a red trench coat and tan boots laughs and pats the scruffy dog wearing an orange bandana on the head."
+    }
    ]
   },
   "bai756f": {
@@ -427,20 +450,20 @@
       "arthur_b32"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the woman in a royal blue blazer and denim jeans sits on a wooden chair holding a broken blue kite while the tall grandfather in a mustard cap and cream sweater stands nearby holding a brand new red kite, offering it to the woman in a royal blue blazer and denim jeans who shakes their head and pushes the red kite away, preferring the broken one.; exactly two people",
-     "before": "the tall grandfather in a mustard cap and cream sweater presents the new kite with a smile while the woman in a royal blue blazer and denim jeans looks at it suspiciously.",
+     "img": "on the wooden front porch, the woman in a royal blue blazer and denim jeans refuses the new red kite from the tall grandfather in a mustard cap and cream sweater while holding the broken blue kite; exactly two people",
+     "before": "the woman in a royal blue blazer and denim jeans holds the broken blue kite",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "But the new one flies better.",
-     "after": "the woman in a royal blue blazer and denim jeans sits back, still refusing the new kite, while the tall grandfather in a mustard cap and cream sweater smiles and shakes their head."
+     "after": "the woman in a royal blue blazer and denim jeans shakes head and pushes the new red kite away"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the woman in a royal blue blazer and denim jeans sits on the wooden chair holding the broken blue kite while the tall grandfather in a mustard cap and cream sweater stands nearby holding the new red kite, and the woman in a royal blue blazer and denim jeans suddenly grabs the red kite, realizing the old one is useless and saying the phrase naturally.; exactly two people",
-     "before": "the woman in a royal blue blazer and denim jeans stares at the broken kite, then looks at the red one with a thoughtful expression.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the woman in a royal blue blazer and denim jeans sits on the wooden chair holding the broken blue kite while refusing the new red kite from the tall grandfather in a mustard cap and cream sweater; exactly two people",
+     "before": "the woman in a royal blue blazer and denim jeans looks at the new kite with a skeptical expression",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "I had that not invented here feeling.",
-     "after": "the woman in a royal blue blazer and denim jeans starts playing with the new kite while the tall grandfather in a mustard cap and cream sweater nods happily."
+     "after": "the woman in a royal blue blazer and denim jeans shakes head and pushes the red kite away to keep the broken one"
     },
     {
      "who": [
@@ -477,6 +500,45 @@
    "review": [
     "line 3: The sentence 'I had that not invented here feeling' is unnatural and grammatically incorrect for this context. The idiom describes a mindset or refusal, not a temporary 'feeling' one 'had'. Ad",
     "line 4: The sentence 'That is not invented here' is used incorrectly. The idiom refers to a refusal to use something made by others, but the scene shows the character accepting the thin book (which wa"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "claire_b32",
+      "arthur_b32"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the woman in a royal blue blazer and denim jeans sits on a wooden chair holding a broken blue kite while the tall grandfather in a mustard cap and cream sweater stands nearby holding a brand new red kite, offering it to the woman in a royal blue blazer and denim jeans who shakes their head and pushes the red kite away, preferring the broken one.; exactly two people",
+     "before": "the tall grandfather in a mustard cap and cream sweater presents the new kite with a smile while the woman in a royal blue blazer and denim jeans looks at it suspiciously.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "But the new one flies better.",
+     "after": "the woman in a royal blue blazer and denim jeans sits back, still refusing the new kite, while the tall grandfather in a mustard cap and cream sweater smiles and shakes their head."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the woman in a royal blue blazer and denim jeans sits on the wooden chair holding the broken blue kite while the tall grandfather in a mustard cap and cream sweater stands nearby holding the new red kite, and the woman in a royal blue blazer and denim jeans suddenly grabs the red kite, realizing the old one is useless and saying the phrase naturally.; exactly two people",
+     "before": "the woman in a royal blue blazer and denim jeans stares at the broken kite, then looks at the red one with a thoughtful expression.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I had that not invented here feeling.",
+     "after": "the woman in a royal blue blazer and denim jeans starts playing with the new kite while the tall grandfather in a mustard cap and cream sweater nods happily."
+    }
    ]
   },
   "bai757f": {
@@ -640,11 +702,11 @@
       "biscuit_b32"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the reporter woman in a red trench coat and tan boots holds a soft foam feather up to the scruffy dog wearing an orange bandana while the scruffy dog wearing an orange bandana wears a pillow over its head.; exactly one person and one dog",
-     "before": "the scruffy dog wearing an orange bandana barks happily and the reporter woman in a red trench coat and tan boots smiles, then the reporter woman in a red trench coat and tan boots gently pokes the scruffy dog wearing an orange bandana with the foam feather.",
+     "img": "on a grassy field beside plain striped tents and balloons, the reporter woman in a red trench coat and tan boots holds a soft foam feather near the scruffy dog wearing an orange bandana who wears a pillow on its head; exactly one person and one dog",
+     "before": "the reporter woman in a red trench coat and tan boots offers a feather to the scruffy dog wearing an orange bandana",
      "voice": "a rapid eager American woman reporter",
      "en": "That comment would cut to the quick.",
-     "after": "the scruffy dog wearing an orange bandana looks confused but wags tail and nudges the foam feather."
+     "after": "the scruffy dog wearing an orange bandana shakes its head gently"
     },
     {
      "who": [
@@ -661,11 +723,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the reporter woman in a red trench coat and tan boots gently pats the scruffy dog wearing an orange bandana on the head while the scruffy dog wearing an orange bandana looks down with sad eyes.; exactly one person and one dog",
-     "before": "the scruffy dog wearing an orange bandana sits with ears drooping and the reporter woman in a red trench coat and tan boots looks at the scruffy dog wearing an orange bandana with a warm smile.",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the reporter woman in a red trench coat and tan boots sits on a bench and hands a soft toy to the scruffy dog wearing an orange bandana; exactly one person and one dog",
+     "before": "the scruffy dog wearing an orange bandana looks down at the toy with sad eyes",
      "voice": "a rapid eager American woman reporter",
      "en": "Those words cut to the quick.",
-     "after": "the scruffy dog wearing an orange bandana leans into the reporter woman in a red trench coat and tan boots's hand and lets out a small sigh."
+     "after": "the scruffy dog wearing an orange bandana looks up at the reporter woman in a red trench coat and tan boots with hopeful eyes"
     },
     {
      "who": [
@@ -673,11 +735,11 @@
       "biscuit_b32"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the reporter woman in a red trench coat and tan boots offers a soft apple to the scruffy dog wearing an orange bandana while the scruffy dog wearing an orange bandana holds a soft green pear looking upset.; exactly one person and one dog",
-     "before": "the reporter woman in a red trench coat and tan boots hands a pear to the scruffy dog wearing an orange bandana who drops it slightly and looks down.",
+     "img": "at the outdoor fruit market, the reporter woman in a red trench coat and tan boots holds a soft apple near the scruffy dog wearing an orange bandana who looks upset holding a soft green pear; exactly one person and one dog",
+     "before": "the reporter woman in a red trench coat and tan boots offers apple to the scruffy dog wearing an orange bandana holding pear",
      "voice": "a rapid eager American woman reporter",
      "en": "That joke cut to the quick.",
-     "after": "the scruffy dog wearing an orange bandana picks up the pear and sits closer to the reporter woman in a red trench coat and tan boots."
+     "after": "the scruffy dog wearing an orange bandana looks deeply hurt holding pear"
     }
    ],
    "heads": [
@@ -697,6 +759,65 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "penny_b32",
+      "biscuit_b32"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the reporter woman in a red trench coat and tan boots holds a soft foam feather up to the scruffy dog wearing an orange bandana while the scruffy dog wearing an orange bandana wears a pillow over its head.; exactly one person and one dog",
+     "before": "the scruffy dog wearing an orange bandana barks happily and the reporter woman in a red trench coat and tan boots smiles, then the reporter woman in a red trench coat and tan boots gently pokes the scruffy dog wearing an orange bandana with the foam feather.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "That comment would cut to the quick.",
+     "after": "the scruffy dog wearing an orange bandana looks confused but wags tail and nudges the foam feather."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the reporter woman in a red trench coat and tan boots gently pats the scruffy dog wearing an orange bandana on the head while the scruffy dog wearing an orange bandana looks down with sad eyes.; exactly one person and one dog",
+     "before": "the scruffy dog wearing an orange bandana sits with ears drooping and the reporter woman in a red trench coat and tan boots looks at the scruffy dog wearing an orange bandana with a warm smile.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Those words cut to the quick.",
+     "after": "the scruffy dog wearing an orange bandana leans into the reporter woman in a red trench coat and tan boots's hand and lets out a small sigh."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "penny_b32",
+      "biscuit_b32"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the reporter woman in a red trench coat and tan boots offers a soft apple to the scruffy dog wearing an orange bandana while the scruffy dog wearing an orange bandana holds a soft green pear looking upset.; exactly one person and one dog",
+     "before": "the reporter woman in a red trench coat and tan boots hands a pear to the scruffy dog wearing an orange bandana who drops it slightly and looks down.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "That joke cut to the quick.",
+     "after": "the scruffy dog wearing an orange bandana picks up the pear and sits closer to the reporter woman in a red trench coat and tan boots."
+    }
    ]
   },
   "bai758e": {
@@ -890,11 +1011,11 @@
       "biscuit_b32"
      ],
      "ref": null,
-     "img": "at the playground, the slim girl in a purple cardigan and tan shirt pushes the scruffy dog wearing an orange bandana on a swing while the scruffy dog wearing an orange bandana looks up at the sky with a silly expression.; exactly one person and one dog",
-     "before": "the slim girl in a purple cardigan and tan shirt stands behind the swing and pushes the scruffy dog wearing an orange bandana gently.",
+     "img": "at the playground, the slim girl in a purple cardigan and tan shirt holds the scruffy dog wearing an orange bandana at the playground slide with a sad look; exactly one person and one dog",
+     "before": "the slim girl in a purple cardigan and tan shirt stands still holding the dog near the slide base",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "I hate to leave with a heavy heart.",
-     "after": "the scruffy dog wearing an orange bandana jumps off the swing and spins around happily."
+     "after": "the slim girl in a purple cardigan and tan shirt looks down at the scruffy dog wearing an orange bandana with a frown"
     }
    ],
    "heads": [
@@ -917,6 +1038,28 @@
    ],
    "review": [
     "line 4: The sentence 'I hate to leave with a heavy heart' is grammatically awkward and unnatural for a child; native speakers would say 'I hate leaving' or 'I don't want to leave'. Additionally, the s"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ivy_b32",
+      "biscuit_b32"
+     ],
+     "ref": null,
+     "img": "at the playground, the slim girl in a purple cardigan and tan shirt pushes the scruffy dog wearing an orange bandana on a swing while the scruffy dog wearing an orange bandana looks up at the sky with a silly expression.; exactly one person and one dog",
+     "before": "the slim girl in a purple cardigan and tan shirt stands behind the swing and pushes the scruffy dog wearing an orange bandana gently.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I hate to leave with a heavy heart.",
+     "after": "the scruffy dog wearing an orange bandana jumps off the swing and spins around happily."
+    }
    ]
   },
   "bai759c": {
@@ -1332,11 +1475,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the tall grandfather in a mustard cap and cream sweater and the slim girl in a purple cardigan and tan shirt lean close together whispering as the tall grandfather in a mustard cap and cream sweater gently pushes the paper back into his pocket; exactly two people",
-     "before": "the slim girl in a purple cardigan and tan shirt glances around the room suspiciously.",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the tall grandfather in a mustard cap and cream sweater tucks the paper in his pocket and the slim girl in a purple cardigan and tan shirt presses a finger to her lips; exactly two people",
+     "before": "the tall grandfather in a mustard cap and cream sweater holds the paper and smiles",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Let us keep this news under my hat.",
-     "after": "the slim girl in a purple cardigan and tan shirt nods and winks at the tall grandfather in a mustard cap and cream sweater."
+     "after": "the slim girl in a purple cardigan and tan shirt nods and smiles back"
     },
     {
      "who": [
@@ -1371,6 +1514,25 @@
    ],
    "review": [
     "line 4: The idiom 'keep something under one's hat' means to keep a secret, but Ivy says 'I will keep the gift under my hat,' which literally implies hiding the physical gift under her hat. This create"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the tall grandfather in a mustard cap and cream sweater and the slim girl in a purple cardigan and tan shirt lean close together whispering as the tall grandfather in a mustard cap and cream sweater gently pushes the paper back into his pocket; exactly two people",
+     "before": "the slim girl in a purple cardigan and tan shirt glances around the room suspiciously.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Let us keep this news under my hat.",
+     "after": "the slim girl in a purple cardigan and tan shirt nods and winks at the tall grandfather in a mustard cap and cream sweater."
+    }
    ]
   },
   "bai760d": {
@@ -1629,11 +1791,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a blue denim apron and lavender blouse watches the sturdy boy in a pink striped shirt and charcoal shorts play with a toy race car where the sturdy boy in a pink striped shirt and charcoal shorts uses a small stick to hold the car down so it never moves back.; exactly two people",
-     "before": "the sturdy boy in a pink striped shirt and charcoal shorts tries to roll the car but it won't go forward.",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a blue denim apron and lavender blouse watches the sturdy boy in a pink striped shirt and charcoal shorts hold a small toy car with a stick on the trail; exactly two people",
+     "before": "the sturdy boy in a pink striped shirt and charcoal shorts grips the car and stick",
      "voice": "a soft cheerful elderly American woman",
      "en": "Don't put your thumb on the scale.",
-     "after": "the sturdy boy in a pink striped shirt and charcoal shorts removes the stick and the car rolls freely."
+     "after": "the round grandmother in a blue denim apron and lavender blouse shakes head"
     },
     {
      "who": [
@@ -1642,11 +1804,11 @@
       "marcus_b32"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the relaxed man in a turquoise polo and charcoal jeans watches the round grandmother in a blue denim apron and lavender blouse and the sturdy boy in a pink striped shirt and charcoal shorts play a marble game where the round grandmother in a blue denim apron and lavender blouse secretly pushes a marble to the winning spot with her hand while the sturdy boy in a pink striped shirt and charcoal shorts looks confused.; exactly three people",
-     "before": "the round grandmother in a blue denim apron and lavender blouse smiles and points to the marble that just moved.",
+     "img": "in a sunny school classroom, the relaxed man in a turquoise polo and charcoal jeans watches the round grandmother in a blue denim apron and lavender blouse push a marble toward the sturdy boy in a pink striped shirt and charcoal shorts who looks confused; exactly three people",
+     "before": "The marble sits near the round grandmother in a blue denim apron and lavender blouse's hand",
      "voice": "a laid-back low-voiced American man",
      "en": "He is putting a thumb on the scale.",
-     "after": "the round grandmother in a blue denim apron and lavender blouse laughs and moves the marble to the center fairly."
+     "after": "the sturdy boy in a pink striped shirt and charcoal shorts looks at the marble with confusion"
     }
    ],
    "heads": [
@@ -1671,6 +1833,47 @@
     "line 3: The idiom 'put your thumb on the scale' is used as a warning against cheating, but the sentence structure 'Don't put your thumb on the scale' is slightly unnatural for a child's direct instruc",
     "line 4: The phrase 'putting a thumb on the scale' is missing the article 'the' in the standard idiom 'putting his/her thumb on the scale' or 'putting a thumb on the scale' (which is acceptable but les",
     "line 2: The explanation 'That rock makes the path unfair' does not clearly explain the idiom 'thumb on the scale' (which means manipulating a situation to favor one side). The scene shows an accidenta"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a blue denim apron and lavender blouse watches the sturdy boy in a pink striped shirt and charcoal shorts play with a toy race car where the sturdy boy in a pink striped shirt and charcoal shorts uses a small stick to hold the car down so it never moves back.; exactly two people",
+     "before": "the sturdy boy in a pink striped shirt and charcoal shorts tries to roll the car but it won't go forward.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Don't put your thumb on the scale.",
+     "after": "the sturdy boy in a pink striped shirt and charcoal shorts removes the stick and the car rolls freely."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "june_b32",
+      "oscar_b32",
+      "marcus_b32"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the relaxed man in a turquoise polo and charcoal jeans watches the round grandmother in a blue denim apron and lavender blouse and the sturdy boy in a pink striped shirt and charcoal shorts play a marble game where the round grandmother in a blue denim apron and lavender blouse secretly pushes a marble to the winning spot with her hand while the sturdy boy in a pink striped shirt and charcoal shorts looks confused.; exactly three people",
+     "before": "the round grandmother in a blue denim apron and lavender blouse smiles and points to the marble that just moved.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "He is putting a thumb on the scale.",
+     "after": "the round grandmother in a blue denim apron and lavender blouse laughs and moves the marble to the center fairly."
+    }
    ]
   },
   "bai756e": {
@@ -1927,11 +2130,11 @@
       "hobbs_b32"
      ],
      "ref": null,
-     "img": "at the playground, the produce seller in a cream shirt and olive apron helps the woman in a royal blue blazer and denim jeans climb the slide, then whispers something that makes the woman in a royal blue blazer and denim jeans blush and look down at the ground.; exactly two people",
-     "before": "the produce seller in a cream shirt and olive apron leans in close to whisper to the woman in a royal blue blazer and denim jeans.",
+     "img": "at the playground, the produce seller in a cream shirt and olive apron and the woman in a royal blue blazer and denim jeans stand near a slide at the playground; exactly two people",
+     "before": "the produce seller in a cream shirt and olive apron speaks to the woman in a royal blue blazer and denim jeans",
      "voice": "a booming cheerful American market trader",
      "en": "You look tall for your age.",
-     "after": "the woman in a royal blue blazer and denim jeans hugs the produce seller in a cream shirt and olive apron tightly but looks confused."
+     "after": "the woman in a royal blue blazer and denim jeans blushes and looks down"
     },
     {
      "who": [],
@@ -1977,6 +2180,29 @@
    "review": [
     "line 3: The sentence 'You built that backhanded compliment so quickly' uses the idiom as a literal object (a physical thing that can be built), which contradicts the definition of a remark. A child ca",
     "line 4: The sentence 'That is a backhanded compliment to your car' incorrectly applies the idiom to an object (the car). A backhanded compliment is a spoken remark, not a physical object. Better sente"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "claire_b32",
+      "hobbs_b32"
+     ],
+     "ref": null,
+     "img": "at the playground, the produce seller in a cream shirt and olive apron helps the woman in a royal blue blazer and denim jeans climb the slide, then whispers something that makes the woman in a royal blue blazer and denim jeans blush and look down at the ground.; exactly two people",
+     "before": "the produce seller in a cream shirt and olive apron leans in close to whisper to the woman in a royal blue blazer and denim jeans.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You look tall for your age.",
+     "after": "the woman in a royal blue blazer and denim jeans hugs the produce seller in a cream shirt and olive apron tightly but looks confused."
+    }
    ]
   },
   "bai757c": {

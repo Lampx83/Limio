@@ -395,11 +395,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: the young Black woman in a pink tank top and the lively parrot with a yellow bandana race toy cars again, this time the lively parrot with a yellow bandana's car stops just before the line while the young Black woman in a pink tank top's car stops past it.; exactly one person and one parrot",
-     "before": "the young Black woman in a pink tank top and the lively parrot with a yellow bandana push their cars toward the finish line simultaneously.",
+     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: the young Black woman in a pink tank top and the lively parrot with a yellow bandana watch a toy car stop just ahead of another toy car at the finish line; exactly one person and one parrot",
+     "before": "the young Black woman in a pink tank top and the lively parrot with a yellow bandana hold the cars near the line",
      "voice": "a confident young American woman, lively voice",
      "en": "I won by a nose today.",
-     "after": "the lively parrot with a yellow bandana jumps up and down excitedly."
+     "after": "the young Black woman in a pink tank top smiles while the lively parrot with a yellow bandana looks surprised"
     },
     {
      "who": [
@@ -431,6 +431,25 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: the young Black woman in a pink tank top and the lively parrot with a yellow bandana race toy cars again, this time the lively parrot with a yellow bandana's car stops just before the line while the young Black woman in a pink tank top's car stops past it.; exactly one person and one parrot",
+     "before": "the young Black woman in a pink tank top and the lively parrot with a yellow bandana push their cars toward the finish line simultaneously.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I won by a nose today.",
+     "after": "the lively parrot with a yellow bandana jumps up and down excitedly."
+    }
    ]
   },
   "bai767e": {
@@ -534,11 +553,11 @@
       "harper_b34"
      ],
      "ref": null,
-     "img": "in a flower garden, the little curly-haired girl in a gray corduroy dress stands back looking shy while the tall upright woman in an orange blazer points to a bright flower the little curly-haired girl in a gray corduroy dress is ignoring.; exactly two people",
-     "before": "the little curly-haired girl in a gray corduroy dress looks down at the ground while the tall upright woman in an orange blazer gestures toward the bloom.",
+     "img": "in a flower garden, the little curly-haired girl in a gray corduroy dress takes the bright flower the tall upright woman in an orange blazer holds in the flower garden; exactly two people",
+     "before": "the little curly-haired girl in a gray corduroy dress looks shyly at the ground",
      "voice": "a calm authoritative older American woman",
      "en": "The brave get the nice flowers.",
-     "after": "the little curly-haired girl in a gray corduroy dress walks forward and smells the flower with a big smile."
+     "after": "the little curly-haired girl in a gray corduroy dress smiles and accepts the flower"
     },
     {
      "who": [],
@@ -600,6 +619,26 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Fortune favors the bold today.",
      "after": "the little curly-haired girl in a gray corduroy dress catches the ball and jumps for joy."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "rosie_b34",
+      "harper_b34"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the little curly-haired girl in a gray corduroy dress stands back looking shy while the tall upright woman in an orange blazer points to a bright flower the little curly-haired girl in a gray corduroy dress is ignoring.; exactly two people",
+     "before": "the little curly-haired girl in a gray corduroy dress looks down at the ground while the tall upright woman in an orange blazer gestures toward the bloom.",
+     "voice": "a calm authoritative older American woman",
+     "en": "The brave get the nice flowers.",
+     "after": "the little curly-haired girl in a gray corduroy dress walks forward and smells the flower with a big smile."
     }
    ]
   },
@@ -723,11 +762,11 @@
       "leo_b34"
      ],
      "ref": null,
-     "img": "at the playground, the tall lanky young man in a mustard shirt holds out a colorful frisbee to the small round grandmother in a green cardigan while sitting on a bench, but the frisbee slips from the tall lanky young man in a mustard shirt's hand and rolls away before the small round grandmother in a green cardigan can grab it.; exactly two people",
-     "before": "the tall lanky young man in a mustard shirt tries to hand the frisbee to the small round grandmother in a green cardigan who is looking away at a squirrel.",
+     "img": "at the playground, the tall lanky young man in a mustard shirt lets a colorful frisbee slip from hand near the small round grandmother in a green cardigan on a playground bench; exactly two people",
+     "before": "the tall lanky young man in a mustard shirt holds frisbee near the small round grandmother in a green cardigan who hesitates",
      "voice": "a soft cheerful elderly American woman",
      "en": "Wait too long and the chance is gone.",
-     "after": "the small round grandmother in a green cardigan sighs and pats the tall lanky young man in a mustard shirt's arm as the tall lanky young man in a mustard shirt chases the frisbee."
+     "after": "the small round grandmother in a green cardigan looks at rolling frisbee with regret"
     },
     {
      "who": [],
@@ -772,6 +811,28 @@
    ],
    "review": [
     "the answer was not valid JSON: Expecting ',' delimiter: line 1 column 1868 (char 1867)"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "june_b34",
+      "leo_b34"
+     ],
+     "ref": null,
+     "img": "at the playground, the tall lanky young man in a mustard shirt holds out a colorful frisbee to the small round grandmother in a green cardigan while sitting on a bench, but the frisbee slips from the tall lanky young man in a mustard shirt's hand and rolls away before the small round grandmother in a green cardigan can grab it.; exactly two people",
+     "before": "the tall lanky young man in a mustard shirt tries to hand the frisbee to the small round grandmother in a green cardigan who is looking away at a squirrel.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Wait too long and the chance is gone.",
+     "after": "the small round grandmother in a green cardigan sighs and pats the tall lanky young man in a mustard shirt's arm as the tall lanky young man in a mustard shirt chases the frisbee."
+    }
    ]
   },
   "bai768c": {
@@ -875,20 +936,20 @@
       "maya_b34"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the tall bearded grandfather in a sky blue polo and the young Black woman in a pink tank top sit on the porch steps watching the tall bearded grandfather in a sky blue polo toss a soft blue ball toward a small, invisible gap in the railing.; exactly two people",
-     "before": "the tall bearded grandfather in a sky blue polo pauses mid-throw and tilts his head to inspect the gap.",
+     "img": "on the wooden front porch, the tall bearded grandfather in a sky blue polo sits with the young Black woman in a pink tank top on the porch steps holding a soft blue ball near the railing; exactly two people",
+     "before": "the tall bearded grandfather in a sky blue polo points to the railing gap",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Check the way before you jump.",
-     "after": "the young Black woman in a pink tank top nods and catches the ball."
+     "after": "the young Black woman in a pink tank top nods and smiles"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a sky blue polo and the young Black woman in a pink tank top watch the tall bearded grandfather in a sky blue polo prepare to hop over a large, soft pile of hay bales stacked to block a deep garden pit.; exactly two people",
-     "before": "the tall bearded grandfather in a sky blue polo crouches low to measure the distance and checks the soft landing spot.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a sky blue polo sits with the young Black woman in a pink tank top on the wooden front porch holding a soft blue ball; exactly two people",
+     "before": "the tall bearded grandfather in a sky blue polo pauses and points at the ball",
      "voice": "a confident young American woman, lively voice",
      "en": "You must look before you leap.",
-     "after": "the tall bearded grandfather in a sky blue polo hops safely onto the hay and laughs."
+     "after": "the young Black woman in a pink tank top nods and smiles at the ball"
     },
     {
      "who": [
@@ -897,11 +958,11 @@
       "pepper_b34"
      ],
      "ref": null,
-     "img": "in the cozy public library, the lively parrot with a yellow bandana balances on a stack of books while the tall bearded grandfather in a sky blue polo and the young Black woman in a pink tank top watch the lively parrot with a yellow bandana gently hop from one soft pillow to another.; exactly two people and one parrot",
-     "before": "the lively parrot with a yellow bandana spreads wings and pecks at the air above the pillows.",
+     "img": "in the cozy public library, the tall bearded grandfather in a sky blue polo and the young Black woman in a pink tank top watch the lively parrot with a yellow bandana hop from a soft pillow to a stack of books; exactly two people and one parrot",
+     "before": "parrot balances on books",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "He will look before he leaps.",
-     "after": "the lively parrot with a yellow bandana lands safely and fluffs feathers."
+     "after": "the tall bearded grandfather in a sky blue polo and the young Black woman in a pink tank top smile"
     }
    ],
    "heads": [
@@ -921,6 +982,66 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "arthur_b34",
+      "maya_b34"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tall bearded grandfather in a sky blue polo and the young Black woman in a pink tank top sit on the porch steps watching the tall bearded grandfather in a sky blue polo toss a soft blue ball toward a small, invisible gap in the railing.; exactly two people",
+     "before": "the tall bearded grandfather in a sky blue polo pauses mid-throw and tilts his head to inspect the gap.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Check the way before you jump.",
+     "after": "the young Black woman in a pink tank top nods and catches the ball."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a sky blue polo and the young Black woman in a pink tank top watch the tall bearded grandfather in a sky blue polo prepare to hop over a large, soft pile of hay bales stacked to block a deep garden pit.; exactly two people",
+     "before": "the tall bearded grandfather in a sky blue polo crouches low to measure the distance and checks the soft landing spot.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You must look before you leap.",
+     "after": "the tall bearded grandfather in a sky blue polo hops safely onto the hay and laughs."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "arthur_b34",
+      "maya_b34",
+      "pepper_b34"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the lively parrot with a yellow bandana balances on a stack of books while the tall bearded grandfather in a sky blue polo and the young Black woman in a pink tank top watch the lively parrot with a yellow bandana gently hop from one soft pillow to another.; exactly two people and one parrot",
+     "before": "the lively parrot with a yellow bandana spreads wings and pecks at the air above the pillows.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "He will look before he leaps.",
+     "after": "the lively parrot with a yellow bandana lands safely and fluffs feathers."
+    }
    ]
   },
   "bai769f": {
@@ -970,11 +1091,11 @@
       "rosie_b34"
      ],
      "ref": null,
-     "img": "in the garage workshop, the tall upright woman in an orange blazer and the tall lanky young man in a mustard shirt watch as the little curly-haired girl in a gray corduroy dress happily grabs a red ball from a table and rolls it away while the tall lanky young man in a mustard shirt points to the empty spot.; exactly three people",
-     "before": "the little curly-haired girl in a gray corduroy dress runs into the frame and snatches a ball from the table.",
+     "img": "in the garage workshop, the tall upright woman in an orange blazer and the tall lanky young man in a mustard shirt watch the little curly-haired girl in a gray corduroy dress roll a red ball on the floor near empty shelves; exactly three people",
+     "before": "the little curly-haired girl in a gray corduroy dress holds the ball",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "That red ball flies off the shelves.",
-     "after": "the little curly-haired girl in a gray corduroy dress giggles and gives a thumbs-up to the tall lanky young man in a mustard shirt."
+     "after": "the tall lanky young man in a mustard shirt points to empty shelf"
     }
    ],
    "heads": [
@@ -997,6 +1118,29 @@
    ],
    "review": [
     "line 2: The sentence 'Everyone buys these before they are made' describes pre-orders or extreme demand that prevents production, which is not the definition of 'fly off the shelves' (selling quickly a"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "harper_b34",
+      "leo_b34",
+      "rosie_b34"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall upright woman in an orange blazer and the tall lanky young man in a mustard shirt watch as the little curly-haired girl in a gray corduroy dress happily grabs a red ball from a table and rolls it away while the tall lanky young man in a mustard shirt points to the empty spot.; exactly three people",
+     "before": "the little curly-haired girl in a gray corduroy dress runs into the frame and snatches a ball from the table.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "That red ball flies off the shelves.",
+     "after": "the little curly-haired girl in a gray corduroy dress giggles and gives a thumbs-up to the tall lanky young man in a mustard shirt."
+    }
    ]
   },
   "bai770a": {
@@ -1096,6 +1240,72 @@
       "june_b34"
      ],
      "ref": null,
+     "img": "at the town park by the duck pond, the small round grandmother in a green cardigan hands a wet rubber ducky to the lanky fifteen-year-old boy in a lavender graphic tee at the park; exactly two people",
+     "before": "the lanky fifteen-year-old boy in a lavender graphic tee holds an empty fishing rod and looks confused",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Take what you are given.",
+     "after": "the lanky fifteen-year-old boy in a lavender graphic tee smiles at the ducky"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the lanky fifteen-year-old boy in a lavender graphic tee and the small round grandmother in a green cardigan share the wet rubber ducky at the pond; exactly two people",
+     "before": "the small round grandmother in a green cardigan offers the ducky to the lanky fifteen-year-old boy in a lavender graphic tee",
+     "voice": "a dry bored American teenage boy",
+     "en": "Beggars can't be choosers so eat this pizza.",
+     "after": "the lanky fifteen-year-old boy in a lavender graphic tee accepts the ducky gently"
+    },
+    {
+     "who": [
+      "jasper_b34",
+      "june_b34"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the lanky fifteen-year-old boy in a lavender graphic tee hands a smooth blue glass piece to the small round grandmother in a green cardigan on the sand; exactly two people",
+     "before": "the lanky fifteen-year-old boy in a lavender graphic tee lifts the glass toward the small round grandmother in a green cardigan",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Beggars can't be choosers so use the glass.",
+     "after": "the small round grandmother in a green cardigan reaches out to take the glass"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'beggars can't be choosers' means you must accept what is offered when you are in need. In this scene, Jasper (who has pizza) is offering food to June (who has a cracker). June is no",
+    "line 4: Similar to line 3, the idiom is misapplied. Jasper and June are building a sandcastle together. Jasper discards a rock, and June offers a glass piece. This is a cooperative exchange of materia"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      3
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "jasper_b34",
+      "june_b34"
+     ],
+     "ref": null,
      "img": "at the town park by the duck pond, the small round grandmother in a green cardigan hands the lanky fifteen-year-old boy in a lavender graphic tee a wet rubber ducky while the lanky fifteen-year-old boy in a lavender graphic tee holds an empty fishing rod; the lanky fifteen-year-old boy in a lavender graphic tee looks at the ducky with a confused face then smiles.; exactly two people",
      "before": "the lanky fifteen-year-old boy in a lavender graphic tee looks at the empty rod then at the wet ducky in the small round grandmother in a green cardigan's hand.",
      "voice": "a soft cheerful elderly American woman",
@@ -1103,6 +1313,15 @@
      "after": "the lanky fifteen-year-old boy in a lavender graphic tee hugs the rubber ducky and wiggles it happily near the ducks."
     },
     {
+     "i": 2,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
      "who": [],
      "ref": "F",
      "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the lanky fifteen-year-old boy in a lavender graphic tee sits on a bench eating a large slice of pizza while the small round grandmother in a green cardigan sits nearby eating a small dry cracker; the lanky fifteen-year-old boy in a lavender graphic tee offers the rest of the pizza to the small round grandmother in a green cardigan.; exactly two people",
@@ -1112,6 +1331,15 @@
      "after": "the small round grandmother in a green cardigan takes a bite of the pizza and smiles while the ducks watch."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
      "who": [
       "jasper_b34",
       "june_b34"
@@ -1123,28 +1351,6 @@
      "en": "Beggars can't be choosers so use the glass.",
      "after": "the lanky fifteen-year-old boy in a lavender graphic tee places the glass in the hole and they both clap their hands."
     }
-   ],
-   "heads": [
-    [
-     2,
-     0
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     2,
-     0
-    ]
-   ],
-   "review": [
-    "line 3: The idiom 'beggars can't be choosers' means you must accept what is offered when you are in need. In this scene, Jasper (who has pizza) is offering food to June (who has a cracker). June is no",
-    "line 4: Similar to line 3, the idiom is misapplied. Jasper and June are building a sandcastle together. Jasper discards a rock, and June offers a glass piece. This is a cooperative exchange of materia"
    ]
   },
   "bai770d": {
@@ -1321,11 +1527,11 @@
       "biscuit_b34"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the little curly-haired girl in a gray corduroy dress holds two different snacks in one hand and offers them to the scruffy mongrel dog with a white bandana while the scruffy mongrel dog with a white bandana wags its tail eagerly.; exactly one person and one dog",
-     "before": "the little curly-haired girl in a gray corduroy dress shows two snack packages to the scruffy mongrel dog with a white bandana and smiles.",
+     "img": "at the bus stop on a sunny street, the little curly-haired girl in a gray corduroy dress offers one snack to the scruffy mongrel dog with a white bandana; exactly one person and one dog",
+     "before": "the little curly-haired girl in a gray corduroy dress lifts the snack and the scruffy mongrel dog with a white bandana approaches",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Doing two things with one snack.",
-     "after": "the scruffy mongrel dog with a white bandana happily takes both snacks at the same time."
+     "after": "the scruffy mongrel dog with a white bandana licks the snack and wags tail"
     },
     {
      "who": [],
@@ -1369,6 +1575,28 @@
    ],
    "review": [
     "line 2: The explanation 'Doing two things with one snack' is grammatically incomplete and does not clearly convey the idiom's meaning of accomplishing two tasks with a single action. A better sentence"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "rosie_b34",
+      "biscuit_b34"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the little curly-haired girl in a gray corduroy dress holds two different snacks in one hand and offers them to the scruffy mongrel dog with a white bandana while the scruffy mongrel dog with a white bandana wags its tail eagerly.; exactly one person and one dog",
+     "before": "the little curly-haired girl in a gray corduroy dress shows two snack packages to the scruffy mongrel dog with a white bandana and smiles.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Doing two things with one snack.",
+     "after": "the scruffy mongrel dog with a white bandana happily takes both snacks at the same time."
+    }
    ]
   },
   "bai766a": {
@@ -1554,11 +1782,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tall bearded grandfather in a sky blue polo hands a shiny gold coin to the plump ginger cat with a purple collar and the plump ginger cat with a purple collar tucks it inside a soft toy on the table while the tall bearded grandfather in a sky blue polo smiles.; exactly one person and one cat",
-     "before": "the tall bearded grandfather in a sky blue polo holds out a coin, the plump ginger cat with a purple collar jumps to grab it, the tall bearded grandfather in a sky blue polo watches the plump ginger cat with a purple collar hide the coin in the toy.",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tall bearded grandfather in a sky blue polo holds the coin near the plump ginger cat with a purple collar's soft toy on the table; exactly one person and one cat",
+     "before": "the tall bearded grandfather in a sky blue polo points to the coin with a smile",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "You can't take that coin.",
-     "after": "the tall bearded grandfather in a sky blue polo laughs as the plump ginger cat with a purple collar plays with the toy, the plump ginger cat with a purple collar bats the toy on the table."
+     "after": "the plump ginger cat with a purple collar paws at the toy gently"
     },
     {
      "who": [
@@ -1594,6 +1822,26 @@
    ],
    "review": [
     "line 3: The idiom 'You can't take it with you' implies that wealth is useless after death, but the scene shows Arthur giving a coin to a toy while alive. This contradicts the lesson's definition (enjo"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tall bearded grandfather in a sky blue polo hands a shiny gold coin to the plump ginger cat with a purple collar and the plump ginger cat with a purple collar tucks it inside a soft toy on the table while the tall bearded grandfather in a sky blue polo smiles.; exactly one person and one cat",
+     "before": "the tall bearded grandfather in a sky blue polo holds out a coin, the plump ginger cat with a purple collar jumps to grab it, the tall bearded grandfather in a sky blue polo watches the plump ginger cat with a purple collar hide the coin in the toy.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You can't take that coin.",
+     "after": "the tall bearded grandfather in a sky blue polo laughs as the plump ginger cat with a purple collar plays with the toy, the plump ginger cat with a purple collar bats the toy on the table."
+    }
    ]
   },
   "bai769a": {
@@ -1816,11 +2064,11 @@
       "june_b34"
      ],
      "ref": null,
-     "img": "in the school gym, the tall upright woman in an orange blazer stands next to the small round grandmother in a green cardigan who is wearing a cape and holding a large soft ball, while the tall upright woman in an orange blazer gives a thumbs up.; exactly two people",
-     "before": "the small round grandmother in a green cardigan winds up to roll the soft ball while the tall upright woman in an orange blazer watches with an excited smile.",
+     "img": "in the school gym, the tall upright woman in an orange blazer gives a thumbs up to the small round grandmother in a green cardigan who wears a cape and holds a soft ball; exactly two people",
+     "before": "the small round grandmother in a green cardigan holds the soft ball while the tall upright woman in an orange blazer smiles nearby",
      "voice": "a calm authoritative older American woman",
      "en": "You are going to bowl over everyone here.",
-     "after": "the small round grandmother in a green cardigan laughs and rolls the ball gently toward the camera."
+     "after": "the tall upright woman in an orange blazer beams as the small round grandmother in a green cardigan laughs with the ball"
     }
    ],
    "heads": [
@@ -1840,6 +2088,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "harper_b34",
+      "june_b34"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall upright woman in an orange blazer stands next to the small round grandmother in a green cardigan who is wearing a cape and holding a large soft ball, while the tall upright woman in an orange blazer gives a thumbs up.; exactly two people",
+     "before": "the small round grandmother in a green cardigan winds up to roll the soft ball while the tall upright woman in an orange blazer watches with an excited smile.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You are going to bowl over everyone here.",
+     "after": "the small round grandmother in a green cardigan laughs and rolls the ball gently toward the camera."
+    }
    ]
   },
   "bai766c": {
@@ -1876,11 +2146,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the short sturdy nine-year-old boy in red overalls holds a deflated balloon and looks at the lanky fifteen-year-old boy in a lavender graphic tee with wide eyes, the lanky fifteen-year-old boy in a lavender graphic tee points at the knot in the string.; exactly two people",
-     "before": "the short sturdy nine-year-old boy in red overalls tries to untie the balloon string with both hands.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the short sturdy nine-year-old boy in red overalls and the lanky fifteen-year-old boy in a lavender graphic tee struggle with a tangled kite string; exactly two people",
+     "before": "the short sturdy nine-year-old boy in red overalls and the lanky fifteen-year-old boy in a lavender graphic tee look confused at the knot",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I am at my wits' end with this.",
-     "after": "the short sturdy nine-year-old boy in red overalls gives up and sits on the grass."
+     "after": "the lanky fifteen-year-old boy in a lavender graphic tee shakes head at the knot"
     },
     {
      "who": [
@@ -1907,12 +2177,31 @@
     ],
     [
      2,
-     2
+     0
     ],
     [
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the short sturdy nine-year-old boy in red overalls holds a deflated balloon and looks at the lanky fifteen-year-old boy in a lavender graphic tee with wide eyes, the lanky fifteen-year-old boy in a lavender graphic tee points at the knot in the string.; exactly two people",
+     "before": "the short sturdy nine-year-old boy in red overalls tries to untie the balloon string with both hands.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I am at my wits' end with this.",
+     "after": "the short sturdy nine-year-old boy in red overalls gives up and sits on the grass."
+    }
    ]
   },
   "bai766d": {
@@ -1940,20 +2229,20 @@
       "arthur_b34"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the little curly-haired girl in a gray corduroy dress hands a giant frosted cake to the tall bearded grandfather in a sky blue polo, who looks at it with wide eyes before the tall bearded grandfather in a sky blue polo smiles and shakes his head.; exactly two people",
-     "before": "the little curly-haired girl in a gray corduroy dress walks in holding the cake, the tall bearded grandfather in a sky blue polo stands behind the counter looking at a tray of cookies.",
+     "img": "in a small warm bakery, the little curly-haired girl in a gray corduroy dress hands a toy cake to the tall bearded grandfather in a sky blue polo who looks at it with wide eyes; exactly two people",
+     "before": "the little curly-haired girl in a gray corduroy dress holds the toy cake out",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "That surprise really shocked you.",
-     "after": "the tall bearded grandfather in a sky blue polo puts a hand on his hat and nods at the cake."
+     "after": "the tall bearded grandfather in a sky blue polo smiles and shakes his head"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a gray corduroy dress places a hidden squeaky toy inside a box for the tall bearded grandfather in a sky blue polo to open, and the tall bearded grandfather in a sky blue polo jumps back with a surprised laugh.; exactly two people",
-     "before": "the little curly-haired girl in a gray corduroy dress pushes the box toward the tall bearded grandfather in a sky blue polo, the tall bearded grandfather in a sky blue polo reaches out slowly with his cap on.",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a gray corduroy dress hands a toy cake to the tall bearded grandfather in a sky blue polo in a small warm bakery; exactly two people",
+     "before": "the little curly-haired girl in a gray corduroy dress holds the toy cake out to the tall bearded grandfather in a sky blue polo",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "That toy really threw me for a loop.",
-     "after": "the tall bearded grandfather in a sky blue polo takes the toy out and shows it to the little curly-haired girl in a gray corduroy dress with a grin."
+     "after": "the tall bearded grandfather in a sky blue polo looks at the toy cake with wide eyes"
     },
     {
      "who": [
@@ -1986,6 +2275,45 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "rosie_b34",
+      "arthur_b34"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the little curly-haired girl in a gray corduroy dress hands a giant frosted cake to the tall bearded grandfather in a sky blue polo, who looks at it with wide eyes before the tall bearded grandfather in a sky blue polo smiles and shakes his head.; exactly two people",
+     "before": "the little curly-haired girl in a gray corduroy dress walks in holding the cake, the tall bearded grandfather in a sky blue polo stands behind the counter looking at a tray of cookies.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "That surprise really shocked you.",
+     "after": "the tall bearded grandfather in a sky blue polo puts a hand on his hat and nods at the cake."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a gray corduroy dress places a hidden squeaky toy inside a box for the tall bearded grandfather in a sky blue polo to open, and the tall bearded grandfather in a sky blue polo jumps back with a surprised laugh.; exactly two people",
+     "before": "the little curly-haired girl in a gray corduroy dress pushes the box toward the tall bearded grandfather in a sky blue polo, the tall bearded grandfather in a sky blue polo reaches out slowly with his cap on.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "That toy really threw me for a loop.",
+     "after": "the tall bearded grandfather in a sky blue polo takes the toy out and shows it to the little curly-haired girl in a gray corduroy dress with a grin."
+    }
    ]
   },
   "bai769b": {
@@ -2245,11 +2573,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a sky blue polo picks up a shiny gold coin from the floor that the short sturdy nine-year-old boy in red overalls dropped, then the tall bearded grandfather in a sky blue polo drops it right back in a pile of leaves outside the window.; exactly two people",
-     "before": "the tall bearded grandfather in a sky blue polo spots the coin on the floor and picks it up with a grin.",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a sky blue polo and the short sturdy nine-year-old boy in red overalls watch a shiny gold coin roll across the classroom floor; exactly two people",
+     "before": "the coin is held",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "The coin came easy, let it go easy.",
-     "after": "the short sturdy nine-year-old boy in red overalls giggles and watches the coin roll away as the tall bearded grandfather in a sky blue polo shakes his head playfully."
+     "after": "both shrug at the lost coin"
     },
     {
      "who": [
@@ -2258,11 +2586,11 @@
       "marmalade_b34"
      ],
      "ref": null,
-     "img": "in a cozy living room, the plump ginger cat with a purple collar jumps onto the short sturdy nine-year-old boy in red overalls's lap to grab a toy car, the tall bearded grandfather in a sky blue polo places the car there, and the plump ginger cat with a purple collar immediately drops it on the floor before pouncing on it.; exactly two people and one cat",
-     "before": "the tall bearded grandfather in a sky blue polo hands the toy car to the short sturdy nine-year-old boy in red overalls while the plump ginger cat with a purple collar waits patiently on the rug.",
+     "img": "in a cozy living room, the tall bearded grandfather in a sky blue polo hands the short sturdy nine-year-old boy in red overalls a toy car that the plump ginger cat with a purple collar immediately knocks to the floor; exactly two people and one cat",
+     "before": "the tall bearded grandfather in a sky blue polo holds the car and the short sturdy nine-year-old boy in red overalls reaches up",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "The toy came easy, now it goes easy.",
-     "after": "the short sturdy nine-year-old boy in red overalls laughs and pets the plump ginger cat with a purple collar while the plump ginger cat with a purple collar rolls over with the toy car."
+     "after": "the plump ginger cat with a purple collar bats the car away and the short sturdy nine-year-old boy in red overalls looks down"
     }
    ],
    "heads": [
@@ -2286,6 +2614,47 @@
    "review": [
     "line 3: The sentence 'The coin came easy, let it go easy' is not a natural or grammatical way to use the idiom in this context. A native speaker would say 'It came easy, so it went easy' or 'Easy come",
     "line 4: The sentence 'The toy came easy, now it goes easy' is unnatural phrasing. The correct usage of the idiom is 'Easy come, easy go.' Furthermore, the scene describes the toy being placed there by"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a sky blue polo picks up a shiny gold coin from the floor that the short sturdy nine-year-old boy in red overalls dropped, then the tall bearded grandfather in a sky blue polo drops it right back in a pile of leaves outside the window.; exactly two people",
+     "before": "the tall bearded grandfather in a sky blue polo spots the coin on the floor and picks it up with a grin.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "The coin came easy, let it go easy.",
+     "after": "the short sturdy nine-year-old boy in red overalls giggles and watches the coin roll away as the tall bearded grandfather in a sky blue polo shakes his head playfully."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "arthur_b34",
+      "oscar_b34",
+      "marmalade_b34"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the plump ginger cat with a purple collar jumps onto the short sturdy nine-year-old boy in red overalls's lap to grab a toy car, the tall bearded grandfather in a sky blue polo places the car there, and the plump ginger cat with a purple collar immediately drops it on the floor before pouncing on it.; exactly two people and one cat",
+     "before": "the tall bearded grandfather in a sky blue polo hands the toy car to the short sturdy nine-year-old boy in red overalls while the plump ginger cat with a purple collar waits patiently on the rug.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "The toy came easy, now it goes easy.",
+     "after": "the short sturdy nine-year-old boy in red overalls laughs and pets the plump ginger cat with a purple collar while the plump ginger cat with a purple collar rolls over with the toy car."
+    }
    ]
   },
   "bai768d": {

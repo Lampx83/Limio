@@ -101,11 +101,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a green pinafore with khaki accents gives the scruffy mongrel wearing a navy and charcoal bandana a ball and points to a pile of toys, the scruffy mongrel wearing a navy and charcoal bandana pushes the ball back to the small round grandmother in a green pinafore with khaki accents.; exactly one person and one dog",
-     "before": "the small round grandmother in a green pinafore with khaki accents smiles and waits while the scruffy mongrel wearing a navy and charcoal bandana looks at the ball.",
+     "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a green pinafore with khaki accents holds a ball and the scruffy mongrel wearing a navy and charcoal bandana sits beside it on the sand; exactly one person and one dog",
+     "before": "the small round grandmother in a green pinafore with khaki accents extends the ball toward the scruffy mongrel wearing a navy and charcoal bandana",
      "voice": "a soft cheerful elderly American woman",
      "en": "I keep my word when I play.",
-     "after": "the small round grandmother in a green pinafore with khaki accents laughs and the scruffy mongrel wearing a navy and charcoal bandana brings the ball closer."
+     "after": "the scruffy mongrel wearing a navy and charcoal bandana nudges the ball back with a paw"
     },
     {
      "who": [
@@ -141,6 +141,26 @@
    ],
    "review": [
     "line 3: The situation does not match the meaning of the idiom. June gives a ball and Leo pushes it back; this describes a game of catch or returning an item, not fulfilling a specific promise. The sen"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a green pinafore with khaki accents gives the scruffy mongrel wearing a navy and charcoal bandana a ball and points to a pile of toys, the scruffy mongrel wearing a navy and charcoal bandana pushes the ball back to the small round grandmother in a green pinafore with khaki accents.; exactly one person and one dog",
+     "before": "the small round grandmother in a green pinafore with khaki accents smiles and waits while the scruffy mongrel wearing a navy and charcoal bandana looks at the ball.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I keep my word when I play.",
+     "after": "the small round grandmother in a green pinafore with khaki accents laughs and the scruffy mongrel wearing a navy and charcoal bandana brings the ball closer."
+    }
    ]
   },
   "bai636b": {
@@ -325,11 +345,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a lavender hoodie with tan stripes stands at the top of the slide, trembling, then turns around and walks away quickly, while the little curly girl in a turquoise jumper with charcoal details stands nearby; exactly two people",
-     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks down the slide, covers eyes with hands, and takes a few scared steps back.",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a lavender hoodie with tan stripes stands on the playground floor trembling and clutching the little curly girl in a turquoise jumper with charcoal details's hand while looking fearfully at the small slide; exactly two people",
+     "before": "the tiny chubby boy in a lavender hoodie with tan stripes hesitates near the slide entrance holding the little curly girl in a turquoise jumper with charcoal details's hand tightly.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "I think I will chicken out now.",
-     "after": "the tiny chubby boy in a lavender hoodie with tan stripes runs to sit on the grass while the little curly girl in a turquoise jumper with charcoal details watches with a shrug."
+     "after": "the tiny chubby boy in a lavender hoodie with tan stripes pulls back slightly from the slide while the little curly girl in a turquoise jumper with charcoal details watches calmly."
     },
     {
      "who": [
@@ -338,11 +358,11 @@
       "harper_b8"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the tiny chubby boy in a lavender hoodie with tan stripes reaches for a large jar of pickles, then pulls back and hides behind the upright woman in a royal blue blouse and cream skirt, and the little curly girl in a turquoise jumper with charcoal details stands close by and smiles; exactly three people",
-     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks at the jar, makes a scared face, and grabs the upright woman in a royal blue blouse and cream skirt's skirt.",
+     "img": "in a bright grocery store aisle, the tiny chubby boy in a lavender hoodie with tan stripes hides behind the upright woman in a royal blue blouse and cream skirt with the little curly girl in a turquoise jumper with charcoal details smiling near the large jar of pickles; exactly three people",
+     "before": "the tiny chubby boy in a lavender hoodie with tan stripes considers the jar",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "I am going to chicken out.",
-     "after": "the upright woman in a royal blue blouse and cream skirt laughs and puts the jar back on the shelf for the tiny chubby boy in a lavender hoodie with tan stripes."
+     "after": "the little curly girl in a turquoise jumper with charcoal details chuckles at the tiny chubby boy in a lavender hoodie with tan stripes"
     }
    ],
    "heads": [
@@ -362,6 +382,46 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a lavender hoodie with tan stripes stands at the top of the slide, trembling, then turns around and walks away quickly, while the little curly girl in a turquoise jumper with charcoal details stands nearby; exactly two people",
+     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks down the slide, covers eyes with hands, and takes a few scared steps back.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I think I will chicken out now.",
+     "after": "the tiny chubby boy in a lavender hoodie with tan stripes runs to sit on the grass while the little curly girl in a turquoise jumper with charcoal details watches with a shrug."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "alfie_b8",
+      "rosie_b8",
+      "harper_b8"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the tiny chubby boy in a lavender hoodie with tan stripes reaches for a large jar of pickles, then pulls back and hides behind the upright woman in a royal blue blouse and cream skirt, and the little curly girl in a turquoise jumper with charcoal details stands close by and smiles; exactly three people",
+     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks at the jar, makes a scared face, and grabs the upright woman in a royal blue blouse and cream skirt's skirt.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I am going to chicken out.",
+     "after": "the upright woman in a royal blue blouse and cream skirt laughs and puts the jar back on the shelf for the tiny chubby boy in a lavender hoodie with tan stripes."
+    }
    ]
   },
   "bai636e": {
@@ -540,11 +600,11 @@
       "leo_b8"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the tall lanky man in a gray vest and charcoal shirt watches the tall bearded grandfather in a yellow shirt and blue overalls drop a stack of three soft foam rings while the tall bearded grandfather in a yellow shirt and blue overalls takes a deep breath and turns red.; exactly two people",
-     "before": "the tall bearded grandfather in a yellow shirt and blue overalls smiles while holding the rings, then drops them slowly.",
+     "img": "on a grassy field beside plain striped tents and balloons, the tall lanky man in a gray vest and charcoal shirt watches the tall bearded grandfather in a yellow shirt and blue overalls drop three soft foam rings and turn red; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls holds the rings and takes a deep breath",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "He gets mad very fast.",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls stomps feet gently and waves hands in the air."
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls drops the rings and turns red while the tall lanky man in a gray vest and charcoal shirt looks on"
     },
     {
      "who": [],
@@ -561,11 +621,11 @@
       "leo_b8"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the tall lanky man in a gray vest and charcoal shirt watches the tall bearded grandfather in a yellow shirt and blue overalls step on a soft toy car and jump up shouting while the tall bearded grandfather in a yellow shirt and blue overalls shakes a soft hammer.; exactly two people",
-     "before": "the tall bearded grandfather in a yellow shirt and blue overalls steps carefully, then steps on the toy car.",
+     "img": "on a quiet city sidewalk, the tall bearded grandfather in a yellow shirt and blue overalls steps on a soft toy car and shakes a soft hammer near the tall lanky man in a gray vest and charcoal shirt while shouting; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls steps on the soft toy car.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "I am going to blow my top!",
-     "after": "the tall lanky man in a gray vest and charcoal shirt smiles and offers a soft towel."
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls shouts while shaking the soft hammer near the tall lanky man in a gray vest and charcoal shirt."
     }
    ],
    "heads": [
@@ -588,6 +648,48 @@
    ],
    "review": [
     "line 3: The idiom 'blow one's top' means to become very angry suddenly, but the scene shows Arthur dropping a ring and waving arms, which does not clearly depict sudden anger or a loss of control. Add"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "arthur_b8",
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall lanky man in a gray vest and charcoal shirt watches the tall bearded grandfather in a yellow shirt and blue overalls drop a stack of three soft foam rings while the tall bearded grandfather in a yellow shirt and blue overalls takes a deep breath and turns red.; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls smiles while holding the rings, then drops them slowly.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "He gets mad very fast.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls stomps feet gently and waves hands in the air."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "arthur_b8",
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall lanky man in a gray vest and charcoal shirt watches the tall bearded grandfather in a yellow shirt and blue overalls step on a soft toy car and jump up shouting while the tall bearded grandfather in a yellow shirt and blue overalls shakes a soft hammer.; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls steps carefully, then steps on the toy car.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I am going to blow my top!",
+     "after": "the tall lanky man in a gray vest and charcoal shirt smiles and offers a soft towel."
+    }
    ]
   },
   "bai637b": {
@@ -603,11 +705,11 @@
       "rosie_b8"
      ],
      "ref": null,
-     "img": "in the school gym, the tiny chubby boy in a lavender hoodie with tan stripes drops a ball, then the little curly girl in a turquoise jumper with charcoal details places a pillow on the tiny chubby boy in a lavender hoodie with tan stripes's head while laughing.; exactly two people",
-     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks down at a bouncing red ball with a sad face.",
+     "img": "in the school gym, the tiny chubby boy in a lavender hoodie with tan stripes and the little curly girl in a turquoise jumper with charcoal details hold a salt shaker and a pillow together on the gym floor; exactly two people",
+     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks at the salt shaker in the little curly girl in a turquoise jumper with charcoal details's hand",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You add insult to injury.",
-     "after": "the little curly girl in a turquoise jumper with charcoal details pats the pillow and the tiny chubby boy in a lavender hoodie with tan stripes giggles while holding the ball."
+     "after": "the little curly girl in a turquoise jumper with charcoal details laughs while the tiny chubby boy in a lavender hoodie with tan stripes smiles at the pillow on the floor"
     },
     {
      "who": [
@@ -665,6 +767,28 @@
    "review": [
     "line 3: The scene shows a kind action (gently wiping ice cream), but the idiom 'add insult to injury' means making a bad situation worse with an unkind act. Saying 'Do not add insult to injury' here c",
     "line 4: The scene shows gentle, playful actions (covering eyes, tapping with a feather), which do not constitute making a bad situation worse with an unkind remark or action. Using the idiom here is c"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "alfie_b8",
+      "rosie_b8"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tiny chubby boy in a lavender hoodie with tan stripes drops a ball, then the little curly girl in a turquoise jumper with charcoal details places a pillow on the tiny chubby boy in a lavender hoodie with tan stripes's head while laughing.; exactly two people",
+     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks down at a bouncing red ball with a sad face.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You add insult to injury.",
+     "after": "the little curly girl in a turquoise jumper with charcoal details pats the pillow and the tiny chubby boy in a lavender hoodie with tan stripes giggles while holding the ball."
+    }
    ]
   },
   "bai637c": {
@@ -1105,11 +1229,11 @@
       "leo_b8"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt sits on a bench while the small round grandmother in a green pinafore with khaki accents holds a thermometer that shoots up into the air, and the tall lanky man in a gray vest and charcoal shirt wipes sweat from forehead.; exactly two people",
-     "before": "the small round grandmother in a green pinafore with khaki accents points at the thermometer as the red line climbs quickly past the top.",
+     "img": "at the bus stop on a sunny street, the small round grandmother in a green pinafore with khaki accents holds a thermometer rising past the tall lanky man in a gray vest and charcoal shirt who wipes sweat on the bench; exactly two people",
+     "before": "thermometer rises",
      "voice": "a soft cheerful elderly American woman",
      "en": "The heat went through the roof.",
-     "after": "the tall lanky man in a gray vest and charcoal shirt fans themselves with a paper fan and the small round grandmother in a green pinafore with khaki accents smiles warmly."
+     "after": "the small round grandmother in a green pinafore with khaki accents looks at the thermometer"
     }
    ],
    "heads": [
@@ -1133,6 +1257,28 @@
    "review": [
     "line 2: The sentence 'The prices are shooting up so fast!' does not use or explain the idiom 'go through the roof' as required by the lesson plan, and the visual of chips expanding does not logically ",
     "line 4: The idiom 'go through the roof' is defined as increasing rapidly or becoming extremely angry. While heat can increase rapidly, the phrase is rarely used for ambient temperature in this specifi"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "june_b8",
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt sits on a bench while the small round grandmother in a green pinafore with khaki accents holds a thermometer that shoots up into the air, and the tall lanky man in a gray vest and charcoal shirt wipes sweat from forehead.; exactly two people",
+     "before": "the small round grandmother in a green pinafore with khaki accents points at the thermometer as the red line climbs quickly past the top.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "The heat went through the roof.",
+     "after": "the tall lanky man in a gray vest and charcoal shirt fans themselves with a paper fan and the small round grandmother in a green pinafore with khaki accents smiles warmly."
+    }
    ]
   },
   "bai638d": {
@@ -1330,11 +1476,11 @@
       "tilly_b8"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the upright woman in a royal blue blouse and cream skirt and the wiry girl in a brown jacket and cream floral top stand at a counter where the upright woman in a royal blue blouse and cream skirt is stirring a pot with a large wooden spoon, looking rushed.; exactly two people",
-     "before": "the upright woman in a royal blue blouse and cream skirt stirs the pot very fast, splashing brown liquid onto the wiry girl in a brown jacket and cream floral top's cream floral top.",
+     "img": "in a small warm bakery, the upright woman in a royal blue blouse and cream skirt and the wiry girl in a brown jacket and cream floral top watch a spilled cup of flour on the counter; exactly two people",
+     "before": "the upright woman in a royal blue blouse and cream skirt rushes to pour ingredients",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "Going too fast just makes a mess.",
-     "after": "the upright woman in a royal blue blouse and cream skirt stops stirring, wipes the spoon, and smiles warmly."
+     "after": "the wiry girl in a brown jacket and cream floral top shakes head at the mess"
     },
     {
      "who": [],
@@ -1398,6 +1544,26 @@
      "voice": "a calm authoritative older American woman",
      "en": "Wait, your haste makes waste.",
      "after": "the wiry girl in a brown jacket and cream floral top steps back slowly, and the lively parrot wearing a white and tan collar tilts its head while watching the steady vase."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "harper_b8",
+      "tilly_b8"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the upright woman in a royal blue blouse and cream skirt and the wiry girl in a brown jacket and cream floral top stand at a counter where the upright woman in a royal blue blouse and cream skirt is stirring a pot with a large wooden spoon, looking rushed.; exactly two people",
+     "before": "the upright woman in a royal blue blouse and cream skirt stirs the pot very fast, splashing brown liquid onto the wiry girl in a brown jacket and cream floral top's cream floral top.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Going too fast just makes a mess.",
+     "after": "the upright woman in a royal blue blouse and cream skirt stops stirring, wipes the spoon, and smiles warmly."
     }
    ]
   },
@@ -1882,11 +2048,11 @@
       "pepper_b8"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the upright woman in a royal blue blouse and cream skirt points to the lively parrot wearing a white and tan collar wearing a large red cape while the lively parrot wearing a white and tan collar poses with a bicycle wheel as if receiving an award.; exactly one person and one parrot",
-     "before": "the upright woman in a royal blue blouse and cream skirt adjusts the cape on the lively parrot wearing a white and tan collar, who strikes a proud pose with the wheel.",
+     "img": "in a bicycle repair shop, the upright woman in a royal blue blouse and cream skirt points to the lively parrot wearing a white and tan collar wearing a large red cape while holding a bicycle wheel; exactly one person and one parrot",
+     "before": "the lively parrot wearing a white and tan collar stands still with the wheel.",
      "voice": "a calm authoritative older American woman",
      "en": "You are the center of everyone's attention.",
-     "after": "the lively parrot wearing a white and tan collar preens feathers proudly while the upright woman in a royal blue blouse and cream skirt smiles."
+     "after": "the upright woman in a royal blue blouse and cream skirt smiles at the lively parrot wearing a white and tan collar."
     },
     {
      "who": [],
@@ -1927,6 +2093,28 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "harper_b8",
+      "pepper_b8"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the upright woman in a royal blue blouse and cream skirt points to the lively parrot wearing a white and tan collar wearing a large red cape while the lively parrot wearing a white and tan collar poses with a bicycle wheel as if receiving an award.; exactly one person and one parrot",
+     "before": "the upright woman in a royal blue blouse and cream skirt adjusts the cape on the lively parrot wearing a white and tan collar, who strikes a proud pose with the wheel.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You are the center of everyone's attention.",
+     "after": "the lively parrot wearing a white and tan collar preens feathers proudly while the upright woman in a royal blue blouse and cream skirt smiles."
+    }
    ]
   },
   "bai640b": {
@@ -1942,11 +2130,11 @@
       "biscuit_b8"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the soft-shouldered man in a sky blue flannel with khaki suspenders stands on a rolling pin while the scruffy mongrel wearing a navy and charcoal bandana barks at a tray of dough, as the soft-shouldered man in a sky blue flannel with khaki suspenders attempts to bounce high in the air.; exactly one person and one dog",
-     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders steps onto the rolling pin and the scruffy mongrel wearing a navy and charcoal bandana watches with ears perked.",
+     "img": "in a small warm bakery, the soft-shouldered man in a sky blue flannel with khaki suspenders jumps with a rolling pin and the scruffy mongrel wearing a navy and charcoal bandana barks at dough; exactly one person and one dog",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders bends knees and the scruffy mongrel wearing a navy and charcoal bandana tilts head",
      "voice": "a gentle deep-voiced American teacher",
      "en": "I feel like I could jump for joy!",
-     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders wobbles and sits down while the scruffy mongrel wearing a navy and charcoal bandana wags its tail."
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders lands smiling and the scruffy mongrel wearing a navy and charcoal bandana wags tail"
     },
     {
      "who": [
@@ -2022,6 +2210,26 @@
      "voice": "a bold energetic eight-year-old American girl",
      "en": "The wind is perfect, let's jump for joy!",
      "after": "the wiry girl in a brown jacket and cream floral top and the scruffy mongrel wearing a navy and charcoal bandana both leap up while the soft-shouldered man in a sky blue flannel with khaki suspenders smiles."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "dalton_b8",
+      "biscuit_b8"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the soft-shouldered man in a sky blue flannel with khaki suspenders stands on a rolling pin while the scruffy mongrel wearing a navy and charcoal bandana barks at a tray of dough, as the soft-shouldered man in a sky blue flannel with khaki suspenders attempts to bounce high in the air.; exactly one person and one dog",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders steps onto the rolling pin and the scruffy mongrel wearing a navy and charcoal bandana watches with ears perked.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "I feel like I could jump for joy!",
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders wobbles and sits down while the scruffy mongrel wearing a navy and charcoal bandana wags its tail."
     }
    ]
   },
@@ -2337,11 +2545,11 @@
       "june_b8"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt lifts a giant cardboard hat off his head and drops it on the small round grandmother in a green pinafore with khaki accents while the small round grandmother in a green pinafore with khaki accents laughs.; exactly two people",
-     "before": "the tall lanky man in a gray vest and charcoal shirt looks confused holding a large prop hat.",
+     "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt lifts a giant cardboard hat toward the small round grandmother in a green pinafore with khaki accents at the bus stop; exactly two people",
+     "before": "A sunny street with a bus stop bench",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "hats off to you",
-     "after": "the small round grandmother in a green pinafore with khaki accents bows playfully as the hat falls."
+     "after": "the small round grandmother in a green pinafore with khaki accents laughs while looking at the hat"
     },
     {
      "who": [
@@ -2395,6 +2603,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "leo_b8",
+      "june_b8"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt lifts a giant cardboard hat off his head and drops it on the small round grandmother in a green pinafore with khaki accents while the small round grandmother in a green pinafore with khaki accents laughs.; exactly two people",
+     "before": "the tall lanky man in a gray vest and charcoal shirt looks confused holding a large prop hat.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "hats off to you",
+     "after": "the small round grandmother in a green pinafore with khaki accents bows playfully as the hat falls."
+    }
    ]
   }
  },

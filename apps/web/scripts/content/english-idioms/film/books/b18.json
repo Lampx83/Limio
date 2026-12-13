@@ -371,11 +371,11 @@
       "claire_b18"
      ],
      "ref": null,
-     "img": "in a cozy living room, the short produce seller in a lavender checkered apron and the woman with chestnut ponytail in a yellow blazer stand on opposite sides of a wide sofa while the short produce seller in a lavender checkered apron holds a tiny plastic bridge that clearly cannot reach the other side.; exactly two people",
-     "before": "the short produce seller in a lavender checkered apron tries to place the small bridge on the sofa but it falls short.",
+     "img": "in a cozy living room, the short produce seller in a lavender checkered apron holds a tiny plastic bridge toward the woman with chestnut ponytail in a yellow blazer across the sofa; exactly two people",
+     "before": "the short produce seller in a lavender checkered apron stretches the bridge forward while the woman with chestnut ponytail in a yellow blazer leans in",
      "voice": "a booming cheerful American market trader",
      "en": "We need to bridge the gap.",
-     "after": "the woman with chestnut ponytail in a yellow blazer laughs and waves a large cardboard box at the short produce seller in a lavender checkered apron."
+     "after": "the woman with chestnut ponytail in a yellow blazer smiles at the unreachable bridge"
     },
     {
      "who": [
@@ -428,6 +428,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "hobbs_b18",
+      "claire_b18"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the short produce seller in a lavender checkered apron and the woman with chestnut ponytail in a yellow blazer stand on opposite sides of a wide sofa while the short produce seller in a lavender checkered apron holds a tiny plastic bridge that clearly cannot reach the other side.; exactly two people",
+     "before": "the short produce seller in a lavender checkered apron tries to place the small bridge on the sofa but it falls short.",
+     "voice": "a booming cheerful American market trader",
+     "en": "We need to bridge the gap.",
+     "after": "the woman with chestnut ponytail in a yellow blazer laughs and waves a large cardboard box at the short produce seller in a lavender checkered apron."
+    }
    ]
   },
   "bai687b": {
@@ -629,11 +651,11 @@
       "rosie_b18"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the little curly-haired girl in an orange polka-dot t-shirt hands a complex puzzle to the woman with chestnut ponytail in a yellow blazer while the short produce seller in a lavender checkered apron watches, and the little curly-haired girl in an orange polka-dot t-shirt explains that the puzzle is too hard for them.; exactly three people",
-     "before": "the little curly-haired girl in an orange polka-dot t-shirt tries to show the woman with chestnut ponytail in a yellow blazer how to fit the pieces together but the woman with chestnut ponytail in a yellow blazer looks puzzled.",
+     "img": "at the bus stop on a sunny street, the little curly-haired girl in an orange polka-dot t-shirt hands a puzzle to the woman with chestnut ponytail in a yellow blazer with the short produce seller in a lavender checkered apron watching; exactly three people",
+     "before": "the little curly-haired girl in an orange polka-dot t-shirt offers the puzzle to the woman with chestnut ponytail in a yellow blazer",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "This puzzle is over your head.",
-     "after": "the woman with chestnut ponytail in a yellow blazer laughs and hands the puzzle back to the little curly-haired girl in an orange polka-dot t-shirt."
+     "after": "the woman with chestnut ponytail in a yellow blazer looks confused"
     }
    ],
    "heads": [
@@ -653,6 +675,29 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "claire_b18",
+      "hobbs_b18",
+      "rosie_b18"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the little curly-haired girl in an orange polka-dot t-shirt hands a complex puzzle to the woman with chestnut ponytail in a yellow blazer while the short produce seller in a lavender checkered apron watches, and the little curly-haired girl in an orange polka-dot t-shirt explains that the puzzle is too hard for them.; exactly three people",
+     "before": "the little curly-haired girl in an orange polka-dot t-shirt tries to show the woman with chestnut ponytail in a yellow blazer how to fit the pieces together but the woman with chestnut ponytail in a yellow blazer looks puzzled.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "This puzzle is over your head.",
+     "after": "the woman with chestnut ponytail in a yellow blazer laughs and hands the puzzle back to the little curly-haired girl in an orange polka-dot t-shirt."
+    }
    ]
   },
   "bai688e": {
@@ -991,11 +1036,11 @@
       "marcus_b18"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the quick reporter woman in an olive trench coat stands on a ladder while the relaxed man in a turquoise polo shirt tosses a tiny paper airplane from below, which the quick reporter woman in an olive trench coat catches.; exactly two people",
-     "before": "the quick reporter woman in an olive trench coat leans over the ladder railing looking confused while the relaxed man in a turquoise polo shirt winds up to throw.",
+     "img": "in a bright grocery store aisle, the quick reporter woman in an olive trench coat catches a tiny paper airplane that the relaxed man in a turquoise polo shirt tosses from the floor; exactly two people",
+     "before": "the relaxed man in a turquoise polo shirt aims the plane and the quick reporter woman in an olive trench coat reaches out",
      "voice": "a rapid eager American woman reporter",
      "en": "Just drop me a line later.",
-     "after": "the relaxed man in a turquoise polo shirt waves happily and the quick reporter woman in an olive trench coat tucks the paper into the coat pocket."
+     "after": "the quick reporter woman in an olive trench coat smiles holding the paper airplane"
     },
     {
      "who": [
@@ -1051,6 +1096,28 @@
    ],
    "review": [
     "line 4: The idiom 'drop a line' means to write a short message, but the scene shows Marcus asking Penny to 'tell us more' while she shows a drawing. This implies an immediate verbal explanation or a p"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "penny_b18",
+      "marcus_b18"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the quick reporter woman in an olive trench coat stands on a ladder while the relaxed man in a turquoise polo shirt tosses a tiny paper airplane from below, which the quick reporter woman in an olive trench coat catches.; exactly two people",
+     "before": "the quick reporter woman in an olive trench coat leans over the ladder railing looking confused while the relaxed man in a turquoise polo shirt winds up to throw.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Just drop me a line later.",
+     "after": "the relaxed man in a turquoise polo shirt waves happily and the quick reporter woman in an olive trench coat tucks the paper into the coat pocket."
+    }
    ]
   },
   "bai689e": {
@@ -1078,20 +1145,20 @@
       "rosie_b18"
      ],
      "ref": null,
-     "img": "in a cozy living room, the petite woman in a sky blue blouse speaks softly to the little curly-haired girl in an orange polka-dot t-shirt while the little curly-haired girl in an orange polka-dot t-shirt nods and smiles as a pile of toys appears.; exactly two people",
-     "before": "the petite woman in a sky blue blouse leans in close with a kind expression while the little curly-haired girl in an orange polka-dot t-shirt looks shy.",
+     "img": "in a cozy living room, the petite woman in a sky blue blouse speaks softly to the little curly-haired girl in an orange polka-dot t-shirt who nods and smiles near a pile of toys; exactly two people",
+     "before": "the petite woman in a sky blue blouse gestures kindly while the little curly-haired girl in an orange polka-dot t-shirt listens",
      "voice": "a careful slightly anxious American woman",
      "en": "Kind words help you get what you want.",
-     "after": "the little curly-haired girl in an orange polka-dot t-shirt hugs a stuffed bear happily."
+     "after": "the little curly-haired girl in an orange polka-dot t-shirt hugs a toy and beams"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in an orange polka-dot t-shirt whispers to the petite woman in a sky blue blouse and the petite woman in a sky blue blouse smiles while handing over a blue remote control.; exactly two people",
-     "before": "the little curly-haired girl in an orange polka-dot t-shirt points at the TV with big hopeful eyes.",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in an orange polka-dot t-shirt whispers to the petite woman in a sky blue blouse who smiles and hands a blue remote control; exactly two people",
+     "before": "the little curly-haired girl in an orange polka-dot t-shirt whispers to the petite woman in a sky blue blouse",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I will sweet-talk you to watch cartoons now.",
-     "after": "the petite woman in a sky blue blouse hands over the remote and winks."
+     "after": "the petite woman in a sky blue blouse smiles and hands a blue remote control"
     },
     {
      "who": [
@@ -1127,6 +1194,45 @@
    ],
    "review": [
     "line 4: The idiom 'sweet-talk' requires a human (or at least an animate being capable of being persuaded by words) as the object. You cannot 'sweet-talk an apple' because an apple cannot understand or"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "nina_b18",
+      "rosie_b18"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the petite woman in a sky blue blouse speaks softly to the little curly-haired girl in an orange polka-dot t-shirt while the little curly-haired girl in an orange polka-dot t-shirt nods and smiles as a pile of toys appears.; exactly two people",
+     "before": "the petite woman in a sky blue blouse leans in close with a kind expression while the little curly-haired girl in an orange polka-dot t-shirt looks shy.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Kind words help you get what you want.",
+     "after": "the little curly-haired girl in an orange polka-dot t-shirt hugs a stuffed bear happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in an orange polka-dot t-shirt whispers to the petite woman in a sky blue blouse and the petite woman in a sky blue blouse smiles while handing over a blue remote control.; exactly two people",
+     "before": "the little curly-haired girl in an orange polka-dot t-shirt points at the TV with big hopeful eyes.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I will sweet-talk you to watch cartoons now.",
+     "after": "the petite woman in a sky blue blouse hands over the remote and winks."
+    }
    ]
   },
   "bai689f": {
@@ -1379,11 +1485,11 @@
       "hobbs_b18"
      ],
      "ref": null,
-     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves hands to stop the tiny chubby boy in a green hooded sweatshirt from digging near a buried soft toy while the tiny chubby boy in a green hooded sweatshirt looks curious; exactly two people",
-     "before": "the tiny chubby boy in a green hooded sweatshirt starts to dig a hole near the toy and a fake sand pile wobbles slightly.",
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves hands to stop the tiny chubby boy in a green hooded sweatshirt from digging near a buried soft toy on the sandy beach; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt holds a small shovel over the sand",
      "voice": "a booming cheerful American market trader",
      "en": "Digging too deep causes trouble.",
-     "after": "the tiny chubby boy in a green hooded sweatshirt nods and steps back from the sand."
+     "after": "the tiny chubby boy in a green hooded sweatshirt lowers the shovel and looks at the short produce seller in a lavender checkered apron"
     },
     {
      "who": [],
@@ -1424,6 +1530,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "alfie_b18",
+      "hobbs_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves hands to stop the tiny chubby boy in a green hooded sweatshirt from digging near a buried soft toy while the tiny chubby boy in a green hooded sweatshirt looks curious; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt starts to dig a hole near the toy and a fake sand pile wobbles slightly.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Digging too deep causes trouble.",
+     "after": "the tiny chubby boy in a green hooded sweatshirt nods and steps back from the sand."
+    }
    ]
   },
   "bai690d": {
@@ -1766,11 +1894,11 @@
       "june_b18"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the tiny chubby boy in a green hooded sweatshirt gives the small round grandmother in a gray cardigan a small shiny rock she found, and the small round grandmother in a gray cardigan smiles while the plump ginger cat with a burgundy bandana sits nearby watching.; exactly two people and one cat",
-     "before": "The tiny figure presents the rock while the grandmother leans forward.",
+     "img": "at the town park by the duck pond, the tiny chubby boy in a green hooded sweatshirt shows the shiny rock to the small round grandmother in a gray cardigan with the plump ginger cat with a burgundy bandana sitting beside them; exactly two people and one cat",
+     "before": "the tiny chubby boy in a green hooded sweatshirt holds the rock up",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "This rock will sweep her off her feet.",
-     "after": "the small round grandmother in a gray cardigan laughs and hugs the tiny figure tightly."
+     "after": "the small round grandmother in a gray cardigan smiles and the plump ginger cat with a burgundy bandana blinks"
     }
    ],
    "heads": [
@@ -1793,6 +1921,29 @@
    ],
    "review": [
     "line 2: The sentence 'The apples made the cat fall in love' is grammatically correct but fails to explain the idiom's specific meaning of 'impressing someone greatly to make them fall in love.' It imp"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "alfie_b18",
+      "marmalade_b18",
+      "june_b18"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the tiny chubby boy in a green hooded sweatshirt gives the small round grandmother in a gray cardigan a small shiny rock she found, and the small round grandmother in a gray cardigan smiles while the plump ginger cat with a burgundy bandana sits nearby watching.; exactly two people and one cat",
+     "before": "The tiny figure presents the rock while the grandmother leans forward.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "This rock will sweep her off her feet.",
+     "after": "the small round grandmother in a gray cardigan laughs and hugs the tiny figure tightly."
+    }
    ]
   },
   "bai687f": {
@@ -1937,11 +2088,11 @@
       "nina_b18"
      ],
      "ref": null,
-     "img": "on a sandy beach, the petite woman in a sky blue blouse coughs into a shell while the short produce seller in a lavender checkered apron watches, then the petite woman in a sky blue blouse points to their throat, and the quick reporter woman in an olive trench coat stands close by and smiles; exactly three people",
-     "before": "the petite woman in a sky blue blouse clears their throat, tries to yell over the waves, but only a croak is heard.",
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron in a lavender checkered apron and the quick reporter woman in an olive trench coat in an olive trench coat watch the petite woman in a sky blue blouse in a sky blue blouse cough into a shell and point to their throat on a sandy beach; exactly three people",
+     "before": "three silent seconds",
      "voice": "a careful slightly anxious American woman",
      "en": "Sorry, I have a frog in my throat",
-     "after": "the petite woman in a sky blue blouse takes a sip of water from a thermos and smiles."
+     "after": "two seconds of reaction"
     }
    ],
    "heads": [
@@ -1959,8 +2110,32 @@
     ],
     [
      3,
-     0
+     1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "hobbs_b18",
+      "penny_b18",
+      "nina_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the petite woman in a sky blue blouse coughs into a shell while the short produce seller in a lavender checkered apron watches, then the petite woman in a sky blue blouse points to their throat, and the quick reporter woman in an olive trench coat stands close by and smiles; exactly three people",
+     "before": "the petite woman in a sky blue blouse clears their throat, tries to yell over the waves, but only a croak is heard.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Sorry, I have a frog in my throat",
+     "after": "the petite woman in a sky blue blouse takes a sip of water from a thermos and smiles."
+    }
    ]
   },
   "bai688d": {
@@ -2136,11 +2311,11 @@
       "arthur_b18"
      ],
      "ref": null,
-     "img": "in a flower garden, the tall bearded grandfather in a white button-down shirt sits on a bench while the tiny chubby boy in a green hooded sweatshirt runs around planting flowers, then the tall bearded grandfather in a white button-down shirt gestures for the tiny chubby boy in a green hooded sweatshirt to stop.; exactly two people",
-     "before": "the tiny chubby boy in a green hooded sweatshirt chases a butterfly around the garden.",
+     "img": "in a flower garden, the tall bearded grandfather in a white button-down shirt sits on a bench with the tiny chubby boy in a green hooded sweatshirt resting beside him in a flower garden; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt stops running and approaches the bench",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Let us sit and rest our legs.",
-     "after": "the tiny chubby boy in a green hooded sweatshirt walks over and sits down beside the tall bearded grandfather in a white button-down shirt."
+     "after": "the tall bearded grandfather in a white button-down shirt gestures for the tiny chubby boy in a green hooded sweatshirt to sit and relax"
     },
     {
      "who": [],
@@ -2206,6 +2381,28 @@
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Time to put your feet up.",
      "after": "the tall bearded grandfather in a white button-down shirt smiles and pats the tiny chubby boy in a green hooded sweatshirt's knee."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "alfie_b18",
+      "arthur_b18"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the tall bearded grandfather in a white button-down shirt sits on a bench while the tiny chubby boy in a green hooded sweatshirt runs around planting flowers, then the tall bearded grandfather in a white button-down shirt gestures for the tiny chubby boy in a green hooded sweatshirt to stop.; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt chases a butterfly around the garden.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Let us sit and rest our legs.",
+     "after": "the tiny chubby boy in a green hooded sweatshirt walks over and sits down beside the tall bearded grandfather in a white button-down shirt."
     }
    ]
   },
@@ -2316,11 +2513,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the petite woman in a sky blue blouse stands tall next to the lively parrot with a navy bandana, waving away a group of barking squirrels chasing the lively parrot with a navy bandana away from a bird feeder; exactly one person and one parrot",
-     "before": "the petite woman in a sky blue blouse stands with hands on hips while squirrels run around the lively parrot with a navy bandana's feet.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the petite woman in a sky blue blouse holds a broken toy while patting the lively parrot with a navy bandana on the head; exactly one person and one parrot",
+     "before": "the petite woman in a sky blue blouse looks at the toy and touches the lively parrot with a navy bandana",
      "voice": "a careful slightly anxious American woman",
      "en": "She will go to bat for her brother.",
-     "after": "the petite woman in a sky blue blouse waves a hand to shoo the squirrels away, and the lively parrot with a navy bandana hops closer to the feeder."
+     "after": "the lively parrot with a navy bandana looks up with a calm expression"
     },
     {
      "who": [
@@ -2346,7 +2543,7 @@
     ],
     [
      1,
-     2
+     1
     ],
     [
      1,
@@ -2355,6 +2552,25 @@
    ],
    "review": [
     "line 3: The pronoun 'She' does not fit the context where Nina (A) is speaking about herself (A) defending her brother (B). A child speaking in the first person would not refer to themselves in the thi"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the petite woman in a sky blue blouse stands tall next to the lively parrot with a navy bandana, waving away a group of barking squirrels chasing the lively parrot with a navy bandana away from a bird feeder; exactly one person and one parrot",
+     "before": "the petite woman in a sky blue blouse stands with hands on hips while squirrels run around the lively parrot with a navy bandana's feet.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "She will go to bat for her brother.",
+     "after": "the petite woman in a sky blue blouse waves a hand to shoo the squirrels away, and the lively parrot with a navy bandana hops closer to the feeder."
+    }
    ]
   }
  },

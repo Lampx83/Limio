@@ -344,11 +344,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a turquoise tunic dress stands by the gym door watching the policewoman in a yellow windbreaker jacket push the red wagon away before the curly-haired girl in a turquoise tunic dress can jump in.; exactly two people",
-     "before": "the curly-haired girl in a turquoise tunic dress tries to run toward the wagon but stumbles.",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a turquoise tunic dress watches the policewoman in a yellow windbreaker jacket push the red wagon away from the gym door; exactly two people",
+     "before": "the curly-haired girl in a turquoise tunic dress runs inside with a ball",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I missed the boat.",
-     "after": "the curly-haired girl in a turquoise tunic dress laughs and waves at the policewoman in a yellow windbreaker jacket from the doorway."
+     "after": "the curly-haired girl in a turquoise tunic dress looks sad"
     },
     {
      "who": [
@@ -421,6 +421,23 @@
      "voice": "a firm friendly American policewoman",
      "en": "You did miss the boat.",
      "after": "the curly-haired girl in a turquoise tunic dress nods sadly while the policewoman in a yellow windbreaker jacket smiles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a turquoise tunic dress stands by the gym door watching the policewoman in a yellow windbreaker jacket push the red wagon away before the curly-haired girl in a turquoise tunic dress can jump in.; exactly two people",
+     "before": "the curly-haired girl in a turquoise tunic dress tries to run toward the wagon but stumbles.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I missed the boat.",
+     "after": "the curly-haired girl in a turquoise tunic dress laughs and waves at the policewoman in a yellow windbreaker jacket from the doorway."
     }
    ]
   },

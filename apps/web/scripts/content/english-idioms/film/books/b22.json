@@ -176,11 +176,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat watch a toy car slide into a pile of soft autumn leaves and come to a complete stop without moving again.; exactly two people",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest pushes the toy car across the leaves while the reporter woman in a royal blue trench coat watches closely.",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat stand on the trail watching a toy car with a flat tire rest in a leaf pile; exactly two people",
+     "before": "car rolls to leaves",
      "voice": "a rapid eager American woman reporter",
      "en": "The little car bit the dust.",
-     "after": "the petite woman with a bun in a yellow blouse and khaki vest laughs and gives the reporter woman in a royal blue trench coat a high five."
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest smiles at the broken toy"
     },
     {
      "who": [
@@ -189,11 +189,11 @@
       "marmalade_b22"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat watch the plump ginger cat with a green bandana jump off a low bookshelf, land on a soft rug, and roll over playfully as a toy plane falls beside the plump ginger cat with a green bandana.; exactly two people and one cat",
-     "before": "the plump ginger cat with a green bandana chases a falling paper plane while the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat sit on the floor watching.",
+     "img": "in a sunny school classroom, the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat watch the plump ginger cat with a green bandana sit on the floor next to a broken toy plane; exactly two people and one cat",
+     "before": "The toy plane lies on the rug near the plump ginger cat with a green bandana",
      "voice": "a careful slightly anxious American woman",
      "en": "The toy plane bit the dust.",
-     "after": "the plump ginger cat with a green bandana paws at the plane gently while the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat clap softly."
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat smile at the broken toy"
     }
    ],
    "heads": [
@@ -213,6 +213,46 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat watch a toy car slide into a pile of soft autumn leaves and come to a complete stop without moving again.; exactly two people",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest pushes the toy car across the leaves while the reporter woman in a royal blue trench coat watches closely.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "The little car bit the dust.",
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest laughs and gives the reporter woman in a royal blue trench coat a high five."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "nina_b22",
+      "penny_b22",
+      "marmalade_b22"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat watch the plump ginger cat with a green bandana jump off a low bookshelf, land on a soft rug, and roll over playfully as a toy plane falls beside the plump ginger cat with a green bandana.; exactly two people and one cat",
+     "before": "the plump ginger cat with a green bandana chases a falling paper plane while the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat sit on the floor watching.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "The toy plane bit the dust.",
+     "after": "the plump ginger cat with a green bandana paws at the plane gently while the petite woman with a bun in a yellow blouse and khaki vest and the reporter woman in a royal blue trench coat clap softly."
+    }
    ]
   },
   "bai706d": {
@@ -376,11 +416,11 @@
       "hobbs_b22"
      ],
      "ref": null,
-     "img": "in a flower garden, the petite woman with a bun in a yellow blouse and khaki vest gently lifts a large wooden stool and places a tiny, smiling the produce seller in an orange striped apron on top of it while the produce seller in an orange striped apron strikes a heroic pose.; exactly two people",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest looks at the stool and then at the produce seller in an orange striped apron with a thoughtful expression.",
+     "img": "in a flower garden, the petite woman with a bun in a yellow blouse and khaki vest places a soft yellow cushion on a low wooden stool and the produce seller in an orange striped apron sits safely on it with arms raised; exactly two people",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest lifts the cushion while the produce seller in an orange striped apron stands nearby smiling.",
      "voice": "a careful slightly anxious American woman",
      "en": "I want to put him on a pedestal.",
-     "after": "the produce seller in an orange striped apron waves happily from the high stool as a butterfly lands on his cap."
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest points at the stool and the produce seller in an orange striped apron waves happily."
     },
     {
      "who": [
@@ -388,20 +428,20 @@
       "hobbs_b22"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the petite woman with a bun in a yellow blouse and khaki vest shakes her head while the produce seller in an orange striped apron holds a slightly burnt cookie, and the petite woman with a bun in a yellow blouse and khaki vest gestures with her hands to show they are just normal.; exactly two people",
-     "before": "the produce seller in an orange striped apron offers the cookie to the petite woman with a bun in a yellow blouse and khaki vest with a proud smile.",
+     "img": "in the sunny backyard, the petite woman with a bun in a yellow blouse and khaki vest sits on grass with the produce seller in an orange striped apron holding a slightly burnt cookie as they both smile; exactly two people",
+     "before": "A sunny backyard scene with two figures and a cookie.",
      "voice": "a booming cheerful American market trader",
      "en": "We are all just regular people.",
-     "after": "the petite woman with a bun in a yellow blouse and khaki vest laughs and pats the produce seller in an orange striped apron on the shoulder."
+     "after": "Both characters look happy and relaxed."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange striped apron watches the petite woman with a bun in a yellow blouse and khaki vest drop a small flower pot that cracks on the ground, and the produce seller in an orange striped apron smiles while shaking a finger.; exactly two people",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest looks down at the broken pot in surprise.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the petite woman with a bun in a yellow blouse and khaki vest sits on grass with the produce seller in an orange striped apron holding a slightly burnt cookie; exactly two people",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest smiles while the produce seller in an orange striped apron offers the cookie",
      "voice": "a booming cheerful American market trader",
      "en": "Do not put her on a pedestal.",
-     "after": "the petite woman with a bun in a yellow blouse and khaki vest covers her mouth and giggles at the mistake."
+     "after": "the produce seller in an orange striped apron shakes a finger to warn the petite woman with a bun in a yellow blouse and khaki vest"
     },
     {
      "who": [
@@ -437,6 +477,65 @@
    ],
    "review": [
     "line 3: The scene shows Nina dropping a flower pot (a mistake), but Hobbs says 'Do not put her on a pedestal.' This implies the idiom means 'do not treat her as perfect' in a general sense, but the vi"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "nina_b22",
+      "hobbs_b22"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the petite woman with a bun in a yellow blouse and khaki vest gently lifts a large wooden stool and places a tiny, smiling the produce seller in an orange striped apron on top of it while the produce seller in an orange striped apron strikes a heroic pose.; exactly two people",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest looks at the stool and then at the produce seller in an orange striped apron with a thoughtful expression.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "I want to put him on a pedestal.",
+     "after": "the produce seller in an orange striped apron waves happily from the high stool as a butterfly lands on his cap."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "nina_b22",
+      "hobbs_b22"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the petite woman with a bun in a yellow blouse and khaki vest shakes her head while the produce seller in an orange striped apron holds a slightly burnt cookie, and the petite woman with a bun in a yellow blouse and khaki vest gestures with her hands to show they are just normal.; exactly two people",
+     "before": "the produce seller in an orange striped apron offers the cookie to the petite woman with a bun in a yellow blouse and khaki vest with a proud smile.",
+     "voice": "a booming cheerful American market trader",
+     "en": "We are all just regular people.",
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest laughs and pats the produce seller in an orange striped apron on the shoulder."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the produce seller in an orange striped apron watches the petite woman with a bun in a yellow blouse and khaki vest drop a small flower pot that cracks on the ground, and the produce seller in an orange striped apron smiles while shaking a finger.; exactly two people",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest looks down at the broken pot in surprise.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Do not put her on a pedestal.",
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest covers her mouth and giggles at the mistake."
+    }
    ]
   },
   "bai707c": {
@@ -452,11 +551,11 @@
       "oscar_b22"
      ],
      "ref": null,
-     "img": "in an office with big windows, the slim girl with braids in a red cardigan and tan trousers and the short sturdy boy in a turquoise tee and charcoal shorts wear oversized cardboard cutouts of a bush and a fence, trying to walk through each other's legs while the slim girl with braids in a red cardigan and tan trousers points to the short sturdy boy in a turquoise tee and charcoal shorts.; exactly two people",
-     "before": "The two characters stumble into the cardboard props, getting tangled up in a silly physical gag.",
+     "img": "in an office with big windows, the slim girl with braids in a red cardigan and tan trousers and the short sturdy boy in a turquoise tee and charcoal shorts hold cardboard bush and fence cutouts, trying to step through each other's legs together; exactly two people",
+     "before": "the slim girl with braids in a red cardigan and tan trousers and the short sturdy boy in a turquoise tee and charcoal shorts lift cardboard props to show thick bush and thin fence.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "We go through thick and thin.",
-     "after": "the short sturdy boy in a turquoise tee and charcoal shorts laughs and pushes the cardboard bush out of the way."
+     "after": "the slim girl with braids in a red cardigan and tan trousers points at the short sturdy boy in a turquoise tee and charcoal shorts as they pause mid-step."
     },
     {
      "who": [
@@ -464,11 +563,11 @@
       "oscar_b22"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the slim girl with braids in a red cardigan and tan trousers and the short sturdy boy in a turquoise tee and charcoal shorts sit at a booth where the slim girl with braids in a red cardigan and tan trousers spills a drop of milk on the short sturdy boy in a turquoise tee and charcoal shorts's shirt, and the short sturdy boy in a turquoise tee and charcoal shorts wipes it off without getting mad.; exactly two people",
-     "before": "the slim girl with braids in a red cardigan and tan trousers accidentally knocks over a glass, spilling milk onto the short sturdy boy in a turquoise tee and charcoal shorts's shirt.",
+     "img": "at the neighborhood diner, the slim girl with braids in a red cardigan and tan trousers shares a napkin with the short sturdy boy in a turquoise tee and charcoal shorts after both drop milk, and they smile together; exactly two people",
+     "before": "A small milk spill lands on the short sturdy boy in a turquoise tee and charcoal shorts's shirt while they sit.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "We stay friends even when things go wrong.",
-     "after": "the slim girl with braids in a red cardigan and tan trousers smiles and offers a napkin to help clean up."
+     "after": "the slim girl with braids in a red cardigan and tan trousers offers the napkin and the short sturdy boy in a turquoise tee and charcoal shorts smiles back."
     },
     {
      "who": [],
@@ -510,6 +609,50 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ivy_b22",
+      "oscar_b22"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the slim girl with braids in a red cardigan and tan trousers and the short sturdy boy in a turquoise tee and charcoal shorts wear oversized cardboard cutouts of a bush and a fence, trying to walk through each other's legs while the slim girl with braids in a red cardigan and tan trousers points to the short sturdy boy in a turquoise tee and charcoal shorts.; exactly two people",
+     "before": "The two characters stumble into the cardboard props, getting tangled up in a silly physical gag.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We go through thick and thin.",
+     "after": "the short sturdy boy in a turquoise tee and charcoal shorts laughs and pushes the cardboard bush out of the way."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ivy_b22",
+      "oscar_b22"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the slim girl with braids in a red cardigan and tan trousers and the short sturdy boy in a turquoise tee and charcoal shorts sit at a booth where the slim girl with braids in a red cardigan and tan trousers spills a drop of milk on the short sturdy boy in a turquoise tee and charcoal shorts's shirt, and the short sturdy boy in a turquoise tee and charcoal shorts wipes it off without getting mad.; exactly two people",
+     "before": "the slim girl with braids in a red cardigan and tan trousers accidentally knocks over a glass, spilling milk onto the short sturdy boy in a turquoise tee and charcoal shorts's shirt.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "We stay friends even when things go wrong.",
+     "after": "the slim girl with braids in a red cardigan and tan trousers smiles and offers a napkin to help clean up."
+    }
    ]
   },
   "bai707d": {
@@ -602,11 +745,11 @@
       "penny_b22"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the little curly-haired girl in a purple pinafore dress stands on a large bouncy castle while the reporter woman in a royal blue trench coat points to a tiny, soft pillow that the little curly-haired girl in a purple pinafore dress was supposed to jump on, and a giant rubber hammer misses the little curly-haired girl in a purple pinafore dress by a wide margin; exactly two people",
-     "before": "the little curly-haired girl in a purple pinafore dress bounces high and the hammer swings wide, missing the little curly-haired girl in a purple pinafore dress entirely.",
+     "img": "on a grassy field beside plain striped tents and balloons, the little curly-haired girl in a purple pinafore dress and the reporter woman in a royal blue trench coat look at a soft pillow near a giant rubber hammer; exactly two people",
+     "before": "the little curly-haired girl in a purple pinafore dress stands safely on grass",
      "voice": "a rapid eager American woman reporter",
      "en": "You got off lightly.",
-     "after": "the little curly-haired girl in a purple pinafore dress smiles and waves at the hammer, relieved."
+     "after": "the reporter woman in a royal blue trench coat smiles and points at the pillow"
     },
     {
      "who": [
@@ -614,11 +757,11 @@
       "penny_b22"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the little curly-haired girl in a purple pinafore dress drops a stack of books, they scatter, and the reporter woman in a royal blue trench coat picks them up gently without scolding the little curly-haired girl in a purple pinafore dress; exactly two people",
-     "before": "the little curly-haired girl in a purple pinafore dress looks down at the scattered books with a worried expression.",
+     "img": "on a quiet city sidewalk, the little curly-haired girl in a purple pinafore dress drops books and the reporter woman in a royal blue trench coat picks them up on the sidewalk; exactly two people",
+     "before": "the little curly-haired girl in a purple pinafore dress stands with books",
      "voice": "a rapid eager American woman reporter",
      "en": "No big trouble happened today.",
-     "after": "the little curly-haired girl in a purple pinafore dress hugs the books and looks happy."
+     "after": "the reporter woman in a royal blue trench coat holds the books"
     },
     {
      "who": [],
@@ -664,6 +807,48 @@
    "review": [
     "line 3: The situation does not match the idiom's meaning. 'Getting off lightly' implies escaping a punishment or negative consequence that was expected or deserved. In this scene, A knocks over cans a",
     "line 4: The situation does not match the idiom's meaning. A trips and lands safely on C, which is a physical accident with no element of escaping a punishment or severe consequence. The idiom is misus"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "rosie_b22",
+      "penny_b22"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the little curly-haired girl in a purple pinafore dress stands on a large bouncy castle while the reporter woman in a royal blue trench coat points to a tiny, soft pillow that the little curly-haired girl in a purple pinafore dress was supposed to jump on, and a giant rubber hammer misses the little curly-haired girl in a purple pinafore dress by a wide margin; exactly two people",
+     "before": "the little curly-haired girl in a purple pinafore dress bounces high and the hammer swings wide, missing the little curly-haired girl in a purple pinafore dress entirely.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You got off lightly.",
+     "after": "the little curly-haired girl in a purple pinafore dress smiles and waves at the hammer, relieved."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "rosie_b22",
+      "penny_b22"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the little curly-haired girl in a purple pinafore dress drops a stack of books, they scatter, and the reporter woman in a royal blue trench coat picks them up gently without scolding the little curly-haired girl in a purple pinafore dress; exactly two people",
+     "before": "the little curly-haired girl in a purple pinafore dress looks down at the scattered books with a worried expression.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "No big trouble happened today.",
+     "after": "the little curly-haired girl in a purple pinafore dress hugs the books and looks happy."
+    }
    ]
   },
   "bai708b": {
@@ -945,11 +1130,11 @@
       "biscuit_b22"
      ],
      "ref": null,
-     "img": "on the green soccer field, the petite woman with a bun in a yellow blouse and khaki vest gently pushes a small rock which rolls and bumps into the scruffy mongrel dog with an olive collar, making the scruffy mongrel dog with an olive collar spin happily while the petite woman with a bun in a yellow blouse and khaki vest stands nearby; exactly one person and one dog",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest places a small rock on the grass while the scruffy mongrel dog with an olive collar looks curiously.",
+     "img": "on the green soccer field, the petite woman with a bun in a yellow blouse and khaki vest gently pushes a small rock toward the scruffy mongrel dog with an olive collar on the green soccer field; exactly one person and one dog",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest holds the rock near the spinning dog the scruffy mongrel dog with an olive collar",
      "voice": "a careful slightly anxious American woman",
      "en": "That little rock will rock your world.",
-     "after": "the scruffy mongrel dog with an olive collar spins in circles with a big smile."
+     "after": "the scruffy mongrel dog with an olive collar spins happily as the rock stops nearby"
     },
     {
      "who": [
@@ -1002,6 +1187,29 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "nina_b22",
+      "biscuit_b22"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the petite woman with a bun in a yellow blouse and khaki vest gently pushes a small rock which rolls and bumps into the scruffy mongrel dog with an olive collar, making the scruffy mongrel dog with an olive collar spin happily while the petite woman with a bun in a yellow blouse and khaki vest stands nearby; exactly one person and one dog",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest places a small rock on the grass while the scruffy mongrel dog with an olive collar looks curiously.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That little rock will rock your world.",
+     "after": "the scruffy mongrel dog with an olive collar spins in circles with a big smile."
+    }
    ]
   },
   "bai709c": {
@@ -1165,11 +1373,11 @@
       "oscar_b22"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the reporter woman in a royal blue trench coat holds a spoonful of red powder while the short sturdy boy in a turquoise tee and charcoal shorts wears a plain grey hoodie; the reporter woman in a royal blue trench coat sprinkles the powder on the short sturdy boy in a turquoise tee and charcoal shorts's sleeve and both laugh as grey fabric turns bright red and sparkles.; exactly two people",
-     "before": "The duck quacks nearby while the reporter woman in a royal blue trench coat and the short sturdy boy in a turquoise tee and charcoal shorts stand still.",
+     "img": "at the town park by the duck pond, the reporter woman in a royal blue trench coat in a royal blue trench coat sprinkles red spice from a spoon onto the short sturdy boy in a turquoise tee and charcoal shorts in a turquoise tee as both laugh on the grass; exactly two people",
+     "before": "The reporter holds a spoon of red powder over the boy's sleeve",
      "voice": "a rapid eager American woman reporter",
      "en": "Let's spice things up!",
-     "after": "the short sturdy boy in a turquoise tee and charcoal shorts jumps and spins showing off the colorful sleeve."
+     "after": "The boy's sleeve glows bright red and sparkles while they smile"
     },
     {
      "who": [
@@ -1209,7 +1417,7 @@
    "heads": [
     [
      2,
-     2
+     0
     ],
     [
      2,
@@ -1226,6 +1434,28 @@
    ],
    "review": [
     "line 4: Oscar is the speaker, but the character dropping the shakers is {C} (Pepper). The pronoun 'we' in 'Can we spice things up here?' implies Oscar is participating in the action, but the scene des"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "penny_b22",
+      "oscar_b22"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the reporter woman in a royal blue trench coat holds a spoonful of red powder while the short sturdy boy in a turquoise tee and charcoal shorts wears a plain grey hoodie; the reporter woman in a royal blue trench coat sprinkles the powder on the short sturdy boy in a turquoise tee and charcoal shorts's sleeve and both laugh as grey fabric turns bright red and sparkles.; exactly two people",
+     "before": "The duck quacks nearby while the reporter woman in a royal blue trench coat and the short sturdy boy in a turquoise tee and charcoal shorts stand still.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Let's spice things up!",
+     "after": "the short sturdy boy in a turquoise tee and charcoal shorts jumps and spins showing off the colorful sleeve."
+    }
    ]
   },
   "bai710a": {
@@ -1512,11 +1742,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the petite woman with a bun in a yellow blouse and khaki vest and the tall bearded grandfather in a burgundy cap and sweater stand near a broken toy and the petite woman with a bun in a yellow blouse and khaki vest offers to fix it instead of arguing.; exactly two people",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest and the tall bearded grandfather in a burgundy cap and sweater stand near a broken toy and the petite woman with a bun in a yellow blouse and khaki vest offers to fix it instead of arguing.",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the petite woman with a bun in a yellow blouse and khaki vest helps the tall bearded grandfather in a burgundy cap and sweater clean spilled lemonade from grass near tents; exactly two people",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest drops cup as the tall bearded grandfather in a burgundy cap and sweater watches",
      "voice": "a careful slightly anxious American woman",
      "en": "We should take the high road.",
-     "after": "the tall bearded grandfather in a burgundy cap and sweater bows and walks forward happily."
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest smiles and the tall bearded grandfather in a burgundy cap and sweater nods"
     },
     {
      "who": [
@@ -1525,11 +1755,11 @@
       "ivy_b22"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the petite woman with a bun in a yellow blouse and khaki vest and the slim girl with braids in a red cardigan and tan trousers see a dropped toy and the petite woman with a bun in a yellow blouse and khaki vest lets the slim girl with braids in a red cardigan and tan trousers have it to show kindness, and the tall bearded grandfather in a burgundy cap and sweater stands close by and smiles; exactly three people",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest sees the toy and gestures kindly toward the slim girl with braids in a red cardigan and tan trousers instead of grabbing it.",
+     "img": "on a quiet city sidewalk, the petite woman with a bun in a yellow blouse and khaki vest gives the toy to the slim girl with braids in a red cardigan and tan trousers and the tall bearded grandfather in a burgundy cap and sweater smiles; exactly three people",
+     "before": "the toy lies on the sidewalk",
      "voice": "a careful slightly anxious American woman",
      "en": "Let us take the high road.",
-     "after": "the slim girl with braids in a red cardigan and tan trousers hugs the petite woman with a bun in a yellow blouse and khaki vest and waves happily."
+     "after": "the tall bearded grandfather in a burgundy cap and sweater smiles as the petite woman with a bun in a yellow blouse and khaki vest and the slim girl with braids in a red cardigan and tan trousers hold the toy"
     }
    ],
    "heads": [
@@ -1549,6 +1779,47 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the petite woman with a bun in a yellow blouse and khaki vest and the tall bearded grandfather in a burgundy cap and sweater stand near a broken toy and the petite woman with a bun in a yellow blouse and khaki vest offers to fix it instead of arguing.; exactly two people",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest and the tall bearded grandfather in a burgundy cap and sweater stand near a broken toy and the petite woman with a bun in a yellow blouse and khaki vest offers to fix it instead of arguing.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "We should take the high road.",
+     "after": "the tall bearded grandfather in a burgundy cap and sweater bows and walks forward happily."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "nina_b22",
+      "arthur_b22",
+      "ivy_b22"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the petite woman with a bun in a yellow blouse and khaki vest and the slim girl with braids in a red cardigan and tan trousers see a dropped toy and the petite woman with a bun in a yellow blouse and khaki vest lets the slim girl with braids in a red cardigan and tan trousers have it to show kindness, and the tall bearded grandfather in a burgundy cap and sweater stands close by and smiles; exactly three people",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest sees the toy and gestures kindly toward the slim girl with braids in a red cardigan and tan trousers instead of grabbing it.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Let us take the high road.",
+     "after": "the slim girl with braids in a red cardigan and tan trousers hugs the petite woman with a bun in a yellow blouse and khaki vest and waves happily."
+    }
    ]
   },
   "bai710f": {
@@ -1818,11 +2089,11 @@
       "nina_b22"
      ],
      "ref": null,
-     "img": "in a cozy living room, the petite woman with a bun in a yellow blouse and khaki vest holds a broken toy for the round grandmother in a gray cardigan and blue denim dress to fix while the round grandmother in a gray cardigan and blue denim dress looks very sad and happy, and the plump ginger cat with a green bandana sits close by; exactly two people and one cat",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest tears up a storybook and the round grandmother in a gray cardigan and blue denim dress notices the emotion.",
+     "img": "in a cozy living room, the round grandmother in a gray cardigan and blue denim dress smiles while fixing the petite woman with a bun in a yellow blouse and khaki vest's broken toy, the plump ginger cat with a green bandana sits close by; exactly two people and one cat",
+     "before": "The group looks at the broken toy.",
      "voice": "a careful slightly anxious American woman",
      "en": "You really wear your heart on your sleeve.",
-     "after": "the round grandmother in a gray cardigan and blue denim dress smiles and hugs the petite woman with a bun in a yellow blouse and khaki vest while fixing the toy."
+     "after": "the round grandmother in a gray cardigan and blue denim dress looks happy and open with the fixed toy."
     }
    ],
    "heads": [
@@ -1842,6 +2113,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "june_b22",
+      "marmalade_b22",
+      "nina_b22"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the petite woman with a bun in a yellow blouse and khaki vest holds a broken toy for the round grandmother in a gray cardigan and blue denim dress to fix while the round grandmother in a gray cardigan and blue denim dress looks very sad and happy, and the plump ginger cat with a green bandana sits close by; exactly two people and one cat",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest tears up a storybook and the round grandmother in a gray cardigan and blue denim dress notices the emotion.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You really wear your heart on your sleeve.",
+     "after": "the round grandmother in a gray cardigan and blue denim dress smiles and hugs the petite woman with a bun in a yellow blouse and khaki vest while fixing the toy."
+    }
    ]
   },
   "bai708e": {
@@ -2352,11 +2646,11 @@
       "marmalade_b22"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the slim girl with braids in a red cardigan and tan trousers holds a tiny wooden box with the plump ginger cat with a green bandana sitting inside the box on the slim girl with braids in a red cardigan and tan trousers's shoulder while the slim girl with braids in a red cardigan and tan trousers looks confused.; exactly one person and one cat",
-     "before": "the slim girl with braids in a red cardigan and tan trousers lifts the box and looks inside, then looks at the camera.",
+     "img": "at the bus stop on a sunny street, the slim girl with braids in a red cardigan and tan trousers holds a wooden box with the plump ginger cat with a green bandana sitting inside it on the ground; exactly one person and one cat",
+     "before": "the slim girl with braids in a red cardigan and tan trousers looks at the box while the plump ginger cat with a green bandana rests inside",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "I need to rest my case.",
-     "after": "the slim girl with braids in a red cardigan and tan trousers gently lowers the box so the plump ginger cat with a green bandana sits on the ground and rubs his paws together."
+     "after": "the slim girl with braids in a red cardigan and tan trousers smiles as the plump ginger cat with a green bandana purrs in the box"
     },
     {
      "who": [
@@ -2373,11 +2667,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the playground, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a red cardigan and tan trousers nods confidently at the plump ginger cat with a green bandana who is holding a broken kite, and the slim girl with braids in a red cardigan and tan trousers turns away with a smile.; exactly one person and one cat",
-     "before": "the slim girl with braids in a red cardigan and tan trousers looks at the kite, shakes head once, then turns around.",
+     "img": "at the playground, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a red cardigan and tan trousers points to the broken kite held by the plump ginger cat with a green bandana and walks away smiling; exactly one person and one cat",
+     "before": "the slim girl with braids in a red cardigan and tan trousers looks at the kite and nods",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "We can rest our case now.",
-     "after": "the plump ginger cat with a green bandana shakes his head and waves a paw happily."
+     "after": "the plump ginger cat with a green bandana drops its head and looks sheepish"
     },
     {
      "who": [
@@ -2386,11 +2680,11 @@
       "marcus_b22"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the relaxed man with a shaved head in a lavender polo stands next to the slim girl with braids in a red cardigan and tan trousers holding a box of cereal, while the slim girl with braids in a red cardigan and tan trousers points to the box and the relaxed man with a shaved head in a lavender polo nods, and the plump ginger cat with a green bandana sits close by; exactly two people and one cat",
-     "before": "the slim girl with braids in a red cardigan and tan trousers holds up the cereal box, then the relaxed man with a shaved head in a lavender polo looks at the shelf and nods.",
+     "img": "in a bright grocery store aisle, the slim girl with braids in a red cardigan and tan trousers points to a cereal box, the relaxed man with a shaved head in a lavender polo nods, and the plump ginger cat with a green bandana sits nearby; exactly two people and one cat",
+     "before": "the slim girl with braids in a red cardigan and tan trousers points to the box",
      "voice": "a laid-back low-voiced American man",
      "en": "You can rest your case.",
-     "after": "the relaxed man with a shaved head in a lavender polo smiles and places the box in the cart."
+     "after": "the relaxed man with a shaved head in a lavender polo nods in agreement"
     }
    ],
    "heads": [
@@ -2413,6 +2707,67 @@
    ],
    "review": [
     "line 3: The idiom 'rest our case' is used incorrectly. The idiom is used by a single person to declare they have finished proving their point, not by a group ('our') to conclude a shared activity. Add"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "ivy_b22",
+      "marmalade_b22"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the slim girl with braids in a red cardigan and tan trousers holds a tiny wooden box with the plump ginger cat with a green bandana sitting inside the box on the slim girl with braids in a red cardigan and tan trousers's shoulder while the slim girl with braids in a red cardigan and tan trousers looks confused.; exactly one person and one cat",
+     "before": "the slim girl with braids in a red cardigan and tan trousers lifts the box and looks inside, then looks at the camera.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I need to rest my case.",
+     "after": "the slim girl with braids in a red cardigan and tan trousers gently lowers the box so the plump ginger cat with a green bandana sits on the ground and rubs his paws together."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a red cardigan and tan trousers nods confidently at the plump ginger cat with a green bandana who is holding a broken kite, and the slim girl with braids in a red cardigan and tan trousers turns away with a smile.; exactly one person and one cat",
+     "before": "the slim girl with braids in a red cardigan and tan trousers looks at the kite, shakes head once, then turns around.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We can rest our case now.",
+     "after": "the plump ginger cat with a green bandana shakes his head and waves a paw happily."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "ivy_b22",
+      "marmalade_b22",
+      "marcus_b22"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the relaxed man with a shaved head in a lavender polo stands next to the slim girl with braids in a red cardigan and tan trousers holding a box of cereal, while the slim girl with braids in a red cardigan and tan trousers points to the box and the relaxed man with a shaved head in a lavender polo nods, and the plump ginger cat with a green bandana sits close by; exactly two people and one cat",
+     "before": "the slim girl with braids in a red cardigan and tan trousers holds up the cereal box, then the relaxed man with a shaved head in a lavender polo looks at the shelf and nods.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "You can rest your case.",
+     "after": "the relaxed man with a shaved head in a lavender polo smiles and places the box in the cart."
+    }
    ]
   }
  },

@@ -165,20 +165,20 @@
       "tilly_b33"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the tall thin woman in an olive green blazer points to a slide where the wiry eight-year-old in a navy blue track jacket stands waiting while the tall thin woman in an olive green blazer sits on the top step refusing to slide down.; exactly two people",
-     "before": "the tall thin woman in an olive green blazer waves a hand to stop the wiry eight-year-old in a navy blue track jacket from sliding down while the tall thin woman in an olive green blazer sits still.",
+     "img": "in the sunny backyard, the tall thin woman in an olive green blazer blocks the slide with the wiry eight-year-old in a navy blue track jacket waiting below; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket looks up at the blocked slide",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "She won't slide but won't let others go.",
-     "after": "the tall thin woman in an olive green blazer smiles and moves aside for the wiry eight-year-old in a navy blue track jacket to slide down."
+     "after": "the tall thin woman in an olive green blazer shakes head and keeps hands on slide"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in an olive green blazer sits on a swing not moving while the wiry eight-year-old in a navy blue track jacket tries to push off but the tall thin woman in an olive green blazer holds the chains tight.; exactly two people",
-     "before": "the tall thin woman in an olive green blazer keeps the swing still with no reason to move from it.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in an olive green blazer sits on the slide blocking the wiry eight-year-old in a navy blue track jacket who waits on the grass; exactly two people",
+     "before": "the tall thin woman in an olive green blazer holds slide chains tightly while the wiry eight-year-old in a navy blue track jacket stands below",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "You are being a dog in the manger.",
-     "after": "the tall thin woman in an olive green blazer laughs, jumps off, and the wiry eight-year-old in a navy blue track jacket swings happily."
+     "after": "the wiry eight-year-old in a navy blue track jacket frowns and crosses arms"
     },
     {
      "who": [
@@ -216,6 +216,45 @@
     "line 2: The sentence 'She won't slide but won't let others go' is grammatically awkward and lacks a clear subject for the second clause, making it sound unnatural for a child. A native speaker would s",
     "line 4: The scenario describes {C} (the pony) eating a muffin while {A} stops {B}. The idiom 'dog in the manger' applies to the person who prevents others from having something they cannot use themsel",
     "line 2: The explanation 'She won't slide but won't let others go' is too vague and doesn't explicitly state that the person *cannot* use the slide themselves, which is a crucial part of the idiom's de"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "pennington_b33",
+      "tilly_b33"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the tall thin woman in an olive green blazer points to a slide where the wiry eight-year-old in a navy blue track jacket stands waiting while the tall thin woman in an olive green blazer sits on the top step refusing to slide down.; exactly two people",
+     "before": "the tall thin woman in an olive green blazer waves a hand to stop the wiry eight-year-old in a navy blue track jacket from sliding down while the tall thin woman in an olive green blazer sits still.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "She won't slide but won't let others go.",
+     "after": "the tall thin woman in an olive green blazer smiles and moves aside for the wiry eight-year-old in a navy blue track jacket to slide down."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in an olive green blazer sits on a swing not moving while the wiry eight-year-old in a navy blue track jacket tries to push off but the tall thin woman in an olive green blazer holds the chains tight.; exactly two people",
+     "before": "the tall thin woman in an olive green blazer keeps the swing still with no reason to move from it.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You are being a dog in the manger.",
+     "after": "the tall thin woman in an olive green blazer laughs, jumps off, and the wiry eight-year-old in a navy blue track jacket swings happily."
+    }
    ]
   },
   "bai761d": {
@@ -547,11 +586,11 @@
       "clover_b33"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the big sunburnt farmer in a gray flannel shirt points to a weathered wooden bench as the small stocky pony in a coral leather halter trots past, and the big sunburnt farmer in a gray flannel shirt gestures to show how the wood has faded and crumbled over the years.; exactly one person and one pony",
-     "before": "the big sunburnt farmer in a gray flannel shirt sits on the bench while the small stocky pony in a coral leather halter walks in a circle.",
+     "img": "at the town park by the duck pond, the big sunburnt farmer in a gray flannel shirt points to the weathered wooden bench near the small stocky pony in a coral leather halter; exactly one person and one pony",
+     "before": "The sun warms the park bench",
      "voice": "a slow rumbling rural American man",
      "en": "Things left too long just fade away.",
-     "after": "the small stocky pony in a coral leather halter kicks a small leaf and the big sunburnt farmer in a gray flannel shirt smiles."
+     "after": "the big sunburnt farmer in a gray flannel shirt looks at the faded wood while the small stocky pony in a coral leather halter rests"
     },
     {
      "who": [],
@@ -582,7 +621,7 @@
     ],
     [
      1,
-     3
+     1
     ],
     [
      1,
@@ -595,6 +634,28 @@
    ],
    "review": [
     "line 3: The idiom 'turn to dust' means to cease to exist or be forgotten, but the sentence 'That old painting turned to dust in time' implies the painting physically disintegrated into dust, which con"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "joe_b33",
+      "clover_b33"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the big sunburnt farmer in a gray flannel shirt points to a weathered wooden bench as the small stocky pony in a coral leather halter trots past, and the big sunburnt farmer in a gray flannel shirt gestures to show how the wood has faded and crumbled over the years.; exactly one person and one pony",
+     "before": "the big sunburnt farmer in a gray flannel shirt sits on the bench while the small stocky pony in a coral leather halter walks in a circle.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Things left too long just fade away.",
+     "after": "the small stocky pony in a coral leather halter kicks a small leaf and the big sunburnt farmer in a gray flannel shirt smiles."
+    }
    ]
   },
   "bai762e": {
@@ -1212,11 +1273,11 @@
       "clover_b33"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the broad round-faced man in a mustard yellow polo tries to lift a giant cardboard bush with the small stocky pony in a coral leather halter while the small stocky pony in a coral leather halter tugs on the cardboard leaves with its halter.; exactly one person and one pony",
-     "before": "The cardboard bush wobbles as both pull in opposite directions.",
+     "img": "at the bus stop on a sunny street, the broad round-faced man in a mustard yellow polo and the small stocky pony in a coral leather halter pull a cardboard bush together at the bus stop; exactly one person and one pony",
+     "before": "the broad round-faced man in a mustard yellow polo and the small stocky pony in a coral leather halter grip the cardboard bush",
      "voice": "a hearty good-natured American man around forty",
      "en": "Let's pull it out root and branch.",
-     "after": "the small stocky pony in a coral leather halter lets go and the cardboard bush falls over gently."
+     "after": "the broad round-faced man in a mustard yellow polo and the small stocky pony in a coral leather halter smile at the loose bush"
     },
     {
      "who": [
@@ -1273,6 +1334,28 @@
    ],
    "review": [
     "line 4: The idiom 'root and branch' implies a thorough, often radical, reform or complete removal of something, usually applied to abstract concepts (like corruption) or large-scale physical clearing."
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ben_b33",
+      "clover_b33"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the broad round-faced man in a mustard yellow polo tries to lift a giant cardboard bush with the small stocky pony in a coral leather halter while the small stocky pony in a coral leather halter tugs on the cardboard leaves with its halter.; exactly one person and one pony",
+     "before": "The cardboard bush wobbles as both pull in opposite directions.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let's pull it out root and branch.",
+     "after": "the small stocky pony in a coral leather halter lets go and the cardboard bush falls over gently."
+    }
    ]
   },
   "bai764d": {
@@ -1906,11 +1989,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in an orange corduroy pinafore and the small stocky pony in a coral leather halter successfully stack three heavy books on the porch table, the little curly-haired girl in an orange corduroy pinafore high-fiving the small stocky pony in a coral leather halter.; exactly one person and one pony",
-     "before": "the little curly-haired girl in an orange corduroy pinafore and the small stocky pony in a coral leather halter carry the books up the steps and place them carefully on the table.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in an orange corduroy pinafore and the small stocky pony in a coral leather halter lift a heavy potted plant together until the pot sits safely on the railing; exactly one person and one pony",
+     "before": "the little curly-haired girl in an orange corduroy pinafore struggles and the small stocky pony in a coral leather halter pushes the pot",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "No pain, no gain helping friends.",
-     "after": "the small stocky pony in a coral leather halter does a little happy dance while the little curly-haired girl in an orange corduroy pinafore beams with pride."
+     "after": "the little curly-haired girl in an orange corduroy pinafore smiles and touches the pot with a hoof"
     },
     {
      "who": [
@@ -1967,6 +2050,24 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "No pain, no gain for big books.",
      "after": "the little curly-haired girl in an orange corduroy pinafore hugs the book while the small stocky pony in a coral leather halter chews on a soft library rug corner."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in an orange corduroy pinafore and the small stocky pony in a coral leather halter successfully stack three heavy books on the porch table, the little curly-haired girl in an orange corduroy pinafore high-fiving the small stocky pony in a coral leather halter.; exactly one person and one pony",
+     "before": "the little curly-haired girl in an orange corduroy pinafore and the small stocky pony in a coral leather halter carry the books up the steps and place them carefully on the table.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "No pain, no gain helping friends.",
+     "after": "the small stocky pony in a coral leather halter does a little happy dance while the little curly-haired girl in an orange corduroy pinafore beams with pride."
     }
    ]
   },

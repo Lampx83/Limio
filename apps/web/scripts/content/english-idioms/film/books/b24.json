@@ -80,11 +80,11 @@
       "marmalade_b24"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, the produce seller in an olive striped apron holds a round sugar cookie with a drawn smiley face on it, while the ginger cat in a purple collar tries to bite the cookie but knocks it off the table, and the produce seller in an olive striped apron catches the cookie in mid-air with a surprised look.; exactly one person and one cat",
-     "before": "the produce seller in an olive striped apron presents the cookie to the ginger cat in a purple collar. the ginger cat in a purple collar jumps up to grab it.",
+     "img": "in the farmhouse kitchen, the produce seller in an olive striped apron holds a round cookie with a smiley face for the ginger cat in a purple collar; exactly one person and one cat",
+     "before": "the produce seller in an olive striped apron presents the cookie to the ginger cat in a purple collar",
      "voice": "a booming cheerful American market trader",
      "en": "You are a smart cookie.",
-     "after": "the produce seller in an olive striped apron smiles and points at the cookie, the ginger cat in a purple collar looks proud."
+     "after": "the produce seller in an olive striped apron smiles at the ginger cat in a purple collar who looks at the cookie"
     },
     {
      "who": [
@@ -138,6 +138,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "hobbs_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the produce seller in an olive striped apron holds a round sugar cookie with a drawn smiley face on it, while the ginger cat in a purple collar tries to bite the cookie but knocks it off the table, and the produce seller in an olive striped apron catches the cookie in mid-air with a surprised look.; exactly one person and one cat",
+     "before": "the produce seller in an olive striped apron presents the cookie to the ginger cat in a purple collar. the ginger cat in a purple collar jumps up to grab it.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You are a smart cookie.",
+     "after": "the produce seller in an olive striped apron smiles and points at the cookie, the ginger cat in a purple collar looks proud."
+    }
    ]
   },
   "bai716b": {
@@ -323,11 +345,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the reporter woman in a coral trench coat watches the curly girl in brown corduroy overalls try to dig a hole but the sand collapses, and the reporter woman in a coral trench coat shakes head gently.; exactly two people",
-     "before": "the curly girl in brown corduroy overalls pats the sand to make a wall but it crumbles instantly.",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the reporter woman in a coral trench coat in coral trench coat watches the curly girl in brown corduroy overalls in brown corduroy overalls pat a wet sandcastle on sandy beach and shakes head gently; exactly two people",
+     "before": "the curly girl in brown corduroy overalls touches wet sand",
      "voice": "a rapid eager American woman reporter",
      "en": "You are still wet behind the ears.",
-     "after": "the curly girl in brown corduroy overalls laughs and tries a different spot with more care."
+     "after": "the reporter woman in a coral trench coat shakes head"
     },
     {
      "who": [
@@ -360,6 +382,25 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the reporter woman in a coral trench coat watches the curly girl in brown corduroy overalls try to dig a hole but the sand collapses, and the reporter woman in a coral trench coat shakes head gently.; exactly two people",
+     "before": "the curly girl in brown corduroy overalls pats the sand to make a wall but it crumbles instantly.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are still wet behind the ears.",
+     "after": "the curly girl in brown corduroy overalls laughs and tries a different spot with more care."
+    }
    ]
   },
   "bai717f": {
@@ -375,11 +416,11 @@
       "hobbs_b24"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the round man in a royal blue shirt wears a giant plastic orange thumb on their head that blocks their eyes while the produce seller in an olive striped apron laughs and the produce seller in an olive striped apron stands nearby; exactly two people",
-     "before": "the round man in a royal blue shirt walks up holding the giant thumb prop and puts it on their head.",
+     "img": "at the bus stop on a sunny street, the round man in a royal blue shirt wears a giant orange thumb on the head and the produce seller in an olive striped apron laughs nearby; exactly two people",
+     "before": "the round man in a royal blue shirt holds the thumb over eyes and the produce seller in an olive striped apron looks on",
      "voice": "a booming cheerful American market trader",
      "en": "You stand out like a sore thumb",
-     "after": "the round man in a royal blue shirt stumbles forward bumping into a bench as the produce seller in an olive striped apron points and chuckles."
+     "after": "the produce seller in an olive striped apron points at the thumb"
     },
     {
      "who": [
@@ -396,11 +437,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the round man in a royal blue shirt points at the produce seller in an olive striped apron wearing a tiny blue swimsuit while holding a beach ball and the produce seller in an olive striped apron stands nearby; exactly two people",
-     "before": "the produce seller in an olive striped apron stands on the swings holding a beach ball wearing only a swimsuit.",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the round man in a royal blue shirt points at the produce seller in an olive striped apron wearing a bright blue swimsuit holding a yellow ball at the playground; exactly two people",
+     "before": "the round man in a royal blue shirt gestures toward the obvious swimsuit",
      "voice": "a hearty good-natured American man around forty",
      "en": "That blue swimsuit stands out like a sore thumb",
-     "after": "the produce seller in an olive striped apron looks confused and then shrugs while holding the ball tighter."
+     "after": "the produce seller in an olive striped apron looks embarrassed and covers the swimsuit"
     },
     {
      "who": [
@@ -432,6 +473,45 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "ben_b24",
+      "hobbs_b24"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the round man in a royal blue shirt wears a giant plastic orange thumb on their head that blocks their eyes while the produce seller in an olive striped apron laughs and the produce seller in an olive striped apron stands nearby; exactly two people",
+     "before": "the round man in a royal blue shirt walks up holding the giant thumb prop and puts it on their head.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You stand out like a sore thumb",
+     "after": "the round man in a royal blue shirt stumbles forward bumping into a bench as the produce seller in an olive striped apron points and chuckles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the round man in a royal blue shirt points at the produce seller in an olive striped apron wearing a tiny blue swimsuit while holding a beach ball and the produce seller in an olive striped apron stands nearby; exactly two people",
+     "before": "the produce seller in an olive striped apron stands on the swings holding a beach ball wearing only a swimsuit.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "That blue swimsuit stands out like a sore thumb",
+     "after": "the produce seller in an olive striped apron looks confused and then shrugs while holding the ball tighter."
+    }
    ]
   },
   "bai718a": {
@@ -778,11 +858,11 @@
       "pepper_b24"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the round grandmother in a green apron dress, the bearded grandfather in a yellow cap, and the parrot with a gray bandana huddle together sharing a large pastry while the parrot with a gray bandana peeks over the counter.; exactly two people and one parrot",
-     "before": "the parrot with a gray bandana lands on the bearded grandfather in a yellow cap shoulder and pecks gently at the pastry.",
+     "img": "in a small warm bakery, the round grandmother in a green apron dress, the bearded grandfather in a yellow cap, and the parrot with a gray bandana share a pastry near the counter; exactly two people and one parrot",
+     "before": "they gather quietly",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "we are thick as thieves",
-     "after": "the round grandmother in a green apron dress hands the parrot with a gray bandana a crumb and the parrot with a gray bandana bows happily."
+     "after": "they smile together"
     }
    ],
    "heads": [
@@ -805,6 +885,29 @@
    ],
    "review": [
     "line 3: The idiom 'thick as thieves' is used to describe the relationship between the speakers (June and Arthur), but June says 'they are thick as thieves' while pointing at a sleeping cat. A cat cann"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "june_b24",
+      "arthur_b24",
+      "pepper_b24"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the round grandmother in a green apron dress, the bearded grandfather in a yellow cap, and the parrot with a gray bandana huddle together sharing a large pastry while the parrot with a gray bandana peeks over the counter.; exactly two people and one parrot",
+     "before": "the parrot with a gray bandana lands on the bearded grandfather in a yellow cap shoulder and pecks gently at the pastry.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "we are thick as thieves",
+     "after": "the round grandmother in a green apron dress hands the parrot with a gray bandana a crumb and the parrot with a gray bandana bows happily."
+    }
    ]
   },
   "bai719c": {
@@ -1074,11 +1177,11 @@
       "hobbs_b24"
      ],
      "ref": null,
-     "img": "in a flower garden, the round man in a royal blue shirt stands next to the produce seller in an olive striped apron who wears a cap; the round man in a royal blue shirt holds a small white flower and points to a garden hose, and the ginger cat in a purple collar sits close by; exactly two people and one cat",
-     "before": "the round man in a royal blue shirt looks puzzled and the produce seller in an olive striped apron smiles kindly.",
+     "img": "in a flower garden, the round man in a royal blue shirt stands in a flower garden holding a small white flower near the produce seller in an olive striped apron and the ginger cat in a purple collar while pointing to a garden hose; exactly two people and one cat",
+     "before": "the round man in a royal blue shirt looks confused and touches his head.",
      "voice": "a booming cheerful American market trader",
      "en": "You should rack your brains.",
-     "after": "the produce seller in an olive striped apron pats the round man in a royal blue shirt's shoulder and the round man in a royal blue shirt runs to get the hose."
+     "after": "the round man in a royal blue shirt smiles with a lightbulb shape appearing above his head."
     }
    ],
    "heads": [
@@ -1102,6 +1205,29 @@
    "review": [
     "line 3: The pronoun 'your' is incorrect; the speaker (Ben) is referring to his own mental effort, not the listener's. A native speaker would say 'I need to rack my brains.'",
     "line 4: The pronoun 'your' is incorrect; the speaker (Hobbs) is advising the listener to use their own mental effort, but the context implies the listener is the one struggling with the puzzle/flower."
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "ben_b24",
+      "marmalade_b24",
+      "hobbs_b24"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the round man in a royal blue shirt stands next to the produce seller in an olive striped apron who wears a cap; the round man in a royal blue shirt holds a small white flower and points to a garden hose, and the ginger cat in a purple collar sits close by; exactly two people and one cat",
+     "before": "the round man in a royal blue shirt looks puzzled and the produce seller in an olive striped apron smiles kindly.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You should rack your brains.",
+     "after": "the produce seller in an olive striped apron pats the round man in a royal blue shirt's shoulder and the round man in a royal blue shirt runs to get the hose."
+    }
    ]
   },
   "bai720c": {
@@ -1488,11 +1614,11 @@
       "marmalade_b24"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the curly girl in brown corduroy overalls holds a guitar while the ginger cat in a purple collar stands on a music stand with a tiny microphone, both wearing headphones as the curly girl in brown corduroy overalls makes the cat hum loudly.; exactly one person and one cat",
-     "before": "the curly girl in brown corduroy overalls points to the cat and then to the guitar in a silly manner.",
+     "img": "in a sunny school classroom, the curly girl in brown corduroy overalls holds a toy guitar and the ginger cat in a purple collar wears a tiny microphone as they hum loudly to sing praises; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls lifts the guitar and the ginger cat in a purple collar puffs cheeks",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I would sing her praises right now.",
-     "after": "the curly girl in brown corduroy overalls laughs as the ginger cat in a purple collar knocks over the microphone stand."
+     "after": "the curly girl in brown corduroy overalls smiles and the ginger cat in a purple collar blinks"
     },
     {
      "who": [
@@ -1549,6 +1675,28 @@
    "review": [
     "line 3: The pronoun 'her' is incorrect because the idiom 'sing someone's praises' requires the object to be the person being praised (B/Marmalade), but the sentence structure 'sing her praises for thi",
     "line 4: The pronoun 'her' is used correctly, but the phrasing 'sing her praises for this find' is slightly unnatural for a child's dialogue. It is more idiomatic to say 'sing her praises for finding t"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the curly girl in brown corduroy overalls holds a guitar while the ginger cat in a purple collar stands on a music stand with a tiny microphone, both wearing headphones as the curly girl in brown corduroy overalls makes the cat hum loudly.; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls points to the cat and then to the guitar in a silly manner.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I would sing her praises right now.",
+     "after": "the curly girl in brown corduroy overalls laughs as the ginger cat in a purple collar knocks over the microphone stand."
+    }
    ]
   },
   "bai716f": {
@@ -1713,11 +1861,11 @@
       "marmalade_b24"
      ],
      "ref": null,
-     "img": "at the playground, the curly girl in brown corduroy overalls laughs as the ginger cat in a purple collar the ginger cat sits inside a small canvas sack while the curly girl in brown corduroy overalls holds the sack open.; exactly one person and one cat",
-     "before": "The cat crawls into the empty sack and hides its head.",
+     "img": "at the playground, the curly girl in brown corduroy overalls holds a canvas sack with the ginger cat in a purple collar sitting inside it at the playground; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls laughs while holding the sack open",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "The cat wants to get the sack!",
-     "after": "the ginger cat in a purple collar pops out of the sack with a silly hat on its head."
+     "after": "the curly girl in brown corduroy overalls points at the cat inside the sack"
     },
     {
      "who": [
@@ -1746,11 +1894,11 @@
       "marmalade_b24"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the curly girl in brown corduroy overalls sits on a bench with the ginger cat in a purple collar while the ginger cat in a purple collar places a small sack next to a bus.; exactly one person and one cat",
-     "before": "the curly girl in brown corduroy overalls looks at the bus, then looks at the sack.",
+     "img": "at the bus stop on a sunny street, the curly girl in brown corduroy overalls sits on a bench with the ginger cat in a purple collar who holds a small sack near a bus; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls looks at the ginger cat in a purple collar holding the sack",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "He might get the sack.",
-     "after": "the ginger cat in a purple collar jumps onto the sack and bounces up and down."
+     "after": "the curly girl in brown corduroy overalls smiles and shakes head"
     }
    ],
    "heads": [
@@ -1774,6 +1922,48 @@
    "review": [
     "line 3: The pronoun 'She' is incorrect because the character {B} is explicitly defined as 'marmalade, the ginger cat' (male). Additionally, the scene shows the cat packing a toy box, which does not vi",
     "line 4: The pronoun 'He' is correct for the cat, but the idiom 'get the sack' is strictly used for humans losing employment, not animals. Using it for a cat in a literal context (packing a sack for a "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "at the playground, the curly girl in brown corduroy overalls laughs as the ginger cat in a purple collar the ginger cat sits inside a small canvas sack while the curly girl in brown corduroy overalls holds the sack open.; exactly one person and one cat",
+     "before": "The cat crawls into the empty sack and hides its head.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The cat wants to get the sack!",
+     "after": "the ginger cat in a purple collar pops out of the sack with a silly hat on its head."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "rosie_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the curly girl in brown corduroy overalls sits on a bench with the ginger cat in a purple collar while the ginger cat in a purple collar places a small sack next to a bus.; exactly one person and one cat",
+     "before": "the curly girl in brown corduroy overalls looks at the bus, then looks at the sack.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "He might get the sack.",
+     "after": "the ginger cat in a purple collar jumps onto the sack and bounces up and down."
+    }
    ]
   },
   "bai719e": {
@@ -2011,11 +2201,11 @@
       "marmalade_b24"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the tall man in a white shirt tries to lift a giant loaf of bread while the ginger cat in a purple collar pushes the tall man in a white shirt's back to make the tall man in a white shirt stand taller.; exactly one person and one cat",
-     "before": "the tall man in a white shirt struggles to reach a high shelf, looking dizzy.",
+     "img": "in a small warm bakery, the tall man in a white shirt and the ginger cat in a purple collar lift a giant loaf of bread together; exactly one person and one cat",
+     "before": "the tall man in a white shirt holds bread low while the ginger cat in a purple collar stands behind ready to push",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "We must get up to speed.",
-     "after": "the ginger cat in a purple collar taps the bread, then winks at the camera."
+     "after": "the tall man in a white shirt stands tall with bread held high as the ginger cat in a purple collar looks up proudly"
     },
     {
      "who": [
@@ -2023,11 +2213,11 @@
       "marmalade_b24"
      ],
      "ref": null,
-     "img": "in a flower garden, the tall man in a white shirt points to a wilting plant while the ginger cat in a purple collar hands the tall man in a white shirt a bright watering can.; exactly one person and one cat",
-     "before": "the tall man in a white shirt looks confused holding a dull tool.",
+     "img": "in a flower garden, the tall man in a white shirt shows a wilting flower to the ginger cat in a purple collar holding a watering can; exactly one person and one cat",
+     "before": "the tall man in a white shirt looks at the wilting flower",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "I need the latest tricks for these flowers.",
-     "after": "the ginger cat in a purple collar nods and pretends to water the plant with a toy hose."
+     "after": "the ginger cat in a purple collar looks at the tall man in a white shirt with interest"
     },
     {
      "who": [],
@@ -2072,6 +2262,48 @@
    "review": [
     "line 3: The idiom 'get up to speed' means to learn information, not to physically lift something. The scene shows physical effort, which contradicts the definition. Better sentence: 'Now I know how to",
     "line 4: The idiom 'get up to speed' is used incorrectly here. Setting up a track and pushing a car is an action, not learning new information. Better sentence: 'Let us start the race now.'"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "leo_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tall man in a white shirt tries to lift a giant loaf of bread while the ginger cat in a purple collar pushes the tall man in a white shirt's back to make the tall man in a white shirt stand taller.; exactly one person and one cat",
+     "before": "the tall man in a white shirt struggles to reach a high shelf, looking dizzy.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We must get up to speed.",
+     "after": "the ginger cat in a purple collar taps the bread, then winks at the camera."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "leo_b24",
+      "marmalade_b24"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the tall man in a white shirt points to a wilting plant while the ginger cat in a purple collar hands the tall man in a white shirt a bright watering can.; exactly one person and one cat",
+     "before": "the tall man in a white shirt looks confused holding a dull tool.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I need the latest tricks for these flowers.",
+     "after": "the ginger cat in a purple collar nods and pretends to water the plant with a toy hose."
+    }
    ]
   },
   "bai717e": {
@@ -2160,11 +2392,11 @@
       "penny_b24"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the produce seller in an olive striped apron pushes a giant wooden coffee grinder with the reporter woman in a coral trench coat riding on top while the produce seller in an olive striped apron wears a striped apron.; exactly two people",
-     "before": "the produce seller in an olive striped apron struggles to push the heavy grinder as the reporter woman in a coral trench coat bounces on the lid.",
+     "img": "on the wooden front porch, the produce seller in an olive striped apron in a striped apron and the reporter woman in a coral trench coat in a coral coat push a giant wooden grinder together; exactly two people",
+     "before": "the produce seller in an olive striped apron grips the handle and the reporter woman in a coral trench coat holds the lid",
      "voice": "a booming cheerful American market trader",
      "en": "You have the daily grind today.",
-     "after": "the reporter woman in a coral trench coat laughs and waves at the camera as the grinder slows down."
+     "after": "they both smile at the camera"
     },
     {
      "who": [
@@ -2172,11 +2404,11 @@
       "penny_b24"
      ],
      "ref": null,
-     "img": "in the cozy public library, the reporter woman in a coral trench coat points to the produce seller in an olive striped apron sitting at a table stacking the same heavy books over and over again.; exactly two people",
-     "before": "the produce seller in an olive striped apron sighs and moves a book from the bottom pile to the top pile for the third time.",
+     "img": "in the cozy public library, the produce seller in an olive striped apron and the reporter woman in a coral trench coat sit together stacking identical soft blocks; exactly two people",
+     "before": "A pile of blocks grows.",
      "voice": "a rapid eager American woman reporter",
      "en": "It is just hard everyday work.",
-     "after": "the produce seller in an olive striped apron nods and gives a tired thumbs up."
+     "after": "the reporter woman in a coral trench coat gestures to the pile."
     },
     {
      "who": [],
@@ -2221,6 +2453,48 @@
    ],
    "review": [
     "line 4: The idiom 'the daily grind' refers to boring, tiring routine work. Getting kids to play is typically described as fun or chaotic, not a 'grind' in the sense of tedious labor, making the usage "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "hobbs_b24",
+      "penny_b24"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the produce seller in an olive striped apron pushes a giant wooden coffee grinder with the reporter woman in a coral trench coat riding on top while the produce seller in an olive striped apron wears a striped apron.; exactly two people",
+     "before": "the produce seller in an olive striped apron struggles to push the heavy grinder as the reporter woman in a coral trench coat bounces on the lid.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You have the daily grind today.",
+     "after": "the reporter woman in a coral trench coat laughs and waves at the camera as the grinder slows down."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "hobbs_b24",
+      "penny_b24"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the reporter woman in a coral trench coat points to the produce seller in an olive striped apron sitting at a table stacking the same heavy books over and over again.; exactly two people",
+     "before": "the produce seller in an olive striped apron sighs and moves a book from the bottom pile to the top pile for the third time.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "It is just hard everyday work.",
+     "after": "the produce seller in an olive striped apron nods and gives a tired thumbs up."
+    }
    ]
   },
   "bai719a": {

@@ -92,20 +92,20 @@
       "marmalade_b10"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the man with wire glasses in a lavender corduroy jacket holds a bag of apples while the plump cat wearing a gray collar with a cream bell taps the bag with a paw, indicating a smaller size, and the man with wire glasses in a lavender corduroy jacket nods in agreement.; exactly one person and one cat",
-     "before": "the man with wire glasses in a lavender corduroy jacket tries to open the bag but the plump cat wearing a gray collar with a cream bell blocks the way with a determined posture.",
+     "img": "on a quiet city sidewalk, the man with wire glasses in a lavender corduroy jacket holds an apple bag and the plump cat wearing a gray collar with a cream bell taps it with a paw; exactly one person and one cat",
+     "before": "A plump cat looks at an apple bag",
      "voice": "a gentle deep-voiced American teacher",
      "en": "He wanted the smallest size for same price.",
-     "after": "the man with wire glasses in a lavender corduroy jacket smiles and hands the bag over as the plump cat wearing a gray collar with a cream bell walks away happily."
+     "after": "the man with wire glasses in a lavender corduroy jacket nods to the cat"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the man with wire glasses in a lavender corduroy jacket holds out a few coins while the plump cat wearing a gray collar with a cream bell shakes its head, then the man with wire glasses in a lavender corduroy jacket offers one more coin and the plump cat wearing a gray collar with a cream bell nods slowly.; exactly one person and one cat",
-     "before": "the man with wire glasses in a lavender corduroy jacket tries to count the coins but the plump cat wearing a gray collar with a cream bell taps the table with a paw to stop the count.",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the man with wire glasses in a lavender corduroy jacket and the plump cat wearing a gray collar with a cream bell hold the apple bag together; exactly one person and one cat",
+     "before": "the man with wire glasses in a lavender corduroy jacket offers coins",
      "voice": "a gentle deep-voiced American teacher",
      "en": "You always drive a hard bargain.",
-     "after": "the man with wire glasses in a lavender corduroy jacket hands the final coin and the plump cat wearing a gray collar with a cream bell takes it with a satisfied stretch."
+     "after": "the plump cat wearing a gray collar with a cream bell taps the bag"
     },
     {
      "who": [
@@ -138,6 +138,47 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "dalton_b10",
+      "marmalade_b10"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the man with wire glasses in a lavender corduroy jacket holds a bag of apples while the plump cat wearing a gray collar with a cream bell taps the bag with a paw, indicating a smaller size, and the man with wire glasses in a lavender corduroy jacket nods in agreement.; exactly one person and one cat",
+     "before": "the man with wire glasses in a lavender corduroy jacket tries to open the bag but the plump cat wearing a gray collar with a cream bell blocks the way with a determined posture.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "He wanted the smallest size for same price.",
+     "after": "the man with wire glasses in a lavender corduroy jacket smiles and hands the bag over as the plump cat wearing a gray collar with a cream bell walks away happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the man with wire glasses in a lavender corduroy jacket holds out a few coins while the plump cat wearing a gray collar with a cream bell shakes its head, then the man with wire glasses in a lavender corduroy jacket offers one more coin and the plump cat wearing a gray collar with a cream bell nods slowly.; exactly one person and one cat",
+     "before": "the man with wire glasses in a lavender corduroy jacket tries to count the coins but the plump cat wearing a gray collar with a cream bell taps the table with a paw to stop the count.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You always drive a hard bargain.",
+     "after": "the man with wire glasses in a lavender corduroy jacket hands the final coin and the plump cat wearing a gray collar with a cream bell takes it with a satisfied stretch."
+    }
    ]
   },
   "bai646c": {
@@ -450,11 +491,11 @@
       "arthur_b10"
      ],
      "ref": null,
-     "img": "on the green soccer field, the four-year-old boy in a mustard hoodie and khaki shorts and the grandfather with a burgundy cap and charcoal sweater stand in front of a giant golden pie on a stick that slowly rolls down a hill while the four-year-old boy in a mustard hoodie and khaki shorts chases it and the grandfather with a burgundy cap and charcoal sweater holds a stopwatch.; exactly two people",
-     "before": "the four-year-old boy in a mustard hoodie and khaki shorts runs in circles trying to catch the pie before the grandfather with a burgundy cap and charcoal sweater lowers the stopwatch.",
+     "img": "on the green soccer field, the four-year-old boy in a mustard hoodie and khaki shorts chases the rolling golden pie with the grandfather with a burgundy cap and charcoal sweater watching the stopwatch; exactly two people",
+     "before": "the pie rolls slowly",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "good things come to those who wait",
-     "after": "the four-year-old boy in a mustard hoodie and khaki shorts catches the pie and the grandfather with a burgundy cap and charcoal sweater smiles while the grandfather with a burgundy cap and charcoal sweater sets the stopwatch down."
+     "after": "the four-year-old boy in a mustard hoodie and khaki shorts stops looking at the rolling pie as the grandfather with a burgundy cap and charcoal sweater checks the watch"
     },
     {
      "who": [
@@ -512,6 +553,29 @@
    "review": [
     "line 2: 'if you be patient' is grammatically incorrect for a native speaker; it should be 'if you are patient'.",
     "line 4: The scene shows the bike lock clicking shut (a negative event) while the bell is already present and being pecked at; this does not illustrate the idiom's meaning of waiting for a reward to ar"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "alfie_b10",
+      "arthur_b10"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the four-year-old boy in a mustard hoodie and khaki shorts and the grandfather with a burgundy cap and charcoal sweater stand in front of a giant golden pie on a stick that slowly rolls down a hill while the four-year-old boy in a mustard hoodie and khaki shorts chases it and the grandfather with a burgundy cap and charcoal sweater holds a stopwatch.; exactly two people",
+     "before": "the four-year-old boy in a mustard hoodie and khaki shorts runs in circles trying to catch the pie before the grandfather with a burgundy cap and charcoal sweater lowers the stopwatch.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "good things come to those who wait",
+     "after": "the four-year-old boy in a mustard hoodie and khaki shorts catches the pie and the grandfather with a burgundy cap and charcoal sweater smiles while the grandfather with a burgundy cap and charcoal sweater sets the stopwatch down."
+    }
    ]
   },
   "bai647f": {
@@ -769,11 +833,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the man in his fifties in a turquoise shirt and cream vest sees a squirrel drop an acorn, then the man in his fifties in a turquoise shirt and cream vest looks at a tree and pretends not to see the acorn on the ground, while the scruffy dog wearing a yellow bandana stands nearby.; exactly one person and one dog",
-     "before": "the man in his fifties in a turquoise shirt and cream vest watches a squirrel drop food, then the man in his fifties in a turquoise shirt and cream vest looks away.",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the man in his fifties in a turquoise shirt and cream vest in a turquoise shirt and cream vest looks past the scruffy dog wearing a yellow bandana holding a toy acorn; exactly one person and one dog",
+     "before": "the man in his fifties in a turquoise shirt and cream vest spots the toy acorn",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I turn a blind eye to snacks.",
-     "after": "the scruffy dog wearing a yellow bandana sniffs the acorn and the man in his fifties in a turquoise shirt and cream vest shrugs with a smile."
+     "after": "the man in his fifties in a turquoise shirt and cream vest looks away"
     },
     {
      "who": [
@@ -799,7 +863,7 @@
     ],
     [
      1,
-     2
+     1
     ],
     [
      1,
@@ -808,6 +872,26 @@
    ],
    "review": [
     "line 3: The scene shows the pike ignoring a dropped acorn, but the idiom 'turn a blind eye' implies ignoring something wrong or negligent, not a harmless accident. Additionally, the phrase 'turn a bli"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the man in his fifties in a turquoise shirt and cream vest sees a squirrel drop an acorn, then the man in his fifties in a turquoise shirt and cream vest looks at a tree and pretends not to see the acorn on the ground, while the scruffy dog wearing a yellow bandana stands nearby.; exactly one person and one dog",
+     "before": "the man in his fifties in a turquoise shirt and cream vest watches a squirrel drop food, then the man in his fifties in a turquoise shirt and cream vest looks away.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I turn a blind eye to snacks.",
+     "after": "the scruffy dog wearing a yellow bandana sniffs the acorn and the man in his fifties in a turquoise shirt and cream vest shrugs with a smile."
+    }
    ]
   },
   "bai648d": {
@@ -1431,11 +1515,11 @@
       "biscuit_b10"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the grandmother in a red floral dress and tan apron helps the scruffy dog wearing a yellow bandana untangle a leash from a fire hydrant so the scruffy dog wearing a yellow bandana can run free.; exactly one person and one dog",
-     "before": "the scruffy dog wearing a yellow bandana gets stuck in its leash while trying to chase a butterfly.",
+     "img": "on a quiet city sidewalk, the grandmother in a red floral dress and tan apron holds the leash attached to the scruffy dog wearing a yellow bandana while they stand together on the quiet city sidewalk; exactly one person and one dog",
+     "before": "the grandmother in a red floral dress and tan apron stands still with the leash in hand and the scruffy dog wearing a yellow bandana sits calmly beside her",
      "voice": "a soft cheerful elderly American woman",
      "en": "This is how we start our walk today.",
-     "after": "the scruffy dog wearing a yellow bandana runs forward happily on the sidewalk."
+     "after": "the grandmother in a red floral dress and tan apron smiles and the scruffy dog wearing a yellow bandana wags its tail"
     },
     {
      "who": [],
@@ -1479,6 +1563,28 @@
    ],
    "review": [
     "line 3: The idiom 'gets off the ground' means to successfully start a project, but the scene shows the cart already rolling smoothly, which implies the action is complete or ongoing rather than the mo"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "june_b10",
+      "biscuit_b10"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the grandmother in a red floral dress and tan apron helps the scruffy dog wearing a yellow bandana untangle a leash from a fire hydrant so the scruffy dog wearing a yellow bandana can run free.; exactly one person and one dog",
+     "before": "the scruffy dog wearing a yellow bandana gets stuck in its leash while trying to chase a butterfly.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "This is how we start our walk today.",
+     "after": "the scruffy dog wearing a yellow bandana runs forward happily on the sidewalk."
+    }
    ]
   },
   "bai650c": {
@@ -1666,11 +1772,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the man with wire glasses in a lavender corduroy jacket holds a small ball while juggling hay bales, then the athletic woman in a purple track jacket and shorts points to the ball to show where to look.; exactly two people",
-     "before": "the man with wire glasses in a lavender corduroy jacket looks up at the barn roof while trying to balance the ball.",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the man with wire glasses in a lavender corduroy jacket holds a ball and the athletic woman in a purple track jacket and shorts points at it; exactly two people",
+     "before": "the man with wire glasses in a lavender corduroy jacket looks distracted",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "You need to keep your eye on the ball.",
-     "after": "the man with wire glasses in a lavender corduroy jacket looks at the ball, balances it, and smiles."
+     "after": "the athletic woman in a purple track jacket and shorts gestures toward focus"
     },
     {
      "who": [
@@ -1703,6 +1809,25 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the man with wire glasses in a lavender corduroy jacket holds a small ball while juggling hay bales, then the athletic woman in a purple track jacket and shorts points to the ball to show where to look.; exactly two people",
+     "before": "the man with wire glasses in a lavender corduroy jacket looks up at the barn roof while trying to balance the ball.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "You need to keep your eye on the ball.",
+     "after": "the man with wire glasses in a lavender corduroy jacket looks at the ball, balances it, and smiles."
+    }
    ]
   },
   "bai650f": {
@@ -1827,20 +1952,20 @@
       "ivy_b10"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the man in his fifties in a turquoise shirt and cream vest hands a green apple to the eleven-year-old girl in a sky blue skirt and cream cardigan while the eleven-year-old girl in a sky blue skirt and cream cardigan holds a bright red apple.; exactly two people",
-     "before": "the eleven-year-old girl in a sky blue skirt and cream cardigan looks at the red apple and then at the green one.",
+     "img": "at the outdoor fruit market, the man in his fifties in a turquoise shirt and cream vest hands a green apple to the eleven-year-old girl in a sky blue skirt and cream cardigan who holds a red apple; exactly two people",
+     "before": "market stall with apples",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "You are the one who is different.",
-     "after": "the man in his fifties in a turquoise shirt and cream vest smiles and takes a bite of the green apple."
+     "after": "the eleven-year-old girl in a sky blue skirt and cream cardigan smiles and looks at the man in his fifties in a turquoise shirt and cream vest"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the man in his fifties in a turquoise shirt and cream vest and the eleven-year-old girl in a sky blue skirt and cream cardigan stand near a basket of oranges while the man in his fifties in a turquoise shirt and cream vest wears a pink hat.; exactly two people",
-     "before": "the man in his fifties in a turquoise shirt and cream vest adjusts the pink hat and looks around.",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the man in his fifties in a turquoise shirt and cream vest hands a green apple to the eleven-year-old girl in a sky blue skirt and cream cardigan who holds a red apple at the outdoor fruit market; exactly two people",
+     "before": "the man in his fifties in a turquoise shirt and cream vest extends the green apple toward the eleven-year-old girl in a sky blue skirt and cream cardigan",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I feel like a black sheep today.",
-     "after": "the eleven-year-old girl in a sky blue skirt and cream cardigan laughs and waves a hand at the oranges."
+     "after": "the eleven-year-old girl in a sky blue skirt and cream cardigan looks down at her red apple with a shy smile"
     },
     {
      "who": [
@@ -1849,11 +1974,11 @@
       "harper_b10"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the woman in her fifties wearing a green blouse and skirt stands with the man in his fifties in a turquoise shirt and cream vest and the eleven-year-old girl in a sky blue skirt and cream cardigan while the man in his fifties in a turquoise shirt and cream vest wears a clown nose.; exactly three people",
-     "before": "the woman in her fifties wearing a green blouse and skirt points at the clown nose and smiles.",
+     "img": "on a grassy field beside plain striped tents and balloons, the man in his fifties in a turquoise shirt and cream vest wearing a clown nose stands with the eleven-year-old girl in a sky blue skirt and cream cardigan and the woman in her fifties wearing a green blouse and skirt on the grass; exactly three people",
+     "before": "the man in his fifties in a turquoise shirt and cream vest adjusts the nose while the eleven-year-old girl in a sky blue skirt and cream cardigan and the woman in her fifties wearing a green blouse and skirt watch",
      "voice": "a calm authoritative older American woman",
      "en": "My brother is the black sheep.",
-     "after": "the man in his fifties in a turquoise shirt and cream vest pulls down the clown nose and shrugs happily."
+     "after": "the woman in her fifties wearing a green blouse and skirt points at the man in his fifties in a turquoise shirt and cream vest and speaks the line"
     }
    ],
    "heads": [
@@ -1876,6 +2001,66 @@
    ],
    "review": [
     "line 4: The speaker (Harper) says 'My brother is the black sheep' while the visual shows the speaker (Harper) standing next to the character wearing the clown nose (A). If A is the brother, the senten"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "pike_b10",
+      "ivy_b10"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the man in his fifties in a turquoise shirt and cream vest hands a green apple to the eleven-year-old girl in a sky blue skirt and cream cardigan while the eleven-year-old girl in a sky blue skirt and cream cardigan holds a bright red apple.; exactly two people",
+     "before": "the eleven-year-old girl in a sky blue skirt and cream cardigan looks at the red apple and then at the green one.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "You are the one who is different.",
+     "after": "the man in his fifties in a turquoise shirt and cream vest smiles and takes a bite of the green apple."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the man in his fifties in a turquoise shirt and cream vest and the eleven-year-old girl in a sky blue skirt and cream cardigan stand near a basket of oranges while the man in his fifties in a turquoise shirt and cream vest wears a pink hat.; exactly two people",
+     "before": "the man in his fifties in a turquoise shirt and cream vest adjusts the pink hat and looks around.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I feel like a black sheep today.",
+     "after": "the eleven-year-old girl in a sky blue skirt and cream cardigan laughs and waves a hand at the oranges."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "pike_b10",
+      "ivy_b10",
+      "harper_b10"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the woman in her fifties wearing a green blouse and skirt stands with the man in his fifties in a turquoise shirt and cream vest and the eleven-year-old girl in a sky blue skirt and cream cardigan while the man in his fifties in a turquoise shirt and cream vest wears a clown nose.; exactly three people",
+     "before": "the woman in her fifties wearing a green blouse and skirt points at the clown nose and smiles.",
+     "voice": "a calm authoritative older American woman",
+     "en": "My brother is the black sheep.",
+     "after": "the man in his fifties in a turquoise shirt and cream vest pulls down the clown nose and shrugs happily."
+    }
    ]
   },
   "bai647e": {
@@ -2349,11 +2534,11 @@
       "marmalade_b10"
      ],
      "ref": null,
-     "img": "in the cozy public library, the man in his fifties in a turquoise shirt and cream vest gently pushes a toy bus while the plump cat wearing a gray collar with a cream bell sits on the floor, then the man in his fifties in a turquoise shirt and cream vest points the bus at the plump cat wearing a gray collar with a cream bell as if moving it.; exactly one person and one cat",
-     "before": "the man in his fifties in a turquoise shirt and cream vest and the plump cat wearing a gray collar with a cream bell look at a large red toy bus; the plump cat wearing a gray collar with a cream bell meows happily.",
+     "img": "in the cozy public library, the man in his fifties in a turquoise shirt and cream vest holds a toy bus near the plump cat wearing a gray collar with a cream bell who sits on the floor; exactly one person and one cat",
+     "before": "the man in his fifties in a turquoise shirt and cream vest looks at the toy bus while the plump cat wearing a gray collar with a cream bell looks at the man in his fifties in a turquoise shirt and cream vest",
      "voice": "a smooth boastful American man in his fifties",
      "en": "Do not throw me under the bus.",
-     "after": "the plump cat wearing a gray collar with a cream bell shakes head and pushes the bus away."
+     "after": "the plump cat wearing a gray collar with a cream bell shakes its head in refusal"
     },
     {
      "who": [
@@ -2361,11 +2546,11 @@
       "marmalade_b10"
      ],
      "ref": null,
-     "img": "in the school gym, the man in his fifties in a turquoise shirt and cream vest holds a broken ball; the plump cat wearing a gray collar with a cream bell looks confused as the man in his fifties in a turquoise shirt and cream vest gestures to the floor.; exactly one person and one cat",
-     "before": "the man in his fifties in a turquoise shirt and cream vest and the plump cat wearing a gray collar with a cream bell stand near the hoop; the plump cat wearing a gray collar with a cream bell tries to catch the ball.",
+     "img": "in the school gym, the man in his fifties in a turquoise shirt and cream vest holds a broken ball near the plump cat wearing a gray collar with a cream bell; exactly one person and one cat",
+     "before": "the man in his fifties in a turquoise shirt and cream vest stands holding the broken ball",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I will not blame you for my mistake.",
-     "after": "the plump cat wearing a gray collar with a cream bell nods and offers a soft paw."
+     "after": "the plump cat wearing a gray collar with a cream bell looks at the man in his fifties in a turquoise shirt and cream vest with confusion"
     },
     {
      "who": [],
@@ -2382,11 +2567,11 @@
       "marmalade_b10"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the man in his fifties in a turquoise shirt and cream vest holds a broken vase while the plump cat wearing a gray collar with a cream bell looks innocent; the man in his fifties in a turquoise shirt and cream vest points at the plump cat wearing a gray collar with a cream bell sadly.; exactly one person and one cat",
-     "before": "the man in his fifties in a turquoise shirt and cream vest and the plump cat wearing a gray collar with a cream bell stand on the porch; a cat walks by.",
+     "img": "on the wooden front porch, the man in his fifties in a turquoise shirt and cream vest holds a broken vase and points at the plump cat wearing a gray collar with a cream bell; exactly one person and one cat",
+     "before": "the man in his fifties in a turquoise shirt and cream vest looks at broken vase",
      "voice": "a smooth boastful American man in his fifties",
      "en": "She did throw me under the bus.",
-     "after": "the plump cat wearing a gray collar with a cream bell looks shocked and hides behind the man in his fifties in a turquoise shirt and cream vest."
+     "after": "the man in his fifties in a turquoise shirt and cream vest points at the plump cat wearing a gray collar with a cream bell sadly"
     }
    ],
    "heads": [
@@ -2406,6 +2591,71 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "pike_b10",
+      "marmalade_b10"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the man in his fifties in a turquoise shirt and cream vest gently pushes a toy bus while the plump cat wearing a gray collar with a cream bell sits on the floor, then the man in his fifties in a turquoise shirt and cream vest points the bus at the plump cat wearing a gray collar with a cream bell as if moving it.; exactly one person and one cat",
+     "before": "the man in his fifties in a turquoise shirt and cream vest and the plump cat wearing a gray collar with a cream bell look at a large red toy bus; the plump cat wearing a gray collar with a cream bell meows happily.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Do not throw me under the bus.",
+     "after": "the plump cat wearing a gray collar with a cream bell shakes head and pushes the bus away."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "pike_b10",
+      "marmalade_b10"
+     ],
+     "ref": null,
+     "img": "in the school gym, the man in his fifties in a turquoise shirt and cream vest holds a broken ball; the plump cat wearing a gray collar with a cream bell looks confused as the man in his fifties in a turquoise shirt and cream vest gestures to the floor.; exactly one person and one cat",
+     "before": "the man in his fifties in a turquoise shirt and cream vest and the plump cat wearing a gray collar with a cream bell stand near the hoop; the plump cat wearing a gray collar with a cream bell tries to catch the ball.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I will not blame you for my mistake.",
+     "after": "the plump cat wearing a gray collar with a cream bell nods and offers a soft paw."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "pike_b10",
+      "marmalade_b10"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the man in his fifties in a turquoise shirt and cream vest holds a broken vase while the plump cat wearing a gray collar with a cream bell looks innocent; the man in his fifties in a turquoise shirt and cream vest points at the plump cat wearing a gray collar with a cream bell sadly.; exactly one person and one cat",
+     "before": "the man in his fifties in a turquoise shirt and cream vest and the plump cat wearing a gray collar with a cream bell stand on the porch; a cat walks by.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "She did throw me under the bus.",
+     "after": "the plump cat wearing a gray collar with a cream bell looks shocked and hides behind the man in his fifties in a turquoise shirt and cream vest."
+    }
    ]
   }
  },
