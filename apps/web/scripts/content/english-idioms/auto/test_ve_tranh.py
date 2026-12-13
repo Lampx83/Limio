@@ -4,7 +4,7 @@ import unittest
 
 import ve_tranh as v
 
-GOOD = {"writing": False, "unsuitable": False, "broken": False, "unreal": False, "shows_meaning": True}
+GOOD = {"writing": False, "unsuitable": False, "broken": False, "unreal": False, "twin": False, "shows_meaning": True}
 
 
 class Judge(unittest.TestCase):
@@ -14,7 +14,34 @@ class Judge(unittest.TestCase):
     def test_each_fault_is_named_and_a_missing_answer_counts_as_a_fault(self):
         self.assertEqual(v.failures({**GOOD, "unsuitable": True}), ["không hợp trẻ em"])
         self.assertEqual(v.failures({**GOOD, "shows_meaning": False}), ["không ra nghĩa"])
-        self.assertEqual(len(v.failures({})), 5)
+        self.assertEqual(len(v.failures({})), 6)
+
+    def test_one_person_drawn_as_two_is_rejected(self):
+        self.assertEqual(v.failures({**GOOD, "twin": True}), ["một người bị vẽ thành hai"])
+        self.assertIn('"twin"', v.JUDGE)
+
+
+class Scene(unittest.TestCase):
+    ITEM = {"name": "catch your breath", "meaning": "to rest after effort"}
+
+    def written(self, answer):
+        return v.write_scene(self.ITEM, "k", ask=lambda prompt: answer)[len(v.REAL):]
+
+    def test_qwen_is_told_to_tell_the_people_apart_and_to_say_only_what_is_there(self):
+        asked = []
+        v.write_scene(self.ITEM, "k", ask=lambda prompt: asked.append(prompt) or "A man rests.")
+        self.assertIn("clearly a different person", asked[0])
+        self.assertIn('without "no", "not" or "without"', asked[0])
+
+    def test_negated_parts_are_dropped_because_the_drawing_machine_draws_them_anyway(self):
+        got = self.written("Two women stand outside a store, no shopping bags, one laughing. Neither holds anything. The sky is clear.")
+        self.assertNotRegex(got, r"(?i)\b(no|not|without|nobody|never|nothing)\b")
+        self.assertIn("Two women stand outside a store, one laughing.", got)
+        self.assertIn("The sky is clear.", got)
+
+    def test_a_scene_without_negation_is_left_word_for_word(self):
+        self.assertEqual(self.written("A man sits on a bench, panting. His friend hands him water."),
+                         "A man sits on a bench, panting. His friend hands him water.")
 
 
 class Plans(unittest.TestCase):
