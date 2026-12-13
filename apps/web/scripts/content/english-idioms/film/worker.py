@@ -506,7 +506,7 @@ def run(job, key, shots):
 
 def enqueue(keys):
     """Xếp một việc cho mỗi mục chưa có tệp và chưa có việc."""
-    new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file") and not via_api(k)]
+    new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file") and not via_api(k) and not awaiting_review(k)]
     if not new: return
     r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms phim mẫu · {k}", "group": "idiom-film-mau", "group_label": "English Idioms: phim mẫu",
                                           "media": media_of(k), "params": {"key": k}, "est_seconds": 200 if (k[:1].isupper() or "-c" in k) else 80, "gpu_plan": "share",
@@ -667,30 +667,46 @@ CLIP_AHEAD = int(os.environ.get("CLIP_AHEAD", "8"))                  # số clip
 BOOK_FILMS = None
 
 
-def film_drawn(film):
-    """Bốn khung của một phim đã xong: có tệp, và đạt hoặc đã vẽ đủ DRAWS lần (clip của khung chưa đạt vẫn bị blocked() giữ)."""
-    keys = [f"{film}-{f}" for f in FRAMES]
-    return all(st.get(k, {}).get("file") and (verdicts.get(k, {}).get("ok") or verdicts.get(k, {}).get("fails", 0) >= soat.DRAWS) for k in keys)
+def book_clip(key):
+    """Clip cảnh phim Book 2–35 (không tính chân dung cử động, phim Book 1)."""
+    global BOOK_FILMS
+    film, _, part = key.rpartition("-")
+    if part[:1] != "c" or part[1:] not in ("1", "2", "3", "4"): return False
+    if BOOK_FILMS is None: BOOK_FILMS = {code for d in books.load().values() for code in d.get("films", {})}
+    return film in BOOK_FILMS
+
+
+def awaiting_review(key):
+    """Thầy 13/12/2026: «Nếu có cảnh nào được duyệt thì mới làm video, chưa duyệt thì đừng làm». Duyệt là người bấm [Đạt] ở trang
+    Duyệt nhanh cho đúng ảnh đang dùng (verdicts[khung]["human"]); máy soát chấm đạt chưa tính."""
+    if not book_clip(key): return False
+    frame = needs(key)
+    return not ((verdicts.get(frame) or {}).get("human") and soat.passed(frame, verdicts, md5))
+
+
+def drop_unreviewed(keys):
+    """Huỷ (không xoá) việc đang chờ của clip mà cảnh chưa được duyệt, kể cả việc làm lại do góp ý. Clip đã quay thì giữ."""
+    for k in [k for k in keys if st.get(k, {}).get("job") and not st[k].get("file") and awaiting_review(k)]:
+        try: call("DELETE", f"/jobs/{st[k]['job']}")
+        except OSError as e:
+            if getattr(e, "code", 0) not in (404, 409): print("không huỷ được việc clip", k, e, flush=True); continue
+        st.pop(k); save()
+        print("chờ người duyệt, bỏ việc quay", k, flush=True)
 
 
 def admit(everything):
-    """Danh sách việc của vòng này. Clip phim Book 2–35 vào ngay khi phim của nó đủ bốn khung (thầy 13/12/2026: quay song song với vẽ),
-    mỗi lúc CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc."""
-    global BOOK_FILMS
-    if BOOK_FILMS is None: BOOK_FILMS = {code for d in books.load().values() for code in d.get("films", {})}
-    parts = {k: k.rpartition("-") for k in everything}
-    clips = [k for k, (film, _, part) in parts.items() if film in BOOK_FILMS and part[:1] == "c"]
+    """Danh sách việc của vòng này. Clip phim Book 2–35 chỉ vào khi ảnh cảnh đó đã được người duyệt (awaiting_review), mỗi lúc
+    CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc."""
+    clips = [k for k in dict.fromkeys(everything) if book_clip(k)]
     if not clips: return everything
     rest = [k for k in everything if k not in set(clips)]
-    started = [k for k in clips if k in st]
+    started = [k for k in clips if k in st and (st[k].get("file") or not awaiting_review(k))]
     room = CLIP_AHEAD - sum(1 for k in started if not st[k].get("file") and not st[k].get("err"))
-    new, drawn = [], {}
+    new = []
     for k in clips:
         if len(new) >= room: break
-        if k in st: continue
-        film = parts[k][0]
-        if film not in drawn: drawn[film] = film_drawn(film)
-        if drawn[film] and not blocked(k): new.append(k)
+        if k in st or blocked(k): continue
+        new.append(k)
     chosen = set(started) | set(new)
     return rest + [k for k in clips if k in chosen]
 
@@ -713,6 +729,7 @@ def held(key):
 def blocked(key):
     """Mục chưa làm được: thiếu tệp phải có trước, hoặc khung nguồn chưa soát đạt."""
     if held(key): return "viết lại cảnh (trẻ em)"
+    if awaiting_review(key): return "chờ người duyệt ảnh cảnh"
     dep = needs(key)
     if dep and not os.path.exists(path_of(dep)): return dep
     return soat.gate(key, verdicts, md5)
@@ -786,6 +803,7 @@ def serve_keys(keys, shots):
         return True
     everything = keys
     while True:
+        drop_unreviewed(everything)
         allowed = mon_duoc_lam()
         keys = [k for k in admit(everything) if allowed is None or item_of(k) in allowed]
         if not keys:                                                # giáo trình khác, hoặc chưa tích món nào: trả GPU, đợi

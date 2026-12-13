@@ -513,58 +513,74 @@ class HeldSceneTest(unittest.TestCase):
         self.assertFalse(any("/file" in p for p in self.paths))
 
 
-class ClipsPerFilmTest(unittest.TestCase):
-    """Thầy 13/12/2026: quay clip từng phim ngay khi phim đủ 4 khung (thay cho «vẽ xong hết ảnh mới quay»), mỗi lúc một ít."""
+class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
+    """Thầy 13/12/2026: «Nếu có cảnh nào được duyệt thì mới làm video, chưa duyệt thì đừng làm» (thay cho quay song song).
+    Duyệt là người bấm [Đạt] ở trang Duyệt nhanh; máy soát chấm đạt chưa tính."""
 
     FRAMES = [f"bai999{x}-{f}" for x in "ab" for f in ("den", "F", "T", "P")]
     CLIPS = [f"bai999{x}-c{n}" for x in "ab" for n in (1, 2, 3, 4)]
 
     def setUp(self):
-        self.old = (worker.st, worker.verdicts, worker.blocked, worker.BOOK_FILMS, worker.CLIP_AHEAD)
+        names = ("st", "verdicts", "BOOK_FILMS", "CLIP_AHEAD", "md5", "needs", "held", "call", "save", "via_api")
+        self.old = {n: getattr(worker, n) for n in names}
+        self.gate, worker.soat.gate = worker.soat.gate, lambda *a: None
         worker.BOOK_FILMS, worker.CLIP_AHEAD = {"bai999a", "bai999b"}, 3
         worker.st = {k: {"file": "x"} for k in self.FRAMES}
-        worker.verdicts = {k: {"ok": True} for k in self.FRAMES}
-        worker.blocked = lambda k: None
+        worker.verdicts = {k: {"ok": True, "md5": "m"} for k in self.FRAMES}
+        worker.md5, worker.held, worker.save, worker.via_api = (lambda k: "m"), (lambda k: False), (lambda *a, **k: None), (lambda k: False)
+        worker.needs = lambda k: f"{k[:-3]}-{('den', 'F', 'T', 'P')[int(k[-1]) - 1]}" if k[-2] == "c" else None
+        self.exists, worker.os.path.exists = worker.os.path.exists, lambda p: True
+        self.calls = []
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path, body))
+            return {"jobs": [{"id": f"j{n}"} for n in range(len((body or {}).get("jobs", [])))]}
+        worker.call = call
         self.keys = self.FRAMES + self.CLIPS
 
     def tearDown(self):
-        worker.st, worker.verdicts, worker.blocked, worker.BOOK_FILMS, worker.CLIP_AHEAD = self.old
+        for n, v in self.old.items(): setattr(worker, n, v)
+        worker.soat.gate, worker.os.path.exists = self.gate, self.exists
+
+    def approve(self, *frames):
+        for k in frames: worker.verdicts[k]["human"] = True
 
     def clips(self):
         return [k for k in worker.admit(self.keys) if "-c" in k]
 
-    def test_a_film_with_four_frames_starts_while_other_films_are_still_drawing(self):
-        del worker.st["bai999a-T"]
-        self.assertEqual(self.clips(), ["bai999b-c1", "bai999b-c2", "bai999b-c3"])
-
-    def test_a_film_waits_for_all_four_of_its_frames(self):
-        worker.verdicts["bai999a-F"] = {"ok": False, "fails": 1}
-        worker.verdicts["bai999b-P"] = {"ok": False, "fails": 1}
+    def test_a_scene_passed_by_the_machine_alone_gets_no_clip(self):
         self.assertEqual(self.clips(), [])
-        self.assertEqual(worker.admit(self.keys), self.FRAMES)
+        self.assertTrue(worker.blocked("bai999a-c1"))
 
-    def test_a_picture_that_used_all_its_draws_does_not_hold_its_film_back(self):
-        worker.verdicts["bai999a-F"] = {"ok": False, "fails": worker.soat.DRAWS}
+    def test_an_approved_scene_is_filmed_without_waiting_for_the_other_scenes(self):
+        del worker.st["bai999a-T"]
+        self.approve("bai999a-F", "bai999b-P")
+        self.assertEqual(self.clips(), ["bai999a-c2", "bai999b-c4"])
+
+    def test_an_approval_of_an_older_picture_does_not_count(self):
+        self.approve("bai999a-F")
+        worker.verdicts["bai999a-F"]["md5"] = "old"
+        self.assertEqual(self.clips(), [])
+
+    def test_only_a_few_clips_wait_at_a_time(self):
+        self.approve(*self.FRAMES)
         self.assertEqual(self.clips(), self.CLIPS[:3])
 
-    def test_only_a_few_clips_wait_at_a_time_and_made_ones_stay_to_be_checked(self):
-        self.assertEqual(self.clips(), self.CLIPS[:3])
-        worker.st["bai999a-c1"] = {"file": "x"}
-        worker.st["bai999a-c2"] = {"job": "j"}
-        self.assertEqual(self.clips(), self.CLIPS[:4])
+    def test_a_started_clip_of_an_unapproved_scene_gets_no_new_job(self):
+        worker.st["bai999a-c1"] = {"tries": 1}
+        worker.enqueue(["bai999a-c1"])
+        self.assertEqual(self.calls, [])
 
-    def test_a_started_clip_stays_when_a_frame_of_its_film_is_redrawn(self):
-        worker.st["bai999a-c1"] = {"file": "x"}
-        worker.verdicts["bai999a-P"] = {"ok": False, "fails": 1}
-        worker.verdicts["bai999b-P"] = {"ok": False, "fails": 1}
-        self.assertEqual(self.clips(), ["bai999a-c1"])
+    def test_queued_jobs_for_unapproved_scenes_are_cancelled_and_made_clips_stay(self):
+        self.approve("bai999a-F")
+        worker.st.update({"bai999a-c1": {"job": "j1"}, "bai999a-c2": {"job": "j2"}, "bai999a-c3": {"job": "j3", "file": "x"}})
+        with contextlib.redirect_stdout(io.StringIO()): worker.drop_unreviewed(self.keys)
+        self.assertEqual([(m, p) for m, p, _ in self.calls], [("DELETE", "/jobs/j1")])
+        self.assertNotIn("bai999a-c1", worker.st)
+        self.assertEqual(sorted(k for k in worker.st if "-c" in k), ["bai999a-c2", "bai999a-c3"])
 
-    def test_a_clip_that_cannot_start_does_not_take_a_place(self):
-        worker.blocked = lambda k: "bai999a-den" if k == "bai999a-c1" else None
-        self.assertEqual(self.clips(), self.CLIPS[1:4])
-
-    def test_other_clips_are_left_alone(self):
+    def test_clips_outside_the_books_are_left_alone(self):
         self.assertIn("fam-rosie_b9-c2", worker.admit(self.keys + ["fam-rosie_b9-c2"]))
+        self.assertFalse(worker.awaiting_review("bai002c-c2"))
 
 
 class CapInClipPrompt(unittest.TestCase):
