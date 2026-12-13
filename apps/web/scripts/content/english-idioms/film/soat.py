@@ -324,8 +324,9 @@ def clip_faults(path):
 def listen_cmd(key, path, here, home):
     """Lệnh docker nghe lại clip `path`: mã lấy ở `here` (code/film của Book 1 hay code-b/film), clip ở đúng thư mục đã quay ra nó."""
     root = os.path.join(home, "idiom-film")
-    out = os.path.relpath(os.path.dirname(os.path.dirname(path)), root)          # <out>/clips/<mã>.mp4
-    code = os.path.relpath(here, root)
+    real = os.path.realpath                                                     # ~/idiom-film trên 232 là đường tắt sang ổ dữ liệu
+    out = os.path.relpath(real(os.path.dirname(os.path.dirname(path))), real(root))  # <out>/clips/<mã>.mp4
+    code = os.path.relpath(real(here), real(root))
     return ["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "HF_HUB_OFFLINE=1",
             "-e", f"FILM_OUT=/film/{out}",
             "-v", f"{root}:/film", "-v", f"{home}/idiom-templates:/templates", "-v", f"{home}/vidgen-render/voiceclone/hf:/hf:ro",

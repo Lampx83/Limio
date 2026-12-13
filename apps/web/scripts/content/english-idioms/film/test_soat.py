@@ -18,6 +18,17 @@ class SpeechCheckWhere(unittest.TestCase):
         self.assertIn("FILM_OUT=/film/out-b", cmd)
         self.assertEqual(cmd[-3:], ["/film/code-b/film/loi.py", "--check", "bai606a-c1"])
 
+    def test_a_film_folder_reached_through_a_link_is_still_found(self):
+        # trên 232 ~/idiom-film là đường tắt sang ổ dữ liệu; mã biết đường thật, người gọi biết đường tắt (13/12)
+        import os, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = os.path.realpath(tmp)
+            os.makedirs(tmp + "/data/idiom-film/code-b/film"); os.makedirs(tmp + "/h")
+            os.symlink(tmp + "/data/idiom-film", tmp + "/h/idiom-film")
+            cmd = soat.listen_cmd("bai606a-c1", tmp + "/h/idiom-film/thu/clips/bai606a-c1.mp4", tmp + "/data/idiom-film/code-b/film", tmp + "/h")
+        self.assertIn("FILM_OUT=/film/thu", cmd)
+        self.assertEqual(cmd[-3], "/film/code-b/film/loi.py")
+
     def test_a_trial_folder_works_too(self):
         cmd = soat.listen_cmd("bai606a-c1", "/h/idiom-film/thu-clip-sach/clips/bai606a-c1.mp4", "/h/idiom-film/code-b/film", "/h")
         self.assertIn("FILM_OUT=/film/thu-clip-sach", cmd)
