@@ -46,14 +46,14 @@ class Check(unittest.TestCase):
 
 
 class Rewrite(unittest.TestCase):
-    GOOD = {"action": "{A} points at a red ball while {B} holds it", "before": "{A} looks around", "after": "{B} laughs", "animals": 0}
+    GOOD = {"action": "{A} points at a red ball held by {B}", "before": "{A} looks around", "after": "{B} laughs", "animals": 0}
 
     def test_the_new_scene_replaces_the_old_and_keeps_history(self):
         f = film()
         said = []
         ok = doi_canh.rewrite_shot(f, 0, OUTFITS, ["người: thấy 4, kịch bản 2"], lambda p, check: (said.append(p) or (copy.deepcopy(self.GOOD), check(self.GOOD))))
         self.assertTrue(ok)
-        self.assertEqual(f["shots"][0]["img"], f"at the park, {TAGS['A']} points at a red ball while {TAGS['B']} holds it; exactly two people")
+        self.assertEqual(f["shots"][0]["img"], f"at the park, {TAGS['A']} points at a red ball held by {TAGS['B']}; exactly two people")
         self.assertEqual((f["shots"][0]["before"], f["shots"][0]["en"]), (f"{TAGS['A']} looks around", "Call it a day!"))
         self.assertEqual(f["old_shots"][0]["i"], 0)
         self.assertIn("waves while", f["old_shots"][0]["img"])
@@ -73,9 +73,9 @@ class Rewrite(unittest.TestCase):
 
     def test_the_place_is_not_said_twice(self):
         f = film()
-        new = dict(self.GOOD, action="In a park, {A} points at a ball while {B} holds it")
+        new = dict(self.GOOD, action="In a park, {A} points at a ball held by {B}")
         self.assertTrue(doi_canh.rewrite_shot(f, 0, OUTFITS, [], lambda p, check: (new, check(new))))
-        self.assertEqual(f["shots"][0]["img"], f"at the park, {TAGS['A']} points at a ball while {TAGS['B']} holds it; exactly two people")
+        self.assertEqual(f["shots"][0]["img"], f"at the park, {TAGS['A']} points at a ball held by {TAGS['B']}; exactly two people")
 
     def test_a_bad_answer_is_refused(self):
         f = film()
@@ -94,6 +94,20 @@ class Rewrite(unittest.TestCase):
 
 
 TAGS_B = dict(TAGS)
+
+
+class OneShot(unittest.TestCase):
+    """13/12/2026: hai nửa câu «while / as» hay sinh thêm người; bộ viết lại phải ra một hành động chung."""
+
+    def test_an_action_split_in_two_is_refused(self):
+        for joined in ("{A} waves while {B} claps", "{A} waves as {B} claps", "{A} waves, while {B} claps"):
+            bad = doi_canh.check_answer(film(), 0, dict(action=joined, before="x", after="y", animals=0), TAGS_B, "call it a day")
+            self.assertTrue(any("one shared action" in b for b in bad), joined)
+
+    def test_the_rule_is_told_to_qwen(self):
+        seen = []
+        doi_canh.rewrite_shot(film(), 0, OUTFITS, ["x"], ask=lambda prompt, check: (seen.append(prompt), (None, ["x"]))[1])
+        self.assertIn("one shared action", seen[0])
 
 
 class Hazard(unittest.TestCase):
