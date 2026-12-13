@@ -98,6 +98,20 @@ class AnimalCount(unittest.TestCase):
         self.assertEqual(books.head(dict(heads=[[1, 0]] * 2, shots=shots), 1), (1, (0, 99)))
 
 
+class DollCount(unittest.TestCase):
+    """13/12/2026: máy soát đếm búp bê là người (bai614e-F trượt 5 lượt liền); hỏi lại câu khác vẫn đếm."""
+
+    def head(self, img):
+        return books.head(dict(heads=[[2, 0]], shots=[dict(who=["claire_b2", "ben_b2"], ref=None, img=img)]), 0)
+
+    def test_a_doll_may_be_counted_as_one_more_person(self):
+        for img in ("they hold a tiny newborn doll", "a stern-faced mannequin stands by", "a giant statue of the girl"):
+            self.assertEqual(self.head(img)[0], (2, 3), img)
+
+    def test_like_a_statue_is_not_a_doll(self):
+        self.assertEqual(self.head("she stands perfectly still like a statue")[0], 2)
+
+
 class StoredScripts(unittest.TestCase):
     """Kịch bản lưu trong books/ không còn chỗ nào fix_ab phải sửa."""
 

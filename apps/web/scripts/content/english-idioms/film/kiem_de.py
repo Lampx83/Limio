@@ -11,7 +11,7 @@ SHORT = re.compile(r" (?:in|with|wearing) ")
 # Rộng hơn DANGER: cảnh có trẻ em mà dính một trong các thứ này thì không vẽ, không dựng clip, đến khi viết lại (13/12/2026: 4 ảnh đã «đạt»
 # có trẻ cạnh bếp, lò và dưới tấm ván). Thà giữ nhầm một cảnh lành còn hơn vẽ một cảnh nguy hiểm.
 HAZARD = re.compile(r"\b(?:stove|oven|flames?|campfire|candles?|boiling|kettle|knife|climb\w*|ladder|roof|cliff|slope|branch|plank|beam|up high|"
-                    r"top shelf|high shelf|leaps?|wade\w*|hang(?:s|ing)? from|edge of (?:a|the) (?!\w*\s*(?:table|desk|bed|rug|sofa))\w+|"
+                    r"top shelf|high shelf|leaps?|sleeping (?:[\w-]+ )?doll|doll (?:lying|on the (?:floor|ground))|wade\w*|hang(?:s|ing)? from|edge of (?:a|the) (?!\w*\s*(?:table|desk|bed|rug|sofa))\w+|"
                     r"(?:stands?|standing|balanc\w+) on (?:a|an|the) (?:[\w-]+ ){0,2}?(?:chair|stool|wall|fence|box|table|log|rock))\b", re.I)
 
 

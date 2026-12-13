@@ -1643,11 +1643,11 @@
       "arthur_b4"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the elegant woman in a white linen blazer tries to jump over a puddle, gets muddy, and then puts on rain boots carefully, while the bearded grandfather in a lavender corduroy blazer stands nearby.; exactly two people",
-     "before": "the elegant woman in a white linen blazer runs toward a puddle without looking while the bearded grandfather in a lavender corduroy blazer shakes head and taps a boot.",
+     "img": "at the bus stop on a sunny street, the elegant woman in a white linen blazer holds a small yellow umbrella while the bearded grandfather in a lavender corduroy blazer smiles nearby; exactly two people",
+     "before": "the elegant woman in a white linen blazer looks at the ground",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Better to listen and not get wet.",
-     "after": "the bearded grandfather in a lavender corduroy blazer pats the elegant woman in a white linen blazer's muddy knee while the elegant woman in a white linen blazer looks at the clean boots with a smile."
+     "after": "the elegant woman in a white linen blazer opens the umbrella"
     },
     {
      "who": [],
@@ -1693,6 +1693,28 @@
    "review": [
     "line 3: The phrase 'I will learn the hard way no more' is unnatural and grammatically awkward for a child; native speakers would say 'I won't learn the hard way anymore.' Additionally, the scene shows",
     "line 4: The idiom 'learned the hard way' implies a painful or difficult lesson, but the scene describes a 'big smile' and a dog greeting, which suggests a fun experience. This contradicts the definiti"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "amara_b4",
+      "arthur_b4"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the elegant woman in a white linen blazer tries to jump over a puddle, gets muddy, and then puts on rain boots carefully, while the bearded grandfather in a lavender corduroy blazer stands nearby.; exactly two people",
+     "before": "the elegant woman in a white linen blazer runs toward a puddle without looking while the bearded grandfather in a lavender corduroy blazer shakes head and taps a boot.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Better to listen and not get wet.",
+     "after": "the bearded grandfather in a lavender corduroy blazer pats the elegant woman in a white linen blazer's muddy knee while the elegant woman in a white linen blazer looks at the clean boots with a smile."
+    }
    ]
   },
   "bai620a": {
@@ -2410,11 +2432,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the lively parrot with a purple bandana balances a stack of three rubber ducks on its beak while the lanky boy in a burgundy varsity jacket watches with wide eyes and a big grin.; exactly one person and one parrot",
-     "before": "the lively parrot with a purple bandana tries to balance the ducks and the lanky boy in a burgundy varsity jacket holds breath.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the lively parrot with a purple bandana holds one soft rubber ring in its beak while the lanky boy in a burgundy varsity jacket watches with wide eyes and a big grin; exactly one person and one parrot",
+     "before": "the lively parrot with a purple bandana holds the ring still in its beak",
      "voice": "a dry bored American teenage boy",
      "en": "You really knock my socks off today.",
-     "after": "the lively parrot with a purple bandana drops the ducks softly and the lanky boy in a burgundy varsity jacket claps hands."
+     "after": "the lanky boy in a burgundy varsity jacket grins and looks amazed"
     },
     {
      "who": [
@@ -2441,12 +2463,31 @@
     ],
     [
      1,
-     3
+     1
     ],
     [
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the lively parrot with a purple bandana balances a stack of three rubber ducks on its beak while the lanky boy in a burgundy varsity jacket watches with wide eyes and a big grin.; exactly one person and one parrot",
+     "before": "the lively parrot with a purple bandana tries to balance the ducks and the lanky boy in a burgundy varsity jacket holds breath.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You really knock my socks off today.",
+     "after": "the lively parrot with a purple bandana drops the ducks softly and the lanky boy in a burgundy varsity jacket claps hands."
+    }
    ]
   }
  },
