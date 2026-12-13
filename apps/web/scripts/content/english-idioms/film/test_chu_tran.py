@@ -112,6 +112,14 @@ class DollCount(unittest.TestCase):
         self.assertEqual(self.head("she stands perfectly still like a statue")[0], 2)
 
 
+class PetPossessive(unittest.TestCase):
+    def test_the_pets_nose_is_left_alone(self):
+        tag = "The chestnut pony with a white halter"
+        img = f"in a barn, she holds {tag} the pony's nose"
+        members = [k for k, v in books.PETS.items() if v == "pony"][:1]
+        self.assertEqual(fix_ab.fix_img(img, {"A": "the girl in red", "B": tag}, ["claire_b2"] + members), img)
+
+
 class StoredScripts(unittest.TestCase):
     """Kịch bản lưu trong books/ không còn chỗ nào fix_ab phải sửa."""
 
