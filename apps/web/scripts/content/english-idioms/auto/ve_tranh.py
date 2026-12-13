@@ -13,6 +13,7 @@ import glob
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import time
@@ -47,6 +48,8 @@ SCENE = ('You write the scene for one pen-and-watercolour illustration in an Eng
          'people; faces and body language show the feeling clearly; no text, letters, numbers, signs, screens with writing or speech bubbles, and no paper, book or screen turned toward the viewer; no exaggeration such as huge piles; '
          'suitable for children: no weapons, blood, violence, death, alcohol, smoking or kissing; never a child near danger (fire, stove, '
          'knife, climbing, heights, deep water, traffic).\n'
+         'With two or three people, describe each one in its own words (age, hair, clothing colour) so that each is clearly a different '
+         'person. The drawing machine draws whatever is mentioned, so say only what is there, in sentences without "no", "not" or "without".\n'
          'Main character this time, if it fits the meaning: {who}. When the meaning is about love or marriage, use two adults of about the same age.\n'
          'The test: someone who sees the picture without any words should be able to guess the meaning. So show something happening AND how a '
          'person reacts to it, with one telling detail; two people just talking, walking or holding an object tells nothing.\n'
@@ -66,6 +69,7 @@ JUDGE = ('This picture illustrates the idiom "{name}" (meaning: {meaning}) in a 
          '(an adult doing something a little daring is fine), '
          '"broken": true if a person has an extra, missing or detached arm, hand, leg or head, two bodies are fused together, '
          'or an object is drawn twice for no reason or floats with nothing holding it, '
+         '"twin": true if two people in the picture look like the same person drawn twice: the same face and the same hairstyle, even if their clothes differ, '
          '"unreal": true if the picture shows something that cannot happen in real life, such as an animal behaving like a person or a giant object, '
          '"shows_meaning": true if a learner who is told the meaning would agree that this picture fits it}}')
 
@@ -91,19 +95,37 @@ def who_of(key):
     return WHO[sum(key.encode()) % len(WHO)]
 
 
+# Máy vẽ hay vẽ đúng thứ bị phủ định («no shopping bags» ra túi): bỏ mệnh đề phủ định khỏi đề (13/12/2026, hai tranh nhân đôi người)
+NEGATION = re.compile(r"\b(no|not|without|nobody|never|nothing|neither|nor)\b|n't\b", re.I)
+
+
+def positive(scene):
+    sentences = []
+    for sentence in re.split(r"(?<=[.!?])\s+", scene.strip()):
+        if not NEGATION.search(sentence):
+            sentences.append(sentence)
+            continue
+        parts = [p for p in re.split(r"\s*[,;]\s*", sentence.rstrip(".!?")) if p and not NEGATION.search(p)]
+        if parts:
+            text = ", ".join(parts)
+            sentences.append(text[0].upper() + text[1:] + ".")
+    return " ".join(sentences)
+
+
 def write_scene(item, key, why=(), ask=None):
     """Đề vẽ một cảnh đời thực nói lên nghĩa của thành ngữ. why: lý do tranh lần trước bị loại."""
     again = f"\nThe previous drawing was rejected ({', '.join(why)}). Write a different, simpler scene with fewer people and objects." if why else ""
     answer = (ask or llm)(SCENE.format(name=item["name"], meaning=item["meaning"], who=who_of(key), again=again))
     lines = answer.strip().strip('"').splitlines()
-    if not lines:
+    scene = positive(lines[0].strip().strip('"')) if lines else ""
+    if not scene:
         raise OSError("Qwen trả lời rỗng")
-    return REAL + lines[0].strip().strip('"')
+    return REAL + scene
 
 
 def failures(seen):
     """Lý do tranh không đạt, theo câu trả lời của máy soát. Trả lời thiếu mục nào coi như không đạt mục đó."""
-    faults = (("writing", "có chữ trong hình"), ("unsuitable", "không hợp trẻ em"), ("broken", "hình hỏng"), ("unreal", "phi thực tế"))
+    faults = (("writing", "có chữ trong hình"), ("unsuitable", "không hợp trẻ em"), ("broken", "hình hỏng"), ("twin", "một người bị vẽ thành hai"), ("unreal", "phi thực tế"))
     out = [word for key, word in faults if seen.get(key) is not False]
     if seen.get("shows_meaning") is not True:
         out.append("không ra nghĩa")
