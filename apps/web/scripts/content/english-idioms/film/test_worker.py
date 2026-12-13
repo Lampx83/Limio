@@ -551,6 +551,34 @@ class CapInClipPrompt(unittest.TestCase):
         self.assertTrue(self.prompt("arthur_b4").endswith("Hello there."))
 
 
+class ReviewOrderTest(unittest.TestCase):
+    """13/12/2026: hàng clip không bao giờ cạn nên clip dựng xong không được soát; dồn đủ CLIP_BACKLOG thì soát trước."""
+
+    def test_pictures_are_reviewed_at_once(self):
+        self.assertEqual(worker.review_now(["bai999a-F", "bai999a-c1"]), ["bai999a-F"])
+
+    def test_clips_wait_until_enough_have_piled_up(self):
+        clips = [f"bai999a-c{n}" for n in (1, 2, 3, 4)]
+        self.assertEqual(worker.review_now(clips[:worker.CLIP_BACKLOG - 1]), [])
+        self.assertEqual(worker.review_now(clips), clips)
+
+
+class SignsAreNoReasonToRewrite(unittest.TestCase):
+    """Biển chữ méo ở nền: viết lại cảnh không xoá được biển, chỉ đổi hạt giống. Cảnh có giấy, sách thì vẫn đổi đề."""
+
+    def due(self, problems, paper):
+        import doi_canh
+        with mock.patch.object(worker.soat, "paper_scene", lambda k: paper), mock.patch.object(doi_canh, "rewrite", return_value=None) as rewrite, \
+             mock.patch.dict(worker.verdicts, {"bai999a-F": {"ok": False, "fails": 3}}):
+            worker.redo_scene("bai999a-F", problems)
+        return rewrite.called
+
+    def test_rule(self):
+        self.assertFalse(self.due([worker.soat.SCRIBBLE], False))
+        self.assertTrue(self.due([worker.soat.SCRIBBLE], True))
+        self.assertTrue(self.due([worker.soat.SCRIBBLE, "người: thấy 3, kịch bản 2"], False))
+
+
 class BlankPaperTest(unittest.TestCase):
     def prompt(self, img):
         film = {"bai999z": {"shots": [{"who": [], "ref": None, "img": img}]}}
