@@ -1,5 +1,5 @@
-"""Trên máy chủ 224 (cron 10 phút): lấy các gói cập nhật trang «Duyệt nhanh» 232 đã gửi (xem/duyet_auto.py) rồi đăng
-bằng ~/duyet-idioms/up-duyet.sh, theo đúng thứ tự gửi. Một lượt rồi thoát:
+"""Trên máy chủ 224 (cron 10 phút): lấy các gói cập nhật trang «Duyệt nhanh» và trang «từng mục» 232 đã gửi
+(xem/duyet_auto.py) rồi đăng bằng ~/duyet-idioms/up-duyet.sh hoặc up-xem.sh, theo đúng thứ tự gửi. Một lượt rồi thoát:
 
   python3 fetch_duyet.py [--dry-run]
 
@@ -18,7 +18,8 @@ sys.path.insert(0, HERE)
 
 APPLIED = os.path.join(HERE, "duyet-applied.json")
 SITE = os.path.expanduser("~/duyet-idioms")
-NAME = re.compile(r"duyet\.html|duyet/(index|b\d\d)\.json|duyetm/[\w-]+\.(jpg|mp4)")
+NAMES = {"duyet": re.compile(r"duyet\.html|duyet/(index|b\d\d)\.json|duyetm/[\w-]+\.(jpg|mp4)"),
+         "xem": re.compile(r"xem\.html|d/(index|b\d\d)\.json|m/[A-Za-z0-9_-]+\.[a-z0-9]+")}
 
 
 def pending(jobs, built):
@@ -27,10 +28,15 @@ def pending(jobs, built):
     return sorted(fresh, key=lambda j: j["result"]["built"])
 
 
-def unpack(zip_path, folder):
+def upload_command(site, folder):
+    up = {"duyet": ["up-duyet.sh", "upload-duyet.ts"], "xem": ["up-xem.sh"]}[site]
+    return ["bash", os.path.join(SITE, up[0]), folder, *[os.path.join(SITE, x) for x in up[1:]]]
+
+
+def unpack(zip_path, folder, site="duyet"):
     """Giải nén một gói: chỉ nhận đúng tên tệp của trang."""
     with zipfile.ZipFile(zip_path) as z:
-        odd = [n for n in z.namelist() if not NAME.fullmatch(n)]
+        odd = [n for n in z.namelist() if not NAMES[site].fullmatch(n)]
         if odd:
             raise RuntimeError(f"gói trang duyệt có tên tệp lạ: {odd[0]}")
         z.extractall(folder)
@@ -56,12 +62,12 @@ def main():
     def apply(job):
         folder = os.path.join(HERE, "duyet-tai-ve", str(job["id"]))
         os.makedirs(os.path.join(folder, "trang"), exist_ok=True)
-        unpack(download(job, folder), os.path.join(folder, "trang"))
+        site = job["result"].get("site", "duyet")
+        unpack(download(job, folder), os.path.join(folder, "trang"), site)
         if "--dry-run" in sys.argv:
             print("sẽ đăng gói", job["id"], flush=True)
             return
-        subprocess.run(["bash", os.path.join(SITE, "up-duyet.sh"), os.path.join(folder, "trang"), os.path.join(SITE, "upload-duyet.ts")],
-                       check=True, timeout=1800)
+        subprocess.run(upload_command(site, os.path.join(folder, "trang")), check=True, timeout=1800)
 
     state = APPLIED + ".thu" if "--dry-run" in sys.argv else APPLIED
     run(call("GET", "/jobs?state=done&group=idiom-duyet&limit=500").get("jobs", []), state, apply)

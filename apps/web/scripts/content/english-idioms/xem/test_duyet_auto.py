@@ -70,6 +70,36 @@ class Send(unittest.TestCase):
         self.assertEqual(len(calls), 2)
 
 
+class TrangTungMuc(unittest.TestCase):
+    """Trang «từng mục» (ô xem khi bấm một bước ở trang quản trị) cũng tự làm mới, gửi theo cùng đường."""
+    FILES = ("xem.html", "d/index.json", "d/b02.json", "m/f-bai625f-T.jpg", "m/c-bai601a-1.mp4")
+
+    def setUp(self):
+        self.out = tempfile.mkdtemp()
+        for rel in self.FILES + ("d/index.json.truoc-1212",):
+            put(self.out, rel, rel)
+
+    def test_only_its_own_files_travel_and_224_accepts_them(self):
+        site = duyet_auto.SITES["xem"]
+        self.assertEqual(sorted(duyet_auto.manifest(self.out, site["files"])), sorted(self.FILES))
+        path = os.path.join(tempfile.mkdtemp(), "goi.zip")
+        duyet_auto.package(self.out, ["d/b02.json"], path, site["page"])
+        folder = tempfile.mkdtemp()
+        fetch_duyet.unpack(path, folder, "xem")
+        self.assertEqual(sorted(zipfile.ZipFile(path).namelist()), ["d/b02.json", "xem.html"])
+        with self.assertRaises(RuntimeError):
+            fetch_duyet.unpack(path, tempfile.mkdtemp(), "duyet")
+
+    def test_each_site_goes_up_with_its_own_uploader(self):
+        self.assertEqual([os.path.basename(x) for x in fetch_duyet.upload_command("xem", "/d")], ["bash", "up-xem.sh", "d"])
+        self.assertEqual([os.path.basename(x) for x in fetch_duyet.upload_command("duyet", "/d")], ["bash", "up-duyet.sh", "d", "upload-duyet.ts"])
+        with self.assertRaises(KeyError):
+            fetch_duyet.upload_command("la", "/d")
+
+    def test_heavy_page_is_rebuilt_hourly_not_every_round(self):
+        self.assertEqual([duyet_auto.due(n) for n in (0, 1, 5, 6)], [["duyet", "xem"], ["duyet"], ["duyet"], ["duyet", "xem"]])
+
+
 def job(built, **extra):
     return {"id": f"j{built}", "file": True, "result": {"name": "g.zip", "sha256": "x", "built": built, **extra}}
 

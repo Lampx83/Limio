@@ -150,6 +150,9 @@ footer{padding:.4rem .8rem 1rem;color:var(--mute);font-size:.74rem}
 #peek .pg figure{margin:0}#peek .pg img,#peek .pg video{width:100%;border-radius:.35rem;display:block}#peek .pg figcaption{font-size:.76rem;margin-top:.2rem}#peek .pg audio{width:100%;height:2rem}
 #peek video.one{width:min(100%,24rem);display:block;margin-top:.25rem;border-radius:.3rem;background:#000}
 @media(max-width:700px){#peek{left:.25rem!important;right:.25rem!important;width:auto;top:25%!important}}
+/* Mở từ trang quản trị (#peek=<bước>): chỉ còn ô xem, phủ kín khung. */
+.embed body>header,.embed body>main,.embed body>footer{display:none}
+.embed #peek{left:0!important;right:0!important;top:0!important;bottom:0;width:auto;border:0;border-radius:0;box-shadow:none;font-size:.9rem}
 /* Bước nào đang có máy làm */
 .livebox{background:#fff;border:2px solid #16a34a;border-radius:.6rem;padding:.55rem .85rem;margin:.5rem 0;font-size:.9rem}
 .livebox.old,.livebox.err{border-color:#d97706}.livebox ul{margin:.25rem 0 0;padding-left:1.2rem}.livebox .sub{color:var(--mute);font-size:.8rem;margin-top:.25rem}
@@ -191,6 +194,7 @@ const MARK={ok:'✓',wip:'⏳',todo:'✗',na:'—',unk:'?'};
 const TIP={ok:'Đã có',wip:'Đang làm',todo:'Chưa có',na:'Không áp dụng',unk:'Chưa xác minh (chưa kiểm xem đã làm hay chưa)'};
 const SC={idiom:'Riêng thành ngữ này',lesson:'Chung cả bài',book:'Chung cả Book',series:'Chung cả khoá'};
 let INDEX,BOOK,cache={},RSEQ=0;
+const EMBED=new URLSearchParams(location.hash.slice(1)).get('peek');
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
 async function loadBook(b){const k=String(b).padStart(2,'0');return cache[k]||(cache[k]=await getJSON('d/b'+k+'.json'))}
 function fillBooks(){$('#book').innerHTML=INDEX.books.map(b=>`<option value="${b.book}">Book ${b.book}: ${esc(b.name)}${b.onweb?'':' (chưa lên web)'}</option>`).join('')}
@@ -391,7 +395,7 @@ function showPop(td){
 document.addEventListener('mouseover',e=>{const td=e.target.closest('td.k[data-ref]');if(td){clearTimeout(popT);popT=setTimeout(()=>showPop(td),150);return}if(e.target.closest('#pop')){clearTimeout(popT);return}clearTimeout(popT);popT=setTimeout(()=>{pop.style.display='none'},200)});
 // Nhớ lựa chọn qua F5 (thầy 10/12/2026): trang chạy trong khung của /admin/thanh-phan-hoc-lieu nên địa chỉ # không giữ được, lưu ở localStorage.
 const KEY='xem.state.v1';
-function saveState(){try{localStorage.setItem(KEY,JSON.stringify({b:BOOK&&BOOK.book,i:$('#idiom').value,v:$('#view').value,only:$('#onlyMissing').checked,q:$('#q').value,f:[...document.querySelectorAll('#filters [data-s]')].filter(x=>x.checked).map(x=>x.dataset.s)}))}catch(e){}}
+function saveState(){if(EMBED)return;try{localStorage.setItem(KEY,JSON.stringify({b:BOOK&&BOOK.book,i:$('#idiom').value,v:$('#view').value,only:$('#onlyMissing').checked,q:$('#q').value,f:[...document.querySelectorAll('#filters [data-s]')].filter(x=>x.checked).map(x=>x.dataset.s)}))}catch(e){}}
 function loadState(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return {}}}
 function render(){renderNow();saveState();if($('#view').value==='flow'){paintLive();if(!LIVE)loadLive()}}
 
@@ -447,7 +451,7 @@ function openPeek(el){
   peek.style.top=(document.querySelector('header').getBoundingClientRect().height+6)+'px';
   peek.hidden=false;drawPeek();
 }
-function closePeek(){PK=null;PSEQ++;peek.hidden=true;peek.innerHTML=''}
+function closePeek(){if(EMBED)return parent.postMessage('xem-peek-close',location.origin);PK=null;PSEQ++;peek.hidden=true;peek.innerHTML=''}
 // card nào đang mở thì nhớ lại, F5 không bị đóng
 const OPEN=new Set((()=>{try{return JSON.parse(localStorage.getItem('xem-open')||'[]')}catch(e){return []}})());
 function toggleStep(el){
@@ -461,7 +465,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#peek')){
     if(e.target.closest('[data-x]'))return closePeek();
     const chip=e.target.closest('[data-pb]');if(chip){PB=+chip.dataset.pb;drawPeek();return}
-    const a=e.target.closest('[data-go]');if(a){const go=a.dataset.go,b=+a.dataset.book;closePeek();pick(b,go).then(()=>{$('#view').value='card';render();scrollTo(0,0)})}
+    const a=e.target.closest('[data-go]');if(a){const go=a.dataset.go,b=+a.dataset.book;
+      if(EMBED){open(`index.html#b=${b}&i=${encodeURIComponent(go)}&v=card`,'_blank');return}closePeek();pick(b,go).then(()=>{$('#view').value='card';render();scrollTo(0,0)})}
     return;
   }
   // chip vừa bấm đã bị vẽ lại thì không còn trong trang: không coi là bấm ra ngoài
@@ -854,6 +859,14 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textar
   $('#view').value=h.get('v')||st.v||'card';
   if(!$('#view').value)$('#view').value='card';
   $('#q').value=h.has('b')?'':(st.q||'');
+  if(EMBED&&PEEK[EMBED]){
+    document.documentElement.classList.add('embed');$('#view').value='card';
+    // chưa chỉ Book thì mở Book làm được nhiều nhất ở bước này
+    const keys=PEEK[EMBED].keys,done=b=>keys?bookCount(b,keys)[0]:0;
+    const best=+h.get('b')||INDEX.books.reduce((a,b)=>done(b)>done(a)?b:a,INDEX.books[0]).book;
+    await pick(best);PB=best;
+    const el=document.createElement('i');el.dataset.peek=EMBED;openPeek(el);return;
+  }
   await pick(+(h.get('b')||st.b||1),h.get('i')||st.i||'');
 })();
 </script>
