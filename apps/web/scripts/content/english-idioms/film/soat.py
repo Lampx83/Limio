@@ -266,13 +266,14 @@ def stale(key, st, seeds):
     return not entry.get("file") or (key in seeds and entry.get("seed", SEED) != seeds[key])
 
 
-def order(todo, state, md5):
+def order(todo, state, md5, first=()):
     """Việc làm được đứng trước, việc đang chờ khung đứng sau; trong mỗi nhóm ẢNH TRƯỚC, CLIP SAU, rồi giữ thứ tự danh sách.
 
     Thầy 07/12/2026: «tập trung tạo hết ảnh đi đã rồi mới chuyển sang tạo video» — GPU 232 đổi qua lại giữa Qwen-Image-Edit và
     LTX thì mỗi lần phải nạp lại mô hình vài chục GB. Clip chỉ chạy khi không còn ảnh nào làm được (ảnh còn lại đang chờ người xem,
-    hoặc chờ khung nguồn soát xong). Ảnh vẽ lại vì clip hỏng hết lượt (vòng leo thang) cũng được chen lên trước clip."""
-    return sorted(todo, key=lambda k: (gate(k, state, md5) is not None, split(k)[1][:1] == "c"))
+    hoặc chờ khung nguồn soát xong). Ảnh vẽ lại vì clip hỏng hết lượt (vòng leo thang) cũng được chen lên trước clip.
+    `first` là mục người duyệt đã chê (thầy 13/12: ưu tiên làm lại): đứng đầu nhóm của nó, ảnh vẫn trước clip."""
+    return sorted(todo, key=lambda k: (gate(k, state, md5) is not None, split(k)[1][:1] == "c", k not in first))
 
 
 def lesson_keys(lesson):

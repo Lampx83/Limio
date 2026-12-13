@@ -312,9 +312,15 @@ def lib_id(path):
     return lib[h]
 
 
+def urgent():
+    """Mục người duyệt đã chê (gop_y.py): làm trước mọi mục khác."""
+    return set(review.get("hints", {}))
+
+
 def submit_image(key):
     prompt, refs = frame_parts(key)
     req = {"prompt": prompt, "ratio": "hd", "count": 1, "reference": [lib_id(r) for r in refs]}
+    if key in urgent(): req["course"] = "english-idioms"            # Vidgen xếp theo thứ tự khoá thầy bấm ở trang quản trị; không khoá thì đứng sau các khoá
     if os.environ.get("LESSON_QUALITY") == "high": req.update(quality="high", negative_prompt=NEG_TOON[:500].rsplit(",", 1)[0])
     iid = call("POST", "/images", req)["ids"][0]
     st[key] = {**{k: v for k, v in st.get(key, {}).items() if k in ("tries", "rounds")}, "img": iid, "sent_at": time.time()}; save()
@@ -371,7 +377,10 @@ def pump_images(keys):
                 print("xong", k, f"{dt:.0f}s (hàng Vidgen, FIT1)", flush=True)
         room = API_INFLIGHT - sum(1 for k in keys if st.get(k, {}).get("img") and not st[k].get("file"))
         ready = [k for k in keys if via_api(k) and not any(st.get(k, {}).get(x) for x in ("file", "img", "err")) and not blocked(k)]
-        send_frames(soat.order(ready, verdicts, md5), room)
+        first = urgent()
+        lane = API_INFLIGHT - sum(1 for k in keys if k in first and st.get(k, {}).get("img") and not st[k].get("file"))
+        room = max(room, min(sum(1 for k in ready if k in first), lane))   # ảnh bị chê không chờ chỗ trống: thêm tối đa một đợt nữa
+        send_frames(soat.order(ready, verdicts, md5, first), room)
     except OSError as e: print("hàng ảnh Vidgen lỗi, thử lại sau:", e, flush=True)
 
 
