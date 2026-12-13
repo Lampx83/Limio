@@ -12,7 +12,11 @@ và ghi lý do vào state.json; clip được sinh lại (dấu đổi) thì t�
 
 Thư mục ~/idiom-shorts: code/ (tệp này, ba_kieu.py, nghe.py, 2 logo), work/<mã>-<dấu>/, gui/ (zip chờ gửi), state.json, auto.log.
 Đổi khuôn video thì tăng VERSION: mọi thành ngữ được dựng lại, tên tệp mới (trình duyệt lưu đệm một tuần).
+
+Từ 13/12/2026 (thầy): chỉ dựng từ cảnh người duyệt đã bấm [Đạt], và mỗi thành ngữ chỉ một kiểu (style_of), trừ những thành ngữ đã đăng
+đủ 4 kiểu từ trước. Short loại ảnh (không cần chờ phim) ở anh.py, chạy chung dịch vụ này.
 """
+import contextlib
 import difflib
 import hashlib
 import json
@@ -23,7 +27,6 @@ import subprocess
 try:
     from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
 except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
-    import contextlib
     cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
     print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 import sys
@@ -187,11 +190,29 @@ def reading_times(name, ex1, ex2, ex3):
             "third_at": round(third, 2), "end_seconds": round(third + ex3 + 1.2, 2)}
 
 
-def entries(card, fp):
-    """Bốn dòng của danh sách /shorts cho một thành ngữ."""
+def style_of(code):
+    """(kiểu, số) của một thành ngữ: cứ bốn thành ngữ liền nhau dùng đủ bốn kiểu, thứ tự xáo theo mã nên chạy lại vẫn vậy."""
+    block, place = divmod((int(code[:3]) - 601) * 6 + "abcdef".index(code[3]), 4)
+    return sorted(STYLES, key=lambda s: hashlib.md5(f"{block}:{s[0]}".encode()).hexdigest())[place]
+
+
+def approved_frames(code, verdicts, film_out):
+    """Đường dẫn bốn khung của một thành ngữ nếu khung nào cũng được người duyệt bấm [Đạt] đúng bản đang có; không thì None."""
+    paths = []
+    for part in ("den", "F", "T", "P"):
+        entry = verdicts.get(f"bai{code}-{part}") or {}
+        path = os.path.join(film_out, "khung-bai", f"bai{code}-{part}.png")
+        if not (entry.get("human") and entry.get("ok") and os.path.exists(path) and entry.get("md5") == file_md5(path)):
+            return None
+        paths.append(path)
+    return paths
+
+
+def entries(card, fp, styles=STYLES):
+    """Các dòng của danh sách /shorts cho một thành ngữ."""
     base = slug(card["name"])
     return [{"id": f"{base}-{n}", "title": card["name"], "meaning": card["meaning"], "video": f"{base}-{n}-{fp}.mp4",
-             "poster": f"{base}-{n}-{fp}.jpg", "card": card["code"], "channel": CHANNEL} for _, n in STYLES]
+             "poster": f"{base}-{n}-{fp}.jpg", "card": card["code"], "channel": CHANNEL} for _, n in styles]
 
 
 # ---------------------------------------------------------------- trên 232
@@ -235,6 +256,8 @@ def waiting():
             continue
         if not all(os.path.exists(path_of(k)) and soat.passed(k, state, md5) for k in clips):
             continue
+        if not approved_frames(code, state, os.path.join(FILM, "out")):      # thầy 13/12/2026: chưa duyệt thì không dựng
+            continue
         text = json.dumps([card["name"], card["ipa"], card["meaning"], card["examples"][:3]], ensure_ascii=False)
         mark = "|".join([VERSION, text, file_md5(art), *(md5(k) for k in clips)])
         out.append((code, card, hashlib.md5(mark.encode()).hexdigest()[:8]))
@@ -247,14 +270,13 @@ def docker(work, script, *args, hear=False, timeout=3600):
                "-v", f"{work}:/w", "--entrypoint", "python3", "vidgen-lesson:2", f"/w/{script}", *args, timeout=timeout)
 
 
-def shots(work, code):
-    """Bốn cảnh: đoạn lấy, lời, mốc từng chữ, chỗ người nói đứng."""
+def shots(work, code, lines):
+    """Bốn cảnh: đoạn lấy, lời, mốc từng chữ, chỗ người nói đứng. `lines`: bốn cảnh của kịch bản (en, img, voice)."""
     import soat
-    from lessons import LESSON_FILMS
     names = [f"bai{code}-c{i}.mp4" for i in (1, 2, 3, 4)]
     heard = json.loads(docker(work, "nghe.py", *(f"/w/{n}" for n in names), hear=True).strip().splitlines()[-1])
     out = []
-    for n, (name, shot) in enumerate(zip(names, LESSON_FILMS[f"bai{code}"]["shots"]), 1):
+    for n, (name, shot) in enumerate(zip(names, lines), 1):
         found = align(shot["en"], heard[name])
         if not found:
             raise Skip(f"cảnh {n}: không nghe ra câu «{shot['en']}», máy nghe: {' '.join(w[0] for w in heard[name])[:120]}")
@@ -320,25 +342,18 @@ def reading(work, card):
     return reading_times(*(soat.duration(p) for p in paths))
 
 
-def make(code, card, fp):
-    """Dựng 4 video của một thành ngữ. Trả đường dẫn tệp zip để gửi."""
-    from worker import path_of
-    work = os.path.join(BASE, "work", f"{code}-{fp}")
-    os.makedirs(work, exist_ok=True)
-    for i in (1, 2, 3, 4):
-        shutil.copyfile(path_of(f"bai{code}-c{i}"), os.path.join(work, f"bai{code}-c{i}.mp4"))
-    shutil.copyfile(os.path.join(ART, art_name(code)), os.path.join(work, "tranh.webp"))
+def assemble(work, code, card, lines, styles, rows, zip_name):
+    """Phần chung của video phim và video ảnh: `work` đã có 4 clip và tranh.webp; dựng các kiểu `styles`, gói lại theo `rows`."""
     for name in ("ba_kieu.py", "nghe.py", "logo-limio.png", "logo-vidgen.png"):
         shutil.copyfile(os.path.join(HERE, name), os.path.join(work, name))
     choices, answer = quiz_for(card)
     data = {"code": code, "idiom": card["name"], "ipa": card["ipa"], "meaning": card["meaning"], "examples": card["examples"][:3],
-            "choices": choices, "answer": answer, **reading(work, card), "shots": shots(work, code)}
+            "choices": choices, "answer": answer, **reading(work, card), "shots": shots(work, code, lines)}
     save(os.path.join(work, "idiom.json"), data)
-    docker(work, "ba_kieu.py", "/w")
+    docker(work, "ba_kieu.py", "/w", "--kieu=" + ",".join(style for style, _ in styles))
     out = os.path.join(work, "dang")
     os.makedirs(out, exist_ok=True)
-    rows = entries(card, fp)
-    for (style, _), row in zip(STYLES, rows):
+    for (style, _), row in zip(styles, rows):
         video = os.path.join(work, "ra", f"{style}.mp4")
         info = json.loads(run("ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type", "-of", "json", video))
         if float(info["format"]["duration"]) < 20 or "audio" not in [s["codec_type"] for s in info["streams"]]:
@@ -347,7 +362,7 @@ def make(code, card, fp):
         run("ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", video, "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "3", os.path.join(out, row["poster"]))
     save(os.path.join(out, "index.json"), rows)
     os.makedirs(os.path.join(BASE, "gui"), exist_ok=True)
-    package = os.path.join(BASE, "gui", f"shorts-{code}-{fp}.zip")
+    package = os.path.join(BASE, "gui", zip_name)
     with zipfile.ZipFile(package + ".part", "w", zipfile.ZIP_STORED) as z:
         for name in sorted(os.listdir(out)):
             z.write(os.path.join(out, name), name)
@@ -355,18 +370,41 @@ def make(code, card, fp):
     return package
 
 
-def send(code, entry):
+def make(code, card, fp, styles):
+    """Dựng video loại phim của một thành ngữ. Trả đường dẫn tệp zip để gửi."""
+    from lessons import LESSON_FILMS
+    from worker import path_of
+    work = os.path.join(BASE, "work", f"{code}-{fp}")
+    os.makedirs(work, exist_ok=True)
+    for i in (1, 2, 3, 4):
+        shutil.copyfile(path_of(f"bai{code}-c{i}"), os.path.join(work, f"bai{code}-c{i}.mp4"))
+    shutil.copyfile(os.path.join(ART, art_name(code)), os.path.join(work, "tranh.webp"))
+    return assemble(work, code, card, LESSON_FILMS[f"bai{code}"]["shots"], styles, entries(card, fp, styles), f"shorts-{code}-{fp}.zip")
+
+
+def styles_for(code, entry):
+    """Thành ngữ đã đăng đủ 4 kiểu thì dựng lại vẫn 4 (không bớt video đang có); còn lại một kiểu."""
+    return STYLES if entry.get("four") else (style_of(code),)
+
+
+def carry(old, fp):
+    """Mục mới trong state.json khi dữ liệu của một thành ngữ đổi."""
+    four = bool(old.get("four") or (old.get("sent") and "one" not in old))
+    return {"fp": fp, "tries": 0, **({"four": True} if four else {"one": True})}
+
+
+def send(code, entry, kind=KIND, extra=None):
     """Gửi gói của một thành ngữ qua hàng đợi Vidgen (224 và 232 không gọi được nhau). True khi đã gửi xong."""
     from vidgen import call
     package, name = entry["zip"], os.path.basename(entry["zip"])
     digest = hashlib.sha256(open(package, "rb").read()).hexdigest()
-    made = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms gửi video dọc · {code}", "group": KIND,
+    made = call("POST", "/jobs", {"jobs": [{"kind": kind, "label": f"Idioms gửi video dọc · {code}", "group": kind,
                                             "group_label": "English Idioms: gửi video dọc", "media": "video", "gpu_plan": "none", "est_seconds": 60,
-                                            "params": {"code": code, "fp": entry["fp"]}, "dedupe_key": f"{KIND}:{code}:{entry['fp']}"}]})
+                                            "params": {"code": code, "fp": entry["fp"]}, "dedupe_key": f"{kind}:{code}:{entry['fp']}"}]})
     job = (made.get("jobs") or [made.get("job") or made])[0]
     wanted = (job.get("job") or job)["id"]
     for _ in range(20):
-        job = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]}).get("job")
+        job = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [kind]}).get("job")
         if not job:
             return False
         if job["id"] == wanted:
@@ -384,7 +422,7 @@ def send(code, entry):
                     r.read()
             call("POST", f"/jobs/{wanted}/uploaded", {"file": name, "worker": WORKER})
         call("POST", f"/jobs/{wanted}/done", {"worker": WORKER, "result": {"code": code, "fp": entry["fp"], "name": name, "sha256": digest,
-                                                                         "size": os.path.getsize(package), "built": entry["built"]}})
+                                                                         "size": os.path.getsize(package), "built": entry["built"], **(extra or {})}})
     except OSError:
         call("POST", f"/jobs/{wanted}/release", {"worker": WORKER, "note": "chưa gửi được, thử lại lượt sau"})
         raise
@@ -397,7 +435,7 @@ def once(go=lambda: True):
     for code, card, fp in waiting():
         entry = state.get(code) or {}
         if entry.get("fp") != fp:
-            entry = {"fp": fp, "tries": 0}
+            entry = carry(entry, fp)
         if not due(entry, time.time()):
             continue
         if not go():
@@ -406,7 +444,7 @@ def once(go=lambda: True):
         try:
             if not (entry.get("zip") and os.path.exists(entry["zip"])):
                 print(time.strftime("%H:%M"), "dựng", code, card["name"], flush=True)
-                entry.update(zip=make(code, card, fp), built=int(time.time()))
+                entry.update(zip=make(code, card, fp, styles_for(code, entry)), built=int(time.time()))
                 state[code] = entry
                 save(path, state)
             if send(code, entry):
@@ -429,7 +467,7 @@ def install():
     unit = os.path.join(HOME, ".config", "systemd", "user", "idiom-shorts.service")
     with open(unit, "w", encoding="utf-8") as f:
         f.write(f"""[Unit]
-Description=Tu dung 4 video doc cho moi thanh ngu da du clip, gui sang 224
+Description=Tu dung video doc cho moi thanh ngu da du canh duoc duyet, gui sang 224
 
 [Service]
 Environment=FILM_OUT=%h/idiom-film/out GENAI_LOCAL=1
@@ -457,13 +495,16 @@ def main(argv):
         if argv[1] not in found:
             print(argv[1], "chưa đủ dữ liệu")
             return 1
-        print(make(argv[1], *found[argv[1]]))
+        print(make(argv[1], *found[argv[1]], (style_of(argv[1]),)))
         return 0
+    import anh                                                       # short loại ảnh
+    allowed = lambda: toi_luot("english-idioms", "shorts")
     while True:
-        try:
-            once(lambda: toi_luot("english-idioms", "shorts"))
-        except Exception as e:  # noqa: BLE001
-            print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
+        for turn in (once, anh.run_once):
+            try:
+                turn(allowed)
+            except Exception as e:  # noqa: BLE001
+                print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         if argv[:1] == ["once"]:
             return 0
         time.sleep(EVERY)

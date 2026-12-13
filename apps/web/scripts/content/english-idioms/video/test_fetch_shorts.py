@@ -41,5 +41,32 @@ class Unpack(unittest.TestCase):
                 f.unpack(self.pack(d, {"index.json": json.dumps([{"video": "b.mp4", "poster": "b.jpg"}])}), os.path.join(d, "out2"))
 
 
+class Sample(unittest.TestCase):
+    def job(self, fp, built, **extra):
+        return {"id": fp, "file": "x.zip", "result": {"code": "606a", "fp": fp, "name": "x.zip", "sha256": "0", "built": built,
+                                                      "title": "foot the bill", "style": "05", "video": "a.mp4"}, **extra}
+
+    def test_only_the_newest_sample_not_yet_shown(self):
+        jobs = [self.job("old", 1), self.job("new", 2)]
+        self.assertEqual(f.newest_preview(jobs, {})["id"], "new")
+        self.assertIsNone(f.newest_preview(jobs, {"fp": "new", "built": 2}))
+        self.assertIsNone(f.newest_preview([self.job("x", 9, file=None)], {}))
+
+    def test_page_plays_the_sample_and_says_it_is_not_public(self):
+        page = f.sample_page("Foot <the> bill", "short-mau-abc.mp4", "05 bốn khung cuộn lên")
+        for part in ('src="short-mau-abc.mp4"', "Foot &lt;the&gt; bill", "05 bốn khung cuộn lên", "Chưa đăng lên /shorts"):
+            self.assertIn(part, page)
+
+    def test_before_there_is_a_sample_the_page_says_what_it_waits_for(self):
+        page = f.sample_page()
+        self.assertIn("Chưa có bản mẫu", page)
+        self.assertNotIn("<video", page)
+
+    def test_the_email_note_is_added_once_and_keeps_the_other_notes(self):
+        first = f.add_note("Ghi chú cũ:\n- việc A\n", "one")
+        self.assertEqual(first, "Ghi chú cũ:\n- việc A\nShort mẫu: one\n")
+        self.assertEqual(f.add_note(first, "two"), "Ghi chú cũ:\n- việc A\nShort mẫu: two\n")
+
+
 if __name__ == "__main__":
     unittest.main()

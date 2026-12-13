@@ -4,8 +4,11 @@ English Idioms trên limio.vn/shorts bằng ../up-shorts.sh --them. Một lượ
   python3 fetch_shorts.py [--dry-run]
 
 Mỗi thành ngữ chỉ đăng bản dựng mới nhất; bản đã đăng ghi ở video/shorts-applied.json. Tệp tải về ở video/shorts-tai-ve/.
+
+Bản MẪU loại ảnh (short/anh.py, thầy 13/12/2026) không đăng lên /shorts: đưa vào trang chỉ người dạy xem được
+(/read/english-idioms-xem/duyet/short-mau.html) rồi ghi một dòng vào auto/notes.txt để thư tiến độ kế tiếp báo cho thầy.
 """
-import json, os, re, subprocess, sys, time, zipfile
+import html, json, os, re, shutil, subprocess, sys, time, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
@@ -14,6 +17,19 @@ sys.path.insert(0, HERE)
 APPLIED = os.path.join(HERE, "shorts-applied.json")
 UP = os.path.join(HERE, "..", "up-shorts.sh")
 NAME = re.compile(r"[a-z0-9][a-z0-9-]*\.(mp4|jpg)|index\.json")
+MAU = os.path.join(HERE, "shorts-mau.json")
+UP_MAU = os.path.join(HERE, "..", "up-mau.sh")
+NOTES = os.path.join(HERE, "..", "auto", "notes.txt")
+MAU_URL = "https://limio.vn/read/english-idioms-xem/duyet/short-mau.html"
+PAGE = """<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short mẫu</title>
+<style>body{{margin:0;background:#0f2a26;color:#f0e9d6;font:18px/1.5 system-ui,sans-serif;text-align:center}}
+main{{max-width:480px;margin:0 auto;padding:16px}}video{{width:100%;border-radius:12px;background:#000}}a{{color:#f2c75c}}</style></head>
+<body><main><h1>Short mẫu loại ảnh</h1>
+{body}
+<p><a href="../duyet.html">Về trang Duyệt nhanh</a></p></main></body></html>
+"""
 
 
 def choose(jobs, applied):
@@ -48,9 +64,70 @@ def unpack(zip_path, folder):
     return rows
 
 
+def newest_preview(jobs, had):
+    """Bản mẫu mới nhất chưa đưa lên trang xem; không có thì None."""
+    full = [j for j in jobs if j.get("file") and {"code", "fp", "name", "sha256", "built", "title", "style", "video"} <= set(j.get("result") or {})]
+    if not full:
+        return None
+    job = max(full, key=lambda j: j["result"]["built"])
+    r = job["result"]
+    return job if r["fp"] != had.get("fp") and r["built"] > had.get("built", -1) else None
+
+
+def sample_page(title=None, video=None, style=None):
+    if not video:
+        body = ("<p>Chưa có bản mẫu. Máy tự dựng ngay khi một thành ngữ Book 2 trở đi đủ 4 tranh cảnh được bấm [Đạt] "
+                "ở trang Duyệt nhanh, rồi video hiện ở đây.</p>")
+    else:
+        body = (f'<p><b>{html.escape(title)}</b> · kiểu {html.escape(style)}</p><video src="{html.escape(video)}" controls playsinline '
+                'preload="metadata"></video><p>Chưa đăng lên /shorts, chờ xem và góp ý. Tranh cảnh đã duyệt thay cho 4 đoạn phim, '
+                'lời đọc bằng giọng máy.</p>')
+    return PAGE.format(body=body)
+
+
+def add_note(text, line):
+    """Ghi chú của thư tiến độ: giữ các dòng khác, chỉ một dòng «Short mẫu» mới nhất."""
+    kept = [x for x in text.splitlines() if not x.startswith("Short mẫu:")]
+    return "\n".join(kept + [f"Short mẫu: {line}"]) + "\n"
+
+
+def show_sample(call, download):
+    had = {}
+    if os.path.exists(MAU):
+        with open(MAU) as f: had = json.load(f)
+    job = newest_preview(call("GET", "/jobs?state=done&group=idiom-shorts-preview&limit=50").get("jobs", []), had)
+    if not job:
+        return
+    r = job["result"]
+    folder = os.path.join(HERE, "shorts-tai-ve", f"mau-{r['code']}-{r['fp']}")
+    os.makedirs(os.path.join(folder, "trang", "duyet"), exist_ok=True)
+    unpack(download(job, folder), folder)
+    name = f"short-mau-{r['fp']}.mp4"                                  # đổi tên theo bản để trình duyệt không lấy bản cũ
+    shutil.copyfile(os.path.join(folder, r["video"]), os.path.join(folder, "trang", "duyet", name))
+    with open(os.path.join(folder, "trang", "duyet", "short-mau.html"), "w", encoding="utf-8") as f:
+        f.write(sample_page(r["title"], name, r["style"]))
+    if "--dry-run" in sys.argv:
+        print("sẽ đưa bản mẫu lên trang xem:", r["code"], flush=True)
+        return
+    subprocess.run(["bash", UP_MAU, os.path.join(folder, "trang")], check=True, timeout=1800)
+    text = ""
+    if os.path.exists(NOTES):
+        with open(NOTES, encoding="utf-8") as f: text = f.read()
+    line = (f"bản ảnh của «{r['title']}» đã dựng ({time.strftime('%d/%m')}), chưa đăng công khai, chờ thầy xem: {MAU_URL} "
+            "(đăng nhập tài khoản người dạy; trang Duyệt nhanh cũng có link «Short mẫu»).")
+    with open(NOTES + ".tmp", "w", encoding="utf-8") as f: f.write(add_note(text, line))
+    os.replace(NOTES + ".tmp", NOTES)
+    with open(MAU, "w") as f: json.dump({"fp": r["fp"], "built": r["built"], "code": r["code"]}, f)
+    print("đã đưa bản mẫu lên trang xem:", r["code"], flush=True)
+
+
 def main():
     from vidgen import call
     from fetch import download
+    try:
+        show_sample(call, download)
+    except Exception as e:  # noqa: BLE001 - bản mẫu lỗi không chặn việc đăng; lượt sau làm lại
+        print("chưa đưa được bản mẫu:", f"{type(e).__name__}: {e}"[:300], flush=True)
     applied = {}
     if os.path.exists(APPLIED):
         with open(APPLIED) as f: applied = json.load(f)
