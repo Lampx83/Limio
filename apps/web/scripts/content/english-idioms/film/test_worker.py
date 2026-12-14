@@ -461,14 +461,44 @@ class RedoSceneTest(unittest.TestCase):
         self.assertEqual(worker.soat.EXPECT["bai999a-den"]["people"], (2, 2))
         self.assertEqual(entry["tries"], 0)
 
+    def test_the_new_scene_does_not_inherit_the_old_reason(self):
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": 2, "tries": 2, "lap": True, "problems": ["người: thấy 4, kịch bản 2"]}
+        with contextlib.redirect_stdout(io.StringIO()): worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+        entry = worker.verdicts["bai999a-den"]
+        self.assertEqual(len(self.asked), 1)
+        self.assertNotIn("lap", entry)
+        self.assertEqual(entry["problems"], [])
+
     def test_before_that_only_the_seed_changes(self):
         self.redo(2)
         self.assertEqual(self.asked, [])
 
-    def test_a_failed_rewrite_leaves_everything(self):
+    def test_a_failed_rewrite_leaves_everything_and_is_logged(self):
         self.mod.rewrite = lambda key, why: None
-        self.assertEqual(self.redo(3)["tries"], 3)
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": 3, "tries": 3}
+        with contextlib.redirect_stdout(io.StringIO()) as out: worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+        self.assertEqual(worker.verdicts["bai999a-den"]["tries"], 3)
         self.assertEqual(worker.LESSON_FILMS["bai999a"]["shots"][0], "cũ")
+        self.assertIn("chưa đổi được đề bai999a-den", out.getvalue())
+
+    def resting(self, **more):
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": 5, "tries": 0, "review": True, "review_at": 1.0, **more}
+        worker.LESSON_FILMS["bai999a"] = dict(shots=[dict(who=[], ref=None, img="cũ") for _ in range(4)])      # _redraw đọc các cảnh dựng từ khung này
+        before = worker.seeds.get("bai999a-den", worker.soat.SEED)
+        with mock.patch.dict(worker.seeds), contextlib.redirect_stdout(io.StringIO()):
+            worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+            moved = worker.seeds.get("bai999a-den", worker.soat.SEED) != before
+        return worker.verdicts["bai999a-den"], moved
+
+    def test_a_new_scene_is_drawn_now_instead_of_waiting_out_the_rest(self):
+        entry, moved = self.resting()
+        self.assertNotIn("review", entry)
+        self.assertTrue(moved)
+
+    def test_it_skips_the_rest_only_once(self):
+        entry, moved = self.resting(woke=True)
+        self.assertTrue(entry["review"])
+        self.assertFalse(moved)
 
 
 class AskByIdTest(unittest.TestCase):
@@ -719,6 +749,27 @@ class AShotWithNoReferenceStillGetsPortraits(unittest.TestCase):
 
     def test_names_written_on_the_shot_win(self):
         self.assertEqual(self.refs(["ivy_b2"], None), ["nv_ivy_b2"])
+
+
+class ACharacterIsDescribedOnlyOnce(unittest.TestCase):
+    """Cả cụm tả lặp lần hai trong một đề thì máy vẽ hay vẽ người đó thành hai (lượt đầu thừa người 18% so với 13%, 14/12/2026)."""
+
+    GIRL = "the little curly-haired girl in a yellow polka dot sundress"
+    MAN = "the tall bearded grandfather in a red flat cap"
+
+    def test_the_prompt_sent_to_the_image_machine_names_her_in_full_once(self):
+        img = f"at the playground, {self.MAN} and {self.GIRL} play while a fan lifts {self.GIRL}'s skirt.; exactly two people"
+        shots = [{"who": ["arthur_b6", "rosie_b6"], "ref": None, "img": img}, {"who": ["arthur_b6", "rosie_b6"], "ref": None, "img": "they sit"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key):
+            prompt = worker.frame_parts("bai999z-den")[0]
+        self.assertEqual(prompt.count(self.GIRL), 1)
+        self.assertIn("lifts the girl's skirt", prompt)
+
+    def test_two_of_a_kind_keep_the_word_that_tells_them_apart(self):
+        a, b = "the strong athletic woman in an olive green jacket", "the elegant woman in a burgundy turtleneck"
+        with mock.patch.dict(worker.books.TAGS, {"dani_z": a, "amara_z": b}):
+            img = worker.books.once(f"at home, {a} shows {b} a box and {a} smiles at {b}.", ["dani_z", "amara_z"])
+        self.assertEqual(img, f"at home, {a} shows {b} a box and the strong athletic woman smiles at the elegant woman.")
 
 
 class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):

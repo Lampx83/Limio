@@ -258,6 +258,12 @@ class Cap(unittest.TestCase):
         self.assertFalse(doi_canh.due("bai609a-den-c1", {"ok": False, "fails": 9}))
         self.assertFalse(doi_canh.due("bai609a-den", {"ok": True, "fails": 3}))
 
+    def test_the_same_reason_twice_is_enough_except_for_the_third_shot(self):
+        twice = {"ok": False, "fails": 2, "lap": True}
+        self.assertTrue(doi_canh.due("bai609a-den", twice))
+        self.assertTrue(doi_canh.due("bai609a-P", twice))
+        self.assertFalse(doi_canh.due("bai609a-T", twice))          # cảnh ba đổi cách khác trước: bỏ ảnh khung trước (worker.frame_parts)
+
 
 class PlainPlace(unittest.TestCase):
     """13/12/2026: nơi công cộng làm máy vẽ tự thêm biển chữ méo; đổi nơi chốn thì sạch 9/10, đổi hạt giống hay dặn «biển trơn» thì không."""
