@@ -70,10 +70,10 @@ def summary(wanted, state):
 
 
 def judge(path, w, s, wanted, look=None, guessed=None):
-    """Lý do loại tranh; rỗng là đạt. Đợt vẽ đầu còn bắt máy đoán mù ra nghĩa; hỏng cả đợt rồi thì thôi,
-    kẻo nghĩa trừu tượng không bao giờ có tranh mới."""
+    """Lý do loại tranh; rỗng là đạt. Chỉ lần chấm đầu tiên còn bắt máy đoán mù ra nghĩa (thầy 14/12/2026: «Đoán 1 lần»),
+    đã trượt một lần thì thôi, kẻo nghĩa trừu tượng không bao giờ có tranh mới."""
     bad = v.failures((look or v.look)(path, v.JUDGE.format(name=w["i"], meaning=w["m"])))
-    if not bad and not s.get("rounds"):
+    if not bad and not s.get("tries") and not s.get("rounds"):
         pool = [x["m"] for x in wanted if x["i"] != w["i"]]
         if not (guessed or v.guessed)(path, w["m"], w["id"], pool):
             bad = ["đoán không ra nghĩa"]
