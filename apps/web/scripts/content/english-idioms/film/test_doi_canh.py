@@ -93,6 +93,16 @@ class Rewrite(unittest.TestCase):
         self.assertTrue(doi_canh.rewrite_shot(f, 2, OUTFITS, [], lambda p, check: (self.GOOD, check(self.GOOD))))
         self.assertTrue(f["shots"][2]["img"].startswith("at the park, the same scene as the reference picture with the same two people and nobody else: the woman"))
 
+    def test_a_third_shot_drawn_without_a_reference_does_not_ask_for_one(self):
+        """14/12/2026: khung T bỏ ảnh mẫu (mô hình chép nguyên khung F) thì đề viết lại không được nhắc «the reference picture»."""
+        f, asked = film(), []
+        f["shots"][2].update(ref=None, who=["claire_b2", "alfie_b2"], img="at the park, x; exactly two people")
+        def ask(prompt, check):
+            asked.append(prompt)
+            return self.GOOD, check(self.GOOD)
+        self.assertTrue(doi_canh.rewrite_shot(f, 2, OUTFITS, [], ask))
+        self.assertNotIn("reference picture", f["shots"][2]["img"])
+        self.assertNotIn("reference picture", asked[0])
 
 TAGS_B = dict(TAGS)
 

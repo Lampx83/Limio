@@ -67,7 +67,7 @@ def render(film, i, new, tags):
     pets = [books.PETS[w] for w in cast.values() if w in books.PETS]
     people = len(cast) - len(pets)
     action = fill(re.sub(r"^(?:in|at|on|inside|outside) (?:a|an|the) [^,{}]+, ", "", new["action"].strip().rstrip("."), flags=re.I), tags)       # nơi chốn đã ghi ở đầu đề
-    if i == 2:
+    if i == 2 and film["shots"][i].get("ref"):
         action = f"the same scene as the reference picture with the same {'two people' if people == 2 else 'person' if people == 1 else 'people'} and nobody else: {action}"
     img = f"{place_of(film, i)}, {action}; {book_gen.count_phrase(people, len(pets), tuple(pets))}"
     return img, [people, max(len(pets), int(new.get("animals") or 0))]
@@ -126,7 +126,7 @@ def rewrite_shot(film, i, outfits, reasons, ask=None, anew=False):
                  f"Original description: {marks(kiem_de.body_of(origin['img'], i).split(', ', 1 if i != 2 else 0)[-1], tags)}\n") +
               (f"The reference picture it is drawn from shows: {marks(kiem_de.body_of(film['shots'][1]['img'], 1), tags)}\n"
                  "Every big thing in that picture is still there unless your action says what fills its place: name it (or what replaces it), "
-                 "otherwise the image model turns it into a second copy of a character.\n" if i == 2 else "") +
+                 "otherwise the image model turns it into a second copy of a character.\n" if i == 2 and shot.get("ref") else "") +
               f"Why it failed: {'; '.join(reasons) or 'too hard to draw'}\n"
               "KEEP the original idea and its key object; change only what makes it impossible to draw. "
               f"{book_gen.PICTURE_RULE} {book_gen.CLIP_RULE} Rules: one single moment (no sequence); "
