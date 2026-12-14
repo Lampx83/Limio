@@ -1,4 +1,4 @@
-"""Viết lại cảnh phim Book 2–35 bằng Qwen khi đề khó đạt (13/12/2026). Máy phim tự gọi khi một khung trượt từ 3 lần;
+"""Viết lại cảnh phim Book 2–35 bằng Qwen khi đề khó đạt (13/12/2026). Máy phim tự gọi khi một khung trượt hai lần cùng lý do hoặc từ 3 lần;
 chạy tay trên 232 (dừng idiom-books-film trước) để xử lý hàng tồn. Lời thoại giữ nguyên; cảnh cũ lưu ở film["old_shots"].
 
   python3 doi_canh.py --kiem                       # liệt kê khung chưa đạt có đề phạm luật
@@ -29,7 +29,9 @@ def split(key):
 
 
 def due(key, entry):
-    return split(key)[1] is not None and not entry.get("ok") and entry.get("fails", 0) >= DUE
+    """Đổi đề khi trượt từ DUE lần, hoặc hai lần liền cùng lý do (soat.same_reason); cảnh ba thì trước đó đã đổi ảnh mẫu (worker.frame_parts)."""
+    i = split(key)[1]
+    return i is not None and not entry.get("ok") and (entry.get("fails", 0) >= DUE or bool(entry.get("lap")) and i != 2)
 
 
 def cast_of(film, i):

@@ -631,6 +631,28 @@ class AToyAnimalIsNotAnExtraAnimal(unittest.TestCase):
             self.assertEqual(self.high(img), (0, 0), img)
 
 
+class TheSameFailureTwiceInARowIsMarked(unittest.TestCase):
+    """Gieo lại sau hai lần trượt cùng lý do ít khi cứu được: đánh dấu để đổi đề ngay (thầy 14/12: bớt sinh lại)."""
+
+    def run_of(self, *results):
+        state = {}
+        for problems in results: soat.record(state, {}, "bai606a-den", "m", list(problems), set())
+        return state["bai606a-den"].get("lap", False)
+
+    def test_the_same_reason_twice(self):
+        self.assertTrue(self.run_of(["người: thấy 3, kịch bản 2"], ["người: thấy 4, kịch bản 2"]))
+        self.assertTrue(self.run_of(["con vật: thấy 2, kịch bản 1"], ["con vật: thấy 2, kịch bản 0"]))
+        self.assertTrue(self.run_of([soat.DANGER], [soat.DANGER]))
+
+    def test_not_after_one_failure_or_two_different_ones(self):
+        self.assertFalse(self.run_of(["người: thấy 3, kịch bản 2"]))
+        self.assertFalse(self.run_of(["người: thấy 3, kịch bản 2"], ["con vật: thấy 2, kịch bản 1"]))
+        self.assertFalse(self.run_of([soat.LIMBS], [soat.LIMBS]))                 # gieo lại vẫn đạt một nửa
+
+    def test_a_pass_in_between_starts_over(self):
+        self.assertFalse(self.run_of(["người: thấy 3, kịch bản 2"], [], ["người: thấy 3, kịch bản 2"]))
+
+
 if __name__ == "__main__":
     unittest.main()
 

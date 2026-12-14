@@ -233,14 +233,24 @@ def extra_people(problem):
     return bool(m and int(m.group(1)) > int(m.group(2)))
 
 
+def same_reason(before, now):
+    """Hai lượt trượt liền cùng lý do mà gieo lại ít khi cứu được: thừa người, sai số con vật, trẻ em trong cảnh nguy hiểm."""
+    def kinds(problems):
+        return {"người" if extra_people(p) else "con vật" if p.startswith("con vật") else "trẻ em" if p == DANGER else None for p in problems} - {None}
+    return bool(kinds(before) & kinds(now))
+
+
 def record(state, seeds, key, md5, problems, have):
     """Ghi kết quả soát. Không đạt: xin hạt giống mới cho mục này và cho những mục đã dựng từ nó (các mục kéo theo không tính lượt)."""
     entry = state.setdefault(key, {})
     tries = entry.get("tries", 0)
+    before = entry.get("problems") or [] if entry.get("ok") is False else []
     entry.update(md5=md5, ok=not problems, problems=problems)
     entry.pop("review", None)
+    if same_reason(before, problems): entry["lap"] = True              # doi_canh.due: đổi đề ngay, không gieo lại thêm
+    else: entry.pop("lap", None)
     if not problems:
-        entry.pop("fails", None); entry.pop("thua", None); return
+        entry.pop("fails", None); entry.pop("thua", None); entry.pop("woke", None); return
     if problems[0].startswith(ACTION):                           # worker chỉ hỏi khi khung không còn lỗi nào khác
         entry["hanh_dong"] = problems[0]                         # vẽ lại một lần: không tính lượt trượt, không đẩy sang đổi đề hay nghỉ
         _redraw(state, seeds, key, have, include_self=True); return

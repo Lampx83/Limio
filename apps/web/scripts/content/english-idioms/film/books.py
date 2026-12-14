@@ -98,10 +98,28 @@ def shots_of(film):
     return [S(s["who"], s["ref"], calm_mouth(s["img"]), calm_mouth(s["before"]), s["voice"], s["en"], "", calm_mouth(s["after"])) for s in film["shots"]]
 
 
+TAGS = {}                                                   # mã nhân vật (rosie_b6) → cụm tả trong đề vẽ
+
+
+def once(img, who):
+    """Gọi mỗi nhân vật bằng cả cụm tả một lần; lần sau gọi tắt («the girl»): tả đủ hai lần thì máy vẽ hay vẽ người đó thành hai (14/12/2026)."""
+    tags = [TAGS[w] for w in who if w in TAGS]
+    heads = {t: re.split(r" (?:in|with|wearing) ", t)[0] for t in tags}
+    for tag, head in heads.items():
+        if list(heads.values()).count(head) > 1: continue
+        noun = head.split()[-1]
+        short = f"the {noun}" if sum(h.split()[-1] == noun for h in heads.values()) == 1 else head
+        first = re.search(re.escape(tag), img, re.I)
+        if first:
+            img = img[:first.end()] + re.sub(re.escape(tag), lambda m: short, img[first.end():], flags=re.I)
+    return img
+
+
 def add_films(lesson_films):
     """Thêm phim Book 2–35 vào LESSON_FILMS (cùng dạng Book 1)."""
     for data in load().values():
         for code, f in data.get("films", {}).items():
+            TAGS.update({w: data["outfits"][base(w)]["tag"] for s in f["shots"] for w in s["who"] if base(w) in data.get("outfits", {})})
             lesson_films[code] = dict(idiom=f["idiom"], literal="", vi="", en=f["en"], hl=f["hl"], sense_en=f["sense_en"], ask_en=f["ask_en"],
                                       shots=shots_of(f))
 

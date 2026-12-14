@@ -287,6 +287,7 @@ def frame_parts(key):
         img, ref = re.sub(r"the same scene as the reference picture with the same .*? and nobody else: ", "", img), None
     # Cảnh thứ ba lấy người từ khung F nên không ghi `who`: không còn ảnh mẫu thì gửi chân dung của cặp ở cảnh hai,
     # không thì máy vẽ ra người lạ mà máy soát (chỉ đếm đầu) vẫn cho đạt (14/12/2026).
+    img = books.once(img, c["who"] or (shots[1]["who"] if len(shots) > 1 else []))
     who = c["who"] or ([] if ref or len(shots) < 2 else shots[1]["who"])
     refs = ([path_of(f"{film}-{ref}")] if ref else []) + [path_of("nv_" + w) for w in who]
     # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
@@ -650,7 +651,7 @@ def take_reviews():
 
 
 def redo_scene(key, problems):
-    """Khung trượt từ 3 lần: đổi đề (doi_canh, chỉ phim Book 2–35), không chỉ đổi hạt giống (13/12/2026)."""
+    """Khung trượt hai lần cùng lý do hoặc từ 3 lần: đổi đề (doi_canh, chỉ phim Book 2–35), không chỉ đổi hạt giống (13–14/12/2026)."""
     try:
         import doi_canh                                             # bản chạy Book 1 không có: phim Book 1 viết tay
         entry = verdicts.get(key) or {}
@@ -663,9 +664,14 @@ def redo_scene(key, problems):
             film, keys = doi_canh.rewrite(key, problems), [key]
     except Exception as e:                                          # Qwen bận hay viết không đạt: lần trượt sau thử lại
         print("chưa đổi được đề", key, type(e).__name__, str(e)[:200], flush=True); return
-    if not film: return
+    if not film:
+        print("chưa đổi được đề", key, "(Qwen không viết được cảnh đạt luật, hoặc không phải phim Book 2–35)", flush=True); return
     for k in keys: adopt_scene(k, film)
     entry["tries"] = 0
+    entry.pop("lap", None); entry["problems"] = []                  # lý do cũ thuộc đề cũ
+    if entry.get("review") and not entry.get("woke"):              # cảnh mới chưa vẽ lần nào: vẽ luôn, không chờ hết giờ nghỉ (một lần)
+        del entry["review"]; entry["woke"] = True
+        soat._redraw(verdicts, seeds, key, {k for k in st if st[k].get("file")}, include_self=True); save(SEEDS, seeds)
     save(SOAT, verdicts)
     print("đổi đề", key, flush=True)
 
