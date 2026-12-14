@@ -668,10 +668,14 @@ def redo_scene(key, problems):
 
 def verify(key):
     problems = soat.inspect(key, path_of(key))
+    wrong = None
+    if not problems and soat.action_due(key, verdicts.get(key)):
+        why = soat.wrong_action(key, path_of(key))
+        if why is not None: wrong = f"{soat.ACTION}: {why}"; problems = [wrong]
     soat.record(verdicts, seeds, key, md5(key), problems, {k for k in st if st[k].get("file")})
     save(SEEDS, seeds); save(SOAT, verdicts)
     print("soát", key, "; ".join(problems) or "đạt", flush=True)
-    if problems: redo_scene(key, problems)
+    if problems and not wrong: redo_scene(key, problems)         # sai hành động chỉ vẽ lại, không đổi đề
     if verdicts[key].get("review"): note(key, problems)
 
 
