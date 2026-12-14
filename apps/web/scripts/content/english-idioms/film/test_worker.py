@@ -699,5 +699,25 @@ class BlankPaperTest(unittest.TestCase):
         self.assertNotIn(worker.BLANK_PAPER, self.prompt("she kicks a ball"))
 
 
+class AShotWithNoReferenceStillGetsPortraits(unittest.TestCase):
+    """Cảnh thứ ba lấy người từ khung F nên không ghi `who`; bỏ ảnh mẫu thì phải gửi chân dung của cặp đó, không thì máy vẽ ra người lạ (14/12/2026)."""
+
+    def refs(self, third_who, third_ref):
+        pair = ["rosie_b2", "june_b2"]
+        shots = [{"who": pair, "ref": None, "img": "they stand"}, {"who": pair, "ref": None, "img": "they sit"},
+                 {"who": third_who, "ref": third_ref, "img": "they wave"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key):
+            return worker.frame_parts("bai999z-T")[1]
+
+    def test_no_reference_and_no_names_uses_the_pair_of_the_second_shot(self):
+        self.assertEqual(self.refs([], None), ["nv_rosie_b2", "nv_june_b2"])
+
+    def test_a_reference_picture_alone_is_still_enough(self):
+        self.assertEqual(self.refs([], "F"), ["bai999z-F"])
+
+    def test_names_written_on_the_shot_win(self):
+        self.assertEqual(self.refs(["ivy_b2"], None), ["nv_ivy_b2"])
+
+
 if __name__ == "__main__":
     unittest.main()

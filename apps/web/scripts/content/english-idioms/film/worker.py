@@ -278,7 +278,10 @@ def frame_parts(key):
     film, part = split(key); o = OPTIONS[20]
     shots = LESSON_FILMS[film]["shots"]
     c = shots[FRAMES.index(part)]
-    refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
+    # Cảnh thứ ba lấy người từ khung F nên không ghi `who`: không còn ảnh mẫu thì gửi chân dung của cặp ở cảnh hai,
+    # không thì máy vẽ ra người lạ mà máy soát (chỉ đếm đầu) vẫn cho đạt (14/12/2026).
+    who = c["who"] or ([] if c["ref"] or len(shots) < 2 else shots[1]["who"])
+    refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in who]
     # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
     # Chỉ tả điều muốn thấy: câu phủ định («never bushy, curly or frizzy») làm mô hình vẽ ngược (râu xoăn dài, tóc bung, 08/12)
     cap = (", and the old grandfather looks exactly like his character sheet: his flat tweed cap sits snugly on his head, "
