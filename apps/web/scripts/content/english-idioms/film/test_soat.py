@@ -353,6 +353,14 @@ class ExtraHandsTest(unittest.TestCase):
     def test_more_hands_than_two_per_person_fails(self):
         self.assertTrue(soat.extra_hands({"people": 2, "hands": self.hands("a", "b", "c", "d", "e")}))
 
+    def test_an_animals_paws_are_not_hands(self):
+        self.assertFalse(soat.extra_hands({"people": 1, "hands": self.hands("the old woman", "the old woman", "the dog")}))
+        self.assertFalse(soat.extra_hands({"people": 1, "hands": self.hands("girl", "girl", "ginger cat", "ginger cat", "ginger cat")}))
+
+    def test_a_person_described_with_an_animal_word_still_counts(self):
+        for owner in ("girl with a pony tail", "man holding the cat", "woman beside the dog"):
+            self.assertTrue(soat.extra_hands({"people": 1, "hands": self.hands(owner, owner, owner)}), owner)
+
     def test_unknown_owner_is_not_counted_as_one_person(self):
         self.assertFalse(soat.extra_hands({"people": 3, "hands": self.hands("unknown", "unknown", "unknown")}))
 
