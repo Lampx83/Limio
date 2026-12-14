@@ -743,6 +743,10 @@ class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):
         self.assertNotIn("keep the same place", prompt)
         self.assertIn("New scene: at the diner, she hugs a stuffed dog", prompt)
 
+    def test_a_frame_caught_doing_the_wrong_thing_is_redrawn_from_portraits(self):
+        # sửa từ khung F thì lần vẽ lại duy nhất chép y hành động của khung F (bai646c-T, 14/12/2026)
+        self.assertEqual(self.parts({"ok": False, "hanh_dong": "sai hành động: x"})[1], ["nv_rosie_b2", "nv_june_b2"])
+
     def test_one_rejection_still_edits_from_the_previous_frame(self):
         prompt, refs = self.parts({"ok": False, "thua": 1})
         self.assertEqual(refs, ["bai999z-F"])
