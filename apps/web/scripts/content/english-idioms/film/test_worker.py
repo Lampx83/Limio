@@ -749,12 +749,21 @@ class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):
 
     def test_the_cap_sentence_does_not_name_a_fabric(self):
         # mỗi Book ông đội mũ một kiểu; nêu «tweed» khi mũ màu đỏ tía thì máy đội thêm mũ tweed cho người đàn ông kia (bai646c-F)
-        pair = ["pike_b10", "arthur_b10"]
-        shots = [{"who": pair, "ref": None, "img": "they stand"}, {"who": pair, "ref": None, "img": "they sit"}]
-        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key):
-            prompt = worker.frame_parts("bai999z-F")[0]
+        prompt = self.cap_prompt(["rosie_b10", "arthur_b10"])
         self.assertIn("flat cap", prompt)
         self.assertNotIn("tweed", prompt)
+
+    def test_no_cap_or_beard_sentence_when_another_grey_haired_man_is_there(self):
+        # câu dặn «the old grandfather ... white beard» lan sang ông Pike: mọc râu, đội thêm mũ (bai646c-den, 14/12/2026)
+        for other in ("pike_b10", "dalton"):
+            prompt = self.cap_prompt([other, "arthur_b10"])
+            self.assertNotIn("beard", prompt, other)
+            self.assertNotIn("flat cap", prompt, other)
+
+    def cap_prompt(self, pair):
+        shots = [{"who": pair, "ref": None, "img": "they stand"}, {"who": pair, "ref": None, "img": "they sit"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key):
+            return worker.frame_parts("bai999z-F")[0]
 
     def test_one_rejection_still_edits_from_the_previous_frame(self):
         prompt, refs = self.parts({"ok": False, "thua": 1})
