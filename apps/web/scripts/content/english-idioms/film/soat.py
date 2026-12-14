@@ -118,13 +118,18 @@ ASK_FIRE = ("Look carefully at this animation frame for a burning fire. Answer w
             '{"fire": <true only if there is a fireplace, open hearth or cooking stove with visible burning flames>}')
 
 
-def has_child(key):
-    """Cảnh phim sách này có trẻ em không. Phim Book 1 (bản chạy không có doi_canh) viết tay và đã duyệt: False."""
+def children_in(key):
+    """True/False theo dàn nhân vật của cảnh phim sách (trẻ dưới 13 tuổi). None khi không biết: phim Book 1 viết tay, hay không có doi_canh."""
     try: import doi_canh
-    except ImportError: return False
+    except ImportError: return None
     code, i = doi_canh.split(key)
     found = doi_canh.find(code) if i is not None else None
-    return bool(found and doi_canh.children_of(found[2], i))
+    return bool(doi_canh.children_of(found[2], i)) if found else None
+
+
+def has_child(key):
+    """Cảnh chắc chắn có trẻ em. Không biết thì False: phim Book 1 viết tay và đã duyệt."""
+    return children_in(key) is True
 
 
 def unreal(seen):
@@ -416,6 +421,8 @@ def inspect(key, path):
     if split(key)[1][0] != "c":
         seen = look(_jpeg(path))
         problems = judge(EXPECT[key], seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
+        # Câu hỏi chung đọc quá tay với người lớn đội gối (bai643e-den, 14/12/2026): cảnh theo kịch bản không có trẻ em thì bỏ lỗi này.
+        if DANGER in problems and children_in(key) is False: problems.remove(DANGER)
         if TEXT not in problems and look(_jpeg(path), ASK_OVERLAY).get("overlay") is True: problems.append(TEXT)
         if black_edges(path): problems.append(BARS)
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")

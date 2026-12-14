@@ -505,6 +505,30 @@ class FireNearChild(unittest.TestCase):
         self.assertNotIn(soat.DANGER, self.inspect(True, False))
 
 
+class ChildDangerNeedsAChild(unittest.TestCase):
+    """Cảnh theo kịch bản không có trẻ em thì không thể «trẻ em trong cảnh nguy hiểm» (14/12/2026: bai643e-den, hai phụ nữ đội gối, bị loại)."""
+
+    def inspect(self, kids, found=True):
+        import doi_canh
+        answer = {"people": 2, "animals": 0, "hands": [], "child_in_danger": True}
+        def look(jpeg, question=soat.ASK): return {"fire": False} if question == soat.ASK_FIRE else dict(answer)
+        with mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
+             mock.patch.object(soat, "black_edges", lambda path: False), mock.patch.object(soat, "arthur_capless", lambda *a: False), \
+             mock.patch.object(soat, "arthur_bushy", lambda *a: False), mock.patch.object(doi_canh, "split", lambda key: ("bai999z", 0)), \
+             mock.patch.object(doi_canh, "find", lambda code: (None, None, {}) if found else None), \
+             mock.patch.object(doi_canh, "children_of", lambda film, i: kids), mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(2)}):
+            return soat.inspect("bai999z-den", "x.png")
+
+    def test_a_scene_without_children_is_not_failed_for_a_child_in_danger(self):
+        self.assertNotIn(soat.DANGER, self.inspect(kids=()))
+
+    def test_a_scene_with_a_child_still_fails(self):
+        self.assertIn(soat.DANGER, self.inspect(kids=("B",)))
+
+    def test_a_scene_whose_cast_is_unknown_still_fails(self):
+        self.assertIn(soat.DANGER, self.inspect(kids=(), found=False))
+
+
 if __name__ == "__main__":
     unittest.main()
 
