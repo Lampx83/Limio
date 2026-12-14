@@ -1,4 +1,5 @@
-"""Short loại ảnh (thầy 13/12/2026): thành ngữ Book 2 trở đi đủ 4 tranh cảnh được người duyệt bấm [Đạt] thì dựng ngay một video dọc,
+"""Short loại ảnh (thầy 13/12/2026): thành ngữ Book 2 trở đi đủ 4 tranh cảnh máy soát đạt thì dựng ngay một video dọc
+(thầy 15/12/2026: «Máy đạt, đăng hết», không chờ người bấm [Đạt]; clip phim thì vẫn chờ),
 tranh thay cho clip, lời thoại đọc bằng giọng tiếng Anh của Vidgen (mỗi nhân vật một giọng). Bản phim làm sau, hai loại cùng tồn tại
 (tên và id của bản ảnh có «-anh-»).
 
@@ -81,9 +82,21 @@ def by_name(cards):
     return {(c["lesson"], c["name"].strip().lower()): c for c in cards}
 
 
+def passed_frames(code, verdicts, film_out):
+    """Đường dẫn bốn khung của một thành ngữ nếu khung nào cũng đạt đúng bản đang có (máy soát hay người duyệt); không thì None."""
+    paths = []
+    for part in ("den", "F", "T", "P"):
+        entry = verdicts.get(f"bai{code}-{part}") or {}
+        path = os.path.join(film_out, "khung-bai", f"bai{code}-{part}.png")
+        if not (entry.get("ok") and os.path.exists(path) and entry.get("md5") == s.file_md5(path)):
+            return None
+        paths.append(path)
+    return paths
+
+
 def ready(films, cards, approved):
-    """[(mã, phim, thẻ, dấu)] phim Book 2 trở đi (Book 1 đã có video dọc loại phim) có đủ 4 tranh được duyệt và đủ chữ thẻ.
-    `approved(mã)`: dấu của bốn tranh đã duyệt, hoặc None."""
+    """[(mã, phim, thẻ, dấu)] phim Book 2 trở đi (Book 1 đã có video dọc loại phim) có đủ 4 tranh đạt và đủ chữ thẻ.
+    `approved(mã)`: dấu của bốn tranh dùng được, hoặc None."""
     out = []
     for key in sorted(films):
         code, film = key[3:], films[key]
@@ -165,9 +178,9 @@ def make(code, film, card, fp):
     from build import tts
     work = os.path.join(s.BASE, "work", f"anh-{code}-{fp}")
     os.makedirs(work, exist_ok=True)
-    frames = s.approved_frames(code, s.read(os.path.join(OUT, "soat.json"), {}), OUT)
+    frames = passed_frames(code, s.read(os.path.join(OUT, "soat.json"), {}), OUT)
     if not frames:
-        raise s.Skip("tranh vừa đổi, chờ người duyệt lại")
+        raise s.Skip("tranh vừa đổi, chờ soát lại")
     for i, (shot, frame) in enumerate(zip(film["shots"], frames), 1):
         voice, pitch, speed = voice_for(shot["voice"])
         line = os.path.join(work, f"line-{i}.wav")
@@ -189,7 +202,7 @@ def run_once(go=lambda: True):
     verdicts = s.read(os.path.join(OUT, "soat.json"), {})
 
     def marks(code):
-        frames = s.approved_frames(code, verdicts, OUT)
+        frames = passed_frames(code, verdicts, OUT)
         return frames and [s.file_md5(p) for p in frames]
 
     publish = os.path.exists(PUBLISH)

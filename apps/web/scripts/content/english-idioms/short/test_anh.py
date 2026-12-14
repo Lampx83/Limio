@@ -58,6 +58,27 @@ class FramesApprovedByAPerson(unittest.TestCase):
         self.assertIsNone(s.approved_frames("606a", self.verdicts, self.folder))
 
 
+class PictureShortsTakeWhatTheMachinePassed(FramesApprovedByAPerson):
+    """Thầy 15/12: «Máy đạt, đăng hết». Chỉ shorts ảnh; clip phim vẫn chờ người duyệt (các test của lớp cha)."""
+
+    def frames(self):
+        return anh.passed_frames("606a", self.verdicts, self.folder)
+
+    def test_no_person_has_to_click(self):
+        for entry in self.verdicts.values():
+            del entry["human"]
+        self.assertEqual([os.path.basename(p) for p in self.frames()], [f"bai606a-{p}.png" for p in ("den", "F", "T", "P")])
+
+    def test_a_rejected_picture_holds_the_short_back(self):
+        self.verdicts["bai606a-T"]["ok"] = False
+        self.assertIsNone(self.frames())
+
+    def test_a_picture_redrawn_but_not_checked_yet_holds_it_back(self):
+        with open(os.path.join(self.folder, "khung-bai", "bai606a-P.png"), "wb") as f:
+            f.write(b"ve lai")
+        self.assertIsNone(self.frames())
+
+
 class Voices(unittest.TestCase):
     def test_every_character_in_the_books_has_a_voice_of_their_own(self):
         described = {shot["voice"] for p in glob.glob(os.path.join(BOOKS, "b*.json"))

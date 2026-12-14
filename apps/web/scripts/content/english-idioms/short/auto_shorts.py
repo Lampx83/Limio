@@ -13,7 +13,7 @@ và ghi lý do vào state.json; clip được sinh lại (dấu đổi) thì t�
 Thư mục ~/idiom-shorts: code/ (tệp này, ba_kieu.py, nghe.py, 2 logo), work/<mã>-<dấu>/, gui/ (zip chờ gửi), state.json, auto.log.
 Đổi khuôn video thì tăng VERSION: mọi thành ngữ được dựng lại, tên tệp mới (trình duyệt lưu đệm một tuần).
 
-Từ 13/12/2026 (thầy): chỉ dựng từ cảnh người duyệt đã bấm [Đạt], và mỗi thành ngữ chỉ một kiểu (style_of), trừ những thành ngữ đã đăng
+Từ 13/12/2026 (thầy): bản phim chỉ dựng từ cảnh người duyệt đã bấm [Đạt], và mỗi thành ngữ chỉ một kiểu (style_of), trừ những thành ngữ đã đăng
 đủ 4 kiểu từ trước. Short loại ảnh (không cần chờ phim) ở anh.py, chạy chung dịch vụ này.
 """
 import contextlib
