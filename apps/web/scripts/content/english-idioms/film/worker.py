@@ -281,7 +281,9 @@ def frame_parts(key):
     img, ref = c["img"], c["ref"]
     # Sửa từ ảnh khung trước, máy hay giữ nguyên người cũ rồi vẽ thêm một người làm hành động mới (cậu bé áo lavender ở cảnh ba:
     # 29/48 lượt, cảnh khác 27%). Đổi lời đề đã thử, không giảm: bị loại hai lần thì thôi gửi ảnh đó, vẽ từ chân dung (14/12/2026).
-    if part == "T" and ref and (verdicts.get(key) or {}).get("thua", 0) >= 2:
+    # Bị bắt sai hành động cũng vậy: sửa từ khung F thì lần vẽ lại duy nhất chép y hành động cũ (bai646c-T).
+    entry = verdicts.get(key) or {}
+    if part == "T" and ref and (entry.get("thua", 0) >= 2 or entry.get("hanh_dong")):
         img, ref = re.sub(r"the same scene as the reference picture with the same .*? and nobody else: ", "", img), None
     # Cảnh thứ ba lấy người từ khung F nên không ghi `who`: không còn ảnh mẫu thì gửi chân dung của cặp ở cảnh hai,
     # không thì máy vẽ ra người lạ mà máy soát (chỉ đếm đầu) vẫn cho đạt (14/12/2026).

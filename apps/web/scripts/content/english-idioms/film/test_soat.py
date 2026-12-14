@@ -613,6 +613,24 @@ class AWrongActionIsRedrawnOnce(unittest.TestCase):
         self.assertEqual(state["bai999z-T"]["hanh_dong"], "x")
 
 
+class AToyAnimalIsNotAnExtraAnimal(unittest.TestCase):
+    """Thỏ bông bị đếm là con vật (bai646d-T, 14/12/2026)."""
+
+    def high(self, img, animals=0):
+        shots = [{"who": [], "ref": None, "img": img}]
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(2, animals)}):
+            return soat.expected("bai999z-den")["animals"]
+
+    def test_each_toy_animal_in_the_scene_may_be_counted(self):
+        for img in ("the boy holds a soft bunny toy", "she hugs a fluffy stuffed dog", "he lifts a toy rabbit", "a plush teddy bear sits here"):
+            self.assertEqual(self.high(img), (0, 1), img)
+        self.assertEqual(self.high("the cat sleeps beside a rubber duck", animals=1), (1, 2))
+
+    def test_real_animals_are_counted_as_before(self):
+        for img in ("the dog waits beside a toy car", "she plays with a toy while the dog watches", "a woman and a bird"):
+            self.assertEqual(self.high(img), (0, 0), img)
+
+
 if __name__ == "__main__":
     unittest.main()
 
