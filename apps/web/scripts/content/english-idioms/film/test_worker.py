@@ -719,5 +719,33 @@ class AShotWithNoReferenceStillGetsPortraits(unittest.TestCase):
         self.assertEqual(self.refs(["ivy_b2"], None), ["nv_ivy_b2"])
 
 
+class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):
+    """Ảnh khung trước làm mẫu khiến máy giữ nguyên người cũ rồi vẽ thêm một người làm hành động mới
+    (cậu bé áo lavender ở cảnh ba: 29/48 lượt, 14/12/2026). Đổi lời đề đã thử, không giảm."""
+
+    IMG = ("at the diner, the same scene as the reference picture with the same two people and nobody else: "
+           "she hugs a stuffed dog while he points at the window.; exactly two people")
+
+    def parts(self, verdict):
+        pair = ["rosie_b2", "june_b2"]
+        shots = [{"who": pair, "ref": None, "img": "they stand"}, {"who": pair, "ref": None, "img": "they sit"},
+                 {"who": [], "ref": "F", "img": self.IMG}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key), \
+             mock.patch.dict(worker.verdicts, {"bai999z-T": verdict}):
+            return worker.frame_parts("bai999z-T")
+
+    def test_after_two_rejections_for_extra_people_only_the_portraits_are_sent(self):
+        prompt, refs = self.parts({"ok": False, "thua": 2})
+        self.assertEqual(refs, ["nv_rosie_b2", "nv_june_b2"])
+        self.assertNotIn("the same scene as the reference picture", prompt)
+        self.assertNotIn("keep the same place", prompt)
+        self.assertIn("New scene: at the diner, she hugs a stuffed dog", prompt)
+
+    def test_one_rejection_still_edits_from_the_previous_frame(self):
+        prompt, refs = self.parts({"ok": False, "thua": 1})
+        self.assertEqual(refs, ["bai999z-F"])
+        self.assertIn("the same scene as the reference picture", prompt)
+
+
 if __name__ == "__main__":
     unittest.main()

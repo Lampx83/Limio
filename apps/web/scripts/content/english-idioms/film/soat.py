@@ -18,7 +18,7 @@ Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3
 chặn thật vẫn là soát rồi sinh lại.
 Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, collections, json, os, subprocess, time, urllib.request
+import base64, collections, json, os, re, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
@@ -205,6 +205,11 @@ def dependents(key):
     return out
 
 
+def extra_people(problem):
+    m = re.match(r"người: thấy (\d+), kịch bản (\d+)", problem)
+    return bool(m and int(m.group(1)) > int(m.group(2)))
+
+
 def record(state, seeds, key, md5, problems, have):
     """Ghi kết quả soát. Không đạt: xin hạt giống mới cho mục này và cho những mục đã dựng từ nó (các mục kéo theo không tính lượt)."""
     entry = state.setdefault(key, {})
@@ -212,7 +217,8 @@ def record(state, seeds, key, md5, problems, have):
     entry.update(md5=md5, ok=not problems, problems=problems)
     entry.pop("review", None)
     if not problems:
-        entry.pop("fails", None); return
+        entry.pop("fails", None); entry.pop("thua", None); return
+    if any(extra_people(p) for p in problems): entry["thua"] = entry.get("thua", 0) + 1     # worker.frame_parts đổi ảnh mẫu theo số này
     source = source_of(key)
     entry["fails"] = entry.get("fails", 0) + 1
     if split(key)[1][:1] != "c" and entry["fails"] >= DRAWS:
