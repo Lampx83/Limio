@@ -73,7 +73,7 @@ def banned(text, extra=()):
 def lessons_of(book):
     d = json.load(open(SYLLABUS, encoding="utf-8"))
     by_n = {l["n"]: l for l in d["lessons"]}
-    return [by_n[n] for n in range(5 * book - 4, 5 * book + 1)]
+    return [by_n[n] for n in range(5 * book - 4, 5 * book + 1) if n in by_n]     # Book 36 «Extra» mới có hai bài
 
 
 def film_code(n, i):

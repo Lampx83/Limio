@@ -5,7 +5,7 @@ import re
 # Thành ngữ nói chuyện người lớn: chưa làm phim, chờ thầy quyết thay hay bỏ
 ADULT = {"six feet under", "cut the cheese", "drink like a fish", "drown one's sorrows", "play the field", "in one's birthday suit", "in the buff",
          "hair of the dog", "sleep with the fishes", "heavy with child", "in one's cups", "one over the eight", "champagne taste on a beer budget",
-         "pop the question"}
+         "pop the question", "have a bun in the oven"}
 
 UNSAFE = re.compile(
     r"\b(?:lit match(?:es)?|burning match(?:es)?|matchsticks?|box of matches|flames?|knife|knives|blade|guns?|pistol|rifle|shotgun|bullets?|"
