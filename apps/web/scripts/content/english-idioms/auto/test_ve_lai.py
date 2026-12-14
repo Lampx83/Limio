@@ -51,12 +51,14 @@ class DoanNghia(unittest.TestCase):
         self.assertFalse(v.guessed("a.webp", "to help someone", "a1", self.POOL, see=lambda p, q: "0"))
         self.assertFalse(v.guessed("a.webp", "to help someone", "a1", self.POOL, see=lambda p, q: ""))
 
-    def test_chi_doi_doan_dung_o_dot_ve_dau(self):
+    def test_chi_doan_mu_o_lan_cham_dau_tien(self):
         good = {"writing": False, "unsuitable": False, "broken": False, "unreal": False, "twin": False, "shows_meaning": True}
         wrong = lambda *a: False
         self.assertEqual(r.judge("a.webp", WANTED[0], {}, WANTED, look=lambda p, q: good, guessed=wrong), ["đoán không ra nghĩa"])
-        # vẽ hỏng cả một đợt rồi thì thôi bắt đoán, kẻo nghĩa trừu tượng không bao giờ có tranh mới
-        self.assertEqual(r.judge("a.webp", WANTED[0], {"rounds": 1}, WANTED, look=lambda p, q: good, guessed=wrong), [])
+        # thầy 14/12: «Đoán 1 lần». Đã trượt một lần (vì bất cứ lý do gì) thì thôi đoán, kể cả đang vẽ dở trong đợt đầu
+        boom = lambda *a: self.fail("không đoán lại")
+        for s in ({"tries": 1, "why": ["đoán không ra nghĩa"]}, {"tries": 2, "why": ["có chữ trong hình"]}, {"rounds": 1, "tries": 0}):
+            self.assertEqual(r.judge("a.webp", WANTED[0], s, WANTED, look=lambda p, q: good, guessed=boom), [])
 
     def test_loi_khac_thi_khong_can_hoi_them(self):
         bad = {"writing": True, "unsuitable": False, "broken": False, "unreal": False, "twin": False, "shows_meaning": True}
