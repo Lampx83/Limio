@@ -11,30 +11,30 @@ def seen(people, animals=0, numbers=(), text=False):
     return {"people": people, "animals": animals, "numbers": list(numbers), "text": text}
 
 
-class WritingOnPaper(unittest.TestCase):
-    """13/12/2026: tờ hoá đơn to đầy chữ méo (bai606a-den, «BREELETON») vẫn đạt, rồi clip giữ nguyên chữ suốt nửa đầu."""
+class GarbledWritingIsFine(unittest.TestCase):
+    """Thầy 14/12/2026: «Vì đây là phim hoạt hình, thương hiệu ko có thật, vì vậy chữ méo vẫn ok». Máy không soát chữ trên giấy,
+    sách, biển nữa; phụ đề vẽ chồng lên hình thì vẫn là lỗi."""
 
-    def inspect(self, img, words):
+    def inspect(self, img, subtitle=False):
         film = {"bai999z": {"shots": [{"who": [], "img": img}]}}
         asked = []
         def look(jpeg, question=soat.ASK):
             asked.append(question)
-            return {"words": words} if question == soat.ASK_WRITING else {}
+            if question == soat.ASK: return {"people": 1, "animals": 0, "subtitle": subtitle, "signs": True}
+            return {"words": ["BREELETON", "COUNTDY"], "garbled": True}
         with mock.patch.dict(soat.LESSON_FILMS, film), mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
              mock.patch.object(soat, "arthur_capless", lambda *a: False), mock.patch.object(soat, "arthur_bushy", lambda *a: False), \
-             mock.patch.object(soat, "has_child", lambda k: False), mock.patch.dict(soat.EXPECT, {}, clear=False):
-            return soat.inspect("bai999z-den", "x.png"), soat.ASK_WRITING in asked
+             mock.patch.object(soat, "has_child", lambda k: False), mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(1)}):
+            return soat.inspect("bai999z-den", "x.png"), asked
 
-    def test_words_on_a_big_paper_fail_the_picture(self):
-        self.assertEqual(self.inspect("she balances a giant paper bill; exactly one person", "BREELETON"), ([soat.SCRIBBLE], True))
-        self.assertEqual(self.inspect("she holds a big book; exactly one person", ["Puosiud", "siurtes"]), ([soat.SCRIBBLE], True))
+    def test_broken_words_on_paper_and_signs_pass(self):
+        for img in ("she balances a giant paper bill; exactly one person", "at the county fair, she waves; exactly one person"):
+            problems, asked = self.inspect(img)
+            self.assertEqual(problems, [])
+            self.assertEqual(asked, [soat.ASK, soat.ASK_HANDS])
 
-    def test_plain_shapes_pass(self):
-        self.assertEqual(self.inspect("she holds a card; exactly one person", ""), ([], True))
-        self.assertEqual(self.inspect("she holds a card; exactly one person", ["8", "a"]), ([], True))
-
-    def test_scenes_without_paper_are_not_asked(self):
-        self.assertEqual(self.inspect("she kicks a ball; exactly one person", "STOP"), ([], False))
+    def test_a_subtitle_painted_over_the_picture_still_fails(self):
+        self.assertEqual(self.inspect("she waves; exactly one person", subtitle=True)[0], [soat.TEXT])
 
 
 class CapInClips(unittest.TestCase):
@@ -63,26 +63,6 @@ class CapInClips(unittest.TestCase):
     def test_films_without_him_and_scenes_about_the_cap_are_left_alone(self):
         self.assertFalse(self.capless([False, False, False], who="june_b4"))
         self.assertFalse(self.capless([False, False, False], img="in a bakery, he lifts his cap"))
-
-
-class GarbledSigns(unittest.TestCase):
-    """13/12/2026: biển hội chợ «COUNTDY», vỉa hè «SCRAM…» — cảnh không nhắc giấy hay biển nên câu hỏi chép chữ không được hỏi."""
-
-    def inspect(self, garbled, words):
-        film = {"bai999z": {"shots": [{"who": [], "img": "at the county fair, she waves; exactly one person"}]}}
-        answers = {soat.ASK_GARBLE: {"garbled": garbled}, soat.ASK_ALL_WORDS: {"words": words}}
-        with mock.patch.dict(soat.LESSON_FILMS, film), mock.patch.object(soat, "look", lambda j, q=soat.ASK: answers.get(q, {})), \
-             mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), mock.patch.object(soat, "arthur_capless", lambda *a: False), \
-             mock.patch.object(soat, "arthur_bushy", lambda *a: False), mock.patch.object(soat, "has_child", lambda k: False):
-            return soat.inspect("bai999z-den", "x.png")
-
-    def test_broken_words_fail_the_picture(self):
-        self.assertEqual(self.inspect(True, ["Fkthyr", "COUNTDY"]), [soat.SCRIBBLE])
-
-    def test_correct_signs_and_marks_without_words_pass(self):
-        self.assertEqual(self.inspect(False, ["BAKERY"]), [])
-        self.assertEqual(self.inspect(True, []), [])
-        self.assertEqual(self.inspect(True, ["8", "a"]), [])
 
 
 class SpeechCheckWhere(unittest.TestCase):

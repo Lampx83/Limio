@@ -5,7 +5,8 @@ dáng đứng mà bỏ lọt người bị vẽ đôi. Clip: Whisper nghe lại 
 Không đạt thì đổi hạt giống (tối đa TRIES lần), kéo theo những mục đã dựng từ nó. Hết lượt thì leo thang MỘT vòng: vẽ lại cả khung
 nguồn rồi cho thêm TRIES lượt; vẫn hỏng thì nghỉ AGAIN_AFTER giây rồi làm lại từ đầu (thư tiến độ có ghi, xem status232.blockers). Hết lượt vì lỗi máy
 sinh (ComfyUI quá hạn...) thì chờ rồi thử lại mãi, mỗi vòng chờ lâu hơn.
-Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi; chỉ phụ đề vẽ chồng lên hình mới tính (07/12: 3 clip bị chặn oan).
+Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi, chữ méo cũng vậy (thầy 14/12/2026); chỉ phụ đề vẽ chồng lên hình
+mới tính (07/12: 3 clip bị chặn oan).
 Clip gốc không bao giờ được có phụ đề (thầy 07/12/2026: «khi sinh video bằng LTX thì đừng cho phụ đề vào, phụ đề nếu cần thì đưa vào sau»):
 soát phụ đề nhìn CẢ khung hình (không cắt dải đáy như khuôn video: LTX hay vẽ chữ đúng dải đó, bai601a-c4 lọt vì vậy) ở TEXT_AT
 phần thời lượng clip. Phụ đề chỉ thêm ở bước ráp (VTT, vẽ chữ khi ghép).
@@ -17,7 +18,7 @@ Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3
 chặn thật vẫn là soát rồi sinh lại.
 Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, collections, json, os, re, subprocess, time, urllib.request
+import base64, collections, json, os, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
@@ -77,10 +78,8 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
        '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
        'false if his hair is short and neat or hidden, null if there is no such man>}')
-# Chỉ hỏi ở cảnh có giấy, sách, biển: hỏi chép lại chữ thì ít báo nhầm hơn hỏi «có chữ không» (thử 13/12: trúng 5/5, câu cũ nhầm 2–3/5)
-ASK_WRITING = ('Answer with JSON only: {"words": <copy the letters or words written on any big paper, book, card or sign near the camera that a viewer would try to read; '
-               'use "" if there are none, or if it only shows plain lines, shapes or pictures>}')
-# Chữ méo trên biển, vỉa hè ở cảnh không nhắc tới chữ (13/12): chỉ loại khi vừa thấy méo vừa đọc ra được chữ
+# Thầy 14/12/2026: «Vì đây là phim hoạt hình, thương hiệu ko có thật, vì vậy chữ méo vẫn ok». Máy không còn loại ảnh vì chữ méo.
+# Hai câu hỏi dưới chỉ còn thu_bien.py (lần thử nền 13/12) dùng; SCRIBBLE còn để đọc kết quả soát cũ.
 ASK_GARBLE = ('Answer with JSON only: {"garbled": <true only if some writing anywhere in the picture (sign, banner, wall, kerb, ground, clothes) is visibly broken: '
               'letters that do not spell a real English word, or invented letter shapes; false if there is no writing or every word is spelled correctly>}')
 ASK_ALL_WORDS = ('List every piece of writing you can see anywhere in this picture, copied letter by letter exactly as drawn, without correcting spelling. '
@@ -403,9 +402,6 @@ def inspect(key, path):
         problems = judge(EXPECT[key], seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
         if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
-        if paper_scene(key) and re.search(r"[A-Za-z]{3}", str(look(_jpeg(path), ASK_WRITING).get("words") or "")): problems.append(SCRIBBLE)
-        if SCRIBBLE not in problems and look(_jpeg(path), ASK_GARBLE).get("garbled") is True \
-                and re.search(r"[A-Za-z]{3}", str(look(_jpeg(path), ASK_ALL_WORDS).get("words") or "")): problems.append(SCRIBBLE)
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
         if DANGER not in problems and has_child(key) and look(_jpeg(path), ASK_FIRE).get("fire") is True: problems.append(DANGER)
         return problems
