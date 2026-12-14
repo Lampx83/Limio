@@ -70,6 +70,8 @@ class KeysModeTest(unittest.TestCase):
 
     def setUp(self):
         self.addCleanup(setattr, worker.soat, "inspect", worker.soat.inspect)     # trả lại máy soát thật cho các tệp test khác
+        self.addCleanup(setattr, worker.soat, "wrong_action", worker.soat.wrong_action)
+        worker.soat.wrong_action = lambda key, p: None                            # khung giả: không hỏi máy về hành động
         self.addCleanup(setattr, worker, "call", worker.call)
         self.calls = []
         def call(method, path, body=None, **kw):
@@ -745,6 +747,33 @@ class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):
         prompt, refs = self.parts({"ok": False, "thua": 1})
         self.assertEqual(refs, ["bai999z-F"])
         self.assertIn("the same scene as the reference picture", prompt)
+
+
+class TheLiveCheckAsksAboutTheAction(unittest.TestCase):
+    def verify(self, key="bai999z-T", problems=(), why="another story", entry=None):
+        state = {key: dict(entry or {})}
+        with mock.patch.object(worker.soat, "inspect", return_value=list(problems)), \
+             mock.patch.object(worker.soat, "wrong_action", return_value=why) as asked, \
+             mock.patch.object(worker.soat, "record") as record, mock.patch.object(worker, "redo_scene") as redo, \
+             mock.patch.object(worker, "path_of", lambda k: k), mock.patch.object(worker, "md5", lambda k: "m"), mock.patch.object(worker, "save"), \
+             mock.patch.dict(worker.soat.LESSON_FILMS, {"bai999z": {"shots": []}}), mock.patch.dict(worker.verdicts, state):
+            worker.verify(key)
+        return asked.called, record.call_args.args[4], redo.called
+
+    def test_a_clean_frame_with_the_wrong_action_is_recorded_and_the_scene_is_not_rewritten(self):
+        self.assertEqual(self.verify(), (True, [worker.soat.ACTION + ": another story"], False))
+
+    def test_the_right_action_passes(self):
+        self.assertEqual(self.verify(why=None), (True, [], False))
+
+    def test_other_faults_are_handled_first(self):
+        self.assertEqual(self.verify(problems=["x"]), (False, ["x"], True))
+
+    def test_a_frame_already_caught_once_is_not_asked_again(self):
+        self.assertEqual(self.verify(entry={"hanh_dong": "x"}), (False, [], False))
+
+    def test_clips_are_not_asked(self):
+        self.assertEqual(self.verify(key="bai999z-c3"), (False, [], False))
 
 
 if __name__ == "__main__":

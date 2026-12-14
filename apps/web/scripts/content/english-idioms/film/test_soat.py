@@ -549,6 +549,62 @@ class ExtraPeopleAreCounted(unittest.TestCase):
         self.assertNotIn("thua", self.record(state, []))
 
 
+class TheActionQuestion(unittest.TestCase):
+    """Câu đã nới («ảnh tĩnh không thể hiện được chuyển động»), sai khi 2/3 lượt bảo sai: đúng cách đã đo (14/12/2026)."""
+
+    IMG = ("at the diner, the same scene as the reference picture with the same two people and nobody else: "
+           "she hugs a stuffed dog.; exactly two people")
+
+    def ask(self, *answers):
+        replies = iter([{"match": a, "why": f"lý do {n}"} for n, a in enumerate(answers)])
+        asked = []
+        shots = [{"who": [], "ref": None, "img": "a"}, {"who": [], "ref": None, "img": "b"}, {"who": [], "ref": "F", "img": self.IMG}]
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(soat, "_jpeg", lambda *a: b""), \
+             mock.patch.object(soat, "look", lambda jpeg, q: asked.append(q) or next(replies)):
+            return soat.wrong_action("bai999z-T", "p"), asked
+
+    def test_two_noes_flag_the_frame_and_stop_asking(self):
+        why, asked = self.ask(False, False)
+        self.assertEqual((why, len(asked)), ("lý do 0", 2))
+
+    def test_two_yeses_pass_and_stop_asking(self):
+        why, asked = self.ask(True, True)
+        self.assertEqual((why, len(asked)), (None, 2))
+
+    def test_a_third_turn_breaks_a_tie(self):
+        self.assertEqual(self.ask(False, True, False)[0], "lý do 0")
+        self.assertIsNone(self.ask(True, False, True)[0])
+
+    def test_the_question_carries_the_scene_without_drawing_instructions(self):
+        question = self.ask(True, True)[1][0]
+        self.assertIn("«at the diner, she hugs a stuffed dog»", question)
+        self.assertIn("A still picture cannot show movement", question)
+
+    def test_only_unflagged_unapproved_lesson_frames_are_asked(self):
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai999z": {"shots": []}}):
+            self.assertTrue(soat.action_due("bai999z-T", None))
+            self.assertTrue(soat.action_due("bai999z-den", {"ok": False, "fails": 2}))
+            for key, entry in (("bai999z-c3", {}), ("nv_rosie_b2", {}), ("bai999z-T", {"hanh_dong": "x"}), ("bai999z-T", {"human": True})):
+                self.assertFalse(soat.action_due(key, entry), (key, entry))
+
+
+class AWrongActionIsRedrawnOnce(unittest.TestCase):
+    def test_it_asks_for_a_new_seed_without_using_up_an_attempt(self):
+        state, seeds = {"bai999z-T": {"tries": 3, "fails": 4}}, {}
+        with mock.patch.object(soat, "dependents", lambda k: []), mock.patch.object(soat, "source_of", lambda k: None):
+            soat.record(state, seeds, "bai999z-T", "m", [soat.ACTION + ": another story"], set())
+        entry = state["bai999z-T"]
+        self.assertEqual((entry["ok"], entry["tries"], entry["fails"]), (False, 3, 4))
+        self.assertEqual(entry["hanh_dong"], soat.ACTION + ": another story")
+        self.assertNotIn("review", entry)
+        self.assertGreater(seeds["bai999z-T"], soat.SEED)
+
+    def test_the_flag_survives_a_later_pass(self):
+        state = {"bai999z-T": {"hanh_dong": "x"}}
+        soat.record(state, {}, "bai999z-T", "m", [], set())
+        self.assertEqual(state["bai999z-T"]["hanh_dong"], "x")
+
+
 if __name__ == "__main__":
     unittest.main()
 

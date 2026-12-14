@@ -218,6 +218,9 @@ def record(state, seeds, key, md5, problems, have):
     entry.pop("review", None)
     if not problems:
         entry.pop("fails", None); entry.pop("thua", None); return
+    if problems[0].startswith(ACTION):                           # worker chỉ hỏi khi khung không còn lỗi nào khác
+        entry["hanh_dong"] = problems[0]                         # vẽ lại một lần: không tính lượt trượt, không đẩy sang đổi đề hay nghỉ
+        _redraw(state, seeds, key, have, include_self=True); return
     if any(extra_people(p) for p in problems): entry["thua"] = entry.get("thua", 0) + 1     # worker.frame_parts đổi ảnh mẫu theo số này
     source = source_of(key)
     entry["fails"] = entry.get("fails", 0) + 1
@@ -420,6 +423,40 @@ def paper_scene(key):
     shots = LESSON_FILMS.get(film, {}).get("shots") or []
     i = FRAMES.index(part) if part in FRAMES else None
     return i is not None and i < len(shots) and kiem_de.has_paper(shots[i].get("img"))
+
+
+# Soát hành động (thầy quyết «Đưa lên», 14/12/2026). Câu đã nới, đo trên 96 khung mới: bắt 4/11 khung sai, báo nhầm 3/70.
+# Mỗi khung bị bắt chỉ vẽ lại MỘT lần (cờ `hanh_dong`): máy đoán sai hành động không được phép giữ một khung vẽ mãi.
+ACTION = "sai hành động"
+ASK_ACTION = ("This is ONE STILL frame from an animation. The animation was supposed to show: «%s»\n"
+              "A still picture cannot show movement, speed, sound, or a sequence of steps. Accept any single moment of the action: "
+              "just before it, in the middle of it, or just after it. Do not fail the picture because something is not moving, "
+              "because of how fast, how gently or how often something is done, or because of the exact direction, place or size of an object. "
+              "Answer false ONLY when a viewer would tell a different story: the main action is replaced by another one, "
+              "the key object is missing or is a different thing, or the wrong character does it. "
+              "Ignore colours, clothes, hair, background, facial expression, camera angle and small differences in pose."
+              ' Answer with JSON only: {"match": <true or false>, "why": "<one short sentence>"}')
+
+
+def action_due(key, entry):
+    """Khung phim bài chưa từng bị bắt lỗi hành động và chưa được người duyệt nhận."""
+    entry = entry or {}
+    return key.startswith("bai") and split(key)[1][0] != "c" and split(key)[0] in LESSON_FILMS and not entry.get("hanh_dong") and not entry.get("human")
+
+
+def wrong_action(key, path):
+    """Hỏi tối đa 3 lượt; 2 lượt bảo ảnh kể chuyện khác đề thì trả lời giải thích, không thì None."""
+    film, part = split(key)
+    img = LESSON_FILMS[film]["shots"][FRAMES.index(part)]["img"].split("; exactly")[0]          # phần đếm người là việc của máy đếm
+    img = re.sub(r"the same scene as the reference picture with the same .*? and nobody else: ", "", img).strip(" .")
+    jpeg, whys, yes = _jpeg(path), [], 0
+    for _ in range(3):
+        seen = look(jpeg, ASK_ACTION % img)
+        if seen.get("match") is False: whys.append(str(seen.get("why") or ""))
+        else: yes += 1
+        if len(whys) == 2: return whys[0]
+        if yes == 2: return None
+    return None
 
 
 def inspect(key, path):
