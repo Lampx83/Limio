@@ -747,6 +747,15 @@ class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):
         # sửa từ khung F thì lần vẽ lại duy nhất chép y hành động của khung F (bai646c-T, 14/12/2026)
         self.assertEqual(self.parts({"ok": False, "hanh_dong": "sai hành động: x"})[1], ["nv_rosie_b2", "nv_june_b2"])
 
+    def test_the_cap_sentence_does_not_name_a_fabric(self):
+        # mỗi Book ông đội mũ một kiểu; nêu «tweed» khi mũ màu đỏ tía thì máy đội thêm mũ tweed cho người đàn ông kia (bai646c-F)
+        pair = ["pike_b10", "arthur_b10"]
+        shots = [{"who": pair, "ref": None, "img": "they stand"}, {"who": pair, "ref": None, "img": "they sit"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key):
+            prompt = worker.frame_parts("bai999z-F")[0]
+        self.assertIn("flat cap", prompt)
+        self.assertNotIn("tweed", prompt)
+
     def test_one_rejection_still_edits_from_the_previous_frame(self):
         prompt, refs = self.parts({"ok": False, "thua": 1})
         self.assertEqual(refs, ["bai999z-F"])
