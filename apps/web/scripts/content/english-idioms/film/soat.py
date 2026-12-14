@@ -41,6 +41,8 @@ REAL_AT = (0.25, 0.55, 0.85)                             # soát phi thực tế
 DANGER = "trẻ em trong cảnh nguy hiểm"
 TEXT, LIMBS = "có chữ vẽ vào hình", "thừa tay (một người có hơn hai bàn tay)"
 REAL = "phi thực tế: đồ vật lơ lửng, hay tay dính vào tay áo, nhạc cụ, đồ vật"
+BARS = "có dải đen ở mép hình"
+BAR_DARK = 24                                            # độ sáng (dải video, đen = 16) của 90% điểm ảnh một dải mép 4% chiều cao
 
 
 def _e(people, animals=0, digits=None):
@@ -78,6 +80,10 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
        '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
        'false if his hair is short and neat or hidden, null if there is no such man>}')
+# Dải chữ giả kiểu trình phát video đè lên mép hình (bai637a-F, 14/12/2026): câu chung trả «không phụ đề» 8/8 lượt, câu riêng bắt đúng 8/8.
+ASK_OVERLAY = ('Look only at the edges of this picture. Is there a flat bar or strip with writing or icons laid on top of the picture, like a video player, '
+               'a toolbar, a title bar or a subtitle band, that is not an object inside the scene? Signs, banners, posters, books and clothes inside the '
+               'scene do NOT count. Answer with JSON only: {"overlay": <true or false>}')
 # Thầy 14/12/2026: «Vì đây là phim hoạt hình, thương hiệu ko có thật, vì vậy chữ méo vẫn ok». Máy không còn loại ảnh vì chữ méo.
 # Hai câu hỏi dưới chỉ còn thu_bien.py (lần thử nền 13/12) dùng; SCRIBBLE còn để đọc kết quả soát cũ.
 ASK_GARBLE = ('Answer with JSON only: {"garbled": <true only if some writing anywhere in the picture (sign, banner, wall, kerb, ground, clothes) is visibly broken: '
@@ -292,6 +298,16 @@ def _jpeg(path, at=None, crop=False):
                           capture_output=True, check=True, timeout=120).stdout
 
 
+def black_edges(path):
+    """Mép trên hoặc mép dưới của khung có dải đen không. Đo bằng điểm ảnh: máy vẽ sẵn dải đen mà hỏi Qwen vẫn lọt (bai628b-F, 14/12)."""
+    for y in ("0", "ih-oh"):
+        out = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"crop=iw:ih*0.04:0:{y},format=yuv420p,signalstats,"
+                              "metadata=print:key=lavfi.signalstats.YHIGH:file=-", "-frames:v", "1", "-f", "null", "-"],
+                             capture_output=True, text=True, check=True, timeout=120).stdout
+        if float(out.rsplit("=", 1)[1]) < BAR_DARK: return True
+    return False
+
+
 def look(jpeg, question=ASK):
     key = next(l.split("=", 1)[1].strip() for l in open(os.path.expanduser("~/.config/qwen232/key.env")) if l.startswith("QWEN_KEY="))
     ip = subprocess.run(["docker", "inspect", "vllm-qwen35", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}"],
@@ -400,6 +416,8 @@ def inspect(key, path):
     if split(key)[1][0] != "c":
         seen = look(_jpeg(path))
         problems = judge(EXPECT[key], seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
+        if TEXT not in problems and look(_jpeg(path), ASK_OVERLAY).get("overlay") is True: problems.append(TEXT)
+        if black_edges(path): problems.append(BARS)
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
         if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)

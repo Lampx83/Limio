@@ -1,5 +1,7 @@
 """Chạy: python3 -m unittest test_soat (trong thư mục film). Soát khung, clip và quyết định sinh lại; không gọi mạng."""
 import os
+import subprocess
+import tempfile
 import unittest
 from unittest import mock
 
@@ -11,30 +13,60 @@ def seen(people, animals=0, numbers=(), text=False):
     return {"people": people, "animals": animals, "numbers": list(numbers), "text": text}
 
 
+class BlackBars(unittest.TestCase):
+    """Thầy dặn phim 16:9 không dải đen; 14/12 có khung bị máy vẽ sẵn dải đen mà vẫn đạt (bai628b-F, bai630b-den)."""
+
+    def picture(self, vf):
+        path = os.path.join(tempfile.mkdtemp(), "a.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=0x6a8caf:s=640x360", "-vf", vf, "-frames:v", "1", path], check=True)
+        return path
+
+    def test_a_full_picture_has_none(self):
+        self.assertFalse(soat.black_edges(self.picture("null")))
+
+    def test_a_dark_evening_picture_is_not_a_bar(self):
+        self.assertFalse(soat.black_edges(self.picture("lutrgb=r=val*0.3:g=val*0.3:b=val*0.3")))
+
+    def test_a_black_bar_on_either_edge_is_found(self):
+        self.assertTrue(soat.black_edges(self.picture("drawbox=x=0:y=0:w=iw:h=30:color=black:t=fill")))
+        self.assertTrue(soat.black_edges(self.picture("drawbox=x=0:y=ih-30:w=iw:h=30:color=black:t=fill")))
+
+
 class GarbledWritingIsFine(unittest.TestCase):
     """Thầy 14/12/2026: «Vì đây là phim hoạt hình, thương hiệu ko có thật, vì vậy chữ méo vẫn ok». Máy không soát chữ trên giấy,
     sách, biển nữa; phụ đề vẽ chồng lên hình thì vẫn là lỗi."""
 
-    def inspect(self, img, subtitle=False):
+    def inspect(self, img, subtitle=False, overlay=False, bars=False):
         film = {"bai999z": {"shots": [{"who": [], "img": img}]}}
         asked = []
         def look(jpeg, question=soat.ASK):
             asked.append(question)
             if question == soat.ASK: return {"people": 1, "animals": 0, "subtitle": subtitle, "signs": True}
+            if question == soat.ASK_OVERLAY: return {"overlay": overlay}
             return {"words": ["BREELETON", "COUNTDY"], "garbled": True}
         with mock.patch.dict(soat.LESSON_FILMS, film), mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
              mock.patch.object(soat, "arthur_capless", lambda *a: False), mock.patch.object(soat, "arthur_bushy", lambda *a: False), \
-             mock.patch.object(soat, "has_child", lambda k: False), mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(1)}):
+             mock.patch.object(soat, "has_child", lambda k: False), mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(1)}), \
+             mock.patch.object(soat, "black_edges", lambda path: bars):
             return soat.inspect("bai999z-den", "x.png"), asked
+
+    def test_black_bars_above_or_below_the_picture_fail(self):
+        self.assertEqual(self.inspect("she waves; exactly one person", bars=True)[0], [soat.BARS])
 
     def test_broken_words_on_paper_and_signs_pass(self):
         for img in ("she balances a giant paper bill; exactly one person", "at the county fair, she waves; exactly one person"):
             problems, asked = self.inspect(img)
             self.assertEqual(problems, [])
-            self.assertEqual(asked, [soat.ASK, soat.ASK_HANDS])
+            self.assertEqual(asked, [soat.ASK, soat.ASK_OVERLAY, soat.ASK_HANDS])
 
     def test_a_subtitle_painted_over_the_picture_still_fails(self):
-        self.assertEqual(self.inspect("she waves; exactly one person", subtitle=True)[0], [soat.TEXT])
+        problems, asked = self.inspect("she waves; exactly one person", subtitle=True)
+        self.assertEqual(problems, [soat.TEXT])
+        self.assertNotIn(soat.ASK_OVERLAY, asked)                 # đã biết là có chữ đè thì không hỏi thêm
+
+    def test_a_fake_player_bar_the_general_question_misses_fails(self):
+        # bai637a-F (14/12): hai dải chữ kiểu trình phát video đè lên hình, câu hỏi chung trả «không phụ đề» 8/8 lượt
+        self.assertEqual(self.inspect("he holds a ball; exactly one person", overlay=True)[0], [soat.TEXT])
 
 
 class CapInClips(unittest.TestCase):
@@ -325,14 +357,15 @@ class ExtraHandsTest(unittest.TestCase):
         self.assertFalse(soat.extra_hands({"people": 3, "hands": self.hands("unknown", "unknown", "unknown")}))
 
     def test_frame_with_an_extra_hand_fails(self):
-        kept = soat._jpeg, soat.look
+        kept = soat._jpeg, soat.look, soat.black_edges
+        soat.black_edges = lambda path: False
         soat._jpeg = lambda path, at=None, crop=False: b""
         soat.look = lambda jpeg, question=soat.ASK: ({"people": 2, "hands": self.hands("man", "man", "man")} if question == soat.ASK_HANDS
                                                      else {**seen(2, 1), "subtitle": False})
         try:
             self.assertEqual(soat.inspect("bai002a-P", "x.png"), [soat.LIMBS])
         finally:
-            soat._jpeg, soat.look = kept
+            soat._jpeg, soat.look, soat.black_edges = kept
 
 
 class ScanTextTest(unittest.TestCase):
@@ -456,12 +489,13 @@ class FireNearChild(unittest.TestCase):
     """Cảnh có trẻ: hỏi riêng về lửa (13/12/2026: 2 ảnh trẻ ngồi sát lò sưởi đang cháy lọt câu hỏi chung)."""
 
     def inspect(self, child, fire):
-        old = (soat._jpeg, soat.look, soat.has_child)
+        old = (soat._jpeg, soat.look, soat.has_child, soat.black_edges)
+        soat.black_edges = lambda path: False
         soat._jpeg = lambda *a, **k: b""
         soat.look = lambda jpeg, question=soat.ASK: {"fire": fire} if question == soat.ASK_FIRE else {"people": 2, "animals": 0, "hands": []}
         soat.has_child = lambda key: child
         try: return soat.inspect("bai606f-den", "x.png")
-        finally: soat._jpeg, soat.look, soat.has_child = old
+        finally: soat._jpeg, soat.look, soat.has_child, soat.black_edges = old
 
     def test_a_fire_in_a_scene_with_a_child_fails_the_picture(self):
         self.assertIn(soat.DANGER, self.inspect(True, True))
