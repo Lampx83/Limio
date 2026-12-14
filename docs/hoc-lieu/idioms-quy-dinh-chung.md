@@ -63,6 +63,7 @@ Tệp chi tiết hơn: `docs/hoc-lieu/english-idioms/quy-dinh-nhan-vat-phim.md` 
 ### A4. Hình trong sách và bài
 - **Hình trong bài và trong video phải trùng với phim của dàn nhân vật** (nhân vật, bối cảnh). Khi chưa có phim, ảnh trang sách = khung cảnh 1 của đúng phim đó.
 - **Tranh mực cũ không bỏ**: giữ làm minh hoạ **nhỏ**, tranh chính đổi theo khung phim. Khi thành ngữ đã có video thì tranh mực cũ ở đầu mục là thừa: thầy bảo **đưa vào hộp «How to remember» (Practice tip), thu nhỏ cạnh chữ** («nếu sau này có video thì những ảnh này thừa tôi nghĩ nên tận dụng đưa vào chỗ how to remember»). Mục chưa có video thì giữ tranh ở đầu như cũ. Tranh mực cũng dùng trong phần bài tập.
+- **Tranh mực vẽ lại được dùng áo màu tươi** để mỗi người một màu (thầy 14/12: «Giữ màu tươi»).
 - Ảnh mới **thử 1–2 trang cho thầy duyệt trước khi làm hàng loạt**. Chưa chốt cách vẽ lại nét mực từ khung phim hay dùng thẳng khung phim.
 - **Không nhoè, không vẻ số hoá**: không nền bokeh, không ánh sáng đổ bóng bẩy. Đề tiếng Anh cụ thể (ống kính, ánh sáng, chất liệu), không dùng chữ «sketchbook» trong đề (ra viền đen). Chất lượng tranh mực: `quality: "max"` kèm `negative_prompt`; màu nước nhạt.
 - Mọi ảnh, video, audio đi qua **hàng đợi Vidgen**, không gọi thẳng.
