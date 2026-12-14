@@ -10,7 +10,7 @@ Chế độ `keys` (dịch vụ trên 232) tự soát khung và clip bằng soat
 clip chỉ được sinh khi khung đầu cảnh đã đạt, và tiến trình không tự thoát khi hết việc.
 Chạy ngay trên 232 (không phụ thuộc máy phát triển): GENAI_LOCAL=1 FILM_OUT=~/idiom-film/out, chép film/ và media/vidgen.py sang.
 """
-import base64, hashlib, json, os, signal, subprocess, sys, time, urllib.error, urllib.parse
+import base64, hashlib, json, os, re, signal, subprocess, sys, time, urllib.error, urllib.parse
 
 sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from toi_luot import mon_duoc_lam   # admin chọn giáo trình và món cho máy làm ở trang Học liệu
@@ -278,20 +278,25 @@ def frame_parts(key):
     film, part = split(key); o = OPTIONS[20]
     shots = LESSON_FILMS[film]["shots"]
     c = shots[FRAMES.index(part)]
+    img, ref = c["img"], c["ref"]
+    # Sửa từ ảnh khung trước, máy hay giữ nguyên người cũ rồi vẽ thêm một người làm hành động mới (cậu bé áo lavender ở cảnh ba:
+    # 29/48 lượt, cảnh khác 27%). Đổi lời đề đã thử, không giảm: bị loại hai lần thì thôi gửi ảnh đó, vẽ từ chân dung (14/12/2026).
+    if part == "T" and ref and (verdicts.get(key) or {}).get("thua", 0) >= 2:
+        img, ref = re.sub(r"the same scene as the reference picture with the same .*? and nobody else: ", "", img), None
     # Cảnh thứ ba lấy người từ khung F nên không ghi `who`: không còn ảnh mẫu thì gửi chân dung của cặp ở cảnh hai,
     # không thì máy vẽ ra người lạ mà máy soát (chỉ đếm đầu) vẫn cho đạt (14/12/2026).
-    who = c["who"] or ([] if c["ref"] or len(shots) < 2 else shots[1]["who"])
-    refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in who]
+    who = c["who"] or ([] if ref or len(shots) < 2 else shots[1]["who"])
+    refs = ([path_of(f"{film}-{ref}")] if ref else []) + [path_of("nv_" + w) for w in who]
     # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
     # Chỉ tả điều muốn thấy: câu phủ định («never bushy, curly or frizzy») làm mô hình vẽ ngược (râu xoăn dài, tóc bung, 08/12)
     cap = (", and the old grandfather looks exactly like his character sheet: his flat tweed cap sits snugly on his head, "
            "a little short neat grey hair shows just above his ears, and his white beard is short and neatly trimmed") if books.has(c["who"], "arthur") or books.has(shots[0]["who"], "arthur") else ""
     keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
-            (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
-    blank = f" {BLANK_PAPER}" if kiem_de.has_paper(c["img"]) else ""
-    if kiem_de.public_place(c["img"]): blank += f" {PLAIN_SIGNS}"
+            (", keep the same place as in the first reference picture" if ref else ", and replace the plain studio backdrop with the new place"))
+    blank = f" {BLANK_PAPER}" if kiem_de.has_paper(img) else ""
+    if kiem_de.public_place(img): blank += f" {PLAIN_SIGNS}"
     blank += reviewer_hint(key)
-    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.{blank}",
+    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {img}.{blank}",
             refs[:3])
 
 

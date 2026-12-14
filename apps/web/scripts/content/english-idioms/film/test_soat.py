@@ -529,6 +529,26 @@ class ChildDangerNeedsAChild(unittest.TestCase):
         self.assertIn(soat.DANGER, self.inspect(kids=(), found=False))
 
 
+class ExtraPeopleAreCounted(unittest.TestCase):
+    def record(self, state, problems):
+        with mock.patch.object(soat, "source_of", lambda k: None), mock.patch.object(soat, "_redraw"):
+            soat.record(state, {}, "bai999z-T", "m", problems, set())
+        return state["bai999z-T"]
+
+    def test_each_rejection_for_extra_people_adds_one(self):
+        state = {}
+        self.record(state, ["người: thấy 3, kịch bản 2"])
+        self.assertEqual(self.record(state, ["người: thấy 2, kịch bản 1"])["thua"], 2)
+
+    def test_missing_people_and_other_faults_do_not_count(self):
+        entry = self.record({}, ["người: thấy 1, kịch bản 2", "thừa tay (một người có hơn hai bàn tay)"])
+        self.assertNotIn("thua", entry)
+
+    def test_a_pass_forgets_the_count(self):
+        state = {"bai999z-T": {"thua": 2}}
+        self.assertNotIn("thua", self.record(state, []))
+
+
 if __name__ == "__main__":
     unittest.main()
 
