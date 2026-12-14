@@ -218,22 +218,26 @@ def summary(points):
             f'<div style="{SMALL_CAPS};margin:0 0 .35rem">Summary</div><ul style="margin:0;padding-left:1.3rem;font-size:1.25rem;line-height:1.7">{lis}</ul></section>')
 
 
+HOW_MANY = {4: "four", 5: "five", 6: "six"}           # bài thường sáu cụm; Book 36 «Extra» có bài năm và bài bốn
+
+
 def topic_lesson(lesson, blocks, text, tag="n"):
     n = lesson["n"]
+    count = HOW_MANY[len(blocks)]
     quiz = lesson_quiz(n, lesson["title"], blocks, tag)
     names = ", ".join(esc(b["name"]) for b in blocks)
     kinds = {b["check"]["type"] for b in blocks}
-    aims = [f"Explain the meaning of the six idioms: {names}.", "Identify which idiom fits a given situation."]
+    aims = [f"Explain the meaning of the {count} idioms: {names}.", "Identify which idiom fits a given situation."]
     aims += ["Look at a picture and name the correct idiom."] if "mcq" in kinds else []
     aims += ["Tell a correct use of an idiom from a wrong one."] if "true_false" in kinds else []
     aims += ["Remember the exact form (without adding or removing words) when speaking and writing."]
     sections = "".join(
         f'<h3 id="muc-{k}-{slug(b["name"])}" style="font-size:1.42rem;margin:1.5rem 0 .4rem;scroll-margin-top:5rem;border-left:3px solid rgba(139,92,246,.55);'
         f'padding-left:.6rem;color:rgb(138,91,246)">{k}. {esc(b["name"])}</h3>{b["html"]}' for k, b in enumerate(blocks, 1))
-    body = (contents([("muc-doan-truoc-1-phut", BLUE, "Guess first (1 minute)"), ("muc-bon-thanh-ngu", PURPLE, "Six idioms"),
+    body = (contents([("muc-doan-truoc-1-phut", BLUE, "Guess first (1 minute)"), ("muc-bon-thanh-ngu", PURPLE, f"{count.capitalize()} idioms"),
                       ("muc-on-nhanh", TEAL, "Quick review"), ("muc-noi-thu-viet-thu", GOLD, "Try speaking, try writing")])
             + heading("muc-doan-truoc-1-phut", 1, BLUE, "Guess first (1 minute)") + guess_first(n, blocks)
-            + heading("muc-bon-thanh-ngu", 2, PURPLE, "Six idioms") + sections
+            + heading("muc-bon-thanh-ngu", 2, PURPLE, f"{count.capitalize()} idioms") + sections
             + heading("muc-on-nhanh", 3, TEAL, "Quick review"))
     speak = (heading("muc-noi-thu-viet-thu", 4, GOLD, "Try speaking, try writing")
              + callout("tip", f"<strong>3-minute challenge:</strong> {esc(text['speak'])}")

@@ -52,7 +52,7 @@ export const IDIOMS_BOOK_TITLES = [
  */
 export const IDIOMS_COVER_ART: ReadonlySet<number> = new Set<number>([2, 3, 4, 5]);
 
-export type IdiomsCollection = { n: number; first: number; last: number; books: Array<{ n: number; name: string }> };
+export type IdiomsCollection = { n: number; first: number; last: number; books: Array<{ n: number; name: string }>; extra?: boolean };
 /** Chia các Book thành Collection 5 cuốn; Collection cuối có thể ít hơn (35 Book → 7 bộ 5 cuốn; Book 34–35 thêm 08/12/2026 cho Collection 7 đủ 5 cuốn). */
 export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES, size = IDIOMS_COLLECTION_SIZE): IdiomsCollection[] {
   const out: IdiomsCollection[] = [];
@@ -61,6 +61,19 @@ export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES
     out.push({ n: out.length + 1, first: books[0]!.n, last: books[books.length - 1]!.n, books });
   }
   return out;
+}
+
+/**
+ * Book 36 trở đi là nhóm «Extra» (thầy 15/12/2026), không xếp vào Collection: cụm bổ sung, ít hơn ba mươi mỗi Book.
+ * Đợt đầu là chín cụm có trong giáo trình QQEnglish mà 35 Book chưa có.
+ */
+export const IDIOMS_EXTRA_TITLES = ["Extra"] as const;
+
+/** Các nút trên kệ sách: bảy Collection rồi tới nhóm Extra. */
+export function idiomsShelfGroups(): IdiomsCollection[] {
+  const collections = idiomsCollections();
+  const books = IDIOMS_EXTRA_TITLES.map((name, k) => ({ n: IDIOMS_BOOK_TITLES.length + k + 1, name }));
+  return [...collections, { n: collections.length + 1, first: books[0]!.n, last: books[books.length - 1]!.n, books, extra: true }];
 }
 
 /** Trang giới thiệu: bản tiếng Anh ở đường gốc, bản tiếng Việt thêm `?lang=vi`. Mỗi bản là một URL riêng để Google index cả hai. */

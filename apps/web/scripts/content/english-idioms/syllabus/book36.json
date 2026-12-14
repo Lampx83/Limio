@@ -1,0 +1,76 @@
+{
+ "_note": "Book 36 «Extra» (thầy 15/12/2026): các cụm có trong Topic Conversation for Idioms của QQEnglish mà 35 Book chưa có. Từ Book 36 là nhóm Extra, thêm dần; bài 176–177 có 5 và 4 cụm.",
+ "modules": {
+  "36": "Extra"
+ },
+ "lessons": [
+  {
+   "n": 176,
+   "title": "Choices and Standoffs",
+   "family": "choices",
+   "idioms": [
+    {
+     "id": "b36-1",
+     "i": "burn one's boats",
+     "m": "to do something that makes it impossible to go back",
+     "level": 2
+    },
+    {
+     "id": "b36-2",
+     "i": "sing a different tune",
+     "m": "to change your opinion or behaviour",
+     "level": 2
+    },
+    {
+     "id": "b36-3",
+     "i": "Mexican standoff",
+     "m": "a situation in which no side can win or make the first move",
+     "level": 3
+    },
+    {
+     "id": "b36-4",
+     "i": "act one's age",
+     "m": "to behave in a way that is suitable for your age",
+     "level": 1
+    },
+    {
+     "id": "b36-5",
+     "i": "bargain hunter",
+     "m": "a person who looks for goods at low prices",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "n": 177,
+   "title": "Body and Mind",
+   "family": "health",
+   "idioms": [
+    {
+     "id": "b36-6",
+     "i": "hit the hay",
+     "m": "to go to bed",
+     "level": 1
+    },
+    {
+     "id": "b36-7",
+     "i": "a photographic memory",
+     "m": "the ability to remember things in exact detail",
+     "level": 1
+    },
+    {
+     "id": "b36-8",
+     "i": "have a bun in the oven",
+     "m": "to be expecting a baby (informal, playful)",
+     "level": 2
+    },
+    {
+     "id": "b36-9",
+     "i": "one over the eight",
+     "m": "slightly drunk (British, old-fashioned)",
+     "level": 3
+    }
+   ]
+  }
+ ]
+}

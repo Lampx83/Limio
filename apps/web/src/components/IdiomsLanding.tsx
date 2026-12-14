@@ -9,7 +9,7 @@ import { idiomsVideoCaption, pickIdiomsInk, pickIdiomsVideos, type IdiomsVideoPi
 import IdiomsShelf from "@/components/IdiomsShelf";
 import IdiomsRosieTech from "@/components/IdiomsRosieTech";
 import { LimeSliceIcon } from "@/components/BrandIcons";
-import { IDIOMS_COPY, IDIOMS_SERIF, IDIOMS_SLUG, idiomsCollections, type IdiomsLang } from "@/lib/idiomsLanding";
+import { IDIOMS_COPY, IDIOMS_SERIF, IDIOMS_SLUG, idiomsShelfGroups, type IdiomsLang } from "@/lib/idiomsLanding";
 
 /**
  * Trang giới thiệu khoá English Idioms (/english-idioms). Làm như một cuốn sách tranh: tiêu đề chữ có chân (serif), khung vòm của sách,
@@ -269,7 +269,7 @@ export default function IdiomsLanding({ lang, videos = pickIdiomsVideos(), child
           <Title>{c.booksTitle}</Title>
           <p className="mt-4 max-w-2xl text-lg text-slate-600">{c.booksSub}</p>
           <div className="mt-10">
-            <IdiomsShelf collections={idiomsCollections()} read={read} copy={{ collection: c.collection, books: "Books", soon: c.bookSoon, readBook: c.readBook, bookIntro: c.bookIntro }} />
+            <IdiomsShelf collections={idiomsShelfGroups()} read={read} copy={{ collection: c.collection, books: "Books", soon: c.bookSoon, readBook: c.readBook, bookIntro: c.bookIntro }} />
           </div>
         </div>
       </section>

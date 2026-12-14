@@ -44,17 +44,17 @@ export default function IdiomsShelf({ collections, read, copy }: { collections: 
               }`}
             >
               <span className="block text-[0.95rem] font-semibold leading-tight" style={{ fontFamily: SERIF }}>
-                {copy.collection} {cl.n}
+                {cl.extra ? "Extra" : `${copy.collection} ${cl.n}`}
               </span>
               <span className={`block text-xs ${on ? "text-[#cfe9e3]" : "text-slate-500"}`}>
-                {copy.books} {cl.first}–{cl.last}
+                {cl.first === cl.last ? `Book ${cl.first}` : `${copy.books} ${cl.first}–${cl.last}`}
               </span>
             </button>
           );
         })}
       </div>
 
-      <div id="idioms-shelf" role="tabpanel" aria-label={`${copy.collection} ${col.n}`} className="relative mt-6">
+      <div id="idioms-shelf" role="tabpanel" aria-label={col.extra ? "Extra" : `${copy.collection} ${col.n}`} className="relative mt-6">
         {/* key đổi theo Collection để sách mới chạy lại hiệu ứng trồi lên */}
         <ul key={col.n} className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-6 pb-4 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {col.books.map((b, i) => {

@@ -1,10 +1,11 @@
-"""Chữ và đề cảnh cho 54 cụm Book 34–35 (chưa lên web), để vẽ tranh mực và đọc tiếng. Chạy trên 232, chạy lại được:
+"""Chữ và đề cảnh cho cụm của Book mới (mặc định Book 34–35; đưa tên tệp Book khác), chưa lên web, để vẽ tranh mực và đọc tiếng. Chạy trên 232, chạy lại được:
 
-    python3 viet_book34_35.py          # cạnh syllabus.json, newtext.json; ra book34-35-media.json
+    python3 viet_book34_35.py [book36.json]   # cạnh syllabus.json, newtext.json; ra <tên tệp Book>-media.json
 
 Mỗi cụm: câu ví dụ theo đúng lời dặn và luật của newtext.py (cụm đã có trong newtext.json thì giữ), đề cảnh theo lời dặn của media/gen_media.py.
 """
 import json
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -12,7 +13,8 @@ import newtext as nt
 from qwenlib import ask_json
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "book34-35-media.json"
+BOOK = sys.argv[1] if len(sys.argv) > 1 else "book34-35.json"
+OUT = HERE / f"{Path(BOOK).stem}-media.json"
 
 
 def scene_prompt(item, why=""):
@@ -31,7 +33,8 @@ def scene_problems(got):
 
 def main():
     lessons = json.loads((HERE / "syllabus.json").read_text())["lessons"]
-    items = [(l["n"], i) for l in lessons if l["n"] >= 167 for i in l["idioms"]]
+    wanted = {l["n"] for l in json.loads((HERE / BOOK).read_text())["lessons"]}
+    items = [(l["n"], i) for l in lessons if l["n"] in wanted for i in l["idioms"]]
     path = HERE / "newtext.json"
     text = json.loads(path.read_text())
     out = json.loads(OUT.read_text()) if OUT.exists() else {}
