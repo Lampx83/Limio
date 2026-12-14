@@ -293,6 +293,8 @@ def frame_parts(key):
     # Chỉ tả điều muốn thấy: câu phủ định («never bushy, curly or frizzy») làm mô hình vẽ ngược (râu xoăn dài, tóc bung, 08/12)
     cap = (", and the old grandfather looks exactly like his character sheet: his flat cap sits snugly on his head, "
            "a little short neat grey hair shows just above his ears, and his white beard is short and neatly trimmed") if books.has(c["who"], "arthur") or books.has(shots[0]["who"], "arthur") else ""
+    # Có ông khác cũng tóc bạc thì máy đem mũ, râu trong câu dặn gán cho ông ấy (bai646c-den): để chân dung tự mang, máy soát vẫn kiểm mũ.
+    if any(books.has(who, man) or books.has(shots[0]["who"], man) for man in ("pike", "dalton")): cap = ""
     keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
             (", keep the same place as in the first reference picture" if ref else ", and replace the plain studio backdrop with the new place"))
     blank = f" {BLANK_PAPER}" if kiem_de.has_paper(img) else ""
