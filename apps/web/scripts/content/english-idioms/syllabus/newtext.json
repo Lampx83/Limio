@@ -4028,6 +4028,159 @@
    "gapAnswers": [
     "never"
    ]
+  },
+  "b36-1": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "After resigning from his job, he decided to burn his boats and start his own business.",
+    "She burned her boats by publicly criticizing the company before finding a new role."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a boat being set on fire while you are on the water. You cannot return to the shore because the only way back is gone.",
+   "situation": "A student submits their final thesis draft to the university registrar, knowing that the submission deadline has passed and no further changes will be accepted.",
+   "sentence": "By quitting his job without another offer, he burned his boats.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows the character taking an action that eliminates the possibility of returning to his previous employment.",
+   "gap": "burn one's ____",
+   "gapAnswers": [
+    "boats"
+   ]
+  },
+  "b36-2": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "After the manager explained the risks, he sang a different tune and supported the new plan.",
+    "The protesters sang a different tune once they realized the company was donating to charity."
+   ],
+   "tipKind": "tip",
+   "tip": "Imagine a musician switching songs mid-performance; the idiom describes a person abruptly changing their stance or attitude when faced with new facts.",
+   "situation": "A stubborn employee refuses to use the new software until a colleague demonstrates how it saves time, then the employee agrees to try it immediately.",
+   "sentence": "The stubborn employee sang a different tune after seeing the new software save time.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows the employee changing their opinion from refusal to agreement after seeing evidence.",
+   "gap": "sing a ____ tune",
+   "gapAnswers": [
+    "different"
+   ]
+  },
+  "b36-5": {
+   "register": "noun phrase · informal",
+   "examples": [
+    "My aunt is a total bargain hunter who waits for sales to buy winter coats.",
+    "As a bargain hunter, he checks five different stores before buying a new laptop."
+   ],
+   "tipKind": "trap",
+   "tip": "Do not confuse a bargain hunter with someone who buys cheap, low-quality items. They specifically seek good value, not necessarily the cheapest option available.",
+   "situation": "A busy Saturday morning in a crowded supermarket where shoppers compare price tags and clip coupons to save money on groceries.",
+   "sentence": "She is a famous bargain hunter who never pays full price for clothing.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes a person who actively seeks items at reduced prices.",
+   "gap": "bargain ____",
+   "gapAnswers": [
+    "hunter"
+   ]
+  },
+  "b36-6": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "After the long hike, we decided to hit the hay early.",
+    "I'm too tired to watch TV; I need to hit the hay."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualize lying down on a bed of soft hay to remember that this phrase simply means going to sleep.",
+   "situation": "It is late at night, the house is quiet, and you are exhausted after a busy day of work and chores.",
+   "sentence": "I am going to hit the hay now.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to express the action of going to bed for sleep.",
+   "gap": "hit the ____",
+   "gapAnswers": [
+    "hay"
+   ]
+  },
+  "b36-7": {
+   "register": "neutral · noun phrase",
+   "examples": [
+    "She has a photographic memory and can recall every line of the poem she read years ago.",
+    "His photographic memory helped him solve the complex puzzle instantly."
+   ],
+   "tipKind": "trap",
+   "tip": "People often claim they have this ability, but true photographic memory is extremely rare and scientifically debated.",
+   "situation": "A student sits in a quiet library, closing their eyes to visualize the exact layout of a museum they visited last summer.",
+   "sentence": "He has a photographic memory and remembers the exact date of every event in his life.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes the ability to recall specific details with high precision.",
+   "gap": "a ____ memory",
+   "gapAnswers": [
+    "photographic"
+   ]
+  },
+  "b36-8": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Sarah told her sister that she has a bun in the oven.",
+    "Now that Mia has a bun in the oven, the whole family is knitting tiny socks."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a baby hidden inside a warm, fluffy bun baking in an oven to remember this means pregnancy.",
+   "situation": "A couple is standing in their kitchen looking at a new crib while telling their parents the exciting news about their growing family.",
+   "sentence": "My cousin has a bun in the oven, so she is shopping for a crib.",
+   "isCorrect": true,
+   "why": "The sentence uses the idiom to say that the cousin is expecting a baby.",
+   "gap": "have a ____ in the oven",
+   "gapAnswers": [
+    "bun"
+   ]
+  },
+  "b36-9": {
+   "register": "informal · adjective phrase",
+   "examples": [
+    "After the third pint, I was already one over the eight.",
+    "Don't let him drive; he's one over the eight."
+   ],
+   "tipKind": "trap",
+   "tip": "It means a little drunk, not completely drunk, and it sounds old-fashioned British. The number never changes: it is always eight.",
+   "situation": "At the end of a long party, one guest giggles, sways a little and needs a friend to walk them home.",
+   "sentence": "He tried to pay the bill but was clearly one over the eight.",
+   "isCorrect": true,
+   "why": "The sentence correctly describes someone who is slightly drunk and struggling with a simple task.",
+   "gap": "one over the ____",
+   "gapAnswers": [
+    "eight"
+   ]
+  },
+  "b36-3": {
+   "register": "informal · noun phrase",
+   "examples": [
+    "Neither neighbor would move their car first, so the argument turned into a Mexican standoff.",
+    "Whoever spoke first would lose the advantage, so the two teams sat in a Mexican standoff."
+   ],
+   "tipKind": "trap",
+   "tip": "Some people find this phrase insensitive because it names a nationality. In formal writing, say a stalemate or a deadlock instead.",
+   "situation": "Three children each hold the last piece of one puzzle, and nobody will put theirs down first, because whoever moves first will lose.",
+   "sentence": "The negotiation ended in a Mexican standoff because each party held a secret that would destroy the others if revealed.",
+   "isCorrect": true,
+   "why": "The sentence correctly shows a stalemate where no party can act without suffering immediate negative consequences from the others.",
+   "gap": "Mexican ____",
+   "gapAnswers": [
+    "standoff"
+   ]
+  },
+  "b36-4": {
+   "register": "informal · verb phrase",
+   "examples": [
+    "Stop running around the office and act your age.",
+    "He needs to act his age and stop throwing tantrums."
+   ],
+   "tipKind": "tip",
+   "tip": "Visualise a child trying to fit into a grown-up's suit; it is too big and awkward. Acting your age means dressing and behaving in a way that fits your actual years perfectly.",
+   "situation": "A thirty-year-old man is jumping on a trampoline at a birthday party while screaming like a toddler, causing his friends to look embarrassed.",
+   "sentence": "Please act your age during the meeting.",
+   "isCorrect": true,
+   "why": "The sentence correctly uses the idiom to tell someone to behave maturely according to their age.",
+   "gap": "act one's ____",
+   "gapAnswers": [
+    "age"
+   ]
   }
  },
  "lessons": {
@@ -5605,6 +5758,24 @@
    ],
    "speak": "Describe a time you had to connect the dots to solve a problem or when someone showed their true colors.",
    "sample": "I had to connect the dots to realize the project was failing, but the moment of truth came when my boss showed his true colors."
+  },
+  "176": {
+   "description": "These idioms help you discuss irreversible decisions, shifting attitudes, and tense situations where no one can move first.",
+   "summary": [
+    "When you burn your boats, you cannot return, yet you might sing a different tune if things go wrong.",
+    "While a bargain hunter seeks low prices, someone stuck in a Mexican standoff cannot make the first move."
+   ],
+   "speak": "Describe a time you acted your age after a tough choice, or how you would handle a Mexican standoff.",
+   "sample": "I was ready to argue again, but I decided to act my age and listen, and soon my brother was singing a different tune."
+  },
+  "177": {
+   "description": "These idioms help you describe daily routines, mental abilities, family news, and social drinking situations in casual conversation.",
+   "summary": [
+    "While a photographic memory helps you recall exact details, hitting the hay is often necessary after a long day.",
+    "Unlike having a bun in the oven, being one over the eight is a temporary state caused by too much alcohol."
+   ],
+   "speak": "Describe your evening routine and a recent personal achievement using the idioms 'hit the hay' and 'photographic memory'.",
+   "sample": "I have a photographic memory, so I revised quickly and still had time to hit the hay early."
   }
  },
  "modules": {
@@ -5641,6 +5812,7 @@
   "26": "Tired Thin and Clean",
   "31": "Weighing Options Patience",
   "34": "Luck, Money and Hard Knocks",
-  "35": "Wise Heads and Warm Hearts"
+  "35": "Wise Heads and Warm Hearts",
+  "36": "Extra"
  }
 }

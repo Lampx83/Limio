@@ -1,6 +1,6 @@
-"""Nối Book 34–35 (book34-35.json) vào pool.json, syllabus.json, module_names.json. Chạy lại không nhân đôi.
+"""Nối Book 34–35 (book34-35.json), hay một tệp Book khác cùng khuôn (book36.json), vào pool.json, syllabus.json, module_names.json. Chạy lại không nhân đôi.
 
-    python3 them_book34_35.py
+    python3 them_book34_35.py [book36.json]
 
 Bài 167–175 đứng sau bài 166; parts.py chia lại thành 35 Book, bài 166 sang Book 34. Dừng nếu một cụm mới trùng kho cũ.
 """
@@ -22,7 +22,7 @@ def save(name, data, indent=1):
 
 
 def main():
-    add = load("book34-35.json")
+    add = load(sys.argv[1] if len(sys.argv) > 1 else "book34-35.json")
     pool, syl, names = load("pool.json"), load("syllabus.json"), load("module_names.json")
     have = {x["id"] for x in pool}
     new = [dict(i, qq=None) for l in add["lessons"] for i in l["idioms"]]
@@ -32,7 +32,7 @@ def main():
     if clash:
         sys.exit(f"trùng kho cũ: {clash}")
     if len({norm(i["i"]) for i in new}) != len(new):
-        sys.exit("trùng nhau trong book34-35.json")
+        sys.exit("trùng nhau trong tệp Book mới")
     pool += [{k: i[k] for k in ("id", "i", "m", "qq")} for i in new if i["id"] not in have]
     nums = {l["n"] for l in syl["lessons"]}
     syl["lessons"] += [{**l, "idioms": [dict(i, qq=None) for i in l["idioms"]]} for l in add["lessons"] if l["n"] not in nums]

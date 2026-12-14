@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, resolveIdiomsLang } from "./idiomsLanding";
+import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, idiomsShelfGroups, resolveIdiomsLang } from "./idiomsLanding";
 
 describe("idiomsLanding", () => {
   it("hai ngôn ngữ có đủ cùng các mục, không mục nào trống", () => {
@@ -36,6 +36,15 @@ describe("idiomsLanding — Collection", () => {
     expect(IDIOMS_BOOK_TITLES).toHaveLength(35);
     expect(cs.map((c) => [c.first, c.last])).toEqual([[1, 5], [6, 10], [11, 15], [16, 20], [21, 25], [26, 30], [31, 35]]);
     expect(cs[0]!.books[0]).toEqual({ n: 1, name: "Everyday Favorites" });
+  });
+});
+
+describe("idiomsLanding — nhóm Extra", () => {
+  it("từ Book 36 là nhóm Extra, đứng sau bảy Collection, không gọi là Collection 8", () => {
+    const shelf = idiomsShelfGroups();
+    expect(shelf).toHaveLength(8);
+    expect(shelf.slice(0, 7)).toEqual(idiomsCollections());
+    expect(shelf[7]).toEqual({ n: 8, first: 36, last: 36, extra: true, books: [{ n: 36, name: "Extra" }] });
   });
 });
 
