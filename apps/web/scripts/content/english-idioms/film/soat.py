@@ -136,9 +136,19 @@ def unreal(seen):
     return seen.get("floating") is True or seen.get("fused") is True
 
 
+ANIMALS = re.compile(r"\b(dog|puppy|cat|kitten|pony|horse|parrot|bird|rabbit|bunny|squirrel|duck|animal)\b")
+PEOPLE = re.compile(r"\b(man|woman|girl|boy|lady|child|kid|person|grandmother|grandfather|farmer|policewoman)\b")
+
+
+def paw(owner):
+    """Chủ là con vật (không phải người được tả kèm con vật): chân nó không tính là bàn tay, vì số người chỉ đếm người (14/12/2026)."""
+    owner = str(owner or "").lower()
+    return bool(ANIMALS.search(owner)) and not PEOPLE.search(owner)
+
+
 def extra_hands(seen):
     """Có người thừa tay không, theo danh sách bàn tay Qwen kê: một chủ quá 2 tay, hay tổng quá 2 × số người."""
-    hands = [h for h in seen.get("hands") or [] if isinstance(h, dict)]
+    hands = [h for h in seen.get("hands") or [] if isinstance(h, dict) and not paw(h.get("owner"))]
     owners = collections.Counter(str(h.get("owner") or "").strip().lower() for h in hands)
     people = seen.get("people")
     if isinstance(people, int) and people > 0 and len(hands) > 2 * people: return True
