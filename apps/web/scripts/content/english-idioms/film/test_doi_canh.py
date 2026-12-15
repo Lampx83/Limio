@@ -330,15 +330,16 @@ class RepairNotes(unittest.TestCase):
         self.assertIn("Do not use the words", note)
         self.assertIn("{A} shows {B}", note)
 
-    def test_qwen_gets_six_tries_to_write_a_scene(self):
-        # bai712c-den: mỗi lượt hỏng một lỗi nhỏ khác (while, thiếu B, chữ «boy»), bốn lượt không đủ
+    def test_qwen_gets_twelve_tries_to_write_a_scene(self):
+        # bai712c-den: mỗi lượt hỏng một lỗi nhỏ khác (while, thiếu B, chữ «boy»), bốn lượt không đủ; 15/12: 43/221 lượt đổi đề vẫn trượt sau sáu lượt
+        # (bai733d-P, bai730b-P: «while {B} sits nearby» sáu lần liền rồi đạt ở lượt sáu hoặc hai)
         seen = {}
         def fake(prompt, check, tries=5, **kw):
             seen["tries"] = tries
             return None, ["x"]
         with mock.patch.object(book_gen, "ask", fake):
             doi_canh.rewrite_shot(film(), 0, OUTFITS, [])
-        self.assertEqual(seen["tries"], 6)
+        self.assertEqual(seen["tries"], 12)
 
     def test_a_bug_in_the_scene_may_be_counted(self):
         self.assertIn("bug", books.OTHER_ANIMALS)

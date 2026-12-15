@@ -495,8 +495,15 @@ class RedoSceneTest(unittest.TestCase):
         self.assertNotIn("review", entry)
         self.assertTrue(moved)
 
-    def test_it_skips_the_rest_only_once(self):
-        entry, moved = self.resting(woke=True)
+    def test_it_skips_the_rest_up_to_three_times(self):
+        # bai672c-P: đề đổi lần hai, ảnh vẽ từ đề đó vẫn trượt rồi nghỉ 6 giờ dù có đề mới chưa vẽ (15/12)
+        entry, moved = self.resting(woke=2)
+        self.assertNotIn("review", entry)
+        self.assertEqual(entry["woke"], 3)
+        self.assertTrue(moved)
+
+    def test_after_the_third_time_it_rests(self):
+        entry, moved = self.resting(woke=3)
         self.assertTrue(entry["review"])
         self.assertFalse(moved)
 
