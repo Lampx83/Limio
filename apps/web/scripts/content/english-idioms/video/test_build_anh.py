@@ -211,5 +211,59 @@ class StateTest(unittest.TestCase):
         self.assertEqual(b.lesson_of("775f"), 775)
 
 
+class ShipTest(unittest.TestCase):
+    """Gửi song song: mọi video được gửi đúng một lần, việc của bản dựng cũ bị huỷ."""
+
+    def run_ship(self, state, stale=()):
+        lock = __import__("threading").Lock()
+        jobs, sent, failed = [], [], []
+        def call(method, path, body=None, raw=False):
+            with lock:
+                if path == "/jobs":
+                    out = []
+                    for j in body["jobs"]:
+                        jobs.append({"id": f"j{len(jobs)}", "params": j["params"], "file": None}); out.append({"id": f"j{len(jobs) - 1}"})
+                    return {"jobs": out}
+                if path == "/jobs/claim":
+                    return {"job": jobs.pop(0) if jobs else None}
+                if path.endswith("/upload"): return {"url": "http://x/" + body["file"]}
+                if path.endswith("/uploaded"): return {}
+                if path.endswith("/done"): sent.append(body["result"]["code"]); return {}
+                if path.endswith("/fail"): failed.append(path); return {}
+                raise AssertionError(path)
+        for code, fp in stale: jobs.append({"id": "old-" + code, "params": {"code": code, "fp": fp, "name": "x"}, "file": None})
+        fake.call = call
+        original, b.put = b.put, lambda url, path: None
+        try:
+            return b.ship(state, lambda: None), sent, failed
+        finally:
+            b.put = original
+
+    def entry(self, code, tmp):
+        path = os.path.join(tmp, code + ".mp4")
+        with open(path, "wb") as f: f.write(b"video")
+        return {"fp": "p", "built": 1, "idiom": "x", "file": {"path": path, "vtt": "WEBVTT\n", "seconds": 16.0, "clips": 0}}
+
+    def test_every_built_video_is_sent_once_in_parallel(self):
+        tmp = tempfile.mkdtemp()
+        state = {c: self.entry(c, tmp) for c in ("606a", "606b", "606c", "607a", "607b", "607c", "608a", "608b")}
+        ok, sent, failed = self.run_ship(state)
+        self.assertTrue(ok)
+        self.assertEqual(sorted(sent), sorted(state))
+        self.assertTrue(all(e["done"] for e in state.values()))
+        self.assertEqual(failed, [])
+
+    def test_a_job_of_an_older_build_is_cancelled_not_sent(self):
+        tmp = tempfile.mkdtemp()
+        state = {"606a": self.entry("606a", tmp)}
+        ok, sent, failed = self.run_ship(state, stale=[("606a", "older")])
+        self.assertEqual(sent, ["606a"])
+        self.assertEqual(len(failed), 1)
+
+    def test_nothing_built_nothing_sent(self):
+        ok, sent, _ = self.run_ship({"606a": {"fp": "p", "idiom": "x"}})
+        self.assertTrue(ok); self.assertEqual(sent, [])
+
+
 if __name__ == "__main__":
     unittest.main()

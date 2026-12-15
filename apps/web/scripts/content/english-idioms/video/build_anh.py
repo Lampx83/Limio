@@ -299,10 +299,14 @@ def digest(path):
     with open(path, "rb") as f: return hashlib.sha256(f.read()).hexdigest()
 
 
-def ship(state, save):
-    """Gửi những video chưa gửi. True khi không còn gì chờ."""
+LOCK = threading.RLock()          # trạng thái do nhiều luồng cùng ghi: lúc gửi song song
+SENDERS = 4                       # số luồng gửi tệp cùng lúc (một luồng chỉ được ~3 tệp mỗi phút, đo 15/12/2026)
+
+
+def queue_jobs(state, save):
+    """Tạo việc Vidgen cho những video đã dựng mà chưa có việc."""
     from vidgen import call
-    left = {c: e for c, e in state.items() if e.get("file") and not e.get("done")}
+    left = {c: e for c, e in list(state.items()) if e.get("file") and not e.get("done")}
     new = [c for c in sorted(left) if not left[c].get("job")]
     for at in range(0, len(new), 20):
         batch = new[at:at + 20]
@@ -310,9 +314,16 @@ def ship(state, save):
                                               "media": "video", "params": {"code": c, "fp": left[c]["fp"], "name": name_of(c, left[c]["fp"])}, "est_seconds": 60, "gpu_plan": "none",
                                               "dedupe_key": f"{KIND}:{VERSION}:{c}:{left[c]['fp']}"} for c in batch]})
         for c, job in zip(batch, r.get("jobs") or [r.get("job") or r]):
-            left[c]["job"] = (job.get("job") or job)["id"]
-        save()
-    while any(not e.get("done") for c, e in left.items()):
+            with LOCK: left[c]["job"] = (job.get("job") or job)["id"]
+        with LOCK: save()
+
+
+def send_some(state, save):
+    """Một luồng gửi: nhận việc, tải tệp lên, báo xong, đến khi hết việc. True khi không còn gì chờ."""
+    from vidgen import call
+    while True:
+        with LOCK:
+            if not any(e.get("file") and not e.get("done") for e in state.values()): return True
         job = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]}).get("job")
         if not job: return False
         params = job.get("params") or {}
@@ -335,9 +346,17 @@ def ship(state, save):
             try: call("POST", f"/jobs/{job['id']}/release", {"worker": WORKER, "note": f"chưa gửi được tệp: {e}"[:120]})
             except OSError as e2: print("trả việc không được", e2, flush=True)
             return False
-        entry["done"] = True; save()
+        with LOCK:
+            entry["done"] = True; save()
         print("đã gửi", name, flush=True)
-    return True
+
+
+def ship(state, save):
+    """Gửi những video chưa gửi, SENDERS luồng cùng lúc. True khi không còn gì chờ."""
+    queue_jobs(state, save)
+    with concurrent.futures.ThreadPoolExecutor(SENDERS) as pool:
+        list(pool.map(lambda _: send_some(state, save), range(SENDERS)))
+    return not any(e.get("file") and not e.get("done") for e in state.values())
 
 
 # ---- vòng lặp ----
@@ -366,9 +385,9 @@ BATCH = 24                                                  # dựng bấy nhiê
 
 def once(state, go=lambda: True):
     """Một lượt: dựng tối đa BATCH thành ngữ còn thiếu hoặc đã đổi, rồi gửi. Trả số thành ngữ đã dựng xong."""
-    verdicts, films, lock = read(os.path.join(OUT, "soat.json")), films_of_books(), threading.Lock()
+    verdicts, films = read(os.path.join(OUT, "soat.json")), films_of_books()
     def save():
-        with lock: write(STATE, state)
+        with LOCK: write(STATE, state)
     todo, skips = [], {}
     for code in order_of(list(films), verdicts):
         scenes, why = scenes_of(code, films[code], verdicts, OUT)
@@ -387,12 +406,15 @@ def once(state, go=lambda: True):
         def make(item):
             code, scenes, entry = item
             try:
-                entry["file"] = build_film(code, films[code], scenes, entry["fp"]); entry["built"] = int(time.time()); entry.pop("skip", None)
-                save(); print("dựng xong", code, f"{entry['file']['seconds']} giây, {entry['file']['clips']} cảnh clip", flush=True); return 1
+                file = build_film(code, films[code], scenes, entry["fp"])
+                with LOCK: entry["file"] = file; entry["built"] = int(time.time()); entry.pop("skip", None); save()
+                print("dựng xong", code, f"{entry['file']['seconds']} giây, {entry['file']['clips']} cảnh clip", flush=True); return 1
             except Skip as e:
-                entry["tries"] = 3; entry["failed_at"] = int(time.time()); entry["skip"] = str(e)[:200]; save(); print("bỏ qua", code, e, flush=True)
+                with LOCK: entry["tries"] = 3; entry["failed_at"] = int(time.time()); entry["skip"] = str(e)[:200]; save()
+                print("bỏ qua", code, e, flush=True)
             except Exception as e:
-                entry["tries"] += 1; entry["failed_at"] = int(time.time()); save(); print("dựng", code, "lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
+                with LOCK: entry["tries"] += 1; entry["failed_at"] = int(time.time()); save()
+                print("dựng", code, "lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
             return 0
         with concurrent.futures.ThreadPoolExecutor(PARALLEL) as pool:
             done = sum(pool.map(make, todo[:BATCH]))
