@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { bookLinkTarget } from "../../../../src/lib/bookLinks";
 import { readBook } from "./content";
-import { markIdiom, readerData, readingPages, renderBook } from "./layout";
+import { idiomPages, markIdiom, originArt, readerData, readingPages, renderBook } from "./layout";
 
 const book = readBook(JSON.parse(readFileSync(join(__dirname, "source/en.json"), "utf8")));
 const qr = (code: string) => `<svg data-code="${code}"></svg>`;
@@ -16,6 +16,24 @@ const FILMS = [...LETTERS].map((x) => `bai501${x}`);
 const N = book.lesson.idioms.length;
 const TOLD = book.lesson.idioms.filter((i) => i.origin);
 const PAGES = 44;
+
+describe("tranh riêng cho trang chuyện nguồn gốc (hộp có tranh trên bài web)", () => {
+  const told = book.lesson.idioms.find((i) => i.origin)!;
+  const withImage = { ...told, origin: { ...told.origin!, image: "/api/lesson-media/images/u1-17-abc.webp" } };
+
+  it("có tệp tranh thì trang trước chuyện dùng đúng tranh đó, đặt tên theo tệp trong kho", () => {
+    expect(originArt(withImage.origin)).toBe("nguon-u1-17-abc");
+    const page = idiomPages(book, withImage, 0, qr, (art) => art === "nguon-u1-17-abc")[2]!;
+    expect(page.art).toContain('src="assets/art-nguon-u1-17-abc.webp"');
+    expect(page.art).toContain(told.origin!.title.replace(/^./, (c) => c.toUpperCase()));
+  });
+
+  it("chưa có tệp tranh trong thư mục ảnh thì trang vẫn dựng như cũ, không trỏ vào tệp thiếu", () => {
+    const page = idiomPages(book, withImage, 0, qr, () => false)[2]!;
+    expect(page.art ?? "").not.toContain("art-nguon-");
+    expect(originArt(told.origin!)).toBeNull();
+  });
+});
 
 describe("dàn trang sách", () => {
   const sections = html.split('<section class="page ').slice(1);

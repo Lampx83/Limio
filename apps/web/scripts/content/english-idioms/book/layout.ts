@@ -256,9 +256,17 @@ export function frontisPage(has: Has): Page {
 /** Tên trang chuyện theo loại: có lịch sử thì «Did you know?», chỉ giải thích chữ thì «Behind the words». */
 const storyHeading = (idiom: Idiom) => (idiom.origin?.kind === "words" ? "Behind the words" : "Did you know?");
 
+/** Tên tranh (art-<tên>.webp trong thư mục ảnh) của hộp có tranh trên bài web: lấy theo tên tệp trong kho, để gom ảnh chỉ việc tải về đúng tên đó. */
+export const originArt = (origin: { image: string | null } | null | undefined): string | null => {
+  const stem = origin?.image?.split("/").pop()?.replace(/\.[a-z0-9]+$/i, "");
+  return stem ? `nguon-${stem}` : null;
+};
+
 /** Trang trước câu chuyện: huy hiệu lớn và một câu trích chép từ chính câu chuyện. */
 function storyOpener(idiom: Idiom, n: number, has: Has, fallback: number): Page {
   const { accent, quote, cite, motif, plate: own } = chapterOf(idiom.name, n);
+  const own2 = originArt(idiom.origin);
+  if (own2 && has(own2)) return { folio: false, frame: false, accent, art: plate(own2, esc(idiom.origin!.title.replace(/^./, (c) => c.toUpperCase())), motif) };
   const drawn = own ?? STORY_PLATES[idiom.name.replace(/’/g, "'")];
   if (drawn && has(drawn.art)) return { folio: false, frame: false, accent, art: plate(drawn.art, drawn.caption, motif) };
   if (!quote || !cite) {
