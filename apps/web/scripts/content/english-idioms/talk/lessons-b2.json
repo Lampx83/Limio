@@ -1,0 +1,862 @@
+{
+ "606": {
+  "n": 6,
+  "lessonId": "21b79ff7-ee4e-46a1-9a5d-a2205dd25111",
+  "title": "Shopping and Saving Money"
+ },
+ "607": {
+  "n": 7,
+  "lessonId": "fb4df631-bf2b-4164-90b5-c1f4a41f2a5a",
+  "title": "Gossip and Gentle Teasing"
+ },
+ "608": {
+  "n": 8,
+  "lessonId": "ff8b6653-6f5d-4892-9537-b653cd56d718",
+  "title": "Family Love and Friendships"
+ },
+ "609": {
+  "n": 9,
+  "lessonId": "c01cfc5b-ee40-417f-824b-6b7736062772",
+  "title": "Unexpected Stops and Quick Arrivals"
+ },
+ "610": {
+  "n": 10,
+  "lessonId": "0cad9138-85f1-47e5-a62e-3cab27b2b9be",
+  "title": "Winning or Giving Up"
+ },
+ "611": {
+  "n": 11,
+  "lessonId": "7968513e-958e-41ca-986d-cd9cca125663",
+  "title": "Hiding Secrets and Taking Chances"
+ },
+ "612": {
+  "n": 12,
+  "lessonId": "08738eec-45ff-4e0e-bb45-0f8fc64c4d93",
+  "title": "Feeling Happy and Excited"
+ },
+ "613": {
+  "n": 13,
+  "lessonId": "8aecbe5b-a5d4-4d42-a239-b388834feb8c",
+  "title": "Trying Hard Together"
+ },
+ "614": {
+  "n": 14,
+  "lessonId": "ab738c84-6d17-44c9-8778-a2c2c8d336bb",
+  "title": "Careful Days and Cosy Nights"
+ },
+ "615": {
+  "n": 15,
+  "lessonId": "f07514c6-34ca-4d79-a06c-0ad37bc77d6a",
+  "title": "Deciding and Starting Over"
+ },
+ "616": {
+  "n": 16,
+  "lessonId": "a78e27a0-f62f-4344-a057-f74072b3b68d",
+  "title": "Friends on a Deadline"
+ },
+ "617": {
+  "n": 17,
+  "lessonId": "44daf2b3-8eec-4563-8b57-02f1029bfdc3",
+  "title": "Honest Talk at Home"
+ },
+ "618": {
+  "n": 18,
+  "lessonId": "f712f351-5316-4c26-9af2-7ffe3669d7f4",
+  "title": "Waiting and Choosing What to Do"
+ },
+ "619": {
+  "n": 19,
+  "lessonId": "e48a7bd8-146f-41c1-a316-1e7120133d2a",
+  "title": "A Wonderful Surprise"
+ },
+ "620": {
+  "n": 20,
+  "lessonId": "869785b8-0f30-42fb-ae23-81ce2a396007",
+  "title": "Resting When Sick and Tired"
+ },
+ "621": {
+  "n": 21,
+  "lessonId": "d3d59117-bb8a-4d0b-8ba1-1441ae018289",
+  "title": "Getting Work Done"
+ },
+ "622": {
+  "n": 22,
+  "lessonId": "a7e89941-6290-4f8a-89fd-81f382cfe6b8",
+  "title": "Money Hurts and Hard Work"
+ },
+ "623": {
+  "n": 23,
+  "lessonId": "7c80e179-97a0-45c9-b76e-447aa55ee136",
+  "title": "New Beginnings and Endings"
+ },
+ "624": {
+  "n": 24,
+  "lessonId": "3dd6cd3c-90be-4fe5-9022-621ade5c8d22",
+  "title": "People Who Annoy You"
+ },
+ "625": {
+  "n": 25,
+  "lessonId": "5d30fdc5-7695-4646-91bf-c7793da2da5f",
+  "title": "Strict Rules and Busy Days"
+ },
+ "626": {
+  "n": 26,
+  "lessonId": "b6f071d3-b57e-46e4-b66d-dee74d8b15d3",
+  "title": "Confusion Turns to Understanding"
+ },
+ "627": {
+  "n": 27,
+  "lessonId": "c527a4a9-b6af-43dd-9c87-8d285ae91dc4",
+  "title": "Handling Mistakes and Messy Moments"
+ },
+ "628": {
+  "n": 28,
+  "lessonId": "0bc43321-5b39-4113-bf09-9260946c3784",
+  "title": "Stress Turns to Relief"
+ },
+ "629": {
+  "n": 29,
+  "lessonId": "7acf76c5-b55e-44a1-ad29-085d842a90f7",
+  "title": "Arguing and Making Up"
+ },
+ "630": {
+  "n": 30,
+  "lessonId": "3b73cf8a-d0b3-4cc3-9d21-0edd507225ca",
+  "title": "Thinking Through Confusion"
+ },
+ "631": {
+  "n": 31,
+  "lessonId": "8ff83879-151d-42f6-aa26-711217f4a294",
+  "title": "Waiting and Moving Fast"
+ },
+ "632": {
+  "n": 32,
+  "lessonId": "f0bb38a5-0ae4-4f4c-b27a-f6a10f2e858f",
+  "title": "Pushing Past Limits with Grit"
+ },
+ "633": {
+  "n": 33,
+  "lessonId": "399dfd29-785e-42c7-bafd-3e7ff5de964a",
+  "title": "Leading and Loving Together"
+ },
+ "634": {
+  "n": 34,
+  "lessonId": "206c13da-4955-454c-a9bf-251da6a7610a",
+  "title": "Family Ties and Close Friends"
+ },
+ "635": {
+  "n": 35,
+  "lessonId": "466dfb9d-0273-40bf-9e69-641b25b11f1c",
+  "title": "Hiding Secrets and Spilling Gossip"
+ },
+ "636": {
+  "n": 36,
+  "lessonId": "5bc60720-7b10-4341-8657-d49b7cab0a30",
+  "title": "Honesty and Consequences"
+ },
+ "637": {
+  "n": 37,
+  "lessonId": "4017f4f3-de82-4053-89e1-f040a8b03221",
+  "title": "Feelings When Stress Hits"
+ },
+ "638": {
+  "n": 38,
+  "lessonId": "613c966b-b542-4abd-bb75-770b0bc368f3",
+  "title": "Big Messes and Slow Fixes"
+ },
+ "639": {
+  "n": 39,
+  "lessonId": "106509fc-cbbd-4847-98be-d9e481b139ed",
+  "title": "Risky Moves and Long Odds"
+ },
+ "640": {
+  "n": 40,
+  "lessonId": "04893f49-f11d-40c7-824a-21191fbe8a2d",
+  "title": "Praising Skills and Sharing Joy"
+ },
+ "641": {
+  "n": 41,
+  "lessonId": "1992a5eb-8971-44bc-bab5-1a2f1f2ace00",
+  "title": "Reasons to Celebrate"
+ },
+ "642": {
+  "n": 42,
+  "lessonId": "5197e1bb-cc87-4fb8-81f4-c93265208123",
+  "title": "Planning Before You Try"
+ },
+ "643": {
+  "n": 43,
+  "lessonId": "0660459b-1ea4-4929-88b1-4593d6926f85",
+  "title": "Friends and Family Moments"
+ },
+ "644": {
+  "n": 44,
+  "lessonId": "616c5e17-442f-4243-8937-de94413884b3",
+  "title": "Choosing Between Two Plans"
+ },
+ "645": {
+  "n": 45,
+  "lessonId": "b7e81397-7d21-49b1-b90c-4de58f1c1e52",
+  "title": "Comfort After a Bad Day"
+ },
+ "646": {
+  "n": 46,
+  "lessonId": "6a06089d-906d-461c-b786-408f2d313988",
+  "title": "Saving Money Without Wasting"
+ },
+ "647": {
+  "n": 47,
+  "lessonId": "6c5fa9b9-4102-403b-b044-7fb04e943eb6",
+  "title": "Dealing with Bad People"
+ },
+ "648": {
+  "n": 48,
+  "lessonId": "016fc82c-8e6e-40f4-abf6-533a7b7a458b",
+  "title": "Hiding Secrets Until They Reveal"
+ },
+ "649": {
+  "n": 49,
+  "lessonId": "435661e1-3baf-47bf-98ac-be3ad458eed9",
+  "title": "Mistakes and Tough Choices"
+ },
+ "650": {
+  "n": 50,
+  "lessonId": "7862ddae-3118-49de-9a5a-8414f53fce4b",
+  "title": "First Weeks at Work"
+ },
+ "651": {
+  "n": 51,
+  "lessonId": "0bcda3d8-2fa8-4a83-8eb6-7cc01bbf789c",
+  "title": "Change and Moving On"
+ },
+ "652": {
+  "n": 52,
+  "lessonId": "35329b8c-5444-4de0-bbde-1a67adf0d166",
+  "title": "Waiting and Rushing Through Time"
+ },
+ "653": {
+  "n": 53,
+  "lessonId": "6685a49f-5787-4b5a-86aa-48abc5b1be53",
+  "title": "Learning and Remembering Things"
+ },
+ "654": {
+  "n": 54,
+  "lessonId": "21c157ee-92af-4801-b452-0047b0b5403e",
+  "title": "Spending Too Much and Saving"
+ },
+ "655": {
+  "n": 55,
+  "lessonId": "cb3da3f4-6d30-428b-8c71-c0d88433ea25",
+  "title": "Pushing Through Tiredness and Effort"
+ },
+ "656": {
+  "n": 56,
+  "lessonId": "22fb0cd6-fed9-4dea-aca2-685b9df546e3",
+  "title": "Being the Extra Guest"
+ },
+ "657": {
+  "n": 57,
+  "lessonId": "1b7841f3-2ea7-4729-bcc9-8550aa882be4",
+  "title": "Speaking Truth and Letting Others Lead"
+ },
+ "658": {
+  "n": 58,
+  "lessonId": "b79c9fb4-a3dd-49b4-9faf-8910e1eeae44",
+  "title": "Ready for a Great Day"
+ },
+ "659": {
+  "n": 59,
+  "lessonId": "ab7d7f70-1c33-453c-90c2-b55f48c4293a",
+  "title": "Facing Trouble and Making Choices"
+ },
+ "660": {
+  "n": 60,
+  "lessonId": "3893bbdf-f338-4581-8b02-844a9ba8075e",
+  "title": "Winning and Failing with Friends"
+ },
+ "661": {
+  "n": 61,
+  "lessonId": "63dbe316-75a4-42a1-b5e1-a3fecd690e11",
+  "title": "Asking Favours and Advice"
+ },
+ "662": {
+  "n": 62,
+  "lessonId": "fa81b030-20b3-4d60-a324-9bb8183805f3",
+  "title": "Tired and Pale from Sickness"
+ },
+ "663": {
+  "n": 63,
+  "lessonId": "b4af4eba-437f-4a56-9912-4d500ed032f9",
+  "title": "Heating Up and Making Peace"
+ },
+ "664": {
+  "n": 64,
+  "lessonId": "1e13c633-aac7-4f4d-8d10-0b790dfdd110",
+  "title": "Running Late and Hurrying to Finish"
+ },
+ "665": {
+  "n": 65,
+  "lessonId": "67bc1e42-bda8-46a3-823c-673750a39c62",
+  "title": "Starting Over When Life Changes"
+ },
+ "666": {
+  "n": 66,
+  "lessonId": "c37edbf5-388d-4bab-aa7e-2bb6e256e36f",
+  "title": "Watching and Knowing Things"
+ },
+ "667": {
+  "n": 67,
+  "lessonId": "7681f2ae-4022-483d-b08d-ce189d9f5069",
+  "title": "Solving Problems and Finding Safety"
+ },
+ "668": {
+  "n": 68,
+  "lessonId": "9147397c-3ff5-4faa-b590-b8d3965c1ac0",
+  "title": "Buying and Spending Carefully"
+ },
+ "669": {
+  "n": 69,
+  "lessonId": "32ed6393-33b0-4cf9-8a53-c74859685b98",
+  "title": "A Night to Remember"
+ },
+ "670": {
+  "n": 70,
+  "lessonId": "3b3379da-b10b-433b-8f46-a9fdb3a66b2f",
+  "title": "Patience and Good Manners"
+ },
+ "671": {
+  "n": 71,
+  "lessonId": "221c8cf4-4b4e-42ed-aa81-d945d5e05b6d",
+  "title": "Planning with Hesitation and Change"
+ },
+ "672": {
+  "n": 72,
+  "lessonId": "c55863c7-b2dd-4ce0-9915-7b4b763322fa",
+  "title": "Late Nights and Signing Deals"
+ },
+ "673": {
+  "n": 73,
+  "lessonId": "af0c3183-cec5-4cdd-866b-b4028c2e37c8",
+  "title": "Fear and Anger Take Over"
+ },
+ "674": {
+  "n": 74,
+  "lessonId": "6286b38e-0154-49cf-b9e6-99464c5b7135",
+  "title": "Effort When Things Get Tough"
+ },
+ "675": {
+  "n": 75,
+  "lessonId": "05f8a1e1-19a6-4d4b-b595-d59a43bb193c",
+  "title": "Taking Risks with Luck"
+ },
+ "676": {
+  "n": 76,
+  "lessonId": "521f4049-3a62-4ac9-9e4b-cb9057eb98f5",
+  "title": "Thoughts and Hidden Meanings"
+ },
+ "677": {
+  "n": 77,
+  "lessonId": "86805ca2-1828-4983-8002-8802a1d1f0c9",
+  "title": "When Feelings Run High"
+ },
+ "678": {
+  "n": 78,
+  "lessonId": "dcf8dd06-8c21-4851-a64d-aa041366c657",
+  "title": "Reunion at the Wedding"
+ },
+ "679": {
+  "n": 79,
+  "lessonId": "22c5613e-e344-4224-a160-29fb25033b83",
+  "title": "Handling a Heated Dispute"
+ },
+ "680": {
+  "n": 80,
+  "lessonId": "46f1c346-a737-4293-a11d-57fb29fc623c",
+  "title": "Appetite and Sleepless Nights"
+ },
+ "681": {
+  "n": 81,
+  "lessonId": "5981aff5-0e4a-48ed-95f2-4745be388ad7",
+  "title": "Winning and Losing in Competition"
+ },
+ "682": {
+  "n": 82,
+  "lessonId": "83ea0623-1380-4c57-890a-455072d2aae9",
+  "title": "Doing Things Your Own Way"
+ },
+ "683": {
+  "n": 83,
+  "lessonId": "d8bab98b-47c3-4d65-8f8a-27c86c018477",
+  "title": "Stepping Up and Leading Teams"
+ },
+ "684": {
+  "n": 84,
+  "lessonId": "8dffdb14-3037-40b0-bd69-86894706917f",
+  "title": "Dealing with Stubborn Difficult People"
+ },
+ "685": {
+  "n": 85,
+  "lessonId": "291caa31-117e-420a-b33c-7599cb65d3e7",
+  "title": "Getting Ready for Hard Work"
+ },
+ "686": {
+  "n": 86,
+  "lessonId": "84022ec4-2156-499a-910f-11c5ace6a9bc",
+  "title": "Celebrate and Relax with Joy"
+ },
+ "687": {
+  "n": 87,
+  "lessonId": "130d905b-6c62-4778-93db-affdcdd01a02",
+  "title": "New Babies and Loyal Friends"
+ },
+ "688": {
+  "n": 88,
+  "lessonId": "6c60c545-4195-4579-892e-dab467da7097",
+  "title": "Confusion Becomes Clarity"
+ },
+ "689": {
+  "n": 89,
+  "lessonId": "7f8a2062-b24f-4ef5-bcf2-c0245469fac8",
+  "title": "Awkward Noises and Big Mouths"
+ },
+ "690": {
+  "n": 90,
+  "lessonId": "00bc77c3-6f66-48a0-a6b2-c391a933e130",
+  "title": "Signs of Trouble Ahead"
+ },
+ "691": {
+  "n": 91,
+  "lessonId": "47195fa8-869c-4df0-b373-da1b30420967",
+  "title": "Who Controls the Room"
+ },
+ "692": {
+  "n": 92,
+  "lessonId": "2ec3027d-1245-498a-9a5a-368816a4e549",
+  "title": "Bad Luck Ends and Wealth Returns"
+ },
+ "693": {
+  "n": 93,
+  "lessonId": "c14abb04-6a0e-4b7f-b744-405c36545671",
+  "title": "Settling in and Resting Deeply"
+ },
+ "694": {
+  "n": 94,
+  "lessonId": "8529ef0e-2b41-49e4-a337-20476e41645a",
+  "title": "Handling Trouble and Mistakes"
+ },
+ "695": {
+  "n": 95,
+  "lessonId": "ec0603d0-65a6-4443-b1da-070cddcb405f",
+  "title": "Facing Danger and Risk"
+ },
+ "696": {
+  "n": 96,
+  "lessonId": "8eb717e0-1931-41cf-8a1a-49b07eb4db36",
+  "title": "Praising Skills and Kind Hearts"
+ },
+ "697": {
+  "n": 97,
+  "lessonId": "eee5c52d-8dc0-4db0-8878-fd215d884931",
+  "title": "Choosing a Path When Unsure"
+ },
+ "698": {
+  "n": 98,
+  "lessonId": "63ff096d-3dfd-49c8-936e-b2af234eba78",
+  "title": "Building Dreams Without Quitting"
+ },
+ "699": {
+  "n": 99,
+  "lessonId": "a8779ac4-bace-47ed-b3dc-d79972cea40a",
+  "title": "Calm Down When You Freak Out"
+ },
+ "700": {
+  "n": 100,
+  "lessonId": "8e0cfcf3-426e-4cda-aef6-f41e0fd1bc60",
+  "title": "Difficult and Sneaky Characters"
+ },
+ "701": {
+  "n": 101,
+  "lessonId": "6a4e578b-d04d-4c12-bb05-0953ab17d039",
+  "title": "Puzzles and Clever Minds"
+ },
+ "702": {
+  "n": 102,
+  "lessonId": "7f1df280-ef5a-4d09-8f7d-7fde2c741bfd",
+  "title": "Pressure to Deliver"
+ },
+ "703": {
+  "n": 103,
+  "lessonId": "0e3a4704-a6d3-4b50-ace6-b3ae54eeb173",
+  "title": "Spending Less When Costs Rise"
+ },
+ "704": {
+  "n": 104,
+  "lessonId": "f4d90fc6-011a-4d58-801f-a5a5ee5a45f6",
+  "title": "Late Nights and Rare Wins"
+ },
+ "705": {
+  "n": 105,
+  "lessonId": "475582ad-b258-4f12-b900-b008632573e1",
+  "title": "Honesty and Hidden Truths"
+ },
+ "706": {
+  "n": 106,
+  "lessonId": "51f14fa4-fff6-4063-a491-fdd70891255c",
+  "title": "Winners Fail and Then Succeed"
+ },
+ "707": {
+  "n": 107,
+  "lessonId": "8922a498-9cf6-409d-ac26-b9019083c4a8",
+  "title": "Deep Bonds and Open Hearts"
+ },
+ "708": {
+  "n": 108,
+  "lessonId": "f58c8e4b-95a3-4c5d-b78d-dec04748f9dd",
+  "title": "Getting Back on Track"
+ },
+ "709": {
+  "n": 109,
+  "lessonId": "d68088d6-7739-4d15-8b6a-aa518cfe2f63",
+  "title": "Cooking with Excitement and Fun"
+ },
+ "710": {
+  "n": 110,
+  "lessonId": "e7337e66-2d5f-4ec2-add8-49fb206b46a4",
+  "title": "Quitting and Forgetting Fights"
+ },
+ "711": {
+  "n": 111,
+  "lessonId": "8e1d04f5-a5e5-4d08-8a77-232a958f048a",
+  "title": "Deciding When to Hesitate"
+ },
+ "712": {
+  "n": 112,
+  "lessonId": "caf70349-e937-4e22-94b7-e541ff000759",
+  "title": "Quiet Talk and Hidden Truths"
+ },
+ "713": {
+  "n": 113,
+  "lessonId": "4d591dee-11ea-4d8b-a34c-6ce791af8e81",
+  "title": "Frustration and Jumpy Nerves"
+ },
+ "714": {
+  "n": 114,
+  "lessonId": "a2bfdd4e-1c54-47ec-a6ed-48b9adba6627",
+  "title": "Beginning and Ending with Courage"
+ },
+ "715": {
+  "n": 115,
+  "lessonId": "f0fd1841-399d-44b6-ab93-add06d723249",
+  "title": "Who Runs the Show"
+ },
+ "716": {
+  "n": 116,
+  "lessonId": "d8c34b38-eafe-4a77-bcba-cfcb268e6986",
+  "title": "Praise the Clever Winner"
+ },
+ "717": {
+  "n": 117,
+  "lessonId": "19b3541a-110c-4aba-b0d8-1c3a6ef1d9b6",
+  "title": "New and Still Learning"
+ },
+ "718": {
+  "n": 118,
+  "lessonId": "817aaba3-a005-479c-9fb2-0fae6709bfb8",
+  "title": "A Night Out with Friends"
+ },
+ "719": {
+  "n": 119,
+  "lessonId": "34ed4802-7267-470a-b510-7c6a207f78c2",
+  "title": "Early Starts and Lost Jobs"
+ },
+ "720": {
+  "n": 120,
+  "lessonId": "c2e89689-181f-4eee-8de4-da8e676de5c1",
+  "title": "Brain Power and Busy Day"
+ },
+ "721": {
+  "n": 121,
+  "lessonId": "4521c92b-d68a-45c0-a981-2b9212d75dd4",
+  "title": "Hiding a Bad Temper"
+ },
+ "722": {
+  "n": 122,
+  "lessonId": "7e9c7dc8-3fa3-45ab-b640-fd3b573102c7",
+  "title": "Courage When in Trouble"
+ },
+ "723": {
+  "n": 123,
+  "lessonId": "440c32eb-eb94-468a-aeef-172b6b58e199",
+  "title": "Champions Rise and Fall"
+ },
+ "724": {
+  "n": 124,
+  "lessonId": "1d449586-c17c-4f58-abdb-ff8a27e71368",
+  "title": "Small Problems Grow Fast"
+ },
+ "725": {
+  "n": 125,
+  "lessonId": "7dab6235-9a92-4571-a86a-273adf1f471e",
+  "title": "When Money Rules"
+ },
+ "726": {
+  "n": 126,
+  "lessonId": "c936492b-25e6-4e9c-bcbb-c03c7bf1c580",
+  "title": "How People Look"
+ },
+ "727": {
+  "n": 127,
+  "lessonId": "db64c21f-89f3-4af9-86b6-c9656f5eb05c",
+  "title": "Spotting Sneaky and Arrogant Folk"
+ },
+ "728": {
+  "n": 128,
+  "lessonId": "0ac9365a-7dca-4975-8431-1501bc5e362a",
+  "title": "Tricks and Hidden Truth"
+ },
+ "729": {
+  "n": 129,
+  "lessonId": "8a07c4c5-fe33-4359-85e8-e4a931c39c3d",
+  "title": "Morning Rush and Quick Decisions"
+ },
+ "730": {
+  "n": 130,
+  "lessonId": "a9ef82e9-e1ae-46cc-8dba-315dfb14422a",
+  "title": "Exhaustion and Restless Days"
+ },
+ "731": {
+  "n": 131,
+  "lessonId": "c909f08e-1141-459f-a7b9-fe675e00cc9d",
+  "title": "Learning from Life and Others"
+ },
+ "732": {
+  "n": 132,
+  "lessonId": "b6f531df-e17a-4db7-93b1-e5632a8c25f7",
+  "title": "Getting Even"
+ },
+ "733": {
+  "n": 133,
+  "lessonId": "23fec4e0-e443-4048-a2e3-18e6d3fb863a",
+  "title": "Deciding and Changing Your Mind"
+ },
+ "734": {
+  "n": 134,
+  "lessonId": "3ff683e5-407f-4286-86a2-0207ee9fee2b",
+  "title": "A Moment of Fame"
+ },
+ "735": {
+  "n": 135,
+  "lessonId": "127273a8-68bf-45b8-af8a-3efc0411d8f4",
+  "title": "Chaos and Quick Fixes"
+ },
+ "736": {
+  "n": 136,
+  "lessonId": "107fa030-2f2a-4b84-be45-1a4c16178c35",
+  "title": "Office Talk and Real Gossip"
+ },
+ "737": {
+  "n": 137,
+  "lessonId": "12430ad2-1cfd-44a5-ac18-2422c5c4cdbf",
+  "title": "Honesty Hides and Reveals"
+ },
+ "738": {
+  "n": 138,
+  "lessonId": "b931fecf-41c5-40ab-8d66-a1d4c1d153df",
+  "title": "Meeting People Like Us"
+ },
+ "739": {
+  "n": 139,
+  "lessonId": "3e556480-828f-477e-b3e8-7d4632d49898",
+  "title": "Leaders and Followers"
+ },
+ "740": {
+  "n": 140,
+  "lessonId": "015c7738-2a94-4925-aad5-d67a4127303a",
+  "title": "Rough Mornings and Old Age"
+ },
+ "741": {
+  "n": 141,
+  "lessonId": "7c346cb6-b888-40f2-b970-8b4c0b8a2b65",
+  "title": "Shocks That Scare You"
+ },
+ "742": {
+  "n": 142,
+  "lessonId": "110b2866-caa5-497b-87ac-9bdb2c3b5b61",
+  "title": "Moving Forward After Loss"
+ },
+ "743": {
+  "n": 143,
+  "lessonId": "8a1ebe07-ae3e-4c52-9a88-a75320fceecf",
+  "title": "Joining a Hardworking Team"
+ },
+ "744": {
+  "n": 144,
+  "lessonId": "19e2319a-40d9-4166-bb48-07d48a73e36f",
+  "title": "Racing Toward Joyful Risk"
+ },
+ "745": {
+  "n": 145,
+  "lessonId": "a48c5b91-227f-48ef-9a35-122aadfb7c81",
+  "title": "Keep Trying Till You Succeed"
+ },
+ "746": {
+  "n": 146,
+  "lessonId": "7e50ca52-380a-4181-b0d1-92b6d4cb4938",
+  "title": "Hot Temper and Nervous Worry"
+ },
+ "747": {
+  "n": 147,
+  "lessonId": "60bb361a-6bf3-43d8-8be3-d78a5a657dd6",
+  "title": "Staying Alert in Risky Times"
+ },
+ "748": {
+  "n": 148,
+  "lessonId": "7a77d19d-a154-4e73-a078-d5609555c6e5",
+  "title": "Loyalty That Holds Together"
+ },
+ "749": {
+  "n": 149,
+  "lessonId": "f3ade415-ef43-4921-a598-547c44f9b7dc",
+  "title": "Calm Fights and Stop Conflicts"
+ },
+ "750": {
+  "n": 150,
+  "lessonId": "20776a6a-2846-4ff4-b34d-4646f7099d9c",
+  "title": "Sweet Words and Tight Spots"
+ },
+ "751": {
+  "n": 151,
+  "lessonId": "439c56b3-ad65-4dc3-92be-ff08a7602b64",
+  "title": "Show Business and Easy Living"
+ },
+ "752": {
+  "n": 152,
+  "lessonId": "e6f040d5-0cbc-45bb-8aa5-a790ff8fb49c",
+  "title": "Between Rich and Poor"
+ },
+ "753": {
+  "n": 153,
+  "lessonId": "dfa726ec-74f9-43ef-84c4-3a8e769538f4",
+  "title": "Weighing Options and Patience"
+ },
+ "754": {
+  "n": 154,
+  "lessonId": "054e644c-bff8-4691-b3b5-a62eefd64aa2",
+  "title": "Giving It a Real Try"
+ },
+ "755": {
+  "n": 155,
+  "lessonId": "4190e687-9634-4c7f-979a-adf1cb88ac3a",
+  "title": "Running from Deadly Errors"
+ },
+ "756": {
+  "n": 156,
+  "lessonId": "664c33c6-e9db-429c-a35e-9b44d9bcc0e4",
+  "title": "Goodbyes and Cutting Remarks"
+ },
+ "757": {
+  "n": 157,
+  "lessonId": "7f95ef5e-38c1-4fa0-9e68-cfdc86d127c5",
+  "title": "Strange Ideas and Muddles"
+ },
+ "758": {
+  "n": 158,
+  "lessonId": "8d6a9f2a-77d4-4d90-aedb-a78918b6e26b",
+  "title": "Envy and Hurt Feelings"
+ },
+ "759": {
+  "n": 159,
+  "lessonId": "db1df857-6483-4d87-8915-191b806175b4",
+  "title": "Aching Body and Heavy Mood"
+ },
+ "760": {
+  "n": 160,
+  "lessonId": "15977bfb-b5aa-48b8-989e-b6f9f4639ad4",
+  "title": "Suspicion and Honest Signals"
+ },
+ "761": {
+  "n": 161,
+  "lessonId": "11213dc0-28e4-4ddf-bf23-9a70bffb7ef0",
+  "title": "Tricky Folk Who Hurt You"
+ },
+ "762": {
+  "n": 162,
+  "lessonId": "c4aaccd5-97ec-4585-a22a-9389a241553c",
+  "title": "Long Battles End in Dust"
+ },
+ "763": {
+  "n": 163,
+  "lessonId": "5a1a8e11-764b-413a-b26f-72c8c72887ae",
+  "title": "Power and Status in Action"
+ },
+ "764": {
+  "n": 164,
+  "lessonId": "2b0af913-d65a-4e5e-8da9-8842805e176b",
+  "title": "Old Ways Die Out"
+ },
+ "765": {
+  "n": 165,
+  "lessonId": "d788b1fe-11a7-4777-bd15-a416c96cc9de",
+  "title": "Hard Work and Hard Luck"
+ },
+ "766": {
+  "n": 166,
+  "lessonId": "268394e1-df71-4058-8c01-b8922952c6e3",
+  "title": "Shocks and Deep Despair"
+ },
+ "767": {
+  "n": 167,
+  "lessonId": "a24090cd-2fa8-4b69-adec-126464da32fe",
+  "title": "Lucky Breaks"
+ },
+ "768": {
+  "n": 168,
+  "lessonId": "542c9e56-40da-44f2-a53d-0c5a3db01b0e",
+  "title": "Grab the Chance"
+ },
+ "769": {
+  "n": 169,
+  "lessonId": "fce5a183-f476-490a-ba50-0088eaa87ed5",
+  "title": "Money Matters"
+ },
+ "770": {
+  "n": 170,
+  "lessonId": "0d6961a8-05fe-470f-8086-15c27403d058",
+  "title": "Making Do"
+ },
+ "771": {
+  "n": 171,
+  "lessonId": "36752847-fb1d-412d-9d94-0afc16d9f15a",
+  "title": "Handle It Well"
+ },
+ "772": {
+  "n": 172,
+  "lessonId": "83a49c0f-91b2-4abe-aafa-09a1897cd11d",
+  "title": "Hearts and Feelings"
+ },
+ "773": {
+  "n": 173,
+  "lessonId": "b102302e-7cbd-4744-9d8a-cf91a1cd065c",
+  "title": "As Happy as a Clam"
+ },
+ "774": {
+  "n": 174,
+  "lessonId": "a34be1c4-c61c-4eb6-ba2a-88da83516c6e",
+  "title": "Old Wisdom"
+ },
+ "775": {
+  "n": 175,
+  "lessonId": "5cc9439c-d951-4068-a7da-19d05efc4227",
+  "title": "Seeing Clearly"
+ },
+ "776": {
+  "n": 176,
+  "lessonId": "fc680b0a-4bff-459c-8762-5dccef9e56bc",
+  "title": "Choices and Standoffs"
+ },
+ "777": {
+  "n": 177,
+  "lessonId": "bb5516ac-b9bb-4929-bb04-af83f24ded7e",
+  "title": "Body and Mind"
+ }
+}
