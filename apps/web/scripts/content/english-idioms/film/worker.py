@@ -688,8 +688,8 @@ def redo_scene(key, problems):
     for k in keys: adopt_scene(k, film)
     entry["tries"] = 0
     entry.pop("lap", None); entry["problems"] = []                  # lý do cũ thuộc đề cũ
-    if entry.get("review") and not entry.get("woke"):              # cảnh mới chưa vẽ lần nào: vẽ luôn, không chờ hết giờ nghỉ (một lần)
-        del entry["review"]; entry["woke"] = True
+    if entry.get("review") and entry.get("woke", 0) < 3:           # cảnh mới chưa vẽ lần nào: vẽ luôn, không chờ hết giờ nghỉ (tối đa ba lần mỗi đợt)
+        del entry["review"]; entry["woke"] = entry.get("woke", 0) + 1
         soat._redraw(verdicts, seeds, key, {k for k in st if st[k].get("file")}, include_self=True); save(SEEDS, seeds)
     save(SOAT, verdicts)
     print("đổi đề", key, flush=True)

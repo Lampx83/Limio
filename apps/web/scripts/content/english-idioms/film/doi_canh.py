@@ -122,7 +122,7 @@ def check_answer(film, i, new, tags, idiom):
 
 def rewrite_shot(film, i, outfits, reasons, ask=None, anew=False):
     """Đổi cảnh i của một phim (sửa tại chỗ). `ask(prompt, check)` → (câu trả lời, lỗi còn lại). Trả False nếu Qwen không viết đạt."""
-    ask = ask or (lambda prompt, check: book_gen.ask(prompt, check, tries=6, max_tokens=800))
+    ask = ask or (lambda prompt, check: book_gen.ask(prompt, check, tries=12, max_tokens=800))
     tags, shot = tags_of(film, i, outfits), film["shots"][i]
     cast = cast_of(film, i)
     who = "\n".join("- {%s} = %s%s" % (k, tags[k], " (an animal: it cannot speak)" if cast[k] in books.PETS else "") for k in cast)
