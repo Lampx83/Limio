@@ -851,6 +851,39 @@ class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):
         self.assertIn("the same scene as the reference picture", prompt)
 
 
+class Md5IsReadOncePerFile(unittest.TestCase):
+    """15/12/2026: mỗi vòng serve_keys tính md5 hơn 3.000 ảnh (16 giây), chậm hơn ảnh về nên khung -T và -P đứng sau -den và -F mãi, không được soát."""
+
+    def setUp(self):
+        self.path = os.path.join(tempfile.mkdtemp(), "bai002c-P.png")
+        worker.path_of_orig = worker.path_of
+        worker.path_of = lambda key: self.path
+        worker.MD5_CACHE.clear()
+
+    def tearDown(self):
+        worker.path_of = worker.path_of_orig
+
+    def write(self, data, stamp):
+        with open(self.path, "wb") as f: f.write(data)
+        os.utime(self.path, ns=(stamp, stamp))
+
+    def test_an_unchanged_file_is_hashed_once(self):
+        self.write(b"abc", 1_000_000_000)
+        with mock.patch("worker.hashlib.md5", wraps=worker.hashlib.md5) as hashed:
+            first, second = worker.md5("k"), worker.md5("k")
+        self.assertEqual(first, second)
+        self.assertEqual(hashed.call_count, 1)
+
+    def test_a_redrawn_file_is_hashed_again_even_with_the_same_size(self):
+        self.write(b"abc", 1_000_000_000)
+        before = worker.md5("k")
+        self.write(b"abd", 2_000_000_000)
+        self.assertNotEqual(worker.md5("k"), before)
+
+    def test_a_missing_file_has_no_hash(self):
+        self.assertIsNone(worker.md5("k"))
+
+
 class TheLiveCheckAsksAboutTheAction(unittest.TestCase):
     def verify(self, key="bai999z-T", problems=(), why="another story", entry=None):
         state = {key: dict(entry or {})}
