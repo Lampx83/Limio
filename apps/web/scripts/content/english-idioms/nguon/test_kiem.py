@@ -1,0 +1,87 @@
+"""Chạy: python3 -m unittest test_kiem (trong thư mục nguon). Hàm thuần, không gọi mạng."""
+import unittest
+import kiem
+
+SRC = {"A": "Wiktionary text: The phrase appears in 1580 in a letter by John Lyly, who wrote that ice must be broken for boats.",
+       "B": "Phrase Finder says Shakespeare used it in The Taming of the Shrew."}
+GOOD = {"kind": "history", "title": "Breaking ice for boats",
+        "paragraphs": ["Long ago, people broke real ice so boats could pass. An early example is in 1580, in a letter by John Lyly.",
+                       "Shakespeare later used the phrase in The Taming of the Shrew."],
+        "used": ["A", "B"]}
+
+
+class UnsupportedFacts(unittest.TestCase):
+    def test_a_year_or_name_in_the_sources_is_fine(self):
+        self.assertEqual(kiem.unsupported(GOOD["paragraphs"], SRC, "break the ice"), [])
+
+    def test_a_year_that_no_source_has_is_flagged(self):
+        self.assertEqual(kiem.unsupported(["It first appeared in 1602."], SRC, "break the ice"), ["1602"])
+
+    def test_a_name_that_no_source_has_is_flagged_but_sentence_start_words_are_not(self):
+        bad = kiem.unsupported(["Long ago people said it. Charles Dickens used it too."], SRC, "break the ice")
+        self.assertEqual(bad, ["Charles", "Dickens"])
+
+    def test_words_of_the_idiom_itself_are_allowed(self):
+        self.assertEqual(kiem.unsupported(["The word Cake here means something easy."], SRC, "a piece of Cake"), [])
+
+    def test_century_numbers_like_1500s_match_their_source_spelling(self):
+        self.assertEqual(kiem.unsupported(["In the 1500s people said it."], {"A": "late 1500s"}, "x"), [])
+        self.assertEqual(kiem.unsupported(["In the 1500s people said it."], {"A": "in 1500"}, "x"), ["1500s"])
+
+
+class Valid(unittest.TestCase):
+    def test_a_good_entry_has_no_problem(self):
+        self.assertEqual(kiem.problems(GOOD, SRC, "break the ice"), [])
+
+    def test_each_fault_is_named(self):
+        cases = [
+            (dict(GOOD, kind="story"), "kind"),
+            (dict(GOOD, title=""), "title"),
+            (dict(GOOD, title="Did you know? Ice"), "title"),
+            (dict(GOOD, paragraphs=[]), "paragraphs"),
+            (dict(GOOD, paragraphs=["word " * 90, "word " * 90]), "too long"),
+            (dict(GOOD, used=[]), "used"),
+            (dict(GOOD, used=["Z"]), "used"),
+            (dict(GOOD, paragraphs=["Cái này là tiếng Việt có dấu."]), "English"),
+        ]
+        for entry, mark in cases:
+            self.assertIn(mark, " | ".join(kiem.problems(entry, SRC, "break the ice")), entry)
+
+    def test_unsupported_facts_are_a_problem(self):
+        entry = dict(GOOD, paragraphs=["It was first written down in 1602 by Charles Dickens."])
+        self.assertIn("1602", " | ".join(kiem.problems(entry, SRC, "break the ice")))
+
+    def test_a_history_page_needs_a_year_or_a_named_person_or_a_time_word(self):
+        entry = dict(GOOD, paragraphs=["It is a nice saying that people like a lot. " * 3], used=["A"])
+        self.assertIn("history", " | ".join(kiem.problems(entry, SRC, "break the ice")))
+        self.assertEqual(kiem.problems(dict(entry, kind="words"), SRC, "break the ice"), [])
+
+
+class Voice(unittest.TestCase):
+    def test_the_text_may_not_talk_about_its_sources_or_the_dictionary(self):
+        for said in ("The source explains this clearly.", "Wiktionary lists it as informal.", "According to the Phrase Finder, it is old."):
+            entry = dict(GOOD, paragraphs=[GOOD["paragraphs"][0], said + " " + GOOD["paragraphs"][1]])
+            self.assertIn("sources", " | ".join(kiem.problems(entry, SRC, "break the ice")), said)
+
+    def test_a_guess_is_allowed_only_if_a_source_makes_it(self):
+        entry = dict(GOOD, paragraphs=[GOOD["paragraphs"][0], "People might have used it on ships. " + GOOD["paragraphs"][1]])
+        self.assertIn("guess", " | ".join(kiem.problems(entry, SRC, "break the ice")))
+        self.assertEqual(kiem.problems(entry, {"A": SRC["A"] + " It might have been used on ships.", "B": SRC["B"]}, "break the ice"), [])
+
+
+class Sources(unittest.TestCase):
+    CACHE = {"idiom": "break the ice",
+             "wikt": {"url": "https://en.wiktionary.org/wiki/break_the_ice", "text": "x"},
+             "pf": {"url": "https://www.phrases.org.uk/meanings/break-the-ice.html", "text": "y"}}
+
+    def test_letters_map_to_the_pages_that_have_text(self):
+        self.assertEqual(kiem.letters(self.CACHE), {"A": "x", "B": "y"})
+        self.assertEqual(kiem.letters(dict(self.CACHE, pf=None)), {"A": "x"})
+
+    def test_used_letters_become_label_and_url(self):
+        self.assertEqual(kiem.sources_of(self.CACHE, ["B"]), [["The Phrase Finder", "https://www.phrases.org.uk/meanings/break-the-ice.html"]])
+        self.assertEqual(kiem.sources_of(self.CACHE, ["A", "B"])[0], ["Wiktionary", "https://en.wiktionary.org/wiki/break_the_ice"])
+
+
+if __name__ == "__main__":
+    unittest.main()
