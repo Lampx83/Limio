@@ -13,6 +13,7 @@ NAMES_OK = {"english", "american", "british", "americans", "wiktionary"}
 HISTORY_HINT = re.compile(r"\b(\d{3,4}s?|centur(?:y|ies)|ago|earliest|originally|first (?:recorded|used|written|appeared)|comes? from|came from|began|dates? (?:back|from)|used to)\b", re.I)
 VIETNAMESE = re.compile(r"[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]", re.I)
 ABOUT_SOURCES = re.compile(r"\b(?:the sources?|source texts?|sources? (?:say|says|state|states|explain|explains)|wiktionary|phrase finder|according to|dictionary lists)\b", re.I)
+ABOUT_PICTURE = re.compile(r"\b(?:the (?:picture|image|illustration|photo|drawing|painting) (?:shows?|above|below|here)|in the (?:picture|image|illustration|photo|drawing)|look at the (?:picture|image|illustration))\b", re.I)
 GUESS = re.compile(r"\b(might have|may have|could have|perhaps|probably|possibly|maybe)\b", re.I)
 LABEL_PREFIX = re.compile(r"^\W*(did you know|behind the words|origin)\b", re.I)
 
@@ -61,6 +62,7 @@ def problems(entry, sources, idiom):
         out.append(f"used: the letters of the sources you really used, from {sorted(sources)}")
     joined = " ".join(paras)
     if ABOUT_SOURCES.search(joined): out.append("do not talk about the sources or the dictionary in the text (no «the source», «Wiktionary», «according to»): just say what is known; the sources are listed under the page")
+    if ABOUT_PICTURE.search(joined): out.append("do not describe a picture (the writer has not seen it): talk about the words and their meaning only; «the words paint a picture of…» is fine")
     hay = _norm(" ".join(sources.values()))
     for g in {m.group(1).lower() for m in GUESS.finditer(joined)}:
         if g not in hay: out.append(f"guess: «{g}» is not in the sources; state only what they state")

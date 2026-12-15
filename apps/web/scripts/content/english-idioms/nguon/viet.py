@@ -3,7 +3,8 @@
   python3 viet.py [--toi-da N] [--lai]     # kết quả ở $NGUON_OUT/nguon-goc.json; chạy lại bỏ qua thành ngữ đã có (--lai: viết lại cả những cái đã bị từ chối)
 
 Ba lớp chắc chắn trước khi trang được nhận: (1) kiem.problems: mọi số, năm, tên riêng phải có trong nguồn; (2) mỗi câu phải kèm đoạn nguồn chép nguyên văn, máy kiểm đoạn đó có thật trong nguồn; (3) không có nguồn thật thì không có trang (ghi «chưa xác minh», không bịa)."""
-import json, os, re, sys
+import json, os, re, sys, threading
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "film")]
@@ -22,8 +23,8 @@ def prompt(cache, meaning):
             f"You may use ONLY the source texts below. Every year, number, name of a person, book or place, and every claim about where or when the phrase "
             f"came from must be stated in a source text. If the sources say nobody is sure of the origin, say that. Never add facts from memory.\n\n"
             f"Choose the kind:\n- \"history\": ONLY if a source tells where, when or from whom the phrase came (earliest use, the literal original use, a writer, a story).\n"
-            f"- \"words\": otherwise. Explain the picture in the words (what each word means, how the picture matches the meaning), using only what the sources say about the words "
-            f"and the meaning.\n\n{STYLE}\n\n"
+            f"- \"words\": otherwise. Explain the picture the words make in the reader's mind (what each word means, how those words match the meaning), using only what the sources say about the words "
+            f"and the meaning. Never describe any drawing or photo: you have not seen one.\n\n{STYLE}\n\n"
             f"Rules: 2 paragraphs (3 at most), 45 to 100 words in total; the title is a short noun phrase (2 to 8 words) that does NOT start with «Did you know» or «Behind the words»; "
             f"do not copy sentences from the sources, say it in your own simple words; never mention «the source», «Wiktionary» or «according to» in the text; no guesses (no «might have», «perhaps», «probably») unless a source says so; the title must read naturally, like a headline for a learner; the idiom itself is not put in capital letters; no emoji, no Vietnamese.\n\n"
             f"SOURCE TEXTS:\n{texts}\n\n"
@@ -109,26 +110,48 @@ def make(cache, meaning, ask=None, judge=None, why=None):
     return {"kind": entry["kind"], "title": entry["title"].strip(), "paragraphs": [p.strip() for p in entry["paragraphs"]], "sources": kiem.sources_of(cache, entry["used"])}
 
 
+def stale(page, cache):
+    """Trang đã viết nhưng không còn đạt luật hôm nay (luật kiểm công mới thêm sau, hoặc nguồn đã mất): cần viết lại."""
+    srcs = kiem.letters(cache)
+    used = [k for k, name in kiem.LABELS.items() if any(label == name for label, _ in page["sources"])]
+    return bool(kiem.problems({**page, "used": used or ["?"]}, srcs, cache["idiom"]))
+
+
 def main(argv):
     out_path = os.path.join(thu.OUT, "nguon-goc.json")
     done = json.load(open(out_path)) if os.path.exists(out_path) else {}
     limit = int(argv[argv.index("--toi-da") + 1]) if "--toi-da" in argv else 10 ** 9
+    workers = int(argv[argv.index("--luong") + 1]) if "--luong" in argv else 4
     redo = "--lai" in argv
-    n = 0
+    if "--soat-lai" in argv:                 # bỏ các trang không còn đạt luật hiện hành để viết lại trong lượt này
+        for lesson, idiom, meaning in thu.idioms():
+            page, path = done.get(idiom), thu.cache_path(idiom)
+            if page and os.path.exists(path) and stale(page, json.load(open(path))):
+                print("viết lại:", idiom, flush=True); del done[idiom]
+    todo = []
     for lesson, idiom, meaning in thu.idioms():
         if idiom in done and (done[idiom] is not None or not redo): continue
         path = thu.cache_path(idiom)
         if not os.path.exists(path): continue
         cache = json.load(open(path))
         if cache.get("loi"): continue
-        if n >= limit: break
+        todo.append((lesson, idiom, meaning, cache))
+    lock = threading.Lock()
+
+    def work(item):
+        lesson, idiom, meaning, cache = item
         why = []
-        try: done[idiom] = make(cache, meaning, why=why)
+        try: page = make(cache, meaning, why=why)
         except Exception as e:
-            print("lỗi", idiom, type(e).__name__, str(e)[:120], flush=True); continue
-        n += 1
-        json.dump(done, open(out_path, "w"), ensure_ascii=False, indent=1)
-        print(lesson, idiom, "→", (done[idiom] or {}).get("kind") or "KHÔNG CÓ trang (chưa xác minh)", "; ".join(why)[:300], flush=True)
+            print("lỗi", idiom, type(e).__name__, str(e)[:120], flush=True); return
+        with lock:
+            done[idiom] = page
+            json.dump(done, open(out_path + ".tmp", "w"), ensure_ascii=False, indent=1)
+            os.replace(out_path + ".tmp", out_path)
+        print(lesson, idiom, "→", (page or {}).get("kind") or "KHÔNG CÓ trang (chưa xác minh)", "; ".join(why)[:300] if not page else "", flush=True)
+
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(work, todo[:limit]))
 
 
 if __name__ == "__main__":

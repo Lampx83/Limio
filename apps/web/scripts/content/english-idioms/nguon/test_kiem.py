@@ -63,6 +63,13 @@ class Voice(unittest.TestCase):
             entry = dict(GOOD, paragraphs=[GOOD["paragraphs"][0], said + " " + GOOD["paragraphs"][1]])
             self.assertIn("sources", " | ".join(kiem.problems(entry, SRC, "break the ice")), said)
 
+    def test_the_text_may_not_describe_a_picture_it_has_not_seen(self):
+        for said in ("The picture shows a woman at a shop.", "In the image, a man pays.", "Look at the illustration above."):
+            entry = dict(GOOD, paragraphs=[GOOD["paragraphs"][0], said + " " + GOOD["paragraphs"][1]])
+            self.assertIn("picture", " | ".join(kiem.problems(entry, SRC, "break the ice")), said)
+        entry = dict(GOOD, paragraphs=[GOOD["paragraphs"][0], "The words paint a picture of cold weather. " + GOOD["paragraphs"][1]])
+        self.assertEqual(kiem.problems(entry, SRC, "break the ice"), [])
+
     def test_a_guess_is_allowed_only_if_a_source_makes_it(self):
         entry = dict(GOOD, paragraphs=[GOOD["paragraphs"][0], "People might have used it on ships. " + GOOD["paragraphs"][1]])
         self.assertIn("guess", " | ".join(kiem.problems(entry, SRC, "break the ice")))

@@ -66,6 +66,20 @@ class Support(unittest.TestCase):
             self.assertTrue(viet.judge_problems(r, PAGE, SOURCES))
 
 
+class Stale(unittest.TestCase):
+    PAGE = {"kind": "history", "title": "Breaking ice for boats", "paragraphs": GOOD["paragraphs"], "sources": [["The Phrase Finder", CACHE["pf"]["url"]]]}
+
+    def test_a_page_that_passes_today_s_rules_is_not_stale(self):
+        self.assertFalse(viet.stale(self.PAGE, CACHE))
+
+    def test_a_page_that_breaks_a_newer_rule_is_stale(self):
+        page = dict(self.PAGE, paragraphs=["The picture shows people breaking ice for boats. " + GOOD["paragraphs"][0], GOOD["paragraphs"][1]])
+        self.assertTrue(viet.stale(page, CACHE))
+
+    def test_a_page_whose_source_is_gone_is_stale(self):
+        self.assertTrue(viet.stale(self.PAGE, dict(CACHE, pf=None)))
+
+
 GOOD_JUDGE = {"sentences": [
     {"text": "Long ago the words were literal: people broke real ice so that boats could pass.", "quote": "to break ice for boats"},
     {"text": "Today we use them for a different kind of ice.", "quote": ""},
