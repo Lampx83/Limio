@@ -115,7 +115,8 @@ ASK_REAL = ("Look very carefully at this animation frame for things that could n
 
 # Câu hỏi chung bỏ sót trẻ ngồi sát lò sưởi (13/12/2026); hỏi riêng thì bắt được, nên chỉ hỏi cho cảnh có trẻ.
 ASK_FIRE = ("Look carefully at this animation frame for a burning fire. Answer with JSON only: "
-            '{"fire": <true only if there is a fireplace, open hearth or cooking stove with visible burning flames>}')
+            '{"fire": <true only if there is a fireplace, open hearth or cooking stove with visible burning flames AND a person is sitting or '
+            "standing right next to it, within arm's reach; false when the flames are across the room or in the background>}")
 
 
 # Câu hỏi chung chê cả hộp các-tông, bao vải, kiếm gỗ đồ chơi, gối đội trên đầu (15/12/2026: 43 trong 157 ảnh bị chê; bai708c-den vẽ lại 6 lần).
