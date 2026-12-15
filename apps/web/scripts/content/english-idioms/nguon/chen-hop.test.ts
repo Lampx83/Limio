@@ -66,6 +66,14 @@ describe("hộp nguồn gốc và Read more (hàm thuần)", () => {
     expect(html).toContain('<aside data-nguon-goc="1" style="x">tay</aside>');
   });
 
+  it("thành ngữ có dữ liệu nhưng nay không còn hộp (bị soát loại) thì hộp cũ bị gỡ, Read more giữ lại", () => {
+    const once = addBoxes(lesson, { "break the ice": history, "lend a hand": words }).html;
+    const { html } = addBoxes(once, { "break the ice": { more: history.more }, "lend a hand": words });
+    expect(html).not.toContain("Breaking ice for boats");
+    expect(html).toContain("Read more:");
+    expect(html.match(/data-nguon-goc=/g)).toHaveLength(1);
+  });
+
   it("chỉ có Read more (không có hộp) vẫn thêm được, và dòng AR cũ được giữ", () => {
     const withAr = lesson.replace("<p>a</p>", '<p>a</p><p data-parity="ar">AR line</p>');
     const { html } = addBoxes(withAr, { "break the ice": { more: history.more } });

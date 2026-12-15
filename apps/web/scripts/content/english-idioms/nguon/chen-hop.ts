@@ -47,7 +47,7 @@ export function addBoxes(html: string, entries: Record<string, Entry>): { html: 
     const entry = entries[name];
     if (!entry || (!entry.origin && !entry.more)) continue;
     let part = parts[k]!;
-    if (entry.origin) part = part.replace(OLD_BOX, "");
+    part = part.replace(OLD_BOX, "");   // có dữ liệu mà không có hộp: hộp cũ (đã bị soát loại) cũng phải gỡ
     if (entry.more) part = part.replace(OLD_MORE, "");
     const at = part.indexOf("<h2");
     const block = (entry.origin ? boxHtml(entry.origin) : "") + (entry.more ? moreHtml(entry.more) : "");

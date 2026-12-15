@@ -117,16 +117,22 @@ def stale(page, cache):
     return bool(kiem.problems({**page, "used": used or ["?"]}, srcs, cache["idiom"]))
 
 
-def rejudge(done, why=print):
+def rejudge(done, why=print, workers=8):
     """Trang đã viết nhưng không qua lượt soát câu-kèm-nguồn hiện hành (luật chặt hơn sau khi viết): bỏ khỏi `done` để viết lại. Trả số trang bỏ."""
-    dropped = 0
+    jobs = []
     for lesson, idiom, meaning in thu.idioms():
         page, path = done.get(idiom), thu.cache_path(idiom)
-        if not page or not os.path.exists(path): continue
-        srcs = kiem.letters(json.load(open(path)))
-        bad = judge_problems(_judge(judge_prompt(page, srcs)), page, srcs)
-        if bad:
-            why(f"soát lại, bỏ: {idiom} | {bad[0][:120]}"); del done[idiom]; dropped += 1
+        if page and os.path.exists(path): jobs.append((idiom, page, kiem.letters(json.load(open(path)))))
+
+    def check(job):
+        idiom, page, srcs = job
+        return idiom, judge_problems(_judge(judge_prompt(page, srcs)), page, srcs)
+
+    dropped = 0
+    with ThreadPoolExecutor(workers) as pool:
+        for idiom, bad in pool.map(check, jobs):
+            if bad:
+                why(f"soát lại, bỏ: {idiom} | {bad[0][:120]}"); done.pop(idiom, None); dropped += 1
     return dropped
 
 
