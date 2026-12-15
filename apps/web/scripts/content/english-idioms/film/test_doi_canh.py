@@ -36,6 +36,19 @@ class Check(unittest.TestCase):
                            (f"{TAGS['A']} waves while {TAGS['B']} stands on a wooden chair", "child")):
             self.assertIn(mark, " | ".join(self.problems(body)), body)
 
+    def test_a_short_name_next_to_the_full_one_is_a_second_mention(self):
+        # 15/12, bai707d-T: «The cat pushes a cart while the grandfather points …, while <ông đủ cụm> stands nearby, while <mèo đủ cụm> stands nearby»
+        a, b = TAGS["A"], TAGS["B"]
+        noun = lambda t: kiem_de.SHORT.split(t)[0].split()[-1]
+        why = " | ".join(self.problems(f"The {noun(b)} pushes a cart while the {noun(a)} points at cans, while {a} stands nearby, while {b} stands nearby"))
+        self.assertIn("{A} is described twice", why)
+        self.assertIn("{B} is described twice", why)
+
+    def test_a_short_name_alone_or_after_the_full_one_only_counts_once_each(self):
+        a, b = TAGS["A"], TAGS["B"]
+        self.assertEqual(self.problems(f"{a} waves while {b} claps"), [])
+        self.assertEqual(kiem_de.scene_problems(f"at the park, {a} waves to {b}; exactly two people", TAGS, 0, ()), [])
+
     def test_an_unnamed_extra_person_is_refused(self):
         # 15/12: «hands a bell to a small figure in the background … ; exactly two people» — đề đòi ba người mà bắt đếm hai
         for extra in ("a small figure in the background", "a crowd", "someone far away", "a friend", "another child", "a passer-by", "the boss", "a salesman", "a line of folks"):

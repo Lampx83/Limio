@@ -56,9 +56,15 @@ def scene_problems(img, tags, i, children=()):
     body, out = body_of(img, i), []
     if books.mark_bare(body) != body:
         out.append("a bare letter A, B or C is used instead of {A}, {B}, {C}")
+    nouns = [SHORT.split(t)[0].split()[-1].lower() for t in tags.values()]
+    bare = re.sub("|".join(re.escape(t) for t in sorted(tags.values(), key=len, reverse=True)), " ", body, flags=re.I)
     for k, tag in tags.items():
         named = len(re.findall(re.escape(tag) + r"(?!['’]s)", body, re.I))
         short = SHORT.split(tag)[0]
+        noun = short.split()[-1]
+        # «the cat» đứng riêng cạnh cụm đầy đủ cũng là nhắc lần hai: máy vẽ hai ông, hai mèo (bai707d-T, bai648c-P)
+        if named == 1 and nouns.count(noun.lower()) == 1 and re.search(rf"\bthe {re.escape(noun)}\b(?!['’]s)(?! (?:in|with|wearing) )", bare, re.I):
+            named = 2
         if named > 1:
             out.append("{%s} is described twice, so the picture gets an extra person: name {%s} exactly once" % (k, k))
         elif not named and i != 2 and short.lower() not in body.lower():
