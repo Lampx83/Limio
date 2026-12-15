@@ -18,6 +18,7 @@ from toi_luot import mon_duoc_lam   # admin chọn giáo trình và món cho má
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
+import book_plan
 import books
 import gop_y
 import kiem_de
@@ -270,6 +271,11 @@ def reviewer_hint(key):
     return f" {hint}" if hint else ""
 
 
+def adults_first(who):
+    """Người lớn lên trước, trẻ em và con vật giữ nguyên thứ tự phía sau."""
+    return sorted(who, key=lambda w: (book_plan.AGE.get(books.base(w)) or 0) < 13)
+
+
 def frame_parts(key):
     """Lời tả và ảnh mẫu (tối đa 3, ảnh đầu quyết định khổ) của một khung phim bài: dùng chung cho 232 và hàng Vidgen."""
     if is_outfit(key):                                              # chân dung đổi trang phục: một ảnh mẫu là chân dung gốc
@@ -289,6 +295,10 @@ def frame_parts(key):
     # không thì máy vẽ ra người lạ mà máy soát (chỉ đếm đầu) vẫn cho đạt (14/12/2026).
     img = books.once(img, c["who"] or (shots[1]["who"] if len(shots) > 1 else []))
     who = c["who"] or ([] if ref or len(shots) < 2 else shots[1]["who"])
+    # Chân dung trẻ đứng đầu, máy hay giữ đứa trẻ đó rồi vẽ thêm đứa nữa (thử 15/12, 40 cặp: đạt 29 → 34). Người lớn đứng đầu lại có lúc
+    # bị nhân đôi, nên chỉ xen kẽ hai thứ tự sau khi khung đã trượt vì thừa người; khung sửa từ ảnh trước thì chưa thử, giữ nguyên.
+    if not ref and entry.get("thua", 0) % 2:
+        who = adults_first(who)
     refs = ([path_of(f"{film}-{ref}")] if ref else []) + [path_of("nv_" + w) for w in who]
     # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
     # Chỉ tả điều muốn thấy: câu phủ định («never bushy, curly or frizzy») làm mô hình vẽ ngược (râu xoăn dài, tóc bung, 08/12)
