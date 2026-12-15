@@ -11,6 +11,8 @@ Lời thầy Lâm 15/12/2026: «Video 4 phim chưa có, nhưng nếu đã có c�
 5. Ảnh vẽ lại hay clip mới đạt thì dấu (`fingerprint`) đổi: tự dựng lại, gửi lại, thay video trong bài. Không cần chạy tay.
 6. Bài chỉ có một phần thành ngữ có video thì phần còn lại giữ tranh; xong dần khi khung đạt thêm. Thành ngữ không có mục trong bài (tên khác) ghi ở `video/missing-anh.json` trên 224.
 
+7. Bố cục mục (thầy 16/12/2026): phim ngay dưới tên thành ngữ và IPA; mục có phim thì ảnh màu nước xuống ngay sau Examples (trước Practice tip), mục chưa có phim giữ ảnh ở chỗ cũ. Hàm thuần `video/arrange.ts` (`pictureBelow`) chỉ đụng khung phim và khung ảnh có dấu `data-lk-picture="below"`, khối của việc khác (Behind the words, Read more…) giữ nguyên; chạy lại không nhân đôi, ảnh dưới dựng lại từ `data-picture` của phim. `placeSome` gọi nó, và cron 15 phút `video/arrange-pictures.ts` (224) áp cho cả khoá (có Book 1), bản cũ ở `video/backups/bocuc-*.json`.
+
 ## Đường đi
 
 | Máy | Việc | Chạy |

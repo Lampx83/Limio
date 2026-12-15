@@ -1,3 +1,5 @@
+import { pictureBelow } from "./arrange";
+
 /** Đặt video tiếng Anh vào một bài English Idioms (hàm thuần): mỗi mục thành ngữ một Video nhà Rosie thay tranh, video mở bài ở đầu bài. */
 export type Film = { key: string; idiom: string; url: string; track: string; poster: string };
 
@@ -54,7 +56,7 @@ export function placeSome(html: string, films: Film[]): { html: string; placed: 
     parts[at] = withPlayer(parts[at]!, film, at - 1, true);
     placed.push(film.key);
   }
-  return { html: parts.join(""), placed, missing };
+  return { html: pictureBelow(parts.join("")).html, placed, missing };     // phim ở trên, ảnh màu nước xuống sau Examples (arrange.ts)
 }
 
 /** Tranh của một mục gắn sau video: không hiện thêm hình, chỉ làm tranh cho bài tập. `at`: chỗ ngay sau khung video. null: mục chưa có video. */
