@@ -246,14 +246,15 @@ def dependents(key):
 
 
 def extra_people(problem):
-    m = re.match(r"người: thấy (\d+), kịch bản (\d+)", problem)
+    """Thừa người hay thừa con vật: cả hai đều do ảnh mẫu mang sẵn (bai715a-T: F có hai chó nên T luôn hai chó)."""
+    m = re.match(r"(?:người|con vật): thấy (\d+), kịch bản (\d+)", problem)
     return bool(m and int(m.group(1)) > int(m.group(2)))
 
 
 def same_reason(before, now):
     """Hai lượt trượt liền cùng lý do mà gieo lại ít khi cứu được: thừa người, sai số con vật, trẻ em trong cảnh nguy hiểm."""
     def kinds(problems):
-        return {"người" if extra_people(p) else "con vật" if p.startswith("con vật") else "trẻ em" if p == DANGER else None for p in problems} - {None}
+        return {"con vật" if p.startswith("con vật") else "người" if extra_people(p) else "trẻ em" if p == DANGER else None for p in problems} - {None}
     return bool(kinds(before) & kinds(now))
 
 

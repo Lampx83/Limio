@@ -579,6 +579,15 @@ class ExtraPeopleAreCounted(unittest.TestCase):
         self.record(state, ["người: thấy 3, kịch bản 2"])
         self.assertEqual(self.record(state, ["người: thấy 2, kịch bản 1"])["thua"], 2)
 
+    def test_extra_animals_count_too(self):
+        # 15/12, bai715a-T: ảnh mẫu F có hai chó, kịch bản T một chó; sáu lượt cùng sửa từ ảnh mẫu F đó, lượt nào cũng hai chó
+        state = {}
+        self.record(state, ["con vật: thấy 2, kịch bản 1"])
+        self.assertEqual(self.record(state, ["con vật: thấy 3, kịch bản 1"])["thua"], 2)
+
+    def test_missing_animals_do_not_count(self):
+        self.assertNotIn("thua", self.record({}, ["con vật: thấy 0, kịch bản 1"]))
+
     def test_missing_people_and_other_faults_do_not_count(self):
         entry = self.record({}, ["người: thấy 1, kịch bản 2", "thừa tay (một người có hơn hai bàn tay)"])
         self.assertNotIn("thua", entry)
