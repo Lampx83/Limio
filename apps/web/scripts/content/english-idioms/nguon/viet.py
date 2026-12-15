@@ -57,7 +57,7 @@ def _sentences(paragraphs):
 
 # a sentence with one of these says something about the history or spread of the phrase, so it needs words from a source
 CLAIM = re.compile(r"\b(\d{3,4}s?|centur|ago|old|oldest|early|earliest|first|originally|origin|began|started|came|comes|dates?|dated|recorded|known|common|popular|widely|"
-                   r"spread|used by|wrote|written|said|called|named|invented|translation|book|diary|letter|story|stories|sailors|soldiers)\b", re.I)
+                   r"spread|used by|wrote|written|said|called|named|invented|translation|book|diary|letter|story|stories|sailors|soldiers|became|become|meant|once|over time|later|earlier|formerly|previously|in the past|long ago|older|until|mid-\d+|after that|before that)\b", re.I)
 
 
 def judge_problems(reply, entry, sources):
@@ -117,12 +117,28 @@ def stale(page, cache):
     return bool(kiem.problems({**page, "used": used or ["?"]}, srcs, cache["idiom"]))
 
 
+def rejudge(done, why=print):
+    """Trang đã viết nhưng không qua lượt soát câu-kèm-nguồn hiện hành (luật chặt hơn sau khi viết): bỏ khỏi `done` để viết lại. Trả số trang bỏ."""
+    dropped = 0
+    for lesson, idiom, meaning in thu.idioms():
+        page, path = done.get(idiom), thu.cache_path(idiom)
+        if not page or not os.path.exists(path): continue
+        srcs = kiem.letters(json.load(open(path)))
+        bad = judge_problems(_judge(judge_prompt(page, srcs)), page, srcs)
+        if bad:
+            why(f"soát lại, bỏ: {idiom} | {bad[0][:120]}"); del done[idiom]; dropped += 1
+    return dropped
+
+
 def main(argv):
     out_path = os.path.join(thu.OUT, "nguon-goc.json")
     done = json.load(open(out_path)) if os.path.exists(out_path) else {}
     limit = int(argv[argv.index("--toi-da") + 1]) if "--toi-da" in argv else 10 ** 9
     workers = int(argv[argv.index("--luong") + 1]) if "--luong" in argv else 4
     redo = "--lai" in argv
+    if "--soat-cau" in argv:                 # soát lại từng câu của các trang đã viết theo luật hiện hành (1 lần hỏi Qwen mỗi trang)
+        print("bỏ", rejudge(done), "trang", flush=True)
+        json.dump(done, open(out_path, "w"), ensure_ascii=False, indent=1)
     if "--soat-lai" in argv:                 # bỏ các trang không còn đạt luật hiện hành để viết lại trong lượt này
         for lesson, idiom, meaning in thu.idioms():
             page, path = done.get(idiom), thu.cache_path(idiom)

@@ -51,6 +51,13 @@ class Support(unittest.TestCase):
         r = self.reply(("The use is quite old.", "Samuel Butler used it in 1664."), ("It was recorded in 1579 in a translation of Plutarch.", "1579 translation of Plutarch"), ("Easy here means gentle.", ""))
         self.assertEqual(len(viet.judge_problems(r, PAGE, SOURCES)), 1)
 
+    def test_a_made_up_story_of_how_the_phrase_changed_needs_a_quote_even_without_a_year(self):
+        page = {"paragraphs": ["Over time, the ends became the money left at the start of a pay period."]}
+        sources = {"A": "make ends meet: to have just enough money."}
+        for said in ("Over time, the ends became the money left at the start of a pay period.",):
+            r = {"sentences": [{"text": said, "quote": ""}]}
+            self.assertEqual(len(viet.judge_problems(r, page, sources)), 1)
+
     def test_a_sentence_the_check_never_mentions_fails(self):
         r = self.reply(("The use is quite old.", "The figurative use is quite old"), ("Easy here means gentle.", ""))
         bad = viet.judge_problems(r, PAGE, SOURCES)
