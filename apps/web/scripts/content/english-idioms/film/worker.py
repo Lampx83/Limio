@@ -152,10 +152,19 @@ def seed_of(key):
     return RETAKE.get(key, seeds.get(key, soat.SEED))
 
 
+MD5_CACHE = {}                                                      # đường dẫn → ((mtime_ns, kích thước), md5): serve_keys hỏi md5 hơn 3.000 ảnh mỗi vòng
+
+
 def md5(key):
     path = path_of(key)
-    if not os.path.exists(path): return None
-    with open(path, "rb") as f: return hashlib.md5(f.read()).hexdigest()
+    try: info = os.stat(path)
+    except OSError: return None
+    stamp = (info.st_mtime_ns, info.st_size)
+    cached = MD5_CACHE.get(path)
+    if cached and cached[0] == stamp: return cached[1]
+    with open(path, "rb") as f: digest = hashlib.md5(f.read()).hexdigest()
+    MD5_CACHE[path] = (stamp, digest)
+    return digest
 
 
 def prompt_for(s):
