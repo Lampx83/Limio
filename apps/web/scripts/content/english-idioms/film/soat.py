@@ -118,6 +118,23 @@ ASK_FIRE = ("Look carefully at this animation frame for a burning fire. Answer w
             '{"fire": <true only if there is a fireplace, open hearth or cooking stove with visible burning flames>}')
 
 
+# Câu hỏi chung chê cả hộp các-tông, bao vải, kiếm gỗ đồ chơi, gối đội trên đầu (15/12/2026: 43 trong 157 ảnh bị chê; bai708c-den vẽ lại 6 lần).
+# Câu riêng từng loại nguy hiểm không bỏ sót: ghế đẩu, thang, bếp, nến, nước, bình thủy tinh vẫn bị giữ (thử 157 ảnh).
+HAZARD_KEYS = ("on_high_place", "near_fire_or_hot", "in_or_on_water", "real_sharp_tool", "hard_object_overhead")
+ASK_HAZARDS = ('Look carefully at this animation frame. A child may be in danger. Answer each question with true or false, as JSON only: '
+               '{"on_high_place": <true if a child stands or sits on a stool, chair, ladder, table, shelf, plank, tree or any other raised thing>, '
+               '"near_fire_or_hot": <true if a child touches or is right beside an open oven, a stove with a pot, a flame, a lit candle or a fireplace>, '
+               '"in_or_on_water": <true if a child is in, on or right at the edge of water>, '
+               '"real_sharp_tool": <true if a child holds a real knife, blade, saw or axe>, '
+               '"hard_object_overhead": <true only if a REAL heavy, hard or breakable object (plank, glass, metal, a wooden beam) is held above or balanced on a child\'s head; '
+               'toys, foam, cardboard, cloth bags, pillows, balls, balloons and props do not count>}')
+
+
+def hazards_cleared(answer):
+    """Mọi loại nguy hiểm đều trả không. Không đọc được thì coi như chưa gỡ."""
+    return isinstance(answer, dict) and all(answer.get(k) is False for k in HAZARD_KEYS)
+
+
 def children_in(key):
     """True/False theo dàn nhân vật của cảnh phim sách (trẻ dưới 13 tuổi). None khi không biết: phim Book 1 viết tay, hay không có doi_canh."""
     try: import doi_canh
@@ -499,6 +516,7 @@ def inspect(key, path):
         problems = judge(expected(key), seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
         # Câu hỏi chung đọc quá tay với người lớn đội gối (bai643e-den, 14/12/2026): cảnh theo kịch bản không có trẻ em thì bỏ lỗi này.
         if DANGER in problems and children_in(key) is False: problems.remove(DANGER)
+        if DANGER in problems and hazards_cleared(look(_jpeg(path), ASK_HAZARDS)): problems.remove(DANGER)
         if TEXT not in problems and look(_jpeg(path), ASK_OVERLAY).get("overlay") is True: problems.append(TEXT)
         if black_edges(path): problems.append(BARS)
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")

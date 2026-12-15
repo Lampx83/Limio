@@ -513,6 +513,37 @@ class FireNearChild(unittest.TestCase):
         self.assertNotIn(soat.DANGER, self.inspect(True, False))
 
 
+class ToysAreNotDanger(unittest.TestCase):
+    """15/12: câu hỏi chung chê cả hộp các-tông, bao vải, kiếm gỗ đồ chơi đội trên đầu; khung vẽ lại 4–6 lần (bai708c-den, bai713a-den).
+    Chê «trẻ em nguy hiểm» chỉ được gỡ khi câu hỏi riêng từng loại nguy hiểm đều trả không."""
+    CLEAR = dict(on_high_place=False, near_fire_or_hot=False, in_or_on_water=False, real_sharp_tool=False, hard_object_overhead=False)
+
+    def inspect(self, hazards):
+        import doi_canh
+        answer = {"people": 1, "animals": 0, "hands": [], "child_in_danger": True}
+        def look(jpeg, question=soat.ASK):
+            if question == soat.ASK_FIRE: return {"fire": False}
+            if question == soat.ASK_HAZARDS: return hazards
+            return dict(answer)
+        with mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
+             mock.patch.object(soat, "black_edges", lambda path: False), mock.patch.object(soat, "arthur_capless", lambda *a: False), \
+             mock.patch.object(soat, "arthur_bushy", lambda *a: False), mock.patch.object(doi_canh, "split", lambda key: ("bai999z", 0)), \
+             mock.patch.object(doi_canh, "find", lambda code: (None, None, {})), mock.patch.object(doi_canh, "children_of", lambda film, i: ("A",)), \
+             mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(1)}):
+            return soat.inspect("bai999z-den", "x.png")
+
+    def test_a_toy_on_the_head_with_no_real_hazard_is_cleared(self):
+        self.assertNotIn(soat.DANGER, self.inspect(dict(self.CLEAR)))
+
+    def test_every_kind_of_hazard_still_fails_the_picture(self):
+        for kind in self.CLEAR:
+            self.assertIn(soat.DANGER, self.inspect(dict(self.CLEAR, **{kind: True})), kind)
+
+    def test_an_answer_that_cannot_be_read_keeps_the_failure(self):
+        for bad in ({}, {"on_high_place": False}, dict(self.CLEAR, in_or_on_water="false"), None):
+            self.assertIn(soat.DANGER, self.inspect(bad), bad)
+
+
 class ChildDangerNeedsAChild(unittest.TestCase):
     """Cảnh theo kịch bản không có trẻ em thì không thể «trẻ em trong cảnh nguy hiểm» (14/12/2026: bai643e-den, hai phụ nữ đội gối, bị loại)."""
 
