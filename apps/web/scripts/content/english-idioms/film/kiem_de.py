@@ -51,28 +51,8 @@ def body_of(img, i):
     return body.split("nobody else: ", 1)[-1] if i == 2 else body
 
 
-# Con vật là đồ chơi, hình vẽ hay hình dáng của đồ vật thì máy soát không đếm
-FAKE_BEFORE = r"(?:hot(?= dog)|teddy|like|toy|soft|plush|stuffed|balloon|wooden|paper|painted|cardboard|clay|rubber|ceramic|inflatable|(?:shaped|looks?) like|(?:drawing|picture|painting|statue) of)"
-FAKE_AFTER = r"(?:[- ]shaped|[- ](?:toy|costume|mask|sticker|drawing|picture|statue|figurine|puppet|kite|balloon|slippers|bowl|net)| pond| (?=(?:under|down|behind)\b))"
-
-
-def extra_animals(rest, tags):
-    """Con vật có mặt trong lời tả mà không phải nhân vật: «beetle» trong «barks at a beetle»."""
-    from book_gen import ANIMAL_WORDS                                 # nhập tại chỗ: book_gen nhập ngược lại kiem_de
-    cast = set(re.findall(r"[a-z]+", " ".join(tags.values()).lower()))
-    for kind in ("dog", "cat", "parrot", "pony"):                     # «the dog» sau nhãn «the scruffy mongrel …» vẫn là nhân vật
-        words_of = books.PET_WORDS[kind].split()
-        if cast & set(words_of):
-            cast.update(words_of)
-    rest = re.sub(r"^(?:in|at|on|inside|outside) [^,]+,", " ", rest.strip(), flags=re.I)          # «by the duck pond» là tên nơi chốn
-    one = "(?:%s)" % "|".join(sorted(ANIMAL_WORDS, key=len, reverse=True))          # bỏ đúng tới con vật, không dừng ở chữ đứng trước
-    text = re.sub(rf"\b{FAKE_BEFORE}\s+(?:an? |the )?(?:[\w-]+\s+){{0,2}}?{one}\b|\b{one}(?:'s)?{FAKE_AFTER}\b", " ", rest.lower())
-    return sorted(set(re.findall(r"[a-z]+", text)) & ANIMAL_WORDS - cast)
-
-
-def scene_problems(img, tags, i, children=(), spare=None):
-    """Chỗ khiến khung khó đạt, viết cho Qwen đọc. `tags`: {A/B/C: nhãn nhân vật}; `children`: chữ của nhân vật trẻ em;
-    `spare`: số con vật ngoài dàn mà phim cho phép đếm (không truyền thì không xét)."""
+def scene_problems(img, tags, i, children=()):
+    """Chỗ khiến khung khó đạt, viết cho Qwen đọc. `tags`: {A/B/C: nhãn nhân vật}; `children`: chữ của nhân vật trẻ em."""
     body, out = body_of(img, i), []
     if books.mark_bare(body) != body:
         out.append("a bare letter A, B or C is used instead of {A}, {B}, {C}")
@@ -88,8 +68,6 @@ def scene_problems(img, tags, i, children=(), spare=None):
         rest = re.sub(re.escape(tag), " ", rest, flags=re.I)
     if EXTRA.search(rest):
         out.append("someone without a name is described («%s»): nobody else is in the picture, not even in the background" % EXTRA.search(rest).group(0))
-    if spare is not None and len(extra_animals(rest, tags)) > spare:
-        out.append("an extra animal is described (%s) that the picture count does not allow: remove it or use a toy" % ", ".join(extra_animals(rest, tags)))
     if MOTION.search(body):
         out.append("a still picture shows one single moment: no «then» or «again», no sequence of actions")
     if children and DANGER.search(body):
