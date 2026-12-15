@@ -275,6 +275,56 @@ class Cap(unittest.TestCase):
         self.assertFalse(doi_canh.due("bai609a-T", twice))          # cảnh ba đổi cách khác trước: bỏ ảnh khung trước (worker.frame_parts)
 
 
+class ExtraAnimals(unittest.TestCase):
+    """15/12: «barks at a beetle … ; exactly one person and one dog» — máy soát đếm con bọ là con vật thứ hai."""
+    TAGS = {"A": "the tiny boy in a green hoodie", "B": "the scruffy mongrel with a blue bandana"}
+
+    def why(self, body, spare=0):
+        return kiem_de.scene_problems(f"in a barn, {body}; exactly one person and one dog", self.TAGS, 0, (), spare)
+
+    def test_an_animal_the_count_leaves_no_room_for_is_refused(self):
+        why = self.why(f"{self.TAGS['A']} rolls a rock and {self.TAGS['B']} barks at a beetle")
+        self.assertTrue(any("beetle" in w for w in why), why)
+
+    def test_toys_drawings_and_the_cast_pet_are_not_extra_animals(self):
+        for thing in ("a toy bear", "a soft plush rabbit", "a balloon dog", "a dog-shaped cushion", "a bottle shaped like a snake",
+                      "a drawing of a big fish", "a toy that looks like a horse", "the dog's bowl"):
+            self.assertEqual(self.why(f"{self.TAGS['A']} shows {self.TAGS['B']} {thing}"), [], thing)
+
+    def test_words_that_only_look_like_animals_are_left_alone(self):
+        A, B = self.TAGS["A"], self.TAGS["B"]
+        for body in (f"{A} holds a hot dog beside {B}", f"{A} and {B} hug a blue teddy bear", f"{A} shakes like a wet duck beside {B}",
+                     f"{A} ducks under a soft ring beside {B}", f"{A} swings a butterfly net beside {B}"):
+            self.assertEqual(self.why(body), [], body)
+
+    def test_the_name_of_the_place_is_not_an_animal_in_the_picture(self):
+        why = kiem_de.scene_problems(f"at the park by the duck pond, {self.TAGS['A']} and {self.TAGS['B']} wave; exactly one person and one dog", self.TAGS, 0, (), 0)
+        self.assertEqual(why, [])
+
+    def test_the_cast_pet_named_by_its_species_is_not_extra(self):
+        # nhãn chỉ nói «mongrel», câu sau nhắc «the dog»: vẫn là nhân vật
+        self.assertEqual(self.why(f"{self.TAGS['A']} laughs and pats the dog while {self.TAGS['B']} jumps"), [])
+
+    def test_an_animal_the_count_allows_is_fine(self):
+        self.assertEqual(self.why(f"{self.TAGS['A']} and {self.TAGS['B']} watch a sleeping cat", spare=1), [])
+
+    def test_without_a_count_nothing_is_checked(self):
+        self.assertEqual(self.why(f"{self.TAGS['A']} and {self.TAGS['B']} watch a beetle", spare=None), [])
+
+    def test_the_stock_check_passes_the_film_count(self):
+        shot = dict(who=["alfie_b2", "biscuit_b2"], ref=None, img=f"in a barn, {self.TAGS['A']} and {self.TAGS['B']} watch a beetle; exactly one person and one dog",
+                    before="x", after="y", en="z")
+        data = {2: dict(outfits={"alfie": {"tag": self.TAGS["A"]}, "biscuit": {"tag": self.TAGS["B"]}},
+                        films={"bai606a": dict(idiom="leave no stone unturned", shots=[shot] * 4, heads=[[1, 1]] * 4)})}
+        load = books.load
+        books.load = lambda *a, **k: data
+        try:
+            found = [why for key, why in doi_canh.flagged() if key == "bai606a-den"]
+        finally:
+            books.load = load
+        self.assertTrue(found and any("beetle" in w for w in found[0]), found)
+
+
 class PlainPlace(unittest.TestCase):
     """13/12/2026: nơi công cộng làm máy vẽ tự thêm biển chữ méo; đổi nơi chốn thì sạch 9/10, đổi hạt giống hay dặn «biển trơn» thì không."""
 
