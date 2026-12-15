@@ -1,0 +1,215 @@
+"""Chạy: python3 -m unittest test_build_anh (trong thư mục video). Video thành ngữ Book 2+ dựng từ clip đã đạt hoặc 4 ảnh phim; không gọi mạng, không dựng."""
+import ast, hashlib, json, os, sys, tempfile, types, unittest
+
+fake = types.ModuleType("vidgen")
+fake.call = lambda *a, **k: None
+sys.modules.setdefault("vidgen", fake)
+
+import build_anh as b
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def film(n=4):
+    return {"idiom": "out of shape", "hl": "x", "en": "unfit",
+            "shots": [{"en": f"Line {i}.", "voice": "a cheerful little American girl, bright clear voice"} for i in range(1, n + 1)]}
+
+
+class Stage:
+    """Thư mục out-b giả: khung, clip và bản soát."""
+    def __init__(self):
+        self.dir = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.dir, "khung-bai")); os.makedirs(os.path.join(self.dir, "clips"))
+        self.verdicts = {}
+
+    def put(self, key, ok=True, human=False, data=None, stale=False):
+        is_clip = key.rsplit("-", 1)[1][0] == "c"
+        path = os.path.join(self.dir, "clips" if is_clip else "khung-bai", key + (".mp4" if is_clip else ".png"))
+        data = data or key.encode()
+        with open(path, "wb") as f: f.write(data)
+        digest = hashlib.md5(b"other" if stale else data).hexdigest()
+        self.verdicts[key] = {"ok": ok, "md5": digest, **({"human": True} if human else {})}
+        return path
+
+    def frames(self, code, **kw):
+        for part in b.FRAMES: self.put(f"bai{code}-{part}", **kw)
+
+
+class ScenesTest(unittest.TestCase):
+    def test_four_passed_frames_make_four_picture_scenes(self):
+        s = Stage(); s.frames("606a")
+        scenes, why = b.scenes_of("606a", film(), s.verdicts, s.dir)
+        self.assertIsNone(why)
+        self.assertEqual([x["kind"] for x in scenes], ["image"] * 4)
+        self.assertEqual([x["en"] for x in scenes], ["Line 1.", "Line 2.", "Line 3.", "Line 4."])
+        self.assertTrue(scenes[0]["path"].endswith("bai606a-den.png"))
+
+    def test_a_passed_clip_replaces_the_picture_of_its_scene_only(self):
+        s = Stage(); s.frames("606a"); s.put("bai606a-c2")
+        scenes, _ = b.scenes_of("606a", film(), s.verdicts, s.dir)
+        self.assertEqual([x["kind"] for x in scenes], ["image", "clip", "image", "image"])
+        self.assertTrue(scenes[1]["path"].endswith("bai606a-c2.mp4"))
+
+    def test_a_clip_that_did_not_pass_is_not_used(self):
+        s = Stage(); s.frames("606a"); s.put("bai606a-c1", ok=False); s.put("bai606a-c3", stale=True)
+        scenes, _ = b.scenes_of("606a", film(), s.verdicts, s.dir)
+        self.assertEqual([x["kind"] for x in scenes], ["image"] * 4)
+
+    def test_a_clip_whose_frame_did_not_pass_is_not_used_either(self):
+        s = Stage(); s.frames("606a"); s.put("bai606a-T", ok=False); s.put("bai606a-c3")
+        scenes, why = b.scenes_of("606a", film(), s.verdicts, s.dir)
+        self.assertIsNone(scenes)
+        self.assertIn("T", why)
+
+    def test_a_missing_or_failed_or_redrawn_frame_skips_the_idiom_and_says_which(self):
+        for broken in ("failed", "stale", "missing"):
+            s = Stage(); s.frames("606a")
+            if broken == "failed": s.put("bai606a-F", ok=False)
+            if broken == "stale": s.put("bai606a-F", stale=True)
+            if broken == "missing": os.remove(os.path.join(s.dir, "khung-bai", "bai606a-F.png"))
+            scenes, why = b.scenes_of("606a", film(), s.verdicts, s.dir)
+            self.assertIsNone(scenes, broken)
+            self.assertIn("F", why, broken)
+
+    def test_a_film_that_does_not_have_four_shots_is_skipped(self):
+        s = Stage(); s.frames("606a")
+        scenes, why = b.scenes_of("606a", film(3), s.verdicts, s.dir)
+        self.assertIsNone(scenes)
+        self.assertIn("4", why)
+
+
+class FingerprintTest(unittest.TestCase):
+    def prints(self, stage, f=None):
+        scenes, _ = b.scenes_of("606a", f or film(), stage.verdicts, stage.dir)
+        return b.fingerprint(f or film(), scenes)
+
+    def test_same_material_same_print(self):
+        s = Stage(); s.frames("606a")
+        self.assertEqual(self.prints(s), self.prints(s))
+
+    def test_a_redrawn_frame_changes_it(self):
+        s = Stage(); s.frames("606a"); before = self.prints(s)
+        s.put("bai606a-T", data=b"new picture")
+        self.assertNotEqual(before, self.prints(s))
+
+    def test_a_clip_arriving_changes_it(self):
+        s = Stage(); s.frames("606a"); before = self.prints(s)
+        s.put("bai606a-c4")
+        self.assertNotEqual(before, self.prints(s))
+
+    def test_another_line_or_voice_or_idiom_name_changes_it(self):
+        s = Stage(); s.frames("606a"); before = self.prints(s)
+        for change in (lambda f: f["shots"][0].update(en="Other."), lambda f: f["shots"][1].update(voice="a booming cheerful American market trader"),
+                       lambda f: f.update(idiom="in shape")):
+            f = film(); change(f)
+            self.assertNotEqual(before, self.prints(s, f))
+
+
+class TimingTest(unittest.TestCase):
+    def test_a_scene_lasts_as_long_as_the_line_plus_room_but_never_under_the_minimum(self):
+        self.assertEqual(b.scene_seconds(1.0), b.MIN_SCENE)
+        self.assertAlmostEqual(b.scene_seconds(6.0), b.LEAD + 6.0 + b.TAIL)
+
+    def test_cues_follow_each_other_without_a_gap(self):
+        self.assertEqual(b.cue_times([4.0, 5.5, 10.0]), [(0.0, 4.0), (4.0, 9.5), (9.5, 19.5)])
+
+    def test_vtt_has_one_numbered_cue_per_scene_in_webvtt_clock_format(self):
+        text = b.vtt(["a", "b"], [(0.0, 4.0), (4.0, 69.5)])
+        self.assertEqual(text, "WEBVTT\n\n1\n00:00:00.000 --> 00:00:04.000\na\n\n2\n00:00:04.000 --> 00:01:09.500\nb\n")
+
+    def test_the_web_branching_needs_at_least_three_cues_and_gets_four(self):
+        text = b.vtt(["a", "b", "c", "d"], b.cue_times([4, 4, 4, 4]))
+        self.assertEqual(text.count("-->"), 4)
+
+
+class RenderTest(unittest.TestCase):
+    def scenes(self, kinds):
+        return [{"kind": k, "path": f"/x/{i}.{'mp4' if k == 'clip' else 'png'}", "md5": "m", "en": f"L{i}", "voice": "a cheerful little American girl, bright clear voice"}
+                for i, k in enumerate(kinds)]
+
+    def test_one_ffmpeg_command_joins_all_four_scenes_and_ends_with_the_output(self):
+        scenes = self.scenes(["image", "clip", "image", "image"])
+        cmd = b.render_command(scenes, ["/w/0.wav", None, "/w/2.wav", "/w/3.wav"], [4.0, 10.0, 4.5, 4.0], "/o/x.mp4")
+        text = " ".join(cmd)
+        self.assertEqual(cmd[0], "ffmpeg"); self.assertEqual(cmd[-1], "/o/x.mp4")
+        self.assertEqual(cmd.count("-i"), 3 * 2 + 1)                  # ba cảnh ảnh (ảnh + tiếng) và một clip
+        self.assertIn("concat=n=4:v=1:a=1[v][a]", text)
+        self.assertIn("-map [v] -map [a]", text)
+
+    def test_a_picture_scene_zooms_over_exactly_its_own_frames_and_a_clip_scene_does_not(self):
+        scenes = self.scenes(["image", "clip", "image", "image"])
+        cmd = b.render_command(scenes, ["/w/0.wav", None, "/w/2.wav", "/w/3.wav"], [4.0, 10.0, 4.5, 4.0], "/o/x.mp4")
+        graph = cmd[cmd.index("-filter_complex") + 1]
+        self.assertEqual(graph.count("zoompan"), 3)
+        self.assertIn("d=96", graph)                                  # 4 giây × 24 hình
+        self.assertIn("d=108", graph)                                 # 4,5 giây
+        self.assertIn("atrim=0:10.000", graph)                        # tiếng clip cắt đúng thời lượng hình, khỏi lệch khi nối
+
+    def test_clip_sound_is_brought_to_the_level_of_the_read_lines_and_nothing_goes_through_loudnorm(self):
+        scenes = self.scenes(["clip", "image", "image", "image"])
+        scenes[0]["gain"] = 4.5
+        cmd = b.render_command(scenes, [None, "/w/1.wav", "/w/2.wav", "/w/3.wav"], [10.0, 4.0, 4.0, 4.0], "/o/x.mp4")
+        graph = cmd[cmd.index("-filter_complex") + 1]
+        self.assertIn("volume=4.5dB,alimiter=limit=0.9", graph)
+        self.assertNotIn("loudnorm", graph)
+
+    def test_gain_is_limited(self):
+        self.assertEqual(b.gain_for(-22.0), 0.0)
+        self.assertEqual(b.gain_for(-30.0), 8.0)
+        self.assertEqual(b.gain_for(-50.0), 10.0)
+        self.assertEqual(b.gain_for(-5.0), -10.0)
+
+    def test_the_voice_is_delayed_by_the_lead_and_pitched_with_the_character(self):
+        scenes = self.scenes(["image"] * 4)
+        graph = b.render_command(scenes, ["/w/%d.wav" % i for i in range(4)], [4.0] * 4, "/o/x.mp4")
+        text = " ".join(graph)
+        self.assertIn("rubberband=pitch=1.24", text)
+        self.assertIn(f"adelay={int(b.LEAD * 1000)}:all=1", text)
+
+
+class VoicesTest(unittest.TestCase):
+    def test_every_voice_of_every_book_has_a_vidgen_voice(self):
+        found = set()
+        folder = os.path.join(HERE, "..", "film", "books")
+        for name in os.listdir(folder):
+            if name.endswith(".json"):
+                with open(os.path.join(folder, name)) as f:
+                    for entry in json.load(f)["films"].values():
+                        found |= {shot["voice"] for shot in entry["shots"]}
+        self.assertEqual(sorted(found - set(b.VOICES)), [])
+
+    def test_the_table_is_the_one_the_short_videos_use(self):
+        """Cùng một nhân vật phải cùng một giọng ở video ngang và video dọc."""
+        with open(os.path.join(HERE, "..", "short", "anh.py"), encoding="utf-8") as f:
+            tree = ast.parse(f.read())
+        theirs = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "VOICES")
+        self.assertEqual(b.VOICES, theirs)
+
+    def test_an_unknown_voice_is_a_skip_not_a_crash(self):
+        with self.assertRaises(b.Skip): b.voice_for("a mysterious stranger")
+
+
+class OrderTest(unittest.TestCase):
+    def test_idioms_with_human_checked_frames_go_first_then_by_lesson(self):
+        s = Stage(); s.frames("607a"); s.frames("606a"); s.frames("606b", human=True)
+        found = {f"606a": film(), "606b": film(), "607a": film()}
+        order = b.order_of(list(found), s.verdicts)
+        self.assertEqual(order, ["606b", "606a", "607a"])
+
+
+class StateTest(unittest.TestCase):
+    def test_retry_after_three_failures_waits_three_hours(self):
+        self.assertTrue(b.may_build({"tries": 2, "failed_at": 999}, 1000))
+        self.assertFalse(b.may_build({"tries": 5, "failed_at": 1000}, 1060))
+        self.assertTrue(b.may_build({"tries": 5, "failed_at": 1000}, 1000 + b.LATER))
+
+    def test_the_sent_file_name_carries_the_print_so_a_new_build_never_reuses_an_old_file(self):
+        self.assertEqual(b.name_of("606a", "31de877c7b"), "anh-606a-31de877c7b.mp4")
+
+    def test_lesson_of_a_film_code(self):
+        self.assertEqual(b.lesson_of("606a"), 606)
+        self.assertEqual(b.lesson_of("775f"), 775)
+
+
+if __name__ == "__main__":
+    unittest.main()
