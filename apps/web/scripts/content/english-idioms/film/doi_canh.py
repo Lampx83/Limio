@@ -238,7 +238,8 @@ def flagged():
     for _, data in sorted(books.load().items()):
         for code, film in data["films"].items():
             for i, shot in enumerate(film["shots"]):
-                why = kiem_de.scene_problems(shot["img"], tags_of(film, i, data["outfits"]), i, children_of(film, i))
+                spare = film["heads"][i][1] - sum(1 for w in cast_of(film, i).values() if w in books.PETS)
+                why = kiem_de.scene_problems(shot["img"], tags_of(film, i, data["outfits"]), i, children_of(film, i), spare)
                 if why:
                     out.append((f"{code}-{FRAMES[i]}", why))
     return out
