@@ -308,6 +308,18 @@ class RewritesMayNameToysAndTheCastPet(unittest.TestCase):
         self.assertTrue(self.bad("{A} and {B} watch a squirrel on the fence"))
 
 
+class RepairNotes(unittest.TestCase):
+    """15/12, bai708c-den: Qwen viết «{A} stands … while {B} sits» cả bốn lượt vì lời nhắc chỉ lặp lại luật, không chỉ cách sửa."""
+
+    def test_two_actions_get_a_worked_way_out(self):
+        note = book_gen.hint("write one shared action in one main clause: no «while» or «as» joining two separate actions")
+        self.assertIn("Do not use the words", note)
+        self.assertIn("{A} shows {B}", note)
+
+    def test_a_bug_in_the_scene_may_be_counted(self):
+        self.assertIn("bug", books.OTHER_ANIMALS)
+
+
 class PlainPlace(unittest.TestCase):
     """13/12/2026: nơi công cộng làm máy vẽ tự thêm biển chữ méo; đổi nơi chốn thì sạch 9/10, đổi hạt giống hay dặn «biển trơn» thì không."""
 

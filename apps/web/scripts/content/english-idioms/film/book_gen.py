@@ -290,6 +290,9 @@ def parse_json(text):
 
 # Lỗi của validate_film viết cho người đọc; Qwen sửa trúng hơn khi được bảo cụ thể phải đổi gì.
 HINTS = [
+    # chỉ nhắc lại luật thì Qwen viết y câu cũ cả bốn lượt (bai708c-den, 15/12/2026)
+    (r"write one shared action in one main clause.*", 'Your "action" joins two separate actions. Do not use the words "while" or "as". Write ONE verb that one character '
+     'does to or with the other, for example "{{A}} shows {{B}} the object" or "{{A}} and {{B}} hold the object together".'),
     (r"cảnh 2: giải thích nghĩa.*chữ lõi (.+)", 'The line of scene 2 must NOT contain the letters "{0}" anywhere, not even inside a longer word. Say what the idiom means with completely different words.'),
     (r"cảnh (\d) (\w+): từ cấm \[(.+?)\].*", 'Scene {0}, field "{1}": remove {2}. Nothing in the picture may carry writing or numbers, and people are only {{A}}, {{B}}, {{C}}. Use a different plain object, or leave it out.'),
     (r"(?:cảnh )(\d): câu thoại phải 2–(\d+) từ \(đang (\d+)\)", "The line of scene {0} has {2} words. Rewrite it with 2 to {1} words: count them, and drop names, greetings and filler words."),
