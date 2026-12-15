@@ -1,7 +1,7 @@
 // Chạy: npx vitest run scripts/content/english-idioms/video/place.test.ts
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { bookFiles, introVideo, lessonNumber, pictureIntoPlayer, placeVideos, type Film } from "./place";
+import { bookFiles, introVideo, lessonNumber, pictureIntoPlayer, placeSome, placeVideos, type Film } from "./place";
 
 const section = (n: number, idiom: string, inside: string) => `<h3 id="muc-${n}-x" style="a">${n}. ${idiom}</h3>${inside}<p style="b"><audio src="/a${n}"></audio></p>`;
 const figure = (n: number) => `<figure style="margin:1rem 0"><img src="/img/${n}.webp" alt="Illustration: ${n}" loading="lazy" style="c"></figure>`;
@@ -83,4 +83,38 @@ test("bài có sách lật: phim cũng được chép vào sách để tải l�
     ["videos/bai501a.mp4", "a.mp4"], ["posters/bai501a.jpg", "a.jpg"],
   ]);
   assert.deepEqual(bookFiles({ ...spec, lesson: 502 }), [], "bài chưa có sách");
+});
+
+test("placeSome: chỉ những thành ngữ có video được thay, mục khác giữ nguyên tranh", () => {
+  const some = [sixFilms[1]!, sixFilms[3]!];
+  const { html, placed, missing } = placeSome(longer, some);
+  assert.deepEqual(placed, ["bai501b", "bai501d"]);
+  assert.deepEqual(missing, []);
+  assert.equal(html.match(/<video /g)?.length, 2);
+  assert.match(html, /<h3[^>]*>2\. b<\/h3><figure style="margin:1rem 0"><video [^>]*data-watch-key="bai501b" data-picture="\/img\/2\.webp" src="\/v\/1"/);
+  assert.match(html, /<img src="\/img\/1\.webp"/, "mục 1 chưa có video: tranh còn nguyên");
+  assert.match(html, /<img src="\/img\/6\.webp"/);
+  assert.ok(html.endsWith('<img src="/img/other.webp">'));
+});
+
+test("placeSome: có video rồi thì thay video, tranh bài tập vẫn giữ; chạy lại không nhân đôi", () => {
+  const first = placeSome(longer, [sixFilms[1]!]).html;
+  const again = placeSome(first, [{ ...sixFilms[1]!, url: "/v/new" }, sixFilms[2]!]);
+  assert.equal(again.html.match(/<video /g)?.length, 2);
+  assert.match(again.html, /data-watch-key="bai501b" data-picture="\/img\/2\.webp" src="\/v\/new"/);
+  assert.equal(placeSome(again.html, [{ ...sixFilms[1]!, url: "/v/new" }, sixFilms[2]!]).html, again.html);
+});
+
+test("placeSome: thành ngữ không thấy trong bài thì báo thiếu chứ không dừng cả bài, mục không có tranh thì chèn video dưới tiêu đề", () => {
+  const stranger: Film = { key: "bai501z", idiom: "not here", url: "/v/z", track: "/t/z", poster: "/p/z" };
+  const { html, placed, missing } = placeSome(longer, [sixFilms[0]!, stranger, sixFilms[4]!]);
+  assert.deepEqual(placed, ["bai501a", "bai501e"]);
+  assert.equal(missing.length, 1);
+  assert.match(missing[0]!, /not here/);
+  assert.match(html, /5\. e<\/h3><figure style="margin:1rem 0"><video [^>]*data-watch-key="bai501e" data-picture="\/p\/4"/);
+});
+
+test("placeSome: tên có dấu nháy kiểu web và kiểu kịch bản vẫn khớp", () => {
+  const { placed } = placeSome(lesson, [{ key: "bai002c", idiom: "5 o'clock shadow", url: "/v", track: "/t", poster: "/p" }]);
+  assert.deepEqual(placed, ["bai002c"]);
 });
