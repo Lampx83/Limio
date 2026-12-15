@@ -597,6 +597,16 @@ class ExtraPeopleAreCounted(unittest.TestCase):
         self.assertNotIn("thua", self.record(state, []))
 
 
+class TheFireQuestionNeedsAPersonNextToTheFire(unittest.TestCase):
+    """15/12/2026: lò nướng, lò sưởi cháy ở xa phía sau bị báo «trẻ em trong cảnh nguy hiểm» (bai672c-P, 611e, 621b, 623b, 734f:
+    6/1.321 khung có trẻ, cả sáu đều lửa nền, trẻ đứng giữa phòng). Câu hỏi riêng chỉ để bắt trẻ ngồi sát lò (13/12)."""
+
+    def test_the_question_asks_for_someone_right_next_to_the_flames(self):
+        self.assertIn("right next to it, within arm's reach", soat.ASK_FIRE)
+        self.assertIn("in the background", soat.ASK_FIRE)
+        self.assertIn("burning flames", soat.ASK_FIRE)
+
+
 class TheActionQuestion(unittest.TestCase):
     """Câu đã nới («ảnh tĩnh không thể hiện được chuyển động»), sai khi 2/3 lượt bảo sai: đúng cách đã đo (14/12/2026)."""
 
