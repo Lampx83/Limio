@@ -75,6 +75,13 @@ def render(film, i, new, tags):
     return img, [people, max(len(pets), int(new.get("animals") or 0))]
 
 
+def toys_aside(text):
+    """Bỏ con vật đồ chơi («a toy blue whale», «a teddy bear»): lời nhắc đã cho phép, máy soát cũng không bắt đúng số."""
+    one = "(?:%s)" % "|".join(sorted(book_gen.ANIMAL_WORDS, key=len, reverse=True))
+    toy = r"(?:toy|teddy|plush|stuffed|soft|rubber|wooden|inflatable|paper|balloon|cardboard|clay|painted)"
+    return re.sub(rf"\b{toy}\s+(?:\w+\s+){{0,2}}?{one}\b|\b{one}\s+(?:toy|doll|plushie|statue|balloon)\b", " ", text.lower())
+
+
 def check_answer(film, i, new, tags, idiom):
     if not (isinstance(new, dict) and all(isinstance(new.get(k), str) and new[k].strip() for k in ("action", "before", "after"))):
         return ["answer with JSON: action, before, after, animals"]
@@ -96,7 +103,9 @@ def check_answer(film, i, new, tags, idiom):
             bad.append("the action must name {%s} exactly once" % k)
     if len(new["action"].split()) > 40:
         bad.append("the action must be under 40 words")
-    animals = set(book_gen.words(new["action"])) & book_gen.ANIMAL_WORDS
+    cast = cast_of(film, i)
+    own = {w for k in needed if cast[k] in books.PETS for w in books.PET_WORDS[books.PETS[cast[k]]].split()}          # «{B} the parrot»
+    animals = set(book_gen.words(toys_aside(new["action"]))) & book_gen.ANIMAL_WORDS - own
     if animals and not animals & set(book_gen.words(idiom)):
         bad.append(f"remove the extra animals {sorted(animals)}; an animal character is only referred to as {{A}}, {{B}} or {{C}}")
     if not bad:
@@ -238,8 +247,7 @@ def flagged():
     for _, data in sorted(books.load().items()):
         for code, film in data["films"].items():
             for i, shot in enumerate(film["shots"]):
-                spare = film["heads"][i][1] - sum(1 for w in cast_of(film, i).values() if w in books.PETS)
-                why = kiem_de.scene_problems(shot["img"], tags_of(film, i, data["outfits"]), i, children_of(film, i), spare)
+                why = kiem_de.scene_problems(shot["img"], tags_of(film, i, data["outfits"]), i, children_of(film, i))
                 if why:
                     out.append((f"{code}-{FRAMES[i]}", why))
     return out
