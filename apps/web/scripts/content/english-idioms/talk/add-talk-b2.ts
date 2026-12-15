@@ -47,16 +47,20 @@ async function main() {
     if (!actor) throw new Error("khoá chưa có giảng viên để đứng tên khối mới");
 
     // 1) khối bài luyện
-    const blocks = await prisma.$queryRaw<{ id: string; type: string; title: string | null; orderIndex: number }[]>`
-      SELECT id, type::text AS type, payload->>'title' AS title, "orderIndex" FROM "ContentItem" WHERE "lessonId" = ${entry.lessonId} ORDER BY "orderIndex"`;
-    const has = blocks.some((b) => b.type === "exam_practice" && b.title === spec.title);
-    if (has) tally.skipped++;
-    else if (dry) console.log(`${code} ${lesson.title}: sẽ thêm khối ở vị trí ${(blocks.at(-1)?.orderIndex ?? -1) + 1}`);
+    const blocks = await prisma.$queryRaw<{ id: string; type: string; title: string | null; optional: boolean; orderIndex: number }[]>`
+      SELECT id, type::text AS type, payload->>'title' AS title, coalesce((payload->>'optional')::boolean, false) AS optional, "orderIndex" FROM "ContentItem" WHERE "lessonId" = ${entry.lessonId} ORDER BY "orderIndex"`;
+    const existing = blocks.find((b) => b.type === "exam_practice" && b.title === spec.title);
+    // «không bắt buộc» (payload.optional) ghi thẳng bằng SQL: mã trong container idiom-attach (dựng 03/12) chưa biết khoá này nên updateContentItem từ chối
+    const markOptional = (id: string) => prisma.$executeRaw`UPDATE "ContentItem" SET payload = payload || '{"optional": true}'::jsonb, "isHidden" = ${hide} WHERE id = ${id}`;
+    if (existing) {
+      tally.skipped++;
+      if (!existing.optional && !dry) await markOptional(existing.id);
+    } else if (dry) console.log(`${code} ${lesson.title}: sẽ thêm khối ở vị trí ${(blocks.at(-1)?.orderIndex ?? -1) + 1}`);
     else {
       const orderIndex = (blocks.at(-1)?.orderIndex ?? -1) + 1;
       await importPractice(actor, entry.lessonId, spec, orderIndex, ".");
       const added = await prisma.contentItem.findFirstOrThrow({ where: { lessonId: entry.lessonId, type: "exam_practice", orderIndex }, select: { id: true } });
-      await updateContentItem(actor, added.id, { payload: { title: spec.title, optional: true }, isHidden: hide });
+      await markOptional(added.id);
       tally.block++;
     }
 
