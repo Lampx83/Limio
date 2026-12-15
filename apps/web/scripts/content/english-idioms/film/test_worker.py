@@ -731,6 +731,35 @@ class BlankPaperTest(unittest.TestCase):
         self.assertNotIn(worker.BLANK_PAPER, self.prompt("she kicks a ball"))
 
 
+class TheAdultPortraitGoesFirstAfterExtraPeople(unittest.TestCase):
+    """Thử 15/12, 40 cặp: chân dung trẻ đứng đầu thì máy hay giữ đứa trẻ đó rồi vẽ thêm đứa nữa. Đưa người lớn lên đầu chữa được,
+    nhưng có lúc lại nhân đôi người lớn, nên chỉ xen kẽ sau khi khung đã trượt vì thừa người."""
+
+    def refs(self, thua, who=("rosie_b2", "arthur_b2"), ref=None):
+        who = list(who)
+        shots = [{"who": who, "ref": None, "img": "they stand"}, {"who": who, "ref": None, "img": "they sit"},
+                 {"who": who, "ref": ref, "img": "they wave"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key), \
+                mock.patch.dict(worker.verdicts, {"bai999z-T": {"thua": thua}}):
+            return worker.frame_parts("bai999z-T")[1]
+
+    def test_the_first_drawing_keeps_the_usual_order(self):
+        self.assertEqual(self.refs(0), ["nv_rosie_b2", "nv_arthur_b2"])
+
+    def test_after_an_extra_person_the_adult_leads(self):
+        self.assertEqual(self.refs(1), ["nv_arthur_b2", "nv_rosie_b2"])
+
+    def test_the_two_orders_take_turns(self):
+        self.assertEqual(self.refs(2), ["nv_rosie_b2", "nv_arthur_b2"])
+        self.assertEqual(self.refs(3), ["nv_arthur_b2", "nv_rosie_b2"])
+
+    def test_children_and_pets_keep_their_order_behind_the_adult(self):
+        self.assertEqual(self.refs(1, ("rosie_b2", "biscuit_b2", "arthur_b2")), ["nv_arthur_b2", "nv_rosie_b2", "nv_biscuit_b2"])
+
+    def test_a_frame_edited_from_an_earlier_one_is_left_alone(self):                # trường hợp này chưa thử
+        self.assertEqual(self.refs(1, ref="F"), ["bai999z-F", "nv_rosie_b2", "nv_arthur_b2"])
+
+
 class AShotWithNoReferenceStillGetsPortraits(unittest.TestCase):
     """Cảnh thứ ba lấy người từ khung F nên không ghi `who`; bỏ ảnh mẫu thì phải gửi chân dung của cặp đó, không thì máy vẽ ra người lạ (14/12/2026)."""
 
