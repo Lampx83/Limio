@@ -5,6 +5,7 @@
  *   npx tsx scripts/content/english-idioms/nguon/them-hop.ts --data hop-data.json --from 6 --to 175 --backup <thư mục> [--dry-run]
  *   npx tsx scripts/content/english-idioms/nguon/them-hop.ts --data hop-data.json --lessons 6,7 --backup <thư mục>
  *
+ * `--tranh tranh-url.json`: {tên thành ngữ: địa chỉ tranh} do tai-tranh.ts ghi; hộp nào có tranh thì hiện tranh dưới tiêu đề.
  * Dữ liệu `hop-data.json` do nguon/xuat.py làm trên 232. Bài Book 1 (1–5) đã làm tay nên mặc định bỏ qua (--from 6).
  * Sửa tại chỗ (giữ id mục), ghi bản cũ ra --backup trước. Chạy lại an toàn: hộp cũ của chính nó được thay, không nhân đôi.
  */
@@ -20,6 +21,8 @@ async function main() {
   const dataFile = arg("data"), backupDir = arg("backup"), dry = process.argv.includes("--dry-run");
   if (!dataFile || !backupDir) throw new Error("thiếu --data hoặc --backup, xem đầu tệp");
   const data = JSON.parse(readFileSync(dataFile.startsWith("/") ? dataFile : join(__dirname, dataFile), "utf8")) as Record<string, Entry>;
+  const pictures = arg("tranh") ? (JSON.parse(readFileSync(arg("tranh")!.startsWith("/") ? arg("tranh")! : join(__dirname, arg("tranh")!), "utf8")) as Record<string, string>) : {};
+  for (const [name, url] of Object.entries(pictures)) if (data[name]?.origin) data[name]!.origin!.image = url;
   const list = arg("lessons")?.split(",").map(Number);
   const from = Number(arg("from") ?? 6), to = Number(arg("to") ?? 175);
   const numbers = list ?? Array.from({ length: to - from + 1 }, (_, i) => from + i);

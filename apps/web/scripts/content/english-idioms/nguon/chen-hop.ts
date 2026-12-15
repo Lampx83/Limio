@@ -3,7 +3,7 @@
  * trong khối nội dung bài English Idioms. Khuôn hộp y hệt Book 1 (xem book/source/book1.json); chạy lại thì thay hộp và dòng cũ của chính nó,
  * không động tới thứ khác trong mục (kể cả hộp làm tay và dòng AR).
  */
-export type Origin = { kind: "history" | "words"; title: string; paragraphs: string[]; sources: [string, string][] };
+export type Origin = { kind: "history" | "words"; title: string; paragraphs: string[]; sources: [string, string][]; image?: string };
 export type More = { label: string; url: string };
 export type Entry = { origin?: Origin; more?: More };
 
@@ -20,11 +20,17 @@ const HEAD = {
 const OLD_BOX = /<aside data-nguon-goc="[^"]*"[\s\S]*?<\/aside>/g;
 const OLD_MORE = /<p data-parity="more"[\s\S]*?<\/p>/g;
 
+const PICTURE = "max-width:100%;max-height:50vh;width:auto;height:auto;border:1px solid rgba(127,127,127,0.32);border-radius:.5rem;display:block;margin-inline:auto";
+function pictureHtml(src: string, alt: string): string {
+  return `<figure data-nguon-tranh="1" style="margin:.4rem 0 .7rem"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" style="${PICTURE}"></figure>`;
+}
+
 export function boxHtml(o: Origin): string {
   const h = HEAD[o.kind];
   return (
     `<aside data-nguon-goc="${h.flag}" style="border-left:4px solid rgba(180,120,40,.65);background:rgba(180,120,40,.08);border-radius:0 .45rem .45rem 0;padding:.8rem 1rem;margin:1.1rem 0">` +
     `<div style="font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgb(180,120,40);margin:0 0 .3rem">${h.icon} ${h.label} ${esc(o.title)}</div>` +
+    (o.image ? pictureHtml(o.image, o.title) : "") +
     o.paragraphs.map((p) => `<p ${TEXT}>${esc(p)}</p>`).join("") +
     `<p style="font-size:.95rem;margin:.5rem 0 0;color:rgba(127,127,127,0.95)">Sources: ` +
     o.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`).join("; ") +
