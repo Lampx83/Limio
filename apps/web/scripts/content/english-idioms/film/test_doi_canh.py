@@ -1,6 +1,7 @@
 """Chạy: python3 -m unittest test_doi_canh. Đề không vẽ được thì đổi đề, không chỉ đổi hạt giống (13/12/2026: 47 khung trượt từ 5 lần)."""
 import copy
 import unittest
+from unittest import mock
 
 import book_gen
 import books
@@ -315,6 +316,16 @@ class RepairNotes(unittest.TestCase):
         note = book_gen.hint("write one shared action in one main clause: no «while» or «as» joining two separate actions")
         self.assertIn("Do not use the words", note)
         self.assertIn("{A} shows {B}", note)
+
+    def test_qwen_gets_six_tries_to_write_a_scene(self):
+        # bai712c-den: mỗi lượt hỏng một lỗi nhỏ khác (while, thiếu B, chữ «boy»), bốn lượt không đủ
+        seen = {}
+        def fake(prompt, check, tries=5, **kw):
+            seen["tries"] = tries
+            return None, ["x"]
+        with mock.patch.object(book_gen, "ask", fake):
+            doi_canh.rewrite_shot(film(), 0, OUTFITS, [])
+        self.assertEqual(seen["tries"], 6)
 
     def test_a_bug_in_the_scene_may_be_counted(self):
         self.assertIn("bug", books.OTHER_ANIMALS)
