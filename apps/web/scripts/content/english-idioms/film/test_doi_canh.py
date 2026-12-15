@@ -34,6 +34,16 @@ class Check(unittest.TestCase):
                            (f"{TAGS['A']} waves while {TAGS['B']} stands on a wooden chair", "child")):
             self.assertIn(mark, " | ".join(self.problems(body)), body)
 
+    def test_an_unnamed_extra_person_is_refused(self):
+        # 15/12: «hands a bell to a small figure in the background … ; exactly two people» — đề đòi ba người mà bắt đếm hai
+        for extra in ("a small figure in the background", "a crowd", "someone far away", "a friend", "another child", "a passer-by", "the boss", "a salesman", "a line of folks"):
+            why = self.problems(f"{TAGS['A']} hands a shiny bell to {extra} and {TAGS['B']} smiles")
+            self.assertTrue(any("nobody else" in w for w in why), (extra, why))
+
+    def test_a_toy_and_the_named_characters_are_not_extra_people(self):
+        for body in (f"{TAGS['A']} shows {TAGS['B']} a soft toy and a snowman drawing", f"{TAGS['A']} and {TAGS['B']} hold a friendly toy bear"):
+            self.assertEqual(self.problems(body), [], body)
+
     def test_nothing_is_held_above_a_child(self):
         # 13/12/2026: «holds a wooden plank above the chubby boy» được máy soát cho đạt
         for body in (f"{TAGS['A']} holds a wooden plank above {TAGS['B']} who hugs a soft toy",

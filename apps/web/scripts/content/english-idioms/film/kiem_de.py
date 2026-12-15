@@ -8,6 +8,9 @@ MOTION = re.compile(r"\b(?:then|again)\b", re.I)
 DANGER = re.compile(r"\b(?:stand(?:s|ing)? (?:up )?on (?:a|an|the|her|his) (?:[\w-]+ ){0,3}?(?:chair|stool|ladder|table|crate|box|counter|bale|stack|fence|wall)|climb\w*|"
                     r"candles?|flames?|oven|stove|ladder|on (?:a|the) roof)\b", re.I)
 SHORT = re.compile(r" (?:in|with|wearing) ")
+# Người không có tên trong đề: máy vẽ thêm người đó rồi máy soát đếm thừa, vẽ bao nhiêu lần cũng trượt (15/12/2026)
+EXTRA = re.compile(r"\b(?:(?:small |distant |tiny )?figures?|silhouettes?|onlookers?|bystanders?|passers?-?by|crowds?|someone|somebody|"
+                   r"folks|the boss|(?:a|another) (?:child|kid|person|boy|girl|man|woman|friend|stranger|boss|manager|owner|seller|salesman))\b", re.I)
 # Rộng hơn DANGER: cảnh có trẻ em mà dính một trong các thứ này thì không vẽ, không dựng clip, đến khi viết lại (13/12/2026: 4 ảnh đã «đạt»
 # có trẻ cạnh bếp, lò và dưới tấm ván). Thà giữ nhầm một cảnh lành còn hơn vẽ một cảnh nguy hiểm.
 # Đồ vật máy hay vẽ đầy chữ méo (13/12/2026)
@@ -60,6 +63,11 @@ def scene_problems(img, tags, i, children=()):
             out.append("{%s} is described twice, so the picture gets an extra person: name {%s} exactly once" % (k, k))
         elif not named and i != 2 and short.lower() not in body.lower():
             out.append("{%s} is missing from the action" % k)
+    rest = body
+    for tag in sorted(tags.values(), key=len, reverse=True):          # «the little boy in …» là nhân vật có tên, không tính
+        rest = re.sub(re.escape(tag), " ", rest, flags=re.I)
+    if EXTRA.search(rest):
+        out.append("someone without a name is described («%s»): nobody else is in the picture, not even in the background" % EXTRA.search(rest).group(0))
     if MOTION.search(body):
         out.append("a still picture shows one single moment: no «then» or «again», no sequence of actions")
     if children and DANGER.search(body):
