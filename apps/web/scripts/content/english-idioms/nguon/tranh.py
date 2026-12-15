@@ -3,8 +3,8 @@
   python3 tranh.py [--toi-da N] [--tu-bai A --den-bai B]       # kết quả: $NGUON_OUT/tranh/anh/<slug>.webp, trạng thái tranh/state.json
 
 Mỗi tranh: Qwen viết đề cảnh từ chính hộp (đề qua tranh_lib.scene_problems) → Vidgen /images (16:9, quality medium) → tải, đổi webp →
-Qwen đọc ảnh soát (soat_tranh.look): chỉ «dat» mới nhận; hỏng hoặc phi thực tế thì viết đề khác kèm lỗi, tối đa TRIES lượt.
-Từ lượt thứ ACCEPT_AFTER mà vẫn «phi-thuc-te» (không hỏng) thì nhận; «hong» hết TRIES lượt thì bỏ (hộp ở bài web không có tranh, ghi ở state là «bo»).
+Qwen đọc ảnh soát (soat_tranh.look); chỉ lỗi cơ thể và chữ vẽ vào hình (tranh_lib.fatal) làm tranh bị loại: viết đề khác kèm lỗi, tối đa TRIES lượt;
+hết lượt vẫn hỏng thì bỏ (hộp ở bài web không có tranh, state ghi «bo»).
 """
 import json, os, subprocess, sys, threading, time, urllib.error
 from concurrent.futures import ThreadPoolExecutor
@@ -18,7 +18,6 @@ OUT = os.path.join(thu.OUT, "tranh")
 DIR = os.path.join(OUT, "anh")
 STATE = os.path.join(OUT, "state.json")
 TRIES = 5                                                # hỏng thì vẽ tối đa chừng này lượt rồi bỏ
-ACCEPT_AFTER = 3                                         # từ lượt này, tranh chỉ «phi thực tế» (không hỏng) thì nhận: máy soát khắt khe, đừng đốt GPU vì chi tiết nhỏ
 MAXQ = int(os.environ.get("MAXQ", "8"))                  # số tranh cùng chờ trên Vidgen (thư viện ảnh dùng chung, tối đa 300)
 BUSY = ("queued", "running", "processing", "pending")
 STYLE = ("loose brown ink linework and flat watercolor washes on cream paper, clear natural colours with one small saturated accent, "
@@ -110,10 +109,11 @@ def judge(state, items, server, look):
             if r is None:
                 continue
             s["tries"] = s.get("tries", 0) + 1
-            if r["verdict"] == "dat" or (s["tries"] >= ACCEPT_AFTER and r["verdict"] != "hong"):
-                s["verdict"] = "dat" if r["verdict"] == "dat" else "nhan-tam"; s["seen"] = r.get("seen", "")[:300]
+            bad = L.fatal(r["faults"])
+            if not bad:
+                s["verdict"] = "dat"; s["seen"] = r.get("seen", "")[:300]
             else:
-                s.setdefault("faults", []).extend(f["what"] for f in r["faults"])
+                s.setdefault("faults", []).extend(f["what"] for f in bad)
                 s["faults"] = s["faults"][-4:]
                 os.replace(os.path.join(DIR, s["file"]), os.path.join(DIR, f"{i['slug']}.loai{s['tries']}.webp"))
                 s.pop("file"); s.pop("scene", None)

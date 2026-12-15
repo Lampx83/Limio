@@ -64,6 +64,16 @@ class Prompt(unittest.TestCase):
         self.assertIn("text in the sky", p)
 
 
+class Fatal(unittest.TestCase):
+    def test_only_wrong_anatomy_and_drawn_text_reject_a_picture_above_a_box(self):
+        faults = [{"type": "body", "what": "extra hand"}, {"type": "logic", "what": "unclear idiom"}, {"type": "objects", "what": "x"}, {"type": "fantasy", "what": "y"}, {"type": "text", "what": "letters"}]
+        self.assertEqual([f["type"] for f in t.fatal(faults)], ["body", "text"])
+
+    def test_a_picture_with_only_logic_or_fantasy_remarks_is_accepted(self):
+        self.assertEqual(t.fatal([{"type": "logic", "what": "a"}, {"type": "fantasy", "what": "b"}]), [])
+        self.assertEqual(t.fatal([]), [])
+
+
 class Items(unittest.TestCase):
     def test_only_lessons_from_six_with_an_origin_page_are_drawn(self):
         data = {"a": {"origin": HIST}, "b": {"more": {}}, "c": {"origin": HIST}}

@@ -74,6 +74,32 @@ const SPOTS = ["openbook", "lantern", "watch", "road", "inkwell", "slumber", "ta
 export const spot = (i: number) => `art-${SPOTS[i % SPOTS.length]}.webp`;
 /** Tranh vẽ riêng nào đã có trong thư mục ảnh. */
 export type Has = (art: string) => boolean;
+/** Số biến thể tối đa của mỗi tranh nhỏ: art-<tên>-v1…v6.webp (art_pool.py chọn từ tranh mực của khoá, art_prep.py làm trắng giấy). */
+export const ART_VARIANTS = 6;
+const SMALL_ART = new RegExp(`(<img class="(?:headpiece[^"]*|filler|corner)" src="assets/)art-(${SPOTS.join("|")})\\.webp"`, "g");
+
+/**
+ * Thầy 16/12/2026: «Các ảnh dùng chung cho sách cũng cần thật phong phú hơn nhé. Đừng dùng đi dùng lại vài ảnh».
+ * Mỗi lần một tranh nhỏ (đầu trang, tranh lấp chỗ trống, tranh góc) xuất hiện, đổi sang bản gốc hoặc biến thể kế tiếp của nó
+ * mà thư mục ảnh có; hết thì quay vòng. `offset` (số Book) đổi chỗ bắt đầu để Book nào cũng mở đầu bằng tranh khác.
+ * Tranh tràn trang (class pic) và ảnh khác không đụng tới. Chưa có biến thể nào thì trang giữ nguyên.
+ */
+export function varyArt(pages: Page[], has: Has, offset = 0): Page[] {
+  const options = new Map<string, string[]>();
+  const uses = new Map<string, number>();
+  const pick = (name: string) => {
+    if (!options.has(name)) {
+      const variants = Array.from({ length: ART_VARIANTS }, (_, k) => `${name}-v${k + 1}`).filter((v) => has(v));
+      options.set(name, [name, ...variants]);
+    }
+    const list = options.get(name)!;
+    const n = uses.get(name) ?? 0;
+    uses.set(name, n + 1);
+    return list[(offset + n) % list.length]!;
+  };
+  const vary = (html?: string) => html?.replace(SMALL_ART, (_, lead: string, name: string) => `${lead}art-${pick(name)}.webp"`);
+  return pages.map((page) => ({ ...page, art: vary(page.art), body: vary(page.body) }));
+}
 const LETTERS = "ABCDEF";
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -671,7 +697,7 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
     ...sourcePages(book, qr),
     backCover(qr),
   ];
-  return numbered(pages);
+  return numbered(varyArt(pages, has, book.number));
 }
 
 /** Điền số trang vào các chỗ ⟨p:tên⟩. */

@@ -66,3 +66,12 @@ def items(idioms, data):
         if lesson >= FIRST_LESSON and entry.get("origin"):
             out.append({"slug": slug(lesson, idiom), "lesson": lesson, "idiom": idiom, "meaning": meaning, "key": key(idiom), "origin": entry["origin"]})
     return out
+
+
+FATAL_TYPES = ("body", "text")
+
+
+def fatal(faults):
+    """Lỗi làm hỏng tranh đặt trên hộp: sai cơ thể (thừa/thiếu tay, chân) và chữ vẽ vào hình. Lỗi «logic»/«objects»/«fantasy» của máy soát bỏ qua:
+    tranh này vẽ hình ảnh trong chữ chứ không phải cảnh có nhân quả, máy khắt khe đã loại cả 14/14 tranh đầu (16/12/2026)."""
+    return [f for f in faults if f.get("type") in FATAL_TYPES]

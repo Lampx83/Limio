@@ -5,7 +5,7 @@
 import type { Book, Volume } from "./content";
 import type { Has, Page, Qr } from "./layout";
 import {
-  box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, idiomPages, judgementsPage, numbered,
+  box, esc, familyPages, fillsPage, fleuron, frontisPage, guessPage, headpiece, idiomPages, judgementsPage, numbered, varyArt,
   AR_MARK, CORNERS, toneOf, openerPage, pageOf, pictureOf, plate, qrBlock, readerData, readingOf, renderPages, reviewPage, ruled, sentencePages, summaryPage,
   situationsPage, sourceCell, spot, studyPage, talkPages, usingPage, wallpaper, whoPage,
 } from "./layout";
@@ -384,7 +384,7 @@ function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
   const end = [...sourcePages(volume, qr), closingPage(volume, qr), backCover(qr)];
   const spare = (4 - ((body.length + end.length) % 4)) % 4;
   const notes = Array.from({ length: spare }, (_, i) => notesPage(volume, i + 1));
-  return numbered(illustrate([...body, ...notes, ...end]));
+  return numbered(varyArt(illustrate([...body, ...notes, ...end]), has));
 }
 
 export function renderVolume(volume: Volume, qr: Qr, has: Has = () => false): string {
