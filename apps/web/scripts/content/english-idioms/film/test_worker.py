@@ -384,6 +384,40 @@ class ReviveFailedJobsTest(unittest.TestCase):
         self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 0)
 
 
+class CancelledClipLeavesTheLineTest(unittest.TestCase):
+    """16/12/2026 (thầy: «cứ xếp hàng cho làm, cho đến khi xong»): việc quay bị huỷ trên Vidgen vẫn chiếm chỗ trong hàng,
+    đủ CLIP_AHEAD việc như thế là máy đứng. Không tự xếp lại (huỷ là quyết định của admin), chỉ nhường chỗ cho cảnh kế."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.st, worker.save, worker.BOOK_FILMS, dict(worker.revived))
+        self.state, self.calls = "cancelled", []
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path))
+            if path == "/jobs/j1": return {"id": "j1", "state": self.state}
+            return {"jobs": []}
+        worker.call, worker.save, worker.BOOK_FILMS = call, (lambda *a, **k: None), {"bai999a"}
+        worker.st = {"bai999a-c1": {"job": "j1"}}
+
+    def tearDown(self):
+        worker.call, worker.st, worker.save, worker.BOOK_FILMS = self.old[:4]
+        worker.revived.update(self.old[4])
+
+    def look(self):
+        worker.revived["asked"] = 0.0
+        with contextlib.redirect_stdout(io.StringIO()): worker.revive(["bai999a-c1"], now=10000)
+
+    def test_a_cancelled_clip_job_is_marked_and_not_retried(self):
+        self.look()
+        self.assertTrue(worker.st["bai999a-c1"]["huy"])
+        self.assertEqual([c for c in self.calls if c[0] == "POST"], [])
+
+    def test_the_mark_goes_away_when_an_admin_queues_the_job_again(self):
+        self.look()
+        self.state = "queued"
+        self.look()
+        self.assertNotIn("huy", worker.st["bai999a-c1"])
+
+
 def refused(text, code=400):
     return urllib.error.HTTPError("u", code, "Bad Request", None, io.BytesIO(text.encode()))
 
@@ -679,6 +713,11 @@ class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
     def test_only_a_few_clips_wait_at_a_time(self):
         self.approve(*self.FRAMES)
         self.assertEqual(self.clips(), self.CLIPS[:3])
+
+    def test_cancelled_clip_jobs_do_not_hold_places_in_the_line(self):
+        self.approve(*self.FRAMES)
+        worker.st.update({f"bai999a-c{n}": {"job": f"j{n}", "huy": True} for n in (1, 2, 3)})
+        self.assertEqual(self.clips(), ["bai999a-c4", "bai999b-c1", "bai999b-c2"])
 
     def test_a_started_clip_of_an_unapproved_scene_gets_no_new_job(self):
         worker.st["bai999a-c1"] = {"tries": 1}
