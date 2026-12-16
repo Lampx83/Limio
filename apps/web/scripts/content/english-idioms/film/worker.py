@@ -744,16 +744,19 @@ def dang_quay_phim(kind, hold):
     return kind == "idiom-film-b" and not os.path.exists(hold)
 
 
+SOAT_KY = "soat_ky"                  # md5 của ảnh đã qua cả câu soát chặt; đổi tên khi câu soát chặt hơn để soát lại từ đầu
+
+
 def kiem_truoc_quay(key):
     """Thầy 16/12/2026: kiểm ảnh ngay trước khi quay; lỗi thì bỏ qua cảnh, không vẽ lại. False là máy soát không chạy được."""
     frame = needs(key)
     entry = verdicts.get(frame) or {}
-    if not soat.passed(frame, verdicts, md5) or entry.get("human") or entry.get("truoc_quay") == entry.get("md5"): return True
-    try: problems = soat_anh(frame)[0]
+    if not soat.passed(frame, verdicts, md5) or entry.get("human") or entry.get(SOAT_KY) == entry.get("md5"): return True
+    try: problems = soat_anh(frame)[0] or soat.strict_faults(path_of(frame))
     except Exception as e:
         print("không kiểm được ảnh", frame, f"{type(e).__name__}: {e}"[:300], flush=True); return False
     if problems: entry.update(ok=False, problems=problems, bo_qua=problems)
-    else: entry["truoc_quay"] = entry["md5"]
+    else: entry[SOAT_KY] = entry["md5"]
     save(SOAT, verdicts)
     print("kiểm trước khi quay", frame, "; ".join(problems) or "đạt", flush=True)
     return True
@@ -787,7 +790,7 @@ def awaiting_review(key):
     if not book_clip(key): return False
     frame = needs(key)
     entry = verdicts.get(frame) or {}
-    return not (soat.passed(frame, verdicts, md5) and (entry.get("human") or entry.get("truoc_quay") == entry.get("md5")))
+    return not (soat.passed(frame, verdicts, md5) and (entry.get("human") or entry.get(SOAT_KY) == entry.get("md5")))
 
 
 def drop_unreviewed(keys):
