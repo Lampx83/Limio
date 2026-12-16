@@ -43,7 +43,7 @@ function cover(volume: Volume, has: Has): Page {
   const own = volume.number === 1;
   const drawn = !own && has("cover");
   // Bìa chỉ còn tranh, tên bộ và tên Book: tên tác giả và mã QR bỏ khỏi bìa, mã QR sang trang 2 (thầy 08/12/2026)
-  const hero = own ? "assets/art-frontis.webp" : drawn ? "assets/art-cover.webp" : pictureOf(volume.lessons[2]!, 1);
+  const hero = own ? "assets/art-frontis.webp" : drawn ? "assets/art-cover.webp" : pictureOf(volume.lessons[Math.min(2, volume.lessons.length - 1)]!, 1);
   return {
     cls: `cloth cloth${((volume.number - 1) % COVER_CLOTHS) + 1}`,
     folio: false,

@@ -61,6 +61,12 @@ class Quiz(unittest.TestCase):
         self.assertEqual(dropped, ["e072-t1"])
 
 
+class ReviewLesson(unittest.TestCase):
+    def test_a_review_lesson_in_the_export_is_not_printed_as_a_chapter(self):
+        book = {"lessons": [{"title": "Lesson 176 · x"}, {"title": "Lesson 177 · y"}, {"title": "Book 36 review"}], "quizzes": []}
+        self.assertEqual([l["title"] for l in v.only_lessons(book)["lessons"]], ["Lesson 176 · x", "Lesson 177 · y"])
+
+
 class Intro(unittest.TestCase):
     def test_book_without_start_here_borrows_one(self):
         book = {"volume": {"number": 36}, "lessons": [{"title": "Lesson 176 · Choices"}], "quizzes": []}

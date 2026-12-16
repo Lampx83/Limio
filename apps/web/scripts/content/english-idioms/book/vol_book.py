@@ -73,6 +73,11 @@ def with_family(intro, donor):
     return {**intro, "items": items}
 
 
+def only_lessons(book):
+    """Chỉ giữ bài «Start here» và bài «Lesson N»: bản xuất Book 36 kèm cả bài ôn, sách không in."""
+    return {**book, "lessons": [l for l in book["lessons"] if l["title"].startswith(("Start here", "Lesson "))]}
+
+
 def without_stray_questions(book):
     """Câu đúng sai hỏi về thành ngữ không có trong bài (dữ liệu khoá ghi nhầm, vd. e072-t1) thì sách không in; trả thêm mã câu bị bỏ."""
     dropped, quizzes = [], []
@@ -111,7 +116,7 @@ def build(number, sources, covers):
         print(f"Book {number}: đã có", flush=True)
         return
     with open(os.path.join(sources, f"book{number}.json"), encoding="utf-8") as f:
-        book = json.load(f)
+        book = only_lessons(json.load(f))
     if not book["lessons"][0]["title"].startswith("Start here"):
         with open(os.path.join(sources, f"book{number - 1}.json"), encoding="utf-8") as f:
             book = with_intro(book, json.load(f)["lessons"][0])

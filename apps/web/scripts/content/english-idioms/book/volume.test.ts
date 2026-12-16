@@ -345,3 +345,16 @@ describe("thành ngữ chưa có nguồn đọc thêm", () => {
     expect(cell).toContain("<b>Search Wiktionary</b>"); // nhãn ngắn: tên cụm đã ở đầu ô, nhãn dài làm tràn trang (Book 8, trang 181)
   });
 });
+
+describe("Book ít bài", () => {
+  it("Book chỉ có hai bài (Book 36) vẫn dựng được trang và dữ liệu", () => {
+    const two = structuredClone(source);
+    two.lessons = two.lessons.slice(0, 3); // «Start here» + 2 bài
+    two.volume = { ...two.volume, number: 36 }; // Book 1 có tranh bìa riêng nên không lộ lỗi
+    two.quizzes = two.quizzes.slice(0, 2);
+    const volume = readVolume(two);
+    expect(volume.lessons).toHaveLength(2);
+    expect(() => volumeData(volume)).not.toThrow();
+    expect(() => renderVolume(volume, () => "", () => true)).not.toThrow();
+  });
+});
