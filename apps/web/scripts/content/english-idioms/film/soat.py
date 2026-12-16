@@ -516,6 +516,28 @@ def wrong_action(key, path):
     return None
 
 
+# Thầy 16/12/2026: «trước khi sinh video nhớ check lại ảnh cho kỹ». 34 ảnh thầy chê đều qua được các câu hỏi trên;
+# câu này bắt được 25. Chỉ hỏi ngay trước khi quay (kiem_truoc_quay).
+ASK_STRICT = ("You are a very strict picture inspector. This frame of a children's cartoon will be turned into video, so every drawing mistake must be caught now. "
+              "Zoom in mentally on every character, every hand and every object, then answer with JSON only: "
+              '{"animal_hands": <true if any animal (horse, pony, cat, dog, bird) has human hands or arms, holds things with its front legs, or uses them like hands>, '
+              '"body": <true if any hand, arm, leg, face or body is malformed, extra, missing, mixed with another body, or a tail or limb grows from the wrong place or the wrong owner>, '
+              '"objects": <true if any object is drawn wrong: two objects merged into one, one object doubled for no reason, a shape that is not recognisable, '
+              'a rope or string that makes no sense, or a tool, device or container held or used in a wrong way or upside down>, '
+              '"physics": <true if a character, animal or thing sits, stands or hangs on nothing, or two adults or objects have absurdly different sizes>, '
+              '"place": <true if something clearly does not belong in this place, for example a tree growing in the middle of a sports pitch>, '
+              '"what": "<one short sentence naming the worst mistake, or empty>"}')
+STRICT_FAULTS = {"animal_hands": "con vật có tay người", "body": "tay chân, mặt hay đuôi vẽ sai", "objects": "đồ vật vẽ sai hoặc cầm sai",
+                 "physics": "người, vật đứng trên không hoặc sai cỡ", "place": "vật không hợp nơi chốn"}
+
+
+def strict_faults(path):
+    """Lỗi vẽ của một khung theo ASK_STRICT; rỗng là quay được."""
+    seen = look(_jpeg(path), ASK_STRICT)
+    faults = [label for name, label in STRICT_FAULTS.items() if seen.get(name) is True]
+    return faults + ([f"máy soát: {seen['what']}"] if faults and seen.get("what") else [])
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":

@@ -641,6 +641,7 @@ class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
         self.gate, worker.soat.gate = worker.soat.gate, lambda *a: None
         worker.BOOK_FILMS, worker.CLIP_AHEAD, worker.seeds = {"bai999a", "bai999b"}, 3, {}
         worker.soat_anh = lambda k: ([], None)
+        self.strict, worker.soat.strict_faults = worker.soat.strict_faults, lambda path: []
         worker.st = {k: {"file": "x"} for k in self.FRAMES}
         worker.verdicts = {k: {"ok": True, "md5": "m"} for k in self.FRAMES}
         worker.md5, worker.held, worker.save, worker.via_api = (lambda k: "m"), (lambda k: False), (lambda *a, **k: None), (lambda k: False)
@@ -654,6 +655,7 @@ class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
         self.keys = self.FRAMES + self.CLIPS
 
     def tearDown(self):
+        worker.soat.strict_faults = self.strict
         for n, v in self.old.items(): setattr(worker, n, v)
         worker.soat.gate, worker.os.path.exists = self.gate, self.exists
 
@@ -788,6 +790,40 @@ class WhileFilmingNothingIsRedrawn(unittest.TestCase):
         self.assertFalse(worker.dang_quay_phim("idiom-film", "/không/có"))
         self.assertTrue(worker.dang_quay_phim("idiom-film-b", "/không/có"))
         self.assertFalse(worker.dang_quay_phim("idiom-film-b", __file__))
+
+
+class StrictCheckBeforeFilming(unittest.TestCase):
+    """Thầy 16/12/2026: «trước khi sinh video nhớ check lại ảnh cho kỹ» — 34 ảnh thầy chê đều qua được máy soát cũ."""
+    CLIP, FRAME = "bai999z-c1", "bai999z-F"
+
+    def setUp(self):
+        self.old = {n: getattr(worker, n) for n in ("verdicts", "md5", "save", "soat_anh", "path_of", "needs", "book_clip")}
+        self.strict = worker.soat.strict_faults
+        worker.verdicts = {self.FRAME: {"ok": True, "md5": "m"}}
+        worker.md5, worker.save, worker.path_of = (lambda k: "m"), (lambda *a, **k: None), (lambda k: "x")
+        worker.needs, worker.book_clip = (lambda k: self.FRAME), (lambda k: True)
+        worker.soat_anh = lambda k: ([], None)
+
+    def tearDown(self):
+        for n, v in self.old.items(): setattr(worker, n, v)
+        worker.soat.strict_faults = self.strict
+
+    def check(self, faults):
+        worker.soat.strict_faults = lambda path: faults
+        with contextlib.redirect_stdout(io.StringIO()): self.assertTrue(worker.kiem_truoc_quay(self.CLIP))
+
+    def test_a_picture_the_old_questions_passed_is_still_skipped_when_the_strict_one_fails_it(self):
+        self.check(["con vật có tay người"])
+        self.assertEqual(worker.verdicts[self.FRAME]["bo_qua"], ["con vật có tay người"])
+        self.assertTrue(worker.awaiting_review(self.CLIP))
+
+    def test_a_picture_passing_both_may_be_filmed(self):
+        self.check([])
+        self.assertFalse(worker.awaiting_review(self.CLIP))
+
+    def test_a_picture_only_checked_the_old_way_is_checked_again(self):
+        worker.verdicts[self.FRAME]["truoc_quay"] = "m"
+        self.assertTrue(worker.awaiting_review(self.CLIP))
 
 
 class CapInClipPrompt(unittest.TestCase):

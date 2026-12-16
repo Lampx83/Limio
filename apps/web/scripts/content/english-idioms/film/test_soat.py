@@ -392,6 +392,19 @@ class ScanTextTest(unittest.TestCase):
         self.assertEqual(quet_chu.mark(state, ["bai601a-c4"])["bai601a-c4"], {"md5": None, "ok": False, "tries": 2})
 
 
+class StrictFaultsTest(unittest.TestCase):
+    def setUp(self): self.old = (soat.look, soat._jpeg); soat._jpeg = lambda path: b""
+    def tearDown(self): soat.look, soat._jpeg = self.old
+
+    def test_each_true_answer_is_one_fault_with_the_reason(self):
+        soat.look = lambda jpeg, question=None: {"animal_hands": True, "body": False, "objects": True, "physics": False, "place": False, "what": "the pony holds a cup"}
+        self.assertEqual(soat.strict_faults("x"), ["con vật có tay người", "đồ vật vẽ sai hoặc cầm sai", "máy soát: the pony holds a cup"])
+
+    def test_a_clean_picture_has_none(self):
+        soat.look = lambda jpeg, question=None: {"animal_hands": False, "body": False, "objects": False, "physics": False, "place": False, "what": ""}
+        self.assertEqual(soat.strict_faults("x"), [])
+
+
 class KeepFramesTest(unittest.TestCase):
     """Thầy 16/12/2026: đang quay phim thì không đường nào vẽ lại khung; clip hỏng vẫn quay lại được."""
 
