@@ -385,7 +385,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 
 .fleuron.closing { margin: auto auto 0; }
 /* nguồn: mỗi mã một khối đứng giữa cột, quanh nó nhiều khoảng trắng (thầy, 05/12: mã sát nhau thì quét nhầm) */
-.sources { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22mm; row-gap: 5.5mm; align-content: start; }
+.sources { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22mm; row-gap: 5mm; align-content: start; }
 .source-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .sources h3 { align-self: stretch; margin: 0; padding-top: 2.2mm; border-top: 0.18mm solid var(--rule); text-align: center; font: italic 400 12pt var(--text); color: var(--teal); }
 .source { display: flex; flex-direction: column; align-items: center; gap: 2.2mm; margin-top: 3mm; text-align: center; color: inherit; text-decoration: none; }
