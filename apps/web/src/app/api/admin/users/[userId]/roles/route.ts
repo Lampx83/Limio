@@ -3,10 +3,8 @@ import { grantRole, getRolesForUser, RoleError } from "@feedbackme/core-lms";
 import { requireAdmin } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { userId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 
@@ -14,10 +12,8 @@ export async function GET(
   return NextResponse.json({ roles });
 }
 
-export async function POST(
-  req: Request,
-  { params }: { params: { userId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

@@ -150,6 +150,11 @@ def collect():
     import workers232
     project = build_project(read(os.path.join(OUT, "soat.json")), cached_md5, read(os.path.join(OUT, "..", "build.json")), fingerprint, active)
     project["workers"] = workers232.collect()          # bảng «Worker đang chạy» trên trang quản trị (thầy 10/12/2026)
+    try:
+        from vidgen import call
+        workers232.add_steps(project["workers"], call)  # đang làm đúng món gì, Book mấy, Lesson mấy (thầy 11/12/2026)
+    except Exception as e:  # noqa: BLE001 — hỏng phần này vẫn phải gửi được bảng tiến độ
+        print("không ghi được món đang làm:", f"{type(e).__name__}: {e}"[:200], flush=True)
     return project
 
 
@@ -160,28 +165,52 @@ def digest(project):
 PARAMS_MAX = 3900                     # Vidgen nhận params dưới 4096 ký tự; bảng đầy đủ ~15 KB, nén gzip + base64 còn ~2,4 KB
 
 
+def squeeze(data):
+    """JSON → gzip + base64."""
+    import base64, gzip
+    return base64.b64encode(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode(), 9)).decode()
+
+
+def split_steps(project):
+    """Tách «steps» (món đang làm) khỏi bảng: gửi chung thì quá cỡ params và bảng Từng phim bị lược."""
+    workers = project.get("workers") or []
+    steps = {w["name"]: w["steps"] for w in workers if w.get("steps")}
+    if not steps:
+        return project, {}
+    return {**project, "workers": [{k: v for k, v in w.items() if k != "steps"} for w in workers]}, steps
+
+
 def pack(project):
-    """Bảng nén gzip + base64 cho vừa params của Vidgen. Quá cỡ thì bỏ dần lời giải thích ở bảng Từng phim rồi bỏ cả bảng đó."""
-    import base64, copy, gzip
-    def z(p): return base64.b64encode(gzip.compress(json.dumps(p, ensure_ascii=False, separators=(",", ":")).encode(), 9)).decode()
+    """Bảng nén gzip + base64 cho vừa params của Vidgen. Quá cỡ thì bỏ dần lời giải thích ở bảng Từng phim (trước hết những ô
+    chỉ ghi «chưa sinh», «chờ soát») rồi bỏ cả bảng đó."""
+    import copy
+    z = squeeze
     text = z(project)
     if len(text) <= PARAMS_MAX: return text
     slim = copy.deepcopy(project)
-    for g in slim["groups"][1:]:
-        for r in g["rows"]:
-            for c in r["cells"].values(): c.pop("detail", None)
-    text = z(slim)
-    if len(text) <= PARAMS_MAX: return text
+    for keep_problems in (True, False):
+        for g in slim["groups"][1:]:
+            for r in g["rows"]:
+                for c in r["cells"].values():
+                    if not keep_problems or c.get("detail") in ("chưa sinh", "chờ soát"): c.pop("detail", None)
+        text = z(slim)
+        if len(text) <= PARAMS_MAX: return text
     slim["groups"] = slim["groups"][:1]
     slim.setdefault("notes", []).append("Bảng Từng phim quá lớn để gửi qua Vidgen nên bị lược.")
     return z(slim)
 
 
 def push(call, project):
-    """Một việc idiom-progress mang bảng (nén) trong params; tự nhận và đóng các việc idiom-progress để hàng đợi không treo."""
-    call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": "Idioms tiến độ · Book 1", "group": KIND, "group_label": "Idioms: bảng tiến độ",
-                                      "media": "video", "params": {"z": pack(project)}, "est_seconds": 1, "gpu_plan": "none",
-                                      "dedupe_key": f"{KIND}:{PROJECT}:{digest(project)[:12]}:{project['updatedAt'][:13]}"}]})
+    """Việc idiom-progress mang bảng (nén) trong params, thêm một việc mang «món đang làm»; tự nhận và đóng chúng để hàng đợi không treo."""
+    # một nhóm mỗi ngày: Vidgen không trả quá 1000 việc một nhóm và không cho sắp mới trước, dồn một nhóm thì trang sẽ kẹt ở bảng cũ
+    bare, steps = split_steps(project)
+    key = f"{KIND}:{PROJECT}:{digest(project)[:12]}:{project['updatedAt'][:13]}"
+    job = {"kind": KIND, "label": "Idioms tiến độ · Book 1", "group": f"{KIND}-{project['updatedAt'][:10]}", "group_label": "Idioms: bảng tiến độ",
+           "media": "video", "est_seconds": 1, "gpu_plan": "none"}
+    jobs = [{**job, "params": {"z": pack(bare)}, "dedupe_key": key}]
+    if steps:
+        jobs.append({**job, "label": "Idioms tiến độ · món đang làm", "params": {"s": squeeze({"at": project["updatedAt"], "steps": steps})}, "dedupe_key": key + ":s"})
+    call("POST", "/jobs", {"jobs": jobs})
     for _ in range(20):
         job = (call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]}) or {}).get("job")
         if not job: break

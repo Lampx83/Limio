@@ -32,12 +32,13 @@ class StatusTest(unittest.TestCase):
         self.assertEqual(len(got), 3)
         self.assertTrue(any("ComfyUI" in b for b in got))
 
-    def test_clips_waiting_for_a_person_are_named_in_the_blockers(self):
+    def test_clips_that_keep_failing_are_named_and_said_to_be_retried(self):
         verdicts = {"bai601f-c3": {"review": True, "problems": ["có chữ vẽ vào hình"]}, "bai601a-c1": {"ok": True}}
         got = s.blockers(True, True, 100, {}, review=s.needs_review(verdicts))
         self.assertEqual(len(got), 1)
         self.assertIn("bai601f-c3", got[0])
         self.assertIn("có chữ vẽ vào hình", got[0])
+        self.assertIn("tự làm lại", got[0])
 
     def test_items_that_gave_up_on_machine_errors_are_named_too(self):
         st = {"bai601a-c3": {"tries": 3, "err": "Quá 2400 giây", "rounds": 3}, "bai601b-c1": {"tries": 3, "err": "x", "rounds": 1}}

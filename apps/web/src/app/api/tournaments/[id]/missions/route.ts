@@ -12,10 +12,8 @@ export const dynamic = "force-dynamic";
 
 // ─── GET ──────────────────────────────────────────────────────────────────────
 
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const tournament = await prisma.tournament.findUnique({
     where: { id: params.id },
     select: { id: true },
@@ -99,10 +97,8 @@ const PostInput = z.object({
   prerequisiteId: z.string().uuid().nullable().optional(),
 }).merge(ConditionInput).merge(CustomMissionInput);
 
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

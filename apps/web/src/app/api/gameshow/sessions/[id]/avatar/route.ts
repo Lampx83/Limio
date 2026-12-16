@@ -13,7 +13,8 @@ const BodySchema = z.object({
 });
 
 // Đổi avatar khi còn ở phòng chờ (lobby) — trước khi phiên bắt đầu.
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const body = await req.json().catch(() => null);
   const parsed = BodySchema.safeParse(body);
   if (!parsed.success) return Response.json({ error: "validation_failed" }, { status: 400 });

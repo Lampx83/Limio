@@ -6,7 +6,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** Các đề thi thử của khoá chứa bài, để chọn gắn vào khối "Đề thi". Chỉ người sửa được khoá. */
-export async function GET(_req: Request, { params }: { params: { lessonId: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

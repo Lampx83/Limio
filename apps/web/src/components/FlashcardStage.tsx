@@ -84,6 +84,10 @@ export default function FlashcardStage({
           </>
         ) : (
           <>
+            {card.imageUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={card.imageUrl} alt="" className="aspect-video w-full max-w-sm rounded-xl object-cover" />
+            )}
             <p className="text-3xl font-medium">{card.term}</p>
             {card.reading && <p className="text-body text-muted">{card.reading}</p>}
             <p className="text-xl">{card.meaning}</p>

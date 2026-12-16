@@ -11,7 +11,8 @@ import PalaceHouse from "@/components/PalaceHouse";
 export const dynamic = "force-dynamic";
 
 /** «Nhà 3D của Rosie» — thử nghiệm trên Book 1 của khoá tiếng Anh (docs/tieu-chi/nha-3d.md). Chỉ của người đăng nhập. */
-export default async function PalacePage({ params }: { params: { slug: string } }) {
+export default async function PalacePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/learn/${params.slug}/palace`);

@@ -18,10 +18,8 @@ const LIMIT = 100;
  * Chỉ trả nhãn hành động, tên bài học và thời điểm — không trả payload, vì payload
  * của một số sự kiện (câu trả lời, câu hỏi cho trợ lý AI) là nội dung riêng của học viên.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

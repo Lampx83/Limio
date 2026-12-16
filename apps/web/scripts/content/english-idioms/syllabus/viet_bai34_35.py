@@ -1,10 +1,11 @@
-"""Chữ cấp bài cho bài 167–175 và chữ cho cụm Book 34–35 còn thiếu → newtext.json. Chạy trên 232, chạy lại được.
+"""Chữ cấp bài và chữ cho cụm còn thiếu của Book mới (mặc định Book 34–35; đưa tên tệp Book khác) → newtext.json. Chạy trên 232, chạy lại được.
 
-    python3 viet_bai34_35.py
+    python3 viet_bai34_35.py [book36.json]
 
-Hai cụm có chữ «one's» (pick one's battles, show one's true colors) Qwen hay khoét đúng chữ đó làm chỗ điền: câu điền đặt sẵn ở đây.
+Cụm có chữ «one's» (pick one's battles, show one's true colors, act one's age) Qwen hay khoét đúng chữ đó làm chỗ điền: câu điền đặt sẵn ở đây.
 """
 import json
+import sys
 from pathlib import Path
 
 import newtext as nt
@@ -12,14 +13,16 @@ from newtext_rules import idiom_problems, lesson_problems, tidy_lesson
 from qwenlib import ask_json
 
 HERE = Path(__file__).resolve().parent
-GAPS = {"pick one's battles": ("pick one's ____", ["battles"]), "show one's true colors": ("show one's true ____", ["colors"])}
+GAPS = {"pick one's battles": ("pick one's ____", ["battles"]), "show one's true colors": ("show one's true ____", ["colors"]),
+        "act one's age": ("act one's ____", ["age"])}
 
 
 def main():
     path = HERE / "newtext.json"
     text = json.loads(path.read_text())
-    book = json.loads((HERE / "book34-35.json").read_text())
-    fresh = {str(l["n"]): l for l in json.loads((HERE / "syllabus.json").read_text())["lessons"] if l["n"] >= 167}
+    book = json.loads((HERE / (sys.argv[1] if len(sys.argv) > 1 else "book34-35.json")).read_text())
+    wanted = {l["n"] for l in book["lessons"]}
+    fresh = {str(l["n"]): l for l in json.loads((HERE / "syllabus.json").read_text())["lessons"] if l["n"] in wanted}
     thay = {e["id"]: e for e in json.loads((HERE / "thay-the.json").read_text())}
     bad = []
     for lesson in fresh.values():

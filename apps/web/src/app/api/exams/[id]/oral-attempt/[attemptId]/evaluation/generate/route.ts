@@ -21,8 +21,9 @@ const STATUS_BY_CODE: Record<string, number> = {
 /** A6.4 — GV bấm "Chấm bằng AI". Sinh điểm đề xuất, KHÔNG tự chốt điểm. */
 export async function POST(
   _req: Request,
-  { params }: { params: { id: string; attemptId: string } },
+  props: { params: Promise<{ id: string; attemptId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

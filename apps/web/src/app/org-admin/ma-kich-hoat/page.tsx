@@ -12,7 +12,8 @@ export const metadata = { title: "Mã kích hoạt" };
  * Mã kích hoạt theo lô của một nhà xuất bản: chọn khoá rồi tạo lô, xuất CSV cho nhà in, thu hồi. Dùng lại đúng bảng điều khiển của giảng viên;
  * quyền ở các route `/api/courses/[id]/access-code*` (assertCanManageCourseSales).
  */
-export default async function PublisherCodesPage({ searchParams }: { searchParams: { truong?: string; khoa?: string } }) {
+export default async function PublisherCodesPage(props: { searchParams: Promise<{ truong?: string; khoa?: string }> }) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/ma-kich-hoat");
   const area = await loadPublisherArea(session.user.id, searchParams);

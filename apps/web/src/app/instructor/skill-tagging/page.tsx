@@ -11,11 +11,12 @@ import { EmptyState, KpiCard } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-export default async function SkillTaggingHubPage({
-  searchParams,
-}: {
-  searchParams?: { course?: string; personalization?: string };
-}) {
+export default async function SkillTaggingHubPage(
+  props: {
+    searchParams?: Promise<{ course?: string; personalization?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin?callbackUrl=/instructor/skill-tagging");

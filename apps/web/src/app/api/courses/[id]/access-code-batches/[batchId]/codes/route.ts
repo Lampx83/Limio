@@ -8,7 +8,8 @@ export const runtime = "nodejs";
 const STATUSES: readonly string[] = ["unused", "redeemed", "revoked"];
 
 // GET /api/courses/[id]/access-code-batches/[batchId]/codes?status=&page= — mã của một lô, 50/trang.
-export async function GET(req: Request, { params }: { params: { id: string; batchId: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string; batchId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const url = new URL(req.url);

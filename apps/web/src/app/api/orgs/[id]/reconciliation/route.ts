@@ -6,7 +6,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** GET /api/orgs/[id]/reconciliation?from=YYYY-MM-DD&to=YYYY-MM-DD — đối chiếu lịch dạy của cả trường (CENTER C5.6). Quản trị trường. */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const url = new URL(req.url);

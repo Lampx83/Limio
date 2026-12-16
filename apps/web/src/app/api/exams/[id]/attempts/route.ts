@@ -9,10 +9,8 @@ import { checkExamNetwork, networkBlockedResponse } from "@/lib/exam-network";
 export const runtime = "nodejs";
 
 /** A7.4.1 / A7.4.5 — Start or resume an attempt. */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   // Giới hạn mạng của trường: chỉ áp ở bước bắt đầu/tiếp tục lượt làm.

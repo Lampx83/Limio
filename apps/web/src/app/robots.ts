@@ -39,13 +39,14 @@ const PRIVATE_PREFIXES = [
   "/play",
   "/join",
   "/enroll",
-  "/signin",
+  // Chỉ chặn biến thể `/signin?callbackUrl=…`. `/signin` và `/tournaments` để Google đọc được `noindex`
+  // do middleware gắn; chặn crawl thì URL vẫn lên kết quả tìm kiếm mà không có nội dung.
+  "/signin?",
   "/register",
   "/reset",
   "/reset-request",
   "/verify",
   "/leaderboard",
-  "/tournaments",
   "/bai-giang",
   "/.well-known/",
 

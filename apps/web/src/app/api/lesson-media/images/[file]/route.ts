@@ -16,9 +16,9 @@ const CONTENT_TYPE_BY_EXT: Record<string, string> = {
 
 export const GET = guardedLessonMedia(async function GET(
   _req: Request,
-  { params }: { params: { file: string } },
+  { params }: { params: Promise<{ file: string }> },
 ) {
-  const file = params.file;
+  const { file } = await params;
   if (!isSafeFilename(file)) {
     return new NextResponse("forbidden", { status: 403 });
   }

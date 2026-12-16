@@ -17,8 +17,9 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(
   _req: Request,
-  { params }: { params: { tournamentId: string; missionId: string } },
+  props: { params: Promise<{ tournamentId: string; missionId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

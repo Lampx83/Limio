@@ -5,7 +5,8 @@ import { MAX_PARTICIPANTS_PER_SESSION } from "@/lib/gameshow/constants";
 export const runtime = "nodejs";
 
 // Public — participant xem thông tin phòng trước khi nhập tên để join.
-export async function GET(_req: Request, { params }: { params: { code: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const gameSession = await prisma.gameSession.findUnique({
     where: { code: params.code.toUpperCase() },
     select: {

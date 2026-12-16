@@ -11,7 +11,8 @@ export const runtime = "nodejs";
  * Chỉ Platform Admin (OrgAdmin của trường bị 403). `space` được chuẩn hoá ở đây (màu hex, URL https/nội bộ, độ dài chữ)
  * trước khi lưu — giá trị này sau đó đi vào CSS và HTML của trang công khai.
  */
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

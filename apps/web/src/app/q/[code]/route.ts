@@ -8,7 +8,8 @@ import { BOOK_FALLBACK, bookLinkTarget } from "@/lib/bookLinks";
  * Bài học cần đăng nhập. Phải dẫn qua trang đăng nhập NGAY TỪ ĐÂY: để trang bài tự đá về đăng nhập thì mất `?tab`,
  * và phần `#mục` không bao giờ tới được máy chủ.
  */
-export async function GET(_request: Request, { params }: { params: { code: string } }) {
+export async function GET(_request: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const target = bookLinkTarget(params.code) ?? BOOK_FALLBACK;
   const needsSignIn = target.startsWith("/learn/") && !(await auth())?.user?.id;
   return new Response(null, {

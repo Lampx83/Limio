@@ -210,7 +210,7 @@
               "sleep on it",
               "wait and see",
               "get … hopes up",
-              "plan of action",
+              "cross that bridge",
               "go with the flow"
             ],
             "maxTurns": 8,
@@ -218,7 +218,7 @@
               "ideas": [
                 "Tell Rosie she does not need to decide now",
                 "Warn her gently about the soccer ball place",
-                "Suggest some steps to help her choose",
+                "Tell her not to worry yet about problems that may never happen",
                 "Tell her how you decide when you are not sure"
               ],
               "frames": [
@@ -232,7 +232,7 @@
                   "en": "Don't get your ___ up yet."
                 },
                 {
-                  "en": "Let's make a plan of ___ ."
+                  "en": "We'll cross that ___ when we come to it."
                 }
               ],
               "phrases": [
@@ -243,7 +243,7 @@
                   "en": "sleep on it"
                 },
                 {
-                  "en": "plan of action"
+                  "en": "cross that bridge when we come to it"
                 },
                 {
                   "en": "go with the flow"

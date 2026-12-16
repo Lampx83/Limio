@@ -12,10 +12,8 @@ export const runtime = "nodejs";
  * `Quiz.courseId` trực tiếp cho quiz course-level), kèm số attempt đã submit
  * để GV biết có dữ liệu để xem hay không.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

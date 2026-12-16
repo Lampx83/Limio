@@ -19,10 +19,8 @@ export const runtime = "nodejs";
  * One row per ExamCandidate (assigned_code mode). For candidates with
  * multiple attempts, use the submitted one if any, else the latest.
  */
-export async function GET(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

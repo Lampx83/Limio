@@ -10,11 +10,12 @@ import { EmptyState, UserAvatar, DateTime, StatusBadge } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-export default async function ThreadPage({
-  params,
-}: {
-  params: { slug: string; threadId: string };
-}) {
+export default async function ThreadPage(
+  props: {
+    params: Promise<{ slug: string; threadId: string }>;
+  }
+) {
+  const params = await props.params;
   const t = await getT();
   const session = await auth();
   if (!session?.user?.id) {

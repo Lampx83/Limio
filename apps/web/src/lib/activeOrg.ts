@@ -41,7 +41,7 @@ const resolveActiveOrg = unstable_cache(
 
 /** Tổ chức đang chọn của người này, null nếu chưa chọn (Platform Admin) hoặc không quản trị tổ chức nào. */
 export const getActiveOrg = cache(async (userId: string): Promise<ActiveOrg | null> => {
-  const remembered = cookies().get(ACTIVE_ORG_COOKIE)?.value ?? null;
+  const remembered = (await cookies()).get(ACTIVE_ORG_COOKIE)?.value ?? null;
   return resolveActiveOrg(userId, remembered);
 });
 

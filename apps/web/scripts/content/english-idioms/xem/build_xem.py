@@ -57,7 +57,8 @@ def find(rel):
 
 def media(kind, src, name):
     """Chuyển tệp gốc thành bản nhẹ ở OUT/m/<name>; trả đường dẫn tương đối hoặc None. Đã có bản mới hơn thì giữ.
-    kind: img, video (phim ngang), tall (video dọc: giữ cao 960 để chữ còn đọc được)."""
+    kind: img, video (phim ngang), tall (video dọc: giữ cao 960 để chữ còn đọc được), pingpong (không tiếng, chạy xuôi rồi ngược nên
+    lặp lại không bị giật)."""
     dst = os.path.join(OUT, MEDIA, name)
     if not src or NO_MEDIA_BUILD:
         return f"{MEDIA}/{name}" if os.path.exists(dst) else None
@@ -65,6 +66,9 @@ def media(kind, src, name):
     if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
         if kind == "img":
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale='min(960,iw)':-2", "-q:v", "5", dst]
+        elif kind == "pingpong":
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", "scale=-2:480,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0,format=yuv420p",
+                   "-an", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast", "-movflags", "+faststart", dst]
         else:
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"scale=-2:{960 if kind == 'tall' else 480}", "-c:v", "libx264", "-crf", "31", "-preset", "veryfast",
                    "-c:a", "aac", "-b:a", "56k", "-movflags", "+faststart", dst]
@@ -307,7 +311,7 @@ def film_comps(code, films, failed=None, soat=None, held=None):
     for n in range(1, 5):
         src = find(f"clips/{code}-c{n}.mp4")
         rel = media("vid", src, f"c-{code}-{n}.mp4") if src else None
-        comps.append(comp(f"clip-{n}", G_MEDIA, f"Clip cảnh {n} (~8 giây, có giọng nói)", "idiom", "video", rel, "ok" if rel else "todo",
+        comps.append(comp(f"clip-{n}", G_MEDIA, f"Clip cảnh {n} (8–10 giây, có giọng nói)", "idiom", "video", rel, "ok" if rel else "todo",
                           "" if rel else "Chưa làm: theo ý thầy, sinh clip sau khi ảnh của mọi Book xong"))
     return comps
 
@@ -330,6 +334,12 @@ def tally_comps(obj, T):
     elif isinstance(obj, list):
         for v in obj:
             tally_comps(v, T)
+
+
+def lesson_song(n, songs=os.path.expanduser("~/song/out/lessons/sach")):
+    """Video bài hát đã dựng của Lesson n (máy 232), chưa có thì None. Tên tệp đánh theo Book và số bài trong Book."""
+    path = os.path.join(songs, f"book{(n - 1) // 5 + 1}-l{(n - 1) % 5 + 1}.mp4")
+    return path if os.path.exists(path) else None
 
 
 def live_faces():
@@ -368,7 +378,7 @@ def live_clips():
     out = []
     for who in sorted(live_faces()):
         src = (who == "rosie" and find("clips/fam-rosie-c3.mp4")) or find(f"clips/fam-{who}-c2.mp4")
-        v = media("video", src, f"live-{who}.mp4") if src else None
+        v = media("pingpong", src, f"live2-{who}.mp4") if src else None     # đổi tên tệp để trình duyệt không dùng bản cũ đã lưu
         if v:
             out.append(dict(id=who, v=v))
     return out
@@ -424,7 +434,16 @@ def model_prompts():
         return {}
 
 
-def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=0, models=()):
+def shorts_made(path=os.path.expanduser("~/idiom-shorts/state.json")):
+    """Số thành ngữ đã dựng và gửi đủ 4 video dọc (short/auto_shorts.py ghi). Không đọc được thì None, không đoán."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return sum(1 for v in json.load(f).values() if v.get("sent"))
+    except (OSError, ValueError):
+        return None
+
+
+def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=None, models=()):
     """Mức đã làm của từng bước quy trình (xem.html, kiểu xem «Quy trình»). Mỗi mục: khoá, đã có, tổng, đơn vị, ghi chú.
     Số đếm theo thành phần mà trang này đã đo; bước nào trang chưa đo riêng thì không có số (done = None), không đoán."""
     g = lambda k: T.get(k, [0, 0, 0, 0])
@@ -435,7 +454,7 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=0, mode
     names = ", ".join(m["name"] for m in models)
     out = [
         dict(k="cards", done=cards, total=n_books * 30, unit="thẻ đã dựng file in"),
-        dict(k="shorts", done=None, total=None, unit="video dọc", note=f"{shorts} kiểu thử cho một thành ngữ, chờ chọn; chưa làm hàng loạt"),
+        dict(k="shorts", done=shorts, total=None if shorts is None else n_books * 30, unit="thành ngữ đã có 4 video dọc"),
         dict(k="models3d", done=None, total=None, unit="mô hình", note=f"{len(models)} mô hình xem 360° trên web ({names}); chưa có bản in 3D"),
         dict(k="idioms", done=g("meaning")[1], total=n_books * 30, unit="thành ngữ đã chọn và xếp bài"),
         dict(k="script", done=g("script")[0], total=g("script")[1], unit="kịch bản"),
@@ -449,7 +468,8 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=0, mode
         dict(k="pictures", done=g("picture")[0], total=g("picture")[1], unit="tranh mực"),
         dict(k="audio", done=g("audio")[0], total=g("audio")[1], unit="thành ngữ có tiếng đọc"),
         dict(k="ipa", done=g("ipa")[0], total=g("ipa")[1], unit="thành ngữ có IPA trên web", note=f"mẹo nhớ trên web: {g('tip')[0]}/{g('tip')[1]}"),
-        dict(k="song", done=g("song")[0], total=g("song")[1], unit="Book có bài hát"),
+        dict(k="song", done=g("lsong")[0] + g("song")[0], total=g("lsong")[1] + g("song")[1], unit="bài hát",
+             note=f"bài của Lesson {g('lsong')[0]}/{g('lsong')[1]} · bài của Book {g('song')[0]}/{g('song')[1]}"),
         dict(k="ar", done=g("ar")[0], total=g("ar")[1], unit="thành ngữ có nhân vật AR"),
         dict(k="live", done=len(live_faces()), total=n_books * 12, unit="nhân vật có chân dung cử động (cả 35 Book)"),
     ]
@@ -533,7 +553,7 @@ def main():
         bc.append(comp("flipbook", G_SHARED, "Sách lật (Hear it, Dictation, Song studio, PDF in)", "book", "links",
                        [["/read/english-idioms/index.html", "Mở sách lật Book 1"]] if b == 1 else [], "ok" if b == 1 else "todo", "" if b == 1 else "Chưa dựng sách lật cho Book này"))
         bc.append(comp("song", G_SHARED, "Bài hát cả Book (Song studio: điền từ, karaoke)", "book", "text", "«Leo's First Week»" if b == 1 else None,
-                       "ok" if b == 1 else "unk", "" if b == 1 else "Chưa xác minh có bài hát cho Book này"))
+                       "ok" if b == 1 else "todo", "" if b == 1 else "Chưa làm bài hát cho Book này"))
 
         lessons_out = []
         for n in lesson_ns:
@@ -549,6 +569,10 @@ def main():
             v = parts.get("video")
             lc.append(comp("lvideo", G_SHARED, "Video mở bài (giới thiệu cả bài)", "lesson", "video", v.get("url") if v else None, "ok" if v else "todo",
                            f"{v.get('durationSec', '?')} giây" if v else "Bài chưa có video mở bài"))
+            # mỗi Lesson một bài hát (thầy chốt 10/12/2026: 175 bài của Lesson + 35 bài của Book = 210)
+            song = lesson_song(n)
+            lc.append(comp("lsong", G_SHARED, "Bài hát của Lesson (hình ghép từ clip phim)", "lesson", "video",
+                           media("video", song, f"lsong-{n}.mp4") if song else None, "ok" if song else "todo", "" if song else "Chưa làm bài hát cho Lesson này"))
             lc.append(comp("goals", G_PRACTICE, "Mục tiêu bài học", "lesson", "text", parts.get("goals"), "ok" if parts.get("goals") else "todo"))
             lc.append(comp("guess", G_PRACTICE, "«Guess first»: nối thành ngữ với nghĩa", "lesson", "text", guess_first(body) if body else None, "ok" if body else "todo"))
             qr = quick_review(parts.get("vocab"))
@@ -629,7 +653,7 @@ def main():
         index["shorts"] = short_list()
         index["models3d"] = model3d_list()
         index["flow"] = flow_progress(T, sum(1 for x in index["books"] if x["onweb"]), len(index["books"]), sum(x["idioms"] for x in index["books"] if x["onweb"]),
-                                      cards=len(index["cards"]), shorts=len(index["shorts"]), models=index["models3d"])
+                                      cards=len(index["cards"]), shorts=shorts_made(), models=index["models3d"])
         index["prompts"] = model_prompts()
         json.dump(index, open(os.path.join(OUT, "d", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     page = os.path.join(HERE, "xem.html")

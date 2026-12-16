@@ -21,7 +21,11 @@ export const maxDuration = 120; // Whisper có thể mất hơn một lượt g�
  * ghi tệp vào kho `private` → lưu câu trả lời + bản ghi (thay bản cũ) → xoá tệp cũ. Bản ghi chỉ rời trình duyệt khi học viên
  * bấm "Chuyển thành chữ". Xem thử của giảng viên không đi qua route này.
  */
-export async function POST(req: Request, { params }: { params: { id: string; questionId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ id: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const { id: sessionId, questionId } = params;

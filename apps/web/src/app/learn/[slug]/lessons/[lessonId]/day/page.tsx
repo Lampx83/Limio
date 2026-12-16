@@ -16,15 +16,18 @@ import { limioHskLabel, unitNumberLabel } from "@/lib/hskLevelLabel";
  */
 export const dynamic = "force-dynamic";
 
-type Props = { params: { slug: string; lessonId: string }; searchParams?: { presenter?: string } };
+type Props = { params: Promise<{ slug: string; lessonId: string }>; searchParams?: Promise<{ presenter?: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const lesson = await prisma.lesson.findUnique({ where: { id: params.lessonId }, select: { title: true, module: { select: { course: { select: { protectedMedia: true } } } } } });
   const hide = !lesson || lesson.module.course.protectedMedia;
   return { title: hide ? "Chiếu lớp" : `Chiếu lớp · ${lesson.title}`, robots: { index: false, follow: false } };
 }
 
-export default async function TeachPage({ params, searchParams }: Props) {
+export default async function TeachPage(props: Props) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id ?? null;
   const back = `/learn/${params.slug}/lessons/${params.lessonId}`;

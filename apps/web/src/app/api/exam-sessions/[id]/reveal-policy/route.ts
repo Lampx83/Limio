@@ -14,10 +14,8 @@ export const runtime = "nodejs";
 const ALLOWED = ["immediately", "never", "after_close", "score_only"] as const;
 type Policy = (typeof ALLOWED)[number];
 
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

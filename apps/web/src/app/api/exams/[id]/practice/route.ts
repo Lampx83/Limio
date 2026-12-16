@@ -6,7 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** LANG G5e — tổng quan luyện đề của đề thi thử (các phần, số câu chưa làm/từng sai, buổi đang dở). */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -19,7 +20,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 }
 
 /** Bắt đầu buổi luyện: { skills?, sectionIds?, all?, filter?, timed?, checkEnabled?, retryOfSessionId? }. */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) ?? {};

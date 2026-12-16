@@ -21,10 +21,8 @@ export const runtime = "nodejs";
  *
  * Số của một đợt KHÔNG ghi đè lên số tổng: tính tại chỗ rồi trả về.
  */
-export async function GET(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

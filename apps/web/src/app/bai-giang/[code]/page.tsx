@@ -12,9 +12,10 @@ import SharedDeckView from "./SharedDeckView";
 // (không cache) để tắt chia sẻ hay tạo link mới có hiệu lực ngay lập tức.
 export const dynamic = "force-dynamic";
 
-type Props = { params: { code: string } };
+type Props = { params: Promise<{ code: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const deck = await getLiveDeckByShareCode(params.code, prisma);
   return {
     // Layout gốc tự gắn hậu tố "| Limio".
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function SharedLiveDeckPage({ params }: Props) {
+export default async function SharedLiveDeckPage(props: Props) {
+  const params = await props.params;
   const deck = await getLiveDeckByShareCode(params.code, prisma);
   if (!deck) notFound();
 

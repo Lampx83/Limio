@@ -1,0 +1,22 @@
+{
+  "_ghi_chu": "Đề cảnh cho tranh cần vẽ (11/12/2026), CHƯA gửi Vidgen. Gửi kèm STYLE và NEG trong ../media/gen_lesson_media.py, ưu tiên thấp, chờ thầy duyệt mẫu thẻ. Soát bằng mắt: không cần chữ vẫn đoán ra từ, cảnh có thật.",
+  "ve_lai": [
+    { "unit": 1, "word": "boarding school", "ly_do": "chỉ thấy toà nhà, không thấy là nội trú", "scene": "Inside a school dormitory room in the evening, two Vietnamese schoolboys sit on neat bunk beds, one unpacking a suitcase, while the school building with lit windows is visible just outside" },
+    { "unit": 1, "word": "share", "ly_do": "đưa máy tính trong khi câu ví dụ nói chia sẻ sách, dễ nhầm với calculator", "scene": "Two Vietnamese schoolchildren sit close together at one classroom desk, reading the same single open textbook placed exactly between them, each holding one side of it and smiling" },
+    { "unit": 4, "word": "suburb", "ly_do": "chỉ thấy một ngôi nhà", "scene": "A quiet leafy street of low family houses with gardens on the edge of a city, a child cycling home, the tall buildings of the city centre small and far away on the horizon" },
+    { "unit": 5, "word": "waterfall", "ly_do": "thác vẽ bên trong một cuốn sách mở", "scene": "A tall real waterfall pouring from a green cliff into a clear pool, a family standing on rocks at the bottom looking up in delight, spray in the air" },
+    { "unit": 5, "word": "desert", "ly_do": "cây xương rồng có mặt cười", "scene": "A wide desert of golden sand dunes under a very hot sun, one tired traveller with a hat leading a camel and drinking from a water bottle, one ordinary cactus nearby" },
+    { "unit": 5, "word": "litter", "ly_do": "cầm chai nước có dấu chữ thập đỏ, không thấy hành động xả rác", "scene": "In a clean park a boy carelessly drops a crumpled snack wrapper onto the grass right next to an empty rubbish bin, while a girl beside him frowns and points at the bin" }
+  ],
+  "unit_1_con_thieu": [
+    { "unit": 1, "word": "activity", "scene": "A school yard after class with Vietnamese schoolchildren busy with three clear activities side by side: playing football, painting at an easel and skipping rope" },
+    { "unit": 1, "word": "art", "scene": "In a bright art classroom a Vietnamese schoolgirl paints a landscape on an easel with a brush and palette, finished paintings pinned on the wall behind her" },
+    { "unit": 1, "word": "compass", "scene": "Close view of a Vietnamese schoolchild's hands using a metal drawing compass to draw a neat circle on white paper on a wooden desk" },
+    { "unit": 1, "word": "favourite", "scene": "A Vietnamese schoolboy happily hugs one well-worn teddy bear to his chest while several other toys sit ignored on the shelf behind him" },
+    { "unit": 1, "word": "help", "scene": "A Vietnamese schoolgirl kneels to help a classmate pick up books scattered on the corridor floor, both smiling" },
+    { "unit": 1, "word": "international", "scene": "A group of schoolchildren from different parts of the world with different faces and hair stand together in a school yard under a row of plain colourful flags, a large globe in front of them" },
+    { "unit": 1, "word": "interview", "scene": "A Vietnamese schoolgirl holds a small microphone towards a teacher sitting opposite her, with a notebook on her knee, the teacher speaking and smiling" },
+    { "unit": 1, "word": "knock", "scene": "A Vietnamese schoolboy raises his fist and knocks on a closed wooden classroom door, small motion lines beside his knuckles, waiting politely" },
+    { "unit": 1, "word": "remember", "scene": "A Vietnamese schoolgirl looks at an old photograph in her hands and smiles, above her a soft round thought bubble showing herself as a little child walking to school with her mother" }
+  ]
+}

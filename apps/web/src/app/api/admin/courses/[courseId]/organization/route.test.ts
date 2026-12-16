@@ -22,7 +22,7 @@ const patch = (body: unknown) =>
         headers: { "content-type": "application/json" },
         body: JSON.stringify(body),
       }),
-      { params: { courseId: "c-1" } },
+      { params: Promise.resolve({ courseId: "c-1" }) },
     ),
   );
 

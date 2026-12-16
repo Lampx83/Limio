@@ -25,7 +25,8 @@ const Body = z.object({
  * POST — "Nhờ AI" sửa MỘT mục của bài học (S2). Không ghi gì vào bài: trả bản
  * đề xuất để giảng viên so cũ/mới rồi tự chọn dùng hay bỏ. Trừ vào ví token AI.
  */
-export async function POST(req: Request, { params }: { params: { lessonId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   let courseId: string;

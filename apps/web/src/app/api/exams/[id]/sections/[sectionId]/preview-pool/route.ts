@@ -12,8 +12,9 @@ export const runtime = "nodejs";
  */
 export async function GET(
   req: Request,
-  { params }: { params: { id: string; sectionId: string } },
+  props: { params: Promise<{ id: string; sectionId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

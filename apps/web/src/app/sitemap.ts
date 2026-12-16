@@ -44,7 +44,8 @@ const getSitemapRows = unstable_cache(
       prisma.lesson.findMany({
         where: {
           isHidden: false,
-          module: { course: { status: "published", publicAccess: true } },
+          // module ẩn thì khách mở bài chỉ thấy trang trống (notFound sau khi đã gửi 200)
+          module: { isHidden: false, course: { status: "published", publicAccess: true } },
         },
         select: {
           id: true,

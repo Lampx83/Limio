@@ -19,13 +19,14 @@ export const dynamic = "force-dynamic";
  * Phân tích câu hỏi ở đây là "câu nào lớp NÀY sai nhiều". Còn "câu này chạy ra
  * sao qua các đợt" thì ở tab Chất lượng của ngân hàng câu hỏi.
  */
-export default async function ExamRunPage({
-  params,
-  searchParams,
-}: {
-  params: { sessionId: string };
-  searchParams: { slice?: string };
-}) {
+export default async function ExamRunPage(
+  props: {
+    params: Promise<{ sessionId: string }>;
+    searchParams: Promise<{ slice?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id)
     redirect(`/signin?callbackUrl=/instructor/exam-runs/${params.sessionId}`);

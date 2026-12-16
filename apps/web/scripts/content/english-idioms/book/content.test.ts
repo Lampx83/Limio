@@ -37,6 +37,19 @@ describe("đọc nội dung khoá để dàn trang sách (Bài 1 của đề cư
     expect(readBook(bare).lesson.idioms.map((i) => i.origin)).toEqual([null, null, null, null, null, null]);
   });
 
+  it("hộp nguồn gốc có tranh (figure trong aside) thì đọc được địa chỉ tranh và tranh không lẫn vào chữ của chuyện", () => {
+    const withPicture = JSON.parse(JSON.stringify(source));
+    for (const item of withPicture.lessons[1].items) {
+      if (typeof item.payload.html === "string")
+        item.payload.html = item.payload.html.replace(/(<aside data-nguon-goc="[^"]*"[^>]*>\s*<div[^>]*>[\s\S]*?<\/div>)/, '$1<figure data-nguon-tranh="1"><img src="/api/lesson-media/images/u1-17-abc.webp" alt="x"></figure>');
+    }
+    const drawn = readBook(withPicture).lesson.idioms.filter((i) => i.origin);
+    expect(drawn.length).toBeGreaterThanOrEqual(3);
+    expect(drawn.some((i) => i.origin!.image === "/api/lesson-media/images/u1-17-abc.webp")).toBe(true);
+    for (const i of drawn) expect(i.origin!.paragraphs.join(" ")).not.toContain("<img");
+    expect(book.lesson.idioms.filter((i) => i.origin).every((i) => i.origin!.image === null)).toBe(true);
+  });
+
   it("mục tiêu, đoán trước, bảng ôn và phần nói viết lấy từ bài", () => {
     expect(book.lesson.objectives.items.length).toBeGreaterThanOrEqual(4);
     expect(book.lesson.guess.choices.map((c) => c.idiom)).toEqual([3, 1, 0, 4, 2, 5]);

@@ -12,10 +12,11 @@ export const maxDuration = 60;
 
 const HEADERS = { "cache-control": "private, no-store" };
 
-type Params = { params: { id: string; itemId: string } };
+type Params = { params: Promise<{ id: string; itemId: string }> };
 
 /** «Câu của tôi» (docs/tieu-chi/cau-cua-toi.md) — câu của CHÍNH người đăng nhập với một thẻ từ. */
-export async function GET(_req: Request, { params }: Params) {
+export async function GET(_req: Request, props: Params) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
   const own = await getOwnSentence(userId, params.id, params.itemId);
@@ -23,7 +24,8 @@ export async function GET(_req: Request, { params }: Params) {
 }
 
 /** Gửi một câu để máy sửa và lưu. Chỉ `sentence` được nhận từ thân yêu cầu. Tốn ví AI của người học. */
-export async function POST(req: Request, { params }: Params) {
+export async function POST(req: Request, props: Params) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
   const body = (await readJson(req)) as { sentence?: unknown } | null;

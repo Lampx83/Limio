@@ -11,7 +11,8 @@ import ReconciliationClient from "./ReconciliationClient";
 export const dynamic = "force-dynamic";
 
 /** Đối chiếu lịch dạy của cả trường theo tuần (CENTER C5.6): ai dạy đúng giờ, trễ, dạy thay, chưa check-in, chưa điểm danh. */
-export default async function OrgReconciliationPage({ searchParams }: { searchParams: { tuan?: string } }) {
+export default async function OrgReconciliationPage(props: { searchParams: Promise<{ tuan?: string }> }) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/org-admin/doi-chieu");
   const userId = session.user.id;

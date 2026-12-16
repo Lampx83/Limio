@@ -39,7 +39,7 @@ function attempt(id: string, displayName: string) {
 function call(body: unknown) {
   return POST(
     new Request("http://test/api", { method: "POST", body: JSON.stringify(body) }),
-    { params: { id: EXAM_ID } },
+    { params: Promise.resolve({ id: EXAM_ID }) },
   );
 }
 

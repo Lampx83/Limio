@@ -5,8 +5,9 @@ import { mapKnownError } from "@/lib/apiHelpers";
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: { id: string; prereqId: string } },
+  props: { params: Promise<{ id: string; prereqId: string }> }
 ) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   try {

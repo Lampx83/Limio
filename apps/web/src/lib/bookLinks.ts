@@ -29,7 +29,7 @@ export const BOOK_1: [string, string[]][] = [
   // Lesson 3 · When Love Feels New
   ["7007916c-15cc-4d05-899e-e61a508e7684", ["muc-1-love-at-first-sight", "muc-2-break-the-ice", "muc-3-break-someone-s-heart", "muc-4-long-time-no-see", "muc-5-fall-in-love", "muc-6-none-of-someone-s-business"]],
   // Lesson 4 · How to Decide What to Do
-  ["7de400a1-faa0-4084-8f08-40364520c082", ["muc-1-don-t-get-your-hopes-up", "muc-2-wait-and-see", "muc-3-sleep-on-it", "muc-4-plan-of-action", "muc-5-go-with-the-flow", "muc-6-make-up-one-s-mind"]],
+  ["7de400a1-faa0-4084-8f08-40364520c082", ["muc-1-don-t-get-your-hopes-up", "muc-2-wait-and-see", "muc-3-sleep-on-it", "muc-4-cross-that-bridge-when-one-comes-to-it", "muc-5-go-with-the-flow", "muc-6-make-up-one-s-mind"]],
   // Lesson 5 · When Worry Makes You Angry
   ["8f1ef221-9f38-4a64-9389-9729fe84dd2e", ["muc-1-scared-to-death", "muc-2-green-with-envy", "muc-3-peace-of-mind", "muc-4-the-last-straw", "muc-5-don-t-cry-over-spilled-milk", "muc-6-lose-one-s-temper"]],
 ];

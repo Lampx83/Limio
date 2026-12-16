@@ -14,7 +14,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** Nhóm của chính học viên trong khoá (docs/group-submission-AC.md mục A). */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -35,7 +36,8 @@ type Body =
   | { action: "rename"; name?: string };
 
 /** Mọi thao tác của học viên trên nhóm, phân theo `action`. Trả về trạng thái nhóm mới. */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as Body;

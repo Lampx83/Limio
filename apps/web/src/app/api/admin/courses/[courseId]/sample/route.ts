@@ -4,10 +4,8 @@ import { requireAdmin } from "@/lib/session";
 import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
 /** Admin bật/tắt "khoá mẫu". Body: { isSample: boolean }. */
-export async function PATCH(
-  req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const adminId = await requireAdmin();
   if (!adminId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const body = (await readJson(req)) as { isSample?: unknown } | null;

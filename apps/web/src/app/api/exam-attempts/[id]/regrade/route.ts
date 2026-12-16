@@ -17,10 +17,8 @@ export const runtime = "nodejs";
  * Idempotent — if attempt is already graded, returns existing score.
  * Authz: any instructor who can edit the exam's course.
  */
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

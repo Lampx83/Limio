@@ -15,10 +15,8 @@ function errorStatus(code: OrgMemberError["code"]): number {
   }
 }
 
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { id: string; userId: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string; userId: string }> }) {
+  const params = await props.params;
   const actorId = await requireUserId();
   if (!actorId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

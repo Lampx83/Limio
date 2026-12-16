@@ -8,17 +8,18 @@ import TemplatesBrowser from "./TemplatesBrowser";
 
 export const dynamic = "force-dynamic";
 
-export default async function FeedbackTemplatesPage({
-  searchParams,
-}: {
-  searchParams: {
-    page?: string;
-    sortBy?: "netScore" | "delivered" | "rated" | "scope";
-    sortOrder?: "asc" | "desc";
-    status?: "all" | "needsFix" | "good" | "notRated";
-    q?: string;
-  };
-}) {
+export default async function FeedbackTemplatesPage(
+  props: {
+    searchParams: Promise<{
+      page?: string;
+      sortBy?: "netScore" | "delivered" | "rated" | "scope";
+      sortOrder?: "asc" | "desc";
+      status?: "all" | "needsFix" | "good" | "notRated";
+      q?: string;
+    }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/feedback-templates");
 

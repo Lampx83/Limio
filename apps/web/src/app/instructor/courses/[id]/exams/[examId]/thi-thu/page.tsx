@@ -22,13 +22,14 @@ export const dynamic = "force-dynamic";
  * làm bài; đáp án chỉ nằm trong localStorage của giáo viên và bị xoá khi nộp.
  * Trang vấn đáp có bản thử riêng ở `../preview`.
  */
-export default async function WrittenExamPreviewPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; examId: string };
-  searchParams?: { done?: string };
-}) {
+export default async function WrittenExamPreviewPage(
+  props: {
+    params: Promise<{ id: string; examId: string }>;
+    searchParams?: Promise<{ done?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/exams/${params.examId}/thi-thu`);

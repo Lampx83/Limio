@@ -14,7 +14,8 @@ const MAX_IDS = 500;
  * "Chốt theo đề xuất AI" cho các lượt giảng viên đã chọn. Ghi điểm THẬT và ghi chú sinh viên sẽ đọc, nên chỉ chạy khi
  * giảng viên đã xác nhận ở giao diện. Đi qua `submitOralEvaluation` (cùng kiểm quyền, cùng sự kiện).
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { attemptIds?: unknown } | null;

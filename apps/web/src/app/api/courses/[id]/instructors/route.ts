@@ -7,10 +7,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 // GET /api/courses/[id]/instructors — list owner + co-instructors.
-export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -29,10 +27,8 @@ export async function GET(
 // POST /api/courses/[id]/instructors — Body: { email, role }
 // Owner-only. If email has an account → attached immediately. If not → a
 // no-password account is created and a "set your password" email is sent.
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -42,7 +38,7 @@ export async function POST(
   if (typeof body?.role !== "string")
     return NextResponse.json({ error: "role required" }, { status: 400 });
 
-  const h = headers();
+  const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? "http";
   const baseUrl = `${proto}://${host}`;

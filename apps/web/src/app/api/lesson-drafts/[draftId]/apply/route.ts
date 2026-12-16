@@ -8,7 +8,8 @@ export const runtime = "nodejs";
  * POST — "Áp dụng" bài AI đã viết vào khoá học (T7): bài 1 thành khối Văn bản
  * cuối bài đang mở, các bài sau thành bài học mới ẩn ngay sau. Một transaction.
  */
-export async function POST(_req: Request, { params }: { params: { draftId: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ draftId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

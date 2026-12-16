@@ -14,7 +14,7 @@ vi.mock("@/lib/session", () => ({ requireUserId }));
 const { GET } = await import("./route");
 
 const params = { id: "de-1", attemptId: "luot-1" };
-const call = () => GET(new Request("http://test/api"), { params });
+const call = () => GET(new Request("http://test/api"), { params: Promise.resolve(params) });
 
 describe("GET /api/exams/[id]/oral-attempt/[attemptId]/export-docx", () => {
   beforeEach(() => {

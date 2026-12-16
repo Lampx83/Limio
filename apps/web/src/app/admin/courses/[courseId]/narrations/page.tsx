@@ -5,7 +5,8 @@ import NarrationsManager from "./NarrationsManager";
 
 export const dynamic = "force-dynamic";
 
-export default async function CourseNarrationsPage({ params }: { params: { courseId: string } }) {
+export default async function CourseNarrationsPage(props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const course = await prisma.course.findUnique({
     where: { id: params.courseId },
     select: { id: true, title: true },

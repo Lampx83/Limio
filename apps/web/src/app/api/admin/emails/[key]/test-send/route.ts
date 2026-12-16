@@ -23,10 +23,8 @@ export const runtime = "nodejs";
  * Variables default to the template's `variables[].example` values, so a
  * preview always renders meaningfully even with no overrides.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { key: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ key: string }> }) {
+  const params = await props.params;
   const url = new URL(req.url);
   const access = await requireScopeAccess(url.searchParams.get("scope"));
   if (!access.ok) return access.response;

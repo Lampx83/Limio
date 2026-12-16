@@ -8,7 +8,8 @@ import { getOpenaiClient } from "@/lib/openaiClient";
 export const runtime = "nodejs";
 
 /** LANG G6 — góp ý hiện hành cho bài nộp CỦA MÌNH (nháp kèm nhãn "chưa duyệt", hoặc đã duyệt). */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   return NextResponse.json({ feedback: await getWritingFeedbackForLearner(userId, params.id) });
@@ -18,7 +19,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
  * Học viên bấm "Nhận góp ý bài viết": gửi bài viết tới nhà cung cấp AI và trừ ví token AI của CHÍNH
  * học viên. Cùng nội dung đã phân tích thì trả bản cũ, không gọi AI/trừ token lại.
  */
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

@@ -16,10 +16,8 @@ export const maxDuration = 180; // có thể phải chuyển chữ cả một fi
  * Phần không đọc được trả về `unread` để giao diện cảnh báo. Ngoại lệ duy nhất có ghi DB: bản chữ Whisper vừa
  * tạo được lưu (SubmissionTranscript) để lần sau và góp ý bài nói của học viên dùng lại, không trả tiền hai lần.
  */
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

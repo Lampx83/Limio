@@ -18,7 +18,11 @@ export const maxDuration = 120;
  * `answers` như mọi câu mở); chỉ trả `{ text, durationSec }`, trừ ví token của HỌC VIÊN và ghi sự kiện (không mang chữ nói).
  * Xem thử của giảng viên dùng route `practice-preview/.../voice` (không lưu gì).
  */
-export async function POST(req: Request, { params }: { params: { id: string; questionId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ id: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const { id: sessionId, questionId } = params;

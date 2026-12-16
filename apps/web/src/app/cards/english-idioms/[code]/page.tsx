@@ -8,7 +8,7 @@ import { cardRef, cardsOfBook, parseIdiomSection, type CardRef, type IdiomCard }
 export const dynamic = "force-dynamic";
 
 type Card = CardRef & IdiomCard;
-type Props = { params: { code: string } };
+type Props = { params: Promise<{ code: string }> };
 
 const loadBook = cache(async (book: number): Promise<Card[]> => {
   const refs = cardsOfBook(book);
@@ -32,14 +32,15 @@ async function findCard(code: string) {
   return at < 0 ? null : { card: book[at]!, previous: book[at - 1], next: book[at + 1], book };
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const found = await findCard(params.code);
   if (!found) return { title: "Card not found" };
   const { card } = found;
   return {
     title: card.name,
     description: card.meaning,
-    openGraph: { title: card.name, description: card.meaning, images: [card.picture] },
+    openGraph: { title: card.name, description: card.meaning, images: card.picture ? [card.picture] : [] },
     robots: { index: false, follow: false },
   };
 }
@@ -50,7 +51,8 @@ const pathOf = (code: string) => `/cards/english-idioms/${code}`;
  * Trang mở khi quét mã QR trên thẻ flashcard: công khai, không cần đăng nhập, ưu tiên điện thoại. Chỉ hiện đúng phần của thẻ
  * (phim, tiếng đọc, nghĩa, ví dụ) và danh sách các thẻ cùng Book; cả bài học vẫn cần đăng nhập.
  */
-export default async function CardPage({ params }: Props) {
+export default async function CardPage(props: Props) {
+  const params = await props.params;
   const found = await findCard(params.code);
   if (!found) notFound();
   const { card, previous, next, book } = found;
@@ -66,12 +68,14 @@ export default async function CardPage({ params }: Props) {
       </p>
 
       {card.film ? (
-        <video key={card.code} controls playsInline preload="metadata" poster={card.film.poster ?? card.picture} src={card.film.src} className="aspect-video w-full rounded-xl bg-black">
+        <video key={card.code} controls playsInline preload="metadata" poster={card.film.poster ?? (card.picture || undefined)} src={card.film.src} className="aspect-video w-full rounded-xl bg-black">
           {card.film.captions && <track kind="captions" src={card.film.captions} srcLang="en" label="English" default />}
         </video>
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={card.picture} alt={card.name} className="w-full rounded-xl" />
+        card.picture && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={card.picture} alt={card.name} className="w-full rounded-xl" />
+        )
       )}
 
       <h1 className="text-h1 mt-5">{card.name}</h1>
@@ -85,7 +89,7 @@ export default async function CardPage({ params }: Props) {
         ))}
       </ul>
 
-      {card.film && (
+      {card.film && card.picture && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={card.picture} alt={card.name} loading="lazy" className="mt-6 w-full rounded-xl" />
       )}
@@ -114,8 +118,12 @@ export default async function CardPage({ params }: Props) {
               aria-current={c.code === card.code ? "page" : undefined}
               className="block overflow-hidden rounded-lg border border-slate-200 aria-[current=page]:border-2 aria-[current=page]:border-[#B08A3E] dark:border-slate-700"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.picture} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+              {c.picture ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={c.picture} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+              ) : (
+                <span className="block aspect-video w-full bg-slate-100 dark:bg-slate-800" />
+              )}
               <span className="block px-2 py-1.5 text-meta">
                 {c.number}. {c.name}
               </span>

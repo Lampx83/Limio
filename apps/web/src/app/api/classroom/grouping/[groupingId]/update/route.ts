@@ -3,10 +3,8 @@ import { prisma } from "@feedbackme/db";
 import { authorizeGroupingOwner } from "@feedbackme/core-lms";
 import { requireFeature } from "@/lib/session";
 
-export async function PUT(
-  req: Request,
-  { params }: { params: { groupingId: string } }
-) {
+export async function PUT(req: Request, props: { params: Promise<{ groupingId: string }> }) {
+  const params = await props.params;
   const actorUserId = await requireFeature("teaching_tools.access");
   if (!actorUserId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

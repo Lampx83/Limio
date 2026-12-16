@@ -20,7 +20,11 @@ const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg
  * `{ reading }` đã qua kiểm, hoặc `{ error: "not_chart" | "too_many_labels" | "too_many_series" }`; KHÔNG ghi gì vào slide.
  * Hình chỉ đọc từ kho của Limio theo `imageUrl` của slide — không tải địa chỉ ngoài.
  */
-export async function POST(_req: Request, { params }: { params: { deckId: string; slideId: string } }) {
+export async function POST(
+  _req: Request,
+  props: { params: Promise<{ deckId: string; slideId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return json({ error: "forbidden" }, 403);
 

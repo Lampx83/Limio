@@ -13,10 +13,8 @@ export const runtime = "nodejs";
  * Trước đây gradebook chỉ xuất ở mức lượt làm bài, nên hai biến quý nhất —
  * độ tự tin và thời gian nghĩ từng câu — không có đường nào ra khỏi hệ thống.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const denied = await requireResearcher(userId);

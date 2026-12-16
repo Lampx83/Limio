@@ -15,7 +15,7 @@ export default async function FeedbackHub() {
       hub={hubUrl()}
       project={hubProject()}
       basePath={process.env.NEXT_PUBLIC_BASE_PATH ?? ""}
-      role={getActiveRole(user.roles ?? [])}
+      role={await getActiveRole(user.roles ?? [])}
     />
   );
 }

@@ -23,4 +23,4 @@ TILLY = "a bold energetic eight-year-old American girl"
 
 
 def S(who, ref, img, before, voice, en, vi, after):
-    return dict(who=who, ref=ref, img=img, before=before, voice=voice, en=en, vi=vi, after=after, sec=8)
+    return dict(who=who, ref=ref, img=img, before=before, voice=voice, en=en, vi=vi, after=after, sec=10)      # thầy 10/12/2026: 8 giây hơi ngắn; clip đã làm giữ nguyên 8 giây

@@ -7,11 +7,12 @@ import BlueprintEditorClient from "./BlueprintEditorClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function BlueprintPage({
-  params,
-}: {
-  params: { id: string; examId: string };
-}) {
+export default async function BlueprintPage(
+  props: {
+    params: Promise<{ id: string; examId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

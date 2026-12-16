@@ -13,10 +13,8 @@ const ReorderSchema = z.object({
  * This IS the presentation order (unlike Kịch bản lớp học's reorder, which is
  * display-only).
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { deckId: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {

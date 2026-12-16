@@ -17,7 +17,8 @@ export const metadata: Metadata = { title: "Speak with Rosie", robots: { index: 
  * Phòng nói với Rosie của một Lesson. Mã QR in trên sách giấy dẫn thẳng tới đây. Chưa đăng nhập: về trang đăng nhập rồi quay lại
  * đúng phòng. Đã đăng nhập mà chưa ghi danh khoá miễn phí: ghi danh luôn (như đọc sách lật); khoá thu phí/link mời: về trang khoá.
  */
-export default async function TalkPage({ params }: { params: { book: string; lesson: string } }) {
+export default async function TalkPage(props: { params: Promise<{ book: string; lesson: string }> }) {
+  const params = await props.params;
   const def = findTalkRoom(params.book, params.lesson);
   const book = findBook(params.book);
   if (!def || !book) notFound();
@@ -28,7 +29,7 @@ export default async function TalkPage({ params }: { params: { book: string; les
   const userId = (await auth())?.user?.id ?? null;
   if (!userId) redirect(`/signin?callbackUrl=${encodeURIComponent(here)}`);
   if (!(await canAccessProtectedMedia(userId, [course.id]))) {
-    const h = headers();
+    const h = await headers();
     const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
     try {
       await enrollInCourse(userId, course.id, undefined, { skipPaymentCheck: !(await getPaymentEnabled()), baseUrl: host ? `${h.get("x-forwarded-proto") ?? "http"}://${host}` : "" });

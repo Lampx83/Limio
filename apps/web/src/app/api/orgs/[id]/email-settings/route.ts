@@ -10,7 +10,8 @@ import { requireUserId } from "@/lib/session";
 export const runtime = "nodejs";
 
 /** PATCH /api/orgs/[id]/email-settings — body: một hay nhiều công tắc boolean (xem ORG_EMAIL_SETTING_KEYS). */
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

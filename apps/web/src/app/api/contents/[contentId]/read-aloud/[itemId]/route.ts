@@ -19,7 +19,11 @@ const HEADERS = { "cache-control": "private, no-store" };
  * Đọc to câu ví dụ của một thẻ từ: multipart `file`. Bản ghi chỉ đi tới máy chuyển chữ rồi bỏ, không lưu. Tốn ví AI của người học
  * như các đường nói bằng mic khác.
  */
-export async function POST(req: Request, { params }: { params: { contentId: string; itemId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ contentId: string; itemId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
   try {

@@ -21,7 +21,11 @@ export const dynamic = "force-dynamic";
 const BLOCKS = ["activation", "revenue", "learners", "mastery", "questions", "remediation"] as const;
 type Block = (typeof BLOCKS)[number];
 
-export async function GET(req: Request, { params }: { params: { courseId: string; block: string } }) {
+export async function GET(
+  req: Request,
+  props: { params: Promise<{ courseId: string; block: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!(BLOCKS as readonly string[]).includes(params.block)) {

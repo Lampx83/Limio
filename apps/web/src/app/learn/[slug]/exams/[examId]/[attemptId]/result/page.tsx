@@ -8,11 +8,12 @@ import MockSectionResults from "@/components/exam/MockSectionResults";
 
 export const dynamic = "force-dynamic";
 
-export default async function ExamResultPage({
-  params,
-}: {
-  params: { slug: string; examId: string; attemptId: string };
-}) {
+export default async function ExamResultPage(
+  props: {
+    params: Promise<{ slug: string; examId: string; attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(

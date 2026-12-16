@@ -56,6 +56,8 @@ export interface QueueCard {
   exampleMeaning?: string;
   note?: string;
   audioUrl?: string;
+  /** Tranh minh hoạ, chỉ hiện ở mặt sau khi ôn. */
+  imageUrl?: string;
   /** Câu tình huống: đọc rồi nhớ ra từ hay cụm hợp nhất. */
   situation?: string;
   /** Câu người học đã tự đặt với thẻ này (ownSentence.ts). */
@@ -117,6 +119,7 @@ interface DeckItem {
   exampleMeaning?: string;
   note?: string;
   audioUrl?: string;
+  imageUrl?: string;
   situation?: string;
   order: number;
 }
@@ -196,6 +199,7 @@ async function loadDeck(userId: string, courseId: string, now: Date, db: PrismaC
             exampleMeaning: str(it.exampleMeaning),
             note: str(it.note),
             audioUrl: str(it.audioUrl),
+            imageUrl: str(it.imageUrl),
             situation: str(it.situation),
             order: order++,
           });
@@ -295,6 +299,7 @@ function toQueueCard(c: DeckItem, s: StateRow | undefined, now: Date): QueueCard
     ...(c.exampleMeaning ? { exampleMeaning: c.exampleMeaning } : {}),
     ...(c.note ? { note: c.note } : {}),
     ...(c.audioUrl ? { audioUrl: c.audioUrl } : {}),
+    ...(c.imageUrl ? { imageUrl: c.imageUrl } : {}),
     ...(c.situation ? { situation: c.situation } : {}),
     isNew: !s,
     intervals: previewIntervals(s ?? null, now),

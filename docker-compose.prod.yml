@@ -297,6 +297,11 @@ services:
       # Tintin — auto-grade job concurrency. Mỗi job chạy 1 $transaction
       # N-question; quá cao sẽ ăn hết PgBouncer pool 50.
       AUTO_GRADE_CONCURRENCY: ${AUTO_GRADE_CONCURRENCY:-10}
+      # Máy soạn của «Tạo khoá trên web» (src/lib/courseFactory/producer.ts) vẽ tranh qua Vidgen. VIDGEN_KEY_DIR là
+      # thư mục trên máy chủ chứa tệp khoá limio-hsk-api.env; không đặt thì máy không nhận việc vẽ.
+      VIDGEN_KEY_FILE: /vidgen/limio-hsk-api.env
+    volumes:
+      - ${VIDGEN_KEY_DIR:-./docker/vidgen}:/vidgen:ro
     depends_on:
       redis:
         condition: service_healthy

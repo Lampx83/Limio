@@ -8,7 +8,8 @@ export const runtime = "nodejs";
 // POST — public: học viên tải ảnh lên làm đính kèm note (PNG/JPEG/GIF/WebP, ≤5MB).
 // Chỉ ảnh (không PDF) vì học viên không đăng nhập; chỉ nhận trên board còn mở.
 // Chặn theo thiết bị/IP giống route đăng note.
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const code = params.code.toUpperCase();
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";

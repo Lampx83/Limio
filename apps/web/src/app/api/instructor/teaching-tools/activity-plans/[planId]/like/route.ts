@@ -7,10 +7,8 @@ import { toggleActivityPlanLike } from "@feedbackme/core-lms";
  * POST /api/instructor/teaching-tools/activity-plans/[planId]/like
  * Toggle like — public plans only.
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { planId: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ planId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {

@@ -1,0 +1,1074 @@
+{
+ "rosie": {
+  "stories": 235,
+  "books": {
+   "1": {
+    "idioms": [
+     "practice makes perfect",
+     "take it easy",
+     "a piece of cake",
+     "get a move on",
+     "easier said than done",
+     "hit the nail on the head",
+     "get the picture",
+     "don't judge a book by its cover",
+     "learn by heart",
+     "love at first sight",
+     "break the ice",
+     "break someone's heart",
+     "fall in love",
+     "none of someone's business",
+     "don't get your hopes up",
+     "wait and see",
+     "sleep on it",
+     "cross that bridge when one comes to it",
+     "go with the flow",
+     "make up one's mind",
+     "scared to death",
+     "peace of mind",
+     "the last straw",
+     "lose one's temper"
+    ],
+    "line": "Try again, Daddy. Practice makes perfect!"
+   },
+   "3": {
+    "idioms": [
+     "white lie",
+     "have a ball",
+     "like a kid in a candy store",
+     "copycat",
+     "retail therapy",
+     "put the cart before the horse"
+    ]
+   },
+   "4": {
+    "idioms": [
+     "miss the boat",
+     "get something off one's chest",
+     "like father, like son",
+     "sit tight",
+     "take someone's breath away",
+     "catch some Zs"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "get the drift",
+     "pick up the pieces",
+     "clean up one's act",
+     "a weight off one's shoulders",
+     "if you can't beat them, join them",
+     "learn one's lesson"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "in the blink of an eye",
+     "calm before the storm",
+     "hit the ground running",
+     "cat got your tongue",
+     "behind closed doors",
+     "by word of mouth",
+     "spill the tea"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "chicken out",
+     "add insult to injury",
+     "when it rains, it pours",
+     "out of the woods",
+     "put all your eggs in one basket",
+     "steal the show"
+    ]
+   },
+   "9": {
+    "idioms": [
+     "count one's blessings",
+     "take the plunge",
+     "play hard to get",
+     "two's company, three's a crowd",
+     "color outside the lines",
+     "bite someone's head off"
+    ]
+   },
+   "11": {
+    "idioms": [
+     "get one's feet wet",
+     "strike while the iron is hot",
+     "drag one's feet",
+     "see the light",
+     "make a killing",
+     "run out of steam"
+    ]
+   }
+  }
+ },
+ "biscuit": {
+  "stories": 178,
+  "books": {
+   "1": {
+    "idioms": [
+     "couch potato",
+     "take it easy",
+     "miss the point",
+     "love at first sight"
+    ]
+   },
+   "2": {
+    "idioms": [
+     "cup of joe",
+     "save for a rainy day",
+     "spread like wildfire",
+     "the rumor mill",
+     "it's the thought that counts",
+     "get off on the wrong foot",
+     "around the clock",
+     "think outside the box",
+     "throw in the towel"
+    ]
+   },
+   "5": {
+    "idioms": [
+     "roll up one's sleeves",
+     "get one's act together",
+     "make ends meet",
+     "a breath of fresh air",
+     "a blessing in disguise",
+     "pull the plug",
+     "butterflies in one's stomach",
+     "have other fish to fry",
+     "toe the line"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "hit the pause button",
+     "calm before the storm",
+     "cut someone some slack",
+     "run the show",
+     "blood is thicker than water",
+     "be all ears"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "keep one's word",
+     "have the upper hand",
+     "get cold feet",
+     "go back to the drawing board",
+     "the tip of the iceberg",
+     "put one's heart and soul into something",
+     "a long shot",
+     "jump for joy",
+     "hats off to someone"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "the lion's share",
+     "hit a brick wall",
+     "turn a blind eye",
+     "come to light",
+     "get off the ground",
+     "meat and potatoes"
+    ]
+   }
+  }
+ },
+ "marmalade": {
+  "stories": 167,
+  "books": {
+   "1": {
+    "idioms": [
+     "go with the flow",
+     "don't cry over spilled milk"
+    ]
+   },
+   "3": {
+    "idioms": [
+     "white lie",
+     "in the nick of time",
+     "take a breather",
+     "like a kid in a candy store",
+     "pull one's weight",
+     "keep one's fingers crossed",
+     "have one's hands full",
+     "make a move",
+     "go back to square one"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "see eye to eye",
+     "bring to mind",
+     "the elephant in the room",
+     "clean up one's act",
+     "in a state",
+     "clear the air",
+     "a pat on the back",
+     "learn one's lesson",
+     "in the dark"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "hold one's horses",
+     "full speed ahead",
+     "head over heels",
+     "joined at the hip",
+     "catch someone's eye",
+     "by word of mouth"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "drive a hard bargain",
+     "throw someone under the bus",
+     "a wolf in sheep's clothing",
+     "up to no good",
+     "keep one's head above water",
+     "learn the ropes"
+    ]
+   }
+  }
+ },
+ "clover": {
+  "stories": 138,
+  "books": {
+   "3": {
+    "idioms": [
+     "keep one's mouth shut",
+     "keep it real",
+     "the icing on the cake",
+     "give it one's best shot",
+     "put heads together",
+     "pitch in",
+     "sleep like a baby",
+     "play by the rules",
+     "on the fence"
+    ]
+   },
+   "5": {
+    "idioms": [
+     "bite the bullet",
+     "busy as a bee",
+     "go the extra mile",
+     "cost an arm and a leg",
+     "add fuel to the fire",
+     "keep one's cool",
+     "bad apple",
+     "by the book",
+     "behind the scenes"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "at the drop of a hat",
+     "take the bull by the horns",
+     "bite off more than one can chew",
+     "in the driver's seat",
+     "take a rain check",
+     "a little bird told me"
+    ]
+   }
+  }
+ },
+ "pepper": {
+  "stories": 135,
+  "books": {
+   "2": {
+    "idioms": [
+     "foot the bill",
+     "go Dutch",
+     "hear through the grapevine",
+     "make oneself at home",
+     "hand in hand",
+     "out of the blue",
+     "start from scratch",
+     "save the day",
+     "win hands down"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "like a fish out of water",
+     "ring a bell",
+     "drop the ball",
+     "drive someone up the wall",
+     "keep one's chin up",
+     "every cloud has a silver lining",
+     "out of this world",
+     "draw a blank",
+     "on the tip of one's tongue"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "pay the price",
+     "take the cake",
+     "add insult to injury",
+     "cool as a cucumber",
+     "get out of hand",
+     "haste makes waste",
+     "put all your eggs in one basket",
+     "let the cat out of the bag",
+     "in the spotlight"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "a nest egg",
+     "good things come to those who wait",
+     "bite one's tongue",
+     "come clean",
+     "make a mountain out of a molehill",
+     "stay in one's lane"
+    ]
+   }
+  }
+ },
+ "arthur": {
+  "stories": 112,
+  "books": {
+   "1": {
+    "idioms": [
+     "get a move on",
+     "don't judge a book by its cover",
+     "miss the point",
+     "learn by heart",
+     "long time no see",
+     "don't get your hopes up",
+     "cross that bridge when one comes to it",
+     "green with envy"
+    ],
+    "line": "Little snail, please get a move on, or we'll miss dinner!"
+   },
+   "2": {
+    "idioms": [
+     "save for a rainy day",
+     "long story short",
+     "make oneself at home",
+     "call it a day",
+     "at long last",
+     "win hands down"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "get the drift",
+     "pick up the pieces",
+     "keep one's chin up",
+     "in a state",
+     "draw a blank",
+     "read the room"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "truth be told",
+     "blow one's top",
+     "get out of hand",
+     "skate on thin ice",
+     "put all your eggs in one basket",
+     "have a heart of gold"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "a nest egg",
+     "good things come to those who wait",
+     "bite one's tongue",
+     "lie through one's teeth",
+     "on the wrong track",
+     "get one's foot in the door"
+    ]
+   }
+  }
+ },
+ "june": {
+  "stories": 110,
+  "books": {
+   "1": {
+    "idioms": [
+     "lend a hand",
+     "long time no see",
+     "peace of mind"
+    ]
+   },
+   "2": {
+    "idioms": [
+     "cup of joe",
+     "pull someone's leg",
+     "the rumor mill",
+     "it's the thought that counts",
+     "around the clock",
+     "make sense of"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "see eye to eye",
+     "put one's foot in one's mouth",
+     "make a fool of oneself",
+     "call the shots",
+     "a pat on the back",
+     "in the dark"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "keep one's word",
+     "get cold feet",
+     "go through the roof",
+     "skate on thin ice",
+     "as blind as a bat",
+     "hats off to someone"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "set for life",
+     "hit a brick wall",
+     "pick a fight",
+     "lie through one's teeth",
+     "up to no good",
+     "get off the ground",
+     "meat and potatoes"
+    ]
+   }
+  }
+ },
+ "joe": {
+  "stories": 107,
+  "books": {
+   "1": {
+    "idioms": [
+     "easier said than done",
+     "wait and see",
+     "the last straw"
+    ],
+    "line": "Moving this hay is easier said than done!"
+   },
+   "3": {
+    "idioms": [
+     "keep one's mouth shut",
+     "have a ball",
+     "like a kid in a candy store",
+     "pitch in",
+     "have one's hands full",
+     "make a move"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "in the blink of an eye",
+     "shoot for the moon",
+     "hit the ground running",
+     "run the show",
+     "run in the family",
+     "beat around the bush"
+    ]
+   },
+   "9": {
+    "idioms": [
+     "variety is the spice of life",
+     "take a crack at",
+     "play hard to get",
+     "build bridges",
+     "say the word",
+     "make a scene"
+    ]
+   }
+  }
+ },
+ "pennington": {
+  "stories": 106,
+  "books": {
+   "3": {
+    "idioms": [
+     "not my cup of tea",
+     "bear in mind",
+     "give it one's best shot",
+     "pitch in",
+     "retail therapy",
+     "on the fence"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "in the blink of an eye",
+     "take the bull by the horns",
+     "cut someone some slack",
+     "run the show",
+     "take a rain check",
+     "two peas in a pod"
+    ]
+   },
+   "9": {
+    "idioms": [
+     "raise the roof",
+     "take a crack at",
+     "hit the books",
+     "split the difference",
+     "a shoulder to cry on",
+     "see the light at the end of the tunnel"
+    ]
+   }
+  }
+ },
+ "oscar": {
+  "stories": 91,
+  "books": {
+   "1": {
+    "idioms": [
+     "lend a hand",
+     "a piece of cake",
+     "get the picture",
+     "make up one's mind"
+    ],
+    "line": "Grandma, I'll lend a hand with the bread!"
+   },
+   "2": {
+    "idioms": [
+     "window shopping",
+     "pull someone's leg",
+     "make oneself at home",
+     "a friend in need is a friend indeed",
+     "a stone's throw",
+     "think outside the box"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "once in a blue moon",
+     "hit the pause button",
+     "have a say",
+     "head over heels",
+     "blood is thicker than water",
+     "catch someone's eye",
+     "be all ears"
+    ]
+   },
+   "9": {
+    "idioms": [
+     "make one's day",
+     "reap the benefits",
+     "play hard to get",
+     "build bridges",
+     "the ball is in one's court",
+     "out like a light"
+    ]
+   }
+  }
+ },
+ "alfie": {
+  "stories": 89,
+  "books": {
+   "1": {
+    "idioms": [
+     "break someone's heart",
+     "don't cry over spilled milk"
+    ]
+   },
+   "3": {
+    "idioms": [
+     "take a chance",
+     "keep it real",
+     "stick it out",
+     "play it safe",
+     "play with fire",
+     "go back to square one"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "chicken out",
+     "add insult to injury",
+     "cool as a cucumber",
+     "the tip of the iceberg",
+     "let the cat out of the bag",
+     "steal the show"
+    ]
+   }
+  }
+ },
+ "grace": {
+  "stories": 88,
+  "books": {
+   "6": {
+    "idioms": [
+     "on the right track",
+     "the elephant in the room",
+     "clean up one's act",
+     "clear the air",
+     "out of this world",
+     "food for thought"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "hold one's horses",
+     "work like a dog",
+     "bite off more than one can chew",
+     "have a say",
+     "behind closed doors",
+     "two peas in a pod",
+     "be all ears"
+    ]
+   },
+   "9": {
+    "idioms": [
+     "count one's blessings",
+     "take the plunge",
+     "break a leg",
+     "two's company, three's a crowd",
+     "the ball is in one's court",
+     "stretch one's legs"
+    ]
+   }
+  }
+ },
+ "ivy": {
+  "stories": 88,
+  "books": {
+   "2": {
+    "idioms": [
+     "foot the bill",
+     "hear through the grapevine",
+     "love is blind",
+     "get off on the wrong foot",
+     "a stone's throw",
+     "think outside the box"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "hold one's horses",
+     "work like a dog",
+     "shoot for the moon",
+     "in the driver's seat",
+     "behind closed doors",
+     "two peas in a pod",
+     "spill the tea"
+    ]
+   }
+  }
+ },
+ "tilly": {
+  "stories": 82,
+  "books": {
+   "6": {
+    "idioms": [
+     "on the right track",
+     "drop the ball",
+     "under the radar",
+     "call the shots",
+     "cross the line",
+     "on the tip of one's tongue"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "take the cake",
+     "press the panic button",
+     "when it rains, it pours",
+     "haste makes waste",
+     "watch one's back",
+     "jump for joy"
+    ]
+   }
+  }
+ },
+ "jasper": {
+  "stories": 81,
+  "books": {
+   "4": {
+    "idioms": [
+     "have someone's back",
+     "home sweet home",
+     "like father, like son",
+     "toss and turn",
+     "knock someone's socks off",
+     "frame of mind"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "like a fish out of water",
+     "pick up the pieces",
+     "drive someone up the wall",
+     "call the shots",
+     "a pat on the back",
+     "food for thought"
+    ]
+   },
+   "9": {
+    "idioms": [
+     "count one's blessings",
+     "measure twice, cut once",
+     "do one's homework",
+     "split the difference",
+     "color outside the lines",
+     "bite someone's head off"
+    ]
+   }
+  }
+ },
+ "nina": {
+  "stories": 81,
+  "books": {
+   "6": {
+    "idioms": [
+     "like a fish out of water",
+     "bring to mind",
+     "under the radar",
+     "every cloud has a silver lining",
+     "if you can't beat them, join them",
+     "read the room"
+    ]
+   }
+  }
+ },
+ "amara": {
+  "stories": 79,
+  "books": {
+   "3": {
+    "idioms": [
+     "take a chance",
+     "keep it real",
+     "put heads together",
+     "pull one's weight",
+     "sleep like a baby",
+     "go back to square one"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "ring a bell",
+     "bring to mind",
+     "make a fool of oneself",
+     "in a state",
+     "out of this world",
+     "food for thought"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "at the drop of a hat",
+     "take the bull by the horns",
+     "bite off more than one can chew",
+     "cat got your tongue",
+     "run in the family",
+     "by word of mouth"
+    ]
+   },
+   "9": {
+    "idioms": [
+     "raise the roof",
+     "up to scratch",
+     "hit the books",
+     "hit it off",
+     "say the word",
+     "make a scene"
+    ]
+   }
+  }
+ },
+ "dani": {
+  "stories": 76,
+  "books": {
+   "3": {
+    "idioms": [
+     "not my cup of tea",
+     "take a breather",
+     "grin from ear to ear",
+     "play it safe",
+     "play with fire",
+     "make a move"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "on the right track",
+     "drop the ball",
+     "drive someone up the wall",
+     "a weight off one's shoulders",
+     "cross the line",
+     "in the dark"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "once in a blue moon",
+     "calm before the storm",
+     "full speed ahead",
+     "in the driver's seat",
+     "joined at the hip",
+     "beat around the bush",
+     "spill the tea"
+    ]
+   },
+   "9": {
+    "idioms": [
+     "on cloud nine",
+     "reap the benefits",
+     "burn one's bridges",
+     "hit it off",
+     "give the green light",
+     "stretch one's legs"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "money doesn't grow on trees",
+     "the lion's share",
+     "bite one's tongue",
+     "come to light",
+     "walk on eggshells",
+     "a hot potato",
+     "keep one's eye on the ball"
+    ]
+   }
+  }
+ },
+ "pike": {
+  "stories": 72,
+  "books": {
+   "1": {
+    "idioms": [
+     "none of someone's business",
+     "scared to death",
+     "green with envy",
+     "lose one's temper"
+    ],
+    "line": "I'm scared to death of spiders, even toys!"
+   },
+   "3": {
+    "idioms": [
+     "white lie",
+     "bear in mind",
+     "stick it out",
+     "copycat",
+     "play by the rules",
+     "never in a million years"
+    ]
+   },
+   "5": {
+    "idioms": [
+     "cut corners",
+     "go down the drain",
+     "end of the road",
+     "keep one's cool",
+     "get on one's nerves",
+     "have other fish to fry"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "truth be told",
+     "have the upper hand",
+     "go back to the drawing board",
+     "skate on thin ice",
+     "a long shot",
+     "have a heart of gold"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "a nest egg",
+     "black sheep",
+     "throw someone under the bus",
+     "turn a blind eye",
+     "make a mountain out of a molehill",
+     "learn the ropes"
+    ]
+   }
+  }
+ },
+ "dalton": {
+  "stories": 69,
+  "books": {
+   "3": {
+    "idioms": [
+     "keep one's mouth shut",
+     "have a ball",
+     "stick it out",
+     "keep one's fingers crossed",
+     "have one's hands full",
+     "put the cart before the horse"
+    ]
+   },
+   "6": {
+    "idioms": [
+     "see eye to eye",
+     "put one's foot in one's mouth",
+     "make a fool of oneself",
+     "every cloud has a silver lining",
+     "if you can't beat them, join them",
+     "learn one's lesson"
+    ]
+   },
+   "7": {
+    "idioms": [
+     "at the drop of a hat",
+     "shoot for the moon",
+     "cut someone some slack",
+     "have a say",
+     "take a rain check",
+     "blood is thicker than water",
+     "a little bird told me"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "pay the price",
+     "press the panic button",
+     "cool as a cucumber",
+     "out of the woods",
+     "watch one's back",
+     "jump for joy"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "drive a hard bargain",
+     "stab someone in the back",
+     "spill the beans",
+     "come clean",
+     "walk on eggshells",
+     "a hot potato",
+     "keep one's eye on the ball"
+    ]
+   }
+  }
+ },
+ "harper": {
+  "stories": 68,
+  "books": {
+   "2": {
+    "idioms": [
+     "foot the bill",
+     "long story short",
+     "put up with",
+     "call it a day",
+     "start from scratch",
+     "hit the jackpot"
+    ]
+   },
+   "5": {
+    "idioms": [
+     "roll up one's sleeves",
+     "get one's act together",
+     "end of the road",
+     "a blessing in disguise",
+     "get on one's nerves",
+     "toe the line"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "chicken out",
+     "have the upper hand",
+     "go back to the drawing board",
+     "haste makes waste",
+     "a long shot",
+     "in the spotlight"
+    ]
+   },
+   "10": {
+    "idioms": [
+     "set for life",
+     "stab someone in the back",
+     "black sheep",
+     "come clean",
+     "keep one's head above water",
+     "make a mountain out of a molehill"
+    ]
+   }
+  }
+ },
+ "ben": {
+  "stories": 66,
+  "books": {
+   "1": {
+    "idioms": [
+     "practice makes perfect",
+     "couch potato",
+     "hit the nail on the head",
+     "break the ice"
+    ],
+    "line": "Rosie, practice makes perfect, even with pancakes all over the floor!"
+   },
+   "2": {
+    "idioms": [
+     "window shopping",
+     "go Dutch",
+     "love is blind",
+     "a friend in need is a friend indeed",
+     "at long last",
+     "throw in the towel"
+    ]
+   }
+  }
+ },
+ "leo": {
+  "stories": 64,
+  "books": {
+   "1": {
+    "idioms": [
+     "fall in love",
+     "sleep on it"
+    ],
+    "line": "Good idea, Rosie. I'll sleep on it."
+   },
+   "2": {
+    "idioms": [
+     "window shopping",
+     "spread like wildfire",
+     "hand in hand",
+     "get off on the wrong foot",
+     "around the clock",
+     "make sense of"
+    ]
+   },
+   "8": {
+    "idioms": [
+     "keep one's word",
+     "blow one's top",
+     "go through the roof",
+     "put one's heart and soul into something",
+     "as blind as a bat",
+     "hats off to someone"
+    ]
+   }
+  }
+ },
+ "claire": {
+  "stories": 62,
+  "books": {
+   "1": {
+    "idioms": [
+     "couch potato",
+     "don't cry over spilled milk"
+    ],
+    "line": "Why is there a couch potato on my sofa?"
+   }
+  }
+ },
+ "maya": {
+  "stories": 62,
+  "books": {
+   "8": {
+    "idioms": [
+     "pay the price",
+     "press the panic button",
+     "when it rains, it pours",
+     "the tip of the iceberg",
+     "as blind as a bat",
+     "steal the show"
+    ]
+   }
+  }
+ }
+}

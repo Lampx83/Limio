@@ -10,10 +10,8 @@ import { readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** GET /api/admin/emails/[key]?scope=... — fetch detail (inherits from global if no org override). */
-export async function GET(
-  req: Request,
-  { params }: { params: { key: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ key: string }> }) {
+  const params = await props.params;
   const url = new URL(req.url);
   const access = await requireScopeAccess(url.searchParams.get("scope"));
   if (!access.ok) return access.response;
@@ -25,10 +23,8 @@ export async function GET(
 }
 
 /** PUT /api/admin/emails/[key]?scope=... — save subject/body/enabled. */
-export async function PUT(
-  req: Request,
-  { params }: { params: { key: string } },
-) {
+export async function PUT(req: Request, props: { params: Promise<{ key: string }> }) {
+  const params = await props.params;
   const url = new URL(req.url);
   const access = await requireScopeAccess(url.searchParams.get("scope"));
   if (!access.ok) return access.response;
@@ -77,10 +73,8 @@ export async function PUT(
  * DELETE /api/admin/emails/[key]?scope=<orgId> — remove org override so the
  * template falls back to global. Refused on scope=global.
  */
-export async function DELETE(
-  req: Request,
-  { params }: { params: { key: string } },
-) {
+export async function DELETE(req: Request, props: { params: Promise<{ key: string }> }) {
+  const params = await props.params;
   const url = new URL(req.url);
   const access = await requireScopeAccess(url.searchParams.get("scope"));
   if (!access.ok) return access.response;

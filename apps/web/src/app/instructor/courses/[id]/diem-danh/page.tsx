@@ -7,13 +7,14 @@ import AttendanceOverviewTable from "./AttendanceOverviewTable";
 export const dynamic = "force-dynamic";
 
 /** Tổng hợp điểm danh cả khoá: mỗi sinh viên một dòng, mỗi buổi một cột, lọc theo lớp (?lop=). */
-export default async function CourseAttendancePage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams?: { lop?: string | string[] };
-}) {
+export default async function CourseAttendancePage(
+  props: {
+    params: Promise<{ id: string }>;
+    searchParams?: Promise<{ lop?: string | string[] }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/diem-danh`);
   const lop = typeof searchParams?.lop === "string" ? searchParams.lop : undefined;

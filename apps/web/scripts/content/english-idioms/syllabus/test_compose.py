@@ -3,7 +3,7 @@ import json
 import re
 import unittest
 
-from compose import books_intro, compose, intro, new_block, rebuild, reviewed, reviewed_lessons, reword
+from compose import books_intro, compose, intro, new_block, rebuild, reviewed, reviewed_lessons, reword, topic_lesson
 
 
 def block(i):
@@ -27,6 +27,29 @@ def course(n=11):
         text["lessons"][str(k)] = {"description": f"About {k}", "summary": ["first point", "second point"], "speak": "Say it.", "sample": "I say it."}
     text["modules"] = {str(c): f"Name {c}" for c in range(1, n // 5 + 2)}
     return lessons, blocks, text
+
+
+class ShorterLessonsInTheExtraBook(unittest.TestCase):
+    """Book 36 «Extra» (thầy 15/12): chín cụm còn thiếu so với QQEnglish, chia bài 5 và bài 4."""
+
+    def lesson(self, n):
+        lessons, blocks, text = course(1)
+        lesson = {**lessons[0], "idioms": lessons[0]["idioms"][:n]}
+        return topic_lesson(lesson, [blocks[i["id"]] for i in lesson["idioms"]], text["lessons"]["1"])
+
+    def test_the_lesson_says_how_many_idioms_it_really_has(self):
+        for n, word in ((4, "four"), (5, "five"), (6, "six")):
+            html = json.dumps(self.lesson(n), ensure_ascii=False)
+            self.assertIn(f"Explain the meaning of the {word} idioms", html)
+            self.assertIn(f"{word.capitalize()} idioms", html)
+            self.assertNotIn("Six idioms" if n != 6 else "Four idioms", html)
+
+    def test_every_quiz_question_of_a_four_idiom_lesson_has_four_choices_from_it(self):
+        quiz = self.lesson(4)["quiz"]
+        named = [q for q in quiz["questions"] if q["type"] == "mcq"]
+        self.assertTrue(named)
+        for q in named:
+            self.assertEqual(len({o["label"] for o in q["options"]}), 4)
 
 
 class ComposeTest(unittest.TestCase):

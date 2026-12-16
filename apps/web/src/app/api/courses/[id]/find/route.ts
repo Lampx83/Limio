@@ -7,7 +7,8 @@ import { requireUserId } from "@/lib/session";
 export const runtime = "nodejs";
 
 /** Tìm mục trong các bài của khoá (người học đã ghi danh hoặc người sửa khoá). */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!(await isUserEnrolled(userId, params.id)) && !(await canEditCourse(userId, params.id))) {

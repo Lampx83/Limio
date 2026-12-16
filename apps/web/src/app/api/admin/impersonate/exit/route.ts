@@ -11,7 +11,7 @@ export async function POST() {
   const session = await auth();
   // Read cookie to know what we're stopping (for audit). Don't 403 if there's
   // no admin session — exiting impersonation should always succeed.
-  const raw = cookies().get(IMPERSONATION_COOKIE)?.value;
+  const raw = (await cookies()).get(IMPERSONATION_COOKIE)?.value;
   const decoded = decodeImpersonationCookie(raw);
 
   if (decoded && session?.user?.id) {

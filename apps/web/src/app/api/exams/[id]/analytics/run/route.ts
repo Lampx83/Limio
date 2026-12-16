@@ -7,10 +7,8 @@ import { mapKnownError } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** Manual analytics trigger for a single exam. Instructor-only. */
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

@@ -13,11 +13,12 @@ export const dynamic = "force-dynamic";
  * POPOUT_EDITOR_TYPES ở ContentItemRow.tsx). Cùng khuôn với trang soạn quiz
  * (quizzes/[quizId]/edit) — chỉ đổi form bên trong.
  */
-export default async function ContentEditorPage({
-  params,
-}: {
-  params: { id: string; contentId: string };
-}) {
+export default async function ContentEditorPage(
+  props: {
+    params: Promise<{ id: string; contentId: string }>;
+  }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) redirect("/login");
 

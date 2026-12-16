@@ -12,11 +12,12 @@ export const dynamic = "force-dynamic";
  * In tất cả mã ca thi + mã phòng thi của 1 đợt thi (đợt cũ). Kỳ thi mới không
  * thuộc đợt — in theo ca ở /instructor/exam-sessions/[sessionId]/print-room-codes.
  */
-export default async function PrintRoundRoomCodesPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function PrintRoundRoomCodesPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id)
     redirect(`/signin?callbackUrl=/instructor/exam-rounds/${params.id}/print-room-codes`);

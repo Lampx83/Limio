@@ -13,11 +13,12 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 // Competitive theme — fiery gradient, bold typography, dramatic status badges.
-export default async function TournamentsPage({
-  searchParams,
-}: {
-  searchParams?: { tab?: string };
-}) {
+export default async function TournamentsPage(
+  props: {
+    searchParams?: Promise<{ tab?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   const userId = session?.user?.id;
   const tab = searchParams?.tab === "mine" && userId ? "mine" : "all";

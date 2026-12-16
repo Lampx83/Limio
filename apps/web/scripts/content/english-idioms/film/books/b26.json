@@ -1,0 +1,2580 @@
+{
+ "v": 2,
+ "book": 26,
+ "name": "Tricks and Tired Days",
+ "cast": [
+  "rosie",
+  "tilly",
+  "jasper",
+  "arthur",
+  "june",
+  "amara",
+  "grace",
+  "nina",
+  "marcus",
+  "penny",
+  "biscuit",
+  "pepper"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "a pink corduroy pinafore dress over a blue denim long-sleeve shirt with blue striped socks and pink sneakers",
+   "tag": "the curly-haired girl in a pink corduroy pinafore dress"
+  },
+  "tilly": {
+   "outfit": "a white athletic track jacket with khaki shorts, khaki knee pads, and white running shoes",
+   "tag": "the wiry girl in a white athletic track jacket"
+  },
+  "jasper": {
+   "outfit": "a sky blue oversized sweater with charcoal jeans and sky blue high-top sneakers",
+   "tag": "the lanky boy in a sky blue oversized sweater"
+  },
+  "arthur": {
+   "outfit": "a burgundy flat tweed cap, a tan cardigan over a burgundy button-up shirt with tan trousers",
+   "tag": "the bearded grandfather in a burgundy flat tweed cap"
+  },
+  "june": {
+   "outfit": "a navy knitted cardigan over a cream blouse with a navy skirt and cream gardening apron",
+   "tag": "the round grandmother in a navy knitted cardigan"
+  },
+  "amara": {
+   "outfit": "a red lab coat over a blue denim shirt with red loafers and a blue stethoscope",
+   "tag": "the elegant woman in a red lab coat"
+  },
+  "grace": {
+   "outfit": "a yellow reflective vest over a khaki uniform shirt with yellow cargo pants and black boots",
+   "tag": "the policewoman in a yellow reflective vest"
+  },
+  "nina": {
+   "outfit": "a turquoise blazer over a charcoal blouse with turquoise trousers and charcoal flats",
+   "tag": "the petite woman in a turquoise blazer"
+  },
+  "marcus": {
+   "outfit": "a brown polo shirt with tan chinos and brown leather loafers",
+   "tag": "the relaxed man in a brown polo shirt"
+  },
+  "penny": {
+   "outfit": "a mustard trench coat over a cream turtleneck with mustard boots and a cream notepad",
+   "tag": "the reporter in a mustard trench coat"
+  },
+  "biscuit": {
+   "outfit": "a lavender bandana with a blue denim collar",
+   "tag": "the scruffy dog with a lavender bandana"
+  },
+  "pepper": {
+   "outfit": "an orange bandana with a khaki collar",
+   "tag": "the parrot with an orange bandana"
+  }
+ },
+ "films": {
+  "bai726a": {
+   "idiom": "5 o'clock shadow",
+   "hl": "5 o'clock shadow",
+   "en": "the dark stubble that shows on a man's face by late afternoon",
+   "sense_en": "dark stubble on face",
+   "ask_en": "Is the shadow at five?",
+   "shots": [
+    {
+     "who": [
+      "nina_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the petite woman in a turquoise blazer holds a large dark umbrella that casts a shadow directly onto her own chin, looking confused while the scruffy dog with a lavender bandana snorts.; exactly one person and one dog",
+     "before": "the petite woman in a turquoise blazer looks at the shadow on her face and points to it.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Is this the 5 o'clock shadow?",
+     "after": "the scruffy dog with a lavender bandana licks the petite woman in a turquoise blazer's hand and she smiles."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the petite woman in a turquoise blazer points to a cartoon drawing of a face with a dark patch on the jaw while the scruffy dog with a lavender bandana chews a bone.; exactly one person and one dog",
+     "before": "the petite woman in a turquoise blazer looks at the drawing and gestures to the dark patch on the face.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "It is the dark hair on a face.",
+     "after": "the scruffy dog with a lavender bandana drops the bone and wags its tail."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the petite woman in a turquoise blazer watches a tall figure with a beard and points to the dark hair on his chin, while the scruffy dog with a lavender bandana stands nearby; exactly one person and one dog",
+     "before": "the petite woman in a turquoise blazer looks at the figure and points specifically to his jaw area.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That is the 5 o'clock shadow.",
+     "after": "the scruffy dog with a lavender bandana barks once and sits up straight."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "biscuit_b26",
+      "amara_b26"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the elegant woman in a red lab coat stands next to a figure with a dark patch on the jaw while the petite woman in a turquoise blazer looks on and the scruffy dog with a lavender bandana sits nearby.; exactly two people and one dog",
+     "before": "the elegant woman in a red lab coat points at the figure's face and turns to the petite woman in a turquoise blazer.",
+     "voice": "a calm kind American woman doctor",
+     "en": "See the 5 o'clock shadow there?",
+     "after": "the petite woman in a turquoise blazer nods and the scruffy dog with a lavender bandana yawns."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'dark hair on his chin' is too vague and does not clearly convey the specific meaning of 'stubble' or 'short, dark hair' that defines the idiom; a better sentence is: 'That is the 5"
+   ]
+  },
+  "bai726c": {
+   "idiom": "over the hill",
+   "hl": "over the hill",
+   "en": "past the age of 40 or 50; considered too old for certain activities",
+   "sense_en": "past age forty or fifty",
+   "ask_en": "Is that a real hill or just sand?",
+   "shots": [
+    {
+     "who": [
+      "grace_b26",
+      "rosie_b26"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the policewoman in a yellow reflective vest points at a small sand mound while the curly-haired girl in a pink corduroy pinafore dress kneels safely on the beach holding a toy shovel; exactly two people",
+     "before": "the policewoman in a yellow reflective vest points; the curly-haired girl in a pink corduroy pinafore dress kneels near mound",
+     "voice": "a firm friendly American policewoman",
+     "en": "You are not over the hill.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress looks at the policewoman in a yellow reflective vest and smiles"
+    },
+    {
+     "who": [
+      "grace_b26",
+      "rosie_b26"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the policewoman in a yellow reflective vest sits on a low stool handing the curly-haired girl in a pink corduroy pinafore dress a cookie box; exactly two people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress reaches out toward the box",
+     "voice": "a firm friendly American policewoman",
+     "en": "You are too young for that.",
+     "after": "the policewoman in a yellow reflective vest gently blocks the curly-haired girl in a pink corduroy pinafore dress with a soft toy, the curly-haired girl in a pink corduroy pinafore dress nods"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the policewoman in a yellow reflective vest shakes head at the curly-haired girl in a pink corduroy pinafore dress who is trying to fit into a tiny hat.; exactly two people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress struggles to pull the small hat over curly hair.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am not over the hill yet!",
+     "after": "the policewoman in a yellow reflective vest laughs and helps adjust the hat."
+    },
+    {
+     "who": [
+      "grace_b26",
+      "rosie_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the policewoman in a yellow reflective vest smiles while the curly-haired girl in a pink corduroy pinafore dress walks slowly behind the policewoman in a yellow reflective vest, and the parrot with an orange bandana balances on a duck.; exactly two people and one parrot",
+     "before": "the policewoman in a yellow reflective vest walks fast while the curly-haired girl in a pink corduroy pinafore dress lags slightly behind.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am not over the hill today.",
+     "after": "the policewoman in a yellow reflective vest nods and the parrot with an orange bandana flaps wings happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "review": [
+    "line 2: The explanation contradicts the idiom's meaning. The idiom means someone is 'too old' for activities, but the sentence says 'too young'. This confuses the lesson. Better sentence: 'You are too"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: high shelf. Keep every child away from that"
+     ],
+     "who": [
+      "grace_b26",
+      "rosie_b26"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the policewoman in a yellow reflective vest gently taps the curly-haired girl in a pink corduroy pinafore dress on the shoulder while handing a small box of cookies.; exactly two people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress reaches eagerly for a cookie jar on a high shelf.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You are too young for that.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress shrugs and happily takes the box instead."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: climbs. Keep every child away from that"
+     ],
+     "who": [
+      "grace_b26",
+      "rosie_b26"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the policewoman in a yellow reflective vest points a finger at a large plastic sand hill while the curly-haired girl in a pink corduroy pinafore dress climbs it with a toy shovel.; exactly two people",
+     "before": "the policewoman in a yellow reflective vest and the curly-haired girl in a pink corduroy pinafore dress look at the sand mound.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You are not over the hill.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress laughs and slides down the soft sand mound."
+    }
+   ]
+  },
+  "bai726d": {
+   "idiom": "sleep like a top",
+   "hl": "sleep like a top",
+   "en": "to sleep very well and deeply",
+   "sense_en": "to sleep very deeply",
+   "ask_en": "How does that spinning toy sleep?",
+   "shots": [
+    {
+     "who": [
+      "june_b26",
+      "marcus_b26"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the round grandmother in a navy knitted cardigan watches a toy top spin rapidly while the relaxed man in a brown polo shirt lies on the grass with eyes wide open.; exactly two people",
+     "before": "The top spins fast on the grass, the round grandmother in a navy knitted cardigan points at it, and the relaxed man in a brown polo shirt rubs tired eyes.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "He cannot sleep like a top.",
+     "after": "the relaxed man in a brown polo shirt yawns and closes eyes, looking exhausted while the top keeps spinning."
+    },
+    {
+     "who": [
+      "june_b26",
+      "marcus_b26"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the round grandmother in a navy knitted cardigan sits on a bench smiling while the relaxed man in a brown polo shirt rests with a soft pillow under his head.; exactly two people",
+     "before": "the relaxed man in a brown polo shirt leans back against the bench, closes eyes, and takes a deep breath.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I do not want to rest.",
+     "after": "the round grandmother in a navy knitted cardigan nods and smiles while the relaxed man in a brown polo shirt relaxes completely with a peaceful look."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the relaxed man in a brown polo shirt stands up and walks away while the round grandmother in a navy knitted cardigan sits on the bench with a blanket.; exactly two people",
+     "before": "the round grandmother in a navy knitted cardigan pulls the blanket up to chin, smiles, and closes eyes tightly.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I will sleep like a top now.",
+     "after": "the relaxed man in a brown polo shirt looks back with a surprised face while the round grandmother in a navy knitted cardigan drifts off quickly."
+    },
+    {
+     "who": [
+      "june_b26",
+      "marcus_b26",
+      "jasper_b26"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the lanky boy in a sky blue oversized sweater stands behind the counter while the round grandmother in a navy knitted cardigan sits at a small table eating a muffin, and the relaxed man in a brown polo shirt stands close by and smiles; exactly three people",
+     "before": "the lanky boy in a sky blue oversized sweater hands a hot muffin to the round grandmother in a navy knitted cardigan, who takes a bite and smiles widely.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You will sleep like a top.",
+     "after": "the round grandmother in a navy knitted cardigan leans forward with a sleepy smile while the lanky boy in a sky blue oversized sweater giggles and waves."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "the answer was not valid JSON: Expecting ',' delimiter: line 1 column 1591 (char 1590)"
+   ]
+  },
+  "bai726e": {
+   "idiom": "clean as a whistle",
+   "hl": "clean as a whistle",
+   "en": "extremely clean or free from any dirt or impurities",
+   "sense_en": "extremely clean or free from dirt",
+   "ask_en": "Is the air really clean?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the bearded grandfather in a burgundy flat tweed cap blows a giant bubble that pops, covering both the bearded grandfather in a burgundy flat tweed cap and the parrot with an orange bandana in soot, while the parrot with an orange bandana shakes a small fan to blow the soot away, leaving them spotless.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a burgundy flat tweed cap and the parrot with an orange bandana stand covered in black soot from a popped bubble.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You are clean as a whistle now.",
+     "after": "the parrot with an orange bandana preens its feathers proudly while the bearded grandfather in a burgundy flat tweed cap nods."
+    },
+    {
+     "who": [
+      "arthur_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the bearded grandfather in a burgundy flat tweed cap wipes the table and the parrot with an orange bandana sits on the chair; exactly one person and one parrot",
+     "before": "dust on the table",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "This table is now free of any dirt.",
+     "after": "the parrot with an orange bandana spins happily"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the parrot with an orange bandana lands on the clean counter next to a shiny glass, while the bearded grandfather in a burgundy flat tweed cap points at the glass to show it has no smudges.; exactly one person and one parrot",
+     "before": "the parrot with an orange bandana fluffs its feathers on the spotless counter.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "That glass is clean as a whistle.",
+     "after": "the parrot with an orange bandana taps the glass with its beak."
+    },
+    {
+     "who": [
+      "arthur_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the bearded grandfather in a burgundy flat tweed cap holds a perfectly white sheep that has just been washed, while the parrot with an orange bandana pecks at a soft toy sheep on the hay.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a burgundy flat tweed cap lifts the fluffy white sheep high for the parrot with an orange bandana to see.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "This sheep is clean as a whistle.",
+     "after": "the parrot with an orange bandana jumps on the hay and wiggles its tail."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "arthur_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the bearded grandfather in a burgundy flat tweed cap wipes a table with a cloth until it shines, then the parrot with an orange bandana hops onto the clean chair and does a happy spin.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a burgundy flat tweed cap finishes scrubbing a sticky spot on the table.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "This table is now free of any dirt.",
+     "after": "the parrot with an orange bandana bows with a wing while the bearded grandfather in a burgundy flat tweed cap smiles."
+    }
+   ]
+  },
+  "bai726f": {
+   "idiom": "all skin and bones",
+   "hl": "all skin and bones",
+   "en": "extremely thin",
+   "sense_en": "extremely thin person or pet",
+   "ask_en": "Where is the food inside you?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "at the playground, the curly-haired girl in a pink corduroy pinafore dress pulls a giant, flat cardboard cutout shaped like a dog skeleton over her body, looking very silly, while the scruffy dog with a lavender bandana stands nearby; exactly one person and one dog",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress stands next to the scruffy dog with a lavender bandana, who is very chubby.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You are all skin and bones!",
+     "after": "the scruffy dog with a lavender bandana looks confused and wiggles his fat ears."
+    },
+    {
+     "who": [
+      "rosie_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the curly-haired girl in a pink corduroy pinafore dress pokes the scruffy dog with a lavender bandana's soft tummy while the scruffy dog with a lavender bandana tries to hold a giant bag of dog treats.; exactly one person and one dog",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress points at the scruffy dog with a lavender bandana's very round middle.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You are soft and full of fluff.",
+     "after": "the scruffy dog with a lavender bandana happily wags his tail and jumps."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a pink corduroy pinafore dress holds up a tiny, empty dog food bag next to a full one while the scruffy dog with a lavender bandana looks very skinny and bony nearby; exactly one person and one dog",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress compares the thin bag to the heavy one.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "He is all skin and bones.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress laughs and pats the full bag."
+    },
+    {
+     "who": [
+      "rosie_b26",
+      "biscuit_b26",
+      "arthur_b26"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the bearded grandfather in a burgundy flat tweed cap sits on the bench while the scruffy dog with a lavender bandana sits beside him looking very skinny after a swim, and the curly-haired girl in a pink corduroy pinafore dress stands close by and smiles; exactly two people and one dog",
+     "before": "the bearded grandfather in a burgundy flat tweed cap looks at the scruffy dog with a lavender bandana and shakes his head gently.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You look like all skin and bones.",
+     "after": "the scruffy dog with a lavender bandana shakes water off his scruffy fur."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'all skin and bones' is an adjective phrase describing a state of being, not a noun phrase that fits after 'like'. A native speaker would say 'You look like a skeleton' or simply 'Yo",
+    "line 4: The situation does not match the meaning. Being skinny after a swim is temporary and usually due to water weight loss or muscle contraction, not the permanent emaciation implied by the idiom '"
+   ]
+  },
+  "bai727b": {
+   "idiom": "high and mighty",
+   "hl": "high and mighty",
+   "en": "acting superior because of wealth or status",
+   "sense_en": "acting superior because of wealth or status",
+   "ask_en": "Is the ladder tall enough?",
+   "shots": [
+    {
+     "who": [
+      "june_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the wiry girl in a white athletic track jacket sits on the floor with her chin raised proudly and eyes closed, wearing a paper crown, while the round grandmother in a navy knitted cardigan folds her arms; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket raises her chin even more.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Don't act so high and mighty.",
+     "after": "the round grandmother in a navy knitted cardigan shakes her head and smiles."
+    },
+    {
+     "who": [
+      "june_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the round grandmother in a navy knitted cardigan and the wiry girl in a white athletic track jacket stand side by side looking at a trophy where the wiry girl in a white athletic track jacket points to the round grandmother in a navy knitted cardigan who is puffing out their chest.; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket hands a small ribbon to the round grandmother in a navy knitted cardigan who pretends the ribbon is too small for them.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You are acting superior just because you won.",
+     "after": "the wiry girl in a white athletic track jacket laughs and hugs the round grandmother in a navy knitted cardigan while the round grandmother in a navy knitted cardigan blushes and shrinks their chest."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket kicks a ball toward the round grandmother in a navy knitted cardigan who stands with arms crossed looking down at the ground.; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket offers the ball to the round grandmother in a navy knitted cardigan who refuses because the ball is too simple.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Please stop acting high and mighty and play.",
+     "after": "the round grandmother in a navy knitted cardigan smiles, uncrosses arms, and kicks the ball back happily."
+    },
+    {
+     "who": [
+      "june_b26",
+      "tilly_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the round grandmother in a navy knitted cardigan and the wiry girl in a white athletic track jacket watch the parrot with an orange bandana balance a soft toy on its head; exactly two people and one parrot",
+     "before": "the parrot with an orange bandana sits on a toolbox",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Even you are acting high and mighty.",
+     "after": "the round grandmother in a navy knitted cardigan and the wiry girl in a white athletic track jacket shake their heads"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'high and mighty' is used incorrectly. The scene shows Pepper balancing a toy, which is silly or playful, not acting superior due to wealth or status. Additionally, June saying 'Even"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "june_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the round grandmother in a navy knitted cardigan stands on a stepladder while the wiry girl in a white athletic track jacket points up at the round grandmother in a navy knitted cardigan's face which is comically close to the ceiling beam.; exactly two people",
+     "before": "the round grandmother in a navy knitted cardigan climbs the ladder to reach a bike hanging high, looking very serious and stiff.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Don't act so high and mighty.",
+     "after": "the round grandmother in a navy knitted cardigan slips down the ladder and drops the wrench with a silly clatter."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "june_b26",
+      "tilly_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the parrot with an orange bandana sits on a toolbox wearing an orange bandana while the round grandmother in a navy knitted cardigan and the wiry girl in a white athletic track jacket look at the parrot with an orange bandana who is trying to balance a soft toy on its head.; exactly two people and one parrot",
+     "before": "the parrot with an orange bandana fluffs its feathers and stands tall while balancing the toy precariously.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Even you are acting high and mighty.",
+     "after": "the parrot with an orange bandana drops the toy, laughs, and does a funny wiggle dance."
+    }
+   ]
+  },
+  "bai727c": {
+   "idiom": "have an axe to grind",
+   "hl": "have an axe to grind",
+   "en": "to have a selfish reason for doing something or a personal grievance",
+   "sense_en": "Selfish reason to act",
+   "ask_en": "Why does she hold that toy axe?",
+   "shots": [
+    {
+     "who": [
+      "nina_b26",
+      "jasper_b26"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the petite woman in a turquoise blazer holds a giant colorful foam axe against her shoulder while the lanky boy in a sky blue oversized sweater tries to saw a wooden log that is actually a soft pillow.; exactly two people",
+     "before": "the petite woman in a turquoise blazer stands ready to swing the foam axe at the pillow while the lanky boy in a sky blue oversized sweater looks confused.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "I have an axe to grind.",
+     "after": "the lanky boy in a sky blue oversized sweater laughs as the petite woman in a turquoise blazer gently pokes the pillow with the foam axe."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "jasper_b26"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the petite woman in a turquoise blazer pushes a broken toy cart toward the lanky boy in a sky blue oversized sweater who is fixing a fence with soft blocks.; exactly two people",
+     "before": "the petite woman in a turquoise blazer struggles to push the heavy toy cart while the lanky boy in a sky blue oversized sweater ignores the fence to help.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You just want help with your own stuff.",
+     "after": "the petite woman in a turquoise blazer smiles and gestures to the cart, then the lanky boy in a sky blue oversized sweater nods in understanding."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the petite woman in a turquoise blazer holds a toy axe near the lanky boy in a sky blue oversized sweater who fixes a soft fence with blocks; exactly two people",
+     "before": "the petite woman in a turquoise blazer looks suspicious holding the toy",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You have an axe to grind.",
+     "after": "the lanky boy in a sky blue oversized sweater smiles while the petite woman in a turquoise blazer stares"
+    },
+    {
+     "who": [
+      "nina_b26",
+      "jasper_b26",
+      "penny_b26"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the reporter in a mustard trench coat talks to the lanky boy in a sky blue oversized sweater while the petite woman in a turquoise blazer tries to sell a single bruised apple to a squirrel.; exactly three people",
+     "before": "the reporter in a mustard trench coat observes the petite woman in a turquoise blazer acting weirdly with the apple while the lanky boy in a sky blue oversized sweater watches nearby.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "She has an axe to grind.",
+     "after": "the lanky boy in a sky blue oversized sweater nods and the reporter in a mustard trench coat smiles at the squirrel eating the apple."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a sky blue oversized sweater pushes the petite woman in a turquoise blazer toward a pile of soft boxes with a big smile while the petite woman in a turquoise blazer looks suspicious.; exactly two people",
+     "before": "the lanky boy in a sky blue oversized sweater shoves the petite woman in a turquoise blazer gently toward the boxes while the petite woman in a turquoise blazer crosses arms and frowns.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You have an axe to grind.",
+     "after": "the lanky boy in a sky blue oversized sweater laughs and points to a red balloon tied to a box."
+    }
+   ]
+  },
+  "bai727f": {
+   "idiom": "play fast and loose",
+   "hl": "play fast and loose",
+   "en": "to behave in a dishonest or unreliable way, often disregarding rules or facts",
+   "sense_en": "acting dishonest or unreliable",
+   "ask_en": "Is the dog playing or lying?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the curly-haired girl in a pink corduroy pinafore dress holds a rubber dog and swings it wildly in the air while the policewoman in a yellow reflective vest watches with hands on hips.; exactly two people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress spins the rubber dog in circles, making it look like it is flying.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I cannot play fast and loose like this!",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress stops spinning and the dog falls gently to the grass."
+    },
+    {
+     "who": [
+      "rosie_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the curly-haired girl in a pink corduroy pinafore dress points to a baker the policewoman in a yellow reflective vest holding a balloon that keeps slipping away.; exactly two people",
+     "before": "The balloon keeps slipping from the baker's grip.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Do not act that way with the balloon.",
+     "after": "the policewoman in a yellow reflective vest gently catches the balloon and smiles at the curly-haired girl in a pink corduroy pinafore dress."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the policewoman in a yellow reflective vest gives the curly-haired girl in a pink corduroy pinafore dress two identical cookies but swaps one for a smaller one behind the curly-haired girl in a pink corduroy pinafore dress's back.; exactly two people",
+     "before": "the policewoman in a yellow reflective vest quickly hides the small cookie in a pocket.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You cannot play fast and loose with cookies.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress points at the smaller cookie and looks surprised."
+    },
+    {
+     "who": [
+      "rosie_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the curly-haired girl in a pink corduroy pinafore dress points at the policewoman in a yellow reflective vest who is blowing soft dandelion seeds into the air.; exactly two people",
+     "before": "the policewoman in a yellow reflective vest blows the seeds too hard and they scatter everywhere.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let us not play fast and loose here.",
+     "after": "the policewoman in a yellow reflective vest stops and gently holds the dandelion stem."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'play fast and loose' means to be dishonest or unreliable, but swapping a cookie for a smaller one is a specific act of cheating or trickery, not the general unreliability the idiom ",
+    "line 4: The idiom 'play fast and loose' implies dishonesty or disregard for rules, but blowing dandelion seeds is a harmless, playful action with no dishonest intent. The scene does not match the mean"
+   ]
+  },
+  "bai728a": {
+   "idiom": "smoke and mirrors",
+   "hl": "smoke and mirrors",
+   "en": "a situation involving deception, tricks, or illusions used to confuse people",
+   "sense_en": "Tricks used to hide the truth",
+   "ask_en": "Is that real fire or just tricks?",
+   "shots": [
+    {
+     "who": [
+      "tilly_b26",
+      "penny_b26"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the wiry girl in a white athletic track jacket blows a large puff of white flour at a small toy mirror held by the reporter in a mustard trench coat, making a silly cloud that hides the toy.; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket holds a bag of flour and the reporter in a mustard trench coat holds a small hand mirror.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "This is just smoke and mirrors.",
+     "after": "the reporter in a mustard trench coat laughs and waves the flour cloud away to show the toy."
+    },
+    {
+     "who": [
+      "tilly_b26",
+      "penny_b26"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the reporter in a mustard trench coat points to a magic trick setup where a rabbit is hidden behind a stack of hay bales that look like a solid wall, while the wiry girl in a white athletic track jacket stands nearby; exactly two people",
+     "before": "the reporter in a mustard trench coat stands next to a stack of hay bales with the wiry girl in a white athletic track jacket looking confused.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Tricks hide what is really there.",
+     "after": "the wiry girl in a white athletic track jacket nods and peeks behind a bale to see the rabbit."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket pulls a colorful ribbon from a hat, but the hat is actually empty and the ribbon was hidden in the wiry girl in a white athletic track jacket's sleeve, while the reporter in a mustard trench coat stands nearby; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket holds an empty hat high while the reporter in a mustard trench coat watches with a smile.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "The whole show is just smoke and mirrors.",
+     "after": "the reporter in a mustard trench coat claps and the wiry girl in a white athletic track jacket winks at the camera."
+    },
+    {
+     "who": [
+      "tilly_b26",
+      "penny_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the parrot with an orange bandana pecks at a stack of soft pillows on a desk, making it look like a tall tower while the reporter in a mustard trench coat hides behind the pillows, and the wiry girl in a white athletic track jacket stands close by and smiles; exactly two people and one parrot",
+     "before": "the reporter in a mustard trench coat stands behind a pile of soft pillows on a desk.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Don't be fooled by smoke and mirrors.",
+     "after": "the parrot with an orange bandana knocks the pillows down and the reporter in a mustard trench coat pops up laughing."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai728b": {
+   "idiom": "pull the wool over someone's eyes",
+   "hl": "You're pulling the wool over my eyes",
+   "en": "to deceive someone by hiding the truth",
+   "sense_en": "to trick someone with a lie",
+   "ask_en": "Is that wool or a hat?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b26",
+      "june_b26"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the lanky boy in a sky blue oversized sweater wears a large fluffy white hat made of yarn while the round grandmother in a navy knitted cardigan holds a basket, looking confused.; exactly two people",
+     "before": "the lanky boy in a sky blue oversized sweater puts on the giant yarn hat and smiles mischievously.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You're pulling the wool over my eyes.",
+     "after": "the round grandmother in a navy knitted cardigan laughs and gently pulls the hat off the lanky boy in a sky blue oversized sweater's head."
+    },
+    {
+     "who": [
+      "jasper_b26",
+      "june_b26"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the lanky boy in a sky blue oversized sweater holds a clear plastic bag with a chocolate bar inside while the round grandmother in a navy knitted cardigan looks at the empty bag.; exactly two people",
+     "before": "the round grandmother in a navy knitted cardigan stares at the empty bag then looks at the lanky boy in a sky blue oversized sweater suspiciously.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You are tricking me about the chocolate.",
+     "after": "the lanky boy in a sky blue oversized sweater shrugs and points to the chocolate in the round grandmother in a navy knitted cardigan's own hand."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a sky blue oversized sweater pretends to read a book while hiding a candy bar in the round grandmother in a navy knitted cardigan's pocket.; exactly two people",
+     "before": "the lanky boy in a sky blue oversized sweater feigns reading while the round grandmother in a navy knitted cardigan checks their empty pocket.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I am pulling the wool over your eyes.",
+     "after": "the round grandmother in a navy knitted cardigan finds the candy and laughs at the trick."
+    },
+    {
+     "who": [
+      "jasper_b26",
+      "june_b26",
+      "amara_b26"
+     ],
+     "ref": null,
+     "img": "at the playground, the elegant woman in a red lab coat hides a small toy ball behind the elegant woman in a red lab coat's back while the lanky boy in a sky blue oversized sweater and the round grandmother in a navy knitted cardigan look at empty hands.; exactly three people",
+     "before": "the elegant woman in a red lab coat pretends to juggle invisible balls while the lanky boy in a sky blue oversized sweater and the round grandmother in a navy knitted cardigan watch closely.",
+     "voice": "a calm kind American woman doctor",
+     "en": "I was pulling the wool over your eyes.",
+     "after": "the elegant woman in a red lab coat reveals the ball and the lanky boy in a sky blue oversized sweater and the round grandmother in a navy knitted cardigan cheer."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai728c": {
+   "idiom": "break one's back",
+   "hl": "break your back",
+   "en": "to work very hard and exhaustingly",
+   "sense_en": "work very hard",
+   "ask_en": "Do bones actually break?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the bearded grandfather in a burgundy flat tweed cap leans over a toy desk while the scruffy dog with a lavender bandana pushes a giant rubber eraser against the bearded grandfather in a burgundy flat tweed cap's back until the bearded grandfather in a burgundy flat tweed cap snaps like a pencil.; exactly one person and one dog",
+     "before": "the bearded grandfather in a burgundy flat tweed cap leans forward smiling while the scruffy dog with a lavender bandana holds a giant rubber eraser behind him.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I will break your back with this!",
+     "after": "the bearded grandfather in a burgundy flat tweed cap makes a funny snapping sound as the scruffy dog with a lavender bandana releases the eraser."
+    },
+    {
+     "who": [
+      "arthur_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the bearded grandfather in a burgundy flat tweed cap sweeps the rug with a tiny broom while the scruffy dog with a lavender bandana watches, and the bearded grandfather in a burgundy flat tweed cap explains how hard work feels like heavy lifting.; exactly one person and one dog",
+     "before": "the bearded grandfather in a burgundy flat tweed cap starts sweeping slowly while the scruffy dog with a lavender bandana sits with ears perked.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "This work makes me feel so tired.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap wipes a bead of sweat and smiles."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the bearded grandfather in a burgundy flat tweed cap lifts a stack of heavy pillows while the scruffy dog with a lavender bandana holds a toy bone, and the bearded grandfather in a burgundy flat tweed cap says he must break his back to finish.; exactly one person and one dog",
+     "before": "the bearded grandfather in a burgundy flat tweed cap struggles to pick up the first pillow while the scruffy dog with a lavender bandana watches.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I have to break my back to finish.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap drops the pillows and laughs."
+    },
+    {
+     "who": [
+      "arthur_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the bearded grandfather in a burgundy flat tweed cap and the scruffy dog with a lavender bandana push a heavy toy cart up a leafy hill together; exactly one person and one dog",
+     "before": "the bearded grandfather in a burgundy flat tweed cap pauses to catch breath",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I will break my back on this hill.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap wipes sweat with a smile"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 1: The phrase 'break your back' is not used as a threat in this context; it is an idiom for working hard, not a physical attack. A native speaker would not say 'I will break your back with this!'",
+    "line 3: The idiom 'break my back' implies extreme exhaustion from effort, but lifting a stack of pillows is typically not exhausting enough to warrant this phrase. The situation does not match the int",
+    "line 4: Similar to line 3, hiking up a hill of leaves is unlikely to cause the level of exhaustion implied by 'break my back' for a child. The situation is too mild for the idiom. Better: 'This hill i"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "arthur_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the bearded grandfather in a burgundy flat tweed cap and the scruffy dog with a lavender bandana hike up a steep hill of leaves while the bearded grandfather in a burgundy flat tweed cap says he will break his back if the hill never ends.; exactly one person and one dog",
+     "before": "the bearded grandfather in a burgundy flat tweed cap steps heavily on a pile of red leaves while the scruffy dog with a lavender bandana trots ahead.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I will break my back on this hill.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap reaches the top and waves happily."
+    }
+   ]
+  },
+  "bai728f": {
+   "idiom": "letter of the law",
+   "hl": "letter of the law",
+   "en": "the strict, literal meaning of a law, often ignoring its spirit or intent",
+   "sense_en": "strict rules ignoring intent",
+   "ask_en": "Is a letter a letter?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the curly-haired girl in a pink corduroy pinafore dress holds a giant cardboard envelope and tries to fold it inside a tiny paper mailbox while the policewoman in a yellow reflective vest watches with a raised eyebrow.; exactly two people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress struggles to stuff the large envelope into the small slot.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You followed the letter of the law.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress drops the envelope and laughs."
+    },
+    {
+     "who": [
+      "rosie_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in the school gym, the curly-haired girl in a pink corduroy pinafore dress waits for the policewoman in a yellow reflective vest to signal with a whistle; exactly two people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress stands still with hands at sides",
+     "voice": "a firm friendly American policewoman",
+     "en": "Waiting means waiting until I signal you.",
+     "after": "the policewoman in a yellow reflective vest lowers the whistle and the curly-haired girl in a pink corduroy pinafore dress smiles"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a pink corduroy pinafore dress crosses the finish line by hopping on one foot while the policewoman in a yellow reflective vest nods that this breaks the rule.; exactly two people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress hops across the gym floor.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I broke the letter of the law.",
+     "after": "the policewoman in a yellow reflective vest laughs and pats the curly-haired girl in a pink corduroy pinafore dress on the shoulder."
+    },
+    {
+     "who": [
+      "rosie_b26",
+      "grace_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the scruffy dog with a lavender bandana sits on a tiny chair while the curly-haired girl in a pink corduroy pinafore dress holds a ball and points at the chair as the policewoman in a yellow reflective vest watches.; exactly two people and one dog",
+     "before": "the scruffy dog with a lavender bandana sits stiffly on the small chair.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The dog knew the letter of the law.",
+     "after": "the scruffy dog with a lavender bandana wags tail and the curly-haired girl in a pink corduroy pinafore dress laughs."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'letter of the law' refers to strict adherence to written rules, but the scene describes breaking a rule (hopping on one foot). The character should say they followed the letter of t"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "rosie_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in the school gym, the curly-haired girl in a pink corduroy pinafore dress stands perfectly still at the starting line while the policewoman in a yellow reflective vest waves a whistle, showing the curly-haired girl in a pink corduroy pinafore dress must wait for a signal.; exactly two people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress waits with hands clasped behind back.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Waiting means waiting until I signal you.",
+     "after": "the policewoman in a yellow reflective vest blows the whistle and smiles."
+    }
+   ]
+  },
+  "bai729a": {
+   "idiom": "make hay while the sun shines",
+   "hl": "make hay while the sun shines",
+   "en": "to take advantage of favorable conditions while they last",
+   "sense_en": "use good chances now",
+   "ask_en": "Why is the boy making hay?",
+   "shots": [
+    {
+     "who": [
+      "june_b26",
+      "jasper_b26"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the round grandmother in a navy knitted cardigan points at the lanky boy in a sky blue oversized sweater who is holding a giant toy hay bale and a tiny plastic sun.; exactly two people",
+     "before": "the lanky boy in a sky blue oversized sweater lifts the toy sun over the toy hay bale with a confused look.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You must make hay while the sun shines.",
+     "after": "the lanky boy in a sky blue oversized sweater drops the toy sun and laughs while the round grandmother in a navy knitted cardigan smiles."
+    },
+    {
+     "who": [
+      "june_b26",
+      "jasper_b26"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the lanky boy in a sky blue oversized sweater builds a sandcastle while the round grandmother in a navy knitted cardigan watches the bright sky.; exactly two people",
+     "before": "the lanky boy in a sky blue oversized sweater scoops wet sand quickly while the sun is high.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Build the castle now before the clouds arrive.",
+     "after": "the lanky boy in a sky blue oversized sweater pats the top of the sandcastle proudly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the lanky boy in a sky blue oversized sweater grabs a shovel and runs toward the drying sand, while the round grandmother in a navy knitted cardigan stands nearby.; exactly two people",
+     "before": "The sun is bright and the tide is low.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Let us make hay while the sun shines.",
+     "after": "the lanky boy in a sky blue oversized sweater digs into the sand while the round grandmother in a navy knitted cardigan nods."
+    },
+    {
+     "who": [
+      "june_b26",
+      "jasper_b26",
+      "amara_b26"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the elegant woman in a red lab coat hands the lanky boy in a sky blue oversized sweater a basket of fresh apples while the round grandmother in a navy knitted cardigan watches.; exactly three people",
+     "before": "the lanky boy in a sky blue oversized sweater quickly puts the apples into the basket.",
+     "voice": "a calm kind American woman doctor",
+     "en": "We should make hay while the sun shines.",
+     "after": "the lanky boy in a sky blue oversized sweater hugs the basket and the elegant woman in a red lab coat smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'make hay while the sun shines' is used literally in the context of building a sandcastle, which contradicts the established meaning of taking advantage of favorable conditions for a"
+   ]
+  },
+  "bai729b": {
+   "idiom": "wait in the wings",
+   "hl": "wait in the wings",
+   "en": "to be ready to take action or enter a situation soon",
+   "sense_en": "be ready to help soon",
+   "ask_en": "Where do you hide before acting?",
+   "shots": [
+    {
+     "who": [
+      "penny_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the reporter in a mustard trench coat wears a trench coat with fabric wings and stands behind a counter while the parrot with an orange bandana flaps its orange bandana wings.; exactly one person and one parrot",
+     "before": "the reporter in a mustard trench coat holds a tray and the parrot with an orange bandana flaps its wings loudly.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Let us wait in the wings.",
+     "after": "the reporter in a mustard trench coat points to the wings and smiles at the parrot with an orange bandana."
+    },
+    {
+     "who": [
+      "penny_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the reporter in a mustard trench coat whispers to the parrot with an orange bandana while pointing at a flower patch where another parrot is hiding.; exactly one person and one parrot",
+     "before": "the reporter in a mustard trench coat looks at the flowers and the parrot with an orange bandana tilts its head.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "That parrot is ready to help.",
+     "after": "the parrot with an orange bandana puffs its chest and nods at the hiding spot."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the reporter in a mustard trench coat points to the parrot with an orange bandana who is hiding behind a large bush with colorful feathers.; exactly one person and one parrot",
+     "before": "the reporter in a mustard trench coat looks at the bush and the parrot with an orange bandana peeks out slowly.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You must wait in the wings.",
+     "after": "the parrot with an orange bandana jumps out and does a little dance."
+    },
+    {
+     "who": [
+      "penny_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the reporter in a mustard trench coat holds a butterfly net while the parrot with an orange bandana stands on a fence post with wings spread out.; exactly one person and one parrot",
+     "before": "the reporter in a mustard trench coat looks at the net and the parrot with an orange bandana preens its feathers.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You will wait in the wings.",
+     "after": "the parrot with an orange bandana hops down and points at a butterfly."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'wait in the wings' means to be ready to enter a situation, but the scene shows {A} giving a command to {B} who is already hiding. The phrasing 'You must wait in the wings' implies {"
+   ]
+  },
+  "bai729c": {
+   "idiom": "like water off a duck's back",
+   "hl": "like water off a duck's back",
+   "en": "having no effect on someone, especially criticism or insults",
+   "sense_en": "nothing affects you at all",
+   "ask_en": "Does that water stick to her?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the curly-haired girl in a pink corduroy pinafore dress pours a bucket of water on herself while the parrot with an orange bandana shakes like a wet duck, spraying water everywhere.; exactly one person and one parrot",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress stands still as water pours from above, while the parrot with an orange bandana shakes furiously in the corner.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "That is just like water off a duck's back.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress wipes face smiling while the parrot with an orange bandana fluffs feathers."
+    },
+    {
+     "who": [
+      "rosie_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the curly-haired girl in a pink corduroy pinafore dress sits at a desk while the parrot with an orange bandana pecks gently at a feather duster, ignoring the noise.; exactly one person and one parrot",
+     "before": "the parrot with an orange bandana taps the duster with its beak, making a loud tapping sound.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "That noise did not stop me from working.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress keeps typing while the parrot with an orange bandana sits calmly on shoulder."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a pink corduroy pinafore dress laughs while the parrot with an orange bandana mimics a mean face, but the curly-haired girl in a pink corduroy pinafore dress just keeps smiling and drawing.; exactly one person and one parrot",
+     "before": "the parrot with an orange bandana makes a silly, scolding face and gestures wildly with wings.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Your teasing is like water off a duck's back.",
+     "after": "the parrot with an orange bandana looks confused then winks at camera."
+    },
+    {
+     "who": [
+      "rosie_b26",
+      "pepper_b26",
+      "jasper_b26"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the lanky boy in a sky blue oversized sweater shrugs while the parrot with an orange bandana throws a toy hat at him, but the lanky boy in a sky blue oversized sweater does not look upset, and the curly-haired girl in a pink corduroy pinafore dress stands close by and smiles; exactly two people and one parrot",
+     "before": "the parrot with an orange bandana tosses the hat onto the counter with a thud, and the lanky boy in a sky blue oversized sweater takes a bite of pie.",
+     "voice": "a dry bored American teenage boy",
+     "en": "That joke was like water off a duck's back.",
+     "after": "the lanky boy in a sky blue oversized sweater smiles and points at the parrot with an orange bandana while the parrot with an orange bandana preens."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The scene shows the character ignoring noise, but the dialogue 'That noise did not stop me from working' does not explicitly explain the idiom's meaning of 'having no effect on someone, especi"
+   ]
+  },
+  "bai729e": {
+   "idiom": "on the double",
+   "hl": "Move on the double!",
+   "en": "immediately and very quickly",
+   "sense_en": "immediately and quickly",
+   "ask_en": "Do you move on the double?",
+   "shots": [
+    {
+     "who": [
+      "nina_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the petite woman in a turquoise blazer stands on top of the wiry girl in a white athletic track jacket who is doing pushups with a giant hourglass on their back.; exactly two people",
+     "before": "the petite woman in a turquoise blazer points to the hourglass while the wiry girl in a white athletic track jacket struggles under the weight.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Move on the double!",
+     "after": "the wiry girl in a white athletic track jacket quickly flips the hourglass over."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the wiry girl in a white athletic track jacket runs fast past a fallen log while the petite woman in a turquoise blazer watches.; exactly two people",
+     "before": "the petite woman in a turquoise blazer gestures to hurry while the wiry girl in a white athletic track jacket takes a deep breath.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You need to run now.",
+     "after": "the wiry girl in a white athletic track jacket sprints away leaving a cloud of leaves."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket runs on the ground holding a toy bicycle; the petite woman in a turquoise blazer runs beside her; exactly two people",
+     "before": "they start running.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Let us go on the double.",
+     "after": "the petite woman in a turquoise blazer smiles at the wiry girl in a white athletic track jacket."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "tilly_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the scruffy dog with a lavender bandana chases a rolling ball while the petite woman in a turquoise blazer and the wiry girl in a white athletic track jacket watch.; exactly two people and one dog",
+     "before": "the scruffy dog with a lavender bandana trips over the ball and slides under a desk.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Catch that ball on the double.",
+     "after": "the scruffy dog with a lavender bandana grabs the ball and wags tail."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'on the double' is an imperative command meaning 'do it immediately,' but the sentence 'Let us go on the double' is grammatically awkward and unnatural for a native speaker. A child "
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: branch. Keep every child away from that"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket hops onto a moving bicycle while the petite woman in a turquoise blazer pedals alongside.; exactly two people",
+     "before": "the petite woman in a turquoise blazer points ahead while the wiry girl in a white athletic track jacket grabs the handlebars.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Let us go on the double.",
+     "after": "They zoom past a squirrel on a branch."
+    }
+   ]
+  },
+  "bai729f": {
+   "idiom": "up with the larks",
+   "hl": "up with the larks",
+   "en": "to wake up very early in the morning",
+   "sense_en": "wake up very early",
+   "ask_en": "Are you friends with birds?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b26",
+      "amara_b26"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the relaxed man in a brown polo shirt wears a giant bird costume on his head while the elegant woman in a red lab coat holds a tiny ladder under a real lark perched on a workbench.; exactly two people",
+     "before": "the relaxed man in a brown polo shirt wakes up startled, sees the bird on the bench, and grabs the costume.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I am up with the larks.",
+     "after": "the relaxed man in a brown polo shirt bows awkwardly in the costume while the elegant woman in a red lab coat laughs."
+    },
+    {
+     "who": [
+      "marcus_b26",
+      "amara_b26"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the relaxed man in a brown polo shirt and the elegant woman in a red lab coat stand among bicycles as the sun rises outside the window.; exactly two people",
+     "before": "the elegant woman in a red lab coat points to the bright sky and then to the sleepy the relaxed man in a brown polo shirt.",
+     "voice": "a calm kind American woman doctor",
+     "en": "We wake up before the sun.",
+     "after": "the relaxed man in a brown polo shirt stretches and smiles at the morning light."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a red lab coat hands a wrench to the relaxed man in a brown polo shirt while looking at the sunrise through the shop window.; exactly two people",
+     "before": "the elegant woman in a red lab coat points to the window where a flock of birds flies by.",
+     "voice": "a calm kind American woman doctor",
+     "en": "We are up with the larks.",
+     "after": "the relaxed man in a brown polo shirt nods and starts fixing a bike tire."
+    },
+    {
+     "who": [
+      "marcus_b26",
+      "amara_b26",
+      "penny_b26"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the relaxed man in a brown polo shirt, the elegant woman in a red lab coat, and the reporter in a mustard trench coat watch two birds flying over the goal posts.; exactly three people",
+     "before": "the reporter in a mustard trench coat points to the birds while the relaxed man in a brown polo shirt and the elegant woman in a red lab coat hold soccer balls.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "They are up with the larks.",
+     "after": "the relaxed man in a brown polo shirt and the elegant woman in a red lab coat smile and kick the balls gently."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'up with the larks' refers to people waking up early, not birds flying. Using it to describe birds is a misuse of the idiom's meaning. Better sentence: 'They are up with the larks' ("
+   ]
+  },
+  "bai730b": {
+   "idiom": "burn the candle at both ends",
+   "hl": "You are burning the candle at both ends",
+   "en": "to exhaust yourself by working or staying active too much, day and night",
+   "sense_en": "working too hard day and night",
+   "ask_en": "Is the boy safe with two candles?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in the school gym, the lanky boy in a sky blue oversized sweater holds a lit candle in each hand while wearing a sleep mask and holding a basketball, while the parrot with an orange bandana stands nearby; exactly one person and one parrot",
+     "before": "the lanky boy in a sky blue oversized sweater balances on one foot with a basketball in the other hand.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You are burning the candle at both ends.",
+     "after": "the lanky boy in a sky blue oversized sweater drops both candles and catches a balloon instead."
+    },
+    {
+     "who": [
+      "jasper_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the lanky boy in a sky blue oversized sweater sits on the porch steps surrounded by open books and a sleeping cat while the parrot with an orange bandana pecks at a pillow.; exactly one person and one parrot",
+     "before": "the lanky boy in a sky blue oversized sweater stacks three books and tries to read them all at once.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I am trying to do it all.",
+     "after": "the lanky boy in a sky blue oversized sweater lies down on the pillow next to the cat."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the lanky boy in a sky blue oversized sweater stands on a ladder watering a plant while juggling apples with one hand and holding a flashlight in the other, while the parrot with an orange bandana stands nearby; exactly one person and one parrot",
+     "before": "the lanky boy in a sky blue oversized sweater climbs the ladder and grabs an apple.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I am burning the candle at both ends.",
+     "after": "the lanky boy in a sky blue oversized sweater steps down and drops the apples into a soft basket."
+    },
+    {
+     "who": [
+      "jasper_b26",
+      "pepper_b26",
+      "june_b26"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the round grandmother in a navy knitted cardigan hands a warm blanket to the lanky boy in a sky blue oversized sweater who is now asleep in a chair while the parrot with an orange bandana naps on the armrest.; exactly two people and one parrot",
+     "before": "the round grandmother in a navy knitted cardigan sees the lanky boy in a sky blue oversized sweater dozing while surrounded by pillows.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You were burning the candle at both ends.",
+     "after": "the round grandmother in a navy knitted cardigan tucks the blanket around the lanky boy in a sky blue oversized sweater and smiles."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai730c": {
+   "idiom": "run oneself ragged",
+   "hl": "run myself ragged",
+   "en": "to work so hard that one becomes exhausted",
+   "sense_en": "work so hard to be tired",
+   "ask_en": "Why is the shirt running?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b26",
+      "penny_b26"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the relaxed man in a brown polo shirt chases a small white shirt across the sand with the reporter in a mustard trench coat laughing as the shirt flies into a sandcastle.; exactly two people",
+     "before": "the relaxed man in a brown polo shirt runs in circles while the reporter in a mustard trench coat watches with a hand on the hip.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I would not run myself ragged.",
+     "after": "the relaxed man in a brown polo shirt stops panting and looks at the broken sandcastle."
+    },
+    {
+     "who": [
+      "marcus_b26",
+      "penny_b26"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the relaxed man in a brown polo shirt stands very still in the center of the room while the reporter in a mustard trench coat points at the spinning mixer and the relaxed man in a brown polo shirt rubs tired eyes.; exactly two people",
+     "before": "the reporter in a mustard trench coat gestures quickly with open hands while the relaxed man in a brown polo shirt looks dizzy.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You are too tired from working all day.",
+     "after": "the relaxed man in a brown polo shirt nods slowly and leans against the counter."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: the reporter in a mustard trench coat holds a stack of papers while the relaxed man in a brown polo shirt sits in a chair with a slumped posture and closed eyes.; exactly two people",
+     "before": "the reporter in a mustard trench coat points at the papers with a worried look.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I almost ran myself ragged on papers.",
+     "after": "the reporter in a mustard trench coat gently takes the papers and puts them on the table."
+    },
+    {
+     "who": [
+      "marcus_b26",
+      "penny_b26"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the relaxed man in a brown polo shirt walks slowly with a bag while the reporter in a mustard trench coat points at a sleeping cat and the relaxed man in a brown polo shirt yawns widely.; exactly two people",
+     "before": "the reporter in a mustard trench coat smiles and waves a hand toward the park bench.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Do not run myself ragged before nap.",
+     "after": "the relaxed man in a brown polo shirt sits down and pats the soft cat."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "review": [
+    "line 4: pronoun mismatch. The speaker is Penny, but she uses 'myself' instead of 'yourself'. A better sentence: 'Do not run yourself ragged before nap.'"
+   ]
+  },
+  "bai730d": {
+   "idiom": "at a loose end",
+   "hl": "I am at a loose end",
+   "en": "having nothing to do or feeling bored and restless due to lack of activity",
+   "sense_en": "Having nothing to do",
+   "ask_en": "Is the rope tied or loose?",
+   "shots": [
+    {
+     "who": [
+      "tilly_b26",
+      "nina_b26"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the wiry girl in a white athletic track jacket stands tangled in a long garden hose with her arms and legs sticking out in different directions while the petite woman in a turquoise blazer pulls one end of the hose.; exactly two people",
+     "before": "The hose wraps around the wiry girl in a white athletic track jacket completely, making her look like a spinning wind-up toy.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I am at a loose end.",
+     "after": "the petite woman in a turquoise blazer untangles the hose and both laugh."
+    },
+    {
+     "who": [
+      "tilly_b26",
+      "nina_b26"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the wiry girl in a white athletic track jacket sits on a bench holding three different balls and a book, looking around with a shrug while the petite woman in a turquoise blazer stands nearby holding a watering can.; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket drops the balls one by one and stares at the empty hands.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You have nothing to do right now.",
+     "after": "the wiry girl in a white athletic track jacket nods and looks at the dog running in the distance."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket sits on the grass watching a butterfly fly by, then looks at the petite woman in a turquoise blazer who is watering flowers.; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket picks at the grass and sighs while the butterfly lands on a flower.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I am just at a loose end.",
+     "after": "the petite woman in a turquoise blazer smiles and offers the wiry girl in a white athletic track jacket a flower."
+    },
+    {
+     "who": [
+      "tilly_b26",
+      "nina_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the scruffy dog with a lavender bandana chases its own tail in a circle while the wiry girl in a white athletic track jacket and the petite woman in a turquoise blazer watch with big smiles.; exactly two people and one dog",
+     "before": "the scruffy dog with a lavender bandana gets dizzy and stumbles before sitting down confused.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Even the dog feels at a loose end.",
+     "after": "the petite woman in a turquoise blazer throws a soft toy and the scruffy dog with a lavender bandana jumps happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai730e": {
+   "idiom": "tough cookie",
+   "hl": "tough cookie",
+   "en": "a strong, determined person who does not give up easily",
+   "sense_en": "strong person who never quits",
+   "ask_en": "Is this cookie hard to bite?",
+   "shots": [
+    {
+     "who": [
+      "amara_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the elegant woman in a red lab coat holds a giant, rock-hard cookie with tongs while the policewoman in a yellow reflective vest tries to break it with a hammer without success.; exactly two people",
+     "before": "the policewoman in a yellow reflective vest swings the hammer at the cookie.",
+     "voice": "a calm kind American woman doctor",
+     "en": "That is a tough cookie.",
+     "after": "the elegant woman in a red lab coat smiles and shakes her head."
+    },
+    {
+     "who": [
+      "amara_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the policewoman in a yellow reflective vest and the elegant woman in a red lab coat hold a stack of papers together on the counter; exactly two people",
+     "before": "the policewoman in a yellow reflective vest rests elbows on the counter",
+     "voice": "a firm friendly American policewoman",
+     "en": "She keeps going even when she is tired.",
+     "after": "the elegant woman in a red lab coat smiles at the policewoman in a yellow reflective vest's grip"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a red lab coat watches the policewoman in a yellow reflective vest carefully fix a broken stool leg with a small tool while the stool wobbles less.; exactly two people",
+     "before": "the policewoman in a yellow reflective vest tightens the screw with her hands.",
+     "voice": "a calm kind American woman doctor",
+     "en": "You are a tough cookie today.",
+     "after": "the policewoman in a yellow reflective vest laughs and wipes her hands."
+    },
+    {
+     "who": [
+      "amara_b26",
+      "grace_b26",
+      "rosie_b26"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the curly-haired girl in a pink corduroy pinafore dress lifts a heavy hay bale onto a shelf while the elegant woman in a red lab coat watches and claps her hands, and the policewoman in a yellow reflective vest stands close by and smiles; exactly three people",
+     "before": "the curly-haired girl in a pink corduroy pinafore dress pushes the hay bale up with both hands.",
+     "voice": "a calm kind American woman doctor",
+     "en": "You are such a tough cookie.",
+     "after": "the curly-haired girl in a pink corduroy pinafore dress beams with pride."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "amara_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the policewoman in a yellow reflective vest sits at the counter looking tired after a long shift, then stands up to finish a stack of paperwork, while the elegant woman in a red lab coat stands nearby; exactly two people",
+     "before": "the policewoman in a yellow reflective vest rubs her eyes and looks at the papers.",
+     "voice": "a firm friendly American policewoman",
+     "en": "She keeps going even when she is tired.",
+     "after": "the policewoman in a yellow reflective vest nods with a small smile."
+    }
+   ]
+  },
+  "bai726b": {
+   "idiom": "clean as a new pin",
+   "hl": "clean as a new pin",
+   "en": "very clean and tidy, often referring to clothing or appearance",
+   "sense_en": "very clean and tidy",
+   "ask_en": "Is the pin really clean?",
+   "shots": [
+    {
+     "who": [
+      "penny_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "in the school gym, the reporter in a mustard trench coat holds a shiny metal pin and rubs it against a smudged wall while the wiry girl in a white athletic track jacket watches in surprise.; exactly two people",
+     "before": "the reporter in a mustard trench coat presents the pin to the camera with a proud smile.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "This pin is clean as a new pin.",
+     "after": "the wiry girl in a white athletic track jacket laughs and shakes head at the silly idea."
+    },
+    {
+     "who": [
+      "penny_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the wiry girl in a white athletic track jacket shows a sparkly white jacket to the reporter in a mustard trench coat while wiping off a tiny spot of dirt.; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket points at the jacket to show it is spotless.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I am very fresh and tidy today.",
+     "after": "the reporter in a mustard trench coat nods and gives a thumbs up."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the reporter in a mustard trench coat looks at the wiry girl in a white athletic track jacket who is wearing a crisp white shirt and a neat hat.; exactly two people",
+     "before": "the reporter in a mustard trench coat points at the neat clothes with a happy expression.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You look clean as a new pin.",
+     "after": "the wiry girl in a white athletic track jacket smiles and spins around to show off the outfit."
+    },
+    {
+     "who": [
+      "penny_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the wiry girl in a white athletic track jacket sits at a table with a fresh book and perfectly folded napkin, and the reporter in a mustard trench coat stands close by and smiles; exactly two people",
+     "before": "the wiry girl in a white athletic track jacket adjusts the napkin and looks very neat.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "My room is clean as a new pin.",
+     "after": "the reporter in a mustard trench coat claps hands softly and nods in approval."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'clean as a new pin' refers to a person's appearance or clothing, not a room. A child saying 'My room is clean as a new pin' misuses the idiom. Better sentence: 'My room is spotless."
+   ]
+  },
+  "bai727d": {
+   "idiom": "snake oil salesman",
+   "hl": "snake oil salesman",
+   "en": "a person who sells worthless or fraudulent products with exaggerated claims",
+   "sense_en": "Selling fake goods with lies",
+   "ask_en": "Is that snake oil real?",
+   "shots": [
+    {
+     "who": [
+      "amara_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the elegant woman in a red lab coat holds a glass bottle with a green snake painted on it, while the scruffy dog with a lavender bandana tries to bite the painted snake on the bottle.; exactly one person and one dog",
+     "before": "the scruffy dog with a lavender bandana sniffs the bottle and sees the snake painting, then paws at it trying to catch it.",
+     "voice": "a calm kind American woman doctor",
+     "en": "That snake oil salesman is fake",
+     "after": "the elegant woman in a red lab coat laughs and gently moves the bottle away from the scruffy dog with a lavender bandana."
+    },
+    {
+     "who": [
+      "amara_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the elegant woman in a red lab coat points to a book about healthy snacks while the scruffy dog with a lavender bandana sits on the floor with a shiny but empty wrapper, looking confused.; exactly one person and one dog",
+     "before": "the elegant woman in a red lab coat picks up the empty wrapper and shows it to the scruffy dog with a lavender bandana, then points to the real snack in the book.",
+     "voice": "a calm kind American woman doctor",
+     "en": "They sold you empty promises with lies",
+     "after": "the scruffy dog with a lavender bandana tilts its head and lets out a small woof."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the elegant woman in a red lab coat shakes her head at a shiny toy that is clearly broken, while the scruffy dog with a lavender bandana drops a small soft ball to roll it to the elegant woman in a red lab coat.; exactly one person and one dog",
+     "before": "the elegant woman in a red lab coat picks up the broken toy and shows it cannot work, then the scruffy dog with a lavender bandana nudges the soft ball closer.",
+     "voice": "a calm kind American woman doctor",
+     "en": "That snake oil salesman is a trick",
+     "after": "the elegant woman in a red lab coat smiles and pats the scruffy dog with a lavender bandana's head."
+    },
+    {
+     "who": [
+      "amara_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "in the school gym, the elegant woman in a red lab coat watches a floating balloon that looks like a giant snake being sold by a faceless figure, while the scruffy dog with a lavender bandana happily chases the soft balloon.; exactly one person and one dog",
+     "before": "the elegant woman in a red lab coat blocks the scruffy dog with a lavender bandana from grabbing the balloon, showing it is just air and not a real snake.",
+     "voice": "a calm kind American woman doctor",
+     "en": "That snake oil salesman is a scam",
+     "after": "the scruffy dog with a lavender bandana looks at the balloon and wags its tail."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "the answer was not valid JSON: Expecting ',' delimiter: line 1 column 1753 (char 1752)"
+   ]
+  },
+  "bai727e": {
+   "idiom": "make a pig of oneself",
+   "hl": "make a pig of yourself",
+   "en": "to eat or behave in a very greedy, messy, or undignified way",
+   "sense_en": "eat or behave very greedily",
+   "ask_en": "Who looks like a pig here?",
+   "shots": [
+    {
+     "who": [
+      "nina_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the petite woman in a turquoise blazer wears a pink snout and holds a muddy brush while the scruffy dog with a lavender bandana stands on hind legs with a messy face.; exactly one person and one dog",
+     "before": "the petite woman in a turquoise blazer puts on the snout and grabs the brush; the scruffy dog with a lavender bandana tilts head curiously.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Stop trying to make a pig of yourself.",
+     "after": "the scruffy dog with a lavender bandana wags tail and drops a muddy brush."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the petite woman in a turquoise blazer points at a plate of crumbs on the ground while the scruffy dog with a lavender bandana eats crumbs with open mouth.; exactly one person and one dog",
+     "before": "the petite woman in a turquoise blazer looks at plate then points; the scruffy dog with a lavender bandana shoves face into crumbs.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Please eat politely and not so greedily.",
+     "after": "the scruffy dog with a lavender bandana stops eating and looks at the petite woman in a turquoise blazer with clean face."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the scruffy dog with a lavender bandana sits with a full belly and a dirty face while the petite woman in a turquoise blazer shakes head.; exactly one person and one dog",
+     "before": "the scruffy dog with a lavender bandana finishes a whole sandwich; the petite woman in a turquoise blazer looks surprised.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You made a pig of yourself again.",
+     "after": "the scruffy dog with a lavender bandana licks lips and wags tail shyly."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "biscuit_b26",
+      "marcus_b26"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the relaxed man in a brown polo shirt shoves a huge ice cream cone into mouth while the scruffy dog with a lavender bandana watches with wide eyes, and the petite woman in a turquoise blazer stands close by and smiles; exactly two people and one dog",
+     "before": "the relaxed man in a brown polo shirt takes a massive bite; the scruffy dog with a lavender bandana leans forward.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Do not make a pig of yourself here.",
+     "after": "the relaxed man in a brown polo shirt shares a small piece with the scruffy dog with a lavender bandana."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai728d": {
+   "idiom": "lie like a rug",
+   "hl": "lie like a rug",
+   "en": "(American, informal) say obviously untrue things without any shame",
+   "sense_en": "say untrue things without shame",
+   "ask_en": "Can this rug really fly?",
+   "shots": [
+    {
+     "who": [
+      "nina_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the petite woman in a turquoise blazer stands on a giant inflatable rug while the parrot with an orange bandana wears the rug like a flying cape, soaring impossibly high above the grass.; exactly one person and one parrot",
+     "before": "the petite woman in a turquoise blazer points up at the flying parrot wearing the rug.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That parrot does not lie like a rug.",
+     "after": "the parrot with an orange bandana spins in the air holding the rug tight, looking silly."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the petite woman in a turquoise blazer and the parrot with an orange bandana examine a broken toy car in the garage workshop with a shrug; exactly one person and one parrot",
+     "before": "the petite woman in a turquoise blazer and the parrot with an orange bandana look at the toy car on the floor.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That story is just a made-up lie.",
+     "after": "the petite woman in a turquoise blazer shrugs and the parrot with an orange bandana looks confident."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the petite woman in a turquoise blazer holds up a tiny plastic bug and points to it while the parrot with an orange bandana nods enthusiastically next to the workbench.; exactly one person and one parrot",
+     "before": "the petite woman in a turquoise blazer looks at the small bug with a wide smile.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You tell lies like a rug.",
+     "after": "the parrot with an orange bandana winks and taps the plastic bug on the table."
+    },
+    {
+     "who": [
+      "nina_b26",
+      "pepper_b26",
+      "tilly_b26"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the wiry girl in a white athletic track jacket stands between the petite woman in a turquoise blazer and the parrot with an orange bandana; the petite woman in a turquoise blazer points at a tiny wobbly wheel while the parrot with an orange bandana covers its eyes playfully.; exactly two people and one parrot",
+     "before": "the petite woman in a turquoise blazer and the wiry girl in a white athletic track jacket both look at the small wobbly wheel with surprise.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That bike story lies like a rug.",
+     "after": "the wiry girl in a white athletic track jacket giggles and the parrot with an orange bandana pecks the air happily."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'lie like a rug' is used incorrectly. The sentence 'You tell lies like a rug' is grammatically awkward and not how a native speaker uses this specific idiom. The idiom functions as a",
+    "line 4: The sentence 'That bike story lies like a rug' is grammatically incorrect. A 'story' cannot perform the action of 'lying' in this context; the person telling the story is the one lying. The su"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once",
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "nina_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the petite woman in a turquoise blazer and the parrot with an orange bandana look at a broken toy car; the petite woman in a turquoise blazer shrugs while the parrot with an orange bandana holds the car parts with a confident shrug.; exactly one person and one parrot",
+     "before": "the petite woman in a turquoise blazer gestures to the broken toy to explain a situation.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That story is just a made-up lie.",
+     "after": "the parrot with an orange bandana shakes its head and puffs out its chest proudly."
+    }
+   ]
+  },
+  "bai728e": {
+   "idiom": "see the light of day",
+   "hl": "Did you see the light of day?",
+   "en": "to be revealed, published, or made public for the first time",
+   "sense_en": "to be revealed or published",
+   "ask_en": "Did you see the light of day?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b26",
+      "arthur_b26"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the bearded grandfather in a burgundy flat tweed cap holds a tiny lantern over a closed egg while the relaxed man in a brown polo shirt leans in with a magnifying glass.; exactly two people",
+     "before": "the bearded grandfather in a burgundy flat tweed cap lifts the lantern to shine on the egg.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Did you see the light of day?",
+     "after": "the relaxed man in a brown polo shirt points at the egg as it cracks open with a toy chick."
+    },
+    {
+     "who": [
+      "marcus_b26",
+      "arthur_b26"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the relaxed man in a brown polo shirt points to a wrapped gift box on a fruit crate while the bearded grandfather in a burgundy flat tweed cap nods.; exactly two people",
+     "before": "the relaxed man in a brown polo shirt lifts the ribbon off the box to reveal a new book.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "It is finally out for everyone to read.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap smiles and taps the box with his cane."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the bearded grandfather in a burgundy flat tweed cap holds up a secret recipe card while the relaxed man in a brown polo shirt looks surprised.; exactly two people",
+     "before": "the bearded grandfather in a burgundy flat tweed cap unfolds the card to show a drawing of a pie.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Now we can see the light of day.",
+     "after": "the relaxed man in a brown polo shirt claps hands with a wide grin."
+    },
+    {
+     "who": [
+      "marcus_b26",
+      "arthur_b26"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the relaxed man in a brown polo shirt shows a trophy to the bearded grandfather in a burgundy flat tweed cap who is wearing a soft toy bear.; exactly two people",
+     "before": "the relaxed man in a brown polo shirt hands the shiny cup to the bearded grandfather in a burgundy flat tweed cap for a better view.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "The trophy can see the light of day.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap pats the bear and laughs happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom is used incorrectly. The subject 'we' (the people) cannot 'see the light of day' in the sense of being revealed; the idiom applies to the object being revealed (the recipe). Addition",
+    "line 4: The idiom is used incorrectly. A trophy is an object that is displayed, not something that is 'revealed' or 'published' for the first time in a way that fits the definition provided. The conte",
+    "line 3: Pronoun usage error. The speaker is Arthur, but the sentence says 'Now we can see...'. If Arthur is the one revealing the recipe, he should say 'Now it can see the light of day' or 'Now the re"
+   ]
+  },
+  "bai730f": {
+   "idiom": "fly by the seat of one's pants",
+   "hl": "fly by the seat of your pants",
+   "en": "to do something without a plan or preparation, relying on instinct",
+   "sense_en": "without a plan, just instinct",
+   "ask_en": "Is the hat flying on his face?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "at the playground, the bearded grandfather in a burgundy flat tweed cap balances on a swing while a large soft pillow is tucked into the back of his trousers as if it were a wing, and the parrot with an orange bandana pulls a string to make a toy propeller spin.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a burgundy flat tweed cap sits on the swing seat holding onto the chains with both hands, while the parrot with an orange bandana stands on the ground pulling a string attached to a toy propeller.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I had to fly by the seat of your pants.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap wobbles dramatically but stays balanced, then the parrot with an orange bandana laughs and drops the string."
+    },
+    {
+     "who": [
+      "arthur_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the bearded grandfather in a burgundy flat tweed cap grabs a box of cereal without looking at the front, while the parrot with an orange bandana mimics flying with a bag of chips held under its wings.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a burgundy flat tweed cap stands in the cereal aisle staring at shelves full of colorful boxes, then the parrot with an orange bandana hops over and nudges a box toward the bearded grandfather in a burgundy flat tweed cap.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Just trust your gut and grab it.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap looks at the box, smiles, and puts it in the cart."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the bearded grandfather in a burgundy flat tweed cap and the parrot with an orange bandana grab a soup can together in a grocery aisle; exactly one person and one parrot",
+     "before": "the bearded grandfather in a burgundy flat tweed cap stands still holding the can",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We are flying by the seat of your pants again.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap and the parrot with an orange bandana smile at the can"
+    },
+    {
+     "who": [
+      "arthur_b26",
+      "pepper_b26"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the bearded grandfather in a burgundy flat tweed cap stands at the bus stop shrugging with empty hands while the parrot with an orange bandana flaps its wings excitedly.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a burgundy flat tweed cap looks around confused without any object, while the parrot with an orange bandana hops from foot to foot waiting.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We will just fly by the seat of your pants.",
+     "after": "A bus pulls up and the bearded grandfather in a burgundy flat tweed cap and the parrot with an orange bandana board together smiling."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 1: The pronoun 'your' is incorrect; the idiom is 'fly by the seat of one's pants', so Arthur should say 'my' to refer to himself.",
+    "line 3: The pronoun 'your' is incorrect; Arthur should say 'my' to refer to himself.",
+    "line 4: The pronoun 'your' is incorrect; Arthur should say 'my' to refer to himself."
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the bearded grandfather in a burgundy flat tweed cap points at two different soup cans with eyes closed, then picks one at random while the parrot with an orange bandana dances happily nearby.; exactly one person and one parrot",
+     "before": "the bearded grandfather in a burgundy flat tweed cap closes eyes and spins around once, then opens them and points at the soup shelf without looking carefully.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We are flying by the seat of your pants again.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap laughs and picks the soup can, the parrot with an orange bandana puffs its chest proudly."
+    }
+   ]
+  },
+  "bai729d": {
+   "idiom": "the ship has sailed",
+   "hl": "The ship has sailed",
+   "en": "it is too late to take an opportunity",
+   "sense_en": "It is too late to act now",
+   "ask_en": "Did the big boat just leave?",
+   "shots": [
+    {
+     "who": [
+      "arthur_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the bearded grandfather in a burgundy flat tweed cap points at a toy sailboat floating away in a puddle while the policewoman in a yellow reflective vest looks surprised.; exactly two people",
+     "before": "the bearded grandfather in a burgundy flat tweed cap watches the toy boat drift out of reach as the policewoman in a yellow reflective vest arrives.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "The ship has sailed.",
+     "after": "the policewoman in a yellow reflective vest shrugs and smiles at the silly toy."
+    },
+    {
+     "who": [
+      "arthur_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "at the playground, the policewoman in a yellow reflective vest holds a jump rope while the bearded grandfather in a burgundy flat tweed cap tries to step in after the rope has stopped moving.; exactly two people",
+     "before": "the bearded grandfather in a burgundy flat tweed cap runs late to jump while the policewoman in a yellow reflective vest stands still holding the rope.",
+     "voice": "a firm friendly American policewoman",
+     "en": "We missed our turn to jump now.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap laughs and nods at the missed moment."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the bearded grandfather in a burgundy flat tweed cap reaches for a slide but the policewoman in a yellow reflective vest is already sitting on it and sliding down.; exactly two people",
+     "before": "the bearded grandfather in a burgundy flat tweed cap rushes to the slide just as the policewoman in a yellow reflective vest starts going down.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Oh well, the ship has sailed.",
+     "after": "the policewoman in a yellow reflective vest waves from the bottom of the slide."
+    },
+    {
+     "who": [
+      "arthur_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the policewoman in a yellow reflective vest points to a full jar of honey while the bearded grandfather in a burgundy flat tweed cap holds an empty jar.; exactly two people",
+     "before": "the bearded grandfather in a burgundy flat tweed cap looks at the empty jar as the policewoman in a yellow reflective vest points to the full one.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Too late, the ship has sailed.",
+     "after": "the bearded grandfather in a burgundy flat tweed cap puts the empty jar back and smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The situation does not match the meaning of the idiom. 'The ship has sailed' implies missing a specific opportunity to act, but Grace is simply pointing out that the honey is gone and Arthur h"
+   ]
+  },
+  "bai727a": {
+   "idiom": "blood in the water",
+   "hl": "blood in the water",
+   "en": "a sign of weakness that makes rivals move in to attack",
+   "sense_en": "weak sign invites attacks",
+   "ask_en": "Is there red juice in the water?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the relaxed man in a brown polo shirt wears a red juice carton on a stick and a toy shark swims on a sled nearby, while the policewoman in a yellow reflective vest stands nearby; exactly two people",
+     "before": "the relaxed man in a brown polo shirt trips and the shark sled bumps into the policewoman in a yellow reflective vest.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "There is blood in the water!",
+     "after": "the policewoman in a yellow reflective vest laughs and pushes the shark sled away."
+    },
+    {
+     "who": [
+      "marcus_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the policewoman in a yellow reflective vest points to a crumpled paper airplane on the floor while the relaxed man in a brown polo shirt looks at it.; exactly two people",
+     "before": "the relaxed man in a brown polo shirt drops the paper and the policewoman in a yellow reflective vest walks over to pick it up.",
+     "voice": "a firm friendly American policewoman",
+     "en": "That broken plane invites the rivals to win.",
+     "after": "the relaxed man in a brown polo shirt nods and picks up the paper gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the relaxed man in a brown polo shirt points to a toy truck with a flat tire as a stuffed bear crawls toward it, while the policewoman in a yellow reflective vest stands nearby; exactly two people",
+     "before": "The bear notices the flat tire and moves closer.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "That flat tire is blood in the water.",
+     "after": "the relaxed man in a brown polo shirt lifts the truck so the bear stops."
+    },
+    {
+     "who": [
+      "marcus_b26",
+      "grace_b26"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the policewoman in a yellow reflective vest waves a toy sword at a wobbly stack of soft pillows while the relaxed man in a brown polo shirt holds the stack steady.; exactly two people",
+     "before": "the relaxed man in a brown polo shirt lets the top pillow wobble slightly as the bear moves in.",
+     "voice": "a firm friendly American policewoman",
+     "en": "That wobbly stack is blood in the water.",
+     "after": "the relaxed man in a brown polo shirt steadies the stack and the bear stops."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'That broken plane invites the rivals to win' is unnatural and grammatically awkward for a child explaining an idiom. A native speaker would say 'That broken plane shows weakness'",
+    "line 3: The situation does not match the idiom's meaning. A flat tire on a toy truck does not represent a 'sign of weakness that makes rivals move in to attack' in a context where a stuffed bear is cr",
+    "line 4: The situation does not match the idiom's meaning. A wobbly stack of pillows being held steady by {A} is not a sign of weakness inviting an attack; it is a precarious object being managed. The "
+   ]
+  },
+  "bai730a": {
+   "idiom": "put in a good word",
+   "hl": "put in a good word",
+   "en": "to say nice things about someone to help them",
+   "sense_en": "saying nice things to help",
+   "ask_en": "How do you put a word in a box?",
+   "shots": [
+    {
+     "who": [
+      "june_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the round grandmother in a navy knitted cardigan tries to shove a giant speech-bubble-shaped object into a tiny fruit basket while the scruffy dog with a lavender bandana holds the basket open.; exactly one person and one dog",
+     "before": "the round grandmother in a navy knitted cardigan picks up a massive speech bubble prop and the scruffy dog with a lavender bandana wags its tail watching.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Let me put in a good word.",
+     "after": "the round grandmother in a navy knitted cardigan gives up, the bubble falls flat, and the scruffy dog with a lavender bandana looks confused."
+    },
+    {
+     "who": [
+      "june_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the round grandmother in a navy knitted cardigan whispers to the fair judge while the scruffy dog with a lavender bandana chases a bouncing rubber chicken nearby.; exactly one person and one dog",
+     "before": "the round grandmother in a navy knitted cardigan leans close to the judge and whispers while the scruffy dog with a lavender bandana runs in a circle.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I tell the judge he is great.",
+     "after": "the round grandmother in a navy knitted cardigan smiles and pats the scruffy dog with a lavender bandana as the judge nods."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the round grandmother in a navy knitted cardigan hands a blue ribbon to a shy dog standing next to the scruffy dog with a lavender bandana and the ribbon.; exactly one person and one dog",
+     "before": "the round grandmother in a navy knitted cardigan gently touches the blue ribbon and points to the shy dog.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Let me put in a good word now.",
+     "after": "The shy dog wags its tail and the scruffy dog with a lavender bandana barks happily."
+    },
+    {
+     "who": [
+      "june_b26",
+      "biscuit_b26"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the round grandmother in a navy knitted cardigan waves while the scruffy dog with a lavender bandana pulls a soft toy squirrel.; exactly one person and one dog",
+     "before": "the round grandmother in a navy knitted cardigan points to the scruffy dog with a lavender bandana walking by and the scruffy dog with a lavender bandana tugs the toy.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "She put in a good word for him.",
+     "after": "the round grandmother in a navy knitted cardigan waves again and the scruffy dog with a lavender bandana trots along happily."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'put in a good word' means to speak on someone's behalf to a decision-maker, not to physically hand them an award. The scene shows June giving a ribbon directly to the dog, which con"
+   ]
+  }
+ },
+ "failed": {}
+}

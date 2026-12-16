@@ -64,7 +64,8 @@ function draftError(e: unknown): NextResponse | null {
 }
 
 /** GET — bản nháp đang mở của chính người dùng cho bài này (để quay lại làm tiếp). */
-export async function GET(_req: Request, { params }: { params: { lessonId: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -89,7 +90,8 @@ export async function GET(_req: Request, { params }: { params: { lessonId: strin
  * {"type":"start"} {"type":"stage","stage":"reading"|"outlining"} {"type":"ping"}* rồi
  * {"type":"done","draftId","warnings"} hoặc {"type":"error","error","status"}.
  */
-export async function POST(req: Request, { params }: { params: { lessonId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

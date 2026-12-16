@@ -8,7 +8,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 
 const AttachBody = z.object({ deckId: z.string().uuid(), replace: z.boolean().optional() });
 
-export async function GET(_req: Request, { params }: { params: { lessonId: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -20,7 +21,8 @@ export async function GET(_req: Request, { params }: { params: { lessonId: strin
   }
 }
 
-export async function PUT(req: Request, { params }: { params: { lessonId: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const parsed = AttachBody.safeParse(await readJson(req));
@@ -35,7 +37,8 @@ export async function PUT(req: Request, { params }: { params: { lessonId: string
   }
 }
 
-export async function DELETE(_req: Request, { params }: { params: { lessonId: string } }) {
+export async function DELETE(_req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

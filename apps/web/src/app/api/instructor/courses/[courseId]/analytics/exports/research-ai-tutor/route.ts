@@ -23,10 +23,8 @@ export const runtime = "nodejs";
  *  - Không có bộ lọc theo từng người học: báo cáo này để đọc xu hướng cả lớp,
  *    không phải để soi một em.
  */
-export async function GET(
-  _req: Request,
-  { params }: { params: { courseId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const denied = await requireResearcher(userId);

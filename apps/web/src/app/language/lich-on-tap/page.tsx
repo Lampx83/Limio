@@ -17,11 +17,14 @@ export const metadata: Metadata = { title: "Lịch ôn tập — Limio Language"
  * LANG đợt 4 — Lịch ôn tập: thẻ từ vựng và câu làm sai đến hạn, lịch 7 ngày tới, câu luyện nên làm lại, gợi ý "Luyện hôm nay". Chỉ ĐỌC dữ liệu
  * của chính người xem. Chưa đăng nhập → đăng nhập; giảng viên/admin → trang chủ của họ (như `/language`).
  */
-export default async function ReviewSchedulePage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
+export default async function ReviewSchedulePage(
+  props: { searchParams: Promise<Record<string, string | string[] | undefined>> }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/signin?callbackUrl=/language/lich-on-tap");
-  const activeRole = getActiveRole(session.user.roles ?? []);
+  const activeRole = await getActiveRole(session.user.roles ?? []);
   if (!isLearnerRole(activeRole)) redirect(ROLE_DEFAULT_PATH[activeRole] ?? "/instructor/dashboard");
 
   const course = typeof searchParams.course === "string" ? searchParams.course : null;

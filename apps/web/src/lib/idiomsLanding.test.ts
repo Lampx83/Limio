@@ -1,5 +1,19 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, resolveIdiomsLang } from "./idiomsLanding";
+import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_COVER_ART, idiomsCoverArt, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, idiomsShelfGroups, resolveIdiomsLang } from "./idiomsLanding";
+
+describe("tranh bìa trên kệ", () => {
+  it("Book nào được khai có tranh bìa thì tệp tranh có thật trong public, Book 1 dùng bìa riêng nên không khai", () => {
+    expect([...IDIOMS_COVER_ART].length).toBeGreaterThan(0);
+    for (const n of IDIOMS_COVER_ART) {
+      const url = idiomsCoverArt(n);
+      expect(url, `Book ${n}`).toMatch(/^\/brand\/idioms\/covers\/book-\d+-v\d+\.webp$/);
+      expect(existsSync(join(process.cwd(), "public", url!)), `thiếu tệp ${url}`).toBe(true);
+    }
+    expect(idiomsCoverArt(1)).toBeNull();
+  });
+});
 
 describe("idiomsLanding", () => {
   it("hai ngôn ngữ có đủ cùng các mục, không mục nào trống", () => {
@@ -37,6 +51,15 @@ describe("idiomsLanding — Collection", () => {
   });
 });
 
+describe("idiomsLanding — nhóm Extra", () => {
+  it("từ Book 36 là nhóm Extra, đứng sau bảy Collection, không gọi là Collection 8", () => {
+    const shelf = idiomsShelfGroups();
+    expect(shelf).toHaveLength(8);
+    expect(shelf.slice(0, 7)).toEqual(idiomsCollections());
+    expect(shelf[7]).toEqual({ n: 8, first: 36, last: 36, extra: true, books: [{ n: 36, name: "Extra" }] });
+  });
+});
+
 describe("idiomsLanding — SEO", () => {
   it("mỗi bản ngôn ngữ một URL riêng, hreflang trỏ đúng", () => {
     expect(idiomsLandingPath("en")).toBe("/english-idioms");
@@ -50,5 +73,13 @@ describe("idiomsLanding — SEO", () => {
     }
     expect(IDIOMS_COPY.en.metaTitle.toLowerCase()).toContain("english idioms");
     expect(IDIOMS_COPY.vi.metaTitle.toLowerCase()).toContain("thành ngữ tiếng anh");
+  });
+});
+
+describe("idiomsLanding — phông chữ", () => {
+  it("không trang thành ngữ nào dùng phông làm vỡ dấu tiếng Việt", () => {
+    for (const file of ["IdiomsLanding", "IdiomsShelf", "VietnameseIdiomsLanding", "IdiomsFamily", "IdiomsDemos", "IdiomsMotion", "IdiomsRosieTech"]) {
+      expect(readFileSync(join(__dirname, "../components", `${file}.tsx`), "utf8"), file).not.toMatch(/Iowan|Palatino|Book Antiqua|Charter/);
+    }
   });
 });

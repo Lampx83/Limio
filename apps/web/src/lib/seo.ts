@@ -96,6 +96,19 @@ export function truncateForMeta(text: string, max = 160): string {
  * `middleware.ts` cũng gắn `X-Robots-Tag` cho cùng nhóm route này; hai lớp bổ
  * sung cho nhau vì header phủ được cả route API và file tải về.
  */
+/**
+ * Bài học chỉ được lập chỉ mục khi khách chưa đăng nhập thật sự đọc được nó: khoá mở công khai, đã publish,
+ * bài và module đều không ẩn. Thiếu điều kiện module, 105 bài HSK 4 đã vào Google dưới dạng trang trống (13/12/2026).
+ */
+export function isLessonIndexable(l: {
+  publicAccess: boolean;
+  status: string;
+  lessonHidden: boolean;
+  moduleHidden: boolean;
+}): boolean {
+  return l.publicAccess && l.status === "published" && !l.lessonHidden && !l.moduleHidden;
+}
+
 export const NOINDEX: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };

@@ -8,10 +8,8 @@ import { upsertOnStart } from "@/lib/exam-live-bus";
 export const runtime = "nodejs";
 
 /** A6.3 — Bắt đầu (hoặc resume) buổi vấn đáp AI. Chỉ hỗ trợ SV đã đăng nhập + đã ghi danh. */
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

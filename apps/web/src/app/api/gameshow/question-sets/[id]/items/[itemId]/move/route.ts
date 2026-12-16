@@ -7,10 +7,8 @@ export const runtime = "nodejs";
 
 // Đổi chỗ với câu liền kề (lên/xuống) — đủ cho sắp xếp thủ công, không cần
 // thư viện drag-and-drop.
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string; itemId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string; itemId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireQuestionSetOwner(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });

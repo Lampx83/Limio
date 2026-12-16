@@ -12,8 +12,9 @@ const UpdateItemSchema = z.object({
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { planId: string; itemId: string } }
+  props: { params: Promise<{ planId: string; itemId: string }> }
 ) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {
@@ -47,8 +48,9 @@ export async function PATCH(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { planId: string; itemId: string } }
+  props: { params: Promise<{ planId: string; itemId: string }> }
 ) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("teaching_tools.access");
     if (!userId) {

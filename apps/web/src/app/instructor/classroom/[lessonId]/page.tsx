@@ -6,11 +6,12 @@ import TeachingToolsMenu from "../TeachingToolsMenu";
 
 export const dynamic = "force-dynamic";
 
-export default async function ClassroomToolsPage({
-  params,
-}: {
-  params: { lessonId: string };
-}) {
+export default async function ClassroomToolsPage(
+  props: {
+    params: Promise<{ lessonId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin");

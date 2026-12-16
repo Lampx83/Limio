@@ -14,7 +14,11 @@ export const runtime = "nodejs";
  *    chỉ hoặc điều hướng để lưu tệp thì bị từ chối. Trình duyệt cũ không gửi tiêu đề này thì vẫn qua kiểm quyền ở trên.
  *  - Cho phép tua (Range) nhưng không để bộ nhớ đệm công cộng lưu tệp.
  */
-export async function GET(req: Request, { params }: { params: { lessonId: string; kind: string } }) {
+export async function GET(
+  req: Request,
+  props: { params: Promise<{ lessonId: string; kind: string }> }
+) {
+  const params = await props.params;
   if (!(NARRATION_KINDS as readonly string[]).includes(params.kind)) return new NextResponse("not_found", { status: 404 });
   const kind = params.kind as NarrationKind;
 

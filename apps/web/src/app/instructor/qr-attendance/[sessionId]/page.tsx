@@ -5,7 +5,8 @@ import QrMonitor from "./QrMonitor";
 
 export const dynamic = "force-dynamic";
 
-export default async function QrMonitorPage({ params }: { params: { sessionId: string } }) {
+export default async function QrMonitorPage(props: { params: Promise<{ sessionId: string }> }) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/instructor/qr-attendance/${params.sessionId}`);
   let view;

@@ -11,7 +11,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 // GET /api/courses/[id]/access-code-batches — các lô mã của khoá kèm số mã theo trạng thái (giảng viên).
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -24,7 +25,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 
 // POST /api/courses/[id]/access-code-batches — tạo một lô.
 // Body: { label, count, note?, accessDurationMonths? (null = vĩnh viễn), activateBefore? ("YYYY-MM-DD", giờ VN) }.
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as {

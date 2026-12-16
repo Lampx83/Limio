@@ -13,10 +13,8 @@ export const runtime = "nodejs";
  * Reorder ContentItems within a lesson. Body: `{ orderedContentItemIds: string[] }`
  * — must include every ContentItem currently attached to the lesson.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { lessonId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { orderedContentItemIds?: string[] } | null;

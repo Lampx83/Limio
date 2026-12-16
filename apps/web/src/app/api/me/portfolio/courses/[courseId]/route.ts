@@ -8,10 +8,11 @@ import {
 import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 
-type Ctx = { params: { courseId: string } };
+type Ctx = { params: Promise<{ courseId: string }> };
 
 /** A8 — khoe một khoá đã hoàn thành (có chứng nhận) trên e-portfolio. */
-export async function PUT(_req: Request, { params }: Ctx) {
+export async function PUT(_req: Request, props: Ctx) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -26,7 +27,8 @@ export async function PUT(_req: Request, { params }: Ctx) {
 }
 
 /** Thôi khoe khoá. Bài đã ghim của khoá được giữ lại nhưng ẩn khỏi trang công khai. */
-export async function DELETE(_req: Request, { params }: Ctx) {
+export async function DELETE(_req: Request, props: Ctx) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const r = await unpinPortfolioCourse(userId, params.courseId);

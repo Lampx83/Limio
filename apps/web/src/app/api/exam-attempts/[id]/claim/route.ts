@@ -8,10 +8,8 @@ import { recordClaim } from "@/lib/exam-live-bus";
 export const runtime = "nodejs";
 
 /** A7.4.7 — Claim attempt session from a new tab (rotates sessionToken). */
-export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const subject = await requireExamSubject(params.id);
   if (!subject) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

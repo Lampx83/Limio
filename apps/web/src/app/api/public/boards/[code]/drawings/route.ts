@@ -8,7 +8,8 @@ export const runtime = "nodejs";
 // POST — public: học viên tải hình vẽ Draw-it (PNG) lên, trả về URL để đính vào note.
 // Chỉ nhận trên board bật drawingMode và còn mở; chỉ PNG (kiểm cả magic bytes, không tin Content-Type).
 // Học viên không login nên chặn theo thiết bị/IP giống route đăng note.
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const code = params.code.toUpperCase();
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";

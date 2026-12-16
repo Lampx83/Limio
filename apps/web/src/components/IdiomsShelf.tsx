@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { clothOf, coverWall } from "@/lib/idiomsCover";
-import { IDIOMS_COVER_ART, type IdiomsCollection } from "@/lib/idiomsLanding";
+import { IDIOMS_SERIF, idiomsCoverArt, type IdiomsCollection } from "@/lib/idiomsLanding";
 
 /**
  * Kệ các Collection trên /english-idioms. Bản đầu (nền lục tối, gáy sách phẳng) thầy chê «tối quá, không có hiệu ứng, nhìn quê»
@@ -14,7 +14,7 @@ import { IDIOMS_COVER_ART, type IdiomsCollection } from "@/lib/idiomsLanding";
  * thì sách mới lần lượt trồi lên kệ. Trên điện thoại kệ cuộn ngang.
  */
 
-const SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif";
+const SERIF = IDIOMS_SERIF;
 /** Độ dày sách (px): gáy và khối giấy. */
 const T = 26;
 
@@ -44,17 +44,17 @@ export default function IdiomsShelf({ collections, read, copy }: { collections: 
               }`}
             >
               <span className="block text-[0.95rem] font-semibold leading-tight" style={{ fontFamily: SERIF }}>
-                {copy.collection} {cl.n}
+                {cl.extra ? "Extra" : `${copy.collection} ${cl.n}`}
               </span>
               <span className={`block text-xs ${on ? "text-[#cfe9e3]" : "text-slate-500"}`}>
-                {copy.books} {cl.first}–{cl.last}
+                {cl.first === cl.last ? `Book ${cl.first}` : `${copy.books} ${cl.first}–${cl.last}`}
               </span>
             </button>
           );
         })}
       </div>
 
-      <div id="idioms-shelf" role="tabpanel" aria-label={`${copy.collection} ${col.n}`} className="relative mt-6">
+      <div id="idioms-shelf" role="tabpanel" aria-label={col.extra ? "Extra" : `${copy.collection} ${col.n}`} className="relative mt-6">
         {/* key đổi theo Collection để sách mới chạy lại hiệu ứng trồi lên */}
         <ul key={col.n} className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-6 pb-4 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {col.books.map((b, i) => {
@@ -62,7 +62,7 @@ export default function IdiomsShelf({ collections, read, copy }: { collections: 
             const book = (
               <Book3D n={b.n}>
                 {open ? (
-                  <Image src="/brand/idioms/book1-cover.jpg" alt={copy.bookIntro} width={900} height={1110} className="block aspect-[196/241] h-auto w-full object-cover" />
+                  <Image src="/brand/idioms/book1-cover-v2.jpg" alt={copy.bookIntro} width={900} height={1110} className="block aspect-[196/241] h-auto w-full object-cover" />
                 ) : (
                   <Cloth n={b.n} name={b.name} soon={copy.soon} />
                 )}
@@ -141,12 +141,12 @@ function Book3D({ n, children }: { n: number; children: ReactNode }) {
 /**
  * Bìa vải của Book chưa in: cùng bố cục bìa sách lật Book 1 (thầy 09/12/2026: «bìa sách làm liền mạch, QR code và box bên trên cho vào
  * 1 box thôi»): một khung giấy kem viền vàng trên nền vải, trong khung có tranh, tên bộ sách, tên Book (bìa không ghi tác giả); ô mã QR ở chân khung
- * tạm là nhãn «Coming soon» cho đến khi Book in xong. Book đã có tranh bìa riêng (IDIOMS_COVER_ART) thì hiện tranh, chưa có thì hiện
+ * tạm là nhãn «Coming soon» cho đến khi Book in xong. Book đã có tranh bìa riêng (idiomsCoverArt) thì hiện tranh, chưa có thì hiện
  * số Book trong vòng hoa văn. Cỡ chữ theo bề rộng bìa (đơn vị cqw) để bìa nhỏ trên điện thoại vẫn đúng tỉ lệ.
  */
 function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
   const t = clothOf(n);
-  const art = IDIOMS_COVER_ART.has(n) ? `/brand/idioms/covers/book-${n}.webp` : null;
+  const art = idiomsCoverArt(n);
   return (
     <div className="relative aspect-[196/241] w-full overflow-hidden [container-type:inline-size]" style={{ backgroundColor: t.dk }}>
       <span className="absolute inset-0 text-[#dcb461] opacity-[0.2] [&>svg]:h-full [&>svg]:w-full" aria-hidden dangerouslySetInnerHTML={{ __html: coverWall({ number: n }, `sh${n}`) }} />
@@ -155,23 +155,23 @@ function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
         style={{ backgroundColor: "#f6efdc", boxShadow: `0 0 0 0.6cqw ${t.dk}, 0 0 0 0.9cqw #c9a45a, 0 2cqw 5cqw rgba(0,0,0,.35)` }}
       >
         <span className="pointer-events-none absolute inset-[2.2cqw] border border-[#c9a45a]/80" aria-hidden />
-        <div className="relative mt-[5cqw] flex h-[50%] w-[84%] items-center justify-center overflow-hidden">
+        <div className="relative mt-[3.5cqw] flex h-[57%] w-[86%] shrink-0 items-center justify-center overflow-hidden">
           {art ? (
-            <Image src={art} alt="" fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover [mask-image:radial-gradient(ellipse_72%_68%_at_50%_45%,#000_62%,transparent_100%)]" />
+            <Image src={art} alt="" fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover [mask-image:radial-gradient(ellipse_72%_66%_at_50%_46%,#000_70%,transparent_100%)]" />
           ) : (
             <span className="flex aspect-square h-[78%] items-center justify-center rounded-full" style={{ background: `radial-gradient(circle, #fbf6ea 0%, #efe3c4 70%, transparent 71%)`, boxShadow: "inset 0 0 0 0.5cqw #c9a45a55" }}>
               <span className="font-semibold italic leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "17cqw" }}>{n}</span>
             </span>
           )}
         </div>
-        <span className="relative mt-[2.5cqw] leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "7.4cqw" }}>English Idioms</span>
-        <span className="relative my-[2.4cqw] flex items-center gap-[1cqw]" aria-hidden>
+        <span className="relative mt-[1.5cqw] leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "7.4cqw" }}>English Idioms</span>
+        <span className="relative my-[1.8cqw] flex items-center gap-[1cqw]" aria-hidden>
           <i className="block h-px w-[9cqw] bg-[#b0853a]" />
           <i className="block h-[1.4cqw] w-[1.4cqw] rotate-45 bg-[#b0853a]" />
           <i className="block h-px w-[9cqw] bg-[#b0853a]" />
         </span>
         <span className="relative px-[4cqw] italic leading-tight" style={{ fontFamily: SERIF, color: t.sb, fontSize: "4cqw" }}>Book {n}: {name}</span>
-        <span className="relative mt-auto mb-[4.5cqw] w-[80%] border-t border-[#c9a45a]/70 pt-[3cqw]">
+        <span className="relative mt-auto mb-[3.8cqw] w-[80%] border-t border-[#c9a45a]/70 pt-[2.4cqw]">
           <span className="inline-block rounded-full border border-[#b0853a] px-[3.2cqw] py-[0.8cqw] font-semibold" style={{ color: t.ti, fontSize: "3.4cqw" }}>{soon}</span>
         </span>
       </div>

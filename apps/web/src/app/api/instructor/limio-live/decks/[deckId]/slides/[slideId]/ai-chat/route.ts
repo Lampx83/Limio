@@ -25,7 +25,11 @@ const json = (body: unknown, status: number) => Response.json(body, { status });
  * hỏi lại kèm 2–3 hướng, hoặc đề xuất sửa ({type, config}) đã qua proposalFromDraft. KHÔNG ghi gì vào slide;
  * giảng viên Áp dụng đề xuất qua PATCH slide với source:"ai" như các nút Nhờ AI khác. Cuộc trò chuyện không được lưu.
  */
-export async function POST(req: Request, { params }: { params: { deckId: string; slideId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ deckId: string; slideId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) return json({ error: "forbidden" }, 403);
 

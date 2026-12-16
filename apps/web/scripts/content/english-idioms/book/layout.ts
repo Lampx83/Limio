@@ -54,7 +54,7 @@ const STORY_PLATES: Record<string, { art: string; caption: string }> = {
   "don't get your hopes up": { art: "og-hopes", caption: "What goes up can come down." },
   "wait and see": { art: "og-wait", caption: "Prime Minister Asquith in Parliament, 1910." },
   "sleep on it": { art: "og-sleep", caption: "King Henry VIII sleeps on the matter, 1519." },
-  "plan of action": { art: "og-plan", caption: "A plan drawn on a map, step by step." },
+  "cross that bridge when one comes to it": { art: "og-bridge", caption: "A traveler reaches the bridge at last, and only then thinks about crossing it." },
   "go with the flow": { art: "og-flow", caption: "Let the river carry you." },
   "make up one's mind": { art: "og-mind", caption: "Putting your thoughts together to decide." },
   "scared to death": { art: "og-scared", caption: "A fright on a London street in the 1840s." },
@@ -74,6 +74,32 @@ const SPOTS = ["openbook", "lantern", "watch", "road", "inkwell", "slumber", "ta
 export const spot = (i: number) => `art-${SPOTS[i % SPOTS.length]}.webp`;
 /** Tranh vẽ riêng nào đã có trong thư mục ảnh. */
 export type Has = (art: string) => boolean;
+/** Số biến thể tối đa của mỗi tranh nhỏ: art-<tên>-v1…v6.webp (art_pool.py chọn từ tranh mực của khoá, art_prep.py làm trắng giấy). */
+export const ART_VARIANTS = 6;
+const SMALL_ART = new RegExp(`(<img class="(?:headpiece[^"]*|filler|corner)" src="assets/)art-(${SPOTS.join("|")})\\.webp"`, "g");
+
+/**
+ * Thầy 16/12/2026: «Các ảnh dùng chung cho sách cũng cần thật phong phú hơn nhé. Đừng dùng đi dùng lại vài ảnh».
+ * Mỗi lần một tranh nhỏ (đầu trang, tranh lấp chỗ trống, tranh góc) xuất hiện, đổi sang bản gốc hoặc biến thể kế tiếp của nó
+ * mà thư mục ảnh có; hết thì quay vòng. `offset` (số Book) đổi chỗ bắt đầu để Book nào cũng mở đầu bằng tranh khác.
+ * Tranh tràn trang (class pic) và ảnh khác không đụng tới. Chưa có biến thể nào thì trang giữ nguyên.
+ */
+export function varyArt(pages: Page[], has: Has, offset = 0): Page[] {
+  const options = new Map<string, string[]>();
+  const uses = new Map<string, number>();
+  const pick = (name: string) => {
+    if (!options.has(name)) {
+      const variants = Array.from({ length: ART_VARIANTS }, (_, k) => `${name}-v${k + 1}`).filter((v) => has(v));
+      options.set(name, [name, ...variants]);
+    }
+    const list = options.get(name)!;
+    const n = uses.get(name) ?? 0;
+    uses.set(name, n + 1);
+    return list[(offset + n) % list.length]!;
+  };
+  const vary = (html?: string) => html?.replace(SMALL_ART, (_, lead: string, name: string) => `${lead}art-${pick(name)}.webp"`);
+  return pages.map((page) => ({ ...page, art: vary(page.art), body: vary(page.body) }));
+}
 const LETTERS = "ABCDEF";
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -82,7 +108,7 @@ const joined = (s: string) => s.replace(/\s+·\s+/g, ", ");
 /** Dạng bất quy tắc của những động từ có trong thành ngữ của sách. */
 const IRREGULAR: Record<string, string> = {
   make: "made", spread: "spread", keep: "kept", lend: "lent", beat: "beaten", spill: "spilt", lose: "lost", break: "broke|broken", fall: "fell|fallen",
-  get: "got|gotten", take: "took|taken", hit: "hit", go: "went|gone|goes", cry: "cries|cried", sleep: "slept", learn: "learnt", see: "saw|seen",
+  come: "came", get: "got|gotten", take: "took|taken", hit: "hit", go: "went|gone|goes", cry: "cries|cried", sleep: "slept", learn: "learnt", see: "saw|seen",
 };
 function formsOf(word: string): string {
   const stem = word.endsWith("e") ? word.slice(0, -1) : word;
@@ -99,6 +125,8 @@ export function markIdiom(sentence: string, name: string): string {
   const negated = all[0] === "don't";
   const rest = negated ? all.slice(1) : all;
   const words = rest.map((w, i) => {
+    if (w === "one") return "(?:one|I|you|we|they|he|she|it)";
+    if (rest[i - 1] === "one" && w.endsWith("s")) return `(?:${formsOf(w.slice(0, -1))})`;
     if (w === "one's" || w === "someone's" || w === "your") return OWNER;
     if (w === "it" && i === rest.length - 1) return "(?:it|(?:this|that|the)\\s+\\w+)";
     return `(?:${formsOf(w)})`;
@@ -254,9 +282,17 @@ export function frontisPage(has: Has): Page {
 /** Tên trang chuyện theo loại: có lịch sử thì «Did you know?», chỉ giải thích chữ thì «Behind the words». */
 const storyHeading = (idiom: Idiom) => (idiom.origin?.kind === "words" ? "Behind the words" : "Did you know?");
 
+/** Tên tranh (art-<tên>.webp trong thư mục ảnh) của hộp có tranh trên bài web: lấy theo tên tệp trong kho, để gom ảnh chỉ việc tải về đúng tên đó. */
+export const originArt = (origin: { image: string | null } | null | undefined): string | null => {
+  const stem = origin?.image?.split("/").pop()?.replace(/\.[a-z0-9]+$/i, "");
+  return stem ? `nguon-${stem}` : null;
+};
+
 /** Trang trước câu chuyện: huy hiệu lớn và một câu trích chép từ chính câu chuyện. */
 function storyOpener(idiom: Idiom, n: number, has: Has, fallback: number): Page {
   const { accent, quote, cite, motif, plate: own } = chapterOf(idiom.name, n);
+  const own2 = originArt(idiom.origin);
+  if (own2 && has(own2)) return { folio: false, frame: false, accent, art: plate(own2, esc(idiom.origin!.title.replace(/^./, (c) => c.toUpperCase())), motif) };
   const drawn = own ?? STORY_PLATES[idiom.name.replace(/’/g, "'")];
   if (drawn && has(drawn.art)) return { folio: false, frame: false, accent, art: plate(drawn.art, drawn.caption, motif) };
   if (!quote || !cite) {
@@ -277,9 +313,9 @@ function imprintPage(book: Book, sources: string): Page {
     cls: "imprint",
     folio: false,
     body: `<div class="ex-libris"><p>This book belongs to</p><i></i></div>${fleuron("sprig")}
-      <div class="notes"><p><em>English Idioms: Learn them with Rosie’s family.</em><br>${lessonName(book)} edition, December 2026.<br>Published by Limio, limio.vn.</p>
+      <div class="notes"><p><em>English Idioms: Learn them with Rosie’s family.</em><br>${lessonName(book)} edition, January 2027.<br>Published by Limio, limio.vn.</p>
       <p>Where to read more about each idiom, and where the stories come from: on page ${sources}.</p>
-      <p>Pictures, films and audio made with Vidgen, vidgen.vn.</p>
+      <p>Pictures, films and audio made with vidgen.vn.</p>
       <p>Set in Libre Caslon and Source Sans.</p></div>`,
   };
 }
@@ -305,7 +341,7 @@ function guidePage(qr: Qr): Page {
     cls: "guide",
     head: "English Idioms",
     body: `<h2>This book talks to your phone</h2>${fleuron("sprig")}
-      <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching film or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap a square button and the matching film or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
+      <p class="centred"><span class="for-print">Point your phone camera at a square code. It opens the matching film or exercise on limio.vn. The first time, you will be asked to sign in.</span><span class="for-screen">Tap an Open, Play or Quiz button and the matching film or exercise opens. Lessons on limio.vn ask you to sign in the first time.</span></p>
       <div class="seal">${qrBlock(qr, "ei", "The whole course", "Every lesson, film and quiz online.", "", "tall")}</div>
       <ol class="steps"><li><strong>Look at the page</strong> and guess what the picture is saying.</li><li><strong><span class="for-print">Scan the code</span><span class="for-screen">Tap the button</span></strong> to watch Rosie’s family act it out.</li><li><strong>Say it yourself,</strong> then <span class="for-print">write your own sentence on the ruled lines</span><span class="for-screen">type your own sentence on the lines</span>.</li></ol>`,
   };
@@ -362,8 +398,7 @@ export function usingPage({ intro }: Book): Page {
     head: "Before you begin",
     title: "Using idioms well",
     body: `${headpiece("art-road.webp", "low")}<h2>Using idioms well</h2><ul class="advice">${intro.using.items.map((s) => `<li>${s}</li>`).join("")}</ul>
-      <h2>The road ahead</h2>${table(intro.road)}<p>${intro.road.after}</p>
-      <div class="fine">${intro.using.sources.html.replace(/<strong>(.*?)<\/strong>\s*/, "<strong>$1.</strong> ")}</div>`,
+      <h2>The road ahead</h2>${table(intro.road)}<p>${intro.road.after}</p>`, // thầy Lâm 12/12/2026: «bỏ cái này đi» — bỏ đoạn «About the sources» (intro.using.sources vẫn được đọc từ bài, chỉ không in)
   };
 }
 
@@ -388,7 +423,7 @@ export function guessPage(book: Book, qr: Qr): Page {
     head: lessonName(book),
     marks: ["guess"],
     body: `<h2>Guess first</h2><p>${esc(lesson.description)} Before any explanation, draw a line from each phrase to the meaning you think fits. A wrong guess is fine.</p>
-      <div class="match">${rows}</div>
+      <div class="match" data-match="${keyOf(book, "m")}">${rows}</div>
       <p class="small">${lesson.guess.after}</p>
       <h3>After this lesson you can</h3><ul class="goals">${lesson.objectives.items.map((s) => `<li>${s.replace(/(six idioms):[\s\S]*$/, "$1.")}</li>`).join("")}</ul>
       ${book.films ? qrBlock(qr, linkOf(book), "Watch the intro film", "Six pictures, six phrases, no answers yet.", `data-video="intro${codeOf(book)}"`, "foot") : qrBlock(qr, linkOf(book), "Open this lesson online", "Listen to all six and practice them.", "", "foot")}`,
@@ -420,7 +455,10 @@ export function idiomPages(book: Book, idiom: Idiom, n: number, qr: Qr, has: Has
   const film = filmOf(book, n);
   const { accent, motif } = chapterOf(idiom.name, n);
   const small = (book.number - 1) * 6 + n;
-  const crest = `<div class="crest"><span class="medal">${bullet(motif)}</span><p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1>${idiom.ipa ? `<p class="ipa" lang="en-fonipa">${esc(idiom.ipa)}</p>` : ""}<p>${esc(idiom.definition)}</p></div>`;
+  // thầy 11/12/2026: «vòng tròn số trên để nhân vật» — mặt người đi cùng Rosie trong phim của cụm (mat_nhan_vat.py cắt); chưa có ảnh thì giữ hoạ tiết
+  const face = `mat-${codeOf(book)}${"abcdef"[n]}`;
+  const medal = has(face) ? `<span class="medal face"><img src="assets/art-${face}.webp" alt=""></span>` : `<span class="medal">${bullet(motif)}</span>`;
+  const crest = `<div class="crest">${medal}<p class="numeral">${NUMERALS[n]}</p><h1 class="${idiom.name.length > 16 ? "long" : ""}">${idiom.name}</h1>${idiom.ipa ? `<p class="ipa" lang="en-fonipa">${esc(idiom.ipa)}</p>` : ""}<p>${esc(idiom.definition)}</p></div>`;
   // thầy 08/12/2026: «Chưa có IPA xuất hiện khi giới thiệu idioms à» — trang giới thiệu (khung vòm) có IPA ngay dưới tên
   const seal = book.ar ? `<span class="ar-seal" role="img" aria-label="AR: point your phone camera at this picture">${AR_MARK}</span>` : "";
   // thầy dặn 07/12 và nhắc 08/12: ảnh của khung phim phải khớp phim (nhà Rosie), nên luôn là khung hình của phim;
@@ -659,7 +697,7 @@ function pagesOf(book: Book, qr: Qr, has: Has): Page[] {
     ...sourcePages(book, qr),
     backCover(qr),
   ];
-  return numbered(pages);
+  return numbered(varyArt(pages, has, book.number));
 }
 
 /** Điền số trang vào các chỗ ⟨p:tên⟩. */

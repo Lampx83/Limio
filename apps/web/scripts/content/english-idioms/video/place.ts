@@ -1,3 +1,5 @@
+import { pictureBelow } from "./arrange";
+
 /** Đặt video tiếng Anh vào một bài English Idioms (hàm thuần): mỗi mục thành ngữ một Video nhà Rosie thay tranh, video mở bài ở đầu bài. */
 export type Film = { key: string; idiom: string; url: string; track: string; poster: string };
 
@@ -10,30 +12,51 @@ const WORDS: Record<number, string> = { 4: "four", 6: "six" };
 /** Mã phim 600+n là «Lesson n» của khoá sau lần xếp bài dễ lên trước; 500+n là số của đề cương 6 thành ngữ trước đó. */
 export const lessonNumber = (code: number) => (code >= 600 ? code - 600 : code >= 500 ? code - 500 : code);
 
+/** Một mục thành ngữ (từ `<h3 id="muc-n-` tới hết mục) sau khi thay tranh hoặc video đang hiện bằng video của phim. */
+function withPlayer(part: string, film: Film, k: number, allowBare: boolean): string {
+  const heading = /<h3[^>]*>([\s\S]*?)<\/h3>/.exec(part)?.[1] ?? "";
+  const name = plain(heading).replace(/^\d+\.\s*/, "");
+  if (name !== plain(film.idiom)) throw new Error(`mục ${k + 1}: tiêu đề «${name}» không phải «${film.idiom}»`);
+  const next = part.indexOf("<h2");                       // không lấy nhầm tranh của phần đứng sau mục cuối
+  const found = SHOWN.exec(next < 0 ? part : part.slice(0, next));
+  const picture = found ? (/data-picture="([^"]+)"/.exec(found[0]) ?? /<img src="([^"]+)"/.exec(found[0]))?.[1] : allowBare ? film.poster : undefined;
+  if (!picture) throw new Error(`mục ${k + 1}: không còn tranh để thay`);
+  // data-watch-key: phải xem đủ mọi video mới hoàn thành bài; data-picture giữ tranh vẽ cho bài tập (như Bài 1)
+  const player =
+    `<video controls playsinline preload="none" poster="${film.poster}" data-watch-key="${film.key}" data-picture="${picture}" src="${film.url}" ` +
+    `style="width:100%;max-width:52rem;aspect-ratio:16/9;background:#000;border-radius:.6rem;display:block;margin-inline:auto">` +
+    `<track kind="captions" src="${film.track}" srclang="en" label="English"></video>`;
+  const title = part.indexOf("</h3>") + "</h3>".length;
+  return found
+    ? part.slice(0, found.index) + player + part.slice(found.index + found[0].length)
+    : `${part.slice(0, title)}<figure style="margin:1rem 0">${player}</figure>${part.slice(title)}`;
+}
+
+const sections = (html: string) => html.split(/(?=<h3 id="muc-\d-)/);
+
 /** `allowBare`: mục chưa có tranh thì chèn video ngay dưới tiêu đề và lấy ảnh bìa video làm tranh (bài mới, ảnh còn đang sinh). */
 export function placeVideos(html: string, films: Film[], { allowBare = false } = {}): string {
-  const parts = html.split(/(?=<h3 id="muc-\d-)/);
+  const parts = sections(html);
   if (!WORDS[films.length] || parts.length !== films.length + 1) throw new Error(`bài phải có đủ mỗi mục thành ngữ một video: ${parts.length - 1} mục, ${films.length} video`);
-  films.forEach((film, k) => {
-    const part = parts[k + 1]!;
-    const heading = /<h3[^>]*>([\s\S]*?)<\/h3>/.exec(part)?.[1] ?? "";
-    const name = plain(heading).replace(/^\d+\.\s*/, "");
-    if (name !== plain(film.idiom)) throw new Error(`mục ${k + 1}: tiêu đề «${name}» không phải «${film.idiom}»`);
-    const next = part.indexOf("<h2");                       // không lấy nhầm tranh của phần đứng sau mục cuối
-    const found = SHOWN.exec(next < 0 ? part : part.slice(0, next));
-    const picture = found ? (/data-picture="([^"]+)"/.exec(found[0]) ?? /<img src="([^"]+)"/.exec(found[0]))?.[1] : allowBare ? film.poster : undefined;
-    if (!picture) throw new Error(`mục ${k + 1}: không còn tranh để thay`);
-    // data-watch-key: phải xem đủ mọi video mới hoàn thành bài; data-picture giữ tranh vẽ cho bài tập (như Bài 1)
-    const player =
-      `<video controls playsinline preload="none" poster="${film.poster}" data-watch-key="${film.key}" data-picture="${picture}" src="${film.url}" ` +
-      `style="width:100%;max-width:52rem;aspect-ratio:16/9;background:#000;border-radius:.6rem;display:block;margin-inline:auto">` +
-      `<track kind="captions" src="${film.track}" srclang="en" label="English"></video>`;
-    const title = part.indexOf("</h3>") + "</h3>".length;
-    parts[k + 1] = found
-      ? part.slice(0, found.index) + player + part.slice(found.index + found[0].length)
-      : `${part.slice(0, title)}<figure style="margin:1rem 0">${player}</figure>${part.slice(title)}`;
-  });
+  films.forEach((film, k) => { parts[k + 1] = withPlayer(parts[k + 1]!, film, k, allowBare); });
   return parts.join("");
+}
+
+/**
+ * Đặt video cho MỘT PHẦN thành ngữ của bài (Book 2 trở đi: thành ngữ nào đủ khung đạt thì có video, còn lại giữ tranh), ghép theo tên thành ngữ.
+ * Thành ngữ không thấy trong bài thì ghi vào `missing` chứ không dừng cả bài. Chạy lại thì thay video đang có, tranh bài tập vẫn giữ.
+ */
+export function placeSome(html: string, films: Film[]): { html: string; placed: string[]; missing: string[] } {
+  const parts = sections(html);
+  const names = parts.map((part, k) => (k === 0 ? "" : plain(/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(part)?.[1] ?? "").replace(/^\d+\.\s*/, "")));
+  const placed: string[] = [], missing: string[] = [];
+  for (const film of films) {
+    const at = names.indexOf(plain(film.idiom));
+    if (at < 1) { missing.push(`«${film.idiom}» không có mục nào trong bài`); continue; }
+    parts[at] = withPlayer(parts[at]!, film, at - 1, true);
+    placed.push(film.key);
+  }
+  return { html: pictureBelow(parts.join("")).html, placed, missing };     // phim ở trên, ảnh màu nước xuống sau Examples (arrange.ts)
 }
 
 /** Tranh của một mục gắn sau video: không hiện thêm hình, chỉ làm tranh cho bài tập. `at`: chỗ ngay sau khung video. null: mục chưa có video. */

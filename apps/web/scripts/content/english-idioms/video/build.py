@@ -7,7 +7,16 @@ qua hàng đợi Vidgen (05/12/2026). Chạy mãi trên 232 như dịch vụ ng�
 224 và 232 không gọi được nhau, nên mỗi tệp là một việc `idiom-publish`: tải tệp lên NAS của Vidgen rồi báo xong kèm phụ đề;
 fetch.py trên 224 đọc các việc đã xong, tải về và thay video trong bài. Vidgen chưa nhận được tệp thì trả việc, thử lại sau.
 """
-import hashlib, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
+import contextlib, hashlib, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
+try:
+    from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
+except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
+
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; nhiều giáo trình cùng lúc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "film"), os.path.join(HERE, "..", "media")]
@@ -80,13 +89,16 @@ def face_square(box, width, height):
 
 
 def fingerprint(lesson, md5):
-    return hashlib.md5((VERSION + "|".join(str(md5(k)) for k in soat.lesson_keys(lesson))).encode()).hexdigest()[:10]
+    # tên thành ngữ được đọc và viết vào video mở bài, và web đối chiếu theo tên: đổi tên thì phải ráp lại
+    names = "|".join(film["idiom"] for _, film in films_of(lesson))
+    return hashlib.md5((VERSION + names + "|".join(str(md5(k)) for k in soat.lesson_keys(lesson))).encode()).hexdigest()[:10]
 
 
 # ---- ráp trên 232 ----
 def run(*command, timeout=3600):
     print("chạy:", " ".join(command[-6:]), flush=True)
-    subprocess.run(command, check=True, timeout=timeout)
+    with cpu_slot(command[0]) if heavy(command) else contextlib.nullcontext():
+        subprocess.run(command, check=True, timeout=timeout)
 
 
 def tts(text, voice, speed, path):
@@ -218,7 +230,14 @@ def read(path):
     with open(path) as f: return json.load(f)
 
 
-def once(state):
+LATER = 3 * 3600                                           # ráp hỏng ba lần liền thì 3 giờ thử một lần, đến khi được
+
+
+def may_build(entry, now):
+    return entry.get("tries", 0) < 3 or now - entry.get("failed_at", 0) >= LATER
+
+
+def once(state, go=lambda: True):
     verdicts = read(os.path.join(OUT, "soat.json"))
     def save():
         with open(STATE + ".tmp", "w") as f: json.dump(state, f, ensure_ascii=False, indent=1)
@@ -229,15 +248,15 @@ def once(state):
         entry = state.get(str(lesson))
         if not entry or entry.get("fp") != fp: entry = state[str(lesson)] = {"fp": fp, "tries": 0}
         if not entry.get("files"):
-            if entry["tries"] >= 3: continue
+            if not may_build(entry, time.time()) or not go(): continue
             try:
                 entry["files"] = assemble(lesson); entry["built"] = int(time.time()); save(); print("ráp xong bài", lesson, flush=True)
             except Exception as e:
-                entry["tries"] += 1; save()
+                entry["tries"] += 1; entry["failed_at"] = int(time.time()); save()
                 message = f"{type(e).__name__}: {e}"[:200]
                 print("ráp bài", lesson, "lỗi:", message, flush=True)
                 if entry["tries"] >= 3:
-                    call("POST", "/jobs", {"kind": "idiom-note", "label": f"CẦN XEM · ráp bài {lesson}: {message}"[:120], "group": KIND, "media": "video",
+                    call("POST", "/jobs", {"kind": "idiom-note", "label": f"ĐANG THỬ LẠI · ráp bài {lesson}: {message}"[:120], "group": KIND, "media": "video",
                                            "params": {"lesson": lesson}, "est_seconds": 1, "gpu_plan": "none", "dedupe_key": f"idiom-note:build:{lesson}:{fp}"})
                 continue
         try: ship(lesson, entry, save)
@@ -271,7 +290,7 @@ def main():
     if sys.argv[1:] == ["install"]: return install()
     state = read(STATE)
     while True:
-        try: once(state)
+        try: once(state, lambda: toi_luot("english-idioms", "film"))
         except Exception as e: print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         time.sleep(600)
 

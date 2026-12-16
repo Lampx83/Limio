@@ -9,11 +9,12 @@ import QuickExamForm from "../../exams/quick/QuickExamForm";
 export const dynamic = "force-dynamic";
 
 /** Link thi nhanh — tạo mới + lịch sử các lần cùng dạng. */
-export default async function OrganizeQuickPage({
-  searchParams,
-}: {
-  searchParams: { examId?: string };
-}) {
+export default async function OrganizeQuickPage(
+  props: {
+    searchParams: Promise<{ examId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id)
     redirect("/signin?callbackUrl=/instructor/organize/quick");

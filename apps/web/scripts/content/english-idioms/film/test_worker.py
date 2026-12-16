@@ -1,10 +1,14 @@
 """Chạy: python3 -m unittest test_worker (trong thư mục film). Không gọi Vidgen: thay mô-đun vidgen bằng bản rỗng."""
-import os, sys, tempfile, types, unittest
+import io
+import contextlib
+import contextlib, io, os, sys, tempfile, types, unittest, urllib.error
 
 fake = types.ModuleType("vidgen")
 fake.call = lambda *a, **k: None
 sys.modules["vidgen"] = fake
 os.environ["FILM_OUT"] = tempfile.mkdtemp()
+
+from unittest import mock
 
 import worker
 from worker import media_of
@@ -22,6 +26,26 @@ class MediaTest(unittest.TestCase):
             self.assertEqual(media_of(key), "video", key)
 
 
+class ClipLengthTest(unittest.TestCase):
+    """Thầy 10/12/2026: «8s có vẻ hơi ngắn, tôi muốn tăng lên 10s»."""
+
+    def test_every_new_lesson_clip_is_ten_seconds(self):
+        for film, data in worker.LESSON_FILMS.items():
+            for i, shot in enumerate(data["shots"]):
+                self.assertEqual(shot["sec"], 10, f"{film}-c{i + 1}")
+
+
+class SpokenLineTest(unittest.TestCase):
+    """10/12/2026: LTX đọc thành lời câu dặn đứng sau câu thoại («After that nobody speaks again»)."""
+
+    def test_the_spoken_line_is_the_last_thing_in_the_prompt(self):
+        p = worker.speech_prompt("a girl waits", "a cheerful man", "Practice makes perfect.", "she smiles")
+        self.assertTrue(p.endswith("the words: Practice makes perfect."), p)
+        for part in ("a girl waits", "a cheerful man", "she smiles"):
+            self.assertIn(part, p)
+        self.assertNotIn("nobody speaks again", p)
+
+
 class NoTextInClipsTest(unittest.TestCase):
     """Thầy 07/12/2026: clip LTX không có phụ đề hay chữ; câu thoại chỉ là tiếng nói, không nằm trong ngoặc kép (LTX vẽ câu trong ngoặc vào hình)."""
 
@@ -37,7 +61,8 @@ class NoTextInClipsTest(unittest.TestCase):
                 finally:
                     worker.b64 = orig
                 self.assertNotIn(f'"{shot["en"]}"', p, key)
-                self.assertTrue(p.endswith(worker.CLEAN), key)
+                self.assertIn(worker.CLEAN, p, key)
+                self.assertTrue(p.endswith(shot["en"]), key)                      # sau câu thoại không còn chữ nào để đọc nhầm
 
 
 class KeysModeTest(unittest.TestCase):
@@ -45,6 +70,8 @@ class KeysModeTest(unittest.TestCase):
 
     def setUp(self):
         self.addCleanup(setattr, worker.soat, "inspect", worker.soat.inspect)     # trả lại máy soát thật cho các tệp test khác
+        self.addCleanup(setattr, worker.soat, "wrong_action", worker.soat.wrong_action)
+        worker.soat.wrong_action = lambda key, p: None                            # khung giả: không hỏi máy về hành động
         self.addCleanup(setattr, worker, "call", worker.call)
         self.calls = []
         def call(method, path, body=None, **kw):
@@ -146,7 +173,7 @@ class FramesOnFit1Test(unittest.TestCase):
                 self.n += 1; return {"id": f"up{self.n}"}
             if method == "POST" and path == "/images":
                 self.n += 1; self.rows[f"img{self.n}"] = {"id": f"img{self.n}", "state": "queued"}; return {"ids": [f"img{self.n}"]}
-            if method == "GET" and path == "/images": return {"items": list(self.rows.values())}
+            if method == "GET" and path.split("?")[0] == "/images": return {"items": list(self.rows.values())}
             if method == "GET" and path.endswith("/file"): return b"jpeg"
             if method == "POST" and path == "/jobs": return {"jobs": [{"id": f"j{n}"} for n in range(len(body["jobs"]))]}
             return {}
@@ -163,6 +190,37 @@ class FramesOnFit1Test(unittest.TestCase):
     def cast(self, key):
         for w in worker.LESSON_FILMS[worker.split(key)[0]]["shots"][worker.FRAMES.index(worker.split(key)[1])]["who"]:
             self.made("nv_" + w)
+
+    def urgent_only(self, key):
+        self.addCleanup(setattr, worker, "review", worker.review)
+        self.addCleanup(setattr, worker, "API_INFLIGHT", worker.API_INFLIGHT)
+        worker.review = {"hints": {key: {"hint": "", "seen": []}}}
+
+    def test_a_rejected_picture_is_sent_first_even_when_the_queue_is_full(self):
+        key, other = "bai602a-den", "bai602b-den"; self.cast(key); self.cast(other)
+        self.urgent_only(key)
+        worker.API_INFLIGHT = 1
+        worker.st["bai602c-den"] = {"img": "flying"}; self.rows["flying"] = {"id": "flying", "state": "queued"}
+        worker.pump_images(["bai602c-den", other, key])
+        self.assertTrue(worker.st[key].get("img"))
+        self.assertFalse(worker.st.get(other, {}).get("img"))
+
+    def test_the_extra_room_for_rejected_pictures_is_one_batch_only(self):
+        keys = ["bai602a-den", "bai602b-den", "bai602c-den"]
+        for k in keys: self.cast(k)
+        self.urgent_only(keys[0])
+        worker.review["hints"].update({k: {"hint": "", "seen": []} for k in keys})
+        worker.API_INFLIGHT = 1
+        worker.st[keys[0]] = {"img": "flying"}; self.rows["flying"] = {"id": "flying", "state": "queued"}
+        worker.pump_images(keys)
+        self.assertFalse([b for m, p, b in self.calls if (m, p) == ("POST", "/images")])
+
+    def test_only_rejected_pictures_carry_the_course_for_gpu_priority(self):
+        key, other = "bai602a-den", "bai602b-den"; self.cast(key); self.cast(other)
+        self.urgent_only(key)
+        worker.pump_images([other, key])
+        sent = [b for m, p, b in self.calls if (m, p) == ("POST", "/images")]
+        self.assertEqual([b.get("course") for b in sent], ["english-idioms", None])
 
     def test_frames_get_no_job_for_232_but_clips_do(self):
         worker.enqueue(["bai602a-F", "bai602a-c1"])
@@ -234,6 +292,630 @@ class MadeByTest(unittest.TestCase):
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=64x36", "-frames:v", "1", path], check=True)
         self.assertEqual(worker.made_by(path, "clip"), {"machine": "232", "model": "LTX-2.5 22B distilled", "width": 64, "height": 36})
         self.assertEqual(worker.made_by(path + ".khong-co", "ref"), {"machine": "232", "model": "Qwen-Image-Edit-2511"})
+
+
+class ReviveFailedJobsTest(unittest.TestCase):
+    """13/12/2026: 29 clip Book 2–35 bị Vidgen đánh «failed» (worker mất tín hiệu) nằm hơn hai ngày: st còn giữ mã việc nên không ai xếp lại."""
+
+    def setUp(self):
+        self.calls, self.failed = [], [{"id": "j1", "error": "Worker mất tín hiệu, hết số lần thử."}, {"id": "j-cu", "error": "x"}]
+        self.old = (worker.call, worker.st, worker.save, dict(worker.revived))
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path))
+            return {"jobs": self.failed} if method == "GET" else {"ok": True}
+        worker.call, worker.st, worker.save = call, {"bai001a-c1": {"job": "j1"}}, lambda *a, **k: None
+        worker.revived["asked"] = 0.0
+
+    def tearDown(self):
+        worker.call, worker.st, worker.save = self.old[:3]
+        worker.revived.update(self.old[3])
+
+    def retried(self):
+        return [p for m, p in self.calls if m == "POST"]
+
+    def test_a_failed_job_of_an_unfinished_item_is_queued_again(self):
+        self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 1)
+        self.assertEqual(self.retried(), ["/jobs/j1/retry"])
+
+    def test_the_same_item_waits_half_an_hour_before_the_next_retry(self):
+        worker.revive(["bai001a-c1"], now=10000)
+        worker.revive(["bai001a-c1"], now=10000 + worker.REVIVE_EVERY + 1)
+        self.assertEqual(len(self.retried()), 1)
+        worker.revive(["bai001a-c1"], now=10000 + worker.REVIVE_AFTER + 1)
+        self.assertEqual(len(self.retried()), 2)
+
+    def test_the_failed_list_is_not_asked_on_every_round(self):
+        worker.revive(["bai001a-c1"], now=10000)
+        worker.revive(["bai001a-c1"], now=10030)
+        self.assertEqual(sum(1 for m, _ in self.calls if m == "GET"), 1)
+
+    def test_items_with_a_file_or_resting_after_three_tries_are_left_alone(self):
+        for entry in ({"job": "j1", "file": "/x.mp4"}, {"job": "j1", "err": "hỏng", "err_at": 10000}):
+            worker.st = {"bai001a-c1": entry}
+            worker.revived["asked"] = 0.0
+            self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 0, entry)
+        self.assertEqual(self.retried(), [])
+
+    def test_a_refused_retry_does_not_stop_the_worker(self):
+        def call(method, path, body=None, **kw):
+            if method == "POST": raise OSError("409")
+            return {"jobs": self.failed}
+        worker.call = call
+        self.assertEqual(worker.revive(["bai001a-c1"], now=10000), 0)
+
+
+def refused(text, code=400):
+    return urllib.error.HTTPError("u", code, "Bad Request", None, io.BytesIO(text.encode()))
+
+
+class OneBadFrameDoesNotStopTheQueueTest(unittest.TestCase):
+    """13/12/2026: một POST /images bị 400 ném ra khỏi vòng lặp, các khung sau không được gửi và nhật ký chỉ ghi «Bad Request»."""
+
+    def setUp(self):
+        names = ("st", "save", "via_api", "blocked", "submit_image", "IMAGES_VIA", "API_INFLIGHT")
+        self.old = {n: getattr(worker, n) for n in names}
+        self.order, worker.soat.order = worker.soat.order, lambda keys, *a: list(keys)
+        worker.st, worker.save, worker.IMAGES_VIA, worker.API_INFLIGHT = {}, lambda *a, **k: None, "vidgen", 2
+        worker.via_api, worker.blocked = (lambda k: True), (lambda k: None)
+        self.tried = []
+
+    def tearDown(self):
+        for n, v in self.old.items(): setattr(worker, n, v)
+        worker.soat.order = self.order
+
+    def pump(self, error_for):
+        def submit(k):
+            self.tried.append(k)
+            if k in error_for: raise error_for[k]
+            worker.st[k] = {"img": "i-" + k}
+        worker.submit_image = submit
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): worker.pump_images(["a", "b", "c", "d"])
+        return out.getvalue()
+
+    def test_the_frames_after_a_refused_one_are_still_sent(self):
+        log = self.pump({"a": refused('{"error": "đề quá dài"}')})
+        self.assertEqual(self.tried, ["a", "b", "c"])
+        self.assertEqual(worker.st["a"]["tries"], 1)
+        self.assertIn("đề quá dài", log)
+
+    def test_a_full_library_stops_the_round_and_blames_no_frame(self):
+        log = self.pump({"a": refused('{"error": "Thư viện tối đa 3000 ảnh; xoá bớt ảnh cũ."}')})
+        self.assertEqual(self.tried, ["a"])
+        self.assertNotIn("a", worker.st)
+        self.assertIn("Thư viện tối đa", log)
+
+    def test_a_server_error_waits_for_the_next_round(self):
+        self.pump({"a": refused("lỗi máy chủ", 502)})
+        self.assertEqual(self.tried, ["a"])
+        self.assertEqual(worker.st, {})
+
+
+class CloseOldNotesTest(unittest.TestCase):
+    """Ghi chú «SẼ TỰ LÀM LẠI» nằm chờ mãi (241 việc): khung đã soát đạt thì huỷ ghi chú, không xoá."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.soat.passed, dict(worker.noted))
+        self.calls = []
+        jobs = [{"id": "n1", "kind": "idiom-note", "params": {"key": "bai609a-den"}},
+                {"id": "n2", "kind": "idiom-note", "params": {"key": "bai609a-F"}},
+                {"id": "n3", "kind": "idiom-note", "params": {"key": "bai609a-F"}},
+                {"id": "f1", "kind": "idiom-film", "params": {"key": "bai609a-den"}}]
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path))
+            return {"jobs": jobs}
+        worker.call, worker.soat.passed = call, lambda key, *a: key == "bai609a-den"
+        worker.noted["asked"] = 0.0
+
+    def tearDown(self):
+        worker.call, worker.soat.passed = self.old[:2]
+        worker.noted.update(self.old[2])
+
+    def test_notes_of_passed_frames_and_older_duplicates_are_cancelled(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(worker.close_notes(now=10000), 2)
+        self.assertEqual([p for m, p in self.calls if m == "DELETE"], ["/jobs/n1", "/jobs/n2"])
+
+    def test_a_long_backlog_is_closed_a_batch_at_a_time(self):
+        jobs = [{"id": f"n{i}", "kind": "idiom-note", "params": {"key": f"k{i}"}} for i in range(90)]
+        worker.call = lambda method, path, body=None, **kw: (self.calls.append((method, path)), {"jobs": jobs})[1]
+        worker.soat.passed = lambda *a: True
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(worker.close_notes(now=10000), worker.NOTES_A_ROUND)
+
+    def test_it_does_not_ask_on_every_round(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            worker.close_notes(now=10000)
+            worker.close_notes(now=10060)
+        self.assertEqual(sum(1 for m, _ in self.calls if m == "GET"), 1)
+
+
+class RedoSceneTest(unittest.TestCase):
+    """Khung trượt lần thứ ba: máy đổi đề rồi vẽ theo đề mới ngay, không chờ khởi động lại."""
+
+    def setUp(self):
+        import doi_canh
+        self.mod = doi_canh
+        self.old = (doi_canh.rewrite, worker.save, dict(worker.verdicts), worker.LESSON_FILMS.get("bai999a"))
+        shot = dict(who=["claire_b9", "ben_b9"], ref=None, img="đề mới", before="b", voice="v", en="Hi!", after="a")
+        self.film = dict(shots=[shot] * 4, heads=[[2, 0]] * 4)
+        worker.LESSON_FILMS["bai999a"] = dict(shots=["cũ"] * 4)
+        worker.save = lambda *a, **k: None
+        self.asked = []
+        doi_canh.rewrite = lambda key, why: self.asked.append((key, why)) or self.film
+
+    def tearDown(self):
+        self.mod.rewrite, worker.save = self.old[:2]
+        worker.verdicts.clear(); worker.verdicts.update(self.old[2])
+        worker.LESSON_FILMS.pop("bai999a", None)
+        worker.soat.EXPECT.pop("bai999a-den", None)
+
+    def redo(self, fails):
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": fails, "tries": 3}
+        with contextlib.redirect_stdout(io.StringIO()): worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+        return worker.verdicts["bai999a-den"]
+
+    def test_the_third_failure_swaps_in_the_new_scene(self):
+        entry = self.redo(3)
+        self.assertEqual(worker.LESSON_FILMS["bai999a"]["shots"][0]["img"], "đề mới")
+        self.assertEqual(worker.soat.EXPECT["bai999a-den"]["people"], (2, 2))
+        self.assertEqual(entry["tries"], 0)
+
+    def test_the_new_scene_does_not_inherit_the_old_reason(self):
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": 2, "tries": 2, "lap": True, "problems": ["người: thấy 4, kịch bản 2"]}
+        with contextlib.redirect_stdout(io.StringIO()): worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+        entry = worker.verdicts["bai999a-den"]
+        self.assertEqual(len(self.asked), 1)
+        self.assertNotIn("lap", entry)
+        self.assertEqual(entry["problems"], [])
+
+    def test_before_that_only_the_seed_changes(self):
+        self.redo(2)
+        self.assertEqual(self.asked, [])
+
+    def test_a_failed_rewrite_leaves_everything_and_is_logged(self):
+        self.mod.rewrite = lambda key, why: None
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": 3, "tries": 3}
+        with contextlib.redirect_stdout(io.StringIO()) as out: worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+        self.assertEqual(worker.verdicts["bai999a-den"]["tries"], 3)
+        self.assertEqual(worker.LESSON_FILMS["bai999a"]["shots"][0], "cũ")
+        self.assertIn("chưa đổi được đề bai999a-den", out.getvalue())
+
+    def resting(self, **more):
+        worker.verdicts["bai999a-den"] = {"ok": False, "fails": 5, "tries": 0, "review": True, "review_at": 1.0, **more}
+        worker.LESSON_FILMS["bai999a"] = dict(shots=[dict(who=[], ref=None, img="cũ") for _ in range(4)])      # _redraw đọc các cảnh dựng từ khung này
+        before = worker.seeds.get("bai999a-den", worker.soat.SEED)
+        with mock.patch.dict(worker.seeds), contextlib.redirect_stdout(io.StringIO()):
+            worker.redo_scene("bai999a-den", ["người: thấy 4, kịch bản 2"])
+            moved = worker.seeds.get("bai999a-den", worker.soat.SEED) != before
+        return worker.verdicts["bai999a-den"], moved
+
+    def test_a_new_scene_is_drawn_now_instead_of_waiting_out_the_rest(self):
+        entry, moved = self.resting()
+        self.assertNotIn("review", entry)
+        self.assertTrue(moved)
+
+    def test_it_skips_the_rest_up_to_three_times(self):
+        # bai672c-P: đề đổi lần hai, ảnh vẽ từ đề đó vẫn trượt rồi nghỉ 6 giờ dù có đề mới chưa vẽ (15/12)
+        entry, moved = self.resting(woke=2)
+        self.assertNotIn("review", entry)
+        self.assertEqual(entry["woke"], 3)
+        self.assertTrue(moved)
+
+    def test_after_the_third_time_it_rests(self):
+        entry, moved = self.resting(woke=3)
+        self.assertTrue(entry["review"])
+        self.assertFalse(moved)
+
+
+class AskByIdTest(unittest.TestCase):
+    """Vidgen 0.207: GET /images?ids=… (tối đa 200) trả đúng các ảnh đang chờ, không phải tải cả thư viện mỗi vòng."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.st, worker.IMAGES_VIA, worker.blocked, worker.image_failed)
+        self.paths, self.failed = [], []
+        worker.IMAGES_VIA, worker.blocked = "vidgen", lambda k: "chờ"
+        worker.st = {f"k{i}": {"img": f"m{i}"} for i in range(250)}
+        worker.image_failed = lambda k, msg: self.failed.append(k)
+        def call(method, path, body=None, **kw):
+            self.paths.append(path)
+            return {"items": [{"id": i, "state": "queued"} for i in path.split("ids=")[1].split(",") if i != "m7"]}
+        worker.call = call
+
+    def tearDown(self):
+        worker.call, worker.st, worker.IMAGES_VIA, worker.blocked, worker.image_failed = self.old
+
+    def test_only_the_waiting_pictures_are_asked_for_200_at_a_time(self):
+        worker.pump_images([f"k{i}" for i in range(250)])
+        self.assertEqual([len(p.split("ids=")[1].split(",")) for p in self.paths], [200, 50])
+        self.assertEqual(self.failed, ["k7"])                       # không trả về nghĩa là ảnh không còn
+
+
+class HeldSceneTest(unittest.TestCase):
+    """Cảnh trẻ em có thể gặp nguy: không gửi vẽ khung, không dựng clip, ảnh đang vẽ dở cũng không nhận (13/12/2026)."""
+
+    def setUp(self):
+        self.old = (worker.call, worker.st, worker.IMAGES_VIA, worker.HELD, worker.save, worker.needs)
+        worker.HELD, worker.save, worker.needs = {"bai999a-F"}, lambda *a, **k: None, lambda k: None
+        self.paths = []
+        worker.call = lambda method, path, body=None, **kw: self.paths.append(path) or {"items": [{"id": "m1", "state": "done"}]}
+        worker.IMAGES_VIA, worker.st = "vidgen", {"bai999a-F": {"img": "m1"}}
+
+    def tearDown(self):
+        worker.call, worker.st, worker.IMAGES_VIA, worker.HELD, worker.save, worker.needs = self.old
+
+    def test_the_frame_and_the_clip_made_from_it_are_blocked(self):
+        self.assertTrue(worker.blocked("bai999a-F"))
+        self.assertTrue(worker.blocked("bai999a-c2"))               # clip thứ 2 dựng từ khung F
+
+    def test_a_picture_already_being_drawn_is_dropped(self):
+        with contextlib.redirect_stdout(io.StringIO()): worker.pump_images(["bai999a-F"])
+        self.assertNotIn("bai999a-F", worker.st)
+        self.assertFalse(any("/file" in p for p in self.paths))
+
+
+class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
+    """Thầy 13/12/2026: «Nếu có cảnh nào được duyệt thì mới làm video, chưa duyệt thì đừng làm» (thay cho quay song song).
+    Duyệt là người bấm [Đạt] ở trang Duyệt nhanh; máy soát chấm đạt chưa tính."""
+
+    FRAMES = [f"bai999{x}-{f}" for x in "ab" for f in ("den", "F", "T", "P")]
+    CLIPS = [f"bai999{x}-c{n}" for x in "ab" for n in (1, 2, 3, 4)]
+
+    def setUp(self):
+        names = ("st", "verdicts", "BOOK_FILMS", "CLIP_AHEAD", "md5", "needs", "held", "call", "save", "via_api")
+        self.old = {n: getattr(worker, n) for n in names}
+        self.gate, worker.soat.gate = worker.soat.gate, lambda *a: None
+        worker.BOOK_FILMS, worker.CLIP_AHEAD = {"bai999a", "bai999b"}, 3
+        worker.st = {k: {"file": "x"} for k in self.FRAMES}
+        worker.verdicts = {k: {"ok": True, "md5": "m"} for k in self.FRAMES}
+        worker.md5, worker.held, worker.save, worker.via_api = (lambda k: "m"), (lambda k: False), (lambda *a, **k: None), (lambda k: False)
+        worker.needs = lambda k: f"{k[:-3]}-{('den', 'F', 'T', 'P')[int(k[-1]) - 1]}" if k[-2] == "c" else None
+        self.exists, worker.os.path.exists = worker.os.path.exists, lambda p: True
+        self.calls = []
+        def call(method, path, body=None, **kw):
+            self.calls.append((method, path, body))
+            return {"jobs": [{"id": f"j{n}"} for n in range(len((body or {}).get("jobs", [])))]}
+        worker.call = call
+        self.keys = self.FRAMES + self.CLIPS
+
+    def tearDown(self):
+        for n, v in self.old.items(): setattr(worker, n, v)
+        worker.soat.gate, worker.os.path.exists = self.gate, self.exists
+
+    def approve(self, *frames):
+        for k in frames: worker.verdicts[k]["human"] = True
+
+    def clips(self):
+        return [k for k in worker.admit(self.keys) if "-c" in k]
+
+    def test_a_scene_passed_by_the_machine_alone_gets_no_clip(self):
+        self.assertEqual(self.clips(), [])
+        self.assertTrue(worker.blocked("bai999a-c1"))
+
+    def test_an_approved_scene_is_filmed_without_waiting_for_the_other_scenes(self):
+        del worker.st["bai999a-T"]
+        self.approve("bai999a-F", "bai999b-P")
+        self.assertEqual(self.clips(), ["bai999a-c2", "bai999b-c4"])
+
+    def test_an_approval_of_an_older_picture_does_not_count(self):
+        self.approve("bai999a-F")
+        worker.verdicts["bai999a-F"]["md5"] = "old"
+        self.assertEqual(self.clips(), [])
+
+    def test_only_a_few_clips_wait_at_a_time(self):
+        self.approve(*self.FRAMES)
+        self.assertEqual(self.clips(), self.CLIPS[:3])
+
+    def test_a_started_clip_of_an_unapproved_scene_gets_no_new_job(self):
+        worker.st["bai999a-c1"] = {"tries": 1}
+        worker.enqueue(["bai999a-c1"])
+        self.assertEqual(self.calls, [])
+
+    def test_queued_jobs_for_unapproved_scenes_are_cancelled_and_made_clips_stay(self):
+        self.approve("bai999a-F")
+        worker.st.update({"bai999a-c1": {"job": "j1"}, "bai999a-c2": {"job": "j2"}, "bai999a-c3": {"job": "j3", "file": "x"}})
+        with contextlib.redirect_stdout(io.StringIO()): worker.drop_unreviewed(self.keys)
+        self.assertEqual([(m, p) for m, p, _ in self.calls], [("DELETE", "/jobs/j1")])
+        self.assertNotIn("bai999a-c1", worker.st)
+        self.assertEqual(sorted(k for k in worker.st if "-c" in k), ["bai999a-c2", "bai999a-c3"])
+
+    def test_clips_outside_the_books_are_left_alone(self):
+        self.assertIn("fam-rosie_b9-c2", worker.admit(self.keys + ["fam-rosie_b9-c2"]))
+        self.assertFalse(worker.awaiting_review("bai002c-c2"))
+
+    def test_a_clip_set_aside_and_waiting_for_review_does_not_crash_the_queue_order(self):
+        """13/12/2026: sweep cất clip cũ, enqueue không xếp vì cảnh chờ duyệt, arrange đọc st[k]["job"] → KeyError, dịch vụ khởi động lại."""
+        worker.st["bai999a-c1"] = {"job": "j-that"}
+        worker.arrange(["bai999a-c4", "bai999a-c1"])                 # c4 không có trong st
+        orders = [b["order"] for m, p, b in self.calls if p == "/jobs/reorder"]
+        self.assertEqual(orders, [])                                 # chỉ còn một việc: không cần sắp
+        worker.st["bai999a-c2"] = {"job": "j-hai"}
+        worker.arrange(["bai999a-c4", "bai999a-c1", "bai999a-c2"])
+        self.assertEqual([b["order"] for m, p, b in self.calls if p == "/jobs/reorder"], [["j-that", "j-hai"]])
+
+    def test_setting_aside_a_clip_that_waits_for_review_does_not_claim_to_redo_it(self):
+        """Dòng «sinh lại bai606c-c2» làm người đọc nhật ký tưởng máy đang quay cảnh chưa duyệt."""
+        out = io.StringIO()
+        old = worker.soat.stale, worker.path_of, worker.seed_of
+        worker.soat.stale, worker.path_of, worker.seed_of = (lambda *a: True), (lambda k: "x"), (lambda k: 21)
+        self.exists_real, worker.os.path.exists = worker.os.path.exists, lambda p: False
+        worker.st["bai999a-c1"] = {"file": "x"}
+        try:
+            with contextlib.redirect_stdout(out): worker.sweep(["bai999a-c1"])
+        finally:
+            worker.soat.stale, worker.path_of, worker.seed_of = old
+            worker.os.path.exists = self.exists_real
+        self.assertNotIn("sinh lại", out.getvalue())
+        self.assertIn("cất clip cũ bai999a-c1", out.getvalue())
+
+
+class CapInClipPrompt(unittest.TestCase):
+    def prompt(self, who):
+        shot = {"who": [who], "ref": None, "img": "x", "before": "b", "voice": "a man", "en": "Hello there.", "after": "a", "sec": 10}
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": [shot] * 4}}), mock.patch.object(worker, "b64", lambda p: ""), \
+             mock.patch.object(worker, "seed_of", lambda k: 1):
+            return worker.lesson_body("bai999z-c1", 1)["prompt"]
+
+    def test_the_grandfather_is_told_to_keep_his_cap_on(self):
+        self.assertIn(worker.KEEP_CAP, self.prompt("arthur_b4"))
+        self.assertNotIn(worker.KEEP_CAP, self.prompt("june_b4"))
+
+    def test_the_spoken_line_stays_last(self):
+        self.assertTrue(self.prompt("arthur_b4").endswith("Hello there."))
+
+
+class ClipPromptKeepsStill(unittest.TestCase):
+    def prompt(self, who):
+        shot = {"who": who, "ref": None, "img": "x", "before": "b", "voice": "a man", "en": "Hello there.", "after": "a", "sec": 10}
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": [shot] * 4}}), mock.patch.object(worker, "b64", lambda p: ""), \
+             mock.patch.object(worker, "seed_of", lambda k: 1):
+            return worker.lesson_body("bai999z-c1", 1)["prompt"]
+
+    def test_movements_stay_small_and_the_line_stays_last(self):
+        p = self.prompt(["claire_b2"])
+        self.assertIn(worker.KEEP_STILL, p)
+        self.assertNotIn(worker.QUIET_PET, p)
+        self.assertTrue(p.endswith("Hello there."))
+
+    def test_a_pet_in_the_scene_is_told_to_stay_quiet(self):
+        self.assertIn(worker.QUIET_PET, self.prompt(["arthur_b2", "biscuit_b2"]))
+
+
+class ReviewOrderTest(unittest.TestCase):
+    """13/12/2026: hàng clip không bao giờ cạn nên clip dựng xong không được soát; dồn đủ CLIP_BACKLOG thì soát trước."""
+
+    def test_pictures_are_reviewed_at_once(self):
+        self.assertEqual(worker.review_now(["bai999a-F", "bai999a-c1"]), ["bai999a-F"])
+
+    def test_clips_wait_until_enough_have_piled_up(self):
+        clips = [f"bai999a-c{n}" for n in (1, 2, 3, 4)]
+        self.assertEqual(worker.review_now(clips[:worker.CLIP_BACKLOG - 1]), [])
+        self.assertEqual(worker.review_now(clips), clips)
+
+
+class SignsAreNoReasonToRewrite(unittest.TestCase):
+    """Biển chữ méo ở nền: viết lại cảnh không xoá được biển, chỉ đổi hạt giống. Cảnh có giấy, sách thì vẫn đổi đề."""
+
+    def due(self, problems, paper):
+        import doi_canh
+        with mock.patch.object(worker.soat, "paper_scene", lambda k: paper), mock.patch.object(doi_canh, "rewrite", return_value=None) as rewrite, \
+             mock.patch.dict(worker.verdicts, {"bai999a-F": {"ok": False, "fails": 3}}):
+            worker.redo_scene("bai999a-F", problems)
+        return rewrite.called
+
+    def test_rule(self):
+        self.assertFalse(self.due([worker.soat.SCRIBBLE], False))
+        self.assertTrue(self.due([worker.soat.SCRIBBLE], True))
+        self.assertTrue(self.due([worker.soat.SCRIBBLE, "người: thấy 3, kịch bản 2"], False))
+
+
+    def test_a_frame_stuck_on_garbled_signs_moves_to_a_plain_place(self):
+        import doi_canh
+        with mock.patch.object(worker.soat, "paper_scene", lambda k: False), mock.patch.object(doi_canh, "plain_place", return_value=({"x": 1}, [1, 2])), \
+             mock.patch.object(worker, "adopt_scene") as adopt, mock.patch.object(worker, "save"), \
+             mock.patch.dict(worker.verdicts, {"bai999a-F": {"ok": False, "fails": 3, "tries": 3}}):
+            worker.redo_scene("bai999a-F", [worker.soat.SCRIBBLE])
+            self.assertEqual(worker.verdicts["bai999a-F"]["tries"], 0)
+        self.assertEqual([c.args[0] for c in adopt.call_args_list], ["bai999a-F", "bai999a-T"])
+
+
+class BlankPaperTest(unittest.TestCase):
+    def prompt(self, img):
+        film = {"bai999z": {"shots": [{"who": [], "ref": None, "img": img}]}}
+        with mock.patch.dict(worker.LESSON_FILMS, film):
+            return worker.frame_parts("bai999z-den")[0]
+
+    def test_paper_and_books_are_asked_to_be_blank(self):
+        self.assertIn(worker.BLANK_PAPER, self.prompt("she balances a giant paper bill"))
+        self.assertIn(worker.BLANK_PAPER, self.prompt("he opens a big book"))
+
+    def test_signs_in_public_places_are_asked_to_be_plain(self):
+        for place in ("at the county fair", "on a quiet city sidewalk", "in the cozy public library", "at the outdoor fruit market"):
+            self.assertIn(worker.PLAIN_SIGNS, self.prompt(f"{place}, she kicks a ball"), place)
+        self.assertNotIn(worker.PLAIN_SIGNS, self.prompt("in a cozy living room, she sets down a shopping bag"))
+
+    def test_other_scenes_are_left_as_written(self):
+        self.assertNotIn(worker.BLANK_PAPER, self.prompt("she kicks a ball"))
+
+
+class TheAdultPortraitGoesFirstAfterExtraPeople(unittest.TestCase):
+    """Thử 15/12, 40 cặp: chân dung trẻ đứng đầu thì máy hay giữ đứa trẻ đó rồi vẽ thêm đứa nữa. Đưa người lớn lên đầu chữa được,
+    nhưng có lúc lại nhân đôi người lớn, nên chỉ xen kẽ sau khi khung đã trượt vì thừa người."""
+
+    def refs(self, thua, who=("rosie_b2", "arthur_b2"), ref=None):
+        who = list(who)
+        shots = [{"who": who, "ref": None, "img": "they stand"}, {"who": who, "ref": None, "img": "they sit"},
+                 {"who": who, "ref": ref, "img": "they wave"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key), \
+                mock.patch.dict(worker.verdicts, {"bai999z-T": {"thua": thua}}):
+            return worker.frame_parts("bai999z-T")[1]
+
+    def test_the_first_drawing_keeps_the_usual_order(self):
+        self.assertEqual(self.refs(0), ["nv_rosie_b2", "nv_arthur_b2"])
+
+    def test_after_an_extra_person_the_adult_leads(self):
+        self.assertEqual(self.refs(1), ["nv_arthur_b2", "nv_rosie_b2"])
+
+    def test_the_two_orders_take_turns(self):
+        self.assertEqual(self.refs(2), ["nv_rosie_b2", "nv_arthur_b2"])
+        self.assertEqual(self.refs(3), ["nv_arthur_b2", "nv_rosie_b2"])
+
+    def test_children_and_pets_keep_their_order_behind_the_adult(self):
+        self.assertEqual(self.refs(1, ("rosie_b2", "biscuit_b2", "arthur_b2")), ["nv_arthur_b2", "nv_rosie_b2", "nv_biscuit_b2"])
+
+    def test_a_frame_edited_from_an_earlier_one_is_left_alone(self):                # trường hợp này chưa thử
+        self.assertEqual(self.refs(1, ref="F"), ["bai999z-F", "nv_rosie_b2", "nv_arthur_b2"])
+
+
+class AShotWithNoReferenceStillGetsPortraits(unittest.TestCase):
+    """Cảnh thứ ba lấy người từ khung F nên không ghi `who`; bỏ ảnh mẫu thì phải gửi chân dung của cặp đó, không thì máy vẽ ra người lạ (14/12/2026)."""
+
+    def refs(self, third_who, third_ref):
+        pair = ["rosie_b2", "june_b2"]
+        shots = [{"who": pair, "ref": None, "img": "they stand"}, {"who": pair, "ref": None, "img": "they sit"},
+                 {"who": third_who, "ref": third_ref, "img": "they wave"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key):
+            return worker.frame_parts("bai999z-T")[1]
+
+    def test_no_reference_and_no_names_uses_the_pair_of_the_second_shot(self):
+        self.assertEqual(self.refs([], None), ["nv_rosie_b2", "nv_june_b2"])
+
+    def test_a_reference_picture_alone_is_still_enough(self):
+        self.assertEqual(self.refs([], "F"), ["bai999z-F"])
+
+    def test_names_written_on_the_shot_win(self):
+        self.assertEqual(self.refs(["ivy_b2"], None), ["nv_ivy_b2"])
+
+
+class ACharacterIsDescribedOnlyOnce(unittest.TestCase):
+    """Cả cụm tả lặp lần hai trong một đề thì máy vẽ hay vẽ người đó thành hai (lượt đầu thừa người 18% so với 13%, 14/12/2026)."""
+
+    GIRL = "the little curly-haired girl in a yellow polka dot sundress"
+    MAN = "the tall bearded grandfather in a red flat cap"
+
+    def test_the_prompt_sent_to_the_image_machine_names_her_in_full_once(self):
+        img = f"at the playground, {self.MAN} and {self.GIRL} play while a fan lifts {self.GIRL}'s skirt.; exactly two people"
+        shots = [{"who": ["arthur_b6", "rosie_b6"], "ref": None, "img": img}, {"who": ["arthur_b6", "rosie_b6"], "ref": None, "img": "they sit"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key):
+            prompt = worker.frame_parts("bai999z-den")[0]
+        self.assertEqual(prompt.count(self.GIRL), 1)
+        self.assertIn("lifts the girl's skirt", prompt)
+
+    def test_two_of_a_kind_keep_the_word_that_tells_them_apart(self):
+        a, b = "the strong athletic woman in an olive green jacket", "the elegant woman in a burgundy turtleneck"
+        with mock.patch.dict(worker.books.TAGS, {"dani_z": a, "amara_z": b}):
+            img = worker.books.once(f"at home, {a} shows {b} a box and {a} smiles at {b}.", ["dani_z", "amara_z"])
+        self.assertEqual(img, f"at home, {a} shows {b} a box and the strong athletic woman smiles at the elegant woman.")
+
+
+class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):
+    """Ảnh khung trước làm mẫu khiến máy giữ nguyên người cũ rồi vẽ thêm một người làm hành động mới
+    (cậu bé áo lavender ở cảnh ba: 29/48 lượt, 14/12/2026). Đổi lời đề đã thử, không giảm."""
+
+    IMG = ("at the diner, the same scene as the reference picture with the same two people and nobody else: "
+           "she hugs a stuffed dog while he points at the window.; exactly two people")
+
+    def parts(self, verdict):
+        pair = ["rosie_b2", "june_b2"]
+        shots = [{"who": pair, "ref": None, "img": "they stand"}, {"who": pair, "ref": None, "img": "they sit"},
+                 {"who": [], "ref": "F", "img": self.IMG}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key), \
+             mock.patch.dict(worker.verdicts, {"bai999z-T": verdict}):
+            return worker.frame_parts("bai999z-T")
+
+    def test_after_two_rejections_for_extra_people_only_the_portraits_are_sent(self):
+        prompt, refs = self.parts({"ok": False, "thua": 2})
+        self.assertEqual(refs, ["nv_rosie_b2", "nv_june_b2"])
+        self.assertNotIn("the same scene as the reference picture", prompt)
+        self.assertNotIn("keep the same place", prompt)
+        self.assertIn("New scene: at the diner, she hugs a stuffed dog", prompt)
+
+    def test_a_frame_caught_doing_the_wrong_thing_is_redrawn_from_portraits(self):
+        # sửa từ khung F thì lần vẽ lại duy nhất chép y hành động của khung F (bai646c-T, 14/12/2026)
+        self.assertEqual(self.parts({"ok": False, "hanh_dong": "sai hành động: x"})[1], ["nv_rosie_b2", "nv_june_b2"])
+
+    def test_the_cap_sentence_does_not_name_a_fabric(self):
+        # mỗi Book ông đội mũ một kiểu; nêu «tweed» khi mũ màu đỏ tía thì máy đội thêm mũ tweed cho người đàn ông kia (bai646c-F)
+        prompt = self.cap_prompt(["rosie_b10", "arthur_b10"])
+        self.assertIn("flat cap", prompt)
+        self.assertNotIn("tweed", prompt)
+
+    def test_no_cap_or_beard_sentence_when_another_grey_haired_man_is_there(self):
+        # câu dặn «the old grandfather ... white beard» lan sang ông Pike: mọc râu, đội thêm mũ (bai646c-den, 14/12/2026)
+        for other in ("pike_b10", "dalton"):
+            prompt = self.cap_prompt([other, "arthur_b10"])
+            self.assertNotIn("beard", prompt, other)
+            self.assertNotIn("flat cap", prompt, other)
+
+    def cap_prompt(self, pair):
+        shots = [{"who": pair, "ref": None, "img": "they stand"}, {"who": pair, "ref": None, "img": "they sit"}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(worker, "path_of", lambda key: key):
+            return worker.frame_parts("bai999z-F")[0]
+
+    def test_one_rejection_still_edits_from_the_previous_frame(self):
+        prompt, refs = self.parts({"ok": False, "thua": 1})
+        self.assertEqual(refs, ["bai999z-F"])
+        self.assertIn("the same scene as the reference picture", prompt)
+
+
+class Md5IsReadOncePerFile(unittest.TestCase):
+    """15/12/2026: mỗi vòng serve_keys tính md5 hơn 3.000 ảnh (16 giây), chậm hơn ảnh về nên khung -T và -P đứng sau -den và -F mãi, không được soát."""
+
+    def setUp(self):
+        self.path = os.path.join(tempfile.mkdtemp(), "bai002c-P.png")
+        worker.path_of_orig = worker.path_of
+        worker.path_of = lambda key: self.path
+        worker.MD5_CACHE.clear()
+
+    def tearDown(self):
+        worker.path_of = worker.path_of_orig
+
+    def write(self, data, stamp):
+        with open(self.path, "wb") as f: f.write(data)
+        os.utime(self.path, ns=(stamp, stamp))
+
+    def test_an_unchanged_file_is_hashed_once(self):
+        self.write(b"abc", 1_000_000_000)
+        with mock.patch("worker.hashlib.md5", wraps=worker.hashlib.md5) as hashed:
+            first, second = worker.md5("k"), worker.md5("k")
+        self.assertEqual(first, second)
+        self.assertEqual(hashed.call_count, 1)
+
+    def test_a_redrawn_file_is_hashed_again_even_with_the_same_size(self):
+        self.write(b"abc", 1_000_000_000)
+        before = worker.md5("k")
+        self.write(b"abd", 2_000_000_000)
+        self.assertNotEqual(worker.md5("k"), before)
+
+    def test_a_missing_file_has_no_hash(self):
+        self.assertIsNone(worker.md5("k"))
+
+
+class TheLiveCheckAsksAboutTheAction(unittest.TestCase):
+    def verify(self, key="bai999z-T", problems=(), why="another story", entry=None):
+        state = {key: dict(entry or {})}
+        with mock.patch.object(worker.soat, "inspect", return_value=list(problems)), \
+             mock.patch.object(worker.soat, "wrong_action", return_value=why) as asked, \
+             mock.patch.object(worker.soat, "record") as record, mock.patch.object(worker, "redo_scene") as redo, \
+             mock.patch.object(worker, "path_of", lambda k: k), mock.patch.object(worker, "md5", lambda k: "m"), mock.patch.object(worker, "save"), \
+             mock.patch.dict(worker.soat.LESSON_FILMS, {"bai999z": {"shots": []}}), mock.patch.dict(worker.verdicts, state):
+            worker.verify(key)
+        return asked.called, record.call_args.args[4], redo.called
+
+    def test_a_clean_frame_with_the_wrong_action_is_recorded_and_the_scene_is_not_rewritten(self):
+        self.assertEqual(self.verify(), (True, [worker.soat.ACTION + ": another story"], False))
+
+    def test_the_right_action_passes(self):
+        self.assertEqual(self.verify(why=None), (True, [], False))
+
+    def test_other_faults_are_handled_first(self):
+        self.assertEqual(self.verify(problems=["x"]), (False, ["x"], True))
+
+    def test_a_frame_already_caught_once_is_not_asked_again(self):
+        self.assertEqual(self.verify(entry={"hanh_dong": "x"}), (False, [], False))
+
+    def test_clips_are_not_asked(self):
+        self.assertEqual(self.verify(key="bai999z-c3"), (False, [], False))
 
 
 if __name__ == "__main__":

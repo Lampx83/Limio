@@ -16,8 +16,9 @@ import { generateUniqueWhiteboardCode } from "@/lib/whiteboard";
  */
 export async function POST(
   req: NextRequest,
-  { params }: { params: { deckId: string; sessionId: string; slideId: string } }
+  props: { params: Promise<{ deckId: string; sessionId: string; slideId: string }> }
 ) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {

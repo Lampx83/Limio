@@ -12,8 +12,9 @@ import { pauseLiveSession, resetLiveSession } from "@feedbackme/core-lms";
  */
 export async function POST(
   req: NextRequest,
-  { params }: { params: { deckId: string; sessionId: string } }
+  props: { params: Promise<{ deckId: string; sessionId: string }> }
 ) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {

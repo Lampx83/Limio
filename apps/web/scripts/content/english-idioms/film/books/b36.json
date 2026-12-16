@@ -1,0 +1,607 @@
+{
+ "book": 36,
+ "name": "Extra",
+ "cast": [
+  "rosie",
+  "tilly",
+  "jasper",
+  "arthur",
+  "june",
+  "leo",
+  "maya",
+  "harper",
+  "pike",
+  "dalton",
+  "marmalade",
+  "pepper"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "An olive corduroy pinafore dress with blue denim straps and a blue denim sash tied at the waist.",
+   "tag": "the little girl with curly hair wearing an olive pinafore dress"
+  },
+  "tilly": {
+   "outfit": "Royal blue athletic shorts with khaki side stripes, a matching royal blue tank top, and khaki running shoes.",
+   "tag": "the wiry girl with a ponytail in royal blue athletic wear"
+  },
+  "jasper": {
+   "outfit": "A red flannel shirt unbuttoned over a charcoal t-shirt, red cargo pants, and red high-top sneakers.",
+   "tag": "the lanky boy with dark bangs in a red flannel outfit"
+  },
+  "arthur": {
+   "outfit": "A brown tweed flat cap, a brown corduroy jacket with tan buttons, and tan wool trousers.",
+   "tag": "the bearded grandfather in a brown corduroy jacket and cap"
+  },
+  "june": {
+   "outfit": "A coral knit cardigan over a cream floral dress, with a matching coral apron and cream gardening gloves.",
+   "tag": "the round grandmother in a coral knit cardigan and apron"
+  },
+  "leo": {
+   "outfit": "A purple button-down shirt with blue denim overalls, a blue denim belt, and purple loafers.",
+   "tag": "the tall man with messy hair in purple overalls"
+  },
+  "maya": {
+   "outfit": "A gray denim jacket over a khaki tank top, gray sweatpants, and khaki slip-on shoes.",
+   "tag": "the young woman with braids in a gray denim jacket"
+  },
+  "harper": {
+   "outfit": "A mustard blazer with charcoal lapels, mustard trousers, and charcoal leather loafers.",
+   "tag": "the upright woman in a mustard blazer and trousers"
+  },
+  "pike": {
+   "outfit": "A navy vest over a tan striped shirt, navy chinos, and a tan bow tie.",
+   "tag": "the man with a pencil moustache in a navy vest"
+  },
+  "dalton": {
+   "outfit": "A yellow corduroy blazer with cream elbow patches, a cream button-down shirt, and yellow corduroy trousers.",
+   "tag": "the soft-shouldered man in a yellow corduroy blazer"
+  },
+  "marmalade": {
+   "outfit": "A green bandana tied around the neck and a blue denim collar with a tiny brass bell.",
+   "tag": "the plump ginger cat wearing a green bandana"
+  },
+  "pepper": {
+   "outfit": "A burgundy bandana tied around the neck and a khaki perch strap.",
+   "tag": "the lively parrot wearing a burgundy bandana"
+  }
+ },
+ "films": {
+  "bai776a": {
+   "idiom": "burn one's boats",
+   "hl": "I burn my boats!",
+   "en": "to do something that makes it impossible to go back",
+   "sense_en": "no way to go back",
+   "ask_en": "What if we burn the boats?",
+   "shots": [
+    {
+     "who": [
+      "maya_b36",
+      "marmalade_b36"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the young woman with braids in a gray denim jacket sits on a large inflatable boat made of soft fabric while the plump ginger cat wearing a green bandana chews the rope holding it to a wall, making the boat sag.; exactly one person and one cat",
+     "before": "the young woman with braids in a gray denim jacket holds the boat steady while the plump ginger cat wearing a green bandana looks at the rope.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I burn my boats!",
+     "after": "the young woman with braids in a gray denim jacket laughs as the boat collapses into a pile of soft fabric."
+    },
+    {
+     "who": [
+      "maya_b36",
+      "marmalade_b36"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the young woman with braids in a gray denim jacket points down a path with a single tree that blocks the return way, while the plump ginger cat wearing a green bandana sits on a rock and wags its tail.; exactly one person and one cat",
+     "before": "the young woman with braids in a gray denim jacket stands at the trail entrance looking forward.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We cannot go back now.",
+     "after": "the plump ginger cat wearing a green bandana nudges the young woman with braids in a gray denim jacket with its nose to show encouragement."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the young woman with braids in a gray denim jacket and the plump ginger cat wearing a green bandana push a soft toy boat into a stream together, turning back to each other with smiles.; exactly one person and one cat",
+     "before": "the young woman with braids in a gray denim jacket and the plump ginger cat wearing a green bandana hold the toy boat above the water.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We just burned our boats.",
+     "after": "the plump ginger cat wearing a green bandana looks at the floating toy and purrs."
+    },
+    {
+     "who": [
+      "maya_b36",
+      "marmalade_b36",
+      "dalton_b36"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the young woman with braids in a gray denim jacket, the plump ginger cat wearing a green bandana, and the soft-shouldered man in a yellow corduroy blazer stand together as the young woman with braids in a gray denim jacket pushes a toy boat off a desk, and the soft-shouldered man in a yellow corduroy blazer nods at the group.; exactly two people and one cat",
+     "before": "the young woman with braids in a gray denim jacket reaches for the toy boat on the desk.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Now we burned our boats.",
+     "after": "the soft-shouldered man in a yellow corduroy blazer smiles and the plump ginger cat wearing a green bandana jumps onto the desk to watch."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'burn one's boats' implies a serious, irreversible commitment or a point of no return, which contradicts the scene where characters are smiling and playing with a toy boat in a strea"
+   ]
+  },
+  "bai776b": {
+   "idiom": "sing a different tune",
+   "hl": "you'll sing a different tune",
+   "en": "to change your opinion or behaviour",
+   "sense_en": "change your mind or behavior",
+   "ask_en": "Do birds change their song?",
+   "shots": [
+    {
+     "who": [
+      "harper_b36",
+      "tilly_b36"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the wiry girl with a ponytail in royal blue athletic wear wears a bird costume and squawks loudly while the upright woman in a mustard blazer and trousers points at a real bird in a cage.; exactly two people",
+     "before": "the wiry girl with a ponytail in royal blue athletic wear stands stiffly in the costume and the upright woman in a mustard blazer and trousers gestures toward the bird.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You'll sing a different tune.",
+     "after": "the wiry girl with a ponytail in royal blue athletic wear hops in place and the bird in the cage flaps its wings."
+    },
+    {
+     "who": [
+      "harper_b36",
+      "tilly_b36"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the upright woman in a mustard blazer and trousers shakes head while the wiry girl with a ponytail in royal blue athletic wear holds a broken tire and points firmly at a new tire.; exactly two people",
+     "before": "the upright woman in a mustard blazer and trousers crosses arms and the wiry girl with a ponytail in royal blue athletic wear lifts the old tire up.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You will change your mind.",
+     "after": "the upright woman in a mustard blazer and trousers uncrosses arms and smiles while the wiry girl with a ponytail in royal blue athletic wear nods."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the wiry girl with a ponytail in royal blue athletic wear points a finger at a wobbly bike while the upright woman in a mustard blazer and trousers holds the handlebars steady.; exactly two people",
+     "before": "the wiry girl with a ponytail in royal blue athletic wear waves hands to show shaking and the upright woman in a mustard blazer and trousers grips the bars.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Now I will sing a different tune.",
+     "after": "the wiry girl with a ponytail in royal blue athletic wear gives a thumbs up while the upright woman in a mustard blazer and trousers pats the bike frame."
+    },
+    {
+     "who": [
+      "harper_b36",
+      "tilly_b36"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the upright woman in a mustard blazer and trousers nods at the wiry girl with a ponytail in royal blue athletic wear who kicks a soft ball toward a goal while the wiry girl with a ponytail in royal blue athletic wear holds a whistle.; exactly two people",
+     "before": "the upright woman in a mustard blazer and trousers stands with hands on hips and the wiry girl with a ponytail in royal blue athletic wear winds up to kick.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You sang a different tune.",
+     "after": "the wiry girl with a ponytail in royal blue athletic wear spins around and the upright woman in a mustard blazer and trousers claps hands."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'sing a different tune' means to change one's opinion or behavior after previously refusing or complaining. In this scene, Tilly is simply stating a future intention to fix a bike, n"
+   ]
+  },
+  "bai776c": {
+   "idiom": "Mexican standoff",
+   "hl": "Mexican standoff",
+   "en": "a situation in which no side can win or make the first move",
+   "sense_en": "No one can move first",
+   "ask_en": "Can they start the game?",
+   "shots": [
+    {
+     "who": [
+      "pike_b36",
+      "rosie_b36"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the man with a pencil moustache in a navy vest and the little girl with curly hair wearing an olive pinafore dress each hold one end of the same plush rabbit and will not let go while a parrot sits on a crate watching.; exactly two people",
+     "before": "the man with a pencil moustache in a navy vest and the little girl with curly hair wearing an olive pinafore dress stand still with toy swords raised and pointed forward.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "It looks like a Mexican standoff.",
+     "after": "the little girl with curly hair wearing an olive pinafore dress lowers the sword slightly but keeps it pointed at the man with a pencil moustache in a navy vest."
+    },
+    {
+     "who": [
+      "pike_b36",
+      "rosie_b36"
+     ],
+     "ref": null,
+     "img": "at the county fair, the man with a pencil moustache in a navy vest and the little girl with curly hair wearing an olive pinafore dress hold identical large balloons facing each other without letting go.; exactly two people",
+     "before": "the man with a pencil moustache in a navy vest and the little girl with curly hair wearing an olive pinafore dress stand facing each other holding balloons taut in their hands.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "If one lets go, both might drop.",
+     "after": "the man with a pencil moustache in a navy vest and the little girl with curly hair wearing an olive pinafore dress hold their breath while balancing the balloons."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: the man with a pencil moustache in a navy vest, the little girl with curly hair wearing an olive pinafore dress, and an invisible third force push against a heavy round gate from three sides.; exactly two people",
+     "before": "the man with a pencil moustache in a navy vest, the little girl with curly hair wearing an olive pinafore dress, and the invisible force stand frozen pushing against the gate.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We are in a Mexican standoff.",
+     "after": "the man with a pencil moustache in a navy vest and the little girl with curly hair wearing an olive pinafore dress lean harder but stay stuck."
+    },
+    {
+     "who": [
+      "pike_b36",
+      "rosie_b36",
+      "pepper_b36"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the man with a pencil moustache in a navy vest, the little girl with curly hair wearing an olive pinafore dress, and the lively parrot wearing a burgundy bandana stand in a triangle holding identical plush stars without letting go.; exactly two people and one parrot",
+     "before": "the man with a pencil moustache in a navy vest, the little girl with curly hair wearing an olive pinafore dress, and the lively parrot wearing a burgundy bandana stand still in a triangle holding plush stars.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We are in a Mexican standoff now.",
+     "after": "the lively parrot wearing a burgundy bandana flaps wings gently while the man with a pencil moustache in a navy vest and the little girl with curly hair wearing an olive pinafore dress stay still."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The scene describes three characters pushing against a gate, which does not match the idiom's meaning of a situation where no side can win or make the first move due to mutual threat. Pushing "
+   ]
+  },
+  "bai776d": {
+   "idiom": "act one's age",
+   "hl": "act your age",
+   "en": "to behave in a way that is suitable for your age",
+   "sense_en": "behave suitable for your age",
+   "ask_en": "Is the man acting like a child?",
+   "shots": [
+    {
+     "who": [
+      "leo_b36",
+      "arthur_b36"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall man with messy hair in purple overalls lies on the floor kicking legs in the air while the bearded grandfather in a brown corduroy jacket and cap sits calmly on a bench watching.; exactly two people",
+     "before": "the tall man with messy hair in purple overalls rolls onto back and kicks legs",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You need to act your age.",
+     "after": "the bearded grandfather in a brown corduroy jacket and cap shakes head with a smile"
+    },
+    {
+     "who": [
+      "leo_b36",
+      "arthur_b36"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tall man with messy hair in purple overalls tries to balance a large pillow on head while the bearded grandfather in a brown corduroy jacket and cap stands holding a book and gesturing with hand.; exactly two people",
+     "before": "the tall man with messy hair in purple overalls wobbles holding pillow",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Stop playing and be serious now.",
+     "after": "the tall man with messy hair in purple overalls puts pillow down and nods"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the tall man with messy hair in purple overalls sits quietly on the porch steps reading a book while the bearded grandfather in a brown corduroy jacket and cap stands nearby holding a cup.; exactly two people",
+     "before": "the tall man with messy hair in purple overalls turns page of book",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Yes, that is how you act your age.",
+     "after": "the bearded grandfather in a brown corduroy jacket and cap smiles and sips from cup"
+    },
+    {
+     "who": [
+      "leo_b36",
+      "arthur_b36",
+      "jasper_b36"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the lanky boy with dark bangs in a red flannel outfit whispers loudly while running in place, and the tall man with messy hair in purple overalls gently places a finger on the lanky boy with dark bangs in a red flannel outfit lips, and the bearded grandfather in a brown corduroy jacket and cap stands close by and smiles; exactly three people",
+     "before": "the lanky boy with dark bangs in a red flannel outfit runs in place with open mouth",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Please act your age in here.",
+     "after": "the lanky boy with dark bangs in a red flannel outfit stops and nods quietly"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The phrase 'in here' is unnatural for a general request to behave appropriately; 'in here' implies a specific enclosed space which doesn't fit the context of running in place. A native speaker"
+   ]
+  },
+  "bai776e": {
+   "idiom": "bargain hunter",
+   "hl": "bargain hunter",
+   "en": "a person who looks for goods at low prices",
+   "sense_en": "person who finds low prices",
+   "ask_en": "Who hunts for cheap things?",
+   "shots": [
+    {
+     "who": [
+      "june_b36",
+      "pepper_b36"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the round grandmother in a coral knit cardigan and apron crouches low with a large net while the lively parrot wearing a burgundy bandana holds a tiny toy fish in a giant net, both looking at a pile of small pebbles.; exactly one person and one parrot",
+     "before": "the round grandmother in a coral knit cardigan and apron points at the pebbles and the lively parrot wearing a burgundy bandana waves the tiny fish.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Look, a bargain hunter!",
+     "after": "the lively parrot wearing a burgundy bandana drops the tiny fish and the round grandmother in a coral knit cardigan and apron shrugs with open hands."
+    },
+    {
+     "who": [
+      "june_b36",
+      "pepper_b36"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the round grandmother in a coral knit cardigan and apron holds a large empty jar and points to a stack of three small jars while the lively parrot wearing a burgundy bandana tilts its head and fluffs its wings.; exactly one person and one parrot",
+     "before": "the round grandmother in a coral knit cardigan and apron gestures widely at the small jars and the lively parrot wearing a burgundy bandana bobs its head.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "This person finds good deals on small things.",
+     "after": "the lively parrot wearing a burgundy bandana puffs its chest proudly and the round grandmother in a coral knit cardigan and apron nods."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the round grandmother in a coral knit cardigan and apron holds a single small lemon while the lively parrot wearing a burgundy bandana hops onto the counter and points at a huge pile of lemons with its beak.; exactly one person and one parrot",
+     "before": "the round grandmother in a coral knit cardigan and apron smiles and the lively parrot wearing a burgundy bandana taps the counter with its foot.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "The bargain hunter found a cheap lemon.",
+     "after": "the lively parrot wearing a burgundy bandana bows its head and the round grandmother in a coral knit cardigan and apron laughs."
+    },
+    {
+     "who": [
+      "june_b36",
+      "pepper_b36"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the round grandmother in a coral knit cardigan and apron holds a single small bag while the lively parrot wearing a burgundy bandana spreads its wings wide over a pile of shiny rocks near the water.; exactly one person and one parrot",
+     "before": "the round grandmother in a coral knit cardigan and apron points to the rocks and the lively parrot wearing a burgundy bandana flaps its wings once.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "The bargain hunter loves shiny rocks.",
+     "after": "the lively parrot wearing a burgundy bandana hops happily and the round grandmother in a coral knit cardigan and apron waves goodbye."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'The bargain hunter found a cheap lemon' uses the idiom incorrectly. A 'bargain hunter' is a person who seeks good deals, not the item itself. Additionally, finding a single 'chea"
+   ]
+  },
+  "bai777a": {
+   "idiom": "hit the hay",
+   "hl": "hit the hay",
+   "en": "to go to bed",
+   "sense_en": "go to bed to sleep",
+   "ask_en": "Do we hit the hay with a pencil?",
+   "shots": [
+    {
+     "who": [
+      "pike_b36",
+      "maya_b36"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the man with a pencil moustache in a navy vest yawns widely and pats a small armful of soft hay into a pillow on the desk while the young woman with braids in a gray denim jacket smiles and switches off the desk lamp.; exactly two people",
+     "before": "the man with a pencil moustache in a navy vest winds up the rope like a hammer and the young woman with braids in a gray denim jacket looks surprised with hands up.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Stop working and hit the hay.",
+     "after": "the young woman with braids in a gray denim jacket laughs and rubs the soft hay on their head."
+    },
+    {
+     "who": [
+      "pike_b36",
+      "maya_b36"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the man with a pencil moustache in a navy vest rubs tired eyes and points to a bed-shaped booth while the young woman with braids in a gray denim jacket nods with a warm smile.; exactly two people",
+     "before": "the man with a pencil moustache in a navy vest yawns widely and leans back in the chair while the young woman with braids in a gray denim jacket looks at a plain table.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "It is time to go to bed.",
+     "after": "the man with a pencil moustache in a navy vest stands up slowly and waves goodbye to the table."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: the young woman with braids in a gray denim jacket wraps a blanket around the man with a pencil moustache in a navy vest who is slumping in the booth while the man with a pencil moustache in a navy vest smiles sleepily.; exactly two people",
+     "before": "the young woman with braids in a gray denim jacket pats the man with a pencil moustache in a navy vest on the shoulder and the man with a pencil moustache in a navy vest closes eyes tight.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You need to hit the hay right now.",
+     "after": "the man with a pencil moustache in a navy vest gives a thumbs up while lying down in the booth."
+    },
+    {
+     "who": [
+      "pike_b36",
+      "maya_b36"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the man with a pencil moustache in a navy vest and the young woman with braids in a gray denim jacket jump onto a stack of soft hay bales and curl up together.; exactly two people",
+     "before": "the man with a pencil moustache in a navy vest and the young woman with braids in a gray denim jacket stand on the hay and stretch their arms wide.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Let us hit the hay and sleep.",
+     "after": "the man with a pencil moustache in a navy vest and the young woman with braids in a gray denim jacket blink slowly and rest their heads on the hay."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai777b": {
+   "idiom": "a photographic memory",
+   "hl": "I have a photographic memory",
+   "en": "the ability to remember things in exact detail",
+   "sense_en": "remembers things in exact detail",
+   "ask_en": "Can eyes work like a camera?",
+   "shots": [
+    {
+     "who": [
+      "jasper_b36",
+      "tilly_b36"
+     ],
+     "ref": null,
+     "img": "at the playground, the lanky boy with dark bangs in a red flannel outfit stands with arms wide while the wiry girl with a ponytail in royal blue athletic wear holds a large toy camera to the lanky boy with dark bangs in a red flannel outfit's eye as the lanky boy with dark bangs in a red flannel outfit freezes in a funny pose.; exactly two people",
+     "before": "the lanky boy with dark bangs in a red flannel outfit pretends to be a statue with a silly face while the wiry girl with a ponytail in royal blue athletic wear adjusts the toy camera.",
+     "voice": "a dry bored American teenage boy",
+     "en": "I have a photographic memory.",
+     "after": "the lanky boy with dark bangs in a red flannel outfit breaks the pose and laughs while the wiry girl with a ponytail in royal blue athletic wear lowers the camera."
+    },
+    {
+     "who": [
+      "jasper_b36",
+      "tilly_b36"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the lanky boy with dark bangs in a red flannel outfit points to a shelf where the wiry girl with a ponytail in royal blue athletic wear is stacking boxes while the lanky boy with dark bangs in a red flannel outfit mimics holding a giant picture in their hands.; exactly two people",
+     "before": "the lanky boy with dark bangs in a red flannel outfit looks at the shelf and then gestures with big open arms to show the whole view.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You remember everything you see.",
+     "after": "the lanky boy with dark bangs in a red flannel outfit nods enthusiastically and points at a specific box on the shelf."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl with a ponytail in royal blue athletic wear holds a bag of chips while the lanky boy with dark bangs in a red flannel outfit points at the exact spot on the shelf where the bag was originally placed.; exactly two people",
+     "before": "the wiry girl with a ponytail in royal blue athletic wear looks confused while the lanky boy with dark bangs in a red flannel outfit stands with a proud stance and points with a straight finger.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You saw my photographic memory in action.",
+     "after": "the wiry girl with a ponytail in royal blue athletic wear gasps in surprise and covers their mouth with both hands."
+    },
+    {
+     "who": [
+      "jasper_b36",
+      "tilly_b36",
+      "pepper_b36"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the lively parrot wearing a burgundy bandana balances a large colorful hat on its head while the lanky boy with dark bangs in a red flannel outfit points at the hat and the wiry girl with a ponytail in royal blue athletic wear smiles with hands on hips.; exactly two people and one parrot",
+     "before": "the lively parrot wearing a burgundy bandana tilts its head to the side while the lanky boy with dark bangs in a red flannel outfit leans in to show the hat clearly.",
+     "voice": "a dry bored American teenage boy",
+     "en": "That was a true photographic memory.",
+     "after": "the lively parrot wearing a burgundy bandana does a happy little wiggle while the lanky boy with dark bangs in a red flannel outfit and the wiry girl with a ponytail in royal blue athletic wear clap."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: Jasper says 'You saw my photographic memory in action,' but the scene shows Jasper pointing at the chips, implying *he* has the memory, not Tilly. The pronoun 'You' incorrectly addresses Tilly"
+   ]
+  }
+ },
+ "failed": {},
+ "held": {
+  "bai777d": {
+   "reason": "thầy quyết 15/12: giữ trong Book 36, không làm phim",
+   "idiom": "one over the eight"
+  },
+  "bai777c": {
+   "reason": "thầy quyết 15/12: giữ trong Book 36, không làm phim",
+   "idiom": "have a bun in the oven"
+  }
+ }
+}

@@ -13,10 +13,8 @@ export const runtime = "nodejs";
  * (see /send-codes POST). Also returns recipient stats so the confirm dialog
  * can show "X / Y sẽ nhận, Z bỏ qua vì thiếu email".
  */
-export async function GET(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

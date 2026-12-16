@@ -11,10 +11,8 @@ const GroupSchema = z.object({
 });
 
 /** PATCH — sửa tên / loại / khoá liên kết của nhóm */
-export async function PATCH(
-  req: NextRequest,
-  { params }: { params: { groupId: string } }
-) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ groupId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
@@ -36,10 +34,8 @@ export async function PATCH(
 }
 
 /** DELETE — xoá nhóm; bài giảng trong nhóm chỉ mất nhóm, không bị xoá */
-export async function DELETE(
-  _req: NextRequest,
-  { params }: { params: { groupId: string } }
-) {
+export async function DELETE(_req: NextRequest, props: { params: Promise<{ groupId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });

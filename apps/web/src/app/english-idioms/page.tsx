@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import IdiomsLanding from "@/components/IdiomsLanding";
 import JsonLd from "@/components/JsonLd";
+import { bookFileKey } from "@/lib/books";
+import { pickIdiomsVideos } from "@/lib/idiomsMedia";
+import { resolveKey } from "@/lib/storage-serve";
 import {
   IDIOMS_COPY,
   IDIOMS_LANDING_LANGUAGES,
@@ -13,9 +16,10 @@ import {
 import { SITE_URL, absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 // Trang giới thiệu khoá English Idioms; khoá nằm ở /catalog/english-idioms, sách lật ở /read/english-idioms.
-type Props = { searchParams: { lang?: string | string[] } };
+type Props = { searchParams: Promise<{ lang?: string | string[] }> };
 
-export function generateMetadata({ searchParams }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const lang = resolveIdiomsLang(searchParams.lang);
   const c = IDIOMS_COPY[lang];
   return pageMetadata({
@@ -67,10 +71,22 @@ function landingJsonLd(lang: IdiomsLang) {
   ];
 }
 
-export default function EnglishIdiomsPage({ searchParams }: Props) {
+/** Máy chủ này có video của sách lật trong kho không; hỏi kho tối đa 10 phút một lần, lỗi kho thì coi như không. */
+let stored: { at: number; yes: boolean } | null = null;
+async function hasStoredVideos(): Promise<boolean> {
+  if (!stored || Date.now() - stored.at > 600_000) {
+    const yes = await resolveKey(bookFileKey("english-idioms", "videos/song1.mp4")).then(Boolean, () => false);
+    stored = { at: Date.now(), yes };
+  }
+  return stored.yes;
+}
+
+export default async function EnglishIdiomsPage(props: Props) {
+  const searchParams = await props.searchParams;
   const lang = resolveIdiomsLang(searchParams.lang);
+  const videos = pickIdiomsVideos(Math.random, await hasStoredVideos());
   return (
-    <IdiomsLanding lang={lang}>
+    <IdiomsLanding lang={lang} videos={videos}>
       <JsonLd
         data={[
           breadcrumbJsonLd([

@@ -6,7 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** Lịch chung + lịch riêng từng lớp của một quiz (chỉ người sửa được khoá). */
-export async function GET(_req: Request, { params }: { params: { quizId: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -21,7 +22,8 @@ export async function GET(_req: Request, { params }: { params: { quizId: string 
 /**
  * Body: { sectionIds: string[], change: { mode: "inherit" } | { mode: "custom", opensAt: ISO | null, dueAt: ISO | null } }.
  */
-export async function PUT(req: Request, { params }: { params: { quizId: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);

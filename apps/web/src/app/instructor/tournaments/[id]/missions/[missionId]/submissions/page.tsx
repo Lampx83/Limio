@@ -45,11 +45,12 @@ type HackathonPayload = {
   assignmentSubmissionId?: string;
 };
 
-export default async function MissionSubmissionsPage({
-  params,
-}: {
-  params: { id: string; missionId: string };
-}) {
+export default async function MissionSubmissionsPage(
+  props: {
+    params: Promise<{ id: string; missionId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) {

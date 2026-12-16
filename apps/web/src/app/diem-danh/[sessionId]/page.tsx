@@ -15,7 +15,11 @@ function scanError(code: string | undefined): string | undefined {
   return Object.hasOwn(QR_ERROR_TEXT, code) ? QR_ERROR_TEXT[code as keyof typeof QR_ERROR_TEXT] : undefined;
 }
 
-export default async function QrStudentPage({ params, searchParams }: { params: { sessionId: string }; searchParams: { loi?: string } }) {
+export default async function QrStudentPage(
+  props: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ loi?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     const back = `/diem-danh/${params.sessionId}${searchParams.loi ? `?loi=${encodeURIComponent(searchParams.loi)}` : ""}`;

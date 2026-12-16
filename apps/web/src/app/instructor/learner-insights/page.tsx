@@ -8,11 +8,12 @@ export const dynamic = "force-dynamic";
 const WEAK_THRESHOLD = 0.4;
 const MASTERY_THRESHOLD = 0.9;
 
-export default async function LearnerInsightsPage({
-  searchParams,
-}: {
-  searchParams?: { course?: string };
-}) {
+export default async function LearnerInsightsPage(
+  props: {
+    searchParams?: Promise<{ course?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin?callbackUrl=/instructor/learner-insights");

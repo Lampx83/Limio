@@ -14,7 +14,10 @@ export const dynamic = "force-dynamic";
  * Ôn tập: câu từng làm sai quay lại theo lịch cách quãng (docs/tieu-chi/on-lai-cau-sai.md). Hàng đợi (core-feedback) chỉ
  * cho biết CÂU NÀO đến hạn; nội dung câu (không kèm đáp án) do core-lms dựng — hai module không import nhau nên trang này nối.
  */
-export default async function ReviewPage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
+export default async function ReviewPage(
+  props: { searchParams: Promise<Record<string, string | string[] | undefined>> }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/login?next=/me/on-tap");

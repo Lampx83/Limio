@@ -7,10 +7,8 @@ import { ACTIVITY_HARD_CAP, activityCap } from "@/lib/planLimit";
 
 export const runtime = "nodejs";
 
-export async function POST(
-  req: Request,
-  { params }: { params: { pollId: string } }
-) {
+export async function POST(req: Request, props: { params: Promise<{ pollId: string }> }) {
+  const params = await props.params;
   // Public endpoint — no login required (QR code voting from classroom)
   const session = await auth();
   const userId = session?.user?.id ?? null;

@@ -33,10 +33,8 @@ const Input = z.object({
 });
 
 // POST — instructor manually grades a MANUAL_REVIEW mission submission.
-export async function POST(
-  req: Request,
-  { params }: { params: { tournamentId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ tournamentId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

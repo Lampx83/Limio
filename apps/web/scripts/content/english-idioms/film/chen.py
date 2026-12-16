@@ -10,17 +10,24 @@ Cấu hình mỗi phim ở `<FILM_OUT>/chen/optNN.json` (không có tệp = phim
 `tep` là đường dẫn ảnh hoặc video (tương đối thì tính từ thư mục chen/); video giữ nguyên độ dài và tiếng của nó.
 """
 import json, math, os, shutil, struct, subprocess, wave
+try:
+    from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
+except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 SLOTS = ("dau", "sau1", "sau2", "sau3", "cuoi")
 BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 PLAIN = "/System/Library/Fonts/Supplemental/Arial.ttf"
 W, H, FPS = 1920, 1080, 24
-OUTENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2"]
+OUTENC = ["-c:v", "libx264", "-threads", str(THREADS), "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2"]
 
 
 def run(*a):
-    r = subprocess.run(a, capture_output=True, text=True)
+    with cpu_slot(os.path.basename(a[0])):
+        r = subprocess.run(a, capture_output=True, text=True)
     if r.returncode: raise SystemExit(" ".join(a[:8]) + "\n" + r.stderr[-1500:])
     return r.stdout
 

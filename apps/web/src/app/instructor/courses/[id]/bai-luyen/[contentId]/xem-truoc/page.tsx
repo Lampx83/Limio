@@ -15,7 +15,8 @@ export const metadata: Metadata = { title: "Xem trước bài luyện", ...NOIND
  * Xem trước Bài luyện đúng như học viên thấy (đoạn văn cạnh câu hỏi, kiểm tra từng câu) trên dữ liệu thật của khối. Không tạo buổi
  * luyện, không lưu đáp án, không ghi sự kiện (chấm qua `/api/practice-preview`).
  */
-export default async function PracticePreviewPage({ params }: { params: { id: string; contentId: string } }) {
+export default async function PracticePreviewPage(props: { params: Promise<{ id: string; contentId: string }> }) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/bai-luyen/${params.contentId}/xem-truoc`);

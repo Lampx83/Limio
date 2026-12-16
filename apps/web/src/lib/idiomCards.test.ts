@@ -33,6 +33,12 @@ describe("đọc một mục thành ngữ trong bài để làm thẻ", () => {
     expect(card.film).toBeNull();
   });
 
+  it("mục chưa có tranh (đang vẽ) vẫn ra thẻ, để mã QR in trên thẻ không dẫn tới trang lỗi", () => {
+    const card = parseIdiomSection(`<h3 id="muc-4-new">4. new one</h3><p><audio src="/say.mp4"></audio></p><p><strong>new one</strong> — a meaning.</p>`, "muc-4-new")!;
+    expect(card.name).toBe("new one");
+    expect(card.picture).toBe("");
+  });
+
   it("không thấy mục thì trả null", () => {
     expect(parseIdiomSection(HTML, "muc-9-khong-co")).toBeNull();
   });

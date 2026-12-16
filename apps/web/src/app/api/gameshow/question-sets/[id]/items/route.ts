@@ -5,7 +5,8 @@ import { QuestionItemInput } from "@/lib/gameshow/questionSetSchema";
 
 export const runtime = "nodejs";
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireQuestionSetOwner(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });

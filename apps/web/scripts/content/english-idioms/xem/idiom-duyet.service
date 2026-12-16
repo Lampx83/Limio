@@ -1,0 +1,12 @@
+# Trên 232: ~/.config/systemd/user/idiom-duyet.service (duyet-publish.sh chép và bật)
+[Unit]
+Description=Trang Duyet nhanh English Idioms tu cap nhat (gui phan doi sang 224)
+[Service]
+Environment=FILM_OUT=%h/idiom-film/out GENAI_LOCAL=1
+ExecStart=/usr/bin/python3 -u %h/idiom-duyet/code/duyet_auto.py --loop
+Restart=always
+RestartSec=300
+StandardOutput=append:%h/idiom-duyet/auto.log
+StandardError=append:%h/idiom-duyet/auto.log
+[Install]
+WantedBy=default.target

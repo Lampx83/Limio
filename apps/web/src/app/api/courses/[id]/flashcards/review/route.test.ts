@@ -26,7 +26,7 @@ const post = async (b: unknown, raw?: string) => {
       headers: { "content-type": "application/json" },
       body: raw ?? JSON.stringify(b),
     }),
-    { params: { id: COURSE } },
+    { params: Promise.resolve({ id: COURSE }) },
   );
 };
 

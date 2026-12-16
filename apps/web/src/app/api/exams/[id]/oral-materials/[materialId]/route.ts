@@ -9,8 +9,9 @@ export const runtime = "nodejs";
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: { id: string; materialId: string } },
+  props: { params: Promise<{ id: string; materialId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   try {

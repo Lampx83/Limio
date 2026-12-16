@@ -6,7 +6,8 @@ import { prisma } from "@feedbackme/db";
 
 export const runtime = "nodejs";
 
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   const check = await requireHostSession(params.id, userId);
   if (!check.ok) return Response.json({ error: check.error }, { status: check.status });

@@ -5,7 +5,8 @@ import { requireUserId } from "@/lib/session";
 export const runtime = "nodejs";
 
 /** Gợi ý user để thêm vào trường khi gõ email/tên. Phạm vi thấy được phụ thuộc vai trò, xem `suggestOrgMemberCandidates`. */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

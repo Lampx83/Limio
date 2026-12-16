@@ -11,7 +11,8 @@ export const runtime = "nodejs";
  * Mã tự nó cấp quyền vào khoá, nên: chỉ người sửa được khoá, mỗi lần xuất ghi một sự kiện (core-lms), và
  * `no-store` để proxy / trình duyệt không giữ lại bản sao danh sách mã.
  */
-export async function GET(req: Request, { params }: { params: { id: string; batchId: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string; batchId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const scope = new URL(req.url).searchParams.get("scope") === "all" ? "all" : "unused";

@@ -17,10 +17,8 @@ const MAX_BYTES = 5 * 1024 * 1024;
  * Body: multipart/form-data { file: <xlsx>, includeWarnings: "true"|"false" }
  * Returns: { imported, skippedError, skippedWarning, errors: [{rowNumber, errors[]}] }
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

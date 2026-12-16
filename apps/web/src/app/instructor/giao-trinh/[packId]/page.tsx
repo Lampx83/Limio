@@ -18,7 +18,8 @@ function kindsText(k: PackLessonKinds): string {
   return parts.join(" · ");
 }
 
-export default async function PackPreviewPage({ params }: { params: { packId: string } }) {
+export default async function PackPreviewPage(props: { params: Promise<{ packId: string }> }) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/instructor/giao-trinh/${params.packId}`);
 

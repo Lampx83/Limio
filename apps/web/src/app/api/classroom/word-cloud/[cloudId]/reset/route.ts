@@ -4,10 +4,8 @@ import { publish } from "@/lib/realtime/publisher";
 
 // Xoá toàn bộ submission của 1 word cloud, giữ nguyên cloud (id + prompt) để
 // giáo viên dạy nhiều lớp nhỏ dùng lại cùng 1 QR thay vì tạo cloud mới mỗi lớp.
-export async function POST(
-  req: Request,
-  { params }: { params: { cloudId: string } }
-) {
+export async function POST(req: Request, props: { params: Promise<{ cloudId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

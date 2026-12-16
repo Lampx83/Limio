@@ -25,7 +25,8 @@ const MAX_TEXT = 4_000;
  * runOralExamPreviewTurn), chỉ tính token AI của giáo viên. Chỉ người sửa được đề mới thử được.
  * SSE cùng khuôn với /oral-attempt/[attemptId]/turn: delta / done / error.
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return new Response("unauthorized", { status: 401 });
 

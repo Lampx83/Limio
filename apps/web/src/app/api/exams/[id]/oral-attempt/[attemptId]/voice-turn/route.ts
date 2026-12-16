@@ -37,8 +37,9 @@ export const runtime = "nodejs";
  */
 export async function POST(
   req: Request,
-  { params }: { params: { id: string; attemptId: string } },
+  props: { params: Promise<{ id: string; attemptId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

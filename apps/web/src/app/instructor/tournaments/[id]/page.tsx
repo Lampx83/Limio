@@ -51,11 +51,12 @@ function timeRelative(tournament: {
   return `Bắt đầu sau ${Math.floor(hours / 24)} ngày`;
 }
 
-export default async function TournamentDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function TournamentDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(`/signin?callbackUrl=/instructor/tournaments/${params.id}`);

@@ -93,11 +93,12 @@ function RankMedal({ rank, className = "h-4 w-4" }: { rank: number; className?: 
   return <Medal className={`${className} ${color}`} aria-label={`Hạng ${rank}`} />;
 }
 
-export default async function TournamentDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function TournamentDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   const now = new Date();
 

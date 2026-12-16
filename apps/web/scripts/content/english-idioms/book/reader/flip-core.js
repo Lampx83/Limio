@@ -206,5 +206,26 @@
   /** Dòng đang hát ở giây `t` (−1 nếu đang ở đoạn nhạc không lời). */
   const lineAt = (lines, t) => lines.findIndex((l) => t >= l.start - 0.2 && t < l.end + 0.6);
 
-  globalThis.FlipCore = { dictate, lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
+  /**
+   * Nối thành ngữ với nghĩa (trang «Guess first»). `pairs`: { hàng bên trái: hàng bên phải }; `pick`: đầu đang chọn { side: "l"|"r", i } hoặc null.
+   * Bấm một đầu rồi đầu bên kia thì nối (đầu nào đã có dây thì dây cũ bị thay, nên đổi ý chỉ cần chọn lại). Bấm lại đầu đang chọn:
+   * có dây thì gỡ dây, chưa có thì chỉ bỏ chọn. Không chấm đúng sai: trang này để đoán, đáp án nằm ở trang sau. Trả về trạng thái mới.
+   */
+  function matchTap(pairs, pick, side, i) {
+    const next = { ...pairs };
+    if (pick && pick.side !== side) {
+      const left = side === "l" ? i : pick.i, right = side === "r" ? i : pick.i;
+      for (const l of Object.keys(next).map(Number)) if (l === left || next[l] === right) delete next[l];
+      next[left] = right;
+      return { pairs: next, pick: null };
+    }
+    if (pick && pick.i === i) {
+      const left = side === "l" ? i : Object.keys(next).map(Number).find((l) => next[l] === i);
+      if (left !== undefined) delete next[left];
+      return { pairs: next, pick: null };
+    }
+    return { pairs: next, pick: { side, i } };
+  }
+
+  globalThis.FlipCore = { matchTap, dictate, lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
 })();

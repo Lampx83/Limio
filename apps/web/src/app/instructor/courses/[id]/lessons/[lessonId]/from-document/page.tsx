@@ -11,7 +11,8 @@ export const metadata = {
  * "Văn bản — AI hỗ trợ": tài liệu → dàn ý → (chốt) → bài học. Có bản nháp đang
  * mở cho bài này thì mở thẳng màn Dàn ý để làm tiếp.
  */
-export default async function FromDocumentPage({ params }: { params: { id: string; lessonId: string } }) {
+export default async function FromDocumentPage(props: { params: Promise<{ id: string; lessonId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) redirect(`/signin?callbackUrl=/instructor/courses/${params.id}`);
   let info;

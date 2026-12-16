@@ -15,7 +15,7 @@ vi.mock("@feedbackme/core-lms", async (importActual) => {
   return { ...actual, assertCanManageCourseSales, exportBatchCodesCsv };
 });
 
-const ctx = { params: { id: "c-1", batchId: "b-1" } };
+const ctx = { params: Promise.resolve({ id: "c-1", batchId: "b-1" }) };
 const get = (qs = "") =>
   import("./route").then(({ GET }) => GET(new Request(`http://x/api/courses/c-1/access-code-batches/b-1/export${qs}`), ctx));
 

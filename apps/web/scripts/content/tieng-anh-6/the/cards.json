@@ -1,0 +1,938 @@
+{
+ "1": {
+  "title": "Thẻ từ vựng Unit 1",
+  "readingLabel": "IPA",
+  "items": [
+   {
+    "id": "d0dbae40-dee2-50a8-9e5b-fc6f72a11ce2",
+    "term": "activity",
+    "reading": "/ækˈtɪvəti/",
+    "meaning": "hoạt động",
+    "note": "danh từ",
+    "example": "My favourite school activity is playing football.",
+    "exampleMeaning": "Hoạt động trường học yêu thích của tôi là chơi bóng đá."
+   },
+   {
+    "id": "a732bfc6-3255-5cd7-8b9c-8544a6dcba79",
+    "term": "art",
+    "reading": "/ɑːt/",
+    "meaning": "môn mỹ thuật, nghệ thuật",
+    "note": "danh từ",
+    "example": "We have an art lesson on Monday.",
+    "exampleMeaning": "Chúng tôi có tiết Mỹ thuật vào thứ Hai."
+   },
+   {
+    "id": "2f37a655-9216-5938-b045-09706155c0b4",
+    "term": "boarding school",
+    "reading": "/ˈbɔːdɪŋ skuːl/",
+    "meaning": "trường nội trú",
+    "note": "danh từ",
+    "example": "My friend lives in a boarding school.",
+    "exampleMeaning": "Bạn của tôi sống ở một trường nội trú."
+   },
+   {
+    "id": "275107c6-e357-5a74-b476-1e9d5f3a2745",
+    "term": "calculator",
+    "reading": "/ˈkælkjuleɪtə/",
+    "meaning": "máy tính bỏ túi",
+    "note": "danh từ",
+    "example": "I use a calculator for maths.",
+    "exampleMeaning": "Tôi dùng máy tính bỏ túi cho môn Toán."
+   },
+   {
+    "id": "3ff8e4ea-34ab-548b-83ff-3404a110d663",
+    "term": "classmate",
+    "reading": "/ˈklɑːsmeɪt/",
+    "meaning": "bạn cùng lớp",
+    "note": "danh từ",
+    "example": "This is my new classmate.",
+    "exampleMeaning": "Đây là bạn cùng lớp mới của tôi."
+   },
+   {
+    "id": "021ec8b8-ea92-5334-b739-053dce1652cf",
+    "term": "compass",
+    "reading": "/ˈkʌmpəs/",
+    "meaning": "com-pa vẽ hình",
+    "note": "danh từ",
+    "example": "I need a compass for drawing circles.",
+    "exampleMeaning": "Tôi cần com-pa để vẽ hình tròn."
+   },
+   {
+    "id": "c750fb1d-87c4-549a-a85a-a3190d86ada7",
+    "term": "favourite",
+    "reading": "/ˈfeɪvərɪt/",
+    "meaning": "yêu thích nhất",
+    "note": "tính từ",
+    "example": "My favourite subject is science.",
+    "exampleMeaning": "Môn học yêu thích của tôi là Khoa học."
+   },
+   {
+    "id": "9abc944f-3d32-5b6a-91f4-bb4bc6802923",
+    "term": "help",
+    "reading": "/help/",
+    "meaning": "sự giúp đỡ; giúp đỡ",
+    "note": "danh từ, động từ",
+    "example": "Can you help me with my homework?",
+    "exampleMeaning": "Bạn có thể giúp tôi làm bài tập về nhà không?"
+   },
+   {
+    "id": "1cc90c6f-7c89-5946-ac1f-f95066f7cae6",
+    "term": "international",
+    "reading": "/ˌɪntəˈnæʃnəl/",
+    "meaning": "mang tính quốc tế",
+    "note": "tính từ",
+    "example": "This is an international school.",
+    "exampleMeaning": "Đây là một trường quốc tế."
+   },
+   {
+    "id": "be71e574-9949-5e48-87c7-7e8d7686c225",
+    "term": "interview",
+    "reading": "/ˈɪntəvjuː/",
+    "meaning": "cuộc phỏng vấn; phỏng vấn",
+    "note": "danh từ, động từ",
+    "example": "The teacher does an interview with new students.",
+    "exampleMeaning": "Giáo viên phỏng vấn học sinh mới."
+   },
+   {
+    "id": "7cb8e14d-f7a4-544c-b728-d0d4f1321ae8",
+    "term": "knock",
+    "reading": "/nɒk/",
+    "meaning": "gõ (cửa)",
+    "note": "động từ",
+    "example": "Please knock on the door before you enter.",
+    "exampleMeaning": "Làm ơn hãy gõ cửa trước khi vào."
+   },
+   {
+    "id": "356a9736-78b3-579b-9987-8c4e1c9026fe",
+    "term": "remember",
+    "reading": "/rɪˈmembə/",
+    "meaning": "nhớ",
+    "note": "động từ",
+    "example": "I remember my first day at school.",
+    "exampleMeaning": "Tôi nhớ ngày đầu tiên đi học."
+   },
+   {
+    "id": "95c996a1-b573-597a-b5b5-902da379d33e",
+    "term": "share",
+    "reading": "/ʃeə/",
+    "meaning": "chia sẻ",
+    "note": "động từ",
+    "example": "We share our pencils in class.",
+    "exampleMeaning": "Chúng tôi chia sẻ bút chì của mình trong lớp."
+   },
+   {
+    "id": "67322e70-a5f7-52aa-8c5c-b4234e824ff2",
+    "term": "smart",
+    "reading": "/smɑːt/",
+    "meaning": "bảnh bao, gọn gàng",
+    "note": "tính từ",
+    "example": "You look smart in your uniform.",
+    "exampleMeaning": "Bạn trông bảnh bao trong bộ đồng phục."
+   },
+   {
+    "id": "eb0b9525-ac5f-5062-9092-2485854d1e31",
+    "term": "swimming pool",
+    "reading": "/ˈswɪmɪŋ puːl/",
+    "meaning": "bể bơi",
+    "note": "danh từ",
+    "example": "The school has a swimming pool.",
+    "exampleMeaning": "Trường học có một bể bơi."
+   }
+  ]
+ },
+ "2": {
+  "title": "Thẻ từ vựng Unit 2",
+  "readingLabel": "IPA",
+  "items": [
+   {
+    "id": "e089b934-a193-54c9-8502-2bcc69b0d836",
+    "term": "between",
+    "reading": "/bɪˈtwiːn/",
+    "meaning": "ở giữa (hai vật)",
+    "note": "giới từ",
+    "example": "The cat is between the two chairs.",
+    "exampleMeaning": "Con mèo ở giữa hai chiếc ghế."
+   },
+   {
+    "id": "6ad11846-977e-5905-b6b0-b98b5716162a",
+    "term": "chest of drawers",
+    "reading": "/ˌtʃest əv ˈdrɔːz/",
+    "meaning": "tủ có ngăn kéo",
+    "note": "danh từ",
+    "example": "There is a chest of drawers in my bedroom.",
+    "exampleMeaning": "Có một tủ ngăn kéo trong phòng ngủ của tôi."
+   },
+   {
+    "id": "e9a6ccc2-ae11-542b-82c9-8e0a2772479d",
+    "term": "cooker",
+    "reading": "/ˈkʊkə/",
+    "meaning": "bếp nấu",
+    "note": "danh từ",
+    "example": "My mum cooks food on the cooker.",
+    "exampleMeaning": "Mẹ tôi nấu ăn trên bếp nấu."
+   },
+   {
+    "id": "ff9d1ecc-9272-5d2e-9513-f62d954ba427",
+    "term": "country house",
+    "reading": "/ˌkʌntri ˈhaʊs/",
+    "meaning": "nhà ở vùng quê",
+    "note": "danh từ",
+    "example": "We visit my grandparents in a country house.",
+    "exampleMeaning": "Chúng tôi thăm ông bà ở một nhà ở vùng quê."
+   },
+   {
+    "id": "bdd9db55-52c8-51c8-949d-c38afd5c1556",
+    "term": "crazy",
+    "reading": "/ˈkreɪzi/",
+    "meaning": "kỳ lạ, điên rồ",
+    "note": "tính từ",
+    "example": "That is a crazy house with a round door.",
+    "exampleMeaning": "Đó là một ngôi nhà kỳ lạ có cửa hình tròn."
+   },
+   {
+    "id": "04a39926-1159-52c6-9710-6d0894096744",
+    "term": "cupboard",
+    "reading": "/ˈkʌbəd/",
+    "meaning": "tủ đựng bát đĩa, quần áo",
+    "note": "danh từ",
+    "example": "Put the plates in the cupboard.",
+    "exampleMeaning": "Hãy đặt những cái đĩa vào tủ đựng bát đĩa."
+   },
+   {
+    "id": "b201939c-4e1c-56d9-aedc-f7f59f2b24ac",
+    "term": "department store",
+    "reading": "/dɪˈpɑːtmənt stɔː/",
+    "meaning": "cửa hàng bách hoá",
+    "note": "danh từ",
+    "example": "We buy new furniture at the department store.",
+    "exampleMeaning": "Chúng tôi mua đồ đạc mới ở cửa hàng bách hóa."
+   },
+   {
+    "id": "dfc1100c-fef7-5c4e-9d33-036807f4c72a",
+    "term": "dishwasher",
+    "reading": "/ˈdɪʃwɒʃə/",
+    "meaning": "máy rửa bát",
+    "note": "danh từ",
+    "example": "The dishwasher cleans the dirty plates.",
+    "exampleMeaning": "Máy rửa bát rửa sạch những cái đĩa bẩn."
+   },
+   {
+    "id": "13351847-8355-507e-9c9e-6a1509cc4ebb",
+    "term": "flat",
+    "reading": "/flæt/",
+    "meaning": "căn hộ",
+    "note": "danh từ",
+    "example": "We live in a small flat in the city.",
+    "exampleMeaning": "Chúng tôi sống trong một căn hộ nhỏ ở thành phố."
+   },
+   {
+    "id": "7db04aa8-5a56-5c53-84e7-2f0ba6b1f24c",
+    "term": "furniture",
+    "reading": "/ˈfɜːnɪtʃə/",
+    "meaning": "đồ đạc trong nhà",
+    "note": "danh từ",
+    "example": "This room has too much furniture.",
+    "exampleMeaning": "Phòng này có quá nhiều đồ đạc."
+   },
+   {
+    "id": "cbb1320b-f1b2-5e2e-a92c-2c4e234e01ed",
+    "term": "hall",
+    "reading": "/hɔːl/",
+    "meaning": "sảnh, phòng lớn",
+    "note": "danh từ",
+    "example": "The big hall is near the front door.",
+    "exampleMeaning": "Sảnh lớn ở gần cửa trước."
+   },
+   {
+    "id": "4bcc5136-54cb-52e3-8817-8b0c62ff1f18",
+    "term": "in front of",
+    "reading": "/ɪn frʌnt əv/",
+    "meaning": "ở phía trước",
+    "note": "giới từ",
+    "example": "The sofa is in front of the television.",
+    "exampleMeaning": "Chiếc sofa ở phía trước tivi."
+   },
+   {
+    "id": "2746bdc5-1a3f-58de-b286-5815c350cc8f",
+    "term": "next to",
+    "reading": "/ˈnekst tə/",
+    "meaning": "bên cạnh",
+    "note": "giới từ",
+    "example": "My bed is next to the desk.",
+    "exampleMeaning": "Giường của tôi ở bên cạnh bàn học."
+   },
+   {
+    "id": "407693c7-805d-5319-a132-b641acc36997",
+    "term": "shelf",
+    "reading": "/ʃelf/",
+    "meaning": "kệ, giá",
+    "note": "danh từ",
+    "example": "There are many books on the shelf.",
+    "exampleMeaning": "Có nhiều sách trên kệ."
+   },
+   {
+    "id": "7eb5f765-f5f4-5e9c-a0ec-77e8c29fc4fd",
+    "term": "sink",
+    "reading": "/sɪŋk/",
+    "meaning": "bồn rửa bát",
+    "note": "danh từ",
+    "example": "Wash your hands in the sink.",
+    "exampleMeaning": "Rửa tay trong bồn rửa bát."
+   },
+   {
+    "id": "f739d069-53c1-5ae3-a796-2cf4c2aacd77",
+    "term": "strange",
+    "reading": "/streɪndʒ/",
+    "meaning": "kỳ lạ",
+    "note": "tính từ",
+    "example": "The shape of the house is very strange.",
+    "exampleMeaning": "Hình dạng của ngôi nhà rất kỳ lạ."
+   },
+   {
+    "id": "c38fc92c-49bd-5425-ba0a-eef13978831c",
+    "term": "town house",
+    "reading": "/ˈtaʊn haʊs/",
+    "meaning": "nhà phố",
+    "note": "danh từ",
+    "example": "They live in a town house near the park.",
+    "exampleMeaning": "Họ sống trong một nhà phố gần công viên."
+   },
+   {
+    "id": "9531e78d-d54a-5e14-8d33-553c01e9d050",
+    "term": "wardrobe",
+    "reading": "/ˈwɔːdrəʊb/",
+    "meaning": "tủ đựng quần áo",
+    "note": "danh từ",
+    "example": "My clothes are in the wardrobe.",
+    "exampleMeaning": "Quần áo của tôi ở trong tủ đựng quần áo."
+   }
+  ]
+ },
+ "3": {
+  "title": "Thẻ từ vựng Unit 3",
+  "readingLabel": "IPA",
+  "items": [
+   {
+    "id": "4250b1fa-9bfc-5f42-8a62-b9af3983cde0",
+    "term": "active",
+    "reading": "/ˈæktɪv/",
+    "meaning": "hăng hái, năng động",
+    "note": "tính từ",
+    "example": "Linh is very active and plays football every day.",
+    "exampleMeaning": "Linh rất năng động và chơi bóng đá mỗi ngày."
+   },
+   {
+    "id": "0c4ebace-2f4e-56bd-a16a-ba5bd6f7ab11",
+    "term": "appearance",
+    "reading": "/əˈpɪərəns/",
+    "meaning": "bề ngoài, ngoại hình",
+    "note": "danh từ",
+    "example": "What is your friend's appearance like?",
+    "exampleMeaning": "Bạn của bạn trông như thế nào?"
+   },
+   {
+    "id": "84a1720b-2c34-5e4a-b9be-42598834bb0c",
+    "term": "careful",
+    "reading": "/ˈkeəfl/",
+    "meaning": "cẩn thận",
+    "note": "tính từ",
+    "example": "Long is careful when he draws a picture.",
+    "exampleMeaning": "Long rất cẩn thận khi anh ấy vẽ một bức tranh."
+   },
+   {
+    "id": "7f827ca1-3956-5aca-b435-b5ae99091058",
+    "term": "caring",
+    "reading": "/ˈkeərɪŋ/",
+    "meaning": "chu đáo, biết quan tâm",
+    "note": "tính từ",
+    "example": "She is a caring friend who helps others.",
+    "exampleMeaning": "Cô ấy là một người bạn chu đáo biết giúp đỡ người khác."
+   },
+   {
+    "id": "f6755d2e-6b24-5c58-9d7c-3dc636f9490e",
+    "term": "cheek",
+    "reading": "/tʃiːk/",
+    "meaning": "má",
+    "note": "danh từ",
+    "example": "Her cheek is red.",
+    "exampleMeaning": "Má của cô ấy đỏ."
+   },
+   {
+    "id": "c13dbd2f-e557-5c4b-bedd-7244a208226e",
+    "term": "clever",
+    "reading": "/ˈklevə/",
+    "meaning": "thông minh, lanh lợi",
+    "note": "tính từ",
+    "example": "Long is clever and learns things quickly.",
+    "exampleMeaning": "Long rất thông minh và học những điều mới nhanh chóng."
+   },
+   {
+    "id": "eab3e111-8f3f-5bd9-b5f7-8463e12d64ec",
+    "term": "confident",
+    "reading": "/ˈkɒnfɪdənt/",
+    "meaning": "tự tin",
+    "note": "tính từ",
+    "example": "Linh is confident when she speaks English.",
+    "exampleMeaning": "Linh rất tự tin khi cô ấy nói tiếng Anh."
+   },
+   {
+    "id": "53de987e-ce85-5286-af16-d9beb6228f92",
+    "term": "creative",
+    "reading": "/kriˈeɪtɪv/",
+    "meaning": "sáng tạo",
+    "note": "tính từ",
+    "example": "She is creative and has lots of new ideas.",
+    "exampleMeaning": "Bạn ấy sáng tạo và có nhiều ý tưởng mới."
+   },
+   {
+    "id": "426aef99-495f-5699-96ee-07d4c1a51d62",
+    "term": "friendly",
+    "reading": "/ˈfrendli/",
+    "meaning": "thân thiện",
+    "note": "tính từ",
+    "example": "The kids are friendly at the summer camp.",
+    "exampleMeaning": "Các bạn nhỏ đều thân thiện ở trại hè."
+   },
+   {
+    "id": "9cb80b8c-2a3c-5247-87ae-a07fdbd6e2d9",
+    "term": "funny",
+    "reading": "/ˈfʌni/",
+    "meaning": "hài hước, buồn cười",
+    "note": "tính từ",
+    "example": "Long tells a funny story to make us laugh.",
+    "exampleMeaning": "Long kể một câu chuyện hài hước để khiến chúng tôi cười."
+   },
+   {
+    "id": "a1d8667e-0ccd-53d8-90c3-4f4f48aa11ae",
+    "term": "hard-working",
+    "reading": "/ˌhɑːd ˈwɜːkɪŋ/",
+    "meaning": "chăm chỉ",
+    "note": "tính từ",
+    "example": "Linh is hard-working and does her homework first.",
+    "exampleMeaning": "Linh rất chăm chỉ và làm bài tập về nhà trước."
+   },
+   {
+    "id": "b25dbe97-ca39-5589-b7d0-829f02f8835e",
+    "term": "kind",
+    "reading": "/kaɪnd/",
+    "meaning": "tốt bụng",
+    "note": "tính từ",
+    "example": "He is kind and shares his biscuit with me.",
+    "exampleMeaning": "Anh ấy tốt bụng và chia sẻ chiếc bánh quy của mình với tôi."
+   },
+   {
+    "id": "89acb7f5-486a-549a-be33-15572fcfdfe1",
+    "term": "loving",
+    "reading": "/ˈlʌvɪŋ/",
+    "meaning": "giàu tình thương",
+    "note": "tính từ",
+    "example": "She is a loving person who cares about her family.",
+    "exampleMeaning": "Cô ấy là một người giàu tình thương và quan tâm đến gia đình mình."
+   },
+   {
+    "id": "5e633ebf-5525-595c-8432-64935aa94e12",
+    "term": "personality",
+    "reading": "/ˌpɜːsəˈnæləti/",
+    "meaning": "tính cách",
+    "note": "danh từ",
+    "example": "What is your best friend's personality like?",
+    "exampleMeaning": "Tính cách của bạn thân nhất của bạn là như thế nào?"
+   },
+   {
+    "id": "fe1c3748-9e6d-5d02-8d9c-292ba6406ca7",
+    "term": "shoulder",
+    "reading": "/ˈʃəʊldə/",
+    "meaning": "vai",
+    "note": "danh từ",
+    "example": "He puts his hand on my shoulder.",
+    "exampleMeaning": "Anh ấy đặt tay lên vai tôi."
+   },
+   {
+    "id": "4efc524c-34ee-54e4-935d-e177938e18da",
+    "term": "shy",
+    "reading": "/ʃaɪ/",
+    "meaning": "nhút nhát, e thẹn",
+    "note": "tính từ",
+    "example": "Linh is a little shy when she meets new people.",
+    "exampleMeaning": "Linh hơi nhút nhát khi cô ấy gặp người mới."
+   },
+   {
+    "id": "64ac0ac2-040a-5fed-9980-342f28ad04dc",
+    "term": "slim",
+    "reading": "/slɪm/",
+    "meaning": "mảnh mai, thanh mảnh",
+    "note": "tính từ",
+    "example": "She is slim and tall.",
+    "exampleMeaning": "Cô ấy mảnh mai và cao."
+   }
+  ]
+ },
+ "4": {
+  "title": "Thẻ từ vựng Unit 4",
+  "readingLabel": "IPA",
+  "items": [
+   {
+    "id": "7c833613-636e-51a8-a8c2-7d2aba82323b",
+    "term": "art gallery",
+    "reading": "/ɑːt ˈɡæləri/",
+    "meaning": "phòng trưng bày tác phẩm nghệ thuật",
+    "note": "danh từ",
+    "example": "Kim loves the art gallery in the town centre.",
+    "exampleMeaning": "Kim rất thích phòng trưng bày tác phẩm nghệ thuật ở trung tâm thị trấn."
+   },
+   {
+    "id": "d3f2695a-4608-5d5c-87ae-1ef3bcd7a90e",
+    "term": "busy",
+    "reading": "/ˈbɪzi/",
+    "meaning": "nhộn nhịp, náo nhiệt",
+    "note": "tính từ",
+    "example": "The street is very busy at 5 p.m.",
+    "exampleMeaning": "Con đường rất nhộn nhịp lúc 5 giờ chiều."
+   },
+   {
+    "id": "4b778c89-c191-508b-a034-a59bd008b0d6",
+    "term": "cathedral",
+    "reading": "/kəˈθiːdrəl/",
+    "meaning": "nhà thờ lớn",
+    "note": "danh từ",
+    "example": "The big cathedral is near the square.",
+    "exampleMeaning": "Nhà thờ lớn nằm gần quảng trường."
+   },
+   {
+    "id": "4fc28c45-6049-5e32-86f2-911fe10d7049",
+    "term": "cross",
+    "reading": "/krɒs/",
+    "meaning": "đi ngang qua, băng qua",
+    "note": "động từ",
+    "example": "Please cross the road carefully.",
+    "exampleMeaning": "Hãy băng qua con đường cẩn thận."
+   },
+   {
+    "id": "e57dca93-d4b3-57fd-a4e7-debe08240067",
+    "term": "dislike",
+    "reading": "/dɪsˈlaɪk/",
+    "meaning": "không thích, ghét",
+    "note": "động từ",
+    "example": "Bao dislikes the noisy cafe.",
+    "exampleMeaning": "Bao không thích quán cà phê ồn ào."
+   },
+   {
+    "id": "b8262d76-a4b3-52db-9356-37b090ba298f",
+    "term": "famous",
+    "reading": "/ˈfeɪməs/",
+    "meaning": "nổi tiếng",
+    "note": "tính từ",
+    "example": "This is a famous park.",
+    "exampleMeaning": "Đây là một công viên nổi tiếng."
+   },
+   {
+    "id": "36932fdc-0cc9-5a13-8756-d50396db9724",
+    "term": "faraway",
+    "reading": "/ˈfɑːrəweɪ/",
+    "meaning": "xa xôi",
+    "note": "tính từ",
+    "example": "They live in a faraway village.",
+    "exampleMeaning": "Họ sống ở một ngôi làng xa xôi."
+   },
+   {
+    "id": "b4998186-dffe-5217-98e0-f6e16ff22748",
+    "term": "finally",
+    "reading": "/ˈfaɪnəli/",
+    "meaning": "cuối cùng",
+    "note": "trạng từ",
+    "example": "Finally, we arrive at the station.",
+    "exampleMeaning": "Cuối cùng, chúng tôi đến ga tàu."
+   },
+   {
+    "id": "a3c5144e-a2c9-5116-b2db-abaea4a2e63f",
+    "term": "narrow",
+    "reading": "/ˈnærəʊ/",
+    "meaning": "hẹp, chật hẹp",
+    "note": "tính từ",
+    "example": "The street is narrow and old.",
+    "exampleMeaning": "Con đường hẹp và cũ."
+   },
+   {
+    "id": "6d73d45a-4259-5873-bf9a-2a28f25e870a",
+    "term": "outdoor",
+    "reading": "/ˈaʊtdɔː/",
+    "meaning": "ngoài trời",
+    "note": "tính từ",
+    "example": "We like outdoor activities in the park.",
+    "exampleMeaning": "Chúng tôi thích các hoạt động ngoài trời trong công viên."
+   },
+   {
+    "id": "39a8a680-9b94-5457-a907-8fb239d6f22e",
+    "term": "railway station",
+    "reading": "/ˈreɪlweɪ ˈsteɪʃn/",
+    "meaning": "ga tàu hoả",
+    "note": "danh từ",
+    "example": "The railway station is next to the bank.",
+    "exampleMeaning": "Ga tàu hoả nằm cạnh ngân hàng."
+   },
+   {
+    "id": "d97a1d21-01f1-5ea5-abc0-bb4afad20503",
+    "term": "sandy",
+    "reading": "/ˈsændi/",
+    "meaning": "có cát, phủ cát",
+    "note": "tính từ",
+    "example": "The beach is sandy and clean.",
+    "exampleMeaning": "Bãi biển có cát và sạch."
+   },
+   {
+    "id": "09b9edbb-23a6-5f72-98f3-8f08a19ca3fd",
+    "term": "square",
+    "reading": "/skweə/",
+    "meaning": "quảng trường",
+    "note": "danh từ",
+    "example": "There is a big square in the centre.",
+    "exampleMeaning": "Có một quảng trường lớn ở trung tâm."
+   },
+   {
+    "id": "1fbf2ca6-d7a8-5cd1-95cd-4a2ed6e2dd1a",
+    "term": "suburb",
+    "reading": "/ˈsʌbɜːb/",
+    "meaning": "khu vực ngoại ô",
+    "note": "danh từ",
+    "example": "They live in a quiet suburb.",
+    "exampleMeaning": "Họ sống ở một khu vực ngoại ô yên tĩnh."
+   },
+   {
+    "id": "e4e6b0d0-ab77-5be7-8308-dc38cb14e643",
+    "term": "turning",
+    "reading": "/ˈtɜːnɪŋ/",
+    "meaning": "chỗ ngoặt, chỗ rẽ",
+    "note": "danh từ",
+    "example": "Take the second turning on the left.",
+    "exampleMeaning": "Hãy rẽ ở chỗ rẽ thứ hai bên trái."
+   },
+   {
+    "id": "5bc3e58b-49d5-5e70-a161-045845053aee",
+    "term": "workshop",
+    "reading": "/ˈwɜːkʃɒp/",
+    "meaning": "phân xưởng (sản xuất, sửa chữa)",
+    "note": "danh từ",
+    "example": "The workshop is in the factory.",
+    "exampleMeaning": "Phân xưởng nằm trong nhà máy."
+   }
+  ]
+ },
+ "5": {
+  "title": "Thẻ từ vựng Unit 5",
+  "readingLabel": "IPA",
+  "items": [
+   {
+    "id": "128a7553-14a9-5cf1-85f8-60d9f21d3fcb",
+    "term": "amazing",
+    "reading": "/əˈmeɪzɪŋ/",
+    "meaning": "tuyệt vời, đáng kinh ngạc",
+    "note": "tính từ",
+    "example": "Ha Long Bay is an amazing natural wonder.",
+    "exampleMeaning": "Hạ Long Bay là một kỳ quan thiên nhiên tuyệt vời."
+   },
+   {
+    "id": "d1cc31e9-a085-52d6-bff0-1e7df2fed500",
+    "term": "backpack",
+    "reading": "/ˈbækpæk/",
+    "meaning": "ba lô",
+    "note": "danh từ",
+    "example": "Duc puts his map in his backpack.",
+    "exampleMeaning": "Duc đặt bản đồ của mình vào trong ba lô."
+   },
+   {
+    "id": "047eabd8-544a-53fe-8f25-bf6ee0f42935",
+    "term": "boat",
+    "reading": "/bəʊt/",
+    "meaning": "con thuyền",
+    "note": "danh từ",
+    "example": "We take a boat to see the islands.",
+    "exampleMeaning": "Chúng tôi đi thuyền để xem các hòn đảo."
+   },
+   {
+    "id": "4afc3f51-f0ab-5b42-8856-9aaccd211f4a",
+    "term": "compass",
+    "reading": "/ˈkʌmpəs/",
+    "meaning": "la bàn",
+    "note": "danh từ",
+    "example": "The compass shows us the north direction.",
+    "exampleMeaning": "La bàn chỉ cho chúng ta hướng bắc."
+   },
+   {
+    "id": "62ce3fa6-9f43-5f65-a156-b2b050a8f702",
+    "term": "desert",
+    "reading": "/ˈdezət/",
+    "meaning": "sa mạc",
+    "note": "danh từ",
+    "example": "There is no desert in Vietnam.",
+    "exampleMeaning": "Không có sa mạc ở Việt Nam."
+   },
+   {
+    "id": "5d2b47cc-952f-52b5-828f-4e0baa31d2fc",
+    "term": "island",
+    "reading": "/ˈaɪlənd/",
+    "meaning": "đảo, hòn đảo",
+    "note": "danh từ",
+    "example": "Cat Ba is a beautiful island.",
+    "exampleMeaning": "Cát Bà là một hòn đảo xinh đẹp."
+   },
+   {
+    "id": "f44414dc-698a-5e7c-806f-d2613d19f0ad",
+    "term": "join in",
+    "reading": "/dʒɔɪn ɪn/",
+    "meaning": "tham gia",
+    "note": "động từ",
+    "example": "We are playing a game. Do you want to join in?",
+    "exampleMeaning": "Chúng mình đang chơi trò chơi. Bạn có muốn tham gia không?"
+   },
+   {
+    "id": "d7b57df9-8d0e-56ec-9ee5-57dc231a86a5",
+    "term": "landscape",
+    "reading": "/ˈlændskeɪp/",
+    "meaning": "phong cảnh",
+    "note": "danh từ",
+    "example": "The landscape of Phong Nha is very beautiful.",
+    "exampleMeaning": "Phong cảnh của Phong Nha rất đẹp."
+   },
+   {
+    "id": "4202564e-314e-55fd-9757-43fa6f3ba5a3",
+    "term": "litter",
+    "reading": "/ˈlɪtə/",
+    "meaning": "vứt rác bừa bãi",
+    "note": "động từ",
+    "example": "We must not litter in the national park.",
+    "exampleMeaning": "Chúng ta không được vứt rác bừa bãi trong công viên quốc gia."
+   },
+   {
+    "id": "d99b765d-9e4a-55a4-91c4-099b9d7bd0df",
+    "term": "man-made",
+    "reading": "/ˌmæn ˈmeɪd/",
+    "meaning": "nhân tạo",
+    "note": "tính từ",
+    "example": "The bridge is a man-made wonder.",
+    "exampleMeaning": "Cây cầu là một kỳ quan nhân tạo."
+   },
+   {
+    "id": "5a24a4a0-9542-5aa5-a247-82fb2d55dfdc",
+    "term": "mount",
+    "reading": "/maʊnt/",
+    "meaning": "núi, đồi, đỉnh",
+    "note": "danh từ",
+    "example": "Mount Fansipan is the highest mountain.",
+    "exampleMeaning": "Đỉnh Fansipan là ngọn núi cao nhất."
+   },
+   {
+    "id": "e85d7f40-44ee-5d55-8438-dc6d8d649372",
+    "term": "mountain range",
+    "reading": "/ˈmaʊntən reɪndʒ/",
+    "meaning": "dãy núi",
+    "note": "danh từ",
+    "example": "The Hoang Lien Son is a long mountain range.",
+    "exampleMeaning": "Hoàng Liên Sơn là một dãy núi dài."
+   },
+   {
+    "id": "e8308e5c-d064-5351-ae83-d2e9decd064b",
+    "term": "natural wonder",
+    "reading": "/ˈnætʃrəl ˈwʌndə/",
+    "meaning": "kỳ quan thiên nhiên",
+    "note": "danh từ",
+    "example": "Vietnam has many natural wonders.",
+    "exampleMeaning": "Việt Nam có nhiều kỳ quan thiên nhiên."
+   },
+   {
+    "id": "32ef499c-b01e-551e-ac6c-36078dd92126",
+    "term": "plaster",
+    "reading": "/ˈplɑːstə/",
+    "meaning": "băng gạc y tế",
+    "note": "danh từ",
+    "example": "You need a plaster if you hurt your foot.",
+    "exampleMeaning": "Bạn cần một miếng băng gạc nếu làm đau chân."
+   },
+   {
+    "id": "5d0542d3-7d14-59ae-84a7-84c37ebcd06a",
+    "term": "rock",
+    "reading": "/rɒk/",
+    "meaning": "tảng đá, phiến đá",
+    "note": "danh từ",
+    "example": "There are big rocks near the waterfall.",
+    "exampleMeaning": "Có những tảng đá lớn gần thác nước."
+   },
+   {
+    "id": "ee4458a2-1282-5ae8-8b9e-ed8848861491",
+    "term": "show",
+    "reading": "/ʃəʊ/",
+    "meaning": "buổi trình diễn; trình diễn",
+    "note": "danh từ, động từ",
+    "example": "The light show is very exciting.",
+    "exampleMeaning": "Buổi trình diễn ánh sáng rất thú vị."
+   },
+   {
+    "id": "78095bf0-191b-5125-9df7-8e664de94ead",
+    "term": "suncream",
+    "reading": "/ˈsʌnkriːm/",
+    "meaning": "kem chống nắng",
+    "note": "danh từ",
+    "example": "Put on suncream before you go out.",
+    "exampleMeaning": "Bôi kem chống nắng trước khi ra ngoài."
+   },
+   {
+    "id": "89376565-5454-575b-936f-ee19a0075be1",
+    "term": "waterfall",
+    "reading": "/ˈwɔːtəfɔːl/",
+    "meaning": "thác nước",
+    "note": "danh từ",
+    "example": "Ban Gioc is a famous waterfall.",
+    "exampleMeaning": "Ban Giốc là một thác nước nổi tiếng."
+   }
+  ]
+ },
+ "6": {
+  "title": "Thẻ từ vựng Unit 6",
+  "readingLabel": "IPA",
+  "items": [
+   {
+    "id": "249ac0ff-3935-5247-8a3f-1d1b6ec426d3",
+    "term": "behave",
+    "reading": "/bɪˈheɪv/",
+    "meaning": "cư xử, đối xử",
+    "note": "động từ",
+    "example": "Children should behave well during the family gathering.",
+    "exampleMeaning": "Các bé nên cư xử tốt trong buổi sum họp gia đình."
+   },
+   {
+    "id": "32d984f2-df64-5d53-b31e-14b16e9358b0",
+    "term": "celebrate",
+    "reading": "/ˈselɪbreɪt/",
+    "meaning": "kỷ niệm, tổ chức lễ",
+    "note": "động từ",
+    "example": "We celebrate Tet with many special activities.",
+    "exampleMeaning": "Chúng ta kỷ niệm Tết với nhiều hoạt động đặc biệt."
+   },
+   {
+    "id": "a413ccec-9e83-5a31-8c08-61a26a6f3ea3",
+    "term": "cheer",
+    "reading": "/tʃɪə/",
+    "meaning": "cổ vũ, chúc mừng",
+    "note": "động từ",
+    "example": "Everyone cheers for the team at the game.",
+    "exampleMeaning": "Mọi người cổ vũ cho đội trong trò chơi."
+   },
+   {
+    "id": "1f9f45d3-1a5d-5f9c-93e9-96db86baa137",
+    "term": "decorate",
+    "reading": "/ˈdekəreɪt/",
+    "meaning": "trang hoàng",
+    "note": "động từ",
+    "example": "We decorate the house with peach flowers.",
+    "exampleMeaning": "Chúng ta trang hoàng ngôi nhà với hoa đào."
+   },
+   {
+    "id": "5c1563b8-55fc-5b26-8286-1106b6c45a6a",
+    "term": "family gathering",
+    "reading": "/ˈfæməli ˈɡæðərɪŋ/",
+    "meaning": "buổi sum họp gia đình",
+    "note": "danh từ",
+    "example": "I love the happy family gathering at my grandma's house.",
+    "exampleMeaning": "Tôi yêu buổi sum họp gia đình vui vẻ ở nhà bà tôi."
+   },
+   {
+    "id": "23f05b56-006f-5f58-aadf-6795471717ba",
+    "term": "firework",
+    "reading": "/ˈfaɪəwɜːk/",
+    "meaning": "pháo hoa",
+    "note": "danh từ",
+    "example": "We watch the fireworks at midnight.",
+    "exampleMeaning": "Chúng tôi xem pháo hoa lúc nửa đêm."
+   },
+   {
+    "id": "d253969d-5ec0-50d6-be46-c20b88901064",
+    "term": "fun",
+    "reading": "/fʌn/",
+    "meaning": "sự vui đùa, vui vẻ",
+    "note": "danh từ",
+    "example": "Playing games is so much fun.",
+    "exampleMeaning": "Chơi trò chơi rất vui vẻ."
+   },
+   {
+    "id": "6b71f86f-5116-5d6d-8598-5b0e46ccbc64",
+    "term": "luck",
+    "reading": "/lʌk/",
+    "meaning": "điều may mắn",
+    "note": "danh từ",
+    "example": "I hope you have good luck in the new year.",
+    "exampleMeaning": "Tôi hy vọng bạn có điều may mắn trong năm mới."
+   },
+   {
+    "id": "d8e9e1e5-56a3-54cc-a580-300986896e90",
+    "term": "lucky money",
+    "reading": "/ˈlʌki ˈmʌni/",
+    "meaning": "tiền lì xì",
+    "note": "danh từ",
+    "example": "Grandparents give lucky money to children.",
+    "exampleMeaning": "Ông bà cho tiền lì xì các cháu."
+   },
+   {
+    "id": "ef4c20d0-b2b7-54c1-a51e-0af76c03e784",
+    "term": "mochi rice cake",
+    "reading": "/ˈməʊtʃi raɪs keɪk/",
+    "meaning": "bánh gạo mochi",
+    "note": "danh từ",
+    "example": "Mochi rice cake is a traditional food.",
+    "exampleMeaning": "Bánh gạo mochi là món ăn truyền thống."
+   },
+   {
+    "id": "615b4a5a-ac70-5b2f-87f4-e0e8082a7c7c",
+    "term": "relative",
+    "reading": "/ˈrelətɪv/",
+    "meaning": "bà con, họ hàng",
+    "note": "danh từ",
+    "example": "We visit many relatives during Tet.",
+    "exampleMeaning": "Chúng ta thăm nhiều họ hàng trong dịp Tết."
+   },
+   {
+    "id": "bd0bf39c-a50d-5a31-aa6c-fa583058f333",
+    "term": "strike",
+    "reading": "/straɪk/",
+    "meaning": "đánh, điểm (chuông)",
+    "note": "động từ",
+    "example": "The bell strikes at midnight.",
+    "exampleMeaning": "Chiếc chuông điểm lúc nửa đêm."
+   },
+   {
+    "id": "e8eff36b-985c-5128-865b-8c8af4f545be",
+    "term": "temple",
+    "reading": "/ˈtempl/",
+    "meaning": "ngôi đền, chùa",
+    "note": "danh từ",
+    "example": "We visit a temple at Tet.",
+    "exampleMeaning": "Chúng tôi đi lễ chùa vào dịp Tết."
+   },
+   {
+    "id": "c167f7eb-9135-528a-b413-c9b1f615f606",
+    "term": "throw",
+    "reading": "/θrəʊ/",
+    "meaning": "ném, vứt",
+    "note": "động từ",
+    "example": "Do not throw old things away.",
+    "exampleMeaning": "Đừng vứt bỏ những thứ cũ."
+   },
+   {
+    "id": "acf88332-f907-5c9a-a636-2bbf569a0590",
+    "term": "welcome",
+    "reading": "/ˈwelkəm/",
+    "meaning": "chào đón",
+    "note": "động từ",
+    "example": "We welcome our friends to our home.",
+    "exampleMeaning": "Chúng ta chào đón bạn bè đến nhà chúng tôi."
+   },
+   {
+    "id": "d699f9f0-4c8c-54a7-a23f-a9844aedcffa",
+    "term": "wish",
+    "reading": "/wɪʃ/",
+    "meaning": "điều ước; ước, chúc",
+    "note": "danh từ, động từ",
+    "example": "I wish for a happy new year.",
+    "exampleMeaning": "Tôi ước cho một năm mới hạnh phúc."
+   }
+  ]
+ }
+}

@@ -12,7 +12,7 @@ import { useLayoutEffect, useRef } from "react";
  * tử trong `orderedIds` (thứ tự hiện tại). Key trong `orderedIds` phải ổn
  * định qua các lần render (participantId/teamId).
  */
-export function useFlipList(containerRef: React.RefObject<HTMLElement>, orderedIds: string[]) {
+export function useFlipList(containerRef: React.RefObject<HTMLElement | null>, orderedIds: string[]) {
   const prevRects = useRef<Map<string, DOMRect>>(new Map());
   const key = orderedIds.join("|");
 

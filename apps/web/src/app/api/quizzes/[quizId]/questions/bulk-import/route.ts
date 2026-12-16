@@ -16,10 +16,8 @@ export const runtime = "nodejs";
  *
  * Returns { created, errors } — partial success allowed.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { quizId: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ quizId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

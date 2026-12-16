@@ -9,11 +9,12 @@ import PrintRoomCodesView, { loadPrintPages } from "../../PrintRoomCodesView";
 export const dynamic = "force-dynamic";
 
 /** In mã ca thi + mã từng phòng của MỘT ca — mỗi phòng một phiếu A5. */
-export default async function PrintSessionRoomCodesPage({
-  params,
-}: {
-  params: { sessionId: string };
-}) {
+export default async function PrintSessionRoomCodesPage(
+  props: {
+    params: Promise<{ sessionId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id)
     redirect(

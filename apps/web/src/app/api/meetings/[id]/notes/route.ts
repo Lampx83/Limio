@@ -9,7 +9,8 @@ import { noteDto, noteOpenaiOrNull } from "@/lib/classNotes";
 export const runtime = "nodejs";
 
 /** Danh sách nhận xét sau buổi (C4.6): mỗi học viên một dòng kèm bản nháp và trạng thái. */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -33,7 +34,8 @@ const DraftBody = z.object({
 });
 
 /** Soạn nháp: cho cả lớp một lượt (draft_all) hoặc một học viên kèm ghi chú nhanh (draft_one, C4.9). */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const parsed = DraftBody.safeParse(await readJson(req));
@@ -57,7 +59,8 @@ export async function POST(req: Request, { params }: { params: { id: string } })
 }
 
 /** Giáo viên tự viết nhận xét hoặc lời nhắn cho một học viên (kể cả người vắng — C4.12). */
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const raw = (await readJson(req)) as { userId?: string; body?: string; teacherHint?: string | null } | null;

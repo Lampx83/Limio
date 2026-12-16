@@ -30,7 +30,7 @@ function call(file: File | null | "none" = new File([new Uint8Array([1, 2, 3, 4]
   const form = new FormData();
   if (file !== "none" && file !== null) form.append("file", file);
   return POST(new Request("http://localhost:3000/api/practice-sessions/s1/voice/q1", { method: "POST", body: form }), {
-    params: { id: "s1", questionId: "q1" },
+    params: Promise.resolve({ id: "s1", questionId: "q1" }),
   });
 }
 

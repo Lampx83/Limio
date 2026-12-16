@@ -32,11 +32,12 @@ import PrintTrigger from "@/components/lesson/PrintTrigger";
  * Bỏ ký tự "/" và ":" — macOS và Windows đều không cho chúng nằm trong tên file,
  * và trình duyệt sẽ tự thay bằng thứ gì đó xấu hơn nhiều.
  */
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string; lessonId: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string; lessonId: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const tx = await getT();
   const lesson = await prisma.lesson.findUnique({
     where: { id: params.lessonId },
@@ -50,14 +51,15 @@ export async function generateMetadata({
 
 export const dynamic = "force-dynamic";
 
-export default async function LessonPrintPage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string; lessonId: string };
-  /** `gv=1`: bản in kèm ghi chú giảng viên, chỉ dựng cho người có quyền sửa khoá. */
-  searchParams?: { gv?: string };
-}) {
+export default async function LessonPrintPage(
+  props: {
+    params: Promise<{ slug: string; lessonId: string }>;
+    /** `gv=1`: bản in kèm ghi chú giảng viên, chỉ dựng cho người có quyền sửa khoá. */
+    searchParams?: Promise<{ gv?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const tx = await getT();
   const lang = await getUiLang();
   const session = await auth();
@@ -129,7 +131,7 @@ export default async function LessonPrintPage({
   // Ghi chú chỉ đi vào bản in khi CẢ HAI đúng: người xem có quyền sửa khoá, và
   // họ chủ động xin bản có ghi chú. Thiếu một trong hai thì lọc sạch.
   const canEdit =
-    userId && getActiveRole(session?.user?.roles ?? []) !== "learner" ? await canEditCourse(userId, course.id) : false;
+    userId && await getActiveRole(session?.user?.roles ?? []) !== "learner" ? await canEditCourse(userId, course.id) : false;
   const withNotes = canEdit && searchParams?.gv === "1";
   const printItems = lesson.contentItems.filter(
     (c) => c.type !== "teacher_note" || withNotes,

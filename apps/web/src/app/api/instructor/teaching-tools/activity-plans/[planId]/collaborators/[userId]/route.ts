@@ -13,8 +13,9 @@ import {
  */
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { planId: string; userId: string } }
+  props: { params: Promise<{ planId: string; userId: string }> }
 ) {
+  const params = await props.params;
   try {
     const callerId = await requireFeature("teaching_tools.access");
     if (!callerId) {

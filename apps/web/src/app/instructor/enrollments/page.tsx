@@ -22,11 +22,12 @@ const STATUS_TONE: Record<string, string> = {
   refunded: "chip",
 };
 
-export default async function InstructorEnrollmentsPage({
-  searchParams,
-}: {
-  searchParams?: { course?: string; status?: string };
-}) {
+export default async function InstructorEnrollmentsPage(
+  props: {
+    searchParams?: Promise<{ course?: string; status?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/signin?callbackUrl=/instructor/enrollments");

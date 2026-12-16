@@ -3,9 +3,10 @@
 Khung: cho Qwen đếm người, con vật, chữ số rồi so với kịch bản (bảng EXPECT) — hỏi «ảnh có đúng kịch bản không» thì máy bắt bẻ
 dáng đứng mà bỏ lọt người bị vẽ đôi. Clip: Whisper nghe lại câu thoại, Qwen tìm phụ đề bị vẽ vào hình.
 Không đạt thì đổi hạt giống (tối đa TRIES lần), kéo theo những mục đã dựng từ nó. Hết lượt thì leo thang MỘT vòng: vẽ lại cả khung
-nguồn rồi cho thêm TRIES lượt; vẫn hỏng mới đánh dấu cần người xem (worker báo vào thư tiến độ, xem status232.blockers). Hết lượt vì lỗi máy
-sinh (ComfyUI quá hạn...) thì chờ RETRY_AFTER giây rồi thử lại, tối đa RETRY_ROUNDS vòng.
-Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi; chỉ phụ đề vẽ chồng lên hình mới tính (07/12: 3 clip bị chặn oan).
+nguồn rồi cho thêm TRIES lượt; vẫn hỏng thì nghỉ AGAIN_AFTER giây rồi làm lại từ đầu (thư tiến độ có ghi, xem status232.blockers). Hết lượt vì lỗi máy
+sinh (ComfyUI quá hạn...) thì chờ rồi thử lại mãi, mỗi vòng chờ lâu hơn.
+Chữ trên biển hiệu, áp phích, xe buýt trong cảnh KHÔNG phải lỗi, chữ méo cũng vậy (thầy 14/12/2026); chỉ phụ đề vẽ chồng lên hình
+mới tính (07/12: 3 clip bị chặn oan).
 Clip gốc không bao giờ được có phụ đề (thầy 07/12/2026: «khi sinh video bằng LTX thì đừng cho phụ đề vào, phụ đề nếu cần thì đưa vào sau»):
 soát phụ đề nhìn CẢ khung hình (không cắt dải đáy như khuôn video: LTX hay vẽ chữ đúng dải đó, bai601a-c4 lọt vì vậy) ở TEXT_AT
 phần thời lượng clip. Phụ đề chỉ thêm ở bước ráp (VTT, vẽ chữ khi ghép).
@@ -17,23 +18,31 @@ Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3
 chặn thật vẫn là soát rồi sinh lại.
 Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, collections, json, os, subprocess, urllib.request
+import base64, collections, json, os, re, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+DRAWS = 5                                               # một khung trượt liền từ ngần này lần thì thôi vẽ ngay, nghỉ rồi mới thử lại (13/12)
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
-RETRY_AFTER, RETRY_ROUNDS = 1800, 3                     # lỗi máy sinh: chờ 30 phút rồi thử lại, tối đa 3 vòng
+MAX_SECONDS = 10                                         # vidgen-genai chỉ nhận clip 1–10 giây
+# Thầy 10/12/2026: không bao giờ bỏ cuộc, lỗi thì chạy lại cho đến khi xong; chỉ dừng khi cần admin quyết.
+RETRY_AFTER, LONGEST_WAIT = 1800, 6 * 3600              # lỗi máy sinh: chờ 30 phút, vòng sau chờ lâu hơn, nhiều nhất 6 giờ
+AGAIN_AFTER = 6 * 3600                                  # hỏng hình quá số lượt: nghỉ 6 giờ rồi làm lại từ đầu
 CROP = "scale=1920:-2,crop=1920:804:0:40"            # phần hình khuôn video giữ lại (templates/phim.py); ngoài đó người xem không thấy
+HERE = os.path.dirname(os.path.abspath(__file__))
 TEXT_AT = (0.15, 0.3, 0.45, 0.6, 0.75, 0.92)            # tìm phụ đề ở các phần này của thời lượng clip, trên cả khung hình
 HANDS_AT = (0.05,) + TEXT_AT                             # đếm bàn tay từ gần đầu clip (khung đầu thường đúng, tay mọc thêm khi cử động)
 REAL_AT = (0.25, 0.55, 0.85)                             # soát phi thực tế ở ba lúc; cần hai lúc cùng báo mới tính (một lần nhìn nhầm thì bỏ qua)
 # Chỉ dùng để quét cho người xem (quet_chu.py --real), KHÔNG cho worker tự sinh lại: quét Book 1 ngày 09/12/2026 báo 35/120 clip, xem tay
 # thì phần lớn báo nhầm (bát khoai đặt trên ghế, cốc nước trên bàn, mũ trên đầu, trái tim vẽ cố ý trong «love at first sight»).
+DANGER = "trẻ em trong cảnh nguy hiểm"
 TEXT, LIMBS = "có chữ vẽ vào hình", "thừa tay (một người có hơn hai bàn tay)"
 REAL = "phi thực tế: đồ vật lơ lửng, hay tay dính vào tay áo, nhạc cụ, đồ vật"
+BARS = "có dải đen ở mép hình"
+BAR_DARK = 24                                            # độ sáng (dải video, đen = 16) của 90% điểm ảnh một dải mép 4% chiều cao
 
 
 def _e(people, animals=0, digits=None):
@@ -64,9 +73,24 @@ ASK = ("Look carefully at this animation frame. Answer with JSON only: "
        '"animals": <number of animals>, "numbers": [<every large digit visible as an object>], '
        '"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; text on signs, posters, buses, books or clothes is NOT a subtitle>, '
        '"signs": <true if there is text on signs, posters, vehicles, books or clothes>, '
+       '"child_in_danger": <true only if a child (not an adult) is in real danger: inside or reaching into an oven, standing beside an open oven '
+       'or right beside a stove with a pot on it, touching fire or a hot stove, holding a sharp knife, climbing a tree or furniture, standing or sitting '
+       'on a chair, stool, ladder or another high place, floating on water, or a long or heavy object such as a plank or a box is held above or right '
+       'next to a small child\'s head>, '
        '"grandfather_cap": <true if an elderly man with a white beard is shown wearing a flat cap on his head, false if that man is bareheaded, null if there is no such man>, '
        '"grandfather_bushy_hair": <true if that elderly bearded man has big bushy, curly or frizzy white hair puffing out (for example around or under his cap), '
        'false if his hair is short and neat or hidden, null if there is no such man>}')
+# Dải chữ giả kiểu trình phát video đè lên mép hình (bai637a-F, 14/12/2026): câu chung trả «không phụ đề» 8/8 lượt, câu riêng bắt đúng 8/8.
+ASK_OVERLAY = ('Look only at the edges of this picture. Is there a flat bar or strip with writing or icons laid on top of the picture, like a video player, '
+               'a toolbar, a title bar or a subtitle band, that is not an object inside the scene? Signs, banners, posters, books and clothes inside the '
+               'scene do NOT count. Answer with JSON only: {"overlay": <true or false>}')
+# Thầy 14/12/2026: «Vì đây là phim hoạt hình, thương hiệu ko có thật, vì vậy chữ méo vẫn ok». Máy không còn loại ảnh vì chữ méo.
+# Hai câu hỏi dưới chỉ còn thu_bien.py (lần thử nền 13/12) dùng; SCRIBBLE còn để đọc kết quả soát cũ.
+ASK_GARBLE = ('Answer with JSON only: {"garbled": <true only if some writing anywhere in the picture (sign, banner, wall, kerb, ground, clothes) is visibly broken: '
+              'letters that do not spell a real English word, or invented letter shapes; false if there is no writing or every word is spelled correctly>}')
+ASK_ALL_WORDS = ('List every piece of writing you can see anywhere in this picture, copied letter by letter exactly as drawn, without correcting spelling. '
+                 'Answer with JSON only: {"words": [..]}')
+SCRIBBLE = "chữ méo trên giấy, sách, biển"
 ASK_CLIP = ("Look carefully at this animation frame. Answer with JSON only: "
             '{"subtitle": <true only if a caption or subtitle is overlaid on the picture, as lines of text that belong to no object; '
             'text on signs, posters, buses, books or clothes is NOT a subtitle>, '
@@ -89,13 +113,60 @@ ASK_REAL = ("Look very carefully at this animation frame for things that could n
             '"what": <one short sentence naming the problem, or "">}')
 
 
+# Câu hỏi chung bỏ sót trẻ ngồi sát lò sưởi (13/12/2026); hỏi riêng thì bắt được, nên chỉ hỏi cho cảnh có trẻ.
+ASK_FIRE = ("Look carefully at this animation frame for a burning fire. Answer with JSON only: "
+            '{"fire": <true only if there is a fireplace, open hearth or cooking stove with visible burning flames AND a person is sitting or '
+            "standing right next to it, within arm's reach; false when the flames are across the room or in the background>}")
+
+
+# Câu hỏi chung chê cả hộp các-tông, bao vải, kiếm gỗ đồ chơi, gối đội trên đầu (15/12/2026: 43 trong 157 ảnh bị chê; bai708c-den vẽ lại 6 lần).
+# Câu riêng từng loại nguy hiểm không bỏ sót: ghế đẩu, thang, bếp, nến, nước, bình thủy tinh vẫn bị giữ (thử 157 ảnh).
+HAZARD_KEYS = ("on_high_place", "near_fire_or_hot", "in_or_on_water", "real_sharp_tool", "hard_object_overhead")
+ASK_HAZARDS = ('Look carefully at this animation frame. A child may be in danger. Answer each question with true or false, as JSON only: '
+               '{"on_high_place": <true if a child stands or sits on a stool, chair, ladder, table, shelf, plank, tree or any other raised thing>, '
+               '"near_fire_or_hot": <true if a child touches or is right beside an open oven, a stove with a pot, a flame, a lit candle or a fireplace>, '
+               '"in_or_on_water": <true if a child is in, on or right at the edge of water>, '
+               '"real_sharp_tool": <true if a child holds a real knife, blade, saw or axe>, '
+               '"hard_object_overhead": <true only if a REAL heavy, hard or breakable object (plank, glass, metal, a wooden beam) is held above or balanced on a child\'s head; '
+               'toys, foam, cardboard, cloth bags, pillows, balls, balloons and props do not count>}')
+
+
+def hazards_cleared(answer):
+    """Mọi loại nguy hiểm đều trả không. Không đọc được thì coi như chưa gỡ."""
+    return isinstance(answer, dict) and all(answer.get(k) is False for k in HAZARD_KEYS)
+
+
+def children_in(key):
+    """True/False theo dàn nhân vật của cảnh phim sách (trẻ dưới 13 tuổi). None khi không biết: phim Book 1 viết tay, hay không có doi_canh."""
+    try: import doi_canh
+    except ImportError: return None
+    code, i = doi_canh.split(key)
+    found = doi_canh.find(code) if i is not None else None
+    return bool(doi_canh.children_of(found[2], i)) if found else None
+
+
+def has_child(key):
+    """Cảnh chắc chắn có trẻ em. Không biết thì False: phim Book 1 viết tay và đã duyệt."""
+    return children_in(key) is True
+
+
 def unreal(seen):
     return seen.get("floating") is True or seen.get("fused") is True
 
 
+ANIMALS = re.compile(r"\b(dog|puppy|cat|kitten|pony|horse|parrot|bird|rabbit|bunny|squirrel|duck|animal)\b")
+PEOPLE = re.compile(r"\b(man|woman|girl|boy|lady|child|kid|person|grandmother|grandfather|farmer|policewoman)\b")
+
+
+def paw(owner):
+    """Chủ là con vật (không phải người được tả kèm con vật): chân nó không tính là bàn tay, vì số người chỉ đếm người (14/12/2026)."""
+    owner = str(owner or "").lower()
+    return bool(ANIMALS.search(owner)) and not PEOPLE.search(owner)
+
+
 def extra_hands(seen):
     """Có người thừa tay không, theo danh sách bàn tay Qwen kê: một chủ quá 2 tay, hay tổng quá 2 × số người."""
-    hands = [h for h in seen.get("hands") or [] if isinstance(h, dict)]
+    hands = [h for h in seen.get("hands") or [] if isinstance(h, dict) and not paw(h.get("owner"))]
     owners = collections.Counter(str(h.get("owner") or "").strip().lower() for h in hands)
     people = seen.get("people")
     if isinstance(people, int) and people > 0 and len(hands) > 2 * people: return True
@@ -113,6 +184,19 @@ def parse(text):
     return found if isinstance(found, dict) else {}
 
 
+CRITTER = r"(?:dog|puppy|cat|kitten|pony|horse|parrot|bird|rabbit|bunny|squirrel|duck|bear|elephant|lion|frog|fish)"
+TOY_ANIMAL = re.compile(rf"\b(?:stuffed|plush|toy|rubber|wooden|inflatable|paper)\s+(?:\w+\s+)??{CRITTER}\b|\b{CRITTER}\s+(?:toy|doll|plushie|statue|balloon)\b")
+
+
+def expected(key):
+    """Số người, con vật kịch bản đòi; đồ chơi hình thú trong đề được phép bị đếm là con vật (14/12/2026)."""
+    film, part = split(key)
+    shots = (LESSON_FILMS.get(film) or {}).get("shots") or []
+    img = shots[FRAMES.index(part)]["img"].lower() if part in FRAMES and FRAMES.index(part) < len(shots) else ""
+    low, high = EXPECT[key]["animals"]
+    return dict(EXPECT[key], animals=(low, high + len(TOY_ANIMAL.findall(img))))
+
+
 def judge(expect, seen):
     """Danh sách chỗ lệch so với kịch bản; rỗng là đạt. Không đọc được câu trả lời cũng là chưa đạt."""
     if "people" not in seen: return ["máy soát không trả lời được"]
@@ -124,6 +208,7 @@ def judge(expect, seen):
         got = {int(c) for x in seen.get("numbers") or [] for c in str(x) if c.isdigit()}
         if got != expect["digits"]: out.append(f"chữ số: thấy {sorted(got)}, kịch bản {sorted(expect['digits'])}")
     if subtitle_in(seen): out.append(TEXT)
+    if seen.get("child_in_danger") is True: out.append(DANGER)
     return out
 
 
@@ -161,17 +246,41 @@ def dependents(key):
     return out
 
 
+def extra_people(problem):
+    """Thừa người hay thừa con vật: cả hai đều do ảnh mẫu mang sẵn (bai715a-T: F có hai chó nên T luôn hai chó)."""
+    m = re.match(r"(?:người|con vật): thấy (\d+), kịch bản (\d+)", problem)
+    return bool(m and int(m.group(1)) > int(m.group(2)))
+
+
+def same_reason(before, now):
+    """Hai lượt trượt liền cùng lý do mà gieo lại ít khi cứu được: thừa người, sai số con vật, trẻ em trong cảnh nguy hiểm."""
+    def kinds(problems):
+        return {"con vật" if p.startswith("con vật") else "người" if extra_people(p) else "trẻ em" if p == DANGER else None for p in problems} - {None}
+    return bool(kinds(before) & kinds(now))
+
+
 def record(state, seeds, key, md5, problems, have):
     """Ghi kết quả soát. Không đạt: xin hạt giống mới cho mục này và cho những mục đã dựng từ nó (các mục kéo theo không tính lượt)."""
     entry = state.setdefault(key, {})
     tries = entry.get("tries", 0)
+    before = entry.get("problems") or [] if entry.get("ok") is False else []
     entry.update(md5=md5, ok=not problems, problems=problems)
     entry.pop("review", None)
-    if not problems: return
+    if same_reason(before, problems): entry["lap"] = True              # doi_canh.due: đổi đề ngay, không gieo lại thêm
+    else: entry.pop("lap", None)
+    if not problems:
+        entry.pop("fails", None); entry.pop("thua", None); entry.pop("woke", None); return
+    if problems[0].startswith(ACTION):                           # worker chỉ hỏi khi khung không còn lỗi nào khác
+        entry["hanh_dong"] = problems[0]                         # vẽ lại một lần: không tính lượt trượt, không đẩy sang đổi đề hay nghỉ
+        _redraw(state, seeds, key, have, include_self=True); return
+    if any(extra_people(p) for p in problems): entry["thua"] = entry.get("thua", 0) + 1     # worker.frame_parts đổi ảnh mẫu theo số này
     source = source_of(key)
+    entry["fails"] = entry.get("fails", 0) + 1
+    if split(key)[1][:1] != "c" and entry["fails"] >= DRAWS:
+        entry.update(review=True, review_at=time.time()); return
     if tries >= TRIES:
-        if entry.get("tier", 0) or not source or not checkable(source):
-            entry["review"] = True
+        if entry.get("tier", 0) or not source or not checkable(source) or split(key)[1][:1] != "c":   # khung tĩnh không kéo khung nguồn đã đạt ra vẽ lại (13/12)
+            entry.update(review=True, review_at=time.time())          # nghỉ một lúc, retry_reviews sẽ cho làm lại
             return
         entry.update(tier=1, tries=0)                       # vòng leo thang: vẽ lại khung nguồn, clip/khung này có thêm TRIES lượt
         state.setdefault(source, {}).update(ok=False, md5=None, tries=0)
@@ -184,25 +293,43 @@ def record(state, seeds, key, md5, problems, have):
 def _redraw(state, seeds, key, have, include_self=False):
     """Hạt giống mới cho `key` (nếu include_self) và cho mọi mục đã dựng từ nó; các mục kéo theo mất kết quả soát nhưng không mất số lượt."""
     seeds[key] = seeds.get(key, SEED) + STEP
+    spared = set()                                  # khung người duyệt đã nhận, cùng mọi thứ dựng từ nó: giữ nguyên
     for other in dependents(key):
+        if other in spared: continue
+        if split(other)[1][0] != "c" and (state.get(other) or {}).get("human"):
+            spared.update([other, *dependents(other)]); continue
         if other not in have: continue
         seeds[other] = seeds.get(other, SEED) + STEP
         if other in state:
             state[other].update(ok=False, md5=None)
             state[other].pop("review", None)
+            state[other].pop("human", None)
 
 
 def clip_seconds(base, entry):
     """Độ dài clip khi sinh: thêm EXTRA_SECONDS nếu clip này đã hết lượt đổi hạt giống (entry là kết quả soát của nó)."""
-    return base + EXTRA_SECONDS if (entry or {}).get("tier") else base
+    return min(base + EXTRA_SECONDS, MAX_SECONDS) if (entry or {}).get("tier") else base
 
 
 def retry_errors(st, now):
-    """Mục hết lượt vì lỗi máy sinh (không phải vì hỏng hình): chờ RETRY_AFTER giây rồi cho thử lại, tối đa RETRY_ROUNDS vòng."""
+    """Mục hết lượt vì lỗi máy sinh (không phải vì hỏng hình): chờ rồi thử lại mãi, mỗi vòng chờ lâu hơn (tối đa LONGEST_WAIT)."""
     for key, entry in st.items():
-        if not entry.get("err") or entry.get("rounds", 0) >= RETRY_ROUNDS: continue
-        if now - entry.get("err_at", 0) > RETRY_AFTER:
+        if not entry.get("err"): continue
+        if now - entry.get("err_at", 0) > min(RETRY_AFTER * max(entry.get("rounds", 1), 1), LONGEST_WAIT):
             st[key] = {"job": entry.get("job"), "tries": 0, "rounds": entry.get("rounds", 0)}
+
+
+def retry_reviews(state, seeds, have, now):
+    """Mục đã hỏng hết mọi lượt: nghỉ AGAIN_AFTER rồi đổi hạt giống làm lại từ đầu. Trả số mục được làm lại."""
+    again = 0
+    for key, entry in list(state.items()):
+        if not entry.get("review") or now - entry.get("review_at", 0) <= AGAIN_AFTER: continue
+        try: _redraw(state, seeds, key, have, include_self=True)
+        except KeyError: continue                               # cụm đã bị thay, không còn trong kịch bản
+        entry.pop("review", None)
+        entry.update(tries=0, md5=None)
+        again += 1
+    return again
 
 
 def stale(key, st, seeds):
@@ -210,13 +337,14 @@ def stale(key, st, seeds):
     return not entry.get("file") or (key in seeds and entry.get("seed", SEED) != seeds[key])
 
 
-def order(todo, state, md5):
+def order(todo, state, md5, first=()):
     """Việc làm được đứng trước, việc đang chờ khung đứng sau; trong mỗi nhóm ẢNH TRƯỚC, CLIP SAU, rồi giữ thứ tự danh sách.
 
     Thầy 07/12/2026: «tập trung tạo hết ảnh đi đã rồi mới chuyển sang tạo video» — GPU 232 đổi qua lại giữa Qwen-Image-Edit và
     LTX thì mỗi lần phải nạp lại mô hình vài chục GB. Clip chỉ chạy khi không còn ảnh nào làm được (ảnh còn lại đang chờ người xem,
-    hoặc chờ khung nguồn soát xong). Ảnh vẽ lại vì clip hỏng hết lượt (vòng leo thang) cũng được chen lên trước clip."""
-    return sorted(todo, key=lambda k: (gate(k, state, md5) is not None, split(k)[1][:1] == "c"))
+    hoặc chờ khung nguồn soát xong). Ảnh vẽ lại vì clip hỏng hết lượt (vòng leo thang) cũng được chen lên trước clip.
+    `first` là mục người duyệt đã chê (thầy 13/12: ưu tiên làm lại): đứng đầu nhóm của nó, ảnh vẫn trước clip."""
+    return sorted(todo, key=lambda k: (gate(k, state, md5) is not None, split(k)[1][:1] == "c", k not in first))
 
 
 def lesson_keys(lesson):
@@ -234,6 +362,16 @@ def _jpeg(path, at=None, crop=False):
     view = (CROP + "," if crop else "") + "scale=1024:-2"
     return subprocess.run(["ffmpeg", "-v", "error", *seek, "-i", path, "-vf", view, "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-"],
                           capture_output=True, check=True, timeout=120).stdout
+
+
+def black_edges(path):
+    """Mép trên hoặc mép dưới của khung có dải đen không. Đo bằng điểm ảnh: máy vẽ sẵn dải đen mà hỏi Qwen vẫn lọt (bai628b-F, 14/12)."""
+    for y in ("0", "ih-oh"):
+        out = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"crop=iw:ih*0.04:0:{y},format=yuv420p,signalstats,"
+                              "metadata=print:key=lavfi.signalstats.YHIGH:file=-", "-frames:v", "1", "-f", "null", "-"],
+                             capture_output=True, text=True, check=True, timeout=120).stdout
+        if float(out.rsplit("=", 1)[1]) < BAR_DARK: return True
+    return False
 
 
 def look(jpeg, question=ASK):
@@ -273,19 +411,40 @@ def unreal_in_clip(path, d=None):
     return sum(unreal(look(_jpeg(path, round(d * f, 2)), ASK_REAL)) for f in REAL_AT) >= 2
 
 
+CAP_AT = (0.5, 0.75, 0.95)
+
+
+def cap_off_in_clip(key, path):
+    """Clip của cảnh có ông Arthur: đa số khung mẫu (2/3) thấy ông đầu trần. Khung đầu đã soát có mũ, nên chỉ xét nửa sau."""
+    film, part = split(key)
+    i, shots = int(part[1:]) - 1, LESSON_FILMS[film]["shots"]
+    if not books.has(shots[i]["who"] or shots[0]["who"], "arthur"): return False       # người già khác trong phim không bị tính là ông
+    frame = f"{film}-{FRAMES[i]}"
+    d = duration(path)
+    return sum(arthur_capless(frame, look(_jpeg(path, round(d * f, 2)))) for f in CAP_AT) >= 2
+
+
 def clip_faults(path):
     """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay. Rỗng là đạt. Phi thực tế (unreal_in_clip) KHÔNG nằm ở đây: xem REAL_AT."""
     d = duration(path)
     return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip)) if check(path, d)]
 
 
-def listen(key):
+def listen_cmd(key, path, here, home):
+    """Lệnh docker nghe lại clip `path`: mã lấy ở `here` (code/film của Book 1 hay code-b/film), clip ở đúng thư mục đã quay ra nó."""
+    root = os.path.join(home, "idiom-film")
+    real = os.path.realpath                                                     # ~/idiom-film trên 232 là đường tắt sang ổ dữ liệu
+    out = os.path.relpath(real(os.path.dirname(os.path.dirname(path))), real(root))  # <out>/clips/<mã>.mp4
+    code = os.path.relpath(real(here), real(root))
+    return ["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "HF_HUB_OFFLINE=1",
+            "-e", f"FILM_OUT=/film/{out}",
+            "-v", f"{root}:/film", "-v", f"{home}/idiom-templates:/templates", "-v", f"{home}/vidgen-render/voiceclone/hf:/hf:ro",
+            "--entrypoint", "python3", "vidgen-lesson:2", f"/film/{code}/loi.py", "--check", key]
+
+
+def listen(key, path):
     """Whisper chạy trong ảnh vidgen-lesson:2 (loi.py --check)."""
-    home = os.path.expanduser("~")
-    run = subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "HF_HUB_OFFLINE=1",
-                          "-v", f"{home}/idiom-film:/film", "-v", f"{home}/idiom-templates:/templates", "-v", f"{home}/vidgen-render/voiceclone/hf:/hf:ro",
-                          "--entrypoint", "python3", "vidgen-lesson:2", "/film/code/film/loi.py", "--check", key],
-                         capture_output=True, text=True, timeout=1800)
+    run = subprocess.run(listen_cmd(key, path, HERE, os.path.expanduser("~")), capture_output=True, text=True, timeout=1800)
     heard = parse((run.stdout.strip().splitlines() or [""])[-1])
     if run.returncode or "ok" not in heard: raise RuntimeError("nghe lại lỗi: " + run.stderr.strip()[-200:])
     return heard
@@ -310,15 +469,65 @@ def arthur_bushy(key, seen):
     return has_arthur and seen.get("grandfather_bushy_hair") is True
 
 
+def paper_scene(key):
+    import kiem_de
+    film, part = split(key)
+    shots = LESSON_FILMS.get(film, {}).get("shots") or []
+    i = FRAMES.index(part) if part in FRAMES else None
+    return i is not None and i < len(shots) and kiem_de.has_paper(shots[i].get("img"))
+
+
+# Soát hành động (thầy quyết «Đưa lên», 14/12/2026). Câu đã nới, đo trên 96 khung mới: bắt 4/11 khung sai, báo nhầm 3/70.
+# Mỗi khung bị bắt chỉ vẽ lại MỘT lần (cờ `hanh_dong`): máy đoán sai hành động không được phép giữ một khung vẽ mãi.
+ACTION = "sai hành động"
+ASK_ACTION = ("This is ONE STILL frame from an animation. The animation was supposed to show: «%s»\n"
+              "A still picture cannot show movement, speed, sound, or a sequence of steps. Accept any single moment of the action: "
+              "just before it, in the middle of it, or just after it. Do not fail the picture because something is not moving, "
+              "because of how fast, how gently or how often something is done, or because of the exact direction, place or size of an object. "
+              "Answer false ONLY when a viewer would tell a different story: the main action is replaced by another one, "
+              "the key object is missing or is a different thing, or the wrong character does it. "
+              "Ignore colours, clothes, hair, background, facial expression, camera angle and small differences in pose."
+              ' Answer with JSON only: {"match": <true or false>, "why": "<one short sentence>"}')
+
+
+def action_due(key, entry):
+    """Khung phim bài chưa từng bị bắt lỗi hành động và chưa được người duyệt nhận."""
+    entry = entry or {}
+    return key.startswith("bai") and split(key)[1][0] != "c" and split(key)[0] in LESSON_FILMS and not entry.get("hanh_dong") and not entry.get("human")
+
+
+def wrong_action(key, path):
+    """Hỏi tối đa 3 lượt; 2 lượt bảo ảnh kể chuyện khác đề thì trả lời giải thích, không thì None."""
+    film, part = split(key)
+    img = LESSON_FILMS[film]["shots"][FRAMES.index(part)]["img"].split("; exactly")[0]          # phần đếm người là việc của máy đếm
+    img = re.sub(r"the same scene as the reference picture with the same .*? and nobody else: ", "", img).strip(" .")
+    jpeg, whys, yes = _jpeg(path), [], 0
+    for _ in range(3):
+        seen = look(jpeg, ASK_ACTION % img)
+        if seen.get("match") is False: whys.append(str(seen.get("why") or ""))
+        else: yes += 1
+        if len(whys) == 2: return whys[0]
+        if yes == 2: return None
+    return None
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
         seen = look(_jpeg(path))
-        problems = judge(EXPECT[key], seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
+        problems = judge(expected(key), seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
+        # Câu hỏi chung đọc quá tay với người lớn đội gối (bai643e-den, 14/12/2026): cảnh theo kịch bản không có trẻ em thì bỏ lỗi này.
+        if DANGER in problems and children_in(key) is False: problems.remove(DANGER)
+        if DANGER in problems and hazards_cleared(look(_jpeg(path), ASK_HAZARDS)): problems.remove(DANGER)
+        if TEXT not in problems and look(_jpeg(path), ASK_OVERLAY).get("overlay") is True: problems.append(TEXT)
+        if black_edges(path): problems.append(BARS)
         if arthur_capless(key, seen): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
         if arthur_bushy(key, seen): problems.append("ông Arthur tóc xù bung ra quanh mũ")
         if extra_hands(look(_jpeg(path), ASK_HANDS)): problems.append(LIMBS)
+        if DANGER not in problems and has_child(key) and look(_jpeg(path), ASK_FIRE).get("fire") is True: problems.append(DANGER)
         return problems
-    heard = listen(key)
+    heard = listen(key, path)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
-    return problems + clip_faults(path)
+    problems += clip_faults(path)
+    if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
+    return problems

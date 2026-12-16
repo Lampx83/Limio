@@ -8,7 +8,8 @@ export const runtime = "nodejs";
 // PUT /api/courses/[id]/library — đặt thông tin Thư viện giáo trình của khoá. Body: bất kỳ trong
 // { inLibrary, publisher, authors, edition, levelBand, focusTags }; trường vắng mặt giữ nguyên.
 // Chỉ chủ khoá và admin (đồng giảng viên sửa nội dung nhưng không đổi cách khoá được hiển thị/bán).
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);

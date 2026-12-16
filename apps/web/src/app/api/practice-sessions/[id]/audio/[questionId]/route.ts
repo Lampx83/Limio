@@ -20,7 +20,11 @@ function withPrivateCache(res: NextResponse): NextResponse {
  * Bài luyện nhúng: học viên nghe lại bản ghi âm CUỐI CÙNG của chính mình ở một câu mở. Chỉ chủ buổi luyện
  * (`getPracticeAnswerAudio` kiểm quyền; người khác nhận 404 như buổi không tồn tại). Hỗ trợ Range để tua.
  */
-export async function GET(req: Request, { params }: { params: { id: string; questionId: string } }) {
+export async function GET(
+  req: Request,
+  props: { params: Promise<{ id: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

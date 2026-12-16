@@ -10,11 +10,18 @@ Chế độ `keys` (dịch vụ trên 232) tự soát khung và clip bằng soat
 clip chỉ được sinh khi khung đầu cảnh đã đạt, và tiến trình không tự thoát khi hết việc.
 Chạy ngay trên 232 (không phụ thuộc máy phát triển): GENAI_LOCAL=1 FILM_OUT=~/idiom-film/out, chép film/ và media/vidgen.py sang.
 """
-import base64, hashlib, json, os, signal, subprocess, sys, time, urllib.error, urllib.parse
+import base64, hashlib, json, os, re, signal, subprocess, sys, time, urllib.error, urllib.parse
+
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import mon_duoc_lam   # admin chọn giáo trình và món cho máy làm ở trang Học liệu
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
+import book_plan
 import books
+import gop_y
+import kiem_de
 import live_books
 import soat
 import ship
@@ -38,6 +45,9 @@ IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
 # không nhắc chữ «extra limbs» (CFG 1.0 có thể còn kéo hình về phía chữ đó); soát tay là soat.extra_hands.
 CLEAN = ("Every person has a normal body with exactly two arms and two hands at all times. "
          "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen.")
+KEEP_CAP = "The old grandfather keeps his flat cap on his own head for the whole shot."
+KEEP_STILL = "Each movement is small and stays in place, and every object keeps the same shape from the first frame to the last."
+QUIET_PET = "Only the person speaks; the animal stays quiet with its mouth closed."
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
 SEEDS, SOAT = os.path.join(OUT, "seeds.json"), os.path.join(OUT, "soat.json")      # hạt giống phải dùng; kết quả soát từng mục
@@ -97,7 +107,8 @@ FAMILY_MOVE_C4 = {
     "ben": "closes the eyes and sniffs the air as if smelling fresh bread from the oven, then sighs happily with a big contented smile",
     "oscar": "narrows the eyes behind the glasses with a suspicious, detective look, then breaks into a wide toothy grin",
     "alfie": "yawns a huge sleepy yawn with the eyes drooping, then suddenly perks up wide awake with a cheeky grin",
-    "june": "closes the eyes and breathes in contentedly as if smelling roses in her garden, then opens them with a warm twinkle",
+    "june": "closes the eyes with a contented smile as if enjoying the warm sun on her face, tips the head gently from side to side, "
+            "then opens the eyes with a warm twinkle, both gloved hands resting still and low by her hips the whole time",
     "marmalade": "opens the mouth in a huge lazy cat yawn showing tiny teeth, licks the lips, then settles back looking pleased with itself",
 }
 FAMILY_MOVE_C5 = {
@@ -106,9 +117,11 @@ FAMILY_MOVE_C5 = {
     "claire": "laughs warmly with the eyes closing, the ponytail swinging gently, then shakes the head fondly with a smile",
     "ben": "looks surprised with raised eyebrows and a round mouth, then bursts into a jolly laugh with the shoulders shaking",
     "oscar": "nods quickly and eagerly several times with a big excited smile, the glasses bobbing on the nose",
-    "alfie": "scrunches up the face and opens the mouth wide pretending to be a fierce little dinosaur, then dissolves into giggles",
+    "alfie": "keeps both small hands on the wooden spoon against the tummy from the first moment to the last, opens the eyes wide and gives "
+             "a tiny playful dinosaur roar, then giggles, one continuous sharp shot with the same pose and the whole face clearly visible",
     "june": "nods slowly and wisely with pursed lips as if agreeing with an old saying, then gives a playful little wink",
-    "marmalade": "the ears flick toward a sound, the head turns quickly to watch something off to the side, the tail flicks, then it looks back calmly and slowly blinks",
+    "marmalade": "the ears flick toward a sound, the eyes glance to one side and back, the tip of the tail flicks once, then it slowly blinks, "
+                 "the head staying upright and facing the camera the whole time",
 }
 FAMILY_MOVE_MORE = {"c3": FAMILY_MOVE_C3, "c4": FAMILY_MOVE_C4, "c5": FAMILY_MOVE_C5}
 HOLD_MAX = 900                    # giây một việc được đứng chờ máy sinh đổi chế độ khi đang giữ lượt GPU; quá thì trả lượt cho người khác
@@ -119,6 +132,8 @@ IMAGES_VIA = os.environ.get("IMAGES_VIA", "")
 API_INFLIGHT = int(os.environ.get("API_INFLIGHT", "4"))          # số khung cùng chờ trong hàng Vidgen: đủ để FIT1 không rảnh, không chiếm cả hàng
 LIB = os.path.join(OUT, "thu-vien.json")                          # md5 tệp ảnh mẫu → mã ảnh trong thư viện Vidgen (đã tải lên, khỏi tải lại)
 lib = load(LIB)
+REVIEW = os.path.join(OUT, "gop-y.json")                          # góp ý của người duyệt (gop_y.py)
+review = load(REVIEW)
 
 
 def rotate(on):
@@ -137,10 +152,19 @@ def seed_of(key):
     return RETAKE.get(key, seeds.get(key, soat.SEED))
 
 
+MD5_CACHE = {}                                                      # đường dẫn → ((mtime_ns, kích thước), md5): serve_keys hỏi md5 hơn 3.000 ảnh mỗi vòng
+
+
 def md5(key):
     path = path_of(key)
-    if not os.path.exists(path): return None
-    with open(path, "rb") as f: return hashlib.md5(f.read()).hexdigest()
+    try: info = os.stat(path)
+    except OSError: return None
+    stamp = (info.st_mtime_ns, info.st_size)
+    cached = MD5_CACHE.get(path)
+    if cached and cached[0] == stamp: return cached[1]
+    with open(path, "rb") as f: digest = hashlib.md5(f.read()).hexdigest()
+    MD5_CACHE[path] = (stamp, digest)
+    return digest
 
 
 def prompt_for(s):
@@ -213,17 +237,26 @@ def needs(key):
     return f"opt{n:02d}-{next(c for c in FILMS[n] if c['frame'] == part)['ref']}"
 
 
+def speech_prompt(before, voice, line, after):
+    """Nhịp một cảnh có lời: im lặng dựng bối cảnh → một câu thoại → khoảng phản ứng không lời (thầy, 03/12/2026)."""
+    # câu thoại PHẢI đứng cuối lời nhắc: câu nào đứng sau nó, LTX dễ cho nhân vật đọc luôn («After that nobody speaks again», 10/12/2026;
+    # chữ «Clear» của «Clear dialogue», 04/12). Lời thoại không để trong ngoặc kép: có ngoặc kép thì LTX vẽ luôn câu đó vào hình
+    # phải nói rõ mốc giây: chỉ tả «ở giữa» thì clip 10 giây nói tận giây 6–10, hết khoảng phản ứng (thử 10/12)
+    return (f"The shot opens quietly with nobody speaking for about two seconds: {before}. "
+            f"The one spoken line comes early, starting around the third second and finished by the seventh second. "
+            f"The last three seconds are wordless, with only the sounds of the scene: {after}. "
+            f"Natural acting, lips in sync. That one line is in the voice of {voice}, "
+            f"saying aloud in English, just once and exactly, the words: {line}")
+
+
 def lesson_body(key, seed):
     film, part = split(key); o = OPTIONS[20]
     shots = LESSON_FILMS[film]["shots"]
     if part[0] == "c":
         i = int(part[1:]) - 1; c = shots[i]
-        p = (f"Animated feature film shot, {o['style_en']}, smooth expressive animation. "
-             f'The shot opens quietly, about three seconds with nobody speaking: {c["before"]}. '
-             # lời thoại không để trong ngoặc kép: có ngoặc kép thì LTX vẽ luôn câu đó (sai chính tả) vào hình
-             # không đặt lời dặn kiểu «Clear dialogue» ngay sau câu thoại: LTX đọc luôn chữ «Clear» (5/16 clip bài 1, 04/12)
-             f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
-             f'After that nobody speaks again, and for the last two or three seconds {c["after"]}. {CLEAN}')
+        cap = f" {KEEP_CAP}" if books.has(c["who"] or shots[0]["who"], "arthur") else ""
+        quiet = f" {QUIET_PET}" if any(books.base(w) in books.PETS for w in (c["who"] or shots[0]["who"])) else ""
+        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {KEEP_STILL}{quiet}{cap}{reviewer_hint(key)} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}
@@ -237,6 +270,21 @@ def is_outfit(key):
     return key.startswith("nv_") and bool(books.VARIANT.match(key[3:]))
 
 
+BLANK_PAPER = "All papers, cards, books and signs are blank, showing only plain coloured shapes."
+PLAIN_SIGNS = "Any signs, banners and kerbs are plain, with only coloured shapes."
+
+
+def reviewer_hint(key):
+    """Lời người duyệt chê, đã đổi thành điều phải thấy (gop_y.py); trống nếu chưa ai chê."""
+    hint = review.get("hints", {}).get(key, {}).get("hint")
+    return f" {hint}" if hint else ""
+
+
+def adults_first(who):
+    """Người lớn lên trước, trẻ em và con vật giữ nguyên thứ tự phía sau."""
+    return sorted(who, key=lambda w: (book_plan.AGE.get(books.base(w)) or 0) < 13)
+
+
 def frame_parts(key):
     """Lời tả và ảnh mẫu (tối đa 3, ảnh đầu quyết định khổ) của một khung phim bài: dùng chung cho 232 và hàng Vidgen."""
     if is_outfit(key):                                              # chân dung đổi trang phục: một ảnh mẫu là chân dung gốc
@@ -245,14 +293,34 @@ def frame_parts(key):
     film, part = split(key); o = OPTIONS[20]
     shots = LESSON_FILMS[film]["shots"]
     c = shots[FRAMES.index(part)]
-    refs = ([path_of(f"{film}-{c['ref']}")] if c["ref"] else []) + [path_of("nv_" + w) for w in c["who"]]
+    img, ref = c["img"], c["ref"]
+    # Sửa từ ảnh khung trước, máy hay giữ nguyên người cũ rồi vẽ thêm một người làm hành động mới (cậu bé áo lavender ở cảnh ba:
+    # 29/48 lượt, cảnh khác 27%). Đổi lời đề đã thử, không giảm: bị loại hai lần thì thôi gửi ảnh đó, vẽ từ chân dung (14/12/2026).
+    # Bị bắt sai hành động cũng vậy: sửa từ khung F thì lần vẽ lại duy nhất chép y hành động cũ (bai646c-T).
+    entry = verdicts.get(key) or {}
+    if part == "T" and ref and (entry.get("thua", 0) >= 2 or entry.get("hanh_dong")):
+        img, ref = re.sub(r"the same scene as the reference picture with the same .*? and nobody else: ", "", img), None
+    # Cảnh thứ ba lấy người từ khung F nên không ghi `who`: không còn ảnh mẫu thì gửi chân dung của cặp ở cảnh hai,
+    # không thì máy vẽ ra người lạ mà máy soát (chỉ đếm đầu) vẫn cho đạt (14/12/2026).
+    img = books.once(img, c["who"] or (shots[1]["who"] if len(shots) > 1 else []))
+    who = c["who"] or ([] if ref or len(shots) < 2 else shots[1]["who"])
+    # Chân dung trẻ đứng đầu, máy hay giữ đứa trẻ đó rồi vẽ thêm đứa nữa (thử 15/12, 40 cặp: đạt 29 → 34). Người lớn đứng đầu lại có lúc
+    # bị nhân đôi, nên chỉ xen kẽ hai thứ tự sau khi khung đã trượt vì thừa người; khung sửa từ ảnh trước thì chưa thử, giữ nguyên.
+    if not ref and entry.get("thua", 0) % 2:
+        who = adults_first(who)
+    refs = ([path_of(f"{film}-{ref}")] if ref else []) + [path_of("nv_" + w) for w in who]
     # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
     # Chỉ tả điều muốn thấy: câu phủ định («never bushy, curly or frizzy») làm mô hình vẽ ngược (râu xoăn dài, tóc bung, 08/12)
-    cap = (", and the old grandfather looks exactly like his character sheet: his flat tweed cap sits snugly on his head, "
+    cap = (", and the old grandfather looks exactly like his character sheet: his flat cap sits snugly on his head, "
            "a little short neat grey hair shows just above his ears, and his white beard is short and neatly trimmed") if books.has(c["who"], "arthur") or books.has(shots[0]["who"], "arthur") else ""
+    # Có ông khác cũng tóc bạc thì máy đem mũ, râu trong câu dặn gán cho ông ấy (bai646c-den): để chân dung tự mang, máy soát vẫn kiểm mũ.
+    if any(books.has(who, man) or books.has(shots[0]["who"], man) for man in ("pike", "dalton")): cap = ""
     keep = ("Keep the same characters, faces, hair, fur, clothes and art style as in the reference pictures" + cap +
-            (", keep the same place as in the first reference picture" if c["ref"] else ", and replace the plain studio backdrop with the new place"))
-    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {c['img']}.",
+            (", keep the same place as in the first reference picture" if ref else ", and replace the plain studio backdrop with the new place"))
+    blank = f" {BLANK_PAPER}" if kiem_de.has_paper(img) else ""
+    if kiem_de.public_place(img): blank += f" {PLAIN_SIGNS}"
+    blank += reviewer_hint(key)
+    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {img}.{blank}",
             refs[:3])
 
 
@@ -279,9 +347,15 @@ def lib_id(path):
     return lib[h]
 
 
+def urgent():
+    """Mục người duyệt đã chê (gop_y.py): làm trước mọi mục khác."""
+    return set(review.get("hints", {}))
+
+
 def submit_image(key):
     prompt, refs = frame_parts(key)
     req = {"prompt": prompt, "ratio": "hd", "count": 1, "reference": [lib_id(r) for r in refs]}
+    if key in urgent(): req["course"] = "english-idioms"            # Vidgen xếp theo thứ tự khoá thầy bấm ở trang quản trị; không khoá thì đứng sau các khoá
     if os.environ.get("LESSON_QUALITY") == "high": req.update(quality="high", negative_prompt=NEG_TOON[:500].rsplit(",", 1)[0])
     iid = call("POST", "/images", req)["ids"][0]
     st[key] = {**{k: v for k, v in st.get(key, {}).items() if k in ("tries", "rounds")}, "img": iid, "sent_at": time.time()}; save()
@@ -295,14 +369,35 @@ def image_failed(key, msg):
     print("lỗi", key, msg[:300], flush=True)
 
 
+QUEUE_WIDE = ("Thư viện tối đa", "hạn mức", "chưa được bật", "còn ")      # Vidgen từ chối vì cả hàng, không phải vì khung này
+
+
+def send_frames(keys, room):
+    """Gửi đến khi đủ `room` khung. Một khung bị từ chối (400) không chặn các khung sau; lỗi của cả hàng thì dừng vòng này, không đổ cho khung nào."""
+    sent = refused = 0
+    for k in keys:
+        if sent >= room or refused >= 5: return
+        try: submit_image(k); sent += 1
+        except urllib.error.HTTPError as e:
+            text = e.read().decode("utf-8", "replace")[:300]
+            if e.code != 400 or any(w in text for w in QUEUE_WIDE):
+                print("hàng ảnh Vidgen lỗi, thử lại sau:", e, text, flush=True); return
+            image_failed(k, "Vidgen từ chối: " + text); refused += 1
+
+
 def pump_images(keys):
     """Khung phim bài qua hàng Vidgen: nhận ảnh đã xong, rồi gửi thêm khung làm được cho đủ API_INFLIGHT việc đang chờ.
     Gọi mỗi vòng của serve_keys và trong lúc chờ clip trên 232 (run), nên ảnh về không phải đợi clip xong."""
     if IMAGES_VIA != "vidgen": return
     try:
         flying = [k for k in keys if st.get(k, {}).get("img") and not st[k].get("file")]
+        for k in [k for k in flying if held(k)]:                        # cảnh vừa bị giữ: ảnh đang vẽ dở không nhận
+            st.pop(k); flying.remove(k); save()
+            print("bỏ ảnh đang vẽ, cảnh chưa an toàn cho trẻ:", k, flush=True)
         if flying:
-            rows = {r["id"]: r for r in (call("GET", "/images") or {}).get("items") or []}
+            ids, rows = [st[k]["img"] for k in flying], {}
+            for n in range(0, len(ids), 200):                           # Vidgen 0.207: hỏi đúng các ảnh đang chờ, tối đa 200 mã một lần
+                rows.update({r["id"]: r for r in (call("GET", "/images?ids=" + ",".join(ids[n:n + 200])) or {}).get("items") or []})
             for k in flying:
                 r = rows.get(st[k]["img"])
                 if r is None or r.get("state") == "failed":
@@ -311,12 +406,16 @@ def pump_images(keys):
                 p = path_of(k); os.makedirs(os.path.dirname(p), exist_ok=True)
                 try: to_png(call("GET", f"/images/{st[k]['img']}/file", raw=True), p)
                 except RuntimeError as e: image_failed(k, str(e)); continue
+                except OSError as e: print("chưa tải được", k, e, flush=True); continue      # thử lại vòng sau, không chặn khung khác
                 dt = time.time() - st[k].get("sent_at", time.time())
                 st[k] = {"file": p, "seed": seed_of(k), "img": st[k]["img"]}; save()
                 print("xong", k, f"{dt:.0f}s (hàng Vidgen, FIT1)", flush=True)
         room = API_INFLIGHT - sum(1 for k in keys if st.get(k, {}).get("img") and not st[k].get("file"))
         ready = [k for k in keys if via_api(k) and not any(st.get(k, {}).get(x) for x in ("file", "img", "err")) and not blocked(k)]
-        for k in soat.order(ready, verdicts, md5)[:max(room, 0)]: submit_image(k)
+        first = urgent()
+        lane = API_INFLIGHT - sum(1 for k in keys if k in first and st.get(k, {}).get("img") and not st[k].get("file"))
+        room = max(room, min(sum(1 for k in ready if k in first), lane))   # ảnh bị chê không chờ chỗ trống: thêm tối đa một đợt nữa
+        send_frames(soat.order(ready, verdicts, md5, first), room)
     except OSError as e: print("hàng ảnh Vidgen lỗi, thử lại sau:", e, flush=True)
 
 
@@ -333,7 +432,7 @@ def body_for(key, shots):
         book = who != base                                        # nhân vật Book 2–35 (chân dung nv_<id>_b<N>)
         subject = live_books.subject_of(base) if book else FAMILY[who]
         if book:
-            act = f"{live_books.act_of(base, FAMILY_MOVE)}; {LOCKED}"
+            act = f"{live_books.act_of(who)}; {LOCKED}"
         elif version == "c1":                                       # bản đầu: ai cũng quay hai bên (thầy chê giống nhau)
             act = ("slowly turns its head to look to one side, then to the other side, then back to the camera, blinks slowly, the ears twitch and the tail curls softly"
                    if who == "marmalade" else
@@ -370,13 +469,12 @@ def body_for(key, shots):
             c = FILMS[n][int(part[1:]) - 1]
             p = (f"Cinematic live-action film shot, real people with real skin texture. {o.get('look', '')} " if real
                  else f"Animated feature film shot, {o['style_en']}, smooth expressive animation. ")
-            if c["en"]:   # nhịp: im lặng dựng bối cảnh → một câu thoại → khoảng phản ứng (thầy, 03/12/2026)
-                p += (f'The shot opens quietly, about three seconds with nobody speaking: {c.get("before") or c["action"]}. '
-                      f'Natural acting, lips in sync. Only after that pause comes the voice of {c["voice"]}, saying aloud in English, just once and exactly, the words: {c["en"]} '
-                      f'After the line nobody speaks again, and for the last two or three seconds {c.get("after") or "the characters react silently as the scene keeps moving"}. {CLEAN}')
+            if c["en"]:
+                p += f"{CLEAN} " + speech_prompt(c.get("before") or c["action"], c["voice"], c["en"],
+                                                c.get("after") or "the characters react silently as the scene keeps moving")
             else:
                 p += c["action"] + f". Rich natural sound. {CLEAN}"
-            sec = max(c["sec"], 8) if c["en"] else c["sec"]
+            sec = max(c["sec"], soat.MAX_SECONDS) if c["en"] else c["sec"]
             return {"kind": "clip", "size": "16:9", "seconds": sec, "seed": seed, "image": b64(path_of(f"opt{n:02d}-{c['frame']}")), "prompt": p}
         if part == "den":
             text, ref = o["img_den"], None
@@ -443,7 +541,7 @@ def run(job, key, shots):
 
 def enqueue(keys):
     """Xếp một việc cho mỗi mục chưa có tệp và chưa có việc."""
-    new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file") and not via_api(k)]
+    new = [k for k in keys if not st.get(k, {}).get("job") and not st.get(k, {}).get("file") and not via_api(k) and not awaiting_review(k)]
     if not new: return
     r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms phim mẫu · {k}", "group": "idiom-film-mau", "group_label": "English Idioms: phim mẫu",
                                           "media": media_of(k), "params": {"key": k}, "est_seconds": 200 if (k[:1].isupper() or "-c" in k) else 80, "gpu_plan": "share",
@@ -452,6 +550,34 @@ def enqueue(keys):
     for k, j in zip(new, got):
         st[k] = {**st.get(k, {}), "job": (j.get("job") or j)["id"]}
     save(); print("đã xếp", len(new), "việc", flush=True)
+
+
+REVIVE_EVERY = 300                                               # hỏi danh sách việc hỏng nhiều nhất 5 phút một lần
+REVIVE_AFTER = 1800                                              # cùng một mục thì cách nhau nửa giờ, kẻo việc hỏng thật quay liên tục trên GPU
+revived = {"asked": 0.0}
+
+
+def revive(keys, now=None):
+    """Việc Vidgen đánh «failed» không bao giờ được giao lại, còn enqueue thấy mục đã có mã việc nên không xếp mới: mục đứng mãi
+    (13/12/2026: 29 clip Book 2–35 «Worker mất tín hiệu» nằm hơn hai ngày). Xếp lại đúng việc đó. Mục đang nghỉ sau ba lượt lỗi (`err`)
+    chờ soat.retry_errors; việc bị huỷ là quyết định của admin, không đụng. Trả số việc đã xếp lại."""
+    now = time.time() if now is None else now
+    if now - revived["asked"] < REVIVE_EVERY: return 0
+    mine = {st[k]["job"]: k for k in keys if st.get(k, {}).get("job") and not st[k].get("file") and not st[k].get("err") and not via_api(k)}
+    if not mine: return 0
+    revived["asked"] = now
+    try: jobs = (call("GET", "/jobs?state=failed&group=idiom-film-mau&limit=500") or {}).get("jobs") or []
+    except OSError as e: print("không hỏi được việc hỏng:", e, flush=True); return 0
+    n = 0
+    for j in jobs:
+        k = mine.get(j.get("id"))
+        if not k or now - st[k].get("revived_at", 0) < REVIVE_AFTER: continue
+        try: call("POST", f"/jobs/{j['id']}/retry", {})
+        except OSError as e: print("không xếp lại được", k, e, flush=True); continue
+        st[k]["revived_at"] = now; n += 1
+        print("xếp lại việc hỏng", k, str(j.get("error") or "")[:120], flush=True)
+    if n: save()
+    return n
 
 
 def dedupe(key):
@@ -467,7 +593,8 @@ def sweep(keys):
             stem, ext = os.path.splitext(path)
             os.replace(path, f"{stem}.bo{st[k].get('seed', soat.SEED)}{ext}")
         st.pop(k); save()
-        print("sinh lại", k, "hạt giống", seed_of(k), flush=True)
+        if awaiting_review(k): print("cất clip cũ", k, "— chờ người duyệt ảnh cảnh mới quay", flush=True)
+        else: print("sinh lại", k, "hạt giống", seed_of(k), flush=True)
 
 
 def unchecked(keys):
@@ -481,24 +608,173 @@ def unchecked(keys):
 
 
 def note(key, problems):
-    """Hết lượt vẽ lại: để một việc `idiom-note` trên trang Hàng đợi (không thợ nào nhận) và thư tiến độ đọc được."""
+    """Hỏng hết một đợt vẽ lại: ghi một việc `idiom-note` trên trang Hàng đợi (không thợ nào nhận) để biết; máy tự làm lại sau."""
     try:
-        call("POST", "/jobs", {"jobs": [{"kind": "idiom-note", "label": f"CẦN XEM · {key}: {'; '.join(problems)}"[:120], "group": "idiom-film-mau",
+        call("POST", "/jobs", {"jobs": [{"kind": "idiom-note", "label": f"SẼ TỰ LÀM LẠI · {key}: {'; '.join(problems)}"[:120], "group": "idiom-film-mau",
                                           "group_label": "English Idioms: phim mẫu", "media": media_of(key), "params": {"key": key, "problems": problems},
                                           "est_seconds": 1, "gpu_plan": "none", "dedupe_key": f"idiom-note:{key}:{seed_of(key)}"}]})
     except OSError as e: print("không ghi được lời nhắc", key, e, flush=True)
 
 
+noted = {"asked": 0.0}
+NOTES_A_ROUND = 40                  # huỷ cả trăm việc một lượt thì chạm trần gọi mỗi phút, vòng gửi ảnh đứng theo
+
+
+def close_notes(now=None):
+    """Huỷ (không xoá) ghi chú «SẼ TỰ LÀM LẠI» của khung đã soát đạt và ghi chú cũ hơn của cùng một khung. Trả số ghi chú đã huỷ."""
+    now = time.time() if now is None else now
+    if now - noted["asked"] < REVIVE_AFTER: return 0
+    noted["asked"] = now
+    try: jobs = (call("GET", "/jobs?state=queued&group=idiom-film-mau&limit=500") or {}).get("jobs") or []
+    except OSError as e: print("không hỏi được ghi chú:", e, flush=True); return 0
+    mine = {}
+    for j in jobs:
+        key = (j.get("params") or {}).get("key")
+        if j.get("kind") == "idiom-note" and key: mine.setdefault(key, []).append(j["id"])
+    done = []
+    for key, ids in mine.items():
+        done += ids if soat.passed(key, verdicts, md5) else ids[:-1]
+    n = 0
+    for jid in done[:NOTES_A_ROUND]:
+        try: call("DELETE", f"/jobs/{jid}"); n += 1
+        except OSError as e:
+            if getattr(e, "code", 0) != 409: print("không huỷ được ghi chú", jid, e, flush=True)      # 409: máy kia vừa đóng rồi
+    if n: print("đã đóng", n, "ghi chú cũ", flush=True)
+    return n
+
+
+def adopt_scene(key, film):
+    """Dùng ngay đề mới doi_canh vừa ghi: lời tả, số đầu phải thấy, và bỏ lệnh giữ vì nguy hiểm."""
+    import doi_canh
+    code, i = doi_canh.split(key)
+    LESSON_FILMS[code]["shots"][i] = books.shots_of(film)[i]
+    soat.EXPECT[key] = soat._e(*books.head(film, i))
+    if HELD is not None: HELD.discard(key)                          # đề mới đã qua kiểm, không còn nguy hiểm cho trẻ
+
+
+def rewrite_for_reviewer(key, reason, unsafe):
+    """Người duyệt chê đến mức phải đổi đề. Viết không đạt thì giữ đề cũ, vẫn vẽ lại kèm lời chê."""
+    try:
+        import doi_canh
+        film = doi_canh.rewrite(key, [reason], anew=unsafe)
+        if film: adopt_scene(key, film); print("đổi đề theo người duyệt", key, flush=True)
+    except Exception as e:
+        print("chưa đổi được đề", key, type(e).__name__, str(e)[:200], flush=True)
+
+
+def take_reviews():
+    import book_gen
+    def persist():
+        save(); save(SEEDS, seeds); save(SOAT, verdicts); save(REVIEW, review)
+    gop_y.take(sys.modules[__name__], call, lambda p: book_gen.chat(p, temperature=0.2, max_tokens=120), review, persist)
+
+
+def redo_scene(key, problems):
+    """Khung trượt hai lần cùng lý do hoặc từ 3 lần: đổi đề (doi_canh, chỉ phim Book 2–35), không chỉ đổi hạt giống (13–14/12/2026)."""
+    try:
+        import doi_canh                                             # bản chạy Book 1 không có: phim Book 1 viết tay
+        entry = verdicts.get(key) or {}
+        if not doi_canh.due(key, entry): return
+        if problems == [soat.SCRIBBLE] and not soat.paper_scene(key):   # biển nền: viết lại cảnh hay đổi hạt giống không xoá được
+            film, changed = doi_canh.plain_place(key, lambda k: soat.passed(k, verdicts, md5))
+            keys = [f"{doi_canh.split(key)[0]}-{FRAMES[j]}" for j in changed]
+            if not keys: return
+        else:
+            film, keys = doi_canh.rewrite(key, problems), [key]
+    except Exception as e:                                          # Qwen bận hay viết không đạt: lần trượt sau thử lại
+        print("chưa đổi được đề", key, type(e).__name__, str(e)[:200], flush=True); return
+    if not film:
+        print("chưa đổi được đề", key, "(Qwen không viết được cảnh đạt luật, hoặc không phải phim Book 2–35)", flush=True); return
+    for k in keys: adopt_scene(k, film)
+    entry["tries"] = 0
+    entry.pop("lap", None); entry["problems"] = []                  # lý do cũ thuộc đề cũ
+    if entry.get("review") and entry.get("woke", 0) < 3:           # cảnh mới chưa vẽ lần nào: vẽ luôn, không chờ hết giờ nghỉ (tối đa ba lần mỗi đợt)
+        del entry["review"]; entry["woke"] = entry.get("woke", 0) + 1
+        soat._redraw(verdicts, seeds, key, {k for k in st if st[k].get("file")}, include_self=True); save(SEEDS, seeds)
+    save(SOAT, verdicts)
+    print("đổi đề", key, flush=True)
+
+
 def verify(key):
     problems = soat.inspect(key, path_of(key))
+    wrong = None
+    if not problems and soat.action_due(key, verdicts.get(key)):
+        why = soat.wrong_action(key, path_of(key))
+        if why is not None: wrong = f"{soat.ACTION}: {why}"; problems = [wrong]
     soat.record(verdicts, seeds, key, md5(key), problems, {k for k in st if st[k].get("file")})
     save(SEEDS, seeds); save(SOAT, verdicts)
     print("soát", key, "; ".join(problems) or "đạt", flush=True)
+    if problems and not wrong: redo_scene(key, problems)         # sai hành động chỉ vẽ lại, không đổi đề
     if verdicts[key].get("review"): note(key, problems)
+
+
+CLIP_AHEAD = int(os.environ.get("CLIP_AHEAD", "8"))                  # số clip phim sách cùng chờ trong hàng Vidgen
+BOOK_FILMS = None
+
+
+def book_clip(key):
+    """Clip cảnh phim Book 2–35 (không tính chân dung cử động, phim Book 1)."""
+    global BOOK_FILMS
+    film, _, part = key.rpartition("-")
+    if part[:1] != "c" or part[1:] not in ("1", "2", "3", "4"): return False
+    if BOOK_FILMS is None: BOOK_FILMS = {code for d in books.load().values() for code in d.get("films", {})}
+    return film in BOOK_FILMS
+
+
+def awaiting_review(key):
+    """Thầy 13/12/2026: «Nếu có cảnh nào được duyệt thì mới làm video, chưa duyệt thì đừng làm». Duyệt là người bấm [Đạt] ở trang
+    Duyệt nhanh cho đúng ảnh đang dùng (verdicts[khung]["human"]); máy soát chấm đạt chưa tính."""
+    if not book_clip(key): return False
+    frame = needs(key)
+    return not ((verdicts.get(frame) or {}).get("human") and soat.passed(frame, verdicts, md5))
+
+
+def drop_unreviewed(keys):
+    """Huỷ (không xoá) việc đang chờ của clip mà cảnh chưa được duyệt, kể cả việc làm lại do góp ý. Clip đã quay thì giữ."""
+    for k in [k for k in keys if st.get(k, {}).get("job") and not st[k].get("file") and awaiting_review(k)]:
+        try: call("DELETE", f"/jobs/{st[k]['job']}")
+        except OSError as e:
+            if getattr(e, "code", 0) not in (404, 409): print("không huỷ được việc clip", k, e, flush=True); continue
+        st.pop(k); save()
+        print("chờ người duyệt, bỏ việc quay", k, flush=True)
+
+
+def admit(everything):
+    """Danh sách việc của vòng này. Clip phim Book 2–35 chỉ vào khi ảnh cảnh đó đã được người duyệt (awaiting_review), mỗi lúc
+    CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc."""
+    clips = [k for k in dict.fromkeys(everything) if book_clip(k)]
+    if not clips: return everything
+    rest = [k for k in everything if k not in set(clips)]
+    started = [k for k in clips if k in st and (st[k].get("file") or not awaiting_review(k))]
+    room = CLIP_AHEAD - sum(1 for k in started if not st[k].get("file") and not st[k].get("err"))
+    new = []
+    for k in clips:
+        if len(new) >= room: break
+        if k in st or blocked(k): continue
+        new.append(k)
+    chosen = set(started) | set(new)
+    return rest + [k for k in clips if k in chosen]
+
+
+HELD = None
+
+
+def held(key):
+    """Khung, hoặc clip dựng từ khung, của cảnh phim sách mà trẻ em có thể gặp nguy: không vẽ đến khi viết lại (13/12/2026)."""
+    global HELD
+    if not key.startswith("bai") or "-" not in key: return False
+    if HELD is None:
+        try: import doi_canh; HELD = set(doi_canh.held())           # bản chạy Book 1 không có doi_canh: phim Book 1 viết tay
+        except ImportError: HELD = set()
+    film, part = split(key)
+    if part[0] == "c" and part[1:].isdigit(): key = f"{film}-{FRAMES[int(part[1:]) - 1]}"
+    return key in HELD
 
 
 def blocked(key):
     """Mục chưa làm được: thiếu tệp phải có trước, hoặc khung nguồn chưa soát đạt."""
+    if held(key): return "viết lại cảnh (trẻ em)"
+    if awaiting_review(key): return "chờ người duyệt ảnh cảnh"
     dep = needs(key)
     if dep and not os.path.exists(path_of(dep)): return dep
     return soat.gate(key, verdicts, md5)
@@ -538,14 +814,28 @@ def main():
 def arrange(pending):
     """Đưa việc của danh sách hiện tại lên đầu hàng, việc đầu tiên làm được đứng trước. Việc còn chờ của danh sách cũ xếp sau:
     nếu đứng trước, Vidgen giao chúng, thợ trả lại, việc giữ nguyên chỗ nên lần sau lại được giao đúng việc đó (05/12: 0 khung mới)."""
-    mine = [st[k]["job"] for k in pending]
+    mine = [st[k]["job"] for k in pending if st.get(k, {}).get("job")]   # clip chờ người duyệt không được xếp nên không có việc
     queued = (call("GET", "/jobs?state=queued&limit=500") or {}).get("jobs") or []
     rest = [j["id"] for j in sorted(queued, key=lambda j: j.get("rank") or 0) if j.get("kind") == KIND and j["id"] not in mine]
     if len(mine) + len(rest) > 1: call("POST", "/jobs/reorder", {"order": mine + rest})
 
 
+def item_of(key):
+    """Ô trong bảng «Chọn việc cho máy» mà việc này thuộc về."""
+    return "portraits" if key.startswith("nv_") else "live" if key.startswith("fam-") else "film"
+
+
+CLIP_BACKLOG = 4                                                    # chừng này clip dựng xong chưa soát thì soát trước khi dựng tiếp
+
+
+def review_now(waiting):
+    """Mục soát ngay ở đầu vòng: khung (clip và khung sau đang chờ nó); không có khung thì clip, khi đã dồn đủ CLIP_BACKLOG."""
+    pictures = [k for k in waiting if "-c" not in k]
+    return pictures or (waiting if len(waiting) >= CLIP_BACKLOG else [])
+
+
 def serve_keys(keys, shots):
-    """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) dành cho lúc không có việc sinh."""
+    """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) làm lúc không có việc sinh, hoặc khi dồn đủ CLIP_BACKLOG."""
     global PUMP
     PUMP = lambda: pump_images(keys)
     failed, sent = {}, None                                         # mục máy soát vừa không chạy được: thử lại sau 10 phút
@@ -556,12 +846,22 @@ def serve_keys(keys, shots):
         except Exception as e:
             failed[key] = time.time(); print("không soát được", key, f"{type(e).__name__}: {e}"[:300], flush=True)
         return True
+    everything = keys
     while True:
+        drop_unreviewed(everything)
+        allowed = mon_duoc_lam()
+        keys = [k for k in admit(everything) if allowed is None or item_of(k) in allowed]
+        if not keys:                                                # giáo trình khác, hoặc chưa tích món nào: trả GPU, đợi
+            rotate(False); time.sleep(60); continue
         soat.retry_errors(st, time.time())
+        if soat.retry_reviews(verdicts, seeds, {k for k in st if st[k].get("file")}, time.time()): save(SEEDS, seeds); save(SOAT, verdicts)
         sweep(keys)
+        revive(keys)
+        close_notes()
+        if KIND == "idiom-film-b": take_reviews()                   # trang duyệt chỉ dựng từ phim Book 2–35
         pump_images(keys)
         waiting = unchecked(keys)
-        if check([k for k in waiting if "-c" not in k]): continue   # khung soát ngay vì clip và khung sau đang chờ nó
+        if check(review_now(waiting)): continue
         try: enqueue(keys)
         except OSError as e: print("xếp việc lỗi, thử lại:", e, flush=True); time.sleep(60); continue
         pending = soat.order([k for k in keys if not st.get(k, {}).get("file") and not st.get(k, {}).get("err") and not via_api(k)], verdicts, md5)

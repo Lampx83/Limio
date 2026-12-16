@@ -20,7 +20,8 @@ const Body = z.object({
  * POST — "Nhờ AI" sửa MỘT đoạn của bài giữ nguyên định dạng. Không ghi gì vào bài:
  * trả bản đề xuất để giảng viên so cũ/mới rồi tự chọn dùng hay bỏ. Trừ vào ví token AI.
  */
-export async function POST(req: Request, { params }: { params: { draftId: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ draftId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const parsed = Body.safeParse(await readJson(req));

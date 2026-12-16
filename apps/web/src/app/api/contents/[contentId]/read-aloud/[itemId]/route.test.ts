@@ -12,7 +12,7 @@ const post = async (bytes = 2000, type = "audio/webm") => {
   const { POST } = await import("./route");
   const form = new FormData();
   form.append("file", new File([new Uint8Array(bytes)], "a.webm", { type }));
-  return POST(new Request("http://x/api/contents/c1/read-aloud/i1", { method: "POST", body: form }), { params: { contentId: "c1", itemId: "i1" } });
+  return POST(new Request("http://x/api/contents/c1/read-aloud/i1", { method: "POST", body: form }), { params: Promise.resolve({ contentId: "c1", itemId: "i1" }) });
 };
 
 describe("POST /api/contents/[contentId]/read-aloud/[itemId]", () => {

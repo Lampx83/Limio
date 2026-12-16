@@ -1,0 +1,785 @@
+{
+ "4": {
+  "description": "These idioms help you navigate uncertainty, manage expectations, and make timely decisions in various life situations.",
+  "summary": [
+   "While waiting and seeing allows you to gather more information, sleeping on it ensures you rest before deciding.",
+   "Sometimes you must go with the flow, but other times you need to make up your mind quickly."
+  ],
+  "speak": "Describe a recent difficult choice using 'sleep on it' and 'make up your mind' to explain your process.",
+  "sample": "I wasn't sure about the job offer, so I decided to sleep on it before I finally made up my mind to accept."
+ },
+ "6": {
+  "description": "These idioms help you discuss paying for meals, shopping habits, and managing personal finances effectively.",
+  "summary": [
+   "While window shopping is a fun way to pass time, you must save for a rainy day to handle future expenses.",
+   "If you go Dutch with friends, you might still need to foot the bill if you are feeling generous."
+  ],
+  "speak": "Describe a recent shopping trip where you went window shopping, and explain why you save for a rainy day.",
+  "sample": "I went window shopping yesterday but didn't buy anything; I prefer to save for a rainy day instead of spending money on clothes."
+ },
+ "7": {
+  "description": "These idioms help you navigate social situations involving rumors, teasing, and tolerating annoying gossip effectively.",
+  "summary": [
+   "When news spreads like wildfire, the rumor mill often turns a simple joke into a long story short.",
+   "While you might hear through the grapevine that someone is pulling your leg, you must put up with it."
+  ],
+  "speak": "Describe a time you had to put up with a rumor and how you reacted when someone was pulling your leg.",
+  "sample": "I had to put up with the rumor mill for weeks until I realized my friend was just pulling my leg about the news."
+ },
+ "10": {
+  "description": "These idioms help you describe winning easily, thinking creatively, or admitting defeat in challenging life situations.",
+  "summary": [
+   "Winning hands down or hitting the jackpot brings great joy when you succeed without much effort.",
+   "However, throwing in the towel is necessary when you realize you must give up on a task."
+  ],
+  "speak": "Describe a time you had to think outside the box to save the day or win hands down.",
+  "sample": "When my computer crashed, I had to think outside the box to save the day and win hands down during the presentation."
+ },
+ "12": {
+  "description": "These idioms help you describe moments of enjoyment, excitement, and relaxation in everyday social situations.",
+  "summary": [
+   "Having a ball at a party often makes you grin from ear to ear with pure joy.",
+   "Taking a breather after the fun is like the icing on the cake for your tired soul."
+  ],
+  "speak": "Describe a recent event where you had a ball and then took a breather to recover.",
+  "sample": "I had a ball at the concert last night, but I needed to take a breather before driving home."
+ },
+ "13": {
+  "description": "These idioms help you describe personal effort, teamwork, and dealing with challenges in daily life situations.",
+  "summary": [
+   "When individuals stick it out alone, they must eventually put heads together to solve complex problems.",
+   "While a copycat merely imitates others, a team member who pulls their weight actively contributes to success."
+  ],
+  "speak": "Describe a recent challenge where you had to give it your best shot and ask friends to pitch in.",
+  "sample": "I had to give it my best shot on the project, but I asked my team to pitch in so we could finish on time."
+ },
+ "17": {
+  "description": "These idioms help express comfort, relief, shared struggles, and honest emotional connections within family and close relationships.",
+  "summary": [
+   "When facing troubles together, friends often feel like they are in the same boat.",
+   "However, a heart-to-heart conversation can melt a heart and make home sweet home feel even better."
+  ],
+  "speak": "Describe a time you felt like you were in the same boat as a friend, and how a heart-to-heart talk helped.",
+  "sample": "We were in the same boat during that difficult project, but our heart-to-heart talk made me feel supported and relieved."
+ },
+ "18": {
+  "description": "These idioms help you describe waiting for decisions, learning new skills, and choosing between conflicting desires.",
+  "summary": [
+   "While you are up in the air about a job offer, you might toss and turn at night.",
+   "You must sit tight until everyone is on the same page before you can get the hang of the plan."
+  ],
+  "speak": "Describe a time you had to sit tight and wait, or when you wanted to have your cake and eat it too.",
+  "sample": "I had to sit tight for weeks while my application was up in the air, which made me want to have my cake and eat it too."
+ },
+ "19": {
+  "description": "These idioms help describe moments of awe, joy, learning, and caution in daily life situations.",
+  "summary": [
+   "When you see something breathtaking, you might feel over the moon about the stunning view.",
+   "However, you must steer clear of risks if you learned your lesson the hard way before."
+  ],
+  "speak": "Describe a time you were over the moon about a surprise and how you brushed up on a skill for it.",
+  "sample": "I was over the moon when my friends surprised me with a trip. I quickly brushed up on my Spanish to enjoy the local culture."
+ },
+ "25": {
+  "description": "These idioms help you discuss strict rule-following and managing busy schedules in daily life.",
+  "summary": [
+   "While some people prefer to toe the line, others are too busy with other fish to fry.",
+   "Everyone has a lot on their plate, so we must get the ball rolling behind the scenes."
+  ],
+  "speak": "Describe your current schedule using 'have a lot on your plate' and 'get the ball rolling'.",
+  "sample": "I have a lot on my plate today, so I will get the ball rolling by starting my report immediately."
+ },
+ "26": {
+  "description": "These idioms help you navigate disagreements, clarify misunderstandings, and recall memories in daily conversations.",
+  "summary": [
+   "When you do not see eye to eye, you might still get the drift of the other person's point.",
+   "Feeling like a fish out of water often happens until you realize you are finally on the right track."
+  ],
+  "speak": "Describe a time you felt like a fish out of water and how a specific memory helped bring to mind a solution.",
+  "sample": "I felt like a fish out of water at the party, but your story about the beach brought to mind a great joke I told."
+ },
+ "27": {
+  "description": "These idioms help you navigate awkward errors, missed duties, and hidden issues in daily life.",
+  "summary": [
+   "When you drop the ball, you must pick up the pieces to fix the situation.",
+   "Ignoring the elephant in the room prevents you from cleaning up your act effectively."
+  ],
+  "speak": "Describe a time you put your foot in your mouth and how you cleaned up your act afterward.",
+  "sample": "I once put my foot in my mouth at a meeting, so I quickly cleaned up my act by apologizing sincerely."
+ },
+ "31": {
+  "description": "These idioms help you describe waiting patiently or reacting with extreme speed in daily life situations.",
+  "summary": [
+   "While you might need to hold your horses, some events happen in the blink of an eye.",
+   "Sometimes life is calm before the storm, but other times you act at the drop of a hat."
+  ],
+  "speak": "Describe a time you had to hold your horses or react at the drop of a hat.",
+  "sample": "I had to hold my horses during the long meeting, but when the alarm rang, I acted at the drop of a hat."
+ },
+ "34": {
+  "description": "These idioms help describe family bonds, private moments, and close friendships in daily life.",
+  "summary": [
+   "Family ties like blood being thicker than water often contrast with friends who are joined at the hip.",
+   "While some traits run in the family, others remain hidden behind closed doors until shared with close friends."
+  ],
+  "speak": "Describe a family trait that runs in your family and a friend you are joined at the hip with.",
+  "sample": "Good looks run in my family, yet I am joined at the hip with my best friend who looks nothing like us."
+ },
+ "35": {
+  "description": "These idioms help you navigate situations involving attracting attention, sharing secrets, or avoiding direct topics in daily conversations.",
+  "summary": [
+   "While beating around the bush avoids direct topics, being all ears encourages listening carefully to what others say.",
+   "Spilling the tea reveals gossip, whereas using a little bird told me hints at secrets without naming the source."
+  ],
+  "speak": "Describe a time you caught someone's eye or heard a rumor, using either 'be all ears' or 'spill the tea' in your story.",
+  "sample": "I caught their eye at the party, and when I was all ears, they decided to spill the tea about the surprise event."
+ },
+ "40": {
+  "description": "These idioms help you describe moments of accidental secrets, extreme happiness, and people who deserve high praise for their skills.",
+  "summary": [
+   "When someone has a heart of gold, they often jump for joy at the success of others.",
+   "While one person might let the cat out of the bag, another can steal the show with their talent."
+  ],
+  "speak": "Describe a time you were praised for a skill and how you felt when someone else stole the show.",
+  "sample": "I was so happy when my team won that I jumped for joy, even though my friend stole the show with her amazing speech."
+ },
+ "42": {
+  "description": "These idioms help you plan carefully and try new tasks with confidence to achieve better results.",
+  "summary": [
+   "Planning carefully by doing your homework ensures your efforts will eventually reap the benefits of your hard work.",
+   "Before you take a crack at a difficult project, you must measure twice to ensure your work is up to scratch."
+  ],
+  "speak": "Describe a time you had to hit the books or do your homework before taking a crack at a big challenge.",
+  "sample": "I had to hit the books for weeks before I took a crack at the final exam, but it was worth it."
+ },
+ "43": {
+  "description": "These idioms help you navigate complex social situations involving friendships, family gatherings, and professional relationships.",
+  "summary": [
+   "Building bridges and burning them represent opposite outcomes when managing long-term personal and professional connections.",
+   "While playing hard to get might delay romance, hitting it off instantly creates immediate, lasting bonds."
+  ],
+  "speak": "Describe a time you hit it off with someone new or a situation where you had to break a leg before a performance.",
+  "sample": "I hit it off with my new neighbor immediately, but I had to break a leg before our community talent show last weekend."
+ },
+ "51": {
+  "description": "These idioms help learners describe personal growth, new beginnings, changing rules, and moving forward after difficult life chapters.",
+  "summary": [
+   "Growing like a weed or spreading one's wings both describe rapid personal development and expanding independence.",
+   "However, turning the page differs by focusing on leaving past struggles behind rather than starting new activities."
+  ],
+  "speak": "Describe a time you decided to get your feet wet in a new hobby and how it felt like a whole new ball game.",
+  "sample": "I decided to get my feet wet in photography last year, and suddenly it felt like a whole new ball game for my creative career."
+ },
+ "52": {
+  "description": "These idioms help describe situations involving anxious waiting, urgent action, or intentional delays in daily life.",
+  "summary": [
+   "While some people hold their breath waiting for news, others must strike while the iron is hot.",
+   "Unlike those who drag their feet, others move at a snail's pace when the window of opportunity is closing."
+  ],
+  "speak": "Describe a time you had to wait anxiously or rush an action, using either 'hold your breath' or 'strike while the iron is hot'.",
+  "sample": "I had to hold my breath for the results, but once they arrived, I decided to strike while the iron was hot and apply immediately."
+ },
+ "53": {
+  "description": "These idioms help learners describe reading habits, memory struggles, and the process of finally understanding new information.",
+  "summary": [
+   "While a bookworm loves reading, a person with a memory like a sieve often forgets what they just read.",
+   "Sometimes facts go in one ear and out the other until you finally see the light and put two and two together."
+  ],
+  "speak": "Describe your study habits using 'bookworm' and 'a memory like a sieve' to explain how you handle information.",
+  "sample": "I am a total bookworm, yet I have a memory like a sieve because I often forget the plot details immediately."
+ },
+ "54": {
+  "description": "These six idioms help describe habits of spending too much money or saving as much as possible in daily life.",
+  "summary": [
+   "People who live beyond their means often regret not knowing how to pinch pennies when bills arrive.",
+   "While some play it by ear with finances, others aim to make a killing by saving every dime."
+  ],
+  "speak": "Describe a time you either lived beyond your means or decided to play it by ear with your budget.",
+  "sample": "I used to live beyond my means, but now I pinch pennies to save for a trip. I decided to play it by ear regarding my vacation dates."
+ },
+ "56": {
+  "description": "These idioms help you navigate social dynamics, family traditions, and the balance between hosting and visiting.",
+  "summary": [
+   "While some people follow in their parents' footsteps, others feel like a fifth wheel at family gatherings.",
+   "You might roll out the red carpet for a guest, but remember not to wear out your welcome."
+  ],
+  "speak": "Describe a time you felt like a fifth wheel or when you rolled out the red carpet for someone special.",
+  "sample": "I felt like a fifth wheel at my sister's wedding, but she later rolled out the red carpet for me at her new home."
+ },
+ "57": {
+  "description": "These idioms help you express harsh truths, describe new information, and navigate leadership changes in professional or personal settings.",
+  "summary": [
+   "Speaking the truth directly often requires not mincing words or telling it like it is.",
+   "While some leaders stay at the helm, others may decide to take a back seat."
+  ],
+  "speak": "Describe a time you had to be direct with a friend or when you stepped back from a project.",
+  "sample": "I had to not mince words when my friend made a bad decision, but later I took a back seat to let him lead."
+ },
+ "58": {
+  "description": "These idioms help you describe alertness, joy, celebration, and joining trends in daily life situations.",
+  "summary": [
+   "Being bright-eyed and bushy-tailed helps you keep your eyes open for a ray of sunshine.",
+   "After a night to paint the town red, you might feel on top of the world."
+  ],
+  "speak": "Describe a time you jumped on a bandwagon or felt on top of the world using two idioms.",
+  "sample": "I jumped on the bandwagon for the new hiking trend and felt on top of the world after reaching the summit."
+ },
+ "60": {
+  "description": "These idioms describe navigating success, rapid growth, and dramatic failures in competitive friendships.",
+  "summary": [
+   "While a golden boy might sell his ideas like hotcakes, others often go down in flames.",
+   "Even when you keep your eyes on the prize, opponents may turn the tables on you."
+  ],
+  "speak": "Describe a time you kept your eyes on the prize or watched a project go down in flames.",
+  "sample": "I kept my eyes on the prize during the finals, while my rival's team went down in flames after the first mistake."
+ },
+ "61": {
+  "description": "These six idioms help you navigate social situations when seeking favors, advice, or dealing with bruising outcomes.",
+  "summary": [
+   "While you might butter someone up to ask for a favor, you should never twist their arm to agree.",
+   "If you are in luck, you can pick their brain, but if you break the silence, you must listen."
+  ],
+  "speak": "Describe a time you had to butter someone up to get help, or if you were in luck finding advice.",
+  "sample": "I had to butter up my boss before I could ask for a day off, but luckily she was in luck and said yes."
+ },
+ "62": {
+  "description": "These idioms help describe extreme fatigue, sudden illness, recovery, and sleep in daily life situations.",
+  "summary": [
+   "When you feel sick as a dog, your face might turn green around the gills.",
+   "However, once you hit the sack, you can wake up feeling right as rain."
+  ],
+  "speak": "Describe a time you felt sick or exhausted, using two idioms like 'hit the sack' or 'white as a sheet'.",
+  "sample": "After working all night, I was running on empty, so I hit the sack immediately and woke up feeling right as rain."
+ },
+ "63": {
+  "description": "These idioms help you describe intense anger, fierce arguments, and the process of finding compromise in difficult conflicts.",
+  "summary": [
+   "When people fight like cat and dog, emotions often run high and someone might see red instantly.",
+   "However, to make peace, they must meet halfway or one person might put their foot down firmly."
+  ],
+  "speak": "Describe a past conflict where you saw red and how you resolved it by meeting someone halfway.",
+  "sample": "I saw red when my roommate was late, but we met halfway by agreeing on a strict schedule to avoid future arguments."
+ },
+ "64": {
+  "description": "These idioms help you describe situations where you are rushing, delaying tasks, or finishing projects at the very last moment.",
+  "summary": [
+   "When you cut it close, you might end up in a race against time to finish your work.",
+   "Sometimes you must jump the gun, but other times you wait until the very last minute down to the wire."
+  ],
+  "speak": "Describe a recent project where you cut it close and had to finish down to the wire.",
+  "sample": "I cut it close on my final exam, but I managed to finish the essay down to the wire just before the bell rang."
+ },
+ "67": {
+  "description": "These idioms help you solve problems, accept consequences, and find safety in difficult personal or professional situations.",
+  "summary": [
+   "When you get to the bottom of an issue, you might face the music if you caused the trouble.",
+   "Once you let someone off the hook, they may finally feel in the clear after being in the hot seat."
+  ],
+  "speak": "Describe a time you had to get to the bottom of a problem and then face the music.",
+  "sample": "I had to get to the bottom of the budget error, but I eventually faced the music when my boss found out."
+ },
+ "69": {
+  "description": "These idioms help you describe memorable celebrations, emotional reactions to feedback, and enthusiastic audience responses.",
+  "summary": [
+   "When you bring down the house, you create a one for the ages moment for everyone.",
+   "However, if you take criticism to heart, you might not live it up during the night."
+  ],
+  "speak": "Describe a recent celebration where you had a whale of a time and heard music to your ears.",
+  "sample": "I had a whale of a time at the concert, and hearing the band announce a reunion was music to my ears."
+ },
+ "70": {
+  "description": "These idioms help you navigate professional interactions, manage expectations, and demonstrate emotional intelligence in daily life.",
+  "summary": [
+   "While putting your best foot forward creates a positive first impression, stepping out of line can ruin that progress instantly.",
+   "Although patience is a virtue, going overboard with details often makes others feel you are acting cold as ice."
+  ],
+  "speak": "Describe a time you took someone's word for it, and explain how you tried to put your best foot forward.",
+  "sample": "I took his word for it because he seemed trustworthy, and I tried to put my best foot forward by arriving early."
+ },
+ "71": {
+  "description": "These idioms help you navigate uncertain plans, set boundaries, and address issues that arise during spontaneous changes.",
+  "summary": [
+   "When you make it up as you go along, you must draw the line before rushing to judgment.",
+   "You might take a new idea for a spin, but remember to shine a light on potential risks."
+  ],
+  "speak": "Describe a time you had to make it up as you went along and where you decided to draw the line.",
+  "sample": "I had to make it up as I went along during the event, but I drew the line when they asked for extra money."
+ },
+ "72": {
+  "description": "These idioms describe high-pressure business negotiations and the intense work habits required to succeed in competitive environments.",
+  "summary": [
+   "While working late into the night, you must stay alert to avoid being asleep at the wheel during critical moments.",
+   "However, too many cooks can spoil the broth, so you must fire on all cylinders to seal the deal."
+  ],
+  "speak": "Describe a time you worked late to finish a project and whether you had to fire on all cylinders to succeed.",
+  "sample": "I had to burn the midnight oil to finish the report, and I was firing on all cylinders to ensure we could finally sign on the dotted line."
+ },
+ "73": {
+  "description": "These idioms help you describe freezing in shock, losing courage, or reacting with sudden anger in daily life.",
+  "summary": [
+   "When fear freezes you like a deer, you might lose your nerve before the situation makes your blood boil.",
+   "While some fly into a rage instantly, others need to cool their jets to respond without missing a beat."
+  ],
+  "speak": "Describe a time you froze with fear or got angry, using 'deer in the headlights' and 'cool your jets'.",
+  "sample": "I felt like a deer in the headlights when the car stopped suddenly, but I managed to cool my jets before shouting at the driver."
+ },
+ "76": {
+  "description": "These idioms help you navigate subjective preferences, hidden meanings, and workplace skills in daily conversations.",
+  "summary": [
+   "While some tastes are impossible to explain, others require you to read between the lines of what is said.",
+   "Knowing the ropes helps you succeed, just as reading between the lines helps you understand hidden intentions."
+  ],
+  "speak": "Describe a time you had to read between the lines or take a leaf out of someone's book to solve a problem.",
+  "sample": "I had to read between the lines of his email to understand the real deadline, so I decided to take a leaf out of my boss's book and work late."
+ },
+ "80": {
+  "description": "These idioms help you describe eating habits and sleep patterns in daily life situations.",
+  "summary": [
+   "While some people eat like horses, others eat like birds, showing very different appetites.",
+   "After not getting a wink of sleep, you might feel tired until you hit the hay."
+  ],
+  "speak": "Describe your last weekend using 'hit the hay' and 'fresh as a daisy' to explain your sleep routine.",
+  "sample": "I hit the hay early on Friday, but I didn't get a wink of sleep. By Saturday, I was fresh as a daisy again."
+ },
+ "82": {
+  "description": "These idioms help you describe remote places, bold fashion, fleeting trends, and independent people in daily life.",
+  "summary": [
+   "While some people march to the beat of a different drum, others simply follow the flavor of the week.",
+   "Even if you are dressed to kill, you might still get the show on the road alone."
+  ],
+  "speak": "Describe a time you had a mind of your own and used it to get the show on the road.",
+  "sample": "I had a mind of my own when I decided to move to a remote village off the beaten track to get the show on the road."
+ },
+ "83": {
+  "description": "These idioms help you describe leading teams, starting projects, and taking responsibility in professional situations effectively.",
+  "summary": [
+   "When you set the wheels in motion, you must be ready to step up to the plate.",
+   "Unlike mixing business with pleasure, stepping into someone's shoes requires strict focus on professional duties."
+  ],
+  "speak": "Describe a time you had to step up to the plate or carry the ball for a team project.",
+  "sample": "When our manager left, I had to step into her shoes and carry the ball to finish the launch on time."
+ },
+ "86": {
+  "description": "These idioms help you describe moments of listening, dreaming, relaxing, and celebrating success in daily life.",
+  "summary": [
+   "While stars in one's eyes show hope for the future, letting one's hair down helps you enjoy the present.",
+   "After you do away with stress, you can finally put your feet up or walk on air with joy."
+  ],
+  "speak": "Describe a recent stressful event you overcame and how you celebrated by letting your hair down or walking on air.",
+  "sample": "After I did away with my heavy workload, I let my hair down at a party and felt like I was walking on air."
+ },
+ "87": {
+  "description": "These idioms help describe new family members and the loyal friends who support you through life's important moments.",
+  "summary": [
+   "A new bundle of joy often becomes the apple of a parent's eye immediately after birth.",
+   "While babies bring joy, loyal friends who go to bat for you bridge the gap in hard times."
+  ],
+  "speak": "Describe a time you gave someone a shout to celebrate, and mention who is the apple of your eye.",
+  "sample": "I gave my sister a shout when she became a bundle of joy, and my husband is truly the apple of my eye."
+ },
+ "93": {
+  "description": "These idioms help describe settling into a new home, changing situations, and finding deep comfort.",
+  "summary": [
+   "Settling down to put down roots often leads to a cozy feeling snug as a bug in a rug.",
+   "While curiosity killed the cat, resting deeply like a log ensures you sleep soundly after the day."
+  ],
+  "speak": "Describe a time you put down roots in a new place and how you felt snug as a bug in a rug.",
+  "sample": "After I put down roots in my new city, I finally felt snug as a bug in a rug during winter."
+ },
+ "94": {
+  "description": "These idioms help you describe heavy weather, personal setbacks, and the consequences of your actions or others' unfairness.",
+  "summary": [
+   "When you keep your nose clean, you avoid the trouble that causes others to get the short end of the stick.",
+   "If you are on the ropes, you must take your medicine rather than open a can of worms by complaining."
+  ],
+  "speak": "Describe a time you kept your nose clean or took your medicine when facing a difficult situation with friends.",
+  "sample": "I had to take my medicine after making a mistake, but I kept my nose clean by admitting it immediately."
+ },
+ "98": {
+  "description": "These idioms help you navigate persistent searches, enthusiastic efforts, and the patience needed to turn big dreams into reality.",
+  "summary": [
+   "Even if you leave no stone unturned, remember that Rome wasn't built in a day.",
+   "You must make a go of it and put your money where your mouth is to succeed."
+  ],
+  "speak": "Describe a time you were an eager beaver or went on a wild goose chase while trying to make a go of something.",
+  "sample": "I was an eager beaver trying to make a go of my business, but sometimes I felt like I was on a wild goose chase."
+ },
+ "100": {
+  "description": "These idioms help describe tricky people, hidden resentments, and confusing situations you might face in daily life.",
+  "summary": [
+   "A sly fox might pull a fast one on someone who already has a chip on their shoulder.",
+   "Stirring the pot can make a person with a heart of stone lose their bearings quickly."
+  ],
+  "speak": "Describe a time you felt annoyed like having a chip on your shoulder, or how you found your bearings.",
+  "sample": "I had a chip on my shoulder after losing the game, but I finally got my bearings when my friend stopped stirring the pot."
+ },
+ "101": {
+  "description": "These idioms help describe confusion, quick understanding, and natural adaptation in daily puzzles and clever conversations.",
+  "summary": [
+   "When something makes no rhyme or reason, it can feel like it is all Greek to you.",
+   "However, a quick on the uptake person might adapt like a duck takes to water."
+  ],
+  "speak": "Describe a time you couldn't make heads or tails of a task, then explain how you finally understood it.",
+  "sample": "I couldn't make heads or tails of the code, but I was quick on the uptake and fixed it."
+ },
+ "104": {
+  "description": "These idioms help describe rare successes, hidden conflicts, and the frustrating delays common in late-night work schedules.",
+  "summary": [
+   "When rare victories occur, you might beat opponents at their own game by staying calm.",
+   "However, hiding mistakes under the rug often leads to more waiting and less success."
+  ],
+  "speak": "Describe a time you were forced to hurry up and wait, and how you felt about it.",
+  "sample": "I had to hurry up and wait for hours before the meeting, but I decided not to pull my punches and spoke my mind."
+ },
+ "105": {
+  "description": "These idioms help you express solemn promises, describe honest people, and discuss keeping secrets in daily life.",
+  "summary": [
+   "Crossing your heart shows a promise to tell the truth, while playing cards close to your chest hides your true intentions.",
+   "Some people are straight as an arrow, yet they might keep a lid on a shameful skeleton in their closet."
+  ],
+  "speak": "Describe a time you had to keep a secret or promise to tell the truth using two idioms from this lesson.",
+  "sample": "I promised to keep his secret, so I kept a lid on the story, even though it felt like a heavy skeleton in my closet."
+ },
+ "108": {
+  "description": "These idioms help navigate life challenges, conflicts, and the process of recovering from mistakes or disagreements.",
+  "summary": [
+   "When you leave someone holding the bag, they often feel abandoned and left in the lurch by friends.",
+   "After a storm in a teacup, you must put your house in order to mend fences with others."
+  ],
+  "speak": "Describe a time you had to put your house in order or mend fences after a disagreement.",
+  "sample": "I had to put my house in order after my mistake, and now I am trying to mend fences with my team."
+ },
+ "109": {
+  "description": "These idioms help describe cooking, excitement, complaints, and surprising effects in daily life situations.",
+  "summary": [
+   "You might cook up a storm for a party to spice things up for your guests.",
+   "However, if the food is bad, someone might kick up a fuss instead of being tickled pink."
+  ],
+  "speak": "Describe a time you cooked a lot of food and how it made your family feel.",
+  "sample": "I decided to cook up a storm for my birthday, and the delicious meal really tickled my family pink."
+ },
+ "110": {
+  "description": "These six idioms help you navigate quitting responsibilities, ending arguments, and responding to unfairness with grace.",
+  "summary": [
+   "Quitting a project by washing your hands of it contrasts with trying to rest your case before leaving.",
+   "Choosing to let bygones be bygones often means taking the high road instead of stacking the deck."
+  ],
+  "speak": "Describe a time you decided to wash your hands of a problem or let bygones be bygones to move forward.",
+  "sample": "I finally decided to wash my hands of that toxic project, and I chose to let bygones be bygones with my former partner."
+ },
+ "114": {
+  "description": "These idioms guide learners through starting journeys, ending chapters, and facing life's uncertainties with boldness.",
+  "summary": [
+   "Starting a new adventure often requires courage, just as closing a difficult chapter demands resolve.",
+   "Whether you roll as a stone or finish with a bang, your attitude defines the outcome."
+  ],
+  "speak": "Describe a time you had to hit the trail and a moment you chose to come what may.",
+  "sample": "I had to hit the trail early to escape the storm, but I decided to come what may and enjoy the rain."
+ },
+ "116": {
+  "description": "These idioms help you praise clever winners, acknowledge shared traits, and correct mistaken expectations in daily conversation.",
+  "summary": [
+   "A smart cookie often earns a feather in their cap for their quick wit and success.",
+   "However, even the cleverest person might lose their touch if they are mistaken about their abilities."
+  ],
+  "speak": "Describe a clever friend who earned a feather in their cap, but tell them they have another thing coming if they think they never make mistakes.",
+  "sample": "My smart friend earned a feather in their cap for the project, yet I told them they have another thing coming if they think they never make mistakes."
+ },
+ "117": {
+  "description": "These idioms help describe early career experiences, confusion, and how clearly you see details in new situations.",
+  "summary": [
+   "People often start their careers wet behind the ears, learning the ropes by cutting their teeth on small tasks.",
+   "However, confusion can make you feel in a fog, causing you to miss the main point while focusing on tiny details."
+  ],
+  "speak": "Describe your first job using 'cut your teeth on' and 'wet behind the ears' to explain your early learning curve.",
+  "sample": "I cut my teeth on basic data entry when I was wet behind the ears, though I often felt in a fog during my first week."
+ },
+ "119": {
+  "description": "These idioms help describe job searches, workplace routines, and admitting mistakes during stressful career changes.",
+  "summary": [
+   "When you hit the pavement to find work, the daily grind often feels impossible to escape.",
+   "If you get the sack, you might hold the fort for your old team while eating your words."
+  ],
+  "speak": "Describe a time you hit the pavement for a job or had to hold the fort for a busy friend.",
+  "sample": "I hit the pavement early to find a new role, but I had to hold the fort at my old job until my replacement arrived."
+ },
+ "121": {
+  "description": "These idioms help you describe hiding bad moods, managing frustration, and reacting to annoying situations or waiting for bad news.",
+  "summary": [
+   "People often grit their teeth to keep up appearances when they feel like a bear with a sore head.",
+   "However, constant irritation can drive someone round the bend, making them fear the other shoe will drop soon."
+  ],
+  "speak": "Describe a time you had to keep up appearances while feeling like a bear with a sore head.",
+  "sample": "I had to keep up appearances at the party, even though I felt like a bear with a sore head after the argument."
+ },
+ "123": {
+  "description": "These idioms help you describe winning easily, failing hard, or fighting until the end in competitive situations.",
+  "summary": [
+   "While some champions go down swinging until the very end, others simply hit the rocks when trouble arises.",
+   "Those who get a leg up often run rings around their opponents, yet they may eventually meet their match."
+  ],
+  "speak": "Describe a time you got a leg up or hit the rocks, using two idioms to explain the outcome.",
+  "sample": "I got a leg up from my coach, so I ran rings around the competition until I finally met my match."
+ },
+ "124": {
+  "description": "These idioms help you manage early issues, face consequences, and survive tough times without giving up.",
+  "summary": [
+   "Stopping a small issue early prevents it from becoming a disaster later.",
+   "However, ignoring your actions means you will eventually face the consequences you created."
+  ],
+  "speak": "Describe a time you fixed a minor issue early or faced consequences, using two idioms.",
+  "sample": "I decided to nip the argument in the bud before it ruined our friendship. Now I reap what I sow by maintaining strong relationships."
+ },
+ "127": {
+  "description": "These idioms help you identify arrogant leaders, dishonest salespeople, and greedy individuals in daily life situations.",
+  "summary": [
+   "A snake oil salesman often acts high and mighty to trick people into buying worthless products.",
+   "However, if you play fast and loose with rules, rivals may sense your weakness and attack."
+  ],
+  "speak": "Describe a time you suspected someone was playing fast and loose with facts or had an axe to grind.",
+  "sample": "My neighbor played fast and loose with the noise rules, and I suspect he had an axe to grind against the whole building."
+ },
+ "130": {
+  "description": "These idioms help describe situations involving extreme work exhaustion, boredom from inactivity, and relying on instinct without preparation.",
+  "summary": [
+   "While burning the candle at both ends often leads to running oneself ragged, taking time off prevents feeling at a loose end.",
+   "Some people act like tough cookies who fly by the seat of their pants, yet still manage to avoid total exhaustion."
+  ],
+  "speak": "Describe a time you ran yourself ragged and how you felt when you were finally at a loose end.",
+  "sample": "I ran myself ragged preparing for the exam, but once it was over, I felt completely at a loose end for days."
+ },
+ "132": {
+  "description": "These idioms help you navigate conflicts, revenge, and unfair situations where rules seem to disappear.",
+  "summary": [
+   "When you cannot support two masters, you might find yourself with no leg to stand on.",
+   "In the law of the jungle, what goes around comes around if you settle a score."
+  ],
+  "speak": "Describe a time you felt the law of the jungle applied, or when you had to settle a score.",
+  "sample": "I felt the law of the jungle at work when my boss lied, so I decided to settle a score by exposing his mistakes."
+ },
+ "133": {
+  "description": "These idioms help you describe situations where people make decisions, change their minds, or get overlooked.",
+  "summary": [
+   "When you chop and change your mind, you might blow hot and cold about the same issue.",
+   "Sometimes people fall between the cracks if they do not throw their hat in the ring early enough."
+  ],
+  "speak": "Describe a time you changed your mind frequently or encouraged a friend to do something silly.",
+  "sample": "I used to blow hot and cold about my career, but I finally threw my hat in the ring to apply for the new job."
+ },
+ "135": {
+  "description": "These idioms help describe chaotic situations and temporary fixes when dealing with conflicts or failing plans.",
+  "summary": [
+   "When a band-aid solution fails, it often causes people to kick up dust and create unnecessary controversy.",
+   "While the squeaky wheel gets attention, taking the law into one's own hands usually throws a spanner in the works."
+  ],
+  "speak": "Describe a time you used a band-aid solution that made things worse, causing someone to kick up dust.",
+  "sample": "I tried a band-aid solution for the leak, but it made the situation worse and caused my boss to kick up dust about my incompetence."
+ },
+ "137": {
+  "description": "These idioms help you describe honesty, deception, exhaustion, and emotional vulnerability in daily conversations.",
+  "summary": [
+   "Living the straight and narrow requires being above board, yet some people try to take you for a ride.",
+   "When you bare your soul, you might feel worse for wear, but it stops others from taking the wind out of your sails."
+  ],
+  "speak": "Describe a time you felt worse for wear after trying to bare your soul to a friend.",
+  "sample": "After I tried to bare my soul about my failures, I felt worse for wear, but my friend was above board and supportive."
+ },
+ "138": {
+  "description": "These idioms help describe finding friends, returning kindness, and handling people with different behaviors.",
+  "summary": [
+   "People who share interests often become kindred spirits and cut from the same cloth.",
+   "While birds of a feather flock together, you must love the sinner while hating the sin."
+  ],
+  "speak": "Describe a friend you share with using 'kindred spirit' and explain how you returned a favor using 'one good turn deserves another'.",
+  "sample": "My best friend is my kindred spirit because we love art. When she helped me move, I remembered one good turn deserves another."
+ },
+ "139": {
+  "description": "These idioms help you describe power dynamics, control, and reactions in leadership or team situations.",
+  "summary": [
+   "Leaders like top dog often hold the reins while others play second fiddle in the group.",
+   "Sometimes you must turn the screw on a rival, but others simply follow suit to succeed."
+  ],
+  "speak": "Describe a time you had to turn the screw on a colleague or when you played second fiddle to a boss.",
+  "sample": "I had to turn the screw on my team to meet the deadline, though I usually play second fiddle to my manager."
+ },
+ "140": {
+  "description": "These idioms help describe difficult mornings, aging, and how hunger improves meal enjoyment in daily life.",
+  "summary": [
+   "Waking up on the wrong side of the bed often makes older people feel set in their ways.",
+   "While some are long in the tooth, many remain young at heart with no spring chicken attitude."
+  ],
+  "speak": "Describe a time you were set in your ways or felt young at heart using two idioms.",
+  "sample": "I was set in my ways about breakfast, but my young at heart grandson convinced me to try something new."
+ },
+ "142": {
+  "description": "These idioms help learners describe recovery, final endings, and irreversible choices after experiencing significant loss or failure.",
+  "summary": [
+   "While time heals all wounds, some failures require burning boats to force a complete and necessary change.",
+   "Even if things seem to go to the dogs, you can still rise from the ashes to rebuild."
+  ],
+  "speak": "Describe a past failure you overcame using 'rise from the ashes' and a decision you made that was irreversible using 'burn one's boats'.",
+  "sample": "After my business failed, I decided to burn my boats by quitting my job, but eventually, I rose from the ashes to start a new venture."
+ },
+ "143": {
+  "description": "These idioms help describe joining a dedicated team, starting work, and utilizing skills effectively.",
+  "summary": [
+   "When you come on board a hardworking group, you must put pen to paper immediately.",
+   "While the rank and file work steadily, leaders make the running to ensure success."
+  ],
+  "speak": "Describe how you will keep your nose to the grindstone and bring another string to your bow.",
+  "sample": "To succeed, I will keep my nose to the grindstone and add another string to my bow by learning new coding languages."
+ },
+ "144": {
+  "description": "These idioms help describe moments of extreme risk, deep obsession, and the resulting joy when outcomes are uncertain.",
+  "summary": [
+   "While betting the farm or going for broke involves high stakes, having a bee in one's bonnet shows intense focus.",
+   "If you risk your neck and win, the result may warm the cockles of your heart, making you happy like a dog with two tails."
+  ],
+  "speak": "Describe a time you went for broke and how the result made you feel like a dog with two tails.",
+  "sample": "I went for broke by quitting my job to start a business, and seeing my first sale made me feel like a dog with two tails."
+ },
+ "148": {
+  "description": "These idioms guide you through situations requiring loyalty, gratitude, teamwork, and understanding group strength.",
+  "summary": [
+   "While keeping the home fires burning supports distant family, close ranks unites a team against external trouble.",
+   "Just as a chain depends on its weakest link, lifting all boats ensures the entire group succeeds together."
+  ],
+  "speak": "Describe a time you stayed faithful as a dog to a friend and how you helped lift all boats in that group.",
+  "sample": "I remained faithful as a dog to my friend during her crisis, and together we lifted all boats by helping the whole neighborhood recover."
+ },
+ "149": {
+  "description": "These idioms help you manage arguments, reduce tension, and negotiate peace in difficult social situations.",
+  "summary": [
+   "When people are at loggerheads, you might play one off against another to gain an advantage.",
+   "However, to truly calm the situation, you should extend an olive branch rather than pour oil on troubled waters."
+  ],
+  "speak": "Describe a time you were at loggerheads with a friend and how you used an olive branch to fix it.",
+  "sample": "We were at loggerheads about the project, but I decided to extend an olive branch by apologizing first to stop the fight."
+ },
+ "151": {
+  "description": "These idioms help you discuss work delegation, creative brainstorming, and handling performance pressures or uncomfortable situations.",
+  "summary": [
+   "While some people create blue sky thinking to impress audiences, others manage a dog and pony show with ease.",
+   "Even when the show must go on, a successful person might feel made in the shade while others act like a cat on a hot tin roof."
+  ],
+  "speak": "Describe a time you delegated a task or felt nervous using 'don't keep a dog and bark yourself' and 'like a cat on a hot tin roof'.",
+  "sample": "I told my boss not to keep a dog and bark yourself since I hired an expert. However, before the meeting, I felt like a cat on a hot tin roof."
+ },
+ "152": {
+  "description": "These idioms help you describe financial struggles, auctions, and navigating high-stakes conflicts with precision.",
+  "summary": [
+   "While keeping the wolf from the door ensures survival, earning money hand over fist builds great wealth.",
+   "Auction items go under the hammer, but sometimes the whole prize is lost if you do not keep all the marbles."
+  ],
+  "speak": "Describe a time you earned money hand over fist or struggled to keep the wolf from the door.",
+  "sample": "I once earned money hand over fist during the startup boom, but I still had to work hard to keep the wolf from the door."
+ },
+ "154": {
+  "description": "These idioms help you describe situations requiring extreme effort, persistence, or decisive action when facing challenges.",
+  "summary": [
+   "While some people grind their gears when tasks seem impossible, others pull out all the stops to succeed.",
+   "You must decide to fish or cut bait, then bend over backwards to fight the good fight."
+  ],
+  "speak": "Describe a time you had to strain every nerve to help a friend, and whether you ever had to fish or cut bait.",
+  "sample": "I had to strain every nerve to finish the project, but eventually I had to fish or cut bait because the deadline passed."
+ },
+ "155": {
+  "description": "These idioms describe fleeing danger, avoiding conflicts, and surviving near-disasters in chaotic personal or professional situations.",
+  "summary": [
+   "When misfortunes never come singly, you might have to take to your heels to escape the trouble.",
+   "Sometimes you survive a close call by the skin of your teeth after you run afoul of the rules."
+  ],
+  "speak": "Describe a time you had to jump ship or run afoul of someone, using two idioms to explain the outcome.",
+  "sample": "I had to jump ship from that company after I ran afoul of the CEO, but it was a close call that saved my career."
+ },
+ "156": {
+  "description": "These idioms help you navigate farewells, sharp comments, exaggerations, and audience-focused behavior in daily English conversation.",
+  "summary": [
+   "When you take your leave, you might deliver a parting shot if the conversation ended poorly.",
+   "Unlike a backhanded compliment, a tall tale involves drawing a long bow to exaggerate your own achievements."
+  ],
+  "speak": "Describe a time you drew a long bow about your skills or gave a backhanded compliment to a colleague.",
+  "sample": "I once drew a long bow claiming I could run a marathon, but my boss gave me a backhanded compliment about my confidence."
+ },
+ "157": {
+  "description": "These idioms help describe strange concepts, confusing situations, and unrealistic promises in daily conversation.",
+  "summary": [
+   "When ideas seem off the wall, they often lead to a state of being at sixes and sevens.",
+   "While some dismiss new concepts with a not invented here attitude, others see them as pie in the sky."
+  ],
+  "speak": "Describe a time you felt at sixes and sevens and mention an idea that seemed like pie in the sky.",
+  "sample": "I was at sixes and sevens until my boss dismissed my plan as pie in the sky, leaving me confused."
+ },
+ "158": {
+  "description": "These idioms help you describe feelings of jealousy, deep emotional hurt, and foolish reactions to loss.",
+  "summary": [
+   "When someone gets their nose out of joint, they might claim sour grapes to hide their true envy.",
+   "However, teasing them by saying to eat their heart out can sometimes cut to the quick instead."
+  ],
+  "speak": "Describe a time you felt emotional or heard someone act crazy using two idioms from this lesson.",
+  "sample": "Hearing that news brought a lump to my throat, but my friend just acted nutty as a fruitcake."
+ },
+ "159": {
+  "description": "These idioms help you describe feeling unwell, sad, annoyed, or having a damaged reputation in daily life.",
+  "summary": [
+   "When you feel off-color or out of sorts, your body simply does not feel right.",
+   "However, doing tasks with a heavy heart or feeling like a pain in the neck adds emotional weight."
+  ],
+  "speak": "Describe a recent day when you felt out of sorts and how something annoying made you feel like a pain in the neck.",
+  "sample": "I felt out of sorts all morning, and my noisy neighbor made me feel like a pain in the neck until I finally left."
+ },
+ "161": {
+  "description": "These idioms help you describe dangerous, annoying, or fake people who cause trouble in your daily life and work.",
+  "summary": [
+   "A snake in the grass pretends to be your friend while secretly plotting to harm you.",
+   "Unlike the snake, a crocodile sheds fake tears to trick others into feeling sorry for them."
+  ],
+  "speak": "Describe a tricky friend who pretends to care but harms you, and a bad penny that keeps returning to cause trouble.",
+  "sample": "My so-called friend was a snake in the grass who stole my ideas, and now that bad penny always turns up to ruin my projects."
+ },
+ "163": {
+  "description": "These idioms help describe navigating complex social hierarchies and achieving success through effort or influence.",
+  "summary": [
+   "While blue blood suggests inherited status, beating someone into shape proves power comes from hard work.",
+   "Those high in the pecking order often cut a wide swath, yet the ascendant can shift quickly."
+  ],
+  "speak": "Describe a time you had to beat someone into shape or how you cut a wide swath in a group.",
+  "sample": "I had to beat my team into shape before the deadline, but once we succeeded, we cut a wide swath at the awards ceremony."
+ },
+ "165": {
+  "description": "These idioms describe situations requiring intense effort, facing difficult challenges, or consuming large amounts of food.",
+  "summary": [
+   "Starting a difficult task with determination requires you to put your hand to the plough immediately.",
+   "While some tasks are a hard row to hoe, others are fought hammer and tongs to succeed."
+  ],
+  "speak": "Describe a difficult project you completed using 'a hard row to hoe' and 'put your hand to the plough'.",
+  "sample": "My research project was a hard row to hoe, but I put my hand to the plough and finished it with great energy."
+ },
+ "166": {
+  "description": "These idioms help describe sudden shocks, deep despair, and the severe consequences of one's own bad actions.",
+  "summary": [
+   "Being thrown for a loop or bowled over creates immediate shock that can lead to deep despair.",
+   "While taking French leave avoids immediate trouble, sowing the wind often results in a dark night of the soul."
+  ],
+  "speak": "Describe a time you were at your wits' end and how a sudden event threw you for a loop.",
+  "sample": "I was at my wits' end with work stress until my boss threw me for a loop by firing me unexpectedly."
+ },
+ "169": {
+  "description": "These idioms help you discuss saving habits, earning income, high costs, and sales success in daily life.",
+  "summary": [
+   "While a penny saved is a penny earned, easy come easy go warns that sudden wealth often disappears quickly.",
+   "Some people work hard to bring home the bacon, yet others find a cash cow that generates money effortlessly."
+  ],
+  "speak": "Describe your financial goals using 'bring home the bacon' and 'a pretty penny' to explain your plans.",
+  "sample": "I want to bring home the bacon for my family, but I hope I never spend a pretty penny on unnecessary items."
+ },
+ "172": {
+  "description": "These idioms help you describe deep romantic love, strong personal attachments, and intense emotional conversations in daily life.",
+  "summary": [
+   "While some people steal hearts instantly, others simply have a soft spot for quiet, steady companionship over time.",
+   "You might pour your heart out to a friend who means the world to you during hard times."
+  ],
+  "speak": "Describe a person who stole your heart and explain why they mean the world to you using two idioms.",
+  "sample": "My grandmother stole my heart when I was a child, and she still means the world to me today."
+ }
+}

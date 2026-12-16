@@ -5,8 +5,9 @@ import { mapKnownError } from "@/lib/apiHelpers";
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: { lessonId: string; skillId: string } },
+  props: { params: Promise<{ lessonId: string; skillId: string }> }
 ) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

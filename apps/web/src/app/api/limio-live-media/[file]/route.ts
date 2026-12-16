@@ -14,7 +14,8 @@ const CONTENT_TYPE_BY_EXT: Record<string, string> = {
 // GET — public (giống lesson-media/whiteboard-pages); ảnh chỉ thật sự được
 // nhúng trong màn hình soạn/trình chiếu của giáo viên, nhưng không có gì
 // nhạy cảm để phải auth-gate riêng.
-export async function GET(_req: Request, { params }: { params: { file: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   const file = params.file;
   if (!isSafeFilename(file)) {
     return new NextResponse("forbidden", { status: 403 });

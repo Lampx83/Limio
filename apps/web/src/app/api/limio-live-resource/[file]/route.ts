@@ -34,7 +34,8 @@ const CONTENT_TYPE_BY_EXT: Record<string, string> = {
   txt: "text/plain; charset=utf-8",
 };
 
-export async function GET(req: Request, { params }: { params: { file: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   const file = params.file;
   if (!isSafeFilename(file)) {
     return new NextResponse("forbidden", { status: 403 });

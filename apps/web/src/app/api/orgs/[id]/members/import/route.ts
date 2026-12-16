@@ -12,7 +12,8 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 /** POST /api/orgs/[id]/members/import — body `{ rows: [{line,email,displayName?}] }`. Gửi mail mời hay không do cấu hình của trường quyết định. */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

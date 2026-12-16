@@ -15,13 +15,14 @@ export const dynamic = "force-dynamic";
  * lượt thi, không lưu hội thoại, không chấm điểm (xem runOralExamPreviewTurn). Đề không bị đổi trạng thái nên vẫn
  * sửa được tài liệu sau khi thử. Mỗi câu AI hỏi vẫn tốn token AI của giáo viên.
  */
-export default async function OralExamPreviewPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string; examId: string };
-  searchParams?: { topic?: string };
-}) {
+export default async function OralExamPreviewPage(
+  props: {
+    params: Promise<{ id: string; examId: string }>;
+    searchParams?: Promise<{ topic?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect(`/signin?callbackUrl=/instructor/courses/${params.id}/exams/${params.examId}/preview`);

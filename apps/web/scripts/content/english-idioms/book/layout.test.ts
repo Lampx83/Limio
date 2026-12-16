@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { bookLinkTarget } from "../../../../src/lib/bookLinks";
 import { readBook } from "./content";
-import { markIdiom, readerData, readingPages, renderBook } from "./layout";
+import { idiomPages, markIdiom, originArt, readerData, readingPages, renderBook, varyArt, type Page } from "./layout";
 
 const book = readBook(JSON.parse(readFileSync(join(__dirname, "source/en.json"), "utf8")));
 const qr = (code: string) => `<svg data-code="${code}"></svg>`;
@@ -16,6 +16,52 @@ const FILMS = [...LETTERS].map((x) => `bai501${x}`);
 const N = book.lesson.idioms.length;
 const TOLD = book.lesson.idioms.filter((i) => i.origin);
 const PAGES = 44;
+
+describe("tranh riêng cho trang chuyện nguồn gốc (hộp có tranh trên bài web)", () => {
+  const told = book.lesson.idioms.find((i) => i.origin)!;
+  const withImage = { ...told, origin: { ...told.origin!, image: "/api/lesson-media/images/u1-17-abc.webp" } };
+
+  it("có tệp tranh thì trang trước chuyện dùng đúng tranh đó, đặt tên theo tệp trong kho", () => {
+    expect(originArt(withImage.origin)).toBe("nguon-u1-17-abc");
+    const page = idiomPages(book, withImage, 0, qr, (art) => art === "nguon-u1-17-abc")[2]!;
+    expect(page.art).toContain('src="assets/art-nguon-u1-17-abc.webp"');
+    expect(page.art).toContain(told.origin!.title.replace(/^./, (c) => c.toUpperCase()));
+  });
+
+  it("chưa có tệp tranh trong thư mục ảnh thì trang vẫn dựng như cũ, không trỏ vào tệp thiếu", () => {
+    const page = idiomPages(book, withImage, 0, qr, () => false)[2]!;
+    expect(page.art ?? "").not.toContain("art-nguon-");
+    expect(originArt(told.origin!)).toBeNull();
+  });
+});
+
+describe("tranh trang trí dùng chung không lặp (thầy 16/12/2026: «đừng dùng đi dùng lại vài ảnh»)", () => {
+  const piece = (name: string, cls = "headpiece low") => `<img class="${cls}" src="assets/art-${name}.webp" alt="">`;
+  const pages: Page[] = [1, 2, 3, 4].map((i) => ({ body: `<h2>Trang ${i}</h2>${piece("inkwell")}` }));
+  const has = (art: string) => /^inkwell-v[1-3]$/.test(art);
+  const srcs = (list: Page[]) => list.map((p) => p.body!.match(/art-([a-z0-9-]+)\.webp/)![1]);
+
+  it("mỗi lần dùng một tên tranh là một tranh khác, lần lượt qua bản gốc và các biến thể có sẵn", () => {
+    expect(srcs(varyArt(pages, has))).toEqual(["inkwell", "inkwell-v1", "inkwell-v2", "inkwell-v3"]);
+  });
+
+  it("hết biến thể thì quay vòng, và độ lệch đổi thứ tự bắt đầu để mỗi Book mở đầu bằng tranh khác", () => {
+    expect(srcs(varyArt([...pages, ...pages].slice(0, 5), has))[4]).toBe("inkwell");
+    expect(srcs(varyArt(pages, has, 2))).toEqual(["inkwell-v2", "inkwell-v3", "inkwell", "inkwell-v1"]);
+  });
+
+  it("chưa có biến thể nào thì giữ nguyên trang", () => {
+    expect(varyArt(pages, () => false)).toEqual(pages);
+  });
+
+  it("chỉ đổi tranh nhỏ trên trang (headpiece, filler, corner); tranh tràn trang và ảnh khác giữ nguyên", () => {
+    const mixed: Page[] = [{ body: piece("inkwell", "pic") }, { art: `<img src="assets/art-inkwell.webp">`, body: piece("inkwell", "filler") }, { body: piece("inkwell", "corner") }];
+    const out = varyArt(mixed, has);
+    expect(out[0]).toEqual(mixed[0]);
+    expect(out[1]!.art).toBe(mixed[1]!.art);
+    expect(srcs([out[1]!, out[2]!])).toEqual(["inkwell", "inkwell-v1"]);
+  });
+});
 
 describe("dàn trang sách", () => {
   const sections = html.split('<section class="page ').slice(1);
@@ -46,10 +92,10 @@ describe("dàn trang sách", () => {
   });
 
   it("lời hướng dẫn quét mã chỉ dành cho bản in; bản online bảo bấm nút", () => {
-    expect(html).toMatch(/<span class="for-print">Point your phone camera[^<]*<\/span><span class="for-screen">Tap a square button/);
+    expect(html).toMatch(/<span class="for-print">Point your phone camera[^<]*<\/span><span class="for-screen">Tap an Open, Play or Quiz button/);
     const reading = readingPages(book, qr).join("");
     expect(reading).not.toMatch(/Point your phone camera|Scan the code|qr-play/);
-    expect(reading).toContain("Tap a square button");
+    expect(reading).toContain("Tap an Open, Play or Quiz button");
   });
 
   const LINKS = book.lesson.idioms.map((i) => i.origin?.sources[0]!.url ?? `https://en.wiktionary.org/wiki/${i.name.replace(/ /g, "_").replace(/'/g, "%27")}`);
@@ -212,6 +258,13 @@ describe("dàn trang sách", () => {
     expect(reading.filter((page) => !page.trim())).toEqual([]);
   });
 
+  it("trang Guess first có đủ sáu hàng nối, mỗi hàng hai vòng tròn, để sách lật cho bấm nối dây (thầy 12/12/2026)", () => {
+    const page = html.match(/<div class="match" data-match="[^"]+">[\s\S]*?<\/div>\s*<p class="small"/)?.[0] ?? "";
+    expect(page).toMatch(/data-match="l\d+\.m"/);
+    expect(page.match(/<div class="match-row">/g)).toHaveLength(6);
+    expect(page.match(/<i><\/i>/g)).toHaveLength(12);
+  });
+
   it("bỏ đồ trang trí chỉ có nghĩa trên giấy: hoa văn SVG, mã QR, địa chỉ để gõ tay, đầu trang, số trang", () => {
     expect(all).not.toMatch(/<svg|qr-code|qr-url|class="runhead"|class="folio"|data-write="[^"]+"><i>/);
   });
@@ -239,5 +292,27 @@ describe("dàn trang sách", () => {
   it("đáp án (in lộn ngược trên giấy) thì trên điện thoại giấu sau một nút mở", () => {
     expect(reading.filter((page) => page.includes('<details class="answers"><summary>Show the answers</summary>'))).toHaveLength(1);
     expect(all).not.toContain('<div class="answers">');
+  });
+});
+
+describe("vòng tròn trên đầu trang thành ngữ (thầy 11/12/2026: «vòng tròn số trên để nhân vật»)", () => {
+  it("có ảnh mặt người đi cùng Rosie thì vòng trên là ảnh đó, số bài vẫn ở vòng dưới", () => {
+    const faced = renderBook(book, qr, (art) => art === "mat-501a");
+    expect(faced).toContain('<span class="medal face"><img src="assets/art-mat-501a.webp" alt=""></span><p class="numeral">I</p>');
+    expect(faced.match(/class="medal face"/g)).toHaveLength(1);
+  });
+
+  it("chưa có ảnh thì vòng trên giữ hoạ tiết cũ", () => {
+    expect(html).not.toContain("medal face");
+    expect(html.match(/<span class="medal"><svg/g)).toHaveLength(N);
+  });
+});
+
+describe("tô đậm thành ngữ", () => {
+  it("«one comes» nhận chủ ngữ và dạng động từ trong câu thật", () => {
+    const name = "cross that bridge when one comes to it";
+    expect(markIdiom("We'll cross that bridge when we come to it.", name)).toBe("We'll <mark>cross that bridge when we come to it</mark>.");
+    expect(markIdiom("Mia can cross that bridge when she comes to it.", name)).toBe("Mia can <mark>cross that bridge when she comes to it</mark>.");
+    expect(markIdiom("He crossed that bridge when he came to it.", name)).toBe("He <mark>crossed that bridge when he came to it</mark>.");
   });
 });

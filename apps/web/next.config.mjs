@@ -27,18 +27,13 @@ const nextConfig = {
       beforeFiles: [{ source: "/gioi-thieu", destination: "/gioi-thieu/index.html" }],
     };
   },
-  experimental: {
-    // Next 14 chỉ nạp src/instrumentation.ts (khởi tạo Sentry server/edge) khi
-    // bật cờ này. withSentryConfig cũng tự bật, ghi rõ để khỏi phụ thuộc ngầm.
-    instrumentationHook: true,
-    serverComponentsExternalPackages: ["@prisma/client", "bcryptjs", "sharp"],
-    outputFileTracingRoot: resolve(__dirname, "../../"),
-    // NOTE: outputFileTracingIncludes is intentionally omitted.
-    // A glob over node_modules/**  in a pnpm workspace (with its large
-    // virtual store) exhausts the Node.js heap during "Collecting build
-    // traces".  The Prisma query engine binary is instead copied into the
-    // image explicitly by the `prisma-engine` stage in the Dockerfile.
-  },
+  serverExternalPackages: ["@prisma/client", "bcryptjs", "sharp"],
+  outputFileTracingRoot: resolve(__dirname, "../../"),
+  // NOTE: outputFileTracingIncludes is intentionally omitted.
+  // A glob over node_modules/**  in a pnpm workspace (with its large
+  // virtual store) exhausts the Node.js heap during "Collecting build
+  // traces".  The Prisma query engine binary is instead copied into the
+  // image explicitly by the `prisma-engine` stage in the Dockerfile.
 };
 
 // Upload source map lên Sentry chỉ khi có SENTRY_AUTH_TOKEN (+ SENTRY_ORG /

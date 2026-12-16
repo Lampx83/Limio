@@ -8,7 +8,7 @@ vi.mock("@feedbackme/core-feedback", async (original) => ({
   recordArFind: m.recordArFind,
 }));
 
-const post = async (body: unknown) => (await import("./route")).POST(new Request("http://x/api/courses/c1/ar/found", { method: "POST", body: JSON.stringify(body) }), { params: { id: "c1" } });
+const post = async (body: unknown) => (await import("./route")).POST(new Request("http://x/api/courses/c1/ar/found", { method: "POST", body: JSON.stringify(body) }), { params: Promise.resolve({ id: "c1" }) });
 
 describe("POST /api/courses/[id]/ar/found", () => {
   beforeEach(() => {

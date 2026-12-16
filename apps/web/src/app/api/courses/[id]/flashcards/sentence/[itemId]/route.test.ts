@@ -15,7 +15,7 @@ vi.mock("@/lib/storage", () => ({ storageFor: () => ({ get: m.get, exists: m.exi
 const ME = "11111111-2222-4333-8444-555555555555";
 const KEY = "own-sentences/u/abc-1234abcd.webp";
 const view = { sentence: "a b c", corrected: "A b c.", note: "", usesTerm: true, changed: true, picture: "ready", pictureKey: KEY };
-const params = { params: { id: "c1", itemId: "i1" } };
+const params = { params: Promise.resolve({ id: "c1", itemId: "i1" }) };
 const url = "http://x/api/courses/c1/flashcards/sentence/i1";
 const post = async (body: unknown) => (await import("./route")).POST(new Request(url, { method: "POST", body: JSON.stringify(body) }), params);
 const get = async () => (await import("./route")).GET(new Request(url), params);

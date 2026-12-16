@@ -13,10 +13,8 @@ export const runtime = "nodejs";
  * Uses the admin-editable `exam.access_code` template; resolves per-org
  * override based on the exam's owning course's organizationId.
  */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

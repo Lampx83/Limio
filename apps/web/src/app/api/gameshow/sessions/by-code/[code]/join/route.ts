@@ -19,7 +19,8 @@ const BodySchema = z.object({
   teamId: z.string().min(1).optional(),
 });
 
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   // Public — không cần đăng nhập (join bằng code, giống InteractiveBoard).
   const session = await auth();
   const userId = session?.user?.id ?? null;

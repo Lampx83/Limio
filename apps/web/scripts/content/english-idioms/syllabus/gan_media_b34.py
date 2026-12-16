@@ -1,9 +1,9 @@
-"""Gắn tiếng đọc, tranh mực vào 9 bài mới của Book 34–35 (chạy trên 224, gọi lại bao nhiêu lần cũng được).
+"""Gắn tiếng đọc, tranh mực vào bài của Book mới (mặc định Book 34–35; --book b36 cho Book 36). Chạy trên 224, gọi lại được.
 
-  python3 gan_media_b34.py tieng [--dry-run]
+  python3 gan_media_b34.py tieng [--book b36] [--dry-run]
   python3 gan_media_b34.py tranh [--bo b34-3,b35-7] [--dry-run]     # --bo: tranh chưa đạt, chờ vẽ lại
 
-ke-hoach-b34.json: mỗi bài một danh sách mục {n, id, folder, name}; state-b34.json: mã bài trên web (apply-syllabus.ts ghi).
+ke-hoach-<book>.json: mỗi bài một danh sách mục {n, id, folder, name}; state-<book>.json: mã bài trên web (apply-syllabus.ts ghi).
 """
 import json
 import os
@@ -20,9 +20,10 @@ def main():
     what, dry = sys.argv[1], "--dry-run" in sys.argv
     skip = set(sys.argv[sys.argv.index("--bo") + 1].split(",")) if "--bo" in sys.argv else set()
     ext, field = {"tieng": (".mp4", "audio"), "tranh": (".webp", "image")}[what]
-    plan = json.load(open(os.path.join(HERE, "ke-hoach-b34.json"), encoding="utf-8"))
-    state = json.load(open(os.path.join(HERE, "state-b34.json"), encoding="utf-8"))
-    work = os.path.join(ROOT, "media", "gan-b34")
+    book = sys.argv[sys.argv.index("--book") + 1] if "--book" in sys.argv else "b34"
+    plan = json.load(open(os.path.join(HERE, f"ke-hoach-{book}.json"), encoding="utf-8"))
+    state = json.load(open(os.path.join(HERE, f"state-{book}.json"), encoding="utf-8"))
+    work = os.path.join(ROOT, "media", f"gan-{book}")
     os.makedirs(work, exist_ok=True)
     missing, failed = [], []
     for lesson in plan:
@@ -42,7 +43,7 @@ def main():
         name = f"plan-{lesson['lesson']}-{what}.json"
         json.dump(ops, open(os.path.join(work, name), "w", encoding="utf-8"), ensure_ascii=False)
         command = ["bash", os.path.join(HERE, "run-ts.sh"), "../../attach-idiom-media.ts", "--course", "english-idioms",
-                   "--lesson-id", state["lessons"][lesson["key"]], "--dir", f"{INSIDE}/media/gan-b34", "--plan", f"{INSIDE}/media/gan-b34/{name}"]
+                   "--lesson-id", state["lessons"][lesson["key"]], "--dir", f"{INSIDE}/media/gan-{book}", "--plan", f"{INSIDE}/media/gan-{book}/{name}"]
         out = subprocess.run(command + (["--dry-run"] if dry else []), capture_output=True, text=True, timeout=600).stdout
         ok = ("(dry-run) sửa khối" in out) if dry else ("✔ sửa khối" in out or "đã có" in out)
         print(f"bài {lesson['lesson']}: {len(ops)} {what} {'ok' if ok else 'LỖI'}", flush=True)

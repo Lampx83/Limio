@@ -18,11 +18,12 @@ export const dynamic = "force-dynamic";
  * "Tự do" = ExamAccessMode.open_code (một mã chung cho cả ca).
  * "Theo phòng" = assigned_code (mã cấp riêng từng thí sinh, có xếp phòng).
  */
-export default async function OrganizeFormalPage({
-  searchParams,
-}: {
-  searchParams: { examId?: string };
-}) {
+export default async function OrganizeFormalPage(
+  props: {
+    searchParams: Promise<{ examId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/instructor/organize/formal");
   const userId = session.user.id;

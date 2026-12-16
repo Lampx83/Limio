@@ -38,10 +38,8 @@ export default function Collapse({
     const timer = setTimeout(() => setMounted(false), COLLAPSE_MS + 40);
     return () => clearTimeout(timer);
   }, [open]);
-  // `inert` chưa có trong kiểu của React 18: đặt qua spread; chuỗi rỗng là thuộc tính có mặt.
-  const inert = open ? {} : ({ inert: "" } as Record<string, string>);
   return (
-    <div id={id} data-testid={testId} data-open={open ? "" : undefined} aria-hidden={open ? undefined : true} className={`collapse ${className ?? ""}`} {...inert}>
+    <div id={id} data-testid={testId} data-open={open ? "" : undefined} aria-hidden={open ? undefined : true} className={`collapse ${className ?? ""}`} inert={!open}>
       <div className={`min-h-0 ${open && settled ? "" : "overflow-hidden"}`}>{!lazy || open || mounted ? children : null}</div>
     </div>
   );

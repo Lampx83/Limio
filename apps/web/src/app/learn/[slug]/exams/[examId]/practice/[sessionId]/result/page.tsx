@@ -8,7 +8,10 @@ import PracticeRetryButton from "@/components/exam/PracticeRetryButton";
 
 export const dynamic = "force-dynamic";
 
-export default async function PracticeResultPage({ params }: { params: { slug: string; examId: string; sessionId: string } }) {
+export default async function PracticeResultPage(
+  props: { params: Promise<{ slug: string; examId: string; sessionId: string }> }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/learn/${params.slug}/exams/${params.examId}/practice/${params.sessionId}/result`);
   const userId = session.user.id;

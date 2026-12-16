@@ -14,11 +14,12 @@ const STATUS_LABEL: Record<string, { text: string; cls: string }> = {
   cancelled: { text: "Đã huỷ", cls: "bg-amber-100 text-amber-800" },
 };
 
-export default async function ExamDispatchHistoryPage({
-  params,
-}: {
-  params: { examId: string };
-}) {
+export default async function ExamDispatchHistoryPage(
+  props: {
+    params: Promise<{ examId: string }>;
+  }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     redirect(`/signin?callbackUrl=/instructor/exams/${params.examId}/dispatch`);

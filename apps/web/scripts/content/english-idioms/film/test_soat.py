@@ -1,6 +1,9 @@
 """Chạy: python3 -m unittest test_soat (trong thư mục film). Soát khung, clip và quyết định sinh lại; không gọi mạng."""
 import os
+import subprocess
+import tempfile
 import unittest
+from unittest import mock
 
 import soat
 from lessons import FRAMES, LESSON_FILMS
@@ -8,6 +11,114 @@ from lessons import FRAMES, LESSON_FILMS
 
 def seen(people, animals=0, numbers=(), text=False):
     return {"people": people, "animals": animals, "numbers": list(numbers), "text": text}
+
+
+class BlackBars(unittest.TestCase):
+    """Thầy dặn phim 16:9 không dải đen; 14/12 có khung bị máy vẽ sẵn dải đen mà vẫn đạt (bai628b-F, bai630b-den)."""
+
+    def picture(self, vf):
+        path = os.path.join(tempfile.mkdtemp(), "a.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=0x6a8caf:s=640x360", "-vf", vf, "-frames:v", "1", path], check=True)
+        return path
+
+    def test_a_full_picture_has_none(self):
+        self.assertFalse(soat.black_edges(self.picture("null")))
+
+    def test_a_dark_evening_picture_is_not_a_bar(self):
+        self.assertFalse(soat.black_edges(self.picture("lutrgb=r=val*0.3:g=val*0.3:b=val*0.3")))
+
+    def test_a_black_bar_on_either_edge_is_found(self):
+        self.assertTrue(soat.black_edges(self.picture("drawbox=x=0:y=0:w=iw:h=30:color=black:t=fill")))
+        self.assertTrue(soat.black_edges(self.picture("drawbox=x=0:y=ih-30:w=iw:h=30:color=black:t=fill")))
+
+
+class GarbledWritingIsFine(unittest.TestCase):
+    """Thầy 14/12/2026: «Vì đây là phim hoạt hình, thương hiệu ko có thật, vì vậy chữ méo vẫn ok». Máy không soát chữ trên giấy,
+    sách, biển nữa; phụ đề vẽ chồng lên hình thì vẫn là lỗi."""
+
+    def inspect(self, img, subtitle=False, overlay=False, bars=False):
+        film = {"bai999z": {"shots": [{"who": [], "img": img}]}}
+        asked = []
+        def look(jpeg, question=soat.ASK):
+            asked.append(question)
+            if question == soat.ASK: return {"people": 1, "animals": 0, "subtitle": subtitle, "signs": True}
+            if question == soat.ASK_OVERLAY: return {"overlay": overlay}
+            return {"words": ["BREELETON", "COUNTDY"], "garbled": True}
+        with mock.patch.dict(soat.LESSON_FILMS, film), mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
+             mock.patch.object(soat, "arthur_capless", lambda *a: False), mock.patch.object(soat, "arthur_bushy", lambda *a: False), \
+             mock.patch.object(soat, "has_child", lambda k: False), mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(1)}), \
+             mock.patch.object(soat, "black_edges", lambda path: bars):
+            return soat.inspect("bai999z-den", "x.png"), asked
+
+    def test_black_bars_above_or_below_the_picture_fail(self):
+        self.assertEqual(self.inspect("she waves; exactly one person", bars=True)[0], [soat.BARS])
+
+    def test_broken_words_on_paper_and_signs_pass(self):
+        for img in ("she balances a giant paper bill; exactly one person", "at the county fair, she waves; exactly one person"):
+            problems, asked = self.inspect(img)
+            self.assertEqual(problems, [])
+            self.assertEqual(asked, [soat.ASK, soat.ASK_OVERLAY, soat.ASK_HANDS])
+
+    def test_a_subtitle_painted_over_the_picture_still_fails(self):
+        problems, asked = self.inspect("she waves; exactly one person", subtitle=True)
+        self.assertEqual(problems, [soat.TEXT])
+        self.assertNotIn(soat.ASK_OVERLAY, asked)                 # đã biết là có chữ đè thì không hỏi thêm
+
+    def test_a_fake_player_bar_the_general_question_misses_fails(self):
+        # bai637a-F (14/12): hai dải chữ kiểu trình phát video đè lên hình, câu hỏi chung trả «không phụ đề» 8/8 lượt
+        self.assertEqual(self.inspect("he holds a ball; exactly one person", overlay=True)[0], [soat.TEXT])
+
+
+class CapInClips(unittest.TestCase):
+    """13/12/2026, clip thử bai618b-c4: ông cởi mũ đội cho mèo mà máy soát clip không hỏi tới mũ."""
+
+    def capless(self, caps, img="in a bakery, he holds a kitten", who="arthur_b4"):
+        film = {"bai999z": {"shots": [{"who": [who], "img": img}] * 4}}
+        seen = iter(caps)
+        with mock.patch.dict(soat.LESSON_FILMS, film), mock.patch.object(soat, "look", lambda j, q=soat.ASK: {"grandfather_cap": next(seen)}), \
+             mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), mock.patch.object(soat, "duration", lambda p: 10.0):
+            return soat.cap_off_in_clip("bai999z-c4", "x.mp4")
+
+    def test_a_cap_gone_in_most_samples_fails(self):
+        self.assertTrue(self.capless([True, False, False]))
+
+    def test_one_odd_reading_passes(self):
+        self.assertFalse(self.capless([True, False, True]))
+        self.assertFalse(self.capless([True, True, True]))
+
+    def test_a_scene_without_him_is_not_judged_even_if_another_scene_has_him(self):
+        shots = [{"who": ["arthur_b4"], "img": "x"}] * 3 + [{"who": ["june_b4"], "img": "x"}]
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(soat, "look", lambda *a, **k: {"grandfather_cap": False}), \
+             mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), mock.patch.object(soat, "duration", lambda p: 10.0):
+            self.assertFalse(soat.cap_off_in_clip("bai999z-c4", "x.mp4"))
+
+    def test_films_without_him_and_scenes_about_the_cap_are_left_alone(self):
+        self.assertFalse(self.capless([False, False, False], who="june_b4"))
+        self.assertFalse(self.capless([False, False, False], img="in a bakery, he lifts his cap"))
+
+
+class SpeechCheckWhere(unittest.TestCase):
+    """13/12/2026: máy nghe lại chỉ tìm clip ở thư mục Book 1, nên clip Book 2–35 không bao giờ soát được."""
+
+    def test_a_book_clip_is_looked_for_where_it_was_made(self):
+        cmd = soat.listen_cmd("bai606a-c1", "/h/idiom-film/out-b/clips/bai606a-c1.mp4", "/h/idiom-film/code-b/film", "/h")
+        self.assertIn("FILM_OUT=/film/out-b", cmd)
+        self.assertEqual(cmd[-3:], ["/film/code-b/film/loi.py", "--check", "bai606a-c1"])
+
+    def test_a_film_folder_reached_through_a_link_is_still_found(self):
+        # trên 232 ~/idiom-film là đường tắt sang ổ dữ liệu; mã biết đường thật, người gọi biết đường tắt (13/12)
+        import os, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = os.path.realpath(tmp)
+            os.makedirs(tmp + "/data/idiom-film/code-b/film"); os.makedirs(tmp + "/h")
+            os.symlink(tmp + "/data/idiom-film", tmp + "/h/idiom-film")
+            cmd = soat.listen_cmd("bai606a-c1", tmp + "/h/idiom-film/thu/clips/bai606a-c1.mp4", tmp + "/data/idiom-film/code-b/film", tmp + "/h")
+        self.assertIn("FILM_OUT=/film/thu", cmd)
+        self.assertEqual(cmd[-3], "/film/code-b/film/loi.py")
+
+    def test_a_trial_folder_works_too(self):
+        cmd = soat.listen_cmd("bai606a-c1", "/h/idiom-film/thu-clip-sach/clips/bai606a-c1.mp4", "/h/idiom-film/code-b/film", "/h")
+        self.assertIn("FILM_OUT=/film/thu-clip-sach", cmd)
 
 
 class DigitPromptTest(unittest.TestCase):
@@ -63,7 +174,7 @@ class ClipTest(unittest.TestCase):
         kept = soat._jpeg, soat.look, soat.listen, soat.duration
         soat._jpeg = lambda path, at=None, crop=False: str((at, crop)).encode()
         soat.look = lambda jpeg, question=None: seen.append((jpeg.decode(), question)) or {"subtitle": False}
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
@@ -78,7 +189,7 @@ class ClipTest(unittest.TestCase):
         kept = soat._jpeg, soat.look, soat.listen, soat.duration
         soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
         soat.look = lambda jpeg, question=None: {"subtitle": jpeg == b"6.0"}
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai601a-c4", "x.mp4"), ["có chữ vẽ vào hình"])
@@ -92,7 +203,7 @@ class ClipTest(unittest.TestCase):
         four = [{"owner": "girl", "where": "keys"}] * 2 + [{"owner": "man", "where": "chest"}] * 2 + [{"owner": "man", "where": "hip"}]
         soat.look = lambda jpeg, question=None: ({"people": 2, "hands": four if jpeg == b"1.2" else four[:4]} if question == soat.ASK_HANDS
                                                  else {"subtitle": False})
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             self.assertEqual(soat.inspect("bai601a-c3", "x.mp4"), [soat.LIMBS])
@@ -105,7 +216,7 @@ class ClipTest(unittest.TestCase):
         soat._jpeg = lambda path, at=None, crop=False: str(at).encode()
         soat.look = lambda jpeg, question=None: ({"floating": jpeg.decode() in floating_at, "fused": False} if question == soat.ASK_REAL
                                                  else {"people": 1, "hands": []} if question == soat.ASK_HANDS else {"subtitle": False})
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         soat.duration = lambda path: 8.0
         try:
             return [soat.REAL] if soat.unreal_in_clip("x.mp4") else []
@@ -187,6 +298,12 @@ class VerdictTest(unittest.TestCase):
         md5 = {"bai601a-den": "m", "bai601a-F": "m"}.get
         self.assertEqual(soat.order(todo, state, md5), ["bai605f-den", "bai603b-den", "bai601a-c1", "bai601a-c2"])
 
+    def test_pictures_the_reviewer_asked_for_go_first(self):
+        # thầy 13/12: góp ý đúng thì ưu tiên làm lại, ảnh trước phim sau
+        todo = ["bai601a-den", "bai601a-c1", "bai603b-den", "bai605f-den", "bai605f-c1"]
+        got = soat.order(todo, {}, lambda k: None, {"bai605f-den", "bai605f-c1"})
+        self.assertEqual(got[:3], ["bai605f-den", "bai601a-den", "bai603b-den"])
+
     def test_lesson_ready_only_when_all_sixteen_pieces_passed(self):
         keys = [f"bai002{f}-{p}" for f in "abcd" for p in ("den", "F", "T", "P", "c1", "c2", "c3", "c4")]
         state = {k: {"md5": "m", "ok": True} for k in keys}
@@ -212,7 +329,7 @@ class SubtitleVsSceneTextTest(unittest.TestCase):
         soat.duration = lambda path: 8.0
         soat._jpeg = lambda path, at=None, crop=False: b""
         soat.look = lambda jpeg, question=None: {"subtitle": False, "signs": True}
-        soat.listen = lambda key: {"ok": True, "heard": ""}
+        soat.listen = lambda key, path: {"ok": True, "heard": ""}
         try:
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), [])
         finally:
@@ -236,18 +353,27 @@ class ExtraHandsTest(unittest.TestCase):
     def test_more_hands_than_two_per_person_fails(self):
         self.assertTrue(soat.extra_hands({"people": 2, "hands": self.hands("a", "b", "c", "d", "e")}))
 
+    def test_an_animals_paws_are_not_hands(self):
+        self.assertFalse(soat.extra_hands({"people": 1, "hands": self.hands("the old woman", "the old woman", "the dog")}))
+        self.assertFalse(soat.extra_hands({"people": 1, "hands": self.hands("girl", "girl", "ginger cat", "ginger cat", "ginger cat")}))
+
+    def test_a_person_described_with_an_animal_word_still_counts(self):
+        for owner in ("girl with a pony tail", "man holding the cat", "woman beside the dog"):
+            self.assertTrue(soat.extra_hands({"people": 1, "hands": self.hands(owner, owner, owner)}), owner)
+
     def test_unknown_owner_is_not_counted_as_one_person(self):
         self.assertFalse(soat.extra_hands({"people": 3, "hands": self.hands("unknown", "unknown", "unknown")}))
 
     def test_frame_with_an_extra_hand_fails(self):
-        kept = soat._jpeg, soat.look
+        kept = soat._jpeg, soat.look, soat.black_edges
+        soat.black_edges = lambda path: False
         soat._jpeg = lambda path, at=None, crop=False: b""
         soat.look = lambda jpeg, question=soat.ASK: ({"people": 2, "hands": self.hands("man", "man", "man")} if question == soat.ASK_HANDS
                                                      else {**seen(2, 1), "subtitle": False})
         try:
             self.assertEqual(soat.inspect("bai002a-P", "x.png"), [soat.LIMBS])
         finally:
-            soat._jpeg, soat.look = kept
+            soat._jpeg, soat.look, soat.black_edges = kept
 
 
 class ScanTextTest(unittest.TestCase):
@@ -304,7 +430,8 @@ class EscalationTest(unittest.TestCase):
 
 
 class RetryErrorsTest(unittest.TestCase):
-    """07/12: 601a-c3 hết 3 lượt vì ComfyUI quá hạn (GPU bận), rồi bị bỏ vĩnh viễn. Lỗi máy thì chờ rồi thử lại, có trần."""
+    """07/12: 601a-c3 hết 3 lượt vì ComfyUI quá hạn (GPU bận), rồi bị bỏ vĩnh viễn. Lỗi máy thì chờ rồi thử lại.
+    10/12 thầy chốt: không bao giờ bỏ, lỗi thì chạy lại; chỉ giãn thời gian chờ."""
 
     def test_error_is_retried_after_the_wait(self):
         st = {"k": {"job": "j", "tries": 3, "err": "Quá 2400 giây", "err_at": 1000, "rounds": 1}}
@@ -316,15 +443,38 @@ class RetryErrorsTest(unittest.TestCase):
         soat.retry_errors(st, now=1000 + 60)
         self.assertIn("err", st["k"])
 
-    def test_gives_up_after_the_round_cap(self):
-        st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": soat.RETRY_ROUNDS}}
-        soat.retry_errors(st, now=10**9)
-        self.assertIn("err", st["k"])
+    def test_never_gives_up_but_waits_longer_each_round(self):
+        st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": 4}}
+        soat.retry_errors(st, now=1000 + soat.RETRY_AFTER + 1)
+        self.assertIn("err", st["k"])                                 # vòng thứ 4 chờ lâu hơn vòng đầu
+        soat.retry_errors(st, now=1000 + 4 * soat.RETRY_AFTER + 1)
+        self.assertNotIn("err", st["k"])
+
+    def test_the_wait_stops_growing(self):
+        st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": 999}}
+        soat.retry_errors(st, now=1000 + soat.LONGEST_WAIT + 1)
+        self.assertNotIn("err", st["k"])
 
     def test_error_without_a_timestamp_is_treated_as_old(self):
         st = {"k": {"tries": 3, "err": "x"}}
         soat.retry_errors(st, now=10**9)
         self.assertNotIn("err", st["k"])
+
+
+class RetryReviewTest(unittest.TestCase):
+    """Hết cả lượt đổi hạt giống lẫn vòng leo thang: nghỉ AGAIN_AFTER rồi làm lại, không chờ người."""
+
+    def test_waits_then_draws_again_with_a_new_seed(self):
+        state, seeds = {"bai002a-c2": {"ok": False, "review": True, "review_at": 1000, "tries": 3, "tier": 1}}, {"bai002a-c2": 51}
+        soat.retry_reviews(state, seeds, {"bai002a-c2"}, now=1000 + 60)
+        self.assertTrue(state["bai002a-c2"]["review"])
+        soat.retry_reviews(state, seeds, {"bai002a-c2"}, now=1000 + soat.AGAIN_AFTER + 1)
+        self.assertEqual((state["bai002a-c2"].get("review"), state["bai002a-c2"]["tries"], seeds["bai002a-c2"]), (None, 0, 51 + soat.STEP))
+
+    def test_old_flag_without_a_time_is_retried_at_once(self):
+        state, seeds = {"bai002a-c2": {"ok": False, "review": True}}, {}
+        soat.retry_reviews(state, seeds, {"bai002a-c2"}, now=10**9)
+        self.assertNotIn("review", state["bai002a-c2"])
 
 
 class LongerClipTest(unittest.TestCase):
@@ -334,9 +484,223 @@ class LongerClipTest(unittest.TestCase):
         self.assertEqual(soat.clip_seconds(8, {}), 8)
         self.assertEqual(soat.clip_seconds(8, {"tries": 2}), 8)
 
+    def test_escalation_never_asks_for_more_than_the_model_can_make(self):
+        self.assertEqual(soat.clip_seconds(10, {"tier": 1}), soat.MAX_SECONDS)
+        self.assertEqual(soat.MAX_SECONDS, 10)
+
     def test_clip_that_reached_the_escalation_round_gets_two_more_seconds(self):
         self.assertEqual(soat.clip_seconds(8, {"tier": 1}), 8 + soat.EXTRA_SECONDS)
         self.assertEqual(soat.EXTRA_SECONDS, 2)
+
+
+class FireNearChild(unittest.TestCase):
+    """Cảnh có trẻ: hỏi riêng về lửa (13/12/2026: 2 ảnh trẻ ngồi sát lò sưởi đang cháy lọt câu hỏi chung)."""
+
+    def inspect(self, child, fire):
+        old = (soat._jpeg, soat.look, soat.has_child, soat.black_edges)
+        soat.black_edges = lambda path: False
+        soat._jpeg = lambda *a, **k: b""
+        soat.look = lambda jpeg, question=soat.ASK: {"fire": fire} if question == soat.ASK_FIRE else {"people": 2, "animals": 0, "hands": []}
+        soat.has_child = lambda key: child
+        try: return soat.inspect("bai606f-den", "x.png")
+        finally: soat._jpeg, soat.look, soat.has_child, soat.black_edges = old
+
+    def test_a_fire_in_a_scene_with_a_child_fails_the_picture(self):
+        self.assertIn(soat.DANGER, self.inspect(True, True))
+
+    def test_adults_by_a_fire_and_children_without_one_pass(self):
+        self.assertNotIn(soat.DANGER, self.inspect(False, True))
+        self.assertNotIn(soat.DANGER, self.inspect(True, False))
+
+
+class ToysAreNotDanger(unittest.TestCase):
+    """15/12: câu hỏi chung chê cả hộp các-tông, bao vải, kiếm gỗ đồ chơi đội trên đầu; khung vẽ lại 4–6 lần (bai708c-den, bai713a-den).
+    Chê «trẻ em nguy hiểm» chỉ được gỡ khi câu hỏi riêng từng loại nguy hiểm đều trả không."""
+    CLEAR = dict(on_high_place=False, near_fire_or_hot=False, in_or_on_water=False, real_sharp_tool=False, hard_object_overhead=False)
+
+    def inspect(self, hazards):
+        import doi_canh
+        answer = {"people": 1, "animals": 0, "hands": [], "child_in_danger": True}
+        def look(jpeg, question=soat.ASK):
+            if question == soat.ASK_FIRE: return {"fire": False}
+            if question == soat.ASK_HAZARDS: return hazards
+            return dict(answer)
+        with mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
+             mock.patch.object(soat, "black_edges", lambda path: False), mock.patch.object(soat, "arthur_capless", lambda *a: False), \
+             mock.patch.object(soat, "arthur_bushy", lambda *a: False), mock.patch.object(doi_canh, "split", lambda key: ("bai999z", 0)), \
+             mock.patch.object(doi_canh, "find", lambda code: (None, None, {})), mock.patch.object(doi_canh, "children_of", lambda film, i: ("A",)), \
+             mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(1)}):
+            return soat.inspect("bai999z-den", "x.png")
+
+    def test_a_toy_on_the_head_with_no_real_hazard_is_cleared(self):
+        self.assertNotIn(soat.DANGER, self.inspect(dict(self.CLEAR)))
+
+    def test_every_kind_of_hazard_still_fails_the_picture(self):
+        for kind in self.CLEAR:
+            self.assertIn(soat.DANGER, self.inspect(dict(self.CLEAR, **{kind: True})), kind)
+
+    def test_an_answer_that_cannot_be_read_keeps_the_failure(self):
+        for bad in ({}, {"on_high_place": False}, dict(self.CLEAR, in_or_on_water="false"), None):
+            self.assertIn(soat.DANGER, self.inspect(bad), bad)
+
+
+class ChildDangerNeedsAChild(unittest.TestCase):
+    """Cảnh theo kịch bản không có trẻ em thì không thể «trẻ em trong cảnh nguy hiểm» (14/12/2026: bai643e-den, hai phụ nữ đội gối, bị loại)."""
+
+    def inspect(self, kids, found=True):
+        import doi_canh
+        answer = {"people": 2, "animals": 0, "hands": [], "child_in_danger": True}
+        def look(jpeg, question=soat.ASK): return {"fire": False} if question == soat.ASK_FIRE else dict(answer)
+        with mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
+             mock.patch.object(soat, "black_edges", lambda path: False), mock.patch.object(soat, "arthur_capless", lambda *a: False), \
+             mock.patch.object(soat, "arthur_bushy", lambda *a: False), mock.patch.object(doi_canh, "split", lambda key: ("bai999z", 0)), \
+             mock.patch.object(doi_canh, "find", lambda code: (None, None, {}) if found else None), \
+             mock.patch.object(doi_canh, "children_of", lambda film, i: kids), mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(2)}):
+            return soat.inspect("bai999z-den", "x.png")
+
+    def test_a_scene_without_children_is_not_failed_for_a_child_in_danger(self):
+        self.assertNotIn(soat.DANGER, self.inspect(kids=()))
+
+    def test_a_scene_with_a_child_still_fails(self):
+        self.assertIn(soat.DANGER, self.inspect(kids=("B",)))
+
+    def test_a_scene_whose_cast_is_unknown_still_fails(self):
+        self.assertIn(soat.DANGER, self.inspect(kids=(), found=False))
+
+
+class ExtraPeopleAreCounted(unittest.TestCase):
+    def record(self, state, problems):
+        with mock.patch.object(soat, "source_of", lambda k: None), mock.patch.object(soat, "_redraw"):
+            soat.record(state, {}, "bai999z-T", "m", problems, set())
+        return state["bai999z-T"]
+
+    def test_each_rejection_for_extra_people_adds_one(self):
+        state = {}
+        self.record(state, ["người: thấy 3, kịch bản 2"])
+        self.assertEqual(self.record(state, ["người: thấy 2, kịch bản 1"])["thua"], 2)
+
+    def test_extra_animals_count_too(self):
+        # 15/12, bai715a-T: ảnh mẫu F có hai chó, kịch bản T một chó; sáu lượt cùng sửa từ ảnh mẫu F đó, lượt nào cũng hai chó
+        state = {}
+        self.record(state, ["con vật: thấy 2, kịch bản 1"])
+        self.assertEqual(self.record(state, ["con vật: thấy 3, kịch bản 1"])["thua"], 2)
+
+    def test_missing_animals_do_not_count(self):
+        self.assertNotIn("thua", self.record({}, ["con vật: thấy 0, kịch bản 1"]))
+
+    def test_missing_people_and_other_faults_do_not_count(self):
+        entry = self.record({}, ["người: thấy 1, kịch bản 2", "thừa tay (một người có hơn hai bàn tay)"])
+        self.assertNotIn("thua", entry)
+
+    def test_a_pass_forgets_the_count(self):
+        state = {"bai999z-T": {"thua": 2}}
+        self.assertNotIn("thua", self.record(state, []))
+
+
+class TheFireQuestionNeedsAPersonNextToTheFire(unittest.TestCase):
+    """15/12/2026: lò nướng, lò sưởi cháy ở xa phía sau bị báo «trẻ em trong cảnh nguy hiểm» (bai672c-P, 611e, 621b, 623b, 734f:
+    6/1.321 khung có trẻ, cả sáu đều lửa nền, trẻ đứng giữa phòng). Câu hỏi riêng chỉ để bắt trẻ ngồi sát lò (13/12)."""
+
+    def test_the_question_asks_for_someone_right_next_to_the_flames(self):
+        self.assertIn("right next to it, within arm's reach", soat.ASK_FIRE)
+        self.assertIn("in the background", soat.ASK_FIRE)
+        self.assertIn("burning flames", soat.ASK_FIRE)
+
+
+class TheActionQuestion(unittest.TestCase):
+    """Câu đã nới («ảnh tĩnh không thể hiện được chuyển động»), sai khi 2/3 lượt bảo sai: đúng cách đã đo (14/12/2026)."""
+
+    IMG = ("at the diner, the same scene as the reference picture with the same two people and nobody else: "
+           "she hugs a stuffed dog.; exactly two people")
+
+    def ask(self, *answers):
+        replies = iter([{"match": a, "why": f"lý do {n}"} for n, a in enumerate(answers)])
+        asked = []
+        shots = [{"who": [], "ref": None, "img": "a"}, {"who": [], "ref": None, "img": "b"}, {"who": [], "ref": "F", "img": self.IMG}]
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.object(soat, "_jpeg", lambda *a: b""), \
+             mock.patch.object(soat, "look", lambda jpeg, q: asked.append(q) or next(replies)):
+            return soat.wrong_action("bai999z-T", "p"), asked
+
+    def test_two_noes_flag_the_frame_and_stop_asking(self):
+        why, asked = self.ask(False, False)
+        self.assertEqual((why, len(asked)), ("lý do 0", 2))
+
+    def test_two_yeses_pass_and_stop_asking(self):
+        why, asked = self.ask(True, True)
+        self.assertEqual((why, len(asked)), (None, 2))
+
+    def test_a_third_turn_breaks_a_tie(self):
+        self.assertEqual(self.ask(False, True, False)[0], "lý do 0")
+        self.assertIsNone(self.ask(True, False, True)[0])
+
+    def test_the_question_carries_the_scene_without_drawing_instructions(self):
+        question = self.ask(True, True)[1][0]
+        self.assertIn("«at the diner, she hugs a stuffed dog»", question)
+        self.assertIn("A still picture cannot show movement", question)
+
+    def test_only_unflagged_unapproved_lesson_frames_are_asked(self):
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai999z": {"shots": []}}):
+            self.assertTrue(soat.action_due("bai999z-T", None))
+            self.assertTrue(soat.action_due("bai999z-den", {"ok": False, "fails": 2}))
+            for key, entry in (("bai999z-c3", {}), ("nv_rosie_b2", {}), ("bai999z-T", {"hanh_dong": "x"}), ("bai999z-T", {"human": True})):
+                self.assertFalse(soat.action_due(key, entry), (key, entry))
+
+
+class AWrongActionIsRedrawnOnce(unittest.TestCase):
+    def test_it_asks_for_a_new_seed_without_using_up_an_attempt(self):
+        state, seeds = {"bai999z-T": {"tries": 3, "fails": 4}}, {}
+        with mock.patch.object(soat, "dependents", lambda k: []), mock.patch.object(soat, "source_of", lambda k: None):
+            soat.record(state, seeds, "bai999z-T", "m", [soat.ACTION + ": another story"], set())
+        entry = state["bai999z-T"]
+        self.assertEqual((entry["ok"], entry["tries"], entry["fails"]), (False, 3, 4))
+        self.assertEqual(entry["hanh_dong"], soat.ACTION + ": another story")
+        self.assertNotIn("review", entry)
+        self.assertGreater(seeds["bai999z-T"], soat.SEED)
+
+    def test_the_flag_survives_a_later_pass(self):
+        state = {"bai999z-T": {"hanh_dong": "x"}}
+        soat.record(state, {}, "bai999z-T", "m", [], set())
+        self.assertEqual(state["bai999z-T"]["hanh_dong"], "x")
+
+
+class AToyAnimalIsNotAnExtraAnimal(unittest.TestCase):
+    """Thỏ bông bị đếm là con vật (bai646d-T, 14/12/2026)."""
+
+    def high(self, img, animals=0):
+        shots = [{"who": [], "ref": None, "img": img}]
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.dict(soat.EXPECT, {"bai999z-den": soat._e(2, animals)}):
+            return soat.expected("bai999z-den")["animals"]
+
+    def test_each_toy_animal_in_the_scene_may_be_counted(self):
+        for img in ("the boy holds a soft bunny toy", "she hugs a fluffy stuffed dog", "he lifts a toy rabbit", "a plush teddy bear sits here"):
+            self.assertEqual(self.high(img), (0, 1), img)
+        self.assertEqual(self.high("the cat sleeps beside a rubber duck", animals=1), (1, 2))
+
+    def test_real_animals_are_counted_as_before(self):
+        for img in ("the dog waits beside a toy car", "she plays with a toy while the dog watches", "a woman and a bird"):
+            self.assertEqual(self.high(img), (0, 0), img)
+
+
+class TheSameFailureTwiceInARowIsMarked(unittest.TestCase):
+    """Gieo lại sau hai lần trượt cùng lý do ít khi cứu được: đánh dấu để đổi đề ngay (thầy 14/12: bớt sinh lại)."""
+
+    def run_of(self, *results):
+        state = {}
+        for problems in results: soat.record(state, {}, "bai606a-den", "m", list(problems), set())
+        return state["bai606a-den"].get("lap", False)
+
+    def test_the_same_reason_twice(self):
+        self.assertTrue(self.run_of(["người: thấy 3, kịch bản 2"], ["người: thấy 4, kịch bản 2"]))
+        self.assertTrue(self.run_of(["con vật: thấy 2, kịch bản 1"], ["con vật: thấy 2, kịch bản 0"]))
+        self.assertTrue(self.run_of([soat.DANGER], [soat.DANGER]))
+
+    def test_not_after_one_failure_or_two_different_ones(self):
+        self.assertFalse(self.run_of(["người: thấy 3, kịch bản 2"]))
+        self.assertFalse(self.run_of(["người: thấy 3, kịch bản 2"], ["con vật: thấy 2, kịch bản 1"]))
+        self.assertFalse(self.run_of([soat.LIMBS], [soat.LIMBS]))                 # gieo lại vẫn đạt một nửa
+
+    def test_a_pass_in_between_starts_over(self):
+        self.assertFalse(self.run_of(["người: thấy 3, kịch bản 2"], [], ["người: thấy 3, kịch bản 2"]))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
-"""Trên 232: dựng lại sách lật Book 1 mỗi khi có thêm bài đã ráp xong phim (dịch vụ người dùng idiom-book).
+"""Trên 232: dựng lại sách lật Book 1 mỗi khi có gì mới: bài ráp phim, bài hát, chân dung cử động, tranh (dịch vụ người dùng idiom-book).
+Thầy 11/12/2026: «sách lật thì mỗi ngày 1 lần và làm ban đêm» — chỉ dựng từ 1 đến 5 giờ sáng (giờ Việt Nam), mỗi đêm một bản.
 
-  python3 auto_book.py            # vòng lặp: mỗi 10 phút xem bài nào đã ráp, có bài mới thì dựng bản sách mới
+  python3 auto_book.py            # vòng lặp: mỗi 10 phút xem có gì mới không, có thì đến đêm dựng bản sách mới (lỗi thì thử lại trong đêm)
   python3 auto_book.py once       # một lượt rồi thoát
   python3 auto_book.py install    # cài và bật dịch vụ
   python3 auto_book.py rebuild    # dựng bản mới ngay dù phim không đổi (khi sửa khuôn sách), rồi gửi sang 224
@@ -20,16 +21,27 @@ Không xoá gì, nhưng cũng không để ổ / đầy (08/12/2026, phiên dọ
 - lượt dựng lỗi KHÔNG lấy số mới: số bản = bản dựng thành công gần nhất + 1, thư mục dở của lượt lỗi trước bị dời sang kho lưu trữ;
 - dựng xong chỉ giữ KEEP bản mới nhất trên ổ /, bản cũ hơn (b1-N, in/auto-bN, b-auto-N) dời sang ARCHIVE trên /data/data (dời, không xoá).
 """
+import datetime
 import glob
+import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
+try:
+    from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
+except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 import sys
 import time
 
 import ship_book
+
+sys.path += [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from toi_luot import toi_luot   # admin chọn giáo trình cho máy làm; nhiều giáo trình cùng lúc
 
 HOME = os.path.expanduser("~")
 FILM = os.path.join(HOME, "idiom-film")
@@ -39,6 +51,10 @@ STATE_DIR = os.path.join(HOME, "idiom-book")
 LESSONS = (601, 602, 603, 604, 605)
 LETTERS = "abcdef"
 EVERY = 600
+VN = datetime.timezone(datetime.timedelta(hours=7))
+NIGHT = (1, 5)                      # giờ Việt Nam được dựng sách: từ 1 giờ đến trước 5 giờ sáng
+# những thứ ngoài phim bài mà sách dùng (tính từ thư mục nhà)
+EXTRAS = ("song/out/book1-song.*", "song/out/lessons/sach/*", "song/out/studio/*", "idiom-book/live/live-*.mp4", "limio-test/in/assets30/*")
 MIN_SECONDS = 20
 KEEP = 3
 ARCHIVE = "/data/data/codelab-backup/luu-tru-tu-o-goc/idiom-book-cu"
@@ -118,7 +134,8 @@ def read(path):
 
 def run(*cmd, timeout=3600, **kw):
     print("chạy:", " ".join(str(c) for c in cmd)[-160:], flush=True)
-    return subprocess.run(cmd, check=True, timeout=timeout, **kw)
+    with cpu_slot(str(cmd[0])) if heavy(cmd) else contextlib.nullcontext():
+        return subprocess.run(cmd, check=True, timeout=timeout, **kw)
 
 
 def duration(path):
@@ -182,6 +199,12 @@ def build(lessons, number):
     # chân dung sống ở trang «Meet Rosie's family» (thầy 08/12/2026): clip cắt khớp ảnh vòm bằng live_faces.py vào ~/idiom-book/live
     for live in sorted(glob.glob(os.path.join(HOME, "idiom-book", "live", "live-*.mp4"))):
         run("cp", live, assets)
+    # mặt nhân vật đi cùng Rosie ở vòng tròn đầu trang thành ngữ (thầy 11/12/2026), cắt từ chân dung nhân vật
+    try:
+        run("python3", os.path.join(TEST, "code", "apps", "web", "scripts", "content", "english-idioms", "book", "mat_nhan_vat.py"),
+            FILM, assets, *(f"bai{lesson}" for lesson in LESSONS), timeout=900)
+    except (subprocess.SubprocessError, OSError) as e:  # sách vẫn dựng, vòng tròn giữ hoạ tiết cũ
+        print("không cắt được mặt nhân vật:", f"{type(e).__name__}: {e}"[:300], flush=True)
     # dựng HTML trong container limio-test-node (thư mục /work = ~/limio-test); container có thể đã tắt
     subprocess.run(["docker", "start", "limio-test-node"], capture_output=True)
     rel = os.path.relpath(assets, TEST)
@@ -250,6 +273,26 @@ def needs_build(lessons, sig, last):
     return "sig" in last and sig != last["sig"]
 
 
+def extras(home=HOME):
+    """Dấu của những thứ ngoài phim: thêm, bớt hay thay một tệp là dấu đổi."""
+    h = hashlib.md5()
+    for pattern in EXTRAS:
+        for path in sorted(glob.glob(os.path.join(home, pattern))):
+            if os.path.isfile(path):
+                s = os.stat(path)
+                h.update(f"{os.path.relpath(path, home)} {s.st_size} {int(s.st_mtime)}\n".encode())
+    return h.hexdigest()[:10]
+
+
+def due(last, now):
+    """Đang trong giờ đêm và đêm nay chưa dựng bản nào."""
+    local = datetime.datetime.fromtimestamp(now, VN)
+    start, end = NIGHT
+    if not start <= local.hour < end:
+        return False
+    return (last or {}).get("builtAt", 0) < local.replace(hour=start, minute=0, second=0, microsecond=0).timestamp()
+
+
 def save(state):
     os.makedirs(STATE_DIR, exist_ok=True)
     with open(os.path.join(STATE_DIR, "latest.json.tmp"), "w", encoding="utf-8") as f:
@@ -261,12 +304,18 @@ def once(last, rebuild=False):
     names = os.listdir(os.path.join(TEMPLATES, "assets", "sach"))
     build_state = read(os.path.join(FILM, "build.json"))
     lessons = built_lessons(build_state, os.path.exists)
-    sig = ship_book.signature(build_state, lessons)
+    sig = {**ship_book.signature(build_state, lessons), "extra": extras()}
     state = last
     if last and "sig" not in last and lessons == last.get("lessons"):   # bản dựng trước khi có dấu: ghi dấu hiện tại, không dựng lại
         state = {**last, "sig": sig}
         save(state)
-    if needs_build(lessons, sig, state):
+    elif last and "sig" in last and "extra" not in last["sig"]:          # trước khi sách để ý bài hát, tranh: ghi dấu, không dựng lại
+        state = {**last, "sig": {**last["sig"], "extra": sig["extra"]}}
+        save(state)
+    if needs_build(lessons, sig, state) and (rebuild or due(state, time.time())):
+        old = (state or {}).get("sig") or {}
+        if old and {k: v for k, v in old.items() if k != "extra"} == {k: v for k, v in sig.items() if k != "extra"}:
+            rebuild = True                                              # phim không đổi: phải dặn 224 vẫn đăng bản này
         number = next_number(names, (state or {}).get("number", 0))
         lat = build(lessons, number)
         state = {"number": number, "lessons": lessons, "sig": sig, "films": len(lessons) * 6, "lat": lat, "builtAt": int(time.time()),
@@ -316,7 +365,8 @@ def main(argv):
         return 0 if state and (state.get("ship") or {}).get("done") else 1
     while True:
         try:
-            last = once(last)
+            if toi_luot("english-idioms", "flipbook"):
+                last = once(read(os.path.join(STATE_DIR, "latest.json")) or last)
         except Exception as e:  # noqa: BLE001 — lượt lỗi thì thử lại lượt sau, không dừng dịch vụ
             print("lượt này lỗi:", f"{type(e).__name__}: {e}"[:300], flush=True)
         if argv[:1] == ["once"]:

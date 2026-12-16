@@ -19,6 +19,12 @@ import array, math, os, random, re, struct, subprocess, sys, unicodedata, wave
 from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import chen
+try:
+    from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
+except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
+    import contextlib
+    cpu_slot, heavy, THREADS = (lambda *a, **k: contextlib.nullcontext()), (lambda c: False), 8
+    print("CẢNH BÁO: không có cpu_slot.py cạnh mã, việc nặng CPU không bị giới hạn", flush=True)
 from films import FILMS
 from options import OPTIONS
 
@@ -27,7 +33,7 @@ TMP = os.path.join(OUT, "work"); FINAL = os.path.join(OUT, "final")
 BAR = 138                      # chiều cao mỗi dải đen
 PIC = 1080 - 2 * BAR           # 804
 FPS = 24
-ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
+ENC = ["-c:v", "libx264", "-threads", str(THREADS), "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
 
 MIST = 0.8                     # thời lượng màn mây ở chỗ nối 1→2
 BEFORE, AFTER = 2.0, 1.0       # khoảng trước câu thoại và sau khi nói xong
@@ -39,7 +45,8 @@ SYNC = "aresample=48000:async=1:first_pts=0"      # tiếng bắt đầu muộn 
 
 
 def sh(*a):
-    r = subprocess.run(a, capture_output=True, text=True)
+    with cpu_slot(os.path.basename(a[0])):
+        r = subprocess.run(a, capture_output=True, text=True)
     if r.returncode: raise SystemExit(" ".join(a[:8]) + "\n" + r.stderr[-1500:])
     return r
 

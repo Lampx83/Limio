@@ -23,7 +23,8 @@ function orgError(e: unknown): NextResponse | null {
  * mà máy chủ đang thấy cho chính request này. Quản trị viên dùng IP đó để kiểm
  * tra proxy truyền đúng IP thật trước khi bật giới hạn.
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -42,7 +43,8 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
 }
 
 /** PUT /api/orgs/[id]/exam-network — body { rules: string[] } (mỗi phần tử một IP/CIDR). [] = bỏ giới hạn. */
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

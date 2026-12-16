@@ -7,7 +7,8 @@ import { noteDto } from "@/lib/classNotes";
 export const runtime = "nodejs";
 
 /** Sửa chữ / ghi chú, hoặc duyệt / bỏ duyệt một bản nhận xét: { body?, teacherHint?, action?: "approve" | "unapprove" }. */
-export async function PATCH(req: Request, { params }: { params: { noteId: string } }) {
+export async function PATCH(req: Request, props: { params: Promise<{ noteId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const raw = (await readJson(req)) as { body?: string; teacherHint?: string | null; action?: string } | null;

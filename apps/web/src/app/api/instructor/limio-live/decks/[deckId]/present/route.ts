@@ -7,10 +7,8 @@ import { ensureSlideJoinCodes, startOrResumeLiveSession } from "@feedbackme/core
  * POST /api/instructor/limio-live/decks/[deckId]/present
  * Start presenting this deck — resumes the caller's still-open run if any.
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { deckId: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ deckId: string }> }) {
+  const params = await props.params;
   try {
     const userId = await requireFeature("limio_live.access");
     if (!userId) {

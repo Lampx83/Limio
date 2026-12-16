@@ -8,7 +8,8 @@ import { dispatchClassMail } from "@/lib/queue/classMailJob";
 export const runtime = "nodejs";
 
 /** Tình trạng gửi tổng kết chung của một buổi: đã gửi, lỗi, bỏ qua. */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -24,7 +25,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 }
 
 /** Gửi (hoặc gửi lại phần còn lỗi của) tổng kết chung — dùng khi lớp tắt tự gửi hoặc có email lỗi. */
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

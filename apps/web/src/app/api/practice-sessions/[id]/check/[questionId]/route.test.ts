@@ -29,7 +29,7 @@ const call = (body?: unknown) =>
       headers: { "content-type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
     }),
-    { params: { id: "s1", questionId: "q1" } },
+    { params: Promise.resolve({ id: "s1", questionId: "q1" }) },
   );
 
 beforeEach(() => {

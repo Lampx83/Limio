@@ -17,11 +17,12 @@ import ProctorCodeCard from "./ProctorCodeCard";
 
 export const dynamic = "force-dynamic";
 
-export default async function ExamRoomDetailPage({
-  params,
-}: {
-  params: { sessionId: string; roomId: string };
-}) {
+export default async function ExamRoomDetailPage(
+  props: {
+    params: Promise<{ sessionId: string; roomId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id)
     redirect(

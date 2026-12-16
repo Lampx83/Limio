@@ -11,11 +11,12 @@ export const metadata = {
   title: "Lịch sử tương tác | Limio",
 };
 
-export default async function LiveDeckHistoryPage({
-  params,
-}: {
-  params: { deckId: string };
-}) {
+export default async function LiveDeckHistoryPage(
+  props: {
+    params: Promise<{ deckId: string }>;
+  }
+) {
+  const params = await props.params;
   const userId = await requireFeature("limio_live.access");
   if (!userId) redirect("/instructor/dashboard?blocked=limio_live");
 

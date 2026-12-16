@@ -1,0 +1,68 @@
+[
+ {
+  "key": "0/0",
+  "lesson": 176,
+  "items": [
+   {
+    "n": 1,
+    "id": "b36-1",
+    "folder": "book36",
+    "name": "burn one's boats"
+   },
+   {
+    "n": 2,
+    "id": "b36-2",
+    "folder": "book36",
+    "name": "sing a different tune"
+   },
+   {
+    "n": 3,
+    "id": "b36-3",
+    "folder": "book36",
+    "name": "Mexican standoff"
+   },
+   {
+    "n": 4,
+    "id": "b36-4",
+    "folder": "book36",
+    "name": "act one's age"
+   },
+   {
+    "n": 5,
+    "id": "b36-5",
+    "folder": "book36",
+    "name": "bargain hunter"
+   }
+  ]
+ },
+ {
+  "key": "0/1",
+  "lesson": 177,
+  "items": [
+   {
+    "n": 1,
+    "id": "b36-6",
+    "folder": "book36",
+    "name": "hit the hay"
+   },
+   {
+    "n": 2,
+    "id": "b36-7",
+    "folder": "book36",
+    "name": "a photographic memory"
+   },
+   {
+    "n": 3,
+    "id": "b36-8",
+    "folder": "book36",
+    "name": "have a bun in the oven"
+   },
+   {
+    "n": 4,
+    "id": "b36-9",
+    "folder": "book36",
+    "name": "one over the eight"
+   }
+  ]
+ }
+]

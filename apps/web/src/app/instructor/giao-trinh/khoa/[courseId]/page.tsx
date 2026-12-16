@@ -9,7 +9,8 @@ import CourseSessionPlanEditor from "@/components/course-plan/CourseSessionPlanE
 export const dynamic = "force-dynamic";
 
 /** CENTER K — Phân phối chương trình của một khoá, mở từ menu "Giáo trình". */
-export default async function CourseSessionPlanPage({ params }: { params: { courseId: string } }) {
+export default async function CourseSessionPlanPage(props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/signin?callbackUrl=/instructor/giao-trinh/khoa/${params.courseId}`);
   const userId = session.user.id;

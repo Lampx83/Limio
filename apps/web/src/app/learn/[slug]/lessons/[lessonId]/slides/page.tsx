@@ -14,14 +14,16 @@ import SharedDeckView from "@/app/bai-giang/[code]/SharedDeckView";
  */
 export const dynamic = "force-dynamic";
 
-type Props = { params: { slug: string; lessonId: string } };
+type Props = { params: Promise<{ slug: string; lessonId: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const lesson = await prisma.lesson.findUnique({ where: { id: params.lessonId }, select: { title: true } });
   return { title: lesson ? `Slide · ${lesson.title}` : "Slide bài học", robots: { index: false, follow: false } };
 }
 
-export default async function LessonSlidesPage({ params }: Props) {
+export default async function LessonSlidesPage(props: Props) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id ?? null;
 

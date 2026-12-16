@@ -14,7 +14,7 @@ vi.mock("@/lib/freeChatSpeech", () => ({ speakPartnerLine: speak }));
 import { PracticeFeedbackError } from "@feedbackme/core-feedback";
 import { POST } from "./route";
 
-const call = (query = "") => POST(new Request(`http://localhost:3000/x${query}`, { method: "POST" }), { params: { id: "s1", questionId: "q1" } });
+const call = (query = "") => POST(new Request(`http://localhost:3000/x${query}`, { method: "POST" }), { params: Promise.resolve({ id: "s1", questionId: "q1" }) });
 
 beforeEach(() => {
   state.userId = "u1";

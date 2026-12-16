@@ -31,7 +31,8 @@ const MAX_TEXT = 4_000;
  * trả 1 JSON) nhưng KHÔNG có lượt thi: lịch sử hội thoại do client gửi trong field "history" (JSON), server không
  * ghi ExamAttempt/OralExamTurn/LearningEvent. Vẫn tính token AI của giáo viên. Chỉ người sửa được đề mới gọi được.
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

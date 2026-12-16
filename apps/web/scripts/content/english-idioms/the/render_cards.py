@@ -1,4 +1,5 @@
-"""Dựng file in bộ thẻ flashcard một Book (thầy duyệt mẫu 10/12/2026). Chạy trên máy có Pillow, phông Georgia (macOS):
+"""Dựng file in bộ thẻ flashcard một Book (thầy duyệt mẫu 10/12/2026). Chạy trên máy có Pillow, phông Georgia: macOS, hoặc Linux
+với FONT_DIR trỏ tới msttcorefonts và dejavu (auto_cards.py tự chạy như vậy trên 232).
 
     python3 render_cards.py <the.json> <thư mục tranh <mã>.webp> <thư mục QR ec<mã>.png> <thư mục ra>
 
@@ -20,8 +21,19 @@ INK, GOLD, GREY, BODY, BACK = "#14332F", "#B08A3E", "#7A746A", "#4A453D", "#FFFD
 FONTS = os.environ.get("FONT_DIR", "/System/Library/Fonts/Supplemental")
 
 
+def font_path(name):
+    """Tìm phông trong các thư mục FONT_DIR. Linux đặt tên có gạch dưới và không có Arial Unicode (dùng DejaVu Sans, đủ chữ phiên âm)."""
+    names = [name, name.replace(" ", "_")] + (["DejaVuSans.ttf"] if name == "Arial Unicode.ttf" else [])
+    for folder in FONTS.split(os.pathsep):
+        for candidate in names:
+            path = os.path.join(folder, candidate)
+            if os.path.exists(path):
+                return path
+    raise SystemExit(f"thiếu phông {name} trong {FONTS}")
+
+
 def font(name, pt):
-    return ImageFont.truetype(os.path.join(FONTS, name), round(pt * 0.3528 * K))
+    return ImageFont.truetype(font_path(name), round(pt * 0.3528 * K))
 
 
 def wrap(d, text, f, width):

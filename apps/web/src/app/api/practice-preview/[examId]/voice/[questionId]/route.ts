@@ -17,7 +17,11 @@ export const maxDuration = 120;
  * KHÔNG tạo buổi luyện, KHÔNG lưu bản ghi, KHÔNG lưu câu trả lời, KHÔNG ghi sự kiện: chỉ trả chữ. Chuyển chữ trừ ví token của
  * GIẢNG VIÊN. Chỉ người sửa được khoá chứa đề; câu phải là `essay` và `voiceAnswer` bật. Góp ý AI không chạy ở xem thử.
  */
-export async function POST(req: Request, { params }: { params: { examId: string; questionId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ examId: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

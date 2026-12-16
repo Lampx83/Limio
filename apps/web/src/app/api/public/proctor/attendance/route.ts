@@ -16,7 +16,7 @@ export const runtime = "nodejs";
  * phòng A có thể điểm danh người phòng B.
  */
 export async function POST(req: Request) {
-  const token = cookies().get(PROCTOR_SESSION_COOKIE)?.value;
+  const token = (await cookies()).get(PROCTOR_SESSION_COOKIE)?.value;
   const payload = token ? verifyProctorSession(token) : null;
   if (!payload) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 

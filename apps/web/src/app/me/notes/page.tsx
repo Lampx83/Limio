@@ -22,11 +22,12 @@ function relative(d: Date, t: T): string {
   return formatDate(d);
 }
 
-export default async function MyNotesPage({
-  searchParams,
-}: {
-  searchParams: { course?: string; q?: string };
-}) {
+export default async function MyNotesPage(
+  props: {
+    searchParams: Promise<{ course?: string; q?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const t = await getT();
   const session = await auth();
   const userId = session?.user?.id;

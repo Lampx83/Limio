@@ -12,7 +12,8 @@ const HEADERS = { "cache-control": "private, no-store" };
  * LANG G4 — GET /api/courses/:id/flashcards/queue?mode=
  * Phiên ôn của CHÍNH người đang đăng nhập (không nhận userId từ yêu cầu).
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
 

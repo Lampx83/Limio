@@ -29,11 +29,12 @@ export const dynamic = "force-dynamic";
  * view. The re-enter flow remains available as a separate "lookup later"
  * entry point.
  */
-export default async function ExamSubmittedPage({
-  params,
-}: {
-  params: { attemptId: string };
-}) {
+export default async function ExamSubmittedPage(
+  props: {
+    params: Promise<{ attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const subject = await requireExamSubject(params.attemptId, {
     candidateOnly: true,
   });

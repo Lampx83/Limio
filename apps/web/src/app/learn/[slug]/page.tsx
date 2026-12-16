@@ -57,13 +57,14 @@ import LeaveCourseButton from "@/components/LeaveCourseButton";
 
 export const dynamic = "force-dynamic";
 
-export default async function LearnCoursePage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string };
-  searchParams?: { paid?: string; preview?: string };
-}) {
+export default async function LearnCoursePage(
+  props: {
+    params: Promise<{ slug: string }>;
+    searchParams?: Promise<{ paid?: string; preview?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const t = await getT();
   const lang = await getUiLang();
   const session = await auth();

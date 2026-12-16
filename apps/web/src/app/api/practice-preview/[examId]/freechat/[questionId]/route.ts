@@ -14,7 +14,11 @@ export const maxDuration = 60;
  * Xem trước "Thử nói tự do" của GIẢNG VIÊN: cùng một lượt hội thoại nhưng KHÔNG buổi luyện, KHÔNG lưu gì, KHÔNG ghi sự kiện; trừ ví token của
  * GIẢNG VIÊN. Chỉ người sửa được khoá chứa đề; câu phải là `essay` có `freechat`. Body JSON như route của học viên.
  */
-export async function POST(req: Request, { params }: { params: { examId: string; questionId: string } }) {
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ examId: string; questionId: string }> }
+) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   let body: { history?: unknown; message?: unknown };

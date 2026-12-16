@@ -33,10 +33,8 @@ const ALLOWED: Record<string, string> = {
   "image/webp": "webp",
 };
 
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const subject = await requireExamSubject(params.id);
   if (!subject)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

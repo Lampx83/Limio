@@ -86,7 +86,7 @@ def sung_lines(heard, sections):
 
 def main(audio, lyrics, dest):
     from faster_whisper import WhisperModel
-    model = WhisperModel("large-v3", device="cpu", compute_type="int8", download_root="/hf/whisper", local_files_only=True, cpu_threads=16)
+    model = WhisperModel("large-v3", device="cpu", compute_type="int8", download_root="/hf/whisper", local_files_only=True, cpu_threads=8)
     segments, _ = model.transcribe(audio, language="en", word_timestamps=True, vad_filter=False, condition_on_previous_text=False,
                                    initial_prompt="Song lyrics, sung clearly: Leo's first week, Rosie, Mr. Pike, Ms. Harper, Grandpa, idioms.")
     heard = [(w.word.strip(), w.start, w.end) for s in segments for w in (s.words or []) if w.word.strip()]

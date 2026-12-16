@@ -21,10 +21,8 @@ async function authorize(boardId: string, noteId: string, userId: string) {
 
 // PATCH — instructor ẩn/hiện note (moderation) và/hoặc sửa nội dung note (bất kỳ note nào,
 // không giới hạn tác giả — GV có toàn quyền chỉnh sửa trên board của mình).
-export async function PATCH(
-  req: Request,
-  { params }: { params: { id: string; noteId: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string; noteId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });
@@ -110,10 +108,8 @@ export async function PATCH(
 }
 
 // DELETE — xóa note vĩnh viễn
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { id: string; noteId: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string; noteId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("teaching_tools.access");
   if (!userId) {
     return Response.json({ error: "forbidden" }, { status: 403 });

@@ -36,11 +36,25 @@ const dialogue = (p: unknown) => validateContentPayload("dialogue", p) as { turn
 const rows = (n: number) => Array.from({ length: n }, (_, i) => ({ term: `t${i}`, meaning: `m${i}` }));
 
 describe("vocab_list — schema (thuần, không cần DB)", () => {
+  it("giữ tranh minh hoạ của thẻ (imageUrl), cùng luật đường dẫn như audio", () => {
+    const url = "/api/lesson-media/images/the-1.webp";
+    expect(vocab({ items: [{ term: "compass", meaning: "com-pa", imageUrl: url }] }).items[0]!.imageUrl).toBe(url);
+    for (const bad of ["http://x/a.webp", "//evil/a.webp", "javascript:alert(1)"]) {
+      expect(() => vocab({ items: [{ term: "a", meaning: "b", imageUrl: bad }] }), bad).toThrow();
+    }
+  });
+
   it("G2.1: payload tối thiểu hợp lệ; server gán id uuid cho dòng thiếu id", () => {
     const out = vocab({ items: [{ term: "你好", meaning: "xin chào" }, { term: "谢谢", meaning: "cảm ơn" }] });
     expect(out.items).toHaveLength(2);
     for (const it of out.items) expect(String(it.id)).toMatch(UUID_RE);
     expect(out.items[0]!.id).not.toBe(out.items[1]!.id);
+  });
+
+  it("tranh minh hoạ của từ (imageUrl) được giữ; đường dẫn lạ bị từ chối", () => {
+    const url = "/api/lesson-media/images/hskword-1790000000000-ab12cd34ef567890.webp";
+    expect(vocab({ items: [{ term: "再见", meaning: "tạm biệt", imageUrl: url }] }).items[0]!.imageUrl).toBe(url);
+    expect(() => vocab({ items: [{ term: "再见", meaning: "tạm biệt", imageUrl: "javascript:alert(1)" }] })).toThrow();
   });
 
   it("G2.1.6: id đã có được giữ nguyên", () => {

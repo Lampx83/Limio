@@ -8,10 +8,10 @@ const ROLE_PRIORITY = ["admin", "instructor", "mentor", "learner"];
 
 export { CAPABILITY_ROLES, switchableRoles, isTeachingOnly };
 
-export function getActiveRole(allRoles: string[]): string {
+export async function getActiveRole(allRoles: string[]): Promise<string> {
   const roles = switchableRoles(allRoles);
   if (roles.length === 0) return "learner";
-  const saved = cookies().get(ACTIVE_ROLE_COOKIE)?.value;
+  const saved = (await cookies()).get(ACTIVE_ROLE_COOKIE)?.value;
   if (saved && roles.includes(saved)) return saved;
   return ROLE_PRIORITY.find((r) => roles.includes(r)) ?? roles[0]!;
 }

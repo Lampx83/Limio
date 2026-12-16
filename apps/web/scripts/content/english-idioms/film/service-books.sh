@@ -10,7 +10,7 @@ if [ "$1" = film ]; then
   mkdir -p "$ROOT/out-b"
   [ -e "$ROOT/out-b/bo-nhan-vat" ] || ln -s ../out/bo-nhan-vat "$ROOT/out-b/bo-nhan-vat"
   [ -e "$ROOT/out-b/thu-vien.json" ] || cp "$ROOT/out/thu-vien.json" "$ROOT/out-b/thu-vien.json"
-  export GENAI_LOCAL=1 FILM_OUT="$ROOT/out-b" IMAGES_VIA=vidgen FILM_KIND=idiom-film-b FILM_WORKER=limio-idiom-books API_INFLIGHT="${API_INFLIGHT:-4}"
+  export GENAI_LOCAL=1 FILM_OUT="$ROOT/out-b" IMAGES_VIA=vidgen FILM_KIND=idiom-film-b FILM_WORKER=limio-idiom-books API_INFLIGHT="${API_INFLIGHT:-10}"
   KEYS=$(python3 book_keys.py)
   [ -n "$KEYS" ] || { echo "chưa có books/bNN.json"; sleep 300; exit 1; }
   exec python3 -u worker.py keys $KEYS

@@ -1,0 +1,2727 @@
+{
+ "v": 2,
+ "book": 15,
+ "name": "Nerve and Effort",
+ "cast": [
+  "rosie",
+  "ivy",
+  "alfie",
+  "joe",
+  "pennington",
+  "grace",
+  "nina",
+  "marcus",
+  "penny",
+  "hobbs",
+  "marmalade",
+  "clover"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "a pink corduroy jumper with cream polka dots paired with cream shorts and pink canvas sneakers.",
+   "tag": "the little curly-haired girl in a pink corduroy jumper"
+  },
+  "ivy": {
+   "outfit": "a red denim jacket over a blue plaid shirt and a blue denim skirt with red stitching.",
+   "tag": "the slim eleven-year-old in a red denim jacket"
+  },
+  "alfie": {
+   "outfit": "a royal blue hooded sweatshirt with khaki stripes and matching khaki cargo shorts.",
+   "tag": "the tiny chubby four-year-old in a royal blue hoodie"
+  },
+  "joe": {
+   "outfit": "a yellow flannel shirt with charcoal stripes, charcoal work pants, and a charcoal belt.",
+   "tag": "the big sunburnt farmer in a yellow flannel shirt"
+  },
+  "pennington": {
+   "outfit": "a green tweed blazer with tan buttons and a tan pencil skirt.",
+   "tag": "the tall thin woman in a green tweed blazer"
+  },
+  "grace": {
+   "outfit": "a gray utility vest over a cream button-down shirt and gray trousers.",
+   "tag": "the sturdy policewoman in a gray utility vest"
+  },
+  "nina": {
+   "outfit": "a brown cardigan over a blue denim shirt and blue denim jeans.",
+   "tag": "the petite woman in a brown cardigan"
+  },
+  "marcus": {
+   "outfit": "an olive linen shirt with khaki shorts and khaki loafers.",
+   "tag": "the relaxed man in an olive linen shirt"
+  },
+  "penny": {
+   "outfit": "a coral blazer with charcoal lapels and charcoal slacks.",
+   "tag": "the quick reporter in a coral blazer"
+  },
+  "hobbs": {
+   "outfit": "an orange and white striped polo shirt with tan cargo pants.",
+   "tag": "the short produce seller in an orange striped polo"
+  },
+  "marmalade": {
+   "outfit": "a sky blue bandana tied around the neck.",
+   "tag": "the fluffy cat wearing a sky blue bandana"
+  },
+  "clover": {
+   "outfit": "a lavender halter with blue denim straps.",
+   "tag": "the small pony wearing a lavender halter"
+  }
+ },
+ "films": {
+  "bai671a": {
+   "idiom": "make it up as one goes along",
+   "hl": "make it up as one goes along",
+   "en": "to improvise or decide things spontaneously without a plan",
+   "sense_en": "improvise without a plan",
+   "ask_en": "Can we build a cake with toys?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the slim eleven-year-old in a red denim jacket holds a toy hammer and a soft foam cake while the fluffy cat wearing a sky blue bandana tries to bite a plastic flower, both looking confused.; exactly one person and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket looks at the toy hammer and the soft cake with a puzzled expression.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We can make it up as one goes along.",
+     "after": "the slim eleven-year-old in a red denim jacket smiles and taps the soft cake with the foam hammer gently."
+    },
+    {
+     "who": [
+      "ivy_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the slim eleven-year-old in a red denim jacket stands next to a pile of mismatched flower pots and a single plant, looking at the fluffy cat wearing a sky blue bandana who is juggling three soft pom-poms.; exactly one person and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket points to the jumbled pots and then at the plant.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "When we forget the plan, we just decide things now.",
+     "after": "the slim eleven-year-old in a red denim jacket laughs and picks up a pot while the fluffy cat wearing a sky blue bandana drops a pom-pom."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the slim eleven-year-old in a red denim jacket arranges the mismatched pots around the plant while the fluffy cat wearing a sky blue bandana chases a butterfly that lands on a soft toy.; exactly one person and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket quickly moves a pot and the fluffy cat wearing a sky blue bandana pounces on the toy.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Let's make it up as one goes along.",
+     "after": "the slim eleven-year-old in a red denim jacket nods and the fluffy cat wearing a sky blue bandana catches the butterfly toy in its mouth."
+    },
+    {
+     "who": [
+      "ivy_b15",
+      "marmalade_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the slim eleven-year-old in a red denim jacket and the quick reporter in a coral blazer stand by a picnic table with scattered toys while the fluffy cat wearing a sky blue bandana wears a tiny hat and holds a soft ball.; exactly two people and one cat",
+     "before": "the quick reporter in a coral blazer looks at the scattered toys and then at the slim eleven-year-old in a red denim jacket.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "We will make it up as one goes along.",
+     "after": "the quick reporter in a coral blazer smiles and hands a toy to the slim eleven-year-old in a red denim jacket."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai671c": {
+   "idiom": "rush to judgment",
+   "hl": "rush to judgment",
+   "en": "to form an opinion or make a decision too quickly without enough information",
+   "sense_en": "decide too quickly without facts",
+   "ask_en": "Is he running too fast?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b15",
+      "joe_b15"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the relaxed man in an olive linen shirt chases the big sunburnt farmer in a yellow flannel shirt who is holding a small toy horse, while the relaxed man in an olive linen shirt tries to put a giant blue hat on the horse.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt runs in circles around the big sunburnt farmer in a yellow flannel shirt with exaggerated speed, arms flailing.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "You always rush to judgment!",
+     "after": "the big sunburnt farmer in a yellow flannel shirt drops the toy and laughs as the relaxed man in an olive linen shirt trips over his own feet."
+    },
+    {
+     "who": [
+      "marcus_b15",
+      "joe_b15"
+     ],
+     "ref": null,
+     "img": "at the playground, the relaxed man in an olive linen shirt points at a broken swing while the big sunburnt farmer in a yellow flannel shirt shakes his head and waves a hand to stop him.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt looks angry and points at the swing, then stops when the big sunburnt farmer in a yellow flannel shirt puts a hand out.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Wait, do not jump to conclusions yet.",
+     "after": "the relaxed man in an olive linen shirt nods and gently touches the swing chain to check it."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in a yellow flannel shirt stops the relaxed man in an olive linen shirt from opening a closed lunchbox without checking what is inside first.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt reaches for the lunchbox quickly to open it.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Do not rush to judgment on that box.",
+     "after": "the relaxed man in an olive linen shirt pauses, smiles, and waits to open it carefully."
+    },
+    {
+     "who": [
+      "marcus_b15",
+      "joe_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the relaxed man in an olive linen shirt and the big sunburnt farmer in a yellow flannel shirt look at a wobbly stack of cereal boxes while the small pony wearing a lavender halter nudges the stack with a soft toy.; exactly two people and one pony",
+     "before": "the relaxed man in an olive linen shirt reaches out to grab a box, but the big sunburnt farmer in a yellow flannel shirt gently pulls him back.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We must not rush to judgment.",
+     "after": "the relaxed man in an olive linen shirt smiles and lets the small pony wearing a lavender halter knock the boxes over gently."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai671e": {
+   "idiom": "catch up with",
+   "hl": "catch up with",
+   "en": "to visit someone to talk about recent events",
+   "sense_en": "visit to talk about recent news",
+   "ask_en": "Can the pony catch up with the wheel?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the little curly-haired girl in a pink corduroy jumper and the small pony wearing a lavender halter run fast while chasing a rolling bicycle wheel that bounces away from them.; exactly one person and one pony",
+     "before": "the little curly-haired girl in a pink corduroy jumper and the small pony wearing a lavender halter sprint after the wheel.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Can we catch up with this wheel?",
+     "after": "the small pony wearing a lavender halter trips over a soft cushion."
+    },
+    {
+     "who": [
+      "rosie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the little curly-haired girl in a pink corduroy jumper sits on a stool while the small pony wearing a lavender halter nudges a red helmet with its nose, showing the helmet is not a talking pony.; exactly one person and one pony",
+     "before": "the small pony wearing a lavender halter nudges the helmet repeatedly.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I want to visit to share new stories.",
+     "after": "the little curly-haired girl in a pink corduroy jumper nods and smiles at the helmet."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a pink corduroy jumper waves at the small pony wearing a lavender halter who is standing still, holding a soft squeegee in its mouth.; exactly one person and one pony",
+     "before": "the little curly-haired girl in a pink corduroy jumper looks toward the entrance.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Let's catch up with you later.",
+     "after": "the small pony wearing a lavender halter drops the squeegee and wiggles its ears."
+    },
+    {
+     "who": [
+      "rosie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the little curly-haired girl in a pink corduroy jumper runs toward the small pony wearing a lavender halter who is lying on the grass holding a blue soccer ball.; exactly one person and one pony",
+     "before": "the little curly-haired girl in a pink corduroy jumper jogs across the grass.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We should catch up with Mom soon.",
+     "after": "the small pony wearing a lavender halter stands up and nudges the ball gently."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: 'I want to visit to share new stories.' is grammatically incorrect and unnatural. The verb 'visit' requires an object (who is being visited). A native speaker would say 'I want to visit you to",
+    "line 3: The scene description shows {B} standing still holding a squeegee, which implies {B} is busy working or cleaning. The idiom 'catch up with' implies a social visit to talk about recent events. ",
+    "line 4: The sentence 'We should catch up with Mom soon.' is grammatically correct, but the context of {A} running toward {B} (who is lying on the grass) while talking about 'Mom' (who is not present i"
+   ]
+  },
+  "bai671f": {
+   "idiom": "shine a light on",
+   "hl": "shine a light on",
+   "en": "to draw attention to a problem or issue, often to expose it",
+   "sense_en": "draw attention to a problem",
+   "ask_en": "Why does he hold the light there?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the tall thin woman in a green tweed blazer holds a giant glowing bulb over a sad-looking apple while the fluffy cat wearing a sky blue bandana jumps on the bulb with a funny thump.; exactly one person and one cat",
+     "before": "the tall thin woman in a green tweed blazer struggles to lift the bulb, the fluffy cat wearing a sky blue bandana tries to catch its own tail.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Let me shine a light on this bruise.",
+     "after": "the fluffy cat wearing a sky blue bandana lands softly on the tall thin woman in a green tweed blazer's lap, the bulb flickers and glows brighter."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall thin woman in a green tweed blazer points a flashlight at a broken tent flap while the fluffy cat wearing a sky blue bandana tries to eat the beam of light.; exactly one person and one cat",
+     "before": "the tall thin woman in a green tweed blazer looks worried at the torn fabric, the fluffy cat wearing a sky blue bandana chases the moving circle of light.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We need to fix this hole right now.",
+     "after": "the fluffy cat wearing a sky blue bandana catches the light spot and paws at it happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the tall thin woman in a green tweed blazer and the fluffy cat wearing a sky blue bandana stand by the broken tent while the tall thin woman in a green tweed blazer uses a flashlight to show the problem to a large bouncy ball.; exactly one person and one cat",
+     "before": "the tall thin woman in a green tweed blazer shines the beam on the tear, the fluffy cat wearing a sky blue bandana sits and watches the light move.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We must shine a light on this tear.",
+     "after": "the tall thin woman in a green tweed blazer pats the fluffy cat wearing a sky blue bandana, who yawns and curls up in the light."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "marmalade_b15",
+      "hobbs_b15"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall thin woman in a green tweed blazer and the fluffy cat wearing a sky blue bandana walk past the short produce seller in an orange striped polo who is holding a large, soft red balloon; the tall thin woman in a green tweed blazer points the flashlight at a cracked sidewalk.; exactly two people and one cat",
+     "before": "the tall thin woman in a green tweed blazer stops to look at the crack, the fluffy cat wearing a sky blue bandana chases a stray butterfly.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I will shine a light on this crack.",
+     "after": "the short produce seller in an orange striped polo nods kindly, the fluffy cat wearing a sky blue bandana catches the butterfly and flies away."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'We need to fix this hole right now' does not explain the idiom's meaning (to draw attention to a problem). It only states a solution. A better sentence is: 'We need to shine a li",
+    "line 3: The scene shows the characters showing a problem to a 'large bouncy ball,' which is not a person or group that can be 'drawn attention' to in the idiom's sense. The idiom requires an audience ",
+    "line 4: The sentence 'I will shine a light on this crack' is grammatically correct but contextually weak for a children's lesson because it lacks the element of exposing an issue to others. It sounds "
+   ]
+  },
+  "bai672b": {
+   "idiom": "sign on the dotted line",
+   "hl": "sign on the dotted line",
+   "en": "to officially agree to or accept a contract or offer",
+   "sense_en": "agree to a deal",
+   "ask_en": "Where is the paper line?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b15",
+      "alfie_b15"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the little curly-haired girl in a pink corduroy jumper holds a long paper with a dotted line drawn on it while the tiny chubby four-year-old in a royal blue hoodie tries to tap it with a large seashell.; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper points to a long dotted line drawn in the wet sand between them.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You must sign on the dotted line.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie giggles as the seashell accidentally slips into the ocean."
+    },
+    {
+     "who": [
+      "rosie_b15",
+      "alfie_b15"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the little curly-haired girl in a pink corduroy jumper hands a paper with a dashed line to the tiny chubby four-year-old in a royal blue hoodie who carefully puts a blue crayon mark on it.; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper smiles and waits while the tiny chubby four-year-old in a royal blue hoodie looks at the empty paper.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Putting the mark means you agree now.",
+     "after": "the little curly-haired girl in a pink corduroy jumper gives a thumbs up while the tiny chubby four-year-old in a royal blue hoodie shows the marked paper proudly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the tiny chubby four-year-old in a royal blue hoodie holds a cookie wrapper with a dashed line and offers a half-cookie to the little curly-haired girl in a pink corduroy jumper after marking it.; exactly two people",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie points to the dashed line on the wrapper and nods.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Okay, I will sign on the dotted line.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie grins and shares the cookie while the little curly-haired girl in a pink corduroy jumper takes a bite."
+    },
+    {
+     "who": [
+      "rosie_b15",
+      "alfie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the little curly-haired girl in a pink corduroy jumper holds a paper with a dashed line on the ground; the tiny chubby four-year-old in a royal blue hoodie pets the small pony wearing a lavender halter; exactly two people and one pony",
+     "before": "the little curly-haired girl in a pink corduroy jumper points to the line while the tiny chubby four-year-old in a royal blue hoodie looks on.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Let's sign on the dotted line now.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie nods and touches the paper."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The situation does not match the meaning of the idiom. Signing a cookie wrapper to share a cookie is not 'officially agreeing to a contract or offer.' The context is too trivial and informal t"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "a child could get hurt: up high. Keep every child away from that"
+     ],
+     "who": [
+      "rosie_b15",
+      "alfie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the little curly-haired girl in a pink corduroy jumper holds a paper with a dashed line up high while the tiny chubby four-year-old in a royal blue hoodie pets the small pony wearing a lavender halter who is wearing a lavender halter nearby.; exactly two people and two animals",
+     "before": "the little curly-haired girl in a pink corduroy jumper points to the dashed line on the paper held in the air.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Let's sign on the dotted line now.",
+     "after": "the small pony wearing a lavender halter neighs happily as the little curly-haired girl in a pink corduroy jumper and the tiny chubby four-year-old in a royal blue hoodie high five."
+    }
+   ]
+  },
+  "bai672c": {
+   "idiom": "asleep at the wheel",
+   "hl": "asleep at the wheel",
+   "en": "not paying attention to something that you should be watching",
+   "sense_en": "not paying attention",
+   "ask_en": "Is that person asleep?",
+   "shots": [
+    {
+     "who": [
+      "grace_b15",
+      "ivy_b15"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the sturdy policewoman in a gray utility vest points to a toy steering wheel where the slim eleven-year-old in a red denim jacket is lying down asleep on a patch of grass.; exactly two people",
+     "before": "A small dog rolls a toy wheel toward the slim eleven-year-old in a red denim jacket.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Look, that kid is asleep at the wheel.",
+     "after": "the sturdy policewoman in a gray utility vest laughs and the slim eleven-year-old in a red denim jacket wakes up smiling."
+    },
+    {
+     "who": [
+      "grace_b15",
+      "ivy_b15"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the sturdy policewoman in a gray utility vest holds a book while the slim eleven-year-old in a red denim jacket stares blankly at a kite that has fallen on the ground.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket blinks slowly and drops a toy airplane.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I forgot to watch the kite.",
+     "after": "the sturdy policewoman in a gray utility vest nods and the slim eleven-year-old in a red denim jacket picks up the kite."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the slim eleven-year-old in a red denim jacket looks away from a game of catch to watch a butterfly land on a flower, while the sturdy policewoman in a gray utility vest stands nearby; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket misses the ball and laughs.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I was asleep at the wheel again.",
+     "after": "the sturdy policewoman in a gray utility vest hands the ball back gently."
+    },
+    {
+     "who": [
+      "grace_b15",
+      "ivy_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the relaxed man in an olive linen shirt waves while the slim eleven-year-old in a red denim jacket watches a cat sleep on a chair instead of looking at the relaxed man in an olive linen shirt, and the sturdy policewoman in a gray utility vest stands close by and smiles; exactly three people",
+     "before": "the relaxed man in an olive linen shirt hands a cookie to the slim eleven-year-old in a red denim jacket who is distracted.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Don't be asleep at the wheel now.",
+     "after": "the slim eleven-year-old in a red denim jacket winks and takes the cookie."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'asleep at the wheel' implies a failure to pay attention to a task that requires active monitoring, often with negative consequences. Ivy watching a butterfly while playing catch is "
+   ]
+  },
+  "bai673a": {
+   "idiom": "deer in the headlights",
+   "hl": "deer in the headlights",
+   "en": "someone who is frozen with fear or shock and unable to react",
+   "sense_en": "frozen with fear or shock",
+   "ask_en": "What looks like a deer?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall thin woman in a green tweed blazer points at a toy deer on a shelf that is glowing with bright bicycle lights while the relaxed man in an olive linen shirt laughs.; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer holds a flashlight up to a small plastic deer toy on a workbench.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Look at that deer in the headlights.",
+     "after": "the relaxed man in an olive linen shirt laughs and taps the toy deer with a wrench."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the relaxed man in an olive linen shirt watches the tall thin woman in a green tweed blazer stand still with wide eyes as a soft foam ball bounces near the tall thin woman in a green tweed blazer's feet.; exactly two people",
+     "before": "A soft ball stops right in front of the tall thin woman in a green tweed blazer.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "You are frozen with fear.",
+     "after": "the tall thin woman in a green tweed blazer shakes head and kicks the ball away."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in a green tweed blazer stands motionless with arms down while the relaxed man in an olive linen shirt points to a large bouncy ball rolling toward them.; exactly two people",
+     "before": "A bouncy ball rolls fast toward the tall thin woman in a green tweed blazer who stops moving completely.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Stop acting like a deer in the headlights.",
+     "after": "the tall thin woman in a green tweed blazer jumps back and giggles."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "marcus_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the small pony wearing a lavender halter freezes with wide eyes as the tall thin woman in a green tweed blazer waves a large glowing toy lantern near the small pony wearing a lavender halter's face, and the relaxed man in an olive linen shirt stands close by and smiles; exactly two people and one pony",
+     "before": "the tall thin woman in a green tweed blazer turns on a soft glowing lantern and moves it close to the pony.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "You look like a deer in the headlights.",
+     "after": "the small pony wearing a lavender halter shakes head and wiggles ears playfully."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai673b": {
+   "idiom": "lose one's nerve",
+   "hl": "She lost her nerve",
+   "en": "to become too afraid to continue with a difficult or dangerous task",
+   "sense_en": "became too afraid to continue",
+   "ask_en": "Did she lose her nerves?",
+   "shots": [
+    {
+     "who": [
+      "penny_b15",
+      "rosie_b15"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the quick reporter in a coral blazer points to a giant stuffed bear with toy springs on its legs while the little curly-haired girl in a pink corduroy jumper tries to hug it but shakes with fear.; exactly two people",
+     "before": "the quick reporter in a coral blazer gestures to the bear and the little curly-haired girl in a pink corduroy jumper approaches the toy tentatively.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "She lost her nerve.",
+     "after": "the little curly-haired girl in a pink corduroy jumper stops shaking and giggles as the bear's springs bounce."
+    },
+    {
+     "who": [
+      "penny_b15",
+      "rosie_b15"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper stand before a steep ramp on a skateboard where the little curly-haired girl in a pink corduroy jumper hesitates to push off, hands tight on the board.; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper grips the skateboard handles tightly, eyes closed.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Fear made her stop.",
+     "after": "the little curly-haired girl in a pink corduroy jumper takes a deep breath and opens eyes."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a pink corduroy jumper holds a toy skateboard on flat ground, steps back quickly looking nervous while the quick reporter in a coral blazer stands nearby; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper grips the toy skateboard tightly on the sidewalk",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I lost my nerve just then.",
+     "after": "the little curly-haired girl in a pink corduroy jumper steps back from the toy skateboard, looking scared as the quick reporter in a coral blazer watches"
+    },
+    {
+     "who": [
+      "penny_b15",
+      "rosie_b15",
+      "hobbs_b15"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper watch the short produce seller in an orange striped polo hold a red apple near a hoop; exactly three people",
+     "before": "the short produce seller in an orange striped polo looks at the hoop",
+     "voice": "a booming cheerful American market trader",
+     "en": "I lost my nerve over the throw.",
+     "after": "the little curly-haired girl in a pink corduroy jumper smiles while the short produce seller in an orange striped polo drops the apple softly"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'lose one's nerve' means to become too afraid to continue a task, but the scene shows Rosie successfully pushing the skateboard down the ramp before stepping off. This implies she co"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: slope. Keep every child away from that"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a pink corduroy jumper finally pushes the skateboard down the ramp, but the board wobbles and the little curly-haired girl in a pink corduroy jumper steps off quickly, looking back at the slope, while the quick reporter in a coral blazer stands nearby; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper rides slightly, then the board wobbles.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I lost my nerve just then.",
+     "after": "the quick reporter in a coral blazer nods and the little curly-haired girl in a pink corduroy jumper smiles at the board."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once",
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [
+      "penny_b15",
+      "rosie_b15",
+      "hobbs_b15"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper watch the short produce seller in an orange striped polo hesitate to throw a red apple into a hoop, then the short produce seller in an orange striped polo drops it softly.; exactly three people",
+     "before": "the short produce seller in an orange striped polo aims the apple, hand trembling, while the quick reporter in a coral blazer and the little curly-haired girl in a pink corduroy jumper watch.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I lost my nerve over the throw.",
+     "after": "the short produce seller in an orange striped polo laughs and picks up the apple to try again."
+    }
+   ]
+  },
+  "bai673c": {
+   "idiom": "make one's blood boil",
+   "hl": "That makes my blood boil!",
+   "en": "fill you with fierce anger",
+   "sense_en": "makes you very angry",
+   "ask_en": "Can blood actually boil?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tiny chubby four-year-old in a royal blue hoodie sits on the porch floor with a red grumpy face and clenched fists beside a toppled tower of toy blocks while the fluffy cat wearing a sky blue bandana looks away innocently; exactly one person and one cat",
+     "before": "the fluffy cat wearing a sky blue bandana nudges the block tower with one paw.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "That makes my blood boil!",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie puffs out red cheeks and folds both arms."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tiny chubby four-year-old in a royal blue hoodie sits with a broken toy car while the fluffy cat wearing a sky blue bandana tries to fix it with silly tape, causing the toy to fall apart again, making the tiny chubby four-year-old in a royal blue hoodie cross arms in a frown.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie holds broken toy and the fluffy cat wearing a sky blue bandana accidentally drops more parts.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "This makes me feel so angry.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie shakes head while the fluffy cat wearing a sky blue bandana hides eyes with paws."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie sits on the floor with a broken toy car and the fluffy cat wearing a sky blue bandana fixes it with silly tape causing the toy to fall apart; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie holds the broken toy car",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "You make my blood boil.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie crosses arms in a frown"
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tiny chubby four-year-old in a royal blue hoodie stomps feet in a tantrum after the foam ball falls from the fluffy cat wearing a sky blue bandana's head; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie tries to balance the ball on the fluffy cat wearing a sky blue bandana",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "That really makes my blood boil.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie shows fierce anger"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tiny chubby four-year-old in a royal blue hoodie wears a blue hoodie while a red hot sauce bottle leaks boiling red liquid onto the tiny chubby four-year-old in a royal blue hoodie's arm, which puffs like steam, and the fluffy cat wearing a sky blue bandana looks shocked.; exactly one person and one cat",
+     "before": "Sauce bottle tips and spills steaming red liquid on the tiny chubby four-year-old in a royal blue hoodie's sleeve.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "That makes my blood boil!",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie waves hand at steam and the fluffy cat wearing a sky blue bandana fans the air with a paw."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie tries to read a soft book but the fluffy cat wearing a sky blue bandana flips pages wildly with a tail, making the tiny chubby four-year-old in a royal blue hoodie slam the book shut in a huff.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a sky blue bandana swings tail and turns pages too fast for reading.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "You make my blood boil.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie crosses arms and the fluffy cat wearing a sky blue bandana drops the book in surprise."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tiny chubby four-year-old in a royal blue hoodie tries to balance a soft foam ball on the fluffy cat wearing a sky blue bandana's head while the fluffy cat wearing a sky blue bandana wobbles and knocks it away, making the tiny chubby four-year-old in a royal blue hoodie stomp feet in a tiny tantrum.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a sky blue bandana shakes head and knocks the ball away from the tiny chubby four-year-old in a royal blue hoodie's hands.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "That really makes my blood boil.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie jumps up and down while the fluffy cat wearing a sky blue bandana looks guilty and hides a paw."
+    }
+   ]
+  },
+  "bai673e": {
+   "idiom": "fly into a rage",
+   "hl": "fly into a rage",
+   "en": "to suddenly become extremely angry",
+   "sense_en": "suddenly get very angry",
+   "ask_en": "Can you fly into a rage?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b15",
+      "rosie_b15"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the tall thin woman in a green tweed blazer wears a giant paper bird hat while the little curly-haired girl in a pink corduroy jumper holds a toy airplane that crashes into the tall thin woman in a green tweed blazer's face.; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer looks confused as the little curly-haired girl in a pink corduroy jumper crashes the toy plane into the paper hat.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Do birds really fly into a rage?",
+     "after": "the little curly-haired girl in a pink corduroy jumper giggles and points at the flattened paper hat."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "rosie_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tall thin woman in a green tweed blazer gently taps a wobbly cupcake on the counter while the little curly-haired girl in a pink corduroy jumper shakes her head.; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer notices the cupcake leaning too far to the side.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "He will not suddenly become extremely angry.",
+     "after": "the tall thin woman in a green tweed blazer carefully straightens the cupcake and smiles."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in a green tweed blazer points at a wobbly cupcake on a low table while the little curly-haired girl in a pink corduroy jumper sits safely on the floor nearby; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer gestures at the cupcake",
+     "voice": "a shrill gossipy older American woman",
+     "en": "The cupcake might fly into a rage.",
+     "after": "the little curly-haired girl in a pink corduroy jumper giggles and points at the cupcake"
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "rosie_b15"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the little curly-haired girl in a pink corduroy jumper hugs a soft teddy bear while the tall thin woman in a green tweed blazer pretends the bear shakes with fake anger.; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper drops a flower petal near the teddy bear.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The bear flew into a rage.",
+     "after": "the tall thin woman in a green tweed blazer gently pats the bear to calm it down."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'He will not suddenly become extremely angry' uses the future tense and a specific male pronoun ('He') that does not fit the context of explaining a general idiom or the current s",
+    "line 3: The sentence 'The cupcake might fly into a rage' uses the idiom with an inanimate object (a cupcake) in a way that implies the cupcake itself is capable of feeling anger, which contradicts the",
+    "line 4: The sentence 'The bear flew into a rage' uses the idiom with a stuffed animal, which is a literal interpretation of the object rather than a metaphorical use for a person's anger. This fails t"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: edge of the counter. Keep every child away from that"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in a green tweed blazer points at the wobbly cupcake and shakes a finger at it, while the little curly-haired girl in a pink corduroy jumper stands nearby; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer sees the cupcake tip over the edge of the counter.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "The cupcake might fly into a rage.",
+     "after": "the little curly-haired girl in a pink corduroy jumper laughs and steadies the treat with a spoon."
+    }
+   ]
+  },
+  "bai674a": {
+   "idiom": "get one's ducks in a row",
+   "hl": "get your ducks in a row",
+   "en": "to organise everything properly before starting something",
+   "sense_en": "Organize things before starting",
+   "ask_en": "Why are the ducks on the floor?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the slim eleven-year-old in a red denim jacket tries to balance a shopping cart while a cartoon duck wobbles on the floor, and the relaxed man in an olive linen shirt gently sets the duck upright.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket drops a bag of chips and a rubber duck rolls out.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We must get your ducks in a row first.",
+     "after": "the slim eleven-year-old in a red denim jacket nods and places the duck back in the bag."
+    },
+    {
+     "who": [
+      "ivy_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the slim eleven-year-old in a red denim jacket holds a messy backpack with papers flying out while the relaxed man in an olive linen shirt helps tuck everything neatly inside.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket fumbles with loose papers and a sandwich.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "You need to sort your stuff before we leave.",
+     "after": "the slim eleven-year-old in a red denim jacket zips the bag and smiles at the relaxed man in an olive linen shirt."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the slim eleven-year-old in a red denim jacket and the relaxed man in an olive linen shirt stand still with packed bags while a bus approaches in the distance.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket checks the backpack again to make sure nothing is missing.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Now we get our ducks in a row.",
+     "after": "the relaxed man in an olive linen shirt waves and the bus doors open."
+    },
+    {
+     "who": [
+      "ivy_b15",
+      "marcus_b15",
+      "joe_b15"
+     ],
+     "ref": null,
+     "img": "at the playground, the big sunburnt farmer in a yellow flannel shirt watches the slim eleven-year-old in a red denim jacket and the relaxed man in an olive linen shirt finish setting up a sandcastle while the big sunburnt farmer in a yellow flannel shirt adjusts his cap.; exactly three people",
+     "before": "the slim eleven-year-old in a red denim jacket and the relaxed man in an olive linen shirt place the final bucket and shovel on the castle.",
+     "voice": "a slow rumbling rural American man",
+     "en": "You finally get your ducks in a row.",
+     "after": "the big sunburnt farmer in a yellow flannel shirt gives a thumbs up and smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom is used in the present tense ('Now we get our ducks in a row') to describe a completed state of readiness. A native speaker would use the present perfect tense to indicate the action",
+    "line 4: The idiom is used in the present tense ('You finally get your ducks in a row') to describe a completed state. A native speaker would use the present perfect tense to emphasize the completion o"
+   ]
+  },
+  "bai674d": {
+   "idiom": "walk the walk",
+   "hl": "walk the walk",
+   "en": "to do what one says one will do",
+   "sense_en": "do what you say you will do",
+   "ask_en": "How do you walk the walk?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the relaxed man in an olive linen shirt stands on two giant cardboard shoes and tries to step off them while the sturdy policewoman in a gray utility vest watches and laughs.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt points to the shoes and wobbles.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You must walk the walk.",
+     "after": "the relaxed man in an olive linen shirt tips over onto soft grass."
+    },
+    {
+     "who": [
+      "marcus_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the relaxed man in an olive linen shirt holds a heavy bag of apples and struggles to carry it while the sturdy policewoman in a gray utility vest smiles and helps lift the other side.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt drops the bag and sighs.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I said I would carry these.",
+     "after": "the sturdy policewoman in a gray utility vest nods and they walk together."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the sturdy policewoman in a gray utility vest points to a pile of crates and the relaxed man in an olive linen shirt picks them up and stacks them neatly without complaining.; exactly two people",
+     "before": "the sturdy policewoman in a gray utility vest gestures toward the heavy crates.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I will walk the walk.",
+     "after": "the sturdy policewoman in a gray utility vest claps hands in approval."
+    },
+    {
+     "who": [
+      "marcus_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the relaxed man in an olive linen shirt and the sturdy policewoman in a gray utility vest push a broken toy cart together while a puppy watches from the side.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt looks tired and stops pushing.",
+     "voice": "a firm friendly American policewoman",
+     "en": "We need to walk the walk now.",
+     "after": "the relaxed man in an olive linen shirt smiles and pushes the cart again."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai674e": {
+   "idiom": "use every trick in the book",
+   "hl": "use every trick in the book",
+   "en": "to try every possible method to achieve something",
+   "sense_en": "try every method possible",
+   "ask_en": "Is the book full of tricks?",
+   "shots": [
+    {
+     "who": [
+      "nina_b15",
+      "joe_b15"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the petite woman in a brown cardigan holds a giant open book while the big sunburnt farmer in a yellow flannel shirt pops out of the pages like a clown with a hat and a ball.; exactly two people",
+     "before": "the petite woman in a brown cardigan looks confused at the book as the big sunburnt farmer in a yellow flannel shirt suddenly emerges from the pages.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You must use every trick in the book.",
+     "after": "the big sunburnt farmer in a yellow flannel shirt bows comically while the petite woman in a brown cardigan laughs."
+    },
+    {
+     "who": [
+      "nina_b15",
+      "joe_b15"
+     ],
+     "ref": null,
+     "img": "in the school gym, the big sunburnt farmer in a yellow flannel shirt tries to fix a stuck net with a broom, a ladder, and a rubber band while the petite woman in a brown cardigan watches.; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt struggles with the net using different silly tools.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Try every possible method to solve this.",
+     "after": "the petite woman in a brown cardigan nods and smiles at the effort."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt work together pushing, pulling, and tying the net until it finally moves.; exactly two people",
+     "before": "the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt coordinate their efforts on the stuck net.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "We use every trick in the book to win.",
+     "after": "Both characters high-five in celebration."
+    },
+    {
+     "who": [
+      "nina_b15",
+      "joe_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt offer a carrot to the small pony wearing a lavender halter together on the porch; exactly two people and one pony",
+     "before": "the small pony wearing a lavender halter turns its head toward the carrot",
+     "voice": "a slow rumbling rural American man",
+     "en": "I will use every trick in the book now.",
+     "after": "the small pony wearing a lavender halter lowers its head to eat the carrot"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'use every trick in the book' implies trying many different methods or strategies. The scene description only lists 'pushing, pulling, and tying,' which are physical actions, not dis"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "{C} is described twice, so the picture gets an extra person: name {C} exactly once"
+     ],
+     "who": [
+      "nina_b15",
+      "joe_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt try to feed the small pony wearing a lavender halter using a bucket, a basket, and a carrot while the small pony wearing a lavender halter jumps happily.; exactly two people and one pony",
+     "before": "the petite woman in a brown cardigan and the big sunburnt farmer in a yellow flannel shirt offer different foods to the pony.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I will use every trick in the book now.",
+     "after": "the small pony wearing a lavender halter eats the carrot and wags its tail."
+    }
+   ]
+  },
+  "bai674f": {
+   "idiom": "go to great lengths",
+   "hl": "go to great lengths",
+   "en": "to make a very great effort to achieve something",
+   "sense_en": "try very hard to succeed",
+   "ask_en": "What if he tries too hard?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the short produce seller in an orange striped polo stretches his body impossibly long to reach a floating toy boat with his feet, while the quick reporter in a coral blazer stands nearby; exactly two people",
+     "before": "A duck swims by as the short produce seller in an orange striped polo grabs his own ankles and pulls.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I go to great lengths for that.",
+     "after": "the short produce seller in an orange striped polo snaps back to normal size as the quick reporter in a coral blazer laughs."
+    },
+    {
+     "who": [
+      "hobbs_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the quick reporter in a coral blazer holds a wobbly tower of sand while the short produce seller in an orange striped polo fans it with a giant hat.; exactly two people",
+     "before": "The wind blows hard as the quick reporter in a coral blazer carefully places a tiny shell on top.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "She did everything to keep the castle standing.",
+     "after": "the short produce seller in an orange striped polo stops fanning and nods in approval."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the short produce seller in an orange striped polo and the quick reporter in a coral blazer carry a giant umbrella and a cooler across the deep sand together.; exactly two people",
+     "before": "They struggle slightly but keep moving forward toward a tree.",
+     "voice": "a booming cheerful American market trader",
+     "en": "We go to great lengths for lunch.",
+     "after": "They finally reach the tree and wipe their foreheads."
+    },
+    {
+     "who": [
+      "hobbs_b15",
+      "penny_b15",
+      "rosie_b15"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the short produce seller in an orange striped polo holds a soft ball on a low table while the quick reporter in a coral blazer points to it and the little curly-haired girl in a pink corduroy jumper stands safely on the floor smiling; exactly three people",
+     "before": "the short produce seller in an orange striped polo lifts the ball gently from the table.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Mom went to great lengths for these.",
+     "after": "the little curly-haired girl in a pink corduroy jumper claps happily as the quick reporter in a coral blazer nods."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: pronoun mismatch. Penny is speaking about {A} (Hobbs), who is male, but uses the pronoun 'She'. Better sentence: 'He did everything to keep the castle standing.'"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "a child could get hurt: climbs. Keep every child away from that"
+     ],
+     "who": [
+      "hobbs_b15",
+      "penny_b15",
+      "rosie_b15"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the short produce seller in an orange striped polo lifts the little curly-haired girl in a pink corduroy jumper onto a step stool to reach a high jar of cookies.; exactly three people",
+     "before": "the little curly-haired girl in a pink corduroy jumper points to the jar while the short produce seller in an orange striped polo climbs up a stack of books.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Mom went to great lengths for these.",
+     "after": "the little curly-haired girl in a pink corduroy jumper smiles and the short produce seller in an orange striped polo hands down a cookie."
+    }
+   ]
+  },
+  "bai675a": {
+   "idiom": "take a leap of faith",
+   "hl": "take a leap of faith",
+   "en": "to do something risky trusting it will succeed",
+   "sense_en": "risk trusting it will work",
+   "ask_en": "Can you take a leap now?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tiny chubby four-year-old in a royal blue hoodie takes a happy little hop over a flat toy block on the floor while the small pony wearing a lavender halter watches; exactly one person and one pony",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie looks at the block and takes a breath.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I need to take a leap of faith!",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie lands softly and the small pony wearing a lavender halter nods."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the tiny chubby four-year-old in a royal blue hoodie sits on the grass near a soft rubber ball as the small pony wearing a lavender halter nudges it with a hoof; exactly one person and one pony",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie looks at the ball nervously",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "You must try the crossing.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie smiles and reaches for the ball"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie pushes off the log and makes a big jump over the small pond, landing safely on the grass while the small pony wearing a lavender halter claps with its ears.; exactly one person and one pony",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie runs toward the log and crouches low.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I will take a leap of faith!",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie waves happily and pats the small pony wearing a lavender halter on the neck."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the tiny chubby four-year-old in a royal blue hoodie stands on the top step of a small slide, closes eyes, and slides down fast while the small pony wearing a lavender halter bounces nearby on a trampoline.; exactly one person and one pony",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie takes a deep breath and holds the side rails.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Let's take a leap of faith!",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie lands at the bottom and jumps up in joy."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'You must try the crossing' does not explain the idiom 'take a leap of faith' (doing something risky trusting it will succeed). It sounds like a command to cross a specific path r"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child could get hurt: edge of a small. Keep every child away from that"
+     ],
+     "who": [
+      "alfie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the tiny chubby four-year-old in a royal blue hoodie stands at the edge of a small pond with a wobbly log, looking nervous while the small pony wearing a lavender halter nudges a soft rubber ball toward the log.; exactly one person and one pony",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie points to the log, then looks at the water.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "You must try the crossing.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie takes a deep breath and steps forward."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "alfie_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tiny chubby four-year-old in a royal blue hoodie stands on a step stool and tries to jump into a basket of oversized fluffy marshmallows while the small pony wearing a lavender halter watches with a confused tilt of the head.; exactly one person and one pony",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie wobbles back and forth on the stool, arms out like a bird.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I need to take a leap of faith!",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie lands softly in the marshmallows and giggles."
+    }
+   ]
+  },
+  "bai675b": {
+   "idiom": "change one's tune",
+   "hl": "change your tune",
+   "en": "to change one's opinion, attitude, or way of speaking, often to be more agreeable",
+   "sense_en": "shift attitude to be agreeable",
+   "ask_en": "Did the cat change its tune?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the slim eleven-year-old in a red denim jacket holds a musical instrument while the fluffy cat wearing a sky blue bandana stands on a hay bale with a tiny conductor baton, pretending to direct the wind blowing through the barn cracks.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a sky blue bandana taps the baton on the hay while the slim eleven-year-old in a red denim jacket looks confused.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "That cat will change your tune.",
+     "after": "the fluffy cat wearing a sky blue bandana knocks over the instrument with its tail."
+    },
+    {
+     "who": [
+      "ivy_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the slim eleven-year-old in a red denim jacket leans against a desk arguing with the fluffy cat wearing a sky blue bandana, who is wearing a tiny tie and shaking its head firmly, then suddenly purrs and offers a paw.; exactly one person and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket crosses arms and the fluffy cat wearing a sky blue bandana turns away with a grumpy look.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "You need to switch your attitude now.",
+     "after": "the fluffy cat wearing a sky blue bandana rubs against the slim eleven-year-old in a red denim jacket's hand happily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the slim eleven-year-old in a red denim jacket smiles at the fluffy cat wearing a sky blue bandana holding a soft toy shark together in an office; exactly one person and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket argues with the fluffy cat wearing a sky blue bandana",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Look how you changed your tune.",
+     "after": "the slim eleven-year-old in a red denim jacket smiles at the fluffy cat wearing a sky blue bandana"
+    },
+    {
+     "who": [
+      "ivy_b15",
+      "marmalade_b15",
+      "nina_b15"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the petite woman in a brown cardigan sits at a booth eating a milkshake, while the slim eleven-year-old in a red denim jacket sits opposite holding a toy cat that looks grumpy, then both the petite woman in a brown cardigan and the slim eleven-year-old in a red denim jacket smile as the fluffy cat wearing a sky blue bandana jumps onto the booth.; exactly two people and one cat",
+     "before": "the petite woman in a brown cardigan looks sad sipping a drink, the slim eleven-year-old in a red denim jacket looks at the fluffy cat wearing a sky blue bandana with a frown.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "See how she can change her tune.",
+     "after": "the petite woman in a brown cardigan laughs and waves at the cat."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The pronoun 'she' does not fit the context. The sentence refers to {B} (Marmalade), who is described as a cat. In the previous scenes, {B} is referred to as 'that cat' or 'he' (implied by 'his"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a still picture shows one single moment: no «then» or «again», no sequence of actions"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the slim eleven-year-old in a red denim jacket holds a toy shark that looks scary but is made of soft foam, then smiles when the fluffy cat wearing a sky blue bandana stops hissing and starts playing with it gently.; exactly one person and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket looks worried holding the foam shark, the fluffy cat wearing a sky blue bandana hisses softly.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Look how you changed your tune.",
+     "after": "the slim eleven-year-old in a red denim jacket hugs the fluffy cat wearing a sky blue bandana as they both laugh."
+    }
+   ]
+  },
+  "bai675c": {
+   "idiom": "roll the dice",
+   "hl": "let's roll the dice",
+   "en": "to take a risk or gamble on something with an uncertain outcome",
+   "sense_en": "take a risk with uncertain luck",
+   "ask_en": "Can we roll the actual dice?",
+   "shots": [
+    {
+     "who": [
+      "marcus_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the relaxed man in an olive linen shirt sits on the bench holding a giant red foam die and the quick reporter in a coral blazer stands nearby pointing at it.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt balances the giant foam die on his knee while the quick reporter in a coral blazer leans in curiously.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "let's roll the dice",
+     "after": "the quick reporter in a coral blazer laughs and shakes her head at the silly foam toy."
+    },
+    {
+     "who": [
+      "marcus_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "at the playground, the relaxed man in an olive linen shirt stands by a slide with a big smile while the quick reporter in a coral blazer gestures toward the top of the slide.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt looks at the slide then shrugs while the quick reporter in a coral blazer nods enthusiastically.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "If we try it, we might have fun.",
+     "after": "the relaxed man in an olive linen shirt grins and starts to walk toward the slide."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the relaxed man in an olive linen shirt stands at the bottom of the slide looking up while the quick reporter in a coral blazer stands next to him.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt takes a deep breath and the quick reporter in a coral blazer watches with a curious look.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "let's roll the dice on the slide",
+     "after": "the relaxed man in an olive linen shirt slides down quickly while the quick reporter in a coral blazer claps her hands."
+    },
+    {
+     "who": [
+      "marcus_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the relaxed man in an olive linen shirt and the quick reporter in a coral blazer stand in front of shelves with colorful jars and the relaxed man in an olive linen shirt holds two jars in his hands.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt looks at the jars and the quick reporter in a coral blazer smiles while nodding.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "let's roll the dice on this flavor",
+     "after": "the relaxed man in an olive linen shirt picks the jar and puts it in his cart."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'If we try it, we might have fun' does not explain the idiom's meaning of taking a risk with an uncertain outcome; it only describes a positive possibility. A better sentence is: "
+   ]
+  },
+  "bai675d": {
+   "idiom": "ride the wave",
+   "hl": "Let's ride the wave",
+   "en": "to take advantage of a current situation or trend",
+   "sense_en": "take advantage of a trend",
+   "ask_en": "Can you ride the sofa like a wave?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the little curly-haired girl in a pink corduroy jumper stands on a bouncing sofa while the sturdy policewoman in a gray utility vest holds a large beach ball like a surfboard.; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper jumps up and down on the cushions while the sturdy policewoman in a gray utility vest leans forward as if balancing.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let's ride the wave",
+     "after": "the little curly-haired girl in a pink corduroy jumper giggles and falls back onto the soft cushions."
+    },
+    {
+     "who": [
+      "rosie_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the little curly-haired girl in a pink corduroy jumper and the sturdy policewoman in a gray utility vest watch a squirrel run down a falling pinecone.; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper points at the falling pinecone while the sturdy policewoman in a gray utility vest watches with a smile.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We can use the fun moment now",
+     "after": "the little curly-haired girl in a pink corduroy jumper claps hands and the sturdy policewoman in a gray utility vest nods approvingly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a pink corduroy jumper sits on a soft cushion on the grass while the sturdy policewoman in a gray utility vest watches; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper holds a flat leaf on the cushion",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let's ride the wave of the slide",
+     "after": "the sturdy policewoman in a gray utility vest smiles as the little curly-haired girl in a pink corduroy jumper pushes the cushion"
+    },
+    {
+     "who": [
+      "rosie_b15",
+      "grace_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the little curly-haired girl in a pink corduroy jumper and the sturdy policewoman in a gray utility vest clap while the small pony wearing a lavender halter steps on soft foam blocks; exactly two people and one pony",
+     "before": "the little curly-haired girl in a pink corduroy jumper and the sturdy policewoman in a gray utility vest smile at the small pony wearing a lavender halter",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Let's ride the wave with Clover",
+     "after": "the little curly-haired girl in a pink corduroy jumper and the sturdy policewoman in a gray utility vest clap for the small pony wearing a lavender halter"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'ride the wave of the slide' is unnatural and confusing; 'wave' implies a moving trend or momentum, not a static object like a slide. A better sentence is: 'Let's ride the wave of t"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "a child could get hurt: edge of the block. Keep every child away from that"
+     ],
+     "who": [
+      "rosie_b15",
+      "grace_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the small pony wearing a lavender halter trots happily across a row of colorful blocks while the little curly-haired girl in a pink corduroy jumper and the sturdy policewoman in a gray utility vest clap.; exactly two people and one pony",
+     "before": "the small pony wearing a lavender halter pauses at the edge of the block line looking eager.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Let's ride the wave with Clover",
+     "after": "the small pony wearing a lavender halter trots over the blocks and the little curly-haired girl in a pink corduroy jumper gives a high five."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a child could get hurt: slope. Keep every child away from that"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a pink corduroy jumper slides down a gentle muddy slope on a flat leaf while the sturdy policewoman in a gray utility vest watches.; exactly two people",
+     "before": "the little curly-haired girl in a pink corduroy jumper sits on the large leaf at the top of the small hill.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let's ride the wave of the slide",
+     "after": "the little curly-haired girl in a pink corduroy jumper whoops with joy as the leaf glides smoothly."
+    }
+   ]
+  },
+  "bai675f": {
+   "idiom": "on solid ground",
+   "hl": "on solid ground",
+   "en": "in a secure, safe, or reliable position",
+   "sense_en": "safe and secure spot",
+   "ask_en": "Is the cat on solid ground?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the tiny chubby four-year-old in a royal blue hoodie and the fluffy cat wearing a sky blue bandana stand on the ground next to a wobbling toy apple tower; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie points at the wobbly toy apples while the fluffy cat wearing a sky blue bandana looks on.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "The apples are not on solid ground.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie laughs and the fluffy cat wearing a sky blue bandana purrs as the toy apples stay upright."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tiny chubby four-year-old in a royal blue hoodie stands firmly on the fairground while the fluffy cat wearing a sky blue bandana rests a paw on the flat ground; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie looks down at the ground and the fluffy cat wearing a sky blue bandana looks at the tiny chubby four-year-old in a royal blue hoodie.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "The floor is steady and safe.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie smiles and the fluffy cat wearing a sky blue bandana sits calmly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie stands safely on the fairground next to the fluffy cat wearing a sky blue bandana beside a soft blue toy ball; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie gently pats the toy while the fluffy cat wearing a sky blue bandana sits nearby.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Now we are on solid ground.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie smiles and the fluffy cat wearing a sky blue bandana purrs as the tiny chubby four-year-old in a royal blue hoodie says the line."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tiny chubby four-year-old in a royal blue hoodie and the fluffy cat wearing a sky blue bandana walk safely on the flat pavement while a toy boat floats in a puddle.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie points to the puddle with the toy boat.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "The sidewalk is solid ground for us.",
+     "after": "the fluffy cat wearing a sky blue bandana chases a floating leaf on the puddle."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child could get hurt: ladder. Keep every child away from that"
+     ],
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "at the county fair, the tiny chubby four-year-old in a royal blue hoodie holds a wobbly ladder while the fluffy cat wearing a sky blue bandana stands firmly on the flat carnival floor.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie looks nervous holding the shaking ladder.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "The floor is steady and safe.",
+     "after": "the fluffy cat wearing a sky blue bandana rubs against the tiny chubby four-year-old in a royal blue hoodie's leg to show safety."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child could get hurt: climbs, ladder. Keep every child away from that"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie climbs down the ladder and stands next to the fluffy cat wearing a sky blue bandana on the flat ground.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie carefully steps down from the ladder.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Now we are on solid ground.",
+     "after": "the fluffy cat wearing a sky blue bandana purrs loudly and sits happily."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child is shown in a dangerous situation (standing on furniture, climbing, fire, oven, ladder): keep every child safely on the ground"
+     ],
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the tiny chubby four-year-old in a royal blue hoodie stands on a wobbling stack of apples while the fluffy cat wearing a sky blue bandana sits on a stable crate nearby.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie wobbles precariously on the round fruit stack.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "The apples are not on solid ground.",
+     "after": "the fluffy cat wearing a sky blue bandana meows and taps the stable crate with a paw."
+    }
+   ]
+  },
+  "bai672d": {
+   "idiom": "too many cooks spoil the broth",
+   "hl": "too many cooks spoil the broth",
+   "en": "too many people working on the same task make it worse",
+   "sense_en": "too many helpers ruin the task",
+   "ask_en": "How many cooks fit in this pot?",
+   "shots": [
+    {
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the petite woman in a brown cardigan stands next to a giant silver pot on a desk while the fluffy cat wearing a sky blue bandana climbs inside holding a tiny ladle; two plush bear bears wearing chef hats are also inside.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan points at the pot as the fluffy cat wearing a sky blue bandana jumps in with a whisk.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many cooks spoil the broth.",
+     "after": "the petite woman in a brown cardigan shakes head while the fluffy cat wearing a sky blue bandana knocks over the plush bears."
+    },
+    {
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand by a wobbly waffle table while three other characters in the background push a heavy table together.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan watches the table shake while the fluffy cat wearing a sky blue bandana hides under the booth.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many helpers ruin the waffle.",
+     "after": "the petite woman in a brown cardigan laughs as the waffle slides off the tilted table."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana watch a third character try to stir a bowl while the petite woman in a brown cardigan points at the mess.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan gestures to the bowl while the fluffy cat wearing a sky blue bandana looks up with wide eyes.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many cooks ruin the soup.",
+     "after": "the petite woman in a brown cardigan shrugs as the third character spills the soup."
+    },
+    {
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand near a pile of soft hay while three other characters try to push a single hay bale into a small hole.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan points at the pile while the fluffy cat wearing a sky blue bandana hops over the hay.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many cooks ruin the hay pile.",
+     "after": "the petite woman in a brown cardigan smiles as the hay scatters everywhere."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The situation does not match the meaning of the idiom. The idiom refers to a task being ruined by too many people working on it (like cooking or building), but pushing a hay bale into a hole i"
+   ]
+  },
+  "bai672e": {
+   "idiom": "burn the midnight oil",
+   "hl": "burn the midnight oil",
+   "en": "to work late into the night",
+   "sense_en": "working late at night",
+   "ask_en": "Why is the lamp on fire?",
+   "shots": [
+    {
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "at the playground, the petite woman in a brown cardigan holds a glowing toy lamp while the fluffy cat wearing a sky blue bandana uses a tiny toy fan to blow on a soft clay sun that looks like it is burning.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan points to the clay sun and the fluffy cat wearing a sky blue bandana blows hard.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "You must not burn the midnight oil.",
+     "after": "the fluffy cat wearing a sky blue bandana trips and falls into a soft sandbox."
+    },
+    {
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the petite woman in a brown cardigan sorts through cereal boxes under bright lights while the fluffy cat wearing a sky blue bandana tries to balance a milk carton on its head.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan stacks boxes and the fluffy cat wearing a sky blue bandana wobbles.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "We are shopping very late tonight.",
+     "after": "the fluffy cat wearing a sky blue bandana drops the carton and catches it."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown cardigan points to a giant soft pillow representing the dark night sky while the fluffy cat wearing a sky blue bandana carries a glowing toy lamp.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan points and the fluffy cat wearing a sky blue bandana lifts the pillow.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "We keep working to burn the midnight oil.",
+     "after": "the fluffy cat wearing a sky blue bandana naps on the pillow."
+    },
+    {
+     "who": [
+      "nina_b15",
+      "marmalade_b15",
+      "joe_b15"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the big sunburnt farmer in a yellow flannel shirt waves goodbye as the petite woman in a brown cardigan waits with a backpack while the fluffy cat wearing a sky blue bandana chases a butterfly near a bench.; exactly two people and one cat",
+     "before": "the big sunburnt farmer in a yellow flannel shirt waves and the petite woman in a brown cardigan smiles.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "I will burn the midnight oil.",
+     "after": "the big sunburnt farmer in a yellow flannel shirt walks away while the fluffy cat wearing a sky blue bandana catches the butterfly."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'We keep working to burn the midnight oil' is unnatural; native speakers use the idiom as a direct action (e.g., 'We are burning the midnight oil') rather than explaining the purp",
+    "line 4: The scene shows Nina waiting with a backpack while others play, which does not depict 'working late into the night.' Additionally, saying 'I will burn the midnight oil' implies a future promis"
+   ]
+  },
+  "bai672f": {
+   "idiom": "fire on all cylinders",
+   "hl": "firing on all cylinders",
+   "en": "to work at maximum speed and efficiency",
+   "sense_en": "Working at top speed",
+   "ask_en": "Can an engine really do this?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the slim eleven-year-old in a red denim jacket rides a tricycle with toy pistons on the handlebars that bounce up and down as the sturdy policewoman in a gray utility vest pushes the seat from behind.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket pedals a tiny tricycle while the sturdy policewoman in a gray utility vest holds the back steady.",
+     "voice": "a firm friendly American policewoman",
+     "en": "The engine is firing on all cylinders.",
+     "after": "the slim eleven-year-old in a red denim jacket laughs and wobbles happily as the pistons bounce faster."
+    },
+    {
+     "who": [
+      "ivy_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the sturdy policewoman in a gray utility vest stands next to a table where the slim eleven-year-old in a red denim jacket is stacking blocks very quickly into a tall tower.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket stacks blocks rapidly while the sturdy policewoman in a gray utility vest watches with a smile.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I am working really fast and well.",
+     "after": "the sturdy policewoman in a gray utility vest gives a thumbs up as the tower stays tall."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest run in place together while holding a large toy gear that spins fast between them.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest spin the gear while the sturdy policewoman in a gray utility vest watches with a smile.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We are firing on all cylinders now.",
+     "after": "the sturdy policewoman in a gray utility vest nods and they both high five the spinning gear."
+    },
+    {
+     "who": [
+      "ivy_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest are folding laundry on the floor while a dog runs circles around them happily.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest fold clothes quickly while the dog watches.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We are firing on all cylinders today.",
+     "after": "the sturdy policewoman in a gray utility vest laughs and the dog jumps onto the clean pile."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai674c": {
+   "idiom": "rise to the occasion",
+   "hl": "rise to the occasion",
+   "en": "to perform well in a difficult or challenging situation",
+   "sense_en": "do well when things are hard",
+   "ask_en": "How does the cat rise?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall thin woman in a green tweed blazer stands on the grass while the fluffy cat wearing a sky blue bandana climbs a ladder to place a literal golden crown on the tall thin woman in a green tweed blazer's head as the tall thin woman in a green tweed blazer lifts a heavy soccer ball.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a sky blue bandana struggles to lift the ladder while the tall thin woman in a green tweed blazer waits with arms crossed.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "The cat must rise to the occasion.",
+     "after": "the fluffy cat wearing a sky blue bandana drops the ladder in a huff and the tall thin woman in a green tweed blazer laughs."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall thin woman in a green tweed blazer points to a broken toy bike while the fluffy cat wearing a sky blue bandana shakes a box of random tools to show them being mixed up.; exactly one person and one cat",
+     "before": "the tall thin woman in a green tweed blazer looks at the broken toy and sighs.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You do your best when things get tough.",
+     "after": "the fluffy cat wearing a sky blue bandana picks up a wrench with a proud look."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the tall thin woman in a green tweed blazer hands a tangled kite to the fluffy cat wearing a sky blue bandana who pulls the strings and makes the kite fly straight.; exactly one person and one cat",
+     "before": "the fluffy cat wearing a sky blue bandana tugs at the tangled strings with a confused face.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You really do rise to the occasion.",
+     "after": "the fluffy cat wearing a sky blue bandana waves the kite high and purrs happily."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "marmalade_b15",
+      "ivy_b15"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall thin woman in a green tweed blazer and the slim eleven-year-old in a red denim jacket watch as the fluffy cat wearing a sky blue bandana carefully pushes a giant, slippery rubber tire onto a small bike rim.; exactly two people and one cat",
+     "before": "the slim eleven-year-old in a red denim jacket watches nervously as the tire rolls away from the fluffy cat wearing a sky blue bandana.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "You will rise to the occasion.",
+     "after": "the fluffy cat wearing a sky blue bandana lands the tire perfectly and the slim eleven-year-old in a red denim jacket claps with joy."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 4: The situation does not match the meaning of the idiom. 'Rise to the occasion' implies performing well in a difficult or challenging situation, but pushing a slippery tire onto a rim is a physi"
+   ]
+  },
+  "bai675e": {
+   "idiom": "stick one's neck out",
+   "hl": "stick my neck out",
+   "en": "to take a risk or do something that might cause trouble or criticism",
+   "sense_en": "take a risk or help",
+   "ask_en": "Why is the wheel on his neck?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b15",
+      "pennington_b15"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the short produce seller in an orange striped polo wears a bicycle wheel on his neck while the tall thin woman in a green tweed blazer laughs and points.; exactly two people",
+     "before": "the short produce seller in an orange striped polo struggles to balance the heavy wheel on his neck.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I won't stick my neck out.",
+     "after": "the tall thin woman in a green tweed blazer shakes head and waves hands."
+    },
+    {
+     "who": [
+      "hobbs_b15",
+      "pennington_b15"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall thin woman in a green tweed blazer pushes a bicycle near the short produce seller in an orange striped polo who shakes his head; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer arrives with the bike and the short produce seller in an orange striped polo looks up",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You risk trouble just to help him.",
+     "after": "the tall thin woman in a green tweed blazer smiles at the short produce seller in an orange striped polo's refusal"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the short produce seller in an orange striped polo holds a wrench and offers to fix a flat tire for the tall thin woman in a green tweed blazer.; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer points at a flat tire and looks unsure.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I will stick my neck out to help.",
+     "after": "the tall thin woman in a green tweed blazer claps hands and gives a thumbs up."
+    },
+    {
+     "who": [
+      "hobbs_b15",
+      "pennington_b15",
+      "joe_b15"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the big sunburnt farmer in a yellow flannel shirt runs toward the short produce seller in an orange striped polo who is holding a soccer ball near the goal, and the tall thin woman in a green tweed blazer stands close by and smiles; exactly three people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt looks nervous while the short produce seller in an orange striped polo stands ready to kick.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I will stick my neck out for us.",
+     "after": "the short produce seller in an orange striped polo kicks the ball and the big sunburnt farmer in a yellow flannel shirt catches it."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'You risk trouble just to help him' does not explain the idiom 'stick one's neck out' as defined (taking a risk that might cause trouble or criticism). It describes the action but"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{A} is described twice, so the picture gets an extra person: name {A} exactly once"
+     ],
+     "who": [
+      "hobbs_b15",
+      "pennington_b15"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall thin woman in a green tweed blazer pushes a broken bicycle toward the short produce seller in an orange striped polo while the short produce seller in an orange striped polo shakes head.; exactly two people",
+     "before": "the short produce seller in an orange striped polo inspects the bike and looks worried about fixing it.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You risk trouble just to help him.",
+     "after": "the short produce seller in an orange striped polo smiles and shrugs shoulders."
+    }
+   ]
+  },
+  "bai671d": {
+   "idiom": "take for a spin",
+   "hl": "take it for a spin",
+   "en": "to test something or try something out",
+   "sense_en": "test something out",
+   "ask_en": "Who wants to spin the toy?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b15",
+      "hobbs_b15"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the tiny chubby four-year-old in a royal blue hoodie spins a toy top while the short produce seller in an orange striped polo watches with a smile.; exactly two people",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie places the top on the floor and gives it a spin.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Let me take it for a spin.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie giggles as the top wobbles."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "hobbs_b15"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the short produce seller in an orange striped polo gestures to a new bike parked on the dirt path, while the tiny chubby four-year-old in a royal blue hoodie stands nearby; exactly two people",
+     "before": "the short produce seller in an orange striped polo points at the bike and smiles at the tiny chubby four-year-old in a royal blue hoodie.",
+     "voice": "a booming cheerful American market trader",
+     "en": "We can try it out.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie nods and walks toward the bike."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the tiny chubby four-year-old in a royal blue hoodie wobbles on the new bike while the short produce seller in an orange striped polo holds the back seat.; exactly two people",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie pushes the pedals and looks a little unsure.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Can I take this for a spin?",
+     "after": "the short produce seller in an orange striped polo lets go and the tiny chubby four-year-old in a royal blue hoodie rides smoothly."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "hobbs_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the sturdy policewoman in a gray utility vest hands a science model to the tiny chubby four-year-old in a royal blue hoodie while the short produce seller in an orange striped polo stands nearby.; exactly three people",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie touches the model and looks curious.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Why not take the model for a spin?",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie spins the model and the short produce seller in an orange striped polo smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai673d": {
+   "idiom": "cool your jets",
+   "hl": "cool your jets",
+   "en": "to calm down or stop being so excited or angry",
+   "sense_en": "calm down now",
+   "ask_en": "How do you cool hot jets?",
+   "shots": [
+    {
+     "who": [
+      "nina_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the petite woman in a brown cardigan holds a steaming teapot over a toy airplane while the small pony wearing a lavender halter chews on the wing, pretending it is a hot engine.; exactly one person and one pony",
+     "before": "the petite woman in a brown cardigan shakes the teapot wildly as steam shoots out, making the small pony wearing a lavender halter jump and spin in circles.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "We need to cool your jets.",
+     "after": "the petite woman in a brown cardigan gently sets the pot down and fans the steam away with a cloth."
+    },
+    {
+     "who": [
+      "nina_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the petite woman in a brown cardigan puffs up like an angry balloon while the small pony wearing a lavender halter gallops in a tight, fast circle around the petite woman in a brown cardigan.; exactly one person and one pony",
+     "before": "the petite woman in a brown cardigan stomps feet and the small pony wearing a lavender halter neighs loudly, eyes wide with excitement.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Let us breathe and slow down.",
+     "after": "the petite woman in a brown cardigan takes three deep breaths and pats the small pony wearing a lavender halter's neck."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown cardigan laughs while the small pony wearing a lavender halter trots fast around the petite woman in a brown cardigan with a bright red bandana in mouth.; exactly one person and one pony",
+     "before": "the small pony wearing a lavender halter runs very fast, wagging the bandana wildly.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "Please cool your jets.",
+     "after": "the small pony wearing a lavender halter stops and gently nuzzles the petite woman in a brown cardigan with the bandana."
+    },
+    {
+     "who": [
+      "nina_b15",
+      "clover_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the sturdy policewoman in a gray utility vest puts a gentle hand on the petite woman in a brown cardigan's shoulder while the small pony wearing a lavender halter trots over to a sandcastle.; exactly two people and one pony",
+     "before": "the petite woman in a brown cardigan waves arms quickly while the small pony wearing a lavender halter pulls a bucket aggressively.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You must cool your jets.",
+     "after": "the petite woman in a brown cardigan smiles and the small pony wearing a lavender halter builds the castle carefully."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'cool your jets' is an imperative command directed at the person who is excited, not a statement of fact. In the scene, Nina is laughing while Clover is the one trotting fast; saying",
+    "line 4: The pronoun 'You' in 'You must cool your jets' is ambiguous. The scene description states Grace puts a hand on {A}'s (Nina's) shoulder, implying Nina is the one who needs to calm down, yet the"
+   ]
+  },
+  "bai671b": {
+   "idiom": "draw the line",
+   "hl": "draw the line",
+   "en": "to set a limit on what you will accept or do",
+   "sense_en": "set a limit on what is accepted",
+   "ask_en": "Where do we draw the line here?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b15",
+      "nina_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the tall thin woman in a green tweed blazer holds a paintbrush and attempts to paint a line on a hay bale, but the paint bucket tips over and spills a puddle of paint on the floor while the petite woman in a brown cardigan watches and points.; exactly two people",
+     "before": "the tall thin woman in a green tweed blazer stands ready with a brush, the petite woman in a brown cardigan watches with a smile.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We need to draw the line right here.",
+     "after": "the petite woman in a brown cardigan laughs and points at the puddle."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "nina_b15"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the tall thin woman in a green tweed blazer stands at a desk while the petite woman in a brown cardigan pushes a stack of papers toward a chair to stop them from falling over the edge.; exactly two people",
+     "before": "the petite woman in a brown cardigan tries to move a large stack of papers closer to the edge.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "I cannot let this work pile up further.",
+     "after": "the tall thin woman in a green tweed blazer nods and smiles warmly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in a green tweed blazer waves a hand firmly at the petite woman in a brown cardigan who is reaching for a third cookie from a jar on the desk.; exactly two people",
+     "before": "the petite woman in a brown cardigan reaches eagerly for the last cookies in the jar.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I will draw the line at three cookies.",
+     "after": "the petite woman in a brown cardigan pulls back hands and smiles shyly."
+    },
+    {
+     "who": [
+      "pennington_b15",
+      "nina_b15"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the petite woman in a brown cardigan gently pushes a large slice of cake back across the table while the tall thin woman in a green tweed blazer looks at the food with a satisfied smile.; exactly two people",
+     "before": "the petite woman in a brown cardigan points at the cake and then at their own full plate.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "I must draw the line before dessert.",
+     "after": "the tall thin woman in a green tweed blazer nods in understanding and closes the book."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The situation does not match the meaning. 'Drawing the line' means setting a limit on what you will accept or do, usually to stop someone else or a situation from going too far. In this scene,"
+   ]
+  },
+  "bai672a": {
+   "idiom": "seal the deal",
+   "hl": "seal the deal",
+   "en": "do the final thing that makes an agreement certain",
+   "sense_en": "do the final thing to agree",
+   "ask_en": "Can you stick the toy here?",
+   "shots": [
+    {
+     "who": [
+      "joe_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "in the school gym, the big sunburnt farmer in a yellow flannel shirt wears a tiny plastic seal toy on his nose while the quick reporter in a coral blazer points at it.; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt tries to balance the toy on his nose.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You need to seal the deal.",
+     "after": "the big sunburnt farmer in a yellow flannel shirt laughs and the toy falls."
+    },
+    {
+     "who": [
+      "joe_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the big sunburnt farmer in a yellow flannel shirt shakes hands with the quick reporter in a coral blazer after they both nod.; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt hands a basket to the quick reporter in a coral blazer and the quick reporter in a coral blazer smiles.",
+     "voice": "a slow rumbling rural American man",
+     "en": "That handshake makes the plan certain.",
+     "after": "the quick reporter in a coral blazer gives a thumbs up."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in a yellow flannel shirt and the quick reporter in a coral blazer shake hands on the wooden front porch; exactly two people",
+     "before": "They both nod with big smiles",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Now let us seal the deal.",
+     "after": "the quick reporter in a coral blazer gives the big sunburnt farmer in a yellow flannel shirt a high-five"
+    },
+    {
+     "who": [
+      "joe_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the big sunburnt farmer in a yellow flannel shirt and the quick reporter in a coral blazer high five over a stack of books.; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt hands a book to the quick reporter in a coral blazer and the quick reporter in a coral blazer grabs it.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Let us seal the deal.",
+     "after": "the quick reporter in a coral blazer laughs and they both smile."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in a yellow flannel shirt hands a small box to the quick reporter in a coral blazer and the quick reporter in a coral blazer opens it.; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt points to the box with a big smile.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "Now let us seal the deal.",
+     "after": "the big sunburnt farmer in a yellow flannel shirt waves happily."
+    }
+   ]
+  },
+  "bai673f": {
+   "idiom": "without missing a beat",
+   "hl": "without missing a beat",
+   "en": "at once, with no pause or sign of surprise",
+   "sense_en": "immediately with no pause",
+   "ask_en": "Did the drum stop for a second?",
+   "shots": [
+    {
+     "who": [
+      "hobbs_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the short produce seller in an orange striped polo holds a giant rubber drum and taps it hard while the quick reporter in a coral blazer jumps up and down on a stool, both laughing as the drum bounces wildly.; exactly two people",
+     "before": "the short produce seller in an orange striped polo lifts the drum high and the quick reporter in a coral blazer prepares to jump.",
+     "voice": "a booming cheerful American market trader",
+     "en": "He plays without missing a beat.",
+     "after": "the quick reporter in a coral blazer lands softly and both giggle at the silly drum."
+    },
+    {
+     "who": [
+      "hobbs_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the short produce seller in an orange striped polo catches the falling hay bale that the quick reporter in a coral blazer dropped instantly; exactly two people",
+     "before": "the quick reporter in a coral blazer drops the hay bale while the short produce seller in an orange striped polo stands ready",
+     "voice": "a rapid eager American woman reporter",
+     "en": "He caught it instantly with no pause.",
+     "after": "the quick reporter in a coral blazer looks surprised but happy as the short produce seller in an orange striped polo holds the bale"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the short produce seller in an orange striped polo throws a soft ball toward the quick reporter in a coral blazer who catches it mid-air without stopping their conversation.; exactly two people",
+     "before": "the short produce seller in an orange striped polo tosses the ball gently.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "I caught it without missing a beat.",
+     "after": "the quick reporter in a coral blazer tosses the ball back with a wink."
+    },
+    {
+     "who": [
+      "hobbs_b15",
+      "penny_b15",
+      "clover_b15"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the small pony wearing a lavender halter watches the quick reporter in a coral blazer drop a toy bell and the small pony wearing a lavender halter hops forward to catch it with its mouth, never stopping its happy trot, and the short produce seller in an orange striped polo stands close by and smiles; exactly two people and one pony",
+     "before": "the quick reporter in a coral blazer drops the bell near the floor.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "The pony caught it without missing a beat.",
+     "after": "the small pony wearing a lavender halter wags its tail and nudges the bell."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "hobbs_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the quick reporter in a coral blazer drops a stack of hay bales and the short produce seller in an orange striped polo catches the falling bale instantly while the quick reporter in a coral blazer looks surprised but happy.; exactly two people",
+     "before": "the quick reporter in a coral blazer accidentally lets go of the hay stack.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "He caught it instantly with no pause.",
+     "after": "the short produce seller in an orange striped polo sets the bale down and smiles."
+    }
+   ]
+  },
+  "bai674b": {
+   "idiom": "dig deep",
+   "hl": "dig deep",
+   "en": "make a very big effort, using all the strength or courage you have",
+   "sense_en": "try very hard when tough",
+   "ask_en": "Where can you dig deep here?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the tiny chubby four-year-old in a royal blue hoodie falls onto a large open sandbox while the fluffy cat wearing a sky blue bandana watches with wide eyes.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie tries to jump but trips and lands face down in the sand.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I need to dig deep!",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie looks up with sand on the nose while the fluffy cat wearing a sky blue bandana bats a paw at the sand."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the tiny chubby four-year-old in a royal blue hoodie struggles to lift a heavy pillow off a chair while the fluffy cat wearing a sky blue bandana pulls the other end.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie pushes the pillow down and the fluffy cat wearing a sky blue bandana tugs the corner with its paws.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We must use all our strength.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie and the fluffy cat wearing a sky blue bandana both fall back laughing as the pillow stays put."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the tiny chubby four-year-old in a royal blue hoodie finally lifts the heavy pillow high while the fluffy cat wearing a sky blue bandana jumps up to help push it.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie takes a deep breath and strains to lift the pillow.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Let's dig deep and get it up!",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie holds the pillow up triumphantly while the fluffy cat wearing a sky blue bandana purrs loudly."
+    },
+    {
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the tiny chubby four-year-old in a royal blue hoodie pulls a stuck toy car out of a soft mud puddle while the fluffy cat wearing a sky blue bandana digs with a paw.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie grips the toy car handle and the fluffy cat wearing a sky blue bandana scratches the mud beside it.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We have to dig deep now.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie pulls the car free and the fluffy cat wearing a sky blue bandana shakes mud off its bandana."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "failed": {}
+}

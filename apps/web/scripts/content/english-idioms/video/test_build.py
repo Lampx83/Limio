@@ -10,6 +10,19 @@ import build
 from lessons import LESSON_FILMS
 
 
+class RetryTest(unittest.TestCase):
+    """Thầy 10/12/2026: lỗi thì chạy lại, không bỏ bài nào."""
+
+    def test_the_first_tries_run_straight_away(self):
+        self.assertTrue(build.may_build({"tries": 0}, 1000))
+        self.assertTrue(build.may_build({"tries": 2, "failed_at": 999}, 1000))
+
+    def test_after_three_failures_it_waits_then_tries_again(self):
+        entry = {"tries": 7, "failed_at": 1000}
+        self.assertFalse(build.may_build(entry, 1060))
+        self.assertTrue(build.may_build(entry, 1000 + build.LATER))
+
+
 class WordingTest(unittest.TestCase):
     def test_only_lessons_of_the_reordered_course_are_built(self):
         """Khoá đã xếp bài dễ lên trước: phim mang số bài cũ (dưới 600) không còn bài để vào."""
@@ -64,6 +77,15 @@ class WordingTest(unittest.TestCase):
         self.assertEqual((x, y), (0, 0))
         self.assertEqual(build.face_square(None, 1664, 928), (575, 544, 0))
         self.assertEqual(build.face_square([5, 5, 6, 6], 1664, 928), (575, 544, 0))
+
+    def test_fingerprint_follows_a_renamed_idiom(self):
+        """11/12: thành ngữ được thay tên mà clip không đổi thì bài không ráp lại, video mở bài và web vẫn giữ tên cũ."""
+        before = build.fingerprint(2, lambda k: "x")
+        film = LESSON_FILMS["bai002a"]
+        old = film["idiom"]
+        film["idiom"] = "cross that bridge when one comes to it"
+        try: self.assertNotEqual(build.fingerprint(2, lambda k: "x"), before)
+        finally: film["idiom"] = old
 
     def test_fingerprint_follows_every_source_piece(self):
         a = build.fingerprint(2, lambda k: "x")

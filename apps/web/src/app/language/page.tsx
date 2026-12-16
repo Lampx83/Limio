@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LanguageHome() {
   const session = await auth();
   if (!session?.user?.id) return <GuestIntro />;
-  const activeRole = getActiveRole(session.user.roles ?? []);
+  const activeRole = await getActiveRole(session.user.roles ?? []);
   redirect(isLearnerRole(activeRole) ? "/me/dashboard" : (ROLE_DEFAULT_PATH[activeRole] ?? "/instructor/dashboard"));
 }
 

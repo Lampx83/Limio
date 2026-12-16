@@ -15,7 +15,8 @@ export const dynamic = "force-dynamic";
  * Quyền và phạm vi lớp đúng như trang: mọi số liệu đi qua getCourseAttendanceOverview. "all" thì mỗi lớp một sheet;
  * chế độ này không có cột buổi nên đọc lại từng lớp.
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const lop = new URL(req.url).searchParams.get("lop") ?? undefined;

@@ -16,7 +16,8 @@ export const runtime = "nodejs";
  *  - cho tua (Range), không cho bộ nhớ đệm công cộng lưu; 404 khi chưa có video, video đã cũ so với giọng, hoặc cờ tắt
  *    (trình phát khi đó dùng ảnh tĩnh).
  */
-export async function GET(req: Request, { params }: { params: { lessonId: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ lessonId: string }> }) {
+  const params = await props.params;
   const dest = req.headers.get("sec-fetch-dest");
   if (dest && dest !== "video") return new NextResponse("forbidden", { status: 403 });
 

@@ -13,7 +13,8 @@ export const dynamic = "force-dynamic";
 // đó áp các event từ stream này (đã có sẵn snapshot làm nền, không cần
 // replay lại lịch sử — instructor.reset/elements route đều publish full
 // batch cần thiết).
-export async function GET(req: Request, { params }: { params: { code: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const board = await prisma.whiteboard.findUnique({
     where: { code: params.code.toUpperCase(), deletedAt: null },
     select: { id: true },

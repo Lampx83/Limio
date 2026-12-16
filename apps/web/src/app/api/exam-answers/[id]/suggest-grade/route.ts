@@ -10,7 +10,8 @@ export const runtime = "nodejs";
  * đường với chấm hàng loạt (docs/tieu-chi/cham-tu-luan-bang-ai-hang-loat.md) — nên đề xuất được LƯU lại (tải lại
  * trang vẫn còn) nhưng vẫn không phải điểm: giảng viên xem lại rồi chốt qua `/api/exam-answers/[id]/grade`.
  */
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {

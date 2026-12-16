@@ -13,10 +13,8 @@ export const runtime = "nodejs";
  *
  * Query: ?sessionId=<uuid>&roomId=<uuid> — bộ lọc, đều không bắt buộc.
  */
-export async function GET(
-  req: Request,
-  { params }: { params: { id: string } },
-) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

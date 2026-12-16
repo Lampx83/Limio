@@ -15,7 +15,8 @@ const STATUS: Record<string, number> = { validation_failed: 400, not_enrolled: 4
  * `userId` hay trường lạ trong thân yêu cầu bị bỏ, không bao giờ được tin.
  * Gửi lại cùng `reviewId` vẫn trả 200 (duplicate) để máy khách ngừng thử lại.
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
 

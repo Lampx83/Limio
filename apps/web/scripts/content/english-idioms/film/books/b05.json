@@ -1,0 +1,2458 @@
+{
+ "v": 2,
+ "book": 5,
+ "name": "Work and Life",
+ "cast": [
+  "rosie",
+  "ivy",
+  "alfie",
+  "joe",
+  "pennington",
+  "ben",
+  "leo",
+  "maya",
+  "harper",
+  "pike",
+  "biscuit",
+  "clover"
+ ],
+ "outfits": {
+  "rosie": {
+   "outfit": "A navy corduroy jumper dress with a cream collar and small navy polka dots, paired with a cream knit cardigan and a navy sash belt.",
+   "tag": "The curly-haired girl in a navy corduroy jumper dress"
+  },
+  "ivy": {
+   "outfit": "A lavender corduroy pinafore dress with blue denim straps and a white collared shirt featuring blue gingham checks underneath.",
+   "tag": "The slim girl with braids in a lavender corduroy pinafore"
+  },
+  "alfie": {
+   "outfit": "A red hooded denim jacket with khaki pockets and a khaki striped t-shirt, worn over khaki cargo shorts and red sneakers.",
+   "tag": "The tiny boy with ginger curls in a red hooded jacket"
+  },
+  "joe": {
+   "outfit": "A sky blue flannel button-down shirt with charcoal suspenders and dark charcoal work trousers tucked into sky blue rubber boots.",
+   "tag": "The bald farmer in a sky blue flannel shirt"
+  },
+  "pennington": {
+   "outfit": "A turquoise tweed blazer with tan lapels and a tan silk blouse featuring a turquoise floral pattern, paired with tan slacks.",
+   "tag": "The tall woman with purple hair in a turquoise tweed blazer"
+  },
+  "ben": {
+   "outfit": "A brown corduroy suit jacket with cream piping, a cream button-down shirt, and brown trousers with a simple cream belt.",
+   "tag": "The round-faced man with ginger beard in a brown corduroy suit"
+  },
+  "leo": {
+   "outfit": "A green varsity jacket with blue denim sleeves and a blue denim pocket patch, worn over a plain white tee and green jeans.",
+   "tag": "The lanky young man in a green varsity jacket"
+  },
+  "maya": {
+   "outfit": "An olive green linen jumpsuit with khaki stitching details and a khaki woven belt, accessorized with a khaki tote bag.",
+   "tag": "The young woman with braids in an olive green jumpsuit"
+  },
+  "harper": {
+   "outfit": "A mustard yellow blazer with charcoal lapels and a charcoal silk blouse featuring a mustard geometric pattern, paired with charcoal trousers.",
+   "tag": "The upright woman with silver hair in a mustard yellow blazer"
+  },
+  "pike": {
+   "outfit": "A yellow and tan checked button-down shirt with a tan bow tie and tan slacks, topped with a tan flat cap.",
+   "tag": "The man with a pencil moustache in a yellow and tan shirt"
+  },
+  "biscuit": {
+   "outfit": "A royal blue bandana tied around the neck with a cream leather collar featuring a small cream buckle.",
+   "tag": "The scruffy mongrel with a royal blue bandana"
+  },
+  "clover": {
+   "outfit": "A white leather halter with blue denim straps and a small white pouch with blue denim stitching attached to the side.",
+   "tag": "The chestnut pony with a white halter and blue denim straps"
+  }
+ },
+ "films": {
+  "bai621a": {
+   "idiom": "bite the bullet",
+   "hl": "bite the bullet",
+   "en": "to force oneself to do something difficult or unpleasant",
+   "sense_en": "do something hard",
+   "ask_en": "Should I eat the toy bullet?",
+   "shots": [
+    {
+     "who": [
+      "leo_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The lanky young man in a green varsity jacket holds a giant soft blue toy cloud while The chestnut pony with a white halter and blue denim straps (the pony) tries to nibble it with a funny expression.; exactly one person and one pony",
+     "before": "The lanky young man in a green varsity jacket lifts the soft cloud and The chestnut pony with a white halter and blue denim straps leans forward curiously.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I must bite the bullet.",
+     "after": "The lanky young man in a green varsity jacket laughs and pulls the soft cloud away from The chestnut pony with a white halter and blue denim straps."
+    },
+    {
+     "who": [
+      "leo_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "at the playground, The lanky young man in a green varsity jacket stands before a heavy wooden door while The chestnut pony with a white halter and blue denim straps nudges a small green ball toward the door.; exactly one person and one pony",
+     "before": "The lanky young man in a green varsity jacket struggles to push the heavy door and looks hesitant.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I have to force myself to push it.",
+     "after": "The lanky young man in a green varsity jacket takes a deep breath and pushes the door open easily."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same person and nobody else: The lanky young man in a green varsity jacket sits on a swing and holds the chains tightly while The chestnut pony with a white halter and blue denim straps watches with wide eyes.; exactly one person and one pony",
+     "before": "The lanky young man in a green varsity jacket looks at the high swing with fear and The chestnut pony with a white halter and blue denim straps nudges The lanky young man in a green varsity jacket.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I will bite the bullet and jump.",
+     "after": "The lanky young man in a green varsity jacket jumps on the swing and swings high with a smile."
+    },
+    {
+     "who": [
+      "leo_b5",
+      "clover_b5",
+      "pennington_b5"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, The tall woman with purple hair in a turquoise tweed blazer hands a large bag of tough broccoli to The lanky young man in a green varsity jacket while The chestnut pony with a white halter and blue denim straps stands nearby chewing an apple.; exactly two people and one pony",
+     "before": "The lanky young man in a green varsity jacket looks at the broccoli with a frown and The tall woman with purple hair in a turquoise tweed blazer smiles encouragingly.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I need to bite the bullet.",
+     "after": "The lanky young man in a green varsity jacket takes a bite of the broccoli and nods happily."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The situation does not match the idiom's meaning. Jumping off a swing is typically an exciting or voluntary action, not something difficult or unpleasant that one must force themselves to do. "
+   ]
+  },
+  "bai621c": {
+   "idiom": "roll up one's sleeves",
+   "hl": "Roll up your sleeves!",
+   "en": "to get ready to work hard; to start a difficult task",
+   "sense_en": "Get ready to work hard",
+   "ask_en": "Why is the shirt rolled up?",
+   "shots": [
+    {
+     "who": [
+      "harper_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, The upright woman with silver hair in a mustard yellow blazer lifts a giant fabric sleeve over her head while The young woman with braids in an olive green jumpsuit holds a tiny sewing needle.; exactly two people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer tries to lift a massive rolled sleeve over her head.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Roll up your sleeves!",
+     "after": "The young woman with braids in an olive green jumpsuit giggles and points at the tiny needle."
+    },
+    {
+     "who": [
+      "harper_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, The young woman with braids in an olive green jumpsuit points to a broken bike chain while The upright woman with silver hair in a mustard yellow blazer nods with a determined smile.; exactly two people",
+     "before": "The young woman with braids in an olive green jumpsuit gestures to the messy bike parts on the floor.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We must get to work now.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer rolls up her blazer sleeves quickly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer rolls her blazer sleeves up high and grabs a wrench to fix the bike, while The young woman with braids in an olive green jumpsuit stands nearby; exactly two people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer looks at the tools and then lifts her arms.",
+     "voice": "a calm authoritative older American woman",
+     "en": "We will roll up our sleeves.",
+     "after": "The young woman with braids in an olive green jumpsuit gives a thumbs up and hands over a wrench."
+    },
+    {
+     "who": [
+      "harper_b5",
+      "maya_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit roll up their sleeves while The scruffy mongrel with a royal blue bandana chases a soft bouncy ball.; exactly two people and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana barks at a ball and runs in circles.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Let's roll up our sleeves.",
+     "after": "The scruffy mongrel with a royal blue bandana drops the ball at The young woman with braids in an olive green jumpsuit's feet."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'roll up our sleeves' is used as a future promise ('We will roll up our sleeves') while the character is already performing the action (grabbing a wrench). In this context, a native "
+   ]
+  },
+  "bai621d": {
+   "idiom": "cut corners",
+   "hl": "cut corners",
+   "en": "to save time or money by skipping what ought to be done properly",
+   "sense_en": "skip steps to save time",
+   "ask_en": "Why did he slice the fruit?",
+   "shots": [
+    {
+     "who": [
+      "pike_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, The man with a pencil moustache in a yellow and tan shirt uses a giant pencil to draw a slice through a whole apple while The bald farmer in a sky blue flannel shirt watches with a hat.; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt lifts the pencil high and slices the apple in half without washing it first.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I like to cut corners here.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt takes a bite and The bald farmer in a sky blue flannel shirt shrugs."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "at the county fair, The bald farmer in a sky blue flannel shirt holds a broken fence post while The man with a pencil moustache in a yellow and tan shirt points at the missing plank that was skipped.; exactly two people",
+     "before": "The bald farmer in a sky blue flannel shirt tries to lean on the fence and it wobbles dangerously.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Skipping the steps made this weak.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt nods and taps the loose wood."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt pushes a wobbly cart while The bald farmer in a sky blue flannel shirt points at the missing wheels that were never put on.; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt tries to push the cart and it tips over slowly.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We cut corners on the wheels.",
+     "after": "The bald farmer in a sky blue flannel shirt shakes head and fixes the cart."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "joe_b5",
+      "alfie_b5"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, The tiny boy with ginger curls in a red hooded jacket drops a plastic toy car on the ground while The man with a pencil moustache in a yellow and tan shirt and The bald farmer in a sky blue flannel shirt watch from a bench.; exactly three people",
+     "before": "The tiny boy with ginger curls in a red hooded jacket throws the toy away instead of picking it up properly.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Don't cut corners with your toys.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket picks up the toy and puts it away."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'cut corners' refers to saving time or money by doing a job poorly, not to the physical act of dropping a toy. The scene shows a child dropping a toy, which does not illustrate the m"
+   ]
+  },
+  "bai621e": {
+   "idiom": "busy as a bee",
+   "hl": "You are busy as a bee",
+   "en": "very active and working hard",
+   "sense_en": "very active and working hard",
+   "ask_en": "Is she really a bee?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in the school gym, The curly-haired girl in a navy corduroy jumper dress wears a fuzzy bee costume with wings and buzzes frantically while The chestnut pony with a white halter and blue denim straps tries to eat the wings, both tumbling over a stack of gym mats.; exactly one person and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress puts on the costume and flaps wings wildly, The chestnut pony with a white halter and blue denim straps lowers head to sniff The curly-haired girl in a navy corduroy jumper dress's bottom.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You are busy as a bee",
+     "after": "The chestnut pony with a white halter and blue denim straps laughs and nudges The curly-haired girl in a navy corduroy jumper dress gently with its nose as The curly-haired girl in a navy corduroy jumper dress trips over a mat."
+    },
+    {
+     "who": [
+      "rosie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, The curly-haired girl in a navy corduroy jumper dress runs back and forth on the porch wiping dust, watering plants, and sweeping leaves while The chestnut pony with a white halter and blue denim straps pulls a rope toy attached to a wheelbarrow full of toys.; exactly one person and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress wipes a window frame, then rushes to water a pot, then grabs the broom.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I am working so hard right now",
+     "after": "The chestnut pony with a white halter and blue denim straps stops pulling, wags its tail, and nudges The curly-haired girl in a navy corduroy jumper dress with its soft nose."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: The curly-haired girl in a navy corduroy jumper dress and The chestnut pony with a white halter and blue denim straps sit on the porch railing watching a real bumblebee fly from flower to flower while The curly-haired girl in a navy corduroy jumper dress waves a toy fan to mimic the buzzing.; exactly one person and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress points at the bee with a small hand, The chestnut pony with a white halter and blue denim straps chews on a straw hat.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Mom is busy as a bee cooking dinner",
+     "after": "The chestnut pony with a white halter and blue denim straps lowers its head to watch the bee land on a nearby flower."
+    },
+    {
+     "who": [
+      "rosie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, The curly-haired girl in a navy corduroy jumper dress stacks tall piles of books and pushes a cart with wheels while The chestnut pony with a white halter and blue denim straps walks backward dragging a cart filled with storybooks with its tail, both moving fast.; exactly one person and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress runs to the return slot, The chestnut pony with a white halter and blue denim straps grabs a book and trots to the table.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We are busy as bees today",
+     "after": "The chestnut pony with a white halter and blue denim straps drops a book and gives a happy snort as The curly-haired girl in a navy corduroy jumper dress gives a thumbs up."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'busy as a bee' is used to describe 'Mom', but the scene shows {A} (Rosie) and {B} (Clover) on the porch. This creates a disconnect between the visual context and the spoken sentence"
+   ]
+  },
+  "bai621f": {
+   "idiom": "get one's act together",
+   "hl": "get your act together",
+   "en": "to organize oneself or one's life properly",
+   "sense_en": "organize yourself properly",
+   "ask_en": "Where is the real act?",
+   "shots": [
+    {
+     "who": [
+      "harper_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, The upright woman with silver hair in a mustard yellow blazer holds a tiny, upside-down umbrella while The scruffy mongrel with a royal blue bandana wears a full suit and tries to hold a beach ball that keeps rolling away.; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana slips on a wet patch of sand while trying to walk upright in the suit.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You need to get your act together.",
+     "after": "The scruffy mongrel with a royal blue bandana trips over the beach ball and lands in a pile of sand."
+    },
+    {
+     "who": [
+      "harper_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, The upright woman with silver hair in a mustard yellow blazer points at a table covered in scattered papers and a tipped-over jar of flour while The scruffy mongrel with a royal blue bandana looks confused by a pile of clean dishes.; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana knocks over a stack of plates while trying to pick up a single one.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You must organize your things and focus.",
+     "after": "The scruffy mongrel with a royal blue bandana slowly picks up the plates and stacks them neatly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer watches The scruffy mongrel with a royal blue bandana hold a folded towel; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana holds the towel still.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That is how you get your act together.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles and nods."
+    },
+    {
+     "who": [
+      "harper_b5",
+      "biscuit_b5",
+      "leo_b5"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, The lanky young man in a green varsity jacket puts a messy pile of trash into a bag while The upright woman with silver hair in a mustard yellow blazer and The scruffy mongrel with a royal blue bandana watch nearby; The lanky young man in a green varsity jacket then smiles and picks up a frisbee.; exactly two people and one dog",
+     "before": "The lanky young man in a green varsity jacket looks at the messy ground, sighs, and starts sorting items.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I finally get my act together.",
+     "after": "The lanky young man in a green varsity jacket high-fives The upright woman with silver hair in a mustard yellow blazer while The scruffy mongrel with a royal blue bandana runs happily with the frisbee."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer watches as The scruffy mongrel with a royal blue bandana neatly folds a towel while The upright woman with silver hair in a mustard yellow blazer smiles and nods approvingly.; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana shakes out a wrinkled towel and begins folding it with care.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That is how you get your act together.",
+     "after": "The scruffy mongrel with a royal blue bandana places the folded towel on the shelf and wags its tail."
+    }
+   ]
+  },
+  "bai622a": {
+   "idiom": "in the red",
+   "hl": "in the red",
+   "en": "owing money; having debts that exceed income",
+   "sense_en": "owing money or debt",
+   "ask_en": "Why is the paint red?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "in a flower garden, The slim girl with braids in a lavender corduroy pinafore wears a red cape and holds a giant red paintbrush while The bald farmer in a sky blue flannel shirt paints a white fence red with a smile.; exactly two people",
+     "before": "The slim girl with braids in a lavender corduroy pinafore stands confidently with a paintbrush, The bald farmer in a sky blue flannel shirt begins painting the fence bright red.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We are in the red now.",
+     "after": "The bald farmer in a sky blue flannel shirt wipes paint on The slim girl with braids in a lavender corduroy pinafore's cheek and they both laugh."
+    },
+    {
+     "who": [
+      "ivy_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The bald farmer in a sky blue flannel shirt looks at an empty piggy bank while The slim girl with braids in a lavender corduroy pinafore holds a heavy sack of seeds.; exactly two people",
+     "before": "The bald farmer in a sky blue flannel shirt opens the empty bank, The slim girl with braids in a lavender corduroy pinafore lifts the heavy sack of seeds.",
+     "voice": "a slow rumbling rural American man",
+     "en": "We need to save more coins.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore nods and pats the empty bank gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: The bald farmer in a sky blue flannel shirt holds a red balloon string that is tangled while The slim girl with braids in a lavender corduroy pinafore looks at an empty jar.; exactly two people",
+     "before": "The bald farmer in a sky blue flannel shirt pulls the tangled string, The slim girl with braids in a lavender corduroy pinafore points to the empty jar.",
+     "voice": "a slow rumbling rural American man",
+     "en": "The debt is still in the red.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore hands over a small coin to help fix the string."
+    },
+    {
+     "who": [
+      "ivy_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, The bald farmer in a sky blue flannel shirt holds a fresh loaf of bread while The slim girl with braids in a lavender corduroy pinafore counts coins on the counter.; exactly two people",
+     "before": "The bald farmer in a sky blue flannel shirt places bread down, The slim girl with braids in a lavender corduroy pinafore counts coins carefully.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Let's get out of the red.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore laughs and hands the bread to The bald farmer in a sky blue flannel shirt."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'in the red' is an idiom for being in debt, not a physical description of a tangled string. The sentence 'The debt is still in the red' is unnatural; native speakers say 'We are sti",
+    "line 4: The sentence 'Let's get out of the red' is grammatically correct but slightly unnatural for a child's dialogue in this specific context. A more natural phrasing for a child would be 'Let's get"
+   ]
+  },
+  "bai622b": {
+   "idiom": "go the extra mile",
+   "hl": "go the extra mile",
+   "en": "to make an extra effort; to do more than is expected",
+   "sense_en": "do more than expected",
+   "ask_en": "Can you walk the extra mile?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, The curly-haired girl in a navy corduroy jumper dress wears oversized roller skates and struggles to push a heavy stack of papers across the floor while The young woman with braids in an olive green jumpsuit watches with a smile.; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress puts on the roller skates and looks at the tall stack of papers.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You need to go the extra mile.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress wobbles forward on the skates and pushes the papers all the way to the other side."
+    },
+    {
+     "who": [
+      "rosie_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, The young woman with braids in an olive green jumpsuit takes a plain slice of pie, adds a second slice, and tops it with a big scoop of whipped cream for The curly-haired girl in a navy corduroy jumper dress.; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress points to the empty plate and looks sad.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "That means doing more than just the basics.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress smiles and takes a big bite of the double pie."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: The curly-haired girl in a navy corduroy jumper dress wipes the table once, then wipes it again, and finally wipes the window next to it, while The young woman with braids in an olive green jumpsuit stands nearby; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress finishes wiping the table and looks at the window.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I went the extra mile today.",
+     "after": "The young woman with braids in an olive green jumpsuit nods and gives The curly-haired girl in a navy corduroy jumper dress a high five."
+    },
+    {
+     "who": [
+      "rosie_b5",
+      "maya_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, The young woman with braids in an olive green jumpsuit gently holds the nose of The chestnut pony with a white halter and blue denim straps to push a soft toy hay bale so The curly-haired girl in a navy corduroy jumper dress can reach a low basket; exactly two people and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress reaches for the basket while The chestnut pony with a white halter and blue denim straps pushes",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You went the extra mile to help me.",
+     "after": "The young woman with braids in an olive green jumpsuit smiles and The curly-haired girl in a navy corduroy jumper dress hugs the pony"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "a child could get hurt: high shelf. Keep every child away from that"
+     ],
+     "who": [
+      "rosie_b5",
+      "maya_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, The chestnut pony with a white halter and blue denim straps the pony gently pushes a heavy hay bale with its nose so The young woman with braids in an olive green jumpsuit can reach a high shelf.; exactly two people and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit reaches up but cannot reach the shelf.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You went the extra mile to help me.",
+     "after": "The chestnut pony with a white halter and blue denim straps the pony wiggles its ears and eats a piece of hay."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "rosie_b5",
+      "maya_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, The chestnut pony with a white halter and blue denim straps nudges a soft toy hay bale so The young woman with braids in an olive green jumpsuit picks up a low book, while The curly-haired girl in a navy corduroy jumper dress smiles; exactly two people and one pony",
+     "before": "The chestnut pony with a white halter and blue denim straps stands near a hay bale on the floor.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You went the extra mile to help me.",
+     "after": "The young woman with braids in an olive green jumpsuit holds the book and smiles at The curly-haired girl in a navy corduroy jumper dress."
+    }
+   ]
+  },
+  "bai622c": {
+   "idiom": "go down the drain",
+   "hl": "go down the drain",
+   "en": "to be wasted or lost completely",
+   "sense_en": "wasted or lost completely",
+   "ask_en": "Where does the toy boat go?",
+   "shots": [
+    {
+     "who": [
+      "ben_b5",
+      "pike_b5"
+     ],
+     "ref": null,
+     "img": "at the playground, The round-faced man with ginger beard in a brown corduroy suit drops a small blue toy boat into a large open metal drainpipe while The man with a pencil moustache in a yellow and tan shirt watches.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit holds the boat up and smiles before letting go.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Watch the boat go down the drain.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt waves at The round-faced man with ginger beard in a brown corduroy suit as the boat disappears."
+    },
+    {
+     "who": [
+      "ben_b5",
+      "pike_b5"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, The round-faced man with ginger beard in a brown corduroy suit holds a handful of coins that fall to the floor and roll away, while The man with a pencil moustache in a yellow and tan shirt stands nearby; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit tries to grab the coins but they slip.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Oh no, all that money is wasted.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit looks sad while The man with a pencil moustache in a yellow and tan shirt shrugs gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: The round-faced man with ginger beard in a brown corduroy suit points at a dropped jar of jam rolling toward a floor drain, while The man with a pencil moustache in a yellow and tan shirt stands nearby; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit reaches out but misses the jar.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "That jam is going down the drain.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit covers eyes with hands in surprise."
+    },
+    {
+     "who": [
+      "ben_b5",
+      "pike_b5",
+      "pennington_b5"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The tall woman with purple hair in a turquoise tweed blazer holds an empty jar of jam while The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt look on with sad faces.; exactly three people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer looks at the empty jar and then at The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "My hard work went down the drain.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer sighs and The round-faced man with ginger beard in a brown corduroy suit pats The tall woman with purple hair in a turquoise tweed blazer on the shoulder."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai622d": {
+   "idiom": "make ends meet",
+   "hl": "make ends meet",
+   "en": "to have just enough money to pay for one's basic needs and expenses",
+   "sense_en": "have just enough money",
+   "ask_en": "Can you tie the loose ends?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, The tiny boy with ginger curls in a red hooded jacket holds a long rope tied to The scruffy mongrel with a royal blue bandana's tail while pulling the other end, stretching it across a gap between two logs as leaves fall around them.; exactly one person and one dog",
+     "before": "The tiny boy with ginger curls in a red hooded jacket stretches the rope tight between two trees, looking confused as the rope sags in the middle.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I must make ends meet to cross.",
+     "after": "The scruffy mongrel with a royal blue bandana wags its tail, accidentally pulling the rope loose and snapping it back to its owner."
+    },
+    {
+     "who": [
+      "alfie_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The tiny boy with ginger curls in a red hooded jacket counts a small stack of coins in hand while The scruffy mongrel with a royal blue bandana watches a half-eaten sandwich on a desk.; exactly one person and one dog",
+     "before": "The tiny boy with ginger curls in a red hooded jacket drops a coin, picks it up, and tries to stretch the sandwich in half.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "This money buys just enough food.",
+     "after": "The scruffy mongrel with a royal blue bandana licks the desk where the sandwich was, then looks at The tiny boy with ginger curls in a red hooded jacket with wide eyes."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: The tiny boy with ginger curls in a red hooded jacket carefully places the last few coins into a piggy bank while The scruffy mongrel with a royal blue bandana nudges a worn-out toy car.; exactly one person and one dog",
+     "before": "The tiny boy with ginger curls in a red hooded jacket adds a coin and closes the slot, then looks at The scruffy mongrel with a royal blue bandana who nudges a toy car.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Now my piggy bank makes ends meet.",
+     "after": "The scruffy mongrel with a royal blue bandana nudges the toy car toward the bank, and The tiny boy with ginger curls in a red hooded jacket smiles and pats the dog."
+    },
+    {
+     "who": [
+      "alfie_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The tiny boy with ginger curls in a red hooded jacket arranges two plates of simple food on a table while The scruffy mongrel with a royal blue bandana sits patiently waiting with a wagging tail.; exactly one person and one dog",
+     "before": "The tiny boy with ginger curls in a red hooded jacket sets down the plates and checks the empty jar in the pantry, then smiles at The scruffy mongrel with a royal blue bandana.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We make ends meet with two plates.",
+     "after": "The scruffy mongrel with a royal blue bandana happily sits beside the table as The tiny boy with ginger curls in a red hooded jacket begins to eat."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'make ends meet' refers to a person's or household's income covering expenses, not a piggy bank itself. A piggy bank is a container, not an entity that 'meets ends.' Better sentence:"
+   ]
+  },
+  "bai622e": {
+   "idiom": "cost an arm and a leg",
+   "hl": "cost an arm and a leg",
+   "en": "have a price so high that paying it hurts",
+   "sense_en": "very expensive to buy",
+   "ask_en": "do you need an arm to pay?",
+   "shots": [
+    {
+     "who": [
+      "joe_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, The bald farmer in a sky blue flannel shirt holds a giant plush toy arm and a giant plush toy leg while The chestnut pony with a white halter and blue denim straps tries to bite the leg.; exactly one person and one pony",
+     "before": "The bald farmer in a sky blue flannel shirt lifts the plush limbs high while The chestnut pony with a white halter and blue denim straps snorts and nudges the toy leg with a soft nose.",
+     "voice": "a slow rumbling rural American man",
+     "en": "That toy will cost an arm and a leg.",
+     "after": "The bald farmer in a sky blue flannel shirt laughs and drops the plush arm while The chestnut pony with a white halter and blue denim straps wags its tail happily."
+    },
+    {
+     "who": [
+      "joe_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, The bald farmer in a sky blue flannel shirt points to a shiny new soccer ball while The chestnut pony with a white halter and blue denim straps kicks a soft foam ball that rolls away.; exactly one person and one pony",
+     "before": "The bald farmer in a sky blue flannel shirt gestures toward the expensive ball on the grass while The chestnut pony with a white halter and blue denim straps trots after the loose foam ball.",
+     "voice": "a slow rumbling rural American man",
+     "en": "This ball is so expensive it hurts to buy.",
+     "after": "The bald farmer in a sky blue flannel shirt shakes his head and smiles while The chestnut pony with a white halter and blue denim straps nudges the foam ball with its nose."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: The bald farmer in a sky blue flannel shirt holds a small toy car while The chestnut pony with a white halter and blue denim straps nudges a large toy truck with its head.; exactly one person and one pony",
+     "before": "The bald farmer in a sky blue flannel shirt looks at the small car in his hand and points to the big truck that The chestnut pony with a white halter and blue denim straps is touching.",
+     "voice": "a slow rumbling rural American man",
+     "en": "The big truck costs an arm and a leg.",
+     "after": "The bald farmer in a sky blue flannel shirt shrugs and pats The chestnut pony with a white halter and blue denim straps's neck while The chestnut pony with a white halter and blue denim straps nudges the truck again."
+    },
+    {
+     "who": [
+      "joe_b5",
+      "clover_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, The young woman with braids in an olive green jumpsuit points to a large red toy truck while The chestnut pony with a white halter and blue denim straps stands nearby and The bald farmer in a sky blue flannel shirt holds a small toy car.; exactly two people and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit gestures to the big truck while The chestnut pony with a white halter and blue denim straps sniffs the ground and The bald farmer in a sky blue flannel shirt looks at the small car.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "That truck costs an arm and a leg.",
+     "after": "The young woman with braids in an olive green jumpsuit laughs and shakes her head while The chestnut pony with a white halter and blue denim straps trots over to The bald farmer in a sky blue flannel shirt."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai622f": {
+   "idiom": "bread and butter",
+   "hl": "bread and butter",
+   "en": "one's main source of income or livelihood",
+   "sense_en": "main source of income",
+   "ask_en": "Is this real bread and butter?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b5",
+      "leo_b5"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, The tall woman with purple hair in a turquoise tweed blazer holds a giant loaf of bread on one arm and a stick of butter on the other while The lanky young man in a green varsity jacket tries to balance a tiny toy car on the butter.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer balances the food items while The lanky young man in a green varsity jacket struggles to keep the car from falling.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "This is my bread and butter.",
+     "after": "The lanky young man in a green varsity jacket laughs as the car rolls off the butter onto the ground."
+    },
+    {
+     "who": [
+      "pennington_b5",
+      "leo_b5"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, The lanky young man in a green varsity jacket points to a stack of coins in a jar on the ground while The tall woman with purple hair in a turquoise tweed blazer nods and smiles.; exactly two people",
+     "before": "The lanky young man in a green varsity jacket gestures toward the coins and The tall woman with purple hair in a turquoise tweed blazer looks at the jar.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "This is how I get my money.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer gives a thumbs up and The lanky young man in a green varsity jacket pockets the coins."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer hands a small envelope to The lanky young man in a green varsity jacket who puts it into a pocket with a happy expression.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer slides the envelope across and The lanky young man in a green varsity jacket catches it gently.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "This job is my bread and butter.",
+     "after": "The lanky young man in a green varsity jacket waves goodbye while The tall woman with purple hair in a turquoise tweed blazer walks away smiling."
+    },
+    {
+     "who": [
+      "pennington_b5",
+      "leo_b5"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, The lanky young man in a green varsity jacket pushes a cart full of apples while The tall woman with purple hair in a turquoise tweed blazer picks up a large loaf of bread from a display.; exactly two people",
+     "before": "The lanky young man in a green varsity jacket arranges the apples and The tall woman with purple hair in a turquoise tweed blazer lifts the bread with both hands.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "Selling fruit is my bread and butter.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer nods in approval and The lanky young man in a green varsity jacket smiles."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai623a": {
+   "idiom": "a breath of fresh air",
+   "hl": "a breath of fresh air",
+   "en": "someone or something new and refreshing, in a good way",
+   "sense_en": "new and refreshing person",
+   "ask_en": "Is that wind blowing right?",
+   "shots": [
+    {
+     "who": [
+      "ben_b5",
+      "alfie_b5"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, The round-faced man with ginger beard in a brown corduroy suit holds a large empty box to The tiny boy with ginger curls in a red hooded jacket's face while The tiny boy with ginger curls in a red hooded jacket blows hard, making the box flap wildly as The round-faced man with ginger beard in a brown corduroy suit laughs.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit opens a cardboard box and points it at The tiny boy with ginger curls in a red hooded jacket's nose.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "That is a breath of fresh air!",
+     "after": "The tiny boy with ginger curls in a red hooded jacket giggles and shakes the box like a rattle."
+    },
+    {
+     "who": [
+      "ben_b5",
+      "alfie_b5"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, The round-faced man with ginger beard in a brown corduroy suit and The tiny boy with ginger curls in a red hooded jacket sit on a soft rug where a small kitten has jumped up to play with The tiny boy with ginger curls in a red hooded jacket's toy car.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit smiles as The tiny boy with ginger curls in a red hooded jacket looks at the kitten, forgetting the quiet rule.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "The kitten is so new and fun.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit nods quietly and places a finger on lips."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: The round-faced man with ginger beard in a brown corduroy suit opens a window to let the wind blow the curtains while The tiny boy with ginger curls in a red hooded jacket watches the leaves dance outside.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit cracks the window and a gentle breeze fills the room.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "This is a breath of fresh air.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket takes a big, happy sniff of the cool air."
+    },
+    {
+     "who": [
+      "ben_b5",
+      "alfie_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "in the school gym, The tiny boy with ginger curls in a red hooded jacket runs past The round-faced man with ginger beard in a brown corduroy suit while The scruffy mongrel with a royal blue bandana chases a bouncing ball with excited wags, making The round-faced man with ginger beard in a brown corduroy suit smile.; exactly two people and one dog",
+     "before": "The tiny boy with ginger curls in a red hooded jacket stops running and points at the happy dog playing.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "That dog is a breath of fresh air.",
+     "after": "The scruffy mongrel with a royal blue bandana drops the ball and wags its tail against The round-faced man with ginger beard in a brown corduroy suit's leg."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The explanation 'The kitten is so new and fun' does not clearly convey the idiom's meaning of something 'refreshing' or 'relieving' in a good way; a better sentence is: 'The kitten is so new a"
+   ]
+  },
+  "bai623b": {
+   "idiom": "end of the road",
+   "hl": "end of the road",
+   "en": "the point where something stops or can go no further",
+   "sense_en": "point where it stops",
+   "ask_en": "Where does the car stop?",
+   "shots": [
+    {
+     "who": [
+      "pike_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, The man with a pencil moustache in a yellow and tan shirt pushes a toy car into a large brick wall while The slim girl with braids in a lavender corduroy pinafore stands nearby; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt looks confused as the car hits the wall.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "end of the road",
+     "after": "The slim girl with braids in a lavender corduroy pinafore laughs and points at the blocked car."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, The man with a pencil moustache in a yellow and tan shirt looks at a flat tire on a bicycle while The slim girl with braids in a lavender corduroy pinafore nods; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt tries to pedal but the bike wobbles and stops",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "flat tire means the ride is done",
+     "after": "The man with a pencil moustache in a yellow and tan shirt sighs and gives the bike a thumbs up"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt holds up a broken toy boat while The slim girl with braids in a lavender corduroy pinafore watches a duck swim away; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt drops the broken toy into the grass",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "broken boat is the end of the road",
+     "after": "The man with a pencil moustache in a yellow and tan shirt smiles and picks up a new boat"
+    },
+    {
+     "who": [
+      "pike_b5",
+      "ivy_b5",
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, The man with a pencil moustache in a yellow and tan shirt, The slim girl with braids in a lavender corduroy pinafore, and The upright woman with silver hair in a mustard yellow blazer watch a sandcastle collapse into the water; exactly three people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer points at the wet sand where the castle was",
+     "voice": "a calm authoritative older American woman",
+     "en": "the tide ends the road for the castle",
+     "after": "The man with a pencil moustache in a yellow and tan shirt and The slim girl with braids in a lavender corduroy pinafore clap happily at the wet sand"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The sentence 'the tide ends the road for the castle' is unnatural phrasing for a child and does not correctly use the idiom 'end of the road' as a noun phrase indicating a stopping point. A na",
+    "line 4: The scene description shows the sandcastle collapsing into the water, which is a natural process, but the dialogue implies the tide actively 'ends the road' rather than the tide simply being t"
+   ]
+  },
+  "bai623d": {
+   "idiom": "a blessing in disguise",
+   "hl": "a blessing in disguise",
+   "en": "something that looks like bad luck at first but ends up helping you",
+   "sense_en": "bad luck that helps you",
+   "ask_en": "Is this broken umbrella good?",
+   "shots": [
+    {
+     "who": [
+      "harper_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, The upright woman with silver hair in a mustard yellow blazer holds a toy umbrella that is actually a giant colorful gift box while The scruffy mongrel with a royal blue bandana wears a tiny raincoat and tries to bite the handle.; exactly one person and one dog",
+     "before": "The upright woman with silver hair in a mustard yellow blazer opens the toy umbrella to reveal the gift box inside while The scruffy mongrel with a royal blue bandana sniffs the handle.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That broken umbrella is a blessing in disguise.",
+     "after": "The scruffy mongrel with a royal blue bandana drops the raincoat and jumps up to lick the gift box."
+    },
+    {
+     "who": [
+      "harper_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, The upright woman with silver hair in a mustard yellow blazer trips over a loose hay bale and drops a basket of red apples that roll under a wooden fence where a rabbit hops out to eat them, while The scruffy mongrel with a royal blue bandana stands nearby; exactly one person and one dog",
+     "before": "The upright woman with silver hair in a mustard yellow blazer walks toward the hay bales carrying the basket of apples while The scruffy mongrel with a royal blue bandana watches from the side.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Dropping apples helped the rabbit get a snack.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer laughs and pets the rabbit while The scruffy mongrel with a royal blue bandana wags tail."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer holds a muddy boot that was left behind while The scruffy mongrel with a royal blue bandana shakes mud off its fur to reveal a shiny metal whistle hidden inside the mud clump.; exactly one person and one dog",
+     "before": "The upright woman with silver hair in a mustard yellow blazer picks up the boot looking confused while The scruffy mongrel with a royal blue bandana shakes vigorously.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That muddy mess was a blessing in disguise.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer blows the whistle and The scruffy mongrel with a royal blue bandana barks happily."
+    },
+    {
+     "who": [
+      "harper_b5",
+      "biscuit_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, The upright woman with silver hair in a mustard yellow blazer, The scruffy mongrel with a royal blue bandana, and The young woman with braids in an olive green jumpsuit stand together as The young woman with braids in an olive green jumpsuit shows a broken toy car to The upright woman with silver hair in a mustard yellow blazer while The scruffy mongrel with a royal blue bandana pulls out a new toy car from behind The upright woman with silver hair in a mustard yellow blazer's back.; exactly two people and one dog",
+     "before": "The young woman with braids in an olive green jumpsuit looks at the broken toy car with a sad face while The upright woman with silver hair in a mustard yellow blazer and The scruffy mongrel with a royal blue bandana smile.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "The broken car was a blessing in disguise.",
+     "after": "The young woman with braids in an olive green jumpsuit hugs the new toy car and The scruffy mongrel with a royal blue bandana does a happy spin."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The scene shows a muddy boot containing a hidden whistle, which is a positive surprise, but the dialogue 'That muddy mess was a blessing in disguise' is grammatically correct yet logically wea"
+   ]
+  },
+  "bai623e": {
+   "idiom": "call it quits",
+   "hl": "let's call it quits",
+   "en": "to decide to stop doing something",
+   "sense_en": "decide to stop doing something",
+   "ask_en": "Why are they holding the rope?",
+   "shots": [
+    {
+     "who": [
+      "ivy_b5",
+      "pennington_b5"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, The slim girl with braids in a lavender corduroy pinafore and The tall woman with purple hair in a turquoise tweed blazer pull on opposite ends of a long, tangled string of laundry, looking tired.; exactly two people",
+     "before": "The slim girl with braids in a lavender corduroy pinafore and The tall woman with purple hair in a turquoise tweed blazer tug back and forth on the string.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "This is silly; let's call it quits.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer drops the string and they both laugh."
+    },
+    {
+     "who": [
+      "ivy_b5",
+      "pennington_b5"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The slim girl with braids in a lavender corduroy pinafore holds up a broken toy car with a missing wheel, looking disappointed, while The tall woman with purple hair in a turquoise tweed blazer stands nearby; exactly two people",
+     "before": "The slim girl with braids in a lavender corduroy pinafore shakes the broken toy car sadly.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "It is broken, so we should stop.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer nods and puts an arm around The slim girl with braids in a lavender corduroy pinafore."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer takes off a heavy winter coat and waves it, while The slim girl with braids in a lavender corduroy pinafore stands nearby; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer struggles to carry the heavy coat.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "The sun is warm, let's call it quits.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore smiles and waves back."
+    },
+    {
+     "who": [
+      "ivy_b5",
+      "pennington_b5"
+     ],
+     "ref": null,
+     "img": "at the playground, The slim girl with braids in a lavender corduroy pinafore and The tall woman with purple hair in a turquoise tweed blazer sit on a swing together, looking at the sunset.; exactly two people",
+     "before": "The slim girl with braids in a lavender corduroy pinafore stops swinging and looks at The tall woman with purple hair in a turquoise tweed blazer.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We played enough, let's call it quits.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer laughs and stands up."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The situation does not match the meaning of the idiom. 'Call it quits' means to stop an activity or effort, not to remove clothing because the weather is warm. A child would not say this to me"
+   ]
+  },
+  "bai623f": {
+   "idiom": "pull the plug",
+   "hl": "pull the plug",
+   "en": "to stop something or end a project",
+   "sense_en": "stop a project or game",
+   "ask_en": "What happens if you pull the plug?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b5",
+      "ben_b5"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The tiny boy with ginger curls in a red hooded jacket pulls a giant red plug from a giant toy elephant, making the elephant fall over gently, while The round-faced man with ginger beard in a brown corduroy suit stands nearby; exactly two people",
+     "before": "The tiny boy with ginger curls in a red hooded jacket reaches for the plug with both hands while The round-faced man with ginger beard in a brown corduroy suit watches with wide eyes.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I will pull the plug now.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket giggles as the elephant wobbles and falls onto soft cushions."
+    },
+    {
+     "who": [
+      "alfie_b5",
+      "ben_b5"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The round-faced man with ginger beard in a brown corduroy suit points to a half-built block tower while The tiny boy with ginger curls in a red hooded jacket looks at the blocks.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit holds up a hand to stop The tiny boy with ginger curls in a red hooded jacket from adding another block.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let us stop building this tower.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket nods and pats the top block gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: The round-faced man with ginger beard in a brown corduroy suit mimics pulling a cord while The tiny boy with ginger curls in a red hooded jacket pretends to be a robot turning off.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit pulls an imaginary cord with a funny face while The tiny boy with ginger curls in a red hooded jacket freezes.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We should pull the plug on this game.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket bows down and sits still like a toy."
+    },
+    {
+     "who": [
+      "alfie_b5",
+      "ben_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, The tiny boy with ginger curls in a red hooded jacket and The round-faced man with ginger beard in a brown corduroy suit walk away while The scruffy mongrel with a royal blue bandana chases its own tail happily.; exactly two people and one dog",
+     "before": "The tiny boy with ginger curls in a red hooded jacket and The round-faced man with ginger beard in a brown corduroy suit walk side by side leaving a pile of toys behind.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let's pull the plug on this game.",
+     "after": "The scruffy mongrel with a royal blue bandana stops chasing its tail and looks back at the toys."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai624a": {
+   "idiom": "pass the buck",
+   "hl": "pass the buck",
+   "en": "to shift responsibility for a problem to someone else",
+   "sense_en": "shifting blame to others",
+   "ask_en": "Who gets the buck now?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b5",
+      "leo_b5"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, The curly-haired girl in a navy corduroy jumper dress holds a large, soft, plush green buck while The lanky young man in a green varsity jacket points to it; The curly-haired girl in a navy corduroy jumper dress then tosses the plush toy to The lanky young man in a green varsity jacket who catches it.; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress holds the plush buck and looks confused.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Let me pass the buck to you.",
+     "after": "The lanky young man in a green varsity jacket catches the toy and shrugs."
+    },
+    {
+     "who": [
+      "rosie_b5",
+      "leo_b5"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, The curly-haired girl in a navy corduroy jumper dress stands next to a bicycle with a flat tire and points at The lanky young man in a green varsity jacket, who is holding a wrench and looking confused.; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress taps the flat tire and then points at The lanky young man in a green varsity jacket.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You made the mess, so you fix it.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress crosses arms and pouts."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: The lanky young man in a green varsity jacket hands a dirty rag to The curly-haired girl in a navy corduroy jumper dress while pointing at a smudge on the wall.; exactly two people",
+     "before": "The lanky young man in a green varsity jacket gestures to the smudge and then hands the rag over.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I did not do that, pass the buck.",
+     "after": "The lanky young man in a green varsity jacket rolls eyes and sighs."
+    },
+    {
+     "who": [
+      "rosie_b5",
+      "leo_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, The curly-haired girl in a navy corduroy jumper dress holds a broken toy wagon, points to The lanky young man in a green varsity jacket, and The bald farmer in a sky blue flannel shirt shrugs with empty hands; exactly three people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the broken toy wagon",
+     "voice": "a slow rumbling rural American man",
+     "en": "He broke it, you pass the buck.",
+     "after": "The bald farmer in a sky blue flannel shirt gestures to The lanky young man in a green varsity jacket while The lanky young man in a green varsity jacket looks away"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The phrase 'pass the buck' is a transitive verb phrase requiring an object (e.g., 'pass the buck to you'), not a standalone statement like 'pass the buck.' Additionally, the character Rosie is",
+    "line 4: The character Joe says 'He broke it, you pass the buck,' which is grammatically incorrect and unnatural. The idiom requires an object or a prepositional phrase to indicate who receives the res"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 3"
+     ],
+     "who": [
+      "rosie_b5",
+      "leo_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, The curly-haired girl in a navy corduroy jumper dress stands with The bald farmer in a sky blue flannel shirt, who wears a cap, and The curly-haired girl in a navy corduroy jumper dress hands a broken chain to The bald farmer in a sky blue flannel shirt while pointing at The lanky young man in a green varsity jacket.; exactly three people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress points at the broken chain and then at The lanky young man in a green varsity jacket.",
+     "voice": "a slow rumbling rural American man",
+     "en": "He broke it, you pass the buck.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress looks down at the floor."
+    }
+   ]
+  },
+  "bai624b": {
+   "idiom": "keep one's cool",
+   "hl": "keep your cool",
+   "en": "to remain calm in a difficult situation",
+   "sense_en": "stay calm in tough times",
+   "ask_en": "How do you stay cool when hot?",
+   "shots": [
+    {
+     "who": [
+      "pike_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, The man with a pencil moustache in a yellow and tan shirt wears a literal ice bucket on his head while The chestnut pony with a white halter and blue denim straps blows soft cotton clouds with a hand fan.; exactly one person and one pony",
+     "before": "The man with a pencil moustache in a yellow and tan shirt looks overheated and fans himself with his hat.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I have to keep your cool",
+     "after": "The chestnut pony with a white halter and blue denim straps laughs and kicks a pile of soft leaves."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, The man with a pencil moustache in a yellow and tan shirt stands calmly while The chestnut pony with a white halter and blue denim straps spins in a circle around a tower of wobbly melons.; exactly one person and one pony",
+     "before": "The chestnut pony with a white halter and blue denim straps starts spinning fast and the melons shake dangerously.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Just stay calm when things get tricky",
+     "after": "The chestnut pony with a white halter and blue denim straps stops spinning and the melons stay stacked safely."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: The man with a pencil moustache in a yellow and tan shirt hands a heavy watermelon to The chestnut pony with a white halter and blue denim straps while a squirrel jumps on The man with a pencil moustache in a yellow and tan shirt's nose.; exactly one person and one pony",
+     "before": "The chestnut pony with a white halter and blue denim straps drops the watermelon but catches it with its nose, startling The man with a pencil moustache in a yellow and tan shirt.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "You can keep your cool right now",
+     "after": "The man with a pencil moustache in a yellow and tan shirt smiles and the squirrel jumps off."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "at the county fair, The man with a pencil moustache in a yellow and tan shirt holds a wobbly stack of soft pillows while The chestnut pony with a white halter and blue denim straps bounces a large rubber ball on them.; exactly one person and one pony",
+     "before": "The chestnut pony with a white halter and blue denim straps bounces the ball high and the pillows wobble precariously.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Let's keep your cool and save the day",
+     "after": "The chestnut pony with a white halter and blue denim straps catches the ball and The man with a pencil moustache in a yellow and tan shirt pats the balanced pillows."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 1: The pronoun 'your' does not fit the context of the idiom 'keep one's cool' (which refers to the speaker's own calmness). A native speaker would say 'I have to keep my cool'.",
+    "line 3: The pronoun 'your' is incorrect; the speaker is advising the listener to maintain their own calm, but the phrasing 'keep your cool' is grammatically correct here. However, the scene descriptio",
+    "line 4: The pronoun 'your' is incorrect. The speaker ({A}) is including themselves in the action ('Let's'), so the reflexive possessive must match the subject 'we'. It should be 'Let's keep our cool',",
+    "line 3: While the situation is tricky, the phrasing 'You can keep your cool' implies ability rather than a suggestion or command, which is slightly weak for a children's lesson on handling stress. 'Ju",
+    "line 1: 'I have to keep your cool' is a pronoun error. It should be 'I have to keep my cool'.",
+    "line 4: 'Let's keep your cool' is a pronoun error. It should be 'Let's keep our cool'."
+   ]
+  },
+  "bai624c": {
+   "idiom": "bad apple",
+   "hl": "bad apple",
+   "en": "one dishonest or troublesome person in a group",
+   "sense_en": "one dishonest person in a group",
+   "ask_en": "Which one is the bad apple?",
+   "shots": [
+    {
+     "who": [
+      "leo_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, The lanky young man in a green varsity jacket holds a basket of red apples while a small green toy worm pops out of one apple, making The lanky young man in a green varsity jacket drop it in surprise, while The chestnut pony with a white halter and blue denim straps stands nearby; exactly one person and one pony",
+     "before": "The lanky young man in a green varsity jacket looks at the basket of apples and picks up a red one.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "This is a bad apple.",
+     "after": "The lanky young man in a green varsity jacket points to the worm while The chestnut pony with a white halter and blue denim straps ponies over to look."
+    },
+    {
+     "who": [
+      "leo_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in the school gym, The lanky young man in a green varsity jacket watches as The chestnut pony with a white halter and blue denim straps quietly hides a shiny red apple inside a gym sock while The lanky young man in a green varsity jacket walks away, showing the pony is being tricky; exactly one person and one pony",
+     "before": "The lanky young man in a green varsity jacket and The chestnut pony with a white halter and blue denim straps stand near the gym mats while The lanky young man in a green varsity jacket looks at a stack of socks.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "He is the troublemaker in our group.",
+     "after": "The lanky young man in a green varsity jacket points to the sock while The chestnut pony with a white halter and blue denim straps ponies over to look."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same person and nobody else: The lanky young man in a green varsity jacket points to The chestnut pony with a white halter and blue denim straps who is holding the hidden apple in its mouth, looking guilty while the gym bell rings; exactly one person and one pony",
+     "before": "The lanky young man in a green varsity jacket walks toward The chestnut pony with a white halter and blue denim straps holding the sock.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "He is a bad apple.",
+     "after": "The chestnut pony with a white halter and blue denim straps turns away slightly while The lanky young man in a green varsity jacket tosses the sock gently."
+    },
+    {
+     "who": [
+      "leo_b5",
+      "clover_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, The slim girl with braids in a lavender corduroy pinafore watches as The chestnut pony with a white halter and blue denim straps secretly drops crumbs on the clean floor after eating an apple, while The lanky young man in a green varsity jacket stands nearby shaking their head.; exactly two people and one pony",
+     "before": "The slim girl with braids in a lavender corduroy pinafore walks onto the porch and sees The chestnut pony with a white halter and blue denim straps with crumbs on its nose.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "That pony is a bad apple.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore smiles and The chestnut pony with a white halter and blue denim straps looks up with a guilty expression."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 2: The scene description contains a logical contradiction ('A watches as B... while A walks away') and the dialogue 'He is the troublemaker in our group' is a literal explanation rather than a na",
+    "line 3: The scene description is confusing ('A points to B... while A stands nearby') and the action of a pony holding an apple in its mouth while a bell rings does not clearly convey 'dishonesty' or ",
+    "line 4: The scene description is contradictory ('C watches as B... while A stands nearby') and the action of dropping crumbs is a minor mess, not a significant 'dishonest or troublesome' act that defi"
+   ]
+  },
+  "bai624d": {
+   "idiom": "give someone a hard time",
+   "hl": "give you a hard time",
+   "en": "to treat someone unkindly or criticize them severely",
+   "sense_en": "treat unkindly or criticize severely",
+   "ask_en": "Why are they hitting the duck?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, The tall woman with purple hair in a turquoise tweed blazer holds a large foam brick above The young woman with braids in an olive green jumpsuit's head while a duck looks on.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer lifts the brick high with a silly grin.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Don't make me give you a hard time!",
+     "after": "The young woman with braids in an olive green jumpsuit giggles and ducks as the brick lowers gently."
+    },
+    {
+     "who": [
+      "pennington_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, The young woman with braids in an olive green jumpsuit points to The tall woman with purple hair in a turquoise tweed blazer who stands with arms crossed and a grumpy pouting face.; exactly two people",
+     "before": "The young woman with braids in an olive green jumpsuit shakes head and smiles while The tall woman with purple hair in a turquoise tweed blazer makes a grumpy face.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Stop acting mean and making it tough.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer drops the grumpy face and laughs."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer playfully pokes The young woman with braids in an olive green jumpsuit with a soft foam carrot on the sandy beach; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer stands with arms crossed and a grumpy pouting face while The young woman with braids in an olive green jumpsuit points at her",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I won't give you a hard time now.",
+     "after": "The young woman with braids in an olive green jumpsuit laughs as The tall woman with purple hair in a turquoise tweed blazer lowers her arms"
+    },
+    {
+     "who": [
+      "pennington_b5",
+      "maya_b5"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, The young woman with braids in an olive green jumpsuit pushes a tray of cookies toward The tall woman with purple hair in a turquoise tweed blazer who looks hesitant to eat.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer looks at the cookies with wide eyes.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Please, do not give me a hard time.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer takes a bite and nods happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The explanation 'making it tough' is vague and does not clearly convey the specific meaning of treating someone unkindly or criticizing them severely; a better sentence is: 'Stop being mean an"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer playfully pokes The young woman with braids in an olive green jumpsuit with a soft foam carrot while The young woman with braids in an olive green jumpsuit laughs.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer leans forward and The young woman with braids in an olive green jumpsuit covers her eyes.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I won't give you a hard time now.",
+     "after": "The young woman with braids in an olive green jumpsuit peeks through fingers and smiles."
+    }
+   ]
+  },
+  "bai624e": {
+   "idiom": "butterflies in one's stomach",
+   "hl": "butterflies in my stomach",
+   "en": "a nervous, fluttering feeling before something important",
+   "sense_en": "nervous feeling before something big",
+   "ask_en": "Are those real flying bugs inside?",
+   "shots": [
+    {
+     "who": [
+      "joe_b5",
+      "rosie_b5"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, The bald farmer in a sky blue flannel shirt opens his mouth wide to reveal a swarm of soft yellow plush butterflies fluttering inside his chest while The curly-haired girl in a navy corduroy jumper dress points in shock.; exactly two people",
+     "before": "The bald farmer in a sky blue flannel shirt takes a deep breath and his shirt flutters as soft yellow butterflies appear inside his open mouth.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I have butterflies in my stomach.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress giggles and taps The bald farmer in a sky blue flannel shirt's shirt where the plush bugs are still moving."
+    },
+    {
+     "who": [
+      "joe_b5",
+      "rosie_b5"
+     ],
+     "ref": null,
+     "img": "in a flower garden, The curly-haired girl in a navy corduroy jumper dress stands shaking before a large podium while The bald farmer in a sky blue flannel shirt gently pats The curly-haired girl in a navy corduroy jumper dress's back and smiles.; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress takes a shaky step forward and grips the podium with white knuckles.",
+     "voice": "a slow rumbling rural American man",
+     "en": "You feel nervous before speaking to a crowd.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress takes a deep breath and smiles at The bald farmer in a sky blue flannel shirt while the shaking stops."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same two people and nobody else: The curly-haired girl in a navy corduroy jumper dress holds a microphone with a worried look while The bald farmer in a sky blue flannel shirt nods encouragingly nearby.; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the empty space in front of them and swallows hard.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I get butterflies in my stomach before singing.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress closes eyes, takes a deep breath, and looks ready to start."
+    },
+    {
+     "who": [
+      "joe_b5",
+      "rosie_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The curly-haired girl in a navy corduroy jumper dress stands on a small stage holding a trophy while The scruffy mongrel with a royal blue bandana chases a soft plush butterfly toy around The curly-haired girl in a navy corduroy jumper dress's feet, and The bald farmer in a sky blue flannel shirt stands close by and smiles; exactly two people and one dog",
+     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the trophy in The scruffy mongrel with a royal blue bandana's mouth and then at the sky.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I still have butterflies in my stomach.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress laughs and pets The scruffy mongrel with a royal blue bandana while The scruffy mongrel with a royal blue bandana drops the toy at The curly-haired girl in a navy corduroy jumper dress's feet."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai624f": {
+   "idiom": "get on one's nerves",
+   "hl": "That noise gets on my nerves",
+   "en": "to annoy or irritate someone repeatedly",
+   "sense_en": "annoys you repeatedly",
+   "ask_en": "What happens when it gets on you?",
+   "shots": [
+    {
+     "who": [
+      "pike_b5",
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, The man with a pencil moustache in a yellow and tan shirt wears a helmet with a small, bouncy ball attached to the brim that hits his forehead repeatedly while he holds a pencil moustache stiff, while The upright woman with silver hair in a mustard yellow blazer stands nearby; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt stands still as the ball bounces rhythmically off his forehead and helmet.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "That noise gets on my nerves",
+     "after": "The man with a pencil moustache in a yellow and tan shirt grabs the helmet and makes a face of irritation."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, The upright woman with silver hair in a mustard yellow blazer covers her ears while The man with a pencil moustache in a yellow and tan shirt sits nearby tapping a pencil rapidly on the desk.; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt taps the pencil faster while The upright woman with silver hair in a mustard yellow blazer closes her eyes tightly.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That tapping sound makes me very upset",
+     "after": "The upright woman with silver hair in a mustard yellow blazer shakes her head while The man with a pencil moustache in a yellow and tan shirt keeps tapping."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt covers his ears as The upright woman with silver hair in a mustard yellow blazer hums a loud, off-key tune while working at the desk.; exactly two people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer hums loudly while The man with a pencil moustache in a yellow and tan shirt winces and holds his head.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "This loud humming gets on my nerves",
+     "after": "The man with a pencil moustache in a yellow and tan shirt points a finger at The upright woman with silver hair in a mustard yellow blazer who stops humming and smiles."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "harper_b5",
+      "ben_b5"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, The round-faced man with ginger beard in a brown corduroy suit sits at the counter while The man with a pencil moustache in a yellow and tan shirt chews gum with a loud, sticky squelching sound and The upright woman with silver hair in a mustard yellow blazer shakes her head.; exactly three people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt chews gum very loudly while The round-faced man with ginger beard in a brown corduroy suit looks at the counter.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "The chewing sound gets on my nerves",
+     "after": "The man with a pencil moustache in a yellow and tan shirt stops chewing and puts his hands on the table."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai625a": {
+   "idiom": "by the book",
+   "hl": "by the book",
+   "en": "strictly following the rules",
+   "sense_en": "following the rules strictly",
+   "ask_en": "Is that a real book?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The tiny boy with ginger curls in a red hooded jacket stands perfectly straight holding a large hardcover book to his chest while The chestnut pony with a white halter and blue denim straps gently nudges him with a hoof to keep him aligned with a painted white line on the sidewalk.; exactly one person and one pony",
+     "before": "The tiny boy with ginger curls in a red hooded jacket holds a large book upright against his chin, staring at The chestnut pony with a white halter and blue denim straps with wide eyes while the pony taps the book with its hoof.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "He said we must go by the book.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket tips the book slightly off his chin and giggles as The chestnut pony with a white halter and blue denim straps nudges him back to the line."
+    },
+    {
+     "who": [
+      "alfie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "at the playground, The tiny boy with ginger curls in a red hooded jacket sits on the grass holding a ball while The chestnut pony with a white halter and blue denim straps stands nearby waiting; exactly one person and one pony",
+     "before": "The tiny boy with ginger curls in a red hooded jacket sits on the grass.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We always wait for our turn without running.",
+     "after": "The chestnut pony with a white halter and blue denim straps stands nearby waiting."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same person and nobody else: The tiny boy with ginger curls in a red hooded jacket waits patiently in a single file line behind The chestnut pony with a white halter and blue denim straps while The chestnut pony with a white halter and blue denim straps waits for the slide to clear before stepping up.; exactly one person and one pony",
+     "before": "The tiny boy with ginger curls in a red hooded jacket stands quietly behind The chestnut pony with a white halter and blue denim straps with hands on hips while The chestnut pony with a white halter and blue denim straps looks at the top of the slide.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We go by the book on the slide.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket nods happily and The chestnut pony with a white halter and blue denim straps steps up to the slide steps."
+    },
+    {
+     "who": [
+      "alfie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, The tiny boy with ginger curls in a red hooded jacket walks down the aisle holding a basket with both hands while The chestnut pony with a white halter and blue denim straps trots slowly behind carrying a single apple in its mouth.; exactly one person and one pony",
+     "before": "The tiny boy with ginger curls in a red hooded jacket walks straight between the shelves while The chestnut pony with a white halter and blue denim straps trots carefully to keep the apple from rolling.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We walk down the aisle by the book.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket points to a shelf and The chestnut pony with a white halter and blue denim straps drops the apple gently into the basket."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'by the book' means strictly following rules, but the scene describes waiting in line and taking turns, which is a specific rule of conduct, not a general adherence to a rulebook. Wh",
+    "line 4: The idiom 'by the book' implies strict adherence to rules, but walking down an aisle holding a basket and carrying an apple is a normal, everyday action, not necessarily a strict rule-followin"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child could get hurt: climbing. Keep every child away from that"
+     ],
+     "who": [
+      "alfie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "at the playground, The tiny boy with ginger curls in a red hooded jacket sits in the middle of the slide with legs crossed and hands folded while The chestnut pony with a white halter and blue denim straps pushes a swing gently back and forth without any running or climbing.; exactly one person and one pony",
+     "before": "The tiny boy with ginger curls in a red hooded jacket sits very still on the slide steps while The chestnut pony with a white halter and blue denim straps stands nearby watching a butterfly land on the swing seat.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We always wait for our turn without running.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket smiles and waves as The chestnut pony with a white halter and blue denim straps gently nudges the swing again."
+    }
+   ]
+  },
+  "bai625b": {
+   "idiom": "have other fish to fry",
+   "hl": "I have other fish to fry",
+   "en": "to be busy with more important things than the current topic",
+   "sense_en": "busy with more important things",
+   "ask_en": "Are you cooking real fish?",
+   "shots": [
+    {
+     "who": [
+      "pike_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The man with a pencil moustache in a yellow and tan shirt holds a frying pan with a live The man with a pencil moustache in a yellow and tan shirt jumping out while The scruffy mongrel with a royal blue bandana tries to catch it with a ladle.; exactly one person and one dog",
+     "before": "The man with a pencil moustache in a yellow and tan shirt looks confused holding the pan, The scruffy mongrel with a royal blue bandana sniffs the air.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I have other fish to fry.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt shakes head and the pike jumps back in the pan."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, The man with a pencil moustache in a yellow and tan shirt points to a broken shoe while The scruffy mongrel with a royal blue bandana sits on a log chewing a toy shoe.; exactly one person and one dog",
+     "before": "The man with a pencil moustache in a yellow and tan shirt looks at the shoe, The scruffy mongrel with a royal blue bandana wags tail holding the toy.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I am busy with more important things.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt walks away while The scruffy mongrel with a royal blue bandana drops the toy."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: The man with a pencil moustache in a yellow and tan shirt waves goodbye while The scruffy mongrel with a royal blue bandana runs ahead carrying a large stick.; exactly one person and one dog",
+     "before": "The man with a pencil moustache in a yellow and tan shirt looks at The scruffy mongrel with a royal blue bandana, The scruffy mongrel with a royal blue bandana starts running with the stick.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I have other things to fry.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt smiles and continues walking slowly."
+    },
+    {
+     "who": [
+      "pike_b5",
+      "biscuit_b5",
+      "leo_b5"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The lanky young man in a green varsity jacket holds a book while The man with a pencil moustache in a yellow and tan shirt and The scruffy mongrel with a royal blue bandana watch from the window outside.; exactly two people and one dog",
+     "before": "The lanky young man in a green varsity jacket opens the book, The man with a pencil moustache in a yellow and tan shirt and The scruffy mongrel with a royal blue bandana look in.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "She has other fish to fry.",
+     "after": "The lanky young man in a green varsity jacket turns the page and The scruffy mongrel with a royal blue bandana barks once."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "bai625e": {
+   "idiom": "get the ball rolling",
+   "hl": "get the ball rolling",
+   "en": "do the first thing that sets a project moving",
+   "sense_en": "do the first step to start",
+   "ask_en": "What happens if we push the ball?",
+   "shots": [
+    {
+     "who": [
+      "alfie_b5",
+      "rosie_b5"
+     ],
+     "ref": null,
+     "img": "in the school gym, The tiny boy with ginger curls in a red hooded jacket tries to push a giant inflatable beach ball while The curly-haired girl in a navy corduroy jumper dress laughs as the ball rolls away from The tiny boy with ginger curls in a red hooded jacket.; exactly two people",
+     "before": "The tiny boy with ginger curls in a red hooded jacket crouches and pushes the ball with both hands.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Let's get the ball rolling!",
+     "after": "The tiny boy with ginger curls in a red hooded jacket chases the bouncing ball while The curly-haired girl in a navy corduroy jumper dress claps."
+    },
+    {
+     "who": [
+      "alfie_b5",
+      "rosie_b5"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, The curly-haired girl in a navy corduroy jumper dress hands a small toy car to The tiny boy with ginger curls in a red hooded jacket so The tiny boy with ginger curls in a red hooded jacket can push it forward to start a game.; exactly two people",
+     "before": "The tiny boy with ginger curls in a red hooded jacket looks at a pile of toys and seems unsure where to start.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Pushing the car starts the whole game.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket smiles and pushes the car down the porch steps."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: The tiny boy with ginger curls in a red hooded jacket pushes a toy train across the porch floor while The curly-haired girl in a navy corduroy jumper dress watches the cars move behind it.; exactly two people",
+     "before": "The tiny boy with ginger curls in a red hooded jacket holds the front engine of a toy train set.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Let's get the ball rolling now.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress points at the moving train and nods."
+    },
+    {
+     "who": [
+      "alfie_b5",
+      "rosie_b5",
+      "ben_b5"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, The round-faced man with ginger beard in a brown corduroy suit helps The tiny boy with ginger curls in a red hooded jacket and The curly-haired girl in a navy corduroy jumper dress push a large book cart to the first shelf to start cleaning up.; exactly three people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit stands with The tiny boy with ginger curls in a red hooded jacket and The curly-haired girl in a navy corduroy jumper dress near a tall stack of books.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let's get the ball rolling on cleanup.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit smiles as The tiny boy with ginger curls in a red hooded jacket and The curly-haired girl in a navy corduroy jumper dress push the cart away."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "bai625f": {
+   "idiom": "behind the scenes",
+   "hl": "behind the scenes",
+   "en": "in private or away from public view; working in the background",
+   "sense_en": "working away from public view",
+   "ask_en": "Where is the pony hiding now?",
+   "shots": [
+    {
+     "who": [
+      "maya_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, The young woman with braids in an olive green jumpsuit points to a large cardboard stage curtain on the sand while The chestnut pony with a white halter and blue denim straps hides completely behind it with only its tail visible.; exactly one person and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit gestures to the empty space in front of the curtain, then The chestnut pony with a white halter and blue denim straps trots behind it.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "The pony is working behind the scenes.",
+     "after": "The chestnut pony with a white halter and blue denim straps wiggles its tail playfully from behind the curtain."
+    },
+    {
+     "who": [
+      "maya_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, The young woman with braids in an olive green jumpsuit and The chestnut pony with a white halter and blue denim straps stand in the kitchen while The young woman with braids in an olive green jumpsuit mixes a bowl of batter out of sight under the table.; exactly one person and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit sets a clean bowl on the floor and The chestnut pony with a white halter and blue denim straps watches closely.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We are getting ready in private.",
+     "after": "The chestnut pony with a white halter and blue denim straps nudges the bowl with its nose."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The young woman with braids in an olive green jumpsuit lifts a toy curtain while The chestnut pony with a white halter and blue denim straps hides under a soft rug; exactly one person and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit holds curtain, The chestnut pony with a white halter and blue denim straps under rug",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We are doing this behind the scenes.",
+     "after": "The young woman with braids in an olive green jumpsuit smiles at The chestnut pony with a white halter and blue denim straps"
+    },
+    {
+     "who": [
+      "maya_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, The young woman with braids in an olive green jumpsuit quietly organizes the picnic blanket behind a large bench while The chestnut pony with a white halter and blue denim straps watches from the side.; exactly one person and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit signals for The chestnut pony with a white halter and blue denim straps to stay back while The young woman with braids in an olive green jumpsuit arranges plates under the bench.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We are working behind the scenes.",
+     "after": "The chestnut pony with a white halter and blue denim straps nods and The young woman with braids in an olive green jumpsuit waves to the ducks."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "review": [
+    "line 3: The scene shows Maya serving food while Clover hides under the table, which implies Clover is the one working behind the scenes, but Maya says 'We are doing this behind the scenes,' incorrectl"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The young woman with braids in an olive green jumpsuit lifts the curtain of the tablecloth to show The chestnut pony with a white halter and blue denim straps hiding under the table while The young woman with braids in an olive green jumpsuit serves the food.; exactly one person and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit holds a plate while The chestnut pony with a white halter and blue denim straps peeks out from the shadows under the table.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We are doing this behind the scenes.",
+     "after": "The chestnut pony with a white halter and blue denim straps smiles and wags its tail."
+    }
+   ]
+  },
+  "bai623c": {
+   "idiom": "add fuel to the fire",
+   "hl": "add fuel to the fire",
+   "en": "to make a bad situation worse",
+   "sense_en": "make a bad situation worse",
+   "ask_en": "Can I add fuel to this fire?",
+   "shots": [
+    {
+     "who": [
+      "rosie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The curly-haired girl in a navy corduroy jumper dress holds a toy shovel and dumps a bucket of fluffy red pillows onto a small pile of soft yellow blankets while The chestnut pony with a white halter and blue denim straps watches with wide eyes.; exactly one person and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress points at the soft pile and looks at The chestnut pony with a white halter and blue denim straps with a question.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Can I add fuel to the fire?",
+     "after": "The chestnut pony with a white halter and blue denim straps shakes its head and nudges a pillow away with its nose."
+    },
+    {
+     "who": [
+      "rosie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, The curly-haired girl in a navy corduroy jumper dress accidentally drops a cupcake on the floor and then bumps the table, making more crumbs scatter everywhere while The chestnut pony with a white halter and blue denim straps looks worried.; exactly one person and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the mess and then at The chestnut pony with a white halter and blue denim straps with a frown.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Now I made the mess much bigger.",
+     "after": "The chestnut pony with a white halter and blue denim straps gently pats The curly-haired girl in a navy corduroy jumper dress's hand with its soft muzzle."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: The curly-haired girl in a navy corduroy jumper dress tries to help clean up the crumbs but spills a jar of sprinkles all over the floor, making the mess look even worse while The chestnut pony with a white halter and blue denim straps sighs softly.; exactly one person and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the spilled sprinkles and then at The chestnut pony with a white halter and blue denim straps.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I just added fuel to the fire.",
+     "after": "The chestnut pony with a white halter and blue denim straps nudges The curly-haired girl in a navy corduroy jumper dress toward a broom with its nose."
+    },
+    {
+     "who": [
+      "rosie_b5",
+      "clover_b5"
+     ],
+     "ref": null,
+     "img": "in a flower garden, The curly-haired girl in a navy corduroy jumper dress tries to fix a broken flower pot by pushing it harder and it falls apart completely while The chestnut pony with a white halter and blue denim straps looks at the broken pieces.; exactly one person and one pony",
+     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the broken pot and then at The chestnut pony with a white halter and blue denim straps.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I added fuel to the fire again.",
+     "after": "The chestnut pony with a white halter and blue denim straps places a fresh flower on the broken pot."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "bai621b": {
+   "idiom": "the early bird catches the worm",
+   "hl": "The early bird catches the worm.",
+   "en": "success comes to those who prepare and act early",
+   "sense_en": "Acting early leads to success",
+   "ask_en": "Does the early bird catch the worm?",
+   "shots": [
+    {
+     "who": [
+      "ben_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The round-faced man with ginger beard in a brown corduroy suit wears a bird beak mask and chases a plush worm toy while The slim girl with braids in a lavender corduroy pinafore watches laughing.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit puts on the beak mask and runs toward the worm on the floor.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "The early bird catches the worm.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit grabs the worm and The slim girl with braids in a lavender corduroy pinafore claps hands."
+    },
+    {
+     "who": [
+      "ben_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, The round-faced man with ginger beard in a brown corduroy suit and The slim girl with braids in a lavender corduroy pinafore hike up a hill as the sun rises; The round-faced man with ginger beard in a brown corduroy suit holds a stick.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit points ahead while The slim girl with braids in a lavender corduroy pinafore stretches legs.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Getting up early helps us beat the crowds.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore smiles and continues walking uphill."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: The slim girl with braids in a lavender corduroy pinafore points to a quiet path with fresh flowers while The round-faced man with ginger beard in a brown corduroy suit holds a basket.; exactly two people",
+     "before": "The slim girl with braids in a lavender corduroy pinafore shows the path to The round-faced man with ginger beard in a brown corduroy suit.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "The early bird found the prettiest flowers.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit smiles and fills the basket."
+    },
+    {
+     "who": [
+      "ben_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The round-faced man with ginger beard in a brown corduroy suit places a completed puzzle on a desk before The slim girl with braids in a lavender corduroy pinafore arrives.; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit sets the puzzle down and waits.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "The early bird catches the worm before class starts.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore enters and sees the finished puzzle."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai625c": {
+   "idiom": "have a lot on one's plate",
+   "hl": "I have a lot on my plate",
+   "en": "have many things to do or worry about",
+   "sense_en": "too many things to do",
+   "ask_en": "Is the food stuck to the head?",
+   "shots": [
+    {
+     "who": [
+      "joe_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, The bald farmer in a sky blue flannel shirt wears a large dinner plate on his head with a hammer and wrench stuck into it, while The slim girl with braids in a lavender corduroy pinafore stands nearby; exactly two people",
+     "before": "The bald farmer in a sky blue flannel shirt looks confused while holding the tools inside the plate.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I have a lot on my plate.",
+     "after": "The bald farmer in a sky blue flannel shirt laughs and taps the tools gently."
+    },
+    {
+     "who": [
+      "joe_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, The slim girl with braids in a lavender corduroy pinafore stands surrounded by loose parts, tools, and a pile of boxes, while The bald farmer in a sky blue flannel shirt stands nearby; exactly two people",
+     "before": "The slim girl with braids in a lavender corduroy pinafore looks overwhelmed while holding a tire in one hand and a wrench in the other.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I have too many things to fix now.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore smiles and shrugs while setting the tire down."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The bald farmer in a sky blue flannel shirt wipes sweat from his forehead while holding a child's bike and a stack of tires, while The slim girl with braids in a lavender corduroy pinafore stands nearby; exactly two people",
+     "before": "The bald farmer in a sky blue flannel shirt looks at the pile of work in the corner and then at The slim girl with braids in a lavender corduroy pinafore.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I have a lot on my plate today.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore nods and hands The bald farmer in a sky blue flannel shirt a small screwdriver."
+    },
+    {
+     "who": [
+      "joe_b5",
+      "ivy_b5"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, The slim girl with braids in a lavender corduroy pinafore runs past a row of cones while holding a water bottle and a whistle, and The bald farmer in a sky blue flannel shirt stands close by and smiles; exactly two people",
+     "before": "The slim girl with braids in a lavender corduroy pinafore looks at the sky and then points to the cones.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I have a lot on my plate after practice.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore puts on a bright cap and waves happily."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "bai625d": {
+   "idiom": "toe the line",
+   "hl": "toe the line",
+   "en": "obey the rules and do what is expected",
+   "sense_en": "follow the rules",
+   "ask_en": "Do they stand on a line?",
+   "shots": [
+    {
+     "who": [
+      "pennington_b5",
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, The tall woman with purple hair in a turquoise tweed blazer balances precariously on a drawn line between fruit stacks while The upright woman with silver hair in a mustard yellow blazer watches with a raised eyebrow.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer steps forward and places both feet squarely on a narrow line drawn on the pavement, looking very stiff.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "You must toe the line here.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer wobbles slightly but keeps perfect balance as The upright woman with silver hair in a mustard yellow blazer smiles."
+    },
+    {
+     "who": [
+      "pennington_b5",
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "at the county fair, The upright woman with silver hair in a mustard yellow blazer points to a ribbon taped to the ground while The tall woman with purple hair in a turquoise tweed blazer stands with feet together.; exactly two people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer gestures to the ribbon on the ground to show where to stand for the photo.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Just stand right on the ribbon.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer nods and steps onto the ribbon to smile for a picture."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer taps The tall woman with purple hair in a turquoise tweed blazer gently on the foot as they stand behind a booth counter.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer tries to step over the ribbon to reach a prize but is stopped.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Please toe the line.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer steps back onto the ribbon and hands over a treat."
+    },
+    {
+     "who": [
+      "pennington_b5",
+      "harper_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, The scruffy mongrel with a royal blue bandana pulls The tall woman with purple hair in a turquoise tweed blazer by the leash to stop just before the plain yellow edge of the curb, and The upright woman with silver hair in a mustard yellow blazer stands close by and smiles; exactly two people and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana walks forward excitedly but stops suddenly with The tall woman with purple hair in a turquoise tweed blazer holding the leash tight at the curb.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We have to toe the line.",
+     "after": "The scruffy mongrel with a royal blue bandana sits politely on the spot while The tall woman with purple hair in a turquoise tweed blazer looks up to cross the street."
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'toe the line' means to obey rules or follow expectations, not to physically stand on a line. The scene shows Harper tapping Pennington's foot while they stand behind a counter, whic"
+   ]
+  }
+ },
+ "failed": {}
+}

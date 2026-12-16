@@ -10,7 +10,7 @@ const QUIZ = "/learn/english-idioms/lessons/e4c6922a-17d2-472e-85fa-3349bf4d2d0b
 const session = vi.hoisted(() => ({ userId: null as string | null }));
 vi.mock("@/lib/auth", () => ({ auth: async () => (session.userId ? { user: { id: session.userId } } : null) }));
 
-const visit = (code: string) => GET(new Request(`http://localhost:3000/q/${code}`), { params: { code } });
+const visit = (code: string) => GET(new Request(`http://localhost:3000/q/${code}`), { params: Promise.resolve({ code }) });
 
 describe("đường ngắn in trong sách (mã QR)", () => {
   beforeEach(() => {

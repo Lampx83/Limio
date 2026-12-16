@@ -34,6 +34,19 @@ describe("vocab: payload ⇄ state form", () => {
     expect(back).toEqual(payload);
   });
 
+  it("lưu lại không làm mất trường form không sửa: tranh, audio câu ví dụ, mốc giây, tình huống", () => {
+    const item = {
+      id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      term: "再见",
+      meaning: "tạm biệt",
+      imageUrl: "/api/lesson-media/images/hskword-1790000000000-ab12cd34ef567890.webp",
+      exampleAudioUrl: "/api/lesson-media/audio/vd-1790000000000-ab.mp3",
+      trackStartSec: 0,
+      situation: "Bạn ra về.",
+    };
+    expect(vocabPayloadFromEditor(vocabEditorFromPayload({ items: [item] })).items[0]).toEqual(item);
+  });
+
   it("trường để trống không được gửi lên (payload gọn, không có chuỗi rỗng)", () => {
     const v = vocabEditorFromPayload({ items: [{ id: ID1, term: "a", meaning: "b" }] });
     const out = vocabPayloadFromEditor(v);
@@ -186,5 +199,17 @@ describe("hội thoại: avatar người nói (speakers)", () => {
     };
     expect(dialoguePayloadFromEditor(dialogueEditorFromPayload(payload))).toEqual(payload);
     expect(dialoguePayloadFromEditor(dialogueEditorFromPayload({ turns: [{ id: A, speaker: "A", text: "x" }] }))).not.toHaveProperty("speakers");
+  });
+});
+
+describe("từ vựng — sửa bài không làm mất tranh của thẻ", () => {
+  it("imageUrl đi nguyên qua form soạn", () => {
+    const payload = { items: [{ id: "11111111-1111-4111-8111-111111111111", term: "compass", meaning: "com-pa", imageUrl: "/api/lesson-media/images/c.webp" }] };
+    expect(vocabPayloadFromEditor(vocabEditorFromPayload(payload)).items[0]!.imageUrl).toBe("/api/lesson-media/images/c.webp");
+  });
+
+  it("thẻ không có tranh thì payload không có trường imageUrl", () => {
+    const payload = { items: [{ id: "11111111-1111-4111-8111-111111111111", term: "a", meaning: "b" }] };
+    expect("imageUrl" in vocabPayloadFromEditor(vocabEditorFromPayload(payload)).items[0]!).toBe(false);
   });
 });

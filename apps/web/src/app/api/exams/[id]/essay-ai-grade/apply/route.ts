@@ -14,7 +14,8 @@ const MAX_IDS = 500;
  * giảng viên đã xác nhận ở giao diện. Đi qua `gradeManualExamAnswer` (cùng kiểm quyền, lịch sử chấm, cập nhật điểm lượt
  * thi và sự kiện). Không có chế độ "AI chấm và chốt luôn".
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as { answerIds?: unknown } | null;

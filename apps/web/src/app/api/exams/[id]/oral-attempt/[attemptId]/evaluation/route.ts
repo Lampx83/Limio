@@ -7,10 +7,8 @@ import { recordStatus } from "@/lib/exam-live-bus";
 export const runtime = "nodejs";
 
 /** A6.4 — GV xem transcript + điểm hiện tại (AI đề xuất và/hoặc GV đã chấm). */
-export async function GET(
-  _req: Request,
-  { params }: { params: { attemptId: string } },
-) {
+export async function GET(_req: Request, props: { params: Promise<{ attemptId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
@@ -24,10 +22,8 @@ export async function GET(
 }
 
 /** A6.4 — GV chốt điểm cuối cùng. Body: { score: number (0-100), notes?: string }. */
-export async function PATCH(
-  req: Request,
-  { params }: { params: { attemptId: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ attemptId: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = await readJson(req);

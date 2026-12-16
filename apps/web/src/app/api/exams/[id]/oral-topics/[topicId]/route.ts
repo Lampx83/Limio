@@ -6,10 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** A6.7 — Sửa 1 chủ đề { title, brief }. Chỉ khi đề còn nháp. */
-export async function PATCH(
-  req: Request,
-  { params }: { params: { id: string; topicId: string } },
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ id: string; topicId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const body = await readJson(req);
@@ -24,10 +22,8 @@ export async function PATCH(
 }
 
 /** A6.7 — Xoá 1 chủ đề. Chỉ khi đề còn nháp. */
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { id: string; topicId: string } },
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string; topicId: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   try {

@@ -11,7 +11,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Thanh toán combo | Limio", robots: { index: false, follow: false, nocache: true } };
 
 /** Trang thanh toán combo (docs/tieu-chi/trang-thanh-toan.md, AC2). */
-export default async function BundleCheckoutPage({ params }: { params: { slug: string } }) {
+export default async function BundleCheckoutPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const session = await auth();
   const userId = session?.user?.id ?? null;
   const admin = userId ? await isAdmin(userId) : false;

@@ -13,7 +13,8 @@ export const runtime = "nodejs";
  *
  * `?sessionId=<uuid>` giới hạn vào một ca; `?phase=pre|post` vào một lần đo.
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

@@ -6,7 +6,8 @@ import { mapKnownError, readJson } from "@/lib/apiHelpers";
 export const runtime = "nodejs";
 
 /** A6.7 — Danh sách chủ đề giao cho sinh viên của 1 đề vấn đáp. GV-only, không có route cho SV. */
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   try {
@@ -20,7 +21,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 }
 
 /** A6.7 — Thêm 1 chủ đề { title, brief }. Chỉ khi đề còn nháp. */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const userId = await requireFeature("ai_oral.access");
   if (!userId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const body = await readJson(req);

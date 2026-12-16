@@ -8,7 +8,7 @@ import type { VocabViewItem } from "./VocabListView";
 
 /**
  * Thẻ ghi nhớ dạng thẻ lật: mỗi lần một thẻ, bấm (hoặc Cách / Enter) để lật, mũi tên trái/phải để chuyển thẻ.
- * Mặt trước là từ (kèm phiên âm nếu đang bật); mặt sau là nghĩa, ghi chú và ví dụ. Có thể đổi chiều (mặt trước là nghĩa để đoán
+ * Mặt trước là từ (kèm phiên âm nếu đang bật), có tranh thì tranh nằm trên; mặt sau là nghĩa, ghi chú và ví dụ. Có thể đổi chiều (mặt trước là nghĩa để đoán
  * từ) và xáo thẻ. Mọi chữ là text node — React tự thoát HTML.
  */
 export default function VocabFlashcards({
@@ -118,6 +118,8 @@ export default function VocabFlashcards({
     </>
   );
   const hint = reverse ? t("practice.fc.vf.hintTerm") : t("practice.fc.vf.hintMeaning");
+  // Có tranh ở bất kỳ thẻ nào thì mọi thẻ cao bằng nhau, chuyển thẻ không bị giật.
+  const hasPictures = items.some((i) => !!i.imageUrl);
 
   return (
     <div
@@ -161,12 +163,19 @@ export default function VocabFlashcards({
             setFlipped((v) => !v);
           }}
           aria-label={flipped ? t("practice.fc.vf.flipBack") : t("practice.fc.flip")}
-          className="flip-card-inner relative block min-h-[17rem] w-full cursor-pointer rounded-2xl text-center sm:min-h-[19rem]"
+          className={`flip-card-inner relative block w-full cursor-pointer rounded-2xl text-center ${
+            hasPictures ? "min-h-[22rem] sm:min-h-[27rem]" : "min-h-[17rem] sm:min-h-[19rem]"
+          }`}
         >
           <span
             aria-hidden={flipped}
             className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-token bg-[rgb(var(--surface))] p-6 shadow-card"
           >
+            {item.imageUrl && (
+              // alt rỗng: tranh chỉ gợi ý, không được đọc ra từ đang đoán.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={item.id} src={item.imageUrl} alt="" draggable={false} className="mb-4 aspect-video w-full max-w-md rounded-xl object-cover" />
+            )}
             {front}
             <span className="absolute bottom-3 text-caption text-muted">{hint}</span>
           </span>

@@ -21,7 +21,8 @@ const HEADERS = { "cache-control": "private, no-store" };
  * Quyền kiểm ở đây rồi truyền `audience` xuống core-feedback, vì core-feedback không
  * được import core-lms (§4.3).
  */
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const viewerId = await requireUserId();
   if (!viewerId) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
 
