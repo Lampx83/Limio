@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_COVER_ART, idiomsCoverArt, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, idiomsShelfGroups, resolveIdiomsLang } from "./idiomsLanding";
+import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_COVER_ART, idiomsCoverArt, idiomsCoverPage, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, idiomsShelfGroups, resolveIdiomsLang } from "./idiomsLanding";
 
 describe("tranh bìa trên kệ", () => {
   it("Book nào được khai có tranh bìa thì tệp tranh có thật trong public, Book 1 dùng bìa riêng nên không khai", () => {
@@ -12,6 +12,17 @@ describe("tranh bìa trên kệ", () => {
       expect(existsSync(join(process.cwd(), "public", url!)), `thiếu tệp ${url}`).toBe(true);
     }
     expect(idiomsCoverArt(1)).toBeNull();
+  });
+});
+
+describe("bìa sách thật trên kệ", () => {
+  it("Book 2–36 đã dựng sách lật: kệ dùng ảnh trang bìa, tệp có thật; Book 1 và Book chưa dựng thì không", () => {
+    for (let n = 2; n <= 36; n++) {
+      const url = idiomsCoverPage(n);
+      expect(url, `Book ${n}`).toBe(`/brand/idioms/covers/page-${n}-v1.jpg`);
+      expect(existsSync(join(process.cwd(), "public", url!)), `thiếu tệp ${url}`).toBe(true);
+    }
+    expect([idiomsCoverPage(1), idiomsCoverPage(37)]).toEqual([null, null]);
   });
 });
 

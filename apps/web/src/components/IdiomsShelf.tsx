@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { clothOf, coverWall } from "@/lib/idiomsCover";
-import { IDIOMS_SERIF, idiomsCoverArt, type IdiomsCollection } from "@/lib/idiomsLanding";
+import { IDIOMS_SERIF, idiomsCoverArt, idiomsCoverPage, type IdiomsCollection } from "@/lib/idiomsLanding";
 
 /**
  * Kệ các Collection trên /english-idioms. Bản đầu (nền lục tối, gáy sách phẳng) thầy chê «tối quá, không có hiệu ứng, nhìn quê»
@@ -63,6 +63,8 @@ export default function IdiomsShelf({ collections, read, copy }: { collections: 
               <Book3D n={b.n}>
                 {open ? (
                   <Image src="/brand/idioms/book1-cover-v2.jpg" alt={copy.bookIntro} width={900} height={1110} className="block aspect-[196/241] h-auto w-full object-cover" />
+                ) : idiomsCoverPage(b.n) ? (
+                  <Printed src={idiomsCoverPage(b.n)!} alt={`Book ${b.n}: ${b.name}`} soon={copy.soon} />
                 ) : (
                   <Cloth n={b.n} name={b.name} soon={copy.soon} />
                 )}
@@ -134,6 +136,18 @@ function Book3D({ n, children }: { n: number; children: ReactNode }) {
         {/* bìa sau */}
         <span className="absolute inset-0 rounded-[3px]" style={{ background: t.dk, transform: `translateZ(-${T}px)` }} aria-hidden />
       </div>
+    </div>
+  );
+}
+
+/** Book đã dựng sách lật nhưng chưa mở đọc: đúng trang bìa của sách (như Book 1), thêm nhãn «Coming soon» ở chỗ trống chân bìa. */
+function Printed({ src, alt, soon }: { src: string; alt: string; soon: string }) {
+  return (
+    <div className="relative aspect-[196/241] w-full [container-type:inline-size]">
+      <Image src={src} alt={alt} width={900} height={1110} className="block h-full w-full object-cover" />
+      <span className="absolute bottom-[16.5cqw] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#b0853a] px-[3cqw] py-[0.5cqw] font-semibold text-[#2f2108]" style={{ fontSize: "3cqw" }}>
+        {soon}
+      </span>
     </div>
   );
 }
