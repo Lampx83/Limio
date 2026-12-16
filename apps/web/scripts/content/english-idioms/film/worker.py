@@ -594,8 +594,24 @@ def revive(keys, now=None):
         except OSError as e: print("không xếp lại được", k, e, flush=True); continue
         st[k]["revived_at"] = now; n += 1
         print("xếp lại việc hỏng", k, str(j.get("error") or "")[:120], flush=True)
-    if n: save()
+    if mark_cancelled(mine) or n: save()
     return n
+
+
+def mark_cancelled(mine):
+    """Clip phim sách có việc bị huỷ trên Vidgen thì đánh dấu `huy` để admit không tính chỗ; không xếp lại. Admin xếp lại việc thì gỡ dấu.
+    Hỏi theo mã từng việc: danh sách việc đã huỷ của nhóm đã quá 500 dòng. Trả True nếu có dấu đổi."""
+    changed = False
+    for job_id, k in mine.items():
+        if not book_clip(k): continue
+        try: job = call("GET", f"/jobs/{job_id}") or {}
+        except OSError as e: print("không hỏi được việc", k, e, flush=True); continue
+        cancelled = (job.get("job") or job).get("state") == "cancelled"
+        if cancelled == bool(st[k].get("huy")): continue
+        if cancelled: st[k]["huy"] = True; print("việc quay bị huỷ trên Vidgen, nhường chỗ cho cảnh kế:", k, flush=True)
+        else: st[k].pop("huy")
+        changed = True
+    return changed
 
 
 def dedupe(key):
@@ -790,7 +806,7 @@ def admit(everything):
     clips = [k for k in dict.fromkeys(everything) if book_clip(k)]
     if not clips: return everything
     rest = [k for k in everything if k not in set(clips)]
-    started = [k for k in clips if k in st and (st[k].get("file") or not awaiting_review(k))]
+    started = [k for k in clips if k in st and not st[k].get("huy") and (st[k].get("file") or not awaiting_review(k))]
     room = CLIP_AHEAD - sum(1 for k in started if not st[k].get("file") and not st[k].get("err"))
     new = []
     for k in clips:
