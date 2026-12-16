@@ -695,16 +695,42 @@ def redo_scene(key, problems):
     print("đổi đề", key, flush=True)
 
 
-def verify(key):
+def soat_anh(key):
+    """(danh sách lỗi, lỗi hành động nếu đó là lỗi duy nhất) của tệp đang dùng."""
     problems = soat.inspect(key, path_of(key))
     wrong = None
     if not problems and soat.action_due(key, verdicts.get(key)):
         why = soat.wrong_action(key, path_of(key))
         if why is not None: wrong = f"{soat.ACTION}: {why}"; problems = [wrong]
+    return problems, wrong
+
+
+def dang_quay_phim(kind, hold):
+    """Phim Book 2–35 đã hết giữ (không còn tệp chặn): giai đoạn quay, không vẽ lại ảnh."""
+    return kind == "idiom-film-b" and not os.path.exists(hold)
+
+
+def kiem_truoc_quay(key):
+    """Thầy 16/12/2026: kiểm ảnh ngay trước khi quay; lỗi thì bỏ qua cảnh, không vẽ lại. False là máy soát không chạy được."""
+    frame = needs(key)
+    entry = verdicts.get(frame) or {}
+    if not soat.passed(frame, verdicts, md5) or entry.get("human") or entry.get("truoc_quay") == entry.get("md5"): return True
+    try: problems = soat_anh(frame)[0]
+    except Exception as e:
+        print("không kiểm được ảnh", frame, f"{type(e).__name__}: {e}"[:300], flush=True); return False
+    if problems: entry.update(ok=False, problems=problems, bo_qua=problems)
+    else: entry["truoc_quay"] = entry["md5"]
+    save(SOAT, verdicts)
+    print("kiểm trước khi quay", frame, "; ".join(problems) or "đạt", flush=True)
+    return True
+
+
+def verify(key):
+    problems, wrong = soat_anh(key)
     soat.record(verdicts, seeds, key, md5(key), problems, {k for k in st if st[k].get("file")})
     save(SEEDS, seeds); save(SOAT, verdicts)
     print("soát", key, "; ".join(problems) or "đạt", flush=True)
-    if problems and not wrong: redo_scene(key, problems)         # sai hành động chỉ vẽ lại, không đổi đề
+    if problems and not wrong and not soat.KEEP_FRAMES: redo_scene(key, problems)   # sai hành động chỉ vẽ lại, không đổi đề
     if verdicts[key].get("review"): note(key, problems)
 
 
@@ -722,11 +748,12 @@ def book_clip(key):
 
 
 def awaiting_review(key):
-    """Thầy 13/12/2026: «Nếu có cảnh nào được duyệt thì mới làm video, chưa duyệt thì đừng làm». Duyệt là người bấm [Đạt] ở trang
-    Duyệt nhanh cho đúng ảnh đang dùng (verdicts[khung]["human"]); máy soát chấm đạt chưa tính."""
+    """Clip phim sách chỉ quay từ ảnh đang đạt và đã kiểm lại ngay trước khi quay (kiem_truoc_quay), hoặc đã có người bấm [Đạt]
+    (thầy 16/12/2026, thay «chỉ quay cảnh người duyệt» ngày 13/12)."""
     if not book_clip(key): return False
     frame = needs(key)
-    return not ((verdicts.get(frame) or {}).get("human") and soat.passed(frame, verdicts, md5))
+    entry = verdicts.get(frame) or {}
+    return not (soat.passed(frame, verdicts, md5) and (entry.get("human") or entry.get("truoc_quay") == entry.get("md5")))
 
 
 def drop_unreviewed(keys):
@@ -736,12 +763,12 @@ def drop_unreviewed(keys):
         except OSError as e:
             if getattr(e, "code", 0) not in (404, 409): print("không huỷ được việc clip", k, e, flush=True); continue
         st.pop(k); save()
-        print("chờ người duyệt, bỏ việc quay", k, flush=True)
+        print("ảnh cảnh chưa qua kiểm, bỏ việc quay", k, flush=True)
 
 
 def admit(everything):
-    """Danh sách việc của vòng này. Clip phim Book 2–35 chỉ vào khi ảnh cảnh đó đã được người duyệt (awaiting_review), mỗi lúc
-    CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc."""
+    """Danh sách việc của vòng này. Clip phim Book 2–35 đứng trước, chỉ vào khi ảnh cảnh đã qua kiểm (awaiting_review), mỗi lúc
+    CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc. Ảnh lỗi thì lấy cảnh kế tiếp."""
     clips = [k for k in dict.fromkeys(everything) if book_clip(k)]
     if not clips: return everything
     rest = [k for k in everything if k not in set(clips)]
@@ -750,10 +777,12 @@ def admit(everything):
     new = []
     for k in clips:
         if len(new) >= room: break
-        if k in st or blocked(k): continue
+        if k in st or held(k): continue
+        if not kiem_truoc_quay(k): break                              # máy soát tắt: vòng sau thử lại
+        if blocked(k): continue
         new.append(k)
     chosen = set(started) | set(new)
-    return rest + [k for k in clips if k in chosen]
+    return [k for k in clips if k in chosen] + rest
 
 
 HELD = None
@@ -774,7 +803,7 @@ def held(key):
 def blocked(key):
     """Mục chưa làm được: thiếu tệp phải có trước, hoặc khung nguồn chưa soát đạt."""
     if held(key): return "viết lại cảnh (trẻ em)"
-    if awaiting_review(key): return "chờ người duyệt ảnh cảnh"
+    if awaiting_review(key): return "chờ kiểm ảnh cảnh"
     dep = needs(key)
     if dep and not os.path.exists(path_of(dep)): return dep
     return soat.gate(key, verdicts, md5)
@@ -838,6 +867,10 @@ def serve_keys(keys, shots):
     """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) làm lúc không có việc sinh, hoặc khi dồn đủ CLIP_BACKLOG."""
     global PUMP
     PUMP = lambda: pump_images(keys)
+    if KIND == "idiom-film-b":
+        import book_keys
+        soat.KEEP_FRAMES = dang_quay_phim(KIND, book_keys.HOLD)
+        if soat.KEEP_FRAMES: print("giai đoạn quay phim: không vẽ lại ảnh, ảnh lỗi thì bỏ qua", flush=True)
     failed, sent = {}, None                                         # mục máy soát vừa không chạy được: thử lại sau 10 phút
     def check(candidates):
         key = next((k for k in candidates if time.time() - failed.get(k, 0) > 600), None)

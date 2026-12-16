@@ -55,6 +55,9 @@ export const IDIOMS_COVER_ART: ReadonlySet<number> = new Set<number>([2, 3, 4, 5
 export const IDIOMS_COVER_VERSION = 7;
 export const idiomsCoverArt = (n: number): string | null => (IDIOMS_COVER_ART.has(n) ? `/brand/idioms/covers/book-${n}-v${IDIOMS_COVER_VERSION}.webp` : null);
 
+/** Trang bìa sách lật đã dựng (Book 2–36, 16/12/2026): kệ hiện đúng trang bìa như Book 1 nên cả kệ đồng nhất. Dựng lại bìa thì tăng số phiên bản. */
+export const idiomsCoverPage = (n: number): string | null => (n >= 2 && n <= 36 ? `/brand/idioms/covers/page-${n}-v1.jpg` : null);
+
 export type IdiomsCollection = { n: number; first: number; last: number; books: Array<{ n: number; name: string }>; extra?: boolean };
 /** Chia các Book thành Collection 5 cuốn; Collection cuối có thể ít hơn (35 Book → 7 bộ 5 cuốn; Book 34–35 thêm 08/12/2026 cho Collection 7 đủ 5 cuốn). */
 export function idiomsCollections(titles: readonly string[] = IDIOMS_BOOK_TITLES, size = IDIOMS_COLLECTION_SIZE): IdiomsCollection[] {

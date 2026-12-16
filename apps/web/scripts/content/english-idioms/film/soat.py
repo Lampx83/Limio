@@ -25,6 +25,7 @@ import books
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+KEEP_FRAMES = False   # đang quay phim: không đường nào vẽ lại khung, lỗi thì bỏ qua cảnh (thầy 16/12/2026)
 DRAWS = 5                                               # một khung trượt liền từ ngần này lần thì thôi vẽ ngay, nghỉ rồi mới thử lại (13/12)
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
 MAX_SECONDS = 10                                         # vidgen-genai chỉ nhận clip 1–10 giây
@@ -269,7 +270,9 @@ def record(state, seeds, key, md5, problems, have):
     if same_reason(before, problems): entry["lap"] = True              # doi_canh.due: đổi đề ngay, không gieo lại thêm
     else: entry.pop("lap", None)
     if not problems:
-        entry.pop("fails", None); entry.pop("thua", None); entry.pop("woke", None); return
+        entry.pop("fails", None); entry.pop("thua", None); entry.pop("woke", None); entry.pop("bo_qua", None); return
+    if KEEP_FRAMES and split(key)[1][:1] != "c":
+        entry["bo_qua"] = problems; return
     if problems[0].startswith(ACTION):                           # worker chỉ hỏi khi khung không còn lỗi nào khác
         entry["hanh_dong"] = problems[0]                         # vẽ lại một lần: không tính lượt trượt, không đẩy sang đổi đề hay nghỉ
         _redraw(state, seeds, key, have, include_self=True); return
@@ -279,7 +282,7 @@ def record(state, seeds, key, md5, problems, have):
     if split(key)[1][:1] != "c" and entry["fails"] >= DRAWS:
         entry.update(review=True, review_at=time.time()); return
     if tries >= TRIES:
-        if entry.get("tier", 0) or not source or not checkable(source) or split(key)[1][:1] != "c":   # khung tĩnh không kéo khung nguồn đã đạt ra vẽ lại (13/12)
+        if KEEP_FRAMES or entry.get("tier", 0) or not source or not checkable(source) or split(key)[1][:1] != "c":   # khung tĩnh không kéo khung nguồn đã đạt ra vẽ lại (13/12)
             entry.update(review=True, review_at=time.time())          # nghỉ một lúc, retry_reviews sẽ cho làm lại
             return
         entry.update(tier=1, tries=0)                       # vòng leo thang: vẽ lại khung nguồn, clip/khung này có thêm TRIES lượt
@@ -292,6 +295,7 @@ def record(state, seeds, key, md5, problems, have):
 
 def _redraw(state, seeds, key, have, include_self=False):
     """Hạt giống mới cho `key` (nếu include_self) và cho mọi mục đã dựng từ nó; các mục kéo theo mất kết quả soát nhưng không mất số lượt."""
+    if KEEP_FRAMES and split(key)[1][:1] != "c": return
     seeds[key] = seeds.get(key, SEED) + STEP
     spared = set()                                  # khung người duyệt đã nhận, cùng mọi thứ dựng từ nó: giữ nguyên
     for other in dependents(key):
@@ -324,6 +328,7 @@ def retry_reviews(state, seeds, have, now):
     again = 0
     for key, entry in list(state.items()):
         if not entry.get("review") or now - entry.get("review_at", 0) <= AGAIN_AFTER: continue
+        if KEEP_FRAMES and split(key)[1][:1] != "c": continue
         try: _redraw(state, seeds, key, have, include_self=True)
         except KeyError: continue                               # cụm đã bị thay, không còn trong kịch bản
         entry.pop("review", None)

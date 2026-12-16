@@ -418,12 +418,14 @@ export function guessPage(book: Book, qr: Qr): Page {
   const rows = lesson.idioms
     .map((idiom, i) => `<div class="match-row"><strong>${idiom.name}</strong><i></i><i></i><span><b>${LETTERS[i]}</b>${esc(lesson.guess.choices[i]!.meaning)}</span></div>`)
     .join("");
+  // hai nghĩa dài ba dòng trở lên thì hàng ngắn thu lại, kẻo trang tràn (Book 19 trang 49)
+  const long = lesson.guess.choices.filter((c) => c.meaning.length > 90).length > 1;
   return {
     cls: "dense guess",
     head: lessonName(book),
     marks: ["guess"],
     body: `<h2>Guess first</h2><p>${esc(lesson.description)} Before any explanation, draw a line from each phrase to the meaning you think fits. A wrong guess is fine.</p>
-      <div class="match" data-match="${keyOf(book, "m")}">${rows}</div>
+      <div class="match${long ? " long" : ""}" data-match="${keyOf(book, "m")}">${rows}</div>
       <p class="small">${lesson.guess.after}</p>
       <h3>After this lesson you can</h3><ul class="goals">${lesson.objectives.items.map((s) => `<li>${s.replace(/(six idioms):[\s\S]*$/, "$1.")}</li>`).join("")}</ul>
       ${book.films ? qrBlock(qr, linkOf(book), "Watch the intro film", "Six pictures, six phrases, no answers yet.", `data-video="intro${codeOf(book)}"`, "foot") : qrBlock(qr, linkOf(book), "Open this lesson online", "Listen to all six and practice them.", "", "foot")}`,
@@ -635,8 +637,9 @@ function notesPage(book: Book): Page {
 }
 
 export function sourceCell(idiom: Idiom, qr: Qr) {
-  const s = idiom.origin?.sources[0] ?? lookupOf(idiom.name);
-  if (!s) throw new Error(`«${idiom.name}» chưa có link đọc thêm`);
+  // cụm chưa có hộp nguồn gốc và chưa khai ở lookups.json (nhiều Book sau): dẫn tới trang TÌM KIẾM Wiktionary, ghi rõ là tìm
+  const s = idiom.origin?.sources[0] ?? lookupOf(idiom.name) ??
+    { label: "Search Wiktionary", url: `https://en.wiktionary.org/w/index.php?search=${encodeURIComponent(idiom.name)}` };
   return `<div class="source-cell"><h3>${idiom.name}</h3><a class="source" href="${esc(s.url)}" target="_blank" rel="noopener" data-link="${esc(s.url)}"><span class="qr-code">${qr(s.url)}<span class="qr-play">${OPEN_ICON}<b>Open</b></span></span><span class="source-text"><b>${esc(s.label)}</b></span></a></div>`;
 }
 

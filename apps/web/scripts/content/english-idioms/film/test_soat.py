@@ -392,6 +392,32 @@ class ScanTextTest(unittest.TestCase):
         self.assertEqual(quet_chu.mark(state, ["bai601a-c4"])["bai601a-c4"], {"md5": None, "ok": False, "tries": 2})
 
 
+class KeepFramesTest(unittest.TestCase):
+    """Thầy 16/12/2026: đang quay phim thì không đường nào vẽ lại khung; clip hỏng vẫn quay lại được."""
+
+    def setUp(self): self.keep, soat.KEEP_FRAMES = soat.KEEP_FRAMES, True
+    def tearDown(self): soat.KEEP_FRAMES = self.keep
+
+    def test_a_clip_that_keeps_failing_is_refilmed_then_rested_without_touching_its_picture(self):
+        state, seeds = {"bai002a-F": {"md5": "f", "ok": True}}, {}
+        for i in range(4):
+            soat.record(state, seeds, "bai002a-c2", f"m{i}", ["x"], {"bai002a-F", "bai002a-c2"})
+        self.assertEqual(seeds, {"bai002a-c2": soat.SEED + 3 * soat.STEP})
+        self.assertEqual(state["bai002a-F"], {"md5": "f", "ok": True})
+        self.assertTrue(state["bai002a-c2"]["review"])
+
+    def test_a_failed_picture_is_marked_and_stays(self):
+        state, seeds = {}, {}
+        soat.record(state, seeds, "bai002a-F", "m1", ["thừa người"], {"bai002a-F"})
+        self.assertEqual((seeds, state["bai002a-F"]["bo_qua"]), ({}, ["thừa người"]))
+        self.assertFalse(state["bai002a-F"].get("review"))
+
+    def test_resting_items_woken_later_do_not_redraw_a_picture(self):
+        state, seeds = {"bai002a-F": {"ok": False, "md5": "f", "review": True, "review_at": 0}}, {}
+        self.assertEqual(soat.retry_reviews(state, seeds, {"bai002a-F"}, 10**9), 0)
+        self.assertEqual((seeds, state["bai002a-F"]["md5"]), ({}, "f"))
+
+
 class EscalationTest(unittest.TestCase):
     """07/12: hết lượt đổi hạt giống mà vẫn đứng im hơn 3 tiếng. Giờ: lượt cuối đổi cả khung nguồn, rồi mới gọi người, và gọi to."""
 

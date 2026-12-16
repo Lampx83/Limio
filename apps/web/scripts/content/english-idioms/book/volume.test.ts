@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { bookLinkTarget } from "../../../../src/lib/bookLinks";
 import { readVolume } from "./content";
+import { sourceCell } from "./layout";
 import { renderVolume, volumeData, volumeReadingPages } from "./volume";
 
 const source = JSON.parse(readFileSync(join(__dirname, "source/book1.json"), "utf8"));
@@ -302,3 +303,70 @@ describe("dàn trang Book 1", () => {
     expect(reading.filter((p) => !p.trim())).toEqual([]);
   });
 });
+
+describe("bìa các Book sau theo đúng bìa Book 1 (thầy 16/12/2026)", () => {
+  const coverOf = (number: number, has: (art: string) => boolean) => renderVolume({ ...volume, number }, qr, has).split('<section class="page ')[1]!;
+
+  it("Book có tranh bìa riêng (art-cover.webp) thì dùng tranh đó, cùng khung tranh với Book 1", () => {
+    const cover = coverOf(2, () => true);
+    expect(cover).toContain('class="plate whole" src="assets/art-cover.webp"');
+    expect(cover).not.toContain("plate wide");
+  });
+
+  it("chưa có tranh bìa riêng thì tạm lấy tranh thành ngữ; Book 1 vẫn là tranh Grandpa Arthur", () => {
+    expect(coverOf(2, () => false)).toContain("plate wide");
+    expect(coverOf(1, () => true)).toContain('class="plate" src="assets/art-frontis.webp"');
+  });
+});
+
+describe("câu điền từ của Book 2 trở đi là cả câu văn", () => {
+  it("lấy đáp án từ lựa chọn đúng khi đề là câu, không phải thành ngữ khuyết chữ", () => {
+    const changed = structuredClone(source);
+    const q = changed.quizzes[0].questions.find((x: { key: string }) => x.key.endsWith("-g2"));
+    q.prompt = "Fill in the missing part of the idiom (one word, no capitalization):\nHe is completely ____ shape.";
+    q.options = [{ label: "out", isCorrect: true }];
+    const fill = readVolume(changed).lessons[0]!.quiz.fills[1]!;
+    expect([fill.stem, fill.answer]).toEqual(["He is completely ____ shape.", "out"]);
+  });
+
+  it("đề ghi thành ngữ khác với tên trong bài (the ____ is ticking) thì vẫn lấy đáp án đúng của câu", () => {
+    const changed = structuredClone(source);
+    const q = changed.quizzes[0].questions.find((x: { key: string }) => x.key.endsWith("-g2"));
+    q.prompt = "Fill in the missing part of the idiom (one word, no capitalization):\nthe ____ is ticking";
+    q.options = [{ label: "clock", isCorrect: true }];
+    expect(readVolume(changed).lessons[0]!.quiz.fills[1]!.answer).toBe("clock");
+  });
+});
+
+describe("thành ngữ chưa có nguồn đọc thêm", () => {
+  it("trang nguồn dẫn tới trang TÌM KIẾM của Wiktionary và ghi rõ là tìm, không giả làm trang mục từ", () => {
+    const cell = sourceCell({ name: "the rumor mill", origin: null } as never, qr);
+    expect(cell).toContain("https://en.wiktionary.org/w/index.php?search=the%20rumor%20mill");
+    expect(cell).toContain("<b>Search Wiktionary</b>"); // nhãn ngắn: tên cụm đã ở đầu ô, nhãn dài làm tràn trang (Book 8, trang 181)
+  });
+});
+
+describe("Book ít bài", () => {
+  it("Book chỉ có hai bài (Book 36) vẫn dựng được trang và dữ liệu", () => {
+    const two = structuredClone(source);
+    two.lessons = two.lessons.slice(0, 3); // «Start here» + 2 bài
+    two.volume = { ...two.volume, number: 36 }; // Book 1 có tranh bìa riêng nên không lộ lỗi
+    two.quizzes = two.quizzes.slice(0, 2);
+    const volume = readVolume(two);
+    expect(volume.lessons).toHaveLength(2);
+    expect(() => volumeData(volume)).not.toThrow();
+    expect(() => renderVolume(volume, () => "", () => true)).not.toThrow();
+  });
+});
+
+describe("trang đoán nghĩa", () => {
+  it("có từ hai nghĩa dài thì bảng nối thu gọn (Book 19 trang 49 tràn 9 px)", () => {
+    const volume = readVolume(source);
+    const page = () => renderVolume(volume, () => "", () => true);
+    expect(page()).not.toContain('class="match long"');
+    const choices = volume.lessons[0]!.lesson.guess.choices;
+    for (const i of [0, 1]) choices[i]!.meaning = "to try to match the lifestyle or possessions of your neighbours or friends so as not to seem poorer";
+    expect(page()).toContain('class="match long"');
+  });
+});
+
