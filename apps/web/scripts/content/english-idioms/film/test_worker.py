@@ -812,10 +812,18 @@ class StrictCheckBeforeFilming(unittest.TestCase):
         worker.soat.strict_faults = lambda path: faults
         with contextlib.redirect_stdout(io.StringIO()): self.assertTrue(worker.kiem_truoc_quay(self.CLIP))
 
-    def test_a_picture_the_old_questions_passed_is_still_skipped_when_the_strict_one_fails_it(self):
+    def test_a_picture_the_strict_question_doubts_is_not_filmed_but_stays_passed(self):
+        """Video web dựng từ ảnh chỉ nhận khung `ok` (build_anh.passed): nghi ngờ thì không quay, không được đánh trượt."""
         self.check(["con vật có tay người"])
-        self.assertEqual(worker.verdicts[self.FRAME]["bo_qua"], ["con vật có tay người"])
+        entry = worker.verdicts[self.FRAME]
+        self.assertEqual((entry["ok"], entry["nghi"]), (True, ["con vật có tay người"]))
+        self.assertNotIn("bo_qua", entry)
         self.assertTrue(worker.awaiting_review(self.CLIP))
+
+    def test_a_doubted_picture_is_not_asked_about_again(self):
+        self.check(["con vật có tay người"])
+        worker.soat.strict_faults = lambda path: self.fail("hỏi lại ảnh đã nghi")
+        with contextlib.redirect_stdout(io.StringIO()): self.assertTrue(worker.kiem_truoc_quay(self.CLIP))
 
     def test_a_picture_passing_both_may_be_filmed(self):
         self.check([])

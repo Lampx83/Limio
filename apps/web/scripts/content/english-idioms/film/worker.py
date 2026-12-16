@@ -751,14 +751,17 @@ def kiem_truoc_quay(key):
     """Thầy 16/12/2026: kiểm ảnh ngay trước khi quay; lỗi thì bỏ qua cảnh, không vẽ lại. False là máy soát không chạy được."""
     frame = needs(key)
     entry = verdicts.get(frame) or {}
-    if not soat.passed(frame, verdicts, md5) or entry.get("human") or entry.get(SOAT_KY) == entry.get("md5"): return True
-    try: problems = soat_anh(frame)[0] or soat.strict_faults(path_of(frame))
+    if not soat.passed(frame, verdicts, md5) or entry.get("human") or entry.get("md5") in (entry.get(SOAT_KY), entry.get("nghi_md5")): return True
+    try:
+        problems = soat_anh(frame)[0]
+        doubts = [] if problems else soat.strict_faults(path_of(frame))
     except Exception as e:
         print("không kiểm được ảnh", frame, f"{type(e).__name__}: {e}"[:300], flush=True); return False
     if problems: entry.update(ok=False, problems=problems, bo_qua=problems)
+    elif doubts: entry.update(nghi_md5=entry["md5"], nghi=doubts)          # không quay; vẫn «đạt» để dựng video từ ảnh
     else: entry[SOAT_KY] = entry["md5"]
     save(SOAT, verdicts)
-    print("kiểm trước khi quay", frame, "; ".join(problems) or "đạt", flush=True)
+    print("kiểm trước khi quay", frame, "; ".join(problems or doubts) or "đạt", flush=True)
     return True
 
 
