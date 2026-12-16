@@ -19,5 +19,16 @@ class Crop(unittest.TestCase):
         self.assertGreater(left, 0)
 
 
+class Grade(unittest.TestCase):
+    def test_grade_softens_saturation_and_warms_without_changing_size(self):
+        from PIL import Image
+        im = Image.new("RGB", (4, 4), (40, 120, 220))
+        out = b.warm_grade(im)
+        self.assertEqual(out.size, im.size)
+        r, g, bl = out.getpixel((0, 0))
+        self.assertGreater(r, 40)          # bớt xanh lạnh
+        self.assertLess(bl - r, 220 - 40)  # bớt chênh sắc
+
+
 if __name__ == "__main__":
     unittest.main()

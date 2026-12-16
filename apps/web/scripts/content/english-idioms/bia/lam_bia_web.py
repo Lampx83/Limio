@@ -1,4 +1,4 @@
-"""Bìa đã chọn (PNG khổ dọc 3:4, tên book-<n>.png) thành tranh bìa trên kệ web: public/brand/idioms/covers/book-<n>-v4.webp, 900×1054.
+"""Bìa đã chọn (PNG khổ dọc 3:4, tên book-<n>.png) thành tranh bìa trên kệ web: public/brand/idioms/covers/book-<n>-v6.webp, 900×1054.
 
     python3 lam_bia_web.py <thư mục PNG> <thư mục covers>
 
@@ -8,12 +8,19 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageEnhance
 
 from vay_muc import recolor_splatters
 
 W, H = 900, 1054
-VERSION = 5  # = IDIOMS_COVER_VERSION trong src/lib/idiomsLanding.ts
+VERSION = 6  # = IDIOMS_COVER_VERSION trong src/lib/idiomsLanding.ts
+
+
+def warm_grade(im, sat=0.82, tint=(1.0, 0.975, 0.92), gain=1.04):
+    """Làm màu tranh ấm và dịu hơn một chút để các Book sau cùng tông với bìa Book 1 (giấy cũ, màu nước nhạt), không đổi nét vẽ."""
+    arr = np.asarray(ImageEnhance.Color(im.convert("RGB")).enhance(sat)).astype(float)
+    return Image.fromarray(np.clip(arr * np.array(tint) * gain, 0, 255).astype("uint8"))
 
 
 def crop_box(width, height, top_bias=0.35):
@@ -29,7 +36,7 @@ def main(src, out):
     for path in sorted(Path(src).glob("book-*.png")):
         n = int(re.match(r"book-(\d+)\.png", path.name).group(1))
         im = recolor_splatters(Image.open(path))   # vẩy mực theo màu tranh (vay_muc.py)
-        im.crop(crop_box(*im.size)).resize((W, H), Image.LANCZOS).save(Path(out) / f"book-{n}-v{VERSION}.webp", quality=88, method=6)
+        warm_grade(im.crop(crop_box(*im.size)).resize((W, H), Image.LANCZOS)).save(Path(out) / f"book-{n}-v{VERSION}.webp", quality=88, method=6)
         print("book", n, im.size)
 
 
