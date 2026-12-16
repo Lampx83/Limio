@@ -55,6 +55,9 @@ export const IDIOMS_COVER_ART: ReadonlySet<number> = new Set<number>([2, 3, 4, 5
 export const IDIOMS_COVER_VERSION = 7;
 export const idiomsCoverArt = (n: number): string | null => (IDIOMS_COVER_ART.has(n) ? `/brand/idioms/covers/book-${n}-v${IDIOMS_COVER_VERSION}.webp` : null);
 
+/** Địa chỉ đọc sách lật: Book 1 giữ đường cũ (đã in trong sách), Book n ở /read/english-idioms-n. */
+export const idiomsReadPath = (n: number): string => (n === 1 ? "/read/english-idioms" : `/read/english-idioms-${n}`);
+
 /** Trang bìa sách lật đã dựng (Book 2–36, 16/12/2026): kệ hiện đúng trang bìa như Book 1 nên cả kệ đồng nhất. Dựng lại bìa thì tăng số phiên bản. */
 export const idiomsCoverPage = (n: number): string | null => (n >= 2 && n <= 36 ? `/brand/idioms/covers/page-${n}-v1.jpg` : null);
 
@@ -116,6 +119,8 @@ export interface IdiomsCopy {
   intro: string;
   start: string;
   readBook: string;
+  /** Nút đọc dưới từng cuốn trên kệ; `{n}` là số Book. */
+  readNth: string;
   stats: Array<{ n: string; label: string }>;
   insideTitle: string;
   insideSub: string;
@@ -143,7 +148,6 @@ export interface IdiomsCopy {
   booksTitle: string;
   booksSub: string;
   bookOpen: string;
-  bookSoon: string;
   collection: string;
   tasteTitle: string;
   tasteSub: string;
@@ -183,6 +187,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       "Every Book teaches thirty idioms in five lessons. Each idiom comes with a picture, a short film, audio you can repeat, and a quiz, so the phrase sticks. Everything online is free.",
     start: "Start free",
     readBook: "Read Book 1",
+    readNth: "Read Book {n}",
     stats: [
       { n: "30", label: "idioms in every Book" },
       { n: "5", label: "lessons per Book" },
@@ -221,9 +226,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       arLive: "Playing",
     },
     booksTitle: "The Collections",
-    booksSub: "Five Books in every Collection, thirty-five Books in all. Start with Book 1; the next Books are on the way.",
+    booksSub: "Five Books in every Collection, thirty-five Books in all. Every Book is open to read online. Start with Book 1.",
     bookOpen: "Open now",
-    bookSoon: "Coming soon",
     collection: "Collection",
     tasteTitle: "A taste of Book 1",
     tasteSub: "Every idiom has its own hand-drawn picture. Here are six of the thirty.",
@@ -392,6 +396,7 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       "Mỗi Book dạy ba mươi thành ngữ trong năm bài. Mỗi thành ngữ có tranh, phim ngắn, audio để nhắc lại và bài kiểm tra, để bạn nhớ lâu. Mọi thứ trực tuyến đều miễn phí.",
     start: "Học miễn phí",
     readBook: "Đọc Book 1",
+    readNth: "Đọc Book {n}",
     stats: [
       { n: "30", label: "thành ngữ mỗi Book" },
       { n: "5", label: "bài mỗi Book" },
@@ -430,9 +435,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
       arLive: "Đang chiếu",
     },
     booksTitle: "Các Bộ sách",
-    booksSub: "Mỗi Bộ năm Book, tất cả ba mươi lăm Book. Bắt đầu với Book 1; các Book tiếp theo đang được làm.",
+    booksSub: "Mỗi Bộ năm Book, tất cả ba mươi lăm Book. Book nào cũng đọc được trực tuyến. Bắt đầu với Book 1.",
     bookOpen: "Mở học ngay",
-    bookSoon: "Sắp ra mắt",
     collection: "Bộ",
     tasteTitle: "Nếm thử Book 1",
     tasteSub: "Mỗi thành ngữ có một bức tranh vẽ tay riêng. Đây là sáu trong ba mươi bức.",
