@@ -14,12 +14,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
 from vidgen import call
 
-OUT = os.path.expanduser("~/idiom-film/bia-v5")
+OUT = os.path.expanduser(os.environ.get("BIA_OUT", "~/idiom-film/bia-v5"))
+CANDS = int(os.environ.get("CANDS", "3"))      # số bìa ứng viên mỗi Book (3 = cả ba khung)
 COVER = os.environ.get("BIA1", os.path.expanduser("~/limio-test/b-auto-86/assets/art-frontis.webp"))
 LIB = os.path.join(OUT, "thu-vien.json")
 
 LOOK = ("Painted exactly in the style of the reference picture: a vintage storybook illustration with strong dark brown ink outlines and dense fine cross hatching, "
-        "deep saturated watercolor colours, small dark ink splatters around a ragged painted edge, warm cream paper, everything sharp and detailed. "
+        "deep saturated watercolor colours, small dark ink splatters around a ragged painted edge, warm cream paper. "
+        "A hand-drawn ink and watercolour illustration, not a photograph: no camera effects, no depth of field, no lens blur, no bokeh, no soft focus. "
+        "The background is drawn with the same dark ink outlines, cross hatching and flat watercolour washes as the characters, and every part of the picture is equally crisp and detailed. "
         "Portrait cover composition, the painting fills the page with a ragged painted edge, no frame, no border. No text, no letters, no words anywhere.")
 ROSIE = "the same little girl as in the reference picture (curly auburn hair, a green hair band, a red and white striped top and brown corduroy dungarees)"
 WHO = {
@@ -64,7 +67,7 @@ def candidates(book):
     """Ba khung phim của Book, ở ba bài khác nhau cho khác cảnh (chữ a–f là thành ngữ trong bài; F, T, P, den là các khung của một thành ngữ)."""
     first = 5 * (book - 1) + 1
     picks = [(first + 0, "b", "F"), (first + 2, "d", "F"), (first + 4, "a", "den")]
-    return [f"bai{600 + n}{x}-{k}" for n, x, k in picks]
+    return [f"bai{600 + n}{x}-{k}" for n, x, k in picks][:CANDS]
 
 
 def describe(key):

@@ -13,7 +13,7 @@ from PIL import Image
 from vay_muc import recolor_splatters
 
 W, H = 900, 1054
-VERSION = 4  # = IDIOMS_COVER_VERSION trong src/lib/idiomsLanding.ts
+VERSION = 5  # = IDIOMS_COVER_VERSION trong src/lib/idiomsLanding.ts
 
 
 def crop_box(width, height, top_bias=0.35):
