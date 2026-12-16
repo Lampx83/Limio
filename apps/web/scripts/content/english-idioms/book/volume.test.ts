@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { bookLinkTarget } from "../../../../src/lib/bookLinks";
 import { readVolume } from "./content";
+import { sourceCell } from "./layout";
 import { renderVolume, volumeData, volumeReadingPages } from "./volume";
 
 const source = JSON.parse(readFileSync(join(__dirname, "source/book1.json"), "utf8"));
@@ -300,5 +301,39 @@ describe("dàn trang Book 1", () => {
     expect(all).not.toMatch(/<svg|qr-url|class="runhead"|<div class="answers">/);
     expect(all).toContain('data-quiz="603"');
     expect(reading.filter((p) => !p.trim())).toEqual([]);
+  });
+});
+
+describe("bìa các Book sau theo đúng bìa Book 1 (thầy 16/12/2026)", () => {
+  const coverOf = (number: number, has: (art: string) => boolean) => renderVolume({ ...volume, number }, qr, has).split('<section class="page ')[1]!;
+
+  it("Book có tranh bìa riêng (art-cover.webp) thì dùng tranh đó, cùng khung tranh với Book 1", () => {
+    const cover = coverOf(2, () => true);
+    expect(cover).toContain('class="plate whole" src="assets/art-cover.webp"');
+    expect(cover).not.toContain("plate wide");
+  });
+
+  it("chưa có tranh bìa riêng thì tạm lấy tranh thành ngữ; Book 1 vẫn là tranh Grandpa Arthur", () => {
+    expect(coverOf(2, () => false)).toContain("plate wide");
+    expect(coverOf(1, () => true)).toContain('class="plate" src="assets/art-frontis.webp"');
+  });
+});
+
+describe("câu điền từ của Book 2 trở đi là cả câu văn", () => {
+  it("lấy đáp án từ lựa chọn đúng khi đề là câu, không phải thành ngữ khuyết chữ", () => {
+    const changed = structuredClone(source);
+    const q = changed.quizzes[0].questions.find((x: { key: string }) => x.key.endsWith("-g2"));
+    q.prompt = "Fill in the missing part of the idiom (one word, no capitalization):\nHe is completely ____ shape.";
+    q.options = [{ label: "out", isCorrect: true }];
+    const fill = readVolume(changed).lessons[0]!.quiz.fills[1]!;
+    expect([fill.stem, fill.answer]).toEqual(["He is completely ____ shape.", "out"]);
+  });
+});
+
+describe("thành ngữ chưa có nguồn đọc thêm", () => {
+  it("trang nguồn dẫn tới trang TÌM KIẾM của Wiktionary và ghi rõ là tìm, không giả làm trang mục từ", () => {
+    const cell = sourceCell({ name: "the rumor mill", origin: null } as never, qr);
+    expect(cell).toContain("https://en.wiktionary.org/w/index.php?search=the%20rumor%20mill");
+    expect(cell).toContain("Search Wiktionary: the rumor mill");
   });
 });

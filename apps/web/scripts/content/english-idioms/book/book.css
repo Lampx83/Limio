@@ -475,6 +475,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .cover-label::before { content: ""; position: absolute; inset: 3mm; border: 0.25mm solid #b0853a; }
 .cover-label .plate { position: absolute; left: 8mm; top: 8mm; width: 120.5mm; height: 132mm; object-fit: cover; object-position: 50% 22%; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 66% 54% at 50% 46%, #000 52%, transparent 98%); mask-image: radial-gradient(ellipse 66% 54% at 50% 46%, #000 52%, transparent 98%); }
 .cover-label .plate.wide { top: 26mm; height: 100mm; }
+/* tranh bìa đã mờ dần sẵn (kênh alpha theo hình bìa Book 1): không đè thêm mặt nạ, không cắt */
+.cover-label .plate.whole { object-fit: contain; object-position: 50% 50%; mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
 .cover-ttl { position: absolute; top: 146mm; left: 0; right: 0; text-align: center; }
 .cover-ttl h1 { font: 400 30pt/1.05 var(--display); color: var(--ti); }
 .cover-rule { display: block; position: relative; width: 30mm; height: 0.3mm; margin: 4mm auto; background: #b0853a; }

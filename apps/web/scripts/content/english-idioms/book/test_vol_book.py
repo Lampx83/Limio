@@ -1,0 +1,66 @@
+import unittest
+
+import vol_book as v
+
+LESSON = {"title": "Lesson 6 · Shopping", "items": [
+    {"payload": {"html": '<h3>1. foot the bill</h3><img src="/api/a.webp" alt="foot the bill"><img src="/api/a-og.webp" alt="The foot at the bottom">'}},
+    {"payload": {"html": '<h3>2. don&#39;t cry</h3><img src="/api/b.webp" alt="don&#39;t cry"><img src="/api/b-og.webp" alt="Milk">'}},
+]}
+
+
+class Pictures(unittest.TestCase):
+    def test_each_idiom_takes_the_picture_named_after_it_not_the_origin_one(self):
+        self.assertEqual(v.pictures(LESSON), [(1, "foot the bill", "/api/a.webp"), (2, "don't cry", "/api/b.webp")])
+
+    def test_a_caption_starting_with_illustration_still_names_the_idiom(self):
+        l = {"title": "Lesson 101 · X", "items": [{"payload": {"html": '<h3>1. strike it rich</h3><img src="/api/c.webp" alt="Illustration: strike it rich">'}}]}
+        self.assertEqual(v.pictures(l), [(1, "strike it rich", "/api/c.webp")])
+
+    def test_lesson_number_comes_from_the_title(self):
+        self.assertEqual(v.lesson_number(LESSON), 6)
+
+    def test_an_idiom_without_its_picture_is_reported_not_guessed(self):
+        bad = {"title": "Lesson 7 · Work", "items": [{"payload": {"html": "<h3>1. nine to five</h3>"}}]}
+        self.assertEqual(v.pictures(bad), [(1, "nine to five", None)])
+
+
+class Cache(unittest.TestCase):
+    def test_a_picture_already_copied_in_is_used_without_calling_the_web(self):
+        import os, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "x.webp"), "wb").write(b"img")
+            dest = os.path.join(d, "6-1.webp")
+            v.fetch("/api/lesson-media/images/x.webp", dest, cache=d)
+            self.assertEqual(open(dest, "rb").read(), b"img")
+
+
+class Family(unittest.TestCase):
+    MAIN = '<div data-nha-rosie="1"><h2 id="muc-ai">A</h2><p>a</p><h2 id="muc-lam-quen-voi-nha-rosie">Family</h2><p>people</p><h2 id="muc-thanh-ngu">C</h2></div>'
+    BOOK_N = '<div><h2 id="muc-ai">A</h2><p>a2</p><h2 id="muc-thanh-ngu">C</h2><p>c</p></div>'
+
+    def test_a_start_here_without_rosies_family_gets_the_section_from_book_1(self):
+        intro = {"title": "Start here · x", "items": [{"payload": {"html": self.BOOK_N}}]}
+        donor = {"items": [{"payload": {"html": self.MAIN}}]}
+        got = v.with_family(intro, donor)["items"][0]["payload"]["html"]
+        self.assertIn('data-nha-rosie', got)
+        self.assertLess(got.index("<p>a2</p>"), got.index("muc-lam-quen-voi-nha-rosie"))
+        self.assertLess(got.index("<p>people</p>"), got.index('id="muc-thanh-ngu"'))
+
+    def test_a_start_here_that_already_has_it_is_left_alone(self):
+        intro = {"items": [{"payload": {"html": self.MAIN}}]}
+        self.assertEqual(v.with_family(intro, {"items": []}), intro)
+
+
+class Intro(unittest.TestCase):
+    def test_book_without_start_here_borrows_one(self):
+        book = {"volume": {"number": 36}, "lessons": [{"title": "Lesson 176 · Choices"}], "quizzes": []}
+        spare = {"title": "Start here · How to learn"}
+        self.assertEqual([l["title"] for l in v.with_intro(book, spare)["lessons"]], ["Start here · How to learn", "Lesson 176 · Choices"])
+
+    def test_book_with_start_here_is_left_alone(self):
+        book = {"lessons": [{"title": "Start here · x"}, {"title": "Lesson 1 · y"}]}
+        self.assertEqual(v.with_intro(book, {"title": "Start here · other"}), book)
+
+
+if __name__ == "__main__":
+    unittest.main()

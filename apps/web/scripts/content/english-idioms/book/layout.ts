@@ -635,8 +635,9 @@ function notesPage(book: Book): Page {
 }
 
 export function sourceCell(idiom: Idiom, qr: Qr) {
-  const s = idiom.origin?.sources[0] ?? lookupOf(idiom.name);
-  if (!s) throw new Error(`«${idiom.name}» chưa có link đọc thêm`);
+  // cụm chưa có hộp nguồn gốc và chưa khai ở lookups.json (nhiều Book sau): dẫn tới trang TÌM KIẾM Wiktionary, ghi rõ là tìm
+  const s = idiom.origin?.sources[0] ?? lookupOf(idiom.name) ??
+    { label: `Search Wiktionary: ${idiom.name}`, url: `https://en.wiktionary.org/w/index.php?search=${encodeURIComponent(idiom.name)}` };
   return `<div class="source-cell"><h3>${idiom.name}</h3><a class="source" href="${esc(s.url)}" target="_blank" rel="noopener" data-link="${esc(s.url)}"><span class="qr-code">${qr(s.url)}<span class="qr-play">${OPEN_ICON}<b>Open</b></span></span><span class="source-text"><b>${esc(s.label)}</b></span></a></div>`;
 }
 

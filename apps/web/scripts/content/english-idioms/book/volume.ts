@@ -37,17 +37,19 @@ export const AUTHOR = `${AUTHORS.slice(0, -1).join(", ")} and ${AUTHORS.at(-1)}`
 export const THANKS = ["Tin &amp; Zin"];
 const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
-function cover(volume: Volume): Page {
-  // Book 1 có tranh vẽ riêng; Book khác tạm lấy tranh thành ngữ đầu của bài giữa cho đến khi có tranh vẽ riêng
+function cover(volume: Volume, has: Has): Page {
+  // Book 1 có tranh vẽ riêng; Book khác dùng tranh bìa trên kệ web (art-cover.webp, lam_bia_web.py, đã mờ dần đúng hình bìa Book 1:
+  // thầy 16/12/2026 «cần có sự đồng nhất»); chưa có thì tạm lấy tranh thành ngữ đầu của bài giữa
   const own = volume.number === 1;
+  const drawn = !own && has("cover");
   // Bìa chỉ còn tranh, tên bộ và tên Book: tên tác giả và mã QR bỏ khỏi bìa, mã QR sang trang 2 (thầy 08/12/2026)
-  const hero = own ? "assets/art-frontis.webp" : pictureOf(volume.lessons[2]!, 1);
+  const hero = own ? "assets/art-frontis.webp" : drawn ? "assets/art-cover.webp" : pictureOf(volume.lessons[2]!, 1);
   return {
     cls: `cloth cloth${((volume.number - 1) % COVER_CLOTHS) + 1}`,
     folio: false,
     frame: false,
     art: `${coverWall(volume)}
-      <div class="cover-label"><img class="plate${own ? "" : " wide"}" src="${hero}" alt="">
+      <div class="cover-label"><img class="plate${own ? "" : drawn ? " whole" : " wide"}" src="${hero}" alt="">
         <div class="cover-ttl"><h1>English Idioms</h1><i class="cover-rule"></i><p>${bookName(volume)}: ${esc(volume.name)}</p></div></div>`,
   };
 }
@@ -365,7 +367,7 @@ function pagesOf(volume: Volume, qr: Qr, has: Has): Page[] {
   const first = volume.lessons[0]!;
   // phần đầu sách có số trang lẻ để trang mở bài nằm bên trái và mỗi cụm trải trên hai trang đối nhau
   const front = [
-    cover(volume),
+    cover(volume, has),
     frontisQrPage(qr, has),
     titlePage(volume),
     imprintPage(volume),
