@@ -19,6 +19,11 @@ import TabBlurWarning from "./exam/TabBlurWarning";
 import MultiTabDetector from "./exam/MultiTabDetector";
 import SubmitReviewModal from "./exam/SubmitReviewModal";
 import { QUESTION_CARD_CLASS, QuestionNumber, QuestionSetHeader } from "./exam/QuestionChrome";
+import ExamRoomFrame from "./exam/ExamRoomFrame";
+import QuestionRail from "./exam/QuestionRail";
+import FlagButton from "./exam/FlagButton";
+import { useExamRoomPrefs } from "./exam/useExamRoomPrefs";
+import { shouldUseRoomFrame } from "@/lib/examRoomFrame";
 
 interface TiptapDoc {
   type: "doc";
@@ -330,6 +335,8 @@ export default function ExamPlayer(props: Props) {
   }, [props.passages, passageQuestionMap, standaloneQuestions]);
 
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  // Câu thí sinh đang làm trong bước hiện tại (bước đoạn nghe có thể mang cả chục câu): để cột số câu chỉ tô MỘT câu.
+  const [focusQid, setFocusQid] = useState<string | null>(null);
 
   // Autosave queue — per-question latest-write-wins debounce.
   const pendingTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
@@ -854,6 +861,9 @@ export default function ExamPlayer(props: Props) {
 
   // Build palette items in display order, with continuous numbering across
   // passages + standalone (1..N). Each item knows which step contains it.
+  // Khung phòng thi mới (thi thử): ★ và cỡ chữ ở trình duyệt. Đề khác giữ giao diện cũ.
+  const useFrame = shouldUseRoomFrame(props);
+  const prefs = useExamRoomPrefs(props.attemptId);
   const paletteItems = useMemo(() => {
     const items: Array<{
       questionId: string;
@@ -862,6 +872,7 @@ export default function ExamPlayer(props: Props) {
       groupLabel: string;
       answered: boolean;
       active: boolean;
+      flagged: boolean;
       stepIndex: number;
     }> = [];
     let n = 1 + (props.mock?.numberOffset ?? 0);
@@ -875,6 +886,7 @@ export default function ExamPlayer(props: Props) {
             groupLabel: props.mock ? props.mock.sections[props.mock.activeIndex]!.title : `Phần ${step.passageIndex + 1}`,
             answered: isAnswered(answers[qid] ?? null),
             active: stepIndex === currentStepIndex,
+            flagged: prefs.flags.has(qid),
             stepIndex,
           });
         }
@@ -886,18 +898,27 @@ export default function ExamPlayer(props: Props) {
           groupLabel: "Câu độc lập",
           answered: isAnswered(answers[step.questionId] ?? null),
           active: stepIndex === currentStepIndex,
+          flagged: prefs.flags.has(step.questionId),
           stepIndex,
         });
       }
     });
     return items;
-  }, [steps, answers, currentStepIndex, props.mock?.numberOffset]);
+  }, [steps, answers, currentStepIndex, props.mock?.numberOffset, prefs.flags]);
+
+  // Cột số câu: trong bước đang mở chỉ tô câu đang làm (mặc định câu đầu của bước), không tô cả bước.
+  const railItems = useMemo(() => {
+    const inStep = paletteItems.filter((i) => i.active);
+    const current = inStep.find((i) => i.questionId === focusQid)?.questionId ?? inStep[0]?.questionId;
+    return paletteItems.map((i) => ({ ...i, active: i.questionId === current }));
+  }, [paletteItems, focusQid]);
 
   const jumpToQuestion = useCallback(
     (questionId: string) => {
       const target = paletteItems.find((i) => i.questionId === questionId);
       if (!target) return;
       setCurrentStepIndex(target.stepIndex);
+      setFocusQid(questionId);
       // Scroll question into view (relevant for passage steps with multiple Qs).
       setTimeout(() => {
         document
@@ -918,20 +939,60 @@ export default function ExamPlayer(props: Props) {
           // Phiếu Khảo sát không có điểm (docs/tieu-chi/de-thi-khao-sat.md AC6).
           points={props.survey ? undefined : q.points}
           right={
-            isAnswered(answers[q.id] ?? null) ? (
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Đã trả lời</span>
-            ) : null
+            <span className="flex items-center gap-1">
+              {isAnswered(answers[q.id] ?? null) ? (
+                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Đã trả lời</span>
+              ) : null}
+              {useFrame && <FlagButton n={num} flagged={prefs.flags.has(q.id)} onToggle={() => prefs.toggle(q.id)} />}
+            </span>
           }
         />
         <ExamQuestion
           question={q}
           value={answers[q.id] ?? null}
-          onChange={(v) => onChange(q.id, v)}
+          onChange={(v) => {
+            setFocusQid(q.id);
+            onChange(q.id, v);
+          }}
           optionOrder={optionOrder[q.id]}
         />
       </div>
     );
   };
+
+  const mockHeaderEl = props.mock ? (
+        <MockHeader
+          mock={props.mock}
+          title={props.exam.title}
+          saveBadge={<SaveBadge state={saveState} />}
+          onClaim={saveState === "stale" ? claimSession : undefined}
+          sectionRemaining={`${String(sMin).padStart(2, "0")}:${String(sSec).padStart(2, "0")}`}
+          sectionDanger={sectionDanger}
+          totalRemaining={`${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`}
+          totalDanger={timerDanger}
+          isLast={isLastSection}
+          exitHref={props.exitHref}
+          busy={submitting || endingSection}
+          onEnd={() => (isLastSection ? setReviewOpen(true) : setSectionConfirmOpen(true))}
+        />
+  ) : null;
+  const errorEl = error ? (
+      <div className="mb-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        {error}
+      </div>
+  ) : null;
+  const stepNavEl = (
+  <StepNav
+    current={currentStepIndex}
+    total={steps.length}
+    onPrev={() => setCurrentStepIndex((i) => Math.max(0, i - 1))}
+    onNext={() => setCurrentStepIndex((i) => Math.min(steps.length - 1, i + 1))}
+    onSubmit={() => (props.mock && !isLastSection ? setSectionConfirmOpen(true) : setReviewOpen(true))}
+    submitLabel={props.mock && !isLastSection ? "Nộp phần này" : props.survey ? "Nộp phiếu" : "Nộp bài"}
+    unansweredCount={paletteItems.filter((p) => !p.answered).length}
+    submitting={submitting}
+  />
+  );
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6">
@@ -1017,6 +1078,7 @@ export default function ExamPlayer(props: Props) {
         onJump={jumpToQuestion}
         section={props.mock ? { title: props.mock.sections[props.mock.activeIndex]!.title, isLast: true } : undefined}
         survey={props.survey}
+        flaggedIds={useFrame ? prefs.flags : undefined}
       />
       {props.mock && (
         <SubmitReviewModal
@@ -1027,92 +1089,89 @@ export default function ExamPlayer(props: Props) {
           onConfirm={() => void endSection()}
           onJump={jumpToQuestion}
           section={{ title: props.mock.sections[props.mock.activeIndex]!.title, isLast: false }}
+          flaggedIds={useFrame ? prefs.flags : undefined}
         />
       )}
-      {/* Sticky header strip — palette + timer + submit always visible. */}
-      <div className={`exam-sticky-strip sticky ${props.mock ? "top-0" : "top-[74px]"} z-20 -mx-4 mb-4 border-b border-default bg-white/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-white/80`}>
-        {props.mock && (
-          <MockHeader
-            mock={props.mock}
-            title={props.exam.title}
-            saveBadge={<SaveBadge state={saveState} />}
-            onClaim={saveState === "stale" ? claimSession : undefined}
-            sectionRemaining={`${String(sMin).padStart(2, "0")}:${String(sSec).padStart(2, "0")}`}
-            sectionDanger={sectionDanger}
-            totalRemaining={`${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`}
-            totalDanger={timerDanger}
-            isLast={isLastSection}
-            exitHref={props.exitHref}
-            busy={submitting || endingSection}
-            onEnd={() => (isLastSection ? setReviewOpen(true) : setSectionConfirmOpen(true))}
-          />
-        )}
-        {!props.mock && (
-        <header className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-lg font-semibold leading-tight">{props.exam.title}</h1>
-            <p className="text-xs text-faint">
-              Trạng thái lưu: <SaveBadge state={saveState} />
-              {saveState === "stale" && (
+      {useFrame ? (
+        <ExamRoomFrame
+          top={
+            <>
+              {mockHeaderEl}
+            </>
+          }
+          rail={(close) => <QuestionRail items={railItems} onJump={jumpToQuestion} onAfterJump={close} />}
+          fontSize={prefs.fontSize}
+          onFontSize={prefs.setFontSize}
+        >
+          {!props.survey && (
+            <p className="mb-2 text-xs font-medium text-danger-700">
+              Không rời khỏi trang thi. Mọi lần rời trang đều được ghi lại.
+            </p>
+          )}
+          {errorEl}
+          {renderStep(steps[currentStepIndex])}
+          {stepNavEl}
+        </ExamRoomFrame>
+      ) : (
+        <>
+          {/* Sticky header strip — palette + timer + submit always visible. */}
+          <div className={`exam-sticky-strip sticky ${props.mock ? "top-0" : "top-[74px]"} z-20 -mx-4 mb-4 border-b border-default bg-white/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-white/80`}>
+            {mockHeaderEl}
+            {!props.mock && (
+            <header className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 className="text-lg font-semibold leading-tight">{props.exam.title}</h1>
+                <p className="text-xs text-faint">
+                  Trạng thái lưu: <SaveBadge state={saveState} />
+                  {saveState === "stale" && (
+                    <button
+                      type="button"
+                      onClick={claimSession}
+                      className="ml-2 text-blue-600 underline"
+                    >
+                      Tiếp tục trên thiết bị này
+                    </button>
+                  )}
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span
+                  className={`rounded px-3 py-1 text-lg font-mono tabular-nums ${timerDanger ? "bg-red-100 text-red-800 ring-2 ring-red-300" : "bg-slate-100 text-slate-900"}`}
+                  aria-label="Thời gian còn lại"
+                  title="Thời gian còn lại"
+                >
+                  <Timer className="mr-1 h-4 w-4 shrink-0" />{String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
+                </span>
                 <button
                   type="button"
-                  onClick={claimSession}
-                  className="ml-2 text-blue-600 underline"
+                  onClick={() => setReviewOpen(true)}
+                  disabled={submitting}
+                  className="rounded bg-blue-600 px-4 py-1.5 text-sm font-medium text-white disabled:opacity-50"
                 >
-                  Tiếp tục trên thiết bị này
+                  {submitting ? "Đang nộp…" : props.survey ? "Nộp phiếu" : "Nộp bài"}
                 </button>
-              )}
-            </p>
+              </div>
+            </header>
+            )}
+            {/* Trình duyệt không cho cảnh báo ngay lúc bấm chuyển tab, nên nhắc sẵn trước khi thí sinh bấm. */}
+            {!props.survey && (
+              <p className="mb-2 text-xs font-medium text-danger-700">
+                Không rời khỏi trang thi. Mọi lần rời trang đều được ghi lại.
+              </p>
+            )}
+            {/* Màn hẹp: ẩn khi đang gõ (bàn phím che nửa màn hình), xem exam-palette-strip ở globals.css. */}
+            <div className="exam-palette-strip">
+              <QuestionPalette items={paletteItems} onJump={jumpToQuestion} />
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <span
-              className={`rounded px-3 py-1 text-lg font-mono tabular-nums ${timerDanger ? "bg-red-100 text-red-800 ring-2 ring-red-300" : "bg-slate-100 text-slate-900"}`}
-              aria-label="Thời gian còn lại"
-              title="Thời gian còn lại"
-            >
-              <Timer className="mr-1 h-4 w-4 shrink-0" />{String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              onClick={() => setReviewOpen(true)}
-              disabled={submitting}
-              className="rounded bg-blue-600 px-4 py-1.5 text-sm font-medium text-white disabled:opacity-50"
-            >
-              {submitting ? "Đang nộp…" : props.survey ? "Nộp phiếu" : "Nộp bài"}
-            </button>
-          </div>
-        </header>
-        )}
-        {/* Trình duyệt không cho cảnh báo ngay lúc bấm chuyển tab, nên nhắc sẵn trước khi thí sinh bấm. */}
-        {!props.survey && (
-          <p className="mb-2 text-xs font-medium text-danger-700">
-            Không rời khỏi trang thi. Mọi lần rời trang đều được ghi lại.
-          </p>
-        )}
-        {/* Màn hẹp: ẩn khi đang gõ (bàn phím che nửa màn hình), xem exam-palette-strip ở globals.css. */}
-        <div className="exam-palette-strip">
-          <QuestionPalette items={paletteItems} onJump={jumpToQuestion} />
-        </div>
-      </div>
 
-      {error && (
-        <div className="mb-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
-          {error}
-        </div>
+          {errorEl}
+
+          {renderStep(steps[currentStepIndex])}
+
+          {stepNavEl}
+        </>
       )}
-
-      {renderStep(steps[currentStepIndex])}
-
-      <StepNav
-        current={currentStepIndex}
-        total={steps.length}
-        onPrev={() => setCurrentStepIndex((i) => Math.max(0, i - 1))}
-        onNext={() => setCurrentStepIndex((i) => Math.min(steps.length - 1, i + 1))}
-        onSubmit={() => (props.mock && !isLastSection ? setSectionConfirmOpen(true) : setReviewOpen(true))}
-        submitLabel={props.mock && !isLastSection ? "Nộp phần này" : props.survey ? "Nộp phiếu" : "Nộp bài"}
-        unansweredCount={paletteItems.filter((p) => !p.answered).length}
-        submitting={submitting}
-      />
     </main>
   );
 

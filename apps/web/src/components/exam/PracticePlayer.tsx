@@ -9,6 +9,11 @@ import ExamQuestion, { isAnswerValueAnswered as isAnswered, type AnswerValue } f
 import { QuestionCard } from "./AnswerReview";
 import { QUESTION_CARD_CLASS, QuestionNumber, QuestionSetHeader } from "./QuestionChrome";
 import { formatClock } from "@/lib/audioClock";
+import ExamRoomFrame from "./ExamRoomFrame";
+import QuestionRail from "./QuestionRail";
+import FlagButton from "./FlagButton";
+import { useExamRoomPrefs } from "./useExamRoomPrefs";
+import { practiceRailItems } from "@/lib/examRoomFrame";
 
 interface PQuestion {
   id: string;
@@ -95,10 +100,32 @@ export default function PracticePlayer({
     return out;
   }, [questions]);
   const [stepIdx, setStepIdx] = useState(0);
+  // Câu đang làm trong bước hiện tại, để cột số câu chỉ tô một câu (bước đoạn nghe có thể mang cả chục câu).
+  const [focusQid, setFocusQid] = useState<string | null>(null);
   const qById = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
   const numberOf = useMemo(() => new Map(questions.map((q, i) => [q.id, i + 1])), [questions]);
   const answeredCount = questions.filter((q) => isAnswered(answers[q.id] ?? null)).length;
   const step = steps[stepIdx];
+  // Khung phòng thi: ★ và cỡ chữ ở trình duyệt, khoá theo buổi luyện.
+  const prefs = useExamRoomPrefs(`practice-${sessionId}`);
+  const railItems = useMemo(
+    () =>
+      practiceRailItems({
+        questions,
+        passages,
+        answeredIds: new Set(questions.filter((q) => isAnswered(answers[q.id] ?? null)).map((q) => q.id)),
+        activeIds: new Set(step ? [step.questionIds.includes(focusQid ?? "") ? focusQid! : step.questionIds[0]!] : []),
+        flags: prefs.flags,
+      }),
+    [questions, passages, answers, step, focusQid, prefs.flags],
+  );
+  function jumpTo(qid: string) {
+    const i = steps.findIndex((s) => s.questionIds.includes(qid));
+    if (i < 0) return;
+    setStepIdx(i);
+    setFocusQid(qid);
+    setTimeout(() => document.getElementById(`pq-${qid}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+  }
 
   async function save(qid: string, v: AnswerValue) {
     try {
@@ -171,14 +198,24 @@ export default function PracticePlayer({
           n={numberOf.get(q.id) ?? ""}
           points={q.points}
           right={
-            res && !res.manual ? (
-              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${res.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}`}>
-                {res.isCorrect ? "Đúng" : "Chưa đúng"}
-              </span>
-            ) : null
+            <span className="flex items-center gap-1">
+              {res && !res.manual ? (
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${res.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}`}>
+                  {res.isCorrect ? "Đúng" : "Chưa đúng"}
+                </span>
+              ) : null}
+              <FlagButton n={numberOf.get(q.id) ?? 0} flagged={prefs.flags.has(q.id)} onToggle={() => prefs.toggle(q.id)} />
+            </span>
           }
         />
-        <ExamQuestion question={q} value={value} onChange={(v) => onChange(q.id, v)} />
+        <ExamQuestion
+          question={q}
+          value={value}
+          onChange={(v) => {
+            setFocusQid(q.id);
+            onChange(q.id, v);
+          }}
+        />
         {checkEnabled && (
           <div className="mt-3">
             <button
@@ -219,7 +256,10 @@ export default function PracticePlayer({
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6" data-testid="practice-player">
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <ExamRoomFrame
+        siteHeader
+        top={
+        <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-lg font-semibold leading-tight">Luyện đề</h1>
           <p className="text-xs text-faint">
@@ -239,29 +279,13 @@ export default function PracticePlayer({
             {finishing ? "Đang kết thúc…" : "Kết thúc buổi luyện"}
           </button>
         </div>
-      </header>
+        </header>
 
-      <nav aria-label="Các câu" className="mb-4 flex flex-wrap gap-1.5">
-        {steps.map((s, i) => {
-          const done = s.questionIds.every((id) => isAnswered(answers[id] ?? null));
-          const first = numberOf.get(s.questionIds[0]!)!;
-          const lastN = numberOf.get(s.questionIds[s.questionIds.length - 1]!)!;
-          return (
-            <button
-              key={s.key}
-              type="button"
-              onClick={() => setStepIdx(i)}
-              aria-current={i === stepIdx ? "step" : undefined}
-              className={`rounded border px-2.5 py-1 text-xs tabular-nums ${
-                i === stepIdx ? "border-blue-600 bg-blue-50 font-semibold text-blue-800" : done ? "border-emerald-300 bg-emerald-50 text-emerald-800" : "border-default"
-              }`}
-            >
-              {first === lastN ? first : `${first}–${lastN}`}
-            </button>
-          );
-        })}
-      </nav>
-
+        }
+        rail={(close) => <QuestionRail items={railItems} onJump={jumpTo} onAfterJump={close} />}
+        fontSize={prefs.fontSize}
+        onFontSize={prefs.setFontSize}
+      >
       {error && <div role="alert" className="mb-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>}
 
       {step &&
@@ -294,6 +318,7 @@ export default function PracticePlayer({
           Tiếp →
         </button>
       </div>
+      </ExamRoomFrame>
     </main>
   );
 }

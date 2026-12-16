@@ -18,6 +18,8 @@ interface Props {
   section?: { title: string; isLast: boolean };
   /** Phiếu Khảo sát: không nói "bài", không nhắc điểm (docs/tieu-chi/de-thi-khao-sat.md AC6). */
   survey?: boolean;
+  /** Phòng thi thử: các câu thí sinh đã đánh dấu ★ để xem lại (chỉ ở trình duyệt). Không truyền thì không hiện gì. */
+  flaggedIds?: ReadonlySet<string>;
 }
 
 /**
@@ -34,8 +36,10 @@ export default function SubmitReviewModal({
   onJump,
   section,
   survey = false,
+  flaggedIds,
 }: Props) {
   if (!open) return null;
+  const flagged = flaggedIds ? items.filter((i) => flaggedIds.has(i.questionId)) : [];
   const unanswered = items.filter((i) => !i.answered);
   const answered = items.length - unanswered.length;
 
@@ -71,6 +75,27 @@ export default function SubmitReviewModal({
             {" / "}
             {items.length} câu hỏi.
           </p>
+          {flagged.length > 0 && (
+            <div className="mb-3 rounded border border-amber-300 bg-amber-50 p-3" data-testid="flagged-list">
+              <p className="mb-1 font-medium text-amber-800">{flagged.length} câu đã đánh dấu để xem lại:</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {flagged.map((f) => (
+                  <li key={f.questionId}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onCancel();
+                        onJump(f.questionId);
+                      }}
+                      className="rounded border border-amber-300 bg-white px-2 py-0.5 text-xs font-medium"
+                    >
+                      ★ Câu {f.displayNumber}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {unanswered.length === 0 ? (
             <div className="rounded border border-emerald-300 bg-emerald-50 p-3 text-emerald-800">
