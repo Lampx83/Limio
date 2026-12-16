@@ -2,6 +2,8 @@
  * Đường ngắn in trong sách giấy: mã QR trỏ tới `/q/<mã>`. Sách đã in thì mã không đổi được nữa, nên bài học dời chỗ
  * hay đổi tên mục thì sửa ĐÍCH ở đây, không đổi mã. Mã đã phát hành không được xoá hay dùng lại cho nội dung khác.
  */
+import lessonsFrom6 from "./idiomsBookLessons.json";
+
 const COURSE = "/learn/english-idioms";
 const INTRO = `${COURSE}/lessons/d64b85a8-f39b-467b-b869-b4a920b2f9b7`;
 const at = (lesson: string, anchor: string) => `${COURSE}/lessons/${lesson}#${anchor}`;
@@ -46,6 +48,19 @@ const book1 = Object.fromEntries(
   }),
 );
 
+// Sách Book 2–36 (16/12/2026): Lesson n mang mã `ei{600+n}`; mã bài và tên mục lấy từ bản xuất đã dùng để dựng sách.
+const later = Object.fromEntries(
+  Object.entries(lessonsFrom6 as unknown as Record<string, [string, string[]]>).flatMap(([n, [lesson, anchors]]) => {
+    const code = `ei${600 + Number(n)}`;
+    return [
+      [code, `${COURSE}/lessons/${lesson}`],
+      [`${code}q`, `${COURSE}/lessons/${lesson}?tab=tasks#bai-tap`],
+      [`${code}t`, `/talk/english-idioms/${n}`],
+      ...anchors.map((anchor, k) => [`${code}${"abcdef"[k]}`, at(lesson, anchor)]),
+    ];
+  }),
+);
+
 // Thẻ flashcard Book 1 (10/12/2026): `ec601e` mở trang công khai của thẻ, không cần đăng nhập (lib/idiomCards.ts).
 const cards1 = Object.fromEntries(
   BOOK_1.flatMap(([, anchors], i) => anchors.map((_, k) => `${601 + i}${"abcdef"[k]}`)).map((code) => [`ec${code}`, `/cards/english-idioms/${code}`]),
@@ -80,6 +95,7 @@ const LINKS: Record<string, string> = {
   // Quiz của bài giữ nhiều cụm của cuốn này nhất.
   ei501q: `${COURSE}/lessons/${L35}?tab=tasks#bai-tap`,
   ...book1,
+  ...later,
   ...cards1,
   ...hsk1,
   // Trang lịch ôn của các Book: thẻ ôn của cả khoá.

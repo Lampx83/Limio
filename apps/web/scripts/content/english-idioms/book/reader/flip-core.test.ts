@@ -264,3 +264,12 @@ describe("toán lật trang của sách lật", () => {
     });
   });
 });
+
+describe("nhiều Book trên cùng một web", () => {
+  it("mỗi Book nhớ trang đang đọc riêng và tải PDF đúng tên; Book 1 giữ khoá cũ", () => {
+    expect(core.bookIds("/read/english-idioms/index.html")).toEqual({ page: "idioms-page", pdf: "English-Idioms-Book-1.pdf" });
+    expect(core.bookIds("/read/english-idioms-2/index.html")).toEqual({ page: "idioms-page-english-idioms-2", pdf: "English-Idioms-Book-2.pdf" });
+    expect(core.bookIds("/read/english-idioms-36/index.html")).toEqual({ page: "idioms-page-english-idioms-36", pdf: "English-Idioms-Book-36.pdf" });
+    expect(core.bookIds("/Users/x/xem.html")).toEqual({ page: "idioms-page", pdf: "English-Idioms-Book-1.pdf" });
+  });
+});

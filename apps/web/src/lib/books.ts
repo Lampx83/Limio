@@ -23,6 +23,8 @@ const BOOKS: Record<string, BookInfo> = {
   "english-idioms-xem": { courseSlug: "english-idioms", staffOnly: true },
   // HSK: một quyển mẫu cho khoá HSK 1 (Chủ đề 1), dựng bởi scripts/content/hsk-book
   "hsk-1": { courseSlug: "hsk-1-goc" },
+  // Book 2–36 (thầy 16/12/2026), dựng bởi scripts/content/english-idioms/book/vol_book.py
+  ...Object.fromEntries(Array.from({ length: 35 }, (_, i) => [`english-idioms-${i + 2}`, { courseSlug: "english-idioms", feedbackLanguage: "en" as const }])),
 };
 
 export const BOOK_TYPES: Record<string, string> = {

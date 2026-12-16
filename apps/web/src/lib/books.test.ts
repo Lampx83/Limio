@@ -113,3 +113,12 @@ describe("danh sách sách lật", () => {
     expect(bookForCourse("hsk-4-goc")).toBeNull();
   });
 });
+
+describe("Book 2–36 đọc được trên web", () => {
+  it("mỗi Book là một sách của khoá English Idioms; trang khoá vẫn mở Book 1", async () => {
+    const { findBook, bookForCourse } = await import("@/lib/books");
+    for (let n = 2; n <= 36; n++) expect(findBook(`english-idioms-${n}`), `Book ${n}`).toEqual({ courseSlug: "english-idioms", feedbackLanguage: "en" });
+    expect(findBook("english-idioms-37")).toBeNull();
+    expect(bookForCourse("english-idioms")).toBe("english-idioms");
+  });
+});
