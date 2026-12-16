@@ -54,26 +54,47 @@ def lib_id(path):
 
 
 FRAMES = os.path.expanduser("~/idiom-film/out-b/khung-bai")
-REDRAW = ("Redraw the FIRST reference picture (a film still) as a vintage storybook cover illustration, painted exactly in the style of the SECOND reference picture: "
-          "strong dark brown ink outlines with dense fine cross hatching, deep saturated watercolour, small dark ink splatters around a ragged painted edge, warm cream paper, sharp and detailed. "
-          "Keep everything that is in the first picture: the same characters with their faces, hair and clothes, the same animals, the same place and the same action, "
-          "but recompose it as a tall portrait page with the characters large. Do NOT copy the grandfather, the girl, the bench or the tree of the second picture; take only its painting style. "
-          "No text, no letters, no words anywhere, no frame, no border.")
+BRIEF = ("You are briefing a children's-book illustrator. Describe this picture in 55 words or fewer as one English paragraph: each person (apparent age, hair, clothes, "
+         "what they are doing), any animal, the place and the light. Use only what you can see. Do not mention text, signs, logos, pictures, films, cartoons or 3D.")
+NEW = ("NEW picture with a completely different composition from the reference, painted in the reference's technique only: {desc} "
+       "Paint the people with exactly the hair and clothes described here, not the reference's. Tall portrait cover page, the characters large, a lively moment.")
 
 
 def candidates(book):
-    """Ba khung phim của Book: lấy ở ba bài khác nhau cho khác cảnh (chữ a–f là thành ngữ trong bài, F/den là khung chính)."""
+    """Ba khung phim của Book, ở ba bài khác nhau cho khác cảnh (chữ a–f là thành ngữ trong bài; F, T, P, den là các khung của một thành ngữ)."""
     first = 5 * (book - 1) + 1
     picks = [(first + 0, "b", "F"), (first + 2, "d", "F"), (first + 4, "a", "den")]
     return [f"bai{600 + n}{x}-{k}" for n, x, k in picks]
 
 
+def describe(key):
+    """Qwen (có mắt) tả khung phim thành lời dặn cho hoạ sĩ; lưu lại để không hỏi lại."""
+    cache = os.path.join(OUT, "tả", key + ".txt")
+    if os.path.exists(cache):
+        return open(cache, encoding="utf-8").read()
+    import base64, subprocess
+    sys.path.insert(0, os.path.join(HERE, "..", "media"))
+    import soat_tranh as st
+    url, qkey = st.qwen()
+    jpeg = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(FRAMES, key + ".png"), "-vf", "scale=1024:-2", "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "3", "-"],
+                          capture_output=True, check=True, timeout=120).stdout
+    body = {"model": "qwen3.5-35b-a3b-int4", "temperature": 0.2, "max_tokens": 300, "chat_template_kwargs": {"enable_thinking": False},
+            "messages": [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg).decode()}}, {"type": "text", "text": BRIEF}]}]}
+    import urllib.request
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Authorization": "Bearer " + qkey, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        text = " ".join(json.loads(r.read())["choices"][0]["message"]["content"].split())
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    open(cache, "w", encoding="utf-8").write(text)
+    return text
+
+
 def redraw(book, key):
     dest = os.path.join(OUT, f"bia-{book}-{key}.png")
-    src = os.path.join(FRAMES, key + ".png")
-    if os.path.exists(dest) or not os.path.exists(src):
+    if os.path.exists(dest) or not os.path.exists(os.path.join(FRAMES, key + ".png")):
         return
-    r = call("POST", "/images", {"prompt": REDRAW, "ratio": "3:4", "count": 1, "quality": "medium", "reference": [lib_id(src), lib_id(COVER)]})
+    desc = describe(key)
+    r = call("POST", "/images", {"prompt": f"{LOOK} {NEW.format(desc=desc)}", "ratio": "3:4", "count": 1, "quality": "medium", "course": "english-idioms", "reference": [lib_id(COVER)]})
     wait(r["ids"][0], dest, f"{book}/{key}")
 
 

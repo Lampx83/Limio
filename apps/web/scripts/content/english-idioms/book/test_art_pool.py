@@ -25,5 +25,13 @@ class Pick(unittest.TestCase):
             p.pick_variants(POOL[:10], NAMES, 6, BASE)
 
 
+class Urls(unittest.TestCase):
+    ROWS = ["Lesson 6 · Shopping|/api/lesson-media/images/x-1-aaa.webp", "Lesson 12 · Nations|/api/lesson-media/images/x-2-bbb.webp",
+            "Lesson 3 · Ties|/api/lesson-media/images/x-3-ccc.webp", "Lesson 12 · Nations|/api/lesson-media/images/x-2-bbb.webp", "Lesson 7 · Odd|/other/path.webp"]
+
+    def test_only_lesson_pictures_from_lesson_six_on_and_each_once(self):
+        self.assertEqual(p.parse_urls(self.ROWS), {"x-1-aaa": "/api/lesson-media/images/x-1-aaa.webp", "x-2-bbb": "/api/lesson-media/images/x-2-bbb.webp"})
+
+
 if __name__ == "__main__":
     unittest.main()

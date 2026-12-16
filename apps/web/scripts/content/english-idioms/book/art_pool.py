@@ -18,20 +18,39 @@ NAMES = ["openbook", "lantern", "watch", "road", "inkwell", "slumber", "taildog"
 PER = 6
 
 
-def main(tranh_dir, assets_dir, per=PER):
-    """python3 art_pool.py <thư mục tranh hộp nguồn gốc (tranh.py)> <thư mục ảnh của sách>: ghi art-<tên>-v1…v<per>.webp. Cần Pillow."""
+def parse_urls(rows):
+    """Dòng «tiêu đề bài|đường dẫn ảnh» (xuất từ bảng ContentItem của khoá): giữ tranh trong bài từ Lesson 6 trở đi, mỗi tranh một lần; khoá chỉ dùng tên tệp."""
+    import re
+
+    out = {}
+    for row in rows:
+        title, _, url = row.strip().partition("|")
+        m = re.match(r"Lesson (\d+)\b", title)
+        if m and int(m.group(1)) >= 6 and url.startswith("/api/lesson-media/images/"):
+            out[url.rsplit("/", 1)[1].rsplit(".", 1)[0]] = url
+    return out
+
+
+def main(urls_file, assets_dir, per=PER, host="https://limio.vn"):
+    """python3 art_pool.py <tệp urls.txt> <thư mục ảnh của sách>: tải tranh mực của bài trên web, ghi art-<tên>-v1…v<per>.webp. Cần Pillow.
+
+    urls.txt xuất từ 224: select distinct l.title, m[1] từ ContentItem richtext, regexp_matches(html, '<img[^>]*src="([^"]+)"', 'g')."""
+    import io
+    import urllib.request
     from pathlib import Path
 
     from PIL import Image
 
     from art_prep import paper_white
 
-    src, out = Path(tranh_dir), Path(assets_dir)
-    pool = {p.stem: p for p in src.glob("*.webp") if ".loai" not in p.name}
+    out = Path(assets_dir)
+    pool = parse_urls(open(urls_file, encoding="utf-8"))
     chosen = pick_variants(list(pool), NAMES, per)
     for name, slugs in chosen.items():
         for k, slug in enumerate(slugs, 1):
-            paper_white(Image.open(pool[slug])).save(out / f"art-{name}-v{k}.webp", quality=90, method=6)
+            with urllib.request.urlopen(host + pool[slug], timeout=120) as r:
+                im = Image.open(io.BytesIO(r.read()))
+            paper_white(im).save(out / f"art-{name}-v{k}.webp", quality=90, method=6)
         print(name, slugs)
 
 
