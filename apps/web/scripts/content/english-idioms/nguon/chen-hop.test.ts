@@ -26,6 +26,23 @@ describe("hộp nguồn gốc và Read more (hàm thuần)", () => {
     expect(b).toContain("🔎 Behind the words: A hand you can lend</div>");
   });
 
+  it("hộp có tranh thì tranh nằm ngay dưới tiêu đề hộp, trước chữ", () => {
+    const a = boxHtml({ ...history.origin!, image: "/api/lesson-media/images/x-1.webp" });
+    expect(a).toContain('<figure data-nguon-tranh="1"');
+    expect(a).toContain('<img src="/api/lesson-media/images/x-1.webp" alt="Breaking ice for boats" loading="lazy"');
+    expect(a.indexOf("</div><figure")).toBeGreaterThan(0);
+    expect(a.indexOf("<figure")).toBeLessThan(a.indexOf("Long ago people broke"));
+    expect(boxHtml(history.origin!)).not.toContain("<figure");
+  });
+
+  it("chạy lại với tranh thì thay hộp cũ, không nhân đôi tranh", () => {
+    const once = addBoxes(lesson, { "break the ice": { ...history, origin: { ...history.origin!, image: "/a.webp" } } }).html;
+    const twice = addBoxes(once, { "break the ice": { ...history, origin: { ...history.origin!, image: "/b.webp" } } }).html;
+    expect(twice.match(/<figure data-nguon-tranh/g)).toHaveLength(1);
+    expect(twice).toContain("/b.webp");
+    expect(twice).not.toContain("/a.webp");
+  });
+
   it("chữ trong hộp được thoát ký tự HTML", () => {
     const e = boxHtml({ ...history.origin!, title: "R&D <b>", paragraphs: ['He said "hi" & left'] });
     expect(e).toContain("R&amp;D &lt;b&gt;");

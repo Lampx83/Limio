@@ -46,11 +46,14 @@ export const IDIOMS_BOOK_TITLES = [
 ] as const;
 
 /**
- * Book đã có tranh bìa riêng ở public/brand/idioms/covers/book-<n>-v2.webp (thầy duyệt tranh rồi mới thêm số vào đây).
- * Bản v2 (10/12/2026) vẽ theo đúng bìa Book 1: tán cây phủ trên, hai ông cháu to ở giữa, mỗi Book một loại cây.
+ * Book đã có tranh bìa riêng ở public/brand/idioms/covers/book-<n>-v3.webp (thầy duyệt tranh rồi mới thêm số vào đây).
+ * Bản v3 (16/12/2026) thay bản v2: thầy chê «book nào cũng giống nhau, đều có 2 ông cháu ngồi cùng 1 tư thế», nên mỗi bìa vẽ lại từ một cảnh
+ * phim của chính Book đó (nơi, người, thú cưng khác nhau) theo nét bìa Book 1 (bia/bia_da_dang.py, bia/lam_bia_web.py).
  * Vẽ lại lần nữa thì đổi đuôi tên tệp, vì ảnh cùng tên còn nằm trong bộ nhớ đệm của trình duyệt.
  */
-export const IDIOMS_COVER_ART: ReadonlySet<number> = new Set<number>([2, 3, 4, 5]);
+export const IDIOMS_COVER_ART: ReadonlySet<number> = new Set<number>([2, 3, 4, 5, 6]);
+export const IDIOMS_COVER_VERSION = 3;
+export const idiomsCoverArt = (n: number): string | null => (IDIOMS_COVER_ART.has(n) ? `/brand/idioms/covers/book-${n}-v${IDIOMS_COVER_VERSION}.webp` : null);
 
 export type IdiomsCollection = { n: number; first: number; last: number; books: Array<{ n: number; name: string }>; extra?: boolean };
 /** Chia các Book thành Collection 5 cuốn; Collection cuối có thể ít hơn (35 Book → 7 bộ 5 cuốn; Book 34–35 thêm 08/12/2026 cho Collection 7 đủ 5 cuốn). */

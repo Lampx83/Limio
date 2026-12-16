@@ -1,7 +1,19 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, idiomsShelfGroups, resolveIdiomsLang } from "./idiomsLanding";
+import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_COVER_ART, idiomsCoverArt, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, idiomsShelfGroups, resolveIdiomsLang } from "./idiomsLanding";
+
+describe("tranh bìa trên kệ", () => {
+  it("Book nào được khai có tranh bìa thì tệp tranh có thật trong public, Book 1 dùng bìa riêng nên không khai", () => {
+    expect([...IDIOMS_COVER_ART].length).toBeGreaterThan(0);
+    for (const n of IDIOMS_COVER_ART) {
+      const url = idiomsCoverArt(n);
+      expect(url, `Book ${n}`).toMatch(/^\/brand\/idioms\/covers\/book-\d+-v\d+\.webp$/);
+      expect(existsSync(join(process.cwd(), "public", url!)), `thiếu tệp ${url}`).toBe(true);
+    }
+    expect(idiomsCoverArt(1)).toBeNull();
+  });
+});
 
 describe("idiomsLanding", () => {
   it("hai ngôn ngữ có đủ cùng các mục, không mục nào trống", () => {
