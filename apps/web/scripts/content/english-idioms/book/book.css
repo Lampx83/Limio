@@ -389,8 +389,8 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .source-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .sources h3 { align-self: stretch; margin: 0; padding-top: 2.2mm; border-top: 0.18mm solid var(--rule); text-align: center; font: italic 400 12pt var(--text); color: var(--teal); }
 .source { display: flex; flex-direction: column; align-items: center; gap: 2.2mm; margin-top: 3mm; text-align: center; color: inherit; text-decoration: none; }
-.source .qr-code { display: block; width: 21mm; height: 21mm; }
-.online .source .qr-code { width: 19mm; }
+.source .qr-code { display: block; width: 20mm; height: 20mm; }
+.online .source .qr-code { width: 18mm; height: 18mm; }
 .source-text { display: flex; flex-direction: column; gap: 0.6mm; align-items: center; min-width: 0; max-width: 100%; font: 600 8.4pt/1.3 var(--utility); }
 .source-text > span { font-weight: 400; font-size: 6.6pt; color: var(--soft); overflow-wrap: anywhere; }
 .online .source-text b { color: var(--teal); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.8mm; }
