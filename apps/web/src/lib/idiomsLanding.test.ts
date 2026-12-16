@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_COVER_ART, idiomsCoverArt, idiomsCoverPage, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, idiomsShelfGroups, resolveIdiomsLang } from "./idiomsLanding";
+import { IDIOMS_BOOK_TITLES, IDIOMS_COPY, IDIOMS_COVER_ART, idiomsCoverArt, idiomsCoverPage, IDIOMS_LANDING_LANGUAGES, idiomsCollections, idiomsLandingPath, idiomsReadPath, idiomsShelfGroups, resolveIdiomsLang } from "./idiomsLanding";
 
 describe("tranh bìa trên kệ", () => {
   it("Book nào được khai có tranh bìa thì tệp tranh có thật trong public, Book 1 dùng bìa riêng nên không khai", () => {
@@ -92,5 +92,20 @@ describe("idiomsLanding — phông chữ", () => {
     for (const file of ["IdiomsLanding", "IdiomsShelf", "VietnameseIdiomsLanding", "IdiomsFamily", "IdiomsDemos", "IdiomsMotion", "IdiomsRosieTech"]) {
       expect(readFileSync(join(__dirname, "../components", `${file}.tsx`), "utf8"), file).not.toMatch(/Iowan|Palatino|Book Antiqua|Charter/);
     }
+  });
+});
+
+describe("idiomsLanding — mở đọc mọi Book (thầy 16/12/2026: «đưa lên web đi»)", () => {
+  it("Book 1 ở đường cũ, Book n ở /read/english-idioms-n", () => {
+    expect(idiomsReadPath(1)).toBe("/read/english-idioms");
+    expect(idiomsReadPath(2)).toBe("/read/english-idioms-2");
+    expect(idiomsReadPath(36)).toBe("/read/english-idioms-36");
+  });
+
+  it("kệ có nút đọc đúng số Book, và lời dẫn không còn hứa «các Book tiếp theo»", () => {
+    expect(IDIOMS_COPY.en.readNth.replace("{n}", "7")).toBe("Read Book 7");
+    expect(IDIOMS_COPY.vi.readNth.replace("{n}", "7")).toBe("Đọc Book 7");
+    expect(IDIOMS_COPY.en.booksSub).not.toMatch(/on the way/);
+    expect(IDIOMS_COPY.vi.booksSub).not.toMatch(/đang được làm/);
   });
 });

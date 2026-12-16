@@ -269,7 +269,7 @@ export default function IdiomsLanding({ lang, videos = pickIdiomsVideos(), child
           <Title>{c.booksTitle}</Title>
           <p className="mt-4 max-w-2xl text-lg text-slate-600">{c.booksSub}</p>
           <div className="mt-10">
-            <IdiomsShelf collections={idiomsShelfGroups()} read={read} copy={{ collection: c.collection, books: "Books", soon: c.bookSoon, readBook: c.readBook, bookIntro: c.bookIntro }} />
+            <IdiomsShelf collections={idiomsShelfGroups()} copy={{ collection: c.collection, books: "Books", readNth: c.readNth }} />
           </div>
         </div>
       </section>
