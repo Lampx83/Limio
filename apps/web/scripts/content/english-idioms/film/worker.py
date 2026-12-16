@@ -563,7 +563,10 @@ def enqueue(keys):
                                           "dedupe_key": dedupe(k)} for k in new]})
     got = r.get("jobs") or [r.get("job") or r]
     for k, j in zip(new, got):
-        st[k] = {**st.get(k, {}), "job": (j.get("job") or j)["id"]}
+        j = j.get("job") or j
+        # trùng dedupe_key với việc đã huỷ (drop_unreviewed huỷ, nay cảnh qua kiểm) thì Vidgen trả lại việc đã huỷ: xếp lại, kẻo đứng mãi
+        if j.get("state") == "cancelled": call("POST", f"/jobs/{j['id']}/retry", {})
+        st[k] = {**st.get(k, {}), "job": j["id"]}
     save(); print("đã xếp", len(new), "việc", flush=True)
 
 

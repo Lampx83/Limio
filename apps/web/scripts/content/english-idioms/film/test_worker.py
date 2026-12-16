@@ -84,6 +84,27 @@ class LongPromptTest(unittest.TestCase):
         self.assertTrue(p.endswith(shot["en"]), p)
 
 
+class CancelledJobComesBackTest(unittest.TestCase):
+    """16/12/2026: Vidgen trả lại việc đã huỷ khi trùng dedupe_key, nên 8 clip đầu hàng đứng mãi và chặn cả máy phim."""
+
+    def test_a_cancelled_duplicate_is_queued_again(self):
+        calls = []
+
+        def call(method, path, body=None):
+            calls.append((method, path))
+            if path == "/jobs":
+                return {"jobs": [{"id": "J1", "state": "cancelled", "duplicate": True}, {"id": "J2", "state": "queued"}]}
+            return {"ok": True}
+
+        st = {}
+        with mock.patch.object(worker, "call", call), mock.patch.object(worker, "st", st), mock.patch.object(worker, "save", lambda *a: None), \
+                mock.patch.object(worker, "awaiting_review", lambda k: False), mock.patch.object(worker, "via_api", lambda k: False), \
+                contextlib.redirect_stdout(io.StringIO()):
+            worker.enqueue(["bai606f-c4", "bai607a-c1"])
+        self.assertEqual(calls, [("POST", "/jobs"), ("POST", "/jobs/J1/retry")])
+        self.assertEqual([st[k]["job"] for k in ("bai606f-c4", "bai607a-c1")], ["J1", "J2"])
+
+
 class KeysModeTest(unittest.TestCase):
     """Chạy cả bộ: soát mục đã sinh, mục không đạt được cất bản cũ và xếp việc mới với hạt giống mới."""
 
