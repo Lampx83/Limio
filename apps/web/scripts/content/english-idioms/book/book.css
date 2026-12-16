@@ -242,6 +242,7 @@ blockquote cite { display: block; font: italic 400 9pt var(--text); color: var(-
 .guess h3 { text-align: left; }
 .goals { font-size: 9pt; }
 .guess .match-row { min-height: 11.6mm; }
+.guess .match.long .match-row { min-height: 10.6mm; }
 .who .headpiece.low { height: 39mm; }
 
 /* ---- bốn trang của một thành ngữ ---- */

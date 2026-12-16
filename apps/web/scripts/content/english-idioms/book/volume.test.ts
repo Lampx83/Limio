@@ -358,3 +358,15 @@ describe("Book ít bài", () => {
     expect(() => renderVolume(volume, () => "", () => true)).not.toThrow();
   });
 });
+
+describe("trang đoán nghĩa", () => {
+  it("có từ hai nghĩa dài thì bảng nối thu gọn (Book 19 trang 49 tràn 9 px)", () => {
+    const volume = readVolume(source);
+    const page = () => renderVolume(volume, () => "", () => true);
+    expect(page()).not.toContain('class="match long"');
+    const choices = volume.lessons[0]!.lesson.guess.choices;
+    for (const i of [0, 1]) choices[i]!.meaning = "to try to match the lifestyle or possessions of your neighbours or friends so as not to seem poorer";
+    expect(page()).toContain('class="match long"');
+  });
+});
+
