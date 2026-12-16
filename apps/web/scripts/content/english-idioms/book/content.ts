@@ -198,11 +198,8 @@ function readQuiz(quiz: Source["quizzes"][number], idioms: Idiom[]) {
       const blank = words.findIndex((w) => w.includes("____"));
       const names = idioms.map((x) => x.name.split(" "));
       const missing = names.find((name) => name.length === words.length && name.every((w, i) => i === blank || w === words[i]))?.[blank];
-      // chỗ trống là một chữ chen vào giữa thành ngữ (fall ____ in love): đáp án lấy từ lựa chọn đúng của câu
-      const inserted = names.some((name) => name.join(" ") === words.filter((_, i) => i !== blank).join(" "));
-      // Book 2 trở đi đề là cả câu văn («He is completely ____ shape.»): đáp án cũng lấy từ lựa chọn đúng
-      const sentence = /[.!?]["”’]?$/.test(stem);
-      return { stem, answer: need(missing ?? (inserted || sentence ? right(q)[0] : null), `${q.key} › từ cần điền`), accept: right(q) };
+      // đề không khớp chữ với tên thành ngữ (chữ chen vào giữa, cả câu văn, hay đề viết khác tên một chút): đáp án lấy từ lựa chọn đúng của câu
+      return { stem, answer: need(missing ?? right(q)[0] ?? null, `${q.key} › từ cần điền`), accept: right(q) };
     }),
   };
 }

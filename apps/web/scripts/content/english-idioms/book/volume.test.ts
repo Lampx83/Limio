@@ -328,6 +328,14 @@ describe("câu điền từ của Book 2 trở đi là cả câu văn", () => {
     const fill = readVolume(changed).lessons[0]!.quiz.fills[1]!;
     expect([fill.stem, fill.answer]).toEqual(["He is completely ____ shape.", "out"]);
   });
+
+  it("đề ghi thành ngữ khác với tên trong bài (the ____ is ticking) thì vẫn lấy đáp án đúng của câu", () => {
+    const changed = structuredClone(source);
+    const q = changed.quizzes[0].questions.find((x: { key: string }) => x.key.endsWith("-g2"));
+    q.prompt = "Fill in the missing part of the idiom (one word, no capitalization):\nthe ____ is ticking";
+    q.options = [{ label: "clock", isCorrect: true }];
+    expect(readVolume(changed).lessons[0]!.quiz.fills[1]!.answer).toBe("clock");
+  });
 });
 
 describe("thành ngữ chưa có nguồn đọc thêm", () => {
