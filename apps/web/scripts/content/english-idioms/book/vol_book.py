@@ -73,6 +73,22 @@ def with_family(intro, donor):
     return {**intro, "items": items}
 
 
+def without_stray_questions(book):
+    """Câu đúng sai hỏi về thành ngữ không có trong bài (dữ liệu khoá ghi nhầm, vd. e072-t1) thì sách không in; trả thêm mã câu bị bỏ."""
+    dropped, quizzes = [], []
+    lessons = [l for l in book["lessons"] if l["title"].startswith("Lesson")]
+    for lesson, quiz in zip(lessons, book["quizzes"]):
+        names = [name for _, name, _ in pictures(lesson)]
+        keep = []
+        for q in quiz["questions"]:
+            if re.search(r"-t\d+$", q["key"]) and not any(n in q["prompt"] for n in names):
+                dropped.append(q["key"])
+            else:
+                keep.append(q)
+        quizzes.append({**quiz, "questions": keep})
+    return {**book, "quizzes": quizzes}, dropped
+
+
 def fetch(src, dest, cache=None):
     """Lấy một tranh: có sẵn trong thư mục đệm (232 không gọi được limio.vn, nên tranh tải ở 224 rồi chép sang) thì chép, không thì tải."""
     cached = os.path.join(cache or CACHE, src.rsplit("/", 1)[-1])
@@ -102,6 +118,9 @@ def build(number, sources, covers):
 
     with open(os.path.join(sources, "book1.json"), encoding="utf-8") as f:
         book = {**book, "lessons": [with_family(book["lessons"][0], json.load(f)["lessons"][0]), *book["lessons"][1:]]}
+    book, dropped = without_stray_questions(book)
+    if dropped:
+        print(f"Book {number}: bỏ câu hỏi lạc bài {', '.join(dropped)}", flush=True)
     work = os.path.join(TEST, "in", f"vol{number}")
     out = os.path.join(TEST, f"b-vol-{number}")
     for old in (work, out, target):

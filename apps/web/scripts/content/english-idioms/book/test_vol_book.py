@@ -51,6 +51,16 @@ class Family(unittest.TestCase):
         self.assertEqual(v.with_family(intro, {"items": []}), intro)
 
 
+class Quiz(unittest.TestCase):
+    def test_a_true_false_question_about_an_idiom_from_another_lesson_is_left_out_and_named(self):
+        book = {"lessons": [{"title": "Start here"}, {"title": "Lesson 72 · x", "items": [{"payload": {"html": "<h3>1. seal the deal</h3>"}}]}],
+                "quizzes": [{"questions": [{"key": "e072-t1", "prompt": "Does the sentence 'x' use the idiom 'toe the line' correctly?"},
+                                           {"key": "e072-t2", "prompt": "… 'seal the deal' correctly?"}, {"key": "e072-s1", "prompt": "s"}]}]}
+        got, dropped = v.without_stray_questions(book)
+        self.assertEqual([q["key"] for q in got["quizzes"][0]["questions"]], ["e072-t2", "e072-s1"])
+        self.assertEqual(dropped, ["e072-t1"])
+
+
 class Intro(unittest.TestCase):
     def test_book_without_start_here_borrows_one(self):
         book = {"volume": {"number": 36}, "lessons": [{"title": "Lesson 176 · Choices"}], "quizzes": []}
