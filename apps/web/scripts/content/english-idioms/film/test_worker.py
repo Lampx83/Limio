@@ -353,7 +353,7 @@ class OneBadFrameDoesNotStopTheQueueTest(unittest.TestCase):
 
     def setUp(self):
         names = ("st", "save", "via_api", "blocked", "submit_image", "IMAGES_VIA", "API_INFLIGHT")
-        self.old = {n: getattr(worker, n) for n in names}
+        self.old = {n: getattr(worker, n, None) for n in names}
         self.order, worker.soat.order = worker.soat.order, lambda keys, *a: list(keys)
         worker.st, worker.save, worker.IMAGES_VIA, worker.API_INFLIGHT = {}, lambda *a, **k: None, "vidgen", 2
         worker.via_api, worker.blocked = (lambda k: True), (lambda k: None)
@@ -562,10 +562,11 @@ class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
     CLIPS = [f"bai999{x}-c{n}" for x in "ab" for n in (1, 2, 3, 4)]
 
     def setUp(self):
-        names = ("st", "verdicts", "BOOK_FILMS", "CLIP_AHEAD", "md5", "needs", "held", "call", "save", "via_api")
-        self.old = {n: getattr(worker, n) for n in names}
+        names = ("st", "verdicts", "seeds", "BOOK_FILMS", "CLIP_AHEAD", "md5", "needs", "held", "call", "save", "via_api", "soat_anh")
+        self.old = {n: getattr(worker, n, None) for n in names}
         self.gate, worker.soat.gate = worker.soat.gate, lambda *a: None
-        worker.BOOK_FILMS, worker.CLIP_AHEAD = {"bai999a", "bai999b"}, 3
+        worker.BOOK_FILMS, worker.CLIP_AHEAD, worker.seeds = {"bai999a", "bai999b"}, 3, {}
+        worker.soat_anh = lambda k: ([], None)
         worker.st = {k: {"file": "x"} for k in self.FRAMES}
         worker.verdicts = {k: {"ok": True, "md5": "m"} for k in self.FRAMES}
         worker.md5, worker.held, worker.save, worker.via_api = (lambda k: "m"), (lambda k: False), (lambda *a, **k: None), (lambda k: False)
@@ -588,19 +589,52 @@ class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
     def clips(self):
         return [k for k in worker.admit(self.keys) if "-c" in k]
 
-    def test_a_scene_passed_by_the_machine_alone_gets_no_clip(self):
-        self.assertEqual(self.clips(), [])
-        self.assertTrue(worker.blocked("bai999a-c1"))
+    def checker(self, bad=(), down=False):
+        """Máy soát giả: trả danh sách ảnh đã kiểm."""
+        seen = []
+        def soat_anh(key):
+            if down: raise OSError("máy soát tắt")
+            seen.append(key)
+            return (["người: thấy 3, kịch bản 2"] if key in bad else []), None
+        worker.soat_anh = soat_anh
+        return seen
 
-    def test_an_approved_scene_is_filmed_without_waiting_for_the_other_scenes(self):
-        del worker.st["bai999a-T"]
-        self.approve("bai999a-F", "bai999b-P")
-        self.assertEqual(self.clips(), ["bai999a-c2", "bai999b-c4"])
+    def film(self):
+        with contextlib.redirect_stdout(io.StringIO()): return self.clips()
+
+    def test_a_scene_passed_by_the_machine_is_checked_again_and_filmed(self):
+        """Thầy 16/12/2026: ảnh xong thì quay phim, nhớ kiểm ảnh trước khi quay."""
+        seen = self.checker()
+        self.assertEqual(self.film(), self.CLIPS[:3])
+        self.assertEqual(seen, self.FRAMES[:3])
+
+    def test_a_bad_picture_is_skipped_for_the_next_one_and_never_redrawn(self):
+        """Thầy 16/12/2026: «nếu ảnh bị lỗi thì chuyển sang ảnh tiếp theo (chứ đừng sinh lại ảnh)»."""
+        self.checker(bad={"bai999a-F"})
+        self.assertEqual(self.film(), ["bai999a-c1", "bai999a-c3", "bai999a-c4"])
+        self.assertFalse(worker.verdicts["bai999a-F"]["ok"])
+        self.assertEqual(worker.verdicts["bai999a-F"]["bo_qua"], ["người: thấy 3, kịch bản 2"])
+        self.assertNotIn("bai999a-F", worker.seeds)
+
+    def test_a_picture_is_checked_only_once_and_an_approved_one_not_at_all(self):
+        seen = self.checker()
+        self.approve("bai999a-den")
+        self.film(); self.film()
+        self.assertEqual(seen, ["bai999a-F", "bai999a-T"])
+
+    def test_nothing_is_filmed_or_marked_bad_while_the_checker_is_down(self):
+        self.checker(down=True)
+        self.assertEqual(self.film(), [])
+        self.assertTrue(worker.verdicts["bai999a-den"]["ok"])
 
     def test_an_approval_of_an_older_picture_does_not_count(self):
-        self.approve("bai999a-F")
-        worker.verdicts["bai999a-F"]["md5"] = "old"
-        self.assertEqual(self.clips(), [])
+        self.checker()
+        worker.verdicts = {k: {"ok": True, "md5": "old", "human": True} for k in self.FRAMES}
+        self.assertEqual(self.film(), [])
+
+    def test_scene_clips_go_before_portrait_clips(self):
+        self.approve(*self.FRAMES)
+        self.assertEqual(worker.admit(["fam-rosie_b9-c2"] + self.keys)[:3], self.CLIPS[:3])
 
     def test_only_a_few_clips_wait_at_a_time(self):
         self.approve(*self.FRAMES)
@@ -647,6 +681,34 @@ class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
             worker.os.path.exists = self.exists_real
         self.assertNotIn("sinh lại", out.getvalue())
         self.assertIn("cất clip cũ bai999a-c1", out.getvalue())
+
+
+class WhileFilmingNothingIsRedrawn(unittest.TestCase):
+    """Thầy 16/12/2026: đang quay phim thì không vẽ lại ảnh (vẽ lại phải đổi mô hình)."""
+    KEY = "bai999z-F"
+
+    def setUp(self):
+        self.old = {n: getattr(worker, n) for n in ("st", "verdicts", "seeds", "md5", "save", "soat_anh", "redo_scene", "path_of")}
+        self.keep, worker.soat.KEEP_FRAMES = worker.soat.KEEP_FRAMES, True
+        worker.st, worker.seeds, worker.verdicts = {self.KEY: {"file": "x"}}, {}, {}
+        worker.md5, worker.save, worker.path_of = (lambda k: "m"), (lambda *a, **k: None), (lambda k: "x")
+        worker.soat_anh = lambda k: (["có chữ trong ảnh"], None)
+        self.rewrites = []
+        worker.redo_scene = lambda *a: self.rewrites.append(a)
+
+    def tearDown(self):
+        for n, v in self.old.items(): setattr(worker, n, v)
+        worker.soat.KEEP_FRAMES = self.keep
+
+    def test_a_new_picture_that_fails_is_only_marked(self):
+        with contextlib.redirect_stdout(io.StringIO()): worker.verify(self.KEY)
+        self.assertEqual(worker.verdicts[self.KEY]["bo_qua"], ["có chữ trong ảnh"])
+        self.assertEqual((worker.seeds, self.rewrites), ({}, []))
+
+    def test_the_hold_file_decides_the_phase(self):
+        self.assertFalse(worker.dang_quay_phim("idiom-film", "/không/có"))
+        self.assertTrue(worker.dang_quay_phim("idiom-film-b", "/không/có"))
+        self.assertFalse(worker.dang_quay_phim("idiom-film-b", __file__))
 
 
 class CapInClipPrompt(unittest.TestCase):

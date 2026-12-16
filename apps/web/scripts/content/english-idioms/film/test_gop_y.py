@@ -134,6 +134,14 @@ class Handle(unittest.TestCase):
         gop_y.handle(self.note("bai606a-F", "[Không đạt] mờ", note="n2"), self.w, self.data, ask=None)
         self.assertNotIn("human", self.w.verdicts["bai606a-F"])
 
+    def test_while_filming_a_rejected_picture_is_skipped_not_redrawn(self):
+        """Thầy 16/12/2026: đang quay phim thì ảnh lỗi bỏ qua, không vẽ lại, không đổi đề."""
+        keep, soat.KEEP_FRAMES = soat.KEEP_FRAMES, True
+        try: gop_y.handle(self.note("bai606a-F", "[Không đạt] Lỗi ảnh: Không hợp trẻ em."), self.w, self.data, ask=lambda p: "x")
+        finally: soat.KEEP_FRAMES = keep
+        self.assertEqual((self.w.seeds, self.w.rewrites), ({}, []))
+        self.assertFalse(self.w.verdicts["bai606a-F"]["ok"])
+
     def test_a_clip_note_redraws_only_that_clip(self):
         p = self.note("bai606a-c2", "[Không đạt] Lỗi phim: Giật, biến hình.", item="bai606a:clip-2")
         self.assertEqual(gop_y.handle(p, self.w, self.data, ask=None), "redraw")
