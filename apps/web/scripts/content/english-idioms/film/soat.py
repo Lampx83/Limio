@@ -293,9 +293,9 @@ def record(state, seeds, key, md5, problems, have):
     _redraw(state, seeds, key, have, include_self=True)
 
 
-def _redraw(state, seeds, key, have, include_self=False):
+def _redraw(state, seeds, key, have, include_self=False, by_person=False):
     """Hạt giống mới cho `key` (nếu include_self) và cho mọi mục đã dựng từ nó; các mục kéo theo mất kết quả soát nhưng không mất số lượt."""
-    if KEEP_FRAMES and split(key)[1][:1] != "c": return
+    if KEEP_FRAMES and not by_person and split(key)[1][:1] != "c": return     # người chê thì vẫn vẽ lại (thầy 16/12/2026)
     seeds[key] = seeds.get(key, SEED) + STEP
     spared = set()                                  # khung người duyệt đã nhận, cùng mọi thứ dựng từ nó: giữ nguyên
     for other in dependents(key):

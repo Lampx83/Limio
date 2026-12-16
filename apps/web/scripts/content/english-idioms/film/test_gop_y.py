@@ -134,13 +134,17 @@ class Handle(unittest.TestCase):
         gop_y.handle(self.note("bai606a-F", "[Không đạt] mờ", note="n2"), self.w, self.data, ask=None)
         self.assertNotIn("human", self.w.verdicts["bai606a-F"])
 
-    def test_while_filming_a_rejected_picture_is_skipped_not_redrawn(self):
-        """Thầy 16/12/2026: đang quay phim thì ảnh lỗi bỏ qua, không vẽ lại, không đổi đề."""
+    def test_a_rejection_by_a_person_redraws_the_picture_even_while_filming(self):
+        """Thầy 16/12/2026: «check và sinh lại 1 số ảnh bị sai nhé (đã góp ý)». Máy soát chê thì vẫn chỉ bỏ qua (KeepFramesTest)."""
+        self.w.verdicts["bai606a-F"].update(bo_qua=["cũ"])
         keep, soat.KEEP_FRAMES = soat.KEEP_FRAMES, True
-        try: gop_y.handle(self.note("bai606a-F", "[Không đạt] Lỗi ảnh: Không hợp trẻ em."), self.w, self.data, ask=lambda p: "x")
+        try: got = gop_y.handle(self.note("bai606a-F", "[Không đạt] Ngựa có tay"), self.w, self.data, ask=lambda p: "An ordinary pony.")
         finally: soat.KEEP_FRAMES = keep
-        self.assertEqual((self.w.seeds, self.w.rewrites), ({}, []))
+        self.assertEqual(got, "redraw")
+        self.assertIn("bai606a-F", self.w.seeds)
+        self.assertIn("bai606a-c2", self.w.seeds)                    # clip dựng từ khung ấy quay lại
         self.assertFalse(self.w.verdicts["bai606a-F"]["ok"])
+        self.assertNotIn("bo_qua", self.w.verdicts["bai606a-F"])
 
     def test_a_clip_note_redraws_only_that_clip(self):
         p = self.note("bai606a-c2", "[Không đạt] Lỗi phim: Giật, biến hình.", item="bai606a:clip-2")
