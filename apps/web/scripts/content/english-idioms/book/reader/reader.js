@@ -122,7 +122,7 @@
     $("next").disabled = index === list.length - 1;
     const page = currentPage();
     preloadAround(page);
-    store.set("idioms-page", String(page));
+    store.set(core.bookIds(location.pathname).page, String(page));
     if (reading) renderReading(page);
     else placeFilm();
     try { history.replaceState(null, "", page === 1 ? location.pathname + location.search : `#page-${page}`); } catch { /* khung xem không cho đổi địa chỉ */ }
@@ -1454,7 +1454,7 @@
   // Bản in (mã QR thay cho nút bấm) chỉ có khi bản dựng kèm book.pdf: hỏi một byte, có thì hiện nút tải.
   if (location.protocol.startsWith("http")) {
     fetch(asset("book.pdf"), { headers: { Range: "bytes=0-0" } })
-      .then((res) => { if (res.ok) { $("pdf").href = asset("book.pdf"); $("pdf").hidden = false; } })
+      .then((res) => { if (res.ok) { $("pdf").href = asset("book.pdf"); $("pdf").download = core.bookIds(location.pathname).pdf; $("pdf").hidden = false; } })
       .catch(() => {});
   }
   if (!document.documentElement.requestFullscreen) $("full").hidden = true;
@@ -1691,7 +1691,7 @@
   /* ───── khởi động ───── */
   function initialPage() {
     const fromHash = /^#page-(\d+)$/.exec(location.hash);
-    const page = fromHash ? +fromHash[1] : +(store.get("idioms-page") ?? 1);
+    const page = fromHash ? +fromHash[1] : +(store.get(core.bookIds(location.pathname).page) ?? 1);
     return page >= 1 && page <= total ? page : 1;
   }
   window.addEventListener("hashchange", () => { const m = /^#page-(\d+)$/.exec(location.hash); if (m) go(core.spreadOf(list, +m[1])); });

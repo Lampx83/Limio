@@ -97,3 +97,20 @@ describe("đường ngắn in trong sách (mã QR)", () => {
     expect((await visit("ei")).headers.get("location")).toBe("/catalog/english-idioms");
   });
 });
+
+describe("sách lật Book 2–36 (thầy 16/12/2026: «sao chưa tạo flip book»)", () => {
+  const lesson6 = "/learn/english-idioms/lessons/21b79ff7-ee4e-46a1-9a5d-a2205dd25111";
+
+  it("mã của bài, của quiz, của phòng nói và của từng cụm trỏ đúng chỗ", () => {
+    expect(bookLinkTarget("ei606")).toBe(lesson6);
+    expect(bookLinkTarget("ei606a")).toBe(`${lesson6}#muc-1-foot-the-bill`);
+    expect(bookLinkTarget("ei606f")).toBe(`${lesson6}#muc-6-go-dutch`);
+    expect(bookLinkTarget("ei606q")).toBe(`${lesson6}?tab=tasks#bai-tap`);
+    expect(bookLinkTarget("ei606t")).toBe("/talk/english-idioms/6");
+    expect(bookLinkTarget("ei606g")).toBeNull();
+  });
+
+  it("đủ mọi Lesson từ 6 đến 177", () => {
+    for (let n = 6; n <= 177; n++) for (const code of [`ei${600 + n}`, `ei${600 + n}a`, `ei${600 + n}q`, `ei${600 + n}t`]) expect(bookLinkTarget(code), code).not.toBeNull();
+  });
+});

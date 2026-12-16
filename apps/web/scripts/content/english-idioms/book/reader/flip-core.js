@@ -227,5 +227,11 @@
     return { pairs: next, pick: { side, i } };
   }
 
-  globalThis.FlipCore = { matchTap, dictate, lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
+  /** Khoá nhớ trang và tên tệp PDF của cuốn đang mở (/read/english-idioms-<n>/); Book 1 giữ khoá cũ để không mất chỗ đang đọc. */
+  function bookIds(pathname) {
+    const m = /\/read\/(english-idioms-(\d+))\//.exec(pathname);
+    return { page: m ? `idioms-page-${m[1]}` : "idioms-page", pdf: `English-Idioms-Book-${m ? m[2] : 1}.pdf` };
+  }
+
+  globalThis.FlipCore = { bookIds, matchTap, dictate, lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
 })();
