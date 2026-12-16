@@ -65,6 +65,25 @@ class NoTextInClipsTest(unittest.TestCase):
                 self.assertTrue(p.endswith(shot["en"]), key)                      # sau câu thoại không còn chữ nào để đọc nhầm
 
 
+class LongPromptTest(unittest.TestCase):
+    """16/12/2026: 15/4300 cảnh có lời nhắc dài hơn 1500 ký tự, Vidgen trả 400 nên không bao giờ quay được."""
+
+    def test_a_long_scene_is_trimmed_but_keeps_the_rules_and_ends_with_the_line(self):
+        film = next(f for f, d in worker.LESSON_FILMS.items() if d["shots"][3].get("en"))
+        shot = dict(worker.LESSON_FILMS[film]["shots"][3], before="a girl waits by the door " + "and looks around " * 40,
+                    after="she smiles widely " + "and waves again " * 40)
+        shots = list(worker.LESSON_FILMS[film]["shots"])
+        shots[3] = shot
+        with mock.patch.dict(worker.LESSON_FILMS, {film: dict(worker.LESSON_FILMS[film], shots=shots)}), mock.patch.object(worker, "b64", lambda path: "x"):
+            p = worker.lesson_body(f"{film}-c4", 11)["prompt"]
+        self.assertLessEqual(len(p), 1500)
+        self.assertIn(worker.CLEAN, p)
+        self.assertIn(worker.KEEP_STILL, p)
+        self.assertIn("a girl waits by the door", p)
+        self.assertIn("she smiles widely", p)
+        self.assertTrue(p.endswith(shot["en"]), p)
+
+
 class KeysModeTest(unittest.TestCase):
     """Chạy cả bộ: soát mục đã sinh, mục không đạt được cất bản cũ và xếp việc mới với hạt giống mới."""
 

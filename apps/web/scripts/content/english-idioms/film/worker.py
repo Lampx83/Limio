@@ -249,6 +249,20 @@ def speech_prompt(before, voice, line, after):
             f"saying aloud in English, just once and exactly, the words: {line}")
 
 
+PROMPT_MAX = 1500                                                    # Vidgen genai trả 400 với mô tả dài hơn (16/12: 15/4300 cảnh)
+
+
+def fit_prompt(build, before, after):
+    """Cảnh dài quá thì cắt bớt lời tả ở ranh giới từ: phản ứng cuối cảnh trước, bối cảnh sau. Lời dặn và câu thoại giữ nguyên."""
+    texts = [before, after]
+    for i in (1, 0):
+        over = len(build(*texts)) - PROMPT_MAX
+        if over <= 0: break
+        keep = max(60, len(texts[i]) - over)
+        texts[i] = texts[i][:keep + 1].rsplit(" ", 1)[0].rstrip(" ,;:.")
+    return build(*texts)
+
+
 def lesson_body(key, seed):
     film, part = split(key); o = OPTIONS[20]
     shots = LESSON_FILMS[film]["shots"]
@@ -256,7 +270,8 @@ def lesson_body(key, seed):
         i = int(part[1:]) - 1; c = shots[i]
         cap = f" {KEEP_CAP}" if books.has(c["who"] or shots[0]["who"], "arthur") else ""
         quiet = f" {QUIET_PET}" if any(books.base(w) in books.PETS for w in (c["who"] or shots[0]["who"])) else ""
-        p = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {KEEP_STILL}{quiet}{cap}{reviewer_hint(key)} {speech_prompt(c['before'], c['voice'], c['en'], c['after'])}"
+        head = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {KEEP_STILL}{quiet}{cap}{reviewer_hint(key)} "
+        p = fit_prompt(lambda before, after: head + speech_prompt(before, c["voice"], c["en"], after), c["before"], c["after"])
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}
