@@ -102,11 +102,10 @@ def handle(p, w, data, ask):
     entry.pop("human", None)
     entry.update(ok=False, problems=[reason])
     data["waiting"][p["note"]] = {"key": key, "hash": p["hash"]}
-    if soat.KEEP_FRAMES and key.partition("-")[2][0] != "c":       # đang quay phim: chỉ bỏ qua ảnh này
-        entry.update(md5=w.md5(key), bo_qua=[reason])
-    elif key.partition("-")[2][0] != "c" and (UNSAFE in chips or len(seen) >= 2):
+    entry.pop("bo_qua", None)
+    if key.partition("-")[2][0] != "c" and (UNSAFE in chips or len(seen) >= 2):
         w.rewrite_for_reviewer(key, reason, UNSAFE in chips)
-    soat._redraw(w.verdicts, w.seeds, key, {k for k in w.st if w.st[k].get("file")}, include_self=True)
+    soat._redraw(w.verdicts, w.seeds, key, {k for k in w.st if w.st[k].get("file")}, include_self=True, by_person=True)
     return "redraw"
 
 
