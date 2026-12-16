@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { clothOf, coverWall } from "@/lib/idiomsCover";
-import { IDIOMS_COVER_ART, IDIOMS_SERIF, type IdiomsCollection } from "@/lib/idiomsLanding";
+import { IDIOMS_SERIF, idiomsCoverArt, type IdiomsCollection } from "@/lib/idiomsLanding";
 
 /**
  * Kệ các Collection trên /english-idioms. Bản đầu (nền lục tối, gáy sách phẳng) thầy chê «tối quá, không có hiệu ứng, nhìn quê»
@@ -141,12 +141,12 @@ function Book3D({ n, children }: { n: number; children: ReactNode }) {
 /**
  * Bìa vải của Book chưa in: cùng bố cục bìa sách lật Book 1 (thầy 09/12/2026: «bìa sách làm liền mạch, QR code và box bên trên cho vào
  * 1 box thôi»): một khung giấy kem viền vàng trên nền vải, trong khung có tranh, tên bộ sách, tên Book (bìa không ghi tác giả); ô mã QR ở chân khung
- * tạm là nhãn «Coming soon» cho đến khi Book in xong. Book đã có tranh bìa riêng (IDIOMS_COVER_ART) thì hiện tranh, chưa có thì hiện
+ * tạm là nhãn «Coming soon» cho đến khi Book in xong. Book đã có tranh bìa riêng (idiomsCoverArt) thì hiện tranh, chưa có thì hiện
  * số Book trong vòng hoa văn. Cỡ chữ theo bề rộng bìa (đơn vị cqw) để bìa nhỏ trên điện thoại vẫn đúng tỉ lệ.
  */
 function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
   const t = clothOf(n);
-  const art = IDIOMS_COVER_ART.has(n) ? `/brand/idioms/covers/book-${n}-v2.webp` : null;
+  const art = idiomsCoverArt(n);
   return (
     <div className="relative aspect-[196/241] w-full overflow-hidden [container-type:inline-size]" style={{ backgroundColor: t.dk }}>
       <span className="absolute inset-0 text-[#dcb461] opacity-[0.2] [&>svg]:h-full [&>svg]:w-full" aria-hidden dangerouslySetInnerHTML={{ __html: coverWall({ number: n }, `sh${n}`) }} />
