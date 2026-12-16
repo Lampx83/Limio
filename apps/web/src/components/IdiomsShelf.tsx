@@ -142,7 +142,7 @@ function Book3D({ n, children }: { n: number; children: ReactNode }) {
  * Bìa vải của Book chưa in: cùng bố cục bìa sách lật Book 1 (thầy 09/12/2026: «bìa sách làm liền mạch, QR code và box bên trên cho vào
  * 1 box thôi»): một khung giấy kem viền vàng trên nền vải, trong khung có tranh, tên bộ sách, tên Book (bìa không ghi tác giả); ô mã QR ở chân khung
  * tạm là nhãn «Coming soon» cho đến khi Book in xong. Book đã có tranh bìa riêng (idiomsCoverArt) thì hiện tranh, chưa có thì hiện
- * số Book trong vòng hoa văn. Cỡ chữ theo bề rộng bìa (đơn vị cqw) để bìa nhỏ trên điện thoại vẫn đúng tỉ lệ.
+ * số Book trong vòng hoa văn. Tranh chiếm cùng chỗ, cùng cỡ và mờ dần thành hình oval như bìa Book 1 (thầy 16/12: «cần có sự đồng nhất»). Cỡ chữ theo bề rộng bìa (đơn vị cqw) để bìa nhỏ trên điện thoại vẫn đúng tỉ lệ.
  */
 function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
   const t = clothOf(n);
@@ -155,9 +155,9 @@ function Cloth({ n, name, soon }: { n: number; name: string; soon: string }) {
         style={{ backgroundColor: "#f6efdc", boxShadow: `0 0 0 0.6cqw ${t.dk}, 0 0 0 0.9cqw #c9a45a, 0 2cqw 5cqw rgba(0,0,0,.35)` }}
       >
         <span className="pointer-events-none absolute inset-[2.2cqw] border border-[#c9a45a]/80" aria-hidden />
-        <div className="relative mt-[3.5cqw] flex h-[57%] w-[86%] shrink-0 items-center justify-center overflow-hidden">
+        <div className="relative mt-[2.4cqw] flex h-[64%] w-[78%] shrink-0 items-center justify-center overflow-hidden">
           {art ? (
-            <Image src={art} alt="" fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover [mask-image:radial-gradient(ellipse_72%_66%_at_50%_46%,#000_70%,transparent_100%)]" />
+            <Image src={art} alt="" fill sizes="(min-width: 1024px) 15vw, 30vw" className="object-cover [mask-image:radial-gradient(ellipse_closest-side_at_50%_50%,#000_58%,rgba(0,0,0,.55)_80%,transparent_100%)]" />
           ) : (
             <span className="flex aspect-square h-[78%] items-center justify-center rounded-full" style={{ background: `radial-gradient(circle, #fbf6ea 0%, #efe3c4 70%, transparent 71%)`, boxShadow: "inset 0 0 0 0.5cqw #c9a45a55" }}>
               <span className="font-semibold italic leading-none" style={{ fontFamily: SERIF, color: t.ti, fontSize: "17cqw" }}>{n}</span>
