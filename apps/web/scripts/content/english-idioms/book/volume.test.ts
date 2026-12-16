@@ -342,6 +342,6 @@ describe("thành ngữ chưa có nguồn đọc thêm", () => {
   it("trang nguồn dẫn tới trang TÌM KIẾM của Wiktionary và ghi rõ là tìm, không giả làm trang mục từ", () => {
     const cell = sourceCell({ name: "the rumor mill", origin: null } as never, qr);
     expect(cell).toContain("https://en.wiktionary.org/w/index.php?search=the%20rumor%20mill");
-    expect(cell).toContain("Search Wiktionary: the rumor mill");
+    expect(cell).toContain("<b>Search Wiktionary</b>"); // nhãn ngắn: tên cụm đã ở đầu ô, nhãn dài làm tràn trang (Book 8, trang 181)
   });
 });
