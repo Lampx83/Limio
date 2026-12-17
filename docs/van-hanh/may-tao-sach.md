@@ -2,6 +2,10 @@
 
 Thiết kế: `docs/superpowers/specs/2026-12-17-book-machine-design.md`. Kế hoạch: `docs/superpowers/plans/2026-12-17-book-machine-phase1.md`.
 
+## Nguyên tắc: mọi thứ lưu trong database (thầy chốt 17/12/2026)
+
+Sổ cái (giáo trình, nhóm, hạt nhân, vị trí, quan hệ, chỗ chưa có dữ liệu) **chỉ sống trong database**; trang cây và các giai đoạn sau đọc từ đó. Tệp JSON (`syllabus.json`, `book1.json`, `units.json`, `hsk-rows.json`) chỉ là đầu vào nhập một lần từ các công cụ làm sách cũ, không phải nơi lưu của máy tạo sách. Việc mới của máy (sách mới, từ khoá, tài liệu cung cấp, kế hoạch, trạng thái làm) phải có bảng trong database, không thêm tệp JSON.
+
 ## Giai đoạn 1 làm gì
 
 Chỉ **đọc**. Sổ cái ghi lại mỗi sách xây từ đơn vị nào (hạt nhân), gom thành Lesson, Book, Collection ra sao và thứ tự trước–sau. Trang Học liệu hiện tại, `Profile` và các máy làm việc không đổi; chưa có việc nào do sổ cái giao.
