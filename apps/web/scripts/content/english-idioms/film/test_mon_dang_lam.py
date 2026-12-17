@@ -120,6 +120,51 @@ class NhatKy(unittest.TestCase):
         self.assertEqual(m.cards("13:41 dựng lại 30 thẻ\n13:41 xong bộ thẻ mới\n")["state"], "auto")
 
 
+class LyDo(unittest.TestCase):
+    """17/12/2026: thầy hỏi «tại sao» khi thấy «Không dựng gì» trống. Ô nào ở trạng thái tự chạy cũng phải nói vì sao."""
+
+    def test_khong_o_nao_im_lang(self):
+        cases = {
+            "bài hát, nhật ký trống": m.song(""),
+            "bài hát, đã xong": m.song("08:22 xong bài hát book1\n", day="12/12"),
+            "thẻ, nhật ký trống": m.cards(""),
+            "thẻ, đã xong": m.cards("20:05 xong bộ thẻ mới\n", day="16/12"),
+            "video dọc, nhật ký trống": m.shorts("", False, IDIOMS),
+            "video dọc, chỉ có dòng dựng cũ": m.shorts("14:38 dựng 605a scared to death\n", False, IDIOMS),
+            "ráp phim, nhật ký trống": m.assemble("", False),
+            "sách lật, nhật ký trống": m.flipbook("", False),
+        }
+        for name, got in cases.items():
+            self.assertEqual(got["state"], "auto", name)
+            self.assertTrue(got["note"].strip(), f"{name}: ghi chú trống")
+
+    def test_bai_hat_noi_ro_chi_co_book_1_va_ngay_xong(self):
+        got = m.song("08:22 xong bài hát book1\n", day="12/12")
+        self.assertIn("Book 1", got["note"])
+        self.assertIn("Book 2", got["note"])
+        self.assertIn("15:22 ngày 12/12", got["note"])
+
+    def test_the_noi_ro_chi_co_book_1(self):
+        got = m.cards("20:05 xong bộ thẻ mới\n", day="16/12")
+        self.assertIn("Book 2", got["note"])
+        self.assertIn("03:05 ngày 16/12", got["note"])
+
+    def test_video_doc_loai_anh_dang_dung(self):
+        got = m.shorts("05:01 dựng short ảnh 756c draw a long bow\n", True, IDIOMS)
+        self.assertEqual(got["state"], "run")
+        self.assertEqual(got["items"], ["video dọc loại ảnh «draw a long bow» · Bộ 7 · Book 32 · Lesson 156"])
+
+    def test_video_doc_loai_anh_bo_qua_thi_dem_so_cum(self):
+        log = (
+            "05:01 dựng short ảnh 756c draw a long bow\nbỏ qua short ảnh 756c cảnh 1: không nghe ra câu «I did not draw a long bow.», máy nghe: I did not draw a longbow.\n"
+            "05:02 dựng short ảnh 757f at sixes and sevens\nbỏ qua short ảnh 757f cảnh 1: không nghe ra câu «Everything is at sixes and sevens here!», máy nghe: at 6s and 7s\n"
+        )
+        got = m.shorts(log, True, IDIOMS)
+        self.assertEqual(got["state"], "auto")
+        self.assertIn("2 cụm", got["note"])
+        self.assertIn("không nghe ra đúng câu thoại", got["note"])
+
+
 class TranhMuc(unittest.TestCase):
     def test_ghi_thanh_ngu_va_vi_tri(self):
         wanted = [{"lessonId": "a", "n": 1, "name": "bad apple", "picture": True}, {"lessonId": "a", "n": 2, "name": "at sea", "picture": True}]

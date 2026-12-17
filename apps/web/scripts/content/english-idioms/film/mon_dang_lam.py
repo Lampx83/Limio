@@ -132,35 +132,43 @@ def clock(hm):
     return f"{(int(h) + 7) % 24:02d}:{m}"
 
 
+IDLE_SHORTS = "chưa thấy cụm nào cần dựng trong nhật ký gần đây: máy bật, đợi có clip hoặc tranh mới"
+
+
 def shorts(log, fresh, idiom_of):
-    """Video dọc, đọc nhật ký auto_shorts.py. fresh: nhật ký vừa được ghi."""
-    def named(code):
+    """Video dọc, đọc nhật ký auto_shorts.py (loại 4 video của Book 1: «dựng 605a …») và anh.py (loại ảnh của Book 2 trở đi:
+    «dựng short ảnh 756c …»). fresh: nhật ký vừa được ghi."""
+    def named(code, idiom=None, kind=""):
         film = "bai" + code
-        idiom = idiom_of(film)
+        idiom = idiom_of(film) or idiom
         lesson = int(code[:3]) - 600
-        return f"video dọc{f' «{idiom}»' if idiom else ''} · {place(lesson=lesson)}", f"Book {book_of(lesson)} · Lesson {lesson}"
+        return f"video dọc{kind}{f' «{idiom}»' if idiom else ''} · {place(lesson=lesson)}", f"Book {book_of(lesson)} · Lesson {lesson}"
     last = sent = skipped = None
+    skipped_codes = set()
     for line in log.splitlines():
-        m = re.match(r"(\d\d:\d\d) (dựng|đã gửi) (\d{3}[a-z])\b", line)
+        m = re.match(r"(\d\d:\d\d) (dựng|đã gửi) (short ảnh )?(\d{3}[a-z])\b ?(.*)", line)
         if m:
-            last = (m[2], m[3])
+            last = (m[2], m[4], m[3] and " loại ảnh", m[5].strip())
             if m[2] == "đã gửi":
-                sent = (m[1], m[3])
+                sent = (m[1], m[4], m[3] and " loại ảnh", m[5].strip())
             continue
-        m = re.match(r"(bỏ qua|lỗi) (\d{3}[a-z])\b(.*)", line)
+        m = re.match(r"(bỏ qua|lỗi) (short ảnh )?(\d{3}[a-z])\b(.*)", line)
         if m:
-            last = (m[1], m[2])
-            skipped = (m[2], m[3].strip(" :"))
+            last = (m[1], m[3], m[2] and " loại ảnh", "")
+            skipped = (m[3], m[4].strip(" :"), m[2] and " loại ảnh")
+            skipped_codes.add(m[3])
     if last and last[0] == "dựng" and fresh:
-        text, short = named(last[1])
+        text, short = named(last[1], last[3] or None, last[2] or "")
         return step_info("run", "Đang dựng", [text], "", short)
     notes = []
     if sent:
-        notes.append(f"video gửi gần nhất: {named(sent[1])[0]}, lúc {clock(sent[0])}")
+        notes.append(f"video gửi gần nhất: {named(sent[1], sent[3] or None, sent[2] or '')[0]}, lúc {clock(sent[0])}")
     if skipped and last and last[0] in ("bỏ qua", "lỗi"):
         reason = "không nghe ra đúng câu thoại trong clip" if "không nghe ra" in skipped[1] else "lỗi khi dựng"
-        notes.append(f"đang vướng: {named(skipped[0])[0]} ({reason})")
-    return step_info("auto", "Không dựng gì", note="; ".join(notes))
+        notes.append(f"đang vướng: {named(skipped[0], None, skipped[2] or '')[0]} ({reason})")
+        if len(skipped_codes) > 1:
+            notes.append(f"{len(skipped_codes)} cụm trong nhật ký gần đây bị bỏ qua vì {reason}; máy thử lại khi clip đổi")
+    return step_info("auto", "Không dựng gì", note="; ".join(notes) or IDLE_SHORTS)
 
 
 def flipbook(log, fresh):
@@ -189,8 +197,9 @@ def assemble(log, fresh):
         lesson = int(m[1]) - 600 if m else None
         text = f"ráp phim · {place(lesson=lesson) if lesson else place(book=1)}"
         return step_info("run", "Đang ráp", [text], "", f"Book 1 · Lesson {lesson}" if lesson else "Book 1")
-    note = f"ráp xong gần nhất: {place(lesson=done[-1])}" if done else ""
-    return step_info("auto", "Đang đợi đủ clip", note=note)
+    notes = [f"ráp xong gần nhất: {place(lesson=done[-1])}"] if done else ["chưa thấy lượt ráp nào trong nhật ký gần đây"]
+    notes.append("máy ráp này làm phim Book 1; chạy lại khi có clip mới được soát đạt")
+    return step_info("auto", "Đang đợi đủ clip", note="; ".join(notes))
 
 
 def song_name(song_id):
@@ -203,7 +212,22 @@ def song_name(song_id):
     return f"bài hát chung cả Book · {place(book=int(m[1]))}", f"Book {m[1]}"
 
 
-def song(log):
+def when(hm, day=""):
+    """«15:22» hoặc «15:22 ngày 12/12» (giờ Việt Nam). Nhật ký chỉ ghi giờ, ngày lấy từ lần ghi cuối của tệp."""
+    return clock(hm) + (f" ngày {day}" if day else "")
+
+
+def vn_day(epoch):
+    """Ngày giờ Việt Nam «dd/mm» của một mốc thời gian (giây)."""
+    import datetime
+    return (datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc) + datetime.timedelta(hours=7)).strftime("%d/%m")
+
+
+SONG_SCOPE = "máy bài hát chỉ làm 6 bài của Book 1 (5 bài Lesson, 1 bài cả Book) và dựng lại khi clip nền đổi; Book 2–35 chưa có lời, nhạc và công cụ dựng"
+CARDS_SCOPE = "máy thẻ chỉ dựng bộ thẻ Book 1 (tranh, mã QR và nguồn chữ đặt cứng cho Book 1); Book 2–35 chưa có công cụ dựng thẻ, nên không tự làm tiếp khi tranh mực đủ"
+
+
+def song(log, day=""):
     events = [m for x in log.splitlines() for m in [re.match(r"(\d\d:\d\d) (dựng lại bài hát|xong bài hát|bài) (\S+)(.*)", x)] if m]
     if events:
         at, what, song_id, rest = events[-1].groups()
@@ -213,11 +237,11 @@ def song(log):
         if what == "bài" and "chưa dựng được" in rest:
             return step_info("error", "Dựng bị lỗi", [text], "máy tự thử lại", short)
         if what == "xong bài hát":
-            return step_info("auto", "Không dựng gì", note=f"dựng xong gần nhất: {text}, lúc {clock(at)}")
-    return step_info("auto", "Không dựng gì")
+            return step_info("auto", "Chỉ làm Book 1", note=f"dựng xong gần nhất: {text}, lúc {when(at, day)}; {SONG_SCOPE}")
+    return step_info("auto", "Chỉ làm Book 1", note=f"nhật ký chưa ghi lượt dựng nào gần đây; {SONG_SCOPE}")
 
 
-def cards(log):
+def cards(log, day=""):
     events = [m for x in log.splitlines() for m in [re.match(r"(\d\d:\d\d) (dựng lại (\d+) thẻ|xong bộ thẻ mới|chưa dựng được)", x)] if m]
     if events:
         at, what, count = events[-1].groups()
@@ -225,8 +249,8 @@ def cards(log):
             return step_info("run", "Đang dựng", [f"{count} thẻ flashcard · {place(book=1)}"], f"bắt đầu lúc {clock(at)}", "Book 1")
         if what == "chưa dựng được":
             return step_info("error", "Dựng bị lỗi", [f"bộ thẻ flashcard · {place(book=1)}"], f"lỗi lúc {clock(at)}, máy tự thử lại", "Book 1")
-        return step_info("auto", "Không dựng gì", note=f"bộ thẻ Book 1 dựng xong gần nhất lúc {clock(at)}")
-    return step_info("auto", "Không dựng gì")
+        return step_info("auto", "Chỉ làm Book 1", note=f"bộ thẻ Book 1 dựng xong gần nhất lúc {when(at, day)}; {CARDS_SCOPE}")
+    return step_info("auto", "Chỉ làm Book 1", note=f"nhật ký chưa ghi lượt dựng nào gần đây; {CARDS_SCOPE}")
 
 
 def pictures(wanted, state, rows, lesson_of):

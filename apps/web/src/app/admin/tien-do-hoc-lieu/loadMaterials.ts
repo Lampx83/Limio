@@ -2,7 +2,7 @@ import { prisma } from "@feedbackme/db";
 import { bookFileKey, bookForCourse } from "@/lib/books";
 import { resolveKey } from "@/lib/storage-serve";
 import { familyOf, type Project } from "@/lib/contentProgress";
-import { buildCourseBooks, buildSteps, liveStates, overall, stepViews, STALE_MS, type FlowItem, type LessonRow } from "@/lib/courseMaterials";
+import { buildCourseBooks, buildSteps, liveStates, overall, stepViews, STALE_MS, withLiveCounts, type FlowItem, type LessonRow, type PartCounts } from "@/lib/courseMaterials";
 import { mergeProfiles, type Profile } from "@/lib/courseProfiles";
 import { type ItemWord, withBodyPictures } from "@/lib/itemCoverage";
 
@@ -60,10 +60,42 @@ async function loadFlow(book: string): Promise<FlowItem[] | null> {
   }
 }
 
+/**
+ * Số thành ngữ trên bài web có tranh, tiếng đọc, IPA: đếm từng mục «muc-N-» có «Examples» trong chữ bài, chỉ Book 1..maxBook
+ * (Book «Extra» nằm ngoài kế hoạch 35 Book nên không vào mẫu số). Lỗi đọc thì null: trang dùng số trong bản dựng sẵn.
+ */
+export async function loadIdiomPartCounts(coursePattern: string, maxBook: number): Promise<PartCounts | null> {
+  try {
+    const re = new RegExp(coursePattern);
+    const ids = (await prisma.course.findMany({ select: { id: true, slug: true } })).filter((c) => re.test(c.slug)).map((c) => c.id);
+    if (!ids.length) return null;
+    const [row] = await prisma.$queryRaw<{ parts: bigint; pictures: bigint; audio: bigint; ipa: bigint }[]>`
+      WITH parts AS (
+        SELECT p.part
+        FROM "Course" c
+        JOIN "Module" m ON m."courseId" = c.id AND NOT m."isHidden"
+        JOIN "Lesson" l ON l."moduleId" = m.id AND NOT l."isHidden"
+        JOIN "ContentItem" ci ON ci."lessonId" = l.id AND NOT ci."isHidden"
+        CROSS JOIN LATERAL regexp_split_to_table(ci.payload->>'html', '(?=<h3 id="muc-[0-9]+-)') AS p(part)
+        WHERE c.id = ANY(${ids}) AND c.status::text <> 'archived' AND jsonb_typeof(ci.payload->'html') = 'string'
+          AND substring(m.title from '^Book ([0-9]+):')::int <= ${maxBook}
+          AND p.part ~ '^<h3 id="muc-[0-9]+-' AND p.part LIKE '%<strong>Examples</strong>%')
+      SELECT count(*) AS parts,
+        count(*) FILTER (WHERE part ~ '<img|data-picture=') AS pictures,
+        count(*) FILTER (WHERE part ~ '<audio') AS audio,
+        count(*) FILTER (WHERE part ~ 'data-ipa') AS ipa
+      FROM parts`;
+    return row ? { parts: Number(row.parts), pictures: Number(row.pictures), audio: Number(row.audio), ipa: Number(row.ipa) } : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function loadFlows(profiles: Profile[]): Promise<Map<string, FlowItem[]>> {
   const out = new Map<string, FlowItem[]>();
   for (const p of profiles) {
-    const flow = p.flow ? await loadFlow(p.flow) : null;
+    let flow = p.flow ? await loadFlow(p.flow) : null;
+    if (flow && p.liveParts) flow = withLiveCounts(flow, await loadIdiomPartCounts(p.courses, p.plannedBooks ?? 35));
     if (flow) out.set(p.key, flow);
   }
   return out;

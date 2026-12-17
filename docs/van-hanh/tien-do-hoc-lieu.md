@@ -32,6 +32,11 @@ Chỉ `title` và `courses` là bắt buộc. Không khai `book` thì mỗi kho�
 
 - Đếm thẳng từ database, không cần luồng nào gửi: danh sách mục học, bài trên web, tiếng đọc, bài tập, tranh, phim/video trên bài, sách lật.
 - English Idioms lấy số chi tiết từ `d/index.json` của trang «từng thành ngữ» (`xem/build_xem.py`).
+  Bản đó dựng từ bản xuất database do người chạy tay (`xem-lessons.json`), nên có thể cũ nhiều ngày. Vì vậy tranh mực, tiếng đọc, IPA và số
+  bài trên web được đếm lại thẳng trong database lúc mở trang (`loadIdiomPartCounts`, hồ sơ có `liveParts`), chỉ Book 1–35.
+- Bước đã đủ số mà máy vẫn báo «đang làm»: không nêu món cụ thể thì ghi «Đã xong» (máy đang làm việc khác); nêu món cụ thể thì ghi
+  «Đủ số, đang làm lại N mục». Thợ báo `doing` (portraits/frames/clips) thì chỉ bước đó là «Đang làm».
+- Ô máy ở trạng thái tự chạy (bài hát, flashcard, video dọc, ráp phim, sách lật) luôn có ghi chú vì sao không dựng gì (`film/mon_dang_lam.py`).
 - Còn lại do máy làm học liệu báo.
 
 ### Máy làm các giáo trình đang chạy (nhiều giáo trình cùng lúc), và chỉ làm món được tích

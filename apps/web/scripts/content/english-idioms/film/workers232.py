@@ -105,6 +105,10 @@ def add_steps(rows, call, home=None, now=None, idiom_of=None):
             return "", False
         return tail(path, size), now - os.path.getmtime(path) <= BUSY_SECONDS
 
+    def day(rel):
+        path = os.path.join(home, rel)
+        return mon.vn_day(os.path.getmtime(path)) if os.path.exists(path) else ""
+
     def put(name, steps):
         if name in by_name:
             by_name[name].setdefault("steps", {}).update(steps)
@@ -112,8 +116,8 @@ def add_steps(rows, call, home=None, now=None, idiom_of=None):
     put("idiom-shorts", {"shorts": mon.shorts(*log("idiom-shorts/auto.log"), idiom_of)})
     put("idiom-book", {"flipbook": mon.flipbook(*log("idiom-book/auto.log"))})
     put("idiom-build", {"assemble": mon.assemble(*log("idiom-film/build.log"))})
-    put("idiom-song", {"song": mon.song(log("song/auto-song.log")[0])})
-    put("idiom-the", {"cards": mon.cards(log("idiom-film/the-auto.log")[0])})
+    put("idiom-song", {"song": mon.song(log("song/auto-song.log")[0], day("song/auto-song.log"))})
+    put("idiom-the", {"cards": mon.cards(log("idiom-film/the-auto.log")[0], day("idiom-film/the-auto.log"))})
     try:
         pictures = {r["id"]: r for r in (call("GET", "/images") or {}).get("items") or []}
         running = (call("GET", "/jobs?state=running&limit=200") or {}).get("jobs") or []
