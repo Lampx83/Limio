@@ -74,8 +74,9 @@ const SPOTS = ["openbook", "lantern", "watch", "road", "inkwell", "slumber", "ta
 export const spot = (i: number) => `art-${SPOTS[i % SPOTS.length]}.webp`;
 /** Tranh vẽ riêng nào đã có trong thư mục ảnh. */
 export type Has = (art: string) => boolean;
-/** Số biến thể tối đa của mỗi tranh nhỏ: art-<tên>-v1…v6.webp (art_pool.py chọn từ tranh mực của khoá, art_prep.py làm trắng giấy). */
-export const ART_VARIANTS = 6;
+/** Số biến thể tối đa của mỗi tranh nhỏ: art-<tên>-v1…v24.webp (art_pool.py chọn riêng cho từng Book từ tranh của các bài khác, art_prep.py làm trắng giấy).
+ * 24 vì chỗ dùng nhiều nhất (đầu trang mở bài, lantern) xuất hiện khoảng 19 lần trong một Book: 25 tranh thì không trang nào lặp. */
+export const ART_VARIANTS = 24;
 const SMALL_ART = new RegExp(`(<img class="(?:headpiece[^"]*|filler|corner)" src="assets/)art-(${SPOTS.join("|")})\\.webp"`, "g");
 
 /**
