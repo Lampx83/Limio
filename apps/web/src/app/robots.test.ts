@@ -24,4 +24,15 @@ describe("robots.txt", () => {
   it("vẫn chặn các biến thể /signin?callbackUrl=…", () => {
     expect(disallow().some((d) => "/signin?callbackUrl=/me".startsWith(d))).toBe(true);
   });
+
+  // Trang công khai của sách English Idioms (SEO): phải crawl được và không bị gắn noindex
+  it.each(["/english-idioms", "/english-idioms/book-1", "/english-idioms/book-36/couch-potato"])("mở %s cho Google, không noindex", (path) => {
+    expect(disallow().some((d) => path.startsWith(d))).toBe(false);
+    expect(middleware(new NextRequest(`https://limio.vn${path}`)).headers.get("x-robots-tag")).toBeNull();
+  });
+
+  // Sách lật cần tài khoản: chuyển hướng đăng nhập và đã noindex ở route; không chặn crawl để Google đọc được noindex
+  it("không chặn crawl /read (route tự gắn noindex)", () => {
+    expect(disallow().some((d) => "/read/english-idioms".startsWith(d))).toBe(false);
+  });
 });
