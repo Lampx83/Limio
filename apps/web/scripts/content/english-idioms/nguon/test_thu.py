@@ -21,6 +21,34 @@ class Slugs(unittest.TestCase):
         self.assertEqual(thu.wikt_url("the apple of one's eye"), "https://en.wiktionary.org/wiki/the_apple_of_one%27s_eye")
 
 
+class WiktionaryTitles(unittest.TestCase):
+    """Wiktionary đặt tên mục không có mạo từ đầu («blessing in disguise», «rumor mill»): 70 cụm 18/12/2026 trượt vì chỉ thử tên đầy đủ."""
+
+    def test_full_name_first_then_without_leading_article(self):
+        self.assertEqual(thu.wikt_titles("a blessing in disguise"), ["a blessing in disguise", "blessing in disguise"])
+        self.assertEqual(thu.wikt_titles("the rumor mill"), ["the rumor mill", "rumor mill"])
+        self.assertEqual(thu.wikt_titles("an arm and a leg"), ["an arm and a leg", "arm and a leg"])
+
+    def test_no_article_means_one_title(self):
+        self.assertEqual(thu.wikt_titles("break the ice"), ["break the ice"])
+
+    def test_only_the_leading_article_is_removed(self):
+        self.assertEqual(thu.wikt_titles("a"), ["a"])
+
+    def test_first_title_with_a_page_wins_and_its_address_is_kept(self):
+        pages = {"a nest egg": None, "nest egg": "Etymology: a nest egg is money saved."}
+        def get(url, **_):
+            if "phrases.org.uk" in url:
+                return 404, ""
+            title = url.split("titles=")[1].replace("%20", " ").replace("+", " ")
+            text = pages.get(title)
+            body = json.dumps({"query": {"pages": {"1": ({"extract": text} if text else {"missing": ""})}}})
+            return 200, body
+        out = thu.fetch("a nest egg", get=get)
+        self.assertEqual(out["wikt"]["url"], "https://en.wiktionary.org/wiki/nest_egg")
+        self.assertIn("money saved", out["wikt"]["text"])
+
+
 class PageText(unittest.TestCase):
     def test_scripts_menus_and_tags_are_removed_and_the_origin_part_is_kept(self):
         text = thu.page_text(PF)
