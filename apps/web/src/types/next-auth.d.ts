@@ -10,6 +10,8 @@ declare module "next-auth" {
       image?: string | null;
       isEmailVerified?: boolean;
       roles?: string[];
+      /** Vai người dùng đã chọn ở bộ chuyển vai (User.preferredRole); null nếu chưa chọn. */
+      preferredRole?: string | null;
       /**
        * When set, the current `id`/`email`/`name`/`roles` are the impersonated
        * user's; `impersonator` is the actual admin who initiated the swap.
@@ -33,5 +35,6 @@ declare module "next-auth/jwt" {
     userId?: string;
     isEmailVerified?: boolean;
     roles?: string[];
+    preferredRole?: string | null;
   }
 }

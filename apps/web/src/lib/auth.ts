@@ -195,6 +195,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const rows = await getRolesForUser(token.userId as string);
         const unique = Array.from(new Set(rows.map((r) => r.roleName)));
         token.roles = unique;
+        const pref = await prisma.user.findUnique({ where: { id: token.userId as string }, select: { preferredRole: true } });
+        token.preferredRole = pref?.preferredRole ?? null;
       }
       return token;
     },
@@ -203,6 +205,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.user.id = token.userId as string;
         session.user.isEmailVerified = Boolean(token.isEmailVerified);
         session.user.roles = Array.isArray(token.roles) ? (token.roles as string[]) : [];
+        session.user.preferredRole = (token.preferredRole as string | null | undefined) ?? null;
       }
 
       // Impersonation: if a valid signed cookie exists AND the cookie's
@@ -233,6 +236,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             session.user.roles = Array.from(
               new Set(targetRoles.map((r) => r.roleName)),
             );
+            // Vai ưa dùng là của quản trị viên, không áp cho người đang được xem thay.
+            session.user.preferredRole = null;
           }
         }
       }

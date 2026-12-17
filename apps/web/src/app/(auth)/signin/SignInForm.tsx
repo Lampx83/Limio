@@ -144,7 +144,7 @@ export default function SignInForm({
         try {
           const session = await getSession();
           if (session?.user) {
-            target = `${BASE}${landingPathForRoles(session.user.roles ?? [])}`;
+            target = `${BASE}${landingPathForRoles(session.user.roles ?? [], session.user.preferredRole)}`;
           }
         } catch {}
       }
