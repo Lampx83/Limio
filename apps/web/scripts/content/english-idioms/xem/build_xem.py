@@ -342,9 +342,17 @@ def lesson_song(n, songs=os.path.expanduser("~/song/out/lessons/sach")):
     return path if os.path.exists(path) else None
 
 
-def live_faces():
-    """Nhân vật đã có clip chân dung cử động (fam-<id>-cN.mp4)."""
-    return {os.path.basename(p)[4:].rsplit("-", 1)[0] for o in OUTS for p in glob.glob(os.path.join(o, "clips", "fam-*.mp4"))}
+def live_faces(books=None):
+    """Nhân vật đã có clip chân dung cử động (fam-<id>-cN.mp4). Chỉ tính tên đúng khuôn <tên> hoặc <tên>_b<N>: tệp sao lưu
+    (fam-alfie-c5.bo-alfie.mp4…) không phải nhân vật. books: chỉ tính Book 1..books, để tử số cùng phạm vi với mẫu số n_books × 12
+    (17/12/2026: trang ghi 434/420 vì đếm cả Book 36 và 2 tệp sao lưu)."""
+    found = set()
+    for o in OUTS:
+        for p in glob.glob(os.path.join(o, "clips", "fam-*.mp4")):
+            m = re.fullmatch(r"fam-([a-z]+(?:_b(\d+))?)-c\d+\.mp4", os.path.basename(p))
+            if m and (books is None or int(m.group(2) or 1) <= books):
+                found.add(m.group(1))
+    return found
 
 
 # Mô hình đang dùng: (tên, ngày phát hành, bản cụ thể, làm việc gì, tệp trên máy 232) (thầy 10/12/2026).
@@ -434,13 +442,26 @@ def model_prompts():
         return {}
 
 
-def shorts_made(path=os.path.expanduser("~/idiom-shorts/state.json")):
-    """Số thành ngữ đã dựng và gửi đủ 4 video dọc (short/auto_shorts.py ghi). Không đọc được thì None, không đoán."""
-    try:
-        with open(path, encoding="utf-8") as f:
-            return sum(1 for v in json.load(f).values() if v.get("sent"))
-    except (OSError, ValueError):
-        return None
+SHORTS_STATES = (os.path.expanduser("~/idiom-shorts/state.json"), os.path.expanduser("~/idiom-shorts/anh-state.json"))
+
+
+def shorts_made(paths=SHORTS_STATES, books=35):
+    """Số thành ngữ đã dựng và gửi video dọc: loại 4 video của Book 1 (state.json) cộng loại ảnh của Book 2 trở đi (anh-state.json),
+    mỗi mã cụm tính một lần, chỉ Book 1..books (bản mẫu «mau» không tính). Tệp chính không đọc được thì None, không đoán."""
+    codes = set()
+    for i, path in enumerate(paths):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            if i == 0:
+                return None
+            continue
+        for code, v in data.items():
+            m = re.fullmatch(r"(\d{3})[a-z]", code)
+            if m and isinstance(v, dict) and v.get("sent") and 1 <= (int(m.group(1)) - 600 - 1) // 5 + 1 <= books:
+                codes.add(code)
+    return len(codes)
 
 
 def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=None, models=()):
@@ -454,7 +475,7 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=None, m
     names = ", ".join(m["name"] for m in models)
     out = [
         dict(k="cards", done=cards, total=n_books * 30, unit="thẻ đã dựng file in"),
-        dict(k="shorts", done=shorts, total=None if shorts is None else n_books * 30, unit="thành ngữ đã có 4 video dọc"),
+        dict(k="shorts", done=shorts, total=None if shorts is None else n_books * 30, unit="thành ngữ đã có video dọc", note="Book 1 có 4 video mỗi cụm; Book 2 trở đi có 1 video loại ảnh mỗi cụm"),
         dict(k="models3d", done=None, total=None, unit="mô hình", note=f"{len(models)} mô hình xem 360° trên web ({names}); chưa có bản in 3D"),
         dict(k="idioms", done=g("meaning")[1], total=n_books * 30, unit="thành ngữ đã chọn và xếp bài"),
         dict(k="script", done=g("script")[0], total=g("script")[1], unit="kịch bản"),
@@ -471,7 +492,7 @@ def flow_progress(T, books_onweb, n_books, idioms_onweb, cards=0, shorts=None, m
         dict(k="song", done=g("lsong")[0] + g("song")[0], total=g("lsong")[1] + g("song")[1], unit="bài hát",
              note=f"bài của Lesson {g('lsong')[0]}/{g('lsong')[1]} · bài của Book {g('song')[0]}/{g('song')[1]}"),
         dict(k="ar", done=g("ar")[0], total=g("ar")[1], unit="thành ngữ có nhân vật AR"),
-        dict(k="live", done=len(live_faces()), total=n_books * 12, unit="nhân vật có chân dung cử động (cả 35 Book)"),
+        dict(k="live", done=len(live_faces(n_books)), total=n_books * 12, unit="nhân vật có chân dung cử động (cả 35 Book)"),
     ]
     return out
 

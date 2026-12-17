@@ -45,6 +45,17 @@ class SpokenLineTest(unittest.TestCase):
             self.assertIn(part, p)
         self.assertNotIn("nobody speaks again", p)
 
+    def test_the_line_comes_early_and_nobody_stands_frozen(self):
+        """Thầy 17/12/2026 (bai618f-c3): clip im 7 giây rồi mới nói. Lời nhắc xin câu thoại từ giây 2; không để nhân vật đứng im."""
+        p = worker.speech_prompt("a girl waits", "a cheerful man", "Practice makes perfect.", "she smiles")
+        self.assertIn("starting around the second second", p)
+        self.assertIn("nobody standing frozen", p)
+        self.assertNotIn("nobody speaking for about two seconds", p)
+
+    def test_the_camera_and_the_sizes_are_locked(self):
+        self.assertIn("never zooms", worker.KEEP_STILL)
+        self.assertIn("same size", worker.KEEP_STILL)
+
 
 class NoTextInClipsTest(unittest.TestCase):
     """Thầy 07/12/2026: clip LTX không có phụ đề hay chữ; câu thoại chỉ là tiếng nói, không nằm trong ngoặc kép (LTX vẽ câu trong ngoặc vào hình)."""

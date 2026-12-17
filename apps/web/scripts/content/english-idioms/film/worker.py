@@ -46,7 +46,8 @@ IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
 CLEAN = ("Every person has a normal body with exactly two arms and two hands at all times. "
          "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen.")
 KEEP_CAP = "The old grandfather keeps his flat cap on his own head for the whole shot."
-KEEP_STILL = "Each movement is small and stays in place, and every object keeps the same shape from the first frame to the last."
+KEEP_STILL = ("Each movement is small and stays in place, and every object keeps the same shape from the first frame to the last. "
+              "The camera stays fixed and never zooms, and each person keeps the same size in the frame.")
 QUIET_PET = "Only the person speaks; the animal stays quiet with its mouth closed."
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
@@ -242,9 +243,9 @@ def speech_prompt(before, voice, line, after):
     # câu thoại PHẢI đứng cuối lời nhắc: câu nào đứng sau nó, LTX dễ cho nhân vật đọc luôn («After that nobody speaks again», 10/12/2026;
     # chữ «Clear» của «Clear dialogue», 04/12). Lời thoại không để trong ngoặc kép: có ngoặc kép thì LTX vẽ luôn câu đó vào hình
     # phải nói rõ mốc giây: chỉ tả «ở giữa» thì clip 10 giây nói tận giây 6–10, hết khoảng phản ứng (thử 10/12)
-    return (f"The shot opens quietly with nobody speaking for about two seconds: {before}. "
-            f"The one spoken line comes early, starting around the third second and finished by the seventh second. "
-            f"The last three seconds are wordless, with only the sounds of the scene: {after}. "
+    return (f"The shot opens with the characters already acting for about two seconds, nobody standing frozen: {before}. "
+            f"The one spoken line comes early, starting around the second second and finished by the sixth second. "
+            f"The last four seconds are wordless, with only the sounds of the scene: {after}. "
             f"Natural acting, lips in sync. That one line is in the voice of {voice}, "
             f"saying aloud in English, just once and exactly, the words: {line}")
 
@@ -744,7 +745,7 @@ def dang_quay_phim(kind, hold):
     return kind == "idiom-film-b" and not os.path.exists(hold)
 
 
-SOAT_KY = "soat_ky"                  # md5 của ảnh đã qua cả câu soát chặt; đổi tên khi câu soát chặt hơn để soát lại từ đầu
+SOAT_KY = "soat_ky2"                 # md5 của ảnh đã qua cả câu soát chặt (+ soát kích thước người, 17/12/2026); đổi tên khi câu soát chặt hơn để soát lại từ đầu
 
 
 def kiem_truoc_quay(key):
@@ -754,7 +755,7 @@ def kiem_truoc_quay(key):
     if not soat.passed(frame, verdicts, md5) or entry.get("human") or entry.get("md5") in (entry.get(SOAT_KY), entry.get("nghi_md5")): return True
     try:
         problems = soat_anh(frame)[0]
-        doubts = [] if problems else soat.strict_faults(path_of(frame))
+        doubts = [] if problems else soat.strict_faults(path_of(frame)) + soat.scale_faults(frame, path_of(frame))
     except Exception as e:
         print("không kiểm được ảnh", frame, f"{type(e).__name__}: {e}"[:300], flush=True); return False
     if problems: entry.update(ok=False, problems=problems, bo_qua=problems)

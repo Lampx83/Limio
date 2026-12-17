@@ -72,5 +72,23 @@ class Rows(unittest.TestCase):
         self.assertEqual(next(r for r in rows if r["name"] == "idiom-book")["state"], "off")
 
 
+class Seen(unittest.TestCase):
+    def test_may_chay_lien_tuc_kem_bang_chung_con_song(self):
+        with tempfile.TemporaryDirectory() as home:
+            os.makedirs(os.path.join(home, "song"))
+            log = os.path.join(home, "song", "auto-song.log")
+            with open(log, "w", encoding="utf-8") as f:
+                f.write("08:22 xong bài hát book1\n")
+            os.utime(log, (1797000000, 1797000000))
+            rows = [{"name": "idiom-song", "state": "idle"}]
+
+            def refuse(*a, **k):
+                raise OSError("Vidgen không trả lời")
+            w.add_steps(rows, refuse, home=home, now=1797000100, idiom_of=lambda k: None, started=lambda name: 1796900000)
+            note = rows[0]["steps"]["song"]["note"]
+            self.assertIn("dịch vụ đang bật từ", note)
+            self.assertIn("nhật ký ghi lần cuối", note)
+
+
 if __name__ == "__main__":
     unittest.main()

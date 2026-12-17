@@ -7136,3 +7136,100 @@ model ProductionJob {
   @@unique([courseId, item, target])
   @@index([status, courseId, item])
 }
+
+// =====================================================================
+// Máy tạo sách — sổ cái đơn vị (docs/superpowers/specs/2026-12-17-book-machine-design.md)
+// Đơn vị → Lesson → Book → Collection, kèm quan hệ trước–sau. Giai đoạn 1 chỉ đọc: không bảng nào ở đây điều khiển máy làm việc,
+// và không có khoá ngoại tới Course/Module/Lesson của LMS. Nhập bằng upsert, không bao giờ xoá; hàng không còn trong lần nhập mới
+// chỉ lộ ra ở `seenAt` cũ.
+// =====================================================================
+
+model BmSeries {
+  id        String   @id @default(uuid())
+  /// mã giáo trình: english-idioms, vietnamese-idioms, hsk, english-global…
+  key       String   @unique
+  title     String
+  /// những chỗ chưa có dữ liệu thật, mảng chuỗi tiếng Việt
+  gaps      Json     @default("[]")
+  /// lúc lần nhập gần nhất; hàng có `seenAt` cũ hơn mốc này không còn trong nguồn và không hiện khi đọc lại
+  importedAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  groups    BmGroup[]
+  nuclei    BmNucleus[]
+  relations BmRelation[]
+}
+
+model BmGroup {
+  id         String   @id @default(uuid())
+  seriesId   String
+  /// mã trong giáo trình: c1, b1, l1…
+  code       String
+  /// collection | book | lesson
+  tier       String
+  title      String
+  orderIndex Int
+  parentId   String?
+  seenAt     DateTime
+
+  series     BmSeries      @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  parent     BmGroup?      @relation("BmGroupTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children   BmGroup[]     @relation("BmGroupTree")
+  placements BmPlacement[]
+
+  @@unique([seriesId, code])
+  @@index([seriesId, tier, orderIndex])
+  @@index([parentId])
+}
+
+model BmNucleus {
+  id       String   @id @default(uuid())
+  seriesId String
+  /// idiom | vocab | grammar
+  kind     String
+  /// khoá duy nhất trong giáo trình (id thành ngữ, từ, mã điểm ngữ pháp)
+  key      String
+  label    String
+  data     Json     @default("{}")
+  seenAt   DateTime
+
+  series     BmSeries      @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  placements BmPlacement[]
+
+  @@unique([seriesId, key])
+  @@index([seriesId, kind])
+}
+
+model BmPlacement {
+  id        String @id @default(uuid())
+  lessonId  String
+  nucleusId String
+  position  Int
+  seenAt    DateTime @default(now())
+
+  lesson  BmGroup   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  nucleus BmNucleus @relation(fields: [nucleusId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, nucleusId])
+  @@index([nucleusId])
+}
+
+model BmRelation {
+  id       String @id @default(uuid())
+  seriesId String
+  /// sequence | review_of | same_family
+  kind     String
+  /// group | nucleus
+  fromType String
+  fromCode String
+  toType   String
+  toCode   String
+  /// dữ liệu thật nào cho biết quan hệ này
+  source   String
+  seenAt   DateTime @default(now())
+
+  series BmSeries @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+
+  @@unique([seriesId, kind, fromType, fromCode, toType, toCode])
+}

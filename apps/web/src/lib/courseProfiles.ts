@@ -90,6 +90,8 @@ export type Profile = {
   landing?: string;
   /** sách chứa `d/index.json` có số đo chi tiết (English Idioms) */
   flow?: string;
+  /** đếm tranh, tiếng đọc, IPA của từng thành ngữ thẳng trong database (bài có mục «muc-N-» và «Examples»), đè số cũ trong `flow` */
+  liveParts?: boolean;
   /** máy báo về mà không nói đang làm bước nào: tên máy → các bước nó phụ trách */
   machines?: Record<string, string[]>;
   steps?: Record<string, StepOverride>;
@@ -147,6 +149,7 @@ export const DEFAULT_PROFILES: Profile[] = [
     unit: "thành ngữ",
     landing: "/english-idioms",
     flow: "english-idioms-xem",
+    liveParts: true,
     machines: {
       "idiom-books-film": ["portraits", "frames", "live"],
       "idiom-film": ["clips"],

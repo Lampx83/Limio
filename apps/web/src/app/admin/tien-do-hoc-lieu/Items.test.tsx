@@ -47,3 +47,18 @@ describe("một khuôn cho mọi khoá", () => {
     expect(html).toContain("1 từ, đủ cả");
   });
 });
+
+describe("một trang thay hai tab", () => {
+  const html = renderToStaticMarkup(<ItemExplorer course={course} book={book as never} words={words} lessonId="l1" parts={[]} />);
+
+  it("mỗi bài ở cột chọn bài có chấm có/chưa có từng thứ, thay cho tab «Mỗi bài có gì»", () => {
+    expect(html).toContain("Bài 1 · Video");
+    expect(html).toContain("Bài 2 · Bài đọc");
+  });
+
+  it("không còn nhắc tới tab «Mỗi bài có gì»", () => {
+    const empty = renderToStaticMarkup(<ItemExplorer course={course} book={book as never} words={new Map()} parts={[]} />);
+    expect(empty).not.toContain("Mỗi bài có gì");
+  });
+});
+

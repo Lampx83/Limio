@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCourseBooks, buildSteps, lessonStates, liveStates, mergeSteps, overall, stepViews, type LessonRow, type Report } from "./courseMaterials";
+import { buildCourseBooks, buildSteps, lessonStates, liveStates, mergeSteps, overall, stepViews, withLiveCounts, type FlowItem, type LessonRow, type Report } from "./courseMaterials";
 import { DEFAULT_PROFILES, mergeProfiles, stepsOf, type Profile } from "./courseProfiles";
 
 const profile = (key: string) => DEFAULT_PROFILES.find((p) => p.key === key)!;
@@ -159,7 +159,78 @@ describe("trạng thái từng bước", () => {
     expect(of("clips").needsLabels).toEqual([{ label: "frames", ready: false }]);
   });
 
+  it("đủ số mà máy chỉ báo chung chung 'đang làm' thì ghi Đã xong, không ghi Đang làm", () => {
+    const only: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-books-film", state: "busy", last: "đã xếp 2 việc" }] }];
+    const v = stepViews([step("portraits", 35, 35), step("frames", 4200, 4200, ["portraits"]), step("live", 420, 420, ["portraits"])], liveStates(p, only, now));
+    expect(v.map((x) => x.statusLabel)).toEqual(["Đã xong", "Đã xong", "Đã xong"]);
+  });
+
+  it("máy báo đang làm loại việc nào (doing) thì chỉ bước đó là đang làm, bước còn dở khác là chờ", () => {
+    const only: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-books-film", state: "busy", doing: ["frames"] }] }];
+    const v = stepViews([step("portraits", 30, 35), step("frames", 1, 10, ["portraits"]), step("live", 420, 420, ["portraits"])], liveStates(p, only, now));
+    expect(v.map((x) => x.status)).toEqual(["wait", "run", "done"]);
+  });
+
+  it("đủ số mà máy đang làm lại các mục cụ thể thì nói rõ số mục", () => {
+    const redo: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-books-film", state: "busy", steps: { frames: { state: "run", label: "Đang vẽ", items: ["ảnh a", "ảnh b"] } } }] }];
+    const v = stepViews([step("frames", 4200, 4200)], liveStates(p, redo, now))[0]!;
+    expect(v.status).toBe("run");
+    expect(v.statusLabel).toBe("Đủ số, đang làm lại 2 mục");
+    expect(v.items).toEqual(["ảnh a", "ảnh b"]);
+  });
+
+  it("máy bật mà không báo việc: ghi bật và lần cuối ghi nhật ký, không giả vờ là «tự chạy» bình thường", () => {
+    const quiet: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-video-en", state: "idle", at: "2026-12-11T14:30:00+00:00", last: "đã gắn video" }] }];
+    const l = liveStates(p, quiet, now).get("publish")!;
+    expect(l.label).toBe("Máy bật, đang rảnh");
+    expect(l.note).toContain("nhật ký ghi lần cuối 21:30 ngày 11/12");
+  });
+
+  it("máy tắt hoặc im: ghi không thấy máy báo từ giờ nào", () => {
+    const off: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-video-en", state: "off", at: "2026-12-11T10:05:00+00:00" }] }];
+    const l = liveStates(p, off, now).get("publish")!;
+    expect(l.label).toBe("Không thấy máy báo");
+    expect(l.note).toContain("không thấy idiom-video-en báo từ 17:05 ngày 11/12");
+    const never: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-video-en", state: "off" }] }];
+    expect(liveStates(p, never, now).get("publish")!.note).toContain("chưa thấy idiom-video-en báo lần nào");
+  });
+
   it("máy im hơn 90 phút thì không nói là đang làm", () => {
     expect(liveStates(p, reports, now + 3 * 3600_000).size).toBe(0);
+  });
+});
+
+describe("số đếm thẳng từ database đè số cũ trong bản dựng sẵn", () => {
+  // bản dựng sẵn (d/index.json) dùng bản xuất database cũ 6 ngày: ghi 1001/1050 tranh khi database đã đủ 1050 (17/12/2026)
+  const flow: FlowItem[] = [
+    { k: "web", done: 1050, total: 1050, unit: "thành ngữ có bài trên web", note: "35/35 Book" },
+    { k: "pictures", done: 1001, total: 1050, unit: "tranh mực" },
+    { k: "audio", done: 1050, total: 1050, unit: "thành ngữ có tiếng đọc" },
+    { k: "ipa", done: 1014, total: 1050, unit: "thành ngữ có IPA", note: "mẹo nhớ 1014/1050" },
+    { k: "clips", done: 236, total: 4200, unit: "clip" },
+  ];
+  const counts = { parts: 1050, pictures: 1050, audio: 1050, ipa: 1041 };
+
+  it("tranh, tiếng đọc, IPA, bài trên web lấy số đếm thật; bước khác giữ nguyên", () => {
+    const got = withLiveCounts(flow, counts)!;
+    const of = (k: string) => got.find((x) => x.k === k)!;
+    expect([of("pictures").done, of("pictures").total]).toEqual([1050, 1050]);
+    expect([of("audio").done, of("audio").total]).toEqual([1050, 1050]);
+    expect([of("ipa").done, of("ipa").total]).toEqual([1041, 1050]);
+    expect(of("web").done).toBe(1050);
+    expect(of("clips")).toEqual(flow[4]);
+    expect(of("pictures").note).toContain("database");
+    expect(of("ipa").note).not.toContain("1014");
+  });
+
+  it("không có số đếm hoặc không có bản dựng sẵn thì để nguyên", () => {
+    expect(withLiveCounts(flow, null)).toBe(flow);
+    expect(withLiveCounts(null, counts)).toBeNull();
+  });
+
+  it("đủ cả tử lẫn mẫu cùng một danh sách: không bao giờ vượt 100%", () => {
+    const got = withLiveCounts(flow, { parts: 1050, pictures: 1059, audio: 1050, ipa: 1050 })!;
+    const p = got.find((x) => x.k === "pictures")!;
+    expect(p.done!).toBeLessThanOrEqual(p.total!);
   });
 });

@@ -1,5 +1,6 @@
-import type { CourseBook } from "@/lib/courseMaterials";
+import { COMPONENTS, lessonStates, type CourseBook } from "@/lib/courseMaterials";
 import { coverage, hasField, type ItemField } from "@/lib/itemCoverage";
+import { Dot } from "./Pipeline";
 import type { CourseSummary, Word } from "./loadMaterials";
 
 const PART_LABEL: Record<string, string> = {
@@ -86,7 +87,7 @@ export function ItemExplorer({
 
       {all.length === 0 ? (
         <div className="banner-warning">
-          {book.label} chưa có {unit} nào trên web (bài chưa có danh sách {unit}), nên chưa có gì để xem từng mục. Xem «Mỗi bài có gì» để biết bài đang có những gì.
+          {book.label} chưa có {unit} nào trên web (bài chưa có danh sách {unit}), nên chưa có gì để xem từng mục. Các chấm ở mỗi bài cho biết bài đang có những gì.
         </div>
       ) : (
         <Summary words={all} unit={unit} />
@@ -101,6 +102,11 @@ export function ItemExplorer({
               <a key={l.lessonId} href={href(course.key, book.n, l.lessonId)} aria-current={l.lessonId === lesson?.lessonId ? "page" : undefined} className={`${pill(l.lessonId === lesson?.lessonId)} block`}>
                 <span className="font-medium">{l.lessonTitle}</span>
                 <span className="block text-caption">{w.length ? `${w.length} ${unit}${missing ? `, ${missing} còn thiếu` : ", đủ cả"}` : `chưa có ${unit}`}</span>
+                <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  {COMPONENTS.map((c) => (
+                    <Dot key={c.key} s={lessonStates(l)[c.key]} title={`${l.lessonTitle} · ${c.label}`} />
+                  ))}
+                </span>
               </a>
             );
           })}

@@ -17,7 +17,7 @@ function Bar({ pct }: { pct: number }) {
 
 const tab = (on: boolean) => `rounded-lg border px-3 py-2 ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`;
 
-export function CoursePicker({ courses, selected, view, active }: { courses: CourseSummary[]; selected: string; view: View; active: string[] }) {
+export function CoursePicker({ courses, selected, active }: { courses: CourseSummary[]; selected: string; active: string[] }) {
   return (
     <nav aria-label="Chọn giáo trình" className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
       {courses.map((c) => {
@@ -25,7 +25,7 @@ export function CoursePicker({ courses, selected, view, active }: { courses: Cou
         const working = active.includes(c.key);
         return (
           <div key={c.key} className={`flex flex-col rounded-lg border ${on ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40" : "border-token"}`}>
-            <a href={`?khoa=${c.key}${view === "muc" ? "" : `&xem=${view}`}`} aria-current={on ? "page" : undefined} className="block flex-1 px-3 pb-1 pt-2">
+            <a href={`?khoa=${c.key}`} aria-current={on ? "page" : undefined} className="block flex-1 px-3 pb-1 pt-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold">{c.title}</span>
                 <span className="text-h2 tabular-nums">{c.overall.pct == null ? "—" : `${c.overall.pct}%`}</span>
@@ -46,25 +46,6 @@ export function CoursePicker({ courses, selected, view, active }: { courses: Cou
         );
       })}
     </nav>
-  );
-}
-
-export function ViewTabs({ course: c, view }: { course: CourseSummary; view: View }) {
-  const course = c.key;
-  const unit = c.profile.unit ?? "mục";
-  // một khuôn cho mọi giáo trình: chỉ khác tên gọi mục (thầy Lâm 12/12/2026)
-  const items: [View, string][] = [
-    ["muc", `Mỗi ${unit} có gì`],
-    ["bai", "Mỗi bài có gì"],
-  ];
-  return (
-    <div className="flex flex-wrap gap-2 text-sm">
-      {items.map(([v, label]) => (
-        <a key={v} href={`?khoa=${course}${v === "muc" ? "" : `&xem=${v}`}`} aria-current={v === view ? "page" : undefined} className={`${tab(v === view)} font-medium`}>
-          {label}
-        </a>
-      ))}
-    </div>
   );
 }
 

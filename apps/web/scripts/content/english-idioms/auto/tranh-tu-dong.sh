@@ -4,11 +4,15 @@
 set -euo pipefail
 ROOT=/home/codelab/services/idiom-media
 R=$ROOT/english-idioms
-# admin đang cho máy làm giáo trình khác thì lượt này nghỉ
-python3 "$R/toi_luot.py" english-idioms pictures audio || exit 0
 D=/app/apps/web/scripts/content/english-idioms
 W=$R/media/tranh-tu-dong
 mkdir -p "$W"
+# Nhịp: mỗi lượt chạy ghi «<giây> <việc>» vào $W/nhip, kể cả lượt nghỉ. Trang tiến độ đọc tệp này để biết máy còn sống
+# (nhật ký chỉ ghi khi có lượt vẽ thật, nên không chứng minh được máy sống). 17/12/2026: thầy hỏi «tự chạy mà không biết có đang chạy không».
+nhip() { printf '%s %s\n' "$(date +%s)" "$1" > "$W/nhip.tmp" && mv "$W/nhip.tmp" "$W/nhip"; }
+nhip "bắt đầu"
+# admin đang cho máy làm giáo trình khác thì lượt này nghỉ
+python3 "$R/toi_luot.py" english-idioms pictures audio || { nhip "nghỉ: admin chưa cho làm tranh, tiếng đọc"; exit 0; }
 bash "$R/syllabus/run-ts.sh" auto/thieu-media.ts "$D/media/tranh-tu-dong/thieu.json"
 test -s "$W/thieu.json"
 # đợt vẽ tay Book 34–35 còn chạy thì chừa các bài đó ra, kẻo vẽ hai lần
@@ -32,3 +36,4 @@ for plan in "$W"/plan-*.json; do
     --dir "$D/media/tranh-tu-dong" --plan "$D/media/tranh-tu-dong/plan-$id.json")
   echo "$out" | grep -q "✔ sửa khối\|đã có" || { echo "gắn bài $id lỗi:"; echo "$out" | tail -8; }
 done
+nhip "xong"

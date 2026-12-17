@@ -123,12 +123,32 @@ export type Report = {
   updatedAt: string;
   progress?: { label: string; done: number; total: number }[];
   steps?: (Partial<Step> & { key: string; state?: string; items?: string[] })[];
-  workers?: { name: string; state: string; last?: string; steps?: Record<string, Partial<Live>> }[];
+  workers?: { name: string; state: string; last?: string; /** lần cuối máy ghi nhật ký (ISO) */ at?: string; /** loại việc thợ đang làm (portraits, frames, clips), máy 232 đọc từ nhật ký */ doing?: string[]; steps?: Record<string, Partial<Live>> }[];
 };
 
 const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
 export type Sources = { books: CourseBook[]; flipbooks: number; flow?: FlowItem[] | null; reports: Report[] };
+
+/** Số phần «thành ngữ» trên bài web đếm thẳng trong database (xem loadIdiomPartCounts). */
+export type PartCounts = { parts: number; pictures: number; audio: number; ipa: number };
+
+/**
+ * Bản dựng sẵn (`d/index.json`) đếm trên bản xuất database do người chạy tay, nên có thể cũ nhiều ngày (17/12/2026: ghi 1001/1050 tranh
+ * khi database đã đủ). Tranh, tiếng đọc, IPA và số bài trên web đếm được ngay trong database nên lấy số đó; tử và mẫu cùng một danh sách.
+ */
+export function withLiveCounts(flow: FlowItem[] | null, c: PartCounts | null): FlowItem[] | null {
+  if (!flow || !c) return flow;
+  const note = "đếm thẳng trong database lúc mở trang";
+  const part = (done: number) => ({ done: Math.min(done, c.parts), total: c.parts, note });
+  return flow.map((f) => {
+    if (f.k === "web") return { ...f, done: c.parts, note };
+    if (f.k === "pictures") return { ...f, ...part(c.pictures) };
+    if (f.k === "audio") return { ...f, ...part(c.audio) };
+    if (f.k === "ipa") return { ...f, ...part(c.ipa) };
+    return f;
+  });
+}
 
 /** Số liệu từng bước của một giáo trình, gộp từ database, trang chi tiết và các máy báo. */
 export function buildSteps(profile: Profile, { books, flipbooks, flow, reports }: Sources): Step[] {
@@ -205,13 +225,20 @@ const RANK: Live["state"][] = ["run", "error", "wait", "paused", "auto"];
 /** Máy im quá lâu thì không còn nói được nó đang làm gì. */
 export const STALE_MS = 90 * 60_000;
 
+/** «21:30 ngày 11/12», giờ Việt Nam, từ mốc thời gian ISO. */
+export function viTime(iso: string): string {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", hourCycle: "h23" }).formatToParts(new Date(iso));
+  const get = (t: string) => parts.find((x) => x.type === t)?.value ?? "";
+  return `${get("hour")}:${get("minute")} ngày ${get("day")}/${get("month")}`;
+}
+
 /** Mỗi bước: máy đang nói gì về nó. */
 export function liveStates(profile: Profile, reports: Report[], now: number): Map<string, Live> {
   const found = new Map<string, Live[]>();
   const add = (key: string, v: Partial<Live> & { state?: string }) => {
     if (!RANK.includes(v.state as Live["state"])) return;
     const state = v.state as Live["state"];
-    const label = v.label || { run: "Đang làm", error: "Lỗi", wait: "Đang chờ", paused: "Tạm dừng", auto: "Máy bật, tự chạy" }[state];
+    const label = v.label || { run: "Đang làm", error: "Lỗi", wait: "Đang chờ", paused: "Tạm dừng", auto: "Máy bật, đang rảnh" }[state];
     found.set(key, [...(found.get(key) ?? []), { state, label, items: Array.isArray(v.items) ? v.items : [], note: v.note ?? "" }]);
   };
   const fresh = reports.filter((r) => now - new Date(r.updatedAt).getTime() < STALE_MS);
@@ -228,10 +255,14 @@ export function liveStates(profile: Profile, reports: Report[], now: number): Ma
   for (const w of fresh.flatMap((r) => r.workers ?? [])) {
     for (const key of profile.machines?.[w.name] ?? []) {
       if (out.has(key)) continue;
-      if (w.state === "off") out.set(key, { state: "paused", label: "Máy đang tắt", items: [], note: `${w.name} không chạy${w.last ? `; dòng cuối: ${w.last}` : ""}` });
-      else if (w.state === "busy" && !w.steps) out.set(key, { state: "run", label: "Đang làm", items: [], note: w.last ?? "" });
+      if (w.state === "off") out.set(key, { state: "paused", label: "Không thấy máy báo", items: [], note: `${w.at ? `không thấy ${w.name} báo từ ${viTime(w.at)}` : `chưa thấy ${w.name} báo lần nào`}${w.last ? `; dòng cuối: ${w.last}` : ""}` });
+      else if (w.state === "busy" && !w.steps && Array.isArray(w.doing)) {
+        // máy nói đang làm loại việc nào thì chỉ bước đó là đang làm; bước khác của cùng máy chờ tới lượt
+        if (w.doing.includes(key)) out.set(key, { state: "run", label: "Đang làm", items: [], note: w.last ?? "" });
+        else out.set(key, { state: "wait", label: "Chờ tới lượt", items: [], note: "máy đang làm việc khác trước" });
+      } else if (w.state === "busy" && !w.steps) out.set(key, { state: "run", label: "Đang làm", items: [], note: w.last ?? "" });
       else if (w.state === "busy") out.set(key, { state: "wait", label: "Chờ tới lượt", items: [], note: "máy đang làm việc khác trước" });
-      else if (w.state === "idle" || w.state === "on") out.set(key, { state: "auto", label: "Máy bật, tự chạy", items: [], note: "" });
+      else if (w.state === "idle" || w.state === "on") out.set(key, { state: "auto", label: w.state === "idle" ? "Máy bật, đang rảnh" : "Máy bật", items: [], note: `${w.name} đang bật${w.at ? `; nhật ký ghi lần cuối ${viTime(w.at)}` : ""}${w.last ? `; dòng cuối: ${w.last}` : ""}` });
     }
   }
   return out;
@@ -269,7 +300,9 @@ export function stepViews(steps: Step[], live: Map<string, Live>): StepView[] {
     });
     let status: Status;
     let statusLabel: string;
-    if (l && !(finished(s) && l.state !== "run")) [status, statusLabel] = [l.state, l.label];
+    // đủ số mà máy báo «đang làm»: có nêu mục cụ thể thì là đang làm lại các mục đó, không nêu thì máy làm việc khác (bước này xong)
+    if (l && finished(s) && l.state === "run" && l.items.length) [status, statusLabel] = ["run", `Đủ số, đang làm lại ${l.items.length} mục`];
+    else if (l && !finished(s)) [status, statusLabel] = [l.state, l.label];
     else if (finished(s)) [status, statusLabel] = ["done", "Đã xong"];
     else if (s.done == null || !s.total) [status, statusLabel] = ["unknown", "Chưa có số liệu"];
     else if (s.done === 0) [status, statusLabel] = ["none", "Chưa có"];
