@@ -123,7 +123,7 @@ export type Report = {
   updatedAt: string;
   progress?: { label: string; done: number; total: number }[];
   steps?: (Partial<Step> & { key: string; state?: string; items?: string[] })[];
-  workers?: { name: string; state: string; last?: string; /** loại việc thợ đang làm (portraits, frames, clips), máy 232 đọc từ nhật ký */ doing?: string[]; steps?: Record<string, Partial<Live>> }[];
+  workers?: { name: string; state: string; last?: string; /** lần cuối máy ghi nhật ký (ISO) */ at?: string; /** loại việc thợ đang làm (portraits, frames, clips), máy 232 đọc từ nhật ký */ doing?: string[]; steps?: Record<string, Partial<Live>> }[];
 };
 
 const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
@@ -225,13 +225,20 @@ const RANK: Live["state"][] = ["run", "error", "wait", "paused", "auto"];
 /** Máy im quá lâu thì không còn nói được nó đang làm gì. */
 export const STALE_MS = 90 * 60_000;
 
+/** «21:30 ngày 11/12», giờ Việt Nam, từ mốc thời gian ISO. */
+export function viTime(iso: string): string {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", hourCycle: "h23" }).formatToParts(new Date(iso));
+  const get = (t: string) => parts.find((x) => x.type === t)?.value ?? "";
+  return `${get("hour")}:${get("minute")} ngày ${get("day")}/${get("month")}`;
+}
+
 /** Mỗi bước: máy đang nói gì về nó. */
 export function liveStates(profile: Profile, reports: Report[], now: number): Map<string, Live> {
   const found = new Map<string, Live[]>();
   const add = (key: string, v: Partial<Live> & { state?: string }) => {
     if (!RANK.includes(v.state as Live["state"])) return;
     const state = v.state as Live["state"];
-    const label = v.label || { run: "Đang làm", error: "Lỗi", wait: "Đang chờ", paused: "Tạm dừng", auto: "Máy bật, tự chạy" }[state];
+    const label = v.label || { run: "Đang làm", error: "Lỗi", wait: "Đang chờ", paused: "Tạm dừng", auto: "Máy bật, đang rảnh" }[state];
     found.set(key, [...(found.get(key) ?? []), { state, label, items: Array.isArray(v.items) ? v.items : [], note: v.note ?? "" }]);
   };
   const fresh = reports.filter((r) => now - new Date(r.updatedAt).getTime() < STALE_MS);
@@ -248,14 +255,14 @@ export function liveStates(profile: Profile, reports: Report[], now: number): Ma
   for (const w of fresh.flatMap((r) => r.workers ?? [])) {
     for (const key of profile.machines?.[w.name] ?? []) {
       if (out.has(key)) continue;
-      if (w.state === "off") out.set(key, { state: "paused", label: "Máy đang tắt", items: [], note: `${w.name} không chạy${w.last ? `; dòng cuối: ${w.last}` : ""}` });
+      if (w.state === "off") out.set(key, { state: "paused", label: "Không thấy máy báo", items: [], note: `${w.at ? `không thấy ${w.name} báo từ ${viTime(w.at)}` : `chưa thấy ${w.name} báo lần nào`}${w.last ? `; dòng cuối: ${w.last}` : ""}` });
       else if (w.state === "busy" && !w.steps && Array.isArray(w.doing)) {
         // máy nói đang làm loại việc nào thì chỉ bước đó là đang làm; bước khác của cùng máy chờ tới lượt
         if (w.doing.includes(key)) out.set(key, { state: "run", label: "Đang làm", items: [], note: w.last ?? "" });
         else out.set(key, { state: "wait", label: "Chờ tới lượt", items: [], note: "máy đang làm việc khác trước" });
       } else if (w.state === "busy" && !w.steps) out.set(key, { state: "run", label: "Đang làm", items: [], note: w.last ?? "" });
       else if (w.state === "busy") out.set(key, { state: "wait", label: "Chờ tới lượt", items: [], note: "máy đang làm việc khác trước" });
-      else if (w.state === "idle" || w.state === "on") out.set(key, { state: "auto", label: "Máy bật, tự chạy", items: [], note: "" });
+      else if (w.state === "idle" || w.state === "on") out.set(key, { state: "auto", label: w.state === "idle" ? "Máy bật, đang rảnh" : "Máy bật", items: [], note: `${w.name} đang bật${w.at ? `; nhật ký ghi lần cuối ${viTime(w.at)}` : ""}${w.last ? `; dòng cuối: ${w.last}` : ""}` });
     }
   }
   return out;

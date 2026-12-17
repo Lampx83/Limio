@@ -6,6 +6,7 @@ Hàm thuần: nhận dữ liệu đã đọc sẵn, trả {mã bước: {state, 
   state: run = đang làm; wait = chờ; paused = tạm dừng; error = lỗi; auto = không có việc, máy tự chạy khi có.
   short: vài chữ cho ô trên sơ đồ. items: từng món, ghi đủ vị trí. note: vì sao chờ hoặc lỗi.
 """
+import datetime
 import re
 
 NAMES = {
@@ -17,6 +18,47 @@ NAMES = {
 }
 SCENES = {"den": 1, "F": 2, "T": 3, "P": 4}          # ảnh đầu cảnh nào (lessons.FRAMES)
 SHOW = 4                                            # tối đa bấy nhiêu món một bước, còn lại ghi «và N món nữa»
+
+
+VN = datetime.timezone(datetime.timedelta(hours=7))
+
+
+def at_text(epoch):
+    """«11:45 ngày 17/12» giờ Việt Nam, từ mốc thời gian (giây)."""
+    return datetime.datetime.fromtimestamp(epoch, VN).strftime("%H:%M ngày %d/%m")
+
+
+def hm_vn(epoch):
+    return datetime.datetime.fromtimestamp(epoch, VN).strftime("%H:%M")
+
+
+def to_epoch(value):
+    """Mốc thời gian dạng số (giây) hoặc chuỗi ISO → giây; không đọc được thì None."""
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        return datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00")).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def next_quarter(now):
+    """Lượt chạy kế của việc đặt lịch 15 phút một lần (phút 00, 15, 30, 45), giờ Việt Nam."""
+    return hm_vn((int(now) // 900 + 1) * 900)
+
+
+def alive(seen, every=""):
+    """Bằng chứng máy còn sống cho máy chạy liên tục: dịch vụ bật từ lúc nào, bao lâu xét một lần, nhật ký ghi lần cuối lúc nào.
+    seen: {"since": giây, "at": giây}. Nhật ký chỉ ghi khi có việc nên «ghi lần cuối» lâu không có nghĩa là máy chết."""
+    seen = seen or {}
+    bits = []
+    if seen.get("since"):
+        bits.append(f"dịch vụ đang bật từ {at_text(seen['since'])}")
+    if every:
+        bits.append(f"xét lại mỗi {every}")
+    if seen.get("at"):
+        bits.append(f"nhật ký ghi lần cuối {at_text(seen['at'])}")
+    return "; ".join(bits)
 
 
 def book_of(lesson):
@@ -76,9 +118,10 @@ def images(flying, rows, label_run="Đang vẽ"):
     out = {}
     for step, pairs in by_step.items():
         running = [it for it, r in pairs if r.get("state") == "running"]
+        began = next((to_epoch(r.get(k)) for it, r in pairs if r.get("state") == "running" for k in ("started_at", "created_at") if r.get(k)), None)
         queued = sorted(((it, r) for it, r in pairs if r.get("state") == "queued"), key=lambda p: p[1].get("position") or 10 ** 6)
         if running:
-            note = f"{len(queued)} ảnh nữa đã gửi, đang xếp hàng" if queued else ""
+            note = "; ".join(x for x in ((f"bắt đầu lúc {hm_vn(began)}" if began else ""), (f"{len(queued)} ảnh nữa đã gửi, đang xếp hàng" if queued else "")) if x)
             out[step] = step_info("run", label_run, [it["text"] for it in running], note, running[0]["short"])
         elif queued:
             first = queued[0][1]
@@ -135,7 +178,7 @@ def clock(hm):
 IDLE_SHORTS = "chưa thấy cụm nào cần dựng trong nhật ký gần đây: máy bật, đợi có clip hoặc tranh mới"
 
 
-def shorts(log, fresh, idiom_of):
+def shorts(log, fresh, idiom_of, seen=None):
     """Video dọc, đọc nhật ký auto_shorts.py (loại 4 video của Book 1: «dựng 605a …») và anh.py (loại ảnh của Book 2 trở đi:
     «dựng short ảnh 756c …»). fresh: nhật ký vừa được ghi."""
     def named(code, idiom=None, kind=""):
@@ -168,10 +211,10 @@ def shorts(log, fresh, idiom_of):
         notes.append(f"đang vướng: {named(skipped[0], None, skipped[2] or '')[0]} ({reason})")
         if len(skipped_codes) > 1:
             notes.append(f"{len(skipped_codes)} cụm trong nhật ký gần đây bị bỏ qua vì {reason}; máy thử lại khi clip đổi")
-    return step_info("auto", "Không dựng gì", note="; ".join(notes) or IDLE_SHORTS)
+    return step_info("auto", "Không dựng gì", note=join("; ".join(notes) or IDLE_SHORTS, alive(seen, "10 phút")))
 
 
-def flipbook(log, fresh):
+def flipbook(log, fresh, seen=None):
     """Sách lật Book 1, đọc nhật ký auto_book.py: lượt nào cũng in «chạy: …», lỗi thì «lượt này lỗi: …»."""
     lines = [x for x in log.splitlines() if x.strip()]
     errors = [i for i, x in enumerate(lines) if x.startswith("lượt này lỗi:")]
@@ -186,10 +229,10 @@ def flipbook(log, fresh):
         return step_info("error", "Dựng bị lỗi", [text], f"lượt vừa rồi hỏng vì {why}; máy tự thử lại", "Book 1")
     if fresh and lines and not lines[-1].startswith(("đã gửi", "dựng xong", "XONG")):
         return step_info("run", "Đang dựng", [text], f"lượt trước hỏng vì {why}" if why else "", "Book 1")
-    return step_info("auto", "Mỗi đêm dựng một lần", note="có phim, bài hát hay tranh mới thì sau 1 giờ sáng tự dựng lại sách Book 1")
+    return step_info("auto", "Mỗi đêm dựng một lần", note=join("có phim, bài hát hay tranh mới thì sau 1 giờ sáng tự dựng lại sách Book 1", alive(seen)))
 
 
-def assemble(log, fresh):
+def assemble(log, fresh, seen=None):
     lines = [x for x in log.splitlines() if x.strip()]
     done = [int(m[1]) - 600 for x in lines for m in [re.match(r"ráp xong bài (\d{3})", x)] if m]
     if fresh and lines and lines[-1].startswith("chạy:"):
@@ -199,7 +242,8 @@ def assemble(log, fresh):
         return step_info("run", "Đang ráp", [text], "", f"Book 1 · Lesson {lesson}" if lesson else "Book 1")
     notes = [f"ráp xong gần nhất: {place(lesson=done[-1])}"] if done else ["chưa thấy lượt ráp nào trong nhật ký gần đây"]
     notes.append("máy ráp này làm phim Book 1; chạy lại khi có clip mới được soát đạt")
-    return step_info("auto", "Đang đợi đủ clip", note="; ".join(notes))
+    notes.append(alive(seen, "10 phút"))
+    return step_info("auto", "Đang đợi đủ clip", note=join(*notes))
 
 
 def song_name(song_id):
@@ -210,6 +254,10 @@ def song_name(song_id):
         lesson = (int(m[1]) - 1) * 5 + int(m[2])
         return f"bài hát của Lesson · {place(lesson=lesson)}", f"Book {m[1]} · Lesson {lesson}"
     return f"bài hát chung cả Book · {place(book=int(m[1]))}", f"Book {m[1]}"
+
+
+def join(*parts):
+    return "; ".join(x for x in parts if x)
 
 
 def when(hm, day=""):
@@ -227,7 +275,7 @@ SONG_SCOPE = "máy bài hát chỉ làm 6 bài của Book 1 (5 bài Lesson, 1 b�
 CARDS_SCOPE = "máy thẻ chỉ dựng bộ thẻ Book 1 (tranh, mã QR và nguồn chữ đặt cứng cho Book 1); Book 2–35 chưa có công cụ dựng thẻ, nên không tự làm tiếp khi tranh mực đủ"
 
 
-def song(log, day=""):
+def song(log, day="", seen=None):
     events = [m for x in log.splitlines() for m in [re.match(r"(\d\d:\d\d) (dựng lại bài hát|xong bài hát|bài) (\S+)(.*)", x)] if m]
     if events:
         at, what, song_id, rest = events[-1].groups()
@@ -237,11 +285,11 @@ def song(log, day=""):
         if what == "bài" and "chưa dựng được" in rest:
             return step_info("error", "Dựng bị lỗi", [text], "máy tự thử lại", short)
         if what == "xong bài hát":
-            return step_info("auto", "Chỉ làm Book 1", note=f"dựng xong gần nhất: {text}, lúc {when(at, day)}; {SONG_SCOPE}")
-    return step_info("auto", "Chỉ làm Book 1", note=f"nhật ký chưa ghi lượt dựng nào gần đây; {SONG_SCOPE}")
+            return step_info("auto", "Chỉ làm Book 1", note=join(f"dựng xong gần nhất: {text}, lúc {when(at, day)}", SONG_SCOPE, alive(seen, "15 phút")))
+    return step_info("auto", "Chỉ làm Book 1", note=join("nhật ký chưa ghi lượt dựng nào gần đây", SONG_SCOPE, alive(seen, "15 phút")))
 
 
-def cards(log, day=""):
+def cards(log, day="", seen=None):
     events = [m for x in log.splitlines() for m in [re.match(r"(\d\d:\d\d) (dựng lại (\d+) thẻ|xong bộ thẻ mới|chưa dựng được)", x)] if m]
     if events:
         at, what, count = events[-1].groups()
@@ -249,13 +297,19 @@ def cards(log, day=""):
             return step_info("run", "Đang dựng", [f"{count} thẻ flashcard · {place(book=1)}"], f"bắt đầu lúc {clock(at)}", "Book 1")
         if what == "chưa dựng được":
             return step_info("error", "Dựng bị lỗi", [f"bộ thẻ flashcard · {place(book=1)}"], f"lỗi lúc {clock(at)}, máy tự thử lại", "Book 1")
-        return step_info("auto", "Chỉ làm Book 1", note=f"bộ thẻ Book 1 dựng xong gần nhất lúc {when(at, day)}; {CARDS_SCOPE}")
-    return step_info("auto", "Chỉ làm Book 1", note=f"nhật ký chưa ghi lượt dựng nào gần đây; {CARDS_SCOPE}")
+        return step_info("auto", "Chỉ làm Book 1", note=join(f"bộ thẻ Book 1 dựng xong gần nhất lúc {when(at, day)}", CARDS_SCOPE, alive(seen, "10 phút")))
+    return step_info("auto", "Chỉ làm Book 1", note=join("nhật ký chưa ghi lượt dựng nào gần đây", CARDS_SCOPE, alive(seen, "10 phút")))
 
 
-def pictures(wanted, state, rows, lesson_of):
+QUIET_BEAT = 45 * 60      # máy ghi nhịp mỗi lượt cron (15 phút): im quá 45 phút là mất tín hiệu
+QUIET_LOG = 2 * 3600      # chỉ có nhật ký thì chờ lâu hơn: cron bỏ lượt không ghi gì (16/12 từng im 90 phút mà máy vẫn sống)
+
+
+def pictures(wanted, state, rows, lesson_of, beat=None, now=None):
     """Tranh mực (224, auto/ve_tranh.py). wanted: thieu.json; state: state.json; rows: {mã ảnh: dòng GET /images}.
-    Số Lesson lấy từ tên bài trên web (`lessonTitle`); tệp cũ chưa có thì hỏi lesson_of(thành ngữ)."""
+    Số Lesson lấy từ tên bài trên web (`lessonTitle`); tệp cũ chưa có thì hỏi lesson_of(thành ngữ).
+    beat: {"at": giây, "exact": True nếu là nhịp do tranh-tu-dong.sh ghi, False nếu chỉ có mtime nhật ký}: lần cuối cron chạy.
+    Ba kết quả tách bạch: đang vẽ (run), đang rảnh (auto, ghi lần cuối và lượt kế), không thấy máy báo (error)."""
     flying = []
     for w in wanted:
         s = state.get(f"{w['lessonId']}-{w['n']}") or {}
@@ -267,6 +321,16 @@ def pictures(wanted, state, rows, lesson_of):
         flying.append(({"step": "pictures", "text": f"tranh mực «{w['name']}» · {where}",
                         "short": f"Book {book_of(lesson)} · Lesson {lesson}" if lesson else w["name"]}, s["image_id"]))
     left = sum(bool(w.get("picture")) for w in wanted)
-    got = images(flying, rows).get("pictures") or step_info("auto", "Tự chạy", note="15 phút một lượt vẽ tranh còn thiếu")
-    got["note"] = "; ".join(x for x in (got["note"], f"còn {left} thành ngữ chưa có tranh") if x)
-    return got
+    got = images(flying, rows).get("pictures")
+    if got:
+        got["note"] = "; ".join(x for x in (got["note"], f"còn {left} thành ngữ chưa có tranh") if x)
+        return got
+    what = "không còn thành ngữ nào thiếu tranh" if not left else f"còn {left} thành ngữ thiếu tranh nhưng chưa có tranh nào đang vẽ (nghỉ chờ vẽ lại hoặc chưa tới lượt gửi)"
+    at = (beat or {}).get("at")
+    if not at:
+        return step_info("error", "Không thấy máy báo", note=f"chưa thấy máy vẽ tranh báo lần nào; {what}")
+    quiet = QUIET_BEAT if beat.get("exact") else QUIET_LOG
+    if now is not None and now - at > quiet:
+        return step_info("error", "Không thấy máy báo", note=f"không thấy máy vẽ tranh báo từ {at_text(at)}; lịch là 15 phút một lượt; {what}")
+    next_run = f", lượt kế lúc {next_quarter(now)}" if now is not None else ""
+    return step_info("auto", "Đang rảnh", note=f"{what}; máy báo lần cuối lúc {at_text(at)}; lịch 15 phút một lượt{next_run}")

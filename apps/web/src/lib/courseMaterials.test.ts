@@ -179,6 +179,22 @@ describe("trạng thái từng bước", () => {
     expect(v.items).toEqual(["ảnh a", "ảnh b"]);
   });
 
+  it("máy bật mà không báo việc: ghi bật và lần cuối ghi nhật ký, không giả vờ là «tự chạy» bình thường", () => {
+    const quiet: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-video-en", state: "idle", at: "2026-12-11T14:30:00+00:00", last: "đã gắn video" }] }];
+    const l = liveStates(p, quiet, now).get("publish")!;
+    expect(l.label).toBe("Máy bật, đang rảnh");
+    expect(l.note).toContain("nhật ký ghi lần cuối 21:30 ngày 11/12");
+  });
+
+  it("máy tắt hoặc im: ghi không thấy máy báo từ giờ nào", () => {
+    const off: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-video-en", state: "off", at: "2026-12-11T10:05:00+00:00" }] }];
+    const l = liveStates(p, off, now).get("publish")!;
+    expect(l.label).toBe("Không thấy máy báo");
+    expect(l.note).toContain("không thấy idiom-video-en báo từ 17:05 ngày 11/12");
+    const never: Report[] = [{ updatedAt: "2026-12-11T15:46:00Z", workers: [{ name: "idiom-video-en", state: "off" }] }];
+    expect(liveStates(p, never, now).get("publish")!.note).toContain("chưa thấy idiom-video-en báo lần nào");
+  });
+
   it("máy im hơn 90 phút thì không nói là đang làm", () => {
     expect(liveStates(p, reports, now + 3 * 3600_000).size).toBe(0);
   });

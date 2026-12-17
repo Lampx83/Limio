@@ -36,6 +36,10 @@ Chỉ `title` và `courses` là bắt buộc. Không khai `book` thì mỗi kho�
   bài trên web được đếm lại thẳng trong database lúc mở trang (`loadIdiomPartCounts`, hồ sơ có `liveParts`), chỉ Book 1–35.
 - Bước đã đủ số mà máy vẫn báo «đang làm»: không nêu món cụ thể thì ghi «Đã xong» (máy đang làm việc khác); nêu món cụ thể thì ghi
   «Đủ số, đang làm lại N mục». Thợ báo `doing` (portraits/frames/clips) thì chỉ bước đó là «Đang làm».
+- Ba trạng thái tách bạch cho mọi bước tự chạy: **đang làm** (tên món, Book/Lesson, giờ bắt đầu), **đang rảnh** (lý do rảnh, lần cuối máy báo, lượt kế),
+  **không thấy máy báo** (từ giờ nào). Tranh mực chạy bằng cron 224: `auto/tranh-tu-dong.sh` ghi nhịp vào `media/tranh-tu-dong/nhip` mỗi lượt kể cả lượt nghỉ;
+  nhịp im quá 45 phút thì báo mất tín hiệu. Chưa có tệp nhịp (script chưa chép lên 224) thì dùng lần ghi cuối của nhật ký và chờ 2 giờ, vì cron có lúc bỏ lượt
+  không ghi gì. Máy chạy liên tục trên 232 ghi «dịch vụ đang bật từ…», «xét lại mỗi N phút», «nhật ký ghi lần cuối…» (nhật ký chỉ ghi khi có việc nên lâu không ghi chưa phải chết).
 - Ô máy ở trạng thái tự chạy (bài hát, flashcard, video dọc, ráp phim, sách lật) luôn có ghi chú vì sao không dựng gì (`film/mon_dang_lam.py`).
 - Còn lại do máy làm học liệu báo.
 

@@ -1,4 +1,5 @@
 """Chạy: python3 -m unittest test_mon_dang_lam (trong thư mục film). Chỉ hàm thuần, không gọi mạng."""
+import datetime
 import unittest
 
 import mon_dang_lam as m
@@ -177,6 +178,65 @@ class TranhMuc(unittest.TestCase):
         wanted = [{"lessonId": "a", "n": 1, "name": "see red", "picture": True, "lessonTitle": "Lesson 63 · Angry Days"}]
         got = m.pictures(wanted, {"a-1": {"image_id": "i1"}}, {"i1": {"state": "running"}}, {"see red": 1}.get)
         self.assertEqual(got["items"], ["tranh mực «see red» · Bộ 3 · Book 13 · Lesson 63"])
+
+
+def epoch(hhmm, day=17):
+    h, mi = map(int, hhmm.split(":"))      # giờ UTC của server
+    return datetime.datetime(2026, 12, day, h, mi, tzinfo=datetime.timezone.utc).timestamp()
+
+
+NOW = epoch("05:08")
+
+
+class MaySong(unittest.TestCase):
+    """17/12/2026: «tại sao tranh mực ghi tự chạy mà không biết có đang chạy không». Ba chuyện phải tách rõ: đang vẽ, đang rảnh, không thấy máy báo."""
+
+    def idle(self, beat, left=0):
+        wanted = [{"lessonId": "a", "n": i, "name": f"x{i}", "picture": True} for i in range(left)]
+        return m.pictures(wanted, {}, {}, {}.get, beat=beat, now=NOW)
+
+    def test_dang_ve_thi_ghi_ten_book_lesson_va_gio_bat_dau(self):
+        wanted = [{"lessonId": "a", "n": 1, "name": "bad apple", "picture": True, "lessonTitle": "Lesson 66 · X"}]
+        rows = {"i1": {"state": "running", "started_at": "2026-12-17T04:50:00+00:00"}}
+        got = m.pictures(wanted, {"a-1": {"image_id": "i1"}}, rows, {}.get, beat={"at": epoch("05:00"), "exact": True}, now=NOW)
+        self.assertEqual(got["state"], "run")
+        self.assertEqual(got["items"], ["tranh mực «bad apple» · Bộ 3 · Book 14 · Lesson 66"])
+        self.assertIn("bắt đầu lúc 11:50", got["note"])
+
+    def test_ranh_vi_het_tranh_thi_ghi_lan_cuoi_va_luot_ke(self):
+        got = self.idle({"at": epoch("04:45"), "exact": False})
+        self.assertEqual((got["state"], got["label"]), ("auto", "Đang rảnh"))
+        self.assertIn("không còn thành ngữ nào thiếu tranh", got["note"])
+        self.assertIn("lần cuối lúc 11:45 ngày 17/12", got["note"])
+        self.assertIn("lượt kế lúc 12:15", got["note"])        # 05:08 UTC = 12:08 giờ VN, lịch 15 phút một lượt
+
+    def test_con_thieu_ma_chua_ve_thi_noi_ro_khong_phai_het_viec(self):
+        got = self.idle({"at": epoch("05:00"), "exact": True}, left=3)
+        self.assertIn("còn 3 thành ngữ thiếu tranh", got["note"])
+        self.assertNotIn("không còn thành ngữ nào", got["note"])
+
+    def test_nhip_chinh_xac_im_qua_45_phut_thi_bao_mat_tin_hieu(self):
+        got = self.idle({"at": epoch("04:10"), "exact": True})
+        self.assertEqual((got["state"], got["label"]), ("error", "Không thấy máy báo"))
+        self.assertIn("không thấy máy vẽ tranh báo từ 11:10 ngày 17/12", got["note"])
+
+    def test_chi_co_nhat_ky_thi_cho_den_2_gio_vi_cron_hay_bo_luot(self):
+        # 16/12 từng im 90 phút (00:30 → 02:00) mà máy vẫn sống: nhật ký chỉ ghi khi có lượt chạy thật
+        self.assertEqual(self.idle({"at": epoch("03:40"), "exact": False})["state"], "auto")
+        self.assertEqual(self.idle({"at": epoch("02:30"), "exact": False})["state"], "error")
+
+    def test_chua_thay_may_bao_lan_nao(self):
+        got = self.idle(None)
+        self.assertEqual(got["state"], "error")
+        self.assertIn("chưa thấy máy vẽ tranh báo lần nào", got["note"])
+
+    def test_may_chay_lien_tuc_ghi_dich_vu_bat_tu_khi_nao(self):
+        seen = {"since": epoch("01:00", 16), "at": epoch("05:00")}
+        for name, got in {"song": m.song("", seen=seen), "cards": m.cards("", seen=seen), "shorts": m.shorts("", False, IDIOMS, seen=seen), "assemble": m.assemble("", False, seen=seen), "flipbook": m.flipbook("", False, seen=seen)}.items():
+            self.assertIn("dịch vụ đang bật từ 08:00 ngày 16/12", got["note"], name)
+            self.assertIn("nhật ký ghi lần cuối 12:00 ngày 17/12", got["note"], name)
+        self.assertIn("xét lại mỗi 15 phút", m.song("", seen=seen)["note"])
+        self.assertIn("xét lại mỗi 10 phút", m.cards("", seen=seen)["note"])
 
 
 class GiuClip(unittest.TestCase):

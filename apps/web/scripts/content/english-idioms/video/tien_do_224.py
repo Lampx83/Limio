@@ -162,10 +162,22 @@ def container_row(name, job, file, running, log):
 
 # Việc chạy bằng cron trên 224: (tên, việc, tệp chạy, nhật ký). Cron 15 phút một lượt, quá CRON_QUIET không ghi là đã tắt.
 CRONS = (("idiom-tranh-tu-dong", "Vẽ tranh mực, đọc tiếng cho thành ngữ còn thiếu", "auto/tranh-tu-dong.sh", os.path.join(HERE, "..", "auto", "tranh.log")),)
-CRON_QUIET = 45 * 60
+CRON_QUIET = 45 * 60           # có nhịp do cron ghi mỗi lượt (15 phút): im quá 45 phút là mất tín hiệu
+CRON_QUIET_LOG = 2 * 3600      # chỉ có nhật ký: cron bỏ lượt không ghi gì (16/12 từng im 90 phút mà máy vẫn sống)
 
 
-def cron_row(name, job, file, log, now=None):
+def read_beat(path):
+    """Nhịp do tranh-tu-dong.sh ghi mỗi lượt: «<giây> <việc>». Không đọc được hoặc sai khuôn thì None."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            head, _, text = f.read().strip().partition(" ")
+        return float(head), text.strip()
+    except (OSError, ValueError):
+        return None
+
+
+def cron_row(name, job, file, log, now=None, beat=None):
+    """Việc chạy bằng cron. Có tệp nhịp (beat) thì tin nhịp: cron ghi mỗi lượt kể cả lượt nghỉ. Không thì dựa vào lần ghi cuối của nhật ký."""
     row = {"name": name, "host": "224", "job": job, "file": file, "state": "off"}
     try:
         written = os.path.getmtime(log)
@@ -173,10 +185,16 @@ def cron_row(name, job, file, log, now=None):
             lines = f.read()[-4000:].splitlines()
     except OSError:
         return row
-    if (time.time() if now is None else now) - written <= CRON_QUIET:
+    pulse = read_beat(beat) if beat else None
+    quiet = CRON_QUIET_LOG
+    if pulse:
+        written, quiet, row["beat"] = pulse[0], CRON_QUIET, True
+    if (time.time() if now is None else now) - written <= quiet:
         row["state"] = "on"
     row["at"] = datetime.datetime.fromtimestamp(written, datetime.timezone.utc).isoformat(timespec="seconds")
     summary = next((x for x in reversed(lines) if "đang vẽ" in x), lines[-1] if lines else "")
+    if pulse and pulse[1].startswith("nghỉ"):
+        summary = pulse[1]
     row["last"] = summary if len(summary) <= 80 else summary[:79] + "…"
     return row
 
@@ -209,7 +227,7 @@ def groups(now):
     return [f"{KIND}-{(now - datetime.timedelta(days=d)):%Y-%m-%d}" for d in (0, 1)]
 
 
-def picture_step(rows, home=HERE):
+def picture_step(rows, home=HERE, beat=None, now=None):
     """Tranh mực đang vẽ đúng thành ngữ nào, Book mấy, Lesson mấy."""
     import mon_dang_lam as mon
     folder = os.path.join(home, "..", "media", "tranh-tu-dong")
@@ -217,7 +235,7 @@ def picture_step(rows, home=HERE):
     if not isinstance(wanted, list):
         return None
     lessons = {i["i"].lower(): l["n"] for l in read(os.path.join(home, "..", "syllabus", "syllabus.json")).get("lessons", []) for i in l["idioms"]}
-    return mon.pictures(wanted, state, rows, lambda name: lessons.get(name.lower()))
+    return mon.pictures(wanted, state, rows, lambda name: lessons.get(name.lower()), beat=beat, now=now)
 
 
 def main(argv):
@@ -245,11 +263,12 @@ def main(argv):
         for row in project["workers"]:
             if row["name"] in steps:
                 row["steps"] = steps[row["name"]]
-        crons = [cron_row(*c) for c in CRONS]
-        step = picture_step(rows) if rows else None
+        crons = [cron_row(*c, beat=os.path.join(HERE, "..", "media", "tranh-tu-dong", "nhip")) if c[0] == "idiom-tranh-tu-dong" else cron_row(*c) for c in CRONS]
+        import mon_dang_lam as mon
         for row in crons:
-            if step and row["name"] == "idiom-tranh-tu-dong" and row["state"] != "off":
-                row["steps"] = {"pictures": step}
+            if row["name"] == "idiom-tranh-tu-dong" and rows:     # máy im thì chính bước tranh nói «không thấy máy báo từ…»
+                at = mon.to_epoch(row.get("at"))
+                row["steps"] = {"pictures": picture_step(rows, beat={"at": at, "exact": bool(row.get("beat"))} if at else None, now=time.time())}
         project["workers"] = project["workers"] + container_workers() + crons
     text = json.dumps(project, ensure_ascii=False)
     if "--dry-run" in argv:

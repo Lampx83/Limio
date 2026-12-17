@@ -92,11 +92,12 @@ def idioms(home):
     return out
 
 
-def add_steps(rows, call, home=None, now=None, idiom_of=None):
+def add_steps(rows, call, home=None, now=None, idiom_of=None, started=None):
     """Gắn vào mỗi dòng worker mục «steps»: đang làm đúng món gì, ở đâu (mon_dang_lam). call: gọi API Vidgen."""
     home = home or os.path.expanduser("~")
     now = time.time() if now is None else now
     idiom_of = idiom_of or idioms(home).get
+    started = started or started_at
     by_name = {r["name"]: r for r in rows if r["state"] != "off"}
 
     def log(rel, size=8000):
@@ -109,15 +110,20 @@ def add_steps(rows, call, home=None, now=None, idiom_of=None):
         path = os.path.join(home, rel)
         return mon.vn_day(os.path.getmtime(path)) if os.path.exists(path) else ""
 
+    def seen(name, rel):
+        """Bằng chứng máy còn sống: dịch vụ bật từ lúc nào, nhật ký ghi lần cuối lúc nào."""
+        path = os.path.join(home, rel)
+        return {"since": started(name), "at": os.path.getmtime(path) if os.path.exists(path) else None}
+
     def put(name, steps):
         if name in by_name:
             by_name[name].setdefault("steps", {}).update(steps)
 
-    put("idiom-shorts", {"shorts": mon.shorts(*log("idiom-shorts/auto.log"), idiom_of)})
-    put("idiom-book", {"flipbook": mon.flipbook(*log("idiom-book/auto.log"))})
-    put("idiom-build", {"assemble": mon.assemble(*log("idiom-film/build.log"))})
-    put("idiom-song", {"song": mon.song(log("song/auto-song.log")[0], day("song/auto-song.log"))})
-    put("idiom-the", {"cards": mon.cards(log("idiom-film/the-auto.log")[0], day("idiom-film/the-auto.log"))})
+    put("idiom-shorts", {"shorts": mon.shorts(*log("idiom-shorts/auto.log"), idiom_of, seen=seen("idiom-shorts", "idiom-shorts/auto.log"))})
+    put("idiom-book", {"flipbook": mon.flipbook(*log("idiom-book/auto.log"), seen=seen("idiom-book", "idiom-book/auto.log"))})
+    put("idiom-build", {"assemble": mon.assemble(*log("idiom-film/build.log"), seen=seen("idiom-build", "idiom-film/build.log"))})
+    put("idiom-song", {"song": mon.song(log("song/auto-song.log")[0], day("song/auto-song.log"), seen=seen("idiom-song", "song/auto-song.log"))})
+    put("idiom-the", {"cards": mon.cards(log("idiom-film/the-auto.log")[0], day("idiom-film/the-auto.log"), seen=seen("idiom-the", "idiom-film/the-auto.log"))})
     try:
         pictures = {r["id"]: r for r in (call("GET", "/images") or {}).get("items") or []}
         running = (call("GET", "/jobs?state=running&limit=200") or {}).get("jobs") or []
@@ -137,6 +143,18 @@ def add_steps(rows, call, home=None, now=None, idiom_of=None):
     put("idiom-film", {k: v for k, v in video.items() if k == "clips"})
     put("idiom-books-film", {k: v for k, v in video.items() if k == "live"})
     return rows
+
+
+def started_at(name):
+    """Lúc dịch vụ systemd (người dùng) bật gần nhất, tính bằng giây; không đọc được thì None. systemd ghi «Sat 2026-12-12 02:04:26 UTC»."""
+    try:
+        text = subprocess.run(["systemctl", "--user", "show", name, "-p", "ActiveEnterTimestamp", "--value"], capture_output=True, text=True, timeout=30).stdout.strip()
+        parts = text.split()
+        if len(parts) != 4 or parts[3] != "UTC":
+            return None          # múi giờ khác thì không đoán
+        return datetime.datetime.strptime(f"{parts[1]} {parts[2]}", "%Y-%m-%d %H:%M:%S").replace(tzinfo=datetime.timezone.utc).timestamp()
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
 
 
 def is_active(name):

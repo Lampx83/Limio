@@ -69,7 +69,33 @@ class CronRowTest(unittest.TestCase):
         os.utime(path, (1000, 1000))
         row = t.cron_row("idiom-tranh-tu-dong", "việc", "auto/tranh-tu-dong.sh", path, now=1600)
         self.assertEqual((row["state"], row["host"], row["last"]), ("on", "224", "09:15 thiếu tranh 26, đang vẽ 6, gắn được 0, cần người xem 0"))
-        self.assertEqual(t.cron_row("a", "b", "c", path, now=1000 + 7200)["state"], "off")
+        self.assertEqual(t.cron_row("a", "b", "c", path, now=1000 + 7200)["state"], "on")      # chỉ có nhật ký: cron bỏ lượt không ghi gì, chờ 2 giờ
+        self.assertEqual(t.cron_row("a", "b", "c", path, now=1000 + 7300)["state"], "off")
+
+    def test_co_nhip_cua_cron_thi_dung_nhip_va_chi_cho_45_phut(self):
+        import tempfile
+        folder = tempfile.mkdtemp()
+        log, beat = os.path.join(folder, "tranh.log"), os.path.join(folder, "nhip")
+        with open(log, "w", encoding="utf-8") as f:
+            f.write("04:45 thiếu tranh 0, đang vẽ 0, gắn được 0\n")
+        os.utime(log, (100, 100))
+        with open(beat, "w", encoding="utf-8") as f:
+            f.write("1000 nghỉ: admin chưa cho làm tranh, tiếng đọc\n")
+        row = t.cron_row("idiom-tranh-tu-dong", "việc", "auto/tranh-tu-dong.sh", log, now=1000 + 1800, beat=beat)
+        self.assertEqual((row["state"], row["beat"], row["at"]), ("on", True, "1970-01-01T00:16:40+00:00"))
+        self.assertEqual(row["last"], "nghỉ: admin chưa cho làm tranh, tiếng đọc")
+        self.assertEqual(t.cron_row("a", "b", "c", log, now=1000 + 2800, beat=beat)["state"], "off")
+
+    def test_nhip_hong_thi_quay_ve_nhat_ky(self):
+        import tempfile
+        folder = tempfile.mkdtemp()
+        log, beat = os.path.join(folder, "tranh.log"), os.path.join(folder, "nhip")
+        for path, text in ((log, "04:45 thiếu tranh 0\n"), (beat, "không phải số\n")):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+        os.utime(log, (1000, 1000))
+        row = t.cron_row("a", "b", "c", log, now=1500, beat=beat)
+        self.assertEqual((row["state"], row.get("beat", False)), ("on", False))
 
     def test_chua_co_nhat_ky_la_tat(self):
         self.assertEqual(t.cron_row("a", "b", "c", "/khong/co", now=0)["state"], "off")
