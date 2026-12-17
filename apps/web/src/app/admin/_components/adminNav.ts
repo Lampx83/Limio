@@ -26,8 +26,10 @@ export const ADMIN_SECTIONS = {
   content: {
     label: "Khoá học",
     tabs: [
-      // Học liệu và tạo khoá mở từ ngay trang Khoá học (thầy Lâm 12/12/2026 gom làm một).
-      { label: "Khoá học", href: "/admin/courses", also: ["/admin/tien-do-hoc-lieu", "/admin/tao-khoa"] },
+      // Tạo khoá mở từ ngay trang Khoá học (thầy Lâm 12/12/2026 gom làm một).
+      { label: "Khoá học", href: "/admin/courses", also: ["/admin/tao-khoa"] },
+      // Học liệu là tab riêng trong khu này từ 17/12/2026 (thầy Lâm: đưa vào trang Khoá học, không thêm mục menu trái).
+      { label: "Học liệu", href: "/admin/tien-do-hoc-lieu" },
       { label: "Nhóm danh mục", href: "/admin/catalog-sections" },
       { label: "Skill", href: "/admin/skills" },
     ],
