@@ -26,6 +26,41 @@ class Align(unittest.TestCase):
         self.assertIsNone(s.align(LINE, HEARD[:-1]))          # mất chữ cuối: không biết câu dứt chỗ nào
 
 
+class AlignTolerant(unittest.TestCase):
+    """Máy nghe viết khác chính tả kịch bản (76 cụm bị bỏ 17/12/2026): vẫn đúng câu, chỉ khác cách viết."""
+
+    def heard(self, text, start=1.0):
+        return [[w, round(start + 0.3 * k, 2), round(start + 0.3 * k + 0.25, 2)] for k, w in enumerate(text.split())]
+
+    def test_contraction_heard_for_two_script_words(self):
+        found = s.align("We are on the right track.", self.heard("We're on the right track."))
+        self.assertIsNotNone(found)
+        self.assertEqual(len(found["words"]), 6)
+        self.assertTrue(found["words"][0] < found["words"][1] < found["words"][2])
+
+    def test_plural_or_singular_of_the_last_word(self):
+        self.assertIsNotNone(s.align("We caught it in the nick of time!", self.heard("We caught it in the nick of times.")))
+        self.assertIsNotNone(s.align("Do not cross the line.", self.heard("Do not cross the lines.")))
+
+    def test_spelling_variants(self):
+        self.assertIsNotNone(s.align("Let us do some window shopping for donuts.", self.heard("Let us do some window shopping for doughnuts.")))
+        self.assertIsNotNone(s.align("We must go up hill now", self.heard("We must go uphill now")))
+
+    def test_words_run_together_or_apart(self):
+        self.assertIsNotNone(s.align("Free juice makes this great day even better", self.heard("FreeJuice makes this great day even better.")))
+        self.assertIsNotNone(s.align("They moved the goalposts", self.heard("They moved the goal posts")))
+
+    def test_hyphenated_and_numeric(self):
+        self.assertIsNotNone(s.align("You are a real stick-in-the-mud.", self.heard("You are a real stick in the mud.")))
+        self.assertIsNotNone(s.align("Everything is at sixes and sevens here!", self.heard("Everything is at 6s and 7s here.")))
+
+    def test_last_word_a_little_off(self):
+        self.assertIsNotNone(s.align("Let us dance the tango", self.heard("Let us dance the tangle")))
+
+    def test_still_refuses_a_different_sentence(self):
+        self.assertIsNone(s.align("Do not cross the line.", self.heard("Please sit down over there now")))
+
+
 class Cut(unittest.TestCase):
     def test_keeps_a_little_air_around_the_line(self):
         self.assertEqual(s.cut(s.align(LINE, HEARD), 8.0), (0.26, 6.0, 0.3))

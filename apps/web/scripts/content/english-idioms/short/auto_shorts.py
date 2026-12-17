@@ -97,15 +97,69 @@ def slug(idiom):
     return re.sub(r"[^a-z0-9]+", "-", idiom.lower().replace("'", "")).strip("-")
 
 
+CONTRACTION = {"'re": "are", "'m": "am", "'ll": "will", "'ve": "have"}
+SPELLING = {"doughnut": "donut", "plough": "plow", "darndest": "darnedest", "grey": "gray", "colour": "color"}
+
+
+def stem(word):
+    """Dạng so sánh của một chữ: bỏ s cuối (máy nghe hay thêm/bớt số nhiều) và gộp vài cách viết khác nhau."""
+    w = norm(word)
+    digits = re.fullmatch(r"(\d+)s", w)           # «6s» nghe thành «sixes»
+    if digits and norm(digits[1]) != digits[1]:
+        w = norm(digits[1]) + ("es" if norm(digits[1]).endswith(("x", "s")) else "s")
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        w = w[:-1]
+    return SPELLING.get(w, w)
+
+
+def tidy(script, heard):
+    """Đưa chữ máy nghe về cùng cách tách chữ với kịch bản: «we're» → we are, «freejuice» ↔ free juice, «goal posts» ↔ goalposts.
+    Giờ của chữ bị tách chia đều, chữ bị ghép lấy đầu chữ trước, cuối chữ sau."""
+    wanted = set(script) | {stem(w) for w in script}
+    out = []
+    for word, a, b in heard:
+        w = norm(word)
+        cut = next((c for c in CONTRACTION if w.endswith(c) and len(w) > len(c)), None)
+        if cut and w[:-len(cut)] + CONTRACTION[cut] not in wanted:
+            parts = [word[:-len(cut)], CONTRACTION[cut]]
+        else:
+            parts = next(([x, y] for x, y in ((script[i], script[i + 1]) for i in range(len(script) - 1)) if x + y == stem(w) or x + y == w), [word])
+        if len(parts) == 1:
+            out.append([word, a, b])
+            continue
+        mid = (a + b) / 2
+        out += [[parts[0], a, mid], [parts[1], mid, b]]
+    i = 0
+    merged = []
+    while i < len(out):
+        for n in (4, 3, 2):                           # «stick in the mud» nghe thành bốn chữ, kịch bản viết một chữ
+            if i + n <= len(out) and "".join(stem(x[0]) for x in out[i:i + n]) in wanted:
+                merged.append(["".join(x[0] for x in out[i:i + n]), out[i][1], out[i + n - 1][2]])
+                i += n
+                break
+        else:
+            merged.append(out[i])
+            i += 1
+    return merged
+
+
 def align(line, heard):
     """Khớp câu trong kịch bản với những chữ máy nghe được [(chữ, đầu, cuối)]. Không nghe ra câu thì None; không thì
     words: giờ bắt đầu từng chữ (đúng số chữ của line.split()), end: hết câu, before / after: chữ thừa trước và sau câu."""
-    script = [norm(w) for w in line.split()]
-    got = [norm(w[0]) for w in heard]
+    script = [stem(w) for w in line.split()]
+    script_words = [norm(w) for w in line.split()]
+    heard = tidy(script_words, heard)
+    got = [stem(w[0]) for w in heard]
     pairs = {}
-    for block in difflib.SequenceMatcher(a=script, b=got, autojunk=False).get_matching_blocks():
+    matcher = difflib.SequenceMatcher(a=script, b=got, autojunk=False)
+    for block in matcher.get_matching_blocks():
         for k in range(block.size):
             pairs[block.a + k] = block.b + k
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():     # chữ gần giống (week/weak, tango/tangle) trong khúc thay đều
+        if tag == "replace" and i2 - i1 == j2 - j1:
+            for k in range(i2 - i1):
+                if difflib.SequenceMatcher(a=script[i1 + k], b=got[j1 + k]).ratio() >= 0.7:
+                    pairs[i1 + k] = j1 + k
     if len(script) - 1 not in pairs or len(pairs) < 0.8 * len(script):
         return None
     known = sorted(pairs)
