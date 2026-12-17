@@ -87,6 +87,14 @@ class Rhyme(unittest.TestCase):
         self.assertTrue(L.rhymes("count your coins with care", "save your money everywhere"))
         self.assertFalse(L.rhymes("Please let me foot the bill", "You are out of shape today"))
 
+    def test_spellings_that_sound_alike_rhyme(self):
+        """18/12/2026: Qwen viết cặp vần đúng nhưng luật cũ chê vì khác chữ (tale/mail, smile/style, lie/high, time/rhyme)."""
+        for a, b in (("a long tale", "send the mail"), ("with a smile", "in my style"), ("a little white lie", "flying so high"),
+                     ("it is time", "sing a rhyme"), ("under the sky", "so high")):
+            self.assertTrue(L.rhymes(a, b), (a, b))
+        for a, b in (("take the road", "the news is old"), ("a cup of tea", "the winter cold")):
+            self.assertFalse(L.rhymes(a, b), (a, b))
+
     def test_lyrics_without_rhymes_are_refused(self):
         bad = GOOD.replace("Grandpa smiles and has some tea.", "Grandpa smiles and has some soup.").replace("We climb up slowly, step by step we stay.", "We climb up slowly, step by step to the top.")
         bad = bad.replace("Rosie laughs and cheers him on along the way.", "Rosie laughs and cheers him on and on.").replace("The summer days are going fast.", "The summer days are very long.")

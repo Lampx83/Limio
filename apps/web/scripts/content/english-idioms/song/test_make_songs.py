@@ -62,15 +62,41 @@ class Machine(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(m.SONG, "in", "lessons", "book2-l1.mp3")))
         self.assertTrue(os.path.exists(os.path.join(m.SONG, "out", "lessons", "book2-l1.words.json")))
 
-    def test_gives_new_lyrics_after_six_failed_versions(self):
+    def test_gives_new_lyrics_after_failed_versions(self):
         self.heard = "nothing sung"
         for _ in range(8):
             for i in self.call.items.values():
                 i["state"] = "done"
             m.step(self.call, self.state, self.chat)
-        self.assertEqual(self.state["6"]["rounds"], 2)
-        self.assertTrue(all(v.startswith("r2") for v in self.state["6"].get("variants", {})))
+        entry = self.state["6"]
+        self.assertGreaterEqual(entry["rounds"], 2)
+        self.assertTrue(all(v.startswith(f"r{entry['rounds']}") for v in entry.get("variants", {})))
         self.assertFalse(self.state["6"].get("done"))
+
+    def test_same_idiom_missing_in_three_versions_ends_the_round_and_is_asked_for_next_time(self):
+        """18/12/2026: «have my hands full» thiếu trong 4/6 bản của cùng một lời; gửi tiếp 3 bản nữa là phí hàng đợi Vidgen."""
+        asked = []
+        self.chat = lambda ask, *a, **k: (asked.append(ask), GOOD)[1]
+        self.heard = "out of shape take my breath away a piece of cake"
+        for _ in range(4):
+            for i in self.call.items.values():
+                i["state"] = "done"
+            m.step(self.call, self.state, self.chat)
+            if self.state["6"]["rounds"] == 2:
+                break
+        entry = self.state["6"]
+        self.assertEqual(entry["rounds"], 2)
+        self.assertLessEqual(len(self.call.posted), 4 + 2)                  # vòng 1 dừng ở 3–4 bản, không đủ 6
+        self.assertEqual(entry["trouble"], ["break the ice", "hit the road", "under the weather"])
+        self.assertIn("break the ice", asked[-1].split("did not sing clearly")[1])
+
+    def test_different_idioms_missing_do_not_end_the_round_early(self):
+        for k, heard in enumerate(["a b c", "d e f", "g h i"]):
+            self.heard = heard
+            for i in self.call.items.values():
+                i["state"] = "done"
+            m.step(self.call, self.state, self.chat)
+        self.assertEqual(self.state["6"]["rounds"], 1)
 
     def test_vidgen_full_queue_is_not_an_error(self):
         import io, urllib.error

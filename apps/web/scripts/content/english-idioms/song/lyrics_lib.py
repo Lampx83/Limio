@@ -43,14 +43,16 @@ def first_names(films):
     return names[:8]
 
 
-def prompt(lesson, names, hints):
+def prompt(lesson, names, hints, trouble=()):
     """Đề viết lời. hints: {thành ngữ: câu thoại trong phim} để lời nhắc lại chuyện trong phim."""
     rows = "\n".join(f'{k + 1}. "{i["i"]}" = {i["m"]}' + (f'   (in the film someone says: "{hints[i["i"]]}")' if hints.get(i["i"]) else "")
                      for k, i in enumerate(lesson["idioms"]))
+    again = (f"\nLast time the singer did not sing clearly: {', '.join(trouble)}. For each of these, put the idiom at the very START of its line "
+             f"(nothing before it), keep that line to 4 to 7 words, and pick plain, common words to rhyme with it.\n") if trouble else ""
     return f"""Write a warm children's song for English learners. Theme of the lesson: {lesson["title"]}.
 The song teaches these six idioms, in this order:
 {rows}
-
+{again}
 Rules:
 - Three verses of exactly 4 lines each (that is two couplets per verse, every line on its own row, never two lines on one row), and after each verse the SAME chorus of exactly 2 lines (copy it word for word each time).
 - Each verse sings exactly two idioms, in the order above: verse 1 sings idioms 1 and 2, verse 2 sings 3 and 4, verse 3 sings 5 and 6.
@@ -63,21 +65,33 @@ Rules:
 - Lines have 6 to 10 simple words, easy to sing slowly. No parentheses, no stage directions, no numbers, no quotation marks.
 - You may use these characters by first name: {", ".join(names)}.
 
-Answer in exactly this shape and nothing else:
+Answer in exactly this shape and nothing else (replace each <...> by one real song line; every verse has FOUR lines, the chorus TWO):
 TITLE: a short song title of 2 to 5 words
 SUNG: the six idioms exactly as they appear in your lyrics, in order, separated by " | "
 [Verse 1]
-...
+<a line that sings idiom 1>
+<a line that rhymes with the line above>
+<a line that sings idiom 2>
+<a line that rhymes with the line above>
 [Chorus]
-...
+<chorus line 1>
+<chorus line 2, rhyming with line 1>
 [Verse 2]
-...
+<a line that sings idiom 3>
+<a line that rhymes with the line above>
+<a line that sings idiom 4>
+<a line that rhymes with the line above>
 [Chorus]
-...
+<the same chorus line 1>
+<the same chorus line 2>
 [Verse 3]
-...
+<a line that sings idiom 5>
+<a line that rhymes with the line above>
+<a line that sings idiom 6>
+<a line that rhymes with the line above>
 [Chorus]
-..."""
+<the same chorus line 1>
+<the same chorus line 2>"""
 
 
 def parse_answer(text):
@@ -122,6 +136,20 @@ def tail(word):
     return m[0] if m else w
 
 
+def tails(word):
+    """Các phần vần có thể của chữ: như tail(), thêm gom cách viết cùng âm (ai/a trước phụ âm, y trong chữ = i, cuối ie/igh/y = «ai» hoặc «i»)."""
+    w = re.sub(r"[^a-z]", "", word.lower())
+    out = {tail(w)}
+    if re.search(r"(ie|igh|y|ye)$", w):
+        out |= {"AI", "E"}
+    core = w[:-1] if len(w) > 3 and w.endswith("e") and w[-2] not in "aeiouy" else w
+    core = re.sub(r"ai", "a", core)
+    core = re.sub(r"y", "i", core)
+    m = re.search(r"[aeiou]+[^aeiou]*$", core)
+    out.add(m[0] if m else core)
+    return out
+
+
 def last_word(line):
     words = norm(line).split()
     return re.sub(r"[^a-z]", "", words[-1]) if words else ""
@@ -130,7 +158,7 @@ def last_word(line):
 def rhymes(a, b):
     """Hai dòng vần với nhau: chữ cuối giống phần vần xấp xỉ, hoặc ba chữ cái cuối trùng. Đủ cho lời thiếu nhi; không phải từ điển vần."""
     x, y = last_word(a), last_word(b)
-    return bool(x and y and (x == y or tail(x) == tail(y) or x[-3:] == y[-3:]))
+    return bool(x and y and (x == y or tails(x) & tails(y) or x[-3:] == y[-3:]))
 
 
 def unrhymed(secs):

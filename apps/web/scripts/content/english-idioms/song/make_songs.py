@@ -69,13 +69,13 @@ def lesson_data(n):
     return lesson, [films.get(L.film_code(n, k)) for k in range(len(lesson["idioms"]))]
 
 
-def write_lyrics(n, chat=None):
+def write_lyrics(n, chat=None, trouble=()):
     """Hỏi Qwen đến khi lời qua luật (tối đa 6 lượt, mỗi lượt kèm lỗi của lượt trước). Trả (tiêu đề, cụm hát, lời) hoặc None."""
     if chat is None:
         from book_gen import chat
     lesson, films = lesson_data(n)
     hints = {i["i"]: ((f or {}).get("hl") or "") for i, f in zip(lesson["idioms"], films)}
-    ask = L.prompt(lesson, L.first_names(films), hints)
+    ask = L.prompt(lesson, L.first_names(films), hints, trouble)
     problems = []
     for _ in range(6):
         extra = "\n\nYour last answer had these problems, fix all of them:\n- " + "\n- ".join(problems[:8]) if problems else ""
@@ -120,8 +120,8 @@ def adopt(entry, variant):
 
 
 def start_lyrics(n, state, chat=None):
-    got = write_lyrics(n, chat)
     entry = state.setdefault(str(n), {"id": L.song_id(n), "rounds": 0})
+    got = write_lyrics(n, chat, entry.get("trouble") or ())
     if not got:
         entry["note"], entry["retry_at"] = "Qwen chưa viết được lời qua luật; viết lại sau nửa giờ", int(time.time()) + LYRICS_REST
         return False
@@ -134,6 +134,20 @@ def start_lyrics(n, state, chat=None):
     write(os.path.join(base, entry["id"] + ".json"), L.config(lesson, n, title, sung, [L.film_code(n, k) for k in range(len(lesson["idioms"]))]))
     entry.update(title=title, sung=sung, rounds=entry["rounds"] + 1, variants={}, note="đã viết lời, chờ sinh nhạc")
     return True
+
+
+GIVE_UP_AFTER = 3                                       # bản đã gióng mà vẫn cùng thiếu một cụm thì thôi, đổi lời
+
+
+def common_missing(variants):
+    """Cụm thiếu ở MỌI bản đã gióng của lời này (sau GIVE_UP_AFTER bản); rỗng nếu chưa đủ bản hoặc mỗi bản thiếu một kiểu."""
+    checked = [v for v in variants.values() if v.get("checked")]
+    if len(checked) < GIVE_UP_AFTER:
+        return []
+    common = set(checked[0].get("missing") or [])
+    for v in checked[1:]:
+        common &= set(v.get("missing") or [])
+    return sorted(c for c in common if not c.startswith("(Vidgen"))
 
 
 def check_variants(call, entry, songs):
@@ -184,9 +198,11 @@ def step(call, state, chat=None):
             continue
         variants = entry["variants"]
         open_ = sum(1 for v in variants.values() if not v.get("checked"))
-        if open_ == 0 and len(variants) >= PER_ROUND:
+        stuck = common_missing(variants)
+        if open_ == 0 and (len(variants) >= PER_ROUND or stuck):
             entry.pop("variants")                           # hết lượt lời này mà chưa đủ: viết lời mới ở lượt sau
-            entry["note"] = f"{PER_ROUND} bản chưa hát đủ, viết lời mới"
+            entry["trouble"] = stuck                        # cụm nhạc không hát rõ ở mọi bản: lời mới đặt chúng đầu dòng
+            entry["note"] = f"{len(variants)} bản chưa hát đủ, viết lời mới"
             write(STATE, state)
             continue
         while len(variants) < PER_ROUND and open_ < 2 and waiting < MAX_WAITING:
