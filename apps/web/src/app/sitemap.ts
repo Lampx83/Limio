@@ -6,6 +6,10 @@ import { models3dOf } from "@/lib/ar/models3d";
 import models3d from "@/lib/ar/models3d.json";
 import { IDIOMS_LANDING_LANGUAGES, IDIOMS_SLUG, idiomsLandingPath } from "@/lib/idiomsLanding";
 import { VI_IDIOMS_PATH, VI_IDIOMS_SLUG } from "@/lib/vietnameseIdiomsLanding";
+import { IDIOMS_BOOK_COUNT, idiomsBookLessons, idiomsSitemapPaths } from "@/lib/idiomsBooks";
+
+/** Mọi bài thuộc 36 Book English Idioms (mã bài lấy từ bảng đã in mã QR trong sách). */
+const IDIOMS_BOOK_LESSON_IDS = Array.from({ length: IDIOMS_BOOK_COUNT }, (_, i) => idiomsBookLessons(i + 1).map((l) => l.lessonId)).flat();
 
 /**
  * `/sitemap.xml`
@@ -17,6 +21,8 @@ import { VI_IDIOMS_PATH, VI_IDIOMS_SLUG } from "@/lib/vietnameseIdiomsLanding";
  *    redirect về signin, đưa vào sitemap là tự khai báo link hỏng với Google.
  *  - trang giới thiệu riêng của khoá (`/english-idioms`, `/vietnamese-idioms`; bản English có hai ngôn ngữ kèm
  *    hreflang) và trang nhân vật 3D `/3d/<khoá>/<mã>` của khoá đã publish.
+ *  - trang công khai của từng Book English Idioms `/english-idioms/book-<n>` và từng thành ngữ `/english-idioms/book-<n>/<cụm>`
+ *    (chữ thật của sách để Google lập chỉ mục; lastmod là ngày sửa bài học thật).
  *  Không đưa sách lật `/read/…`: cần đăng nhập.
  *
  * Sinh động từ DB nên khoá mới publish có mặt ngay, không cần deploy lại.
@@ -35,7 +41,7 @@ const MAX_LESSON_URLS = 20_000;
 
 const getSitemapRows = unstable_cache(
   async () => {
-    const [courses, publicLessons] = await Promise.all([
+    const [courses, publicLessons, idiomLessons] = await Promise.all([
       prisma.course.findMany({
         where: { status: "published" },
         select: { slug: true, updatedAt: true, publishedAt: true, publicAccess: true },
@@ -55,8 +61,13 @@ const getSitemapRows = unstable_cache(
         orderBy: { updatedAt: "desc" },
         take: MAX_LESSON_URLS,
       }),
+      // Bài của các Book English Idioms mà khách đọc được qua trang /english-idioms/book-<n> (khoá đã đăng, bài và module không ẩn).
+      prisma.lesson.findMany({
+        where: { id: { in: IDIOMS_BOOK_LESSON_IDS }, isHidden: false, module: { isHidden: false, course: { slug: IDIOMS_SLUG, status: "published" } } },
+        select: { id: true, updatedAt: true },
+      }),
     ]);
-    return { courses, publicLessons };
+    return { courses, publicLessons, idiomLessons };
   },
   ["sitemap-public-urls"],
   { revalidate: 3600, tags: ["sitemap"] },
@@ -67,8 +78,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let courses: Awaited<ReturnType<typeof getSitemapRows>>["courses"] = [];
   let publicLessons: Awaited<ReturnType<typeof getSitemapRows>>["publicLessons"] = [];
+  let idiomLessons: Awaited<ReturnType<typeof getSitemapRows>>["idiomLessons"] = [];
   try {
-    ({ courses, publicLessons } = await getSitemapRows());
+    ({ courses, publicLessons, idiomLessons } = await getSitemapRows());
   } catch (err) {
     // DB chập chờn thì trả sitemap tối thiểu còn hơn 500: Search Console đánh
     // dấu sitemap lỗi và ngừng đọc, mất luôn cả những URL vẫn còn tốt.
@@ -143,6 +155,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]
     : [];
 
+  // `unstable_cache` làm Date thành chuỗi; `idiomsSitemapPaths` nhận cả hai.
+  const idiomBookRoutes: MetadataRoute.Sitemap = idiomsSitemapPaths(new Map(idiomLessons.map((l) => [l.id, l.updatedAt]))).map((r) => ({
+    url: absoluteUrl(r.path),
+    ...(r.lastModified ? { lastModified: r.lastModified } : {}),
+    changeFrequency: "monthly" as const,
+    priority: r.kind === "book" ? 0.8 : 0.6,
+  }));
+
   const model3dRoutes: MetadataRoute.Sitemap = Object.keys(models3d)
     .filter((slug) => published.has(slug))
     .flatMap((slug) =>
@@ -153,5 +173,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     );
 
-  return [...staticRoutes, ...landingRoutes, ...viLandingRoutes, ...courseRoutes, ...model3dRoutes, ...lessonRoutes];
+  return [...staticRoutes, ...landingRoutes, ...viLandingRoutes, ...idiomBookRoutes, ...courseRoutes, ...model3dRoutes, ...lessonRoutes];
 }

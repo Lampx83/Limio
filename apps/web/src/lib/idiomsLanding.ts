@@ -147,6 +147,9 @@ export interface IdiomsCopy {
   };
   booksTitle: string;
   booksSub: string;
+  /** Mục «Duyệt từng Book»: liên kết tới trang công khai của mọi Book (/english-idioms/book-<n>), để người đọc và Google đi vào từng cuốn. */
+  browseTitle: string;
+  browseSub: string;
   bookOpen: string;
   collection: string;
   tasteTitle: string;
@@ -227,6 +230,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     },
     booksTitle: "The Collections",
     booksSub: "Five Books in every Collection, thirty-five Books in all. Every Book is open to read online. Start with Book 1.",
+    browseTitle: "Browse every Book",
+    browseSub: "Every idiom with its meaning, pronunciation and example sentences, open to read without signing in.",
     bookOpen: "Open now",
     collection: "Collection",
     tasteTitle: "A taste of Book 1",
@@ -436,6 +441,8 @@ export const IDIOMS_COPY: Record<IdiomsLang, IdiomsCopy> = {
     },
     booksTitle: "Các Bộ sách",
     booksSub: "Mỗi Bộ năm Book, tất cả ba mươi lăm Book. Book nào cũng đọc được trực tuyến. Bắt đầu với Book 1.",
+    browseTitle: "Duyệt từng Book",
+    browseSub: "Mọi thành ngữ kèm nghĩa, phiên âm và câu ví dụ (bằng tiếng Anh), đọc thoải mái không cần đăng nhập.",
     bookOpen: "Mở học ngay",
     collection: "Bộ",
     tasteTitle: "Nếm thử Book 1",

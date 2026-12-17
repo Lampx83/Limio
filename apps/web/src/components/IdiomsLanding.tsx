@@ -7,6 +7,7 @@ import IdiomsFamily from "@/components/IdiomsFamily";
 import { pickIdiomsFamily } from "@/lib/idiomsFamily";
 import { idiomsVideoCaption, pickIdiomsInk, pickIdiomsVideos, type IdiomsVideoPick } from "@/lib/idiomsMedia";
 import IdiomsShelf from "@/components/IdiomsShelf";
+import IdiomsBookIndex from "@/components/IdiomsBookIndex";
 import IdiomsRosieTech from "@/components/IdiomsRosieTech";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import { IDIOMS_COPY, IDIOMS_SERIF, IDIOMS_SLUG, idiomsShelfGroups, type IdiomsLang } from "@/lib/idiomsLanding";
@@ -273,6 +274,9 @@ export default function IdiomsLanding({ lang, videos = pickIdiomsVideos(), child
           </div>
         </div>
       </section>
+
+      {/* ── Duyệt từng Book: liên kết chữ tới trang công khai của 36 Book (SEO, thầy 17/12/2026) ── */}
+      <IdiomsBookIndex title={c.browseTitle} sub={c.browseSub} />
 
       {/* ── Nếm thử: sáu bức tranh trong khung vòm (thầy 09/12/2026: đưa xuống sau mục Collection) ── */}
       <section className="mx-auto max-w-6xl px-4 py-20 lg:px-6 lg:py-28">
