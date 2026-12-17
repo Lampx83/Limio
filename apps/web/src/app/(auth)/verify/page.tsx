@@ -25,7 +25,7 @@ export default function VerifyPage() {
     getSession()
       .then((session) => {
         if (session?.user) {
-          setContinuePath(target !== "/" ? target : landingPathForRoles(session.user.roles ?? []));
+          setContinuePath(target !== "/" ? target : landingPathForRoles(session.user.roles ?? [], session.user.preferredRole));
         }
       })
       .catch(() => {});

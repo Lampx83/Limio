@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { landingPathForRoles } from "@/lib/landing";
+import { getSavedRole } from "@/lib/active-role";
 import JsonLd from "@/components/JsonLd";
 import LandingPage from "@/components/LandingPage";
 import { getRegisterEnabled } from "@/lib/site-settings";
@@ -26,7 +27,10 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   // Logged-in users → role-appropriate dashboard (xem landingPathForRoles).
   const session = await auth();
-  if (session?.user?.id) redirect(landingPathForRoles(session.user.roles ?? []));
+  if (session?.user?.id) {
+    const roles = session.user.roles ?? [];
+    redirect(landingPathForRoles(roles, await getSavedRole(roles)));
+  }
 
   const registerEnabled = await getRegisterEnabled();
   const showM4aLink = (await getSpaceBySlug("micro4asia")) !== null;

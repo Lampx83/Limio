@@ -34,6 +34,9 @@ model User {
   // PR2.17 — Multi-tenancy: user thuộc về 1 Organization. Nullable trong
   // backfill phase; sẽ siết NOT NULL ở migration tiếp theo.
   organizationId              String?
+  // Vai người dùng chọn ở bộ chuyển vai (learner/instructor/admin/mentor). Cookie vai chỉ sống 30 ngày trên một trình duyệt;
+  // lưu ở đây để máy mới, cửa sổ ẩn danh hay tên miền khác không đẩy người có nhiều vai về Instructor. Null = chưa chọn.
+  preferredRole               String?
   locale                      String    @default("vi")
   timezone                    String    @default("Asia/Ho_Chi_Minh")
   // Phase 1 C5: when true, user's XP transactions are excluded from public
