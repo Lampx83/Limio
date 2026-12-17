@@ -4,6 +4,8 @@ export interface HskRow {
   /** slug khoá, dạng `hsk-N-goc` */
   course: string;
   lessonTitle: string;
+  /** id bài trên web: mã Lesson của sổ cái dựa vào đây nên không dịch khi có bài chen vào hay bị ẩn */
+  lessonId: string;
   /** thứ tự bài trong khoá, đếm từ 1 (chương trước rồi bài trong chương), chỉ tính bài có khối từ vựng */
   lessonOrder: number;
   terms: string[];
@@ -44,11 +46,11 @@ export function ledgerFromHskRows(rows: HskRow[]): Ledger {
   const lessonsByLevel = new Map<number, string[]>();
   for (const row of sortedRows) {
     const level = Number(COURSE.exec(row.course)![1]);
-    const code = `hsk${level}-${row.lessonOrder}`;
+    const code = `hsk${level}-${row.lessonId}`;
     ledger.groups.push({ code, tier: "lesson", title: row.lessonTitle, orderIndex: row.lessonOrder, parentCode: `hsk${level}` });
     lessonsByLevel.set(level, [...(lessonsByLevel.get(level) ?? []), code]);
     let position = 0;
-    for (const raw of row.terms) {
+    for (const raw of row.terms ?? []) {
       const term = raw.trim();
       if (!term || seen.has(term)) continue;
       seen.add(term);

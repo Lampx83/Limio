@@ -22,7 +22,7 @@ Không có `--save` thì chỉ nhập, kiểm tra và in báo cáo. Thêm:
 
 - `--hsk-rows <tệp.json>`: nhập HSK. Tạo tệp bằng truy vấn chỉ đọc trên 224: `ssh 224 "docker exec -i feedbackme-postgres-1 psql -U feedbackme -d feedbackme -At" < apps/web/scripts/book-machine/hsk-rows.sql > hsk-rows.json`
 - `--compare`: so Lesson của English Idioms với bài trên web (cần `DATABASE_URL`).
-- `--save`: ghi vào database của `DATABASE_URL`. Chạy lại bao nhiêu lần cũng không nhân đôi; hàng không còn trong nguồn được báo «không còn trong nguồn», không bị xoá.
+- `--save`: ghi vào database của `DATABASE_URL`. Chạy lại bao nhiêu lần cũng không nhân đôi; hàng không còn trong nguồn (nhóm, hạt nhân, vị trí, quan hệ) được báo «không còn trong nguồn», không bị xoá nhưng cũng không hiện khi đọc lại và trên trang cây, nên nguồn đổi chỗ một hạt nhân thì cây không hiện nó hai lần.
 
 Nguồn từng sách: English Idioms `english-idioms/syllabus/syllabus.json` + `module_names.json`; Vietnamese Idioms `vietnamese-idioms/book1.json`; Tiếng Anh 6 `tieng-anh-6/units.json` (sinh từ `syllabus.py` bằng `export_units.py`); HSK các khối `vocab_list` trên web. Khi nguồn đổi thì chạy lại `--save`.
 

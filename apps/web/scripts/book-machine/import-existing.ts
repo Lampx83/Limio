@@ -76,7 +76,7 @@ async function main() {
       const store = prismaLedgerStore(prisma);
       for (const l of ledgers) {
         const r = await saveLedger(store, l);
-        console.log(`đã lưu ${r.series}: ${r.groups} nhóm, ${r.nuclei} hạt nhân, ${r.placements} vị trí, ${r.relations} quan hệ; không còn trong nguồn: ${r.stale.groups} nhóm, ${r.stale.nuclei} hạt nhân`);
+        console.log(`đã lưu ${r.series}: ${r.groups} nhóm, ${r.nuclei} hạt nhân, ${r.placements} vị trí, ${r.relations} quan hệ; không còn trong nguồn (ẩn khi đọc lại, không xoá): ${r.stale.groups} nhóm, ${r.stale.nuclei} hạt nhân, ${r.stale.placements} vị trí, ${r.stale.relations} quan hệ`);
       }
     }
   } finally {

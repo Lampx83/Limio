@@ -37,13 +37,17 @@ function sample(): Ledger {
 run("prismaLedgerStore", () => {
   const prisma = new PrismaClient({ datasourceUrl: url });
   const store = prismaLedgerStore(prisma);
-  const rows = async () => ({
-    series: await prisma.bmSeries.count(),
-    groups: await prisma.bmGroup.count(),
-    nuclei: await prisma.bmNucleus.count(),
-    placements: await prisma.bmPlacement.count(),
-    relations: await prisma.bmRelation.count(),
-  });
+  /** chỉ đếm hàng của giáo trình thử, để database có sẵn dữ liệu khác vẫn không làm sai test */
+  const rows = async () => {
+    const seriesId = (await prisma.bmSeries.findUnique({ where: { key: "test-series" }, select: { id: true } }))?.id ?? "none";
+    return {
+      series: await prisma.bmSeries.count({ where: { key: "test-series" } }),
+      groups: await prisma.bmGroup.count({ where: { seriesId } }),
+      nuclei: await prisma.bmNucleus.count({ where: { seriesId } }),
+      placements: await prisma.bmPlacement.count({ where: { lesson: { seriesId } } }),
+      relations: await prisma.bmRelation.count({ where: { seriesId } }),
+    };
+  };
 
   beforeEach(async () => {
     await prisma.bmSeries.deleteMany({ where: { key: "test-series" } });
@@ -70,14 +74,43 @@ run("prismaLedgerStore", () => {
   it("đổi tên, đổi cha, đổi dữ liệu thì cập nhật chứ không tạo hàng mới", async () => {
     await saveLedger(store, sample());
     const changed = sample();
-    changed.groups.find((g) => g.code === "l2")!.parentCode = "b1";
+    changed.groups.push({ code: "b2", tier: "book", title: "B2", orderIndex: 2, parentCode: "c1" });
+    changed.groups.find((g) => g.code === "l2")!.parentCode = "b2";
     changed.groups.find((g) => g.code === "l2")!.title = "L2 đổi tên";
     changed.nuclei[0]!.label = "a mới";
     changed.nuclei[0]!.data = { level: 3 };
-    changed.placements[1]!.position = 1;
+    changed.nuclei.push({ key: "c", kind: "vocab", label: "c", data: {} });
+    changed.placements = [
+      { lessonCode: "l1", nucleusKey: "c", position: 1 },
+      { lessonCode: "l1", nucleusKey: "a", position: 2 },
+      { lessonCode: "l2", nucleusKey: "b", position: 1 },
+    ];
     await saveLedger(store, changed);
     expect(await loadLedger(store, "test-series")).toEqual(canonical(changed));
-    expect((await rows()).nuclei).toBe(2);
+    expect((await rows()).nuclei).toBe(3);
+    expect((await rows()).groups).toBe(5);
+  });
+
+  it("hạt nhân chuyển sang Lesson khác: đọc lại chỉ thấy vị trí mới, vị trí cũ vẫn nằm trong database và được báo stale", async () => {
+    await saveLedger(store, sample());
+    await new Promise((r) => setTimeout(r, 20));
+    const moved = sample();
+    moved.placements = [
+      { lessonCode: "l2", nucleusKey: "a", position: 1 },
+      { lessonCode: "l2", nucleusKey: "b", position: 2 },
+    ];
+    const report = await saveLedger(store, moved);
+    expect(report.stale.placements).toBe(1);
+    expect(await loadLedger(store, "test-series")).toEqual(canonical(moved));
+    expect((await rows()).placements).toBe(3);
+  });
+
+  it("quan hệ không còn trong nguồn không hiện ra khi đọc lại", async () => {
+    await saveLedger(store, sample());
+    await new Promise((r) => setTimeout(r, 20));
+    const report = await saveLedger(store, { ...sample(), relations: [] });
+    expect(report.stale.relations).toBe(1);
+    expect((await loadLedger(store, "test-series"))!.relations).toEqual([]);
   });
 
   it("hạt nhân không còn trong nguồn được báo stale và vẫn nằm trong database", async () => {
@@ -87,7 +120,7 @@ run("prismaLedgerStore", () => {
     smaller.nuclei = smaller.nuclei.filter((n) => n.key === "a");
     smaller.placements = smaller.placements.filter((p) => p.nucleusKey === "a");
     const report = await saveLedger(store, smaller);
-    expect(report.stale).toEqual({ groups: 0, nuclei: 1 });
+    expect(report.stale).toEqual({ groups: 0, nuclei: 1, placements: 1, relations: 0 });
     expect((await rows()).nuclei).toBe(2);
   });
 

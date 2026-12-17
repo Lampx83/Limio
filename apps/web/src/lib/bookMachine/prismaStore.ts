@@ -22,8 +22,8 @@ function stable(value: unknown): string {
 
 function makeTx(p: Prisma.TransactionClient): LedgerTx {
   return {
-    async ensureSeries(key, title, gaps) {
-      const row = await p.bmSeries.upsert({ where: { key }, create: { key, title, gaps }, update: { title, gaps }, select: { id: true } });
+    async ensureSeries(key, title, gaps, importedAt) {
+      const row = await p.bmSeries.upsert({ where: { key }, create: { key, title, gaps, importedAt }, update: { title, gaps, importedAt }, select: { id: true } });
       return row.id;
     },
 
@@ -68,7 +68,7 @@ function makeTx(p: Prisma.TransactionClient): LedgerTx {
       for (const part of chunks(known)) await p.bmNucleus.updateMany({ where: { seriesId, key: { in: part } }, data: { seenAt } });
     },
 
-    async syncPlacements(seriesId, placements) {
+    async syncPlacements(seriesId, placements, seenAt) {
       const groups = await p.bmGroup.findMany({ where: { seriesId }, select: { id: true, code: true } });
       const nuclei = await p.bmNucleus.findMany({ where: { seriesId }, select: { id: true, key: true } });
       const lessonId = new Map(groups.map((g) => [g.code, g.id]));
@@ -76,36 +76,45 @@ function makeTx(p: Prisma.TransactionClient): LedgerTx {
       const existing = await p.bmPlacement.findMany({ where: { lesson: { seriesId } } });
       const byPair = new Map(existing.map((e) => [`${e.lessonId}|${e.nucleusId}`, e]));
 
-      const fresh: { lessonId: string; nucleusId: string; position: number }[] = [];
+      const fresh: { lessonId: string; nucleusId: string; position: number; seenAt: Date }[] = [];
+      const known: string[] = [];
       for (const pl of placements) {
         const l = lessonId.get(pl.lessonCode);
         const n = nucleusId.get(pl.nucleusKey);
         if (!l || !n) throw new Error(`Placement ${pl.lessonCode}/${pl.nucleusKey} chưa có nhóm hoặc hạt nhân trong database`);
         const old = byPair.get(`${l}|${n}`);
-        if (!old) fresh.push({ lessonId: l, nucleusId: n, position: pl.position });
-        else if (old.position !== pl.position) await p.bmPlacement.update({ where: { id: old.id }, data: { position: pl.position } });
+        if (!old) fresh.push({ lessonId: l, nucleusId: n, position: pl.position, seenAt });
+        else {
+          known.push(old.id);
+          if (old.position !== pl.position) await p.bmPlacement.update({ where: { id: old.id }, data: { position: pl.position } });
+        }
       }
       for (const part of chunks(fresh)) await p.bmPlacement.createMany({ data: part });
+      for (const part of chunks(known)) await p.bmPlacement.updateMany({ where: { id: { in: part } }, data: { seenAt } });
     },
 
-    async syncRelations(seriesId, relations) {
+    async syncRelations(seriesId, relations, seenAt) {
       const existing = await p.bmRelation.findMany({ where: { seriesId } });
       const id = (r: { kind: string; fromType: string; fromCode: string; toType: string; toCode: string }) => [r.kind, r.fromType, r.fromCode, r.toType, r.toCode].join("|");
       const have = new Map(existing.map((r) => [id(r), r]));
       const fresh = relations.filter((r) => !have.has(id(r)));
-      for (const part of chunks(fresh)) await p.bmRelation.createMany({ data: part.map((r) => ({ seriesId, ...r })) });
+      for (const part of chunks(fresh)) await p.bmRelation.createMany({ data: part.map((r) => ({ seriesId, ...r, seenAt })) });
       for (const r of relations) {
         const old = have.get(id(r));
         if (old && old.source !== r.source) await p.bmRelation.update({ where: { id: old.id }, data: { source: r.source } });
       }
+      const known = relations.map((r) => have.get(id(r))?.id).filter((x): x is string => !!x);
+      for (const part of chunks(known)) await p.bmRelation.updateMany({ where: { id: { in: part } }, data: { seenAt } });
     },
 
     async countStale(seriesId, seenAt) {
-      const [groups, nuclei] = await Promise.all([
+      const [groups, nuclei, placements, relations] = await Promise.all([
         p.bmGroup.count({ where: { seriesId, seenAt: { lt: seenAt } } }),
         p.bmNucleus.count({ where: { seriesId, seenAt: { lt: seenAt } } }),
+        p.bmPlacement.count({ where: { lesson: { seriesId }, seenAt: { lt: seenAt } } }),
+        p.bmRelation.count({ where: { seriesId, seenAt: { lt: seenAt } } }),
       ]);
-      return { groups, nuclei };
+      return { groups, nuclei, placements, relations };
     },
   };
 }
@@ -118,11 +127,13 @@ export function prismaLedgerStore(prisma: PrismaClient): LedgerStore {
     async read(seriesKey): Promise<Ledger | null> {
       const series = await prisma.bmSeries.findUnique({ where: { key: seriesKey } });
       if (!series) return null;
+      // sổ cái hiện hành: chỉ hàng có trong lần nhập gần nhất; hàng cũ vẫn nằm trong database nhưng không hiện
+      const current = { gte: series.importedAt };
       const [groups, nuclei, placements, relations] = await Promise.all([
-        prisma.bmGroup.findMany({ where: { seriesId: series.id }, include: { parent: { select: { code: true } } } }),
-        prisma.bmNucleus.findMany({ where: { seriesId: series.id } }),
-        prisma.bmPlacement.findMany({ where: { lesson: { seriesId: series.id } }, include: { lesson: { select: { code: true } }, nucleus: { select: { key: true } } } }),
-        prisma.bmRelation.findMany({ where: { seriesId: series.id } }),
+        prisma.bmGroup.findMany({ where: { seriesId: series.id, seenAt: current }, include: { parent: { select: { code: true } } } }),
+        prisma.bmNucleus.findMany({ where: { seriesId: series.id, seenAt: current } }),
+        prisma.bmPlacement.findMany({ where: { lesson: { seriesId: series.id }, seenAt: current }, include: { lesson: { select: { code: true } }, nucleus: { select: { key: true } } } }),
+        prisma.bmRelation.findMany({ where: { seriesId: series.id, seenAt: current } }),
       ]);
       return canonical({
         seriesKey: series.key,

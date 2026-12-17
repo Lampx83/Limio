@@ -22,18 +22,25 @@ export function validateLedger(ledger: Ledger): string[] {
     groups.set(g.code, g);
   }
   for (const g of ledger.groups) {
-    if (g.parentCode === null) continue;
+    if (g.parentCode === null) {
+      if (g.tier === "lesson") errors.push(`Lesson «${g.code}» phải thuộc một Book`);
+      continue;
+    }
     const parent = groups.get(g.parentCode);
     if (!parent) errors.push(`Nhóm «${g.code}» có cha «${g.parentCode}» không có trong sổ cái`);
     else if (PARENT_TIER[g.tier] !== parent.tier) errors.push(`Nhóm «${g.code}» (${g.tier}) không thể nằm trong «${parent.code}» (${parent.tier}): sai tầng`);
   }
 
+  const pairs = new Set<string>();
   const lessonOf = new Map<string, string>();
   const positions = new Map<string, number[]>();
   for (const p of ledger.placements) {
     const lesson = groups.get(p.lessonCode);
     if (!lesson || lesson.tier !== "lesson") errors.push(`Placement trỏ tới Lesson «${p.lessonCode}» không có`);
     if (!nucleusKeys.has(p.nucleusKey)) errors.push(`Placement trỏ tới hạt nhân «${p.nucleusKey}» không có`);
+    const pair = `${p.lessonCode}|${p.nucleusKey}`;
+    if (pairs.has(pair)) errors.push(`Hạt nhân «${p.nucleusKey}» xếp hai lần trong Lesson «${p.lessonCode}»`);
+    pairs.add(pair);
     const first = lessonOf.get(p.nucleusKey);
     if (first !== undefined && first !== p.lessonCode) errors.push(`Hạt nhân «${p.nucleusKey}» nằm ở hai Lesson («${first}» và «${p.lessonCode}»)`);
     else lessonOf.set(p.nucleusKey, p.lessonCode);

@@ -82,4 +82,16 @@ describe("validateLedger", () => {
     l.placements[1]!.position = 4;
     expect(() => assertValid(l)).toThrow(/liền/);
   });
+
+  it("Lesson không thuộc Book nào thì báo, vì trang cây sẽ không hiện nó", () => {
+    const l = base();
+    l.groups[2]!.parentCode = null;
+    expect(validateLedger(l).join("\n")).toContain("phải thuộc một Book");
+  });
+
+  it("cùng một cặp (Lesson, hạt nhân) xếp hai lần thì báo", () => {
+    const l = base();
+    l.placements.push({ lessonCode: "l1", nucleusKey: "a", position: 3 });
+    expect(validateLedger(l).join("\n")).toContain("hai lần");
+  });
 });

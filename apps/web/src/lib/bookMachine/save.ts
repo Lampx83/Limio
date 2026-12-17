@@ -3,20 +3,28 @@ import { assertValid } from "./validate";
 
 /** Một lần ghi sổ cái, trong một transaction. Mỗi hàm là upsert theo khoá tự nhiên, không bao giờ xoá. */
 export interface LedgerTx {
-  ensureSeries(key: string, title: string, gaps: string[]): Promise<string>;
+  /** `importedAt` là mốc của lần nhập này: chỉ hàng có `seenAt` từ mốc này trở đi là sổ cái hiện hành */
+  ensureSeries(key: string, title: string, gaps: string[], importedAt: Date): Promise<string>;
   /** hàng có trong `groups` được tạo hoặc cập nhật và đặt `seenAt` */
   syncGroups(seriesId: string, groups: LedgerGroup[], seenAt: Date): Promise<void>;
   syncNuclei(seriesId: string, nuclei: LedgerNucleus[], seenAt: Date): Promise<void>;
-  syncPlacements(seriesId: string, placements: LedgerPlacement[]): Promise<void>;
-  syncRelations(seriesId: string, relations: LedgerRelation[]): Promise<void>;
-  /** số nhóm và hạt nhân của giáo trình có `seenAt` cũ hơn lần nhập này, tức là không còn trong nguồn */
-  countStale(seriesId: string, seenAt: Date): Promise<{ groups: number; nuclei: number }>;
+  syncPlacements(seriesId: string, placements: LedgerPlacement[], seenAt: Date): Promise<void>;
+  syncRelations(seriesId: string, relations: LedgerRelation[], seenAt: Date): Promise<void>;
+  /** số hàng của giáo trình có `seenAt` cũ hơn lần nhập này, tức là không còn trong nguồn (vẫn nằm trong database, không hiện khi đọc lại) */
+  countStale(seriesId: string, seenAt: Date): Promise<StaleCounts>;
 }
 
 export interface LedgerStore {
   transaction<T>(fn: (tx: LedgerTx) => Promise<T>): Promise<T>;
-  /** sổ cái đã lưu, dạng chuẩn (xem `canonical`); null khi giáo trình chưa được nhập */
+  /** sổ cái hiện hành (chỉ hàng có trong lần nhập gần nhất), dạng chuẩn (xem `canonical`); null khi giáo trình chưa được nhập */
   read(seriesKey: string): Promise<Ledger | null>;
+}
+
+export interface StaleCounts {
+  groups: number;
+  nuclei: number;
+  placements: number;
+  relations: number;
 }
 
 export interface SaveReport {
@@ -25,7 +33,7 @@ export interface SaveReport {
   nuclei: number;
   placements: number;
   relations: number;
-  stale: { groups: number; nuclei: number };
+  stale: StaleCounts;
 }
 
 const TIER_RANK: Record<GroupTier, number> = { collection: 0, book: 1, lesson: 2 };
@@ -46,11 +54,11 @@ export async function saveLedger(store: LedgerStore, ledger: Ledger): Promise<Sa
   assertValid(ledger);
   const seenAt = new Date();
   return store.transaction(async (tx) => {
-    const seriesId = await tx.ensureSeries(ledger.seriesKey, ledger.title, ledger.gaps);
+    const seriesId = await tx.ensureSeries(ledger.seriesKey, ledger.title, ledger.gaps, seenAt);
     await tx.syncGroups(seriesId, ledger.groups, seenAt);
     await tx.syncNuclei(seriesId, ledger.nuclei, seenAt);
-    await tx.syncPlacements(seriesId, ledger.placements);
-    await tx.syncRelations(seriesId, ledger.relations);
+    await tx.syncPlacements(seriesId, ledger.placements, seenAt);
+    await tx.syncRelations(seriesId, ledger.relations, seenAt);
     return {
       series: ledger.seriesKey,
       groups: ledger.groups.length,

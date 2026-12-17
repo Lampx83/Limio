@@ -4,6 +4,7 @@ CREATE TABLE "BmSeries" (
     "key" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "gaps" JSONB NOT NULL DEFAULT '[]',
+    "importedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -43,6 +44,7 @@ CREATE TABLE "BmPlacement" (
     "lessonId" TEXT NOT NULL,
     "nucleusId" TEXT NOT NULL,
     "position" INTEGER NOT NULL,
+    "seenAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "BmPlacement_pkey" PRIMARY KEY ("id")
 );
@@ -57,6 +59,7 @@ CREATE TABLE "BmRelation" (
     "toType" TEXT NOT NULL,
     "toCode" TEXT NOT NULL,
     "source" TEXT NOT NULL,
+    "seenAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "BmRelation_pkey" PRIMARY KEY ("id")
 );

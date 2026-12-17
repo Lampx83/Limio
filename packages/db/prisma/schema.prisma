@@ -7151,6 +7151,8 @@ model BmSeries {
   title     String
   /// những chỗ chưa có dữ liệu thật, mảng chuỗi tiếng Việt
   gaps      Json     @default("[]")
+  /// lúc lần nhập gần nhất; hàng có `seenAt` cũ hơn mốc này không còn trong nguồn và không hiện khi đọc lại
+  importedAt DateTime @default(now())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -7204,6 +7206,7 @@ model BmPlacement {
   lessonId  String
   nucleusId String
   position  Int
+  seenAt    DateTime @default(now())
 
   lesson  BmGroup   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   nucleus BmNucleus @relation(fields: [nucleusId], references: [id], onDelete: Cascade)
@@ -7224,6 +7227,7 @@ model BmRelation {
   toCode   String
   /// dữ liệu thật nào cho biết quan hệ này
   source   String
+  seenAt   DateTime @default(now())
 
   series BmSeries @relation(fields: [seriesId], references: [id], onDelete: Cascade)
 
