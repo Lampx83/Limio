@@ -1,0 +1,666 @@
+[
+ {
+  "n": 1,
+  "en": "MY NEW SCHOOL",
+  "vi": "Ngôi trường mới của tôi",
+  "vocab": [
+   [
+    "activity",
+    "n",
+    "/ækˈtɪvəti/",
+    "hoạt động"
+   ],
+   [
+    "art",
+    "n",
+    "/ɑːt/",
+    "môn mỹ thuật, nghệ thuật"
+   ],
+   [
+    "boarding school",
+    "n",
+    "/ˈbɔːdɪŋ skuːl/",
+    "trường nội trú"
+   ],
+   [
+    "calculator",
+    "n",
+    "/ˈkælkjuleɪtə/",
+    "máy tính bỏ túi"
+   ],
+   [
+    "classmate",
+    "n",
+    "/ˈklɑːsmeɪt/",
+    "bạn cùng lớp"
+   ],
+   [
+    "compass",
+    "n",
+    "/ˈkʌmpəs/",
+    "com-pa vẽ hình"
+   ],
+   [
+    "favourite",
+    "adj",
+    "/ˈfeɪvərɪt/",
+    "yêu thích nhất"
+   ],
+   [
+    "help",
+    "n/v",
+    "/help/",
+    "sự giúp đỡ; giúp đỡ"
+   ],
+   [
+    "international",
+    "adj",
+    "/ˌɪntəˈnæʃnəl/",
+    "mang tính quốc tế"
+   ],
+   [
+    "interview",
+    "n/v",
+    "/ˈɪntəvjuː/",
+    "cuộc phỏng vấn; phỏng vấn"
+   ],
+   [
+    "knock",
+    "v",
+    "/nɒk/",
+    "gõ (cửa)"
+   ],
+   [
+    "remember",
+    "v",
+    "/rɪˈmembə/",
+    "nhớ"
+   ],
+   [
+    "share",
+    "v",
+    "/ʃeə/",
+    "chia sẻ"
+   ],
+   [
+    "smart",
+    "adj",
+    "/smɑːt/",
+    "bảnh bao, gọn gàng"
+   ],
+   [
+    "swimming pool",
+    "n",
+    "/ˈswɪmɪŋ puːl/",
+    "bể bơi"
+   ]
+  ],
+  "grammar": [
+   "Present simple (thì hiện tại đơn): khẳng định, phủ định, nghi vấn; he/she/it + -s/-es",
+   "Adverbs of frequency (trạng từ tần suất): always, usually, often, sometimes, never"
+  ]
+ },
+ {
+  "n": 2,
+  "en": "MY HOUSE",
+  "vi": "Ngôi nhà của tôi",
+  "vocab": [
+   [
+    "between",
+    "pre",
+    "/bɪˈtwiːn/",
+    "ở giữa (hai vật)"
+   ],
+   [
+    "chest of drawers",
+    "n",
+    "/ˌtʃest əv ˈdrɔːz/",
+    "tủ có ngăn kéo"
+   ],
+   [
+    "cooker",
+    "n",
+    "/ˈkʊkə/",
+    "bếp nấu"
+   ],
+   [
+    "country house",
+    "n",
+    "/ˌkʌntri ˈhaʊs/",
+    "nhà ở vùng quê"
+   ],
+   [
+    "crazy",
+    "adj",
+    "/ˈkreɪzi/",
+    "kỳ lạ, điên rồ"
+   ],
+   [
+    "cupboard",
+    "n",
+    "/ˈkʌbəd/",
+    "tủ đựng bát đĩa, quần áo"
+   ],
+   [
+    "department store",
+    "n",
+    "/dɪˈpɑːtmənt stɔː/",
+    "cửa hàng bách hoá"
+   ],
+   [
+    "dishwasher",
+    "n",
+    "/ˈdɪʃwɒʃə/",
+    "máy rửa bát"
+   ],
+   [
+    "flat",
+    "n",
+    "/flæt/",
+    "căn hộ"
+   ],
+   [
+    "furniture",
+    "n",
+    "/ˈfɜːnɪtʃə/",
+    "đồ đạc trong nhà"
+   ],
+   [
+    "hall",
+    "n",
+    "/hɔːl/",
+    "sảnh, phòng lớn"
+   ],
+   [
+    "in front of",
+    "pre",
+    "/ɪn frʌnt əv/",
+    "ở phía trước"
+   ],
+   [
+    "next to",
+    "pre",
+    "/ˈnekst tə/",
+    "bên cạnh"
+   ],
+   [
+    "shelf",
+    "n",
+    "/ʃelf/",
+    "kệ, giá"
+   ],
+   [
+    "sink",
+    "n",
+    "/sɪŋk/",
+    "bồn rửa bát"
+   ],
+   [
+    "strange",
+    "adj",
+    "/streɪndʒ/",
+    "kỳ lạ"
+   ],
+   [
+    "town house",
+    "n",
+    "/ˈtaʊn haʊs/",
+    "nhà phố"
+   ],
+   [
+    "wardrobe",
+    "n",
+    "/ˈwɔːdrəʊb/",
+    "tủ đựng quần áo"
+   ]
+  ],
+  "grammar": [
+   "Possessive case (sở hữu cách): 's và s' — Mai's room, my parents' house",
+   "Prepositions of place (giới từ chỉ vị trí): in, on, under, behind, in front of, next to, between"
+  ]
+ },
+ {
+  "n": 3,
+  "en": "MY FRIENDS",
+  "vi": "Những người bạn của tôi",
+  "vocab": [
+   [
+    "active",
+    "adj",
+    "/ˈæktɪv/",
+    "hăng hái, năng động"
+   ],
+   [
+    "appearance",
+    "n",
+    "/əˈpɪərəns/",
+    "bề ngoài, ngoại hình"
+   ],
+   [
+    "careful",
+    "adj",
+    "/ˈkeəfl/",
+    "cẩn thận"
+   ],
+   [
+    "caring",
+    "adj",
+    "/ˈkeərɪŋ/",
+    "chu đáo, biết quan tâm"
+   ],
+   [
+    "cheek",
+    "n",
+    "/tʃiːk/",
+    "má"
+   ],
+   [
+    "clever",
+    "adj",
+    "/ˈklevə/",
+    "thông minh, lanh lợi"
+   ],
+   [
+    "confident",
+    "adj",
+    "/ˈkɒnfɪdənt/",
+    "tự tin"
+   ],
+   [
+    "creative",
+    "adj",
+    "/kriˈeɪtɪv/",
+    "sáng tạo"
+   ],
+   [
+    "friendly",
+    "adj",
+    "/ˈfrendli/",
+    "thân thiện"
+   ],
+   [
+    "funny",
+    "adj",
+    "/ˈfʌni/",
+    "hài hước, buồn cười"
+   ],
+   [
+    "hard-working",
+    "adj",
+    "/ˌhɑːd ˈwɜːkɪŋ/",
+    "chăm chỉ"
+   ],
+   [
+    "kind",
+    "adj",
+    "/kaɪnd/",
+    "tốt bụng"
+   ],
+   [
+    "loving",
+    "adj",
+    "/ˈlʌvɪŋ/",
+    "giàu tình thương"
+   ],
+   [
+    "personality",
+    "n",
+    "/ˌpɜːsəˈnæləti/",
+    "tính cách"
+   ],
+   [
+    "shoulder",
+    "n",
+    "/ˈʃəʊldə/",
+    "vai"
+   ],
+   [
+    "shy",
+    "adj",
+    "/ʃaɪ/",
+    "nhút nhát, e thẹn"
+   ],
+   [
+    "slim",
+    "adj",
+    "/slɪm/",
+    "mảnh mai, thanh mảnh"
+   ]
+  ],
+  "grammar": [
+   "Present continuous (thì hiện tại tiếp diễn): am/is/are + V-ing — hành động đang xảy ra lúc nói"
+  ]
+ },
+ {
+  "n": 4,
+  "en": "MY NEIGHBOURHOOD",
+  "vi": "Khu phố của tôi",
+  "vocab": [
+   [
+    "art gallery",
+    "n",
+    "/ɑːt ˈɡæləri/",
+    "phòng trưng bày tác phẩm nghệ thuật"
+   ],
+   [
+    "busy",
+    "adj",
+    "/ˈbɪzi/",
+    "nhộn nhịp, náo nhiệt"
+   ],
+   [
+    "cathedral",
+    "n",
+    "/kəˈθiːdrəl/",
+    "nhà thờ lớn"
+   ],
+   [
+    "cross",
+    "v",
+    "/krɒs/",
+    "đi ngang qua, băng qua"
+   ],
+   [
+    "dislike",
+    "v",
+    "/dɪsˈlaɪk/",
+    "không thích, ghét"
+   ],
+   [
+    "famous",
+    "adj",
+    "/ˈfeɪməs/",
+    "nổi tiếng"
+   ],
+   [
+    "faraway",
+    "adj",
+    "/ˈfɑːrəweɪ/",
+    "xa xôi"
+   ],
+   [
+    "finally",
+    "adv",
+    "/ˈfaɪnəli/",
+    "cuối cùng"
+   ],
+   [
+    "narrow",
+    "adj",
+    "/ˈnærəʊ/",
+    "hẹp, chật hẹp"
+   ],
+   [
+    "outdoor",
+    "adj",
+    "/ˈaʊtdɔː/",
+    "ngoài trời"
+   ],
+   [
+    "railway station",
+    "n",
+    "/ˈreɪlweɪ ˈsteɪʃn/",
+    "ga tàu hoả"
+   ],
+   [
+    "sandy",
+    "adj",
+    "/ˈsændi/",
+    "có cát, phủ cát"
+   ],
+   [
+    "square",
+    "n",
+    "/skweə/",
+    "quảng trường"
+   ],
+   [
+    "suburb",
+    "n",
+    "/ˈsʌbɜːb/",
+    "khu vực ngoại ô"
+   ],
+   [
+    "turning",
+    "n",
+    "/ˈtɜːnɪŋ/",
+    "chỗ ngoặt, chỗ rẽ"
+   ],
+   [
+    "workshop",
+    "n",
+    "/ˈwɜːkʃɒp/",
+    "phân xưởng (sản xuất, sửa chữa)"
+   ]
+  ],
+  "grammar": [
+   "Comparative adjectives (so sánh hơn): tính từ ngắn + -er than; tính từ dài more + adj + than; bất quy tắc good/better, bad/worse"
+  ]
+ },
+ {
+  "n": 5,
+  "en": "NATURAL WONDERS OF VIET NAM",
+  "vi": "Kỳ quan thiên nhiên của Việt Nam",
+  "vocab": [
+   [
+    "amazing",
+    "adj",
+    "/əˈmeɪzɪŋ/",
+    "tuyệt vời, đáng kinh ngạc"
+   ],
+   [
+    "backpack",
+    "n",
+    "/ˈbækpæk/",
+    "ba lô"
+   ],
+   [
+    "boat",
+    "n",
+    "/bəʊt/",
+    "con thuyền"
+   ],
+   [
+    "compass",
+    "n",
+    "/ˈkʌmpəs/",
+    "la bàn"
+   ],
+   [
+    "desert",
+    "n",
+    "/ˈdezət/",
+    "sa mạc"
+   ],
+   [
+    "island",
+    "n",
+    "/ˈaɪlənd/",
+    "đảo, hòn đảo"
+   ],
+   [
+    "join in",
+    "v",
+    "/dʒɔɪn ɪn/",
+    "tham gia"
+   ],
+   [
+    "landscape",
+    "n",
+    "/ˈlændskeɪp/",
+    "phong cảnh"
+   ],
+   [
+    "litter",
+    "v",
+    "/ˈlɪtə/",
+    "vứt rác bừa bãi"
+   ],
+   [
+    "man-made",
+    "adj",
+    "/ˌmæn ˈmeɪd/",
+    "nhân tạo"
+   ],
+   [
+    "mount",
+    "n",
+    "/maʊnt/",
+    "núi, đồi, đỉnh"
+   ],
+   [
+    "mountain range",
+    "n",
+    "/ˈmaʊntən reɪndʒ/",
+    "dãy núi"
+   ],
+   [
+    "natural wonder",
+    "n",
+    "/ˈnætʃrəl ˈwʌndə/",
+    "kỳ quan thiên nhiên"
+   ],
+   [
+    "plaster",
+    "n",
+    "/ˈplɑːstə/",
+    "băng gạc y tế"
+   ],
+   [
+    "rock",
+    "n",
+    "/rɒk/",
+    "tảng đá, phiến đá"
+   ],
+   [
+    "show",
+    "n/v",
+    "/ʃəʊ/",
+    "buổi trình diễn; trình diễn"
+   ],
+   [
+    "suncream",
+    "n",
+    "/ˈsʌnkriːm/",
+    "kem chống nắng"
+   ],
+   [
+    "waterfall",
+    "n",
+    "/ˈwɔːtəfɔːl/",
+    "thác nước"
+   ]
+  ],
+  "grammar": [
+   "Countable and uncountable nouns (danh từ đếm được / không đếm được), a/an, much/many, a lot of",
+   "Modal verb must / mustn't (phải / không được): quy định và lời nhắc"
+  ]
+ },
+ {
+  "n": 6,
+  "en": "OUR TET HOLIDAY",
+  "vi": "Tết của chúng ta",
+  "vocab": [
+   [
+    "behave",
+    "v",
+    "/bɪˈheɪv/",
+    "cư xử, đối xử"
+   ],
+   [
+    "celebrate",
+    "v",
+    "/ˈselɪbreɪt/",
+    "kỷ niệm, tổ chức lễ"
+   ],
+   [
+    "cheer",
+    "v",
+    "/tʃɪə/",
+    "cổ vũ, chúc mừng"
+   ],
+   [
+    "decorate",
+    "v",
+    "/ˈdekəreɪt/",
+    "trang hoàng"
+   ],
+   [
+    "family gathering",
+    "n",
+    "/ˈfæməli ˈɡæðərɪŋ/",
+    "buổi sum họp gia đình"
+   ],
+   [
+    "firework",
+    "n",
+    "/ˈfaɪəwɜːk/",
+    "pháo hoa"
+   ],
+   [
+    "fun",
+    "n",
+    "/fʌn/",
+    "sự vui đùa, vui vẻ"
+   ],
+   [
+    "luck",
+    "n",
+    "/lʌk/",
+    "điều may mắn"
+   ],
+   [
+    "lucky money",
+    "n",
+    "/ˈlʌki ˈmʌni/",
+    "tiền lì xì"
+   ],
+   [
+    "mochi rice cake",
+    "n",
+    "/ˈməʊtʃi raɪs keɪk/",
+    "bánh gạo mochi"
+   ],
+   [
+    "relative",
+    "n",
+    "/ˈrelətɪv/",
+    "bà con, họ hàng"
+   ],
+   [
+    "strike",
+    "v",
+    "/straɪk/",
+    "đánh, điểm (chuông)"
+   ],
+   [
+    "temple",
+    "n",
+    "/ˈtempl/",
+    "ngôi đền, chùa"
+   ],
+   [
+    "throw",
+    "v",
+    "/θrəʊ/",
+    "ném, vứt"
+   ],
+   [
+    "welcome",
+    "v",
+    "/ˈwelkəm/",
+    "chào đón"
+   ],
+   [
+    "wish",
+    "n/v",
+    "/wɪʃ/",
+    "điều ước; ước, chúc"
+   ]
+  ],
+  "grammar": [
+   "Should / shouldn't for advice (lời khuyên): You should..., Children shouldn't...",
+   "Some / any for amount (some trong câu khẳng định, any trong câu phủ định và nghi vấn)"
+  ]
+ }
+]
