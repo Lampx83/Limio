@@ -3,7 +3,7 @@ import type { ComponentDef, NucleusKind, NucleusKindKey } from "./types";
 const c = (key: string, label: string, tier: ComponentDef["tier"], needs: string[], extra: Partial<ComponentDef> = {}): ComponentDef => ({ key, label, tier, needs, ...extra });
 
 /**
- * Công thức của từng loại hạt nhân: danh sách thành phần theo thứ tự làm. Thành ngữ lấy đúng những gì một thành ngữ
+ * Công thức của từng loại đơn vị: danh sách thành phần theo thứ tự làm. Thành ngữ lấy đúng những gì một thành ngữ
  * English Idioms đang có (docs: «English Idioms có cái gì là các khoá khác cũng phải có»); `needs` theo `STANDARD_STEPS`.
  */
 export const KINDS: Record<NucleusKindKey, NucleusKind> = {

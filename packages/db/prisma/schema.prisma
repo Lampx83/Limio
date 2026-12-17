@@ -7138,8 +7138,8 @@ model ProductionJob {
 }
 
 // =====================================================================
-// Máy tạo sách — sổ cái hạt nhân (docs/superpowers/specs/2026-12-17-book-machine-design.md)
-// Hạt nhân → Lesson → Book → Collection, kèm quan hệ trước–sau. Giai đoạn 1 chỉ đọc: không bảng nào ở đây điều khiển máy làm việc,
+// Máy tạo sách — sổ cái đơn vị (docs/superpowers/specs/2026-12-17-book-machine-design.md)
+// Đơn vị → Lesson → Book → Collection, kèm quan hệ trước–sau. Giai đoạn 1 chỉ đọc: không bảng nào ở đây điều khiển máy làm việc,
 // và không có khoá ngoại tới Course/Module/Lesson của LMS. Nhập bằng upsert, không bao giờ xoá; hàng không còn trong lần nhập mới
 // chỉ lộ ra ở `seenAt` cũ.
 // =====================================================================

@@ -50,7 +50,7 @@ export default async function AdminCourseMaterialsPage(
       <AdminSectionTabs section="content" />
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-h1">Học liệu</h1>
-        <a href="/admin/tien-do-hoc-lieu/cay" className="text-meta underline">Cây hạt nhân</a>
+        <a href="/admin/tien-do-hoc-lieu/cay" className="text-meta underline">Cây đơn vị</a>
       </div>
       <CoursePicker courses={courses} selected={course.key} view={view} active={active} />
       <ActiveNote courses={courses} active={active} />

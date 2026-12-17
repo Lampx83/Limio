@@ -35,7 +35,7 @@ describe("saveLedger", () => {
     expect(once).toEqual({ series: 1, groups: 3, nuclei: 2, placements: 2, relations: 0 });
   });
 
-  it("hạt nhân biến mất khỏi lần nhập sau được báo stale, không bị xoá", async () => {
+  it("đơn vị biến mất khỏi lần nhập sau được báo stale, không bị xoá", async () => {
     const store = memoryLedgerStore();
     await saveLedger(store, sample());
     await new Promise((r) => setTimeout(r, 5));
@@ -68,7 +68,7 @@ describe("saveLedger", () => {
     expect(store.counts().series).toBe(0);
   });
 
-  it("hạt nhân chuyển sang Lesson khác thì đọc lại chỉ thấy vị trí mới, vị trí cũ được báo stale", async () => {
+  it("đơn vị chuyển sang Lesson khác thì đọc lại chỉ thấy vị trí mới, vị trí cũ được báo stale", async () => {
     const store = memoryLedgerStore();
     await saveLedger(store, sample());
     await new Promise((r) => setTimeout(r, 5));

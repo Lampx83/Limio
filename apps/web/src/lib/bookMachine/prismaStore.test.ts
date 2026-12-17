@@ -91,7 +91,7 @@ run("prismaLedgerStore", () => {
     expect((await rows()).groups).toBe(5);
   });
 
-  it("hạt nhân chuyển sang Lesson khác: đọc lại chỉ thấy vị trí mới, vị trí cũ vẫn nằm trong database và được báo stale", async () => {
+  it("đơn vị chuyển sang Lesson khác: đọc lại chỉ thấy vị trí mới, vị trí cũ vẫn nằm trong database và được báo stale", async () => {
     await saveLedger(store, sample());
     await new Promise((r) => setTimeout(r, 20));
     const moved = sample();
@@ -113,7 +113,7 @@ run("prismaLedgerStore", () => {
     expect((await loadLedger(store, "test-series"))!.relations).toEqual([]);
   });
 
-  it("hạt nhân không còn trong nguồn được báo stale và vẫn nằm trong database", async () => {
+  it("đơn vị không còn trong nguồn được báo stale và vẫn nằm trong database", async () => {
     await saveLedger(store, sample());
     await new Promise((r) => setTimeout(r, 20));
     const smaller = sample();
@@ -124,7 +124,7 @@ run("prismaLedgerStore", () => {
     expect((await rows()).nuclei).toBe(2);
   });
 
-  it("nhập vài nghìn hạt nhân trong một lần vẫn xong trong thời gian hợp lý", async () => {
+  it("nhập vài nghìn đơn vị trong một lần vẫn xong trong thời gian hợp lý", async () => {
     const big = sample();
     big.nuclei = Array.from({ length: 5000 }, (_, i) => ({ key: `n${i}`, kind: "vocab" as const, label: `n${i}`, data: { i } }));
     big.placements = big.nuclei.map((n, i) => ({ lessonCode: "l1", nucleusKey: n.key, position: i + 1 }));

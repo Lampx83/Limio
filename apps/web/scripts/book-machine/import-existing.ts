@@ -1,5 +1,5 @@
 /**
- * Nhập sổ cái hạt nhân của bốn sách có sẵn (docs/van-hanh/may-tao-sach.md).
+ * Nhập sổ cái đơn vị của bốn sách có sẵn (docs/van-hanh/may-tao-sach.md).
  *
  *   pnpm --filter @feedbackme/web exec tsx scripts/book-machine/import-existing.ts            # chỉ nhập, kiểm tra, in báo cáo
  *   ... import-existing.ts --hsk-rows <hsk-rows.json>                                         # thêm HSK (xem hsk-rows.sql)
@@ -34,7 +34,7 @@ const flag = (name: string) => process.argv.includes(name);
 function summary(l: Ledger): string {
   const count = (tier: string) => l.groups.filter((g) => g.tier === tier).length;
   const kinds = Object.entries(l.nuclei.reduce<Record<string, number>>((m, n) => ({ ...m, [n.kind]: (m[n.kind] ?? 0) + 1 }), {})).map(([k, n]) => `${n} ${k}`).join(", ");
-  return `${l.seriesKey}: ${l.nuclei.length} hạt nhân (${kinds || "không có"}), ${count("lesson")} Lesson, ${count("book")} Book, ${count("collection")} Collection, ${l.relations.length} quan hệ`;
+  return `${l.seriesKey}: ${l.nuclei.length} đơn vị (${kinds || "không có"}), ${count("lesson")} Lesson, ${count("book")} Book, ${count("collection")} Collection, ${l.relations.length} quan hệ`;
 }
 
 async function main() {
@@ -76,7 +76,7 @@ async function main() {
       const store = prismaLedgerStore(prisma);
       for (const l of ledgers) {
         const r = await saveLedger(store, l);
-        console.log(`đã lưu ${r.series}: ${r.groups} nhóm, ${r.nuclei} hạt nhân, ${r.placements} vị trí, ${r.relations} quan hệ; không còn trong nguồn (ẩn khi đọc lại, không xoá): ${r.stale.groups} nhóm, ${r.stale.nuclei} hạt nhân, ${r.stale.placements} vị trí, ${r.stale.relations} quan hệ`);
+        console.log(`đã lưu ${r.series}: ${r.groups} nhóm, ${r.nuclei} đơn vị, ${r.placements} vị trí, ${r.relations} quan hệ; không còn trong nguồn (ẩn khi đọc lại, không xoá): ${r.stale.groups} nhóm, ${r.stale.nuclei} đơn vị, ${r.stale.placements} vị trí, ${r.stale.relations} quan hệ`);
       }
     }
   } finally {

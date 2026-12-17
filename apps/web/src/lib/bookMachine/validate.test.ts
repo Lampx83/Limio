@@ -35,14 +35,14 @@ describe("validateLedger", () => {
     expect(validateLedger(l).join("\n")).toMatch(/lặp.*a|a.*lặp/);
   });
 
-  it("hạt nhân xếp ở hai Lesson thì báo", () => {
+  it("đơn vị xếp ở hai Lesson thì báo", () => {
     const l = base();
     l.groups.push({ code: "l2", tier: "lesson", title: "L2", orderIndex: 2, parentCode: "b1" });
     l.placements.push({ lessonCode: "l2", nucleusKey: "a", position: 1 });
     expect(validateLedger(l).join("\n")).toContain("hai Lesson");
   });
 
-  it("placement trỏ tới hạt nhân hoặc Lesson không có", () => {
+  it("placement trỏ tới đơn vị hoặc Lesson không có", () => {
     const l = base();
     l.placements.push({ lessonCode: "l9", nucleusKey: "zzz", position: 1 });
     expect(validateLedger(l).join("\n")).toContain("không có");
@@ -89,7 +89,7 @@ describe("validateLedger", () => {
     expect(validateLedger(l).join("\n")).toContain("phải thuộc một Book");
   });
 
-  it("cùng một cặp (Lesson, hạt nhân) xếp hai lần thì báo", () => {
+  it("cùng một cặp (Lesson, đơn vị) xếp hai lần thì báo", () => {
     const l = base();
     l.placements.push({ lessonCode: "l1", nucleusKey: "a", position: 3 });
     expect(validateLedger(l).join("\n")).toContain("hai lần");

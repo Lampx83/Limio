@@ -7,10 +7,10 @@ import { loadSeriesKeys, loadTree } from "./loadTree";
 import { TreeView } from "./TreeView";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Cây hạt nhân" };
+export const metadata = { title: "Cây đơn vị" };
 
 /**
- * Cây sổ cái của máy tạo sách: hạt nhân → Lesson → Book → Collection (docs/van-hanh/may-tao-sach.md).
+ * Cây sổ cái của máy tạo sách: đơn vị → Lesson → Book → Collection (docs/van-hanh/may-tao-sach.md).
  * Giai đoạn 1 chỉ đọc: trang không giao việc cho máy nào.
  */
 export default async function BookMachineTreePage(props: { searchParams: Promise<{ sach?: string }> }) {
@@ -28,7 +28,7 @@ export default async function BookMachineTreePage(props: { searchParams: Promise
     <main className="space-y-6">
       <AdminSectionTabs section="content" />
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-h1">Cây hạt nhân</h1>
+        <h1 className="text-h1">Cây đơn vị</h1>
         <a href="/admin/tien-do-hoc-lieu" className="text-meta underline">Về trang Học liệu</a>
       </div>
       {series.length > 1 && (
@@ -47,7 +47,7 @@ export default async function BookMachineTreePage(props: { searchParams: Promise
           title="Chưa có sổ cái nào"
           description={
             <>
-              Chạy <code>pnpm --filter @feedbackme/web exec tsx scripts/book-machine/import-existing.ts --save</code> để nhập hạt nhân của các sách có sẵn.
+              Chạy <code>pnpm --filter @feedbackme/web exec tsx scripts/book-machine/import-existing.ts --save</code> để nhập đơn vị của các sách có sẵn.
             </>
           }
         />

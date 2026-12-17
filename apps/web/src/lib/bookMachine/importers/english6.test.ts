@@ -10,7 +10,7 @@ const units: English6Unit[] = [
 ];
 
 describe("ledgerFromEnglish6Units", () => {
-  it("mỗi Unit là một Lesson, từ vựng và ngữ pháp là hạt nhân của Unit đó", () => {
+  it("mỗi Unit là một Lesson, từ vựng và ngữ pháp là đơn vị của Unit đó", () => {
     const l = ledgerFromEnglish6Units(units);
     assertValid(l);
     expect(l.seriesKey).toBe("english-global");
@@ -19,14 +19,14 @@ describe("ledgerFromEnglish6Units", () => {
     expect(l.placements.filter((p) => p.lessonCode === "u2").map((p) => [p.nucleusKey, p.position])).toEqual([["attic", 1], ["u2-g1", 2], ["u2-g2", 3]]);
   });
 
-  it("từ xuất hiện ở hai Unit chỉ là một hạt nhân, ở Unit đầu, và được ghi lại", () => {
+  it("từ xuất hiện ở hai Unit chỉ là một đơn vị, ở Unit đầu, và được ghi lại", () => {
     const l = ledgerFromEnglish6Units(units);
     expect(l.nuclei.filter((n) => n.key === "art")).toHaveLength(1);
     expect(l.placements.find((p) => p.nucleusKey === "art")!.lessonCode).toBe("u1");
     expect(l.gaps.join(" ")).toContain("art");
   });
 
-  it("dữ liệu thật: số hạt nhân từ vựng bằng số từ khác nhau, mỗi Unit có ngữ pháp", () => {
+  it("dữ liệu thật: số đơn vị từ vựng bằng số từ khác nhau, mỗi Unit có ngữ pháp", () => {
     const real = JSON.parse(readFileSync(resolve(__dirname, "../../../../scripts/content/tieng-anh-6/units.json"), "utf8")) as English6Unit[];
     const l = ledgerFromEnglish6Units(real);
     assertValid(l);

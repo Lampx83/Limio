@@ -57,7 +57,7 @@ describe("TreeView", () => {
     expect(first).toContain("couch potato");
   });
 
-  it("ghi số hạt nhân mỗi Lesson", () => {
-    expect(html).toContain("2 hạt nhân");
+  it("ghi số đơn vị mỗi Lesson", () => {
+    expect(html).toContain("2 đơn vị");
   });
 });

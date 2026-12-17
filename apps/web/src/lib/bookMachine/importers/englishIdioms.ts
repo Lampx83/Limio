@@ -26,7 +26,7 @@ function partsOf<T>(items: T[]): T[][] {
 }
 
 /**
- * Sổ cái của English Idioms từ đề cương: 1 thành ngữ là 1 hạt nhân, 6 hạt nhân một Lesson, 5 Lesson một Book,
+ * Sổ cái của English Idioms từ đề cương: 1 thành ngữ là 1 đơn vị, 6 đơn vị một Lesson, 5 Lesson một Book,
  * 5 Book một Collection. Book có dưới 5 bài («Extra») không thuộc Collection nào. Quan hệ duy nhất có dữ liệu thật là thứ tự.
  */
 export function ledgerFromIdiomSyllabus(syllabus: IdiomSyllabus, bookNames: Record<string, string>): Ledger {
@@ -37,7 +37,7 @@ export function ledgerFromIdiomSyllabus(syllabus: IdiomSyllabus, bookNames: Reco
     groups: [],
     placements: [],
     relations: [],
-    gaps: ["Quan hệ bài ôn lấy mẫu từ Book trước: chưa có dữ liệu", "Họ tình huống (family) chỉ nằm trong data của hạt nhân, chưa thành quan hệ"],
+    gaps: ["Quan hệ bài ôn lấy mẫu từ Book trước: chưa có dữ liệu", "Họ tình huống (family) chỉ nằm trong data của đơn vị, chưa thành quan hệ"],
   };
 
   for (const lesson of syllabus.lessons) {

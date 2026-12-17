@@ -1,11 +1,11 @@
 import type { ComponentKey } from "../courseProfiles";
 
 /**
- * Sổ cái của máy tạo sách (docs/superpowers/specs/2026-12-17-book-machine-design.md): hạt nhân → Lesson → Book → Collection,
+ * Sổ cái của máy tạo sách (docs/superpowers/specs/2026-12-17-book-machine-design.md): đơn vị → Lesson → Book → Collection,
  * kèm quan hệ trước–sau. Chỉ là kiểu dữ liệu, không có logic.
  */
 
-/** Một thành phần sống ở tầng nào: của từng hạt nhân, của cả Lesson, Book hay Collection. */
+/** Một thành phần sống ở tầng nào: của từng đơn vị, của cả Lesson, Book hay Collection. */
 export type Tier = "nucleus" | "lesson" | "book" | "collection";
 /** Tầng gom, từ nhỏ đến lớn là lesson → book → collection. */
 export type GroupTier = "collection" | "book" | "lesson";
@@ -15,7 +15,7 @@ export interface ComponentDef {
   key: string;
   label: string;
   tier: Tier;
-  /** các thành phần phải có trước, cùng loại hạt nhân */
+  /** các thành phần phải có trước, cùng loại đơn vị */
   needs: string[];
   resource?: "gpu" | "cpu";
   /** đo được trực tiếp trong database web theo ComponentKey có sẵn */

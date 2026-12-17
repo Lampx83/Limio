@@ -10,8 +10,8 @@ export interface English6Unit {
 }
 
 /**
- * Sổ cái của Tiếng Anh 6 (Global Success, Tập 1) từ `tieng-anh-6/units.json`: từ vựng và điểm ngữ pháp là hạt nhân,
- * mỗi Unit là một Lesson, cả Tập là một Book. Từ xuất hiện ở hai Unit chỉ tính một hạt nhân, ở Unit đầu.
+ * Sổ cái của Tiếng Anh 6 (Global Success, Tập 1) từ `tieng-anh-6/units.json`: từ vựng và điểm ngữ pháp là đơn vị,
+ * mỗi Unit là một Lesson, cả Tập là một Book. Từ xuất hiện ở hai Unit chỉ tính một đơn vị, ở Unit đầu.
  */
 export function ledgerFromEnglish6Units(units: English6Unit[]): Ledger {
   const ledger: Ledger = {

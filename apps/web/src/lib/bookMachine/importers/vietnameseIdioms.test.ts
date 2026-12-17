@@ -13,7 +13,7 @@ const fixture: VietnameseBook1 = {
 };
 
 describe("ledgerFromVietnameseBook1", () => {
-  it("1 Book, mỗi giá trị lesson là một Lesson, mỗi cụm là một hạt nhân", () => {
+  it("1 Book, mỗi giá trị lesson là một Lesson, mỗi cụm là một đơn vị", () => {
     const l = ledgerFromVietnameseBook1(fixture);
     assertValid(l);
     expect(l.seriesKey).toBe("vietnamese-idioms");
@@ -25,7 +25,7 @@ describe("ledgerFromVietnameseBook1", () => {
     ]);
   });
 
-  it("trạng thái nguồn đi theo hạt nhân đúng như dữ liệu, không bao giờ thành «đã xác minh»", () => {
+  it("trạng thái nguồn đi theo đơn vị đúng như dữ liệu, không bao giờ thành «đã xác minh»", () => {
     const l = ledgerFromVietnameseBook1(fixture);
     expect(l.nuclei.map((n) => n.data.sourceStatus)).toEqual(["chua_xac_minh", null, null]);
     expect(JSON.stringify(l)).not.toMatch(/da_xac_minh|đã xác minh/i);
@@ -37,7 +37,7 @@ describe("ledgerFromVietnameseBook1", () => {
     expect(gaps).toContain("Collection");
   });
 
-  it("dữ liệu thật: 30 hạt nhân hợp lệ, lesson là số nguyên từ 1", () => {
+  it("dữ liệu thật: 30 đơn vị hợp lệ, lesson là số nguyên từ 1", () => {
     const real = JSON.parse(readFileSync(resolve(__dirname, "../../../../scripts/content/vietnamese-idioms/book1.json"), "utf8")) as VietnameseBook1;
     const l = ledgerFromVietnameseBook1(real);
     assertValid(l);

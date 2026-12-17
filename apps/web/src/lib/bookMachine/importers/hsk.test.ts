@@ -9,7 +9,7 @@ const rows: HskRow[] = [
 ];
 
 describe("ledgerFromHskRows", () => {
-  it("mỗi từ là một hạt nhân dù lặp, và nằm ở Lesson đầu tiên có nó", () => {
+  it("mỗi từ là một đơn vị dù lặp, và nằm ở Lesson đầu tiên có nó", () => {
     const l = ledgerFromHskRows(rows);
     assertValid(l);
     expect(l.nuclei.map((n) => n.key)).toEqual(["你好", "谢谢", "再见", "已经"]);
@@ -24,7 +24,7 @@ describe("ledgerFromHskRows", () => {
     expect(l.relations.some((r) => r.fromCode === "hsk1" && r.toCode === "hsk2")).toBe(true);
   });
 
-  it("không bịa ngữ pháp: có dòng gaps và không có hạt nhân grammar", () => {
+  it("không bịa ngữ pháp: có dòng gaps và không có đơn vị grammar", () => {
     const l = ledgerFromHskRows(rows);
     expect(l.gaps.join(" ")).toContain("ngữ pháp");
     expect(l.nuclei.some((n) => n.kind === "grammar")).toBe(false);

@@ -54,7 +54,7 @@ describe("ledgerFromIdiomSyllabus", () => {
     expect(() => assertValid(ledgerFromIdiomSyllabus(s, {}))).toThrow(/lặp/);
   });
 
-  it("dữ liệu thật: 1059 hạt nhân, 177 Lesson, 36 Book, 7 Collection, Book 36 có 2 bài và đứng ngoài Collection", () => {
+  it("dữ liệu thật: 1059 đơn vị, 177 Lesson, 36 Book, 7 Collection, Book 36 có 2 bài và đứng ngoài Collection", () => {
     const dir = resolve(__dirname, "../../../../scripts/content/english-idioms/syllabus");
     const real = JSON.parse(readFileSync(resolve(dir, "syllabus.json"), "utf8")) as IdiomSyllabus;
     const names = JSON.parse(readFileSync(resolve(dir, "module_names.json"), "utf8")) as Record<string, string>;

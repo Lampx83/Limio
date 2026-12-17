@@ -1,4 +1,4 @@
-"""Xuất UNITS của syllabus.py thành units.json cho máy tạo sách (sổ cái hạt nhân).
+"""Xuất UNITS của syllabus.py thành units.json cho máy tạo sách (sổ cái đơn vị).
 
   python3 export_units.py        # ghi units.json cạnh tệp này
 """

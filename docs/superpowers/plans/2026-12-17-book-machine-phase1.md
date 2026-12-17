@@ -1,10 +1,10 @@
-# Máy tạo sách, giai đoạn 1: sổ cái hạt nhân của bốn sách có sẵn
+# Máy tạo sách, giai đoạn 1: sổ cái đơn vị của bốn sách có sẵn
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Dựng sổ cái (hạt nhân → Lesson → Book → Collection, kèm quan hệ trước–sau) trong database của web, nhập dữ liệu thật của English Idioms, Vietnamese Idioms, HSK và Tiếng Anh 6, và hiện thành một cây chỉ đọc ở trang quản trị Học liệu.
+**Goal:** Dựng sổ cái (đơn vị → Lesson → Book → Collection, kèm quan hệ trước–sau) trong database của web, nhập dữ liệu thật của English Idioms, Vietnamese Idioms, HSK và Tiếng Anh 6, và hiện thành một cây chỉ đọc ở trang quản trị Học liệu.
 
-**Architecture:** Một thư viện thuần TypeScript `apps/web/src/lib/bookMachine/` (kiểu, định nghĩa loại hạt nhân và thành phần, bộ nhập mỗi sách, bộ kiểm tra sổ cái) không đụng database; một lớp lưu mỏng ghi sổ cái vào bốn bảng Prisma mới bằng upsert; một script nhập chạy cả bốn sách; một trang `/admin/tien-do-hoc-lieu/cay` đọc sổ cái và đo «đã có gì» bằng `loadLessonRows` có sẵn. Giai đoạn này chỉ đọc: trang Học liệu hiện tại, `Profile`, `STANDARD_STEPS` và mọi máy làm việc giữ nguyên, không việc nào bị máy mới giao.
+**Architecture:** Một thư viện thuần TypeScript `apps/web/src/lib/bookMachine/` (kiểu, định nghĩa loại đơn vị và thành phần, bộ nhập mỗi sách, bộ kiểm tra sổ cái) không đụng database; một lớp lưu mỏng ghi sổ cái vào bốn bảng Prisma mới bằng upsert; một script nhập chạy cả bốn sách; một trang `/admin/tien-do-hoc-lieu/cay` đọc sổ cái và đo «đã có gì» bằng `loadLessonRows` có sẵn. Giai đoạn này chỉ đọc: trang Học liệu hiện tại, `Profile`, `STANDARD_STEPS` và mọi máy làm việc giữ nguyên, không việc nào bị máy mới giao.
 
 **Tech Stack:** TypeScript, Next.js 14 App Router, Prisma 5 + PostgreSQL, vitest (`apps/web/vitest.config.ts`), pnpm.
 
@@ -29,8 +29,8 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
 1. **Nhập hai lần không nhân đôi dữ liệu** (Task 6: `saveLedger` chạy hai lần cho cùng sổ cái, số hàng không đổi).
 2. **Một thành ngữ xuất hiện ở hai Lesson** (id lặp trong `syllabus.json`): kiểm tra báo lỗi, không im lặng nhập một bản (Task 2).
 3. **Phần dư của Book cuối**: 177 Lesson chia 5 bài một Book cho Book 36 chỉ 2 bài, và Book đó không thuộc Collection nào (Task 3).
-4. **Từ HSK có khoảng trắng thừa, rỗng hay lặp giữa các bài** chỉ thành một hạt nhân, ở bài đầu tiên gặp nó (Task 5).
-5. **Thành ngữ Việt chưa có nguồn**: trạng thái nguồn đi theo hạt nhân đúng như `book1.json`, không bị làm tròn thành «đã xác minh» (Task 4).
+4. **Từ HSK có khoảng trắng thừa, rỗng hay lặp giữa các bài** chỉ thành một đơn vị, ở bài đầu tiên gặp nó (Task 5).
+5. **Thành ngữ Việt chưa có nguồn**: trạng thái nguồn đi theo đơn vị đúng như `book1.json`, không bị làm tròn thành «đã xác minh» (Task 4).
 
 ---
 
@@ -39,7 +39,7 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
 | Tệp | Trách nhiệm |
 |---|---|
 | `apps/web/src/lib/bookMachine/types.ts` | Kiểu `Tier`, `ComponentDef`, `NucleusKind`, `Ledger` và các phần của nó. Không có logic. |
-| `apps/web/src/lib/bookMachine/kinds.ts` | Ba loại hạt nhân `idiom`, `vocab`, `grammar` kèm công thức (danh sách thành phần). |
+| `apps/web/src/lib/bookMachine/kinds.ts` | Ba loại đơn vị `idiom`, `vocab`, `grammar` kèm công thức (danh sách thành phần). |
 | `apps/web/src/lib/bookMachine/validate.ts` | `validateLedger`: kiểm tra mọi ràng buộc của sổ cái. |
 | `apps/web/src/lib/bookMachine/importers/englishIdioms.ts` | `ledgerFromIdiomSyllabus`. |
 | `apps/web/src/lib/bookMachine/importers/vietnameseIdioms.ts` | `ledgerFromVietnameseBook1`. |
@@ -56,7 +56,7 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
 
 ---
 
-### Task 1: Kiểu và định nghĩa loại hạt nhân
+### Task 1: Kiểu và định nghĩa loại đơn vị
 
 **Files:**
 - Create: `apps/web/src/lib/bookMachine/types.ts`
@@ -123,7 +123,7 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
 - [ ] **Step 2: Run** `pnpm --filter @feedbackme/web exec vitest run src/lib/bookMachine/kinds.test.ts`. Expected: FAIL (không tìm thấy `./kinds`).
 - [ ] **Step 3: Implement** `types.ts` đúng chữ ký trên và `kinds.ts` với `KINDS`. `idiom`: 14 thành phần theo thứ tự test, `needs` lấy từ `STANDARD_STEPS` (`audio` cần `meaning`; `film` cần `ink_picture`; `short` cần `film`; `flipbook` cần `ink_picture`, `audio`, `web`; …), `resource: "gpu"` cho `ink_picture`, `origin_picture`, `film`, `short`; `origin` chỉ ghi chú «chỉ khi có nguồn thật». `vocab`: `meaning, reading, audio, example, picture, card, quiz`. `grammar`: `rule, examples, quiz`. Một dòng nhãn tiếng Việt mỗi thành phần.
 - [ ] **Step 4: Run** lại lệnh trên. Expected: PASS (4 test).
-- [ ] **Step 5: Commit** `git add apps/web/src/lib/bookMachine/types.ts apps/web/src/lib/bookMachine/kinds.ts apps/web/src/lib/bookMachine/kinds.test.ts && git commit -m "feat(may-tao-sach): kiểu sổ cái và công thức loại hạt nhân"`
+- [ ] **Step 5: Commit** `git add apps/web/src/lib/bookMachine/types.ts apps/web/src/lib/bookMachine/kinds.ts apps/web/src/lib/bookMachine/kinds.test.ts && git commit -m "feat(may-tao-sach): kiểu sổ cái và công thức loại đơn vị"`
 
 ---
 
@@ -137,11 +137,11 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
 - Consumes: `Ledger` (Task 1).
 - Produces: `export function validateLedger(ledger: Ledger): string[]` — danh sách lỗi tiếng Việt, rỗng là hợp lệ. Dùng `export function assertValid(ledger: Ledger): void` ném `Error` ghép các lỗi.
 
-- [ ] **Step 1: Write the failing test** `validate.test.ts` với sổ cái nhỏ dựng sẵn `base()` (1 Collection, 1 Book, 1 Lesson, 2 hạt nhân). Các test:
+- [ ] **Step 1: Write the failing test** `validate.test.ts` với sổ cái nhỏ dựng sẵn `base()` (1 Collection, 1 Book, 1 Lesson, 2 đơn vị). Các test:
   - `"sổ cái hợp lệ không có lỗi"` → `validateLedger(base())` bằng `[]`.
-  - `"nucleus key lặp thì báo"` (hai hạt nhân cùng `kind` và `key`) → có lỗi chứa `"lặp"` và key đó (Review Focus 2).
-  - `"hạt nhân xếp ở hai Lesson thì báo"` → lỗi chứa `"hai Lesson"`.
-  - `"placement trỏ tới hạt nhân hoặc Lesson không có"` → lỗi chứa `"không có"`.
+  - `"nucleus key lặp thì báo"` (hai đơn vị cùng `kind` và `key`) → có lỗi chứa `"lặp"` và key đó (Review Focus 2).
+  - `"đơn vị xếp ở hai Lesson thì báo"` → lỗi chứa `"hai Lesson"`.
+  - `"placement trỏ tới đơn vị hoặc Lesson không có"` → lỗi chứa `"không có"`.
   - `"Lesson không thuộc Book, Book thuộc Lesson"` (cha sai tầng) → lỗi chứa `"tầng"`.
   - `"position không liền từ 1"` → lỗi chứa `"liền"`.
   - `"quan hệ sequence tạo vòng"` (A→B→A) → lỗi chứa `"vòng"`.
@@ -166,7 +166,7 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
   export interface IdiomSyllabus { lessons: { n: number; title: string; family: string; idioms: { id: string; i: string; m: string; level: number; qq?: number | null }[] }[] }
   export function ledgerFromIdiomSyllabus(syllabus: IdiomSyllabus, bookNames: Record<string, string>): Ledger;
   ```
-  `seriesKey = "english-idioms"`. Mã nhóm: Lesson `l<n>`, Book `b<k>`, Collection `c<j>`. Hạt nhân `kind: "idiom"`, `key = id`, `label = i`, `data = { meaning: m, level, family, qq }`. Book gom theo luật của `apps/web/scripts/content/english-idioms/syllabus/parts.py`: chia 5 bài một Book, nếu Book cuối chỉ có 1 bài thì nhập vào Book trước. Collection gom 5 Book liên tiếp, **Book có dưới 5 bài (Book 36 «Extra») không thuộc Collection nào** (`parentCode: null`). Tên Book lấy từ `bookNames[String(k)]`, thiếu thì `"Book k"`. Quan hệ `sequence`, `source: "thứ tự trong đề cương"`: Lesson n → n+1, Book k → k+1, Collection j → j+1 (Lesson/Book/Collection cùng tầng). Không nhập quan hệ `review_of`, ghi `gaps` một dòng: «Quan hệ bài ôn lấy mẫu từ Book trước: chưa có dữ liệu».
+  `seriesKey = "english-idioms"`. Mã nhóm: Lesson `l<n>`, Book `b<k>`, Collection `c<j>`. Đơn vị `kind: "idiom"`, `key = id`, `label = i`, `data = { meaning: m, level, family, qq }`. Book gom theo luật của `apps/web/scripts/content/english-idioms/syllabus/parts.py`: chia 5 bài một Book, nếu Book cuối chỉ có 1 bài thì nhập vào Book trước. Collection gom 5 Book liên tiếp, **Book có dưới 5 bài (Book 36 «Extra») không thuộc Collection nào** (`parentCode: null`). Tên Book lấy từ `bookNames[String(k)]`, thiếu thì `"Book k"`. Quan hệ `sequence`, `source: "thứ tự trong đề cương"`: Lesson n → n+1, Book k → k+1, Collection j → j+1 (Lesson/Book/Collection cùng tầng). Không nhập quan hệ `review_of`, ghi `gaps` một dòng: «Quan hệ bài ôn lấy mẫu từ Book trước: chưa có dữ liệu».
 
 - [ ] **Step 1: Write the failing test** hai nhóm:
   - Fixture nhỏ (7 Lesson, 6 thành ngữ mỗi Lesson trừ Lesson 7 có 4): `"chia Book 5 bài, phần dư thành Book riêng không có Collection"` (Book 2 có 2 Lesson, `parentCode` null; Review Focus 3); `"một Lesson thừa đúng 1 bài thì nhập vào Book trước"` (11 Lesson → 2 Book có 5 và 6 bài); `"không bịa quan hệ ôn lại"` (không quan hệ `review_of`, `gaps` chứa `"chưa có dữ liệu"`); `"label và data lấy đúng từ đề cương"`; `"kết quả qua assertValid"`.
@@ -193,7 +193,7 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
   ```
   `seriesKey = "vietnamese-idioms"`; 1 Book `b1`, mỗi giá trị `lesson` khác nhau là một Lesson `l<lesson>` tên `lesson_name`; `key = String(n)`, `label = idiom`, `data = { type, meaning_vi, meaning_en, sourceStatus: source?.status ?? null, confidence }`. `gaps`: «Kế hoạch 12 Book chỉ có trong tài liệu, chưa vào dữ liệu», «Không có Collection». Quan hệ `sequence` giữa các Lesson theo `lesson`.
 
-- [ ] **Step 1: Write the failing test**: fixture 3 thành ngữ ở 2 Lesson, trong đó một cụm có `source: { status: "chua_xac_minh" }` và một cụm không có `source`; assert `data.sourceStatus` lần lượt `"chua_xac_minh"` và `null`, **không** bao giờ có giá trị «đã xác minh» sinh ra từ code (Review Focus 5); `1 Book, 2 Lesson, 3 hạt nhân`; dữ liệu thật đọc `apps/web/scripts/content/vietnamese-idioms/book1.json`: `nuclei.length === 30`, mọi `lesson` là số nguyên ≥ 1, `assertValid` không ném.
+- [ ] **Step 1: Write the failing test**: fixture 3 thành ngữ ở 2 Lesson, trong đó một cụm có `source: { status: "chua_xac_minh" }` và một cụm không có `source`; assert `data.sourceStatus` lần lượt `"chua_xac_minh"` và `null`, **không** bao giờ có giá trị «đã xác minh» sinh ra từ code (Review Focus 5); `1 Book, 2 Lesson, 3 đơn vị`; dữ liệu thật đọc `apps/web/scripts/content/vietnamese-idioms/book1.json`: `nuclei.length === 30`, mọi `lesson` là số nguyên ≥ 1, `assertValid` không ném.
 - [ ] **Step 2: Run** `pnpm --filter @feedbackme/web exec vitest run src/lib/bookMachine/importers/vietnameseIdioms.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement** `ledgerFromVietnameseBook1`.
 - [ ] **Step 4: Run** lại. Expected: PASS.
@@ -219,11 +219,11 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
   export interface HskRow { course: string; lessonTitle: string; lessonOrder: number; terms: string[] }
   export function ledgerFromHskRows(rows: HskRow[]): Ledger;                // seriesKey "hsk"
   ```
-  Tiếng Anh 6: Book `b1` = «Lớp 6 · Tập 1», mỗi Unit là một Lesson `u<n>`; hạt nhân `vocab` (`key = từ`, `data = {pos, ipa, meaning}`) và `grammar` (`key = u<n>-g<i>`, `label` = chuỗi ngữ pháp); mỗi hạt nhân xếp vào Unit của nó. HSK: mỗi `course` (`hsk-N-goc`) là một Book `hskN`, mỗi Lesson có trong `rows` là một Lesson `hskN-<lessonOrder>`; hạt nhân `vocab`, `key = từ` đã `trim`, bỏ chuỗi rỗng, **một từ chỉ là một hạt nhân, đặt ở Lesson đầu tiên (theo `lessonOrder`) có từ đó**; không có Collection; `gaps`: «Điểm ngữ pháp HSK: chưa có nguồn dữ liệu có cấu trúc để nhập» và «Thứ tự bài trong HSK lấy theo lessonOrder của web».
+  Tiếng Anh 6: Book `b1` = «Lớp 6 · Tập 1», mỗi Unit là một Lesson `u<n>`; đơn vị `vocab` (`key = từ`, `data = {pos, ipa, meaning}`) và `grammar` (`key = u<n>-g<i>`, `label` = chuỗi ngữ pháp); mỗi đơn vị xếp vào Unit của nó. HSK: mỗi `course` (`hsk-N-goc`) là một Book `hskN`, mỗi Lesson có trong `rows` là một Lesson `hskN-<lessonOrder>`; đơn vị `vocab`, `key = từ` đã `trim`, bỏ chuỗi rỗng, **một từ chỉ là một đơn vị, đặt ở Lesson đầu tiên (theo `lessonOrder`) có từ đó**; không có Collection; `gaps`: «Điểm ngữ pháp HSK: chưa có nguồn dữ liệu có cấu trúc để nhập» và «Thứ tự bài trong HSK lấy theo lessonOrder của web».
 
 - [ ] **Step 1: Write the failing tests**:
-  - `english6.test.ts`: fixture 2 Unit; `vocab` và `grammar` đúng số lượng, mỗi hạt nhân đúng một placement; dữ liệu thật đọc `units.json`: số hạt nhân `vocab` bằng tổng `vocab.length` mọi Unit, mọi Unit có ít nhất 1 grammar, `assertValid` không ném (không khẳng định con số cụ thể khi chưa kiểm).
-  - `hsk.test.ts`: fixture hai Lesson của `hsk-1-goc` chứa `["你好", " 谢谢 ", "", "你好"]` và `["你好", "再见"]` → đúng 3 hạt nhân (`你好`, `谢谢`, `再见`), `你好` ở Lesson đầu (Review Focus 4); hai course tạo hai Book; `gaps` chứa `"ngữ pháp"`; không hạt nhân `grammar` nào.
+  - `english6.test.ts`: fixture 2 Unit; `vocab` và `grammar` đúng số lượng, mỗi đơn vị đúng một placement; dữ liệu thật đọc `units.json`: số đơn vị `vocab` bằng tổng `vocab.length` mọi Unit, mọi Unit có ít nhất 1 grammar, `assertValid` không ném (không khẳng định con số cụ thể khi chưa kiểm).
+  - `hsk.test.ts`: fixture hai Lesson của `hsk-1-goc` chứa `["你好", " 谢谢 ", "", "你好"]` và `["你好", "再见"]` → đúng 3 đơn vị (`你好`, `谢谢`, `再见`), `你好` ở Lesson đầu (Review Focus 4); hai course tạo hai Book; `gaps` chứa `"ngữ pháp"`; không đơn vị `grammar` nào.
 - [ ] **Step 2: Run** `pnpm --filter @feedbackme/web exec vitest run src/lib/bookMachine/importers/english6.test.ts src/lib/bookMachine/importers/hsk.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement** `export_units.py` (in `UNITS` thành JSON mảng `{n,en,vi,vocab,grammar}` ra `units.json`, chạy `python3 export_units.py`; nhẹ, chạy được trên Mac), hai bộ nhập, và `hsk-rows.sql`: truy vấn chỉ đọc trả JSON một dòng mỗi (course, Lesson) với `terms` lấy từ `ContentItem.payload->'items'->>'term'` của các khối `type='vocab_list'`, `course` khớp `^hsk-[1-9]-goc$`, sắp theo `m."orderIndex", l."orderIndex"` (bảng `Module` **không** có cột `order`).
 - [ ] **Step 4: Run** lại. Expected: PASS.
@@ -250,7 +250,7 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
   ```
   Bảng (Prisma, tên model `BmSeries`, `BmGroup`, `BmNucleus`, `BmPlacement`, `BmRelation`): `BmSeries(id uuid, key @unique, title, gaps Json, updatedAt)`; `BmGroup(id, seriesId, code, tier, title, orderIndex, parentId?, seenAt)` `@@unique([seriesId, code])`; `BmNucleus(id, seriesId, kind, key, label, data Json, seenAt)` `@@unique([seriesId, kind, key])`; `BmPlacement(id, lessonId, nucleusId, position)` `@@unique([lessonId, nucleusId])`; `BmRelation(id, seriesId, kind, fromType, fromCode, toType, toCode, source)` `@@unique([seriesId, kind, fromType, fromCode, toType, toCode])`. Quan hệ khoá ngoại `onDelete: Cascade` từ `BmSeries`. `saveLedger` chạy trong một transaction, upsert theo khoá tự nhiên, đặt `seenAt = now` cho hàng có trong lần nhập, đếm `stale` là hàng cùng series có `seenAt` cũ hơn, **không xoá**.
 
-- [ ] **Step 1: Write the failing test** `save.test.ts` với kho giả trong bộ nhớ (một lớp `FakeStore` cài `LedgerStore`): `"lưu hai lần cho cùng sổ cái không nhân đôi hàng"` (đếm hàng mỗi bảng sau lần 1 và 2 bằng nhau; Review Focus 1); `"hạt nhân biến mất khỏi lần nhập sau được báo stale, không bị xoá"` (nhập lại sổ cái thiếu một hạt nhân → `stale.nuclei === 1` và hàng vẫn còn); `"loadLedger trả lại đúng sổ cái đã lưu"` (round-trip bằng `toEqual` sau khi sắp theo `code`/`key`); `"sổ cái không hợp lệ thì không ghi gì"` (ném, kho trống).
+- [ ] **Step 1: Write the failing test** `save.test.ts` với kho giả trong bộ nhớ (một lớp `FakeStore` cài `LedgerStore`): `"lưu hai lần cho cùng sổ cái không nhân đôi hàng"` (đếm hàng mỗi bảng sau lần 1 và 2 bằng nhau; Review Focus 1); `"đơn vị biến mất khỏi lần nhập sau được báo stale, không bị xoá"` (nhập lại sổ cái thiếu một đơn vị → `stale.nuclei === 1` và hàng vẫn còn); `"loadLedger trả lại đúng sổ cái đã lưu"` (round-trip bằng `toEqual` sau khi sắp theo `code`/`key`); `"sổ cái không hợp lệ thì không ghi gì"` (ném, kho trống).
 - [ ] **Step 2: Run** `pnpm --filter @feedbackme/web exec vitest run src/lib/bookMachine/save.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement**: thêm 5 model vào `schema.prisma`; sinh SQL bằng `git show HEAD:packages/db/prisma/schema.prisma > /tmp/old.prisma` (đặt vào thư mục scratchpad) rồi `pnpm --filter @feedbackme/db exec prisma migrate diff --from-schema-datamodel <old> --to-schema-datamodel prisma/schema.prisma --script` ghi vào `migration.sql`; chạy `pnpm db:generate`; cài `saveLedger`/`loadLedger` dùng `$transaction` và `upsert`.
 - [ ] **Step 4: Run** `pnpm --filter @feedbackme/web exec vitest run src/lib/bookMachine/save.test.ts` rồi `pnpm --filter @feedbackme/db exec prisma validate`. Expected: test PASS, `The schema ... is valid`.
@@ -274,12 +274,12 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
   export function coverageForLessons(ledger: Ledger, rows: LessonRow[], match: (g: LedgerGroup, r: LessonRow) => boolean): { lessons: LessonCoverage[]; unmatchedLedger: string[]; unmatchedWeb: string[] };
   export function idiomLessonMatch(g: LedgerGroup, r: LessonRow): boolean;  // so khớp tiêu đề Lesson sau dấu « · »
   ```
-  Script: `pnpm --filter @feedbackme/web exec tsx scripts/book-machine/import-existing.ts [--save] [--hsk-rows <tệp.json>]`. Không có `--save` thì chỉ nhập, kiểm tra và in báo cáo (số hạt nhân, Lesson, Book, Collection, `gaps` mỗi sách). Có `--save` thì `saveLedger` vào database trỏ bởi `DATABASE_URL`. Với English Idioms in thêm danh sách Lesson của sổ cái không khớp Lesson web và ngược lại (không tự sửa; báo thầy khi lệch).
+  Script: `pnpm --filter @feedbackme/web exec tsx scripts/book-machine/import-existing.ts [--save] [--hsk-rows <tệp.json>]`. Không có `--save` thì chỉ nhập, kiểm tra và in báo cáo (số đơn vị, Lesson, Book, Collection, `gaps` mỗi sách). Có `--save` thì `saveLedger` vào database trỏ bởi `DATABASE_URL`. Với English Idioms in thêm danh sách Lesson của sổ cái không khớp Lesson web và ngược lại (không tự sửa; báo thầy khi lệch).
 
 - [ ] **Step 1: Write the failing test** `coverage.test.ts`: fixture 2 Lesson sổ cái (`Working Hard and Taking It Easy`, `When Learning Gets Tough`) và 4 `LessonRow` web có tiêu đề `Lesson 1 · Working Hard and Taking It Easy`, `Lesson 2 · When Learning Gets Tough`, `Start here · How to learn idioms on your own`, `Book 1 review`; assert `idiomLessonMatch` khớp hai Lesson đầu, `unmatchedWeb` đúng là hai dòng còn lại, `unmatchedLedger` rỗng, `have` lấy từ `LessonRow.has` của Lesson khớp.
 - [ ] **Step 2: Run** `pnpm --filter @feedbackme/web exec vitest run src/lib/bookMachine/coverage.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement** `coverage.ts` và `import-existing.ts` (script đọc `syllabus.json`, `module_names.json`, `book1.json`, `units.json` bằng `fs`; HSK đọc tệp `--hsk-rows` do `ssh 224 "docker exec -i feedbackme-postgres-1 psql -U feedbackme -d feedbackme -At" < apps/web/scripts/book-machine/hsk-rows.sql > <scratchpad>/hsk-rows.json` tạo ra, thiếu tham số thì bỏ HSK và in «HSK: chưa nhập»).
-- [ ] **Step 4: Run** test, rồi chạy script không `--save`: `pnpm --filter @feedbackme/web exec tsx scripts/book-machine/import-existing.ts`. Expected: test PASS; báo cáo in `english-idioms: 1059 hạt nhân, 177 Lesson, 36 Book, 7 Collection`, `vietnamese-idioms: 30 hạt nhân`, `english-global` có số hạt nhân bằng tổng từ + ngữ pháp trong `units.json`.
+- [ ] **Step 4: Run** test, rồi chạy script không `--save`: `pnpm --filter @feedbackme/web exec tsx scripts/book-machine/import-existing.ts`. Expected: test PASS; báo cáo in `english-idioms: 1059 đơn vị, 177 Lesson, 36 Book, 7 Collection`, `vietnamese-idioms: 30 đơn vị`, `english-global` có số đơn vị bằng tổng từ + ngữ pháp trong `units.json`.
 - [ ] **Step 5: Commit** `feat(may-tao-sach): script nhập sổ cái và đối chiếu với web`
 
 ---
@@ -288,7 +288,7 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
 
 **Files:**
 - Create: `apps/web/src/app/admin/tien-do-hoc-lieu/cay/page.tsx`, `TreeView.tsx`, `loadTree.ts`
-- Modify: `apps/web/src/app/admin/tien-do-hoc-lieu/page.tsx` (thêm một liên kết «Cây hạt nhân» cạnh tiêu đề)
+- Modify: `apps/web/src/app/admin/tien-do-hoc-lieu/page.tsx` (thêm một liên kết «Cây đơn vị» cạnh tiêu đề)
 - Test: `apps/web/src/app/admin/tien-do-hoc-lieu/cay/TreeView.test.tsx`
 
 **Interfaces:**
@@ -300,13 +300,13 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
   export interface TreeBook { code: string; title: string; lessons: TreeLesson[] }
   export interface TreeLesson { code: string; title: string; nuclei: { key: string; label: string; kind: string }[]; webMeasured: boolean; have: Partial<Record<ComponentKey, number>> }
   ```
-  `TreeView({ data }: { data: TreeData })` là component thuần nhận dữ liệu, hiện Collection → Book → Lesson có thể mở ra danh sách hạt nhân; Book không thuộc Collection nằm dưới tiêu đề «Ngoài Collection»; mỗi chỗ `gaps` hiện bằng `.banner-info`; Lesson chưa đo được ghi «chưa đo» thay vì 0. Trang chỉ cho admin (cùng khuôn `page.tsx` cha: `auth()` + `isAdmin`), chọn sách bằng `?sach=<seriesKey>`, mặc định `english-idioms`; chưa có sổ cái (chưa nhập) hiện `<EmptyState>` nói chạy script nhập.
+  `TreeView({ data }: { data: TreeData })` là component thuần nhận dữ liệu, hiện Collection → Book → Lesson có thể mở ra danh sách đơn vị; Book không thuộc Collection nằm dưới tiêu đề «Ngoài Collection»; mỗi chỗ `gaps` hiện bằng `.banner-info`; Lesson chưa đo được ghi «chưa đo» thay vì 0. Trang chỉ cho admin (cùng khuôn `page.tsx` cha: `auth()` + `isAdmin`), chọn sách bằng `?sach=<seriesKey>`, mặc định `english-idioms`; chưa có sổ cái (chưa nhập) hiện `<EmptyState>` nói chạy script nhập.
 
 - [ ] **Step 1: Write the failing test** `TreeView.test.tsx` (theo khuôn `Items.test.tsx` kề bên): render `TreeView` với `TreeData` nhỏ (1 Collection, 2 Book trong đó 1 Book ngoài Collection, một `gaps`) và assert: thấy tiêu đề «Ngoài Collection», thấy chữ của `gaps`, Lesson có `webMeasured: false` hiện «chưa đo», Lesson đo được hiện số đếm `tu` và `am` đúng.
 - [ ] **Step 2: Run** `pnpm --filter @feedbackme/web exec vitest run src/app/admin/tien-do-hoc-lieu/cay/TreeView.test.tsx`. Expected: FAIL.
 - [ ] **Step 3: Implement** ba tệp và liên kết; tái dùng `.text-h1`, `.banner-info`, `<EmptyState>` theo CLAUDE.md §4.6; trên di động một cột.
 - [ ] **Step 4: Run** test, rồi `pnpm --filter @feedbackme/web exec tsc --noEmit` và `pnpm --filter @feedbackme/web exec vitest run` (cả bộ test của web). Expected: tất cả PASS, không lỗi kiểu mới. Sau đó mở trang bằng `preview_start` (dev server cấu hình trong `.claude/launch.json`), nhập sổ cái vào database dev bằng `--save` và chụp trang `/admin/tien-do-hoc-lieu/cay` để thầy xem.
-- [ ] **Step 5: Commit** `feat(may-tao-sach): trang cây hạt nhân chỉ đọc`
+- [ ] **Step 5: Commit** `feat(may-tao-sach): trang cây đơn vị chỉ đọc`
 
 ---
 
@@ -323,13 +323,13 @@ Năm điều bản thiết kế ngầm mong nhưng không nêu thành test; mỗ
 - [ ] **Step 1: Verify** toàn bộ: `pnpm --filter @feedbackme/web exec vitest run`, `pnpm --filter @feedbackme/web exec tsc --noEmit`, `pnpm --filter @feedbackme/db exec prisma validate`. Expected: tất cả xanh. Nếu có test đỏ không phải do thay đổi này, ghi tên vào báo cáo, không giấu.
 - [ ] **Step 2: Write** hai tệp tài liệu (tiếng Việt, ngắn).
 - [ ] **Step 3: Commit** `docs(may-tao-sach): hướng dẫn vận hành sổ cái` rồi push nhánh `feat/may-tao-sach-1` và mở PR vào `main` (mô tả nêu: giai đoạn 1 chỉ đọc, thêm 5 bảng, không đổi trang Học liệu hiện tại; kết thúc bằng dòng «🤖 Generated with [Claude Code](https://claude.com/claude-code)»). Sau khi mở PR gọi `mcp__ccd_pr__get_status`, chưa gắn thì `bind_pr`; không tự hẹn giờ theo dõi CI.
-- [ ] **Step 4: Sau khi PR merge và deploy xong** (kiểm bằng workflow `deploy.yml`, lưu ý memory `deploy-skip-ci-gotcha`): trên 224 chạy `hsk-rows.sql`, rồi nhập `--save` vào production bằng cách chạy script ở container web hoặc qua `DATABASE_URL` của 224; mở `limio.vn/admin/tien-do-hoc-lieu/cay?sach=english-idioms` và đối chiếu số: 1059 hạt nhân, 177 Lesson, 36 Book, 7 Collection. Báo thầy số liệu thật của bốn sách và danh sách chỗ lệch giữa sổ cái và web.
+- [ ] **Step 4: Sau khi PR merge và deploy xong** (kiểm bằng workflow `deploy.yml`, lưu ý memory `deploy-skip-ci-gotcha`): trên 224 chạy `hsk-rows.sql`, rồi nhập `--save` vào production bằng cách chạy script ở container web hoặc qua `DATABASE_URL` của 224; mở `limio.vn/admin/tien-do-hoc-lieu/cay?sach=english-idioms` và đối chiếu số: 1059 đơn vị, 177 Lesson, 36 Book, 7 Collection. Báo thầy số liệu thật của bốn sách và danh sách chỗ lệch giữa sổ cái và web.
 
 ---
 
 ## Self-Review (đã chạy)
 
-- **Phủ spec:** mô hình hạt nhân/thành phần/tầng/quan hệ (Task 1–5), sổ cái trong database (Task 6), xây trên `Profile` mà không đổi nó và chỉ đọc (Global Constraints, Task 7–8), bản đồ bốn sách có sẵn (Task 3–5), cây chỉ đọc có «có/thiếu» (Task 8), các lựa chọn mục 10b: danh sách English Idioms lấy từ đề cương và database chỉ để đo, báo lệch (Task 7), quan hệ chỉ nhập cái có dữ liệu (Task 3 và `gaps`), Collection tuỳ chọn và Book 36 ngoại lệ (Task 3). **Cố ý không có trong giai đoạn 1:** máy giao việc và máy lập kế hoạch (giai đoạn 2 và 3 của spec), luật chung trong công thức, cổng duyệt, nhập quan hệ bài ôn; mỗi cái cần kế hoạch riêng sau khi giai đoạn 1 chạy.
+- **Phủ spec:** mô hình đơn vị/thành phần/tầng/quan hệ (Task 1–5), sổ cái trong database (Task 6), xây trên `Profile` mà không đổi nó và chỉ đọc (Global Constraints, Task 7–8), bản đồ bốn sách có sẵn (Task 3–5), cây chỉ đọc có «có/thiếu» (Task 8), các lựa chọn mục 10b: danh sách English Idioms lấy từ đề cương và database chỉ để đo, báo lệch (Task 7), quan hệ chỉ nhập cái có dữ liệu (Task 3 và `gaps`), Collection tuỳ chọn và Book 36 ngoại lệ (Task 3). **Cố ý không có trong giai đoạn 1:** máy giao việc và máy lập kế hoạch (giai đoạn 2 và 3 của spec), luật chung trong công thức, cổng duyệt, nhập quan hệ bài ôn; mỗi cái cần kế hoạch riêng sau khi giai đoạn 1 chạy.
 - **Khớp tên:** `Ledger`, `LedgerGroup`, `LedgerNucleus`, `LedgerPlacement`, `LedgerRelation`, `KINDS`, `kindOf`, `validateLedger`, `assertValid`, `saveLedger`, `loadLedger`, `coverageForLessons`, `idiomLessonMatch`, `loadTree` dùng nhất quán giữa các task.
 - **Tỷ lệ:** kế hoạch dài hơn spec vì spec là tầm nhìn còn kế hoạch quyết tên tệp, chữ ký và giá trị thật; không có thân hàm.
-- **Chưa xác minh:** số hạt nhân của Tiếng Anh 6 và HSK (task tự đo, test chỉ khẳng định tính chất, không con số), nguồn dữ liệu ngữ pháp HSK (ghi `gaps`).
+- **Chưa xác minh:** số đơn vị của Tiếng Anh 6 và HSK (task tự đo, test chỉ khẳng định tính chất, không con số), nguồn dữ liệu ngữ pháp HSK (ghi `gaps`).

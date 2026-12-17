@@ -5,14 +5,14 @@ const PARENT_TIER: Record<GroupTier, GroupTier | null> = { lesson: "book", book:
 
 /**
  * Kiểm tra mọi ràng buộc của sổ cái; trả danh sách lỗi tiếng Việt, rỗng là hợp lệ.
- * Placement chỉ ghi `nucleusKey` nên khoá hạt nhân phải duy nhất trong cả sổ cái, không chỉ trong một loại.
+ * Placement chỉ ghi `nucleusKey` nên khoá đơn vị phải duy nhất trong cả sổ cái, không chỉ trong một loại.
  */
 export function validateLedger(ledger: Ledger): string[] {
   const errors: string[] = [];
 
   const nucleusKeys = new Set<string>();
   for (const n of ledger.nuclei) {
-    if (nucleusKeys.has(n.key)) errors.push(`Hạt nhân «${n.key}» lặp trong sổ cái ${ledger.seriesKey}`);
+    if (nucleusKeys.has(n.key)) errors.push(`Đơn vị «${n.key}» lặp trong sổ cái ${ledger.seriesKey}`);
     nucleusKeys.add(n.key);
   }
 
@@ -37,18 +37,18 @@ export function validateLedger(ledger: Ledger): string[] {
   for (const p of ledger.placements) {
     const lesson = groups.get(p.lessonCode);
     if (!lesson || lesson.tier !== "lesson") errors.push(`Placement trỏ tới Lesson «${p.lessonCode}» không có`);
-    if (!nucleusKeys.has(p.nucleusKey)) errors.push(`Placement trỏ tới hạt nhân «${p.nucleusKey}» không có`);
+    if (!nucleusKeys.has(p.nucleusKey)) errors.push(`Placement trỏ tới đơn vị «${p.nucleusKey}» không có`);
     const pair = `${p.lessonCode}|${p.nucleusKey}`;
-    if (pairs.has(pair)) errors.push(`Hạt nhân «${p.nucleusKey}» xếp hai lần trong Lesson «${p.lessonCode}»`);
+    if (pairs.has(pair)) errors.push(`Đơn vị «${p.nucleusKey}» xếp hai lần trong Lesson «${p.lessonCode}»`);
     pairs.add(pair);
     const first = lessonOf.get(p.nucleusKey);
-    if (first !== undefined && first !== p.lessonCode) errors.push(`Hạt nhân «${p.nucleusKey}» nằm ở hai Lesson («${first}» và «${p.lessonCode}»)`);
+    if (first !== undefined && first !== p.lessonCode) errors.push(`Đơn vị «${p.nucleusKey}» nằm ở hai Lesson («${first}» và «${p.lessonCode}»)`);
     else lessonOf.set(p.nucleusKey, p.lessonCode);
     positions.set(p.lessonCode, [...(positions.get(p.lessonCode) ?? []), p.position]);
   }
   for (const [lesson, list] of positions) {
     const sorted = [...list].sort((a, b) => a - b);
-    if (sorted.some((v, i) => v !== i + 1)) errors.push(`Lesson «${lesson}»: vị trí hạt nhân không liền từ 1 (${sorted.join(", ")})`);
+    if (sorted.some((v, i) => v !== i + 1)) errors.push(`Lesson «${lesson}»: vị trí đơn vị không liền từ 1 (${sorted.join(", ")})`);
   }
 
   const edges = new Map<string, string[]>();

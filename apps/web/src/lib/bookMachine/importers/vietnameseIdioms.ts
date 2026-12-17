@@ -15,7 +15,7 @@ export interface VietnameseBook1 {
 }
 
 /**
- * Sổ cái của Vietnamese Idioms Book 1: 1 thành ngữ hoặc tục ngữ là 1 hạt nhân, mỗi giá trị `lesson` là một Lesson.
+ * Sổ cái của Vietnamese Idioms Book 1: 1 thành ngữ hoặc tục ngữ là 1 đơn vị, mỗi giá trị `lesson` là một Lesson.
  * Trạng thái nguồn giữ đúng như dữ liệu («chưa xác minh» vẫn là chưa xác minh), máy không tự nâng lên.
  */
 export function ledgerFromVietnameseBook1(book: VietnameseBook1): Ledger {

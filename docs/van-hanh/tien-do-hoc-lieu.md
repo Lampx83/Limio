@@ -1,6 +1,6 @@
 # Trang «Tiến độ học liệu» (admin)
 
-> Từ 17/12/2026 có thêm trang **Cây hạt nhân** (`/admin/tien-do-hoc-lieu/cay`) của máy tạo sách, xem `docs/van-hanh/may-tao-sach.md`.
+> Từ 17/12/2026 có thêm trang **Cây đơn vị** (`/admin/tien-do-hoc-lieu/cay`) của máy tạo sách, xem `docs/van-hanh/may-tao-sach.md`.
 
 ## Từ 11/12/2026: một trang «Học liệu» cho mọi giáo trình
 

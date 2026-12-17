@@ -14,7 +14,7 @@ export interface HskRow {
 const COURSE = /^hsk-([1-9])-goc$/;
 
 /**
- * Sổ cái của HSK từ các khối `vocab_list` trên web: mỗi từ là một hạt nhân đặt ở bài đầu tiên có nó; mỗi khoá `hsk-N-goc`
+ * Sổ cái của HSK từ các khối `vocab_list` trên web: mỗi từ là một đơn vị đặt ở bài đầu tiên có nó; mỗi khoá `hsk-N-goc`
  * là một Book `hskN`; bài là bài có khối từ vựng. Ngữ pháp chưa có nguồn có cấu trúc nên không nhập, chỉ ghi vào `gaps`.
  */
 export function ledgerFromHskRows(rows: HskRow[]): Ledger {

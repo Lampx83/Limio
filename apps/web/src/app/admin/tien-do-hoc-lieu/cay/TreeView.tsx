@@ -35,7 +35,7 @@ function Lesson({ lesson }: { lesson: TreeLesson }) {
         <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-medium">{lesson.title}</span>
           <span className="flex flex-wrap items-center gap-2">
-            <span className="text-caption whitespace-nowrap">{`${lesson.nuclei.length} hạt nhân`}</span>
+            <span className="text-caption whitespace-nowrap">{`${lesson.nuclei.length} đơn vị`}</span>
             <Coverage lesson={lesson} />
           </span>
         </summary>
@@ -65,12 +65,12 @@ function Book({ book }: { book: TreeBook }) {
   );
 }
 
-/** Cây sổ cái của một giáo trình: Collection → Book → Lesson → hạt nhân, chỉ đọc. */
+/** Cây sổ cái của một giáo trình: Collection → Book → Lesson → đơn vị, chỉ đọc. */
 export function TreeView({ data }: { data: TreeData }) {
   const summary = Object.entries(data.kindCounts).map(([kind, n]) => `${n} ${KINDS[kind as NucleusKindKey]?.label.toLowerCase() ?? kind}`).join(", ");
   return (
     <div className="space-y-6">
-      <p className="text-meta">{`${data.title}: ${summary || "chưa có hạt nhân"}`}</p>
+      <p className="text-meta">{`${data.title}: ${summary || "chưa có đơn vị"}`}</p>
       {data.gaps.length > 0 && (
         <div className="banner-info space-y-1">
           <p className="font-medium">Chỗ chưa có dữ liệu thật</p>

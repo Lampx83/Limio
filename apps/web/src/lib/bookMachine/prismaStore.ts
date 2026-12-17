@@ -81,7 +81,7 @@ function makeTx(p: Prisma.TransactionClient): LedgerTx {
       for (const pl of placements) {
         const l = lessonId.get(pl.lessonCode);
         const n = nucleusId.get(pl.nucleusKey);
-        if (!l || !n) throw new Error(`Placement ${pl.lessonCode}/${pl.nucleusKey} chưa có nhóm hoặc hạt nhân trong database`);
+        if (!l || !n) throw new Error(`Placement ${pl.lessonCode}/${pl.nucleusKey} chưa có nhóm hoặc đơn vị trong database`);
         const old = byPair.get(`${l}|${n}`);
         if (!old) fresh.push({ lessonId: l, nucleusId: n, position: pl.position, seenAt });
         else {
@@ -119,7 +119,7 @@ function makeTx(p: Prisma.TransactionClient): LedgerTx {
   };
 }
 
-/** Kho sổ cái trên PostgreSQL. Cả lần ghi là một transaction; vài nghìn hạt nhân cần quá 5 giây mặc định của Prisma. */
+/** Kho sổ cái trên PostgreSQL. Cả lần ghi là một transaction; vài nghìn đơn vị cần quá 5 giây mặc định của Prisma. */
 export function prismaLedgerStore(prisma: PrismaClient): LedgerStore {
   return {
     transaction: (fn) => prisma.$transaction((p) => fn(makeTx(p)), { timeout: 120_000, maxWait: 10_000 }),
