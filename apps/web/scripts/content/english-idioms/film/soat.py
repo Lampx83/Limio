@@ -429,6 +429,33 @@ def cap_off_in_clip(key, path):
     return sum(arthur_capless(frame, look(_jpeg(path, round(d * f, 2)))) for f in CAP_AT) >= 2
 
 
+# Thầy 17/12/2026 (bai618f-c3): «sinh phim thì đừng để im lặng quá dài, nếu im thì chỉ tầm 2 giây đầu là ok». Clip bắt đầu nói ở giây 7 trên 10.
+LATE_SPEECH = 3.5            # giây: tiếng nói đầu tiên đến muộn hơn là hỏng (lời nhắc xin giây 2–3; dư cho LTX trễ chút)
+SILENT_DB = "-35dB"
+
+
+def speech_onset(path):
+    """Giây bắt đầu có tiếng đầu tiên (hết đoạn im lặng mở đầu); 0 nếu clip có tiếng ngay từ đầu, None nếu không đo được."""
+    run = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", f"silencedetect=n={SILENT_DB}:d=0.5", "-vn", "-f", "null", "-"],
+                         capture_output=True, text=True, timeout=120)
+    if run.returncode: return None
+    return onset_from(run.stderr)
+
+
+def onset_from(log):
+    """Từ nhật ký silencedetect: tiếng đầu tiên bắt đầu lúc nào."""
+    starts = re.findall(r"silence_start: (-?[\d.]+)", log)
+    ends = re.findall(r"silence_end: ([\d.]+)", log)
+    if starts and float(starts[0]) <= 0.05 and ends: return float(ends[0])
+    return 0.0
+
+
+def late_speech(path):
+    """Mô tả lỗi nếu clip im quá lâu trước câu thoại; chuỗi rỗng là đạt."""
+    at = speech_onset(path)
+    return f"im lặng quá dài đầu clip: tiếng nói đầu tiên lúc giây {at:.1f} (tối đa {LATE_SPEECH})" if at is not None and at > LATE_SPEECH else ""
+
+
 def clip_faults(path):
     """Lỗi hình của một clip: chữ vẽ vào hình, thừa tay. Rỗng là đạt. Phi thực tế (unreal_in_clip) KHÔNG nằm ở đây: xem REAL_AT."""
     d = duration(path)
@@ -538,6 +565,70 @@ def strict_faults(path):
     return faults + ([f"máy soát: {seen['what']}"] if faults and seen.get("what") else [])
 
 
+# Thầy 17/12/2026 (bai618f-c3): «kích thước 2 người ko ổn, một người to như khổng lồ (bà), cháu Rosie quá bé… ảnh nên check kích thước nhân vật cho kỹ,
+# nếu ok thì mới sinh phim». Hỏi Qwen ước chiều cao từng người rồi so với chiều cao thật theo tuổi trong dàn nhân vật (không để Qwen tự phán «to quá»:
+# câu hỏi định tính bỏ lọt cảnh này). Chỉ so hai người đứng cách máy quay gần bằng nhau (chân cùng tầm theo chiều dọc), khác tầm thì xa gần làm méo tỉ lệ.
+ASK_SCALE = ("Look carefully at this animation frame. For EVERY human character, estimate the full standing height from the soles of the feet to the top of the head, "
+             "as a percentage of the picture height (if the legs are hidden, extend the body as if standing), and the vertical position of the feet as a percentage "
+             "of the picture height measured from the top edge. Answer with JSON only: "
+             '{"people": [{"who": "<short description>", "kind": "<adult or child>", "posture": "<standing, or sitting, kneeling, bending, lying, other>", '
+             '"height_pct": <number>, "feet_pct": <number>}], '
+             '"giant": <true if one character looks enormous or huge next to another, or another looks tiny, false if the sizes look natural for their ages>}')
+SCALE_AT_SAME_DEPTH = 15          # hai người chỉ so sánh khi chân cách nhau không quá ngần này (% chiều cao ảnh)
+SCALE_TOLERANCE = 1.2             # được lệch tối đa ngần này lần so với tỉ lệ chiều cao thật
+SCALE_READS = 2                   # hai lượt đọc cùng báo lệch mới tính (Qwen ước lượng hay sai một lượt)
+SCALE = "kích thước nhân vật lệch (người quá to hay quá bé so với nhau)"
+
+
+def stature(age):
+    """Chiều cao ước lượng (cm) theo tuổi; người già thấp hơn người trưởng thành."""
+    table = {3: 96, 4: 103, 5: 110, 6: 116, 7: 122, 8: 128, 9: 133, 10: 138, 11: 144, 12: 150, 13: 156, 14: 162, 15: 166, 16: 168, 17: 170}
+    if age >= 65: return 158
+    return table.get(age, 168 if age >= 18 else 100)
+
+
+def scale_limit(key):
+    """Tỉ lệ cao nhất được phép giữa người lớn và trẻ em của cảnh (theo tuổi trong dàn nhân vật), kèm tolerance. None: cảnh không có đủ cả hai,
+    hay không biết dàn nhân vật (phim Book 1 viết tay, đã duyệt) thì không soát."""
+    try: import doi_canh, book_plan
+    except ImportError: return None
+    try:
+        code, i = doi_canh.split(key)
+        found = doi_canh.find(code) if i is not None else None
+        if not found: return None
+        cast = [w for w in doi_canh.cast_of(found[2], i).values() if w not in books.PETS]
+        ages = [int(book_plan.age(w)) for w in cast]
+    except (OSError, ValueError, KeyError, IndexError): return None          # không đọc được dàn nhân vật: không soát, không chặn quay
+    kids, adults = [a for a in ages if a < 13], [a for a in ages if a >= 18]
+    if not kids or not adults: return None
+    return max(stature(a) for a in adults) / min(stature(a) for a in kids) * SCALE_TOLERANCE
+
+
+def scale_off(seen, limit):
+    """Mô tả lỗi nếu một người lớn cao quá `limit` lần một đứa trẻ đứng cùng tầm xa gần; chuỗi rỗng là ổn."""
+    people = [p for p in (seen.get("people") or []) if isinstance(p, dict) and isinstance(p.get("height_pct"), (int, float)) and p["height_pct"] > 0
+              and str(p.get("posture", "standing")).lower().startswith("stand")]          # ngồi, quỳ, cúi thì chiều cao ước lượng vô nghĩa
+    kids = [p for p in people if str(p.get("kind", "")).lower().startswith("child") and isinstance(p.get("feet_pct"), (int, float))]
+    adults = [p for p in people if str(p.get("kind", "")).lower().startswith("adult") and isinstance(p.get("feet_pct"), (int, float))]
+    worst = ""
+    for a in adults:
+        for k in kids:
+            if abs(a["feet_pct"] - k["feet_pct"]) > SCALE_AT_SAME_DEPTH: continue
+            ratio = a["height_pct"] / k["height_pct"]
+            if ratio > limit and not worst: worst = f"{a.get('who', 'người lớn')} cao gấp {ratio:.1f} lần {k.get('who', 'trẻ em')} (tối đa {limit:.1f})"
+    return worst
+
+
+def scale_faults(key, path):
+    """Lỗi kích thước nhân vật của một khung; rỗng là ổn. Hai lượt đọc cùng báo mới tính."""
+    limit = scale_limit(key)
+    if limit is None: return []
+    jpeg, found = _jpeg(path), []
+    for _ in range(SCALE_READS):
+        found.append(scale_off(look(jpeg, ASK_SCALE), limit))
+    return [f"{SCALE}: {found[0]}"] if all(found) else []
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
@@ -556,5 +647,6 @@ def inspect(key, path):
     heard = listen(key, path)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
     problems += clip_faults(path)
+    if late := late_speech(path): problems.append(late)
     if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
     return problems

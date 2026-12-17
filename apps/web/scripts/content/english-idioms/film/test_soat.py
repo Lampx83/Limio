@@ -405,6 +405,86 @@ class StrictFaultsTest(unittest.TestCase):
         self.assertEqual(soat.strict_faults("x"), [])
 
 
+class ScaleTest(unittest.TestCase):
+    """Thầy 17/12/2026 (bai618f-c3): bà to như khổng lồ, Rosie quá bé; ảnh phải qua soát kích thước trước khi quay."""
+    def person(self, kind, h, feet, who="x"): return {"who": who, "kind": kind, "height_pct": h, "feet_pct": feet}
+
+    def test_stature_follows_age(self):
+        self.assertLess(soat.stature(7), soat.stature(11))
+        self.assertLess(soat.stature(70), soat.stature(40))
+
+    def test_an_adult_far_taller_than_the_child_at_the_same_depth_is_off(self):
+        seen = {"people": [self.person("adult", 85, 92, "grandmother"), self.person("child", 40, 88, "girl")]}
+        self.assertIn("grandmother", soat.scale_off(seen, 1.5))
+
+    def test_natural_sizes_pass(self):
+        seen = {"people": [self.person("adult", 62, 92), self.person("child", 48, 88)]}
+        self.assertEqual(soat.scale_off(seen, 1.5), "")
+
+    def test_a_child_standing_far_behind_is_not_compared(self):
+        seen = {"people": [self.person("adult", 85, 95), self.person("child", 30, 55)]}      # xa gần khác nhau thì tỉ lệ vô nghĩa
+        self.assertEqual(soat.scale_off(seen, 1.5), "")
+
+    def test_a_kneeling_adult_is_not_measured(self):
+        seen = {"people": [dict(self.person("adult", 85, 92), posture="kneeling"), self.person("child", 40, 88)]}
+        self.assertEqual(soat.scale_off(seen, 1.5), "")
+
+    def test_garbage_answers_are_ignored(self):
+        self.assertEqual(soat.scale_off({"people": [{"kind": "adult"}, "x", None]}, 1.5), "")
+        self.assertEqual(soat.scale_off({}, 1.5), "")
+
+
+class ScaleFaultsTest(unittest.TestCase):
+    def setUp(self): self.old = (soat.look, soat._jpeg, soat.scale_limit); soat._jpeg = lambda path: b""
+    def tearDown(self): soat.look, soat._jpeg, soat.scale_limit = self.old
+
+    def seen(self, adult):
+        return {"people": [{"who": "a", "kind": "adult", "height_pct": adult, "feet_pct": 90}, {"who": "c", "kind": "child", "height_pct": 40, "feet_pct": 88}]}
+
+    def test_two_reads_must_both_complain(self):
+        soat.scale_limit = lambda key: 1.5
+        reads = iter([self.seen(90), self.seen(50)])
+        soat.look = lambda jpeg, question=None: next(reads)
+        self.assertEqual(soat.scale_faults("k", "p"), [])
+
+    def test_both_reads_complaining_is_a_fault(self):
+        soat.scale_limit = lambda key: 1.5
+        soat.look = lambda jpeg, question=None: self.seen(90)
+        self.assertTrue(soat.scale_faults("k", "p")[0].startswith(soat.SCALE))
+
+    def test_unknown_cast_is_not_asked_at_all(self):
+        soat.scale_limit = lambda key: None
+        soat.look = lambda jpeg, question=None: self.fail("không biết dàn nhân vật thì không hỏi")
+        self.assertEqual(soat.scale_faults("bai999z-F", "p"), [])
+
+    def test_a_key_outside_any_book_has_no_limit(self):
+        soat.scale_limit = self.old[2]
+        self.assertIsNone(soat.scale_limit("bai999z-F"))
+
+
+class LateSpeechTest(unittest.TestCase):
+    """Thầy 17/12/2026: clip bai618f-c3 im 7 giây rồi mới nói; im chỉ khoảng 2 giây đầu là được."""
+    SILENT_UNTIL_7 = "[silencedetect @ 0x1] silence_start: 0\n[silencedetect @ 0x1] silence_end: 7.00188 | silence_duration: 7.00188\n"
+
+    def test_onset_is_the_end_of_the_opening_silence(self):
+        self.assertAlmostEqual(soat.onset_from(self.SILENT_UNTIL_7), 7.00188)
+
+    def test_sound_from_the_first_frame_is_onset_zero(self):
+        self.assertEqual(soat.onset_from(""), 0.0)
+        self.assertEqual(soat.onset_from("silence_start: 6.2\nsilence_end: 8.0"), 0.0)
+
+    def test_late_speech_is_a_problem_and_early_speech_is_not(self):
+        old = soat.speech_onset
+        try:
+            soat.speech_onset = lambda path: 7.0
+            self.assertIn("im lặng quá dài", soat.late_speech("p"))
+            soat.speech_onset = lambda path: 2.2
+            self.assertEqual(soat.late_speech("p"), "")
+            soat.speech_onset = lambda path: None
+            self.assertEqual(soat.late_speech("p"), "")
+        finally: soat.speech_onset = old
+
+
 class KeepFramesTest(unittest.TestCase):
     """Thầy 16/12/2026: đang quay phim thì không đường nào vẽ lại khung; clip hỏng vẫn quay lại được."""
 
