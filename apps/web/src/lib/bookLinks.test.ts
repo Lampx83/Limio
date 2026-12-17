@@ -114,3 +114,13 @@ describe("sách lật Book 2–36 (thầy 16/12/2026: «sao chưa tạo flip boo
     for (let n = 6; n <= 177; n++) for (const code of [`ei${600 + n}`, `ei${600 + n}a`, `ei${600 + n}q`, `ei${600 + n}t`]) expect(bookLinkTarget(code), code).not.toBeNull();
   });
 });
+
+describe("bài hát Lesson của Book 2–35", () => {
+  it("mã eis<Book>l<Lesson> mở video bài hát trong sách lật của Book đó", () => {
+    expect(bookLinkTarget("eis2l1")).toBe("/read/english-idioms-2/videos/song2-l1.mp4");
+    expect(bookLinkTarget("eis35l5")).toBe("/read/english-idioms-35/videos/song35-l5.mp4");
+    expect(bookLinkTarget("eis1l3")).toBe("/read/english-idioms/videos/song1-l3.mp4");
+    expect(bookLinkTarget("eis36l1")).toBeNull();
+    expect(bookLinkTarget("eis2l6")).toBeNull();
+  });
+});

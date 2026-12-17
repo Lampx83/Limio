@@ -108,6 +108,10 @@ const LINKS: Record<string, string> = {
   eis1: "/read/english-idioms/videos/song1.mp4",
   // Bài hát từng Lesson (trang «Sing along» cuối mỗi Lesson, thầy 08/12/2026).
   ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`eis1l${n}`, `/read/english-idioms/videos/song1-l${n}.mp4`])),
+  // Bài hát Lesson của Book 2–35 (18/12/2026): sách lật của Book b ở /read/english-idioms-<b>; Lesson chưa có video thì sách không in mã này.
+  ...Object.fromEntries(
+    Array.from({ length: 34 }, (_, i) => i + 2).flatMap((b) => [1, 2, 3, 4, 5].map((n) => [`eis${b}l${n}`, `/read/english-idioms-${b}/videos/song${b}-l${n}.mp4`])),
+  ),
 };
 
 export const BOOK_CODES = Object.keys(LINKS);
