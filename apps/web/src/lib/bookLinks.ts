@@ -49,8 +49,10 @@ const book1 = Object.fromEntries(
 );
 
 // Sách Book 2–36 (16/12/2026): Lesson n mang mã `ei{600+n}`; mã bài và tên mục lấy từ bản xuất đã dùng để dựng sách.
+/** Lesson n (6–177) → [mã bài trên web, các mục cụm theo thứ tự]; dùng cho mã sách lật và thẻ flashcard. */
+export const LESSONS_FROM_6 = lessonsFrom6 as unknown as Record<string, [string, string[]]>;
 const later = Object.fromEntries(
-  Object.entries(lessonsFrom6 as unknown as Record<string, [string, string[]]>).flatMap(([n, [lesson, anchors]]) => {
+  Object.entries(LESSONS_FROM_6).flatMap(([n, [lesson, anchors]]) => {
     const code = `ei${600 + Number(n)}`;
     return [
       [code, `${COURSE}/lessons/${lesson}`],
@@ -62,8 +64,11 @@ const later = Object.fromEntries(
 );
 
 // Thẻ flashcard Book 1 (10/12/2026): `ec601e` mở trang công khai của thẻ, không cần đăng nhập (lib/idiomCards.ts).
+// Từ 18/12/2026 Book 2–36 cũng có thẻ: Lesson n (6–177) mang mã `ec<600+n><a–f>` như Book 1.
 const cards1 = Object.fromEntries(
-  BOOK_1.flatMap(([, anchors], i) => anchors.map((_, k) => `${601 + i}${"abcdef"[k]}`)).map((code) => [`ec${code}`, `/cards/english-idioms/${code}`]),
+  [...BOOK_1.flatMap(([, anchors], i) => anchors.map((_, k) => `${601 + i}${"abcdef"[k]}`)), ...Object.entries(LESSONS_FROM_6).flatMap(([n, [, anchors]]) => anchors.map((_, k) => `${600 + Number(n)}${"abcdef"[k]}`))].map(
+    (code) => [`ec${code}`, `/cards/english-idioms/${code}`],
+  ),
 );
 
 // Sách lật HSK 1 (thư mục scripts/content/hsk-book): `hk1` là cả khoá, `hk1q<quyển>l<số bài trong chủ đề>` dẫn tới từng bài của quyển.
