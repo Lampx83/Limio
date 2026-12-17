@@ -10,8 +10,9 @@ HOME = os.path.expanduser("~")
 SONG = os.path.join(HOME, "song")
 OUT = os.path.join(SONG, "out", "studio")
 SOURCES = {"song1": ("out/bg-clips-A-v6.mp4", "in/leo-A.mp3", "out/leo-A.words.json")}
-for n in range(1, 6):
-    SOURCES[f"song1-l{n}"] = (f"out/lessons/book1-l{n}.bg.mp4", f"in/lessons/book1-l{n}.mp3", f"out/lessons/book1-l{n}.words.json")
+for book in range(1, 36):        # Book 2–35: bài hát Lesson do make_songs.py làm; chưa có nguồn thì bỏ qua (xem main)
+    for n in range(1, 6):
+        SOURCES[f"song{book}-l{n}"] = (f"out/lessons/book{book}-l{n}.bg.mp4", f"in/lessons/book{book}-l{n}.mp3", f"out/lessons/book{book}-l{n}.words.json")
 HEARD_AT_LEAST = 0.6        # dòng nào máy nghe thấy ít hơn 60% số chữ thì bỏ: mốc chữ không đáng tin
 
 
@@ -38,7 +39,8 @@ def main(ids):
     for sid in ids:
         bg, mp3, words = SOURCES[sid]
         if not all(os.path.exists(os.path.join(SONG, p)) for p in (bg, mp3, words)):
-            print("chưa đủ nguồn", sid); continue
+            if len(ids) < 10: print("chưa đủ nguồn", sid)     # chạy mặc định cả 175 bài thì không in 170 dòng «chưa đủ»
+            continue
         target = os.path.join(OUT, f"{sid}-studio")
         if not os.path.exists(target + ".json"):
             data = lyrics(os.path.join(SONG, words))

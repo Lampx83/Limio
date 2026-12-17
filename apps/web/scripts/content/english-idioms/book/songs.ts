@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 /**
  * Bài hát của từng Book. Book 1: thầy chọn bản A «Leo's First Week» (06/12/2026), duyệt video karaoke bản 6 và bảo
  * đưa vào sách (08/12/2026). Lời in đúng các dòng chạy chữ trên video (bản hát bỏ bớt vài dòng của lời gốc), điệp khúc
@@ -104,3 +106,15 @@ export const LESSON_SONGS: Record<number, Record<number, Song>> = {
 /** Video bài hát của một Lesson trong sách lật (videos/song<Book>-l<Lesson>.mp4) và mã QR in trên trang (limio.vn/q/eis<Book>l<Lesson>). */
 export const lessonSongId = (volume: number, lesson: number) => `song${volume}-l${lesson}`;
 export const lessonSongCode = (volume: number, lesson: number) => `eis${volume}l${lesson}`;
+
+/**
+ * Lời bài hát Lesson của Book 2–35: máy làm bài hát (song/make_songs.py) viết lời, song/book_songs.py đổi sang dạng `Song` và ghi
+ * `{ volume, lessons }`; vol_book.py đặt đường dẫn trong LESSON_SONGS_JSON. Chỉ Lesson đã có video bài hát mới có trong tệp.
+ * Book 1 giữ lời viết tay ở trên.
+ */
+export function loadLessonSongs(path: string | undefined, target: Record<number, Record<number, Song>> = LESSON_SONGS): void {
+  if (!path) return;
+  const data = JSON.parse(readFileSync(path, "utf8")) as { volume: number; lessons: Record<string, Song> };
+  target[data.volume] = Object.fromEntries(Object.entries(data.lessons).map(([lesson, song]) => [Number(lesson), song]));
+}
+loadLessonSongs(process.env.LESSON_SONGS_JSON);

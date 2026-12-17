@@ -58,5 +58,24 @@ class Songs(unittest.TestCase):
         self.assertEqual((len(book["films"]), book["films"][0], book["films"][-1]), (30, "bai601a", "bai605f"))
 
 
+class LessonSongs(unittest.TestCase):
+    def test_lessons_of_later_books_are_found_once_their_config_exists(self):
+        root = tempfile.mkdtemp()
+        write(os.path.join(root, "in/lessons/book2-l3.json"), b'{"idioms": [{"film": "bai608a"}, {"film": "bai608b"}]}')
+        self.assertNotIn("b2l3", {s["id"] for s in a.songs(root)})            # chưa có nhạc: chưa dựng
+        write(os.path.join(root, "in/lessons/book2-l3.mp3"), b"x")
+        write(os.path.join(root, "out/lessons/book2-l3.words.json"), b"{}")
+        found = {s["id"]: s for s in a.songs(root)}
+        s = found["b2l3"]
+        self.assertEqual((s["films"], s["audio"], s["words"]), (["bai608a", "bai608b"], "in/lessons/book2-l3.mp3", "out/lessons/book2-l3.words.json"))
+        self.assertEqual((s["bg"], s["small"], s["studio"]), ("out/lessons/book2-l3.bg.mp4", "out/lessons/sach/book2-l3", "song2-l3"))
+        self.assertNotIn("b2l1", found)
+
+    def test_book_one_keeps_its_old_ids(self):
+        root = tempfile.mkdtemp()
+        write(os.path.join(root, "in/lessons/book1-l2.json"), b'{"idioms": [{"film": "bai602a"}]}')
+        self.assertIn("l2", {s["id"] for s in a.songs(root)})
+
+
 if __name__ == "__main__":
     unittest.main()

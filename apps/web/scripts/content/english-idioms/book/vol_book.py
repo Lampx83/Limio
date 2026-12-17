@@ -128,6 +128,35 @@ def shared_art_command(number, lessons, urls, cache, assets, book_dir, uid=None)
             ",".join(str(n) for n in lessons), "/pics", "/out"]
 
 
+def song_files(number, lessons, song_root, assets, phim):
+    """[(nguồn, đích)] cần chép để Lesson có trang «Sing along»: video nén 720p + ảnh chờ + gói Song studio (hình nền không chữ, lời có mốc chữ).
+    `lessons` là các Lesson (1–5) đã có video bài hát; studio chưa có thì chỉ thiếu nút điền từ/karaoke."""
+    out = []
+    for j in lessons:
+        sach, sid = os.path.join(song_root, "out", "lessons", "sach", f"book{number}-l{j}"), f"song{number}-l{j}"
+        out += [(sach + ".mp4", os.path.join(phim, sid + ".mp4")), (sach + ".jpg", os.path.join(assets, f"phim-{sid}.jpg"))]
+        for ext in ("mp4", "json"):
+            studio = os.path.join(song_root, "out", "studio", f"{sid}-studio.{ext}")
+            if os.path.exists(studio):
+                out.append((studio, os.path.join(phim, f"{sid}-studio.{ext}")))
+    return out
+
+
+def lesson_songs(number, work, assets, phim, song_root=os.path.join(HOME, "song")):
+    """Chép bài hát Lesson của Book `number` vào thư mục dựng và ghi lời (songs.json); trả đường dẫn songs.json hoặc None nếu chưa Lesson nào có video."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "song"))
+    import book_songs
+    songs = book_songs.collect(number, song_root)
+    if not songs:
+        return None
+    for src, dest in song_files(number, sorted(songs), song_root, assets, phim):
+        shutil.copy(src, dest)
+    path = os.path.join(work, "songs.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"volume": number, "lessons": songs}, f, ensure_ascii=False)
+    return path
+
+
 def run(*cmd, timeout=3600):
     print("chạy:", " ".join(str(c) for c in cmd)[-150:], flush=True)
     subprocess.run(cmd, check=True, timeout=timeout)
@@ -188,10 +217,13 @@ def build(number, sources, covers):
     with open(content, "w", encoding="utf-8") as f:
         json.dump(book, f, ensure_ascii=False)
 
+    songs = lesson_songs(number, work, assets, os.path.join(work, "phim"))
+    print(f"Book {number}: {'bài hát Lesson có video' if songs else 'chưa Lesson nào có video bài hát'}", flush=True)
     subprocess.run(["docker", "start", "limio-test-node"], capture_output=True)
     rel = os.path.relpath(work, TEST)
+    env = f"LESSON_SONGS_JSON=/work/{rel}/songs.json " if songs else ""
     run("docker", "exec", "-w", "/work/code/apps/web", "limio-test-node", "sh", "-c",
-        f"npx tsx scripts/content/english-idioms/book/build-book.ts --assets /work/{rel}/assets --out /work/b-vol-{number} "
+        f"{env}npx tsx scripts/content/english-idioms/book/build-book.ts --assets /work/{rel}/assets --out /work/b-vol-{number} "
         f"--content /work/{rel}/book{number}.json 2>&1 | tail -4")
     if not os.path.exists(os.path.join(out, "book.html")):
         raise RuntimeError("build-book.ts không ra book.html")

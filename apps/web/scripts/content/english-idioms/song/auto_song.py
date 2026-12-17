@@ -50,15 +50,18 @@ def md5(path):
 
 
 def songs(root=SONG):
-    """Năm bài hát theo Lesson (có cấu hình trong in/lessons) và bài hát cả Book."""
+    """Bài hát theo Lesson (có cấu hình in/lessons/book<B>-l<J>.json: Book 1 và các Book 2–35 do make_songs.py làm) và bài hát cả Book 1."""
     out = []
-    for n in range(1, 6):
-        config = f"in/lessons/book1-l{n}.json"
-        data = read(os.path.join(root, config), None)
-        if data:
-            out.append(dict(id=f"l{n}", films=[i["film"] for i in data["idioms"]], config=config, audio=f"in/lessons/book1-l{n}.mp3",
-                            words=f"out/lessons/book1-l{n}.words.json", bg=f"out/lessons/book1-l{n}.bg.mp4",
-                            full=f"out/lessons/book1-l{n}.mp4", small=f"out/lessons/sach/book1-l{n}", studio=f"song1-l{n}", height=720, crf=28))
+    for book in range(1, 36):
+        for n in range(1, 6):
+            stem = f"book{book}-l{n}"
+            config = f"in/lessons/{stem}.json"
+            data = read(os.path.join(root, config), None)
+            ready = book == 1 or all(os.path.exists(os.path.join(root, f"in/lessons/{stem}.mp3" if k == "mp3" else f"out/lessons/{stem}.words.json")) for k in ("mp3", "words"))
+            if data and ready:                                  # Book 2+: cấu hình có từ lúc viết lời, nhạc và mốc chữ chỉ có khi bản hát đủ thành ngữ
+                out.append(dict(id=f"l{n}" if book == 1 else f"b{book}l{n}", films=[i["film"] for i in data["idioms"]], config=config,
+                                audio=f"in/lessons/{stem}.mp3", words=f"out/lessons/{stem}.words.json", bg=f"out/lessons/{stem}.bg.mp4",
+                                full=f"out/lessons/{stem}.mp4", small=f"out/lessons/sach/{stem}", studio=f"song{book}-l{n}", height=720, crf=28))
     out.append(dict(id="book1", films=[f"bai60{n}{c}" for n in range(1, 6) for c in "abcdef"], config=None, audio="in/leo-A.mp3",
                     words="out/leo-A.words.json", bg="out/bg-clips-A-v6.mp4", full="out/leo-A-clip-v6.mp4", small="out/book1-song",
                     studio="song1", height=1080, crf=26))

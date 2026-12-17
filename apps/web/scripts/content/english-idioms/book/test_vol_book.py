@@ -1,3 +1,5 @@
+import os
+import tempfile
 import unittest
 
 import vol_book as v
@@ -100,6 +102,23 @@ class Intro(unittest.TestCase):
     def test_book_with_start_here_is_left_alone(self):
         book = {"lessons": [{"title": "Start here · x"}, {"title": "Lesson 1 · y"}]}
         self.assertEqual(v.with_intro(book, {"title": "Start here · other"}), book)
+
+
+class SongFiles(unittest.TestCase):
+    def test_book_video_photo_and_studio_go_where_the_builder_looks(self):
+        root = tempfile.mkdtemp()
+        os.makedirs(os.path.join(root, "out", "studio"))
+        with open(os.path.join(root, "out", "studio", "song2-l3-studio.json"), "w") as f:
+            f.write("{}")
+        pairs = v.song_files(2, [3], root, "/a", "/p")
+        self.assertEqual(pairs[0], (os.path.join(root, "out/lessons/sach/book2-l3.mp4"), "/p/song2-l3.mp4"))
+        self.assertEqual(pairs[1], (os.path.join(root, "out/lessons/sach/book2-l3.jpg"), "/a/phim-song2-l3.jpg"))
+        self.assertEqual(pairs[2], (os.path.join(root, "out/studio/song2-l3-studio.json"), "/p/song2-l3-studio.json"))
+        self.assertEqual(len(pairs), 3)                        # studio mp4 chưa có: không chép
+
+    def test_no_song_videos_means_nothing_to_copy(self):
+        root = tempfile.mkdtemp()
+        self.assertIsNone(v.lesson_songs(2, root, root, root, root))
 
 
 if __name__ == "__main__":
