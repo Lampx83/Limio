@@ -24,6 +24,30 @@ class Pictures(unittest.TestCase):
         self.assertEqual(v.pictures(bad), [(1, "nine to five", None)])
 
 
+class OriginPictures(unittest.TestCase):
+    """Tranh hộp «Did you know?» / «Behind the words» (17/12/2026): sách lấy đúng tranh của hộp, đặt tên art-nguon-<tên tệp> như layout.originArt mong."""
+    HTML = ('<aside data-nguon-goc="su"><h4>Did you know?</h4><figure data-nguon-tranh="1"><img src="/api/lesson-media/images/aa-1.webp" alt="">'
+            '</figure><p>text</p></aside><aside data-nguon-goc="chu"><figure data-nguon-tranh="1"><img src="/api/lesson-media/images/bb-2.webp" alt=""></figure></aside>'
+            '<img src="/api/lesson-media/images/ink.webp" alt="foot the bill">')
+
+    def test_only_the_pictures_inside_origin_boxes_are_returned(self):
+        lesson = {"title": "Lesson 6 · X", "items": [{"payload": {"html": self.HTML}}]}
+        self.assertEqual(v.origin_pictures(lesson), [("nguon-aa-1", "/api/lesson-media/images/aa-1.webp"), ("nguon-bb-2", "/api/lesson-media/images/bb-2.webp")])
+
+    def test_a_lesson_without_box_pictures_gives_nothing(self):
+        self.assertEqual(v.origin_pictures(LESSON), [])
+
+
+class SharedArt(unittest.TestCase):
+    def test_the_command_picks_pictures_from_other_lessons_inside_the_pillow_image(self):
+        cmd = v.shared_art_command(7, [31, 32, 33], "/h/urls.txt", "/h/pics", "/h/in/vol7/assets", "/h/code/book", uid="1001:1001")
+        self.assertEqual(cmd[:3], ["docker", "run", "--rm"])
+        self.assertIn("vidgen-render:1", cmd)
+        tail = cmd[cmd.index("art_pool.py"):]
+        self.assertEqual(tail, ["art_pool.py", "--book", "7", "/urls.txt", "31,32,33", "/pics", "/out"])
+        self.assertIn("/h/in/vol7/assets:/out", cmd)
+
+
 class Cache(unittest.TestCase):
     def test_a_picture_already_copied_in_is_used_without_calling_the_web(self):
         import os, tempfile

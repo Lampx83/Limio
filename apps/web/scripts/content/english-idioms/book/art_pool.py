@@ -15,7 +15,8 @@ def pick_variants(pool, names, per, exclude=()):
 
 
 NAMES = ["openbook", "lantern", "watch", "road", "inkwell", "slumber", "taildog", "tailapple", "tailcheese", "tailcookie", "tailpotato", "basket", "magnifier"]  # = SPOTS trong layout.ts
-PER = 6
+PER = 6                                         # bộ chung cho Book 1 và bộ tĩnh cũ (main)
+PER_BOOK = 24                                   # bộ riêng mỗi Book từ Book 2: khớp ART_VARIANTS trong layout.ts
 
 
 def parse_urls(rows):
@@ -29,6 +30,47 @@ def parse_urls(rows):
         if m and int(m.group(1)) >= 6 and url.startswith("/api/lesson-media/images/"):
             out[url.rsplit("/", 1)[1].rsplit(".", 1)[0]] = url
     return out
+
+
+def parse_rows(rows):
+    """Như parse_urls nhưng giữ số bài: {khoá: (số bài, đường dẫn)}; tranh nằm ở nhiều bài thì lấy bài đầu tiên gặp."""
+    import re
+
+    out = {}
+    for row in rows:
+        title, _, url = row.strip().partition("|")
+        m = re.match(r"Lesson (\d+)\b", title)
+        if m and int(m.group(1)) >= 6 and url.startswith("/api/lesson-media/images/"):
+            out.setdefault(url.rsplit("/", 1)[1].rsplit(".", 1)[0], (int(m.group(1)), url))
+    return out
+
+
+def pick_for_book(number, rows, names, per, own, have):
+    """Bộ biến thể riêng của Book `number` (17/12/2026): bốc từ tranh của các bài KHÔNG thuộc Book này (own = số bài của Book) và đã có trong đệm
+    (have); cùng Book thì cùng kết quả, Book khác thì bộ khác; không tranh nào dùng hai lần trong một Book."""
+    free = sorted(k for k, (lesson, _) in rows.items() if lesson not in own and k in have)
+    need = len(names) * per
+    if len(free) < need:
+        raise ValueError(f"Book {number}: cần {need} tranh làm biến thể, chỉ có {len(free)}")
+    chosen = random.Random(f"art-pool-book-{number}").sample(free, need)
+    return {name: chosen[i * per:(i + 1) * per] for i, name in enumerate(sorted(names))}
+
+
+def build_for_book(number, urls_file, own, cache, assets, per=PER_BOOK):
+    """Ghi art-<tên>-v1…v<per>.webp vào thư mục ảnh của Book từ đệm tranh (chạy trong container có Pillow: art_prep.paper_white)."""
+    from pathlib import Path
+
+    from PIL import Image
+
+    from art_prep import paper_white
+
+    rows = parse_rows(open(urls_file, encoding="utf-8"))
+    have = {p.stem for p in Path(cache).glob("*.webp")}
+    chosen = pick_for_book(number, rows, NAMES, per, set(own), have)
+    for name, slugs in chosen.items():
+        for k, slug in enumerate(slugs, 1):
+            paper_white(Image.open(Path(cache) / f"{slug}.webp")).save(Path(assets) / f"art-{name}-v{k}.webp", quality=90, method=6)
+    return chosen
 
 
 def main(urls_file, assets_dir, per=PER, host="https://limio.vn"):
@@ -57,4 +99,8 @@ def main(urls_file, assets_dir, per=PER, host="https://limio.vn"):
 if __name__ == "__main__":
     import sys
 
-    main(*sys.argv[1:3])
+    if sys.argv[1] == "--book":     # python3 art_pool.py --book N urls.txt 6,7,8,9,10 <đệm> <thư mục ảnh của Book>
+        done = build_for_book(int(sys.argv[2]), sys.argv[3], [int(x) for x in sys.argv[4].split(",")], sys.argv[5], sys.argv[6])
+        print(f"Book {sys.argv[2]}: {sum(len(v) for v in done.values())} tranh dùng chung mới")
+    else:
+        main(*sys.argv[1:3])

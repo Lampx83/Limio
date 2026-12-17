@@ -45,6 +45,18 @@ def pictures(lesson):
     return out
 
 
+def origin_pictures(lesson):
+    """[(tên tranh trong sách, đường dẫn)] của tranh trong hộp «Did you know?» / «Behind the words» (figure[data-nguon-tranh]).
+    Tên là «nguon-<tên tệp>» để layout.originArt tìm đúng tệp assets/art-nguon-<tên tệp>.webp."""
+    page = " ".join((item.get("payload") or {}).get("html") or "" for item in lesson.get("items") or [])
+    out = []
+    for figure in re.findall(r"<figure[^>]*data-nguon-tranh[^>]*>.*?</figure>", page, re.S):
+        src = re.search(r'<img[^>]*src="([^"]+)"', figure)
+        if src:
+            out.append(("nguon-" + src.group(1).rsplit("/", 1)[-1].rsplit(".", 1)[0], src.group(1)))
+    return out
+
+
 def with_intro(book, spare):
     """Book 36 không có bài «Start here»: mượn bài của Book khác (lời dẫn học chung)."""
     if book["lessons"][0]["title"].startswith("Start here"):
@@ -105,6 +117,17 @@ def fetch(src, dest, cache=None):
         shutil.copyfileobj(res, f)
 
 
+POOL_URLS = os.path.join(HOME, "idiom-book", "vol", "pool-urls.txt")   # «tiêu đề bài|đường dẫn tranh» xuất từ 224 (art_pool.parse_rows)
+
+
+def shared_art_command(number, lessons, urls, cache, assets, book_dir, uid=None):
+    """Lệnh docker bốc bộ tranh dùng chung riêng của Book (art_pool.py --book): tranh của các bài khác, nền giấy kéo về trắng, ghi vào thư mục ảnh của Book."""
+    uid = uid or f"{os.getuid()}:{os.getgid()}"
+    return ["docker", "run", "--rm", "--user", uid, "-e", "HOME=/tmp", "-v", f"{urls}:/urls.txt:ro", "-v", f"{cache}:/pics:ro", "-v", f"{assets}:/out",
+            "-v", f"{book_dir}:/code:ro", "-w", "/code", "--entrypoint", "python3", "vidgen-render:1", "art_pool.py", "--book", str(number), "/urls.txt",
+            ",".join(str(n) for n in lessons), "/pics", "/out"]
+
+
 def run(*cmd, timeout=3600):
     print("chạy:", " ".join(str(c) for c in cmd)[-150:], flush=True)
     subprocess.run(cmd, check=True, timeout=timeout)
@@ -145,6 +168,19 @@ def build(number, sources, covers):
             fetch(src, os.path.join(assets, f"{code}-{n}.webp"))
     if missing:
         raise RuntimeError(f"Book {number} thiếu tranh: {', '.join(missing)}")
+    if os.path.exists(POOL_URLS):
+        run(*shared_art_command(number, [lesson_number(l) for l in book["lessons"][1:]], POOL_URLS, CACHE, assets, BOOK))
+    else:
+        print(f"Book {number}: chưa có {POOL_URLS}, tranh dùng chung giữ bộ chung cũ", flush=True)
+    boxes = 0
+    for lesson in book["lessons"][1:]:
+        for stem, src in origin_pictures(lesson):
+            try:
+                fetch(src, os.path.join(assets, f"art-{stem}.webp"))
+                boxes += 1
+            except OSError as e:   # hộp thiếu tranh thì trang dùng tranh trang trí như cũ, không làm hỏng cả Book
+                print(f"Book {number}: chưa có tranh hộp {stem}: {e}", flush=True)
+    print(f"Book {number}: {boxes} tranh hộp nguồn gốc", flush=True)
     cover = sorted(p for p in os.listdir(covers) if re.fullmatch(rf"book-{number}-v\d+\.webp", p))
     if cover:
         shutil.copy(os.path.join(covers, cover[-1]), os.path.join(assets, "art-cover.webp"))
