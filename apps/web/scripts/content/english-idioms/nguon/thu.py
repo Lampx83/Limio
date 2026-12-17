@@ -28,6 +28,15 @@ def pf_slugs(idiom):
     return out
 
 
+def wikt_titles(idiom):
+    """Tên mục Wiktionary có thể có: tên đầy đủ, rồi bản bỏ mạo từ đầu (Wiktionary ghi «blessing in disguise», không «a blessing…»)."""
+    out = [idiom]
+    for article in ("a ", "an ", "the "):
+        if idiom.lower().startswith(article) and len(idiom) > len(article):
+            out.append(idiom[len(article):])
+    return out
+
+
 def wikt_url(idiom):
     return "https://en.wiktionary.org/wiki/" + urllib.parse.quote(idiom.strip().replace(" ", "_"), safe="_,()")
 
@@ -101,14 +110,17 @@ def get(url, once=_once, nap=time.sleep, tries=5):
     return status, ""
 
 
-def fetch(idiom):
+def fetch(idiom, get=get):
     """{idiom, wikt: {url, text}|None, pf: {url, text}|None, loi: [...]}. Mất mạng thì ghi loi để chạy lại, không coi là «không có»."""
     out = {"idiom": idiom, "wikt": None, "pf": None, "loi": []}
-    status, body = get(wikt_api(idiom))
-    if status == 200:
-        text = wikt_extract(body)
-        if text: out["wikt"] = {"url": wikt_url(idiom), "text": text}
-    else: out["loi"].append(f"wikt {status}")
+    for title in wikt_titles(idiom):
+        status, body = get(wikt_api(title))
+        if status == 200:
+            text = wikt_extract(body)
+            if text:
+                out["wikt"] = {"url": wikt_url(title), "text": text}
+                break
+        else: out["loi"].append(f"wikt {status}")
     for slug in pf_slugs(idiom):
         url = f"https://www.phrases.org.uk/meanings/{slug}.html"
         status, body = get(url)
