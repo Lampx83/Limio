@@ -8,8 +8,9 @@ import { profileForCourse } from "@/lib/courseProfiles";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
 import { ActiveNote } from "./ActiveCourse";
 import { courseOfProject, loadFlows, loadLessonRows, loadProfiles, summarizeCourses } from "./loadMaterials";
-import { ItemsView, LessonsView } from "./CourseViews";
-import { BooksTable, CoursePicker, OverallBox, ViewTabs, type View } from "./Materials";
+import { ItemsView } from "./CourseViews";
+import { LedgerSection } from "./LedgerSection";
+import { BooksTable, CoursePicker, OverallBox } from "./Materials";
 import { Detail, Dot, loadProjects, Overview, WorkerBoard, withIdiomContent } from "./Pipeline";
 import { ProcessFlow } from "./ProcessFlow";
 
@@ -22,7 +23,7 @@ export const metadata = { title: "Học liệu" };
  * Xem docs/van-hanh/tien-do-hoc-lieu.md.
  */
 export default async function AdminCourseMaterialsPage(
-  props: { searchParams: Promise<{ khoa?: string; xem?: string; b?: string; l?: string; book?: string }> }
+  props: { searchParams: Promise<{ khoa?: string; xem?: string; b?: string; l?: string; book?: string; sb?: string }> }
 ) {
   const searchParams = await props.searchParams;
   const session = await auth();
@@ -42,30 +43,23 @@ export default async function AdminCourseMaterialsPage(
   // đường dẫn cũ chỉ có ?book=english-idioms-1
   const wanted = [searchParams.khoa, searchParams.book?.replace(/-\d+$/, ""), ...active];
   const course = wanted.map((k) => courses.find((c) => c.key === k)).find(Boolean) ?? courses[0]!;
-  // Tổng tiến độ nằm ngay đầu «Mỗi mục có gì» (thầy Lâm 12/12/2026); đường dẫn cũ xem=tong/muc đều về trang này.
-  const view: View = searchParams.xem === "bai" ? "bai" : "muc";
+  // Một trang duy nhất cho cách máy tạo sách làm việc (thầy Lâm 17/12/2026): hai tab «Mỗi từ có gì» và «Mỗi bài có gì» đã gộp,
+  // đường dẫn cũ ?xem=bai|muc|tong đều về trang này.
 
   return (
     <main className="space-y-6">
       <AdminSectionTabs section="content" />
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-h1">Học liệu</h1>
-        <a href="/admin/tien-do-hoc-lieu/cay" className="text-meta underline">Cây đơn vị</a>
       </div>
-      <CoursePicker courses={courses} selected={course.key} view={view} active={active} />
+      <CoursePicker courses={courses} selected={course.key} active={active} />
       <ActiveNote courses={courses} active={active} />
-      <ViewTabs course={course} view={view} />
-      {view === "bai" ? (
-        <LessonsView course={course} selected={Number(searchParams.b)} />
-      ) : (
-        <>
-          <OverallBox title={course.title} overall={course.overall} />
-          <ProcessFlow course={course} paused={!active.includes(course.key)} />
-          <ItemsView course={course} selected={Number(searchParams.b)} lessonId={searchParams.l} />
-          <BooksTable course={course} />
-          <Machines projects={projects.filter((p) => courseOfProject(p) === course.key)} selected={searchParams.book} />
-        </>
-      )}
+      <OverallBox title={course.title} overall={course.overall} />
+      <ProcessFlow course={course} paused={!active.includes(course.key)} />
+      <ItemsView course={course} selected={Number(searchParams.b)} lessonId={searchParams.l} />
+      <BooksTable course={course} />
+      <LedgerSection seriesKey={course.key} openBook={searchParams.sb} rows={rows} />
+      <Machines projects={projects.filter((p) => courseOfProject(p) === course.key)} selected={searchParams.book} />
     </main>
   );
 }

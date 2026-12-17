@@ -1,6 +1,6 @@
 # Trang «Tiến độ học liệu» (admin)
 
-> Từ 17/12/2026 có thêm trang **Cây đơn vị** (`/admin/tien-do-hoc-lieu/cay`) của máy tạo sách, xem `docs/van-hanh/may-tao-sach.md`.
+> Từ 17/12/2026 trang này là **một trang duy nhất** cho cách máy tạo sách làm việc: hai tab «Mỗi từ có gì» và «Mỗi bài có gì» đã gộp (mỗi bài trong cột chọn bài có chấm có/chưa có từng thứ), thêm mục «Sách được chia thế nào» (sổ cái đơn vị → Lesson → Book → Collection). Đường dẫn `?xem=` cũ và `/cay` vẫn mở được và chuyển về đây. Xem `docs/van-hanh/may-tao-sach.md`.
 
 ## Từ 11/12/2026: một trang «Học liệu» cho mọi giáo trình
 

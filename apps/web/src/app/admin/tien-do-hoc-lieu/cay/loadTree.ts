@@ -3,6 +3,7 @@ import { coverageForLessons, idiomLessonMatch } from "@/lib/bookMachine/coverage
 import { prismaLedgerStore } from "@/lib/bookMachine/prismaStore";
 import { loadLedger } from "@/lib/bookMachine/save";
 import type { Ledger, LedgerGroup } from "@/lib/bookMachine/types";
+import type { LessonRow } from "@/lib/courseMaterials";
 import type { ComponentKey } from "@/lib/courseProfiles";
 import { loadLessonRows, loadProfiles } from "../loadMaterials";
 
@@ -73,18 +74,14 @@ export function buildTree(ledger: Ledger, coverage: Map<string, { webLesson: str
   };
 }
 
-export async function loadSeriesKeys(): Promise<{ key: string; title: string }[]> {
-  return prisma.bmSeries.findMany({ select: { key: true, title: true }, orderBy: { title: "asc" } });
-}
-
-/** Cây của một giáo trình; null khi sổ cái chưa được nhập. */
-export async function loadTree(seriesKey: string): Promise<TreeData | null> {
+/** Cây của một giáo trình; null khi sổ cái chưa được nhập. `allRows`: các bài web đã tải sẵn (trang Học liệu có rồi), không có thì tự tải. */
+export async function loadTree(seriesKey: string, allRows?: LessonRow[]): Promise<TreeData | null> {
   const ledger = await loadLedger(prismaLedgerStore(prisma), seriesKey);
   if (!ledger) return null;
   const coverage = new Map<string, { webLesson: string | null; have: TreeLesson["have"] }>();
   const course = WEB_COURSE[seriesKey];
   if (course) {
-    const rows = (await loadLessonRows(await loadProfiles())).filter((r) => r.courseSlug === course);
+    const rows = (allRows ?? (await loadLessonRows(await loadProfiles()))).filter((r) => r.courseSlug === course);
     for (const l of coverageForLessons(ledger, rows, idiomLessonMatch).lessons) coverage.set(l.lessonCode, l);
   }
   return buildTree(ledger, coverage);

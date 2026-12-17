@@ -52,7 +52,20 @@ function Lesson({ lesson }: { lesson: TreeLesson }) {
   );
 }
 
-function Book({ book }: { book: TreeBook }) {
+const countItems = (book: TreeBook) => book.lessons.reduce((n, l) => n + l.nuclei.length, 0);
+
+function Book({ book, collapsedHref }: { book: TreeBook; collapsedHref?: string }) {
+  // Sách lớn (HSK có hàng nghìn đơn vị): Book không mở chỉ còn một dòng tóm tắt, bấm vào để mở
+  if (collapsedHref) {
+    return (
+      <p className="text-sm">
+        <a href={collapsedHref} className="link font-medium">
+          {book.title}
+        </a>
+        <span className="text-caption">{` · ${book.lessons.length} bài, ${countItems(book)} đơn vị`}</span>
+      </p>
+    );
+  }
   return (
     <section className="space-y-2">
       <h4 className="text-h4">{book.title}</h4>
@@ -66,7 +79,8 @@ function Book({ book }: { book: TreeBook }) {
 }
 
 /** Cây sổ cái của một giáo trình: Collection → Book → Lesson → đơn vị, chỉ đọc. */
-export function TreeView({ data }: { data: TreeData }) {
+export function TreeView({ data, openBook, bookHref }: { data: TreeData; /** chỉ mở đầy đủ Book này, các Book khác thu gọn */ openBook?: string; bookHref?: (bookCode: string) => string }) {
+  const bookView = (b: TreeBook) => <Book key={b.code} book={b} collapsedHref={openBook !== undefined && b.code !== openBook && bookHref ? bookHref(b.code) : undefined} />;
   const summary = Object.entries(data.kindCounts).map(([kind, n]) => `${n} ${KINDS[kind as NucleusKindKey]?.label.toLowerCase() ?? kind}`).join(", ");
   return (
     <div className="space-y-6">
@@ -80,13 +94,13 @@ export function TreeView({ data }: { data: TreeData }) {
       {data.collections.map((c) => (
         <section key={c.code} className="space-y-4">
           <h3 className="text-h3">{c.title}</h3>
-          {c.books.map((b) => <Book key={b.code} book={b} />)}
+          {c.books.map(bookView)}
         </section>
       ))}
       {data.looseBooks.length > 0 && (
         <section className="space-y-4">
           {data.collections.length > 0 && <h3 className="text-h3">Ngoài Collection</h3>}
-          {data.looseBooks.map((b) => <Book key={b.code} book={b} />)}
+          {data.looseBooks.map(bookView)}
         </section>
       )}
     </div>

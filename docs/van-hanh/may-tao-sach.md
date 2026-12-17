@@ -12,7 +12,7 @@ Chỉ **đọc**. Sổ cái ghi lại mỗi sách xây từ đơn vị nào (đ�
 
 - Bảng: `BmSeries`, `BmGroup`, `BmNucleus`, `BmPlacement`, `BmRelation` (migration `20261217100000_book_machine_ledger`). Không có khoá ngoại tới `Course/Module/Lesson`.
 - Mã: `apps/web/src/lib/bookMachine/` (kiểu, công thức loại đơn vị `kinds.ts`, bộ nhập mỗi sách `importers/`, kiểm tra `validate.ts`, lưu `save.ts` + `prismaStore.ts`, ghép với bài web `coverage.ts`).
-- Trang xem: `/admin/tien-do-hoc-lieu/cay?sach=<mã>` (Collection → Book → Lesson → đơn vị, có/thiếu theo bài web, «chưa đo» khi chưa ghép được).
+- Trang xem: mục «Sách được chia thế nào» ngay trên trang Học liệu `/admin/tien-do-hoc-lieu` (một trang duy nhất cho cách máy tạo sách làm việc, thầy chốt 17/12/2026; `/admin/tien-do-hoc-lieu/cay` chuyển về đó). Hiện Collection → Book → Lesson → đơn vị, có/thiếu theo bài web, «chưa đo» khi chưa ghép được).
 
 ## Nhập sổ cái
 

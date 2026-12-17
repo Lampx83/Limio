@@ -61,3 +61,22 @@ describe("TreeView", () => {
     expect(html).toContain("2 đơn vị");
   });
 });
+
+describe("TreeView khi chỉ mở một Book (trang Học liệu)", () => {
+  const html = renderToStaticMarkup(<TreeView data={data} openBook="b36" bookHref={(code) => `?sb=${code}`} />);
+
+  it("Book không mở chỉ còn một dòng tóm tắt kèm liên kết, không liệt kê bài và đơn vị", () => {
+    expect(html).toContain('href="?sb=b1"');
+    expect(html).toContain("Everyday Favorites");
+    expect(html).toContain("2 bài, 3 đơn vị");
+    expect(html).not.toContain("Working Hard");
+    expect(html).not.toContain("couch potato");
+  });
+
+  it("Book đang mở vẫn hiện đủ bài và đơn vị", () => {
+    const open = renderToStaticMarkup(<TreeView data={data} openBook="b1" bookHref={(code) => `?sb=${code}`} />);
+    expect(open).toContain("Working Hard");
+    expect(open).toContain("couch potato");
+  });
+});
+
