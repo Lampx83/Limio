@@ -2,7 +2,7 @@
  * Thẻ flashcard English Idioms. Mã QR in trên thẻ (`/q/ec601e`) mở trang công khai `/cards/english-idioms/601e`. Trang và file in cùng đọc
  * nội dung từ chính bài học bằng `parseIdiomSection`, nên sửa bài trên web là trang thẻ đổi theo.
  */
-import { BOOK_1 } from "./bookLinks";
+import { BOOK_1, LESSONS_FROM_6 } from "./bookLinks";
 
 export type CardRef = { code: string; book: number; number: number; lessonId: string; anchor: string };
 
@@ -17,9 +17,13 @@ export type IdiomCard = {
   film: { src: string; poster: string | null; captions: string | null } | null;
 };
 
-const CARDS: CardRef[] = BOOK_1.flatMap(([lessonId, anchors], i) =>
-  anchors.map((anchor, k) => ({ code: `${601 + i}${"abcdef"[k]}`, book: 1, number: i * 6 + k + 1, lessonId, anchor })),
-);
+// Book b có năm Lesson (Lesson n toàn khoá = 5·(b−1)+j), mỗi Lesson sáu thẻ: thẻ đánh số 1–30 trong Book. Mã thẻ `<600+n><a–f>`.
+const CARDS: CardRef[] = [
+  ...BOOK_1.flatMap(([lessonId, anchors], i) => anchors.map((anchor, k) => ({ code: `${601 + i}${"abcdef"[k]}`, book: 1, number: i * 6 + k + 1, lessonId, anchor }))),
+  ...Object.entries(LESSONS_FROM_6).flatMap(([n, [lessonId, anchors]]) =>
+    anchors.map((anchor, k) => ({ code: `${600 + Number(n)}${"abcdef"[k]}`, book: Math.floor((Number(n) - 1) / 5) + 1, number: ((Number(n) - 1) % 5) * 6 + k + 1, lessonId, anchor })),
+  ),
+];
 
 export const CARD_CODES = CARDS.map((c) => c.code);
 
