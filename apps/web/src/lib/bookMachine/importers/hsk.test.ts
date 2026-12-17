@@ -24,9 +24,45 @@ describe("ledgerFromHskRows", () => {
     expect(l.relations.some((r) => r.fromCode === "hsk1" && r.toCode === "hsk2")).toBe(true);
   });
 
-  it("không bịa ngữ pháp: có dòng gaps và không có đơn vị grammar", () => {
+  it("bài không có mục ngữ pháp thì không có đơn vị grammar, không bịa", () => {
     const l = ledgerFromHskRows(rows);
-    expect(l.gaps.join(" ")).toContain("ngữ pháp");
+    expect(l.nuclei.some((n) => n.kind === "grammar")).toBe(false);
+  });
+
+  it("mỗi điểm ngữ pháp là một đơn vị grammar: nhãn lấy từ tiêu đề, bỏ số thứ tự, thẻ HTML và phiên âm ghép", () => {
+    const l = ledgerFromHskRows([
+      {
+        course: "hsk-7-goc", lessonTitle: "Bài 1", lessonId: "id-g", lessonOrder: 1, terms: ["省得"],
+        grammar: [
+          '1. {{<span style="font-size:1.3em">省得</span>^shěng de}} / {{<span style="font-size:1.3em">免得</span>^miǎn de}} (Để khỏi, kẻo)',
+          '2. Cấu trúc {{<span style="font-size:1.3em">越</span>^yuè}}<span style="font-size:1.3em">…</span>{{<span style="font-size:1.3em">越</span>^yuè}}<span style="font-size:1.3em">…</span> (Càng… càng…)',
+        ],
+      },
+    ]);
+    assertValid(l);
+    const g = l.nuclei.filter((n) => n.kind === "grammar");
+    expect(g.map((n) => n.label)).toEqual(["省得 / 免得 (Để khỏi, kẻo)", "Cấu trúc 越…越… (Càng… càng…)"]);
+    expect(l.placements.filter((p) => p.lessonCode === "hsk7-id-g").map((p) => [p.nucleusKey, p.position])).toEqual([
+      ["省得", 1],
+      [g[0]!.key, 2],
+      [g[1]!.key, 3],
+    ]);
+  });
+
+  it("cùng một tiêu đề ngữ pháp ở hai bài là hai đơn vị riêng, và bài chỉ có ngữ pháp vẫn là Lesson", () => {
+    const grammar = ["1. {{<span>把</span>^bǎ}} (câu chữ bả)"];
+    const l = ledgerFromHskRows([
+      { course: "hsk-5-goc", lessonTitle: "A", lessonId: "id-1", lessonOrder: 1, terms: ["x"], grammar },
+      { course: "hsk-5-goc", lessonTitle: "B", lessonId: "id-2", lessonOrder: 2, terms: [], grammar },
+    ]);
+    assertValid(l);
+    expect(l.nuclei.filter((n) => n.kind === "grammar")).toHaveLength(2);
+    expect(l.groups.some((g) => g.code === "hsk5-id-2")).toBe(true);
+    expect(l.placements.filter((p) => p.lessonCode === "hsk5-id-2").map((p) => p.position)).toEqual([1]);
+  });
+
+  it("tiêu đề ngữ pháp rỗng sau khi làm sạch thì bỏ qua", () => {
+    const l = ledgerFromHskRows([{ course: "hsk-5-goc", lessonTitle: "A", lessonId: "id-1", lessonOrder: 1, terms: ["x"], grammar: ["3. <span></span>"] }]);
     expect(l.nuclei.some((n) => n.kind === "grammar")).toBe(false);
   });
 

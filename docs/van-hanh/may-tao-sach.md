@@ -37,7 +37,7 @@ Nguồn từng sách: English Idioms `english-idioms/syllabus/syllabus.json` + `
 | English Idioms | 1 thành ngữ | quan hệ bài ôn lấy mẫu từ Book trước; họ tình huống chưa thành quan hệ |
 | Vietnamese Idioms | 1 thành ngữ hoặc tục ngữ (30 cụm, 1 Book) | kế hoạch 12 Book chỉ có trong tài liệu; trạng thái nguồn giữ nguyên «chưa xác minh» |
 | Tiếng Anh 6 | 1 từ, 1 điểm ngữ pháp | từ trùng giữa hai Unit chỉ tính ở Unit đầu (`compass`) |
-| HSK | 1 từ vựng | điểm ngữ pháp chưa có nguồn có cấu trúc; chỉ tính bài có khối từ vựng |
+| HSK | 1 từ vựng, 1 điểm ngữ pháp | điểm ngữ pháp lấy từ tiêu đề trong mục Ngữ pháp của bài trên web (chỉ bài có mục này), chưa có danh sách điểm theo đề cương HSK để đối chiếu; chỉ tính chương và bài không ẩn: HSK 4 có 105 trong 116 bài nằm trong chương ẩn nên sổ cái chỉ thấy 11 bài |
 
 Collection chỉ có ở English Idioms (7 bộ 5 Book; Book 36 «Extra» đứng ngoài).
 

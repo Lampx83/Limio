@@ -9,13 +9,29 @@ export interface HskRow {
   /** thứ tự bài trong khoá, đếm từ 1 (chương trước rồi bài trong chương), chỉ tính bài có khối từ vựng */
   lessonOrder: number;
   terms: string[];
+  /** tiêu đề thô (HTML) của các điểm trong mục «Ngữ pháp» của bài (`<h3 id="muc-ngu-phap-N">`); bài không có mục này thì để trống */
+  grammar?: string[];
 }
 
 const COURSE = /^hsk-([1-9])-goc$/;
 
+/** «1. {{<span>省得</span>^shěng de}} (Để khỏi)» → «省得 (Để khỏi)»: bỏ số thứ tự, thẻ HTML và phiên âm ghép. */
+export function grammarLabel(raw: string): string {
+  return raw
+    .replace(/\{\{([^{}^]*)\^[^{}]*\}\}/g, "$1")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/^\s*\d+\.\s*/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /**
  * Sổ cái của HSK từ các khối `vocab_list` trên web: mỗi từ là một đơn vị đặt ở bài đầu tiên có nó; mỗi khoá `hsk-N-goc`
- * là một Book `hskN`; bài là bài có khối từ vựng. Ngữ pháp chưa có nguồn có cấu trúc nên không nhập, chỉ ghi vào `gaps`.
+ * là một Book `hskN`; bài là bài có khối từ vựng hoặc mục ngữ pháp. Mỗi điểm ngữ pháp là một đơn vị `grammar` (khoá theo bài và số thứ
+ * tự, vì cùng một tiêu đề có thể gặp ở nhiều bài), đặt sau các từ vựng của bài.
  */
 export function ledgerFromHskRows(rows: HskRow[]): Ledger {
   const ledger: Ledger = {
@@ -26,8 +42,8 @@ export function ledgerFromHskRows(rows: HskRow[]): Ledger {
     placements: [],
     relations: [],
     gaps: [
-      "Điểm ngữ pháp HSK: chưa có nguồn dữ liệu có cấu trúc để nhập",
-      "Chỉ tính bài có khối từ vựng; thứ tự bài lấy theo thứ tự trên web",
+      "Điểm ngữ pháp lấy từ tiêu đề trong mục Ngữ pháp của bài trên web, chỉ ở bài có mục này; chưa có danh sách điểm ngữ pháp theo đề cương HSK để đối chiếu",
+      "Chỉ tính bài có khối từ vựng hoặc mục ngữ pháp; thứ tự bài lấy theo thứ tự trên web",
       "Không có Collection: mỗi cấp là một Book",
     ],
   };
@@ -57,6 +73,13 @@ export function ledgerFromHskRows(rows: HskRow[]): Ledger {
       ledger.nuclei.push({ key: term, kind: "vocab", label: term, data: { level } });
       ledger.placements.push({ lessonCode: code, nucleusKey: term, position: ++position });
     }
+    (row.grammar ?? []).forEach((raw, i) => {
+      const label = grammarLabel(raw);
+      if (!label) return;
+      const key = `${code}:g${i + 1}`;
+      ledger.nuclei.push({ key, kind: "grammar", label, data: { level } });
+      ledger.placements.push({ lessonCode: code, nucleusKey: key, position: ++position });
+    });
   }
 
   for (const codes of lessonsByLevel.values()) {
