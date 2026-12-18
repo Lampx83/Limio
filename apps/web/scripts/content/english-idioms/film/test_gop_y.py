@@ -224,8 +224,14 @@ class Take(unittest.TestCase):
 
 
 class Send224(unittest.TestCase):
-    def row(self, uid, item, text, done=False, verified=True, src="duyetm/f-bai606a-F-0123456789.jpg", at="2026-12-13T10:00:00Z"):
-        return {"key": f"content-note:english-idioms:{uid}", "value": json.dumps(dict(item=item, src=src, text=text, done=done, createdAt=at, label="x", author="y", **({"verified": True} if verified else {})))}
+    def row(self, uid, item, text, done=False, verified=True, src="duyetm/f-bai606a-F-0123456789.jpg", at="2026-12-13T10:00:00Z", author="y"):
+        return {"key": f"content-note:english-idioms:{uid}", "value": json.dumps(dict(item=item, src=src, text=text, done=done, createdAt=at, label="x", author=author, **({"verified": True} if verified else {})))}
+
+    def test_the_owners_own_rejection_needs_no_check(self):
+        # thầy 18/12/2026: «Dựa trên chê này mà rà soát lại ảnh để sinh lại ảnh cho phù hợp»: lời chê của chính thầy đi thẳng, người khác vẫn phải được soát
+        rows = [self.row("a", "bai621c:frame-F", "[Không đạt] xích sai", verified=False, author=gop_y_224.OWNER),
+                self.row("b", "bai621c:frame-T", "[Không đạt] xích sai", verified=False, author="Joy Huyền")]
+        self.assertEqual([n["note"] for n in gop_y_224.to_send(rows, sent={})], ["a"])
 
     def test_a_rejection_waits_until_someone_has_checked_it(self):
         rows = [self.row("a", "bai606a:frame-F", "[Không đạt] gói bim bim không có hãng", verified=False),

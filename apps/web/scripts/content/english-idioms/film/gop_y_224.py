@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "media"))
 PREFIX = "content-note:english-idioms:"
 SENT = os.path.join(HERE, "da-gui-gop-y.json")
+OWNER = "Phạm Xuân Lâm"       # lời chê của chính thầy đi thẳng, không chờ soát (18/12/2026)
 ITEM = re.compile(r"bai\d{3}[a-f]:(?:frame-(?:den|F|T|P)|clip-[1-4])")
 SRC = re.compile(r"-([0-9a-f]{10})\.(?:jpg|mp4)$")
 
@@ -41,7 +42,8 @@ def to_send(rows, sent):
     for uid, n in notes_of(rows):
         text, src = str(n.get("text", "")), SRC.search(str(n.get("src", "")))
         # Người chấm có lúc chê sai (13/12): lời chê nằm chờ đến khi được soát («verified»); lời đạt đi ngay để khoá ảnh.
-        wanted = text.startswith("[Đạt]") or (text.startswith("[Không đạt]") and not n.get("done") and n.get("verified") is True)
+        trusted = n.get("verified") is True or n.get("author") == OWNER
+        wanted = text.startswith("[Đạt]") or (text.startswith("[Không đạt]") and not n.get("done") and trusted)
         if uid in sent or not wanted or not src or not ITEM.fullmatch(str(n.get("item", ""))):
             continue
         out.append({"note": uid, "item": n["item"], "hash": src.group(1), "text": text[:1200], "at": str(n.get("createdAt", ""))})
