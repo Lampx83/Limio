@@ -154,6 +154,8 @@ export const viLearn = {
   "learn.dict.matched.lesson": "khớp tên bài",
   "learn.find.none": "Không thấy mục nào khớp. Thử gõ ngắn hơn.",
   "learn.find.failed": "Chưa tìm được. Thử lại sau.",
+  "learn.find.recent": "Vừa mở gần đây",
+  "learn.find.clearRecent": "Xoá",
   "learn.home.mockExams": "Thi thử",
   "learn.home.courseDone": "Bạn đã hoàn thành khoá học này!",
   "learn.home.skillsAria": "Tiến độ theo kỹ năng — xem hồ sơ kỹ năng",

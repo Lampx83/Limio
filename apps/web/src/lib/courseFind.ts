@@ -135,3 +135,35 @@ export function groupByLetter<T extends Heading>(index: T[]): { letter: string; 
   }
   return [...groups].map(([letter, entries]) => ({ letter, entries })).sort((a, b) => (a.letter === "#" ? -1 : b.letter === "#" ? 1 : a.letter.localeCompare(b.letter, "en")));
 }
+
+/** Kết quả tra từ mà người học đã bấm mở: nhớ 10 mục gần nhất (lưu ở máy người học, theo khoá). */
+export const RECENT_MAX = 10;
+const KEEP = ["text", "lessonId", "lessonTitle", "anchor", ...EXTRAS] as const;
+const sameHit = (a: Heading, b: Heading) => a.lessonId === b.lessonId && a.anchor === b.anchor && a.text === b.text;
+
+function slim(h: Heading): Heading {
+  const out: Record<string, string> = {};
+  for (const k of KEEP) if (typeof h[k as keyof Heading] === "string") out[k] = h[k as keyof Heading] as string;
+  return out as unknown as Heading;
+}
+
+/** Thêm `hit` vào đầu danh sách; mục đã có thì nhảy lên đầu; chỉ giữ RECENT_MAX mục. */
+export function rememberRecent(list: Heading[], hit: Heading): Heading[] {
+  const mine = slim(hit);
+  return [mine, ...list.filter((h) => !sameHit(h, mine))].slice(0, RECENT_MAX);
+}
+
+/** Đọc danh sách đã lưu; chuỗi hỏng hay sai dạng thì coi như chưa có gì. */
+export function readRecent(raw: string | null): Heading[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((h): h is Heading => !!h && typeof h.text === "string" && typeof h.lessonId === "string" && typeof h.lessonTitle === "string" && typeof h.anchor === "string")
+      .map(slim)
+      .slice(0, RECENT_MAX);
+  } catch {
+    return [];
+  }
+}

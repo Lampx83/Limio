@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canSearch, cardsOf, findHeadings, groupByLetter, headingIndex } from "./courseFind";
+import { canSearch, cardsOf, findHeadings, groupByLetter, headingIndex, readRecent, rememberRecent, RECENT_MAX } from "./courseFind";
 
 const h3 = (id: string, text: string) => `<h3 id="${id}" style="x">${text}</h3><p>body</p>`;
 const index = headingIndex([
@@ -137,5 +137,38 @@ describe("cardsOf", () => {
   it("lấy đủ trường của dòng bảng từ, bỏ trường rỗng và dòng không có từ", () => {
     expect(cardsOf({ items: [{ id: "1", term: "件", reading: "jiàn", note: " ", trackStartSec: 3 }, { meaning: "x" }, null] })).toEqual([{ term: "件", reading: "jiàn" }]);
     expect(cardsOf(null)).toEqual([]);
+  });
+});
+
+describe("kết quả mở gần đây", () => {
+  const mk = (n: number) => ({ text: `word ${n}`, lessonId: `L${n}`, lessonTitle: `Lesson ${n}`, anchor: `a${n}` });
+
+  it("kết quả mới mở đứng đầu; mở lại một mục thì nó nhảy lên đầu, không lặp", () => {
+    let list = rememberRecent([], mk(1));
+    list = rememberRecent(list, mk(2));
+    list = rememberRecent(list, mk(1));
+    expect(list.map((h) => h.text)).toEqual(["word 1", "word 2"]);
+  });
+
+  it("chỉ giữ 10 kết quả gần nhất", () => {
+    let list: ReturnType<typeof mk>[] = [];
+    for (let n = 1; n <= 12; n++) list = rememberRecent(list, mk(n));
+    expect(RECENT_MAX).toBe(10);
+    expect(list).toHaveLength(10);
+    expect(list[0]?.text).toBe("word 12");
+    expect(list[9]?.text).toBe("word 3");
+  });
+
+  it("chỉ giữ các trường của mục, bỏ trường lạ (matched…)", () => {
+    const list = rememberRecent([], { ...mk(1), meaning: "m", matched: "name" } as never);
+    expect(list[0]).toEqual({ ...mk(1), meaning: "m" });
+  });
+
+  it("đọc lại từ chuỗi đã lưu; hỏng hay sai dạng thì trả rỗng", () => {
+    expect(readRecent(JSON.stringify([mk(1)]))).toEqual([mk(1)]);
+    expect(readRecent("không phải json")).toEqual([]);
+    expect(readRecent(JSON.stringify({ a: 1 }))).toEqual([]);
+    expect(readRecent(JSON.stringify([{ text: "x" }, mk(2)]))).toEqual([mk(2)]);
+    expect(readRecent(null)).toEqual([]);
   });
 });

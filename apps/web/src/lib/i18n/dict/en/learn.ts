@@ -157,6 +157,8 @@ export const enLearn: PartialDict<typeof viLearn> = {
   "learn.dict.matched.lesson": "matched the lesson name",
   "learn.find.none": "Nothing matches. Try a shorter query.",
   "learn.find.failed": "Search failed. Try again.",
+  "learn.find.recent": "Recently opened",
+  "learn.find.clearRecent": "Clear",
   "learn.home.mockExams": "Mock exams",
   "learn.home.courseDone": "You have completed this course!",
   "learn.home.skillsAria": "Progress by skill — view your skills profile",
