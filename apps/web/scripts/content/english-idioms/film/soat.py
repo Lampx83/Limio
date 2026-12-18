@@ -198,6 +198,15 @@ def expected(key):
     return dict(EXPECT[key], animals=(low, high + len(TOY_ANIMAL.findall(img))))
 
 
+def look_counts(jpeg, tries=3):
+    """Câu hỏi đếm người, con vật. Qwen đôi khi trả không đọc được (đứt giữa chừng): hỏi lại, đừng để một lượt hỏng làm khung đúng đề bị vẽ lại."""
+    seen = {}
+    for _ in range(tries):
+        seen = look(jpeg)
+        if "people" in seen: break
+    return seen
+
+
 def judge(expect, seen):
     """Danh sách chỗ lệch so với kịch bản; rỗng là đạt. Không đọc được câu trả lời cũng là chưa đạt."""
     if "people" not in seen: return ["máy soát không trả lời được"]
@@ -647,7 +656,7 @@ def scale_faults(key, path):
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
-        seen = look(_jpeg(path))
+        seen = look_counts(_jpeg(path))
         problems = judge(expected(key), seen) if key in EXPECT else ([TEXT] if seen.get("text") else [])
         # Câu hỏi chung đọc quá tay với người lớn đội gối (bai643e-den, 14/12/2026): cảnh theo kịch bản không có trẻ em thì bỏ lỗi này.
         if DANGER in problems and children_in(key) is False: problems.remove(DANGER)

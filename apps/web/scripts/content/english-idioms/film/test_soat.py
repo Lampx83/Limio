@@ -392,6 +392,23 @@ class ScanTextTest(unittest.TestCase):
         self.assertEqual(quet_chu.mark(state, ["bai601a-c4"])["bai601a-c4"], {"md5": None, "ok": False, "tries": 2})
 
 
+class LookCountsTest(unittest.TestCase):
+    def setUp(self): self.old = soat.look
+    def tearDown(self): soat.look = self.old
+
+    def test_an_unreadable_answer_is_asked_again_before_the_frame_is_condemned(self):
+        # 18/12/2026: bai620f-den đúng đề nhưng một lượt Qwen trả không đọc được, thế là bị vẽ lại lần thứ 5
+        answers = iter([{}, {"people": 1, "animals": 0}])
+        soat.look = lambda jpeg, question=None: next(answers)
+        self.assertEqual(soat.look_counts(b""), {"people": 1, "animals": 0})
+
+    def test_three_unreadable_answers_in_a_row_are_returned_as_they_are(self):
+        calls = []
+        soat.look = lambda jpeg, question=None: calls.append(1) or {}
+        self.assertEqual(soat.look_counts(b""), {})
+        self.assertEqual(len(calls), 3)
+
+
 class StrictFaultsTest(unittest.TestCase):
     def setUp(self): self.old = (soat.look, soat._jpeg); soat._jpeg = lambda path: b""
     def tearDown(self): soat.look, soat._jpeg = self.old
