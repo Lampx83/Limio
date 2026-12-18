@@ -25,7 +25,7 @@ import { createContentItem, updateContentItem } from "@feedbackme/core-lms";
 import { storageFor } from "../src/lib/storage";
 import { lessonImageKey, lessonTranscriptKey, lessonVideoKey } from "../src/lib/storage-keys";
 import { titlePrefixes, wordsFor } from "./content/english-idioms/auto/lesson-lang";
-import { pictureIntoPlayer } from "./content/english-idioms/video/place";
+import { pictureIntoPlayer, sectionHasAudio } from "./content/english-idioms/video/place";
 
 type Op = { n: number; image?: string; alt?: string; caption?: string; audio?: string };
 
@@ -118,8 +118,12 @@ async function main() {
         }
       }
       if (op.audio) {
-        const u = await upload(op.audio, "video", "video/mp4");
-        if (!html.includes(u)) add += player(u, words.noAudio);
+        // mục đã có thanh phát âm (dù URL khác: tải lại tệp ra URL mới) thì không gắn thêm, kẻo bài có hai audio giống hệt (18/12/2026, bài 176–177)
+        if (sectionHasAudio(html, op.n)) console.log(`  = mục ${op.n}: đã có audio`);
+        else {
+          const u = await upload(op.audio, "video", "video/mp4");
+          if (!html.includes(u)) add += player(u, words.noAudio);
+        }
       }
       if (add) {
         html = html.slice(0, at) + add + html.slice(at);
