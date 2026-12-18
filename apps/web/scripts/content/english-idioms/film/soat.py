@@ -558,11 +558,26 @@ STRICT_FAULTS = {"animal_hands": "con vật có tay người", "body": "tay châ
                  "physics": "người, vật đứng trên không hoặc sai cỡ", "place": "vật không hợp nơi chốn"}
 
 
+# Thầy 18/12/2026 chê 41 ảnh: câu ASK_STRICT bắt 29, trượt tay rời không nối cánh tay, khúc gỗ xuyên cổ chó, ô vuông màu vỡ hình.
+# Câu hẹp này đo trên 41 ảnh bị chê và 26 ảnh người duyệt đã [Đạt] (không ảnh [Đạt] nào bị báo): bắt thêm 4/41. Hai nhóm lỗi khác thử cùng lúc
+# (đồ vật không đúng mô tả, tráo trang phục) báo nhầm 9/26 ảnh đạt hoặc không bắt được ảnh nào nên không đưa vào.
+ASK_FINE = ("You are a very strict picture inspector for a children's cartoon. Look at every character, hand and object, then answer with JSON only: "
+            '{"detached_limb": <true if a hand, arm, foot or leg is not connected to any body, or one hand is doing two things at once (for example holding food and giving a thumbs up)>, '
+            '"through_body": <true if an object, tool, animal or another person passes through or is fused into a person or animal\'s body, or a person\'s legs come out of the wrong place of an object>, '
+            '"glitch": <true if there are coloured squares, pixel blocks, noise or other digital damage anywhere in the picture>, '
+            '"what": "<one short sentence naming the worst mistake, or empty>"}')
+FINE_FAULTS = {"detached_limb": "tay, chân rời hay một tay làm hai việc", "through_body": "đồ vật xuyên người hay dính vào người",
+               "glitch": "hình vỡ: ô vuông, nhiễu số"}
+
+
 def strict_faults(path):
-    """Lỗi vẽ của một khung theo ASK_STRICT; rỗng là quay được."""
-    seen = look(_jpeg(path), ASK_STRICT)
+    """Lỗi vẽ của một khung theo ASK_STRICT và ASK_FINE; rỗng là quay được."""
+    jpeg = _jpeg(path)
+    seen, fine = look(jpeg, ASK_STRICT), look(jpeg, ASK_FINE)
     faults = [label for name, label in STRICT_FAULTS.items() if seen.get(name) is True]
-    return faults + ([f"máy soát: {seen['what']}"] if faults and seen.get("what") else [])
+    faults += [label for name, label in FINE_FAULTS.items() if fine.get(name) is True]
+    what = seen.get("what") if any(seen.get(n) is True for n in STRICT_FAULTS) else fine.get("what")
+    return faults + ([f"máy soát: {what}"] if faults and what else [])
 
 
 # Thầy 17/12/2026 (bai618f-c3): «kích thước 2 người ko ổn, một người to như khổng lồ (bà), cháu Rosie quá bé… ảnh nên check kích thước nhân vật cho kỹ,

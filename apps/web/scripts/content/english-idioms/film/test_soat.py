@@ -404,6 +404,18 @@ class StrictFaultsTest(unittest.TestCase):
         soat.look = lambda jpeg, question=None: {"animal_hands": False, "body": False, "objects": False, "physics": False, "place": False, "what": ""}
         self.assertEqual(soat.strict_faults("x"), [])
 
+    def test_the_fine_question_catches_loose_hands_fused_objects_and_digital_damage(self):
+        # thầy chê 18/12/2026: tay rời không nối cánh tay, khúc gỗ xuyên cổ chó, ô vuông màu vỡ hình; câu hỏi riêng bắt thêm 4/41 ảnh, 0/26 ảnh đã [Đạt] bị báo nhầm
+        clean = {"animal_hands": False, "body": False, "objects": False, "physics": False, "place": False, "what": ""}
+        fine = {"detached_limb": True, "through_body": False, "glitch": True, "what": "colored pixel blocks on the grass"}
+        soat.look = lambda jpeg, question=None: fine if question == soat.ASK_FINE else clean
+        self.assertEqual(soat.strict_faults("x"), ["tay, chân rời hay một tay làm hai việc", "hình vỡ: ô vuông, nhiễu số", "máy soát: colored pixel blocks on the grass"])
+
+    def test_a_clean_answer_to_the_fine_question_adds_nothing(self):
+        clean = {"animal_hands": False, "body": False, "objects": False, "physics": False, "place": False, "what": ""}
+        soat.look = lambda jpeg, question=None: {"detached_limb": False, "through_body": False, "glitch": False, "what": ""} if question == soat.ASK_FINE else clean
+        self.assertEqual(soat.strict_faults("x"), [])
+
 
 class ScaleTest(unittest.TestCase):
     """Thầy 17/12/2026 (bai618f-c3): bà to như khổng lồ, Rosie quá bé; ảnh phải qua soát kích thước trước khi quay."""
