@@ -1,7 +1,7 @@
 // Chạy: npx vitest run scripts/content/english-idioms/video/place.test.ts
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { bookFiles, introVideo, lessonNumber, pictureIntoPlayer, placeSome, placeVideos, type Film } from "./place";
+import { bookFiles, introVideo, lessonNumber, pictureIntoPlayer, placeSome, placeVideos, sectionHasAudio, type Film } from "./place";
 
 const section = (n: number, idiom: string, inside: string) => `<h3 id="muc-${n}-x" style="a">${n}. ${idiom}</h3>${inside}<p style="b"><audio src="/a${n}"></audio></p>`;
 const figure = (n: number) => `<figure style="margin:1rem 0"><img src="/img/${n}.webp" alt="Illustration: ${n}" loading="lazy" style="c"></figure>`;
@@ -117,4 +117,11 @@ test("placeSome: thành ngữ không thấy trong bài thì báo thiếu chứ k
 test("placeSome: tên có dấu nháy kiểu web và kiểu kịch bản vẫn khớp", () => {
   const { placed } = placeSome(lesson, [{ key: "bai002c", idiom: "5 o'clock shadow", url: "/v", track: "/t", poster: "/p" }]);
   assert.deepEqual(placed, ["bai002c"]);
+});
+
+test("mục đã có thanh phát âm thì không gắn thêm (18/12/2026: bài 176, 177 có hai audio giống hệt vì lần gắn thứ hai tải lại tệp, ra đường dẫn mới)", () => {
+  const html = `<p>head</p>${section(1, "fifth wheel", figure(1))}${section(2, "one over the eight", figure(2)).replace(/<p style="b">.*<\/p>$/, "")}<h2 id="muc-on-nhanh">Review</h2><audio src="/other"></audio>`;
+  assert.equal(sectionHasAudio(html, 1), true);
+  assert.equal(sectionHasAudio(html, 2), false, "audio của phần sau không tính cho mục này");
+  assert.equal(sectionHasAudio(html, 3), false);
 });

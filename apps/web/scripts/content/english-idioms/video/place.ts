@@ -32,6 +32,15 @@ function withPlayer(part: string, film: Film, k: number, allowBare: boolean): st
     : `${part.slice(0, title)}<figure style="margin:1rem 0">${player}</figure>${part.slice(title)}`;
 }
 
+/** Mục thành ngữ số `n` (từ tiêu đề `muc-n-` tới tiêu đề kế tiếp) đã có thanh phát âm chưa. */
+export function sectionHasAudio(html: string, n: number): boolean {
+  const start = html.search(new RegExp(`<h3[^>]*id="muc-${n}-`));
+  if (start < 0) return false;
+  const rest = html.slice(start + 3);
+  const end = rest.search(/<h[23]\b/);
+  return /<audio\b/.test(end < 0 ? rest : rest.slice(0, end));
+}
+
 const sections = (html: string) => html.split(/(?=<h3 id="muc-\d-)/);
 
 /** `allowBare`: mục chưa có tranh thì chèn video ngay dưới tiêu đề và lấy ảnh bìa video làm tranh (bài mới, ảnh còn đang sinh). */
