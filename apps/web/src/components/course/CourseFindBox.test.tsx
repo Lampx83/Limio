@@ -22,6 +22,7 @@ afterEach(() => {
   act(() => root.unmount());
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  localStorage.clear();
   document.body.innerHTML = "";
 });
 
@@ -100,5 +101,38 @@ describe("CourseFindBox", () => {
     expect(closeDrawer).toHaveBeenCalledTimes(1);
     await act(async () => void host.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
     expect(closeDrawer).toHaveBeenCalledTimes(2);
+  });
+  it("bấm mở một kết quả thì nhớ lại; lần sau ô còn trống sẽ hiện các kết quả mở gần đây", async () => {
+    vi.stubGlobal("fetch", answer([hit, { ...hit, text: "lend an ear", anchor: "muc-2-lend-an-ear" }]));
+    await mount();
+    expect(host.textContent).not.toContain("Vừa mở gần đây");
+    await type("spill");
+    await act(async () => void host.querySelector("li a")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
+    await act(async () => root.unmount());
+    root = createRoot(host);
+    await mount();
+    expect(host.textContent).toContain("Vừa mở gần đây");
+    expect(host.querySelector("li a")!.getAttribute("href")).toBe("/learn/english-idioms/lessons/L1#muc-1-spill-the-tea");
+    await type("spill");
+    expect(host.textContent).not.toContain("Vừa mở gần đây");
+  });
+
+  it("Enter tới kết quả đầu cũng được nhớ; mỗi khoá nhớ riêng", async () => {
+    vi.stubGlobal("fetch", answer([hit]));
+    await mount();
+    await type("spill");
+    await act(async () => void host.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+    expect(JSON.parse(localStorage.getItem("limio:recent-finds:c1")!)).toHaveLength(1);
+    expect(localStorage.getItem("limio:recent-finds:c2")).toBeNull();
+  });
+
+  it("nút Xoá làm trống danh sách gần đây", async () => {
+    localStorage.setItem("limio:recent-finds:c1", JSON.stringify([hit]));
+    vi.stubGlobal("fetch", answer([]));
+    await mount();
+    expect(host.querySelectorAll("li")).toHaveLength(1);
+    await act(async () => void host.querySelector<HTMLButtonElement>("button[data-clear-recent]")!.click());
+    expect(host.querySelectorAll("li")).toHaveLength(0);
+    expect(localStorage.getItem("limio:recent-finds:c1")).toBeNull();
   });
 });

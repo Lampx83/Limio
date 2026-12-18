@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { canSearch, lessonHref, type Found as Hit } from "@/lib/courseFind";
+import { canSearch, lessonHref, readRecent, rememberRecent, type Found as Hit, type Heading } from "@/lib/courseFind";
 import { useCloseLessonDrawer } from "@/components/language/LessonFrameContext";
 import { useT } from "@/lib/i18n/client";
 
 type Answer = { query: string; results: Hit[] } | { query: string; failed: true };
 
-/** Ô tra từ của khoá: gõ từ, phiên âm hay nghĩa, bấm kết quả hoặc Enter để tới đúng mục trong bài. */
+/** Ô tra từ của khoá: gõ từ, phiên âm hay nghĩa, bấm kết quả hoặc Enter để tới đúng mục trong bài.
+ *  10 kết quả người học đã mở gần nhất được nhớ ở máy (theo khoá) và hiện lại khi ô còn trống. */
 export default function CourseFindBox({ courseId, slug }: { courseId: string; slug: string }) {
   const t = useT();
   const router = useRouter();
@@ -18,6 +19,30 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<Answer | null>(null);
   const asked = query.trim();
+  const storeKey = `limio:recent-finds:${courseId}`;
+  const [recent, setRecent] = useState<Heading[]>([]);
+
+  useEffect(() => {
+    try {
+      setRecent(readRecent(localStorage.getItem(storeKey)));
+    } catch {
+      setRecent([]); // trình duyệt chặn lưu trữ: bỏ qua, tra từ vẫn dùng được
+    }
+  }, [storeKey]);
+
+  const remember = (h: Heading) => {
+    const next = rememberRecent(recent, h);
+    setRecent(next);
+    try {
+      localStorage.setItem(storeKey, JSON.stringify(next));
+    } catch {}
+  };
+  const forget = () => {
+    setRecent([]);
+    try {
+      localStorage.removeItem(storeKey);
+    } catch {}
+  };
 
   useEffect(() => {
     if (!canSearch(asked)) return;
@@ -39,7 +64,7 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
 
   const current = canSearch(asked) ? found : null;
   const results = current && "results" in current ? current.results : [];
-  const href = (h: Hit) => lessonHref(slug, h);
+  const href = (h: Heading) => lessonHref(slug, h);
 
   return (
     <form
@@ -48,6 +73,7 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
       onSubmit={(e) => {
         e.preventDefault();
         if (current?.query !== asked || !results[0]) return;
+        remember(results[0]);
         closeDrawer();
         router.push(href(results[0]));
       }}
@@ -76,7 +102,14 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
           <ul className="card mt-2 max-h-96 overflow-y-auto !p-1">
             {results.map((h) => (
               <li key={`${h.lessonId}#${h.anchor}#${h.text}`}>
-                <Link href={href(h)} onClick={closeDrawer} className="block rounded-lg px-3 py-2 transition-colors hover:bg-brand-soft">
+                <Link
+                  href={href(h)}
+                  onClick={() => {
+                    remember(h);
+                    closeDrawer();
+                  }}
+                  className="block rounded-lg px-3 py-2 transition-colors hover:bg-brand-soft"
+                >
                   <span className="block text-sm font-semibold">
                     {h.text} {h.reading && <span className="font-normal text-muted">{h.reading}</span>}
                   </span>
@@ -86,6 +119,29 @@ export default function CourseFindBox({ courseId, slug }: { courseId: string; sl
               </li>
             ))}
           </ul>
+        )}
+        {!canSearch(asked) && recent.length > 0 && (
+          <section className="mt-3" aria-label={t("learn.find.recent")}>
+            <div className="flex items-center justify-between px-1">
+              <h3 className="text-meta font-semibold text-muted">{t("learn.find.recent")}</h3>
+              <button type="button" data-clear-recent onClick={forget} className="link text-xs">
+                {t("learn.find.clearRecent")}
+              </button>
+            </div>
+            <ul className="card mt-1 max-h-96 overflow-y-auto !p-1">
+              {recent.map((h) => (
+                <li key={`${h.lessonId}#${h.anchor}#${h.text}`}>
+                  <Link href={href(h)} onClick={() => { remember(h); closeDrawer(); }} className="block rounded-lg px-3 py-2 transition-colors hover:bg-brand-soft">
+                    <span className="block text-sm font-semibold">
+                      {h.text} {h.reading && <span className="font-normal text-muted">{h.reading}</span>}
+                    </span>
+                    {h.meaning && <span className="block text-sm text-muted">{h.meaning}</span>}
+                    <span className="block text-xs text-faint">{h.lessonTitle}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </form>
