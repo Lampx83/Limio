@@ -29,11 +29,21 @@ const nextConfig = {
   },
   serverExternalPackages: ["@prisma/client", "bcryptjs", "sharp"],
   outputFileTracingRoot: resolve(__dirname, "../../"),
-  // NOTE: outputFileTracingIncludes is intentionally omitted.
-  // A glob over node_modules/**  in a pnpm workspace (with its large
-  // virtual store) exhausts the Node.js heap during "Collecting build
-  // traces".  The Prisma query engine binary is instead copied into the
-  // image explicitly by the `prisma-engine` stage in the Dockerfile.
+  // pdfkit (dùng bởi @react-pdf/renderer) nạp phông chuẩn bằng
+  // createRequire(import.meta.url)("#standard-fonts/…") nên bước dò file của
+  // Next bỏ sót; thiếu chúng thì route chứng nhận PDF lỗi ngay khi nạp trên bản
+  // standalone (dev vẫn chạy vì có đủ node_modules).
+  //
+  // Lấy cả thư mục con chunks/ vì các file phông require tiếp sang đó.
+  //
+  // Giữ glob HẸP như dưới: glob node_modules/** trong pnpm workspace làm hết
+  // heap Node ở bước "Collecting build traces". Prisma query engine vì thế được
+  // chép riêng ở stage `prisma-engine` trong Dockerfile.
+  outputFileTracingIncludes: {
+    "/api/certificates/**": [
+      "../../node_modules/.pnpm/pdfkit@*/node_modules/pdfkit/js/standard-fonts/**/*.cjs",
+    ],
+  },
 };
 
 // Upload source map lên Sentry chỉ khi có SENTRY_AUTH_TOKEN (+ SENTRY_ORG /
