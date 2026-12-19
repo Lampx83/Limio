@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Inter, Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 import AppHeader from "@/components/AppHeader";
@@ -29,28 +29,39 @@ import {
   absoluteUrl,
 } from "@/lib/seo";
 
-const inter = Inter({
-  subsets: ["latin", "vietnamese"],
+// Mọi font lưu sẵn trong repo (giấy phép OFL đi kèm, đã cắt còn latin + tiếng Việt), không dùng next/font/google: lúc build
+// Google thỉnh thoảng trả đường dẫn không có đuôi .woff2 và build hỏng (19/12/2026 hỏng hai lượt liền). Có test chặn.
+// Tên font phải đúng là "Inter" vì globals.css và tailwind.config.ts gọi thẳng tên này.
+const inter = localFont({
+  src: "../assets/fonts/Inter-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
   variable: "--font-inter",
+  declarations: [{ prop: "font-family", value: "Inter" }],
 });
 
 // Font tròn, mềm cho tagline "Learn in Flow" / "Teach in Flow" ở header.
-const nunito = Nunito({
-  subsets: ["latin", "vietnamese"],
+const nunito = localFont({
+  src: [
+    { path: "../assets/fonts/Nunito-400.woff2", weight: "400", style: "normal" },
+    { path: "../assets/fonts/Nunito-400-italic.woff2", weight: "400", style: "italic" },
+  ],
   display: "swap",
-  weight: ["400"],
-  style: ["normal", "italic"],
   variable: "--font-script",
 });
 
 // Font của slide Limio-Live (không chân, thiết kế riêng cho dấu tiếng Việt). preload: false để
 // các trang khác không phải tải; trình duyệt chỉ nạp file font khi một slide dùng đến. Tiêu đề slide cũng dùng font này ở
 // mọi giao diện: Lexend (từng dùng cho tiêu đề nền tối) vẽ sai Đ, đ, ạ, ộ ở độ đậm 800.
-const slideBody = Be_Vietnam_Pro({
-  subsets: ["latin", "vietnamese"],
+const slideBody = localFont({
+  src: [
+    { path: "../components/lesson/fonts/BeVietnamPro-400.woff2", weight: "400", style: "normal" },
+    { path: "../components/lesson/fonts/BeVietnamPro-600.woff2", weight: "600", style: "normal" },
+    { path: "../components/lesson/fonts/BeVietnamPro-700.woff2", weight: "700", style: "normal" },
+    { path: "../components/lesson/fonts/BeVietnamPro-800.woff2", weight: "800", style: "normal" },
+  ],
   display: "swap",
-  weight: ["400", "600", "700", "800"],
   variable: "--font-bvp",
   preload: false,
 });

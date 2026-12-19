@@ -4,7 +4,7 @@ import Link from "next/link";
 import { normalizeGameTheme } from "@/lib/gameshow/themes";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Baloo_2 } from "next/font/google";
+import localFont from "next/font/local";
 import { apiUrl, shareUrl } from "@/lib/apiUrl";
 import { AVATARS } from "@/lib/gameshow/avatars";
 import { computeTeamStandings, emojiForColorKey, teamColorClasses } from "@/lib/gameshow/teams";
@@ -25,7 +25,13 @@ import { BarChart3, ChevronUp, ChevronDown, Minus, Flame, Check, Trophy, Play, U
 
 // Font bo tròn, vui mắt, có subset tiếng Việt — chỉ dùng cho tên người chơi
 // trên màn host (chiếu lên máy chiếu nên cần to, dễ nhận, có cá tính).
-const playerNameFont = Baloo_2({ subsets: ["vietnamese", "latin"], weight: ["700", "800"] });
+const playerNameFont = localFont({
+  src: [
+    { path: "../../../../assets/fonts/Baloo2-700.woff2", weight: "700", style: "normal" },
+    { path: "../../../../assets/fonts/Baloo2-800.woff2", weight: "800", style: "normal" },
+  ],
+  display: "swap",
+});
 
 const QRCode = dynamic(() => import("qrcode.react").then((mod) => mod.QRCodeSVG), {
   ssr: false,

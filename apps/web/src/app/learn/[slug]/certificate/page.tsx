@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import { LimioLearningLogo } from "@/components/BrandIcons";
 import { prisma } from "@feedbackme/db";
 import { getCertificateEligibility, isUserEnrolled, issueCertificate } from "@feedbackme/core-lms";
@@ -22,7 +22,13 @@ export const dynamic = "force-dynamic";
 
 // Cùng font với bản PDF (xem apps/web/src/lib/certificatePdf.tsx) — chỉ áp
 // riêng cho khối chứng nhận, không đổi font toàn trang (page vẫn Inter).
-const roboto = Roboto({ subsets: ["latin", "vietnamese"], weight: ["400", "700"] });
+const roboto = localFont({
+  src: [
+    { path: "../../../../assets/fonts/Roboto-400.woff2", weight: "400", style: "normal" },
+    { path: "../../../../assets/fonts/Roboto-700.woff2", weight: "700", style: "normal" },
+  ],
+  display: "swap",
+});
 
 export default async function CertificatePage(
   props: {
