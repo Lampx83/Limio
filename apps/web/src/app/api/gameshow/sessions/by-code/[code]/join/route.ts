@@ -26,7 +26,9 @@ export async function POST(req: Request, props: { params: Promise<{ code: string
   const userId = session?.user?.id ?? null;
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const rl = await rateLimit(`gameshow:join:${ip}`, 10, 60_000);
+  // Cả hội trường chung Wi-Fi thì chung một IP, nên trần mỗi phút bằng sức chứa tối đa của phòng và tính riêng từng
+  // phòng: đủ để cả phòng vào cùng lúc, vẫn chặn được một máy bơm người ảo vào phòng.
+  const rl = await rateLimit(`gameshow:join:${params.code.toUpperCase()}:${ip}`, MAX_PARTICIPANTS_PER_SESSION, 60_000);
   if (!rl.ok) {
     return Response.json({ error: "rate_limited" }, { status: 429 });
   }
