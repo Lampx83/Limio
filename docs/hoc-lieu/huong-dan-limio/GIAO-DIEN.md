@@ -932,6 +932,17 @@ cảnh báo học viên bị ngắt.
 được nhớ theo trình duyệt của thầy/cô. Với slide Word Cloud trong bài giảng, hộp sửa slide có dòng **"Cách hiện
 trên màn chiếu"** với 4 kiểu đó, lưu theo từng slide, và khung xem trước dùng từ mẫu.
 
+**Gameshow — phiên đã chơi** (`/instructor/gameshow/sessions`). Trang "Tạo Gameshow" có nút **"Phiên đã chơi"** ở góc
+phải: danh sách các phiên mình đã tổ chức, mới nhất trước (phiên chưa bấm bắt đầu không hiện; phiên bỏ dở có nhãn
+"Chưa kết thúc"). Bấm một phiên để xem **"Xếp hạng"** đủ mọi người chơi, **"Xếp hạng đội"** nếu chơi theo đội, và
+**"Từng câu"** (số người chọn mỗi phương án, tỉ lệ đúng trên số người có trả lời); nút **"Xuất Excel"** tải kết quả
+gồm cả phương án từng người đã chọn. Màn host khi kết thúc có nút **"Xem kết quả chi tiết"** dẫn thẳng tới trang này.
+Chỉ người tạo phiên xem được; chưa xoá được phiên đã chơi.
+
+**Gameshow — phóng to mã QR.** Ở phòng chờ, bấm vào mã QR (dòng nhắc "Bấm mã QR để phóng to") để chiếu mã cỡ lớn kèm mã
+phòng và đường link cho cả hội trường quét; bấm ra ngoài, nút đóng hoặc Esc để thu lại. Dùng được cả khi đang toàn màn
+hình.
+
 **Gameshow — toàn màn hình.** Màn host có nút tròn cạnh nút loa (nhãn "Toàn màn hình" / "Thoát toàn màn hình"),
 bấm để phóng sân chơi kín màn chiếu; bấm lại hoặc nhấn Esc để thoát. Trình duyệt không hỗ trợ (như Safari trên
 iPhone) thì không hiện nút.

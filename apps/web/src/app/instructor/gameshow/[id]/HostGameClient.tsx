@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { normalizeGameTheme } from "@/lib/gameshow/themes";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
@@ -16,6 +17,7 @@ import { useFlipList } from "@/lib/gameshow/useFlipList";
 import { useCountUp } from "@/lib/gameshow/useCountUp";
 import { SOUND_TOGGLE_ATTR, useGameshowSound } from "@/lib/gameshow/useGameshowSound";
 import { CircularTimer } from "@/components/gameshow/CircularTimer";
+import QrZoom from "@/components/ui/QrZoom";
 import { Podium } from "@/components/gameshow/Podium";
 import { OptionCard, OPTION_LETTERS } from "@/components/gameshow/OptionCard";
 import { RankBadge, initials, avatarGradient } from "@/components/gameshow/RankBadge";
@@ -468,13 +470,24 @@ export default function HostGameClient({ sessionId, theme }: { sessionId: string
                 teamStandings={teamStandings}
               />
             </div>
-            <a
-              href="/instructor/gameshow/new"
-              className="gs-btn-3d mt-8 inline-block rounded-2xl bg-white px-6 py-3 text-sm font-bold text-fuchsia-700 hover:bg-white/90"
-              style={{ ["--gs-btn-shadow" as string]: "#701a75" }}
-            >
-              ← Về danh sách Gameshow
-            </a>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {/* Kết thúc ngay từ phòng chờ thì chưa có câu nào được chơi nên không có kết quả để xem. */}
+              {snap.currentQuestionStartedAt != null && (
+                <Link
+                  href={`/instructor/gameshow/sessions/${sessionId}`}
+                  className="gs-btn-3d inline-block rounded-2xl bg-white px-6 py-3 text-sm font-bold text-fuchsia-700 hover:bg-white/90"
+                  style={{ ["--gs-btn-shadow" as string]: "#701a75" }}
+                >
+                  Xem kết quả chi tiết
+                </Link>
+              )}
+              <Link
+                href="/instructor/gameshow/new"
+                className="inline-block rounded-2xl border border-white/40 px-6 py-3 text-sm font-bold text-white hover:bg-white/10"
+              >
+                Tạo Gameshow mới
+              </Link>
+            </div>
           </div>
         )}
       </div>
@@ -517,14 +530,14 @@ function LobbyView({
   return (
     <div className="mt-6 space-y-4">
       {/* Thanh vào phòng — hướng dẫn | mã PIN + copy | QR, ngang hàng kiểu Kahoot */}
-      <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-5 text-indigo-950 shadow-[0_20px_50px_-15px_rgb(60_10_100/0.6)] sm:flex-row sm:justify-center sm:gap-8 sm:p-6">
+      <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-5 text-indigo-950 shadow-[0_20px_50px_-15px_rgb(60_10_100/0.6)] sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 sm:p-6">
         <div className="text-center sm:text-left">
           <p className="text-base font-medium text-slate-500">Học viên tham gia tại</p>
           <p className="max-w-[22rem] truncate text-lg font-bold text-fuchsia-700">{joinUrl}</p>
-          <p className="mt-0.5 text-base text-slate-500">hoặc quét mã QR bên cạnh</p>
+          <p className="mt-0.5 text-base text-slate-500">hoặc quét mã QR</p>
         </div>
 
-        <div className="hidden h-14 w-px bg-slate-200 sm:block" />
+        <div className="hidden h-14 w-px bg-slate-200 xl:block" />
 
         <div className="flex flex-col items-center gap-1">
           <p className="text-base font-semibold uppercase tracking-widest text-slate-500">
@@ -543,11 +556,16 @@ function LobbyView({
           {pinCopied && <span className="text-base font-semibold text-emerald-600">Đã copy!</span>}
         </div>
 
-        <div className="hidden h-14 w-px bg-slate-200 sm:block" />
+        <div className="hidden h-14 w-px bg-slate-200 xl:block" />
 
         {joinUrl && (
-          <div className="flex-none rounded-lg border border-slate-200 p-1.5">
-            <QRCode value={joinUrl} size={128} />
+          <div className="flex flex-none flex-col items-center gap-1">
+            <QrZoom url={joinUrl} title="Quét mã để vào phòng" code={code}>
+              <span className="block rounded-lg border border-slate-200 p-1.5 transition-colors hover:border-fuchsia-400">
+                <QRCode value={joinUrl} size={128} />
+              </span>
+            </QrZoom>
+            <p className="text-sm text-slate-500">Bấm mã QR để phóng to</p>
           </div>
         )}
       </div>

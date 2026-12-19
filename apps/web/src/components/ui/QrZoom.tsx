@@ -35,6 +35,17 @@ export default function QrZoom({
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState(480);
   const [copied, setCopied] = useState<"ok" | "failed" | null>(null);
+  // Khi một khung đang toàn màn hình (vd. sân chơi Gameshow trên máy chiếu), trình duyệt chỉ vẽ phần nằm TRONG khung
+  // đó, nên popup phải gắn vào khung ấy chứ không phải body. Thoát toàn màn hình lúc đang mở thì chuyển về body.
+  const [container, setContainer] = useState<Element | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const sync = () => setContainer(document.fullscreenElement ?? document.body);
+    sync();
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -77,7 +88,7 @@ export default function QrZoom({
       {/* Portal ra body: cha nào có transform/filter (vd. `animate-fade-in-up` của
           JoinQrCard) sẽ thành khung chứa cho `fixed`, nhốt popup trong ô QR nhỏ. */}
       {open &&
-        typeof document !== "undefined" &&
+        container &&
         createPortal(
           <div
             role="dialog"
@@ -138,7 +149,7 @@ export default function QrZoom({
               </div>
             )}
           </div>,
-          document.body,
+          container,
         )}
     </>
   );

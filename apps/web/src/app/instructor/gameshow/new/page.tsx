@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Gamepad2 } from "lucide-react";
+import { Gamepad2, History } from "lucide-react";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import { snapshotGameshowParticipants } from "@/lib/planSnapshot";
@@ -67,14 +68,20 @@ export default async function NewGameshowPage() {
 
   return (
     <main className="w-full py-4">
-      <div className="flex items-center gap-3">
-        <span className="tool-icon"><Gamepad2 size={20} strokeWidth={1.75} /></span>
-        <div>
-          <h1 className="tool-title">Tạo Gameshow</h1>
-          <p className="tool-subtitle">
-            Chọn nguồn câu hỏi. Học viên tham gia bằng mã, không cần đăng nhập.
-          </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="tool-icon"><Gamepad2 size={20} strokeWidth={1.75} /></span>
+          <div>
+            <h1 className="tool-title">Tạo Gameshow</h1>
+            <p className="tool-subtitle">
+              Chọn nguồn câu hỏi. Học viên tham gia bằng mã, không cần đăng nhập.
+            </p>
+          </div>
         </div>
+        <Link href="/instructor/gameshow/sessions" className="tool-action">
+          <History size={16} strokeWidth={1.75} aria-hidden="true" />
+          Phiên đã chơi
+        </Link>
       </div>
       <NewGameshowClient quizzes={eligible} questionSets={eligibleSets} maxParticipants={maxParticipants} />
     </main>
