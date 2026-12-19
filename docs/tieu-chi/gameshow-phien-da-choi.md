@@ -43,3 +43,8 @@ Bảng xếp hạng của màn hình chủ trò đọc từ bộ nhớ tạm, h�
 - Cả hội trường chung một mạng (một IP) vào cùng phút vẫn được: trần mỗi phút bằng sức chứa tối đa của phòng (300), tính riêng từng phòng.
 - Ở phòng chờ, bấm mã QR thì mã hiện cỡ lớn kèm mã phòng và đường link; đóng bằng nút, bấm nền hoặc Esc.
 - Đang toàn màn hình thì lớp phóng to vẫn hiện (gắn vào khung toàn màn hình, không gắn vào `body`).
+
+## AC6 — Phòng 300 người trả lời cùng lúc (bổ sung 19/12/2026)
+
+- Bảng điểm trong lúc trả lời được gộp, phát tối đa một lần mỗi 2 giây cho mỗi phòng, và lần phát cuối có đủ điểm của mọi người đã trả lời.
+- Đo trên máy phát triển (3 tiến trình web, 300 người trả lời trong 10 giây): thời gian chờ p95 từ 6.230 ms xuống 67 ms, dữ liệu gửi mỗi câu từ 3,3 GB xuống 74 MB.

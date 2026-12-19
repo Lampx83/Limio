@@ -41,6 +41,8 @@ export type LiveEvent =
   | { type: "game.ended"; leaderboard: LiveParticipant[]; teamStandings?: TeamStanding[] };
 
 const TTL_SEC = 24 * 60 * 60;
+/** Bảng điểm trong lúc trả lời được phát tối đa một lần mỗi nhịp này. */
+export const LEADERBOARD_TICK_MS = 2_000;
 
 export const gameChannel = (sessionId: string) => `game:${sessionId}`;
 const kParticipantIds = (sessionId: string) => `game:${sessionId}:participantIds`;
@@ -188,7 +190,7 @@ export async function publishAnswerReceived(
   });
 }
 
-/** Cộng điểm + streak vào Hash sống, publish leaderboard mới nhất. */
+/** Cộng điểm + streak vào Hash sống, rồi hẹn phát bảng điểm (gộp theo nhịp). */
 export async function applyScore(
   sessionId: string,
   participantId: string,
@@ -202,7 +204,23 @@ export async function applyScore(
   if (isCorrect) pipe.hincrby(key, "streak", 1);
   else pipe.hset(key, "streak", "0");
   await pipe.exec();
+  await scheduleLeaderboardPublish(sessionId);
+}
 
+/**
+ * Gộp cập nhật bảng điểm: mỗi lần phát là CẢ bảng điểm gửi tới MỌI máy trong phòng, nên phát theo từng câu trả lời thì
+ * phòng 300 người sinh ra hàng GB dữ liệu mỗi câu hỏi. Người trả lời đầu tiên giữ khoá và phát sau một nhịp; ai trả lời
+ * trong nhịp đó đã ghi điểm vào Redis trước khi khoá hết hạn nên đều có mặt trong lần phát.
+ */
+async function scheduleLeaderboardPublish(sessionId: string): Promise<void> {
+  const acquired = await getRedis().set(`game:${sessionId}:leaderboardTick`, "1", "PX", LEADERBOARD_TICK_MS, "NX");
+  if (!acquired) return;
+  setTimeout(() => {
+    publishLeaderboard(sessionId).catch((e) => console.error("[gameshow] phát bảng điểm lỗi", e));
+  }, LEADERBOARD_TICK_MS);
+}
+
+async function publishLeaderboard(sessionId: string): Promise<void> {
   const leaderboard = await getSessionSnapshot(sessionId);
   const teamStandings = await getTeamStandings(sessionId, leaderboard);
   await publishToGame(sessionId, {
