@@ -17,6 +17,7 @@ import {
   submitAttempt,
   QuizError,
 } from "../";
+import { MAX_RESPONSE_TIME_MS } from "../attempts";
 
 const BASE = "http://localhost:3000";
 
@@ -590,6 +591,39 @@ describe("B12 — thời gian thật của từng câu", () => {
       expect(row.confidence).toBe(5);
       expect(await answeredEvents(learnerId, att.attemptId)).toBe(2);
     });
+  });
+
+  it("lượt mở dở từ hơn 24,8 ngày trước vẫn lưu và nộp được (cột INT4 không chứa nổi số thật)", async () => {
+    const { learnerId, quizId, questionIds } = await setup("b12-old-attempt");
+    const att = await startAttempt(learnerId, quizId);
+    const correct = await getOptionId(questionIds[0]!, "2");
+    const days69 = 69 * 24 * 60 * 60 * 1000;
+    await prisma.quizAttempt.update({
+      where: { id: att.attemptId },
+      data: { startedAt: new Date(Date.now() - days69) },
+    });
+
+    await submitAnswer(learnerId, att.attemptId, {
+      questionId: questionIds[0]!,
+      response: [correct],
+      latencyMs: 40,
+    });
+
+    const row = await prisma.answerResponse.findFirstOrThrow({
+      where: { attemptId: att.attemptId, questionId: questionIds[0]! },
+    });
+    expect(row.isCorrect).toBe(true);
+    expect(row.latencyMs).toBe(40);
+    expect(row.responseTimeMs).toBe(MAX_RESPONSE_TIME_MS);
+
+    // Sự kiện là JSON nên giữ được số thật, không bị trần của cột.
+    const event = await prisma.learningEvent.findFirstOrThrow({
+      where: { userId: learnerId, eventType: LearningEventType.QuizQuestionAnswered },
+    });
+    expect((event.payload as { responseTimeMs: number }).responseTimeMs).toBeGreaterThanOrEqual(days69);
+
+    const res = await submitAttempt(learnerId, att.attemptId);
+    expect(res.correctCount).toBe(1);
   });
 
   it("từ chối latencyMs âm hoặc quá trần hai tiếng", async () => {

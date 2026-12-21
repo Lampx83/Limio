@@ -58,6 +58,16 @@ const MatchPair = z.object({
 export const MAX_LATENCY_MS = 2 * 60 * 60 * 1000;
 
 /**
+ * Trần của cột `AnswerResponse.responseTimeMs` (INT4), khoảng 24,8 ngày.
+ *
+ * Quiz không giới hạn giờ thì lượt làm dở được mở lại vô thời hạn. Quá mốc này số
+ * mili-giây tính từ đầu lượt tràn cột, và MỌI lần lưu đáp án của lượt đó đều lỗi: người
+ * học thấy "Chưa lưu được" mãi mà không có cách nào thoát. Dòng nào mang đúng giá trị này
+ * nghĩa là "từ 24,8 ngày trở lên"; số thật nằm ở sự kiện `quiz.question.answered`.
+ */
+export const MAX_RESPONSE_TIME_MS = 2_147_483_647;
+
+/**
  * Khoảng ân hạn sau khi hết giờ mà máy chủ vẫn nhận đáp án, tính bằng giây.
  * Đủ để một lượt nộp gồm hàng chục lời gọi mạng đi hết, không đủ để làm thêm.
  */
@@ -247,6 +257,7 @@ export async function submitAnswer(
   // hỏng dữ liệu cũ một cách lặng lẽ. Thời gian thật của từng câu nằm ở
   // `latencyMs` — cột mới, nullable.
   const responseTimeMs = answeredAt.getTime() - attempt.startedAt.getTime();
+  const storedResponseTimeMs = Math.min(responseTimeMs, MAX_RESPONSE_TIME_MS);
 
   // Thời gian riêng một câu không thể dài hơn cả lượt làm bài. Khai dài hơn
   // nghĩa là máy khách tính sai hoặc cố tình — bỏ hẳn số đó thay vì kẹp về mức
@@ -303,7 +314,7 @@ export async function submitAnswer(
       isCorrect: evalResult.isCorrect,
       needsGrading: evalResult.needsGrading ?? false,
       confidence: parsed.data.confidence ?? null,
-      responseTimeMs,
+      responseTimeMs: storedResponseTimeMs,
       latencyMs,
       revisionCount: 0,
       answeredAt,
@@ -314,7 +325,7 @@ export async function submitAnswer(
       needsGrading: evalResult.needsGrading ?? false,
       manualScore: null,
       confidence: parsed.data.confidence ?? null,
-      responseTimeMs,
+      responseTimeMs: storedResponseTimeMs,
       latencyMs,
       // Sửa lại đáp án là một tín hiệu khác hẳn trả lời một phát ăn ngay,
       // nhất là khi ghép với độ tự tin. Đếm lần sửa vì bản thân đáp án cũ bị
