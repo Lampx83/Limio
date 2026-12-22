@@ -7,6 +7,9 @@ Chạy trong container limio-idiom-media trên 224 (ve-tu.sh gọi từ cron). C
 ảnh đạt là <thư mục>/anh/<id>.webp, ảnh bị loại đổi tên (không xoá). Hỏng TRIES lần liền thì nghỉ REST giây rồi vẽ tiếp, không bỏ.
 Hàng đợi Vidgen dùng chung với khoá Idioms nên chỉ để AT_ONCE ảnh chờ cùng lúc.
 Chỉ nhận việc mới khi trang quản trị «Học liệu» đang chọn HSK và tích món tranh.
+Hư từ và từ trừu tượng (了, 也, 今天…) không ai nhìn tranh mà đoán ra được: <thư mục>/canh-tay.json {id từ: cảnh} giữ cảnh viết tay, thường
+theo câu ví dụ trên thẻ (bản HSK 1: canh-tay-hsk1.json). Từ có cảnh tay thì vẽ đúng cảnh đó, soát theo cảnh và không bắt đoán mù.
+<thư mục>/gui-kem.json là các trường gửi kèm mọi ảnh cho Vidgen (vd. chọn máy vẽ); đọc lại mỗi lần gửi.
 Cần: LLM_BASE_URL, LLM_SECKEY, LLM_CHAT_MODEL (Qwen đọc được ảnh) và ~/.config/vidgen/limio-hsk-api.env (không in khoá).
 """
 import base64
@@ -34,7 +37,7 @@ STYLE = ("Realistic everyday scene, believable in real life. Quick pen-and-wash 
          "flat watercolor washes, warm muted palette with one small red accent, few lines, little detail, much bare cream paper, "
          "edges fading softly into the paper. Simple expressive human faces, simple hands. Medium shot. ")
 CAST = {
-    "MAI": "Mai, an 18-year-old Vietnamese university student with straight bangs, one long black braid, a bare round neckline, a plain white blouse and a blue backpack",
+    "MAI": "Mai, an 18-year-old Vietnamese university student with straight bangs, one long black braid, a bare round neckline and a plain white blouse",
     "NAM": "a young male classmate with short black hair and a plain mustard-yellow sweater",
     "TEACHER": "an elderly teacher with short grey hair, round glasses and a plain dark-green cardigan",
     "AUNT": "a 40-year-old Chinese woman with shoulder-length black hair and a plain light-blue blouse",
@@ -63,6 +66,7 @@ Recurring characters, write the tag in square brackets when one fits: [MAI] youn
 [AUNT] woman of 40, [UNCLE] man of 42, [KID] boy of 8. Describe other people briefly.
 With two or three people, describe every one of them in its own words (age, hair, shirt colour) so that each is clearly a different person; a tag counts
 as that description. Say only what is there: write sentences without "no", "not" or "without", because the drawing machine draws whatever is mentioned.
+[MAI] carries a blue backpack only when you write it, and only at school or in the street.
 Rules: start with "No people.", "One person.", "Two people." or "Three people." (three only if the word is about a family or people); say what each visible hand
 is doing; each person holds at most one thing; people do not touch each other; no paper, book, screen, clock or calendar facing the viewer;
 no writing, signs or speech bubbles; never a child near fire, knives, heights, water or traffic; no weapons, blood, alcohol or smoking.
@@ -110,9 +114,14 @@ def prompt_for(scene):
     return STYLE + re.sub(r"\[([A-Za-z_]+)\]", lambda m: CAST.get(m.group(1).upper(), "a " + m.group(1).lower()), scene)
 
 
-def request_for(scene):
+def request_for(scene, extra=None):
     """Đề gửi Vidgen. «fast» là chế độ của 8 tranh mẫu; chế độ này không nhận negative_prompt."""
-    return {"prompt": prompt_for(scene), "ratio": "16:9", "count": 1, "quality": "fast"}
+    return {"prompt": prompt_for(scene), "ratio": "16:9", "count": 1, "quality": "fast", **(extra or {})}
+
+
+def by_scene(word, scene):
+    """Từ có cảnh viết tay: người đã chọn cảnh hợp với từ, máy soát chỉ cần chấm tranh có đúng cảnh không."""
+    return {**word, "meaning": scene}
 
 
 def failures(answer):
@@ -229,6 +238,14 @@ class Job:
         with open(os.path.join(folder, "words.json"), encoding="utf-8") as f:
             self.words = json.load(f)
 
+    def side(self, name):
+        """Tệp JSON phụ trong thư mục làm việc; chưa có thì {}."""
+        path = os.path.join(self.folder, name)
+        if not os.path.exists(path):
+            return {}
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+
     def save(self):
         with open(self.state_file + ".tmp", "w", encoding="utf-8") as f:
             json.dump(self.state, f, ensure_ascii=False, indent=1)
@@ -266,14 +283,16 @@ class Job:
 
     def review(self):
         by_id = {w["id"]: w for w in self.words}
+        by_hand = self.side("canh-tay.json")
         for word_id, s in list(self.state.items()):
             if s.get("ok") or not s.get("file") or word_id not in by_id:
                 continue
             word = by_id[word_id]
-            bad = check(self.path(word_id), word, s.get("scene", ""))
+            hand = word_id in by_hand
+            bad = check(self.path(word_id), by_scene(word, s.get("scene", "")) if hand else word, s.get("scene", ""))
             if bad is None:
                 continue
-            if not bad and not guessed(self.path(word_id), word, self.words, show):
+            if not bad and not hand and not guessed(self.path(word_id), word, self.words, show):
                 bad = ["không ra nghĩa: xem tranh không chú thích thì không đoán được"]
             if not bad:
                 s["ok"] = True
@@ -287,11 +306,12 @@ class Job:
     def submit(self):
         if not toi_luot("hsk", "pictures"):  # ảnh đã gửi vẫn thu về và soát; chỉ không nhận việc mới
             return
+        by_hand, extra = self.side("canh-tay.json"), self.side("gui-kem.json")
         for word in to_submit(self.words, self.state, time.time()):
             s = self.state.setdefault(word["id"], {})
-            s["scene"] = write_scene(word, s.get("why") or ())
+            s["scene"] = by_hand.get(word["id"]) or write_scene(word, s.get("why") or ())
             try:
-                made = vidgen("POST", "/images", request_for(s["scene"]))
+                made = vidgen("POST", "/images", request_for(s["scene"], extra))
             except urllib.error.HTTPError as e:
                 if e.code != 400:
                     raise
