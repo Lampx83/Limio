@@ -25,9 +25,11 @@ export async function confirmOutlineAction(courseId: string, outline: CourseOutl
   revalidatePath(`/admin/tao-khoa/${courseId}`);
 }
 
+/** Bấm làm là máy chạy luôn, khỏi phải bấm thêm nút Chạy. */
 export async function enqueueSampleAction(courseId: string): Promise<void> {
-  await adminId();
+  const actor = await adminId();
   await enqueue(courseId, "sample");
+  await run(actor, courseId, true);
   revalidatePath(`/admin/tao-khoa/${courseId}`);
 }
 
@@ -37,19 +39,23 @@ export async function retryJobAction(courseId: string, jobId: string): Promise<v
   revalidatePath(`/admin/tao-khoa/${courseId}`);
 }
 
-/** Bật (on) hoặc cho tạm nghỉ (!on) một khoá tạo trên web; các giáo trình khác giữ nguyên. */
-export async function toggleMachinesAction(courseId: string, on: boolean): Promise<void> {
-  const actor = await adminId();
+async function run(actor: string, courseId: string, on: boolean): Promise<void> {
   const { slug } = await prisma.course.findUniqueOrThrow({ where: { id: courseId }, select: { slug: true } });
   await setCourseRunning(actor, slug, on, [slug]);
-  revalidatePath(`/admin/tao-khoa/${courseId}`);
   revalidatePath("/admin/courses");
   revalidatePath("/admin/tien-do-hoc-lieu");
 }
 
+/** Bật (on) hoặc cho tạm nghỉ (!on) một khoá tạo trên web; các giáo trình khác giữ nguyên. */
+export async function toggleMachinesAction(courseId: string, on: boolean): Promise<void> {
+  await run(await adminId(), courseId, on);
+  revalidatePath(`/admin/tao-khoa/${courseId}`);
+}
+
 export async function enqueueAllAction(courseId: string): Promise<void> {
-  await adminId();
+  const actor = await adminId();
   await enqueue(courseId, "all");
+  await run(actor, courseId, true);
   revalidatePath(`/admin/tao-khoa/${courseId}`);
 }
 

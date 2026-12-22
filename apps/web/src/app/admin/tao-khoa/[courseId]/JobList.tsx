@@ -8,7 +8,20 @@ type Job = QueueJob & { attempts: number; error: string | null };
 const label = (item: string) => ITEMS.find((i) => i.key === item)?.label ?? item;
 
 /** Hàng việc của khoá: món nào, bài nào, đang ở đâu, lỗi gì. */
-export function JobList({ courseId, jobs, lessonNames, now }: { courseId: string; jobs: Job[]; lessonNames: Map<string, string>; now: Date }) {
+export function JobList({
+  courseId,
+  jobs,
+  lessonNames,
+  machinesOn,
+  now,
+}: {
+  courseId: string;
+  jobs: Job[];
+  lessonNames: Map<string, string>;
+  /** món máy soạn đang bật; null = chưa biết */
+  machinesOn: string[] | null;
+  now: Date;
+}) {
   return (
     <ul className="card divide-y divide-slate-200 dark:divide-slate-700">
       {jobs.map((job) => {
@@ -37,9 +50,11 @@ export function JobList({ courseId, jobs, lessonNames, now }: { courseId: string
                   ? "Đang làm"
                   : !MACHINE_ITEMS.includes(job.item)
                     ? "Chưa có máy làm món này"
-                    : waiting.length
-                      ? `Chờ: ${waiting.map(label).join(", ")}`
-                      : "Chờ máy"}
+                    : machinesOn && !machinesOn.includes(job.item)
+                      ? "Máy làm món này đang tắt, cần kiểm máy chủ"
+                      : waiting.length
+                        ? `Chờ: ${waiting.map(label).join(", ")}`
+                        : "Chờ máy"}
               {later && (
                 <form action={retryJobAction.bind(null, courseId, job.id)}>
                   <button type="submit" className="btn btn-secondary btn-sm">Chạy lại ngay</button>

@@ -30,6 +30,8 @@ export async function recordAiUsage(
   inputTokens: number,
   outputTokens: number,
   db: PrismaClient = prisma,
+  /** Việc máy chạy nền ("production") chỉ ghi nhật ký, không trừ ví cá nhân. */
+  charge = true,
 ): Promise<number> {
   const costUsd = estimateCost(model, inputTokens, outputTokens);
   const dayKey = dayKeyUtc();
@@ -55,14 +57,16 @@ export async function recordAiUsage(
     where: { userId_dayKey_model: { userId, dayKey, model } },
     select: { id: true },
   });
-  await chargeTokens(userId, inputTokens + outputTokens, log?.id ?? null, db);
+  if (charge) await chargeTokens(userId, inputTokens + outputTokens, log?.id ?? null, db);
   return costUsd;
 }
 
 /** Phạm vi gọi AI — quyết định cap nào được áp. */
 // A6.3 — "oral_exam": lượt hỏi/đáp trong 1 buổi vấn đáp AI. Người gọi là
 // SINH VIÊN đang thi bắt buộc — khác "tutor"/"generator" (tự nguyện dùng AI).
-export type AiCapScope = "tutor" | "generator" | "oral_exam";
+// "production": máy soạn khoá chạy nền trên LLM tự host. Một khoá vài chục bài tốn hơn hạn mức tháng của một người,
+// nên không tính vào ví của chủ khoá; vẫn chịu trần ngày toàn hệ thống và vẫn được ghi vào AiUsageLog.
+export type AiCapScope = "tutor" | "generator" | "oral_exam" | "production";
 
 /**
  * Trần ngày toàn hệ thống. Ưu tiên SiteSetting (đổi được lúc đang chạy, không
@@ -168,7 +172,7 @@ export async function assertWithinCaps(
   // (vì lỡ hỏi AI Tutor nhiều) mà không thi được. Trần hệ thống ở bước 1 +
   // trần cứng số câu hỏi/thời gian (application layer, runOralExamTurn) đã
   // đủ chặn chi phí vượt tầm kiểm soát cho scope này.
-  if (scope !== "oral_exam") {
+  if (scope !== "oral_exam" && scope !== "production") {
     await assertHasTokenBudget(userId, db);
   }
 }

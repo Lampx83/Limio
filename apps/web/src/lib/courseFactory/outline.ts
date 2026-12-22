@@ -6,7 +6,7 @@ export type CourseOutline = { chapters: Chapter[] };
 const MAX_CHAPTERS = 30;
 const MAX_LESSONS = 40;
 const MAX_TITLE = 200;
-/** Số chữ tài liệu đưa cho AI; phần sau bị bỏ và trang nói rõ. */
+/** Số chữ tài liệu AI đọc trong một lần; dài hơn thì chia khúc đọc song song (writer.ts, digestSource). */
 export const SOURCE_LIMIT = 30_000;
 
 /** Trang tự đánh số, nên bỏ «Chương 1.», «Bài 2:» AI hay thêm vào đầu tên. */

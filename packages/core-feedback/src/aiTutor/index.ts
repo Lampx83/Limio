@@ -15,3 +15,4 @@ export * from "./lectureLanguage";
 export * from "./lectureInteractions";
 export * from "./teacherAssistant";
 export * from "./chartFromImage";
+export * from "./textChunks";

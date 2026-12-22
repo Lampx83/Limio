@@ -47,12 +47,15 @@ async function logUsage(
   return recordAiUsage(userId, model, inputTokens, outputTokens, db);
 }
 
+/** Lời nhắc của người dùng: chữ, hoặc chữ kèm ảnh (mô hình chat tự host đọc được ảnh). */
+export type UserPrompt = string | OpenAI.Chat.Completions.ChatCompletionContentPart[];
+
 /** Wraps OpenAI's structured-output API. Returns parsed JSON + usage. */
 export async function callJsonModel<T>(
   openai: OpenAI,
   model: string,
   systemPrompt: string,
-  userPrompt: string,
+  userPrompt: UserPrompt,
   schemaName: string,
   schemaDef: Record<string, unknown>,
   maxTokens = 2000,

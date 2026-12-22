@@ -110,11 +110,25 @@ export async function releaseJobs(worker: string): Promise<number> {
   return count;
 }
 
+/** Các món máy soạn đang bật (thiếu khoá máy vẽ hay kho tệp thì có món không bật), để trang nói đúng vì sao việc còn chờ. */
+const MACHINES_ON_KEY = "content-workers:items-on";
+
+export async function saveMachinesOn(items: string[]): Promise<void> {
+  const value = JSON.stringify(items);
+  await prisma.siteSetting.upsert({ where: { key: MACHINES_ON_KEY }, update: { value }, create: { key: MACHINES_ON_KEY, value } });
+}
+
+/** null = máy soạn chưa báo lần nào. */
+export async function getMachinesOn(): Promise<string[] | null> {
+  const row = await prisma.siteSetting.findUnique({ where: { key: MACHINES_ON_KEY } });
+  return row ? (JSON.parse(row.value) as string[]) : null;
+}
+
 /** Máy vẽ nhớ mã tranh đang chờ ở đây, để khởi động lại không gửi vẽ lần nữa. */
 export const pendingPictureKey = (jobId: string) => `production:picture:${jobId}`;
 
 /** Làm từ chữ của bài đọc, nên bài đọc đổi thì phải làm lại theo. */
-const FOLLOWS_READING = ["exercises", "audio"];
+const FOLLOWS_READING = ["exercises", "flashcards", "audio"];
 
 /** Admin xem rồi góp ý: làm lại món này theo góp ý. Việc đang chạy thì để nó xong đã. */
 export async function redoJob(courseId: string, id: string, note: string): Promise<boolean> {

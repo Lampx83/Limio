@@ -91,3 +91,37 @@ export function questionInput(q: Draft) {
   if (q.type === "mcq" && (options.length < 2 || correct === options.length)) return null;
   return { type: q.type, prompt, explanation: text(q.explanation) || undefined, options };
 }
+
+/** Bài đọc cụt: ít hơn 3 mục, hoặc thân bài quá ngắn để dạy được một ý. */
+export const isThin = (r: Reading) => r.sections.length < 3 || r.sections.reduce((n, s) => n + s.body.length, 0) < 1500;
+
+/** AI hay để đáp án đúng ở đầu, nên xáo thứ tự. */
+export function shuffleOptions<T>(options: T[], random: () => number = Math.random): T[] {
+  const out = [...options];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+}
+
+/** Chữ trơn để so hai đoạn: bỏ dấu markdown, dấu nháy, hoa thường, khoảng trắng thừa. */
+export const plain = (s: string) => s.normalize("NFC").toLowerCase().replace(/[*_`"'“”‘’«»]/g, "").replace(/\s+/g, " ").trim();
+
+export type Term = { term: string; meaning: string; example?: string };
+
+/** Thẻ ôn: chỉ giữ thuật ngữ thật sự có trong bài, mỗi thuật ngữ một thẻ. */
+export function cleanTerms(raw: unknown, body: string): Term[] {
+  const all = (raw as { terms?: unknown } | null)?.terms;
+  const page = plain(body);
+  const seen = new Set<string>();
+  return (Array.isArray(all) ? all : []).flatMap((t: { term?: unknown; meaning?: unknown; example?: unknown } | null): Term[] => {
+    const term = text(t?.term).replace(/[*_`]/g, "").slice(0, 200);
+    const meaning = text(t?.meaning).slice(0, 500);
+    const key = plain(term);
+    if (!term || !meaning || seen.has(key) || !page.includes(key)) return [];
+    seen.add(key);
+    const example = text(t?.example).slice(0, 1000);
+    return [{ term, meaning, ...(example && { example }) }];
+  });
+}

@@ -20,7 +20,7 @@ function Redo({ courseId, job, what }: { courseId: string; job: Job | undefined;
 
 /** Bước 4: bài mẫu đúng như máy vừa làm, mỗi phần có ô góp ý riêng. */
 export async function Sample({ courseId, lessonId, jobs }: { courseId: string; lessonId: string; jobs: Job[] }) {
-  const [content, quiz, narration] = await Promise.all([
+  const [content, quiz, narration, cards] = await Promise.all([
     prisma.contentItem.findFirst({ where: { lessonId, type: "markdown" }, orderBy: { createdAt: "asc" } }),
     prisma.quiz.findFirst({
       where: { lessonId, isHidden: false },
@@ -28,10 +28,12 @@ export async function Sample({ courseId, lessonId, jobs }: { courseId: string; l
       include: { questions: { orderBy: { orderIndex: "asc" }, include: { options: { orderBy: { orderIndex: "asc" } } } } },
     }),
     prisma.lessonNarration.findUnique({ where: { lessonId_kind: { lessonId, kind: "lecture" } } }),
+    prisma.contentItem.findFirst({ where: { lessonId, type: "vocab_list" }, orderBy: { createdAt: "asc" } }),
   ]);
   const job = (item: string) => jobs.find((j) => j.item === item && j.status !== "queued") ?? jobs.find((j) => j.item === item);
   const body = String((content?.payload as { body?: unknown } | undefined)?.body ?? "");
   const hasPicture = body.startsWith("![");
+  const terms = ((cards?.payload as { items?: { id: string; term: string; meaning: string }[] } | undefined)?.items ?? []);
   if (!body) return <p className="text-sm text-muted">Bài mẫu chưa có gì. Máy làm xong phần nào thì phần đó hiện ở đây.</p>;
   return (
     <div className="space-y-4">
@@ -44,6 +46,19 @@ export async function Sample({ courseId, lessonId, jobs }: { courseId: string; l
         <>
           <audio controls preload="none" className="w-full" src={`/api/lessons/${lessonId}/narration/lecture?v=${narration.updatedAt.getTime()}`} />
           <Redo courseId={courseId} job={job("audio")} what="giọng đọc" />
+        </>
+      )}
+      {terms.length > 0 && (
+        <>
+          <dl className="card space-y-2">
+            {terms.map((t) => (
+              <div key={t.id}>
+                <dt className="font-medium">{t.term}</dt>
+                <dd className="text-muted">{t.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+          <Redo courseId={courseId} job={job("flashcards")} what="thẻ ôn" />
         </>
       )}
       {quiz && quiz.questions.length > 0 && (
