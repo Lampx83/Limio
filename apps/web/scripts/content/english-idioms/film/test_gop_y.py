@@ -151,6 +151,13 @@ class Handle(unittest.TestCase):
         self.assertEqual(gop_y.handle(p, self.w, self.data, ask=None), "redraw")
         self.assertEqual(list(self.w.seeds), ["bai606a-c2"])
 
+    def test_a_clip_the_machine_gave_up_on_is_filmed_again_when_a_person_asks(self):
+        self.w.verdicts["bai606a-c2"] = {"ok": False, "fails": 5, "tries": 2, "review": True}
+        p = self.note("bai606a-c2", "[Không đạt] Lỗi phim: Giật, biến hình.", item="bai606a:clip-2")
+        gop_y.handle(p, self.w, self.data, ask=None)
+        entry = self.w.verdicts["bai606a-c2"]
+        self.assertEqual((entry.get("fails"), entry["tries"], entry.get("review")), (None, 0, None))
+
     def test_items_outside_these_books_are_left_alone(self):
         p = {"note": "n1", "item": "bai001a:frame-F", "hash": "0" * 10, "text": "[Không đạt] mờ"}
         self.assertEqual(gop_y.handle(p, self.w, self.data, ask=None), "ignored")

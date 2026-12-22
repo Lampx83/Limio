@@ -528,6 +528,25 @@ class KeepFramesTest(unittest.TestCase):
         self.assertEqual(state["bai002a-F"], {"md5": "f", "ok": True})
         self.assertTrue(state["bai002a-c2"]["review"])
 
+    def test_a_clip_is_filmed_at_most_five_times_then_left_for_a_person(self):
+        """22/12/2026: bai607e-c2 quay 48 lần vẫn cùng một lỗi; thầy chốt trần 5 lần."""
+        state, seeds, have, now = {"bai002a-F": {"md5": "f", "ok": True}}, {}, {"bai002a-F", "bai002a-c2"}, 0
+        filmed = 0
+        while filmed < 20:
+            filmed += 1
+            soat.record(state, seeds, "bai002a-c2", f"m{filmed}", ["im lặng quá dài"], have)
+            now += 10**10
+            soat.retry_reviews(state, seeds, have, now)
+            if state["bai002a-c2"].get("review"): break
+        self.assertEqual((filmed, soat.CLIP_TRIES), (5, 5))
+        self.assertEqual(state["bai002a-c2"]["problems"], ["im lặng quá dài"])
+        self.assertTrue(soat.given_up("bai002a-c2", state["bai002a-c2"]))
+
+    def test_a_clip_that_finally_passes_is_not_given_up(self):
+        state = {"bai002a-c2": {"ok": False, "fails": 4, "tries": 1, "problems": ["x"]}}
+        soat.record(state, {}, "bai002a-c2", "m", [], {"bai002a-c2"})
+        self.assertFalse(soat.given_up("bai002a-c2", state["bai002a-c2"]))
+
     def test_a_failed_picture_is_marked_and_stays(self):
         state, seeds = {}, {}
         soat.record(state, seeds, "bai002a-F", "m1", ["thừa người"], {"bai002a-F"})

@@ -103,6 +103,8 @@ def handle(p, w, data, ask):
     entry.update(ok=False, problems=[reason])
     data["waiting"][p["note"]] = {"key": key, "hash": p["hash"]}
     entry.pop("bo_qua", None)
+    if key.partition("-")[2][0] == "c":                            # người yêu cầu thì đếm lại từ đầu, kể cả clip máy đã thôi quay
+        entry.pop("fails", None); entry["tries"] = 0
     if key.partition("-")[2][0] != "c" and (UNSAFE in chips or len(seen) >= 2):
         w.rewrite_for_reviewer(key, reason, UNSAFE in chips)
     soat._redraw(w.verdicts, w.seeds, key, {k for k in w.st if w.st[k].get("file")}, include_self=True, by_person=True)

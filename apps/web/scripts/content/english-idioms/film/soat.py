@@ -25,6 +25,7 @@ import books
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+CLIP_TRIES = 5        # một clip phim sách quay hỏng ngần này lần thì thôi, để người xem (thầy 22/12/2026: bai607e-c2 quay 48 lần cùng một lỗi)
 KEEP_FRAMES = False   # đang quay phim: không đường nào vẽ lại khung, lỗi thì bỏ qua cảnh (thầy 16/12/2026)
 DRAWS = 5                                               # một khung trượt liền từ ngần này lần thì thôi vẽ ngay, nghỉ rồi mới thử lại (13/12)
 EXTRA_SECONDS = 2                                        # clip vào vòng leo thang dài thêm: câu thoại 9–10 từ có thể không lọt trong 8 giây
@@ -269,6 +270,11 @@ def same_reason(before, now):
     return bool(kinds(before) & kinds(now))
 
 
+def given_up(key, entry):
+    """Clip đã quay hỏng đủ CLIP_TRIES lần: không tự quay nữa, nhường máy cho clip khác. Người chê ở trang duyệt thì đếm lại từ đầu (gop_y)."""
+    return KEEP_FRAMES and split(key)[1][:1] == "c" and (entry or {}).get("ok") is False and entry.get("fails", 0) >= CLIP_TRIES
+
+
 def record(state, seeds, key, md5, problems, have):
     """Ghi kết quả soát. Không đạt: xin hạt giống mới cho mục này và cho những mục đã dựng từ nó (các mục kéo theo không tính lượt)."""
     entry = state.setdefault(key, {})
@@ -288,7 +294,7 @@ def record(state, seeds, key, md5, problems, have):
     if any(extra_people(p) for p in problems): entry["thua"] = entry.get("thua", 0) + 1     # worker.frame_parts đổi ảnh mẫu theo số này
     source = source_of(key)
     entry["fails"] = entry.get("fails", 0) + 1
-    if split(key)[1][:1] != "c" and entry["fails"] >= DRAWS:
+    if given_up(key, entry) or split(key)[1][:1] != "c" and entry["fails"] >= DRAWS:
         entry.update(review=True, review_at=time.time()); return
     if tries >= TRIES:
         if KEEP_FRAMES or entry.get("tier", 0) or not source or not checkable(source) or split(key)[1][:1] != "c":   # khung tĩnh không kéo khung nguồn đã đạt ra vẽ lại (13/12)
@@ -337,7 +343,7 @@ def retry_reviews(state, seeds, have, now):
     again = 0
     for key, entry in list(state.items()):
         if not entry.get("review") or now - entry.get("review_at", 0) <= AGAIN_AFTER: continue
-        if KEEP_FRAMES and split(key)[1][:1] != "c": continue
+        if KEEP_FRAMES and split(key)[1][:1] != "c" or given_up(key, entry): continue
         try: _redraw(state, seeds, key, have, include_self=True)
         except KeyError: continue                               # cụm đã bị thay, không còn trong kịch bản
         entry.pop("review", None)
