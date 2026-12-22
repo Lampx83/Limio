@@ -41,7 +41,7 @@ export default function LangSwitch() {
       lang={other}
       aria-label={`${t("lang.label")}: ${t(other === "en" ? "lang.en" : "lang.vi")}`}
       data-pending={pending || undefined}
-      className="inline-flex h-8 shrink-0 items-center rounded-full border border-token px-2 text-xs font-semibold text-muted hover:bg-[rgb(var(--surface-muted))] sm:hidden"
+      className="inline-flex h-9 min-w-9 shrink-0 items-center justify-center rounded-full border border-token px-2 text-xs font-semibold text-muted hover:bg-[rgb(var(--surface-muted))] sm:hidden"
     >
       {other.toUpperCase()}
     </button>

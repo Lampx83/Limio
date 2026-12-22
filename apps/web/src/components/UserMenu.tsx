@@ -77,9 +77,9 @@ export default function UserMenu({
   const smallAvatar = (
     <AvatarImage
       src={avatarUrl}
-      className="h-7 w-7 rounded-full object-cover shadow-sm"
+      className="h-8 w-8 shrink-0 rounded-full object-cover shadow-sm lg:h-7 lg:w-7"
       fallback={
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-gradient text-xs font-semibold text-white shadow-sm">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-xs lg:h-7 lg:w-7 font-semibold text-white shadow-sm">
           {initials || "?"}
         </span>
       }
@@ -102,12 +102,14 @@ export default function UserMenu({
     <div ref={ref} className="relative" data-user-menu>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-full border border-token bg-[rgb(var(--surface))] py-1 pl-1 pr-3 text-sm transition-shadow hover:shadow-card"
-        aria-label={t("header.account")}
+        className="flex shrink-0 items-center gap-2 rounded-full border border-token bg-[rgb(var(--surface))] p-1 text-sm transition-shadow hover:shadow-card lg:pr-3"
+        aria-label={`${t("header.account")}: ${name}`}
+        aria-expanded={open}
       >
         {smallAvatar}
-        <span className="hidden font-medium sm:inline short:hidden">{name}</span>
-        <span className="text-faint" aria-hidden>▾</span>
+        {/* Dưới lg chỉ còn ảnh đại diện: thanh đầu trang chật, tên dài xuống dòng làm vỡ thanh. Tên vẫn có trong menu mở ra. */}
+        <span className="hidden max-w-[10rem] truncate font-medium lg:inline short:hidden">{name}</span>
+        <span className="hidden text-faint lg:inline" aria-hidden>▾</span>
       </button>
 
       {open && (

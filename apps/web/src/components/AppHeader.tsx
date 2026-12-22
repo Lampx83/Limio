@@ -105,7 +105,8 @@ export default async function AppHeader({ space = null }: { space?: SpaceBrand |
         ) : (
         <Link href="/" className="group flex items-baseline gap-2 shrink-0">
           <LimeSliceIcon className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 self-center short:h-8 short:w-8 transition-transform group-hover:scale-105 group-hover:rotate-12" />
-          <span className="text-2xl sm:text-3xl font-bold tracking-tight short:text-2xl">
+          {/* Dưới 360px chỉ còn biểu tượng: chữ "Limio" chạm vào hàng nút bên phải. */}
+          <span className="text-2xl sm:text-3xl font-bold tracking-tight max-[359px]:sr-only short:text-2xl">
             Lim<span className="text-pink-500">io</span>
           </span>
           <HeaderTagline activeRole={activeRole} roles={roles} guest={!user} />

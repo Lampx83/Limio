@@ -246,7 +246,7 @@ export default async function LearnCoursePage(
       <SmartBackLink fallbackHref="/me/dashboard" />
 
       {/* Hero header */}
-      <header className="relative mt-4 overflow-hidden rounded-2xl bg-brand-gradient p-6 text-white shadow-card-hover sm:p-8">
+      <header className="relative mt-4 overflow-hidden rounded-2xl bg-brand-gradient p-4 text-white shadow-card-hover sm:p-8">
         <div className="absolute inset-0 bg-hero-grid opacity-20" style={{ backgroundSize: "20px 20px" }} aria-hidden />
         {/* Ảnh bìa (nếu có) ở cột phải, từ lg (1024 px) trở lên: dưới đó hai ô tiến độ/XP cần cả bề ngang, thêm cột ảnh làm chúng bị ép hẹp. Phần bên trái giữ nguyên như trước. */}
         <div className="relative lg:flex lg:items-center lg:gap-8">
@@ -256,14 +256,14 @@ export default async function LearnCoursePage(
               <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium backdrop-blur">
                 {courseMetaLine(course.level, course.language, lang)}
               </span>
-              <h1 className="mt-3 h-display text-3xl font-bold sm:text-4xl">
+              <h1 className="mt-2 h-display text-2xl font-bold sm:mt-3 sm:text-4xl">
                 {course.title}
               </h1>
               <CourseBookLine publisher={course.publisher} authors={course.authors} edition={course.edition} />
             </div>
             {streak.currentStreak > 0 && (
               <div
-                className="flex items-center gap-2 rounded-xl bg-accent-500/95 px-3 py-2 text-sm font-semibold shadow-sm"
+                className="flex items-center gap-2 rounded-xl bg-accent-500/95 px-3 py-1.5 text-sm sm:py-2 font-semibold shadow-sm"
                 title={t("learn.home.streakTitle", {
                   n: streak.longestStreak,
                   freeze: streak.freezeAvailable ? t("learn.home.freezeReady") : t("learn.home.freezeResting"),
@@ -281,7 +281,7 @@ export default async function LearnCoursePage(
           </div>
 
           {/* Progress + XP */}
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-2 sm:mt-6 sm:grid-cols-2 sm:gap-3">
             <ProgressTile
               label={t("learn.home.tileProgress")}
               value={`${progress.courseCompletionPct}%`}
@@ -331,11 +331,12 @@ export default async function LearnCoursePage(
           )}
 
           {/* Action buttons */}
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2 sm:mt-5">
             {continueLessonId && (
               <Link
                 href={`/learn/${params.slug}/lessons/${continueLessonId}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm transition-all hover:scale-[1.02]"
+                // Dưới lg thanh CTA ở đáy đã có đúng nút này (kèm tên bài).
+                className="hidden items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm transition-all hover:scale-[1.02] lg:inline-flex"
               >
                 {continueButtonText(enrollment.lastLessonId ? "continue" : "start", continueTitle, lang)}
               </Link>
@@ -622,7 +623,7 @@ export default async function LearnCoursePage(
         <StickyMobileCTA
           label={t("reader.mainActions")}
           primary={continueLabel}
-          secondary={t("learn.home.ctaSecondary", { pct: progress.courseCompletionPct, xp: xp.xp })}
+          secondary={continueTitle ?? t("learn.home.ctaSecondary", { pct: progress.courseCompletionPct, xp: xp.xp })}
           action={
             <Link
               href={`/learn/${params.slug}/lessons/${continueLessonId}`}
@@ -700,19 +701,21 @@ function ModuleList({
                       ? Math.round((done / visibleLessons.length) * 100)
                       : 0;
                   return (
-                    <li key={m.id} className="card">
+                    <li key={m.id} className="card max-sm:p-4">
                     <details open={!collapsible || m.id === openModuleId} className="group">
-                    <summary className="cursor-pointer list-none border-b border-token pb-3 [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none border-token group-open:border-b group-open:pb-3 [&::-webkit-details-marker]:hidden">
                       <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="font-semibold">
+                        <h3 className="flex min-w-0 gap-1 font-semibold">
                           <ChevronRight
                             aria-hidden
-                            className="mr-1 inline h-4 w-4 text-faint transition-transform group-open:rotate-90"
+                            className="mt-1 h-4 w-4 shrink-0 text-faint transition-transform group-open:rotate-90"
                           />
-                          {prefix && <span className="mr-2 text-faint">{prefix}</span>}
-                          {m.title}
+                          <span className="min-w-0">
+                            {prefix && <span className="mr-2 text-faint">{prefix}</span>}
+                            {m.title}
+                          </span>
                         </h3>
-                        <span className="text-xs text-faint tabular-nums">
+                        <span className="shrink-0 whitespace-nowrap text-xs text-faint tabular-nums">
                           {done}/{visibleLessons.length} ·{" "}
                           <span className={pct === 100 ? "text-success-600 font-semibold" : ""}>
                             {pct}%
@@ -736,7 +739,7 @@ function ModuleList({
                         />
                       </div>
                     </summary>
-                    <ol className="mt-3 space-y-1.5">
+                    <ol className="mt-3 space-y-0.5 sm:space-y-1.5">
                       {m.lessons.map((l, li) => {
                         if (l.isHidden) return null;
 
@@ -751,7 +754,7 @@ function ModuleList({
                           return (
                             <li key={l.id}>
                               <div
-                                className="flex cursor-not-allowed items-center gap-3 rounded-lg px-2 py-1.5 text-faint"
+                                className="flex cursor-not-allowed items-center gap-3 rounded-lg px-2 py-2.5 text-faint sm:py-1.5"
                                 title={t("learn.toc.lockedTitle")}
                               >
                                 <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[rgb(var(--surface-muted))]">
@@ -773,7 +776,7 @@ function ModuleList({
                           <li key={l.id}>
                             <Link
                               href={`/learn/${slug}/lessons/${l.id}${lessonQuery}`}
-                              className={`group flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-[rgb(var(--surface-muted))] ${
+                              className={`group flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors sm:py-1.5 hover:bg-[rgb(var(--surface-muted))] ${
                                 isMarked ? "bg-brand-soft ring-1 ring-brand-300" : ""
                               }`}
                               prefetch={false}
@@ -802,7 +805,7 @@ function ModuleList({
                                   {markKind === "current" ? t("learn.home.markCurrent") : t("learn.home.markNext")}
                                 </span>
                               )}
-                              <span className="text-xs text-faint opacity-0 transition-opacity group-hover:opacity-100">
+                              <span className="hidden text-xs text-faint opacity-0 transition-opacity group-hover:opacity-100 sm:inline">
                                 →
                               </span>
                             </Link>
