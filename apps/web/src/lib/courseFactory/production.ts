@@ -1,7 +1,9 @@
 /** Khoá đang tạo bằng luồng 6 bước: khai báo, dàn bài, chốt thành chương và bài thật. */
 import { prisma, Prisma } from "@feedbackme/db";
 import { createCourse, createLesson, createModule } from "@feedbackme/core-lms";
+import { setTicked } from "@/lib/activeCourse";
 import { cleanOutline, lessonCount, type CourseOutline } from "./outline";
+import { DEFAULT_ITEMS } from "./queue";
 
 export class ProductionError extends Error {
   constructor(public readonly code: "not_found" | "confirmed" | "empty_outline") {
@@ -30,6 +32,7 @@ export async function createProduction(
   const key = `course-materials:${slug}`;
   const value = JSON.stringify({ title: input.title, courses: `^${slug}$` });
   await prisma.siteSetting.upsert({ where: { key }, update: { value }, create: { key, value } });
+  for (const item of DEFAULT_ITEMS) await setTicked(slug, item, true);
   return { courseId, slug };
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { apiUrl } from "@/lib/apiUrl";
 import { lessonCount, type CourseOutline } from "@/lib/courseFactory/outline";
@@ -54,6 +54,15 @@ export function OutlineEditor({ courseId, initial }: { courseId: string; initial
     }
     setDrafting(false);
   }
+
+  // Vừa khai báo xong thì soạn luôn, khỏi bấm thêm một nút.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || initial.chapters.length) return;
+    started.current = true;
+    void draft();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ chạy một lần khi mở trang
+  }, []);
 
   return (
     <div className="space-y-3">
@@ -122,7 +131,7 @@ export function OutlineEditor({ courseId, initial }: { courseId: string; initial
           />
         </div>
         {error && <p role="alert" className="banner-danger">{error}</p>}
-        {drafting && <p role="status" className="banner-info">AI đang soạn, thường mất khoảng một phút.</p>}
+        {drafting && <p role="status" className="banner-info">AI đang soạn, thường mất khoảng một phút; tài liệu dài thì lâu hơn vì AI đọc hết cả cuốn.</p>}
         <div className="flex flex-wrap gap-2">
           {!empty && (
             <button

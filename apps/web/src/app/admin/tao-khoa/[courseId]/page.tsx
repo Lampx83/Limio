@@ -3,9 +3,8 @@ import { notFound } from "next/navigation";
 import { getActiveCourses, getTicked } from "@/lib/activeCourse";
 import { ITEMS } from "@/lib/courseItems";
 import { MACHINE_ITEMS, planJobs } from "@/lib/courseFactory/queue";
-import { SOURCE_LIMIT } from "@/lib/courseFactory/outline";
 import { getProduction } from "@/lib/courseFactory/production";
-import { listJobs } from "@/lib/courseFactory/jobs";
+import { getMachinesOn, listJobs } from "@/lib/courseFactory/jobs";
 import { Stepper } from "../Stepper";
 import { enqueueAllAction, enqueueSampleAction, toggleMachinesAction } from "../actions";
 import { OutlineEditor } from "./OutlineEditor";
@@ -31,8 +30,7 @@ export default async function Page(props: { params: Promise<{ courseId: string }
         <Stepper now={2} />
         {production.sourceName && (
           <p className="text-sm text-muted">
-            AI bám theo tài liệu {production.sourceName}
-            {(production.sourceText?.length ?? 0) > SOURCE_LIMIT && ". Tài liệu dài nên AI chỉ đọc được phần đầu, hãy kiểm các chương cuối"}.
+            AI đọc cả tài liệu {production.sourceName} ({(production.sourceText?.length ?? 0).toLocaleString("vi-VN")} chữ cái) để soạn dàn bài.
           </p>
         )}
         <OutlineEditor courseId={courseId} initial={production.outline} />
@@ -40,7 +38,7 @@ export default async function Page(props: { params: Promise<{ courseId: string }
     );
   }
 
-  const [ticked, jobs, active] = await Promise.all([getTicked(course.slug), listJobs(courseId), getActiveCourses()]);
+  const [ticked, jobs, active, machinesOn] = await Promise.all([getTicked(course.slug), listJobs(courseId), getActiveCourses(), getMachinesOn()]);
   const lessons = course.modules.flatMap((m, i) => m.lessons.map((l, j) => [l.id, `Chương ${i + 1}, Bài ${j + 1}: ${l.title}`] as const));
   const sampleId = lessons[0]?.[0] ?? "";
   const machineJobs = jobs.filter((j) => MACHINE_ITEMS.includes(j.item));
@@ -65,7 +63,7 @@ export default async function Page(props: { params: Promise<{ courseId: string }
         <Link href={`/instructor/courses/${courseId}?tab=content`} className="underline">Mở trong trang soạn khoá</Link>
       </p>
 
-      {!isActive && unfinished + (jobs.length ? 0 : 1) > 0 && (
+      {!isActive && unfinished > 0 && (
         <div className="banner-warning space-y-2">
           <p>Khoá này đang tạm nghỉ nên máy chưa làm. Bấm Chạy để máy làm, cùng lúc với các giáo trình khác đang chạy.</p>
           <form action={toggleMachinesAction.bind(null, courseId, true)}>
@@ -119,7 +117,7 @@ export default async function Page(props: { params: Promise<{ courseId: string }
           </p>
           <details open={jobs.length <= 12 || jobs.some((j) => j.status !== "done" && j.error)}>
             <summary className="cursor-pointer text-sm text-muted">Từng việc ({jobs.length})</summary>
-            <JobList courseId={courseId} jobs={jobs} lessonNames={new Map(lessons)} now={new Date()} />
+            <JobList courseId={courseId} jobs={jobs} lessonNames={new Map(lessons)} machinesOn={machinesOn} now={new Date()} />
           </details>
         </section>
       )}
