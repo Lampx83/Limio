@@ -6,6 +6,9 @@ import { I18nProvider } from "@/lib/i18n/client";
 import IdiomLens, { type LensLesson } from "./IdiomLens";
 import type { ArPose, StartEngine } from "./engine";
 
+const stage = vi.hoisted(() => ({ openOverlay: vi.fn(), openViewer: vi.fn() }));
+vi.mock("./stage3d", () => stage);
+
 const LESSONS: LensLesson[] = [
   {
     lessonId: "l1",
@@ -18,10 +21,20 @@ const LESSONS: LensLesson[] = [
     ],
   },
   { lessonId: "l3", title: "Lesson 3", mind: "/ar/english-idioms/l3.mind", cards: [{ itemId: "i4", term: "couch potato", meaning: "m", film: { src: "/api/lesson-media/videos/f.mp4" }, spin: { base: "/ar/english-idioms/3d/potato", frames: 48, ext: "webp" } }] },
+  {
+    lessonId: "l4",
+    title: "Lesson 4",
+    mind: "/ar/english-idioms/l4.mind",
+    cards: [
+      { itemId: "i5", term: "a piece of cake", meaning: "m", film: { src: "/api/lesson-media/videos/c.mp4" }, model: "piece-of-cake" },
+      { itemId: "i6", term: "couch potato", meaning: "m", model: "couch-potato", spin: { base: "/ar/english-idioms/3d/potato", frames: 48, ext: "webp" } },
+      { itemId: "i5", term: "a piece of cake", meaning: "m", film: { src: "/api/lesson-media/videos/c.mp4" }, model: "piece-of-cake" },
+    ],
+  },
   { lessonId: "l2", title: "Lesson 2", mind: "/ar/english-idioms/l2.mind", cards: [{ itemId: "i3", term: "learn by heart", meaning: "to memorise" }] },
 ];
 
-const pose: ArPose = { quad: [{ x: 100, y: 100 }, { x: 500, y: 100 }, { x: 500, y: 325 }, { x: 100, y: 325 }], inputWidth: 640, inputHeight: 480, markerWidth: 400, markerHeight: 225 };
+const pose: ArPose = { quad: [{ x: 100, y: 100 }, { x: 500, y: 100 }, { x: 500, y: 325 }, { x: 100, y: 325 }], inputWidth: 640, inputHeight: 480, markerWidth: 400, markerHeight: 225, world: Array(16).fill(0), projection: Array(16).fill(0) };
 
 function fakeEngine() {
   const runs: { mind: string; onPose: (i: number, p: ArPose | null) => void; stop: ReturnType<typeof vi.fn> }[] = [];
@@ -66,7 +79,15 @@ const film = () => document.querySelector<HTMLVideoElement>("video[data-ar-film]
 const overlay = () => document.querySelector<HTMLElement>("[data-ar-overlay]")!;
 
 let posts: { url: string; body: unknown }[] = [];
+const overlays: { key: string; place: ReturnType<typeof vi.fn>; act: ReturnType<typeof vi.fn>; dispose: ReturnType<typeof vi.fn> }[] = [];
+const modelCanvas = () => document.querySelector<HTMLCanvasElement>("canvas[data-ar-model]");
 beforeEach(() => {
+  overlays.length = 0;
+  stage.openOverlay.mockReset().mockImplementation((_canvas: HTMLCanvasElement, key: string) => {
+    const made = { key, place: vi.fn(), act: vi.fn(), dispose: vi.fn() };
+    overlays.push(made);
+    return made;
+  });
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   posts = [];
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
@@ -130,6 +151,88 @@ describe("ống kính thành ngữ (AR)", () => {
     expect(film().getAttribute("src")).toBeNull();
     expect(button("Sound on")).toBeUndefined();
     expect(overlay().hidden).toBe(false);
+  });
+
+  const openLesson4 = async () => {
+    const e = fakeEngine();
+    mount(e.start);
+    await press("Lesson 4");
+    return open(e);
+  };
+
+  it("tranh có mô hình 3D: mô hình đứng trên tranh theo từng vị trí, phim không chạy, bấm thì cử động", async () => {
+    const run = await openLesson4();
+    act(() => run.onPose(0, pose));
+    await flush();
+    expect(modelCanvas()?.dataset.arModel).toBe("piece-of-cake");
+    expect(modelCanvas()?.hidden).toBe(false);
+    expect(overlays[0]!.place).toHaveBeenLastCalledWith(pose);
+    expect(overlay().hidden).toBe(true);
+    expect(film().getAttribute("src")).toBeNull();
+    const moved = { ...pose, inputWidth: 800 };
+    act(() => run.onPose(0, moved));
+    expect(overlays[0]!.place).toHaveBeenLastCalledWith(moved);
+    await press("Make it move");
+    expect(overlays[0]!.act).toHaveBeenCalledTimes(1);
+    act(() => run.onPose(0, null));
+    expect(overlays[0]!.place).toHaveBeenLastCalledWith(null);
+    expect(modelCanvas()?.hidden).toBe(true);
+  });
+
+  it("tranh có cả mô hình lẫn phim: đổi sang phim rồi đổi lại được; mô hình cũ được dọn", async () => {
+    const run = await openLesson4();
+    act(() => run.onPose(0, pose));
+    await flush();
+    await press("Watch the film");
+    expect(modelCanvas()).toBeNull();
+    expect(overlays[0]!.dispose).toHaveBeenCalled();
+    expect(film().getAttribute("src")).toBe("/api/lesson-media/videos/c.mp4");
+    expect(film().hidden).toBe(false);
+    expect(button("Sound on")).toBeTruthy();
+    await press("See the 3D model");
+    expect(overlays).toHaveLength(2);
+    expect(film().getAttribute("src")).toBeNull();
+  });
+
+  it("đang xem phim, mất dấu rồi thấy tranh thì phim chạy tiếp; sang thành ngữ khác thì về lại 3D", async () => {
+    const run = await openLesson4();
+    act(() => run.onPose(0, pose));
+    await flush();
+    await press("Watch the film");
+    const played = vi.mocked(HTMLMediaElement.prototype.play);
+    act(() => run.onPose(0, null));
+    played.mockClear();
+    act(() => run.onPose(0, pose));
+    expect(played).toHaveBeenCalled();
+    act(() => run.onPose(1, pose));
+    await flush();
+    expect(modelCanvas()?.dataset.arModel).toBe("couch-potato");
+    expect(button("Watch the film")).toBeUndefined();
+  });
+
+  it("máy không vẽ được 3D: có vòng quay dựng sẵn thì dùng, không thì chiếu phim", async () => {
+    stage.openOverlay.mockImplementation(() => {
+      throw new Error("no webgl");
+    });
+    const run = await openLesson4();
+    act(() => run.onPose(1, pose));
+    await flush();
+    expect(modelCanvas()).toBeNull();
+    expect(document.querySelector("img[data-ar-spin]")).toBeTruthy();
+    act(() => run.onPose(0, pose));
+    await flush();
+    expect(film().getAttribute("src")).toBe("/api/lesson-media/videos/c.mp4");
+    expect(overlay().hidden).toBe(false);
+    expect(button("See the 3D model")).toBeUndefined();
+  });
+
+  it("tắt camera thì dọn mô hình 3D", async () => {
+    const run = await openLesson4();
+    act(() => run.onPose(0, pose));
+    await flush();
+    await press("Turn off camera");
+    expect(overlays[0]!.dispose).toHaveBeenCalled();
+    expect(modelCanvas()).toBeNull();
   });
 
   it("thấy tranh chưa có phim: thẻ nghĩa trên tranh và nút nghe", async () => {

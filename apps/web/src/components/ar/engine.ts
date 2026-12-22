@@ -7,6 +7,9 @@ export interface ArPose {
   inputHeight: number;
   markerWidth: number;
   markerHeight: number;
+  /** Ma trận 4×4 (xếp theo cột) của tranh và của ống kính, để vẽ mô hình 3D đứng trên tranh. */
+  world: number[];
+  projection: number[];
 }
 
 export interface EngineInput {
@@ -73,8 +76,9 @@ export const startMindArEngine: StartEngine = async ({ video, mind, onPose, onRe
         const size = sizes[data.targetIndex];
         if (!data.worldMatrix || !size) return onPose(data.targetIndex, null);
         const [markerWidth, markerHeight] = size;
-        const quad = targetCorners(data.worldMatrix, running.getProjectionMatrix(), markerWidth, markerHeight, inputWidth, inputHeight);
-        onPose(data.targetIndex, { quad, inputWidth, inputHeight, markerWidth, markerHeight });
+        const projection = running.getProjectionMatrix();
+        const quad = targetCorners(data.worldMatrix, projection, markerWidth, markerHeight, inputWidth, inputHeight);
+        onPose(data.targetIndex, { quad, inputWidth, inputHeight, markerWidth, markerHeight, world: data.worldMatrix, projection });
       },
     });
     controller = running;

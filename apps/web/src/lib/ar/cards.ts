@@ -1,3 +1,5 @@
+import type { ModelKey, Turntable } from "./models3d";
+
 /**
  * Thẻ hiện trên tranh ở trang AR (docs/tieu-chi/ar-sach.md): nghĩa, ví dụ, tiếng lấy từ danh sách từ; phim lấy từ mục
  * thành ngữ tương ứng trong văn bản bài. Chỉ nhận tệp của kho bài học. Hàm thuần.
@@ -11,8 +13,10 @@ export interface ArCard {
   example?: string;
   audioUrl?: string;
   film?: { src: string; captions?: string };
-  /** Nhân vật 3D của thành ngữ (lib/ar/models3d.ts): soi tranh thì nó xoay 360° ngay trên tranh, thay cho phim. */
-  spin?: { base: string; frames: number; ext?: "webp" | "png" };
+  /** Mô hình 3D của thành ngữ (lib/ar/models3d.ts): soi tranh thì nó đứng ngay trên tranh, thay cho phim; có nút đổi sang phim. */
+  model?: ModelKey;
+  /** Vòng quay dựng sẵn, dùng khi không có mô hình 3D hoặc máy không vẽ được 3D. */
+  spin?: Turntable;
 }
 
 const asRec = (v: unknown): Record<string, unknown> => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});

@@ -6,6 +6,7 @@ import { frameUrls, stepFrame } from "@/lib/ar/turntable";
 import { coverPoint, quadMatrix3d, type Quad } from "@/lib/ar/geometry";
 import type { ArCard } from "@/lib/ar/cards";
 import { startMindArEngine, type ArPose, type StartEngine } from "./engine";
+import type { Overlay } from "./stage3d";
 import "./ar.css";
 
 export interface LensLesson {
@@ -32,6 +33,9 @@ function SpinLayer({ spin, label }: { spin: NonNullable<ArCard["spin"]>; label: 
   return <img className="ar-spin" data-ar-spin src={urls[frame]} alt={label} draggable={false} />;
 }
 
+/** Thẻ này có hình 3D xem được không: mô hình thật (nếu máy vẽ được) hoặc vòng quay dựng sẵn. */
+const shape3d = (card: ArCard | null, canDraw: boolean): "model" | "spin" | null => (card?.model && canDraw ? "model" : card?.spin ? "spin" : null);
+
 /** «Ống kính thành ngữ» (docs/tieu-chi/ar-sach.md): chĩa camera vào tranh trong sách, phim hoặc nghĩa hiện ngay trên tranh. */
 export default function IdiomLens({ courseId, lessons, start = startMindArEngine }: { courseId: string; lessons: LensLesson[]; start?: StartEngine }) {
   const t = useT();
@@ -41,10 +45,17 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
   const [active, setActive] = useState<number | null>(null);
   const [seen, setSeen] = useState(false);
   const [sound, setSound] = useState(false);
+  /** Tranh có cả hình 3D lẫn phim: mặc định 3D, người học đổi sang phim được. */
+  const [filmFirst, setFilmFirst] = useState(false);
+  /** Máy không vẽ được 3D (không có WebGL, thiếu mạng): từ đó dùng vòng quay dựng sẵn hoặc phim. */
+  const [canDraw, setCanDraw] = useState(true);
   const camera = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const film = useRef<HTMLVideoElement>(null);
+  const modelCanvas = useRef<HTMLCanvasElement>(null);
+  const model = useRef<Overlay | null>(null);
+  const lastPose = useRef<ArPose | null>(null);
   const voice = useRef<HTMLAudioElement>(null);
   const engine = useRef<{ stop: () => void } | null>(null);
   /** Lượt mở camera hiện hành: kết quả của lượt cũ về muộn thì bị tắt ngay. */
@@ -55,6 +66,9 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
 
   const current = lessons[lesson]!;
   const card = active === null ? null : current.cards[active] ?? null;
+  const shape = filmFirst && card?.film ? null : shape3d(card, canDraw);
+  const modelKey = shape === "model" ? card!.model! : null;
+  const filmSrc = shape ? null : card?.film?.src ?? null;
 
   const release = () => {
     turn.current = null;
@@ -62,8 +76,37 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
     engine.current = null;
     film.current?.pause();
     shown.current = { target: null, visible: false };
+    lastPose.current = null;
   };
   useEffect(() => release, []);
+
+  // Phim chỉ chạy khi thẻ đang hiện phim (không có hình 3D, hoặc người học chọn xem phim).
+  useEffect(() => {
+    const player = film.current!;
+    player.pause();
+    if (!filmSrc) return void player.removeAttribute("src");
+    player.src = filmSrc;
+    player.muted = !soundOn.current;
+    if (shown.current.visible) void player.play()?.catch(() => undefined);
+  }, [filmSrc]);
+
+  // Mô hình 3D: chỉ nạp thư viện khi soi trúng một tranh có mô hình.
+  useEffect(() => {
+    if (!modelKey) return;
+    let left = false;
+    void import("./stage3d")
+      .then(({ openOverlay }) => {
+        if (left || !modelCanvas.current) return;
+        model.current = openOverlay(modelCanvas.current, modelKey);
+        model.current.place(lastPose.current);
+      })
+      .catch(() => !left && setCanDraw(false));
+    return () => {
+      left = true;
+      model.current?.dispose();
+      model.current = null;
+    };
+  }, [modelKey]);
 
   const report = (at: LensLesson, found: ArCard) => {
     const key = found.itemId;
@@ -94,6 +137,8 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
     if (!next) {
       if (shown.current.target !== target) return;
       shown.current.visible = false;
+      lastPose.current = null;
+      model.current?.place(null);
       setSeen(false);
       player.pause();
       return;
@@ -102,19 +147,16 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
     const changed = shown.current.target !== target;
     const wasVisible = shown.current.visible;
     shown.current = { target, visible: true };
+    lastPose.current = next;
     if (changed) {
       setActive(target);
+      setFilmFirst(false);
       voice.current?.pause();
-      player.pause();
-      if (found.film && !found.spin) player.src = found.film.src;
-      else player.removeAttribute("src");
-      player.muted = !soundOn.current;
       report(at, found);
-    }
-    if (changed || !wasVisible) {
-      setSeen(true);
-      if (found.film && !found.spin) void player.play()?.catch(() => undefined);
-    }
+    } else model.current?.place(next);
+    if (changed || !wasVisible) setSeen(true);
+    // Phim khác thì effect ở trên lo; cùng phim (mất dấu rồi thấy lại, hoặc hai tranh của một thành ngữ) thì chạy tiếp.
+    if (!wasVisible && found.film?.src && player.getAttribute("src") === found.film.src) void player.play()?.catch(() => undefined);
   };
 
   const open = async (index: number) => {
@@ -184,12 +226,14 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
 
       <div className="ar-stage mt-3" ref={stage} data-on={status === "on" || undefined}>
         <video ref={camera} className="ar-camera" playsInline muted autoPlay />
-        <div ref={overlay} className="ar-overlay" data-ar-overlay hidden={!seen}>
-          <video ref={film} className="ar-film" data-ar-film playsInline loop preload="auto" hidden={!card?.film || !!card.spin}>
+        {/* Mỗi mô hình một khung vẽ riêng: khung đã trả lại WebGL thì không dùng tiếp được. */}
+        {modelKey && <canvas key={modelKey} ref={modelCanvas} className="ar-model" data-ar-model={modelKey} role="img" aria-label={card!.term} hidden={!seen} />}
+        <div ref={overlay} className="ar-overlay" data-ar-overlay hidden={!seen || shape === "model"}>
+          <video ref={film} className="ar-film" data-ar-film playsInline loop preload="auto" hidden={!filmSrc}>
             {card?.film?.captions && <track key={card.film.captions} kind="captions" src={card.film.captions} srcLang="en" default />}
           </video>
-          {card?.spin && <SpinLayer spin={card.spin} label={card.term} />}
-          {card && !card.film && !card.spin && (
+          {shape === "spin" && <SpinLayer spin={card!.spin!} label={card!.term} />}
+          {card && !shape && !card.film && (
             <div className="ar-card">
               <strong>{card.term}</strong>
               <span>{card.meaning}</span>
@@ -225,7 +269,17 @@ export default function IdiomLens({ courseId, lessons, start = startMindArEngine
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        {card?.film && !card.spin && (
+        {shape === "model" && (
+          <button type="button" className="btn btn-secondary" onClick={() => model.current?.act()}>
+            {t("practice.ar.view3d.act")}
+          </button>
+        )}
+        {card?.film && shape3d(card, canDraw) && (
+          <button type="button" className="btn btn-secondary" onClick={() => setFilmFirst((on) => !on)}>
+            {t(filmFirst ? "practice.ar.view3d.model" : "practice.ar.view3d.film")}
+          </button>
+        )}
+        {filmSrc && (
           <button type="button" className="btn btn-secondary" onClick={toggleSound}>
             {t(sound ? "practice.ar.soundOff" : "practice.ar.soundOn")}
           </button>
