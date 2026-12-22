@@ -17,6 +17,7 @@ export type Painter = {
   remove(id: string): Promise<void>;
 };
 
+const SHARE_MS = 20_000;
 const DONE = new Set(["done", "ready", "succeeded", "completed"]);
 const BUSY = new Set(["queued", "running", "processing", "pending"]);
 
@@ -46,16 +47,28 @@ export function vidgenPainter(keyFile = process.env.VIDGEN_KEY_FILE ?? ""): Pain
     if (!res.ok) throw new Error(`Máy vẽ trả lỗi ${res.status}`);
     return res;
   };
+  // Thư viện có hàng nghìn ảnh mà API chỉ trả cả danh sách, nên các tranh đang chờ dùng chung một lần hỏi.
+  let shared: { at: number; items: Promise<Map<string, string>> } | null = null;
+  const states = () => {
+    if (!shared || Date.now() - shared.at > SHARE_MS) {
+      const items = call("GET", "/images")
+        .then((res) => res.json())
+        .then((body: { items?: { id: string; state: string }[] }) => new Map((body.items ?? []).map((i) => [i.id, i.state])));
+      shared = { at: Date.now(), items };
+      items.catch(() => (shared = null)); // lỗi thì lần sau hỏi lại ngay
+    }
+    return shared.items;
+  };
   return {
     submit: async (scene) => {
       const res = await call("POST", "/images", { prompt: `${scene}, ${STYLE}`, ratio: "16:9", count: 1, quality: "max", negative_prompt: NEGATIVE });
       const id = ((await res.json()) as { ids?: string[] }).ids?.[0];
       if (!id) throw new Error("Máy vẽ không trả mã việc");
+      shared = null; // danh sách cũ chưa có tranh này
       return id;
     },
     state: async (id) => {
-      const { items = [] } = (await (await call("GET", "/images")).json()) as { items?: { id: string; state: string }[] };
-      const state = items.find((i) => i.id === id)?.state;
+      const state = (await states()).get(id);
       return state && DONE.has(state) ? "done" : state && BUSY.has(state) ? "busy" : "failed";
     },
     file: async (id) => Buffer.from(await (await call("GET", `/images/${id}/file`)).arrayBuffer()),
