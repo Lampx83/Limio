@@ -110,7 +110,7 @@ export async function makeFlashcards(job: Job, tools: Tools): Promise<void> {
   const items = await writeTerms(await askAs(userId, tools), { lesson: lesson.title, body: reading.body, note: job.note });
   const payload = { title: "Từ cần nhớ", items };
   if (old) await updateContentItem(userId, old.id, { payload });
-  else await createContentItem(userId, lesson.id, { type: "vocab_list", payload });
+  else await createContentItem(userId, lesson.id, { type: "vocab_list", payload, orderIndex: 1 });
 }
 
 /** Tranh bị chê thì vẽ lại, tối đa chừng này bản; bản cuối vẫn dùng và ghi lại lời chê để người xem lại. */

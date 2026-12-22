@@ -1,11 +1,12 @@
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const h = vi.hoisted(() => ({ saved: null as string | null, body: "bài đọc", update: vi.fn(), put: vi.fn(), scene: vi.fn(), check: vi.fn() }));
-vi.mock("@feedbackme/db", () => ({
+const h = vi.hoisted(() => ({ saved: null as string | null, body: "bài đọc", cards: null as object | null, create: vi.fn(), terms: vi.fn(), update: vi.fn(), put: vi.fn(), scene: vi.fn(), check: vi.fn() }));
+vi.mock("@feedbackme/db", async (original) => ({
+  ...(await original<object>()),
   prisma: {
     lesson: { findUniqueOrThrow: async () => ({ id: "l1", title: "Phép thử", module: { title: "Chương 1", course: { modules: [] } } }) },
-    contentItem: { findFirst: async () => ({ id: "c1", payload: { body: h.body } }) },
+    contentItem: { findFirst: async ({ where }: { where: { type: string } }) => (where.type === "vocab_list" ? h.cards : { id: "c1", payload: { body: h.body } }) },
     courseInstructor: { findFirst: async () => ({ userId: "u1" }) },
     siteSetting: {
       findUnique: async () => (h.saved ? { value: h.saved } : null),
@@ -14,15 +15,15 @@ vi.mock("@feedbackme/db", () => ({
     },
   },
 }));
-vi.mock("@feedbackme/core-lms", () => ({ updateContentItem: h.update }));
+vi.mock("@feedbackme/core-lms", () => ({ createContentItem: h.create, updateContentItem: h.update }));
 vi.mock("@/lib/narration/job", () => ({}));
 vi.mock("@/lib/narration/tts", () => ({}));
 vi.mock("@/lib/storage", () => ({ storageFor: () => ({ put: h.put }) }));
 vi.mock("@/lib/storage-keys", () => ({ lessonImageKey: () => ({ key: "k" }) }));
 vi.mock("./ai", () => ({ productionAsk: () => vi.fn() }));
-vi.mock("./writer", () => ({ chooseScene: h.scene, checkPicture: h.check }));
+vi.mock("./writer", () => ({ chooseScene: h.scene, checkPicture: h.check, writeTerms: h.terms }));
 
-import { makePicture, type Job, type Tools } from "./machines";
+import { makeFlashcards, makePicture, type Job, type Tools } from "./machines";
 
 const job = { id: "j1", item: "pictures", note: null, lesson: { id: "l1", title: "Phép thử" }, course: { id: "k", title: "Xác suất", brief: "", slug: "k" } } as unknown as Job;
 const png = await sharp({ create: { width: 8, height: 8, channels: 3, background: "white" } }).png().toBuffer();
@@ -77,5 +78,16 @@ describe("makePicture", () => {
     await makePicture(job, tools(p));
     expect(p.submit).not.toHaveBeenCalled();
     expect(p.file).toHaveBeenCalledWith("cu");
+  });
+});
+
+describe("makeFlashcards", () => {
+  it("gửi đúng định dạng mà core-lms chấp nhận", async () => {
+    // createContentItem nhận kiểu unknown nên typecheck không bắt được chỗ thiếu trường.
+    const { CreateContentInput, validateContentPayload } = await vi.importActual<typeof import("@feedbackme/core-lms")>("@feedbackme/core-lms");
+    h.terms.mockResolvedValue([{ term: "phép thử", meaning: "việc có kết quả chưa biết trước", example: "Tung một đồng xu." }]);
+    await makeFlashcards({ ...job, item: "flashcards" } as Job, tools(painter()));
+    const sent = CreateContentInput.parse(h.create.mock.calls[0]![2]);
+    expect(validateContentPayload(sent.type, sent.payload)).toMatchObject({ items: [{ term: "phép thử" }] });
   });
 });
