@@ -134,8 +134,20 @@ describe("digestSource", () => {
   });
 });
 
-it("checkPicture gửi ảnh cho mô hình và trả lời chê", async () => {
-  const { ask, calls } = fakeAsk({ picture_check: [{ seen: "một người", problem: " có chữ trên bảng " }] });
-  expect(await checkPicture(ask, Buffer.from("x"), "Người tung đồng xu")).toBe("có chữ trên bảng");
-  expect(JSON.stringify(calls[0]!.user)).toContain("data:image/jpeg;base64,");
+describe("checkPicture", () => {
+  const fine = { seen: "một người", writing: "", body: "ổn", scene: "ổn", why: "" };
+  const jpeg = Buffer.from("x");
+
+  it("tranh ổn thì nhìn một lần là đủ, có gửi kèm ảnh", async () => {
+    const { ask, calls } = fakeAsk({ picture_check: [fine] });
+    expect(await checkPicture(ask, jpeg, "Người tung đồng xu")).toBe("");
+    expect(JSON.stringify(calls[0]!.user)).toContain("data:image/jpeg;base64,");
+  });
+
+  it("chỉ coi là lỗi khi hai lần nhìn đều thấy lỗi", async () => {
+    const text = { ...fine, writing: "SALE" };
+    expect(await checkPicture(fakeAsk({ picture_check: [text, text] }).ask, jpeg, "x")).toContain("SALE");
+    expect(await checkPicture(fakeAsk({ picture_check: [{ ...fine, body: "hỏng", why: "tay thừa" }, fine] }).ask, jpeg, "x")).toBe("");
+    expect(await checkPicture(fakeAsk({ picture_check: [text, { ...fine, scene: "khác hẳn", why: "vẽ con mèo" }] }).ask, jpeg, "x")).toBe("vẽ con mèo");
+  });
 });

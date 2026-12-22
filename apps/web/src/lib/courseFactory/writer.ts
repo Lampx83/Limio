@@ -281,23 +281,32 @@ export function chooseScene(ask: Ask, input: { course: string; lesson: string; b
 }
 
 const LOOK_SYSTEM = [
-  "Bạn soát tranh minh hoạ trước khi đưa vào bài học. Nhìn kỹ rồi tìm lỗi rõ ràng, không đoán.",
-  "Chỉ tính là lỗi: có chữ, số hay ký hiệu viết trong tranh; tay, chân, mặt thừa, thiếu hoặc biến dạng thấy rõ; vật xuyên qua người hoặc lơ lửng vô lý; tranh vẽ khác hẳn cảnh được yêu cầu; cảnh nguy hiểm cho trẻ em.",
-  "Nét vẽ phóng khoáng, nền để trống, màu nhạt là chủ ý, không phải lỗi. seen: một câu tả những gì thấy. problem: lỗi nặng nhất trong một câu, không có lỗi thì để chuỗi rỗng. Trả JSON.",
+  "Bạn xem một tranh minh hoạ vẽ tay và trả lời đúng ba câu, chỉ dựa vào điều nhìn thấy rõ. Không chắc thì chọn «ổn».",
+  "seen: một câu tả tranh.",
+  "writing: chép lại chữ hoặc số đọc được trong tranh; không có thì để chuỗi rỗng. Hoa văn, nét mực, vệt màu không phải chữ.",
+  "body: «hỏng» chỉ khi người hay con vật có tay, chân, đầu, đuôi thừa, đứt rời hoặc méo hẳn mà ai nhìn cũng thấy; bị che khuất, vẽ nhanh hay vẽ kiểu hoạt hình vẫn là «ổn».",
+  "scene: «khác hẳn» chỉ khi nhân vật chính hoặc việc họ đang làm không phải cảnh được yêu cầu; lệch chi tiết nhỏ vẫn là «ổn».",
+  "why: lý do nếu có câu không ổn, một câu; ổn cả thì để chuỗi rỗng. Trả JSON.",
 ].join(" ");
-const LOOK_SCHEMA = object({ seen: STRING, problem: STRING });
+const verdict = (bad: string) => ({ type: "string", enum: ["ổn", bad] });
+const LOOK_SCHEMA = object({ seen: STRING, writing: STRING, body: verdict("hỏng"), scene: verdict("khác hẳn"), why: STRING });
 
 /** Trả câu nói lỗi của tranh, hoặc chuỗi rỗng khi tranh dùng được. */
 export async function checkPicture(ask: Ask, jpeg: Buffer, alt: string): Promise<string> {
-  const { problem } = await ask<{ problem?: string }>({
-    system: LOOK_SYSTEM,
-    user: [
-      { type: "text", text: `Cảnh được yêu cầu: ${alt}` },
-      { type: "image_url", image_url: { url: `data:image/jpeg;base64,${jpeg.toString("base64")}` } },
-    ],
-    name: "picture_check",
-    schema: LOOK_SCHEMA,
-    maxTokens: 400,
-  });
-  return (problem ?? "").trim();
+  const look = async () => {
+    const r = await ask<{ writing: string; body: string; scene: string; why: string }>({
+      system: LOOK_SYSTEM,
+      user: [
+        { type: "text", text: `Cảnh được yêu cầu: ${alt}` },
+        { type: "image_url", image_url: { url: `data:image/jpeg;base64,${jpeg.toString("base64")}` } },
+      ],
+      name: "picture_check",
+      schema: LOOK_SCHEMA,
+      maxTokens: 500,
+    });
+    if (r.writing.trim()) return `trong tranh có chữ «${r.writing.trim().slice(0, 60)}»`;
+    return r.body === "hỏng" || r.scene === "khác hẳn" ? r.why.trim() || `${r.body}, ${r.scene}` : "";
+  };
+  // Máy soát hay chê oan, mà mỗi lần vẽ lại tốn mấy phút GPU: hai lần nhìn đều thấy lỗi mới tính là lỗi.
+  return (await look()) && (await look());
 }

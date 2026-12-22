@@ -20,7 +20,7 @@ Nền sẵn có: [Tạo khoá trên web](2026-12-11-tao-khoa-tren-web-design.md)
 | Bài đọc | Viết, soát theo tài liệu, sửa; tối đa hai vòng, soát cả bản đã sửa | `writer.ts` |
 | Bài tập | Lượt AI khác làm bài mà không thấy đáp án; làm ra khác đáp án hoặc thấy mơ hồ thì bỏ câu, viết bù. Xáo thứ tự lựa chọn | `writer.ts` |
 | Thẻ ôn | Món mới; chỉ giữ thuật ngữ có trong bài | `writer.ts` |
-| Tranh | AI nhìn tranh, có chữ, biến dạng hay sai cảnh thì vẽ lại, tối đa ba bản | `machines.ts` |
+| Tranh | AI nhìn tranh, trả lời ba câu hẹp (có chữ, thân thể hỏng, khác hẳn cảnh); hai lần nhìn đều thấy lỗi thì vẽ lại, tối đa ba bản | `machines.ts` |
 | Song song | Chữ 4 việc, tranh 6, giọng 1. Không lấy hết LLM vì trợ giảng của người học dùng chung | `producer.ts` |
 | Chi phí AI | Vẫn ghi nhật ký và chịu trần ngày toàn hệ thống, không trừ ví cá nhân | `ai.ts` |
 | Thao tác | Tự soạn dàn bài khi mở trang, tích sẵn bốn món, bấm làm là chạy | `admin/tao-khoa` |
@@ -30,6 +30,7 @@ Nền sẵn có: [Tạo khoá trên web](2026-12-11-tao-khoa-tren-web-design.md)
 - Tìm đoạn bằng embedding: cần thêm bảng và bước nạp; chọn theo từ khoá và vị trí đủ cho tài liệu một cuốn.
 - Cờ `clear: true/false` ở bước soát câu hỏi: Qwen luôn trả `false` dù câu rõ. Đổi sang câu chữ, để trống là ổn.
 - Cho người soát tự đề xuất nội dung còn thiếu: nó đòi ví dụ mà tài liệu không có, bản sửa liền bịa tên.
+- Hỏi máy soát tranh một câu mở «có lỗi gì không»: chê oan 4 trên 10 tranh Idioms đã duyệt. Ba câu hẹp thì không chê oan tranh nào (18 lượt), bắt đúng tranh có chữ và sai cảnh, nhưng bỏ sót tranh có đuôi chó mọc rời.
 
 ## Chưa làm
 
